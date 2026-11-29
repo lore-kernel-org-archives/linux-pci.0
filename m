@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795904219;
-	b=mPIUoNNC7q9eR90+x6zS5cdHphRIJ7owYRDkJFKXLZMW+NdqozJoe0axSuLVc4czeIN7
-	 Ddv8QhUdujUUX9i8MI7JN3aUaA39p2u3urqtwbhRIM5IxeZYj919taybzBHS2ZelUMpob
-	 VhC2jpn1i4bxcXfnEBXBPpDw/6vz3Kn0xhcZB8IDzzdXud18/lWxqBsMnsn8vdHcGjvY7
-	 Ngthli9L5f+IMUFkkI7Ms7mz+pAE0nkij0u77EjRVxR8j7IvF+Vkmh87VkPSLAclVbVG5
-	 O7GpY4Zy/Us9djqU+l9p0DNFiU+TtM5+fx4DJp9HgZTOrrH0T1AKuhS8QPZfu2sYyCg==
+	t=1795938898;
+	b=cQNUVI5CLWUWoTJ5BUu9yV9MVgT00+7a9PfmBTx+Do6B3ptyLkwA/kUrE4+FeEE9orA8
+	 4fokyw+rz6+MA09iijBpWu6HjCSBmD58uXv03DZjYnpG/NY4kwmtiqHe5rPUKT0tUTBOf
+	 +bAAttVrZf6LWMWtHRBGAJwT54yyn/4oAhBdQVT9Dm1DSWfjn17pEL/cTupdRfEisgj8q
+	 Tb3bRhxAewcPcNTYmDPAoa4wOlvQPBS/qypyyUnn/e+5Gr/ZqgRVD3Y6WepOUi4ZTlB9/
+	 PCIRSiaUdOrdDJz/KJTPO3zgSvvF7kqXleUwJeI/BULSYR0wdZSaioZw9C+OWplfUfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904219;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lkQLJeleee5M7Kf0w1y9E+2rnTztcdapB9x/WsfBO48=;
-	b=o7f7XQupq2+qKGyqEEDbRR1mNDs8b+dlw8Z9DtSHpmbTm/O64hzuy2Ks0KeNHRtdUtVt
-	 KWc5shMsSFEo6UkFw+cjvqRFa0OlDI57Ygoednn0Po38/CXoRw1tYBrJo9AX2bgxtPm7L
-	 +MzI0aio0Xm0lrrFQGuu8QvF9kArOD/mCv8m6rsy1F1NenQyfwCXmsk61BN6OzQS7YfHW
-	 EoEZQUddbm4eZhiTvATr0cNbBlY7Pv+qTnMHM6Qab4tThdRunt7O0krWUl6BMGw0jXvzr
-	 iou8BDR636wJbGSOs/uCTyq9PYbTbKgqj0XyqsbGnJbqA2S0ivvxV3o9gDLzCRclvwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795938898;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LWm+doUV2UeOY4YvTe5MzyPfJD2xDR+ctprJ0mghE50=;
+	b=anwqoJ1oo/y4kvPjvREhryzHO4ZEkmLDeOd2L20m1oLaBns2jYykeHyLTxXqCCfL20g/
+	 DcIvh0ZlNguUFU5+irl9QOCUX6iFDX43YMeexTIhy1OMI/KzqQLm37wwxEahHGLgXmOkJ
+	 7al2x23w/lcndxDcP1arOXcLOIWbw/VAKWiNIsXlIpID5o1fa55d2TMoPh0aZ3WxM7Unl
+	 ENiW99UuVRFIJStwQksQlS/P2aAng/g78wjSzB/aS4W1H6r+QMnI0eYbEBwMldoWrrmEe
+	 3IHF4h4tYTCrDCOWJrJidJbSrKEE0DiBWWYT9XMXzk6oL7ervSdd/sROm3Kw2WbabQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAQbRyRR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vogbu3jo;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E3A606A31C
-	for <linux-pci@vger.kernel.org>; Sat, 28 Nov 2026 22:16:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A7E606A31C;
+	Sun, 29 Nov 2026 07:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16A7E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAQbRyRR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACD181F00897;
-	Sat, 28 Nov 2026 22:16:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795904218;
-	bh=lkQLJeleee5M7Kf0w1y9E+2rnTztcdapB9x/WsfBO48=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kAQbRyRRaYclqLU71Pc53WR8MJ7wpVpCXjQ4Zc47cXEZkGUB1+m9cvNBrn/KCCM59
-	 EiHkAqr2X6PNdSwTCo9FEKv7hA7z9EJPoFbkdtxo+Dh0dIG3OIMVG/pfEodx1xz8MU
-	 j98kPSaw4Z4ALzGn2A98g+4/q31uF2Y8jJWFuh5IFelBZO4EvVZKH8jq20KY1QRp9J
-	 c05rjf6jSW/IORoTgN73Ps6iADXnKrbGqi8ShS2esWqVwja+rCHNLM39FMIF+/ftGc
-	 r+CVX15+ve2OcnL9vBdyxXEivKz3UOXZUB9hC0TmwtFmugpxBJkd+dhuQ13YL7XgaA
-	 SYT36XfzaNw0A==
-Message-ID: <sashiko-outbox-239082@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: dwc: Don't warn when the 32-bit MSI address
- allocation fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuri Zaporozhets" <yuriz@vodafonemail.de>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261128221127.147325-1-yuriz@vodafonemail.de>
-References: <20261128221127.147325-1-yuriz@vodafonemail.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 22:16:58 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vogbu3jo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=LWm+doUV2UeOY4YvTe5MzyPfJD2xDR+ctprJ0mghE50=;
+	b=Vogbu3joLBC1+m5OhWog8jTvTzJgC/mUu69WnLPde/hV93sHhwDwewuDQsuQnp
+	yvPsQWHIrbLwFRzJpumbE7I+srWxCEuQP70HaHqMM74sbbh+s8bKomACgQmLKcnQ
+	R9qVLuA+W7i/YWWIULABIo2pyr+FYOfKE49Z4c5yTIPGg=
+Message-ID: <0c1caf3d-27b4-4d0b-b310-53747b0c07fd@163.com>
+Date: Sun, 29 Nov 2026 15:54:00 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,33 +50,55 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC] PCIe host controller async probe vs PHY request_module
+ deadlock
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: hkallweit1@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, bhelgaas@google.com, mani@kernel.org,
+ linux@armlinux.org.uk, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261127074329.747914-1-18255117159@163.com>
+ <00ca72a9-ff50-4842-8aa9-d68416212e8b@163.com>
+ <582bbeb8-13ec-4533-92d4-7216c20fb78f@lunn.ch>
+ <c09512dc-b926-48b6-99eb-d7ba13cc276b@163.com>
+ <2d798e7d-5e49-4a37-ab9b-a0d596d4d50c@lunn.ch>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <2d798e7d-5e49-4a37-ab9b-a0d596d4d50c@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:QCgvCgBXcJ8Y2gtrCDsqIw--.41831S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Jr43Zr1fGF45KryDWF4rXwb_yoWxCrgEkr
+	47CFWrCr1DGr48KFWxGFyfAwnIkry8u3y5J34DtrW3KryUJry7KwsakryYgas5JFyfGFy3
+	XF1Yvan0gr1DujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUUfWrtUUUUU==
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7Bpa-WsL2honFAAA3C
 
-> Since commit f3a296405b6e ("PCI: dwc: Strengthen the MSI address
-> allocation logic"), dw_pcie_msi_host_init() first tries to allocate the
-> iMSI-RX target address below 4 GiB, and falls back to a 64-bit address
-> if that fails. The fallback exists for platforms that have no 32-bit DMA
-> addresses, so on those platforms the first allocation is expected to
-> fail. The cfg0_base shortcut taken before it does not apply when the
-> "config" window itself is above 4 GiB, as it is on the K3.
->=20
-> The page allocator cannot know that, and reports the failure with a
-> full warn_alloc() splat on every boot. On a SpacemiT K3, whose RAM
-> starts at 4 GiB, with gigabytes free:
->=20
->   page allocation failure: order:0, mode:0xcc4(GFP_KERNEL|GFP_DMA32), [..=
-.]
->   Call Trace:
->   [...]
-> [ ... ]
-> Pico-ITX: the warn_alloc() splat is gone, the dev_warn() remains, and
-> the port's devices get their MSIs from the 64-bit target address.
->=20
-> Fixes: f3a296405b6e ("PCI: dwc: Strengthen the MSI address allocation log=
-ic")
-> Signed-off-by: Yuri Zaporozhets <yuriz@vodafonemail.de>
 
-Sashiko has reviewed this patch and found no issues.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128221127.1473=
-25-1-yuriz@vodafonemail.de?part=3D1
+On 11/29/26 00:28, Andrew Lunn wrote:
+>> Hello Andrew,
+>>
+>>
+>> Would you have time to review the previous discussion? Additionally, I will
+>> continue to conduct tests based on your previous reply.
+>>
+>> https://lore.kernel.org/driver-core/DGZJBMG2Y738.2MU5LXVGEDD47@kernel.org/
+> 
+> That discussion seems to stop without coming to a conclusion. And i
+> don't remember anybody coming to the phylib Maintainers to say there
+> was a problem, ask for changes, etc.
+> 
+>      Andrew
+
+Hello Andrew,
+
+Let's return to the discussion at 
+https://patchwork.kernel.org/project/netdevbpf/patch/20261124070753.25972-1-18255117159@163.com/.
+
+
+Best regards,
+Hans
+
