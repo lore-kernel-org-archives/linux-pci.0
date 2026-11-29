@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795976488;
-	b=E1rGLacKWyLHwn3PBR+HHeHGa4IR0qKV0WOgh1Lpm8LIlZEMNUD4xcFmI/QZ9drLAa3p
-	 nAWHSpxVamDFkc/YcuLVEsnCrgHgMwzXhW0AFW/uqIzWwanaUcduLak2uRpeOc/KZ3jZl
-	 00aOUuxJ3EBHiz+jyeioKI1bcf4N8cFyRFdLkanLcap88WPNaPHDpymYXoOBtoYwzu6VL
-	 KO06XdLEy19ZzQQgdJ9ic08K+dfT9YDf9Kfu9qp7yXSJ5jK82e6OWZHkjJ4Xbj17F05Zw
-	 4CCGrXxjfQ9p0MUsz/Rd2tQKq3JGkUFLm4OX5VRAuOXy+lRJsFN4h9pdVRiCUISOMNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976488;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CHosJ+ehSyuIlKS5CkFkkkpdhIA53nv3qpjreEaDKUY=;
-	b=cPZ8YAH/u+mjTy0V/HnK7OYOjajqJaGBvCBoodZaT681MrIBSILBJnfcnyXoPXUM8cB8
-	 WATnIKKJhWhwDehSdYuNsILuGoT44XhjdGjzy1rVmLgwo/xZICy+iJYqPAKHh3jPIO4ob
-	 tI1eA/OfNHaShOs2yj2joANnNUHRt/aF1w2bIn4RYj6LGCFgzF/WggSummsbO23Vi3Mn2
-	 Xi8ZkVa4Hg7oaP5loD0L/LFbBF2RVXa6apZu2gNvgzGmWSbWDZGlk2RS3ul/fRnJqwEOt
-	 D8At1VViWL/7vo5Rw7b7uvZ1Gk28KVTJVdzlttaVe//dubDcxcFwLXmuzXHCAy8MQLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=Zohj1vEw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795986403;
+	b=wxO926qZxrhAKlZsSn/mHG3NZW09sw1T4XMrP8Me0BIHqTu57yD7ir4FhXaqWxRF8cpK
+	 kI0EftsQwfbe+qkPq5r+r0Hsdpz6kK6SzxZ+IkLElBp7nmyRtrWveXbg+Xa4rxID7vhSx
+	 zLxcUvIIGTBRBZxn75O61oljhiZ//JX0Ag+1vHS7fB2sMMBgbX4QOZyYgB/UfyoXOy556
+	 sXKOu27yrtWveyGIZx/vfSiQoIt6kb5YVlk8sSg4PFVi5gcXQ1Dfu3F/81LPgKqNP1aHU
+	 1SAkA6Avw5+LawID0YmVpgedgoVOyxSAPqNJuznVI9xYFSI1xSxnHTIQwgnCi23CwaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986403;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dHPAFOZzaZzVacmWXfTU1UVjGXqWrTu1Caf5snNCVG8=;
+	b=NOiDRMxO0Hq671nOCE+uczyQIKjN9m2Fg+maglOtzvjSUajBSpk+73a1wG31Axkl54ri
+	 EFFCVYPHAmAD1bcrIfBTK9tkpDYQTt1JLfDuog8RILraeJGJmbqQI3RN/MhFArAHUmo6p
+	 O3ik+jelWmgDRTg2yvHcxN5ld+jiAyLS3Ih2O020nfh9C3CzWcg/7xjLOS88YQ1y/bQ3b
+	 h/mT/oFql1EjuMcH9iXu3uBhuBI8lSw87Cnuaxj349rIDAyJDD/pjbUD/iBUpuBDwq10O
+	 AybagZd1ke/oqQUN5AhOQh4CBi4QJ8uSRy7+WH1NkCtFbhoAepJoPlUynHwRbMGSzzw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333F8606A31C;
-	Sun, 29 Nov 2026 18:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 333F8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=Zohj1vEw
-ARC-Seal: i=1; a=rsa-sha256; t=1795976440; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=FzTdP6i8S6LpW5J0GBHPz0EbN4BeP0yP5bsv+gW/hXklwOtslcMvBOVCZZ53jvN6M7/GPbcw/Lnj3wflqw527qozCXiV38JIlIF0OhrQ3YlqQAHcyp2l3/ufwWqKXNsPVffwvJHK7yPVxnA7tclIAdV40bpPtfnkVltZE8JxDbw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1795976440; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=CHosJ+ehSyuIlKS5CkFkkkpdhIA53nv3qpjreEaDKUY=; 
-	b=lEKnYPoX0rqyBfoWSy4NAUbrR3lo5KXHNU6PXTnIGgGhTIcajyjO5vFvDEWnHSydRUGAbyGzsrlM7bChoKJoxwYX55HR6E1baGzBKmVKmUcWigB/ml1qsMic3FIX6IMf4l8iXJokFOpxJVYOxiIy0cszYxunmVp3UvUBfJ2JDXY=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=Zohj1vEwkjuTi519MB91VJwKiDvuGcT6WIifSQZF0+foJkfGUvlZ2DBTWGYcDltFLCzcdHLtSOOANKGCdFCDsi7gCiHwhu03CHGXENIiOH9ASHAguA5Bqr5k2plqVCIOavE9oVa6fYcohIQqfwX331R9q3pkRgdPuwIOeqWOUyY=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=CHosJ+ehSyuIlKS5CkFkkkpdhIA53nv3qpjreEaDKUY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1795976437952383.2108449917009;
-	Sun, 29 Nov 2026 19:20:37 +0100 (CET)
-Date: Sun, 29 Nov 2026 20:20:36 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Enrique Hernández Bello <ehbello@gmail.com>, shawn.lin@rock-chips.com, lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, heiko@sntech.de, dlemoal@kernel.org, devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive delay configurable
-Message-ID: <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
-In-Reply-To: <179596114526.2288.5995800864070065544.b4-reply@b4>
-References: <20261104215848.2087944-1-ehbello@gmail.com> <20261104215848.2087944-3-ehbello@gmail.com> <179596114526.2288.5995800864070065544.b4-reply@b4>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B7C606A31C;
+	Sun, 29 Nov 2026 21:06:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B7C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 3021B3B9;
+	Sun, 29 Nov 2026 22:06:33 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 1803A6030A17; Sun, 29 Nov 2026 22:06:33 +0100 (CET)
+Date: Sun, 29 Nov 2026 22:06:33 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Qiang Yu <qiang.yu@oss.qualcomm.com>
+Cc: Will Deacon <will@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	Jonathan Derrick <jonathan.derrick@linux.dev>,
+	Frank Li <Frank.Li@nxp.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v2] PCI: pciehp: Fix AB-BA deadlocks between
+ reset_lock, pci_rescan_remove_lock and pci_slot_mutex
+Message-ID: <awyT2eWWL12bLxcH@wunner.de>
+References: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,24 +65,42 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
 
-On 2026-11-29 19:35 +0530, Manivannan Sadhasivam wrote:
-> Basically, I just moved the LTSSM start after PERST# deassert and increased the
-> status check to 1s as per the spec.
+On Thu, Nov 26, 2026 at 12:26:45AM -0800, Qiang Yu wrote:
+> Commit 5b3f7b7d062b ("PCI: pciehp: Avoid slot access during reset")
+> introduced ctrl->reset_lock to serialize a Secondary Bus Reset (SBR)
+> with the pciehp code paths that read the Link Active and Presence
+> Detect bits, both of which flap during an SBR.
+> 
+> pciehp_ist() holds reset_lock across the whole event handling,
+> including enumerating or de-enumerating the hotplugged devices. That
+> nests two PCI core locks inside reset_lock, each taken in the opposite
+> order by a concurrent SBR, causing two AB-BA deadlocks.
 
-The diff does not move the start of training: rockchip_pcie_init_port()
-already sets PCIE_CLIENT_LINK_TRAIN_ENABLE for the RC, in the
-PCIE_CLIENT_CONFIG write before the core resets are released. The moved
-write only sets the bit again, so the 1 s timeout is the only change.
-To start training after PERST#, init_port() would have to clear the bit
-for the RC (PCIE_CLIENT_LINK_TRAIN_DISABLE).
+It looks like you're trying to fix two separate deadlocks in a single
+patch.  Can this be split in two patches?
 
-Enrique, a test on the ROCK Pi 4C that needs no register change:
-move msleep(PCIE_T_PVPERL_MS) to before rockchip_pcie_init_port().
-The pulse stays ~100 ms, but training starts only just before PERST#
-is released.
+> A Root Port reset from link-down recovery takes them the other way
+> round, pci_rescan_remove_lock -> reset_lock (the boot path, via
+> pci_host_probe(), takes the same reverse order):
+> 
+>   qcom_pcie_global_irq_thread()
+>     pci_host_handle_link_down()
+>       pci_host_reset_root_port()
+>         pci_lock_rescan_remove()               # pci_rescan_remove_lock
+>         pci_bus_error_reset()
+>           pci_reset_bridge()
+>             pci_slot_reset()
+>               pci_reset_hotplug_slot()
+>                 pciehp_reset_slot()            # down_write(reset_lock)
 
---
-Igor Velkov <iav@iav.lv>
+Why is it necessary to lock rescan/remove for a reset?
+This looks wrong.  I suggest removing pci_lock_rescan_remove()
+from pci_host_reset_root_port().
+
+Thanks,
+
+Lukas
