@@ -1,32 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961154;
-	b=TvNm1oUdub7j4/W+tdgLHOl4LB10hYZWKzOp/ZvY4EkgXVBcuRa95jfYHAH3peFOSMN4
-	 bik3uAi+H+QNKv70XM7r27CwycZkjmjNpeWrMrQg8OAj4hFPJl4rMTRIf3G1Q2x/Ugm8U
-	 Aot7YQ1XVKHB9WfcdLSyqr3PbkQFjr+nIcrK2m4ulRVBvqRg8ydNEGRTkddKqh9vJ4xfL
-	 GQjC4/TaqYKB3ipqegc452MsIuuzENnvPPQO1hrj5icoEkCUJP0zIeQN4ULfGWNDAXPz7
-	 UGxVAdioTMrvb+SAOBfzAUFQIHBW4bVqKuFy80GJRSmSnkEX87/ckmaSDpcbIVl71kQ==
+	t=1795964466;
+	b=5D9EvtLswzylEdBdDgw89YiWg5bkzfjerb6ejcJ62ew+kVRvBzNKgFiQ4x9/0SM8mp0f
+	 +VQoXPKvz+CfYg+FRTfyYfX+XEiWXaXVkkWlaGUXw/oFEVsf24rI27oUB2pvyn6ZPgNPo
+	 /Vuqgxcv/7R1KvVlG8JHqlqfFKSRS29R+iiaGVe00qiN/2LIjO+ElNS1RRDV0ISsFL6uS
+	 kc1ZiMSaper7lzCmHHYajUkn7A7G4Zp0aVCPqitcSfXMMemwVKdnGdZgzvy0vAQhoDsYl
+	 nW6Ggja2gfcomVvTqFKGTFrJ/ksmhCbNVUdGAgnrJrrQOzvle5HnX3Cs+y6dO3agk6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961154;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=r/8SKC3QXpPnBJ/Sui4pJj2HoYZCLUVK5NxQDqu+tJk=;
-	b=tkjwoG7a5PZFVexlhKHTbYeCZ3xSWWF4CocPJBsuSw6I+ZEMUS7DIpameveKo19GPfrC
-	 EKn1ncDEsApDtwicbJj1vg8ni4IuQNDJuFpgL6n6tCSlDtZPPDRUHOphWLE7aBpHg6C4k
-	 jEZ9/MEGH3hcihwi7O9xilrecda8AAJBDTPBCQTmI7BCuxN4TJPJgFev59A1B1W1XmAeo
-	 4yozGU71ZFrsdqeCvh3ycCO8qrLK1B93wK6NZ13fnrYqoxEyz/tfOS2SuocSsV77gE4Du
-	 vm24BOoT6qJzhMoRwvC7EWE06kD5PpjdzPc7O7r8bMxXvEwMlR1TnYu/zJ1h+OY3YSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964466;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=q6z6YcDGlhBVEjWPA9LlnPFpsOA3dGj7VO+SSk7Q1Gs=;
+	b=JDcp5xfgljHY2Hk7l3psIAdrU8Cy1TTF3LKGLiPo5psRYqrNjugcW6D4mJnrpQtYwvk9
+	 zwhEj5CAAwTQGj//L+ZEBN2jyis1t87m6z/1MHsOhAeojQcnJueM0ssxnU+iSEDvKW/9x
+	 ZEsQ4+Du3mAbTBdevu9SDdCJGx+p+5baRPCAA3pdOurWTsox9AWzVMZl5PgDCt2I5MluI
+	 /QSpxYyl55Nhtop1iz7OMPbu0+BVkFIDXhvbh8kAwlb5UC9b+/CDs6X7fx/OZvLy1fm/e
+	 Fezg0nLxXicryeNWBK/WJiPe75rZC8VBhUBrMeVlG1D0IVCVYkvP2hCRuV4iePoDKiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqHAq+lt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5AF606A31C;
-	Sun, 29 Nov 2026 14:05:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442461F000C1;
-	Sun, 29 Nov 2026 14:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04417606A327;
+	Sun, 29 Nov 2026 15:01:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqHAq+lt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 200091F000C1;
+	Sun, 29 Nov 2026 15:01:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795964465;
+	bh=q6z6YcDGlhBVEjWPA9LlnPFpsOA3dGj7VO+SSk7Q1Gs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YqHAq+ltt3tmn8Vw0OHZ/wdCG6b0bmvJnEB2+olIh7yBJUitrIQYgsid034ydeUXC
+	 +HqpLPGTJlIKN20UvqfEGc9HMRQdLpophCzEAQA1+tbJjAo9Sjm3mpP2g8ITzHUh8O
+	 ssrj+wsVu7uUO8+u6CKlXuHT/tb/ozltRUjobmeQQWSsiUURo7CbpUCiQAl54UzyoD
+	 8McEgjUWg73oSv2nFicHgAowA69mdb7vIoj6TY8XSz+wJpasgjLN+KbSj8ZarbxQjL
+	 yvihZxjq1hzE2fbJzc4aVkDlHbtXptemcs+QQ2D5ussQJhNF7yA6XwEEtjmv6H2KHa
+	 VYvJLdUU4CB9w==
+Date: Sun, 29 Nov 2026 20:30:56 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Thomas Gleixner <tglx@kernel.org>, mhklinux@outlook.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
+	lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, bhelgaas@google.com, 
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org
+Subject: Re: [PATCH v4 1/1] PCI: hv: Spread load across CPUs when selecting
+ effective affinity CPU
+Message-ID: <aww87E-SZl-fT9Hu@debian>
+References: <20261101021928.52649-1-mhklinux@outlook.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -36,115 +59,55 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive
- delay configurable
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: =?utf-8?q?Enrique_Hern=C3=A1ndez_Bello?= <ehbello@gmail.com>
-Cc: shawn.lin@rock-chips.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
- mani@kernel.org, bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, heiko@sntech.de, dlemoal@kernel.org, iav@iav.lv, 
- devicetree@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261104215848.2087944-3-ehbello@gmail.com>
-References: <20261104215848.2087944-1-ehbello@gmail.com>
- <20261104215848.2087944-3-ehbello@gmail.com>
-Date: Sun, 29 Nov 2026 19:35:45 +0530
-Message-Id: <179596114526.2288.5995800864070065544.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3991;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=d6YSChAbznMno5lFiMHTarq+6pauJNlHzy0A/D8cGVo=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDDE8rVpryXEdPORl299LL8YgtiOf0aL81Av2+
- cf6DRvb5fGJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCawwxPAAKCRBVnxHm/pHO
- 9dg4B/wLSwe7Sr6bmGoId3HkjHWWko0Jm18OYv6FuAbH54zANC+SW55eYguoawzZbnZiyEFH7VU
- SGjDwA4BTJGeq7eV+yk4IdLHuRyA4dhSVjEkjbFb9WoXIP1q0aLF+/ddF+/VnpEp9rYR6NedrXE
- fWO54tfU9v8tUhNpUQlH2TAF9+cCQmBj7dne6BbxFgYIzeHDuNXXMI/CvcUc7HHiCQUuhaSF6W6
- JNPjo9b3E0hAW289rkSN9RzpJKCJxPJ3ZK/eRs5sW+CVLDQyN/M9gh+Cwq+QEBFJw6EaPk51cyn
- zRzZteCLhhmzlPF0gOXk87RcmcDf3yjflKEGDYCMJG9Q14qO
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+In-Reply-To: <20261101021928.52649-1-mhklinux@outlook.com>
 
-On 2026-11-04 21:58 +0000, Enrique Hernández Bello wrote:
-> rockchip_pcie_host_init_port() waits T_PVPERL, 100 ms, before releasing
-> PERST#. The GPIO is acquired with GPIOD_OUT_LOW early in probe, so PERST#
-> is already asserted when that wait starts, and the wait therefore sets the
-> reset pulse width as well.
++ Thomas (for inputs on IRQ affinity)
+
+On Sat, Oct 31, 2026 at 07:19:28PM -0700, Michael Kelley wrote:
+> In a system with multiple devices with the same configuration (such as
+> NVMe controllers), the affinity masks are the same for all such devices.
+> Linux typically must select a single CPU from each mask to be the effective
+> affinity. If a fixed algorithm is used, such as picking the first CPU
+> in the mask, interrupts from multiple devices are assigned to the same
+> CPUs, while other CPUs are not assigned any interrupts, producing an
+> interrupt load imbalance.
 > 
-> That suits a board which powers the slot at the moment it asserts PERST#,
-> but endpoints do not agree on what they want. On a ROCK Pi 4C carrying a
-> JMB585 SATA controller, a pulse that long stops the endpoint answering
-> configuration reads at all. Measured on that board with a single kernel and
-> two module parameters, one sleeping before the GPIO is acquired and one in
-> place of the wait, timing the pulse with a ktime delta across the two
-> gpiod_set_value() calls:
+> On x86, the "APIC" IRQ chip avoids this problem by spreading the
+> interrupts across the CPUs in an affinity mask. It tracks the number
+> of IRQs assigned to each CPU, and chooses the CPU in the mask that
+> has the fewest assignments. Because Hyper-V vPCI device IRQs eventually
+> parent to APIC, the spreading done by APIC accrues to Hyper-V vPCI
+> devices, so all is good in x86 systems.
 > 
->   pre (ms)  post (ms)  pulse      trials  enumerated
->   0         0          1-11 ms    5       5
->   0         10         ~18 ms     3       3
->   0         15         24-47 ms   4       4
->   0         20         ~28 ms     3       1
->   0         100        ~108 ms    4       0
->   200       0          6-11 ms    5       5
->   200       100        ~108 ms    1       0
+> On arm64, the "ITS" IRQ chip for the GICv3+ITS does the same kind of
+> spreading for LPI interrupts. But Hyper-V provides guest VMs only with
+> a virtual GICv3, not including an ITS or LPI support. IRQs for vPCI
+> devices on arm64 are mapped to SPIs and parented to the "GICv3" IRQ
+> chip. The GICv3 IRQ chip always chooses the first CPU in the affinity
+> mask as the effective affinity, producing an interrupt load imbalance
+> for Hyper-V vPCI devices in arm64 systems.
 > 
-> Delaying the assertion changes nothing, while widening the pulse decides
-> everything. The slot supply on this board is regulator-always-on, so power
-> had been valid for seconds in every row above, the failing ones included.
-> 
-> Rather than change the delay for every board, read it from the device tree,
-> reusing the property names the Rockchip vendor driver already carries for
-> the dwc-based controllers in pcie-dw-rockchip.c. The default is unchanged,
-> so a board that describes nothing behaves exactly as before. Whatever the
-> board asks for, PERST# stays asserted for at least the 100 us minimum the
-> specification sets, which covers T_PERST and T_PERST-CLK.
-> 
+> The Hyper-V vPCI driver already has an arm64-specific IRQ chip to
+> allocate and managed SPIs for use by vPCI devices. Solve the imbalance
+> problem by extending this IRQ chip to implement a "set affinity"
+> function that tracks SPIs assigned to each CPU, and chooses the
+> least-loaded CPU as the effective affinity. Then invoke the parent
+> IRQ chip (GICv3) to actually set that single CPU as the effective
+> affinity in the virtual GICv3 hardware. As a result, IRQs are spread
+> across CPUs like on x86 and interrupt load imbalances are avoided.
+>
 
-Sorry for the delay, but I'm still not convinced that what you are describing is
-true. While inspecting the driver, I found out that the driver is starting LTSSM
-before PERST# deassert, which is not common and may cause issue with the
-Endpoint. When PERST# is not deasserted, the device is not obliged to respond to
-any config requests. So it is certainly possible that LTSSM could be getting
-timedout here and the 100ms delay can create an impression that delaying PERST#
-is what causing the failure.
-
-So can you try this below diff and see if it fixes the issue?
-
-diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
-index 5b071bdc4f90..6482ce075d05 100644
---- a/drivers/pci/controller/pcie-rockchip-host.c
-+++ b/drivers/pci/controller/pcie-rockchip-host.c
-@@ -311,19 +311,19 @@ static int rockchip_pcie_host_init_port(struct rockchip_pcie *rockchip)
-        status |= PCI_EXP_LNKCTL_RCB;
-        rockchip_pcie_write(rockchip, status, PCIE_RC_CONFIG_CR + PCI_EXP_LNKCTL);
-
--       /* Enable Gen1 training */
--       rockchip_pcie_write(rockchip, PCIE_CLIENT_LINK_TRAIN_ENABLE,
--                           PCIE_CLIENT_CONFIG);
--
-        msleep(PCIE_T_PVPERL_MS);
-        gpiod_set_value_cansleep(rockchip->perst_gpio, 1);
-
-        msleep(PCIE_RESET_CONFIG_WAIT_MS);
-
-+       /* Enable Gen1 training */
-+       rockchip_pcie_write(rockchip, PCIE_CLIENT_LINK_TRAIN_ENABLE,
-+                           PCIE_CLIENT_CONFIG);
-+
-        /* 500ms timeout value should be enough for Gen1/2 training */
-        err = readl_poll_timeout(rockchip->apb_base + PCIE_CLIENT_BASIC_STATUS1,
-                                 status, PCIE_LINK_UP(status), 20,
--                                500 * USEC_PER_MSEC);
-+                                1000 * USEC_PER_MSEC);
-        if (err) {
-                dev_err(dev, "PCIe link training gen1 timeout!\n");
-                goto err_power_off_phy;
-
-Basically, I just moved the LTSSM start after PERST# deassert and increased the
-status check to 1s as per the spec.
+I'd like to get Thomas's opinion here. He already helped us implement the IRQ
+affinity support in DWC driver [1]. From my initial look, this patch mostly
+duplicates the GIC ITS LPI implementation. So I need an Ack from Thomas to
+confirm this is the correct approach.
 
 - Mani
 
+[1] https://patch.msgid.link/20251128212055.1409093-3-rrendec@redhat.com
 
+-- 
+மணிவண்ணன் சதாசிவம்
