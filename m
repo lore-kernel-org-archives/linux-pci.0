@@ -1,56 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970140;
-	b=lzFekp1rD52ri9RFpWy6VILYMQLL6C82XvAQHpvWizM4CAoBMHKP0T0IDPg2ysC2b8Eb
-	 BfOHmo25bcizDIH4GpoRmsnWsvpP3Xi/HQGRtoJe3bzKBrIF+CXaFEKxleRPbFHq/59gr
-	 NmA/baysHtdYatG3KR6nN5Mr1a4FiR3W6dDpRm6bkq9rCfnhgB1vpA4t1p+FdrTHSRwY1
-	 cyuS2ZqIE1pWiei1WAng/xy2t+7A/MQde4hxMofVMIL7NUVHJQNR90yUO82GvDl8eYFBH
-	 gzr3UO35YZ2OvTy6i7zn8C0yiQHQM2xZaLAd1VCh19uw559BoBtFx5+vQrSntSECLMQ==
+	t=1795972250;
+	b=HDcMS2Avs3sUeNU7xyQ0agZocTsdzffJNCmITKhY4426noxoWKo+3eTzxAfXxgZgyuZG
+	 qhEJsoiSpwjt8JpHnbhcMxXQz9OEEgX46aEKa3eciwSUXZ8g+sa+J/sfKNMjHkxFbHqYg
+	 B5AU5s4oxLEnpPaGnr5hJ/g9ix1sTc0QvThrCuyysXDRSsArOE2Xp4ejqOLK2zdJ3jsfv
+	 LjuMKG8wb2fdeFQqW4t8t1yaXYDo99/pmHylB95hbGfSJ4ecPTiuFnO+y5kaeyXIaqXdU
+	 MJhe+Hw1n5fTqnlWfCLSABDidvcRhDxRoJ/FKLn6vQXrjj47XaVzcOOgfBsAm31ltTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970140;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/Z3uqM4y1n01injOIxBbHWZ7zZrCaNjc2drKldfKy0s=;
-	b=lsrqqTz+zh512/DAYBO4MyqNDuQ9eSbDegqYvK2CCkFAuwyjFg1gd86vpyNsMSpXKR9m
-	 j8NHC63g530/3kWCTQGq0ZTZhMYaTy4MZh/H3dc2AeIG+qkSRwK0Sa2w672QVhvnj37U4
-	 z9u9En8oY43nGvOe19DKeVj1hbJj+r2VDe621C+KhDrf1Dn3Cwxom0FmhX3NqezXqDAdu
-	 hQiATfYOhZKFV+rIhes7VNhmgaq2M5ZKaXbiY3EiYYIyNPnMGPApb8HZ1wRjwWzrHeKCh
-	 SN420MV7MWpPm31vIsl1IF6ulVk9vtr3o3puNFy1DJqK9+jmZv3iWCzm3xF//Z/BFRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972250;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dv0GsCFFv/rEz2jZQGkAa5/jlCyHjMjnbQ3Us8h1RCk=;
+	b=XGrNLB0uZXOvVFl4AO+K/zH1gE1LIjZhqUxmS639+3AdwKDFsLBSDEuC+MmmgyDjNnFj
+	 I62kvypJuACjZI8NvKl5H29OVTtwcqvmsqud3P/rjhyvcB26jpBOwUnxjQPZh0I2nUqB6
+	 tCjEPhdwNcJQizR75pAlRvtnWQdBQ/Y5rzITuOXM+IEt1lA1Am8xQjs/wyqzgQyzy80Ku
+	 6va7eic01mCvvJO23YDCn3/n//hjfJjJ/JzCOZXU0EZPfk2eQeqkdrTxAEhonhdCbUNvy
+	 mgFOJo1YG1GsvIkLBshFZl+q6bdavcyl0+deemkSksH/MjObqKlt5wr0dt9z36r25Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeGsc5XM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1YTnMyJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899FE606A31C
-	for <linux-pci@vger.kernel.org>; Sun, 29 Nov 2026 16:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FB9606A31C;
+	Sun, 29 Nov 2026 17:10:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeGsc5XM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C98991F00896;
-	Sun, 29 Nov 2026 16:35:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1YTnMyJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89DF01F00896;
+	Sun, 29 Nov 2026 17:10:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795970139;
-	bh=/Z3uqM4y1n01injOIxBbHWZ7zZrCaNjc2drKldfKy0s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BeGsc5XMuEeFV/hrjX0yC6rC4e8I6wlsztZexx1HOEUEl7NfwPvrCL56uXe2jzG3X
-	 0/i1F0PlB8eY1u7dXvMjsXsHiNeZfJozOubPsdiMCOtqL3ZS3s2KJBpZ2lMKow3LI4
-	 w2zOhkOONSetYooEsuYwdLB3O2JxQsSTNFrhf3E/bdQtle4guGhZQc2WmDb4nf0H2j
-	 OdTxyuyupFo1zBwz2EESLY9b7XziPS/yPZJUEA5ET8kxAvDbnHQ6sQcozfMWSW3TnD
-	 37E3VJe7uiIyCy/qH/6+3bHkE9qa1kB4ToSZN8yIrVRlemfKnBVmTaDyWx2Ih6QZj4
-	 Jvpntx6EUkxKA==
-Message-ID: <sashiko-outbox-239797@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: uniphier: Tear down legacy interrupts on host
- removal
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guangshuo Li" <liguangshuo@mail.sdu.edu.cn>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261130-7242f82796-u44-0@mail.sdu.edu.cn>
-References: <20261130-7242f82796-u44-0@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 16:35:39 +0000
+	s=k20260515; t=1795972249;
+	bh=dv0GsCFFv/rEz2jZQGkAa5/jlCyHjMjnbQ3Us8h1RCk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=o1YTnMyJYu2Kx1FnPd6PAD+dTFRImXdz2CWCKkIZs57cBSAYT7AjZdv0Lq3SrJ0kA
+	 b3fx+hpU0X/OHwMRrZxO8POPLk1/4B7vv9I/E3wK8JLbtIrTJ9gsn+KdgKziv8k15W
+	 UXdLKmi+7viMWaT3i4MdOGaFhJgUVlnB2XYMChX2YWshuM36j5ASAJHZ/RZVyYyk7s
+	 zvDVqEx9cNw+D3l6PFx1dMVxFNozz5DlIP+3tuE6B+S3x7pbLTf3S14kshxyZV2SH5
+	 dsDifr5n0DpFb/E4GJxmtdm4BZWIfzzOHwO7GR1JKC8Xs8tmlJPRlmR6shVOsBbIG9
+	 yLfqCRj1+ic7w==
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Alexander Graf <graf@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Matlack <dmatlack@google.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/6] kho: housekeeping
+Date: Sun, 29 Nov 2026 19:10:35 +0200
+Message-ID: <179597220659.115987.4105340839208849041.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261127122536.3708770-1-pratyush@kernel.org>
+References: <20261127122536.3708770-1-pratyush@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,20 +69,41 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-> The host driver leaves its chained handler and INTx domain installed
-> when host initialization fails or the driver is removed. Detach the
-> handler and release the interrupt mappings in the host deinit callback.
-> On removal, stop the root bus before releasing the controller resources.
->=20
-> This issue was found by our static analysis tool under development.
->=20
-> Fixes: 7e6d5cd88a6f ("PCI: uniphier: Add UniPhier PCIe host controller su=
-pport")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Sashiko has reviewed this patch and found no issues.
+On Fri, 27 Nov 2026 12:25:26 +0000, Pratyush Yadav wrote:
+> From: "Pratyush Yadav (Google)" <pratyush@kernel.org>
+> 
+> Hi,
+> 
+> This series is a collection of miscellaneous cleanups for KHO. The
+> patches are all independent of each other for the most part. They are
+> kept in a series mainly to keep things easier to track and manage.
+> 
+> [...]
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-7242f82796=
--u44-0@mail.sdu.edu.cn?part=3D1
+I applied the first 5 to liveupdate-7.5 branch of liveupdate/linux.git tree,
+thanks!
+
+[1/6] kho: build KHO objects into a single kho.o
+      commit: 3c7a9caf484ed44c71101eb27b63147bb2d0fb74
+[2/6] kho: use acronym for KHO .c files
+      commit: 50ae3858fa14e2e2f9886d77bd3bb9239e802043
+[3/6] kho: move kho_{block,radix_tree}.h into include/linux/kho/
+      commit: 419644f1b6e4c660bf27c7afc6e166347ba73458
+[4/6] kho: use unsigned long for kho_preserve_pages() and co when KHO=n
+      commit: a671e49e2b950ec9ba054ebe53fb9ec372ad3cfa
+[5/6] kho: fix kernel-doc return for kho_alloc_preserve()
+      commit: 89b624f9d2f0344500bbea673ca15f3fc3d7ec61
+
+tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
+branch: liveupdate-7.5
+
+--
+Sincerely yours,
+Mike.
+
