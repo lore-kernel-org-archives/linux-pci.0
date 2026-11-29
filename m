@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969424;
-	b=ZubX7wbZoP29jXXVHA3ZQg0qWStfDnaqT21fAr7rFXJC1IIuOghw5d7X36p6osHjLHbR
-	 AZlEEYk9w4a7xhF9oik4d+YKa2a0QtdYXnOEAxhjy0Or5jEcgYpcAzdd0oytVgjzADBkA
-	 iQ66YHIT+hMOzIXsIsIOBC21uILJtaqZhVO9oDIGFaxzu5SHE4tD4aLYBLCNNNVv8+gXD
-	 9UFgW9NL2Pit24ZwJV6EgM6C+ei6Jf5oCwkCvvTxnUNHjXgCKwZFM1ZuQkFYJV8jmF8PA
-	 m+rMid/28+x1WlnUWXwIIMdbbA/Q81owtqQZZ0lPd/K0Nb5h4zddn45qoyd2+LqUUrQ==
+	t=1795969438;
+	b=WE9H22RTj4XYjjMK1rTljiTOybKfYQDzFJ8zH2nM0kFcAfIONHBub2LCBIkqaitiRH6g
+	 /pLQJUccvjMtuc7UeQh/74uUnzf5+IQuDB68Jm5DMXG/jTo7I1SwB4FovtihlWdj76mOi
+	 SrhHW7SIbM4Y5PYHDAAm3kMufe8EAKmT9bGGQzCczXg4FmdSNZZBUxcm3Wp5Aan1yMKPU
+	 030rI570i65qv78qNElUlUrqwl6yN77PMx38SsfiLHXoPLnCzkzauOeRI0vVdpifK1UP4
+	 wwF/WS5u/qtgJFLz2P27oU7osd9cW1PbezwRS1TBn3DULgVHIb8Scz2/Q/eNlYdWMSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969438;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=6G0q9Fx3chmEsQ+E9jI4mZL4BNuAnDBl7kdkKeu25nQ=;
-	b=5Sw+LITSor5wzsjbNsBmnSsiy98/Yt+xBxqkWGzdmLto+/XWz9I+e0V/45FoZVSfbyKV
-	 38a2zcTGycxqewX20nLmBiFPdsBXRvC/ql9YCW5MpKp0MsEyd0tjrvGo7QlEMsa88G3uM
-	 RnMhHiWXqxWXOPvlAsP6uBWWyhrCV1Idelut+UTKND+fuIwUXYj1hvcSnZBi3PCxurevg
-	 OaO3ehZID1EIb1H9sHbRmQg/B7SR5I5limVPic0a6OoVdhk4TnxWQg08APz5WA0XcKPQW
-	 KJl8rKgTASTjkrmDj8K8ItOC9zaPAlU44jO/ItWWVHdBGiflixhzkR7V8NNn30vfSiQ==
+	bh=qJIqIvQRrQxL7E7byDax0xYY2FvsCY/LnqF5VcHtj4k=;
+	b=rDrKYvXCFW2RVcwLR3YJ1lTSq3PCoOVmiP1Ok65VF4ZSPHHwaWGoP+DAzqJR8gd8r1LU
+	 E70ljC2rns04MnEf1SBVXIA+dfNOciFLjxj7CEGvxnv4wLk+1mRKdIfNe+bzItIi/+VKR
+	 rxo+2pXPUrGV6sHoapl0qM48/zhhrqmSRHCOVHknbxvMI2H/ZYpNLxu7RjzLxd72L2TMr
+	 fGi2QW20ZdD+JibQFOBGClnGwULGzfTNprh6vrYZXuAtmEei22AebDkfMaiO0/aym9DSH
+	 CsRpaSLs8SCSd7siuXrj2QNXMIdZhMAtvblft3SFTDIavmT5KyYvdKF3T48at0IA4Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gADmWPBL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YakBLy9V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E84606A31C;
-	Sun, 29 Nov 2026 16:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647CA606A31C;
+	Sun, 29 Nov 2026 16:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gADmWPBL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1CF91F00897;
-	Sun, 29 Nov 2026 16:23:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YakBLy9V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FEE71F00899;
+	Sun, 29 Nov 2026 16:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795969424;
-	bh=6G0q9Fx3chmEsQ+E9jI4mZL4BNuAnDBl7kdkKeu25nQ=;
+	s=k20260515; t=1795969437;
+	bh=qJIqIvQRrQxL7E7byDax0xYY2FvsCY/LnqF5VcHtj4k=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=gADmWPBLUCXpX1e1IU6xMCsiMKTYKJ0jQPS6lR8UscYTAXH4YQsVzh7xTw4uK3P5Q
-	 LS+OVpl7GaoTryxm1oPF9i0wzrf/1G5vIdf/b1VDAyvx5IAuMQB7L2NeDtHjWrt6Dy
-	 QlO5jb11aZALk8ziIw15VgkbHFli3rdxlzJ0tDZAoakkwjEhjIURP/RdJTVG8yvuns
-	 icoX6yzWYjwlGh6jOkQAx4j9uf3JV0ZrMDHO7Mb/eR8VIXgZzmb8ZmrnHEF9obwySg
-	 tU+xe4P/IqbRMyntnKjEGpU2EH/aYRmmk+0UFD8OP4D1PxIfgl9rWC0Eh8jcuH7+Qo
-	 gzHzOk1ZkO5GQ==
+	b=YakBLy9Vp2TK3IKPt9e2Xr5wA2yktvZp/iZY4wIldANX/39/eeVKNpmIxS7tFOzm3
+	 vm4KNKrMqYS7B9eN8BVu3JQn5wbyPnWAYUVKNRSMZs15m9DPiL0IfHDLWjt5VqhcIn
+	 Ei8yRbG8tyu4cF9MNOpNeW5z/VVk/rwL3F4c9LPWZBYS/TN7/3yVrwiv5xSZsyQ+AT
+	 duF67ujw8rXTRnqDfTSb1sM7X/m+MIW5ri0LORLxX6kcQKd5K8vWPN2u1TEwTouCcp
+	 6gQUXwTo/DmTpe3DfGf+Kkw42ae3B1r58F8b4FDHSHjz2HzbMBXgotTifISBKpnpvK
+	 qvmEAkdlqYdlQ==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+To: Jingoo Han <jingoohan1@gmail.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
  Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Jacky Chou <jacky_chou@aspeedtech.com>
-Cc: linux-aspeed@lists.ozlabs.org, linux-pci@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261109-aspeed-pcie-sync-probe-v1-1-71cc9e718623@aspeedtech.com>
-References: <20261109-aspeed-pcie-sync-probe-v1-1-71cc9e718623@aspeedtech.com>
-Subject: Re: [PATCH] PCI: aspeed: Drop PROBE_PREFER_ASYNCHRONOUS to fix
- enumeration race
-Message-Id: <179596941934.38991.9685777776951105684.b4-ty@b4>
-Date: Sun, 29 Nov 2026 21:53:39 +0530
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261126-shutdown-v10-0-fed60d9687f2@oss.qualcomm.com>
+References: <20261126-shutdown-v10-0-fed60d9687f2@oss.qualcomm.com>
+Subject: Re: [PATCH v10 0/4] PCI: qcom: Implement shutdown() to avoid
+ SMMU/NoC errors on reboot
+Message-Id: <179596943383.39032.5713630139878332462.b4-ty@b4>
+Date: Sun, 29 Nov 2026 21:53:53 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -70,24 +68,27 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Mon, 09 Nov 2026 19:57:44 +0800, Jacky Chou wrote:
-> The ASPEED PCIe RC driver opts in to asynchronous probing via
-> PROBE_PREFER_ASYNCHRONOUS. This allows the driver core to probe it
-> on a kthread in parallel with other drivers instead of waiting for
-> it to finish during the synchronous probe pass.
+On Thu, 26 Nov 2026 10:46:58 +0530, Krishna Chaitanya Chundru wrote:
+> During system shutdown/reboot, power/clocks to the PCIe controller get
+> removed regardless of link state. If the link is still up when that
+> happens, it can trigger SMMU or NoC errors.
 > 
-> On boards where a PCIe endpoint driver is bound early (e.g. built
-> into the kernel or probed from an initcall that runs before late_
-> initcall), this races against the RC driver: the EP driver can start
-> probing before the RC driver has finished enumerating the bus, so the
-> EP device is not yet present and the EP driver fails to bind.
+> This series adds a shutdown() callback to the Qualcomm PCIe host driver
+> that forces the link into L2/D3cold before shutdown proceeds, reusing
+> the existing suspend_noirq() path.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: aspeed: Drop PROBE_PREFER_ASYNCHRONOUS to fix enumeration race
-      commit: 39cedf243a0fff9b3374506a03d37c9502161889
+[1/4] PCI: host-common: Fix early bus-walk exit in d3cold_possible()
+      commit: 02faed5ec326d747a07456cafb6bae57aafb3aee
+[2/4] PCI: dwc: Force L2 link entry on shutdown/reboot without D3cold check
+      commit: 68b0b7f5b9280e313308a7ed140425c3d44883f8
+[3/4] PCI: dwc: Add dw_pcie_mask_msi() to mask chained MSI without freeing domain
+      commit: 294623423f6f84a044a0186b27736394fb80fcef
+[4/4] PCI: qcom: Implement shutdown() callback
+      commit: 29f7bbe256e4c6329d9c0263e892f5c31a57fba2
 
 Best regards,
 -- 
