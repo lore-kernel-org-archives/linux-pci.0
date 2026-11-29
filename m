@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943032;
-	b=e4AdYl5QJlBlZ9ePqvTgt5y06BTRc1e4cXCZPWLx1nSMaNFThej9cSMacuUMUwtTF4f5
-	 IGLpQojDTQWsqZOKqhbpgX2+G4VCr/lMjGx4qpQmO2N4EbLOXNmWf0zhSrWMKu1NTyaMW
-	 nksZMQORUT2jXPMARx3xqvz8Oo16P/NvCALKOZs+ydRgnc3rI8zrlsCM331+MX9+kN6Ly
-	 6oxjT9zv3zY2XbbqnbF27WQ0jAz8WxPLX/wHAugf6V0Za5dDEGSuQZ/kNrwKLKtWH1mVT
-	 W1acxH7QrzL1EqIG+5cydlKUPh3wzN+Hy13P87mQgr6cGp+gzbLuLFL5URr9aIGlSrA==
+	t=1795946712;
+	b=pM362uOB8ViOHc38jjPM3Xo7xChCpRZrLMvXOkYm5/ujzI04F9BtTI9jjJvM5ZiFItNF
+	 KuYGpFm3WEeV/rdKz18nNIbspkgjuNEtWjglYUlrqxtL1f0X/1inmPduS3gnnZobq4FxC
+	 +/3rG+JMnnjfsntrn5QX7bW6Ki8ifQmCiJHs6KBVhTcRazbHbF21J1inEOTT+KwhK3Rsg
+	 B7eLKvb+egf+iwP85SmwMJUtJeY/Pd0qUhCxFfRWot4btm72TuGg/vCbADjr3R/J8OCDd
+	 bHD00MPwnxIMG+/OCOdPM5pkJtBbOuLSHBrEn8ZwYDzdtBo4vFmntQZDupA/pccCshQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943032;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=rarusQZl3M9E3xS0GrnDSUeyLBNPsqRmyybykBg7s4M=;
-	b=VFcfFoufDKZtDpB/IbxvmVAFkWNb37PsqZMaMu0faoJ5Rl+dZfUheIfzipGkuqFxnLRb
-	 79CG3IJgCOkP4BxqICRF4hPs5Og6XUMzwgOBBkD3GxHkj4iwGC7waLM1JVmRSXFPmhHou
-	 1qqYnNxOQQ2uGUQCKy8T1BnjnIGP3dszhPi3LonsoxKPhxNzOGraeW8AhEgWT/12tGKWS
-	 txWQRftdDNKohRUSPXe7zDCvruMoVtzmo60TXvg1NicG92Ys4P74bqphPQbGqKLs6spjW
-	 SC4ngDFczFZmKY3XI5q+e8wwMKBXhWRDaJ6pdI32zEgARarAyYnETaTxmDgkpPpBcww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946712;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Mr64Z7Wp/UoWUrgIkf7o1iAuwzY2dg578uAAP0ejKuI=;
+	b=NY/NpUGAcefP9aYVL4phz0+x5d8W4B+djp/hwQOHZrN0/s7W18pf7euDn1Fb2I1NnnqH
+	 o9YqaZzgpDZMtm5RFvbEd52YinlJb8P5aqbn7+o5Jp6nAbYKGlS6YZitGg+uHuq+UpwNO
+	 f9GrDNKP496GILOKTeeqAjxbQxzA8tZWsCWM1xEW2/Ep5mw8ByQ2VISPrWuQhXKelf5M1
+	 5FszG0ixDw4QoXkUKH9yKj3E4sEHWmpb7W8djhnetFp6ux7cA8wGz1Fv27AREKHOsQ1lW
+	 UpwMIydUeNFWDFSg7QDVF8YVWgT8/0bOXhhkDfbj/VUnpDVwulBYdMUDIj2eB8CJrcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nidyb/HQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyakO0MW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7A2606A338
-	for <linux-pci@vger.kernel.org>; Sun, 29 Nov 2026 09:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C13606A323;
+	Sun, 29 Nov 2026 10:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nidyb/HQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640171F00896;
-	Sun, 29 Nov 2026 09:03:52 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyakO0MW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC34F1F00896;
+	Sun, 29 Nov 2026 10:05:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795943032;
-	bh=rarusQZl3M9E3xS0GrnDSUeyLBNPsqRmyybykBg7s4M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nidyb/HQzuPZDMtHqFbxctAKu/uv0Ogz2abh5EtRXDhWTnSXjanE9zj+Mgs3SyxXO
-	 Z+0zkACQj8BWDMEHfdT2VhgHpqvGhf7qAm7n6ckcjPvQ6NxxwT15VLAnTb8vlhh1Ms
-	 TL4BsIXJVagniAAeZq08GTg6lrADsMJNH7XQ/Zvt7paR9sjmbpH20NCRePBMREKgjd
-	 Pts2o5a0udRjvUxfkopJ33fx2O52UBx64u4BP+UPe/cr55k+3Z943uBjT7xnoJEg2N
-	 Ftoo//wuLiL4zxLa2PYpoJ1tZZ42NupUJw+I0kkvFnvsa7aZnOne/OKiT4fu7/h76D
-	 vA1UKjsINgcag==
-Message-ID: <sashiko-outbox-239427@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/8] Preserve object size through PTR_ALIGN()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jack Wallner" <jackwallner@gmail.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261129085612.22266-1-jackwallner@gmail.com>
-References: <20261129085612.22266-1-jackwallner@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 09:03:51 +0000
+	s=k20260515; t=1795946711;
+	bh=Mr64Z7Wp/UoWUrgIkf7o1iAuwzY2dg578uAAP0ejKuI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kyakO0MW9FQa0Lg2MvF3LD5WSeu1lA+LenfZolb6E18+9XNtbA18GV3hJFtXJDI3f
+	 Zj6rLM0eHfl5Vch+Vvp+Y2jqHCeZe5Jg1K/znMJTu4rG8Mxeez+ZeioTCgJeO6p1Uh
+	 YPG4Tu9nE50Ia4hvQv7ZuQCoRWmbxesmQnDcrYxU3G5j85YmotfSr+JgN7febQWxVn
+	 P9ZxyNifaiQeFp+34gv/bC+EsjrXCYzIVWSDpW7OQYJWdwdTjc1Lk+amerUMc8dHVN
+	 Xo+VHZsIN+Gx60FUAltWYRobQjdPO7Ll0gtDGDYQRDNYKDgRMHy17Lan1+ske2emAy
+	 YCup7Bai9dC1g==
+Date: Sun, 29 Nov 2026 12:05:04 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Alexander Graf <graf@amazon.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Matlack <dmatlack@google.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org
+Subject: Re: [PATCH 6/6] kho: don't reference subtree blobs as FDTs
+Message-ID: <awv40OGAMkYtlFdZ@kernel.org>
+References: <20261127122536.3708770-1-pratyush@kernel.org>
+ <20261127122536.3708770-7-pratyush@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,9 +62,42 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127122536.3708770-7-pratyush@kernel.org>
 
-Sashiko has reviewed this 8-patch series and found no issues.
+On Fri, Nov 27, 2026 at 12:25:32PM +0000, Pratyush Yadav wrote:
+> From: "Pratyush Yadav (Google)" <pratyush@kernel.org>
+> 
+> KHO started out with using FDT for all subtrees. This is why debugfs
+> used "sub_fdts" as the directory name and in the code. Since then, KHO
+> subtrees started also using raw C structs for serialization. Commit
+> 4916ae386760 ("kho: rename fdt parameter to blob in
+> kho_add/remove_subtree()") updated some of the code to match this
+> reality.
+> 
+> Still, references to sub FDTs were left around. The data structure to
+> track the blobs is still called fdt_debugfs, the list of blobs is called
+> "fdt_list", and most importantly, the subdirectory holding them in
+> debugfs is called "sub_fdts".
+> 
+> Update all this to use blob in the naming.
+> 
+> The only functional change is the rename of the debugfs subdirectory
+> from "sub_fdts" to "sub_blobs". Everything else is a pure rename.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129085612.2226=
-6-1-jackwallner@gmail.com
+Without FDT 'sub' does not really have a meaning. And I feel like 'blob' is
+to vague.
+
+Maybe 'payloads'?
+ 
+> Signed-off-by: Pratyush Yadav (Google) <pratyush@kernel.org>
+> ---
+>  kernel/liveupdate/kho_debugfs.c  | 50 ++++++++++++++++----------------
+>  kernel/liveupdate/kho_internal.h |  4 +--
+>  2 files changed, 27 insertions(+), 27 deletions(-)
+
+-- 
+Sincerely yours,
+Mike.
