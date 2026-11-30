@@ -1,122 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796037766;
-	b=QFt81j70AFPkj3amGsCuWDIru4wjiv1ajZidtTrvsQucF3fFVFozlhekoJcKWJzSs0Ii
-	 GmbSjIzNGkbgJ8gWQUHWSqOOZyp81qJKMGlt3zlxjN6JWUxMOTXPvR3wD5ateuHe9l4dE
-	 GHEA4yPui/FE5wQ0ZvN6AcS0VoDvcpyKbLn6zz8WlG5SiCLBGFmeZdGeGMVRxn3B9WitT
-	 eZnI9g7NGA/6vTCmyjHecLMy7ympP3Z4H3ScekKuS1+c7Uhy5nbUAUM2RS2iuAYsYlxr3
-	 hweq3FBfXUmQK+srHhlDGeTvLZXSm+qbnfdmNzKfKm+JxYhrh9uU4APyWWrLU9IURhg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037766;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LWL6VdTm03uhnR45t3/kV6dfzsTaSmgG2LdtjpT1jnQ=;
-	b=UXdOxccDLr9CbcFNPqiMTOthVF9A4I/mYmTX2NgwmTHLdCF1outlRwCxycrkuK7qFx5K
-	 qlVjxdvW8cqGrSXMzVTB/yDaWYmOZDbKIhmlZl1BYsPqOb7/7DY5DEIUVcNP83Il16YEP
-	 ghzQCDp42C9MoiFBF/nVGxAEv/CU2JFXp4o6iQOCU4xogfu74fWS7bi62WacKaIsUEae9
-	 HWrxsmRRjSWZIXCF8DpnOSTsWlAsH+1QaXL0X0BfSYUi+Jlcme32gzSc17End/iRqnWpU
-	 y5aG7kusJFQeNqrTxS4KXTkis3B6W2XKz/nWN9dMi+M0oDo/Is3dOSdykb8HnZSBq0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pL9TtKUV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Nx/C+MLW";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796039750;
+	b=uSz1K2WSelyRujPaUdaTt5PtcPHYTimuQNi0Hl1aVA+TkHTpYeIlno5+v4YCCj5jiKeC
+	 UtrRJDUZIKUTH9GAy+oHHeueTt48zVGWixhE4kAE17SxT7vurUEbsTWcKyxKg7tECojDE
+	 VzTdi/kG85ZGPj5BDNQM0cDfCItuUvjaqCVh7vjniv9/Pkpvr8ONoYyo6hj+L1yGuaFrZ
+	 IT4+HxrF2RFzCk+D9aJD5fw/Pu3197DRwvEdwP0qJlmU/yxCQDnqrJPILFpqTBY1hzE3N
+	 9dUgsLOYxEcJndyZDxHDbWuGhhulbQJOcd0rb3sTfpYyzZu92XGB47YsHJzn1BKynxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039750;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type:
+	 Content-ID;
+	bh=V2SXhlqA0yy+LVoMTLg85MK6Wd+sRw8Vbw8iS1YHuoc=;
+	b=lvhMFIz3PpDXKmJ8NwU+K6YFus02nH1vjQ+vUJGzvMIi6R3tfzYjILYh04sLdYM2cFyW
+	 6JuIjn8+Jxje/muQWa4ycvwqRPKEdJ/w1+7LjoeSF8X6fLUomY2GTzKJ6tYTX/7fJ3GM2
+	 oK1BJolbAkSIwYrezHGJ9nc3MrLSzk7AKuTnuo1Gt96lkkE2YnRFk2YUopaR9sxALlgHz
+	 5Al2En8XOXzPLTb8D3ggmj0HvD2OHIrCpFxRdFBEn/9Ii+DXBojq1kSvt1X6g38blziE3
+	 ROP/uJU7KQyfreN+3DLVd+sfbuHWAjHJCTLJDXl7A9WiItkSSZQ4psixrxfJ7GmMQWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="i/pKBf2E";
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F48606A31C
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 11:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F48606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E01606A31C
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 11:55:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E01606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pL9TtKUV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Nx/C+MLW
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Uxn12003997
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 11:22:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	LWL6VdTm03uhnR45t3/kV6dfzsTaSmgG2LdtjpT1jnQ=; b=pL9TtKUVbn1uUR2H
-	7zvtCT7Pe1Rgpk0JNmqyaRS+Tx3PHb8oteDrtiWKvIUJSNhkOPc7ims67cWogEBM
-	oYQYgD9t3IE1pLgdMLKy9kFHU5bbCrXAj79m+ibmCFDcQ2cJ7MTks3StXeRbRuFA
-	Jb7jR2YEaIdhRnBq02bwa3e+9pmJafnDBuBpC5mF8n+KE9VeZFPV8CNRwTmqBzYu
-	LFKIO/iUdLlDB2OhZ8KqsIkTR2R1DNb2+x59LgNjH1UxnZThjpsMabAMZ+a6Z1Ki
-	obqpeamKn/4JhYJ/PtfKcqHGQmU2EcYwhGTzsllQs7H/W4RJBfYecZmMtpserh9L
-	3sLmMg==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9477h2vc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 11:22:45 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8d3a6306dadso1628977b3a.3
-        for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 03:22:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796037764; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pHzt0epQ1MfOqyxBPF79CEfKysZYhY8L2D9I8natR1HpETaNvgOedXYV/OjaBnzhAS
-         Rqd5nnEXffIx3GAs2CVuvtSmWmB+0UtjByahWRqhZXWVj3L8AjiO5sgaEseboZUdLApq
-         7EUYIUFJR8287DY66p0U8I7CaX+CvCJVdSf0lw31/EB7pvreE3ghlIEsrP5hTijKOiQt
-         McM7Lck/GoK8EqqOpD94h/QW0WDvxaAAYfSt5VEts9+2s8ddwchvzvJDAcrAhhrVtebR
-         m0keHbzbdfa2P6Cr88eJnmQMkG4kukNpqhjnW6uVjnOXODfi8gzXiAMABknUquyzV9ME
-         uA1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LWL6VdTm03uhnR45t3/kV6dfzsTaSmgG2LdtjpT1jnQ=;
-        fh=GIoPdzt5IhNduh2/yWcl7/doxdMHMRdRy2cl1z4s0Kc=;
-        b=AIlDQgKJXX2IxTFsmiOsAsHg2+irzm08KEDzkFQuTDesU4gWvvBiqRyasRC2r2NAON
-         95Rx4JV94pwzcF8n8E/K0CAW2thyJWe21eAm1hvcIQ/0i9KnLENHJbe6sIVr1E2D5SW6
-         PJYthZvE0hs+al7/ojnYfe8OEPaeaEuWurdLdBFJPnaiEGL9L88SzW5P8kY2K9YOUeTe
-         cjK+gZ65L0dCd6E5mAnzevC22fWFhNqET8QOsfzVkMZym3LvPX5ZPU14n1+T/pOY4RsP
-         HwSK+Y/23poFtI8jm4pM5hSHGcn6Y0One4hRBftGDs4RC55Mw2DbrV8F1FBOu7s18JLh
-         p6Iw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i/pKBf2E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796037764; x=1796642564; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LWL6VdTm03uhnR45t3/kV6dfzsTaSmgG2LdtjpT1jnQ=;
-        b=Nx/C+MLWXqB+xBkEKWs31gengBgJC6ECMmm5zvpBMhHY3Xc8ASF3zWYG+myLroDgpY
-         ziL7Aa9FESSVs2q4e/5xBpk6XCiwjTLABQUZtQGyz1EWqbfBh9qbFfnSofn/DAs90z9U
-         rYFvmqhWK8lDz1qGhFddRNEchPFnU5rqGASs5Y/euOEgAWKP83Ca7U8d9Ng6hn0yDM49
-         x/7J7Kg1OBCOSfNv4p1HgIjBhZmeakAn4P80D41VXvdaeaOJX+ZTKlBwVQrf/JaENRQv
-         /I2kjN8HEkN0WIRYa7LbSkgUZXGQ2ps4q+mEK3+SkmaAH8yt5O4yJpqvZXiDRdGN7cZ7
-         /sAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796037764; x=1796642564;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LWL6VdTm03uhnR45t3/kV6dfzsTaSmgG2LdtjpT1jnQ=;
-        b=2t10nnneAxrV1TOhrEo9EyQFcXHRQQZJ97mutSkYV93icoi+pLmH7DMa/iQ64QHyJD
-         fuWik7qHBS0pbvF3j8Q/siH/mrZhGb/f4qLudx6vA34D5ytPtekDAjrursGt2/44Q2lD
-         /zyMxaW7ak8VQLvgFzM31Rcvr7Wzutd8PbLqVTZWhdm1XYEIqTbPi01Ho+qRGKfgJ0Ai
-         Hfjot4LHvZydr0E+EH/ZLbonswgblKCIZMwtaOi6Pqb+fhHp4dWnBK2Gc5XgFDAvc3mF
-         VkMjyAzP62BE1u327ROTN8+k3B5XOgiuDdwwvG/YA8jCmeMi6l8UBZgFtQRJEwxjl1LD
-         pChQ==
-X-Gm-Message-State: APuU4Z8bA82hmmN+pu0MalG+01EtrqYO34UmtsFrmWJaqvcdDpfwc2d1
-	xAurCtjDOBgkQS4DfBrv7pTra+PDeUJiEcq7Ake8nnPD3K83n2VaupvrPgVNl+bN/vlDDXNfXNw
-	/3YujAstgJmOUBK69Pvml5qq8xjHlkBhOEtZbHgz+tfvpxW2hSH3ik7T7uNQi3R5Qe7mw9iwsL9
-	aCn50P+amHcHM1CTy6niaQPQlcJeDR4wIkSIZjwg==
-X-Gm-Gg: AZFdTZc/6EkCt4yLWf78ibE0VdU9PsEF1REs9QxeO7vb9rg2jEczO54cJDOkkUfSO8F
-	Na0yrk/a9zeeHbMzs5lZ+QnzoueMKVebtGTMV35MuGGX4LX2yKUeNj1g3pyUlUEAM9HPln7pOtv
-	pFe3goM9OqYZPTu9quscoOsBrScNn0Tz9EhVVcui05dlGU+bbLHQLxyRMIeA==
-X-Received: by 2002:a05:6a00:852:b0:89f:7ed5:865c with SMTP id d2e1a72fcca58-8c87bacc478mr30508762b3a.9.1796037763927;
-        Mon, 30 Nov 2026 03:22:43 -0800 (PST)
-X-Received: by 2002:a05:6a00:852:b0:89f:7ed5:865c with SMTP id
- d2e1a72fcca58-8c87bacc478mr30508742b3a.9.1796037763466; Mon, 30 Nov 2026
- 03:22:43 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796039749; x=1827575749;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version:content-id;
+  bh=V2SXhlqA0yy+LVoMTLg85MK6Wd+sRw8Vbw8iS1YHuoc=;
+  b=i/pKBf2Eakwk4/aT5NwdLzdC6RZ1CucmQkG4ajcAjzycFHzZ3b7S6RXR
+   uFpUvLGOK53sOVfaOMaL59Go2VdE5FjKjgw9s76XBISqcJe65ISNxhZdG
+   Qaxr+kTIrID9HGRKEnAQ5uRiAN6XzGg4mi/18K95LpKFhnBfcCLoOcCUF
+   CkqSGxiBveGBofOIyC9RMzHDXLSMHWYeQeOXNvIUSDArDKWxuHjhErVAv
+   RsvrtUTpl+BgqgI488lKH/DgxSVzRpUsp0r2eAJylCxf5F0T80EBhD5ct
+   ZxKEO+I1+9x+hHtx41qyS0OZgkzjvY0jHuzfBmpEJeEr9S67jmpYq0HnN
+   g==;
+X-CSE-ConnectionGUID: 8bzjSAF/S4GK1NLlEuOw+g==
+X-CSE-MsgGUID: FHExm1UBTCWxf7jWpB5TWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4747124"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4747124"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:55:48 -0800
+X-CSE-ConnectionGUID: dLPnkJfGQeqmfUiG0Qgrxg==
+X-CSE-MsgGUID: 6cuiMvx8R/W+KHrJPHsYPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13519376"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.112])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:55:46 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 30 Nov 2026 13:55:43 +0200 (EET)
+To: bjorn@helgaas.com, Mario Limonciello <mario.limonciello@amd.com>
+cc: linux-pci@vger.kernel.org
+Subject: Re: Fwd: [Bug 222345] New: [REGRESSION] PCI: bridge window sized as
+ plain sum of children loses NVMe/NIC/GPU behind chipset bridge on X670E
+ (6.12 OK, 7.3 broken)
+In-Reply-To: <CABhMZUW75FuU4cYQ8qeWYv-An2_gi+gysb2UwRaSrEkMrzrtNQ@mail.gmail.com>
+Message-ID: <577d5815-afd4-7a59-b883-ff8a968ed62f@linux.intel.com>
+References: <bug-222345-41252@https.bugzilla.kernel.org/> <CABhMZUW75FuU4cYQ8qeWYv-An2_gi+gysb2UwRaSrEkMrzrtNQ@mail.gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -126,89 +80,314 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109210714.3862-1-ilpo.jarvinen@linux.intel.com> <20261109210714.3862-7-ilpo.jarvinen@linux.intel.com>
-In-Reply-To: <20261109210714.3862-7-ilpo.jarvinen@linux.intel.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 12:22:32 +0100
-X-Gm-Features: Aa3M54qOMYDN1jpMstqGRUsDch8quc-VFKjnPxBmkcq1moQXVU-3OdgDx-gP900
-Message-ID: <CAPx+jO8zsRQ4usGMQX4JSRopVmuDO4AA4hMNpeB96Gi8bJvhZg@mail.gmail.com>
-Subject: Re: [PATCH 06/11] mmc: sdricoh_cs: Depend on CARDBUS
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-        "Maciej W. Rozycki" <macro@orcam.me.uk>, Ulf Hansson <ulfh@kernel.org>,
-        linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Sascha Sommer <saschasommer@freenet.de>,
-        Dominik Brodowski <linux@dominikbrodowski.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: Nvle1Y0xhjCa4xG0heo_CzCtbt_SsFKG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0NSBTYWx0ZWRfX8EuVKH2fJjCv
- dPcZB5vx81aENNaWytpZYJX0cLuIgtmRvR6bx9Eswpu5w8sMywzKxaoFPCxQm9X9Vb3qYy60JVr
- ZXadYqO/sqfOyJpJEpon7+MbssaZRvI=
-X-Proofpoint-GUID: Nvle1Y0xhjCa4xG0heo_CzCtbt_SsFKG
-X-Authority-Analysis: v=2.4 cv=CN6/zhrD c=1 sm=1 tr=0 ts=6b0d5c85 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=QyXUC8HyAAAA:8 a=VwQbUJbxAAAA:8 a=b3QJYkDzAAAA:8
- a=qERSdpVT5wi8nVa4vgcA:9 a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
- a=ZYrClHXAzI6hOjfCDBRe:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0NSBTYWx0ZWRfXxzf2hiLkfDtB
- lygiKACV6TCHI+TmYfebcMV4pLUtOEFe+mrchQP1CUj4/1+58t2/z0ilmupwwtjA1QohDuXI7Gy
- x7EeDJJ2VO9Ctp1TBMdy6YtoW9u0g9kH1vhkQ+YBMZ5eJKAjiB79hjtbewNsPvtYOtQdwFiRSV6
- F5d7cd3T1MFFGeLWtIdUpdGTn2C4LP6shBtXdLLB1pY0490Kjlno8s3Wjt9eZ87U7id/utkieRm
- kwWhELiYPmo3kuXDXM8bQWunilstyFOELuvij1EVN1Yv2TY2hPhxzhvJeWAdE4Q3rdGtxROG7I/
- RpVO/Q7CSbRV4p3ku/rJYFSTxzvWVTJ1D95A9H+VQP3CMvholKe8zTvjCYDulXTqbYd4xcRcAzi
- lzERSSXsHf3OnXbGFmbMt8m5i/wWLKbZEHjwoFfur3tGtEmxrQdaJjRS3MAhf6UQOLjWdjtupqM
- 3+C6sdUN8eZy5LNTZjA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 priorityscore=1501 spamscore=0 malwarescore=0
- clxscore=1015 suspectscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300045
+Content-Type: multipart/mixed; BOUNDARY="8323328-1945347051-1796039051=:21476"
+Content-ID: <14ec41a4-32d2-b189-4f09-9effde185896@linux.intel.com>
 
-On Mon, Nov 9, 2026 at 10:08=E2=80=AFPM Ilpo J=C3=A4rvinen
-<ilpo.jarvinen@linux.intel.com> wrote:
->
-> sdricoh_cs accesses the SD controller through the PCI device of the
-> Ricoh RL5C476 CardBus bridge. An upcoming change makes the PCI core
-> ignore CardBus bridges when CONFIG_CARDBUS is not set, so the driver
-> would no longer find the controller.
->
-> Make MMC_SDRICOH_CS depend on CARDBUS.
->
-> Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Acked-by: Ulf Hansson <ulfh@kernel.org>
+--8323328-1945347051-1796039051=:21476
+Content-Type: text/plain; CHARSET=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-ID: <9b572031-e6f6-605d-b04c-437cb7f7f7cc@linux.intel.com>
 
-Kind regards
-Uffe
+On Sun, 29 Nov 2026, Bjorn Helgaas wrote:
 
-> ---
-> Cc: Ulf Hansson <ulfh@kernel.org>
-> Cc: Sascha Sommer <saschasommer@freenet.de>
-> Cc: Dominik Brodowski <linux@dominikbrodowski.net>
-> Cc: linux-mmc@vger.kernel.org
->
->  drivers/mmc/host/Kconfig | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/mmc/host/Kconfig b/drivers/mmc/host/Kconfig
-> index 79bfc425e7c7..6b18b66c10b4 100644
-> --- a/drivers/mmc/host/Kconfig
-> +++ b/drivers/mmc/host/Kconfig
-> @@ -692,7 +692,7 @@ config MMC_SPI
->
->  config MMC_SDRICOH_CS
->         tristate "MMC/SD driver for Ricoh Bay1Controllers"
-> -       depends on PCI && PCMCIA
-> +       depends on PCI && PCMCIA && CARDBUS
->         help
->           Say Y here if your Notebook reports a Ricoh Bay1Controller PCMC=
-IA
->           card whenever you insert a MMC or SD card into the card slot.
-> --
-> 2.47.3
->
+> [reporter in bcc]
+>=20
+> Reporter believes this regression is caused by 3958bf16e2fe ("PCI:
+> Stop over-estimating bridge window size")
+
+=2E..Reporter also seems to have found out the in-flight resource placement=
+=20
+fix & generalizaion series (or a part of it, to be more precise) already=20
+solves the problem.
+
+=2E..And that series seems stalled because of the quirk investigation=20
+doesn't seem to make that much progress.
+
+> ---------- Forwarded message ---------
+> From: <bugzilla-daemon@kernel.org>
+> Date: Sat, Nov 28, 2026 at 9:04=E2=80=AFPM
+> Subject: [Bug 222345] New: [REGRESSION] PCI: bridge window sized as
+> plain sum of children loses NVMe/NIC/GPU behind chipset bridge on
+> X670E (6.12 OK, 7.3 broken)
+> To: <bjorn@helgaas.com>
+>=20
+>=20
+> https://bugzilla.kernel.org/show_bug.cgi?id=3D222345
+>=20
+>             Bug ID: 222345
+>            Summary: [REGRESSION] PCI: bridge window sized as plain sum of
+>                     children loses NVMe/NIC/GPU behind chipset bridge on
+>                     X670E (6.12 OK, 7.3 broken)
+>            Product: Drivers
+>            Version: 2.5
+>           Hardware: All
+>                 OS: Linux
+>             Status: NEW
+>           Severity: blocking
+>           Priority: P3
+>          Component: PCI
+>           Assignee: drivers_pci@kernel-bugs.osdl.org
+>           Reporter: bloodviri@gmail.com
+>         Regression: No
+>=20
+> Created attachment 311619
+>   --> https://bugzilla.kernel.org/attachment.cgi?id=3D311619&action=3Dedi=
+t
+> dmesg logs for the X670E PCI bridge window regression (broken, pci=3Dreal=
+loc,
+> acpi_enforce_resources=3Dlax, v5-gap-fixed) plus the diagnostic patch and=
+ full
+> report text; see README.txt inside the archive
+>=20
+> Summary
+> -------
+>=20
+> Since the bridge window sizing change in 3958bf16e2fe ("PCI: Stop
+> over-estimating bridge window size"), the memory window of root port
+> 0000:00:02.1 on this X670E system is sized to exactly the sum of its
+> child windows (41 MiB) instead of being rounded up to the head
+> alignment (56 MiB on 6.12).  The second child branch (04:08.0, which
+> carries GPU4, a network controller, the root NVMe, USB 3.2 and SATA)
+> then no longer fits and all devices below it fail to get resources.
+> On 6.12.117 the same topology works.
+>=20
+> The 41 MiB window is exactly the sum of the two child windows, so the
+> allocation succeeds only if the children can be packed back to back.
+> At least one child is a composite (non power of two) window, so that
+> packing is not always possible, and the window is not grown by any gap.
+>=20
+> Environment
+> -----------
+>=20
+>   Mainboard:  AMD X670E chipset, Ryzen 9 7900X
+>   GPUs:       4 x NVIDIA RTX 3090
+>   Distro:     Manjaro, kernel 7.3.4-3-MANJARO (vanilla 7.3.4)
+>   Working:    6.12.117, same machine, same BIOS settings
+>=20
+> PCI topology (relevant part):
+>=20
+>   0000:00:02.1  root port
+>     0000:03:00.0  bridge
+>       0000:04:00.0  bridge -> GPU3
+>       0000:04:08.0  bridge -> GPU4, NIC, NVMe (Samsung 980 PRO, root
+>                     filesystem), USB 3.2 xHCI, SATA AHCI
+>=20
+> Observed behaviour (7.3.4)
+> ---------------------------
+>=20
+>   pci 0000:00:02.1: bridge window [mem 0xd8000000-0xdb4fffff]: can't clai=
+m;
+> address conflict with AMDIF031:00 [mem 0xd9200000-0xd9200fff]
+>   pci 0000:00:02.1: bridge window [mem 0xf2000000-0xf48fffff]: assigned
+>   pci 0000:04:08.0: bridge window [mem size 0x01500000]: can't assign; no=
+ space
+>   pci 0000:0b:00.0: BAR 0 [mem size 0x00004000 64bit]: can't assign; no s=
+pace
+>   nvme 0000:0b:00.0: error -ENODEV: probe failed
+>=20
+>   The window at 0xf2000000 is 0x02900000 (41 MiB).  The child window
+>   of 04:08.0 needs 0x01500000 (21 MiB).
+>=20
+> Expected behaviour (6.12.117, same machine)
+> -------------------------------------------
+>=20
+>   pci 0000:00:02.1: bridge window [mem 0xf2000000-0xf57fffff]: assigned
+>=20
+>   i.e. 0x03800000 (56 MiB).  All four GPUs, the NVMe, the NIC, USB and
+>   SATA get resources and the system boots normally.
+>=20
+> The "can't claim; address conflict with AMDIF031:00" line is also
+> present on 6.12 and is non-fatal there (firmware SSDT declares a
+> Memory32Fixed _CRS inside the firmware-assigned window).  The
+> regression is in the re-assignment step that follows, not in the
+> conflict itself.
+>=20
+> Suspected cause
+> ---------------
+>=20
+> drivers/pci/setup-bus.c, pbus_size_mem() in 7.3.4:
+>=20
+>         win_align =3D pci_min_window_alignment(bus, b_res->flags);
+>         min_align =3D calculate_head_align(aligns, max_order);
+>         min_align =3D max(min_align, win_align);
+>         size0 =3D calculate_memsize(size, realloc_head ? 0 : add_size,
+>                                   0, win_align);
+>         ...
+>         resource_set_range(b_res, min_align, size0);
+>=20
+> The window *start* is aligned to min_align (head alignment), but the
+> window *size* is only aligned to win_align, which is 1 MiB.
+
+This is intentional.
+
+The alignment here only makes sure we don't violate PCI spec / arch window=
+=20
+granularity (usually 1M). Sizing is complex and cannot really be=20
+translated easily into since alignment rule like this without resulting=20
+major overestimation space required (which would bring back a number of=20
+problems that have been fixed by in this area over the last 3 years).=20
+Thus, I added the separate gap calculator in the fix series you seem to=20
+have found out.
+
+>  Up to
+> 3958bf16e2fe the size was passed min_align:
+>=20
+>         -       size0 =3D calculate_memsize(size, min_size, 0, 0, old_siz=
+e,
+> min_align);
+>         +       size0 =3D calculate_memsize(size, min_size, 0, 0, old_siz=
+e,
+> win_align);
+>=20
+> so the room needed to place children that cannot be packed gaplessly
+> is no longer reserved.  Here that room is 41 MiB -> 56 MiB.
+>=20
+> calculate_head_align() (introduced by bc75c8e50711, "PCI: Rewrite
+> bridge window head alignment function") guarantees a gapless layout
+> only when the children can be placed back to back in decreasing
+> alignment order.  At least one child window on bus 03 (04:08.0, 21 MiB)
+> is a composite size, so back-to-back placement is not possible and the
+> window needs an explicit gap.  The window size is not grown by such a
+> gap, so the second child is left without space.
+>=20
+> Verification of the diagnosis
+> -----------------------------
+>=20
+> Passing min_align instead of win_align to both calculate_memsize()
+> calls in pbus_size_mem() (i.e. restoring the 6.12 argument) and
+> rebuilding 7.3.4 makes the root port window 96 MiB; every device below
+> it, and all four GPUs, get resources and the system boots.  This is
+> only a diagnostic, not a proposed upstream fix, because padding the
+> window up to min_align can waste a lot of address space when min_align
+> is large.
+>=20
+> Already tried, no effect
+> ------------------------
+>=20
+>   pci=3Drealloc, pci=3Dnocrs, pci=3Dbig_root_window,
+>   acpi_enforce_resources=3Dlax, module_blacklist=3Dgpio_amdpt,
+>   Above 4G decoding on/off, ReBAR on/off.
+>=20
+> Related reports and current upstream state
+> ------------------------------------------
+>=20
+> I could not find an existing report for this exact setup.  The closest
+> ones are:
+>=20
+>   https://bugzilla.kernel.org/show_bug.cgi?id=3D221493
+>     X870E, same AMDIF031 conflict at 00:02.1, 6.12 OK / 6.18 broken.
+>     Resolved as CODE_FIX by the 10-patch series whose central patch is
+>     9036bd0efcb6 ("PCI: Align head space better").  Note that 7.3.4
+>     already contains that fix, so this is a further case that the
+>     head-space relocation does not cover: the window itself is too
+>     small, and relocating the remainder inside it cannot help.
+>=20
+>   https://bugzilla.kernel.org/show_bug.cgi?id=3D221205
+>     "pci=3Drealloc fails on 6.18.16 and 6.19.6", traced to
+>     3958bf16e2fe as well.
+>=20
+>=20
+> https://lore.kernel.org/linux-pci/a5f23340-2b84-4734-be11-f5a97c188195@ap=
+p.fastmail.com/
+>     [REGRESSION] amdgpu with Thunderbolt eGPU bracket fails since new
+>     bridge window alignment calculation code, bisected to 3958bf16e2fe
+>     (b855d99 in 6.18.y).
+>=20
+>   https://lore.kernel.org/linux-pci/20261108015109.65207-1-doug@calobrisi=
+=2Ecom/
+>     Test of "[PATCH v5 00/14] PCI: Resource placement algorithm fixes"
+>     on v7.4-rc1 with four R9700s and two RTX 3090s: unpatched, the
+>     switch window is sized as the plain sum of its child windows and
+>     GPUs lose BARs; with v5 everything is assigned.
+>=20
+> Mainline as of v7.4-rc4 (drivers/pci/setup-bus.c is byte-identical to
+> v7.3.4 here) still passes win_align, so the window is still sized as
+> the plain sum.  The fix appears to be patch 13/14 of the v5 series,
+> "PCI: Fix composite resource sizing" (Fixes: 9036bd0efcb6), which adds
+> a gap to the window size returned by pbus_size_mem() (__pbus_size_mem()
+> after the refactoring done earlier in that series):
+>=20
+>         -       return ALIGN(max(winsize, min_size), win_align);
+>         +       return ALIGN(max(winsize + gap, min_size), win_align);
+>=20
+> Series and patch (links):
+>=20
+>   [PATCH v5 00/14] PCI: Resource placement algorithm fixes
+>   Ilpo J=C3=A4rvinen, 2026-11-06
+>=20
+> https://lore.kernel.org/linux-pci/20261106134341.39493-1-ilpo.jarvinen@li=
+nux.intel.com/
+>=20
+>   [PATCH v5 13/14] PCI: Fix composite resource sizing
+>=20
+> https://lore.kernel.org/linux-pci/20261106134341.39493-14-ilpo.jarvinen@l=
+inux.intel.com/
+>=20
+>   (mirror, if the above is unreachable:
+>=20
+> https://lore-kernel.gnuweeb.org/linux-pci/20261106134341.39493-14-ilpo.ja=
+rvinen@linux.intel.com/raw
+> )
+>=20
+> Question
+> --------
+>=20
+> Is the failure above the case that "PCI: Fix composite resource
+> sizing" is meant to cover?
+>=20
+> Test result
+> -----------
+>=20
+> I backported the gap calculation of patch 13/14
+> (https://lore.kernel.org/linux-pci/20261106134341.39493-14-ilpo.jarvinen@=
+linux.intel.com/)
+> to the pre-refactoring shape of pbus_size_mem() as found in v7.3.4 (the
+> series itself does not apply there because __pbus_size_mem() only exists
+> after patches 10-12 of the series).  With that change alone on top of
+> v7.3.4:
+>=20
+>   pci 0000:00:02.1: bridge window [mem 0x40000000-0x452fffff]: assigned
+>=20
+>   i.e. 0x05300000 (83 MiB) instead of 41 MiB, and everything below it
+>   is assigned:
+>=20
+>   pci 0000:04:08.0: bridge window [mem 0x41c00000-0x43ffffff]: assigned
+>   pci 0000:0b:00.0: BAR 0 [mem 0x41d00000-0x41d03fff 64bit]: assigned
+>   nvme nvme1: pci function 0000:0b:00.0        (no -ENODEV)
+>=20
+>   All four RTX 3090s enumerate, all three NVMe SSDs probe, the system
+>   boots to a working desktop.  The window is 83 MiB, i.e. smaller than
+>   the 96 MiB obtained by reverting to the pre-3958bf16e2fe argument,
+>   which confirms that the gap is sized to the actual packing loss
+>   rather than rounded up to min_align.
+>=20
+> So the v5 approach fixes this case.  I am happy to test the actual v5
+> series on this machine (4 x RTX 3090 behind a chipset bridge, root
+> NVMe on the affected branch) and report back with a Tested-by if it
+> holds.
+
+So it helped. ...I don't know why you only took a single patch and didn't=
+=20
+test the whole series. The full series would have likely applied cleanly=20
+on top of 7.3.4. ;-)
+
+The gap calculation is expected to help multi-GPU setups. But without the=
+=20
+other patches, the placement may still find dead-ends in some cases=20
+(though it often works on its own because of the existing remainder=20
+logic).
+
+> If not, I can provide full dmesg with dyndbg=3D"file drivers/pci/*.c +p"
+> and /proc/iomem for both 6.12.117 and 7.3.4.
+
+I don't think logs are needed because v5 series solves the issue for you.=
+=20
+Unfortunately, the series seems stalled so I don't know when it ends up=20
+into mainline.
+
+--=20
+ i.
+--8323328-1945347051-1796039051=:21476--
