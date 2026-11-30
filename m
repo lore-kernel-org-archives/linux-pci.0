@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016301;
-	b=Uy+qsQUWmyVcYuQ8m3l5NOi9bEEck+oiKtErd0RVgpGls3LRlDz+m8iz6dYgxBeho3M3
-	 jx83G3J0rw6TaT/7DJObZ7HwM/aZ9sguPLeyh4PPFZk/7hAoid1mW0ZIuU90Qp6vastF5
-	 wFlAPHHgJLoGLI+FVlPIQsfwQAa3T6iLKjWvzoLBiCS9rudOmrlDmyKQ2dDPTKJD8o8K7
-	 MwoxozUBa5HOkU1AofAA398beZekQB+CWC5ENVe9fwwYVFs4ne7HV/5FPfnj9QHgYUe8y
-	 YEQhHx/trkzv00LV4MT9bKoSIvRZTDXRkgrvIHLQgZEAoWo8NybfLw+aWUaaB29SWiQ==
+	t=1796016314;
+	b=OhPkkyBjvF+hvgIHgGI7qFjYypLFzss8ArHlBAOEUP04g8VgZFAKjtgSRDJUcpZUixzE
+	 tePfNPFpWYpGBY/mXhNc14kcB4d40ovrOnMaZBaCWDHY0QK44NJfG/XqQ+FBTbO/lA78S
+	 IG6+1fZYd1lttXzX9reAFgO+scpRpli3a5lSnm29owlhXQqDZeDJZ2blw96ejM4+5sBpW
+	 isptvb8IReYCHczCDwemuIYsPyDhhG0SuSNDXIEe1tgzgo96GeaoKMvH+v/SzKjakGn2E
+	 f9xJlzIuM1cGzefrwwv8BUEFH0q4JzIHP3r90KVOY4g4LCSPbFZPURuYpXduwLd3qeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7pBLsvmBD8o0izWrQTmYkFxkwUYlJGByLWXIVZ3MBu0=;
-	b=QRSFEC2zNy4kXEjT67Do0RQOHYXJeAoqwDNpM1Dt+6hUSggAZMCAe3qP0aFtWNAj2Crq
-	 nht231GBwcBozWuXBZmk+TfrSIkraic/1i5wW4PKIUCsndK23hViBlqMysuBuB5OzCeJV
-	 E/pyXl5DH8gdBU8Y/BvrgwVZUkoSQgexGfkdwY7mkKteYUXYk0HAKSINwhdenyNfcB4Pd
-	 7QGvU7r6BFPyPfg1FxOBSUhwOEy8/qn2R590mZK9nVRPiKT95Y+0G/NxxjbvgSTZb4XB3
-	 mN6JlwF9i9FogLdHGTsmW/GlW6mRwlRMC4aI8Bz+LmM55afi5ZNQgLc33XTB1+CdlqQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=g6VEHF1N7l8hCLQ1KB9y5lKLcpcZWuE4Ev8wXwi34ZY=;
+	b=mm5sxYMVSvWTcTHw82KoXXeHZdChYdeY4Sf20IQk110px+8P6mOJP4xLeqEzsuuZl646
+	 o0osJrddFQ/HgWiWE5ITe2/9H7rzbGlPQJMCrQk4jKt1YuT/9+rLOFR8PAxsy4tvyjUGz
+	 +bQmEnOX4FWLvjFnKrl9ShHKp5atWCV4ezyWAz1V6FnkprG8tcfQ4RpNM31P2gzrsPq5p
+	 7FF5pVNBMfMei4tNj0UEXpdkJiHUsI1Zn0BmL1QgZvso5N/Be9GVz+QPv1zi6468iUUAb
+	 7BVf7c/jkIjs/q20m8mmUEx1xypjIHYG0e5pi3mh3abo2V1UI/JeJhp73dI3SMUExrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=K7vEfOlz;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="RA7/KuOJ";
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F08606A325;
-	Mon, 30 Nov 2026 05:25:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2F08606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D626D606A325;
+	Mon, 30 Nov 2026 05:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D626D606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=K7vEfOlz
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=RA7/KuOJ
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 2B41C411A9;
-	Mon, 30 Nov 2026 16:24:50 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 062B6411A9;
+	Mon, 30 Nov 2026 16:25:05 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016290;
+	t=1796016305;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=7pBLsvmBD8o0izWrQTmYkFxkwUYlJGByLWXIVZ3MBu0=;
-	b=K7vEfOlzy2MAjbBrw6tGDKwDj7fbVHDaJ53YA54ZglijTB/ne2jNMjQpRcmm5bmKKJQN0x
-	7Vu8UHGiIZFoflQEaQJPDCKMuZQ1xn2iK5Sxc6F18Zgwj4//1yQYRRDU5sjqjUEmac21Aw
-	pPsrZlb90vFPTsYEVeEpEpmZ014o8NeTZBD/vIQuuf2lab7XPpZ3TLrn1bK73mw0krvV7B
-	ql1ZYUIPvC4iY3jxuFuGmsIsCRnLNdpsbmRq4JSiajq3k5yJGzvAtrpXz3092VK9iaQQrf
-	2AtcoBiup89oX71Q5IYYkYUgvW9tBlRXI4Hi3/hE7L9pU55k15arej8CIhd8Hg==
-X-GPT-Reason: legitimate; the email is a technical software patch
-	for the Linux kernel, which aligns with the expected content for
-	a technical/personal mailbox; the sender's domain (d-silva.org)
-	matches the "From" header; the URLs provided (lore.kernel.org)
-	are legitimate technical infrastructure domains; there are no signs
-	of urgency, phishing, or unsolicited marketing.
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g6VEHF1N7l8hCLQ1KB9y5lKLcpcZWuE4Ev8wXwi34ZY=;
+	b=RA7/KuOJfd6SVrEXifZ0AY5nOx+eJjSPn3WWYp8whY5zgWrJBUIyIFKV5jAodpCh9nXHYJ
+	dC4GlCjzrA32F0loIckWEhZkD44qgKOEiYmc9S5Hu9AgE3Zs60JRBa157KFyXtoaVFc8L+
+	Re0ykdAEHQPyv8Vxv9GpOgBi8DFZesrBNUghJlTfU1LZJl6EeOC5pAofg6LiS1rFFymYCp
+	1UM0LhNUgJcriiltZPW2WPbJiYnSoFFnBNz6JSPotj5dnXxqBDMO8/QTcKCfBcPJJGvThS
+	DZppbfzmW1GbZRwDjjVtcoArU2XmYoPG68Ihgw7dn5H/wiI1AlxOAwA+NJONKQ==
+X-GPT-Reason: legitimate; the email is a technical patch submission
+	for a Linux kernel driver ("phy: allwinner: Add Allwinner A733 Cadence Combo PHY driver"),
+	 which is a standard personal/professional communication; the sender
+	(alastair@d-silva.org) perfectly matches the intended recipient
+	mailbox (alastair@d-silva.org), establishing a clear personal/professional
+	identity; the content is technical and non-promotional, containing
+	no phishing indicators, urgency, or suspicious links.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -77,10 +80,12 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 0/9] Add Allwinner A733 (sun60i) PCIe and Combo PHY support
-Date: Mon, 30 Nov 2026 16:24:41 +1100
-Message-ID: <20261130052450.177136-1-alastair@d-silva.org>
+Subject: [PATCH v2 2/9] phy: allwinner: Add Allwinner A733 Cadence Combo PHY driver
+Date: Mon, 30 Nov 2026 16:24:43 +1100
+Message-ID: <20261130052450.177136-3-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130052450.177136-1-alastair@d-silva.org>
+References: <20261130052450.177136-1-alastair@d-silva.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -92,92 +97,445 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add Devicetree bindings, drivers, SoC nodes, and board enablement for
-the Allwinner A733 (sun60i) Cadence Combo PHY 1 and DesignWare PCIe
-Root Complex controller.
+Add a generic PHY driver for the Allwinner A733 (sun60i) Cadence Combo
+PHY in PCIe Gen3 mode.
 
-Tested on Orange Pi 4 Pro with a Micron NVMe SSD (1344:5410) on cold
-boot and warm boot (after U-Boot pci enum):
-- PCIe Gen3 x1 (8.0 GT/s) link up
-- 9 MSI-X queues and Root Port PME/AER on legacy INTx
-- Uncached direct read (476 MB/s) and write with SHA-256 verification
-- Root filesystem booted from /dev/nvme0n1p1
-
-Radxa Cubie A7A, A7S, and A7Z board nodes match their published
-schematics and compile cleanly; they are not yet hardware-tested.
-
-Patches 5-9 depend on:
-- "[PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support"
-  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
-- "[PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support"
-  https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
-- "[PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller"
-  https://lore.kernel.org/r/20261130005242.3366676-1-alastair@d-silva.org
-
-Changes since v1:
-- Rebase onto linux-next (next-20261127) and update renamed DesignWare
-  PCIe DBI register macros.
-- Drop unused phy.h include from allwinner,sun60i-a733-combophy.yaml.
-- Depend on standalone PCK-600 power domain controller patch.
-- Enable PCIe on Orange Pi 4 Pro, Radxa Cubie A7A, A7S, and A7Z.
-- Drop deprecated Assisted-by tags.
-- Add base-commit and prerequisite-patch-id metadata.
-
-Alastair D'Silva (9):
-  dt-bindings: phy: allwinner,sun60i-a733-combophy: Add binding
-  phy: allwinner: Add Allwinner A733 Cadence Combo PHY driver
-  dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add binding
-  PCI: sunxi: Add Allwinner A733 DesignWare PCIe host controller driver
-  arm64: dts: allwinner: sun60i-a733: Add PCIe and Combo PHY nodes
-  arm64: dts: allwinner: orangepi-4-pro: Enable PCIe
-  arm64: dts: allwinner: cubie-a7a: Enable PCIe
-  arm64: dts: allwinner: cubie-a7s: Enable PCIe
-  arm64: dts: allwinner: cubie-a7z: Enable PCIe
-
- .../devicetree/bindings/mfd/syscon.yaml       |   1 +
- .../pci/allwinner,sun60i-a733-pcie.yaml       | 187 +++++++
- .../phy/allwinner,sun60i-a733-combophy.yaml   |  84 +++
- MAINTAINERS                                   |  16 +
- .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |  21 +
- .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |  21 +
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |  21 +
- .../allwinner/sun60i-a733-orangepi-4-pro.dts  |  26 +
- .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  76 +++
- drivers/pci/controller/dwc/Kconfig            |  15 +
- drivers/pci/controller/dwc/Makefile           |   1 +
- drivers/pci/controller/dwc/pcie-sunxi.c       | 505 ++++++++++++++++++
- drivers/phy/allwinner/Kconfig                 |  13 +
- drivers/phy/allwinner/Makefile                |   1 +
- drivers/phy/allwinner/phy-sun60i-combophy.c   | 372 +++++++++++++
- 15 files changed, 1360 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/pci/allwinner,sun60i-a733-pcie.yaml
- create mode 100644 Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
- create mode 100644 drivers/pci/controller/dwc/pcie-sunxi.c
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+---
+ MAINTAINERS                                 |   8 +
+ drivers/phy/allwinner/Kconfig               |  13 +
+ drivers/phy/allwinner/Makefile              |   1 +
+ drivers/phy/allwinner/phy-sun60i-combophy.c | 372 ++++++++++++++++++++
+ 4 files changed, 394 insertions(+)
  create mode 100644 drivers/phy/allwinner/phy-sun60i-combophy.c
 
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
-prerequisite-patch-id: cdfb39a40db2a16f92458a1b49ad6192e8aa69d6
-prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
-prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
-prerequisite-patch-id: b5871e4b44b9b1eb7304601cf984a646bbdbbb86
-prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
-prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
-prerequisite-patch-id: a733e6bbf6de77dd9f260e65912894fd4d97aa78
-prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
-prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
-prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
-prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
-prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
-prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
-prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
-prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
-prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
-prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
-prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
-prerequisite-patch-id: b27be6461a0725baf9c6accc3815859e4e485f17
-prerequisite-patch-id: b302709123a938272f5ddc8f88e269c0ef3e7cf3
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f2670f0547b2..30736248fd3f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -955,6 +955,14 @@ T:	git git://linuxtv.org/media.git
+ F:	Documentation/devicetree/bindings/media/allwinner,sun6i-a31-mipi-csi2.yaml
+ F:	drivers/media/platform/sunxi/sun6i-mipi-csi2/
+ 
++ALLWINNER A733 COMBO PHY DRIVER
++M:	Alastair D'Silva <alastair@d-silva.org>
++L:	linux-phy@lists.infradead.org
++L:	linux-sunxi@lists.linux.dev
++S:	Maintained
++F:	Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
++F:	drivers/phy/allwinner/phy-sun60i-combophy.c
++
+ ALLWINNER CPUFREQ DRIVER
+ M:	Yangtao Li <tiny.windzz@gmail.com>
+ L:	linux-pm@vger.kernel.org
+diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfig
+index fb584518b2d0..911d40d1e558 100644
+--- a/drivers/phy/allwinner/Kconfig
++++ b/drivers/phy/allwinner/Kconfig
+@@ -57,3 +57,16 @@ config PHY_SUN50I_USB3
+ 	  part of Allwinner H6 SoC.
+ 
+ 	  This driver controls each individual USB 2+3 host PHY combo.
++
++config PHY_SUN60I_COMBOPHY
++	tristate "Allwinner A733 (sun60i) Cadence Combo PHY driver"
++	depends on ARCH_SUNXI || COMPILE_TEST
++	depends on HAS_IOMEM && OF
++	depends on RESET_CONTROLLER
++	select GENERIC_PHY
++	select MFD_SYSCON
++	help
++	  Enable this to support the Cadence Combo PHY in the SerDes
++	  subsystem of Allwinner A733 (sun60i) SoCs. The driver
++	  configures clocks, resets, and analog tuning parameters
++	  for PCIe Gen3 operation.
+diff --git a/drivers/phy/allwinner/Makefile b/drivers/phy/allwinner/Makefile
+index bd74901a1255..483e9053bb5f 100644
+--- a/drivers/phy/allwinner/Makefile
++++ b/drivers/phy/allwinner/Makefile
+@@ -3,3 +3,4 @@ obj-$(CONFIG_PHY_SUN4I_USB)		+= phy-sun4i-usb.o
+ obj-$(CONFIG_PHY_SUN6I_MIPI_DPHY)	+= phy-sun6i-mipi-dphy.o
+ obj-$(CONFIG_PHY_SUN9I_USB)		+= phy-sun9i-usb.o
+ obj-$(CONFIG_PHY_SUN50I_USB3)		+= phy-sun50i-usb3.o
++obj-$(CONFIG_PHY_SUN60I_COMBOPHY)	+= phy-sun60i-combophy.o
+diff --git a/drivers/phy/allwinner/phy-sun60i-combophy.c b/drivers/phy/allwinner/phy-sun60i-combophy.c
+new file mode 100644
+index 000000000000..44fdb3d43849
+--- /dev/null
++++ b/drivers/phy/allwinner/phy-sun60i-combophy.c
+@@ -0,0 +1,372 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Allwinner A733 (sun60i) Cadence Combo PHY driver
++ *
++ * Copyright (c) 2026 Alastair D'Silva <alastair@d-silva.org>
++ */
++
++#include <linux/array_size.h>
++#include <linux/bitops.h>
++#include <linux/clk.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++#include <linux/reset.h>
++#include <dt-bindings/phy/phy.h>
++
++/* SerDes subsystem syscon register offsets */
++#define SERDES_PCIE_BGR_REG		0x0004
++#define SERDES_PCIE_BGR_DEASSERT	(BIT(18) | BIT(17) | BIT(16) | \
++					 BIT(1) | BIT(0))
++#define SERDES_CTRL0_REG		0x0010
++#define SERDES_CTRL0_PCIE_EN		BIT(0)
++#define SERDES_PCIE_APP_SUB_CTRL_REG	0x0020
++#define SERDES_PCIE_APP_CLK_EN		BIT(0)
++#define SERDES_CTRL1_REG		0x00f0
++#define SERDES_CTRL1_PCIE_MODE		(BIT(29) | BIT(10))
++#define SERDES_AXI2TO1_TH_REG		0x0300
++#define SERDES_AXI2TO1_TH_DEFAULT	0x00ff00ff
++#define SERDES_COMB1_PIPE_REG		0x6c44
++#define SERDES_COMB1_PIPE_PCIE_SEL	BIT(0)
++
++/* Combo PHY 1 top register offsets (within SerDes syscon) */
++#define COMBOPHY_TOP_OFFSET		0x2000
++#define COMBOPHY_LINK_RST_REG		(COMBOPHY_TOP_OFFSET + 0x0000)
++#define COMBOPHY_LINK_RST_N		BIT(0)
++#define COMBOPHY_CLK_CTRL_REG		(COMBOPHY_TOP_OFFSET + 0x0004)
++#define COMBOPHY_CLK_REF_EN		(BIT(28) | BIT(24) | BIT(20) | BIT(0))
++#define COMBOPHY_LANE0_RST_REG		(COMBOPHY_TOP_OFFSET + 0x0100)
++#define COMBOPHY_LANE0_PCIE_RST_N	BIT(0)
++#define COMBOPHY_PLL_STATUS_REG		(COMBOPHY_TOP_OFFSET + 0x0900)
++#define COMBOPHY_PLL_LOCK_BIT		BIT(0)
++
++/* Combo PHY 1 PMA/PCS analog register offsets (relative to phy_base) */
++#define COMBOPHY_ANALOG_TX_CTRL0	0x0098
++#define COMBOPHY_ANALOG_TX_CTRL1	0x00a0
++#define COMBOPHY_ANALOG_TX_CTRL2	0x00a8
++#define COMBOPHY_ANALOG_TX_CTRL3	0x00d8
++#define COMBOPHY_ANALOG_TX_IDLE_MODE	0x0002
++#define COMBOPHY_ANALOG_TX_POST_PLL	0x0270
++#define COMBOPHY_ANALOG_TX_EN_BIT	BIT(4)
++#define COMBOPHY_ANALOG_EXT_OFFSET	0x18000
++#define COMBOPHY_ANALOG_EXT_EN		BIT(0)
++
++#define COMBOPHY_SERDES_CLK_RATE	100000000UL
++#define COMBOPHY_PLL_LOCK_TIMEOUT_US	50000
++
++enum sun60i_combophy_clk_id {
++	CLK_ID_SERDES,
++	CLK_ID_AHB,
++	CLK_ID_MBUS,
++	CLK_ID_REF,
++	NUM_COMBOPHY_CLKS,
++};
++
++struct sun60i_combophy {
++	struct device *dev;
++	struct regmap *serdes;
++	void __iomem *phy_base;
++	struct clk_bulk_data clks[NUM_COMBOPHY_CLKS];
++	struct reset_control *rst;
++	struct phy *phy;
++};
++
++struct phy_reg_val {
++	u32 off;
++	u16 val;
++};
++
++/*
++ * Allwinner A733 (sun60i) Cadence Combo PHY PCIe Gen3 (8.0 GT/s)
++ * calibration sequence derived from the Allwinner BSP. The A733 User
++ * Manual does not document the internal Cadence PMA registers.
++ * Grouped by Cadence PMA functional block.
++ */
++static const struct phy_reg_val cphy_analog_regs[] = {
++	/* CMN bias, reference oscillator, and charge pump */
++	{ 0x00044, 0x001a },
++	{ 0x00054, 0x0034 }, { 0x00058, 0x00da },
++	{ 0x00064, 0x0034 }, { 0x00068, 0x00da },
++	{ 0x000c8, 0x0082 }, { 0x000ca, 0x0082 },
++	{ 0x000e8, 0x001a },
++
++	/* CMN PLL0/PLL1 dividers, VCO calibration, and loop filter */
++	{ 0x00208, 0x0020 }, { 0x0020a, 0x0007 },
++	{ 0x00218, 0x0020 }, { 0x0021a, 0x0007 },
++	{ 0x00228, 0x030c }, { 0x0022a, 0x0007 },
++	{ 0x00248, 0x0007 }, { 0x0024a, 0x0003 },
++	{ 0x0024c, 0x000f }, { 0x00250, 0x0132 },
++
++	/* PMA lane PCS/clock-tree and TX/RX isolation */
++	{ 0x08180, 0x0208 }, { 0x08184, 0x009c },
++	{ 0x10088, 0x001a }, { 0x1008a, 0x0082 },
++	{ 0x10098, 0x001a }, { 0x1009a, 0x0082 },
++	{ 0x08246, 0x0a28 },
++	{ 0x00128, 0x0004 }, { 0x00148, 0x0004 }, { 0x001a8, 0x0004 },
++	{ 0x00348, 0x0509 }, { 0x00368, 0x0509 }, { 0x00388, 0x0509 },
++	{ 0x0034a, 0x0f00 }, { 0x0036a, 0x0f00 }, { 0x0038a, 0x0f00 },
++	{ 0x0034c, 0x0f08 }, { 0x0036c, 0x0f08 }, { 0x0038c, 0x0f08 },
++
++	/* PMA Gen1/Gen2/Gen3 CDR, SSM, and PI tuning */
++	{ 0x00120, 0x0180 }, { 0x00140, 0x0133 }, { 0x001a0, 0x0133 },
++	{ 0x00122, 0x9d8a }, { 0x00142, 0xb13b }, { 0x001a2, 0xb13b },
++	{ 0x00124, 0x0002 }, { 0x00144, 0x0002 }, { 0x001a4, 0x0002 },
++	{ 0x00126, 0x0102 }, { 0x00146, 0x00ce }, { 0x001a6, 0x00ce },
++	{ 0x00340, 0x0022 }, { 0x00360, 0x0022 }, { 0x00380, 0x0022 },
++	{ 0x00130, 0x0001 }, { 0x00150, 0x0001 }, { 0x001b0, 0x0001 },
++	{ 0x00132, 0x045f }, { 0x00152, 0x02f0 }, { 0x001b2, 0x0399 },
++	{ 0x00134, 0x006b }, { 0x00154, 0x0068 }, { 0x001b4, 0x0068 },
++	{ 0x00136, 0x0004 }, { 0x00156, 0x0004 }, { 0x001b6, 0x0004 },
++	{ 0x00108, 0x0104 }, { 0x00188, 0x0104 },
++	{ 0x0010a, 0x0005 }, { 0x0018a, 0x0005 },
++	{ 0x0010c, 0x0337 }, { 0x0018c, 0x0337 },
++	{ 0x00110, 0x3dbe }, { 0x00190, 0x3dbe },
++	{ 0x00104, 0x0003 }, { 0x00184, 0x0003 },
++	{ 0x00138, 0x0014 }, { 0x001b8, 0x0014 },
++	{ 0x0013c, 0x0192 }, { 0x001bc, 0x0192 },
++	{ 0x0013e, 0x0006 }, { 0x001be, 0x0006 },
++
++	/* TX/RX datapath and PMA mode */
++	{ 0x103c0, 0x0000 },
++	{ 0x102e2, 0x0019 }, { 0x102e4, 0x0019 },
++	{ 0x103fe, 0x0001 },
++};
++
++static int sun60i_combophy_init(struct phy *phy)
++{
++	struct sun60i_combophy *combophy = phy_get_drvdata(phy);
++	int ret;
++
++	ret = pm_runtime_resume_and_get(combophy->dev);
++	if (ret < 0)
++		return ret;
++
++	ret = clk_set_rate(combophy->clks[CLK_ID_SERDES].clk,
++			   COMBOPHY_SERDES_CLK_RATE);
++	if (ret)
++		goto err_pm;
++
++	ret = clk_bulk_prepare_enable(NUM_COMBOPHY_CLKS, combophy->clks);
++	if (ret)
++		goto err_pm;
++
++	ret = reset_control_deassert(combophy->rst);
++	if (ret)
++		goto err_clks;
++
++	/* Route SerDes subsystem and PIPE interface to PCIe */
++	regmap_update_bits(combophy->serdes, SERDES_PCIE_BGR_REG,
++			   SERDES_PCIE_BGR_DEASSERT, SERDES_PCIE_BGR_DEASSERT);
++	regmap_update_bits(combophy->serdes, SERDES_CTRL0_REG,
++			   SERDES_CTRL0_PCIE_EN, SERDES_CTRL0_PCIE_EN);
++	regmap_update_bits(combophy->serdes, SERDES_PCIE_APP_SUB_CTRL_REG,
++			   SERDES_PCIE_APP_CLK_EN, SERDES_PCIE_APP_CLK_EN);
++	regmap_update_bits(combophy->serdes, SERDES_CTRL1_REG,
++			   SERDES_CTRL1_PCIE_MODE, SERDES_CTRL1_PCIE_MODE);
++	regmap_write(combophy->serdes, SERDES_COMB1_PIPE_REG,
++		     SERDES_COMB1_PIPE_PCIE_SEL);
++	regmap_write(combophy->serdes, SERDES_AXI2TO1_TH_REG,
++		     SERDES_AXI2TO1_TH_DEFAULT);
++
++	return 0;
++
++err_clks:
++	clk_bulk_disable_unprepare(NUM_COMBOPHY_CLKS, combophy->clks);
++err_pm:
++	pm_runtime_put_sync(combophy->dev);
++
++	return ret;
++}
++
++static int sun60i_combophy_exit(struct phy *phy)
++{
++	struct sun60i_combophy *combophy = phy_get_drvdata(phy);
++
++	regmap_clear_bits(combophy->serdes, SERDES_COMB1_PIPE_REG,
++			  SERDES_COMB1_PIPE_PCIE_SEL);
++	regmap_clear_bits(combophy->serdes, SERDES_CTRL1_REG,
++			  SERDES_CTRL1_PCIE_MODE);
++	regmap_clear_bits(combophy->serdes, SERDES_PCIE_APP_SUB_CTRL_REG,
++			  SERDES_PCIE_APP_CLK_EN);
++	regmap_clear_bits(combophy->serdes, SERDES_CTRL0_REG,
++			  SERDES_CTRL0_PCIE_EN);
++	regmap_clear_bits(combophy->serdes, SERDES_PCIE_BGR_REG,
++			  SERDES_PCIE_BGR_DEASSERT);
++	reset_control_assert(combophy->rst);
++	clk_bulk_disable_unprepare(NUM_COMBOPHY_CLKS, combophy->clks);
++	pm_runtime_put_sync(combophy->dev);
++
++	return 0;
++}
++
++static int sun60i_combophy_power_on(struct phy *phy)
++{
++	struct sun60i_combophy *combophy = phy_get_drvdata(phy);
++	u32 val;
++	int i, ret;
++
++	/* Hold link and lane 0 in reset while programming analog registers */
++	regmap_write(combophy->serdes, COMBOPHY_LANE0_RST_REG, 0);
++	regmap_write(combophy->serdes, COMBOPHY_LINK_RST_REG, 0);
++
++	regmap_write(combophy->serdes, COMBOPHY_CLK_CTRL_REG,
++		     COMBOPHY_CLK_REF_EN);
++
++	for (i = 0; i < ARRAY_SIZE(cphy_analog_regs); i++)
++		writew(cphy_analog_regs[i].val,
++		       combophy->phy_base + cphy_analog_regs[i].off);
++
++	writel((readl(combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL0) & ~0x3) |
++	       COMBOPHY_ANALOG_TX_IDLE_MODE,
++	       combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL0);
++	writel((readl(combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL2) & ~0x3) |
++	       COMBOPHY_ANALOG_TX_IDLE_MODE,
++	       combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL2);
++	writel((readl(combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL3) & ~0x3) |
++	       COMBOPHY_ANALOG_TX_IDLE_MODE,
++	       combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL3);
++
++	/* Deassert link and lane 0 reset in PCIe mode */
++	regmap_write(combophy->serdes, COMBOPHY_LINK_RST_REG,
++		     COMBOPHY_LINK_RST_N);
++	regmap_write(combophy->serdes, COMBOPHY_LANE0_RST_REG,
++		     COMBOPHY_LANE0_PCIE_RST_N);
++
++	ret = regmap_read_poll_timeout(combophy->serdes,
++				       COMBOPHY_PLL_STATUS_REG, val,
++				       val & COMBOPHY_PLL_LOCK_BIT, 100,
++				       COMBOPHY_PLL_LOCK_TIMEOUT_US);
++	if (ret) {
++		dev_err(combophy->dev,
++			"Combo PHY PLL lock timeout (status=0x%08x)\n", val);
++		regmap_write(combophy->serdes, COMBOPHY_LANE0_RST_REG, 0);
++		regmap_write(combophy->serdes, COMBOPHY_LINK_RST_REG, 0);
++		regmap_write(combophy->serdes, COMBOPHY_CLK_CTRL_REG, 0);
++		return ret;
++	}
++
++	/* Enable TX after PLL lock */
++	writew(COMBOPHY_ANALOG_TX_POST_PLL,
++	       combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL1);
++	writew(readw(combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL0) |
++	       COMBOPHY_ANALOG_TX_EN_BIT,
++	       combophy->phy_base + COMBOPHY_ANALOG_TX_CTRL0);
++	writew(COMBOPHY_ANALOG_EXT_EN,
++	       combophy->phy_base + COMBOPHY_ANALOG_EXT_OFFSET);
++	regmap_write(combophy->serdes, COMBOPHY_CLK_CTRL_REG,
++		     COMBOPHY_CLK_REF_EN);
++
++	return 0;
++}
++
++static int sun60i_combophy_power_off(struct phy *phy)
++{
++	struct sun60i_combophy *combophy = phy_get_drvdata(phy);
++
++	regmap_write(combophy->serdes, COMBOPHY_LANE0_RST_REG, 0);
++	regmap_write(combophy->serdes, COMBOPHY_LINK_RST_REG, 0);
++	regmap_write(combophy->serdes, COMBOPHY_CLK_CTRL_REG, 0);
++
++	return 0;
++}
++
++static const struct phy_ops sun60i_combophy_ops = {
++	.init		= sun60i_combophy_init,
++	.exit		= sun60i_combophy_exit,
++	.power_on	= sun60i_combophy_power_on,
++	.power_off	= sun60i_combophy_power_off,
++	.owner		= THIS_MODULE,
++};
++
++static struct phy *sun60i_combophy_xlate(struct device *dev,
++					 const struct of_phandle_args *args)
++{
++	struct sun60i_combophy *combophy = dev_get_drvdata(dev);
++
++	if (args->args_count != 1)
++		return ERR_PTR(-EINVAL);
++
++	if (args->args[0] != PHY_TYPE_PCIE) {
++		dev_err(dev, "Unsupported PHY type %u\n", args->args[0]);
++		return ERR_PTR(-EINVAL);
++	}
++
++	return combophy->phy;
++}
++
++static int sun60i_combophy_probe(struct platform_device *pdev)
++{
++	struct sun60i_combophy *combophy;
++	struct device *dev = &pdev->dev;
++	struct phy_provider *provider;
++	int ret;
++
++	combophy = devm_kzalloc(dev, sizeof(*combophy), GFP_KERNEL);
++	if (!combophy)
++		return -ENOMEM;
++
++	combophy->dev = dev;
++	dev_set_drvdata(dev, combophy);
++
++	combophy->serdes = syscon_regmap_lookup_by_phandle(dev->of_node,
++							   "allwinner,serdes-syscon");
++	if (IS_ERR(combophy->serdes))
++		return dev_err_probe(dev, PTR_ERR(combophy->serdes),
++				     "failed to get serdes syscon\n");
++
++	combophy->phy_base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(combophy->phy_base))
++		return PTR_ERR(combophy->phy_base);
++
++	combophy->clks[CLK_ID_SERDES].id = "serdes";
++	combophy->clks[CLK_ID_AHB].id = "ahb";
++	combophy->clks[CLK_ID_MBUS].id = "mbus";
++	combophy->clks[CLK_ID_REF].id = "ref";
++
++	ret = devm_clk_bulk_get(dev, NUM_COMBOPHY_CLKS, combophy->clks);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get clocks\n");
++
++	combophy->rst = devm_reset_control_get_shared(dev, NULL);
++	if (IS_ERR(combophy->rst))
++		return dev_err_probe(dev, PTR_ERR(combophy->rst),
++				     "failed to get reset control\n");
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return ret;
++
++	combophy->phy = devm_phy_create(dev, NULL, &sun60i_combophy_ops);
++	if (IS_ERR(combophy->phy))
++		return dev_err_probe(dev, PTR_ERR(combophy->phy),
++				     "failed to create phy\n");
++
++	phy_set_drvdata(combophy->phy, combophy);
++
++	provider = devm_of_phy_provider_register(dev, sun60i_combophy_xlate);
++	return PTR_ERR_OR_ZERO(provider);
++}
++
++static const struct of_device_id sun60i_combophy_of_match[] = {
++	{ .compatible = "allwinner,sun60i-a733-combophy1" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, sun60i_combophy_of_match);
++
++static struct platform_driver sun60i_combophy_driver = {
++	.probe	= sun60i_combophy_probe,
++	.driver	= {
++		.name		= "sun60i-combophy",
++		.of_match_table	= sun60i_combophy_of_match,
++	},
++};
++module_platform_driver(sun60i_combophy_driver);
++
++MODULE_DESCRIPTION("Allwinner A733 (sun60i) Cadence Combo PHY driver");
++MODULE_LICENSE("GPL");
 -- 
 2.53.0
 
