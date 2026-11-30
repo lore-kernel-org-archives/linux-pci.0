@@ -1,70 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055066;
-	b=xx6on9FSUQ2KHTiP32950GjE1KvjGV0FzoS8Di0wo1xo/EzTnDS0s3BKZQ2EXz8cCAHi
-	 Jb9omsxEcx87Y3K6d10tyd4MI5jx2fQw3WnroX3MQsqW12qHicUjDVQGF6n4a7XnRSWnp
-	 VOk1lphGWncmTX0F7fJSxg2/Jb9/Schktcjn4ZUsreG9oaMXzdzyovUerlTFFhpgDJrcM
-	 aPj9IsMiNzek/uwy9yYr5guLx9k+jqZh4HOR4c4OnzNYSwYVpPuihZZ57icPyeTwdEEXI
-	 UnW63/AAi5Sp7R+cfdmzNfiVHH8CvluBRjwZZuT01Oyi1G1Ol/4V5jA6u23B7XfyI1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055066;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=jmMsAy0H4Qa3FJ9RoLsHf0NXZFT9xPxvX6qqA7PkVRk=;
-	b=G9rg1uAyMXEhm8Y/QulsR0EW+/R/V7vktI/aELtWXNqCcDh6MnlJSS+3nlzzqIyCRvLO
-	 nvRT5899rL6aAxPFpC0sp1xsjahzKTtyzyWInnO3khRNTZ7LRLQiPMJuwno/+SPpr+hOL
-	 E82C+vbv2aGTW5CZk0fHZS/LHPhcrpr3kBfDAbFfkLWn01HbEEYTwdMrEvxrQa+GRxSak
-	 hhIZewDfqf0nKBRqxqZDbvbaSOk/HDvt/Oa5n1uYb9B9kSM1SlIJFhqEDkh82kwIO/cK6
-	 BYpv9rRATu/u10+I7DkAl4busOfpCSSiHWegRi/JQb4Vc4hxqOT0oW27tBqEUVYtVFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yp62K5TC;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796055159;
+	b=mIMWoCtIyDhJSbihXmijXbWF6uQhFdQG6jwXEk3vll4CBpk2Mcozrm1pHSrfKfVWzog1
+	 F8Bi+nGitLirj7WF9792T+VpMmjYilsBe7qzTVGgldCs7H1qh4fVcwX4dbzVB0TiLM8sp
+	 Z6J2iOTfxp7TMMA83WY3/XMG0mnOgrkqTC170DTzaJg2X9sEHdhEWiGHZ06NXsD7moCjt
+	 dNohl9G2X+pUNrdVNlyI8PFnOLYMm0H1WW+ISFiKeb4XluslNaEP4qjGXFdpSufejxHkX
+	 IRtfiyYwQU0AmiYc4TFrfXy0EgL6ClS4ahjBZNhdQ+6Lyxs9PJYb4+8rLbXYhwnVIHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055159;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
+	b=U3aH050AgYHDVfuupcIHOp1zCAHIEl3b49a7jwi24gVFgPYS5/mcGyJDCIeO9YmDpUdj
+	 +Krgn0jNTQTF9g/K6xJB2264g+bXthbw65npHQfz5XvSKmNtsp3830orFqZocNdbgkc0q
+	 OhpfySezo7ZmpX1CCm4GWqns5hjS8abDTF5zCZmHlpDhiqWS8mRUHTxuxXBvTPCmQ1MX/
+	 Lw5/wxt9fnjpMFnN06uWSD2Y+NPcAbUa2lS4/hgNqMWonbfXvCQDyv06TYlaVB97abO+D
+	 ALQNHBGtxCtW7LZ8aSqB24C0q+K4uwIULO1pTnWc3l+XtwTIPTzWBbOHIaqPexDsGOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YXIFJeax;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.55
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011055.outbound.protection.outlook.com [52.101.62.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CF9606A320;
-	Mon, 30 Nov 2026 16:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9CF9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C4C606A31C;
+	Mon, 30 Nov 2026 16:12:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C4C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yp62K5TC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id F38F1C2AC6E;
-	Mon, 30 Nov 2026 16:11:12 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CDD6B6007C;
-	Mon, 30 Nov 2026 16:11:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D3A6111EA018C;
-	Mon, 30 Nov 2026 17:10:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796055062; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=jmMsAy0H4Qa3FJ9RoLsHf0NXZFT9xPxvX6qqA7PkVRk=;
-	b=yp62K5TCRPDLRbt1ztFVecdY9uQfLIhEn5zykGqD79w3Ogb7+VXjJvOtl9FGMRvPf8f4gN
-	KBbzmzvLc/sJOIxr0KQpDe7RDMx6gvVkT8ZB5FjZB5BNERiZkvpAAKKYPcw8un8DMeWW0d
-	ymePxa9zGa6SJ00m0k51oIAjoAG0zHMGsrmtqnNrLxPCMISffV1lxvijHJcioHk/pL58/+
-	HHBI/qdWnYNMfV2CWklVHJdLTiTO7ibOagr3rK8grMbEMH5K7uoAp9h1FXEv1rKHW1rxbu
-	GTQQCFbA8sHtlXumo0W+KgTmPAVwa1jjkR8ZJkq028byXtHLv5Z3r1lX7GwuUg==
-Message-ID: <85496e523aa151992d17858ccd141d05f0aca0b6.camel@bootlin.com>
-Subject: Re: [PATCH] PCI: Fix root port reset lock ordering
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>, 	stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 17:10:56 +0100
-In-Reply-To: <sashiko-outbox-241514@kernel.org>
-References: <20261130153218.189926-1-paul.cercueil@bootlin.com>
-	 <sashiko-outbox-241514@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YXIFJeax
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Y3Mf4TSGb29UV18EU1uepKSSlWpd6HaZjfC4MbfHN9sQO7r3zAuGPS8tdwhxCzep6FXUyNK4ievaKccIAH59MYRihCnKixxKNLSkkPXtrQV2CZln0n+0gEj3AyIugpIkFywF0jyToGdAqBB/PWrLCCVEUmOxCpPpFBmIoEXC5vVbHM2erd84NA+guCDE8GvRIU3OamVm5leDLqidwP7NM5sI4nSeJHt27eVNkGAzbYCJ+TwNWnBzRntaOoQFTYLK0G7nUsxoyh1XMDlTw3tBTf7c2HX9rpiYzCui12mFQms7wiRl/XhJhqIt5umRuQB/bMzPF6SO8PU96mJBxcTv4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
+ b=JHZYux3VI4DbeZEkNKOGPAlQtL/c61Vdvo+4isf6yCLvU3nQYDSEK7YqeZa/ocMkUGwG0vwyTAKPs8cVYcrnd0xPSfCTo2ZRSJLU8X6jr1e7OGu/OTA8jcbA29KB6haYz21slHb3GBYMEEWYM34ir3gXzGEdj5g5MfHRBorAaa4MPmFL6iVttlIWIolMH2icTpMaAi6DiWd4Sc9vj+Q4RaYuTgd+5zYst9bOndwnsXvc4+mgjqxdCsOCpz5STZw6hGrzGnZJTIlLOiKacUexFgax2/zR7IOQb7hM8kZE3doh+y8a5UvXoQY+3ObaQ4qVgfP/V3+ZGKNXnrGwYod8Tw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
+ b=YXIFJeaxKSWFejJ/vFMvjuBV+/5Kev99ymcJj0ftMucJox2YvP+lisqhXX1IgtLrsyMSVr7fVulq9JhvZ0Fohar0SOSkGgU1wxHV58ssDFnrejmJc1I2TIvayboTpUj8E6OXBLcqy0OqQTorznQglNX6eHu/UJwOlak8CLR2Q8o=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB9174.namprd12.prod.outlook.com (2603:10b6:510:2ed::9)
+ by DM4PR12MB5770.namprd12.prod.outlook.com (2603:10b6:8:61::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 16:11:24 +0000
+Received: from PH7PR12MB9174.namprd12.prod.outlook.com
+ ([fe80::eaaa:b430:ba9:5dc]) by PH7PR12MB9174.namprd12.prod.outlook.com
+ ([fe80::eaaa:b430:ba9:5dc%7]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 16:11:24 +0000
+Message-ID: <1fb3be35-376a-4485-aee8-30c8d481c081@amd.com>
+Date: Mon, 30 Nov 2026 10:11:21 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] nvme-pci: Ignore StorageD3Enable on Dell XPS 13 7390
+Content-Language: en-US
+To: Moncef Mechri <moncef.mechri@gmail.com>, irenic.rajneesh@gmail.com,
+ xi.pardee@linux.intel.com
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org
+References: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
+ <5a9fa09a-47b5-4891-8f4a-9b9a1a9027ce@amd.com>
+ <CAJAFLDG+yVw-mEotMH6SLx0Ca4+oheXVg4N2qqNWTWF1JGhbOA@mail.gmail.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
+In-Reply-To: <CAJAFLDG+yVw-mEotMH6SLx0Ca4+oheXVg4N2qqNWTWF1JGhbOA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SN7PR04CA0031.namprd04.prod.outlook.com
+ (2603:10b6:806:120::6) To PH7PR12MB9174.namprd12.prod.outlook.com
+ (2603:10b6:510:2ed::9)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -74,115 +101,174 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB9174:EE_|DM4PR12MB5770:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4ab73c3c-2005-4862-80cc-08df4efc943b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	4lXV/LWF/CbxCRJn1Aven51IK4ptbYWLwA5ySjsTLTCjUVK9DC/GbEvgQLAVldr6AZylIMxSoNNKNQfYwQJPXwCluygApjFbMzxYetgHv6wvDAadPpRKUao83XLOJA+TvSY2IYKxN47kX9DTQN1oVMl1Z2mmyEnqzXT2zvh2BdsocnKHMrc8X6dVSJMeJzFSPbhE6DKJAILt9uoesK7xLsKm/4n8YSbipPY1m+pjiQR4IJ/ckJ2EsB8fvKGfNecN+78jIt7eRSa7hr9l419b2YlesH6rxPiNyGxmwdjp0+8Soi9/EvsTGh4oq5PluLf7Au2FH5EHF0DNrTc2tS+0cwZtuj7V6R6s+0CaqbuWL23JwYMgIeMbPxnPvQIo0SnvG2s0mFuC4+lwK9cSj/m03mx5iSraQk7IZeisJVoj7LJC+zSzEN7I9ztYVG+s7fQijjXLYSV/0u9Ou5pUNNqfUi9vpfKICeWILrLAefhqcHidpN0v3JlYpp+cZcJO2Oq1lVKqY8dviIdRLZU/eAev1CtYWFoGWfHFggtPfs6XOOGUuWVXDIGRqFl4Ti/Z4B1fwzVDTnWzp6Qx7oMpNZgqUUjgezUfgCeStr3RHrMhoQM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB9174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?elJiOXFhVzBCOFF3NU1JelljaklGSi84TDRpQnhKYkRNQXZXL0F0b0VuVzU4?=
+ =?utf-8?B?YnVPNkxnd1ZqT0Q0U1MyMHJ4K2M1c0RrNjJodVo2dmE0MmRoZHNHNHR4d0dW?=
+ =?utf-8?B?RzRLMjNuUklEOTFSajE5MUtuYjZtbUFxOWY5Q1Yyc1lXLysxVDdaampBTENE?=
+ =?utf-8?B?MlFlU1dzVDRTRCtzaVpPV1hUbi9GakZwK2V6a2RLWUhkTGVaTEdJL0VYNndC?=
+ =?utf-8?B?ZHJMWlp5VmcwbUFzcWRBaEFBMnNUN2NZb2xjaWIwVG56WmV3WDE0dkhrekFH?=
+ =?utf-8?B?aEpJdFp5NFFwN3UzeW9nRXlPSk5IMHpNV1lNVzFUbkZQeC9FRGJQOFlUSzRW?=
+ =?utf-8?B?Q0sybGdtREFIeHUzT0JURlJuOVhmR1VuWjlEdEJneHFxS0U2dVNQTEpWdlZP?=
+ =?utf-8?B?SDkvYTk0c0ZXTUlldVN0NHMxTk1PZVZPTk1qdmt3STN4aGRQQ0pJMzFMSm9D?=
+ =?utf-8?B?N1F2aklvOGQ0NnBlcXhlR1ZsR1NLVGMvUG84eGlLYzBWUlpTWmFDRC9zallr?=
+ =?utf-8?B?OWltNlh5eS9WblVRTWJwOXNKM05zbUdteTAraXE4Y05QbzZxV2pFd05aL3Ny?=
+ =?utf-8?B?ZUx1RnFFYWZxNnJzUVdGRStHMi9NTkZ0L3hMWkpnR25NcnBMZDhqVzBmTDVR?=
+ =?utf-8?B?dnpqb25oOFpUNlROMXpwU1M0UFZhSEJCYURLYkZtZ3IxUnAvT0h6UnZUVXZQ?=
+ =?utf-8?B?RVJSQUx2eFh0Zm1XdGYyVnJzd3h1TVYvTkhXcitENy81QXVzVkMxYjc3VE9D?=
+ =?utf-8?B?T1p4VnU5UzBzaUNwQmZIbjlYU0V3ZHNVL3BML0tZbUZQRmJyOXhJRDVTQm1U?=
+ =?utf-8?B?Ty9vcldvNlNzSUpWTXVkK2EyYzZsSS9qK1IvZWV1NExwWG0xV1JPYjVNa1Iz?=
+ =?utf-8?B?NVYrZ2hxTFQzVVRleWUxZFp4NFNwRGNZbXRKS3g5dlYwQUduaDBMelh6N3lk?=
+ =?utf-8?B?Q1Z3RzdWY0FNZFAzb0EvWmpZTTk4ak9RQmtmTE9EK3JGY2ZtcVZKRStMN0Uy?=
+ =?utf-8?B?ek9HZEJwQ2Y1ZUNHOFh1bktQTjJRR1VvR3NrTmVjNXo3a2VSSWJ3TVJ2Z2Qy?=
+ =?utf-8?B?YmpHcjltWTlPejl0WXJGdk5POVdmQ3FvQ2l5NTErUkliTWhXeFErL2JXRE5F?=
+ =?utf-8?B?TjZkeVVWY0pJUHF1WFdGYWhHc3k1RWRwYXUyQ0IrUHNIbmg3UUIvMWIwenZq?=
+ =?utf-8?B?dXZVWFhTWDNYZE90OUJrdWhNNmRqVjBjcVdWdE5YZGx3L2tkTDZvZE13aXZD?=
+ =?utf-8?B?NWVPcDNJNWJ0em01a2wyQWhBWXRSQ3F1YmtwbkRnUFZEakpIcDREVzU5Skcy?=
+ =?utf-8?B?dmsyamdwT0RXNnlseW1HdWZhYzZ0NXhBdFVWMUxLTzQ2djhoU3NEM1ppb2J4?=
+ =?utf-8?B?UGd0RDVvUHNTZXdIVnd6SW5qSVZvVHVzR0Y0K0hYRXZvcGxFalJPVUZNb1k3?=
+ =?utf-8?B?eVVWcm5MeDlFUit3WkNHZVRva3BkVHFVQjh4V2ZhVndibTdFYkQ3SnBDaE9n?=
+ =?utf-8?B?aXFuajVlN2N5LzNDc0xSR0svQ24veXRVeHJNaU90a21KRHBJNldzcEVsT0lP?=
+ =?utf-8?B?cW51MEU0TElKY2tnby90RGVOcExkQ3dZS0VMeWltNGs2UTlTUFVud1V2Rnlt?=
+ =?utf-8?B?TkVhK2JRSWJHeXczSm82NktOYWpkN2IxL3BUeVNiMStzVzMrc1Y4MTdRRkM3?=
+ =?utf-8?B?aGNLa05RS1JadDZ3MWJJU3BUdmwvQXBGYzNUOHVQQ0lQUC9DcmxPUUd1K0FG?=
+ =?utf-8?B?MUpaWkNKRzNFZGJqSmRwWTJXb2FncVkzbUtFaWtqclhOZUZVZ1c2SjMvVDNS?=
+ =?utf-8?B?NUc2U2JwVDFnREVVL1ZQVlJSRVliSWE4aTFiT3RXaUgveTlSeE1JVi8wK3dO?=
+ =?utf-8?B?OXdmdDBLTGpySTVjQWxwNngrUi9kc1F6R0ptQ0FzS1BCeExEVnZjbkxmVTFu?=
+ =?utf-8?B?UjJVR3NGa2FsSjg2c2d2N1pSdTMzRmNXeW01ZVlVMlE1aGhLRW50OVZ6SWdG?=
+ =?utf-8?B?cnk4VjRaa2xtSFVSVHM0WmhoYmpnb3Q3OFMwQnNRbTZMbjdlMno5a0NVc1Bp?=
+ =?utf-8?B?VjN2R3BrR2tyOE1oVFV2a2VKNFRYbzlPUmpJSm52eEJrVGdvMkRRUEowclcv?=
+ =?utf-8?B?UURyZ2FKSmpPTU1BY1VkNXdsNk5Kb1ZLc0FwUmNSWUkvRStWNUxLc3FTV2tM?=
+ =?utf-8?B?Nm5uV1AvOTIxVWJpWHExbHBpaGtTWE1kUVdQY1NxL1JHMlV4WlBJc0M4SWRj?=
+ =?utf-8?B?T2pvazRHSllnMVhVL096bDJ6UG1MamphK2RKV3FtTnVhTHU4bUl1NXBXSG1S?=
+ =?utf-8?Q?U3BzRTJ8SAQlop+vdn?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4ab73c3c-2005-4862-80cc-08df4efc943b
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB9174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:11:23.9542
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yi+r9As29NuCU6mA8YLL1vjJuRVmFn+R3YCzNWYrYhbELu8P16rsef16yo1cNsD3Ktxn48JZq15w9XnO19mrSQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5770
 
-Hi Sashiko,
 
-Le lundi 30 novembre 2026 =C3=A0 15:45 +0000, sashiko-bot@kernel.org a =C3=
-=A9crit=C2=A0:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] PCI: pciehp: ABBA deadlock with pci_slot_mutex in
-> =C2=A0 pciehp_lock_rescan_remove()
-> --
->=20
-> commit 70e71b321e54d0d7c6157b8dbdebfb52c2965df1
-> Author: Paul Cercueil <paul.cercueil@bootlin.com>
->=20
-> PCI: Fix root port reset lock ordering
->=20
-> This commit adds pciehp_lock_rescan_remove() to temporarily release
-> ctrl->reset_lock while acquiring pci_rescan_remove_lock in
-> pciehp_configure_device() and pciehp_unconfigure_device().
->=20
-> > diff --git a/drivers/pci/hotplug/pciehp_pci.c
-> > b/drivers/pci/hotplug/pciehp_pci.c
-> > index 65e50bee1a8c0..20549c83870e2 100644
-> > --- a/drivers/pci/hotplug/pciehp_pci.c
-> > +++ b/drivers/pci/hotplug/pciehp_pci.c
-> > @@ -21,11 +21,28 @@
-> > =C2=A0#include "../pci.h"
-> > =C2=A0#include "pciehp.h"
-> > =C2=A0
-> > +static inline void pciehp_lock_rescan_remove(struct controller *ctrl)
-> > +{
-> > +	/*
-> > +	 * pciehp_ist() calls us holding reset_lock, whereas the error-
-> > reset
-> > +	 * path takes pci_rescan_remove_lock before reset_lock.=C2=A0 Drop th=
-e
-> > +	 * reader to acquire the rescan lock as the outermost lock, then
-> > +	 * reacquire reset_lock below it so the order rescan lock ->
-> > +	 * reset_lock is preserved.
-> > +	 */
-> > +	lockdep_assert_held_read(&ctrl->reset_lock);
-> > +	up_read(&ctrl->reset_lock);
-> > +
-> > +	pci_lock_rescan_remove();
-> > +	down_read_nested(&ctrl->reset_lock, ctrl->depth);
-> > +}
->=20
-> [Severity: High]
-> Does re-acquiring ctrl->reset_lock here leave an ABBA deadlock with
-> pci_slot_mutex?
->=20
-> CPU0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 CPU1
-> ----=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ----
-> down_read(&ctrl->reset_lock)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 mutex_lock(&pci_slot_mutex)
-> mutex_lock(&pci_slot_mutex)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 down_write(&ctrl->reset_lock)
->=20
-> =C2=A0*** DEADLOCK ***
->=20
-> CPU0: pciehp_ist() -> ... -> pciehp_configure_device() ->
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pciehp_lock_rescan_remove() -> pci_scan_sl=
-ot() -> ... ->
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_setup_device() -> pci_dev_assign_slot(=
-)
-> CPU1: aer_root_reset() -> pci_bus_error_reset() -> pci_reset_bridge() ->
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_slot_reset() -> pci_reset_hotplug_slot=
-() -> pciehp_reset_slot()
->=20
-> In pciehp_configure_device(), pci_scan_slot() and pci_hp_add_bridge() run
-> while ctrl->reset_lock is held and take pci_slot_mutex via
-> pci_dev_assign_slot().=C2=A0 Meanwhile, pci_reset_bridge() takes pci_slot=
-_mutex
-> before calling into pciehp_reset_slot(), which takes ctrl->reset_lock for
-> writing.
 
-Ok, that's a deadlock, but it's also a pre-existing one and unrelated to my=
- fix.
+On 11/30/26 10:02, Moncef Mechri wrote:
+> I only have access to the affected Dell system, so I cannot establish 
+> whether this is a SoC/PCH-wide issue or specific to Dell’s platform 
+> implementation.
+> 
+> Given that StorageD3Enable is a firmware-provided property, I would be 
+> reluctant to override it on other platforms without evidence that they 
+> are affected as well.
+> 
+> Is there a known SoC/PCH limitation that would suggest a broader match 
+> is appropriate here?
+> 
+> 
 
-This patch only fixes the rescan lock / reset_lock inversion introduced by =
-the
-link-down recovery path, so I'd like to keep it scoped to that.
+I've looped in the guys on "INTEL PMC CORE DRIVER" from MAINTAINERS for 
+comments.
 
-> In pci_host_reset_root_port(), where pci_rescan_remove_lock is held aroun=
-d
-> pci_bus_error_reset(), the lock order is pci_rescan_remove_lock ->
-> pci_slot_mutex -> ctrl->reset_lock, which triggers a lockdep circular
-> locking splat against pciehp_configure_device() (pci_rescan_remove_lock -=
->
-> ctrl->reset_lock -> pci_slot_mutex).=C2=A0 Callers of pci_reset_bridge() =
-that do
-> not hold pci_rescan_remove_lock, such as aer_root_reset() and
-> reset_subordinate_store(), can deadlock at runtime with
-> pciehp_configure_device().
+> 
+> On Mon 30 Nov 2026 at 11:29, Mario Limonciello 
+> <mario.limonciello@amd.com <mailto:mario.limonciello@amd.com>> wrote:
+> 
+> 
+> 
+>     On 11/30/26 08:21, Moncef Mechri via B4 Relay wrote:
+>      > From: Moncef Mechri <moncef.mechri@gmail.com
+>     <mailto:moncef.mechri@gmail.com>>
+>      >
+>      > The Dell XPS 13 7390 firmware sets StorageD3Enable for the internal
+>      > NVMe slot. With an Intel 760p in that slot, honoring the hint selects
+>      > simple suspend and puts the controller in D3hot during s2idle. The
+>      > CPU package reaches C10, but the PCH SLP_S0 residency counter does
+>      > not move. The laptop draws roughly 0.8 W in this state.
+>      >
+>      > Booting with nvme.noacpi=1 restores 556.8 s of S0ix residency over a
+>      > 596.7 s suspend. An Intel 760p-specific override measured 556.5 s of
+>      > S0ix over a 596.5 s suspend and roughly 0.2 W over a 5.8 h suspend.
+>      > These measurements are from a 7390 with BIOS 1.29.0 and an Intel
+>      > SSDPEMKF512G8 (firmware 7002) on Linux 7.3.6.
+>      >
+>      > The firmware exposes the same StorageD3Enable value for the internal
+>      > NVMe endpoint regardless of which SSD is installed. Set
+>      > NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND based on the exact Dell system
+>     vendor
+>      > and product name. This reuses the existing probe check that skips the
+>      > ACPI hint.
+>      >
+>      > With this change, the same laptop resumed successfully on Linux
+>     7.3.6.
+>      > The PCH spent 556.6 s in S0ix during 596.6 s of timekeeping
+>     suspension.
+>      >
+>      > Fixes: df4f9bc4fb9c ("nvme-pci: add support for ACPI
+>     StorageD3Enable property")
+>      > Suggested-by: Christoph Hellwig <hch@lst.de <mailto:hch@lst.de>>
+>      > Cc: stable@vger.kernel.org <mailto:stable@vger.kernel.org>
+>      > Assisted-by: Claude:claude-opus-5-5
+>      > Assisted-by: Codex:gpt-6.2-sol
+>      > Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com
+>     <mailto:moncef.mechri@gmail.com>>
+>      > ---
+>      > Changes in v2:
+>      > - Match the Dell XPS 13 7390 by DMI, regardless of SSD PCI ID.
+>      > - Reuse NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND to skip the firmware hint.
+>      > - Add Mario Limonciello and linux-pci to the recipients.
+>      > - Link to v1: https://lore.kernel.org/r/20261130-nvme-xps13-7390-
+>     quirk-v1-1-b065e0a1033d@gmail.com <https://lore.kernel.org/
+>     r/20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com>
+>      > ---
+>      >   drivers/nvme/host/pci.c | 8 ++++++++
+>      >   1 file changed, 8 insertions(+)
+>      >
+>      > diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+>      > index 076603df0..3c1fc555f 100644
+>      > --- a/drivers/nvme/host/pci.c
+>      > +++ b/drivers/nvme/host/pci.c
+>      > @@ -3876,6 +3876,14 @@ static unsigned long
+>     check_vendor_combination_bug(struct pci_dev *pdev)
+>      >                       return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
+>      >       }
+>      >
+>      > +     /*
+>      > +      * The Dell XPS 13 7390 advertises StorageD3Enable for its
+>     internal
+>      > +      * NVMe slot. Following the hint can prevent S0ix during
+>     s2idle.
+>      > +      */
+>      > +     if (dmi_match(DMI_SYS_VENDOR, "Dell Inc.") &&
+>      > +         dmi_match(DMI_PRODUCT_NAME, "XPS 13 7390"))
+>      > +             return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
+>      > +
+> 
+>     Is this really going to be tied to that specific OEM's DMI data?  Or is
+>     it really better to be tied to the SOC+PCH?
+> 
+>      >       /*
+>      >        * NVMe SSD drops off the PCIe bus after system idle
+>      >        * for 10 hours on a Lenovo N60z board.
+>      >
+>      > ---
+>      > base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+>      > change-id: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
+>      >
+>      > Best regards,
+> 
 
-This is BS. How do you see a deadlock here, while also saying that both
-pci_host_reset_root_port() and pciehp_configure_device() start by grabbing =
-the
-rescan lock?
-
--Paul
