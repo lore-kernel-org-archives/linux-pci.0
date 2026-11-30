@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079199;
-	b=qfHvWCiR4+Ed3UsETatna1Qbc25w5hdUtupuz2R0x2q2+XnpPstOYygYWsnduMamyDti
-	 bJUExuA+hHI/Rh7iowEBAzK26wDBww8qKDZ9y0tkBgQwPSMeQ6AY9or7I/HrlJYjMajeX
-	 9GOyVkKlekcKGuTjfWcQTCyCiNZFnx0qhpLM8fBVZ9GXE3mgnV868KwVQHVRn9C8L9ua6
-	 5VtD8UlkRbzKnRpqeA3A+iTwQu39NBj6ZgMpXjNyS9e9dEnm7r2aLQjmE2f3p85IIlnms
-	 RvmiuKPE00r5xY7TvRyOhPatHBBoJCKsHB0rLgMTj3RFFupVy69FPqrR+WYucnbBJxA==
+	t=1796079196;
+	b=rzYIoUueQR29aF31S6O2GrAvv6n8IM3+HT9ZvBWXrqyQUiKY7X7ELHHdlojJtcMYdbiV
+	 6MWtN9wltY3L/q8LCPfVoM7s+9MjvLGED6viHis2cu0UkWr0kRNcx1gz7XP/H4ZHENTAv
+	 gjDt+7986YsOJ5ganBtUaN6A95eSkk/RxZidbqZ7CevRgkK2YQXt0wa2inwGdICQdGQai
+	 3oc2/NCnciulN2yDGNG4dwyJ4JZgxSkVKVVcmMwq8rD4OoI3EXDWDS5ZBdIdZqNijEyB5
+	 5lird2eprHTJaPyPYx5EiyBySiEEiTl+iuKPLQRiAx51zH3RGA85GcHH7wxSdZ9FRAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079196;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=VEW4utrMKSzbgaa1fUCTtkhBZIvvucYm/LRA6JaIYNQ=;
-	b=Zhfoe9uMFUBayzqH0eTIxdxlep2k4lGL3oZ9dk6pc6OmHHI0rS4QdOXnkdkybrwK98AB
-	 mGVAAC8/I2ser3sDb/Ugt41N2xghwuKv1bD3XB8ljoJ2E5vKupegBj4JDWRJMlwEoJyoK
-	 PDPUe0uIFHhykyP2XM/K5ZPxaKEMOPt9ur8s7HmO8rdNB+cZhnx90TuhTrmRGklMRriOp
-	 hogjmJ+Jd7lFlgk0B6afFBKb0ajg4WgF00VvNP5n/zeyI0dWwJrJTblzpMcM1H22EwIba
-	 E6+wKP5A3IYiwtJuAxfJTYVMj0jNgUlpRTtExw624cYDDV0D7FsIywLua+yTtw+yQ8g==
+	bh=WDYwsYrj1qLk2g2rSA1i4QZv038+S6G6amU38e1xO/0=;
+	b=EfVCLTBmMITbLYxOJ/pzZ0wDuKJlavaVphofhnBuY71Yu5igU8A1KOn241Ts/3lrFlav
+	 XG8NfQ5qlqJrDB20R0zmU5fhpi0fc2V7HN9HNbD14lmQvNpX7d0aVK7ePBMhiE7dfeZZO
+	 LSvaUm+ihDEF1sReKVsGnLe0NzA4v3uBv+lYNXZD6PQmAv9ZBqYANhslRoNRLj/Er88Iu
+	 shfd35Ih5dFEZ5m23Gvg0rZLHiDhf7kTakhEQN5D/+OkIsrAm5xekPY7dapRJKdtXY6Xa
+	 xBHTg5hf3tq1vja125yAe2GAIBdi71a5OYA3tsSVlFNCMizWmb6LNO/+npQc4IW4npA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzVVwSuS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqYValI5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C271606A32E;
-	Mon, 30 Nov 2026 22:53:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzVVwSuS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 267EE1F00927;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14306606A31A;
 	Mon, 30 Nov 2026 22:53:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqYValI5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D7FB1F000C1;
+	Mon, 30 Nov 2026 22:53:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796079198;
-	bh=VEW4utrMKSzbgaa1fUCTtkhBZIvvucYm/LRA6JaIYNQ=;
+	s=k20260515; t=1796079195;
+	bh=WDYwsYrj1qLk2g2rSA1i4QZv038+S6G6amU38e1xO/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KzVVwSuSwicd96xdKo8k/VNOOoJWZi20b5BLiJwjnbeZjJOEzWm+cLBLT3WiR75Yd
-	 7fcqG3VBBTiqpElXt6DZez6jNYFXI6tQeueAQ5fyvfKlCbVOi5XyUmKnK5AluFZLy6
-	 kISUfQrwFLt98wYH/ASw135fdN46lwZmNl65r2K1nhwZr31Shx6NcPmsrDZ3JyJVml
-	 z+foeLE6E4XArK/KtQyuYCrmp7mMcUwA6+2cUC5Pk7524xQhB2D7PfLaErsXgV0NPB
-	 p/A9PEf4ZobDQ7lDXqw1Ad8Zgg3nNIxsVPDIHtkiw2TZbqfRtwxcDpWPfEtzzEPSZT
-	 JVeQor6Ne6b4Q==
+	b=TqYValI5jqNxMGCzVzFm8v7yqzKsuXTnuWDnbdd9QZhd29qHrNrJnHF5qrelaKoMX
+	 ZXjfOk4Bi5rkN9W6cQxu7rVOoMzFHCL/ubVauKXoC3TL7LpuEBNNY+RBgkyitXu72w
+	 BCngnTRJNezQyBuz+wezmuZrLKj3bp6LVSwQDi6Poccg0Nrvov1bSDyGd2csH/7uIe
+	 G6mf7gY3srqGU5MlAh2//dtvDgJ0tIfTGeUETFy+SNpDF8EmPDo3Wt+Ibn7NugQPP7
+	 VVf5d+jOJmRu0afDsQalKg9LQZaoVCowHp5SVe/317CTGaZd/v7IZy/rDtbfUG7Gkm
+	 Z5eJPG+KHQpow==
 From: Niklas Cassel <cassel@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -54,9 +54,9 @@ Cc: linux-pci@vger.kernel.org,
 	Marek Vasut <marek.vasut+renesas@mailbox.org>,
 	Koichiro Den <den@valinux.co.jp>,
 	Niklas Cassel <cassel@kernel.org>
-Subject: [RFC PATCH v2 2/3] schemas: pci-bus-common: Add 'refclk-mode' property
-Date: Mon, 30 Nov 2026 23:52:57 +0100
-Message-ID: <20261130225254.204664-7-cassel@kernel.org>
+Subject: [RFC PATCH v2 1/3] schemas: pci: bridge: Document the REFCLK supplied to the Link
+Date: Mon, 30 Nov 2026 23:52:56 +0100
+Message-ID: <20261130225254.204664-6-cassel@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130225254.204664-5-cassel@kernel.org>
 References: <20261130225254.204664-5-cassel@kernel.org>
@@ -69,86 +69,46 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3940; i=cassel@kernel.org; h=from:subject; bh=c1kiKztNpGBFiGjOKV9Dn101/TZkh3mJApWj6Mhek2s=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJ5/7ltnG8oVsDcpNQjFXL+a2zp9OdL32rz+Dlusbza3 HvqoEtMRykLgxgXg6yYIovvD5f9xd3uU44r3rGBmcPKBDKEgYtTACbiuoLhn+ZeoaoHbepOAtty Pot91ly0Q4VnUpPM+6+CBdsNsvda1zMyLPk3q9bv45LVrFMiJvuGTTFzZM+wipTpn/j4qryqYuI TJgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1576; i=cassel@kernel.org; h=from:subject; bh=Es0Jd7d7FxF0J9o5DXpuqIoYvBcONVn70QCG0fe3Vqs=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJ5/7lNNtrHsjdD6qx23mKB7FPVR5775p74/pRdW/3Xw mT7+bPzO0pZGMS4GGTFFFl8f7jsL+52n3Jc8Y4NzBxWJpAhDFycAjCRRz8Z/hdvqZhbmjNjyazD etfPvZOKcf+zwfdYnMPL2TNf37HaU3Ka4b9bTNwr/bu8EQ67zx07Uf3S7ZzGa2fRbxecPv4/bnb p13FGAA==
 X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
 Content-Transfer-Encoding: 8bit
 
-The PCIe Base Specification defines a Common Refclk architecture, where
-both ends of a Link use the same reference clock (REFCLK), and separate
-REFCLK architectures with No SSC (SRNS) or with Independent SSC (SRIS).
-The architecture has to be known before Link training, e.g. both ends of
-the Link have to schedule SKP Ordered Sets much more frequently in SRIS
-mode, and some PHYs need a different receiver configuration for separate
-REFCLKs.
+Several boards describe the reference clock (REFCLK) that the platform
+supplies to a slot, or to a device soldered down on the board, using a
+clocks property in the Root Port node, e.g. the R-Car Sparrow Hawk,
+Salvator-X(S), ULCB-KF and Geist boards. The Linux PCI slot power
+control driver enables this clock when powering on the slot.
 
-The architecture depends on how the REFCLK of each end of the Link is
-provided, which is not discoverable, and which cannot be derived
-reliably from the clocks described in DT:
-- Deriving it would require an absent clock to have a meaning, e.g. "the
-  Root Port does not supply a REFCLK" or "the endpoint uses the REFCLK
-  supplied by the host". In almost all existing DTs, an absent REFCLK
-  only means that it is not described, so such a rule would change how
-  existing DTs are interpreted.
-- A Root Port which supplies a REFCLK to a slot has the same clocks,
-  regardless of whether the device in the slot uses that REFCLK, or a
-  REFCLK of its own, e.g. an FPGA card set to use its local oscillator.
-  Describing the latter would require describing the REFCLK of a plug-in
-  card, or of another board, in the DT of the host.
-- Both ends have to operate in SRIS mode if either REFCLK uses SSC, but
-  the SSC configuration of the REFCLK of the other end is not known.
-  Always using SRIS for separate REFCLKs is not an option either, since
-  SRIS is not free, e.g. DWC based controllers do not support L0s in
-  SRIS mode.
-
-Add a 'refclk-mode' property, which describes the REFCLK architecture of
-the Link. Who supplies the REFCLK, and its SSC configuration, are still
-described using the clock binding, so the property only describes what
-the clock binding cannot.
-
-Today, this is either hardcoded in drivers, or configured using vendor
-specific properties, e.g. "nvidia,enable-ext-refclk", "nvidia,enable-srns"
-and "rockchip,rx-common-refclk-mode".
-
-The same property is added to the PCI endpoint controller binding in
-Linux, so that both ends of a Link are described the same way.
+Document the property in the PCI-PCI bridge schema, since the REFCLK is
+supplied to the Link of a Downstream Port, not to the host bridge. The
+spread spectrum clocking (SSC) configuration of the REFCLK can then be
+described using the standard assigned-clock-sscs property.
 
 Signed-off-by: Niklas Cassel <cassel@kernel.org>
 ---
- dtschema/schemas/pci/pci-bus-common.yaml | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ dtschema/schemas/pci/pci-pci-bridge.yaml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/dtschema/schemas/pci/pci-bus-common.yaml b/dtschema/schemas/pci/pci-bus-common.yaml
-index bfac42a..5376bed 100644
---- a/dtschema/schemas/pci/pci-bus-common.yaml
-+++ b/dtschema/schemas/pci/pci-bus-common.yaml
-@@ -160,6 +160,27 @@ properties:
-       not to advertise ASPM L1 Sub-States support if there is no CLKREQ signal.
-     type: boolean
+diff --git a/dtschema/schemas/pci/pci-pci-bridge.yaml b/dtschema/schemas/pci/pci-pci-bridge.yaml
+index 39a53eb..38552a6 100644
+--- a/dtschema/schemas/pci/pci-pci-bridge.yaml
++++ b/dtschema/schemas/pci/pci-pci-bridge.yaml
+@@ -28,6 +28,15 @@ properties:
+     contains:
+       const: pciclass,0604
  
-+  refclk-mode:
-+    description: |
-+      The reference clock (REFCLK) architecture of the Link, as defined by
-+      the PCIe Base Specification. It depends on how the REFCLK of each end
-+      of the Link is provided, which is not discoverable, but has to be known
-+      before Link training, e.g. to configure SRIS mode, or the receiver of
-+      the PHY.
++  clocks:
++    description:
++      The reference clock (REFCLK) that the platform supplies to the Link of
++      this Downstream Port, e.g. the REFCLK of a slot or of a connector, or the
++      REFCLK input of a device soldered down on the board. The spread spectrum
++      clocking (SSC) configuration of this clock is described by the
++      assigned-clocks and assigned-clock-sscs properties.
++    maxItems: 1
 +
-+        common: Common Refclk. Both ends of the Link use the same REFCLK.
-+        srns: Separate Refclk with No SSC. Each end of the Link uses its own
-+          REFCLK, and neither of them uses spread spectrum clocking (SSC).
-+        sris: Separate Refclk with Independent SSC. Each end of the Link uses
-+          its own REFCLK, and at least one of them uses SSC.
-+
-+      The SSC configuration of a REFCLK provided by the platform is described
-+      by the assigned-clock-sscs property. Note that both ends of the Link
-+      have to operate in SRIS mode if either REFCLK uses SSC, so the
-+      architecture cannot be derived from the local SSC configuration alone.
-+    $ref: /schemas/types.yaml#/definitions/string
-+    enum: [ common, srns, sris ]
-+
-   aspm-no-l0s:
-     description: Disables ASPM L0s capability
-     type: boolean
+   port:
+     $ref: /schemas/graph.yaml#/properties/port
+ 
 -- 
 2.56.1
 
