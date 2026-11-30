@@ -1,60 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023712;
-	b=m9FCb6j3Gu7mKjNZC28HUqbIMW7Q6ijrBE8MXhfSKwqRwR7KA8PEvyy+ZgQInYJl4prZ
-	 /nc6FUAsIlcmi1HCGZbdkeVeXIpo7jxyEqrunKwxEW34Mg77nbfS7XoE3gUEJ0SvAjVVc
-	 FQiuEZSXWZP9Wd5fcQ5Hv8JJzBkfiwdqPZ5jMsghV2NPshyCP/OvKUckiNerJDagUNkuw
-	 JTF8rkpbPQrROYJJHWYTesRavRB0Q0GaEWjBnLdYzXAKSL+84KJfgeEJklJkvNtGoNMqm
-	 fD6H3BjnZBTxLR1h6e4GxEGW8iZANJ1WtyEZXTuIdhMsOgvsqNOEBQ47r4sORwHPPlQ==
+	t=1796024590;
+	b=Y8YEXy94mg6GFjtuwFbAEVLhZNVLL7NambmuLZ3KB4PkYj0oWTgS/EgnIlhd1QiNCZxv
+	 Mtr8bCaNvrhpdgCOYiLj8++vkn2kqqI9Vo6CowviX70dGFOWaHuLrfh+rq6hjR6wQhtxs
+	 4xSkcGEqnk63Q0ySTnuYYXH0TVbf2CB0oSW4mAJKPHBrBc+jH4jCmYW+sPRIMTRZiUl4p
+	 JKwXr5+vh2lSvpnOCtGha6G/bPmA4uv78ogZS6BO+nvUqjzKRPYZGgBx9ey9fDNJvnk9W
+	 KFOrreVNBdK7L7/Vaky/oA+yLV43qt78peo1FDqg7rzeP7FIACnrtqHuV9jMdM9vJ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023712;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=BrL0g3iq49QcnBweZbuE0kIvG/PGNu1I9yv6x6jnd38=;
-	b=euP/b7QR/T686NOLsOjZJBNQhU1cN2oLwvyYLsNQE/CdgpwQhenLxdykGVwlP6hloHUi
-	 FymQV4eJH8LLpjrPLvI9+KYCQ/zjlHDzFpvGbwH8T0cR1rAjPMvA4TLWj2ks8+o8vDFxs
-	 hkhlqTIzW17/5gnbzTRyTYy0Gin4clrqDNGeCkJafhdnZECv2DjccZV6Ui6zGtTb1mJgT
-	 wJ8WDnR0RfPHrVOgeUKZREav9jP7eoRTxbuixFxEdxr9Cd6HH+JnjuId37t/lBIrO0RvY
-	 Ud2v1nipS500ZPD+J/PIwEusMKblnY7R6nFs+v909RuHvYsWn7zu3lM8Y+evPIWUCgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024590;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+	b=iw0Yy5dekuP/gm+xHDEm97OJVvX0gNjOugi5iek9ZTAp2Ak1YJZJfg5AJPcgMQMXgbSG
+	 F1XtS92IHn9gcmpKX6HiUljaQzoxgrAkaQVE2mAXFYOfNy8w04Aq8pabhhaZ57/BQA8ll
+	 LgS2MtNdy58ijt7EZ0GGypKgnAdgMK1OSpqj1RdL28nep0m//azNn1kczWjN1ruzx2bso
+	 lZAVnKGcMdrDgig7CuROCxsZ340l1AH02qnpgnVQyraxrjcTD9ja+3zOgi/bZN7mEnyDc
+	 oUpT7YqbrtWjWNF1nWW6cBeSvgbM8F2I3vzfUemiF1bQwBV5lGI49SK51GkN5/i6AYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2MC6Abm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm2w9swG;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526C6606A332;
-	Mon, 30 Nov 2026 07:28:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 410EC606A327
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 07:43:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 410EC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2MC6Abm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A783C1F00924;
-	Mon, 30 Nov 2026 07:28:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796023711;
-	bh=BrL0g3iq49QcnBweZbuE0kIvG/PGNu1I9yv6x6jnd38=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=W2MC6Abm1AKNDCnWHMtJBaYpHAuP/tZNZwVq/wQPPocL+YxulPay51owR8QeXv/VT
-	 lfJTa4oakR0QUgMLTQu8bvikSeQcc/f1O4APYLHUQy3wdB7m7eEGNuIwxeDkUsRybz
-	 mGV3C8vKs6C8n3NAcQcEiuJRkDLWGv/j8k3u/Y5OXAr02g4+l6/REjSfzZLxjLMHlA
-	 wHs872zBQ91mG1ZCxaz4MD/mWoAERrr3+Qvovg65Q/83zuwCbAfU7WbeWpGY7QJoo5
-	 F6VT9OIvDGUIoXDUbZ7gwXFA081rsKzjrLWhqBhPWCockIms0YtMLEzuQs6y5CmGS6
-	 JSkPZZ+Ng6RBw==
-Date: Mon, 30 Nov 2026 12:58:22 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Claudiu Beznea <claudiu.beznea@kernel.org>
-Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
-	bhelgaas@google.com, p.zabel@pengutronix.de, geert+renesas@glider.be, 
-	magnus.damm@gmail.com, claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	John Madieu <john.madieu.xa@bp.renesas.com>, Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: Re: [PATCH v7 13/14] PCI: rzg3s-host: Re-enumerate the bus on PCIe
- link-state changes
-Message-ID: <aw0j5Q5ibW-oacyI@debian>
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <20261019065025.2146539-14-claudiu.beznea@kernel.org>
- <179562719476.5580.14610373538848505541.b4-reply@b4>
- <2618cc81-4594-4ecb-8dda-acb3ab7fafaa@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm2w9swG
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so3730367b3a.1
+        for <linux-pci@vger.kernel.org>; Sun, 29 Nov 2026 23:43:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796024588; x=1796629388; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+        b=nm2w9swGsBFBZOHfgy0uBYq6VOajI8Z7cX8qa5LbsPoQNVRHCUAOrKcvZ3+q8vOTy1
+         iRv4CQysxq9JU/wxMMZg18ZxFK6zAA15NCZPEqp/JSdHe2CZ5+fvyUKQw4LUceNWgnXL
+         3vVVhpkMK3xCIxS00DY6qoI/6Kwy26RPWQ6JDYFydEk0widKCrHg5+xkxbXMNJbvmDrP
+         52WpXu8GcFYisGOwwg/s86scCNiqfYuYGh7yDAPKFqUF2VYpC7gvssLeQvxGApGOuHK5
+         SOsE1LKzaWGHcrIaUbG9lYdSyATEwRceW7xU+Yhh4fcwte3X6v5MWcAJlRlMZ/g3eviB
+         6fzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796024588; x=1796629388;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5KPcu4SgoPstkbY789IZ9O4SzG4NkOFlubHWP20egoI=;
+        b=FMdtCiIHmlqJajJ9YIuhz56N+j6wwrd3geJzkbExlBKprvz8KtdWkpta9l7tDsExjD
+         ZLmYmVYkyr2lV8+M2naaCewf/ulgpYO/IWBDI/AjVZm9umJ4PGkqi7eSJdaYuHxu1jnp
+         eY3cym0BGwgx8VuggLNVh1+Idu6lnGAaCDmTy7OoL7eyDNXfjHvjEDIgzU+wS7wuWcdK
+         LJ/lytJ/YTFgU6LnqSRW27Ah9kmnezA2+SZD+F7+8J232dSoxV/i325cSwKlGqO+Y/Ue
+         hHslsw6NOcL0NdDW1Oq3pqun03ZXXbhqDlzi2S9i37sYYy8ffCa1ey0m9nOP4PLHQgFA
+         Zd2w==
+X-Forwarded-Encrypted: i=1; AL+hErEPMM+p8ZkxGyhl3Znf5wxCxJd15qVH0KbWVtQfxMOMTrfFT3B3+Ka3oaSBP8+U8/QMmtZqfL0X4Jo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dlOm8MrQZgYi3rYfEOG+bSoI521zPswyKTp4K9VxhSfS1oPSw
+	feIRBTwSQMrpgZOSgx50M87kXt9QwO+MCNuPjIT/XlxR73E5roj+sCxY
+X-Gm-Gg: AZFdTZcPqBpOAP3EXKm8JLvEtt3Q+bahMHIMIIcdrGcSzNXS4KdEPon5a41Rw9POPRn
+	wK/dQ8kflf/K0o3eZHCJXe5cHN/92dRgCKGJeUCawWFGjAZ1YjjcHzB9DW0Ph/6+6yNW9lNNNxu
+	Cte7NrUAEEzlmhiUuJOunHODKXCkz51BJcBPOdJ0BngrxJTSBDqZCLf0nh1der2fKpIXCnHyaOR
+	6dP5c5/hkELgO6W9d3CJmZJ9ER0EcO7T/+RgErqP6r++v3pxN/K15LPv+qSWvBBGBE0jZT9MGKC
+	gB05BrXBOc4C2OiVc5/2NV6GfqAaZdqoWtcpUzlrJi3G4u3xgSY9dPYMhk60V/nIblZoLuSlDPb
+	3faCFT3o9TsOykC17ZGOvmk7Kd3zq5nNpihlgC5OWo/ihYSue5G/T2tMc5vdzUKfcONzO7YnZlT
+	OOfgNMzALLt6NfVkTcB27lExcJu/8qGVpuKcibSSJQpB2c8MfV4p3ahLARV5M1UT/Fssz6n0xuh
+	a5brZfqTQsHOnBXqhrlgM74Ql9YSOUNinnCq3oSEQq6zjlr/LaoTj/OxPt1HtLCPEQ7uzsbavPT
+	dEbnIITcSGWriKyAdqEXW0KVlRo=
+X-Received: by 2002:a05:6a00:80c:b0:8c2:5120:4218 with SMTP id d2e1a72fcca58-8c8792b5de6mr30090106b3a.7.1796024588508;
+        Sun, 29 Nov 2026 23:43:08 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm17135473b3a.15.2026.11.29.23.43.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 23:43:08 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:42:54 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Damien Le Moal <dlemoal@kernel.org>, 
+	Inochi Amaoto <inochiama@gmail.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Niklas Cassel <cassel@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Aksh Garg <a-garg7@ti.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Vladimir Oltean <olteanv@gmail.com>, 
+	Rhys Tumelty <rhys@tumelty.co.uk>, Qiang Yu <qiang.yu@oss.qualcomm.com>, 
+	Manikandan K Pillai <mpillai@cadence.com>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>, 
+	Hans Zhang <18255117159@163.com>, Yao Zi <me@ziyao.cc>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-ide@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, Yixun Lan <dlan@gentoo.org>, 
+	Longbin Li <looong.bin@gmail.com>
+Subject: Re: [PATCH v6 8/8] ata: ahci_imx: Use bulk PHY APIs for calibration
+ PHYs
+Message-ID: <aw0oMxRItHlSB_Da@inochi.infowork>
+References: <20261130063607.294823-1-inochiama@gmail.com>
+ <20261130063607.294823-9-inochiama@gmail.com>
+ <173fe224-6ec9-4f40-b63c-b2d88887901f@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,127 +113,162 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2618cc81-4594-4ecb-8dda-acb3ab7fafaa@kernel.org>
+In-Reply-To: <173fe224-6ec9-4f40-b63c-b2d88887901f@kernel.org>
 
-On Thu, Nov 26, 2026 at 07:40:41PM +0200, Claudiu Beznea wrote:
-> 
-> 
-> On 11/25/26 19:19, Manivannan Sadhasivam wrote:
-> > On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
-> > > From: John Madieu <john.madieu.xa@bp.renesas.com>
-> > > 
-> > > The RZ/G3{E, S}, RZ/V2{H(P), N} PCIe controllers do not expose the
-> > > standard PCIe Slot Capability registers, so the generic pciehp driver
-> > > cannot be used. The only link-state signal the hardware provides is the
-> > > DL_UpDown bit in the PEIS0 event status register, which is raised on every
-> > > Data Link layer up/down transition.
-> > > 
-> > > Enable DL_UpDown in PEIE0 and hook up an interrupt handler so the driver
-> > > can react to link-state changes: a device that trains after boot gets
-> > > enumerated, and a device that disappears on link loss is removed. This
-> > > provides hotplug-like behavior without the PCI hotplug core, which is
-> > > unavailable for the reason above.
-> > > 
-> > > On a DL_UpDown event the handler acks the W1C status bit and inspects
-> > > PCSTAT1.DL_DOWN_STS:
-> > > 
-> > > - Link up: re-run max link speed negotiation, wait for the link to settle
-> > >    and rescan the root bus. To cover the case where the device is replaced
-> > >    or removed while the system is suspended add the
-> > >    rzg3s_pcie_device_replaced(). It reads the vendor ID, device ID,
-> > >    revision ID and class code of the device behind the root port and
-> > >    compares them against the values cached in the corresponding
-> > >    struct pci_dev, along with the Device Serial Number cached in
-> > >    struct rzg3s_pcie_host::con_dev_dsn, mirroring pciehp_device_replaced().
-> > >    If the device is detected as replaced (or no longer present),
-> > >    pci_dev_set_disconnected() is called for all the devices on the bus
-> > >    below the root port, so that the teardown of the old devices does not
-> > >    end up accessing the newly connected device, and the devices are then
-> > >    removed. If a link up/down cycle occurred while devices are on the bus
-> > >    (fast link transitions coalesced into a single DL_UpDown event), the
-> > >    devices are removed and re-enumerated even if the connected device did
-> > >    not change.
-> > > - Link down: walk the bus in reverse and pci_stop_and_remove_bus_device()
-> > >    each child.
-> > > 
-> > > Both paths take pci_lock_rescan_remove() to serialize against the PCI
-> > > core.
-> > > 
-> > > Link events are processed only after the controller has been fully
-> > > initialized.
-> > > 
-> > > Add rzg3s_pcie_pm_notifier() to avoid the link event interrupt interfering
-> > > with the suspend/resume of the other PCIe devices in the topology, and to
-> > > avoid deadlocks caused by pci_dev_lock() being taken from the link event
-> > > handler while suspend/resume is in progress. The notifier disables the link
-> > > event interrupt before suspend and enables it and rescans the bus, on
-> > > resume, to pick up devices that may have been plugged or unplugged while
-> > > the system was suspended. struct rzg3s_pcie_host::started was added to
-> > > avoid touching the controller registers in case the resume failed.
-> > > 
-> > > While at it, make probe tolerant of an absent device. Previously, if the
-> > > link failed to come up during rzg3s_pcie_host_setup(), probe tore the
-> > > controller back down and failed. Ignore the timeout returned by
-> > > rzg3s_pcie_wait_for_link_up(), leave the controller and refclk running,
-> > > and let the link-up path enumerate the device once it appears.
-> > > 
+On Mon, Nov 30, 2026 at 04:14:10PM +0900, Damien Le Moal wrote:
+> On 11/30/26 15:36, Inochi Amaoto wrote:
+> > Currently the i.MX8QM SATA PHY relies on the first two HSIO lanes
+> > for shared impedance calibration. Store these calibration PHYs in
+> > a bulk array and acquire them by name with devm_phy_bulk_get().
+> > Then process it in the lane id order in the imx8_sata_enable().
 > > 
-> > This patch is doing too much things at once which makes it hard to follow.
-> > I can easily say that you've combined 4-5 patches into one.
+> > The document of this controller shows that the PHY will enter
+> > calibration mode only after it is deasserted. And this deassert
+> > is performed in the PHYs' power_on() callback. As the init()
+> > callback only enabled the clocks of the calibration PHY. It
+> > should be safe to use bulk api to init all the calibration PHYs
 > 
-> If doing otherwise different bits of this functionality will not work as
-> expected. E.g., I you are referring to the code behind
-> rzg3s_pcie_device_replaced() and/or rzg3s_pcie_pm_notifier(): these were
-> pointed out by Sashiko and I tried to address them. W/o these the
-> functionality that the patch tried to cover will not fully work for suspend
-> to RAM. I tried to avoid sets like:
-> 
-> patch 1: add functionality X
-> patch 2: address corner case Y for functionality X
+> "should be safe" ? Did you actually test this or are you assuming it is ok and
+> works?
 > 
 
-Why don't you have patches addressing the corner cases in preparation of the
-functionality first?
+I checked the document and assumed it is OK as the document has no
+words on the requirement that the calibration PHYs should be init fully
+one by one.
 
-> > And even worse, you
-> > add code to remove devices in this patch and add recovery in the next patch.
+In fact, I already said it is untested as I do not have a borad in
+the cover letter.
+
+Regards,
+Inochi
+
+> If you actually tested this, then please reword.
 > 
-> This split was requested by you in the previous review round:
-> https://lore.kernel.org/all/a7koqtuhya3psx7mmest3io5h775jxscivumouv64kbu23pssv@xkkqondobxui
+> Other that this, this looks good to me.
 > 
-
-I'm not complaining about the split, but just the fact that you are removing the
-devices despite recovering the link.
-
-> Please let me know if I misunderstood your request.
+> > before powering on them, as the bulk api can preserve the power
+> > on order.
+> > 
+> > Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> > Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
+> > ---
+> >  drivers/ata/ahci_imx.c | 54 +++++++++++++-----------------------------
+> >  1 file changed, 17 insertions(+), 37 deletions(-)
+> > 
+> > diff --git a/drivers/ata/ahci_imx.c b/drivers/ata/ahci_imx.c
+> > index 6aaa18e29abc..3f7856eb4f08 100644
+> > --- a/drivers/ata/ahci_imx.c
+> > +++ b/drivers/ata/ahci_imx.c
+> > @@ -25,6 +25,8 @@
+> >  
+> >  #define DRV_NAME "ahci-imx"
+> >  
+> > +#define NUM_CALIPHY		2
+> > +
+> >  enum {
+> >  	/* Timer 1-ms Register */
+> >  	IMX_TIMER1MS				= 0x00e0,
+> > @@ -66,8 +68,7 @@ struct imx_ahci_priv {
+> >  	struct clk *ahb_clk;
+> >  	struct regmap *gpr;
+> >  	struct phy *sata_phy;
+> > -	struct phy *cali_phy0;
+> > -	struct phy *cali_phy1;
+> > +	struct phy_bulk_data cali_phys[NUM_CALIPHY];
+> >  	bool no_device;
+> >  	bool first_time;
+> >  	u32 phy_params;
+> > @@ -428,30 +429,20 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  	 * Initialize the first two lane PHYs here, although only the
+> >  	 * third lane PHY is used by SATA.
+> >  	 */
+> > -	ret = phy_init(imxpriv->cali_phy0);
+> > +	ret = phy_bulk_init(NUM_CALIPHY, imxpriv->cali_phys);
+> >  	if (ret) {
+> >  		dev_err(dev, "cali PHY init failed\n");
+> >  		return ret;
+> >  	}
+> > -	ret = phy_power_on(imxpriv->cali_phy0);
+> > +	ret = phy_bulk_power_on(NUM_CALIPHY, imxpriv->cali_phys);
+> >  	if (ret) {
+> >  		dev_err(dev, "cali PHY power on failed\n");
+> > -		goto err_cali_phy0_exit;
+> > -	}
+> > -	ret = phy_init(imxpriv->cali_phy1);
+> > -	if (ret) {
+> > -		dev_err(dev, "cali PHY1 init failed\n");
+> > -		goto err_cali_phy0_off;
+> > -	}
+> > -	ret = phy_power_on(imxpriv->cali_phy1);
+> > -	if (ret) {
+> > -		dev_err(dev, "cali PHY1 power on failed\n");
+> > -		goto err_cali_phy1_exit;
+> > +		goto err_cali_phy_exit;
+> >  	}
+> >  	ret = phy_init(imxpriv->sata_phy);
+> >  	if (ret) {
+> >  		dev_err(dev, "sata PHY init failed\n");
+> > -		goto err_cali_phy1_off;
+> > +		goto err_cali_phy_off;
+> >  	}
+> >  	ret = phy_set_mode(imxpriv->sata_phy, PHY_MODE_SATA);
+> >  	if (ret) {
+> > @@ -465,10 +456,8 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  	}
+> >  
+> >  	/* The cali_phy# can be turned off after SATA PHY is initialized. */
+> > -	phy_power_off(imxpriv->cali_phy1);
+> > -	phy_exit(imxpriv->cali_phy1);
+> > -	phy_power_off(imxpriv->cali_phy0);
+> > -	phy_exit(imxpriv->cali_phy0);
+> > +	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
+> > +	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
+> >  
+> >  	/* RxWaterMark setting */
+> >  	val = readl(hpriv->mmio + IMX8QM_SATA_AHCI_PTC);
+> > @@ -480,14 +469,10 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+> >  
+> >  err_sata_phy_exit:
+> >  	phy_exit(imxpriv->sata_phy);
+> > -err_cali_phy1_off:
+> > -	phy_power_off(imxpriv->cali_phy1);
+> > -err_cali_phy1_exit:
+> > -	phy_exit(imxpriv->cali_phy1);
+> > -err_cali_phy0_off:
+> > -	phy_power_off(imxpriv->cali_phy0);
+> > -err_cali_phy0_exit:
+> > -	phy_exit(imxpriv->cali_phy0);
+> > +err_cali_phy_off:
+> > +	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
+> > +err_cali_phy_exit:
+> > +	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
+> >  
+> >  	return ret;
+> >  }
+> > @@ -844,15 +829,10 @@ static int imx8_sata_probe(struct device *dev, struct imx_ahci_priv *imxpriv)
+> >  		return dev_err_probe(dev, PTR_ERR(imxpriv->sata_phy),
+> >  				     "Failed to get sata_phy\n");
+> >  
+> > -	imxpriv->cali_phy0 = devm_phy_get(dev, "cali-phy0");
+> > -	if (IS_ERR(imxpriv->cali_phy0))
+> > -		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy0),
+> > -				     "Failed to get cali_phy0\n");
+> > -	imxpriv->cali_phy1 = devm_phy_get(dev, "cali-phy1");
+> > -	if (IS_ERR(imxpriv->cali_phy1))
+> > -		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy1),
+> > -				     "Failed to get cali_phy1\n");
+> > -	return 0;
+> > +	imxpriv->cali_phys[0].id = "cali-phy0";
+> > +	imxpriv->cali_phys[1].id = "cali-phy1";
+> > +
+> > +	return devm_phy_bulk_get(dev, NUM_CALIPHY, imxpriv->cali_phys);
+> >  }
+> >  
+> >  static int imx_ahci_probe(struct platform_device *pdev)
 > 
-> > If
-> > you are recovering the link, why do you need to throw the devices away?
 > 
-> The controller don't support native hotplug, but has only IRQ support for
-> link up/down events. The idea behind this work was to treat the IRQ link
-> up/down events as hotplug events.
-> 
-> The .reset_root_port() was added since it was noticed that on RZ/G3S, the
-> NVME connected to PCIE_SLOT don't work after a link down/up sequence w/o it.
-> 
-
-Ideally, I would expect the link to retrain in the event of LDn and bring back
-the devices to working state again. I don't like removing the PCI devices and
-adding them back. If you look at existing drivers supporting reset_root_port()
-callback, none of them do these.
-
-But that being said, there is an inherent race in this approach. Since the
-recovery happens behind the back of the PCI client driver, it doesn't know when
-not to poke the device. So if the driver tries to access the device when
-recovery is being done (or before), then it can result in completion timeouts.
-For addressing this issue, we need a callback that tells the drivers to quiesce,
-but adding such callback is a separate discussion.
-
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
+> -- 
+> Damien Le Moal
+> Western Digital Research
