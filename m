@@ -1,44 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028049;
-	b=hamC6AFL2yZGgXBkh/Dm6iTBCmEV3Bn5Yckiif2Qrumjs0B4p5LBT0rr7wWBnydwC21B
-	 IJepBgTe7k6ON82jb1uVBvfmT3VOhR4iR17O9yVpTYOVlum5k0MGcGoMmXR8LT3x46sIf
-	 oX+Y95yJfVb/O1/9ngVWr+lfBwfKO3PNamDU9LiPL8330Kre7cql3VH8/iGc3HrcL2QlI
-	 gFANakGoy2XHTYZ99rGEEPlo4Ic/l4gWPljSCshts6vAbe4bqN2LI/SR2Bl1ozVdiO9oY
-	 hZlAdpO+/6hKTYd68bRWN7lvOYuVnk+Tcf0Ku6Zq2zamJSUoJBOXytP1vR0kOef8ELQ==
+	t=1796028701;
+	b=LHrjeS8JafXLoX5wx5oWJuzUU/o6N6h8/AD2kocDHgw8UtIcgPtGc99IEg7vQZ8EdmjT
+	 QDiAOpwzbwi5/iNB5iyvzDFame35Wi2YUEuGrSNh5+/z/oo9j5xFaj8YQqYwOUsu8x7n7
+	 LefBYeA0DxsDhTWjfXLr9PSXKDX2LtiHxg9TALPdARH9i7GGeV1ebQ4juXxkBX+BGnh5p
+	 a+sWoNdIC6k19/maAI4B4ZAliqimngmKn0Y0cSFy8UR9ZQZherH39XTAimISDuizffUNx
+	 mADhb4zyNRAAHoZ4lZiedlFXVPaDr0JNc5DIeI/hFz9vxo4zLeXHu8rsbcd/o91uZAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028049;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=RFgcZYh9+xSxFVbvcjNtpbZMe4mhIjp4IFjC6haEipg=;
-	b=m7kTrZc9LehseKmNpvS0BgIsmi/6Hrhiyw0F4WbZzR0jAUZCjjiNEB+PcG9sMJsmFiwE
-	 qv9gfvyzTncVf3ejkWsMKW8ONUuCd15hlQZIKjY5HvAzCIqu6VqFfWYa5QqMkG0jngyh5
-	 UpXXEf8y5zpmG1qPJgC52aSTJc4DPOqjswPOR6aUvV4sRHMSNoNTmlJ4/XgxY4vLTKui0
-	 W7zMVr9qRi5oOSHq31wGsHvfXMj+eC7vhmJ1eA/AM1bySKYk9UsMGSDBtQK7Ornr/V46i
-	 40K+HEiAGqA2gVKkZDLGxEmwLSeremh0zqXVxTQlfCwLScg5ptRAp3PnGbVvgT50v2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028701;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=G/yjw3s2i5TWr4G+ikbvKSWmZXY2NCvMFvoQAXt6xL0=;
+	b=xZ4YDW46wd3j0D0bidwjUBMpyeV804g8nKj3GhkZPDMTLoqzOeWcztEi1nIPvuB3rlrd
+	 r4Id2AgkaFwmVMqGFWY5F3JnzH8VZ/U2Lwm+VxUV7UNaCBLQY+Y+M/DDQ4rXj1dNMHqJo
+	 +jh57FH0OCY1TK9vQb7/QRZUcgiHOMMhgcluWQr8F1dX0RaaLGimiWKjmOr1m5PUsXbvc
+	 G0TcvPLhm8U8j/dbY/7Vs4pwO6w3giiDdcEZtECTCEZUyQFP48zed3e8AygWlACJw2gtP
+	 hDa6v0114rXaSzMYnRE+uaHnVPxScwf2+7YbxV/EZjN2HHtZBf8ZT/0KV6hBgn/JsmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fHenqE8u;
-	arc=none smtp.remote-ip=210.79.60.123
-Received: from mail-m60123.netease.com (mail-m60123.netease.com [210.79.60.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC18606A32A;
-	Mon, 30 Nov 2026 08:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC18606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fHenqE8u
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 567d522fd;
-	Mon, 30 Nov 2026 16:40:29 +0800 (GMT+08:00)
-Message-ID: <5b757016-3926-4123-a02b-d7348448b535@rock-chips.com>
-Date: Mon, 30 Nov 2026 16:40:28 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2160606A31C;
+	Mon, 30 Nov 2026 08:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2160606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id EAB3368BEB; Mon, 30 Nov 2026 09:51:35 +0100 (CET)
+Date: Mon, 30 Nov 2026 09:51:35 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: moncef.mechri@gmail.com
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH] nvme-pci: Exclude Intel 760p on Dell XPS 13 7390 from
+ simple suspend
+Message-ID: <20261130085135.GA11399@lst.de>
+References: <20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,76 +51,93 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, =?UTF-8?Q?Enrique_Hern=C3=A1ndez_Bello?=
- <ehbello@gmail.com>, lpieralisi@kernel.org, kwilczynski@kernel.org,
- bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, heiko@sntech.de, dlemoal@kernel.org,
- devicetree@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive delay
- configurable
-To: Manivannan Sadhasivam <mani@kernel.org>, Igor Velkov <iav@iav.lv>
-References: <20261104215848.2087944-1-ehbello@gmail.com>
- <20261104215848.2087944-3-ehbello@gmail.com>
- <179596114526.2288.5995800864070065544.b4-reply@b4>
- <20261129-rockchip-pcie-ltssm-order-1@iav.lv> <aw0rinzOKMPaQlPU@debian>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <aw0rinzOKMPaQlPU@debian>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22b9cda8303a4kunma8d2a1caede644
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ0JJVktJTRkeTExKHksZTlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=fHenqE8u+/69Nw9D1tVbSFL7QNQ4NoKL4gdM+RI/hp80VqX0ZI7sXt1ZLZp14yIAFnCUGNrzf8qg4AhIHg1jKXymvPoCjY5+z8e8+JrxfpyxTInAoRchMjEFlPul29O1seBkzRM0gKUDNPyCtIHAhhk4oGQ4rwiTWZ+Yf1bW+zs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=RFgcZYh9+xSxFVbvcjNtpbZMe4mhIjp4IFjC6haEipg=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-在 2026/11/30 星期一 15:57, Manivannan Sadhasivam 写道:
-> On Sun, Nov 29, 2026 at 08:20:36PM +0200, Igor Velkov wrote:
->> On 2026-11-29 19:35 +0530, Manivannan Sadhasivam wrote:
->>> Basically, I just moved the LTSSM start after PERST# deassert and increased the
->>> status check to 1s as per the spec.
->>
->> The diff does not move the start of training: rockchip_pcie_init_port()
->> already sets PCIE_CLIENT_LINK_TRAIN_ENABLE for the RC, in the
->> PCIE_CLIENT_CONFIG write before the core resets are released. The moved
->> write only sets the bit again, so the 1 s timeout is the only change.
-> 
-> Ah, I didn't look into the implementation of rockchip_pcie_init_port(). But it
-> feels super weird to start the LTSSM in two successive places without a comment
-> in the code.
-> 
+It feels like we should just ignore the StorageD3Enable for this model
+entirely.  It obviously is safe as we do that for various SSDs.
 
-Looking back through the git history, this appears to be a leftover from
-the rework that added EP support. In practice, rockchip_pcie_init_port()
-should not enable LTSSM, that call can simply be removed. The LTSSM
-enable in rockchip_pcie_host_init_port() could then be moved to after
-#PERST is deasserted.
-
->> To start training after PERST#, init_port() would have to clear the bit
->> for the RC (PCIE_CLIENT_LINK_TRAIN_DISABLE).
->>
->> Enrique, a test on the ROCK Pi 4C that needs no register change:
->> move msleep(PCIE_T_PVPERL_MS) to before rockchip_pcie_init_port().
->> The pulse stays ~100 ms, but training starts only just before PERST#
->> is released.
->>
+On Mon, Nov 30, 2026 at 01:45:50AM -0300, Moncef Mechri via B4 Relay wrote:
+> From: Moncef Mechri <moncef.mechri@gmail.com>
 > 
-> That reduces the delay window, which can help. But ideally, LTSSM should be
-> started after PERST# deassert. But doing so would require some code reorg and
-> need to ensure that the sequence mentioned in the hardware manual is not
-> disturbed.
+> The Dell XPS 13 7390 (Comet Lake) firmware sets StorageD3Enable for
+> the NVMe drive, so the driver applies NVME_QUIRK_SIMPLE_SUSPEND and
+> puts the drive into D3hot during s2idle. With an Intel 760p/Pro 7600p
+> (8086:f1a6) in D3hot, the PCH never enters S0ix: the package is in C10
+> for nearly all of the suspend, but the SLP_S0 residency counter does
+> not move. With intel_pmc_core.warn_on_s0ix_failures=1, a resume from
+> such a suspend logs, for example:
 > 
-> Perhaps, Rockchip folks should make such a change?
+>   intel_pmc_core INT33A1:00: CPU did not enter SLP_S0!!! (S0ix cnt=0)
 > 
-> Shawn, comments?
+> and the SLP_S0 debug status shows, among others, PCIE_LOW_POWER,
+> USB2_SUS_GATED and MPHY_CORE_GATED as not met. Over several overnight
+> suspends, the battery charge dropped by 1.5-1.6 percentage points per
+> hour, roughly 0.8 W based on the battery's design capacity.
 > 
-> - Mani
+> The platform does reach S0ix in runtime idle with the display off,
+> with the drive in D0. Keeping the drive in D0 during s2idle, so that
+> the driver sets an NVMe power state instead, restores S0ix:
 > 
-
+>   - nvme.noacpi=1: 556.8 s of S0ix in a 596.7 s suspend
+>   - this patch, all devices enabled in the BIOS: 556.5 s of S0ix in a
+>     596.5 s suspend
+> 
+> In both cases about 40 s of the suspend is spent outside S0ix. Over a
+> 20,995 s (5.8-hour) suspend with this patch, the battery charge dropped
+> by 153 mAh, about 0.38 percentage points of the design capacity per
+> hour, or roughly 0.2 W.
+> 
+> Add this drive and laptop to the combinations that ignore
+> StorageD3Enable, as is already done for some Kingston and Samsung
+> drives. The XPS 13 7390 also shipped with other SSDs, which were not
+> tested, so the quirk is limited to this drive.
+> 
+> Tested on a Dell XPS 13 7390 (i7-10710U, BIOS 1.29.0) with an Intel
+> SSDPEMKF512G8 (firmware 7002), on 7.3.6 with this change applied.
+> 
+> The analysis that led to this change, the patch and this changelog were
+> produced with the help of an AI coding assistant (Claude, by Anthropic),
+> working from intel_pmc_core debug output, suspend traces and battery
+> measurements collected on the affected laptop. OpenAI Codex reviewed
+> the analysis and the patch.
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com>
+> ---
+>  drivers/nvme/host/pci.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+> index 076603df0..1bb88898b 100644
+> --- a/drivers/nvme/host/pci.c
+> +++ b/drivers/nvme/host/pci.c
+> @@ -3874,6 +3874,16 @@ static unsigned long check_vendor_combination_bug(struct pci_dev *pdev)
+>  		    dmi_match(DMI_BOARD_NAME, "PH4PRX1_PH6PRX1") ||
+>  		    dmi_match(DMI_BOARD_NAME, "PH6PG01_PH6PG71"))
+>  			return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
+> +	} else if (pdev->vendor == 0x8086 && pdev->device == 0xf1a6) {
+> +		/*
+> +		 * Exclude Intel 760p/Pro 7600p from NVME_QUIRK_SIMPLE_SUSPEND
+> +		 * on the Dell XPS 13 7390. With the drive in D3hot the PCH
+> +		 * never enters S0ix in s2idle sleep, which more than doubles
+> +		 * the battery drain while suspended.
+> +		 */
+> +		if (dmi_match(DMI_SYS_VENDOR, "Dell Inc.") &&
+> +		    dmi_match(DMI_PRODUCT_NAME, "XPS 13 7390"))
+> +			return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
+>  	}
+>  
+>  	/*
+> 
+> ---
+> base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+> change-id: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
+> 
+> Best regards,
+> -- 
+> Moncef Mechri <moncef.mechri@gmail.com>
+> 
+---end quoted text---
