@@ -1,68 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051099;
-	b=orDpOvfmnUflT4LG5knFN1gFBOhUqs4PH1K2xJ4qPYxPpSWm0/ohkHKFj1oVx4CaQ/VX
-	 zJEyIFLKUw8gsDDhxTTm1h+epxxB2SntXw4bZXxBSSYGxiBk5/6aYxsfMCnJ80szCj6sg
-	 XkR3LLt+aRjmwIG6uCR1zWHTuRQjZcB3RLJk17Wn3sNuXsAAPfvT7DZgwR9R2JpWMk7d0
-	 unNw6yulhq79eXl9LBq2RJ2znhEC6xP19Mu4JZ2XjJT8H/LTH4NrL0qFsb0pCy9g3XvDH
-	 UYVM/Z5kduCh7dcG4Dtzxfl30q1RdxfmQcsfsTOTMnDLn7TzlYndjfQCwyD629HCBuQ==
+	t=1796052752;
+	b=pQiIb/9B60wYm35W1KxcJJ+pqrvjlll1CxkAnnYoYKAFoHjXv+jkKv5jjE7DGgwrt7GZ
+	 3UHSPwVUvbHacG0HS7wVM90rVto9rt6wxflf1H4H7XwDscqPil2FejrckzP2GLIseMjWl
+	 LLZIW4+yXxM8y8YeILZnam0Djt5h74LtLrGlY7BS0TyTzKF5LPzHEwR7henFqzmm1d22N
+	 HSRA7VxNLk44HDWrFtEqaji2x3sg9HTGkqvZdzgJInMCsRj2utMSItR8h3j0P7QKuPT9V
+	 n4oKvg/ZHk0clS0C5wqY9Oy7O1+DURsljtQ/RkhVfgPUTX72n7x4K748sA9TsQ4rgUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051099;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5btIWBTr9ExMBYvSV0W3GLXf4eZwTHZHXuI/GoeyD0Q=;
-	b=5ewl4fSfjo2S+eUgTMjzH2jufVKkhi9kipCOlkJuAO2Ybwpbqs7mhrL7K8noj3+4M9JQ
-	 DBB3qp0Vrts4HT54yJ/HE5KwZbsKpr9o3KJX3UiJ4ifsanO6R8F52G3bu9evr2Y7lfg3F
-	 RSst5zR9nCNOIbREKEYAr3PrVaU7TZaYAa+pzkUsKlLAnxUdjgSNmOKh1N3P719jOU/kb
-	 krhcHKAK3CVReMk7VknYWVGw7fUV3YQPup58IsojmGKt43eYrMEVpZaTC10UmQ2Mi/1PC
-	 NwYxe6AO8jaEvzvozZIjjqjdihJAM/+zCEd7D250z2JuYyninFii6jiQePzJIki0BkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052752;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=tfVjeAsvvyO5KDDcWyextwtnebBURtG6Bw7XCX01/5Y=;
+	b=gpket9RrE1UOH6r8pRrHlLTmc7vkNYlOnRpTjKGbjcEcosQ2gj6RTC+P6ANQjalrCiho
+	 YqPygZ4eXMkAbG102POVanCkroCHQOwRglcwKYbfwohttQmMpFmfiKbJswyMDhGdfuQet
+	 QsUV6g1ykOcLJM2oKKmv85dfDFY8KDi5ie0ILEoaFq9A8psEgwSorE6IvrSbknRY5wMBV
+	 vv18EkzcihUoQx3rKjB2hgTYSZhIqeSNpeJs6CYaGL0dlCQQojqHbUheOAVeN9MQU2YOE
+	 XZerpEQFN+Jj1r8bGk2hNZ+n7jxHFb4ydF4epQIK9ojFXQSwISdl8bdjCK0sHKwMNLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EnepDxuz;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D6VsnalI;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 748A4606A31C
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 15:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 748A4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27ABA606A320
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 15:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27ABA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EnepDxuz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796051098; x=1827587098;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=5btIWBTr9ExMBYvSV0W3GLXf4eZwTHZHXuI/GoeyD0Q=;
-  b=EnepDxuz+kUPFK+rIemV3c2CjOfg/0fECMQqKcxMObAzUxW7TgqLkquG
-   SzAdvA7lAyTNOuj7DojHGMtxs8gOqo2815fzkBiFstzYABd/G+f9U/dx/
-   gfL+P52jneFTjPd8LfHieXceTi/F+hnD3/QaazpvI+WBguA+xbe+HlGTI
-   0JGWPWr/maOSZztcW15e33OnlIWB/NcDeBHeY8rVY3Uxxokk1w+5zk+HC
-   LPueR6elOIHSm0TkQ656YWTTTwfKaKe6W4UJXLJTgMuDir5h2NBi8mMDc
-   gez1vHA8PKnZcQNBxXvUEvLK7GxrH4wFdCI7TE6hEUinDWPdeYmvQa2V3
-   Q==;
-X-CSE-ConnectionGUID: 7FDvNtCWQ1qdIv/KSQev9Q==
-X-CSE-MsgGUID: B0xSXWdGR7e4vlUPD7oidw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4773496"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4773496"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:04:57 -0800
-X-CSE-ConnectionGUID: 40cRnZX0RHGfD+Wg0avt6A==
-X-CSE-MsgGUID: DVHioyK7QV+BKdn9fAfYSw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12949050"
-Received: from skuppusw-desk1.jf.intel.com (HELO [10.24.80.125]) ([10.24.80.125])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:04:58 -0800
-Message-ID: <fa68dad4-3b03-4601-b410-00e1f1e8eab7@linux.intel.com>
-Date: Mon, 30 Nov 2026 07:04:57 -0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D6VsnalI
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 918ADC2AC6A;
+	Mon, 30 Nov 2026 15:32:40 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 71F2C6007C;
+	Mon, 30 Nov 2026 15:32:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2732A11EA00C4;
+	Mon, 30 Nov 2026 16:32:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796052749; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=tfVjeAsvvyO5KDDcWyextwtnebBURtG6Bw7XCX01/5Y=;
+	b=D6VsnalI+D2REM7SNMjxdsC0xSKQUUMv9QzHHK+WRSKF1Z+ZA48Xi0qhRcvHv/afmG43X8
+	ECweVMEJOuQdVPgC3ZML84jgykz3yDlnoP3w6lBKwxsvdSN2ErQR5vFbJ047AAELIeZ1AE
+	A7YxiAt2+uoE074ZS9oCHDGryggsmLTuXCR+S6R0KaajnWAY91Xl0tIfB7F+yev8f3anu1
+	rVxCNMwVbqEW58+Bv3fcwycc/rVwspA8SwkCFflb7Ou0ieNUly+TUef2q9USVPqkMR9Pka
+	RBloDInChTbc3bLKQIILGViLRlJkOImjPZ4LRRRvJTNT27ERuO4vo2HhAwFbNg==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	linux-pci@vger.kernel.org,
+	Paul Cercueil <paul.cercueil@bootlin.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] PCI: Fix root port reset lock ordering
+Date: Mon, 30 Nov 2026 16:32:18 +0100
+Message-ID: <20261130153218.189926-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -72,87 +69,93 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI/AER: Check error status registers if Error Source ID
- is zero
-To: Lukas Wunner <lukas@wunner.de>, Bjorn Helgaas <helgaas@kernel.org>,
- linux-pci@vger.kernel.org
-Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
- Oliver OHalloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org,
- Keith Busch <kbusch@kernel.org>,
- Maciej Grochowski <Maciej.Grochowski@sony.com>,
- Yazen Ghannam <yazen.ghannam@amd.com>
-References: <1ddc35c51b5317988bbf235c467a9534218c6ea4.1795717157.git.lukas@wunner.de>
-Content-Language: en-US
-From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-In-Reply-To: <1ddc35c51b5317988bbf235c467a9534218c6ea4.1795717157.git.lukas@wunner.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Currently, pci_host_reset_root_port() calls pci_lock_rescan_remove(),
+to protect pci_bus_error_reset().
 
-On 11/26/26 10:35, Lukas Wunner wrote:
-> Since commit 6d69eeae8966 ("PCI/AER: Check validity of Error Source ID
-> register"), the AER driver checks whether the Error Source ID register
-> contains either the ID of the Root Port (or RCEC) itself, or of a device
-> subordinate to the Root Port (or associated with the RCEC).
-> 
-> If this check succeeds, the Error Source ID register is assumed to contain
-> a valid value and is not double-checked by reading error status registers.
-> 
-> However per PCIe r7.1 sec 2.2.9.1, devices may send Completions with a
-> zero Completer ID "prior to the initial device Configuration Write
-> Request".  Similarly, CXL r4.0 sec 8.1.5.1 states that a Component may
-> generate a CREDIT_RTN IP2PM message with a zero bus number after reset,
-> which can fail ACS Source Validation and trigger an ACS Violation Error.
-> 
-> On ARM platforms, there is often a Root Port at address 0000:00:00.0,
-> which makes it impossible to discern whether a zero Error Source ID refers
-> to the Root Port or to an uninitialized device downstream.
-> 
-> For this reason, always double-check error status registers if the Error
-> Source ID is zero.
-> 
-> Fixes: 6d69eeae8966 ("PCI/AER: Check validity of Error Source ID register")
-> Signed-off-by: Lukas Wunner <lukas@wunner.de>
-> ---
+The reset function then calls pci_reset_bridge(), then pci_slot_reset(),
+pci_reset_hotplug_slot(), which will call the .reset_slot callback.
+For a pciehp root port, this calls the pciehp_reset_slot() function,
+which will grab the 'reset_lock'.
 
-Reviewed-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+On the other hand, the pciehp IRQ handler pciehp_ist() gets the
+'reset_lock' first, then calls pciehp_handle_presence_or_link_change(),
+which will call pciehp_enable_slot(), __pciehp_enable_slot(),
+board_added(), then finally pciehp_configure_device(), which will call
+pci_lock_rescan_remove().
 
-> base-commit: 6d69eeae8966bc3bea0facbd550f45ef9de41cc4
->  
-> This fixes a commit queued on pci/aer.  It can either be folded into
-> that commit or applied on top of pci/aer, whichever is preferred.
->  
->  drivers/pci/pcie/aer.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-> index 1973b6e..24b014b 100644
-> --- a/drivers/pci/pcie/aer.c
-> +++ b/drivers/pci/pcie/aer.c
-> @@ -1158,6 +1158,10 @@ static int add_error_device(struct aer_err_info *e_info, struct pci_dev *dev)
->  
->  static bool source_id_valid(struct pci_dev *root, u16 id)
->  {
-> +	/* ID is zero prior to initial device config (PCIe r7.1 sec 2.2.9.1) */
-> +	if (id == 0)
-> +		return true;
-> +
->  	/* The Root Port or RCEC can itself be a valid Error Source */
->  	if (pci_dev_id(root) == id)
->  		return true;
-> @@ -1186,7 +1190,7 @@ static bool is_error_source(struct pci_dev *dev, struct aer_err_info *e_info)
->  	u16 reg16;
->  
->  	/* Some Root Ports report an invalid Error Source ID */
-> -	if (e_info->id_valid &&
-> +	if (e_info->id && e_info->id_valid &&
->  	    !(dev->bus->bus_flags & PCI_BUS_FLAGS_NO_AERSID)) {
->  		/* Device ID match? */
->  		if (e_info->id == pci_dev_id(dev))
+Address this ABBA locking issue by temporarily releasing the
+'reset_lock' in pciehp_{un}configure_device, just to grab the rescan
+lock before locking the 'reset_lock' once again.
 
+Fixes: 4c99bace4f4e ("PCI: host-common: Add link down handling for Root Ports")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
+ drivers/pci/hotplug/pciehp_pci.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pciehp_pci.c
+index 65e50bee1a8c..20549c83870e 100644
+--- a/drivers/pci/hotplug/pciehp_pci.c
++++ b/drivers/pci/hotplug/pciehp_pci.c
+@@ -21,11 +21,28 @@
+ #include "../pci.h"
+ #include "pciehp.h"
+ 
++static inline void pciehp_lock_rescan_remove(struct controller *ctrl)
++{
++	/*
++	 * pciehp_ist() calls us holding reset_lock, whereas the error-reset
++	 * path takes pci_rescan_remove_lock before reset_lock.  Drop the
++	 * reader to acquire the rescan lock as the outermost lock, then
++	 * reacquire reset_lock below it so the order rescan lock ->
++	 * reset_lock is preserved.
++	 */
++	lockdep_assert_held_read(&ctrl->reset_lock);
++	up_read(&ctrl->reset_lock);
++
++	pci_lock_rescan_remove();
++	down_read_nested(&ctrl->reset_lock, ctrl->depth);
++}
++
+ /**
+  * pciehp_configure_device() - enumerate PCI devices below a hotplug bridge
+  * @ctrl: PCIe hotplug controller
+  *
+  * Enumerate PCI devices below a hotplug bridge and add them to the system.
++ * The caller must hold @ctrl->reset_lock for reading.
+  * Return 0 on success, %-EEXIST if the devices are already enumerated or
+  * %-ENODEV if enumeration failed.
+  */
+@@ -36,7 +53,7 @@ int pciehp_configure_device(struct controller *ctrl)
+ 	struct pci_bus *parent = bridge->subordinate;
+ 	int num, ret = 0;
+ 
+-	pci_lock_rescan_remove();
++	pciehp_lock_rescan_remove(ctrl);
+ 
+ 	dev = pci_get_slot(parent, PCI_DEVFN(0, 0));
+ 	if (dev) {
+@@ -91,6 +108,7 @@ int pciehp_configure_device(struct controller *ctrl)
+  * Unbind PCI devices below a hotplug bridge from their drivers and remove
+  * them from the system.  Safely removed devices are quiesced.  Surprise
+  * removed devices are marked as such to prevent further accesses.
++ * The caller must hold @ctrl->reset_lock for reading.
+  */
+ void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
+ {
+@@ -104,7 +122,7 @@ void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
+ 	if (!presence)
+ 		pci_walk_bus(parent, pci_dev_set_disconnected, NULL);
+ 
+-	pci_lock_rescan_remove();
++	pciehp_lock_rescan_remove(ctrl);
+ 
+ 	/*
+ 	 * Stopping an SR-IOV PF device removes all the associated VFs,
 -- 
-Sathyanarayanan Kuppuswamy
-Linux Kernel Developer
+2.47.3
 
