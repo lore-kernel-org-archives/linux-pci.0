@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042185;
-	b=dGj9EnrH3lTcDujGsd5lgOVse8s4p5FG2XQ3VCgETBaIAf1vQNPhSF72ez/kVyZ3Bwl8
-	 PNRon9hVFLsLPMklhubWVlfBaTpI9zE3lNQ7V78jUJu/ueoo/BwSc9akgmi5efW3PBkNu
-	 k7MAhtt1TS1TX5y4cHXlyZ7v/jX4Q2iqLbxhIJfbDe3jLnYH6lMWtS5EozT1NwQHdAc/9
-	 Xys2nfuwMABLyGtVM5FROqBr7+4Vd1y8N55LqjPRRk+Fr8JCy7ZUlJecbP2qS/yL9Apjj
-	 Kt4n9A9+X6hEaGnuKUGFesNwxfwdJ1NdsWgJAoH+Qml6F0RSRyqnPREszVzoNfn4BkQ==
+	t=1796042201;
+	b=beHpr9bGVhBg45b0eAOuiWU6x1sUTYGLV678caNHtpYEUYWcqNZTvmhKVae1TTIY6/Lu
+	 gZl9BIdVf/FOgtd0IIvCuhi/QTKkLF8gUnxB6lMrQOTnipcdm4w3NJ6NTOy24ZXa+Ol2T
+	 8zXMIGGqpalIeQSZ+O5pPQ+s+u2CXeucPY7FBlElRnXzZGVMPRv3Od0TkdeibRG7g+lFb
+	 8v0nieqpJFniFPMq/PMuCnHjNOciCKfzSjzw/u5E05thqUfxhviGtd8l82PJopc4hPd4O
+	 my06HQq4SLjx3ex/fxr+sl5bzfk6CMSEAwbzKxV7AtyqMhTs5l+y+UyIVI1DN1q0o1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042185;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=M/fZ0ePKdNC8OvcCpDuvsmeRjw2dAL87pAvQCh9eSig=;
-	b=iH4xiYbgUAJgvnB2Cz3y510uzSBhZx0Qp+2ys98vsRQYlIbrLLmkO8Nq8WYDFWaxnMa/
-	 yQxNsxiQ3ap8i893WVoFBpz56ROIYS/Ajb/e3KsnFosPq2LvBg8ZpK3ElzSvW/uZwNcKw
-	 JYyUOlX9YMOfbym+JixlMI6PoXSNSq3r9zalv+o248fL8Rw2qbzrMD6yolUPzoSAuetaD
-	 /73H7Ilp/cyjdnUR9vwpz7RRoImMpTXYzY6aeOKoAN93nvWZAuEl5gAkn7dfRNET/YqX2
-	 BrzF5r4Y72LmNpUonY42MVgi4L+tR6pWB9ZbToUzB0XCM+fTmzGcpvkooe+M86zl7Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042201;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XFjQc2sGupHePI3SbWU8ALImHVW5OcoImD6lPW4wQbM=;
+	b=1cgta2FNVxIleJBpRRveHM3pP3TF1dVL04Zc6tqwQ9yNSmqWwlCK97THdT9UDqNe1RZE
+	 4QZFHGNGqF8mgbf6q/QDgm6AteEOLJfTB8occSOhc8zPkBorn1h99a5YvS3oMKn7He7dD
+	 2EY45GS2nhjz+FKRTQDchB/De01tNGTUp8R57ayhBfwgB+ZP3PA/ZjlvLNA2H5kYMmBxP
+	 oNUNY2p7noL92d1i+MElX7YBR3minuy0xOLmQVlThXQk4Xd37x4LhEs8ADv5Pj9lniAjj
+	 JXs/rLbo6EQEQlr7fbzF7rY6Y+Uz/LhFYVvphzp2EKlalT4UaBUue2f7qggdI/xfExA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aPNkuj2O;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=faRzUG7X;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keawwjGG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD09606A31C
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 12:36:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD09606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E8C606A31C
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 12:36:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aPNkuj2O;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=faRzUG7X
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9VC2k3018291
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 12:36:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	M/fZ0ePKdNC8OvcCpDuvsmeRjw2dAL87pAvQCh9eSig=; b=aPNkuj2OPbGgKnSP
-	tLEk0zKqh0KQF1rHtoTeXeoh3K7hWf190Z8HJg3NFWGiKjpS5SsfxdAaThf4zc66
-	+HCUL49EBSxezwPrdaLWU+JJ3W25UTWgXXd2thGuir3zD2pA9+pERGWBfgij0oSh
-	KmtbnqtLnNjCjFGr4wMXonmZjg0YKmlnmsLiAuMU4iSJgwYjIfSuOhbId2htCfOS
-	JdgrjFQb+0QFoTtxPy2SXhYia5MaIdv7iB125RsF/tuAysygoZ561SqPoCn0rqh7
-	UsxC/VwVa0Xstqn7cHU20/d4d4/wAzi77BpsdiiaKERUrnaN5pi7rtmQ1UVup8pQ
-	nLhCvA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qphp4u-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 12:36:23 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso7727875a91.2
-        for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 04:36:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796042182; x=1796646982; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M/fZ0ePKdNC8OvcCpDuvsmeRjw2dAL87pAvQCh9eSig=;
-        b=faRzUG7Xp0IcKFG5p0fMVuJzc90OHiwdBOS3fLreTFScy8NY3Z8dG0y1AtJuCHVzVP
-         AX2k99zrhVDWtatOLwgyT3rnkhUsmID9VfiJaUnc5cwSHgNxdrXYWSavgM7DhzoTJTrG
-         n8kaqyLXNXXawlPrP/mwsVo3C/yRWBGdKtsOYMoxK/E/3BP0yBY8jnJZsQ1SS4wht7iN
-         w3gPUMA27tK1lu+ADLPRX6KNGt7LCjNWUZk/pNiZaeWQsX9DpZrXuhU1oCX5tMJNi+i6
-         jI0fSG18FM6zXze03Vb0OWXshiRNSOlCIBelp4t6EVGzQ6AsLNby9gkTvQneYvPUaU+T
-         gIpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796042182; x=1796646982;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M/fZ0ePKdNC8OvcCpDuvsmeRjw2dAL87pAvQCh9eSig=;
-        b=u47wT4ly3SJ6J8JeGivhw9R9jPR5Ig7bUaZk+WO8bNr7F9iqWg0vTqSwBlci9WCFGi
-         65EMORBYbFT+Ju1pqNK6yj3CxqEdNcTIZHN7QMHJEzxWT/kSGh+hOTN5u4M9Hnzhib9L
-         QQJ1QjuGNwevKSwqgh1dN0yEix12H3vVorpaoJe+ejuwV6+bttUagzdw+fGIagDf6hDW
-         kGtHOmbLcI6d2uM5YUTr/2Ks2Numr1EvD1y2ESYBj2I+/dZc9PByBaWiVpQxwy9NIvwU
-         Xoe0oKpS3BpYxAe0D+rUJQrzN8pkmmC1A06LOQuQRTB91SR/JSXRl0CZ6diUbBWkNiPq
-         LM7Q==
-X-Forwarded-Encrypted: i=1; AL+hErGoK97k+I/ooe1KlMHJW5Y1wTq6PcnjZz28nvuWRIUMhoyG7qaSIDLVACd7flfnbuswyP/gmQ3SU8c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sj5zZxI0zweUkmFvr/grJHagbDitkuHjfbfwXfZs1nbtd0GlZ
-	RcvV2EnCyRRmFmwUuikG3l3b7rHw0t2WqIMRLJVO28Gam4OqIN20gl7dI6ra/9/r5XReuJ8naNW
-	kO4PtSJ7RpBjTstiYxMU/ngm71ktiNR7EjRGCTeol1LSUwRz8/l+PMH/WwxPCDG0=
-X-Gm-Gg: AZFdTZcu9pJibEsc0mMdN9Qwb/us5iHYEvc6ZSk4XAeTUJAU7sQK6/RritXKrKV7YjH
-	DrPvN41ig4TOCkMIJUHyZtQpoT2VaINxMBA5AOY1O1XO+WRY3OJjoLIFjR6lxgSHnMpQ/l4fSAI
-	DuUEbzVKe9JKiqY7JFROKI4jPQSRSaJ2rx3MWwp9Nkumj+/kVuKlv0i8BfbdsvZNOpsBqglOXxr
-	CQNPsIoB7x/7q6DoWdhJN5wHVz5zER+0RRS5brqD1tRHRVWq5cCuIN+pPi7cenP3CYLkmiN/rXm
-	pE3+lhMsEPe4ceJLLRsZsL8NoDQahNdjESOaQMBiMSOciNrQLFn4WWKlvXjXE1f64AXvuRWZ1xX
-	03JKUyQxO+I615pcf4bkZuogFvqOaPygwuKVTZz4YSbDM1sCHqh0UsVU8Y+zrPiKQ6jsL5t+h+P
-	8uRfvFlT4=
-X-Received: by 2002:a17:90b:380f:b0:3ad:1da4:2ddf with SMTP id 98e67ed59e1d1-3b41cb0cae0mr29537190a91.51.1796042182269;
-        Mon, 30 Nov 2026 04:36:22 -0800 (PST)
-X-Received: by 2002:a17:90b:380f:b0:3ad:1da4:2ddf with SMTP id 98e67ed59e1d1-3b41cb0cae0mr29537165a91.51.1796042181821;
-        Mon, 30 Nov 2026 04:36:21 -0800 (PST)
-Received: from hu-msarkar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b217a5bsm25665550a91.0.2026.11.30.04.36.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:36:21 -0800 (PST)
-From: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 18:06:04 +0530
-Subject: [PATCH 2/2] arm64: dts: qcom: nord: Enable PCIe controllers for
- GearVM variant
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keawwjGG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F871F00896;
+	Mon, 30 Nov 2026 12:36:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796042201;
+	bh=XFjQc2sGupHePI3SbWU8ALImHVW5OcoImD6lPW4wQbM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=keawwjGGQvR0pAXlz0iwFQ745u5JQkq5Mwe7+XZECr0dFPtukM9f9v6S8oFpIwAPU
+	 /Vll6m7k66eQu3T8VDI+YnfcC5Ecy5QJvDY5EDDe6kVjSHm3jerunvjzB2AL07a9Nt
+	 gBihKpC3Qx5jiQ3iqTzGkpPZRv94jLI6VQeZJArQCntKFP7G8JW1D1lXY5zSJI1cYl
+	 Igmj0UJWLs6xC7t9NvGbk6RsiEHi93p+UjMOQxVi9mrvO4dUBGqMykfWrCbRNBNffM
+	 VnzF1vXXeZcdGWSlAtUxDJONF3UDOcq0UQ3EeHhBCP+3GPDDqrwYZvMAGSdiRTlDT1
+	 P5AXmheT0zFDg==
+Message-ID: <sashiko-outbox-241071@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/5] power: sequencing: pcie-m2: Create auxiliary
+ device for the M.2 BT interface
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Manivannan Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261130-pci-m2-bt-rework-v2-3-922fcad88987@oss.qualcomm.com>
+References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
+ <20261130-pci-m2-bt-rework-v2-3-922fcad88987@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 12:36:40 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -116,196 +60,137 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-nord-pcie-fw-dt-v1-2-117d03dedb1c@oss.qualcomm.com>
-References: <20261130-nord-pcie-fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com>
-In-Reply-To: <20261130-nord-pcie-fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>,
-        Rama Krishna <rama.krishna@oss.qualcomm.com>,
-        Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
-        Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796042165; l=4221;
- i=mrinmay.sarkar@oss.qualcomm.com; s=20250423; h=from:subject:message-id;
- bh=zpBcya9bqjoSz0sUJhiwfAIRpuf+Xu7HARDRREeZElo=;
- b=8XoCq4PVae6dUVGEu485cJay9eZM1U14/SdXpVIG46ovxYdrmxJAxVIKAn0pUZLJ7ZH/bFv2l
- H+VFY4YAWqzDcogx2RM4rohrIUqK+j7hReh8JlL9zGflw3YDGP6/5sJ
-X-Developer-Key: i=mrinmay.sarkar@oss.qualcomm.com; a=ed25519;
- pk=5D8s0BEkJAotPyAnJ6/qmJBFhCjti/zUi2OMYoferv4=
-X-Proofpoint-ORIG-GUID: fm2-eUNiMN_fPsUdyzC7Ph9Q6-26Qu6b
-X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0d6dc7 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=Dv8W6xrcSC06CWUxo5MA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MCBTYWx0ZWRfX31bpXEvEh+7w
- kRxvnHYXywyVFmRg0eLRuiK+Wi9VadJBpzdXwYL/ukyuVl+Zx1l2Q6f4+Uoz/Y3giSumUIAOnZn
- 9JksrqOzXgzRrsCj1EgxHexPpXxkXaI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MCBTYWx0ZWRfX6b7jlLt1iJje
- IZz7FDREiDlwauZxeqNngEqZO5vTEiyZrMhrKqFXkkVe9caVpmPOWQEd8mBB17XSZ2LmXAZn2a3
- KjgolMsy6ayZ4pkuWcjKdAPIrXxYdF8nRiPF0MAf31mVpfQLREHyVlPY4+Kystd47uVfenxSs41
- Oo2Jz6vNKRYLes/2rVaIaGFZ6TWr0FUm/ccsAEFp7+nAtD4o7ffEOvtkVg99mrzGS8lVsJCXZtO
- xe1k23xO5CVXbl4ez/ZYzoWEdr/wT1VyLhw+vvlCI/d4qSLTCQTd94JGmmzJj67OCwcu206uYbo
- 2aqqrsGtJgyKVCnPWWQhnbptlkgv1JpXQa1vLtCh97UZ9LD++/xVdExnXbp8rRuuMpik92EFleA
- /cllWag06/UHjEbj1felZ63XlseQGbib4eynvXd+Gdwty3i+THy6hWB9RKtGNTAzcbsEmlW9rjO
- +vigYZhvgYbMc5Ob8xg==
-X-Proofpoint-GUID: fm2-eUNiMN_fPsUdyzC7Ph9Q6-26Qu6b
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300050
 
-Add GearVM-specific overrides for the Nord PCIe controllers and enable
-the required SCMI power-domain providers to support PCIe controller
-enablement on GearVM platforms.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] Bluetooth: hci_qca: NULL dereference in qca_dmp_hdr() for
+  auxdev BT
+- [High] Bluetooth: missing PM and coredump callbacks on M.2 BT aux
+  drivers
+--
 
-Expand the soc@0 identity translation range to accommodate PCIe host
-bridge resources that reside outside the currently covered address
-space.
+commit 3ab5a82ac78c3700161daeb1af994b0a9fc5fbdf
+Author: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Enable PCIe0 and PCIe1 on the Nord RIDE platform.
+power: sequencing: pcie-m2: Create auxiliary device for the M.2 BT interface
 
-Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
----
-Note: The GearVM PCIe nodes override the nord.dtsi nodes in place. The
-node names keep the unit address of the PARF register base from
-nord.dtsi, while "reg" is replaced with the firmware-managed ECAM base,
-so they no longer match. This triggers W=1 dtc simple_bus_reg warnings,
-which are known and acknowledged.
----
- arch/arm64/boot/dts/qcom/nord-gearvm.dtsi | 48 +++++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/nord-ride.dts    | 16 +++++++++++
- arch/arm64/boot/dts/qcom/nord.dtsi        |  4 +--
- 3 files changed, 66 insertions(+), 2 deletions(-)
+This commit replaces runtime OF node creation for PCIe M.2 Bluetooth
+interfaces with an auxiliary device carrying the serdev transport and
+power sequencing target.
 
-diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-index 5514f9a6f49f..b71f48e09d51 100644
---- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-@@ -2098,6 +2098,54 @@ &i2c20 {
- 			     "perf";
- };
- 
-+&pcie0 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x50 0x00000000 0x0 0x10000000>;
-+	ranges = <0x01000000 0x0 0x40000000 0x0 0x40000000 0x0 0x100000>,
-+		 <0x02000000 0x0 0x40100000 0x0 0x40100000 0x0 0x7000000>,
-+		 <0x43000000 0x50 0x10100000 0x50 0x10100000 0x8 0x00000000>;
-+	power-domains = <&scmi5_pd 0>;
-+};
-+
-+&pcie1 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x48 0x00000000 0x0 0x10000000>;
-+	ranges = <0x01000000 0x0 0x50000000 0x0 0x50000000 0x0 0x100000>,
-+		 <0x02000000 0x0 0x50100000 0x0 0x50100000 0x0 0x7000000>,
-+		 <0x43000000 0x48 0x10100000 0x48 0x10100000 0x4 0x00000000>;
-+	power-domains = <&scmi6_pd 0>;
-+};
-+
-+&pcie2 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x40 0x00000000 0x0 0x10000000>;
-+	ranges = <0x01000000 0x0 0x60000000 0x0 0x60000000 0x0 0x100000>,
-+		 <0x02000000 0x0 0x60100000 0x0 0x60100000 0x0 0x7000000>,
-+		 <0x43000000 0x40 0x10100000 0x40 0x10100000 0x4 0x00000000>;
-+	power-domains = <&scmi32_pd 0>;
-+};
-+
-+&pcie3 {
-+	/delete-property/ num-lanes;
-+	/delete-property/ reg-names;
-+
-+	compatible = "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-+	reg = <0x4 0x00000000 0x0 0x10000000>;
-+	ranges = <0x01000000 0x0 0x70000000 0x0 0x70000000 0x0 0x100000>,
-+		 <0x02000000 0x0 0x70100000 0x0 0x70100000 0x0 0x7000000>,
-+		 <0x43000000 0x4 0x10100000 0x4 0x10100000 0x0 0x80000000>;
-+	power-domains = <&scmi33_pd 0>;
-+};
-+
- &qupv3_0 {
- 	compatible = "qcom,sa8797p-geni-se-qup",
- 		     "qcom,sa8255p-geni-se-qup";
-diff --git a/arch/arm64/boot/dts/qcom/nord-ride.dts b/arch/arm64/boot/dts/qcom/nord-ride.dts
-index 1af4117d24d7..3892830cc58a 100644
---- a/arch/arm64/boot/dts/qcom/nord-ride.dts
-+++ b/arch/arm64/boot/dts/qcom/nord-ride.dts
-@@ -45,6 +45,14 @@ &scmi3 {
- 	status = "okay";
- };
- 
-+&scmi5 {
-+	status = "okay";
-+};
-+
-+&scmi6 {
-+	status = "okay";
-+};
-+
- &scmi9 {
- 	status = "okay";
- };
-@@ -241,6 +249,14 @@ trip1 {
- 	};
- };
- 
-+&pcie0 {
-+	status = "okay";
-+};
-+
-+&pcie1 {
-+	status = "okay";
-+};
-+
- &uart4 {
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index 56778dd444e4..1841cc651c63 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -1034,8 +1034,8 @@ soc: soc@0 {
- 		compatible = "simple-bus";
- 		#address-cells = <2>;
- 		#size-cells = <2>;
--		dma-ranges = <0 0 0 0 0x10 0>;
--		ranges = <0 0 0 0 0x10 0>;
-+		dma-ranges = <0 0 0 0 0x100 0>;
-+		ranges = <0 0 0 0 0x100 0>;
- 
- 		gpi_dma2: dma-controller@800000 {
- 			compatible = "qcom,nord-gpi-dma", "qcom,sm6350-gpi-dma";
+> diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/se=
+quencing/pwrseq-pcie-m2.c
+> index 56c5d51293c10..3ff21fa33e3e5 100644
+> --- a/drivers/power/sequencing/pwrseq-pcie-m2.c
+> +++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
+[ ... ]
+> +static int pwrseq_pcie_m2_create_bt_aux(struct pwrseq_pcie_m2_ctx *ctx,
+>  					struct pwrseq_pci_dev *pci_dev,
+> -					struct device_node *parent,
+>  					struct pci_dev *pdev)
+>  {
+>  	const struct pci_device_id *id;
+>  	struct device *dev =3D ctx->dev;
+> -	const char *compatible;
+> -	struct device_node *np;
+> +	struct pcie_m2_bt_auxdev *bt;
+>  	int ret;
+> =20
+>  	id =3D pci_match_id(pwrseq_m2_pci_ids, pdev);
+>  	if (WARN_ON_ONCE(!id)) /* Shouldn't happen */
+>  		return -ENODEV;
+> =20
+> -	compatible =3D (const char *)id->driver_data;
+> -
+> -	pci_dev->ocs =3D kzalloc_obj(*pci_dev->ocs);
+> -	if (!pci_dev->ocs)
+> +	bt =3D kzalloc_obj(*bt);
+> +	if (!bt)
+>  		return -ENOMEM;
+> =20
+> -	of_changeset_init(pci_dev->ocs);
+> +	ret =3D ida_alloc(&pwrseq_pcie_m2_bt_ida, GFP_KERNEL);
+> +	if (ret < 0)
+> +		goto err_free_bt;
+> =20
+> -	np =3D of_changeset_create_node(pci_dev->ocs, parent, "bluetooth");
+> -	if (!np) {
+> -		dev_err(dev, "Failed to create bluetooth node\n");
+> -		ret =3D -ENODEV;
+> -		goto err_destroy_changeset;
+> -	}
+> +	bt->serdev =3D pci_dev->serdev;
+> +	bt->pwrseq_target =3D "uart";
+> +	bt->adev.id =3D ret;
+> +	bt->adev.name =3D (const char *)id->driver_data;
+> +	bt->adev.dev.parent =3D dev;
+> +	bt->adev.dev.release =3D pwrseq_pcie_m2_bt_release;
+> =20
+> -	ret =3D of_changeset_add_prop_string(pci_dev->ocs, np, "compatible", co=
+mpatible);
+> -	if (ret) {
+> -		dev_err(dev, "Failed to add bluetooth compatible: %d\n", ret);
+> -		goto err_destroy_changeset;
+> -	}
+> +	ret =3D auxiliary_device_init(&bt->adev);
+> +	if (ret)
+> +		goto err_free_ida;
+> =20
+> -	ret =3D of_changeset_apply(pci_dev->ocs);
+> +	ret =3D auxiliary_device_add(&bt->adev);
 
--- 
-2.43.0
+[Severity: High]
+Does moving driver binding from pci_dev->serdev->dev to bt->adev drop
+the system PM and device coredump callbacks for Qualcomm and NXP M.2
+Bluetooth controllers?
 
+Previously, qca_serdev_driver (.pm =3D &qca_pm_ops, .coredump =3D
+hciqca_coredump) or nxp_serdev_driver (.pm =3D &nxp_pm_ops, .coredump =3D
+nxp_serdev_coredump) bound directly to pci_dev->serdev->dev.  With this
+change, pci_dev->serdev->dev stays unbound and the device binds to
+qca_bt_aux_driver or nxp_bt_aux_driver instead, neither of which sets
+.driver.pm or .driver.coredump (and qca_suspend(), qca_resume(), and
+hciqca_coredump() also expect a struct serdev_device).  As a regression,
+system suspend/resume and sysfs coredump callbacks no longer run for
+these controllers.
+
+[ ... ]
+> @@ -333,17 +351,17 @@ static int pwrseq_pcie_m2_create_serdev_one(struct =
+pwrseq_pcie_m2_ctx *ctx,
+>  		goto err_free_pci_dev;
+>  	}
+> =20
+> -	ret =3D pwrseq_pcie_m2_create_bt_node(ctx, pci_dev, serdev_parent, pdev=
+);
+> -	if (ret)
+> -		goto err_free_serdev;
+> -
+>  	ret =3D serdev_device_add(pci_dev->serdev);
+>  	if (ret) {
+>  		dev_err(dev, "Failed to add serdev for PCI device (%s): %d\n",
+>  			pci_name(pdev), ret);
+> -		goto err_free_dt_node;
+> +		goto err_free_serdev;
+>  	}
+> =20
+> +	ret =3D pwrseq_pcie_m2_create_bt_aux(ctx, pci_dev, pdev);
+
+[Severity: High]
+Can registering pci_dev->serdev without a bound serdev driver cause a
+NULL pointer dereference in qca_dmp_hdr() during firmware crash dumps?
+
+Without an OF node on pci_dev->serdev->dev, no serdev_device_driver binds
+to it, leaving pci_dev->serdev->dev.driver NULL when qca_bt_aux_probe()
+stores serdev in qcadev->serdev_hu.serdev.  When a controller memory dump
+is collected, qca_dmp_hdr() dereferences hu->serdev->dev.driver:
+
+drivers/bluetooth/hci_qca.c:qca_dmp_hdr() {
+	...
+	snprintf(buf, sizeof(buf), "Driver: %s\n",
+		 hu->serdev ? hu->serdev->dev.driver->name : "hci_ldisc_qca");
+	...
+}
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-pci-m2-bt-=
+rework-v2-0-922fcad88987@oss.qualcomm.com?part=3D3
