@@ -1,74 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054950;
-	b=mPooHuiJg53EYi3j/2+xYfUL0M94MMCbvTtxtBqJtt1uHNWiBW3do4tvkuehqHRF694Y
-	 YzN8uJwWXBeCQlStoFP7idBuyhbnIX13wgr13YDU2dL2ahRS5nljQxJ+h/qAfbYXggvAO
-	 Ao9e46aEw4s8S1hVfRStq/lyVVv0htLtM8bs9MvIeeMfqoezy2WkMqhBeq1fVu+RerGaV
-	 vWVedoI17bhU9rorUQ3lfslKcjleiX1NImVcK0o6rI9FQM+ySQ0jFTq2FgWobm88S2wNU
-	 uTXDP4WX4XUrWAA7ozXZRDiz0DxjK8aUpzF1U3ElrQ0FTXS7b7d+gMNmhDK+1ToMLNA==
+	t=1796055066;
+	b=xx6on9FSUQ2KHTiP32950GjE1KvjGV0FzoS8Di0wo1xo/EzTnDS0s3BKZQ2EXz8cCAHi
+	 Jb9omsxEcx87Y3K6d10tyd4MI5jx2fQw3WnroX3MQsqW12qHicUjDVQGF6n4a7XnRSWnp
+	 VOk1lphGWncmTX0F7fJSxg2/Jb9/Schktcjn4ZUsreG9oaMXzdzyovUerlTFFhpgDJrcM
+	 aPj9IsMiNzek/uwy9yYr5guLx9k+jqZh4HOR4c4OnzNYSwYVpPuihZZ57icPyeTwdEEXI
+	 UnW63/AAi5Sp7R+cfdmzNfiVHH8CvluBRjwZZuT01Oyi1G1Ol/4V5jA6u23B7XfyI1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-	b=e/+nlb+sXZ3VLYc84oQIQmwxDEmADyySIwVWn6ol/ydHK/N2iXuo46PL3j7/ec1Ap3nW
-	 RGaoKS0HNfMiPNy3fipS/urXiNOuvqJSxjUmRNWVvDZHmneQDSdMyVkRDgOj6uc4Kc8uu
-	 o85dIkVI+iV9hIAMRQTmjbfh590KPcwF3VrypcSUl43FrLiYUxzuOrwbNGQF6MS5lBsXD
-	 CSJZLalkgnty+9YLXTAMFEP918/UIzcql27WIpnNtjdrSSHRbwHQ3icT85Du2Eiw84RFR
-	 aBaWPsrYufJRRuPn3/xngZgg+aDUXpSXj6Tb0o0Yk9rbaMfPlxmoisx4HovB7CFN7jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055066;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=jmMsAy0H4Qa3FJ9RoLsHf0NXZFT9xPxvX6qqA7PkVRk=;
+	b=G9rg1uAyMXEhm8Y/QulsR0EW+/R/V7vktI/aELtWXNqCcDh6MnlJSS+3nlzzqIyCRvLO
+	 nvRT5899rL6aAxPFpC0sp1xsjahzKTtyzyWInnO3khRNTZ7LRLQiPMJuwno/+SPpr+hOL
+	 E82C+vbv2aGTW5CZk0fHZS/LHPhcrpr3kBfDAbFfkLWn01HbEEYTwdMrEvxrQa+GRxSak
+	 hhIZewDfqf0nKBRqxqZDbvbaSOk/HDvt/Oa5n1uYb9B9kSM1SlIJFhqEDkh82kwIO/cK6
+	 BYpv9rRATu/u10+I7DkAl4busOfpCSSiHWegRi/JQb4Vc4hxqOT0oW27tBqEUVYtVFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HF9qHeCX;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yp62K5TC;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C8C606A32C
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 16:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C8C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CF9606A320;
+	Mon, 30 Nov 2026 16:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9CF9606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HF9qHeCX
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c508bafaddfso816111666b.1
-        for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 08:09:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054948; x=1796659748; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-        b=HF9qHeCXL2GiLm7IFKri7p47HSsWAeYafBpueK5THu9Yps3nMTL3YisMg7qj2wCkcU
-         kExyfsW+bfZbvjDC/49nOVkINHy9KQuqwCQlAxugqakbCl847DthpZmlxSC50wW2j+4r
-         bKb7+iOthXcHRLq37omP6ZQ0h2C04MIqQyzSyodOzowGV3WCQTKu8fqDleBDcjDN3QgE
-         tcOKWHSKm+bECEIToQrweb9z2gd52UpLrL6qDjpB3erMjHdrCjsMkEX1sPGPZ4jSw4Bs
-         FImXiy8/74364juKRc7uEB8sHuoKlMiLrsezo4rBLCBGHFysX+vUGV51PqxBR3TiZlnD
-         U1pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054948; x=1796659748;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
-        b=2wi56SxY7im4JALHrXazk4sH1tGjxU1xuNB4XHRl/oxo5lRI6BbDN4+ORZJw5Wl9Uf
-         TTfCmjBUnlolxieZ2pkA7E/ZKcgpH4faSEXn6l40AaRwLB2vmUvyZcDuVtKR9YYJw2aX
-         llit+F7dsTbkqsdxes+ZmrYslKpczs53SXxEH/9SQ/T6BC9AdmIPGZhTyPqKFM2vQsEp
-         Olh4j7N38x8U4pFNVEkliWjBeUckNgxkOdhurCucD2itZZesDwc00R4PnmQ5FaqiQ9da
-         /EJoZVYLYHJaCOI3ewSCGAGcL5PNBqP+vV9uiYjjgEPonrVSuFbr9/KterESJC3p9hOY
-         uCXA==
-X-Forwarded-Encrypted: i=1; AL+hErG0h7Uo2QvoEsN7e5Sb5/P9LTbmPJixaUGQ1IKVtfB27uMfXlGKbMp7kT5VhoRcIJEKOgAyykpVbcc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nfTURczAzLSl/PIznIKy4WVGXLFB9MBwyeQ29z9ODHn9/+iAB
-	PU0pqHgKirqUC0CkaFOPP9B7ECu7Rsou7vQ8xNwiMvbAtg1bfH39VOMFmKVdb+D05YKXUfAWUPn
-	Woc2ckl779Q4DTlEwEg==
-X-Received: from ejzr19.prod.google.com ([2002:a17:906:c293:b0:c3f:8199:7182])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2165728166b.31.1796054947137;
- Mon, 30 Nov 2026 08:09:07 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:09:06 +0000
-In-Reply-To: <2vxzh5h3wjv8.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yp62K5TC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id F38F1C2AC6E;
+	Mon, 30 Nov 2026 16:11:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CDD6B6007C;
+	Mon, 30 Nov 2026 16:11:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D3A6111EA018C;
+	Mon, 30 Nov 2026 17:10:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796055062; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=jmMsAy0H4Qa3FJ9RoLsHf0NXZFT9xPxvX6qqA7PkVRk=;
+	b=yp62K5TCRPDLRbt1ztFVecdY9uQfLIhEn5zykGqD79w3Ogb7+VXjJvOtl9FGMRvPf8f4gN
+	KBbzmzvLc/sJOIxr0KQpDe7RDMx6gvVkT8ZB5FjZB5BNERiZkvpAAKKYPcw8un8DMeWW0d
+	ymePxa9zGa6SJ00m0k51oIAjoAG0zHMGsrmtqnNrLxPCMISffV1lxvijHJcioHk/pL58/+
+	HHBI/qdWnYNMfV2CWklVHJdLTiTO7ibOagr3rK8grMbEMH5K7uoAp9h1FXEv1rKHW1rxbu
+	GTQQCFbA8sHtlXumo0W+KgTmPAVwa1jjkR8ZJkq028byXtHLv5Z3r1lX7GwuUg==
+Message-ID: <85496e523aa151992d17858ccd141d05f0aca0b6.camel@bootlin.com>
+Subject: Re: [PATCH] PCI: Fix root port reset lock ordering
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Thomas
+ Petazzoni <thomas.petazzoni@bootlin.com>, 	stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 17:10:56 +0100
+In-Reply-To: <sashiko-outbox-241514@kernel.org>
+References: <20261130153218.189926-1-paul.cercueil@bootlin.com>
+	 <sashiko-outbox-241514@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,153 +73,116 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-8-tarunsahu@google.com>
- <2vxzh5h3wjv8.fsf@kernel.org>
-Message-ID: <9huzpkvmmhct.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 07/19] kho: vmalloc: Add the feature header
-From: tarunsahu@google.com
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Pratyush Yadav <pratyush@kernel.org> writes:
+Hi Sashiko,
 
-> On Tue, Nov 10 2026, Tarun Sahu wrote:
->
->> Register struct kho_vmalloc with the KHO serialization feature header
->> mechanism to allow future additive fields or feature extensions without
->> breaking live update ABI compatibility.
->>
->> Add DECLARE_KHO_SER(kho_vmalloc, 16, 0, 0) to register the 16-byte
->> structure with 0 required and 0 optional features. Update function
->> prototypes in include/linux/kexec_handover.h to take
->> DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr) parameters, documenting which
->> registered structure the feature header belongs to while enforcing
->> compile-time type verification.
->>
->> In kho_preserve_vmalloc(), initialize the feature header with
->> kho_ser_init() and access the payload fields via kho_ser_payload().
->> In kho_restore_vmalloc(), validate incoming required features with
->> kho_ser_validate() and access payload fields via kho_ser_payload().
->> In kho_unpreserve_vmalloc(), access payload fields via kho_ser_payload().
->> The chunk page format and traversal remain unchanged.
->>
->> Update memfd_luo and test_kho to pass typed feature header pointers
->> and use kho_ser_size() for allocation sizing.
->>
->> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
-> [...]
->> diff --git a/include/linux/kho/abi/memfd.h b/include/linux/kho/abi/memfd.h
->> index 7b49dd6d7e2a..b0597c438973 100644
->> --- a/include/linux/kho/abi/memfd.h
->> +++ b/include/linux/kho/abi/memfd.h
->> @@ -80,9 +80,9 @@ static_assert(!IS_ENABLED(CONFIG_64BIT) ||
->>   * @seals:     The seals present on the memfd. The seals are uABI so it is safe
->>   *             to directly use them in the ABI.
->>   * @flags:     Flags for the file. Unused flag bits must be set to 0.
->> - * @nr_folios: Number of folios in the folios array.
->> - * @folios:    Pointer to KHO vmalloc descriptor for the array of
->> - *             struct memfd_luo_folio_ser.
->> + * @nr_folios:   Number of folios in the folios array.
->> + * @folios_fhdr: Pointer to KHO vmalloc descriptor for the array of
->> + *               struct memfd_luo_folio_ser.
->>   */
->>  struct memfd_luo_ser {
->>  	u64 pos;
->> @@ -90,7 +90,7 @@ struct memfd_luo_ser {
->>  	u32 seals;
->>  	u32 flags;
->>  	u64 nr_folios;
->> -	DECLARE_KHOSER_PTR(folios, struct kho_vmalloc *);
->> +	DECLARE_KHOSER_PTR(folios_fhdr, DECLARE_KHO_SER_HDR(kho_vmalloc, *));
->
-> This doesn't _only_ point to the feature header. It points to the
-> vmalloc buffer of of folios, conceptually. So it should be called
-> "folios". Reading folios_fhdr everywhere is super confusing and hard to
-> read. Users of KHO vmalloc should be pointing to the KHO malloc
-> serialization structure, not to its headers or so on.
->
-> The feature header is an implementation detail of kho_vmalloc (same for
-> others). It should not be visible to its callers.
+Le lundi 30 novembre 2026 =C3=A0 15:45 +0000, sashiko-bot@kernel.org a =C3=
+=A9crit=C2=A0:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] PCI: pciehp: ABBA deadlock with pci_slot_mutex in
+> =C2=A0 pciehp_lock_rescan_remove()
+> --
+>=20
+> commit 70e71b321e54d0d7c6157b8dbdebfb52c2965df1
+> Author: Paul Cercueil <paul.cercueil@bootlin.com>
+>=20
+> PCI: Fix root port reset lock ordering
+>=20
+> This commit adds pciehp_lock_rescan_remove() to temporarily release
+> ctrl->reset_lock while acquiring pci_rescan_remove_lock in
+> pciehp_configure_device() and pciehp_unconfigure_device().
+>=20
+> > diff --git a/drivers/pci/hotplug/pciehp_pci.c
+> > b/drivers/pci/hotplug/pciehp_pci.c
+> > index 65e50bee1a8c0..20549c83870e2 100644
+> > --- a/drivers/pci/hotplug/pciehp_pci.c
+> > +++ b/drivers/pci/hotplug/pciehp_pci.c
+> > @@ -21,11 +21,28 @@
+> > =C2=A0#include "../pci.h"
+> > =C2=A0#include "pciehp.h"
+> > =C2=A0
+> > +static inline void pciehp_lock_rescan_remove(struct controller *ctrl)
+> > +{
+> > +	/*
+> > +	 * pciehp_ist() calls us holding reset_lock, whereas the error-
+> > reset
+> > +	 * path takes pci_rescan_remove_lock before reset_lock.=C2=A0 Drop th=
+e
+> > +	 * reader to acquire the rescan lock as the outermost lock, then
+> > +	 * reacquire reset_lock below it so the order rescan lock ->
+> > +	 * reset_lock is preserved.
+> > +	 */
+> > +	lockdep_assert_held_read(&ctrl->reset_lock);
+> > +	up_read(&ctrl->reset_lock);
+> > +
+> > +	pci_lock_rescan_remove();
+> > +	down_read_nested(&ctrl->reset_lock, ctrl->depth);
+> > +}
+>=20
+> [Severity: High]
+> Does re-acquiring ctrl->reset_lock here leave an ABBA deadlock with
+> pci_slot_mutex?
+>=20
+> CPU0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 CPU1
+> ----=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ----
+> down_read(&ctrl->reset_lock)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 mutex_lock(&pci_slot_mutex)
+> mutex_lock(&pci_slot_mutex)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 down_write(&ctrl->reset_lock)
+>=20
+> =C2=A0*** DEADLOCK ***
+>=20
+> CPU0: pciehp_ist() -> ... -> pciehp_configure_device() ->
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pciehp_lock_rescan_remove() -> pci_scan_sl=
+ot() -> ... ->
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_setup_device() -> pci_dev_assign_slot(=
+)
+> CPU1: aer_root_reset() -> pci_bus_error_reset() -> pci_reset_bridge() ->
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_slot_reset() -> pci_reset_hotplug_slot=
+() -> pciehp_reset_slot()
+>=20
+> In pciehp_configure_device(), pci_scan_slot() and pci_hp_add_bridge() run
+> while ctrl->reset_lock is held and take pci_slot_mutex via
+> pci_dev_assign_slot().=C2=A0 Meanwhile, pci_reset_bridge() takes pci_slot=
+_mutex
+> before calling into pciehp_reset_slot(), which takes ctrl->reset_lock for
+> writing.
 
+Ok, that's a deadlock, but it's also a pre-existing one and unrelated to my=
+ fix.
 
-Sounds good to me.
->
->>  };
->>  
->>  static_assert(sizeof(struct memfd_luo_ser) == 40);
->> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
->> index 641a3b4c88fb..6e428df717cc 100644
->> --- a/kernel/liveupdate/kexec_handover.c
->> +++ b/kernel/liveupdate/kexec_handover.c
->> @@ -1378,20 +1378,20 @@ static void kho_vmalloc_unpreserve_chunk(struct kho_vmalloc_chunk *chunk,
->>  /**
->>   * kho_preserve_vmalloc - preserve memory allocated with vmalloc() across kexec
->>   * @ptr: pointer to the area in vmalloc address space
->> - * @preservation: placeholder for preservation metadata
->> + * @fhdr:         placeholder for preservation metadata
->>   *
->>   * Instructs KHO to preserve the area in vmalloc address space at @ptr. The
->>   * physical pages mapped at @ptr will be preserved and on successful return
->> - * @preservation will hold the physical address of a structure that describes
->> - * the preservation.
->> + * @fhdr will hold the preservation metadata.
->>   *
->>   * NOTE: The memory allocated with vmalloc_node() variants cannot be reliably
->>   * restored on the same node
->>   *
->>   * Return: 0 on success, error code on failure
->>   */
->> -int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
->> +int kho_preserve_vmalloc(void *ptr, DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr))
->>  {
->> +	struct kho_vmalloc *vmalloc_ser;
->>  	struct kho_vmalloc_chunk *chunk;
->>  	struct vm_struct *vm = find_vm_area(ptr);
->>  	unsigned int order, flags, nr_contig_pages;
->> @@ -1404,13 +1404,18 @@ int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
->>  	if (vm->flags & ~KHO_VMALLOC_SUPPORTED_FLAGS)
->>  		return -EOPNOTSUPP;
->>  
->> +	kho_ser_init(fhdr, kho_vmalloc);
->> +
->> +	vmalloc_ser = kho_ser_payload(fhdr, kho_vmalloc);
->> +
->>  	flags = vmalloc_flags_to_kho(vm->flags);
->>  	order = get_vm_area_page_order(vm);
->> +	vmalloc_ser->order = order;
->
-> Nit: Why is this moving around? Seems like a stray change.
->
-> Also, renaming preservation to vmalloc_ser adds a lot of noise to your
-> diff. Perhaps keep it as-is for now?
+This patch only fixes the rescan lock / reset_lock inversion introduced by =
+the
+link-down recovery path, so I'd like to keep it scoped to that.
 
-I tried to make it clear that each structure is serialized individually.
-like every *_ser comes with a hdr.
-
->>  
->>  	chunk = new_vmalloc_chunk(NULL);
->>  	if (!chunk)
->>  		return -ENOMEM;
->> -	KHOSER_STORE_PTR(preservation->first, chunk);
->> +	KHOSER_STORE_PTR(vmalloc_ser->first, chunk);
->>  
->>  	nr_contig_pages = (1 << order);
->>  	for (int i = 0; i < vm->nr_pages; i += nr_contig_pages) {
-> [...]
+> In pci_host_reset_root_port(), where pci_rescan_remove_lock is held aroun=
+d
+> pci_bus_error_reset(), the lock order is pci_rescan_remove_lock ->
+> pci_slot_mutex -> ctrl->reset_lock, which triggers a lockdep circular
+> locking splat against pciehp_configure_device() (pci_rescan_remove_lock -=
 >
-> -- 
-> Regards,
-> Pratyush Yadav
+> ctrl->reset_lock -> pci_slot_mutex).=C2=A0 Callers of pci_reset_bridge() =
+that do
+> not hold pci_rescan_remove_lock, such as aer_root_reset() and
+> reset_subordinate_store(), can deadlock at runtime with
+> pciehp_configure_device().
+
+This is BS. How do you see a deadlock here, while also saying that both
+pci_host_reset_root_port() and pciehp_configure_device() start by grabbing =
+the
+rescan lock?
+
+-Paul
