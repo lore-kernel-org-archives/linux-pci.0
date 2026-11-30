@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796003043;
-	b=y4HIXiXhP5figp8AbCcK7rrKJVsgiCRTg0f/ScgNBW3jEEvcRQjrE9kcU7wn8/TshlUg
-	 egR/juyCZMGhH/H0X4dn1aOxsfmVxKmjFS1xBx0bql+RI5zDkPW/TovIzHovivrA1IDRY
-	 oY7VyihWzVP5fF2WE7OFhqtOMbPcYuKHunKck38oh6CjO+4n+TXPlox2c0rHud1XOAT1i
-	 xleEyVvvBqKzX+77JU5xhoyPlWu5GABbOb4NrG3miKUu0twEUsNRUhwLsKJ7lrfY1Zygi
-	 YlfdLefGZ2MjstyO8plxZygCrMDh69G3bYLK4jlgAcchUD42W/vQBEGF7wX02sXmyMg==
+	t=1796003117;
+	b=DwMuKaYIREpBoaH04+oRFOmRxQ/SRHcHDOa0mI8fJg5+IToo2hTvo0Ds2Kj+h7mtdnkx
+	 TvbMvuh9NGmoXAqygk8iJCJMMTL3AUrABDmLxAJs1vMadyENiYFiFj5aoDrRIIk9OhiB4
+	 ZxMWnn+VYl13Y/PQORpcXSshNPrn2rcDOYKhCu8g/nSYe1iFTLLej3CefrGO1naWJLZpd
+	 6m6AE2B4VzXqVeXPcWmsywmgsBlLHXxpOwbh8InjxuHkuftmdG1jCCK9ElJ3A4ow/0spG
+	 m6wRa9kKGW0VztjpLep20jUxFi737zSoLBUqOHmIvr6DyEWT8VzZORELXzboPng80Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796003117;
 	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZXLb70nxBoQAnZ0rVsLLXOxQnPLkL895sGwic5mPCEc=;
-	b=Jdi/4GNdq/XLDEk4SDkjdkE8KXbqG+DyGfCx5MCY+bnpxuN64UTn57gcp+pTUxzqayMX
-	 uabjS8dTWL53pam712Ya0Kp5GzDrQKyRgSMUCPkhz+UogMt1E8DHWuvCcRfGqWS8xrYPS
-	 YgmnFzA4XqHQqviVe+zzRR3CeLBimxxxlIbid7apFS23OsfOP4BuDfZFH8cWdlKwLUi22
-	 0pTS8Gfz7IoMkgj6wIQQn5sZjeaTCIWzSa+/wUyWmMsDytb+WklKaQbpKxHZyqFq+xvRF
-	 xmucUKPTJnT8Jykjj3yekV6ckJjiH7ABRnTM/TsCWpU8eWiomROG7rxpc1htwajRLQA==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=tmAMRT5gnO7o7dZsfloEhQo766cmZulzh/sCdHNygzU=;
+	b=N7tk2yuWSoDc5LQ9EXI/anrS4zWEp5DsGuSlInvpBYxJxEMusvqpp+SKvbP7v8HcLKCi
+	 jmB2lhMP1DMBkPBsdsUfmh5vxZxLHHtc9Nco0e7tyfwkCHN7G/tRGgdtfcdCPx4CSXa7O
+	 4ZkFx5bcnWRaDDVJA2Lt3HnV2L7g9dkd5VgJqTLg5A9FNCqkMUsvw0mA8T6EwT2q0x8nf
+	 p8ttwGxd+kOcTPAs7nLrI7R5wfecDqpDV4PRaF6XfIyP9LUZwgWH3/XC02c7yGmG2LrQN
+	 sn/qulEzRl4qfagi7b5hs9wc4Uea92VjkclEeU/Kau8my2LTsKb5QIJCG3EBttGqvEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,12 +26,12 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A32606A325
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 01:44:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A32606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA12606A32E
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 01:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFA12606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 7f8877c8ec5f11f19a56ed5b684f684d-20261130
+X-UUID: ab5ca72aec5f11f19a56ed5b684f684d-20261130
 X-CTIC-Tags:
 	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
 	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
@@ -42,27 +42,27 @@ X-CTIC-Tags:
 	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, CIE_UNKNOWN
 	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5481ae8d-1d3f-4458-9895-d8a768e8e9d9,IP:10,
+X-CID-O-INFO: VERSION:1.3.19,REQID:bf464e66-e220-4238-bbf1-63fd2456d777,IP:10,
 	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
 	N:release,TS:35
-X-CID-INFO: VERSION:1.3.19,REQID:5481ae8d-1d3f-4458-9895-d8a768e8e9d9,IP:10,UR
+X-CID-INFO: VERSION:1.3.19,REQID:bf464e66-e220-4238-bbf1-63fd2456d777,IP:10,UR
 	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:35
-X-CID-META: VersionHash:7db8b62,CLOUDID:ea2590b5ae819ee84a09a22108e16759,BulkI
-	D:261130094357YW82087U,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|865|89
-	8,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,QS:
-	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
-	C:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:6d28d9ed42874a8c9d4ecc91ba798f5b,BulkI
+	D:261127101334F2U5WGDY,BulkQuantity:1,SF:17|19|38|66|78|81|82|102|127|136|
+	153|865|898,TC:nil,Content:0|15|50|99,EDM:5|-100,IP:-2,URL:0,File:nil,RT:n
+	il,Bulk:41,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,
+	BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-FACTOR: TF_CID_SPAM_FSD,TF_CID_SPAM_SNR,TF_CID_SPAM_FAS
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7f8877c8ec5f11f19a56ed5b684f684d-20261130
+X-UUID: ab5ca72aec5f11f19a56ed5b684f684d-20261130
 X-User: tianyaxiong@kylinos.cn
 Received: from tian-x86.. [(223.153.199.27)] by mailgw.kylinos.cn
 	(envelope-from <tianyaxiong@kylinos.cn>)
 	(Generic MTA)
-	with ESMTP id 1117584249; Mon, 30 Nov 2026 09:43:53 +0800
+	with ESMTP id 1407407713; Mon, 30 Nov 2026 09:45:06 +0800
 From: Yaxiong Tian <tianyaxiong@kylinos.cn>
 To: bhelgaas@google.com,
 	mani@kernel.org,
@@ -74,10 +74,12 @@ To: bhelgaas@google.com,
 	vidyas@nvidia.com
 Cc: linux-pci@vger.kernel.org,
 	Yaxiong Tian <tianyaxiong@kylinos.cn>
-Subject: [PATCH v2 0/4] PCI/ASPM: keep software state and hardware in sync
-Date: Mon, 30 Nov 2026 09:43:47 +0800
-Message-ID: <20261130014347.164678-1-tianyaxiong@kylinos.cn>
+Subject: [PATCH v2 1/4] PCI/ASPM: Only update ASPM and CLKREQ bits in the saved LNKCTL
+Date: Mon, 30 Nov 2026 09:45:03 +0800
+Message-ID: <20261130014503.165696-1-tianyaxiong@kylinos.cn>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130014347.164678-1-tianyaxiong@kylinos.cn>
+References: <20261130014347.164678-1-tianyaxiong@kylinos.cn>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -89,75 +91,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Four places where the ASPM core ends up recording one state while the
-hardware is in another.  The first three are about the same invariant:
-link->aspm_enabled and the saved LNKCTL must match what is programmed in
-the device.  The fourth is a NULL dereference on a link that cannot be
-managed at all.
+The comment above this code says it updates the ASPM and CLKREQ bits of
+LNKCTL in the snapshot, and explains that CCC cannot change after
+enumeration.  The code did not do that: it rebuilt the whole word from
+the value read back from hardware, so every bit of cap[1] was replaced,
+and the result of pcie_capability_read_word() was ignored.
 
-1/4 Only update ASPM and CLKREQ bits in the saved LNKCTL
+An unusable read then destroys the snapshot in either of two ways.  A
+failed read sets the value to zero, and pci_restore_pcie_state() writes
+those zeroes back: ASPMC is cleared, so ASPM is disabled, and CCC is
+cleared with nothing in the kernel programming it again after
+enumeration (pcie_aspm_configure_common_clock() is only called from
+pcie_aspm_cap_init()), so the link stays misconfigured until the next
+enumeration.  A read that succeeds but returns PCI_ERROR_RESPONSE is
+just as unusable, and worse: on an unreachable device the bridge
+synthesizes all ones, so ASPMC would be recorded as L0s+L1 and CLKREQ_EN
+as set, and the restore would force ASPM on.  In both cases
+link->aspm_enabled still records the old state, so
+pcie_config_aspm_link() does not correct the hardware either.
 
-    pci_update_aspm_saved_state() rebuilt the whole saved LNKCTL from a
-    value read back from hardware.  When that read failed, or returned
-    PCI_ERROR_RESPONSE, the snapshot became zeroes or all ones, and
-    pci_restore_pcie_state() wrote that back: ASPMC and CCC were lost in
-    the first case, ASPMC was forced to L0s+L1 in the second.
+Such reads are reachable: pcie_config_aspm_link() runs for every link in
+the system when the ASPM policy changes, including links whose devices
+are already inaccessible, for example runtime suspended in D3cold.
 
-2/4 Update saved LNKCTL for every function of the link
+Keep the snapshot untouched when the read is unusable, and merge only
+the ASPM and CLKREQ bits into it when the read returns a usable value.
 
-    pcie_config_aspm_link() programs LNKCTL on every function of the
-    downstream component, but refreshed only function 0's snapshot.  A
-    driver calling pci_restore_state() from slot_reset() put the other
-    functions back to a stale ASPMC value, leaving the functions of one
-    link disagreeing.
+No functional change when the read returns a usable value.
 
-3/4 Disable ASPM left on by firmware after a HEADER quirk
-
-    A HEADER quirk that clears the cached L0s/L1 support makes
-    pcie_aspm_cap_init() return before reading LNKCTL.  Firmware may have
-    enabled ASPM on that link, and because link->aspm_enabled stays zero,
-    every later request finds the link "already disabled" and leaves the
-    hardware alone.  Mark the states disabled and configure the link
-    right away, as the blacklist path does.  Doing it here also
-    closes the same window on the blacklist path, which only cleared
-    LNKCTL.ASPMC from a later pcie_config_aspm_path() that is skipped
-    under POLICY_POWERSAVE and POLICY_POWER_SUPERSAVE.
-
-4/4 Skip links whose downstream bus has no function 0
-
-    alloc_pcie_link_state() stores pci_function_0() without checking the
-    result, and pcie_aspm_cap_init() dereferences it.  Reachable only
-    when function 0 is missing, which needs a hypervisor that passes
-    through individual functions (s390, loongarch, Jailhouse).
-    Pre-existing; split out so the fix can be reviewed on its own.
-
-The first two were found by inspection while porting the L0s/L1 caching
-series; the third is a regression from 30579eebba6a, which is in v6.18;
-the fourth predates all of them.  The third and the fourth were exercised
-in a QEMU guest, as described in their commit messages; none of them has
-been reproduced on hardware.
-
-Yaxiong Tian (4):
-  PCI/ASPM: Only update ASPM and CLKREQ bits in the saved LNKCTL
-  PCI/ASPM: Update saved LNKCTL for every function of the link
-  PCI/ASPM: Disable ASPM left on by firmware after a HEADER quirk
-  PCI/ASPM: Skip links whose downstream bus has no function 0
-
- drivers/pci/pcie/aspm.c | 71 +++++++++++++++++++++++++++++++----------
- 1 file changed, 54 insertions(+), 17 deletions(-)
-
-
+Fixes: 6d4266675279 ("PCI/ASPM: Update save_state when configuration changes")
+Signed-off-by: Yaxiong Tian <tianyaxiong@kylinos.cn>
 ---
-Changes in v2:
-- 1/4, 2/4: unchanged.
-- 3/4: configure the link right away instead of waiting for a later
-  pcie_config_aspm_path(), which is skipped under POLICY_POWERSAVE and
-  POLICY_POWER_SUPERSAVE, and handle the blacklist path the same way;
-  mark only L0s and L1 as enabled so that the L1 PM Substate bits do not
-  end up in link->aspm_enabled when either end is not in D0; add
-  Cc: stable.
-- 4/4: new: skip links whose downstream bus has no function 0.
-- 3/4, 4/4: note how they were exercised in a QEMU guest.
+ drivers/pci/pcie/aspm.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+index b039b57f8466..f1ef3d41f089 100644
+--- a/drivers/pci/pcie/aspm.c
++++ b/drivers/pci/pcie/aspm.c
+@@ -331,7 +331,16 @@ static void pci_update_aspm_saved_state(struct pci_dev *dev)
+ 	if (!save_state)
+ 		return;
+ 
+-	pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &lnkctl);
++	/*
++	 * Both a failed read and a read that returns PCI_ERROR_RESPONSE
++	 * leave the snapshot unusable: the first sets *val to zero, the
++	 * second reports all ones from an unreachable device.  Writing
++	 * either back would clear ASPMC and CCC, or set ASPMC to L0s+L1
++	 * and CLKREQ_EN, when pci_restore_pcie_state() runs.
++	 */
++	if (pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &lnkctl) ||
++	    PCI_POSSIBLE_ERROR(lnkctl))
++		return;
+ 
+ 	/*
+ 	 * Update ASPM and CLKREQ bits of LNKCTL in save_state. We only
+@@ -339,11 +348,11 @@ static void pci_update_aspm_saved_state(struct pci_dev *dev)
+ 	 * change after being captured in save_state.
+ 	 */
+ 	aspm_ctl = lnkctl & (PCI_EXP_LNKCTL_ASPMC | PCI_EXP_LNKCTL_CLKREQ_EN);
+-	lnkctl &= ~(PCI_EXP_LNKCTL_ASPMC | PCI_EXP_LNKCTL_CLKREQ_EN);
+ 
+ 	/* Depends on pci_save_pcie_state(): cap[1] is LNKCTL */
+ 	cap = (u16 *)&save_state->cap.data[0];
+-	cap[1] = lnkctl | aspm_ctl;
++	cap[1] = (cap[1] & ~(PCI_EXP_LNKCTL_ASPMC |
++			     PCI_EXP_LNKCTL_CLKREQ_EN)) | aspm_ctl;
+ }
+ 
+ static void pcie_set_clkpm_nocheck(struct pcie_link_state *link, int enable)
 -- 
 2.43.0
 
