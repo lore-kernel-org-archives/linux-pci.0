@@ -1,91 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016361;
-	b=EyNFbDO8C9JK0BxuZrVsc6u/tSf/2JJnYD+9rMwennL73kCdyrIq/R7LtcGCJCbITfyX
-	 ndzGW3e3pQ4SBgWrSRAMEf2YxYVIf4ez8I6lC/SmSgoTk+wNHF8dznyJYeaEZaAEfHz0x
-	 GoV6N0ENfXaKbaKfJGO/huqIxlMxMQMGPz+RuPen679KPm12a6wHMEOqMdQsa4NNL///c
-	 OQkaQTVMV9at2dISGVrC/Iu5trVkdGBfRCTTSsUo2LyK+b7/uXGcauiIvwzK3oSN59Kei
-	 Q2ZSKdlNKFj1AvT/E/E2sdD0JLZKU3CEZ4YPfghqvjZ9FuiO4w3ba6er9bsdnLQyA2w==
+	t=1796020353;
+	b=gX81kuCBqW53298PmrStBdl0/JFmwAqstuFzQFVtOUCpsXAOCt/hoBMo/PzVg+9eJltz
+	 hazqoCcK+aQ1+SeMmkzdgnW8o+wVHYqoFVXkrkOlF28aroCm4XYSqhLzpgGBEf8FSRgGa
+	 jVi8mpAraUA3gHxFg21eUHOeJMqfvzXkxFJZI+DYP9JkaBEvauP9BjrBvizvcL8RhCEd0
+	 O0s6a8uiGUJImE58U8yiRsdyOSWFeHHszMmp0q4VwbOrEIKuqnj6o3QrxuJ6otl/Ss6pc
+	 9uWkuVNypOZR/1TaRxhQVILL3L13rj9Qavpe9sQkdS4mXRw0Kczz5/Crzkm/eTwBo5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016361;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
-	b=0AahQzhP4xhHbSbPPTV6QLQd2EyuKa+lPbeNFyw6RS1vkXfHDMIvLdgD+o39ZpcfZPfm
-	 EEYMDpsmHHyTogiFpOHYelIMocndPA6k5ELxqnfwmqYpuuIuevI6nOtFtLIEieMFQ2CYQ
-	 CjH+X/k5e2mWVQWBMOVHHAXk1qBEuWV+itlaLzkzficN2bIUU8mIf1rJBbBh5hpNwRbSX
-	 aLtinNIbh7jQrIqBWoU4a+7k4o/gP0Jn5GZwPF/FHCtQLTsMJDLqbSxYfnpWt1M+ZZNZr
-	 S6jxdkUkdtD6kiLXgWvNTBveN5C7FUD5/N5qqB9LlY5m71WkwSynpTNHNuhqrZCumFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020353;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=r9Wvyc+7OOPiSWpTcIRs1yMwQ6J4mSCqmQHwianhI74=;
+	b=Ug4M3z7WneAR6MRAMQ2Oc8wBc4o0W9M0HyIoN6PbgpaANgv5AiXQ6groo27Xl4TpSyIk
+	 0QwCGijNVlNzMv8LL82C7inbnijTLGuD3yEi7ElDKDPzWVnzVaTmWvOiM4+Jss99rbq07
+	 bMi2iaAvr9iO3VpYd9/oFhGLy2t61+rOeDZnmfDT765aD0EgRMHCle/Lzt5qVvi+E6KHt
+	 /S53mYEd/232QFeQ9l4SYG1KrsZLeshgCGelN6dqw48tg4ZVQzS0kQRBa1v0rI5/Mx8un
+	 ITsZEP5x+lGSPow+7qAbqcjtVnOoh9XQ4nC7NkSwEaXSnX+qo5QCIbDKUz6I7Wg9dkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSjSf4lf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D86606A338;
-	Mon, 30 Nov 2026 05:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D86606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14968606B1F7;
+	Mon, 30 Nov 2026 06:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 2221745861;
-	Mon, 30 Nov 2026 16:25:53 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016353;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
-	b=n+BohfTryMwWYx8pwFeg8SHzdvYyrzfg4G4ph9c2+KzhOxwo5VedufmybulZIMo9Emjbx9
-	4zCxlzh0JVpnAK0W7GgNcFkpYs+zE1DWbZb7C88U7/tVC2F9OHQ/BvLahWo7LLaPKpCB+z
-	wKuKE/7e180DW8ZdAREB2MGgkQpF4dutWJENQ8T1p96xQONaqy9xr5l/FXz64aKn/DWHyC
-	gyd3ickvymcEk263mxYPMNIxlpjj1xYELToVOaqX24EK0P+ipR7hlTa7DlSjGAlXawE3qD
-	/4JTvB9+3y5qecfFC5Fj/hlfV1ykCdkPUAe0ABpKVy+z2nqRdmkCJOrz7Mdehg==
-X-GPT-Reason: This email is classified as legitimate personal/professional
-	correspondence. The sender identity (alastair@d-silva.org) perfectly
-	matches the intended mailbox (alastair@d-silva.org), and the content
-	describes a specific technical patch for hardware drivers (arm64/allwinner).
-	There are no indicators of phishing, no suspicious links, no urgency
-	or fear tactics, and the "Signed-off-by" line confirms a standard
-	developer workflow for open-source software.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSjSf4lf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4761F0092C;
+	Mon, 30 Nov 2026 06:32:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796020352;
+	bh=r9Wvyc+7OOPiSWpTcIRs1yMwQ6J4mSCqmQHwianhI74=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=YSjSf4lfm+woTMSQNt44Ksn3Yuq/TowsOv6+829qy4Z3Q8kAMjGSV2HzzyC0Qb5kd
+	 BMUw9APAe38+BlO3ztsv82sVdiwDhDX25Cxr7++DqxX9LFPlmW5Agz+4ZC5E+ldpfP
+	 liOxXA8ir1PpMAknX++CEOWb/74Aj07ob6ck7oVnHGQylkbsOnuWZlTkjqZ/2x+lc7
+	 Y+WiNOCzOwH9/esakwJp2znx9ulIlCku5hboJif5NNyfciW/qLb5goQkumlU7neN8y
+	 KbKSEHSgXcDHMo7KqUKfBIhDKDt7IxFpwlDErQRaOdGCal+AwRKIvakgrJNGlvjWPd
+	 Co6saKzu0stqg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 9/9] arm64: dts: allwinner: cubie-a7z: Enable PCIe
-Date: Mon, 30 Nov 2026 16:24:50 +1100
-Message-ID: <20261130052450.177136-10-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130052450.177136-1-alastair@d-silva.org>
-References: <20261130052450.177136-1-alastair@d-silva.org>
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+In-Reply-To: <20261125143021.GE246011@ziepe.ca>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca> <yq5ao6bd9tb5.fsf@kernel.org>
+ <20261125143021.GE246011@ziepe.ca>
+Date: Mon, 30 Nov 2026 12:02:22 +0530
+Message-ID: <yq5ay0aaesnd.fsf@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -95,65 +76,121 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Enable the Cadence Combo PHY and PCIe Root Complex for the 16-pin FPC
-PCIe connector on the Radxa Cubie A7Z.
+Jason Gunthorpe <jgg@ziepe.ca> writes:
 
-Use CLDO5 for the 1.8V PHY supply, PD20 for PCIe power enable, and PD22
-for PERST# per the v1.10, v1.11, and v2.00 schematics.
+> On Wed, Nov 25, 2026 at 02:33:26PM +0530, Aneesh Kumar K.V wrote:
+>> Jason Gunthorpe <jgg@ziepe.ca> writes:
+>> 
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ [ ... 96 lines skipped ... ] 
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..48c09a00d126 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -60,6 +60,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0>;
- 	};
- 
-+	reg_vcc3v3_pcie: regulator-vcc3v3-pcie {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc3v3-pcie";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&pio 3 20 GPIO_ACTIVE_HIGH>; /* PD20 */
-+		enable-active-high;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
-+
- 	/* Board wide 5 V supply from the USB-C connector. */
- 	reg_vcc5v0: regulator-vcc5v0 {
- 		compatible = "regulator-fixed";
-@@ -70,6 +80,11 @@ reg_vcc5v0: regulator-vcc5v0 {
- 	};
- };
- 
-+&combophy1 {
-+	phy-supply = <&reg_cldo5>;
-+	status = "okay";
-+};
-+
- &cpu0 {
- 	cpu-supply = <&reg_dcdc5>;
- };
-@@ -117,6 +132,12 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&pcie {
-+	reset-gpios = <&pio 3 22 GPIO_ACTIVE_LOW>; /* PD22 */
-+	vpcie3v3-supply = <&reg_vcc3v3_pcie>;
-+	status = "okay";
-+};
-+
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
--- 
-2.53.0
+>> https://git.gitlab.arm.com/linux-arm/linux-cca/-/blob/cca/topics/7.4/cca-da-integration-v2/Documentation/userspace-api/attestation-spdm.rst?ref_type=heads
+>
+> I don't think the scheme will be 'spdm-get' using a bunch of 'cached'
+> object IDs. It should be much more specific.
+>
+> The transcript should be its own top level API, with its own sequence
+> numbered list of discrete blobs.
+>
 
+Could you clarify what you mean by a sequence-numbered list of discrete
+blobs?
+
+The transcript format could accommodate additional SPDM requests and
+responses as firmware starts exporting them. Each transcript-get would
+return all messages captured so far, in capture order.
+
+For current RMM firmware, the available VCA messages are:
+
+    M0 = GET_VERSION
+    M1 = VERSION
+    M2 = GET_CAPABILITIES
+    M3 = CAPABILITIES
+    M4 = NEGOTIATE_ALGORITHMS
+    M5 = ALGORITHMS
+
+Each Mn contains the original SPDM header and message payload. RMM
+provides these through successive communication calls, identifying the
+offset and length of each request or response buffer.
+
+We would need additional metadata, such as the length of each message,
+whether it is a request or response, and, for future extensions, whether
+it was transmitted within a secure session. Linux could add this
+metadata as a header:
+
+    RMM cache notifications:
+        [M0], [M1], [M2], [M3], [M4], [M5]
+
+    Host transcript-get output:
+        [H0][M0][H1][M1][H2][M2]...[H5][M5]
+
+Since this representation preserves capture order and message
+boundaries, I am wondering why we would need sequence-number in
+transcript-get ? Or do you want explicit sequence numbers so that
+userspace can request individual records or only messages appended since
+an earlier read? Or by sequence number do you mean the SPDM session ID
+to be included?
+
+For the guest, we would preserve the existing raw VCA representation
+over RHI. The VMM would remove the Linux headers before returning it:
+
+    RHI VCA object returned to the guest:
+        [M0][M1][M2][M3][M4][M5]
+
+    Guest transcript-get output:
+        [H0][M0][H1][M1][H2][M2]...[H5][M5]
+
+The guest would verify the raw VCA against the digest provided through
+RSI.
+
+There is also a question about subsequent evidence collection. Should
+transcript-get include the GET_MEASUREMENTS exchanges initiated by
+evidence-get?
+
+Current RMM exports the complete GET_MEASUREMENTS request and its
+MEASUREMENTS response, including the signature. We could represent
+those as transcript entries without changing RMM. However, doing so
+would require transcript-get to cache those exchanges, while we also
+discussed not caching any of them.
+
+Finally, what should evidence-get return on the host? Current CCA host
+firmware provides the certificate chain and VCA during authentication,
+but offers no additional fresh evidence collection. If certificate-get
+and transcript-get return those captures, does that mean evidence-get is
+not required on the host? Without evidence-get, how do we identify the
+evidence instance being accepted by evidence-accept?
+
+My patches implemented evidence-get as returning a bundle containing all
+available verification inputs, including the certificate chain and
+transcript, together with freshly collected evidence where supported.
+
+The patch set returned the device generation and a receipt with the
+bundle:
+
+# evidence-get, 1 fragment, generation 0
+  evidence-get details
+    evidence-details.device-generation 2
+    evidence-details.receipt hex:27be43bc8c299eca3205e59c3f36ffdc54e2b3e5563320daaabe423ab11bbf09
+  evidence-get results
+    evidence-get results.vendor-format spdm-bundle
+    evidence-get results.length 872
+
+Userspace supplied both values to evidence-accept. The generation
+identified the attempt (spdm-start of the session), while the receipt
+identified the delivered evidence set. A later evidence-get would
+invalidate the previous receipt. This allows the kernel to check which
+delivered evidence set userspace is accepting.
+
+Could we retain that flow on the host even when nothing can be
+refreshed? The guest would use the same flow, with evidence-get also
+requesting fresh measurements using the supplied nonce and fetching the
+interface report.
+
+Under that model, transcript-get would be optional inspection API.
+evidence-get would return the available verification inputs together,
+and evidence-accept would identify that result using the generation and
+receipt. Is that consistent with the split you have in mind?
+
+-aneesh
