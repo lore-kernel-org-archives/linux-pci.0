@@ -1,49 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054614;
-	b=jC3IuRnTCRAJ4U+3ivyZr8Oa5CmL8FibF0QDandpvKiD/khxdkEzmGXzwbE0SSgZuEi4
-	 BVNWaq9ohMVPYP4biFpi1BpBFv4ic5CbptdqFlGEPHSE0VYcYZJziH2pQ59uf86KlWY0N
-	 NccPexRz38qGXXWwwObCnPwtZz8H4yQSz3rXHl0m3E8qREO4wtZ5aQZj7Mfu8mPQSvXZ6
-	 KO0g6dJr0SNq+bnX89QC/4wRtNcnDTwkLslrmfSNyr/zekJfL4ltbg98lLIM/cKOJD/dA
-	 5LEDjbvQSKT0CYyiP9IDmGtcnOV7BuIAsOqIyZpWnLhcLB7ekQVWVAd6sJA5jjDli6Q==
+	t=1796054950;
+	b=mPooHuiJg53EYi3j/2+xYfUL0M94MMCbvTtxtBqJtt1uHNWiBW3do4tvkuehqHRF694Y
+	 YzN8uJwWXBeCQlStoFP7idBuyhbnIX13wgr13YDU2dL2ahRS5nljQxJ+h/qAfbYXggvAO
+	 Ao9e46aEw4s8S1hVfRStq/lyVVv0htLtM8bs9MvIeeMfqoezy2WkMqhBeq1fVu+RerGaV
+	 vWVedoI17bhU9rorUQ3lfslKcjleiX1NImVcK0o6rI9FQM+ySQ0jFTq2FgWobm88S2wNU
+	 uTXDP4WX4XUrWAA7ozXZRDiz0DxjK8aUpzF1U3ElrQ0FTXS7b7d+gMNmhDK+1ToMLNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054614;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KdtztiBSwQ+aoOsUrJlrTS8E9vfCcjPkoX336zOvbbw=;
-	b=C2N3nMlx+FaWmAtJLdbUc8OIlcCqI9GGqDCRLkbjZFGDxG5tOD1f1XOFgRtI06ElFOPZ
-	 QUD8QSt9lY32UiMJj3KTBJ686w4k6W9IQko/9VKlp/upuFTOsHFpAljfJs1fh0dHrwg6F
-	 BrAF281C+gYQNV1QcM3lW6J0GdwbVLJ9iN0OQVm1UpVslY8grvBKWlOwW+Jw2zEYQH9jD
-	 HgrplgL2+t29TCDR3/Gp9tjNvEBY79Bw6DKhNgo5FkSZGhEdk41NAZIUoDveo+ITHNXSm
-	 SIWEGuepYpZx7vrgr/79+H5HQsMEKYg0mwzuuCGCvYDdseRCgtVatR/bnZ0YmdU7yyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054950;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
+	b=e/+nlb+sXZ3VLYc84oQIQmwxDEmADyySIwVWn6ol/ydHK/N2iXuo46PL3j7/ec1Ap3nW
+	 RGaoKS0HNfMiPNy3fipS/urXiNOuvqJSxjUmRNWVvDZHmneQDSdMyVkRDgOj6uc4Kc8uu
+	 o85dIkVI+iV9hIAMRQTmjbfh590KPcwF3VrypcSUl43FrLiYUxzuOrwbNGQF6MS5lBsXD
+	 CSJZLalkgnty+9YLXTAMFEP918/UIzcql27WIpnNtjdrSSHRbwHQ3icT85Du2Eiw84RFR
+	 aBaWPsrYufJRRuPn3/xngZgg+aDUXpSXj6Tb0o0Yk9rbaMfPlxmoisx4HovB7CFN7jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q58Dlm88;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1139606A320;
-	Mon, 30 Nov 2026 16:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1139606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HF9qHeCX;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C8C606A32C
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 16:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C8C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q58Dlm88
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5BDED1477;
-	Mon, 30 Nov 2026 08:03:28 -0800 (PST)
-Received: from [10.57.35.136] (unknown [10.57.35.136])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 706953F7D8;
-	Mon, 30 Nov 2026 08:03:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054611; bh=TmHh7Bfmto12tH8BKm3w2fZkWlirrOnnyL4zcj7KUxo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Q58Dlm88KgKPJ3/oDnOg5COJ9XODxMAC6XoEkbA9X8YTQ7L/QWGqQsthJDUbO4LOk
-	 ajXv9CMHhAAGzk+F1/lNzzpy94LW6Lnr4hByMq4272c/7mKq1+Vh5sgYc3wZWhQLuq
-	 f9h/yWFe56drUWrse+9YPPcc0VcSpL+ZJt7L2tVE=
-Message-ID: <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
-Date: Mon, 30 Nov 2026 16:03:22 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HF9qHeCX
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c508bafaddfso816111666b.1
+        for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 08:09:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796054948; x=1796659748; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
+        b=HF9qHeCXL2GiLm7IFKri7p47HSsWAeYafBpueK5THu9Yps3nMTL3YisMg7qj2wCkcU
+         kExyfsW+bfZbvjDC/49nOVkINHy9KQuqwCQlAxugqakbCl847DthpZmlxSC50wW2j+4r
+         bKb7+iOthXcHRLq37omP6ZQ0h2C04MIqQyzSyodOzowGV3WCQTKu8fqDleBDcjDN3QgE
+         tcOKWHSKm+bECEIToQrweb9z2gd52UpLrL6qDjpB3erMjHdrCjsMkEX1sPGPZ4jSw4Bs
+         FImXiy8/74364juKRc7uEB8sHuoKlMiLrsezo4rBLCBGHFysX+vUGV51PqxBR3TiZlnD
+         U1pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054948; x=1796659748;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
+        b=2wi56SxY7im4JALHrXazk4sH1tGjxU1xuNB4XHRl/oxo5lRI6BbDN4+ORZJw5Wl9Uf
+         TTfCmjBUnlolxieZ2pkA7E/ZKcgpH4faSEXn6l40AaRwLB2vmUvyZcDuVtKR9YYJw2aX
+         llit+F7dsTbkqsdxes+ZmrYslKpczs53SXxEH/9SQ/T6BC9AdmIPGZhTyPqKFM2vQsEp
+         Olh4j7N38x8U4pFNVEkliWjBeUckNgxkOdhurCucD2itZZesDwc00R4PnmQ5FaqiQ9da
+         /EJoZVYLYHJaCOI3ewSCGAGcL5PNBqP+vV9uiYjjgEPonrVSuFbr9/KterESJC3p9hOY
+         uCXA==
+X-Forwarded-Encrypted: i=1; AL+hErG0h7Uo2QvoEsN7e5Sb5/P9LTbmPJixaUGQ1IKVtfB27uMfXlGKbMp7kT5VhoRcIJEKOgAyykpVbcc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nfTURczAzLSl/PIznIKy4WVGXLFB9MBwyeQ29z9ODHn9/+iAB
+	PU0pqHgKirqUC0CkaFOPP9B7ECu7Rsou7vQ8xNwiMvbAtg1bfH39VOMFmKVdb+D05YKXUfAWUPn
+	Woc2ckl779Q4DTlEwEg==
+X-Received: from ejzr19.prod.google.com ([2002:a17:906:c293:b0:c3f:8199:7182])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2165728166b.31.1796054947137;
+ Mon, 30 Nov 2026 08:09:07 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:09:06 +0000
+In-Reply-To: <2vxzh5h3wjv8.fsf@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -52,219 +77,153 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
- parsing and versioning
-Content-Language: en-GB
-To: Sizhe Liu <liusizhe5@huawei.com>
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
- corbet@lwn.net, skhan@linuxfoundation.org, bhelgaas@google.com,
- yangyccccc@gmail.com, jic23@kernel.org, john.g.garry@oracle.com,
- will@kernel.org, james.clark@linaro.org, mike.leach@arm.com,
- leo.yan@linux.dev, peterz@infradead.org, mingo@redhat.com,
- namhyung@kernel.org, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
- adrian.hunter@intel.com, wangyushan12@huawei.com, wuzongyu1@huawei.com,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-doc@vger.kernel.org, linuxarm@huawei.com, prime.zeng@hisilicon.com,
- Arnaldo Carvalho de Melo <acme@kernel.org>
-References: <20260908140509.2485649-1-liusizhe5@huawei.com>
- <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-8-tarunsahu@google.com>
+ <2vxzh5h3wjv8.fsf@kernel.org>
+Message-ID: <9huzpkvmmhct.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 07/19] kho: vmalloc: Add the feature header
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Sizhe,
+Pratyush Yadav <pratyush@kernel.org> writes:
 
-On 11/09/2026 07:41, Sizhe Liu wrote:
-> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
->> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
->>> The original hisi-ptt-decoder only prints raw hex values with
->>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
->>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
->>> defined packet format.
->>>
->>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
->>> decoder in perf tool to provide detailed field-level parsing of TLP
->>> headers based on message type, and adds a versioning mechanism for
->>> backward compatibility both in hisi_ptt driver and perf tool.
+> On Tue, Nov 10 2026, Tarun Sahu wrote:
+>
+>> Register struct kho_vmalloc with the KHO serialization feature header
+>> mechanism to allow future additive fields or feature extensions without
+>> breaking live update ABI compatibility.
 >>
->> Series is sashiko clean by now, has a Reviewed-by, but it touches both
->> kernel and tools, I wouldn't have a problem if it was processed by 
->> whoever
->> maintains the kernel part.
+>> Add DECLARE_KHO_SER(kho_vmalloc, 16, 0, 0) to register the 16-byte
+>> structure with 0 required and 0 optional features. Update function
+>> prototypes in include/linux/kexec_handover.h to take
+>> DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr) parameters, documenting which
+>> registered structure the feature header belongs to while enforcing
+>> compile-time type verification.
 >>
->> - Arnaldo
+>> In kho_preserve_vmalloc(), initialize the feature header with
+>> kho_ser_init() and access the payload fields via kho_ser_payload().
+>> In kho_restore_vmalloc(), validate incoming required features with
+>> kho_ser_validate() and access payload fields via kho_ser_payload().
+>> In kho_unpreserve_vmalloc(), access payload fields via kho_ser_payload().
+>> The chunk page format and traversal remain unchanged.
 >>
-> 
-> Hi Suzuki,
-> 
-> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
-> driver and tools. Arnaldo is fine with the tools part. Would you mind
-> reviewing the driver part and picking it up through your tree if it 
-> looks good?
-> 
-> If there are any changes needed, please let me know.
-> 
-> Link: https://lore.kernel.org/all/20260908140509.2485649-1- 
-> liusizhe5@huawei.com/
-
-I ran AI review and it came up with the following. Now, I am not an
-expert on the topic, so take it with a pinch of salt. Please could
-you take a look ?
-
-For patch "perf hisi-ptt: Add field-level parsing for header 
-DW0/DW1/DW2/DW3"
-
-
-Under the documented TLP layout, MRd requests with TH=1 carry a steering 
-tag in DW1’s low byte. Both new printers interpret this as byte enables. 
-A synthetic request with DW1=0x123456a5 produces:
-
-      Tag<7:0> 56 Last DW BE a First DW BE 5
-
-      It should report ST<7:0> a5. I reproduced this with both trace 
-formats. Related cases include MWr with TPH, where the tag field carries 
-ST, and AtomicOp requests, whose byte-enable fields are reserved when TH 
-is clear. The decoder needs to retain TH
-      and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 
-(https://courses.cs.washington.edu/courses/cse470/26sp/readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
-
-
-
-Here is a test that it generated :
-
-$ cat decoder-test.py
-
-# SPDX-License-Identifier: GPL-2.0
-import pathlib
-import random
-import subprocess
-import sys
-
-root = pathlib.Path(__file__).resolve().parent
-
-def decode(binary, words, pattern, header):
-     args = [str(root / binary), str(words), str(pattern)]
-     args += [hex(n) for n in header]
-     return subprocess.check_output(args, text=True)
-
-rng = random.Random(12345)
-for words in (4, 8):
-     for _ in range(32):
-         header = [rng.getrandbits(32) for _ in range(4)]
-         before = decode("decoder-baseline", words, 0, header)
-         after = decode("decoder-current", words, 0, header)
-         assert before == after, (words, header, before, after)
-print("PASS: legacy output matches origin/next for 64 pairs of packets")
-
-# PCIe memory read with a TPH Steering Tag (TH=1), not byte enables.
-for words in (4, 8):
-     head0 = (1 << 22) if words == 4 else (1 << 16)
-     output = decode("decoder-current", words, 1, [head0, 0x123456a5, 
-0x1000, 0])
-     (root / ("tph-" + str(words) + "dw.txt")).write_text(output)
-     print("TPH example:", words, "DW:", output.splitlines()[1 if words 
-== 4 else 2].strip())
-
-# AtomicOp FetchAdd: byte enables are reserved when TH=0.
-for words in (4, 8):
-     head0 = (2 << (30 if words == 4 else 29)) | (0xc << (25 if words == 
-4 else 24))
-     output = decode("decoder-current", words, 1, [head0, 0x12345600, 
-0x1000, 0])
-     (root / ("atomic-" + str(words) + "dw.txt")).write_text(output)
-print("Saved TPH/AtomicOp reproducer output.")
-
-if "--fixed" in sys.argv:
-     count = 0
-     for words in (4, 8):
-         for fmt in range(4):
-             for typ in range(32):
-                 h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 
-if words == 4 else 24))
-                 header = [h0, 0x123456a5, 0x1000, 0]
-                 old = decode("decoder-current", words, 0, header)
-                 new = decode("decoder-fixed", words, 0, header)
-                 assert old == new
-                 if typ not in (0xc, 0xd, 0xe) or fmt < 2:
-                     assert decode("decoder-current", words, 1, header) 
-== decode("decoder-fixed", words, 1, header)
-                 count += 1
-     for words in (4, 8):
-         for fmt, typ in ((0, 0), (1, 0), (2, 0), (3, 0), (2, 0x1b), (3, 
-0x1b), (2, 0xc), (3, 0xc), (2, 0xd), (3, 0xd), (2, 0xe), (3, 0xe)):
-             for th in (0, 1):
-                 h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 
-if words == 4 else 24)) | (th << (22 if words == 4 else 16))
-                 out = decode("decoder-fixed", words, 1, [h0, 
-0x123456a5, 0x1000, 0])
-                 line = out.splitlines()[1 if words == 4 else 2]
-                 if th and typ == 0 and fmt >= 2:
-                     assert "ST<7:0> 56" in line and "Tag<7:0>" not in line
-                     assert "Last DW BE a First DW BE 5" in line
-                 elif th:
-                     assert "ST<7:0> a5" in line and "DW BE" not in line
-                 elif typ in (0xc, 0xd, 0xe):
-                     assert "Reserved a5" in line and "DW BE" not in line
-                 else:
-                     assert "Last DW BE a First DW BE 5" in line
-     print("PASS: candidate fix, 48 TH/type/width cases and", count, 
-"compatibility cases")
+>> Update memfd_luo and test_kho to pass typed feature header pointers
+>> and use kho_ser_size() for allocation sizing.
+>>
+>> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
+> [...]
+>> diff --git a/include/linux/kho/abi/memfd.h b/include/linux/kho/abi/memfd.h
+>> index 7b49dd6d7e2a..b0597c438973 100644
+>> --- a/include/linux/kho/abi/memfd.h
+>> +++ b/include/linux/kho/abi/memfd.h
+>> @@ -80,9 +80,9 @@ static_assert(!IS_ENABLED(CONFIG_64BIT) ||
+>>   * @seals:     The seals present on the memfd. The seals are uABI so it is safe
+>>   *             to directly use them in the ABI.
+>>   * @flags:     Flags for the file. Unused flag bits must be set to 0.
+>> - * @nr_folios: Number of folios in the folios array.
+>> - * @folios:    Pointer to KHO vmalloc descriptor for the array of
+>> - *             struct memfd_luo_folio_ser.
+>> + * @nr_folios:   Number of folios in the folios array.
+>> + * @folios_fhdr: Pointer to KHO vmalloc descriptor for the array of
+>> + *               struct memfd_luo_folio_ser.
+>>   */
+>>  struct memfd_luo_ser {
+>>  	u64 pos;
+>> @@ -90,7 +90,7 @@ struct memfd_luo_ser {
+>>  	u32 seals;
+>>  	u32 flags;
+>>  	u64 nr_folios;
+>> -	DECLARE_KHOSER_PTR(folios, struct kho_vmalloc *);
+>> +	DECLARE_KHOSER_PTR(folios_fhdr, DECLARE_KHO_SER_HDR(kho_vmalloc, *));
+>
+> This doesn't _only_ point to the feature header. It points to the
+> vmalloc buffer of of folios, conceptually. So it should be called
+> "folios". Reading folios_fhdr everywhere is super confusing and hard to
+> read. Users of KHO vmalloc should be pointing to the KHO malloc
+> serialization structure, not to its headers or so on.
+>
+> The feature header is an implementation detail of kho_vmalloc (same for
+> others). It should not be visible to its callers.
 
 
+Sounds good to me.
+>
+>>  };
+>>  
+>>  static_assert(sizeof(struct memfd_luo_ser) == 40);
+>> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+>> index 641a3b4c88fb..6e428df717cc 100644
+>> --- a/kernel/liveupdate/kexec_handover.c
+>> +++ b/kernel/liveupdate/kexec_handover.c
+>> @@ -1378,20 +1378,20 @@ static void kho_vmalloc_unpreserve_chunk(struct kho_vmalloc_chunk *chunk,
+>>  /**
+>>   * kho_preserve_vmalloc - preserve memory allocated with vmalloc() across kexec
+>>   * @ptr: pointer to the area in vmalloc address space
+>> - * @preservation: placeholder for preservation metadata
+>> + * @fhdr:         placeholder for preservation metadata
+>>   *
+>>   * Instructs KHO to preserve the area in vmalloc address space at @ptr. The
+>>   * physical pages mapped at @ptr will be preserved and on successful return
+>> - * @preservation will hold the physical address of a structure that describes
+>> - * the preservation.
+>> + * @fhdr will hold the preservation metadata.
+>>   *
+>>   * NOTE: The memory allocated with vmalloc_node() variants cannot be reliably
+>>   * restored on the same node
+>>   *
+>>   * Return: 0 on success, error code on failure
+>>   */
+>> -int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
+>> +int kho_preserve_vmalloc(void *ptr, DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr))
+>>  {
+>> +	struct kho_vmalloc *vmalloc_ser;
+>>  	struct kho_vmalloc_chunk *chunk;
+>>  	struct vm_struct *vm = find_vm_area(ptr);
+>>  	unsigned int order, flags, nr_contig_pages;
+>> @@ -1404,13 +1404,18 @@ int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
+>>  	if (vm->flags & ~KHO_VMALLOC_SUPPORTED_FLAGS)
+>>  		return -EOPNOTSUPP;
+>>  
+>> +	kho_ser_init(fhdr, kho_vmalloc);
+>> +
+>> +	vmalloc_ser = kho_ser_payload(fhdr, kho_vmalloc);
+>> +
+>>  	flags = vmalloc_flags_to_kho(vm->flags);
+>>  	order = get_vm_area_page_order(vm);
+>> +	vmalloc_ser->order = order;
+>
+> Nit: Why is this moving around? Seems like a stray change.
+>
+> Also, renaming preservation to vmalloc_ser adds a lot of noise to your
+> diff. Perhaps keep it as-is for now?
 
+I tried to make it clear that each structure is serialized individually.
+like every *_ser comes with a hdr.
 
-> 
-> Thanks for your time!
-> Sizhe
-> 
->>> --- Changes in v4: - Add missing space in hisi-ptt.rst (Sashiko). -
->>> Widen the pattern bit field in struct hisi_ptt_trace_ctrl (Sashiko). 
->>> - Add protocol defined TLP header length parsing in patch 05/08. -
->>> Add MRd and DMRr message types parsing in patch 05/08. - Add comment
->>> for enum hisi_ptt_pkt_msg_type in patch 05/08. - Add DW0 and DW1
->>> fields analysing in patch 06/08. - Refine bit-fields parsing of DW0/
->>> DW1/DW2/DW3 based on different requests in patch 06/08. - Refine the
->>> description of pattern=1 in the document in patch 07/08. - Extract
->>> the bit-field printing of v1 version into functions in patch 08/08. -
->>> Link to v3: https://lore.kernel.org/linux-
->>> pci/20260903075241.1445338-1-liusizhe5@huawei.com/
->>>
->>> Changes in v3: - Add explicit inclusion of <stdbool.h> (Sashiko). -
->>> Make patch 07/08 apply cleanly to mainline (Yushan). - Pick up the
->>> reviewed-by tag (Yushan). - Link to v2: https://lore.kernel.org/
->>> linux-pci/20260827140442.2031128-1-liusizhe5@huawei.com/
->>>
->>> Changes in v2: - Split patch 01/10 and patch 02/10 from series v1
->>> into independent patch series for backporting (Bjorn). - Use bitwise
->>> operations instead of C bitfields for cross-platform cases (Sashiko).
->>> - Add `pattern` parameter in hisi_ptt driver for layout
->>> compatibility. - Link to v1: https://lore.kernel.org/linux-
->>> pci/20260604075005.2219785-1-liusizhe5@huawei.com/
->>>
->>> --- Sizhe Liu (8): perf hisi-ptt: Abstract trace data buf and offset 
->>> perf hisi-ptt: Complete the field names for 4DW and 8DW packets perf
->>> hisi-ptt: Extract the raw data printing part perf hisi-ptt: Merge
->>> 4DW and 8DW HEAD0 printing perf hisi-ptt: Add parsing of supported
->>> message types and proto length perf hisi-ptt: Add field-level
->>> parsing for header DW0/DW1/DW2/DW3 hwtracing: hisi_ptt: Add pattern
->>> PMU config for trace format selection perf hisi-ptt: Pass pattern
->>> version to decoder for compatibility
->>>
->>> Documentation/trace/hisi-ptt.rst              |  26 +- drivers/
->>> hwtracing/ptt/hisi_ptt.c              |  25 +- drivers/hwtracing/ptt/
->>> hisi_ptt.h              |   4 + tools/perf/arch/arm64/util/hisi-
->>> ptt.c         |  18 + .../hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
->>> | 593 ++++++++++++++++-- .../hisi-ptt-decoder/hisi-ptt-pkt-
->>> decoder.h   | 241 ++++++- tools/perf/util/hisi-
->>> ptt.c                    |  51 +- tools/perf/util/hisi-
->>> ptt.h                    |   9 +- 8 files changed, 872
->>> insertions(+), 95 deletions(-)
->>>
->>> -- 2.33.0
-> 
-
+>>  
+>>  	chunk = new_vmalloc_chunk(NULL);
+>>  	if (!chunk)
+>>  		return -ENOMEM;
+>> -	KHOSER_STORE_PTR(preservation->first, chunk);
+>> +	KHOSER_STORE_PTR(vmalloc_ser->first, chunk);
+>>  
+>>  	nr_contig_pages = (1 << order);
+>>  	for (int i = 0; i < vm->nr_pages; i += nr_contig_pages) {
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
