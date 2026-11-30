@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043213;
-	b=ZQ6XbGZ5hOzrl+GEgEnvMFY38Phhuv7LCSJZ/hsFVUh9u1brbvgq7YV6bGT1i9JqA5bR
-	 g205vbv6QaLvSRu8p+aYnwSw0p10qWFbRGoKVwJqb2rDIgY9ialWCfUgg9VA1aM9ExLd/
-	 RI8cMF1nqXwH8MIE7ONP+KaRgq+fV6Eb52lAWJnN/MWTYzTgAaOdWKk7bjjkHB9jVhNcr
-	 gXnGB3Pn1XgD6hWXXy8P+osEmbelild0WOPT/DLiC0akts3XKT1NcoAhwwP3MrMx1at3D
-	 hFNPpSAF6mC6GpbAmkn6oU/+QZYdvUWTta24wsWIaRElKjzAj4XvQVBS2W+ypkYFBKg==
+	t=1796043214;
+	b=VXWqdZtJOoBql0JeyS0S35zGWbi7wxhBRT81WewkwouRGSubtBD5ajORsT0hlXu/TovB
+	 aDnWfF5/V+AH8Gf/WyyXQYJDX11SUfQ/YkOQpuxA9USgym12C/LM2cFwO8xZTekfHJ6xd
+	 bSjofW6E9uap1P0bu8sZbo1aDk9Ld3BKGutv4S6Ur65kPe4Xl7gx1HHu+Hq/iZeZZJn3N
+	 X/7VkgfTkS7HUwA5xZ+orVtj1/hndVlFtB6uiyybaAV5Wk+VzvSj27QXeKwkVKvvdulPW
+	 EvuAfdClomT+fjgryWqShdnFXgGXjjvdNx6ejE5aB/l96WO0x7NHrE/hTWo1qCew3GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043214;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xembHIu0Z6leS+8piTgImNrvp7l+BXmwE3DL8BSXcIQ=;
-	b=AZNVgvws8trQZIOHf3GJF7PEIDpsPECiVH3lVjvEQPIfJr8Uej6MIHSC1orbnGTSDtzA
-	 GRyzoiRmYo4sK39hyiNPMkROuCF30ES1y8vrcSokd24r12Hv09uriLHJ2SmzpvK5K5HQB
-	 GVRbEgUmsYxzdud9Oylz4SXGECKTTML2Bwft9czTRa++y1R4M+FcrHggLeIALIr6eKzpX
-	 bhatgK87zE3a6/kEy5+oO4xyTpddEEDiBCDNorrch2i5hO5ow3W3MxKRDX+vB4Mw7+tU2
-	 Z8R7Xy25jkVAwissKRY3CzUyW14SIKB/BCvfdeL91zZWYFTC49QmIg7zbcuhwDLcTdA==
+	bh=N/VMht2RdDYV1qfpFkn10idJcAcFpnfz0tVD5ZIYIXI=;
+	b=qhUeZc0wGy/uV4XTbgJqettWQJuJM0nZaqBZ+4P/F9yFgcnMN1e6zIdAVd73eaxUiadd
+	 vQS9WUN/JTtuczhoU5QdPT003TxmorM1lDUVhzU9bsg3ojldDsfcthZanJfC7jJEdvHbU
+	 h7u1VkNWimnNdNCFLOXqAFEceEePphPWF6Q8tFvveqi4a9DINNWcWKxt+IFJDSsL2YTrO
+	 QlTuEsSwgjwMUN8QAtdMf1egF+XtB4/nNbCzXo5PavllHh2c9c/73BOpFchUjRkNbcnib
+	 8Al8pMH1ygsuLcdTfCg+cIGHbnjFHEZ0xK1KIE0nk8KmynbmLCnpK1X5mKCvWlbABUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q76qXM3z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7E+9fX5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341E0606A335;
-	Mon, 30 Nov 2026 12:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EC0606A339
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 12:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q76qXM3z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8DDA1F00933;
-	Mon, 30 Nov 2026 12:53:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7E+9fX5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949FC1F0093B;
+	Mon, 30 Nov 2026 12:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796043213;
-	bh=xembHIu0Z6leS+8piTgImNrvp7l+BXmwE3DL8BSXcIQ=;
+	bh=N/VMht2RdDYV1qfpFkn10idJcAcFpnfz0tVD5ZIYIXI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q76qXM3zOg1zNrWe6PUd9uwJkDDX7HkhJdr3xq8x3p7IywgFp1+ZyueMGk+51+3Iz
-	 rLDFoKArXnZFlXZPr5ZMFXJ6H6rO3P5CchbyURuAE8zMU4igC6m1LGZq4Vi5vu37aM
-	 ukZQZ6oovR7ua/rK2qW2Mq7mAzbZLyAyRpkIrPRXLco2kZWe4aojeCC5GTzCJzfNwJ
-	 UFRqTJw8bCfKsdqmVcUJEpYDYnKs8/XTaMbTF34RYkugdRgvMVL0G3/afQu4UbGRiu
-	 XoU2fSzgxD7/ngIxAt5A60Jwlcpi1zTFY3Wbhcj8+hj/SGv6QQ/xwO5VEuOVqvxTPz
-	 G9qWcCmw6XfwQ==
-Message-ID: <sashiko-outbox-241102@kernel.org>
+	b=e7E+9fX5nDHBSQd9HyoOcESzlXElWDpNwtZf0QmeQj9z4m9hitKJohE23vXBNN7+w
+	 JfpyhNaxMqffSG6kSQmnOsq3cmCbQUCcKxHtP9mOFpV2SQexhw77B1SZGWX28TufDE
+	 DPLfHHBpYGbZNlGL/cfxl7xXvGHCZeYE/xUMiyVfN1JFffjL4mrj+OuO7etz34wE7y
+	 Co8/bltYxjYEGrNt8r8NWvH3Du1Ad+N4G1ZUQozn8xsbZ6XpRbZ8peIxTeLMhrndlx
+	 z76WCqTPRcXdPBoj8AfokmJ8WzrkvNO+FPSPmcXuwq7INaKjuO+zHiX//tgEYQV4Nj
+	 qarUNPUYY0HOQ==
+Message-ID: <sashiko-outbox-241103@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: nord: Enable PCIe controllers for
- GearVM variant
+Subject: Re: [PATCH 0/2] arm64: dts: qcom: Add PCIe support for Nord GearVM
+ platforms
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261130-nord-pcie-fw-dt-v1-2-117d03dedb1c@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261130-nord-pcie-fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com>
 References: <20261130-nord-pcie-fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com>
- <20261130-nord-pcie-fw-dt-v1-2-117d03dedb1c@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:53:32 +0000
+Date: Mon, 30 Nov 2026 12:53:33 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,92 +60,14 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: nord-gearvm: invalid PCI I/O bus address in
-  ranges
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit ad0f5ff027365730c5e407ace2981b409b13d1de
-Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+- Patch 1: no issues found.
+- Patch 2 ("arm64: dts: qcom: nord: Enable PCIe controllers for..."): 1
+  potential issue (1 Medium)
 
-arm64: dts: qcom: nord: Enable PCIe controllers for GearVM variant
-
-This commit adds GearVM-specific overrides for the Nord PCIe controllers,
-expands the soc@0 address translation range, and enables PCIe0 and PCIe1
-along with their SCMI power domains on the Nord RIDE platform.
-
-> diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/=
-dts/qcom/nord-gearvm.dtsi
-> index 5514f9a6f49f5..b71f48e09d517 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-> @@ -2098,6 +2098,54 @@ &i2c20 {
->  			     "perf";
->  };
-> =20
-> +&pcie0 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x50 0x00000000 0x0 0x10000000>;
-> +	ranges =3D <0x01000000 0x0 0x40000000 0x0 0x40000000 0x0 0x100000>,
-> +		 <0x02000000 0x0 0x40100000 0x0 0x40100000 0x0 0x7000000>,
-> +		 <0x43000000 0x50 0x10100000 0x50 0x10100000 0x8 0x00000000>;
-> +	power-domains =3D <&scmi5_pd 0>;
-> +};
-> +
-> +&pcie1 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x48 0x00000000 0x0 0x10000000>;
-> +	ranges =3D <0x01000000 0x0 0x50000000 0x0 0x50000000 0x0 0x100000>,
-> +		 <0x02000000 0x0 0x50100000 0x0 0x50100000 0x0 0x7000000>,
-> +		 <0x43000000 0x48 0x10100000 0x48 0x10100000 0x4 0x00000000>;
-> +	power-domains =3D <&scmi6_pd 0>;
-> +};
-> +
-> +&pcie2 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x40 0x00000000 0x0 0x10000000>;
-> +	ranges =3D <0x01000000 0x0 0x60000000 0x0 0x60000000 0x0 0x100000>,
-> +		 <0x02000000 0x0 0x60100000 0x0 0x60100000 0x0 0x7000000>,
-> +		 <0x43000000 0x40 0x10100000 0x40 0x10100000 0x4 0x00000000>;
-> +	power-domains =3D <&scmi32_pd 0>;
-> +};
-> +
-> +&pcie3 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,nord-pcie-fw", "qcom,pcie-sa8255p";
-> +	reg =3D <0x4 0x00000000 0x0 0x10000000>;
-> +	ranges =3D <0x01000000 0x0 0x70000000 0x0 0x70000000 0x0 0x100000>,
-> +		 <0x02000000 0x0 0x70100000 0x0 0x70100000 0x0 0x7000000>,
-> +		 <0x43000000 0x4 0x10100000 0x4 0x10100000 0x0 0x80000000>;
-> +	power-domains =3D <&scmi33_pd 0>;
-> +};
-
-[Severity: Medium]
-Should the PCI bus address in the I/O space (0x01000000) ranges entries
-for pcie0 through pcie3 be 0x0 0x00000000 (as in nord.dtsi) instead of
-matching the CPU physical address (0x40000000..0x70000000)?
-
-When devm_of_pci_get_host_bridge_resources() parses an IORESOURCE_IO
-range, of_pci_range_to_resource() converts range.cpu_addr into a logical
-PIO port resource and pci_add_resource_offset() records the window offset
-as res->start - range.pci_addr.  Setting the PCI child address to
-0x40000000..0x70000000 causes pcibios_resource_to_bus() to translate
-logical PIO resources to PCI bus I/O addresses starting at
-0x40000000..0x70000000 rather than 0x0..0xfffff, breaking I/O port BAR
-and bridge window assignment.
+A detailed review has been sent as a separate reply to patch 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-nord-pcie-=
-fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com?part=3D2
+fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com
