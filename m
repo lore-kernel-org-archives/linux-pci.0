@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023135;
-	b=ZdEXf7EO+IubvZGjcnFBaJdXuWOWOznitbJllt1GrqEGUiExPoNkYGuaKPUstXpeM9J8
-	 +ByiuNAg+dksH8TezFLe5vSZtCEvcy+bxHXF1sMN28zAclDHjcTdCYvES/HSU7vuhF8yO
-	 21cG61fxuggxRZCgUVCEQhxcX9tus1XwdqF7KGMVdCDkdempYzNuPe2IHoDl7JyuI4Tzy
-	 gnyascc8mrPgym7BTMWlYxxLP12sErQ37jUw80oR9T4p4pVsTCMIo4oYMZIJl2Wj37VnS
-	 kad0D1GadcKy3bWBfc/l1Wno4gKGvK3lBK5O6gRbPYZnNOy30Xu6cMP3O2AB2OQHJRg==
+	t=1796023259;
+	b=xf2rnnNOPbimMTvoe20mSomVNCW8MVB7aOoBB20+Ix9+HyE+pGV4oi1gm8xvRjoMyaxu
+	 x+b2556OIKSl+yn3Su4nNyA2hhcG1Ftc/qLttYbCWNsarBaIYWrs73Ym4rk5lA75mSOcy
+	 4iuoJrtlQOg3o+wMW1eMW5Twqvcm9aMNDwLs82ujzS0X30uKedj8VOm0sm6rxiVOOHewe
+	 LDQeQ7kDgoPAOi5MX4T/jBxHjwG0MBcFJ+WsHIhXQotVecAqnTqAd7OebqnloxQqIZMyb
+	 0+Ry7umXFyB+5l1+CSquD558IRuOOG37vgtXV0RLMF9zZl+v0SvefPcVWltSXHSljdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023259;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=an+bmBBItBLWlUXySLiteh09uN8E+cE6xUWPQSmBf+M=;
-	b=zulbXkCmNWRbfsZYGndInw3MbU1h/CakqNm8+e7PDwOvZTUScQFtTC2EfaCkm3aTbfhW
-	 ni4g3T8kUCfZNOXhFL9oc9IVKJnMU8RkdyQOLKNQvJwp2xHmY6S6ZTjtt3rPMl3msKdhL
-	 M1AqLExsOAqfAqxh+jDzEV7t93YRwzLsSULpk63HuEJFxlUnyUr8bDxZ+iHZutlm5GrRt
-	 WvUrGCuuNc9HAnUicATcZ7YyAph47pJKZpI/loWjEsPgOBUCChAucPOUm2S2qvlGFr56r
-	 jqHh83nTQIk4lQ0RSqCE1TxCfoM5/yKnLoyPB/SM/nuJhTvQihGkPVCNK/usW7tLbvw==
+	bh=Cu4aLJkiGS4kLf32LMz1OKBa0pJHEX8MUXzWbAog92E=;
+	b=XJwy1126jAPW1vO2CgBvnBVo5oWofWGxIQDq/yf6XLE1Nu849pjU/exDYUcw5A8C0c1i
+	 SHAc+wUvueHL/yRYnQ/EsW3q/InLe9OwnJTLzq9DoFLANKmJGM7L6mncu6y/gP3ATQSE1
+	 rl5qJ41SqNr4hVI2nduVb8V9ttUi2WZYHMNPlnLvjyY2Ukc0fc6llCSl3itiuZ91dbyfT
+	 RNR5/M+7DSrH8iWve4yeD/FRqkTiZlssBLtb+lseWtf+/49fBLjtblZVrCpNXcKEtdDV5
+	 IP4LfshaVvGCehkBmdhNbrvn5/vr2llkZjbEIcnhkbZGLrueAXABFZj9jLFjyayWHlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuLMzfS3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWilb3h+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DBF606A31C;
-	Mon, 30 Nov 2026 07:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B79606A333;
+	Mon, 30 Nov 2026 07:20:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuLMzfS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2998A1F00897;
-	Mon, 30 Nov 2026 07:18:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWilb3h+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703A21F000C1;
+	Mon, 30 Nov 2026 07:20:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796023135;
-	bh=an+bmBBItBLWlUXySLiteh09uN8E+cE6xUWPQSmBf+M=;
+	s=k20260515; t=1796023258;
+	bh=Cu4aLJkiGS4kLf32LMz1OKBa0pJHEX8MUXzWbAog92E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FuLMzfS3C4xGg4ci3rjmjhkhI0mbcGkmsxBVZq0hBH1YU05mDEZSM4gZXjy3ZK/Uk
-	 QtoiZxJI1aZvei3ZnDV1OdwnKgcwBGrf1WtUQ5vjHk+pyja9Dyrv3oZccttnMb/dTv
-	 2llOcD9321nUMyw1LKrfOM7pALbwzNg6tElkOyiYiMD8iuAmBKJVCMBZr4Au6mpu7I
-	 iOKktUIBIZYM/QWFuonYFCXucFLOPpNAu/zO4X9wF8VOjwOr4jg/t/ntWXy60I0kC3
-	 92mjQT4jBscUl8gd1Y7yMRv9/y4OeMx4WGCiPg0K7zP10KOlPgadX88xcJyOlxMwdg
-	 lFLfv7c6Y2Y0g==
-Date: Mon, 30 Nov 2026 12:48:44 +0530
+	b=TWilb3h+a63tiyN7wvLo19310gedYd4qXe/zHE5TafAEldFR1GESr6KHrMhEHC31K
+	 79lmyRZ9ZxyERIbBYxdM9em4hNvAx4xQWCusegBG1FuqDaXLhPA7r8ejZwQ/saqBIq
+	 I3MuPZ5QtGQiKsykc7Zrv/4bT2L9299CSdwXFaGXweAkRtypTUfq5l9U8W6Zfn7tVu
+	 +X1meAQGy97L6DC9GK3jF0SbqtoERMEEUhS590v1hXxav9kgU+NQJAwhWB9SJuUCKR
+	 eMt4OGpYfBR+g3anIPUrkEyvTYDvyQ88ivyfK8sB0Pict8ZkOoLX2q3u98GTJLrSze
+	 vf6qAhLdRs/Kg==
+Date: Mon, 30 Nov 2026 12:50:49 +0530
 From: Manivannan Sadhasivam <mani@kernel.org>
 To: Claudiu Beznea <claudiu.beznea@kernel.org>
 Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
 	bhelgaas@google.com, p.zabel@pengutronix.de, geert+renesas@glider.be, 
 	magnus.damm@gmail.com, claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: Re: [PATCH v7 02/14] PCI: rzg3s-host: Fix runtime PM handling in the
- NOIRQ suspend/resume phase
-Message-ID: <aw0ilS-KC-QhAx9T@debian>
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: Re: [PATCH v7 08/14] PCI: rzg3s-host: Drop nop instructions
+Message-ID: <aw0jjqeH0V6-NvEf@debian>
 References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <20261019065025.2146539-3-claudiu.beznea@kernel.org>
- <179562477303.5580.355686478965853081.b4-reply@b4>
- <f4805e08-06ac-4668-a081-668b180422f2@kernel.org>
+ <20261019065025.2146539-9-claudiu.beznea@kernel.org>
+ <179562566319.5580.8113747221186721413.b4-reply@b4>
+ <452f2156-2040-4d9b-81e2-6e2b2ffe520c@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -68,42 +66,41 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <f4805e08-06ac-4668-a081-668b180422f2@kernel.org>
+In-Reply-To: <452f2156-2040-4d9b-81e2-6e2b2ffe520c@kernel.org>
 
-On Thu, Nov 26, 2026 at 07:04:28PM +0200, Claudiu Beznea wrote:
+On Thu, Nov 26, 2026 at 07:20:52PM +0200, Claudiu Beznea wrote:
+> 
+> 
+> On 11/25/26 18:54, Manivannan Sadhasivam wrote:
+> > On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
+> > > From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+> > > 
+> > > On the RZ/G3S PCIe IP variant (which is similar to those used on the
+> > > RZ/G3E, RZ/V2H, and RZ/V2N SoCs), access to the PCIe Type 1 registers
+> > > requires setting the PCI_PERM.CFG_HWINIT_EN bit. Since this bit is not
+> > > set on the code paths where rzg3s_pcie_set_max_link_speed() is called,
+> > > the writes to PCI_EXP_LNKCTL2.TLS are nops. Drop them.
+> > > 
+> > 
+> > Shouldn't you ensure that TLS is written by setting HWINIT_EN? If not required,
+> > please state the reason.
+> The manual don't mention setting PCI_EXP_LNKCTL2.TLS when changing the link
+> speed. It specified this should be done through the
+> PCI_PCCTRL2.UI_LINK_SPEED_CHANGE instead. Steps to follow, described in [1],
+> chapter 34.6.3 Caution when Changing the Speed Spontaneously are:
+> 
+> 1. Wait until the home node is placed in the L0 state.
+> 2. Read the value of the STATE_DATA_RATE_IDENTIFIER_RECEIVED bit to check the
+>    supported speed of the other-party node.
+> 3. If the home node supports the speed to which the other-party node wants to
+>    change, set the UI_LINK_SPEED_CHANGE[1:0] bits and assert the
+>    UI_LINK_SPEED_CHANGE_REQ bit.
+> 4. Wait for the UI_LINK_SPEED_CHANGE_DONE bit to be asserted (wait for the
+>    completion).
+> 
 
-[...]
-
-> Genpd should also enable the power domain before this driver's probe().
-> Genpd calls genpd_power_on() through platform_probe() but the clock power
-> domains implemented for the devices that uses this driver [1], [2], don't
-> implement genpd .power_on()/.power_off().
-> 
-> On platform drivers probe:
-> 
-> platform_probe() ->
->   dev_pm_domain_attach() ->
->     genpd_dev_pm_attach() ->
->       __genpd_dev_pm_attach(dev, dev, 0, 1, true) ->
->         if (power_on) {
->           genpd_lock(pd);
->           ret = genpd_power_on(pd, dev, 0);
->           genpd_unlock(pd);
->         }
-> 
-> 
-> pm_runtime_resume_and_get() calls genpd_start_dev(), which is, for [1] and [2]:
-> 
-> genpd->dev_ops.start = pm_clk_resume;
-> 
-> This enable the clocks for us and is what genpd calls on its own though resume.
-> 
-
-Ah, this looks like a broken design. A genpd power domain must power on all
-resources required for the consumers to work in its power_on callback.
-
-Anyhow, it is not my problem to fix it. Atleast you should add a comment above
-the probe's pm_runtime_resume_and_get() call.
+Ok, thanks for the clarification. Please state the reasoning in the commit
+message.
 
 - Mani
 
