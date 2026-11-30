@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032786;
-	b=VvNfiSxUFkaBjnKZTNIgOlDM0Va6g3gIysxAPbu61lQZpnC84NBSthTFCLM+pDNbXiMo
-	 RDBJLpNglEByNr5LeVovs4jFOOMn8f4r4K+FSIV/FzZPyG6+mZLiANugtSCSdxd9MNZ+l
-	 oer+3NvnzDPF/M4af7kR/X9sGf/sUGBC77SK68Ecl2RYA1SnuFK8T/4rVVW2q97PvK5tO
-	 PxjxXFJaZqbz6SHaALKUKqBeLm3829XztENRalketZAue/JllAb/deqRW6psqbOV6Ic+W
-	 tWr6e3RN1Fvrke0nzqNJuSj2njo89b9kCW7ctKZytvOEh7CJOJuKAf3HkA+DGN1P/2g==
+	t=1796036839;
+	b=emYDHh2Q45ZacmpYR64B0/DR8J7PsXdJBWSABvbhBwIVR4RS0/QjZIjq3TVizL6WN6gh
+	 z8OdJ4zLfM2mzRNg481nBu5XBE0rdNDeVFu2MlvWBRrZt5Rz/kY2LN6ZYGrNNLDIpIEep
+	 3SqbNi0yKjO79pu5nkpD1AQWDjoGR4aXj8akekKHDv1W8wgkYbftKzdnsWdrAKSee1b6D
+	 fEfjZVIWsnfdToPjQ0SNdTCSqtpNO5tOxEc2pfR3mRtoFmwr9survaeIef/Hp+1dlwdlg
+	 RmeWB8V1xHVBzA97Ub6F8lBU5e3oaXTe1jYgI/7SJH1PAmz+0CmlSeRjw1SDDAYGIXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032786;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=;
-	b=PN8aE4Bs6p3/oguCwIoxU4g+x7sifQloliG1iUV7sXkWYVq1rhVrIrEme9djHNV3w5MV
-	 6Ak5uuN0PPxuudaY0/Sp3hF0EFMTPtcAy5F2T9IdED+C6ilNwd+smGk10WFzju1v1kVuF
-	 1rhuQHDBKq3MzCufoFzGB+dkp7LUenR3+gN+LdOgbDw3Ma5k+Fg6g5EwnaAjKC/OuHSLz
-	 spLotLALRJM3JkfUgXUYB1dVyGSGE/UuK+LQp59Oje0abHeKqwS8jmJzPWYZhA8XRmYrB
-	 k+yBNiae2jGt2ewoKkpxrzCpVS0RcA/jo9ivFbpb223CyZVfXAczLOqqcBtaGhV3bkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036839;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Reply-To:Subject:
+	 To:Cc:Date:Message-ID:MIME-Version:Content-Type;
+	bh=c6p9YCJF2P4nVJx6HnGFONlofsr+y7LtlyfhaE88zmc=;
+	b=txqfICMS68hXlGOHZG5Kj3W402S4v74IPBCjvwMuHbltN4XNoPJElaO4OBbkUEj+7NC3
+	 haO95yU86DRBRVYiVYypgF8gfY4giopegzZqWieS9UBFmLfbjQ49xqgxAFjzUqEFe1sPG
+	 p6xTVO5ZZoEKnJhM8Y3nQikaK2S+HHce+ygwPaSnuF+kKyClDez0v85EhKmotZIBb5WuT
+	 mz0VQz27rMCZj1Z4GCP99SkX/7bhKkMlSb7I202hOsrghYth/HDGTHg1JYWLcnSwKWz+A
+	 QbkkiIWjrzYCLW0Fe+UmcAi5vlXNq07M6Y2mz1Px0q1q5ooBY/MhWHlCG1V/d+TZjTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=GyMtcf6p;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=RJKsSQzu;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	dmarc=pass header.from=mahirsn.net;
+	spf=pass smtp.mailfrom=mahirsn.net;
+	dkim=pass header.d=mahirsn.net header.i=@mahirsn.net header.a=rsa-sha256 header.s=protonmail header.b=bJbA9cuN;
+	arc=none smtp.remote-ip=109.224.244.106
+Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98186606A329
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 09:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98186606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4120E606A31C;
+	Mon, 30 Nov 2026 11:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4120E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mahirsn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mahirsn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=GyMtcf6p;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=RJKsSQzu
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id DA6481303377
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 04:59:44 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:59:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796032776;
-	 x=1796036376; bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=; b=
-	GyMtcf6pHfzcwGKaecvQvbxhnjtL//oBsXrP6I1M01PpHBVD2m2/YzQZYHP73zGk
-	nEEteCPM2fWsdr2JiVX6MFpm870fligGXPEG5X6ulTmRgTP2PUs/6Y5KIr3Ftv3z
-	Ozj2a/BMAL3+tgjBPRbq9KlUGSUpm9nY0JweJqKZd53ZLQ2oU5zMDS+n/5EU7jfM
-	w92VN2ZgfsuPnuwe6ix8d8qXqdiSLYoi43bUfYiTSDbc8we/24K/cunEN8INFLhg
-	kdqmRzr+Q0HRIC1tUwavdNZuDpXe51afUWi/Am4ed45KhO6fOGZ8UmIusgYXx7j1
-	eoYG/jMcEdqx0f0HwCLJLg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796032776; x=
-	1796036376; bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=; b=R
-	JKsSQzuC+r6tLv6TjMcxVl13Ip+lPwcZIq5hmb3nkEDWORqZOCu18/emo+fHOV6r
-	x2xEqdjdxioG4A3Ee2P+ggYXHwDFQIg+ln+StU+7FpYKPTUArtzI2dm6H29tSjPi
-	GK8T4wjeZ7ojPNXbaMjRuoUv8k5QHJH1/MeVwAhqAaREOtqPz1u59Axrjdsu+GVV
-	7o0hqITZTm98pUKY/CSgV1YXpezDbhwC3uaM2WG5C9BW/4eZ8YUCEsWCah7uS9MH
-	UyWiimGA6xjBaLQXz+v7ckVc4RmIiy3RWKtc5fwZsycIzKSNxPaUf0MxAJlsijgV
-	AHIAPKzPUhwx519G/BUqw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796032776; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXBjaUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:iFVXQfGyUYDpO+oBsXHIdmsE+TuZQcFpWvx/xBoUdRcifMP
-	z+r8HvRXH9zrO0ScsEB9WZICl+2oglTCkmz8hPMPe+NJLKqVoiWIF0IPDpj7qkFv
-	HtvzpUUdw9m1NM+IK31N4E3RqHxXfQYpkWxV1b8VpQ6fzP0WSpQtD627RY9IB15+
-	wcdnq/FgGYnfdWBrYkX80e13nzu4eI4zW2osKOsPV3yG3VQ5WoSgVaMLzbbHTjw4
-	RmK999rBxkWFxH/Tg7Z29n06OclOjoqzCimm1ARNbfqMT+52terxuyHWRDwJsBME
-	VesbcuEwEY8epDZrW5xs/PuRuMR6sltqLkrJsjw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A9h9qRSqwL2oj7DZc1RXXAlyAIyaRnhwST69XIIpGrM=:XG+ZNwwVONmI7vDxfYGwFNGWuB8zsW94Xmgc0O2CGr4=;
-X-ME-Sender: <xms:A0kNa9Yf_a0IwDev6s-pErd33rGffFELY5030n8I0ofUIZfICp-xhQ>
-    <xme:A0kNa_OlN0iIJX_FlXP21r0jnd6DpU06neWNR3HjFEyeuvOceO2MYlotMF8CVFie-
-    wyTrCeM16KrwRjxaytZ1nPrrDQK5L6uFu--kGVRei-cTJPvTdSDpEc>
-X-ME-Proxy-Cause: dmFkZTF+xlKuuAsalQmiVruvvMLHOBHUC7g8U18QNXONU0rPx2dqNG0xsfiWwOAeZQRcGM
-    Vf/vPtSO/MMWf89bYh2aSncke/toO3PfTv3K0zZ2ihh0OlQLcO4/mUdPvrBwzritpOwY99
-    HwyPjLgMLAUYocwaYCsq+Wlfxec1QvbfzVLn1oeB5hECRFeOY4cnODQq8dAa6X5Fei57mF
-    Fv4UoaMKpanqn7K/lvsKHKJ3Ge5WfyA90ebycidTBlqgaBpq3v1Cv21Eukh7+RbWI4EMa5
-    /zjAQ3MRWjeZVzudcEnosm5L1KlQyGLknmWAZfO4HqyAVHf4JO/o2YqtNNsogA3T8nRwKs
-    v3+I0+80ZICC/pjtR2JqwMbCC4AyI/kjzTRop4f3QBjTXCnMJ40b5igbW7Mzo2N+SP9wJu
-    28kbJwLKwIavRlbYfNuWpHNMfqb+NfwCBVcym5JAIKkR3Vx712dgUB9AdxEFYs10TpFfcq
-    CDYiZNrWvlKpOiKaph24B918xY5hRHzhNuHpMWk5O7mIfozicLd29E3j2cge8E6sx386Ao
-    wuVChaqyHw/rITkFShI6049xAFUVdprgYCaqumjQ/FZko0ZttIHiaHDh1ScKf9BfLYsKQG
-    4RG/7aAKcN+NRUBjPKA7lKzMzbLTUJXc0kO2S31EnYO0sdp6D9KrMGIZH7Ew
-X-ME-Proxy: <xmx:BkkNa3GlhIiIt_q1CBplgZUCesqk9llKmiRQUIAePGk8A51p6lBetw>
-    <xmx:BkkNay010K6eFh4JVTlKNDc9jvaLMaErzdEO2lT54D6-SGCrQTH4AA>
-    <xmx:BkkNa_8t5f8JSINYuvoJXNBXjDlhMfe-EwpBtXo5i0dpI-WaNuW8Jw>
-    <xmx:BkkNa1H7YTaTxw5UCISTGjxi8A_QyZ3L2uhbjGElOLQztYhrceCulA>
-    <xmx:CEkNa1Jg4Hv4fYIRnFFR9nWLmZRaP_NW_NLQRgpcxqeSwDccULh5yQxZ>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 793D3F8009E; Mon, 30 Nov 2026 04:59:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=mahirsn.net header.i=@mahirsn.net header.a=rsa-sha256 header.s=protonmail header.b=bJbA9cuN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mahirsn.net;
+	s=protonmail; t=1796036834; x=1796296034;
+	bh=c6p9YCJF2P4nVJx6HnGFONlofsr+y7LtlyfhaE88zmc=;
+	h=From:Reply-To:Subject:To:Cc:Date:Message-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=bJbA9cuNLO3bL8Prk+nBn8XyXK/jQUUjnHGEL3rfGePJV7/Xx53falUBM9L5S86V1
+	 nrt6s4Nd6/kUiDy75M/TJ/ea3VA5ndILczh/8VLKRbnLQYW7SlbhpGU+HUUhJkZPbF
+	 LGazHZ39fdG6bO1ojYnLABg7JwzX2cetB33DgtZePiS3IoDrMW7T5sHuICf7HylOPP
+	 c4o6Qvr6i4zCCVUH6pi12tSsjG39qu4Dy9YzREHi5S8daKA3Hr4EWBm6E/qhBk0qCs
+	 l6a9/nK/166Dt+Rlbf5x7Ne1bwmCGne8ZGYOHGo5ilXK7yqrxBQDPEheXnU3K4U2oS
+	 nIseucPrgqVTA==
+X-Pm-Submission-Id: 4jdLnr0qWzz1DFF2
+From: Mahir <mail@mahirsn.net>
+Reply-To: mail@mahirsn.net
+Subject: ACPI/PCI: GPU and HDMI audio inaccessible on FA608PP s2idle resume
+To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+    platform-driver-x86@vger.kernel.org
+Cc: Rafael J. Wysocki <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+    Bjorn Helgaas <bhelgaas@google.com>, linux-acpi@vger.kernel.org,
+    linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 11:06:22 +0000
+Message-ID: <fa608pp-s2idle-e6-45cd908b6f5d453eba38ed7bec0abcf4@mahirsn.net>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -115,81 +64,312 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AXa3aoVbMWWF
-Date: Mon, 30 Nov 2026 10:59:11 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Manivannan Sadhasivam" <mani@kernel.org>,
- "Claudiu Beznea" <claudiu.beznea@kernel.org>
-Cc: "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- "Rob Herring" <robh@kernel.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
- "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Magnus Damm" <magnus.damm@gmail.com>, claudiu.beznea@tuxon.dev,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org,
- "Claudiu Beznea" <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Message-Id: <30b8a78e-6c0a-4c82-9992-82db173fda1b@app.fastmail.com>
-In-Reply-To: <aw0ilS-KC-QhAx9T@debian>
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <20261019065025.2146539-3-claudiu.beznea@kernel.org>
- <179562477303.5580.355686478965853081.b4-reply@b4>
- <f4805e08-06ac-4668-a081-668b180422f2@kernel.org> <aw0ilS-KC-QhAx9T@debian>
-Subject: Re: [PATCH v7 02/14] PCI: rzg3s-host: Fix runtime PM handling in the NOIRQ
- suspend/resume phase
-Content-Type: text/plain
+Content-Type: multipart/mixed; boundary="===============4451575554078428839=="
+
+--===============4451575554078428839==
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
-Hi Mani,
+Hi,
 
-On Mon, Nov 30, 2026, at 08:18, Manivannan Sadhasivam wrote:
-> On Thu, Nov 26, 2026 at 07:04:28PM +0200, Claudiu Beznea wrote:
->> Genpd should also enable the power domain before this driver's probe().
->> Genpd calls genpd_power_on() through platform_probe() but the clock power
->> domains implemented for the devices that uses this driver [1], [2], don't
->> implement genpd .power_on()/.power_off().
->> 
->> On platform drivers probe:
->> 
->> platform_probe() ->
->>   dev_pm_domain_attach() ->
->>     genpd_dev_pm_attach() ->
->>       __genpd_dev_pm_attach(dev, dev, 0, 1, true) ->
->>         if (power_on) {
->>           genpd_lock(pd);
->>           ret = genpd_power_on(pd, dev, 0);
->>           genpd_unlock(pd);
->>         }
->> 
->> 
->> pm_runtime_resume_and_get() calls genpd_start_dev(), which is, for [1] and [2]:
->> 
->> genpd->dev_ops.start = pm_clk_resume;
->> 
->> This enable the clocks for us and is what genpd calls on its own though resume.
->
-> Ah, this looks like a broken design. A genpd power domain must power on all
-> resources required for the consumers to work in its power_on callback.
+On an ASUS TUF Gaming A16 FA608PP, the RTX 5070 and its HDMI audio
+function become inaccessible during real s2idle resume. Both functions
+are below Root Port 0000:00:01.1. The display stays black. An Ethernet
+collector saved the E6 trace after resume.
 
-You are talking about powering the domain, through the
+The failure occurred on Arch Linux 7.3.6-arch1-1 and an instrumented
+build, 7.3.6-arch1-1-pwtrace1. The Arch source base was commit
+bba1a17262fbcd7bbc9c40220391c0765ff09c08. Reproduction on current
+vanilla mainline has not been verified. No known-good kernel or
+regression range is known. I am asking which evidence would best
+separate the hypotheses.
 
-    generic_pm_domain.power_o{ff,n})(struct generic_pm_domain *domain)
+Hardware and configuration
 
-callbacks.
+- BIOS FA608PP.311, Ryzen 9 8940HX, AMD PMC AMDI0008:00.
+- Root Port 1022:14db at 0000:00:01.1, GPU 10de:2d58 at
+  0000:01:00.0, HDMI audio 10de:22eb at 0000:01:00.1.
+- Discrete-GPU MUX mode, Hyprland, NVIDIA open kernel modules 620.73.04.
+- VRAM preservation and kernel suspend notifiers enabled. NVIDIA S0ix
+  and runtime D3 disabled. AMD IOMMU enabled.
+- Boot options include nvme_core.default_ps_max_latency_us=0 and
+  pcie_port_pm=off. The Kioxia BG6 has previously disappeared with
+  power management.
 
-Claudiu is talking about starting the device, through the
+Steps used to reproduce
 
-    generic_pm_domain.gpd_dev_ops.st{art,op}(struct device *dev)
+1. Boot the above configuration on AC power with amd_pmc bound.
+2. Confirm /sys/power/mem_sleep selects s2idle and
+   /sys/power/pm_test selects none.
+3. Set an RTC wake alarm for 120 seconds. Start suspend.target
+   once with systemctl and allow the system to wake.
+4. Check the kernel log for D3hot-to-D0 access errors at 01:00.0
+   and 01:00.1. Both functions should resume and the display should
+   return.
 
-callbacks, which are called from Runtime PM.
+E5 used the stock Arch kernel. It woke near the RTC alarm and
+reproduced the failure. In E6, IRQ 7 woke the system before the alarm.
+Kernel timekeeping reported 1.312 s asleep. The PMC reported 163,543 us
+in S0i3. Both PCI functions became inaccessible again.
 
-Gr{oetje,eeting}s,
+The only PMC-unbound run, E4, resumed successfully. This single
+observation supports an association with the bound platform path.
+Unbinding changes several callbacks. The sample cannot identify the
+driver as the cause or establish a failure rate. The PMC-bound
+pm_test=platform run passed late/noirq without a real s2idle loop.
 
-                                                Geert
+E6 trace
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+Times are relative to the end of machine_suspend. Alignment between
+kernel messages and ftrace is approximate.
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+ -1.854084 s  AMD PMC entry hint (0x03, argument 1) returned 0.
+ +0.000088 s  AMD PMC exit hint (0x03, argument 0) returned 0.
+ +0.000809 s  ACPI LPS0 exit completed.
+ +0.001560 s  ACPI Modern Standby exit completed.
+ +0.003396 s  Root Port 00:01.1 noirq callback returned 0.
+ +0.004197 s  GPU: D3hot, platform_ret=0, config_ret=0, PMCSR=0xffff.
+ +0.007271 s  Audio: D3hot, platform_ret=-22, config_ret=0, PMCSR=0xffff.
+ +5.073452 s  First NVMe AMD-Vi I/O page fault trace event.
++35.555333 s  NVIDIA Xid 79.
++65.558380 s  NVIDIA Xid 154.
++65.558415 s  NVIDIA Xid 143.
++65.568055 s  Oops in nvEvoDisableVblankSemControl [nvidia_modeset].
+
+The Root Port callback took 9 us. Its end preceded the first GPU
+PMCSR event by 801 us. The system-wide noirq phase took 5.070411 s.
+The trace filtered callbacks to three PCI functions, so it cannot
+attribute the remaining time. The first NVMe IOMMU event appeared
+43 us after the noirq end marker. That marker precedes
+resume_device_irqs(). The originating DMA request time is unknown.
+
+The x86 Type 1 config-access return code is 0, but the data is all
+ones. The PCI core rejects that value before the D0 write and the
+D3hot readiness wait. The audio platform return of -EINVAL also
+occurred before suspend, with readable PMCSR 0x000b. Its ACPI
+companion NHDA has no _PS0 or _PR0.
+
+PCIe access loss predates the NVIDIA Oops. Shutdown later stalled and
+required the power button. Further suspend tests are paused.
+
+Questions for maintainers
+
+Does the SMU exit acknowledgment guarantee downstream PCIe readiness
+on this platform? The trace captured the mailbox response. It did not
+measure physical power, reset or link state. Successful ACPI LPS0 exits
+do not show whether PG00._ON or PEGP._PS0 ran. Which existing traces
+or firmware evidence could clarify the Root Port resume path and the
+power-resource sequence without extra config reads?
+
+Attachments and tool disclosure
+
+e6-linux-excerpt.txt contains selected events with host identifiers
+removed. amd-pmc-pci-trace.patch is the diagnostic diff used in E6.
+It records existing AMD PMC and PCI operations. It adds no hardware
+reads, waits, retries or power changes. It is attached for diagnostic
+context only. I am not proposing it as an upstream fix.
+
+OpenAI Codex (GPT-6 family) helped inspect the source and trace,
+calculate event intervals and draft this report. It also helped
+design and write the two diagnostic tracepoints. The requests were
+to trace the existing SMU hint and first PMCSR read without changing
+their behavior, then document the captured failure. The instrumented
+Arch build booted and captured E6. An independent review checked
+the submission files and timing. No fix was developed or tested.
+
+Thanks.
+
+--===============4451575554078428839==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="e6-linux-excerpt.txt"
+MIME-Version: 1.0
+
+E6 excerpt. Origin: machine_suspend[1] end. Trace/journal alignment is approximate.
+Ftrace records retained: 89/89; overruns and dropped events: 0.
+
+-4.278184s [trace] pci_power_up_pmcsr: 0000:01:00.1 state=3 platform_ret=-22 config_ret=0 pmcsr=0x000b
+-1.854144s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000001 begin ret=0
+-1.854084s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000001 end ret=0
+-1.853799s [trace] suspend_resume: machine_suspend[1] begin
+-0.000130s [kmsg] PM: Triggering wakeup from IRQ 7
++0.000000s [trace] suspend_resume: machine_suspend[1] end
++0.000023s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000000 begin ret=0
++0.000088s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000000 end ret=0
++0.000809s [kmsg] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 exit
++0.001560s [kmsg] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 ms exit
++0.002998s [trace] suspend_resume: dpm_resume_noirq[16] begin
++0.003387s [trace] device_pm_callback_start: pcieport 0000:00:01.1, parent: pci0000:00, noirq bus [resume]
++0.003396s [trace] device_pm_callback_end: pcieport 0000:00:01.1, err=0
++0.003577s [trace] device_pm_callback_start: nvidia 0000:01:00.0, parent: 0000:00:01.1, noirq bus [resume]
++0.004163s [kmsg] nvidia 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
++0.004197s [trace] pci_power_up_pmcsr: 0000:01:00.0 state=3 platform_ret=0 config_ret=0 pmcsr=0xffff
++0.007220s [trace] device_pm_callback_end: nvidia 0000:01:00.0, err=0
++0.007224s [trace] device_pm_callback_start: snd_hda_intel 0000:01:00.1, parent: 0000:00:01.1, noirq bus [resume]
++0.007236s [kmsg] snd_hda_intel 0000:01:00.1: Unable to change power state from D3hot to D0, device inaccessible
++0.007271s [trace] pci_power_up_pmcsr: 0000:01:00.1 state=3 platform_ret=-22 config_ret=0 pmcsr=0xffff
++0.009395s [trace] device_pm_callback_end: snd_hda_intel 0000:01:00.1, err=0
++5.062578s [kmsg] PM: Triggering wakeup from IRQ 9
++5.073409s [trace] suspend_resume: dpm_resume_noirq[16] end
++5.073452s [trace] io_page_fault: IOMMU:nvme 0000:02:00.0 iova=0x000000800004b000 flags=0x0000
++5.073464s [trace] io_page_fault: IOMMU:nvme 0000:02:00.0 iova=0x000000800004c000 flags=0x0001
+
+Deltas calculated within the same ftrace clock:
+- Root Port noirq callback: 9 us.
+- Root Port callback end to first GPU PMCSR event: 801 us.
+- System-wide dpm_resume_noirq span: 5.070411 s.
+- Noirq end marker to first NVMe IOMMU event: 43 us (DMA request time unknown).
+
+--===============4451575554078428839==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="amd-pmc-pci-trace.patch"
+MIME-Version: 1.0
+
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -35,6 +35,7 @@
+ #include <linux/aer.h>
+ #include <linux/bitfield.h>
+ #include <linux/suspend.h>
++#include <trace/events/power.h>
+ #include "pci.h"
+ 
+ DEFINE_MUTEX(pci_slot_mutex);
+@@ -1331,7 +1332,7 @@
+ 	bool need_restore;
+ 	pci_power_t state;
+ 	u16 pmcsr;
+-	int ret;
++	int ret, platform_ret, config_ret;
+ 
+ 	/*
+ 	 * When setting power state to D0, platform_pci_set_power_state()
+@@ -1343,7 +1344,7 @@
+ 	 * In all cases, the device is either Configuration-Ready or
+ 	 * inaccessible upon return.
+ 	 */
+-	platform_pci_set_power_state(dev, PCI_D0);
++	platform_ret = platform_pci_set_power_state(dev, PCI_D0);
+ 
+ 	if (!dev->pm_cap) {
+ 		state = platform_pci_get_power_state(dev);
+@@ -1360,7 +1361,9 @@
+ 		return -EIO;
+ 	}
+ 
+-	pci_read_config_word(dev, dev->pm_cap + PCI_PM_CTRL, &pmcsr);
++	config_ret = pci_read_config_word(dev, dev->pm_cap + PCI_PM_CTRL, &pmcsr);
++	trace_pci_power_up_pmcsr(pci_name(dev), dev->current_state, platform_ret,
++				 config_ret, pmcsr);
+ 	if (PCI_POSSIBLE_ERROR(pmcsr)) {
+ 		pci_err(dev, "Unable to change power state from %s to D0, device inaccessible\n",
+ 			pci_power_name(dev->current_state));
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -31,6 +31,7 @@
+ #include <linux/uaccess.h>
+ 
+ #include <asm/amd/node.h>
++#include <trace/events/power.h>
+ 
+ #include "pmc.h"
+ 
+@@ -775,7 +776,9 @@
+ 		}
+ 	}
+ 
++	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, arg, true, 0);
+ 	rc = amd_pmc_send_cmd(pdev, arg, NULL, pdev->cpu_info->os_hint, false);
++	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, arg, false, rc);
+ 	if (rc) {
+ 		dev_err(pdev->dev, "suspend failed: %d\n", rc);
+ 		return;
+@@ -819,7 +822,9 @@
+ 	struct amd_pmc_dev *pdev = &pmc;
+ 	int rc;
+ 
++	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, 0, true, 0);
+ 	rc = amd_pmc_send_cmd(pdev, 0, NULL, pdev->cpu_info->os_hint, false);
++	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, 0, false, rc);
+ 	if (rc)
+ 		dev_err(pdev->dev, "resume failed: %d\n", rc);
+ 
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -286,6 +286,59 @@
+ 		(__entry->start)?"begin":"end")
+ );
+ 
++TRACE_EVENT(amd_pmc_s2idle_hint,
++
++	TP_PROTO(u8 message, u32 argument, bool start, int ret),
++
++	TP_ARGS(message, argument, start, ret),
++
++	TP_STRUCT__entry(
++		__field(u8, message)
++		__field(u32, argument)
++		__field(bool, start)
++		__field(int, ret)
++	),
++
++	TP_fast_assign(
++		__entry->message = message;
++		__entry->argument = argument;
++		__entry->start = start;
++		__entry->ret = ret;
++	),
++
++	TP_printk("message=0x%02x argument=0x%08x %s ret=%d",
++		  __entry->message, __entry->argument,
++		  __entry->start ? "begin" : "end", __entry->ret)
++);
++
++TRACE_EVENT(pci_power_up_pmcsr,
++
++	TP_PROTO(const char *device, int state, int platform_ret,
++		 int config_ret, u16 pmcsr),
++
++	TP_ARGS(device, state, platform_ret, config_ret, pmcsr),
++
++	TP_STRUCT__entry(
++		__string(device, device)
++		__field(int, state)
++		__field(int, platform_ret)
++		__field(int, config_ret)
++		__field(u16, pmcsr)
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__entry->state = state;
++		__entry->platform_ret = platform_ret;
++		__entry->config_ret = config_ret;
++		__entry->pmcsr = pmcsr;
++	),
++
++	TP_printk("%s state=%d platform_ret=%d config_ret=%d pmcsr=0x%04x",
++		  __get_str(device), __entry->state, __entry->platform_ret,
++		  __entry->config_ret, __entry->pmcsr)
++);
++
+ DECLARE_EVENT_CLASS(wakeup_source,
+ 
+ 	TP_PROTO(const char *name, unsigned int state),
+diff --git a/kernel/trace/power-traces.c b/kernel/trace/power-traces.c
+--- a/kernel/trace/power-traces.c
++++ b/kernel/trace/power-traces.c
+@@ -15,6 +15,7 @@
+ #include <trace/events/power.h>
+ 
+ EXPORT_TRACEPOINT_SYMBOL_GPL(suspend_resume);
++EXPORT_TRACEPOINT_SYMBOL_GPL(amd_pmc_s2idle_hint);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_idle);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_frequency);
+ 
+
+--===============4451575554078428839==--
