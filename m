@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054536;
-	b=Fyiyouom3MRhxwzuqo5HK0Ez5zNDcvAWv718l3Q2MSXfuh9BZYY+AYt6i/lpAX22iv7v
-	 9IRM4oCVCTdrObUWI8boM4raNqqFTYrbWEp9tC3tvRtbzxoed/r1k4bvVE+qyboFi8VuQ
-	 /HhG9+n2F5y5XaCpI2bNp2+l3AQNh0hB69l+PNkZ/lKbqcRchJhb/ljxgtX6vb+I6wedq
-	 LEt+TykYGXXzB3Q30oBjRnKu5PsS6y8cwSnrEQvGbLERIHZ/g4sJvlG4aWwK153y5ZOKs
-	 BIMLViuEJKguLk6NxsZ8VKIQ0j/qBNkoqOjEmPW4DQqysD+oM3K9JgW6uokvdRaWKMA==
+	t=1796054614;
+	b=jC3IuRnTCRAJ4U+3ivyZr8Oa5CmL8FibF0QDandpvKiD/khxdkEzmGXzwbE0SSgZuEi4
+	 BVNWaq9ohMVPYP4biFpi1BpBFv4ic5CbptdqFlGEPHSE0VYcYZJziH2pQ59uf86KlWY0N
+	 NccPexRz38qGXXWwwObCnPwtZz8H4yQSz3rXHl0m3E8qREO4wtZ5aQZj7Mfu8mPQSvXZ6
+	 KO0g6dJr0SNq+bnX89QC/4wRtNcnDTwkLslrmfSNyr/zekJfL4ltbg98lLIM/cKOJD/dA
+	 5LEDjbvQSKT0CYyiP9IDmGtcnOV7BuIAsOqIyZpWnLhcLB7ekQVWVAd6sJA5jjDli6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054536;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-	b=eP0v9rO5iFVkEAII+OVlT1V3joxkiREHKN4R91dXm5lOb1nknU/S/rWBCB4GiI2Yc8Yk
-	 pDE4Fcs3vmVQ7ml71+CF4lPbDHkhT1WpXZQCUZXFGV/jYPjDrdo+gG7URmzpLO9ucInHY
-	 YaSnqIuSaK+U8TDdL46k4TDX3GtFs1PG4Syc4ll/QksJvcopzTiHPyy1K9uoTWnrYRW8C
-	 wazhZUNSAx5GHUbC5ZoXF0JioSmEPMSPLPfvMO/BSRcnVMRzJSvr8lURs/7hpbaJBApCD
-	 NOZU+OijZBMfDitnbNLhSPH56CUi3MzxV7dqUUaBYjOvO7gmutsZ4tP7C4A7cBTXDKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054614;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KdtztiBSwQ+aoOsUrJlrTS8E9vfCcjPkoX336zOvbbw=;
+	b=C2N3nMlx+FaWmAtJLdbUc8OIlcCqI9GGqDCRLkbjZFGDxG5tOD1f1XOFgRtI06ElFOPZ
+	 QUD8QSt9lY32UiMJj3KTBJ686w4k6W9IQko/9VKlp/upuFTOsHFpAljfJs1fh0dHrwg6F
+	 BrAF281C+gYQNV1QcM3lW6J0GdwbVLJ9iN0OQVm1UpVslY8grvBKWlOwW+Jw2zEYQH9jD
+	 HgrplgL2+t29TCDR3/Gp9tjNvEBY79Bw6DKhNgo5FkSZGhEdk41NAZIUoDveo+ITHNXSm
+	 SIWEGuepYpZx7vrgr/79+H5HQsMEKYg0mwzuuCGCvYDdseRCgtVatR/bnZ0YmdU7yyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D;
-	arc=none smtp.remote-ip=209.85.218.69
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30DC606A325
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 16:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30DC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q58Dlm88;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1139606A320;
+	Mon, 30 Nov 2026 16:03:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1139606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c40bbd26f74so897383266b.0
-        for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 08:02:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054534; x=1796659334; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-        b=oWUUO35DFiChJsD6HVHeleOkNsfQBvsm7/vzLzg+EjzcGbSCI1hpaTaxuJB08wg3SC
-         nUjJ1QJj8AL0WMYNCbrR0GQQyWbvK95dbU9+LZ9aUIYZaSAAcpbzybrI8rudfN6uKQGu
-         m67RFx4tc3p+YrVKMaiDgtoE0eEnSDEQnI17vihHYM3Q3iLwaf0xNHSeRouMgvla6W6H
-         rXofIW75qciHyRmkyVK7FG2rDVE+e7C+HWD4Mon6h2hNiHhwttzQEeaMT6meGzAY8y95
-         HXfeQn5VeJ/mq8M/OJrDas3encL6+KauVwUIYxowru0ITd5sxXGPYTQZjzEx/V4odc4W
-         1Drg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054534; x=1796659334;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
-        b=nKCeUQ8a//+VJZsrmxgYO+cjun92C5ut23NcdumjWDBtIa3yqWZ/v3sGrytFoY4/0x
-         Gm5Ac3aSHGIYwZce8mT5fdQnQt0FynpBNxvSqwAyVaHzllBKrBYg+4myNwzFpPPefWKl
-         gTaTk80rW8yHG6UFqaiSig9b7suoOUeTCd8M1KOWaGEAKz+rlPdP5fPSi+ZHWEg3K20K
-         cJg2OeEpqsb47JWi4uVvfS59DhcJSXhZplssVUk2Y2qsqeal0xRwQkaOmfEcKyR+qrGt
-         nQGa/zoVBG/XQ9nsm00pDDUti9VdeXafQPhiSh336nIkhZmVKPcOAHdsko6DawgWYmrL
-         Q/Bw==
-X-Forwarded-Encrypted: i=1; AL+hErGxfJKFBPuj8h6tFuUS2iG/YfsaY9XGiRVvGI0XcuFEfsxJkofJBMKgJROsUXYY0J1ffUYo5eNOgtA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lw93XZMhHpo+R/t2/dyDvSEFkGCSIVk3jQzmR/+uVX1gWJfAJ
-	Jqg/hJpTosIBCNqiz5eQfufJ2zM3rNXi8Hw32E6GgLMdGPKWIZU1USaavRKqYndu2gJ3G/q6kZt
-	0E82UgoNokzzZew8pnw==
-X-Received: from ejdf22.prod.google.com ([2002:a17:906:856:b0:c3f:75a:4837])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:c491:b0:c25:91bc:ff55 with SMTP id a640c23a62f3a-c513ab0c6b4mr2651944366b.23.1796054533462;
- Mon, 30 Nov 2026 08:02:13 -0800 (PST)
-Date: Mon, 30 Nov 2026 16:02:12 +0000
-In-Reply-To: <2vxzo6bbwlqv.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q58Dlm88
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5BDED1477;
+	Mon, 30 Nov 2026 08:03:28 -0800 (PST)
+Received: from [10.57.35.136] (unknown [10.57.35.136])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 706953F7D8;
+	Mon, 30 Nov 2026 08:03:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796054611; bh=TmHh7Bfmto12tH8BKm3w2fZkWlirrOnnyL4zcj7KUxo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Q58Dlm88KgKPJ3/oDnOg5COJ9XODxMAC6XoEkbA9X8YTQ7L/QWGqQsthJDUbO4LOk
+	 ajXv9CMHhAAGzk+F1/lNzzpy94LW6Lnr4hByMq4272c/7mKq1+Vh5sgYc3wZWhQLuq
+	 f9h/yWFe56drUWrse+9YPPcc0VcSpL+ZJt7L2tVE=
+Message-ID: <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
+Date: Mon, 30 Nov 2026 16:03:22 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,477 +52,219 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-6-tarunsahu@google.com>
- <2vxzo6bbwlqv.fsf@kernel.org>
-Message-ID: <9huzse0imhob.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI compatibility
-From: tarunsahu@google.com
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
+ parsing and versioning
+Content-Language: en-GB
+To: Sizhe Liu <liusizhe5@huawei.com>
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, bhelgaas@google.com,
+ yangyccccc@gmail.com, jic23@kernel.org, john.g.garry@oracle.com,
+ will@kernel.org, james.clark@linaro.org, mike.leach@arm.com,
+ leo.yan@linux.dev, peterz@infradead.org, mingo@redhat.com,
+ namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, wangyushan12@huawei.com, wuzongyu1@huawei.com,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-doc@vger.kernel.org, linuxarm@huawei.com, prime.zeng@hisilicon.com,
+ Arnaldo Carvalho de Melo <acme@kernel.org>
+References: <20260908140509.2485649-1-liusizhe5@huawei.com>
+ <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Pratyush Yadav <pratyush@kernel.org> writes:
+Hi Sizhe,
 
-> Hi,
->
-> Other than the general discussion around how we should lay out the bits,
-> here's some quick code review.
->
-> On Tue, Nov 10 2026, Tarun Sahu wrote:
-> [...]
->> ---
->>  include/linux/kho/abi/feature.h | 372 ++++++++++++++++++++++++++++++++
->>  1 file changed, 372 insertions(+)
->>  create mode 100644 include/linux/kho/abi/feature.h
+On 11/09/2026 07:41, Sizhe Liu wrote:
+> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
+>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
+>>> The original hisi-ptt-decoder only prints raw hex values with
+>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
+>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
+>>> defined packet format.
+>>>
+>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
+>>> decoder in perf tool to provide detailed field-level parsing of TLP
+>>> headers based on message type, and adds a versioning mechanism for
+>>> backward compatibility both in hisi_ptt driver and perf tool.
 >>
->> diff --git a/include/linux/kho/abi/feature.h b/include/linux/kho/abi/feature.h
->> new file mode 100644
->> index 000000000000..55ff1b9e9b73
->> --- /dev/null
->> +++ b/include/linux/kho/abi/feature.h
->> @@ -0,0 +1,372 @@
->> +/* SPDX-License-Identifier: GPL-2.0 */
->> +
->> +/**
->> + * DOC: KHO Serialization Feature Header ABI
->> + *
->> + * Generic feature header for serialized binary data structures preserved
->> + * across kexec via KHO or Live Update Orchestrator (LUO).
->> + *
->> + * Serialized structures start with an 8-byte base header (struct kho_ser_hdr)
->> + * containing the total structure size (size, including header, flags, and
->> + * payload) in bytes, the number of required features (nr_required), and the
->> + * number of optional features (nr_optional). Following the header is a
->> + * flexible array of 64-bit flags entries (flags[]) containing one bit per
->> + * feature.
->> + *
->> + * Feature bits:
->> + *   - Required feature N is at bit N of flags[].
->> + *   - Optional feature N is at bit (nr_required + N) of flags[].
->> + *   - The number of __u64 entries in flags[] is
->> + *     DIV_ROUND_UP(nr_required + nr_optional, 64).
->> + *   - When nr_required == 0 and nr_optional == 0, flags[] has zero entries
->> + *     and the header is exactly 8 bytes.
->> + *
->> + * A set bit indicates that the feature is present in the payload.
->> + *
->> + * Deserialization truth table:
->> + *
->> + *   Source bit       Target            Action
->> + *   ----------       ------            ------
->> + *   Not set          -                 Accept: feature absent
->> + *   Optional set     unknown or known  Accept: ignore or use the data
->> + *   Required set     known             Accept: use the feature data
->> + *   Required set     unknown           Reject: -EOPNOTSUPP
->> + *
->> + * Validation trusts the incoming header: only set required feature bits at or
->> + * beyond the target's known required feature count are rejected (-EOPNOTSUPP).
->> + * Optional feature bits are never validated.
->
-> I don't understand what this paragraph is supposed to mean.
->
->> + *
->> + * Defining features:
->> + *
->> + * A serialized structure defines its features using enums and registers with
->> + * DECLARE_KHO_SER()::
->> + *
->> + *   enum foo_ser_required {
->> + *           FOO_SER_REQ_BAR,
->> + *           __FOO_SER_NR_REQUIRED,
->> + *   };
->> + *
->> + *   enum foo_ser_optional {
->> + *           FOO_SER_OPT_BAZ,
->> + *           __FOO_SER_NR_OPTIONAL,
->> + *   };
->> + *
->> + *   struct foo_ser {
->> + *           __u64 base;     // base fields, always present
->> + *           __u64 bar;      // FOO_SER_REQ_BAR
->> + *           __u64 baz;      // FOO_SER_OPT_BAZ
->> + *   };
->> + *
->> + *   DECLARE_KHO_SER(foo_ser, 24,
->> + *                   __FOO_SER_NR_REQUIRED, __FOO_SER_NR_OPTIONAL);
->> + *
->> + *   // Serialize
->> + *   kho_ser_init(fhdr, foo_ser);
->> + *   ser = kho_ser_payload(fhdr, foo_ser);
->> + *   ser->bar = ...;
->> + *   kho_ser_set_required(fhdr, FOO_SER_REQ_BAR);
->> + *   ser->baz = ...;
->> + *   kho_ser_set_optional(fhdr, FOO_SER_OPT_BAZ);
->> + *
->> + *   // Restore
->> + *   err = kho_ser_validate(fhdr, foo_ser);
->> + *   ser = kho_ser_payload(fhdr, foo_ser);
->> + *   if (kho_ser_has_required(fhdr, FOO_SER_REQ_BAR))
->> + *           use ser->bar;
->> + *   if (kho_ser_has_optional(fhdr, FOO_SER_OPT_BAZ))
->> + *           use ser->baz;
->> + *
->> + * Rules:
->> + *   - Required and optional features each have their own enum, numbered
->> + *     independently from 0.
->> + *   - New features are only appended at the end of their enum, never
->> + *     reordered or reused.
->> + *   - The last entry of each enum (e.g. __FOO_SER_NR_REQUIRED) is the
->> + *     feature count passed to DECLARE_KHO_SER and stays last.
->
-> Why are these rules? They read more like design patterns to me. Is there
-> a reason for only using enums, and only using them in this form?
->
->> + *   - The fields of a new feature are appended at the end of the payload.
->> + *   - A reader accesses the fields of a feature only when its bit is set in
->> + *     the incoming header (kho_ser_has_required() or
->> + *     kho_ser_has_optional()), because an older source kernel does not
->> + *     serialize them.
->
-> Nit: newer source kernel might also not serialize them. No point in
-> saying that. It is enough to say that the field should not be used.
+>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
+>> kernel and tools, I wouldn't have a problem if it was processed by 
+>> whoever
+>> maintains the kernel part.
+>>
+>> - Arnaldo
+>>
+> 
+> Hi Suzuki,
+> 
+> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
+> driver and tools. Arnaldo is fine with the tools part. Would you mind
+> reviewing the driver part and picking it up through your tree if it 
+> looks good?
+> 
+> If there are any changes needed, please let me know.
+> 
+> Link: https://lore.kernel.org/all/20260908140509.2485649-1- 
+> liusizhe5@huawei.com/
 
-Right, Will update it. Thanks
+I ran AI review and it came up with the following. Now, I am not an
+expert on the topic, so take it with a pinch of salt. Please could
+you take a look ?
 
->
->> + *   - Use required for data the target must understand to restore
->> + *     correctly, and optional for data it can safely ignore.
->> + *   - Variable length data that follows the payload, such as an array of
->> + *     entries, starts at fhdr->size, the size recorded by the source kernel,
->> + *     so it stays correct when a later feature appends fields to the
->> + *     payload.
->
-> I don't understand this line.
+For patch "perf hisi-ptt: Add field-level parsing for header 
+DW0/DW1/DW2/DW3"
 
-This is for the fields in the serialized structure like kho_vmalloc in
-memfd_luo_ser which also has feature header, So its length is variable.
-Hence it should be added as a pointer and should be allocated in the
-same area just after the parent ser structure which will be of
-fhdr->size size and this size is preserved across kexec which will be
-used during deserialization.
+
+Under the documented TLP layout, MRd requests with TH=1 carry a steering 
+tag in DW1’s low byte. Both new printers interpret this as byte enables. 
+A synthetic request with DW1=0x123456a5 produces:
+
+      Tag<7:0> 56 Last DW BE a First DW BE 5
+
+      It should report ST<7:0> a5. I reproduced this with both trace 
+formats. Related cases include MWr with TPH, where the tag field carries 
+ST, and AtomicOp requests, whose byte-enable fields are reserved when TH 
+is clear. The decoder needs to retain TH
+      and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 
+(https://courses.cs.washington.edu/courses/cse470/26sp/readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
 
 
 
->
->> + *
->> + * Writing and reading:
->> + *
->> + * kho_ser_size(), kho_ser_init(), kho_ser_set_required() and
->> + * kho_ser_set_optional() (and the clear variants) use the values this
->> + * kernel registered with DECLARE_KHO_SER(), so they describe this
->> + * kernel's layout and are used when serializing.
->> + *
->> + * A reader of handed-over data uses only the incoming header:
->> + * kho_ser_validate(), kho_ser_hdr_size(), kho_ser_payload(),
->> + * kho_ser_has_required(), kho_ser_has_optional() and fhdr->size, so
->> + * it follows the layout of the kernel that wrote the data. On data
->> + * this kernel serialized, these give the same result.
->> + *
->> + * Use DECLARE_KHO_SER_HDR(name, *fhdr) (or const
->> + * DECLARE_KHO_SER_HDR(name, *fhdr)) to document which registered
->> + * structure a feature header pointer belongs to while verifying at
->> + * compile time that the structure is registered with DECLARE_KHO_SER().
->> + */
->> +
->> +#ifndef _LINUX_KHO_ABI_FEATURE_H
->> +#define _LINUX_KHO_ABI_FEATURE_H
->> +
->> +#include <linux/build_bug.h>
->> +#include <linux/err.h>
->> +#include <linux/errno.h>
->> +#include <linux/math.h>
->> +#include <linux/string.h>
->> +#include <linux/types.h>
->> +
->> +/**
->> + * struct kho_ser_hdr - Header for serialized data structures in KHO.
->> + * @size:        Total size in bytes (header + flags + payload).
->> + * @nr_required: Number of required features known to the source kernel.
->> + * @nr_optional: Number of optional features known to the source kernel.
->> + * @flags:       Bitmask of present features (required, then optional).
->> + */
->> +struct kho_ser_hdr {
->> +	__u32 size;
->> +	__u16 nr_required;
->> +	__u16 nr_optional;
->> +	__aligned_u64 flags[];
->> +};
->
-> Nit: why __u32 and so on? This isn't a uAPI header.
+Here is a test that it generated :
 
-Yes, Received the same feedback by Pasha. I will update it. Thanks
+$ cat decoder-test.py
 
->
->> +
->> +static_assert(sizeof(struct kho_ser_hdr) == 8);
->> +static_assert(__alignof__(struct kho_ser_hdr) == 8);
->> +
->> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
->> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
->
-> That's not number of flags, that the number of bits in the bitmap.
-> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
-> + nr_optional.
+# SPDX-License-Identifier: GPL-2.0
+import pathlib
+import random
+import subprocess
+import sys
 
-I could think three name
+root = pathlib.Path(__file__).resolve().parent
 
-KHO_SER_FLAGS_SIZE
-KHO_SER_FLAGS_LEN
-KHO_SER_FLAGS_WORDS
+def decode(binary, words, pattern, header):
+     args = [str(root / binary), str(words), str(pattern)]
+     args += [hex(n) for n in header]
+     return subprocess.check_output(args, text=True)
 
-which one is more clearer?
+rng = random.Random(12345)
+for words in (4, 8):
+     for _ in range(32):
+         header = [rng.getrandbits(32) for _ in range(4)]
+         before = decode("decoder-baseline", words, 0, header)
+         after = decode("decoder-current", words, 0, header)
+         assert before == after, (words, header, before, after)
+print("PASS: legacy output matches origin/next for 64 pairs of packets")
 
->
->> +
->> +/**
->> + * kho_ser_hdr_size - Calculate header size in bytes including flags.
->> + * @fhdr: Pointer to the serialization header.
->> + *
->> + * Return: Size of the header and flags array in bytes.
->> + */
->> +static inline size_t kho_ser_hdr_size(const struct kho_ser_hdr *fhdr)
->> +{
->> +	return sizeof(*fhdr) + sizeof(__u64) *
->> +		KHO_SER_NR_FLAGS(fhdr->nr_required, fhdr->nr_optional);
->> +}
->> +
->> +/**
->> + * kho_ser_set_required - Mark a required feature present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to set.
->> + */
->> +static inline void kho_ser_set_required(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_required)
->> +		fhdr->flags[feat / 64] |= 1ULL << (feat % 64);
->
-> fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
->
-> Is way more readable.
->
-> Also,
->
-> using the below avoids repeating this incantation multiple times.
->
-> static inline void __kho_ser_set_bit(struct kho_ser_hdr *fhdr, unsigned int bit)
-> {
-> 	fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
-> }
->
-> static inline bool __kho_ser_test_bit(const struct kho_ser_hdr *fhdr, unsigned int bit)
-> {
-> 	return fhdr->flags[BIT_ULL_WORD(bit)] & BIT_ULL_MASK(bit);
-> }
->
+# PCIe memory read with a TPH Steering Tag (TH=1), not byte enables.
+for words in (4, 8):
+     head0 = (1 << 22) if words == 4 else (1 << 16)
+     output = decode("decoder-current", words, 1, [head0, 0x123456a5, 
+0x1000, 0])
+     (root / ("tph-" + str(words) + "dw.txt")).write_text(output)
+     print("TPH example:", words, "DW:", output.splitlines()[1 if words 
+== 4 else 2].strip())
 
-Yes it is more clean, Will update it thanks.
+# AtomicOp FetchAdd: byte enables are reserved when TH=0.
+for words in (4, 8):
+     head0 = (2 << (30 if words == 4 else 29)) | (0xc << (25 if words == 
+4 else 24))
+     output = decode("decoder-current", words, 1, [head0, 0x12345600, 
+0x1000, 0])
+     (root / ("atomic-" + str(words) + "dw.txt")).write_text(output)
+print("Saved TPH/AtomicOp reproducer output.")
 
->> +}
->> +
->> +/**
->> + * kho_ser_clear_required - Clear a required feature in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to clear.
->> + */
->> +static inline void kho_ser_clear_required(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_required)
->> +		fhdr->flags[feat / 64] &= ~(1ULL << (feat % 64));
->> +}
->> +
->> +/**
->> + * kho_ser_set_optional - Mark an optional feature present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to set.
->> + */
->> +static inline void kho_ser_set_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_optional) {
->> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
->> +
->> +		fhdr->flags[bit / 64] |= 1ULL << (bit % 64);
->> +	}
->> +}
->> +
->> +/**
->> + * kho_ser_clear_optional - Clear an optional feature in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to clear.
->> + */
->> +static inline void kho_ser_clear_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
->> +{
->> +	if (feat < fhdr->nr_optional) {
->> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
->> +
->> +		fhdr->flags[bit / 64] &= ~(1ULL << (bit % 64));
->> +	}
->> +}
->> +
->> +/**
->> + * kho_ser_has_required - Check if a required feature is present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Required feature index to check.
->> + *
->> + * Return: True if the feature is present, false otherwise or if the index
->> + *         exceeds the header's known required feature count.
->> + */
->> +static inline bool kho_ser_has_required(const struct kho_ser_hdr *fhdr,
->> +					unsigned int feat)
->> +{
->> +	if (feat >= fhdr->nr_required)
->> +		return false;
->> +	return !!(fhdr->flags[feat / 64] & (1ULL << (feat % 64)));
->> +}
->> +
->> +/**
->> + * kho_ser_has_optional - Check if an optional feature is present in the payload.
->> + * @fhdr:  Pointer to the serialization header.
->> + * @feat: Optional feature index to check.
->> + *
->> + * Return: True if the feature is present, false otherwise or if the index
->> + *         exceeds the header's known optional feature count.
->> + */
->> +static inline bool kho_ser_has_optional(const struct kho_ser_hdr *fhdr,
->> +					unsigned int feat)
->> +{
->> +	unsigned int bit;
->> +
->> +	if (feat >= fhdr->nr_optional)
->> +		return false;
->> +	bit = (unsigned int)fhdr->nr_required + feat;
->> +	return !!(fhdr->flags[bit / 64] & (1ULL << (bit % 64)));
->> +}
->> +
->> +/**
->> + * __kho_ser_init - Initialize a serialization header and flags.
->> + * @fhdr:          Pointer to the memory for the serialization header.
->> + * @payload_size: Size of the payload structure in bytes.
->> + * @nr_required:  Number of required features known by the caller.
->> + * @nr_optional:  Number of optional features known by the caller.
->> + */
->> +static inline void __kho_ser_init(struct kho_ser_hdr *fhdr, __u32 payload_size,
->> +				  __u16 nr_required, __u16 nr_optional)
->
-> I really dislike all the __u32, __u16 and so on. This isn't uAPI code,
-> so should use plain u32, u16 and so on.
-
-Agreed and will update it.
-
->
->> +{
->> +	__u32 nr_flags = KHO_SER_NR_FLAGS(nr_required, nr_optional);
->
-> flags_size or something like that. nr_flags reads like number of
-> _actual_ flags.
-
-Yes, as mentioned above, I could think of flags_size, flags_len or
-flags_words.
-
-which one looks more clear?
-
->
->> +
->> +	fhdr->size = sizeof(*fhdr) + sizeof(__u64) * nr_flags + payload_size;
->> +	fhdr->nr_required = nr_required;
->> +	fhdr->nr_optional = nr_optional;
->> +	memset(fhdr->flags, 0, sizeof(__u64) * nr_flags);
->> +}
->> +
->> +/**
->> + * __kho_ser_payload - Return pointer to the payload following the header.
->> + * @fhdr: Pointer to the serialization header.
->> + *
->> + * Return: Pointer to payload memory immediately after the flags array.
->> + */
->> +static inline void *__kho_ser_payload(const struct kho_ser_hdr *fhdr)
->> +{
->> +	return (void *)((const char *)fhdr + kho_ser_hdr_size(fhdr));
->
-> return (void *)fhdr + kho_ser_hdr_size();
->
-> does the same thing and is simpler.
-Yeah, Will update it.
-
->
->> +}
->> +
->> +/**
->> + * __kho_ser_validate - Validate an incoming header against target capabilities.
->> + * @fhdr:                Pointer to the serialization header.
->> + * @target_nr_required: Number of required features supported by the target.
->> + *
->> + * Checks that the source did not set any required feature bits that the target
->> + * kernel does not support (index >= @target_nr_required).
->> + *
->> + * Return: 0 if all required features are supported, or -EOPNOTSUPP on failure.
->> + */
->> +static inline int __kho_ser_validate(const struct kho_ser_hdr *fhdr,
->> +				     __u16 target_nr_required)
->> +{
->> +	unsigned int i;
->> +
->> +	for (i = target_nr_required; i < fhdr->nr_required; i++) {
->> +		if (fhdr->flags[i / 64] & (1ULL << (i % 64)))
->
-> Same here, this incantation should go away.
-
-Yes, Agreed above. Thanks
-
->
->> +			return -EOPNOTSUPP;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->> +/**
->> + * DECLARE_KHO_SER - Register a serialized payload structure with KHO.
->> + * @name:         Structure tag name (e.g. luo_ser).
->> + * @payload_size: Compile-time expected size of struct @name in bytes.
->> + * @nr_required:  Total number of defined required features.
->> + * @nr_optional:  Total number of defined optional features.
->> + *
->> + * Size and 8-byte alignment are asserted under CONFIG_64BIT: KHO and LUO are
->> + * 64-bit only, while !CONFIG_KEXEC_HANDOVER stubs pull ABI headers into
->> + * 32-bit builds where u64 has 4-byte or 2-byte alignment.
->> + */
->> +#define DECLARE_KHO_SER(name, payload_size, nr_required, nr_optional)	\
->> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
->> +		      sizeof(struct name) == (payload_size),		\
->> +		      "struct " #name " size mismatch");		\
->> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
->> +		      __alignof__(struct name) == 8,			\
->> +		      "struct " #name " must be 8-byte aligned");	\
->> +	extern struct kho_ser_hdr __kho_ser_hdr_##name;			\
->> +	enum {								\
->> +		__KHO_SER_SIZE_##name = (payload_size),			\
->> +		__KHO_SER_NR_REQUIRED_##name = (nr_required),		\
->> +		__KHO_SER_NR_OPTIONAL_##name = (nr_optional),		\
->> +	}
->
-> Yeah, I agree with Pasha and Chris. Plain types are much better.
->
-Yes, agreed. Will remove it and use a proper variable name with a
-comment instead.
+if "--fixed" in sys.argv:
+     count = 0
+     for words in (4, 8):
+         for fmt in range(4):
+             for typ in range(32):
+                 h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 
+if words == 4 else 24))
+                 header = [h0, 0x123456a5, 0x1000, 0]
+                 old = decode("decoder-current", words, 0, header)
+                 new = decode("decoder-fixed", words, 0, header)
+                 assert old == new
+                 if typ not in (0xc, 0xd, 0xe) or fmt < 2:
+                     assert decode("decoder-current", words, 1, header) 
+== decode("decoder-fixed", words, 1, header)
+                 count += 1
+     for words in (4, 8):
+         for fmt, typ in ((0, 0), (1, 0), (2, 0), (3, 0), (2, 0x1b), (3, 
+0x1b), (2, 0xc), (3, 0xc), (2, 0xd), (3, 0xd), (2, 0xe), (3, 0xe)):
+             for th in (0, 1):
+                 h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 
+if words == 4 else 24)) | (th << (22 if words == 4 else 16))
+                 out = decode("decoder-fixed", words, 1, [h0, 
+0x123456a5, 0x1000, 0])
+                 line = out.splitlines()[1 if words == 4 else 2]
+                 if th and typ == 0 and fmt >= 2:
+                     assert "ST<7:0> 56" in line and "Tag<7:0>" not in line
+                     assert "Last DW BE a First DW BE 5" in line
+                 elif th:
+                     assert "ST<7:0> a5" in line and "DW BE" not in line
+                 elif typ in (0xc, 0xd, 0xe):
+                     assert "Reserved a5" in line and "DW BE" not in line
+                 else:
+                     assert "Last DW BE a First DW BE 5" in line
+     print("PASS: candidate fix, 48 TH/type/width cases and", count, 
+"compatibility cases")
 
 
-Thanks for reviewing it.
-~Tarun
 
-> [...]
->
-> -- 
-> Regards,
-> Pratyush Yadav
+
+> 
+> Thanks for your time!
+> Sizhe
+> 
+>>> --- Changes in v4: - Add missing space in hisi-ptt.rst (Sashiko). -
+>>> Widen the pattern bit field in struct hisi_ptt_trace_ctrl (Sashiko). 
+>>> - Add protocol defined TLP header length parsing in patch 05/08. -
+>>> Add MRd and DMRr message types parsing in patch 05/08. - Add comment
+>>> for enum hisi_ptt_pkt_msg_type in patch 05/08. - Add DW0 and DW1
+>>> fields analysing in patch 06/08. - Refine bit-fields parsing of DW0/
+>>> DW1/DW2/DW3 based on different requests in patch 06/08. - Refine the
+>>> description of pattern=1 in the document in patch 07/08. - Extract
+>>> the bit-field printing of v1 version into functions in patch 08/08. -
+>>> Link to v3: https://lore.kernel.org/linux-
+>>> pci/20260903075241.1445338-1-liusizhe5@huawei.com/
+>>>
+>>> Changes in v3: - Add explicit inclusion of <stdbool.h> (Sashiko). -
+>>> Make patch 07/08 apply cleanly to mainline (Yushan). - Pick up the
+>>> reviewed-by tag (Yushan). - Link to v2: https://lore.kernel.org/
+>>> linux-pci/20260827140442.2031128-1-liusizhe5@huawei.com/
+>>>
+>>> Changes in v2: - Split patch 01/10 and patch 02/10 from series v1
+>>> into independent patch series for backporting (Bjorn). - Use bitwise
+>>> operations instead of C bitfields for cross-platform cases (Sashiko).
+>>> - Add `pattern` parameter in hisi_ptt driver for layout
+>>> compatibility. - Link to v1: https://lore.kernel.org/linux-
+>>> pci/20260604075005.2219785-1-liusizhe5@huawei.com/
+>>>
+>>> --- Sizhe Liu (8): perf hisi-ptt: Abstract trace data buf and offset 
+>>> perf hisi-ptt: Complete the field names for 4DW and 8DW packets perf
+>>> hisi-ptt: Extract the raw data printing part perf hisi-ptt: Merge
+>>> 4DW and 8DW HEAD0 printing perf hisi-ptt: Add parsing of supported
+>>> message types and proto length perf hisi-ptt: Add field-level
+>>> parsing for header DW0/DW1/DW2/DW3 hwtracing: hisi_ptt: Add pattern
+>>> PMU config for trace format selection perf hisi-ptt: Pass pattern
+>>> version to decoder for compatibility
+>>>
+>>> Documentation/trace/hisi-ptt.rst              |  26 +- drivers/
+>>> hwtracing/ptt/hisi_ptt.c              |  25 +- drivers/hwtracing/ptt/
+>>> hisi_ptt.h              |   4 + tools/perf/arch/arm64/util/hisi-
+>>> ptt.c         |  18 + .../hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+>>> | 593 ++++++++++++++++-- .../hisi-ptt-decoder/hisi-ptt-pkt-
+>>> decoder.h   | 241 ++++++- tools/perf/util/hisi-
+>>> ptt.c                    |  51 +- tools/perf/util/hisi-
+>>> ptt.h                    |   9 +- 8 files changed, 872
+>>> insertions(+), 95 deletions(-)
+>>>
+>>> -- 2.33.0
+> 
+
