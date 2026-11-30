@@ -1,65 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070132;
-	b=x80XI6uJGZx5AyXqfcSo8Kx19jl+pBwCbxs8wvKB6o5/ORBPQVLv0yemxxvnTDUS9j1B
-	 sGhA0EOBm9DiipCoNF6+tAZDxqJjCtXMgR4XHCnO86VJCDaiIIxQQbsiy3bkQV+PDZfKk
-	 yf5HcS9XZ9kVrHyncU18DnyXNQiCu7lI6Y1mj/77fGxLOafrAF7fhTNog/uQW9xr/QopP
-	 +iOpWbK08n8Xxne5N5h3uNqoG8HCo2v5WPVyw07nv4mYkYgFRYRsQnGAILuuqxjeJJPzk
-	 VU19Qi2HECGrs0YdHHETqAaPpjyefeixO2U8YYo2zprnPzScyn8Wesuh8RwgXrR9EWg==
+	t=1796070606;
+	b=sTydUX0GaKPiXLIcztsi71FBZx3QFMjGQDeF0gvq92bb8Qp8WIHsXqZfzI/QBvBusKCq
+	 trTyS7SmTGVg6XpQVC3wRTfCgL8HkO8b8KlIzYLBPI3QHXFoONguN9omMmJS5A3V9VjY0
+	 WKuXhsP6ryiBZlMWsjiXwBTX8NGzWTnF5pmBPgvsHKnRpFdaUiSBddzNZvJVIxSQxIyeR
+	 35MVAIcIloy/12lHPZb/rxzpK4MPKeKLS2N7/Qh4st220kP3cqGSJuv2VIHNb2PQHL21N
+	 FG4OBtHISl58G0wU54BRwzm1504tCoq9UAlkKddIGQD3fakRlW4v9dOsj3jSj3C6p4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070606;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PqAO6mYWvUn9MucK7C60LfkreqByUKJ2bCHuOdpcRbE=;
-	b=5BAYuFm8RShPS+8NDIN9Qu5eJmyZqcY5liJGXM8yf4q22PJTJ8IJoWmi8yulDdRI+uzK
-	 dY4l4WhKYiSlxPcqpU7uMispSaftws8AkOa0GSOwltSQRKBL05hCcdOHlm0TTFJ4u7uwm
-	 78PgvOYmIl06jCzxf8PNk966FpFN082nsXvhhdq135hJE2aOei2+6+U3EL2bsveyKO0gN
-	 Bv27017lXbzV+qGV92www3LqQHDyk6FbFY/q0fcVIlooJ/yyqReOWm04kEOQnDx1bcgrM
-	 Z8WX35vEJqwV76GNsmjYPjzy6aFJwc2Dd21hfLz0z56kpX+0Xst2DvtdKyoRRVVoiGQ==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cl7LvcgBOTXSeXKgOWuNNDHfqstrKox9kzUMuc2zoFM=;
+	b=XAwAGjBtOGmeYqPFyBRu9QiQQ+4v1mmGu4XjRXklqMQvRrl/aG/DqFmGgyrp/ZxWdmdm
+	 c4pe5FuPjrPb6k4SYDrIWHthTelVYMnJ8cz1LWp9LGcdXcKevK9jK1wHPe4PGeTEZjzOe
+	 Y5isJOb+LOgtyG26jNWvwNNf62kzpobfD7HBq67s36D93wfut8CQfUty2XOAtyHu1oiXU
+	 6PJkmuCCsuU0s3mAQjlT/O6pAaPqSvi1S1C0xe2NK4rOebiQoKo5Mdyh/iz7mAo1N5ZBw
+	 b51TvQqe5seZ0Yr66q7QfGudOd7jc3PL6HUh0vplyPt/g9tKtZjGchxiGslJT+Wu66A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MF/sDEjp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+UMIZ0E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E9D606A31A;
-	Mon, 30 Nov 2026 20:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316B0606A327;
+	Mon, 30 Nov 2026 20:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MF/sDEjp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE9941F00897;
-	Mon, 30 Nov 2026 20:22:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+UMIZ0E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6841F00897;
+	Mon, 30 Nov 2026 20:30:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070132;
-	bh=PqAO6mYWvUn9MucK7C60LfkreqByUKJ2bCHuOdpcRbE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MF/sDEjp+TueE+KwrGp9U2xZwQrFs/mi13OaGp7yTbaAgXF/1kQ8pDaFGhCg0jfAs
-	 dBRg4uyoQZnWx+USdEtKp+z7xd2SMVcVHoEWbP1bvLKyj05PQtPYkg/nxp6eeF7FJe
-	 xWt+0rdpQOehuTb9uLHanEFdevRX9bwL3IR9GkFCS4U2+Qz3FqoD11itMP4heaIiw0
-	 rSLDYlARWSYFcO5tOlbT5Bq9l0UgWIFPC4w9rmLX8gv8bKgAgCGrUETNQbIuFqVnSw
-	 rtEuJqz0J8Yc10kq/7ZoS0JHwqYMl7LSb/42XgNbx2dlUe7O441SHNJmYa/imOg5+K
-	 W9Zp6/9fkqQqA==
-Date: Mon, 30 Nov 2026 21:22:06 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Rob Herring <robh@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
-Cc: linux-pci@vger.kernel.org,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	s=k20260515; t=1796070605;
+	bh=cl7LvcgBOTXSeXKgOWuNNDHfqstrKox9kzUMuc2zoFM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=Y+UMIZ0E3U/MI7wNAQ4aB/VHNzJStGwLlg7UzCKy+G1LPOZ9Qc+O6H8kNd2eLVO4o
+	 WNXX2PFB8VFqey45Bd9iHrVeb0q0GxkNGo6GyO8/tjzte1Q+eC5gvtCjkhyMZiKw8V
+	 8g4wMedh5ztqjQxL7LvQS8slBC11sgDqLOLXsf7+bCexeqAP25e5M1wSyuBsaF5vCu
+	 YLcqyqKkntcjmOJ8njxgD/MZ1pdouFyKLoVRA+dU2BJ2XM2VhoN+g8KDucNagyFRQI
+	 nDXuoVG1juaY08pfNJfWGmDtzlEoqXTWgYnzNng8I+XbUnTCf06qiTJNb5nXY7rpbq
+	 EKimrQemvB3ZA==
+Date: Mon, 30 Nov 2026 14:30:04 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Moritz Hiller <m.hiller@pc-heini.de>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Koichiro Den <den@valinux.co.jp>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
- rcar_gen4_pcie_common_init()
-Message-ID: <aw3a7iOx369PG8Ge@ryzen>
-References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] nvme-pci: wait for MMIO to come back after resume from
+ suspend
+Message-ID: <20261130203004.GA356922@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -71,50 +62,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+In-Reply-To: <20261127104637.219891-1-m.hiller@pc-heini.de>
 
-Hello Marek,
+On Fri, Nov 27, 2026 at 11:46:21AM +0100, Moritz Hiller wrote:
+> On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
+> attached directly to a CPU root port, the root NVMe drive sporadically
+> does not come back after resume from S3 (roughly 5-10% of resumes):
+> 
+>   nvme nvme0: Disabling device after reset failure: -19
+> 
+> The single readl() of CSTS in nvme_pci_enable() returns all-ones about
+> 200 ms after resume. At that point config space answers, the link is
+> up, the device is in D0 and there are no AER errors. The controller is
+> not dead, it just needs a few hundred milliseconds longer before its
+> MMIO space responds.
+> 
+> The platform apparently removes power from the device during S3 while
+> the PCI core still treats it as D3hot. pci_power_up() finds PMCSR
+> already in D0 and does not wait, and pci_bridge_wait_for_secondary_bus()
+> only runs after D3cold and only checks config space, so nothing waits
+> for MMIO to come back.
+> 
+> Move the CSTS check into a helper. If CSTS reads all-ones and the
+> controller was shut down for suspend (NVME_CC_SHN_NORMAL still set in
+> ctrl_config, the same test nvme_reset_work() uses), poll CSTS every
+> 100 ms for up to 10 s while the device is still present. Controllers
+> that answer on the first read, probe and other resets are not affected.
+> 
+> Without the patch, 4 of 39 automated S3 cycles on the machine above
+> failed. With it, none of 45 failed (30 on a v7.3.4 based kernel, 15 on
+> v7.4-rc2), and whenever the wait triggered the controller answered
+> after 200-400 ms. This version has been running on the same machine
+> for several days of normal use: 9 resumes from S3, none failed, and
+> the wait triggered 4 times (200-400 ms).
 
-On Sun, Nov 29, 2026 at 04:40:52PM +0100, Marek Vasut wrote:
-> Except for R-Car S4 variant of this controller, all other variants of
-> this PCIe controller set PCIEMSR0 APP_SRIS_MODE bit as part of their
-> .link_up callback. Simplify this, introduce .sris_mode flag in driver
-> data and set it for all but R-Car S4 controller, and then set PCIEMSR0
-> APP_SRIS_MODE bit based on this flag in rcar_gen4_pcie_common_init()
-> already. Removes one read-modify-write round. No functional change.
+This sounds suspiciously similar to pci_suspend_retains_context(), see
+https://git.kernel.org/linus/ada02d0894fd ("PCI: Add
+pci_suspend_retains_context() to check if device state is preserved
+during suspend").
 
-Which clocking modes a controller supports is a property of the SoC,
-but which mode (Common Clock, SRNS or SRIS) should actually be used is
-a property of the board, i.e. it depends on how the board provides the
-reference clock (from the slot, or from an on-board clock generator,
-and in the latter case, with or without SSC).
+But pci_bridge_wait_for_secondary_bus() waits for a PCI/PCIe device to
+be ready, and AFAIK the PCIe spec doesn't require any extra time after
+that for the device to be ready for MMIO access.
 
-So I don't think that per-compatible driver data is the right place to
-decide this.
+Maybe this is some NVMe-specific requirement, or maybe
+pci_bridge_wait_for_secondary_bus() is missing something.
 
-This is even more apparent in endpoint mode, where whether the refclk
-is sourced from the PCIe slot or from an on-board clock generator is
-entirely up to the board design.
+> The failure analysis, the code reading and this patch were done with
+> the help of an LLM assistant (Claude). I reviewed the change and ran
+> all tests on my hardware.
+> 
+> Link: https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de
+> Signed-off-by: Moritz Hiller <m.hiller@pc-heini.de>
+> ---
+> 
+> Notes:
+>     Changes since the proof of concept in the bug report:
+>     - Renamed the helper to nvme_pci_csts_readable() and moved the initial
+>       CSTS read into it, so the whole check is in one place (Christoph)
+>     - Rebased onto nvme-7.5, sorted the linux/delay.h include
+>     
+>     Open points from the report that I left as they were:
+>     - The 10 s upper bound is arbitrary.
+>     - The wait also triggers on thaw/restore after hibernation, because the
+>       same bit is set there.
+>     - The wait sleeps with shutdown_lock held, as nvme_wait_ready() already
+>       does in the same call chain.
+>     
+>     Build-tested with W=1 on nvme-7.5, checkpatch --strict is clean.
+> 
+>  drivers/nvme/host/pci.c | 38 +++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 37 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+> index f8088d5aa..342cd0609 100644
+> --- a/drivers/nvme/host/pci.c
+> +++ b/drivers/nvme/host/pci.c
+> @@ -9,6 +9,7 @@
+>  #include <linux/blkdev.h>
+>  #include <linux/blk-mq-dma.h>
+>  #include <linux/blk-integrity.h>
+> +#include <linux/delay.h>
+>  #include <linux/dmi.h>
+>  #include <linux/init.h>
+>  #include <linux/interrupt.h>
+> @@ -3427,6 +3428,41 @@ static bool nvme_pci_update_nr_queues(struct nvme_dev *dev)
+>  	return true;
+>  }
+>  
+> +/*
+> + * A controller that was shut down for suspend may have lost power while the
+> + * PCI core still treats it as D3hot, so nothing waited for it to come back.
+> + * Config space can already answer while MMIO still reads all-ones. Give such
+> + * a controller some time instead of declaring it dead on the first read.
+> + */
+> +#define NVME_RESUME_MMIO_TIMEOUT_MS	10000
+> +#define NVME_RESUME_MMIO_POLL_MS	100
+> +
+> +static bool nvme_pci_csts_readable(struct nvme_dev *dev)
+> +{
+> +	struct pci_dev *pdev = to_pci_dev(dev->dev);
+> +	unsigned int waited = 0;
+> +
+> +	if (readl(dev->bar + NVME_REG_CSTS) != -1)
 
-We have discussed this a few times before, see:
-https://lore.kernel.org/linux-pci/aCQ9ge1eROhh9RVE@ryzen/
-https://lore.kernel.org/linux-pci/aMp0hNnBUwTV5cbp@ryzen/
+I see that this is merged already, but PCI_POSSIBLE_ERROR() or similar
+might be appropriate and might help future readers find things related
+to this case.
 
-In the first thread, Rob agreed that this information is needed in DT
-(although he suggested to describe the clock source using the clock
-binding, with SSC described separately):
-https://lore.kernel.org/linux-pci/20250519145636.GA2090206-robh@kernel.org/
-
-In the second thread, the S32G driver dropped its vendor specific
-"nxp,phy-mode" property "until we agreed on a generic binding", and
-simply uses CRNS for now:
-https://lore.kernel.org/linux-pci/20251121164920.2008569-1-vincent.guittot@linaro.org/
-
-So rather than adding more per-SoC hardcoding, I would much prefer if
-we could finally agree on a generic DT property for this. At least
-Tegra, Qcom, Rockchip and S32G would benefit from such a property as
-well.
-
-
-Kind regards,
-Niklas
+> +		return true;
+> +
+> +	/* Same test nvme_reset_work() uses to detect a resume. */
+> +	if (!(dev->ctrl.ctrl_config & NVME_CC_SHN_NORMAL))
+> +		return false;
+> +
+> +	while (waited < NVME_RESUME_MMIO_TIMEOUT_MS &&
+> +	       pci_device_is_present(pdev)) {
+> +		msleep(NVME_RESUME_MMIO_POLL_MS);
+> +		waited += NVME_RESUME_MMIO_POLL_MS;
+> +		if (readl(dev->bar + NVME_REG_CSTS) != -1) {
+> +			dev_warn(dev->ctrl.device,
+> +				 "CSTS read all-ones after resume, controller ready after %u ms\n",
+> +				 waited);
+> +			return true;
+> +		}
+> +	}
+> +	return false;
+> +}
+> +
+>  static int nvme_pci_enable(struct nvme_dev *dev)
+>  {
+>  	int result = -ENOMEM;
+> @@ -3438,7 +3474,7 @@ static int nvme_pci_enable(struct nvme_dev *dev)
+>  
+>  	pci_set_master(pdev);
+>  
+> -	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
+> +	if (!nvme_pci_csts_readable(dev)) {
+>  		dev_dbg(dev->ctrl.device, "reading CSTS register failed\n");
+>  		result = -ENODEV;
+>  		goto disable;
+> 
+> base-commit: 524994430562e49610802a2c0c0859ce316a72f0
+> -- 
+> 2.47.3
+> 
