@@ -1,115 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010101;
-	b=qWct7MW3JOfCKwOMvvdyM1R/DHZO+TgQKH1r5BieSqTNM/tuwsOYfbUWPlHrqfn/xrH0
-	 pBhp+aqdiJTjb74VwmIFeUSib0iaU1C7IRbtZ9OAorMoZEiFfmdN3VhjBRoUKrHLg80Ci
-	 ZavcEgewkxhhwF5HvWt4yQErW4drqqQo9GcU7JK6HZfePgIopxsTraLePjrNp+2G3Equ/
-	 Qh4ge8L69dATD7f+KRSN8SMkMAeLaFWPIOnerVNiClm3lIdIJZvbtd8zbnTDZUBNLhr6a
-	 +pgpxL7s13AovfiDRzVCCLJ1M9cuSOc0bCt5N6qE27W3koUs/kEtYsKW50TAurK/t8g==
+	t=1796016307;
+	b=fjjPN1oAC7zYw08OI5wJLCXF2/e5Yv9TjEyiSas99HT9fiWQ09uwwfPRTed1iDeI0DDm
+	 zI6y5So1dkmwWHpnOm9EpaWvqEx2e+BB99SGCB4iW5MJG25oviN0rukiG5q0i6rg6Myfa
+	 7bRafY+47Vnzek5SRIYLwNbnzijgswXCKTIGkWeTUZs1z15MytVT6vHzuP4m1VMJuBfd2
+	 R9w073LKu+l2HagNbTQIAmL5Yb9Wqy6yOdKe1LnY6EyxcOLruRz7MHpQ/rq9LRUNaJFSJ
+	 duMinAVqpTCARPIbUL3kMYVekDDRKRvkTyzEwtY8G+CxzlOATHZP2nmhHOkY+YSWUXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010101;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3r4n60gRSMROGWbfiKBkVJXBbG5pHuH0acZgExZVuLw=;
-	b=fAH8cd3bk+vQDVtShAh9zemoTlIeampZsvbfMdgX3scrxL3Wm/GED+xOxrMLXWt6Z0Rk
-	 1wGXnnzlwKAl06my/k8MJ9Wl9FU9KcmqG5P/ONjQ3v+teO7gWajkPnkVQQUZmwwbawVK9
-	 67HQb6duJMd4gpy/yoXhXVeu6v9ZdKA6fsEsgDPhZxkj5sAnbJ9Lj79SSb7q2/vf1lQxB
-	 IJmVAGH44Kfqft/GeLGj87qIOxm2+WdbXdRdN36yGkRYVD6SqPtfvjuY5IKrxTxLJ5TNB
-	 V58PlblHJVqCybJTOvHn5GE0/ITON+WCLPbNJ/VDE+wjP/6rxa/t3tw8pYttsGdzD6A==
+	bh=K/fv60v753qiDrhIkuRY3q0RO/Ba3kPx7jpyxLc+uWY=;
+	b=ZFcp1JcErGvbcHbN7i6Hbj9+wTcNPM8Dc2wo6EOJqiKm7un02rpXSONTygeeN/sgeHiC
+	 OZYQW/NJc42gBA2sexXQtYYzRqfQvEwKkBvIsEtN1Qxna/tY4zeJdtdXC0xz3iMkrS0kx
+	 GPQvYk/LYGInp8inHWLz3gLXEHu/fGoE+bDQuU+66ZyNIqgGHsekHUQqZFcHAWuDzac8E
+	 aSXp3ZjQwTZtQ14GqN1XZZIT+q2Dhxg/DuYgkywRK1dnMa8QWWE3ho8Msqh/9B/8D26Dn
+	 znukllF+3YOQh/8lLDudc6ZxcoGnWk/jbiDvVEOSpeq0ch0T4KJIsYf6au7DmgywLeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5jcudx3;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=iXSpAdkL;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4821606A32E;
-	Mon, 30 Nov 2026 03:41:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4821606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F9B606A327;
+	Mon, 30 Nov 2026 05:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97F9B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5jcudx3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796010101; x=1827546101;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8N9Y3NhxxrOxL779w60sumHiDWhsERumRDgJzNUPZTM=;
-  b=V5jcudx3Cr9qoJOa6013fPcuhCbODoyiLFTWzwBgBSG3WKtm8Pjar7qi
-   GVBnP+jdCmoDVS7a6dmTFp+SW/lBw88WByNeWMRTRjtbZZ8STcUSuf3h0
-   rkCMCBFbny+GvUv8/5OVLguEodQAmXivkQw4DY6Ox48A6RNv3oQ8u6lt6
-   9Kb7eB0T8TAjr7uoP5AKkCeM74WJH6L3NQcS1UQsgO5NMX0Gi2tQI+BqQ
-   xOKK90DyHGkaq039lCeaxVtav3x8EX2jN0Ey3zqtapPM7n7yTDS6xInMo
-   hsOXACti2XnUYU9w6tlcQ2LXqirJFH/AjTAKqLteHVW00axz2Xk05c5zw
-   g==;
-X-CSE-ConnectionGUID: 2k/23kY4SQaghh2Yh1ep6Q==
-X-CSE-MsgGUID: H1/K7iizRD6l9z6n0H+98g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848502"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4848502"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:41:40 -0800
-X-CSE-ConnectionGUID: bxCFG0EoREWZoLU0zj56/Q==
-X-CSE-MsgGUID: T+Mba6TNQbCVKQ99jzVGKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12951127"
-Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:41:31 -0800
-From: Kris Pan <kris.pan@intel.com>
-To: tglx@kernel.org,
-	maz@kernel.org
-Cc: mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	peterz@infradead.org,
-	frederic@kernel.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	longman@redhat.com,
-	tj@kernel.org,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	dwmw2@infradead.org,
-	baolu.lu@linux.intel.com,
-	vasant.hegde@amd.com,
-	suravee.suthikulpanit@amd.com,
-	iommu@lists.linux.dev,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	linux-hyperv@vger.kernel.org,
-	bhelgaas@google.com,
-	lpieralisi@kernel.org,
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=iXSpAdkL
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 741D845857;
+	Mon, 30 Nov 2026 16:24:58 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796016298;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=K/fv60v753qiDrhIkuRY3q0RO/Ba3kPx7jpyxLc+uWY=;
+	b=iXSpAdkLxrP0jeTVldxkWmWfCvcAWUbMnXqiMoRFbH+k6wY98Sax5bhz6RzCmyzR8Qpk5x
+	f0hynaDrVsSOLt5crw2SwMn/hPVO/MyD5dYQPExE0yG7Thsbzh8uG2asyiFAkMDdF+RUZP
+	5jOxkYIPUW3WPj5MgLxTkgxF2k1p0/NcUCDG4h30MYe9a9gEHAqszmyeBp581SrE1/A1Gb
+	/14uabcjESE2hGC86fJWhQoJNuklZ4Q8NiH58H2fpgyibfhcL0R/hJk7i21Lhh8iY94DSr
+	bu03kUSBafmTJi0JL+N+BjIpKaVMkF+PwDdfDFDm3oF21j7X5xyWQCkz6mgcEw==
+X-GPT-Reason: legitimate; this is a technical patch submission
+	related to Linux kernel/device tree development; the sender domain
+	(d-silva.org) matches the intended mailbox (alastair@d-silva.org);
+	the content describes a specific hardware binding for an Allwinner
+	A733 chip which is consistent with professional engineering work;
+	the URL domain devicetree.org is a legitimate industry-standard
+	domain for this type of technical content.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	devicetree@vger.kernel.org,
 	linux-pci@vger.kernel.org,
-	steve.wahl@hpe.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	radu@rendec.net,
+	linux-phy@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Kris Pan <kris.pan@intel.com>
-Subject: [RFC PATCH 10/10] net: Keep core-managed IRQ affinity automatic
-Date: Mon, 30 Nov 2026 11:37:08 +0800
-Message-ID: <20261130033709.2704805-11-kris.pan@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
-References: <20261130033709.2704805-1-kris.pan@intel.com>
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun60i-a733-combophy: Add binding
+Date: Mon, 30 Nov 2026 16:24:42 +1100
+Message-ID: <20261130052450.177136-2-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130052450.177136-1-alastair@d-silva.org>
+References: <20261130052450.177136-1-alastair@d-silva.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -121,164 +97,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-napi_restore_config() re-applies the affinity which netdev stored for a
-NAPI instance.  After the genirq provenance change a bare
-irq_set_affinity() is an explicit pin, which would stop runtime IRQ
-isolation from moving a queue off a CPU handed to an isolated
-partition.
+Add Devicetree binding for the Allwinner A733 (sun60i) Cadence Combo PHY
+and register the SerDes subsystem syscon compatible in syscon.yaml.
 
-Use irq_set_affinity_auto(), the non-exported helper which records the
-request as automatic placement.  It is core-only on purpose: drivers
-keep using irq_set_affinity_and_hint() or let netdev manage the
-affinity through netif_set_affinity_auto().
-
-The affinity notifier reports the requested mask, which netdev stores
-as the affinity to restore.  ARFS steering must follow the mask which
-the core asks the chip to program instead: runtime isolation may filter
-the request or relocate it when its last online target is gone.  Feed
-irq_copy_programmed_affinity() into cpu_rmap_update() while runtime
-isolation is active and fall back to the notified mask otherwise.
-Without isolation the programmed target still tracks the request, so
-the upstream behaviour is kept.
-
-The effective affinity is deliberately not used here: on chips with
-IRQD_SINGLE_TARGET it describes one CPU, and a reverse map which covers
-several CPUs would collapse to that single entry.  The helper reports
-the mask which the policy asked the chip to program: the right input
-for a multi-CPU map.
-
-Take the snapshot under desc->lock: the helper runs concurrently with
-the reapply path, which may queue a move and update the pending mask.
-While a move is pending the newest request lives there, and the
-descriptor affinity only follows when it completes.  The legacy
-irq_cpu_rmap_add() glue in lib/cpu_rmap.c consumes the same notifier
-for mlx5, sfc and others; it needs the same mask.  A driver which
-registers its own irq_affinity_notify callback replaces that glue and
-is not converted here; bnxt does so for its TPH and aRFS steering and
-would have to take the same snapshot itself.
-
-Initial queue placement is unaffected: default descriptor setup and
-the driver hint path (irq_set_affinity_and_hint()) already record
-automatic placement.  napi_restore_config() is the only place where
-net/core re-applies a stored automatic affinity with a bare
-irq_set_affinity() call, which is why only that call site changes.
-
-Signed-off-by: Kris Pan <kris.pan@intel.com>
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- lib/cpu_rmap.c | 32 +++++++++++++++++++++++++++++++-
- net/core/dev.c | 24 ++++++++++++++++++++++--
- 2 files changed, 53 insertions(+), 3 deletions(-)
+ .../devicetree/bindings/mfd/syscon.yaml       |  1 +
+ .../phy/allwinner,sun60i-a733-combophy.yaml   | 84 +++++++++++++++++++
+ 2 files changed, 85 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
 
-diff --git a/lib/cpu_rmap.c b/lib/cpu_rmap.c
-index c86ab6e55d178..f2e9a3ac135f4 100644
---- a/lib/cpu_rmap.c
-+++ b/lib/cpu_rmap.c
-@@ -6,6 +6,7 @@
- 
- #include <linux/cpu_rmap.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/export.h>
- 
- /*
-@@ -264,11 +265,40 @@ irq_cpu_rmap_notify(struct irq_affinity_notify *notify, const cpumask_t *mask)
- {
- 	struct irq_glue *glue =
- 		container_of(notify, struct irq_glue, notify);
-+	const struct cpumask *prog;
-+	cpumask_var_t prog_mask;
-+	bool allocated;
- 	int rc;
- 
--	rc = cpu_rmap_update(glue->rmap, glue->index, mask);
-+	prog = mask;
-+	allocated = false;
-+	/*
-+	 * Runtime IRQ isolation may program a mask which differs from the
-+	 * requested one.  A reverse map describes the CPUs the chip is
-+	 * asked to use, so take the filtered mask while isolation is
-+	 * active; without it the upstream behaviour of using the notified
-+	 * mask is kept.  Check the static key before allocating the
-+	 * snapshot buffer, so a system which never isolates keeps the
-+	 * allocation out of the notifier path.
-+	 */
-+	if (irq_isolation_active()) {
-+		allocated = alloc_cpumask_var(&prog_mask, GFP_KERNEL);
-+		if (allocated &&
-+		    irq_copy_programmed_affinity(notify->irq, prog_mask))
-+			prog = prog_mask;
-+	}
+diff --git a/Documentation/devicetree/bindings/mfd/syscon.yaml b/Documentation/devicetree/bindings/mfd/syscon.yaml
+index 23141dd450bc..172bbba857a2 100644
+--- a/Documentation/devicetree/bindings/mfd/syscon.yaml
++++ b/Documentation/devicetree/bindings/mfd/syscon.yaml
+@@ -31,6 +31,7 @@ properties:
+               - allwinner,sun8i-h3-system-controller
+               - allwinner,sun8i-v3s-system-controller
+               - allwinner,sun50i-a64-system-controller
++              - allwinner,sun60i-a733-serdes-syscon
+               - altr,l3regs
+               - altr,sdr-ctl
+               - ambarella,cv75-sec-scratchpad
+diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
+new file mode 100644
+index 000000000000..5e6727acb832
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
+@@ -0,0 +1,84 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/allwinner,sun60i-a733-combophy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+	/*
-+	 * The notifier reports the requested mask.  The reverse map has to
-+	 * use the mask which was programmed instead: runtime IRQ isolation
-+	 * may have filtered the request, or relocated it when the request
-+	 * lost its last online target.
-+	 */
-+	rc = cpu_rmap_update(glue->rmap, glue->index, prog);
- 	if (rc)
- 		pr_warn("irq_cpu_rmap_notify: update failed: %d\n", rc);
-+	if (allocated)
-+		free_cpumask_var(prog_mask);
- }
- 
- /**
-diff --git a/net/core/dev.c b/net/core/dev.c
-index cd0796a1dbfdf..50d41ad09add9 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -88,6 +88,7 @@
- #include <linux/sockios.h>
- #include <linux/errno.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/if_ether.h>
- #include <linux/netdevice.h>
- #include <linux/etherdevice.h>
-@@ -7593,6 +7594,9 @@ netif_napi_irq_notify(struct irq_affinity_notify *notify,
- 		container_of(notify, struct napi_struct, notify);
- #ifdef CONFIG_RFS_ACCEL
- 	struct cpu_rmap *rmap = napi->dev->rx_cpu_rmap;
-+	const struct cpumask *prog;
-+	cpumask_var_t prog_mask;
-+	bool allocated;
- 	int err;
- #endif
- 
-@@ -7601,7 +7605,23 @@ netif_napi_irq_notify(struct irq_affinity_notify *notify,
- 
- #ifdef CONFIG_RFS_ACCEL
- 	if (napi->dev->rx_cpu_rmap_auto) {
--		err = cpu_rmap_update(rmap, napi->napi_rmap_idx, mask);
-+		/*
-+		 * The notifier reports the requested mask; the reverse map
-+		 * has to describe the CPUs the chip is asked to use, which
-+		 * runtime IRQ isolation may have filtered or relocated.
-+		 */
-+		prog = mask;
-+		allocated = false;
-+		/* See irq_cpu_rmap_notify(). */
-+		if (irq_isolation_active()) {
-+			allocated = alloc_cpumask_var(&prog_mask, GFP_KERNEL);
-+			if (allocated &&
-+			    irq_copy_programmed_affinity(napi->irq, prog_mask))
-+				prog = prog_mask;
-+		}
-+		err = cpu_rmap_update(rmap, napi->napi_rmap_idx, prog);
-+		if (allocated)
-+			free_cpumask_var(prog_mask);
- 		if (err)
- 			netdev_warn(napi->dev, "RMAP update failed (%d)\n",
- 				    err);
-@@ -7752,7 +7772,7 @@ static void napi_restore_config(struct napi_struct *n)
- 
- 	if (n->dev->irq_affinity_auto &&
- 	    test_bit(NAPI_STATE_HAS_NOTIFIER, &n->state))
--		irq_set_affinity(n->irq, &n->config->affinity_mask);
-+		irq_set_affinity_auto(n->irq, &n->config->affinity_mask);
- 
- 	/* a NAPI ID might be stored in the config, if so use it. if not, use
- 	 * napi_hash_add to generate one for us.
++title: Allwinner A733 (sun60i) Cadence Combo PHY
++
++maintainers:
++  - Alastair D'Silva <alastair@d-silva.org>
++  - Chen-Yu Tsai <wens@kernel.org>
++  - Jernej Skrabec <jernej.skrabec@gmail.com>
++
++description: |
++  The Allwinner A733 (sun60i) SoC integrates a Cadence Combo PHY within its
++  SerDes subsystem, supporting PCIe Gen3 (up to 8.0 GT/s).
++
++properties:
++  compatible:
++    const: allwinner,sun60i-a733-combophy1
++
++  reg:
++    maxItems: 1
++    description: Cadence Combo PHY PMA/PCS analog registers
++
++  allwinner,serdes-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Phandle to the Allwinner A733 SerDes subsystem syscon
++
++  clocks:
++    items:
++      - description: SerDes PHY clock (100 MHz)
++      - description: SerDes AHB bus clock
++      - description: SerDes MBUS clock
++      - description: Reference oscillator / DCXO clock
++
++  clock-names:
++    items:
++      - const: serdes
++      - const: ahb
++      - const: mbus
++      - const: ref
++
++  resets:
++    maxItems: 1
++
++  power-domains:
++    maxItems: 1
++
++  phy-supply:
++    description: 1.8V SerDes PHY power supply
++
++  "#phy-cells":
++    const: 1
++    description: PHY type (e.g. PHY_TYPE_PCIE from dt-bindings/phy/phy.h)
++
++required:
++  - compatible
++  - reg
++  - allwinner,serdes-syscon
++  - clocks
++  - clock-names
++  - resets
++  - power-domains
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/sun6i-rtc.h>
++    #include <dt-bindings/power/allwinner,sun60i-a733-pck-600.h>
++
++    phy@6ca0000 {
++        compatible = "allwinner,sun60i-a733-combophy1";
++        reg = <0x06ca0000 0x20000>;
++        clocks = <&ccu 226>, <&ccu 68>, <&ccu 81>, <&rtc CLK_HOSC_SERDES1>;
++        clock-names = "serdes", "ahb", "mbus", "ref";
++        resets = <&ccu 92>;
++        power-domains = <&pck600 PD_PCIE>;
++        phy-supply = <&reg_serdes1v8>;
++        allwinner,serdes-syscon = <&serdes>;
++        #phy-cells = <1>;
++    };
 -- 
-2.43.0
+2.53.0
 
