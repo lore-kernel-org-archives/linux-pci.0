@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025010;
-	b=i3sCwPCehy2Z4YGuBCEzeqv6QFPfhiTOVhHcuQx7kWbYKiHZVLzfhNxGzGXs1DDtANGb
-	 Bt/451oiucFRjIrpx2iw06QONjC1HtxiZZ01T5BrzgpOocXsrMQ3eRZ0mN4fjrzCEICgB
-	 xMSaFc7fHlHrNhJlzxPvT8wS5RscK5LpHGkzf/SaPxzw5qRFVxlBFncBdElh6xLjuZyeA
-	 qPcQkvyhI4rC1cA3/0UoG5B4FWCQ3WTU3g9FX/I8N5k4Dd2FwPFDYd46lxTZkvaG2LBbc
-	 +Ww9sGXQ6bczB1Mlx6iKUafA7eejXiZWORW78/3QPCOtcrhtb2wqKnVfPTNw6/3OA9A==
+	t=1796025094;
+	b=gfHfrRVceww8dO6hxsdli1JW1N93p1RqvTSrzw1thMMdD44C/qbr/qYhpF2qk+PHSN8i
+	 zSZ5bkv3V8uoU9aLs5B6zfxMWtUcyWbUBLo5K+7ivKgFt/oKJWqOY0VAOb1MuJ4xcve0K
+	 zcRr1f5NbV4bwbGW+1DBpgnY8WapJDWf6A+vEeC99mc/fxIQEjMxo+AUBIRtXaeXQOpPR
+	 1wPDmJlsjhLCEOaL/5Z455+6KXvPff/0S6LRwt+HLl0lVJahH+UC6AnUD3q51ZH/+WHLF
+	 nL4bKc2Lv4cMWuEYCPi77k9WlG3mMBUghcMcRRorAMbOn0ZDPUXl2RrsqTOWH8aIMUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025010;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=d/Q0/F4Xw2/Q1PUiDuMU54nUvQ56hzlxuYGI2t87ZEg=;
-	b=rZvSdLwWHCYMMUWpOBpQ+vvyLKikswEQAoRUVUV7QrdldOIj1zwkuiPHDMNxtyOpCKpv
-	 GXvFcTVpHXiDn/ilXKCzv9CAT+mCa+6hQ+w0Y5hKOtDHFCDIyjKUIn/adD2T4eu7JH+T5
-	 om/CQRRtNm0lByw4etnXg3k8uNLsdKhP61vWVwwcCAoHUAAcbzV04XiUnzgTexgTqsBZx
-	 qqwdR/Ywy/vvBeBPoXboRpEWXoEiLxNwgcD9kE217S3b5hxH2PfqO3aSCSl1AdS/g+XqQ
-	 xQiLYP1m0Qpgun6muEpRu7rmtMj59/oQxtapsPq9tyaokOr61o+ZCdzFSbhE65CR9Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025094;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=R5Vn148d/Mb9jE9n8R4T3Pe7kfDwq796nqrHApcclPI=;
+	b=pBtet965GLA0OyeObVw/BsHs3FXkOQUfm/LgeyKVjGXe/BlrduYYWANcNSo9BDt58OdL
+	 So0XmfsmL/vswR78y24DoqvMKXoC7RHOhslV7GjiRXpZmu5D5Rtq4OX3TyFLKHKvDz34+
+	 8V1enI4zV6NXcVH3lcGIvkMSXRBBg5qgo7ibbsWrVncuZTgOhNm6YEQmYyFRlntubdDX+
+	 Ad8AjhcNWp6if3tCjR6NdiFKbG/Frv10geUaV0it533ad0CJZkhCM6UKxiwgkN32FcRZ4
+	 SekHd/cnLeD8pAdi7y/gRJnMusDw5nxOtckUBcdFoNGqlR0QsT8X8FmRxJCn+MR0Aew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ye1HxT9G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=ViwBNqVf;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0753F606A31C;
-	Mon, 30 Nov 2026 07:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517BC606A31C
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 07:51:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517BC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ye1HxT9G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877AB1F00898;
-	Mon, 30 Nov 2026 07:50:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796025009;
-	bh=d/Q0/F4Xw2/Q1PUiDuMU54nUvQ56hzlxuYGI2t87ZEg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ye1HxT9GKXqdfA2pTiWiheN3E9idl1sPyBuhOhUDwjVJWBGZ7dVWz5XuMXMXc3Smc
-	 QMsuWRuQvq7Y+p99LyZgA10vCrxzJXLgyKOCiS6Hxfa5pJ9rvVm+tNMhtNdKAGGpoc
-	 ntkyIPKqxhl3ItsVuAQPs3JZyWzij7GvjuWazSHO93dhiLV08WJiWqgOYpRvEp8lWP
-	 eM4DS7EIpL3CkeeVfUh3eyRq14iUJtoWuT0W/4Ac5Qcdz3LoS53b+attsZBtcHP3GN
-	 G5BD+xJY8zrwbRIr2f47RBmGHT9H68SA6pdf8CART/EvKAynJwu/Ad2nsJ2aP2cpFV
-	 /Q8S3F6EHGOSg==
-Date: Mon, 30 Nov 2026 13:20:00 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Claudiu Beznea <claudiu.beznea@kernel.org>
-Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
-	bhelgaas@google.com, p.zabel@pengutronix.de, geert+renesas@glider.be, 
-	magnus.damm@gmail.com, claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, Ovidiu Panait <ovidiu.panait.rb@renesas.com>
-Subject: Re: [PATCH v7 00/14] PCI: rzg3s-host: Add PCIe hotplug support
-Message-ID: <aw0qaQUcLaumUi5i@debian>
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <179562868433.5580.1979396952125967073.b4-reply@b4>
- <d125e248-1300-477a-b60d-fc0842103905@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=ViwBNqVf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796025051;
+	bh=R5Vn148d/Mb9jE9n8R4T3Pe7kfDwq796nqrHApcclPI=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=ViwBNqVfZLHD79R95F/VHGfmd9r7kAkEdMClDnWeWwcPVqwWzuou4t7Kj1WJlgOAK
+	 6Mm535spiQSyg3K//Ee5uSWR7oTf7ZS+etCfwhHvFeMEfAaaDDYOK0FUtbTlRgRprx
+	 5w7H6QgceB+PH4gSyud/qiC3p536LMaOLsk1e6aI=
+X-QQ-mid: esmtpgz11t1796025045tfcfbe04f
+X-QQ-Originating-IP: Q0Ug/ZjhEl+q3d7YyN1k53J0ojYx9Vl4EG0GU//7lBE=
+Received: from PEN202512010004 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 15:50:43 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 11545008497084623909
+EX-QQ-RecipientCnt: 15
+From: raoxu <raoxu@uniontech.com>
+To: bhelgaas@google.com
+Cc: luiz.von.dentz@intel.com,
+	tglx@kernel.org,
+	pmenzel@molgen.mpg.de,
+	wangruikang@iscas.ac.cn,
+	pengpeng@iscas.ac.cn,
+	ligongwei@kylinos.cn,
+	maciej.fijalkowski@intel.com,
+	halves@igalia.com,
+	18255117159@163.com,
+	xiangzao@linux.alibaba.com,
+	vidyas@nvidia.com,
+	lihaoxiang@isrc.iscas.ac.cn,
+	linux-pci@vger.kernel.org,
+	raoxu@uniontech.com
+Subject: [PATCH v2] PCI/MSI: Retry a mismatched MSI-X message once during restore
+Date: Mon, 30 Nov 2026 15:50:42 +0800
+Message-ID: <86A15F7DC608A2E9+20261130075042.726555-1-raoxu@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,68 +79,100 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <d125e248-1300-477a-b60d-fc0842103905@kernel.org>
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: NTA/F5hzAX/xY3sh5f4svkaBy3pv6Vz87i4zddpsj5pE1k6adSzGYa4J
+	5mY9l0q6NllrtXUstlPOWsNTqzCKgS+ltYqiIH3XfqpJ0coNCm/TEHOJwUsUYoC8poPXLzk
+	DgXzOwv33Yo7YekD32JoaIxlMNvizDVAS79k1BJL7ebYJhrSExeVGotxDlKmaYe3uNmO9Tu
+	+lsiBMeabz56gaWTQO4i6dfozUlXfizjLdbp3u2fR43r3fN0Sps/6lo9fl31nzwdXBESLji
+	kDfOSf/2kk2u70TvAW5Vta+CJpvSzvIHqQ1D0asc9ym5/8t0LBsrWV8Jh/X2mYaotPo4R/4
+	6Ue3WJsfGsxAomnB5VjhYQOsfFGnTjDLChP8F5TFpIoVuXQD9BOQl/U3QQuMnZPDGlLSCGm
+	lDkw+s9gx0At0ULll3DPXv9ypVbWYPS2B1xl9SD66UfNt4ir/G6b5qB/AZKlSHwhnhbUlgo
+	24aKqqUlZAjK9YXme7VFRa15GJQhzy4EcO0JmTmiDxqVzlMxWyK7tHSOGc9IsR/b/niouct
+	msIGYlqeT1OF+xcsTa657DAGmxQ0tZsO+4kQ6FZE2gGxyvteELDljWBnJaKhCcYTtq+RyUp
+	L27BdNudu3FdslffermKj0En1m4ju2UWeXTb4BkNOFQLGJiHMZn/OkNWRpdQueJqsCWOU8l
+	mtra53/QeRzfNDSnStpasBd5qb//n/gqyOFA19BSNZGAax6HrswC20HnzuSHbCvi7bkxueU
+	YeO5E27RKorVnF18fvN6fDurE1l2KfYXepmuozGPZ686rlUhj8ahiXduFhxzH/6qHd9ZxsR
+	Q7E9ATZlWwY6ijzRAYW4J2zp1PkfrGnM8rQRVzRw+OqhqufnDiawbslkAPwZJfEVrnszSln
+	HqWoj8DwFIOuwsolDt4/As8Ur0W19FC2F1VrsNhuHvypGg+JzGbn5IM9GvePa9K2jAoNu95
+	zSgoxJzor0fpn6a611A60uXgkzeza0QSK4VojxU0IUrxtghKY5FpBjsSbxeeDr8UEFulKgm
+	r6KreVJLyHgS84LOeSfr0VZgEGjpyEjb87SeXTn88enmHZl9IY2sIZSid30295cHr+sx8RD
+	g==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-On Thu, Nov 26, 2026 at 08:38:08PM +0200, Claudiu Beznea wrote:
-> Hi, Mani,
-> 
-> On 11/25/26 19:44, Manivannan Sadhasivam wrote:
-> > On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
-> > > From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-> > > 
-> > > Hi,
-> > > 
-> > > Series adds hotplug support for the rzg3s-host driver. This is a
-> > > continuation of the series John posted initially at [1]. Along with it,
-> > > prerequisites fixes and cleanup patches were added.
-> > > 
-> > > Series was tested on RZ/G3S and RZ/G3E boards by generating consecutive
-> > > link down/up events. The RZ/G3S has an I2C device which, depending on
-> > > the way it is programmed, it controls the state of the PCIe link. The
-> > > board has 3 PCIe interface: PCIE_SLOT, M.2 Key E, M.2 Key B. The
-> > > following script was executed for ~9 hours:
-> > > 
-> > > #!/bin/sh
-> > > 
-> > > echo performance > /sys/module/pcie_aspm/parameters/policy
-> > > 
-> > > while :; do
-> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
-> > >          i2cset -y 1 0x18 0xf4 0xc # Link up: PCIE_SLOT (NVMe Micron)
-> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
-> > >          i2cset -y 1 0x18 0xf4 0xd # Link up: M.2 Key B (NVMe Transcend)
-> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
-> > >          i2cset -y 1 0x18 0xf4 0xb # Link up: M.2 Key E (WiFi AX200)
-> > > done
-> > > 
-> > 
-> > Given that this series is already 14 patches, you should really consider
-> > splitting it into atleast two. Patches 1-12 are mere code cleanups/refactors, so
-> > they can get merged independently and you can post the follow-up series after
-> > incorporating comments for patches 13 and 14.
-> I agree. Yesterday, when I got your review comments, I was in the process of
-> preparing a fixes series (patches 1-6 + [1]). I've added [1] since its
-> becoming necessary for our testing (and Ovidiu proposed it like this).
-> 
-> If you consider OK, I can also add the cleanups along with the fixes series, thus:
-> - patches 1-6
-> - patch [1]
-> - patches 7-12
-> 
+From: Xu Rao <raoxu@uniontech.com>
 
+Repeated S3 cycles on an Inspur CE720F2 with a Phytium D3000 CPU
+leave its Renesas xHCI controller (0000:04:00.0, 1912:0014) without
+working interrupts. The keyboard and mouse stop responding, and
+newly attached USB devices cannot be used. Manually resetting the
+controller restores operation.
 
-> Or go with 3 series:
-> 1/ fixes (patches 1-2, 4-6, [1])
-> 2/ cleanups (patches 3, 7-12)
-> 3/ link event + reset root port
-> 
+The failure was reproduced on UOS 6.6.0-arm64-desktop, revision
+d7bafad345e0, build #5.
 
-This one looks more cleaner to me.
+The affected kernel already includes commit 231c7a57d193
+("PCI/MSI: Enable memory decoding before restoring MSI-X messages").
+However, inconsistent MSI-X message readbacks still occur after the
+messages have been restored.
 
-- Mani
+Read back each non-virtual MSI-X message after restoring it when the
+device is in D0 and its PCI channel is online. If the message differs
+from the cached value, retry the write once before restoring vector
+control. Skip the readback when the PCI channel is offline, consistent
+with the existing MSI-X programming paths.
 
+In an earlier diagnostic run of 500 S3 cycles, nine initial MSI-X
+message readbacks differed from the cached values. All nine matched
+after one additional write. Subsequent testing of the single-retry
+approach completed 1000 S3 cycles without reproducing the failure.
+
+Signed-off-by: Xu Rao <raoxu@uniontech.com>
+---
+Changes in v2:
+- Use pci_channel_offline() instead of pci_dev_is_disconnected() to
+  avoid MSI-X table reads while the PCI channel is frozen or permanently
+  failed, as pointed out by Sashiko AI review.
+- Keep the single-retry mechanism unchanged and update the test results
+  to 1000 successful S3 cycles on the affected platform.
+
+v1: https://lore.kernel.org/all/4EDB2ADA2CFC5963+20261126064901.1798104-1-raoxu@uniontech.com/
+Review: https://lore.kernel.org/all/sashiko-outbox-234935@kernel.org/
+
+ drivers/pci/msi/msi.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/pci/msi/msi.c b/drivers/pci/msi/msi.c
+index 8a0133a6a28632261c2f5efd399efddddd011eab..f7d6dec60ce7ab038a5b6abe6eb751b34b5beaad 100644
+--- a/drivers/pci/msi/msi.c
++++ b/drivers/pci/msi/msi.c
+@@ -871,6 +871,7 @@ int __pci_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int
+ void __pci_restore_msix_state(struct pci_dev *dev)
+ {
+ 	struct msi_desc *entry;
++	struct msi_msg actual;
+ 	bool write_msg;
+ 	u16 cmd;
+ 
+@@ -896,6 +897,15 @@ void __pci_restore_msix_state(struct pci_dev *dev)
+ 		msi_for_each_desc(entry, &dev->dev, MSI_DESC_ALL) {
+ 			if (write_msg)
+ 				__pci_write_msi_msg(entry, &entry->msg);
++			if (write_msg && dev->current_state == PCI_D0 &&
++			    !pci_channel_offline(dev) &&
++			    !entry->pci.msi_attrib.is_virtual) {
++				__pci_read_msi_msg(entry, &actual);
++				if (actual.address_lo != entry->msg.address_lo ||
++				    actual.address_hi != entry->msg.address_hi ||
++				    actual.data != entry->msg.data)
++					__pci_write_msi_msg(entry, &entry->msg);
++			}
+ 			pci_msix_write_vector_ctrl(entry, entry->pci.msix_ctrl);
+ 		}
+ 	}
+
+base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
 -- 
-மணிவண்ணன் சதாசிவம்
+2.50.1
