@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042201;
-	b=beHpr9bGVhBg45b0eAOuiWU6x1sUTYGLV678caNHtpYEUYWcqNZTvmhKVae1TTIY6/Lu
-	 gZl9BIdVf/FOgtd0IIvCuhi/QTKkLF8gUnxB6lMrQOTnipcdm4w3NJ6NTOy24ZXa+Ol2T
-	 8zXMIGGqpalIeQSZ+O5pPQ+s+u2CXeucPY7FBlElRnXzZGVMPRv3Od0TkdeibRG7g+lFb
-	 8v0nieqpJFniFPMq/PMuCnHjNOciCKfzSjzw/u5E05thqUfxhviGtd8l82PJopc4hPd4O
-	 my06HQq4SLjx3ex/fxr+sl5bzfk6CMSEAwbzKxV7AtyqMhTs5l+y+UyIVI1DN1q0o1A==
+	t=1796042306;
+	b=wM5sfftJHTQ3e/T1gezH0B0UqfbCYx/0d3Wwd2tV/QDhgEngdS6MXicC/oeOfjUhZu6v
+	 9PRZDr1vuombmSYja6fxufmedp268dZD0VA7zn8WN5R3pJHE95C+6on+gmD4PXHb0SoTd
+	 GI69U1Ic/qD6BRTSxP8kS1Ubcx+xBy7a3HvhWUeLhaou0lpDQ476HAFg2oaRi3VyxisEw
+	 qTVZCNVAvPU3dHPV4O85PrEgzFW8kPQ/NoYrKR1F6Ya+43GsN/a7vlRDwug+ewiLjnM/I
+	 drK8E7di2RC2jNsnY3U0JDXHOWNqHwsgAOJvs4kurD9stHtNY9FN+Or8sLzickXHfaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042306;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XFjQc2sGupHePI3SbWU8ALImHVW5OcoImD6lPW4wQbM=;
-	b=1cgta2FNVxIleJBpRRveHM3pP3TF1dVL04Zc6tqwQ9yNSmqWwlCK97THdT9UDqNe1RZE
-	 4QZFHGNGqF8mgbf6q/QDgm6AteEOLJfTB8occSOhc8zPkBorn1h99a5YvS3oMKn7He7dD
-	 2EY45GS2nhjz+FKRTQDchB/De01tNGTUp8R57ayhBfwgB+ZP3PA/ZjlvLNA2H5kYMmBxP
-	 oNUNY2p7noL92d1i+MElX7YBR3minuy0xOLmQVlThXQk4Xd37x4LhEs8ADv5Pj9lniAjj
-	 JXs/rLbo6EQEQlr7fbzF7rY6Y+Uz/LhFYVvphzp2EKlalT4UaBUue2f7qggdI/xfExA==
+	bh=WtdjhH6mh3qdjzvk0406Bak19kD9r2FrtebNL4/ads4=;
+	b=v5QHC4PHYYvEajkYXHbDq6HUjblj3OEUECjZGLO5U6py9agF/Zwd43z0Ip7KhPvG/IeW
+	 He7kvkhgl5TrcavlT/WFaUTwh4kvcYoXDfz+Hq61b/z9UUYaaZyWXvLjE8DiKa6dxRsMD
+	 WCeUoCfM25abtgslknj4/Me8n24sI/D/haTHWhd3ve3fKRa13SWZX1nUNH60VbRHTeOIt
+	 MkcCQH1g9T69jj+OK8w4biK2SjiXxW+OjAA2e7tflMa9pEY8JRF6TKICP/dwvPEJS5lxm
+	 HCMSsSw8S/QsC4MY+MFY46xuvJBr++1DnKa7gjy/Rv87jQXHUqfeZpqwUyuSZnPj4CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keawwjGG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/L0vi8D";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E8C606A31C
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 12:36:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 118A9606A334
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 12:38:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keawwjGG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F871F00896;
-	Mon, 30 Nov 2026 12:36:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/L0vi8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8928A1F00927;
+	Mon, 30 Nov 2026 12:38:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796042201;
-	bh=XFjQc2sGupHePI3SbWU8ALImHVW5OcoImD6lPW4wQbM=;
+	s=k20260515; t=1796042305;
+	bh=WtdjhH6mh3qdjzvk0406Bak19kD9r2FrtebNL4/ads4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=keawwjGGQvR0pAXlz0iwFQ745u5JQkq5Mwe7+XZECr0dFPtukM9f9v6S8oFpIwAPU
-	 /Vll6m7k66eQu3T8VDI+YnfcC5Ecy5QJvDY5EDDe6kVjSHm3jerunvjzB2AL07a9Nt
-	 gBihKpC3Qx5jiQ3iqTzGkpPZRv94jLI6VQeZJArQCntKFP7G8JW1D1lXY5zSJI1cYl
-	 Igmj0UJWLs6xC7t9NvGbk6RsiEHi93p+UjMOQxVi9mrvO4dUBGqMykfWrCbRNBNffM
-	 VnzF1vXXeZcdGWSlAtUxDJONF3UDOcq0UQ3EeHhBCP+3GPDDqrwYZvMAGSdiRTlDT1
-	 P5AXmheT0zFDg==
-Message-ID: <sashiko-outbox-241071@kernel.org>
+	b=A/L0vi8D1GokRxMyrpJQhVZO+gbllNLHupT62KjTZPl6+a6z53miL8RNKLOoj67Sk
+	 uUI3+X95wKhj5ZjPCba0n6+yQklTZDQyVjpDpeAFcSdwwmtbn/jy+dlt72xh7uJidS
+	 qU1npYgwIpW/elPqPeZ69rnTVomiIOsoUMDVT/zQ0j8u03+UvPSEsl7raYUd3cg8gb
+	 FkFU8XT6luWgRF1K+/vJ1h8ePbtiH7Y2zOb4f+j9NUFzqr7FidoNvKKbHKOyGABw5l
+	 zzZpZhTcjC7fipHFmWsmrCwTplaTaGr/v8dZsFuHtmXs4Yw/80yWbCALLHEtFTDpae
+	 KzOwOuGiTUcsw==
+Message-ID: <sashiko-outbox-241075@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/5] power: sequencing: pcie-m2: Create auxiliary
- device for the M.2 BT interface
+Subject: Re: [PATCH v2 1/5] Bluetooth: hci_qca: Add auxiliary driver for
+ PCIe M.2 modules
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Manivannan Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>
 Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261130-pci-m2-bt-rework-v2-3-922fcad88987@oss.qualcomm.com>
+In-Reply-To: <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
 References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
- <20261130-pci-m2-bt-rework-v2-3-922fcad88987@oss.qualcomm.com>
+ <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 12:36:40 +0000
+Date: Mon, 30 Nov 2026 12:38:25 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,134 +63,97 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] Bluetooth: hci_qca: NULL dereference in qca_dmp_hdr() for
-  auxdev BT
-- [High] Bluetooth: missing PM and coredump callbacks on M.2 BT aux
-  drivers
+- [High] Bluetooth: hci_qca: NULL dereference in qca_dmp_hdr() for aux
+  devices
+- [Medium] Bluetooth: hci_qca: missing PM and coredump ops on
+  qca_bt_aux_driver
 --
 
-commit 3ab5a82ac78c3700161daeb1af994b0a9fc5fbdf
+commit 28d84e9c985d5fd3edfae6434f5aa52e0b7a1125
 Author: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-power: sequencing: pcie-m2: Create auxiliary device for the M.2 BT interface
+Bluetooth: hci_qca: Add auxiliary driver for PCIe M.2 modules
 
-This commit replaces runtime OF node creation for PCIe M.2 Bluetooth
-interfaces with an auxiliary device carrying the serdev transport and
-power sequencing target.
+This commit adds an auxiliary driver and shared header to bind to PCIe M.2
+Bluetooth auxiliary devices created by the power sequencing driver,
+registering the pre-allocated serdev UART transport and driving power via
+devm_pwrseq_get().
 
-> diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/se=
-quencing/pwrseq-pcie-m2.c
-> index 56c5d51293c10..3ff21fa33e3e5 100644
-> --- a/drivers/power/sequencing/pwrseq-pcie-m2.c
-> +++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
+> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+> index d51db761f5a6d..1212520ab6f07 100644
+> --- a/drivers/bluetooth/hci_qca.c
+> +++ b/drivers/bluetooth/hci_qca.c
 [ ... ]
-> +static int pwrseq_pcie_m2_create_bt_aux(struct pwrseq_pcie_m2_ctx *ctx,
->  					struct pwrseq_pci_dev *pci_dev,
-> -					struct device_node *parent,
->  					struct pci_dev *pdev)
->  {
->  	const struct pci_device_id *id;
->  	struct device *dev =3D ctx->dev;
-> -	const char *compatible;
-> -	struct device_node *np;
-> +	struct pcie_m2_bt_auxdev *bt;
->  	int ret;
+> @@ -2920,15 +2922,118 @@ static struct serdev_device_driver qca_serdev_dr=
+iver =3D {
+>  	},
+>  };
 > =20
->  	id =3D pci_match_id(pwrseq_m2_pci_ids, pdev);
->  	if (WARN_ON_ONCE(!id)) /* Shouldn't happen */
->  		return -ENODEV;
-> =20
-> -	compatible =3D (const char *)id->driver_data;
-> -
-> -	pci_dev->ocs =3D kzalloc_obj(*pci_dev->ocs);
-> -	if (!pci_dev->ocs)
-> +	bt =3D kzalloc_obj(*bt);
-> +	if (!bt)
->  		return -ENOMEM;
-> =20
-> -	of_changeset_init(pci_dev->ocs);
-> +	ret =3D ida_alloc(&pwrseq_pcie_m2_bt_ida, GFP_KERNEL);
-> +	if (ret < 0)
-> +		goto err_free_bt;
-> =20
-> -	np =3D of_changeset_create_node(pci_dev->ocs, parent, "bluetooth");
-> -	if (!np) {
-> -		dev_err(dev, "Failed to create bluetooth node\n");
-> -		ret =3D -ENODEV;
-> -		goto err_destroy_changeset;
-> -	}
-> +	bt->serdev =3D pci_dev->serdev;
-> +	bt->pwrseq_target =3D "uart";
-> +	bt->adev.id =3D ret;
-> +	bt->adev.name =3D (const char *)id->driver_data;
-> +	bt->adev.dev.parent =3D dev;
-> +	bt->adev.dev.release =3D pwrseq_pcie_m2_bt_release;
-> =20
-> -	ret =3D of_changeset_add_prop_string(pci_dev->ocs, np, "compatible", co=
-mpatible);
-> -	if (ret) {
-> -		dev_err(dev, "Failed to add bluetooth compatible: %d\n", ret);
-> -		goto err_destroy_changeset;
-> -	}
-> +	ret =3D auxiliary_device_init(&bt->adev);
-> +	if (ret)
-> +		goto err_free_ida;
-> =20
-> -	ret =3D of_changeset_apply(pci_dev->ocs);
-> +	ret =3D auxiliary_device_add(&bt->adev);
+> +static int qca_bt_aux_probe(struct auxiliary_device *adev,
+> +			    const struct auxiliary_device_id *id)
+> +{
+> +	struct pcie_m2_bt_auxdev *bt_auxdev =3D to_pcie_m2_bt_auxdev(adev);
+> +	struct serdev_device *serdev =3D bt_auxdev->serdev;
+> +	const struct qca_device_data *data;
+> +	struct device *dev =3D &adev->dev;
+> +	struct qca_serdev *qcadev;
+> +	struct hci_dev *hdev;
+> +	bool controllable;
+> +	int err;
+> +
+> +	data =3D (const struct qca_device_data *)id->driver_data;
+> +	if (!data)
+> +		return -ENODATA;
+> +
+> +	qcadev =3D devm_kzalloc_obj(dev, *qcadev);
+> +	if (!qcadev)
+> +		return -ENOMEM;
+> +
+> +	qcadev->serdev_hu.serdev =3D serdev;
+> +	qcadev->btsoc_type =3D data->soc_type;
+> +	serdev_device_set_drvdata(serdev, qcadev);
 
 [Severity: High]
-Does moving driver binding from pci_dev->serdev->dev to bt->adev drop
-the system PM and device coredump callbacks for Qualcomm and NXP M.2
-Bluetooth controllers?
+Will qca_dmp_hdr() dereference a NULL serdev->dev.driver when generating a
+devcoredump for an auxiliary device?
 
-Previously, qca_serdev_driver (.pm =3D &qca_pm_ops, .coredump =3D
-hciqca_coredump) or nxp_serdev_driver (.pm =3D &nxp_pm_ops, .coredump =3D
-nxp_serdev_coredump) bound directly to pci_dev->serdev->dev.  With this
-change, pci_dev->serdev->dev stays unbound and the device binds to
-qca_bt_aux_driver or nxp_bt_aux_driver instead, neither of which sets
-.driver.pm or .driver.coredump (and qca_suspend(), qca_resume(), and
-hciqca_coredump() also expect a struct serdev_device).  As a regression,
-system suspend/resume and sysfs coredump callbacks no longer run for
-these controllers.
-
-[ ... ]
-> @@ -333,17 +351,17 @@ static int pwrseq_pcie_m2_create_serdev_one(struct =
-pwrseq_pcie_m2_ctx *ctx,
->  		goto err_free_pci_dev;
->  	}
-> =20
-> -	ret =3D pwrseq_pcie_m2_create_bt_node(ctx, pci_dev, serdev_parent, pdev=
-);
-> -	if (ret)
-> -		goto err_free_serdev;
-> -
->  	ret =3D serdev_device_add(pci_dev->serdev);
->  	if (ret) {
->  		dev_err(dev, "Failed to add serdev for PCI device (%s): %d\n",
->  			pci_name(pdev), ret);
-> -		goto err_free_dt_node;
-> +		goto err_free_serdev;
->  	}
-> =20
-> +	ret =3D pwrseq_pcie_m2_create_bt_aux(ctx, pci_dev, pdev);
-
-[Severity: High]
-Can registering pci_dev->serdev without a bound serdev driver cause a
-NULL pointer dereference in qca_dmp_hdr() during firmware crash dumps?
-
-Without an OF node on pci_dev->serdev->dev, no serdev_device_driver binds
-to it, leaving pci_dev->serdev->dev.driver NULL when qca_bt_aux_probe()
-stores serdev in qcadev->serdev_hu.serdev.  When a controller memory dump
-is collected, qca_dmp_hdr() dereferences hu->serdev->dev.driver:
+Because qca_bt_aux_driver binds to adev->dev rather than binding a serdev
+driver to serdev->dev, hu->serdev is non-NULL while hu->serdev->dev.driver
+remains NULL:
 
 drivers/bluetooth/hci_qca.c:qca_dmp_hdr() {
-	...
+    ...
 	snprintf(buf, sizeof(buf), "Driver: %s\n",
 		 hu->serdev ? hu->serdev->dev.driver->name : "hci_ldisc_qca");
-	...
+	skb_put_data(skb, buf, strlen(buf));
 }
+
+When the controller crashes or a dump is triggered via force_devcd,
+hci_devcd_init() invokes qca_dmp_hdr() and causes a NULL pointer
+dereference.
+
+[ ... ]
+
+> +static struct auxiliary_driver qca_bt_aux_driver =3D {
+> +	.name =3D "qca_bt",
+> +	.probe =3D qca_bt_aux_probe,
+> +	.remove =3D qca_bt_aux_remove,
+> +	.id_table =3D qca_bt_aux_id_table,
+> +};
+
+[Severity: Medium]
+Should qca_bt_aux_driver also wire up qca_pm_ops and hciqca_coredump in
+qca_bt_aux_driver.driver?
+
+Since serdev->dev has no bound driver on auxiliary devices, qca_suspend()
+and qca_resume() will not run during system suspend/resume to quiesce
+in-band sleep state, timers and work items or wait for in-flight firmware
+downloads and SSR dumps, and the sysfs coredump trigger will not be wired
+up.  Note that qca_suspend(), qca_resume() and hciqca_coredump() currently
+use to_serdev_device(dev) before calling serdev_device_get_drvdata(),
+whereas dev_get_drvdata(dev) would work for both serdev and auxiliary
+devices.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-pci-m2-bt-=
-rework-v2-0-922fcad88987@oss.qualcomm.com?part=3D3
+rework-v2-0-922fcad88987@oss.qualcomm.com?part=3D1
