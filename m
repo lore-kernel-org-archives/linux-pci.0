@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052752;
-	b=pQiIb/9B60wYm35W1KxcJJ+pqrvjlll1CxkAnnYoYKAFoHjXv+jkKv5jjE7DGgwrt7GZ
-	 3UHSPwVUvbHacG0HS7wVM90rVto9rt6wxflf1H4H7XwDscqPil2FejrckzP2GLIseMjWl
-	 LLZIW4+yXxM8y8YeILZnam0Djt5h74LtLrGlY7BS0TyTzKF5LPzHEwR7henFqzmm1d22N
-	 HSRA7VxNLk44HDWrFtEqaji2x3sg9HTGkqvZdzgJInMCsRj2utMSItR8h3j0P7QKuPT9V
-	 n4oKvg/ZHk0clS0C5wqY9Oy7O1+DURsljtQ/RkhVfgPUTX72n7x4K748sA9TsQ4rgUw==
+	t=1796053403;
+	b=cKCiPSjbeelB3nfedbQp/Gy/d/N0OS1gbY78opY88y89Mb8/CZT0A6K1WHYfEc7sqVYx
+	 hFGzHS4LXhMEKkozJrmg93uUX8o9Kc2MP04wy0y8wVmZrTbZLKFCTbkFRPMangINAOKcS
+	 fD+/swLfNMKICjB4OccVDAO+8fubYQ5nF8KztceS+NF1FLkjVGGgF1VZmdOVZ+zcH5lLg
+	 oaLwFFlCUiPqicMXQM9fbUyY7SxTlNsd2TAMHNBg6Nk50xUTWkq6FH5CQJROSCZJcmcEx
+	 zLOgpptjKKRtryNQfxYjBzwcWPyLtSNx1ucsWTIeb0uhQFIpfGStbP/f8qI8uUR81FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052752;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=tfVjeAsvvyO5KDDcWyextwtnebBURtG6Bw7XCX01/5Y=;
-	b=gpket9RrE1UOH6r8pRrHlLTmc7vkNYlOnRpTjKGbjcEcosQ2gj6RTC+P6ANQjalrCiho
-	 YqPygZ4eXMkAbG102POVanCkroCHQOwRglcwKYbfwohttQmMpFmfiKbJswyMDhGdfuQet
-	 QsUV6g1ykOcLJM2oKKmv85dfDFY8KDi5ie0ILEoaFq9A8psEgwSorE6IvrSbknRY5wMBV
-	 vv18EkzcihUoQx3rKjB2hgTYSZhIqeSNpeJs6CYaGL0dlCQQojqHbUheOAVeN9MQU2YOE
-	 XZerpEQFN+Jj1r8bGk2hNZ+n7jxHFb4ydF4epQIK9ojFXQSwISdl8bdjCK0sHKwMNLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053403;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6AdmKUB2HNfD5NFllLOK46x19weihkcR+GphEB1c7/c=;
+	b=bVH3+UoiMbLo+X0wBhmdd0Nb0qcgnDJYfOI25K0zx1ozt87JW8/V780c4cEG70G0MjeL
+	 TYynPWMs1ysv6kGseoLw7HQzVMsw0SjMU5m4juruLGtFpCi7818CJBWCLXhuc4k09Q3h3
+	 Hucv6HJD/zVhg+GcLNHIvCZEguYekVG7ZK8aW0NeKbu3Lg1EhZklBSYCZCkG5qNSrWJBz
+	 4FqxAvn6iBpsHU7NCCqwg0uY9FmFgjZE6rSOD+JaZGqEh1CrsaCoPPgaUyxGXQ36WlLAh
+	 6MIQSamtIh1pfm2nq0Dz/lrm4ED97laC8zr5twv94KO1n5ztoUW8976FNnXwm82Wwpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D6VsnalI;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rqmZC3dK;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27ABA606A320
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 15:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27ABA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2D2606A329;
+	Mon, 30 Nov 2026 15:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC2D2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D6VsnalI
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 918ADC2AC6A;
-	Mon, 30 Nov 2026 15:32:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 71F2C6007C;
-	Mon, 30 Nov 2026 15:32:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2732A11EA00C4;
-	Mon, 30 Nov 2026 16:32:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796052749; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=tfVjeAsvvyO5KDDcWyextwtnebBURtG6Bw7XCX01/5Y=;
-	b=D6VsnalI+D2REM7SNMjxdsC0xSKQUUMv9QzHHK+WRSKF1Z+ZA48Xi0qhRcvHv/afmG43X8
-	ECweVMEJOuQdVPgC3ZML84jgykz3yDlnoP3w6lBKwxsvdSN2ErQR5vFbJ047AAELIeZ1AE
-	A7YxiAt2+uoE074ZS9oCHDGryggsmLTuXCR+S6R0KaajnWAY91Xl0tIfB7F+yev8f3anu1
-	rVxCNMwVbqEW58+Bv3fcwycc/rVwspA8SwkCFflb7Ou0ieNUly+TUef2q9USVPqkMR9Pka
-	RBloDInChTbc3bLKQIILGViLRlJkOImjPZ4LRRRvJTNT27ERuO4vo2HhAwFbNg==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	linux-pci@vger.kernel.org,
-	Paul Cercueil <paul.cercueil@bootlin.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] PCI: Fix root port reset lock ordering
-Date: Mon, 30 Nov 2026 16:32:18 +0100
-Message-ID: <20261130153218.189926-1-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rqmZC3dK
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796053398; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=6AdmKUB2HNfD5NFllLOK46x19weihkcR+GphEB1c7/c=;
+	b=rqmZC3dK7X5AtLLIBu46nS8cevfox3xBFfl0eQcyZiAb1mXfqbT9o+Yb8e+KtiR4o8G+H8dwIlAIYm0XkgxNrTiWaxccw5YyxpUGjAx2kT6xyNDvvJVyvPFVC3gge5fVIDYe6D6sx3gD8xCVaruIdcM8BK3x0vJgqre7i9Y9HxQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XFp6mL0_1796053397;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XFp6mL0_1796053397 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 23:43:18 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Feng Tang <feng.tang@linux.alibaba.com>,
+	Anju Zheng <zaj01616726@alibaba-inc.com>
+Subject: [PATCH v2] PCI: Quirk devices with broken MRRS function under PCIE_BUS_PERFORMANCE mode
+Date: Mon, 30 Nov 2026 23:43:17 +0800
+Message-Id: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -70,92 +64,184 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Currently, pci_host_reset_root_port() calls pci_lock_rescan_remove(),
-to protect pci_bus_error_reset().
+During stability test with "pci=pcie_bus_perf" cmdline parameter, there
+was a bug that running 'mount' on one commercial NVMe disk failed on an
+arm64 server, raised PCIe RAS error of "Malformed TLP", and panic the
+kernel. The issue can't be reproduced after removing "pci=pcie_bus_perf".
 
-The reset function then calls pci_reset_bridge(), then pci_slot_reset(),
-pci_reset_hotplug_slot(), which will call the .reset_slot callback.
-For a pciehp root port, this calls the pciehp_reset_slot() function,
-which will grab the 'reset_lock'.
+The NVMe device has MPS(Max Payload Size) capability of 256 bytes while
+its corresponding Root Port is capable of 512 bytes. When enabling
+PCIE_BUS_PERFORMANCE mode, its MPS and MRRS(Max Read Request Size) are
+both set to 256, while the Root Port's are both set to 512. But the
+NVMe device doesn't comply with PCIe spec (v6.3), Section 7.5.3.4:
 
-On the other hand, the pciehp IRQ handler pciehp_ist() gets the
-'reset_lock' first, then calls pciehp_handle_presence_or_link_change(),
-which will call pciehp_enable_slot(), __pciehp_enable_slot(),
-board_added(), then finally pciehp_configure_device(), which will call
-pci_lock_rescan_remove().
+"
+Max_Read_Request_Size - This field sets the maximum Read Request size
+for the Function as a Requester. The Function must not generate Read
+Requests with a size exceeding the set value
+"
 
-Address this ABBA locking issue by temporarily releasing the
-'reset_lock' in pciehp_{un}configure_device, just to grab the rescan
-lock before locking the 'reset_lock' once again.
+that it doesn't honor the MRRS setting, and sends out Memory Read request
+with length of 512 bytes, and when Root Port replies CplD packet with 512
+bytes payload which exceeds device's MPS, PCIe RAS error is issued.
 
-Fixes: 4c99bace4f4e ("PCI: host-common: Add link down handling for Root Ports")
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+The problem can be reproduced on some arm64 server and Intel server.
+
+This caused some data damage, and there were quite a few NVMe cards of
+the same type damaged (though we are not sure these are directly related).
+
+So add a quirk for this kind of devices which don't honor MRRS part of
+PCIe spec, and under PCIE_BUS_PERFORMANCE mode, limit the MPS/MRRS of
+the corresponding Root Port and its children to avoid the problem.
+
+Reported-by: Anju Zheng <zaj01616726@alibaba-inc.com>
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
 ---
- drivers/pci/hotplug/pciehp_pci.c | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+Changelog:
 
-diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pciehp_pci.c
-index 65e50bee1a8c..20549c83870e 100644
---- a/drivers/pci/hotplug/pciehp_pci.c
-+++ b/drivers/pci/hotplug/pciehp_pci.c
-@@ -21,11 +21,28 @@
- #include "../pci.h"
- #include "pciehp.h"
+  since v1:  
+    * Limit the mps/mrrs from Root Port first, then top-down. (Sashiko)
+    * Use correct vendor named VID instead of raw magic value (Niklas Cassel)
+  
+  since RFC: 
+    * Add a quirk for devices identified to have broken MRRS (Christoph Hellwig)
+
+ drivers/pci/probe.c  | 54 ++++++++++++++++++++++++++++++++++++++++----
+ drivers/pci/quirks.c | 23 +++++++++++++++++++
+ include/linux/pci.h  |  1 +
+ 3 files changed, 73 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 27008e2ea5af..f7fa417e6dde 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -3025,6 +3025,23 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
+ 	return 0;
+ }
  
-+static inline void pciehp_lock_rescan_remove(struct controller *ctrl)
++/*
++ * Find the smallest mps of devices with broken MRRS function
++ * under a Root Port, if they exist
++ */
++static int pcie_find_sbmps(struct pci_dev *dev, void *data)
 +{
-+	/*
-+	 * pciehp_ist() calls us holding reset_lock, whereas the error-reset
-+	 * path takes pci_rescan_remove_lock before reset_lock.  Drop the
-+	 * reader to acquire the rescan lock as the outermost lock, then
-+	 * reacquire reset_lock below it so the order rescan lock ->
-+	 * reset_lock is preserved.
-+	 */
-+	lockdep_assert_held_read(&ctrl->reset_lock);
-+	up_read(&ctrl->reset_lock);
++	u8 *sbmps = data;
 +
-+	pci_lock_rescan_remove();
-+	down_read_nested(&ctrl->reset_lock, ctrl->depth);
++	if (!pci_is_pcie(dev))
++		return 0;
++
++	if (dev->broken_mrrs && *sbmps > dev->pcie_mpss)
++		*sbmps = dev->pcie_mpss;
++
++	return 0;
 +}
 +
- /**
-  * pciehp_configure_device() - enumerate PCI devices below a hotplug bridge
-  * @ctrl: PCIe hotplug controller
-  *
-  * Enumerate PCI devices below a hotplug bridge and add them to the system.
-+ * The caller must hold @ctrl->reset_lock for reading.
-  * Return 0 on success, %-EEXIST if the devices are already enumerated or
-  * %-ENODEV if enumeration failed.
-  */
-@@ -36,7 +53,7 @@ int pciehp_configure_device(struct controller *ctrl)
- 	struct pci_bus *parent = bridge->subordinate;
- 	int num, ret = 0;
- 
--	pci_lock_rescan_remove();
-+	pciehp_lock_rescan_remove(ctrl);
- 
- 	dev = pci_get_slot(parent, PCI_DEVFN(0, 0));
- 	if (dev) {
-@@ -91,6 +108,7 @@ int pciehp_configure_device(struct controller *ctrl)
-  * Unbind PCI devices below a hotplug bridge from their drivers and remove
-  * them from the system.  Safely removed devices are quiesced.  Surprise
-  * removed devices are marked as such to prevent further accesses.
-+ * The caller must hold @ctrl->reset_lock for reading.
-  */
- void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
+ /*
+  * pcie_bus_configure_settings() requires that pci_walk_bus work in a top-down,
+  * parents then children fashion.  If this changes, then this code will not
+@@ -3033,11 +3050,12 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
+ void pcie_bus_configure_settings(struct pci_bus *bus)
  {
-@@ -104,7 +122,7 @@ void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
- 	if (!presence)
- 		pci_walk_bus(parent, pci_dev_set_disconnected, NULL);
+ 	u8 smpss = 0;
++	struct pci_dev *bridge = bus->self;
  
--	pci_lock_rescan_remove();
-+	pciehp_lock_rescan_remove(ctrl);
+-	if (!bus->self)
++	if (!bridge)
+ 		return;
+ 
+-	if (!pci_is_pcie(bus->self))
++	if (!pci_is_pcie(bridge))
+ 		return;
  
  	/*
- 	 * Stopping an SR-IOV PF device removes all the associated VFs,
+@@ -3049,13 +3067,39 @@ void pcie_bus_configure_settings(struct pci_bus *bus)
+ 		smpss = 0;
+ 
+ 	if (pcie_bus_config == PCIE_BUS_SAFE) {
+-		smpss = bus->self->pcie_mpss;
++		smpss = bridge->pcie_mpss;
+ 
+-		pcie_find_smpss(bus->self, &smpss);
++		pcie_find_smpss(bridge, &smpss);
+ 		pci_walk_bus(bus, pcie_find_smpss, &smpss);
+ 	}
+ 
+-	pcie_bus_configure_set(bus->self, &smpss);
++	if (pcie_bus_config == PCIE_BUS_PERFORMANCE &&
++	    pci_pcie_type(bridge) == PCI_EXP_TYPE_ROOT_PORT) {
++		u8 sbmps = bridge->pcie_mpss;
++
++		/*
++		 * There are devices with broken MRRS function, that they issue
++		 * Memory Read Requests with length larger than their MRRS, and
++		 * the corresponding Root Port may return CplD packet with
++		 * length larger than device's MPS, triggering "Malformed TLP"
++		 * AER error.
++		 *
++		 * Limit Root Port's MPS/MRRS down to the smallest mps of all
++		 * broken devices under it to avoid such issue.
++		 */
++		pci_walk_bus(bus, pcie_find_sbmps, &sbmps);
++		if (pcie_set_mps(bridge, 128 << sbmps))
++			pci_warn(bridge, "Can't set Max Payload Size to %d\n",
++				 128 << sbmps);
++
++		pcie_write_mrrs(bridge);
++		pci_info(bridge, "Max Payload Size set to %4d/%4d, Max Read Rq %4d\n",
++			 pcie_get_mps(bridge), 128 << bridge->pcie_mpss,
++			 pcie_get_readrq(bridge));
++	} else {
++		pcie_bus_configure_set(bridge, &smpss);
++	}
++
+ 	pci_walk_bus(bus, pcie_bus_configure_set, &smpss);
+ }
+ EXPORT_SYMBOL_GPL(pcie_bus_configure_settings);
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index de9bbccda21f..3c5441010628 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -6423,3 +6423,26 @@ static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9750, pci_mask_replay_timer_timeout);
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9755, pci_mask_replay_timer_timeout);
+ #endif
++
++/*
++ * Some commercial NVMe devices do not honor their Max_Read_Request_Size: they
++ * issue Memory Read Requests with length larger than the MRRS the kernel set
++ * (while under PERFORMANCE mode, the kernel sets MRRS <= MPS), which breaks
++ * PCIe spec (v6.3), Sec 7.5.3.4.
++ *
++ * Under PERFORMANCE mode, the upstream Root Port may be set with a larger MPS
++ * than the device, so it could reply CplD packets with length larger than
++ * device's MPS.  The device then reports them as Malformed TLPs, raising PCIe
++ * RAS error or Machine Check Error(for x86 platform).
++ *
++ * Flag such devices so that later on its corresponding Root Port's MPS can be
++ * limited down to match the device, keeping CplD packet's length within the
++ * device's MPS.
++ *
++ * This only affects PCIE_BUS_PERFORMANCE mode.
++ */
++static void quirk_broken_mrrs(struct pci_dev *dev)
++{
++	dev->broken_mrrs = 1;
++}
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_SAMSUNG, 0xa80a, quirk_broken_mrrs);
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index d31a8d107b1e..adeafed52ff6 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -504,6 +504,7 @@ struct pci_dev {
+ 	 */
+ 	unsigned int	external_facing:1;
+ 	unsigned int	broken_intx_masking:1;	/* INTx masking can't be used */
++	unsigned int	broken_mrrs:1;		/* Issues read request with length > MRRS */
+ 	unsigned int	io_window_1k:1;		/* Intel bridge 1K I/O windows */
+ 	unsigned int	irq_managed:1;
+ 	unsigned int	non_compliant_bars:1;	/* Broken BARs; ignore them */
 -- 
-2.47.3
+2.39.5 (Apple Git-154)
 
