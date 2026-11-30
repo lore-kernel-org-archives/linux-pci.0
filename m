@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025094;
-	b=gfHfrRVceww8dO6hxsdli1JW1N93p1RqvTSrzw1thMMdD44C/qbr/qYhpF2qk+PHSN8i
-	 zSZ5bkv3V8uoU9aLs5B6zfxMWtUcyWbUBLo5K+7ivKgFt/oKJWqOY0VAOb1MuJ4xcve0K
-	 zcRr1f5NbV4bwbGW+1DBpgnY8WapJDWf6A+vEeC99mc/fxIQEjMxo+AUBIRtXaeXQOpPR
-	 1wPDmJlsjhLCEOaL/5Z455+6KXvPff/0S6LRwt+HLl0lVJahH+UC6AnUD3q51ZH/+WHLF
-	 nL4bKc2Lv4cMWuEYCPi77k9WlG3mMBUghcMcRRorAMbOn0ZDPUXl2RrsqTOWH8aIMUQ==
+	t=1796025462;
+	b=2wNTZuhKXl4tX9vqMPEmottbYn5vDp/53ghLyl+29dmJEIw4kY8/O3LaZz8HPf0eJMCQ
+	 9984mgjSEI8F4O9m5P34OAhP3ZHA2H1fGvHMFGJ93Swdio/vpJEwrG+wKaqJFD5NkiTlJ
+	 t/qf0R7DYMaq6eaBS0TNPcjLWRFT8xGx+2rO6H0RW9jAMsW+h2C6Pct+AktDYMyxvUV6M
+	 F9p6bXXMPSQ1MjVLMH+zaIFvd0IkV/M6za+yzj21rzV4+PRidE3yPkiJ1esp8kbqHHOA7
+	 DHA1HSMaFZEXAKiSvQ64qnT2saQAv1cvkGzCRG70FxEJ+I2YlgM8pLF6lcuUlVYBHTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025094;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=R5Vn148d/Mb9jE9n8R4T3Pe7kfDwq796nqrHApcclPI=;
-	b=pBtet965GLA0OyeObVw/BsHs3FXkOQUfm/LgeyKVjGXe/BlrduYYWANcNSo9BDt58OdL
-	 So0XmfsmL/vswR78y24DoqvMKXoC7RHOhslV7GjiRXpZmu5D5Rtq4OX3TyFLKHKvDz34+
-	 8V1enI4zV6NXcVH3lcGIvkMSXRBBg5qgo7ibbsWrVncuZTgOhNm6YEQmYyFRlntubdDX+
-	 Ad8AjhcNWp6if3tCjR6NdiFKbG/Frv10geUaV0it533ad0CJZkhCM6UKxiwgkN32FcRZ4
-	 SekHd/cnLeD8pAdi7y/gRJnMusDw5nxOtckUBcdFoNGqlR0QsT8X8FmRxJCn+MR0Aew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025462;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=CVpG39z0sWKzx7BceQSPYDovD+oy9c1a4KP1k10jXNo=;
+	b=WfUS6WaAcpuUMnflFZJkc9Uc/l5cuY580LN++6GDbsoh+Rf3n061zd3tv1H+ct7zNS55
+	 EStf2FQZ1Eufb74F+vAaGqy4aVZN0HqRedrdNfQTkO+wFt1nq2hn0qU0FIf105kH/GCiq
+	 licnGh2x+pZzPhkwvz/djfw7le2EpUQhQok5XLiEIE/GC0EaiyYvr/2SAIAMZ+ru8RyLt
+	 cPcOO9J+4zzUicEHk6GivfLvW85WV+zqIRfPPHULrN6zjcH/dbxQZEYUIRd9BErCtxcc3
+	 kyU2n/j8BNDTvXL+kh4VGySvFpj6KAaQn3EAbKbX313F9d4Z3KiRQIAI370TDL2+x7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=ViwBNqVf;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0ZlZ9BW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517BC606A31C
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 07:51:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517BC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1C7606A31C;
+	Mon, 30 Nov 2026 07:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=ViwBNqVf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796025051;
-	bh=R5Vn148d/Mb9jE9n8R4T3Pe7kfDwq796nqrHApcclPI=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=ViwBNqVfZLHD79R95F/VHGfmd9r7kAkEdMClDnWeWwcPVqwWzuou4t7Kj1WJlgOAK
-	 6Mm535spiQSyg3K//Ee5uSWR7oTf7ZS+etCfwhHvFeMEfAaaDDYOK0FUtbTlRgRprx
-	 5w7H6QgceB+PH4gSyud/qiC3p536LMaOLsk1e6aI=
-X-QQ-mid: esmtpgz11t1796025045tfcfbe04f
-X-QQ-Originating-IP: Q0Ug/ZjhEl+q3d7YyN1k53J0ojYx9Vl4EG0GU//7lBE=
-Received: from PEN202512010004 ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 15:50:43 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 11545008497084623909
-EX-QQ-RecipientCnt: 15
-From: raoxu <raoxu@uniontech.com>
-To: bhelgaas@google.com
-Cc: luiz.von.dentz@intel.com,
-	tglx@kernel.org,
-	pmenzel@molgen.mpg.de,
-	wangruikang@iscas.ac.cn,
-	pengpeng@iscas.ac.cn,
-	ligongwei@kylinos.cn,
-	maciej.fijalkowski@intel.com,
-	halves@igalia.com,
-	18255117159@163.com,
-	xiangzao@linux.alibaba.com,
-	vidyas@nvidia.com,
-	lihaoxiang@isrc.iscas.ac.cn,
-	linux-pci@vger.kernel.org,
-	raoxu@uniontech.com
-Subject: [PATCH v2] PCI/MSI: Retry a mismatched MSI-X message once during restore
-Date: Mon, 30 Nov 2026 15:50:42 +0800
-Message-ID: <86A15F7DC608A2E9+20261130075042.726555-1-raoxu@uniontech.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0ZlZ9BW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30F901F000C1;
+	Mon, 30 Nov 2026 07:57:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796025461;
+	bh=CVpG39z0sWKzx7BceQSPYDovD+oy9c1a4KP1k10jXNo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X0ZlZ9BWdpht2xrvW/GKtOYIMqaceKIBQfF4rWE7HWvoRKS2nKM7kXZFkq4UHsjsH
+	 lSZwm966KI3D1vcddTTnLaZB2fGpxdaWlXvkQsXNiRoYgvjBQwdm/mJZXJYHbmCgRl
+	 VoSVkLFU2eJZlS4wNaNliibicWFqRcObMTtnjuPMekK3P7H4wnKVEMFoBqseZnmqXN
+	 o1NrfNOMA/cNAQO+sMcAkWQURxSGYE1vzR2Jl/tBPKf3GYh2N427qaJdb5kxFCCO0F
+	 feKkYbs+uOQP+kgbZRrB2fVWhNPjmmUcNJSVmx8YpKgq2ZxKzf8beRAV3Hd1JXDgSv
+	 Fqf31OLmrRPmQ==
+Date: Mon, 30 Nov 2026 13:27:31 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Igor Velkov <iav@iav.lv>
+Cc: Enrique =?utf-8?Q?Hern=C3=A1ndez?= Bello <ehbello@gmail.com>, 
+	shawn.lin@rock-chips.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
+	bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	heiko@sntech.de, dlemoal@kernel.org, devicetree@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive
+ delay configurable
+Message-ID: <aw0rinzOKMPaQlPU@debian>
+References: <20261104215848.2087944-1-ehbello@gmail.com>
+ <20261104215848.2087944-3-ehbello@gmail.com>
+ <179596114526.2288.5995800864070065544.b4-reply@b4>
+ <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,100 +65,44 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NTA/F5hzAX/xY3sh5f4svkaBy3pv6Vz87i4zddpsj5pE1k6adSzGYa4J
-	5mY9l0q6NllrtXUstlPOWsNTqzCKgS+ltYqiIH3XfqpJ0coNCm/TEHOJwUsUYoC8poPXLzk
-	DgXzOwv33Yo7YekD32JoaIxlMNvizDVAS79k1BJL7ebYJhrSExeVGotxDlKmaYe3uNmO9Tu
-	+lsiBMeabz56gaWTQO4i6dfozUlXfizjLdbp3u2fR43r3fN0Sps/6lo9fl31nzwdXBESLji
-	kDfOSf/2kk2u70TvAW5Vta+CJpvSzvIHqQ1D0asc9ym5/8t0LBsrWV8Jh/X2mYaotPo4R/4
-	6Ue3WJsfGsxAomnB5VjhYQOsfFGnTjDLChP8F5TFpIoVuXQD9BOQl/U3QQuMnZPDGlLSCGm
-	lDkw+s9gx0At0ULll3DPXv9ypVbWYPS2B1xl9SD66UfNt4ir/G6b5qB/AZKlSHwhnhbUlgo
-	24aKqqUlZAjK9YXme7VFRa15GJQhzy4EcO0JmTmiDxqVzlMxWyK7tHSOGc9IsR/b/niouct
-	msIGYlqeT1OF+xcsTa657DAGmxQ0tZsO+4kQ6FZE2gGxyvteELDljWBnJaKhCcYTtq+RyUp
-	L27BdNudu3FdslffermKj0En1m4ju2UWeXTb4BkNOFQLGJiHMZn/OkNWRpdQueJqsCWOU8l
-	mtra53/QeRzfNDSnStpasBd5qb//n/gqyOFA19BSNZGAax6HrswC20HnzuSHbCvi7bkxueU
-	YeO5E27RKorVnF18fvN6fDurE1l2KfYXepmuozGPZ686rlUhj8ahiXduFhxzH/6qHd9ZxsR
-	Q7E9ATZlWwY6ijzRAYW4J2zp1PkfrGnM8rQRVzRw+OqhqufnDiawbslkAPwZJfEVrnszSln
-	HqWoj8DwFIOuwsolDt4/As8Ur0W19FC2F1VrsNhuHvypGg+JzGbn5IM9GvePa9K2jAoNu95
-	zSgoxJzor0fpn6a611A60uXgkzeza0QSK4VojxU0IUrxtghKY5FpBjsSbxeeDr8UEFulKgm
-	r6KreVJLyHgS84LOeSfr0VZgEGjpyEjb87SeXTn88enmHZl9IY2sIZSid30295cHr+sx8RD
-	g==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-RECHKSPAM: 0
+In-Reply-To: <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
 
-From: Xu Rao <raoxu@uniontech.com>
+On Sun, Nov 29, 2026 at 08:20:36PM +0200, Igor Velkov wrote:
+> On 2026-11-29 19:35 +0530, Manivannan Sadhasivam wrote:
+> > Basically, I just moved the LTSSM start after PERST# deassert and increased the
+> > status check to 1s as per the spec.
+> 
+> The diff does not move the start of training: rockchip_pcie_init_port()
+> already sets PCIE_CLIENT_LINK_TRAIN_ENABLE for the RC, in the
+> PCIE_CLIENT_CONFIG write before the core resets are released. The moved
+> write only sets the bit again, so the 1 s timeout is the only change.
 
-Repeated S3 cycles on an Inspur CE720F2 with a Phytium D3000 CPU
-leave its Renesas xHCI controller (0000:04:00.0, 1912:0014) without
-working interrupts. The keyboard and mouse stop responding, and
-newly attached USB devices cannot be used. Manually resetting the
-controller restores operation.
+Ah, I didn't look into the implementation of rockchip_pcie_init_port(). But it
+feels super weird to start the LTSSM in two successive places without a comment
+in the code.
 
-The failure was reproduced on UOS 6.6.0-arm64-desktop, revision
-d7bafad345e0, build #5.
+> To start training after PERST#, init_port() would have to clear the bit
+> for the RC (PCIE_CLIENT_LINK_TRAIN_DISABLE).
+> 
+> Enrique, a test on the ROCK Pi 4C that needs no register change:
+> move msleep(PCIE_T_PVPERL_MS) to before rockchip_pcie_init_port().
+> The pulse stays ~100 ms, but training starts only just before PERST#
+> is released.
+> 
 
-The affected kernel already includes commit 231c7a57d193
-("PCI/MSI: Enable memory decoding before restoring MSI-X messages").
-However, inconsistent MSI-X message readbacks still occur after the
-messages have been restored.
+That reduces the delay window, which can help. But ideally, LTSSM should be
+started after PERST# deassert. But doing so would require some code reorg and
+need to ensure that the sequence mentioned in the hardware manual is not
+disturbed.
 
-Read back each non-virtual MSI-X message after restoring it when the
-device is in D0 and its PCI channel is online. If the message differs
-from the cached value, retry the write once before restoring vector
-control. Skip the readback when the PCI channel is offline, consistent
-with the existing MSI-X programming paths.
+Perhaps, Rockchip folks should make such a change?
 
-In an earlier diagnostic run of 500 S3 cycles, nine initial MSI-X
-message readbacks differed from the cached values. All nine matched
-after one additional write. Subsequent testing of the single-retry
-approach completed 1000 S3 cycles without reproducing the failure.
+Shawn, comments?
 
-Signed-off-by: Xu Rao <raoxu@uniontech.com>
----
-Changes in v2:
-- Use pci_channel_offline() instead of pci_dev_is_disconnected() to
-  avoid MSI-X table reads while the PCI channel is frozen or permanently
-  failed, as pointed out by Sashiko AI review.
-- Keep the single-retry mechanism unchanged and update the test results
-  to 1000 successful S3 cycles on the affected platform.
+- Mani
 
-v1: https://lore.kernel.org/all/4EDB2ADA2CFC5963+20261126064901.1798104-1-raoxu@uniontech.com/
-Review: https://lore.kernel.org/all/sashiko-outbox-234935@kernel.org/
-
- drivers/pci/msi/msi.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/pci/msi/msi.c b/drivers/pci/msi/msi.c
-index 8a0133a6a28632261c2f5efd399efddddd011eab..f7d6dec60ce7ab038a5b6abe6eb751b34b5beaad 100644
---- a/drivers/pci/msi/msi.c
-+++ b/drivers/pci/msi/msi.c
-@@ -871,6 +871,7 @@ int __pci_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int
- void __pci_restore_msix_state(struct pci_dev *dev)
- {
- 	struct msi_desc *entry;
-+	struct msi_msg actual;
- 	bool write_msg;
- 	u16 cmd;
- 
-@@ -896,6 +897,15 @@ void __pci_restore_msix_state(struct pci_dev *dev)
- 		msi_for_each_desc(entry, &dev->dev, MSI_DESC_ALL) {
- 			if (write_msg)
- 				__pci_write_msi_msg(entry, &entry->msg);
-+			if (write_msg && dev->current_state == PCI_D0 &&
-+			    !pci_channel_offline(dev) &&
-+			    !entry->pci.msi_attrib.is_virtual) {
-+				__pci_read_msi_msg(entry, &actual);
-+				if (actual.address_lo != entry->msg.address_lo ||
-+				    actual.address_hi != entry->msg.address_hi ||
-+				    actual.data != entry->msg.data)
-+					__pci_write_msi_msg(entry, &entry->msg);
-+			}
- 			pci_msix_write_vector_ctrl(entry, entry->pci.msix_ctrl);
- 		}
- 	}
-
-base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
 -- 
-2.50.1
+மணிவண்ணன் சதாசிவம்
