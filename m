@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010074;
-	b=uu1yKdkfVK1mlgIGCGNB+XCyH736gvY/TqZX5x5c+54pNlc+zYgxlwpTBQjltzBC6Xl4
-	 e2mmNa9HhFuxWQU7tsqSkqQngLohRTg8rLZdX2t6Rlpj+XZ6pmytYsEVifcCPxXkzcYCg
-	 lc+O6bNMfxzRwVe3D/kNUV7nEFzJp/8S4PI5peClR3tjnA68zVkRtVM6g5a+wLbZRxbhu
-	 HL7/iQQTtnD7NeBUvrnz4WHorehz8vCb+2MN5yZtgZbqYCk5Te9gHTaGkYohTSz9lm7uM
-	 4Kyo9WV4WRVlppUaOAd5IawD9nf6xKazhDqpnWW6BZfaBmqG7EOV9JPQZlCL/S6fgbg==
+	t=1796010092;
+	b=2hPYSjVuAV40Vmf1JMwKjpu31jI1uSxSAysln5FVXsZ81/DUD+1fcLJPcjsZGDOfOnDh
+	 t0iZ2EReW445+DIoOI16H6N7maSGOgsqAYpV6NxdvPCNzMA+TSnpp6xemh/fzbwGyDqaV
+	 VBBMl+zsDt9YPSfDBvmBFYiBVG3XaS+IGEeL/cJHsRP7AIuCsjTPJIzz9+U126Ep8zQxC
+	 7qCDAu15VgUt2wsqryH7wGusskzxajRx3rz0A6VNByNa9QO4xfw1Z6foyQpYS38HD7psA
+	 mtD8o65XMW7tnZ5qhuTTVJlDphxH/0z7rTd8OgIbUKLsBdi13+BtAr2dItu9g7MvCjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010092;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=s+nYyCV3AtMQPK7LTnKJC02Wpdeq68SifFe+yhaQz/8=;
-	b=aEW3W1il4YyJUFhT5gPHB+WFxuXFNGwCOAyIUj970zrslGq3gYcP/YNS9CK/RlitgU7n
-	 +9MUd/FQk+cKE9N+/ttRrybchNdOLkdWBFuHpwQ9gQsG0JPR2SU/A0h3qj2UVPXoBMPp1
-	 SpjYv1bRzwJWVqMc6JJ5Vi7x5UnGHD13cE/WepoBFUabW581FvD5M3dwVItYkyk4kv7VQ
-	 Y3Z61pHjIv84pftId7s0dpYK5XQ4/ZneFa1r55f84Waacc5WiUYfQba3DLItfJQE+xU4Q
-	 Ayn/65NieCeqgLNmLvI/d4ovc12ZtBYrrEBk2rkqTU6Ruw+6yfd/FAD6QiLe7I7BT8Q==
+	bh=ItWayofy6WAtNAkKWDXpzaidX73J3y2qfqoslT/G/1s=;
+	b=O/Y0LWSw2pJL3dJIXPa3EhT1fZpC4XMB9jbvceSQWIhhKztlQT/edBqkDvIS8aaOomXo
+	 ynuS17jrjKzoUE8Qc4OYA77VnAu5oGyy7UYfblZQe84U2hMVpv390pvW9Ic74Y4ovSkWY
+	 NC9VyEGM5gLylMrLwSHCFMz+cQnrkZLwLvSbB4sz8etsU5ef8UVD+xoibp4kZtAtzIkJV
+	 XafOPU3QpNUURYOQ9J5vG3jqY83ciczv/kdWfMmJS7G1japtTiuC27YXnJZ5HFgKX7o/R
+	 zvVVWgc/SqV7Tg/CvzI+JenNcRLiDgJrxl3TI7eb3YAB0u5c3v5J4xV004X1s2k9kBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="k0G/Ntjt";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VW12DeeE;
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD23606A32C;
-	Mon, 30 Nov 2026 03:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD23606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC47606A32D;
+	Mon, 30 Nov 2026 03:41:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC47606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k0G/Ntjt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VW12DeeE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796010074; x=1827546074;
+  t=1796010092; x=1827546092;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=kNLH/bO0WnVxXb8aOkXMFk6D/jiV0aIe99baWqBAbUs=;
-  b=k0G/NtjtkRYg8ndgdkYtqz5wohca67Q3iXIVHesntoA2Tk7RQfWnuKIv
-   tn0zjhHKPuIA13h68GLdKugahOb8WOgB0D8KLtvW8JfoBWgzj5hDHPlup
-   zdvLoMHCtCc62O5PqHLS2Mx1pDrvo8pDyCiPF0XuDM7VhOGBy+wGjiFXa
-   t2TjSh+0KyzEE8+bpPHsbAYws2RvpRngwJa1zYvXjwYM5mQCQC+bO4bzp
-   qaY0SFAxsmEtAvggekAdz91xAqdSAQNQIC29gAbWfXX3w88Fdz2fJzsDN
-   asnhBJ5Auroc1oma8+YpywDsx8AqkAOjZ8twXa08iD40WaPm8cx9MN/nO
-   g==;
-X-CSE-ConnectionGUID: KR95hH2XQZO22N2tzXmDaw==
-X-CSE-MsgGUID: 8vFM3fuIS7SOEu0HUCmDHA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848350"
+  bh=hrchAVQe9QyGQPhpYPG/ViSSlKMgyDZ3ITtjJou+AQM=;
+  b=VW12DeeERjy3pJYrPGU7Fe04pEwWfCryvYzhyI/zoJYw6taSeLGYjbc6
+   XNU+a6sRLpZ6XjAgiTpIDmqIy1U+REWE04/mSpes0EYBIVZuQJJqFhWd4
+   y8u4r+w5SlyYE9T3w4e+lBplwNYYxRzNwENjTX9/GChXBVIo0dOr/FiG2
+   RGPeyBNSvC6Kq8DCMl0bozEyQVxWWsiAv6TQZhfAQi+grsSYzsUsYmZKY
+   LoGeJzfBXKb8+0HEvYjKornqMkMV19dwkquTKhxV0AqsBcRNQBUJfLKXN
+   clOmIQDJAH+qQnDk4yEzPftVPG2Kc8jOv7Ne80I5FGVUR/5i6tO5F1szX
+   A==;
+X-CSE-ConnectionGUID: oGJir4q4QI28Z+YlVbRvUw==
+X-CSE-MsgGUID: d0xASri5R0WFaVOGEmP8Lw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848446"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4848350"
+   d="scan'208";a="4848446"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:41:13 -0800
-X-CSE-ConnectionGUID: fbn9qGrVQG2SMPKRPUKglg==
-X-CSE-MsgGUID: qq8jo1n7SoOwnWo/AXQgYg==
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:41:31 -0800
+X-CSE-ConnectionGUID: 4Fi7JsS+THCXYbVr33qIyQ==
+X-CSE-MsgGUID: dPU+AkbzSHSrZg9X5u3+sQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12951091"
+   d="scan'208";a="12951111"
 Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:41:04 -0800
+  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:41:22 -0800
 From: Kris Pan <kris.pan@intel.com>
 To: tglx@kernel.org,
 	maz@kernel.org
@@ -104,9 +104,9 @@ Cc: mingo@redhat.com,
 	radu@rendec.net,
 	linux-kernel@vger.kernel.org,
 	Kris Pan <kris.pan@intel.com>
-Subject: [RFC PATCH 07/10] genirq: Handle runtime isolation across hotplug and suspend
-Date: Mon, 30 Nov 2026 11:37:05 +0800
-Message-ID: <20261130033709.2704805-8-kris.pan@intel.com>
+Subject: [RFC PATCH 09/10] sched/isolation: Publish runtime isolation to genirq
+Date: Mon, 30 Nov 2026 11:37:07 +0800
+Message-ID: <20261130033709.2704805-10-kris.pan@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
 References: <20261130033709.2704805-1-kris.pan@intel.com>
@@ -121,341 +121,172 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-CPU hotplug runs with the IRQ chip masked for interrupts which cannot
-move in process context, and a suspend must not lose a pending reapply.
+Call irq_isolation_update() from housekeeping_update() after
+cpuset_mutex and cpus_read_lock() have been released, so runtime
+PRS_ISOLATED changes trigger genirq affinity reapplication through the
+existing housekeeping synchronization point without lock inversion.
+At this point only cpuset_top_mutex is held, so the full order is
+cpuset_top_mutex -> irq_isolation_mutex -> cpus_read_lock ->
+sparse_irq_lock -> desc->lock.
 
-The CPU offline path keeps the upstream behaviour: an interrupt whose
-request cannot be satisfied is broken to the online CPUs, and the
-isolation filter still applies while that emergency mask is
-programmed.  A CPU which comes back re-evaluates an unmanaged
-interrupt; irq_isolation_restore_affinity() returns true when the
-returning CPU is part of the request and the interrupt is still parked
-on an isolated CPU, outside its request after the -ENOSPC fallback, or
-displaced off the device NUMA node.  This also covers isolation which
-was removed while the interrupt sat outside its requested mask.
+CPU hotplug already funnels its housekeeping update through
+hk_sd_workfn() instead of running it under cpus_write_lock(), so the
+same call covers it without a second entry point.  irq_isolation_update()
+asserts that the CPU hotplug lock is not held and takes one read lock
+itself around the static key update and the reapply walk.
 
-The CPU-online convergence only runs when runtime isolation was active
-at least once; a system which never used it keeps the upstream "leave
-unmanaged interrupts alone" behaviour.
-
-A reapply which runs while the interrupt is suspended is remembered in
-IRQS_ISOLATION_PENDING and replayed from resume_irq() and
-rearm_wake_irq() once IRQS_SUSPENDED is cleared.  The window is real:
-the cpuset housekeeping work runs on system_dfl_wq, which is
-events_unbound without WQ_FREEZABLE, so an update queued around the
-userspace freeze can still execute after dpm_suspend_noirq() has set
-IRQS_SUSPENDED.  The replay is best effort and clears the bit once
-resume runs; a mask which cannot be programmed right away converges on
-the next isolation change or the CPU-online restore.  A user affinity
-request supersedes the pending replay, and free_irq() drops it with the
-last action.
+Document runtime-only filtering, the HK_TYPE_DOMAIN AUTO fallback,
+explicit /proc pins, the unfiltered irq_force_affinity(), the automatic
+placement of irq_set_affinity_and_hint() and irq_set_affinity_auto()
+versus the explicit bare irq_set_affinity(), deferred migration on
+IRQCHIP_MOVE_DEFERRED chips and the -EBUSY pending path, the notifier
+at queue and completion (the completion one only while runtime
+isolation is active), the requested or pending mask it reports versus
+the mask a reverse-map consumer follows with
+irq_copy_programmed_affinity(), the exclusions (per-CPU, managed), the
+IRQF_NOBALANCING scope (an explicit request is replayed unfiltered
+while a default placement is still chosen among housekeeping CPUs), the
+x86-only opt-in today, the threaded IRQ self-migration, and the x86
+fallback which only excludes runtime-isolated CPUs.  Warn that
+irqbalance has to be disabled before the partition is created, because
+stopping it later does not restore the automatic placement of its
+earlier single-CPU /proc pins.  A broad mask written back through
+/proc is still explicit but is filtered as well; only the cross-mask
+fallback to other housekeeping CPUs is lost.  Describe the PREEMPT_RT
+window: the IRQ thread self-migrates before it runs the next handler,
+the wake-up is queued against the old scheduling affinity so the thread
+can be scheduled once on the isolated CPU, and a handler which is
+already running finishes on the old CPU.
 
 Signed-off-by: Kris Pan <kris.pan@intel.com>
 ---
- kernel/irq/cpuhotplug.c | 12 ++++-
- kernel/irq/debugfs.c    |  1 +
- kernel/irq/internals.h  |  9 ++++
- kernel/irq/irqdesc.c    |  1 +
- kernel/irq/isolation.c  | 97 +++++++++++++++++++++++++++++++++++++++++
- kernel/irq/manage.c     | 19 +++++++-
- kernel/irq/pm.c         | 15 +++++++
- 7 files changed, 150 insertions(+), 4 deletions(-)
+ Documentation/admin-guide/cpu-isolation.rst | 102 ++++++++++++++++++++
+ kernel/sched/isolation.c                    |   2 +
+ 2 files changed, 104 insertions(+)
 
-diff --git a/kernel/irq/cpuhotplug.c b/kernel/irq/cpuhotplug.c
-index cd5689e383b00..ee14fc5dd16ff 100644
---- a/kernel/irq/cpuhotplug.c
-+++ b/kernel/irq/cpuhotplug.c
-@@ -208,8 +208,16 @@ static void irq_restore_affinity_of_irq(struct irq_desc *desc, unsigned int cpu)
- 	struct irq_data *data = irq_desc_get_irq_data(desc);
- 	const struct cpumask *affinity = irq_data_get_affinity_mask(data);
+diff --git a/Documentation/admin-guide/cpu-isolation.rst b/Documentation/admin-guide/cpu-isolation.rst
+index b9f13a9286734..df4e9e61e3f3e 100644
+--- a/Documentation/admin-guide/cpu-isolation.rst
++++ b/Documentation/admin-guide/cpu-isolation.rst
+@@ -355,3 +355,105 @@ Some tools may also be useful for higher level analysis:
  
--	if (!irqd_affinity_is_managed(data) || !desc->action ||
--	    !irq_data_get_irq_chip(data) || !cpumask_test_cpu(cpu, affinity))
-+	if (!desc->action || !irq_data_get_irq_chip(data))
-+		return;
+ - cpunoise does something similar to rtla-osnoise but in userspace. It is available
+   at https://git.kernel.org/pub/scm/linux/kernel/git/frederic/cpunoise.git
 +
-+	if (!irqd_affinity_is_managed(data)) {
-+		if (irq_isolation_restore_affinity(desc, cpu))
-+			irq_reapply_affinity(desc, NULL);
-+		return;
-+	}
++Runtime IRQ isolation
++=====================
 +
-+	if (!cpumask_test_cpu(cpu, affinity))
- 		return;
- 
- 	if (irqd_is_managed_and_shutdown(data))
-diff --git a/kernel/irq/debugfs.c b/kernel/irq/debugfs.c
-index 515c01754f1f0..776289a4f91e2 100644
---- a/kernel/irq/debugfs.c
-+++ b/kernel/irq/debugfs.c
-@@ -155,6 +155,7 @@ static const struct irq_bit_descr irqdesc_istates[] = {
- 	BIT_MASK_DESCR(IRQS_SUSPENDED),
- 	BIT_MASK_DESCR(IRQS_NMI),
- 	BIT_MASK_DESCR(IRQS_AFFINITY_AUTO),
-+	BIT_MASK_DESCR(IRQS_ISOLATION_PENDING),
- };
- 
- 
-diff --git a/kernel/irq/internals.h b/kernel/irq/internals.h
-index d2123d140a1c4..2adac3316ea7e 100644
---- a/kernel/irq/internals.h
-+++ b/kernel/irq/internals.h
-@@ -65,6 +65,7 @@ enum {
-  * IRQS_NMI			- irq line is used to deliver NMIs
-  * IRQS_SYSFS			- descriptor has been added to sysfs
-  * IRQS_AFFINITY_AUTO		- affinity placement was chosen automatically
-+ * IRQS_ISOLATION_PENDING	- reapply skipped due to suspend
-  */
- enum {
- 	IRQS_AUTODETECT		= 0x00000001,
-@@ -79,6 +80,7 @@ enum {
- 	IRQS_NMI		= 0x00002000,
- 	IRQS_SYSFS		= 0x00004000,
- 	IRQS_AFFINITY_AUTO	= 0x00008000,
-+	IRQS_ISOLATION_PENDING	= 0x00010000,
- };
- 
- static inline bool irq_affinity_is_auto(struct irq_desc *desc)
-@@ -190,6 +192,7 @@ static inline int irq_setup_affinity(struct irq_desc *desc) { return 0; }
- void irq_reapply_affinity(struct irq_desc *desc, const struct cpumask *changed);
- bool irq_isolation_needs_reapply(struct irq_desc *desc,
- 				 const struct cpumask *changed);
-+bool irq_isolation_restore_affinity(struct irq_desc *desc, unsigned int cpu);
- bool irq_isolation_widen_mask(struct irq_desc *desc,
- 			      const struct cpumask *mask, struct cpumask *out);
- bool irq_isolation_widen_mask_full(struct irq_desc *desc,
-@@ -207,6 +210,12 @@ static inline bool irq_isolation_needs_reapply(struct irq_desc *desc,
- 	return false;
- }
- 
-+static inline bool irq_isolation_restore_affinity(struct irq_desc *desc,
-+						  unsigned int cpu)
-+{
-+	return false;
-+}
++When at least one ``cpuset.cpus.partition=isolated`` partition is active
++at runtime, genirq removes the runtime-isolated CPUs from the affinity
++mask programmed for unmanaged interrupts.  Boot-time
++``isolcpus=domain`` CPUs are not filtered out, preserving existing IRQ
++behavior.  The requested affinity is preserved, so the original mask is
++handed to the irqchip again when runtime isolation is removed.  That
++does not force a re-spread: a single-target IRQ (x86 marks its vector
++IRQs as single-target) whose effective CPU is still in the request
++keeps that CPU, because the x86 vector code does not move an interrupt
++whose current target is still valid.  The re-apply still schedules the
++affinity notification and re-marks the IRQ threads, so a reverse map is
++restored even though the vector stays.  IRQs which were only narrowed
++therefore stay on the housekeeping CPU physically after the partition
++is gone unless a balancer or an explicit affinity write moves them.  An automatic IRQ whose whole request became isolated is
++different: the fallback moved it outside the request, so its current
++CPU is not in the mask and the chip does move it back when the CPU
++returns.  The x86 vector allocator
++likewise excludes only runtime-isolated CPUs from its fallback masks, so
++boot-time ``isolcpus=domain`` fallback targets do not change.  A CPU
++which is both boot-isolated and part of a runtime isolated partition is
++not in the runtime set either (it is computed as
++``HK_TYPE_DOMAIN_BOOT`` minus ``HK_TYPE_DOMAIN``), so its interrupt
++behaviour is unchanged from a kernel without runtime isolation.
 +
- static inline bool irq_isolation_widen_mask(struct irq_desc *desc,
- 					    const struct cpumask *mask,
- 					    struct cpumask *out)
-diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
-index 4f578f8d497fd..7c000241784af 100644
---- a/kernel/irq/irqdesc.c
-+++ b/kernel/irq/irqdesc.c
-@@ -138,6 +138,7 @@ static void desc_set_defaults(unsigned int irq, struct irq_desc *desc, int node,
- 	irq_settings_clr_and_set(desc, ~0, _IRQ_DEFAULT_INIT_FLAGS);
- 	irqd_set(&desc->irq_data, IRQD_IRQ_DISABLED);
- 	irqd_set(&desc->irq_data, IRQD_IRQ_MASKED);
-+	desc->istate &= ~IRQS_ISOLATION_PENDING;
- 	irq_affinity_set_auto(desc);
- 	desc->handle_irq = handle_bad_irq;
- 	desc->depth = 1;
-diff --git a/kernel/irq/isolation.c b/kernel/irq/isolation.c
-index 6307b7508057e..1d65447f38d6c 100644
---- a/kernel/irq/isolation.c
-+++ b/kernel/irq/isolation.c
-@@ -38,6 +38,8 @@ static cpumask_var_t irq_isolation_old;
- static cpumask_var_t irq_isolation_curr;
- static cpumask_var_t irq_isolation_changed;
- static bool irq_isolation_ready;
-+/* Set once a runtime isolated CPU existed, never cleared. */
-+static bool irq_isolation_used;
- 
- bool irq_isolation_active(void)
- {
-@@ -411,6 +413,99 @@ bool irq_isolation_needs_reapply(struct irq_desc *desc,
- 	       !unaffected || needs_restore;
- }
- 
-+/**
-+ * irq_isolation_restore_affinity - Re-evaluate an unmanaged IRQ on CPU online
-+ * @desc:	interrupt descriptor, desc->lock held
-+ * @cpu:	CPU which just came online
-+ *
-+ * An AUTO IRQ may be parked on a runtime-isolated CPU or displaced to a
-+ * remote NUMA node when no local housekeeping CPU was online.  A returning
-+ * CPU may also bring back a request which was filtered away, or complete an
-+ * emergency fallback of the CPU offline path.  Return true when @cpu can
-+ * improve the placement and the caller should reapply the requested
-+ * affinity.
-+ */
-+bool irq_isolation_restore_affinity(struct irq_desc *desc, unsigned int cpu)
-+{
-+	const struct cpumask *affinity = irq_data_get_affinity_mask(&desc->irq_data);
-+	struct irq_data *data = &desc->irq_data;
-+	int node = irq_data_get_node(data);
-+	bool isolated_cpu, trapped;
-+	const struct cpumask *eff;
++Only delivery chips which advertise ``IRQCHIP_AFFINITY_FILTERABLE``
++participate; today that is the x86 APIC vector chip, GICv3/ITS is not
++enabled yet.  Every level between the device and the delivery chip which
++implements ``.irq_set_affinity`` has to be marked either FILTERABLE or
++``IRQCHIP_AFFINITY_PASSTHROUGH``: on x86 those are the IO-APIC, PCI-MSI,
++DMAR/AMDVI, HPET, INTEL-IR, AMD-IR, HYPERV-IR, the Hyper-V PCI MSI
++parents and the UV core domain.  An unmarked level keeps filtering off
++for the whole chain instead of inheriting the capability from its
++parent.  Per-CPU and managed interrupts are never filtered.
++``IRQF_NOBALANCING`` resolves the filter in two steps.  The interrupt is
++activated before the flag is applied, so a default placement still
++starts on a housekeeping CPU; an explicit request which was narrowed
++before ``request_irq()`` is then programmed again, because the filter is
++inert for a non-balancing interrupt.  A driver which pre-marks the
++interrupt with ``irq_set_status_flags(irq, IRQ_NO_BALANCING)`` skips
++both steps.
++Default placement and affinity hints are automatic and fall back to
++online ``HK_TYPE_DOMAIN`` housekeeping CPUs when all requested targets
++are runtime-isolated.  A request made through
++``/proc/irq/N/smp_affinity`` is explicit and remains authoritative; it
++is preserved if all online CPUs in the requested mask are
++runtime-isolated.  ``irq_force_affinity()`` is not filtered at all: it
++bypasses the isolation filter and programs the caller supplied mask
++verbatim.  An in-kernel ``irq_set_affinity()`` call is an explicit
++request and is not redirected.  ``irq_set_affinity_and_hint()`` keeps
++the placement automatic, so a driver which binds a queue after the
++partition became isolated is still evicted; core code which manages an
++affinity on a driver's behalf uses ``irq_set_affinity_auto()``.
 +
-+	lockdep_assert_held(&desc->lock);
++irqbalance must be disabled before the runtime partition is created,
++preferably from boot.  It writes single-CPU ``/proc`` affinity masks
++which are explicit pins, and stopping the balancer later does not
++restore their automatic placement.  An on-demand "stop irqbalance
++before starting the RT container" is therefore not sufficient: either
++disable it from boot or use a userspace balancer which reads
++``cpuset.cpus.isolated``.  Writing a broad mask back through ``/proc``
++also keeps the IRQ away from runtime-isolated CPUs, because the filter
++subtracts them from explicit masks as well.  The mask stays explicit
++though: if every online CPU in it is isolated, the IRQ cannot fall back
++to other housekeeping CPUs.  Otherwise the earlier ``/proc`` writes
++keep the IRQs pinned to CPUs which later become isolated.
 +
-+	if (!irq_isolation_can_filter(data) || !irqd_can_balance(data) ||
-+	    irqd_affinity_is_managed(data))
-+		return false;
++This is best-effort avoidance, not a hard guarantee
++that no interrupt can ever target an isolated CPU.
 +
-+	eff = irq_data_get_effective_affinity_mask(data);
-+	/*
-+	 * A chip which does not report its programming cannot be reasoned
-+	 * about; do not rebind on every CPU online event.
-+	 */
-+	if (cpumask_empty(eff))
-+		return false;
++A chip which sets ``IRQCHIP_MOVE_DEFERRED`` cannot program a mask in
++process context.  The x86 APIC vector code does not set the flag, but
++returns ``-EBUSY`` while a previous move is still in flight; the old
++vector is then cleaned up by the next interrupt.  In both cases the
++core queues the requested mask and programs it from interrupt context.
++The affinity notification is sent when the move is queued and again
++when the pending mask has been programmed; the second one only runs
++while runtime isolation is active.  The notifier reports the requested
++mask (or the pending request).  A consumer which spreads work over
++several CPUs uses the mask the core asks the chip to program,
++``irq_copy_programmed_affinity()``: the request minus the
++runtime-isolated CPUs, or the automatic relocation.
++On ``CONFIG_PREEMPT_RT`` most handlers are forced to threaded context.
++The IRQ thread follows the requested affinity through the existing
++``IRQTF_AFFINITY`` lazy update:
++it processes the flag at the top of its wait loop and blocks in
++``set_cpus_allowed_ptr()`` until it has been moved, so an idle thread
++runs its next handler on a housekeeping CPU.  A deferred hardware
++move marks the IRQ threads as soon as the move is queued, so an
++awakened thread escapes before the hardware move completes.  The
++wake-up itself is queued against the old scheduling affinity, so the
++thread can still be scheduled once on the isolated CPU before it
++migrates; the migration itself completes before the next handler runs.
++A handler which is already running when the affinity changes finishes
++on the old isolated CPU.
++Keep latency-critical RT tasks at a higher real-time priority than the
++threaded IRQ default (``SCHED_FIFO`` 50), or let the device settle
++before entering the critical loop.  Adding a housekeeping CPU to such a
++task's affinity is not an option inside an isolated cpuset partition.
+diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
+index 418579766a364..1539d6ecd4ffb 100644
+--- a/kernel/sched/isolation.c
++++ b/kernel/sched/isolation.c
+@@ -201,6 +201,8 @@ int housekeeping_update(struct cpumask *isol_mask)
+ 	err = kthreads_update_housekeeping();
+ 	WARN_ON_ONCE(err < 0);
+ 
++	irq_isolation_update();
 +
-+	if (!irq_isolation_active()) {
-+		/*
-+		 * Isolation is gone, but a CPU offline may have parked the
-+		 * interrupt outside its requested mask through the -ENOSPC
-+		 * emergency fallback.  Nothing else reprograms an unmanaged
-+		 * IRQ when a CPU comes online, so converge here.
-+		 *
-+		 * Only do that on a system which used runtime isolation at
-+		 * least once.  A pristine system keeps the upstream "leave
-+		 * unmanaged interrupts alone" behaviour, even when the
-+		 * vector fallback placed one outside its request.
-+		 */
-+		if (!READ_ONCE(irq_isolation_used))
-+			return false;
-+		return cpumask_test_cpu(cpu, affinity) &&
-+		       !cpumask_intersects(eff, affinity);
-+	}
-+
-+	rcu_read_lock();
-+	isolated_cpu = housekeeping_runtime_isolated_cpu(cpu);
-+	if (isolated_cpu) {
-+		/*
-+		 * A CPU which just entered an isolated partition cannot
-+		 * improve any placement; the filter would only remove it
-+		 * again.  Return before the NUMA and request checks so that
-+		 * the caller does not program the chip and notify for
-+		 * nothing.
-+		 */
-+		rcu_read_unlock();
-+		return false;
-+	}
-+	trapped = housekeeping_runtime_isolated_intersects(eff);
-+	rcu_read_unlock();
-+
-+	if (!cpumask_test_cpu(cpu, affinity)) {
-+		/*
-+		 * Do not redirect an explicit mask which does not contain
-+		 * the new CPU.  An AUTO fallback, however, may still be
-+		 * parked on a runtime-isolated CPU or on a remote NUMA
-+		 * node.  Only a request which wants the device node counts
-+		 * as displaced; a queue which was hinted onto another node
-+		 * is already where it belongs.
-+		 */
-+		return irq_affinity_is_auto(desc) &&
-+		       (trapped ||
-+			(node != NUMA_NO_NODE && cpu_to_node(cpu) == node &&
-+			 cpumask_intersects(affinity, cpumask_of_node(node)) &&
-+			 !cpumask_intersects(eff, cpumask_of_node(node))));
-+	}
-+
-+	/*
-+	 * The CPU is back in the requested mask.  Reapply only if the IRQ
-+	 * is still parked on an isolated CPU or its effective mask no
-+	 * longer intersects the request; avoid rebinding every unmanaged
-+	 * IRQ on each CPU online event.
-+	 */
-+	return trapped || !cpumask_intersects(eff, affinity);
-+}
-+
- static void irq_isolation_reapply_all(const struct cpumask *changed)
- {
- 	unsigned int irq;
-@@ -499,6 +594,8 @@ void irq_isolation_update(void)
- 	housekeeping_runtime_isolated(irq_isolation_curr);
- 	rcu_read_unlock();
- 	active = !cpumask_empty(irq_isolation_curr);
-+	if (active)
-+		WRITE_ONCE(irq_isolation_used, true);
+ 	kfree(old);
  
- 	if (cpumask_equal(irq_isolation_old, irq_isolation_curr))
- 		return;
-diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-index 6e6fdae14bb07..06bfaaa9d6b23 100644
---- a/kernel/irq/manage.c
-+++ b/kernel/irq/manage.c
-@@ -231,7 +231,8 @@ static inline void irq_validate_effective_affinity(struct irq_data *data) { }
- 
- static DEFINE_PER_CPU(struct cpumask, __tmp_mask);
- 
--int irq_do_set_affinity(struct irq_data *data, const struct cpumask *mask, bool force)
-+int irq_do_set_affinity(struct irq_data *data, const struct cpumask *mask,
-+			bool force)
- {
- 	struct cpumask *tmp_mask = this_cpu_ptr(&__tmp_mask);
- 	struct irq_desc *desc = irq_data_to_desc(data);
-@@ -386,8 +387,11 @@ void irq_reapply_affinity(struct irq_desc *desc, const struct cpumask *changed)
- 	if (changed && !irq_isolation_needs_reapply(desc, changed))
- 		return;
- 
--	if (desc->istate & IRQS_SUSPENDED)
-+	if (desc->istate & IRQS_SUSPENDED) {
-+		desc->istate |= IRQS_ISOLATION_PENDING;
- 		return;
-+	}
-+	desc->istate &= ~IRQS_ISOLATION_PENDING;
- 
- 	if (irq_can_move_pcntxt(data)) {
- 		int ret;
-@@ -493,6 +497,11 @@ int irq_set_affinity_locked(struct irq_data *data, const struct cpumask *mask,
- 	if (irq_set_affinity_deactivated(data, mask))
- 		return 0;
- 
-+	/*
-+	 * A replay which was skipped because the IRQ was suspended is
-+	 * superseded by this request.  The notifier is scheduled below.
-+	 */
-+	desc->istate &= ~IRQS_ISOLATION_PENDING;
- 	if (irq_can_move_pcntxt(data) && !irqd_is_setaffinity_pending(data)) {
- 		ret = irq_try_set_affinity(data, mask, force);
- 	} else {
-@@ -2171,6 +2180,12 @@ static struct irqaction *__free_irq(struct irq_desc *desc, void *dev_id)
- 	/* If this was the last handler, shut down the IRQ line: */
- 	if (!desc->action) {
- 		irq_settings_clr_disable_unlazy(desc);
-+		/*
-+		 * AUTO and IRQD_AFFINITY_SET describe the current placement
-+		 * and must survive close/reopen.  Only the per-request
-+		 * isolation replay state is cleared here.
-+		 */
-+		desc->istate &= ~IRQS_ISOLATION_PENDING;
- 		/* Only shutdown. Deactivate after synchronize_hardirq() */
- 		irq_shutdown(desc);
- 	}
-diff --git a/kernel/irq/pm.c b/kernel/irq/pm.c
-index 99ff65466d871..63b59e610f4af 100644
---- a/kernel/irq/pm.c
-+++ b/kernel/irq/pm.c
-@@ -170,6 +170,16 @@ static void resume_irq(struct irq_desc *desc)
- 	irq_state_set_masked(desc);
- resume:
- 	desc->istate &= ~IRQS_SUSPENDED;
-+	if (desc->istate & IRQS_ISOLATION_PENDING) {
-+		desc->istate &= ~IRQS_ISOLATION_PENDING;
-+		/*
-+		 * Best effort: a replay which cannot program the mask now
-+		 * is retried by the next isolation change or by the CPU
-+		 * online restore, so do not keep the bit set on an
-+		 * interrupt which is no longer suspended.
-+		 */
-+		irq_reapply_affinity(desc, NULL);
-+	}
- 	__enable_irq(desc);
- }
- 
-@@ -204,6 +214,11 @@ void rearm_wake_irq(unsigned int irq)
- 			return;
- 
- 		desc->istate &= ~IRQS_SUSPENDED;
-+		if (desc->istate & IRQS_ISOLATION_PENDING) {
-+			desc->istate &= ~IRQS_ISOLATION_PENDING;
-+			/* Best effort, see resume_irq(). */
-+			irq_reapply_affinity(desc, NULL);
-+		}
- 		irqd_set(&desc->irq_data, IRQD_WAKEUP_ARMED);
- 		__enable_irq(desc);
- 	}
+ 	return 0;
 -- 
 2.43.0
 
