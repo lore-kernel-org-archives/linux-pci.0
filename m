@@ -1,56 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054084;
-	b=WW0GLegXbQ8N7cqngQkuP4URsW0sW5r6ukzol1+FrHEVLPatjFjn82iYQ2qJVdC46CYj
-	 rUXOLaGR7sfZL6wReWf/5Vf+apcCNt5AJ1a3aFXKIJtqM1Od9HP6Pxzt970ZfhncA2HMb
-	 EJ0h55c5tPBl233NDixxL5o3q4LBI1YZtk27C53607YFwgXiY7HGz6qZIzAUNCPvjjZ1Z
-	 k67zDyZLu9WgSHN8w45SMi0WydztRYfhI0HW4zwQiBskBFhECb6CDEkeci+yIYQ957gML
-	 fsgqtLiQTgZvELAGpT4OEDRfjDAy14Y82t+t/4d2hGuDkCqm9gDn6ZBFTb3SFTDmGxA==
+	t=1796054501;
+	b=WZA8hFACrUDbMhvhd/SdwTym628OBSLGBcJbwhLkLXB5hZrnSPa31FUs7auflkJbVXq4
+	 jAUt6M+qH7gev3SrUeD3/3f+ZHyVRaVWSLaDRP7nBDOg4PL2Hdpywo6GGsijdTrH96Ifu
+	 8GGgAV4SaM0qDtL/XtSH1fE9DDctu0R54mDvdlwbBEzLaJdU2xd8Ke7rfEFSSsHgw7i7a
+	 c4l54RtQuvCDRlyK6miWduB3wuvYJ7V+Hx6vRqvwMbXQrMPJuwid4sMcNNPVBFD+XK4iz
+	 c8QSzbk0NfDbmoyr7rUeEoRMPpBlcwDBipK8g+cog0Badhq7VP+rcywnp09+x1q5hPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054084;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3uLWKSPu0AYn/+TH/Tdhid1MaUy1UAde2A0qCpULLzk=;
-	b=4TRzIprwdMW+q5346TdwKMnlAkuWrbKxJsaGQV2Y4zx3k44I/WUVvV+CtTOo3VzEY/xO
-	 D126k418VOvEKumy+jyNBqW5EFQQvVdWHau5Ge4Jm+4VWhY8srSGfrTQZoB368RMIeKu5
-	 eO0BDA6vgzjqHyUtJG88PfFvxOgVtFA97jMGD3Zk6S+x8xv0zYgcSTzG1lves3gKRHy73
-	 j92KwQHfeLWsQ2SWHz895TLpO1lnV7uJ2x0bwugZqzkohzEsP2CQ+Sg+z9CE/zTapHV+i
-	 Olnlp/wyX3HNstzLoc8ajlTzaKj9wIFiO2z4ZKqcetw5HHxkKQvjySOKbqdKOxxDeXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054501;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Y23G1/RdMw4AjNREAGRIXbO+HEYvr7Hv/7mTHscElFY=;
+	b=LqHyW30GocHGCCJ8u7zw27FmVgtNlNAE9M3ZfBbgOvTNIeSobPjWzSQSBKpjpf2DsEKd
+	 pwtra3yHeibIPxyNneXwuaNpyKErzR9K1XH/Tynp6scbyl+jFhenf4mNPsnDJ0KJDe+re
+	 m0Z3c2ijDI+YTU6l9UWv/PKbCIC8jel51fnq2S+TJCCyQL/y7r2WhvAGUCMSJMCTLiZmD
+	 8addHyoez3g7GXD+VwweMpLfWfTGEI38lhPVbsRGa47Dfup24Dgk/PUybQ4HnyujlkDw4
+	 W29p3umOs6qF9WbkzQhooZKu7ryDg3Uvxwg6Q5XvnvWMIT8lyWHi/RVhgA+xtD6SvgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzPx5HFK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjVhrSw2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19E9606A331
-	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 15:54:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932A2606A32A;
+	Mon, 30 Nov 2026 16:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KzPx5HFK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5681F000C1;
-	Mon, 30 Nov 2026 15:54:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjVhrSw2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28851F0089C;
+	Mon, 30 Nov 2026 16:01:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054084;
-	bh=3uLWKSPu0AYn/+TH/Tdhid1MaUy1UAde2A0qCpULLzk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KzPx5HFKbK2s7DAx96f+KwHWXObuFiK0C3XPCZjitGSZayYqq1FnmSNxFfXTY5hKy
-	 CeADqhWdjccABRqng3YVcgm/x8HOQ4Lo4q80oWi4iRYE7DT24JDiSEjBcvGNX3n4H/
-	 sP3xzHRbDS0xe86KBy70NXHBksaGDDT11zgOdpwjLhAp4ZaHQAX8jDrqEs60y+CgK+
-	 f08b2cEx8fFBaXp4Sxkn+MSu6BCo1ihjFC5fveImtt5TNGHK8yUGE2eLzUcRDb3FI9
-	 7LJDnX15ruNuk7ujf1C8J+B1+86lbmJ3pUFC5wn7QVzYQsFvqxEHP0hQz2MHub7QUe
-	 hVcTfS2GHU07A==
-Message-ID: <sashiko-outbox-241520@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI: Quirk devices with broken MRRS function under
- PCIE_BUS_PERFORMANCE mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Feng Tang" <feng.tang@linux.alibaba.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
-References: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 15:54:40 +0000
+	s=k20260515; t=1796054501;
+	bh=Y23G1/RdMw4AjNREAGRIXbO+HEYvr7Hv/7mTHscElFY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=VjVhrSw2LHgaMmzzLHx37gVDzrM6TGNCxJxWQp4AJYKu0sLy0Mn+GESqMX85HorAR
+	 Y4w8WlSvGAYKbSqBoXmYKyrgpfp0Q7ruTb9U3lPKGOWBmehNAaMAUNOvDPohi69lMu
+	 WZjtkunHXqEEO5UNWrVOgefiKFV48NAVItZgybVzNXsZ4F9yqG1bJxx7hoxjLicvKq
+	 eOvYYhr9pGOTk0npUwgPN7O9X4a+uO2l6/rl/TZOD+E3db9kC1f0J/UNs8ZgRBds2/
+	 KVq3mYHFi93b70KRb2P3ucTuv3zF0K4ZxL3cbaE7prrPfGmKLtYb++oq3Uj3qELYU0
+	 bS0gfoWJuHzTw==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7B7BC198003A;
+	Mon, 30 Nov 2026 11:01:37 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 11:01:37 -0500
+X-ME-Sender: <xms:4J0Na3n93u61s1J8oZVP4uweZkzz4hLkNgBQbmlr2BVqAabNLWjnEg>
+    <xme:4J0Na8ULCvAov2wdSV3aNaA-UQoyVNtgJ8SuYn16V1gQX6qqGefETze_ssoeESKDP
+    ADfG4k7tnjkz63_RmY2Yc13gehoy5ZRrvA_snrjMRmD5PM4yfYraXU>
+X-ME-Received: <xmr:4J0NayNghS5pqRkAN02EMfEuLBqIv4XGDpExxSbkJ4J2XjNQplgrjOfgC5SE83hvFWnA>
+X-ME-Proxy-Cause: dmFkZTEUCFZhnuNVtlXYWR4kIDVgUnKNmT+rvB0Ada0KSZLdnDDLnZD5ZvK5kkyL3ARWhi
+    VpbW82r4iyrotGW+CMBicqyR+/6JF02Wt5u7LxK4vuvxLQcfso9wAfey9j3u7UMGbgJpdB
+    oapUGRsSevy9w8Qhr/xyWz9/ya7WuW20B8P0MEwer3G/IoD2+2FI321w5lRcmIZ+3p5+9Z
+    6oSsi71Y1t02wJxUIkx0rER+6YHY6xo7XvGrk3VBoxRq8dz24zgJrfJ0P0IjkDYdSjHgcw
+    N6ezSzdj+h3ux6pPFzodoEskfweRgeAvev++JteVE3Hp/N7Rgz9W370wC7xYMtJYsg5MQQ
+    Sd4KxLH8w3rEWZbGOLF3+SJgaPHpEVyVmsW+zPepPzRaYAYRCliF3FGfuJljF/Huidjm0y
+    W3kCQIpjkBiadjlT3UVf8Abz0z8AraiJLEDaTo1R5G/8MrXH5lrN813PQaM4alb9gb7Vvq
+    aNAdoI1AkpKTA12EpPnULSZSTn94zXnG+BaE90UCAMUknCvBC+//ZhgIyUjhlnlGysnGSG
+    p601SSM3x/k5KrVZEhjOWtUv6hz0Ibi5KsjqEo29GpCnzBO6aLccuElafjZdhnwJLFmBiu
+    gCFqjI/jq+miCaTAsxSiBJyliezwT8S5bPvq094wPMuG0hxA7B4WRN3GTiSw
+X-ME-Proxy: <xmx:4Z0Na_EKX0Et2s-snqN2yRBWWrBKcKk3_k9ryBzG5mHYiE1ACfpgIg>
+    <xmx:4Z0Naz2GbwWHXVsa6i6NE7QpuJgU3J1E2SQwOv5C8MTbqIXajCZNoQ>
+    <xmx:4Z0Na3MM97LJaRdlW7ROlb7eBMytkPzD99JOBW05WNGZou5R3-nk5g>
+    <xmx:4Z0Na7KoFKwyUIY_xCeCGBzoJsNPZKV1MD7VcA7Plxt0Eagfp0O3Gg>
+    <xmx:4Z0NawahIbKcpKAbpRDpf2-fh_hxjai0ybSo8CL-l2AqNhwY58fYVVuW>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 11:01:31 -0500 (EST)
+Message-ID: <fddd036f-d65e-468e-8092-07cc5c74d606@kernel.org>
+Date: Mon, 30 Nov 2026 17:01:30 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,118 +78,36 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] gpu: nova-core: gsp: fix the PCI location sent to
+ GSP-RM
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Bjorn Helgaas <bhelgaas@google.com>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Alistair Popple <apopple@nvidia.com>, John Hubbard <jhubbard@nvidia.com>,
+ Timur Tabi <ttabi@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>,
+ Zhi Wang <zhiw@nvidia.com>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, nova-gpu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org
+References: <20261130-nova-gsp-dbd-v2-0-63473d4c2bce@nvidia.com>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261130-nova-gsp-dbd-v2-0-63473d4c2bce@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI: pcie_find_sbmps() ignores smaller MPSS on intermediate
-  bridges
---
+On 11/30/26 2:59 PM, Alexandre Courbot wrote:
+>       rust: bitfield: add missing doccomments for associated constants
+>       rust: pci: return a bitfield type for dev_id
+>       gpu: nova-core: gsp: send the PCI domain, bus and device to GSP-RM
 
-commit 71fbc43c3b824c6971cd3594dc63449905c21a34
-Author: Feng Tang <feng.tang@linux.alibaba.com>
-
-PCI: Quirk devices with broken MRRS function under PCIE_BUS_PERFORMANCE mode
-
-This commit adds a quirk flag for PCIe devices that issue read requests
-exceeding their configured MRRS, and clamps the upstream Root Port's MPS
-and MRRS to the smallest MPSS among broken devices under it when running
-in PCIE_BUS_PERFORMANCE mode.
-
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 2e84fc3d5df96..6e4b78b156f17 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -3041,6 +3041,23 @@ static int pcie_bus_configure_set(struct pci_dev *=
-dev, void *data)
->  	return 0;
->  }
-> =20
-> +/*
-> + * Find the smallest mps of devices with broken MRRS function
-> + * under a Root Port, if they exist
-> + */
-> +static int pcie_find_sbmps(struct pci_dev *dev, void *data)
-> +{
-> +	u8 *sbmps =3D data;
-> +
-> +	if (!pci_is_pcie(dev))
-> +		return 0;
-> +
-> +	if (dev->broken_mrrs && *sbmps > dev->pcie_mpss)
-> +		*sbmps =3D dev->pcie_mpss;
-> +
-> +	return 0;
-> +}
-> +
->  /*
->   * pcie_bus_configure_settings() requires that pci_walk_bus work in a to=
-p-down,
->   * parents then children fashion.  If this changes, then this code will =
-not
-> @@ -3049,11 +3066,12 @@ static int pcie_bus_configure_set(struct pci_dev =
-*dev, void *data)
->  void pcie_bus_configure_settings(struct pci_bus *bus)
->  {
->  	u8 smpss =3D 0;
-> +	struct pci_dev *bridge =3D bus->self;
-> =20
-> -	if (!bus->self)
-> +	if (!bridge)
->  		return;
-> =20
-> -	if (!pci_is_pcie(bus->self))
-> +	if (!pci_is_pcie(bridge))
->  		return;
-> =20
->  	/*
-> @@ -3065,13 +3083,39 @@ void pcie_bus_configure_settings(struct pci_bus *=
-bus)
->  		smpss =3D 0;
-> =20
->  	if (pcie_bus_config =3D=3D PCIE_BUS_SAFE) {
-> -		smpss =3D bus->self->pcie_mpss;
-> +		smpss =3D bridge->pcie_mpss;
-> =20
-> -		pcie_find_smpss(bus->self, &smpss);
-> +		pcie_find_smpss(bridge, &smpss);
->  		pci_walk_bus(bus, pcie_find_smpss, &smpss);
->  	}
-> =20
-> -	pcie_bus_configure_set(bus->self, &smpss);
-> +	if (pcie_bus_config =3D=3D PCIE_BUS_PERFORMANCE &&
-> +	    pci_pcie_type(bridge) =3D=3D PCI_EXP_TYPE_ROOT_PORT) {
-> +		u8 sbmps =3D bridge->pcie_mpss;
-> +
-> +		/*
-> +		 * There are devices with broken MRRS function, that they issue
-> +		 * Memory Read Requests with length larger than their MRRS, and
-> +		 * the corresponding Root Port may return CplD packet with
-> +		 * length larger than device's MPS, triggering "Malformed TLP"
-> +		 * AER error.
-> +		 *
-> +		 * Limit Root Port's MPS/MRRS down to the smallest mps of all
-> +		 * broken devices under it to avoid such issue.
-> +		 */
-> +		pci_walk_bus(bus, pcie_find_sbmps, &sbmps);
-
-[Severity: Medium]
-Does pcie_find_sbmps() leave the Root Port's MPS larger than the
-endpoint's effective MPS when a broken_mrrs device sits behind an
-intermediate switch or bridge with a smaller pcie_mpss?
-
-pcie_find_sbmps() only checks dev->pcie_mpss on the broken_mrrs endpoint
-itself, whereas the subsequent top-down walk in pcie_write_mps() clamps
-each device's MPS to min(mps, pcie_get_mps(dev->bus->self)).  If a Root
-Port supports 512B, an intermediate switch supports 128B, and the
-broken_mrrs endpoint supports 256B, the Root Port is set to 256B while
-the switch and endpoint are clamped to 128B, so the Root Port can still
-return 256B CplD packets that trigger Malformed TLP errors.
-
-Also, gating this block on pci_pcie_type(bridge) =3D=3D PCI_EXP_TYPE_ROOT_P=
-ORT
-skips the clamp completely when pcie_bus_configure_settings() is called
-during hotplug below a switch downstream port.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130154317.6901=
-2-1-feng.tang@linux.alibaba.com?part=3D1
+Reviewed-by: Danilo Krummrich <dakr@kernel.org>
