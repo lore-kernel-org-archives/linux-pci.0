@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070606;
-	b=sTydUX0GaKPiXLIcztsi71FBZx3QFMjGQDeF0gvq92bb8Qp8WIHsXqZfzI/QBvBusKCq
-	 trTyS7SmTGVg6XpQVC3wRTfCgL8HkO8b8KlIzYLBPI3QHXFoONguN9omMmJS5A3V9VjY0
-	 WKuXhsP6ryiBZlMWsjiXwBTX8NGzWTnF5pmBPgvsHKnRpFdaUiSBddzNZvJVIxSQxIyeR
-	 35MVAIcIloy/12lHPZb/rxzpK4MPKeKLS2N7/Qh4st220kP3cqGSJuv2VIHNb2PQHL21N
-	 FG4OBtHISl58G0wU54BRwzm1504tCoq9UAlkKddIGQD3fakRlW4v9dOsj3jSj3C6p4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070606;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cl7LvcgBOTXSeXKgOWuNNDHfqstrKox9kzUMuc2zoFM=;
-	b=XAwAGjBtOGmeYqPFyBRu9QiQQ+4v1mmGu4XjRXklqMQvRrl/aG/DqFmGgyrp/ZxWdmdm
-	 c4pe5FuPjrPb6k4SYDrIWHthTelVYMnJ8cz1LWp9LGcdXcKevK9jK1wHPe4PGeTEZjzOe
-	 Y5isJOb+LOgtyG26jNWvwNNf62kzpobfD7HBq67s36D93wfut8CQfUty2XOAtyHu1oiXU
-	 6PJkmuCCsuU0s3mAQjlT/O6pAaPqSvi1S1C0xe2NK4rOebiQoKo5Mdyh/iz7mAo1N5ZBw
-	 b51TvQqe5seZ0Yr66q7QfGudOd7jc3PL6HUh0vplyPt/g9tKtZjGchxiGslJT+Wu66A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+UMIZ0E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796070857;
+	b=fCnuhYpEPuQu/T1o8+d/oFfmQ7UACkzkyFjKtNRk3SsBAKQT+ZupEaUjd3r5SWN5PPy+
+	 TVIXvmRxsa4izOumLJLzw8AqA5c1Od1UJXkCLQczdAxWnTkrRsgED0cXCHEfWr+06pdwq
+	 zRMH86FW4P5WuEqYIG7t1KZJSP2E88OVp3oMiptnlaxmzUnQYtDy7x/aILga3bhxUQ+jt
+	 Bdr7bKyYgaWxWVi+GZ0ndqexnnZxc3DiAHglp9z9R1MMlSzO+mQe741lXuu48Xf6F2DyK
+	 yC/hEejLxK4OnslzyWtMOp705BU5Eah+DqhBCLgprSTw4TNca3vo66IFc64NGHLGpLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070857;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
+	b=ek7Vu1Ty6/GvlaqMxLa+e/OJKzzhLhqTKq6Hq2V0LE5w+YY5MbDj1/k5x4Pic1U78RCD
+	 +Ok156ggPgHYDlZj6UkwC3JA78T0QWe8bFfVfwko+TFTdvbHtdH3VIvlI9HMX3NQt2Yxz
+	 VioT/F9ccg1ON6/Vf4vGsaCgoJcgoj8AHnnZ97WRutM6xJ7p0srOBQ4gRZzYyNoxcB2zA
+	 1mzI2DR7kb2+kimejmmLNZAwpwDp9uy0HKtCzr7gH9zNXgqxh8iX5Uc02Ul69wSt0W7at
+	 f5WpXh++8jZsioMLKZEmMQjbNekCGCpKob1eiwkgNDU1+KWew96t2es0G/3dShKvsfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHqx4m9+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316B0606A327;
-	Mon, 30 Nov 2026 20:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A544606A31A
+	for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 20:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A544606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+UMIZ0E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6841F00897;
-	Mon, 30 Nov 2026 20:30:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070605;
-	bh=cl7LvcgBOTXSeXKgOWuNNDHfqstrKox9kzUMuc2zoFM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Y+UMIZ0E3U/MI7wNAQ4aB/VHNzJStGwLlg7UzCKy+G1LPOZ9Qc+O6H8kNd2eLVO4o
-	 WNXX2PFB8VFqey45Bd9iHrVeb0q0GxkNGo6GyO8/tjzte1Q+eC5gvtCjkhyMZiKw8V
-	 8g4wMedh5ztqjQxL7LvQS8slBC11sgDqLOLXsf7+bCexeqAP25e5M1wSyuBsaF5vCu
-	 YLcqyqKkntcjmOJ8njxgD/MZ1pdouFyKLoVRA+dU2BJ2XM2VhoN+g8KDucNagyFRQI
-	 nDXuoVG1juaY08pfNJfWGmDtzlEoqXTWgYnzNng8I+XbUnTCf06qiTJNb5nXY7rpbq
-	 EKimrQemvB3ZA==
-Date: Mon, 30 Nov 2026 14:30:04 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Moritz Hiller <m.hiller@pc-heini.de>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] nvme-pci: wait for MMIO to come back after resume from
- suspend
-Message-ID: <20261130203004.GA356922@bhelgaas>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VHqx4m9+
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67db1f6f50eso11468797d50.0
+        for <linux-pci@vger.kernel.org>; Mon, 30 Nov 2026 12:34:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796070856; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BFgnxNSDs9z8Tl9jD09zwHHdjmrph9KgjSWlcMK4iKT9dkI9sglUhNgRi00DXsPT+X
+         nrUAe8hK836UicIvqTVqdVoH570Xlj1FRGJF7dGXYTliy46bVbFzNDBR2dSPJVSzSgAy
+         B2HLjMDvFvhhP/DH2cYOhXbH5lbMO7V/sFSXh1hMhnuHHQZZyKav4NO4hKmsL9pqTXLK
+         7mekX+QD+eC18cXIxqhuI6OVNHJKDT/cOvBG+Hkx4qAYDwOs0UfxLzakA5Iga/zPN/j+
+         J08a6t+x0gI/gP3XS83bceil63FjhiWckWr+67/tW7UGKEkAnGTWdsvgCzdmQcyU+9UH
+         7g8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
+        fh=EqJKzqZZWyjOY44eDiayT1QnFY7dI5tX/qJ1h0msYn0=;
+        b=iHkWX9rjCFnEyVMZxGgviRqDWe/h6qb3hMmxXG+s/2aImO/ruRuCTpuFZj0XvNuedH
+         MVNR9POm9xIxHy1QV9de3N7TY8fZh01jxCseZ9L6TqGbJgH/IFw34J7KGFMh953OyITh
+         MtKwtI2ND/OJd25MsShS1gr82jM9rEOD1odJ5Rzlv/NbLTbVQN4B4hR0ZTxgbW9YSGzX
+         vrt7WsJWItNXFWmshXdlkBBXcbNXbIgkQNSoN8fgI04tWJuv7HeuF1AOiNifuvbMidmS
+         TzNC/FeIiFh+dzGZapGK8GBUKqK0fKCSIV6Riu5BW231En+pHKF3KC1J5Yn0IAVAOmzs
+         ZlKw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796070856; x=1796675656; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
+        b=VHqx4m9+mu63L/gNFhJ3XqykZ84rdjH9nJR8npwSz7MbnanxU553mtZYQl/xkXYFld
+         kF5h/z3YAUtjQP9Q/H2vRU6c/Gb62vaXEzAv6F0U6GY8qxffYDxRY3py1Z2xhUYCAYsC
+         eEwd7cTJkT7iYQUjX8SNSg5PjuvCwRtYxQNMp/NthqqpRcuPbaozr7vxYHWD7DbWqSis
+         rigieELGRruzviJMuumPDkPcmMO7jqNUuqLFV74u9W/i73IBSQFKNZk3o6gvK38oje9/
+         i0gHg8SFQMDZl6ri0yXPa5y+31TKzNir9IsaKppM2Ysky+ADuoWUAj9oFVgHpu2pgixx
+         AZXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796070856; x=1796675656;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
+        b=SIzHugLkv5C/VK2sFj5R4D5UHi6ne1JlUj3GQGaBEWcKao4BlUA6kzaiOe29V5PlHM
+         c/kLJ89Kx9MVvtbrgT71hsnObMToHvpQ1AF3qnS8030/vkO7WPdiAfqOPiOVisxk/CVK
+         COYI+cQ80yGBNZZBtsU8KxNvWy+T2Ma0CEtAXrLsK3//rhn+ET2ea0BxVmcM2oquMhKb
+         xp63JX8dUuIzPIXDyxiIoY0pZd1yBc6iDDtwEM60P4lE3joZXNM14EpuR1644vCPrA28
+         IPaJaHcU6mu3rEuHl14PGI4H0emsCc87jHGC9nCQL31+4OOj47lTbGkUq+avwX8AyYPP
+         u5qw==
+X-Forwarded-Encrypted: i=1; AL+hErENIfcYqJR5VYffEijRHW9iOep9khfocStsQMndXgFH1fTqr7l8ObIkPhAjExomrc9vynFNf6645Vs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/no7wbIXv5K14SBjDKirSwIt9NQgUtzpx+yFl2ZtgfulaHQ7uR
+	JEp60S6RaPHbP75FwEvY+BFKYrBanm461V1yeJ2xDHGpLu2Zkl0wU447ATmh5jndflcGx93No9H
+	o1P445lypsTPOhj/QuuyPhI0MRY9OYu0=
+X-Gm-Gg: AZFdTZfcQDyBKynDz2yjakp8ReRCy55W+evo1kzUzJRVieGuBEtoMl/ZkeZXC+mGzcG
+	70EtsysE6Olm5lwatIF9kRag/JYncNsVhGgPziPZ/hOmb78fM9DpZjLH5R95/G4BIakGxE2wjPA
+	5rRASWpGzdiWvFwXaNdld0egr0u1Gf2Gv3ZAa1mPD1yGXdkZRYssJKomc9BHx/YNwVEg1cjN+fF
+	j2Tfo3KHD3B6Uz+oh5XGQp5d2HPg4baZS2DtqXLdP8DdncyUTXiJ9t4PA73743VZLJXt0j8UMOZ
+	0pnzOKkXtKr1aYuI1l+x24KxRa/qeknY2OXMjxD+vEkA94EriS3X/4rZCs7+gJ5zeqvOZanPRNT
+	lMR2FJftRv+nbQ+XGUdYNFveD6YwoKKwwhAy7K2GzPRW8qQErUMIOctvXxxXjvlXJGME=
+X-Received: by 2002:a05:690e:4511:20b0:671:26c4:3ac6 with SMTP id
+ 956f58d0204a3-67df43fbb7fmr10043610d50.37.1796070855473; Mon, 30 Nov 2026
+ 12:34:15 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,150 +104,94 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127104637.219891-1-m.hiller@pc-heini.de>
+References: <20261127101915.1348807-1-a.s.protopopov@gmail.com> <20261130195911.GA249424@bhelgaas>
+In-Reply-To: <20261130195911.GA249424@bhelgaas>
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+Date: Mon, 30 Nov 2026 21:34:00 +0100
+X-Gm-Features: Aa3M54oRN6C0kjcWE1hHFLcYho2QDWANRvgyKxHbUdUEY51_KpbVLyyjtURDuAY
+Message-ID: <CAGn_itz0tqcGeSwLE_4QnH1WcgPwXACzjucSG774j9p+tpZ0mA@mail.gmail.com>
+Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Rob Herring <robh@kernel.org>, Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
+	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>, 
+	Ye Zhang <ye.zhang@rock-chips.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 11:46:21AM +0100, Moritz Hiller wrote:
-> On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
-> attached directly to a CPU root port, the root NVMe drive sporadically
-> does not come back after resume from S3 (roughly 5-10% of resumes):
-> 
->   nvme nvme0: Disabling device after reset failure: -19
-> 
-> The single readl() of CSTS in nvme_pci_enable() returns all-ones about
-> 200 ms after resume. At that point config space answers, the link is
-> up, the device is in D0 and there are no AER errors. The controller is
-> not dead, it just needs a few hundred milliseconds longer before its
-> MMIO space responds.
-> 
-> The platform apparently removes power from the device during S3 while
-> the PCI core still treats it as D3hot. pci_power_up() finds PMCSR
-> already in D0 and does not wait, and pci_bridge_wait_for_secondary_bus()
-> only runs after D3cold and only checks config space, so nothing waits
-> for MMIO to come back.
-> 
-> Move the CSTS check into a helper. If CSTS reads all-ones and the
-> controller was shut down for suspend (NVME_CC_SHN_NORMAL still set in
-> ctrl_config, the same test nvme_reset_work() uses), poll CSTS every
-> 100 ms for up to 10 s while the device is still present. Controllers
-> that answer on the first read, probe and other resets are not affected.
-> 
-> Without the patch, 4 of 39 automated S3 cycles on the machine above
-> failed. With it, none of 45 failed (30 on a v7.3.4 based kernel, 15 on
-> v7.4-rc2), and whenever the wait triggered the controller answered
-> after 200-400 ms. This version has been running on the same machine
-> for several days of normal use: 9 resumes from S3, none failed, and
-> the wait triggered 4 times (200-400 ms).
+On Mon, Nov 30, 2026 at 8:59=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.org> =
+wrote:
+>
+> [+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
+>
+> On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
+> > The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+> > only when the property is missing (-ENODEV). On other errors it returns
+> > an error pointer. The j721e_pcie_ctrl_init() function checks only for
+> > NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
+> > which uses it as a regmap. Propagate the error instead.
+>
+> "Properly" in the subject is a noise word that takes up space without
+> adding much value.
 
-This sounds suspiciously similar to pci_suspend_retains_context(), see
-https://git.kernel.org/linus/ada02d0894fd ("PCI: Add
-pci_suspend_retains_context() to check if device state is preserved
-during suspend").
+Yes, thanks, not needed.
 
-But pci_bridge_wait_for_secondary_bus() waits for a PCI/PCIe device to
-be ready, and AFAIK the PCIe spec doesn't require any extra time after
-that for the device to be ready for MMIO access.
+> IIUC this avoids issues like a kernel oops when using an error pointer
+> (-EINVAL, etc) as a regmap pointer.
 
-Maybe this is some NVMe-specific requirement, or maybe
-pci_bridge_wait_for_secondary_bus() is missing something.
+I will add this to the commit description.
 
-> The failure analysis, the code reading and this patch were done with
-> the help of an LLM assistant (Claude). I reviewed the change and ran
-> all tests on my hardware.
-> 
-> Link: https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de
-> Signed-off-by: Moritz Hiller <m.hiller@pc-heini.de>
-> ---
-> 
-> Notes:
->     Changes since the proof of concept in the bug report:
->     - Renamed the helper to nvme_pci_csts_readable() and moved the initial
->       CSTS read into it, so the whole check is in one place (Christoph)
->     - Rebased onto nvme-7.5, sorted the linux/delay.h include
->     
->     Open points from the report that I left as they were:
->     - The 10 s upper bound is arbitrary.
->     - The wait also triggers on thaw/restore after hibernation, because the
->       same bit is set there.
->     - The wait sleeps with shutdown_lock held, as nvme_wait_ready() already
->       does in the same call chain.
->     
->     Build-tested with W=1 on nvme-7.5, checkpatch --strict is clean.
-> 
->  drivers/nvme/host/pci.c | 38 +++++++++++++++++++++++++++++++++++++-
->  1 file changed, 37 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-> index f8088d5aa..342cd0609 100644
-> --- a/drivers/nvme/host/pci.c
-> +++ b/drivers/nvme/host/pci.c
-> @@ -9,6 +9,7 @@
->  #include <linux/blkdev.h>
->  #include <linux/blk-mq-dma.h>
->  #include <linux/blk-integrity.h>
-> +#include <linux/delay.h>
->  #include <linux/dmi.h>
->  #include <linux/init.h>
->  #include <linux/interrupt.h>
-> @@ -3427,6 +3428,41 @@ static bool nvme_pci_update_nr_queues(struct nvme_dev *dev)
->  	return true;
->  }
->  
-> +/*
-> + * A controller that was shut down for suspend may have lost power while the
-> + * PCI core still treats it as D3hot, so nothing waited for it to come back.
-> + * Config space can already answer while MMIO still reads all-ones. Give such
-> + * a controller some time instead of declaring it dead on the first read.
-> + */
-> +#define NVME_RESUME_MMIO_TIMEOUT_MS	10000
-> +#define NVME_RESUME_MMIO_POLL_MS	100
-> +
-> +static bool nvme_pci_csts_readable(struct nvme_dev *dev)
-> +{
-> +	struct pci_dev *pdev = to_pci_dev(dev->dev);
-> +	unsigned int waited = 0;
-> +
-> +	if (readl(dev->bar + NVME_REG_CSTS) != -1)
+> There are only five callers of syscon_regmap_lookup_by_phandle_optional()
+> in the tree.  wpcm_fiu_probe() looks right
 
-I see that this is merged already, but PCI_POSSIBLE_ERROR() or similar
-might be appropriate and might help future readers find things related
-to this case.
+Actually, I think it also stores an error and later dereferences it in
+similar way. Probably should be something like
 
-> +		return true;
-> +
-> +	/* Same test nvme_reset_work() uses to detect a resume. */
-> +	if (!(dev->ctrl.ctrl_config & NVME_CC_SHN_NORMAL))
-> +		return false;
-> +
-> +	while (waited < NVME_RESUME_MMIO_TIMEOUT_MS &&
-> +	       pci_device_is_present(pdev)) {
-> +		msleep(NVME_RESUME_MMIO_POLL_MS);
-> +		waited += NVME_RESUME_MMIO_POLL_MS;
-> +		if (readl(dev->bar + NVME_REG_CSTS) != -1) {
-> +			dev_warn(dev->ctrl.device,
-> +				 "CSTS read all-ones after resume, controller ready after %u ms\n",
-> +				 waited);
-> +			return true;
-> +		}
-> +	}
-> +	return false;
-> +}
-> +
->  static int nvme_pci_enable(struct nvme_dev *dev)
->  {
->  	int result = -ENOMEM;
-> @@ -3438,7 +3474,7 @@ static int nvme_pci_enable(struct nvme_dev *dev)
->  
->  	pci_set_master(pdev);
->  
-> -	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
-> +	if (!nvme_pci_csts_readable(dev)) {
->  		dev_dbg(dev->ctrl.device, "reading CSTS register failed\n");
->  		result = -ENODEV;
->  		goto disable;
-> 
-> base-commit: 524994430562e49610802a2c0c0859ce316a72f0
-> -- 
-> 2.47.3
-> 
+fiu->shm_regmap =3D
+syscon_regmap_lookup_by_phandle_optional(dev->of_node, "nuvoton,shm");
++          if (IS_ERR(fiu->shm_regmap))
++                  return dev_err_probe(dev, PTR_ERR(fiu->shm_regmap),
++                                       "Failed to look up the SHM syscon\n=
+");
+
+> and you're fixing this one.
+>
+> The other three are in drivers/pinctrl/pinctrl-rockchip.c, which looks
+> kind of suspicious, or at least too complicated to verify at a glance.
+
+Yes, 2 of 3 look buggy. Should I send fixes for all of them?
+
+> These were added by:
+>
+>   63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl support")
+>   dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
+>
+> > Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-a=
+cspcie-proxy-ctrl" exists")
+> > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+> > ---
+> >
+> > (Accidentally bumped into this while working on BPF stuff.)
+> >
+> >  drivers/pci/controller/cadence/pci-j721e.c | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/c=
+ontroller/cadence/pci-j721e.c
+> > index 822602836b12..fdae51e368e0 100644
+> > --- a/drivers/pci/controller/cadence/pci-j721e.c
+> > +++ b/drivers/pci/controller/cadence/pci-j721e.c
+> > @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *=
+pcie)
+> >                                               "ti,syscon-acspcie-proxy-=
+ctrl");
+> >       if (!syscon)
+> >               return 0;
+> > +     if (IS_ERR(syscon))
+> > +             return PTR_ERR(syscon);
+> >
+> >       return j721e_enable_acspcie_refclk(pcie, syscon);
+> >  }
