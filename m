@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128202;
-	b=H6kOeW5QHU8M96zLc8t+uZ1Z7CRHchbBy71AqJDANvYLXgXFW9pVfW8BJ+zFOTu8gYz8
-	 Kb1G5ky5ei3pFcfDnY7KbmFHzsYfQ/0qRTMjS6KJvT49LP1oSO4Lc/dV0ZRZUiOvw3FhM
-	 o4g+1p22pcTiWRw+zAeskdjuXCPecG5NHJ69RA9S1Kpsc2QUWP0OwjtgUBlDaS/jIMrdQ
-	 nOfEqBY/NsAnZBilR6rJL5i1T7M3YOalBzmAa9TgikcCV3im5f2/Dr6eGUNshWSFfaH0p
-	 FdIZcjkyybuvnaL5sNMJK7fps1YSobLkNt8SRlBTrGHqfbVseBu1NdbdTGobmUtOT8A==
+	t=1796128223;
+	b=5MVkZWqz/+9MA2pHdd1hip1W/V7VyXletMQQ0aPjDZyAYKL8gnEhx0xT+BKxuHEBBnUz
+	 eU3u2EBhlTlXD92rzx5Qb4l3c38oOW4W8DyHFxhiP99ow1rzAn1I0TYvUKKel5aDD7x7c
+	 eeLZU8onLGZuGM4qRSOe3OhsqXtoHGD3XnFPpGVADRf+qVQmKsgeVFw2zDYDkCbfBaasw
+	 PdcIjrwGMVv7eFWjI6PBzhZ5JosWU1i7Z21kdQEgIf+EMJ6wRjYExJjnsaP7heEdm0zay
+	 1p6qU5+G0K4AjZ3k11I4paGDbCEdcdlSxo+96MNXMFGZWzILdfPtUR6/tuvYBGZPcFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128202;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=a2U2IIgRZfpmpUJfW3jTMN9LQeqXKpMjUWENf10pQGA=;
-	b=Q3FqetGO1t6rFZckzali7YxbIqZVZG6NYR3d8Yi4z/tTxcUn+6j6l/f3lGjzVRj94h0S
-	 hamdAB2Jfgfk407S0qMjDqM2uQa7F31r+ry8cSf0zviBayksEdE02xuEv/f7mF8K6o5+C
-	 dBqX3j8Ll5GpmtsK5juy6mM6SpEv6Q/eE3TZ71wS/8FuFfTK9UEehzfP6hDQO4tLvlE0J
-	 i5dcsd47Rz86ruS31acdBb4YpZ23EGCxBLZlYk7e3PXtXUX7kXtE9Q8MlSH9PwKC8wPP1
-	 sh/D3R32EB5KnDQDUN5EIPpSPhimF/NMHFrqdKKU5GA2Y/FGPTy+Vh5S4VWKbE4kynA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128223;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IVATVj3iHyCXGJEg5FT5xflUV2lhQQ6rC6TLfQHsrnA=;
+	b=Ikb5QwdktTrNuX6cFynWPBPBBbrSXHGkv5UEFCg/z4tujNAcT09dfjX2qN4ehZ8WUze5
+	 2pt3HPXV0unOTL/7uLGEnkixgkLtNhRQyNluAIMZwxsa9xzZTLPefM4FJ86MzH/h3BRdi
+	 hcZE2jsk2ZvUZzi+87nD/fzssJnJYdufK4VfNr5iPmJd2qoHw3Gd2yAp2InDBNbn6z63u
+	 sXnq52GG8sQy/z8rxUKOrv30c5qxshX8gbzOC85hH7dTUgb1IcYwj7QvoWnrq06JWnwl6
+	 m+ftdQHo6/OEvv2zE0DXYr7P4zV7rHrp5RjkQPghMIWq8KxIzoV5BQYUErKDQCAMchg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=bR8UBId8;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTMCeuf+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BFF606A331
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 12:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03BFF606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338C0606A333
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 12:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=bR8UBId8
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56af0d7a2;
-	Tue, 1 Dec 2026 20:29:50 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	bhelgaas@google.com,
-	heiko@sntech.de
-Cc: robh@kernel.org,
-	maz@kernel.org,
-	pgwipeout@gmail.com,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH] PCI: rockchip-dw: Fix potential stale INTx handler on probe failure
-Date: Tue,  1 Dec 2026 20:29:50 +0800
-Message-ID: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTMCeuf+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5A31F00893;
+	Tue,  1 Dec 2026 12:30:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796128222;
+	bh=IVATVj3iHyCXGJEg5FT5xflUV2lhQQ6rC6TLfQHsrnA=;
+	h=From:To:Cc:Subject:Date;
+	b=YTMCeuf+RRA+deYMMT5lZHAOJU1dHuitjcFYQ9g/k/8DFgj6gaDS5UBiCwd04my5n
+	 zD5YLOV+9a4bbqzLp8bwl+3H78lOVSvqGAsYJeGuWznR4p2AvKjBhXMxi1IWBerZCg
+	 1tXE2iSg2918vSnHJZz8gNnODvkFD/lcLbObN6Tyx3Q7/o3c3Zzm6Fp9PW+2PPQ6sW
+	 qihwVJOO7v1t9zgeBE/Zjkmf0Mba7x2GI8TozGPJAr64JDtP8pa8NCTKvS7KxXZERf
+	 HdUomZiC9QrSYz+WqXYDH1ODayuwLobWfiWIGsUuBng2s4qjwlF/ofLqfjD+UG30VY
+	 4cQT8S7SHG/FQ==
+From: Philipp Stanner <phasta@kernel.org>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: linux-pci@vger.kernel.org,
+	Philipp Stanner <phasta@kernel.org>
+Subject: [PATCH 0/3] PCI: Improve devres documentation
+Date: Tue,  1 Dec 2026 13:29:49 +0100
+Message-ID: <20261201122951.904104-2-phasta@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,44 +57,30 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2319531d303a1kunm1181a097530510
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkeVh9JSkIaGBgeQxhCGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=bR8UBId8CAex25aVBVkUPAPrFAxcKvExJFpXbLETd2gCIlJFLbrI88HibfK+drYwJKXbk0nsZR2yLjaKmNHG3EJwTMfYBVGZCSRahv3tupdmS7EpD03v0AwdF/HERJzZY0VdfFA037vNRaplLhkqevbFWL6AsHRUw6/wIkiwJkM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=a2U2IIgRZfpmpUJfW3jTMN9LQeqXKpMjUWENf10pQGA=;
-	h=date:mime-version:subject:message-id:from;
 
-If host initialization fails, probe cleanup releases the Rockchip
-controller but leaves the chained INTx handler and its domain
-registered. Both retain pointers to the freed controller.
+Recent discussions and bugs [1, 2] related to my past PCI devres rework
+have revealed that drivers have a hard time understanding the purpose of
+the managed pcim_ API. This series deprecates the most confusing /
+inconsistent functions and adds advice on which functions to use.
 
-Clear the chained handler and remove the unused domain before returning
-the host initialization error.
+Based on master.
 
-This issue was found by our static analysis tool under development.
+[1] https://lore.kernel.org/all/20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae/
+[2] https://lore.kernel.org/netdev/7ca512d133f7a3bcfe00e9b0b2af5fe5f147ad77.camel@mailbox.org/
 
-Fixes: e8aae154df61 ("PCI: rockchip-dwc: Add legacy interrupt support")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 ++
- 1 file changed, 2 insertions(+)
+(sorry for the resend, Bjorn. I messed up the PCI list when
+copy-pasting)
 
-diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-index ab2e26699409..138f69d0a18c 100644
---- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-+++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-@@ -736,6 +736,8 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
- 	ret = dw_pcie_host_init(pp);
- 	if (ret) {
- 		dev_err(dev, "failed to initialize host\n");
-+		irq_set_chained_handler_and_data(irq, NULL, NULL);
-+		irq_domain_remove(rockchip->irq_domain);
- 		return ret;
- 	}
- 
+Philipp Stanner (3):
+  PCI: Deprecate public devres reversal functions
+  PCI: Better document pcim_enable_device()
+  PCI: Deprecate pcim_pin_device()
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+ drivers/pci/devres.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+
+
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+-- 
+2.56.0
+
