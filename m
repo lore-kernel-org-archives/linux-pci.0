@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116112;
-	b=CRrfkqUWmQO7XlXK63LTABlXcVfttRzTeEpRNS+Yhf4a6bxNDsgqYrAsVaRgU1x6JwvQ
-	 aIqtHReCrKpJWqYolXfvqHHPv1CGxWu/D+GalUsDNb9PTqvR9I+DJRmDU18zZUSTFzHDi
-	 nqG0D1pPQkkuCbZ/cTSxvnyXIYd5680Q2qKTx/8Kha+SfkNb9mEDZeoZxBTUl46GGYaBZ
-	 Y+NNk6cXQtUF6IOhYY+nqcqGqhdiipRdoQ92LQf8xfF8NyB9on7XzBFTQ2SdtLLWWyyjf
-	 4kLrvTYwoSUDg5EJU4U6Hz57w3SMs3Ki80yifVF70FL8h6HDPdZ4yxahbbQVwpey09w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116112;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=/wSDl5Ec379F6JOmnq89IotCj89o0SXFLy+kS51INwY=;
-	b=Ae5BeTktzdTUJPHNC5pNvDlW38ZUKxjZyxj9QBb/eEciFiEfs1ow8X0KDlMgOII0SwLE
-	 NpHfJ2mLDjctSxc41+XhuFqqNAlmKMDqsynx4wB6oGDvHoyi7l/PvFkzFv2IlJ0TCG+9y
-	 KgYPHvl786jFGdwTaZ9q3X96VEsnRZlPNFm0J9/oOEHur9wnWsMEX5RgMUy/iJJCKkZwE
-	 r8jyGVfd5aYqMaRf3N104Pp7mS8nYOZ3TIhGuv4yzdBtoOiLcEl/f2FNi6NFv798yBZ7Q
-	 m7LkMzlfYinOYfBFhKkDt8g83gBHjqDy5zOz22ouk6imdZ5sMSI2Mm4v67ujDGMiarw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iSXIv0La;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796116934;
+	b=fNKfdDwq8X8XCy8TsAV8fMo02sFV6NRXORYFle9XwgRPJKi/l87gdbyUiynwm6QDjCS9
+	 xbfU8ePYUFlMTg02tnO/0elwQenMa8W5XAHLMPpSf43kXWF/qE0kdmWoLJYld/30WDyZE
+	 pXaG3BvglaPrkNZe/6u0pgCCV+LtN+v3O6AdPB7opWBx4ieCe4LmFO65xcDqcDXunHLUV
+	 BzPHFe8vILBycjAzu8csO9pXypmP/2WgYtgC9CIiB9gc2pKO00jo2ZdWazdqduYtjD0iW
+	 sTWdMo/wdMJDRx3hmCB/hEYkYkHDL8MbI8V1EWmfaMO9sDHybzzwdMg35ACz53W/NNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116934;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
+	b=itc8EwgQQp11Gq57Innp7XyEllzgZZTJa163Hi+Nl+jivdYO5/9d4HwbPI+HuMhmGvUk
+	 AEDdEd/Mk2Nvn5QetzuLRXmZiodpPr2wIIUMROePfjS0p3dqJFyFbE3vZL6aI/etR3Df3
+	 72WuTvpXBy3uBiz3bT9CmMYHjsJLKARQUZ3ynhFI9eCVSWp1IlcyU84s6yvSTVBucclgp
+	 vF+/tMe1xx0gLF3/knre4z3OKycZ602ShXSYSknV4A0iGK6ITl5Vt6FsMSrBlxnpwARXH
+	 zZb6/+AEMbOgYxJFsRNGx7kYOVXLiLXDeP584EPCCuC0yoS7Pk362gnm8WuvYnK/AuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QW4ppowV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC8A5606A329
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 09:08:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC8A5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF1C606A31A;
+	Tue,  1 Dec 2026 09:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF1C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iSXIv0La
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 0B1EEC2B9CB;
-	Tue,  1 Dec 2026 09:08:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8293D603CB;
-	Tue,  1 Dec 2026 09:08:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 351AE11EA0AF0;
-	Tue, 01 Dec 2026 10:08:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796116108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=/wSDl5Ec379F6JOmnq89IotCj89o0SXFLy+kS51INwY=;
-	b=iSXIv0Lar3OVRWfTa4tpzYLh0QcuOUSRiqyifAQMYjqH/RNVrwBYq61FNVDpVw4uiitCky
-	9WSO0eT0/AISdJVY5fQv3gR2ZXC76pKvBQoiVFQ5VUOiXqq7JhbFVStjZkFVevMJHdYoJL
-	5JcHpoy4bmhlGjVFVUz3SCILrWMJTI3r6q9KYlBwV1cYGIx/8ce3rrhYSsxXdcdZV/BM4f
-	7kFg8VzspdjGqZywFMWZNiXPxH5uqno/xrukj894dM/zUYRxK2+DzgqSSRV6j2VeUAaq73
-	aUtlqaL6wA+Uq1b7HaZfCoNh+tzXOMxw22akWWUjgHaPoBJDOkfbgBwWiLTx6g==
-Message-ID: <237a9b5170ecbda43074cfb07b3eb04458dc1b9d.camel@bootlin.com>
-Subject: Re: [PATCH RFC v2] PCI: pciehp: Fix AB-BA deadlocks between
- reset_lock, pci_rescan_remove_lock and pci_slot_mutex
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Lukas Wunner <lukas@wunner.de>, Qiang Yu <qiang.yu@oss.qualcomm.com>
-Cc: Will Deacon <will@kernel.org>, Lorenzo Pieralisi
- <lpieralisi@kernel.org>,  Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=	
- <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob
- Herring	 <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Nirmal
- Patel	 <nirmal.patel@linux.intel.com>, Jonathan Derrick
- <jonathan.derrick@linux.dev>,  Frank Li <Frank.Li@nxp.com>, Manivannan
- Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>
-Date: Tue, 01 Dec 2026 10:08:18 +0100
-In-Reply-To: <awyT2eWWL12bLxcH@wunner.de>
-References: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
-	 <awyT2eWWL12bLxcH@wunner.de>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QW4ppowV
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D7B1E201BD1;
+	Tue, 01 Dec 2026 10:22:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796116931;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
+	b=QW4ppowVFmTN624oYutKVdm7Qooq46Ykr4+zPFbuPo3/FzTq0gjhMwWyITU03/FpyN3HzI
+	PReJkn4ZzeUYXALjniMU6csGS3mwY1UgSvY1inDp2xxWQevf0CSRA3cBP5DQTC5emG0Q2r
+	HfqM2MMOBvoxMQPAoutvP8l63122F8WZrw2v7a/kxH419HEhV/4/7busLQCMuPWlv+CzEl
+	Y0+BTEuhOrKi3Mcv1krswEOvzm3hKEsc7dmc9Zw0DYpPjsS0JifgHXX39Lhila+v24xDZO
+	fnmZJf7rS/KM4WCtLTC+Dq2Owla46ltDWcvXHfbmwusKLn4KjqnrMHtKshofZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796116931;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
+	b=Dv5iq+FkM5jdfHWLKBFyP9cslesorRa5erm5h68ODoTdOBXnBj31g2hE0HYPiA35FsqM9j
+	Pnpu2vrefwQ8QJgULo1OeYw/ctbRDcuswVXsmDC3WFSQpOp2xtByuDswZM3RkxMYR3dUKK
+	eLREFh6N/BuQdt1bOwt/ZpdAvF4uRqDozhxOAyPiXwqByrbW9pUY1xK+4+UfkOJKK1AqJx
+	VHuBEFCPGaZ/GdoVzLk8xGl+oF/m3Zf10l0qxGx4ws3HyBuKEsMbf3+LK3Km0/KEsK+5cN
+	ZYF1GzqpcDJy6JNjivVbWeN792bjLJfp04HYPpSSBH+VbxoL4kuTMB3DUnU26Q==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796116931; a=rsa-sha256;
+	cv=none;
+	b=g2Ts68AustpCC6KUDv+gWPIwebsiUEzPpK7B/nYT+iLoxIt/zuhcX0qQjZsXrVSbLEI60Q
+	uMI4e/xRkCcxvgW4YF8drqneauI73iRJ6y+C2ULSkBE+W1PU41WyIb+GaU6Ia8YMNjMs7r
+	MV9LK+F4JzVA4JWrzk7DEaykfMNCuY9FUu2TCtBELPhLRINWk79wbNyZVkH6/kj1dDmDll
+	zIstXuf/5p0pozJZ2+UZqh8WmBAxERkI/gLDfKRkKTfjD5mhS6hCIns0crD5y8xB14uvj1
+	uWzXZLzgtGnQkOLOnARXCLpHcX6+xOkIFRB5AaQvvYCJKEEd52ZeZGJZC9FX1g==
+Message-ID: <48a518516b379fccb771fb25fdd3a3d71ff8278d.camel@pengutronix.de>
+Subject: Re: [PATCH v2 2/9] phy: allwinner: Add Allwinner A733 Cadence Combo
+ PHY driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Alastair D'Silva <alastair@d-silva.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lorenzo Pieralisi	 <lpieralisi@kernel.org>,
+ Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Vinod
+ Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,  Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Lee Jones
+ <lee@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org,
+ linux-pci@vger.kernel.org, 	linux-phy@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, 	linux-arm-kernel@lists.infradead.org,
+ mfd@lists.linux.dev, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 10:22:11 +0100
+In-Reply-To: <20261130052450.177136-3-alastair@d-silva.org>
+References: <20261130052450.177136-1-alastair@d-silva.org>
+	 <20261130052450.177136-3-alastair@d-silva.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -82,71 +104,39 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Lukas,
-
-Le dimanche 29 novembre 2026 =C3=A0 22:06 +0100, Lukas Wunner a =C3=A9crit=
-=C2=A0:
-> On Thu, Nov 26, 2026 at 12:26:45AM -0800, Qiang Yu wrote:
-> > Commit 5b3f7b7d062b ("PCI: pciehp: Avoid slot access during reset")
-> > introduced ctrl->reset_lock to serialize a Secondary Bus Reset (SBR)
-> > with the pciehp code paths that read the Link Active and Presence
-> > Detect bits, both of which flap during an SBR.
-> >=20
-> > pciehp_ist() holds reset_lock across the whole event handling,
-> > including enumerating or de-enumerating the hotplugged devices. That
-> > nests two PCI core locks inside reset_lock, each taken in the opposite
-> > order by a concurrent SBR, causing two AB-BA deadlocks.
+On Mo, 2026-11-30 at 16:24 +1100, Alastair D'Silva wrote:
+> Add a generic PHY driver for the Allwinner A733 (sun60i) Cadence Combo
+> PHY in PCIe Gen3 mode.
 >=20
-> It looks like you're trying to fix two separate deadlocks in a single
-> patch.=C2=A0 Can this be split in two patches?
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  MAINTAINERS                                 |   8 +
+>  drivers/phy/allwinner/Kconfig               |  13 +
+>  drivers/phy/allwinner/Makefile              |   1 +
+>  drivers/phy/allwinner/phy-sun60i-combophy.c | 372 ++++++++++++++++++++
+>  4 files changed, 394 insertions(+)
+>  create mode 100644 drivers/phy/allwinner/phy-sun60i-combophy.c
 >=20
-> > A Root Port reset from link-down recovery takes them the other way
-> > round, pci_rescan_remove_lock -> reset_lock (the boot path, via
-> > pci_host_probe(), takes the same reverse order):
-> >=20
-> > =C2=A0 qcom_pcie_global_irq_thread()
-> > =C2=A0=C2=A0=C2=A0 pci_host_handle_link_down()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_host_reset_root_port()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_lock_rescan_remove()=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 # pci_rescan_remove_lock
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_bus_error_reset()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_reset_bridge=
-()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_=
-slot_reset()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 pci_reset_hotplug_slot()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 pciehp_reset_slot()=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # down_write(reset_lock)
->=20
-> Why is it necessary to lock rescan/remove for a reset?
-> This looks wrong.=C2=A0 I suggest removing pci_lock_rescan_remove()
-> from pci_host_reset_root_port().
+[...]
+> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfi=
+g
+> index fb584518b2d0..911d40d1e558 100644
+> --- a/drivers/phy/allwinner/Kconfig
+> +++ b/drivers/phy/allwinner/Kconfig
+> @@ -57,3 +57,16 @@ config PHY_SUN50I_USB3
+>  	  part of Allwinner H6 SoC.
+> =20
+>  	  This driver controls each individual USB 2+3 host PHY combo.
+> +
+> +config PHY_SUN60I_COMBOPHY
+> +	tristate "Allwinner A733 (sun60i) Cadence Combo PHY driver"
+> +	depends on ARCH_SUNXI || COMPILE_TEST
+> +	depends on HAS_IOMEM && OF
+> +	depends on RESET_CONTROLLER
 
-Manivannan said in the v7's cover letter [1]:
+Please drop, this is not a reset controller driver.
+The consumer API has stubs.
 
-"Added pci_{lock/unlock}_rescan_remove() to guard pci_bus_error_reset() as =
-the
-device could be removed in-between due to Native hotplug interrupt."
-
-On the pciehp side,
-
-pciehp_unconfigure_device()
-  pci_lock_rescan_remove()
-  pci_stop_and_remove_bus_device()
-    pci_remove_bus_device()
-      pci_destroy_dev()
-
-So if you don't get the unscan lock in the reset path, which can happen in
-parallel, you risk a use-after-free.
-
-Cheers,
--Paul   =20
-
-[1]:
-https://lore.kernel.org/linux-pci/20260310-pci-port-reset-v7-0-9dd00ccc25ab=
-@oss.qualcomm.com/
+regards
+Philipp
