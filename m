@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.225
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160521;
-	b=O+MFQ/pJ9dbDWx6HZsrJvr5hZLEXRLvXJgIqPIR7+l1IP9SoxANQrH0b938rWE5KLgnF
-	 CE1kzEo8G2G/90O7UzPUWTuCYm296VxSt6ltY5oQE/8HvDu8RjdMaioqSNwOxR46vsv5v
-	 1w3TK1GOpDCLQChIh58vwDntv/MiNPPSwI+NJ9XEhQHVrw6ayi79gOBGnQz2ZGpvJnF7i
-	 DxeXrU6d+iFMDle8PBlh+zb+ZrjVgNbHLWpOmlYyr8MhWNfP0FVfaL1NEOAYGM5TvQ5n7
-	 lCeHqNzRuhB9da6a4mdlsVoUHqVyKDOapMi7jgKpMtgX8FutaaFJBASwbeiUICBU/uA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160521;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=6y3whUhHWKQnbIbN6aVEzVnNOLyDkEBPHZCIbIyL7jw=;
-	b=mSgQy290iblTrt/ha6yhBmyOKG5j/uII5jMHgkNMyrH02x+hAE+TZEpcVMsCtYiwLUBm
-	 sdNdjEDtVW8Ugsq5oUXItYjJxltEQWva5CwvELZEsETRd3+KtzSBNHS03uHnUpe1OuU3G
-	 vwvTT132C3QVDCFiweuyj6OjkbQ52BX3ZytmooeE+7n+w6+J8VfwL/IuZRdwzccksV5uD
-	 6Z1ySthD3UnRv7Y1P+JkaB0b28Oa4BhpVWeIo44gIcg9CRl3zqOgfzP75q1ZPKJUUMbW8
-	 KzbR67eu+1oJuLgLsHMgQw04o1Ld+miZN6COcrPVO0X3snfocRaFs2RAnfVoQHMvMew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=E2UyFbl4;
-	arc=none smtp.remote-ip=74.125.82.225
-Received: from mail-dy1-f225.google.com (mail-dy1-f225.google.com [74.125.82.225])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796161979;
+	b=mJf5FYNxicD8IEwCRZXVaAfsAIGsml6Nlj6TompWSMUZfAQC52F+OqJbT3/3rOQIiF3L
+	 J7JcgffTJlsy1UWB20tl0Fxsm+DTJCDOeB7iAy7mSBCfEikWug6QeEYUGym3yP0bOp6BF
+	 yH1YJCIfdRVbfqfvDPLxDcC6c0r7NJOgZMfO1qwbMNf6/ebWNAn8qLI4rW5FrnbJlvVan
+	 B9qDfy1hTNisdoFBFV//6AsD6RjrFwn3qzB1PVRZm/i7rxkFnSEQAdytvla+dJrQlL27H
+	 t1YinI24WNcJuFrt5eiAKvqv8bb/HLRIBpngScUQRVm3B8o2yqahQjFifHxTLbbn2Pg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161979;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+	b=FJAwhhi0YXRf+r5pTpsODNkvYguVFLJ6XQ5v20SJ0YoFIJbHln10P7qwwAmmP2zx15Xq
+	 8h+uYQnHsB7yNBry0Dqvc5a6N3p6ysxj2b82gJ2QC5eQvT2rORNRLskcB4wMXESDuUv4J
+	 Bm0+UcLr0B82BcmmEVTlcZz7XYWE5h7cuieYTMYIR2a2YOApR3swQhCMcBVmCHtOjEpvz
+	 zp8Srkw9Bz3W1b6oTsFtSAMH5Iej5J2fznxxgvE50nhWtkXLAusAdIabk0RL1uAOBDFig
+	 KJsCWOH0uOTYF2yGdnj+tx1sib4I4XP0e8ko3GuWntpOXPoH/8L26i4gi23ftcuImQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nzgw0SaE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB84606A320
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 21:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB84606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B443A606A322
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 21:52:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B443A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=E2UyFbl4
-Received: by mail-dy1-f225.google.com with SMTP id 5a478bee46e88-386c336eab8so9776274eec.0
-        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 13:28:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160520; x=1796765320;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6y3whUhHWKQnbIbN6aVEzVnNOLyDkEBPHZCIbIyL7jw=;
-        b=kby6ALY6O71G3l6bf4GWEhvH0bDJlUNpp10bW6lIddzOCFYN5nrJjqoDZzH6dCdw5A
-         tHi/1DF0sKVeefN8ZU3gVGbADSmXs5F/BBcykBFEU06a4/eB+X3sh2N4fCytu/afNS3E
-         YIE3a7BRk0nQnqV4fAQORMxsRmGDhi8ZuGIp5bZWppNij2p/9xc13/HtxgWsSqO6Akfb
-         e6C0fIMrkn//7GalNzgIDvBWCyL3+kKmetCFkxfJgfo6CmIkXYCpvMjFlKUSw+ex2JI5
-         BpoTRkwLaDmhACGHIWt8Tl/bL3Wu7encKxq9ILGkRH1uc2z6Y8EyxnA1eU61yY7adabI
-         UxBw==
-X-Forwarded-Encrypted: i=1; AL+hErGXN2U/c8WeN9F9Xzi+1iPtxX8adTYfYPLwG/VLwTuGPzFFm3ujKtnl4td5YW+YT1CBhBRQctyCPhA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9launVuDbUm+rsZAeckrpsFPu0t13/31oogiC0DpsQ3d757OGi
-	tP7MGI0TaBh5Atq4QlK1rZCC5+P5yH49qkGvkaqkhm/JSjjFAfA/8MWixWUcRl62w6uVMgfCiK/
-	W6GWlaCGidpYApTVepqFjjxBtu863p7GFcxwYGb53AjGf4XNf0C7CNWt/X4+A+0XcyKhMV4AAeB
-	w2+9PJcBDXjAqTHKQQhNmPq/5ymxvGmhtO3q7r7GoqDMhfxUcs8OWZbqZUWbJnBuOC9VARaBfI1
-	KtvgvsTwOWTahYu0yr6
-X-Gm-Gg: AZFdTZcfLJjDWBewVtggDU4mwFMM/BPgbnGmgqID9QcL/tKP62kgYbaKXdDHg2+/RvW
-	4R3aJcyKWluSpOZJP+UN88HjqQVbaNA889u2TgBKOuSijw2M+GVqlUZCwW7rY6/lYtGdzS/L8/C
-	TRBuvRU8n3AxYOiNbEKO3/b29B+Ux4M6rIuZwAzAh2t1/JMkSH3Q3767Vru7I/DQEO44T9Msbti
-	NYvEnzCiqX8SWdQoSbK8LD/4UNdsyDnZiBFxNy/dM9IhKP+XzcMwNI2x2IYGgrYA/qTKBt1SDUI
-	0ZuESY/WHDGcryCdUBXTj7LBTCZkGq6Oq69s7W5kBydF99mz96XjvyYuBl2gSTSovEAtQ5O2FoB
-	DdMHCcYxCpoajbiJ8Req3tgS/t0YXXSCORfQ4YnAVMcfnkAArD4PEKPX/vXPyD3XVf85I4U5fP8
-	PYBxCRUKYdqGE3uh7BKJXF7K8T9X0xX9Y9FGpr1mcw
-X-Received: by 2002:a05:693c:25cc:b0:369:f17d:efb with SMTP id 5a478bee46e88-384b3e77699mr51952745eec.10.1796160520084;
-        Tue, 01 Dec 2026 13:28:40 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38567da4fc9sm6064543eec.26.2026.12.01.13.28.39
-        for <linux-pci@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 13:28:40 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55ca6405c20so219214491cf.1
-        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 13:28:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nzgw0SaE
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso14874542a12.2
+        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 13:52:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796161977; cv=none;
+        d=google.com; s=arc-20260327;
+        b=F9/gQMjtBd/phc8XQs8cokJhQuhjEuAUBHgzkeAy9Mqjr+q3FNJe06GOWc+D7fQvmz
+         WP/vy1xW3fNjjxjqLqYxcDwrzYAanadiEMCpEgG6UyZpwPxbTw+pkWW/2Xmok21QvOgG
+         qmho9sLZO0ezKBAyQ/u2Xrg1hkUwyN3kczOAeMzkziZN/DC6B1OeFA14el4ViCI6VT+E
+         xAP82l/vlhugfF107EmvFvLxjgarxPAaBPVOhiLlkehBep5xOlgdie8YCWO7hot+MkJi
+         Wv7IdJaNCrYds05FhSlcODsLnn6hjHqsvi8UKzbBJ0LdpULqRp1/iqJ8hWjj3AFbNiWz
+         7Zew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        fh=spAV4aozV/yee5TzE4jPQw00yFQptuTkMKNpEUZCnLI=;
+        b=G+zxGbZ7rwrsNOAgdjXloo8xbUaYaKHtY8l23cUUzi17Y/OYf30Byg+Y+ABDF87/ZW
+         74wbV+rV7OkJHWAmU71tfC3lrfjDeJal+eLD2UwGzn2AynrVg3zrwoNfEtI2VBM4jOc8
+         t5lbRYV28oHZKBjbNWDVquW+0ZaBk8N7t+fsLJ62K16i10QP7UE0TQCYLHlFS2KclaSM
+         dXMnBmJlH/8Tu+o1Lhoqgbls2dhCFu25ov54IGIKGo8KGcA/VdTajIxeAixxtwgcaR3y
+         6Dvk/uItPwVgFU2wyZhg04SAbl5k2NIZsgVM/LJ205coYbhELEZ9bRVeJzbOPZcOlg2s
+         TaBQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796160518; x=1796765318; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6y3whUhHWKQnbIbN6aVEzVnNOLyDkEBPHZCIbIyL7jw=;
-        b=E2UyFbl41U5vAwZ9G6IRu5o77QgTPAvA14exTralak4IVUTNB9GUJVdNnnOsKSZHBS
-         W2ED74gbGkP8wzFBwMOV446ZyADuMW7bJuz2JYuMgQdr3zVkBmfurX5VhJYE6hAPrLt3
-         Zbrbk2icNO/o/fa7HqdnUf5jQ+4cVJUICicbE=
-X-Forwarded-Encrypted: i=1; AL+hErGcThvNNWcxCzg1MT30f5q8bSepfCnpBoW8O5LD513n+jiuNR6LqrTtVqF83V1MKVhu2AthNsev5Fg=@vger.kernel.org
-X-Received: by 2002:ac8:5a0f:0:b0:531:2eb:be76 with SMTP id d75a77b69052e-55d6fcf94aamr710497381cf.22.1796160518676;
-        Tue, 01 Dec 2026 13:28:38 -0800 (PST)
-X-Received: by 2002:ac8:5a0f:0:b0:531:2eb:be76 with SMTP id d75a77b69052e-55d6fcf94aamr710497061cf.22.1796160518258;
-        Tue, 01 Dec 2026 13:28:38 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921347966desm329767466d6.3.2026.12.01.13.28.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 13:28:37 -0800 (PST)
-Message-ID: <372a7f3f-d0f8-470c-b7f4-84dd183369d7@broadcom.com>
-Date: Tue, 1 Dec 2026 13:28:36 -0800
+        d=gmail.com; s=20260707; t=1796161977; x=1796766777; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        b=Nzgw0SaEe5ik9X9ohEdrLeDE+x7buJ+fdJp4teH2tJMlnvlBjQNWdM5xGwyB0nGhKf
+         Hs0KY0OIbS3u/SAfJQUrxejj6TulrTPDKFwmh5jbLVictLmf6ZbFLi4dWdGdI+JLbizU
+         24WMemzOCv9BQYycqG5ae6Abxf/OhHtR7Pp/g01UIig28eF7Jyh8lBYpKW2EpgLudTZU
+         wfiminuepSEEEoOS9xuhzUW07uLlwIcf8UsT4MqJlgZxgQhPtWz0vYAE3mLrTTThCW+E
+         dz4xF6ZdGjc2gveVplCjLpT8q8F/5z+ZAeuEA8PiJYG4V6dUTDQzQ9EBP4nBRb7JrCUB
+         yU5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796161977; x=1796766777;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        b=Cd4lHBQMMrgqFd8g2NcsEMynu+hF8FmEhZQBSwnw5OIqAApLyjNdsoAFtwl3VWei63
+         DTc1Hkp8ufRgEq5nuVSj65PLK2o8Tg1Cr7SHQkTfndainhm7fSRq9z7YtdbN90KbyDqs
+         DR62QyPCLbhT65G5ZWKptdb0OX8fium3WptbpJ+xnWd2c1AYuFsGaCVUI8MfnEfAs82A
+         UkdzGZ+isZYJ7ZGgPZCf5K56t+Re8ImvG0KC+08Bkvn9WW+Te1gOF8JgmBBsjd31I4yC
+         n7RcSeV9uLkrWXfb3U1mxi4PcgstvHot7gEC4F0JXxru+oOlD7Ap4EaY9iIpBgwRXnar
+         a27g==
+X-Forwarded-Encrypted: i=1; AL+hErHmmq5qHinMAOF9wFOgo3siqVqymnUUTU7M/V0DIraGZi+otZ5Uu1r3IFf9kGLLPxNi+rG6v8EwacY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MXPzmjmYfn9dFL4QtZOjN4qTUXFlubpFcTWOHFaJkDgXL0CH2
+	Tx5gOZD2s5Eek1F1l3qYmPYIYldwnlcMo3fgVhZlg5/q5ZqOKfq3kuvfRpev9s7EMAJk23YbRAP
+	hPIRBeaRYpriLKfIHM7LniUqwz6RzbjQ=
+X-Gm-Gg: AZFdTZdFjNDu0h7kmsfXSoy7cHHjUr7xgYjuzxB8tPQEO+4OZZ1uChQJR0xUj1K11z7
+	Iu7rDTyiXRGEsUW+ohPG+sPMn9VMVkx+DYGr18t/2q2G4c7ZvzimEFef0C27hUetmtazv4wH4fL
+	jiwlussDumEgKH7lVxD7mAE7l9zZAoTt1W/xBnzrvH9sR3ECKio1jgVBd8zpORFzL8w76E5oAgj
+	2y+3mDsyM2dRLa+vxD9EJIyzMqPeRvPZs3W1ZLC5JH+Aof+HwPxkGK4NE2WdcxP9+oxpe7eLEI9
+	QhqrNswgBoH8GO+hMoM63jdzP9Pj39TLUgg761C4rxdpv/kr/96WDd3J235f8TEUEQSDeej6aFX
+	7mEecFIRW1MP2mCui1nINnayhBsY6kDGK1CsXrU+QcnkBOZA5lpeaeXtMpyEsWEhgjb942g==
+X-Received: by 2002:a05:6402:5411:b0:6b5:7fe8:5275 with SMTP id
+ 4fb4d7f45d1cf-6ba37ec7ca1mr28699721a12.38.1796161976826; Tue, 01 Dec 2026
+ 13:52:56 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,108 +104,114 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI: Add hotplug bridge quirk for PLX PEX 8616/8617
-To: sashiko-reviews@lists.linux.dev, linux-pci@vger.kernel.org
-References: <20261201204844.477863-1-florian.fainelli@broadcom.com>
- <sashiko-outbox-244257@kernel.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <sashiko-outbox-244257@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+References: <CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com>
+ <20261126064837.GK191152@black.igk.intel.com> <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
+ <20261130063324.GG953667@black.igk.intel.com> <d3f29e0d-7422-4ced-9f4a-6408f172e6e9@kernel.org>
+In-Reply-To: <d3f29e0d-7422-4ced-9f4a-6408f172e6e9@kernel.org>
+From: Marco Sousa <marcomsousa@gmail.com>
+Date: Tue, 1 Dec 2026 22:52:45 +0100
+X-Gm-Features: Aa3M54qabnhh33_xPnVi_SA9KJwH2jRdJXkLqwUL5wVR0NePC0NvDdb7TZch7uU
+Message-ID: <CAHRsBfbuFpGKgvWpbZ2Mq=ZqK3uiKCuA_1-d6uRkk0F5AjLuxA@mail.gmail.com>
+Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add
+ causes D3cold->D0 failure and hard hang
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Mika Westerberg <mika.westerberg@linux.intel.com>, linux-usb@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, westeri@kernel.org, 
+	bhelgaas@google.com, lukas@wunner.de, rafael@kernel.org, 
+	Shyam-sundar.S-k@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/1/26 12:56, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: quirk_plx_hotplug_downstream() forces hotplug on all PEX
->    8616/8617 ports
-> --
-> 
-> commit 612fc82a4bcb6bed7fd13ad74e78819a0bf1c86c
-> Author: Samyon Furman <samyon.furman@broadcom.com>
-> 
-> PCI: Add hotplug bridge quirk for PLX PEX 8616/8617
-> 
-> This commit adds a header fixup that marks downstream ports of PLX PEX 8616
-> and PEX 8617 PCIe switches as hotplug bridges.
-> 
->> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
->> index fff85df3c301c..c1ca094d6d6cf 100644
->> --- a/drivers/pci/quirks.c
->> +++ b/drivers/pci/quirks.c
->> @@ -3307,6 +3307,19 @@ static void quirk_hotplug_bridge(struct pci_dev *dev)
->>   }
->>   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_HINT, 0x0020, quirk_hotplug_bridge);
->>   
->> +/*
->> + * Treat the PLX PEX 8616/8617 downstream ports as hotplug bridges so that
->> + * resources are reserved for devices hot-added behind them. The size of the
->> + * reservation can be set with pci=hpmemsize=nnM and pci=hpiosize=nn.
->> + */
->> +static void quirk_plx_hotplug_downstream(struct pci_dev *dev)
->> +{
->> +	if (pci_pcie_type(dev) == PCI_EXP_TYPE_DOWNSTREAM)
->> +		quirk_hotplug_bridge(dev);
->> +}
->> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_PLX, 0x8616, quirk_plx_hotplug_downstream);
->> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_PLX, 0x8617, quirk_plx_hotplug_downstream);
-> 
-> [Severity: Medium]
-> Should quirk_plx_hotplug_downstream() really force is_hotplug_bridge = 1 on
-> every downstream port of every PLX PEX 8616 and PEX 8617 switch?
-> 
-> Unlike the HINT HB6 conventional PCI-to-PCI bridge, the PEX 8616 and 8617
-> are general-purpose PCIe switches where hotplug capability is a per-port
-> board property normally advertised via PCI_EXP_SLTCAP_HPC (configured in
-> switch EEPROM, strapping or firmware) and detected by
-> set_pcie_hotplug_bridge().
-> 
-> Even when no pci=hp* command-line options are passed, marking every
-> downstream port with is_hotplug_bridge = 1 causes __pci_bus_size_bridges()
-> to reserve the default hotplug I/O (256B, rounded to a 4KB window), MMIO
-> (2MB) and prefetchable MMIO (2MB) windows on all ports, including unused
-> ports and ports wired to fixed endpoints.  Because is_pciehp remains 0,
-> pci_bridge_d3_possible() also disables D3 power management on all PEX
-> 8616/8617 downstream ports across all platforms.
-> 
+Hi Mario,
 
-I simplified the patch a tad too much, let me go back to the original 
-bug ticket items to ensure what is submitted matches what the issue was.
+On Mon, Nov 30, 2026 at 05:23:14PM -0600, Mario Limonciello wrote:
+> So in talking to Shyam offline and looking at some tickets the wake
+> sequence should be coming through PCIEXP_WAKE_STS which AFAICT we are
+> not using.
+>
+> - ACPICA's fixed-event table has five entries and bit 14 is not one of
+> them, so acpi_ev_fixed_event_detect() ignores it. An SCI raised from it
+> is reported unhandled.
+> - The bit is only cleared in acpi_hw_clear_acpi_status() on S3
+> transitions. Nothing touches it in S0 or s2idle.
+> - acpi_s2idle_wake() validates wakeups with
+> acpi_any_fixed_event_status_set(), which also ignores it, so a PCIe wake
+> delivered this way during s2idle is treated as spurious.
+>
+> Can you please try this attached patch with dyndbg=3D"file
+> drivers/pci/pci-acpi.c +p" in place?
 
-pw-bot: cr
--- 
-Florian
+Thank you for putting this patch together so quickly!
+
+I applied it on top of 7.3.6-arch1 and tested a clean cold boot with the
+HP Thunderbolt Dock G4 attached, my local userspace workaround disabled,
+and pci_acpi.dyndbg=3D+p + thunderbolt.dyndbg=3D+p active (verified =3Dp in
+/proc/dynamic_debug/control).
+
+Two findings from the test:
+
+1. FADT bit 14 (ACPI_FADT_PCI_EXPRESS_WAKE) is 0 on ASUS BIOS UM5606WA.321:
+   In my acpidump FACP/FADT:
+     Flags: 0x002085BD -> PCIEXP_WAK Bits Supported (V4) : 0
+   So as-written, pci_acpi_pciexp_wake_init() would return early at
+   `if (!(acpi_gbl_FADT.flags & ACPI_FADT_PCI_EXPRESS_WAKE)) return 0;`.
+
+   To still test whether hardware raises PCIEXP_WAKE_STS anyway, I
+   bypassed that FADT check for this test build and logged initial PM1
+   bits at init + entry into pci_acpi_pciexp_wake_work_fn():
+     [ 1.776092] PCI/ACPI: FADT flags=3D0x2085bd (PCI_EXPRESS_WAKE=3D0),
+init PCIEXP_WAKE_STS=3D0 DIS=3D0
+     [ 1.776096] PCI/ACPI: FADT PCI_EXPRESS_WAKE=3D0; installing handler
+anyway for test
+
+2. Even with the handler installed and PCIEXP_WAKE_DIS=3D0, PCIEXP_WAKE_STS
+   never fired on PCIe tunnel activation, and 0000:00:01.1 stayed in D3cold=
+:
+
+     [ 6.279613] thunderbolt 0000:c6:00.5: created link from 0000:00:01.1
+     [ 6.289707] thunderbolt 0000:c6:00.5: 0: resetting
+     [ 6.289763] pcieport 0000:00:01.1: pciehp: Slot(0): Link Down
+     [ 6.289847] pcieport 0000:00:01.1: pciehp: Slot(0): Card not present
+     [ 6.321349] pcieport 0000:00:01.1: power state changed by ACPI to D3co=
+ld
+     ...
+     [ 9.615016] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
+     [ 9.617022] xhci_hcd 0000:c6:00.4: power state changed by ACPI to D0
+     [ 9.617168] pcieport 0000:00:01.1: power state changed by ACPI to D0
+     [ 9.618007] pcieport 0000:00:01.2: power state changed by ACPI to D0
+     [ 9.643022] xhci_hcd 0000:c6:00.4: power state changed by ACPI to D3co=
+ld
+     [ 9.768020] pcieport 0000:00:01.2: power state changed by ACPI to D3co=
+ld
+     [ 9.769013] pcieport 0000:00:01.1: power state changed by ACPI to D3co=
+ld
+     ...
+     [10.688216] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
+     [10.689508] thunderbolt 0000:c6:00.5: PCIe Down path activation comple=
+te
+     [10.690798] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
+
+   Notably:
+   - At 9.615 s, GPE 0x1A (\_GPE._L1A) DID fire once (gpe1A counter =3D 1)
+     when the dock's USB2 hub woke xhci_hcd 0000:c6:00.3 (XHC3), briefly
+     waking 0000:00:01.1 to D0 (9.617 s) and back to D3cold (9.769 s) =E2=
+=80=94
+     about 1 second BEFORE tb_tunnel_pci() activated 0:5 <-> 2:9 (PCI).
+   - At 10.688-10.690 s when 0:5 <-> 2:9 (PCI) activated:
+     * Zero calls to pci_acpi_pciexp_wake_work_fn() / no PCIEXP_WAKE_STS SC=
+I.
+     * gpe1A stayed at 1 (did not fire again).
+     * IRQ 33 (0000:00:01.1 PCIe PME, pciehp) stayed at 1 (from 6.289 s).
+     * /sys/bus/pci/devices/0000:00:01.1/power_state remained D3cold,
+       0000:01:00.0 did not enumerate, and igc (enp96s0) remained absent.
+   - Counters after boot:
+       sci: 62, sci_not: 4, gpe1A: 1 (EN enabled unmasked), gpe10: 61
+
+I attached the full sanitized boot log to Bug 222327 as well.
+
+I have the test kernel build tree ready here, so I can quickly rebuild
+and test any follow-up debug print (e.g. polling PM1_STS / 0000:00:01.1
+PMCSR/PME or GPE/FCH registers) or v2 patch!
+
+Thanks,
+Marco
