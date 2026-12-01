@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133869;
-	b=ma36WbkneKwNSjkUBgd+ApQPX2hiTyAETPqz4xpMWth44MwsNQqx36W2wvZcygId/feJ
-	 LpHpuWX43FIkig7PP5gL96ZvABISndIzOC00BcrrvrWMwJlXJzlAkXRPrzySfHob23qLy
-	 RYUF5BLNP1WOR4tcXY75BkunGcBzG4i3hdxBZfUpBbtinACsOU+wI+YFzayLqAfCeeDsg
-	 +FoLuLEHfnloIbksz96LB8r+Kbcqr5O7CGL/dRmPvb+sakg39K7v4WhlxjFI8P4hWpta3
-	 TIb5O1H5YcgTmGoXKBarlS3OD+6rPeOVfTH4UD1STd0IuTdUTfqrWttsP+SgQVPROAA==
+	t=1796134626;
+	b=xGBmRbyqr2SwAv4gIb8mRF6awRtXiVqGGUs4xDt792dwsvwxON7tAAu80pJ04hPHMeV6
+	 yOdTMhBAblmfFw4OsetMBMShmWY1hjxb/QPYZgZOV9W72K/4CzDAA92XAjsMUgyXw39Ih
+	 jkVHVobHmVtBcbc6viu6DA4R6tPqMebcnZuISYRcFxMRb8Ir1j2b1l3rsv695HMs1vVVf
+	 oqA7UjT/LRB2j0ADAyq5AzL/6WE2AOUzJY1St7IzBMseFqP7BilPTC8jwU3Dx19YnxDUB
+	 T/llk9Rf8A4eALcz26pJiTBvyonn575jDVzozR2aGb3xHnsofhFWR3xdjH23NG0j4kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133869;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=kPYP5K1XjA2YbzSLJo+P82VeJ0cC56q4ftR8yZgzNj0=;
-	b=4VSr/5C8geW8JGL0L1q7W27VAZvLbYhAOttl5arx6lyHIpJJRopr3lJdKz5ZpKoE51FH
-	 8z4nJqiIKygGnCgHu0eBgqZe8D+kZ4ikzmlPbBN36H0Ir0rk2iSHrpjU9MeARs8O1vbLs
-	 P3+hcPnaN4AtG4eZv/raUJKFtkEpXjjWtX3VUQ32Bp5Aqt+cpBUT460ovLNzChYBLDzTs
-	 xiVTPGp/vVIG8gnh7gzBG/zGsAvOe/1Wy58nF9RX5i2sff5cbmmahIZY3Qz2N/bnUE/3G
-	 0/7hW84gLCeRyGJjaAngIQ30MMYNpcoV2rLglO8gKfZ5uvcd9xSekZnZYKzIabBEJaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134626;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=DQWIa8ldpeHgfiOMC7eDRSmDHnNPCq9rZCXX3TOD964=;
+	b=nK6ryAKl4S6agKVPQGtwQPyNMeK3BsCY3+Jb8ouAknY9pG0e78MaGJpQ+sGmUVaFkiFf
+	 A0Nz2PWjGZl7GaUstwTqlStW22TS3n4oACukDW7csR8vmkI34B3oI9OTW/nVS492jsdlL
+	 6jpQgfcyBgkcjzSU7FPOGgAlh6aL9PXJIEgrRbpHwtHrLkZMj20Z3BA6zZF93yHxAAKql
+	 2vrNduzpi3YMmWlD8i1lGwCOY5ERz432N07OHj6pdySOvLwy47mKAPf8jMiqLJNOc3xS1
+	 W2rLsvsjn6Y8gtD2DkE10OLCBGyG/lMvpNDGoy6CBGuGvVY1QlqSOh6837A6i0+66ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="X/EIRGwO";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yIqlzjyS;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F8B606A31A
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 14:04:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F8B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F2C606A31A;
+	Tue,  1 Dec 2026 14:17:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=X/EIRGwO
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 9EF754E41803;
-	Tue,  1 Dec 2026 14:04:20 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6993C603CB;
-	Tue,  1 Dec 2026 14:04:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 66A2511EA1BA8;
-	Tue, 01 Dec 2026 15:04:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796133855; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=kPYP5K1XjA2YbzSLJo+P82VeJ0cC56q4ftR8yZgzNj0=;
-	b=X/EIRGwO7XD0dlxBXte0HKno0G5i2cwkCcW/qLDgoNGorYcu4U6v2GY//AqIVWsUSjWq4i
-	oMPNsW+Dd2AzALodqYpG3vaJQh8gnWjuPtDWTNSPcghQWhTP1WR0fRRzE5+GMDrhFtpKCF
-	XUjmgeL/kGaE7pJ2TGwl1wg93IWzM19mIjgZKLL0loXLbrkekDypC/QXXXt8uvalWeyxp3
-	6Xmz3QBopqUOdSRS8fkhG3DXXxljEUryZdvljylHLrwLe5oHKLr8oNIf6aSZj8OxzrMDsT
-	lzTD5v45nMfYXNlmyxOKDPDWGVcKaGnu+w4Nn29yC4ij53Duhmprslev5ZN+8A==
-Message-ID: <f231c60dd8e9f368ead6584c90e898c386a2f8a2.camel@bootlin.com>
-Subject: Re: [PATCH v2] PCI: Fix root port reset lock ordering issue
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Lukas Wunner <lukas@wunner.de>
-Cc: Will Deacon <will@kernel.org>, Lorenzo Pieralisi
- <lpieralisi@kernel.org>,  Krzysztof Wilczy??ski	 <kwilczynski@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring	 <robh@kernel.org>, Frank
- Li <Frank.Li@nxp.com>, Qiang Yu	 <qiang.yu@oss.qualcomm.com>, Manivannan
- Sadhasivam <mani@kernel.org>, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>, linux-pci@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Date: Tue, 01 Dec 2026 15:04:07 +0100
-In-Reply-To: <aw6rVY004faf02mT@wunner.de>
-References: <20261201110130.87336-1-paul.cercueil@bootlin.com>
-	 <aw6rVY004faf02mT@wunner.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=yIqlzjyS
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796134621; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=DQWIa8ldpeHgfiOMC7eDRSmDHnNPCq9rZCXX3TOD964=;
+	b=yIqlzjySsV9wE76kDhYP2fRGEXz9dCXDGLAl35XuEXhibLyOFrT8R8ZKArTCLUByxZZdzM/s7zAMkQUVm1RAYlfS76JlNhopXop/l11aY5MayKMhBe14qe6z4z8ha0SvmkFxef2SEvX4PEX9nBrAzt2xFTx3VVt62az6o9VJWRY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045133197;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XG0xryY_1796134620;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XG0xryY_1796134620 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 22:17:01 +0800
+Date: Tue, 1 Dec 2026 22:17:00 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Niklas Cassel <cassel@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Anju Zheng <zaj01616726@alibaba-inc.com>
+Subject: Re: [PATCH RFC] PCI: Add warning about possible danger for
+ pcie_bus_perf mode
+Message-ID: <aw7W3MxJ1UKdSI6v@U-2FWC9VHC-2323.local>
+References: <20261125155829.77269-1-feng.tang@linux.alibaba.com>
+ <awfwUC5vomjlih2U@ryzen>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -78,23 +62,56 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <awfwUC5vomjlih2U@ryzen>
 
-Hi Lukas,
+On Thu, Nov 26, 2026 at 09:39:44AM +0100, Niklas Cassel wrote:
+> On Wed, Nov 25, 2026 at 11:58:29PM +0800, Feng Tang wrote:
+> > During stability test, there was a bug that running 'mount' on a type
+> > of commercial NVME disk failed on an arm64 server and raised PCIe RAS
+> > error and panic the kernel later, when using "pci=pcie_bus_perf" kernel
+> > cmdline parameter.
+> > 
+> > The NVME device has MPS(Max Payload Size) capability of 256 bytes while
+> > its corresponding root port is capable of 512 bytes. When enabling
+> > PCIE_BUS_PERFORMANCE mode, its MPS and MRRS(Max Read Request Size) are
+> > both set to 256, while the root port's are both set to 512. But the
+> > NVME device doesn't comply with PCIe spec (v6.3), Section 7.5.3.4:
+> 
+> I assume that you are using pcie_bus_perf rather than the default strategy,
+> because with the default strategy never raises the Root Port above what
+> firmware programmed, which may be only 128 bytes.
+> 
+> pcie_bus_perf gives a Root Port its own maximum MPS without looking at
+> the devices below it, and relies on MRRS to keep Completions within the
+> endpoint's MPS, so a device that ignores its MRRS gets Completions
+> larger than its MPS.
+> 
+> My series [1] avoids this without pcie_bus_perf: with the default strategy,
+> it sets each Root Port hierarchy to the largest MPS that all of its devices
+> support, i.e. 256 bytes for both your Root Port and the NVMe. Since a
+> Function must not generate TLPs larger than its own Max_Payload_Size, the
+> Root Port then returns Completions of at most 256 bytes, even for the
+> 512-byte reads your NVMe issues. The NVMe also gets the same 256-byte
+> payloads as with pcie_bus_perf, so nothing is lost by dropping it: the Root
+> Port's 512 bytes don't help a link whose only device supports 256.
+> 
+> Would you be able to test the series on that server, without
+> pci=pcie_bus_perf?
+> 
+> [1] https://lore.kernel.org/linux-pci/20261020122854.1500883-5-cassel@kernel.org/
 
-Le mardi 01 d=C3=A9cembre 2026 =C3=A0 12:11 +0100, Lukas Wunner a =C3=A9cri=
-t=C2=A0:
-> On Tue, Dec 01, 2026 at 12:01:30PM +0100, Paul Cercueil wrote:
-> > Currently, pci_host_reset_root_port() calls pci_lock_rescan_remove(),
-> > to protect pci_bus_error_reset() racing against
-> > pciehp_unconfigure_device().
->=20
-> Per Qiang, this is necessary to avoid NOC errors when accessing devices
-> during reset, not because of a race with pciehp:
->=20
-> https://lore.kernel.org/r/aw6he+%2FVplrh036p@hu-qianyu-lv.qualcomm.com/
+Hi Niklas,
 
-Understood. I'll leave you guys to it.
+I tested your series with this NVMe device, it worked fine without
+'pci=pcie_bus_perf', and also triggered the "Malformed TLP" error
+with the parameter, same as the mainline kernel. 
 
-Cheers,
--Paul
+You asked about why we use 'pcie_bus_perf'. Our test engineers run
+stress test for PCI subsystems, with many kinds of PCIe devices (NVMe,
+NICs), and many PCI configurations, like 'pci=nomsi',
+'pci=pcie_bus_perf', etc. That's how they found the issue.
+
+Thanks,
+Feng
