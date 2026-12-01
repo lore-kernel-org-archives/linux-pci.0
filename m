@@ -1,112 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143475;
-	b=DtC5fwXCtzcKVc1b7X6/lcSxL5HDbSn6DpP8DqsF2coDoKN3nIgCvmx8VVNO4oxaWkwY
-	 bkSQgVZ0cz6Rfd6X+qZac1zf57N+3jJr14XjSmmTrpeSP08QL0vQnvH7ZBV265kJCyeu4
-	 g6V0V4CqXwqUpFPeMiLRBR7RO1uVN2YjvCkJg+nUNFU+7sfvrvWIfhlGbT/HQ09EwgjGh
-	 aXh48rr99ev6jI6iBh0Ov6L2y+YkXcPU3mO/GZ/MePaLBPPeSAoja+TTEG1UCEZkCVwoK
-	 OjzyOaAVgULOAb0OOiJiXnaowNqMTDBck2fNr9Weq0rUsdZ+mb7L6h84qeQ0CbpMB9w==
+	t=1796145512;
+	b=SXSzv5VsNz33NTdng0yGOje/uhcrFh5es02djJCYnLi0nptuwD16bktRZ4PfUsT6dliq
+	 4wBmefQt7k8JvyQV94lvLinVcvCxViiu6azBghaq3gzUrrUuqE7MQsnIB1Fk2hmhMJt8W
+	 i+Km38BwhekQ6hDZymPEAKDveG0qth5zhnY2/04W0VBJZnxKTU5PFVBUNCaqph6ASJh+S
+	 i733cllYJrIKdgsd2h1ycusIiLHVkxwKGzuol38f724h9Sr4RFyFSgg0UnEvZJVqjsXM1
+	 pdZwLSWEPc+m1cmcrrDbu2vVfOqrhcXXai3HMhtp8hYqK7xyxBy04guuAUWJBVOQ29g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143475;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3AAhOdxZe84t/XboePLgxLXG586yvVLmf1UwO8PucL4=;
-	b=ygyjZWRiMP5TdBwn0KXrsFxSt/8BM+YZxW1rJTq9psIUV1KH6ahpDIBTnOaHtLoLpjJc
-	 xL5O8j/3KrpzBFC1ATIRfj85jlEFZdA4MYUc4/1KZhKtrpONh3YDWpA5JuJyZcE34wVNs
-	 Eb7LZB5Bz869aTH+CqjryYwxZyyEw7reVjcXJTNOQkFc3SgyI+obcczJr7NPRh7OjA+xB
-	 QJDqhwp8/c5tT9hzPKry6uiIY1yVntLBGpDTlyH3YTHtAi6IwisJl+KRVrHFDmB/1kz9t
-	 FJi+3N+6RdLB5cpIDfRVc16JxSzpuQ5DH/BLcicwkkPK8NIU+Ad++Q0KwpruIxM8myw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145512;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=P2WKSPTaqtiC/BMm4whn2Nx3WAt1JUZbf2oByp5Lh4Y=;
+	b=HbyNpMdBaI5kNt9CvYPLML4/UV5X96CE9QhhwYmm6gIDbcaLnIY0O5M0RdqkK3p2o2Kw
+	 6rfFZj0tLQ/3l4qcw/Rcn6ldur2ht827PbV93iaDi9oQS3Arotv64eZmK11moXcn/We4u
+	 QWVA4CqMBTgYuB73mI4BuyOIGZtG3tDGZJuNOZz0JEt6qTY1zg9DsQdpjneZd4Rd9Brr0
+	 KSnZTAawwjl5Pbcoe1XbyM4a+wA3OSJ301ssTGQ6acgQI4PO4Kjpq1JM8xv2hHt9hlbbY
+	 GT6oZkLxBA4KUEHHM5JMylHcOP0RLI0BHnCHCvso/8zGD6f+VfYGzQhb/WUWc/FGafg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XYkzTcEz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A7SeGCK9;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JIkAvuzC;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6767C606A322
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 16:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6767C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD47606A32A;
+	Tue,  1 Dec 2026 17:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD47606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XYkzTcEz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A7SeGCK9
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6euG2347303
-	for <linux-pci@vger.kernel.org>; Tue, 1 Dec 2026 16:44:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3AAhOdxZe84t/XboePLgxLXG586yvVLmf1UwO8PucL4=; b=XYkzTcEz3fX67mLA
-	oG+Q9CI+/ZJjZ5zmfNoPErHQhCH/FNHa/4lBLF9pQt7v+vtEhG477ULZZ2W5Q9cp
-	bUW0b5OE8LthJPoxGuAAigtFWCHpeKClny9tkx1VIT9a/0kJLXGxDDG5bvM3rQC8
-	3SoAdbep8RUy/oLr4an6uhnFewwUcFGvN16hYt8ubyA7Wjl5qtjkJ7xR/WVaKG5Z
-	eek6Gmffe5NrBZ8CoFHvsyFryeEw13MSyhrhJN05fIKvpEA4BGPHBZxxcU14hVPF
-	+tROrC1MufE5SEYLbLKdq6BV1RH/yQuHqeTp2AoB8NyHWsK2PCdNbsXeMshqwLev
-	zguD3g==
-Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadjgbv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 16:44:26 +0000 (GMT)
-Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b3b74c495dso183339927b3.0
-        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 08:44:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JIkAvuzC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796143464; x=1796748264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3AAhOdxZe84t/XboePLgxLXG586yvVLmf1UwO8PucL4=;
-        b=A7SeGCK9H9Sw7WMOUX/TPvuPS4HjDdjxJydDTycWqVtWSKs8XnN6oTO4eaNUxXomcL
-         fD+3mY9zJwYiodlTEOoXJF5p9dcT8RFMwOFnBbCBb/VLNRD6E388JnA3Q+PTph9uBjYN
-         VC/KuKK1t2sVvTm9Wn4Tws8yUi7vme3SUP6qVaukgixuU/ir3ItLvkRnaxJhQ9Y2h3wu
-         SMAbLukHXM83BeBMFGLFuV6NN7AROwfTGtlN9w6PGvuVhfvub1uqti4xqAVRkSuyuXz5
-         eX62I8gRaPJtbmq3AdpnHUQpnb5L5fGwO8uyXkkG2sn9S1fW1s1vIK8yGLIZmGyJQJJk
-         1xCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143464; x=1796748264;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3AAhOdxZe84t/XboePLgxLXG586yvVLmf1UwO8PucL4=;
-        b=gr4gJ5X1CSPzS3TKDqnvUQOiOiF33D+tCbLWUp+iNlz9GNjL5gvICnPUINV5FyxP+W
-         9WgycpGvOLZ5sL77nVryOqrlMv+jwqDzD7fZq9c9xQ8CWtmP6i/QB74ejR/DOhp3rcB4
-         FcS676pSai4aQ9Q/o6LL6Msk3cj1eS+dI4+T8eobRMBtdR1JehdKh8MPOQOx4T6LDtp9
-         lD2OIcPKPkQe8fFCgH/v/84yAp8cIO71oDma5jBxnGQCqZPBUz6+sEaAuq0fta+LMXAt
-         Ii7JlzM0VMwy75t1xAhoqVog923dN7Ne/ajlf2w6CB1hJt0O1CeIkS0NsPVl4z2dBO3b
-         ec9g==
-X-Forwarded-Encrypted: i=1; AL+hErFA+v42twzQ/U80idzfOiyXgyhuU32TwDRy976pVX0yEGsrbJ0RxGvdtJSincr0kY6NtMw5G1BvOH4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/yBW2ytb1rI8RDQlkvp0Fl4XttA6PgIgNo1WwhQ2YrD389IeTQ
-	/gnwlg008KGPdk7obqEc51se9VT6S4sUJT+vJ8cCGE7ZyA492Lje5Rwq9ZFT9T4N4TDG86aF7/8
-	yVzywwb2wWxUlP2xpZFrjVsuOAawL2vH68Sc5H8OsXhNEPGmgxBBuCxdwjAT6Jb0=
-X-Gm-Gg: AZFdTZfsK5PD4AVk0cg0oVilZ63YkeKlx5hXMFd2zhMf7Nahz2gCbbvEzz5usOHPTxi
-	VDtRwuAC4zmJbJtUy58T+uNQWSwDJUdpH+fEaW8rwWC1X9lU+JUwUh+YXnGqEWVnf6ABU4PjpH4
-	jIaZRlX0iau2Nughknglmp/HfipiDXryzbF+d18cEjvn8JPqoho8fz2Cy0c+3TjUnDK4lyA4qFu
-	VRzTeLCjXiuVT0F040b2fV3F9kOp+wWaSOBXTkhHQhhvcViYCcEx2SAaJzoSZagbvwSuauVDLQ6
-	8U1F+s3l6xSCGU1Rfai1osVJry8clq8/a8ankCW3mA6tpW8cgRJjaV6xpZTB6gFS1L/8LXkUS2Q
-	cZ4FsFCOqb7lFqiMmSHNoNyRnDwIkYhI+ra9amU0Q+5WI43uv1/i5k+ONcVqsMlavZtF90wMce/
-	62kVp/GvLgHm4nQp8vCGIT8asw16lKWqDMCw==
-X-Received: by 2002:a05:690c:4806:b0:8b4:d8f4:8cd1 with SMTP id 00721157ae682-8b52047e643mr139434217b3.56.1796143463634;
-        Tue, 01 Dec 2026 08:44:23 -0800 (PST)
-X-Received: by 2002:a05:690c:4806:b0:8b4:d8f4:8cd1 with SMTP id 00721157ae682-8b52047e643mr139434077b3.56.1796143462963;
-        Tue, 01 Dec 2026 08:44:22 -0800 (PST)
-Received: from ?IPV6:2a05:6e02:1041:c10:d8da:78b0:ad48:3b53? ([2a05:6e02:1041:c10:d8da:78b0:ad48:3b53])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm72565877f8f.3.2026.12.01.08.44.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 08:44:22 -0800 (PST)
-Message-ID: <3159e4be-597a-4bf3-b61b-1cd300be2f75@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 17:44:21 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796145512; x=1827681512;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=P2WKSPTaqtiC/BMm4whn2Nx3WAt1JUZbf2oByp5Lh4Y=;
+  b=JIkAvuzCjbGL1UUPxxpNMOmpn+qqxaXgSR3p/3NFJZxdwXtCfZNXrw24
+   z4lKR9Qjw00UiRymK872PkL51nl5laadbfyd7scf+JbU0rcFqhLymQ7eM
+   WE0az7Um5eLeHhYMuKq8nl3iEunHZIQZtMpMxLLa4T8YiR+tA75n4LMiL
+   H22p3Ifd1g8IfVd3gGxfZAS1dO+s9Qj5MDPWlt+/KOtBIKy3V1TppUIPS
+   L6Ai5LVuwS5bdseOgf+3bwtjD/35XG9FEvb2f4hjIwUs5K9E7kgslpMWo
+   9GG4JOGzM4exQ0fxV9pATf5KqY8bd0t7TRFid+f1MUOT0c2VJNWyQouCA
+   g==;
+X-CSE-ConnectionGUID: Mk1FUFmHQyyOneLx+FDfow==
+X-CSE-MsgGUID: 4FEQCMjDTEW0S7e94+009A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5045947"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5045947"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:18:31 -0800
+X-CSE-ConnectionGUID: KcIUFOe9RCSD9kWpS95uuA==
+X-CSE-MsgGUID: 1mO5KqpxSIKUkW2JHNPMaw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="14917734"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:18:28 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 19:18:24 +0200 (EET)
+To: Bjorn Helgaas <bhelgaas@google.com>
+cc: linux-pci@vger.kernel.org, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 02/11] PCI: Use Header Type in
+ __pci_bridge_assign_resources()
+In-Reply-To: <20261109210714.3862-3-ilpo.jarvinen@linux.intel.com>
+Message-ID: <24067d40-cb42-5f86-e878-0c1e56988dc2@linux.intel.com>
+References: <20261109210714.3862-1-ilpo.jarvinen@linux.intel.com> <20261109210714.3862-3-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -116,138 +79,35 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] PCI: qcom: Recalibrate the PHY on temperature drift
-To: manivannan.sadhasivam@oss.qualcomm.com,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
-        devicetree@vger.kernel.org
-References: <20261125-glymur-thermal-fix-v1-0-b93a9feae156@oss.qualcomm.com>
- <20261125-glymur-thermal-fix-v1-3-b93a9feae156@oss.qualcomm.com>
-Content-Language: en-US
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-In-Reply-To: <20261125-glymur-thermal-fix-v1-3-b93a9feae156@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 6G7HLmaOSeOJIxvjN5z3e_1I0A97o3EZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2NiBTYWx0ZWRfX90UVHcREmL/P
- Xat5Bpsmoc87jKwpGI9u5eV2bZoWXMHQ5ibWLlwEZPlnRJn0yrd54szDiA+VUHiLNh9Hz/v2q74
- drJb2/KkAb3j+UdZItHEmFRzJkM3INgIYzr+Oq3USQTOKVZin9mLsYJ2X7hwsKXOAeLxrj09mm1
- J36X4qsYnWUsLhT9yxNvzWiyINhWC69Bf7+FM+XVEVRlK8a/Dln+q9kfZYy1vD/dAQU7xn3jMUO
- o09RGcMbyk8rTKCXpAzvLWlpATjjTzFWuZ0C349BGRXYiS9gsXGPKLcBe2rVtg7bKMNJzUhHzOd
- dsowPJN+ryhsBNhrAKWe68S86Gx3IxJ8jl6rho51wmkvSxNI40UQjtusVZUmYE5G8HnNBiSUpQd
- izRW9VzdFX+KsP97/cwKeh8nEgWCDxC1Nea3ifgkzc39CYpwcHw5ivXVX9pPvqFUW3PPBr8J48w
- LscAFVyQCsJEjVaKDxQ==
-X-Proofpoint-ORIG-GUID: 6G7HLmaOSeOJIxvjN5z3e_1I0A97o3EZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2NiBTYWx0ZWRfX7s/StSrNgod5
- QrqsEiRxw7lqO07I6vE0kIXYMlLLUZ2MkQ+UsIz/tFRdCdunYvBUcB58jZh7eg6ViP6UdsB6oxj
- IJ7HE2SLcHLYHmSvww+XqUuCkgwEEYA=
-X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0ef96a cx=c_pps
- a=g1v0Z557R90hA0UpD/5Yag==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=--itUQ8Ax_PAFucu8LMA:9 a=QEXdDO2ut3YA:10 a=MFSWADHSvvjO3QEy5MdX:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010066
+Content-Type: multipart/mixed; boundary="8323328-470676214-1796145504=:1168"
 
-On 11/25/26 11:17, Manivannan Sadhasivam via B4 Relay wrote:
-> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-> 
-> Some PCIe PHY instances on SoCs like Glymur benefit from periodic
-> recalibration to compensate for temperature-related drift and maintain
-> stable link operation. Otherwise there is a potential for a link drop. The
-> recalibration is performed by the hardware during a PCIe link speed
-> switch, which the driver initiates once the temperature change on a
-> polled sensor exceeds the defined threshold. For this purpose, the driver
-> needs to know which sensors track the PHY temperature and the drift
-> temperature.
-> 
-> First, get the list of thermal zones and the drift temperature by parsing
-> the 'qcom,pcie-recalibration-thermal-zones' DT property. Then record the
-> current temperature of each zone, which is the reference the drift gets
-> measured against. Then schedule a delayed worker thread 'recalib_work' for
-> every 5s to monitor the temperature drift and initiate the recalibration if
-> the drift happens.
-> 
-> qcom_pcie_recalib_work() does the actual work of reading the sensor
-> temperatures and performing recalibration when required. The worker
-> compares every zone against the reference recorded for it, and if none of
-> them has drifted far enough, it skips the recalibration. Otherwise the
-> worker performs the link speed switching by scaling down the Target Link
-> Speed to 2.5 GT/s and then restoring the original Target Link Speed. This
-> forces the link to run Equalization again, which recalibrates the PHY
-> against the current temperature, thereby maintaining stable link
-> operation. Equalization only runs on a speed change to 8.0 GT/s or above.
-> 
-> Finally, the recalibration has to be stopped across system suspend as it
-> touches config space, which is not reachable once the interconnect paths
-> are powered down. So cancel the work in the noirq suspend callback and
-> rearm the recalib worker on resume.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-This implementation introduces a separate thermal monitoring mechanism 
-in the PCIe driver, including temperature polling, threshold management 
-and drift detection.
+--8323328-470676214-1796145504=:1168
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Wouldn't it make more sense to handle the temperature monitoring in the 
-thermal framework and notify the PCIe driver when the temperature 
-deviates from a reference by a given amount?
+On Mon, 9 Nov 2026, Ilpo J=C3=A4rvinen wrote:
 
-The PCIe driver would then only be responsible for performing the 
-recalibration and updating the reference temperature upon successful 
-completion.
+> Commit b2fb5cc57469 ("PCI: Rely on config space header type, not class
+> code") converted bridge window sizing and assignment to use the Header
+> Type but __pci_bridge_assign_resources() still uses the Class Code to
+> decide how to program the bridge windows. A Type 1 bridge whose Class
+> Code is not PCI_CLASS_BRIDGE_PCI gets its windows sized and assigned but
+> they are never programmed into the bridge.
+>=20
+> Use the Header Type also in __pci_bridge_assign_resources().
+>=20
+> Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+> Cc: stable@vger.kernel.org
 
-This would avoid duplicating thermal monitoring across drivers and 
-potentially allow interrupt-driven temperature monitoring instead of 
-periodic polling, whenever supported by the hardware.
+This patch has been superceded by:
 
-Temperature drift monitoring is not necessarily specific to PCIe PHYs 
-and could benefit other devices requiring temperature-dependent 
-recalibration.
+  https://lore.kernel.org/all/20261201155844.2278-5-ilpo.jarvinen@linux.int=
+el.com/
 
-Another concern is the thermal zone lifetime management, which is 
-currently a weakness of the thermal framework when thermal zones are 
-accessed by external consumers. What happens if the module providing the 
-thermal zone is unloaded while the PCIe driver still holds a pointer to 
-it? Without proper lifetime management or a mechanism to notify 
-consumers when a thermal zone is unregistered, the recalibration worker 
-could dereference a stale pointer, potentially resulting in a 
-use-after-free.
+--=20
+ i.
 
-How is the temperature drift threshold characterized?
-
-The implementation assumes that the PHY electrical drift depends solely 
-on the absolute temperature difference since the last recalibration, 
-regardless of the temperature variation rate, the absolute temperature 
-or the thermal history.
-
-Is this assumption supported by hardware characterization? Could a slow 
-temperature increase or prolonged exposure to a given temperature cause 
-electrical drift that would remain undetected by this mechanism?
-
-Additionally, with a polling interval of five seconds, transient 
-temperature excursions between two consecutive samples may remain 
-undetected. Could such excursions affect the PHY calibration even if the 
-temperature subsequently returns within the acceptable range?
-
-Finally, updating the reference temperature when the recalibration fails 
-could mask an uncompensated drift, allowing it to accumulate over 
-successive failed recalibrations without being detected.
+--8323328-470676214-1796145504=:1168--
