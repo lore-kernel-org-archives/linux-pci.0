@@ -1,73 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122912;
-	b=OrlvYsy9ScOEhnKa56FOfmyq0gjZ3wAImXtjtNkT0QK8DKHdoLZVc/C4Qf3wiz9xevzp
-	 WQYEWHrkYU2Kr1maJ4xK0WXN7AMFhlOWVKGd5CBhAnv+S+f9O1l6Jfb8pav1lT20907o/
-	 Qz/ddqMrr+Z69Izsy6z0qtsysJMZLheiFS0FhOMbNYHd6MRa7NJcQHJv68R0ywWyuvBGT
-	 0uw8YoDIn259deKfg5xez/Xi8amDZMQshyNM4uV/mYZZsuyZRklClMxRONQnJHYwZAGVt
-	 r57YbaLiioHYMKVFz+S8talylgqVDa5hOB2sCZMC6s/R3/pa7F7HYCFcNJ/wAf5hY4w==
+	t=1796122940;
+	b=kuZshJjsMqGeDgF5IxBDD3RuHEW133BETLh/5qE8mYo8dEc8/WRJKLLywQdcPlutw8Im
+	 H03WR7mrX5XVmXNPSqx1XqgsqE5996zkODRjBbyIa4+dDddddEhM8U5WkCBtz5ATEpRBq
+	 msf29rG+bw+66oYOXrsnqqQsR4YMIlepZ0qzJa/x1rog2L799JwkfpvL+M2+EzhaexS7Y
+	 MCGMfsqJBM39Vxr+e7AcoXD8j+2WwaLLmfjH7db/DBbV67+ZT/hplPE/WmIqquek8Tn3i
+	 rqq9MPF9esFElBn/bwvfT46Xm9fRm7OLsG1J0k4AgX6kRMRnOdp72pmoLhazGrHBBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122912;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=k500jxZ/IJBI++3s9q/TxRrVUhvlb1c8y50G9KoBv4Y=;
-	b=OHsdP+tXRNWZ7qn+KutHekyqBgj+4gV53uhteqCvXa1I0/HF9FI6iHEnX29cdZrWO/VD
-	 QvGXP5zq+awbUl/TBDVn4I2UAbDd6FwM8FbQh4zuBkAWn/3ZaUtUVQL9pbiVMEXnkNnBg
-	 a46xRSHUjxTR2jIaeP7MV0TADMDPDbTUSBe+Xi8nU99xkmCRBA8W8gJaiFu7XN8vwtPDH
-	 UCIv+HbcdN+CZPTHnx0CJ9s6wsUkhMI0n8+6iSDYm5w8GbLvp5oXHkZhhp+OnSV3p2Wyq
-	 AY7BhE1BUFnNulw/42K4/4FlmlPbpi9xR1wCBMFGi13Eu/JnIaWFkOuTUihbS5ajM/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122940;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=StQQJSeX3lFgGrazuweC9IucLWZi42BeWhCf2eWDMwg=;
+	b=fd37mVJCBqQEEkltdPoU5DPWScF/R18rY3MRsNLzhHKV7F9sDx1isRzhhsC1ya9E8Opc
+	 BAXOsEYDVBegEtLFmAhAHGcuWfTzcuTyFfX9LTD1oDbQKEnEO80PYNw7SxPjNI5HbzDgw
+	 TR46x4C3NRVW26p/RNYpfsr6RzatAwFzBjDHWu9Q6Jw5ytIeZuzMLLEfn5DfAgyRtQowh
+	 +Y25zqNE3IJffhkIm29/82EnNftOhOhZvdL3hMlaBq8o0AL4Aen6YCviTbsebj6qws/Om
+	 VyVD9jJ4f7CaSQD/NK4Si9VhfGU/lJxS7dEYdC/oNOAHO1PeArLeFcnbGOyCvkjE9SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D18me52e;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23082606A320
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 11:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23082606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D18me52e
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 52B174E41799;
-	Tue,  1 Dec 2026 11:01:50 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 25D44603CB;
-	Tue,  1 Dec 2026 11:01:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B5E1111EA11F6;
-	Tue, 01 Dec 2026 12:01:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796122909; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=k500jxZ/IJBI++3s9q/TxRrVUhvlb1c8y50G9KoBv4Y=;
-	b=D18me52eOU2qhXjzKCW86dOrdNxCQ0Fq3/BiEKQjGSVvcPfAvA8wNpoZR5NKbbvvk+2y5X
-	ify2PY7h/hTlashCtViQyxN3BKhBYW4IKkB6QTkL3zwgWcF3rZxIDWAKwMPIlg7xBJU+Fq
-	OgBxqSZ4wstQlETRLf1hGRUtiNb2LYKRicefVk4c4U4y1PhAVyBi6asSCQKJ+q07Omc22P
-	CjB2IlSpgukKXXZisD7G6iJ+5A07H3NDkbneuMKUR2oR6quAtooymNR4PObqX05DJxOgBW
-	QD2vckUS/PjVOei5i61ie6iykNzNBNQPSIbdWBXeWG+bTerScBy/pGE2y2ZiVQ==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Will Deacon <will@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Qiang Yu <qiang.yu@oss.qualcomm.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Paul Cercueil <paul.cercueil@bootlin.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] PCI: Fix root port reset lock ordering issue
-Date: Tue,  1 Dec 2026 12:01:30 +0100
-Message-ID: <20261201110130.87336-1-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62518606A329
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 11:02:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62518606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 4872538F;
+	Tue, 01 Dec 2026 12:02:11 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 333F0602095E; Tue,  1 Dec 2026 12:02:11 +0100 (CET)
+Date: Tue, 1 Dec 2026 12:02:11 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Thomas Belway <thomas@belway.ca>
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] v7.3: boot hang in PCI enumeration on AMD EPYC
+ Rome, with pcie_ports=native (ANFE unmask on 1022:148a?)
+Message-ID: <aw6pM41ZRPDSqHfi@wunner.de>
+References: <a138596b-9ff2-4484-abd1-9c4784f0a106@belway.ca>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,61 +56,44 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a138596b-9ff2-4484-abd1-9c4784f0a106@belway.ca>
 
-Currently, pci_host_reset_root_port() calls pci_lock_rescan_remove(),
-to protect pci_bus_error_reset() racing against
-pciehp_unconfigure_device().
+On Tue, Dec 01, 2026 at 01:26:50AM +0000, Thomas Belway wrote:
+> This is my first regression report so please let me know if it needs 
+> improvement.
 
-The reset function then calls pci_reset_bridge(), then pci_slot_reset(),
-pci_reset_hotplug_slot(), which will call the .reset_slot callback.
-For a pciehp root port, this calls the pciehp_reset_slot() function,
-which will grab the 'reset_lock'.
+Thanks for the report, you're doing great.  I apologize for the breakage.
 
-On the other hand, the pciehp IRQ handler pciehp_ist() gets the
-'reset_lock' first, then calls pciehp_handle_presence_or_link_change(),
-which will call pciehp_enable_slot(), __pciehp_enable_slot(),
-board_added(), then finally pciehp_configure_device(), which will call
-pci_lock_rescan_remove().
+> The firmware does not grant AER to the OS, so with pcie_ports=native the 
+> kernel forces it:
 
-This is a typical ABBA locking issue. However, the rescan lock is used
-in pci_host_reset_root_port() only to protect against the PCI device
-disappearing. We can keep this protection while fixing this locking
-issue by getting a reference to the PCI device instead.
+Is there a BIOS knob that turns on native AER, or what's the reason why
+"pcie_ports=native" must be used?  It would be interesting to know if
+the same issue occurs with native AER if it's granted to the OS.
 
-Fixes: 4c99bace4f4e ("PCI: host-common: Add link down handling for Root Ports")
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+> I can test patches, for example an EARLY quirk setting no_aer_anfe for
+> 1022:148a, or a revert of eddba19b8b5f on top of 7.3.y. Full serial
+> excerpts of the three boots and the lspci output are available on request.
 
-Changelog:
+Below is a patch to set no_aer_anfe for 1022:148a.  Does it help?
 
-v2:
-- Grab a reference to the PCI device in pci_host_reset_root_port()
-  instead of grabbing the rescan lock. This makes the ABBA locking issue
-  disappear.
----
- drivers/pci/controller/pci-host-common.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+It's unclear to me if this is a general problem with the PCIe Dummy Device
+on AMD Rome or whether it's specific to the BIOS.  In the latter case,
+a DMI quirk might be more appropriate.
 
-diff --git a/drivers/pci/controller/pci-host-common.c b/drivers/pci/controller/pci-host-common.c
-index 35ee51cf9d06..157328f393f4 100644
---- a/drivers/pci/controller/pci-host-common.c
-+++ b/drivers/pci/controller/pci-host-common.c
-@@ -327,11 +327,10 @@ EXPORT_SYMBOL_GPL(pci_host_common_d3cold_possible);
+-- >8 --
+
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 1aa87a3ef9ed..fedfef06ab1b 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -2584,6 +2584,7 @@ static void quirk_no_aer_anfe(struct pci_dev *dev)
+ 	dev->no_aer_anfe = 1;
+ }
+ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_APPLE, 0x1802, quirk_no_aer_anfe);
++DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_AMD, 0x148a, quirk_no_aer_anfe);
  
- static pci_ers_result_t pci_host_reset_root_port(struct pci_dev *dev)
- {
-+	struct pci_dev *pdev __free(pci_dev_put) = pci_dev_get(dev);
- 	int ret;
- 
--	pci_lock_rescan_remove();
- 	ret = pci_bus_error_reset(dev);
--	pci_unlock_rescan_remove();
- 	if (ret) {
- 		pci_err(dev, "Failed to reset Root Port: %d\n", ret);
- 		return PCI_ERS_RESULT_DISCONNECT;
--- 
-2.47.3
-
+ /*
+  * Under some circumstances, AER is not linked with extended capabilities.
