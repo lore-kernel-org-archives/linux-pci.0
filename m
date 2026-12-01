@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115402;
-	b=xQZo5rdF+vn7dvXLdG3H98EQ2iZDz73Hjv9xGJtYzzQk2rJZcqK3nPGmyzJwCKjvy668
-	 Cdm2NQam/6Eec7Qr3DeMXNqhLcAFtYljLpgRlfYejWi3WwqSS1HnwO2Gt+AYnO7PZZl/q
-	 Z2DquC5ecpyHl25bwXjo0e7L7bJp3ntDvh/YOL8hjafMfSrxcKCnCLEYFkAUs9TNUerAH
-	 HuJ06otEJsJNy+oQlamfcbne1ZP2EOTbbUm8PrcKPexM3Ow0iGGhscQjk2egL4TtDuiBy
-	 d4y4vSKwyw0AZ6AkQfK+xeyCbkJaJW80tFhFVJydl2V7rv1rfW7lffKuoiMhO0M5O0g==
+	t=1796116112;
+	b=CRrfkqUWmQO7XlXK63LTABlXcVfttRzTeEpRNS+Yhf4a6bxNDsgqYrAsVaRgU1x6JwvQ
+	 aIqtHReCrKpJWqYolXfvqHHPv1CGxWu/D+GalUsDNb9PTqvR9I+DJRmDU18zZUSTFzHDi
+	 nqG0D1pPQkkuCbZ/cTSxvnyXIYd5680Q2qKTx/8Kha+SfkNb9mEDZeoZxBTUl46GGYaBZ
+	 Y+NNk6cXQtUF6IOhYY+nqcqGqhdiipRdoQ92LQf8xfF8NyB9on7XzBFTQ2SdtLLWWyyjf
+	 4kLrvTYwoSUDg5EJU4U6Hz57w3SMs3Ki80yifVF70FL8h6HDPdZ4yxahbbQVwpey09w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115402;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=e6LxdO7OiNovFbJslmHGg/Vm8tlmlD/mHTMxoQupAl0=;
-	b=Sdi8V4dtLYBiT2HhNDU6PqJzHo6ZywcuFyRmGXGk0N/Df96FgtRSgzP7ae8VmmbLDs4Q
-	 Lyfvx0G9bMfkXm8TRkTJDLpYHFL5Hk/QRTGLe7RHucvMDsdphqdkVa3uU/eUTzFhehT7P
-	 nK2RrZ/cOs3mj+iPIYy7cOLhDQQjo4ILElxuXFxTZnwy29dglkwEmHVp8ooXMpcH8kCIG
-	 nrYd4Z/uhaewI7rYAfb70WU6hGmGBfZKnZpRN9ag2EFVUbzqDt7oNeKkRewSznDWPWW6R
-	 Q5Sz7s9XSyG1M5xW8c4/nCvWxqGGKMgYgNVmfwdCfKtjDVyj1ng7gHRz+mwkPT7gVRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116112;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=/wSDl5Ec379F6JOmnq89IotCj89o0SXFLy+kS51INwY=;
+	b=Ae5BeTktzdTUJPHNC5pNvDlW38ZUKxjZyxj9QBb/eEciFiEfs1ow8X0KDlMgOII0SwLE
+	 NpHfJ2mLDjctSxc41+XhuFqqNAlmKMDqsynx4wB6oGDvHoyi7l/PvFkzFv2IlJ0TCG+9y
+	 KgYPHvl786jFGdwTaZ9q3X96VEsnRZlPNFm0J9/oOEHur9wnWsMEX5RgMUy/iJJCKkZwE
+	 r8jyGVfd5aYqMaRf3N104Pp7mS8nYOZ3TIhGuv4yzdBtoOiLcEl/f2FNi6NFv798yBZ7Q
+	 m7LkMzlfYinOYfBFhKkDt8g83gBHjqDy5zOz22ouk6imdZ5sMSI2Mm4v67ujDGMiarw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SuCg7+bO;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iSXIv0La;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35EA606A31A;
-	Tue,  1 Dec 2026 08:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D35EA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC8A5606A329
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 09:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC8A5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SuCg7+bO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796115401; x=1827651401;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=e6LxdO7OiNovFbJslmHGg/Vm8tlmlD/mHTMxoQupAl0=;
-  b=SuCg7+bO6h8Z0fw+1cj74T08/LDffim93nXlqaM70h7GFD8cUTHudYL9
-   QX4/+tJAP+Q0hjiHQCHN1u1SbKcgvs78Efes+UQBJUamqVCK7oilabrpA
-   ZTe7uwvJ8nehFJ6bt7b3a19hPs0VoKBpMpe/WgzPs5coJBx4iAyOoFnfF
-   exMACffqS7r/3eo4Ahd694YpYGT1gcmoGryphw7OEDKXlZiBCJGkCWhze
-   n0r37d0Njfb+gGxXfREx2dfRT+4QfJswRMQmQ2sEwpcawP7qhS0olPS3L
-   NmJVdCiTy5jp0YTw0sVK1b5ZvIe7bCTANALFf/Mb3CQmSFIy8D+NWlfK+
-   A==;
-X-CSE-ConnectionGUID: BpbajL1UQAW1suWacwqbnA==
-X-CSE-MsgGUID: hkUH/PVUQDOSu1k2WHqT3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4945367"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4945367"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:56:41 -0800
-X-CSE-ConnectionGUID: Y75WSdExQTS4D3C276mgnA==
-X-CSE-MsgGUID: rd5FxMmvQ6WskhvmPx0eWw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13314739"
-Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:56:36 -0800
-Date: Tue, 1 Dec 2026 16:56:28 +0800
-From: Zhenzhong Duan <zhenzhong.duan@intel.com>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
-	kvm@vger.kernel.org, patches@lists.linux.dev
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-Message-ID: <aw6LvOrw3JsWFQ2f@gnr-sp-2s-612>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iSXIv0La
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 0B1EEC2B9CB;
+	Tue,  1 Dec 2026 09:08:40 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8293D603CB;
+	Tue,  1 Dec 2026 09:08:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 351AE11EA0AF0;
+	Tue, 01 Dec 2026 10:08:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796116108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/wSDl5Ec379F6JOmnq89IotCj89o0SXFLy+kS51INwY=;
+	b=iSXIv0Lar3OVRWfTa4tpzYLh0QcuOUSRiqyifAQMYjqH/RNVrwBYq61FNVDpVw4uiitCky
+	9WSO0eT0/AISdJVY5fQv3gR2ZXC76pKvBQoiVFQ5VUOiXqq7JhbFVStjZkFVevMJHdYoJL
+	5JcHpoy4bmhlGjVFVUz3SCILrWMJTI3r6q9KYlBwV1cYGIx/8ce3rrhYSsxXdcdZV/BM4f
+	7kFg8VzspdjGqZywFMWZNiXPxH5uqno/xrukj894dM/zUYRxK2+DzgqSSRV6j2VeUAaq73
+	aUtlqaL6wA+Uq1b7HaZfCoNh+tzXOMxw22akWWUjgHaPoBJDOkfbgBwWiLTx6g==
+Message-ID: <237a9b5170ecbda43074cfb07b3eb04458dc1b9d.camel@bootlin.com>
+Subject: Re: [PATCH RFC v2] PCI: pciehp: Fix AB-BA deadlocks between
+ reset_lock, pci_rescan_remove_lock and pci_slot_mutex
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Lukas Wunner <lukas@wunner.de>, Qiang Yu <qiang.yu@oss.qualcomm.com>
+Cc: Will Deacon <will@kernel.org>, Lorenzo Pieralisi
+ <lpieralisi@kernel.org>,  Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=	
+ <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob
+ Herring	 <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Nirmal
+ Patel	 <nirmal.patel@linux.intel.com>, Jonathan Derrick
+ <jonathan.derrick@linux.dev>,  Frank Li <Frank.Li@nxp.com>, Manivannan
+ Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>
+Date: Tue, 01 Dec 2026 10:08:18 +0100
+In-Reply-To: <awyT2eWWL12bLxcH@wunner.de>
+References: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
+	 <awyT2eWWL12bLxcH@wunner.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -93,77 +82,71 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
-> A confidential guest needs to lock a PCI device before collecting and
-> verifying evidence about it. Userspace also needs a way to unlock the
-> device after use or when verification fails.
-> 
-> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
-> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
-> lock callback. Unlock calls the matching driver's unlock callback
-> 
-> Take device::mutex to prevent driver attachment, then pci_tsm_rwsem
-> for write to protect pci_dev::tsm during either operation. This order
-> matches PCI DMA preparation, which runs with the device mutex held.
-> Return -EBUSY if a PCI driver is already attached. Also call unlock
-> during PCI device removal or TSM unregister, using the same lock order.
-> Guest TSM unregister processes one PCI device at a time and releases
-> both locks before moving to the next device.
-> 
-> Require ARCH_HAS_CC_PLATFORM and select CONFIDENTIAL_DEVICES so
-> pci_tsm_unlock() clears the device's accepted state.
-> 
-> Expose the TSM class device's pci_mode attribute so userspace can
-> distinguish host link TSM from guest device-security TSM. Evidence
-> retrieval and acceptance are handled separately through the attestation
-> subsystem.
-> 
-> Based on the original Device Security LOCK patch from
-> Dan Williams <djbw@kernel.org>, adapted to the current PCI/TSM structures
-> and locking rules.
-> 
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->  Documentation/ABI/testing/sysfs-bus-pci   |  35 ++-
->  Documentation/ABI/testing/sysfs-class-tsm |  19 ++
->  Documentation/driver-api/pci/tsm.rst      |  47 ++++
->  drivers/pci/Kconfig                       |   2 +
->  drivers/pci/tsm.c                         | 247 ++++++++++++++++++++--
->  drivers/virt/coco/tsm-core.c              |  48 ++++-
->  include/linux/pci-tsm.h                   |  21 +-
->  7 files changed, 401 insertions(+), 18 deletions(-)
+Hi Lukas,
 
-<...>
-  
-> +/**
-> + * pci_tsm_unlock() - Transition TDI from LOCKED/RUN to UNLOCKED
-> + * @pdev: TDI device to unlock
-> + *
-> + * Returns void, requires all callers to have satisfied dependencies like making
-> + * sure the device is locked and detached from its driver.
-> + */
-> +static void pci_tsm_unlock(struct pci_dev *pdev)
-> +{
-> +	lockdep_assert_held_write(&pci_tsm_rwsem);
-> +	device_lock_assert(&pdev->dev);
-> +
-> +	if (dev_WARN_ONCE(&pdev->dev, pdev->dev.driver,
-> +			  "unlock attempted on driver attached device\n"))
-> +		return;
-> +
-> +	device_cc_reject(&pdev->dev);
-> +	to_pci_tsm_ops(pdev->tsm)->unlock(pdev->tsm);
-> +	pdev->tsm = NULL;
-> +}
+Le dimanche 29 novembre 2026 =C3=A0 22:06 +0100, Lukas Wunner a =C3=A9crit=
+=C2=A0:
+> On Thu, Nov 26, 2026 at 12:26:45AM -0800, Qiang Yu wrote:
+> > Commit 5b3f7b7d062b ("PCI: pciehp: Avoid slot access during reset")
+> > introduced ctrl->reset_lock to serialize a Secondary Bus Reset (SBR)
+> > with the pciehp code paths that read the Link Active and Presence
+> > Detect bits, both of which flap during an SBR.
+> >=20
+> > pciehp_ist() holds reset_lock across the whole event handling,
+> > including enumerating or de-enumerating the hotplugged devices. That
+> > nests two PCI core locks inside reset_lock, each taken in the opposite
+> > order by a concurrent SBR, causing two AB-BA deadlocks.
+>=20
+> It looks like you're trying to fix two separate deadlocks in a single
+> patch.=C2=A0 Can this be split in two patches?
+>=20
+> > A Root Port reset from link-down recovery takes them the other way
+> > round, pci_rescan_remove_lock -> reset_lock (the boot path, via
+> > pci_host_probe(), takes the same reverse order):
+> >=20
+> > =C2=A0 qcom_pcie_global_irq_thread()
+> > =C2=A0=C2=A0=C2=A0 pci_host_handle_link_down()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_host_reset_root_port()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_lock_rescan_remove()=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 # pci_rescan_remove_lock
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_bus_error_reset()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_reset_bridge=
+()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_=
+slot_reset()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 pci_reset_hotplug_slot()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 pciehp_reset_slot()=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # down_write(reset_lock)
+>=20
+> Why is it necessary to lock rescan/remove for a reset?
+> This looks wrong.=C2=A0 I suggest removing pci_lock_rescan_remove()
+> from pci_host_reset_root_port().
 
-Vendor specific unlock() implemenation can fail for whatever reason, don't
-we need to return the failure to caller and finally to userspace?
+Manivannan said in the v7's cover letter [1]:
 
-I looked into old thread but didn't find why, sorry if I missed.
+"Added pci_{lock/unlock}_rescan_remove() to guard pci_bus_error_reset() as =
+the
+device could be removed in-between due to Native hotplug interrupt."
 
-Thanks
-Zhenzhong
+On the pciehp side,
+
+pciehp_unconfigure_device()
+  pci_lock_rescan_remove()
+  pci_stop_and_remove_bus_device()
+    pci_remove_bus_device()
+      pci_destroy_dev()
+
+So if you don't get the unscan lock in the reset path, which can happen in
+parallel, you risk a use-after-free.
+
+Cheers,
+-Paul   =20
+
+[1]:
+https://lore.kernel.org/linux-pci/20260310-pci-port-reset-v7-0-9dd00ccc25ab=
+@oss.qualcomm.com/
