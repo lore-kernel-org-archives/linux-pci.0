@@ -1,44 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113450;
-	b=Z8pBtSS59K+znSkQ8lBDA1Hb7m6piO4Eq7DqL7zKVUQkpn33VpvWbL3XFS+Zg29FZhkz
-	 InTfOCudYAx7pSWR8G/4FiYCxAre9lxv/Qa6QEnKogPTSVesPHbBZXkwGkzBXmqWbn1r3
-	 JuI/pqf7LS8yfK+6xu5Cj7HydVMzUf2piQIrr79zsVp2JzGxrT97woLXOjwKROoE+hVZo
-	 IfEynwSzPFpZrCn3oSYdeqq5MlajRrR2tucLkgTJ51yp5NTsNuUAYvUshMSNVShKnWBoI
-	 dL+D5GbsfOyCUq6X3RMNXI0jaKAaE0sKmbxq2C35BcE1a+ZK7LnMcqpUYDKq6NeLLsg==
+	t=1796115402;
+	b=xQZo5rdF+vn7dvXLdG3H98EQ2iZDz73Hjv9xGJtYzzQk2rJZcqK3nPGmyzJwCKjvy668
+	 Cdm2NQam/6Eec7Qr3DeMXNqhLcAFtYljLpgRlfYejWi3WwqSS1HnwO2Gt+AYnO7PZZl/q
+	 Z2DquC5ecpyHl25bwXjo0e7L7bJp3ntDvh/YOL8hjafMfSrxcKCnCLEYFkAUs9TNUerAH
+	 HuJ06otEJsJNy+oQlamfcbne1ZP2EOTbbUm8PrcKPexM3Ow0iGGhscQjk2egL4TtDuiBy
+	 d4y4vSKwyw0AZ6AkQfK+xeyCbkJaJW80tFhFVJydl2V7rv1rfW7lffKuoiMhO0M5O0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113450;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=d2Stx4QwiHCtrFirJ6yP404MF4yh/SU7nSNdA+mF+NE=;
-	b=B55VdJMRwSogNVdZ+ZWgYkjPSwM/Rs5yDrKD8N+mX6lJZbX9ZaPlqWuf0IDbKAR1vgLp
-	 n6J2JHyJJnszDB9GWWQVm+n3+NBgL20NpSigocwBdw0uoXuMA0F/rD0XUknFs08fD7Azp
-	 1XZjQOz+Xjz/zdF+OKZaAa4k2hro7RJl9tLRvbHAvOz7Dj7MfMtmPBP4oqo9gOkazoobq
-	 kKVkezZP2AJQzwbZyhoQA03n2YDg5NG/e68mpAz2raLG7FhxfgBG9MwlJyxZeiydPiJCM
-	 IsS0pbsyldyZ6TUpcPhPGOYiA+c4D4HDiHh39O9t9YekuNJADeEoCak4UtIE74spKHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115402;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=e6LxdO7OiNovFbJslmHGg/Vm8tlmlD/mHTMxoQupAl0=;
+	b=Sdi8V4dtLYBiT2HhNDU6PqJzHo6ZywcuFyRmGXGk0N/Df96FgtRSgzP7ae8VmmbLDs4Q
+	 Lyfvx0G9bMfkXm8TRkTJDLpYHFL5Hk/QRTGLe7RHucvMDsdphqdkVa3uU/eUTzFhehT7P
+	 nK2RrZ/cOs3mj+iPIYy7cOLhDQQjo4ILElxuXFxTZnwy29dglkwEmHVp8ooXMpcH8kCIG
+	 nrYd4Z/uhaewI7rYAfb70WU6hGmGBfZKnZpRN9ag2EFVUbzqDt7oNeKkRewSznDWPWW6R
+	 Q5Sz7s9XSyG1M5xW8c4/nCvWxqGGKMgYgNVmfwdCfKtjDVyj1ng7gHRz+mwkPT7gVRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="N6zADT/a";
-	arc=none smtp.remote-ip=160.236.53.2
-Received: from mail-m160236532.xmail.ntesmail.com (mail-m160236532.xmail.ntesmail.com [160.236.53.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SuCg7+bO;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D42606A31A
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 08:24:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D42606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35EA606A31A;
+	Tue,  1 Dec 2026 08:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D35EA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=N6zADT/a
-Received: from [172.16.12.48] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56a6dd742;
-	Tue, 1 Dec 2026 16:24:02 +0800 (GMT+08:00)
-Message-ID: <c361cb4b-a0ac-487c-8443-9c43b8247528@rock-chips.com>
-Date: Tue, 1 Dec 2026 16:23:57 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SuCg7+bO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796115401; x=1827651401;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=e6LxdO7OiNovFbJslmHGg/Vm8tlmlD/mHTMxoQupAl0=;
+  b=SuCg7+bO6h8Z0fw+1cj74T08/LDffim93nXlqaM70h7GFD8cUTHudYL9
+   QX4/+tJAP+Q0hjiHQCHN1u1SbKcgvs78Efes+UQBJUamqVCK7oilabrpA
+   ZTe7uwvJ8nehFJ6bt7b3a19hPs0VoKBpMpe/WgzPs5coJBx4iAyOoFnfF
+   exMACffqS7r/3eo4Ahd694YpYGT1gcmoGryphw7OEDKXlZiBCJGkCWhze
+   n0r37d0Njfb+gGxXfREx2dfRT+4QfJswRMQmQ2sEwpcawP7qhS0olPS3L
+   NmJVdCiTy5jp0YTw0sVK1b5ZvIe7bCTANALFf/Mb3CQmSFIy8D+NWlfK+
+   A==;
+X-CSE-ConnectionGUID: BpbajL1UQAW1suWacwqbnA==
+X-CSE-MsgGUID: hkUH/PVUQDOSu1k2WHqT3A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4945367"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4945367"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:56:41 -0800
+X-CSE-ConnectionGUID: Y75WSdExQTS4D3C276mgnA==
+X-CSE-MsgGUID: rd5FxMmvQ6WskhvmPx0eWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13314739"
+Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:56:36 -0800
+Date: Tue, 1 Dec 2026 16:56:28 +0800
+From: Zhenzhong Duan <zhenzhong.duan@intel.com>
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <aw6LvOrw3JsWFQ2f@gnr-sp-2s-612>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,105 +93,77 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org, iommu@lists.linux.dev
-Subject: Re: [BUG?] PCI: dwc: iMSI-RX target address appears unreserved in
- endpoint IOMMU IOVA domains
-To: Robin Murphy <robin.murphy@arm.com>,
- Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
- Manivannan Sadhasivam <mani@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>
-References: <179594957382.39737.12984183923146564234@gmail.com>
- <300b1db6-ff8a-4033-ad19-31b0e249059b@arm.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <300b1db6-ff8a-4033-ad19-31b0e249059b@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa230b425a803a4kunm095b99a7100e71e
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGRhJSVYZTU9CHRhDH0
-	tOQkhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=N6zADT/aGWnGKnvbCXsE5NtXlyeEctZjtyVxj8xbiHmR1rcdtZU9PNhMY7sWYNgMH/EjKSLqsyEP2EES/gFKRVAscopkGWtSTp8r+hmwDNuxzRONP7Qa36ujHe9HkKs4RoO7NSj7itOIlEBqeJCeJTiWh+hXBeqJlmIRMxra67o=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=d2Stx4QwiHCtrFirJ6yP404MF4yh/SU7nSNdA+mF+NE=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123083337.2731019-9-aneesh.kumar@kernel.org>
 
-在 2026/11/30 星期一 19:18, Robin Murphy 写道:
-> On 2026-11-29 10:52 am, Felipe Infante de Castro wrote:
->> Hi all,
->>
->> During a source audit of DesignWare PCIe host MSI handling on Linux
->> v7.3.6 (drivers/pci/controller/dwc/pcie-designware-host.c and
->> drivers/iommu/dma-iommu.c), we found a potential IOVA/MSI address
->> collision when a DWC host uses its integrated MSI receiver (iMSI-RX)
->> with downstream PCI endpoints behind a translating IOMMU.
->>
->> No hardware collision has been observed yet (our test platform currently
->> boots at EL1 without an external PCIe IOMMU), so this is a source-audit
->> report seeking confirmation and guidance on the right fix.
+On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
+> A confidential guest needs to lock a PCI device before collecting and
+> verifying evidence about it. Userspace also needs a way to unlock the
+> device after use or when verification fails.
 > 
-> Yes, we don't support MSI doorbells being upstream of IOMMU translation. 
-> It's not a hardware topology that makes much sense in general, as it 
-> significantly breaks isolation and any hope of safe interrupt 
-> virtualisation. For Arm-based systems, any BSA-compliant system must 
-> implement a GIC ITS if it wants to support PCIe MSIs, so we'd usually 
-> expect that to be used instead of the integrated widget.
+> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
+> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
+> lock callback. Unlock calls the matching driver's unlock callback
 > 
-
-+1. The intergrated widget, iMSI-RX block, has exposed several problems
-on Rockchip platforms, for instance, a race between data writeback and
-interrupt delivery can lead to reads of stale data, this is something
-the ITS ACE5-Lite bypass switch module was meant to help with.
-
-
->>
->> When pp->use_imsi_rx is true (no msi-map, msi-parent, or custom
-
-...
-
->> On a concrete layout we examined (Snapdragon X Elite USB4 tunnelled PCIe
->> root pcie@1c28000 with "config" at 0x4_0010_0000 and ranges at
->> [0x4000_0000, 0x4fff_ffff] and [0x4_1000_0000, 0x4_ffff_ffff]),
->> dmam_alloc_coherent() on the controller platform device (no iommus
->> property of its own, no dma-ranges) allocates a 32-bit RAM address in
->> [0x8080_0000, 0xffff_ffff] -- squarely inside the unreserved
->> [0x5000_0000, 0xffff_ffff] top-down 32-bit IOVA pool handed to
->> downstream endpoints. Any endpoint DMA write to that IOVA risks being
->> swallowed by iMSI-RX as a spurious MSI instead of reaching the SMMU.
->>
-
-Sure, it's a bug in this case. The following approach sounds reasonable 
-to me.
-
->> Candidate fix direction:
->>
->> Record the active PCI-visible MSI target (pp->msi_data) on struct
->> pci_host_bridge when pp->use_imsi_rx is enabled in
->> dw_pcie_msi_host_init(), and expose a PAGE_SIZE-aligned
->> IOMMU_RESV_RESERVED region for it in iommu_dma_get_resv_regions()
->> (drivers/iommu/dma-iommu.c:462). That would cover cold discovery,
->> hot-add, rebind, both 32-bit cfg0_base and coherent-allocation paths,
->> and all IOMMU drivers using iommu_dma_get_resv_regions() (arm-smmu-v3,
->> virtio-iommu, etc.), while surfacing the reservation in
->> /sys/kernel/iommu_groups/*/reserved_regions.
->>
->> Full audit notes:
->> https://github.com/fidecastro/surface-laptop-7-15in-facts/blob/main/ 
->> upstream-reports/linux-pci-dwc-imsi-rx-iova.md
->>
->> Does this look like a real gap in DWC iMSI-RX + dma-iommu, and would a
->> patch along the pci_host_bridge + iommu_dma_get_resv_regions() lines be
->> the right direction?
->>
->> Best regards,
->> Felipe Infante de Castro
->>
->> Signed-off-by: Felipe Infante de Castro 
->> <felipe.infante.de.castro@gmail.com>
+> Take device::mutex to prevent driver attachment, then pci_tsm_rwsem
+> for write to protect pci_dev::tsm during either operation. This order
+> matches PCI DMA preparation, which runs with the device mutex held.
+> Return -EBUSY if a PCI driver is already attached. Also call unlock
+> during PCI device removal or TSM unregister, using the same lock order.
+> Guest TSM unregister processes one PCI device at a time and releases
+> both locks before moving to the next device.
 > 
+> Require ARCH_HAS_CC_PLATFORM and select CONFIDENTIAL_DEVICES so
+> pci_tsm_unlock() clears the device's accepted state.
 > 
+> Expose the TSM class device's pci_mode attribute so userspace can
+> distinguish host link TSM from guest device-security TSM. Evidence
+> retrieval and acceptance are handled separately through the attestation
+> subsystem.
 > 
+> Based on the original Device Security LOCK patch from
+> Dan Williams <djbw@kernel.org>, adapted to the current PCI/TSM structures
+> and locking rules.
+> 
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>  Documentation/ABI/testing/sysfs-bus-pci   |  35 ++-
+>  Documentation/ABI/testing/sysfs-class-tsm |  19 ++
+>  Documentation/driver-api/pci/tsm.rst      |  47 ++++
+>  drivers/pci/Kconfig                       |   2 +
+>  drivers/pci/tsm.c                         | 247 ++++++++++++++++++++--
+>  drivers/virt/coco/tsm-core.c              |  48 ++++-
+>  include/linux/pci-tsm.h                   |  21 +-
+>  7 files changed, 401 insertions(+), 18 deletions(-)
 
+<...>
+  
+> +/**
+> + * pci_tsm_unlock() - Transition TDI from LOCKED/RUN to UNLOCKED
+> + * @pdev: TDI device to unlock
+> + *
+> + * Returns void, requires all callers to have satisfied dependencies like making
+> + * sure the device is locked and detached from its driver.
+> + */
+> +static void pci_tsm_unlock(struct pci_dev *pdev)
+> +{
+> +	lockdep_assert_held_write(&pci_tsm_rwsem);
+> +	device_lock_assert(&pdev->dev);
+> +
+> +	if (dev_WARN_ONCE(&pdev->dev, pdev->dev.driver,
+> +			  "unlock attempted on driver attached device\n"))
+> +		return;
+> +
+> +	device_cc_reject(&pdev->dev);
+> +	to_pci_tsm_ops(pdev->tsm)->unlock(pdev->tsm);
+> +	pdev->tsm = NULL;
+> +}
+
+Vendor specific unlock() implemenation can fail for whatever reason, don't
+we need to return the failure to caller and finally to userspace?
+
+I looked into old thread but didn't find why, sorry if I missed.
+
+Thanks
+Zhenzhong
