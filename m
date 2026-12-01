@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124162;
-	b=KLvpy5BWzwLQUAL+cXeZrGGRGFGSzM4VyxX4DL1iADUQ3CGZLCbWdqpJ/87X/nKBw9gP
-	 ZgdsCTsQk0PQqyaGyzH7JfC4wnSjmGblIy8NGVI64h7zlFrN2T2kO/zU1MsvMAH2F3bVH
-	 vkcoGK0Lg+GBFiMqsieeKUy9wD9q/kOAOGioBQhjYjvS7TeoJJMWDjKs4Rkbqm8OkXX1z
-	 enMMKX2rEFFYOVgc5PsuzDdsngAoNBR9tSGDGUNJw4vAZzBUwsxSQ6ALxVdphTKnlM1sn
-	 COEEReSoU45I0sEcAHXoM/BcSalzYPCewtZCXTZn83IE4jAJjyUq9gu58sPDqN+WfJQ==
+	t=1796124166;
+	b=GZehG8UNwm3UTQOomRWz1fEvmOv3IVHwngEMc8TK6v3Hcw48Mxb0IA774kzcwHZo/JX7
+	 1EuZE9E4yEsOjhLXMdoqYNOKoFPHgrrpWQf9tc7Oer7D0ufsZ5+d4QvRG/VBVuvLgQhtB
+	 s1e1UwI0zb2oqOD8qrYdjQNfr8GhM+j2xqrGbDFqwmn+FgnRkpbXGXauqxxC3kq0zQC4C
+	 1ogTu5tVlMSDw8AVmw6pm8oaCB6qkg7lsq2HDd3u1NWa1n0XI16NAX3S0GpDoLGbzQR43
+	 EprcvCuxOwxRHvmWI847dVqydivNIePCLWrR28EJm4y/84MHhEW59UyaLzUsJS6Nmvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZddXJh8IpQBI1Yg9iKryYdhcMvkQ8/LMmzqtfPkHe9A=;
-	b=VO4Tl4BWNQZc16YMyBmuu/1MWKToR91jbcyAzlnWKTVGhUPLLcYK1hbHCEDprrPaRgrk
-	 AYfBiriWj+/InAEzEMCam+2+mqIDeRSDOJCCEGd4rCWMnKQIwUIF/G88zLkJBOvzHbys+
-	 ifKuXP9Uvu8b1EKduiuYYanSVV2Kh1tQSy1IAwBbk3E5eDRjg6DXMHaNpsNSdRECaZ6jz
-	 c+y5TBBV2EOdrYC/JJCJxrgjKBd4+uSm3S4/j3uQWhjuwMQ2Vw+ifFrN4iHCZdGMLrfLd
-	 27hAdQ1oYb6KbZDvyiyA299qkwdCHXtC9u66I0OKtw2hVFMXESYTT5z8aVss+ZfN4/A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RwwbsdSFWbFOTFNdc9Y4EwH5/Oh9VCjA2eDe7EQo3Kw=;
+	b=bt/ItqVyu2ic41iJ5e77q0ySAK6VEn4XIHHoGEzUJPoLX4Vg9LGkMuB85H7130lBHj6a
+	 bqs/Afom/mkuI2QMXbo0y1fq10f7tzv0y+fuYJ0qgPeIOIXDLH7m2LHbZJ5xEIhlItM7l
+	 5Oq0cBPZbikItSiJI/mwXReg9i1cIhjdob+SxG7F0NHRv/410/7EKFLhgO/l1ee0idg3l
+	 pevoiGZqLUHoXf4YlEoWe9fKwVsdSdpXYC3xwe2VnWFZeMvY7+ujaZ5Dphw7oCB2g1Yjt
+	 ZRgi6YaIFhxGtKIjrlvrUJGM5mP08QKU439lHGzR/iOYi3T8E4whTMZH7kd9K0sViJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBbdO8sa;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hlppJQBF;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DE8606A32C
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 11:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32DE8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54F7606A332
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 11:22:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D54F7606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBbdO8sa
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso83256955e9.1
-        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 03:22:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hlppJQBF
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so96231685e9.1
+        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 03:22:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124161; x=1796728961; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZddXJh8IpQBI1Yg9iKryYdhcMvkQ8/LMmzqtfPkHe9A=;
-        b=CBbdO8saE5EzEFAAOtzdqXgjRE1aX4VzVPX+HOmSVUAuQCJSSo9ua4y7OKxhUz/fjF
-         6M3OJsG+mJoeSJKbmHexOiMUtV6AirwCSVGeNm66pwbNdWowWxqlQTjWlvhNEWD1f5A3
-         3Cx8003tHTIb3mz1Tgdh09iBuiOrTsFJGXGCMwxAU1c3EFpGo+Yl9gNvHNKRC8ewdT+1
-         41HrQ07a2Ryy0CLvpbbWTaoaWnL/cGQjC9UGQYFydNiOnQnvatrHbP12EwFlBUYlmsdo
-         nID+00/KWJeHpAE9fDwQ2DJ9zdMgKEKdiE6PJcq29x3Vy9R32R/9JoCCTT2lYQqLrB/1
-         2CAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124161; x=1796728961;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796124164; x=1796728964; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZddXJh8IpQBI1Yg9iKryYdhcMvkQ8/LMmzqtfPkHe9A=;
-        b=C02yflmidVlCEhviChU5PrP7L8HaCD51goSMEpEsXMgEKO7uNS53oCVq0XGw5FyuM5
-         Vb8vjSiHHaRMe4SuHl8yJ0hbydBy75KSXstIa7h04XPn2o9tr3Xy/1uwYiKluYrGP0d9
-         WEyU8DP1v95RgWUhd2jepuWFYZlQDUwXuxFGQJ3CbJxHwEvBfCjYhyspAgWUWAANnejf
-         TQu7SNgivhDeIftA6VXc6+5qxIO2m1mNKta//pVOtmnuxGEeOsBGtqtDJOfb6gdBvAGt
-         y3MZdzX4yhkcUrsKK1BrsuEv70pgP+iUXlAFjq9eaAByVZhf5XTIlN0y7j30xVIt8vmk
-         DegQ==
-X-Forwarded-Encrypted: i=1; AL+hErGX5h5LqbjEBlCB26jZMwuqyY5kv0gSuJAa1IxLxujirEev325EHIv+0hUYbaAWyQ1WSqasXxvgHB0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KSZ+iPMy1rLumhuoYpyJziDGiF7DDDLt90F8S+HvP4Nn6Vcu9
-	5yEe5BiVgeNMTwwUc9Es5CWPbSxgnBQbA88bvSzTN13cmOF67/2+5p3f
-X-Gm-Gg: AZFdTZemR63sfL7AGLcYjIGB0CPaCKzxbHW6PV1znviRQYQ3zCzmFppuKEqoQHiecae
-	dgbB5fCkOMKEnMPRAeJQ/fVl+WL3K2E3acyxOL9XBH4Q1lLGlFChRSZubdmeMaG70RQKKPwEAg4
-	71u5t6Ts4RT6DnEK17e9d8SAppckC9W7t41GQXBi7kfmqBDct+L/rrZLlmp9r/W0B/WjwPZtIq8
-	E7KwRn8x54latVrbn9ex4X62pbr1xpSTv/4+nMiuAUHwLEF/WAcz4zAqKbRaGeG+bqREWEgI0hS
-	Qj+kjmAfSKjnLQeRgZhdQ0qooJ884L2MBCCh3tE7hvy389BLBL+bzfhFASlhsl2dF9x+JKgRVcJ
-	Y69EHk+URVb3p+kzlxwVzXzbkWr2ajIKseQrgW3bZ3fHh56J89hwUAYF+MPfwJBmKdrixoq6cJu
-	h8ram93H0W7eNR6IadXyJKxiRXKTl5zfcT+5+TZ+XXnZrmjoQsaDQWh0F/JXYn5YRyRWh7rEPOY
-	S+XjIlzlVQKk4TciFjLX+eP/daQJU8es/rNtkpYEn3X9gVN/PQc1s40JHoeJ2r76kUbzdkE+ckH
-	GzHZXSgvZfOqMtiq9fuZhuwMRJWjPAkv/3X+QN2ipFF0+4g=
-X-Received: by 2002:a05:600c:45d4:b0:4a2:84c:52f3 with SMTP id 5b1f17b1804b1-4bb8880988cmr755579455e9.6.1796124160587;
-        Tue, 01 Dec 2026 03:22:40 -0800 (PST)
+        bh=RwwbsdSFWbFOTFNdc9Y4EwH5/Oh9VCjA2eDe7EQo3Kw=;
+        b=hlppJQBFKVIwJ3mhTClT/Wt2Z7Wzy5/VDxha5Nc6+GF0R2donXuaCfuupjrtCN/znp
+         QIIHKV91iFzHkp8D+YqW7djvr3xzPwNJPSUy4MQ3cgx357EwzdBqG3KmxWQyDvjdO8Nm
+         cEykSARAjJwAJlWX7eawxJEae23dUJ1dfxFNauQzMj1zajxY2U4k8q4rSGQ+dm5Kkr/K
+         lA7Cq+a8D9lhY7Xzimts0QK+f0KkeERSV7lSuBUK43sRgD1YR6V88AEw4rvEhTlyj2D0
+         2d6twlTOGq27wsONRR9aTP1enduOpKV6OwCPSbjGeKFMY4AzKFr26RI1Ft6O6xaWUXQQ
+         ZMUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124164; x=1796728964;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RwwbsdSFWbFOTFNdc9Y4EwH5/Oh9VCjA2eDe7EQo3Kw=;
+        b=tTJnoVtjd7yuUd+pirzOdnYIBLTCXHPchjJ37QKWJaxp063oMCgp/pdWOpH/aJLyZ+
+         k0Gl4bawO5/ZHO/B5sIy8Mapoy8o/+Yiy+WzY/YEmkRDotmJ8AjRD8VnwZgXab4PlaZ2
+         RSosXPYGV0vhDuZnljDNVgiUmcgAbs4LNpeeqwN74oKKyCppN7x2CtdUSoaBKmgqiRlC
+         isO6/pAf4LK4l1IqQEcjtS6q0mZt4PmqyKBTcL8SfyNDPVvLQEKNbfpo1Tb3FHDg6Pzg
+         dOnkkOb6RubO3ANiFKBJoCWioD+Jv9yqR0SdCYIuVtaNBC4k7sJk8MEC6DsUOi3rZgYw
+         jalQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSj4U6yK7mR282voHoyXPpKDHfTkrZBveb8cenHOamY4awbhg36qfAGhXBpmAKwd6/sRifcQ3y5s0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9sjj8i9nsJ7B4UM3Y/wvvv0vvnp5/0EaxcvlVTbkh9rQ2ho+Nk
+	QGYTVcKDUB7UE03vYrckIzEhQSPbfjlVQep9FYggvvB39sn8rxom9vHO
+X-Gm-Gg: AZFdTZegu22bDl/yNOWeyPQVWyIwIjUIMF0J7jqLPViuJs2drVhTCnsVfVOyOtvSClh
+	d2kHoZrUaKagf6BvHUPWpchE3RLhjSO7y/KZSlzkoWDkr6QJjY7zGy4LM0U9mzoRdwVtU5fG/ON
+	yKaZYZcEfegZRU6B/Gm8oX+B+mc9Nsb+zV9W6BUkKdFqWkMg2bStvM8VxeKxOpqzZ5e+pajXeH8
+	6Q9eqlpjwfyFMwWzJUTpkmu9OMw6J2zb72woaEXyg+wsbVIfW3w0DgzzGig2BHJ7i6T+mKu9/wK
+	8Hg57iww7vPgAUoZ9Y44h5qy01T5Qix8hzmJQzhHiQLr9AIX8ZPDVCBhJR5mvZV5WoNiIf2kQ6r
+	GoRsTJJXk6ydj+KRxtdkPmrCQ24+Ngx6w6UH1az30Cf5POveWFlk0OElnqKL+81vhRwNmonB0nP
+	cLUKU28yVXra9zeE8O7Xomf85uZzSkRTi2aiGhQJFzcgVz91VjpfPSyUmKM0pewkAn+I69YQ3WA
+	R5MOkbW0H1r0z051z45C2SVDf5B5BuGcxa0LvtDyQs/pr+XOS4IuEf/SdqyHRuiVGGa5X8smobD
+	CRVLp9lh3LQr3WcS4b/XxOLjNDp32XQ3OCUY3Q3WaSe19lqL
+X-Received: by 2002:a05:600d:82d0:b0:4bb:818d:8d8f with SMTP id 5b1f17b1804b1-4bb88818955mr909723635e9.23.1796124164214;
+        Tue, 01 Dec 2026 03:22:44 -0800 (PST)
 Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc98e876asm110261205e9.7.2026.12.01.03.22.39
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc98e876asm110261205e9.7.2026.12.01.03.22.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:22:40 -0800 (PST)
+        Tue, 01 Dec 2026 03:22:42 -0800 (PST)
 From: Anton Protopopov <a.s.protopopov@gmail.com>
 To: Vignesh Raghavendra <vigneshr@ti.com>,
 	Siddharth Vadapalli <s-vadapalli@ti.com>,
@@ -91,10 +92,12 @@ To: Vignesh Raghavendra <vigneshr@ti.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
 Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v2 1/2] PCI: j721e: Check the error of the ACSPCIE syscon lookup
-Date: Tue,  1 Dec 2026 11:34:23 +0000
-Message-ID: <20261201113427.342670-1-a.s.protopopov@gmail.com>
+Subject: [PATCH v2 2/2] PCI: j721e: Put the syscon nodes after parsing their arguments
+Date: Tue,  1 Dec 2026 11:34:24 +0000
+Message-ID: <20261201113427.342670-2-a.s.protopopov@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201113427.342670-1-a.s.protopopov@gmail.com>
+References: <20261201113427.342670-1-a.s.protopopov@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -106,41 +109,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The syscon_regmap_lookup_by_phandle_optional() function returns NULL
-only when the property is missing (-ENODEV). On other errors it
-returns an error pointer. The j721e_pcie_ctrl_init() function checks
-only for NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
-which uses it as a regmap. This leads to an oops.
+The of_parse_phandle_with_fixed_args() function returns the node in
+args.np with a reference. The j721e_pcie_ctrl_init() and
+j721e_enable_acspcie_refclk() functions use only the argument and
+never put the node. The j721e_pcie_ctrl_init() function runs on each
+attempt to probe and on each resume, so every system resume leaks
+one or two node references. Put the nodes after reading the
+arguments.
 
-The lookup may fail with a correct device tree too: it returns
--EPROBE_DEFER when the hwspinlock of the syscon or the driver which
-registers its regmap is not probed yet. Propagate the error, so that
-the probe is retried.
-
+Fixes: 7aa256234c4c ("PCI: j721e: Get offset within "syscon" from "ti,syscon-pcie-ctrl" phandle arg")
 Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
-Reviewed-by: Aksh Garg <a-garg7@ti.com>
 Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 ---
-v1 -> v2:
-- Drop "Properly" from the subject
-- Say that the error pointer leads to an oops and that the lookup
-  may return -EPROBE_DEFER
-
-v1: https://lore.kernel.org/linux-pci/20261127101915.1348807-1-a.s.protopopov@gmail.com/
-
- drivers/pci/controller/cadence/pci-j721e.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/pci/controller/cadence/pci-j721e.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
-index 822602836b12..fdae51e368e0 100644
+index fdae51e368e0..a82e208cb6bc 100644
 --- a/drivers/pci/controller/cadence/pci-j721e.c
 +++ b/drivers/pci/controller/cadence/pci-j721e.c
-@@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 						"ti,syscon-acspcie-proxy-ctrl");
- 	if (!syscon)
- 		return 0;
-+	if (IS_ERR(syscon))
-+		return PTR_ERR(syscon);
+@@ -256,6 +256,7 @@ static int j721e_enable_acspcie_refclk(struct j721e_pcie *pcie,
  
- 	return j721e_enable_acspcie_refclk(pcie, syscon);
- }
+ 	/* Clear PAD IO disable bits to enable refclk output */
+ 	val = ~(args.args[0]);
++	of_node_put(args.np);
+ 	ret = regmap_update_bits(syscon, 0, mask, val);
+ 	if (ret) {
+ 		dev_err(dev, "failed to enable ACSPCIE refclk: %d\n", ret);
+@@ -283,8 +284,10 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 	/* Do not error out to maintain old DT compatibility */
+ 	ret = of_parse_phandle_with_fixed_args(node, "ti,syscon-pcie-ctrl", 1,
+ 					       0, &args);
+-	if (!ret)
++	if (!ret) {
+ 		offset = args.args[0];
++		of_node_put(args.np);
++	}
+ 
+ 	/*
+ 	 * The PCIe Controller's registers have different "reset-values"
