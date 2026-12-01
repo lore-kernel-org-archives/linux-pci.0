@@ -1,51 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.13.118.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109919;
-	b=HaVK+hw0WO/XUvAfT0OlteYFmA4ScNnXAHxRB9ZPESK3+zTB14sd7vwhLR1lBevwXdfc
-	 qu6TQFf49pk1OTuG2cQ7lq2gSte8MPEMEDLT0nxfmGfTpnp6uZai39LrPvIToekizy/fU
-	 6hvhsNMt+qZBO+IasuLHgtRV0cDb6b992odO38pkbMGire5OIXac1tbFlwG6tAwsrUD0h
-	 JA6FxD8hij384cVHQ+khQWh2uRVIHfQBtsBxu9i6oIEPx7mZbeG//NsbPSlZ4zGKq7rvB
-	 01rb5ln5SHOIMnaCiul8gCngWNm9piJpmLT3ujvhGgNNwpxztHlsILax4mayA1e6SWA==
+	t=1796110348;
+	b=bcOYhY4YPUuzgGGjdccxh/0nX6vzPYNT5m2KOlFSgGmY+DbMi5UCtyQ70s3GCvUdkPu/
+	 vTItZ9/xf17Bpgzv3KRQT7Rxg9psCwfTvcqYlB78xT6V3VmQZi9/wPTPld+RhGLdAvFnU
+	 MnupveU/4QU04SFCduryw17JmiT6EH1ys2Roc49uWvJsYYu4MuVJi+Es29A8kX3OVhxOy
+	 ETeKChi1pl6ZsVWtLx5AgKWgby8tyQTTh9KU+ACog6jkBHmfOvvZeujjtWqO8B5GLXYsR
+	 UoNTnSRer2f9I0RDo8l5dNvsoMm1srhF5NeDBH7MuH2BITV6e7jXcH9pdbu+3xnCdhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109919;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-DNSRBL:X-SPAM-SOURCE-CHECK:
-	 X-MAIL;
-	bh=1642k7PmGA1f2GDWVDl7NggXkL9xtBuI2iQjxaVCSLQ=;
-	b=yK+zQbahZXSsPRTSriBZ+Tlw5Ig8MOZ/Qz3DqE7Gua4b2sbVxBp/+4vovOXZzPfdWxQ2
-	 jFfvEYeLKsNtg4lneP91pafrFZ73c4WL+rdWRTKIJTQGHpez83e6CHD+2yaxl+NRxzktm
-	 QbtWxy+wkgBTeQasdzdlTvEpdR1WF5BuUESQ3keeNYfF2Zu3rB/SHwKMSww0oJFECwkac
-	 vf1wWampurtIvMNQhDpfQlTBLcgkU7HsXwCXyNKaRV2SueBLeoM7q0/6uPS7NQdejLCjq
-	 R4TilowEEQJ6jJclwb/yC5ii+xTBer1pIm3KtuvJl//zR7KCwQeTaeRMfOlmLUE9aog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110348;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=TVN89aMN2lgePccZy19uDAHwG6nXhZfA4BP6r3cw1aM=;
+	b=bo6NCy5Z/JAQmx5IrxYiAUXgCC1d16DCd3Zr2Db7QkcV7GxRLeG27HSe3SDGqTJ5fUN7
+	 ay12sxNrMB00Ss1kK8kLVtYC+tqxfGQtY4oZHe2ue/PEYVFgyIVmgiUPgYl4WNruH51sF
+	 8qP9JohBHrld/NMYtsVGjTilGL4U7XgQOM16J2660FricJuxZP4KvhDj/IDd42zxRTPVU
+	 inU0moKtmsvvXIp3xH6IuE8h6h9+9J0bSVIuWILKT6v6r6qp6yQWD5mF07FbgDaJ4rLsN
+	 zeMR6UF3spf+Lzv6McISIYBa0CFhLRiDNwFWJeclqOXV1rDwUUqA9DhkR4fGh2wOIWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=asrmicro.com;
-	spf=pass smtp.mailfrom=asrmicro.com;
-	arc=none smtp.remote-ip=210.13.118.86
-Received: from spam.asrmicro.com (asrmicro.com [210.13.118.86])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6qsIU5V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA54A606A687;
-	Tue,  1 Dec 2026 07:25:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA54A606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asrmicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asrmicro.com
-Received: from sh-exch01.asrmicro.com (sh-exch01.asrmicro.com [10.1.24.97])
-	by spam.asrmicro.com with ESMTPS id 6B17P2KO036040
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 1 Dec 2026 15:25:02 +0800 (GMT-8)
-	(envelope-from xianhutan@asrmicro.com)
-Received: from asrmicro.com (10.26.130.183) by sh-exch01.asrmicro.com
- (10.1.24.97) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_RSA_WITH_AES_128_CBC_SHA) id 15.2.1748.39; Tue, 1 Dec 2026
- 15:25:04 +0800
-From: <xianhutan@asrmicro.com>
-To: <linux-pci@vger.kernel.org>
-CC: <bhelgaas@google.com>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH] PCI/PM: Reject invalid PMCSR when checking PME status
-Date: Tue, 1 Dec 2026 15:25:01 +0800
-Message-ID: <20261201072501.2340605-1-xianhutan@asrmicro.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB29B606A33A
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 07:32:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6qsIU5V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DFD71F000C1;
+	Tue,  1 Dec 2026 07:32:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796110348;
+	bh=TVN89aMN2lgePccZy19uDAHwG6nXhZfA4BP6r3cw1aM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=i6qsIU5Vg9+zydhae4gmdvcFGAZMAktGalz7ViwMDXPaUOV3lQVM1mVx8EZJjj833
+	 lVyqTZTFXkrjO1W5/tZj1QXkvFYCndaKNIa0oshtnil4j5ccwWYkse/2nbxpAy6NK5
+	 trSrEYI4KKvSZFjtwVieEodeDRDBfHtruzJHPstv3hdABfwZB3vxPxMdofB6iOnK92
+	 UqtIE8vhum47rLmDmch8CKqz+ZBjTGBzxA0WEQMZdVjgxhBRs8ugae9YE85O43oRFN
+	 CuA5wuLl0EBG5pOkFzj/ENXgE5UPF3FENuxfgtaaYbD1tdfL5MH9ZV/kBkX8pktC4K
+	 hvqp3EghjuAaQ==
+Message-ID: <sashiko-outbox-242775@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI/PM: Reject invalid PMCSR when checking PME status
+Reply-To: sashiko-reviews@lists.linux.dev
+To: xianhutan@asrmicro.com, linux-pci@vger.kernel.org
+In-Reply-To: <20261201072501.2340605-1-xianhutan@asrmicro.com>
+References: <20261201072501.2340605-1-xianhutan@asrmicro.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 07:32:27 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -54,77 +57,67 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: sh-exch01.asrmicro.com (10.1.24.97) To
- sh-exch01.asrmicro.com (10.1.24.97)
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:spam.asrmicro.com 6B17P2KO036040
 
-From: Xianhu Tan <xianhutan@asrmicro.com>
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] PCI: unchecked config reads in pci_enable_acs() [1]
+--
 
-pci_check_pme_status() reads PMCSR and tests PME_STATUS without
-checking whether the configuration read succeeded or returned
-a valid value.
+commit 8c12dc3e4ecd98aae67c8154c4081c2845c8cd6c
+Author: Xianhu Tan <xianhutan@asrmicro.com>
 
-When the device or its upstream bridge is inaccessible, the
-configuration read may fail or return all ones. Since bit 15
-of 0xffff is set, the PCI core incorrectly interprets the
-PME_STATUS bit as asserted and reports a spurious PME event,
-triggering a runtime resume of an already suspended device.
+PCI/PM: Reject invalid PMCSR when checking PME status
 
-The issue occurs in pci_pme_list_scan(), which scans the PME
-device list and calls pci_check_pme_status() for each entry.
+This commit checks the return value of pci_read_config_word() and rejects
+an all-ones PMCSR value in pci_check_pme_status() to avoid reporting
+spurious PME events and writing back to inaccessible devices.
 
-On the affected platform, a device that has just entered
-D3hot with the PCIe link in L1 may return 0xffff when PMCSR
-is read, causing the PME scan to incorrectly trigger a
-runtime resume.
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index de0d2fa15be10..36e6099af9a88 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -2485,6 +2485,7 @@ void pcie_clear_root_pme_status(struct pci_dev *dev)
+>  bool pci_check_pme_status(struct pci_dev *dev)
+>  {
+>  	int pmcsr_pos;
+> +	int rc;
+>  	u16 pmcsr;
+>  	bool ret =3D false;
+> =20
+> @@ -2492,7 +2493,10 @@ bool pci_check_pme_status(struct pci_dev *dev)
+>  		return false;
+> =20
+>  	pmcsr_pos =3D dev->pm_cap + PCI_PM_CTRL;
+> -	pci_read_config_word(dev, pmcsr_pos, &pmcsr);
+> +	rc =3D pci_read_config_word(dev, pmcsr_pos, &pmcsr);
+> +	if (rc !=3D PCIBIOS_SUCCESSFUL || pmcsr =3D=3D 0xffff)
+> +		return false;
 
-Check the return value of pci_read_config_word() and reject
-an all-ones PMCSR before checking PME_STATUS.
+[Severity: Critical]
+This problem wasn't introduced by this patch, but can unchecked config
+reads in pci_enable_acs() and the Intel ACS quirks [1] corrupt
+PCI_ACS_CTRL or arbitrary MMIO space when a config read fails and populates
+~0?
 
-This also prevents writing PMCSR back to an inaccessible
-device.
+In pci_enable_acs(), caps.ctrl is read without checking for a failed read
+or 0xffff before modifying and writing it back:
 
-Tested on:
-- ARM32 platform with PCIe endpoint.
+drivers/pci/pci.c:pci_enable_acs() {
+	...
+	pci_read_config_word(dev, pos + PCI_ACS_CTRL, &caps.ctrl);
+	caps.fw_ctrl =3D caps.ctrl;
+	...
+	pci_write_config_word(dev, pos + PCI_ACS_CTRL, caps.ctrl);
+}
 
-Test cases:
-- PMCSR read returns 0xffff: no false PME event is reported.
-- Normal PME status handling remains unchanged.
+Similarly, pci_quirk_enable_intel_lpc_acs() reads INTEL_LPC_RCBA_REG into
+rcba without checking for ~0; an all-ones value passes the
+INTEL_LPC_RCBA_ENABLE test, causing the quirk to ioremap() 0xffffc000 and
+call writel() on it.
 
-Signed-off-by: Xianhu Tan <xianhutan@asrmicro.com>
----
- drivers/pci/pci.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+[1] https://sashiko.dev/#/bug/linux-184296e9-829b-490a-84f9-32f74e109f5e
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8..d1f8ff856 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -2323,6 +2323,7 @@ void pcie_clear_root_pme_status(struct pci_dev *dev)
- bool pci_check_pme_status(struct pci_dev *dev)
- {
- 	int pmcsr_pos;
-+	int rc;
- 	u16 pmcsr;
- 	bool ret = false;
- 
-@@ -2330,7 +2331,10 @@ bool pci_check_pme_status(struct pci_dev *dev)
- 		return false;
- 
- 	pmcsr_pos = dev->pm_cap + PCI_PM_CTRL;
--	pci_read_config_word(dev, pmcsr_pos, &pmcsr);
-+	rc = pci_read_config_word(dev, pmcsr_pos, &pmcsr);
-+	if (rc != PCIBIOS_SUCCESSFUL || pmcsr == 0xffff)
-+		return false;
-+
- 	if (!(pmcsr & PCI_PM_CTRL_PME_STATUS))
- 		return false;
- 
--- 
-2.34.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201072501.2340=
+605-1-xianhutan@asrmicro.com?part=3D1
