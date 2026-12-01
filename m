@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.183.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105547;
-	b=GzmwHFnkUknePn+/SlFRV9RgTAZ+tx8eYc65NCU2AAJZhk1igHULRnZc0kmUq65Us1P5
-	 EYCffJOzm1DwFVJOH1m0Jfl0a/KVVVZW9WmL8ddW/gWFeSMT1jEuCNVPM0Z8isAFYjmlu
-	 mUOAbP77ulDGHWajIq6cY240qq3ckAaZDYYMmX7HmQ7JKfbIxepM2HR+pvk+BWqpGHCN8
-	 jhz0b0fL7GU2/epMXupD3ymjlCd6109+hUszQlCqyPTtahEOVq6adACA04S2rWCUPJTVK
-	 9AGCXNE4WCzmE5GXTXajPVCSZDE3aiY1EGbfn2CPPCVm6m5rTqlrY0RLbLpGIjcnZmQ==
+	t=1796106405;
+	b=sodFYNRu/eDwd7EfrEnp0NBmeEEmRKUiOkbWJR6B8lu/iXgBzGUqvn30yUubFNAoK8EF
+	 NH4kfPxfnhynMoxPrCEZmfX46LaYbg5lrYrM7a/Zp0lusXuHen5BB+afGyn7JbjwVYe6v
+	 pVQ30/cEmPjOojdEQYelhkIr9EB084CgP1hyx3tySgYRtuliK9aCswsdP8St/IMimd7r1
+	 NIP5cf/QdFCgeK8n8EMhW5iwm4Zz0AGWkFxM2hK2QONvaLvULVQ+YLpIOjzYHm/kDeoKG
+	 LWUzmrw/5lm4gfbcqpQoJNbuH4RYzjr69fkFImehOm+vCVKsm2RUqjVnvYUX/ohAJag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105547;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=1/GqYoqZfP5w/xXoa6sHdvIoo33sfryyWnaYJcojWIM=;
-	b=oJaOH8cVSnfQMfkraSW9pY+dYuKL84Ml0da6gtPqzX4+1BuErGHfFkjUX/hoT1gu1uXD
-	 wuv0SnURa+pQugfIR6ELeCPX5l9oYvhGVBnJBQ3sHyCuUZ48XVQgpWAsSja4Fphgo7fmU
-	 V8KXe86Qu3EvWHT867GHUI4FB+vTPxfYhqH8kzUjHQzpeBXXH/N4TsBIO73fsPhEz9Udl
-	 yCsIbiZGTAO9rTVBvUVVYkZ1H6oh9Eq/ytxWs+F6FcGfQgO4qPsrgvZi1LXArGXvf2+h9
-	 mZiDsF7HA8hE/OwW97jlsxNSggTUqfQ7mayyTeYnAAp/mQPIPkUeDkk9+IscnNsTGRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106405;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Sony-BusinessRelay-GUID:X-Proofpoint-Virus-Version:
+	 X-Sony-EdgeRelay-GUID:X-Proofpoint-Virus-Version:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Sony-Outbound-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=lrHaaag7fFTRSXMbRN+1W3XNRdttvKtxuADvxuffT04=;
+	b=1WHCRnHKh5luqraF9Trb2CCueS9VrIT6ISjasCv3h9t/x4H/hRgstNktMlM9ewcLm57E
+	 RKLza6HqgGKxb//bJU6rKKqS3qBGhM+cazYXTx4zvzdQRsvnu0IZkjF1bTakn8vx7rEyB
+	 +1UjT3nSJ12z53vEWX1nLKMZ8oQ9FKFFXLPuG9tIApwG3XccRC6MYwIYZSd2zVhLQ/LUC
+	 rqnImYHLTfC5+AjxZXDY3scyCeDPAQH2DoSLeHmqecZkvyDNxu+qN8NhWr9rGM9k6RjET
+	 4VThA28bw6XrC+6n7hUwTyHge2qokH30IUjQ13ImLOSOw8OKhmboJusRGESbzvW2xKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pr8fSjAJ;
-	arc=none smtp.remote-ip=115.124.30.118
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	dmarc=pass header.from=sony.com;
+	spf=pass smtp.mailfrom=sony.com;
+	dkim=pass header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=p1 header.b=ahfoEXgv;
+	arc=none smtp.remote-ip=185.132.183.11
+Received: from mx07-001d1705.pphosted.com (mx07-001d1705.pphosted.com [185.132.183.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EF5606A31A
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 06:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84EF5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5518D606A31A
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 06:26:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5518D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sony.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sony.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pr8fSjAJ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796105543; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=1/GqYoqZfP5w/xXoa6sHdvIoo33sfryyWnaYJcojWIM=;
-	b=pr8fSjAJGYUAQjEax8zgo1pcTRaiNBLuMHkg3Utg1hzYwSkjtJ6UiAmyIv1vPWVOUHYHxAZin4CXq9jlfZYlIKV169i9aQUC/13Zdt6ME2PqryZLBLGKmwTd56cwcmcZZo+G2Eq3JKNlduqTeZ8gOjXuPrMcapBeb9MegrU6i4g=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=3;SR=0;TI=SMTPD_---0XFugVtY_1796105542;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XFugVtY_1796105542 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 14:12:23 +0800
-Date: Tue, 1 Dec 2026 14:12:22 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2] PCI: Quirk devices with broken MRRS function under
- PCIE_BUS_PERFORMANCE mode
-Message-ID: <aw5lRmuYWe_7Lqvd@U-2FWC9VHC-2323.local>
-References: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
- <sashiko-outbox-241520@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=sony.com header.i=@sony.com header.a=rsa-sha256 header.s=p1 header.b=ahfoEXgv
+Received: from pps.filterd (m0209329.ppops.net [127.0.0.1])
+	by mx08-001d1705.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12IVAc3415421
+	for <linux-pci@vger.kernel.org>; Tue, 1 Dec 2026 06:26:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sony.com; h=
+	content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=p1; bh=lrHaaag7fFTRSXMbRN
+	+1W3XNRdttvKtxuADvxuffT04=; b=ahfoEXgv99m8f3GTCHX0kNTRKt1uOAlZq3
+	564BjxWDUnbwA+d5VTwhAaxx1gVVldVJp354iySg8I3Gcz4bx0SeN1UOZFCH5tHy
+	7j/FA7gASu3D2y0a/vLFbr63V6C6T7E2PbsgwuBhbaCmiHMrTFa6+8OFf5ag7si6
+	bSCj4Gr7rlQ0Am9jSG+HjeOHlJlyUHNdlh9vWrWANE+aeSEiQ/nt1Cuic6dnoGIp
+	PnRMlLkHBPsDEERFQ33kDgNUjj4TOeI6Ru7SnbpEPqoLNb0RzDliAX9q5Urfz6Qk
+	cBkaLxx3EEaIbf4tR+YheFI+4h7tfkOGqCjo2kNORM+AC/0zSwlw==
+Received: from ppe0a03.dcjp.sony.co.jp ([137.153.60.36])
+	by mx08-001d1705.pphosted.com (PPS) with ESMTPS id 4j7nkwktkm-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO)
+	for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 06:26:33 +0000 (GMT)
+Received: from pps.filterd (ppe0a03.dcjp.sony.co.jp [127.0.0.1])
+	by ppe0a03.dcjp.sony.co.jp (8.18.1.11/8.18.1.11) with ESMTP id 6B157aa71605020
+	for <linux-pci@vger.kernel.org>; Tue, 1 Dec 2026 06:26:30 GMT
+Received: from usculxsnt12v.am.sony.com ([146.215.230.186])
+	by ppe0a03.dcjp.sony.co.jp (PPS) with ESMTPS id 4j8acd2pgj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 06:26:30 +0000 (GMT)
+Received: from pps.filterd (USCULXSNT12v.am.sony.com [127.0.0.1])
+	by USCULXSNT12v.am.sony.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1672Ww610857
+	for <linux-pci@vger.kernel.org>; Tue, 1 Dec 2026 06:26:29 GMT
+Received: from us842f57abef3e ([10.10.10.214])
+	by USCULXSNT12v.am.sony.com (PPS) with ESMTPS id 4j7p7envae-1
+	(version=TLSv1.3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256 verify=NOT)
+	for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 06:26:29 +0000 (GMT)
+From: Maciej Grochowski <Maciej.Grochowski@sony.com>
+To: linux-pci@vger.kernel.org
+Subject: Re: Fwd: [Bug 222345] New: [REGRESSION] PCI: bridge window sized as plain sum of children loses NVMe/NIC/GPU behind chipset bridge on X670E (6.12 OK, 7.3 broken)
+Date: Mon, 30 Nov 2026 22:26:28 -0800
+Message-ID: <20261201062628.5395-1-Maciej.Grochowski@sony.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <bc2279d2-3b1c-49ed-b054-1f15e3844328@amd.com>
+References: <bc2279d2-3b1c-49ed-b054-1f15e3844328@amd.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,94 +85,57 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-241520@kernel.org>
+X-Sony-BusinessRelay-GUID: JwG91c2MLJp4kZQJv7CVPQZK8XUqik67
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Sony-EdgeRelay-GUID: rwrVbdJuLEFGgtew6_VJb4JxI1uQIu8V
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-GUID: sEt6rrJuqPk06B-rc8XVQiuMNMgb3LJb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNSBTYWx0ZWRfXwhehZjP0WxFP
+ 1Cml8r0E1gdBt95oDWlaVRsh6H/YElKMIZUuhUqUgekWItUaoTe9lGHhwv7cfUmiPcrEtmx+e6F
+ tkK1G91yPMMnvlzFcwQDLtmva5yHqffcTssqMi5lW68bh/Es7qys
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNSBTYWx0ZWRfX91VFv7OvTq37
+ aBw4wvcgsAtsfTv+cJlolJh8qIAX429SXLPPLFiOlI1FScPu7uwPgKcQ5UCbd5Cae+tQdEQVPJK
+ RDnM6JEl38GKtE4o52dzD86fOjYCh5934esfAwkDRuF+v5i1wsdKMoYLjV1v+C7OXF1XoFsXEuW
+ 5kXVlR6LgCWCXHFsBgdj9jcozSrAtP0PtGg1+rrCylY24NdFshXAm5mu8qkhg//HlIgRGZMhVe6
+ SH/v68leefx7G/zA/b31pz1DmcIciIgXiCtcUV5LEx/0KPlwcNsTKI7FeicgsYLunfka7tzYgNX
+ iKmA8AICoHsykVUHGWn62ApVBq+KfNwJP9wZgwb0i2dmM2V/RkZwhyKk2uG+6+upsZb1KehH3Ci
+ VynWsbrdlWc09ar+ucsm/38j7iM8JJxee3JZlXoIjr6UBBDw7CVvncIMp9SYOqw5g+XnWeAiFh6
+ piqglMtaWBz5soM7nqw==
+X-Authority-Analysis: v=2.4 cv=Q+pHcI2a c=1 sm=1 tr=0 ts=6b0e6899 cx=c_pps
+ a=Ewdmx9ftjqT+CRLg5iIHDw==:117 a=Ewdmx9ftjqT+CRLg5iIHDw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=KAb5x4SsHD3PzxGk7EmX:22
+ a=pQehfwC0D4oxWvs5GOjV:22 a=6NkMJ0rjSd5oE1dE7TcA:9
+X-Proofpoint-ORIG-GUID: sEt6rrJuqPk06B-rc8XVQiuMNMgb3LJb
+X-Sony-Outbound-GUID: sEt6rrJuqPk06B-rc8XVQiuMNMgb3LJb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 
-On Mon, Nov 30, 2026 at 03:54:40PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: pcie_find_sbmps() ignores smaller MPSS on intermediate
->   bridges
-> --
-> 
-> commit 71fbc43c3b824c6971cd3594dc63449905c21a34
-> Author: Feng Tang <feng.tang@linux.alibaba.com>
-> 
-> PCI: Quirk devices with broken MRRS function under PCIE_BUS_PERFORMANCE mode
-> 
-> This commit adds a quirk flag for PCIe devices that issue read requests
-> exceeding their configured MRRS, and clamps the upstream Root Port's MPS
-> and MRRS to the smallest MPSS among broken devices under it when running
-> in PCIE_BUS_PERFORMANCE mode.
-[...]
-> > @@ -3065,13 +3083,39 @@ void pcie_bus_configure_settings(struct pci_bus *bus)
-> >  		smpss = 0;
-> >  
-> >  	if (pcie_bus_config == PCIE_BUS_SAFE) {
-> > -		smpss = bus->self->pcie_mpss;
-> > +		smpss = bridge->pcie_mpss;
-> >  
-> > -		pcie_find_smpss(bus->self, &smpss);
-> > +		pcie_find_smpss(bridge, &smpss);
-> >  		pci_walk_bus(bus, pcie_find_smpss, &smpss);
-> >  	}
-> >  
-> > -	pcie_bus_configure_set(bus->self, &smpss);
-> > +	if (pcie_bus_config == PCIE_BUS_PERFORMANCE &&
-> > +	    pci_pcie_type(bridge) == PCI_EXP_TYPE_ROOT_PORT) {
-> > +		u8 sbmps = bridge->pcie_mpss;
-> > +
-> > +		/*
-> > +		 * There are devices with broken MRRS function, that they issue
-> > +		 * Memory Read Requests with length larger than their MRRS, and
-> > +		 * the corresponding Root Port may return CplD packet with
-> > +		 * length larger than device's MPS, triggering "Malformed TLP"
-> > +		 * AER error.
-> > +		 *
-> > +		 * Limit Root Port's MPS/MRRS down to the smallest mps of all
-> > +		 * broken devices under it to avoid such issue.
-> > +		 */
-> > +		pci_walk_bus(bus, pcie_find_sbmps, &sbmps);
-> 
-> [Severity: Medium]
-> Does pcie_find_sbmps() leave the Root Port's MPS larger than the
-> endpoint's effective MPS when a broken_mrrs device sits behind an
-> intermediate switch or bridge with a smaller pcie_mpss?
-> 
-> pcie_find_sbmps() only checks dev->pcie_mpss on the broken_mrrs endpoint
-> itself, whereas the subsequent top-down walk in pcie_write_mps() clamps
-> each device's MPS to min(mps, pcie_get_mps(dev->bus->self)).  If a Root
-> Port supports 512B, an intermediate switch supports 128B, and the
-> broken_mrrs endpoint supports 256B, the Root Port is set to 256B while
-> the switch and endpoint are clamped to 128B, so the Root Port can still
-> return 256B CplD packets that trigger Malformed TLP errors.
+Hi Ilpo, Mario, Bjorn,
 
-Thanks for the review, I think its possible, but it's fine. In the case
-you mentioned, the device with broken MRRS does have the capability to
-handle 256B CplD packet, and it may not trigger error, as it is capable
-to handle 256B packet, and it already doesn't follow PCIe MPS/MRRS
-strictly.
+I wanted to follow up because we're already using the allocator changes
+from Ilpo's v5 PCI resource placement series in our downstream kernel, and
+I think we need them upstream. We hit the same problem on one of our switch
+setups. Five of eight endpoints got BARs. The child windows fit on paper
+if you add up their sizes, but once you account for the alignment gaps,
+the parent window is too small.
 
-During the rework I thought about turning the whole Root Port's hierarchy
-into SAFE mode once it finds a child with broken MRRS, which will
-use the smallest mps under it. The shortcoming is if there is one 128B
-mps device, the whole hierarchy will be set to 128B, causing unnecessary
-performance decrease. It kinds of turns the pci_bus_config into a per-RP
-settings. Is SAFE mode a good option here?
+I've posted some results from earlier revisions. So far we've tested on
+arm64, and I've also done some limited
+testing on an AMD EPYC server. We're still working through final validation.
+I'm happy to post more results if that would help. Are there particular
+layouts or failure cases you'd like us to try?
 
-> Also, gating this block on pci_pcie_type(bridge) == PCI_EXP_TYPE_ROOT_PORT
-> skips the clamp completely when pcie_bus_configure_settings() is called
-> during hotplug below a switch downstream port.
-
-As for high speed PCIe device like NVMe, there may be some PCIe switch
-with minimum 128B mps, but it surely will hurt the system performance,
-given this quirk only affects 'performance' mode, so practically this
-is only a rare corner case?
+I understand that this is a fairly big change. What would we need to see
+in testing to be comfortable moving the series forward? We have quite a few switch
+configurations we can run it on. I'd much rather put that testing into the
+upstream work than keep doing it on a private PCI branch. I suspect other
+people with similar setups are in the same boat.
 
 Thanks,
-Feng
-
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261130154317.69012-1-feng.tang@linux.alibaba.com?part=1
+Maciej
