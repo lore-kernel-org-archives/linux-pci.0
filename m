@@ -1,100 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796124311;
-	b=aMthALBdGcsNCBAT7Z8kl0wbXGKLsW5VziRZqzqqXpywNh+j6WPL+ggSOWYlo9WtQMu5
-	 g2lnTNFPbLiDjo4Fmum/KfqoOSi06kIMV6+14AmYcawmgz2QPMq3AaS6kpCuZj5ms+zu5
-	 Qpz/utcaOKP5RsN5mmpqt47gUh42CHdm0OZ/lUinD8qqyTcW25quGIoLS8+YpHDi+7NWV
-	 IfUK+rl5V5mvjOb72KAQ9tdp3FQ2fYsEVD+aLo7Y3RtcTwYnOLtervBbvG2jjTpWtW/qD
-	 Pl7ukcqzAMTzv57VzQ5yXMgIEJXV2QwXQbG8P9AyGw3gKt/8SvwCITFQCZWwRQmHyZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=INmvP/zcfJmj5hsLZ/0Rwk+18fvRRlTNGyJAbGMavCs=;
-	b=vOZE4DCWIzuIazP4+Xa7X0XNQW9ZYSxg+3DD7jukrLduDzcYLje8hIuZiE68gUeKVjPI
-	 0zsB2O0uSm8QGM2nDV/m45D5rNv8ZcNkVTiiXfGviPufsbitt87rvUpffJXtJU+xVyg7l
-	 xSnz3n1yTv5aeF3RNLIaXwJ7aG12gxajAsIMcmhl6DU4tiicBg7MthAhkfjJc2pwcPiZY
-	 GoTB6kSO9ZJQjn2I78KOrdkI0KCv3Pl9vMT0ZZ4ouAcorByMnmfwKbF4e/aMUZ/38r/ms
-	 OG7A19b3A9wJjzilt02j0f+HTE3Ik0tuZ0c7rKQJ5NM76st3/NRRA6ux1bIGoRBn8bA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWyj50Ls;
-	arc=fail smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.122
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796124754;
+	b=04n2v/Lo2QoX3EQoECanBsfL551RGLLjqAwrRgfcQXrs7flzq9/BRi51S1wiyv1URQ8F
+	 /fjr2JhoZHPjW0NntJUNQ1lY4Ufl8NzBngs2jFL8dcAl0rTSghae8jc5qkXetmnZvB934
+	 RA6UowFn+n/E74efAWIHB/JhWOc+s5k0DHL9Eb9wZ4RNCQAdoFU1VzprguDk7Lc3Ru3+f
+	 aqmwbrIr+h82dBE6lh3OzW7KxMgicVlf2k4JTWuB+B6zVqBzBlJVUTtA4vSru9bE8K4+w
+	 UPrOJWIvDKX0uygFH9TjBYjul8WTjbnSFl4++Zy6l9wJ5bB9Msvxh0IRclw1t2vYbCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124754;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=7q9vH2TII2TyU8klzwEZM9hKSyDfK8LKcY6oyE68FQE=;
+	b=dc9jK40Hq7BJQw/LyLJAKw05XAxDSL8ovUe/WzDohFMUMmLa7sKTXzN/1TaxnnLw4H1S
+	 iGTMEoqxdNpG7IxrSix62PW/rrL9MM/tkFrVtrZ+jsWOoyV8fFob/5oOFLckwJyyulXrV
+	 gEJkMKg/bTtGyPaKFtPwfPxc8W8R2coi4oXx2JnwHgZmLorYtrzLc36YIsKaxObN8p0Ew
+	 nVZ2h03ITcu7Yd5PjtVHcTRfsOVKRCNNQFs9ztvQQSazeuQ5G1dpD6vcgo8Wpdy58LI13
+	 gORRX5AKDHO2leb3PagMM+yR+KFbFFJ6l3fzI4fnFaewAlEgSEuKVuD2zzl5bAYQfgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=cGhxC2xE;
+	arc=none smtp.remote-ip=160.236.52.122
+Received: from mail-m16023652122.xmail.ntesmail.com (mail-m16023652122.xmail.ntesmail.com [160.236.52.122])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA814606A325
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 11:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA814606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01539606A31A
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 11:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01539606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWyj50Ls
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67da7d18f2fso13130849d50.0
-        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 03:25:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796124310; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kxSyjj7e1tZfjRqYqHNCNYz193+BeeCFFJuF2tP1f7DZsdn9ZyNR3xTgursKGIjW33
-         3S05562HExGw0feWT5u67Q3IOup7GHLwpVEmWeaJxsegRIZP8QelCj+19jiyc854R4t5
-         b7PdWIXRKNAeMrV6Cl475efz1fNUHGtlZGOFrQNR9vGwj0Xnbn/mkb93AuYYXIod9uB/
-         UxXP+4fTUizhnqxWoooOZhwqbvh4OvVj8yLGPlZnQkCWxfuI3HwwlBbbj8ay9FMdqVw0
-         JCZh4CbcLCB3umasNuqBejiAYu/LV9j16aL45m8sodQgr1+6p7PKHS7AgewBN07HC0pz
-         T59Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=INmvP/zcfJmj5hsLZ/0Rwk+18fvRRlTNGyJAbGMavCs=;
-        fh=1Mry8SZ2/zdrvg//hs9CvDrp7D8EMlDFkNfMnDDgS+g=;
-        b=WMjDsj0yAuWOPXqpZ2encE+m2S4xgbXa7BX2g8KQqz6eJjO+sSXuA8zccOYX3wQtK2
-         Uvwtr78WxePobgBbNm/poVKrVFdPARNmgJ6JYZeCSHDan1h8tON9q3RHvDgNukpCoG99
-         6OqixEj7Ko+r4/sTMqDspmZp7aCI9U4TccaMPhqhkfkoWH3oFMGoZSAsB0cnrwuHhpXk
-         Y9vUQ60BRa1wHzmGPORxiFEJwK/qhG4biZvgrMIGvcnFe9n5Lj73x0DwTCPRSJfmj5oz
-         9sFSZz3a/3JC6DfZDQyDuCOZ9QkY8EX+71wEFz0N3cVJ8WBOcmdDGWBfId6WpyOT5T7Z
-         +rNA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124310; x=1796729110; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=INmvP/zcfJmj5hsLZ/0Rwk+18fvRRlTNGyJAbGMavCs=;
-        b=NWyj50LspuDosWdz/ye18nzcGR6TKqV0NlOTZ4zvPCFuv2btzUizPgGcy0oTIPsWHm
-         t1MMOhK8bu5++61Y/3W9v7bv0/WfkBrBOhxQMJPgudGGJCjlrfkyH+zABl9cxMTsCdNZ
-         p34oGmwuJiKvN3vmv5ydaoah7ZWcfJl08GmpxWaS4qLjID4HD417/8vJfJcP55+PFh0U
-         WG2UAsDVolqzTgZw8CJ/yl6KmjdyWnsVmMTc4Z3ML1hdbVB0eqa8E/eS5AqPzwr37Zch
-         yNaIl9dUqAK7zSasqPZZuQgI6LIaEyzJyU9z1s7OvU5igfGdCgLylT5V9YMOZoCLlxN8
-         bC8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124310; x=1796729110;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=INmvP/zcfJmj5hsLZ/0Rwk+18fvRRlTNGyJAbGMavCs=;
-        b=ax02Wn+NW595UXhoWQT4e7VZcRJVGgmCl/yfSQUkMxYumkZmb3W7hVPhbn7iQohOSZ
-         zxhChRV3YbYSxRl1WkiGbewbu8dglzQzJFUh4abRCV9xHcOImVKsQbgxUEOSm+l+fmu1
-         NR/v3s5YIQzIUoQ1Jr4cmizwUWMnLtSK3Tv2UVE13hmnNJsUK+H2FwD/UEFbtjHFLBvL
-         B/9uAzHQeLLC4/vzW9CelQFJjyTXcRwlodyf0Udo3kWXqj/0GPHrawAx3JDzRxwJj5L7
-         EApEpvmdrc+5BNlG6Lrw8E6OGy6kqt1l93TmI3YrDU2+WdhLu8/cJTcEYnpaySS9uBUw
-         E/lA==
-X-Forwarded-Encrypted: i=1; AL+hErFTGY68t3OLmF/XLZ5idvtehN8KzQi7EKVvl5tzA+VvTDvz6h09mApfs6E6k7l+Yvt40vbHCHjy48M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WA2F/AJMIh4PWSE1H3pEzVGXXCdgPKvb+rkXhIrVPAlBiu7HH
-	dLnkKj1Nhz82vqY43+TWceFDPyBcEZmTo/EfFpLVhF5qlpl9eqUZuoHJoFistGRtUbnolfXCg8f
-	keZ5Pp7tky1zlXmaALVRvEHeB0vQQDi0=
-X-Gm-Gg: AZFdTZcy/kTQmmqRrT5qyKYDn5ZRj/wibgvP9i4RW8l/mqnH5tGGN7ZodppR/bOeYkO
-	Ye8stY9brJx5R2Itvg/8ZlJm9GEEqTKqHlgKuN4QOK71a7VNGrDCuKfW1cCM/yxmrfuHAJUL+GF
-	r2CgFUMcjFH6ahU6+XhYNrJsFoXB5kn53oR2H2icsDjsyS4XtqIkYugRoiRhjtnyN9dDKuiHU+I
-	1kQUF/+im33jnYuzzLHZT6vrftBM8vCSL4kZAebwBO16DYNjIfwY8VqWwfaGnZ/sk0NqEXfiN71
-	Yz3p3YuTosm88EMsouyjLIizGAbJXey/QpQKpSzWTE+0aM7+7p7EIY4QV8VrH6frw7cDNufwBNP
-	uZCLei65yYEJOycv4levzzphgks486v9O7UiCSnjn8fDvVp+TE+1l8KhMEGzzqwII0LPw
-X-Received: by 2002:a05:690e:d86:b0:67d:a565:a57f with SMTP id
- 956f58d0204a3-67dec2bc8b0mr14227070d50.6.1796124309668; Tue, 01 Dec 2026
- 03:25:09 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=cGhxC2xE
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56adb7a77;
+	Tue, 1 Dec 2026 19:32:27 +0800 (GMT+08:00)
+Message-ID: <cd9700fa-82b5-40be-ac70-d8b6be0114de@rock-chips.com>
+Date: Tue, 1 Dec 2026 19:32:26 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -104,98 +48,122 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAGn_itz0tqcGeSwLE_4QnH1WcgPwXACzjucSG774j9p+tpZ0mA@mail.gmail.com>
- <20261130204048.GA368348@bhelgaas> <CAGn_itwO87x6L-eQ_9v-1PvXmf9ncQTOB1BJApNqdD1SMJ08pQ@mail.gmail.com>
-In-Reply-To: <CAGn_itwO87x6L-eQ_9v-1PvXmf9ncQTOB1BJApNqdD1SMJ08pQ@mail.gmail.com>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Tue, 1 Dec 2026 12:24:58 +0100
-X-Gm-Features: Aa3M54r3IRX50FyYHpMyYJTcqSR14EzI3w4tzhP3ENPqaqgoBuW9a12fR17XuIs
-Message-ID: <CAGn_itwuYHvbM3WsrEnams8jpkHwnPveBbrDLYguKA1MKSi68A@mail.gmail.com>
-Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Rob Herring <robh@kernel.org>, Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>, 
-	Ye Zhang <ye.zhang@rock-chips.com>, =?UTF-8?Q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas
+ <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>,
+ linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-phy@lists.infradead.org, Heiko Stuebner <heiko@sntech.de>,
+ Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 4/5] phy: rockchip-snps-pcie3: Check more sram init status
+ for RK3588
+To: Alexey Charkov <alchark@flipper.net>
+References: <1766560210-100883-1-git-send-email-shawn.lin@rock-chips.com>
+ <1766560210-100883-5-git-send-email-shawn.lin@rock-chips.com>
+ <CAKTNdwFfQyMGJQnFU5cwQyOsXvEx4NowOT6n-jPkM4b0zGX50w@mail.gmail.com>
+ <ef863bf1-8a74-4034-a3fe-15cdd4ca5a7f@rock-chips.com>
+ <CAKTNdwFwJ+8VM2LOsoG3U3xrk5sOYA02atV5dPK0StQZzn-oxA@mail.gmail.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <CAKTNdwFwJ+8VM2LOsoG3U3xrk5sOYA02atV5dPK0StQZzn-oxA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa23160a53c03a4kunm3351260fc24b
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhlPVk0dGR9PSRhKSE8dSFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=cGhxC2xEIeQuGoTvWtGg225AkhUu2B0dgOYQz2nQRPUCO8oMarDxXVzO0Bh4Oit2YaBU4lWeLrCYMMAF43naQTwHNtTc2LyUnqLzuzBdsIHubgrafFUS2mljqUs0fYGpZr/Zhfe7o4T1wW31iU6F+FP1gUUxHlIGTfT8dhIb4Ko=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=7q9vH2TII2TyU8klzwEZM9hKSyDfK8LKcY6oyE68FQE=;
+	h=date:mime-version:subject:message-id:from;
 
-On Mon, Nov 30, 2026 at 9:46=E2=80=AFPM Anton Protopopov
-<a.s.protopopov@gmail.com> wrote:
->
-> On Mon, Nov 30, 2026 at 9:40=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.org=
-> wrote:
-> >
-> > [+cc Jonathan for wpcm_fiu_probe()]
-> >
-> > On Mon, Nov 30, 2026 at 09:34:00PM +0100, Anton Protopopov wrote:
-> > > On Mon, Nov 30, 2026 at 8:59=E2=80=AFPM Bjorn Helgaas <helgaas@kernel=
-.org> wrote:
-> > > >
-> > > > [+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
-> > > >
-> > > > On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
-> > > > > The syscon_regmap_lookup_by_phandle_optional() function returns N=
-ULL
-> > > > > only when the property is missing (-ENODEV). On other errors it r=
-eturns
-> > > > > an error pointer. The j721e_pcie_ctrl_init() function checks only=
- for
-> > > > > NULL and passes an error pointer to j721e_enable_acspcie_refclk()=
-,
-> > > > > which uses it as a regmap. Propagate the error instead.
-> > > >
-> > > > "Properly" in the subject is a noise word that takes up space witho=
-ut
-> > > > adding much value.
-> > >
-> > > Yes, thanks, not needed.
-> > >
-> > > > IIUC this avoids issues like a kernel oops when using an error poin=
-ter
-> > > > (-EINVAL, etc) as a regmap pointer.
-> > >
-> > > I will add this to the commit description.
-> > >
-> > > > There are only five callers of syscon_regmap_lookup_by_phandle_opti=
-onal()
-> > > > in the tree.  wpcm_fiu_probe() looks right
-> > >
-> > > Actually, I think it also stores an error and later dereferences it i=
-n
-> > > similar way. Probably should be something like
-> > >
-> > > fiu->shm_regmap =3D
-> > > syscon_regmap_lookup_by_phandle_optional(dev->of_node, "nuvoton,shm")=
-;
-> > > +          if (IS_ERR(fiu->shm_regmap))
-> > > +                  return dev_err_probe(dev, PTR_ERR(fiu->shm_regmap)=
-,
-> > > +                                       "Failed to look up the SHM sy=
-scon\n");
-> >
-> > Yeah, you're right.  wpcm_fiu at least checks fiu->shm_regmap for NULL
-> > before using it, but obviously the error pointers are non-NULL, so
-> > checking for NULL isn't enough.
-> >
-> > > > and you're fixing this one.
-> > > >
-> > > > The other three are in drivers/pinctrl/pinctrl-rockchip.c, which lo=
-oks
-> > > > kind of suspicious, or at least too complicated to verify at a glan=
-ce.
-> > >
-> > > Yes, 2 of 3 look buggy. Should I send fixes for all of them?
-> >
-> > Somebody should :)
->
-> Ok, I will send (tomorrow). Thanks for brief replies!
+在 2026/12/01 星期二 18:47, Alexey Charkov 写道:
+> Hi Shawn,
+> 
+> On Tue, Dec 1, 2026 at 1:51 PM Shawn Lin <shawn.lin@rock-chips.com> wrote:
+>>
+>> 在 2026/11/13 星期五 16:46, Alexey Charkov 写道:
+>>> Hi Shawn,
+>>>
+>>> On Wed, Dec 24, 2025 at 11:10 AM Shawn Lin <shawn.lin@rock-chips.com> wrote:
+>>>>
+>>>> All the lower 4 bits should be checked which shows the mpllx_state.
+>>>>
+>>>> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+>>>> ---
+>>>>
+>>>>    drivers/phy/rockchip/phy-rockchip-snps-pcie3.c | 2 +-
+>>>>    1 file changed, 1 insertion(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+>>>> index f5a5d0af..6cc38e3 100644
+>>>> --- a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+>>>> +++ b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
+>>>> @@ -43,7 +43,7 @@
+>>>>    #define RK3588_PCIE3PHY_GRF_PHY0_LN1_CON1      0x1104
+>>>>    #define RK3588_PCIE3PHY_GRF_PHY1_LN0_CON1      0x2004
+>>>>    #define RK3588_PCIE3PHY_GRF_PHY1_LN1_CON1      0x2104
+>>>> -#define RK3588_SRAM_INIT_DONE(reg)             (reg & BIT(0))
+>>>> +#define RK3588_SRAM_INIT_DONE(reg)              ((reg & 0xf) == 0xf)
+>>>
+>>> This breaks PCIe3x4 on my Radxa ROCK 5B, which then cannot find its
+>>> NVMe root filesystem. Sebastian's rockchip-devel branch carries this
+>>> series, and kernels built from it fail with:
+>>>
+>>>     phy phy-fee80000.phy.13: lock failed 0x7, check input refclk and power supply
+>>>     rockchip-dw-pcie a40000000.pcie: phy lock failed
+>>>     rockchip-dw-pcie a40000000.pcie: probe with driver rockchip-dw-pcie
+>>> failed with error -110
+>>>
+>>> The RK3588 TRM (V1.0, Part 1) describes PCIe3PHY_GRF_PHY{0,1}_STATUS1
+>>> as follows:
+>>>
+>>>     bit 0     sram_init_done
+>>>     bit 1     pcs_pwr_en     (reset value 1)
+>>>     bit 2     pma_pwr_en     (reset value 1)
+>>>     bit 3     mplla_state
+>>>     bits 5:4  reserved
+>>>     bit 6     mpllb_state
+>>>
+>>> So the lower four bits are not all PLL states: bits 1 and 2 are power
+>>> switch enables, and the only PLL among them is MPLLA, while MPLLB is
+>>> bit 6.
+>>>
+>>> On this board MPLLA is off even on a working link. With this patch
+>>> reverted, PHY0_STATUS1 and PHY1_STATUS1 both read 0x47 once the link
+>>> has trained at 8 GT/s x4: SRAM initialised, MPLLB running, MPLLA off.
+>>> When the check fails they read 0x7, so neither PLL is running yet at
+>>> that point, and checking for MPLLB instead would fail too.
+>>
+>>
+>> Sorry for late response. mplla is for Gen1 and Gen2, and mpllb is for
+>> Gen3. So you observed mplla off on a working link because the link
+>> is in Gen3. Otherwise, in Gen1 or Gen2 link, mplla should work instead
+>> of mpllb. So before initializing link, mplla should be checked in
+>> general. Could mplla_state = 1 if we allow more timeout here, or it
+>> never happened?
+> 
+> MPLLA never sets in the calibrate window: polling PHY{0,1}_STATUS1 for
+> 2s there reads 0x07 throughout. It comes up about 1ms after calibrate
+> returns, when rockchip_pcie_probe() goes on to
+> rockchip_pcie_clk_init() and the RC setup. During training both PLLs
+> are briefly on (0x4f), then MPLLA only (0x0f) for about 100 ms, then
+> MPLLB only (0x47) once the link reaches Gen3 x4.
+> 
+> The BSP kernel enables the controller clocks before phy_init() and
+> phy_calibrate(), while patch 1/5 calls phy_calibrate() before
+> rockchip_pcie_clk_init(). Is that why MPLLA is set in the vendor
+> kernel but not here?
 
-Sent. This patch grew into two patches (the second is not related, but
-fixes the same functions and sashiko was blaming my patch on this
-pre-existing bug).
+AFAITC, mplla only need 100MHz refclk input, which should be ready
+before phy init. You could hava a try that moving, otherwise, I could
+try to modify the vendor kernel to see it makes any different the next
+week.
 
-> [...]
+> 
+> Best regards,
+> Alexey
+> 
+
