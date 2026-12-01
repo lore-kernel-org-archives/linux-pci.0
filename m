@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129698;
-	b=JP1mLh3DRrDqyReCb77rhpAr/iDxjeH0fX+Kd3LIzEe9EL7sUNbgglf4NS3gTpoPAnJ4
-	 iAh/XNHEZKFPBMXtwLLjZu5+hc1qGAYaT2vFpwo7jo7M3PH7tpLmiik0/Si75mVCrqa47
-	 wYZ7USGsHb5RqoCEc5lmyoLi1S6sO+dUxakNNM8IktC2tNV9JpHn/BaxPFOEeVmJXcKF5
-	 sC49UNlKR+cEG1mUbH6c+7mNdk7g4AMCJrt27tcQ+1+DoFc25SWapfy+HDzBC+QVodEg3
-	 RBRD1u0uymy0slwpb01dXhynm7EwHxRVFoTd3zDdQGhlbjFbFZxfImNFizB+6f/fI9w==
+	t=1796129703;
+	b=25IE/GOErXolrRcduuQqo01W7EagEvjaLXzinCeFVh9UWvDhVShmJ9QBRSZiG8APVMkp
+	 EmAcfsDx1wyUAMIdjTXp3t0eP+UuMni4DMwBEVgLX9Mj+EHXctVPHXRNkT7sFDvbWIgWD
+	 7GGvSUGG05lbyXM4yPZzQCtK2HysT9hv2X1rJALBEJstifORsdJ8Qu7qz2lFc8sMSP5gA
+	 G5bl6WURgKRN0wFkCZwgfQ/vOPuZODYNiX0Iam/a0OMJhy/IlxLhAmZvRQFs1toZ79TWO
+	 kWYen5PO6UqX1u05ceRG0J5JQU+tMQ2zQymWiDyeWI6+l+mc95Dm+ipGWrjV19WXHxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129703;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=ison/NYUvX1FZvJluEIyo46eTu9wPsXeZTymPiAuZLs=;
-	b=kBLyVeHpRhOhP+8llEiSXrvF8qOJc4rqtNi1YwsYWaB921QQAwC/GtgfVrLC4synms4T
-	 Sa8uZcAZq9MGtE8+3sNdeyI3FnxpJEMc5F6Yu7iWUx0HDTvedF7XCJC1YG5wqooN40cyK
-	 P3h7zn8PkBkEhJ1n/BuDUycGFx1c8OB8UsHdbnr8gm2rKbFE2Q3zZ7SYZNWx7PBhdYiVD
-	 cc8D6UGBkQxd2eJvt2lTKEwLqL9FzZ+KM088J7gAyRqBbTI49PG/FCLuuGFgVarW3HL8d
-	 lb9nKJWdv8dBXYHMUuayERXV8CGfG8lcosBy0afQomD0XwzKSYyMc3aPGL9vDOnHfpQ==
+	bh=r+paFWFitrbxrEB7v9NqCZ11XjXat0nQWpyoEk0yOJU=;
+	b=tjFIEHEKimTNfpYsZQ6JhniJhFvTh6X8qNHz1pfPgbcF8V2hPuhSYdcPtYh5xVLJ9d6n
+	 KkDj7LDKf4Wbm/AQYZzmV6q0M5mtT1+lfxIq408bt/KAf3h5JbP22ryqvvc5TMAr0583k
+	 KND90UjmMQJgl51rxYWpJTu38kEi/ykfSXRw+Cvgp8pPljsMQLCHT84f2bJC+ouP5n3aH
+	 5bqzjKXKL6gz/Alv1cxGC9OOnlPwi9UEGMdHSRy45QpFh9w2Ws/iIXLNNTmqwFIu75dD4
+	 DhZyYcsDOluLsB0JJr3gCs8o7PraGs7Gp/yjThc91HGpE9xNMMUuz8l9ZATy3hot8Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dmKOtKbW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cV4uc96Q;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iHmuJw+S;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j1Ghvma1;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA3CD606A325
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 12:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA3CD606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC07606A329
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 12:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC07606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dmKOtKbW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cV4uc96Q
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQHIc827536
-	for <linux-pci@vger.kernel.org>; Tue, 1 Dec 2026 12:54:57 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iHmuJw+S;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j1Ghvma1
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQPwI2313338
+	for <linux-pci@vger.kernel.org>; Tue, 1 Dec 2026 12:55:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=ison/NYUvX1FZvJluEIyo4
-	6eTu9wPsXeZTymPiAuZLs=; b=dmKOtKbWjcNNj/uwEu5YdCJBWT4tAxXOKvP79o
-	du/Sx5r8brtfFpzs4czPLi/6ULXfnFl9WB7R6JDQ8URJYgUIlmxfq1U0Hlf5dtEN
-	2SLs+Ms0SpJGTw5WxF5VUqBIkyPjFl9uzMvXBM7oG3671i7LCxg13qUAVTB7mIn1
-	cbSAeYp5/EQ95VAxY+zIV/ewDwLu19cIG/qUoM0VNQHmK3OnKAG+4MjxtI1VIRtu
-	VsQD0+0H59r9+QyWZD2x9scY61QTf4OH4y1ovmMVL2ky1Y7fR6IPJ80bM7wyo1MA
-	zD0EHPA4TeEQPWsTWWVDODT7Pu+yPD1loHhQ70k/6aMEnx7g==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts2372-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	r+paFWFitrbxrEB7v9NqCZ11XjXat0nQWpyoEk0yOJU=; b=iHmuJw+SZZpEvsgj
+	404RLOOLNbLdpcw4Lj8l9XFXB84veCgxd+eNwKkCwDHlqso2nv8WF/666z5N4ro9
+	wYMqx7d3IcLNmGd4/Ls4CfZSoPBiYtvqSQcMUAx7dsWjq/fdO43I1ozLnYNuAhiZ
+	j0xQOG/aqT9lW+nwV0QU/8mzG3tBs2WnqbywLkNa8s1gzkOBC62T8x+rW3/+7q8Y
+	VlMpOgykw/l0mTTBaX4OsmfptuQAemPZzRiqUDidy2shP1vwYX7fGnjul9Qcpv4u
+	riqNkwNerBT0iAAHBOSWqScu7W/NDzYvk3DIauL+IaFoTPtuhvFVV/U9Z7uiFD2p
+	sjk6ow==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9nb62d7q-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 12:54:56 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so8981417a91.2
-        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 04:54:56 -0800 (PST)
+	for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 12:55:02 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdea3a64d1bso5998863a12.1
+        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 04:55:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796129696; x=1796734496; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ison/NYUvX1FZvJluEIyo46eTu9wPsXeZTymPiAuZLs=;
-        b=cV4uc96Q7NoZK46y+KEWO87aDhTbYpevsRUpcG7/crWTHPUmZmX6ecpOy8P7nSwk0s
-         cxMGdwqvDaPRLeSt2DvozwJ21CVbyhXPlX5HHA/8w6hn5SS24qzgzuXEbe4l2Ea9ZJm2
-         a7YDlLLRm2SIOIrAE537hpi53jl+93wHlLdiow8cKNnZkur43rOys9cFsNYAO3SS49xl
-         WGDobm6XH1BnFOzt9agE4BiZeuNLIkXte1KNIGiNV2izphECxAusUi8o0mMJt2fAkxqS
-         rIM18VqvYkAvWu6IbqizjtKjy+h9ox5IVoqp1Grhbf6VAfzCJIFK5s7HaVOnGwewL1sB
-         vVTA==
+        d=oss.qualcomm.com; s=google; t=1796129701; x=1796734501; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=r+paFWFitrbxrEB7v9NqCZ11XjXat0nQWpyoEk0yOJU=;
+        b=j1Ghvma1co6ok9BKJXOknEDx1KtVfiIvSJhM1RhOpkMsFysPYM4aYf0ud2Z1l0OLjX
+         7OKbWVlU+SzT+JDQY//aIfrf3iua0HKlB24D6tbdA7ryo3hvO1yLW2EH2N5hPg89lRy8
+         EEbVbCnWe3fSrVQdKdPZ+pv2CnEr2KSQ30M1u/8sV6QoV6TvtGrA/EWEQ3rou6qdcQso
+         lqzyRAUmpfutScIlGNh6JQP5eDUcQGrHjU2pxHt5U+B3bM+3QUaP2pqH5vmiz7vivffl
+         QdUG9zpziakP9AodvlsOJv6+dd5D2OwIhAIFVUIPDb/k4BdfSEiDOHTVmfJT3JNmvLBa
+         AiGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129696; x=1796734496;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ison/NYUvX1FZvJluEIyo46eTu9wPsXeZTymPiAuZLs=;
-        b=HJoIp7YSFoVuCxm9rdAgug6js+2vZRdyP+1DF2WxBmxEurG+IHEK/pGabzQZocfNEP
-         ZK7L9oC9MYbU5ER9c725twPEGqCNIxPrW7G2C8HvpmhyM5LKQqu8lcR8emjpy3KKIh06
-         DWALMWadneESzUy8ZuBGMt1BlnbJ/akQPw43QgCxmC1Y78h1MaKEvtZM+r4PItKGOg8v
-         NaAO9nncwzr9XYHb/yKj4gDfCaeggVpJe03+2G7xxg018gb8Hnklai1wDoOZ7Dhb898V
-         boRl/raL2rEGqhXAMD6sRvTiTB8KVlvoAtLulvwJqpsPEuyj4HxR4cmzSUdiMQ8ivmhj
-         8GwQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnWx9S2mGhLNZWhfjU7wEFR9yXyfZlDNDb301e8+liDwQhNtH8gQ/L0dAcekyiPPIQ/DRCKmkwq9M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z97IUSCSn85lqW0zDuZcn8y6h1wyEhR5ivHp1F4gww5r9P3egLA
-	cSbi5wzxd9Yx4Kdj4mO3j9sOjSXKd+OTms9RRWa3D0y9wB6ic+dhWmBPW3Vq/BZEeuB1u131VsA
-	1Z0N8G+VpVeH+3ZeygcWWS36eoswKXatInliI0wOQz30UrQcirAFpU3J04Txmp5g=
-X-Gm-Gg: AZFdTZc4RKmXPXZTvf3e5JQjFYDcPN5EFxkuEUTO8v07anpTXuXEpouqrd+XAlipxm5
-	s3oowmvIv3nXkE+7kdbLzdccpPJTH/X1O1SFOM0QbLm9AYwgPBSYNMKiJOK1iWIluWKZHwWvGIN
-	gHHrmhEWy8mo1osl7W0NrlcBiYkFlYCX2Z169XY3I7vjm53lQZCr5+lKzbqCJkzxWu4qefAK3wB
-	zXcqAi3GYsVaNLnNLA82MXcxV3LdgX2Nd6WVAEufJAI6yWNDifaZTg1p+9Pqsq5+DmM8N3Y0wDh
-	TMQPfeEAe7bA96nRuhEOFqNYaylj/1ouST7FbYTXvpO9Z+781xYsQIxu4ofiEl2JKryBVD/TIa7
-	FLk0lyzi3CUUBuaFNM3brptwJTIdUCnGPo81LrXflIvbWEYCRLIM1v6/pD3hj3m5wZvKl53hGwM
-	aUfuiqTEc=
-X-Received: by 2002:a17:90a:e7d0:b0:3ac:929e:691 with SMTP id 98e67ed59e1d1-3b41c8d5a52mr35102123a91.17.1796129696159;
-        Tue, 01 Dec 2026 04:54:56 -0800 (PST)
-X-Received: by 2002:a17:90a:e7d0:b0:3ac:929e:691 with SMTP id 98e67ed59e1d1-3b41c8d5a52mr35102097a91.17.1796129695623;
-        Tue, 01 Dec 2026 04:54:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796129701; x=1796734501;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r+paFWFitrbxrEB7v9NqCZ11XjXat0nQWpyoEk0yOJU=;
+        b=HxhZjIIUR2Frq7+pbzEb7zi4yz3INah4AA9qO6VVAb9KRdxO2HcMR1vCBbKC1bt25N
+         xMWe2Co2MG9TiAkUB1Ax5C3XKvdQG2WL8SfViSLue7zU4vSaWxJqLyoXJRufbM8qbHbw
+         CZDVL7uK2NYAsKWFOL7BlUxlm1tvxPZOVQFlgHa1EkVs5BdW9z8HG+pwJjbb5A5V8ocw
+         j9sCg7a3nmR3nHS9PuHPWJEGpK5qC6MakV3B1kVNuJ6kxwTxm4gx6oLXFRmfxw3B6G6d
+         /xkcVytcwQZOuVenmRLZcS/d2pdPf0N2mwdZv+27OmzZsAB23UrYpZ1mb+uaE6LUFFT+
+         gW8g==
+X-Forwarded-Encrypted: i=1; AL+hErGFzObHFlZGrewLMW2Vi8ROR6JQlCGzTy9GOhiba5LNvGShTTh9zIaFoxO8hTyfH1z5kvGDRAb3tOA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vV+2Po3aHRcrfNbHBTmg5pLs7y4cP3TtOog24Lg1XmGgUCpb5
+	7E4hkD4fpE8t2TtMh1ELHE4iAPeZxooF7UL/vIABM5TRFHWIJM8JJLsbCSXvwLrbIxHwmMJ/ZWD
+	LFU1m2icHmEfwhFubElmtAJ5mlcVF17+m4s/wPpXbj2aqCrc9aG2Td43qqd5Lq24=
+X-Gm-Gg: AZFdTZf59T0vuWobz0QhkvMLLTKdU9PWuRHGudy+dcA5CS8X39jVkOqCosy4SWQYgeG
+	jWA1VCfixmA6r7myxXeLMa04GF7ci96u5FzJKcdyHma1mz9BSVOdbzej0wfJGmt/sKQewfLobz2
+	oWr2jBt02m8bK3ckvK5DNgq7WPf40arBalk2PoXqgyv6qy2vqXAW6ueR9131gMvZF3hfDT2t02Z
+	6GSEd0UXlLIg5dcbcjLgI65AaaIYmwvacrEFatIzm+029QvpwEdYfFLojcKByEFyIQZkDSdnjFb
+	6oX88381MOaePPOqS9XM1kU6HwQKBx7yv8OKyz5jEDMJ87QN2d33PZh4ze6ZODp4Imdop33ALNR
+	Go6Uz5X4A0H5ZgRUS3E3MDA9y+tNQrwanLe+uUX0ZqdjuMzlSzxuNV9YQB3i3odDZp0fJ7kpDpA
+	ifFg1jmQ4=
+X-Received: by 2002:a17:90b:4d10:b0:3b3:c4dd:5437 with SMTP id 98e67ed59e1d1-3b41c852d1dmr38322587a91.5.1796129701553;
+        Tue, 01 Dec 2026 04:55:01 -0800 (PST)
+X-Received: by 2002:a17:90b:4d10:b0:3b3:c4dd:5437 with SMTP id 98e67ed59e1d1-3b41c852d1dmr38322551a91.5.1796129701075;
+        Tue, 01 Dec 2026 04:55:01 -0800 (PST)
 Received: from hu-msarkar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41abb1b66sm59601135a91.1.2026.12.01.04.54.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41abb1b66sm59601135a91.1.2026.12.01.04.54.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:54:55 -0800 (PST)
+        Tue, 01 Dec 2026 04:55:00 -0800 (PST)
 From: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Subject: [PATCH v2 0/2] arm64: dts: qcom: Add PCIe support for Nord GearVM
- platforms
-Date: Tue, 01 Dec 2026 18:24:46 +0530
-Message-Id: <20261201-nord-pcie-fw-dt-v2-0-fde9a08b1385@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 18:24:47 +0530
+Subject: [PATCH v2 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Document Nord
+ firmware-managed PCIe
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -118,11 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJbDDmsC/3WNwQ6CMBBEf4X07JJuIUg8+R+GA3QXqVGKXUAN4
- d8tePYyyUtm3ixKODgWdUoWFXh24nwfwRwSZbu6vzI4iqyMNgVipqH3gWCwjqF9AY1AZY0lF2X
- e5EbF1RC4de/deKl+LFNzYztumq3RORl9+OyXM269//YZQQPikXRGTA3asxdJn1N9t/7xSGOoa
- l3XL5mNqf3HAAAA
-X-Change-ID: 20261130-nord-pcie-fw-dt-d8a18e684b42
+Message-Id: <20261201-nord-pcie-fw-dt-v2-1-fde9a08b1385@oss.qualcomm.com>
+References: <20261201-nord-pcie-fw-dt-v2-0-fde9a08b1385@oss.qualcomm.com>
+In-Reply-To: <20261201-nord-pcie-fw-dt-v2-0-fde9a08b1385@oss.qualcomm.com>
 To: Manivannan Sadhasivam <mani@kernel.org>,
         Bjorn Helgaas <bhelgaas@google.com>,
         Lorenzo Pieralisi <lpieralisi@kernel.org>,
@@ -140,75 +139,105 @@ Cc: linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
         Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
         Shazad Hussain <shazad.hussain@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796129690; l=1567;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796129690; l=2086;
  i=mrinmay.sarkar@oss.qualcomm.com; s=20250423; h=from:subject:message-id;
- bh=4R/HuXwsAO4pkd7veN5cBdZvmSBjY7UMPoHnuxkRkCU=;
- b=KTuxXUDnoj5BV2uK8+CzqKkdlYuFgRF+kJB1FKD3Baa+LZfifnBS12JmsHTc8/9uRWOss6ucw
- 4MPyBAXK7xMCCmGumyjyr8nwG38yyJdVeFnaz/PpILfgKRJHUlbDZY1
+ bh=HYZfgnFBQ7sFyZySO4GNSwqcTzN9S72HF9RGut6wuHQ=;
+ b=lqEYQtry4rAODNzTWqAm/F/1yDYLHKF9lDnDXVsuf9kuOZ8WaDcnTGk8oArlfY0MoU+SRKU7Q
+ DgiHp/kWiL+DLcEitnHLWmx1G5vVx16jBiGX0s/SawDdlW8U/5CKJEF
 X-Developer-Key: i=mrinmay.sarkar@oss.qualcomm.com; a=ed25519;
  pk=5D8s0BEkJAotPyAnJ6/qmJBFhCjti/zUi2OMYoferv4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX3RZDER4tD4Ph
- tf840iwVFjTsYLKSKTS7l6tHcqAI20OldX6Zb/8T/+XXtvCeok7i5pFJ84u7Hxj7a1q2mxWmshn
- VHd1qfXJuYoHDuDlYqgDMrwVpgP9YWUe7skGv0K/gcfzO1KGUPbPyXjyIBobP5euIvICzVjZHZS
- +XNtt1ZQU6ZdosqM6aAB6l7z/oT5zjC3HH27Ltj5kF4Cx+6BBsIt7JWGJbgxHUWZINDMe3FN8Rp
- zdXjPLxlLYr99ylKdQI+erqrMaXFEa7yrjWZe/BJB/hTfJeuJplTTvhL7BIkfFv2sli4uzlKtHe
- D6zR6c//g02HxZEIxtYsmyI9ZB8qxUPM0nCju2RkFlqW65l/6wd92wAYiS5888XB1AG+pjBqliJ
- 1pkkQo27Q0JFLLlCxzlTTD/LvfFJgLejICrbXJdIUUiB3+t069mFh1H2GzHnQzy4EyafVGrjAF8
- LGpV9U/i38OzsUEuYNQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX21+/bLI7Ernf
- 5QO/3ajmHMtbItDnChS2Hc8NFFxy6brs1/03nm9FHdoFh9uv7UPPVykN7GGBj6Cx2RqsmS/XRUr
- cVwuHMnnC1WOXX+tXc+hVwK71QJ1Gp4=
-X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0ec3a0 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX9adiRWkicipS
+ /K81IbtoyxbCwU8xp0qkLRPB+vhnvzgBrKbx+kWeQMbaVD4bgub72BodmQU2vb4b2cwJeKBsDRZ
+ x9ryw7vavnHIIfh5q4XJo+EcS1tOcEU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX8SMxxebpD+NF
+ KarWvdK0OBPo3JxXngwGVli88MWyzTMbvKF1hIfck8ieqAErn5KGgNsGAHQ0Lrx6bMGMDWRUcre
+ IYIuPNWOQaFlEOqshMzw5P41zW7DfU7XIrLUhINI0pUax1UTtyqQAyxHh4skPYDhFqGWSXfKieZ
+ Uu4S5l7PSFWWhnYJGB57W2gcIvaeZAnyrYY9qaQwbjlC9TPbntXduCveiYq/RzsO5s5bILKSto0
+ A+R/SqUDSfU+sMLwgr9Q5/gwwz58r4lo01bg2hrUJYpgxuTa14QMl7K91pMVx8Y5ZCgkcPIXcXO
+ lryd2iKuErB/uO5QM9Tez7BIlocnJmVlrpafU1ouFk2fjpK3U4dINMgf9P08nkAuZuo3iEKjLoA
+ bIy03TzCl4KiryqZIRKmdGDVcQq76AafNDvadhTNHk8aZ/qpV+o/yisf9vXoZSOynVRFBsd9pKw
+ mFxLAoBFb1wOrBggIzg==
+X-Authority-Analysis: v=2.4 cv=fc44WEQF c=1 sm=1 tr=0 ts=6b0ec3a6 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=E5eVi-bR_aSOTfPJQPUA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22 a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-ORIG-GUID: HYJZK5f8b7fmNHShC8ZCwF3OelUVbzL-
-X-Proofpoint-GUID: HYJZK5f8b7fmNHShC8ZCwF3OelUVbzL-
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=32A4OutYTLkuvZnKZToA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-ORIG-GUID: LyxqbEZ1hLNqXPBOfPb4VI8TYqQK0WqA
+X-Proofpoint-GUID: LyxqbEZ1hLNqXPBOfPb4VI8TYqQK0WqA
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 adultscore=0
+ suspectscore=0 clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010051
 
-This series adds device-tree support for firmware-managed PCIe
-host controllers on Qualcomm Nord systems.
+Document the PCIe root complex on the Qualcomm Nord SoC when the
+controller is managed by firmware and accessed through an ECAM region.
 
-The firmware-managed PCIe implementation is compatible with the
-SA8255P PCIe controller and is accessed through an ECAM region.
-Update the PCIe binding to describe the Nord-specific compatible and
-the optional resources required by the firmware-managed configuration.
+Nord's firmware-managed PCIe controller is compatible with the SA8255P
+controller, so add "qcom,nord-pcie-fw" with "qcom,pcie-sa8255p" as a
+fallback compatible and reuse the existing binding.
 
-With the binding in place, enable the PCIe controllers for Nord
-GearVM systems and expand the SoC address translation window to cover
-PCIe host bridge resources.
+Nord exposes an I/O window in addition to the non-prefetchable and
+prefetchable memory windows, so allow up to three "ranges" entries.
+The controller also provides a "global" interrupt, so allow it as an
+optional ninth interrupt after the MSI interrupts.
 
 Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
 ---
-Changes in v2:
-- nord-gearvm: Use PCI bus address 0x0 for the I/O space ranges of
-  pcie0-3 instead of matching the CPU address (Sashiko AI review).
-- Link to v1: https://patch.msgid.link/20261130-nord-pcie-fw-dt-v1-0-117d03dedb1c@oss.qualcomm.com
+ .../devicetree/bindings/pci/qcom,pcie-sa8255p.yaml        | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
----
-Mrinmay Sarkar (2):
-      dt-bindings: PCI: qcom,pcie-sa8255p: Document Nord firmware-managed PCIe
-      arm64: dts: qcom: nord: Enable PCIe controllers for GearVM variant
+diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+index 1f2d098b8638..349099e300da 100644
+--- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
++++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+@@ -16,7 +16,12 @@ description:
+ 
+ properties:
+   compatible:
+-    const: qcom,pcie-sa8255p
++    oneOf:
++      - const: qcom,pcie-sa8255p
++      - items:
++          - enum:
++              - qcom,nord-pcie-fw
++          - const: qcom,pcie-sa8255p
+ 
+   reg:
+     description:
+@@ -30,15 +35,16 @@ properties:
+     description:
+       As described in IEEE Std 1275-1994, but must provide at least a
+       definition of non-prefetchable memory. One or both of prefetchable Memory
+-      may also be provided.
++      and IO Space may also be provided.
+     minItems: 1
+-    maxItems: 2
++    maxItems: 3
+ 
+   interrupts:
+     minItems: 8
+-    maxItems: 8
++    maxItems: 9
+ 
+   interrupt-names:
++    minItems: 8
+     items:
+       - const: msi0
+       - const: msi1
+@@ -48,6 +54,7 @@ properties:
+       - const: msi5
+       - const: msi6
+       - const: msi7
++      - const: global
+ 
+   power-domains:
+     maxItems: 1
 
- .../devicetree/bindings/pci/qcom,pcie-sa8255p.yaml | 15 +++++--
- arch/arm64/boot/dts/qcom/nord-gearvm.dtsi          | 48 ++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/nord-ride.dts             | 16 ++++++++
- arch/arm64/boot/dts/qcom/nord.dtsi                 |  4 +-
- 4 files changed, 77 insertions(+), 6 deletions(-)
----
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-change-id: 20261130-nord-pcie-fw-dt-d8a18e684b42
-
-Best regards,
---  
-Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+-- 
+2.43.0
 
