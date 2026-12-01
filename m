@@ -1,91 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796137730;
-	b=PZ9+KtwIBboXKf83Y0/B1bu64Mpz/5GRQ7uxHMi2/RVkl2cf9/DUk0x9m2h8/soj1RoS
-	 Rp7yLNvgnB17NGTcgOrit+UGqOPvwHsFG+lU/Ht+vl7NvqB122nJADc69GxdA9Ttqn3Ys
-	 Pq4jHT6wNwq8VBrpwWjYMuwl5vPF28ntn+actfroe0aiMh7m29BrWO7uUoANU9+KriKrF
-	 CzgSP0qvTtJ/APaq/Dt8XLH4ATpdLh4E8M2M5WI2W061cAba2UMaXHe5ZnVgj12bS2q5g
-	 QPbrSs0H1+WlOt/g2OXTLi2g5FkucQu1ELk65UQOHqfAYnjGLk6qMU3xNjNw3UGssDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137730;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vF/BNIpFa/GHvhmNJfPx2uWOEmK8aoipcZ6Beou6iE0=;
-	b=PYSbUC5SdgIQNQtPiEm7BmkrDtTOZFRual/JJ+jOz0jhN0FSuOk02lqoaCt5Eyuiqbc2
-	 dODO0UroAYnr8SXTgAvQ8DzyUTgJDuRa40hhp0DZ7m+hLNvxyvk67uOTkyUZ0ZuhQHfKf
-	 cR5BAhwZ+dLVEhU/oHuUyhEyd3Y+5VIoGTkpwT7w0GgW1TwnxIsZTPxt32UCZtQssPOK3
-	 eREIKukOnJiB7/SlNscIORz/6LWEmlPMu+nVYWJHnfUbWaHWC2YgpGSDhhQzATpcdZCr9
-	 CeGxQ8pSOhWx4VZCbuJI7pWUjw6Lna8IbRwrmMUa2dRw5T2anAWFiZT35pvT9Nwyoeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SzwCIgeY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.50
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013050.outbound.protection.outlook.com [40.93.196.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796138592;
+	b=PL3b3KDVQxzzO+4DKkIvpvNsqyo/nWAHt5po8xMu7kkTf6eQWntwDPwNock8+tQLONEH
+	 maUFQWAKEHzFzkBZ0j1ls08fg3h/ynzcc0NK90FkIKJsFsUoUpyADTkSRo133j3+kmu0Z
+	 hJ7rOBwX2AtCGdcPrmGvlYtjARIqAsU3G3g6rbBeajXPDXa40JNtI2Jw6cEyGHnZ7W50C
+	 XcntJ1XXOxPzT/Z0ktNfqnVm4avKbaZ09hkNaFZpSK+StjKvZTbvbrOkMz3AHk/eDLw0X
+	 EdYjTZqg7XgC+zAbtqKtDpzxA1FaDyJy7xfrB8YBgRHh6xZ/vUeUZR5Av8rs5tYq+4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138592;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TuZScCmTYrjL+BgsXFZTPgvynXQjpYdPL1jZahepOok=;
+	b=Dl3Jp2V1RQOM0twOsR0yJcNxNjuWHAs6P6Vg9akfAvkrsYTEioy0AyzL6cN31ZmGXhHj
+	 NH2TXKc8A37Eyo6ugaDaiEUoZ6LgWiL0M3gRCRtPOIdYI4AISMRd/JTDCcPJmbIrFIynE
+	 MTpwTJ8drUL1Ig3CV7WUYHXzpY6kcrJG3fBmpi/oAQA1Z33DP7j6Zh5rnHsNeZrt620JX
+	 lbjXe5w875MEifOuC36+KDUnLN0A+fNoJseX8MeICaIl1ENf+FwNe5si0h/G5tQ7eEwS+
+	 c1DPCX8Pe4KDA3cqSrQciAJUP/b4cTpMDoTOf5H+/PyTszzjsIOnlq2ecBWX7s2/bBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ARGUu3jA;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799B8606A31A;
-	Tue,  1 Dec 2026 15:08:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45354606A32A
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 15:23:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45354606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SzwCIgeY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jhUHHDubu3DzU1NlHEQwK0h1jXsBdGtIdVrzmrygQL7xmloU2P34gUtsFcrqdGA2HnOFM+eULCjPIN1MgezBWqx2tcEFEhmanHoxwvEuwcvmiyZ3auitJF21pj86ZdpJcRPE/JVHAlJ6mvyNZb5mK7AscAJd2tv8mwUgQe10nyaYgGghmJ14NCSRJbi83fkmAt/dVQFUHsWyL7/+hs1qt3Vcgd0GifAk+jxlPTps/tJygHEAcSczOpUvESO6VvzNNFYG/Vw3ybWYBTM4TlVj9dkug6iGQhvmL6TCsFXhsfaLQ0O9z/dPB+KD3QJdD8tteBaHOwEB1wxdoP/PkZ9AQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vF/BNIpFa/GHvhmNJfPx2uWOEmK8aoipcZ6Beou6iE0=;
- b=MLW49sD0EdNsGdqfbA7LmtIsP7qdUPjQXrfYOEwFCide2EKuemlraXnlTNfOGrnjx3sabjj9r6LWYLwHtCMZbv0pkQFIF2F87gDuSJlw6qrMpiZpTKW1VQx0x71ncU0xt3WHa8mJd2CqID8kwVBM65YemmCiFiKmF2lGEdLZsuQbVu7/DSsaq6i2f34+IxLglq6p5Zcx50BEWmc6x+cGBWHUo9U5KO4yIqk7wJsspdcw9QAUJdtHXhoctUKNTrMLBibx8m2xtQWnzH2+bECeQzVNh9SOrpSTidliw57gEetD82gZKJzZ4aCrXZ1mf9rz+WfhmvJZiaHjY0U/e8RF9g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vF/BNIpFa/GHvhmNJfPx2uWOEmK8aoipcZ6Beou6iE0=;
- b=SzwCIgeYzaJDjqNRsPOHRizs7Pr6oVsUKnf+gC0iw3uiUYr6ZeHlcQ+1wNyqce2jY86Cw+5C3+bMesTNRXE8IXfYtNyD7/o8R26Wcp1pbZBAWt4qrhIcPYdk6hJ+nPZgxDTLKHfZz0DVRwZ5YTNOVkqTrdDCZZLkoJ7/OBjoYk5yGrjbw/swz5XirRTcpFNOPs8WO59cYuXHAGJwPjHiR4bRbCY5g8DLXpWMmjiaL1BAwCxWGrbu4aSsXv79Ri073IxTEZgT+AZbpjSy0xmIzV2Zrwe4xeXB3uvJr6tsAVL8wxiRmvR/OpQqceIB33xdPnGXJtB5dkpz4YTD7hmwnA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by MW4PR12MB6897.namprd12.prod.outlook.com (2603:10b6:303:20a::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 15:08:40 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
- 15:08:40 +0000
-From: Alexandre Courbot <acourbot@nvidia.com>
-To: Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, Onur Özkan <work@onurozkan.dev>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof Wilczyński <kwilczynski@kernel.org>, Alistair Popple <apopple@nvidia.com>, Alexandre Courbot <acourbot@nvidia.com>
-Cc: John Hubbard <jhubbard@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261201-nova-gsp-dbd-v3-0-3ec5deeaed2e@nvidia.com>
-References: <20261201-nova-gsp-dbd-v3-0-3ec5deeaed2e@nvidia.com>
-Subject: Re: [PATCH v3 0/3] gpu: nova-core: gsp: fix the PCI location sent to GSP-RM
-Message-Id: <179613770172.2146220.9155801498862613853.b4-ty@b4>
-Date: Wed, 02 Dec 2026 00:08:21 +0900
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TYZPR06CA0002.apcprd06.prod.outlook.com
- (2603:1096:405:19d::15) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=ARGUu3jA
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b5c0d8a835so27506717b3.2
+        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 07:23:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796138591; x=1796743391; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TuZScCmTYrjL+BgsXFZTPgvynXQjpYdPL1jZahepOok=;
+        b=ARGUu3jADT+qfI1VXEXovJf0MbohAjTgqecn38n/fm3+hROoiPOH4ODK3U8S2uN0HO
+         rr0fhW8Se/TRwY9x82Z+z3m4BCATUwLg/7PZrvfaQtH7c5zix9KFo4aiVK59wOhuHBLZ
+         XhJ+/em38TTLt2IynVG63GUBB5tn0TCaorqyj9ngHH0RsN0pfR/zdvsBlPUbAllKgwvh
+         bByTjsPgF9JAIOO0Ny4sFYIGv5vVlkJZKWjJomsuCdYT5+eJZx/QnIm4brsLPkqJj6lR
+         /sGh4OZwMZvEHOV0IzwdWy0er7WADui0ugZx+onsFhvAZawLM/50UkDF05ff/bKxLP5Q
+         qtLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796138591; x=1796743391;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TuZScCmTYrjL+BgsXFZTPgvynXQjpYdPL1jZahepOok=;
+        b=AXnA3GD4C9uNMMPJoc8n1F3JahbifVAnaXJcee17YlnmItzCDMfu4udwj4uMJ7RuJo
+         1/oZRIeLUwhdn6Q+Ms56C8nG3MHXwyhPcjTdJ1xoYaRuKD9TpGE34ocb8uVjiQaC/wV+
+         ter9BeioCL7rum89o1Am1jlP+EQhnb6WV2/vLtKly7m0CShgmeLXPq/AVMl+16L62/aC
+         U0lnc5tXPZ+1mIBMmgXosiOZ5xi++yp50vVJzs275goVx0o2qq/i9UUPgg1WQIiHyy7u
+         9KRnvSTUTSJI27uVipWPYKpqSdjiiaCjxXNpCh+OmRvvTkntZmoFZ2JrjnDtz12e/Wkt
+         zoAg==
+X-Forwarded-Encrypted: i=1; AL+hErGIsd3/9ULRxTEbvcm9uAkesSxBZ0UWQHN18s0NEcFJib5mpgywtruJ5TcRAD0w4QZVnxK68DqR4r8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rIwYzinB16YIFJaLwV2BeCoFgfOnD1dp3qwCItgQK9EZZJInt
+	HdeKz708CfCJTefudIyOZJ+SETFUV1KSRwLWrOcLrU8y6eQroVLekKvI/3l8ce/7Pic=
+X-Gm-Gg: AZFdTZfw0G6jJgIPQOYIijdokxdHaE9MI42zZYZfhYfSyNXzdbHpf0ET0qUJdH1smAt
+	99QwIkVtNmSPWKlQAXM+oKfvUTHfSWIMQz8b71aVsbbOuASk8jk7ujizdM6a1qKchfpkhUz01kT
+	nil8BTgar3hRS1J5iwxSxg5UHcN6vlxfT4dyVj9np+ROnICE1tu5L+ncZIxzvZyTTSy+Q9+a3oH
+	BKSJKKbokrv7QnUq+A3Y2hLQHJjwYMYp5JVjJUhExugR5Z+v7/8HvmaLVelPfjHPcyqlixfDjv1
+	N39Q9hSlnPVxD4iM1ehGByiFMRGcTlctuzhVRLBh1e5PqM3uXXg8IuRseHChoZwkwEWXX6wpjoF
+	aFTk8o+6ly69Dwh/9hme2ATLzIbmHXmdDkRbtSPjjFHr9s54LWAWfbL7fVynoT1iX2qnosANri0
+	yYB7QNHR/qm8oZxWwfqLZMn/D2rFX/UPDuB9LAfL40ddkqv1i8b5XB311UWpuAeMb8ouZOWzHtu
+	MM4tpybjmhAiKQc5jRvYQGOTIpo6IZYaeIzxbzuawhDhi++Uz4Qv2wxV444lny22mpGUJZizuN6
+	zWr+
+X-Received: by 2002:a05:690c:6806:b0:8b0:e479:6872 with SMTP id 00721157ae682-8b52043a564mr174176157b3.17.1796138590977;
+        Tue, 01 Dec 2026 07:23:10 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a09477acfsm1614788485a.32.2026.12.01.07.23.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:23:10 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYPhF-000000012V0-2Tbm;
+	Tue, 01 Dec 2026 11:23:09 -0400
+Date: Tue, 1 Dec 2026 11:23:09 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <20261201152309.GH1856591@ziepe.ca>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca>
+ <yq5ao6bd9tb5.fsf@kernel.org>
+ <20261125143021.GE246011@ziepe.ca>
+ <yq5ay0aaesnd.fsf@kernel.org>
+ <yq5av75eesm0.fsf@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -95,90 +120,200 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|MW4PR12MB6897:EE_
-X-MS-Office365-Filtering-Correlation-Id: 41fafe52-ae96-4693-96aa-08df4fbcfb4d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|376014|7416014|23010399003|366016|1800799024|921020|56012099006|11063799006|10067099003|261009223027099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|18002099003|22082099003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	HDRXefeKREr1x6LZx1LKJulDScTQHLm2zW3EWdGjqm9sqPPY9e16RDOiKbGoD8eU4Fh+395aubrhExqrdFTijJBfV/1M+eq8IPLmMeyRPZa7YNv6ViiPZaRtNdpFAUm8iX6r/OQS2RiS1PXC5fs+XhPjidbLPTpk3HkZ/nFiAMca+R/9q0cgvEt2qK1K1ID5+tC9888HGnkR1Yb+wSwnwc9c7tKJ5ndFcPm1kuqzP5Qz0st0FyX7+eXnK60BtMe1KQkLiJlXpk0kMMonfPEkKx5wrv97OnZOs4HqNJKtBDlbA3Hhy3+y/nM9HxgbChow4Ucb6ee4GwAWzTsZ/BG+o05DkP+aOYNwDm6ANsH45OSXjZMDw1lzXWYntltDC4TwUCgM6lZl9i80GsxtLcDCpaF0rgJ0DJSHyihioJzCkbFd9e0Om37daPs+JKwfG2MZs8mTTK7po9b054d7nU0Yz++37xq3bYJ0IW9ZkLcMsl7GIt1EpjwIVLqIEkuWMzwEJmDaJaldfF0vZZUmR0LGO4/ZTcwVhKSzAVLfgJLcJZrf24CWTh/z7t9HG1p6wauiZQcc5VHt0VgXpCk9zjPpeH5PyCrvn/eA6+2fSqCMdNfRTtdsZzxtKp2cn29qB82uUYG3axlza+cKb43j8oRsr2RTDLRcX/dmcDxzM0DA0/kILXUpSXIWg5lSbpl2cmZdRD9nk0oVewUbTDqpXNuTGA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(23010399003)(366016)(1800799024)(921020)(56012099006)(11063799006)(10067099003)(261009223027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(18002099003)(22082099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eU53bThLaU5oUm5vYzVodDV0amJmMXh1ZCttQkJVM3VpaTlSMndubGVmZGt1?=
- =?utf-8?B?c25RbWg1anp1WUwxenU4SDJjWmhnelpOcGFwTjVuM0hPVlpDaWF2dFlweSs5?=
- =?utf-8?B?ZTZhWCsybXV1bTZZZzZUWi8yZytSQmd2OEp4WlpPRENMMlhvOWlTdWVoTDN6?=
- =?utf-8?B?L0NQdkxsd1ZsNHI0NnZTZU1vWnJ5Q2tPTDMwdks0RWpjUzNlLzJiaDlBVXlG?=
- =?utf-8?B?Vm8xWWhXdUNyMDhaVzVFb1RlN3hPYUtqU2d1ejA1SDNuYlRNSkpFZUhJeU5p?=
- =?utf-8?B?bVJUcmlMaThxWEhyamc5UHBCR3MwSmduYXdPN2NKMzBaVDAzRldwRkEvcTda?=
- =?utf-8?B?Rzh1eHgwM3pZMDlYbmxDb016OWhYUkJidnBMUy9QcVZvRncrUWt6ekJqVkU5?=
- =?utf-8?B?VlBMTU5PWXRxakdObk5tc2JkMU11NnQ3ZHhpODU4SE12S0F3YUxtaHJJRXRH?=
- =?utf-8?B?a3FmSC96dmlSZURIKzNyYzNYdWVidjRYRStlODlWVmhocXhOcGI1eTBiUzFR?=
- =?utf-8?B?amhqZkFKbm9vZDl3L0FxYmhGWVRBWlowUWNObEVHMTBmcVdYckE4WFh5d3hh?=
- =?utf-8?B?QVpHZ2xBU3VUeG1ISERlK3IyL3ZaakwrQlBHdXNheU56QVpKa1p0NzFidnd1?=
- =?utf-8?B?aVhDUGFucTBwUXc3MFhaVllwbHBJNjIzenl1d25Oa3RyekFzRzJ5d0VTK2Rz?=
- =?utf-8?B?a2dqaS9QY2VJOVRFNVlvWnMybUNCNVZRMTY1TkhWcFRubXNBRG9DdnZBWUhp?=
- =?utf-8?B?NkZHRUhuTmJ2WkpGWUhSK3d3VTdwT2I0NEEzUmVXcThQZ0VxWmRNUm1jRlVa?=
- =?utf-8?B?SDVNWFU2STBDNWdyTllUOHpSbFJ5UGE0T3FIWFpmTEVVNjhPQnpZaEFLeTJa?=
- =?utf-8?B?bEhKTGNtRFczVURxa1R5L2lUVzZkMmZuWFdHRzlIeUNadnZCTkxlcjNRb1k0?=
- =?utf-8?B?S2M5dU8vNDF0dUZmcURvSG5xS2tRM1AxZ2JwVXp5Wm43OXVkS3k4UHNHVTVB?=
- =?utf-8?B?UFE4N0ZvQmgyRDdWOXJwWkpBZjlCUXMyM2JXc1ZJWkdhWHZOSEFxblUyYVhQ?=
- =?utf-8?B?QTNxY1NXYlV1WHBNUFVvVGpIMnBFSUdyYnJ2ZmoySDNaS1pHczJZRWtnM3Fu?=
- =?utf-8?B?L2ZZQUtOUzFtVGd3TlVIYUg5MkwwNU1SSk9rVXZHUmhqMmhlajI0STZ4K3dT?=
- =?utf-8?B?MlV1WWpRR2ZsbGpabW53RTc0UzJkaTN4ejhCUktBUlZVRUNickNEYzNRK1kr?=
- =?utf-8?B?OFRPRXBPYXVFRHJzbEhZRXF3ejM4OVVPRnZLa1pmQUUzOEdUVjBndCtONUtO?=
- =?utf-8?B?MFJReldkdThlZ2FPTElIMFpHQ3ZMYlp0QzIrSGw2bDJqN21YeGErNkVTU3hh?=
- =?utf-8?B?UU9Mek9RcXBKS3NPcjVLQXBCR1FYZWdsOVFESnplSWNSZm9Sb0k5T2tEdWV6?=
- =?utf-8?B?M1J5TTRodzladk91Q0R6NDFwaUx3V3JZRG1DWUpNU0hoQlRlZUJsS3c1NEFK?=
- =?utf-8?B?b05wUWhYbENmTElKaHhXUk50RDJVK2hoaGVLSTByb1BJRjVoZTZ0ajZmTU1W?=
- =?utf-8?B?N1N1Z0daZzgrSGNDK3E2UThkcUZzWXhUcnVidWJOYzJjd2VrUVZSaXpxdWN1?=
- =?utf-8?B?Q05MUjY4Q1RNUVlVR0I2bnNpUWxMTnE5a1R2L1paYVNqUStGTWdrM2ZNTHhj?=
- =?utf-8?B?eFRpclV4TTcrR3JNczNCanczUVNFOStidmFxcXhjdWQ3cndqZ2s1OHYyc1Fk?=
- =?utf-8?B?czlIZ3JuRHl2c3pRT0lWWUxhd1FNRkRYaGJkNVhnYlVNQmRWbzNuMFpyZ2FQ?=
- =?utf-8?B?QXBWT3RPdzBpOTU0UDFOSkFzQjk1cWpPZTZicGZhOStia0RqaUZtc0Y3c1A0?=
- =?utf-8?B?ZGhaay9pTWM0QXBHd3dnZ3hoR1p1T1c0M0ozWURHRDd1OXZhVWgrZW5aY1Jq?=
- =?utf-8?B?T3FYaDFvdW5QMnplc044Y3RPQitWQ2xtc3FVS0xZWmNURkxuSlAvbHBXTDE5?=
- =?utf-8?B?NktFTW5adE1lVERNWUFiWVJOUE9EcmhFdUtHQVc5RGdDV0EzeUZPMkpBWFdk?=
- =?utf-8?B?d0V5dUd5SThQR0tZUzMvT3dtc2FNOHMzV0ZvN0pzdFRUVDdjLzk2RGxQZ2RN?=
- =?utf-8?B?c0RuY1NxNXpSSnNDZ3hqeU1XZVBWVFI0SUVqSGhvRGdvNVFoRk96dDJYUGdz?=
- =?utf-8?B?SndJa2MzRUdmMjlhbi9DOENHUWRkSFdKclEvR0JxMkFJckZ3Y3ZIejk3NUkz?=
- =?utf-8?B?WHBPbGxxbWMyYlR3MmdLaGwwQU9EQTlnYjllMjZZUkg3WDRvSUJ6cDBkdTVk?=
- =?utf-8?B?RDRoMW9HeS9qQ2lIeXdXUWVvdUVaajJ3WmdBZkdid2F3VHRnM094UWEzbGto?=
- =?utf-8?Q?XPzeOVJmA7iNNbBGXS25mA97RSbOWrDfV/trs0ic4IxPX?=
-X-MS-Exchange-AntiSpam-MessageData-1: JuVyjRdZrPNGPA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 41fafe52-ae96-4693-96aa-08df4fbcfb4d
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:08:40.0339
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CCMuU3sOR72Xll/2XpgoqH3VpWlkBtC2Z6tBgCDscdktFRIFqm2Q2JGMiq1Kr4dwRZONCVioGfn7BTg5M4oTUQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6897
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5av75eesm0.fsf@kernel.org>
 
-On Tue, 01 Dec 2026 16:16:18 +0900, Alexandre Courbot wrote:
-> nova-core sends the PCI device ID of the GPU (bus, device, function)
-> where GSP-RM expects the layout built by OpenRM's
-> gpuEncodeDomainBusDevice() (domain, bus, device). Both only match for a
-> GPU at device 0, function 0 of domain 0. Patch 3 fixes this.
+On Mon, Nov 30, 2026 at 12:03:11PM +0530, Aneesh Kumar K.V wrote:
 > 
-> Doing so requires extracting the bus and device numbers from the value
-> returned by `pci::Device::dev_id`. Rather than doing this in the driver
-> (and in every other driver that needs that information), patch 2 adds a
-> `Bdf` bitfield to the PCI abstractions and makes `dev_id` return it.
+> +Jiri
 > 
-> [...]
+> Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+> 
+> > Jason Gunthorpe <jgg@ziepe.ca> writes:
+> >
+> >> On Wed, Nov 25, 2026 at 02:33:26PM +0530, Aneesh Kumar K.V wrote:
+> >>> Jason Gunthorpe <jgg@ziepe.ca> writes:
+> >>> 
+> >
+> >  [ ... 96 lines skipped ... ] 
+> >
+> >>> https://git.gitlab.arm.com/linux-arm/linux-cca/-/blob/cca/topics/7.4/cca-da-integration-v2/Documentation/userspace-api/attestation-spdm.rst?ref_type=heads
+> >>
+> >> I don't think the scheme will be 'spdm-get' using a bunch of 'cached'
+> >> object IDs. It should be much more specific.
+> >>
+> >> The transcript should be its own top level API, with its own sequence
+> >> numbered list of discrete blobs.
+> >>
+> >
+> > Could you clarify what you mean by a sequence-numbered list of discrete
+> > blobs?
+> >
+> > The transcript format could accommodate additional SPDM requests and
+> > responses as firmware starts exporting them. Each transcript-get would
+> > return all messages captured so far, in capture order.
 
-Applied to drm-rust-next, thanks!
+Jiri's was going to add some kind of label to evidence_get, sort of
+like register_index for MRs:
 
-[1/3] rust: bitfield: add missing doccomments for associated constants
-      commit: d2abe8631d272ae5661613a4defe03fdc7317a6c
-[2/3] rust: pci: return a bitfield type for dev_id
-      commit: 76f1a24fac86482088d1d7d9e18e0951729e0466
-[3/3] gpu: nova-core: gsp: send the PCI domain, bus and device to GSP-RM
-      commit: c9a623455da336120f2aa54176e81e42c19c6020
+          # One per object evidence-get can produce.
+          objects[16]:
+            # The device's handle for the object in requests.
+            id: uint(..15)
+            # What the object is.
+            class: evidence-class
+            # The layouts a standard defines that the object may have. At
+            # least one of formats and vendor-formats is present.
+            formats[4]?: evidence-format
+            # class specific information
+            evidence_index: uint(..u32-max)
+
+Then he suggested we'd have:
+ id = N
+ class = spdm-transcript
+ evidence_index = sequence #    // even is request, odd is reply
+
+With CTLV itself providing the framing, via distinct object id's so
+that userspace can recover the message boundaries.
+
+> > For current RMM firmware, the available VCA messages are:
+> >
+> >     M0 = GET_VERSION
+> >     M1 = VERSION
+> >     M2 = GET_CAPABILITIES
+> >     M3 = CAPABILITIES
+> >     M4 = NEGOTIATE_ALGORITHMS
+> >     M5 = ALGORITHMS
+> >
+> > Each Mn contains the original SPDM header and message payload. RMM
+> > provides these through successive communication calls, identifying the
+> > offset and length of each request or response buffer.
+
+> > We would need additional metadata, such as the length of each message,
+> > whether it is a request or response, and, for future extensions, whether
+> > it was transmitted within a secure session. Linux could add this
+> > metadata as a header:
+> >
+> >     RMM cache notifications:
+> >         [M0], [M1], [M2], [M3], [M4], [M5]
+> >
+> >     Host transcript-get output:
+> >         [H0][M0][H1][M1][H2][M2]...[H5][M5]
+
+I think we are fine to just have CTLV handle the framing. Kernel
+stores the naked Mx with internal information about its size and feeds
+it out as evidence blobs. It is simple and extends nicely when we get
+to FW with a more complete capture system.
+
+For now everyone has some way to get VCA. It is mandatory to generate
+the signature. We just need a generic helper to break up the VCA into
+the six messages.
+
+RMM can build its VCA "cache" object, pass it to the helper, then
+throw it out.
+
+Future specs with direct capture can just record each message directly
+into some core helpers that are managing the transcript storage.
+
+> > Since this representation preserves capture order and message
+> > boundaries, I am wondering why we would need sequence-number in
+> > transcript-get ? Or do you want explicit sequence numbers so that
+> > userspace can request individual records or only messages appended since
+> > an earlier read? Or by sequence number do you mean the SPDM session ID
+> > to be included?
+
+I was planning to use CTLV for the framing and the only way to create
+an ordered list of 6 evidence blobs in CTLV is to have a sequence
+number. Userspace can request them by (id, sequence)
+
+> > For the guest, we would preserve the existing raw VCA representation
+> > over RHI. The VMM would remove the Linux headers before returning it:
+
+VMM uses the CTLV to get the transcript and fishes out the VCA objects
+it requires then concatenates them.
+
+Guest uses the same helper to go from VCA to transcript.
+
+Future RHI actually transfers the abstract transcript with some kind
+of RHI defined framing. I suggested using more cached object ids for
+this.
+
+> > There is also a question about subsequent evidence collection. Should
+> > transcript-get include the GET_MEASUREMENTS exchanges initiated by
+> > evidence-get?
+
+No. It is only the handshake transcript.
+
+> > Finally, what should evidence-get return on the host? Current CCA host
+> > firmware provides the certificate chain and VCA during authentication,
+> > but offers no additional fresh evidence collection.
+
+Jiri wants to extend the evidence API to be more generic with things
+like the evidence_index and a better way to list the evidence, which
+would run everything through evidence get
+
+In that model SPDM should have evidence-get objects like:
+ spdm-transcript              index = handshake sequence. One object per mesage
+ spdm-certificates            index = slot. One object per slot
+ spdm-measurement             slot as an input. One object
+ spdm-tdisp-interface-report  One Object
+
+In the kernel we would probably have some kind of 'evidence depot'
+helper to hold the immutable evidence for the API..
+
+So disregard my prior remarks on transcript/evidence/etc-get
+
+> > My patches implemented evidence-get as returning a bundle containing all
+> > available verification inputs, including the certificate chain and
+> > transcript, together with freshly collected evidence where
+> > supported.
+
+A giant bundle doesn't seem that great, we have CTLV it should provide
+the framing to break it down.
+
+> > The patch set returned the device generation and a receipt with the
+> > bundle:
+> >
+> > # evidence-get, 1 fragment, generation 0
+> >   evidence-get details
+> >     evidence-details.device-generation 2
+> >     evidence-details.receipt hex:27be43bc8c299eca3205e59c3f36ffdc54e2b3e5563320daaabe423ab11bbf09
+> >   evidence-get results
+> >     evidence-get results.vendor-format spdm-bundle
+> >     evidence-get results.length 872
+> >
+> > Userspace supplied both values to evidence-accept. The generation
+> > identified the attempt (spdm-start of the session), while the receipt
+> > identified the delivered evidence set. A later evidence-get would
+> > invalidate the previous receipt. This allows the kernel to check which
+> > delivered evidence set userspace is accepting.
+
+I don't think we need receipt, what is this useful for?
+
+Who cares if someone else did a second evidence get before we did
+accept? What we care about is someone else didn't go and change the
+device after we measured it. That's a PCI issue not anything we can
+solve here.
+
+I also don't think we need 'device-generation' the session cookie
+should be returned by start and passed to accept, that is enough.
+
+> > Could we retain that flow on the host even when nothing can be
+> > refreshed? 
+
+What does this mean?
+
+Collecting signed/mutable evidence is *always* fresh.
+
+Other evidence is immutable and captured once during connection
+startup
+
+There is no storage of mutable evidence in the kernel, it flows
+through to userspace and kernel discards it.
+
+This is also why things should be broken down to be fine grained so we
+have a clear distinction of when a new collection is happening vs just
+querying immutable data on an object by object basis.
+
+Jason
