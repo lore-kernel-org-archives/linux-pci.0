@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796140139;
-	b=NV2KcNFtSYtQnFzLDVoZJMcEz/HSFQVshH/wGZU+9Jg4quFldOYYum5y2sK7DLQvd6zx
-	 gFC4wEl46N633fpuaw1hwxtJG9a/O+1O44yMDKqKDpPhdB9dfQRFjqk7kSFg6IMxwpSPR
-	 Iby7CnsGkBMdy4o4Qzbi4GHiOBk78YoLN3PljavkyIBBX15M0ENdCsBHX2fuxIKUtJtS0
-	 jZ+oNvQ0L79ECexl6h48v6a3ARfUNQyIugDhW60q5L5RkAPT8faoNvcqFTm6ctUq73Yt5
-	 Ni7D45muvi80ceDNIAjhM/DWlFUo7zKePsRHdtkDeZCcO08hOXiiqo5q82/C4pHzK8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140139;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-	b=W2o7jJnLzpuknFRl6PKur/WSq4W+m2ouM06Ri+Og/BChMiDdkloabgt1+JlCS7yv529M
-	 cecd/RhdQ4bdmzq+qldRr6fhqSGFebiS0mEDQSgerVSnUlTTj2ROI3VFhQdtA3DlwCGGB
-	 iQJG9DIc9LyhjDPAHJDimh/p1fj282CvBMdeLkxPrNyG8PTlaj0wdvuPI7JpEbkfAo5kf
-	 zZ/babEyJFW2SExQQO+spk4wxjGw5dcwQnv6HScxaZgj0U8rz5LBE/A0yIhuR7PNvoJVN
-	 7uGzbBOutfohMXCtjxUTDsNUmoFJsMhL4QIGiv31xWrCcKQxQBpTLWwaQZswOVjA7wg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9qHKZZH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796140753;
+	b=ssiHdpfWhFRscNau+ar2NTbamx6s6g1l549dNBnwwEzYfi5CHt1SGInIUV6eU3EbzqBh
+	 LGUBBeKaeu4KBu+nt0khXPxXktxrluo13QFZOSVutHAdHz0zID4oHjvb7FKm2icVkf5tk
+	 OUD2kmdgkRSxIIaBxznOZihpUS/DkElCH7a3I2wrO87J8/2XxRG9e/vPsfOsTGTedrDjM
+	 1OcXEPsT2DSAjqybeHR7RsVKhkztB13nYqwzQ+Qot5/W/bPP/Jriytf85/1vHS/ZUZm9+
+	 MI+Php5S6QL3KNKP/Hk20qQ67pq2v70b00KdPzQPVu+1ytTvf3+ZrwDNkqs2uHZ3Q4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140753;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4hvUbZaanJ7UCPGlTsx9sM3DNuUHcqNt2Fdtq2XknuU=;
+	b=sA89uEG8QvlxtU2usc45zbYd/2IrJyp+s5t7uWhdnau4+JHGfxearJVYe+aLIdf3G8nu
+	 GNnlISn3JGP3cHXWdh031RdiWHfxek9Oh2CWMBPPXL91Y45l+hWk3KkkJSvvqH1tC9oOg
+	 eBocy9yy1tFkJRl60HS9sgRQSwRKhv7MRAYzYKsS8qCwvGkl0ZtspetM1DlHCvL0z5IpD
+	 5PpwiuxHSru+ZR3qbUgN82d4n9Fn+kn44PDzNqVbG+Kln5pc7F9HUdVb2eviNW9tF9SB5
+	 2+GNE1c+n6NpA2y8F0/egn64AvdJZJl6UiaPOXknbpjSmdP7WAIrRjezKTj5bw2cUrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lBL8Qwzx;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E93606A31A
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 15:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E93606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FD2606A320;
+	Tue,  1 Dec 2026 15:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58FD2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9qHKZZH
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so13199335a12.2
-        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 07:48:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796140137; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J2WOLI/tYG21adVx2yDu1h2fC2ah3fx3spkhgxGXMa+a6cz1b6WPc5GSZjze84eDpA
-         ak+dsWho9dopJXfMdVWIXppmakZc8xZl5vTfNX3vkATSweBQZ0LLBZ9kMgMMOYS6wC1v
-         dkXZGCnZlj3iTdfN3hfLwMdRyQKun3lrWpRYPBBdUmHGry67jxamvumQ2FgX4q/6iL4F
-         P7kPyxgYMDhdBt7Vlp7QmUj1KmhkNtex3tXiN41ECcGhRLinHpkqexaziokxb0m1ejQe
-         ACRRocqSIuIDI0eqTrQ7iG5gG6AMl37Us+gHZuQjW/6gzivC2q1lEH5PcELjtOBUIa+H
-         bXuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        fh=DcfDVLrjOHiNI4cxPKTkO2hdMGvRGinGSVTs2ADFTLI=;
-        b=iQV8IPXbExujyHL0At/L66tw1MtT9edtDQvI2S7sl0nujrgOtJha6yc5feXcAQDEDg
-         pjGmtuILWJtKpEOb5moMI5bXzrriWtseQdL6Kl7nBuRqRqY3jd3zJKJPvR+Q13lAFDLN
-         cUkihsmLSc2yFmdagcZbhSm6CZDu1HH0WmcOlYp7uzaY6CZ07oSThKernlwr9uuT+WIk
-         vbMJoBZw5F9VgUAUTXG+6h9x8q4HqCQj3MIc7wr2H1E6MoRDBv7oIdIl7Tz5CWEFLlJE
-         UmiI7fVlcRZgcCNA5LSU1HvLBlnGQ+THKO03kKLnXvJ/txxcBztbJSeV5lV/7kn/paye
-         gF/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lBL8Qwzx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796140137; x=1796744937; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        b=b9qHKZZH9AKIqaePOXLXkRXQ/2XqBa+w4vi7Ye8eZa9tVs0iLtMLO4moiTnvgr7y6g
-         8F4kcg18WKrwdvCDDYfNErQu4Q7YtukGqCgomrRIC7Iqr+475nVk59+q3HYH86FidS6Z
-         eI8rTqJETMXvc5JmiVLbtExHnnwtUTG05G3nzJWoCtOIciqmDpW/EBwArvDrT6nrrGkW
-         M5n9EXjyLT3/3P25zqDE5ujaxjeQkoxXb6ONCDSz/8zmyy3UrqSChm+Dd1256Gqigt/e
-         cMZJSdGOrRHCV1NgicG6nVXgU0iQn9LRXpHGldlFFtmd/jp0jPxRvCIGaSAhpEiC0AMA
-         0eNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796140137; x=1796744937;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        b=R2gpVi543GjSfFqxuxKzND62MNVknnhACdmplYumtujNyQMRDGHV4mKTgLesyRfnx6
-         IWm7//msfoZ0Z4Fl6CeHMECmalIev2PkjyXU2SwwEo729xkRiLmb6CJHQOBscWaZ7IhX
-         +QlNd1HVwZCp+ssASnCnWVAymmfwC0bFgdFSwblDeg1+4YNLvZ2QdZT+Ot6IA1IEM2QR
-         fRQwiqoC942zg3PQnckObUyOHdLA6rynisFCxDP69zBlUFYDLZCsAZTqqT28+i8I4Xnr
-         IvA6QtSTK/zRgejezsZ/O8LsjMMMEpInC3vYYHMSv2DyHEbDRtTbWUakXR+G4SM4lE6O
-         i22A==
-X-Forwarded-Encrypted: i=1; AL+hErEN6WDozoOcc34YOsIvPh1GjNqVjFxXVVGYNhtc/gCPxvKM9YpnzVaYs3Bpkxrl+P6kvF11SAfHH80=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Av/SrqroaN/NYyGArmOtGb7+DYfIh5KuLRRa3SeOczVaDhGwH
-	eoct+JzzYCq/0BjMrGWYVygq1S1s1NyuCvipt70ACl7HLEwbz6J9zrA0nWvghNQ1m69Ma4iI3wI
-	88a0BTTH70YDFWla5kj4pJN9w/7XmoaQ=
-X-Gm-Gg: AZFdTZcd8vJNvA7DQAuO4+kUfm3HvbLvNcmCSj7RKkIKUqkdv4xAw+z0RO+pQJBwNM2
-	gKlTUaU4IohiHp3jbwxSBbxbPBiKP5XJ+AQdNrTG3qCYhKUJmYmzS0cBhKRHWYJrGDqG9A7AXdu
-	iUsg/k5ZhCo8vprlkTFjCBXpQxm6W3RyxeTiP51I67Oy2vqsJihkdp/XOvF/Ryus6chjyrZ8WP3
-	nJiPlhl5u3iXNbk6HmHkFEnRh+ov9mD1xaxiQhjI3UjfQ5gqAr1QfYKMo5RLmOfvL4hbkVXbY+O
-	kOYPD8rSbxLCFs8yBUpd50sXbjVOajlUoWdDd4sL6+B9xXV+TRYyU/cswqAj6jXIGu0/m+xEeGh
-	tSY8K9YgOIGLB+ij8V6ZYF6UhA2Ky4LEB830V7JhU/CC8AE2ZV3DcuLLj
-X-Received: by 2002:aa7:db4b:0:b0:6b3:c089:5806 with SMTP id
- 4fb4d7f45d1cf-6ba37c7bea7mr18823509a12.4.1796140137370; Tue, 01 Dec 2026
- 07:48:57 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796140754; x=1827676754;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=4hvUbZaanJ7UCPGlTsx9sM3DNuUHcqNt2Fdtq2XknuU=;
+  b=lBL8QwzxUJ9WGu6gbLGNFu0d5OjOxUBKjYlw4/cNLb+m4DBoM+tHIzK9
+   M92Ac5mPFHcG5cIt+vKpYOlDH6eGNf2UhpRoCzBKdJq11jB4PZXkIChDw
+   jsTeS+ZoCcUeWEKp1yDh1x7Rz7cuYqMgrAxLLl6pwAspYppHd+gbXVQPo
+   DTjrRlRnpaZa6wn7Ljm2CgrA4AgeRnD8Do61ysDQtfXM6ZKvUXWSWQKDW
+   7jDiG9k+4WGocnCmWPLwRq9V91V0YaE1yPGHR/uYLpPsr5hLZkXuZNBTC
+   VHxpJfTP7ynZgudbwimiGqxDXRjJh37vQ8Tuk8WDjBiep78QrDcw8+Suq
+   Q==;
+X-CSE-ConnectionGUID: uSWMI74vRMybFW+FHsfMYg==
+X-CSE-MsgGUID: fKCCSzg4S2aMC237mwC+yg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4913659"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4913659"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:59:13 -0800
+X-CSE-ConnectionGUID: 9TzncBYhRKqc36GmC/geRw==
+X-CSE-MsgGUID: SliJmaTDSECCDwiYuJ8nyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13092244"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:59:05 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	amd-gfx@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 01/15] PCI: Release all resources before restoring them in BAR resize rollback
+Date: Tue,  1 Dec 2026 17:58:25 +0200
+Message-ID: <20261201155844.2278-2-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
+References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -103,137 +101,61 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv>
- <CANAwSgRaHubdh8o5Zd3k5Sa_jf5fWuEuCXqbQu7gGL71MwC+8g@mail.gmail.com>
- <20261119-re-anand-rockchip-hib-rails@iav.lv> <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com>
-In-Reply-To: <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com>
-From: Anand Moon <linux.amoon@gmail.com>
-Date: Tue, 1 Dec 2026 21:18:39 +0530
-X-Gm-Features: Aa3M54r5Fj_kTFXof30h4-4Olweua9OHWb47UKVSSb3Cx0_If3yCoWgWm9WOlzg
-Message-ID: <CANAwSgQ71TH6Y5oxsT4ztbFsZeUZ9Rt3PKSHNjcttwWdEnmCTw@mail.gmail.com>
-Subject: Re: [PATCH] PCI: rockchip-host: Support hibernation with endpoints in D0
-To: Igor Velkov <iav@iav.lv>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
-	Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Igor.
+When BAR resize fails, pci_do_resource_release_and_resize() rolls back
+by releasing, restoring and claiming resource one at a time. A resource
+that has not been released yet can block restoring another resource into
+its original place, which leaves some resources unassigned.
 
-On Thu, 19 Nov 2026 at 13:33, Anand Moon <linux.amoon@gmail.com> wrote:
->
-> Hi Igor,
->
-> On Thu, 19 Nov 2026 at 11:54, Igor Velkov <iav@iav.lv> wrote:
-> >
-> > On Thu, 19 Nov 2026, Anand Moon wrote:
-> > > It looks like we aren't disabling all the PCIe regulators (0.9V, 1.8V,
-> > > 3.3V, and 12V)
-> > > during suspend and re-enabling them during resume.
-> > > Shouldn't we power down all of them on suspend and bring them back up on resume?
-> >
-> > This patch keeps the rails as they are: suspend_noirq() already turns
-> > off only vpcie0v9, and the other rails stay on from probe to remove.
-> > The 3.3 V and 12 V rails power the endpoint; cutting them in suspend
-> > loses the state that the PCI core and the endpoint driver expect to
-> > keep in D3hot. Doing that would be a separate change.
-> >
-> Makes sense. Thanks
-> I will check the disable and enable regulators to help with this issue
-> and will update you.
-> > --
-Since we tear down the clocks and PHY on suspend, we should also assert PERST#
-before cutting endpoint power and clocks, and disable all PCIe
-regulators to keep
-their enable reference counts balanced across suspend/resume.
+Release all saved resources first and only then restore and claim them.
 
-Could you give this patch a try? My RK3399 dev board is currently broken,
-so I can't test it myself.
+Fixes: 337b1b566db0 ("PCI: Fix restoring BARs on BAR resize rollback path")
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/pci/setup-bus.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-$ git diff drivers/pci/controller/pcie-rockchip-host.c
-diff --git a/drivers/pci/controller/pcie-rockchip-host.c
-b/drivers/pci/controller/pcie-rockchip-host.c
-index 5b071bdc4f90..ef5626c145d6 100644
---- a/drivers/pci/controller/pcie-rockchip-host.c
-+++ b/drivers/pci/controller/pcie-rockchip-host.c
-@@ -841,6 +841,16 @@ static int rockchip_pcie_wait_l2(struct
-rockchip_pcie *rockchip)
-        return 0;
- }
-
-+static void rockchip_pcie_put_vpcie(struct rockchip_pcie *rockchip)
-+{
-+       regulator_disable(rockchip->vpcie0v9);
-+       regulator_disable(rockchip->vpcie1v8);
-+       if (!IS_ERR(rockchip->vpcie3v3))
-+               regulator_disable(rockchip->vpcie3v3);
-+       if (!IS_ERR(rockchip->vpcie12v))
-+               regulator_disable(rockchip->vpcie12v);
-+}
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index ed16ef7c26fa..b69041fbbd39 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -2449,16 +2449,29 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 	 */
+ 	pci_rebar_set_size(pdev, resno, old);
+ 
++	/*
++	 * Release all resources first, otherwise a resource not yet released
++	 * could block restoring another resource into its original place.
++	 */
+ 	list_for_each_entry(dev_res, &saved, list) {
+ 		struct resource *res = dev_res->res;
+ 		struct pci_dev *dev = dev_res->dev;
+ 
+ 		i = pci_resource_num(dev, res);
+ 
+-		if (resource_assigned(res)) {
+-			release_child_resources(res);
+-			pci_release_resource(dev, i);
+-		}
++		if (!resource_assigned(res))
++			continue;
 +
- static int rockchip_pcie_suspend_noirq(struct device *dev)
- {
-        struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-@@ -857,13 +867,17 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
-                return ret;
-        }
-
-+       /* Assert PERST# before cutting endpoint power and clocks */
-+       gpiod_set_value_cansleep(rockchip->ep_gpio, 0);
++		release_child_resources(res);
++		pci_release_resource(dev, i);
++	}
 +
-        rockchip_pcie_deinit_phys(rockchip);
++	/* Restore parents before their children */
++	list_for_each_entry(dev_res, &saved, list) {
++		struct resource *res = dev_res->res;
++		struct pci_dev *dev = dev_res->dev;
++
++		i = pci_resource_num(dev, res);
+ 
+ 		pci_dev_res_restore(dev_res);
+ 
+-- 
+2.47.3
 
-        rockchip_pcie_disable_clocks(rockchip);
-
--       regulator_disable(rockchip->vpcie0v9);
-+       /* Disable ALL PCIe regulators (0.9V, 1.8V, 3.3V, 12V) */
-+       rockchip_pcie_put_vpcie(rockchip);
-
--       return ret;
-+       return 0;
- }
-
- static int rockchip_pcie_resume_noirq(struct device *dev)
-@@ -871,16 +885,18 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
-        struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-        int err;
-
--       err = regulator_enable(rockchip->vpcie0v9);
-+       /* Re-enable ALL PCIe regulators first (12V -> 3.3V -> 1.8V -> 0.9V) */
-+       err = rockchip_pcie_set_vpcie(rockchip);
-        if (err) {
--               dev_err(dev, "fail to enable vpcie0v9 regulator\n");
-+               dev_err(dev, "failed to set vpcie regulator\n");
-                return err;
-        }
-
-        err = rockchip_pcie_enable_clocks(rockchip);
-        if (err)
--               goto err_disable_0v9;
-+               goto err_disable_vpcie;
-
-+       /* Re-initialize PHY, release PERST#, and train PCIe link */
-        err = rockchip_pcie_host_init_port(rockchip);
-        if (err)
-                goto err_pcie_resume;
-@@ -899,8 +915,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
-        rockchip_pcie_deinit_phys(rockchip);
- err_pcie_resume:
-        rockchip_pcie_disable_clocks(rockchip);
--err_disable_0v9:
--       regulator_disable(rockchip->vpcie0v9);
-+err_disable_vpcie:
-+       rockchip_pcie_put_vpcie(rockchip);
-        return err;
- }
-
-> > Igor Velkov <iav@iav.lv>
->
-> Thanks
-> -Anand
-
-Thanks
--Anand-
