@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796122051;
-	b=xB5nJ+gSqV1Z8kIZCi5FDUGCaDhtz7umCUCXZHai+FryG7iXbqF0XxLH45uVIU2QP1PC
-	 54LNdu//Ttporz8z07hrTXIp0vsUwgCQVQtFBmgEUUm9YSw/JKhQDfDJLMZjrynNMMO22
-	 VZviOxB2nJX86vfpqO8bh3dyZeHvbFVRMeUkaOWuYXr/sSHjGJx/vj5dLW6e5+qS7Mnwo
-	 J2ARrONybScYHU0cORk1lELMpc1wWXt2LxZRh9DYAeweqI4OYRNw06KBpUdWVuUf3h4rM
-	 x5T6god2x1csZIAqbij1QR2CHg0xekIBkCHzekyvdUZH+WfoKv2g8nLYQ3ixQckgZyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122051;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zVgynhALSfUj81bKd2/5wPx3mptDpuyqNVDUbLJiiwA=;
-	b=WOfCVOnkeVVauLJoFygEIZan+Z8GIx9O7TrNwmgwPWgiHMIzaIOrD81uF09Rp3+GBTKT
-	 426/t/kVIfn+LNbinIBeKhKgQDomKhTnuWXMix/ns1iOaLqychZwti6t9mBID7GPSIfyQ
-	 MS7+VeJC+ndtnzGZ2MPVCuxmLST2CboaNJwwfLYHVZvdM/r08XrCMvTzCRIQCg4/23vgx
-	 oAcK+cIS3Ar0mMh69AZLOcJ9BySQvlC3yGzMP7w+xUrCd0cMfyReqEVTITrBkpphPn40l
-	 nvnx6Mlp/+9gsQAd/NxDIixMq/N33dqGmrwdCXtFAkZdJpPfzYLeJOjCLF5hnH9wsqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=SBwI1F1S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796122234;
+	b=BQNiBG4K53xSrLOWJMkujOTmbPV8oHrR1scTrel7Yj7QXJ98HU13W6QXO4XGQgTIykIo
+	 ezeZiKFE8H3YB4R1g0CJACf2XMia3/NOXSK6oYUfJDD+gnOMlS6UW8wM4qkWXjG41yTv5
+	 nUJzgHwpQzfvHwPkTbbv2EPo/KUNWx9fkarjPco3SRUtVGRcZBQCqMCGU8bA2SyTCpAIr
+	 Zqjqukf+dc8HkWPMElMC60aGp21kRjVnxZO39O7GQcrHjUNcF+ut6abBkp3AwoJH04Lsx
+	 3zmnchDPkt+e09wUUrcGjdFCiO2AyqRFlAVgi3vS4Wb4KlpAJ5xPY1ta3qLpjU7/n3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122234;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=4Tv0oV5C9m/n9QRfc7H0C1aJjG28CMx86L4citRYnis=;
+	b=NrbfIDZpA5/tM1uad8mAeVdBBlLb3SBoLMP0+BFzYsrerii2WaUK8E6NQgNvctQEOVJb
+	 vYwCClYtSEVF3eRcfAmffakaLEfXz68L6o0S5/lsXgLHEk0wbA3nyv/xiB35DBbkTFNkl
+	 hNQzM0QKLhcP0O63lUpgBsZ3RwZ0Q7HGDsaTYWGG0dXJKZ6eh0kpQN2KASSJYQVdIdHmQ
+	 viONIZXAmUTCxrP/ZAxOvHQUN7RJO8DfzTM0Wq6f7nhaKGeNMCCz3UFaofbGFpx2BwyZq
+	 m6dg4agXi1z+CA04QTC8RPGVc8nZpb9UCQ/Kn6VtKaB3ttvKsfQpFKAyIIo6y0MMrEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZrQQXgbR;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C42606A320
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 10:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8C42606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD4A606A320
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 10:50:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CD4A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=SBwI1F1S
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c516a192844so1365038866b.1
-        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 02:47:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796122049; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Hg3Hv1c5MLG5+GaE+3a7BBKn3a7x6bYLfxv+ZN2bx4AH6UTl6xsf6lTzMoahjThoeN
-         oR8/7TpGlslqLZn08+C+2xgUllsnWFgZWkVGdNBtUJepoogzs4wYvJOufDN+a1iy2FqJ
-         hpW+003XYtcgqf2UJtwfvbbKej1xcTIVM12XYtz56qdUUtW6DZhD5zKtIa+q0snGgMqw
-         rcnKupwwgNlIB1B+BHKS9+CoSNFbkz2hv0b+34dz7QEMBx6m0ApHJ9v8iQ3ZYqyjxpyb
-         3xuM3c7elxHiY+zFUYA/ksoeKUkvXwHfYpUDcyO6QRrXuakcMDcu8Z9VaLOBKqpNsBPi
-         QCWw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zVgynhALSfUj81bKd2/5wPx3mptDpuyqNVDUbLJiiwA=;
-        fh=Ahw6txMnSllvx63fCAXstJlqQbNuTqAphQN8JMymhJI=;
-        b=pUWVHg30W6z3deqKmfmJgVslV/xmsxTbJ5XyPTzl2G2eK1lRHeXviw214oPtl/8qlw
-         RaFq42m667+r6FeS1mpKQQFJZb8km6stnjSPRr1UHUbQGyEEGtWC7XTzrsIz8FxhKjwt
-         +9nQYZA5eVjc9JFzfEHysVAcQdhwdbf6BvZYr5xG/f0Npg9n2IJBu8EobPdDY+p2n95P
-         qwggkeHp9jqLlsMmwpST2B7DNMmsi+zH/yve19IADoCe73LTgNVoh2a2Pr8M3RCYQXUL
-         Q/U/JZxTwgA+1wGK3vJd4ByHZT19tdMXbvT72tLYb1LDwRcodlloRVff13Q47RoXblDt
-         bSWg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796122049; x=1796726849; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zVgynhALSfUj81bKd2/5wPx3mptDpuyqNVDUbLJiiwA=;
-        b=SBwI1F1SALkmNkFSPdhdK24EyWvfUGjQw0S1SCccDvAWTbAD+gHIo76p4vrZNA4Z1S
-         jcKTnCxPZStjHQoZikaH1PHIN2f617dwB7u7Zdls+9DEk4JR2f3LWXX5c609IztDiZkl
-         fkvOp24C1vYFQ77C2CDP3ef/p+dvJiuNU4aAuSuqgTsvHDW6cb2XyYu4tuKoL4voEGKM
-         /Y+MzGAR30gnlW46wAikpU7qLJ/yrtqu3SdKtckVfSFk+BUvRbYp+EdsvE7SrvDxzt7x
-         Z68UQr5lcLN0H4ywFPUixVZzVrBFpNlX6QIyMnvcwU0iD9NFEdXU8fiVxlvUrbUlwL5B
-         +g8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122049; x=1796726849;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zVgynhALSfUj81bKd2/5wPx3mptDpuyqNVDUbLJiiwA=;
-        b=VGNhieDwYpnWrOpyPNlcroQNy+CHEGtbOeuFS5a7dofs0XYqsh2nWsxUw6Wz9AQj1D
-         eeu9rGZ5BFenu7D5HCDdI2boDN+8ZvmWwa2MeVXwAGM4yQs6dOA1Aeb2QylK2JkPS+zC
-         hfMigX4qFrvEQtBu3Hfk7WwOoZ076j9W9yorKc40P5A71blGVPpDcsQLcMG+6weyGglV
-         UxUShN2S6q8GLpD95ofiTEvugSthiVYx+YmfBg0lsftqt+9eg/E2Gw7q50uPcTXkd70V
-         MRp6RXI6oKkg80B4SQH/ZLwOKFCexyV1GA9kufb8I55ynmvVeqhdm3xLqIAczNq13zhH
-         9Z/w==
-X-Forwarded-Encrypted: i=1; AL+hErFFIjkGXP30iKnnrRRts7aRzuWk59GPvrteu4fD9gqL4Btfmu9rHBeoKoirabug19ihrN+5ZtGqQjQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/WQe1MMQ1VrCsjTR9j/YsiF+tqv9XnzcQ6+c55/Z6WyCYHXwbl
-	fKvvvT3eo2/b0ARSNTJs+PKXd0TUIQcjAGcymE8SKCZr3j+mP4yJ+mc/KYJVnRZvzm2/kLyEN/T
-	/WlEhVrl0mnBEUl88NgyYwt2ocLe8Rseyrdn5h+qWpw==
-X-Gm-Gg: AZFdTZe2iQhUfkG0BYtbRSPJoUCP1zY/8TQ3oV/v3szgnwHXqCSVqmr7dgtjKSX0hpf
-	7v1VajA8r1RhfjaqjQH19KqBwraE/xiG3KoqfqaKCKO8NgxNP8L+NiIvqBpgSyyZeYibs/GZdiw
-	PDsMHC5/blHfGmTFdb1bDH42mc4w4Y1wKsC6vDZx6C5w5IUIW2GOMzQ9lP4t9R5qHw2VAkOCg8U
-	gPywyNjwwD8nexn0eJ0d6Q2bsG8xhMKvlvpjRBSXqpo2bdXmUSjbXCmNIS+iN9skf2W+4Jbfp2l
-	ugciJiQC92/KxrBYYtrxvb5MqTvD5BuHYSdfTX7A9JByCI5el7RXD3eL6eTT1j6GveULzrhOG/7
-	Jr5yyG5psR0XJ1D4AhRracSrp5mfb/RUx1Q9zqdWvNm5q0dVM78+vSiczLfd8qjQqavFsYsZ3iz
-	sAPlDq9w/5xaMWDyk=
-X-Received: by 2002:a17:907:8e88:b0:c40:80eb:c543 with SMTP id
- a640c23a62f3a-c513a4347famr3069542666b.4.1796122049245; Tue, 01 Dec 2026
- 02:47:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZrQQXgbR
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id BE841C2B9CB;
+	Tue,  1 Dec 2026 10:50:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 422B6603CB;
+	Tue,  1 Dec 2026 10:50:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C5AAA11EA12F0;
+	Tue, 01 Dec 2026 11:50:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796122226; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=4Tv0oV5C9m/n9QRfc7H0C1aJjG28CMx86L4citRYnis=;
+	b=ZrQQXgbRRoh21M+rubPn68thw/FxDXHiT4ttEVKmsc0/2AF0DIU6wgL5w70/pTWDA/Dci1
+	p47d51DRRcA3pM/gxXpQDdEFxifqhdohcA/k5bkhKEHtZ8pFnnklunOC5OYNoXa9bbYJW1
+	MS0ycPp1igXwWFvRaHiELKf4k1h/e62aeQ2shs0x+oFsisq3poP3W7JsRTlN6gGN5PSLi4
+	T0bREe/VGXq2dR721DjdJKBcLF6bQqp/HmtEbytTIr/jr4A9LOwnMo/UaXSvPtuPdfG1hb
+	UX0fevV8t5j7hw24moWFOyZB8lev0ZXltReSO8CdtXviJYAi2D2dxOI2q3fs4A==
+Message-ID: <4c2839a6fb889d0b66d6b6da03a74bce85849ab6.camel@bootlin.com>
+Subject: Re: [PATCH RFC v2] PCI: pciehp: Fix AB-BA deadlocks between
+ reset_lock, pci_rescan_remove_lock and pci_slot_mutex
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Qiang Yu <qiang.yu@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof Wilczy??ski
+ <kwilczynski@kernel.org>, Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Bjorn Helgaas	 <bhelgaas@google.com>, Nirmal
+ Patel <nirmal.patel@linux.intel.com>, Jonathan Derrick
+ <jonathan.derrick@linux.dev>, Frank Li <Frank.Li@nxp.com>, Manivannan
+ Sadhasivam	 <manivannan.sadhasivam@oss.qualcomm.com>,
+ linux-pci@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>
+Date: Tue, 01 Dec 2026 11:50:15 +0100
+In-Reply-To: <aw6clF7BdEESiMHc@wunner.de>
+References: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
+	 <awyT2eWWL12bLxcH@wunner.de>
+	 <237a9b5170ecbda43074cfb07b3eb04458dc1b9d.camel@bootlin.com>
+	 <aw6clF7BdEESiMHc@wunner.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,107 +84,69 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <1766560210-100883-1-git-send-email-shawn.lin@rock-chips.com>
- <1766560210-100883-5-git-send-email-shawn.lin@rock-chips.com>
- <CAKTNdwFfQyMGJQnFU5cwQyOsXvEx4NowOT6n-jPkM4b0zGX50w@mail.gmail.com> <ef863bf1-8a74-4034-a3fe-15cdd4ca5a7f@rock-chips.com>
-In-Reply-To: <ef863bf1-8a74-4034-a3fe-15cdd4ca5a7f@rock-chips.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Tue, 1 Dec 2026 14:47:10 +0400
-X-Gm-Features: Aa3M54or1ozOCGBSVxzLq6mQuDAnzdD9Dd2DaVRXQioz4_BWzQ4vT1gF1ZSjvaw
-Message-ID: <CAKTNdwFwJ+8VM2LOsoG3U3xrk5sOYA02atV5dPK0StQZzn-oxA@mail.gmail.com>
-Subject: Re: [PATCH 4/5] phy: rockchip-snps-pcie3: Check more sram init status
- for RK3588
-To: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>, 
-	linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-phy@lists.infradead.org, Heiko Stuebner <heiko@sntech.de>, 
-	Neil Armstrong <neil.armstrong@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Shawn,
+Le mardi 01 d=C3=A9cembre 2026 =C3=A0 11:08 +0100, Lukas Wunner a =C3=A9cri=
+t=C2=A0:
+> On Tue, Dec 01, 2026 at 10:08:18AM +0100, Paul Cercueil wrote:
+> > Le dimanche 29 novembre 2026 =C3=A0 22:06 +0100, Lukas Wunner a =C3=A9c=
+rit :
+> > > Why is it necessary to lock rescan/remove for a reset?
+> > > This looks wrong.=C2=A0 I suggest removing pci_lock_rescan_remove()
+> > > from pci_host_reset_root_port().
+> >=20
+> > Manivannan said in the v7's cover letter:
+> > https://lore.kernel.org/linux-pci/20260310-pci-port-reset-v7-0-9dd00ccc=
+25ab@oss.qualcomm.com/
+> >=20
+> > "Added pci_{lock/unlock}_rescan_remove() to guard pci_bus_error_reset()=
+ as
+> > the
+> > device could be removed in-between due to Native hotplug interrupt."
+> >=20
+> > On the pciehp side,
+> >=20
+> > pciehp_unconfigure_device()
+> > =C2=A0 pci_lock_rescan_remove()
+> > =C2=A0 pci_stop_and_remove_bus_device()
+> > =C2=A0=C2=A0=C2=A0 pci_remove_bus_device()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_destroy_dev()
+> >=20
+> > So if you don't get the unscan lock in the reset path, which can happen=
+ in
+> > parallel, you risk a use-after-free.
+>=20
+> The proper approach to avoid a use after free is to acquire a reference
+> on the pci_dev which is at risk of being removed in parallel.
+>=20
+> E.g. in drivers/pci/pcie/aer.c, add_error_device() acquires a reference
+> on the error-reporting device and that reference is released in
+> aer_process_err_devices().
+>=20
+> It's unclear to me which device you expect to be removed in parallel:
+> The Root Port?=C2=A0 That can't happen via pciehp.=C2=A0 The Root Port si=
+ts at
+> the top of the hierarchy, there's no hotplug-capable port above it
+> which pciehp could bind to.
+>=20
+> I guess the Root Port could be removed if the user exercises the "remove"
+> attribute in sysfs.=C2=A0 But again, the right way to protect against tha=
+t is
+> to acquire a reference on the Root Port.
 
-On Tue, Dec 1, 2026 at 1:51=E2=80=AFPM Shawn Lin <shawn.lin@rock-chips.com>=
- wrote:
->
-> =E5=9C=A8 2026/11/13 =E6=98=9F=E6=9C=9F=E4=BA=94 16:46, Alexey Charkov =
-=E5=86=99=E9=81=93:
-> > Hi Shawn,
-> >
-> > On Wed, Dec 24, 2025 at 11:10=E2=80=AFAM Shawn Lin <shawn.lin@rock-chip=
-s.com> wrote:
-> >>
-> >> All the lower 4 bits should be checked which shows the mpllx_state.
-> >>
-> >> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> >> ---
-> >>
-> >>   drivers/phy/rockchip/phy-rockchip-snps-pcie3.c | 2 +-
-> >>   1 file changed, 1 insertion(+), 1 deletion(-)
-> >>
-> >> diff --git a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c b/drivers/=
-phy/rockchip/phy-rockchip-snps-pcie3.c
-> >> index f5a5d0af..6cc38e3 100644
-> >> --- a/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-> >> +++ b/drivers/phy/rockchip/phy-rockchip-snps-pcie3.c
-> >> @@ -43,7 +43,7 @@
-> >>   #define RK3588_PCIE3PHY_GRF_PHY0_LN1_CON1      0x1104
-> >>   #define RK3588_PCIE3PHY_GRF_PHY1_LN0_CON1      0x2004
-> >>   #define RK3588_PCIE3PHY_GRF_PHY1_LN1_CON1      0x2104
-> >> -#define RK3588_SRAM_INIT_DONE(reg)             (reg & BIT(0))
-> >> +#define RK3588_SRAM_INIT_DONE(reg)              ((reg & 0xf) =3D=3D 0=
-xf)
-> >
-> > This breaks PCIe3x4 on my Radxa ROCK 5B, which then cannot find its
-> > NVMe root filesystem. Sebastian's rockchip-devel branch carries this
-> > series, and kernels built from it fail with:
-> >
-> >    phy phy-fee80000.phy.13: lock failed 0x7, check input refclk and pow=
-er supply
-> >    rockchip-dw-pcie a40000000.pcie: phy lock failed
-> >    rockchip-dw-pcie a40000000.pcie: probe with driver rockchip-dw-pcie
-> > failed with error -110
-> >
-> > The RK3588 TRM (V1.0, Part 1) describes PCIe3PHY_GRF_PHY{0,1}_STATUS1
-> > as follows:
-> >
-> >    bit 0     sram_init_done
-> >    bit 1     pcs_pwr_en     (reset value 1)
-> >    bit 2     pma_pwr_en     (reset value 1)
-> >    bit 3     mplla_state
-> >    bits 5:4  reserved
-> >    bit 6     mpllb_state
-> >
-> > So the lower four bits are not all PLL states: bits 1 and 2 are power
-> > switch enables, and the only PLL among them is MPLLA, while MPLLB is
-> > bit 6.
-> >
-> > On this board MPLLA is off even on a working link. With this patch
-> > reverted, PHY0_STATUS1 and PHY1_STATUS1 both read 0x47 once the link
-> > has trained at 8 GT/s x4: SRAM initialised, MPLLB running, MPLLA off.
-> > When the check fails they read 0x7, so neither PLL is running yet at
-> > that point, and checking for MPLLB instead would fail too.
->
->
-> Sorry for late response. mplla is for Gen1 and Gen2, and mpllb is for
-> Gen3. So you observed mplla off on a working link because the link
-> is in Gen3. Otherwise, in Gen1 or Gen2 link, mplla should work instead
-> of mpllb. So before initializing link, mplla should be checked in
-> general. Could mplla_state =3D 1 if we allow more timeout here, or it
-> never happened?
+Yes, I agree. I was just trying to show why the pci_lock_rescan_remove() wa=
+s
+used there, I am not arguing that it was the best solution.
 
-MPLLA never sets in the calibrate window: polling PHY{0,1}_STATUS1 for
-2s there reads 0x07 throughout. It comes up about 1ms after calibrate
-returns, when rockchip_pcie_probe() goes on to
-rockchip_pcie_clk_init() and the RC setup. During training both PLLs
-are briefly on (0x4f), then MPLLA only (0x0f) for about 100 ms, then
-MPLLB only (0x47) once the link reaches Gen3 x4.
+> But maybe I'm missing something and you want to protect a different devic=
+e
+> than the Root Port against removal?
+>=20
+> I've gone through the review feedback to v6 of Mani's series and I don't
+> see anyone reporting a use-after-free, so it's unclear to me why the
+> pci_lock_rescan_remove() was added in v7.
 
-The BSP kernel enables the controller clocks before phy_init() and
-phy_calibrate(), while patch 1/5 calls phy_calibrate() before
-rockchip_pcie_clk_init(). Is that why MPLLA is set in the vendor
-kernel but not here?
+I'll send a patch to change it to a reference grab.
 
-Best regards,
-Alexey
+Cheers,
+-Paul
