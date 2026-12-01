@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128226;
-	b=doMK9VT8DFz4CjMUh42IRmSJZSwRt5t4A/B8rquPtpM9VmgbVuxCA+2R4ngNyBFtkmEa
-	 Yzm+AQ5OpLKSVdnlHrVSD1lvsjw9uJRsOtxc8GjTEOsqUVLvdgR5/EQ8YIgJsMVN4bPdC
-	 MYwjM/ru4nJDb+OJJCKql9MgC37RaxLPqiu/uiSt8pHKR8vjitjkV32zuhshfk9X9amGb
-	 oUfv2sg4Gu4kr6L/inaTni86DWnKHDYu0WgE7VFykD0e3iny02CkIXul8aAPj3Xes1cq4
-	 B5Ufxp0ZKsCs0IjHyM0spxtd5UkN37KXxMZmXDQw8bmAUKApxrMPp/clFb58sE7xSYQ==
+	t=1796128227;
+	b=WjLsfC2Xn9rwC77uG6ILB15ZUjnG1xmTuBVegdcQ/20MzXAQ4vXUIPDcQ9PjUaPGnapi
+	 tj62noE+m6cXKv+ERFcz0pr4arF60PKRyrMX6ojl0Us+U/OLuBBjb8ntoTYML/MQ55k7q
+	 G+CTUL3O+gJIVLg4GOjT7lCnqdbTr66OYBWFmQoHrCIYFBZ0yM+fIKqKq9cnIaGcwNSR/
+	 VTuZYjNtV2oNEbIG22JhoZbOwPqFZLCDbZy43qNdmQJYyJm0omBaORHgcCfBE1PT1AocF
+	 iZObnACs1vVhbHvuEpG1qwWZksGOt645+ty5o6Bb05M5kKKo28QWCX3xw3YaeSV9sgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128227;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zBbxhb8FkqpE0FGK/UDbSyby81zrf/0BJZZ6s81GOQM=;
-	b=UlhIdpNIQHN5WBG0nHhNxUjjOw5RBTWG3eWlJ/9yKwalliHWhNIHXK64cy8EOtwkP0vt
-	 7rIJMxway8nv3X2VyQx/VbsEjkqLSvrDRQeR3O31Og/+AxiZiNXOXgxcuVuH0//Ngs2xK
-	 T3/cFCG4fnqZjOcQ7/PZtdSplNm7YqV7z+pgqZzz233EXdyV2ZAf/l59XuNkzFtwivCRI
-	 ty3LDVeLJlJw/5Qi/pKWRdBY4upkK11tNK/e1OsbGu1itKeoQfvEQgFawf4fUAs5afrVp
-	 F+aXhxzkzWywvvV9K6tjulFa+0eHJlGjMskfhx4VuIdVRIgg01600D0f3xE8aZ3n7QA==
+	bh=8ZG81G6pMp46fuVpzLPWd5h9rReZmfbdKKyHZgOB4rE=;
+	b=O2W/byYSxOclQh2r5nduG9CprapbYCbwRmGhIGmB0Hzv4lQpfRjH31vjbX49HCp+lJvl
+	 UBAn8TGUsH4cm1E+oNa90AEeRKVxKvPfbUacqj00XsyM/YIDsXC7MzJMBbRMMw86jMwNl
+	 xqKoTGHx4Arg+tEbuSIC4TJx54ZVYnb07HMmv/UuEveDvs/3MQRuj9+VYYsHZl9ZW7A/Y
+	 kXB3gZYRve8PUMjkxH/ecK3RX5yLHsYpFavvfp857IY0NnauoGC1Gt6OI2ObJpcweGX+8
+	 2zIvfiqty40Xz9F+5j9XjPJMpCyOYFRSvXMqfle6p4ti4w2LhJy9yY6fQRXBe23b42Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdtllAkp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GaHZNhot;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F350C606A320
-	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 12:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AD3606A331
+	for <linux-pci@vger.kernel.org>; Tue,  1 Dec 2026 12:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdtllAkp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45B41F00897;
-	Tue,  1 Dec 2026 12:30:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GaHZNhot
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631911F00898;
+	Tue,  1 Dec 2026 12:30:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128225;
-	bh=zBbxhb8FkqpE0FGK/UDbSyby81zrf/0BJZZ6s81GOQM=;
+	s=k20260515; t=1796128227;
+	bh=8ZG81G6pMp46fuVpzLPWd5h9rReZmfbdKKyHZgOB4rE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZdtllAkpvDnuw/UsEcnrfyKFj5vrN4yiU0uaTO77g6B9fDqDgRo9Re0Cc9eEea1if
-	 4ySYqRD+L7wpinHZ1bHe+xXZk2Dvp+sO004th48AWoijXy/rNi9E/IFv6t/sMR9ZST
-	 E9pBLG0ejTrT5PAqanYvtRglRrI42nfEzmJhKoRW0JbnJgk2bSbNDNZl+9TnBgy03h
-	 ZzQAkkKbnh+O5GjewDqf4J28XebLZ3tBz31yNYi7fCffn/BJyyGU4LHaksmQxXKtE9
-	 dFTSTnpXf6bb6b+ALgBDhlOJe0uDwGnF1CjcqvzzxFqUWNSimLGp4FcD08sabw3P6C
-	 MiTAdWPQ6QI9w==
+	b=GaHZNhotpdiEDzi2xB9GbTiq/YPyQqCzFMH51+zRqiJzPX7XNgx49ktGWpAACbCVw
+	 IOcYB8iQN+Rm1mw2PILYZA2cAn/o1phCPDnk2D5rwJ+sacMhTkQYzZiV0stgXkC8af
+	 OXziJr4fK0arzcmr+KIa8x7QwUxhPsKWYCdM//iAHaJb+bDoKHpsUWl67h8Hvao2Se
+	 z1Z8c2lS6yOk/cWTKubnBfXPSjaHlT76nf4t8drpFCBLN7yY1F1rNH/yjOUtSYry7w
+	 ndWzkLLtb/PqxMPzHbo1pP1nPaegtBcY9EYxmePfBw+Nnc3sIPAuxqMn+U/CutZbrT
+	 0erBX5j8VcRUw==
 From: Philipp Stanner <phasta@kernel.org>
 To: Bjorn Helgaas <bhelgaas@google.com>
 Cc: linux-pci@vger.kernel.org,
 	Philipp Stanner <phasta@kernel.org>
-Subject: [PATCH 2/3] PCI: Better document pcim_enable_device()
-Date: Tue,  1 Dec 2026 13:29:51 +0100
-Message-ID: <20261201122951.904104-4-phasta@kernel.org>
+Subject: [PATCH 3/3] PCI: Deprecate pcim_pin_device()
+Date: Tue,  1 Dec 2026 13:29:52 +0100
+Message-ID: <20261201122951.904104-5-phasta@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201122951.904104-2-phasta@kernel.org>
 References: <20261201122951.904104-2-phasta@kernel.org>
@@ -60,15 +60,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pcim_enable_device() enables a PCI device and registers a devres action
-which will automatically disable the device in remove(). Users should
-only use it if they want to fully rely on automatic resource management.
+pcim_pin_device() reverts the action set up by pcim_enable_device(),
+namely that the device gets disabled on driver unload.
 
-Unfortunately, users often get the function's purpose wrong and
-intermingle it with manual calls to pci_disable_device() et al.
+This makes the PCI devres API inconsistent and confusing. Who does not
+want automatic disablement of the device, should not use a function that
+sets up automatic disablement. In other words, whoever needs
+pcim_pin_device() just should use pci_enable_device() over
+pcim_enable_device().
 
-Better document what pcim_enable_device() is intended for and when it
-should be used.
+Mark pcim_pin_device() as deprecated.
 
 Signed-off-by: Philipp Stanner <phasta@kernel.org>
 ---
@@ -76,21 +77,25 @@ Signed-off-by: Philipp Stanner <phasta@kernel.org>
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pci/devres.c b/drivers/pci/devres.c
-index 9a085fb18100..afc7e966bb32 100644
+index afc7e966bb32..b6e81ee72943 100644
 --- a/drivers/pci/devres.c
 +++ b/drivers/pci/devres.c
-@@ -365,7 +365,11 @@ static void pcim_disable_device(void *pdev_raw)
-  * Returns: 0 on success, negative error code on failure.
+@@ -397,11 +397,15 @@ int pcim_enable_device(struct pci_dev *pdev)
+ EXPORT_SYMBOL(pcim_enable_device);
+ 
+ /**
+- * pcim_pin_device - Pin managed PCI device
++ * pcim_pin_device - Pin managed PCI device (DEPRECATED)
+  * @pdev: PCI device to pin
   *
-  * Managed pci_enable_device(). Device will automatically be disabled on
-- * driver detach.
-+ * driver detach. You should only use this function in probe(), not in, e.g.,
-+ * resume().
+  * Pin managed PCI device @pdev. Pinned device won't be disabled on driver
+  * detach. @pdev must have been enabled with pcim_enable_device().
 + *
-+ * If you need manual enabling and disabling, use pci_enable_device() paired
-+ * with pci_disable_device(). Do not mix them with pcim_enable_device().
++ * This function is deprecated and should be removed. If you're ever in a
++ * position where it seems useful, you should manage your device enablement
++ * fully manually, with pci_enable_device() and pci_disable_device().
   */
- int pcim_enable_device(struct pci_dev *pdev)
+ void pcim_pin_device(struct pci_dev *pdev)
  {
 -- 
 2.56.0
