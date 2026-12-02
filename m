@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172324;
-	b=29CZu8VEtszJe/ZAr99Dz4HzAnYdKTqUCUd5Lmz0YqFkCE14hknvvvx2YsSpNFN9xPzi
-	 io218lWBKTtz34UfJVC+WOPeMW0+/qDTyusJNtXFKmzrF6BkFcjRtOCCAcm50wReqo3fD
-	 p939JfOul7xehArOiyVnsAy+COux/+rcX2zAldERBksnOJ3lEbzFA4aCDPSIC7u0BAlYc
-	 3CSAGvyYcbJJqcqIRaMxY8ZlIHzSYDabdx68QjrwM8z4hFysq3zugdejnmTs/7Z9nCm8G
-	 BHJLjv4jBY5QWRPQjh3ERPIyyodcz9pgS41MMHzh037QtqRTfmN8RGLunHkZMCJX3yg==
+	t=1796172661;
+	b=omRmohsCbdlsjKnHMe/SvCaDRrVGTkpYchn6sVfI9DRFSsmUhs1yH5zvWUPFVPXxc4OS
+	 khBsH6ZejvwMAnC8qhhmcRWifMeNut3wDxExtnHW5AqZggpJTAd5o2zORa4325yd3pmj0
+	 bktqW+EyrpBxKTutZwFL9YUBjPGM2xHYj26YDiwbyc8pjuhIgsUy1yNkei9kVFq3tHJ2/
+	 5gActaK+4Hwsr6Qdgq39W8E7Cv4gNsbyR6krbkhmkbJwthMtE73BOGBe0iI37iTF2RnAI
+	 PJZ/pt8DY3MUBpPfH9utqhoc/LL8Ot2RbMjmnHQTXiTZyEObe8oX+ckP2VC0PzW6jhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172661;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QaqwAaa1H+2YoV7OuMPgAK9iq+AXjqJQXRGxJrW8X9E=;
-	b=Gjqwx0iVFxHso4+2C3S03uOWkBTrrhy9EMgQLPyYAtbDz2D1xuRx1cMPr97bd4kHgsIN
-	 TytSi4iwWhKjXDN9BQvriqiga2lT45ZKV2Ok0Jg7PQkJrk8HyEP4jRbRLYSgAUVNqga9C
-	 TH0M+IXdlpGosYUDWGz2EzpoC6AlV/FZSINhON0ar0iaVVx/WtaSXJy4vrFcAlYTmGYrK
-	 5g6j1i7lHHyzPTtuhyzfOqEOMO66cTbng8j5cxYOMWvtvo77Naq4w8QUcyaLs1MP9Vmkf
-	 YTVgmGtNk9kZIHM4EKEOPPCPNGTJ+cgo27wu3sIr3IbQamLyh7veLQvjGbkOaQ78Djg==
+	bh=sit2Z3MWsYU4CEno5Vh/pIeSegYpCnLSH4C+MoAoL3o=;
+	b=axxJ9GF5s9zBWe/P2igYVI3CebRXI0fYxcv2oUUahxUQAaRNQQ7h8wOb5tzYZENcDTJn
+	 oS+/9rJ8Uu/rPP3VGyaV8OgcUORSZgPNldCekZEWJMqZHJsphq90kX6porM7f5T3+EvKp
+	 5OGvXi2e+Ib+dd81ubr8QdZLQmduJj5O/42sLTX9xCeS89EjEoywjpxDX8k84YlFjQjwh
+	 VcD/rGGk1NCRJBZhgGyzLseXNFMDA8fskOwHJDDkZIN0Auj2tl9fR1TkCIP0Vuz/SvcAi
+	 Q6U+0YkxzVDp2td5lT7tOQZmjNvgd3/acF9ClmG83imFMKZU7knCHa2nmL7vlvVIhiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nqHY7o/2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tp7/+v3H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477E3606A329
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 00:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A554A606A31A
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 00:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqHY7o/2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59C51F00896;
-	Wed,  2 Dec 2026 00:45:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tp7/+v3H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BF681F000C1;
+	Wed,  2 Dec 2026 00:51:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796172323;
-	bh=QaqwAaa1H+2YoV7OuMPgAK9iq+AXjqJQXRGxJrW8X9E=;
+	s=k20260515; t=1796172661;
+	bh=sit2Z3MWsYU4CEno5Vh/pIeSegYpCnLSH4C+MoAoL3o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nqHY7o/2FlyoPw7BDYWikkpwgmi1D16XXb8ztw5uZCm8L1dnZxKKc8uT8w8cLdlXO
-	 EaNhDBOGVqya0lbbNLTeEcK7zRHNPmYcxC9hYv5iY12m475qK/hW0foX356yE0rEcL
-	 x8LJsoTttGjzOwsRUBPXA24uosvE921d9VcxrX8o5KZ7RXsFdyfru5ak8PiKsk5RSQ
-	 G1O+uKEy5SsVy16tu3nlLOvQzkfB88gGLX+EiI2LIk6Bot3ehj5k7xa/H5wQPFDZ5L
-	 E94jcpJfj/RWmG5ouPAdUczwkDk4EPytNPxHb/psvMRWizxlX5deCdC6KyCg2TYN9o
-	 2N4iSsyrNe+hA==
-Message-ID: <sashiko-outbox-244527@kernel.org>
+	b=Tp7/+v3H8nrg28uUb/zuWA2c96euiI2UcIRvauOeFCme0PlUfT94Zj1cv8EuB/FsW
+	 YOPCLat4FiscNvSX+YipI4cXToI3CypW12KDNgIk5J81dWOXT5AfhJrTiVB9m3iHnL
+	 DVKmjLP4WykS6lBVj/H6l2Q2L5IzdqSfzYJHqj+vniTsCmzh7kNZTothIfgTe6cxdu
+	 Q4wWwBb+WS094Xtn1AsdK0/CiUniB5VmF6LCBV9WU0i+ZRFQvGHttUF9PYyKrlw54s
+	 R3PSa/AYgJx9xw/jJDf8N4Yjvrcau2kRAyD1eBK6VYC4WkijNsVj9W0nQd+zAQ9EUj
+	 WQU+3EDHaY3ug==
+Message-ID: <sashiko-outbox-244546@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+Subject: Re: [PATCH 00/18] selftests/liveupdate: Add PCI Live Update
+ selftests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Matlack" <dmatlack@google.com>, kexec@lists.infradead.org, linux-pci@vger.kernel.org
 Cc: "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
@@ -53,12 +54,11 @@ Cc: "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Ale
  Walmsley" <pjw@kernel.org>, "Pranjal Shrivastava" <praan@google.com>, "Pratyush
  Yadav" <pratyush@kernel.org>, "Samiullah Khawaja" <skhawaja@google.com>, "Shuah
  Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>
-In-Reply-To: <20261202003955.3607156-2-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-2-dmatlack@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 00:45:18 +0000
+Date: Wed, 02 Dec 2026 00:50:59 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -68,42 +68,16 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] liveupdate: null pointer dereference in
-  liveupdate_register_file_handler() [1]
---
+Sashiko has finished reviewing this 18-patch series:
 
-commit 342376e758785ba8c67f5c05baf9a2d35602079b
-Author: Vipin Sharma <vipinsh@google.com>
+- Patches 3-18: no issues found.
+- Patch 1 ("liveupdate: Export symbols needed by modules"): 1 related
+  pre-existing bug noted
+- Patch 2 ("selftests/liveupdate: Exit with KSFT_SKIP when vmtes..."): 1
+  potential issue (1 Low)
 
-liveupdate: Export symbols needed by modules
-
-This commit exports liveupdate_register_file_handler() and
-liveupdate_unregister_file_handler() so modules can register Live Update
-file handlers.
-
-> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
-> index 9bda37b0dc4f1..de6c7fe6f4fa0 100644
-> --- a/kernel/liveupdate/luo_file.c
-> +++ b/kernel/liveupdate/luo_file.c
-> @@ -936,6 +936,7 @@ int liveupdate_register_file_handler(struct liveupdat=
-e_file_handler *fh)
->  	up_write(&luo_register_rwlock);
->  	return err;
->  }
-> +EXPORT_SYMBOL_GPL(liveupdate_register_file_handler);
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can
-liveupdate_register_file_handler() trigger a NULL pointer dereference
-[1] if a caller registers a handler with a NULL fh->ops pointer?
-The callback sanity check dereferences fh->ops (!fh->ops->preserve, etc.)
-without checking !fh->ops first.
-
-[1] https://sashiko.dev/#/bug/linux-0427ad16-7f67-4a5d-96e7-93d10ba13d6c
+Detailed reviews have been sent as separate replies to patches 1 and 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202003955.3607=
-156-1-dmatlack@google.com?part=3D1
+156-1-dmatlack@google.com
