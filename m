@@ -1,55 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225572;
-	b=t5A/Tm/GirckAEI3N/mqKtEQqsVz6KLF7ORgLTSJWeA9Mlj9U1pjZ5eKZRXlVvMZf21c
-	 7LNaqui4KSC68AGerB62Cvzr7x0UcQCTNvL3mL/7c+udQyy5bKNY8luvpDukguJOT57sr
-	 RTswhirsO2HXSYQr1xvxQI17XHHr8FXi096tDxyca6EagGohu13HsYlrDaQLK1hnD22oz
-	 946f6d5/DOASfYTUqdS6z7U2RpKFxUGUYP8PmSk7OsoG3SQCIcOrTuu+QSnqZlbf0eg0h
-	 F4Bb7sWtps3AAOkWRRAqksm7ss8qy3L6AUPI2J/guFHoKeDJXGPJI7ZWhVMjmJxiW9A==
+	t=1796226942;
+	b=gT6scu2dIlfb7ib3WlGXXYd96R7df8V33M2rYVx0IKRyDqIdfew23sFxNbgrqb0nKcRb
+	 FZM9IiPDpbt+f5tIUKXv8NfDKJebX9hW3XmRYR7HaE+ZsWDo63XC7oS2PlonF1J8zrl96
+	 vgbylll01dXcCspaeFi0OgNi89sLuO02yoFyifJsw1fx2oWes91qSB7EA28GpNmPtCIQb
+	 2HrAigLntqUE5qusUEi49vfQDnt8rXCiwRU6QO+HjqBP9KDJv7T+fC8Jrmh9MaahaFZQj
+	 Su4W5Bc8fqL4uejaM47sVIeCXyRVQqtXzgv9iar5OygDii+bR7rFnYIglRXv+85vIpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225572;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=jP6b7TpfEFH0Su8VEue+WEMFG26AcqFfaPYWI5kpYeg=;
-	b=IvFtWJWMty42VQ5EdiLQw+AJXnWvKG+/K8R5qweQAZUNr2DkuGVi7UgmVA81QfwGrDsB
-	 QRiZ4Lfxnmsl/HughdK97NfeB8MiqpfwPo+eG76HXponKZsKjaoXhC3mgyMUyVUQ9xnnn
-	 ImgrzKeSp2pvvAt79kh6qOhJriRUVMhbVHDPXcri/9B7F3nAnRA12ARppj5sNrn0t1l3Y
-	 rz2ivyoLzI9RzhM1hGSXVdHp5GYjD/+B/nwKIRP2kDRuBIaCY1VwcmgsF+PKsZno6Ma3R
-	 5wsbUFDPo5XT2Ln0iZq77PzqIxOyBy8rVRRpBPgPRMuBLPdfLWjZGlvJZZW44malhJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226942;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+	b=tJViJnyXFdSHLeYTZqWIMFfCzEaSxU3KV4UYAjBGJYTd/uW374oKE42Y4O5UcXV2fwgl
+	 KBSX7OEOXMm33JBOnUWBfFO+xOqTfpdVxjD3c4qH9dcvQHb70mwsoF79TvHkmKCOgk6vT
+	 3iL8Uk1v7L7MlTqqylCthE9qVn0cpZPSPKsyKxrKkQzW164vIXCIIVrsCTK/mO+mYtzfm
+	 EymS5rdjNoJ0wwvc3CrJyP2vK0GvOfE5GJf00I3+ljRgMkkisQ/OOSyjnNOMJgH9FDVv6
+	 8FMMUOsEvZ0WJFfdBxdHE0eAZ1xosHwQZL9DX0Z3ez6n/FfqErcObJ8rUmBXtmDKaAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fvHVAbP/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=R9oRAkBP;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92697606A32A
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 15:32:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF85606A322
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 15:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF85606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvHVAbP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D08761F0089F
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 15:32:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225571;
-	bh=jP6b7TpfEFH0Su8VEue+WEMFG26AcqFfaPYWI5kpYeg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=fvHVAbP/yRwu4gNDnYqBxwVq099Orx3W0dXJjy7F/GLkeDk+HknAl3xA5Tnl9I94S
-	 4AnmG87Gt/Q3PgNSt3KVJmX9dGzNLmr2rphV5gyAbqp8yyF5g1hc3/CXpYx+dNOmiq
-	 ElhMFsnSSdZTdqQ6fbyFM0vyaSDkH2ZHUL2Eu6YOtwnI1eRswiZmbY039mJ9nI3KlQ
-	 CY6YDF8X8CxsqjBEdeNP1d7GNMp2qQdX8zUoKwe0eQHb4VXxr2xwoZIzByOx0iJlH/
-	 Jo+1h9k8VUPG1wRpoNqO9R4Gbiyk+8Pyr0jtxVVaQLH9tK8OMEF0YfzJkQAx0O1Ewm
-	 Q7KaqKopu+VIw==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c10dc41270so13644571e87.2
-        for <linux-pci@vger.kernel.org>; Wed, 02 Dec 2026 07:32:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE5mkKen/4X6ybVaIGTgrO6o0EZrzp8O691EtG2zs9HfTSOtI7QJxUmMszlxUP6cXPPd42lvOnhdTk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85GSeM+zw9G8ZtON9hV+/CLCDYQ6RTOj8Dhx7q7THvXd4ZGc2h
-	Zl7Us49cRAy//4Vo9JIAAAXwqyra8EY4/hL/8c8t25dVd5op019PESiZVUr3G6ArQPZhW4j3jIq
-	iWgqHsLjnWC0CakIIrUF3DKoRuXnv1N8=
-X-Received: by 2002:a05:6512:3401:b0:5c1:5b62:8bc8 with SMTP id
- 2adb3069b0e04-5c36e6c053cmr690540e87.35.1796225570267; Wed, 02 Dec 2026
- 07:32:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=R9oRAkBP
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9215934a14cso112878206d6.0
+        for <linux-pci@vger.kernel.org>; Wed, 02 Dec 2026 07:55:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796226940; x=1796831740; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+        b=R9oRAkBPv/ZCVrWQWQM7mYEphdg5Vos4jrw/s9O3JhUV3u6e6MqKqlwgGSoUBe80It
+         P8CagnWbOp8LwpI3F1+K8l75tTgshIVjZTqXK7AbxUK6Tlgi/Nedn6hM4Zv02/b6LC1E
+         rZIyQRpPh6CpnupqNilnHe70c4twF6GkecY4uXPcbtPS+g6/JXg6she7gjqTAy3RqSWT
+         9MIqatc7OFKFgSOqzHmcRPQktKVeu6bXuLTSlQRutyXLNsXXOW3yZrW8PP38mzNqSI8s
+         xDO9XXfK6STDlu0i5Hj/8z+S51gdNBVVQD6+2bkh2DvXTE6pFyrJ/JuaUGuSmxghJtry
+         /0Kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226940; x=1796831740;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/P60rKwtYTGfrePOpYksp1p+1EDetYzPPs3Dph7JwY8=;
+        b=lR6PcjRgOiX2L8zCxyCnOqJFljbB5NkteHpGcEcsFtT/d7nsPim733z65FEw3GtRvd
+         vaZIqRY5zqM4mZgA9DSCpLR0Nt++KVYrZAkyklAUprgn3n5PJO01C8eem/RfnDzMpIhj
+         +wl6C48DVPf44NTsOdmTJtjzsS9A5djNY9vuBje67p8uPp2oSeB7hcRy2qB2pyZN8/Go
+         1LaqcXeM04aWtC5zXbVoikc6TG/Hf0use8H7OCDwcfEEz4VC59S9xqF6RERmEB1jsh3P
+         5wtoOaPAiscyUf9G/ZDPJUMmTqPoyaXji2B6M0sM/IXqqV6HoVvAuBTr0XHLlZua3XZ9
+         WInw==
+X-Forwarded-Encrypted: i=1; AL+hErGMOrgA7IVevfQv89dtU9d/BjRyaq/+bf33VhATskSK6WJO/6awp94SbfIPjFc2+0lGDiKHCU32RWc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GsbEkfyMEHbKG/P/9NBvXDHdgxbb/mvVLxSj2gJ2mZm6E9Rdg
+	TLWIiSmFW1WtmpKERMMM5iPJpO0EEJ/isZr7cMYMsk5YrhIeeQ1ISbvg28rZg002KwA=
+X-Gm-Gg: AZFdTZcIsQlsLJIaiEnN8ESAKtQeaUpG44jUhRh1tAz3papiNrC8TfU7rxUWcQ3bCtF
+	gUny/VKMuraMY2PjEWgB9XJGMdBIAIvdKHhfUfB7w71E1O5M5qrzTfloxSp9GN0Rj7A0MUBCQvh
+	4O/Dp0Nni22/+1eatKhplf+3tlWK35RYY8KqtK814UI46+Tz0toqE4I3pAguHoSqS4/Siu0jKr9
+	TtzCn0PNM7I9+k9QC1Apir3v6gCIJs/IFtCiogpurNwA6cKF+jpO9OalVSsGiu4QIM2t+ATCtyh
+	pJ8/w26TC2yAC7EIl5+7DooPXbFsuBqY/QCx90Grg1LWr4nmbyvAlPIGibKGyd4DEqO4ga5jAhB
+	/alTZNIM2S2ZaskZo6HlGaeMkLDlY4OKpPHvPzaNgZN4BhYkKgPzZNDirIf0jMYfc/6X9epp/rU
+	td4yWcOdo/U7vlS7sE3q9vONqC9VZR7ALitY8zxSRdUWKT1aoBKu5qZCIAMVLMs+gMDRwua2KVV
+	tTd5tFSXLAWjP4Ye+acDTTT34Q1uIVyfVWbigL7xHARpFyXypGvnBc3PeoDuqb+zl20DIwLPuV6
+	T9nM
+X-Received: by 2002:a05:6214:3216:b0:921:1042:c47b with SMTP id 6a1803df08f44-9213496c230mr827666736d6.1.1796226939986;
+        Wed, 02 Dec 2026 07:55:39 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b456csm358415596d6.13.2026.12.02.07.55.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:55:39 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYmgE-00000003wPA-4BIW;
+	Wed, 02 Dec 2026 11:55:39 -0400
+Date: Wed, 2 Dec 2026 11:55:38 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev,
+	Dan Williams <dan.j.williams@intel.com>
+Subject: Re: [PATCH v1 01/10] PCI/TSM: Report active IDE streams per host
+ bridge
+Message-ID: <20261202155538.GB919023@ziepe.ca>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-2-aneesh.kumar@kernel.org>
+ <f377271d-353f-4c8e-94d5-98159a66ab28@amd.com>
+ <20261124024842.GB9566@ziepe.ca>
+ <yq5azeux9xxm.fsf@kernel.org>
+ <1266b093-68e6-4b0f-82c7-0ba624c84189@amd.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,140 +120,24 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260923022511.24932-1-navonjohnlukose@gmail.com>
-In-Reply-To: <20260923022511.24932-1-navonjohnlukose@gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 16:32:37 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
-X-Gm-Features: Aa3M54ryO3QosdUtvG0CwahBBXQqgXRtHl0cvtbiWFt3TkbYaHO9PdIuNRW3NfQ
-Message-ID: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
-Subject: Re: [PATCH] PCI/PM: Skip the suspend_noirq config save if runtime-suspended
-To: Navon John Lukose <navonjohnlukose@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
-	Mario Limonciello <Mario.Limonciello@amd.com>, linux-pci@vger.kernel.org, 
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: multipart/mixed; boundary="0000000000000d84390661a85b3b"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1266b093-68e6-4b0f-82c7-0ba624c84189@amd.com>
 
---0000000000000d84390661a85b3b
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Wed, Dec 02, 2026 at 04:39:54PM +1100, Alexey Kardashevskiy wrote:
+> should be enough to get the picture of streams. I have a silly script for that:
+> 
+> https://github.com/AMDESE/linux-kvm/commit/d2f2e4780b427222003c9b6d4ec2772a53bef87e
+> 
+> So the sysfs is cure but not necessary and I'd think ctlv will
+> report some of that at some point later on. Thanks,
 
-On Wed, Sep 23, 2026 at 4:25=E2=80=AFAM Navon John Lukose
-<navonjohnlukose@gmail.com> wrote:
->
-> pci_pm_suspend_noirq() saves config space unconditionally when the driver
-> of the device has no PM callbacks, which includes unbound devices.  If
-> such a device is runtime-suspended, the bridge above it may be in a
-> low-power state with the link down.  Depending on the platform, the
-> config reads then either hang the CPU or return all ones, which overwrite
-> the snapshot taken at runtime suspend and are written back to the device
-> on resume.
+Streams are a complicated thing overall, I don't know exactly what we
+will do eventually.
 
-In the first place, there was a time when unbound PCI devices were
-never runtime-suspended.  There even are comments in the code to that
-effect.
+A chardev thing to manage them is a possibility I guess, but I don't
+have a good idea what it would look like right now.
 
-This must have changed at one point, I'm not sure when.  [Which means
-that the comments mentioned above are stale and need to be updated.]
+Lets get through the basic spdm flows before we tackle more :(
 
-But if they are now allowed to runtime-suspend at least sometimes, it
-is better to simply runtime-resume them upfront during system suspend
-because dealing with suspended unbound devices during system suspend
-(or hibernation for that matter) and resume properly would require
-more work than just avoiding to save their config spaces.  Which means
-something like the attached patch (please test).
-
-> Skip the save if the device is runtime-suspended, as pci_pm_freeze()
-> does, since pci_pm_runtime_suspend() has already saved the config space.
-> Use pm_runtime_status_suspended(), because runtime PM is disabled by the
-> noirq phase and pm_runtime_suspended() would always be false.
->
-> Fixes: 931ff68a5a53 ("PCI PM: Restore config spaces of all devices during=
- early resume")
-
-No, it's not this one.   This commit is from March of 2009, before the
-introduction of runtime PM.
-
-> Cc: stable@vger.kernel.org # v6.19+
-> Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
-> ---
-> Found on a Lenovo Yoga 83KF (Arrow Lake-H).  A driverless O2 Micro SD
-> reader at 57:00.0 with power/control=3Dauto lets its root port 00:1c.0
-> runtime-suspend to D3hot.  The port then swallows the ECAM reads in
-> pci_save_state(), and the forward-progress watchdog raises a fatal machin=
-e
-> check at the ECAM load in pci_mmcfg_read().
->
-> The same port returns all ones for CF8/CFC reads.  A local quirk hid the
-> reader's extended config space so the save did only those reads, and it
-> was tried once on each kernel.  The unpatched kernel still died, and the
-> patched one resumed with no "restore config" writes for the reader.
->
-> !pci_dev->state_saved would only work for one cycle per boot, because
-> pci_restore_state() clears it and pci_pm_runtime_suspend() does not run
-> again for a device left in RPM_SUSPENDED.
->
-> Stable starts at v6.19 because the fix relies on a2f1e22390ac2 ("PCI/ERR:
-> Ensure error recoverability at all times").  Older trees still return
-> early from pci_restore_state() when state_saved is false, so a backport
-> there also needs "pci_dev->state_saved =3D true;" on the skip path.
->
-> Tested on 7.2.5 with the root port in D3hot, three suspend/resume cycles
-> in one boot.  The unpatched kernel dies on the first.  W=3D1 and sparse
-> clean.
->
->  drivers/pci/pci-driver.c | 10 +++++++++-
->  1 file changed, 9 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-> index e16aa59dd..bdc8bad57 100644
-> --- a/drivers/pci/pci-driver.c
-> +++ b/drivers/pci/pci-driver.c
-> @@ -915,7 +915,15 @@ static int pci_pm_suspend_noirq(struct device *dev)
->                 return pci_legacy_suspend_late(dev);
->
->         if (!pm) {
-> -               pci_save_state(pci_dev);
-> +               /*
-> +                * The bridge above a runtime-suspended device may be in =
-a
-> +                * low-power state with the link down, which makes the de=
-vice's
-> +                * config space inaccessible.  pci_pm_runtime_suspend() h=
-as
-> +                * saved it already.
-> +                */
-> +               if (!pm_runtime_status_suspended(dev))
-> +                       pci_save_state(pci_dev);
-> +
->                 goto set_unknown;
->         }
->
-> --
-> 2.55.0
->
-
---0000000000000d84390661a85b3b
-Content-Type: text/x-patch; charset="US-ASCII"; name="pci-pm-no-driver.patch"
-Content-Disposition: attachment; filename="pci-pm-no-driver.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mx6a4mf40>
-X-Attachment-Id: f_mx6a4mf40
-
-Rml4ZXM6IDg5NGY0NzVmODhlMCAoIlBDSS9QTTogUmVpbnN0YXRlIGNsZWFyaW5nIHN0YXRlX3Nh
-dmVkIGluIGxlZ2FjeSBhbmQgIVBNIGNvZGVwYXRocyIpCi0tLQogZHJpdmVycy9wY2kvcGNpLWRy
-aXZlci5jIHwgICAgNCArKy0tCiAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAyIGRl
-bGV0aW9ucygtKQoKLS0tIGEvZHJpdmVycy9wY2kvcGNpLWRyaXZlci5jCisrKyBiL2RyaXZlcnMv
-cGNpL3BjaS1kcml2ZXIuYwpAQCAtNzM2LDYgKzczNiw4IEBAIHN0YXRpYyBpbnQgcGNpX2xlZ2Fj
-eV9yZXN1bWUoc3RydWN0IGRldmkKIAogc3RhdGljIHZvaWQgcGNpX3BtX2RlZmF1bHRfc3VzcGVu
-ZChzdHJ1Y3QgcGNpX2RldiAqcGNpX2RldikKIHsKKwlwbV9ydW50aW1lX3Jlc3VtZSgmcGNpX2Rl
-di0+ZGV2KTsKKwlwY2lfZGV2LT5zdGF0ZV9zYXZlZCA9IGZhbHNlOwogCS8qIERpc2FibGUgbm9u
-LWJyaWRnZSBkZXZpY2VzIHdpdGhvdXQgUE0gc3VwcG9ydCAqLwogCWlmICghcGNpX2hhc19zdWJv
-cmRpbmF0ZShwY2lfZGV2KSkKIAkJcGNpX2Rpc2FibGVfZW5hYmxlZF9kZXZpY2UocGNpX2Rldik7
-CkBAIC0xMTE0LDggKzExMTYsNiBAQCBzdGF0aWMgaW50IHBjaV9wbV9mcmVlemUoc3RydWN0IGRl
-dmljZSAqCiAKIAlpZiAoIXBtKSB7CiAJCXBjaV9wbV9kZWZhdWx0X3N1c3BlbmQocGNpX2Rldik7
-Ci0JCWlmICghcG1fcnVudGltZV9zdXNwZW5kZWQoZGV2KSkKLQkJCXBjaV9kZXYtPnN0YXRlX3Nh
-dmVkID0gZmFsc2U7CiAJCXJldHVybiAwOwogCX0KIAo=
---0000000000000d84390661a85b3b--
+Jason
