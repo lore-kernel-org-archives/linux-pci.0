@@ -1,84 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232129;
-	b=SJnaMn8LOuXPArqpTzz0iTyUs+ikE2t7r91UntscOH8Nc7BWiAjbkP9ux/GvaxydmQ5m
-	 dxW4lQQy9SG+FcSuXxZ7Go9ACJQLtHPq696E0RQf+Z75WZtS7tbSIvugGqPN0m+2dmcI5
-	 ZUJb76Pa9daybwlWq0t/rLJlsymBA5LRx7B22DhMiYmIgBK3DR5/4YKYuDZtoarFBb3zr
-	 U3B+AB2OvJRnkyaUNQT/kT7MRoiEDnN7InbHMb+GU9Xi4uIwLBqZfJvCdziIvDoZGsXi+
-	 g71z3o19NzedmDaCSRVYOha4czPT2wC+BAzgzo60/pflolow00iRtUUfgvTT5FWkucg==
+	t=1796234112;
+	b=aR6/OAu9VkqCaiRvy1lPXjQSLXta816I5pr7tL3KQr4CYeAqfi63ibLtclBz5/joqlqG
+	 SpzPVZxuKHWZ0ewRRsxvlQgC5h88jO5BTtCeBAOTyff/No6k4s9X6ZbVhY1AcfpQCYnHx
+	 STMRlIHw77nruRiLG8GU39axU76D9hAs0hV0omfac/z1tI9GlGPJJfP19y3qgkOMu1geY
+	 ZYUYTP5iMHKPEZj/wYIDKhdeEcr/qAPvqE7Hlo819kzTdiOJM5QeE6wTGwnUM3Z3bGOpA
+	 oswC44D44jaBOGoKJTmP7bXCYPRRc20pGEwPkGON0G/1DK+ghWPWHBxhgfIfh+4o1AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232129;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=aN6SW/LpkVOqBI9Qac3D9HOxLsdQftX6fzw3oyIc8z0=;
-	b=RyHAD0uE+VpM4gU7KvfOM3+RfgSEr5o0q8d/N1glVxS+SWFP0QaDuG6k6hz2CQIWQhSL
-	 hHUe2Ail6Eglb75AmoV2YeYIbS3R+nLZVAH3i4jHOPZlGeNU9LnGVvNzNHIAssICvYg9e
-	 hIt6lsPkSAkTL2YsQByLf/cCTlcwzBapiZJox7bZDozTtYbBnYd0LhQLYL3wfdwMHoyqz
-	 MUQsRQKzEOfp3iU08Rsd2wCtYX/WQBx5OVCC1B2ccNNZgysBh3X4zxsTA1yb4liCGmHI1
-	 8vLPO/hllLCIe0CbeF1EtD/uNGsuK1lCWGOEn/l9B+eJwiwGJQKagOQdFJzWjrGQyGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234112;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
+	 In-Reply-To;
+	bh=4GcqlQ1xm6/uoJcUH9kVMVi2YK0Bt1yqxHLsYnD+mzk=;
+	b=5ngeIuPtrKyTUrrE0LMUbd6sLYnzrT4RIvvNti3xq8+blwSdvOZZ7yX9Tbxe6PBaTvb6
+	 /teku2BUhWh7MT9nZEnCDA4dKe+0eUX5Luy97PxZGtvEjUPoF1u8wzIiHUjLKVCc1lMWu
+	 hjdhqsavONain3JroMSp9eDjECD4prvNPRHfMeTTzsemvSbHsvn+A7wuU5bHBHEpCZHu3
+	 YjMCeBU7/c3aGuU7q6fFvo+nF7egf4DWEbz9qNF1ZvhpMAEnp5PdF8xX1dLjgbble3FVv
+	 iCvHI/iHIo5rSiz2f/+2LsNquej4HCRTgAl8EMjDC8USFSSvHdT9j6grwxBZqtfDasA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LPgqCb6w;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4llxWk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA79D606A31A
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 17:22:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA79D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B166606A32C;
+	Wed,  2 Dec 2026 17:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LPgqCb6w
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cded3aee68bso30728a12.0
-        for <linux-pci@vger.kernel.org>; Wed, 02 Dec 2026 09:22:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796232128; x=1796836928; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=aN6SW/LpkVOqBI9Qac3D9HOxLsdQftX6fzw3oyIc8z0=;
-        b=LPgqCb6wq6IvRT0Rb1XyK7JL9MYUt6l47FUxmAjKhXybYSPI6WRsa1HEa4PG75MDJx
-         Vj3pTlthcd3+DLyeoxoBe7UGkw4ydxeqS49/O8p8ci1YUUCO1VWp7rkldjphFq/ErLWx
-         ZTUyzm2XChbwPNAOLiFyny+d9+K4GYxeLSiurwMRy3B7D/8aQ1pAo92nD/bsImJNlmJs
-         AF1+0eLYXZdxIAFGaJ3ESzNae+US3HVRpzxxFn6wiQjmzMdBckEJldx1r8htST8t0lgB
-         lLPNaO/LXISp2PbMu4sMJZa6m7XSBP6X96OhecverOL+Iba3prD/yQMYBR2m8AeeIXr2
-         K2tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232128; x=1796836928;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aN6SW/LpkVOqBI9Qac3D9HOxLsdQftX6fzw3oyIc8z0=;
-        b=052W/lqmH2rIXvQ1GMpXofGnmTPmKneP8q79kgWwyVfeMZdtLXhvoana+D7L8hxu0a
-         x2hz36G7RTLZJu608HC2zG4dT8K+U1hz/QtLvsSNLoe3MEzd3nlYRdfPvhfaeOjvAHW9
-         lUC+XCEdTHgXZBGOHsaQxKv9IaKzsgUXmvq2OzqJa5I38UncEI5pHYsCHfFbo4JjJIl5
-         sE9kGx6ZUj/5jSI+Dwdz2Ls3dXGZSDGYAudJbdXsysyES7sIUhL1g5C7rDi3rHk/DXSS
-         qMBmdzr/x/eSBgC4VnT5l1NopJFd8I5Im0QvwBXTb6AdjQHwP2PUoQaUf0ZdXJJSch5/
-         mdVg==
-X-Forwarded-Encrypted: i=1; AL+hErGeTnXT5RD0LF8tH+hRrOTkMFzw3Y/eivEUviVZ9sf96RcVkXzNKFRVHNiCT48Cpd5jrJQHmtXoo70=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FlIuXfY8k3TuwIoc4ozTJZsLAUwwnE3StUO8M61oJw8yECzlK
-	TNmNQzf7iaqXjrMl5yKF7XA14ojTq9tcuYCdTU9vUglwnbXaJEPPT5Ua8svIQh4xaQ==
-X-Gm-Gg: AZFdTZcBEIM+Nlrdzbh/oB9DO94fytv+rsUbD3raFh3Indlnj71tOR2e1oDQ6liL3XQ
-	Hfdw6vH1CO0o1lcLIMa2+9VNwGxbDqUBsgClLmU217B32P7JvCWEVRVTRNJEwo2oud0Y57CC5Km
-	2ycg+PRkFQSMw2H2DLQYDAx2vRP8nWj3ggDXTN1VtwUvSzX5OvpqlTCOTz6tb75/nCNQx1FlNHk
-	3QbCgBewD8GDey/lfnm+OCmDqGh5sTPCG4MIQ7xnFhGq4XehlOtj7KGTxAc+3KD1RAKYShmtPIy
-	n2/43XoQM7n/PuY/c51t/O/ZyVLCmWHuLrbya1ChwU/QcTPcOyyy1Ne3S8kBqLHjuXRBYjjK7Ip
-	Ogx20rOYvVcfWoNC6KxyFJTIOWh2gx0J/RBq8oi5rPrQoZsz8Ju4yl6M1aAMuIJ1WheunUSEoxR
-	dDoyGtONV+1Lvt+hOOkGHs9ShMfCtHshkNnaYba1gfthXGZgINbO53RtvyKQr7ZezEGWpGVJLT1
-	9Hs0oywnp/l1WQts+aGeyMt6uEVNQTtzfczHU8GEBn+Xs/8LX9I3P3+QpMBpL7vyRoy97I4cEMS
-	EgKMT6nMWRrQs8MYo0g3GMpy6zbk8QfRZVtvYbl/forXBkgni5omiHf77O3XJbs7
-X-Received: by 2002:a17:90a:e54a:b0:3b0:9310:b255 with SMTP id 98e67ed59e1d1-3b41c961506mr20050078a91.36.1796232127225;
-        Wed, 02 Dec 2026 09:22:07 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7649f12sm115916a91.2.2026.12.02.09.22.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 09:22:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4llxWk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDFAE1F00893;
+	Wed,  2 Dec 2026 17:55:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796234111;
+	bh=4GcqlQ1xm6/uoJcUH9kVMVi2YK0Bt1yqxHLsYnD+mzk=;
+	h=Date:To:From:Subject:Cc:References:In-Reply-To;
+	b=Vb4llxWksLxYDT890AIeohfgsiWKX5erZnYchNfEKvZW6md2QipLumc5HZf6kvoiY
+	 d5D2lBXJwjafDEGBTEnW5CX0Lip7RqWI5UnAYEm/RMhZoQM5hheqytIU624lE6PK9D
+	 NkUuFr4dVWv+nnWecCnTBup4r/3/A37mHDO82eoOyS0F5PDxrA3OyPRTlifALyda3f
+	 K2kjMhCI4K6ML9Bq1Gykv17YkMYTlGi64sOtrUMw0jcFU47KFEo1JhVl1AqOFm0rDA
+	 r05oXvRD7Qwr5/nnUVB95vhVsXD8lGmyxCiV/2GBxMPihfmQMQgIIShdun74kBqplN
+	 2mRWYswBV4xWg==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -90,61 +51,242 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 09:22:05 -0800
-Message-Id: <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-pci@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Alex Williamson" <alex@shazbot.org>,
- "Bjorn Helgaas" <bhelgaas@google.com>, "Jacob Pan"
- <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe" <jgg@nvidia.com>, "Josh
- Hilke" <jrhilke@google.com>, "Lukas Wunner" <lukas@wunner.de>, "Mike
- Rapoport" <rppt@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Parav
- Pandit" <parav@nvidia.com>, "Pasha Tatashin" <pasha.tatashin@soleen.com>,
- "Paul Walmsley" <pjw@kernel.org>, "Pranjal Shrivastava" <praan@google.com>,
- "Pratyush Yadav" <pratyush@kernel.org>, "Samiullah Khawaja"
- <skhawaja@google.com>, "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma"
- <vipinsh@google.com>, "kexec" <kexec-bounces@lists.infradead.org>
-Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
-From: "David Matlack" <dmatlack@google.com>
-To: "Christoph Hellwig" <hch@infradead.org>, "David Matlack"
- <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-2-dmatlack@google.com>
- <aw_GRSQ9qoLhShG4@infradead.org>
-In-Reply-To: <aw_GRSQ9qoLhShG4@infradead.org>
+Date: Wed, 02 Dec 2026 18:55:01 +0100
+Message-Id: <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
+ <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-2-xinmengs@nvidia.com>
+ <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
 
-On Tue Dec 1, 2026 at 11:18 PM PST, Christoph Hellwig wrote:
-> On Wed, Dec 02, 2026 at 12:39:38AM +0000, David Matlack wrote:
->> From: Vipin Sharma <vipinsh@google.com>
->>=20
->> Export liveupdate_register_file_handler() and
->> liveupdate_unregister_file_handler() so that drivers built as modules
->> can register Live Update file handlers.
+On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
+> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
+>>  rust/bindings/bindings_helper.h |   2 +
+>>  rust/kernel/lib.rs              |   2 +
+>>  rust/kernel/vfio.rs             | 454 ++++++++++++++++++++++++++++++++
 >
-> I don't see any such driver in this series.  And the diea of allowing
-> reandom drivers to register this information feels wrong.
+> I'd prefer this to be placed in vfio/mod.rs so it's in the same directory=
+ as vfio/pci.rs.
 
-The user in this series is the test driver added in patch 10
-(tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c),
-which the selftests build as a module and load in the kernel. The other
-user will be vfio-pci, from the VFIO Live Update series, which is where
-this patch comes from:
+This is independent of this series, but I think we should settle on a conve=
+ntion
+eventually. Originally the convention that is also used here was the predom=
+inant
+one (and it probably still is, I didn't check). We got more of the mod.rs o=
+nes
+recently though.
 
-  https://lore.kernel.org/kvm/20260714151505.3466855-1-vipinsh@google.com/
+Personally, I prefer the former, but I'd even more prefer consistency.
 
-To address the concern about random drivers, I see two options:
+>> +/// The data the driver of a [`Device`] shares with its callbacks.
+>> +///
+>> +/// Bus-specific operations traits extend this trait.
+>> +pub trait Operations: Sized + Send + Sync + 'static {
+>> +    /// Data owned by the registration and passed to VFIO callbacks.
+>> +    ///
+>> +    /// It can borrow resources of the driver's binding for `'reg`. Per=
+-device state lives here.
+>> +    type RegistrationData<'reg>: Send + Sync + 'reg;
+>> +
+>> +    /// Data shared by callbacks from the first successful open until t=
+he last close.
+>> +    ///
+>> +    /// It can borrow the registration data, of lifetime `'reg`, for `'=
+open`.
+>> +    type OpenData<'open, 'reg: 'open>: Send + Sync + 'open;
+>
+> The lifetime here is confusing. `'open` is actually the lifetime borrowed=
+ from
+> `'reg`, and the `'reg` is lifetime borrowed (usually) from the device.
 
- A. Restrict these exports to the modules that need them, i.e.
-    EXPORT_SYMBOL_FOR_MODULES(..., "vfio-pci,luo_pci_test_driver").
+I think it's reasonable if this is read as 'reg is the lifetime Registratio=
+nData
+is constrained by and 'open is the lifetime OpenData is constrained by; sin=
+ce
+OpenData may borrow RegistrationData, we require 'reg: 'open.
 
- B. Make the test driver built-in, behind a Kconfig option like the
-    existing CONFIG_LIVEUPDATE_TEST, and drop this patch from this
-    series. vfio-pci would still need exports though.
+With that reading, I think the above shouldn't say "the registration data, =
+of
+lifetime `'reg`" though, as this is misleading.
 
-Can you say more about what your concern is? Is it mainly about which
-modules can call these functions, or about drivers registering Live
-Update file handlers at all? If it's the latter, I'd like to understand
-it, since that's how drivers like vfio-pci are expected to preserve
-their devices across a Live Update.
+That said, I can see why you say it is confusing if you read it as "borrows=
+".
+
+In this case we'd probably want something like
+
+	type RegistrationData<'a>: Send + Sync + 'a;
+
+	type OpenData<'reg, 'a: 'reg>: Send + Sync + 'reg;
+
+'a is usually the lifetime of borrowed device resources, so it could also b=
+e
+called 'res.
+
+I'm fine with both; but in case of the latter I'd probably prefer 'res over=
+ 'a.
+
+>> +#[expect(dead_code)]
+>> +impl<Raw, T: Operations> DeviceBase<Raw, T> {
+>> +    /// Publishes the registration data passed to callbacks.
+>> +    ///
+>> +    /// Returns [`EBUSY`] if registration data has been published befor=
+e, so that a device can
+>> +    /// be registered at most once.
+>> +    ///
+>> +    /// # Safety
+>> +    ///
+>> +    /// The caller must serialize calls for this device. `data` must po=
+int to pinned data that
+>> +    /// remains valid until the device has been unregistered or, if reg=
+istration fails, is not
+>> +    /// accessed through this device.
+>> +    unsafe fn publish_registration_data<'reg>(
+>> +        &self,
+>> +        data: NonNull<T::RegistrationData<'reg>>,
+>> +    ) -> Result {
+>> +        // SAFETY: The caller serializes publication, and callbacks onl=
+y read the slot.
+>> +        if unsafe { (*self.data.reg_data.get()).is_some() } {
+>> +            return Err(EBUSY);
+>> +        }
+>
+> This looks quite strange.
+>
+> I believe this is only here so you can never call `Registration::new()` t=
+wice.
+> But this raises the question on why you'd want the user to create the dev=
+ice
+> first before giving it to the registration.
+>
+> I think this should be one of the either approach:
+>
+> - Never allow user to create the device directly. Create it inside regist=
+ration
+>   and expose it to the user via registration only.
+>
+> - (drm approach) If there're some configuration needed on the device befo=
+re
+>   registering, create a `UnregisteredDevice` (or `UnpublishedRegistration=
+`)
+>   type. It is then converted to a `Registration`.
+
+I think this is fair and in my PoC I did it that way to make it a bit more
+accessible reading it coming from C; I think it should be the former for no=
+w.
+
+>> +/// Opaque wrapper around a `char __user *` buffer from a VFIO read or =
+write callback.
+>> +///
+>> +/// Provides bounds-checked copying of kernel data into the user-space =
+buffer.
+>> +///
+>> +/// This type cannot be constructed by driver code =E2=80=94 it is only=
+ created by the
+>> +/// callback trampoline.
+>> +pub struct UserBuf {
+>> +    ptr: UserPtr,
+>> +    count: usize,
+>> +}
+>
+> No ad-hoc infrastructure for what's supposed to be in uaccess please. Thi=
+s looks
+> like like it should just be `User<[u8]>` (the generic user pointer type t=
+hat
+> integrates with I/O projection); I have that in my plan and I can priorit=
+ize it.
+
+IIRC, I did bring this up previously too. I don't think adding the User typ=
+e
+should be a blocker for this series though.
+
+We should be able to pass a UserSlice in the callbacks and take it from the=
+re
+with UserSliceReader and UserSliceWriter, e.g. with core_read() taking a
+UserSliceWriter as argument.
+
+The only change we need in uaccess is something like this:
+
+diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
+index f1aecda7a90c..5e95d017b52e 100644
+--- a/rust/kernel/uaccess.rs
++++ b/rust/kernel/uaccess.rs
+@@ -15,7 +15,13 @@
+     ptr::KnownSize,
+     transmute::{AsBytes, FromBytes},
+ };
+-use core::mem::{size_of, MaybeUninit};
++use core::{
++    cmp,
++    mem::{
++        size_of,
++        MaybeUninit, //
++    }, //
++};
+=20
+ /// A pointer into userspace.
+ ///
+@@ -217,6 +223,16 @@ pub struct UserSliceReader {
+ }
+=20
+ impl UserSliceReader {
++    /// Returns the current userspace pointer.
++    pub(crate) fn as_ptr(&self) -> UserPtr {
++        self.ptr
++    }
++
++    /// Limits the remaining buffer to at most `length` bytes, keeping its=
+ current address.
++    pub fn truncate(&mut self, length: usize) {
++        self.length =3D cmp::min(self.length, length);
++    }
++
+     /// Skip the provided number of bytes.
+     ///
+     /// Returns an error if skipping more than the length of the buffer.
+@@ -449,6 +465,25 @@ pub struct UserSliceWriter {
+ }
+=20
+ impl UserSliceWriter {
++    /// Returns the current userspace pointer.
++    pub(crate) fn as_ptr(&self) -> UserPtr {
++        self.ptr
++    }
++
++    /// Limits the remaining buffer to at most `length` bytes, keeping its=
+ current address.
++    pub fn truncate(&mut self, length: usize) {
++        self.length =3D cmp::min(self.length, length);
++    }
++
++    /// Skips the provided number of bytes without writing to them.
++    ///
++    /// Returns an error if skipping more than the length of the buffer.
++    pub fn skip(&mut self, num_skip: usize) -> Result {
++        self.length =3D self.length.checked_sub(num_skip).ok_or(EFAULT)?;
++        self.ptr =3D self.as_ptr().wrapping_byte_add(num_skip);
++        Ok(())
++    }
++
+     /// Returns the amount of space remaining in this buffer.
+     ///
+     /// Note that even writing less than this number of bytes may fail.
