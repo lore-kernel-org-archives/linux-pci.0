@@ -1,66 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222686;
-	b=qEuHQDDNLaGnF4nXjJcPCegAvGEg1N/Q7JuSgTkzhroJet1rdhqGwBbudRuhF5K+tITI
-	 /XiYMQz00o5AKTHrrb3Cweur9485JMQa/jv63Wxut/muNq2k5cO/FTGzlGIYZvSPzsAHs
-	 Gos4EHCtwG2sDVfNxFfC0DcjN/HVn5tt7dvo0z1GtBywuInR1QKziedkS4jzUTCLd2VKC
-	 MqlyrvldzUxoDeiEI5DRUnPt9s4cF96rpLVz3WZ6RSEkBByl+SeuvSMWh0JcOn96DA/p1
-	 WVdNQRJcqXM77oL8Pi1I4saWDnFAd4Oh280ywHkwz/YaCib+3pUuby9CV4lS3bzG7Ow==
+	t=1796222898;
+	b=CpuFIOO81n1+P2yrKJ3XjrBlJk6z336lnp5Sx9sP7hnEgA8hkMsczKgN1L9IUCRPJcWc
+	 KAdYlR1289TqHwibveguvwrtKOva48c6MTQHQDcZqA6QHjVqFWprYcefc9jwuFUF67+OO
+	 HwRPDgU3wFX4BB6vhLV0uE2NXL9D5Zx0FjRBUk3bkXY0aWu7r0/U6TfLYHsEPI94JMdGz
+	 FOJQ1kGQX3J24TnL4JyYdukRdwn7YDe7Rl8WiTmD/vp60Xc7l6hw8KZ9y/uAAjmfpGU92
+	 oAZGPaaOZfB+AOM2ZS3NzKP1cHD2vtcFpoICzL2PK5hXGCE3d75E5rQBhU6+K3Kwnag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222686;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LxO1XG0fZfH8iAR8eE+zY0yo85vg3cts7MONucPLu/U=;
-	b=gIRZNn1pZeVWnIyXwuVNqScbNynwH9vFQYKrhofYld2WuVUB2xqz+A5UxECiEnRtnkqo
-	 QkuMqG5vsJfTFjSazW4EvX1h4cl4GclTl3sGA7MQ0pTYDG/Mt16Q4qPnx8cw/Hgy2jg5F
-	 G4+VWqNf+YkyyKk17G3R7DryCeqDZ/e0jekUTERhc60goglHDqIQvGCPcfagi7Q/rduZ6
-	 jxIr2TOo1s/Wgs/QIymg5MaBEuSh/xkIyjbgTliT8pchQhJlqqsaRYKW4b1LALf6PIuZZ
-	 wytI+N4nv0VsATgycgZlAyMkwVhyhrFwDLksaE0S5tpy7mVp0PvrQDpYILTosibq38w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222898;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=wH4cVOS1LPAIY5nvJjgX/Mcjh9NBEsjORnuqydWqcoc=;
+	b=G6E1fEDDtRzEL8M++U3hJDN/sfHs3L6KfWzAKYnvUdX8fcwvHcQvc33gk1Wxv0ndY4Gt
+	 Sk2oATs0Q0kh1+uGRywNSp2nOBrkxfT69vPs6jRcvhANks9pjqmsJc3idaFVybAiZmtWu
+	 znXCpEMwJpSqs5mpGLUYF5zE6AR0HrBVafJxUi3HuiD6yHhUghu4qEZLdMYdCc8IRbgGg
+	 VFSQYIzqEVTM6Cjp4rZrr/f6sIiWTKPk6FXCeh0HAije5tjgPWeBI+7T0qjNvhVzG0ut2
+	 hb8H58wEovXmcm1C5Nh17z6H786QqDQSWF8kiDIi+szYnRgxmNvAdfj/HxMBLRpOARw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCOOlA1s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9NFAWTV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63062606A322;
-	Wed,  2 Dec 2026 14:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BA8606A322
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 14:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCOOlA1s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0F61F000C1;
-	Wed,  2 Dec 2026 14:44:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9NFAWTV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FADD1F00923;
+	Wed,  2 Dec 2026 14:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796222685;
-	bh=LxO1XG0fZfH8iAR8eE+zY0yo85vg3cts7MONucPLu/U=;
-	h=From:To:Cc:Subject:Date;
-	b=QCOOlA1sCVtC05XLzvLGh7uLtfo7ewSvFysj1grGtR8vE0addeTXhyxvmeBX8IHzy
-	 vsZ+NgYK28q+cslX7yueoKFR7lLDhezuiMmomjg5gzBcujqEpydqggKydQMAh71uOK
-	 FEq2EQMZkoWlS8EWz6zHKF/L5qY2YfA146yQr9/rTTikly2NiPfqLLnT6AHFYfjCvA
-	 +aqBOhevQ/PKdaSLTx/cPA9G96319EYVogkNrtm/kigq4Ha68Zr3KwwfIBEHsm4v0H
-	 YnsVW7oAj4+/DcYPJR5SFztOc/9NA7OH51XUIFRFAglA1IRK4i948NJ+XWdJ0WopZX
-	 S01Y7LHekacUA==
-From: Hamza Mahfooz <hamza@kernel.org>
-To: linux-hyperv@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jake Oshins <jakeo@microsoft.com>,
-	linux-pci@vger.kernel.org,
-	Michael Kelley <mhklinux@outlook.com>,
-	Laurence Oberman <loberman@redhat.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	stable@vger.kernel.org,
-	Asher Kariv <askariv@microsoft.com>,
-	Mukesh R <mrathor@linux.microsoft.com>
-Subject: [PATCH v3] PCI: hv: Hardwire PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN to 0
-Date: Wed,  2 Dec 2026 09:43:45 -0500
-Message-ID: <20261202144345.275647-1-hamza@kernel.org>
-X-Mailer: git-send-email 2.43.7
+	s=k20260515; t=1796222897;
+	bh=wH4cVOS1LPAIY5nvJjgX/Mcjh9NBEsjORnuqydWqcoc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=h9NFAWTVGlimYd+H/idQ4NMQJFsmKBn9AuCXjsleb93gZClD3Cp0xlPfQBavv3WYE
+	 zvcNe9UmxlrXCbwN5Iw51kdHfJ6ZW9BKsHIQ+8P02DiOuCG8U80h/K7SG0UEI1mD8m
+	 HKmWT5u2wXn15xF5K/eofxNCpaHbGb4vRqTPNSbn984QWrqrfDTvrF37PiSpBihfxF
+	 u37dn3EM+H+wSDuYvl/SkhCtkaNkpW03iiRat222ALS0K7cAgW5opXdLurjq1kV7Ve
+	 X53IXsACQh8GmEHP7hIxiDRPzxHn0BCMv2gDIAsQ03tEOCASEyeVshrqqQffCLKyT9
+	 wWCA+GmuJMf8g==
+Message-ID: <sashiko-outbox-245993@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] PCI: hv: Hardwire PCI_INTERRUPT_LINE and
+ PCI_INTERRUPT_PIN to 0
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hamza Mahfooz" <hamza@kernel.org>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261202144345.275647-1-hamza@kernel.org>
+References: <20261202144345.275647-1-hamza@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 14:48:16 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,69 +59,28 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hyper-V Discrete Device Assignment (DDA) does not support legacy (INTx)
-interrupts.
+> Hyper-V Discrete Device Assignment (DDA) does not support legacy (INTx)
+> interrupts.
+>=20
+> The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
+> reads and forces a zero value, but only for 8 bit reads. If a 16 or 32
+> bit read overlaps these fields, they may be returned as a non-zero
+> value. Fix this by recognizing such overlap, and forcing the
+> PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while retaining
+> the adjacent bytes returned by the host/HW.
+>=20
+> Cc: stable@vger.kernel.org
+> Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for Microsof=
+t Hyper-V VMs")
+> Co-developed-by: Asher Kariv <askariv@microsoft.com>
+> Signed-off-by: Asher Kariv <askariv@microsoft.com>
+> Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+> Signed-off-by: Wei Liu <wei.liu@kernel.org>
+> Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
 
-The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
-reads and forces a zero value, but only for 8 bit reads. If a 16 or 32
-bit read overlaps these fields, they may be returned as a non-zero
-value. Fix this by recognizing such overlap, and forcing the
-PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while retaining
-the adjacent bytes returned by the host/HW.
+Sashiko has reviewed this patch and found no issues.
 
-Cc: stable@vger.kernel.org
-Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for Microsoft Hyper-V VMs")
-Co-developed-by: Asher Kariv <askariv@microsoft.com>
-Signed-off-by: Asher Kariv <askariv@microsoft.com>
-Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-Signed-off-by: Wei Liu <wei.liu@kernel.org>
-Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
----
-v2:
-- Fix a compilation error
-v3:
-- Capitalize "Hardwire" in the subject. (Michael)
-- Add description/comment clarifications. (Michael)
-- Also hardwire PCI_INTERRUPT_LINE to 0 for 16 and 32 bit reads. (Michael)
-- Emulate 16 bit reads of PCI_INTERRUPT_LINE/PCI_INTERRUPT_PIN, and clear
-  the low 16 bits of 32 bit reads instead of writing through a char
-  pointer.
----
- drivers/pci/controller/pci-hyperv.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
-index 824cf27e85e6..05a528df7a51 100644
---- a/drivers/pci/controller/pci-hyperv.c
-+++ b/drivers/pci/controller/pci-hyperv.c
-@@ -1213,8 +1213,7 @@ static void _hv_pcifront_read_config(struct hv_pci_dev *hpdev, int where,
- 		   PCI_CAPABILITY_LIST) {
- 		/* ROM BARs are unimplemented */
- 		*val = 0;
--	} else if ((where >= PCI_INTERRUPT_LINE && where + size <= PCI_INTERRUPT_PIN) ||
--		   (where >= PCI_INTERRUPT_PIN && where + size <= PCI_MIN_GNT)) {
-+	} else if (where >= PCI_INTERRUPT_LINE && where + size <= PCI_MIN_GNT) {
- 		/*
- 		 * Interrupt Line and Interrupt PIN are hard-wired to zero
- 		 * because this front-end only supports message-signaled
-@@ -1256,6 +1255,14 @@ static void _hv_pcifront_read_config(struct hv_pci_dev *hpdev, int where,
- 			mb();
- 		}
- 		spin_unlock_irqrestore(&hbus->config_lock, flags);
-+
-+		/*
-+		 * Make sure PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN are
-+		 * hard-wired to 0, since they may be included in a 32 bit
-+		 * read, which is skipped by the above emulation.
-+		 */
-+		if (where == PCI_INTERRUPT_LINE)
-+			*val &= ~0xffff;
- 	} else {
- 		dev_err(dev, "Attempt to read beyond a function's config space.\n");
- 	}
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202144345.2756=
+47-1-hamza@kernel.org?part=3D1
