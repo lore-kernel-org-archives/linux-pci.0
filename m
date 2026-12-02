@@ -1,106 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213514;
-	b=QZ744A0mjza0GNS5j6Ork+WW7JCTs3RopdRF7HdY3rZSqSPU5vY3d+X6UpeyPBi33nmc
-	 Ljec2CABQtxIGQrI53Tvc53veEn+EnvQmqSn3LHij2hUuMGQq+0h+uJ/hxS+K94/cI/NU
-	 JEZ80oc88FRKezHypliMiqZtIuY/GsanUZt7XvrjM5s8RhzYIPIEKurvVl1Pn5bgeF/Fe
-	 xRFzwlhvqRCf/hDS+sWNOHtzezARbyFe4l/xShyotGWtFFvRi4lJkTzAz6NmHpiPyMWQy
-	 cd9J7ytWR2ev7R4jP86N/3B9/epq+/pkVPM8Aj9kLkU7Vnm8OTCo9OlQTwBJ45kDIMQ==
+	t=1796214425;
+	b=2zs7Dedsu6HKeyoTXxZqDP+S7Dhksc6VuXn2CBa6bUQiPVYF+ig2/90FfB4rw00UtVQ3
+	 1tKmg2E12L4dUpaNQuLcoDtISKT1tVrdgIx973lz4hRNAbHsqj565o+7ayFrb+P++QjtT
+	 jYmLWowPybyiU3X553IuHFfAMMAgD7eKW5OpiJDangl99huF8Ao4L3aqcKXQn2zeU2W79
+	 7ex8rI6IBnYG1EraKsVOvCuAztr4Dn7Z7xBzG0AgHyLat3+SDI/FIiKPmqIBt4MqKHIq0
+	 GLXRXX8dY/O7CEEWhyd9T2DFfRCRc1ngMaW00Wpai6GJPUOubn/VkNIT0soRkTlRL6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213514;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Qjb4EHxhozDnoUXFDEVD39vAVbhVYMS3zQFbN1H8lf8=;
-	b=14H/CaKQTFk0fXsJs5m967v7F9z12XEpZhvBA791mPEhbl3ASlA68/5KmtonXY2t9PlU
-	 kKqvapElTncg8vt6lFDsXP9ptZzksMMUSk/Yd1hDfKU8CSewkJcwUU+dpMhDTj7wPeqYX
-	 OVyjAIC4mFgZw4Oh8byhc1ot+GvRohtiW9thZvnTQkHeF1cGIb+PRMDL+DuV0HK8gPj4b
-	 fSdzBfsaKCAp6n1hXy3ZfxwnYKe5g7jDxqAPtDXgROpproVRreEseEyrqN8k7lUPaXora
-	 Fltitpj6Cvsybi50D3sSQEl5rEEZ7zWerjTevP80fN1CkJ3LrJw01HHlaLEgG3nVvpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214425;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=MYvepJJc5zOsfBn3oaycCoKhRmmu8RoOBvOdLBjBols=;
+	b=HbcxN4/Atojwh5vWCR5pwrKh+Gi8aIL8ZWFhS7i08tMcDoF2gZ2rEss4LjZK3L4XGwkK
+	 7B33uIf4vTedF/lsNjKM+Nmy64+uGXsGwaGVV19fWELTasdLtTp9fkTxDFI26mI1rywfZ
+	 hnagk+fpqlFtGaa76WXPAYweAq+B9PncBjfWxLcwmjeUtSf/G2+QnKZZJy4iW31PNNCAV
+	 ToJetp1f7TI8hxEviYlQs4zUd96afNPywFPWgl5Eq5bxstbRzsaj3czIsIPJBHYAGitZz
+	 4TZWRbhQ1/7V6vzjXZEy0CqV08cgO5z2ZfK6+YyTlo2kW0YQ7715nXuoJT5Bcw108Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=hJxqE+YE;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSpioEHm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822C3606A32E
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 12:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 822C3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D77A606A31A
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 12:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=hJxqE+YE
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id AE2AB3F1FB
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 12:11:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796213511;
-	bh=Qjb4EHxhozDnoUXFDEVD39vAVbhVYMS3zQFbN1H8lf8=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:In-Reply-To;
-	b=hJxqE+YEWlAn4e/XhF5EHYqWux89Sbw2/Zoa4wwMUR4NskB4uDTMF8hX0yPZ72RZ3
-	 YaXHCfxMLB64Gna8YrSKMdoF1rx1irLsh5ZbIcXgUfJBYIOKkbdRNBcca994RNWxKz
-	 VUTBgYByQGDdk0lYhKYLV4NSKjlPDok3IdoBF4Mkm5TebkHJX1JHXYCMMb/haF1JcI
-	 W7ivRZNnBkmsw+7QM+JTNmwlQGoxoKYgTkvqTAPwlJa6xokAQ6LhHw5qWm8RdZcyG9
-	 i11mafjE92IWKakLCFxte3r/Fte8/TWVCjS1C8UcFrs2m+JvQVtAWrfCn0XEFf0IU5
-	 oeTovrSBJlNzzlmXtws3ML0qegfENw+ibg9Sp15Ynq5u1zL5mx02ENeVXL1qnfcTbJ
-	 d6sp9x701aGYjIYi9snhAOP8xEeeAtv3BkJ7P2sZHMxS9Yx0nmRXWaOlLeiAG1otAW
-	 c463SEXe1OnFzcyRVUaPzPepYtoRyDvyr9mbp/fZFSE9/iwxsHuxLP3qqKI/n3NSPF
-	 ZlGr5yaenGbDkPSYne36Up5q6vgVLoZ0MgdvInfPKlrqbzcv6bUDYGtpUlLcaIAAm3
-	 6+7TL+5KMHVEqEBvnc9rXpbH4u3yLgNqkuykjZ/WzKN/akB5bRseUdeSHEmda3/tCA
-	 OgCEG3nY1qrBSVJXhJklHSbc=
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd69a50ef37so1717336a12.1
-        for <linux-pci@vger.kernel.org>; Wed, 02 Dec 2026 04:11:51 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796213510; x=1796818310;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qjb4EHxhozDnoUXFDEVD39vAVbhVYMS3zQFbN1H8lf8=;
-        b=f8JFslS80N3Ly2sXOJiVJJOeT+835eYDfOIcEHQMRoQOGhTOPBYSHpKoAYgQFPZ83M
-         wMn8RhUHBqv91I3UkZvK3gxQmyv7VEtdTJ3uOLSygXuJdYVRnZKcHC8Flm92U8hbLlYN
-         hm5CnmeDpp6M1kNDaycfoutw+ebZWiNl2Vcrhvrg4OjUogVtoey4Tzpy1D0Fe28iJMSG
-         JHJgljqTPioU5BKNa6OIA4RJ9IfC19bw1xqClYcqDa9BTk9WEBjqIAupcGMxzCE9kvT5
-         6kCJcR/Buswlm7tui875329GsaWZz9OZgH0qXK2Mdi/pkoOmDg/1DCRMNrVwv6emWcqk
-         3gXg==
-X-Forwarded-Encrypted: i=1; AL+hErFjTosGrUjoh1dZhGPMVda8lvWci/Z+WFqeXqR7bL9jVNofAvkZ7Xh/Fjjy09vszviO2SmlsVG52VE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Sg4nUJ2mVACYS//My7g0/eaT1Ch99MipaIAZRjLZt25LDRLh4
-	yFuzC6MK8np1EPDKRTO9fOt//+GV6olmxL5R5J4GE3M2rja3fMz7mIFRa5z/ZlHKiE+IxTuxyet
-	9U45EXazcOv6rr49KXJFa+mkMVh1FtmFWZXvEQTI98Bwc3uesocfRdrqXQGeHH7dNE8z11HTQZK
-	5OWQ==
-X-Gm-Gg: AZFdTZc94CRcYdYy6hbh1226hlIihQzPgkNai+kOz2eyTHKPfazKPnTSpapukTyRJlV
-	BegSOcuEFwpBbi8jRwsmXmzxcw5HPM16s/0xFGnfvY+aDTbwYWF+rIXZn5YpBVLfLjOMhNkOlm1
-	tIFxRLnga0K/VdJMMICqOP6GYbjNVnvyWGivZSLlGjWk3S1tnYZbIv+fNdwW6tWA3Ud08e7VI+d
-	sXTRaAlgPEWuHQrnFX5BLflO/ea6tXFI9U1EnqjPjqeesp+ydLg+TG2Snrtdch/33efNXdRQOfC
-	dN+W42b3MYRGurQRXyyxa75AZ2s8xSZZ2avh0o3JK+haSZarZQsGD5ZDUIehJx4ShlK7MkTwX+N
-	CQ+oqkmYoVJpCYJAxsyipepnlYj+q0hH7oX3vK65GDTP0iiIKvp9xwLcvt0+vvPUGtED4Xv2ORP
-	uJHWVl3uqS0B5IQVR31bcGMc/kTB5AoMVYrJTYJVeaTyKz5D9tilXVluw+MGNC0C16VAs3ikn2s
-	iYGhFK3nS53XmOBnsFk5G5D8rFB4PLlzfC1wQvkUe1yaZ8hEzKPz86J4l+DrH9JMHI+dR6alQ==
-X-Received: by 2002:aa7:8f93:0:b0:8a0:8832:7b51 with SMTP id d2e1a72fcca58-8c8766407acmr48300099b3a.0.1796213510161;
-        Wed, 02 Dec 2026 04:11:50 -0800 (PST)
-X-Received: by 2002:aa7:8f93:0:b0:8a0:8832:7b51 with SMTP id d2e1a72fcca58-8c8766407acmr48300076b3a.0.1796213509733;
-        Wed, 02 Dec 2026 04:11:49 -0800 (PST)
-Received: from localhost (2001-b011-2008-63d2-26db-0706-262b-dd03.dynamic-ip6.hinet.net. [2001:b011:2008:63d2:26db:706:262b:dd03])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b333sm21615751b3a.40.2026.12.02.04.11.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:11:49 -0800 (PST)
-Date: Wed, 2 Dec 2026 20:11:48 +0800
-From: ChunAn Wu <an.wu@canonical.com>
-To: Lukas Wunner <lukas@wunner.de>
-Cc: bhelgaas@google.com, linux-pci@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/AER: Keep ANFE masked on Dell Pro Precision 9 R2
-Message-ID: <axALBKdEKOPJ4NwC@an-XPS-15-9520>
-References: <20261202032740.123728-1-an.wu@canonical.com>
- <aw_53Byl1bki8ekl@wunner.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSpioEHm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DD31F000C1;
+	Wed,  2 Dec 2026 12:27:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796214425;
+	bh=MYvepJJc5zOsfBn3oaycCoKhRmmu8RoOBvOdLBjBols=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TSpioEHmivdj2/AVpV/37LzzMZNVtjaQ4dfRofDFbm28QAhfBzWSixTtkIu90Y9ZF
+	 9bgZiZjN1NCnZwNPGunBN7UlKTwUza6lQX/xATlRFVgGlZnEXdEUIAdyzjKMHrazjp
+	 C0FEu3a8t120rf275IlQmHD73+oO/E2HbUl5aaRcDpzH8qyTjp0T3vKS3Xoej7NO2S
+	 VttRmbtbIo5pSBpmkEX2YajJNGQJ74XoM+TfFqKJ2sm0oWnxtydim/LRcAvUgN5htT
+	 t0rqwl3/hr9bhp7Y8dI8XGaqA36vzLYCpwH08NlCi1omXCiiuPJb6Uujj8fZIhm+Tx
+	 /YzPzJOZEfeUw==
+Message-ID: <sashiko-outbox-245718@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] PCI: Don't move a window's start when it holds a
+ non-power-of-2 resource
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Greg Lamberson" <greg@lamco.io>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <179621321433.1105012.12699444202985653339@lamco.io>
+References: <179621321433.1105012.12699444202985653339@lamco.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 12:27:04 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -109,84 +59,105 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw_53Byl1bki8ekl@wunner.de>
 
-On Wed, Dec 02, 2026 at 11:58:36AM +0100, Lukas Wunner wrote:
-> On Wed, Dec 02, 2026 at 11:27:40AM +0800, ChunAn Wu wrote:
-> > Since commit eddba19b8b5f ("PCI/AER: Support Advisory Non-Fatal
-> > Errors"), pci_aer_init() unmasks Advisory Non-Fatal Errors (ANFE) on
-> > devices with native AER.
-> > 
-> > On the Dell Pro Precision 9 R2 PW9R2275, enumeration reads absent devices
-> > behind some bridges, such as the PLDA PCIe-to-PCI bridge in front of the
-> > BMC VGA device and the PCIe switch in front of an AMD GPU.  The bridge
-> > returns a UR completion and, with ANFE unmasked, also signals the error
-> > through Firmware First.  The firmware reports it as a fatal error even
-> > though the hardware severity is non-fatal (bit 20 of the Uncorrectable
-> > Error Severity register is clear).
-> [...]
-> > - Tested on Dell Pro Precision 9 R2 PW9R2275 (BIOS 0.0.8): no GHES
-> >   fatal records, and both amdgpu and mgag200 probe.
-> 
-> That's a brand new machine with the latest "Granite Rapids" Xeon CPU.
-> The BIOS version looks like it's still in beta.
-> 
-> Isn't there a newer BIOS available from Dell?  Do you have an FAE or
-> other contact there whom you could ask for the BIOS to be fixed?
-> 
-> Usually quirks are only accepted if there's no newer, fixed BIOS available
-> and the vendor is never going to provide one.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: pbus_window_holds_npot() ignores non-power-of-2 child
+  bridge window size
+--
 
-understood, We actually have a ticket to track pogress on BIOS side
-But haven't heard anything for around 2 months
+commit eb9639b607c547d4e76987d498e27e3b03a3d942
+Author: Greg Lamberson <greg@lamco.io>
 
-> 
-> > +++ b/drivers/pci/quirks.c
-> 
-> This would better fit in arch/x86/pci/fixup.c so that's it's not compiled
-> on other arches that don't need it.  Also it should be #ifdef'ed to
-> CONFIG_PCIEAER.
->
-Really apreciate your guidence, will update if we really need this patch.
- 
-> > +static void quirk_dmi_no_aer_anfe(struct pci_dev *dev)
-> > +{
-> > +	static int dmi_matched = -1;
-> > +
-> > +	if (dmi_matched < 0)
-> > +		dmi_matched = dmi_check_system(no_aer_anfe_dmi_table) ? 1 : 0;
-> > +
-> > +	if (dmi_matched)
-> > +		dev->no_aer_anfe = 1;
-> > +}
-> 
-> Why not simply:
-> 
-> 	if (dmi_check_system(no_aer_anfe_dmi_table))
-> 		dev->no_aer_anfe = 1;
-> 
-> ?
+PCI: Don't move a window's start when it holds a non-power-of-2 resource
 
-I tend to do only once dmi check. If match, apply to all. If not, skip all.
- 
-> 
-> > +DECLARE_PCI_FIXUP_EARLY(PCI_ANY_ID, PCI_ANY_ID, quirk_dmi_no_aer_anfe);
-> 
-> Applying this to all devices is pretty heavy-handed:  It means a DMI check
-> is performed for *every* PCI device on *every* x86 machine.  It would be
-> better to constrain it to the Vendor/Device IDs that actually need it.
+This commit keeps the aligned start address in pci_align_resource() for a
+bridge window that holds a resource with a non-power-of-2 size directly
+or behind child bridges.
 
-I was plan to constrain it to Vendor/Device. But during test, we found 
-there are quite a few. 
- 
-> But again, if Dell can provide a fixed BIOS that would be even better.
-> 
+> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+> index 376f09630a4ab..5c86a680db89f 100644
+> --- a/drivers/pci/setup-res.c
+> +++ b/drivers/pci/setup-res.c
+> @@ -260,10 +260,60 @@ resource_size_t pci_resource_alignment(const struct=
+ pci_dev *dev,
+>  	return resource_alignment(res);
+>  }
+> =20
+> +/*
+> + * Whether @win of @bus->self holds, directly or behind child bridges, a
+> + * resource whose size isn't a power of 2. An IOV resource is the VF BAR=
+ size
+> + * times TotalVFs, so it's a power of 2 only when TotalVFs is.
+> + */
+> +static bool pbus_window_holds_npot(struct pci_bus *bus,
+> +				   const struct resource *win)
+> +{
+> +	struct pci_dev *dev;
+> +
+> +	list_for_each_entry(dev, &bus->devices, bus_list) {
+> +		struct resource *r;
+> +		int i;
+> +
+> +		pci_dev_for_each_resource(dev, r, i) {
+> +			resource_size_t size;
+> +
+> +			if (!r->flags || (r->flags & IORESOURCE_DISABLED))
+> +				continue;
+> +			if (pbus_select_window(bus, r) !=3D win)
+> +				continue;
+> +			/*
+> +			 * A child window that holds only optional resources,
+> +			 * such as SR-IOV BARs, has size 0 until its own bus is
+> +			 * assigned, so look behind it whatever its size.
+> +			 */
+> +			if (pci_resource_is_bridge_win(i)) {
+> +				if (dev->subordinate &&
+> +				    pbus_window_holds_npot(dev->subordinate, r))
+> +					return true;
+> +				continue;
+> +			}
+> +			/*
+> +			 * is_power_of_2() takes an unsigned long, which would
+> +			 * truncate a 64-bit resource_size_t on 32-bit kernels.
+> +			 */
+> +			size =3D resource_size(r);
+> +			if (size & (size - 1))
+> +				return true;
+> +		}
+> +	}
 
-We also waiting for the update from Dell, hope can have good news soon.
-Thank you so much for your patience and time on this patch. 
+[Severity: Medium]
+Does skipping the size & (size - 1) check on a child bridge window r when
+pci_resource_is_bridge_win(i) is true leave the parent window susceptible
+to the same splitting failure?
 
-BR
-    An
+A child bridge window is allocated as a single contiguous resource inside
+the parent window, and its total size need not be a power of 2 even when
+every leaf BAR behind it is (for example, two 16 GiB BARs and an 8 GiB
+BAR give a 40 GiB child window aligned to 8 GiB).  Because r_size > align
+for that child window, pbus_size_mem() excludes it from aligns[]:
+
+drivers/pci/setup-bus.c:pbus_size_mem() {
+    ...
+			if (r_size <=3D align)
+				aligns[order] +=3D align;
+    ...
+}
+
+If the parent bus also has a 32 GiB sibling BAR, the parent window is
+sized to 72 GiB aligned to 32 GiB.  When pbus_window_holds_npot() returns
+false for the parent window, pci_align_resource() shifts the parent start
+down by 8 GiB, and placing the 32 GiB sibling BAR at the first 32 GiB
+boundary splits the parent window into 8 GiB head and 32 GiB tail
+segments, neither of which can fit the 40 GiB child bridge window.
+
+Note that checking size & (size - 1) on child bridge windows inside
+pbus_window_holds_npot() only constrains parent windows containing a
+child bridge window; a leaf bridge window is not a child of itself, so
+relocating a leaf window that holds multiple power-of-2 BARs remains
+unaffected.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179621321433.110501=
+2.12699444202985653339@lamco.io?part=3D1
