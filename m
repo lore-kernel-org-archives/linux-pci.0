@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179567;
-	b=2f7RyZQu8hzOi/97uBJH9bG2Q49LWXQQiHu1Z8w43t9o8+cTBBs+EdH1rSzsISWk/0YD
-	 Ua1AiKARp+uLHKgM9AE1fnTt7FOsyZQOXUHYt7pN8LAhCy7dJoSGgjSO0483QBEwxyNOy
-	 pTiaFpDbNnaMkFBXuGGtK00j1xcSGUBto9YmOSkVCvpa64hCOAlu0qh6Qh7MECR5P4MDA
-	 EehnOpDx+wR0xj3kTVyJzv7PHzqxRldzhOut51Hkyr0PNiZs+uuXYg6OgxIDdebMj6eD1
-	 wQrq+mWV/tsTsPVEHjJfbkd3NVO9ldegLF4OYhbzFJzXd288GIu9K/nEg/WCVeF9RPw==
+	t=1796179710;
+	b=RauOAmszVttLjnzoiLiiFu8ZTG4StHwaMy++SCMv1yKaKBDBLrwU+UJ0Ih5pm2rZd+4C
+	 WEhJ/9vdJLr/YjF1QUH1FCYa2UoT7Dp3ltp3vLwcSXIwz/RLNpqpsLf6rlclPt0JqzMr2
+	 ym0s5ev/e8F6ZxiYH85QPeigwylKBmcZYRnCEIIUGZC5jQZ2d5VafnmGQmt4gkdfY5bIC
+	 xDp3UZ6q0oDD9aIkx7q4qA2DM3JulhJJMCH8yMUk8k3C8S2XMaV3PUHkcdFBGLVyNwBFo
+	 sV76pcGVxmTbUFeUhb8DTbOqFIip/wNInjQjlggLSfKDWRSaIhMAQDU/8X2w0Cg4W9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179567;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=n4TSmuW5D0r42aehZDGa9wMfstXnynff28jSDoEwH1U=;
-	b=K3JkJ9Err2NlpQeTw5HnN4XmZOa0YqIBb+UAz/yNNK4B7gR3Tk69v6pk4941T5UNXSeF
-	 nfEh24XpANCc6KROZOHS3A7dHMsrrK7CdqZ1DGpyOJUSrznfKT433IIruI9TuCbjNmOeU
-	 anrBN3cHlQtjzIXEPsKm74njmtGz2zx0CIHdKb+t7seZ8y9mGBhHvDfJVo/oD0942QS4s
-	 3wzrRV+9NhxCyXihh5qshd/brhJJib0Yb0s147RsNGvmb4EVX0uyhcj1/s0S8nQ8HnV0p
-	 BJNdWmrzetkZL17UBGcjadMDG7dREILOW/RV5MZzAev5Rtyr+ZLiqBfUf70X0rfSeIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179710;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=sdaBOwn52S1t4cpVErhtLRjq5hEn6c+ooNX25FQ8iqs=;
+	b=0N+nMq3MiUtpUjDOKpQ0+x/7wlQhvKI8o38T+dT3BTVmJsTaEDZ5FqOvOwBKjFIwlQ3i
+	 67a3t5zPhGYHqhrAn6fl7/AT9NmOOD9GpYzHKDLuSF3u5yXu9OLV5LDtMFmthIjcydFmZ
+	 fv5pmq/39MIaWiYltSH2f67AMil8yvdUipvfAVuxmF6kuFBv9jIzjcb64iVMHlRVG0wDT
+	 bNf8Q6Kdu31kJuR5OGDFB09enSevjBWYNdWY51aD7f2+CY5fl7mrEezutC/HG2E44/HVY
+	 yUf0sZ8XMwptFc8R5xp158srrpKSe0SDFogPSmgaurbVPxU1FglYwCofhPBTvg8TpqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N+eEPYOJ;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5QvBY7Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95917606A31A
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 02:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95917606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3934606A338
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 02:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N+eEPYOJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=n4
-	TSmuW5D0r42aehZDGa9wMfstXnynff28jSDoEwH1U=; b=N+eEPYOJPpGJB3htqG
-	CYQTkNutQjF059V0i+kRe0gvAL8z9OSst16rOlaMwb2rgPtKop5atquo0ixXV1MK
-	12DyEqCRzX0VA7J+I5XGZwOUrdkDYXpx00udaZOw7oD4yD7/+XJXVUevE0hXnpVi
-	Z2Rhn75VlzapTIH4GDxLg+D/Q=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgA3uXFghg9ryXilJQ--.17102S2;
-	Wed, 02 Dec 2026 10:45:54 +0800 (CST)
-From: Haoxiang Li <haoxiang_li2024@163.com>
-To: bhelgaas@google.com
-Cc: linux-pci@vger.kernel.org,
-	Haoxiang Li <haoxiang_li2024@163.com>
-Subject: [PATCH] PCI: ibmphp: Free the EBDA controller table descriptor
-Date: Wed,  2 Dec 2026 10:45:46 +0800
-Message-Id: <20261202024546.3928930-1-haoxiang_li2024@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5QvBY7Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60E521F000C1;
+	Wed,  2 Dec 2026 02:48:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796179710;
+	bh=sdaBOwn52S1t4cpVErhtLRjq5hEn6c+ooNX25FQ8iqs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W5QvBY7Yeed/QPMuvaXUV5a+6N2EBl6iamROjBIniQBmZvCdv000tMvcL3czuLjQ8
+	 bW9Bf8xP5sBl3bi8vBe6Ntuy9Xhe4lH/e8TbfWIlj143czCP/NwnZlDcAK9le/A+Tv
+	 ray78dSd9+TF+O2Kxl7kUPAtC4HhUPU+V/KHFT7iaRGCvECCBhjErMjceQBeRCStQB
+	 bdD9FhV3wTEqd8n1B2uDmv40MCEv6xm/3QvbUiL3gdcepM+acxj6+2aYkIyZqqutBT
+	 2C0errB61kc+7ckkTOB0+ikA22PPnOJxa0JSo5BAz+toQ+atLoNUsWTVxCj7E4Xb3E
+	 7angkRYOcqhhw==
+Message-ID: <sashiko-outbox-244721@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: ibmphp: Free the EBDA controller table descriptor
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haoxiang Li" <haoxiang_li2024@163.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261202024546.3928930-1-haoxiang_li2024@163.com>
+References: <20261202024546.3928930-1-haoxiang_li2024@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 02:48:30 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,42 +58,19 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgA3uXFghg9ryXilJQ--.17102S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKF48tr4DtFW8JF1fCFy7trb_yoWfuwbE9w
-	1UKF48Aa17JF4DKr45tF4rXryfCayrXrn2ga4IqF9xAayIqa13AasFkr98Cr1xCw4UXFn5
-	ZwnrtFyY9ry7ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUjZqXPUUUUU==
-X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7QJYxmsPhmKn+gAA3s
 
-ibmphp_access_ebda() allocates a controller table descriptor that
-is retained for the controller count during driver operation.
-However, neither the initialization failure path nor the module
-exit path frees the descriptor.
+> ibmphp_access_ebda() allocates a controller table descriptor that
+> is retained for the controller count during driver operation.
+> However, neither the initialization failure path nor the module
+> exit path frees the descriptor.
+>=20
+> Free the descriptor in ibmphp_free_ebda_hpc_queue(), which is
+> called on both initialization failure and module exit.
+>=20
+> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 
-Free the descriptor in ibmphp_free_ebda_hpc_queue(), which is
-called on both initialization failure and module exit.
+Sashiko has reviewed this patch and found no issues.
 
-Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
----
- drivers/pci/hotplug/ibmphp_ebda.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/pci/hotplug/ibmphp_ebda.c b/drivers/pci/hotplug/ibmphp_ebda.c
-index c1939b88e75b..2d728f58c05c 100644
---- a/drivers/pci/hotplug/ibmphp_ebda.c
-+++ b/drivers/pci/hotplug/ibmphp_ebda.c
-@@ -1053,6 +1053,9 @@ void ibmphp_free_ebda_hpc_queue(void)
- 		}
- 		free_ebda_hpc(controller);
- 	}
-+
-+	kfree(hpc_list_ptr);
-+	hpc_list_ptr = NULL;
- }
- 
- void ibmphp_free_ebda_pci_rsrc_queue(void)
--- 
-2.25.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202024546.3928=
+930-1-haoxiang_li2024@163.com?part=3D1
