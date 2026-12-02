@@ -1,100 +1,165 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229349;
-	b=Y2KDV02uuA3rJF3GlTpKB6T/M2BDTHDXx7fSPCMiw7VDqK85356aFpzrQ++TfBTEp+dO
-	 5+B0m5d9xm+k7aEiAczmYskyCQOvjZfn6P3e4zEHptoRucPu0dfSvTAeTQcZckLKk/6if
-	 7NZOhmxr1VaYKPJrE525WL+LSuCuMfjQX6pTaRElC4T3nBp3ay7paLxsLCX7DkZQ2572+
-	 lV4u2nx8duwhiRujMc2sHQiYmeCLHy9mdg0mUVqtBt4vGqafWVxXjiUUxhi3F96AHiQpk
-	 +UtRnwEdOScePkhmFCKChrD2mEIuWnp5pRIxNahELzcVBZAmlwE9qgky7FHHgR/IpRA==
+	t=1796229750;
+	b=Jo1NWWpx3+dFgI6wh2ZgUTBMy4dK6QiyfFVVEIgPnSLww9qXBanUIGHRfqRV8QROxb4t
+	 f0bHbDmX2XjUh1Q3sPIvxLbRCUVD7pKozV6d9PjvwxzqPpHif4wtHopk0PrIB1EZfMb9f
+	 VnXa6s6WHzS4jKdWlGSHYpfHxmm+7ETXyUTvrpVasYVM7YzTHj87CY9xXlbyRl5Nh0hLo
+	 +LZ45Wit9q8u3yOwArXdabI6my970VGnDDzfeGy+LhM6jiXlDrLfo5qjW65v+kPrlkks4
+	 elPaQ7kGgHaw0Fh3qQNGdfDqfBDVy8F+tYWbc7SOIJ2OlggAoH39661QJ82yzAt8EaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=L4bkTcP+py0CVeLVYis8v3rlgolqfuTD9dq3uagN4TY=;
-	b=CFfpzlZWj6jAu98vyuFrD4ODJ+eJ9Hgheh74Cud+QTxAeYIVk/EVPQlHwLKIUxjwMQHv
-	 LhMGByRuWNN03LCxvXqwjIkfYWbySRZ9axKdAC6z5sXb70MgMP4COXk5jRS3ZWWTQBbMC
-	 e+WznDq6BQJXl9iDM0YJVRo5J0vslxzd5XHvMKxDlEHSE2DM0yET1YMjHvDuFO4MlRnhb
-	 EuHViEBq8VxC91i31lpm63Z2rXt27i+3MgrkjGYp6KcvZvt3xCG1+TUvyO3F4zhUg1m6O
-	 Cnyb4bVGTmZO8lKwEUiMaUXhNErgEpHsjuxNnxyb+VP0NzqfwQtA57A2XZXUrgvIwfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229750;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=p5CnlUsjQccbdPtPFCb6iJyEGniXxUYawBhgUutI01rSPCgCRkK5q91qU93ZQucU5owm
+	 RqR9PoO4Cq/iCaoDLi+JPyBIFQI7C9hKt/cjbExImPTzoN+kn8IRQEssvlI79GKXqlh0E
+	 OV1EbYmw/O35KCaD0sYKAWvEJtdfcyrzEA7fWO9Ko6fM6ETzjBt/JtXiFbE43oFU06Eso
+	 GSp76QAmQJG/3LGGEYagbMg8pgzdb5IEBlm4vBaFO8ZYdzczY9k33IdqpFgNtlK5W6QCM
+	 //tbosm6q1ngJsJA0qHN79mwoO0WUs/WzcwAokZIGbCE14WuJPfMLsNB7rEJvsiJsww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wop2NZyB;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49B9606A32C
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 16:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D49B9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C626606A322;
+	Wed,  2 Dec 2026 16:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C626606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wop2NZyB
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c337edfeso1656793eec.1
-        for <linux-pci@vger.kernel.org>; Wed, 02 Dec 2026 08:35:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229348; x=1796834148; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L4bkTcP+py0CVeLVYis8v3rlgolqfuTD9dq3uagN4TY=;
-        b=Wop2NZyBdXVIrrKqjBmMs9tpniS00ZAWOPPOf7UF9n2pqUu2NbxKLwjpYcQjpW3VCj
-         bLbwAl9Rh2rCCer5GhqCPMDWpn6j9/ddx4w7HkTeuldzQcEUiaGWFiVfTVnW08FZcQLi
-         iRsCfu+XEWIksk40Id2HAOK//pQJR2HSsXBicZGdDY+4Gm61HqMWOhtlv+WD1SjMAPiA
-         C4kkZ79mwI5HyqObQdV1UZPdh8GSrU9pwhHRubn3B+CPFHi09qqvHEKHuym7M0QgtKIl
-         r3KTJTQX7pPd4mWujmhs0hkx0oI1WO1k4mpma+31NjLHLLeAjXOW/fQK+BKwW2nKuztC
-         JSFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229348; x=1796834148;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L4bkTcP+py0CVeLVYis8v3rlgolqfuTD9dq3uagN4TY=;
-        b=vLnt4QP2s+tLk1+1bFY9QkIYAJAKhDmnATF5h8PRf7WkeoHVI8nCOL/VHwcYJhfMbl
-         XKNGnBdykd6vVerk6igQBCD8kdK92nPHbiIS5sVuT7VC1pJgTKIw6M9CfPBNSDYhY35s
-         cLYaqbnFOZE9uzkI2oInPtNIDytdPtmFRqJpHeB2oshLzAK97Ud3AGGuTqdqojj5q1tg
-         SIGw/zVQYatVTXHKK9itAFZ7jR5RaPM9ZfnGcVpqxYm8lfbCTZXJc7376eOEbYfZZDzy
-         U/Dsh4hg6a/W7VDZP9Z9VVdpf1GoO1aZyAl42VMFoV0KZpfREMKUF0siSNuvCyzpwz6r
-         rwGw==
-X-Forwarded-Encrypted: i=1; AL+hErGXdoN/9apKonS+vqJIBfGcUFaILHkQ0xGMXo8ihIE9I6cMWl6pnQn0c+MSoW5us6MttY4hSYcRGR8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9kKyeOn8iIou3ZSjfAaUXa2KiDv9k0MbveKD/PnNavpZQsqNRn
-	CjqSwdkhlcDegIAM/xyHRVAXUYCbTuCOesm+ZwjDjC43dIvlLvkakO1Z
-X-Gm-Gg: AZFdTZfaiZ7+rNdCq92+I6DHqJIlB4Bf8Omd7bXdiUQEMa4gqxTarP+TNCWWuQdCN3q
-	M1yliF2iS2h0W02Tzws9Lz/sJyMYZFCyDxb1niVIa+GnZMPolSKmmlNVd9y9ojouXJ6uykTf1a6
-	xaoggOnqIJSAJZS7LQKpQ+ES5kvea72pDNXhwwczJ7gr405Mwm+yqUsycSLoYn3bWKfFeU/h8PJ
-	/iBU14M0ixwNt6ekvn/tq/Hp2enEkBLfdIU7RLRLanmruJddv7TzIWQakV26ZSLRT8ZylnEzN5I
-	o8gFTf8VIbyzdanmdWwvnyqmNYDhRPZmQWPePiE7BkFg7GFYiUaHA6Aq4Ki6ENr7nIxZPIbPpT/
-	YaTJpRotgbdoxV6ortl5dwpmwAjFVAZJmywCNGdpEO65C/+/FUU9xI/6RmQaYZnPCgWGlrq4hPZ
-	CqA0ZjG1ulwPwT1rTRZpxr/+12hLVmQI2MRug7LFaOJPpx+ER4ZhyJgsLcUw0LqrXvHggJ+Oomg
-	/wpi77hytI/tI/bmJTogy1DTQYQD3HUc0p2s5NR2hX6J5iqOHbBrOBWCncbXgqeCCn90YTxh2Ze
-	Njt9Qv+uYt9V9TcqXWWYimARofK2CY0hzfaccrTyagpfKWhruZu1BFgrDOW7dhlhuseRyK4taGb
-	ZjYgNIcXXXaXTDrpd64vC8KsEAyOQtDH2AHtZZ5ugsfY7jwi4TKr9MmyHmb6MJohKOfPeele9IY
-	c0Z2KPwgQmV0o1ZoQWnmF5jEVaOVsvPVqGEF9ZPfmBtXbj8A4+z+ZSmF4m3JM3mF2Mf/oqKjWFP
-	A==
-X-Received: by 2002:a05:7300:1c24:b0:384:a0cb:a6d0 with SMTP id 5a478bee46e88-3856de58f7fmr66022324eec.1.1796229347599;
-        Wed, 02 Dec 2026 08:35:47 -0800 (PST)
-Received: from cachyos-aura ([2409:40f3:1401:f75f:3f:38d6:378a:6978])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm43206725eec.12.2026.12.02.08.35.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 08:35:47 -0800 (PST)
-From: Navon John Lukose <navonjohnlukose@gmail.com>
-To: Noemi Calonego <noemicalonego@live.com>
-Cc: Nika Krasnova <nika@nikableh.moe>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 6D6EC2045C;
+	Wed,  2 Dec 2026 16:42:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
+	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
+	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796229746;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
+	wBJ6v6OeZ+2uuZAw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=JRy129g7;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=1BnnpanJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
+	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
+	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796229746;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
+	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
+	wBJ6v6OeZ+2uuZAw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CB76B13505;
+	Wed,  2 Dec 2026 16:42:24 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id teo+KHBKEGuLbAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:42:24 +0000
+Date: Wed, 02 Dec 2026 17:42:24 +0100
+Message-ID: <8733sfws5r.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/PCI: Disable D3cold on Intel BE200 Wi-Fi on Lenovo IdeaPad Pro 5 14IAH10
-Date: Wed,  2 Dec 2026 22:05:38 +0530
-Message-ID: <20261202163538.56084-1-navonjohnlukose@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <DB9P251MB0572F7DD585DF4DF3D842F53C14C2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM>
-References: <20260722021321.68902-1-nika@nikableh.moe> <20261025145044.22228-1-navonjohnlukose@gmail.com> <DB9P251MB0572E2870CA997B8016F0E8DC14D2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM> <20261202060745.1395600-1-navonjohnlukose@gmail.com>  <DB9P251MB0572902832C0C070892362D3C14C2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM> <20261202145602.33664-1-navonjohnlukose@gmail.com> <DB9P251MB0572F7DD585DF4DF3D842F53C14C2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM>
+	iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 09/33] ALSA: usb-audio: Release interface claims when probe fails
+In-Reply-To: <20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
+References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
+	<20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -103,13 +168,88 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-11.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TAGGED_RCPT(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[linuxfoundation.org,kernel.org,gmail.com,lunn.ch,armlinux.org.uk,davemloft.net,redhat.com,sipsolutions.net,lwn.net,infradead.org,google.com,8bytes.org,amd.com,arm.com,linux.intel.com,holtmann.org,mediatek.com,mansr.com,rowland.harvard.edu,perex.cz,suse.com,linux-foundation.org,de.ibm.com,osdl.org,garzik.org,intel.com,acm.org,vger.kernel.org,lists.linux.dev,suse.de,ziepe.ca];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	RCPT_COUNT_GT_50(0.00)[60];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -11.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 6D6EC2045C
 
-On Wed, 2 Dec 2026 15:00:14 +0000, Noemi Calonego wrote:
-> Would you be willing to review my SSDT diff to check whether the
-> implementation is correct and whether you see any potential issues?
+On Tue, 24 Nov 2026 10:43:40 +0100,
+Leon Romanovsky wrote:
+> 
+> From: Leon Romanovsky <leonro@nvidia.com>
+> 
+> If the first control-interface probe fails after claiming streaming or
+> MIDI interfaces, freeing the card leaves those claims behind. Module
+> unload can then race with registration of the claimed interfaces and
+> leave dangling driver pointers.
+> 
+> Release auxiliary claims when discarding a newly created card. Preserve
+> them when a failed secondary probe leaves an existing card in use.
+> 
+> Fixes: 9ad3d6ccf5ee ("[PATCH] USB: Remove USB private semaphore")
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-Sure, send it over and I'll take a look later.
+Reviewed-by: Takashi Iwai <tiwai@suse.de>
 
-Navon
+
+thanks,
+
+Takashi
+
+
+> ---
+>  sound/usb/card.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/sound/usb/card.c b/sound/usb/card.c
+> index 59979b793fe91..56ebdd61f72e7 100644
+> --- a/sound/usb/card.c
+> +++ b/sound/usb/card.c
+> @@ -1090,6 +1090,13 @@ static int usb_audio_probe(struct usb_interface *intf,
+>  		atomic_dec(&chip->active);
+>  		if (!chip->num_interfaces) {
+>  			usb_audio_disconnect_components(chip);
+> +			for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
+> +				struct usb_interface *iface = dev->actconfig->interface[i];
+> +
+> +				if (iface->dev.driver == &usb_audio_driver.driver &&
+> +				    usb_get_intfdata(iface) == USB_AUDIO_IFACE_UNUSED)
+> +					usb_driver_release_interface(&usb_audio_driver, iface);
+> +			}
+>  			snd_card_free(chip->card);
+>  		}
+>  	}
+> 
+> -- 
+> 2.56.1
+> 
