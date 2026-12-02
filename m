@@ -1,32 +1,32 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209120;
-	b=gWdp0GN8wDY5MNc0BM2x+4GjxVpWNGVujaVvhsQTfvPRIvxVJNMtLDPMjmrmyXNQS2Yg
-	 BO+/yiTG23iKLm7wPLJJNz9enm3Y1i6Ow/qqQ7yP0lF3yaNFh1TLLFTWDi5KKe3wl7kI6
-	 129VHdbwcZZWcRpDbDmenREf4KfKSfVxLTx3K9PJ7PqC1Go1sizGaNOIuCbhd14S/Sjph
-	 gHskzcOofYgnXWmSUDpVYHzFfsy36Rt5EhlrCqzpLXxLyfOF5hDDLz81PdS5qpSDCNmTi
-	 huKa+/Y12z9dDCMEwpF3gMlXtvCnb8qFwmYa2xSQ5dWj7fWWdtl3MZ5N3CJmSRVXu0g==
+	t=1796209688;
+	b=HPORe/RQHGd20DyWvcbtMk8h1yC6JGDE1pQUnvJ6GHjhbQP3iIw+d2BHOK9qvkz9bAU+
+	 kLTxn6qIsDhTyi6LbuqxkXeDmp6GPxXuwAjmAxRHXW4xOFIEv5A/OXp1Ju3FcEQ76744t
+	 1X3IgQ+QgKamSI+1bu2fRubR0Ty+2V1nxOyKjXBN3NT4toCVnrc/Bpevl27Sg9unul/uM
+	 h1lKbs8qxNgiy3jvh1fsba4Yu8GFe/TA1K0OBr9wMn9U7sA0R9ZrSqb2vl5ZP2cFsxW3r
+	 HhMG9iup/pTYeKDQRgWAXFME4gjO03gqOUixNnEPXbl3hzv1WXF7jpPMCLnwufmStbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209688;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HW0Lm/8DLsgYfY/x7HR7x8rwLPVBy8mZKhvMaaDCV6M=;
-	b=azWgZ9beRW/aoCuovoYVmz3iICKs277zs0ECYq5tH16W+spq5Su1rmeer/wTgmPtU0u7
-	 PPk0CgFVgdSfRq11/ejTzuzFlyt3DZDXR5yEBEmRlOLpOXnP072BOua5YroqFwc/7PTcc
-	 L464g22NmmE++bsNFkZK/f6ZXUNtaiFdiHV22kghT0B2dGNvwEtcso780O676BhLISV1D
-	 QvfwuL5D5m6aEPZrgAfInlqA6JzqP8X5jq4nt2E4Sc11KmJSFziqYlng5G9cTKcT2RZQ9
-	 4yIXU1Ve1MaVWwMoyxCIWik7uh1e9FpSGuW8DWPl57LWIYANzT4isFhpDjreXgx/adQ==
+	bh=HR5ALnRxqTlzzFkIinh+GtkDGy+DK5QH65p2xonWM1E=;
+	b=4JGD5zWQG76z4C/jZRtLFNOnpVXviA4Wgamk9NlKxWg1BGJw3CeplHycHi3sWX7ebtsJ
+	 IIU2kZZxECfKHbg5KRAe9Gn1cRlBmlFZQzwsbcoM8v5T/f2x7Gv5rO8o+8QUtf4RT5p4a
+	 BWvv1dFhHmMifw7bd5rzup9Lj2sxJ+aLow0Nojt/MJdw0S+CxAlArwTUabY2VTGk4QAJz
+	 sEIObdVybctaKO2YXGtz9KE7kB1AwnmNvzNLx4+MBEH0UYuJMoMxdE0lU6x+IWd6iZbg6
+	 qDprJAD6tlq2TnRNdg4VCjwHgzChZR3O0W8Ryba8rKiB9vSOV894aI+iQCIM4AZc/6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=wunner.de;
 	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D0F606A31A;
-	Wed,  2 Dec 2026 10:58:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D0F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27655606A31A;
+	Wed,  2 Dec 2026 11:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27655606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
 Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
@@ -34,17 +34,28 @@ Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df
 	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
 	 client-signature ECDSA (secp384r1) client-digest SHA384)
 	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id D6CD3D51;
-	Wed, 02 Dec 2026 11:58:36 +0100 (CET)
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 6BD6B36E;
+	Wed, 02 Dec 2026 12:08:00 +0100 (CET)
 Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 9A5B260CFB50; Wed,  2 Dec 2026 11:58:36 +0100 (CET)
-Date: Wed, 2 Dec 2026 11:58:36 +0100
+	id 4AD5A6019046; Wed,  2 Dec 2026 12:08:00 +0100 (CET)
+Date: Wed, 2 Dec 2026 12:08:00 +0100
 From: Lukas Wunner <lukas@wunner.de>
-To: ChunAn Wu <an.wu@canonical.com>
-Cc: bhelgaas@google.com, linux-pci@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/AER: Keep ANFE masked on Dell Pro Precision 9 R2
-Message-ID: <aw_53Byl1bki8ekl@wunner.de>
-References: <20261202032740.123728-1-an.wu@canonical.com>
+To: Josh Triplett <josh@joshtriplett.org>
+Cc: Matthew Wilcox <willy@infradead.org>, Borislav Petkov <bp@alien8.de>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+	x86@kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] pci: Prefer MMCONFIG for all config space accesses if
+ available
+Message-ID: <aw_8EHLn5Et_C2ml@wunner.de>
+References: <4b37c09a330f78db0ac3265a9b8e278d1d7d6f1c.1796103197.git.josh@joshtriplett.org>
+ <aw9vbgMPcrTMU2Uh@casper.infradead.org>
+ <aw-_Znnqcrv53WKd@localhost>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -56,64 +67,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202032740.123728-1-an.wu@canonical.com>
+In-Reply-To: <aw-_Znnqcrv53WKd@localhost>
 
-On Wed, Dec 02, 2026 at 11:27:40AM +0800, ChunAn Wu wrote:
-> Since commit eddba19b8b5f ("PCI/AER: Support Advisory Non-Fatal
-> Errors"), pci_aer_init() unmasks Advisory Non-Fatal Errors (ANFE) on
-> devices with native AER.
+On Tue, Dec 01, 2026 at 10:49:10PM -0800, Josh Triplett wrote:
+> On Wed, Dec 02, 2026 at 01:07:58AM +0000, Matthew Wilcox wrote:
+> > On Mon, Nov 30, 2026 at 09:35:51PM -0800, Josh Triplett wrote:
+> > > Even when MMCONFIG is available, PCIe currently defaults to IO-based
+> > > accesses for the first 256 bytes of config space.
+> > 
+> > Yes; did we fail to document why?  It's been 20 years since I looked at
+> > it, but there was always funkiness on Intel systems when the MMCONFIG
+> > regin aliased the builtin GFX BAR, which happens during BAR sizing.
+> > I recall we tried a lot of different things, and just gave up on
+> > MMCONFIG for the low 256 bytes.
 > 
-> On the Dell Pro Precision 9 R2 PW9R2275, enumeration reads absent devices
-> behind some bridges, such as the PLDA PCIe-to-PCI bridge in front of the
-> BMC VGA device and the PCIe switch in front of an AMD GPU.  The bridge
-> returns a UR completion and, with ANFE unmasked, also signals the error
-> through Firmware First.  The firmware reports it as a fatal error even
-> though the hardware severity is non-fatal (bit 20 of the Uncorrectable
-> Error Severity register is clear).
-[...]
-> - Tested on Dell Pro Precision 9 R2 PW9R2275 (BIOS 0.0.8): no GHES
->   fatal records, and both amdgpu and mgag200 probe.
+> On which systems, specifically? We have systems with a lot more devices
+> than we did 20 years ago, and accessing them via IO and a lock is a
+> bottleneck. I'd be happy to either extend the denylist (if you can
+> characterize the systems where it was a problem) or if we *have* to, we
+> can make it a broad allowlist.
 
-That's a brand new machine with the latest "Granite Rapids" Xeon CPU.
-The BIOS version looks like it's still in beta.
-
-Isn't there a newer BIOS available from Dell?  Do you have an FAE or
-other contact there whom you could ask for the BIOS to be fixed?
-
-Usually quirks are only accepted if there's no newer, fixed BIOS available
-and the vendor is never going to provide one.
-
-> +++ b/drivers/pci/quirks.c
-
-This would better fit in arch/x86/pci/fixup.c so that's it's not compiled
-on other arches that don't need it.  Also it should be #ifdef'ed to
-CONFIG_PCIEAER.
-
-> +static void quirk_dmi_no_aer_anfe(struct pci_dev *dev)
-> +{
-> +	static int dmi_matched = -1;
-> +
-> +	if (dmi_matched < 0)
-> +		dmi_matched = dmi_check_system(no_aer_anfe_dmi_table) ? 1 : 0;
-> +
-> +	if (dmi_matched)
-> +		dev->no_aer_anfe = 1;
-> +}
-
-Why not simply:
-
-	if (dmi_check_system(no_aer_anfe_dmi_table))
-		dev->no_aer_anfe = 1;
-
-?
-
-> +DECLARE_PCI_FIXUP_EARLY(PCI_ANY_ID, PCI_ANY_ID, quirk_dmi_no_aer_anfe);
-
-Applying this to all devices is pretty heavy-handed:  It means a DMI check
-is performed for *every* PCI device on *every* x86 machine.  It would be
-better to constrain it to the Vendor/Device IDs that actually need it.
-
-But again, if Dell can provide a fixed BIOS that would be even better.
+pci_bridge_d3_possible() (in drivers/pci/pci.c) checks for
+"dmi_get_bios_year() >= 2015" when deciding whether to allow
+D3hot on PCIe ports.  I suggest using a similar cut-off for
+an enabled-by-default MMCONFIG.
 
 Thanks,
 
