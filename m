@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239237;
-	b=dbr1K+r7odWrHO2NK3LHJUCTLalpjzlzVE18I0aEhvZXqmm5TVmmEOsyWx9f9ZRQwIDd
-	 W/yOR4LBexLNGeHYXq7omoFEouH98bmgqOmLnwSlh2VgGrv8CT+nlOEfkZIT6tTLJo5zx
-	 WIHEaL9e/bGgW4UfhNBcaGhE1sz9rEsTbk1aqTYkdVtnjrU/myzc3oBaMrz0mDxRO2hms
-	 LIBtx+rt9fniFxxS0EOhnouQCZZlqGkjOqax2tQgn8qWwI1fwurm3GVIZqF4Tq/dzpkiF
-	 y7vmoD88OlHy+Mhyj6JnjD+t4ZDWnYl5UtK913ovuogk3SQlgoj2bC1SgJkLln3h++w==
+	t=1796240609;
+	b=ycz+d54TSnKPXDyIWCq79FRNU6PPlGhoVcTICCfOoiQpytjQm2eSdBgqvfa7iGAWU9Rl
+	 WWMnbP+7SOITsXogNeKf+zgr+R7erdE6FQgvYtVRwjxSJfZUNcvCXUAHdwYhlSGDLVq4Z
+	 RYAIzpxLdsdNAbrWLFbnnhb2PhYsDImLJuvguylmJCgkybQG7Rvv97IXhc1ngLmqR+OA1
+	 pOuh+pakVjf+jSfYc0zDsU0WwsoALMkP7LN+VP/p4PTwLWpHVYmdKVQM+uRO1/S6o9zDD
+	 Fmmoln1dhigmG4DRqfPalbPd9gHFlkb0fvKl3mjoZNOgiKjkoUn5xgenMe2r3WfYLCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240609;
 	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
 	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
 	 In-Reply-To;
-	bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
-	b=A21GuubqqFX+N2K3oK+iE8au5E7QLR7R1peVhdsUYZquAyhgMz88sI5ofj/FkZyJTCPt
-	 gMCUeX1Q3agudXn+ynIcncZ0hvmyVHm0PlS6AZB04CKp1VWu7wimtF6aKW8BK8B6LzT4w
-	 JcKZEW9L0tPzytnOBb5AiLAlr0q8w28K8Zhtxmwzd7eaC3c82ScCDMjqf5HfH5ezKuPad
-	 IXR74rIoMDzFYAeanCuIh/lj3IQuLJirf9OxShpdRyJ8Teeis3ZMkj8T+pyeR16laYP91
-	 z1Q24aYKzuSoCAvtyKR1c9UN6j0jNiEP0FSaLZBKDf3992ps5R7PIM0n/98zYG16EXA==
+	bh=8q5ZcRPPxjSQ83dRF/Iwuay7wxqGRGMHIXLzO0vg8e4=;
+	b=RQas27EnhjLl774ztY7fxtdh4wITa2Y3kTeQCIut7+UEGTP4PYs6JFO0xWlgQUVtt1b0
+	 dm8v/hUWahBrX2BFDufXVY8Fxs/hysmJfD4G+V84Ofo/lZ9UNmgifZC0spvPlfO+MAjaP
+	 DI5tCGfLtfVMPkcdEPKZybJ0C1W4Gxd0iltlL0goYiShOrSJCPyNCSvqkHeZyf6JEoVzr
+	 jPKH9YQuUCz5J4bKEuwPM+BW34gwDYL19VjlTLS5dquUSpp8GUev4LF253ba4zeYrl4oY
+	 GA95EB3GOGUZ6ZR1vLxrr26EM5xkQnTI4sKnkxeEzi7qFWMFXIqN+T2dyo0NjQXdy4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIhEPkFG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImeHZOdr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBCE606A322;
-	Wed,  2 Dec 2026 19:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A4C606A322;
+	Wed,  2 Dec 2026 19:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIhEPkFG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81261F00893;
-	Wed,  2 Dec 2026 19:20:27 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImeHZOdr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC5251F000C1;
+	Wed,  2 Dec 2026 19:43:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239236;
-	bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
+	s=k20260515; t=1796240608;
+	bh=8q5ZcRPPxjSQ83dRF/Iwuay7wxqGRGMHIXLzO0vg8e4=;
 	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=cIhEPkFGgLgGzhkGpKDRtvpbIAImoFQ0c96F2+j635tutbuFujFcDahH4xX5jD90t
-	 IFjFYXhmX+jS0XVJOwnLgQWYx28zBUjcsjxQV66l2RleY/YznDkdPlXeSkWSHpC4ct
-	 KhE97xdlkdqjhDR8IXhAaHaAnae3MMF9ovhWK12kYRxfS8zYR4UB9W5zRzyn5QUVEw
-	 +OP15nRi73hRraVkiHKiAA/UJbJdK2JMVoo//loN/aw9rK5RUr+F9qNaQ9yQvF/qoH
-	 knbk/825sxBvphDxwRVA9BtjLmsYzxPSETA4qyoFdmb9qQnKBl6WIbSw4vavblrqH/
-	 VNuRfNf4WGq0A==
+	b=ImeHZOdrdX4k7K06I1yDu+69aiKEIOtNZVTSxE94upWIrz0dqD9loGMCiAkCfvlc6
+	 nz0OplM3z6QO0fLodTgCFFowCMcph4cmiIQF252fGtAXCO40pWyMYWKRDga3YUJ//4
+	 TtTD/EMAp3Sbu7jkADDXAXgG/JKhDueuvX3M8PgDc6j0Cg0EdRbwFCbwpts/56lYiU
+	 yAcPy6E5X0DVLMl2zVNCWDP69ZgYROatrLwwOjbxQphSArIYIKf+mXioPVOWC3fM2T
+	 nYqB4PhMbsr4G+CGlCSoqGCDiJ+5/g074/GBeQD+TB3qr2mc3T53AxGOptD/FVNM4M
+	 4ODiUNd7YNLbw==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 20:20:26 +0100
-Message-Id: <DNAHNWO9L664.W4Y7XWZAVPOS@kernel.org>
+Date: Wed, 02 Dec 2026 20:43:18 +0100
+Message-Id: <DNAI5F6XWB5A.2O96MY414QORZ@kernel.org>
 Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
 Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
  <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
@@ -77,62 +77,22 @@ From: "Danilo Krummrich" <dakr@kernel.org>
 References: <20261127224928.1511382-1-xinmengs@nvidia.com>
  <20261127224928.1511382-2-xinmengs@nvidia.com>
  <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+ <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
+ <DNAGVAA2FOQ9.2YUR6RCA7UZM5@garyguo.net>
+In-Reply-To: <DNAGVAA2FOQ9.2YUR6RCA7UZM5@garyguo.net>
 
-On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
->> +/// The context in which a VFIO device reference is valid.
->> +///
->> +/// Callback views can only be borrowed from the corresponding VFIO tra=
-mpoline.
->> +/// They cannot be refcounted or shared across threads.
->> +pub trait DeviceContext: private::Sealed {}
->> +
->> +/// A callback context in which VFIO keeps the device open.
->> +///
->> +/// Registration data and open data are available throughout such a cal=
-lback.
->> +pub trait IoContext: DeviceContext {}
->> +
->> +/// An ordinary device reference, without callback-specific operations.
->> +pub struct Normal;
->> +
->> +/// The device is undergoing its exclusive first-open callback.
->> +pub struct Open;
->> +
->> +/// The device is borrowed for a VFIO ioctl callback on the current thr=
-ead.
->> +pub struct Ioctl;
->> +
->> +/// The device is borrowed for a VFIO read callback on the current thre=
-ad.
->> +pub struct Read;
->> +
->> +/// The device is borrowed for a VFIO write callback on the current thr=
-ead.
->> +pub struct Write;
->> +
->> +/// The device is borrowed for a VFIO mmap callback on the current thre=
-ad.
->> +pub struct Mmap;
->> +
->> +/// The device is borrowed for a VFIO region-info callback on the curre=
-nt thread.
->> +pub struct GetRegionInfo;
->
-> That's a lot of type states. It looks like all of these are only used to =
-ensure
-> only corresponding vfio_pci_core callbacks can be delegated to. Are these=
- really
-> needed for soundness? I can understand that the `Open` one might be neede=
-d, but
-> the rest might be mergeable?
+On Wed Dec 2, 2026 at 7:43 PM CET, Gary Guo wrote:
+> So there's no need to actually do read/write at arbitrary position? The e=
+xisting
+> helpers added feel like it's needed.
 
-I think Read / Write and Ioctl / GetRegionInfo are technically mergeable wi=
-thout
-introducing soundness holes.
+Access at a specific offset is needed, but forward traversal suffices. We d=
+on't
+need an arbitrary-position API.
 
-However, core_write() makes no sense as delegation from read() and vice ver=
-sa.
-It also makes no sense to call core_ioctl() from get_region_info(), so I'd =
-keep
-them separate.
+> But if vfio can work with the diff above that you have, I think that's
+> reasonable addition to unblock the series (with `#[inline]` added, that i=
+s).
+
+I did check nova-vgpu and the existing C drivers and I think this should be
+sufficient, yes.
