@@ -1,99 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251859;
-	b=I2Cl3YVKfAleo/Js+QvLUvvHBYvtiTeA+HZ33y7HK7Jn6gaARgkcSEA9tvxcY+6yan6K
-	 WRtHwDsFbPy3hpsP/nkftNTUwtysDmlGm+PBo6P3RZzpG1n3ni2U3FWF5J3qA9Qhl975E
-	 UvsygZl2jmFC/nVPRtwDuu8Peez+cWjEHVPp7DY/T7ZVf5xzQtlji+SXo9tec2xPb+2hY
-	 FmP9ctBBVIHySFvLiP8smBcSYD7TBhXtxIuiKEE3IdR9xqsH6EO5TPe6paMI2+Axvw13u
-	 7N3xM2/fs0jqr90Z6oPqQ8TR0Te5K/Yqr+YYAhdKkLVH1y4uc8UHbp/yzJLwNeg0t7A==
+	t=1796253946;
+	b=cg4CCU2zGi88pGhNwq4NQ9AX/bBBT/PjGFAdRbaPePJvuLQjYiW2JrjwktoXLFB+RCvs
+	 BJlHXpldyy81HMte8hiE9kTR+nupTor8NC5k8IY4ojJNRkGcyoj+rMDJGX1cykpYi+gUi
+	 QJ+nbd4WefzfxOYIusR2M16hnu1C8ohRP9TyEUHQFPeEYoniHI7GK2bAytO5WNOAOUHpI
+	 2OW3+CP8KeeHzO6U5bXvM4SfZ7erZZxtXiJH5+4nET7MpioCO+Gs7mseyleKMdorp2xE7
+	 khHUJf/by46u/fs+Js0veT6zHpm6fPRQLe8NS9xekRLlL7/d1xNJ/pJo+biKUNi6Hmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251859;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
-	b=It0fvA87ukOCQ6VT6oBQiL0ZDh9S5CpnI/cUF4Wgs42sCGPEEe48ar9kgcFF6HVmoJgI
-	 YEj52CxliYgyqJBr5MU9HQ+rtLMXLZ36VrNZvbtpCa9lNcEdLH0Z517fC+r3ySWcJr0NC
-	 bw8Pl00RpyXlqJpTYtXZl+0UL7srkxVbK2lG1qZ3HpTuLAcq/S+0mrS9QmfQ5U5Vep63f
-	 9ePxWTGecdrNrau32Qj9P78ZxgAuIwaS+U9vzmUbk/pZ+P3k7yjFvcTUejui1pUR0piG5
-	 ypmVFEwlEzqRMk7dD3TenIJkrdtL9Tu95bpfRo+EMnzTkPR2H0vsZaIIshxgDJeIHpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253946;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=3kP31x6MhPA4/UQHKW3RdgtlKLrxCwg6yke+07uzrtk=;
+	b=aBZkvAvrIbcISaBury6W4yfQQ4C047SGgMiC1IJSl9LybwivYbMOI3/PXR6t/BiTT37a
+	 WAPAdEJ7ls3qH73GBVIwY8du6yfEexD+5DFIUeaKAR+NzfXu98ROfCQbdeVGs0GvIpE0K
+	 /qrhTipwucyN3QGngEGPu6O9d/dykhFJniadqEwjYBpafi6O5fZ4m5shXA4LlleDsGKRp
+	 zYBuvrXMsWzZilTloHXqXvC3ndJlhyXj17OxNDK9Z9XXlzD94SAS3KU4YNKhXCnhfbe+b
+	 etkh0jkgy41+u+i90icV3F+cTUCpxlrxKLxrYM6Nf4wzfA2SWGmzwxIAqu01Evaq99A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIkhYqWJ;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4cHCjvJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B99C606A32D
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 22:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B99C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5120A606A334;
+	Wed,  2 Dec 2026 23:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIkhYqWJ
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so2019915e9.0
-        for <linux-pci@vger.kernel.org>; Wed, 02 Dec 2026 14:50:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796251857; x=1796856657; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
-        b=eIkhYqWJc/e1is3KFOFXjg11S3ADBkOKoJ90aqpesXLvtyI6ZgpZaD42daC+Mo4CGi
-         r/UQHuFNJo0Tn/BHXypu9cZnG4mcfA0eu4WbU7lA66dqeCB0FImhG26oFnEsJMfwPOcc
-         1U66OmYpkR/RDFUBOTIi3+vtUklYx+eOAA4SZNfoT2n6uXoxrTj92SPwwnLwgMtx+BIe
-         VgZdvGQGKsrvHGDD31aMmldHjBM+DAOD8bf8LRIUo/Ln3czZ+IzI1DS4QGP5vfQTSLUR
-         idpO74PCDPVmYd6N3atIsrYORy6w75KJTcGa7Ell/rYneenOAFE1Q5EMfcgusPxzOdy8
-         /loA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796251857; x=1796856657;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
-        b=nJVwnUm7H7QWeL2nCVyikKIdns05m0Gf3DkRpHfz8K1h4+C8HZ+v7R75GARdg/ixLF
-         EhSAgOmeiJ1zqStWNX6BwPDg1DOHGw1WMb+u/ffFZYnsUmP0qeImM5ZUSEmgn98WQo3w
-         4fPGfzZMRcacQQ+fOTjyA0DHKOIxJz5sGEsCxBpsM6L2iUA9Q/7qrGjhPcu36Ge/+wd+
-         XbL+na4upZtCsVW8RAcR8q0UmJ0ZLfPj3c4HsWYjrNfWLa8PTSzXq4QFvjr/UJLQ96B7
-         Kkq1Ur/qyiUnHHnSXc9TYx0a2Msi3Ish9I+RaoBH2u4uPmGj80bXboFPRTGxH6/x9oBU
-         VvlQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/vnoUtE2Mi8FlvGn7T/sb13Y2fwssVdyfktdxdRE6sii58fvFVrlnkE8mk0OOVN9V3Kr95WmhO74=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+I4tgmueFE9tpOWcg5bqqGavHBj4b0xSuvssbPTDYYRsBn7s/L
-	20j2akZXGiZwN1kA0ew105man2b3DHp9eWhK3oQqrNExkjFZQyzv/8jZ
-X-Gm-Gg: AZFdTZeJPEZTqpLnT2XKaTpI0nDes0LiQ4MViI1jIZ/u7xhrCa3SZAQ5as8APniFhtU
-	625SRpVl3VvUDlx/oKJcoAAg7I/n9k9H1XjLuecV8CGX6+0MdowcM3JbaPqhvHzc3HiE4d6O+md
-	6WlYkQcJhKSwcNwj/AD3NAROGyIRlpFiin9JhqmdS723zYFuGbiiPmi5vOFplHWBYWzOxhefZ+s
-	kZddFr+U/EvR5U32plkai3CyBNoM7AzQJs6nAKhPJTC+gbZIvh8y/WkNLqASUYYmxeyfqgomgeZ
-	tiYpZy1VcIoqaiiLR856CaIP20/vXWTxPbhkOpatye+IoXxa7WENTVPtInuOzRLIzSg0USI9c7n
-	Wve2NB7hv6zDamevPxJDRGOavbHIHZIkF7SOTYC8DBtGX1+0r+6v6O/8K4sZ1hqcNXBZxAIqjBl
-	GqKfcWBDIZn3dpMgo133nFhLj3n5vXDbwFZz2cR927+Eu2T8k5kEH9cOeSAXl6XTlu9uNOOPyab
-	8mf6OcRrfsFzJM8CGC/jDfMuaSw+ZrD288Ia1QY0C+8JXWbjwiYGpAXJY+XReAO6Rtwa6V2yAne
-	/k3GkOFR/bNr6RupQ0IPJit77pX5elzJNwMCf4qBfpjCHlSWa/NHBkeo6rJYTilE
-X-Received: by 2002:a05:600c:19d1:b0:49e:65f2:db64 with SMTP id 5b1f17b1804b1-4bbe197221amr3073035e9.5.1796251856751;
-        Wed, 02 Dec 2026 14:50:56 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe007079fsm22041225e9.15.2026.12.02.14.50.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:50:56 -0800 (PST)
-Date: Wed, 2 Dec 2026 22:50:55 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Anthony Pighin <anthony.pighin@nokia.com>, Bjorn Helgaas
- <bhelgaas@google.com>, linux-pci@vger.kernel.org, x86@kernel.org,
- linux-kernel@vger.kernel.org, Yazen Ghannam <yazen.ghannam@amd.com>,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] x86/PCI: Work around AMD erratum #1146 on Family 17h
- root ports
-Message-ID: <20261202225055.4434ef2d@pumpkin>
-In-Reply-To: <e972b506-a4d4-484a-b92d-ec0b776d76dd@amd.com>
-References: <20261201041109.2656367-1-anthony.pighin@nokia.com>
-	<20261202170954.148541-1-anthony.pighin@nokia.com>
-	<e972b506-a4d4-484a-b92d-ec0b776d76dd@amd.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4cHCjvJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E221F000C1;
+	Wed,  2 Dec 2026 23:25:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796253945;
+	bh=3kP31x6MhPA4/UQHKW3RdgtlKLrxCwg6yke+07uzrtk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=A4cHCjvJWvDnmkMn5J0Jy32l0qSoYLjLcfDypnLUSdeaotC8i7gPVfYUO39Cto8YV
+	 orYQcYKUYrP28v7ddkkFVViY5pnpcKSzvXtos6oicJNRmStHI/YHCI1OYd7NfJ9IOW
+	 zFJEX4b+VvpogYfRNZnRGTUIdQEkJqTYJmjRVEyCGBfOLKTn5wQKiYemIdaGTkUCiT
+	 a9K/Nx1oZzShQ+MyNGcWtUtXl6bJwGE1HQ/Hp7mmpydW8IK0PXCMlUTGLEeVVdpdb2
+	 cTG2i2b41bL+hmBMOoJFdgUYvZ8PtRMhWArcqc326ZjzrZ7dQn82ovyPVclSD1Ydnc
+	 BV65r3ICOyv6w==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Han / =?utf-8?B?7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, jim2101024@gmail.com,
+ florian.fainelli@broadcom.com, lpieralisi@kernel.org,
+ kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com,
+ bcm-kernel-feedback-list@broadcom.com, robh@kernel.org,
+ linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Inochi
+ Amaoto <inochiama@gmail.com>
+Subject: Re: [PATCH] PCI: brcmstb: Reserve only the MSI vectors that are
+ handed out
+In-Reply-To: <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+Date: Thu, 03 Dec 2026 00:25:42 +0100
+Message-ID: <87jylrnu2x.ffs@fw13>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -103,108 +69,306 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On Wed, 2 Dec 2026 15:42:49 -0600
-Mario Limonciello <mario.limonciello@amd.com> wrote:
+On Tue, Dec 01 2026 at 19:43, Han wrote:
+> On Mon, Nov 30 2026, Thomas Gleixner wrote:
+> The KASAN slab-out-of-bounds read still triggers with the Nov 8 patch.
+> The Nov 8 patch does not touch msi_alloc_desc(). That function still
+> copies only nvec entries into desc->affinity (mainline
+> kernel/irq/msi.c:87):
 
-> On 12/2/26 11:09, Anthony Pighin wrote:
-> > AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
-> > "PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
-> > SysError register in the DPC Extended Capability has inverted enable
-> > bits, so its zero reset value enables System Error reporting of RP PIO
-> > errors on every root port, and the processor may mishandle such a System
-> > Error. No fix is planned. The documented workaround is to program bits
-> > [18:0] of the register to 0x7_0707.
-> > 
-> > With the register at zero, a config read to a root port whose link is
-> > down (e.g. after Link Disable or during an endpoint reset) completes
-> > with an RP PIO error that is escalated even when all RP PIO errors are
-> > masked. When that coincides with MMIO to an endpoint behind another root
-> > port of the same PCIe controller, the system takes a data fabric sync
-> > flood and resets. With the workaround, the same reads return all-ones
-> > and are logged by AER as Advisory Non-Fatal errors.
-> > 
-> > Apply the workaround on Family 17h Models 00h-0Fh to root ports that
-> > implement the DPC RP Extensions, at enumeration and on resume, since the
-> > DPC state saved across suspend does not include this register.
-> > 
-> > Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
-> > ---
-> > v2:
-> > - Move the quirk to arch/x86/pci/fixup.c and limit it to Family 17h
-> >    Models 00h-0Fh, the family we were able to test on. On a part without
-> >    the inverted register, writing 0x7_0707 would enable the escalation
-> >    rather than disable it.
-> > - Erratum #1146 also appears to affect Family 17h Models 30h-3Fh
-> >    (revision guide 56323), whose root ports are 1022:1483. That ID is
-> >    shared with parts the guide does not cover, and we have no way to test
-> >    them directly, so extending the quirk is left for future work.
-> > 
-> > v1: https://lore.kernel.org/r/20261201041109.2656367-1-anthony.pighin@nokia.com
-> > 
-> >   arch/x86/pci/fixup.c | 27 +++++++++++++++++++++++++++
-> >   1 file changed, 27 insertions(+)
-> > 
-> > diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-> > index 795d81c7a4de..c3d008e0032a 100644
-> > --- a/arch/x86/pci/fixup.c
-> > +++ b/arch/x86/pci/fixup.c
-> > @@ -1180,3 +1180,30 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
-> >   }
-> >   DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1502, quirk_tuxeo_rp_d3);
-> >   #endif /* CONFIG_SUSPEND */
-> > +
-> > +/*
-> > + * AMD erratum #1146 (Family 17h Models 00h-0Fh Revision Guide 55449). The
-> > + * DPC RP PIO SysError register has inverted enable bits, so its zero reset
-> > + * value escalates Root Port PIO errors to a System Error that the processor
-> > + * may mishandle. Write the documented value to disable the escalation.
-> > + */
-> > +static void quirk_amd_dpc_rp_pio_syserror(struct pci_dev *dev)
-> > +{
-> > +	u16 dpc, val;
-> > +
-> > +	if (boot_cpu_data.x86 != 0x17 || boot_cpu_data.x86_model > 0x0f)
-> > +		return;  
-> 
-> My current feeling is we don't need this check.  0x1453 should only be 
-> in this system.
-> 
-> > +
-> > +	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
-> > +	if (!dpc)
-> > +		return;
-> > +
-> > +	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
-> > +	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
-> > +		return;
-> > +
-> > +	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x00070707);
-> > +	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escalation\n");
-> > +}
-> > +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
-> > +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);  
-> 
-> Can you do a second commit that adds the other platform you identified 
-> from errata?  I would prefer they're separate so that in case there is a 
-> regression we can revert one without affecting both.
-> 
->  From what I can tell 0x1483 is used in a system besides 17h/30h, but I 
-> would expect this errata is technically tied to the PCI IP (NBIO) and 
-> the reuse in another system would mean this errata applies to that as well.
-> 
-> By doing a second commit we can at least clean up if that turns out to 
-> be a bad assumption.
-> 
+Indeed.
 
-Even if the workaround isn't actually applied, the list of devices it might
-apply to ought to be somewhere other than just in the email.
-At least that would give someone who hits the issue later a reasonable
-chance of deciding that the fix does affect their device.
-Otherwise the info just gets lost.
+> With the Nov 8 patch applied, __msi_domain_alloc_irqs() computes
+> nvec_aligned and passes it to __irq_domain_alloc_irqs() together with
+> desc->affinity:
+>
+>   unsigned int nvec_aligned = roundup_pow_of_two(desc->nvec_used);
+>   virq = __irq_domain_alloc_irqs(domain, -1, nvec_aligned,
+>
+> The affinity array built by irq_create_affinity_masks() now has
+> roundup_pow_of_two(nvec) entries, but desc->affinity holds only nvec
+> entries, and the allocation reads nvec_aligned entries from that copy.
 
-David
+Bah. Missed that detail.
+
+> A fix against mainline msi_alloc_desc() (the Nov 8 patch does not touch
+> this function, so it applies on top):
+>
+> This makes desc->affinity hold roundup_pow_of_two(nvec) entries,
+> matching what irq_create_affinity_masks() allocates for PCI/MSI with
+> the Nov 8 patch. It reads roundup_pow_of_two(nvec) entries from the
+> caller's array, so it relies on the caller passing an array of that
+> size - which the Nov 8 patch does for PCI/MSI.
+
+That's correct.
+
+> With the Nov 8 patch, the MSI core asks the parent domain for the
+> rounded-up count rather than the requested count. GICv2m reserves
+> exactly the count it is asked for, so a Multi-MSI device whose vector
+> count is not a power of two occupies more SPIs than before - 8 instead
+> of 5 for a device that requests 5. I don't know whether this will turn
+> into a real issue.
+
+That's intentional because there have been issues with quite some
+controllers which require the allocation to be power of two and then
+fall over the free() path freeing them one by one. If the core code
+enforces power of two then all the related workarounds can go away and
+new drivers won't need them.
+
+I agree that this prevents the underlying interrupt chip driver to
+squeeze some other bits into the unused areas.
+
+Your example: GICv2m has 987 vectors available for MSI, so you need a
+boat load of devices to even get near the limit. I seriously doubt that
+any of these gicv2m equipped systems have a chance to hit that.
+
+On vector space constraint platforms like x86 that's a non-issue because
+native unremapped mode does not support multi-MSI and in remapped mode
+the non-requested interrupts are not using a vector because the
+allocation only affects the remap table for that device and that has to
+be sized to the maximum number of MSI vectors the device advertises,
+which is always power of two. The actual CPU vectors which are mapped
+into the redirection tables are only allocated for requested interrupts,
+non-requested interrupts use the catch all spurious vector.
+
+So yes, in theory this might cause a problem on some obscure platform,
+but I prefer that risk over the ever growing warts which are required in
+MSI domain implementations to work around that multi-MSI insanity.
+
+> The patch also runs the per-interrupt setup loop over the rounded-up
+> count, so the interrupts the rounding adds - the ones the driver did not
+> request - are activated at allocation time alongside the requested ones.
+> For a device that requests 5 vectors, 8 interrupts are activated instead
+> of 5. I don't know whether this can become an issue with any real
+> hardware combination.
+
+The interrupts are disabled and not requested. So unless the device
+raises one of them nothing happens. In fact it's better that way because
+the device MSI enablement is always power of two independed of the
+number of vectors in use.
+
+So if only 3 vectors are required and the device raises the 4th due to
+malfunction the vector will hit a completely unrelated interrupt. If it
+hits an unused vector above the requested MSI ones, then this has zero
+side effects.
+
+> Another way to pad the affinity array: instead of adding a totvecs
+> argument to irq_create_affinity_masks() and updating all its callers,
+> let msi_alloc_desc() handle the padding itself - allocate
+> roundup_pow_of_two(nvec) entries, copy the nvec entries from the
+> caller, and fill the remainder with the default affinity.
+> irq_create_affinity_masks() keeps its current signature, and
+> drivers/base/platform.c, drivers/pci/msi/api.c, drivers/pci/msi/msi.c,
+> include/linux/interrupt.h and kernel/irq/affinity.c stay as in
+> mainline.
+
+TBH, that's a hack.
+
+We don't care whether we have to update a few call sites. We do that
+every day.
+
+What we care about is the overall design and correctness. As I said
+above and what the brcmstb driver which started this whole conversation
+got wrong has been papered over in other places as well.
+
+Updated patch with your fix for msi_alloc_desc() folded in is below.
+
+Thanks,
+
+        tglx
+---
+--- a/drivers/base/platform.c
++++ b/drivers/base/platform.c
+@@ -421,7 +421,7 @@ int devm_platform_get_irqs_affinity(stru
+ 		ptr->irq[i] = irq;
+ 	}
+ 
+-	desc = irq_create_affinity_masks(nvec, affd);
++	desc = irq_create_affinity_masks(nvec, nvec, affd);
+ 	if (!desc) {
+ 		ret = -ENOMEM;
+ 		goto err_free_devres;
+--- a/drivers/pci/msi/api.c
++++ b/drivers/pci/msi/api.c
+@@ -286,7 +286,7 @@ int pci_alloc_irq_vectors_affinity(struc
+ 			 * for the single interrupt case.
+ 			 */
+ 			if (affd)
+-				irq_create_affinity_masks(1, affd);
++				irq_create_affinity_masks(1, 1, affd);
+ 			pci_intx(dev, 1);
+ 			return 1;
+ 		}
+--- a/drivers/pci/msi/msi.c
++++ b/drivers/pci/msi/msi.c
+@@ -414,8 +414,14 @@ static int msi_capability_init(struct pc
+ 	 */
+ 	pci_msi_set_enable(dev, 0);
+ 
++	/*
++	 * Make sure a MULTI-MSI allocation is power of two even if the
++	 * requested number of vectors (@nvec) is not.
++	 */
++	unsigned int nvec_aligned = roundup_pow_of_two(nvec);
++
+ 	struct irq_affinity_desc *masks __free(kfree) =
+-		affd ? irq_create_affinity_masks(nvec, affd) : NULL;
++		affd ? irq_create_affinity_masks(nvec, nvec_aligned, affd) : NULL;
+ 
+ 	guard(msi_descs_lock)(&dev->dev);
+ 	return __msi_capability_init(dev, nvec, masks);
+@@ -704,7 +710,7 @@ static int msix_setup_interrupts(struct
+ 				 int nvec, struct irq_affinity *affd)
+ {
+ 	struct irq_affinity_desc *masks __free(kfree) =
+-		affd ? irq_create_affinity_masks(nvec, affd) : NULL;
++		affd ? irq_create_affinity_masks(nvec, nvec, affd) : NULL;
+ 
+ 	guard(msi_descs_lock)(&dev->dev);
+ 	return __msix_setup_interrupts(dev, entries, nvec, masks);
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
+@@ -370,7 +370,7 @@ extern int
+ irq_set_affinity_notifier(unsigned int irq, struct irq_affinity_notify *notify);
+ 
+ struct irq_affinity_desc *
+-irq_create_affinity_masks(unsigned int nvec, struct irq_affinity *affd);
++irq_create_affinity_masks(unsigned int nvec, unsigned int totvec, struct irq_affinity *affd);
+ 
+ unsigned int irq_calc_affinity_vectors(unsigned int minvec, unsigned int maxvec,
+ 				       const struct irq_affinity *affd);
+@@ -425,7 +425,7 @@ irq_set_affinity_notifier(unsigned int i
+ }
+ 
+ static inline struct irq_affinity_desc *
+-irq_create_affinity_masks(unsigned int nvec, struct irq_affinity *affd)
++irq_create_affinity_masks(unsigned int nvec, unsigned int totvec, struct irq_affinity *affd)
+ {
+ 	return NULL;
+ }
+--- a/kernel/irq/affinity.c
++++ b/kernel/irq/affinity.c
+@@ -17,13 +17,17 @@ static void default_calc_sets(struct irq
+ 
+ /**
+  * irq_create_affinity_masks - Create affinity masks for multiqueue spreading
+- * @nvecs:	The total number of vectors
++ * @nvecs:	The number of active vectors for which affinity spreading is required
++ * @totvecs:	The total number of required descriptors to handle the over
++ *		allocation for PCI/MSI which requires power of two even if @nvec is
++ *		not power of two. The extra descriptors are filled with default
++ *		affinity and not relevant for the spreading calcuations.
+  * @affd:	Description of the affinity requirements
+  *
+  * Returns the irq_affinity_desc pointer or NULL if allocation failed.
+  */
+ struct irq_affinity_desc *
+-irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
++irq_create_affinity_masks(unsigned int nvecs, unsigned int totvecs, struct irq_affinity *affd)
+ {
+ 	unsigned int affvecs, curvec, usedvecs, i;
+ 	struct irq_affinity_desc *masks = NULL;
+@@ -56,7 +60,7 @@ irq_create_affinity_masks(unsigned int n
+ 	if (!affvecs)
+ 		return NULL;
+ 
+-	masks = kzalloc_objs(*masks, nvecs);
++	masks = kzalloc_objs(*masks, totvecs);
+ 	if (!masks)
+ 		return NULL;
+ 
+@@ -90,7 +94,7 @@ irq_create_affinity_masks(unsigned int n
+ 		curvec = affd->pre_vectors + affvecs;
+ 	else
+ 		curvec = affd->pre_vectors + usedvecs;
+-	for (; curvec < nvecs; curvec++)
++	for (; curvec < totvecs; curvec++)
+ 		cpumask_copy(&masks[curvec].mask, irq_default_affinity);
+ 
+ 	/* Mark the managed interrupts */
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -1611,6 +1611,13 @@ static void irq_domain_free_irqs_hierarc
+ 	if (!domain->ops->free)
+ 		return;
+ 
++	/* MSI domains are capable of bulk free. */
++	if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_DEVICE | IRQ_DOMAIN_FLAG_MSI_PARENT)) {
++		if (irq_domain_get_irq_data(domain, irq_base))
++			domain->ops->free(domain, irq_base, nr_irqs);
++		return;
++	}
++
+ 	for (i = 0; i < nr_irqs; i++) {
+ 		if (irq_domain_get_irq_data(domain, irq_base + i))
+ 			domain->ops->free(domain, irq_base + i, 1);
+--- a/kernel/irq/msi.c
++++ b/kernel/irq/msi.c
+@@ -150,11 +150,13 @@ static int msi_insert_desc(struct device
+ int msi_domain_insert_msi_desc(struct device *dev, unsigned int domid,
+ 			       struct msi_desc *init_desc)
+ {
+-	struct msi_desc *desc;
+-
+ 	lockdep_assert_held(&dev->msi.data->mutex);
+ 
+-	desc = msi_alloc_desc(dev, init_desc->nvec_used, init_desc->affinity);
++	/* Make sure a MULTI-MSI allocation is power of two */
++	unsigned int nvec_aligned = roundup_pow_of_two(init_desc->nvec_used);
++
++	struct msi_desc *desc = msi_alloc_desc(dev, nvec_aligned, init_desc->affinity);
++
+ 	if (!desc)
+ 		return -ENOMEM;
+ 
+@@ -1333,20 +1335,28 @@ static int __msi_domain_alloc_irqs(struc
+ 
+ 		ops->set_desc(&arg, desc);
+ 
+-		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_used,
++		/* Make sure a MULTI-MSI allocation is power of two */
++		unsigned int nvec_aligned = roundup_pow_of_two(desc->nvec_used);
++
++		virq = __irq_domain_alloc_irqs(domain, -1, nvec_aligned,
+ 					       dev_to_node(dev), &arg, false,
+ 					       desc->affinity);
+ 		if (virq < 0)
+ 			return msi_handle_pci_fail(domain, desc, allocated);
+ 
+-		for (i = 0; i < desc->nvec_used; i++) {
++		for (i = 0; i < nvec_aligned; i++) {
+ 			irq_set_msi_desc_off(virq, i, desc);
+ 			irq_debugfs_copy_devname(virq + i, dev);
+ 			ret = msi_init_virq(domain, virq + i, vflags);
+ 			if (ret)
+ 				return ret;
+ 		}
++
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS) {
++			/*
++			 * This only exposes desc->nvec_used and ignores the
++			 * overallocated MULTI-MSI ones.
++			 */
+ 			ret = msi_sysfs_populate_desc(dev, desc);
+ 			if (ret)
+ 				return ret;
+@@ -1610,13 +1620,15 @@ static void __msi_domain_free_irqs(struc
+ 			continue;
+ 
+ 		/* Make sure all interrupts are deactivated */
+-		for (i = 0; i < desc->nvec_used; i++) {
++		unsigned int nvec_aligned = roundup_pow_of_two(desc->nvec_used);
++
++		for (i = 0; i < nvec_aligned; i++) {
+ 			irqd = irq_domain_get_irq_data(domain, desc->irq + i);
+ 			if (irqd && irqd_is_activated(irqd))
+ 				irq_domain_deactivate_irq(irqd);
+ 		}
+ 
+-		irq_domain_free_irqs(desc->irq, desc->nvec_used);
++		irq_domain_free_irqs(desc->irq, nvec_aligned);
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS)
+ 			msi_sysfs_remove_desc(dev, desc);
+ 		desc->irq = 0;
