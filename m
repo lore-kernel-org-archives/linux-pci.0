@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180587;
-	b=Vd8ePrA+nyLuQNgP+vPYz88OWH56KXu+pbv3M/8OiWlLTRE0BUOFs0CH6f5u3wF2gLuv
-	 VKeJo31MKODES1mYo/1Konx/a9QjiVT0sGmTNVFrqCx58/cG5wGvQtjnyxw0DRvw2FiQw
-	 pfDX4hQmT9Mkzd66EjrIO4U8NnUH76aDLRFk5WOCee8Dwj5s9K0hmYolowtAMeXZOuTkQ
-	 8zVoLz6tSvqrg6BtFHMEFQ7EI8v/fxDre8FSCbUSrr1zLS1gWR5x9XX8HrL/wUkF+YgIg
-	 qbVnnN/LcJwlWeLflCcbQP2xgodMRL6OdnSfljO2wNSzBK3DRO4zycngmAlab5CJWcA==
+	t=1796180681;
+	b=ldshKzQfmbHwqPaYkeBJclcbE/tOygGJJaU6ENZMVvqgWISp4PtLIFl0dz0JiBW0f1HP
+	 kIknQHYJStSgIjUcflZtsYJ1VU/exA5PFdFRNU0zWuih99nQk/zfNxaA4HNpFXOr44qX+
+	 g/fdyabDBOWMMTmm81XaXV4VMOjvnwNpyCYfxyut4gRsXvlnX02aWOgJICGPWMNdapx8U
+	 aQ0iZmml36hGEv4A4bArWuz90A+QzSJYaVAFpn7/lu04RUmpIQmL/nZc6xn3ZxH621W4W
+	 QtNhQCTuIepyqC2Yomsoyhzy1FagCLUX1fATiIPGE7UNyf7CnZnH76WxSP47SZTbE1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180587;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=DC2s+VIG76VZsYoJAvmW/3/9rjFY+rmHVXS0WXt5zsk=;
-	b=mIITDfZBdK8U8l7bSsI2iKEfELZhD9RGfV+unyrPX8IDkxGTJxyV5yFoCzVJ+nf2hVj0
-	 dR7a9yLwNeJL2THHe62L/gJGyXnfiLmUeKVpVkHfPy+bhy6tLrDnUP9IiBsmS1MHOgUOB
-	 9yBGTC/NtycsrpyZUy4bLy2pH8Br/4iW6cYLD6dQZLrh7Uv5AVbVB88qKsmmIdLfyvnK8
-	 H56chANz3jQ8xXw64eLPh4TIYe6A9+Knky1I7MfQAiNjPfd6izuy+d4wbJuCxvonOLR/6
-	 3hJOS4wKZNOlrbPFzRYl1YiKgBKGJuruf+1olom2kjdJI+GzwW77jSPOjgSwovTu54A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180681;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=7EktGFoOajx4FvoojR3IYi/cv4mieFxxr+p2rTdpNK8=;
+	b=jaJNcz4aIxdDrN2i16PoCUfEOA2TDIFgc3g4Jsuwj9SnNx6dp7NNvtKhCeBJ2r6UklAL
+	 fBTTIrSS3nltM7WdGkgIeMoEjBxyMsaKTvzaCy6GIHFcmKMtIxdjpgbBa/4/7hrIJpTP5
+	 mHXCwNvpR9rNtEH07W1LxN8jqna/g+nYJ0ImGwEP/weXwIhiZqXTURQ/DcuUK9KCNpgNG
+	 OCsC1jbcCoSE/NJRlV0euHCmESR5tQHcv5d4UvtEiiQlV1txkd/yr/QM9kBKPiuUgdu2C
+	 H5rNGYAPEaCd6Q+9lJx5MuQoFxPHBWK24uxvjFkz2wRKo1KpFt70T1/YRYOM56JdDPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=jD7P+GoI;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FWacrcd4;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A936606A31A;
-	Wed,  2 Dec 2026 03:03:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A936606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF8B606A31A;
+	Wed,  2 Dec 2026 03:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF8B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=jD7P+GoI
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FWacrcd4
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfMy91DMPzMln4;
-	Wed, 02 Dec 2026 04:02:57 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfN055Wbwz8vY5;
+	Wed, 02 Dec 2026 04:04:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796180577;
+	t=1796180677;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=DC2s+VIG76VZsYoJAvmW/3/9rjFY+rmHVXS0WXt5zsk=;
-	b=jD7P+GoIyS2QsKXPycpuPS+RCuMqd5JqhVpW5+bNJKeoxh+74x5kGtjS/PVT2GvmtWr4Px
-	nW4bg1AIRsOBmLaCEW9uRx3IkKsZKa80im/aihyeKWlRhvWUrLh1p5bKGY7tvEI109v3PN
-	/uopcInvUQWFvhjgbBlHAAJZWK8IotKatCNMnPWaemlpIFYFj0wld9DK6t01zSCCs+amjz
-	zR93H+1zSXUrub1agpVLUVy5H3xxb0KEL7dXUUF9C59OxpvI8ElXGdmiR1NsP4LAi1Tzbc
-	JBRGSYVPgZ9XWScX2kbGZ4gnX7plM09nXZFC9DGUnvqOdVmiMlH+7AgDTl29xA==
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-pci@vger.kernel.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	stable@vger.kernel.org,
-	Koichiro Den <den@valinux.co.jp>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH] PCI: rcar-gen4: Configure bifurcation only on R-Car Gen4 SoC PCIe controller
-Date: Wed,  2 Dec 2026 04:02:39 +0100
-Message-ID: <20261202030253.135982-1-marek.vasut+renesas@mailbox.org>
-X-Mailer: git-send-email 2.53.0
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7EktGFoOajx4FvoojR3IYi/cv4mieFxxr+p2rTdpNK8=;
+	b=FWacrcd4vQXumo7MZJ3iqk7d9J5+JWPUn776QHYD9PkVq9Nh11jVFhiShZJhyYHtqbhghu
+	m3OyEnBy0S/sSsfz06RmzH0O2kbztj12qWKkxvaWYcgXmnNgVGhTKbbMc/4HYhjsJ8BBee
+	XUChux1tF+5/uqM9GAFIR7VuRi4ZBnZZ/JyfTwk6F+E6juF26wWsEGeMgcJhuIjLjoG/xu
+	f+O0dXKBtndG1m3LNYEglSXmWD/6IlkWXUFCcjsYzDoSptA6GzUx5JgrpW3FQAkPqfvtup
+	pLAe6HUavPcA8aKcbN0YO7MRK/F7XsXkDlCjs/vF05Y4hKT4fW8tDEEZ6k/NjQ==
+Message-ID: <cfe2ae3f-36d3-45dd-8f1d-3c7d9d152782@mailbox.org>
+Date: Wed, 2 Dec 2026 04:04:34 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,90 +62,65 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: teompitpxnajxgbxiea1yyoikxfuqt47
-X-MBO-RS-ID: 1a5835e87f7304f1841
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI: rcar-gen4: Use maximum link width from driver data
+To: Koichiro Den <den@valinux.co.jp>
+Cc: linux-pci@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Magnus Damm <magnus.damm@gmail.com>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ linux-renesas-soc@vger.kernel.org
+References: <20261129154412.278616-1-marek.vasut+renesas@mailbox.org>
+ <aw1U2PGV_BPVb_j1@z790sl>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <aw1U2PGV_BPVb_j1@z790sl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: e44e971bcb1d04b4457
+X-MBO-RS-META: bxxq8irgpypqej615xxbae4ggsjrs3th
 
-The R-Car Gen5 SoC PCIe4 controller documentation describes the PCIEMSR0
-bits 0 and 1 as reserved. The R-Car Gen4 SoC PCIe controller documentation
-describes the PCIEMSR0 bits 0 and 1 as BFRCTNST, bifurcation mode setting.
-Set the BFRCTNST bits only on R-Car Gen4 SoC PCIe controllers, and do not
-configure those bits on R-Car Gen5 SoC PCIe4 controller.
+On 11/30/26 12:14 PM, Koichiro Den wrote:
+> On Sun, Nov 29, 2026 at 04:43:58PM +0100, Marek Vasut wrote:
+>> Stop hard-coding comparison with a magic number, instead use maximum
+>> link width from newly introduced .max_link_width driver data field.
+>> Note that it is not possible to invoke dw_pcie_link_get_max_link_width()
+>> to read out the maximum link width out of the controller registers,
+>> because the controller is not yet initialized enough for that to pass
+>> in rcar_gen4_pcie_common_init(), therefore the driver data approach.
+>> No functional change.
 
-Fixes: 3283c4db6009 ("PCI: rcar-gen4: Add support for R-Car X5H PCIe4")
-Cc: stable@vger.kernel.org
-Suggested-by: Koichiro Den <den@valinux.co.jp>
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
----
-Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Koichiro Den <den@valinux.co.jp>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: Magnus Damm <magnus.damm@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Cc: linux-pci@vger.kernel.org
-Cc: linux-renesas-soc@vger.kernel.org
----
- drivers/pci/controller/dwc/pcie-rcar-gen4.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+[...]
 
-diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-index 2e640110e3910..ebc2957f6d322 100644
---- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-+++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-@@ -100,6 +100,7 @@ struct rcar_gen4_pcie_drvdata {
- 	int (*speed_control)(struct rcar_gen4_pcie *rcar);
- 	enum dw_pcie_device_mode mode;
- 	bool mrrs_256b_limit;
-+	bool bifurcation_supported;
- };
- 
- struct rcar_gen4_pcie {
-@@ -262,7 +263,7 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
- 		goto err_unprepare;
- 	}
- 
--	if (dw->num_lanes < 4)
-+	if (rcar->drvdata->bifurcation_supported && dw->num_lanes < 4)
- 		val |= BIFUR_MOD_SET_ON;
- 
- 	writel(val, rcar->base + PCIEMSR0);
-@@ -1139,6 +1140,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie = {
- 	.speed_control = rcar_gen4_pcie_speed_control,
- 	.mode = DW_PCIE_RC_TYPE,
- 	.mrrs_256b_limit = true,
-+	.bifurcation_supported = true,
- };
- 
- static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie_ep = {
-@@ -1148,6 +1150,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie_ep = {
- 	.speed_control = rcar_gen4_pcie_speed_control,
- 	.mode = DW_PCIE_EP_TYPE,
- 	.mrrs_256b_limit = true,
-+	.bifurcation_supported = true,
- };
- 
- static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie = {
-@@ -1157,6 +1160,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie = {
- 	.speed_control = rcar_gen4_pcie_speed_control,
- 	.mode = DW_PCIE_RC_TYPE,
- 	.mrrs_256b_limit = true,
-+	.bifurcation_supported = true,
- };
- 
- static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie_ep = {
-@@ -1166,6 +1170,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie_ep = {
- 	.speed_control = rcar_gen4_pcie_speed_control,
- 	.mode = DW_PCIE_EP_TYPE,
- 	.mrrs_256b_limit = true,
-+	.bifurcation_supported = true,
- };
- 
- static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen5_pcie = {
+>> @@ -263,7 +264,7 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
+>>   		goto err_unprepare;
+>>   	}
+>>   
+>> -	if (dw->num_lanes < 4)
+>> +	if (dw->num_lanes < rcar->drvdata->max_link_width)
+>>   		val |= BIFUR_MOD_SET_ON;
+> 
+> I just noticed that bits[1:0] of PCIEMSR0 are reserved on X5H, per 90.2.2 of the
+> X5H UM (both for 1.0 and 2.0), which says "These bits are read as 0. The write
+> value must be 0."
+> 
+> X5H has used rcar_gen4_pcie_common_init() since 3283c4db6009, so it looks like
+> we already write 1 to bit 0 when dw->num_lanes < 4. This patch would do that
+> for x4 too. If my concern is valid, perhaps we should skip setting
+> BIFUR_MOD_SET_ON on X5H in some way, perhaps as a prereq fix for this patch?
+> Please correct me if I'm missing something.
+
+This is indeed a valid point, and I have now posted a fix [1].
+PCI: rcar-gen4: Configure bifurcation only on R-Car Gen4 SoC PCIe controller
+
+Thank you !
+
+[1] 
+https://lore.kernel.org/linux-pci/20261202030253.135982-1-marek.vasut+renesas@mailbox.org/
+
 -- 
-2.53.0
-
+Best regards,
+Marek Vasut
