@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236648;
-	b=bI9nQBaciEmo+UvI2N+rS07KJ/flaczQ8UC0pypHjjQBrHxckDjxNB08IPZrf/ZhA8ro
-	 x5L17lRPFUvL5e18Jl2CanbnJTLXs0kd0mGtCq7ShJMxxP4ULvVFXZfMlDv6vcZPTe7pe
-	 ++sTEghK9ssVVMfkoeo1vo2FYahWJey0Q+9HLxIN38g4VzTOkrfjkyfR+8ANCr7Uiam97
-	 a4q4egvj6Koxy6qTbgneJ9ZFujncwTTFfQepTc4NybGLKJX+L/dRT8JOrw4UhZGxs6wG9
-	 vgpBSJCqs493I+1MSooCx/DdsY/wv0NWlJ15r19mI6BQ9qCxl/tD5TWrGmypvLr2wNw==
+	t=1796236650;
+	b=y0XBghqgkRzCftTMvr35ZKbfnb9/A+hWfCvVcdGOZ8yBYyYMnZfsg8cRnbawr+Bi3YQq
+	 6fU2ebQ+V4oBHZZA7b8IVHicxDU7sDDbpCTzp6wCXAGkmg4rb4mNIlbV2BEbFZnQ7vMWT
+	 l993IhTms/MdK9338cOEBCgQRa4WfUUXPapEcOy4zJiJGav3ie7uTVE4phvcUsA42pkYT
+	 f6gLr+yCCXbucRXgVa2gUZ0lQW7VjpwiZFOs3KGasEFldC/UdA3SCtIMNkHH+0Cm9fMVY
+	 8vc26fc6wnABxjowTSLD8fyvnRE4K5PsvsCwvjio4T6O0YNAYg8ODbOD0KHoX63bHdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236650;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=zk4WUdGtMBpXxFlU2gsTKHL5X57Q6FlmfAkxcOewlgA=;
-	b=eROX82paRUlj87eFFxeuityZIFFhnaTk01EI3lt+4JVi9gwtpGcfYVbx/VZsySr0syrQ
-	 nEH6AUz2nn8Smv/S0v+5J36b5rBFUMmOEt8H1h1w0XNZ+nuEM8xUPMGzwux3csJvx69Uw
-	 8Byi2xpg8ISufbhDSBoYS/r5k0SwqGdkPtqzvDXrEtVt0MfNyXnTKGVH48KKEenqheOuN
-	 JMRTpjavuTsxzFOG/7tLCU0Np1VpPpVd7zkdQNDUezr+vMOqN1dLOV75eaKxzJkP8O02q
-	 LyKJ+bBgkqHtaSfX+VnSEP8wvSd+jW14MVhIoWbtvm3vaXKNssGXDT3m3u7ZkibMppw==
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=JVwxFl3i87ACzzY01jF8iJtpR7V56BeeEyd69JLDfds=;
+	b=Qs/WNrn15859hQAFUC3f0Wgxro9GqhCflhmVKU6K8PcM1Ok6JpaLbusyjChGhE2GpHEd
+	 z1aauHIHXQrsL2xDWVtfhaXnHn1cv2Ik4SHvjMh1YzRo//8b3HG6hcWjk79Pw0VDwkdxc
+	 lYVuU9jLZ6E4GEmly5OXvqbY5HDL0HIr52c1WeTlB3Y03qTOGCcyv1mzJJxACw0SF8y/k
+	 u/c3mu0i4jVlLb8jL7zTLqBXYDagJpDjZ5N09Jm0wOimlr81YMvb3+UPtyiiDaz9yje1I
+	 WIah+gcjcsO5Uj1QFWSYWayHKlJp6rcqWGWtO7uUnn6JM744nQFRFtN7beUgDfv5DHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=H3s15mGI;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="h//Pb6Pj";
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE0B606A698;
-	Wed,  2 Dec 2026 18:37:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE0B606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DB3606A680;
+	Wed,  2 Dec 2026 18:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DB3606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=H3s15mGI
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h//Pb6Pj
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jfmhG00VzzKvms;
-	Wed, 02 Dec 2026 19:37:18 +0100 (CET)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfmh96ZvbzMlmh;
+	Wed, 02 Dec 2026 19:37:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796236638;
+	t=1796236633;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zk4WUdGtMBpXxFlU2gsTKHL5X57Q6FlmfAkxcOewlgA=;
-	b=H3s15mGIw+8KRiFD3wITl1kDtsYL0PrIImysRZDt8uIN1MbVSWGPffiF/u45t01DhR9g0N
-	tTdUC0Ds4DgcOmQ5Q5CCx9nY8qY5Snlu0x7zPq6/wyt72pjU7+/kz9Q5CfRmT2Xnv/qYWF
-	+rIXjPQXrklItm5wrMwAKs8c7hu7Up+inRjjt5yRVu3CyPr++AaEPMryTAoPheziiTxlGW
-	Ns5/NP3TSpcziypVsAM+t7umu1EDgsd9TK8fbeQ8JalWw8C+bwTn6cGd4ZVBLHMv4KCR05
-	UARSHksJf0hKsTp84XubbnmfvV3ToQUuQth1psl5t5lS4xy2pLgDF3F0KxLk7Q==
+	bh=JVwxFl3i87ACzzY01jF8iJtpR7V56BeeEyd69JLDfds=;
+	b=h//Pb6Pj1kdoNl9HKFAJ814yoSve9/+1lp9bH7K+j7mbikuLVSB9cq/M0RSsHomwXPdaJz
+	MdRND4At2CgV4EGceSzXFg+ZSScUbS1QsJY2wxhQyruznxnhQqnk1L8T9wuEQchhjsYeFF
+	JY5whQvPnGT+1HdvzOkRS1bnwgVexuWoD01Cu8zGgeiP4EQyZv4mmnne/xhcoDgzEbFhtA
+	tiBtdqwbpViXWmzl4k+NwHVC4nSrV+vPf2hpVbOREfS+Zq8C2nbTj5lT460btTewNvoWZY
+	nIKL+PmngLTQ16QfDD6aVQAtwt4+wBL6JpDAaxpV1kEHNTab+WTa090oyTetYA==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Wed, 02 Dec 2026 19:37:05 +0100
-Subject: [PATCH v5 5/7] rust: pci: add Vendor::QEMU
+Date: Wed, 02 Dec 2026 19:37:03 +0100
+Subject: [PATCH v5 3/7] rust: pci: require an enable guard for
+ `set_master()`
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -66,7 +67,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-b4-rust-pci-edu-driver-v5-5-f7d23d6dbe20@mailbox.org>
+Message-Id: <20261202-b4-rust-pci-edu-driver-v5-3-f7d23d6dbe20@mailbox.org>
 References: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 In-Reply-To: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
@@ -88,38 +89,70 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=1273;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=2151;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=HRhAsT9Seny6GaddcwsH5oWJkF9JcIp3UyvO8eRc4IA=;
- b=gJoH/3rhSCA5iwdiKlf1rSluRp0jT7rNzoS/8PHLepVzsqlcKoDqqLmn2VH55Z7CooJkoiad3
- 3sBc6VG6iwqD9fAOn35T6TjqSlxSQPrw3tbZWw2Ie99vKLmZs3uGfiy
+ bh=DcCDk8OolS6c4i/drxuX/6x0LnX3geRMpJS4FypfjeU=;
+ b=v0u6DEjQMEfOwvzpkSzeBDO2+aTDzMOx4XXfHn+VBtzdWCLByLdKLF/vxJRqAYj1Uo4g7IVyc
+ IeTbEhixlmoCxnSQtcbMcaW9Ctj+E1mfoTx0WGrbU6pGomjfVMT025C
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-META: 8j8u4z4ek8m9m1djym1wb9eoo78tubdk
-X-MBO-RS-ID: b6d7fdf05f42d975b23
+X-MBO-RS-ID: eadeb0c0c7804d850fa
+X-MBO-RS-META: hquzz1bx9ijy1r4y5jg7iddo5kprmopo
 
-Expose `PCI_VENDOR_ID_QEMU` as `Vendor::QEMU`, so Rust drivers can match
-QEMU's 0x1234 devices without constructing a `Vendor` from a raw ID.
+Require a borrowed `DeviceEnableGuard` for the same device before enabling
+bus-mastering. Check device identity so a guard for another device cannot
+satisfy this requirement.
 
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Suggested-by: John Hubbard <jhubbard@nvidia.com>
+Keep `set_master()` on `Device<Core>` to retain callback synchronization:
+the guard is shareable, while `pci_set_master()` modifies device state
+without locking. Convert nova-core to pass its enable guard.
+
+Link: https://lore.kernel.org/rust-for-linux/DLNQ5C9BTIAJ.1XEWLZ13TU1VF@kernel.org
+Suggested-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- rust/kernel/pci/id.rs | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/nova-core/driver.rs |  2 +-
+ rust/kernel/pci.rs              | 12 ++++++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/rust/kernel/pci/id.rs b/rust/kernel/pci/id.rs
-index dbaf301666e7..d17706485402 100644
---- a/rust/kernel/pci/id.rs
-+++ b/rust/kernel/pci/id.rs
-@@ -418,6 +418,7 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-     CYCLADES                 = bindings::PCI_VENDOR_ID_CYCLADES,                 // 0x120e
-     O2                       = bindings::PCI_VENDOR_ID_O2,                       // 0x1217
-     THREEDX                  = bindings::PCI_VENDOR_ID_3DFX,                     // 0x121a
-+    QEMU                     = bindings::PCI_VENDOR_ID_QEMU,                     // 0x1234
-     AVM                      = bindings::PCI_VENDOR_ID_AVM,                      // 0x1244
-     STALLION                 = bindings::PCI_VENDOR_ID_STALLION,                 // 0x124d
-     AT                       = bindings::PCI_VENDOR_ID_AT,                       // 0x1259
+diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+index f0aebfe705ba..94f207c6078d 100644
+--- a/drivers/gpu/nova-core/driver.rs
++++ b/drivers/gpu/nova-core/driver.rs
+@@ -107,7 +107,7 @@ fn probe<'bound>(
+         try_pin_init!(NovaCore {
+             _enable: {
+                 let enable = pdev.enable_device()?;
+-                pdev.set_master();
++                pdev.set_master(&enable)?;
+                 enable
+             },
+ 
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 984ee21fe3bc..35a36b4a946e 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -517,10 +517,18 @@ pub fn enable_device(&self) -> Result<DeviceEnableGuard<'_>> {
+     }
+ 
+     /// Enable bus-mastering for this device.
++    ///
++    /// Returns `EINVAL` if `enable` belongs to another device.
+     #[inline]
+-    pub fn set_master(&self) {
+-        // SAFETY: `self.as_raw` is guaranteed to be a pointer to a valid `struct pci_dev`.
++    pub fn set_master(&self, enable: &DeviceEnableGuard<'_>) -> Result {
++        if self.as_raw() != enable.dev.as_raw() {
++            return Err(EINVAL);
++        }
++
++        // SAFETY: `self` is a valid device in core context, and `enable`
++        // keeps this device enabled for the duration of the call.
+         unsafe { bindings::pci_set_master(self.as_raw()) };
++        Ok(())
+     }
+ }
+ 
 
 -- 
 2.54.0
