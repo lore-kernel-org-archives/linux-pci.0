@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178316;
-	b=u7rl349+r13iSolEYcZNWcDKF/OCF2x+YFInimr4fdIDKVqUBajurdt4jZ8GNEEd3aME
-	 rwWQ8cEFFJo/DQP0LaztWGXYUrGZO28GgWTQUQaVro249CzXRYGuY48kudj1VFfIbh3wt
-	 Brthp+MsEltKj/G0mdXxgzMsk0Y5odNB0UWrrap643YfPR+UHYNhZyhoc2OMr5Ovymwov
-	 9R9eAEU2hB+H4mssWihVqgxG3jTUL5QU7WP70G4JqseRnNsazjmiiLie4oW3PSjioqFMV
-	 J3cK0KIC/+ROmjqoYd6o7olhDjU/rlrDWjI3oIWziicG6MUSMNBd4Yl7YdNaweBUP3g==
+	t=1796178793;
+	b=N3v2EMa98eJKATvLcgdssZfQirONtbQAU//j3PNHN3ozKWe5GOik8VXdZsfP0cboTG8t
+	 K9xrO4usXaabwQCPYOIqbwHMMZ7op8cABDnyRbAvvNzReNFRYq+we+XH7Qtzlzvs5+hjV
+	 V/Eh/u4Cd6Q8CQF+Up2WpHKJLRxMtyFBCvcT8bnJqzPq1De+l5x+w12uifE9iliQHy24Y
+	 dG2l/RGnvUmZzXsL7ZtPnw5TQGC3R1BqtDoJllWP1iDXsdlV15LzYs5yKzYy1Rpz4xEL4
+	 6B7MDaGDDhfKQpNhmFP8osmHA63XN8xMbN9BW/kwbnyryI5JlYxsOKdJ4p82A+AYqvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178316;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=0lcDLuTHx5pLR/2GLA2TseWoJp6FVAONsjovVrndB/E=;
-	b=xpU2Ow/TOcP91vA+m/HvN7TQgNMH7wz9c7r5oIPrs5e4yNdoIDbJ42a1HEDUwWzd3dr7
-	 u2EnjF7u1zfYr/FwhonLIb7VFXKnrJpxAMBVd8zgtiGtLPl1b9u4MpnkrH9k5hogwYlal
-	 sBhw43+3fVuSi//jxucpt1AncqwrnEs15sHeSgkn3aiWn9Uy4cYIYKOQ9ccCvBdwAcuUB
-	 F3IxCwWYEjtv6/ByE1nppJ7kn2pju9zlhTCNC/MHjPaNjljsuI8Ob7FUZvug/HPePWfuh
-	 z1VYTXqeIHHlt1fXkLiKCCpYBuLH1maJ9PuukqJZNQY0Ovq5ZyJHmk0RlNPdZf8BOJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178793;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=KFOA+4WRYdj0DxtswOLw9ikyu21wGdolDs2Zvg4ZJ9A=;
+	b=SxjCN7WdkeSRgbM8jcyVnwHvLkU0uydjw7j1qqcPg1h/5v1UmixJZSJcQkGx2znu8xHQ
+	 nDmDE6RFf3WEnyvR6LL/wPYnOYxb4bnWwL/uvUYZM/fCc8tIwRf0MKpQC5PuSR6OeHTQH
+	 wYvYyEtFVX+xZvgctKCaDmHIad3Y6EzbH3yNPertpOnNmsjwsMdUN+QtTcyiTWojdEhJC
+	 LRS7O4GHQy+sR9+2ZTmDKJwtDmtGaWHuu03u5TZHn1ZmVwkWJRhC/Nl1qRSAD5W3l2Zpb
+	 yJBz1aciOsGFTjkr0ix8GMd910IpKHxRJetg1ONBOvbDJ3Npi2mh54/6FwrFOtaGKjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UazwSY1k;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5QiTV5u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5972E606A32F
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 02:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5972E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6BD606A323
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 02:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UazwSY1k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0l
-	cDLuTHx5pLR/2GLA2TseWoJp6FVAONsjovVrndB/E=; b=UazwSY1kddiOj8CEdm
-	2iHXTOGhil1wjdNICAl8fj2BsIimSe0XdKT+6Vx+IdCIUarHaX0iaUdzmeTIxl6Y
-	QrmO4sPDkfS7b/q/IBd+cn35QWIjjvQMpX4p8XEyMP4Jz7xLwSrbCvVU2/cj7lLO
-	cVjC0KQPJunH6gNyjuqVSXP6I=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3vxV2gQ9rwSwRMg--.47385S2;
-	Wed, 02 Dec 2026 10:24:55 +0800 (CST)
-From: Haoxiang Li <haoxiang_li2024@163.com>
-To: bhelgaas@google.com,
-	keithmo@exmsft.com
-Cc: linux-pci@vger.kernel.org,
-	Haoxiang Li <haoxiang_li2024@163.com>
-Subject: [PATCH 0/3] PCI: cpqphp: Fix one-time setup and module cleanup
-Date: Wed,  2 Dec 2026 10:24:49 +0800
-Message-Id: <20261202022452.3910006-1-haoxiang_li2024@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5QiTV5u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9C81F00893;
+	Wed,  2 Dec 2026 02:33:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796178793;
+	bh=KFOA+4WRYdj0DxtswOLw9ikyu21wGdolDs2Zvg4ZJ9A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=M5QiTV5uD6QcyfdzbJWWh41tyBMiKRq4ZQx1umqtBBeDhOXPGq4IoQIFc0J6P6Peb
+	 VGg2czua9v/rMexu0+4V+GjHXHp07L7jCwRiXdT2N1x7eH6h0+K/C7uR8E1AC2hO3g
+	 PRoAdsZbeQFZama8/35bE0e8vb/0zRqgzUduUblBBURW7NbeanBaL7zT/o170xFa3h
+	 1pXqma833OzzleoNwx56/k0ohIYdDNYEgc5lL9YqypxUCPeRzB6JGKLXGynk7QGKt1
+	 l4ftEmGqorFgjMCV8fB3MlCf41YdcNkKwO4Db9W2WIRzkQqPgEHbpEknLwPG9xSo3H
+	 fq4GO4Io59O7w==
+Message-ID: <sashiko-outbox-244655@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/3] PCI: cpqphp: Fix one-time setup and module cleanup
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haoxiang Li" <haoxiang_li2024@163.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261202022452.3910006-1-haoxiang_li2024@163.com>
+References: <20261202022452.3910006-1-haoxiang_li2024@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 02:33:13 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,35 +58,9 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3vxV2gQ9rwSwRMg--.47385S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrtryUAr4rZr4xZFW8Aw4xZwb_yoW3Jrc_ua
-	yrXF9rGw43JF9FkFy7trZxZrWrWFWj9ryxuF1jqwsxJw1fAr48G397Xa15GrWjgF4UWrn3
-	CrnxtF48ArW0kjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_a9aDUUUUU==
-X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7hccimsPgXeIlwAA3i
 
-This series fixes resource cleanup during setup and module unload in
-the Compaq PCI hotplug driver.
+Sashiko has reviewed this 3-patch series and found no issues.
 
-Patch 1 clears the ROM pointer after unmapping it on setup failure.
-Patch 2 starts the event thread after ROM and SMBIOS setup.
-Patch 3 frees the interrupt routing table on setup failure and module
-unload.
-
-Compile-test passed.
-
-Haoxiang Li (3):
-  PCI: cpqphp: Clear the ROM pointer after unmapping
-  PCI: cpqphp: Start the event thread after ROM and SMBIOS setup
-  PCI: cpqphp: Free the IRQ routing table on failure and exit
-
- drivers/pci/hotplug/cpqphp_core.c | 31 ++++++++++++++++++++-----------
- 1 file changed, 20 insertions(+), 11 deletions(-)
-
-
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
--- 
-2.25.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202022452.3910=
+006-1-haoxiang_li2024@163.com
