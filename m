@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172282;
-	b=MmyCNHpcUF12lQYfGPHFHIRzuQaGtckoceIAHdacfzcQKHJQdSnsEXqfqV0Ch+Suwf7n
-	 D0kUOIiJ13+TXK8BUJ6Y6W3gISssDVRe7sGiIuhvrWj8CrXZklF+gFeayiQ6fbXAHbBXJ
-	 sqe6FYqwfB3QwDvggvX3ndsQob/AqQICot4CEKEP+YpdroTiZ2wiPsEqRxgEHwP+vt2xF
-	 Oe+phQkqhHi6kRE7TYX0WaVuSJH4pI39LOsGON1xzsOUcXeik4eCNdcyoFIrNBzeOHgRs
-	 rpV8hydIOPDz2PCPZd15WxXNiP2gVHzEPs1dieKKje3iXi59wKIYiyBg8UAoQ+rdgLg==
+	t=1796172324;
+	b=29CZu8VEtszJe/ZAr99Dz4HzAnYdKTqUCUd5Lmz0YqFkCE14hknvvvx2YsSpNFN9xPzi
+	 io218lWBKTtz34UfJVC+WOPeMW0+/qDTyusJNtXFKmzrF6BkFcjRtOCCAcm50wReqo3fD
+	 p939JfOul7xehArOiyVnsAy+COux/+rcX2zAldERBksnOJ3lEbzFA4aCDPSIC7u0BAlYc
+	 3CSAGvyYcbJJqcqIRaMxY8ZlIHzSYDabdx68QjrwM8z4hFysq3zugdejnmTs/7Z9nCm8G
+	 BHJLjv4jBY5QWRPQjh3ERPIyyodcz9pgS41MMHzh037QtqRTfmN8RGLunHkZMCJX3yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172324;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=l/M3cEOSL+lFwxwXDBtorGxa9uFpJLMRZw1ns3tLnAk=;
-	b=xCtc4/PEyGa1OKGyAA68izJXVJeadmdr8Ed2qX06JYybHVjsPXIx8WX4WpA7AsXja7FB
-	 5WkvW627Ad8+4DUYtSYX0aiyA45rqdy5OvEK7HAPeFhYElEugrKSSorUaCcgD/oOqOiLR
-	 KKyHhQ8t/ClkAcEvZBJ0lEbtwHOoNT42vhpsEJLyO+4bdrZhGNAMEAu6hCBaFxdDCK2LI
-	 QoY3nULLEqCt46eK2P6CRe7semTpQ0Y6WBUevpPlzpiVQWkKSXlRRt2EmuFuxdT8Hukpp
-	 Uh1Lj/nBZmHr9z1OBgXx+pgpKol3sy6uLqTosMBPgBjFsHZXx2t+LxordoI4BCCNp3A==
+	bh=QaqwAaa1H+2YoV7OuMPgAK9iq+AXjqJQXRGxJrW8X9E=;
+	b=Gjqwx0iVFxHso4+2C3S03uOWkBTrrhy9EMgQLPyYAtbDz2D1xuRx1cMPr97bd4kHgsIN
+	 TytSi4iwWhKjXDN9BQvriqiga2lT45ZKV2Ok0Jg7PQkJrk8HyEP4jRbRLYSgAUVNqga9C
+	 TH0M+IXdlpGosYUDWGz2EzpoC6AlV/FZSINhON0ar0iaVVx/WtaSXJy4vrFcAlYTmGYrK
+	 5g6j1i7lHHyzPTtuhyzfOqEOMO66cTbng8j5cxYOMWvtvo77Naq4w8QUcyaLs1MP9Vmkf
+	 YTVgmGtNk9kZIHM4EKEOPPCPNGTJ+cgo27wu3sIr3IbQamLyh7veLQvjGbkOaQ78Djg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STqibUfu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nqHY7o/2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BEC0606A31A
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 00:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477E3606A329
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 00:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STqibUfu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 599441F000C1;
-	Wed,  2 Dec 2026 00:44:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqHY7o/2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59C51F00896;
+	Wed,  2 Dec 2026 00:45:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796172282;
-	bh=l/M3cEOSL+lFwxwXDBtorGxa9uFpJLMRZw1ns3tLnAk=;
+	s=k20260515; t=1796172323;
+	bh=QaqwAaa1H+2YoV7OuMPgAK9iq+AXjqJQXRGxJrW8X9E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=STqibUful57wlOolHZC7sj4Hy7CNUW9A5+e3YJaUZEC7jDnqLWRyV6YFJ/fehJdyS
-	 m/GWsBZ11IiCchsF+rKQhF/kmIy3FUzqgHT3Vt7uc7GhekEceWS05F2kgoxGSI+nDm
-	 M1t5WK3goQzXVJ6HVEHNK2z/u1783F7AZYtOonimY9KvrwFglHzI0ex5f0/iRX9zxV
-	 nRUe3nE03gqG2l95rRRlpgo4sGypvZYY7mZwTFOz0RB0ard4joukd999ToHAjCCatq
-	 gQqajGdsRqdZu29GGHhPQ8sf9KLOBBI/G+7fLQDCHQvR7uwdJRDmL5l9wpMmWspAl0
-	 c008/BlMkTyQg==
-Message-ID: <sashiko-outbox-244523@kernel.org>
+	b=nqHY7o/2FlyoPw7BDYWikkpwgmi1D16XXb8ztw5uZCm8L1dnZxKKc8uT8w8cLdlXO
+	 EaNhDBOGVqya0lbbNLTeEcK7zRHNPmYcxC9hYv5iY12m475qK/hW0foX356yE0rEcL
+	 x8LJsoTttGjzOwsRUBPXA24uosvE921d9VcxrX8o5KZ7RXsFdyfru5ak8PiKsk5RSQ
+	 G1O+uKEy5SsVy16tu3nlLOvQzkfB88gGLX+EiI2LIk6Bot3ehj5k7xa/H5wQPFDZ5L
+	 E94jcpJfj/RWmG5ouPAdUczwkDk4EPytNPxHb/psvMRWizxlX5deCdC6KyCg2TYN9o
+	 2N4iSsyrNe+hA==
+Message-ID: <sashiko-outbox-244527@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/18] selftests/liveupdate: Exit with KSFT_SKIP when
- vmtest.sh skips a test
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Matlack" <dmatlack@google.com>, kexec@lists.infradead.org, linux-pci@vger.kernel.org
 Cc: "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
@@ -54,12 +53,12 @@ Cc: "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Ale
  Walmsley" <pjw@kernel.org>, "Pranjal Shrivastava" <praan@google.com>, "Pratyush
  Yadav" <pratyush@kernel.org>, "Samiullah Khawaja" <skhawaja@google.com>, "Shuah
  Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>
-In-Reply-To: <20261202003955.3607156-3-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-2-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-3-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 00:44:41 +0000
+Date: Wed, 02 Dec 2026 00:45:18 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,33 +68,42 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/liveupdate: missing Fixes trailer for cleanup()
-  KSFT_SKIP fix
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] liveupdate: null pointer dereference in
+  liveupdate_register_file_handler() [1]
 --
 
-commit 8b3910582f94959e85b9a8eb97ef2dfb6fa3b7a8
-Author: David Matlack <dmatlack@google.com>
+commit 342376e758785ba8c67f5c05baf9a2d35602079b
+Author: Vipin Sharma <vipinsh@google.com>
 
-> selftests/liveupdate: Exit with KSFT_SKIP when vmtest.sh skips a test
->
-> Exit vmtest.sh with KSFT_SKIP when a test is skipped, so that
-> run-vmtests.sh reports it as skipped rather than passed.
->
-> skip() exits with KSFT_SKIP, but the EXIT trap then calls
-> ktap_finished(), which exits with KSFT_PASS since every planned test
-> either passed or was skipped.
->
-> Signed-off-by: David Matlack <dmatlack@google.com>
+liveupdate: Export symbols needed by modules
 
-[Severity: Low]
-This fixes cleanup() overwriting the KSFT_SKIP exit status from skip().
-Should this include:
+This commit exports liveupdate_register_file_handler() and
+liveupdate_unregister_file_handler() so modules can register Live Update
+file handlers.
 
-  Fixes: 89dd1421c554 ("selftests/liveupdate: add end to end test infrastru=
-cture and scripts")
+> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
+> index 9bda37b0dc4f1..de6c7fe6f4fa0 100644
+> --- a/kernel/liveupdate/luo_file.c
+> +++ b/kernel/liveupdate/luo_file.c
+> @@ -936,6 +936,7 @@ int liveupdate_register_file_handler(struct liveupdat=
+e_file_handler *fh)
+>  	up_write(&luo_register_rwlock);
+>  	return err;
+>  }
+> +EXPORT_SYMBOL_GPL(liveupdate_register_file_handler);
+
+[Severity: High]
+This problem wasn't introduced by this patch, but can
+liveupdate_register_file_handler() trigger a NULL pointer dereference
+[1] if a caller registers a handler with a NULL fh->ops pointer?
+The callback sanity check dereferences fh->ops (!fh->ops->preserve, etc.)
+without checking !fh->ops first.
+
+[1] https://sashiko.dev/#/bug/linux-0427ad16-7f67-4a5d-96e7-93d10ba13d6c
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202003955.3607=
-156-1-dmatlack@google.com?part=3D2
+156-1-dmatlack@google.com?part=3D1
