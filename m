@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796178315;
-	b=ES+TY9BXWGZYp9pKeGUuPcuIbNbfJyfFkaHST1s3KWmqnx7xFb+lHS8mVsBJiO+uBm2/
-	 ShV0w3tF51/RzUoSBvld2o3eWKMCwMYxknNRNAe0InWpIYVazWKJPOxGZE8Cz5tKilJhq
-	 I7CkOmeQU1x+s7zKjg7IjXHGAjWGhi6PXSV2dBFVhZTOYX7RdEh1ZgcRviIdLEQ+SERfc
-	 lHTyuq36bIHOFSLDnCdi1/V81UEzracHamWHi9xbYaU5XnyrJIYmnz7NJA+JRO+cBpYsZ
-	 /DuFUnadJGlq6WJMvuFm2aqDFqoEtZu4mhm7pX7DbFTdvHPLPsjGrbVQDL/IAfNtRgw==
+	b=ULcR9Ej61WwotPKW9pIkVthQ9jicFhtwcnIHDD+6Zv7K9EulZcVKPucuIQTL96gwvk2A
+	 dE5ikHwKXqqebZEc66GB5gbji7rdeXHD0iP8cc3UxWyfxWAZZwW13lEKP07MnxbSSMHQd
+	 +qo/ExP69tCnmPl/6zXVvBR+uFJyhhFqyjGPRTXvzB+byRKmhqpVPK/BHXYFJ1Y8/oJSe
+	 +mb/ZOunAjIc2jfGWZQ8GSWYIFOkNi22pZz0d2wRjT+c6LMmImNUhlRFI7Q3tOg+cq+Lt
+	 lvp2gHGPYyObSWCoAWhopZh6xMc3sdlhijusx5cdGJf8ZzpXcEigPVX9t6bL01pholg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796178315;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=JIBD5v4/mXkQWVzWPHGwUwxDQ8IwtU+UoPNjWBB3vfI=;
-	b=FvcqiIPCctz/61ABIAx9vIPbLtraltCr0PiqTWrblC14kGL5Ec9qYcnXWYP8YzMY3BnI
-	 pqd5LuiTEhV0Sy19ruj6rya5LAyqa7ZDescJ+RNEvM+/uNgQ1kScBlUV0sslZl8Zq02Qs
-	 HurTo3Yz9JbuEPzEHVSAtDSMQ65Un6ZWcTJwhWKkMrg/SSZb53jp/8XlV6zAKMWHweUPB
-	 32ucSTSH4xgijjHjC+tqkymbVtAROZvUPTpUf9JJ/qfmqetWmbwybDfMqo3MTK6OuyLoE
-	 5BM0V6futrPj5qUsr91bWJMRBCbFUHp5P0RGmsvHsKwcEaGik0S4HyltOoSTGuyOh1w==
+	bh=mROXBn4IV5m/7yHMgGAqZ3ZGYOorzLVj/KDt4LLEtgA=;
+	b=aB3Ec7SEfwPzE1jAA9q1Ia9nV3XbCEDAC61BYEQ7FoNu4vs828BqMSSYlMnBnfWjQxLA
+	 VMWRHtxOY+6wKj5XlWHmO514OBme/TFUm97wwYM9/QVL9sBT+p6Y8JcnprUHaVyUW/z9k
+	 1iLxdcyegLul3vmrLNfR5Vw1mW4RQFKw285pmtJxVpqmpmYvKkE7lDL77R55nYgwsu5rc
+	 PZ6x8aPMxRhBt1kexKM256+ib9Et2IQDo9J9g8qlge5tyFUMnHJbTIcuHQnUZchzrC9BV
+	 rZ73rU8ZDFY9r4hby6kJncKLugrw0xOlq8nx9xkpFbzWKxgS1pfoBNxIs1vOCfsU8pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c1GYpq+H;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NedQB3zH;
 	arc=none smtp.remote-ip=117.135.210.4
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED9606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E86606A322
 	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 02:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85ED9606A323
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85E86606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c1GYpq+H
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NedQB3zH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=JI
-	BD5v4/mXkQWVzWPHGwUwxDQ8IwtU+UoPNjWBB3vfI=; b=c1GYpq+H97EzeuDhn4
-	Jy0zK6mi69xfhHoJgt8I09IiWn0WW99PSjIOjAW2H4ih85OFLdNOSxO8Co3AU800
-	Wa2IaEJNy4wF6pUmckH0jpRFvWjqjdgSEHwc5b1rk8K/7lYLvlV7HCb5euinl5Am
-	lybE8p0vsgH7ubCzOGPdlLB9A=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=mR
+	OXBn4IV5m/7yHMgGAqZ3ZGYOorzLVj/KDt4LLEtgA=; b=NedQB3zHnG13QDsWge
+	UeMP9uqgo5a/KuWhq+ILUgZBypEC2AseilcgN6euDNUgLjIoCAarg/RYwaE0+/ry
+	dBNwr/rkEYa7ihSpKwEFnD4CdiSAbrt2h/6w/xeBtaTqR0dDgBpVHbcKdRh8pVsm
+	O2UmZ/xinJW/CXg7f/8Y0DmpQ=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3vxV2gQ9rwSwRMg--.47385S5;
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3vxV2gQ9rwSwRMg--.47385S4;
 	Wed, 02 Dec 2026 10:24:56 +0800 (CST)
 From: Haoxiang Li <haoxiang_li2024@163.com>
 To: bhelgaas@google.com,
 	keithmo@exmsft.com
 Cc: linux-pci@vger.kernel.org,
 	Haoxiang Li <haoxiang_li2024@163.com>
-Subject: [PATCH 3/3] PCI: cpqphp: Free the IRQ routing table on failure and exit
-Date: Wed,  2 Dec 2026 10:24:52 +0800
-Message-Id: <20261202022452.3910006-4-haoxiang_li2024@163.com>
+Subject: [PATCH 2/3] PCI: cpqphp: Start the event thread after ROM and SMBIOS setup
+Date: Wed,  2 Dec 2026 10:24:51 +0800
+Message-Id: <20261202022452.3910006-3-haoxiang_li2024@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261202022452.3910006-1-haoxiang_li2024@163.com>
 References: <20261202022452.3910006-1-haoxiang_li2024@163.com>
@@ -64,98 +64,68 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3vxV2gQ9rwSwRMg--.47385S5
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXF45Kr1rZw15AF4xWw1rJFb_yoW5WrWfpF
-	WFg3s8tr4rtrW7Jay3Wa4qvry5Wws2gFy7A34I9wsF93WFyr1Dta40yFyaqr18JFZ5JF15
-	WF4Yqr1DCw45Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRLFxbUUUUU=
-X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7Rgdi2sPgXiI3wAA3p
+X-CM-TRANSID:_____wD3vxV2gQ9rwSwRMg--.47385S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur18AFWfCFWfGFyrKF17KFg_yoW8AFyrpr
+	Wxuw1Fkr4rJw1rZw42ga48G34rGrZagr9FkryUCwsakwnIyw1DAr18tFWYqr15AaykWa45
+	ZF4YvF1ku39IyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zKZXrbUUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7Rgdi2sPgXiIzQAA37
 
-If one_time_init() fails after init_cpqhp_routing_table() succeeds,
-the routing table stays allocated. A retry can overwrite the pointer
-and leak the old table. cpqhpc_cleanup() also leaks the table on
-module exit.
+one_time_init() starts the event thread before mapping the ROM.
+If ioremap() or detect_SMBIOS_pointer() fails, the thread is not
+stopped. A later probe can start a second thread.
 
-Free the table and clear its pointer on these error paths. Run
-one_time_init() under a mutex so a failing probe cannot free a table
-that another probe is using. Free the table in cpqhpc_cleanup()
-after pci_unregister_driver().
+Move cpqhp_event_start_thread() after both ioremap() calls succeed.
+If cpqhp_event_start_thread() returns an error, unmap the SMBIOS
+region, clear smbios_start, and fall through to the ROM cleanup.
 
-Fixes: b019ee679afd ("PCI Hotplug: cpqphp: clean up accesses to pcibios_get_irq_routing_table()")
+Fixes: 4002307d2b56 ("[PATCH] cpqphp: fix oops during unload without probe")
 Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
- drivers/pci/hotplug/cpqphp_core.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/pci/hotplug/cpqphp_core.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/pci/hotplug/cpqphp_core.c b/drivers/pci/hotplug/cpqphp_core.c
-index 60cbbf8bcaf1..5ae164322a38 100644
+index e466263361b5..60cbbf8bcaf1 100644
 --- a/drivers/pci/hotplug/cpqphp_core.c
 +++ b/drivers/pci/hotplug/cpqphp_core.c
-@@ -18,6 +18,7 @@
- #include <linux/moduleparam.h>
- #include <linux/kernel.h>
- #include <linux/types.h>
-+#include <linux/mutex.h>
- #include <linux/proc_fs.h>
- #include <linux/slab.h>
- #include <linux/workqueue.h>
-@@ -46,6 +47,7 @@ static void __iomem *cpqhp_rom_start;
- static bool power_mode;
- static bool debug;
- static int initialized;
-+static DEFINE_MUTEX(cpqhp_init_lock);
- 
- #define DRIVER_VERSION	"0.9.8"
- #define DRIVER_AUTHOR	"Dan Zink <dan.zink@compaq.com>, Greg Kroah-Hartman <greg@kroah.com>"
-@@ -690,7 +692,7 @@ static int one_time_init(void)
- 
- 	retval = init_cpqhp_routing_table();
- 	if (retval)
--		goto error;
-+		return retval;
- 
+@@ -695,12 +695,6 @@ static int one_time_init(void)
  	if (cpqhp_debug)
  		pci_print_IRQ_route();
-@@ -708,7 +710,7 @@ static int one_time_init(void)
- 	if (!cpqhp_rom_start) {
- 		err("Could not ioremap memory region for ROM\n");
- 		retval = -EIO;
+ 
+-	dbg("Initialize + Start the notification mechanism\n");
+-
+-	retval = cpqhp_event_start_thread();
+-	if (retval)
 -		goto error;
-+		goto error_free_routing_table;
+-
+ 	dbg("Initialize slot lists\n");
+ 	for (loop = 0; loop < 256; loop++)
+ 		cpqhp_slot_list[loop] = NULL;
+@@ -736,15 +730,22 @@ static int one_time_init(void)
+ 	if (!smbios_start) {
+ 		err("Could not ioremap memory region taken from SMBIOS values\n");
+ 		retval = -EIO;
+-		goto error_smbios_start;
++		goto error_rom_start;
  	}
  
- 	/* Now, map the int15 entry point if we are on compaq specific
-@@ -749,7 +751,9 @@ static int one_time_init(void)
++	dbg("Initialize + Start the notification mechanism\n");
++
++	retval = cpqhp_event_start_thread();
++	if (retval)
++		goto error_smbios_start;
++
+ 	initialized = 1;
+ 
+ 	return retval;
+ 
+ error_smbios_start:
+ 	iounmap(smbios_start);
++	smbios_start = NULL;
  error_rom_start:
  	iounmap(cpqhp_rom_start);
  	cpqhp_rom_start = NULL;
--error:
-+error_free_routing_table:
-+	kfree(cpqhp_routing_table);
-+	cpqhp_routing_table = NULL;
- 	return retval;
- }
- 
-@@ -1036,8 +1040,9 @@ static int cpqhpc_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	mutex_init(&ctrl->crit_sect);
- 	init_waitqueue_head(&ctrl->queue);
- 
--	/* initialize our threads if they haven't already been started up */
-+	mutex_lock(&cpqhp_init_lock);
- 	rc = one_time_init();
-+	mutex_unlock(&cpqhp_init_lock);
- 	if (rc)
- 		goto err_free_bus;
- 
-@@ -1403,6 +1408,8 @@ static void __exit cpqhpc_cleanup(void)
- 	dbg("pci_unregister_driver\n");
- 	pci_unregister_driver(&cpqhpc_driver);
- 	cpqhp_shutdown_debugfs();
-+
-+	kfree(cpqhp_routing_table);
- }
- 
- module_init(cpqhpc_init);
 -- 
 2.25.1
 
