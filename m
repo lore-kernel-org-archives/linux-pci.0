@@ -1,34 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796188907;
-	b=t5oX0judOODJ/SH7TmHGjNYOBtc39p83c+i7Tc0ohmoQxrLrPOuY1T8FMzJZ+K8RVCJs
-	 cRHkZPaUAAf15Va15j6L2oeh6tgHUZs4K5wfJFvQdrQYBo9qZ0BnpKYyyJI/awVxQixdU
-	 Y3h7/M9j4kRPLRnLEcPF6A/BHQlhounKENqyJqZsC2dtBQdAIi/rzXeAn/x7yhbRED5Nn
-	 mkVRPpkLKaQqGqOWRJKN48V0Pdh6sn7T4h/w4bR/VXZDCewdu5JlkeG2dDkMUHAe+1Mcr
-	 IibmoCRMgMToeGrkfiJuT17EQzG4PEW5oHQyCOPBenCseSaQFi5/GrLLctGdlW4go+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796188907;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oRsRlrGNG6U1FyVsRr4x0VQiq8tab1pKHRtluzKpjhg=;
-	b=HSfWTbs4DMjbl6I/Xg6fZ5xRP2osT6XlvczH8pfBwDCTanyOK5cFgooHZ36xhGm23pmc
-	 pEz7beu27lWaxEIY1rCIptQ+q4L4dnxcGBDVZLiHRFOKiXsEreesc/FcuTFP1nAHSBtiW
-	 hWXkk7oabq1428v620dth5vN9gTjC5jb/2t6yqoIpEapoYz7gWl7LVQ/TGSiwgFLycXRv
-	 Pu7QshoULbsStLCaCuFoIPd6BvbOiniOeGGfE7GhKxTfq1f/Ba4pDRwNAplCTJTZxhNzv
-	 wfitCAMePHnsUgI5OurF/5x9kHM97DVJg67zlmac85JSbMKX0gnheSp7vEBqs79FNzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.25
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796190015;
+	b=Os8O7UGjZpQ6f3E3lUkDO/qLEKOhJCHvXpg8AZ2eXGQpfdt2MeKE3MrjcjuAomuCUQZN
+	 MZRM/IPhIfy2oWwolPFbRKOU7MR2TqvgjzzClYPZdEEi0T+5mAlxg4n6JtcIBQGa4cO4c
+	 ibSR2QOfhVSMmexSlAAqGXei4myobEGNGI6DIHlBkYz9Iz7jSfyo/7HHAE5Th5jrRwz9k
+	 zt1T5Ai7MvfrWajOqHU+vHf0FAIbHeV0KzYP4l893nybuglBxwjwYO41Jq6m6FYxXqutN
+	 y142uMxZEBxSdFr0E1EIEhkmG4520e430nrjqFX2y8qK9pI7dXotHh3B4flpTt/zP+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190015;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yVyuiboe3T4Rvo7h8AzYnEr59w5uCAq4CGLxtnqdZWU=;
+	b=q2uPx9x8ld8rB5FFjXgKbnix+NBKR1tlqAl/Ld6VeKzxs616LuaevR9j7WPzF63VLiUO
+	 uJBZeO349O391/x+CZ2cCMYvcH4H7IBX6mXO7GPJ0qlQ0G6u8On016L/KQSJ1ReYaKCVA
+	 t+TzsHCOC3KCxDTnn2L59Ppw022Biw+k7L6p+OTAJZ7o/Fs23wD5zCfw1/qG34WwudgpH
+	 uFPELq1gtbi0ioLsKyZcTuwkU87T1PWF1SgvXwXX68lJIgm9GcN5p/F264ccl+EkUMC7I
+	 Nij+vrSG3GfbGFYg3qHKMagsBkliLRn+S1ZXHIjAvirJytoHV1i98c9TsXIlbM+gw6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P8boJGaB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.25
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012025.outbound.protection.outlook.com [52.101.53.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B444B606A31A;
-	Wed,  2 Dec 2026 05:21:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858A41F00893;
-	Wed,  2 Dec 2026 05:21:40 +0000 (UTC)
-Message-ID: <877f7259-6065-42ef-9d25-2788c126ab11@linux-m68k.org>
-Date: Wed, 2 Dec 2026 15:21:37 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C1A606A323;
+	Wed,  2 Dec 2026 05:40:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C1A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P8boJGaB
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fZrLiWCIyF4/mg9CbwSk9vnnNrdf/9SDeKF13kYp50FDBC2loR6wuSU3OHuY1WvpT7b194RAFz9ACldEbznFrjI814yRN5E1Wyp+QdTAguoeutdCzrmUpjoPyG8zOnT8zFCBrXUCC0pgx033xE/p46GSOC6lvnUk9cfGA50MdO90LcTyLBKb4aam7VmF2N+zYXvWHYy1A/QOOfHDNYPi91dsuJ+0prryLLKZO58n+zjTi1pFQ3ZPl7JYim0lbikEC9qiKVc2Y5j9hTJ9ARGfCHYSVpQAUTL/W+LmBgVApt/7RHM9tZShY2CHZyut3N8tUam9GtNosMcB98TmycBT+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yVyuiboe3T4Rvo7h8AzYnEr59w5uCAq4CGLxtnqdZWU=;
+ b=jPev312x7OWus9BfZ0XibcF5Mt6/Vqy2xhJR33qXwX6tjKjhZbjYrUepY0Sxch704okb6kENslaRO0KeAO8M1kE7a8ec5czbPt4MqOmTaN/YTGiqiEI3OJcuHej0vCHxFleZnUyr9b3TqNQ4z0IVbmiglUql66vdxvS1qwQ+KVlJtPrUebw/PNp+2vautkwqB0zWYC6hJ7SNdw1eOCyycu+Lx32CZdfyoobWMEMXfmVCK+Kml5c4Moc5FIfcVmbLvJ3DUsUHwqGTPOqyeY56yGuAK+0T6XSAU+DKIqGVeQcqbDToGzrHBGv9OxvfME2+dWwUMnpqN5Pyc1Xn33XKAg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yVyuiboe3T4Rvo7h8AzYnEr59w5uCAq4CGLxtnqdZWU=;
+ b=P8boJGaBwkbAHk5d9QibUZsiU9e/vyar8eh+8KyRyFF1lnmCMlDvBbW7qC/xQP5oUcHrspO443MUskvT0wiZski+XXd1PHCyO0wzkgNbM39W1M51hjYynLM5Jfh3IkACezmdiu9QVDDPuLXf50eNZ42FkAds8GRZV2JkPkcOVgA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by PH7PR12MB5832.namprd12.prod.outlook.com
+ (2603:10b6:510:1d7::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 05:40:06 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 05:40:04 +0000
+Message-ID: <1266b093-68e6-4b0f-82c7-0ba624c84189@amd.com>
+Date: Wed, 2 Dec 2026 16:39:54 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 01/10] PCI/TSM: Report active IDE streams per host
+ bridge
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+ Leon Romanovsky <leon@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, driver-core@lists.linux.dev,
+ linux-pci@vger.kernel.org, kvm@vger.kernel.org, patches@lists.linux.dev,
+ Dan Williams <dan.j.williams@intel.com>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-2-aneesh.kumar@kernel.org>
+ <f377271d-353f-4c8e-94d5-98159a66ab28@amd.com>
+ <20261124024842.GB9566@ziepe.ca> <yq5azeux9xxm.fsf@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <yq5azeux9xxm.fsf@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5PR01CA0048.ausprd01.prod.outlook.com
+ (2603:10c6:10:1fc::18) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -38,216 +111,156 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 01/17] PCI: Add pci_bus_size_and_assign_resources()
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Rob Herring
- <robh@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kw@linux.com>,
- David Matlack <dmatlack@google.com>, "Rafael J . Wysocki"
- <rafael@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Helge Deller <deller@gmx.de>, Len Brown <lenb@kernel.org>,
- Dominik Brodowski <linux@dominikbrodowski.net>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-parisc@vger.kernel.org,
- linux-acpi@vger.kernel.org
-Cc: stable@vger.kernel.org
-References: <20261125230925.2441-1-ilpo.jarvinen@linux.intel.com>
- <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH7PR12MB5832:EE_
+X-MS-Office365-Filtering-Correlation-Id: 866104c0-2a6c-4dc1-eb0e-08df5036b73c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|10067099003|56012099006|261022075727099003|261022113327099003|261022115727099003|261021135927099003|261026121527099003|261021123027099003|261026130827099003|261021121427099003|261022105027099003|261021130227099003|261026140227099003|261028144727099003|261102123227099003|11063799006|261009223027099003|22082099003|18002099003|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	MN8LgQfR+mUvE+OWKrNq6kX9MVpRttvX4cUomZksC0bFXqMiKhbur8/6jJ+f4tHtYgUNupzLiM8OgEkzANWK5E9+I1OjvcJRfO4PB6zpY4smwgG3jv7YbwoMgIHGFMPDtN6CGpHkfjgh5FU5vACANnZB4YGvr2NBvn/qfp/4gwPEmkVpBeDwsurmnIU5G18uY0BdaTL4nrzMRnxpH7yX6+SlgEePlU/XuUc+8o9kX0q9liYb8n7Jhvfu9uj2ZflYb0GF0i0R0rCCD37UeBTjFWuYnhtc3Cqh94p6x/9v8gVa48CrgFt+Vk4yTiyqFKYbreBSfo3SH01cvJCHaSt9NN7KT6uDGxPOLEq/6+j/0H3TFpggiWfHF4kqmEHpJqZGGfJmYzkb9iQF3Ufoix/VqurZ0eX+OyRXXZvUdyvo/j4SXp/I+2robqx7yJrqNT4udxc8RcVqT9pgHy1T7LDchEEIVRIpB9vONc2AHwPzurawzWio0wqx24UPQfuc+Y3qUgVsfrN4VCvKcYmNmOAZX0GO5kybY6HJpmcF9PCLl1W4BUy7NuB+9+Zvt6SPn8DM2/Aajt8mNERpHyPMxgV4ElhE1WkCbHXQWJFlk3ETt1+kWaBF/pidtxXD4tFaCov2
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(10067099003)(56012099006)(261022075727099003)(261022113327099003)(261022115727099003)(261021135927099003)(261026121527099003)(261021123027099003)(261026130827099003)(261021121427099003)(261022105027099003)(261021130227099003)(261026140227099003)(261028144727099003)(261102123227099003)(11063799006)(261009223027099003)(22082099003)(18002099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RjY2Qm9rTVRKNHdqbDBDWXVKN2VuRkJ5Z2hPb3lycnI0aGczS2wrTVE5TEZI?=
+ =?utf-8?B?ZGtkU0pCc2hxc0RmOGlmYmlpL3l1VHJJMWxTeHpvSTFZL2JPVWhUeUxwU25h?=
+ =?utf-8?B?NWJWSmdTYkdPQVRHakRhbG0xU0xaL3RpdEZLUnpnbzRhTkZVclppMWUycmRU?=
+ =?utf-8?B?YTBveW9neFVqQ0dkWUVJdHpFemdFMU5mZkUvTThpK054S0oxTERERVVJRDRO?=
+ =?utf-8?B?MUJrYXlJOEVIb3grcUpHRWtkNXg3MW1iWG0waVQ4L2xIZTdENXUvcTV5Z1hL?=
+ =?utf-8?B?TVBrWmNnMkdpSWh3UVBOSmNoWVp4NDJvSFlKdFZSeGk5d1h4QjRHeU5lYmR2?=
+ =?utf-8?B?aWl6ckRudnZYWHJDbytCdU95b3puM216bzBRY0UySHRVaHdwZlRTSUc1ZWtD?=
+ =?utf-8?B?N0xBZXRtWGY2aXU2MDJrQ3I4ZUVQVnpubHJhK3R4K0p0NytXajBFeWNHMjBV?=
+ =?utf-8?B?dTNYVWUyUnNZOFdFaFhVdC9sRVdyU3ZxY0tHMEIwWlpkUmJrVVhSVDBPaEUx?=
+ =?utf-8?B?VnJzaFJ1bkZJZ2R0QUtHOWRLc2tJbmtZOGhJdlhFenh0aXBoREk4TUxrY0Q3?=
+ =?utf-8?B?RlJLKzZNR0pYbHMrbjl0N0dsTGt3emlMekp4YUdGTlNpbityZFFFMnIvRmU0?=
+ =?utf-8?B?SWZiK24wMURLVlZIeXZhUlcwa1gyRmV6eE5ucUhNdG5NcWpMU0lWdjlpMkRt?=
+ =?utf-8?B?TnJiZnlxU3dXMHY3dituM09uRmlQMEZldDRlSFJoSmxJUklGSUluT0NRME50?=
+ =?utf-8?B?NkI4SzdjaDZkRUxGMEU0ZENDZEliMjRhdlJDT3QwdFU2L1ZOcGVhS3NlcC9G?=
+ =?utf-8?B?T3Q3SG1qbndkbjl4S2E3SXRUaHFlOEVZdkR2ZnMxZWZiYnV5MVJSWHAyYU05?=
+ =?utf-8?B?UmRPa3B4aGRLZnFKcDNDdklZMEVhMGFpNEtLYXhPand5eXg5ZHcrYmgxTG1Q?=
+ =?utf-8?B?OEdEZ0tPMWZTTXBBZHBRQmQ0TGVQM052Zi85MER0QTVZYkZBakRzVHVWdC9k?=
+ =?utf-8?B?blowcCtHdTY2VkpHQk1HUkRZenhLWXRVejNZYy8vbUJ6OVhoRHI3ZFBuK09U?=
+ =?utf-8?B?a1VOVktsU1VDbkRDM1UyQXdwdmdSS3NmMDZWU0hnbWtxSk1RckZ5MW5uTzBN?=
+ =?utf-8?B?RDFSTDVDSzh4UDVZSUpYQkNQbHZPa0hPWHJ2SW13R092N2tEK1Rwc0dBR3Nu?=
+ =?utf-8?B?ZUN0bjlsZGtod3FvNktUaWZ0MG9Zb0dtWWFCYkZYWFQ5eWg1YVBqRUJvYWZ5?=
+ =?utf-8?B?dFdWTHdJM3FKWDhVZ2V6eWJ3ei9ZVzNFSEh5dm9HdzNCa3BXYzFlMFdGSzRi?=
+ =?utf-8?B?NWlqWGZZcUE0SGFiOW1mbmVjV2lEQTU1dmE1RVFXWmF2V0dXdUZHaS9VcEdm?=
+ =?utf-8?B?TzMvQi9PR3NYVmxYd3JMMXllT211WHpPMTZJU3VIck9oejVnY05SRnQ4bzhs?=
+ =?utf-8?B?TEZUdEU3YS85aDBVT3NySG52NkROZUg5UW04dE1QSXd1bjc2S20xak9peXBB?=
+ =?utf-8?B?NGkvM1NleS9NTHQ0cnIvemlUbHZtUW9MQlhYWFZhSjVwRXdja3NJbldsd2JD?=
+ =?utf-8?B?aVd0OXlwaFZzYWxvVFc4N1kxRytzb00xNGJHRnFLS2loNWtQV1VTc2ZHNkZk?=
+ =?utf-8?B?b2N2Q3dXcVFCYnZma0V5NGZtaXAxWGp5cVJmRVRWbkNJQnQ0dTRPQWhJSHpj?=
+ =?utf-8?B?SVRyQWMyNndieU1wSFVseHg5Qk84TFBHTFNLMXNpektsTGxuVmZ3QWJONG9H?=
+ =?utf-8?B?R2FPREFuQnZNWGs3RVA1TFdaZVRERUlDZnJ3aDM4cFRHL0FCbnNvMzJpMThU?=
+ =?utf-8?B?bXZRdm50TGtIc0tXK1BhOVNCcktmcThDVDJES0pjT010NERjaG9zbFdkRkhn?=
+ =?utf-8?B?WGMrZW1aYzdWK1RFQ1NsNVFEOHV1MWdLdkg4YXhVT0ZHWEliZ3BoUDFVMTlI?=
+ =?utf-8?B?SE45QmdJV1BMTHk0MlZVS29mTnV4THJnalcyVTNMclBPVlFaTm9rTEo1ZjQ0?=
+ =?utf-8?B?M2w2YVJCSjN5bjJVTDlZK2diUkFsMzVUYm1uekRsZWZyZ3p0Z2JhYmlrRHFY?=
+ =?utf-8?B?Yi9YdWNNK0RENUNuM29lMUNTb3ZhMjlCQzZuWCsvZk83VnNqRVRsR3luVGZm?=
+ =?utf-8?B?My9jb1BGRDdhUm4rQmh4ZHpMUVIzc0hGYkNWTXNQcldIRVR6NnJTYW5WaW1V?=
+ =?utf-8?B?TkhTM0xWdGFpbDNKcjM2MEV4UVdrSFpjRGdpakhRd3NyNjhqTmZFZTdhTkRV?=
+ =?utf-8?B?TUhWMEwyTTRSMU11bGxsL25ncEtFVkpLNFl1K1ZEOXRBN0k1ekxhTmNBMGto?=
+ =?utf-8?Q?y3L+NqgtOA1I+AvSMb?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 866104c0-2a6c-4dc1-eb0e-08df5036b73c
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:40:04.3786
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cnL+ROJtYGh/6p3l9IB5yqK+/+HCprknDyo52X5GBIEfIVAz9rv0ZqsyLJzvRLynhztu3b52t+b7RRrzqn/R/A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5832
 
-
-
-On 26/11/26 09:09, Ilpo Järvinen wrote:
-> Bridge window sizing and resource assignment must not run concurrently
-> with another sizing and assignment pass or with device removal.
-> Preventing that requires holding locks across both phases. Many callers
-> outside of PCI core call pci_bus_size_bridges() immediately followed by
-> pci_bus_assign_resources() and cannot hold the PCI core internal locks
-> across the two calls.
+On 25/11/26 18:23, Aneesh Kumar K.V wrote:
+> Jason Gunthorpe <jgg@ziepe.ca> writes:
 > 
-> Add pci_bus_size_and_assign_resources() into PCI core which combines
-> these two operations and convert the callers that call them back to
-> back.
+>> On Tue, Nov 24, 2026 at 11:11:49AM +1100, Alexey Kardashevskiy wrote:
+>>> On 23/11/26 19:33, Aneesh Kumar K.V (Arm) wrote:
+>>>> From: Dan Williams <dan.j.williams@intel.com>
+>>>>
+>>>> The first attempt at an ABI for this failed to account for naming
+>>>> collisions across host bridges:
+>>>>
+>>>> Commit a4438f06b1db ("PCI/TSM: Report active IDE streams")
+>>>>
+>>>> Revive this ABI with a per host bridge link that appears at first stream
+>>>> creation for a given host bridge and disappears after the last stream is
+>>>> removed.
+>>>>
+>>>> For systems with many host bridge objects it allows:
+>>>>
+>>>>       ls /sys/class/tsm/tsmN/pci*/stream*
+>>>>
+>>>> ...to find all the host bridges with active streams without first iterating
+>>>> over all host bridges. Yilun notes that is handy to have this short cut [1]
+>>>> and from an administrator perspective it helps with inventory for
+>>>> constrained stream resources.
+>>>>
+>>>> Link: http://lore.kernel.org/aXLtILY85oMU5qlb@yilunxu-OptiPlex-7050 [1]
+>>>> Reviewed-by: Xu Yilun <yilun.xu@linux.intel.com>
+>>>> Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+>>>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>>>> ---
+>>>>    Documentation/ABI/testing/sysfs-class-tsm | 13 ++++
+>>>>    drivers/pci/ide.c                         |  4 +
+>>>>    drivers/virt/coco/tsm-core.c              | 95 +++++++++++++++++++++++
+>>>
+>>> I'll take to the tsm tree, thanks!
+>>
+>> Lets not take any new sysfs APIs please. These all need a careful
+>> thing and we are not having a good history right now on any of these.
+>>
+>> I'm not even sure what this is supposed to be for, is it debugging?
 > 
-> Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
-> Cc: stable@vger.kernel.org
-
-For the coldfire changes:
-
-Acked-by: Greg Ungerer <gerg@linux-m68k.org>
-
-Regards
-Greg
-
-
-
-> ---
->  arch/arm/kernel/bios32.c           | 5 ++---
->  arch/m68k/coldfire/pci.c           | 3 +--
->  arch/mips/pci/pci-legacy.c         | 5 ++---
->  arch/sh/drivers/pci/pci.c          | 3 +--
->  drivers/parisc/lba_pci.c           | 7 ++-----
->  drivers/pci/hotplug/acpiphp_glue.c | 3 +--
->  drivers/pci/setup-bus.c            | 7 +++++++
->  drivers/pcmcia/cardbus.c           | 3 +--
->  include/linux/pci.h                | 1 +
->  9 files changed, 18 insertions(+), 19 deletions(-)
 > 
-> diff --git a/arch/arm/kernel/bios32.c b/arch/arm/kernel/bios32.c
-> index ac0e890510da..555bfb091d30 100644
-> --- a/arch/arm/kernel/bios32.c
-> +++ b/arch/arm/kernel/bios32.c
-> @@ -510,15 +510,14 @@ void pci_common_init_dev(struct device *parent, struct hw_pci *hw)
->  		/*
->  		 * We insert PCI resources into the iomem_resource and
->  		 * ioport_resource trees in either pci_bus_claim_resources()
-> -		 * or pci_bus_assign_resources().
-> +		 * or pci_bus_size_and_assign_resources().
->  		 */
->  		if (pci_has_flag(PCI_PROBE_ONLY)) {
->  			pci_bus_claim_resources(bus);
->  		} else {
->  			struct pci_bus *child;
->  
-> -			pci_bus_size_bridges(bus);
-> -			pci_bus_assign_resources(bus);
-> +			pci_bus_size_and_assign_resources(bus);
->  
->  			list_for_each_entry(child, &bus->children, node)
->  				pcie_bus_configure_settings(child);
-> diff --git a/arch/m68k/coldfire/pci.c b/arch/m68k/coldfire/pci.c
-> index 5afb207ccc51..dd21c77c43a6 100644
-> --- a/arch/m68k/coldfire/pci.c
-> +++ b/arch/m68k/coldfire/pci.c
-> @@ -250,8 +250,7 @@ static int __init mcf_pci_init(void)
->  	rootbus->resource[0] = &mcf_pci_io;
->  	rootbus->resource[1] = &mcf_pci_mem;
->  
-> -	pci_bus_size_bridges(rootbus);
-> -	pci_bus_assign_resources(rootbus);
-> +	pci_bus_size_and_assign_resources(rootbus);
->  	pci_bus_add_devices(rootbus);
->  	return 0;
->  }
-> diff --git a/arch/mips/pci/pci-legacy.c b/arch/mips/pci/pci-legacy.c
-> index dae6dafdd6e0..ec0e42d9a895 100644
-> --- a/arch/mips/pci/pci-legacy.c
-> +++ b/arch/mips/pci/pci-legacy.c
-> @@ -129,15 +129,14 @@ static void pcibios_scanbus(struct pci_controller *hose)
->  	/*
->  	 * We insert PCI resources into the iomem_resource and
->  	 * ioport_resource trees in either pci_bus_claim_resources()
-> -	 * or pci_bus_assign_resources().
-> +	 * or pci_bus_size_and_assign_resources().
->  	 */
->  	if (pci_has_flag(PCI_PROBE_ONLY)) {
->  		pci_bus_claim_resources(bus);
->  	} else {
->  		struct pci_bus *child;
->  
-> -		pci_bus_size_bridges(bus);
-> -		pci_bus_assign_resources(bus);
-> +		pci_bus_size_and_assign_resources(bus);
->  		list_for_each_entry(child, &bus->children, node)
->  			pcie_bus_configure_settings(child);
->  	}
-> diff --git a/arch/sh/drivers/pci/pci.c b/arch/sh/drivers/pci/pci.c
-> index 878a27a1acfb..c91ca8f4cb1c 100644
-> --- a/arch/sh/drivers/pci/pci.c
-> +++ b/arch/sh/drivers/pci/pci.c
-> @@ -81,8 +81,7 @@ static void pcibios_scanbus(struct pci_channel *hose)
->  		need_domain_info = 1;
->  	}
->  
-> -	pci_bus_size_bridges(hose->bus);
-> -	pci_bus_assign_resources(hose->bus);
-> +	pci_bus_size_and_assign_resources(hose->bus);
->  	pci_bus_add_devices(hose->bus);
->  }
->  
-> diff --git a/drivers/parisc/lba_pci.c b/drivers/parisc/lba_pci.c
-> index 5197a3c93c70..39ab93ba458b 100644
-> --- a/drivers/parisc/lba_pci.c
-> +++ b/drivers/parisc/lba_pci.c
-> @@ -1639,11 +1639,8 @@ lba_driver_probe(struct parisc_device *dev)
->  	if (is_pdc_pat()) {
->  		/* assign resources to un-initialized devices */
->  
-> -		DBG_PAT("LBA pci_bus_size_bridges()\n");
-> -		pci_bus_size_bridges(lba_bus);
-> -
-> -		DBG_PAT("LBA pci_bus_assign_resources()\n");
-> -		pci_bus_assign_resources(lba_bus);
-> +		DBG_PAT("LBA pci_bus_size_and_assign_resources()\n");
-> +		pci_bus_size_and_assign_resources(lba_bus);
->  
->  #ifdef DEBUG_LBA_PAT
->  		DBG_PAT("\nLBA PIOP resource tree\n");
-> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
-> index 78e3effbb32d..632344f34cae 100644
-> --- a/drivers/pci/hotplug/acpiphp_glue.c
-> +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> @@ -465,8 +465,7 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
->  		max = pci_scan_bridge(bus, dev, max, 1);
->  		if (dev->subordinate) {
->  			pcibios_resource_survey_bus(dev->subordinate);
-> -			pci_bus_size_bridges(dev->subordinate);
-> -			pci_bus_assign_resources(dev->subordinate);
-> +			pci_bus_size_and_assign_resources(dev->subordinate);
->  		}
->  	}
->  }
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index ed16ef7c26fa..29ec9ba59d92 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
-> @@ -2492,3 +2492,10 @@ void pci_assign_unassigned_bus_resources(struct pci_bus *bus)
->  	__pci_bus_assign_resources(bus, &add_list, NULL);
->  }
->  EXPORT_SYMBOL_GPL(pci_assign_unassigned_bus_resources);
-> +
-> +void pci_bus_size_and_assign_resources(struct pci_bus *bus)
-> +{
-> +	pci_bus_size_bridges(bus);
-> +	__pci_bus_assign_resources(bus, NULL, NULL);
-> +}
-> +EXPORT_SYMBOL_GPL(pci_bus_size_and_assign_resources);
-> diff --git a/drivers/pcmcia/cardbus.c b/drivers/pcmcia/cardbus.c
-> index 5e5cf2c3e2c8..19df3f9228a7 100644
-> --- a/drivers/pcmcia/cardbus.c
-> +++ b/drivers/pcmcia/cardbus.c
-> @@ -81,8 +81,7 @@ int __ref cb_alloc(struct pcmcia_socket *s)
->  	/*
->  	 * Size all resources below the CardBus controller.
->  	 */
-> -	pci_bus_size_bridges(bus);
-> -	pci_bus_assign_resources(bus);
-> +	pci_bus_size_and_assign_resources(bus);
->  	cardbus_config_irq_and_cls(bus, s->pci_irq);
->  
->  	/* socket specific tune function */
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index aa3765a20a96..d89aeb7c9ff7 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -1569,6 +1569,7 @@ resource_size_t pcibios_retrieve_fw_addr(struct pci_dev *dev, int idx);
->  void pci_bus_assign_resources(const struct pci_bus *bus);
->  void pci_bus_claim_resources(struct pci_bus *bus);
->  void pci_bus_size_bridges(struct pci_bus *bus);
-> +void pci_bus_size_and_assign_resources(struct pci_bus *bus);
->  int pci_claim_resource(struct pci_dev *, int);
->  int pci_claim_bridge_resource(struct pci_dev *bridge, int i);
->  void pci_assign_unassigned_resources(void);
+> I think this helps users identify active IDE streams and determine how
+> many secure streams remain available on the host bridge. I would not
+> classify it as a debugging-only aid.
+> 
+> A sample output for a toplogy given below
+> # lspci -t
+> -[0000:00]-+-01.0-[01]--+-00.0
+>             |            \-00.1
+>             +-02.0-[02]----00.0
+>             \-03.0-[03]----00.0
+
+
+"sudo pciutils/lspci -vvs 0000:e1:00.0" prints IDs (for example ID0) in:
+
+SelectiveIDE#0 Ctl: En+ XT- NPR- PR- CPL- PCRC- CFG- HdrEnc=no Alg='AES-GCM-256-96b' TC0 TeeLim+ ID0 Default
+
+
+should be enough to get the picture of streams. I have a silly script for that:
+
+https://github.com/AMDESE/linux-kvm/commit/d2f2e4780b427222003c9b6d4ec2772a53bef87e
+
+So the sysfs is cure but not necessary and I'd think ctlv will report some of that at some point later on. Thanks,
+
+> #
+> 
+> # pwd
+> /sys/class/tsm/tsm0/pci0000:00
+> # ls
+> 0000:00:01.0  0000:00:03.0              pci_bus  stream0.0.0  trust_policy
+> 0000:00:02.0  available_secure_streams  power    trust        uevent
+> # cat available_secure_streams
+> 255
+> # ls -al stream0.0.0
+> lrwxrwxrwx 1 root root 0 Jan  1 00:48 stream0.0.0 -> 0000:00:02.0/0000:02:00.0
+> #
+> 
+> Here, I have set up an IDE stream with 0000:02:00.0.
+> 
+> The previous discussion cited in the cover letter indicated a need for
+> this because the number of streams available at the host bridge level is
+> limited.
+> 
+> -aneesh
+
+-- 
+Alexey
 
