@@ -1,70 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211187;
-	b=ekrVs6kg65LBUrAqBurjNgA5dkgWQIXcJ6ApIbdBIfkKxlzPQWNxMrkePrHZNA/6HcSB
-	 MjuipgjzkeVIiOhe2kY340wy/YXxNuKxn1loPf31scPOvhwmYC9U8X1W9iVWHi3UbqFHo
-	 ZePuUCE6XOBqljnM8khGSWIGWEpv7cDTr7UC5IklFdH776mJwq8ihmJ41XzsNfS9KqSi1
-	 Pv/fZgD6fLlzwv4271VoAJgp5QYwSrnNjS7pgX7DeOYqJd/oU6eB8X+pmDvklcSk4kdOu
-	 bTXrqbkchIB/SyyJGVC9GW9Zeo936AJFBwGIkVZfYFMGJYE9WjGX9ceum3H1xXU5IUA==
+	t=1796212519;
+	b=olN/ox+7JSEe49KSwTzgNror/kO990Xjfh2fV/e8RwjKxiF9qp50ulipvos3vMvLUVxr
+	 rZ0i7goK/qmWIp36PUCAVJ+6yqgw6qnTEkrgOg5Q4nZPdWp395tTNlZsnSb951tyJzAR1
+	 4+97Dg6P4lTILYqQEzvyIUjtdUNNFjJFAMo702eTTb/7hxC/hNFinH/vaV8vQi/7/whMP
+	 Nf6pj3AyXj9EppP75zd8cdG/Kjz1RwtPIGJwGZoCAZVXk9FFzM+WEl/uf2IABEXrHfZAZ
+	 ReUxfRp5kDtXOeE/z2+rI6Db+xbmYBpVpmPtgB2S4tfR7oleHEGJ8OyL5TrC2Cirm9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211187;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
-	b=jjg60sS2I8scv0BkMbSTLqt/yPQSVPnfXbYDVKujTLfIHqk6XkZnbuqHvRpHlnJBsihA
-	 h5jVOrViB4/5GlaAx6Dk18Ds/C601lAMesLB8+pWpziCj9uEkXxvg2nMuLDC/n+dX/72b
-	 3R679LNJbEVfscTP6khk12NCfA+Za0oh0Eo05MGdWBaKIcE6bZbYzw/3Bl/vAuVDcHQeH
-	 5k8tpDyInOmA6u+6pWBNZcSZaMckRxG8sMsFC179ViRxFo0Lad00veKC6wjS+VRnxg8CP
-	 G3B6IO+CFkZjtBP91mIlkFaH49l/ig1AkxRbaPtpR6mBA0sfk5AfL7hHVyG/AUBnBlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212519;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3HvlnIWK/mXGSOPBvlbGEtx2wqoP4czMhk6Z88HNQ7w=;
+	b=vUP6hu2JgFQV7iGqE8GkmI9/mxNEavSfyOsynIrBMaQIw4/qJrjLmapZ2efrnbE2vnQB
+	 yI6lCzW8lE51CedpkB91brVqiYIHzZ1VKRs948ciPPvErfMmpe2ceut7fEdz5wNuB9EEm
+	 P9v9x4J4iqUkgS+qqEDxzxxLvfWBeouNIu9gGW6pav/K3zwl1UMN1BYgCyP4i17+ExrOX
+	 infiPjP1m6wlhWRkuVkQb+zPxkBG5uvUto6Epi6opNn46tlzKVB4I0N4JxeYbS+LKDOWz
+	 BYjB5w2o1h+fgXwpnymUHdsbPez5eCndqGuRqHWcuW+B5nhVBLqP2mlC6kbeX+4CM0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/FJsJ+g";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLlioi+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4C4606A322;
-	Wed,  2 Dec 2026 11:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F64E606A31A;
+	Wed,  2 Dec 2026 11:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/FJsJ+g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255091F00899;
-	Wed,  2 Dec 2026 11:32:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLlioi+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689F31F00919;
+	Wed,  2 Dec 2026 11:55:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211186;
-	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=B/FJsJ+gpH0K0umZk21R0xffjzAf/nmFcfDzy1dWEfGXzjgIgYCALuc5TgHI+0t+b
-	 IN7uaUYl5KeY2u3gfIhUmVv5hTuXkjRMWAqgF2YOs2ws9VjfAPi3oO8lOluD9TH5jx
-	 /atp2Kw5RXY5uaDrkL0FY3mnZnUpQ7S2Yqw2tRk0s1wCt0PAYiytyIUSzGCTrSKpPd
-	 aOmXkZS4pDHnWswrAZCUwq5EckZdJBTSqnoQ1judYEYHO2b38T4xRuKjC6LjCGBKqM
-	 s5z8CdJPoB9KU5Dqldqtvgwtn9xBHhsOev4qUIvXSo5PUhLHLymWbX9EKMKgfbqxyn
-	 PiRXAYn7AlKmg==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: tarunsahu@google.com
-Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
- <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
-  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
- <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
-  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
-  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
- Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
-  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
- <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
-  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
-  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
-  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
- compatibility
-In-Reply-To: <9huzse0imhob.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
-	message of "Mon, 30 Nov 2026 16:02:12 +0000")
-References: <20261110050202.529473-1-tarunsahu@google.com>
-	<20261110050202.529473-6-tarunsahu@google.com>
-	<2vxzo6bbwlqv.fsf@kernel.org> <9huzse0imhob.fsf@tarunix.c.googlers.com>
-Date: Wed, 02 Dec 2026 11:32:58 +0000
-Message-ID: <2vxz7bhrvrx1.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	s=k20260515; t=1796212518;
+	bh=3HvlnIWK/mXGSOPBvlbGEtx2wqoP4czMhk6Z88HNQ7w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oBLlioi+kZeI6TfaGi6Wjrf8iXYvUg4hvZLKOd7tqLFOXrZyV6Tt+Cgg9jQfk2KJf
+	 X5fzq46HurThshM8jubxhNq71SRyZeRx/jZpLSoVo75EA0VBHIT2xKDhFqW/la1zDz
+	 bvXN7oq63QLty9Bt0WfFoOfBEbhTQn7+33jQYcvO2quX5hFdP7g19usUuK/ghFAk4V
+	 dX6JnQfvEozzQCZuUiNZi6HMEOEZEu42LiPUHSo3+vjHQD/1jMf4IcoBO5dGQyI2RX
+	 8NSNwHyeyW4nwOVqPtDVu8VZNth8Vl/Xi4FTAWnNL73YYdsXDtWSCjn7B5t/2F6N54
+	 EeIt2QrrL8Zpg==
+Message-ID: <f00374bc-e734-4341-a84c-f496ca5d5c6a@kernel.org>
+Date: Wed, 2 Dec 2026 13:55:13 +0200
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -74,31 +51,69 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 05/14] PCI: rzg3s-host: Initialize the IRQ domains
+ after the IRQs are masked
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org,
+ robh@kernel.org, bhelgaas@google.com, p.zabel@pengutronix.de,
+ geert+renesas@glider.be, magnus.damm@gmail.com, claudiu.beznea@tuxon.dev,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org,
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org
+References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
+ <20261019065025.2146539-6-claudiu.beznea@kernel.org>
+ <179562538809.5580.13436039230126479202.b4-reply@b4>
+Content-Language: en-US
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+In-Reply-To: <179562538809.5580.13436039230126479202.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30 2026, tarunsahu@google.com wrote:
 
-> Pratyush Yadav <pratyush@kernel.org> writes:
-[...]
->>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
->>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
+
+On 11/25/26 18:49, Manivannan Sadhasivam wrote:
+> On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
+>> From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 >>
->> That's not number of flags, that the number of bits in the bitmap.
->> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
->> + nr_optional.
->
-> I could think three name
->
-> KHO_SER_FLAGS_SIZE
-> KHO_SER_FLAGS_LEN
+>> The IRQ domain initialization requests the interrupts and installs the
+>> chained handlers before rzg3s_pcie_irq_init() masks the controller
+>> interrupt sources. An interrupt left enabled (e.g. by the bootloader,
+>> or latched from a previous controller state) could therefore fire
+>> before the controller initialization is complete and be handled on
+>> half-initialized state.
+>>
+>> Move the IRQ domain initialization after rzg3s_pcie_irq_init(), so that
+>> all the interrupt sources are masked by the time the handlers are
+>> installed.
+>>
+>> Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+>> ---
+>>
+>> Changes in v7:
+>> - none, this patch is new
+>>
+>>   drivers/pci/controller/pcie-rzg3s-host.c | 31 ++++++++++++------------
+>>   1 file changed, 15 insertions(+), 16 deletions(-)
+>>
+>> diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
+>> index cc985020d962..94345d6f0bee 100644
+>> --- a/drivers/pci/controller/pcie-rzg3s-host.c
+>> +++ b/drivers/pci/controller/pcie-rzg3s-host.c
+>> @@ -1418,7 +1418,10 @@ static int rzg3s_pcie_host_init_port(struct rzg3s_pcie_host *host)
+>>   	return ret;
+>>   }
+>>   
+>> -static int rzg3s_pcie_host_init(struct rzg3s_pcie_host *host)
+>> +static int
+>> +rzg3s_pcie_host_init(struct rzg3s_pcie_host *host,
+> 
+> This split seems unnecessary.
+This is here to avoid "CHECK: Alignment should match open parenthesis" from 
+checkpatch.pl and at the same time keep the line 80 chars long as previously 
+requested by Bjorn on this driver.
 
-This one sounds the best to me.
-
-> KHO_SER_FLAGS_WORDS
->
-> which one is more clearer?
-[...]
-
--- 
-Regards,
-Pratyush Yadav
+Thank you,
+Claudiu
