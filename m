@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238035;
-	b=zbBMfSJ7ku36OQHRD53ewORXhlhcOrgt3JTq7zmp7GkB38BvfFwsaZNT/gJnOLW3aolR
-	 CEhXIJDpT8UjuQqs/YUkNgdHmWuL1k4QTgM/G3Q22BlnAmx/UVtg2/SRKKkuH1SpBNlec
-	 QuaZgJei6wfPXBNwF7Pht/kDd0fDmWcNkij7J/k10KVXfE5mrUfy+Vzhw4BouMhCyDEJM
-	 NBBhxfHXil29N6OEVh/lwl4+g4+SSaBHYiVeLRiXVf67hg4whGeeRy+sP+F4YhZfI6UK/
-	 SRHoQa+x/r0k78AEZLjyWc8n6GzXsMEsp3PavCuC+/fDgkgE427nLY6+GAUOkR0ST+w==
+	t=1796238912;
+	b=GqlBbJ58KZnIy1+2JKp1tX/6aKJQmumh2vUWUEmtU3azoTZ9fxMcGR+EUYq/6qPRtUT5
+	 Od7y0/3Zz88Jymewr/+ERAYqX1IMrwoVrUywgqxJBUMkRlyelnx1ebtxd1aR7K+9wBBSV
+	 W6DijJxHDetIuYpyeQb/SvE9HeqqeYuAT6qJbZP1IA+vcZH3AZZye7Lj4UFiSRnNiPvhU
+	 p/IDsVO4G9qQhsz3POHS859P+0SM0Ozkj7j29bLNgh/vdLLz4vHPTXHJbGoCxF3/FmHAz
+	 mq1JnDZhFGt99LCcr51RMazutTVHKi/E/dnCjCSQsJE3LEiPL6iPubQip4XW47gnBsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238035;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=Aol6nKG18dkROJk38V1LgElR8miB4KyM9FUarU9XaIM=;
-	b=XepVs3+Cv+aVsWH6eqHHylMQ/QCNuLrlUdsl9uhU6Kv0yrZoDt+41zH1Ds39ajqBBRRF
-	 STk8jUNBzGQ0liQqRs/AZdZc5g/VEK6SxT/WBS/CxBRaioPLlXxyLKF2NXTwuMb7iLUjJ
-	 jERnOYSh6BnO9mI7LKV4418aBgfW5rcraZZfrLKAzj0h3bAJWP7lg3daCWdQbGclk0+Gh
-	 0Eo6X0Kywb2oD02jC2ZRkI76UHDEi+hHqiuhWcR6tJVsFCcWuzpBwzKgDYB9Z+chH3fvz
-	 S/aNc66BMrPquOVk6MNnKqUGZVJ/YgAIhca3mwm6MYPcMVMB40AlJphJ+wfO0swisiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238912;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=zJSH952Y21Yokh8iKognuVqtcLs5VF8EFPapuO0uk7E=;
+	b=42G6OazSmnTHDbwWzCQnf7Xq8pUajPQMWGASfoKazPkiJA5LEb3y+tewjXvvEwWSL2Fj
+	 E+tXz7TZdeePSxKdwZDFNNLW7yCmVbcWM5rCJqq7ipZyDI0aCk8TshKJ/OyGjEWWItJsn
+	 fc7CpcpbXjEcRrBbFfed5+sQi3BRq8EkO2DilSwjdr6qY08i2f34HPQZWnp4I3nbsqqDP
+	 1QbF4xRCFEsHp5HNTxxdpjlPZ7IyFtebXrfbmui1grigHc550rvKfTcMgs+AVGMe5/xm4
+	 4n6wVZCk+9LIm8qmOsblS0Qx9aOkDuUbOtEnSfmriwUstUUoS+PK08BtsPPwA5sCSwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I3hPgZNg;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pr7pMprb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635EB606A692
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 19:00:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635EB606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738E8606A330
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 19:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I3hPgZNg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796238034;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Aol6nKG18dkROJk38V1LgElR8miB4KyM9FUarU9XaIM=;
-	b=I3hPgZNgWHZM+VczEzTSfez0pRoFO5sngurz1GuEYdTxSs5bF9EqumfLi/NbIo8NzgTp9c
-	L1CiS0HmFKtQIQ/p0puxPg25oJhputlru1T43ymWQ5I/DCw3Zun7EvIqkZTyOBo9jliFlc
-	vLEUkA9T/yhjoWTECMwZxqhvJtpU1uk=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-526-0V4vPfv1N7uOUTTK4-fouQ-1; Wed,
- 2 Dec 2026 19:00:27 +0000
-X-MC-Unique: 0V4vPfv1N7uOUTTK4-fouQ-1
-X-Mimecast-MFC-AGG-ID: 0V4vPfv1N7uOUTTK4-fouQ_1796238026
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D6335195C585;
-	Wed,  2 Dec 2026 19:00:25 +0000 (UTC)
-Received: from llong-thinkpadp16vgen1.rmtusnh.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 762627DD;
-	Wed,  2 Dec 2026 19:00:24 +0000 (UTC)
-From: Waiman Long <longman@redhat.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Jinhui Guo <guojinhui.liam@bytedance.com>,
-	Waiman Long <longman@redhat.com>
-Subject: [PATCH RESEND v4 2/2] PCI: Call local_pci_probe() directly in pci_call_probe() if affined to the right node
-Date: Wed,  2 Dec 2026 14:00:07 -0500
-Message-ID: <20261202190007.1852337-3-longman@redhat.com>
-In-Reply-To: <20261202190007.1852337-1-longman@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pr7pMprb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B3A01F00896;
+	Wed,  2 Dec 2026 19:15:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796238911;
+	bh=zJSH952Y21Yokh8iKognuVqtcLs5VF8EFPapuO0uk7E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Pr7pMprb7z2J2aSMJkNqmgMxTAuTKuuhI7yX7F++imGdllwdMQlTH2BMX5tMeEJ9v
+	 6d7TZU6FYV5NWjK67kNjzR3VOy2JW9rnWA1i/5BVKCnxU+O6qADHcI91oAwLMftJRZ
+	 xPWrmvz1lJofS07s1CoEoB2c+egGgMjxEpeUkkY1yIuT5oeZFGLaRtHPbKYQyKWh6r
+	 /Tzy3DwhgdkpMLhsx1q1q6hHFakfyDXQlFdSggYB9aA4u+nyvgyvunR3U2jveYibcS
+	 pLMD0T9N2UkhuWA1PYgvvQxaHsJF0uWYTFl4pOqnFDqGO8bmo/44XQSRwe4Am2Yapn
+	 GuTPglWXvALJA==
+Message-ID: <sashiko-outbox-246537@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RESEND v4 2/2] PCI: Call local_pci_probe() directly in
+ pci_call_probe() if affined to the right node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Waiman Long" <longman@redhat.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261202190007.1852337-3-longman@redhat.com>
 References: <20261202190007.1852337-1-longman@redhat.com>
+ <20261202190007.1852337-3-longman@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 19:15:11 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -83,87 +60,123 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Currently pci_call_probe() will unconditionally queue a work function
-to perform the actual device probing whenever the device is associated
-with a valid NUMA node. The use of work function originally comes from
-commit 873392ca514f ("PCI: work_on_cpu: use in drivers/pci/pci-driver.c")
-to execute the device probing and allocate memory on the right node
-where the device bus is attached to.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] PCI: cpumask_subset() in pci_call_probe() misses unbound
+  async_wq workers
+- [Medium] PCI: affine_to_node check in pci_call_probe() bypasses
+  HK_TYPE_DOMAIN
+- [Low] PCI: pci_call_probe() checks node state and affinity before
+  disabling hotplug
+--
 
-This is inefficient to schedule another work function in the same or a
-neigboring CPU and wait for its completion when the current task is a
-work function itself queued by pci_call_probe() or async_schedule_dev()
-that has been affined to the right node already. It will also reduce
-the amount of parallelism as noted in [1].
+commit 9f7bc4a2d73c970ab760b19214b180be397319cb
+Author: Waiman Long <longman@redhat.com>
 
-Fix that by calling local_pci_probe() directly if the current task has
-been affined to the right NUMA node. Now lockdep dynamic key will only
-be used if the current task is a wq kworker but is not affined to the
-right node.
+PCI: Call local_pci_probe() directly in pci_call_probe() if affined to the =
+right node
 
-[1] https://lore.kernel.org/linux-pci/20251227113326.964-1-guojinhui.liam@bytedance.com/
+This commit modifies pci_call_probe() to invoke local_pci_probe() directly
+instead of queueing work when current->cpus_ptr is a subset of the target
+NUMA node's cpumask.
 
-Signed-off-by: Waiman Long <longman@redhat.com>
----
- drivers/pci/pci-driver.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+> index 57c52dd292ea6..13f4312e74f7d 100644
+> --- a/drivers/pci/pci-driver.c
+> +++ b/drivers/pci/pci-driver.c
+> @@ -398,6 +398,8 @@ static int pci_call_probe(struct pci_driver *drv, str=
+uct pci_dev *dev,
+>  {
+>  	int error, node, cpu;
+>  	struct drv_dev_and_id ddi =3D { drv, dev, id };
+> +	bool node_invalid, affine_to_node;
+> +	const struct cpumask *node_cpus;
+> =20
+>  	/*
+>  	 * Execute driver initialization on node where the device is
+> @@ -406,14 +408,24 @@ static int pci_call_probe(struct pci_driver *drv, s=
+truct pci_dev *dev,
+>  	 */
+>  	node =3D dev_to_node(&dev->dev);
+>  	dev->is_probed =3D 1;
+> +	node_invalid =3D node < 0 || node >=3D MAX_NUMNODES || !node_online(nod=
+e);
+> +
+> +	if (node_invalid) {
+> +		node_cpus =3D cpu_online_mask;
+> +		affine_to_node =3D false;
+> +	} else {
+> +		node_cpus =3D cpumask_of_node(node);
+> +		/* Check if the current task is affined to the right node */
+> +		affine_to_node =3D cpumask_subset(current->cpus_ptr, node_cpus);
+> +	}
 
-diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-index 57c52dd292ea..13f4312e74f7 100644
---- a/drivers/pci/pci-driver.c
-+++ b/drivers/pci/pci-driver.c
-@@ -398,6 +398,8 @@ static int pci_call_probe(struct pci_driver *drv, struct pci_dev *dev,
- {
- 	int error, node, cpu;
- 	struct drv_dev_and_id ddi = { drv, dev, id };
-+	bool node_invalid, affine_to_node;
-+	const struct cpumask *node_cpus;
- 
- 	/*
- 	 * Execute driver initialization on node where the device is
-@@ -406,14 +408,24 @@ static int pci_call_probe(struct pci_driver *drv, struct pci_dev *dev,
- 	 */
- 	node = dev_to_node(&dev->dev);
- 	dev->is_probed = 1;
-+	node_invalid = node < 0 || node >= MAX_NUMNODES || !node_online(node);
-+
-+	if (node_invalid) {
-+		node_cpus = cpu_online_mask;
-+		affine_to_node = false;
-+	} else {
-+		node_cpus = cpumask_of_node(node);
-+		/* Check if the current task is affined to the right node */
-+		affine_to_node = cpumask_subset(current->cpus_ptr, node_cpus);
-+	}
- 
- 	cpu_hotplug_disable();
- 	/*
--	 * Prevent nesting work_on_cpu() for the case where a Virtual Function
--	 * device is probed from work_on_cpu() of the Physical device.
-+	 * Prevent nesting queue_work_on() for the case where a Virtual Function
-+	 * device is probed from queue_work_on() of the Physical function or
-+	 * when the current task is affined to the right node.
- 	 */
--	if (node < 0 || node >= MAX_NUMNODES || !node_online(node) ||
--	    pci_physfn_is_probed(dev)) {
-+	if (node_invalid || affine_to_node || pci_physfn_is_probed(dev)) {
- 		error = local_pci_probe(&ddi);
- 	} else {
- 		struct pci_probe_arg arg = { .ddi = &ddi };
-@@ -440,8 +452,7 @@ static int pci_call_probe(struct pci_driver *drv, struct pci_dev *dev,
- 		 * targets.
- 		 */
- 		rcu_read_lock();
--		cpu = cpumask_any_and(cpumask_of_node(node),
--				      housekeeping_cpumask(HK_TYPE_DOMAIN));
-+		cpu = cpumask_any_and(node_cpus, housekeeping_cpumask(HK_TYPE_DOMAIN));
- 
- 		if (cpu < nr_cpu_ids) {
- 			struct workqueue_struct *wq = pci_probe_wq;
--- 
-2.56.1
+[Severity: Medium]
+Does cpumask_subset(current->cpus_ptr, node_cpus) ever match workers from
+async_schedule_dev() on multi-node NUMA systems?
 
+async_schedule_dev() queues work onto async_wq, which is allocated with
+WQ_UNBOUND and default non-strict affinity (affn_strict =3D=3D false):
+
+kernel/workqueue.c:pool_allowed_cpus() {
+	if (!is_percpu_pool(pool) && pool->attrs->affn_strict)
+		return pool->attrs->__pod_cpumask;
+	else
+		return pool->attrs->cpumask;
+}
+
+create_worker() binds unbound workers to pool_allowed_cpus(pool), so an
+async_wq worker's current->cpus_ptr spans wq_unbound_cpumask across all
+NUMA nodes rather than a single node.  On multi-node systems,
+affine_to_node is always false for async_wq workers, so they still allocate
+a dynamic lockdep key and serialize probing via queue_work_on() on
+pci_probe_wq.
+
+> =20
+>  	cpu_hotplug_disable();
+
+[Severity: Low]
+Can evaluating node_online(node), cpumask_of_node(node), and
+cpumask_subset(current->cpus_ptr, node_cpus) before cpu_hotplug_disable()
+race with CPU hotplug?
+
+If the CPUs in current->cpus_ptr are taken offline before
+cpu_hotplug_disable() is reached, current's affinity is broken and the task
+is migrated to another node, while pci_call_probe() proceeds with the stale
+affine_to_node =3D=3D true result and runs local_pci_probe() on the wrong N=
+UMA
+node.
+
+>  	/*
+> -	 * Prevent nesting work_on_cpu() for the case where a Virtual Function
+> -	 * device is probed from work_on_cpu() of the Physical device.
+> +	 * Prevent nesting queue_work_on() for the case where a Virtual Function
+> +	 * device is probed from queue_work_on() of the Physical function or
+> +	 * when the current task is affined to the right node.
+>  	 */
+> -	if (node < 0 || node >=3D MAX_NUMNODES || !node_online(node) ||
+> -	    pci_physfn_is_probed(dev)) {
+> +	if (node_invalid || affine_to_node || pci_physfn_is_probed(dev)) {
+>  		error =3D local_pci_probe(&ddi);
+>  	} else {
+
+[Severity: Medium]
+Can the affine_to_node fast path run local_pci_probe() on domain-isolated
+CPUs and bypass housekeeping_update() synchronization?
+
+node_cpus is cpumask_of_node(node), which includes isolated CPUs excluded
+from housekeeping_cpumask(HK_TYPE_DOMAIN).  When current->cpus_ptr is a
+subset of cpumask_of_node(node) (for example, a task with default affinity
+on a single-node system or a task affined to a node that contains isolated
+CPUs), affine_to_node is true even if current->cpus_ptr includes isolated
+CPUs.  Calling local_pci_probe() directly here skips the RCU-protected
+housekeeping_cpumask(HK_TYPE_DOMAIN) check and pci_probe_wq execution that
+608fedd2f303 ("PCI: Prepare to protect against concurrent isolated cpuset
+change") and 29b306c44eb5 ("PCI: Flush PCI probe workqueue on cpuset
+isolated partition change") rely on when flushing in-flight probes during
+cpuset isolation updates.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202190007.1852=
+337-1-longman@redhat.com?part=3D2
