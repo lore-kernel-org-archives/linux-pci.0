@@ -1,54 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172046;
-	b=uJpJRt3U0rlwnOq5fbwTLyagjFpC9jCI31Up3cKB6dVzoqKBi6CU9PRVfuS7coe3RBhY
-	 SHhsOrRTh5e//EcwdzCqNz1iyJiYHzsdMTW8BiC9ZdMZ5plWE553zDuuHk7i1sthGJBwI
-	 +YGW1s5npKEk2F40V+U+NZnpYEniGeH5RtRlo1gvXPvc67g7ordSUbMO6JWRq9m+m++Tn
-	 55MjYUTUUHMWpo592tA11v1osXxyNOfHsVh0iEHU57n79QtONHKagvHqZk2UUfKvb5JPZ
-	 1oIiyN6X9SislzqCPqIVx7CdMPaV4Q6PP1q8YkQLVJPkf5VJHXtPTp5SKZtGOI9GVXg==
+	t=1796172172;
+	b=IInRbztSY0t9jKKfngxYYKfeP21tHrpRTZR5MdONFabqUMwOzMzzsb5Vp8hIa56hQcQq
+	 B3I6nh0wIRUrFsYVV7KYdHsARe26CxiFtF8q/Drk1JuYACL94MZAyALpbvOgNH3phdmLw
+	 is9wdO5KzFe7PQfwEl9CqpSseuDswBngXLy5uMIhkXd6TzPPgH8fyAcyHOVbjDioqdq39
+	 ph95PD99+UqGuuJjqKWBLIfF6c/ss9bOSM04SUAZY6QiBndrKTBB9U4zRG1IL7keZzQCi
+	 ENLVeF6GCixrdd/FK6vQCs8EzPdKjzBvJBzfE4QSm//9w+KQt4BkEZIjUZHOBtt9Bpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172046;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=b1Z+Yh/UyIX+Nz/ZfEVlX0fWWhcg05Z9I4A1ldw9nu0=;
-	b=nfgUEmYXb10dRe64DTss66XPIRmuYmZHQMIr5dkiOmXw+XVCYjqxsvNU+AFquQFXeWK0
-	 j/YMDIkb2YNYwMh0vvgTHoqX9gOs/m5CEKiGhCSMS1gspwvm4ncSpVaIB63KkANLpp69/
-	 HN+j3U6DSgfylruDDVTW9QpXct/iVH7YwjrQHr3iUc+fRWrApeqyyTDfVnDjF8GkELlpO
-	 ayGgp7Zy5+LeGo3zzzs2iZQGntvBLH3+qS/jZt0ASLUDUgLYoQ8heiyqAhdoyQgYBluou
-	 md1eSXlcU5X/QSy3l+ginSsSI/TS3SU//qllvoMBo+Oj9Uw/i9fmZfi2zsSZ2hYwJUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+	b=2mkHYLC2MGPwGdnJE/t7aKa93sZ2RZqnLk9qx0rbzi4to2lyyvN0w5fkE8rZpkztQxT/
+	 3OUDEXcGfinCC0jkd/3ZkBdr5/NKazFWDu0sW4a6P35Sh8g/5TWmFJ0it/zG2IiFMpjAt
+	 GxJHL0kSU0FpWdNbx8K0hufPYObsGeiKCGcGvl2nMrsWWVdV6xmGgHgVY/Sd52U/LWY58
+	 FKJ4zajQf+Dj/hSxD2jWnztnrhECQbEtD1FQtrwQBYNKoDZjtXCZVlMDjal9FFlyhD58x
+	 i5h64Rs8p9C2fMKSjTBj+tLF2SMOYzeFgdci2eNRhH4O0IF+y8OjGsGuMXNQK1oBKHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPOdAvkh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Hzq1MBC/";
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF945606A32D;
-	Wed,  2 Dec 2026 00:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C8A2606A325
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 00:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C8A2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPOdAvkh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8D611F00896;
-	Wed,  2 Dec 2026 00:40:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796172046;
-	bh=b1Z+Yh/UyIX+Nz/ZfEVlX0fWWhcg05Z9I4A1ldw9nu0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KPOdAvkhQXO0WJyfuokFSkmpONrLbDoaHROBKQ5u+2AZ9D0rQ1lk5YVaCQCsW+Sx+
-	 sCxJNHezKs+lAycO/nF6pO8N1GHLayZhgYXBGiCeImQOibIu7vMX9+1ehMKU+kM5hS
-	 JDrWGigVDAh3DTVtNrKjkwF0wsvGIkNWGT/WoY4T+NSMcK8TBKti1ufOO4BD4WuCYw
-	 BcD8kKB1HJn4d3Tiv4Oi8b63Vhmpv9aMWOHWFadG868N0W69FQFSFTWM+JWxEbaWUG
-	 qtzBsi+v85O+zGKxpbWY56G9LQwjLCnlgI6NSCQSgRNCJIJpMFevlW1+biA0D4fvTl
-	 7/G/sRhnFyLOw==
-Date: Wed, 2 Dec 2026 00:40:42 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Rama Krishna Katta <ramakrishna.katta@arm.com>
-Cc: mj@ucw.cz, linux-pci@vger.kernel.org, linux-cxl@vger.kernel.org
-Subject: Re: [PATCH pciutils] lspci: Avoid fetching DOE mailbox registers
-Message-ID: <20261202004042.06b2dc40@jic23-hlaptop>
-In-Reply-To: <20261129212557.3580322-1-ramakrishna.katta@arm.com>
-References: <20261129212557.3580322-1-ramakrishna.katta@arm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Hzq1MBC/
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so4925ad.1
+        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 16:42:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796172171; x=1796776971; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+        b=Hzq1MBC/4iTL8s2rMmYVMTaH/tG2SLCH5pCmc+IBJ0EgtgiM0XoPm5cR8/kQxuEH2Q
+         Q0NuKfPS9IZqW4bZ8fiK1rsk6K6w6fwKaw2TGmD8eRX7JghMU1QdRGhhcoH+Eb38pcc6
+         +SlMg9ci5dgI9v8EZe+kbJjo3fwLK5CieBNoSKJ//xG1sSE2W2og3CAh1ICXxXYjIwZm
+         oYyior19R7D9oaAQma8YVlQN7mzTPjOhnhcQR0/8fbLJ3ko6I4SNtlLcFrGKXKpGaYL2
+         BB+Fw1ZJDV0IgG2jk5ig2Hg8y2Z5aTSe2j5qiTzI5jT5GN0FRtfWCFSiUUz8AEGxT9zS
+         4l4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796172171; x=1796776971;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+        b=Up2mGYXaDPvhKMWykupEN5mSXepQMmehUP67bU26zuzzb4tQIDuhRbT7EsNl0l2NRF
+         TgsLcNvxBbFE4gw2exs/gJx+kll/c4Jz1ingqmBmb1g7vI+YkrUKiAwvdkDuwI4K0s+P
+         1XAcc+zFIK3e3QDOFM3Y8guW9p0FFCB1xE4Nbk2RYwjlG4OJdxXWK2q46V1c16n0KkGR
+         LrmbodapHF4c128Vzs5Abu8ZijF36YwGaCnuF1grvjZD4rcO+8LWR0g3tnTFBZn9Bc5x
+         Q2JzH7HFi4cAPZj8c6bRddnGs4NXVBaoQAFDqRJbHi9wmpq/rI93y5lJX8SUDJ1sKYbI
+         hSlA==
+X-Forwarded-Encrypted: i=1; AL+hErHmB+TIxWaXswJHuUsyBcm1SnLJWNfaF/9LpHv7d4+fgoAccL6Od7PCwjYgwTRi00rugYEa5ZKNl/o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wrsegVwM6VmOIkx5J6Ch11il3CHgveU8YhgtwrjglwfJdF3CW
+	qom4e5wsgeMDg1m0azagtFKLQaZrBCEwMDAkr6aCqRoc6JxpTAuK0rp33h6g3rTYIQ==
+X-Gm-Gg: AZFdTZdPaEYPhPoSwN43b92P8f8099ckqnPLjTI72lYhhcGbLVo73/UdxYEPOPYqdMC
+	OtjX3zM8gT7rrfmmfvBIZx+oszFNZEgN1Qxiw66rpzulEb6ixn07AIPsQ02dCOtK/BA+BBQTBuX
+	MLy7//jf5ISya2AdU0LcpDxe/bq8bnItyEKWiuGYCOAOZz1aHM5y1ebQD9kBQ26Ui1/YxsKrDJa
+	pKIAUciMHNY34GnYXPDwJpfyQivgJXHTJChvd4otcJEwzfooclNSySfMGzuPCFiaTvHqm09P+G6
+	hLOii9RS/0b+KIXlc+DRHcCQmkMjwgnm0qjk32YMpmnr8km2f6CgZZfnhSvmBtetJhsgdUVtvve
+	6SMgDSFqSwPJ6BvVoBy7nu4yfOD1Y1fFCqxfBfyrYHvJrTTDpbXoxBcwt+T0mwzWMyZYG4mG41E
+	x31TjDn+2MO5Ik8XtA/MZ29Wf4N+/jcDm0zrw1YIXvmIOY2BO3VcvYbDwmwMMLOD+SCrhtf3KuU
+	3+UZxiBQtgojN+Q/PafBsXUNwPmUjUCqX7JNQvT12xfeYFWtitxpfmO1NgpojjdWhUscq9RdAk0
+	208BWaS78v5PSrd9O10XfE2Y8Clo8OsekcRWD5IMt/6z145ORkzJnHDabUocMYIdb1kJN7ie4bL
+	XmF51u3X6rDk8eg1EIJoO
+X-Received: by 2002:a17:902:f705:b0:2e9:5a0b:9f3 with SMTP id d9443c01a7336-2f179e87feamr536635ad.7.1796172170958;
+        Tue, 01 Dec 2026 16:42:50 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d06ee37sm19897733a12.28.2026.12.01.16.42.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:42:49 -0800 (PST)
+Date: Wed, 2 Dec 2026 00:42:47 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Tarun Sahu <tarunsahu@google.com>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	David Matlack <dmatlack@google.com>, Alexander Graf <graf@amazon.com>, seanjc@google.com, 
+	jgg@nvidia.com, loganodell@google.com, arnd@arndb.de, dwmw2@infradead.org, 
+	baolu.lu@linux.intel.com, Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, 
+	alex@shazbot.org, gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, kvmarm@lists.linux.dev, 
+	linux-pci@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, 
+	kvm@vger.kernel.org, iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	sagis@google.com, linux-arch@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
+ compatibility
+Message-ID: <aw9YIAbHd9zpuRKM@google.com>
+References: <20261110050202.529473-1-tarunsahu@google.com>
+ <20261110050202.529473-6-tarunsahu@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,45 +108,53 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261110050202.529473-6-tarunsahu@google.com>
 
-On Sun, 29 Nov 2026 21:25:57 +0000
-Rama Krishna Katta <ramakrishna.katta@arm.com> wrote:
+On Tue, Nov 10, 2026 at 05:01:48AM +0000, Tarun Sahu wrote:
+>Serialized structures in KHO and Live Update Orchestrator currently rely
+>on whole-structure compatibility strings or monolithic version fields to
+>validate handed-over state across kexec. Any change to a serialized
+>structure, even an optional additive field, requires bumping the
+>compatibility string or version number and breaks live update between
+>adjacent kernels.
+>
+>Introduce a generic feature header (struct kho_ser_hdr) for serialized
+>binary structures in include/linux/kho/abi/feature.h. Each subsystem
+>groups the fields of its serialized structure under feature indices,
+>starting with index 0 for base fields. When a subsystem adds a new
+>capability, it appends new fields to the end of its payload structure
+>under a new feature index. Retired fields are kept in place so existing
+>field offsets never shift; if the type or format of a field needs to
+>change, the existing field and feature are kept intact until retired and
+>a new feature index with an appended field of the new type is added.
+>Only when a change requires a complete break in the serialized layout or
+>semantics that feature flags cannot handle, a new handler or format can
+>be introduced with an incremented version number.
+>
+>Each feature belongs to either a required feature space or an optional
+>feature space. Both spaces are numbered independently starting from 0.
+>In the serialized header, required features occupy the first nr_required
+>bits, followed immediately by nr_optional bits for optional features:
+>
+>  struct kho_ser_hdr {
+>          __u32 size;
+>          __u16 nr_required;
+>          __u16 nr_optional;
+>          __aligned_u64 flags[];
+>  };
+>
+>A set bit indicates that the feature is present in the payload. The
+>truth table for deserialization:
+>
+>  Source bit       Target            Action
+>  Not set          -                 Accept: feature absent
+>  Optional set     unknown or known  Accept: ignore or use the data
 
-> The DOE extended capability decoder fetches 0x14 bytes starting
-> at PCI_DOE_CAP, which includes the DOE Write Data Mailbox and
-> Read Data Mailbox registers.
-> 
-> Reading the Read Data Mailbox while Data Object Ready is clear
-> can set the DOE Error bit and interfere with subsequent
-> kernel-managed DOE transactions.
-> 
-> Reduce the fetch length from 0x14 to 0x0c to cover only the
-> DOE Capability, Control and Status registers.
-> 
-> This preserves the existing lspci output while avoiding
-> unnecessary accesses to the DOE mailbox registers.
-> 
-> Signed-off-by: Rama Krishna Katta <ramakrishna.katta@arm.com>
+A real world example would be really helpful to understand this. What
+does optional mean here? If the bit is unknown to the next kernel, how
+does it decided to ignore it.
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
-> ---
->  ls-ecaps.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/ls-ecaps.c b/ls-ecaps.c
-> index 0908bb9..02951d5 100644
-> --- a/ls-ecaps.c
-> +++ b/ls-ecaps.c
-> @@ -1669,7 +1669,7 @@ cap_doe(struct device *d, int where)
->    if (verbose < 2)
->      return;
->  
-> -  if (!config_fetch(d, where + PCI_DOE_CAP, 0x14))
-> +  if (!config_fetch(d, where + PCI_DOE_CAP, 0x0c))
->      {
->        printf("\t\t<unreadable>\n");
->        return;
-
+Thanks,
+Sami
