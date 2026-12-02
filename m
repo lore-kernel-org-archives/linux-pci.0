@@ -1,91 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170986;
-	b=q5Rm5cmrqAUIvYh4nj4tgX6rNTSxX/6yaJOWES8MISyHk8vl8LhJW+MXfos//UtJYnxt
-	 5ZKhq8h+WNN0dyZ3qZFv1ryzT/dtBR9LjrJXlrwxamispcadBVR+91fAOGqrqJLzUwr16
-	 4yKG5K15vNG6Om5vckyfgOUaWHk08RoQPl9ZcDMl7UOUMVPxq+XoGa5l7KNiNa2vdG7sk
-	 rzHow5lQ4Mi/QAidbAMcyGKuTHu8JuC8JKl7zDnni7xzT9AFulbIiVbDT4GV3m5tHN/6Q
-	 GqJ9r+iELwryIUr04Cy4F5y6omlgaw1m52TtKpZWvmsA3i8boTLqZBe+mYL7pT5qnHQ==
+	t=1796172000;
+	b=3V35X198b1qmcZQE4J/tQV5MpS/jQlN1IPAeDTmL09wBciFYxR3SjS9h6Xe2e92GQEa+
+	 FO+hyeVkhx0+MwIn4xNtCOjLYUSvCLNRgB/yz3xpBnLld4ma3j0fTN61TGnRV6izla1B6
+	 EL3rdonAPbp5igXQ8Y+8AGPew3CeFFrqWPuA4COE8KSaiJOrpAB2vMm4+CXHzdkSLLggr
+	 zNHtQb6mRpj488Vu04C243v8Gpi7LdcRDVMy+SYOUsXeECgcwXohBWeOvPqTylkjH+0wT
+	 aqVqA5j9Jk7nTeWWoiUovAWPFQ9D1Gsm5DdNmY2980/Chw2sDdb7HcPKVMUtG8n7eHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170986;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=WEUO+Ktf0St+4Pbt/qDLEUmz04W44hGZ8/NGGjs7VV4=;
-	b=n6Qa9zQR6yGejO/8I//TbT3IfbwE4Tl1fPW9VaLtZirGb7+cdqBpkS7oLFLQYqqZw69k
-	 2GuTbNKM8db8mwKrB67Ie9F3hFKKUWwd9yWM7kqmy7DGWcCB8Wmp8cT1mwWvO5kinYUHo
-	 Ez4lxla25dck19ASy7NOSmITeU4hbMC9k5ehGl8zXmU0FaKFK0vAjSs2UrW90ucKSelLL
-	 XowrOc5PkLqbwi/oyizK9VCJnjnHEMymZJFx7nZI/cDUnaog2fJGiCDeDDBNHhD+qVEL6
-	 cv2w8A40CAamgQ81rFMNzgmnqg9PswYQ0SXVwNYSVkwDNSg8E2FDPah4XqzHbSzpZeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172000;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=p40IMI+e0IQd793mK6XLEFB/ZUvojA05bSZyhZ5dKCA=;
+	b=sgH1v2hyiT290yKqk9lIqf8vwkMUvz4qXnClZwtx8EX2glBXjpYSm8bDZuNzUo+4J4wH
+	 7GUJB9o6xqVM8NNOSbat2utFrqIFKNWuTdl5FLbvy9WtKILhsKoPSFfMsRnzoQKgyd3LT
+	 ZsFbxZOI8cAG8LAf0Gx3CmTuALy2kiF7FsxMsptEZZ2KqjSB4vjHfKqa1p1rlU4K+3sR0
+	 cwW5XX5ggrK2pOyJTMt2WcaoJLzPKvfhjNqWVbmLgKdB00wnQfwdqxk84xxVLYUUQmuOm
+	 /4Cs4HliLGuboUlN+W8CP3WT8ATMBF4uchPs/TfJg9ZcLp227HYehOqGLuBiRAapUeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IqG2oj9y;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="KJX17nR/";
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07F1606A33D;
-	Wed,  2 Dec 2026 00:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D07F1606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE2A606A32E
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 00:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE2A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IqG2oj9y
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJX17nR/
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4b37620eb73so15948223b6e.1
+        for <linux-pci@vger.kernel.org>; Tue, 01 Dec 2026 16:39:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796170985; x=1827706985;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=WEUO+Ktf0St+4Pbt/qDLEUmz04W44hGZ8/NGGjs7VV4=;
-  b=IqG2oj9yyXWF8jT6EgArHVwEpHf52LtONVXWyCOsWfC8d7/ZMp25XNzP
-   3KhC7M/XK1iOz23NRSDRmev7SUcOgjN3HfYc6WmaGLAgCwElVLQy9AGR3
-   sna5d4G1VHC1Qa0qn/nPCpZjjltgwbbrfSkmJDKGJvTDhB7JpMxIc3KWV
-   Eo9W3zmGe7tS5l5IlxzDsx7+tEcD598Dg39WQd1WcOosZLp+3nC90fpuJ
-   6ksMyhX/IC4X31gBHDkoRV9Mf7HrFa4cfEnhds2GVGTEl94Wj+IZU2SuK
-   FM1n5ASB9tbUU1I2ga7rX3FJrHgOy4DQpeO2cHNO/a5fxaHdETxRlW7lX
-   g==;
-X-CSE-ConnectionGUID: p+Ej+BUoRCavtUvDitTsKg==
-X-CSE-MsgGUID: uXz55lnuSQKmTRGO/ygWJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4988657"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4988657"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:23:05 -0800
-X-CSE-ConnectionGUID: LzlhNfbxTquYWdEylNN9LA==
-X-CSE-MsgGUID: 1W1GRjKUSsefNHgFrtG1+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13744493"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:22:57 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 2 Dec 2026 02:22:54 +0200 (EET)
-To: Bjorn Helgaas <bhelgaas@google.com>, 
-    Anthony Pighin <anthony.pighin@nokia.com>
-cc: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
-    Rob Herring <robh@kernel.org>, 
-    =?ISO-8859-2?Q?Krzysztof_Wilczy=F1ski?= <kw@linux.com>, 
-    Alex Deucher <alexander.deucher@amd.com>, 
-    =?ISO-8859-15?Q?Christian_K=F6nig?= <christian.koenig@amd.com>, 
-    Jani Nikula <jani.nikula@linux.intel.com>, 
-    Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
-    Rodrigo Vivi <rodrigo.vivi@intel.com>, 
-    Tvrtko Ursulin <tursulin@ursulin.net>, 
-    Matthew Brost <matthew.brost@intel.com>, 
-    =?ISO-8859-15?Q?Thomas_Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, 
-    =?ISO-8859-2?Q?Micha=B3_Winiarski?= <michal.winiarski@intel.com>, 
-    =?ISO-8859-15?Q?Ville_Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>, 
-    David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-    dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
-    intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
-    linux-pci@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 15/15] PCI: Release only PCI resources when releasing a
- resource tree
-In-Reply-To: <20261201155844.2278-16-ilpo.jarvinen@linux.intel.com>
-Message-ID: <eff11e97-affb-4b46-367d-032dab48f166@linux.intel.com>
-References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com> <20261201155844.2278-16-ilpo.jarvinen@linux.intel.com>
+        d=google.com; s=20260707; t=1796171999; x=1796776799; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p40IMI+e0IQd793mK6XLEFB/ZUvojA05bSZyhZ5dKCA=;
+        b=KJX17nR/TRkperClYM00BhdU1MVz82Eyn8rvr2ZBsEBtOkJpdYHiPXc22KCne9S+R6
+         8hDGBIOh/1YVRUTRz+Pl18U4VY4GGLV6Ws+w4DQfG4vD4SLTZfIqnPNHibalpLbP57FB
+         PtpsTaGI4/gk64ecFSPdsMKmXPq7jF0BoZRxqXy+gvmVHM1DF+n7OicvdWsHYtX03B62
+         2Jgy0IH4+SANwa3DNib7ds2xBKhH5MWT0uDt3xGwVxeQQAJBBwQnmIxsgV55a7MIrXvA
+         NNwlOwsx5BnaOwBJBg6BzBIdNFvymawrrxeWusrI55QBaPd9+Lb4URQP2jcv5SXMxskY
+         I/mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796171999; x=1796776799;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p40IMI+e0IQd793mK6XLEFB/ZUvojA05bSZyhZ5dKCA=;
+        b=2dQFx8gWU4CF4xXOSeHm0XaErrwHAqKcYeiUUW2DThlzVVOcu1DhW9Bu7NRQ8b9Kpg
+         /SLq90uaKEZLFs5dtijzNJia3WN+SJBQ8TKqICSNCaisLh61u3YWm0NwnJu4SkIeHcXM
+         DXvcYtBau9M2B6v/lrEHSJWTeEv8xAAzYLRuKSht1K/Hpwf8MtN+oH9ilqTSxS+O5uYs
+         UiFU70MlpgW6Pz1AUs6TZKoHz6JGAqOOrmrLgGYDmWZBo34IzIppligUCSQOI4ygQVrv
+         11SxHSBs75mRm/l6Bxo9v9nIGsJwp5tr036f05l3SO68nqd7N92lsEnSWJHH2B3vOe7V
+         xbrA==
+X-Forwarded-Encrypted: i=1; AL+hErHN1QWlAEx7n6J5QKs43WQk0H/QB1tA6Mhz+SkQlLbKWTSqTHSs7k1M2JaIazhugyIrCqjEeI5uhFo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0Uf7mCNHP4H2YbXZGGB9U4Vnn1FrmKzMJO/t3NVjYZ5/ZN/0h
+	2W7Il0uf/YhHcIDAoxA6sSD4fwtwKaAn7Gle9CW18vENGZseWbZo6BwlXR8sKsakrzDViCxkxm7
+	jp07L9iLyFP/3Bg==
+X-Received: from jafr8-n1.prod.google.com ([2002:a05:6638:afc8:10b0:620:19a3:e949])
+ (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:c1d3:b0:573:1dfa:f0c8 with SMTP id 5614622812f47-57a09503753mr40794566b6e.11.1796171998402;
+ Tue, 01 Dec 2026 16:39:58 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:39:37 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -94,236 +75,273 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-740981936-1796170974=:26849"
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202003955.3607156-1-dmatlack@google.com>
+Subject: [PATCH 00/18] selftests/liveupdate: Add PCI Live Update selftests
+From: David Matlack <dmatlack@google.com>
+To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
+	linux-riscv@lists.infradead.org
+Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	David Matlack <dmatlack@google.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, 
+	Jason Gunthorpe <jgg@nvidia.com>, Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, 
+	Mike Rapoport <rppt@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Parav Pandit <parav@nvidia.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Paul Walmsley <pjw@kernel.org>, 
+	Pranjal Shrivastava <praan@google.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Vipin Sharma <vipinsh@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+This series can be found on GitHub:
 
---8323328-740981936-1796170974=:26849
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+  https://github.com/dmatlack/linux/tree/liveupdate/pci/base/selftests/v1
 
-On Tue, 1 Dec 2026, Ilpo J=C3=A4rvinen wrote:
+This series adds selftests for the PCI core support for Live Update,
+which is now in liveupdate.git's next branch [1]. Each test preserves a
+PCI device across a Live Update in a QEMU VM and checks that the PCI
+core keeps the device, and every bridge above it, running: same BDF and
+bus numbers, Bus Master Enable left set, and ARI Forwarding Enable and
+ACS controls adopted from the previous kernel. The tests run on x86_64
+(q35), arm64 (virt) and riscv64 (virt) as part of
+tools/testing/selftests/liveupdate/run-vmtests.sh.
 
-> pci_bridge_release_resources() and the BAR resize rollback release
-> everything underneath a bridge window using release_child_resources().
-> Releasing children does not differentiate between PCI resources and
-> other resources, such as regions requested by a driver, so resources
-> that are in use can be ripped out. Unlike with pci_release_resource(),
-> IORESOURCE_UNSET is not set for the released resources, and the resource
-> core logs them only as "release child resource %pR", which gives no hint
-> of the PCI device they belong to.
->=20
-> Add pci_release_resource_tree() that releases a PCI resource and,
-> recursively, the resources of the devices on the subordinate bus that
-> reside underneath it. The resources of the devices behind a transparent
-> bridge may also reside directly in the window above the bridge. Walk the
-> PCI hierarchy to find those resources and compare their number with the
-> number of children in the resource tree. If anything else resides
-> underneath, such as a region requested by a driver or the BARs of
-> enabled VFs, fail without releasing anything. Hold resource_lock across
-> the check and the release so that no resource can be requested in
-> between.
->=20
-> Update each released resource with pci_resource_post_release(), which
-> also logs the release with the PCI device and the resource name.
->=20
-> Use pci_release_resource_tree() in pci_bridge_release_resources() and in
-> the BAR resize rollback. All saved resources were released once before
-> the BAR resize, so releasing them in the rollback is not expected to
-> fail. Warn and skip restoring a resource if it does.
->=20
-> Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git/log/?h=next
 
-While doing some follow-up work, I realized we've actually seen device=20
-resources getting ripped off the resource tree not that far back. So here=
-=20
-are a few extra tags related to that realization:
+Why PCI-specific tests?
+-----------------------
 
-Fixes: 5009b46025ac ("PCI: add pci_bridge_release_resources and pci_bus_rel=
-ease_bridge_resources")
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pig=
-hin@nokia.com/
-Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
+The PCI core support for Live Update is also exercised by the VFIO
+selftests (vfio_pci_liveupdate_uapi_test and
+vfio_pci_liveupdate_kexec_test). Those tests check that VFIO works
+across a Live Update. These tests check that the PCI core does, and
+both are needed.
 
---
- i.
+In the short term:
 
-> ---
->  drivers/pci/pci.h       |  1 +
->  drivers/pci/setup-bus.c | 12 ++---
->  drivers/pci/setup-res.c | 97 +++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 104 insertions(+), 6 deletions(-)
->=20
-> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> index 9d0cbe6c8991..09457fc8e11d 100644
-> --- a/drivers/pci/pci.h
-> +++ b/drivers/pci/pci.h
-> @@ -604,6 +604,7 @@ struct resource *pbus_select_window(struct pci_bus *b=
-us,
->  =09=09=09=09    const struct resource *res);
->  void pci_reassigndev_resource_alignment(struct pci_dev *dev);
->  void pci_disable_bridge_window(struct pci_dev *dev);
-> +int pci_release_resource_tree(struct pci_dev *dev, int resno);
->  struct pci_bus *pci_bus_get(struct pci_bus *bus);
->  void pci_bus_put(struct pci_bus *bus);
-> =20
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index e5bbde75337d..18c8db2a6f28 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
-> @@ -1666,10 +1666,7 @@ static void pci_bridge_release_resources(struct pc=
-i_bus *bus,
-> =20
->  =09idx =3D pci_resource_num(dev, b_win);
-> =20
-> -=09/* If there are children, release them all */
-> -=09release_child_resources(b_win);
-> -
-> -=09ret =3D pci_release_resource(dev, idx);
-> +=09ret =3D pci_release_resource_tree(dev, idx);
->  =09if (ret)
->  =09=09return;
-> =20
-> @@ -2471,8 +2468,7 @@ int pci_do_resource_release_and_resize(struct pci_d=
-ev *pdev, int resno, int size
->  =09=09if (!resource_assigned(res))
->  =09=09=09continue;
-> =20
-> -=09=09release_child_resources(res);
-> -=09=09pci_release_resource(dev, i);
-> +=09=09pci_release_resource_tree(dev, i);
->  =09}
-> =20
->  =09/* Restore parents before their children */
-> @@ -2482,6 +2478,10 @@ int pci_do_resource_release_and_resize(struct pci_=
-dev *pdev, int resno, int size
-> =20
->  =09=09i =3D pci_resource_num(dev, res);
-> =20
-> +=09=09/* All saved resources were released once before the resize */
-> +=09=09if (WARN_ON_ONCE(resource_assigned(res)))
-> +=09=09=09continue;
-> +
->  =09=09pci_dev_res_restore(dev_res);
-> =20
->  =09=09if (pci_claim_resource(dev, i))
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index a56e0cc3db58..8440c780bc92 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-> @@ -498,6 +498,103 @@ int pci_release_resource(struct pci_dev *dev, int r=
-esno)
->  }
->  EXPORT_SYMBOL(pci_release_resource);
-> =20
-> +/*
-> + * Check whether @res of @dev can be released together with everything
-> + * underneath it. Directly underneath @res, only resources of the device=
-s
-> + * on the subordinate bus of @dev, or behind transparent bridges on it, =
-are
-> + * allowed, and the same applies to each of them in turn. Anything else,
-> + * such as a region requested by a driver or the BARs of enabled VFs, pi=
-ns
-> + * @res in place.
-> + */
-> +static bool pci_can_release_resource_tree(struct pci_dev *dev,
-> +=09=09=09=09=09  struct resource *res)
-> +{
-> +=09unsigned int children =3D 0, pci_children =3D 0;
-> +=09struct pci_bus *bus =3D dev->subordinate;
-> +=09struct pci_dev *child;
-> +=09struct resource *r;
-> +
-> +=09lockdep_assert_held_write(&resource_lock);
-> +
-> +=09resource_tree_for_each(res, r, true)
-> +=09=09children++;
-> +
-> +=09if (!children)
-> +=09=09return true;
-> +
-> +=09if (bus) {
-> +=09=09pci_bus_for_each_window_resource(bus, res, child, r) {
-> +=09=09=09pci_children++;
-> +=09=09=09if (!pci_can_release_resource_tree(child, r))
-> +=09=09=09=09return false;
-> +=09=09}
-> +=09}
-> +
-> +=09if (children !=3D pci_children) {
-> +=09=09int resno =3D pci_resource_num(dev, res);
-> +=09=09const char *res_name =3D pci_resource_name(dev, resno);
-> +
-> +=09=09pci_info(dev, "%s %pR: can't release; contains resources in use\n"=
-,
-> +=09=09=09 res_name, res);
-> +=09=09return false;
-> +=09}
-> +
-> +=09return true;
-> +}
-> +
-> +static void __pci_release_resource_tree(struct pci_dev *dev,
-> +=09=09=09=09=09struct resource *res)
-> +{
-> +=09int resno =3D pci_resource_num(dev, res);
-> +=09struct pci_bus *bus =3D dev->subordinate;
-> +=09struct pci_dev *child;
-> +=09struct resource *r;
-> +
-> +=09lockdep_assert_held_write(&resource_lock);
-> +
-> +=09if (bus) {
-> +=09=09pci_bus_for_each_window_resource(bus, res, child, r)
-> +=09=09=09__pci_release_resource_tree(child, r);
-> +=09}
-> +
-> +=09if (release_resource_locked(res)) {
-> +=09=09const char *res_name =3D pci_resource_name(dev, resno);
-> +
-> +=09=09pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-> +=09=09return;
-> +=09}
-> +
-> +=09pci_resource_post_release(dev, resno);
-> +}
-> +
-> +/**
-> + * pci_release_resource_tree - Release a PCI resource and its PCI descen=
-dants
-> + * @dev: PCI device
-> + * @resno: Resource number
-> + *
-> + * Release @resno of @dev and, recursively, the resources of the devices
-> + * on the subordinate bus underneath it, including those behind transpar=
-ent
-> + * bridges. If anything else resides underneath, nothing is released.
-> + *
-> + * Return: 0 on success, or -EBUSY if @resno could not be released.
-> + */
-> +int pci_release_resource_tree(struct pci_dev *dev, int resno)
-> +{
-> +=09struct resource *res =3D pci_resource_n(dev, resno);
-> +
-> +=09guard(write_lock)(&resource_lock);
-> +
-> +=09if (!resource_assigned(res))
-> +=09=09return 0;
-> +
-> +=09if (!pci_can_release_resource_tree(dev, res))
-> +=09=09return -EBUSY;
-> +
-> +=09__pci_release_resource_tree(dev, res);
-> +
-> +=09return 0;
-> +}
-> +
->  int pci_enable_resources(struct pci_dev *dev, int mask)
->  {
->  =09u16 cmd, old_cmd;
->=20
+  - The PCI core support is queued in liveupdate.git ahead of the drivers
+    that use it. These tests let it be tested in-tree, and by anyone
+    reviewing or changing it, without the rest of the VFIO and iommufd
+    Live Update support.
 
---8323328-740981936-1796170974=:26849--
+  - Changes to the PCI core need fast, focused feedback. These tests run
+    on x86_64, arm64 and riscv64 in a few minutes, without any host
+    hardware, IOMMU setup, or VFIO userspace.
+
+In the long term:
+
+  - The guarantees for preserved devices belong to the PCI core, not to
+    any one driver: a preserved device and the bridges above it keep
+    their bus numbers, Bus Master Enable, ARI Forwarding Enable and ACS
+    controls. VFIO is only the first user of the PCI Live Update APIs,
+    and the guarantees must hold for every driver that preserves a
+    device. They should be tested at the layer that provides them, with
+    a driver that does nothing but call those APIs.
+
+  - Driver tests cannot isolate the PCI core. A failure could be in the
+    driver, iommufd, LUO, or the PCI core, and a pass only shows that
+    the driver did not notice a problem. A driver might even hide one,
+    e.g. by reprogramming the device after it is retrieved.
+
+  - The cases that matter to the PCI core depend on the topology and on
+    the next kernel's configuration, not on the device: endpoints on the
+    root bus or below root ports and switches, bridges shared with
+    non-preserved devices, and command lines that would renumber buses
+    or change ARI and ACS. Driver tests run on whatever hardware is at
+    hand, whereas these tests build each topology and configuration in
+    QEMU.
+
+  - Checking the end state is not enough. A device that loses Bus
+    Master Enable or gets reset partway through the Live Update can look
+    fine afterwards, but its DMA was interrupted. Tracing every config
+    write in QEMU catches these transient disruptions.
+
+  - The PCI core support will grow (e.g. preserving BARs and bridge
+    windows for P2PDMA, and preserving VFs), and changes to enumeration,
+    resource assignment, ACS, ARI, or the shutdown path can break Live
+    Update without touching drivers/pci/liveupdate.c. These tests give
+    PCI developers regression tests to run, and to extend with each new
+    guarantee.
+
+Series Overview
+---------------
+
+  1. Cherry-pick "liveupdate: Export symbols needed by modules" from the
+     VFIO series [2] so that the test-only driver can be built as a
+     module (patch 1).
+
+  2. Fix vmtest.sh to report skipped tests to run-vmtests.sh as skipped
+     rather than passed (patch 2).
+
+  3. Make the liveupdate selftests Makefile build objects in $(OUTPUT)
+     rather than the source directory, and add a NOLIBC=1 mode that
+     builds the kexec tests and vmtest.sh's init process as static
+     binaries against nolibc. Use it to build vmtest.sh's binaries, so
+     that the Makefile is the only description of how the tests are
+     built (patches 3-5).
+
+  4. Extend vmtest.sh so that tests can be described by a
+     <test>.vmtest.sh file, which can set the test binary and its
+     arguments, kernel modules to build and load, extra QEMU arguments,
+     separate command lines for each kernel, and a host-side check to run
+     after the test passes in the VM. Make run-vmtests.sh run every test
+     defined in a subdirectory (patches 6-9).
+
+  5. Add a test-only driver, luo_pci_test_driver.ko, that binds to IGB
+     devices and hands out files that can be preserved in a Live Update
+     session. It lives in tools/testing/selftests/liveupdate/modules/
+     and is built through TEST_GEN_MODS_DIR (patch 10).
+
+  6. Add the test binary and the first test, which preserves an IGB
+     endpoint below a root port and binds another (the control) to the
+     test driver without preserving it. Add the Kconfig options that the
+     PCI tests need to the Live Update selftests' config files
+     (patch 11).
+
+  7. Trace PCI config writes in QEMU and check that none of them
+     disrupts a preserved device or a bridge above it between the end of
+     stage 1 and the end of stage 2. As a positive control, the trace
+     must show Bus Master Enable getting cleared on the control endpoint
+     during kexec (patch 12).
+
+  8. Add tests with an endpoint on the root bus and below a switch, one
+     per patch (patches 13-14).
+
+  9. Add tests that boot the next kernel with a configuration that would
+     change preserved devices if the PCI core did not adopt their state,
+     one per patch: pci=assign-busses, pci=hpbussize=16, pci=noari in
+     the first kernel only, and different pci=config_acs= in each
+     kernel. The ARI and ACS tests also check that the bridge above the
+     control endpoint does change, i.e. that the command line takes
+     effect (patches 15-18).
+
+[2] https://lore.kernel.org/kvm/20260714151505.3466855-1-vipinsh@google.com/
+
+Building
+--------
+
+  make -C tools/testing/selftests/liveupdate
+
+builds the PCI test binary and the test driver along with the other
+Live Update tests. Like other selftests modules, the test driver is
+built against the running kernel by default, or against the kernel
+build directory given with KDIR=.
+
+vmtest.sh builds the test binaries with the same Makefile in NOLIBC=1
+mode, and builds the test driver against the kernel it boots.
+
+Merge Plan
+----------
+
+This series applies on top of liveupdate.git's next branch [1], and
+should be merged through liveupdate.git, matching the agreed-upon tree
+in the MAINTAINERS entry for PCI LIVE UPDATE.
+
+Patch 1 is also part of the VFIO series [2], with a commit message here
+that doesn't refer to vfio-pci. It can be dropped from whichever series
+is merged second.
+
+Testing
+-------
+
+All tests pass on x86_64, arm64 and riscv64 with run-vmtests.sh
+(assign_busses is skipped on arm64 and riscv64, where the generic host
+bridge driver used by QEMU's virt machine reassigns all bus numbers),
+along with the existing LUO tests:
+
+  SUMMARY: PASS=31 SKIP=2 FAIL=0
+
+Each new test was also run on x86_64 and arm64 at the patch that adds
+it, and every patch builds without warnings with and without NOLIBC=1.
+
+To check that the tests detect breakage, they were also run against
+deliberately broken kernels:
+
+  - Clearing Bus Master Enable on preserved devices during kexec makes
+    pci/root_port fail on all three architectures, both in the next
+    kernel and in the trace check.
+
+  - Not preserving bus numbers in the next kernel makes pci/switch fail
+    on arm64 and riscv64, and pci/hpbussize fail on x86_64, both in the
+    next kernel and in the trace check, which shows the root port's bus
+    numbers being reset.
+
+Future Work
+-----------
+
+Please see the PCI core Live Update Roadmap:
+
+  https://lore.kernel.org/linux-pci/20261001232133.560284-1-dmatlack@google.com/
+
+Possible extensions to these tests include preserving multiple devices,
+keeping the IGB device performing DMA throughout the Live Update, and
+checking BARs and bridge windows once they are preserved.
+
+
+David Matlack (17):
+  selftests/liveupdate: Exit with KSFT_SKIP when vmtest.sh skips a test
+  selftests/liveupdate: Build objects in $(OUTPUT)
+  selftests/liveupdate: Support building the kexec tests against nolibc
+  selftests/liveupdate: Build vmtest.sh's binaries with the Makefile
+  selftests/liveupdate: Support test definitions in vmtest.sh
+  selftests/liveupdate: Support kernel modules in vmtest.sh
+  selftests/liveupdate: Support a different command line for each kernel
+  selftests/liveupdate: Run tests in subdirectories from run-vmtests.sh
+  selftests/liveupdate: Add a test driver for PCI Live Update
+  selftests/liveupdate: pci: Add a test with an endpoint below a root
+    port
+  selftests/liveupdate: pci: Check PCI config writes with QEMU tracing
+  selftests/liveupdate: pci: Add a test with an endpoint on the root bus
+  selftests/liveupdate: pci: Add a test with an endpoint below a switch
+  selftests/liveupdate: pci: Test bus numbers with pci=assign-busses
+  selftests/liveupdate: pci: Test bus numbers with pci=hpbussize
+  selftests/liveupdate: pci: Test ARI Forwarding with pci=noari
+  selftests/liveupdate: pci: Test ACS with pci=config_acs
+
+Vipin Sharma (1):
+  liveupdate: Export symbols needed by modules
+
+ MAINTAINERS                                   |   2 +
+ kernel/liveupdate/luo_file.c                  |   2 +
+ tools/testing/selftests/liveupdate/.gitignore |   4 +
+ tools/testing/selftests/liveupdate/Makefile   |  22 +-
+ tools/testing/selftests/liveupdate/config     |   4 +
+ .../selftests/liveupdate/config.aarch64       |   1 +
+ .../selftests/liveupdate/config.riscv64       |   1 +
+ tools/testing/selftests/liveupdate/init.c     |  86 +-
+ .../selftests/liveupdate/modules/Makefile     |  20 +
+ .../liveupdate/modules/luo_pci_test_driver.c  | 279 ++++++
+ .../selftests/liveupdate/pci/acs.vmtest.sh    |  14 +
+ .../liveupdate/pci/assign_busses.vmtest.sh    |  16 +
+ .../liveupdate/pci/check_cfg_trace.py         | 238 ++++++
+ .../liveupdate/pci/hpbussize.vmtest.sh        |  17 +
+ .../selftests/liveupdate/pci/luo_pci_test.c   | 794 ++++++++++++++++++
+ .../liveupdate/pci/luo_pci_test_driver.h      |  52 ++
+ .../selftests/liveupdate/pci/noari.vmtest.sh  |  13 +
+ .../liveupdate/pci/pci_vmtest_lib.sh          | 115 +++
+ .../liveupdate/pci/root_bus.vmtest.sh         |  13 +
+ .../liveupdate/pci/root_port.vmtest.sh        |   7 +
+ .../selftests/liveupdate/pci/switch.vmtest.sh |   8 +
+ .../selftests/liveupdate/run-vmtests.sh       |   9 +-
+ tools/testing/selftests/liveupdate/vmtest.sh  | 128 ++-
+ 23 files changed, 1803 insertions(+), 42 deletions(-)
+ create mode 100644 tools/testing/selftests/liveupdate/modules/Makefile
+ create mode 100644 tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
+ create mode 100644 tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/assign_busses.vmtest.sh
+ create mode 100755 tools/testing/selftests/liveupdate/pci/check_cfg_trace.py
+ create mode 100644 tools/testing/selftests/liveupdate/pci/hpbussize.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/luo_pci_test.c
+ create mode 100644 tools/testing/selftests/liveupdate/pci/luo_pci_test_driver.h
+ create mode 100644 tools/testing/selftests/liveupdate/pci/noari.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/pci_vmtest_lib.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/root_bus.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/root_port.vmtest.sh
+ create mode 100644 tools/testing/selftests/liveupdate/pci/switch.vmtest.sh
+
+
+base-commit: ec459d99ed222228b3d601818fd1e24822a450d6
+-- 
+2.56.1.911.g883d8bcb20-goog
+
