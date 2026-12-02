@@ -1,48 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213043;
-	b=i42qq+DpH2Em2Y8V3ulk45m/b9mKapDiChPoyY/iwRoC/pRWOmd/Lvfn818SuSA1rrfq
-	 6W238rnJKWTFmfrcjT+M7ekIXs5vRSMV2A6gOICxthgTBfor8MkZ3MFh8iLp1V5a+TMBO
-	 6sjsfqkgnrKfHhpYC08VgQUte6+2vMgM6kkxUSoEOklqwZx/AsstVm8xV9F0C4NXoKH5W
-	 XmGOgLEOeam0gpdGvEPFg+f5HIjhg//eJYz+iigUgEJv+NepjxvO74l2T5rOcetDOa58v
-	 dySoeNMk993PdEQbHnxsjlxorqffOSkUvp06THoXDEqPOG9ee7wLRb4Yw6k6owNoxcw==
+	t=1796213193;
+	b=2dvv6BxmsMsnl6EUagC7Gy4p5yF6Sq0eC0ELj2bFeVBkYttSiqWVAUgIjvtctQdPfa+z
+	 KyJ4YFQD5QLcbKItp7LEw2XJANnvR1xvAXcs9SkRLAbnT1pMoUdcuiVhYUl+CBRmWs6Hi
+	 DtPUCLN2qx/4vTkrzM4Ax/sWQarPwBYDRebgVaSO/dBE1lJTtG3CqkfmS5uScYFRwNsHq
+	 Nch7rr+jMVIYVqc4lvAlSqM57WyZwYP9Y8iCpD1rsbM3EMjofQKBgK+QfZ6+gJfjLQGQg
+	 dCURFYjGK0XGCipuSZ3Q19Oy+aRQZ0WNzl/TtN6H0XaHniEG/jN5BV2lw0w7DFMNphg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213043;
-	h=DMARC-Filter:Received:Received:Message-Id:From:Date:Subject:To:Cc;
-	bh=N4pmg3fJPYulsepP9p4vkvihHW7AnDoXvkDG7hUsOxI=;
-	b=DBr8Ywbk17vEjFxOS2irz0osgOWxgLTRo+1dk5WJBqV8az9qOs1Ps3hntBEpv7ifMXMx
-	 XIINiapD70tS7TCFejqGob3SuoGMBM2R/J2zK0z/snhTmi2t6mzuVLnQJelkbtf/htZe6
-	 sDEKDdqYImcUL5dsxA1xblSdDk/tkAJZTjd3KHvtN/qUY20cdniZPZ9WqJQ0JgUe0DW3S
-	 qDPi5BYe/WYfeaFVtGd8WWs774uvkb6gQqf8Ofz76KxlJzHFqJMO9xo7m7y5yPbJLBfLB
-	 54xFBe3M5y72/J6a8KZaNjdvyNIH8e4jtIPdXADEZwby5omAw/0ll0rLgGzcRmhRPUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213193;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+8IjM5ZS4hsE8n/HcgVwHPgkCV5lG8YfTdbz7xh+7uM=;
+	b=svxxxytAZJQA74VShPjaeD2AggoWlou3qwXbz2pgOZEKDVuCv0sbk4IhN/+Rz/3AOPMB
+	 vIWWqFZcIhjmZifl+d7EH6HIyDtsMZi5in4Ovaa+LEzwL0VUnlccQII9zYr/F3nOasP+W
+	 XcI2Dbod2DGoLLQh+UUI4eTseNwzNMuxKxImNp5dZx0ay/THyud2ehm1yQYvzPhE9a70f
+	 MwZnny3o4e6XC3Tszq45k7ll0Z7PrLp5023WP253I7+FAqCgS4RzB2zy1sVTo1jlrM08m
+	 umFykxzk5QJM6i0Jp/+QxrfpmzvpBwNNJHgWzQFAh9FTy4gAHyR1WL8yBZEyhcYHc0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxOum14i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A14606A336
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 12:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A14606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 28694EB6;
-	Wed, 02 Dec 2026 13:04:00 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 098BE6029BC3; Wed,  2 Dec 2026 13:04:00 +0100 (CET)
-Message-Id: <b52d25c02c4268d2f832b74c1abbcb20a01691f3.1796212287.git.lukas@wunner.de>
-From: Lukas Wunner <lukas@wunner.de>
-Date: Wed, 2 Dec 2026 13:04:00 +0100
-Subject: [PATCH] PCI/DPC: Document spec update on Surprise Down errors
-To: Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org
-Cc: Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Yazen Ghannam <yazen.ghannam@amd.com>, Sathyanarayanan Kuppuswamy <sathyanarayanan.kuppuswamy@linux.intel.com>, Keith Busch <kbusch@kernel.org>, Maciej Grochowski <Maciej.Grochowski@sony.com>, Sizhe Liu <liusizhe5@huawei.com>, Yicong Yang <yangyicong@hisilicon.com>, Sourabh Jain <sourabhjain@linux.ibm.com>, Oliver OHalloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDE4606A333
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 12:06:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxOum14i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2B31F00897;
+	Wed,  2 Dec 2026 12:06:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796213192;
+	bh=+8IjM5ZS4hsE8n/HcgVwHPgkCV5lG8YfTdbz7xh+7uM=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=HxOum14i1aFFyAMSNaMQ+zk8NPsit6igfEe9O9VIZCw49HupeeV0v7xZiYztYNZtD
+	 eS2A0IVUFyUZ+0RJLdqZkZN/MzBIjjz2xOrqB/44dytvkZFdxTxcFwM/KS6oXB+fGd
+	 fFsHiPKUNc7yTLzw9I0W5UpWBiZ/szMgyZtfCaboyIvhbQVS6JN5HXlDf4ERTTzV//
+	 Xan8fxFBh1Ahftb5M6xFBrMwuILEdzigWVY3J6hh57AaAp/baRbTCN9T8x7vlCT84K
+	 /1MXeBvrW5Wxt+yIW+5bC2ZScLsa8n3b4Yl32/KY6hEDzKAqmLEa3qrtzeGz3rmmLI
+	 u5eA+LleB+RTA==
+Message-ID: <sashiko-outbox-245663@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI/DPC: Document spec update on Surprise Down errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lukas Wunner" <lukas@wunner.de>, linux-pci@vger.kernel.org
+In-Reply-To: <b52d25c02c4268d2f832b74c1abbcb20a01691f3.1796212287.git.lukas@wunner.de>
+References: <b52d25c02c4268d2f832b74c1abbcb20a01691f3.1796212287.git.lukas@wunner.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 12:06:32 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -52,66 +58,30 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-When PCIe r1.1 introduced hotplug support in 2005, sec 3.2.1 was amended
-to state that a transition from DL_Active to DL_Inactive must not cause a
-Surprise Down error on hotplug ports capable of surprise removal.
+> When PCIe r1.1 introduced hotplug support in 2005, sec 3.2.1 was amended
+> to state that a transition from DL_Active to DL_Inactive must not cause a
+> Surprise Down error on hotplug ports capable of surprise removal.
+>=20
+> But when PCIe r3.1 introduced DPC support in 2014, sec 6.7.6 was added
+> which states that:
+>=20
+>    "Async removal may result in a transition from DL_Active to DL_Down in
+>     the Downstream Port. This transition may result in a Surprise Down
+>     error."
+>=20
+> I raised this contradiction with our representative at the PCISIG Protocol
+> Working Group.  He noted that DL_Down is likewise nonsensical because it
+> is a Status Output, not a State (sec 3.2).  The PWG recently approved the
+> following new language for sec 6.7.6 as erratum B157, which will appear in
+> [ ... ]
+> binds to such ports and handles removal on Surprise Down.  It makes sense
+> for the DPC driver not to interfere with pciehp in such cases.
+>=20
+> Fixes: 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
+> Signed-off-by: Lukas Wunner <lukas@wunner.de>
 
-But when PCIe r3.1 introduced DPC support in 2014, sec 6.7.6 was added
-which states that:
+Sashiko has reviewed this patch and found no issues.
 
-   "Async removal may result in a transition from DL_Active to DL_Down in
-    the Downstream Port. This transition may result in a Surprise Down
-    error."
-
-I raised this contradiction with our representative at the PCISIG Protocol
-Working Group.  He noted that DL_Down is likewise nonsensical because it
-is a Status Output, not a State (sec 3.2).  The PWG recently approved the
-following new language for sec 6.7.6 as erratum B157, which will appear in
-the next revision, either r7.1.1 or r7.2:
-
-   "Async removal may result in a transition from DL_Active to DL_Inactive
-    in the Downstream Port.  Error handling for this transition is defined
-    in Section 3.2.1."
-
-Commit 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
-changed the DPC driver to handle Surprise Down errors per the old language
-in sec 6.7.6.  This was needed for AMD Epyc systems.  No Intel system is
-affected.
-
-Document the spec update in the code comment introduced by the commit to
-make it clear that the old spec language should not be followed by new
-hardware implementations.
-
-The functionality introduced by the commit might still be useful beyond
-systems which adhere to the legacy behavior of sec 6.7.6:  Sec 3.2.1 does
-allow Surprise Down errors on non-surprise-capable hotplug ports.  pciehp
-binds to such ports and handles removal on Surprise Down.  It makes sense
-for the DPC driver not to interfere with pciehp in such cases.
-
-Fixes: 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
-Signed-off-by: Lukas Wunner <lukas@wunner.de>
-Cc: stable@vger.kernel.org # v6.9+
----
- drivers/pci/pcie/dpc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index e030811..5538dde 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -374,8 +374,10 @@ static irqreturn_t dpc_handler(int irq, void *context)
- 	struct pci_dev *pdev = context;
- 
- 	/*
--	 * According to PCIe r6.0 sec 6.7.6, errors are an expected side effect
--	 * of async removal and should be ignored by software.
-+	 * From PCIe r3.1 to r7.1, sec 6.7.6 allowed Surprise Down errors as
-+	 * a side effect of async removal which should be ignored by software.
-+	 * Newer revisions point to sec 3.2.1 instead, whereby Surprise Down
-+	 * errors are blocked on hotplug ports capable of surprise removal.
- 	 */
- 	if (dpc_is_surprise_removal(pdev)) {
- 		dpc_handle_surprise_removal(pdev);
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/b52d25c02c4268d2f83=
+2b74c1abbcb20a01691f3.1796212287.git.lukas@wunner.de?part=3D1
