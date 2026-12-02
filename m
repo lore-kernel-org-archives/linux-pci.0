@@ -1,56 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231660;
-	b=Tidj8cKQFqg3nb0aJQZ61ks4e2jv+OnDf2XPZuOv9YxZ4Uq/rWt7RRiySQsTjPoiknjs
-	 +qv+AlwpyUO63WbpnPuyx4CmJ19Fu9eG50bU/oMb81JOB3UpvgK2zNPp4RsvE0SGlULfJ
-	 CPkwzKLOo80bY0XWKg5tKBwsjeECgyxdBA/oQAb9ktQUKX3KEGEzU9z2Gdd4DOcC7Pab9
-	 uiFFzSwo7Nj+QH7+O3pzbst0AgEYaf8Las8zBtGqs/Mz6fuLyi3yUP7IQpY9W0OQbX8s4
-	 dep0NPqzbz8lPrfARYD02an7HuVu0ueD5dOS5PFUE7f1BGPYeVwbzKd7tLHawtFoKVQ==
+	t=1796232129;
+	b=SJnaMn8LOuXPArqpTzz0iTyUs+ikE2t7r91UntscOH8Nc7BWiAjbkP9ux/GvaxydmQ5m
+	 dxW4lQQy9SG+FcSuXxZ7Go9ACJQLtHPq696E0RQf+Z75WZtS7tbSIvugGqPN0m+2dmcI5
+	 ZUJb76Pa9daybwlWq0t/rLJlsymBA5LRx7B22DhMiYmIgBK3DR5/4YKYuDZtoarFBb3zr
+	 U3B+AB2OvJRnkyaUNQT/kT7MRoiEDnN7InbHMb+GU9Xi4uIwLBqZfJvCdziIvDoZGsXi+
+	 g71z3o19NzedmDaCSRVYOha4czPT2wC+BAzgzo60/pflolow00iRtUUfgvTT5FWkucg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231660;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mYAXbGNKCrpLHfDuLehqvYq1GXQDeJdCyxgJ8igiaq4=;
-	b=TsxEnlJr7wu0ieIeTCQsxtqp0NJ3r8sFoqWJhY6DEiw5MGcYXWfw8kr0uBtpix+C3hqB
-	 PPP4XZx3wVBnOvF5TV6qTMDRsXWHHce6y++V2SIlROA1kZyomXpFLwSWN2oLg5Y2zfLeH
-	 uNYvZ+cqFzLHW6yI88gr+7ugvMHF/9liph6jTWE94N0OIrosZ+oxbykjrukiTrf57cKlr
-	 4y8Jxy26dD0fEOchQsJDYr34pzA3Im6TZarasmALwA9Lc5qK8+Mp2Zv4OCl/fHMo8a2I6
-	 EIex4akIGTSLluDfpHBV0RK5J/7m8wjBbMiSF2x8HE4crJGzA2Z2TjU1ExgeRwcHbQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232129;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=aN6SW/LpkVOqBI9Qac3D9HOxLsdQftX6fzw3oyIc8z0=;
+	b=RyHAD0uE+VpM4gU7KvfOM3+RfgSEr5o0q8d/N1glVxS+SWFP0QaDuG6k6hz2CQIWQhSL
+	 hHUe2Ail6Eglb75AmoV2YeYIbS3R+nLZVAH3i4jHOPZlGeNU9LnGVvNzNHIAssICvYg9e
+	 hIt6lsPkSAkTL2YsQByLf/cCTlcwzBapiZJox7bZDozTtYbBnYd0LhQLYL3wfdwMHoyqz
+	 MUQsRQKzEOfp3iU08Rsd2wCtYX/WQBx5OVCC1B2ccNNZgysBh3X4zxsTA1yb4liCGmHI1
+	 8vLPO/hllLCIe0CbeF1EtD/uNGsuK1lCWGOEn/l9B+eJwiwGJQKagOQdFJzWjrGQyGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAMdLte7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LPgqCb6w;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05500606A31A
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 17:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA79D606A31A
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 17:22:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA79D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAMdLte7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63911F00893;
-	Wed,  2 Dec 2026 17:14:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796231659;
-	bh=mYAXbGNKCrpLHfDuLehqvYq1GXQDeJdCyxgJ8igiaq4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=gAMdLte7xykCKpweDkRzi2HO0e4OpgaV4528ks+JcmF43OwLJ/sqK2PDPdvHEWv5k
-	 91xLRZY1ONBKWd/yXaiijB7MFjgq+KfTW9p+qGuopCbzzx836TBZ4nmDt/6sSL9X94
-	 j8bfY5aNU35gYIe2xpzzF7uxX9I49wLGtbPTUdcxjisZZmMDUR/deGNUekIeyi4tFD
-	 lLr7ldpyALuFxjkIALXtJhev+P+lnol3Rzz2a99EtayXVOCOF9PTRasy5/EyKdE2+6
-	 ZbFmj/hGSyenggkqs7dNgUs0nk2ZUQIiqEExbs7LvOL3lvECPDfWoQDrg5c0tsogXt
-	 vT3URON0M5u3w==
-Message-ID: <sashiko-outbox-246313@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] x86/PCI: Work around AMD erratum #1146 on Family 17h
- root ports
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anthony Pighin" <anthony.pighin@nokia.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261202170954.148541-1-anthony.pighin@nokia.com>
-References: <20261201041109.2656367-1-anthony.pighin@nokia.com>
- <20261202170954.148541-1-anthony.pighin@nokia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:14:19 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LPgqCb6w
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cded3aee68bso30728a12.0
+        for <linux-pci@vger.kernel.org>; Wed, 02 Dec 2026 09:22:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796232128; x=1796836928; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aN6SW/LpkVOqBI9Qac3D9HOxLsdQftX6fzw3oyIc8z0=;
+        b=LPgqCb6wq6IvRT0Rb1XyK7JL9MYUt6l47FUxmAjKhXybYSPI6WRsa1HEa4PG75MDJx
+         Vj3pTlthcd3+DLyeoxoBe7UGkw4ydxeqS49/O8p8ci1YUUCO1VWp7rkldjphFq/ErLWx
+         ZTUyzm2XChbwPNAOLiFyny+d9+K4GYxeLSiurwMRy3B7D/8aQ1pAo92nD/bsImJNlmJs
+         AF1+0eLYXZdxIAFGaJ3ESzNae+US3HVRpzxxFn6wiQjmzMdBckEJldx1r8htST8t0lgB
+         lLPNaO/LXISp2PbMu4sMJZa6m7XSBP6X96OhecverOL+Iba3prD/yQMYBR2m8AeeIXr2
+         K2tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796232128; x=1796836928;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aN6SW/LpkVOqBI9Qac3D9HOxLsdQftX6fzw3oyIc8z0=;
+        b=052W/lqmH2rIXvQ1GMpXofGnmTPmKneP8q79kgWwyVfeMZdtLXhvoana+D7L8hxu0a
+         x2hz36G7RTLZJu608HC2zG4dT8K+U1hz/QtLvsSNLoe3MEzd3nlYRdfPvhfaeOjvAHW9
+         lUC+XCEdTHgXZBGOHsaQxKv9IaKzsgUXmvq2OzqJa5I38UncEI5pHYsCHfFbo4JjJIl5
+         sE9kGx6ZUj/5jSI+Dwdz2Ls3dXGZSDGYAudJbdXsysyES7sIUhL1g5C7rDi3rHk/DXSS
+         qMBmdzr/x/eSBgC4VnT5l1NopJFd8I5Im0QvwBXTb6AdjQHwP2PUoQaUf0ZdXJJSch5/
+         mdVg==
+X-Forwarded-Encrypted: i=1; AL+hErGeTnXT5RD0LF8tH+hRrOTkMFzw3Y/eivEUviVZ9sf96RcVkXzNKFRVHNiCT48Cpd5jrJQHmtXoo70=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FlIuXfY8k3TuwIoc4ozTJZsLAUwwnE3StUO8M61oJw8yECzlK
+	TNmNQzf7iaqXjrMl5yKF7XA14ojTq9tcuYCdTU9vUglwnbXaJEPPT5Ua8svIQh4xaQ==
+X-Gm-Gg: AZFdTZcBEIM+Nlrdzbh/oB9DO94fytv+rsUbD3raFh3Indlnj71tOR2e1oDQ6liL3XQ
+	Hfdw6vH1CO0o1lcLIMa2+9VNwGxbDqUBsgClLmU217B32P7JvCWEVRVTRNJEwo2oud0Y57CC5Km
+	2ycg+PRkFQSMw2H2DLQYDAx2vRP8nWj3ggDXTN1VtwUvSzX5OvpqlTCOTz6tb75/nCNQx1FlNHk
+	3QbCgBewD8GDey/lfnm+OCmDqGh5sTPCG4MIQ7xnFhGq4XehlOtj7KGTxAc+3KD1RAKYShmtPIy
+	n2/43XoQM7n/PuY/c51t/O/ZyVLCmWHuLrbya1ChwU/QcTPcOyyy1Ne3S8kBqLHjuXRBYjjK7Ip
+	Ogx20rOYvVcfWoNC6KxyFJTIOWh2gx0J/RBq8oi5rPrQoZsz8Ju4yl6M1aAMuIJ1WheunUSEoxR
+	dDoyGtONV+1Lvt+hOOkGHs9ShMfCtHshkNnaYba1gfthXGZgINbO53RtvyKQr7ZezEGWpGVJLT1
+	9Hs0oywnp/l1WQts+aGeyMt6uEVNQTtzfczHU8GEBn+Xs/8LX9I3P3+QpMBpL7vyRoy97I4cEMS
+	EgKMT6nMWRrQs8MYo0g3GMpy6zbk8QfRZVtvYbl/forXBkgni5omiHf77O3XJbs7
+X-Received: by 2002:a17:90a:e54a:b0:3b0:9310:b255 with SMTP id 98e67ed59e1d1-3b41c961506mr20050078a91.36.1796232127225;
+        Wed, 02 Dec 2026 09:22:07 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7649f12sm115916a91.2.2026.12.02.09.22.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 09:22:06 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,33 +87,64 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 09:22:05 -0800
+Message-Id: <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
+Cc: <kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-pci@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Alexandre Ghiti" <alex@ghiti.fr>, "Alex Williamson" <alex@shazbot.org>,
+ "Bjorn Helgaas" <bhelgaas@google.com>, "Jacob Pan"
+ <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe" <jgg@nvidia.com>, "Josh
+ Hilke" <jrhilke@google.com>, "Lukas Wunner" <lukas@wunner.de>, "Mike
+ Rapoport" <rppt@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Parav
+ Pandit" <parav@nvidia.com>, "Pasha Tatashin" <pasha.tatashin@soleen.com>,
+ "Paul Walmsley" <pjw@kernel.org>, "Pranjal Shrivastava" <praan@google.com>,
+ "Pratyush Yadav" <pratyush@kernel.org>, "Samiullah Khawaja"
+ <skhawaja@google.com>, "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma"
+ <vipinsh@google.com>, "kexec" <kexec-bounces@lists.infradead.org>
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+From: "David Matlack" <dmatlack@google.com>
+To: "Christoph Hellwig" <hch@infradead.org>, "David Matlack"
+ <dmatlack@google.com>
+X-Mailer: aerc 0.21.0
+References: <20261202003955.3607156-1-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
+ <aw_GRSQ9qoLhShG4@infradead.org>
+In-Reply-To: <aw_GRSQ9qoLhShG4@infradead.org>
 
-> AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
-> "PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
-> SysError register in the DPC Extended Capability has inverted enable
-> bits, so its zero reset value enables System Error reporting of RP PIO
-> errors on every root port, and the processor may mishandle such a System
-> Error. No fix is planned. The documented workaround is to program bits
-> [18:0] of the register to 0x7_0707.
->=20
-> With the register at zero, a config read to a root port whose link is
-> down (e.g. after Link Disable or during an endpoint reset) completes
-> with an RP PIO error that is escalated even when all RP PIO errors are
-> masked. When that coincides with MMIO to an endpoint behind another root
-> port of the same PCIe controller, the system takes a data fabric sync
-> flood and resets. With the workaround, the same reads return all-ones
-> and are logged by AER as Advisory Non-Fatal errors.
->=20
-> Apply the workaround on Family 17h Models 00h-0Fh to root ports that
-> implement the DPC RP Extensions, at enumeration and on resume, since the
-> DPC state saved across suspend does not include this register.
->=20
-> Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
+On Tue Dec 1, 2026 at 11:18 PM PST, Christoph Hellwig wrote:
+> On Wed, Dec 02, 2026 at 12:39:38AM +0000, David Matlack wrote:
+>> From: Vipin Sharma <vipinsh@google.com>
+>>=20
+>> Export liveupdate_register_file_handler() and
+>> liveupdate_unregister_file_handler() so that drivers built as modules
+>> can register Live Update file handlers.
+>
+> I don't see any such driver in this series.  And the diea of allowing
+> reandom drivers to register this information feels wrong.
 
-Sashiko has reviewed this patch and found no issues.
+The user in this series is the test driver added in patch 10
+(tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c),
+which the selftests build as a module and load in the kernel. The other
+user will be vfio-pci, from the VFIO Live Update series, which is where
+this patch comes from:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202170954.1485=
-41-1-anthony.pighin@nokia.com?part=3D1
+  https://lore.kernel.org/kvm/20260714151505.3466855-1-vipinsh@google.com/
+
+To address the concern about random drivers, I see two options:
+
+ A. Restrict these exports to the modules that need them, i.e.
+    EXPORT_SYMBOL_FOR_MODULES(..., "vfio-pci,luo_pci_test_driver").
+
+ B. Make the test driver built-in, behind a Kconfig option like the
+    existing CONFIG_LIVEUPDATE_TEST, and drop this patch from this
+    series. vfio-pci would still need exports though.
+
+Can you say more about what your concern is? Is it mainly about which
+modules can call these functions, or about drivers registering Live
+Update file handlers at all? If it's the latter, I'd like to understand
+it, since that's how drivers like vfio-pci are expected to preserve
+their devices across a Live Update.
