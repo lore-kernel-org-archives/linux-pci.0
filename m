@@ -1,47 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212519;
-	b=olN/ox+7JSEe49KSwTzgNror/kO990Xjfh2fV/e8RwjKxiF9qp50ulipvos3vMvLUVxr
-	 rZ0i7goK/qmWIp36PUCAVJ+6yqgw6qnTEkrgOg5Q4nZPdWp395tTNlZsnSb951tyJzAR1
-	 4+97Dg6P4lTILYqQEzvyIUjtdUNNFjJFAMo702eTTb/7hxC/hNFinH/vaV8vQi/7/whMP
-	 Nf6pj3AyXj9EppP75zd8cdG/Kjz1RwtPIGJwGZoCAZVXk9FFzM+WEl/uf2IABEXrHfZAZ
-	 ReUxfRp5kDtXOeE/z2+rI6Db+xbmYBpVpmPtgB2S4tfR7oleHEGJ8OyL5TrC2Cirm9g==
+	t=1796213043;
+	b=i42qq+DpH2Em2Y8V3ulk45m/b9mKapDiChPoyY/iwRoC/pRWOmd/Lvfn818SuSA1rrfq
+	 6W238rnJKWTFmfrcjT+M7ekIXs5vRSMV2A6gOICxthgTBfor8MkZ3MFh8iLp1V5a+TMBO
+	 6sjsfqkgnrKfHhpYC08VgQUte6+2vMgM6kkxUSoEOklqwZx/AsstVm8xV9F0C4NXoKH5W
+	 XmGOgLEOeam0gpdGvEPFg+f5HIjhg//eJYz+iigUgEJv+NepjxvO74l2T5rOcetDOa58v
+	 dySoeNMk993PdEQbHnxsjlxorqffOSkUvp06THoXDEqPOG9ee7wLRb4Yw6k6owNoxcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212519;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3HvlnIWK/mXGSOPBvlbGEtx2wqoP4czMhk6Z88HNQ7w=;
-	b=vUP6hu2JgFQV7iGqE8GkmI9/mxNEavSfyOsynIrBMaQIw4/qJrjLmapZ2efrnbE2vnQB
-	 yI6lCzW8lE51CedpkB91brVqiYIHzZ1VKRs948ciPPvErfMmpe2ceut7fEdz5wNuB9EEm
-	 P9v9x4J4iqUkgS+qqEDxzxxLvfWBeouNIu9gGW6pav/K3zwl1UMN1BYgCyP4i17+ExrOX
-	 infiPjP1m6wlhWRkuVkQb+zPxkBG5uvUto6Epi6opNn46tlzKVB4I0N4JxeYbS+LKDOWz
-	 BYjB5w2o1h+fgXwpnymUHdsbPez5eCndqGuRqHWcuW+B5nhVBLqP2mlC6kbeX+4CM0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213043;
+	h=DMARC-Filter:Received:Received:Message-Id:From:Date:Subject:To:Cc;
+	bh=N4pmg3fJPYulsepP9p4vkvihHW7AnDoXvkDG7hUsOxI=;
+	b=DBr8Ywbk17vEjFxOS2irz0osgOWxgLTRo+1dk5WJBqV8az9qOs1Ps3hntBEpv7ifMXMx
+	 XIINiapD70tS7TCFejqGob3SuoGMBM2R/J2zK0z/snhTmi2t6mzuVLnQJelkbtf/htZe6
+	 sDEKDdqYImcUL5dsxA1xblSdDk/tkAJZTjd3KHvtN/qUY20cdniZPZ9WqJQ0JgUe0DW3S
+	 qDPi5BYe/WYfeaFVtGd8WWs774uvkb6gQqf8Ofz76KxlJzHFqJMO9xo7m7y5yPbJLBfLB
+	 54xFBe3M5y72/J6a8KZaNjdvyNIH8e4jtIPdXADEZwby5omAw/0ll0rLgGzcRmhRPUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLlioi+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F64E606A31A;
-	Wed,  2 Dec 2026 11:55:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLlioi+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689F31F00919;
-	Wed,  2 Dec 2026 11:55:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796212518;
-	bh=3HvlnIWK/mXGSOPBvlbGEtx2wqoP4czMhk6Z88HNQ7w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oBLlioi+kZeI6TfaGi6Wjrf8iXYvUg4hvZLKOd7tqLFOXrZyV6Tt+Cgg9jQfk2KJf
-	 X5fzq46HurThshM8jubxhNq71SRyZeRx/jZpLSoVo75EA0VBHIT2xKDhFqW/la1zDz
-	 bvXN7oq63QLty9Bt0WfFoOfBEbhTQn7+33jQYcvO2quX5hFdP7g19usUuK/ghFAk4V
-	 dX6JnQfvEozzQCZuUiNZi6HMEOEZEu42LiPUHSo3+vjHQD/1jMf4IcoBO5dGQyI2RX
-	 8NSNwHyeyW4nwOVqPtDVu8VZNth8Vl/Xi4FTAWnNL73YYdsXDtWSCjn7B5t/2F6N54
-	 EeIt2QrrL8Zpg==
-Message-ID: <f00374bc-e734-4341-a84c-f496ca5d5c6a@kernel.org>
-Date: Wed, 2 Dec 2026 13:55:13 +0200
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A14606A336
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 12:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A14606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id 28694EB6;
+	Wed, 02 Dec 2026 13:04:00 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 098BE6029BC3; Wed,  2 Dec 2026 13:04:00 +0100 (CET)
+Message-Id: <b52d25c02c4268d2f832b74c1abbcb20a01691f3.1796212287.git.lukas@wunner.de>
+From: Lukas Wunner <lukas@wunner.de>
+Date: Wed, 2 Dec 2026 13:04:00 +0100
+Subject: [PATCH] PCI/DPC: Document spec update on Surprise Down errors
+To: Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org
+Cc: Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Yazen Ghannam <yazen.ghannam@amd.com>, Sathyanarayanan Kuppuswamy <sathyanarayanan.kuppuswamy@linux.intel.com>, Keith Busch <kbusch@kernel.org>, Maciej Grochowski <Maciej.Grochowski@sony.com>, Sizhe Liu <liusizhe5@huawei.com>, Yicong Yang <yangyicong@hisilicon.com>, Sourabh Jain <sourabhjain@linux.ibm.com>, Oliver OHalloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -50,70 +51,67 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 05/14] PCI: rzg3s-host: Initialize the IRQ domains
- after the IRQs are masked
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org,
- robh@kernel.org, bhelgaas@google.com, p.zabel@pengutronix.de,
- geert+renesas@glider.be, magnus.damm@gmail.com, claudiu.beznea@tuxon.dev,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org,
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <20261019065025.2146539-6-claudiu.beznea@kernel.org>
- <179562538809.5580.13436039230126479202.b4-reply@b4>
-Content-Language: en-US
-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-In-Reply-To: <179562538809.5580.13436039230126479202.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+When PCIe r1.1 introduced hotplug support in 2005, sec 3.2.1 was amended
+to state that a transition from DL_Active to DL_Inactive must not cause a
+Surprise Down error on hotplug ports capable of surprise removal.
 
+But when PCIe r3.1 introduced DPC support in 2014, sec 6.7.6 was added
+which states that:
 
-On 11/25/26 18:49, Manivannan Sadhasivam wrote:
-> On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
->> From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
->>
->> The IRQ domain initialization requests the interrupts and installs the
->> chained handlers before rzg3s_pcie_irq_init() masks the controller
->> interrupt sources. An interrupt left enabled (e.g. by the bootloader,
->> or latched from a previous controller state) could therefore fire
->> before the controller initialization is complete and be handled on
->> half-initialized state.
->>
->> Move the IRQ domain initialization after rzg3s_pcie_irq_init(), so that
->> all the interrupt sources are masked by the time the handlers are
->> installed.
->>
->> Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
->> ---
->>
->> Changes in v7:
->> - none, this patch is new
->>
->>   drivers/pci/controller/pcie-rzg3s-host.c | 31 ++++++++++++------------
->>   1 file changed, 15 insertions(+), 16 deletions(-)
->>
->> diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
->> index cc985020d962..94345d6f0bee 100644
->> --- a/drivers/pci/controller/pcie-rzg3s-host.c
->> +++ b/drivers/pci/controller/pcie-rzg3s-host.c
->> @@ -1418,7 +1418,10 @@ static int rzg3s_pcie_host_init_port(struct rzg3s_pcie_host *host)
->>   	return ret;
->>   }
->>   
->> -static int rzg3s_pcie_host_init(struct rzg3s_pcie_host *host)
->> +static int
->> +rzg3s_pcie_host_init(struct rzg3s_pcie_host *host,
-> 
-> This split seems unnecessary.
-This is here to avoid "CHECK: Alignment should match open parenthesis" from 
-checkpatch.pl and at the same time keep the line 80 chars long as previously 
-requested by Bjorn on this driver.
+   "Async removal may result in a transition from DL_Active to DL_Down in
+    the Downstream Port. This transition may result in a Surprise Down
+    error."
 
-Thank you,
-Claudiu
+I raised this contradiction with our representative at the PCISIG Protocol
+Working Group.  He noted that DL_Down is likewise nonsensical because it
+is a Status Output, not a State (sec 3.2).  The PWG recently approved the
+following new language for sec 6.7.6 as erratum B157, which will appear in
+the next revision, either r7.1.1 or r7.2:
+
+   "Async removal may result in a transition from DL_Active to DL_Inactive
+    in the Downstream Port.  Error handling for this transition is defined
+    in Section 3.2.1."
+
+Commit 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
+changed the DPC driver to handle Surprise Down errors per the old language
+in sec 6.7.6.  This was needed for AMD Epyc systems.  No Intel system is
+affected.
+
+Document the spec update in the code comment introduced by the commit to
+make it clear that the old spec language should not be followed by new
+hardware implementations.
+
+The functionality introduced by the commit might still be useful beyond
+systems which adhere to the legacy behavior of sec 6.7.6:  Sec 3.2.1 does
+allow Surprise Down errors on non-surprise-capable hotplug ports.  pciehp
+binds to such ports and handles removal on Surprise Down.  It makes sense
+for the DPC driver not to interfere with pciehp in such cases.
+
+Fixes: 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
+Signed-off-by: Lukas Wunner <lukas@wunner.de>
+Cc: stable@vger.kernel.org # v6.9+
+---
+ drivers/pci/pcie/dpc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index e030811..5538dde 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -374,8 +374,10 @@ static irqreturn_t dpc_handler(int irq, void *context)
+ 	struct pci_dev *pdev = context;
+ 
+ 	/*
+-	 * According to PCIe r6.0 sec 6.7.6, errors are an expected side effect
+-	 * of async removal and should be ignored by software.
++	 * From PCIe r3.1 to r7.1, sec 6.7.6 allowed Surprise Down errors as
++	 * a side effect of async removal which should be ignored by software.
++	 * Newer revisions point to sec 3.2.1 instead, whereby Surprise Down
++	 * errors are blocked on hotplug ports capable of surprise removal.
+ 	 */
+ 	if (dpc_is_surprise_removal(pdev)) {
+ 		dpc_handle_surprise_removal(pdev);
+-- 
+2.53.0
+
