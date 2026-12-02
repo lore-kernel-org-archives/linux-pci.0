@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236642;
-	b=hhBvptTY4+mCfgCjGjMZG6N7BI0z2y5AEB9R0P/jLQ8sSNcbFdljSgBVVc9cd1XhqxTK
-	 t/VnZFF13HeNO7K58a08UrKG4ermbyQ2SRE+NdBqIexI9ORlSdsPrK1n6xaSohz0VrKh5
-	 +tGY3KlrEliqFNMwGHqJfKPt+TaeCcj+P8q8lrlnWaNWixHFgNjyaB1ZnFkmJhR9Rc5Vs
-	 narBONRWIdsKO3Whg9B78XeiIFvmhuu0INMiaFrQy2MugzfEj0dtrCbEkOYC8Mha1FEeH
-	 ohxqf/l+Fz6zu8XTl7MLqMzYpT6RVUCGtmPPTAYPbt0S6l8+GRZFokqR1Q9bENQyvrQ==
+	t=1796236648;
+	b=xRxCvLZzI0rX/AK0RtMBAoOBdwyOjX78KalJMysyHuWdf9TkpZjBlV1yG0s5W+xUIFLr
+	 /vwHGpDRG/AyxYlSErR3Uot3eudK1tyALhWGUNG3T/XGwVqdkwOVvLWmsxYDRn5EmNClm
+	 b41FwblvVg5hA0wBzdaUzI0DvPUU8YLUnjVuQTkfq7NSXya9UCwf+Kq2GY04sgy6bj4x7
+	 xYYxi8Zaye4dbl0kAhIlz9Oo5rosAlrjVgaHmSD/Y+iTalz0Pr62HjIn3knBpg1l/s05a
+	 qhy04S5wSvIGyd2Rvtu08FECfMmVw5lYGYu+WG6OtcWzlPS9ejzq8a243Vl8ican+Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236648;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=dxjnKF/hvgU0/0cUkFT35+0SyWlWN6X6Ktvh20VHbEE=;
-	b=xWNdnekka1/ZLsB/aVmepX6j9EvgtC4CiE7eJbdjL1snM6fSaNDxHF//JNjd9kz3e/wi
-	 kYy5DPIoFRv6dALiyU1UTTKztvhe7Qk2YVLGztih2nsih8gFg4KYT4B3kRFrlgdBmG7y/
-	 iYYSfKiPnpgXHmgDaTRjxlnAGUWcEJZLjQQyPOs29AFLnQl8EuSDcLQ5wi7bVvEVz+IHl
-	 FGFVOXSvPEwI4nYFC0tFundn5GWvC4dV83ug4b8nUqXkUVM1x1U4fDvvh3OjiYYnGVApG
-	 Yot/rHdY+CdHSD+olpZADMh42J985iZg4ZLDO5CzlG71Zpck/2U/9ZJPNPpYTVHYl0g==
+	bh=JYLA0Ke+3sJbrc3iCXNlYk5gEYQZ5rzbc6XZp7sWvhk=;
+	b=LTG2X07T8oZ2EvavbIuZfQLEHY6HW/xIxYu1ZxnvmXPIUglfkqUSlazAKMUga4boI/0q
+	 WcwQsepJBk5GkuUDPMCcX38kUuYGa9UOghUqG/ThkqwORsASoCLZ4eYDv3LcBFVYdDjSH
+	 oj++b1vUUbZXxuy6rSW4fAMrItp6bVdSDdb1Q+7mxUO2f6IUTexirvXtnkfycdp+q1t2d
+	 4op2OpfsIzp6Cog5GbSOC5N0jPG/EAgLfbfOxAwKf5XHbukVnwmufZvE27p8c3RW8nF2X
+	 +pT06a6oQUbe3q2amtK7GISdcdLD/vbncYXuKbnFI7DctXcNo9sK4tYK16K9E9s+Uqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Tnbpy90b;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=gMjQzDSi;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B35606A6B2;
-	Wed,  2 Dec 2026 18:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0B35606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1D9606A69C;
+	Wed,  2 Dec 2026 18:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E1D9606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Tnbpy90b
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=gMjQzDSi
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jfmh56HrMzKvhx;
-	Wed, 02 Dec 2026 19:37:09 +0100 (CET)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfmhJ0Fj6zKnyr;
+	Wed, 02 Dec 2026 19:37:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796236629;
+	t=1796236640;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dxjnKF/hvgU0/0cUkFT35+0SyWlWN6X6Ktvh20VHbEE=;
-	b=Tnbpy90b6VwVD5f+YX+bEdwL4DDzlxbDNFrtElFQBZYu5hhs3gxwiCl5oKcfQFF9sJmeFZ
-	XelwjnzIKuczM3GxlqXa2aj7Q67Hw5yU2bLhrM/1dbNGxpz7hDdmwKPqbNyHWxb9jscoOE
-	URpqNbBNVxCajZBQxHrGVdrUDeb7qjs982DqLVTBhc4w9jiTW+8Szlp2ft+yErvjkxmlXV
-	Tj416V8HIJoPsGnzJkzZ/78G9PWhRjBD5HQQ7fWMgIkHx67+xEqAS3UvczJcjGKrsN85/E
-	15E9WipkooAVlRMob3RE2zqIag4nslnkPk+7Mv6qTYxIZRclOkJ0N1gFZfGN2A==
+	bh=JYLA0Ke+3sJbrc3iCXNlYk5gEYQZ5rzbc6XZp7sWvhk=;
+	b=gMjQzDSiCxDJPYYoNF9595PlLY0h1H3yL63IIkv46xoj3/0O0nrnm2NR4n0DNcYzvI7zcp
+	YW8PVJPUuhk+4WsnFKIO07/cwt6EFnzbwzqXHDMCVrO5420Dohtcngb7P3M9dTwwpUmzMx
+	fibAfwUaAmb+6oTH9BFlGmoKyQdSyHcC8w0MXX1UQzbhHXufpGicdX5xUY0difwwICdOVL
+	Uj+0Dj7U4/nzFEFluD1F8ZVdKr1CuXZ2FluE4AYlj177mq1i2wykhP3W4Ht29NdF3/QKX3
+	zoc8aeYdy3kjP8nD+13X96sctG2cvhXhtLw3DbchX1AMtoFsXZPKeiCS1KKOHw==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Wed, 02 Dec 2026 19:37:01 +0100
-Subject: [PATCH v5 1/7] samples: rust: remove the rust_driver_pci sample
+Date: Wed, 02 Dec 2026 19:37:06 +0100
+Subject: [PATCH v5 6/7] rust: completion: add complete()
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -65,8 +65,8 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-b4-rust-pci-edu-driver-v5-1-f7d23d6dbe20@mailbox.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-b4-rust-pci-edu-driver-v5-6-f7d23d6dbe20@mailbox.org>
 References: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 In-Reply-To: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
@@ -88,282 +88,64 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=7577;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=2193;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=n9jOLsZ8U1jgkosDJIFVC68aZA3pXAnFNY72kvNbrfc=;
- b=kKMgjjaiJGlqlfAVkJhb/dKV6lCvwwHuIFddQl8xBDCqjUwYKFfbCpyeFVV6KnNfdtn95OWhq
- UBQ82mTQnM8C/v0ufxOfZgVZGvHu195eWOgKOLGoDaPQ7oGzgjSEVVg
+ bh=MmZZ4ucMvHvyA1WZaAxJGpnj2dLJzfqKfaM3nwSeBm8=;
+ b=KmCiywcd4mBe5iB7W3cCrBCBlZzI246Hzsb9cMyBCcy8f5HyHyHYT+FsdxApZBTBRJw9BwN5v
+ aiXophXkAczDQ1Gf2MB96y2hBP2Bx+1ce1NQbvLlnFajUKq5TbhUGUj
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-META: 946hapwcfrqwgyqhxyd367u8armf8jjc
-X-MBO-RS-ID: 83b7ea49b4151f38d43
+X-MBO-RS-META: 5oyxner753jjn6xjaao59ygrntzzhq3t
+X-MBO-RS-ID: 5616536fb33e0742007
 
-The EDU sample added later in this series covers everything
-rust_driver_pci demonstrates (device matching, BAR mapping, MMIO) and
-exercises interrupts and DMA on top, against a device every QEMU ships.
-Remove the old sample in favor of it, as requested by Danilo during
-review of the EDU series.
+The initial completion abstraction only added `complete_all()` and
+`wait_for_completion()`. `complete_all()` marks the completion permanently
+done, which makes a single `Completion` unsuitable for signalling the same
+event repeatedly: once `complete_all()` has run, every subsequent
+`wait_for_completion()` returns immediately without waiting.
 
-Link: https://lore.kernel.org/rust-for-linux/DJEQ64V8HE19.2DMBHY4XRPMG6@kernel.org
-Suggested-by: Danilo Krummrich <dakr@kernel.org>
+Add `complete()`, which wakes a single waiter and increments the internal
+counter by one. Paired one-to-one with `wait_for_completion()`, it allows
+the same completion to be reused across multiple cycles, e.g. to wait for
+consecutive DMA transfers to finish.
+
+Acked-by: Gary Guo <gary@garyguo.net>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- MAINTAINERS                     |   1 -
- samples/rust/Kconfig            |  11 ---
- samples/rust/Makefile           |   1 -
- samples/rust/rust_driver_pci.rs | 198 ----------------------------------------
- 4 files changed, 211 deletions(-)
+ rust/kernel/sync/completion.rs | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 5f59c08e6f15..f31a8a175125 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -21696,7 +21696,6 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git
- F:	rust/helpers/pci.c
- F:	rust/kernel/pci.rs
- F:	rust/kernel/pci/
--F:	samples/rust/rust_driver_pci.rs
+diff --git a/rust/kernel/sync/completion.rs b/rust/kernel/sync/completion.rs
+index 1771bfc0ade2..d8150b7b0acb 100644
+--- a/rust/kernel/sync/completion.rs
++++ b/rust/kernel/sync/completion.rs
+@@ -90,6 +90,17 @@ fn as_raw(&self) -> *mut bindings::completion {
+         self.inner.get()
+     }
  
- PCIE BANDWIDTH CONTROLLER
- M:	Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-diff --git a/samples/rust/Kconfig b/samples/rust/Kconfig
-index 31d62533ef25..7fbd49df30ce 100644
---- a/samples/rust/Kconfig
-+++ b/samples/rust/Kconfig
-@@ -107,17 +107,6 @@ config SAMPLE_RUST_I2C_CLIENT
- 
- 	  If unsure, say N.
- 
--config SAMPLE_RUST_DRIVER_PCI
--	tristate "PCI Driver"
--	depends on PCI
--	help
--	  This option builds the Rust PCI driver sample.
--
--	  To compile this as a module, choose M here:
--	  the module will be called rust_driver_pci.
--
--	  If unsure, say N.
--
- config SAMPLE_RUST_DRIVER_PLATFORM
- 	tristate "Platform Driver"
- 	help
-diff --git a/samples/rust/Makefile b/samples/rust/Makefile
-index b986b681cde5..20b55e0bdbb7 100644
---- a/samples/rust/Makefile
-+++ b/samples/rust/Makefile
-@@ -9,7 +9,6 @@ obj-$(CONFIG_SAMPLE_RUST_DEBUGFS_SCOPED)	+= rust_debugfs_scoped.o
- obj-$(CONFIG_SAMPLE_RUST_DMA)			+= rust_dma.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_I2C)		+= rust_driver_i2c.o
- obj-$(CONFIG_SAMPLE_RUST_I2C_CLIENT)		+= rust_i2c_client.o
--obj-$(CONFIG_SAMPLE_RUST_DRIVER_PCI)		+= rust_driver_pci.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_PLATFORM)	+= rust_driver_platform.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_USB)		+= rust_driver_usb.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_FAUX)		+= rust_driver_faux.o
-diff --git a/samples/rust/rust_driver_pci.rs b/samples/rust/rust_driver_pci.rs
-deleted file mode 100644
-index 13b035a95756..000000000000
---- a/samples/rust/rust_driver_pci.rs
-+++ /dev/null
-@@ -1,198 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--
--//! Rust PCI driver sample (based on QEMU's `pci-testdev`).
--//!
--//! To make this driver probe, QEMU must be run with `-device pci-testdev`.
--
--use kernel::{
--    device::{
--        Bound,
--        Core, //
--    },
--    io::{
--        register,
--        register::Array,
--        Io, //
--    },
--    num::Bounded,
--    pci,
--    prelude::*, //
--};
--
--mod regs {
--    use super::*;
--
--    register! {
--        base: kernel::io::Region<END>;
--
--        pub(super) TEST(u8) @ 0x0 {
--            7:0 index => TestIndex;
--        }
--
--        pub(super) OFFSET(u32) @ 0x4 {
--            31:0 offset;
--        }
--
--        pub(super) DATA(u8) @ 0x8 {
--            7:0 data;
--        }
--
--        pub(super) COUNT(u32) @ 0xC {
--            31:0 count;
--        }
--    }
--
--    pub(super) const END: usize = 0x10;
--}
--
--type Bar0<'bound> = pci::Bar<'bound, { regs::END }>;
--
--#[derive(Copy, Clone, Debug)]
--struct TestIndex(u8);
--
--impl From<Bounded<u8, 8>> for TestIndex {
--    fn from(value: Bounded<u8, 8>) -> Self {
--        Self(value.into())
--    }
--}
--
--impl From<TestIndex> for Bounded<u8, 8> {
--    fn from(value: TestIndex) -> Self {
--        value.0.into()
--    }
--}
--
--impl TestIndex {
--    const NO_EVENTFD: Self = Self(0);
--}
--
--struct SampleDriverData<'bound> {
--    pdev: &'bound pci::Device,
--    bar: Bar0<'bound>,
--    index: TestIndex,
--}
--
--struct SampleDriver;
--
--kernel::pci_device_table!(
--    PCI_TABLE,
--    <SampleDriver as pci::Driver>::IdInfo,
--    [(
--        pci::DeviceId::from_id(pci::Vendor::REDHAT, 0x5),
--        TestIndex::NO_EVENTFD
--    )]
--);
--
--impl SampleDriverData<'_> {
--    fn testdev(index: &TestIndex, bar: &Bar0<'_>) -> Result<u32> {
--        // Select the test.
--        bar.write_reg(regs::TEST::zeroed().with_index(*index));
--
--        let offset = bar.read(regs::OFFSET).into_raw() as usize;
--        let data = bar.read(regs::DATA).into();
--
--        // Write `data` to `offset` to increase `count` by one.
--        //
--        // Note that we need `try_write8`, since `offset` can't be checked at compile-time.
--        bar.try_write8(data, offset)?;
--
--        Ok(bar.read(regs::COUNT).into())
--    }
--
--    fn config_space(pdev: &pci::Device<Bound>) {
--        let config = pdev.config_space();
--
--        // Some PCI configuration space registers.
--        register! {
--            base: pci::Normal;
--
--            VENDOR_ID(u16) @ 0x0 {
--                15:0 vendor_id;
--            }
--
--            REVISION_ID(u8) @ 0x8 {
--                7:0 revision_id;
--            }
--
--            BAR(u32)[6] @ 0x10 {
--                31:0 value;
--            }
--        }
--
--        dev_info!(
--            pdev,
--            "pci-testdev config space read8 rev ID: {:x}\n",
--            config.read(REVISION_ID).revision_id()
--        );
--
--        dev_info!(
--            pdev,
--            "pci-testdev config space read16 vendor ID: {:x}\n",
--            config.read(VENDOR_ID).vendor_id()
--        );
--
--        dev_info!(
--            pdev,
--            "pci-testdev config space read32 BAR 0: {:x}\n",
--            config.read(BAR::at(0)).value()
--        );
--    }
--}
--
--impl pci::Driver for SampleDriver {
--    type IdInfo = TestIndex;
--    type Data<'bound> = SampleDriverData<'bound>;
--
--    const ID_TABLE: pci::IdTable<Self::IdInfo> = &PCI_TABLE;
--
--    fn probe<'bound>(
--        pdev: &'bound pci::Device<Core<'_>>,
--        info: Option<&'bound Self::IdInfo>,
--    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
--        let vendor = pdev.vendor_id();
--        dev_dbg!(
--            pdev,
--            "Probe Rust PCI driver sample (PCI ID: {}, 0x{:x}).\n",
--            vendor,
--            pdev.device_id()
--        );
--        let info = info.ok_or(ENODEV)?;
--
--        pdev.enable_device_mem()?;
--        pdev.set_master();
--
--        let bar = pdev.iomap_region_sized::<{ regs::END }>(0, c"rust_driver_pci")?;
--
--        dev_info!(
--            pdev,
--            "pci-testdev data-match count: {}\n",
--            SampleDriverData::testdev(info, &bar)?
--        );
--        SampleDriverData::config_space(pdev);
--
--        Ok(SampleDriverData {
--            pdev,
--            bar,
--            index: *info,
--        })
--    }
--
--    fn unbind<'bound>(_pdev: &'bound pci::Device<Core<'_>>, this: Pin<&Self::Data<'bound>>) {
--        this.bar
--            .write_reg(regs::TEST::zeroed().with_index(this.index));
--    }
--}
--
--impl Drop for SampleDriverData<'_> {
--    fn drop(&mut self) {
--        dev_dbg!(self.pdev, "Remove Rust PCI driver sample.\n");
--    }
--}
--
--kernel::module_pci_driver! {
--    type: SampleDriver,
--    name: "rust_driver_pci",
--    authors: ["Danilo Krummrich"],
--    description: "Rust PCI driver",
--    license: "GPL v2",
--}
++    /// Signal a single task waiting on this completion.
++    ///
++    /// This method wakes up a single task waiting on this completion.
++    /// If no task is currently waiting, the next
++    /// [`Completion::wait_for_completion`] returns immediately.
++    #[inline]
++    pub fn complete(&self) {
++        // SAFETY: `self.as_raw()` is a pointer to a valid `struct completion`.
++        unsafe { bindings::complete(self.as_raw()) };
++    }
++
+     /// Signal all tasks waiting on this completion.
+     ///
+     /// This method wakes up all tasks waiting on this completion; after this operation the
+@@ -105,7 +116,7 @@ pub fn complete_all(&self) {
+     /// This method waits for the completion of a task; it is not interruptible and there is no
+     /// timeout.
+     ///
+-    /// See also [`Completion::complete_all`].
++    /// See also [`Completion::complete`] and [`Completion::complete_all`].
+     #[inline]
+     pub fn wait_for_completion(&self) {
+         // SAFETY: `self.as_raw()` is a pointer to a valid `struct completion`.
 
 -- 
 2.54.0
