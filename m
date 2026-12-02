@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195148;
-	b=XsjAKdNL30aJkzHJurnF4ArhZG10ppGGmOnmTA5PEVyLrmpzRLLJdLLl3WjrEx1oSbb+
-	 LpZ2wNi+R8GJspGz+ppSkGa8QvvcA/1O5xjt4sxfs4+WwNDmK2GIDbtVYflje5QIviyGz
-	 lQlvY7klNb5Tr4cu9ofOvuEzCACCJ+3eGzQ9ZTn5Zhs6mP4kvurG5yx/G2Cz3emsIzGRt
-	 O9WlLLvQvHavCrpGoTL3km5/1tzMtVf/nzEzk2lIv3vXpcOop+f44+DgakJIc8bhcVGXr
-	 fDNXJt/jnvRMwhXokcbDRFBWpGaJJ4IOJwGrInR70FEFlixJ6fK31u5TUAnFWboPDaA==
+	t=1796195915;
+	b=r0Bl54o0dUlkc49yUas3dmIW+lZx0oeZGlcI/94wQGCxa6aZZ+h33Ec+GwrkwcdDPYXo
+	 Ep4a/953ca0HQVwj0sL0ZpFyX8m+Wuf+KjGjXj3w4jTQ2Q3T5ePZ8HVbFg/ZuGv3RyZiU
+	 z/FPUYPWYfA6dTkfLmus6A4RQz7cYgKthFh0f07ZIvMGwUBaqnozoDMpMBxYlayPXqo9d
+	 MwjWhGXjuPc+DFggrznxW35gXUQw003WdEWvMM6xfVB9aP8++zNcab8WxDO9DNoK9Ihpb
+	 vlArW5nlAtSFB2PhuusWBeodhKTv3v+9CW0+09+Cj14Fyy1F8d35nft4kSytSs3sSnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195148;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QqtUFpavqdpkDr0uNWppEREbVnXyeFDG48C6I3SFfhY=;
-	b=iNFghtFdcebCC1US+kss/lSPmCPjLizvZ3oy4L1+mU5+IwpkVA3pz2c7+HXVRW7h2/Mh
-	 bMWRY06zTPrUQpqqGW3ieH+jjXRwF2BdzaQ+fcA3X+U/30VTkGzZchGYbrZYUKnjyKpCy
-	 hxS79wTzaT2Y2eOgdqzhBjpvbmIIU5lXJouGeB72AZgjtmxeWHQ+rWCycEkfSfsyC4fVr
-	 rdK82vVd2jKOgOQgUazaTxlkMzIZwDazLkKGozQ8LEuChJxmGGdEr87fBHTaYEHCPUuAZ
-	 XNF7Tb7PaiVvWrrwskC6KmzAEQpnCkGsh0O1wOUAhYw4KZOcPtil53P4OsfDnXnSgMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195915;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=h/DoV2WMD+/Yhg1FZAAVdxOJqAToSrEePHCeGyztyQw=;
+	b=TPsl/umYu1lnshynzqGsrmnS2QwJu4IFlFtOWB+jFwqkU9mU2YTd5VElux38h1U20HaK
+	 vd6EClurb5SGqnADM8Nc83uGLRhcJE5F0OwLlAEtyRx0A5cqwX8wQR5eXEctENkBcwcOM
+	 HeQ44PGCFWqULzWMvfx20ypudT2UC/rlEfPgeU/TeBFXLrAwharB1RTOGpRUhWnGFgkAu
+	 LVYr2YBOdc/F12b0UTbNWGzfn7+1pkLo9I1XUAKsgrpMR0vQ/Ti1HLy6Kp/ftwQc0Yf6a
+	 clhncIJGnHdbDVA2zGQb2EXY7gNzw/Q8w0jb1J5ZYBWqV4+6Kn/mUeVDV4j0XPNOfYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZxZtzf0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fBDd5yeh;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69459606A33F;
-	Wed,  2 Dec 2026 07:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4DD606A322;
+	Wed,  2 Dec 2026 07:18:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB4DD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZxZtzf0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F44E1F000C1;
-	Wed,  2 Dec 2026 07:05:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796195147;
-	bh=QqtUFpavqdpkDr0uNWppEREbVnXyeFDG48C6I3SFfhY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RZxZtzf0h5AUoR5lxvbgzAQWrhDyGTae+nC/RcQwZ02LrVjqBz5KyJFgCytz5zXso
-	 Ybe8t0d/TfJenP7Vj4OeKWv+f2Lby6+ZS0mJCK+N/5rMGS3fCxbt83rn5BkNiZYHtl
-	 Z4ydtL8S4+XhsnrX3AP6DF5jt7lw69sWxgYH8VfswylGW/IYd2BekwmIwTxZl7IQZy
-	 qFpa/MVgSguPncTmq9hVcQjCLEKave63HQuMOmL47auik2n4j25ROgRNapZus9mrs9
-	 U8Y0EzU9ebWewhS+ms4VAM6zu2L41lf94QZL0blOZgKvg0C9SRsR1zbbTx2QynU7MJ
-	 cMSASfUPga86w==
-Message-ID: <fe28bc08-5241-4107-9e9f-9b0a5ffced97@kernel.org>
-Date: Wed, 2 Dec 2026 16:05:44 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fBDd5yeh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=h/DoV2WMD+/Yhg1FZAAVdxOJqAToSrEePHCeGyztyQw=; b=fBDd5yeh44XSKV6rWSdyi1tmC+
+	rOao5QU3jCOYOLYKJgaSrc1uyCtHhQyrbvg0NLkb1ZFmOWcxHsj31xTnSWDDT6OCOQS3CQ2U0VRmN
+	TQoUtHkEWzS1gRK7X8o3YeCPCrH5he2ixVt7kI4P9jv+Kpcpp5uq4FxjGQwfc0Q7p54k5KBjzcuxS
+	JIV3FibKLJkxpIL8slQxkvzBM9COkDqs4RgmiEFhiBeqEcqEVCKfui2M56BSsDB7A0TLLTTaLJ1K0
+	Uy+LNAXk3cwoVPHBq2Y4hY8X2Wz1qG2dq4lswipxqVu+bpx/eu0uQNU13C/bA9OSHe9J0ax2VuoUJ
+	CJLfwB/Q==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYebl-0000000AUlF-0B7Y;
+	Wed, 02 Dec 2026 07:18:29 +0000
+Date: Tue, 1 Dec 2026 23:18:29 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-riscv@lists.infradead.org, Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Josh Hilke <jrhilke@google.com>,
+	Lukas Wunner <lukas@wunner.de>, Mike Rapoport <rppt@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Parav Pandit <parav@nvidia.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Pranjal Shrivastava <praan@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+Message-ID: <aw_GRSQ9qoLhShG4@infradead.org>
+References: <20261202003955.3607156-1-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,44 +78,18 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ata: pata_macio: Do not disable the PCI device on suspend
-To: arina.kharlamova@mbzuai.ac.ae, Niklas Cassel <cassel@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Philipp Stanner <phasta@kernel.org>
-Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org,
- Weidong Wang <weidongw@illinois.edu>, linux-pci@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org
-References: <20261201-s2p-d104-v1-1-df4a9ef2b79d@mbzuai.ac.ae>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261201-s2p-d104-v1-1-df4a9ef2b79d@mbzuai.ac.ae>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202003955.3607156-2-dmatlack@google.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On 12/2/26 04:17, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+On Wed, Dec 02, 2026 at 12:39:38AM +0000, David Matlack wrote:
+> From: Vipin Sharma <vipinsh@google.com>
 > 
-> pata_macio_suspend() disables the PCI device with pci_disable_device(),
-> and pata_macio_reset_hw() enables it again on resume with
-> pcim_enable_device(). Since commit f748a07a0b64 ("PCI: Remove legacy
-> pcim_release()") every pcim_enable_device() call adds a
-> pcim_disable_device() devres action, so each suspend and resume leaves
-> one more action behind. On unbind they all run, and every one after
-> the first warns about disabling an already disabled device.
-> 
-> The device is enabled with pcim_enable_device() in probe and stays
-> managed until unbind, so the driver should not disable and enable it by
-> hand. On suspend, clear only the bus master bit, which is all that
-> pci_disable_device() did on this hardware, and set it again on resume
-> without enabling the device.
-> 
-> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> Export liveupdate_register_file_handler() and
+> liveupdate_unregister_file_handler() so that drivers built as modules
+> can register Live Update file handlers.
 
-This needs testing.
+I don't see any such driver in this series.  And the diea of allowing
+reandom drivers to register this information feels wrong.
 
--- 
-Damien Le Moal
-Western Digital Research
