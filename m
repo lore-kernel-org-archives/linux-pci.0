@@ -1,53 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.13.118.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796193016;
-	b=FwNJs7qLN17nw1ejCMUotUVj1AePARikN9Cpxmwjfqg7qloJSRBUNLL9A+/AkRrli388
-	 a78pEErYSk3SUdRImQc7kASHUMcejjjYj6k3tP2YZj4jv8PMbloB9Iv+6y/DdU67zSqC9
-	 UBfFU6ltX7YkkkKI6radrjGjPm2cakS+1xDANed1sqyQsnijFVzd42n2k1fjPfmKIAE0U
-	 0uxtFzVzlukC2OcvIjr/HD7X3Xx9UTBEBz9+Uq4lhVa4dLTxWGW7ZopKDNjIWxCckBESq
-	 sTHl0E7jxhgXuwm+aAfwr3Jrx7WSC5eb5D7mlNgYvtMt4m/mfb+qFcVCamuGDujkjyA==
+	t=1796193057;
+	b=hS/toSabyjIG8b58jnJoodORGc/FcoHsEms3avLyn4g8w6y8htqmT1jKDl3lAPW29RRP
+	 EBZaJB0sMkRn8Ybvvv+1weyLNydxAG4Qk/T/oa2k19uG9sr4Dfn8CRymMK6nb4sFDwUdW
+	 1BVCIqWWHsuXc1DOr3fEkh+lOMFFMKRdph53ZstUF13nG2OVtZj6hhtMlb4J4OGMw8pPJ
+	 MmbooQKtFe9zrBz6tZnAgHqrZtbKsqEPUdaWAOOaJ2FiQPfYvboI43yT3TULCafvSxp5N
+	 tUaLwiaKuI5PI8QdPACsrVchpL9PZLHM8tOqhXVnLYmA3PG+k6+k0nasVD9cuvXgs3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193016;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=9+Czo/EE0pzyU3iG8V+nwraeIJyPxAHyrnLufQsBZYU=;
-	b=QrZv40J3vzzkMA5kcTkUQmnprLxK33TP5h26dGrDEp/yJHeM+ECkylUKviMra3fZf56e
-	 sUWWskRzlT55MdwlC7e4Rmw6r8ax1si1x/NIvqGCExB8Sn0YmayKnKyZN8ReL0TUll+Fx
-	 yBJFE4iyXBBtsq9xMrvKoJN9anYJFKjGBajAN+1AoZ7f4CMAs2d/qQ8eKsfV2BTc9lLvZ
-	 tAT0CX0tV9IPpAaMqj+FbeXpt5Zb4VCBp7uzPddN1dJYal2ZBXXWTcH5zaWaDWdr8YN62
-	 TJR7vEH5O12KyOW/tL1cHZCZl8Y6Tq/j21yJ5x299Qgn8Bs9INUgGzDHBQ7wEJr45gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193057;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=vQUMqMuA61LkuXEC1Cy7Gjpl5Y5OlW2qfvHC7MdAt+E=;
+	b=sV7R4t8GLRpEziZFs5mFVb6l9BZdXaWPry7uqcbsKjpvDmlEXdW7gRx6h3bK3hpTLaur
+	 CMf6KhK4V6ubr/k+AyE0D2PUU0GVmok0BnvQFMvnmotFBRUS+imI+x5gJTPKjLsw6fhwZ
+	 lyxK7gvT/NjNt5vsiUXRfIWb/kCtV0xQcL0924GFkhSvRSH5jtoFNZhFIpXgJvqfFljKm
+	 f2mPIgop0xNWjKh3GRN0bc0MbaYm3txivKhI4YUSN9rB587gA0ZUXlpGBHZ6MO1Zh7Abl
+	 Ry8tjxUVRf7nhh0GbzJU4zugavyncU/3XJgNebmuhw7VLaCbCXK3xABvYiKLLsudFKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=asrmicro.com;
-	spf=pass smtp.mailfrom=asrmicro.com;
-	arc=none smtp.remote-ip=210.13.118.86
-Received: from spam.asrmicro.com (asrmicro.com [210.13.118.86])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiT6Wxvi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3A9606A31A;
-	Wed,  2 Dec 2026 06:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD3A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asrmicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asrmicro.com
-Received: from sh-exch01.asrmicro.com (sh-exch01.asrmicro.com [10.1.24.97])
-	by spam.asrmicro.com with ESMTPS id 6B26TxID078240
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 2 Dec 2026 14:29:59 +0800 (GMT-8)
-	(envelope-from xianhutan@asrmicro.com)
-Received: from asrmicro.com (10.26.130.183) by sh-exch01.asrmicro.com
- (10.1.24.97) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_RSA_WITH_AES_128_CBC_SHA) id 15.2.1748.39; Wed, 2 Dec 2026
- 14:30:01 +0800
-From: <xianhutan@asrmicro.com>
-To: <linux-pci@vger.kernel.org>
-CC: <bhelgaas@google.com>, <lukas@wunner.de>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v2] PCI/PM: Reject invalid PMCSR when checking PME status
-Date: Wed, 2 Dec 2026 14:29:59 +0800
-Message-ID: <20261202062959.3519241-1-xianhutan@asrmicro.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <aw6fVxkpUjuD3zV5@wunner.de>
-References: <aw6fVxkpUjuD3zV5@wunner.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 141E7606A322
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 06:30:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiT6Wxvi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BBD81F000C1;
+	Wed,  2 Dec 2026 06:30:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796193056;
+	bh=vQUMqMuA61LkuXEC1Cy7Gjpl5Y5OlW2qfvHC7MdAt+E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eiT6WxvieLIOT2I3Wwz7A3A5tICecXnRMmISIjJWvIFanuPRZrDIbcZ2UK0eLiPPL
+	 nhgfnOqz6qDUlAhR2tSYR8VAN0tSWOv05kCWnJmtNm8owICvAmHie6LnlZLrzvsUGi
+	 AikMKcCZu+Q/kb2bd8U2jUn95oVaVOxNolc6o9shD72GI0fqrq1FHgvCOqcm5fW7wH
+	 9tqcKmMpZM+qKyu1q41IePTukiRkoG3Rri2GUPg6ZowYikDxPGJTQVN0D40XkBRvtG
+	 9I8OWB3qOHDZQJ2aetEjFG1zjvpKYYL1XhG3/3fZrjlrM408hgFisjhNbaFJjDVLv/
+	 U9QpUMiK4NZRA==
+Message-ID: <sashiko-outbox-244979@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: Don't move a window's start when it holds a
+ non-power-of-2 resource
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Greg Lamberson" <greg@lamco.io>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <179619168710.49678.17788537403657229665@lamco.io>
+References: <179619168710.49678.17788537403657229665@lamco.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 06:30:56 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -56,73 +59,123 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: sh-exch01.asrmicro.com (10.1.24.97) To
- sh-exch01.asrmicro.com (10.1.24.97)
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:spam.asrmicro.com 6B26TxID078240
 
-From: Xianhu Tan <xianhutan@asrmicro.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] PCI: pbus_window_holds_npot() skips zero-sized optional child
+  bridge windows
+- [Medium] PCI: pbus_window_holds_npot() ignores non-power-of-2 child
+  bridge window size
+- [Medium] PCI: 32-bit truncation of resource_size_t in
+  pbus_window_holds_npot()
+--
 
-pci_check_pme_status() reads the PMCSR and checks the PME_STATUS
-bit without validating the value read from the device.
+commit 1163e25233836400f5115858ab238a5b666670d4
+Author: Greg Lamberson <greg@lamco.io>
 
-If the device or its upstream bridge is inaccessible, a
-configuration read may return all ones. Since bit 15 of 0xffff
-is set, the PCI core incorrectly interprets the value as an
-asserted PME_STATUS bit and reports a spurious PME event.
+PCI: Don't move a window's start when it holds a non-power-of-2 resource
 
-This can cause an unnecessary runtime resume of a suspended
-device.
+This commit prevents pci_align_resource() from shifting a bridge window's
+start address down below its alignment boundary when the window contains a
+non-power-of-2 resource directly or behind child bridges.
 
-The issue occurs in pci_pme_list_scan(), which scans devices
-on the PME list and calls pci_check_pme_status() to check
-their PME status.
+> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+> index 376f09630a4ab..8b2b6d5ef5ed8 100644
+> --- a/drivers/pci/setup-res.c
+> +++ b/drivers/pci/setup-res.c
+> @@ -260,10 +260,49 @@ resource_size_t pci_resource_alignment(const struct=
+ pci_dev *dev,
+>  	return resource_alignment(res);
+>  }
+> =20
+> +/*
+> + * Whether @win of @bus->self holds, directly or behind child bridges, a
+> + * resource whose size isn't a power of 2. An IOV resource is the VF BAR=
+ size
+> + * times TotalVFs, so it's a power of 2 only when TotalVFs is.
+> + */
+> +static bool pbus_window_holds_npot(struct pci_bus *bus,
+> +				   const struct resource *win)
+> +{
+> +	struct pci_dev *dev;
+> +
+> +	list_for_each_entry(dev, &bus->devices, bus_list) {
+> +		struct resource *r;
+> +		int i;
+> +
+> +		pci_dev_for_each_resource(dev, r, i) {
+> +			if (!r->flags || (r->flags & IORESOURCE_DISABLED) ||
+> +			    !resource_size(r))
+> +				continue;
 
-On the affected platform, reading the PMCSR after the device
-enters D3hot with the PCIe link in L1 returns 0xffff, causing
-the PME scan to trigger a false PME event.
+[Severity: Medium]
+Does checking !resource_size(r) before pci_resource_is_bridge_win(i) skip
+child bridge windows that contain only optional SR-IOV resources?
 
-Use PCI_POSSIBLE_ERROR() to reject an invalid PMCSR value
-before checking PME_STATUS.
+When all resources in a child bridge window are optional (such as a
+64-bit prefetchable window holding only SR-IOV VF BARs), pbus_size_mem()
+sets the window's required size0 to 0, clears IORESOURCE_DISABLED, and
+defers adding the optional size via realloc_head until
+__assign_resources_sorted() runs on that bus:
 
-This also prevents writing the invalid PMCSR value back to
-the device when clearing the PME status.
+drivers/pci/setup-bus.c:pbus_size_mem() {
+    ...
+	resource_set_range(b_res, min_align, size0);
+	b_res->flags |=3D IORESOURCE_STARTALIGN;
+	if (bus->self && realloc_head && (size1 > size0 || add_align > min_align))=
+ {
+		b_res->flags &=3D ~IORESOURCE_DISABLED;
+		add_size =3D size1 > size0 ? size1 - size0 : 0;
+		pci_dev_res_add_to_list(realloc_head, bus->self, b_res,
+					add_size, add_align);
+    ...
+}
 
-Tested on:
-- ARM32 platform with PCIe endpoint.
+Because top-down assignment in __pci_bus_assign_resources_one() aligns and
+assigns the ancestor bridge window before expanding realloc_head entries on
+child buses, resource_size(r) is still 0 here.  pbus_window_holds_npot()
+never recurses into dev->subordinate, so the ancestor window's start is
+still shifted down and child window or SR-IOV BAR assignment can fail with
+-ENOMEM.
 
-Test cases:
-- PMCSR read returns 0xffff: no false PME event is reported.
-- Normal PME status handling remains unchanged.
+> +			if (pbus_select_window(bus, r) !=3D win)
+> +				continue;
+> +			if (pci_resource_is_bridge_win(i)) {
+> +				if (dev->subordinate &&
+> +				    pbus_window_holds_npot(dev->subordinate, r))
+> +					return true;
+> +				continue;
+> +			}
 
-Signed-off-by: Xianhu Tan <xianhutan@asrmicro.com>
----
-v2: Use PCI_POSSIBLE_ERROR() instead of open-coding the 0xffff check,
-    and drop the return value check of pci_read_config_word(), since the
-    PCI core already sets PCI_ERROR_RESPONSE on failed config reads.
-    (Lukas Wunner)
+[Severity: Medium]
+Should a child bridge window r also be checked with
+!is_power_of_2(resource_size(r)) instead of unconditionally continuing?
 
- drivers/pci/pci.c | 3 +++
- 1 file changed, 3 insertions(+)
+Even when every leaf BAR behind a child bridge has a power-of-2 size,
+pbus_size_mem() sizes the child bridge window r to the sum of its children
+(for example, two 16 GiB BARs and one 8 GiB BAR produce a 40 GiB window),
+which must be allocated as a single contiguous range inside win.  If the
+parent bus also has a higher-aligned sibling resource (such as a 32 GiB
+BAR), shifting win down lets the 32 GiB BAR land at the first 32 GiB
+boundary and split the remaining space into an 8 GiB head and a 32 GiB
+tail, so the 40 GiB child bridge window cannot fit in either half.
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..29ef31411dc8 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -2331,6 +2331,9 @@ bool pci_check_pme_status(struct pci_dev *dev)
- 
- 	pmcsr_pos = dev->pm_cap + PCI_PM_CTRL;
- 	pci_read_config_word(dev, pmcsr_pos, &pmcsr);
-+	if (PCI_POSSIBLE_ERROR(pmcsr))
-+		return false;
-+
- 	if (!(pmcsr & PCI_PM_CTRL_PME_STATUS))
- 		return false;
- 
--- 
-2.34.1
+> +			if (!is_power_of_2(resource_size(r)))
+> +				return true;
 
+[Severity: Medium]
+Can passing resource_size(r) to is_power_of_2() truncate 64-bit resource
+sizes on 32-bit kernels with CONFIG_PHYS_ADDR_T_64BIT=3Dy?
+
+is_power_of_2() takes an unsigned long (32 bits on 32-bit architectures),
+whereas resource_size() returns a 64-bit resource_size_t when
+CONFIG_PHYS_ADDR_T_64BIT=3Dy.  Any resource >=3D 4 GiB loses its upper 32 b=
+its:
+a power-of-2 BAR >=3D 4 GiB truncates to 0 and is treated as non-power-of-2,
+while a non-power-of-2 resource such as 5 GiB (5 VFs * 1 GiB =3D
+0x140000000ULL) truncates to 1 GiB and is misclassified as a power of 2.
+Using is_power_of_2_u64() avoids the truncation.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179619168710.49678.=
+17788537403657229665@lamco.io?part=3D1
