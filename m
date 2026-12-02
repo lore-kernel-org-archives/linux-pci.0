@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173686;
-	b=U3ZtlpO108LmbSzsmf87Klah7adoPgfze9pTVWN78kswOGURIjVWvHi9audBvDKy/6l4
-	 WDf6kf9D9EJU0WYssdZeI9Uut5ERidyXz3W2uEFm5elkL9QM+AziFUi5wE5Ed/lbHw44F
-	 kdQzH8zMCcZNCH5nWTQHVWHAltsX548ROPWdZMezqdLtKaZorKz5aTlOR50Rhj7zqP5NA
-	 EtlIptAoc3NDb/T72zrAySPkZt39iZPiVAUvOXDU0xw9IAdJdfPasnaPf3EdMBdQRIM9k
-	 y7szaX7B5pCCWNrBbJQeTcwLs0zLDJJUFKOGaKh0qX4Hqygm+xFl9KxkOc9QkM/w+nQ==
+	t=1796178315;
+	b=ES+TY9BXWGZYp9pKeGUuPcuIbNbfJyfFkaHST1s3KWmqnx7xFb+lHS8mVsBJiO+uBm2/
+	 ShV0w3tF51/RzUoSBvld2o3eWKMCwMYxknNRNAe0InWpIYVazWKJPOxGZE8Cz5tKilJhq
+	 I7CkOmeQU1x+s7zKjg7IjXHGAjWGhi6PXSV2dBFVhZTOYX7RdEh1ZgcRviIdLEQ+SERfc
+	 lHTyuq36bIHOFSLDnCdi1/V81UEzracHamWHi9xbYaU5XnyrJIYmnz7NJA+JRO+cBpYsZ
+	 /DuFUnadJGlq6WJMvuFm2aqDFqoEtZu4mhm7pX7DbFTdvHPLPsjGrbVQDL/IAfNtRgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173686;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=6XSyTyw1yfRs4yxOgNxo6Z1s11fnfBoJPdiMuk6TuUg=;
-	b=2tQztG6fEloEx8Ro+8xsowklhbZe/idk12Jo77Yg1v+ey337X07ysmQMOMwVykJHq3dY
-	 l+FScEh0ScPl0+xFHGBCLRk3ZMKBCf7k5ue25ZYsmxzWncC9GXq+OVYQeUD7xA63/7ZuP
-	 ZTtkbbl7QEHTwhGh/qSWGbX+UTPSQ8XbFMzUDT5JvMTtnBbYhk7iIyUYGjgxGB8RPBd25
-	 5k2AypIt4PgMIg2ouXVAOqsYro2BWIk1tD71vWinGQ4qkGSrYt1YGkTS+cDhgi6awdJJ7
-	 V53wSqyrjsCbeM6PVz6iFQK/cU+2zn2MQVX7pNwPiAnbkQAAvV8uLltM3BpeTu7g5Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178315;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=JIBD5v4/mXkQWVzWPHGwUwxDQ8IwtU+UoPNjWBB3vfI=;
+	b=FvcqiIPCctz/61ABIAx9vIPbLtraltCr0PiqTWrblC14kGL5Ec9qYcnXWYP8YzMY3BnI
+	 pqd5LuiTEhV0Sy19ruj6rya5LAyqa7ZDescJ+RNEvM+/uNgQ1kScBlUV0sslZl8Zq02Qs
+	 HurTo3Yz9JbuEPzEHVSAtDSMQ65Un6ZWcTJwhWKkMrg/SSZb53jp/8XlV6zAKMWHweUPB
+	 32ucSTSH4xgijjHjC+tqkymbVtAROZvUPTpUf9JJ/qfmqetWmbwybDfMqo3MTK6OuyLoE
+	 5BM0V6futrPj5qUsr91bWJMRBCbFUHp5P0RGmsvHsKwcEaGik0S4HyltOoSTGuyOh1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=PL+jXv1u;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c1GYpq+H;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF6C606A335;
-	Wed,  2 Dec 2026 01:08:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF6C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED9606A323
+	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 02:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85ED9606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=PL+jXv1u
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=6XSyTyw1yfRs4yxOgNxo6Z1s11fnfBoJPdiMuk6TuUg=; b=PL+jXv1u9/Z9v5msQtY27Rtdt9
-	wRWCjrZ4HPZ82DoM+1mKpDqO2/X2zloZF0X79MdylHbvOdjk9p4J9GibYMUjGs/2yky9Ow16Rtu2G
-	03atgK1HUS3pE/7AS15alALpowgZCRsqOT96WSageb5dT3+AVA3L1AheqFhf4Ug0yM+7VF3LHxyIY
-	d328fcdY5vpUGV13GnbMsslpX167tWon9W+WFDHmsgmIVXqjCLyQYPsiWR1wIjmGzibsYpY3MIOQT
-	9H6mfVnmGpVA2/cnXHgJtpgMUZONIlJMFD7OpcriR/Mw5KcxHf+QoHdBZ9oNgP/epro98dPdN1Loz
-	A9y5Ro7Q==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYpC-0000000HVjO-27DB;
-	Wed, 02 Dec 2026 01:07:58 +0000
-Date: Wed, 2 Dec 2026 01:07:58 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: Josh Triplett <josh@joshtriplett.org>
-Cc: Borislav Petkov <bp@alien8.de>, Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
-	x86@kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] pci: Prefer MMCONFIG for all config space accesses if
- available
-Message-ID: <aw9vbgMPcrTMU2Uh@casper.infradead.org>
-References: <4b37c09a330f78db0ac3265a9b8e278d1d7d6f1c.1796103197.git.josh@joshtriplett.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c1GYpq+H
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=JI
+	BD5v4/mXkQWVzWPHGwUwxDQ8IwtU+UoPNjWBB3vfI=; b=c1GYpq+H97EzeuDhn4
+	Jy0zK6mi69xfhHoJgt8I09IiWn0WW99PSjIOjAW2H4ih85OFLdNOSxO8Co3AU800
+	Wa2IaEJNy4wF6pUmckH0jpRFvWjqjdgSEHwc5b1rk8K/7lYLvlV7HCb5euinl5Am
+	lybE8p0vsgH7ubCzOGPdlLB9A=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3vxV2gQ9rwSwRMg--.47385S5;
+	Wed, 02 Dec 2026 10:24:56 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: bhelgaas@google.com,
+	keithmo@exmsft.com
+Cc: linux-pci@vger.kernel.org,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH 3/3] PCI: cpqphp: Free the IRQ routing table on failure and exit
+Date: Wed,  2 Dec 2026 10:24:52 +0800
+Message-Id: <20261202022452.3910006-4-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261202022452.3910006-1-haoxiang_li2024@163.com>
+References: <20261202022452.3910006-1-haoxiang_li2024@163.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -70,17 +63,99 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4b37c09a330f78db0ac3265a9b8e278d1d7d6f1c.1796103197.git.josh@joshtriplett.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3vxV2gQ9rwSwRMg--.47385S5
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXF45Kr1rZw15AF4xWw1rJFb_yoW5WrWfpF
+	WFg3s8tr4rtrW7Jay3Wa4qvry5Wws2gFy7A34I9wsF93WFyr1Dta40yFyaqr18JFZ5JF15
+	WF4Yqr1DCw45Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRLFxbUUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7Rgdi2sPgXiI3wAA3p
 
-On Mon, Nov 30, 2026 at 09:35:51PM -0800, Josh Triplett wrote:
-> Even when MMCONFIG is available, PCIe currently defaults to IO-based
-> accesses for the first 256 bytes of config space.
+If one_time_init() fails after init_cpqhp_routing_table() succeeds,
+the routing table stays allocated. A retry can overwrite the pointer
+and leak the old table. cpqhpc_cleanup() also leaks the table on
+module exit.
 
-Yes; did we fail to document why?  It's been 20 years since I looked at
-it, but there was always funkiness on Intel systems when the MMCONFIG
-regin aliased the builtin GFX BAR, which happens during BAR sizing.
-I recall we tried a lot of different things, and just gave up on
-MMCONFIG for the low 256 bytes.
+Free the table and clear its pointer on these error paths. Run
+one_time_init() under a mutex so a failing probe cannot free a table
+that another probe is using. Free the table in cpqhpc_cleanup()
+after pci_unregister_driver().
+
+Fixes: b019ee679afd ("PCI Hotplug: cpqphp: clean up accesses to pcibios_get_irq_routing_table()")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+---
+ drivers/pci/hotplug/cpqphp_core.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/pci/hotplug/cpqphp_core.c b/drivers/pci/hotplug/cpqphp_core.c
+index 60cbbf8bcaf1..5ae164322a38 100644
+--- a/drivers/pci/hotplug/cpqphp_core.c
++++ b/drivers/pci/hotplug/cpqphp_core.c
+@@ -18,6 +18,7 @@
+ #include <linux/moduleparam.h>
+ #include <linux/kernel.h>
+ #include <linux/types.h>
++#include <linux/mutex.h>
+ #include <linux/proc_fs.h>
+ #include <linux/slab.h>
+ #include <linux/workqueue.h>
+@@ -46,6 +47,7 @@ static void __iomem *cpqhp_rom_start;
+ static bool power_mode;
+ static bool debug;
+ static int initialized;
++static DEFINE_MUTEX(cpqhp_init_lock);
+ 
+ #define DRIVER_VERSION	"0.9.8"
+ #define DRIVER_AUTHOR	"Dan Zink <dan.zink@compaq.com>, Greg Kroah-Hartman <greg@kroah.com>"
+@@ -690,7 +692,7 @@ static int one_time_init(void)
+ 
+ 	retval = init_cpqhp_routing_table();
+ 	if (retval)
+-		goto error;
++		return retval;
+ 
+ 	if (cpqhp_debug)
+ 		pci_print_IRQ_route();
+@@ -708,7 +710,7 @@ static int one_time_init(void)
+ 	if (!cpqhp_rom_start) {
+ 		err("Could not ioremap memory region for ROM\n");
+ 		retval = -EIO;
+-		goto error;
++		goto error_free_routing_table;
+ 	}
+ 
+ 	/* Now, map the int15 entry point if we are on compaq specific
+@@ -749,7 +751,9 @@ static int one_time_init(void)
+ error_rom_start:
+ 	iounmap(cpqhp_rom_start);
+ 	cpqhp_rom_start = NULL;
+-error:
++error_free_routing_table:
++	kfree(cpqhp_routing_table);
++	cpqhp_routing_table = NULL;
+ 	return retval;
+ }
+ 
+@@ -1036,8 +1040,9 @@ static int cpqhpc_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	mutex_init(&ctrl->crit_sect);
+ 	init_waitqueue_head(&ctrl->queue);
+ 
+-	/* initialize our threads if they haven't already been started up */
++	mutex_lock(&cpqhp_init_lock);
+ 	rc = one_time_init();
++	mutex_unlock(&cpqhp_init_lock);
+ 	if (rc)
+ 		goto err_free_bus;
+ 
+@@ -1403,6 +1408,8 @@ static void __exit cpqhpc_cleanup(void)
+ 	dbg("pci_unregister_driver\n");
+ 	pci_unregister_driver(&cpqhpc_driver);
+ 	cpqhp_shutdown_debugfs();
++
++	kfree(cpqhp_routing_table);
+ }
+ 
+ module_init(cpqhpc_init);
+-- 
+2.25.1
 
