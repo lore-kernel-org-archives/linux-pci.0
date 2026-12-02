@@ -1,56 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214425;
-	b=2zs7Dedsu6HKeyoTXxZqDP+S7Dhksc6VuXn2CBa6bUQiPVYF+ig2/90FfB4rw00UtVQ3
-	 1tKmg2E12L4dUpaNQuLcoDtISKT1tVrdgIx973lz4hRNAbHsqj565o+7ayFrb+P++QjtT
-	 jYmLWowPybyiU3X553IuHFfAMMAgD7eKW5OpiJDangl99huF8Ao4L3aqcKXQn2zeU2W79
-	 7ex8rI6IBnYG1EraKsVOvCuAztr4Dn7Z7xBzG0AgHyLat3+SDI/FIiKPmqIBt4MqKHIq0
-	 GLXRXX8dY/O7CEEWhyd9T2DFfRCRc1ngMaW00Wpai6GJPUOubn/VkNIT0soRkTlRL6w==
+	t=1796214554;
+	b=ECWqP9z2NVS/GhWwC9bRf96bBCWanLfuh99DrVpRON5/0hb6LDw/OZkrvCiemFf28Fch
+	 0cieXe9Fd2DWV8Mopa5KFMAGFzKU3NVUeV/k0iNfekyF3SPivstDQiujuLzZP+TfflGmZ
+	 Vyr9bxt6RIgRmyUwcFwJXnB4ZC6+s2LuCpdYJxv5MQAwnFssUHpPoLcJJ7m2fgj+KO1VN
+	 q/XL7J+V4drngFIN8Jv4yOevTG9hJX7jXEOh0A60FbqK+DLWqEVUztT2WHPMQpO1koW29
+	 +/IxMatOsUKY5gl68wVYXGWh3f/zy+ZYi1EP4Eqn2zTH6Q918AvSESX6OfKFD2+qzpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214425;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MYvepJJc5zOsfBn3oaycCoKhRmmu8RoOBvOdLBjBols=;
-	b=HbcxN4/Atojwh5vWCR5pwrKh+Gi8aIL8ZWFhS7i08tMcDoF2gZ2rEss4LjZK3L4XGwkK
-	 7B33uIf4vTedF/lsNjKM+Nmy64+uGXsGwaGVV19fWELTasdLtTp9fkTxDFI26mI1rywfZ
-	 hnagk+fpqlFtGaa76WXPAYweAq+B9PncBjfWxLcwmjeUtSf/G2+QnKZZJy4iW31PNNCAV
-	 ToJetp1f7TI8hxEviYlQs4zUd96afNPywFPWgl5Eq5bxstbRzsaj3czIsIPJBHYAGitZz
-	 4TZWRbhQ1/7V6vzjXZEy0CqV08cgO5z2ZfK6+YyTlo2kW0YQ7715nXuoJT5Bcw108Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214554;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
+	b=zlfYQSdJc8hNzXzaEs0CYvC7VfoNC/9b7S+U1LSnG4YPlmrEBdu15Uumrcy16JaWXFIY
+	 WSsd8J9J/UxKX6fEjfENij2Z7XQW49Y7ViHQfQg59T07PT/Xgmjo2XYROfBoLsF2t051I
+	 oDyH4MadVWD7Yn9cSxOIAnqU+QycsjXAlYmWDku5DVZJxeAR2WEC1k514EHIQMd3B/1Mm
+	 eD3QCM4Yn5rwwS2Exn+e57yHEB1viVkSkzc8h1pvTDJN8zUf3mEWdlkX/7sjpLPeNK4os
+	 9/5MynVs/K3l71RCYnxSLJspqnzxzXsWF/Z5vW/LA3nrq2wvS0fWxBiL9ywh3OJEP/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSpioEHm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D77A606A31A
-	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 12:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A92606A31A;
+	Wed,  2 Dec 2026 12:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSpioEHm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DD31F000C1;
-	Wed,  2 Dec 2026 12:27:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9EA1F000C1;
+	Wed,  2 Dec 2026 12:29:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214425;
-	bh=MYvepJJc5zOsfBn3oaycCoKhRmmu8RoOBvOdLBjBols=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TSpioEHmivdj2/AVpV/37LzzMZNVtjaQ4dfRofDFbm28QAhfBzWSixTtkIu90Y9ZF
-	 9bgZiZjN1NCnZwNPGunBN7UlKTwUza6lQX/xATlRFVgGlZnEXdEUIAdyzjKMHrazjp
-	 C0FEu3a8t120rf275IlQmHD73+oO/E2HbUl5aaRcDpzH8qyTjp0T3vKS3Xoej7NO2S
-	 VttRmbtbIo5pSBpmkEX2YajJNGQJ74XoM+TfFqKJ2sm0oWnxtydim/LRcAvUgN5htT
-	 t0rqwl3/hr9bhp7Y8dI8XGaqA36vzLYCpwH08NlCi1omXCiiuPJb6Uujj8fZIhm+Tx
-	 /YzPzJOZEfeUw==
-Message-ID: <sashiko-outbox-245718@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI: Don't move a window's start when it holds a
- non-power-of-2 resource
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Greg Lamberson" <greg@lamco.io>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <179621321433.1105012.12699444202985653339@lamco.io>
-References: <179621321433.1105012.12699444202985653339@lamco.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 12:27:04 +0000
+	s=k20260515; t=1796214553;
+	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=AnQMf+dr9lmBhK79r+xO/7joVcgjyjqQEAoeWOue4X40ZMcEIq3K77fFW7lJikjOJ
+	 caKELHxHMmaUYwxvWxwwmgfIKIgRDw/rr++aaIZVIdjHvolntL7+pauark8PV5r6Ld
+	 NhSkwmZORVHl7WeDyUD9qEXAuwEGkf+u6PG1/rnZiNCvE3UKvlVFjiNKs6QCCcXdwa
+	 uwzPn2mw2Buxv8k8Db33fta/CzKl+/mig5co6anMXgYBlYcNaP0kTSq1M14htyi58E
+	 3rX0SIJHDq/LwaRpha1bG6hm9LsnFdyFwr4g9ZT4cCcgOCIuzkqvSp220X3gct73CE
+	 2LmikxXQ+lTsw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v10 03/18] virt: coco: tsm: Remove the device from
+ lookup before PCI teardown
+In-Reply-To: <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-4-aneesh.kumar@kernel.org>
+ <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
+Date: Wed, 02 Dec 2026 17:58:59 +0530
+Message-ID: <yq5a7bhr50j8.fsf@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,105 +87,80 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI: pbus_window_holds_npot() ignores non-power-of-2 child
-  bridge window size
---
+Xu Yilun <yilun.xu@linux.intel.com> writes:
 
-commit eb9639b607c547d4e76987d498e27e3b03a3d942
-Author: Greg Lamberson <greg@lamco.io>
+> On Wed, Nov 25, 2026 at 01:41:06PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> PCI connect looks up a TSM by ID under pci_tsm_rwsem. Previously,
+>> pci_tsm_unregister() released that lock after tearing down PCI state
+>> while the TSM was still in the class lookup. A racing connect could then
+>> attach a new PCI context that the teardown would never see.
+>> 
+>> Remove the device from the class lookup before pci_tsm_unregister() that
+>> destroy their contexts. Drop the device reference only after PCI
+>> teardown completes.
+>> 
+>> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+>> Cc: Alexey Kardashevskiy <aik@amd.com>
+>> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+>> Cc: Lukas Wunner <lukas@wunner.de>
+>> Cc: linux-coco@lists.linux.dev
+>> Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>  drivers/virt/coco/tsm-core.c | 20 +++++++++++++-------
+>>  1 file changed, 13 insertions(+), 7 deletions(-)
+>> 
+>> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
+>> index 3e45b58183e2..863e2f5bb166 100644
+>> --- a/drivers/virt/coco/tsm-core.c
+>> +++ b/drivers/virt/coco/tsm-core.c
+>> @@ -56,8 +56,8 @@ static struct tsm_dev *alloc_tsm_dev(struct device *parent)
+>>  	return no_free_ptr(tsm_dev);
+>>  }
+>>  
+>> -static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>> -						 struct pci_tsm_ops *pci_ops)
+>> +static int tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>> +				     struct pci_tsm_ops *pci_ops)
+>>  {
+>>  	int rc;
+>>  
+>> @@ -66,13 +66,12 @@ static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
+>>  	if (rc) {
+>>  		dev_err(tsm_dev->dev.parent,
+>>  			"PCI/TSM registration failure: %d\n", rc);
+>> -		device_unregister(&tsm_dev->dev);
+>> -		return ERR_PTR(rc);
+>> +		return rc;
+>>  	}
+>>  
+>>  	/* Notify TSM userspace that PCI/TSM operations are now possible */
+>>  	kobject_uevent(&tsm_dev->dev.kobj, KOBJ_CHANGE);
+>> -	return tsm_dev;
+>> +	return 0;
+>>  }
+>>  
+>>  struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>> @@ -96,14 +95,21 @@ struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
+>>  	if (rc)
+>>  		return ERR_PTR(rc);
+>>  
+>> -	return tsm_register_pci_or_reset(no_free_ptr(tsm_dev), pci_ops);
+>> +	rc = tsm_register_pci_or_reset(tsm_dev, pci_ops);
+>> +	if (rc) {
+>> +		device_del(dev);
+>> +		return ERR_PTR(rc);
+>> +	}
+>> +	return no_free_ptr(tsm_dev);
+>
+> These changes don't make functional difference, it is just trying to
+> use the same function calls as the tsm_unregister(). I still don't
+> think they are needed:
+>
 
-PCI: Don't move a window's start when it holds a non-power-of-2 resource
+OK, I will move the tsm_register() changes to the next patch.
 
-This commit keeps the aligned start address in pci_align_resource() for a
-bridge window that holds a resource with a non-power-of-2 size directly
-or behind child bridges.
-
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index 376f09630a4ab..5c86a680db89f 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-> @@ -260,10 +260,60 @@ resource_size_t pci_resource_alignment(const struct=
- pci_dev *dev,
->  	return resource_alignment(res);
->  }
-> =20
-> +/*
-> + * Whether @win of @bus->self holds, directly or behind child bridges, a
-> + * resource whose size isn't a power of 2. An IOV resource is the VF BAR=
- size
-> + * times TotalVFs, so it's a power of 2 only when TotalVFs is.
-> + */
-> +static bool pbus_window_holds_npot(struct pci_bus *bus,
-> +				   const struct resource *win)
-> +{
-> +	struct pci_dev *dev;
-> +
-> +	list_for_each_entry(dev, &bus->devices, bus_list) {
-> +		struct resource *r;
-> +		int i;
-> +
-> +		pci_dev_for_each_resource(dev, r, i) {
-> +			resource_size_t size;
-> +
-> +			if (!r->flags || (r->flags & IORESOURCE_DISABLED))
-> +				continue;
-> +			if (pbus_select_window(bus, r) !=3D win)
-> +				continue;
-> +			/*
-> +			 * A child window that holds only optional resources,
-> +			 * such as SR-IOV BARs, has size 0 until its own bus is
-> +			 * assigned, so look behind it whatever its size.
-> +			 */
-> +			if (pci_resource_is_bridge_win(i)) {
-> +				if (dev->subordinate &&
-> +				    pbus_window_holds_npot(dev->subordinate, r))
-> +					return true;
-> +				continue;
-> +			}
-> +			/*
-> +			 * is_power_of_2() takes an unsigned long, which would
-> +			 * truncate a 64-bit resource_size_t on 32-bit kernels.
-> +			 */
-> +			size =3D resource_size(r);
-> +			if (size & (size - 1))
-> +				return true;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does skipping the size & (size - 1) check on a child bridge window r when
-pci_resource_is_bridge_win(i) is true leave the parent window susceptible
-to the same splitting failure?
-
-A child bridge window is allocated as a single contiguous resource inside
-the parent window, and its total size need not be a power of 2 even when
-every leaf BAR behind it is (for example, two 16 GiB BARs and an 8 GiB
-BAR give a 40 GiB child window aligned to 8 GiB).  Because r_size > align
-for that child window, pbus_size_mem() excludes it from aligns[]:
-
-drivers/pci/setup-bus.c:pbus_size_mem() {
-    ...
-			if (r_size <=3D align)
-				aligns[order] +=3D align;
-    ...
-}
-
-If the parent bus also has a 32 GiB sibling BAR, the parent window is
-sized to 72 GiB aligned to 32 GiB.  When pbus_window_holds_npot() returns
-false for the parent window, pci_align_resource() shifts the parent start
-down by 8 GiB, and placing the 32 GiB sibling BAR at the first 32 GiB
-boundary splits the parent window into 8 GiB head and 32 GiB tail
-segments, neither of which can fit the 40 GiB child bridge window.
-
-Note that checking size & (size - 1) on child bridge windows inside
-pbus_window_holds_npot() only constrains parent windows containing a
-child bridge window; a leaf bridge window is not a child of itself, so
-relocating a leaf window that holds multiple power-of-2 BARs remains
-unaffected.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179621321433.110501=
-2.12699444202985653339@lamco.io?part=3D1
+-aneesh
