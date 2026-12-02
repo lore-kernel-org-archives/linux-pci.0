@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238912;
-	b=GqlBbJ58KZnIy1+2JKp1tX/6aKJQmumh2vUWUEmtU3azoTZ9fxMcGR+EUYq/6qPRtUT5
-	 Od7y0/3Zz88Jymewr/+ERAYqX1IMrwoVrUywgqxJBUMkRlyelnx1ebtxd1aR7K+9wBBSV
-	 W6DijJxHDetIuYpyeQb/SvE9HeqqeYuAT6qJbZP1IA+vcZH3AZZye7Lj4UFiSRnNiPvhU
-	 p/IDsVO4G9qQhsz3POHS859P+0SM0Ozkj7j29bLNgh/vdLLz4vHPTXHJbGoCxF3/FmHAz
-	 mq1JnDZhFGt99LCcr51RMazutTVHKi/E/dnCjCSQsJE3LEiPL6iPubQip4XW47gnBsg==
+	t=1796238913;
+	b=cp2wEJXXfUkMiZ088tsupWLwouzEU534luhde8t8xag43u3VFQyQPN1KVJBvpDBoaJ8l
+	 its/7fZOy3+K+7pRRoJ4NTAc/KT2de7vJ4DEDZyi8AGtZOrRu6cjSQ40M9yPKI7JqEHDj
+	 vhZHyiOKQqRokbiU4+OtjhmF90mG4y/U8WTQyiGYf1PRa/5H2LN1xyRib3GpnKS2fb0Ts
+	 yeiX49P3bSOvfJQa7UK6KZ5JsOc8pG6xoWVWCTnhcktBbim5sulR49vrRYQy+wHaPneHc
+	 pcdnhpmXqaZe1Vy/H/0+vzFYFVpz9WjLCN16mOKbT3kkAqN21Z1EX8at78a6HzpuYOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238913;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zJSH952Y21Yokh8iKognuVqtcLs5VF8EFPapuO0uk7E=;
-	b=42G6OazSmnTHDbwWzCQnf7Xq8pUajPQMWGASfoKazPkiJA5LEb3y+tewjXvvEwWSL2Fj
-	 E+tXz7TZdeePSxKdwZDFNNLW7yCmVbcWM5rCJqq7ipZyDI0aCk8TshKJ/OyGjEWWItJsn
-	 fc7CpcpbXjEcRrBbFfed5+sQi3BRq8EkO2DilSwjdr6qY08i2f34HPQZWnp4I3nbsqqDP
-	 1QbF4xRCFEsHp5HNTxxdpjlPZ7IyFtebXrfbmui1grigHc550rvKfTcMgs+AVGMe5/xm4
-	 4n6wVZCk+9LIm8qmOsblS0Qx9aOkDuUbOtEnSfmriwUstUUoS+PK08BtsPPwA5sCSwQ==
+	bh=+YNTti1VaEw0Px42BZ8gzLJdGq/PlvxWI0tdsNqHn3Y=;
+	b=u5nk0m/tJThC0inAE2Zq/JUXHuW6ld6CQ0eu6qzK3lx22u1IhPiKYX2e4jKA2m4X2UKQ
+	 ue1huYz+jBtZD2t6KDR4Zt40wTLePhqxAXZA6LdK1/iKEIan5UX/tSEGoE0c2/1zwr1v3
+	 ioXQTlMq14b1Xyly2aGmozJ/iH6J1/syb3fhqp4v59a83yVvHfl8NgxW3JM5l7Y9W5tlw
+	 y3HklRgALc7WZOgEvGIZzG5YfIPDrpdESC4FuexkI8oX0uvTZ+p0nl85Vp7YjhXFAsqUd
+	 Akhp6WFAwCywOQ8/2NFJGSuMmgzRXzzv3jxqHbHIk/tiOLr7PpVnczFVyMvPBYIDB2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pr7pMprb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iH5XkjNp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738E8606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BE5606A336
 	for <linux-pci@vger.kernel.org>; Wed,  2 Dec 2026 19:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pr7pMprb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B3A01F00896;
-	Wed,  2 Dec 2026 19:15:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iH5XkjNp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D331F00893;
+	Wed,  2 Dec 2026 19:15:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238911;
-	bh=zJSH952Y21Yokh8iKognuVqtcLs5VF8EFPapuO0uk7E=;
+	s=k20260515; t=1796238912;
+	bh=+YNTti1VaEw0Px42BZ8gzLJdGq/PlvxWI0tdsNqHn3Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Pr7pMprb7z2J2aSMJkNqmgMxTAuTKuuhI7yX7F++imGdllwdMQlTH2BMX5tMeEJ9v
-	 6d7TZU6FYV5NWjK67kNjzR3VOy2JW9rnWA1i/5BVKCnxU+O6qADHcI91oAwLMftJRZ
-	 xPWrmvz1lJofS07s1CoEoB2c+egGgMjxEpeUkkY1yIuT5oeZFGLaRtHPbKYQyKWh6r
-	 /Tzy3DwhgdkpMLhsx1q1q6hHFakfyDXQlFdSggYB9aA4u+nyvgyvunR3U2jveYibcS
-	 pLMD0T9N2UkhuWA1PYgvvQxaHsJF0uWYTFl4pOqnFDqGO8bmo/44XQSRwe4Am2Yapn
-	 GuTPglWXvALJA==
-Message-ID: <sashiko-outbox-246537@kernel.org>
+	b=iH5XkjNpNEREjWLuUofqW/7ejuVc5dncBGZspI6ppUIalBPKnrSVtnNyIurdK07OR
+	 EMsyI8eKpvsZZINMLpp79+ntvorYXhHAjf6Va71CG3AEq79YFOZqdZjAv8KjmAuqDi
+	 htJWgxnSc5sVskVZGl5RLsdEzdh6VKX0btpbFEhKS2ynbHhYLaPk7W+wjgtB86Y8V4
+	 et8L6PdyLny4WCSiKYqTPq9WqcD/Bl/D+/dPWIiONI3fcrn7A2EaRbSrxx2V+Awg3X
+	 fKn864PIuotpKTkNuWBAtM2PYv4wnmlRQAeaynHtRQ5htp2U1LA6kwIJeTPOVLmC3a
+	 3s8m7Xpiz9TGA==
+Message-ID: <sashiko-outbox-246538@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v4 2/2] PCI: Call local_pci_probe() directly in
- pci_call_probe() if affined to the right node
+Subject: Re: [PATCH RESEND v4 0/2] PCI: Suppress lockdep warning & make
+ pci_call_probe() more efficient
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Waiman Long" <longman@redhat.com>
 Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261202190007.1852337-3-longman@redhat.com>
+In-Reply-To: <20261202190007.1852337-1-longman@redhat.com>
 References: <20261202190007.1852337-1-longman@redhat.com>
- <20261202190007.1852337-3-longman@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 19:15:11 +0000
+Date: Wed, 02 Dec 2026 19:15:12 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,122 +60,14 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] PCI: cpumask_subset() in pci_call_probe() misses unbound
-  async_wq workers
-- [Medium] PCI: affine_to_node check in pci_call_probe() bypasses
-  HK_TYPE_DOMAIN
-- [Low] PCI: pci_call_probe() checks node state and affinity before
-  disabling hotplug
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit 9f7bc4a2d73c970ab760b19214b180be397319cb
-Author: Waiman Long <longman@redhat.com>
+- Patch 1: no issues found.
+- Patch 2 ("PCI: Call local_pci_probe() directly in pci_call_pro..."): 3
+  potential issues (2 Medium, 1 Low)
 
-PCI: Call local_pci_probe() directly in pci_call_probe() if affined to the =
-right node
-
-This commit modifies pci_call_probe() to invoke local_pci_probe() directly
-instead of queueing work when current->cpus_ptr is a subset of the target
-NUMA node's cpumask.
-
-> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-> index 57c52dd292ea6..13f4312e74f7d 100644
-> --- a/drivers/pci/pci-driver.c
-> +++ b/drivers/pci/pci-driver.c
-> @@ -398,6 +398,8 @@ static int pci_call_probe(struct pci_driver *drv, str=
-uct pci_dev *dev,
->  {
->  	int error, node, cpu;
->  	struct drv_dev_and_id ddi =3D { drv, dev, id };
-> +	bool node_invalid, affine_to_node;
-> +	const struct cpumask *node_cpus;
-> =20
->  	/*
->  	 * Execute driver initialization on node where the device is
-> @@ -406,14 +408,24 @@ static int pci_call_probe(struct pci_driver *drv, s=
-truct pci_dev *dev,
->  	 */
->  	node =3D dev_to_node(&dev->dev);
->  	dev->is_probed =3D 1;
-> +	node_invalid =3D node < 0 || node >=3D MAX_NUMNODES || !node_online(nod=
-e);
-> +
-> +	if (node_invalid) {
-> +		node_cpus =3D cpu_online_mask;
-> +		affine_to_node =3D false;
-> +	} else {
-> +		node_cpus =3D cpumask_of_node(node);
-> +		/* Check if the current task is affined to the right node */
-> +		affine_to_node =3D cpumask_subset(current->cpus_ptr, node_cpus);
-> +	}
-
-[Severity: Medium]
-Does cpumask_subset(current->cpus_ptr, node_cpus) ever match workers from
-async_schedule_dev() on multi-node NUMA systems?
-
-async_schedule_dev() queues work onto async_wq, which is allocated with
-WQ_UNBOUND and default non-strict affinity (affn_strict =3D=3D false):
-
-kernel/workqueue.c:pool_allowed_cpus() {
-	if (!is_percpu_pool(pool) && pool->attrs->affn_strict)
-		return pool->attrs->__pod_cpumask;
-	else
-		return pool->attrs->cpumask;
-}
-
-create_worker() binds unbound workers to pool_allowed_cpus(pool), so an
-async_wq worker's current->cpus_ptr spans wq_unbound_cpumask across all
-NUMA nodes rather than a single node.  On multi-node systems,
-affine_to_node is always false for async_wq workers, so they still allocate
-a dynamic lockdep key and serialize probing via queue_work_on() on
-pci_probe_wq.
-
-> =20
->  	cpu_hotplug_disable();
-
-[Severity: Low]
-Can evaluating node_online(node), cpumask_of_node(node), and
-cpumask_subset(current->cpus_ptr, node_cpus) before cpu_hotplug_disable()
-race with CPU hotplug?
-
-If the CPUs in current->cpus_ptr are taken offline before
-cpu_hotplug_disable() is reached, current's affinity is broken and the task
-is migrated to another node, while pci_call_probe() proceeds with the stale
-affine_to_node =3D=3D true result and runs local_pci_probe() on the wrong N=
-UMA
-node.
-
->  	/*
-> -	 * Prevent nesting work_on_cpu() for the case where a Virtual Function
-> -	 * device is probed from work_on_cpu() of the Physical device.
-> +	 * Prevent nesting queue_work_on() for the case where a Virtual Function
-> +	 * device is probed from queue_work_on() of the Physical function or
-> +	 * when the current task is affined to the right node.
->  	 */
-> -	if (node < 0 || node >=3D MAX_NUMNODES || !node_online(node) ||
-> -	    pci_physfn_is_probed(dev)) {
-> +	if (node_invalid || affine_to_node || pci_physfn_is_probed(dev)) {
->  		error =3D local_pci_probe(&ddi);
->  	} else {
-
-[Severity: Medium]
-Can the affine_to_node fast path run local_pci_probe() on domain-isolated
-CPUs and bypass housekeeping_update() synchronization?
-
-node_cpus is cpumask_of_node(node), which includes isolated CPUs excluded
-from housekeeping_cpumask(HK_TYPE_DOMAIN).  When current->cpus_ptr is a
-subset of cpumask_of_node(node) (for example, a task with default affinity
-on a single-node system or a task affined to a node that contains isolated
-CPUs), affine_to_node is true even if current->cpus_ptr includes isolated
-CPUs.  Calling local_pci_probe() directly here skips the RCU-protected
-housekeeping_cpumask(HK_TYPE_DOMAIN) check and pci_probe_wq execution that
-608fedd2f303 ("PCI: Prepare to protect against concurrent isolated cpuset
-change") and 29b306c44eb5 ("PCI: Flush PCI probe workqueue on cpuset
-isolated partition change") rely on when flushing in-flight probes during
-cpuset isolation updates.
+A detailed review has been sent as a separate reply to patch 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202190007.1852=
-337-1-longman@redhat.com?part=3D2
+337-1-longman@redhat.com
