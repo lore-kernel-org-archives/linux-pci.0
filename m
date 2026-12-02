@@ -1,84 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214554;
-	b=ECWqP9z2NVS/GhWwC9bRf96bBCWanLfuh99DrVpRON5/0hb6LDw/OZkrvCiemFf28Fch
-	 0cieXe9Fd2DWV8Mopa5KFMAGFzKU3NVUeV/k0iNfekyF3SPivstDQiujuLzZP+TfflGmZ
-	 Vyr9bxt6RIgRmyUwcFwJXnB4ZC6+s2LuCpdYJxv5MQAwnFssUHpPoLcJJ7m2fgj+KO1VN
-	 q/XL7J+V4drngFIN8Jv4yOevTG9hJX7jXEOh0A60FbqK+DLWqEVUztT2WHPMQpO1koW29
-	 +/IxMatOsUKY5gl68wVYXGWh3f/zy+ZYi1EP4Eqn2zTH6Q918AvSESX6OfKFD2+qzpQ==
+	t=1796215740;
+	b=wGxZI4HDIC/e2GgliW+QB4BswcqCzZ6vUOV9jus1yxD0kHk3gfITJYg0RyfUpBwjJduy
+	 ra+ywHWBwXPXu5VqJWg2TUjeM81mhahnMn2b0xQGahX2CMVdw075oqU1GozBon+LGsdAE
+	 cDMbUVNANB8n5lYdlltjNU6d6/jlFtL6AlO+TONdb0sSOPwgYynBIGXUgvfZnstLtkR6e
+	 dVKlyYuzQEMgjhmfk62+8XAEOExSsCrODbxE3BpGlNXC013gu5Z8/XK2kMBVkxrMI3id+
+	 aTyfqdCxY5LXtD5B09sBGnhOwKQl2ne9rVCQfUOByejnktWJubvceWvKEPnE+E/zilw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214554;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
-	b=zlfYQSdJc8hNzXzaEs0CYvC7VfoNC/9b7S+U1LSnG4YPlmrEBdu15Uumrcy16JaWXFIY
-	 WSsd8J9J/UxKX6fEjfENij2Z7XQW49Y7ViHQfQg59T07PT/Xgmjo2XYROfBoLsF2t051I
-	 oDyH4MadVWD7Yn9cSxOIAnqU+QycsjXAlYmWDku5DVZJxeAR2WEC1k514EHIQMd3B/1Mm
-	 eD3QCM4Yn5rwwS2Exn+e57yHEB1viVkSkzc8h1pvTDJN8zUf3mEWdlkX/7sjpLPeNK4os
-	 9/5MynVs/K3l71RCYnxSLJspqnzxzXsWF/Z5vW/LA3nrq2wvS0fWxBiL9ywh3OJEP/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215740;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=II6IuWN5JhIaYUrp2RAuSusHTh8wyqcYW6j91FAO5vk=;
+	b=b18gUgWaeN7TMwEZIOUBlluuux/cALH/04rHlQb8vFNgzCJ8yNDWYHzqENDgDfK8WD+m
+	 V9i0718BEo6medlLj0O4dFwEsEKDrFQUjVgxhdvLWLVsM1YdjVqhHACerjOej3oGjW/XQ
+	 1ubJnQCO4ztpCpVUF0GIZt8gmEaiRzj3syvfPoMyHWjcxTN56mBUC2zsY4uAPwmsi9w0n
+	 YmBDYGCbz7cf4L6YF5vLFog2xSAcP2R4GIeHQ0HemaglylVbVebXqmljafZJ1Ty2l3yug
+	 O96x5d6wzKtgg7qbR1A75M6faSFk6ez4kRlqUuYye1oCfpuQwKSQoRV2s+TAYrwhylA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rwv1Tf61;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A92606A31A;
-	Wed,  2 Dec 2026 12:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4458606A329;
+	Wed,  2 Dec 2026 12:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4458606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9EA1F000C1;
-	Wed,  2 Dec 2026 12:29:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214553;
-	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=AnQMf+dr9lmBhK79r+xO/7joVcgjyjqQEAoeWOue4X40ZMcEIq3K77fFW7lJikjOJ
-	 caKELHxHMmaUYwxvWxwwmgfIKIgRDw/rr++aaIZVIdjHvolntL7+pauark8PV5r6Ld
-	 NhSkwmZORVHl7WeDyUD9qEXAuwEGkf+u6PG1/rnZiNCvE3UKvlVFjiNKs6QCCcXdwa
-	 uwzPn2mw2Buxv8k8Db33fta/CzKl+/mig5co6anMXgYBlYcNaP0kTSq1M14htyi58E
-	 3rX0SIJHDq/LwaRpha1bG6hm9LsnFdyFwr4g9ZT4cCcgOCIuzkqvSp220X3gct73CE
-	 2LmikxXQ+lTsw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Xu Yilun <yilun.xu@linux.intel.com>
-Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH v10 03/18] virt: coco: tsm: Remove the device from
- lookup before PCI teardown
-In-Reply-To: <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-4-aneesh.kumar@kernel.org>
- <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
-Date: Wed, 02 Dec 2026 17:58:59 +0530
-Message-ID: <yq5a7bhr50j8.fsf@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rwv1Tf61
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796215739; x=1827751739;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=II6IuWN5JhIaYUrp2RAuSusHTh8wyqcYW6j91FAO5vk=;
+  b=Rwv1Tf610Mr7JSPd8wZHD3jS8XgqleOs9RG11VA/+tlNfm8CbTtL/Osf
+   f6oNJhVAMtlUr2EkguqP02F0V4IWa6f2+f5KeGgRlCk5o0j7OrfHP2hl2
+   XsV+3nujnrGPISLuI3Em2DNveg6cfakaasOlEF+0aoB5xn8l+Mn5cpBCV
+   F3AZcEm/UFsqkaaNKaGRFMPBbjYugrpck2cH3R5zZFDf1TABUCsQVO/CM
+   R2/N/gPFEPOf/jEDLJ6zDoVmDB+GVVZmpPnkzDPuqyNyywB40vaSfmpB6
+   UbSHCiZHidyzoBcM5WiNOES3BQ8MrH8epwk2brlF/ALTVgo6KxH2/t2dH
+   w==;
+X-CSE-ConnectionGUID: K+OLJ/4DT3a24OWir0QwXA==
+X-CSE-MsgGUID: b3vh3YS+SyGb9cgFdwqy3g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="4994130"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="4994130"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:48:58 -0800
+X-CSE-ConnectionGUID: drbwLb66Q/uA/rUhUsXWdQ==
+X-CSE-MsgGUID: Pr0YTJnhR3Ku3SQlSdHhmg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13522923"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.219])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:48:56 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 2 Dec 2026 14:48:53 +0200 (EET)
+To: Greg Lamberson <greg@lamco.io>
+cc: Bjorn Helgaas <bhelgaas@google.com>, 
+    =?ISO-8859-15?Q?Ilpo_J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+    linux-pci@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    regressions@lists.linux.dev
+Subject: Re: [PATCH] PCI: Don't move a window's start when it holds a
+ non-power-of-2 resource
+In-Reply-To: <179619168710.49678.17788537403657229665@lamco.io>
+Message-ID: <14697f43-d43b-886d-7cc9-36f96c3f100d@linux.intel.com>
+References: <179619168710.49678.17788537403657229665@lamco.io>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -88,79 +81,131 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
 
-Xu Yilun <yilun.xu@linux.intel.com> writes:
+On Wed, 2 Dec 2026, Greg Lamberson wrote:
 
-> On Wed, Nov 25, 2026 at 01:41:06PM +0530, Aneesh Kumar K.V (Arm) wrote:
->> PCI connect looks up a TSM by ID under pci_tsm_rwsem. Previously,
->> pci_tsm_unregister() released that lock after tearing down PCI state
->> while the TSM was still in the class lookup. A racing connect could then
->> attach a new PCI context that the teardown would never see.
->> 
->> Remove the device from the class lookup before pci_tsm_unregister() that
->> destroy their contexts. Drop the device reference only after PCI
->> teardown completes.
->> 
->> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
->> Cc: Alexey Kardashevskiy <aik@amd.com>
->> Cc: Jason Gunthorpe <jgg@ziepe.ca>
->> Cc: Lukas Wunner <lukas@wunner.de>
->> Cc: linux-coco@lists.linux.dev
->> Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> ---
->>  drivers/virt/coco/tsm-core.c | 20 +++++++++++++-------
->>  1 file changed, 13 insertions(+), 7 deletions(-)
->> 
->> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
->> index 3e45b58183e2..863e2f5bb166 100644
->> --- a/drivers/virt/coco/tsm-core.c
->> +++ b/drivers/virt/coco/tsm-core.c
->> @@ -56,8 +56,8 @@ static struct tsm_dev *alloc_tsm_dev(struct device *parent)
->>  	return no_free_ptr(tsm_dev);
->>  }
->>  
->> -static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
->> -						 struct pci_tsm_ops *pci_ops)
->> +static int tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
->> +				     struct pci_tsm_ops *pci_ops)
->>  {
->>  	int rc;
->>  
->> @@ -66,13 +66,12 @@ static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
->>  	if (rc) {
->>  		dev_err(tsm_dev->dev.parent,
->>  			"PCI/TSM registration failure: %d\n", rc);
->> -		device_unregister(&tsm_dev->dev);
->> -		return ERR_PTR(rc);
->> +		return rc;
->>  	}
->>  
->>  	/* Notify TSM userspace that PCI/TSM operations are now possible */
->>  	kobject_uevent(&tsm_dev->dev.kobj, KOBJ_CHANGE);
->> -	return tsm_dev;
->> +	return 0;
->>  }
->>  
->>  struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
->> @@ -96,14 +95,21 @@ struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
->>  	if (rc)
->>  		return ERR_PTR(rc);
->>  
->> -	return tsm_register_pci_or_reset(no_free_ptr(tsm_dev), pci_ops);
->> +	rc = tsm_register_pci_or_reset(tsm_dev, pci_ops);
->> +	if (rc) {
->> +		device_del(dev);
->> +		return ERR_PTR(rc);
->> +	}
->> +	return no_free_ptr(tsm_dev);
->
-> These changes don't make functional difference, it is just trying to
-> use the same function calls as the tsm_unregister(). I still don't
-> think they are needed:
->
+> pci_align_resource() moves a bridge window's start down by the part of
+> its size that isn't a multiple of its alignment, so the smaller
+> resources can fill the space before the first aligned address. That
+> relies on every resource below the window having a power-of-2 size. An
+> IOV resource is the VF BAR size times TotalVFs, which isn't a power of 2
+> unless TotalVFs is.
+> 
+> On an Intel Arc Pro B60, BAR 2 is 32 GiB and each of the seven VF BAR 2s
+> is 8 GiB, so the window needs 88 GiB plus 128 MiB, aligned to 32 GiB.
+> Its start is moved down by 24 GiB plus 128 MiB, BAR 2 is placed at the
+> lowest 32 GiB boundary in the window, and the 56 GiB IOV resource then
+> fits neither below nor above it. Since v7.1, enabling SR-IOV fails:
+> 
+>   xe 0000:03:00.0: not enough MMIO resources for SR-IOV
+>   xe 0000:03:00.0: [drm] PF: Failed to enable 5 VFs (-ENOMEM)
+> 
+> Keep the aligned start for a window that holds a resource whose size
+> isn't a power of 2, directly or behind child bridges.
+> 
+> Fixes: 9036bd0efcb6 ("PCI: Align head space better")
+> Cc: stable@vger.kernel.org # v7.1+
+> Signed-off-by: Greg Lamberson <greg@lamco.io>
+> ---
+> I tested this on Proxmox's 7.3.5 kernel with the patch applied, on an
+> AMD Raphael board with the B60 behind the card's own switch. With the
+> patch, VF BAR 2 is assigned at the same address v7.0 gives it and all
+> five VFs come up. Without it, the same kernel logs the two lines above.
+> I haven't booted pci/next or mainline on that machine. The patch
+> applies cleanly to both, and setup-res.c builds with W=1 on pci/next
+> without warnings.
+> 
+> I used Claude (claude-opus-5-5) to trace the cause and write this
+> patch. I've reviewed the change and tested it on the affected machine.
 
-OK, I will move the tsm_register() changes to the next patch.
+Hi,
 
--aneesh
+Have you tested if the PCI resource placement generalization series v5 
+fixes your problem:
+
+https://lore.kernel.org/linux-pci/20261106134341.39493-1-ilpo.jarvinen@linux.intel.com/
+
+--
+ i.
+
+>  drivers/pci/setup-res.c | 50 +++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 50 insertions(+)
+> 
+> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+> index 376f09630a4a..8b2b6d5ef5ed 100644
+> --- a/drivers/pci/setup-res.c
+> +++ b/drivers/pci/setup-res.c
+> @@ -260,10 +260,49 @@ resource_size_t pci_resource_alignment(const struct pci_dev *dev,
+>  	return resource_alignment(res);
+>  }
+>  
+> +/*
+> + * Whether @win of @bus->self holds, directly or behind child bridges, a
+> + * resource whose size isn't a power of 2. An IOV resource is the VF BAR size
+> + * times TotalVFs, so it's a power of 2 only when TotalVFs is.
+> + */
+> +static bool pbus_window_holds_npot(struct pci_bus *bus,
+> +				   const struct resource *win)
+> +{
+> +	struct pci_dev *dev;
+> +
+> +	list_for_each_entry(dev, &bus->devices, bus_list) {
+> +		struct resource *r;
+> +		int i;
+> +
+> +		pci_dev_for_each_resource(dev, r, i) {
+> +			if (!r->flags || (r->flags & IORESOURCE_DISABLED) ||
+> +			    !resource_size(r))
+> +				continue;
+> +			if (pbus_select_window(bus, r) != win)
+> +				continue;
+> +			if (pci_resource_is_bridge_win(i)) {
+> +				if (dev->subordinate &&
+> +				    pbus_window_holds_npot(dev->subordinate, r))
+> +					return true;
+> +				continue;
+> +			}
+> +			if (!is_power_of_2(resource_size(r)))
+> +				return true;
+> +		}
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  /*
+>   * For mem bridge windows, try to relocate tail remainder space to space
+>   * before res->start if there's enough free space there. This enables
+>   * tighter packing for resources.
+> + *
+> + * The head can only be filled when every resource below the window has a
+> + * power-of-2 size. A resource that isn't one may be larger than the head and
+> + * still need its own alignment, so a window holding one keeps its aligned
+> + * start.
+>   */
+>  resource_size_t pci_align_resource(struct pci_dev *dev,
+>  				   const struct resource *res,
+> @@ -290,6 +329,17 @@ resource_size_t pci_align_resource(struct pci_dev *dev,
+>  	if (empty_res->start > start_addr)
+>  		return res->start;
+>  
+> +	/*
+> +	 * @res is the allocator's copy of the window, so find the window itself
+> +	 * among the bridge's resources by type.
+> +	 */
+> +	if (dev->hdr_type == PCI_HEADER_TYPE_BRIDGE && dev->subordinate &&
+> +	    pbus_window_holds_npot(dev->subordinate,
+> +				   pci_resource_n(dev, res->flags & IORESOURCE_PREFETCH ?
+> +						  PCI_BRIDGE_PREF_MEM_WINDOW :
+> +						  PCI_BRIDGE_MEM_WINDOW)))
+> +		return res->start;
+> +
+>  	pci_dbg(dev, "%pR: moving candidate start address below align to %llx\n",
+>  		res, (unsigned long long)start_addr);
+>  	return start_addr;
+> 
+
+-- 
+ i.
+
