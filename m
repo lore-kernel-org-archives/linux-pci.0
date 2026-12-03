@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295112;
-	b=wZg0EwUxNu8y8jLI2PhQ2QU6o0ehjxqdHjIHiOup9qdFn8WeLSALg8Lad1wZob8W3JWG
-	 dSIkekEwhW20OIkSc6NXxon8sLiQeG77hUoTTWGAFhOmA4zQJT+UujdP5vTpMlPwERewc
-	 9aYqR5vPhh70YZ5KygaW1aT2cYk0O0EXwC8TSQTHpgaPIE9ir7aKBT65nVO+wpT/0iILM
-	 iZN8u336o/BArg78QemYbzCMcJ1Dp7i+xOXG389nXQiDei4o5GFi8AA68xlKFGUMULJc6
-	 jgFYdPVneKCe9JqKh2M2mh9EjgWwen65Q1zzwZL5KJewaisZsOW7lmeQ6mJmcfByu3A==
+	t=1796295423;
+	b=MKN9MvEncYLDWEQxvUaK5w8M3MJUT8eptYX7/ZrJyX8iX4Ub9w+XVYaECUyxZ+XEa8DT
+	 qTR7B/hOa7MPtGaZBMoRklAVvXb94QSmnxsIsIITKzo9yCqHjm8FrgsXCBk4STW3jZXSf
+	 dxv2fuq6Rf4HT2QTJZJb2fYFzPSXOY6S/5gxB0hPPbXGLKtJQdtG0ABO2WSFTdk5OCq8U
+	 U19hPYaSNtdZqh8Y5OuKZLQi3krZ+hESWt/o/Zu/q+B843gBxcNxFv1xnUM8w04q9vCpD
+	 lH647tYhrqETTki/BzRn0NRYqoIwJMsiOCSy5vI8ErPAGxDfVdpZ2DxM6W9wmWHumUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295423;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Zl7VIyGi4TA/y+zTWvl3b7yNA+kAnrRNXCkqyfpvYok=;
-	b=NpJxfbVGAeACnU0uNBWeO7XM/QTkr/EJ9NXvKC8FM50QIvnqDg8H3bvMaazvQVRvjfYz
-	 yZP3MXBZEwZ9HOyMCX+e8i8qGieCsrwt5O5yUwd4GIAUxwVkbQOqm3LnEY8CWSuL42aJc
-	 gbB1OP1z8MLGd66ipcdXtG2MQwtij1/lK0SpiAHtnT+V80pIBMFwnRXN09u1Stp0NSyYf
-	 tbOuP7xLwsNRNmcqmrp0hzKcf4zL3dXk/CBACEd/23gMwcQtEymNiXLCJEN4wvOaRvS6O
-	 ER6jOR30lyfIWfp3uV7i94LO/9Qg+Gqzp8p9QiuUf0P+vlH9u+JB08q5CLU/5mGtMbw==
+	bh=ezMsYoDeOJ+H33kEVZf5Ual/dAo93QzYQJFgid5wH4c=;
+	b=GASPOWGoylc+lLwYwmJeF0QmOLmZkeTGYi8ONkicB2GYe+rv7uBqlnUeendYR4gqwjmp
+	 L/oG43K5vTv7hyd9kS0TnrOraQMBVRtWimSMabfQFRoUN+Izmq/oUrk9T3xVWseUe1f6I
+	 RuwAy5Qutj5N2B6i0SFNaZLb0vtSy88TZzC7n7OLt2P1CsbCMh+8P5ymNvMhIf4a0ZQmi
+	 Ki7AlndRoJCKWGJiRD81HI57PwvGZVMIZc0KRI2OswBmopTL2i3gMqb7iPHWeFN6WEIpN
+	 yfNWquGHdXhM6a7kdzWih23zIfsPyWXqVXSKFwaTeF7XL4BV9jX3qwl9JbFJ4ZMhHFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZabAGJR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgprVzLL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EE8606A322
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 10:51:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361A2606A32F
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 10:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZabAGJR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292891F00893;
-	Thu,  3 Dec 2026 10:51:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgprVzLL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5021F00896;
+	Thu,  3 Dec 2026 10:57:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295112;
-	bh=Zl7VIyGi4TA/y+zTWvl3b7yNA+kAnrRNXCkqyfpvYok=;
+	s=k20260515; t=1796295423;
+	bh=ezMsYoDeOJ+H33kEVZf5Ual/dAo93QzYQJFgid5wH4c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GZabAGJRxTfqND2LnAEoitzxJY/eoY8IFeCHPEaBoiYcF+/sdaVDMJCAqtgnjlq31
-	 PN0k8PcTo87GMkXWgEpzB9qp9x5nm36uLN1dSZqkI2b8Qgf5iERiZjf+kddeNmo5H0
-	 AmMtom20uMyIheb76sDFUvTxVoycUxrwrpXA/r1y4kObnVhjE18JSm398DUbmgbYvz
-	 oE20Gswjcisyn88kKlSrV7jJsHDL1QSLIOKIKXxsm3o0BNYbmsigfuFrXf+DYQMDoM
-	 5CRsn1fry3Xbe02f0O8Cu3yX0mwREBSOOlr4mwiD9kvaZcUM696+MQUNcNhWuU1u9x
-	 clsxmTuUcRnJg==
-Message-ID: <sashiko-outbox-247615@kernel.org>
+	b=EgprVzLLMTFrZj66YzOaSlM3qK8Fs8xL0BSeKamUC7h+NTGcEo7tXODreVa+of28C
+	 sfZyydAEqPk8RehSHnNl890ajSZdARRsHFJUuj4lb7vPgvvQnC1vYRRwK3OrjPIlK/
+	 fqDoNBsgGmAh3ZJcLqi9umsaH54V7cMwVGZ/4udVBNevF0e9Bl7t2bknhzPpRgFzLb
+	 iFWVY1kSp3AoS36Ah9AgAB9rWiXcgKvcAYZ68uXjFQwQ11zPODsz5j9DH8TbrBUTYw
+	 2c9hn6rn6S+GGCZMHOpTbB8fKdH4jOQYrOFjBL6BdY82GHLPuPcQ31xq9D929EqU8j
+	 KvRPPy/Gexvpw==
+Message-ID: <sashiko-outbox-247626@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: mt7621: Release port reset controls on probe
- failure
+Subject: Re: [PATCH 5/6] PCI: rzg3s-host: Drop read-modify-write approach
+ for the R/W1C registers
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yige Jiang" <yigejiang86@gmail.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <rc-b1-20261110-vc-184-61b6257957f3@gmail.com>
-References: <rc-b1-20261110-vc-184-61b6257957f3@gmail.com>
+To: "Claudiu Beznea" <claudiu.beznea@kernel.org>
+Cc: linux-pci@vger.kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261203093224.247349-6-claudiu.beznea@kernel.org>
+References: <20261203093224.247349-1-claudiu.beznea@kernel.org>
+ <20261203093224.247349-6-claudiu.beznea@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:51:51 +0000
+Date: Thu, 03 Dec 2026 10:57:02 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,29 +61,29 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-> mt7621_pcie_parse_port() takes an exclusive reset control for each
-> root port and adds the port to pcie->ports. If a later port then fails
-> to parse, for instance because its PHY or reset GPIO returns
-> -EPROBE_DEFER, mt7621_pcie_probe() returns without putting the reset
-> controls of the ports already on the list. A failure of
-> mt7621_pcie_register_host() returns without putting them as well.
->=20
-> On the next probe attempt, of_reset_control_get_exclusive() for an
-> earlier port finds its reset control still acquired, warns and returns
-> -EBUSY. mt7621_pcie_parse_port() only treats -EPROBE_DEFER as fatal, so
-> probe continues with an error pointer as that port's reset control, and
-> the later assert and deassert calls warn and fail.
->=20
-> Jump to remove_resets in both cases, as the mt7621_pcie_enable_ports()
-> failure path already does.
->=20
-> Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host controll=
-er driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: rzg3s-host: commit log names PCI_PINTRCVIS_MSI instead of
+  PCI_MSGRCVIS
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit bd4d2cfb8f9c8205f623ac50bc5c3221bd8dcdbe
+Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+
+PCI: rzg3s-host: Drop read-modify-write approach for the R/W1C registers
+
+This commit replaces read-modify-write updates with direct writel_relaxed()
+writes when clearing the RZG3S_PCI_PINTRCVIS and RZG3S_PCI_MSGRCVIS R/W1C
+interrupt status registers.
+
+> The AXI registers PCI_PINTRCVIS and PCI_PINTRCVIS_MSI are R/W1C.
+
+[Severity: Low]
+Should this refer to PCI_PINTRCVIS and PCI_MSGRCVIS instead?
+RZG3S_PCI_PINTRCVIS_MSI is a bit within RZG3S_PCI_PINTRCVIS, while the
+second register switched to writel_relaxed() in rzg3s_pcie_msi_irq() is
+RZG3S_PCI_MSGRCVIS.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/rc-b1-20261110-vc-1=
-84-61b6257957f3@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203093224.2473=
+49-1-claudiu.beznea@kernel.org?part=3D5
