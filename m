@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796332490;
-	b=wmFLzSEiwL7gmlhv4rJgiTqgsy4qjKm5b82G/BtmhvDnKuMt8H1k4N/XDFCiUgXdbmoh
-	 292iiYOQPj/PRdmNCsz6oPftl/PcHa8ZW9HFxsWFjlU4uWoVvG+f6GKeDP5CC0nleNcVK
-	 +K1oxkyDs1ZjjgGzLlzmuZsiNl457VEWQnsnuJbQtdPSmhjrQ5iTH8T1XajrJkAyiMylt
-	 w3ExFSu5AFIoyeBhopKXPIAzbpfhXPWflHyxQLJnsFxIjfagVR1RJ1M6d79vQ2pAZkFid
-	 c7G/b28wOxz6h3FvoMGSe3IxalDb3lCpiuQ/jfHrTzuwty2izQjICUobyT7etY84oYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332490;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pKtc+JxIr7ZyqFHqENXYHKMpinXU2qgme83+EohG3F0=;
-	b=vpQpPMYtBRH0jS8fJoD2rzkgkGvnR2i8XYPnqV9eCS75fmrgy/CQy/914Hr3IIYYPwKb
-	 q7mq62lv/2DTxDKJRVlpvX85lTknxw6dLgHfAH5SljmxZc3ioT0tAFOlpk+qKuGk5H+G8
-	 ZjdPDdEjVqsym9GF+OI2z9A7oH5N1JXwTxziBb0yrVBXgOaelaMYLALovaTNaYRkPF1Aj
-	 YeCYZYwHompTsnu5njvzKLX+nbCY30OSB5tfdcjHMNecpleZlOtjip/F6E5MCT7NjkyBk
-	 bbB5Oq58jEsbvJM8TTAOjhaxPcRUAbyVjrtbgChVfsfb0EnDjY6v2swMZFwzfgdi/hg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsJzFVtl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796332712;
+	b=MZoVlqW0XUqxbnGp5l+YoFU00StMYEMlwh9gK/UvYnx6shwwIdu3NP6FplEWNUUy2u8b
+	 trrAvR8oH8v34zzYw2lmxOcvUG9QtwRPzH4ySTEx0xzW08aZhva2kZdvy7HyyceUyMnb9
+	 jEAlmV2S8r0oqw97pFfybHhHJnw2MFruJYJ90QQyZZ6y5Rf+6xxx3cBWdn+Tmkljrov5G
+	 rr4bC1TV71qYy0/UZu5L7ATtT5RNUvGypvPxeCY0s2qYddEICLgxddf3PQl3CTeyvUoZq
+	 1CNy5XrFFzN38enBTwYcetZjtnJTnfe+zwejLpVMXv2SyVv8ovSDgFjZqIjOXZmdihg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332712;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/b0a+wC8q+godyDvSgLvIUyne1uSdS/SrKoSuHEq2CM=;
+	b=y6FsPxZFDjG0LSRdU5gIrIiNriBlbpy/31eBRB135Y47vigCmz12d1ilIfnG3bAqezdz
+	 Xt4AQKWj+rbPoRWkebamnvDwmoDI2OMr1cLuu1bTZ30FyO5+sFk4tfOWgvzIRxHPtxtjn
+	 WnhdWX1Ji8H0YY2DSastYMwumZifSkxvgeIjSR6hcDnJRO1xds0HdCXWLTg07Rg75IkID
+	 zUG136gXkg4tmu7Zw1RFT5rlaBUXEe0WfxhxUTBcOYFkW+hs7psPLqQiQgV43aKD7ARge
+	 ZLWuncT2mL2WLmLGH9uuuTWuuvZGBZio3/4pub3lfNfy97n9yueeCq9LIiFU5dmPoLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+qqpCYL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E070606A322
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 21:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E070606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B950B606A322;
+	Thu,  3 Dec 2026 21:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsJzFVtl
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-54492d8a988so43131cf.0
-        for <linux-pci@vger.kernel.org>; Thu, 03 Dec 2026 13:14:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796332488; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SrflZ0ED0S5cvoQht8WnqtAn96ph+bAAS5eeDRiDKODTLWE/+S5IIF4r2FRIxLZAKa
-         JVziFSSPHBWTzgR2Mpl/FDqcFLJEVKOY07GZGw8jNSsE437c4ae3AI53nri357pYnEgb
-         3C/Lm4tNpLtvVCbXOTdLmU8Mpj9QYk5pKpQojBurzRbg4blcKn6d2KqgeLrrUQpEjigR
-         dmYvMlTCNvsuvOuE/sttU3PmaD3RsnpfLm7FS+KDf2bcYtBfOmDg9zRItqZ37lijIna+
-         cXk1JgQTBNfbAfT/ppHZ6vnMcqfrU3r2voxDFjbJ0riWtCSx8F4TsJIFUFXtDhb/J2zQ
-         MMyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pKtc+JxIr7ZyqFHqENXYHKMpinXU2qgme83+EohG3F0=;
-        fh=zqE2fvm0IbC1pe5ZAoNxiiSb0QlifF+6HYSwbYdeL2Y=;
-        b=TtLyKp2AzxsO4/rpilsHT1+mPRiNfQs3v1OpuUMtdZvbM8rde1iJLqLixob+Cy2xwi
-         6cDRf17NblNOAgocMxwHg2V0duBMUiugavNkdYNEodrledvPTEUSv8lAxclrUbo2wlMX
-         qJqDMAtb6l3wOgeUpSTYLZN1tkil3G2CyozXgZ8m9Rry+nMqeVOkU2uFNR29jupn/rZy
-         Qs+SL2POMxNAfjUUPTlamMMaXKoWJ2VHGl5LLE0kW+AdV0o6P1vd2EVnCGIJw5Qtk9F6
-         SNHicHW7NdUAjxt/enNBgcbq0I+80i+9u0DwO4aW8kmFgMa1MWOrbkz4Chu5trb4F+yK
-         aWxg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796332488; x=1796937288; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pKtc+JxIr7ZyqFHqENXYHKMpinXU2qgme83+EohG3F0=;
-        b=QsJzFVtlOuBuGBDWTHg/BN/8XRyQh2YCcbznXGn+FDBDUceb5Iy8JitlSUN+Kk2ULP
-         nVdinxhms4r666IHuJGCUVu30aDM3+r9BQppXnRJZ4Yvs36CQeFSLQUl+rg000noaPs4
-         KCthvDmPf4c/alBPK2PCu4ZlzJpSXsYL3WgWk72hU4L3P5WGR9qS4BRWBGdQILWJYJse
-         qr8eOLkyafHiqszuF2koSFlNSQOIP6xdNurybNienDKVDtUu/j2ql0PG5d1y6q8NeKut
-         PwrgZbQX3ZIArq+UwbqLtgTim8QtbDFKWjCv197wlqSVYm4scp9DviTKzDsUPHqbvarM
-         WWWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332488; x=1796937288;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pKtc+JxIr7ZyqFHqENXYHKMpinXU2qgme83+EohG3F0=;
-        b=IxcPKD9tWJ3nLoatPNvGze2SUzGrR5Rz7LJobuyICzGCLen+LXNwUzCyyjjaJTs1No
-         ag8lvuYJ3HQJozeQZr1sJGqNM2DwI0jA2R5JLqX3nmdgL0Byr5l1HFo44hBlsnGrOcxs
-         5/0EfJLWkGsR1qqhRRv0WFX4uMANRzmbs92nyQTJSVk1sPTfpTZxVjgq2OTnltbbCAqO
-         QkK0NTiGmrH3HJg2hl7D7lQgWBdMYKYRIcnog7utB/vJw3QVeVC4oz7wBRVKjseiFxma
-         4OjHMzmA4ucfztEHuhvVXreebRnU7e+2IdXl2IbrWbS9jVDMujvBU7gwwroyauP/wlgX
-         itkQ==
-X-Forwarded-Encrypted: i=1; AL+hErEBJSjmIR8w9Px9S6jzQ51BYG1LiuxF0eXZOXseKrV8qAJUVJmLr4DzhV4bNkwl8DkhMr80eaoZQZw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GrIJqlQK2r1iGn6uOGI6KdV25BPCuDWU+rZE1wQ0Emla+rUqM
-	kTLUVKdYoIaL/2rK+kYwB6rd3AhkSCjtJch6Qv+gzuVDsrbbJ7b73VK8rb2SH4tvQeVFOu3aNUb
-	YTLT2lCc9trl1LJmj8RddwopKXSNqjbNEfN6MMOz1
-X-Gm-Gg: AZFdTZch1Pe668zJjtM3fsU1wa3LkfIjl+uRd9xQV5McH6Ak4J9N14+nFJvZu55cYqN
-	cwHV8eEt50NwJ4XnnxWDpY2QdFovOjqRjngkfIBE3jUGTlkxNNPCSQLmwtdPS2yfslv8VZMbE6f
-	8RVHQ4vWIzwnuczZlKC5UdLQTAIe8cbGwkBJg8Rj9kfmgReVJ2ZumnYooySRWSdT+srRqsMBu80
-	XGdr/q+Go0AO4WHLwct9u9mkgdN/qdhp10bAzrdUBqnS1J7/jhmpCiibSBWnV5lRlowrYb4BMP9
-	OGotswVd4ss0l65bygjHEyrS7mRppAF99QKKbJTXsSjbuAzG9dk0HdRDxThsHds8ha1MZZiQJZ/
-	sD7k7zjYvOmx8qAmR/tpkXBCENMIhU5OeFCWCFPWEoe5smqwA3ULMVJCYNOZzIM1rZarURhVgwv
-	gRkHcxbqvQTfSg7FFLCRMzYhTPUBadeBnSqA==
-X-Received: by 2002:a05:622a:2487:b0:55e:36fa:2730 with SMTP id
- d75a77b69052e-55e36fa283bmr112611cf.31.1796332487908; Thu, 03 Dec 2026
- 13:14:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+qqpCYL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A8A1F000C2;
+	Thu,  3 Dec 2026 21:18:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796332712;
+	bh=/b0a+wC8q+godyDvSgLvIUyne1uSdS/SrKoSuHEq2CM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=n+qqpCYL/o5dRG3yc7/3rvKKEP26tD4Rgt6Pg7nuUGdyIh7ysXSSpKvvYS+Tt64p9
+	 xRC7tKYbf2/dC2avWkAImR258LK+FQQ6O7IMksNQEminlNFjLtgdh3gRsA+Mtbp3u7
+	 AZp5Wdy5Q3xjTd89zcy2o/1iM1TF59p2lG8XIU5FZZnJguoli9felyRrN5h83svAeX
+	 DXU5Kj4zt0PHyv8Kozwi+1SCc32Gq9ImSFAPDFwfRqVgv+GSnexxIWeAdhr7lGSDz9
+	 0Of0/xav/njntO0Vjoyf3Y5Wzx+F9YtN4NYUCmJ2REsRoSsj6ZavYyCPNwS+EXZcnR
+	 H3W80O0INQWQg==
+From: Sven Peter <sven@kernel.org>
+To: Neal Gompa <neal@gompa.dev>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mark Kettenis <kettenis@openbsd.org>,
+	Joshua Peisach <jpeisach@ubuntu.com>,
+	Michael Reeves <michael.reeves077@gmail.com>,
+	Janne Grunau <j@jannau.net>
+Cc: Sven Peter <sven@kernel.org>,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yureka Lilian <yureka@cyberchaos.dev>,
+	Alyssa Milburn <amilburn@zall.org>
+Subject: Re: [PATCH v2 0/7] Apple M3, M3 Pro/Max/Ultra PCIe device trees
+Date: Thu,  3 Dec 2026 22:18:16 +0100
+Message-ID: <179633266302.37676.15809465977473533459.b4-ty@b4>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261108-apple-m3-pcie-v2-0-0e5ffec71da4@jannau.net>
+References: <20261108-apple-m3-pcie-v2-0-0e5ffec71da4@jannau.net>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,170 +76,42 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120002311.394649-1-digonzal@google.com> <20261120002311.394649-3-digonzal@google.com>
- <aw2Gvmpwj90pM5Rm@google.com>
-In-Reply-To: <aw2Gvmpwj90pM5Rm@google.com>
-From: Danny Gonzalez <digonzal@google.com>
-Date: Thu, 3 Dec 2026 13:14:37 -0800
-X-Gm-Features: Aa3M54oYaoWIPf3ALja6ujm5RZNljFI3h-PeEJI-9M_b-pIkxl8iWh5ucc6627A
-Message-ID: <CAH1CuA86jWbK+ZOX3TJHBc0jVew+Je4Pws2ZDtLofP9qQ9_=DA@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] PCI/ATS: Disable ATS when ACS TB is set upstream
-To: Pranjal Shrivastava <praan@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Jason Gunthorpe <jgg@nvidia.com>, Nicolin Chen <nicolinc@nvidia.com>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Kevin Tian <kevin.tian@intel.com>, decot@google.com, 
-	sheenamo@google.com, linux-pci@vger.kernel.org, iommu@lists.linux.dev, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 6:23=E2=80=AFAM Pranjal Shrivastava <praan@google.c=
-om> wrote:
->
-> On Fri, Nov 20, 2026 at 12:23:11AM +0000, Danny Gonzalez wrote:
->
-> Hi Danny,
->
-> > Enabling ATS allows an endpoint to cache translations and initiate DMA
-> > requests with Translated addresses, which an upstream bridge with ACS
-> > Translation Blocking (PCI_ACS_TB) set will block as ACS Violations.
-> > Because pci_enable_acs() preserves existing PCI_ACS_CTRL bits (e.g., fr=
-om
-> > firmware, a kexec kernel, or "pci=3Dconfig_acs=3D") without relaxing th=
-em,
-> > PCI_ACS_TB may remain set on upstream bridges.
-> >
-> > Update pci_ats_supported() to walk upstream bridges and return false if
-> > any bridge has PCI_ACS_TB set, leaving the endpoint to use Untranslated
-> > addresses. Ignore bridges whose config read fails or returns an error
-> > response (PCI_POSSIBLE_ERROR()) so inaccessible bridges are not treated
-> > as having PCI_ACS_TB set.
->
-> As for this approach, could this be a one-time decision instead of a
-> config read on every call? E.g. evaluate the upstream TB state once the
-> endpoint is set up for DMA (after its bridges' ACS has been configured)
-> and record it in a separate pci_dev flag, like the no_ats bit in David's
-> quirk patch [1], rather than touching ats_cap, which is still needed to
-> disable and save/restore ATS.
->
-> I realize that's close to what v2 did from pci_dma_configure(), but
-> callers already assume pci_ats_supported() doesn't change:
->
->  - arm-smmu-v3 sizes master->build_invs from it at probe but re-checks
->    it on every attach, so a false -> true flip (which ignoring read
->    errors now allows) makes arm_smmu_master_build_invs() hit
->    WARN_ON(num_invs >=3D max_invs) and the attach fails.
->
->  - vt-d, AMD and arm-smmu-v3 decide to use ATS before they enable it,
->    and WARN_ON(pci_enable_ats()) on the assumption that it can't fail.
->    pci_enable_ats() re-checks pci_ats_supported(), so a true -> false
->    flip in between trips those WARNs. My WARN_ON in pci_prepare_ats()
->    makes the same assumption [2]
->
+On Sun, 08 Nov 2026 15:22:34 +0100, Janne Grunau wrote:
+> Hej,
+> 
+> this series contains the device tree changes for PCIe support on all
+> M3, M3 Pro, M3 Max and M3 Ultra devices.
+> The PCIe controller on these SoCs is compatible to the M2 Pro/Max one.
+> So add the new per SoC compatibles to the dt-bindings and add PCIe
+> device nodes for all M3, M3 Pro, M3 Max and M3 Ultra devices.
+> The series contains a fix for the M3 (t8122) power-state devices tree
+> nodes. A power-state required for the PCIe controller and the NVMe was
+> not correctly represented. MacOS keeps this power-state always on and so
+> does the device tree for M2 Pro/Max. Do the same on M3.
+> 
+> [...]
 
-Hello,
+Applied to git@github.com:AsahiLinux/linux.git (apple-soc/dt-7.5), thanks!
 
-Yes, I think that would be similar to the v2 patch I sent out earlier.
-I moved the check into pci_ats_supported() in v3 because of v2
-feedback that adding a separate hook in pci_dma_configure() made the
-control flow harder to understand for pci_ats_supported(). I do think
-adding a separate pci_dev flag could help make the control flow easier
-to understand instead of clearing ats_cap as I was doing before. I can
-look at adding the flag as it does seem to simplify things overall.
+[1/7] arm64: dts: apple: t8122: Keep ps_apcie_phy_sw always-on
+      https://github.com/AsahiLinux/linux/commit/5cb176a19ebd
+[2/7] dt-bindings: PCI: apple,pcie: Add M3 generation compatibles
+      https://github.com/AsahiLinux/linux/commit/00fdfef7c08b
+[3/7] arm64: dts: apple: t6030: Add PCIe nodes
+      https://github.com/AsahiLinux/linux/commit/f21e184f6800
+[4/7] arm64: dts: apple: t6031: Add PCIe nodes
+      https://github.com/AsahiLinux/linux/commit/e7853274b254
+[5/7] arm64: dts: apple: t8122: Add PCIe device nodes
+      https://github.com/AsahiLinux/linux/commit/0d2fbb192c9c
+[6/7] arm64: dts: apple: t603x-j514-j516: Add PCIe device nodes
+      https://github.com/AsahiLinux/linux/commit/b6435b30e43a
+[7/7] arm64: dts: apple: t6032-j575d: Add PCIe device nodes
+      https://github.com/AsahiLinux/linux/commit/d86d0dd52a9d
 
+Best regards,
+-- 
+Sven Peter <sven@kernel.org>
 
-> > Tested by booting a machine with an endpoint advertising the ATS Capabi=
-lity
-> > behind a Root Port with PCI_ACS_TB set; verified ATS is disabled and th=
-e
-> > system boots cleanly.
-> >
-> > Signed-off-by: Danny Gonzalez <digonzal@google.com>
-> > ---
-> >
-> > v3:
-> >  - Move the upstream ACS TB check back into pci_ats_supported(),
-> >    dropping pci_ats_check_acs() and changes to pci-driver.c and pci.h
-> >  - Read PCI_ACS_CTRL directly and check the return value and
-> >    PCI_POSSIBLE_ERROR() so inaccessible bridges are not treated as
-> >    having PCI_ACS_TB set
-> >  - Remove the pci_warn_once() logging and separate helper function
-> >
-> > v2 (based on sashiko review):
-> >  - Move the upstream ACS TB check from pci_ats_supported() into
-> >    pci_ats_check_acs() called after pci_enable_acs()
-> >  - Use pci_acs_enabled() instead of reading PCI_ACS_CTRL directly
-> >
-> >  drivers/pci/ats.c | 19 +++++++++++++++++++
-> >  1 file changed, 19 insertions(+)
-> >
-> > diff --git a/drivers/pci/ats.c b/drivers/pci/ats.c
-> > index 9cb23780093d..e3c78a575800 100644
-> > --- a/drivers/pci/ats.c
-> > +++ b/drivers/pci/ats.c
-> > @@ -40,12 +40,31 @@ void pci_ats_init(struct pci_dev *dev)
-> >   */
-> >  bool pci_ats_supported(struct pci_dev *dev)
-> >  {
-> > +     struct pci_dev *bridge;
-> > +
-> >       if (!dev->ats_cap || dev->untrusted)
-> >               return false;
-> >
-> >       if (dev->is_virtfn)
-> >               return pci_ats_supported(pci_physfn(dev));
-> >
-> > +     /* Do not allow ATS if any upstream bridge blocks translation */
-> > +     for (bridge =3D pci_upstream_bridge(dev); bridge;
-> > +          bridge =3D pci_upstream_bridge(bridge)) {
->
-> IIRC, Leon's patch [3] has a similar walk for P2P routes in p2pdma.c
-> (see pci_p2pdma_path_blocks_translation()) which also handles the Intel
-> SPT/UPT root ports' nonstandard ACS Control that a plain
-> acs_cap + PCI_ACS_CTRL read misses. I think we could lift out the common
-> logic and use it at both places?
->
-
-Makes sense, I can work on adding a shared helper that also handles
-the Intel SPT/UPT PCH root ports. I don't think the patch mentioned
-has been merged into mainline yet so I don't think it is possible yet
-for me to update the logic in pci_p2pdma_path_blocks_translation()
-though.
-
-Thanks,
-Danny
-
-
-
-
-> > +             u16 ctrl;
-> > +             int ret;
-> > +
-> > +             if (!bridge->acs_cap)
-> > +                     continue;
-> > +             ret =3D pci_read_config_word(bridge,
-> > +                                        bridge->acs_cap + PCI_ACS_CTRL=
-,
-> > +                                        &ctrl);
-> > +             if (ret || PCI_POSSIBLE_ERROR(ctrl))
-> > +                     continue;
-> > +             if (ctrl & PCI_ACS_TB)
-> > +                     return false;
-> > +     }
-> > +
-> >       return true;
-> >  }
-> >  EXPORT_SYMBOL_GPL(pci_ats_supported);
-> > --
-> > 2.56.1.708.g77570a6a1d-goog
-> >
->
-> Thanks,
-> Praan
->
-> [1] https://lore.kernel.org/all/20261110003353.1824793-1-dmatlack@google.=
-com/
-> [2] https://lore.kernel.org/all/20261001233338.918408-2-praan@google.com/
-> [3] https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/commit/?h=
-=3Dnext&id=3D9469bccaa3526dc3896cd59d4f25093fa1ae9a65
