@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.71
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796309709;
-	b=wWiEEUmI/5nHKJMl7arQ6T6P5KGBH2sHGZL4uSgnsi5kT/4ySMiz43Sf44M+llPGuepf
-	 Reyp4MUDN9zb+V2FRLzmr6QoMi0Ef/54OYTysKcGTaDvx0jBlhp7EhGHI5ET4ac1Doag8
-	 tPMnAbu7GnvaGRV3UOA8p+iZ/pOmGqVvz8raQLexXkdr1abDraHR23NwYJruS97Q/IuwU
-	 PJb2YwOw1oXaSCwcCtZvqiAx3DqRoM7o8TCt65cvwxL/XFeiKPr//q4MPlmxuE9TxQP5Z
-	 gO2sBmRaCeDPb7leHKTL4yfj9CYFDJ9bmcBBz+eVvmgxhVpsjdOcecEY19qhs+TgnIg==
+	t=1796309814;
+	b=00R3/QtU4eODs564R8TfscJInnEyyZX5kx+tywYPNFeZsamM2e11JR8ghHhb5vTpUWK3
+	 ozuRy3wrQ8FgjsFWYA8FaT33MEDUSugPmJ0wA6SLW0cRceJWyy2uqcDehARFVeQIxQbLe
+	 4mv79Un11nE3bJ6kuatpj/oVFmip6J6Ac65A7mgB/8shT/+66AeRMYtIKI25AU39ektvG
+	 mb9MQl2hhKqh/I7USsNGIlk8Ezj21BxHnDWF9yEBD7+MlI82sn3Y5HNde2Mz2CCieiKDI
+	 bHhCdfepQNmcf9Re0ww54lp20aP7V63ktNCf6id9/Z57sjGrqYScLb1Q7kQaZ1wdThw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309709;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/QIcIlG8vkbQN4/BN/kK5zImgSSd5AGkbYk9rSnzEuQ=;
-	b=wz2P5+KHjPPctBNKCsG0RO5/0g1b8glSUT2jlQC6pDHxX0p8p5AzyLAew0tFtez/kUKW
-	 3pI1pHBW/Nq6WktUJO6kl8Zb4BqBEQl05myX81sq2+csRTAOLAKSNXjvw/UxaWJCfKIF0
-	 PCdZzoaGdedKphxyylGqFXSR0v1pC9PcnNkktLO5yHRl4GtBQGI+8JaDmAvHYpIB55mrt
-	 7L8v9+/HnjJvHExpxg0/6E9VoJ9dxMqdL+L7Z6UtNZGmlGwPtP0hvfocVqjcOkbU8+pa0
-	 BAVBSw2Jgb0bjdD/kWXwsxKVa2VWUcibv4krK5UttQBLn0EOKRbTE4BxmVnVvL4h7TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309814;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QQ3Y//W+ZRTD6i/W2tZ1e5c6dInrgDqV5xsmc3pECLs=;
+	b=IO/FzmDtSCMLZedf+63DGuwGhU0St8SwjhfoSIbCCPzboXkiQjjJX5WJwq4nfkHtrCdl
+	 TodlyK/zpjom8jdAUQuBjxcziM5iZXFxZLaugnv4m5OmwTVSFdRyKMR/ll8DYqSK88A/a
+	 Yp3AHwk8CHnuzoTgyK8lMqO3zHblc9N3wryVMlblrP641K0ynhC+nYND85xfJbWYx7TlS
+	 yL9lrLRtjL70X2osOmFPrfh/ab7O5NUftx7AG9oDo97SmV5L28WTA4XF+3IcUdxrdM2YM
+	 7EbsLDGZoxyxvf/8V0lsGIbBf0vWnamO7pBJ1mHiyoDnoQbXN3ch3o26EvTVeoyhOvA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxhwCQQK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nokia.com;
+	spf=fail smtp.mailfrom=nokia.com;
+	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b="Qn/6GkcJ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.71
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010071.outbound.protection.outlook.com [52.101.85.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7F1606A322
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 14:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B7F1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 646FE606A322;
+	Thu,  3 Dec 2026 14:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 646FE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxhwCQQK
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a2af4c8d00so5840672c88.0
-        for <linux-pci@vger.kernel.org>; Thu, 03 Dec 2026 06:55:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796309707; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i/K+6GX/Gi4R6R7s1DxickWR4s2cEtvNIZLTe0byVUIysY8BnfC+JCdM/ZvHk21aFP
-         FcMRRW1MTNhEh0dRPjsj6b7wX1aQ6JV7TnNrnSlaoY8eZB9Fs44GRtvZTBIvopDs7SBA
-         TxJK0n9HoSsNihXn6+wzrlWoj72MtDr7VaauHZAkqTirhpUQO3hv5Ew4qi4jwZaLcuSO
-         THWgcrTNyDjR4gyKk1qNTsVSYYjkwyamgOrmkXotxqFpMRHbGVzmtIj9LdwXA9RnL9Fc
-         lIw0c/PBgVjprGZkdlbQe3igrqcfkPAyH+0fCokLwWLSEslgD/EDNat0ZLyxqGX8fPLv
-         7XUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/QIcIlG8vkbQN4/BN/kK5zImgSSd5AGkbYk9rSnzEuQ=;
-        fh=ANv0jPPqnkTMR+4pg2blcxLPMXawWiPxpOOS2gwIRqA=;
-        b=QXKgrKhOpwXP6zMbxMFinJ7zHTImgucaLLH6bhE+O+SfOA0fbjSd8p4KeMp2TmPuv1
-         dVRxZYtg1z53cigIH2dyFmEW57kKgm2zNnr6rljSbxdF25JSyaxpFY1yCvZdeY9xCnD9
-         lHrTbY8JEc3shufQWFJ6oDowI7viTfJY546NbvJ+kkRCxGR+yxd8fJV8/5G/NsnuSzP0
-         zq95bs79uly8utSUlEMOzrJ6fOGRIQJQKaKlB7cj8Ytl3mVHXUPk3lxxHC605PA5LLpA
-         RJKPq/neJZmfX8eh271P5W4+wI7qhaSGxsRcvJahTMwHxCH8Vdbt2I4PSdOsfzHRpZr6
-         14Gg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796309707; x=1796914507; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/QIcIlG8vkbQN4/BN/kK5zImgSSd5AGkbYk9rSnzEuQ=;
-        b=gxhwCQQKOn3rImOG9opqi2jLD/cszFlD/kkYjAmDyyPGQb1Vt2ykg4kN4CWZPvdHTC
-         39f4LtrQ3FfFHpjDX94HMAd5X3s+PbuGrQAX4HmjbGd70Y/nPR7MAq9O2nXsUpNCmxDr
-         FJVWV8ZxlZb7pzqKWbfO4yjbtmAw3jMSUsF1r+xgfYc7Y4GjwHAEKPrwcL7kgz+MP6ZO
-         fzoW0xdyj8N+Wg870BhTs02vDiX6UZsn4wZ3Eh7PNprwo78yQPKnDQyyEGNRGXRU1xgR
-         yU9UGeA8u4ZFMTTu4oI9evUnh/Ak8V5bwzWo/UmlawV0wfD1bD3tmtxwzzmKCoBJ68l0
-         b/Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796309707; x=1796914507;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/QIcIlG8vkbQN4/BN/kK5zImgSSd5AGkbYk9rSnzEuQ=;
-        b=sM9+QUeDSAZGT4M1CKlhqTOmK+PpZ7zwvtaUDb2EM1EosTKZjWChVLuPBNjGlLRf+9
-         q5x7wMPIMqdbcb+1XBHp0onGFGOywnMVZpUr2VIiZ9ZM6OoR3nm0bOlIm44mwW2kYteP
-         gsh55Hn2hljr8sW9yyCFVJZKwo9XHw3gON439kdBGyfjRJmjfzI4lc/lu+C6Okj9exW6
-         NC2877eTH0H2vCYfzzcfD4v0w24nJ1iG1sd/gk6FNqQyqN8LyznemMJHEIJeSu/RF6rV
-         w1cO+lL8xcC3d0jKh81sIil0CA+yfXrFMz765Iv4hYCBOAQXoQXX+yYrjFN0XkV5+NeV
-         qwfg==
-X-Forwarded-Encrypted: i=1; AL+hErEkFptSysdVyYVK7rfxkxutUDBXWug1yNpq23VMF5JS5OZ2f2UjZd1X9pe9fxtZHR00U9yUcn9pM+A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MEyNrA6/8t03CGru7T/2K1t4QGpjkesFuMdqIsuZgmTlVFmzl
-	Ssh6WAPm1OiPkK69KtPggbiUVsqkBVCP8xJQj1wXrMKbnTmIHZTc1KwTIKpCgq4cGiwkc2nfTeW
-	4pJytyX1KMX/34z7gVQpSIH8DuDr2XaQamg==
-X-Gm-Gg: AZFdTZcdmO1hHq+rjLUiat4R8K936GbYZmhkrnmF6IwdCKeuVB7x9zGC5Epnpu+mEns
-	goSKxOnOopxkQv5QYn5Oo429r2sCQzmWbVGtzdLdCqzRqIsbHVjKl6lTKmWmgs2tmaHGFGp9YfU
-	WOkHHtYkh2cquaIqzTVmUXA+1mYkeAe8M/wqwMGzocY5bxhRLP2uXUkgva4YUIAp270Zb0Lh6a9
-	Frsqrj13AZyX6Qwjy/5BBYEBMG1B/irm6b5uzmdOgqSKjqcmsXdxF9jasgBtU5y388wcmSG9t0u
-	CQqNVEjUKqra7RI+K/IMPl5jC4Mbkb9Bj/g/nyJgH9ZxEAvAzQ/IAFptFozWB5qNYS+evFS6U7L
-	ZYB1ASyKq0MMevZqWFhWrJNC+U/2LB5u4+g==
-X-Received: by 2002:a05:701b:42c4:20b0:1ac:9ecb:acee with SMTP id
- a92af1059eb24-1b55feaa3femr40883815c88.39.1796309707112; Thu, 03 Dec 2026
- 06:55:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=Qn/6GkcJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=A/nivGB5FSud0lmakAvOnvC/4bmEmo0tD8UZQOx4ISzHfXJrW4lxljPQja5/jP3ypeU7X7HhnKfOy6DKlIBqkNAG7FDWE0FScJFg0/m19IXAvM3sjb735XZn1tDAsHK4St3uGvyuqk3oXL5MNwgxwXNC/yqMdt9ifIRPwnvDy8L18VXMoNhNqUTkwJ3f0O8o/LFjWkENXi0cqhNPwTOLOrFZHNHdtYkHCjzld+u0y585hCQAkk/YBKGrB1tSOZd/uK6+zZGZhs/0lGvXJhoP8bkFCijJK/+kOA1YDD9gebhWJYPBTzVsgsc97FuPv/GiWN5aq8jWrIc2w+IcEIJbEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QQ3Y//W+ZRTD6i/W2tZ1e5c6dInrgDqV5xsmc3pECLs=;
+ b=fF/ggD+9Wa9zYJDINK2kvkgWqdPcQwL6AyznIOJbUb34J4E9p7EEVIEDMCs6rX7rMd7CjaTuegdZLbthHcj9qQebVUplNObzOb+VzbRTBOKBd7ZsCjolSlTKeqRfAxQBI+JdlOu/v6Hi/E7L7SPdXmrKudMpLX5Nce93nwzMUlxcnpa5oDf4c6pSgH1cyGDslSI24UcevPUdNsfxYZayDJnhtL4k7XGbEK7/NQzXrQXnOo3sgyaBOBdASNgBANZGh44R3s6nWOZtgTlXXeEYVFqRbnP9paxeKxkvN2g4f3Kpxcz5hWEeeOpwXxlsy4Sb5zRefZxXhf6fI/y1YNjcvQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QQ3Y//W+ZRTD6i/W2tZ1e5c6dInrgDqV5xsmc3pECLs=;
+ b=Qn/6GkcJTrV7KF2hR8OJFULvt6OZQvs0I3d9LCvnnFAZl4gSGvpVCNwX72MfY0sG9EM8K0r/JCr0Yuhxl7kJCIBL59Us7y1sTzvelzzbrD3Ru3wvwBBzByu82yFll3V1WeRXMg8ot/LMZVgjwV0wDuviMQKEIJDntHI8P5+HFaP5WaZTlmwldHd4MoxRwIAhx4PpsZBNDyUCN7pd3Xzo4guhL2qGJin99nUYoQEVArLbaSTSg52E9yPdK3Knj3gFx16OdpGYQ4RrAO7IYyIN53aB7ASIKWVLWhSNB465IvsBmj3EMkePSdJz4Y5qw1iVdkIQ6z4sC8OCy+z2gnQu5g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by LY0PR08MB666962.namprd08.prod.outlook.com (2603:10b6:404:204::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 14:56:50 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 14:56:50 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org
+Cc: x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	David Laight <david.laight.linux@gmail.com>
+Subject: [PATCH v3 0/2] x86/PCI: Work around AMD erratum #1146
+Date: Thu,  3 Dec 2026 09:56:45 -0500
+Message-ID: <20261203145647.707695-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH2PR19CA0007.namprd19.prod.outlook.com
+ (2603:10b6:610:4d::17) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -104,55 +98,85 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
-In-Reply-To: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
-From: Sergio Paracuellos <sergio.paracuellos@gmail.com>
-Date: Thu, 3 Dec 2026 15:54:51 +0100
-X-Gm-Features: Aa3M54oKbBSDqWxpyjG57z-JrSyYfgAvx0rXIqHLKMO1wzL5P6yZxfy8plr7FIs
-Message-ID: <CAMhs-H-nt1tGZPqmPLvWzJoEjxkwc8Yz8Y9aPJ5QoDFg0wu+PQ@mail.gmail.com>
-Subject: Re: [PATCH v2] PCI: mt7621: Release port reset controls on host
- registration failure
-To: Yige Jiang <yigejiang86@gmail.com>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rob Herring <robh@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|LY0PR08MB666962:EE_
+X-MS-Office365-Filtering-Correlation-Id: f311ebdd-fcd6-49ee-4ec0-08df514da8e2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	kOShk1rm5FIw6glI4kshkLBuEq47AezxApzlPVCbbS/cuEFF3/+LO/eTd99r8jPmhZY3IR6tT4gGG/FAdhYkjLBR5aIFty6yLYtym5ff9Ap9IPioyMRPFRX/0pNFoxTPWmJYxDH3XK9p19ehbB5nXa60uFj6XBGvwUSKPnuJNlMLG7cJ8u10P6u3Ibn5iUDGgY6UZ4BkAZLbdn9Y7SefBlfzbPR6hdqaekix5ZCrZzAxSubUyz81niNcZ9mq5S/Q0majjYvvoTEOoOvvPZDkfBg+wkW07pBteLJghIcARbTf4/6Sv/y/iCDpIF2cl3qPRuCFJDHPpk0oLfRcs1mKpwcb7Nyuk3cra21K0ZC2rS/Q7+1i+FXpJt7kz37JSRoRdLajU81g8oMejxBj2wNBVmnf1sAPH5nE4qvLepzR3Mx9NefHjO4DWCWkfqrkNEAmYArY00mfMgV5AKUCGrsfh8ylm4ZciwHzD6YXpGOTPPMgP18YjORDedaT7amj16+oRJab2jwbqvxH7mZFiKZfimTJSr/90sORv3r+6vIU3qvF2emDIKY3FuviKwq0TLXnEJEYrUcnOHmWCSG3dkfKv8eeA3K+mEnLvX8hXWI36FP5RAzhwBJD0GAnum4sZwY7
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?1nHbjxNpY9ohP14pGiugDL+TImD2aTIqraS64+gzVNhGkm3BlZxuAZoBVJOy?=
+ =?us-ascii?Q?XepXrilHVlPV7cCYTuATHkfgadJ0AgRq1nI8EAxcB39SR4QyexNXx17vmXEd?=
+ =?us-ascii?Q?NiQwKCLksaHpuu31upk8SInMPqvqKfkTacRPlDMe2vDRg3d5VFtnGHL3gTp4?=
+ =?us-ascii?Q?kFGBrQU2AfFJjpOawqxL8cGSgqb7cXlPC57s0DGfEtjurbgOPlezBUHYHWwd?=
+ =?us-ascii?Q?s8G467n4URkLaffppQwLcsZzceFhYyxYowqg5g1Ks7UYh2PRukmS/taqZ52/?=
+ =?us-ascii?Q?Bax8nN+LEXdmik01b9tzx4Afz8GwvEb2S9b0AC29joBUNlvxABTAUn12QyAW?=
+ =?us-ascii?Q?GTV4NOAmWVPg8fbWqd5YM1cn9ULrw8SB3wQDZU38oiZRV0xU93NVbTKHr1vV?=
+ =?us-ascii?Q?gzi3aFy/v5eA6yxLCdeHtzcys8oyT2f/GgcFphl6AnqeFu4CdobqCJzQchCk?=
+ =?us-ascii?Q?f2s7LrDUI+yd/px2f2nHqHsFG2CU+M0/rVbmox4pWlsD0vXOOOMevaeNp77G?=
+ =?us-ascii?Q?KDNEjeUazHlxum87JADVitPzbXs+Y7qPhVDBvPfSf/MV5rMGNQMGds/c7IOM?=
+ =?us-ascii?Q?WeEUX5gO2RCJUVlAslXkIhY1c95WUW9n7vaPFKvNTMQiFu0w0WY1HWgyRKsI?=
+ =?us-ascii?Q?sKnxyaKgIQ0NVKV0eWelqQWne9amFhbEjLvfSmb2BErt/3V2b8ampgKEPYsw?=
+ =?us-ascii?Q?qsYpFeflp1eNAk9ZP8sEEG6z0kkO3Iwyrc8GstI1CKf8HNxsZfKm3Zuvoj8E?=
+ =?us-ascii?Q?Fhbl6L5a5xuwFCYvHbbUMJzE5XGYSpgphGfyDd8NZHi42jHKZTFaPTOvIU8X?=
+ =?us-ascii?Q?KDpSHe6tm9GzEiL+552s7IzFHL+0+SegrAudS6rdTP1Qm/1GsgQuUpNZm/kf?=
+ =?us-ascii?Q?DoVvEfR0N1LJXzSy5fWvjvcGoejTA81xqVVVqONawn+EFrplZXGhMjvWIdSI?=
+ =?us-ascii?Q?AGYFAgz6kCRbckQkL0mVlJEcFmZ1nE0VPoT01yEIz5+FxzyacCPGMclDXfae?=
+ =?us-ascii?Q?7XsQX65w9qQHhaEFDz0E8HoczmcfSEy2yWJAGkTY1dDpGsTtFZkzP9YvAaCC?=
+ =?us-ascii?Q?JP6CQHwubDjIMYXto/oNEEEGq6A6IRc7hPlm2Vl4DiPKqi9NNktqTTfHBTqf?=
+ =?us-ascii?Q?VzIXVOrqwQ/lRl6O9WQ2HlIZ7EYVUSIbZLbt4qmhN1zur7qg3Xzj8LUHRC+W?=
+ =?us-ascii?Q?+n/jYRCBpAYKP1ibck7MF4MGivBrLKH4ANVlhYLR98MzkoSZrXQ4OqemdiCG?=
+ =?us-ascii?Q?OxzFU1wpfkdfV6j4Gqj4bVEywsuPEhyyYh7K1h0hyn7VDq28KJzPQvKdByUR?=
+ =?us-ascii?Q?PLJG7yMiZUZJq6U1qYe1GQAh8uAQvfi6WjxM2PuI5QJQrCRe/Xp65OoNP1ZS?=
+ =?us-ascii?Q?qGyzDEFEDoMvwX1ae5xrlWHQAFeyUjZwXrx+Mz5UBcmQQtqqX8U195OaUsYk?=
+ =?us-ascii?Q?kVQJIvWN9r54oFqvz78ySJTbdTHiy1PNib5+bh7Xr1nqMD/W1Tdfaw+tcsw1?=
+ =?us-ascii?Q?XQO+Cq9w+8fatsi5aoEAOs13Xk/eLIBb52v++LyHjaGYsiAmo5gSfOO2KVWw?=
+ =?us-ascii?Q?GOAb5YFFMd59Eu2+JIFzFHvjqMRRXtNu3yXRw4xUNoNYImAVvY1yMzGk8MEN?=
+ =?us-ascii?Q?rS9xeiOwlSCMnkJ4fQ66odyMJgC+bedXDTKjgUa2k3exDddymX6+UjWE1pWF?=
+ =?us-ascii?Q?3FQWx9vv14UQxxXSbp//Wf6z0yy3uYOSUmRKbA+EJfUtlvBbJRf/RfO6O/JB?=
+ =?us-ascii?Q?+D3otj7ERQ=3D=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f311ebdd-fcd6-49ee-4ec0-08df514da8e2
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 14:56:50.1928
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: niQMVIRNqUs8xfRMre6U/QaQWxOev/tUimKaVfl4uihM38lH7CjsrodNlXHdjcZPigPoctA+Ryc5EhslbguXXRqHcgnXtGudegYoZnRJTFA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR08MB666962
 
-On Thu, Dec 3, 2026 at 3:51=E2=80=AFPM Yige Jiang <yigejiang86@gmail.com> w=
-rote:
->
-> mt7621_pcie_parse_port() takes an exclusive reset control for each
-> root port. If pci_host_probe() fails, mt7621_pcie_probe() returns the
-> error from mt7621_pcie_register_host() without releasing the reset
-> controls for the ports on pcie->ports. A subsequent probe can then
-> fail to acquire those controls.
->
-> Use the existing remove_resets path on host registration failure to
-> release the controls and return the original error.
->
-> Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host controll=
-er driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-> ---
-> Changes in v2:
-> - Drop the change to the device tree parsing error path, as requested
->   by Sergio Paracuellos.
->
-> v1: https://lore.kernel.org/r/rc-b1-20261110-vc-184-61b6257957f3@gmail.co=
-m/
-> Review: https://lore.kernel.org/r/CAMhs-H_Yd4L9jyYvH+BJy5BDSPO8AQy6X5vFFa=
-R50eqS_UxAkw@mail.gmail.com/
->
->  drivers/pci/controller/pcie-mt7621.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
+AMD erratum #1146 leaves the DPC RP PIO SysError register of affected
+root ports in a state that escalates RP PIO errors to a System Error. On
+our Family 17h Models 00h-0Fh systems that ends in a data fabric sync
+flood. Patch 1 applies AMD's documented workaround to 1022:1453, the
+root port of those processors, where it was tested. Patch 2 extends it
+to 1022:1483, and is kept separate so it can be reverted on its own.
 
-Reviewed-by: Sergio Paracuellos <sergio.paracuellos@gmail.com>
+v3:
+- Drop the CPU family/model check. 1022:1453 only exists on Family 17h
+  Models 00h-0Fh, so the device ID already limits the quirk (Mario).
+- Add patch 2 for 1022:1483 (Mario). Its commit message records which
+  revision guides do and do not list #1146, and the quirk comment notes
+  the other parts that use 1022:1483 (David).
 
-Thanks,
-    Sergio Paracuellos
+v2: https://lore.kernel.org/r/20261202170954.148541-1-anthony.pighin@nokia.com
+v1: https://lore.kernel.org/r/20261201041109.2656367-1-anthony.pighin@nokia.com
+
+Anthony Pighin (2):
+  x86/PCI: Work around AMD erratum #1146 on Family 17h root ports
+  x86/PCI: Extend AMD erratum #1146 workaround to more root ports
+
+ arch/x86/pci/fixup.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+-- 
+2.43.0
+
