@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299496;
-	b=1TsTLxG982rmkEohp1Wfljr4nG6qnQWZ46k3mRcbVlcq18O+jQK9bvpRVxYmmPn888sU
-	 J4ymwpFoRzqmyUmvqsTsOfqnhCK96gbSjpzQHnvIUJCgimYxPRKi8igXlYkZtlkLiKJL/
-	 7pGXf6UqsFliSoon5O7miQ79wxxFAORb4Ta1G3R3LriBeSd9it5JX00KVdlUCjHFSFK2o
-	 B90NKzcu2rj4mUTIFArn8eY2vrW/9lkyuPamvonbutvOAymFS1kRCxuBa/7QB2OVVUZjA
-	 YTeiQoXE8plsAHEXq8x+qQM6Z3OQoshwqXc2HP62ZjmapvIlsGvHPUYj9lau5c581cA==
+	t=1796299502;
+	b=m6mlUvpJ5jOglzqe3Gd+CyM3f+AnoqFu/QOA7ejILTaE3RBMGvgH6ojeBeIbt+G+6Rhi
+	 E+WSOrFeAu1FNQEo41Eb+pPIdMd4ZpexeQ/Ju3ArG7Di4GDNJEf8g/22w1xNKv2G0+cvr
+	 c3H1yL5LFa6S8v/M49saBd88BKeKLJwlRsQDq4B4m7Xx5PmTDfYLobyaHn9AFrmbYrEMW
+	 xDNFlfFsOhn5+pvRNsc4qRH72aOa10jE3AhlU95SN0SZ3CwzarjAahvi4DZpSNGLwAa0B
+	 Wr4uquZEYTxzjE24tSpEgHn/oOq25XmfQjZGMo9wllYfKeqcths9NHDfZSaKblbJ/1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
-	b=3yA7DbAEzLp1Yp4xqJeKxxEKG77D9TUB88Be+cni65N/dD/1j42E+44PeWce5XGUMAeD
-	 iZWVHsruHlRgsdC5w5piX7i966lDAZUiKjyHTqv1407Ovc4BL7kl/7EHgWHRvKA7KQgkP
-	 LbPSAl8ftuWQcU+9FM5xJ4z2kGs1L4KP0PCjjFEGHf3nlYr4fudDIDKMHwM84C27gSaco
-	 8pb6nJv3WbGSn2/Y2sVVZbPGbNba6UUdO47jfR74hyf+OhaBKroIJXSYEz2WRazmRLW08
-	 XoVVA4LJVLy+tAsXQNeFOUZcCo+7Bku8JfvADkLjis5GwPBukadBbUXdC+Ovi55yx/g==
+	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
+	b=aUPylzYAVNHWFHQ0ukUCdgpf9wRbwWEpto5RPnpJA3sYRNQYbPazGYYGGzLThuv8Z0QQ
+	 qB+75+3Y9WfcTAyVWpiMQHCBdqNXU9615OOjcMKNlFEI/uFLWYzehOq5WGjDnrm95dLDV
+	 pAcCU+02Fd244+nN+uUnp+8MMfV5jjE0e7JJlBfwJV5BiQJq6/ejyO0p8xe21gZxAUqkr
+	 uJYVfbmvO1sQnnd8CZ8o5qk4R7nuCm4sZHmKJYKdOtNvzvGowXhcUmy6g8hZB1eLHBjEt
+	 toL5lCMNUJqXBmK7TOSAObrg94zNGnDto0QoaQI7jYW+usH3CXfUL5004+79Pd6yvhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNJeldgm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2n90U1A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B0B60A5BD5;
-	Thu,  3 Dec 2026 12:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA36606FD30;
+	Thu,  3 Dec 2026 12:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNJeldgm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C99B1F00898;
-	Thu,  3 Dec 2026 12:04:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2n90U1A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8D61F00893;
+	Thu,  3 Dec 2026 12:05:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299496;
-	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
+	s=k20260515; t=1796299502;
+	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GNJeldgmNw25QdfDljBkKL12FZaqLEqhxrgWNGf9yVmCRZw0bXPsYcMJhAeXZzawg
-	 uIEaU50UNTWTWBu6mWN8bSfbfSNdSf/tIViNyA34ySo+p14XWmSD4Iu7SyHUKBRBKs
-	 X1jptJB8XYerY6876vzvT0gyyOTMNQ48epDIuLTppHQBUeESg+jf+xLHpPGbKd6E9W
-	 /NUJ6gH602gEvtLLwsn1Yw33zGgIz8Ghwyqz7y1s4u0mgvDp72ztSjlVU5E31E8suw
-	 D/k4ciEtJ0903QT6b4ALuFB93lD9ZsUA3MC5+t69+6rTJnsZz3j/Vp9Qw8WnRXnnme
-	 h+24dwkZa5IjA==
+	b=C2n90U1AUiI/sEEZ27PzEDEVM+KRe+k/4ShjZebkJYAXcEPfiYKo5bPYDd2wZwFzm
+	 TRhih5m846lP8IBIFQFHm95/9xw0sifCciZ8BSu6HJMySqdtaUc9//kKJL8qHAJrJJ
+	 HV1XjlT8zjM1PH8ldCduyRJMPMmecQBiF/mKsG/Pt2+dNYcaWhzBIEA7jqex+s4ShU
+	 Q6/+iJA2D6gJkFUa45ASnMaN6xb7F2Mdgm1/x3VsU/YvZQWo0W1C9DxSBU55y9Y58f
+	 VXuJGgkyGunz2y93GP2IF833Lzwp0+zyzEOsES/SDQLYXekvm3C0CsqYpuzK3Cv2Xr
+	 KZmdnmf5QXIYg==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 14/33] cdx: Propagate DMA configuration errors
-Date: Thu,  3 Dec 2026 14:03:36 +0200
-Message-ID: <20261203-device-trust-core-v5-14-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 20/33] USB: Drain usbfs when a device is unregistered
+Date: Thu,  3 Dec 2026 14:03:42 +0200
+Message-ID: <20261203-device-trust-core-v5-20-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,32 +122,73 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-CDX reports successful DMA configuration when firmware setup defers or
-default-domain acquisition fails. Driver probing can then proceed without
-the required DMA setup or IOMMU ownership.
+Only the generic USB device driver tells usbfs that a device is gone.
+A device without that driver bound, such as one unbound through sysfs,
+is unplugged without any notification. usbdev_open() does not check for
+a driver, so a process can open such a device and sleep in poll() on its
+idle descriptor. The unplug never wakes it or sends its disconnect
+signal.
 
-Return the configuration result so driver core stops or defers probing
-instead of allowing a driver to use a rejected domain.
+Drain usbfs from usb_disconnect() before device_del(). The device is
+already marked as not attached, so no new user can open it. The later
+drain from the generic driver finds nothing left.
 
-Fixes: 2959ab247061 ("cdx: add the cdx bus driver")
+Fixes: 782da727b0d59 ("usbcore: make usb_generic a usb_device_driver")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/cdx/cdx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/core/devio.c | 4 ++--
+ drivers/usb/core/hub.c   | 3 +++
+ drivers/usb/core/usb.h   | 1 +
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/cdx/cdx.c b/drivers/cdx/cdx.c
-index a118a89a7779..0a030bf52269 100644
---- a/drivers/cdx/cdx.c
-+++ b/drivers/cdx/cdx.c
-@@ -367,7 +367,7 @@ static int cdx_dma_configure(struct device *dev)
- 			arch_teardown_dma_ops(dev);
+diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
+index 1491ba015bcd..a881f06361bf 100644
+--- a/drivers/usb/core/devio.c
++++ b/drivers/usb/core/devio.c
+@@ -2862,7 +2862,7 @@ const struct file_operations usbdev_file_operations = {
+ 	.release =	  usbdev_release,
+ };
+ 
+-static void usbdev_remove(struct usb_device *udev)
++void usbfs_notify_remove(struct usb_device *udev)
+ {
+ 	struct usb_dev_state *ps;
+ 
+@@ -2889,7 +2889,7 @@ static int usbdev_notify(struct notifier_block *self,
+ 	case USB_DEVICE_ADD:
+ 		break;
+ 	case USB_DEVICE_REMOVE:
+-		usbdev_remove(dev);
++		usbfs_notify_remove(dev);
+ 		break;
  	}
+ 	return NOTIFY_OK;
+diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+index 199d3f535a89..372bd6368cc9 100644
+--- a/drivers/usb/core/hub.c
++++ b/drivers/usb/core/hub.c
+@@ -2379,6 +2379,9 @@ void usb_disconnect(struct usb_device **pdev)
+ 	if (udev->usb4_link)
+ 		device_link_del(udev->usb4_link);
  
--	return 0;
-+	return ret;
- }
++	/* usbfs is otherwise notified only by a bound generic driver */
++	usbfs_notify_remove(udev);
++
+ 	/* Unregister the device.  The device driver is responsible
+ 	 * for de-configuring the device and invoking the remove-device
+ 	 * notifier chain (used by usbfs and possibly others).
+diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
+index 1b2de58fd6ce..cbee73183747 100644
+--- a/drivers/usb/core/usb.h
++++ b/drivers/usb/core/usb.h
+@@ -195,6 +195,7 @@ extern const struct file_operations usbdev_file_operations;
  
- static void cdx_dma_cleanup(struct device *dev)
+ extern int usb_devio_init(void);
+ extern void usb_devio_cleanup(void);
++void usbfs_notify_remove(struct usb_device *udev);
+ 
+ /*
+  * Firmware specific cookie identifying a port's location. '0' == no location
 
 -- 
 2.56.1
