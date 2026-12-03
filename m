@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299493;
-	b=pk879I8rgAgtYJvk4Ijj/KKnN8mIBIdEvPBnSbLDknowaPWpDFan7MY4rXcITgTi5CJI
-	 4Qzjm+yyH9LdsXW2rEx3PBEUQE2NqEUFo7ml0GhAqX8TuntH2c8gS1D5gDFi+EMKj4x26
-	 gurrVjheycWwdp4bY/H6Hwz6GGpjAe2iG5yJL6YcvKnIgvjP6Nzcs+2MW3iYabCxefj+p
-	 O5tmmr9TC2LWw8zTZ5WgGdRqsRx3XAxUb812N3JeHvYJt+mxoIhThuIWGGpLYqGkuMFMH
-	 sV60ZSvdbFwpBncgTsI5LTxZ13FNOsIS4beOpgg+L3YKwdytASJquS6dn7VOAV7PsZw==
+	t=1796299499;
+	b=fycG2f2YXolN05+FdUmAoyTv6zBA6uuaaudow/XQPFPFWf96fzkQdvloOvNf/i4RCQ3Q
+	 gU16O/x+3G59O3mtjiqGmnITgDOy3DaK5wgrUKMH7wFVaGnDObieBcgCaJx5QUZ14HF35
+	 fqkykpu+rKUTE6nv1qfwpVLYuXlwCshg5BW2jRD3oDIO4/D5vs52sL1u+IB3jqwk66ypu
+	 h7u0Y8UqdRIW2Hh69l9ZXtVP3m55ua8sn+NbNkoQACpW3ecz8Kh2eLy2AHvypqRTpYozK
+	 QWrSAF8EQRQYoPJs4C+CWQZ5soPAzQf6E0ZqPl/UX2B40dMlWRGDZw+Mymh+ZMtevqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
-	b=Phsn5wTXzMKyMm5avqWCGzPgCkVbVJhHr6jOdaCuNP89CImVqhxNZnxSw1HXZwDaOFeX
-	 aDWV0AqyVf3Je09zLvXldB/s9uFvjwW29H06NyoHPa5AHCd5KMqYZLndt56yzfFPiGlsg
-	 ZgsnahDU72vOEdji3bFtiVUtYsmJTxLtEEd+YAZE7hgoOzXsRYWm0g1HgsMLn3llj7E0W
-	 v5HOkgWemKzMMKNlQF47dEv1cz4/DzZV2RuBzg/FxS9tCIZPlrYN4YbrYxH7bSwPG5ody
-	 SClJ8iK5DC0mmdFEBE9wJB4bhdBf1m9ZhGmaHlVqRR4QgPYFEw5xwkqVIq1dwAD5YBQ==
+	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
+	b=YquwiqJWqU1kjlRNwBHU9WMeVGcL7FqW5ieK9XLtWT9XOYwBoVB26VJWVLmT9xV3Bbww
+	 vos5UiRUskiEIhQPKZxVlIlXk9YsUFGO5KL7MBwJUs8kPX0SYlyIRJWqFQ4BiXoDPawqk
+	 xfiO5OaSxkM+QG++jEoIT9xN9/7rxEuhl9zpnIzlV+lMbbrdaW3SaxBPUhDyeZKAvNhVD
+	 62YSq9GQtgLi/YASn7YK4IBvBc2rZNJprMhWFceuwOwtxaWNm4sfnziFADiOYNBQvOgjL
+	 bubR7aBG09XQ8DHsB4p9oLFD5/iMArXJ2A1JDLrom0kDkWWlt7vlTWJwSPkSPgkdLaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kytDZG8i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYgMv+zt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60679606E755;
-	Thu,  3 Dec 2026 12:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEED606FD01;
+	Thu,  3 Dec 2026 12:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kytDZG8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7428E1F00893;
-	Thu,  3 Dec 2026 12:04:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYgMv+zt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73C71F000C1;
+	Thu,  3 Dec 2026 12:04:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299493;
-	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
+	s=k20260515; t=1796299499;
+	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kytDZG8is0cVoSvmRhFKnvv81mfnnvXGmMAEsxKIhublsWlHnRK/U6pG8M1eyzCuE
-	 5a0ha+dz/q1bmjoABlM1MMjho6rDph8ScgC+xqSVWZU/jKASf8L/jm6X5e8AKz85xQ
-	 wXIysN+LsIACwkGAAKkstyxEOHx58QHVi9nJFXRKZdAKctHeW+P6IZ7De+KmRQcYYO
-	 kX2AbgkmDBAVD0gtUZUafWZ5Z1S4rRjBc9Rgeqo80bTXZRSccmvLn4BjYiPtN+wI4d
-	 c42IOwz3/bWlhuZTHbNupQOc4V0ZIUiTcXMs0eilszAYz1gF9Gpn3hML0NTIhuES8n
-	 x9BYLOjRruh1A==
+	b=SYgMv+ztJ4M79S+txnANgasr6bvLzH27F/WhDZ4L1l/yIM16CmsoALBaVTnivyC8i
+	 CTjyqsJMCePycgOPvwuBsJRl8YC386+aBUNcYQknnzM0ZECBJE70JeohyhXqoPPGOl
+	 khmd6y/rb80k5+HHGk5johmfBTVNIldFAlpapElB1J0YaBCrhXmo7HUGVJJZINRjzR
+	 kuobQhAGCCMRaI7bnKpxMXfandaB+o2/MqY8xlgFsdMWIkfWbzcVATGdDQUOrT29Rl
+	 eZess017OafykrLCNe6dmVJttZNr0PGXy29jzdkIlnVeHR7K0Ndit+TQzYHWpqGu5m
+	 c3RQEWcbxajyQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 17/33] Input: gameport - use the compatibility driver attachment API
-Date: Thu,  3 Dec 2026 14:03:39 +0200
-Message-ID: <20261203-device-trust-core-v5-17-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 18/33] Input: serio - use the compatibility driver attachment API
+Date: Thu,  3 Dec 2026 14:03:40 +0200
+Message-ID: <20261203-device-trust-core-v5-18-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,57 +122,72 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-Manual gameport binding calls the driver's connect callback without the
-device lock, allowing it to race with generic sysfs probing. Normal
-probing would run CONFIG_DEBUG_TEST_DRIVER_REMOVE under gameport_mutex;
-a disconnect callback that unregisters a child port would then deadlock
-trying to acquire the same mutex.
+Manual serio binding holds serio_mutex, but generic sysfs probing does
+not take that mutex. The two paths can race while updating driver state
+or cleaning up a failed probe.
 
-Use device_driver_attach_unrestricted() to centralize binding and failure
-cleanup without the debug removal cycle. Take the device lock with
-device_trylock() to serialize attachment with generic probing. Return
--EBUSY on contention because waiting while holding gameport_mutex could
-deadlock with probe cleanup that needs it.
+Use device_driver_attach_unrestricted() after the port ID check to
+centralize binding and cleanup. Acquire the device lock with
+device_trylock() to exclude generic probing, returning -EBUSY instead of
+waiting while holding serio_mutex. Map legacy -1 connect failures to
+-ENODEV in the probe callback so they are not reported as -EPERM, while
+preserving errors returned by the attachment helper.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/input/gameport/gameport.c | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+ drivers/input/serio/serio.c | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/input/gameport/gameport.c b/drivers/input/gameport/gameport.c
-index 9707b155bc94..88b1a3464bf3 100644
---- a/drivers/input/gameport/gameport.c
-+++ b/drivers/input/gameport/gameport.c
-@@ -216,24 +216,12 @@ static int gameport_bind_driver(struct gameport *gameport, struct gameport_drive
+diff --git a/drivers/input/serio/serio.c b/drivers/input/serio/serio.c
+index 54dd26249b02..f239217d7de4 100644
+--- a/drivers/input/serio/serio.c
++++ b/drivers/input/serio/serio.c
+@@ -83,26 +83,15 @@ static int serio_bind_driver(struct serio *serio, struct serio_driver *drv)
  {
  	int error;
  
--	gameport->dev.driver = &drv->driver;
--	if (drv->connect(gameport, drv)) {
--		gameport->dev.driver = NULL;
--		return -ENODEV;
--	}
-+	if (!device_trylock(&gameport->dev))
+-	if (serio_match_port(drv->id_table, serio)) {
++	if (!serio_match_port(drv->id_table, serio))
++		return 0;
+ 
+-		serio->dev.driver = &drv->driver;
+-		if (serio_connect_driver(serio, drv)) {
+-			serio->dev.driver = NULL;
+-			return -ENODEV;
+-		}
++	if (!device_trylock(&serio->dev))
 +		return -EBUSY;
  
--	error = device_bind_driver(&gameport->dev);
--	if (error) {
--		dev_warn(&gameport->dev,
--			 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
--			gameport->phys, gameport->name,
--			drv->description, error);
--		drv->disconnect(gameport);
--		gameport->dev.driver = NULL;
--		return error;
+-		error = device_bind_driver(&serio->dev);
+-		if (error) {
+-			dev_warn(&serio->dev,
+-				 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
+-				 serio->phys, serio->name,
+-				 drv->description, error);
+-			serio_disconnect_driver(serio);
+-			serio->dev.driver = NULL;
+-			return error;
+-		}
 -	}
--
 -	return 0;
-+	error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
-+	device_unlock(&gameport->dev);
++	error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
++	device_unlock(&serio->dev);
 +	return error;
  }
  
- static void gameport_find_driver(struct gameport *gameport)
+ static void serio_find_driver(struct serio *serio)
+@@ -744,8 +733,10 @@ static int serio_driver_probe(struct device *dev)
+ {
+ 	struct serio *serio = to_serio_port(dev);
+ 	struct serio_driver *drv = to_serio_driver(dev->driver);
++	int error;
+ 
+-	return serio_connect_driver(serio, drv);
++	error = serio_connect_driver(serio, drv);
++	return error == -1 ? -ENODEV : error;
+ }
+ 
+ static void serio_driver_remove(struct device *dev)
 
 -- 
 2.56.1
