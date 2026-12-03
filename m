@@ -1,15 +1,15 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.66
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.29
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796313320;
-	b=R9oqu9vHClndmzahsjS9SHmL5n7f2N8EKcB9vC2aQUEWteg3QNWfK2UmPgJqvEM0xX74
-	 MqcWS9CbaRupe2VzwAOQ9cjLqAmbLqAfER7fncIMtqjn40a7YP0W4ieWZaGGWrNP7X1yW
-	 LauUXkwNDm8e1ZZ9PDA7hBO2K6LCmD5+mYbgtELsPMrsDC6JQ6Je3TYlLe02DCI81Zidu
-	 QXiCFME9MX0MAUVKggfi034MdoG3e74yUnsNfTJhoiKtL5E1xc+pruuHb4Ff9mKwHGM02
-	 9yeuQ7bzXOcbLcahKck7eMZRV+luuE+HGNacyGnLhLA1duM9yoUTcNKyOiB+9paxpog==
+	t=1796313480;
+	b=dcf8OLRjtpd2/wKh1u0WR6CKKkEO2MM84wHe5pHvQAvCgonh7pdUv75WEC33CHNkHiiX
+	 DN0HJTmIda0s7xHEMXL9hwvJSRFEa5XpvlbPMJxJjJI4UR7J9kTUPXVpSLCY2eQ7b+zNH
+	 WfHCBsQPVoq+q1pPHJ8fMbnAW09e+wvmQVjgujpmx9dV3Ho2Z4Sq856RQbxwN5b7wvgnP
+	 1ncDUMyLAUjNK7xrSkfkz7tcp/ZA9B/BlbhXHR3vYmDFm8/pDjE6iVBZaD7LiBPvqc/Xg
+	 PZIqBE0gaiTXbe7mr1cFCQJiuuyoIcA+Wa8C7LVQqpPlcbn4RqYM5UW2PoHGjqR5Pjw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313480;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
@@ -24,86 +24,72 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XvLWKNI4svFrm36gJ4hwAp0FE3p/HSMuok8LJ4Gvl0s=;
-	b=TbMz6T8y2u1Gmyy+jVOUGEF8ywkvGZdrNKeQ3oyxoGd1OliOH03SnwDqnAN0hUSbeFKr
-	 UFN3ZDKGNoQkHLX4CRx1D/V2Y9Sxm38dM0nLEEO/xP65Pad39ETo0WuecbEAg7Bu+u+hR
-	 2SMoWr+LiZZGtxnsPIdCasbbfrg1tcraWmBFEBMDo8O5eMNXnEf0ZVy7SmK22OVnM3ck2
-	 TB7ehLUOHIkcrCGg00KF0uL1kKvv0A3qRTkEdq1f9tWFP233uR3ZFY07dzDS8G3FkojE5
-	 J8RwNTBqUo0qrn3C8sffJ5jbgfzi8PEAwVOHXIeLSk5eheY8wtL8KqohGYk6N2EmDFw==
+	bh=FoyQC3e4r2TZQcsaxQJTyNExFs/fs/SyKuONtPk1tN8=;
+	b=HBQxZ7KbYt71JNSELoNh8W5CdhoEjK26LGn0m9jUNAERJ9fW63xljijt9QkadeVyqG4t
+	 DBCkwSmAMEzHryHtZgN59u/8sPI6nnb0dBxu3VTb10hHJa5jluIVBp3Fqm5MJTrLVexRt
+	 fA28NRnQvp5OOPuCCfW6mSjrjE/afoVRhE4bAL5WzWT1Rjl9iD5uFjCziNdpoA2UW7F1V
+	 QsjHtBSrWDR2cG2z4EW8BGH7nbWJBp+7Y7HY0TjmtP/7hdDY1/gq8bHmCbJxYOnqbVbAz
+	 MKe0FY6CB3qkfGmLB/a56PJzfNq6nH+nVKRxKEK3CWbv6gvD2WfzPJSepqDAImpsfEQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p9gmokqY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.66
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012066.outbound.protection.outlook.com [52.101.48.66])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4VpdUAGd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.29
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013029.outbound.protection.outlook.com [40.93.196.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCFA606A322;
-	Thu,  3 Dec 2026 15:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CCFA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253B4606A322;
+	Thu,  3 Dec 2026 15:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 253B4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p9gmokqY
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4VpdUAGd
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l5bCxFuB6LJuapvnDhTxHs3SMR8I0lq8Zsr0UMSBq7uazGruRpjuHhG+/jYFPADWmsgLhiDSZxoicL8OLGkmvtAFP/31rBuo7IIPh++RX8zQ56eLcb0QFHVdVRa8nTaCXEkE4AZe1Akt9U8chQY+L28htXSeUHVKjvS/3tGGdZJudBs40hVCypN8U6r3mT3sP0iRju4zW38+Urfip3p0NIkldA91vu+guZsV0HjemFm9kIm2i+lGYq2138i876soqmWBoFplWAuSumNtjKOpLWdl7xU9UzKNO1iTYRhPYIQePY48hzTTUeyHONIUysuKBVprDeOk0rR7/ZIJH64JAg==
+ b=QxIe5IdzNDds1ZzSwkCKv784/1UBbmLuP/SnHFdCnZhvUIl1MwphwS+DMhbaoqyxAIsFJNoqOCmRSyHi4+OkGQGszEM3uUoB5+80v49OXWo8YQlrFSsqwPvdInNKSFzdeoKm0XbDI4uoHJ5U4skSlC7dY4FgUecCrXtnpvJEOCgnHYa8JTBpxtPuGGL91x7q29jIWDwzleMdCveS4TzMjFNEr8wYpHAm1DlI2DRFWY5GM0ZL91HlnhkNBmsvlmNvMjbp+h+xBoPgxnK0/17P8elMPHtwftEsums1BErW1tRVojsz13nTRsP/P7dRsGZoa5/Cg0pDcDZ0nGRth3jT/w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XvLWKNI4svFrm36gJ4hwAp0FE3p/HSMuok8LJ4Gvl0s=;
- b=mzYA6osu3L37W7YxlBFS2jSDWfqAW4iaUwGCm3goFnhnLaIMfAIR2pCAUMjWhmkkxEPeebfFMcxi0kgj6vhtgbT2lvCFzlitb91La8F9T+6wm8cuuND9uO3D+FOI7HtDeA5aj6jBcs28fj+sZO8KpAHSIayQG644RHOOCnFNezWiqQ0sTt6E75ySFXwJVwtAhtkKKAC7greF3lv0CoPpk0xPHceST2pQgs9m+JBVl+BY7bByidBopQixhH1LK+m3UCWb2OBIeopJN5j2NtznSE28kHPMVeZ0172kOXk2yzx2NTVH6i/F9vvHle4qBiponn0heD0AER3C7BVVOZRcSQ==
+ bh=FoyQC3e4r2TZQcsaxQJTyNExFs/fs/SyKuONtPk1tN8=;
+ b=Guv7B9GlfzTQ068/0na+v0m+Rn4GVcNHvQ2K5Iblf2o57qkxRElYKMJsUGqBVv9IpXy1B2AQLkW2Ig8hyOCYffOBqL/9gxpJVHPTbgxzQJA11Rx7ZZ06F7uvFebKKfNxcK8LF5JH5K1ZBcRc6ZLZSDiZO5YigoeJqYRQxZRJ5/9L66ezyLPmzwaDNBy3MlC1rrv1OaNlKPiXeDm1Em/jdigx2YwJ8h1BH5gpJlR87/6hc0YWLkzIG/7QKu/L7x8wXn+exzRPyYguE/LzMvJg+Xa7ZATn9TRXGdHMujqtaQINYRBavshWHaNswpc7kt8V1AMtkMCpAa3Dk0LWN533Lw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XvLWKNI4svFrm36gJ4hwAp0FE3p/HSMuok8LJ4Gvl0s=;
- b=p9gmokqYsVYJ3G9BGzkn2oYCzTd9+G+GYAuQcU2QMbF8wWuDt4ADMvNta6J8K2FxVKJfsChPsdhRzs3UU35v8TWA5EH2GfkUauI/g4MeL5yksjvX9xXZaGZDAWXL8buqFP6lQC53w62RIDGxgKpZ1UNXccciEKtXk9A42RkvljU/C+drOi2a9cdMetY70vvfhGECs978OIOd7baNfR08+7AUIl6wT+NGmhhp9H+ke/p1z11LEF1QFYqG8yGd5Qq0uXE3GO5hzm+mFnSTUI1rzANeesVrKtOwKaOaxlWd6o3RrOJCNmgXwMA+hNnk5YpPrrEEcXM+JLojDdAEXKmmEQ==
+ bh=FoyQC3e4r2TZQcsaxQJTyNExFs/fs/SyKuONtPk1tN8=;
+ b=4VpdUAGdiVBVOGzjNbrV8s1zFloGYakNeG5+xUqkevFPWcUoRM3Rpjxf2inum3b2hY8yx/rREYdcLYEwrsuFq6WFJZV738sim1QAuWfBxa/gQjeNqGkb/Sv1tRLbnAb6TwP4lBYbJ3naVPTdawtCHbjD0jcDt9BbrX/A83og1Pg=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
- by IA1PR12MB6387.namprd12.prod.outlook.com (2603:10b6:208:389::7) with
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from IA4PR12MB9809.namprd12.prod.outlook.com (2603:10b6:208:54f::19)
+ by SA1PR12MB6776.namprd12.prod.outlook.com (2603:10b6:806:25b::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 15:55:11 +0000
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 15:55:10 +0000
-Message-ID: <f0e42d5c-b227-4015-bfe7-a9a5612e9670@nvidia.com>
-Date: Thu, 3 Dec 2026 10:55:04 -0500
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 15:57:53 +0000
+Received: from IA4PR12MB9809.namprd12.prod.outlook.com
+ ([fe80::7ed4:b317:635:cbe9]) by IA4PR12MB9809.namprd12.prod.outlook.com
+ ([fe80::7ed4:b317:635:cbe9%6]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 15:57:52 +0000
+Message-ID: <fad2f3db-c5d3-4209-b273-6feae3fb7938@amd.com>
+Date: Thu, 3 Dec 2026 07:57:51 -0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
-To: Gary Guo <gary@garyguo.net>, dakr@kernel.org, acourbot@nvidia.com,
- kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
- nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: Zhi Wang <zhiw@nvidia.com>, alex@shazbot.org, jgg@nvidia.com,
- yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com,
- airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
- boqun.feng@gmail.com, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com,
- smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com,
- aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
- linux-kernel@vger.kernel.org, zhiwang@kernel.org, boqun@kernel.org,
- daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev,
- jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org,
- dri-devel@lists.freedesktop.org, peter@colberg.org,
- "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
- Lorenzo Stoakes <ljs@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-2-xinmengs@nvidia.com>
- <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+Subject: Re: [PATCH RFC 0/3] PCI: Allow a device more time for its link to
+ return after a reset
+To: Lukas Wunner <lukas@wunner.de>, Brett Creeley <brett.creeley@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, "Nikhil P. Rao" <nikhil.rao@amd.com>
+References: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
+ <axEsGQFPAB64sahC@wunner.de>
+From: Eric Joyner <eric.joyner@amd.com>
 Content-Language: en-US
-From: Simon Song <xinmengs@nvidia.com>
-In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+In-Reply-To: <axEsGQFPAB64sahC@wunner.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DS7P220CA0102.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:8:25d::10) To CY5PR12MB6549.namprd12.prod.outlook.com
- (2603:10b6:930:43::6)
+X-ClientProxiedBy: MW4PR03CA0130.namprd03.prod.outlook.com
+ (2603:10b6:303:8c::15) To IA4PR12MB9809.namprd12.prod.outlook.com
+ (2603:10b6:208:54f::19)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -114,272 +100,83 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|IA1PR12MB6387:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6dec2af4-a015-4c4f-3a39-08df5155cebd
+X-MS-TrafficTypeDiagnostic: IA4PR12MB9809:EE_|SA1PR12MB6776:EE_
+X-MS-Office365-Filtering-Correlation-Id: 56aacfbc-c952-4a2a-1210-08df51563034
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|261026121527099003|10067099003|56012099006|11063799006|5023799004|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|22082099003|18002099003|4143699003|6133799003;
+	BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261022105027099003;
 X-Microsoft-Antispam-Message-Info:
-	mgsK19cTMHH+g1nAvihxZYKRLckOC2r6Pv9aOxXt3votMaBuR1h8YMIV9v2v8AcF+vgi3e6I0qdotxr/P4FVV71X65THh0rlLQDHcVuECKU/usBlEAG0LKYUSsafg6+/HBtUPcPQObt/qF4gTG3WhwtDsSUdRqyQw8e9DUo8mJQukbQGq1T3QYMb5g8wSaIQZXHELEe42u/dCqruLfAWynm0e9Gd/tYFy9ZkHGcelaV6Yp5o5ZB/BYyByvKK7rmt/Wh44dkpXGQlR1V6wC565Z2kVIyCeGKfWUyawxRxbl7Al/zBl//4d1f4eQb/AKepmtIv8ZZ35hFdHkKtZeLhl3m9bjXQA/YLWcw+FHwxEYus0beXuX46I3EkaXWjff1gmj/zwdqnt5/ABP280ZmSYtmcbTsjtI+l7PiLBM6RhEEZ2UEKBpzm1y7P7eGSJZz+WXnCvkHIdR/uTn1qy+4GI7m3vtp5V3XZ3dSdgvp4eFJuXHMISwtpFlT7iZE43IQjW72t09osJvyxE+kA3czVO/qxGhyutr9OI7aQ8x7Rr3dryn2xV2jkzkScjFzCGDJ6TiNy4BAkUtHn817nWFXXebESt1l9dFWtPQU6OUKJtqDVJDH4RJ3QC1VQ22B/heoNha8+wRsKVbvVt3iUeax+WA==
+	PyLWBrWvmP9B1CGKYp8U+bokdo3QxgKQHDJpPJk9d086m5a6758l+PvM1+h5UrvTg5QDMFw0KHRyZ36uzOT0tuUiUaU5aomOYlFPUIxRWkxToe735oPgbJqeiUeHnpuI97WO+vEfIFY+MXTdIc7sEd++CHQ0nFZTQMJ/OO4xd/NsY8Xm4cFAv40URJIoJtsvXV+avE40iU5kwV0aoDEvxxTovHCZNMKESN3Spnfh1RffC4juli6xlwFqKu/NYxthQjZVx9z66Ahtev/bHQoD2Iqrm8quX1qZKgcsfpmAnW7b/6JQnPfJp6fu0sGilA+JkWb46jeSKIXbfviggAnJoSBuFf0b9lQwvYefDziZP/HCfMd1H1GXrYf6UoEWuwjKdF6qyfnThsmNh1Cc65teSuXj4pX6I5LKg7bC49kvFl7xcB3eUZLvdLqyzxAThn9+bSEoOusQAhnrzRP1NW2nnCG0zsCaebU3c/NMZQVdFe9NL2FFwjM0YQLgzh9T8jeuVoJS9XR7Os4a9hqBJmAFiSr/ZBnCJdaIteMeq0dw3Lt5I7xVL0XPG/fD++1MiZC+NaiXE9rBmPD8Q8gmdVPbnROrTGHIb7h57LAtRpwahFOeXcykYZrhmF8xlPNIBvTUxP85jRDCtkUm2tc39yOeQ28dytFF6cj5LoG3t+/YiXY=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6549.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(261026121527099003)(10067099003)(56012099006)(11063799006)(5023799004)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB9809.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UkdSUWt6cFczUVpFN2JEaE5RazFNTkoxWU5mQjJMQTBRSDYzaHducnBUWENt?=
- =?utf-8?B?R1p4SmkrNUJnTWVFWmszakx4ZHpvVG5nMDlIR3V6aU1zd29vRUcvMDVsMHk3?=
- =?utf-8?B?a3JHZzZkd3lZK3BiQkJKWm0yMDJ1UTdzV3hOVUNKb3pGaUVWVVd0QVhJZ0xt?=
- =?utf-8?B?QU9KaE5xdmcxdXNpcGIwSFZrYXZ2TDVnZ0hSU1ZWWU9QYnRzanhtV3FldFNp?=
- =?utf-8?B?Z0p2R1FDLzRqNWc4QlVJMldaK01hS3Q2VEFncElKdmRaeXJrWXU4bG5oWW9h?=
- =?utf-8?B?Ym5TeXdiSFg1TW5CemlqelJNbXpSNkozUGdWYWJlTGNpaEszQnZvR2NlTUwr?=
- =?utf-8?B?d3JrV2FTTHZvUXp0eFhYem40SlZnWHVwTUlSYlZIakNVWmZ3d1lRTUxRMmNN?=
- =?utf-8?B?dHJSZGxsK01qZ2RHT3lraVVBYXlkUEMxa2pPeVlrYmhRTDR5UHM0UmZsdDN0?=
- =?utf-8?B?eC94OGkwMVNjTXN5TG9xdjF4N1VMazh4YjhkU3FDUU1GNHgzSkhpY0x6SWh6?=
- =?utf-8?B?WUNQaVVjT2k5U1pVVTdxNzl5RGU4N1krU3NTRERiSGE5dGZpQmdia1plYlhJ?=
- =?utf-8?B?WHNVQVlsV2FsSlluTncwOVVrQ2RKaWFJVFR5SEdMSC90SGJhOVRrV2g4dVZm?=
- =?utf-8?B?RFpRTnJyeWE3L256ZVRpOFhZaSsxZlJMano1OGs1MlN0YTRJM2tEbnFkNDhX?=
- =?utf-8?B?aWVZQm9aQVFjRzJNS01GcVBHMnZ4NVZMaUxmMXU4ODdrem5nQWt3dms2QldV?=
- =?utf-8?B?V3JacUN6Nk5XOHppNWdBZVVCcHlRSXBJb0ttcndrcTdoalRxU3BnZ0pDWUIx?=
- =?utf-8?B?SXJzMHVzZnJtVHZDS2hkK0ZqeUkvRlZjb1VlK2Q0QzFpYnZJck9KRlM2SVNL?=
- =?utf-8?B?Y2svVG5xOVRJZzdHT2pnbFRrNkVJVkZiSk5SUnNPZ254bXBUOUpEeUhrR1VR?=
- =?utf-8?B?dG5PM1h0OTRoNGYzSXBycjFtQUJ5bHN0Y3VsOWF2L1ZNRTZoOWNaWHVYK0VO?=
- =?utf-8?B?bGhzMUVkUmcrVVFKZENjYUFSSzlGcmFCK1psZWJjODlKdGJXZ0U3djdVVlZm?=
- =?utf-8?B?eDN2eHVLMUpjRzRUbWM0MmZLSnROYjMxVHNDV0pQM2Ryd2xoVmlhVE1hYlZo?=
- =?utf-8?B?ZVlOMWl3Ym1uSmVpSU9RNDM3OXViYW9ZUzdrY2N5QU8yN1VzU1E0Z2liRlQx?=
- =?utf-8?B?Sy9wRUV2Vjh5YUVjbTJ1ZDAzL2JYa3ltdU91TjgyVXRaYkN6aTlyR2R3dmox?=
- =?utf-8?B?QURpblB6cWVGbVk2R1pqRVU0VnlnclJNOGdmY1lIbkhRU3ZjeStxRGJoMDg4?=
- =?utf-8?B?eHJxOVFORjY0NG9KS1ZRTXZ4VDc4VjI2RjNFMGR0bFhEQ2tLcmpjRGpubnVs?=
- =?utf-8?B?VVZNZUZaeE9JbVJtWEV4dnV2V2ZFLzhFM1o5d3VieFdPd1NmUHpFQ0lvU3cz?=
- =?utf-8?B?cVp2MlA0N3VxdjlUU216WGlVZDh6SDM0eHg4ZzEwUzZJTTJMcGVsY2xHd3lv?=
- =?utf-8?B?VjVmQlQ5MDVLZnRnR25xTWxxeWl4UVlwVGNvRTRvVXlXT1NGcGlza1R4RWdq?=
- =?utf-8?B?Nmw0UmN4WkE5MTNsNzZkUTkxWEtVNEJnYlEvc1kvWlFuaDJzSzgyTVpac0tz?=
- =?utf-8?B?Ti9adFBBcXhscmpQdjNJeXlPSmVMak96K1h0TS9FRGpKYVpWYmJ3NngxUlJV?=
- =?utf-8?B?cWNEOXlaTitibjRSTTZQa0JuV0d4VHU3aXVBQlVObFNtRzBBSEsrclU4NzMz?=
- =?utf-8?B?U25uTEV6WUV6bFBiZzg2SFR2dG1mNm1yalo4Qm8yUnQxYXg2Umdxc25xNnRj?=
- =?utf-8?B?MnFVdGRXY2VQY2xlMVMwWFg1LzJUaFZPZzhYb0tkTlcvS1diaGovQWpZSnBJ?=
- =?utf-8?B?ZDhSQlBaa3FwSlFDblhPTzNYeThHNzZxM1E4Q2IvN2JXM0sxWFhUOEpCcVBM?=
- =?utf-8?B?bDlkaUhlb2ZYNGhqVlc3VUZvUkhvanhxSkROalFyZEs0WHROem5UNmNlSTll?=
- =?utf-8?B?dDBoZ29XNit1WVpscU04NFlFWG5EN0RZSG1ISVFvTTliVjdacVBUL204K05j?=
- =?utf-8?B?S0YxVEdzT3AvSVBVUndBZ3kyRUM1RUlwZjVYY0NScURyYjNQOE5CUzBRTHF5?=
- =?utf-8?B?cTk5UXpxM2NtVnQwUnpkMC84bkRhbFFFQ1Y0L09TR1JiL0srSWJMSHJlcUJp?=
- =?utf-8?B?VGR0Wk5pbEpKK1NheVEyZ01pY1JsTkJVVlVmL1Z0d052RTlIeUtTdVZGdWJn?=
- =?utf-8?B?K0NaZ1JWclVaYldGT0xMQkxWeXRhaDRuRDJPUDNRWHp1Q3I4dkcyTzFHcmhx?=
- =?utf-8?B?TVREbnlFY29xZ1BETndBMHZYVEM1V0s1Mlp6QjVFWXFaaEk3VTM4QT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6dec2af4-a015-4c4f-3a39-08df5155cebd
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
+	=?utf-8?B?RUFoYlhMTDVkRVVTbElLeFduY2p1OXVBZE5uZG5NVHR4VGdBSVIwWmlHMVFv?=
+ =?utf-8?B?Q2UrbFZnSHM3U3hwOVRIeUZmR1lGYVhyWkR3bkxoK2d6VDZXMENFcjViUy80?=
+ =?utf-8?B?Z0RIMWh0TTdrK1phcWNNUlVKNkp4emVvS1BBUWNScWNKdUN4d1QzR21veDRl?=
+ =?utf-8?B?amhJdS9WaUFrd3JpV1AyZUZxdjRPZElDcGgvWWtpaWxtVUhLckp4czhHRjdk?=
+ =?utf-8?B?blNqQzdMTDY3SDNpcElKd1RSZFk3bGZkSUZIZUVKazVKanhqTDRxN3BMMGVX?=
+ =?utf-8?B?ZVRKYlpLYm1ma2Q1WE9hV2ZGTzNWV2s5Ky9DWHBzSkkxK2FDaDN6VVZ0TFBM?=
+ =?utf-8?B?NlNlMjJxbFV0UEFjbzlGUTdacXh1QmtwMUtGL2JGTVFOdnFLY0lTcmRWalFH?=
+ =?utf-8?B?M3RNdzI1cGkzZXp6R2JEem9nZEZEQWRPVjhibGVSZldoalcrcHRZT2pVS3ZI?=
+ =?utf-8?B?ZmNhUktLaFIzWThYZ2xCUTVueXdPZzlNbmJKQTZ6cUo3ajREYzc1aXlWdDg0?=
+ =?utf-8?B?ZGJqK2hvMlQ0bWFQOERiR25Sd2tpcjg5MlpLR0RiZ0g3NnhEb3lMOXNFYXZE?=
+ =?utf-8?B?cnllWmlHVmpFZzVla0NkTEsxRDQrc2ZkTDBKT2FpZnB1NkdyaGU2WlVNUG9h?=
+ =?utf-8?B?dkVDWmJQdjMwOStQSTZoN1JNSzY0TnF2WHR3bDYwalVKN0JWR0RoaDczR0Rj?=
+ =?utf-8?B?ZWxXZGN1SEM0azZ2YUJEMUZRNTNERjlTZUZjRmwrZG85bkhMeTJ1Rzk5R0Y3?=
+ =?utf-8?B?VzlYaTJ5bjRnZk1jZHJ2NkNZcDJabm0xeWFlUzV6S2xsVk9SK2lFSXR3ZDF1?=
+ =?utf-8?B?VVFyUDduRXpvWWNubWVlWldxVmIzTDZaakJFanNnQkpjQ0xEa0o5TXpDYTBQ?=
+ =?utf-8?B?TVVaNjhUUW9YUTZEWVBGamJ6N3RNRTRpRnlzTlpBU1JTRU5VZ2EyS1VsWnBI?=
+ =?utf-8?B?amd0ZUdpSkt0ZVhLNWRLQTVud25nNmY5SWJYN0xtcGRVWXBHci82NmVsemxW?=
+ =?utf-8?B?MVU5UWhGZW95N01GWW1ac2xWYVJHaUQvcTZodUFyQzlCWGpKbzZrWExJcHo4?=
+ =?utf-8?B?eFIxTkZEc2VpbkJVbFY2Z0JXRVR0bHB2eWdVZFNIUUZXTjBqWlQydnl5SmhH?=
+ =?utf-8?B?V3c3Z3Nvajlpb2M1QkY2QXI4YzVXS2dnYjJuTklhaE84bm4yN0pWNkhFanNL?=
+ =?utf-8?B?bVZIZittUzlMWFQvaGRIalBIZU5Xd2FibUUrQURqU0FFQzM0ZW1nZXZCL1h4?=
+ =?utf-8?B?YzZsY0p6U2llMHU0N0RJalBhZkpUcDlXMHlnc3EvOGJFeGl0c1pVcEFJenV4?=
+ =?utf-8?B?MEkrKzlmaDdralRmMWlkK3VmNG5qT1VyV1lieEg2TjUybGQ3T1IzWTZsS2oz?=
+ =?utf-8?B?UXBJQlVoUkR4WE5KK0dvNjU3ZllONi9vdEg0a0FQUk96Yjk1VjQ3VkFDS0ts?=
+ =?utf-8?B?d1VpUVREOE5DenlsUDg1VG4vRmx0dEFyNDYxaWxsYWR4VWpKWXptQXUwbG9E?=
+ =?utf-8?B?VzcwRjVTRXJWNG1jb2hWek9oZVVrcHp0eXpXOXFZUVZCN1hhSmhYNWF5MTVm?=
+ =?utf-8?B?Zll0QWtJdDJFU0t5MmQxcVVKZzI2bUprYW9hWHQ2VWMwOEJmVWZDdithWVMz?=
+ =?utf-8?B?bmJLN3EzdzRQVlAvbDdRZFNSMC92MXBuU0ZNa1RGOTNCOThNMlEvakVFdWRp?=
+ =?utf-8?B?VUFHOERQMGpaUUhlL0VyQlZnSE0reXppc1ZxWUUza0huUWRHMzJXOTVuV0Z3?=
+ =?utf-8?B?QkcyQy96K1k2YklOT0RKaHl3TkV4MEdvUmFPWkREK2hSTWE5RFFzV1lEbVNF?=
+ =?utf-8?B?L3BReWxhLzF5dFFtbnRwNjJTeW9RNTJRMXAyaldhNUlVMC9HbmxEZnViT01V?=
+ =?utf-8?B?OWovWFl5bWNPVFY4L1lnZzdCT29KamNEUDhKWmdpVkI3Qnd0dEQ5dkVMUjdn?=
+ =?utf-8?B?R05CQitGaEV3c0Erd3JRRDA5UkNhMlEwclFGSk9ReXU0aThacWdhZytROUcr?=
+ =?utf-8?B?NG5ZT0R0SE9IaHNZaDVVVVhtSnBkZi9FSHZ0TzRzOUFqK1h1Q0JoWDUzN1lX?=
+ =?utf-8?B?Ri9KcjNEbzNqOXh0MWc4NjFBa2U4blVqNmdMQkZoQWFjWjRld2ZyazdJZm42?=
+ =?utf-8?B?REJXQ2dhOE9mT3lDRXJQaWw1V1RpSVoza1BoWlF3K0puRUdEUXFDU2gwL1Bv?=
+ =?utf-8?B?bXRjakk4NHZPS1VVYVF5MmF3YVNybEtaeDQways2dTFnUzFQZlZtUkdVRjRN?=
+ =?utf-8?B?dlJ3VHkzWVorTHNqcjd3RkY5UzVXd1BaQVB1SGo0VEI4OStWY2wreUJxWjFL?=
+ =?utf-8?Q?g/Qf+8OLc/HHTsHUeg?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 56aacfbc-c952-4a2a-1210-08df51563034
+X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB9809.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:55:09.7580
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:57:52.8904
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y1PcYG2mJL3NVJOcxbaUFUQBelk0z52sPYW/yGvLCs9WX6LXvfCKvE0keVfzdB+ICXAEyrDR9z8fwmfNdtbX2w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6387
+X-MS-Exchange-CrossTenant-UserPrincipalName: odkAGBkwYhPYpV4IHAjWzwMpcV/xsVm4NWsWZ7tmaB+Zj1gZRomVfftP903V7K6Y
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6776
 
-On 12/2/2026 10:58 AM, Gary Guo wrote:
-...
->> +//! Virtual Function I/O (VFIO) devices and callback data.
->> +//!
->> +//! `DeviceBase` combines a C VFIO device structure with the data its callbacks use.
->> +//! [`Device`] is an alias of it for `struct vfio_device`.
+On 12/3/2026 12:45 AM, Lukas Wunner wrote:
+> I'm wondering if it would be possible to detect in the driver's
+> ->error_detected() callback that the card is undergoing a power cycle,
+> wait 12 sec if so, then when dpc_reset_link() brings the port out of
+> containment, the link comes back quicker?  Maybe the ->error_detected()
+> callback has a way to talk to some OOB management controller on the card
+> to detect a power cycle?
 > 
-> `DeviceBase` is mentioned here in public-facing documentation while the type
-> itself is hidden.
+> Thanks,
 > 
-Good catch, I will describe Device directly and no longer names DeviceBase
->> +//!
->> +//! C header: [`include/linux/vfio.h`](srctree/include/linux/vfio.h)
->> +
->> +use crate::{
->> +    bindings,
->> +    prelude::*,
->> +    sync::aref::AlwaysRefCounted,
->> +    types::{
->> +        ForeignOwnable,
->> +        NotThreadSafe,
->> +        Opaque, //
->> +    },
->> +    uaccess::{
->> +        UserPtr,
->> +        UserSlice, //
->> +    }, //
->> +};
->> +use core::{
->> +    cell::UnsafeCell,
->> +    marker::PhantomData,
->> +    ops::Range,
->> +    ptr::NonNull, //
->> +};
->> +
->> +/// Reset the VFIO device.
->> +pub const DEVICE_RESET: u32 = bindings::VFIO_DEVICE_RESET;
->> +
->> +/// The context in which a VFIO device reference is valid.
->> +///
->> +/// Callback views can only be borrowed from the corresponding VFIO trampoline.
->> +/// They cannot be refcounted or shared across threads.
->> +pub trait DeviceContext: private::Sealed {}
->> +
->> +/// A callback context in which VFIO keeps the device open.
->> +///
->> +/// Registration data and open data are available throughout such a callback.
->> +pub trait IoContext: DeviceContext {}
->> +
->> +/// An ordinary device reference, without callback-specific operations.
->> +pub struct Normal;
->> +
->> +/// The device is undergoing its exclusive first-open callback.
->> +pub struct Open;
->> +
->> +/// The device is borrowed for a VFIO ioctl callback on the current thread.
->> +pub struct Ioctl;
->> +
->> +/// The device is borrowed for a VFIO read callback on the current thread.
->> +pub struct Read;
->> +
->> +/// The device is borrowed for a VFIO write callback on the current thread.
->> +pub struct Write;
->> +
->> +/// The device is borrowed for a VFIO mmap callback on the current thread.
->> +pub struct Mmap;
->> +
->> +/// The device is borrowed for a VFIO region-info callback on the current thread.
->> +pub struct GetRegionInfo;
-> 
-> That's a lot of type states. It looks like all of these are only used to ensure
-> only corresponding vfio_pci_core callbacks can be delegated to. Are these really
-> needed for soundness? I can understand that the `Open` one might be needed, but
-> the rest might be mergeable?
-> 
-As Danilo wrote, they're not needed for soundness, but to limit a callback to its own core function:
-for example, core_write() cannot be called from read()
+> Lukas
 
-...
->> +#[expect(dead_code)]
->> +impl<Raw, T: Operations> DeviceBase<Raw, T, Open> {
->> +    /// Creates the open data from the registration data.
->> +    ///
->> +    /// The [`Open`] context guarantees an exclusive first open of a registered device, whose
->> +    /// registration data remains valid until the last close.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// - No open data may exist.
->> +    /// - The caller chooses `'a` and `'reg`; this function cannot tie either to the time the
->> +    ///   data is valid. `init` must therefore use the registration data parametrically, as a
->> +    ///   function generic over its lifetimes does: nothing borrowed from it may escape, other
->> +    ///   than into the returned open data.
->> +    /// - `init` must not capture references that are only valid for the callback and store
->> +    ///   them in the open data, which outlives the callback.
->> +    /// - The open data must be destroyed with [`DeviceBase::close`] at the last close.
->> +    unsafe fn open<'a, 'reg: 'a, I>(
->> +        &'a self,
->> +        init: impl FnOnce(&'a T::RegistrationData<'reg>) -> I,
->> +    ) -> Result
->> +    where
->> +        I: PinInit<T::OpenData<'a, 'reg>, Error>,
-> 
-> `Device<Open>` can escape into `T::OpenData` and break the invariants. You need
-> to change `pci::Operations::open_device` to give `dev` an anonymous lifetime.
-> 
-will make this change as your suggestion in patch 3
+Unfortunately, no, there's no way to do this; the driver cannot talk to the OOB
+management controller directly. That would've made this problem so much easier
+to solve. :p
 
->> +    {
->> +        // SAFETY: By the type invariants, an `Open` reference only exists for a registered
->> +        // device, which has published registration data that nothing changes anymore. The
->> +        // data remains valid until the last close.
->> +        let reg_data = unsafe { *self.data.reg_data.get() }
->> +            .expect("VFIO registration data is expected to be published.");
->> +        // SAFETY: By the same reasoning above, the registration data is valid; only its
->> +        // lifetime is named here.
->> +        let reg_data = unsafe { reg_data.cast::<T::RegistrationData<'reg>>().as_ref() };
->> +
->> +        // Allocate before calling the driver so allocation failure cannot follow open.
->> +        let data = KBox::pin_init(pin_init::pin_init_scope(|| Ok(init(reg_data))), GFP_KERNEL)?;
->> +        // The stored type only differs in lifetimes, which do not affect the layout.
->> +        let raw = data.into_foreign().cast::<T::OpenData<'static, 'static>>();
->> +        // SAFETY: The first open is exclusive, and no I/O callback runs before it returns.
->> +        // INVARIANT: The allocation is pinned and owned by the slot until `close()`.
->> +        unsafe { *self.data.open_data.get() = NonNull::new(raw) };
->> +        Ok(())
->> +    }
->> +}
->> +
->> +#[expect(dead_code)]
->> +impl<Raw, T: Operations, Ctx: IoContext> DeviceBase<Raw, T, Ctx> {
->> +    /// Returns the registration data and the open data, for an I/O callback.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// The data is named with the placeholder lifetime `'static`, which is not the time the
->> +    /// data is valid. The caller must use both parametrically, as a function generic over
->> +    /// their lifetimes does: nothing borrowed from them may outlive the callback, and nothing
->> +    /// borrowed for the callback may be stored in them.
->> +    unsafe fn callback_data(
->> +        &self,
->> +    ) -> (
->> +        &T::RegistrationData<'static>,
->> +        Pin<&T::OpenData<'static, 'static>>,
->> +    ) {
->> +        // SAFETY: By the type invariants, an `IoContext` reference only exists during an I/O
->> +        // callback on an open, registered device. VFIO excludes the last close and
->> +        // unregistration for its duration, so by the type invariants of `CallbackData` both
->> +        // slots hold valid data that nothing changes, and the open data is pinned.
->> +        let reg_data = unsafe { *self.data.reg_data.get() }
->> +            .expect("VFIO registration data is expected to be published.");
->> +        // SAFETY: By the same reasoning above, nothing changes the open data slot.
->> +        let open_data = unsafe { *self.data.open_data.get() }
->> +            .expect("VFIO OpenData is expected to be populated.");
->> +        // SAFETY: By the same reasoning above, the registration data is valid for this callback.
->> +        let reg_data = unsafe { reg_data.as_ref() };
->> +        // SAFETY: By the same reasoning above, the open data is valid for this callback.
->> +        let open_data = unsafe { open_data.as_ref() };
->> +        // SAFETY: By the same reasoning above, the open data is pinned until the last close.
->> +        (reg_data, unsafe { Pin::new_unchecked(open_data) })
->> +    }
->> +}
->> +
->> +// SAFETY: VFIO uses the embedded class device's refcount to own the full allocation.
->> +unsafe impl<Raw, T: Operations> AlwaysRefCounted for DeviceBase<Raw, T> {
->> +    fn inc_ref(&self) {
->> +        // SAFETY: A shared reference keeps the initialized VFIO device alive.
->> +        unsafe { bindings::get_device(&raw mut (*self.as_raw_vfio()).device) };
->> +    }
->> +
->> +    unsafe fn dec_ref(obj: NonNull<Self>) {
->> +        // By the type invariants, `Raw` begins with its `vfio_device`, and `raw` is the first
->> +        // field of `Self`.
->> +        let vdev = obj.as_ptr().cast::<bindings::vfio_device>();
->> +        // SAFETY: The caller owns the VFIO reference being released.
->> +        unsafe { bindings::put_device(&raw mut (*vdev).device) };
->> +    }
->> +}
->> +
->> +// SAFETY: VFIO serializes open/close transitions, and callback data is `Send + Sync`.
->> +unsafe impl<Raw, T: Operations> Send for DeviceBase<Raw, T> {}
->> +
->> +// SAFETY: Shared access only changes the embedded class device's reference count. I/O callbacks
->> +// share `Sync` data; VFIO excludes them from mutations of `open_data` during first open and
->> +// last close, and registration data follows the registration lifetime. Mutable C state is
->> +// managed by the VFIO core.
->> +unsafe impl<Raw, T: Operations> Sync for DeviceBase<Raw, T> {}
->> +
->> +/// Capability buffer supplied by VFIO for a region-info callback.
->> +pub struct InfoCap<'a> {
->> +    #[expect(dead_code)]
->> +    raw: &'a mut bindings::vfio_info_cap,
->> +}
-> 
-> Any reason that this isn't
-> 
->     #[repr(transparent)
->     pub struct InfoCap {
->         raw: Opaque<bindings::vfio_info_cap>,
->     }
-> 
-> ?
-> 
-good catch, will include in next respin
-
-
+- Eric
