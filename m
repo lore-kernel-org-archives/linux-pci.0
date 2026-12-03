@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322416;
-	b=G4bCyyoU0sF/cZ6fRoiF/0UK002ebNuE85SDMMOKoqfRIvd2O7npiayFwtbJ2saUYq77
-	 nBrrz/ynwqSpjHzA3PlKLpkQ+p7XMoUiOFm/z9uCFNclrzZhBQoK4BXwOzSsvyT8a8B3B
-	 uQg0t8Ot6L5C2CX0DYjwjPAQmxPZ9agBE/Xq4wjCc3qAzb/ej50JytQ/QWJNtpnVxC5i9
-	 pndemh9XKMEt8OxDY5KaDsun9yABe3Gjn1lFzEElTX8uOCk/Q3VxS4N6j1Leef9gVWxMQ
-	 zVCFb7vijaFP4ckCasKZN8nXGYHy6b803KV7Jz9U58qv51PkIdWgz5CJP6CnubJjC2A==
+	t=1796322793;
+	b=AKQUuhJ7yLWAQ85/RGoId4Abq/s1q0XmZuwixKV/Pr38BGknhUdQJaQiQUa76QUE6EbW
+	 2dJs13IAGZ00TMMx2f24Lg0K4vuuPCiOR63Rrn84fTdX0eEUKv9u04u9h35dgReW9AQrm
+	 wZ5BAqPGTRRI75t7Wqs1o87PpB8BwlwgLAduKIqGTZ9d18ru7og03IvexABcg91PaiNFE
+	 uomaTHyj0d9EBtasFIIq9uODZOCN09vWHFE8JjuihZrEjKb8rtkqz6kF+Pgs3KEmw0cb0
+	 Lis6Mjg+v2ecvyv8w9qejdMxlkUc6AWbrW5knz9xuQ8mOuUGpg8MVpER+NdHaBbJa7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322416;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
-	b=4+YBSjAAznhPiE26TnfIh72P08NYs78V7mzIf1/U/biv8ZDt0vb+RSpPBGyn9tjzHxi3
-	 8h3Ce7dJRNxcPPug8uhqYhCMJfze8fW1sAwEAGYNxWT+q5DZjnHc2W5u8IQAfdrQvU7Zw
-	 bI2raVpW3F33GURQcpA6mdXWVLj8AjIHRWf9dyPqp/WYp46ueL61M4t/+76ctWlf6Ieix
-	 r/k1nFOsfL8OK5DzSXEDG7+/Ijei9ya26pmMvRHt3b64mzERqalo8GA7FRtGnfQ5xEpQy
-	 xiTToNBEIMkMupBwjHeSMUpdL/ZeGXGpYF2aPRuQOxjXOR6hl2BPaUbib07qm1ciNew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322793;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Q8IsHUf6UzQ4xUnb/+vPWWVF9amJ1ZMyWZqa0z/+BIg=;
+	b=fO2NJlsCA4+Wn3LafwZbNxcPTLXw7FFhd1Ux4En35/W60iSd8MOgurxcP+mE1/Z8wmJB
+	 McTUSy3izqJgPVUAn9egW4uD3JUTd/n4PpiDrm/2I7lxqTfKoEQ9Ix0+eH5/PJU6HfVjf
+	 C7ujJ1KMJw+7tKwyGuXd7QaSK6OaVCqXkdbddwAHay6S4qPJl0hEb7Xl6KXGv0CAM6AX8
+	 tNZitZ5B3beFOkEOU3U6Fv7wMXDp5hmI3P2/fisT9GrFo4rPHc6poTI+fu5ckrBn3/3r/
+	 Ue7URe9xjUSX8bgODT9E8pdnS1M5FQvqxXquYYI6x6GORAZZWbfEkCIvHl5YvMDeNMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d34kon+O;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYpB3x3X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A76C606A32F
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 18:26:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A76C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53473606A32F
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 18:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d34kon+O
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4aa0500c979so98371f8f.2
-        for <linux-pci@vger.kernel.org>; Thu, 03 Dec 2026 10:26:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796322414; x=1796927214; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
-        b=d34kon+ObiljkmxELs4jJ8+Tq5wwGsb3t+smWdI0N5SpLWdbNL8y2BUMCO259+V/t4
-         V+C3v508RbWLcmOnZct6q77egWw3moDDVlEoADs/HxLQQHsF2m6FDMa6O2fsHR8J6oBI
-         PFhxuFRYkcGVWf1d7NGYDFEmlQHZ3n+udSvgxdng8UHxzi+dGcGMsPGTcoURxbOMHRUJ
-         bvUwNMYvD76Jwl+rXaWEksbVYeSiUPjFGh2CB7DDm7L3mm7pvTjEnvq4fQ7gkGFXU13w
-         2v1fybDSfsS28gJS9YEqs6T4nPHJUnFBY5lkjK4ttoZ10XQQHYObdhVUyCO2Zh/n1RD+
-         9c6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322414; x=1796927214;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
-        b=ySWvJUIsiTIw4Gfi1cfeNYMiA8Jaz0nPVy4E4RC+hIsmoXJmYaOLRov9nT1fQLzwlA
-         PixjlTepiUsFhq4IoSUpiW6oR5KdQHeRwVwthDxZCNoNdOFnvAaDsI/EC828qZu3vdB0
-         5rxLAwG9eJCQLjSOvx2j8yxxfpoYCqGGlgsXd7+SRSAoK5IF9QOjVhrWR30N0o/ZJKhz
-         Hh8QXIQ5hgRZ6zfV5Nytm/36irDRCBz4EGMIfoiKZ2L0FTxz3dVodLSc9G7uva0YGFE0
-         XhDQxp4c9C0V3C0Azz0thSwqTQtQdN5VEfk/nH/P7rRdNUtnsBCNJVpOvt7yy93NUeqA
-         FRbQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQzcf8yjxLjhg9nGuGVqQo+v4JI3DxU8vJp6s9yhHzeGjOMM+hdgBm0BDjordPXt/NJcnLZUUKV14=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rjQfbsVTJBE/97UjdQg5yrMmzftC/XbehKkPl8A+Te5lYe7Kk
-	eQgSmugRiEnvbIrqmrjRf2b5wJyHAfcMEdQcKaLM29MyXdKHSZgL/dKBmcU3+rTGKsyQeFQEt5Z
-	3HLb6eobwyVC3IIm+PA==
-X-Received: from wrhm4.prod.google.com ([2002:a05:6000:1804:b0:4b8:1610:67ea])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:adf:e014:0:10b0:48f:bcdf:6f7d with SMTP id ffacd0b85a97d-4abb3c37b20mr66869884f8f.34.1796322414143;
- Thu, 03 Dec 2026 10:26:54 -0800 (PST)
-Date: Thu, 03 Dec 2026 18:26:53 +0000
-In-Reply-To: <20261115203413.eaa54fcba43adc22@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYpB3x3X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB78A1F00893;
+	Thu,  3 Dec 2026 18:33:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322792;
+	bh=Q8IsHUf6UzQ4xUnb/+vPWWVF9amJ1ZMyWZqa0z/+BIg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nYpB3x3XVDRdlpIPZwM/p9/Gw1ESHzQjwL1y3xbzlnIqNOLdAJ0L8GqJ1VBB6EdU+
+	 IY/BQmkhR1D18EwWbKNu5NoPyb2b+53Xgt4gYAJwAjtjQFps+d5P43nPkjvk8oUUfN
+	 K7mWy2W1ok9xmJ7eb4CuWehm7ScKV8pWVz4T9uzO8iM8h3+QfTHhWNimMwFLGhe29v
+	 n9LjuYZBsBy5hqVmiLMF0uf1vA1u9QPtTpCIWW43JelYwp4KYEHA64PukOKEiV5AjS
+	 WGv5GEcs4eCRZs0LeIFo1urc/UEnw3RQfWGwbL6qUKgWbA1JZM7amDWi6q8fxLqY00
+	 extw+49YIAwew==
+Message-ID: <sashiko-outbox-248400@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] PCI: cadence: Set .owner = THIS_MODULE in
+ cdns_pcie_epc_ops
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261203171642.440891-2-irogers@google.com>
+References: <20261203171642.440891-1-irogers@google.com>
+ <20261203171642.440891-2-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 18:33:12 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,69 +60,45 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-15-tarunsahu@google.com>
- <20261115203413.eaa54fcba43adc22@chrisdown.name>
-Message-ID: <9huza4mmnrte.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 14/19] liveupdate: Add feature header to struct luo_flb_ser
-From: tarunsahu@google.com
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Chris Down <chris@chrisdown.name> writes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: cadence: Fixes tag cites 37dddf14f1ae instead of
+  f876904e4436
+--
 
-> Hi Tarun,
->
-> Tarun Sahu writes:
->>+	for (u64 i = 0; i < fh->header_ser->count;
->>+	     i++, fhdr = (void *)fhdr + fhdr->size) {
->>+		struct luo_flb_ser *ser;
->>+
->>+		err = kho_ser_validate(fhdr, luo_flb_ser);
->>+		if (err)
->>+			return err;
->
-> I think there's a problem with returning this error as it is. For an
-> unknown required feature kho_ser_validate() returns -EOPNOTSUPP, but
-> callers of liveupdate_flb_get_incoming() already take -EOPNOTSUPP to mean
-> that live update is disabled. pci_liveupdate_flb_get_incoming() returns
-> NULL for it, so instead of panicking, PCI carries on as if nothing was
-> preserved, even though those devices may still be doing DMA.
+commit 7d16f45d8dc004d424a29a6333f5e5299a95a021
+Author: Ian Rogers <irogers@google.com>
 
-That's good point. After looking at the error tabe, Does -EPROTO sounds
-good when kho_ser_validate fails?
+> PCI: cadence: Set .owner =3D THIS_MODULE in cdns_pcie_epc_ops
+>
+> pci_epc_get() calls try_module_get(epc->ops->owner) and pci_epc_put()
+> calls module_put(epc->ops->owner), while __pci_epc_create() ignores its
+> owner parameter because epc->ops is const struct pci_epc_ops *. Because
+> pcie-cadence-ep can be built as a module (CONFIG_PCIE_CADENCE_EP),
+> omitting .owner leaves the module unpinned while an endpoint controller
+> reference is held.
+>
+> Set .owner =3D THIS_MODULE in cdns_pcie_epc_ops, found with Clang's
+> require_explicit_initialization attribute.
+>
+> Fixes: 37dddf14f1ae ("PCI: cadence: Add EndPoint Controller driver for Ca=
+dence PCIe controller")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
->
->  From a quick test with an outgoing kernel hacked to set an unknown
-> required bit on its luo_flb_ser entries, that is what happens after the
-> kexec, in that the PCI FLB is never retrieved and boot carries on.
->
-> Could you validate the entries once in luo_flb_setup_incoming() instead?
-> They are all written with the same header by luo_flb_serialize(), so
-> there's no need to check them on every lookup. Going by the code, a
-> failure there would panic through luo_restore_fail(), like a bad
-> luo_flb_header_ser already does. If the per-entry headers end up going
-> away as David suggested, then this check goes away with them, of course.
->
-As per the recent decision, collection entries will not have their own
-header instead they will rely on their parents header. And this
-validation per entry will be dropped.
+[Severity: Low]
+Should the Fixes tag point to f876904e4436 ("PCI: cadence: Add support to
+build pcie-cadence library as a kernel module") instead?
 
-Thanks
-Tarun
+In the cited commit, CONFIG_PCIE_CADENCE_EP was bool and built-in only, so
+THIS_MODULE expanded to NULL.  The unpinned-module bug began when the driver
+was converted to tristate, and citing the older commit can trigger unnecess=
+ary
+backports to stable trees where it cannot be built as a module.
 
-> Thanks!
->
-> Chris
+  Fixes: f876904e4436 ("PCI: cadence: Add support to build pcie-cadence lib=
+rary as a kernel module")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203171642.4408=
+91-1-irogers@google.com?part=3D1
