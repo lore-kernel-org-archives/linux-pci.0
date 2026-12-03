@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318250;
-	b=EW6/T2GkWizDEnPTk8uDKwqn2SFzAZwEx8X7od1qLQydGqVhAlqxInigrSuZxYkmwY+u
-	 l/HpSusec8kCeRVveQBz1jTA7a6C8qFW7cCprH2oOLZWK1Evv25Ag900oC+bAzo/2mTrQ
-	 qV8q48T8q+2i0nrPqHO4c0zdhSpy7McJ3t5aHwYvsABLOa6ddsFThYIMCFKCVO/EUl8zo
-	 fNG6XL1xn61o4D4RAyPHYfM35dDQISfKE2R0epWR9w9jpUKy5wBeyuJNqYb7aktQ3Vj8D
-	 D5u0jTpVrYLgDQ6t1toP5XdcTdsrLn61OCRfnREsLyZH9V6Gs71JSIrFA6bcaUl3JqQ==
+	t=1796322416;
+	b=G4bCyyoU0sF/cZ6fRoiF/0UK002ebNuE85SDMMOKoqfRIvd2O7npiayFwtbJ2saUYq77
+	 nBrrz/ynwqSpjHzA3PlKLpkQ+p7XMoUiOFm/z9uCFNclrzZhBQoK4BXwOzSsvyT8a8B3B
+	 uQg0t8Ot6L5C2CX0DYjwjPAQmxPZ9agBE/Xq4wjCc3qAzb/ej50JytQ/QWJNtpnVxC5i9
+	 pndemh9XKMEt8OxDY5KaDsun9yABe3Gjn1lFzEElTX8uOCk/Q3VxS4N6j1Leef9gVWxMQ
+	 zVCFb7vijaFP4ckCasKZN8nXGYHy6b803KV7Jz9U58qv51PkIdWgz5CJP6CnubJjC2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
-	b=Mwt5qCDZSmtBsyv6xqsA5qFuhFTvlAsv2HOniBkT9P6RqRgbHnICo6LxS4P5xRLDQUDz
-	 Xxf7m4jvOdxuKFCNFH44ivwD9NftpPtsAWKNelvXqnLypzHVBmmGC/d6oplJ3oQkWAW1h
-	 NIpZXulasTeoTcESw7h51UTRkhaRzn7pc0EQVzVBLIJBG6v+Vx1Srr+eey1Y1W5TCTUPk
-	 GHPg8HB8/e8YnuGeIudSJvUVXRNQpUCxZHw+KMf6Duxz+PnkWGTeGyrBwGl44PvZCFZzm
-	 TrqlcGtOMBceaYuDbX616pL4pF7rRU9VIXxHe3RUuJt7XOFRCEc3nGv0Km8Fl9tqvNw==
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+	b=4+YBSjAAznhPiE26TnfIh72P08NYs78V7mzIf1/U/biv8ZDt0vb+RSpPBGyn9tjzHxi3
+	 8h3Ce7dJRNxcPPug8uhqYhCMJfze8fW1sAwEAGYNxWT+q5DZjnHc2W5u8IQAfdrQvU7Zw
+	 bI2raVpW3F33GURQcpA6mdXWVLj8AjIHRWf9dyPqp/WYp46ueL61M4t/+76ctWlf6Ieix
+	 r/k1nFOsfL8OK5DzSXEDG7+/Ijei9ya26pmMvRHt3b64mzERqalo8GA7FRtGnfQ5xEpQy
+	 xiTToNBEIMkMupBwjHeSMUpdL/ZeGXGpYF2aPRuQOxjXOR6hl2BPaUbib07qm1ciNew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GO3KWahh;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d34kon+O;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B70A606A333
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 17:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B70A606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A76C606A32F
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 18:26:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A76C606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GO3KWahh
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-702a9029845so11221686eaf.2
-        for <linux-pci@vger.kernel.org>; Thu, 03 Dec 2026 09:17:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d34kon+O
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4aa0500c979so98371f8f.2
+        for <linux-pci@vger.kernel.org>; Thu, 03 Dec 2026 10:26:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796318249; x=1796923049; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796322414; x=1796927214; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
-        b=GO3KWahhRNNj7OYQyg+w2KOnf8cVaVKrKY4BH83K5/J1ZJTIn/pl48sfT1/mMAIOmz
-         y1XWy5RY9p77tnM1Dp11xBXw9VnAv7v+NJ5/hVzsbdreIfKyKTHgeQteSo5GSKzFewEU
-         XLyQRM/Zh80+7AS8VwYAsN7cKWulaVXFGvkXKstDn+vJCb35YOWdG3sryYpXq1aB85TJ
-         DDWoyE9uXg412K6MxWHbsDVZc6FWFWbk3BEXiX9UmWhNNdhBPjKOfkZa/Sp5nNwCzxOn
-         sLXfe8ExoaG+G/wud9HSGunh9s7QCWFtGKT9U3j+vcPycBbQq2EI/BzyolBhZj2wDM3l
-         X0AQ==
+        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+        b=d34kon+ObiljkmxELs4jJ8+Tq5wwGsb3t+smWdI0N5SpLWdbNL8y2BUMCO259+V/t4
+         V+C3v508RbWLcmOnZct6q77egWw3moDDVlEoADs/HxLQQHsF2m6FDMa6O2fsHR8J6oBI
+         PFhxuFRYkcGVWf1d7NGYDFEmlQHZ3n+udSvgxdng8UHxzi+dGcGMsPGTcoURxbOMHRUJ
+         bvUwNMYvD76Jwl+rXaWEksbVYeSiUPjFGh2CB7DDm7L3mm7pvTjEnvq4fQ7gkGFXU13w
+         2v1fybDSfsS28gJS9YEqs6T4nPHJUnFBY5lkjK4ttoZ10XQQHYObdhVUyCO2Zh/n1RD+
+         9c6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318249; x=1796923049;
+        d=1e100.net; s=20260707; t=1796322414; x=1796927214;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
-        b=1bPgPmmuaFMPbZlA34NqmcT5lKMqtDYS38xETl6FOEwE9gWgtTTzu1PeU5zDoQ+LSy
-         NwbsaaP8wBU3YAQPvqtA7wIoeNVzei/0qR8YQrRCbLH3qSySU+Sud/OmvnBqptPcp76J
-         H6PvawJsnTvWd6OOd09VkO4brZy8oLn79LqZwGXfFScyZYWiQho0dC9l6lGC5BZ9SoEc
-         rkfyzydRFb+470mIOBKnN32zdB0zgOrx52+IcjT3llwUVOVKStgjD7EnmT8VDhFPSBIt
-         fipDyk/sdLTqjXAXgBeGkKuCDaBPIExduSq29yqnvVNCz8i3A4UFbtU+wVHTjv8ArqSf
-         d/PA==
-X-Forwarded-Encrypted: i=1; AL+hErH8IE5QoY2EEdQUuN7pLGILRkCon6pIxp5Y91Q+M301xYwVbJGVbcFzFwp8TTYn0vJp0M3Oe+Kw8z0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9D9Krh9a2o4mj9Ksm5AKRHzlHnhP8CBggQePUhfTr3eJaqmqSW
-	JJ/a8GHoSSwqFU+fe+LkuB9F9vukJ3mMs4yUDmzOMaUlJhOpYmWyYBujulE0dko084J5DibyoGK
-	QG/mR48ValQ==
-X-Received: from otbek7.prod.google.com ([2002:a05:6830:7107:b0:826:a87e:af1b])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:441a:b0:71a:f498:3048
- with SMTP id 006d021491bc7-71b394384c4mr34060941eaf.25.1796318249042; Thu, 03
- Dec 2026 09:17:29 -0800 (PST)
-Date: Thu,  3 Dec 2026 09:16:41 -0800
-In-Reply-To: <20261203171642.440891-1-irogers@google.com>
+        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+        b=ySWvJUIsiTIw4Gfi1cfeNYMiA8Jaz0nPVy4E4RC+hIsmoXJmYaOLRov9nT1fQLzwlA
+         PixjlTepiUsFhq4IoSUpiW6oR5KdQHeRwVwthDxZCNoNdOFnvAaDsI/EC828qZu3vdB0
+         5rxLAwG9eJCQLjSOvx2j8yxxfpoYCqGGlgsXd7+SRSAoK5IF9QOjVhrWR30N0o/ZJKhz
+         Hh8QXIQ5hgRZ6zfV5Nytm/36irDRCBz4EGMIfoiKZ2L0FTxz3dVodLSc9G7uva0YGFE0
+         XhDQxp4c9C0V3C0Azz0thSwqTQtQdN5VEfk/nH/P7rRdNUtnsBCNJVpOvt7yy93NUeqA
+         FRbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQzcf8yjxLjhg9nGuGVqQo+v4JI3DxU8vJp6s9yhHzeGjOMM+hdgBm0BDjordPXt/NJcnLZUUKV14=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+rjQfbsVTJBE/97UjdQg5yrMmzftC/XbehKkPl8A+Te5lYe7Kk
+	eQgSmugRiEnvbIrqmrjRf2b5wJyHAfcMEdQcKaLM29MyXdKHSZgL/dKBmcU3+rTGKsyQeFQEt5Z
+	3HLb6eobwyVC3IIm+PA==
+X-Received: from wrhm4.prod.google.com ([2002:a05:6000:1804:b0:4b8:1610:67ea])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:adf:e014:0:10b0:48f:bcdf:6f7d with SMTP id ffacd0b85a97d-4abb3c37b20mr66869884f8f.34.1796322414143;
+ Thu, 03 Dec 2026 10:26:54 -0800 (PST)
+Date: Thu, 03 Dec 2026 18:26:53 +0000
+In-Reply-To: <20261115203413.eaa54fcba43adc22@chrisdown.name>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,101 +78,68 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261203171642.440891-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203171642.440891-3-irogers@google.com>
-Subject: [PATCH 2/2] PCI: endpoint: Set .owner = THIS_MODULE in remaining pci_epc_ops
-From: Ian Rogers <irogers@google.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	"=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?=" <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: Rob Herring <robh@kernel.org>, Nathan Chancellor <nathan@kernel.org>, linux-pci@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, Jingoo Han <jingoohan1@gmail.com>, 
-	Marek Vasut <marek.vasut+renesas@mailbox.org>, 
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Shawn Lin <shawn.lin@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-15-tarunsahu@google.com>
+ <20261115203413.eaa54fcba43adc22@chrisdown.name>
+Message-ID: <9huza4mmnrte.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 14/19] liveupdate: Add feature header to struct luo_flb_ser
+From: tarunsahu@google.com
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-pcie-designware-ep, pcie-rcar-ep, and pcie-rockchip-ep are currently
-bool Kconfig options (where THIS_MODULE is NULL), so omitting .owner in
-their struct pci_epc_ops definitions does not affect runtime module
-reference counting today.
+Chris Down <chris@chrisdown.name> writes:
 
-Initialize .owner = THIS_MODULE in all three for consistency across all
-struct pci_epc_ops definitions and to prepare for annotating
-pci_epc_ops::owner with Clang's require_explicit_initialization
-attribute.
+> Hi Tarun,
+>
+> Tarun Sahu writes:
+>>+	for (u64 i = 0; i < fh->header_ser->count;
+>>+	     i++, fhdr = (void *)fhdr + fhdr->size) {
+>>+		struct luo_flb_ser *ser;
+>>+
+>>+		err = kho_ser_validate(fhdr, luo_flb_ser);
+>>+		if (err)
+>>+			return err;
+>
+> I think there's a problem with returning this error as it is. For an
+> unknown required feature kho_ser_validate() returns -EOPNOTSUPP, but
+> callers of liveupdate_flb_get_incoming() already take -EOPNOTSUPP to mean
+> that live update is disabled. pci_liveupdate_flb_get_incoming() returns
+> NULL for it, so instead of panicking, PCI carries on as if nothing was
+> preserved, even though those devices may still be doing DMA.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- drivers/pci/controller/dwc/pcie-designware-ep.c | 2 ++
- drivers/pci/controller/pcie-rcar-ep.c           | 2 ++
- drivers/pci/controller/pcie-rockchip-ep.c       | 2 ++
- 3 files changed, 6 insertions(+)
+That's good point. After looking at the error tabe, Does -EPROTO sounds
+good when kho_ser_validate fails?
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-ep.c b/drivers/pci/controller/dwc/pcie-designware-ep.c
-index e6060bb0bbbd..d5223597b5c9 100644
---- a/drivers/pci/controller/dwc/pcie-designware-ep.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-ep.c
-@@ -8,6 +8,7 @@
- 
- #include <linux/align.h>
- #include <linux/bitfield.h>
-+#include <linux/module.h>
- #include <linux/of.h>
- #include <linux/overflow.h>
- #include <linux/platform_device.h>
-@@ -949,6 +950,7 @@ static const struct pci_epc_ops epc_ops = {
- 	.get_features		= dw_pcie_ep_get_features,
- 	.get_aux_resources_count	= dw_pcie_ep_get_aux_resources_count,
- 	.get_aux_resources	= dw_pcie_ep_get_aux_resources,
-+	.owner			= THIS_MODULE,
- };
- 
- /**
-diff --git a/drivers/pci/controller/pcie-rcar-ep.c b/drivers/pci/controller/pcie-rcar-ep.c
-index e33c66caa1a6..b9df4699178c 100644
---- a/drivers/pci/controller/pcie-rcar-ep.c
-+++ b/drivers/pci/controller/pcie-rcar-ep.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/delay.h>
-+#include <linux/module.h>
- #include <linux/of_address.h>
- #include <linux/of_platform.h>
- #include <linux/pci.h>
-@@ -463,6 +464,7 @@ static const struct pci_epc_ops rcar_pcie_epc_ops = {
- 	.start		= rcar_pcie_ep_start,
- 	.stop		= rcar_pcie_ep_stop,
- 	.get_features	= rcar_pcie_ep_get_features,
-+	.owner		= THIS_MODULE,
- };
- 
- static const struct of_device_id rcar_pcie_ep_of_match[] = {
-diff --git a/drivers/pci/controller/pcie-rockchip-ep.c b/drivers/pci/controller/pcie-rockchip-ep.c
-index a20536d50c9c..4a6c9dfeab83 100644
---- a/drivers/pci/controller/pcie-rockchip-ep.c
-+++ b/drivers/pci/controller/pcie-rockchip-ep.c
-@@ -14,6 +14,7 @@
- #include <linux/iopoll.h>
- #include <linux/kernel.h>
- #include <linux/irq.h>
-+#include <linux/module.h>
- #include <linux/of.h>
- #include <linux/pci-epc.h>
- #include <linux/platform_device.h>
-@@ -704,6 +705,7 @@ static const struct pci_epc_ops rockchip_pcie_epc_ops = {
- 	.start		= rockchip_pcie_ep_start,
- 	.stop		= rockchip_pcie_ep_stop,
- 	.get_features	= rockchip_pcie_ep_get_features,
-+	.owner		= THIS_MODULE,
- };
- 
- static int rockchip_pcie_ep_get_resources(struct rockchip_pcie *rockchip,
--- 
-2.56.1.839.g22a8290db9-goog
+>
+>  From a quick test with an outgoing kernel hacked to set an unknown
+> required bit on its luo_flb_ser entries, that is what happens after the
+> kexec, in that the PCI FLB is never retrieved and boot carries on.
+>
+> Could you validate the entries once in luo_flb_setup_incoming() instead?
+> They are all written with the same header by luo_flb_serialize(), so
+> there's no need to check them on every lookup. Going by the code, a
+> failure there would panic through luo_restore_fail(), like a bad
+> luo_flb_header_ser already does. If the per-entry headers end up going
+> away as David suggested, then this check goes away with them, of course.
+>
+As per the recent decision, collection entries will not have their own
+header instead they will rely on their parents header. And this
+validation per entry will be dropped.
 
+Thanks
+Tarun
+
+> Thanks!
+>
+> Chris
