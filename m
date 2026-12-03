@@ -1,47 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328360;
-	b=jR2J+cahPAB4ZOyaD5nPsptFwagE6Qt2D0fIXFrx0AAC3T5/0cSKizT/iMNswiFPesJL
-	 NXASmeieMsl6A/8pW710ni9X2DHqW1Zy6EeB/tPiygZDk5Ap/0+2+vqeJq0segjnjq+2e
-	 EDjCaE8quXUTONPwbk2V20twS7O/yeCyJaZ1PjeT3H7GEGNEzD6u2yRgB+Ub5fjVv8pwV
-	 XreapC7nPrsqNtNgTtZCSU+y3Q8MruPyyP60dlHUfhveOfGTTpu6Y/n0+JUlp2TbicS8o
-	 xVuB845ou1PEXCpyE8E5M3yc1mOZ2Xf9zS2SpUH9NIIyQR3OR122uqSBda6vhRW1nGg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328360;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BjfPI5VSuqlu0Fci07LviyWGGUbyONV3Rv2/NGOnuVc=;
-	b=zg+fHf7pcA6FZnZbcuYcobj3/C4j8UiZ1HIyXYajulPy8RXh5NNu2N+hd7P+Nb2ABxhM
-	 8/cDtHVaomkVM5rhYnz/Cql8sdnQMIDJV+dmiLkcv2bMWdQ1yJNc+DDq1WImlabg3iL3J
-	 zg0+F0vRn1yrS66YLuaCQMljCWs2TcZ2tAb1AsPhGWYZFkpwCecZpg70NrliXaPCcIUQ8
-	 gCVfucsN6gVW2j8wKKGRoErVu3mOrWOYI1XdFGOuShvS5l8opSBuLOFj2gNJmmmo8CBW6
-	 1mR33HlXPlS8T5zT96asEN+8VVEqGTD2AhjESBj17LM3UatuqKPFszewTPAxHzyUrjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeQ9Daro;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796329387;
+	b=A7OAMUGVjSqkrtBBjjTHeX8rdTOWxyBlHEDw2uGj//3CqB5wzRcWFCFEEuE6uV8s0uv2
+	 m3ZQzp9ilBEse5E6RqPJXS7Q0v7UV6LAWxsPMLLVBOOq/26ujzMisrMPPcIjrthr0cWBo
+	 C9S1d9mafYz8w8Qif+uG2y4Ts3i2LsoNiO5nfhJ4+M+WcuVSKNNUma2eHaCf24vH20/nS
+	 +Qq5iZ7G2EvjatkdrBaz8iTeLCMQZM1i/DDuCd1NJLG9jtMK/kMHkOcH8lQBF4QBotY79
+	 ySR6yI8IIVI6NatjQ2ESUozh8e+APdf8wx58cRPtMkTHVblfv593Q3phTp1xW01oJPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329387;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QachcZsPrOaAZa5u8FV2Sg87QjEbsbkjM1/ME5kggTY=;
+	b=DBOOXp8mnbGQJCBStSv4FPpK5ZLwnR3CjRvAJGJLJvydd4Auci8zcQqEk1tGX5RX21he
+	 mxUMlfuWFRsv8wqx1MnOc1FCoo/Na2xBqpCabL62bMG0ub1KXMqmmqxQv+19pQ+ukFqbf
+	 3J/2/nWv3/PMiii+rE8JbVWGbdjvE0TfuoM4rJ8O/Ee4Ooi1WA7xCgxlDNA4mm3d86cNb
+	 ItOvlDpk5/IoITHGS1aXVQT2BbrB8Y8nOWa53aB0g1R359/o3oDYbk9JXtIApcafHB1UN
+	 EemM3kwgxiNoslZlnB209UmqIKR3+zrsoX5+Jp7K5lKP3g6LDnjuYwCAU/oT9ecMbyg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=n599cFz2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.54
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010054.outbound.protection.outlook.com [52.101.46.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3148B606A333;
-	Thu,  3 Dec 2026 20:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC87606A32C
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 20:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC87606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeQ9Daro
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5583E1F000C2;
-	Thu,  3 Dec 2026 20:05:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796328359;
-	bh=BjfPI5VSuqlu0Fci07LviyWGGUbyONV3Rv2/NGOnuVc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=aeQ9DaroXVI3+bVSZgd8m7CYSlmlX4ctQR4AaWmycV4BDU+I4iatuTjt4b6e8ZiPk
-	 41bTuNQML+ireL46v+Da/JkBF+IVDX4NVyrpH+aDEbVM16GpkeQMKSF8dC6MmQzmg+
-	 xgPqSZaHn+tq3Lltz9Z0jE5+P/uORlPQ5P4uYfhRv40ncsxPCQQnjKrRgPzBVRLOJE
-	 MgbOE5Q33In8BuyOks27kEbRrvDz5clpoho1QYjJQtZWvabe1LjutwMYpmPH3sV6U4
-	 IaLySxzJloCvSFV4Ks/lu3npdrTHdz+nxYXHoa2PnZHnU63oPiwZdTSfDDT9I3Lm6v
-	 PlMJAnHlCRZrA==
-Message-ID: <8574d796-3d96-45fb-a8c5-fbaaec298692@kernel.org>
-Date: Thu, 3 Dec 2026 14:05:58 -0600
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=n599cFz2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=B7zQiGM1IkzeKCh59H+MY4z8az67zUJWsLA0HwKI790NlegjBbs3+8IDZINSXkDAEryhvRVe4ZjL6cR5EqJSwWzAxM0ptHrfpTN+y65NCPGGE4+3RBdKwBIjFHsni3c6kQE42tuSknuo63sdmHlvBegPu4STy5J7JxhJgKPsC9frjT+NLawD0MUwBUvk+wcTxZAb/CXqNunJNYvgDxzMXNIHt8hkKIYV/g2g2AMKd1evraeEbmoSUNeaQ2lkq29K6M56fvejIiJI26UpDmU5FfBIMHnbJ2pj0J7CEhNduVGo0Zte8Wdp8+yQR8jlsG27VKYbbtVDFT3k34bT8/lQxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QachcZsPrOaAZa5u8FV2Sg87QjEbsbkjM1/ME5kggTY=;
+ b=rw7JauxEV05PVwnsmtZSsiiAMfeXdFjjnJo/i0tl9KENTM9VyadSQFNiYpQ/EwoNv3NjFpV9pacogvi6GnmijfivOOqM5v3JM4lJeft5r+Ix2zPMW3QtvZDDUFCnD2Zxvtoa2TruMirRecRlJcwseSpKDhkvkNsSswzs4jIdQAxDb5e9x6JGE98THuMRYphCPNND7i+sCy3Z12jlVz4AJ6MFvHDkhYCQFF1Jzntpsx+QBv+A+rrvj+pP4c9GD2Xm5J1K71M/saLYP1ndExiSiG2ltTe/qxj3+m0E5fHUcZ+VOAjN04Rqgl3RIeM7IM/XRiNCEIlyCbotZ4ckt8BukQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QachcZsPrOaAZa5u8FV2Sg87QjEbsbkjM1/ME5kggTY=;
+ b=n599cFz2Gto+brYBPC3s9dYZ9+2Z++tINF19FiRGOXNg95GcXIzbVP/c+r6qrvZgToz79X927NY4TRQfUWO7ejAh/e5O0FMZF9PQll7gPJcCvfTu9zY7ImbmdRwvwvxxKy1UNhuSBGjyxuAnKNq2bxxXWHjNjr3X9mpcGUBbPY8=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB9174.namprd12.prod.outlook.com (2603:10b6:510:2ed::9)
+ by DS5PPFE52C859EE.namprd12.prod.outlook.com (2603:10b6:f:fc00::666) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 20:22:44 +0000
+Received: from PH7PR12MB9174.namprd12.prod.outlook.com
+ ([fe80::eaaa:b430:ba9:5dc]) by PH7PR12MB9174.namprd12.prod.outlook.com
+ ([fe80::eaaa:b430:ba9:5dc%7]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 20:22:44 +0000
+Message-ID: <d8814e4b-6a85-4b7b-9b53-736103234e80@amd.com>
+Date: Thu, 3 Dec 2026 14:22:41 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/DPC: Use DPC if platform grants DPC control but not
+ AER control
+Content-Language: en-US
+To: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+ Sourabh Jain <sourabhjain@linux.ibm.com>,
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>
+Cc: linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org
+References: <20261203-superm1-pci-dpc-v1-1-6e5dcd5b5fe9@amd.com>
+ <baa5733f-ceaf-4478-ae28-41b78ff93f34@linux.intel.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
+In-Reply-To: <baa5733f-ceaf-4478-ae28-41b78ff93f34@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CH2PR16CA0011.namprd16.prod.outlook.com
+ (2603:10b6:610:50::21) To PH7PR12MB9174.namprd12.prod.outlook.com
+ (2603:10b6:510:2ed::9)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,46 +99,133 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] x86/PCI: Work around AMD erratum #1146
-Content-Language: en-US
-To: Anthony Pighin <anthony.pighin@nokia.com>,
- Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
- Yazen Ghannam <yazen.ghannam@amd.com>,
- David Laight <david.laight.linux@gmail.com>
-References: <20261203145647.707695-1-anthony.pighin@nokia.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261203145647.707695-1-anthony.pighin@nokia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB9174:EE_|DS5PPFE52C859EE:EE_
+X-MS-Office365-Filtering-Correlation-Id: 579fa341-f946-4b56-9982-08df517b3009
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022075727099003|261102123227099003|261026121527099003|261021121427099003|261026140227099003|261022105027099003|261009223027099003|11063799006|5023799004|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	lVTZ59kZu/ZklLDmTzwqEtCNKONL9RJ1fkWp+p3MoLYwM7aBatGZQIyiambEzE1LdxaXqgMkSm/TWpMECVj+/bpobcQsKHTyD/gfJqP34BdeJh+hfPs/Y96VC2pCCUTxAtc2s8hdUVVd75rKYolcLOn0kz0+/s7VrsO47uov7yybDq6sHGKX5lUO37KHJKce7AbkKCYJtUK/Dj9E7+k6vNMGi+wWPOfRHVFvt+jbfpo1EC1q2yioRscZ0fO4BwkRy3hcEZx0twLGeFggfJQI672vVBhRfvLO6TPm3xBJ25ruA7HMgHj3/I1GJ7bUIfSMhyRdGOFLVgFrbF/8/Jt5K7+z/O6c4wAhXegI7BAf481Xgl2pVjIBz9Fno0b9rMEIca0FHELwUt48H1rAVhTvNEPm7XU92rckLNUsRkvP2DBsuhnrWdE5dpilq0A3Y6SGTkHVjmNSM4mC6glfkmUkxHYwh2U5gzYiX9Fz6vpcMpi+rpzBO7xscryG5ddLsAmrM4Nu2xFK85mjayJAc1OEnPUxI5iZbbuh/zp1f2TGxBUjw1kuWsKIyKsV3PNlYqnV3iMXBDI/HySxjhF9gOx7SUvRhVSUOidiS0KbVH+UEboMRRAjxbV0RqKB+OZYyuGA
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB9174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(5023799004)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?c0cySEk4T2V3ci9rSlh3SklDSkpJcE42ZWM0SUJSNFhSU20xOUlYNk9nQmds?=
+ =?utf-8?B?R3lBYVJWcXc3MHBHRS9mTENaWVMwU3dxRm9oVnR2Q3dFMVByeVNmdm9Mcjdi?=
+ =?utf-8?B?a21vUFBiUmxUanpyWHlQaGhpZlRRNGE1WGhMQmN0aWZiaUpSdUtFeWkxZHVJ?=
+ =?utf-8?B?OWZnd1FBZG1zak43WUt4TmU1cXpCc2wra0IvZHJYbG5ucXFHbzNpRkVwNHRN?=
+ =?utf-8?B?dGJDZW5MWEYwdE1LU01LNVA2Q0hlRmk0MllOMTI1c3ZWQnlRMUlTSGRyTnk0?=
+ =?utf-8?B?cERMQm1HTFhwSnlkVWRaRnpvUU41OWdmUFlLSkdBU3d4ZGNEaWN0TzMrMElv?=
+ =?utf-8?B?U3hOQXF3WUY3MHhYV0R4bnUwUGR3cS9VMFBxSFd3VVZwM3dhZWxxRXJZN1Zm?=
+ =?utf-8?B?aHEwZTZNeEhkd1pDM3E4YTZLRVo2R1Q5aE00MVpmOERhcXUxTFYvUzBvUE52?=
+ =?utf-8?B?WHNvTmJJMW0xekJkL1p3MGNNaTk0NDhFMDNaelYyRThCVmdQS0xlWWtXNjhW?=
+ =?utf-8?B?d3I5YVNxN01YM3ZLUWd4YVJLZHhoZ0s2VmxFRWhicmNiQ1gvV1dBL2lXN0lo?=
+ =?utf-8?B?b3pRT1gwUis3emp5QmZ3YVd1RUhnU1YvWWtUTktjcGtJUVViaWV3U1BHY3h2?=
+ =?utf-8?B?NTFVRy9VeUduM0Zmbi92TG16TndOa1lsbGtIejVpY1RZQWpzUjc5T04zR0NS?=
+ =?utf-8?B?aHZZaFNDREg1UGhIWHZZV29RbmcyWUJMOUJ2RE81UXVOVGthbWphSmtNVmdI?=
+ =?utf-8?B?a0s4QjhUNHlWUmw3aDBzZzFrbldRN1dheENnakxHWG52S2ZDb2I2MHNqcHVZ?=
+ =?utf-8?B?NU5CMlRSTzJINGZNWnd3Y042SVg2UHBFQk5icXJQMnYvR29jZ3p2aUtKc252?=
+ =?utf-8?B?d1p5bHZSL1NTMXFQdFlKd2VBa0RheXNrZ1NMS3k3TS9GalMxaWVhUHk1dTQ5?=
+ =?utf-8?B?K0tJUVlUM1poN3BJeUQ5STJ1Z20wUDZYR3p5NU0vczh6MWZCMXF5Qlp5NXY1?=
+ =?utf-8?B?MHVhVXpDV2xUWE5FcWJTb2dTbUlNeTJsSzA2VGV5NWxJZkplMXRRY2puVml4?=
+ =?utf-8?B?djNWWlBqSHlhYnFMSmtzTXVBb1lWV3ZZdE90Z1A0RDZuYnBXaUZIOW9iL2Rh?=
+ =?utf-8?B?YzNRTVlsVjREaVVnMERyR2REZmp0Nmx4YzVsWnRwZFcwaHBoZXRqUFJQYlVI?=
+ =?utf-8?B?UzFvUUcyUVJobG5KYThZT21LbUw2UWZ2YUhFRW9lT1NwdVc3aTVSUkRDcmVG?=
+ =?utf-8?B?QmJsdlVOSDRvRXVPZTd6YjBrUmVIdzRUWTZkMnZCVytKc1ZqbDI4MnFSUS9L?=
+ =?utf-8?B?amQxU3dmMkJwdGZzREtUS3Azekp5UmtwQWRuZ2JLd3FHQnpaME5XS01YM0xN?=
+ =?utf-8?B?YStGaUJHdkNUWGpkRC9Qb2wvMkVLQ2ZmRm9TQ0xGYnhNb1ZHNmt2SDFGd1l0?=
+ =?utf-8?B?NUtVUGlUUW9VZVdSL2ZVKytxMThFVGZQRy91TVVlcDdzcENobU1zRkFacGR5?=
+ =?utf-8?B?elJBTW9TM2tQVE9SeHVrV3plSXNjb1orenVSRDFCL1JPY1VjM1F0dkFvdWN1?=
+ =?utf-8?B?ZXZpczdORGFGbHNKeERkR3pLR0dkOUgzVzFCZ0JBckFzZmo0UzBPQnV0L2o4?=
+ =?utf-8?B?R2xad3FrZDBWdjEwblo3UkJJWWtZOFh1bGdybXJmQjg3T2o4UUNoOHE2WTlh?=
+ =?utf-8?B?c2paK01pRUkyVnVWcFB6K3c3N29pcGRoZ2J1bi9kWVlwNCtSMVlwbXl5cCtG?=
+ =?utf-8?B?UEd0YjJ1VUFOb0ZweDN0YzRSYnFCM1pWWnY3TTBwMUNZV2tvYnNZNzNUOFlH?=
+ =?utf-8?B?RnFtUi94Y0hmYTBtSUJDMXptR2tKT3V2NUEvQWp0VWMyNFI0WVc5L2VWMWow?=
+ =?utf-8?B?djQwY0RvVVpPdFR6Z0tjMDhyU0NXdU5RT1loSVhDeGkydmcvdHZjMVFRSTUy?=
+ =?utf-8?B?RTc1S1hGNWpBZzM4YUZNV0pyWUhsZ3VPbk1rY3hidkdwN2ZidFF2dXZWVkl1?=
+ =?utf-8?B?THpERjJBa2hQV05oNk9vQS9sYjM3eko2cTU2SXV5bjFuNkcyL3BxcUJnWEw2?=
+ =?utf-8?B?Ykg0Rm5PZytCVE9KbHJLZXBhNCtTUE9FeFBXa3VrczNiWlZ0Qy90dFYvZytC?=
+ =?utf-8?B?M1Bxd0VuQzE3c0JFdUxGcHVmYmZiU1gzeW9FQmdXdjBLanp0ZWlFU0QrcjVH?=
+ =?utf-8?B?Y04zampHVG4yMnU1ZEtHWi8wUTI2NGc0REdyR3JWWkJzTzkwUFBhREVJclls?=
+ =?utf-8?B?V2xibUFCZnQxV0hBSzgrWllHNm1YWWxscm8wUDV1Z2FHQ09rM01HOEljSUFI?=
+ =?utf-8?B?UUV0L28vd0I3VnU1cFA4WWhRczFHTlczMVJnUTFtbzg0K215RmU0QT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 579fa341-f946-4b56-9982-08df517b3009
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB9174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:22:44.1422
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kKLRYROxl8YusOh8Wr+SoaO88scvp3t7vOrUu/zpJiPOGnAUKAof6N1yEokRbhDfeK0X/GaT1BQmVsmnIjfObg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPFE52C859EE
 
 
 
-On 12/3/26 08:56, Anthony Pighin wrote:
-> AMD erratum #1146 leaves the DPC RP PIO SysError register of affected
-> root ports in a state that escalates RP PIO errors to a System Error. On
-> our Family 17h Models 00h-0Fh systems that ends in a data fabric sync
-> flood. Patch 1 applies AMD's documented workaround to 1022:1453, the
-> root port of those processors, where it was tested. Patch 2 extends it
-> to 1022:1483, and is kept separate so it can be reverted on its own.
+On 12/3/26 13:01, Kuppuswamy Sathyanarayanan wrote:
+> Hi,
 > 
-> v3:
-> - Drop the CPU family/model check. 1022:1453 only exists on Family 17h
->    Models 00h-0Fh, so the device ID already limits the quirk (Mario).
-> - Add patch 2 for 1022:1483 (Mario). Its commit message records which
->    revision guides do and do not list #1146, and the quirk comment notes
->    the other parts that use 1022:1483 (David).
+> On 12/3/26 10:49, Mario Limonciello wrote:
+>> PCIe r7.0, sec 6.2.11, "Implementation Note: Determination of DPC Control",
+>> recommends that operating systems link control of DPC to control of AER.
+>> Accordingly, since commit eed85ff4c0da ("PCI/DPC: Enable DPC only if AER
+>> is available"), the DPC driver only binds to a Port if the OS controls AER
+>> or the user specified "pcie_ports=dpc-native".
+>>
+>> At the time, Linux did not negotiate DPC control with the platform at all.
+>> Commit ac1c8e35a326 ("PCI/DPC: Add Error Disconnect Recover (EDR)
+>> support") added a request for DPC control via _OSC, independent of AER
+>> control, and recorded the result in host->native_dpc.  But it didn't
+>> update portdrv or the DPC driver to use host->native_dpc, so if the
+>> platform grants DPC control while retaining AER control, we own DPC but
+>> never use it.  Nobody enables DPC, and errors below the Port are not
+>> contained.
+>>
+>> Some platforms grant DPC control without AER control and have no HEST or
+>> other firmware-first error handling, e.g.:
+>>
+>>    acpi PNP0A08:00: _OSC: platform does not support [SHPCHotplug AER]
+>>    acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug PME PCIeCapability LTR DPC]
+>>    acpi PNP0A08:00: OS native features: SHPCHotplug- PCIeHotplug+ PME+ AER- DPC+ LTR+
+>>
+>> Treat a platform grant of DPC control like "pcie_ports=dpc-native" and use
+>> DPC if host->native_dpc is set, even if the OS doesn't control AER.
 > 
-> v2: https://lore.kernel.org/r/20261202170954.148541-1-anthony.pighin@nokia.com
-> v1: https://lore.kernel.org/r/20261201041109.2656367-1-anthony.pighin@nokia.com
 > 
-> Anthony Pighin (2):
->    x86/PCI: Work around AMD erratum #1146 on Family 17h root ports
->    x86/PCI: Extend AMD erratum #1146 workaround to more root ports
+> pci/next already does this with two commits from this series:
 > 
->   arch/x86/pci/fixup.c | 30 ++++++++++++++++++++++++++++++
->   1 file changed, 30 insertions(+)
+>    https://lore.kernel.org/r/20261118181718.3907441-1-sathyanarayanan.kuppuswamy@linux.intel.com/
 > 
+>    db6bf75c52c3 ("PCI/DPC: Reinstate support for AER-incapable ports")
+>    removes the pcie_aer_is_native() check from dpc_probe().
+> 
+>    b7e91bf93854 ("PCI/portdrv: Bind DPC service based on
+>    host_bridge->native_dpc") binds the DPC service based only on
+>    host->native_dpc. "pcie_ports=native" and "pcie_ports=dpc-native"
+>    are already folded into the _OSC mask, so they are reflected in
+>    native_dpc.
+> 
+> So on pci/next, a platform that reports "AER- DPC+" should already get
+> the DPC service.
+> 
+> Can you test your use case it with pci/next kernel?
+> 
+It sure does work, thanks!
 
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+[    1.599468] acpi PNP0A08:00: _OSC: platform does not support 
+[SHPCHotplug AER]
+[    1.600933] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug PME 
+PCIeCapability LTR DPC]
+[    1.605760] acpi PNP0A08:00: OS native features: SHPCHotplug- 
+PCIeHotplug+ PME+ AER- DPC+ LTR+
+[    2.315295] pcieport 0000:00:01.1: DPC: enabled with IRQ 35
+[    2.315297] pcieport 0000:00:01.1: DPC: error containment 
+capabilities: Int Msg #0, RPExt+ PoisonedTLP+ SwTrigger+ RP PIO Log 6, 
+DL_ActiveErr+
+[    2.317497] pcieport 0000:00:01.2: DPC: enabled with IRQ 36
+[    2.317499] pcieport 0000:00:01.2: DPC: error containment 
+capabilities: Int Msg #0, RPExt+ PoisonedTLP+ SwTrigger+ RP PIO Log 6, 
+DL_ActiveErr+
