@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272642;
-	b=QsLl2MB6saMyEKEEZZ3gDpvte4aoWCYMGTfR3b48WVlFAfT85rP17K4f1LRSfDSaAX/h
-	 px+v1hX3GL11ru/qeuYE0UJOKZMch0gqci3vRbmcs9kObrUj7RinZ+2wVIImAC77GwLkj
-	 RCK/KeLQxrF5WyqiarXgiSZSmQ9ZuZpK1oH1D3e1hvKqDVLlzrcmcQUIi44Zkk+BIJuxD
-	 304y2qCGIadO+uQ00hqAcqlab9F90EeKM6KMZhnSUy05TirDtHfOk66w5zf6UPyeOGy5m
-	 Su/JwMXs5hyMsnD3FcBgPQNdjIIA0EV0zJxmZuT4tRAfu770bXCjWia6Csn6P6XvI7w==
+	t=1796273114;
+	b=jFinkQORPgOdDiDkESFpu/lQ8AOHVK2EDeXaYq+eHJrx7QmJEzPsSv/EdmcV+rJFy1Wh
+	 LiZWCuRtmUp9qKnfCUS1Oe5IrRsD1l6GOdhwqTpjJBv3zcKQdHyCGBvCtzXkLPPSVn4fF
+	 tcYD3YchscyEq6ScqHZvuFstcuqZI7LiwO+ee3BzkK64jZhZsLaIFIriIJBKZ+keEnq/I
+	 MigTqEfc/atqlboFK9SIdHReXE970iKSn3tn2rtdCPajjSxpQ+ghhhCacbL6hxetAZ9no
+	 kvgABLE/fRZWLT8JutRvpBxlPuIAK+vwrVAM0DwxikT6uoLuc+OaXNpXZwNvJM/VPzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272642;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=b9dLsA1dkmDO4c+qbhlAZqHX9rulLac+7aA6GWUgJbI=;
-	b=gHYXHYVadWGRIHVx7e6hj+ar/rIJmi3yXaVYtYsYq9opLH+550/TplDnxl1m/cg/AO9C
-	 m59PmDxRJDhS2B7KZ4ItWD4t+5ATVzWy73XdrHHpQw8941kiEo8ASDXqnVlyl1KfZzZsS
-	 oeLLIVtICgeEoEe/2J9KgCJcFeEKQNQIdHmB2BgUbSvofo68nm5QC6xemwJYDyL1MjXFU
-	 04rHsAjKG17p/i5rWqHPeUBQHnoJRY0DZNMCeIN5bK58UwE0y5Q7jpgnjreUKXfVjwwiq
-	 ZT1zGY9STkvDRN1qWLb2ElL1zcNppEWSl+qRnWLmtLUVvPGQwgUl1WLU4UnbjOFIejg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273114;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9mGbNjxWjcLOgHk41zyVH7DEi6IxmqQ5Q6yQzWU1CCw=;
+	b=hXOfzgEGaNA2ReX8RaA1+vSEuidWBv/T8GKXqlU3/BvEu7CYHQiwNAk9nQmzkHfU3AGi
+	 V8xp/xTZ18TyibwsayWbyloCBYSsY5UtzXf66NBHU9vMgjsRJp61eqBWGXRjoMg60s7QD
+	 bRmpPP6leLZ5+C1dTVVE8j/nivJSrdKEJ+Q17QLREVQco5h1NGrW/jUyPZGSeryTLYDOG
+	 ZEVJYHJSQSlSg1MCmI00outwLOVVt2v6ouc5EDDPjgj1cmrWWj6l8GvjC6quypXeA+t0R
+	 9Z2ZtPYKrqs9FCkTKyf1TJ9nAy4nQgR7hDW6QnkWDujjE/VxCx7SZwT1ti2D+C3IVeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRAipbDe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KG+oiZwU;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C174606A322
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 04:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A98B606A330;
+	Thu,  3 Dec 2026 04:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A98B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRAipbDe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73B11F00893;
-	Thu,  3 Dec 2026 04:37:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272641;
-	bh=b9dLsA1dkmDO4c+qbhlAZqHX9rulLac+7aA6GWUgJbI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IRAipbDeCVNynh9aCsPcSCg5VjQbWG4EfHP5v8iEqAdwGh9Zvpuhuzyga5ZyqbQMt
-	 lHNMXnFbYPgmyXyQgubGj8yo//OZZDrV14Y6ZpWI9yovoi7yECkbnnPn+gR7Ows3Qf
-	 xFtacgC9JxYoJk4IcZa7ZOvuqzAEd//h+H0FN3WpnGGValtRP2h3vg6IDDM/knk3Ms
-	 9tWSUdS20FCsh90l3EUXNslopx317ZzL7WwTYORMJuFXKTCQ2RMY2tTDuaMHT73is6
-	 OEoUmASKmepQbZbwcl05B+ZSOk4jUupMbOYFtebgU77oiVXrrPcpEV/xm35CzOIEDX
-	 3hBk9ZhBBHAYg==
-Message-ID: <sashiko-outbox-247157@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: apple: Fix device node leak in apple_msi_init()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuwei Chen" <2522445001@qq.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <tencent_516AA3AC2858D46B6E2B25A966A39463BB09@qq.com>
-References: <tencent_516AA3AC2858D46B6E2B25A966A39463BB09@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 04:37:21 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KG+oiZwU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796273114; x=1827809114;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=9mGbNjxWjcLOgHk41zyVH7DEi6IxmqQ5Q6yQzWU1CCw=;
+  b=KG+oiZwUQOgpipT7yvSfQBZcwIs4sHTMbXklmlnUohvPRWpkrGp7ksBx
+   zM1C/X5OvdUovei2VhE3U+hx8Am4R4Z+ag1JN3PJ0zXDkPvlt9r49TKmC
+   eUkEjRg5iJmbkasWOtYlAH4Y9HHB/BEJ70rZUVRNRLW5l9sPV12qLBDqL
+   Lo2r859vFQq6s1WM2Xw+R1KYzJ+/LI+YkQl1yhkZNZMRa9H8uP8EWVf40
+   gwQ5/pR05+Kal0CkciYsuRR1rWuQmG5iB3qWmNZ1bKAAqkTDyLb1QayTZ
+   EEBL5Azz3EMJ2oKYAfYnrjF2huvymN0rFV1pzth912Hugu6dIKqeRcud5
+   A==;
+X-CSE-ConnectionGUID: QctQgXLqQzmnepqZS8ALjA==
+X-CSE-MsgGUID: py7QFsZcSRizN/o8kfYFRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5156171"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5156171"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:45:13 -0800
+X-CSE-ConnectionGUID: LztfK1CuQfm7o+iyQSMWZA==
+X-CSE-MsgGUID: p8NFyf6OQ2ejwAtJ7wcu9A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13745634"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:45:05 -0800
+Message-ID: <ee5a19b8-a8c6-496d-9bba-16978a7b28c4@linux.intel.com>
+Date: Thu, 3 Dec 2026 12:45:02 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,62 +71,125 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+ Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev
+Subject: Re: [PATCH v10 13/18] PCI/TSM: Add helpers to look up and reference a
+ device's TSM
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-14-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261125081121.379481-14-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI: apple: premature of_node_put() before
-  irq_find_matching_fwspec()
---
+On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+> Add tsm_get_device() to find and reference the TSM attached to a device,
+> using pci_tsm_get_device() for PCI devices. Resolve the PCI association
+> under pci_tsm_rwsem and acquire TSM device and backend module
+> references. Return NULL when no TSM is attached and an error if the
+> module cannot be pinned.
+> 
+> Add tsm_put_device() to release the device reference before the module
+> reference, since the final device put may call into the backend module.
+> 
+> Set the AMD SEV TSM operations owner to THIS_MODULE so lookup pins the
+> module implementing its callbacks.
+> 
+> Following patch lets IOMMUFD use vIOMMU operations implemented by the
+> selected device's TSM. vIOMMU allocation must look up that TSM to find
+> its operations. The vIOMMU keeps the TSM device and module references
+> until it is destroyed, so the TSM allocation cannot be freed and its
+> callback code cannot be unloaded while the vIOMMU can still call it.
+> 
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   drivers/crypto/ccp/sev-dev-tsm.c |  1 +
+>   drivers/pci/tsm.c                | 19 +++++++++++++++++++
+>   drivers/virt/coco/tsm-core.c     | 32 ++++++++++++++++++++++++++++++++
+>   include/linux/pci-tsm.h          | 10 ++++++++++
+>   include/linux/tsm.h              | 19 +++++++++++++++++++
+>   5 files changed, 81 insertions(+)
+> 
 
-commit fe1b42b4279ecaebe7033a6d4f50326cbfea38ed
-Author: Yuwei Chen <2522445001@qq.com>
+[...]
 
-PCI: apple: Fix device node leak in apple_msi_init()
+> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
+> index bf09bb4546de..4f735c628ec3 100644
+> --- a/drivers/virt/coco/tsm-core.c
+> +++ b/drivers/virt/coco/tsm-core.c
+> @@ -16,6 +16,38 @@ static const struct class tsm_class = {
+>   };
+>   static DEFINE_IDA(tsm_ida);
+>   
+> +/**
+> + * tsm_get_device() - Pin the TSM attached to a device
+> + * @dev: device whose TSM is to be pinned
+> + *
+> + * A successful lookup takes a TSM device reference and pins the backend
+> + * module. Release both with tsm_put_device(). The TSM must remain registered
+> + * while the module is pinned.
 
-This commit adds of_node_put() calls in apple_msi_init() to drop the
-device_node reference returned by of_parse_phandle_with_args() on the
-error path and after populating pcie->fwspec.
+How can a caller enforce "the TSM must remain registered while the
+module is pinned"? This should be guaranteed by the TSM core, not a
+requirement on the caller.
 
-> diff --git a/drivers/pci/controller/pcie-apple.c b/drivers/pci/controller=
-/pcie-apple.c
-> index dfd0e345bc567..9a6d2e1e8eb42 100644
-> --- a/drivers/pci/controller/pcie-apple.c
-> +++ b/drivers/pci/controller/pcie-apple.c
-> @@ -697,11 +697,14 @@ static int apple_msi_init(struct apple_pcie *pcie)
-> =20
->  	ret =3D of_property_read_u32_index(to_of_node(fwnode), "msi-ranges",
->  					 args.args_count + 1, &pcie->nvecs);
-> -	if (ret)
-> +	if (ret) {
-> +		of_node_put(args.np);
->  		return ret;
-> +	}
-> =20
->  	of_phandle_args_to_fwspec(args.np, args.args, args.args_count,
->  				  &pcie->fwspec);
-> +	of_node_put(args.np);
-> =20
->  	pcie->bitmap =3D devm_bitmap_zalloc(pcie->dev, pcie->nvecs, GFP_KERNEL);
->  	if (!pcie->bitmap)
+> + * Return: NULL if no TSM is attached, an error if the module
+> + * cannot be pinned, or the TSM device associated with the pinned backend.
 
-[Severity: Medium]
-Does calling of_node_put(args.np) here leave pcie->fwspec.fwnode pointing
-to an unpinned device_node before irq_find_matching_fwspec() uses it?
+Nit: a blank line before "Return:".
 
-of_phandle_args_to_fwspec() only copies the fwnode pointer without taking
-a reference, and no parent irq_domain is guaranteed to exist yet to pin
-args.np.
+> + */
+> +struct tsm_dev *tsm_get_device(struct device *dev)
+> +{
+> +	if (!dev_is_pci(dev))
+> +		return NULL;
+> +
+> +	return pci_tsm_get_device(to_pci_dev(dev));
+> +}
+> +EXPORT_SYMBOL_GPL(tsm_get_device);
+> +
+> +void tsm_put_device(struct tsm_dev *tsm_dev)
+> +{
+> +	struct module *owner;
+> +
+> +	if (!tsm_dev)
+> +		return;
+> +
+> +	owner = tsm_dev->pci_ops->owner;
+> +	put_device(&tsm_dev->dev);
+> +	module_put(owner);
+> +}
+> +EXPORT_SYMBOL_GPL(tsm_put_device);
+> +
+>   static int match_id(struct device *dev, const void *data)
+>   {
+>   	struct tsm_dev *tsm_dev = container_of(dev, struct tsm_dev, dev);
+[...]
 
-After devm_bitmap_zalloc() sleeps, irq_find_matching_fwspec() passes
-pcie->fwspec to registered domains' ops->select and ops->match callbacks
-(such as msi_lib_irq_domain_select() -> fwnode_handle_get()), which
-dereference fwnode->ops.
-
-If a dynamic device tree node is detached and freed in that window,
-irq_find_matching_fwspec() hits a use-after-free.  Keeping args.np held
-until after irq_find_matching_fwspec() returns (and dropping it on the
-devm_bitmap_zalloc() error path) would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_516AA3AC285=
-8D46B6E2B25A966A39463BB09@qq.com?part=3D1
+Thanks,
+baolu
