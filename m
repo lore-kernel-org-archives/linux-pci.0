@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282133;
-	b=jlQ2Yvul1/AGvIod1DSsWAByFP2Nq4UXtuYvPFAseNkzotwtxQr6PW72/HcBpgxOdDcL
-	 0SsJZf69pCSe7nvzZFJp4rrUuzyTXEaxwAw3P+iuCjM/42AOWN4Cyr72NtgPfMJDIGc9X
-	 wICWx2OTR7a2p5LvWAUX1BlhpPPQ6Mx+kn95Huy5kjulalSlWOzOmAulkr+WyY3IR3RzQ
-	 WF/c0W/jx655d3o5RkADmIFpp4Bro9tGcohQ/2357w578bxRTGlBIEzihyHQLuc7Ppt9M
-	 tEhB8b+mvJXFdK81Nyvk8fB/NwMh8WC43ATtUYCwU2f/cqvGVtlz7LHAbUP4rkE38rg==
+	t=1796284423;
+	b=pdEEkd5EKlllMIRlJqsFL5paM8asARtmgrt9FRR1pkUdXXZMJYVw+GJoFKGXCj6YUaUO
+	 02udLd9/9jxUDSwO7Tx4Lwjmo6YN/wlsZN2+zyrY8wIjXNk0+d2EqwidhMbZk4lgsC15j
+	 esvCXQBG2jCBxcUiZLojIBrvl1Zoogx9nIgvzcFh3g0H8TSoCxnCMBxpK6cCs0fmJ92qy
+	 QwtdCF4y5ZX2W3lsFNDYIC8dewJteio2MgP0RPf8Gt1xf6AGLF5sWnHZYWG+YAcqUxgEW
+	 E9vuWeHnhSpSX3bjpJpSs9DtWw1JQR2WIM78NDvZl2UoXAIPTUyqJBn6/egxap30A+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282133;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=fBzxVtXznoV5vEcynZXukC69DEl2Lp1TfDv8bs9/EFc=;
-	b=oljA6LlvE3j3/P9OfwlS677LLbpqmVPO6jKxnArymr1824r+1NiLUOlwFj2z8r7WK4uq
-	 Ovjjyq6AE8f7h6LF9p0gNEg3KtrmqG98RDA794Uy1g1ctLVWSsCkKzKIhzojCOM22EJh/
-	 A64dU3tVOT/CBI013QAWMOLZieywvfl0ZgDd39GdJilT5adXfufN1JRCEBATwN3SfRt9s
-	 qVybLdQiFCoXJ+wbk506byAzcqoVp+x22LzPDrsZHnb5OhwhbNVWiAIsKS4o2a4rBX9cT
-	 ZOhFQGSxQY4UWLOMf6bDRY+BkHKolGjBsViyZVnfvAaGSB1GC/lOxjDnIIrcSKIF6RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284423;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=/Kc4XYfoLrl7vS/CC6uEXGF2sRZhXZFRdfNgYdiNKSw=;
+	b=X5NDYtwKF6YCZfpbvtUhJb8Ze2k8kN0na6GJP22cTFE4yBj677V7wvs3MjX9GKH8Xkdx
+	 UBOWKsINGjxkgr7tkbX7k9PSIn+x9/w+Ic4mhPPUNLvrF4FXy6caKwjhLgiyRE/rnRKuU
+	 IwUBXYW4FMwgPUJQF4zhXiuPWtH36CMexwFaqGR4XtiJFEeYovSVjMWZeVBGSzqXVLsvV
+	 Qsi2wBfydZ6K0Iswg4jVfv9VoQBFm+R0aIQT5MWmA+X9b9gusW6gOHj31C2EAGmIGiJSN
+	 tNyTPISyopfm9pGjT/3uuqZxC9eeZYWK89hV8X7bgqulk/3opnvpeSU0+sBAMbf/cEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0SsAcX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LZmHZn3y;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED9E606A332;
-	Thu,  3 Dec 2026 07:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149AD606A322;
+	Thu,  3 Dec 2026 07:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 149AD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0SsAcX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8921F00893;
-	Thu,  3 Dec 2026 07:15:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796282133;
-	bh=fBzxVtXznoV5vEcynZXukC69DEl2Lp1TfDv8bs9/EFc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=FX0SsAcXQX6z65s9WvBOrRqoqV7TM+j1Q84dKfZ/4RSnn2hkFk60WYXDwRmyNToV/
-	 ByIBJn558rVLx6Zp9mVWVAfEFevOjH+Y5wlwpD4Do8K+otRQoiw+hqD0860k7Zb1am
-	 M9VoBM0nDYDmdUqyOBmI0ku+1Wc17KL0bsozh7NnqD+UQYqC4mALXNpAfXlWfcUM3W
-	 /XY71eUuHHgcXiH2GpiL/nReapi3e/xlZAD09oyufFG6MgZJF/45yelZ+ox7J3vwUW
-	 6xDHPDlmpXiaBQkzavfanK40/wrg97wT+YvWZcl8dUxb52fEx93Dqvnuqn7+kCtENQ
-	 ImqImKRlqxGIQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: "Tian, Kevin" <kevin.tian@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
-Cc: Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LZmHZn3y
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=/Kc4XYfoLrl7vS/CC6uEXGF2sRZhXZFRdfNgYdiNKSw=; b=LZmHZn3y7DzGURGV1EWpxgL+Zp
+	ppidRkHHXYX+GkgKaMtiV/XedfaGJyweZGUB9Q8NGuGOPPlYJi8O5lqm6fghqOFskrahL+bpuxpNq
+	vZM9RtrrGSakyou0ZHwgEAUD1JkymSKRiH6zM0agWuAclgPPap6Y+al5viJ5ktyuXXToX7uAN4fPP
+	a6GR37Gi3+4AiO8rawMWwDpg8phnd5EwGkjsooK/QUfcFTg77E3HU9zvkyaNyD+AeZIbUOvZggJZH
+	Pc3LQV6CakBUJg02Ue+H13vbXKGlp0nD4OTafY2C0kj8pD6kDM+Ifsk/IEwGFptc6347mrKbAcE9u
+	7h1LxOtg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ1dK-0000000DmUr-2a6P;
+	Thu, 03 Dec 2026 07:53:38 +0000
+Date: Wed, 2 Dec 2026 23:53:38 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: David Matlack <dmatlack@google.com>
+Cc: Christoph Hellwig <hch@infradead.org>, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Alex Williamson <alex@shazbot.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
 	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: RE: [PATCH v10 00/18] iommufd: TSM-backed virtual IOMMUs for
- confidential guests
-In-Reply-To: <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Date: Thu, 03 Dec 2026 12:45:15 +0530
-Message-ID: <yq5a4icu4yyk.fsf@kernel.org>
+	Jason Gunthorpe <jgg@nvidia.com>, Josh Hilke <jrhilke@google.com>,
+	Lukas Wunner <lukas@wunner.de>, Mike Rapoport <rppt@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Parav Pandit <parav@nvidia.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Pranjal Shrivastava <praan@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>,
+	kexec <kexec-bounces@lists.infradead.org>
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+Message-ID: <axEgAvVcYmO606II@infradead.org>
+References: <20261202003955.3607156-1-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
+ <aw_GRSQ9qoLhShG4@infradead.org>
+ <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -91,62 +82,55 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-"Tian, Kevin" <kevin.tian@intel.com> writes:
+On Wed, Dec 02, 2026 at 09:22:05AM -0800, David Matlack wrote:
+> On Tue Dec 1, 2026 at 11:18 PM PST, Christoph Hellwig wrote:
+> > On Wed, Dec 02, 2026 at 12:39:38AM +0000, David Matlack wrote:
+> >> From: Vipin Sharma <vipinsh@google.com>
+> >> 
+> >> Export liveupdate_register_file_handler() and
+> >> liveupdate_unregister_file_handler() so that drivers built as modules
+> >> can register Live Update file handlers.
+> >
+> > I don't see any such driver in this series.  And the diea of allowing
+> > reandom drivers to register this information feels wrong.
+> 
+> The user in this series is the test driver added in patch 10
+> (tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c),
 
->> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> Sent: Wednesday, November 25, 2026 4:11 PM
->> 
->> This series adds IOMMUFD and PCI/TSM infrastructure for assigning PCI
->> devices to confidential guests. A TEE Security Manager (TSM) can provide a
->> virtual IOMMU (vIOMMU), and an IOMMUFD vDEVICE object represents a
->> physical
->> device within that virtual IOMMU.
->> 
->> The series adds a common framework for operations on vDEVICE objects and
->> updates lifetime management to keep the VM and device-security resources
->> available while those objects are in use.
->> 
->> The Arm CCA backend is provided in a separate series, together with
->> operations for TEE Device Interface Security Protocol (TDISP) state changes
->> and access to cached device-attestation objects.
->> 
->> The full series, including the Arm CCA backend, is available at:
->> 
->>   https://git.gitlab.arm.com/linux-arm/linux-cca.git
->>   branch: cca/topics/7.4/cca-da-integration-v2
->> 
->> Notes:
->> * Codex was used to assist with commit message formatting and code
->>   rearrangement.
->> 
->> Changes from v9:
->> https://lore.kernel.org/all/20261116081935.85372-1-
->> aneesh.kumar@kernel.org
->> * Split the PCI/TSM get/put helpers from removal of the legacy bind/unbind
->>   interface.
->> * Split the TSM lookup/reference helpers from their IOMMUFD
->>   callers
->> * Replace allocated PCI/TSM contexts with get/put helpers that update the
->>   DSM user count on PF0. Remove unused context accessors and
->>   pci_tsm_is_configured().
->> * Add a tagged union for the physical IOMMU and TSM pointers in a
->> vIOMMU.
->> 
->
-> I think this is respun too quickly. As Jason pointed out there are many dependencies
-> here, so it's still far from landing. It would be better to allow more time between
-> versions to ensure receiving as much feedback as possible from key stakeholders
->  (Jason, Alexey, etc.)
->
+Which of course does not count as a user.  It's just code you make up,
+not real code.
 
-One reason for the quick respin was to accommodate feedback from related
-discussions in other threads. The last two patches and their locking
-will be simplified further based on:
+> which the selftests build as a module and load in the kernel. The other
+> user will be vfio-pci, from the VFIO Live Update series, which is where
+> this patch comes from:
+> 
+>   https://lore.kernel.org/kvm/20260714151505.3466855-1-vipinsh@google.com/
+> 
+> To address the concern about random drivers, I see two options:
+> 
+>  A. Restrict these exports to the modules that need them, i.e.
+>     EXPORT_SYMBOL_FOR_MODULES(..., "vfio-pci,luo_pci_test_driver").
+> 
+>  B. Make the test driver built-in, behind a Kconfig option like the
+>     existing CONFIG_LIVEUPDATE_TEST, and drop this patch from this
+>     series. vfio-pci would still need exports though.
+> 
+> Can you say more about what your concern is?
 
-https://patch.msgid.link/20261123083337.2731019-9-aneesh.kumar@kernel.org
+The concern is to add dangerous exports without in-tree actual users.
 
-So you can skip reviewing those patches for now.
+> Is it mainly about which
+> modules can call these functions, or about drivers registering Live
+> Update file handlers at all? If it's the latter, I'd like to understand
+> it, since that's how drivers like vfio-pci are expected to preserve
 
--aneesh
+The main concert is adding it without a real user, which is a complete
+no-go.  But even with a user like vfio-pci (which should have been part
+of the series) this looks dangerous enough to not be exported globally.
+
+---end quoted text---
