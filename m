@@ -1,56 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310165;
-	b=jrT3+ETKsiFBTboXfAk5fclojalGzfn8N8dkSeRBCNCwnumlB8O9lQ5+WDx4VEuFZZv2
-	 LWugTIdXFb8VEgp5y/Ndpj2w7aQ5PbHabsLgwErmcBkHFtApdiGub4Vts1WzN3mXoMLlV
-	 zJ+HhW6whnecg8SwpuY7WXuapc3ca2LRWCljGMfJBY1hm4q3dKz4EkedzEdYyhtv2cOk5
-	 nqZiX3M9ouWTq/NZur9Aa7c+UjV+wArAIwI/d4y1YL2HQ0QrnRiDLDICROIDGMAp1K4m5
-	 Dz9weQFgE+cg0e7+9yXJB4cP9u2JMRuxO5m7oalpg0vT8oDUJzNYTB1FAVKyyCZSfFg==
+	t=1796310424;
+	b=JTStmq5DCGmaC51t3BypPCaGyfnM7izXzkHAM3u7UJPR1DpVzR/FozRXqH8sg799s9xk
+	 xpGU4e0BFuElMSvtAGaQx+lQvSTMWVK6qPp/S6lDp1iXIep2hOlf33OCN/b1JoohmFwhR
+	 AIMvjJOcCbNWgSarclETMBys96sxWWmpY/uH5A/XdQCvvVFSJlPDpS19uECPkM4jbis9o
+	 lFJOhz9+ZOWRj9MzZfZCYiAnZnXgRgYwl8GrFuvjkkF5Uf26hLXpGuH/NkJGlCIxfjhOu
+	 Kz5+ct0lsfAG53SGITXjvfhtKIDMpmWXbwUzSljP3yY46tKSvof6pL/2sp5kqpIMw1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310165;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0s4G3ebQ8PQLuVtJuBZujwPiyCCBXhDh2vaai0MoNV4=;
-	b=KntADAaxIQO8yJtpO66PYjMrahVMSqFkTrwfik2Hz5oPykhrZsys2JU4/zZ/EPKXN3qR
-	 Qo0xkGqiM+gbB+8SCcVkIqaD3K9zm8DN77V+ePHNNbHBGkguvtmPbIPxDeGESYK2yJ1cA
-	 2cNl8MTrTjg7qU9Do67zIs7nXm+0pknes9c637qQLowi4oG1iKaQTs7GJwMZ/tOXMH56/
-	 6AgYgVtbUaIJ4awqeYtCpTEYiVktymfr07r21GxpnnBslhDSHlufvj2DU1+sPtEkeYbWd
-	 7+ueYXUtPJQcTxJKiwAqkpmXKLeRAj/xLq6Vn/CnRa28bUw7OvzlY8d/v/dG608/VWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310424;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ns3CsV3My4OflnJo8Kh5YFSFuVxZg2U7qi+WYBKNN6o=;
+	b=F4313Du9YttArxyNcfOv4NneKQn/RwArN5niRvZb5RqkaRNI8eKm4IKmiVkuYLBXgxi1
+	 eMIPtyTX5t9/Hzm1XKzGOFJH4RgGZATmSbnXbgX/9w7fC4/IAj+MHHfpDc8BpIj95ceOj
+	 121ZKX7Ilcycv2A/ur4IShv57cc6zbVfvLHRH5DFEY04NkwjBA7Tni75WgA8dqdr/YnVG
+	 cXes5w/8vcA6Ow0VgXDKYnZSq0X9r3SLqHq2sXNv36VZ0HWk9w7sLFfM7QcsAdu7txIKu
+	 OJ+HU3u2x0JlXxilq30YTabGGE2YtruzVAplatefWglNS+mzAcnCBRmS3Wf84IPOmfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIFIHNSv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSZy8iPP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC8E606A32F
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 15:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502C2606A322;
+	Thu,  3 Dec 2026 15:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIFIHNSv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 839C01F00896;
-	Thu,  3 Dec 2026 15:02:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSZy8iPP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0751F000C1;
+	Thu,  3 Dec 2026 15:07:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310164;
-	bh=0s4G3ebQ8PQLuVtJuBZujwPiyCCBXhDh2vaai0MoNV4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SIFIHNSvoMQ5rPQnQ25PKmvFbejbui1cGBurh6aBNPJrYT1zSKLFgEXOENZF7g4nt
-	 o73TvsAY9mkKdpTol4vogpzNVG+tgqEe04TJBTY6ufi7HiWoCEctEI/9gtPAlPPLwe
-	 aeTNurz7+UuRPaSzTU87oPeeqkhdHzRSa37cI56SkydRRB4n/piNFYq1+D8eElabvb
-	 QhMROW+JJTgleNGHQe9QYS6w48JXY+XWG9U6H3WbuDuXwjhAzD3WyWhiUttpnNH7Bb
-	 G4nucavuDm6m/FvCX7VRvDqJx83wepoH+nN70jc+VMjaFaVwQQYfSv7wRr31xRQzRq
-	 GySvi+y2RVA2w==
-Message-ID: <sashiko-outbox-248050@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI: mt7621: Release port reset controls on host
- registration failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yige Jiang" <yigejiang86@gmail.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
-References: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:02:44 +0000
+	s=k20260515; t=1796310424;
+	bh=ns3CsV3My4OflnJo8Kh5YFSFuVxZg2U7qi+WYBKNN6o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hSZy8iPPqbhIfNXolQVgZEPFX/A/9RWZ14sO3xx5AYw8QrMljwZZOvJ32a4sNz8pl
+	 CWGiAQnp38gPB3zB285IZPWRypU+mBGntvsI2V5HTzonwqktbebA6l0qmj4I4A9oyY
+	 1TGppCK27Zjjxu+dMfHlw+ge/YVc87CQyNwgpbwwpjwlv9KkRESblen7RolqAQsT+H
+	 4sbIG0vHMZi8Hq3BJal6F3ZWEtWR3aaUXmye3wd7d3YZx8O58/wLmhPCQ3q8M1ZE4E
+	 aYw2nZHJFoKj3iwvXLnQkjal8lP2UU5DjT52QXqFBw4Uzr/nrcKPBHu6gAEiqfgCqf
+	 pGCo3crQB21sg==
+Date: Thu, 3 Dec 2026 16:06:58 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Marek Vasut <marek.vasut@mailbox.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Koichiro Den <den@valinux.co.jp>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
+ rcar_gen4_pcie_common_init()
+Message-ID: <axGFkpOWUik3ahLm@ryzen>
+References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+ <aw3a7iOx369PG8Ge@ryzen>
+ <e96af57d-1c17-4530-9f75-2ef69e441f49@mailbox.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,23 +70,29 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e96af57d-1c17-4530-9f75-2ef69e441f49@mailbox.org>
 
-> mt7621_pcie_parse_port() takes an exclusive reset control for each
-> root port. If pci_host_probe() fails, mt7621_pcie_probe() returns the
-> error from mt7621_pcie_register_host() without releasing the reset
-> controls for the ports on pcie->ports. A subsequent probe can then
-> fail to acquire those controls.
->=20
-> Use the existing remove_resets path on host registration failure to
-> release the controls and return the original error.
->=20
-> Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host controll=
-er driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+On Wed, Dec 02, 2026 at 09:15:34PM +0100, Marek Vasut wrote:
+> On 11/30/26 9:22 PM, Niklas Cassel wrote:
 
-Sashiko has reviewed this patch and found no issues.
+(snip)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179630907465.68028.=
-13430770028885227002.mt7621-v2@gmail.com?part=3D1
+> > So rather than adding more per-SoC hardcoding, I would much prefer if
+> > we could finally agree on a generic DT property for this. At least
+> > Tegra, Qcom, Rockchip and S32G would benefit from such a property as
+> > well.
+> 
+> I agree with this as well. I think "[RFC PATCH v2 0/3] PCI: Describe the
+> reference clock architecture of a Link" is the proposal ?
+
+Yes.
+
+I can send a RFC v3 or a non-RFC version, but I would like some feedback
+from DT maintainers first.
+
+
+Kind regards,
+Niklas
