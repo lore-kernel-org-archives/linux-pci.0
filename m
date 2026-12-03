@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325622;
-	b=Ouhmyhh6pR3gapCRT29s7wNhB+aElh436aXkU/iCppxwi7izfHImsxr9/cQIh5+i3bZu
-	 oqeKkjmps4hicCSVNdrHmh6DOkk9bhSrxPzkazoirVMQ1Odi9kTUQrFEu6IV+jWtg8jNV
-	 qfP4uG0UpE2fiaaUz2r936F6uo4GvLr0WBMmeZ/8/U2FMgPgJHBV2FNnESuNkm7nDsJpq
-	 LXFaedIqA3CG6IrE0frxNBXtQTirdujOMBH9BkNVFb1v4Nz6VysOg5JuBbxQxVIO9eyIA
-	 qhpsa2BVYiWaGg6ggeETbpFEMj2ejuyvf4Hqfc8XVvt00/UjXmXucozzeSS8d/P8SOw==
+	t=1796325771;
+	b=GqhP5DVmY9MJJJ2gOb9HHRvctsSqdYh0z7nNEv2FR9FfI0dGGXVtgEG7kgaUcTi3DRUW
+	 pG11RlyyHCVQV/ocwm2Sq88EHzmtEbnD/1kJCGM0fGK8GYKSeYmDxQoV9Mln5EOMkvCN/
+	 a5P92g7Y+nzQq8JSA+TjBknUqkWsQyqnpuMfTO5RhUyRrOYTXAiUnqx64ZbqEBUV2qIpU
+	 YgLJfm+jsGh0cvSzAKQrKTV/4gnA2n9E5bhXms2SFohMYKpW1npwIh4X+nFw8GBFOJvjV
+	 IOkNrxP2IKIAaUTPON2TkhLB5SQxwria/vmMwVtl8CtheP/xG84qPm/q9kvQ5PJ78Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325622;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YsTsUzMUvhH2nL0JR4LI5uOSbqy4eapMRC2nEixxLWI=;
-	b=gtTrgmTFnDtS2F4yJMbxb6NCQYlOFMAd17R5UsWJ+abSviw/twyMjEPlr1KCvIEOr5H2
-	 RvsqnC3Dtn4FU0Umv/51XZzpcxgh5vMxu6JR9Vog5wvHT7B5xF3sdArTNixJE4/fq4BDK
-	 HwxLjl0UKFMcdo/I8rRGC07tiWIKKEeFZIoV24gnqatyWxihmYPWMWCiCTGj2jgZmOP7/
-	 5Z7A0wFN42nOu6yoAF9LrivR9XqHjsjVKnKsgLgtRgOdwUs6pESjqA/LHyOfMSY4KzTqz
-	 hrbgKc4k+/9TOub5T06tr26QIJhCVF0f6PLIMWDUCKNhXTHWlE/ET1kB+dKVNNTd4/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325771;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=sD/Lw4Z/PD0UKwNgRnsFoRk+16kZ8D9UFGd54LfTlpo=;
+	b=SpKfk+qKw/0bbb2cKEtxFs2illZO2tgZyKHGyp6yVCQlDEzMGL/InApww02WLT5or0i2
+	 N6YE+th2fVjGha5J2N/MZWN/kzBnHgins0pvZyA/nSEKg1dziXIHXnCR17mit7yBIr/Xf
+	 O/8d2tF75D1k/4POCAKpJowo4RMfbmaWI4eK6unLVvnRX5ctMZET5FV0rI0i7BI23jN3s
+	 6QiL32vtY6xTQN/HZugv5Sc5wIgcRh/Pi4mjSWTc/+/BprKlIZYm8pX3uBjAR7N/CeG+S
+	 BRsOOMZC6U4biCDzBF8Rtj4gsPCkbxWJWpF78heZ6PE3gEGLaIBk9lSR3ndYp4oGlKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yc+s4mMX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuopX2pZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7909606A6AB
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 19:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A559D606A33A;
+	Thu,  3 Dec 2026 19:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yc+s4mMX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9008A1F0092C;
-	Thu,  3 Dec 2026 19:20:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuopX2pZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DADC01F00933;
+	Thu,  3 Dec 2026 19:22:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325622;
-	bh=YsTsUzMUvhH2nL0JR4LI5uOSbqy4eapMRC2nEixxLWI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yc+s4mMXnf/IJgbqROebeARWRSYAPWt9SzT7PcF/Wg0PAGoYVeuR4CcVDXWFW0qia
-	 xXt/MJEWxRp1r70hcMGjZTL4wXMib2BJs6ksRkC3h1mNEkJy08qBGR5PfylX/8L7la
-	 s2wHQbcr2mZOxU8sdXSsnYsXt8Jzyk76V3NQil7IyFm2KgaTrq5AFKTrzOVJfiUOv1
-	 zYCGAPiN41izk8qU7qTaGjpKTZDtX713pABoWm/yfN3NEBRoi7ZJOdDxOk6W/GBdRc
-	 djw94OHDlL8t1lMl2UmuvH+sY3ZBux/aRRawO05FnCbJLGQQJ2puYx6Dvpc4KfLM5q
-	 eAG/2nN2E3cJQ==
-Message-ID: <sashiko-outbox-248485@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/DPC: Use DPC if platform grants DPC control but not
- AER control
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mario Limonciello" <mario.limonciello@amd.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261203-superm1-pci-dpc-v1-1-6e5dcd5b5fe9@amd.com>
-References: <20261203-superm1-pci-dpc-v1-1-6e5dcd5b5fe9@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:20:22 +0000
+	s=k20260515; t=1796325771;
+	bh=sD/Lw4Z/PD0UKwNgRnsFoRk+16kZ8D9UFGd54LfTlpo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=PuopX2pZqw0mSxS/y9JjH/ss4O6Q/VL+JodBASr46Cc2ZCL+Ve5Kn2mUmpBLSJOPt
+	 5lEaGHwHOjfIoP/idakmvOV4iKbKjLxEHYYrpx8mqhVU73l3FuiU5JlWgutL3t8x+4
+	 LHM3NE3gD295mFvmHhG41472faeDz46GEPq+ILYSvPLosjFNjC1cGzEOqy7i6Azhli
+	 EsFrBxa6Qe4BXOj43hjsfXwfK3tCkH2DWgZE8KgxrmjfTxamwHnLZ1DetLIA/5XPGy
+	 s0TClFrqh/F5NDoa+5NBLA1DIBO5vINBcA197DRtCuUbS3LUFSDRIAQdare+6vbcNx
+	 y5Y3bsujCgzPQ==
+Message-ID: <0ec60b70-1140-4028-82fa-664463efa6d8@kernel.org>
+Date: Thu, 3 Dec 2026 13:22:50 -0600
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,149 +50,57 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [Bug 222253] New: Dell PowerEdge R730 resets at boot since v6.15:
+ failed disabled ROM BARs trigger PCI realloc, I350 moved
+Content-Language: en-US
+To: Kameron Markham <kameron.markham@gmail.com>, regressions@leemhuis.info
+Cc: Linux PCI <linux-pci@vger.kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ regressions@lists.linux.dev,
+ Mika Westerberg <mika.westerberg@linux.intel.com>, bjorn@helgaas.com
+References: <bug-222253-41252@https.bugzilla.kernel.org/>
+ <CABhMZUVJjeNUwp_yT3kkyk1U+0MNw0_qF=RU39keKnypd9T2YQ@mail.gmail.com>
+ <CACpBZmVWnoRCRmvLBTQ2T94NG5Vbyw6wkg5g3crbg1MgpSS6dA@mail.gmail.com>
+ <CACpBZmXvVzT+9xS72akJm1vxHVO33z0E5f+FRpuvW1qovH9ktQ@mail.gmail.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <CACpBZmXvVzT+9xS72akJm1vxHVO33z0E5f+FRpuvW1qovH9ktQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] PCI/DPC: AER status left uncleared when native_dpc set
-  without native_aer
-- [Medium] PCI/DPC: dpc_probe() bypasses aer_cap check, causing wrong
-  config header reads
-- [Medium] PCI/DPC: enabling DPC when !native_aer races with GHES
-  recovery and FW AER
-- [Low] PCI/DPC: redundant pcie_ports_dpc_native check alongside
-  host->native_dpc
---
+On 12/3/26 13:11, Kameron Markham wrote:
+> Hi Thorsten,
+> 
+> I'm following up on Bug 222253, the Dell R730 boot regression
+> between v6.14 and v6.15. Reserving the conflicting 4 KiB range
+> let stock v6.17 boot on my R730, but the address varies with
+> the firmware layout. I withdrew my original ROM BAR patch.
+> 
+> There are similar boot-reset reports on two other Dell 13G
+> models: an XC730xd that resets when igb probes the I350 [1],
+> and an R630 that logs a machine check on 6.17 [2]. I haven't
+> verified the same underlying conflict on those machines.
+> 
+> Could you confirm whether this is still being tracked and
+> point me to whoever should review a platform-specific fix
+> for the suspected hidden thermal BAR conflict?
+> 
+> https://bugzilla.kernel.org/show_bug.cgi?id=222253
+> 
+> [1] https://forum.proxmox.com/threads/186063/
+> [2] https://forum.proxmox.com/threads/177201/
+> 
+> Thanks,
+> Kameron
 
-commit 7e9d77620762d00c0afd4d8efdb677a13fe25294
-Author: Mario Limonciello <mario.limonciello@amd.com>
+Can you please test this branch?
 
-PCI/DPC: Use DPC if platform grants DPC control but not AER control
+https://git.kernel.org/pub/scm/linux/kernel/git/superm1/linux.git/log/?h=superm1/genoa-mess
 
-This commit enables the PCIe DPC port service and allows the DPC driver to
-bind when host->native_dpc is set, even if the OS does not control AER.
+Background is here:
 
-> diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-> index 2b779bd1d861b..8218e57ca861d 100644
-> --- a/drivers/pci/pcie/dpc.c
-> +++ b/drivers/pci/pcie/dpc.c
-> @@ -473,11 +473,13 @@ static void dpc_disable(struct pcie_device *dev)
->  static int dpc_probe(struct pcie_device *dev)
->  {
->  	struct pci_dev *pdev =3D dev->port;
-> +	struct pci_host_bridge *host =3D pci_find_host_bridge(pdev->bus);
->  	struct device *device =3D &dev->device;
->  	int status;
->  	u16 cap;
-> =20
-> -	if (!pcie_aer_is_native(pdev) && !pcie_ports_dpc_native)
-> +	if (!pcie_aer_is_native(pdev) && !host->native_dpc &&
-> +	    !pcie_ports_dpc_native)
->  		return -ENOTSUPP;
+https://lore.kernel.org/linux-pci/20261110-superm1-genoa-mess-v1-0-bdcb3a6f2463@kernel.org/
 
-[Severity: Medium]
-Does the DPC driver leave PCI_ERR_UNCOR_STATUS and PCI_EXP_DEVSTA uncleared
-when host->native_dpc is set without host->native_aer?
 
-On a PCI_EXP_DPC_STATUS_TRIGGER_RSN_UNCOR event, dpc_process_error() calls
-pci_aer_clear_nonfatal_status() and pci_aer_clear_fatal_status(), both of
-which return early without writing PCI_ERR_UNCOR_STATUS when
-!pcie_aer_is_native(dev).  pcie_do_recovery() likewise skips
-pcie_clear_device_status() and pci_aer_clear_nonfatal_status() when
-host->native_aer is clear.
-
-Unlike edr_handle_event(), which explicitly calls
-pci_aer_raw_clear_status() and pcie_clear_device_status(), dpc_handler()
-never clears these sticky bits.  As a result, the AER First Error Pointer
-and TLP Header Log stay latched to the first error, subsequent DPC events
-re-report stale status bits, and dpc_get_aer_uncorrect_severity() can
-misclassify a later non-fatal error as fatal if a stale fatal bit remains
-set.
-
-[Severity: Medium]
-Can checking host->native_dpc here allow dpc_probe() to bind to a port with
-pdev->aer_cap =3D=3D 0?
-
-Previously, pcie_aer_is_native() rejected ports with !dev->aer_cap.  With
-host->native_dpc accepted directly in dpc_probe() and
-get_port_device_capability(), a port that advertises DPC without AER (or
-where pci_aer_init() failed to allocate dev->aer_info and cleared
-dev->aer_cap) will now bind the DPC driver.
-
-When a DPC interrupt fires on such a port, dpc_is_surprise_removal() reads
-pdev->aer_cap + PCI_ERR_UNCOR_STATUS (offset 0x04, PCI_COMMAND) and tests
-PCI_ERR_UNC_SURPDN (bit 5, which aliases PCI_COMMAND_VGA_PALETTE),
-potentially treating a fatal DPC error as a surprise removal and skipping
-pcie_do_recovery().  dpc_get_aer_uncorrect_severity() also reads standard
-PCI header offsets 0x04, 0x08, and 0x0c as AER registers without checking
-dev->aer_cap.
-
-[Severity: Medium]
-When firmware grants DPC control via _OSC while retaining AER control for
-APEI GHES firmware-first error handling, can binding native DPC race with
-GHES recovery?
-
-pcie_do_recovery() has no bridge-level serialization across phases, and
-pci_dev_set_io_state(dev, pci_channel_io_frozen) still returns true when
-error_state is already pci_channel_io_frozen:
-
-dpc_handler() (IRQ thread)        aer_recover_work_func() (kworker)
-pcie_do_recovery(...,             pcie_do_recovery(...,
-  dpc_reset_link)                   aer_root_reset)
-  report_frozen_detected()          report_frozen_detected()
-                                      pci_dev_set_io_state() -> true
-                                    aer_root_reset()
-                                      pci_bus_error_reset()
-                                        link still disabled by DPC
-                                        timeout -> DISCONNECT
-                                    report_perm_failure_detected()
-  dpc_reset_link()
-    clear DPC_STATUS_TRIGGER
-  report_slot_reset()
-  report_resume()                   <-- races with perm failure teardown
-
-If aer_root_reset() runs while PCI_EXP_DPC_STATUS_TRIGGER still holds the
-link disabled, the secondary bus wait times out and broadcasts permanent
-failure to subordinate devices while dpc_handler() concurrently runs
-slot_reset() and resume().
-
-In addition, on surprise removal dpc_handle_surprise_removal()
-unconditionally calls pci_aer_raw_clear_status() and
-pci_clear_surpdn_errors() outside any firmware-coordinated EDR/_OST window,
-which can clear firmware-owned AER status registers while firmware is
-reading them.
-
-> diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-> index 32fc623dd4108..ffd695f8aff9a 100644
-> --- a/drivers/pci/pcie/portdrv.c
-> +++ b/drivers/pci/pcie/portdrv.c
-> @@ -259,12 +259,12 @@ static int get_port_device_capability(struct pci_de=
-v *dev)
->  	}
-> =20
->  	/*
-> -	 * With dpc-native, allow Linux to use DPC even if it doesn't have
-> -	 * permission to use AER.
-> +	 * Use DPC if we control AER, if the platform granted us control of
-> +	 * DPC, or if the user specified "pcie_ports=3Ddpc-native".
->  	 */
->  	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
->  	    pci_aer_available() &&
-> -	    (pcie_ports_dpc_native || host->native_aer))
-> +	    (pcie_ports_dpc_native || host->native_aer || host->native_dpc))
->  		services |=3D PCIE_PORT_SERVICE_DPC;
-
-[Severity: Low]
-Is the explicit pcie_ports_dpc_native check still needed here and in
-dpc_probe() now that host->native_dpc is checked?
-
-Since commit 4fe37866b0d9 ("PCI/ACPI: Centralize pcie_ports_native
-checking"), acpi_pci_root_create() folds pcie_ports_dpc_native into the
-_OSC control mask so host->native_dpc is already set whenever
-pcie_ports_dpc_native is true, and pci_init_host_bridge() sets native_dpc
-to 1 on non-ACPI systems when CONFIG_PCIEPORTBUS is enabled.  (Keeping it
-would only matter if this patch is backported to stable trees lacking that
-commit.)
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-superm1-pc=
-i-dpc-v1-1-6e5dcd5b5fe9@amd.com?part=3D1
+Thanks,
