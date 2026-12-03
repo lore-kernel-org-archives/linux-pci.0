@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305222;
-	b=5jRXymIn/XXSVeZMyMpXxEO+YG1ip/vbKfv60VpLwW6pvv5FJvl5C94vnPNcv9igr/ly
-	 nOEXeDuJnopzNtsM7vhXQ+G5DLkZbbbRMr3Y8q5aEJ+DtDoQ+8eHHIxl6q98S1pfvbY3u
-	 5sBLeNJ560ed/s6NgNBo6w8F7Mo75dvWuG3ZS5F73b8dciapCTetSeJ3GNJBbhEQOHDrv
-	 5ml+fb5RLewUi4i2OkgfY7oMbMmmgEGNU5d1XD8IAry38epMjRTHq0PxDsOSLDpBW6PPq
-	 dFjgf6wbGh1qecoplc1eTK5WmFap8ULAZASa5tOVjnIHPwBX4hOEChuP3VmnkPevCgQ==
+	t=1796305229;
+	b=PJXfiQghs9yyQZL0AMSr3VEy3v/xIh57T73slRqEsSgAh5lA0v7tAnsRvzuTCkQiv/QA
+	 aCfxMU7EXv1baX9VyrVME/76rxaYCE1H+tPqbE+3Q0KPAfTc+/Zjo9d3y1qaMO0m1lLz/
+	 5dTPTUlasnJMjH17DQSKGyyrSCjH/QoxH2jdMxxh0AMiyFjx+S9rYFXUKRKEMVUS2yYSE
+	 CroIWknS+omCSyawTPghq0xEP2MNIz5iKnOx7CVHP3FqKuUfmW6R22eBbcwLFIkG/cOSD
+	 Ksp6OOUxhz2Q6xkGTBYXJbS+e/en1rNNrWx0Q4+xXe4ixLUCSNiKx9yYUdU/cFycA1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305222;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dGh78RKLmi8RbEAHquSgrnPjLYsk+/HAD0xmRtzIorg=;
-	b=RwGFjoTuYqpQLkdh3MNd2IoIE0mMQERhhI8W6X9FdgggxDCBtl3j7/ndW3go4z1XgAtz
-	 CJ4CNg0tpta5LDeHdzNvLzPEnzfT2WUXLKNXUVFau/qtnyj30Ma2oUgfDCnIc7y5CDRFR
-	 bop7bhVNRQs+pDIj8PsPHvf512kDTOxntJ30e3McblebyPZC5s5lDgNF+Nr8/+LFiBA1u
-	 8pwy3+/Tl1ZZUSjdoCYSz4azlcq0XZHKGfOfVkjcDT989EkSvhwQ+o0NLc9LCPgzphnPC
-	 IKwYBTfhPbSWDBbI+SbYarbpQUfhxmRZ8JebqXb+P9DSLkqg7P3YiS1EHeLv7gbAvSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305229;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=sifFPR8BCKhSO42Uk0IASWJJrhWG/K18S9tv3CwhMeY=;
+	b=rIGoM+j1+4XUvAJ+lnRqBlJrlH4SnKHU6uKQ4D20Nql28FIVzqdSscLWYnYMFMZd4xr4
+	 TawtGqhE8p9M1okUlsGUiNJbLWxv/qnQyb19sEcWT2eCijdk1cjADV0HbHICHAO3WSXQ+
+	 N7/HjUtm8tUq+ktTTNgbj+Krxz7oWY3Yndt5U/lYwMCXN6kl73VGqK8dVGlvvje5ZUAAz
+	 DVTzH4BN+oU+vdpTHA27Z/uaNffuRxvohkUXcsQpgQy6hsqH3b7afFZPb+QI50MUz3Gag
+	 PXHmfM3pFw81LmPjNFCkXr+qX7MZTdcopa24PMcv/AIkJzheYF6m0+98MaLXHOE9t2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="vtdEt2f/";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dIEdON4k;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8E0D606A336;
-	Thu,  3 Dec 2026 13:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 744E8606A33E;
+	Thu,  3 Dec 2026 13:40:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 744E8606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vtdEt2f/
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dIEdON4k
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 077CC497;
-	Thu,  3 Dec 2026 05:40:18 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 035F7152B;
+	Thu,  3 Dec 2026 05:40:25 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 393133F7D8;
-	Thu,  3 Dec 2026 05:40:14 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 32BA13F7D8;
+	Thu,  3 Dec 2026 05:40:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305220; bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
-	h=From:Subject:Date:To:Cc:From;
-	b=vtdEt2f/d5mdCE3Qx9vpXB3IgusrfV0fyim3iYIAStTaRy5GSW5yLScC7ztxVBEzX
-	 WSBXoVFvPU8mQQ57b1NgK6pKnJ4qnxogSrJDyt0CI1wpd2zkxwvvldF+vkEjiUuE6x
-	 FAq3NNouNSUkOM3LhfwdYo6sTKlkbmYbH5G14CkQ=
+	t=1796305227; bh=8pEnTk/RkaU6G618sVSoZYn3OcACkCIPVcQaC6V60Gk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=dIEdON4kQfbOwx6MCQZVNiK1j7glFN+SPRE3KNiqR7GtvByxw+nIWJC0tvafl/pmO
+	 8YdaRixkps9iZJ6PiqQPwyXkxT2ZwSF1xqTPzD3TrKkADqmy5ZMtnRyIVXbjE+ROUN
+	 h23tvT356k4S8IoZsALdRXY4JhgABnSFZ6VU/Hq8=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Subject: [PATCH v8 00/22] ACPI: APEI: share GHES CPER helpers and add DT
- FFH provider
-Date: Thu, 03 Dec 2026 13:40:05 +0000
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+Date: Thu, 03 Dec 2026 13:40:06 +0000
+Subject: [PATCH v8 01/22] ACPI: APEI: GHES: wait for RCU readers before
+ unmapping
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,12 +58,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADVxEWsC/5XR22qEMBCA4VdZct1IZszJvep7lCI51kBXl0Rsy
- +K7Ny4U66WXE8j3h8yDlJBTKOR6eZAcllTSNNZBv1yIG8z4EWjydSbIUDJERufpnlyhZrjNyTK
- g2ZQ+xqE3+dancQ55NJ/9JoUvaqP3TkWnnLGkivccYvp+1t7e6zykMk/55xlfYDvdOgIQFABqL
- hrQwAE6Clsw+KY2zWtNNW66kY1Y8O/a+ectSBltuYoGvWoF2KPMd1mAPifzKnOUnZZKWCPhKIt
- /MnbnZFFlDEww5muA41GWuyxBnZNllTuIqi5AcWPYUVa7rNjJ31BV1rY1WiBIF+Iur+v6C9Dq6
- OmDAgAA
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-1-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
  Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
  Hanjun Guo <guohanjun@huawei.com>, 
@@ -90,92 +87,64 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
  sashiko-bot@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=4377;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1993;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
- b=kltb+vqxbvR/VnILY0j6rbxEdlzCvwMDpCuC8l7LY5nItAhVlv0mDhUqeE5edfmh8XosW30Vc
- oiavTp+WeatBEBl4INnlPrcohbjs/yY/roEscvxJEJXQgxcHPug4sNf
+ bh=8pEnTk/RkaU6G618sVSoZYn3OcACkCIPVcQaC6V60Gk=;
+ b=IzOTsPuuDRJ9AbZ4AiUXS4cZBUFGllByXVjmzkldDJFVRHQCLesGiCV7ylgH2FBKF3p7391WK
+ /wEWZ4MwXkYC0SwoigPKtLfwlppx9g5xdI0UfXdjFZ+whavF2Pio1tL
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-This is v8 of the GHES refactor series, rebased onto v7.4-rc5.
+ghes_has_active_errors() walks the SEA and NMI source lists under RCU
+and reads the mapped error status register for each source. The
+corresponding removal paths delete the source from the list, but unmap
+the register before waiting for existing RCU readers.
 
-The rebase incorporates the relevant fixes already present in v7.4-rc5.
-Separate preparatory patches address the remaining findings reported by
-Sashiko. These functional fixes are kept separate from the mechanical
-GHES CPER helper movements to simplify review.
+A reader that obtained the source before list_del_rcu() can therefore
+dereference the mapping after it has been released. Keep the mapping
+valid until synchronize_rcu() has drained those readers.
 
-Changes in v8:
-- Rebase the series onto v7.4-rc5.
-- Retain the relevant fixes that landed upstream after v7.
-- Add separate preparatory patches for the remaining Sashiko findings.
-- Wait for RCU readers before unmapping GHES error status registers.
-- Avoid traversing the GHES device list from the EDAC driver.
-- Track the error status pool allocation size used for queued records.
-- Drain deferred IRQ work before releasing a GHES source.
-- Apply GHESv2 read-acknowledge masks without an additional shift.
-- Revalidate the error status length after copying the complete record.
-- Free an error status cache entry when no cache slot can be selected.
-- Include architecture ACPI declarations directly from efi/cper.
-- Permit multiple users to extend the shared error status pool.
-- Keep task-work allocations valid until error reporting completes.
-- Reset FRU metadata for every CPER section.
-- Validate the remaining length before reading a CPER section.
-- Keep the original GHES CPER helper movement patches mechanical.
-
-Link to v7: https://lore.kernel.org/r/20260708-topics-ahmtib01-ras_ffh_arm_internal_review-v7-0-8b3a85216cef@arm.com
-
+Reported-by: sashiko-bot@kernel.org
+Link: https://sashiko.dev/#/message/20260708141859.0FA971F000E9%40smtp.kernel.org
+Fixes: f2edc1fb9c81 ("ACPI: APEI: GHES: Improve ghes_notify_nmi() status check")
+Fixes: b73cf7eaa6ee ("ACPI: APEI: GHES: Improve ghes_notify_sea() status check")
+Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
-Ahmed Tiba (22):
-      ACPI: APEI: GHES: wait for RCU readers before unmapping
-      EDAC: ghes: avoid traversing the GHES device list
-      ACPI: APEI: GHES: track error status pool allocation size
-      ACPI: APEI: GHES: drain deferred work before freeing a source
-      ACPI: APEI: GHES: apply read-acknowledge masks directly
-      ACPI: APEI: GHES: revalidate the error status length after copying
-      ACPI: APEI: GHES: free an estatus cache entry when no slot is found
-      efi/cper: include architecture ACPI declarations directly
-      ACPI: APEI: GHES: allow the error status pool to be extended
-      ACPI: APEI: GHES: keep task work valid through error reporting
-      ACPI: APEI: GHES: reset FRU metadata for each CPER section
-      efi/cper: validate the remaining length before reading a section
-      ACPI: APEI: GHES: share macros via a private header
-      ACPI: APEI: GHES: move CPER read helpers
-      ACPI: APEI: GHES: move GHESv2 ack and alloc helpers
-      ACPI: APEI: GHES: move estatus cache helpers
-      ACPI: APEI: GHES: move vendor record helpers
-      ACPI: APEI: GHES: move CXL CPER helpers
-      ACPI: APEI: introduce GHES CPER helper configuration
-      ACPI: APEI: share GHES CPER helpers
-      dt-bindings: firmware: add arm,ras-cper
-      RAS: add firmware-first CPER provider
+ drivers/acpi/apei/ghes.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
- Documentation/admin-guide/RAS/main.rst             |   15 +
- .../devicetree/bindings/firmware/arm,ras-cper.yaml |   52 +
- MAINTAINERS                                        |    6 +
- drivers/Makefile                                   |    2 +
- drivers/acpi/Kconfig                               |    9 +
- drivers/acpi/acpi_extlog.c                         |    7 +-
- drivers/acpi/apei/Kconfig                          |    2 +
- drivers/acpi/apei/Makefile                         |    1 -
- drivers/acpi/apei/ghes.c                           | 1129 +------------------
- drivers/acpi/apei/ghes_cper.c                      | 1159 ++++++++++++++++++++
- drivers/edac/ghes_edac.c                           |   38 +-
- drivers/firmware/efi/cper-x86.c                    |    1 +
- drivers/firmware/efi/cper.c                        |    3 +
- drivers/pci/pcie/aer.c                             |    4 +-
- drivers/ras/Kconfig                                |   13 +
- drivers/ras/Makefile                               |    1 +
- drivers/ras/cper-esource.c                         |  356 ++++++
- include/acpi/ghes.h                                |   11 +-
- include/acpi/ghes_cper.h                           |  154 +++
- include/cxl/event.h                                |    4 +-
- 20 files changed, 1825 insertions(+), 1142 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20260220-topics-ahmtib01-ras_ffh_arm_internal_review-bfddc7fc7cab
+diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+index 5d888c82efea..18dc77491277 100644
+--- a/drivers/acpi/apei/ghes.c
++++ b/drivers/acpi/apei/ghes.c
+@@ -1598,8 +1598,10 @@ static void ghes_sea_remove(struct ghes *ghes)
+ 	mutex_lock(&ghes_list_mutex);
+ 	list_del_rcu(&ghes->list);
+ 	mutex_unlock(&ghes_list_mutex);
+-	ghes_unmap_error_status(ghes);
++
++	/* Wait for RCU readers before unmapping the error status. */
+ 	synchronize_rcu();
++	ghes_unmap_error_status(ghes);
+ }
+ #else /* CONFIG_ACPI_APEI_SEA */
+ static inline int ghes_sea_add(struct ghes *ghes) { return -EINVAL; }
+@@ -1660,13 +1662,12 @@ static void ghes_nmi_remove(struct ghes *ghes)
+ 		unregister_nmi_handler(NMI_LOCAL, "ghes");
+ 	mutex_unlock(&ghes_list_mutex);
+ 
+-	ghes_unmap_error_status(ghes);
+-
+ 	/*
+ 	 * To synchronize with NMI handler, ghes can only be
+ 	 * freed after NMI handler finishes.
+ 	 */
+ 	synchronize_rcu();
++	ghes_unmap_error_status(ghes);
+ }
+ #else /* CONFIG_HAVE_ACPI_APEI_NMI */
+ static inline int ghes_nmi_add(struct ghes *ghes) { return -EINVAL; }
 
-Best regards,
 -- 
-Ahmed Tiba <ahmed.tiba@arm.com>
+2.43.0
 
