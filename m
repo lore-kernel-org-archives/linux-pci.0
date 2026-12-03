@@ -1,88 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303706;
-	b=CBabl5DUdZnis+hGiNJSbympmezUEE/IB2ptPN3FU8g1LegVTAqdNCBJttZ6SQwCYXZH
-	 uxkKAW5+Sc4Tt5IB3Tiz9bi9SmNnhzC49iWe19Dz2CGpf+LQ5FMjnnN/sZx1hgD9Mzzkf
-	 bqjDy+3yD5A7T0DXz5FvT4T7AS8trN0fdY+hlroxywjoJ/WS10XqCRIGApWgJ6OpvrIyB
-	 mV1/UncZITb5pY3QgvipAF99Hxy2xbhyHTaje9s8OX6ccz0bit0pye3CJRfkokiyPa3hN
-	 LU9XypwFF/t4yAgHlU2sfoCAvR17tFkYFAAC8fncbsTUYCwKnz8/iX/c6e+LPjXTkoA==
+	t=1796305222;
+	b=5jRXymIn/XXSVeZMyMpXxEO+YG1ip/vbKfv60VpLwW6pvv5FJvl5C94vnPNcv9igr/ly
+	 nOEXeDuJnopzNtsM7vhXQ+G5DLkZbbbRMr3Y8q5aEJ+DtDoQ+8eHHIxl6q98S1pfvbY3u
+	 5sBLeNJ560ed/s6NgNBo6w8F7Mo75dvWuG3ZS5F73b8dciapCTetSeJ3GNJBbhEQOHDrv
+	 5ml+fb5RLewUi4i2OkgfY7oMbMmmgEGNU5d1XD8IAry38epMjRTHq0PxDsOSLDpBW6PPq
+	 dFjgf6wbGh1qecoplc1eTK5WmFap8ULAZASa5tOVjnIHPwBX4hOEChuP3VmnkPevCgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303706;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=5iYwn9r5ItKcN+qaZcNU19to3FSlMpBZ1Ft/EHNJN4Y=;
-	b=hc/US/+B3Jx9VDeWH9gpVnI2g5lJF0QwwEugzrBgwomSPQDSsY48dawffnCB17sf+lpO
-	 X+fyiZcHVOFjCq86X/v8hKyVjfZF5H7GcRFqGuJvV8wcTiXUDuxyX+rr7CmvblePK9C4F
-	 SFJOD6QGcVXL6Vk80GS8KLd1nrYyJJnLUdH0ZVy3S4J15bQclqmunzAgfCf8Kz2C13qQO
-	 e+wzkRn2G2ej2TuItFPUmRnOiAfPgGvrsOOcx+B6A0GgU1b7FWglZkJQC/5Cbhl2g1Q0n
-	 EFKWSy7doVTy1SEBb4023K+NSOLLuutzOgAj6fmHslFF+A3RUgpAwV4+Fu6qHUzpC2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305222;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dGh78RKLmi8RbEAHquSgrnPjLYsk+/HAD0xmRtzIorg=;
+	b=RwGFjoTuYqpQLkdh3MNd2IoIE0mMQERhhI8W6X9FdgggxDCBtl3j7/ndW3go4z1XgAtz
+	 CJ4CNg0tpta5LDeHdzNvLzPEnzfT2WUXLKNXUVFau/qtnyj30Ma2oUgfDCnIc7y5CDRFR
+	 bop7bhVNRQs+pDIj8PsPHvf512kDTOxntJ30e3McblebyPZC5s5lDgNF+Nr8/+LFiBA1u
+	 8pwy3+/Tl1ZZUSjdoCYSz4azlcq0XZHKGfOfVkjcDT989EkSvhwQ+o0NLc9LCPgzphnPC
+	 IKwYBTfhPbSWDBbI+SbYarbpQUfhxmRZ8JebqXb+P9DSLkqg7P3YiS1EHeLv7gbAvSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAmLP8hW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3517C606A32C;
-	Thu,  3 Dec 2026 13:15:06 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="vtdEt2f/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8E0D606A336;
+	Thu,  3 Dec 2026 13:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAmLP8hW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238FE1F0089F;
-	Thu,  3 Dec 2026 13:14:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303705;
-	bh=5iYwn9r5ItKcN+qaZcNU19to3FSlMpBZ1Ft/EHNJN4Y=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=PAmLP8hWc9XYYwYxeYGh/duS1YX/TUn50BPk1R6f5Bj1VNb+gzSPedshoPkvplahF
-	 itxWOpazZfFBIqGY4LUxR+D8hOY26NS+j9n2ZB6itkHQ84Iq+uGB833Rmm1IOYoBHP
-	 +fYBXqyrPzcVU9IkNylIei8TGp4GinXb3K1qP+LMc/1Y252FgomflGojqLDQxumF6n
-	 R++LC7BGSAlmv3lyAvLgvTaW7FumBwvmydKDBAQk9cHn2aTjALQOUe7QR61HrtMzq2
-	 mByGMnZbw9LuOJBTOa0kfJ1c1yuei0Qm9VZwHZtUz6N/5cUw8/8xH+ZVStqYxdDmz9
-	 5d2KK3bYB8EdQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: "Tian, Kevin" <kevin.tian@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
-Cc: Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: RE: [PATCH v10 00/18] iommufd: TSM-backed virtual IOMMUs for
- confidential guests
-In-Reply-To: <yq5a4icu4yyk.fsf@kernel.org>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <yq5a4icu4yyk.fsf@kernel.org>
-Date: Thu, 03 Dec 2026 18:44:51 +0530
-Message-ID: <yq5afqwe33qs.fsf@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vtdEt2f/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 077CC497;
+	Thu,  3 Dec 2026 05:40:18 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 393133F7D8;
+	Thu,  3 Dec 2026 05:40:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305220; bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
+	h=From:Subject:Date:To:Cc:From;
+	b=vtdEt2f/d5mdCE3Qx9vpXB3IgusrfV0fyim3iYIAStTaRy5GSW5yLScC7ztxVBEzX
+	 WSBXoVFvPU8mQQ57b1NgK6pKnJ4qnxogSrJDyt0CI1wpd2zkxwvvldF+vkEjiUuE6x
+	 FAq3NNouNSUkOM3LhfwdYo6sTKlkbmYbH5G14CkQ=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Subject: [PATCH v8 00/22] ACPI: APEI: share GHES CPER helpers and add DT
+ FFH provider
+Date: Thu, 03 Dec 2026 13:40:05 +0000
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -92,79 +56,126 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADVxEWsC/5XR22qEMBCA4VdZct1IZszJvep7lCI51kBXl0Rsy
+ +K7Ny4U66WXE8j3h8yDlJBTKOR6eZAcllTSNNZBv1yIG8z4EWjydSbIUDJERufpnlyhZrjNyTK
+ g2ZQ+xqE3+dancQ55NJ/9JoUvaqP3TkWnnLGkivccYvp+1t7e6zykMk/55xlfYDvdOgIQFABqL
+ hrQwAE6Clsw+KY2zWtNNW66kY1Y8O/a+ectSBltuYoGvWoF2KPMd1mAPifzKnOUnZZKWCPhKIt
+ /MnbnZFFlDEww5muA41GWuyxBnZNllTuIqi5AcWPYUVa7rNjJ31BV1rY1WiBIF+Iur+v6C9Dq6
+ OmDAgAA
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
+ sashiko-bot@kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=4377;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
+ b=kltb+vqxbvR/VnILY0j6rbxEdlzCvwMDpCuC8l7LY5nItAhVlv0mDhUqeE5edfmh8XosW30Vc
+ oiavTp+WeatBEBl4INnlPrcohbjs/yY/roEscvxJEJXQgxcHPug4sNf
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+This is v8 of the GHES refactor series, rebased onto v7.4-rc5.
 
-> "Tian, Kevin" <kevin.tian@intel.com> writes:
->
->>> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->>> Sent: Wednesday, November 25, 2026 4:11 PM
->>> 
->>> This series adds IOMMUFD and PCI/TSM infrastructure for assigning PCI
->>> devices to confidential guests. A TEE Security Manager (TSM) can provide a
->>> virtual IOMMU (vIOMMU), and an IOMMUFD vDEVICE object represents a
->>> physical
->>> device within that virtual IOMMU.
->>> 
->>> The series adds a common framework for operations on vDEVICE objects and
->>> updates lifetime management to keep the VM and device-security resources
->>> available while those objects are in use.
->>> 
->>> The Arm CCA backend is provided in a separate series, together with
->>> operations for TEE Device Interface Security Protocol (TDISP) state changes
->>> and access to cached device-attestation objects.
->>> 
->>> The full series, including the Arm CCA backend, is available at:
->>> 
->>>   https://git.gitlab.arm.com/linux-arm/linux-cca.git
->>>   branch: cca/topics/7.4/cca-da-integration-v2
->>> 
->>> Notes:
->>> * Codex was used to assist with commit message formatting and code
->>>   rearrangement.
->>> 
->>> Changes from v9:
->>> https://lore.kernel.org/all/20261116081935.85372-1-
->>> aneesh.kumar@kernel.org
->>> * Split the PCI/TSM get/put helpers from removal of the legacy bind/unbind
->>>   interface.
->>> * Split the TSM lookup/reference helpers from their IOMMUFD
->>>   callers
->>> * Replace allocated PCI/TSM contexts with get/put helpers that update the
->>>   DSM user count on PF0. Remove unused context accessors and
->>>   pci_tsm_is_configured().
->>> * Add a tagged union for the physical IOMMU and TSM pointers in a
->>> vIOMMU.
->>> 
->>
->> I think this is respun too quickly. As Jason pointed out there are many dependencies
->> here, so it's still far from landing. It would be better to allow more time between
->> versions to ensure receiving as much feedback as possible from key stakeholders
->>  (Jason, Alexey, etc.)
->>
->
-> One reason for the quick respin was to accommodate feedback from related
-> discussions in other threads. The last two patches and their locking
-> will be simplified further based on:
->
-> https://patch.msgid.link/20261123083337.2731019-9-aneesh.kumar@kernel.org
->
-> So you can skip reviewing those patches for now.
->
+The rebase incorporates the relevant fixes already present in v7.4-rc5.
+Separate preparatory patches address the remaining findings reported by
+Sashiko. These functional fixes are kept separate from the mechanical
+GHES CPER helper movements to simplify review.
 
-To elaborate, with the changes I have ready, PF0 removal retries the
-disconnect until dsm_context_users reaches zero. While waiting, it drops
-pci_tsm_rwsem and waits on the tsm_dev::disconnect_wait wait queue. This
-allows pci_dsm_context_put() to release assignment references and wake
-the waiter. PF0 removal therefore waits for the disconnect to complete.
+Changes in v8:
+- Rebase the series onto v7.4-rc5.
+- Retain the relevant fixes that landed upstream after v7.
+- Add separate preparatory patches for the remaining Sashiko findings.
+- Wait for RCU readers before unmapping GHES error status registers.
+- Avoid traversing the GHES device list from the EDAC driver.
+- Track the error status pool allocation size used for queued records.
+- Drain deferred IRQ work before releasing a GHES source.
+- Apply GHESv2 read-acknowledge masks without an additional shift.
+- Revalidate the error status length after copying the complete record.
+- Free an error status cache entry when no cache slot can be selected.
+- Include architecture ACPI declarations directly from efi/cper.
+- Permit multiple users to extend the shared error status pool.
+- Keep task-work allocations valid until error reporting completes.
+- Reset FRU metadata for every CPER section.
+- Validate the remaining length before reading a CPER section.
+- Keep the original GHES CPER helper movement patches mechanical.
 
-TSM unregistration disconnects all DSMs using the same checks and
-wait/retry mechanism. Once they are disconnected, it drops the initial
-user reference taken during tsm_register() and waits for a completion
-while the remaining users, such as vIOMMUs, release their references.
+Link to v7: https://lore.kernel.org/r/20260708-topics-ahmtib01-ras_ffh_arm_internal_review-v7-0-8b3a85216cef@arm.com
 
-This considerably simplifies the last two patches. Based on your earlier
-feedback, I will wait another week before sending these changes?
+---
+Ahmed Tiba (22):
+      ACPI: APEI: GHES: wait for RCU readers before unmapping
+      EDAC: ghes: avoid traversing the GHES device list
+      ACPI: APEI: GHES: track error status pool allocation size
+      ACPI: APEI: GHES: drain deferred work before freeing a source
+      ACPI: APEI: GHES: apply read-acknowledge masks directly
+      ACPI: APEI: GHES: revalidate the error status length after copying
+      ACPI: APEI: GHES: free an estatus cache entry when no slot is found
+      efi/cper: include architecture ACPI declarations directly
+      ACPI: APEI: GHES: allow the error status pool to be extended
+      ACPI: APEI: GHES: keep task work valid through error reporting
+      ACPI: APEI: GHES: reset FRU metadata for each CPER section
+      efi/cper: validate the remaining length before reading a section
+      ACPI: APEI: GHES: share macros via a private header
+      ACPI: APEI: GHES: move CPER read helpers
+      ACPI: APEI: GHES: move GHESv2 ack and alloc helpers
+      ACPI: APEI: GHES: move estatus cache helpers
+      ACPI: APEI: GHES: move vendor record helpers
+      ACPI: APEI: GHES: move CXL CPER helpers
+      ACPI: APEI: introduce GHES CPER helper configuration
+      ACPI: APEI: share GHES CPER helpers
+      dt-bindings: firmware: add arm,ras-cper
+      RAS: add firmware-first CPER provider
 
--aneesh
+ Documentation/admin-guide/RAS/main.rst             |   15 +
+ .../devicetree/bindings/firmware/arm,ras-cper.yaml |   52 +
+ MAINTAINERS                                        |    6 +
+ drivers/Makefile                                   |    2 +
+ drivers/acpi/Kconfig                               |    9 +
+ drivers/acpi/acpi_extlog.c                         |    7 +-
+ drivers/acpi/apei/Kconfig                          |    2 +
+ drivers/acpi/apei/Makefile                         |    1 -
+ drivers/acpi/apei/ghes.c                           | 1129 +------------------
+ drivers/acpi/apei/ghes_cper.c                      | 1159 ++++++++++++++++++++
+ drivers/edac/ghes_edac.c                           |   38 +-
+ drivers/firmware/efi/cper-x86.c                    |    1 +
+ drivers/firmware/efi/cper.c                        |    3 +
+ drivers/pci/pcie/aer.c                             |    4 +-
+ drivers/ras/Kconfig                                |   13 +
+ drivers/ras/Makefile                               |    1 +
+ drivers/ras/cper-esource.c                         |  356 ++++++
+ include/acpi/ghes.h                                |   11 +-
+ include/acpi/ghes_cper.h                           |  154 +++
+ include/cxl/event.h                                |    4 +-
+ 20 files changed, 1825 insertions(+), 1142 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20260220-topics-ahmtib01-ras_ffh_arm_internal_review-bfddc7fc7cab
+
+Best regards,
+-- 
+Ahmed Tiba <ahmed.tiba@arm.com>
+
