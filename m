@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796335243;
-	b=bkKCw0Cqf1zC3Ibv7ZER1uVNNqXdKoJvCUgu68Z3pRkQuh4yDPSUIXJ9n2tqS7WVV27F
-	 8YAjaGkoE/AXc6/MLmI+uhJSQF3AmRJ6fGCHo89SQcKWlFm92nYMT6ZjPtFKktsBD58pE
-	 gTylEVgPJ+j+qkSS3HkxibyTw/Hx4PWFpY+1BoE8el5HN6tY7rWhO4QPaS2+d+es/hfxz
-	 0r6Zqlj+6/4W2YQGRNnpITIqFjq0z3vDQ6rr7wYAiwzjvHvNxyMWw6LGALWAieuf3kB0l
-	 o/KQ+wL9Yesod9+eHtETymPfP/rSy/7Akf/QQsK9d8VHc+XtCkZrMjAXWY87pvL7M/Q==
+	t=1796335356;
+	b=Snqij/sIQXwSTBzZ13enIrPys8/s/LtDXxRAiRLgBfY+ABXaM8crV3ZBMQoDK20EhE3S
+	 4cKvewX6fO0xzUVKjQxtRFXd2YKqqsvIFsdNzJKhF2RtME+9z+rS7pMbWR9af6ZrBQPXE
+	 5pHytOc1GzmFsXFC0DY7DdqqZbXvoPmF9Zq6GKp17UpV9t+QohDhx60hqAdwUn3gUvn5v
+	 E+a4hwbyUco+JgPe/Ev+cyjIZKGnqprqhayuifChpb+8tn/WJv70VZbfgoNu2MjkVyNfZ
+	 uPZCTJQcK2cZF8Q/3QzlHLY3e5bqSFzLnN+BXQI3gZEkivE60BD+NGeNy7+Wtc73Q4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335356;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=aSblONgGc/bfg12xdNOCWAHWhh4IuW7l5hyvfsj8ZDc=;
-	b=hommPmWZNGxxL6uzSr4k7dvDIH6wqeh9ZEGhluXOnvFrS+2cBi+m6Hr/1czBq8ekaoZj
-	 mz9HtqREe1oA2sg0Lr7eIXbiDdYTF1fVActTB8QtNA8im2vOvrE+wp19fqNQmMih4drYQ
-	 udA5W4s/fLdHhBdFX8H5EcJniuSQXQ/bNJ3Xk/v83wwhvSeQ/xA1xq58cH/QMUdIMFME5
-	 prwYWsv1iC7cLxEAsU/VkKCv2f1OA7A1P8HcxVseWyWk87N3Xdeq/TrdpcdgPXMC1XvyJ
-	 XKlJERFv0OCfH6jyGjghG0822IiQmw/yn+B1tcgmyeWAoUSfreQJJlO+Krsp9vKv1bg==
+	bh=/XC2aZBgrnmZNwNMqmLRqK/Yn3ku7BmPwdprhBKwyE4=;
+	b=GBn4HyAah9VFAUXTVjpkip03FPieySW57vtiS53E3JY6coLyHOftcwbjnWNyTxRdv3g5
+	 uvgKOxptxVgwG1R2stnc+NGfAVclpnyMGqTu2etRdyVZzGWn9us3DbsEtkzAMdxF+9woy
+	 eErxnTTFmP6qHDYTTW2Rb63vq0HiproQY6iAOxK3OgXUWnfM0/+T4L2RVwRy2FdTduiP2
+	 YLOriNka38xN+B+GqAOiAodpJepEoasxbE2TtXYhv8DSoAB7lhQZE0//0X7QQlX/PBCuq
+	 FXgJ6O1KgPpMvjOgTYxSfgaCkCsIoeQjrQS1w14O/xM3qn+6uyVLDRKOrqrCCYML9rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDBv4qSJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxI16uNL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0745D606A689;
-	Thu,  3 Dec 2026 22:00:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC6B606A32C;
+	Thu,  3 Dec 2026 22:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDBv4qSJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69A561F00A24;
-	Thu,  3 Dec 2026 22:00:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxI16uNL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04CC1F0092B;
+	Thu,  3 Dec 2026 22:02:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796335242;
-	bh=aSblONgGc/bfg12xdNOCWAHWhh4IuW7l5hyvfsj8ZDc=;
+	s=k20260515; t=1796335356;
+	bh=/XC2aZBgrnmZNwNMqmLRqK/Yn3ku7BmPwdprhBKwyE4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HDBv4qSJTB4ZqYjqcEsQpllvW3zcIES3WfejAklNLcqrh0nflBORECzQqZgQVyTXD
-	 VR+E/lp2DE/qEa1kBqA50aGL4SuZSo/ONSkpj5pgM58kEZbcCaE6wYe3fiI43HPif6
-	 3Mj2WnHcujzUzIc9zuaahjrH4N1+2U7n6rOOJ0eFKTXjb4xooQ6+Rnu6o9ebcHcwh9
-	 A4gj5TVUv5IWeVJ03FsepFtP6lDSprhFjNkzl0bop3EBp5NOdtPmEQgjI350mu+0Zt
-	 D1Eyrs7vikn5t8S4oued4nfCB9e6vTs+NQQLW/ajvDmWRg9xkS1PdlkEFQrcbBZh5S
-	 7Z1UKZStjCYfg==
-Message-ID: <sashiko-outbox-248718@kernel.org>
+	b=ZxI16uNLj6+93Rak2bKVqYIspJDB9T+udpxjPQKerXy85I+FrBiCZPxXTcGRC+wRg
+	 uRqzN0P8uTv5N2UWo2G1UWXUww1ufijomHHwAW5E6ipM4Rt2xfxFx9++JZh6XEPhVW
+	 6fsBq7l+u/idU0uh4bBjOsM8u601Vd8wrsjpkNEPEfpSbi1nLjWI87Kl3NoYteGWHE
+	 YiGlW8eeIKbg5JWB+mZXesSOO8sGsfOKqTap889dPyMaCOjtTqJxYLkUXumZFY4wff
+	 I7gSPrztfYzllNTRbxbXawEshLiw3M+8IizK5T+UgvBfzp+qDvCPpW+O1FGPMhLIvY
+	 vYsdQXgXV+f6A==
+Message-ID: <sashiko-outbox-248723@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v29 3/4] rust: leds: Add multicolor classdev
- abstractions
+Subject: Re: [PATCH v29 1/4] rust: leds: Add basic led classdev abstractions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Markus Probst" <markus.probst@posteo.de>
 Cc: linux-leds@vger.kernel.org, linux-pci@vger.kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261203-rust_leds-v29-3-dc8a8ccb96d7@posteo.de>
+In-Reply-To: <20261203-rust_leds-v29-1-dc8a8ccb96d7@posteo.de>
 References: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
- <20261203-rust_leds-v29-3-dc8a8ccb96d7@posteo.de>
+ <20261203-rust_leds-v29-1-dc8a8ccb96d7@posteo.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 22:00:42 +0000
+Date: Thu, 03 Dec 2026 22:02:35 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,176 +60,146 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] rust: leds: unsynchronized led_mc_calc_color_components() in
-  callbacks
-- [Low] rust: leds: broken rustdoc links when LEDS_CLASS_MULTICOLOR=3Dm
-- [Low] rust: leds: missing INVARIANT comments and #[inline] in
-  multicolor.rs
+- [High] rust: leds: missing kCFI cfi_encoding for enum led_brightness
+  in callbacks
+- [High] rust: leds: double-put of software_node fwnode in
+  PinnedDrop::drop()
+- [Medium] rust: leds: safe DeviceBuilder::build() allows UAF via
+  core::mem::forget()
+- [Medium] rust: leds: aliased mutable references in
+  Adapter::blink_set_callback()
+- [Low] rust: leds: T::MAX_BRIGHTNESS checks mismatch runtime
+  max_brightness overrides
+- [Low] rust: leds: DeviceBuilder typestate allows invalid states and
+  drops errors
+- [Low] rust: leds: missing inline on Color::try_from() and
+  Device::deref()
 --
 
-commit 1e49a309518af64831c1082f7d1d80c038a985c7
+commit 3198ee5b6a5df02b501695f833e966524250cb17
 Author: Markus Probst <markus.probst@posteo.de>
 
-rust: leds: Add multicolor classdev abstractions
+rust: leds: Add basic led classdev abstractions
 
-This commit adds Rust abstractions for multicolor LED class devices
-(struct led_classdev_mc and struct mc_subled), including the MultiColor
-mode, MultiColorDevice, MultiColorSubLed, MultiColorSubLedBuilder, and
-DeviceBuilder::build_multicolor().
+This commit adds basic Rust abstractions for LED class devices, including
+the LedOps trait, DeviceBuilder, and the Device wrapper around struct
+led_classdev.
 
 > diff --git a/rust/kernel/led.rs b/rust/kernel/led.rs
-> index f0c64821334ba..56ffc5bc4933a 100644
-> --- a/rust/kernel/led.rs
-> +++ b/rust/kernel/led.rs
-> @@ -32,8 +32,17 @@
->      types::Opaque, //
->  };
-> =20
-> +#[cfg(CONFIG_LEDS_CLASS_MULTICOLOR =3D "y")]
-> +mod multicolor;
->  mod normal;
-> =20
-> +#[cfg(CONFIG_LEDS_CLASS_MULTICOLOR =3D "y")]
-> +pub use multicolor::{
-> +    MultiColor,
-> +    MultiColorDevice,
-> +    MultiColorSubLed,
-> +    MultiColorSubLedBuilder, //
-> +};
->  pub use normal::{
->      Device,
->      Normal, //
-> @@ -235,7 +244,24 @@ pub enum Color {
->      Violet =3D bindings::LED_COLOR_ID_VIOLET,
->      Yellow =3D bindings::LED_COLOR_ID_YELLOW,
->      Ir =3D bindings::LED_COLOR_ID_IR,
-> +    #[cfg_attr(
-> +        CONFIG_LEDS_CLASS_MULTICOLOR,
-> +        doc =3D "Use this color for a [`MultiColor`] led."
-> +    )]
-> +    #[cfg_attr(
-> +        not(CONFIG_LEDS_CLASS_MULTICOLOR),
-> +        doc =3D "Use this color for a `MultiColor` led."
-> +    )]
-> +    /// If the led supports RGB, use [`Color::Rgb`] instead.
->      Multi =3D bindings::LED_COLOR_ID_MULTI,
-> +    #[cfg_attr(
-> +        CONFIG_LEDS_CLASS_MULTICOLOR,
-> +        doc =3D "Use this color for a [`MultiColor`] led with rgb suppor=
-t."
-> +    )]
-> +    #[cfg_attr(
-> +        not(CONFIG_LEDS_CLASS_MULTICOLOR),
-> +        doc =3D "Use this color for a `MultiColor` led with rgb support."
-> +    )]
->      Rgb =3D bindings::LED_COLOR_ID_RGB,
->      Purple =3D bindings::LED_COLOR_ID_PURPLE,
->      Orange =3D bindings::LED_COLOR_ID_ORANGE,
-> @@ -268,7 +294,14 @@ fn try_from(value: u32) -> core::result::Result<Self=
-, Self::Error> {
->  ///
->  /// Each led mode has its own led class device type with different capab=
-ilities.
->  ///
-> -/// See [`Normal`].
-> +#[cfg_attr(
-> +    CONFIG_LEDS_CLASS_MULTICOLOR,
-> +    doc =3D "See [`Normal`] and [`MultiColor`]."
-> +)]
-> +#[cfg_attr(
-> +    not(CONFIG_LEDS_CLASS_MULTICOLOR),
-> +    doc =3D "See [`Normal`] and `MultiColor`."
-> +)]
->  pub trait Mode: private::Sealed {
->      /// The class device for the led mode.
->      type Device<'bound, T: LedOps<Mode =3D Self> + 'bound>: Deref<Target=
- =3D T>;
-
-[Severity: Low]
-Will these cfg_attr doc attributes break make rustdoc when
-CONFIG_LEDS_CLASS=3Dy and CONFIG_LEDS_CLASS_MULTICOLOR=3Dm?
-
-LEDS_CLASS_MULTICOLOR is tristate, and conf_write_rustccfg() emits the bare
-CONFIG_LEDS_CLASS_MULTICOLOR cfg for both y and m.  When it is set to m,
-mod multicolor and MultiColor are not compiled because they are gated on
-CONFIG_LEDS_CLASS_MULTICOLOR =3D "y", so the intra-doc links to MultiColor =
-on
-Color::Multi, Color::Rgb, and Mode become unresolved and fail rustdoc under
--Dwarnings.
-
-Checking CONFIG_LEDS_CLASS_MULTICOLOR =3D "y" in these cfg_attr conditions
-would match the module gate.
-
-> diff --git a/rust/kernel/led/multicolor.rs b/rust/kernel/led/multicolor.rs
 > new file mode 100644
-> index 0000000000000..492a132579d6c
+> index 0000000000000..e21b81e863cbe
 > --- /dev/null
-> +++ b/rust/kernel/led/multicolor.rs
+> +++ b/rust/kernel/led.rs
 
 [ ... ]
 
-> +    /// Build the sub led descriptor.
+> +impl<S: DeviceBuilderState> DeviceBuilder<'static, S> {
+> +    /// Creates a new [`DeviceBuilder`].
 > +    #[inline]
-> +    pub const fn build(self) -> MultiColorSubLed {
-> +        MultiColorSubLed(Opaque::new(bindings::mc_subled {
-> +            brightness: 0,
-> +            channel: self.channel,
-> +            color_index: self.color as u32,
-> +            intensity: self.initial_intensity,
-> +            max_intensity: if let Some(max_intensity) =3D self.max_inten=
-sity {
-> +                max_intensity.get()
-> +            } else {
-> +                0
-> +            },
-> +        }))
-> +    }
-
-[ ... ]
-
-> +impl Clone for MultiColorSubLed {
-> +    fn clone(&self) -> Self {
-> +        Self(Opaque::new(bindings::mc_subled {
-> +            color_index: self.color() as u32,
-> +            brightness: self.brightness(),
-> +            intensity: self.intensity(),
-> +            max_intensity: self.max_intensity().map(NonZero::get).unwrap=
-_or_default(),
-> +            channel: self.channel(),
-> +        }))
-> +    }
-> +}
-
-[ ... ]
-
-> +impl<'bound, T: LedOps + 'bound> Deref for MultiColorDevice<'bound, T> {
-> +    type Target =3D T;
-> +
-> +    fn deref(&self) -> &Self::Target {
-> +        &self.ops
+> +    #[expect(
+> +        clippy::new_without_default,
+> +        reason =3D "no need and derive is prevented by S"
+> +    )]
+> +    pub fn new() -> Self {
+> +        Self {
+> +            fwnode: None,
+> +            name: None,
+> +            devicename: None,
+> +            devname_mandatory: false,
+> +            initial_brightness: 0,
+> +            color: Color::default(),
+> +            _p: PhantomData,
+> +        }
 > +    }
 > +}
 > +
-> +// SAFETY: A `led::MultiColorDevice` can be unregistered from any thread.
-> +unsafe impl<'bound, T: 'bound + Send> Send for MultiColorDevice<'bound, =
-T> {}
-> +
-> +// SAFETY: `led::MultiColorDevice` can be shared among threads because a=
-ll methods of `led::Device`
-> +// are thread safe.
-> +unsafe impl<'bound, T: 'bound + Sync> Sync for MultiColorDevice<'bound, =
-T> {}
+> +impl<'init> DeviceBuilder<'init, Unnamed> {
+> +    /// Sets the firmware node.
+> +    #[inline]
+> +    pub fn fwnode(self, fwnode: Option<ARef<FwNode>>) -> Self {
+> +        Self { fwnode, ..self }
+> +    }
 
 [Severity: Low]
-MultiColorSubLed documents an Invariants section, so
-MultiColorSubLedBuilder::build() and MultiColorSubLed::clone() should carry
-INVARIANT comments explaining why the invariants hold.
+Can DeviceBuilder::<Named>::new() without calling name() or
+DeviceBuilder::<Unnamed>::new() with fwnode set to None ever succeed?
+Because DeviceBuilder::build() always sets default_label to NULL,
+led_compose_name() returns -EINVAL when both fwnode and default_label are
+NULL; taking the required name or ARef<FwNode> in the constructors would
+enforce this at compile time.
 
-In addition, MultiColorSubLed::clone() and MultiColorDevice::deref() are
-small kernel-crate methods missing #[inline], and the Sync safety comment on
-MultiColorDevice refers to led::Device instead of led::MultiColorDevice.
+Also, hardcoding 'static on DeviceBuilder::new() instead of 'init prevents
+passing a non-'static &'init CStr to name() or devicename() on a local
+builder variable.  In addition, Adapter::brightness_set_callback() silently
+discards errors returned by LedOps::brightness_set() when BLOCKING is false,
+which is not documented on LedOps.
+
+[ ... ]
+
+> +impl TryFrom<u32> for Color {
+> +    type Error =3D zerocopy::ValidityError<u32, Color>;
+> +
+> +    fn try_from(value: u32) -> core::result::Result<Self, Self::Error> {
+> +        try_transmute!(value)
+> +    }
+> +}
+
+[Severity: Low]
+This isn't a bug, but Color::try_from() here and Device::deref() in
+rust/kernel/led/normal.rs are single-expression kernel crate methods missing
+#[inline].  In addition, struct Device in rust/kernel/led/normal.rs lacks an
+# Invariants doc section (and matching // INVARIANT: comments in
+DeviceBuilder::build()) for the registration and validity invariants relied
+on by PinnedDrop::drop().
+
+> diff --git a/rust/kernel/led/normal.rs b/rust/kernel/led/normal.rs
+> new file mode 100644
+> index 0000000000000..a22c29cfd2628
+> --- /dev/null
+> +++ b/rust/kernel/led/normal.rs
+
+[ ... ]
+
+> +impl<'init, S: DeviceBuilderState> DeviceBuilder<'init, S> {
+> +    /// Registers a new [`Device`].
+> +    pub fn build<'bound: 'init, T: LedOps + 'bound>(
+> +        self,
+> +        parent: &'bound device::Device<Bound>,
+> +        ops: impl PinInit<T, Error> + 'init,
+> +    ) -> impl PinInit<Device<'bound, T>, Error> + 'init {
+
+[Severity: Medium]
+Can a safe caller trigger a use-after-free or NULL pointer dereference by
+leaking the returned Device<'bound, T> with core::mem::forget()?
+
+DeviceBuilder::build() is a safe function that registers led_classdev
+directly with led_classdev_register_ext() without devres cleanup, relying on
+PinnedDrop::drop() to call led_classdev_unregister().  Leaking a heap-pinned
+Device<'bound, T> via core::mem::forget() is safe in Rust and leaves the
+classdev registered after 'bound ends or parent unbinds, so subsequent C
+callbacks dereference dangling 'bound references in ops and led_module_get()
+dereferences a NULL parent->driver->owner.  Marking build() unsafe with a
+no-forget contract (like MiscDeviceRegistration::register()) or tying
+unregistration to devres would close this hole.
+
+> +        const_assert!(T::MAX_BRIGHTNESS <=3D i32::MAX.unsigned_abs() || =
+!T::HAS_BRIGHTNESS_GET);
+
+[Severity: Low]
+Does this compile-time check match the runtime led_cdev->max_brightness
+after led_classdev_register_ext() runs?
+
+led_classdev_register_ext() overwrites led_cdev->max_brightness from the
+fwnode "max-brightness" property without clamping to T::MAX_BRIGHTNESS or
+i32::MAX, and replaces 0 with LED_FULL (255).  As a result, brightness_set()
+can receive values above T::MAX_BRIGHTNESS, a firmware value above i32::MAX
+causes brightness_get_callback() to fail with -EINVAL, and
+debug_assert!(*val <=3D T::MAX_BRIGHTNESS) in brightness_get_callback() can
+panic under CONFIG_RUST_DEBUG_ASSERTIONS=3Dy when returning a value valid f=
+or
+(*led_cdev).max_brightness.
 
 [ ... ]
 
@@ -238,78 +207,114 @@ MultiColorDevice refers to led::Device instead of led::MultiColorDevice.
 > +        led_cdev: *mut bindings::led_classdev,
 > +        brightness: u32,
 > +    ) {
-> +        // SAFETY: The function's contract guarantees that `led_cdev` is=
- a valid pointer to a
-> +        // `led_classdev` embedded within a `led::MultiColorDevice`.
-> +        let classdev =3D unsafe { MultiColorDevice::<T>::from_raw(led_cd=
-ev) };
-> +
-> +        // SAFETY: `classdev.classdev.get()` is guaranteed to be a point=
-er to a valid
-> +        // `led_classdev_mc`.
-> +        unsafe { bindings::led_mc_calc_color_components(classdev.classde=
-v.get(), brightness) };
-> +
-> +        let _ =3D classdev.brightness_set(brightness);
-> +    }
-> +
-> +    /// # Safety
-> +    /// `led_cdev` must be a valid pointer to a `led_classdev` embedded =
-within a
-> +    /// `led::MultiColorDevice`.
-> +    /// This function is called on setting the brightness of a led immed=
-iately.
+
+[ ... ]
+
 > +    unsafe extern "C" fn brightness_set_blocking_callback(
 > +        led_cdev: *mut bindings::led_classdev,
 > +        brightness: u32,
 > +    ) -> i32 {
+
+[ ... ]
+
+> +    unsafe extern "C" fn brightness_get_callback(led_cdev: *mut bindings=
+::led_classdev) -> u32 {
+
+[Severity: High]
+Will these callbacks trigger a kCFI panic on CONFIG_CFI_CLANG=3Dy kernels?
+
+In include/linux/leds.h, struct led_classdev declares brightness_set,
+brightness_set_blocking, and brightness_get with enum led_brightness, which
+Clang encodes by enum tag name rather than as u32.  Because led_brightness
+is not declared in rust/bindgen_parameters with --newtype-enum and
+#[cfi_encoding=3D"14led_brightness"] and these callbacks use raw u32, every
+indirect call from the C LED core (including led_update_brightness() during
+registration or sysfs reads) will fail the kCFI check and trap.
+
+[ ... ]
+
+> +    unsafe extern "C" fn blink_set_callback(
+> +        led_cdev: *mut bindings::led_classdev,
+> +        delay_on: *mut usize,
+> +        delay_off: *mut usize,
+> +    ) -> i32 {
 > +        from_result(|| {
 > +            // SAFETY: The function's contract guarantees that `led_cdev=
 ` is a valid pointer to a
-> +            // `led_classdev` embedded within a `led::MultiColorDevice`.
-> +            let classdev =3D unsafe { MultiColorDevice::<T>::from_raw(le=
-d_cdev) };
+> +            // `led_classdev` embedded within a `led::Device`.
+> +            let classdev =3D unsafe { Device::<T>::from_raw(led_cdev) };
 > +
-> +            // SAFETY: `classdev.classdev.get()` is guaranteed to be a p=
-ointer to a valid
-> +            // `led_classdev_mc`.
-> +            unsafe { bindings::led_mc_calc_color_components(classdev.cla=
-ssdev.get(), brightness) };
-> +
-> +            classdev.brightness_set(brightness)?;
+> +            classdev.blink_set(
+> +                // SAFETY: The function's contract guarantees that `dela=
+y_on` points to a `usize`
+> +                // and is exclusive for the period of this function.
+> +                unsafe { &mut *delay_on },
+> +                // SAFETY: The function's contract guarantees that `dela=
+y_off` points to a `usize`
+> +                // and is exclusive for the period of this function.
+> +                unsafe { &mut *delay_off },
+> +            )?;
 > +            Ok(0)
 > +        })
 > +    }
 
 [Severity: Medium]
-Can calling led_mc_calc_color_components() here race with concurrent
-brightness updates?
+Are delay_on and delay_off actually exclusive when blink_set_callback() is
+called?
 
-led_mc_calc_color_components() updates subled_info[i].brightness in-place
-with plain non-atomic stores and no lock.  The LED core does not serialize
-brightness callbacks under one lock: for non-blocking LEDs,
-led_timer_function() in softirq context can run concurrently with sysfs
-brightness_store(), and for blocking LEDs, led_set_brightness_sync() can
-race with set_brightness_delayed() on leds_wq:
+In drivers/leds/trigger/ledtrig-timer.c, led_delay_on_store() calls
+led_blink_set(led_cdev, &state, &led_cdev->blink_delay_off) without holding
+any per-LED lock, and led_blink_setup() invokes led_cdev->blink_set()
+directly.  Because kernfs_fop_write_iter() only serializes per open file
+description, two concurrent writes to delay_on on separate file descriptors
+reach blink_set_callback() together and construct aliasing &mut usize
+references to led_cdev->blink_delay_off, causing Rust aliasing and data-race
+undefined behavior.
 
-CPU0                                CPU1
-brightness_store()                  <softirq>
-  brightness_set_callback(255)      led_timer_function()
-    led_mc_calc_color_components()    brightness_set_callback(0)
-    classdev.brightness_set(255)        led_mc_calc_color_components()
-      subleds()[0].brightness()           subled_info[i].brightness =3D 0
-      subleds()[1].brightness()  <-- data race / torn channel values
+[ ... ]
 
-Because Adapter calls led_mc_calc_color_components() before entering
-LedOps::brightness_set(), a driver cannot hold its own lock across the
-calculation and hardware update, resulting in a data race and torn
-per-channel brightness values programmed into the LED hardware.
+> +#[pinned_drop]
+> +impl<'bound, T: 'bound> PinnedDrop for Device<'bound, T> {
+> +    fn drop(self: Pin<&mut Self>) {
+> +        let raw =3D self.classdev.get();
+> +        // SAFETY: The existence of `self` guarantees that `self.classde=
+v.get()` is a pointer to a
+> +        // valid `led_classdev`.
+> +        let dev: &device::Device =3D unsafe { device::Device::from_raw((=
+*raw).dev) };
+> +
+> +        let _fwnode =3D dev
+> +            .fwnode()
+> +            // SAFETY: the reference count of `fwnode` has previously be=
+en
+> +            // incremented in `led::DeviceBuilder::build`.
+> +            .map(|fwnode| unsafe { ARef::from_raw(NonNull::from(fwnode))=
+ });
+> +
+> +        // SAFETY: The existence of `self` guarantees that `self.classde=
+v` has previously been
+> +        // successfully registered with `led_classdev_register_ext`.
+> +        unsafe { bindings::led_classdev_unregister(raw) };
+> +    }
+> +}
 
-Exposing a method on MultiColorDevice so drivers call
-led_mc_calc_color_components() under their own lock would avoid the race,
-let devices with hardware global brightness skip it, and allow blink_set()
-to compute channel brightness when needed.
+[Severity: High]
+Does this double-put a software_node fwnode and cause a use-after-free on
+unregister?
+
+In drivers/leds/led-class.c, led_classdev_register_ext() calls
+device_create_with_groups() before device_set_node(led_cdev->dev,
+init_data->fwnode), so software_node_notify() runs while dev->fwnode is
+still NULL and does not call swnode_get().  DeviceBuilder::build() therefore
+leaves only the single forgotten ARef<FwNode> reference on swnode.
+
+When Device is dropped, led_classdev_unregister() calls
+device_unregister() -> device_del() -> software_node_notify_remove(), which
+sees the populated dev->fwnode and calls swnode_put().  Dropping _fwnode at
+the end of PinnedDrop::drop() then calls fwnode_handle_put() -> swnode_put()
+a second time, underflowing the refcount and freeing the still-registered
+software node via software_node_release().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-rust_leds-=
-v29-0-dc8a8ccb96d7@posteo.de?part=3D3
+v29-0-dc8a8ccb96d7@posteo.de?part=3D1
