@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311004;
-	b=brBQOXMPRog6EG+RfTHWddkSFUmN3TpLyw1XmvaGBCUDWRGboIskH3pZrQ1+ijG0jko8
-	 v08RHaHz0Tlh8boppeGXcs7M63pZM8V5Amm9jGgNSTi66NED7C9wjt8vDStGLUlfOmXkA
-	 yoFDBEl0vS75ylVkWFNSd0wAenHKJu4djAWR44umSbP+J22NXuHsIba4Tvbp9ilVIlhdb
-	 /VGtfNZlvX68I8ikVx3B0wAZw/8kZHmgMqOIg5b+cRQZeaJnr8nygRpinQ7y45hgRbqx9
-	 vb8Bz1aBXncdwX3vbxPlraSa34/ygCSsH5j5GzxYPxGZq6ESn92kkXI8Us1F+M3FSGw==
+	t=1796312913;
+	b=wiuMngnfBokRI+ZU0ar/K68zZuiTW1yEjmaUIWOkbrHJeu5tr334TeKdYF/uf6GioOsJ
+	 IxpDesFxrptHL8cuEenEN0pMsBizZVaO8gDnvgMYszujMggmk6MW5c/NYm4Uo93FTwSF9
+	 3JceOxl+y4n7SJUxiaIjZzru91LuKRdlmQ4c3UebbEMLpa9YZqeFa04ktRPoAZR0sKTyv
+	 E/vEUGwbVtIEdbV0uoFuYme7Vq4QL27HLaTnDbcH/xmPvjlKffQZp0ykUVOrs931DM16K
+	 AJNd9+OjaBSuof9y1Mf5a089J/ZNoXyP8Vt4SpiJD5/cUxTUnDKoCsqCnGyCwN6fZAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311004;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BzLWJmQQc11I7Eb1JM3DImTnfolO6YSKh0IR/N6w4rU=;
-	b=szLn7+y1CwgEYzDaEIR3H8F40JIOLgUCdcNE9Naa7da1glbOZo0D+SDRzN8TFngDWcQW
-	 ZtXLztEI1JjygNA5QLw86FX2/TUMGoIW7SOxpVSCrDd3XGHj2sca6APTU52Ymq9IgSl4v
-	 P1CFmBTQFqsjYcl1ZaYIg2wB2fm2sOLOuCUfjpUbUkjq/sh4jxFb/3ixcRCuwjJQnRJ9C
-	 2ExTM0ZLcR8uKXH1UB0tdmzJi8IxpR5yy/QlBm+PXz+MMUiyGVs2KuGEwb3+Z/4mTLDGa
-	 A1l03AE2g/DoNJY+3aY58AmYTYkiqjE9adsCikTb4EAn0tnWLiZg1OQfiegaTU9MbiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312913;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=mtaeUxRh3cwUxneW8w7kDHmejLpaybT1j9tlqYPr54U=;
+	b=zQ+10PbUSzPIzmMOXOJ/C1SDdOX+olYuznj4vw6i34seIGhRXRr7zZOUJITFUnCbvAUu
+	 2tF9gBDG9Rc7YOmtkTEuOSFotLK6WRQ/4T87ncY5JfvSCKl5aQ3CfNpP0gSteawJ9aadn
+	 y4lEC0SjB+ELsdkzTiBiUmgOlsL6hYh9L3C5wYCIX/PsHLVPJvSqJxJjJFSgCQ/MQk4WR
+	 DEdJDKQMARWB4PGvHhlatraPCtaDaDfqvCcLkjCSXZ5t+yzeDlE8lPLFR3wsepGCEPE9Y
+	 lF5BR1JPjrogmz1B4YUCk6YfGUp72tpedGIsof7nED3K2UjweHQCPCDkx1a6RNDYxlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cyFfUV/d";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJjVjQeI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471F5606A32C
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 15:16:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83AA5606A322
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 15:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyFfUV/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFDCB1F00893;
-	Thu,  3 Dec 2026 15:16:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJjVjQeI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 201171F000C1;
+	Thu,  3 Dec 2026 15:48:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311003;
-	bh=BzLWJmQQc11I7Eb1JM3DImTnfolO6YSKh0IR/N6w4rU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=cyFfUV/dU/Jf3StVRifaHbeElP1ChAvB+oy4sgMg04tTnx73lUn+NT2H7lC/Odl33
-	 HcANTU75Rx/Rb0iDmkBUb/lirmeDB7NZGhOEReFKu+76w9iaL+yxlAD5J6Mvr3Zbv1
-	 5bAiPHZBklaTBd77yoDX9isQg3J8zWlY1EuTCIpQ5whR2DJcSF0bao+sGXciX1tu5U
-	 sxZjArbWY1iZM06HdSGN72Pt65ggpFf1zkQtBNl0XDtH2m3FuWe5fVvMDMzfK/ZJc6
-	 lAWYlEYukjfYNzqls/QHYuDQuLD3Q5oRGMU0Nlqmd49kBKaYDJA4xPcpL5UVBAH4kV
-	 samxDneQb+DWQ==
-Message-ID: <sashiko-outbox-248089@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] x86/PCI: Work around AMD erratum #1146 on Family
- 17h root ports
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anthony Pighin" <anthony.pighin@nokia.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261203145647.707695-2-anthony.pighin@nokia.com>
-References: <20261203145647.707695-1-anthony.pighin@nokia.com>
- <20261203145647.707695-2-anthony.pighin@nokia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:16:43 +0000
+	s=k20260515; t=1796312913;
+	bh=mtaeUxRh3cwUxneW8w7kDHmejLpaybT1j9tlqYPr54U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BJjVjQeIEdJulwj91F8fW1MFoXqa2QM3IRM3D9jcOWU21EGi3/8YdeBXkdQGtz54w
+	 T7hlqHFIj+DEFZEDOyWVineuVj1QnrhjTD1GhPq9hAyCo3zcQD4LrwyNNDu10Zo2E0
+	 TWgR8wcq7yXtXKVcfDgRhUogPFRSmcOAg+4hyuP16lMN3FZimf1oWNYjpt5B+x1DrN
+	 I4m7U/UNUc5qVZTqcqPG2NQDjpJWj491jeIVfkbi4lzmJ2bVSujJ7awZIpIL6IJTag
+	 tiWmSaSaEHl+djLvan4Uy+Ai4J0goiG/2o9dLSDC3T4d6BkxiMTzM3dpryO5qRH6Q0
+	 Dkajj1Iy2DChQ==
+Date: Thu, 3 Dec 2026 08:48:31 -0700
+From: Keith Busch <kbusch@kernel.org>
+To: Fengnan <changfengnan@bytedance.com>
+Cc: Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@meta.com>,
+	linux-nvme@lists.infradead.org, linux-pci@vger.kernel.org,
+	tglx@kernel.org, namjain@linux.microsoft.com
+Subject: Re: [RFC PATCH 0/3] nvme-pci: dynamic interrupt moderation
+Message-ID: <axGPT_fnLZ7VjT4Q@kbusch-mbp>
+References: <20261013223543.395054-1-kbusch@meta.com>
+ <16e8bc03-42c2-4bc8-bce9-dab49aad66b8@bytedance.com>
+ <20261028150712.GA16374@lst.de>
+ <auIRf1QATQjVDtkH@kbusch-mbp>
+ <d9210bcdf73fbe1ac8b6ec132865609a3ed68688.9ea1a2e5.340e.41d7.bbaa.69129ddcead9@bytedance.com>
+ <8d42a690-79f7-4431-bffb-73decfc97dad@bytedance.com>
+ <e5de8bb4-6605-47f0-98f0-d7246602e566@bytedance.com>
+ <20261203080045.GB29002@lst.de>
+ <c41a71ff-1011-4049-a674-25a083045266@bytedance.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,56 +65,25 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c41a71ff-1011-4049-a674-25a083045266@bytedance.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] x86/PCI: blind write and resume log spam in
-  quirk_amd_dpc_rp_pio_syserror()
---
+On Thu, Dec 03, 2026 at 04:14:36PM +0800, Fengnan wrote:
+> For me, I hope Keith will choose a direction: DIM or non-DIM, and then
+> I´ll move forward in that direction. DIM is fine with me, too.
 
-commit 190fbd0bc3523b02566ddeae4186a65e382ced19
-Author: Anthony Pighin <anthony.pighin@nokia.com>
+Sorry for the slow response on this.
 
-x86/PCI: Work around AMD erratum #1146 on Family 17h root ports
+Let's forget DIM. The DIM one mostly worked around it rather than fully
+committed to using it. Maybe it could be made more flexible for this
+driver to use it, but let's not wait on that.
 
-This commit adds a PCI quirk for AMD Family 17h root ports (device ID 0x145=
-3)
-that writes 0x00070707 to PCI_EXP_DPC_RP_PIO_SYSERROR at enumeration and on
-early resume to work around AMD erratum #1146.
-
-Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
-
-> diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-> index 795d81c7a4de4..d8ea0e5292aee 100644
-> --- a/arch/x86/pci/fixup.c
-> +++ b/arch/x86/pci/fixup.c
-> @@ -1180,3 +1180,27 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
-[ ... ]
-> +	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x000707=
-07);
-> +	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escal=
-ation\n");
-> +}
-> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio=
-_syserror);
-> +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_=
-rp_pio_syserror);
-
-[Severity: Low]
-Should quirk_amd_dpc_rp_pio_syserror() read PCI_EXP_DPC_RP_PIO_SYSERROR
-before writing it?
-
-The unconditional 32-bit write clears upper reserved bits [31:19] (RsvdP)
-instead of updating only bits [18:0].  Because DECLARE_PCI_FIXUP_RESUME_EAR=
-LY
-runs on every runtime PM and system resume, pci_info() also spams dmesg per
-root port even when the register already has the expected value.
-
-Reading the register first, returning early when bits [18:0] are already
-0x00070707, and doing a read-modify-write on bits [18:0] (or using
-pci_info_once()) would preserve the reserved bits and avoid repeated resume
-logging.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203145647.7076=
-95-1-anthony.pighin@nokia.com?part=3D1
+I think we need to move the hybrid irq/poll handling into a generic
+library, so this isn't nvme-private. The idea is a timer-driven irq_poll
+helper. I have something on top of the disable_irq_noflush() series,
+with nvme-pci built on your non-DIM version. I'm just trying to reserve
+some test equipment to run it on right now, I'll post it once confirmed
+to be working.
