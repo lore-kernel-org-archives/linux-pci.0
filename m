@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299450;
-	b=5a+w3J7PQYiK81D41IaL+QrWRzOR3yCDBQ0GGOToXWrpLI4CKJqW+e3G1YnbLvBfVYhg
-	 AilUO4rEwotaoNCRMfsLlmj3X3U35uJhfuxUu3SSKpQ8UoT0nE2RUvMv1SUoXQhUx2F1N
-	 5QOnF8GDlTHJNjhVY+EhmadAgsvse3IFqk8ZrohYyWEMTrAktgBG/oCMFqdhH0paHOGn5
-	 Pk2kJ5xu9qdMFpKXd0+uUWvZxUOLDf4OhliAthhV7BsUDSyBDvBoarLkDcvIDUPg8muH4
-	 vmA8kN0Oc4+I5UpbObVyD/HHa1ck+O/ZpxAo2OVIQLrSMav0l1+RcaLc2isL5f36w/g==
+	t=1796299456;
+	b=qy5XL6AwphSZ4KrhCOe1zi13GE0NOF5AbHt/FpEGVpUdF5Q8UZ464ZRqjk5Z809CKuJm
+	 lE5VIg25hYFqtNYyKGYlZGghpbEi/YCAd1JsT07MS2oQwo1MBRHiBUv72ib2YU5yDp5Yn
+	 AHTyCpQDbvqCHgKqUKg5EK/CoDfuobkfKenDvZxTsSuHgs8893TqXOAGht/PUmKm7XtuP
+	 Z/v9VXNc0kHpmyeAWb6ynJ8Ln2oqYIZmYBgwRq/VnEXET+iGBMDVX6Ve/LB3MEn90jcLD
+	 mhR+7LwuBQ9ennLQU3H7eIIdAYIrK4RcN8D5C1BFTzUQc4HCS4vLokNpAjO3tQwStHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=y2jRadWFBzI7QKmiSbiqaehmu3pxQzhGYtOdyPHK/Ug=;
-	b=i4F9D70coMyxaTIkpv517LStrlqFggFFM9/uFJDgN/FoTaA1iZu6XFAaLhvSYa5P4knS
-	 DT12AFu8oHX1iHGxDq5jbbkL/W3vjnEz1ouvlOUUBKqvC+XPrNAyKUQOHKmQhPc3iHtSh
-	 Db8vOB7ozk372qNjgrlYg3tdYCiQzEBREx2zibWqmVxqAS2lC86+E5h0oDsy1tEEVVqeG
-	 X2SiUghlWwAH+Pl0A5NHILxF2qjjfACWPRXjxtGVAXeoamlJNY0o5MR9UGCul6jiHhMU0
-	 967GmO/Yo3I19YIZyFSTbaC4nkOCwd41CpTNA+Vw+/kU8NYPLOP1jKoz3Ki0Pk2pfHw==
+	bh=IGzkv42454hgpwkCGCs2lF0tuk9nzzCiuD68E9MyKaw=;
+	b=F+D/ymPq3JWghcc6rCax4q+4E+moI9x4vTOEaU5MPHwELBhdPu0NGVLHk4hZCbv0oK+O
+	 jWoyoPh9eJGbx5eSsaEHwwBjzFFf6Z67RhRB7JlEQwoMwSRxMgTHy/flmRdjDElQHPnlJ
+	 1eWsAuzndsO92eyoMN1XKilvrnDVqaf/Yi6syA1hcJTGWuu3hw062TaA1RL1pns294E7i
+	 +HlzyN8LGzuIbrmh4j6uHNLcnoiUL32kCRNPjt8v3BM4teqNbY3pHGdmj+BturYLjYA5G
+	 jh3RNlCNFCdvYeCNv4D/YuXv4UEpo74ytQ/gQc7flh9yORnKsUIHnBviRf143zrOwNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNDopcam;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPxri3Fa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E59FC606A6A2;
-	Thu,  3 Dec 2026 12:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1B2606A691;
+	Thu,  3 Dec 2026 12:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNDopcam
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62DE1F00893;
-	Thu,  3 Dec 2026 12:04:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPxri3Fa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049241F0092A;
+	Thu,  3 Dec 2026 12:04:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299449;
-	bh=y2jRadWFBzI7QKmiSbiqaehmu3pxQzhGYtOdyPHK/Ug=;
+	s=k20260515; t=1796299455;
+	bh=IGzkv42454hgpwkCGCs2lF0tuk9nzzCiuD68E9MyKaw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nNDopcamGdyaKNtjl8ErSn35docfze5BgeWVE0Fq2zZgQq+TkYBuO8BEjKO+h6uLW
-	 IyQf1+Fvr4YG0M3OUtyMIvFeyk52BqpNjCfEDbhmMh97bqoqCmaEMDcbvHKqGZ0RH4
-	 JUGBWzD9OgG/skpiM2tLIR5tbaLCaSSmvjJ6CqpCAj3+zcU0PGtPrGesM7fTqGeYP4
-	 pIlFIPtqq/o2jNwl7GhU5bs1sLiCeo8dFiv3vMMMNTx9sWrUsDP02kIAOzEMrOxAy3
-	 is39EM1q1q+tgJzG0zPyLCa2I+3oGznJkew+B3MsvPFFrOHDb63VC2BbNL74HwyXVf
-	 /APuoxGy6pH0w==
+	b=IPxri3FahzyqLXt2fjFJJQuLv77j97TYKzAk00ORc653zg1qITL1yPAz4pczyGkh8
+	 lgnno2/rty8lK6GY5tJ8rdIh8pgKPHOxZWI5EFJmOWX824t4O3RWn92lMtQV/fuDFX
+	 MYx+k1/Z2VHrn9FL6hgCX4ERFriv7h0VUu3BkdzC/nG+h7R56G8b2gRazE5xGBhrVN
+	 Yv3M0YcwhT6hxyHpICTOK1sP11iZfmK5HRwlKZ3Vlx7dACa5+KTUd1bUdG7dbKOwdS
+	 ArLbtrl2zXycWy49nZ/zXJh35fKb/B+ELGaa+VHZ/TKX0wkUotQ9CT2loK7eI7H3pn
+	 OgeHS/8ktRaKw==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 03/33] USB: Lock interfaces during manual driver binding
-Date: Thu,  3 Dec 2026 14:03:25 +0200
-Message-ID: <20261203-device-trust-core-v5-3-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 05/33] USB: Reject claims of DT-disabled interfaces
+Date: Thu,  3 Dec 2026 14:03:27 +0200
+Message-ID: <20261203-device-trust-core-v5-5-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,71 +122,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-Driver core requires the claimed interface's device lock during binding.
-The parent USB device lock alone does not satisfy this requirement.
+USB core skips registration of DT-disabled interfaces but keeps their
+objects available to sibling drivers. A CDC-ACM control interface can
+therefore claim a disabled data interface: manual claims check USB
+authorization without checking Device Tree availability.
 
+Fixes: 01fdf179f4b0 ("usb: core: skip interfaces disabled in devicetree")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/bluetooth/btusb_main.c |  2 --
- drivers/usb/core/driver.c      | 15 ++++++++++-----
- 2 files changed, 10 insertions(+), 7 deletions(-)
+ drivers/usb/core/driver.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 128ec6f7d31f..37f36434c6e9 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -3024,10 +3024,8 @@ static int btusb_mtk_claim_iso_intf(struct btusb_data *data)
- 	if (err)
- 		goto put_interface;
- 
--	device_lock(&btmtk_data->isopkt_intf->dev);
- 	err = usb_driver_claim_interface(&btusb_driver,
- 					 btmtk_data->isopkt_intf, data);
--	device_unlock(&btmtk_data->isopkt_intf->dev);
- 	if (err) {
- 		/* MT7663 and MT7668 leave interface 2 to Wi-Fi. */
- 		bt_dev_err(data->hdev, "Failed to claim iso interface: %d", err);
 diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
-index d3a61ebc6afb..e1de348cc0ca 100644
+index e1de348cc0ca..735ae3310b45 100644
 --- a/drivers/usb/core/driver.c
 +++ b/drivers/usb/core/driver.c
-@@ -540,9 +540,8 @@ static void usb_shutdown_interface(struct device *dev)
-  * No device driver should directly modify internal usb_interface or
-  * usb_device structure members.
-  *
-- * Callers must own the device lock, so driver probe() entries don't need
-- * extra locking, but other call contexts may need to explicitly claim that
-- * lock.
-+ * Callers must hold the parent USB device lock, but not the claimed
-+ * interface's device lock.
-  *
-  * Return: 0 on success.
-  */
-@@ -559,9 +558,13 @@ int usb_driver_claim_interface(struct usb_driver *driver,
- 	if (dev->driver)
- 		return -EBUSY;
+@@ -28,6 +28,7 @@
+ #include <linux/device.h>
+ #include <linux/slab.h>
+ #include <linux/export.h>
++#include <linux/of.h>
+ #include <linux/usb.h>
+ #include <linux/usb/quirks.h>
+ #include <linux/usb/hcd.h>
+@@ -560,8 +561,8 @@ int usb_driver_claim_interface(struct usb_driver *driver,
  
-+	device_lock(dev);
-+
- 	/* reject claim if interface is not authorized */
--	if (!iface->authorized)
--		return -ENODEV;
-+	if (!iface->authorized) {
-+		retval = -ENODEV;
-+		goto unlock;
-+	}
+ 	device_lock(dev);
  
- 	dev->driver = &driver->driver;
- 	usb_set_intfdata(iface, data);
-@@ -602,6 +605,8 @@ int usb_driver_claim_interface(struct usb_driver *driver,
- 		pm_runtime_set_suspended(dev);
+-	/* reject claim if interface is not authorized */
+-	if (!iface->authorized) {
++	if (!iface->authorized ||
++	    (dev->of_node && !of_device_is_available(dev->of_node))) {
+ 		retval = -ENODEV;
+ 		goto unlock;
  	}
- 
-+unlock:
-+	device_unlock(dev);
- 	return retval;
- }
- EXPORT_SYMBOL_GPL(usb_driver_claim_interface);
 
 -- 
 2.56.1
