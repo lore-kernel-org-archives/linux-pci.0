@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333930;
-	b=KjQ4Li4MQtZCsvrHDAa5CqN8Mgompu4hdteVQuAQzZEsGbXziQh8vvDOK8VXpR9KA5We
-	 6XYVbsRsQpTK/j/G/HwBBsWZOykTbofqwRsOsmfCij+G90b3FmBtVKXqH9VcedzJDtQUk
-	 LtRq6XfcjJ4rAwNeUr3I+OhZxnEaP8PTF95AjQQqqaCRBxeuOFAfYJTGO1BkkOJbnWK3B
-	 oL8L2LbPlTSkvRfTEK7fZMn33V6BVYxfhhLWvU9EpukA6YdscQsfVnTgQ5UMvOToFU390
-	 7Q+f/ULQmh87e+eTIKgaCsxPAAYjJjuup2vUzpV1BQXGuTn5j66ThhNzc04fmxedlJw==
+	t=1796335243;
+	b=bkKCw0Cqf1zC3Ibv7ZER1uVNNqXdKoJvCUgu68Z3pRkQuh4yDPSUIXJ9n2tqS7WVV27F
+	 8YAjaGkoE/AXc6/MLmI+uhJSQF3AmRJ6fGCHo89SQcKWlFm92nYMT6ZjPtFKktsBD58pE
+	 gTylEVgPJ+j+qkSS3HkxibyTw/Hx4PWFpY+1BoE8el5HN6tY7rWhO4QPaS2+d+es/hfxz
+	 0r6Zqlj+6/4W2YQGRNnpITIqFjq0z3vDQ6rr7wYAiwzjvHvNxyMWw6LGALWAieuf3kB0l
+	 o/KQ+wL9Yesod9+eHtETymPfP/rSy/7Akf/QQsK9d8VHc+XtCkZrMjAXWY87pvL7M/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333930;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
-	 Autocrypt:OpenPGP;
-	bh=5AUlQJuHVuQUoAUTp5joDGn99XknjQAP/5KQivUNGsg=;
-	b=LEOTi52DzSnr4EcOKw7xmicSR7N34O11gqQBuphozrL0rlmpijP0de89v1iV5IZEjOFI
-	 yOdHio/Rigq8LywBTrDFoOQ10mSuA+4mWTzgQfWgmWlneM58TGHvHPHBggB3CZXNw7sjO
-	 4BMHHgAyFF2wAbBwJ6mgaMjSq+JGsZXSpRDWkBNyr3jDjgxwcqMjirBXIxIQ7LbJUCXNW
-	 J7XRNSPXElLODego7DWOLiXjmhE4Ky57E/FreJyeU3u4lkXXt8DhWeqnOL2mYYAnpW42x
-	 Bzgc2mJbowiIC4DESe/bCImtUxLINRrdS5NW2U+orQh0rZwTQxVNwhm6u27qKT9EZvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335243;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=aSblONgGc/bfg12xdNOCWAHWhh4IuW7l5hyvfsj8ZDc=;
+	b=hommPmWZNGxxL6uzSr4k7dvDIH6wqeh9ZEGhluXOnvFrS+2cBi+m6Hr/1czBq8ekaoZj
+	 mz9HtqREe1oA2sg0Lr7eIXbiDdYTF1fVActTB8QtNA8im2vOvrE+wp19fqNQmMih4drYQ
+	 udA5W4s/fLdHhBdFX8H5EcJniuSQXQ/bNJ3Xk/v83wwhvSeQ/xA1xq58cH/QMUdIMFME5
+	 prwYWsv1iC7cLxEAsU/VkKCv2f1OA7A1P8HcxVseWyWk87N3Xdeq/TrdpcdgPXMC1XvyJ
+	 XKlJERFv0OCfH6jyGjghG0822IiQmw/yn+B1tcgmyeWAoUSfreQJJlO+Krsp9vKv1bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=S+DMtMNw;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDBv4qSJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CEB606A68A
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 21:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89CEB606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0745D606A689;
+	Thu,  3 Dec 2026 22:00:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=S+DMtMNw
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id DB443240116
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 22:38:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796333927;
-	bh=5AUlQJuHVuQUoAUTp5joDGn99XknjQAP/5KQivUNGsg=;
-	h=From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=S+DMtMNwPu5QPw6AoT6pGHwB94fGzYSECQhb6uj+8FzKEPGwWXkF63QvA9xpqGcJ+
-	 18S7xUvPAIMPZ6QPKppy1I+j253HbEYnKsEUMAZSS+a9hRGKRFbmrCE1ZmTli34OrY
-	 i6vBRZDwDMZmzq3dK1KzcJJXJwm2qPP06WkZfvHOjV0BX5D7U2bFQVQWG8J3j0/46o
-	 yRqRD7/w+ZPD+L50L3sADcfTatCcwRrsvw6qjQy3OSXpxaMZ7NuuP2RRGPHlJbFx0D
-	 Tf7kARX/Osm08isnmP+yJyNeyJG40DvEGJ3I1Knvazp6EuC983RHQIJNqWdqR3N5No
-	 tkDc+mE9LUCnw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgSg76py6z9rxF;
-	Thu,  3 Dec 2026 22:38:43 +0100 (CET)
-From: Markus Probst <markus.probst@posteo.de>
-Date: Thu, 03 Dec 2026 21:38:46 +0000
-Subject: [PATCH v29 4/4] MAINTAINERS: rust: leds: Add rust abstraction
- entry
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HDBv4qSJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69A561F00A24;
+	Thu,  3 Dec 2026 22:00:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796335242;
+	bh=aSblONgGc/bfg12xdNOCWAHWhh4IuW7l5hyvfsj8ZDc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HDBv4qSJTB4ZqYjqcEsQpllvW3zcIES3WfejAklNLcqrh0nflBORECzQqZgQVyTXD
+	 VR+E/lp2DE/qEa1kBqA50aGL4SuZSo/ONSkpj5pgM58kEZbcCaE6wYe3fiI43HPif6
+	 3Mj2WnHcujzUzIc9zuaahjrH4N1+2U7n6rOOJ0eFKTXjb4xooQ6+Rnu6o9ebcHcwh9
+	 A4gj5TVUv5IWeVJ03FsepFtP6lDSprhFjNkzl0bop3EBp5NOdtPmEQgjI350mu+0Zt
+	 D1Eyrs7vikn5t8S4oued4nfCB9e6vTs+NQQLW/ajvDmWRg9xkS1PdlkEFQrcbBZh5S
+	 7Z1UKZStjCYfg==
+Message-ID: <sashiko-outbox-248718@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v29 3/4] rust: leds: Add multicolor classdev
+ abstractions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Markus Probst" <markus.probst@posteo.de>
+Cc: linux-leds@vger.kernel.org, linux-pci@vger.kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261203-rust_leds-v29-3-dc8a8ccb96d7@posteo.de>
+References: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
+ <20261203-rust_leds-v29-3-dc8a8ccb96d7@posteo.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 22:00:42 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,121 +60,256 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-rust_leds-v29-4-dc8a8ccb96d7@posteo.de>
-References: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
-In-Reply-To: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
-To: Nick Dowsett <nick42d@gmail.com>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
- Miguel Ojeda <ojeda@kernel.org>, Alex Gaynor <alex.gaynor@gmail.com>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Ira Weiny <iweiny@kernel.org>, Boqun Feng <boqun@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org, 
- Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=693;
- i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=CABVNT4OvvsE8aTWkYND7/Mf4T6XxscTalxkoz8SyN8=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEeFXZ4bkKp58Mg3SiQpn7+L+gmm8kV5kUkxcj
- 80Aj0euOySJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxHhVxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9L6sw//eteAX81B3PTLFfQN1HPjoUTxh9zLbO7
- qw+5gY8dUFHOEo7Z0wchcAqAkDemN43jDRrTsStf05/OsReEP3KS67LSFrX9zVPMFlw1s6LzhGt
- NsADDUyXG0KISPybt1JvdUWWRxevswGA8/w8PPicc/eU/JVsF098hfOREip8MZh5WuedwwRjvcR
- ewpV3my2szstVfk2Uq+LALFode1Q8gnJzIpTxNJTHknGmsL9zjnxxCezVEAWHzIw6YF4/KbPUhw
- wBfFP1jfqVD/eN2GHyxmhYczgq+bc305oRLqTcNNKFSZjf9nHI1oK8rlSRJEK9VgVMx65Ark9wY
- 5tYL9jtVoj0W0XDl7JHsqdhpxmpWTT4BNGKpeZJxcAIUXrO9txUQh1z9XkUi1ZZZvCXfyh8NT/e
- biF1a8FqoEpOv1DTctNrSp37Fo7WvX8rJUtKbb155J9IwF75Rel91Lv8ttJrHU1wXZSeThYXAxp
- SY7J2GI21uwDVk6BdkN605mu2rbNQ4S5M4TInPkRkhIIUydHdKTv9TYopsJ5/IDhfgtJ2G9SKcg
- ih91yW5pg7AT4uRHgcGVe71Y064jH31Ukidm8E3wL9a37M5aI7fA5CiSN6lNbuJq1t4c2bIs+GN
- b2pWFbJBIUlN0j6r/sgJLoPzYdrcMYvHOWSVS3y6D+SdYfpX6dnY=
-X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
- fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
-  keydata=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
-  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-Add self as maintainer.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] rust: leds: unsynchronized led_mc_calc_color_components() in
+  callbacks
+- [Low] rust: leds: broken rustdoc links when LEDS_CLASS_MULTICOLOR=3Dm
+- [Low] rust: leds: missing INVARIANT comments and #[inline] in
+  multicolor.rs
+--
 
-Signed-off-by: Markus Probst <markus.probst@posteo.de>
----
- MAINTAINERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+commit 1e49a309518af64831c1082f7d1d80c038a985c7
+Author: Markus Probst <markus.probst@posteo.de>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..d4fc9f48db34 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15144,6 +15144,15 @@ F:	drivers/leds/
- F:	include/dt-bindings/leds/
- F:	include/linux/leds.h
- 
-+LED SUBSYSTEM [RUST]
-+M:	Markus Probst <markus.probst@posteo.de>
-+L:	linux-leds@vger.kernel.org
-+L:	rust-for-linux@vger.kernel.org
-+S:	Maintained
-+F:	drivers/leds/*.rs
-+F:	rust/kernel/led.rs
-+F:	rust/kernel/led/
-+
- LEGO MINDSTORMS EV3
- R:	David Lechner <david@lechnology.com>
- S:	Maintained
+rust: leds: Add multicolor classdev abstractions
 
--- 
-2.56.1
+This commit adds Rust abstractions for multicolor LED class devices
+(struct led_classdev_mc and struct mc_subled), including the MultiColor
+mode, MultiColorDevice, MultiColorSubLed, MultiColorSubLedBuilder, and
+DeviceBuilder::build_multicolor().
 
+> diff --git a/rust/kernel/led.rs b/rust/kernel/led.rs
+> index f0c64821334ba..56ffc5bc4933a 100644
+> --- a/rust/kernel/led.rs
+> +++ b/rust/kernel/led.rs
+> @@ -32,8 +32,17 @@
+>      types::Opaque, //
+>  };
+> =20
+> +#[cfg(CONFIG_LEDS_CLASS_MULTICOLOR =3D "y")]
+> +mod multicolor;
+>  mod normal;
+> =20
+> +#[cfg(CONFIG_LEDS_CLASS_MULTICOLOR =3D "y")]
+> +pub use multicolor::{
+> +    MultiColor,
+> +    MultiColorDevice,
+> +    MultiColorSubLed,
+> +    MultiColorSubLedBuilder, //
+> +};
+>  pub use normal::{
+>      Device,
+>      Normal, //
+> @@ -235,7 +244,24 @@ pub enum Color {
+>      Violet =3D bindings::LED_COLOR_ID_VIOLET,
+>      Yellow =3D bindings::LED_COLOR_ID_YELLOW,
+>      Ir =3D bindings::LED_COLOR_ID_IR,
+> +    #[cfg_attr(
+> +        CONFIG_LEDS_CLASS_MULTICOLOR,
+> +        doc =3D "Use this color for a [`MultiColor`] led."
+> +    )]
+> +    #[cfg_attr(
+> +        not(CONFIG_LEDS_CLASS_MULTICOLOR),
+> +        doc =3D "Use this color for a `MultiColor` led."
+> +    )]
+> +    /// If the led supports RGB, use [`Color::Rgb`] instead.
+>      Multi =3D bindings::LED_COLOR_ID_MULTI,
+> +    #[cfg_attr(
+> +        CONFIG_LEDS_CLASS_MULTICOLOR,
+> +        doc =3D "Use this color for a [`MultiColor`] led with rgb suppor=
+t."
+> +    )]
+> +    #[cfg_attr(
+> +        not(CONFIG_LEDS_CLASS_MULTICOLOR),
+> +        doc =3D "Use this color for a `MultiColor` led with rgb support."
+> +    )]
+>      Rgb =3D bindings::LED_COLOR_ID_RGB,
+>      Purple =3D bindings::LED_COLOR_ID_PURPLE,
+>      Orange =3D bindings::LED_COLOR_ID_ORANGE,
+> @@ -268,7 +294,14 @@ fn try_from(value: u32) -> core::result::Result<Self=
+, Self::Error> {
+>  ///
+>  /// Each led mode has its own led class device type with different capab=
+ilities.
+>  ///
+> -/// See [`Normal`].
+> +#[cfg_attr(
+> +    CONFIG_LEDS_CLASS_MULTICOLOR,
+> +    doc =3D "See [`Normal`] and [`MultiColor`]."
+> +)]
+> +#[cfg_attr(
+> +    not(CONFIG_LEDS_CLASS_MULTICOLOR),
+> +    doc =3D "See [`Normal`] and `MultiColor`."
+> +)]
+>  pub trait Mode: private::Sealed {
+>      /// The class device for the led mode.
+>      type Device<'bound, T: LedOps<Mode =3D Self> + 'bound>: Deref<Target=
+ =3D T>;
+
+[Severity: Low]
+Will these cfg_attr doc attributes break make rustdoc when
+CONFIG_LEDS_CLASS=3Dy and CONFIG_LEDS_CLASS_MULTICOLOR=3Dm?
+
+LEDS_CLASS_MULTICOLOR is tristate, and conf_write_rustccfg() emits the bare
+CONFIG_LEDS_CLASS_MULTICOLOR cfg for both y and m.  When it is set to m,
+mod multicolor and MultiColor are not compiled because they are gated on
+CONFIG_LEDS_CLASS_MULTICOLOR =3D "y", so the intra-doc links to MultiColor =
+on
+Color::Multi, Color::Rgb, and Mode become unresolved and fail rustdoc under
+-Dwarnings.
+
+Checking CONFIG_LEDS_CLASS_MULTICOLOR =3D "y" in these cfg_attr conditions
+would match the module gate.
+
+> diff --git a/rust/kernel/led/multicolor.rs b/rust/kernel/led/multicolor.rs
+> new file mode 100644
+> index 0000000000000..492a132579d6c
+> --- /dev/null
+> +++ b/rust/kernel/led/multicolor.rs
+
+[ ... ]
+
+> +    /// Build the sub led descriptor.
+> +    #[inline]
+> +    pub const fn build(self) -> MultiColorSubLed {
+> +        MultiColorSubLed(Opaque::new(bindings::mc_subled {
+> +            brightness: 0,
+> +            channel: self.channel,
+> +            color_index: self.color as u32,
+> +            intensity: self.initial_intensity,
+> +            max_intensity: if let Some(max_intensity) =3D self.max_inten=
+sity {
+> +                max_intensity.get()
+> +            } else {
+> +                0
+> +            },
+> +        }))
+> +    }
+
+[ ... ]
+
+> +impl Clone for MultiColorSubLed {
+> +    fn clone(&self) -> Self {
+> +        Self(Opaque::new(bindings::mc_subled {
+> +            color_index: self.color() as u32,
+> +            brightness: self.brightness(),
+> +            intensity: self.intensity(),
+> +            max_intensity: self.max_intensity().map(NonZero::get).unwrap=
+_or_default(),
+> +            channel: self.channel(),
+> +        }))
+> +    }
+> +}
+
+[ ... ]
+
+> +impl<'bound, T: LedOps + 'bound> Deref for MultiColorDevice<'bound, T> {
+> +    type Target =3D T;
+> +
+> +    fn deref(&self) -> &Self::Target {
+> +        &self.ops
+> +    }
+> +}
+> +
+> +// SAFETY: A `led::MultiColorDevice` can be unregistered from any thread.
+> +unsafe impl<'bound, T: 'bound + Send> Send for MultiColorDevice<'bound, =
+T> {}
+> +
+> +// SAFETY: `led::MultiColorDevice` can be shared among threads because a=
+ll methods of `led::Device`
+> +// are thread safe.
+> +unsafe impl<'bound, T: 'bound + Sync> Sync for MultiColorDevice<'bound, =
+T> {}
+
+[Severity: Low]
+MultiColorSubLed documents an Invariants section, so
+MultiColorSubLedBuilder::build() and MultiColorSubLed::clone() should carry
+INVARIANT comments explaining why the invariants hold.
+
+In addition, MultiColorSubLed::clone() and MultiColorDevice::deref() are
+small kernel-crate methods missing #[inline], and the Sync safety comment on
+MultiColorDevice refers to led::Device instead of led::MultiColorDevice.
+
+[ ... ]
+
+> +    unsafe extern "C" fn brightness_set_callback(
+> +        led_cdev: *mut bindings::led_classdev,
+> +        brightness: u32,
+> +    ) {
+> +        // SAFETY: The function's contract guarantees that `led_cdev` is=
+ a valid pointer to a
+> +        // `led_classdev` embedded within a `led::MultiColorDevice`.
+> +        let classdev =3D unsafe { MultiColorDevice::<T>::from_raw(led_cd=
+ev) };
+> +
+> +        // SAFETY: `classdev.classdev.get()` is guaranteed to be a point=
+er to a valid
+> +        // `led_classdev_mc`.
+> +        unsafe { bindings::led_mc_calc_color_components(classdev.classde=
+v.get(), brightness) };
+> +
+> +        let _ =3D classdev.brightness_set(brightness);
+> +    }
+> +
+> +    /// # Safety
+> +    /// `led_cdev` must be a valid pointer to a `led_classdev` embedded =
+within a
+> +    /// `led::MultiColorDevice`.
+> +    /// This function is called on setting the brightness of a led immed=
+iately.
+> +    unsafe extern "C" fn brightness_set_blocking_callback(
+> +        led_cdev: *mut bindings::led_classdev,
+> +        brightness: u32,
+> +    ) -> i32 {
+> +        from_result(|| {
+> +            // SAFETY: The function's contract guarantees that `led_cdev=
+` is a valid pointer to a
+> +            // `led_classdev` embedded within a `led::MultiColorDevice`.
+> +            let classdev =3D unsafe { MultiColorDevice::<T>::from_raw(le=
+d_cdev) };
+> +
+> +            // SAFETY: `classdev.classdev.get()` is guaranteed to be a p=
+ointer to a valid
+> +            // `led_classdev_mc`.
+> +            unsafe { bindings::led_mc_calc_color_components(classdev.cla=
+ssdev.get(), brightness) };
+> +
+> +            classdev.brightness_set(brightness)?;
+> +            Ok(0)
+> +        })
+> +    }
+
+[Severity: Medium]
+Can calling led_mc_calc_color_components() here race with concurrent
+brightness updates?
+
+led_mc_calc_color_components() updates subled_info[i].brightness in-place
+with plain non-atomic stores and no lock.  The LED core does not serialize
+brightness callbacks under one lock: for non-blocking LEDs,
+led_timer_function() in softirq context can run concurrently with sysfs
+brightness_store(), and for blocking LEDs, led_set_brightness_sync() can
+race with set_brightness_delayed() on leds_wq:
+
+CPU0                                CPU1
+brightness_store()                  <softirq>
+  brightness_set_callback(255)      led_timer_function()
+    led_mc_calc_color_components()    brightness_set_callback(0)
+    classdev.brightness_set(255)        led_mc_calc_color_components()
+      subleds()[0].brightness()           subled_info[i].brightness =3D 0
+      subleds()[1].brightness()  <-- data race / torn channel values
+
+Because Adapter calls led_mc_calc_color_components() before entering
+LedOps::brightness_set(), a driver cannot hold its own lock across the
+calculation and hardware update, resulting in a data race and torn
+per-channel brightness values programmed into the LED hardware.
+
+Exposing a method on MultiColorDevice so drivers call
+led_mc_calc_color_components() under their own lock would avoid the race,
+let devices with hardware global brightness skip it, and allow blink_set()
+to compute channel brightness when needed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-rust_leds-=
+v29-0-dc8a8ccb96d7@posteo.de?part=3D3
