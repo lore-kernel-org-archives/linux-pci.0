@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.67
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.57
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796258621;
-	b=LxgTEm2oCgbVp2HLKRjHK3NTajOpVjv2IBoO/PVlYed4jsbgY71NQ1IeSymqLUxRgoFh
-	 dXymAoIprLTxH4j0MVeICbGT8jM9MKhQxbfN7/b4Ogv1SgIVJiBJ0AB/ZBTQshtaquYTO
-	 wZAJ/j8B/9H5W4Vj7OAhdJGGBLYD9sxRPDRwbx6iO7MVQRcpjzwiNyao4HaY7sroyopo6
-	 xGREZXb++9X7JD+PxhXGZywMRvoeX4Il4eDkH5F3fYx7BAutBsMqtTHAI1r0v78fZAmPC
-	 ebCEOKs8C2GQ2zzKSig3lWAhJMwUymXF2Z67Rgxlf8gtNzCJuv4a9sUC116G6EcDsFg==
+	t=1796258625;
+	b=jDWp23vCUIktWqdGvNDn3v+1BemdFjBON9St11Du81yu2JvdyfTTyKdVbi0YmGDa+x1p
+	 ZhAVT3w6elUiWEV8xhD+nQKEYFdaHp8cc7a/NDgL1ucdoo6v5gvwAgFVzFy2+40gxVUR/
+	 LqR4ZU4tBUHEMxd722izy06f9SZs/pDCY6Adw1RmXnfU2c045BdZJy04D5WrDR0m2wi4d
+	 A82pNGlr87mrry2IlV3X/NbnCoOXKyq8a6Nd8n8E/tXriLoW08VHzQO/GGBA5pO906dW8
+	 ZQ1x88Fwu69+WinAQjFsYI5qwLvyXdlYG0fcRviiKqFXM43InTLh8DSL5oRr5sm8/QQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258625;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cD/SmKJIq26izandvg4i1xKyBb8mhQX8hzVfNN41T4s=;
-	b=CbD2gbZAZ7Mo09XocUwDIyX/pg9tVJZzGRtOd5zYcmt54EFHU2yMtAwwEkPldyNHIqjB
-	 kuyjO1WZcY6Z/RfP4QIlRwjLlwHIoUdjShn39GFbDcvmBIsWLDNM/AhvIRW2Jzz4+eg90
-	 JyBcT+X+B48ZGlDhUgytef2FQZnn2lfu2WbhcGF9a2X9hhd4way2tWBand/CCLSVwwKGs
-	 tqvR41FEDc3pCJn6GPLqVKte2enI4VyWy2kRbBrqnvAB7+AC7B3LiwjCPSTlMcu4CECQm
-	 Vfb83LSjaNVK99NA7TfCIUefp2dJmOP4wqYeAMNaiPaB9YFpVCWGBFkMxjgoaSyLu/A==
+	bh=5oK8mgZIqbqWD21LrHWC1s0/4G5Dh83M2PqB2H5jPEk=;
+	b=SBJXrVQP6cQ53irMC3vPNHbddUz1n9wwveqYy62coHoZL41xXgCME/4XCrXMV1hk8oZe
+	 BIMbQU32rT5r3CchqsApFUrcxx4xkuUhWKKzZkaJ8DbWSepRJ/SYt04O9EsyEBqlrcoWv
+	 U33gjeWaaEMCPt75wNmw75/Lox+AT/DW1BCfexfXN7n3DhHzFM6z3QadZFWbLiP8hZSZa
+	 n5aOEYWQk1qCv+04orft6CInXsl+Cmp0vi58U6Yw4PHoeClYlKCyjsRluV2n+be3dnJN1
+	 SJyX+cyZOFfUelPlTrSWVpULGe9nVIU5DHKQgBPCt2vfh6iGN6w8Ot6sSYI1un6NYaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZUdQLsK8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.67
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013067.outbound.protection.outlook.com [40.93.201.67])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=er6whZxR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.57
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013057.outbound.protection.outlook.com [40.107.201.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02B5606A322;
-	Thu,  3 Dec 2026 00:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C02B5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9516F606A69E;
+	Thu,  3 Dec 2026 00:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9516F606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZUdQLsK8
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=er6whZxR
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JpmpxqwShq0ZUNpYo5B2DZ7wbKlZycatbGm8YW6wyLceX8N3Sp0S2hpS9DME2IPmX2eiShwUhjEa6jlccqKSucoXZzThc1tuADLFrk4pObKH4LM5uYUMW58Pl2dSlgmVQwKi9Kd35ztXKJ4+DDvKPNTFxcVNUsX+MlP0fMl3zQNayF0DKMElkQ2C15qdxPlWS9WgKFoV+N/7N++KQMBL8IKLGlA2qtnuBfPcVbtO4Mkd3E3c+aozdjIQj49/1fSIDGrwszIXH3KsybOMi2PLwxUzfe0nkm8UxMyVGbd9RnOO6uNAU0X3p2fvYBh3zxnSU0biIYT/LDWsX2gw+AUGXA==
+ b=e5ORmIXZxf4C9OyeBTv5nR1iVRjnikKT2GTI3RZtra+iPaVMoynb16YfOw+S1xzVskn9hgls9mLtiZexgqiiy275Vy/iK2A7VryWugbiNbW78RtBXg5UAh7kNo5jFxPibDxdBYKdMZMchHCBCX9RbaQhaw0/gTsGb4swsajVXDrgEtmPCWrXqSzbDuNieq9rJkVdyY7FkClUV3oXJPDLYmoC8Qqt0f6JJw3c14jPacPl6pSq+regoDGrlNX8zb17KD6grIk2v+J0URUMwRJSza6ocQ8OSl/uzbrHOff20SpO4LJNyOFrBlRP716iKDoSPc9a+weeskQg78u4J1MwVQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cD/SmKJIq26izandvg4i1xKyBb8mhQX8hzVfNN41T4s=;
- b=t0/JaA2AE5qZxVicDCq6A4NZbpQKZFNY6NEUSD/z3qCnl7MExipjW1Uj1zOZ3sBfVmbH5t4uMu/CD+ywh5XCFZh0XSleW8DmrGTCF4vM6LpYOjQGK+DsRUBolETWXGhZcAV+OYAdOt2S1MsLNCH37emkLZF/xh0knDtd63pQdG8MH4S80mlTSjMBT9h0Yrafdh3mY0ifhQuUtz/5x9h5Ujf8c9oPhxtRcyQPgjGMVQ1A/x4UNoAez0xPsBWX+aGcTKUhMU04egBNnT02iIAEDCKjtTjIU22QsCQo/z8TGPZf/88/ycMJqTzO8/xTb3MWltnkTZ5UOzRHgX0thu8QLw==
+ bh=5oK8mgZIqbqWD21LrHWC1s0/4G5Dh83M2PqB2H5jPEk=;
+ b=rAKEGEmuv8XZlnoC3/N1WaCk9LIqzMZqvAphJyp1gsg1yi3a1Qtr6WeEbo6kneYjl+GT2bpI/omqjXROG3s6nES4GWWqYmeSyVv0wNqnE4vH71tNpunYo4lfZBn28ttpY61Rw6KUVAOVhUaLZo1dYqr7BhW81ukIDI5sJHqJWr6xMvCNejbiTJ3VtlbwX3V9HK6zw/8ikcUNK2bSDGk1KXWwJ/SGsC1sMklU2b5xRHE4K3Kvq1YO6VKdWkoXz+uoB5fSzIeoptSv4QiRujbXrrWZpw05zjsM+9h/a552TOSoUKUFqfR2PwHqit/VV64kP7unxgNlCNOuFneUKanHHQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cD/SmKJIq26izandvg4i1xKyBb8mhQX8hzVfNN41T4s=;
- b=ZUdQLsK8E2DKA+uwqc87ubndkBD3fwhKOsNz+mpfXCGerUFxoLN5Tdq1tSr+HDqFvvBS3OMcyPm4qlM168bHEqBF6M7pGZZjHWAdGCNY9Iqp+PYa8du1vh3aCHrlEffdDDtflaqi25gyRAvAMBmiHtG4/dp9VtUHf4IKTllHOjA=
-Received: from BN9P220CA0010.NAMP220.PROD.OUTLOOK.COM (2603:10b6:408:13e::15)
- by DS6PR12MB600424.namprd12.prod.outlook.com (2603:10b6:8:499::7) with
+ bh=5oK8mgZIqbqWD21LrHWC1s0/4G5Dh83M2PqB2H5jPEk=;
+ b=er6whZxRXvYlWxJZY+x4k8qqvMc8WIZnmqO2WSsz4q+keVutcbggbu1SzFJ7ZYYsGk/XcAkJ3TdApx8Pnmd0lAeWADnxbtLeUi0wopM4Y067l7r5Kr54diFcw3E5zG3x1EBc3inF36EAy/zsnexyAr295D6M58M/BTDWon2UA6Y=
+Received: from BN9P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:408:13e::12)
+ by DS0PR12MB8368.namprd12.prod.outlook.com (2603:10b6:8:fe::20) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 00:43:38 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 00:43:39 +0000
 Received: from BN1PEPF00018070.namprd04.prod.outlook.com
- (2603:10b6:408:13e:cafe::64) by BN9P220CA0010.outlook.office365.com
- (2603:10b6:408:13e::15) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:408:13e:cafe::14) by BN9P220CA0007.outlook.office365.com
+ (2603:10b6:408:13e::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.11 via Frontend Transport; Thu, 3
- Dec 2026 00:43:36 +0000
+ Dec 2026 00:43:39 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -82,14 +82,15 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  BN1PEPF00018070.mail.protection.outlook.com (10.167.245.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Thu, 3 Dec 2026 00:43:36 +0000
+ 15.21.688.5 via Frontend Transport; Thu, 3 Dec 2026 00:43:39 +0000
 Received: from BELBCREELEY01.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 18:43:33 -0600
+ 2026 18:43:35 -0600
 From: Brett Creeley <brett.creeley@amd.com>
-Date: Wed, 2 Dec 2026 16:43:26 -0800
-Subject: [PATCH RFC 1/3] PCI: Add PCI_VENDOR_ID_PENSANDO
+Date: Wed, 2 Dec 2026 16:43:28 -0800
+Subject: [PATCH RFC 3/3] PCI: Extend link-up timeout for AMD Pensando
+ Vulcano upstream port
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -101,7 +102,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-b4-pci-link-up-timeout-v1-1-04fba0824d63@amd.com>
+Message-ID: <20261202-b4-pci-link-up-timeout-v1-3-04fba0824d63@amd.com>
 References: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
 In-Reply-To: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
 To: Bjorn Helgaas <bhelgaas@google.com>
@@ -114,53 +115,72 @@ X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN1PEPF00018070:EE_|DS6PR12MB600424:EE_
-X-MS-Office365-Filtering-Correlation-Id: e943c3bc-51be-4bef-0313-08df50d67773
+X-MS-TrafficTypeDiagnostic: BN1PEPF00018070:EE_|DS0PR12MB8368:EE_
+X-MS-Office365-Filtering-Correlation-Id: c15c1570-8c7d-4fca-2da4-08df50d67906
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|376014|18002099003|22082099003|56012099006|10067099003|261102123227099003|261021135927099003|261026121527099003|261021121427099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|36860700016|82310400026|10067099003|56012099006|261021121427099003|261021123027099003|261026121527099003|261021135927099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|11063799006|261009223027099003|22082099003|18002099003|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	hQ7SO0K+vDzDycCr9kmxNKYhINygjjXcMYByRTHD9eTULH7CG+vGUmrQvXtmhS3IteQwWIa7UUsy7DJWOkv6ARHxtHrj3kQ2Meiuu7KRR9086/o+Mp3poyJXQVNimNRqOVzLmV2aApUOdokiJhg0hhkr1NEN4XXdMAB5AX1RWFjOnP/vTJBVmJ17DFZy7QdF112vS1ptRPLVqPmXMZHEsbExwx1xI77IB5WSq2NiM4zPTXFcqMPXaNICd94awkfH8zRHK5TIOUl6/jq+jfLenrTOVH7Pxxwm3bHvU3vpOrl5OzL8UW11ebmnJcaU+vIUgkOrZulczJ8jB8gCUDqX4OwNQF977pLwUGoQAvPgRV9ygnFUAi6lTwQsvXfDvWpEv2r1iBniSOfEcC8IiCELgZOSF6mV8X4k3P0Lf2nsphe/51jVElXm/Uc7pzn1ggDEE6e0ja8eazWRib1yuC+rFbE5BRpd3US8gDyXqfJyRQSuFAVGFXP5uLqQLhPq5h0/ZebGpM6olpMRD99UxUJg4g1YLrQJ5FVp2lQHBSrcKos4fLqiMT9OLv8gvnsGDg773zknutGsY3lygdFoe/27Z22whHE7bFSlEm2VlVaGCHd8B5o4X5eyHUTj9TBakbPiNLTlv6utKWqmd8BieIi1xkbtl6GujztLuYwlcafhEzPJ8yVJg4dnVgm+2TxkhRaWFLScZxETdWA9P0o52XJEWg==
+	r3G4VCNYJRztFT4hZe8rQO8Azjj+YRzYkJkPBDv+05dvIsYHsWw/BFuFyZOxiaas0nrKmB6CWHZekCNkb/cARwK6+CKXrZAYKstDexGhI0/UPcPtEvKUtt1PzI/nSKF77VsYOiYjQvrVb/5r33UywBbp1WV0NtRxeVLl/zxQb/Igo055OJt3LxoaI1/qSI3lXIjzRuyS7EIvOW31wYXScN14flnSGDUMdfPcSJJKt8N+f70KtDLymwEovVHbN55jJNqtz68pEXf6J05ao+ZlGjiCXXx9X9Ni64VZJ1oAAp7Oj9kqfPYV35nteC4Z5wecMUFoDOtiF8+P6FTV7m4JuAV9mjzkHHWXqUXKFI7pCvP5cZD8kB6oa5Hy8yKJHpYyfKWHwnkhKKoneYmNABQTO9mkfBIERaB42HOYrs8b5yThQsbVUR4/JL63QWMuFBbPBvdyb7Lb6IVkUTzzfs3zXtBX9kcPCGMlDBTjhnk7UuE0rk7BeJJmeqUy7acj+VhdGw0bzlqqLfmWd7gh9xup9fvKpf1jGlygCySMbIdjkeEDH1ihFEqRHMfxAHJOl+BzgjWE2mFCYLIRX+56UVD5dmlhKF86BApqAkZhaXtrelpqkjfl80MtvEw5zr4NdOh9AYCZ2PtJAoGM0oA+/v1bt6OeksA3bWqol0QqOWagPul2t7/eSULdaxrRGr8MdnzJWO4cmm+7JHMFwHeVTJcJSQ==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(376014)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261021135927099003)(261026121527099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(36860700016)(82310400026)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261026121527099003)(261021135927099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(11063799006)(261009223027099003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	xCGOrDIvygR3A9Lvu5jdRAuAdXaHGFhwFRGd7yWquzfcNR2l3F6Ojtq0p36MejfqU1TFxtgS61auyRrhBNqPTFrZ08SHcEvWTlh/+iVso7U7/kPqW/R0hc8tcP0BCuCww2VLvYPRokHKpbxWr/+8oRpwRhr0rcy8PhYy0AUH6bFnUcXj5jD2CL+9VnFzjLJ0C3TQYM+NFPmFwYQ7eMXBs8xmn9/1OsF2t9ei/qv1RFfXTi/pdCpJSzr7MXUbSkfta846DS2eN73wBtkCmLbT/oxy8Bxcx2sIAgO8NqeKnM5GpjXNe4wEAbcg40mlCqtO81kLE7jtqxYNBBfzgHditYcACBLxhj7FVIt28Sl+FffBJ1zwQjo1brCN7m9WnM2IfsQGY5VBJfj8v70a40yOUZuUgpKATv/4rXmh5fF++qyYge2aig+zzqnVMAZp/2lw
+	mB0H7R/+GhwW25aYFO/0euweuWeZSa3mCFEXi8fi/qoptFXcK9BFWA+xSx33QOe4tfoZFB/B9E5L11qsupHMzXzgllXjjQLyJsqYIRnMviRDCXlANMy5HAgUXy+P//uNgK3DjpZ8kiNrGNiqtBLllqHyKSCQ1Hp/rYwCXaTmG1m0dcnhSpjd4g+hUGYuQPSBa+ngU0SfpJwF/XyiRT+Fq0KBXlUpMGgXHPIGNEnCKX+54keGud1mehmktVy26lfyU/hoBu5VpNwnM5MiZ4oOeScyarXkne/SNq8mTbGWIjMQAUGC6rjiMEfvo+4Mvz26ncyIE4ZfaRilhBzRTYLbe2qSkfIpPt7QiE/w4kCsPjKxdgtqe+tZjgghjshzcYj8emwXtPinHD9k1tSxjHdu5Z0AY844Qmo6d35tI7fWmqB6QAyjSZoW0QrEN7FcPaHQ
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:43:36.6732
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:43:39.3152
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e943c3bc-51be-4bef-0313-08df50d67773
+X-MS-Exchange-CrossTenant-Network-Message-Id: c15c1570-8c7d-4fca-2da4-08df50d67906
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	BN1PEPF00018070.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB600424
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8368
 
-The AMD Pensando vendor ID is defined locally by the ionic, pds_core
-and pds-vfio-pci drivers.  Add it to pci_ids.h so the PCI core can use
-it for a quirk.
+AMD Pensando cards present a PCIe switch upstream port directly below
+the host Downstream Port, with the card's endpoints behind it.
+
+When the SoC of an AMD Pensando Vulcano 800 AI NIC is reset, for
+example when the card's management controller power-cycles it after a
+fatal error, the link stays down for up to ~12 seconds.  The Root Port
+sees a Surprise Down and DPC contains the port, but after releasing DPC
+the kernel waits only 1 s for the link to return, so recovery fails and
+the card is disconnected even though it would have come back.
+
+Allow the Vulcano upstream port 20 seconds for the link to come up.
 
 Signed-off-by: Brett Creeley <brett.creeley@amd.com>
 ---
- include/linux/pci_ids.h | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/pci/quirks.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
-index 030c86dd6d67..ee8831233bbb 100644
---- a/include/linux/pci_ids.h
-+++ b/include/linux/pci_ids.h
-@@ -2623,6 +2623,8 @@
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 6038b35d4a2d..281eaeae7055 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -6615,6 +6615,19 @@ static void pci_fixup_d3cold_delay_1sec(struct pci_dev *pdev)
+ }
+ DECLARE_PCI_FIXUP_FINAL(0x5555, 0x0004, pci_fixup_d3cold_delay_1sec);
  
- #define PCI_VENDOR_ID_HXT		0x1dbf
- 
-+#define PCI_VENDOR_ID_PENSANDO		0x1dd8
++/*
++ * The AMD Pensando Vulcano 800 AI NIC's link can stay down for up to ~12
++ * seconds after the card's SoC is reset.
++ */
++static void pci_fixup_pensando_link_up_timeout(struct pci_dev *pdev)
++{
++	pdev->link_up_timeout = 20000;
++	pci_dbg(pdev, "extending link-up timeout to %u ms\n",
++		pdev->link_up_timeout);
++}
++DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PENSANDO, 0x1478,
++			pci_fixup_pensando_link_up_timeout);
 +
- #define PCI_VENDOR_ID_TEKRAM		0x1de1
- #define PCI_DEVICE_ID_TEKRAM_DC290	0xdc29
- 
+ #ifdef CONFIG_PCIEAER
+ static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
+ {
 
 -- 
 2.43.0
