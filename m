@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291504;
-	b=3nXWMU03ArtUIQyr1Yni4dE5BDZlYN85+sx/1o/xcib3eDf27O5Vs9Gjdex69SC1S7iI
-	 o/WjW8UMpd3VGfdpSFpzeGgcFwuGH2C6gufhPpvz1LchSqf6Qje1vBqkCpNdKhiiI4T7y
-	 3pZkIuCcBGkRFo4GgEJtQ3DIISKNAxnloXrqTh97OVoLVTMdyZruwBFJ1jhYqDOTKs3XZ
-	 eW9zCVw8re1BGP9MHXpJxnzH3ixIXHVbfjNGto30QoW1G/R4c1K5pJGQz/+dv/dVU/L8Q
-	 Ug3WB2957sUrU0kuOwKEGu9Yx3vTkjaf6+BPG/pLYjgrtcFwpWaj84XhYgtMOHVHMGA==
+	t=1796291710;
+	b=wyQ2CUnHpTi6311ubi6r8Re/QfsVDPNm4ZS2jVqvy8UazGg2SzbfsbkTclNflvfAQ8OQ
+	 vVycO/lpn2mRkHmik28KXDOPiywN1x2W0bsW2p2w6YUHmXAH49PNdjtiXsg5labI5/NTb
+	 P5p8T3dIKn3K5jdpjrIAmjOiH7QZT7qNJrZNg5tpVP8XipLhEucosP4C+Q1UHFMsFOPdO
+	 91GBRCXdkfMW2YODaRj3xt5E14aZ62ESKLeko2o07t8+cI6+Hfhbwi872dt3zhU1a9D2t
+	 dfH609CORA8bdxGg7rRt8z3BrfnLM39d3ZOpm6i4FfALkIaeipCfibrGYrBDzYqONJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291504;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8HsyGlfkEqILkJKtfSFSFj3FYaxWd5fUj4QERfVL3TM=;
-	b=PfoA3A0q9OrpWJCJOoMlKMz7WdZzVcSMOj9LjUpeXJ7lelo/SLmOaSu9HJtA7lzjYA6R
-	 G45wc5rLKHk6sTQTFkACrBOALtopXN0cVwvfEBKweAJE8LIpMCeFn8x3h3XzqoWvz/o/a
-	 LewYqSx5sHKsUNLzZtYFcIcMPH8nhDr3dDEDBmvAnVq4Rzd8qfRFSCX6rtNZYSP/R+0Ua
-	 kyJc1J3Sk5QbDTp79B4DF7kvm3pqVgG9xadUpsAMON40MrII1yGC+wtT5aPQ8Fy1CwBLv
-	 x0kz88wLdf1DUyGFbH08Idoa2xIpg+2Z9vVIbantuB+RS8lJUtJVNfZRmLKgxjzoGWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291710;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tkM3JtWLLzXiNB2UOFyHGGYDfFWLfmT6mCzC9In0Jhw=;
+	b=nIKG2aDfjx+lGSIcy4jB2Y60mNd6nt80GkltTMz7KAVsoe982nI+oEfDKQLXgbj7ZYC4
+	 TO1YaBcU/1H6jGOFcb++Cxap4ypiD7IBHLb3pcHej0fQVlgiHSWREfdPsgHBJPkxqAP1Y
+	 DJS+4ys2ffZc3RjX8KHMZICwHQNwQrtt4srxbHUDbO8QHEsqRcdHTivHwU3/L2cb4xIKM
+	 ER+ajodTCgy5cG5y2JZzMleQP2mhlo1azGLyWc2Tgduxyz6l4qICRJOuR72RSkP2gx63W
+	 k4qT8GZCo22BvKlDRvRM5gHBbD5OuT9ZB6R7xcWkPvWpDDGbIVdjHDR1xw39zGk5cRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOnEnwHj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/E4FeLv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30884606A322
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 09:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6135606A322;
+	Thu,  3 Dec 2026 09:55:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOnEnwHj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EA9B1F00898;
-	Thu,  3 Dec 2026 09:51:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/E4FeLv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD78A1F00893;
+	Thu,  3 Dec 2026 09:55:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291503;
-	bh=8HsyGlfkEqILkJKtfSFSFj3FYaxWd5fUj4QERfVL3TM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SOnEnwHjd5D6mTU4u7bbWfhh/NO8RBxB4XQ2RXlrYYGaG7gfilaqJKVdAWsSP524A
-	 CCgmGNlPa7mKmDCkAdIOknttwax181eKtqR8GxFEoa8CMJWD5MZbmGjPDTtrW2VoCx
-	 npFt6uRIxlzNWw27StcknabORRmQLJKn4eEIqjWq0VsU52OgmRKCYCEhhEm3EYsLkJ
-	 j9smktH2v9XGydU1gDqpX6B61lKkcxUV/xtAV4YqTAdFl3sQq/362Bfb5UfSqxTLFz
-	 R7KisTzKEBmE04IM42vH4TVWweDY4t7y5GrAGBFl6mP2PKFlnCWH+T5IsLUuPCktA6
-	 9Pd/+z5r/2qTQ==
-Message-ID: <sashiko-outbox-247504@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] PCI: rzg3s-host: Follow hardware manual clock/reset
- initialization order
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudiu Beznea" <claudiu.beznea@kernel.org>
-Cc: linux-pci@vger.kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261203093224.247349-2-claudiu.beznea@kernel.org>
-References: <20261203093224.247349-1-claudiu.beznea@kernel.org>
- <20261203093224.247349-2-claudiu.beznea@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:51:39 +0000
+	s=k20260515; t=1796291710;
+	bh=tkM3JtWLLzXiNB2UOFyHGGYDfFWLfmT6mCzC9In0Jhw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=F/E4FeLv8KlMTF3wCzN2YPhcrL4M+jUA2Zc3t+1Z6RZ/MpNe017qby7isTKinSgC1
+	 ogHCEjP9RcjcMeRx+jzoHTrtFe4P4XcJ0Dm0RQnhAFTQCw2/jHh45po6j5zQ9ufBew
+	 E4FwcwocpD+3beOpoCwqb/dE0NYO0ch5j9hzxTfh6CBu0oXcU2EG6Wvnm8BgQY06cl
+	 QRKjIaYxCgkMjv5oXDlYdbnYYXEdNdZhkG2NfNkxLlATnVAn3+O9OneowPvKlA+LAY
+	 Jtf5/RCM50/cKl4XIreqQTsXm8XkRpPVDiw5Kgjn9MqvySQk/ciwzjFP3k33v+VEmh
+	 jGbFMmaa0OxLQ==
+Message-ID: <840984d5-d93f-4936-8f34-e81c3efdfba3@kernel.org>
+Date: Thu, 3 Dec 2026 11:55:06 +0200
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,67 +50,36 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/6] PCI: rzg3s-host: Fix NVMe resume errors after s2idle
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org,
+ robh@kernel.org, bhelgaas@google.com, p.zabel@pengutronix.de,
+ claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org,
+ Ovidiu Panait <ovidiu.panait.rb@renesas.com>,
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+References: <20261203093224.247349-1-claudiu.beznea@kernel.org>
+ <20261203093224.247349-7-claudiu.beznea@kernel.org>
+ <axE56diEdsHlzMbm@shikoro>
+Content-Language: en-US
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+In-Reply-To: <axE56diEdsHlzMbm@shikoro>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] PCI: rzg3s: strict runtime PM error checking in noirq callbacks
-  [1]
---
 
-commit 5b64ad6c833b947759b6bca40ab7aaa39c6c7bce
-Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-PCI: rzg3s-host: Follow hardware manual clock/reset initialization order
+On 12/3/26 11:44, Wolfram Sang wrote:
+> 
+>> + * @suspended: true if the controller was suspended in suspend_noirq()
+> 
+> Then, maybe 'suspended_in_noirq' would be a better variable name?
 
-This commit reorders runtime PM clock enablement and power reset
-deassertion in the RZ/G3S PCIe host controller probe, suspend, and
-resume paths so clocks are enabled before resets are deasserted.
+Hm... I have nothing against it. Just that, I tried to keep it simple taking 
+into account that this will eventually be removed by the 
+https://lore.kernel.org/all/20261019065025.2146539-14-claudiu.beznea@kernel.org
 
-> diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/contr=
-oller/pcie-rzg3s-host.c
-> index 2c2ee9d4d3244..1dbe2a2a4bf1c 100644
-> --- a/drivers/pci/controller/pcie-rzg3s-host.c
-> +++ b/drivers/pci/controller/pcie-rzg3s-host.c
-
-[ ... ]
-
-> @@ -1960,13 +1957,19 @@ static int rzg3s_pcie_suspend_noirq(struct device=
- *dev)
->  	if (ret)
->  		goto config_reinit;
-> =20
-> -	ret =3D rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
-> +	ret =3D pm_runtime_put_sync(dev);
->  	if (ret)
->  		goto power_resets_restore;
-
-[ ... ]
-
-> @@ -2005,18 +2007,18 @@ static int rzg3s_pcie_resume_noirq(struct device =
-*dev)
->  			goto assert_rst_rsm_b;
->  	}
-> =20
-> -	ret =3D rzg3s_pcie_power_resets_deassert(host);
-> +	ret =3D pm_runtime_resume_and_get(dev);
->  	if (ret)
->  		goto assert_rst_rsm_b;
-
-[Severity: High]
-This problem wasn't introduced by this patch, but do these runtime PM
-calls [1] unconditionally abort system suspend and resume?
-
-During the noirq sleep phases, the PM core disables runtime PM.  In
-rzg3s_pcie_suspend_noirq(), pm_runtime_put_sync() then returns 1 or a
-negative error such as -EACCES, causing the if (ret) check to abort
-suspend.
-
-In rzg3s_pcie_resume_noirq(), pm_runtime_resume_and_get() similarly
-fails while runtime PM is disabled and aborts resume.
-
-[1] https://sashiko.dev/#/bug/linux-53a16ad9-4c25-4208-9722-ccbc2f6de282
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203093224.2473=
-49-1-claudiu.beznea@kernel.org?part=3D1
+Thank you,
+Claudiu
