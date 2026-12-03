@@ -1,78 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796257254;
-	b=KzGsY1EHASGsFAVRNcJbtcMgfKac6ndtRpvlgofaTiYoSt83W2QcNIfTjnLp+ncTErFK
-	 S+/wspM1SDDAr21ropuWOjbCVrkNmT3d0A6XJ1QiqpdYae8mFxQMKKfJbv2po8IkU7rl2
-	 yyMqF5mASm1nwxQJ4NesFX+20uOin301zt/BFoP9BhVUI1R98CkZrSIvvHa+jL97kuuTz
-	 hHW2msG79wnlW+bqRPA8D+q/DY3Y0OmzIwQi9FuJOSG1YvN8vI/Cg9oSOfkcMFmqdud09
-	 G/0KctZbsFm/WsYKdjwbEj6YRgnLFVOduht1esZW58x20ucPfaYYT4G34YOt5TJ0R1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796257254;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=0MaTQPnATO8eEgzBdroUIoDjzmASB2NIio6OV3Nt13Y=;
-	b=SSGzgZUKujQ9+1R7iLAu82a5E0aRAVKYErkrfQqw1aoxq+IV2+QVibIfhJTY4XoRRrVd
-	 TJAkacXxb8cdDsZQyf9mqf7cyzod2x5HtnCzTlpzEK8d3DXY7oCgq+tPiWPl8PmZ4mQ83
-	 4RVYBiLi73eYlX+bFyjQQfnAa/FAffw9BpuShjRofGBJSvCr+7jjNlS9oqh5nkTvfTMGt
-	 DQwUlO3l+b10kTocEo7aAuTeSenGfqZMepll+EIbkowzeBPHibcfbwYN+NGAOKcbSFtIR
-	 kNlGW1YW3jwJIb80c1qm4BYH3KUb3w+0rX9TsBiH+LAbeBT6AIESXLAJ94H9yroUlKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=XggVDC8r;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37B3E606A322;
-	Thu,  3 Dec 2026 00:20:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B3E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.43.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796258623;
+	b=nVJWrcGnNrExWacOfxnjst/woksJhcdpb0WMP9Cnpl2nA+fZ2Uzft1/QNu9ZfGT5CNAw
+	 W0/b4B04Rz0lA0godin259k1mPMfSeYbYUoNhAuKIPWlewATmnF4z2VEE8P2hDwWc3o1W
+	 G+7TMqpr/hGcfgJg1ZjgSy1GHfT+eMYrfpxPoTG75M9PydFRyAvgD2X6lTtEWFOPd4tKj
+	 XVvOwccwxXo3KYGo2PS4fiq9VCalqZTu09aIyE1BmnJzQJR5zv7pInyH+i9oBBoKjwNb0
+	 HeytnluGH4NTO1HbPshb2wXSrRdWRpuwBwbO1YGsC0cvnXVDsknfsVPsKAIFVMYTsUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258623;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tlXQt99yc8uUvbMmH32xFYwHiGdDAXSSWLdVDq9FS9E=;
+	b=tiVVI+iy6uNwBGSMxDC+bpJ/kXjI0ac3xrb4DwURtGK7fc5nl22g5240ouUHCvEkDGSr
+	 EhRzV6qJ0pC6JB4lzDwhXeCB5WNMeSdsOnjCVQdeOueHF7fPAqew2aJoRJA32NrDFNedH
+	 GfSAAPx3yQu86gr51bHoHTt/8E9PtA0Ik9eafWfFBbQQpi8gEsaluVespDq1TJ1fWr5GI
+	 K4lpAMdSjeOtb5JDeDEAegBHjq7CJhTuhwe0Gi4mj/YZIggQpxmTgmC0+eePRsfeJpaTS
+	 05r2Piz4h5J85pZhIyNActkuV/918EHNodltnxeXmIUx5pRcfARJ6oAgVD9Y1enUjAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uqnrEZZ+;
+	arc=fail smtp.remote-ip=52.101.43.42
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012042.outbound.protection.outlook.com [52.101.43.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2927D606A688;
+	Thu,  3 Dec 2026 00:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2927D606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=XggVDC8r
-Received: from localhost (unknown [4.194.122.170])
-	by linux.microsoft.com (Postfix) with ESMTPSA id EE00420B7166;
-	Wed,  2 Dec 2026 16:20:36 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com EE00420B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796257250;
-	bh=0MaTQPnATO8eEgzBdroUIoDjzmASB2NIio6OV3Nt13Y=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=XggVDC8rMIgpaFrivYOh+LtbW/i1oKtNzOLM+wSSl5Ed06tekbFBLPrxNSH4uyz4P
-	 p4JEvdjqLXJkdSSBLRN+dPgM+dH18AJ0XlTsIWFxGSwP2L373nN/tsupCnOCz/pfn0
-	 cTRIbM6OSc2imI1z2odAIVjt/f4FO97EO8ftS9LY=
-Date: Wed, 2 Dec 2026 16:20:32 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>, Alexey
- Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, Catalin
- Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg
- Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>, Jonathan
- Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, Krishna
- Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
- <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
- <sameo@rivosinc.com>, Shameer Kolothum
- <shameerali.kolothum.thodi@huawei.com>, Steven Price
- <steven.price@arm.com>, Suravee Suthikulpanit
- <suravee.suthikulpanit@amd.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>, Vasant Hegde
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
- <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
- <herbert@gondor.apana.org.au>, Jonathan Cameron
- <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- kvm@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
- linux-tegra@vger.kernel.org, patches@lists.linux.dev, Lu Baolu
- <baolu.lu@linux.intel.com>, jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH v10 12/18] iommufd/viommu: Select vIOMMU operations
- before allocation
-Message-ID: <20261202162032.000014bb@linux.microsoft.com>
-In-Reply-To: <20261125081121.379481-13-aneesh.kumar@kernel.org>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
-	<20261125081121.379481-13-aneesh.kumar@kernel.org>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uqnrEZZ+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RFB94P36a3OWTOkqAjEnvUI0Mosn7YFaRiLwnsvRMm1rDNQkVR3PbU35QzFFsbO2W4KSGrIlgEBUXKYsQO2Dh/mmgQHOgdR3WzdbmilzvNWizifx9oPjo9nKZNg38rFvfXUFXLki29Q5pHTo2GuR3fufhexClHvExDp2lmsU+pVrjv4i/Dz/4v/vrvst/xpuLXuSJgLy59Ats3cMXHWdgljWFzuR1DNlWu11YQmIL9rM4uYQnZeI4r4u+6ysb+5jtx9F0GeH7hkWftrgcQcwcsc303qw6pgn8ytga4UDNbGo21aGvEZz79ZdZh4yLfF7fXVvxEwgg0VblwYIwu3CPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tlXQt99yc8uUvbMmH32xFYwHiGdDAXSSWLdVDq9FS9E=;
+ b=AqJvAV0l8eWBwaAPtsPx3dlP3P/snrBRZcc2YjtFl2JpbDy4SsCV9YFHpq4a216hi2+jWU/k0ZiBICg4sXEtB8vJcEK9DbeGfRfPKmpU9tGKtK/LH7SWrr1uo2lISGH5JfaUXXH7X990/X2TfVuIq4ACO6POhOP7NM7NNbuBtEmrILZVjZbgw+bfTsDNEyEOz6s735L7+piIkRFQXZQFKFwLsUK9MjAyiVqMqXh5UYn+wR4AD8SYX9NSESTgT8Pufz9VnG0cZs2wgMCCaxpxphiaH+OZ8bO1JfqCN0u+rYX7Zryq87JtqkKNSDUOkePm8v1fdR/mkKh0HssgLyZURw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tlXQt99yc8uUvbMmH32xFYwHiGdDAXSSWLdVDq9FS9E=;
+ b=uqnrEZZ+ATFegiuv8z+T5dPspPKuaAdnWGtekVNH0YwAAPSIGIAfYVWaa1HZNhmJj/+agOWXqIEbGvpYZgzGlT+Z1iFyl+5dWn+ywzQfGz5J51HxGMI4XgN7pnKrSeX19h0dBqD7iTL4Yz4l8Am5HdLicMAzvvANSsNsK4WJjIY=
+Received: from BN9P220CA0008.NAMP220.PROD.OUTLOOK.COM (2603:10b6:408:13e::13)
+ by DM6PR12MB4218.namprd12.prod.outlook.com (2603:10b6:5:21b::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 00:43:39 +0000
+Received: from BN1PEPF00018070.namprd04.prod.outlook.com
+ (2603:10b6:408:13e:cafe::ae) by BN9P220CA0008.outlook.office365.com
+ (2603:10b6:408:13e::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Thu, 3
+ Dec 2026 00:43:38 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN1PEPF00018070.mail.protection.outlook.com (10.167.245.198) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Thu, 3 Dec 2026 00:43:38 +0000
+Received: from BELBCREELEY01.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 18:43:34 -0600
+From: Brett Creeley <brett.creeley@amd.com>
+Date: Wed, 2 Dec 2026 16:43:27 -0800
+Subject: [PATCH RFC 2/3] PCI: Allow quirks to extend the link-up wait after
+ reset
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -82,653 +100,262 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-ID: <20261202-b4-pci-link-up-timeout-v1-2-04fba0824d63@amd.com>
+References: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
+In-Reply-To: <20261202-b4-pci-link-up-timeout-v1-0-04fba0824d63@amd.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+CC: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Lukas Wunner
+	<lukas@wunner.de>, =?utf-8?q?Ilpo_J=C3=A4rvinen?=
+	<ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>, "Nikhil
+ P. Rao" <nikhil.rao@amd.com>, Brett Creeley <brett.creeley@amd.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN1PEPF00018070:EE_|DM6PR12MB4218:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8cd94760-d1d9-4399-975c-08df50d678a6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|22082099003|56012099006|10067099003|261021123027099003|261022075727099003|261102123227099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|261013131602099003|261009223027099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	zRvMbWgv21FdKIjIE366mtsPrmDbB4gv6vDi7yurbzC5Nj9VNgiPg1cdLDMeNhrApTTr1uMg02DGE5P2GGNcvk/4ZMvds8GMfPYULIeUap9A6qIJlHXSC2cdEpE11KN13CFLXldEUUkODb6WTcRldcOkRDM0pJqW1Co5o2tdeIPlBRIImPfHN9ITePPMNuhJrt425A3UGQpqoujKYpK2fKqTTieeLxwFzwNaD+uUUCdac+E+1CtIrRqSPoM7HD6d/aZsrInyEeiTxbUdpntSMVsZdK+Hq7mmOKFLeHMAjw2/7hZ0xw/GNYKRWcbX9n+5ByF/hAa4AJajSJNaodQDaD2wPz98IjxcQnPFDPTO3P0/PNxYVu6/ZNfuzEU/VziZWTUfbRZg8RwA5TX1/swo3obw8k47qc469LRZFqqwMrRjbwR5JhKqepMHROk76gmxd6Y2FHLCOHaSskgGLzD8enaoLeebLb4IByvFn9D0zZwCf0QHZKQddnevgZQU64pSuyxTGMwsBRd1+jAILzte/nPC5Ri18QJdzlRkEclZ9fXBaqTSOMX79/6sOuqI+9M20RWRfGMFmA9qrHf9I1Pb3aFJE3CKlp3VCqGfCWytqEDKA+TN3B6FWjsKPZ8bnG9QXjMm7OTAKKWTsKMYsOkLzSMDhHE4FcNL7tKVfXqZfffseNuh7+nZ/O1tv8CHoQrylm7acBuwC2oaX+jbeFdPjw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(22082099003)(56012099006)(10067099003)(261021123027099003)(261022075727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261013131602099003)(261009223027099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	o8boMsNGoYZZ1xPHTzo1BHRjErCLtGSd+SHkUFYqhKeSXWYbyVn5L3k09UQQf3YzQ0q9VnQWFSOOWDQ/o39dd5xUj+gWw2gYS630Pxo2AiAekxvvw7q6GDNDI99H+we4aqcmQsz9jbWW6+7bgpoxySlasDbPc8u5wm0cAtqt2S7wQYhCsavn2BuPTUGUCspAXy2/GaZXnbfk7Owh6q8/p8YXRUzbcTJquYG1d/ZNsoXJcZD+WkJTvs7V62kyVPdiZu7LetaNTZMYyfx95kCCZQSz5ivWvBi7S7fB1t1kBx/heAeHXIstSBcPYQEv8nyOv2HDv2rpqpSXvtQ64Mywhgb4o0HexxCpAPP/qn1+u5+Ah9Pf56c5GJzNrH26/AU9tXOT2mLbr9ivQJAmLHCq/6jAqwcbOK1QA77c2uCQ/ZQkO+day8WIsNAL8zV8FtRL
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:43:38.6881
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8cd94760-d1d9-4399-975c-08df50d678a6
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN1PEPF00018070.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4218
 
-Hi Aneesh,
+After a DPC event, Secondary Bus Reset or D3cold->D0 transition,
+pci_bridge_wait_for_secondary_bus() waits for the link below the
+Downstream Port to become active again.  On ports faster than 5 GT/s,
+the wait is bounded by PCIE_LINK_RETRAIN_TIMEOUT_MS (1 s).  If the link
+has not trained by then, the device is considered gone and, for DPC,
+error recovery fails with PCI_ERS_RESULT_DISCONNECT.
 
-On Wed, 25 Nov 2026 13:41:15 +0530
-"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org> wrote:
+PCIe r5.0 sec 6.6.1 requires that, within 1.0 s of a Conventional Reset,
+a device can receive a Configuration Request and return a Successful
+Completion, independent of how quickly link training completes, so 1 s
+is enough for compliant devices.  Some devices need much longer to bring
+the link up, for instance when the reset also restarts embedded firmware
+that controls the link.  The Readiness Time Reporting Extended
+Capability (sec 7.9.17) cannot describe this: its times are capped at
+about 1.006 s and are only meant to shorten the spec-mandated waits.
 
-> Physical IOMMU drivers currently provide the vIOMMU size and
-> initialization callbacks through iommu_ops. The initialization
-> callback then selects and installs the corresponding
-> iommufd_viommu_ops.
-> 
-> Add iommu_ops::get_viommu_ops() to select the operations from the
-> physical device and requested vIOMMU type before allocation. Move the
-> size and initialization callbacks into iommufd_viommu_ops. The core
-> can then validate the selected operations, allocate the driver
-> structure, initialize it, and install the operations.
-> 
-> Convert AMD, Arm SMMUv3, Tegra CMDQV, and the selftest backend to the
-> new interface.
-> 
-> The current code requires a valid parent HWPT before calling
-> viommu_init(), which selects the vIOMMU operations. A later patch adds
-> an operations flag indicating that a vIOMMU type does not require a
-> parent HWPT. Selecting the operations earlier allows the core to check
-> that flag before deciding whether to look up and validate a parent
-> HWPT.
-> 
-> Temporarily disable AMD vIOMMU allocation by returning NULL from
-> amd_iommufd_get_viommu_ops() while the vIOMMU interfaces are being
-> updated.
-> 
-> Cc: Joerg Roedel <joro@8bytes.org>
-> Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
-> Cc: Vasant Hegde <vasant.hegde@amd.com>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Cc: Thierry Reding <thierry.reding@kernel.org>
-> Cc: Krishna Reddy <vdumpa@nvidia.com>
-> Cc: Jonathan Hunter <jonathanh@nvidia.com>
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Kevin Tian <kevin.tian@intel.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-tegra@vger.kernel.org
-> Cc: iommu@lists.linux.dev
-> Based on original patch by Jason Gunthorpe <jgg@nvidia.com>
-> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com> (For changes in
-> iommufd/viommu common code) Signed-off-by: Aneesh Kumar K.V (Arm)
-> <aneesh.kumar@kernel.org> ---
->  drivers/iommu/amd/iommu.c                     |  3 +-
->  drivers/iommu/amd/iommufd.c                   | 18 ++++++---
->  drivers/iommu/amd/iommufd.h                   | 11 ++++--
->  drivers/iommu/amd/nested.c                    |  4 +-
->  .../arm/arm-smmu-v3/arm-smmu-v3-iommufd.c     | 38
-> +++++++++++-------- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |
-> 7 ++-- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h   | 16 ++++----
->  .../iommu/arm/arm-smmu-v3/tegra241-cmdqv.c    | 25 ++++++++----
->  drivers/iommu/iommufd/selftest.c              | 32 +++++++++++-----
->  drivers/iommu/iommufd/viommu.c                | 32 ++++++++--------
->  include/linux/iommu.h                         | 20 +++-------
->  include/linux/iommufd.h                       | 14 +++++++
->  12 files changed, 133 insertions(+), 87 deletions(-)
-> 
-> diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-> index 41ee4ad1dcf8..2b318d8c82a0 100644
-> --- a/drivers/iommu/amd/iommu.c
-> +++ b/drivers/iommu/amd/iommu.c
-> @@ -3265,8 +3265,7 @@ const struct iommu_ops amd_iommu_ops = {
->  	.is_attach_deferred = amd_iommu_is_attach_deferred,
->  	.def_domain_type = amd_iommu_def_domain_type,
->  	.page_response = amd_iommu_page_response,
-> -	.get_viommu_size = amd_iommufd_get_viommu_size,
-> -	.viommu_init = amd_iommufd_viommu_init,
-> +	.get_viommu_ops = amd_iommufd_get_viommu_ops,
->  };
->  
->  #ifdef CONFIG_IRQ_REMAP
-> diff --git a/drivers/iommu/amd/iommufd.c b/drivers/iommu/amd/iommufd.c
-> index 52300b867c1f..dcbe80fcb8c7 100644
-> --- a/drivers/iommu/amd/iommufd.c
-> +++ b/drivers/iommu/amd/iommufd.c
-> @@ -32,13 +32,21 @@ void *amd_iommufd_hw_info(struct device *dev, u32
-> *length, enum iommu_hw_info_ty return hwinfo;
->  }
->  
-> -size_t amd_iommufd_get_viommu_size(struct device *dev, enum
-> iommu_viommu_type viommu_type) +static size_t
-> amd_iommufd_get_viommu_size(struct device *dev,
-> +		enum iommu_viommu_type viommu_type)
->  {
->  	return VIOMMU_STRUCT_SIZE(struct amd_iommu_viommu, core);
->  }
->  
-> -int amd_iommufd_viommu_init(struct iommufd_viommu *viommu, struct
-> iommu_domain *parent,
-> -			    const struct iommu_user_data *user_data)
-> +const struct iommufd_viommu_ops *
-> +amd_iommufd_get_viommu_ops(struct device *dev, enum
-> iommu_viommu_type viommu_type) +{
-> +	return NULL;
-> +}
-> +
-> +int amd_iommufd_viommu_init(struct iommufd_viommu *viommu,
-> +		struct device *dev, struct iommu_domain *parent,
-> +		const struct iommu_user_data *user_data)
->  {
->  	unsigned long flags;
->  	struct protection_domain *pdom = to_pdomain(parent);
-> @@ -47,8 +55,6 @@ int amd_iommufd_viommu_init(struct iommufd_viommu
-> *viommu, struct iommu_domain * xa_init_flags(&aviommu->gdomid_array,
-> XA_FLAGS_ALLOC1); aviommu->parent = pdom;
->  
-> -	viommu->ops = &amd_viommu_ops;
-> -
->  	spin_lock_irqsave(&pdom->lock, flags);
->  	list_add(&aviommu->pdom_list, &pdom->viommu_list);
->  	spin_unlock_irqrestore(&pdom->lock, flags);
-> @@ -73,5 +79,7 @@ static void amd_iommufd_viommu_destroy(struct
-> iommufd_viommu *viommu)
->   * struct iommufd_viommu_ops - vIOMMU specific operations
->   */
->  static const struct iommufd_viommu_ops amd_viommu_ops = {
-> +	.get_viommu_size = amd_iommufd_get_viommu_size,
-> +	.viommu_init = amd_iommufd_viommu_init,
->  	.destroy = amd_iommufd_viommu_destroy,
->  };
-> diff --git a/drivers/iommu/amd/iommufd.h b/drivers/iommu/amd/iommufd.h
-> index 62e9e1bebfbe..0d8e7c0902cf 100644
-> --- a/drivers/iommu/amd/iommufd.h
-> +++ b/drivers/iommu/amd/iommufd.h
-> @@ -8,13 +8,16 @@
->  
->  #if IS_ENABLED(CONFIG_AMD_IOMMU_IOMMUFD)
->  void *amd_iommufd_hw_info(struct device *dev, u32 *length, enum
-> iommu_hw_info_type *type); -size_t amd_iommufd_get_viommu_size(struct
-> device *dev, enum iommu_viommu_type viommu_type); -int
-> amd_iommufd_viommu_init(struct iommufd_viommu *viommu, struct
-> iommu_domain *parent,
-> -			    const struct iommu_user_data *user_data);
-> +const struct iommufd_viommu_ops *
-> +amd_iommufd_get_viommu_ops(struct device *dev,
-> +		enum iommu_viommu_type viommu_type);
-> +int amd_iommufd_viommu_init(struct iommufd_viommu *viommu,
-> +		struct device *dev, struct iommu_domain *parent,
-> +		const struct iommu_user_data *user_data);
->  #else
->  #define amd_iommufd_hw_info NULL
->  #define amd_iommufd_viommu_init NULL
-> -#define amd_iommufd_get_viommu_size NULL
-> +#define amd_iommufd_get_viommu_ops NULL
->  #endif /* CONFIG_AMD_IOMMU_IOMMUFD */
->  
->  #endif /* AMD_IOMMUFD_H */
-> diff --git a/drivers/iommu/amd/nested.c b/drivers/iommu/amd/nested.c
-> index f1c7987fc585..a4d856689e57 100644
-> --- a/drivers/iommu/amd/nested.c
-> +++ b/drivers/iommu/amd/nested.c
-> @@ -90,7 +90,7 @@ static void *gdom_info_load_or_alloc_locked(struct
-> xarray *xa, 
->  /*
->   * This function is assigned to struct
-> iommufd_viommu_ops.alloc_domain_nested()
-> - * during the call to struct iommu_ops.viommu_init().
-> + * during the call to struct iommufd_viommu_ops.viommu_init().
->   */
->  struct iommu_domain *
->  amd_iommu_alloc_domain_nested(struct iommufd_viommu *viommu, u32
-> flags, @@ -198,7 +198,7 @@ static void set_dte_nested(struct
-> amd_iommu *iommu, struct iommu_domain *dom, 
->  	/*
->  	 * The nest parent domain is attached during the call to the
-> -	 * struct iommu_ops.viommu_init(), which will be stored as
-> part
-> +	 * struct iommufd_viommu_ops.viommu_init(), which will be
-> stored as part
->  	 * of the struct amd_iommu_viommu.parent.
->  	 */
->  	if (WARN_ON(!ndom->viommu || !ndom->viommu->parent))
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c index
-> e68b46485095..ab02e8b72ab6 100644 ---
-> a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c +++
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c @@ -533,20
-> +533,29 @@ int arm_vsmmu_cache_invalidate(struct iommufd_viommu
-> *viommu, return ret; }
->  
-> +static size_t arm_vsmmu_get_size(struct device *dev,
-> +				 enum iommu_viommu_type viommu_type)
-> +{
-> +	return VIOMMU_STRUCT_SIZE(struct arm_vsmmu, core);
-> +}
-> +
->  static const struct iommufd_viommu_ops arm_vsmmu_ops = {
-> +	.get_viommu_size = arm_vsmmu_get_size,
-> +	.viommu_init = arm_vsmmu_init,
->  	.alloc_domain_nested = arm_vsmmu_alloc_domain_nested,
->  	.cache_invalidate = arm_vsmmu_cache_invalidate,
->  	.vdevice_init = arm_vsmmu_vdevice_init,
->  };
->  
-> -size_t arm_smmu_get_viommu_size(struct device *dev,
-> -				enum iommu_viommu_type viommu_type)
-> +const struct iommufd_viommu_ops *
-> +arm_smmu_get_viommu_ops(struct device *dev,
-> +		enum iommu_viommu_type viommu_type)
->  {
->  	struct arm_smmu_master *master = dev_iommu_priv_get(dev);
->  	struct arm_smmu_device *smmu = master->smmu;
->  
->  	if (!(smmu->features & ARM_SMMU_FEAT_NESTING))
-> -		return 0;
-> +		return NULL;
->  
->  	/*
->  	 * FORCE_SYNC is not set with FEAT_NESTING. Some study of
-> the exact HW @@ -554,7 +563,7 @@ size_t
-> arm_smmu_get_viommu_size(struct device *dev,
->  	 * any change to remove this.
->  	 */
->  	if (WARN_ON(smmu->options & ARM_SMMU_OPT_CMDQ_FORCE_SYNC))
-> -		return 0;
-> +		return NULL;
->  
->  	/*
->  	 * Must support some way to prevent the VM from bypassing
-> the cache @@ -566,19 +575,20 @@ size_t
-> arm_smmu_get_viommu_size(struct device *dev, */
->  	if (!arm_smmu_master_canwbs(master) &&
->  	    !(smmu->features & ARM_SMMU_FEAT_S2FWB))
-> -		return 0;
-> +		return NULL;
->  
->  	if (viommu_type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3)
-> -		return VIOMMU_STRUCT_SIZE(struct arm_vsmmu, core);
-> +		return &arm_vsmmu_ops;
->  
-> -	if (!smmu->impl_ops || !smmu->impl_ops->get_viommu_size)
-> -		return 0;
-> -	return smmu->impl_ops->get_viommu_size(viommu_type);
-> +	if (!smmu->impl_ops || !smmu->impl_ops->get_viommu_ops)
-> +		return NULL;
-> +
-> +	return smmu->impl_ops->get_viommu_ops(viommu_type);
->  }
->  
-> -int arm_vsmmu_init(struct iommufd_viommu *viommu,
-> -		   struct iommu_domain *parent_domain,
-> -		   const struct iommu_user_data *user_data)
-> +int arm_vsmmu_init(struct iommufd_viommu *viommu, struct device *dev,
-> +		struct iommu_domain *parent_domain,
-> +		const struct iommu_user_data *user_data)
->  {
->  	struct arm_vsmmu *vsmmu = container_of(viommu, struct
-> arm_vsmmu, core); struct arm_smmu_device *smmu =
-> @@ -593,10 +603,8 @@ int arm_vsmmu_init(struct iommufd_viommu *viommu,
->  	/* FIXME Move VMID allocation from the S2 domain allocation
-> to here */ vsmmu->vmid = s2_parent->s2_cfg.vmid;
->  
-> -	if (viommu->type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3) {
-> -		viommu->ops = &arm_vsmmu_ops;
-> +	if (viommu->type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3)
->  		return 0;
-> -	}
->  
->  	return smmu->impl_ops->vsmmu_init(vsmmu, user_data);
->  }
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c index
-> 100b34f07032..62dd769f1f6c 100644 ---
-> a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c +++
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c @@ -4597,8 +4597,7 @@
-> static const struct iommu_ops arm_smmu_ops = {
-> .get_resv_regions	= arm_smmu_get_resv_regions,
-> .page_response		= arm_smmu_page_response,
-> .def_domain_type	= arm_smmu_def_domain_type,
-> -	.get_viommu_size	= arm_smmu_get_viommu_size,
-> -	.viommu_init		= arm_vsmmu_init,
-> +	.get_viommu_ops	= arm_smmu_get_viommu_ops,
->  	.user_pasid_table	= 1,
->  	.owner			= THIS_MODULE,
->  	.default_domain_ops = &(const struct iommu_domain_ops) {
-> @@ -5761,8 +5760,8 @@ static struct arm_smmu_device
-> *arm_smmu_impl_probe(struct arm_smmu_device *smmu) 
->  	ops = new_smmu->impl_ops;
->  	if (ops) {
-> -		/* get_viommu_size and vsmmu_init ops must be paired
-> */
-> -		if (WARN_ON(!ops->get_viommu_size !=
-> !ops->vsmmu_init)) {
-> +		/* get_viommu_ops and vsmmu_init ops must be paired
-> */
-> +		if (WARN_ON(!ops->get_viommu_ops !=
-> !ops->vsmmu_init)) { ret = -EINVAL;
->  			goto err_remove;
->  		}
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h index
-> bb048e08d613..d93388e8eefb 100644 ---
-> a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h +++
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h @@ -931,7 +931,8 @@
-> struct arm_smmu_impl_ops { */
->  	void *(*hw_info)(struct arm_smmu_device *smmu, u32 *length,
->  			 enum iommu_hw_info_type *type);
-> -	size_t (*get_viommu_size)(enum iommu_viommu_type
-> viommu_type);
-> +	const struct iommufd_viommu_ops *(*get_viommu_ops)(
-> +		enum iommu_viommu_type viommu_type);
->  	int (*vsmmu_init)(struct arm_vsmmu *vsmmu,
->  			  const struct iommu_user_data *user_data);
->  };
-> @@ -1321,11 +1322,12 @@ struct arm_vsmmu {
->  #if IS_ENABLED(CONFIG_ARM_SMMU_V3_IOMMUFD)
->  void *arm_smmu_hw_info(struct device *dev, u32 *length,
->  		       enum iommu_hw_info_type *type);
-> -size_t arm_smmu_get_viommu_size(struct device *dev,
-> -				enum iommu_viommu_type viommu_type);
-> -int arm_vsmmu_init(struct iommufd_viommu *viommu,
-> -		   struct iommu_domain *parent_domain,
-> -		   const struct iommu_user_data *user_data);
-> +const struct iommufd_viommu_ops *
-> +arm_smmu_get_viommu_ops(struct device *dev,
-> +		enum iommu_viommu_type viommu_type);
-> +int arm_vsmmu_init(struct iommufd_viommu *viommu, struct device *dev,
-> +		struct iommu_domain *parent_domain,
-> +		const struct iommu_user_data *user_data);
->  int arm_smmu_attach_prepare_vmaster(struct arm_smmu_attach_state
-> *state, struct arm_smmu_nested_domain *nested_domain);
->  void arm_smmu_attach_commit_vmaster(struct arm_smmu_attach_state
-> *state); @@ -1337,7 +1339,7 @@ arm_vsmmu_alloc_domain_nested(struct
-> iommufd_viommu *viommu, u32 flags, int
-> arm_vsmmu_cache_invalidate(struct iommufd_viommu *viommu, struct
-> iommu_user_data_array *array); #else
-> -#define arm_smmu_get_viommu_size NULL
-> +#define arm_smmu_get_viommu_ops NULL
->  #define arm_smmu_hw_info NULL
->  #define arm_vsmmu_init NULL
->  #define arm_vsmmu_alloc_domain_nested NULL
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c
-> b/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c index
-> 710a4c694b94..83968116615e 100644 ---
-> a/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c +++
-> b/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c @@ -892,11 +892,15
-> @@ static void *tegra241_cmdqv_hw_info(struct arm_smmu_device *smmu,
-> u32 *length, return info; }
->  
-> -static size_t tegra241_cmdqv_get_vintf_size(enum iommu_viommu_type
-> viommu_type) +static const struct iommufd_viommu_ops
-> tegra241_cmdqv_viommu_ops; +
-> +static const struct iommufd_viommu_ops *
-> +tegra241_cmdqv_get_viommu_ops(enum iommu_viommu_type viommu_type)
->  {
->  	if (viommu_type != IOMMU_VIOMMU_TYPE_TEGRA241_CMDQV)
-> -		return 0;
-> -	return VIOMMU_STRUCT_SIZE(struct tegra241_vintf, vsmmu.core);
-> +		return NULL;
-> +
-> +	return &tegra241_cmdqv_viommu_ops;
->  }
->  
->  static struct arm_smmu_impl_ops tegra241_cmdqv_impl_ops = {
-> @@ -907,7 +911,7 @@ static struct arm_smmu_impl_ops
-> tegra241_cmdqv_impl_ops = { .device_remove = tegra241_cmdqv_remove,
->  	/* For user-space use */
->  	.hw_info = tegra241_cmdqv_hw_info,
-> -	.get_viommu_size = tegra241_cmdqv_get_vintf_size,
-> +	.get_viommu_ops = tegra241_cmdqv_get_viommu_ops,
->  	.vsmmu_init = tegra241_cmdqv_init_vintf_user,
->  };
->  
-> @@ -1289,7 +1293,15 @@ static int tegra241_vintf_init_vsid(struct
-> iommufd_vdevice *vdev) return 0;
->  }
->  
-> -static struct iommufd_viommu_ops tegra241_cmdqv_viommu_ops = {
-> +static size_t tegra241_cmdqv_get_vintf_size(struct device *dev,
-> +					    enum iommu_viommu_type
-> viommu_type) +{
-> +	return VIOMMU_STRUCT_SIZE(struct tegra241_vintf, vsmmu.core);
-> +}
-> +
-> +static const struct iommufd_viommu_ops tegra241_cmdqv_viommu_ops = {
-> +	.get_viommu_size = tegra241_cmdqv_get_vintf_size,
-> +	.viommu_init = arm_vsmmu_init,
->  	.destroy = tegra241_cmdqv_destroy_vintf_user,
->  	.alloc_domain_nested = arm_vsmmu_alloc_domain_nested,
->  	/* Non-accelerated commands will be still handled by the
-> kernel */ @@ -1312,7 +1324,7 @@ tegra241_cmdqv_init_vintf_user(struct
-> arm_vsmmu *vsmmu, int ret;
->  
->  	/*
-> -	 * Unsupported type should be rejected by
-> tegra241_cmdqv_get_vintf_size.
-> +	 * Unsupported type should be rejected by
-> tegra241_cmdqv_get_viommu_ops.
->  	 * Seeing one here indicates a kernel bug or some data
-> corruption. */
->  	if (WARN_ON(vsmmu->core.type !=
-> IOMMU_VIOMMU_TYPE_TEGRA241_CMDQV)) @@ -1364,7 +1376,6 @@
-> tegra241_cmdqv_init_vintf_user(struct arm_vsmmu *vsmmu,
-> dev_dbg(cmdqv->dev, "VINTF%u: allocated with vmid (%d)\n",
-> vintf->idx, vintf->vsmmu.vmid); 
-> -	vsmmu->core.ops = &tegra241_cmdqv_viommu_ops;
->  	return 0;
->  
->  free_mmap:
-> diff --git a/drivers/iommu/iommufd/selftest.c
-> b/drivers/iommu/iommufd/selftest.c index b17cca7096b6..c6a1126cf8ae
-> 100644 --- a/drivers/iommu/iommufd/selftest.c
-> +++ b/drivers/iommu/iommufd/selftest.c
-> @@ -767,7 +767,19 @@ static int mock_hw_queue_init_phys(struct
-> iommufd_hw_queue *hw_queue, u32 index, return rc;
->  }
->  
-> -static struct iommufd_viommu_ops mock_viommu_ops = {
-> +static int mock_viommu_init(struct iommufd_viommu *viommu, struct
-> device *dev,
-> +		struct iommu_domain *parent_domain,
-> +		const struct iommu_user_data *user_data);
-> +
-> +static size_t mock_get_viommu_size(struct device *dev,
-> +				   enum iommu_viommu_type
-> viommu_type) +{
-> +	return VIOMMU_STRUCT_SIZE(struct mock_viommu, core);
-> +}
-> +
-> +static const struct iommufd_viommu_ops mock_viommu_ops = {
-> +	.get_viommu_size = mock_get_viommu_size,
-> +	.viommu_init = mock_viommu_init,
->  	.destroy = mock_viommu_destroy,
->  	.alloc_domain_nested = mock_viommu_alloc_domain_nested,
->  	.cache_invalidate = mock_viommu_cache_invalidate,
-> @@ -775,17 +787,19 @@ static struct iommufd_viommu_ops
-> mock_viommu_ops = { .hw_queue_init_phys = mock_hw_queue_init_phys,
->  };
->  
-> -static size_t mock_get_viommu_size(struct device *dev,
-> -				   enum iommu_viommu_type
-> viommu_type) +static const struct iommufd_viommu_ops *
-> +mock_get_viommu_ops(struct device *dev,
-> +		enum iommu_viommu_type viommu_type)
->  {
->  	if (viommu_type != IOMMU_VIOMMU_TYPE_SELFTEST)
-> -		return 0;
-> -	return VIOMMU_STRUCT_SIZE(struct mock_viommu, core);
-> +		return NULL;
-> +
-> +	return &mock_viommu_ops;
->  }
->  
->  static int mock_viommu_init(struct iommufd_viommu *viommu,
-> -			    struct iommu_domain *parent_domain,
-> -			    const struct iommu_user_data *user_data)
-> +		struct device *dev, struct iommu_domain
-> *parent_domain,
-> +		const struct iommu_user_data *user_data)
->  {
->  	struct mock_iommu_device *mock_iommu = container_of(
->  		viommu->iommu_dev, struct mock_iommu_device,
-> iommu_dev); @@ -827,7 +841,6 @@ static int mock_viommu_init(struct
-> iommufd_viommu *viommu, mutex_init(&mock_viommu->queue_mutex);
->  	mock_viommu->s2_parent = to_mock_domain(parent_domain);
->  
-> -	viommu->ops = &mock_viommu_ops;
->  	return 0;
->  
->  err_destroy_mmap:
-> @@ -854,8 +867,7 @@ static const struct iommu_ops mock_ops = {
->  	.probe_device = mock_probe_device,
->  	.page_response = mock_domain_page_response,
->  	.user_pasid_table = true,
-> -	.get_viommu_size = mock_get_viommu_size,
-> -	.viommu_init = mock_viommu_init,
-> +	.get_viommu_ops = mock_get_viommu_ops,
->  };
->  
->  static void mock_domain_free_nested(struct iommu_domain *domain)
-> diff --git a/drivers/iommu/iommufd/viommu.c
-> b/drivers/iommu/iommufd/viommu.c index a3a22b0e7c37..472381b96a8e
-> 100644 --- a/drivers/iommu/iommufd/viommu.c
-> +++ b/drivers/iommu/iommufd/viommu.c
-> @@ -33,7 +33,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd
-> *ucmd) struct iommufd_viommu *viommu;
->  	struct iommufd_device *idev;
->  	struct iommu_device *iommu_dev;
-> -	const struct iommu_ops *ops;
-> +	const struct iommufd_viommu_ops *ops;
->  	size_t viommu_size;
->  	int rc;
->  
-> @@ -49,23 +49,26 @@ int iommufd_viommu_alloc_ioctl(struct
-> iommufd_ucmd *ucmd) rc = -EOPNOTSUPP;
->  		goto out_put_idev;
->  	}
-> -	ops = iommu_dev->ops;
-> -	if (!ops->get_viommu_size || !ops->viommu_init) {
-> +	if (!iommu_dev->ops->get_viommu_ops) {
->  		rc = -EOPNOTSUPP;
->  		goto out_put_idev;
->  	}
-> -
-> -	viommu_size = ops->get_viommu_size(idev->dev, cmd->type);
-> -	if (!viommu_size) {
-> +	ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
-> +	if (!ops) {
->  		rc = -EOPNOTSUPP;
->  		goto out_put_idev;
->  	}
-> -
->  	/*
-> -	 * It is a driver bug for providing a viommu_size smaller
-> than the core
-> -	 * vIOMMU structure size
-> +	 * It is a driver bug to omit the required operations or
-> provide a size
-> +	 * smaller than the core vIOMMU structure.
->  	 */
-> -	if (WARN_ON_ONCE(viommu_size < sizeof(*viommu))) {
-> +	if (WARN_ON_ONCE(!ops->get_viommu_size ||
-> !ops->viommu_init)) {
-> +		rc = -EOPNOTSUPP;
-> +		goto out_put_idev;
-> +	}
-> +
-> +	viommu_size = ops->get_viommu_size(idev->dev, cmd->type);
-> +	if (!viommu_size || WARN_ON_ONCE(viommu_size <
-> sizeof(*viommu))) { rc = -EOPNOTSUPP;
->  		goto out_put_idev;
->  	}
-> @@ -104,16 +107,13 @@ int iommufd_viommu_alloc_ioctl(struct
-> iommufd_ucmd *ucmd) */
->  	viommu->iommu_dev = iommu_dev;
->  
-> -	rc = ops->viommu_init(viommu, hwpt_paging->common.domain,
-> +	rc = ops->viommu_init(viommu, idev->dev,
-> +			      hwpt_paging->common.domain,
->  			      user_data.len ? &user_data : NULL);
->  	if (rc)
->  		goto out_put_hwpt;
->  
-> -	/* It is a driver bug that viommu->ops isn't filled */
-> -	if (WARN_ON_ONCE(!viommu->ops)) {
-> -		rc = -EOPNOTSUPP;
-> -		goto out_put_hwpt;
-> -	}
-> +	viommu->ops = ops;
->  
->  	cmd->out_viommu_id = viommu->obj.id;
->  	rc = iommufd_ucmd_respond(ucmd, sizeof(*cmd));
-> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-> index ef5043752a36..f27064917df7 100644
-> --- a/include/linux/iommu.h
-> +++ b/include/linux/iommu.h
-> @@ -46,6 +46,7 @@ struct iommu_dma_msi_cookie;
->  struct iommu_fault_param;
->  struct iommufd_ctx;
->  struct iommufd_viommu;
-> +struct iommufd_viommu_ops;
->  struct msi_desc;
->  struct msi_msg;
->  
-> @@ -669,16 +670,8 @@ __iommu_copy_struct_to_user(const struct
-> iommu_user_data *dst_data,
->   *		- IOMMU_DOMAIN_DMA: must use a dma domain
->   *		- 0: use the default setting
->   * @default_domain_ops: the default ops for domains
-> - * @get_viommu_size: Get the size of a driver-level vIOMMU structure
-> for a given
-> - *                   @dev corresponding to @viommu_type. Driver
-> should return 0
-> - *                   if vIOMMU isn't supported accordingly. It is
-> required for
-> - *                   driver to use the VIOMMU_STRUCT_SIZE macro to
-> sanitize the
-> - *                   driver-level vIOMMU structure related to the
-> core one
-> - * @viommu_init: Init the driver-level struct of an iommufd_viommu
-> on a physical
-> - *               IOMMU instance @viommu->iommu_dev, as the set of
-> virtualization
-> - *               resources shared/passed to user space IOMMU
-> instance. Associate
-> - *               it with a nesting @parent_domain. It is required
-> for driver to
-> - *               set @viommu->ops pointing to its own viommu_ops
-> + * @get_viommu_ops: Return the vIOMMU operations supported by @dev
-> for a type.
-> + *                  Return NULL if the type is unsupported.
->   * @owner: Driver module providing these ops
->   * @identity_domain: An always available, always attachable identity
->   *                   translation.
-> @@ -729,11 +722,8 @@ struct iommu_ops {
->  
->  	int (*def_domain_type)(struct device *dev);
->  
-> -	size_t (*get_viommu_size)(struct device *dev,
-> -				  enum iommu_viommu_type
-> viommu_type);
-> -	int (*viommu_init)(struct iommufd_viommu *viommu,
-> -			   struct iommu_domain *parent_domain,
-> -			   const struct iommu_user_data *user_data);
-> +	const struct iommufd_viommu_ops *(*get_viommu_ops)(
-> +		struct device *dev, enum iommu_viommu_type
-> viommu_type); 
->  	const struct iommu_domain_ops *default_domain_ops;
->  	struct module *owner;
-> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-> index d1fd7888fc91..5f5c67b24134 100644
-> --- a/include/linux/iommufd.h
-> +++ b/include/linux/iommufd.h
-> @@ -148,6 +148,15 @@ struct iommufd_hw_queue {
->  
->  /**
->   * struct iommufd_viommu_ops - vIOMMU specific operations
-> + * @get_viommu_size: Get the size of a driver-level vIOMMU structure
-> for a given
-> + *                   @dev corresponding to @viommu_type. Driver
-> should return 0
-> + *                   if vIOMMU isn't supported accordingly. It is
-> required for
-> + *                   driver to use the VIOMMU_STRUCT_SIZE macro to
-> sanitize the
-> + *                   driver-level vIOMMU structure related to the
-> core one
-> + * @viommu_init: Init the driver-level struct of an iommufd_viommu
-> on a physical
-> + *               IOMMU instance @viommu->iommu_dev, as the set of
-> virtualization
-> + *               resources shared/passed to user space IOMMU
-> instance. Associate
-> + *               it with a nesting @parent_domain.
->   * @destroy: Clean up all driver-specific parts of an
-> iommufd_viommu. The memory
->   *           of the vIOMMU will be free-ed by iommufd core after
-> calling this op
->   * @alloc_domain_nested: Allocate a IOMMU_DOMAIN_NESTED on a vIOMMU
-> that holds a @@ -190,6 +199,11 @@ struct iommufd_hw_queue {
->   *                      does, it should set it to the
-> @hw_queue->destroy pointer */
->  struct iommufd_viommu_ops {
-> +	size_t (*get_viommu_size)(struct device *dev,
-> +		enum iommu_viommu_type type);
-> +	int (*viommu_init)(struct iommufd_viommu *viommu, struct
-> device *dev,
-> +		struct iommu_domain *parent_domain,
-> +		const struct iommu_user_data *user_data);
->  	void (*destroy)(struct iommufd_viommu *viommu);
->  	struct iommu_domain *(*alloc_domain_nested)(
->  		struct iommufd_viommu *viommu, u32 flags,
-Reviewed-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+Add a link_up_timeout member to struct pci_dev that quirks can set for
+such devices.  When waiting for the secondary bus, use the largest
+value of the devices on that bus, falling back to the existing 1 s, so
+devices without the quirk see no change.  The value lives in the
+child's struct pci_dev, which persists across DPC recovery and bus
+resets, so it remains available even though the device's config space
+is inaccessible while the link is down.
+
+The extended timeout is only used where the link can be polled:
+Downstream Ports faster than 5 GT/s that report Data Link Layer Link
+Active.  Everywhere else the existing waits apply unchanged; ports
+without that reporting can only sleep, and would otherwise sleep for
+the full extended timeout on every reset.  Where it is used, the
+device is waited for even when firmware has zeroed every d3cold_delay
+on the bus (e.g. via the ACPI reset delay _DSM), which otherwise skips
+the wait entirely: firmware cannot account for a device erratum.  A
+separate message reports when the extended wait expires.
+
+Signed-off-by: Brett Creeley <brett.creeley@amd.com>
+---
+ drivers/pci/pci.c   | 73 +++++++++++++++++++++++++++++++++++++++++++++--------
+ include/linux/pci.h |  1 +
+ 2 files changed, 63 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index f89ad49e61e6..c387a564d997 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -4614,12 +4614,14 @@ static int pci_pm_reset(struct pci_dev *dev, bool probe)
+  * @pdev: Device whose link to wait for.
+  * @use_lt: Use the LT bit if TRUE, or the DLLLA bit if FALSE.
+  * @active: Waiting for active or inactive?
++ * @timeout_ms: How long to wait for the status change (in ms)
+  *
+  * Return 0 if successful, or -ETIMEDOUT if status has not changed within
+- * PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds.
++ * @timeout_ms milliseconds.
+  */
+ static int pcie_wait_for_link_status(struct pci_dev *pdev,
+-				     bool use_lt, bool active)
++				     bool use_lt, bool active,
++				     unsigned int timeout_ms)
+ {
+ 	u16 lnksta_mask, lnksta_match;
+ 	unsigned long end_jiffies;
+@@ -4628,7 +4630,7 @@ static int pcie_wait_for_link_status(struct pci_dev *pdev,
+ 	lnksta_mask = use_lt ? PCI_EXP_LNKSTA_LT : PCI_EXP_LNKSTA_DLLLA;
+ 	lnksta_match = active ? lnksta_mask : 0;
+ 
+-	end_jiffies = jiffies + msecs_to_jiffies(PCIE_LINK_RETRAIN_TIMEOUT_MS);
++	end_jiffies = jiffies + msecs_to_jiffies(timeout_ms);
+ 	do {
+ 		pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
+ 		if ((lnksta & lnksta_mask) == lnksta_match)
+@@ -4667,7 +4669,8 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt)
+ 	 * avoid LTSSM race as recommended in Implementation Note at the end
+ 	 * of PCIe r6.1 sec 7.5.3.7.
+ 	 */
+-	rc = pcie_wait_for_link_status(pdev, true, false);
++	rc = pcie_wait_for_link_status(pdev, true, false,
++				       PCIE_LINK_RETRAIN_TIMEOUT_MS);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -4681,7 +4684,8 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt)
+ 		pcie_capability_clear_word(pdev, PCI_EXP_LNKCTL, PCI_EXP_LNKCTL_RL);
+ 	}
+ 
+-	rc = pcie_wait_for_link_status(pdev, use_lt, !use_lt);
++	rc = pcie_wait_for_link_status(pdev, use_lt, !use_lt,
++				       PCIE_LINK_RETRAIN_TIMEOUT_MS);
+ 
+ 	/*
+ 	 * Clear LBMS after a manual retrain so that the bit can be used
+@@ -4709,11 +4713,12 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt)
+  * @pdev: Bridge device
+  * @active: waiting for active or inactive?
+  * @delay: Delay to wait after link has become active (in ms)
++ * @timeout_ms: How long to poll for the link to change state (in ms)
+  *
+  * Use this to wait till link becomes active or inactive.
+  */
+ static bool pcie_wait_for_link_delay(struct pci_dev *pdev, bool active,
+-				     int delay)
++				     int delay, unsigned int timeout_ms)
+ {
+ 	int rc;
+ 
+@@ -4737,7 +4742,7 @@ static bool pcie_wait_for_link_delay(struct pci_dev *pdev, bool active,
+ 	 */
+ 	if (active)
+ 		msleep(20);
+-	rc = pcie_wait_for_link_status(pdev, false, active);
++	rc = pcie_wait_for_link_status(pdev, false, active, timeout_ms);
+ 	if (active) {
+ 		if (rc)
+ 			rc = pcie_failed_link_retrain(pdev);
+@@ -4763,7 +4768,8 @@ static bool pcie_wait_for_link_delay(struct pci_dev *pdev, bool active,
+  */
+ bool pcie_wait_for_link(struct pci_dev *pdev, bool active)
+ {
+-	return pcie_wait_for_link_delay(pdev, active, 100);
++	return pcie_wait_for_link_delay(pdev, active, 100,
++					PCIE_LINK_RETRAIN_TIMEOUT_MS);
+ }
+ 
+ /*
+@@ -4791,6 +4797,40 @@ static int pci_bus_max_d3cold_delay(const struct pci_bus *bus)
+ 	return max(min_delay, max_delay);
+ }
+ 
++/*
++ * Find the longest time any device on the bus needs for its link to come
++ * up after reset.  Quirks may extend it for devices whose link takes longer
++ * than the spec allows to train.
++ *
++ * Context: Called with @pci_bus_sem locked for reading.
++ */
++static unsigned int pci_bus_max_link_up_timeout(const struct pci_bus *bus)
++{
++	unsigned int timeout = PCIE_LINK_RETRAIN_TIMEOUT_MS;
++	const struct pci_dev *pdev;
++
++	lockdep_assert_held(&pci_bus_sem);
++
++	list_for_each_entry(pdev, &bus->devices, bus_list)
++		timeout = max(timeout, pdev->link_up_timeout);
++
++	return timeout;
++}
++
++/*
++ * An extended link-up timeout is only used where the link can be polled:
++ * Downstream Ports faster than 5 GT/s that report Data Link Layer Link
++ * Active.  Elsewhere the existing waits apply unchanged.
++ */
++static bool pcie_link_up_timeout_extended(struct pci_dev *bridge,
++					  unsigned int timeout)
++{
++	return timeout > PCIE_LINK_RETRAIN_TIMEOUT_MS &&
++	       pcie_downstream_port(bridge) &&
++	       pcie_get_speed_cap(bridge) > PCIE_SPEED_5_0GT &&
++	       bridge->link_active_reporting;
++}
++
+ /**
+  * pci_bridge_wait_for_secondary_bus - Wait for secondary bus to be accessible
+  * @dev: PCI bridge
+@@ -4810,6 +4850,8 @@ static int pci_bus_max_d3cold_delay(const struct pci_bus *bus)
+ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
+ {
+ 	struct pci_dev *child __free(pci_dev_put) = NULL;
++	unsigned int link_up_timeout;
++	bool extended;
+ 	int delay;
+ 
+ 	if (pci_dev_is_disconnected(dev))
+@@ -4833,7 +4875,9 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
+ 
+ 	/* Take d3cold_delay requirements into account */
+ 	delay = pci_bus_max_d3cold_delay(dev->subordinate);
+-	if (!delay) {
++	link_up_timeout = pci_bus_max_link_up_timeout(dev->subordinate);
++	extended = pcie_link_up_timeout_extended(dev, link_up_timeout);
++	if (!delay && !extended) {
+ 		up_read(&pci_bus_sem);
+ 		return 0;
+ 	}
+@@ -4897,9 +4941,16 @@ int pci_bridge_wait_for_secondary_bus(struct pci_dev *dev, char *reset_type)
+ 
+ 	pci_dbg(dev, "waiting %d ms for downstream link, after activation\n",
+ 		delay);
+-	if (!pcie_wait_for_link_delay(dev, true, delay)) {
++	if (extended)
++		pci_dbg(dev, "allowing %u ms for downstream link to come up\n",
++			link_up_timeout);
++	if (!pcie_wait_for_link_delay(dev, true, delay, link_up_timeout)) {
+ 		/* Did not train, no need to wait any further */
+-		pci_info(dev, "Data Link Layer Link Active not set in %d msec\n", delay);
++		if (extended)
++			pci_info(dev, "Data Link Layer Link Active not set in extended %u msec\n",
++				 link_up_timeout);
++		else
++			pci_info(dev, "Data Link Layer Link Active not set in %d msec\n", delay);
+ 		return -ENOTTY;
+ 	}
+ 
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index aee6a178a535..33de05d509e4 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -434,6 +434,7 @@ struct pci_dev {
+ 	unsigned int	no_bw_notif:1;	/* BW notifications may cause issues */
+ 	unsigned int	d3hot_delay;	/* D3hot->D0 transition time in ms */
+ 	unsigned int	d3cold_delay;	/* D3cold->D0 transition time in ms */
++	unsigned int	link_up_timeout; /* Link-up wait (ms), >5 GT/s ports */
+ 
+ 	u16		l1ss;		/* L1SS Capability pointer */
+ #ifdef CONFIG_PCIEASPM
+
+-- 
+2.43.0
+
