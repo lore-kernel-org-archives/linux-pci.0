@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333919;
-	b=rMCgnBbpabMtZCj5h6MOOQM0pw7WwKdB71/NcCAarj+lX6oN1FSi6MgAFSjAFzKUv4F5
-	 TleidfWnLMZOLc//yqxQ9pt3Pvkz/lZrAGsrrQ9mBUL1ljK926oPaUuP6+yHY12xb70H8
-	 HNUhw58iOFWm97C7lJZPPOFxsxeoYG0opQjPJwknlnjK6/rPoaQK9QAhattbGOJ4orfu6
-	 faRodU/8+3vXFrFex3haCpZSeehmHVc9M3x1VCHpyq8oyBUtrgm5gQPayOPokDhgqj2nW
-	 ulYReQL7rciX9+8XLk8HEEcb57wc9/y+icMoAShOw2jHdkX+CcyesZMxHpDRYgVoXgg==
+	t=1796333922;
+	b=BP14MzbAtjLgHAZLjIgeiu+/wri+p6Lt3MP5us+0xKq3mfrrSXGhxUZW6BC5CxKjZIJl
+	 FnLJXkyRS7BEa2Q2HWZO9PXvaTMtdAVfra3PszX8QQyws2ll12nWtoIGrikd/Bt3tURzV
+	 vsibuby4eMPeHUYDbJviQejxqW5nGxgXIHY3Yv7ys8aeHgQ1wOCWFybZCLBji/fslTmNw
+	 6RZGhqE0N1gezrbklbd25kOE7Zi/Y7bw0TlcEZtE7d2ZK2JpTUjHx9In7fod1XBglisn1
+	 Qf6fB4tGBBvsoMLhKmArVxEJ3Qz0sRqohcfmtf2DE8BDGG1R2uyXnX1DRhC8WbPh2mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333919;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333922;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 Autocrypt:OpenPGP;
-	bh=sEE7EfRDOSyJqsWWJPZ66uw6i3ULzcO7vP+ULH+mU6s=;
-	b=ZgptKHfgdPEEefHJPJk4D+PdtRg61Y3pHwIT08fnXkE+DjeRXlLSyVRLEuZEBkY0Q6eP
-	 zUXSM1RPZO4SOquzZuL/7NeXnUZHarfacaZxEWKrcMBBE/mM1vS4E2smqpZAn7AH70uvX
-	 0Uc88HhXqkA2q6vfxUQzoi5TBTCBbtiZ/Blay+lSrDaqJvYUhpbLRdRo0vPWPMRNbnqNp
-	 IwSX77RUuimdkQ2mHu4VUVTaflmVdr51AbCQP1ngdLrWMT91bW2H6M4LNbkHMvEHHOS1h
-	 Bd5p/a665UDd4atCROpe/9B5jq7gzgGDlUWQYDy5ZlXkcfj+qmpdOcKzen5wMVgq4DQ==
+	bh=zl5DPuxK5xZQuZdFChTJANhGdZPkXJr4pNhi87JZi/4=;
+	b=QJYkgFEj9gsxiuydtUbNWlFY4WkQePqht25+NSOiGpUzzZ0HJDKvyzcQjUqmV3NI9PmV
+	 xn1m/dn240sOacHuW13SO/tpu8rAHrF6Hp1fcyZ0+PFvd+ATnz8GEG4hH6YJ9ysJm4eME
+	 8Rh5uxkYIsb2vJJbkuTMbzq8/8S2hUBA9tUdspWJH/JmCN/kmpfn+f20k6Oe1EGQ+1BLy
+	 DlDgU1+QiJyufqvmB07wNwsv6qD7veIP47KxR8nUXzf10VnGRgP/ysXiEE89l3xnb1AMc
+	 CBdGv5UnLd6N4P876PcPCa/rjRz/Okck+5uf0khT46r4w1kYdcOB4XbyOezP0S6WiLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kXYUP473;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b="n/8663kK";
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8B3606A32D
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 21:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8B3606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF82606A680
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 21:38:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF82606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kXYUP473
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=n/8663kK
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 462F7240107
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 22:38:36 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 3D44724010F
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 22:38:39 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796333916;
-	bh=sEE7EfRDOSyJqsWWJPZ66uw6i3ULzcO7vP+ULH+mU6s=;
-	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Cc:Autocrypt:OpenPGP:From;
-	b=kXYUP473dOcxZ1hgQcSS9WRi+uoWZO+8j+8csQQnlqnyPPfLth9awQDNbiemQyV5U
-	 A6Z4JdtCWzuLuZMK/ZhYMMuvqCyyqXyn/o8tuDay7/MdfCD5be1MnsqwVmgylomLfp
-	 MfZaX2VFkUOaTKtQ8cY7/9ZW3PXDMUHDaG6hLu6pHfhtPvy1Fr4Vrc2Q9TMya93kCN
-	 GHCH9Cx7VqIDpd5mhCcgLBBu+PlW/WGRCd9wnRM5tfyiFuOhzsmCCnJfHiQW5ndoga
-	 9nJqyEBXufaYLyDIbj176M93ApnKG13iaDSNvJ0jzosUJuP+i9p1DhVaGsiW3m5aig
-	 B2pvs04DhAGhg==
+	s=1984.8680eb; t=1796333919;
+	bh=zl5DPuxK5xZQuZdFChTJANhGdZPkXJr4pNhi87JZi/4=;
+	h=From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
+	b=n/8663kKsSoPyGdNv4Mc8enydx7R7g31u5W+QymfNkBV6WbSRm8dyaDNipthNd+Q0
+	 XRKePr8qPtjrztmqAKJfOvnNsq5mwX2be/U7788KETHYu+oSoguOdipe8IqZ62ghjz
+	 7ckGO3yWKXbz/DM882sJNLVc3FX5lqgzNAB9HlyWF+p6z3b5CwSVMBZJ8YqD5lpnvq
+	 fv88mN2LGy8NbqbK9jva4+Rom+J35/zNs1TRSIPlSyIscunAfaZVTiM946iN4kPkBV
+	 TCqfzarN0V9iPRVC6N6jsEB3CqEY6zSVCMIYWyd9NfFmLt9kKoBlXDP3yiuEZZZbRt
+	 LiTkUdb0LOOOg==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgSfw04rdz9rxF;
-	Thu,  3 Dec 2026 22:38:31 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgSfz153zz9rxL;
+	Thu,  3 Dec 2026 22:38:35 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Subject: [PATCH v29 0/4] rust: leds: Add led classdev abstractions
-Date: Thu, 03 Dec 2026 21:38:35 +0000
-Message-Id: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
+Date: Thu, 03 Dec 2026 21:38:37 +0000
+Subject: [PATCH v29 1/4] rust: leds: Add basic led classdev abstractions
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -65,18 +64,10 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XU22rcMBAG4FdZfF0HzUgjaXLV9yil6NgYmmxqb
- 5aWkHfveEOwFNGbBRt/I2n077xOW1mXsk33p9dpLddlW85P8oD85TSlh/D0s8xLlhcTKiQAMPP
- 6sl1+/Cp5mwMTV5ewusqTfP+8lrr8uRX79l2eH5btcl7/3mpf/f72owo1Va5+VnPmYKBqItL+6
- /N5u5TzXS7TXuXKreRWskhvE1AOwMrqzxLUB7UKlG0pKLFFBSBrvDeVBwuHlZ/OgljylCH5WFC
- lwWJrXWdRbM2RwBtw0dFg9WE1dscFLRYhEHOiiBkGaw5rsF/XiDXVRHCFMoEdLLW2X5fEsivsI
- roS47hne1hS0Fm72yonqbnklMc+u8Zq1VknNinLPhltfcHB+tb2695SpRwojIHAqcHyYaXTnd1
- zhUGs3HEJZcgVNrmyfa9wz1U1rEOULUVTBwv/t3C7I1WByXEe+4xNrhx0mcQ9V4ooKkMclBv6j
- Lq13X8B91wVhkrRKh9pyAY2ueK+V7jnymcuJimTox3XbXLF0Ns9VxBAaQfZ+TT2uckV99nAPVd
- ee+20ljtWZbBHrkB9Ou+eK0zINvvgC8XBHrmSkdPvec9V9KnK1DM1kGvt2/sQXMvvFxmkl/dJO
- MWwlTmdHx+Xy/3p6u5khCaSj9/+Ad5Lint9BQAA
-X-Change-ID: 20251114-rust_leds-a959f7c2f7f9
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-rust_leds-v29-1-dc8a8ccb96d7@posteo.de>
+References: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
+In-Reply-To: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
 To: Nick Dowsett <nick42d@gmail.com>, Lee Jones <lee@kernel.org>, 
  Pavel Machek <pavel@kernel.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -98,21 +89,21 @@ To: Nick Dowsett <nick42d@gmail.com>, Lee Jones <lee@kernel.org>,
 Cc: rust-for-linux@vger.kernel.org, linux-leds@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org, 
  Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6819;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18059;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=Yoq+WGDAdh7WGaVTLGU5r32qhWA97VOrL4HD5w2q6Dw=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEeFWRakhwzlUknlmcgyNa5sPJXjP9dkjpL+3h
- H5jlySyS9aJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxHhVhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9LCvw/+P2XFdEsC89q09ZyRmqIWbII5nz9/CIp
- EVaR8KYTHreMuANTAv94jbL2Ir7K2wEVMW5AmnT5q8Ls+ObxmVx+Suz25y477Qi6P5ZX9RGl4zk
- 6EJdy6uS1vIKQilBX4Y2nRhXa/3yjv3FGnXk97T8r/tMurT/g/RSvXkHYzhRZcAFK7vvc/J0i0q
- viYW+yMgZrW/2NhdIuzBRaryWf858+c+s0k4Yv/9lGwadqOZI2n7S/ZyBdErmdGMTkwSZzaR6aG
- lhofRPEqagaXdQjsW8uFkHL8R0AgAEhUlOi2xZD5YJpzreZrUI2Jspqwm4hXjnHkfPLMqGCse6F
- 4CGIpQ8HCJxZJc3rsnZbLO8gn/N2e57FIXIoyV/19Mt5Q+oEXZ9IglqT2vpg+a/HQOCDrIAxo1c
- fHuHSg4By5JEIDxiWy5uIwzjO8NFOHZ8XNUJfW6aGegJDWgmNV7s5f44AGlmrErbqXtXoV2CYem
- tP8YjA7sxB0MVtO2EwOQIm6MrJ66ZLmFzBwK1V/7WAcnPSqB6QGc4XQbRXSGwRf41UtFcjUaWqF
- wZcWab0Qc0HyglRob0Zo2vrrJMiRj5OOtmzMPUI9ugaHutArOpgGjKtvLExis6F1Ljsi+DHmZjd
- cSERgW62CNDnnYKuO9ldwzSnZ00eL3U98wlbQWaeH9fTiBMmtQ0o=
+ bh=F6IDKt73plKt+zungSY+R7j2PIZk32l5ZfZoT0veGts=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEeFXUKF+HuzL36+6Ld8BiCu07aPGStgY+hj7L
+ ePatJgbRruJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxHhVxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9IOARAAigOcAG8HSRAp2slA1Y8YACTvlrBFU3C
+ aGFpu3kOkPnTd4/fsZpYKGl89nJI6AGr/G2nnE49rBnOJM/peGTbFIG4dB0rpB0EFfF8ua8dHW1
+ 5UkNMy0Z8xH8VUSMWdv7Lr7venOf7jJnyVrcO2C/4jo/crTj0thFrF4kwpkhfKjOyxSE7jHoOKR
+ Gna84pswN0nEkyOdb5Ca1P4uZ7WDZfLmTNur1dhpNxmK68KelZfydAsQjBwLbYgux56JvE2CpdI
+ E1XonzyaEtAxo56BuXOPP176tuygOzRKkXaVjiSY/juB/x1dSJdSw3je23TnPRifZh7GA615yuf
+ GMzt8YuWPDq0fFZlzjTLethDqunb+lD0wUtziWi1P9k9nXnlbJgTrn7MdUnCIJTbQNw640Xjbl0
+ y0W7DW+xsBhvwvdN0tXQAC8C1yaRG3bLOxrautqWWhJHL4YqMUuchuqP26U5Pdskt1IHwmBPMNK
+ 8JIfd4U/PBFnnJ8xUkkA/CcuPp5OzaDhcJeKFK1mtljpZeKePEtE8i9DeePrE+dHpHBxqRfxm+L
+ jVJlrazBF21C1YYE6P6j3d2tgPOSR04ulO0+OCwzHdfX6PI44hI7moys/0H+NYpjLBhqkAwBN+5
+ HqqwYFFBBlD3i8ygePmjEne/lurpGi/8zYB5sR0FvXleUtw0Btvk=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -158,204 +149,529 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-The abstraction is used by
-- https://lore.kernel.org/rust-for-linux/20260724-synology_microp_initial-v18-0-fb2f49f10e77@posteo.de/
-- https://lore.kernel.org/all/20261122-clevo-laptop-v1-0-881debf4d4b0@gmail.com/
-.
+Implement the core abstractions needed for led class devices, including:
 
-The following changes were made:
-* add basic led classdev abstractions to register and unregister leds
+* `led::LedOps` - the trait for handling leds, including
+  `brightness_set`, `brightness_get` and `blink_set`
 
-* add basic led classdev abstractions to register and unregister
-  multicolor leds
+* `led::DeviceBuilder` - the builder for the led class device
 
-Changes since v29:
-* rebase onto v7.4-rc5
-* require CONFIG_LEDS_CLASS=y and CONFIG_LEDS_CLASS_MULTICOLOR=y
-* use zerocopy to avoid unsafe transmute
-* use transparent struct for MultiColorSubLed, as it is a more idiomatic
-  design
-* fix invalid intra-doc link, causing rustdoc to fail
-* add `MultiColorSubLedBuilder`
-
-Changes since v28:
-* fix issues reported by Sashiko:
-  - fix documentation typo
-* use try_transmute instead of unsafe transmute for Color::try_from
-
-Changes since v27:
-* rebase onto v7.4-rc2
-
-Changes since v26:
-* use Atomic (Boqun)
-
-Changes since v25:
-* fix issues reported by Sashiko:
-  * fix vertical import
-* add drivers/leds/*.rs to MAINTAINERS file (Kari)
-* s/add/Add/ in commit message
-
-Changes since v24:
-* remove `LedOps::Bus` (Gary)
-* support type-erased `Device` and `MultiColorDevice` types (Gary)
-* use `Device` and `MultiColorDevice` as arbitrary self types in
-  callbacks. Remove separate `classdev` argument (Gary)
-* remove unnecessary imports in doc example
-
-Changes since v23:
-* add separate patch for MAINTAINERS file update
-
-Changes since v22:
-* readded CStrExt import, because it is imported with `as _` in prelude.
-  A `# CONFIG_RUST is not set` sneaked into my .config while
-  development, so the compile error was unnoticed.
-
-Changes since v21:
-* use 'init for lifetime that is only alive during initialization
-* remove unnecessary CStrExt import
-
-Changes since v20:
-* resolve Sashiko regressions:
-  * fix typo
-  * fix fwnode refcount decremented too early
-
-Changes since v19:
-* rebase on v7.2-rc1:
-  * Add `max_intensity` to `MultiColorSubLed`
-* use safer `KBox::pin_slice` instead of `KVec`
-  (len might not equal capacity)
-* explicitly call `FwNode::dec_ref` instead of dropping a reconstructed
-  `ARef<FwNode>`.
-* remove direct access to `intensity` and `brightness` fields,
-  which may get mutated concurrently by the C side
-* fix safety comments pointing to functions from previous revisions
-
-Changes since v18:
-* add inlines
-* fix invalid documentation
-* improve led color duplicate checking
-
-Changes since v17:
-* use lifetimes instead of Devres
-
-Changes since v16:
-* use for loops for duplicate checking
-
-Changes since v15:
-* fix issues reported by Sashiko bot:
-  * fix returning error not possible on `brightness_get` callback
-
-Changes since v14:
-* fix issues reported by Sashiko bot:
-  * add missing inlines
-  * add missing Sync trait bound
-  * fix vertical import layout for public export of private types
-  * fix potential memory leak, if a multicolor led device with over
-    `u32::MAX` subleds is registered
-* remove default_trigger option
-* fix missing CAST doc
-
-Changes since v13:
-* rebased onto v7.1-rc1
-
-Changes since v12:
-* add `led::DeviceBuilder::name()` and `DeviceBuilderState'
-* add `led::Color::as_c_str`
-
-Changes since v11:
-* use `led::DeviceBuilder` instead of `led::InitData`
-* use static_assert instead of const { assert!(...) }
-* restructured patches to avoid moving `led::Device` from
-  rust/kernel/led.rs to rust/kernel/led/normal.rs in the 2. patch
-
-Changes since v10:
-* allow in-place initialization of `LedOps`
-* run rustfmt for code inside `try_pin_init!`
-
-Changes since v9:
-* add missing periods in documentation
-* duplicate `led::Device` and `led::Adapter` instead of using a complex
-  trait
-* fix imports not using prelude
-* adapt to CStr change
-* documented `led::Color::Multi` and `led::Color::Rgb`
-
-Changes since v8:
-* accept `Option<ARef<Fwnode>>` in `led::InitData::fwnode()`
-* make functions in `MultiColorSubLed` const
-* drop the "rust: Add trait to convert a device reference to a bus
-  device reference" patch, as it has been picked into driver-core
-
-Changes since v7:
-* adjusted import style
-* added classdev parameter to callback functions in `LedOps`
-* implement `led::Color`
-* extend `led::InitData` with
-  - initial_brightness
-  - default_trigger
-  - default_color
-* split generic and normal led classdev abstractions up (see patch 3/4)
-* add multicolor led class device abstractions (see patch 4/4)
-* added MAINTAINERS entry
-
-Changes since v6:
-* fixed typos
-* improved documentation
-
-Changes since v5:
-* rename `IntoBusDevice` trait into `AsBusDevice`
-* fix documentation about `LedOps::BLOCKING`
-* removed dependency on i2c bindings
-* added `AsBusDevice` implementation for `platform::Device`
-* removed `device::Device` fallback implementation
-* document that `AsBusDevice` must not be used by drivers and is
-  intended for bus and class device abstractions only.
-
-Changes since v4:
-* add abstraction to convert a device reference to a bus device
-  reference
-* require the bus device as parent device and provide it in class device
-  callbacks
-* remove Pin<Vec<_>> abstraction (as not relevant for the led
-  abstractions)
-* fixed formatting in `led::Device::new`
-* fixed `LedOps::BLOCKING` did the inverse effect
-
-Changes since v3:
-* fixed kunit tests failing because of example in documentation
-
-Changes since v2:
-* return `Devres` on `led::Device` creation
-* replace KBox<T> with T in struct definition
-* increment and decrement reference-count of fwnode
-* make a device parent mandatory for led classdev creation
-* rename `led::Handler` to `led::LedOps`
-* add optional `brightness_get` function to `led::LedOps`
-* use `#[vtable]` instead of `const BLINK: bool`
-* use `Opaque::cast_from` instead of casting a pointer
-* improve documentation
-* improve support for older rust versions
-* use `&Device<Bound>` for parent
-
-Changes since v1:
-* fixed typos noticed by Onur Özkan
+* `led::Device` - a safe wrapper around `led_classdev`
 
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
-Markus Probst (4):
-      rust: leds: Add basic led classdev abstractions
-      rust: leds: Add Mode trait
-      rust: leds: Add multicolor classdev abstractions
-      MAINTAINERS: rust: leds: Add rust abstraction entry
+ rust/kernel/led.rs        | 259 ++++++++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/led/normal.rs | 222 +++++++++++++++++++++++++++++++++++++++
+ rust/kernel/lib.rs        |   2 +
+ 3 files changed, 483 insertions(+)
 
- MAINTAINERS                     |   9 +
- rust/bindings/bindings_helper.h |   1 +
- rust/kernel/led.rs              | 312 ++++++++++++++++++++++++++
- rust/kernel/led/multicolor.rs   | 478 ++++++++++++++++++++++++++++++++++++++++
- rust/kernel/led/normal.rs       | 230 +++++++++++++++++++
- rust/kernel/lib.rs              |   2 +
- 6 files changed, 1032 insertions(+)
----
-base-commit: c8cbaa094f4f7cc4e4d5a1e3ea7be5dfb362dcbb
-change-id: 20251114-rust_leds-a959f7c2f7f9
+diff --git a/rust/kernel/led.rs b/rust/kernel/led.rs
+new file mode 100644
+index 000000000000..e21b81e863cb
+--- /dev/null
++++ b/rust/kernel/led.rs
+@@ -0,0 +1,259 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! Abstractions for the leds driver model.
++//!
++//! C header: [`include/linux/leds.h`](srctree/include/linux/leds.h)
++
++use core::{
++    marker::PhantomData,
++    ptr::NonNull, //
++};
++
++use zerocopy::try_transmute;
++use zerocopy_derive::TryFromBytes;
++
++use crate::{
++    container_of,
++    device::{
++        self,
++        property::FwNode,
++        Bound, //
++    },
++    error::{
++        from_result,
++        to_result,
++        VTABLE_DEFAULT_ERROR, //
++    },
++    macros::vtable,
++    prelude::*,
++    str::CStrExt,
++    sync::aref::ARef,
++    types::Opaque, //
++};
++
++mod normal;
++
++pub use normal::Device;
++
++/// The name of the led is determined by the driver.
++pub enum Named {}
++/// The name of the led is determined by its fwnode.
++pub enum Unnamed {}
++
++/// How the name of the led should be determined.
++pub trait DeviceBuilderState: private::Sealed {}
++
++impl DeviceBuilderState for Named {}
++impl private::Sealed for Named {}
++impl DeviceBuilderState for Unnamed {}
++impl private::Sealed for Unnamed {}
++
++/// The builder to register a led class device.
++///
++/// See [`LedOps`].
++pub struct DeviceBuilder<'init, S> {
++    fwnode: Option<ARef<FwNode>>,
++    name: Option<&'init CStr>,
++    devicename: Option<&'init CStr>,
++    devname_mandatory: bool,
++    initial_brightness: u32,
++    color: Color,
++    _p: PhantomData<S>,
++}
++
++impl<S: DeviceBuilderState> DeviceBuilder<'static, S> {
++    /// Creates a new [`DeviceBuilder`].
++    #[inline]
++    #[expect(
++        clippy::new_without_default,
++        reason = "no need and derive is prevented by S"
++    )]
++    pub fn new() -> Self {
++        Self {
++            fwnode: None,
++            name: None,
++            devicename: None,
++            devname_mandatory: false,
++            initial_brightness: 0,
++            color: Color::default(),
++            _p: PhantomData,
++        }
++    }
++}
++
++impl<'init> DeviceBuilder<'init, Unnamed> {
++    /// Sets the firmware node.
++    #[inline]
++    pub fn fwnode(self, fwnode: Option<ARef<FwNode>>) -> Self {
++        Self { fwnode, ..self }
++    }
++
++    /// Sets the device name.
++    #[inline]
++    pub fn devicename(self, devicename: &'init CStr) -> Self {
++        Self {
++            devicename: Some(devicename),
++            ..self
++        }
++    }
++
++    /// Sets if a device name is mandatory.
++    #[inline]
++    pub fn devicename_mandatory(self, mandatory: bool) -> Self {
++        Self {
++            devname_mandatory: mandatory,
++            ..self
++        }
++    }
++}
++
++impl<'init, S: DeviceBuilderState> DeviceBuilder<'init, S> {
++    /// Sets the initial brightness value for the led.
++    ///
++    /// The default brightness is 0.
++    /// If [`LedOps::brightness_get`] is implemented, this value will be ignored.
++    #[inline]
++    pub fn initial_brightness(self, brightness: u32) -> Self {
++        Self {
++            initial_brightness: brightness,
++            ..self
++        }
++    }
++
++    /// Sets the color of the led.
++    ///
++    /// This value can be overwritten by the "color" fwnode property.
++    #[inline]
++    pub fn color(self, color: Color) -> Self {
++        Self { color, ..self }
++    }
++}
++
++impl<'init> DeviceBuilder<'init, Named> {
++    /// Sets the name of the led.
++    ///
++    /// Setting this will prevent the fwnode from being used and prevents automatic name
++    /// composition.
++    #[inline]
++    pub fn name(self, name: &'init CStr) -> Self {
++        Self {
++            name: Some(name),
++            ..self
++        }
++    }
++}
++
++/// Trait defining the operations for a LED driver.
++///
++/// # Examples
++/// ```
++/// use kernel::{
++///      led,
++///      macros::vtable,
++///      prelude::*, //
++///  };
++///
++/// struct MyLedOps;
++///
++///
++/// #[vtable]
++/// impl led::LedOps for MyLedOps {
++///     const BLOCKING: bool = false;
++///     const MAX_BRIGHTNESS: u32 = 255;
++///
++///     fn brightness_set<'bound>(
++///         self: &led::Device<'bound, Self>,
++///         _brightness: u32
++///     ) -> Result<()> {
++///         // Set the brightness for the led here
++///         Ok(())
++///     }
++/// }
++/// ```
++/// Led drivers must implement this trait in order to register and handle a [`Device`].
++#[vtable]
++pub trait LedOps: Send + Sync + Sized {
++    /// If set true, [`LedOps::brightness_set`] and [`LedOps::blink_set`] must perform the
++    /// operation immediately. If set false, they must not sleep.
++    const BLOCKING: bool;
++    /// The max brightness level.
++    const MAX_BRIGHTNESS: u32;
++
++    /// Sets the brightness level.
++    ///
++    /// See also [`LedOps::BLOCKING`].
++    fn brightness_set<'bound>(self: &Device<'bound, Self>, brightness: u32) -> Result<()>;
++
++    /// Gets the current brightness level.
++    fn brightness_get<'bound>(self: &Device<'bound, Self>) -> Result<u32> {
++        build_error!(VTABLE_DEFAULT_ERROR)
++    }
++
++    /// Activates hardware accelerated blinking.
++    ///
++    /// delays are in milliseconds. If both are zero, a sensible default should be chosen.
++    /// The caller should adjust the timings in that case and if it can't match the values
++    /// specified exactly. Setting the brightness to 0 will disable the hardware accelerated
++    /// blinking.
++    ///
++    /// See also [`LedOps::BLOCKING`].
++    fn blink_set<'bound>(
++        self: &Device<'bound, Self>,
++        delay_on: &mut usize,
++        delay_off: &mut usize,
++    ) -> Result<()> {
++        let _ = (delay_on, delay_off);
++        build_error!(VTABLE_DEFAULT_ERROR)
++    }
++}
++
++/// Led colors.
++#[derive(Copy, Clone, Debug, Default, PartialEq, Eq, TryFromBytes)]
++#[repr(u32)]
++#[non_exhaustive]
++#[expect(
++    missing_docs,
++    reason = "it shouldn't be necessary to document each color"
++)]
++pub enum Color {
++    #[default]
++    White = bindings::LED_COLOR_ID_WHITE,
++    Red = bindings::LED_COLOR_ID_RED,
++    Green = bindings::LED_COLOR_ID_GREEN,
++    Blue = bindings::LED_COLOR_ID_BLUE,
++    Amber = bindings::LED_COLOR_ID_AMBER,
++    Violet = bindings::LED_COLOR_ID_VIOLET,
++    Yellow = bindings::LED_COLOR_ID_YELLOW,
++    Ir = bindings::LED_COLOR_ID_IR,
++    Multi = bindings::LED_COLOR_ID_MULTI,
++    Rgb = bindings::LED_COLOR_ID_RGB,
++    Purple = bindings::LED_COLOR_ID_PURPLE,
++    Orange = bindings::LED_COLOR_ID_ORANGE,
++    Pink = bindings::LED_COLOR_ID_PINK,
++    Cyan = bindings::LED_COLOR_ID_CYAN,
++    Lime = bindings::LED_COLOR_ID_LIME,
++}
++static_assert!(bindings::LED_COLOR_ID_MAX == 15);
++
++impl Color {
++    /// Name of the color
++    #[inline]
++    pub fn as_c_str(self) -> &'static CStr {
++        // SAFETY:
++        // - `self as u8` is a valid led color id.
++        // - `led_get_color_name` always returns a valid C string pointer.
++        unsafe { CStr::from_char_ptr(bindings::led_get_color_name(self as u8)) }
++    }
++}
++
++impl TryFrom<u32> for Color {
++    type Error = zerocopy::ValidityError<u32, Color>;
++
++    fn try_from(value: u32) -> core::result::Result<Self, Self::Error> {
++        try_transmute!(value)
++    }
++}
++
++mod private {
++    pub trait Sealed {}
++}
+diff --git a/rust/kernel/led/normal.rs b/rust/kernel/led/normal.rs
+new file mode 100644
+index 000000000000..a22c29cfd262
+--- /dev/null
++++ b/rust/kernel/led/normal.rs
+@@ -0,0 +1,222 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! Led mode for the `struct led_classdev`.
++//!
++//! C header: [`include/linux/leds.h`](srctree/include/linux/leds.h)
++
++use core::ops::Deref;
++
++use super::*;
++
++/// The led class device representation.
++///
++/// This structure represents the Rust abstraction for a led class device.
++#[pin_data(PinnedDrop)]
++pub struct Device<'bound, T: 'bound = ()> {
++    #[pin]
++    ops: T,
++    #[pin]
++    classdev: Opaque<bindings::led_classdev>,
++    _p: PhantomData<&'bound ()>,
++}
++
++impl<'init, S: DeviceBuilderState> DeviceBuilder<'init, S> {
++    /// Registers a new [`Device`].
++    pub fn build<'bound: 'init, T: LedOps + 'bound>(
++        self,
++        parent: &'bound device::Device<Bound>,
++        ops: impl PinInit<T, Error> + 'init,
++    ) -> impl PinInit<Device<'bound, T>, Error> + 'init {
++        const_assert!(T::MAX_BRIGHTNESS <= i32::MAX.unsigned_abs() || !T::HAS_BRIGHTNESS_GET);
++
++        try_pin_init!(Device {
++            ops <- ops,
++            classdev <- Opaque::try_ffi_init(|ptr: *mut bindings::led_classdev| {
++                // SAFETY: `try_ffi_init` guarantees that `ptr` is valid for write.
++                // `led_classdev` gets fully initialized in-place by
++                // `led_classdev_register_ext` including `mutex` and `list_head`.
++                unsafe {
++                    ptr.write(bindings::led_classdev {
++                        brightness_set: (!T::BLOCKING)
++                            .then_some(Adapter::<T>::brightness_set_callback),
++                        brightness_set_blocking: T::BLOCKING
++                            .then_some(Adapter::<T>::brightness_set_blocking_callback),
++                        brightness_get: T::HAS_BRIGHTNESS_GET
++                            .then_some(Adapter::<T>::brightness_get_callback),
++                        blink_set: T::HAS_BLINK_SET.then_some(Adapter::<T>::blink_set_callback),
++                        max_brightness: T::MAX_BRIGHTNESS,
++                        brightness: self.initial_brightness,
++                        color: self.color as u32,
++                        name: self.name.map_or(core::ptr::null(), CStrExt::as_char_ptr),
++                        ..bindings::led_classdev::default()
++                    })
++                };
++
++                let mut init_data = bindings::led_init_data {
++                    fwnode: self
++                        .fwnode
++                        .as_ref()
++                        .map_or(core::ptr::null_mut(), |fwnode| fwnode.as_raw()),
++                    default_label: core::ptr::null(),
++                    devicename: self
++                        .devicename
++                        .map_or(core::ptr::null(), CStrExt::as_char_ptr),
++                    devname_mandatory: self.devname_mandatory,
++                };
++
++                // SAFETY:
++                // - `parent.as_raw()` is guaranteed to be a pointer to a valid `device`.
++                // - `ptr` is guaranteed to be a pointer to an initialized `led_classdev`.
++                to_result(unsafe {
++                    bindings::led_classdev_register_ext(
++                        parent.as_raw(),
++                        ptr,
++                        if self.name.is_none() {
++                            &raw mut init_data
++                        } else {
++                            core::ptr::null_mut()
++                        },
++                    )
++                })?;
++
++                core::mem::forget(self.fwnode); // keep the reference count incremented
++
++                Ok::<_, Error>(())
++            }),
++            _p: PhantomData,
++        })
++    }
++}
++
++impl<'bound, T: 'bound> Device<'bound, T> {
++    /// # Safety
++    /// `led_cdev` must be a valid pointer to a `led_classdev` embedded within a
++    /// `led::Device`.
++    #[inline]
++    unsafe fn from_raw<'a>(led_cdev: *mut bindings::led_classdev) -> &'a Self {
++        // SAFETY: The function's contract guarantees that `led_cdev` points to a `led_classdev`
++        // field embedded within a valid `led::Device`. `container_of!` can therefore
++        // safely calculate the address of the containing struct.
++        unsafe { &*container_of!(Opaque::cast_from(led_cdev), Self, classdev) }
++    }
++}
++
++impl<'bound, T: LedOps + 'bound> Deref for Device<'bound, T> {
++    type Target = T;
++
++    fn deref(&self) -> &Self::Target {
++        &self.ops
++    }
++}
++
++// SAFETY: A `led::Device` can be unregistered from any thread.
++unsafe impl<'bound, T: 'bound + Send> Send for Device<'bound, T> {}
++
++// SAFETY: `led::Device` can be shared among threads because all methods of `led::Device`
++// are thread safe.
++unsafe impl<'bound, T: 'bound + Sync> Sync for Device<'bound, T> {}
++
++struct Adapter<T: LedOps> {
++    _p: PhantomData<T>,
++}
++
++impl<T: LedOps> Adapter<T> {
++    /// # Safety
++    /// `led_cdev` must be a valid pointer to a `led_classdev` embedded within a
++    /// `led::Device`.
++    /// This function is called on setting the brightness of a led.
++    unsafe extern "C" fn brightness_set_callback(
++        led_cdev: *mut bindings::led_classdev,
++        brightness: u32,
++    ) {
++        // SAFETY: The function's contract guarantees that `led_cdev` is a valid pointer to a
++        // `led_classdev` embedded within a `led::Device`.
++        let classdev = unsafe { Device::<T>::from_raw(led_cdev) };
++
++        let _ = classdev.brightness_set(brightness);
++    }
++
++    /// # Safety
++    /// `led_cdev` must be a valid pointer to a `led_classdev` embedded within a
++    /// `led::Device`.
++    /// This function is called on setting the brightness of a led immediately.
++    unsafe extern "C" fn brightness_set_blocking_callback(
++        led_cdev: *mut bindings::led_classdev,
++        brightness: u32,
++    ) -> i32 {
++        from_result(|| {
++            // SAFETY: The function's contract guarantees that `led_cdev` is a valid pointer to a
++            // `led_classdev` embedded within a `led::Device`.
++            let classdev = unsafe { Device::<T>::from_raw(led_cdev) };
++
++            classdev.brightness_set(brightness)?;
++            Ok(0)
++        })
++    }
++
++    /// # Safety
++    /// `led_cdev` must be a valid pointer to a `led_classdev` embedded within a
++    /// `led::Device`.
++    /// This function is called on getting the brightness of a led.
++    unsafe extern "C" fn brightness_get_callback(led_cdev: *mut bindings::led_classdev) -> u32 {
++        // SAFETY: The function's contract guarantees that `led_cdev` is a valid pointer to a
++        // `led_classdev` embedded within a `led::Device`.
++        let classdev = unsafe { Device::<T>::from_raw(led_cdev) };
++
++        // CAST: Resulting value will be casted back to i32 in the led subsystem.
++        from_result(|| {
++            classdev
++                .brightness_get()
++                .inspect(|val| debug_assert!(*val <= T::MAX_BRIGHTNESS))
++                .and_then(|val| Ok(i32::try_from(val)?))
++        }) as u32
++    }
++
++    /// # Safety
++    /// `led_cdev` must be a valid pointer to a `led_classdev` embedded within a
++    /// `led::Device`.
++    /// `delay_on` and `delay_off` must be valid pointers to `usize` and have
++    /// exclusive access for the period of this function.
++    /// This function is called on enabling hardware accelerated blinking.
++    unsafe extern "C" fn blink_set_callback(
++        led_cdev: *mut bindings::led_classdev,
++        delay_on: *mut usize,
++        delay_off: *mut usize,
++    ) -> i32 {
++        from_result(|| {
++            // SAFETY: The function's contract guarantees that `led_cdev` is a valid pointer to a
++            // `led_classdev` embedded within a `led::Device`.
++            let classdev = unsafe { Device::<T>::from_raw(led_cdev) };
++
++            classdev.blink_set(
++                // SAFETY: The function's contract guarantees that `delay_on` points to a `usize`
++                // and is exclusive for the period of this function.
++                unsafe { &mut *delay_on },
++                // SAFETY: The function's contract guarantees that `delay_off` points to a `usize`
++                // and is exclusive for the period of this function.
++                unsafe { &mut *delay_off },
++            )?;
++            Ok(0)
++        })
++    }
++}
++
++#[pinned_drop]
++impl<'bound, T: 'bound> PinnedDrop for Device<'bound, T> {
++    fn drop(self: Pin<&mut Self>) {
++        let raw = self.classdev.get();
++        // SAFETY: The existence of `self` guarantees that `self.classdev.get()` is a pointer to a
++        // valid `led_classdev`.
++        let dev: &device::Device = unsafe { device::Device::from_raw((*raw).dev) };
++
++        let _fwnode = dev
++            .fwnode()
++            // SAFETY: the reference count of `fwnode` has previously been
++            // incremented in `led::DeviceBuilder::build`.
++            .map(|fwnode| unsafe { ARef::from_raw(NonNull::from(fwnode)) });
++
++        // SAFETY: The existence of `self` guarantees that `self.classdev` has previously been
++        // successfully registered with `led_classdev_register_ext`.
++        unsafe { bindings::led_classdev_unregister(raw) };
++    }
++}
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index 1ab41129d557..44cac1e3d444 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -98,6 +98,8 @@
+ pub mod jump_label;
+ #[cfg(CONFIG_KUNIT)]
+ pub mod kunit;
++#[cfg(CONFIG_LEDS_CLASS = "y")]
++pub mod led;
+ pub mod list;
+ pub mod maple_tree;
+ pub mod mem;
+
+-- 
+2.56.1
 
