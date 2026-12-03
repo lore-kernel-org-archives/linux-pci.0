@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305333;
-	b=TEoFIr6hsSS64YlEKWgDbkZoSF4IOsCe0jJ0ccD0A5thGnXo5jR+dZHuHoygEde91jBn
-	 k6LEKj0hHq8fs12mmKdV+42PuQtXSH5DOg/Sxawysw78zZCivgiJ1JPnU5CfnGKWcAsJK
-	 8QB0FRhkaS2p/AzHJLLJuVIbMb4EWkuk0jEfVTYzc05yfh8c9g+ExCIM0hdEac1i3ohuW
-	 KXQ76nYc0w55IqgSQcjBs1a4A/c1i/NhQjDvdvQKhDF9RXclhXU+fpvFULhmmqoD+mBaP
-	 cAQIgw9huOKbp+0M1BbkApKO03Akucou8o+HzvjsGlxEVG7r881XAwFGZbMpTG7gAHw==
+	t=1796305340;
+	b=n1gbNZa078zPF6OFKIiolUXF9jKhwaAnXQDCOqfalaJVXyk7HPdl6rMjUbTN4led3P76
+	 wjGzGubXsIfzum4ivcXq7rXtPchi1gbgPGgls1iqvw0WLFldwl7yS/0q+20c8HzGQhYzw
+	 W3Ne9WOOyYiOBnVgWML98KJhR6UHh+3Z0hmW0/xo6HuDMgG+E76YmA3F/FefscG6ecBeQ
+	 vqKnsHmKAZYyMuSbULRa2AE04P3pITDVB5CxNzZbnUfJG+/HgcpxAiQTcYvEjLebVfIB+
+	 4c36jSJemhEZCnOwJjUxFYjzgXYK7DI0SoFe+nZC5eZ8FXoId77QeM2sp3XcNZdDlAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305340;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=UJ6VWhHUfjx8z7KI9VkGqMTEjxhLjxUkxl7FFvOM26A=;
-	b=pOh0HE5rxnIqYz4JDCPt0lHhJmZwpdukKBfng3ULqm2AbgLDUiInTUU9mmMIGM9mfL4+
-	 Utzpe/oQY0PxpJbpVGYK5ax4e7k4gMwkI9nyvY1JLD4dkhAfclh+vufj7qnnOD7QMVGaW
-	 oe+8IFacd7sCsoT29g8xRi1UeC14Z0PK6cRb6XWDqY+myslQbjsvoarIeV/LFBGeOnelt
-	 4DU/oF35qWXbM1isx5hXY4GW8JY0A8+F3E/BbXFBg+vhKNxuflpe+8beyhUVsffRIk2QB
-	 9yRZcRj+hKYN3EpM775kuoQrZ2zY5dWjknXrIVvUMdP1qDzXMcSf1LEPyiWDy1vsP0A==
+	bh=a25O5/3M4mWw6AG5EwaSGpCEQGbVSMBp9C6osPm6Rgs=;
+	b=RFjunCvd4e+4VaKQa6E7tTBtqRG/ecOlNv0BoX91FgZNUVidxbglLwtkvj4UPjXijdWz
+	 iRfvttFDQl1V8KbTx/6bBF5RHQzVfiD0WktCIgFbFaJzYVgYh+xdYIc3GrJuCqFuXyK19
+	 UXcdxfDhTFTBUrvU+ZMzNDBK5Q7kW6zKQbdV6pDIH9uNjOD+jkMsVen5hL7VHOX8X59FZ
+	 WuOboQqTYAlCdODkAEdtxXZrZkzr5wBK+h00Y84lhOIl4xLhfohjVQDNXq8fpdlHbHn92
+	 RW1DjuDXxqmiRZfr9gnYZRBXLr5f/HVoKgSKOjIinivWZAJCMAxI/1b5WLBrMUHIubw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="q062u/lq";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KoXNtMyS;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4734606A33C;
-	Thu,  3 Dec 2026 13:42:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4734606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E25BE606A32D;
+	Thu,  3 Dec 2026 13:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E25BE606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q062u/lq
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KoXNtMyS
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9EE81497;
-	Thu,  3 Dec 2026 05:42:09 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 73C21152B;
+	Thu,  3 Dec 2026 05:42:16 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 084C93F7D8;
-	Thu,  3 Dec 2026 05:42:05 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CC5223F7D8;
+	Thu,  3 Dec 2026 05:42:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305332; bh=UFeiGgPJunT404Z2Qy4VeGeMVa2ALr0wS+uEZz2XK7Q=;
+	t=1796305339; bh=o4F6zlgY4gt1IFFI32/oIyt2zYXqfZTI8GVo5pQejZk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=q062u/lqyicZY6evQy0dNpCDSLrvU1lJdzfh7h7pmMZJZsKKBstaLgkbAMwwZC/YZ
-	 D6TLbQ07KFTBDLpSDnRczDwYFeYrKakXM0G3fMKaaM/1INeTP9OnhSRvdOYMEmKIcM
-	 +y4J4167Xo8P/WJfn9LN3+9fai82bHPwMmpD4g5U=
+	b=KoXNtMySDO117I8VseCDdXHdjoXPOpnxsQv8rAORpJgG+RJGXhRCBqiBzJ34IYAZB
+	 jQPemFECwOs0Or4bI+JojwK7TByB8poxAaqmfjf8N3D71gVIL7h4IH203vJ+XIdk9q
+	 cyC2QGrEx69OSqurA0lH1fXwvvUAScobGe9qw2WY=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:21 +0000
-Subject: [PATCH v8 16/22] ACPI: APEI: GHES: move estatus cache helpers
+Date: Thu, 03 Dec 2026 13:40:22 +0000
+Subject: [PATCH v8 17/22] ACPI: APEI: GHES: move vendor record helpers
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-16-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-17-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -85,377 +85,201 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=11594;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=6419;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=UFeiGgPJunT404Z2Qy4VeGeMVa2ALr0wS+uEZz2XK7Q=;
- b=ksI/RqkqXaFmEeahl9FX0xLUcvxvnCVj6Ny16VZoOZS2pja/LtMSr3fXSdsbz0TGYC3vLH1Hj
- 9ACySRnSRBsDt0gFyT+DA+y+CupOZ3lKcUgrMvnoHYn+084tiOtiGma
+ bh=o4F6zlgY4gt1IFFI32/oIyt2zYXqfZTI8GVo5pQejZk=;
+ b=va/vAMhI6XCAmC66GXnsYT+MqI3h5nFMajDsCT9Z9cFrRuR7+KtTgclK8zcER5vbxMcL1jsXt
+ Ug7L8v/Elb/BIn7b4VaX/adPyZqEQ3Fmm6oSUm2MjR3bwdolwVQxynN
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-Relocate the estatus cache allocation and lookup helpers from ghes.c into
-ghes_cper.c. This code move keeps the logic intact while making the cache
-implementation available to forthcoming users.
+Shift the vendor record workqueue helpers into ghes_cper.c so both GHES
+and future DT-based providers can use the same implementation. The change
+is mechanical and keeps the notifier behavior identical.
 
-Reviewed-by: Jonathan Cameron <jic23@kernel.org>
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/acpi/apei/ghes.c      | 142 +----------------------------------------
- drivers/acpi/apei/ghes_cper.c | 143 ++++++++++++++++++++++++++++++++++++++++++
- include/acpi/ghes_cper.h      |   5 ++
- 3 files changed, 149 insertions(+), 141 deletions(-)
+ drivers/acpi/apei/ghes.c      | 68 ------------------------------------------
+ drivers/acpi/apei/ghes_cper.c | 69 +++++++++++++++++++++++++++++++++++++++++++
+ include/acpi/ghes_cper.h      |  2 ++
+ 3 files changed, 71 insertions(+), 68 deletions(-)
 
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index ee2436ecdcf9..bdd3500e19b2 100644
+index bdd3500e19b2..2369bfcbfe88 100644
 --- a/drivers/acpi/apei/ghes.c
 +++ b/drivers/acpi/apei/ghes.c
-@@ -113,12 +113,9 @@ static DEFINE_MUTEX(ghes_devs_mutex);
-  */
- static DEFINE_SPINLOCK(ghes_notify_lock_irq);
- 
--static struct gen_pool *ghes_estatus_pool;
-+struct gen_pool *ghes_estatus_pool;
- static DEFINE_MUTEX(ghes_estatus_pool_lock);
- 
--static struct ghes_estatus_cache __rcu *ghes_estatus_caches[GHES_ESTATUS_CACHES_SIZE];
--static atomic_t ghes_estatus_cache_alloced;
--
- int ghes_estatus_pool_init(unsigned int num_ghes)
- {
- 	unsigned long addr, len;
-@@ -819,143 +816,6 @@ static int ghes_print_estatus(const char *pfx,
- 	return 0;
+@@ -401,74 +401,6 @@ static void ghes_handle_aer(struct acpi_hest_generic_data *gdata)
+ #endif
  }
  
--/*
-- * GHES error status reporting throttle, to report more kinds of
-- * errors, instead of just most frequently occurred errors.
-- */
--static int ghes_estatus_cached(struct acpi_hest_generic_status *estatus)
--{
--	u32 len;
--	int i, cached = 0;
--	unsigned long long now;
--	struct ghes_estatus_cache *cache;
--	struct acpi_hest_generic_status *cache_estatus;
+-static BLOCKING_NOTIFIER_HEAD(vendor_record_notify_list);
 -
--	len = cper_estatus_len(estatus);
--	rcu_read_lock();
--	for (i = 0; i < GHES_ESTATUS_CACHES_SIZE; i++) {
--		cache = rcu_dereference(ghes_estatus_caches[i]);
--		if (cache == NULL)
--			continue;
--		if (len != cache->estatus_len)
--			continue;
--		cache_estatus = GHES_ESTATUS_FROM_CACHE(cache);
--		if (memcmp(estatus, cache_estatus, len))
--			continue;
--		atomic_inc(&cache->count);
--		now = sched_clock();
--		if (now - cache->time_in < GHES_ESTATUS_IN_CACHE_MAX_NSEC)
--			cached = 1;
--		break;
--	}
--	rcu_read_unlock();
--	return cached;
+-int ghes_register_vendor_record_notifier(struct notifier_block *nb)
+-{
+-	return blocking_notifier_chain_register(&vendor_record_notify_list, nb);
+-}
+-EXPORT_SYMBOL_GPL(ghes_register_vendor_record_notifier);
+-
+-void ghes_unregister_vendor_record_notifier(struct notifier_block *nb)
+-{
+-	blocking_notifier_chain_unregister(&vendor_record_notify_list, nb);
+-}
+-EXPORT_SYMBOL_GPL(ghes_unregister_vendor_record_notifier);
+-
+-static void ghes_vendor_record_notifier_destroy(void *nb)
+-{
+-	ghes_unregister_vendor_record_notifier(nb);
 -}
 -
--static struct ghes_estatus_cache *ghes_estatus_cache_alloc(
--	struct acpi_hest_generic *generic,
--	struct acpi_hest_generic_status *estatus)
+-int devm_ghes_register_vendor_record_notifier(struct device *dev,
+-					      struct notifier_block *nb)
 -{
--	int alloced;
--	u32 len, cache_len;
--	struct ghes_estatus_cache *cache;
--	struct acpi_hest_generic_status *cache_estatus;
+-	int ret;
 -
--	alloced = atomic_add_return(1, &ghes_estatus_cache_alloced);
--	if (alloced > GHES_ESTATUS_CACHE_ALLOCED_MAX) {
--		atomic_dec(&ghes_estatus_cache_alloced);
--		return NULL;
--	}
--	len = cper_estatus_len(estatus);
--	cache_len = GHES_ESTATUS_CACHE_LEN(len);
--	cache = (void *)gen_pool_alloc(ghes_estatus_pool, cache_len);
--	if (!cache) {
--		atomic_dec(&ghes_estatus_cache_alloced);
--		return NULL;
--	}
--	cache_estatus = GHES_ESTATUS_FROM_CACHE(cache);
--	memcpy(cache_estatus, estatus, len);
--	cache->estatus_len = len;
--	atomic_set(&cache->count, 0);
--	cache->generic = generic;
--	cache->time_in = sched_clock();
--	return cache;
+-	ret = ghes_register_vendor_record_notifier(nb);
+-	if (ret)
+-		return ret;
+-
+-	return devm_add_action_or_reset(dev, ghes_vendor_record_notifier_destroy, nb);
 -}
+-EXPORT_SYMBOL_GPL(devm_ghes_register_vendor_record_notifier);
 -
--static void ghes_estatus_cache_rcu_free(struct rcu_head *head)
+-static void ghes_vendor_record_work_func(struct work_struct *work)
 -{
--	struct ghes_estatus_cache *cache;
+-	struct ghes_vendor_record_entry *entry;
+-	struct acpi_hest_generic_data *gdata;
 -	u32 len;
 -
--	cache = container_of(head, struct ghes_estatus_cache, rcu);
--	len = cper_estatus_len(GHES_ESTATUS_FROM_CACHE(cache));
--	len = GHES_ESTATUS_CACHE_LEN(len);
--	gen_pool_free(ghes_estatus_pool, (unsigned long)cache, len);
--	atomic_dec(&ghes_estatus_cache_alloced);
+-	entry = container_of(work, struct ghes_vendor_record_entry, work);
+-	gdata = GHES_GDATA_FROM_VENDOR_ENTRY(entry);
+-
+-	blocking_notifier_call_chain(&vendor_record_notify_list,
+-				     entry->error_severity, gdata);
+-
+-	len = GHES_VENDOR_ENTRY_LEN(acpi_hest_get_record_size(gdata));
+-	gen_pool_free(ghes_estatus_pool, (unsigned long)entry, len);
 -}
 -
--static void
--ghes_estatus_cache_add(struct acpi_hest_generic *generic,
--		       struct acpi_hest_generic_status *estatus)
+-static void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
+-					  int sev)
 -{
--	unsigned long long now, duration, period, max_period = 0;
--	struct ghes_estatus_cache *cache, *new_cache;
--	struct ghes_estatus_cache __rcu *victim;
--	int i, slot = -1, count;
+-	struct acpi_hest_generic_data *copied_gdata;
+-	struct ghes_vendor_record_entry *entry;
+-	u32 len;
 -
--	new_cache = ghes_estatus_cache_alloc(generic, estatus);
--	if (!new_cache)
+-	len = GHES_VENDOR_ENTRY_LEN(acpi_hest_get_record_size(gdata));
+-	entry = (void *)gen_pool_alloc(ghes_estatus_pool, len);
+-	if (!entry)
 -		return;
 -
--	rcu_read_lock();
--	now = sched_clock();
--	for (i = 0; i < GHES_ESTATUS_CACHES_SIZE; i++) {
--		cache = rcu_dereference(ghes_estatus_caches[i]);
--		if (cache == NULL) {
--			slot = i;
--			break;
--		}
--		duration = now - cache->time_in;
--		if (duration >= GHES_ESTATUS_IN_CACHE_MAX_NSEC) {
--			slot = i;
--			break;
--		}
--		count = atomic_read(&cache->count);
--		period = duration;
--		do_div(period, (count + 1));
--		if (period > max_period) {
--			max_period = period;
--			slot = i;
--		}
--	}
--	rcu_read_unlock();
+-	copied_gdata = GHES_GDATA_FROM_VENDOR_ENTRY(entry);
+-	memcpy(copied_gdata, gdata, acpi_hest_get_record_size(gdata));
+-	entry->error_severity = sev;
 -
--	if (slot != -1) {
--		/*
--		 * Use release semantics to ensure that ghes_estatus_cached()
--		 * running on another CPU will see the updated cache fields if
--		 * it can see the new value of the pointer.
--		 */
--		victim = xchg_release(&ghes_estatus_caches[slot],
--				      RCU_INITIALIZER(new_cache));
--
--		/*
--		 * At this point, victim may point to a cached item different
--		 * from the one based on which we selected the slot. Instead of
--		 * going to the loop again to pick another slot, let's just
--		 * drop the other item anyway: this may cause a false cache
--		 * miss later on, but that won't cause any problems.
--		 */
--		if (victim)
--			call_rcu(&unrcu_pointer(victim)->rcu,
--				 ghes_estatus_cache_rcu_free);
--	} else {
--		gen_pool_free(ghes_estatus_pool, (unsigned long)new_cache,
--			      GHES_ESTATUS_CACHE_LEN(new_cache->estatus_len));
--		atomic_dec(&ghes_estatus_cache_alloced);
--	}
+-	INIT_WORK(&entry->work, ghes_vendor_record_work_func);
+-	schedule_work(&entry->work);
 -}
 -
- static void __ghes_panic(struct ghes *ghes,
- 			 struct acpi_hest_generic_status *estatus,
- 			 u64 buf_paddr, enum fixed_addresses fixmap_idx)
+ /* Room for 8 entries */
+ #define CXL_CPER_PROT_ERR_FIFO_DEPTH 8
+ static DEFINE_KFIFO(cxl_cper_prot_err_fifo, struct cxl_cper_prot_err_work_data,
 diff --git a/drivers/acpi/apei/ghes_cper.c b/drivers/acpi/apei/ghes_cper.c
-index 9c668725e08a..a3c0cf044818 100644
+index a3c0cf044818..20826d9fb13e 100644
 --- a/drivers/acpi/apei/ghes_cper.c
 +++ b/drivers/acpi/apei/ghes_cper.c
-@@ -13,10 +13,14 @@
-  */
- 
- #include <linux/err.h>
-+#include <linux/genalloc.h>
- #include <linux/io.h>
+@@ -18,6 +18,7 @@
  #include <linux/kernel.h>
-+#include <linux/math64.h>
+ #include <linux/math64.h>
  #include <linux/mm.h>
++#include <linux/notifier.h>
  #include <linux/ratelimit.h>
-+#include <linux/rcupdate.h>
-+#include <linux/sched/clock.h>
- #include <linux/slab.h>
- 
- #include <acpi/apei.h>
-@@ -28,6 +32,9 @@
- 
- #include "apei-internal.h"
- 
-+static struct ghes_estatus_cache __rcu *ghes_estatus_caches[GHES_ESTATUS_CACHES_SIZE];
-+static atomic_t ghes_estatus_cache_alloced;
-+
- static void __iomem *ghes_map(u64 pfn, enum fixed_addresses fixmap_idx)
- {
- 	phys_addr_t paddr;
-@@ -273,3 +280,139 @@ void ghes_clear_estatus(struct ghes *ghes,
- 	if (is_hest_type_generic_v2(ghes))
+ #include <linux/rcupdate.h>
+ #include <linux/sched/clock.h>
+@@ -281,6 +282,74 @@ void ghes_clear_estatus(struct ghes *ghes,
  		ghes_ack_error(ghes->generic_v2);
  }
+ 
++static BLOCKING_NOTIFIER_HEAD(vendor_record_notify_list);
 +
-+/*
-+ * GHES error status reporting throttle, to report more kinds of
-+ * errors, instead of just most frequently occurred errors.
-+ */
-+int ghes_estatus_cached(struct acpi_hest_generic_status *estatus)
++int ghes_register_vendor_record_notifier(struct notifier_block *nb)
 +{
-+	u32 len;
-+	int i, cached = 0;
-+	unsigned long long now;
-+	struct ghes_estatus_cache *cache;
-+	struct acpi_hest_generic_status *cache_estatus;
++	return blocking_notifier_chain_register(&vendor_record_notify_list, nb);
++}
++EXPORT_SYMBOL_GPL(ghes_register_vendor_record_notifier);
 +
-+	len = cper_estatus_len(estatus);
-+	rcu_read_lock();
-+	for (i = 0; i < GHES_ESTATUS_CACHES_SIZE; i++) {
-+		cache = rcu_dereference(ghes_estatus_caches[i]);
-+		if (cache == NULL)
-+			continue;
-+		if (len != cache->estatus_len)
-+			continue;
-+		cache_estatus = GHES_ESTATUS_FROM_CACHE(cache);
-+		if (memcmp(estatus, cache_estatus, len))
-+			continue;
-+		atomic_inc(&cache->count);
-+		now = sched_clock();
-+		if (now - cache->time_in < GHES_ESTATUS_IN_CACHE_MAX_NSEC)
-+			cached = 1;
-+		break;
-+	}
-+	rcu_read_unlock();
-+	return cached;
++void ghes_unregister_vendor_record_notifier(struct notifier_block *nb)
++{
++	blocking_notifier_chain_unregister(&vendor_record_notify_list, nb);
++}
++EXPORT_SYMBOL_GPL(ghes_unregister_vendor_record_notifier);
++
++static void ghes_vendor_record_notifier_destroy(void *nb)
++{
++	ghes_unregister_vendor_record_notifier(nb);
 +}
 +
-+static struct ghes_estatus_cache *ghes_estatus_cache_alloc(
-+	struct acpi_hest_generic *generic,
-+	struct acpi_hest_generic_status *estatus)
++int devm_ghes_register_vendor_record_notifier(struct device *dev,
++					      struct notifier_block *nb)
 +{
-+	int alloced;
-+	u32 len, cache_len;
-+	struct ghes_estatus_cache *cache;
-+	struct acpi_hest_generic_status *cache_estatus;
++	int ret;
 +
-+	alloced = atomic_add_return(1, &ghes_estatus_cache_alloced);
-+	if (alloced > GHES_ESTATUS_CACHE_ALLOCED_MAX) {
-+		atomic_dec(&ghes_estatus_cache_alloced);
-+		return NULL;
-+	}
-+	len = cper_estatus_len(estatus);
-+	cache_len = GHES_ESTATUS_CACHE_LEN(len);
-+	cache = (void *)gen_pool_alloc(ghes_estatus_pool, cache_len);
-+	if (!cache) {
-+		atomic_dec(&ghes_estatus_cache_alloced);
-+		return NULL;
-+	}
-+	cache_estatus = GHES_ESTATUS_FROM_CACHE(cache);
-+	memcpy(cache_estatus, estatus, len);
-+	cache->estatus_len = len;
-+	atomic_set(&cache->count, 0);
-+	cache->generic = generic;
-+	cache->time_in = sched_clock();
-+	return cache;
++	ret = ghes_register_vendor_record_notifier(nb);
++	if (ret)
++		return ret;
++
++	return devm_add_action_or_reset(dev, ghes_vendor_record_notifier_destroy, nb);
 +}
++EXPORT_SYMBOL_GPL(devm_ghes_register_vendor_record_notifier);
 +
-+static void ghes_estatus_cache_rcu_free(struct rcu_head *head)
++static void ghes_vendor_record_work_func(struct work_struct *work)
 +{
-+	struct ghes_estatus_cache *cache;
++	struct ghes_vendor_record_entry *entry;
++	struct acpi_hest_generic_data *gdata;
 +	u32 len;
 +
-+	cache = container_of(head, struct ghes_estatus_cache, rcu);
-+	len = cper_estatus_len(GHES_ESTATUS_FROM_CACHE(cache));
-+	len = GHES_ESTATUS_CACHE_LEN(len);
-+	gen_pool_free(ghes_estatus_pool, (unsigned long)cache, len);
-+	atomic_dec(&ghes_estatus_cache_alloced);
++	entry = container_of(work, struct ghes_vendor_record_entry, work);
++	gdata = GHES_GDATA_FROM_VENDOR_ENTRY(entry);
++
++	blocking_notifier_call_chain(&vendor_record_notify_list,
++				     entry->error_severity, gdata);
++
++	len = GHES_VENDOR_ENTRY_LEN(acpi_hest_get_record_size(gdata));
++	gen_pool_free(ghes_estatus_pool, (unsigned long)entry, len);
 +}
 +
-+void ghes_estatus_cache_add(struct acpi_hest_generic *generic,
-+			    struct acpi_hest_generic_status *estatus)
++void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
++				   int sev)
 +{
-+	unsigned long long now, duration, period, max_period = 0;
-+	struct ghes_estatus_cache *cache, *new_cache;
-+	struct ghes_estatus_cache __rcu *victim;
-+	int i, slot = -1, count;
++	struct acpi_hest_generic_data *copied_gdata;
++	struct ghes_vendor_record_entry *entry;
++	u32 len;
 +
-+	new_cache = ghes_estatus_cache_alloc(generic, estatus);
-+	if (!new_cache)
++	len = GHES_VENDOR_ENTRY_LEN(acpi_hest_get_record_size(gdata));
++	entry = (void *)gen_pool_alloc(ghes_estatus_pool, len);
++	if (!entry)
 +		return;
 +
-+	rcu_read_lock();
-+	now = sched_clock();
-+	for (i = 0; i < GHES_ESTATUS_CACHES_SIZE; i++) {
-+		cache = rcu_dereference(ghes_estatus_caches[i]);
-+		if (cache == NULL) {
-+			slot = i;
-+			break;
-+		}
-+		duration = now - cache->time_in;
-+		if (duration >= GHES_ESTATUS_IN_CACHE_MAX_NSEC) {
-+			slot = i;
-+			break;
-+		}
-+		count = atomic_read(&cache->count);
-+		period = duration;
-+		do_div(period, (count + 1));
-+		if (period > max_period) {
-+			max_period = period;
-+			slot = i;
-+		}
-+	}
-+	rcu_read_unlock();
++	copied_gdata = GHES_GDATA_FROM_VENDOR_ENTRY(entry);
++	memcpy(copied_gdata, gdata, acpi_hest_get_record_size(gdata));
++	entry->error_severity = sev;
 +
-+	if (slot != -1) {
-+		/*
-+		 * Use release semantics to ensure that ghes_estatus_cached()
-+		 * running on another CPU will see the updated cache fields if
-+		 * it can see the new value of the pointer.
-+		 */
-+		victim = xchg_release(&ghes_estatus_caches[slot],
-+				      RCU_INITIALIZER(new_cache));
-+
-+		/*
-+		 * At this point, victim may point to a cached item different
-+		 * from the one based on which we selected the slot. Instead of
-+		 * going to the loop again to pick another slot, let's just
-+		 * drop the other item anyway: this may cause a false cache
-+		 * miss later on, but that won't cause any problems.
-+		 */
-+		if (victim)
-+			call_rcu(&unrcu_pointer(victim)->rcu,
-+				 ghes_estatus_cache_rcu_free);
-+	} else {
-+		gen_pool_free(ghes_estatus_pool, (unsigned long)new_cache,
-+			      GHES_ESTATUS_CACHE_LEN(new_cache->estatus_len));
-+		atomic_dec(&ghes_estatus_cache_alloced);
-+	}
++	INIT_WORK(&entry->work, ghes_vendor_record_work_func);
++	schedule_work(&entry->work);
 +}
++
+ /*
+  * GHES error status reporting throttle, to report more kinds of
+  * errors, instead of just most frequently occurred errors.
 diff --git a/include/acpi/ghes_cper.h b/include/acpi/ghes_cper.h
-index fca7b55ab014..b548fdc52082 100644
+index b548fdc52082..38f8e0782b9e 100644
 --- a/include/acpi/ghes_cper.h
 +++ b/include/acpi/ghes_cper.h
-@@ -55,6 +55,8 @@
- 	((struct acpi_hest_generic_data *)                              \
- 	((struct ghes_vendor_record_entry *)(vendor_entry) + 1))
- 
-+extern struct gen_pool *ghes_estatus_pool;
-+
- static inline bool is_hest_type_generic_v2(struct ghes *ghes)
- {
- 	return ghes->generic->header.type == ACPI_HEST_TYPE_GENERIC_ERROR_V2;
-@@ -99,5 +101,8 @@ void ghes_clear_estatus(struct ghes *ghes,
- 			struct acpi_hest_generic_status *estatus,
- 			u64 buf_paddr, enum fixed_addresses fixmap_idx);
- #endif
-+int ghes_estatus_cached(struct acpi_hest_generic_status *estatus);
-+void ghes_estatus_cache_add(struct acpi_hest_generic *generic,
-+			    struct acpi_hest_generic_status *estatus);
+@@ -104,5 +104,7 @@ void ghes_clear_estatus(struct ghes *ghes,
+ int ghes_estatus_cached(struct acpi_hest_generic_status *estatus);
+ void ghes_estatus_cache_add(struct acpi_hest_generic *generic,
+ 			    struct acpi_hest_generic_status *estatus);
++void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
++				   int sev);
  
  #endif /* ACPI_APEI_GHES_CPER_H */
 
