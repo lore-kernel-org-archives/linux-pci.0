@@ -1,62 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290373;
-	b=E4PFOp1RgI8JMV4mFYA9UDeudjQS73+0299qcBkIQXcPDIf2vE7zzwzPo1GEDaIShaA0
-	 KY0kuVkv2zFOtkpcm/LXmy1AeqRZRsu3cIa00eyo5f4jJwuFwXWhofTjFtiwjWFVa/PzT
-	 cNKVesgku+SFiCcF0DY4kzr14Yutlq1/VX/8Q36AbUDVtoKaCzozDh6sLfXajEFPGQ8nm
-	 ck80Qsuc66l/FfL8mc1DonxbBXWFN6CRWbejrzKFwOdB19pZRpYE6tnsc0iWwUTJspFKL
-	 2yChiQLKEG+HcsXqsaOPJ2wv2LF6So+l4mhEoAFMW46LrjyU4aNr5ufukW401R99WBQ==
+	t=1796290724;
+	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
+	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
+	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
+	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
+	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290373;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LXIg6PJ0cUDf3L6c0OtIoN8hUjf5JJngfpKJRpSswIA=;
-	b=KhlIbUPGcCc4j6tn36XtXzhty73x08GADU78vUl301TQ0TLulEEcDYrIi3ibbaBT9SBL
-	 89gOq/6+6RlU7H28s1QtNzhBUPBC6joDmDyxqBHscEXjDPXQhUrGDkzo4FJy73BQLU52x
-	 6nsuQMXzBFQj+muiJrB5H3UppbekrXNIz6g/WjaJ3Cn6/4jiupycXadxRfgTbwHk4w6vy
-	 utvU92jMiDqPgH8RKKFaDKvkKGbTZbv2ogascp7SnG/NJp2C+eCf7BJdKuNVvy+Zh+fW8
-	 Rix8PfWskwj9cGLMjw4av6CJPUU7gsDxQ9pX5XR4cOrhuAShhputjS5avDCmo8ngGfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
+	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
+	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
+	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
+	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kz7mdI18;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A2E7606A32D;
-	Thu,  3 Dec 2026 09:32:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
+	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kz7mdI18
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27F01F000C1;
-	Thu,  3 Dec 2026 09:32:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
+	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290373;
-	bh=LXIg6PJ0cUDf3L6c0OtIoN8hUjf5JJngfpKJRpSswIA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kz7mdI18vIfpIxz5QiGXUKCXSrYPWA7jDkSxHdbT91nhsBFuqPlcQKmpiBX0cvnxc
-	 aRc8x3Zee8YBsL+cRyjNEjsqheMfLRMv9N2JI6tpBZHsBvLVZ5mbbaCZO++fmUD/FH
-	 t3tGx0pZXy336V+tFL7Xh/SvEeQk2Yv9WlrfBntzsKUpJlgUBb37xn5uatiJTT2HCr
-	 8BbJJU272cWs31zGQaCncPIpueRAhHDApRkg5bf12A3id1ataYh2b4jk3+tjlvp44V
-	 dZSbSDtSaiJv/9Updus6ofX8Lxr/VS6GvQZHrheHvN4Kx37Uvn5PKC5AxbkfofcCNx
-	 ENOXNu5jY0rKQ==
-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-To: lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	bhelgaas@google.com,
-	p.zabel@pengutronix.de
-Cc: claudiu.beznea@tuxon.dev,
-	linux-pci@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Ovidiu Panait <ovidiu.panait.rb@renesas.com>,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: [PATCH 6/6] PCI: rzg3s-host: Fix NVMe resume errors after s2idle
-Date: Thu,  3 Dec 2026 11:32:24 +0200
-Message-ID: <20261203093224.247349-7-claudiu.beznea@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203093224.247349-1-claudiu.beznea@kernel.org>
-References: <20261203093224.247349-1-claudiu.beznea@kernel.org>
+	s=k20260515; t=1796290724;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
+	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
+	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
+	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
+	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
+	 eqbJ3yfTBGulQ==
+Date: Thu, 3 Dec 2026 11:38:39 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
+ level
+Message-ID: <20261203093839.GO31440@unreal>
+References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
+ <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
+ <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -66,133 +103,91 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 
-From: Ovidiu Panait <ovidiu.panait.rb@renesas.com>
+On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
+> On 24/11/26 20:43, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > Attestation needs to hold devices before driver probing and DMA setup.
+> > Authorization on individual buses does not provide a common policy that
+> > drivers and infrastructure can use.
+> > 
+> > Introduce a shared admission policy and operating trust level. Keep the
+> > accepted level fixed for the device's lifetime because unbind or failed
+> > setup does not necessarily undo hardware configuration. Retain active trust
+> > through teardown so cleanup uses the same assumptions as setup. Preserve
+> > existing behavior when no trust boot options are supplied.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> 
+> 
+> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-On the Renesas RZ/V2H platform, when ASPM is enabled, resuming from s2idle
-with an NVMe SSD connected fails with:
+Thanks
 
-  nvme nvme0: I/O tag 27 (001b) opcode 0x9 (Admin Cmd) QID 0 timeout, reset controller
-  nvme nvme0: Disabling device after reset failure: -19
+<...>
 
-This happens because during s2idle, when ASPM is enabled, nvme_suspend()
-does not shut the drive down. It leaves it in D0, puts it in its lowest
-NVMe power state, so that resume only has to restore the previous power
-state instead of a full reinitialization. This assumes the drive keeps
-its context over the suspend.
+> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
+> > +/**
+> > + * enum device_trust_state - Device trust authorization and commitment
+> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
+> > + *	policy changes are enabled, any policy can be selected. Selecting
+> > + *	blocked enters %DEVICE_TRUST_WAITING.
+> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
+> > + *	authorization requires adversarial or unrestricted and enters
+> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
+> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
+> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
+> > + *	been committed.
+> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
+> > + *	driver setup. Both remain fixed through setup failure and unbind.
+> 
+> 
+> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
 
-However, rzg3s_pcie_suspend_noirq() doesn't take this into account and
-it always powers down the controller and asserts the controller resets,
-including PERST#. That resets the drive, and the command the NVMe driver
-sends on resume never completes.
+I don't think so. This is internal state required by the trust_state logic
+and its corresponding KUnit tests.
 
-To fix this, similar to the dwc driver, use
-pci_host_common_d3cold_possible() to check if the controller should be
-powered down and keep the controller running otherwise. To keep the
-controller running, also call device_set_awake_path(), so that the PM
-domain does not turn off the controller clocks.
+<...>
 
-Do this only for s2idle. In s2ram the SoC could be powered off, and
-neither the PM domain nor the driver would restore the controller
-clocks and resets on resume. In hibernation, the controller must be
-reinitialized on restore.
+> > +/**
+> > + * device_is_adversarial - Test whether a device is operated as an adversary
+> > + * @dev: device to inspect
+> > + *
+> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
+> > + */
+> > +bool device_is_adversarial(const struct device *dev)
+> > +{
+> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
+> > +}
+> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
+> 
+> Can be static inline.
 
-Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
-Signed-off-by: Ovidiu Panait <ovidiu.panait.rb@renesas.com>
-[claudiu.beznea:
- - added "#include <linux/suspend.h>"
- - added the suspended flag so that resume_noirq() does not re-initialize
-   a controller that was not suspended, which would break it]
-Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
----
+This function is used later in the patch "iommu: Use device trust for
+DMA restrictions".
 
-Changes since [1]:
-- rebased on top of the fixes patches
-- added suspended flags so that resume_noirq() does not re-initialize a
-  controller that was not suspended, which could break it
+> 
+> > +
+> > +static const char * const device_trust_policy_names[] = {
+> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
+> 
+> This "default" is a bus-specific default? 
 
-[1] https://lore.kernel.org/all/20261029172831.9409-1-ovidiu.panait.rb@renesas.com
+Yes. default means “don’t override” - each device keeps whatever its bus decides.
 
- drivers/pci/controller/pcie-rzg3s-host.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+> I'd probably call it "bus":
+> 
+> device_trust.default=bus
 
-diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
-index ad75e6895259..67a338cece3e 100644
---- a/drivers/pci/controller/pcie-rzg3s-host.c
-+++ b/drivers/pci/controller/pcie-rzg3s-host.c
-@@ -33,6 +33,7 @@
- #include <linux/reset.h>
- #include <linux/sizes.h>
- #include <linux/slab.h>
-+#include <linux/suspend.h>
- #include <linux/units.h>
- 
- #include "pci-host-common.h"
-@@ -327,6 +328,7 @@ struct rzg3s_pcie_port {
-  * @intx_irqs: INTx interrupts
-  * @max_link_speed: maximum supported link speed
-  * @controller_id: PCIe controller identifier, used for System Controller access
-+ * @suspended: true if the controller was suspended in suspend_noirq()
-  * @num_lanes: The number of lanes
-  */
- struct rzg3s_pcie_host {
-@@ -344,6 +346,7 @@ struct rzg3s_pcie_host {
- 	int intx_irqs[PCI_NUM_INTX];
- 	int max_link_speed;
- 	enum rzg3s_pcie_controller_id controller_id;
-+	bool suspended;
- 	u8 num_lanes;
- };
- 
-@@ -1936,11 +1939,19 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
- static int rzg3s_pcie_suspend_noirq(struct device *dev)
- {
- 	struct rzg3s_pcie_host *host = dev_get_drvdata(dev);
-+	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(host);
- 	const struct rzg3s_pcie_soc_data *data = host->data;
- 	struct rzg3s_pcie_port *port = &host->port;
- 	struct rzg3s_sysc *sysc = host->sysc;
-+	bool pme_capable;
- 	int ret;
- 
-+	if (pm_suspend_target_state == PM_SUSPEND_TO_IDLE &&
-+	    !pci_host_common_d3cold_possible(bridge, &pme_capable)) {
-+		device_set_awake_path(dev);
-+		return 0;
-+	}
-+
- 	clk_disable_unprepare(port->refclk);
- 
- 	/* SoC-specific de-initialization */
-@@ -1962,6 +1973,8 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
- 	if (ret)
- 		goto power_resets_restore;
- 
-+	host->suspended = true;
-+
- 	return 0;
- 
- 	/* Restore the previous state if any error happens */
-@@ -1984,6 +1997,9 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
- 	struct rzg3s_sysc *sysc = host->sysc;
- 	int ret;
- 
-+	if (!host->suspended)
-+		return 0;
-+
- 	ret = rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_MODE, 1);
- 	if (ret)
- 		return ret;
-@@ -2016,6 +2032,8 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
- 	if (ret)
- 		goto assert_power_resets;
- 
-+	host->suspended = false;
-+
- 	return 0;
- 
- 	/*
--- 
-2.43.0
+Sure, let's change.
 
+> 
+> 
+> Seeing device_trust.default=default makes my brain explode :) Thanks,
+
+Thanks
