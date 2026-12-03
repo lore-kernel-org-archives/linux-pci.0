@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299468;
-	b=iCTnURKTIkEetSXscckfWUV6liQ/HTpWzWd5aYODQfVnAyO9wwv+c0TAV19jc9YGvV+X
-	 +As1davYex3XAZvmimm/r0HZuzYVVCsuN3AC3W9lx+J+yT3I7gi94SiPL8CDHCpGUWaxc
-	 aMhRS6GcXay93kE3uYPfSF7dV1NdCpwt8YEG3L5gRfSsJUMEtdW2po6hsKKHICAQ075ZU
-	 BwhOG++pCIxK7I4uqsI83ZBk0Aaf3w0QraNGpQnVU6MkZAYzwwW0MoIm/zuDlsNyv8mWe
-	 IqrUw91vSKcTLWvsybKuYh/+0bMbxiVKBROd7q4UoMavO4jVcLGzRXziaDNC3BPB4Wg==
+	t=1796299471;
+	b=zBYZEY8ewQGbh1RSFzrueRrP0Wvbdravrz4yWCEV9xgXfa6uFAOBo+UbeKD0P8oMSi1g
+	 CJV9dd/fLxWMavmIJfESvxcNNA1huLWO/SAcZLEFYClvHW4VcGI3TVOWz3c898iTuE3vy
+	 r8iCquScAwBsEvi6YmtPetxGsK7RTfWVjeaTbCOIeDLcZXDHJUMFXbG/AjIy0KMb2w1GA
+	 RSP0H2Ypf8AJbzd2GnkCp0XR/ywZVsDbjExnPonGhKNMSU5IcDE5hwT37fFcOTauT5pTm
+	 +ByhyciPUOtgHR0IBM3Xc+czmDg3/Gh12mWAHod0vuWRooRRwvPZs6GluH3zb3SGrfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=yzzw/V7grN8jZc8lzn6DA77xmE2zrOZZVKyOm9TQrkY=;
-	b=aKjxRAWFbYSPHNOW1Zkx0XtJPStpWVzxSHrQoSpPjbndxWWrl9GEZO1+V/eWoikdAVpI
-	 rYOIjvIe/WtEX+CY58+RVmRXgD3g/nltRyl3FcovIr5x+2uYfA+eawmzdC/I1kmSwH6Ig
-	 gRmH5QEDBCY688Dy6x79UGSBHwtyIFEzlINmZgActZMdTXGAU4VpNptpgfCC2XgsHNuu+
-	 FbUrtYJVOLW61w8HPjnVIcYdspP8Rva5NfgAiIUVffFOVdq5nr336FRxeHf/Vfx9W6ryy
-	 YmA5vr4cK2kQ9YzBpqp0UdXXXaMf623M1pgybyi6t0rOQprUQYz21FZPkP2RUiJ5IpQ==
+	bh=C1sfPM2ADoMoao7x4d9xOY3sB9EYNipsGoctgTCOZM0=;
+	b=eMXtU0muKODaoIVAH64xrIy2qxHjmcMa+ncdb9H7b2Upy1AstTBFm9yd+QS9qg2lgQSQ
+	 hGdaV44W1Iq85SdHyo4vLiLTducTfF/OQSBgvJeAmL2TM8EWdEYLr9HczKFFYzK3kAzIV
+	 6w+3VPES0FJbBwmGIP59pApSplOQa2T3e1xpQ7+Htl0bSaLbt62mNua1z/xxC84Igwryc
+	 DBhtwcJ1FgoHCWcc9SJZXfn0+D4YMIc7nmZDl2bXoxTj8nGVKLBozWyDDcYHSRpS0SpwE
+	 OcsQOBpHSUXu7JJ7+0pbs4s1pZNQ7U8ecjkiwTTtsRuQPcq5WEwUBUwlaURhIKhi0Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN20O7K+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deNWwB3r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F84606A695;
-	Thu,  3 Dec 2026 12:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882E460A262A;
+	Thu,  3 Dec 2026 12:04:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN20O7K+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65FA41F000C1;
-	Thu,  3 Dec 2026 12:04:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deNWwB3r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DFDC1F00924;
+	Thu,  3 Dec 2026 12:04:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299468;
-	bh=yzzw/V7grN8jZc8lzn6DA77xmE2zrOZZVKyOm9TQrkY=;
+	s=k20260515; t=1796299471;
+	bh=C1sfPM2ADoMoao7x4d9xOY3sB9EYNipsGoctgTCOZM0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fN20O7K+h59oD9ggHa64vkBGIb8ECcRZShHg0Eej5MciRwMsEwUbNEMEr2b2stJAC
-	 4WJB6y6kkEQ7IUcsZC+2KYcxV7PCAZLYVgdhcPA8w4WVc6X0AH5BNqSPIp1AVQKmaF
-	 UGnwF5zmUwwotGyS2+4bswZ+9r8jJrAbsO1m/rh8tyoU4lBtSI/8okG/3jgE7mP3a+
-	 4uVB2gtf7qF+N18fAn9Xt+SKGgKf00DmcaQjs/rwt2/ZskW+5ssRYVGMftTTYB7IlV
-	 INNDPaCB1cOm1IbAfX+j5g2Krh1R8m43HGS3vcR4AJfh8TWGpv78i9+hRHEPpmcrPX
-	 9F66Ho4imRFuQ==
+	b=deNWwB3rlAcIojG3zbTcL5EBFAf5534LNUIu5L0h5pnE2nniibswrJxm2pdzcJBvN
+	 cTfEKF/+mp4O+BXgyahgGzS+ra1rwfShRtgQIe3qdkCrgY0mKFiQUbFpJMUuHgZYKW
+	 ha6xhmTqhdngoLt+QvrrkRJf8LXrsSBa+G5kkt+Hj8UeZt1Co8q7lCuRxB8hahFpXb
+	 gJ4RG48B4+JNRxJFWnbanee3OqoBEe+QvD4qy1JF67Bh9nfPVUF1YeugBkD+98jsDC
+	 VXvZZqj9J3Q5dQnAw3HKzmd68p9IcJTwt6zx8weYap4lHocGk9HiI7UBFJH10gJ2Hh
+	 mSWmpIxl4U5kQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -100,11 +100,10 @@ Cc: linux-kernel@vger.kernel.org,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH v5 09/33] ALSA: usb-audio: Release interface claims when probe fails
-Date: Thu,  3 Dec 2026 14:03:31 +0200
-Message-ID: <20261203-device-trust-core-v5-9-485cc6eddd46@nvidia.com>
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: [PATCH v5 10/33] USB: Pin modules for unregistered interface claims
+Date: Thu,  3 Dec 2026 14:03:32 +0200
+Message-ID: <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -123,39 +122,156 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-If the first control-interface probe fails after claiming streaming or
-MIDI interfaces, freeing the card leaves those claims behind. Module
-unload can then race with registration of the claimed interfaces and
-leave dangling driver pointers.
+A successful CDC-ACM control probe can claim its data interface before
+registration. If data registration fails, cleanup can race with module
+unload when no tty is open:
 
-Release auxiliary claims when discarding a newly created card. Preserve
-them when a failed secondary probe leaves an existing card in use.
+Thread A (cleanup)                            Thread B (unload)
 
-Fixes: 9ad3d6ccf5ee ("[PATCH] USB: Remove USB private semaphore")
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
+usb_driver_release_refused_claim(data)
+ usb_unbind_interface(data)
+  acm_disconnect(data)
+   usb_driver_release_interface(control)
+    device_release_driver(control)
+     device_release_driver_internal()
+      __device_release_driver()
+       klist_remove() [last bound interface]
+                                              delete_module()
+                                               acm_exit()
+                                                usb_deregister()
+                                                 driver_unregister()
+                                                  bus_remove_driver()
+                                                   driver_detach()
+                                                    [empty list]
+                                               free_module()
+   [resumes in freed acm_disconnect()]
+   tty_port_put()
+
+The empty list lets unload skip the USB device lock and free the module
+before the callback returns. Hold a module reference through registration
+or cleanup, preparing for the cleanup added next.
+
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- sound/usb/card.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/usb/core/driver.c  | 17 +++++++++++++++++
+ drivers/usb/core/message.c |  6 ++++++
+ drivers/usb/core/usb.h     |  1 +
+ include/linux/usb.h        |  2 ++
+ 4 files changed, 26 insertions(+)
 
-diff --git a/sound/usb/card.c b/sound/usb/card.c
-index 59979b793fe9..56ebdd61f72e 100644
---- a/sound/usb/card.c
-+++ b/sound/usb/card.c
-@@ -1090,6 +1090,13 @@ static int usb_audio_probe(struct usb_interface *intf,
- 		atomic_dec(&chip->active);
- 		if (!chip->num_interfaces) {
- 			usb_audio_disconnect_components(chip);
-+			for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
-+				struct usb_interface *iface = dev->actconfig->interface[i];
+diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
+index a50403820285..a03ea60edc50 100644
+--- a/drivers/usb/core/driver.c
++++ b/drivers/usb/core/driver.c
+@@ -529,6 +529,13 @@ static void usb_shutdown_interface(struct device *dev)
+ 		driver->shutdown(intf);
+ }
+ 
++void usb_put_claim_owner(struct usb_interface *intf)
++{
++	struct module *owner = xchg(&intf->claim_owner, NULL);
 +
-+				if (iface->dev.driver == &usb_audio_driver.driver &&
-+				    usb_get_intfdata(iface) == USB_AUDIO_IFACE_UNUSED)
-+					usb_driver_release_interface(&usb_audio_driver, iface);
-+			}
- 			snd_card_free(chip->card);
- 		}
++	module_put(owner);
++}
++
+ /**
+  * usb_driver_claim_interface - bind a driver to an interface
+  * @driver: the driver to be bound
+@@ -567,6 +574,14 @@ int usb_driver_claim_interface(struct usb_driver *driver,
+ 		goto unlock;
  	}
+ 
++	if (!device_is_registered(dev)) {
++		if (!try_module_get(driver->driver.owner)) {
++			retval = -ENODEV;
++			goto unlock;
++		}
++		iface->claim_owner = driver->driver.owner;
++	}
++
+ 	dev->driver = &driver->driver;
+ 	usb_set_intfdata(iface, data);
+ 	iface->needs_binding = 0;
+@@ -619,6 +634,7 @@ static void usb_unbind_claim(struct usb_interface *iface)
+ 	usb_unbind_interface(dev);
+ 	dev_set_drvdata(dev, NULL);
+ 	dev->driver = NULL;
++	usb_put_claim_owner(iface);
+ }
+ 
+ /**
+@@ -653,6 +669,7 @@ void usb_driver_release_interface(struct usb_driver *driver,
+ 	if (device_is_bound(dev)) {
+ 		device_unlock(dev);
+ 		device_release_driver(dev);
++		usb_put_claim_owner(iface);
+ 		return;
+ 	}
+ 
+diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
+index a645858b25d9..cfb4cbdbe76f 100644
+--- a/drivers/usb/core/message.c
++++ b/drivers/usb/core/message.c
+@@ -1845,6 +1845,7 @@ static void usb_release_interface(struct device *dev)
+ 	struct usb_interface_cache *intfc =
+ 			altsetting_to_usb_interface_cache(intf->altsetting);
+ 
++	usb_put_claim_owner(intf);
+ 	kref_put(&intfc->ref, usb_release_interface_cache);
+ 	usb_put_dev(interface_to_usbdev(intf));
+ 	of_node_put(dev->of_node);
+@@ -2269,6 +2270,7 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
+ 	 */
+ 	for (i = 0; i < nintf; ++i) {
+ 		struct usb_interface *intf = cp->interface[i];
++		struct module *claim_owner;
+ 
+ 		if (intf->dev.of_node &&
+ 		    !of_device_is_available(intf->dev.of_node)) {
+@@ -2282,7 +2284,11 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
+ 			dev_name(&intf->dev), configuration,
+ 			intf->cur_altsetting->desc.bInterfaceNumber);
+ 		device_enable_async_suspend(&intf->dev);
++		device_lock(&intf->dev);
++		claim_owner = xchg(&intf->claim_owner, NULL);
++		device_unlock(&intf->dev);
+ 		ret = device_add(&intf->dev);
++		module_put(claim_owner);
+ 		if (ret != 0) {
+ 			device_lock(&intf->dev);
+ 			intf->unregistering = 1;
+diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
+index a9b37aeb515b..dfa48f43046d 100644
+--- a/drivers/usb/core/usb.h
++++ b/drivers/usb/core/usb.h
+@@ -49,6 +49,7 @@ extern int usb_set_isoch_delay(struct usb_device *dev);
+ extern int usb_get_bos_descriptor(struct usb_device *dev);
+ extern void usb_release_bos_descriptor(struct usb_device *dev);
+ extern int usb_set_configuration(struct usb_device *dev, int configuration);
++void usb_put_claim_owner(struct usb_interface *intf);
+ extern int usb_choose_configuration(struct usb_device *udev);
+ extern int usb_generic_driver_probe(struct usb_device *udev);
+ extern void usb_generic_driver_disconnect(struct usb_device *udev);
+diff --git a/include/linux/usb.h b/include/linux/usb.h
+index 825f03b29067..a5e706f67f33 100644
+--- a/include/linux/usb.h
++++ b/include/linux/usb.h
+@@ -213,6 +213,7 @@ enum usb_wireless_status {
+  * @dev: driver model's view of this device
+  * @usb_dev: if an interface is bound to the USB major, this will point
+  *	to the sysfs representation for that device.
++ * @claim_owner: Module reference for an unpublished claim.
+  * @reset_ws: Used for scheduling resets from atomic context.
+  * @resetting_device: USB core reset the device, so use alt setting 0 as
+  *	current; needs bandwidth alloc after reset.
+@@ -271,6 +272,7 @@ struct usb_interface {
+ 
+ 	struct device dev;		/* interface specific device info */
+ 	struct device *usb_dev;
++	struct module *claim_owner;
+ 	struct work_struct reset_ws;	/* for resets in atomic context */
+ };
+ 
 
 -- 
 2.56.1
