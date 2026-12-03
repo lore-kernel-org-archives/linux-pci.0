@@ -1,58 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299651;
-	b=3Axm3awrF5PowES10g9yXZHZL0xEIQrcI+jcifU9zjywpTUTz/xu8sMiyKHwtOK2/FyC
-	 D+2+DtQWEmGTSprxVueBD3dFQP9RVol5GWpmr5eKE/inWIMm5MFTnXqsn7a3M0qNh3YKq
-	 FfPYwmWLS8vj/mLkkZhBu8O3FKGyJoqchZI4rIm51oRdKLTQItIUtNul9kWcFO/gcpcHe
-	 QihphD57p1cB/cEs4hC8ehmsxbKRuCAEMlRY4CuqUJiwHvmny9BSQ7AKYmA3xS4rrttbH
-	 JYYIrFF/OZfngxFRamujXeUdbaN5g/qM+aShwAZw44BLqHTtfmhtCGMn0dBLElBk/Aw==
+	t=1796302424;
+	b=weiCMxDRiD1JBYtHomZNyfRctJHXyYn1hh22H7QaPEJvjZSpA8FxgvFu1AEFTHhxOn71
+	 0FnqCYBbYwZ5oWMJW/iYOHptJJstXQ1PBcmNuYQEBucjcb66fwRK+Y/qaCcy22CQo+bvw
+	 oxQlk93RhYo8jPNDaqMiFiad/WBmIPrMcqwPdH3Bc+Y+WWJq4lSB2Vc8RCkTB7PHMihmr
+	 MyvwIiK0PYL6dbreGskkXJckmBmAAosjYVvA1hcDMN6KJ4g6+aOChqbHkKl66UaNNMZ6L
+	 oJlzN0mNEGUqTaNPQeIYdu76obzb2l/q/qQhxkRe+SrTNSrxO7ded5OuWBt4l5iPHnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299651;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=6x5uTWVRKeoJFFhQBOeDjmy6nEUYOV1Zek4gbyYMjGc=;
-	b=E6Ho5NYf22HaBfQ2ZiYT1xZR8avOGu0kd/w8dhTp+bQRqfi+uP4E4jAk96ZxHI+Z696f
-	 ic8/sDRtZUVbdjZ9iRGAcfTDaq1vmM/l5IYqPfrJDGmggFDSoMhW84ln3pXbQ1pP5Mkk/
-	 DsKA69nFMt0vOoFhRCLMEB4y79VOBZk4YBTD1sS20xOVDgYxE5+ckM6ugVAaH0tgQ0U4a
-	 aitpyP0E+DAQ5gfg7xN57IdKtrPg/zLttcyDA17H799Tn86OxWBLRNOa9yz3QPGCLtwRl
-	 Q9YRvcu3ayNeyfex5nRGSrAbnvIAn7XUfqyztmf32e3JZbt0DEng9EjdruoYoCnCmBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302424;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=A5obfewEkXrIsl1Gl83N9y0dunhw8OuZp2tc3XNXvAk=;
+	b=uO1tO8zUow94RYNDJsH4TESouiegRQgcimpMeX/tkjn0/TtDtXwHaBZTydEiG6X96S3H
+	 7YXFGOarObRPDWcQKpwig/Z1o0O9o31qreKnDaE2Ahui8QWoqYnuG9sDoPymo8wrpeNWx
+	 w5cPFaT7gnl2gMA/m2X8Xj8nABdC038YSY0WXmJi4zLx+w+GMUg8x+E5UAUiaQ57viz3T
+	 62UTQ0AAIQOTGt0zs5SuvsZgUmQBCSf70dTMARBohXcj2CVUANhKpexrQulk7uSBUO80O
+	 WMJXySa9l2CPvum2tOoHhWZ4h81EgFR5b8KsEK8u/QY7hHg/dpyI8jBEx7Zi78PQgnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sUiMrlzt;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwWNFUW3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2CD8606A339
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 12:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2CD8606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7772C606A32C
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 12:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sUiMrlzt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E67E64E4185D;
-	Thu,  3 Dec 2026 12:07:28 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B40FA604ED;
-	Thu,  3 Dec 2026 12:07:28 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2395E11EA17F1;
-	Thu, 03 Dec 2026 13:07:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796299647; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=6x5uTWVRKeoJFFhQBOeDjmy6nEUYOV1Zek4gbyYMjGc=;
-	b=sUiMrlztNFsWfORKVB1C0tTt4c17U1VCP3b4wDNZ/EVO1eBQT+wCIcnE7AnNCj+Pyx+qfq
-	JEpJBzUyroBfGU6BVMG91q2nnkdMHHkap1IK8tWXl0lhh2QB8EPhj5W+mfpdaX951j4gQn
-	w02twoYKxoicIiCWUr9aBzEqr/XKxIhIjDNpFwdJb/cJtpQ5O5qrfFA2xMIhH2tEvFofcC
-	pUttPayNKwUoolzqxRuPJO8hi/dmWo5bzTrRPeP8R62Hc9gfEVC8HLuCJK8QV47+aGJr21
-	CFNvQvtCIxV9CGqvythaiA/7Ecm/ghSCyz7JuruPy/j5aiUc7qiVFAuI9qRz7A==
-Message-ID: <bf44d08a-85a6-47a3-bfe1-244968c56afc@bootlin.com>
-Date: Thu, 3 Dec 2026 13:07:19 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwWNFUW3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9DB1F00893;
+	Thu,  3 Dec 2026 12:53:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796302424;
+	bh=A5obfewEkXrIsl1Gl83N9y0dunhw8OuZp2tc3XNXvAk=;
+	h=From:To:Cc:Subject:Date;
+	b=TwWNFUW3WqzZ6qPa5E63hnJiRsxveDbvhWdhyu4E6oeEkJjgDGLcTTrafJAJFh3K8
+	 IbNHZkzb6qCljTDEQGIyebg2tk0KPj4pcLJQdajMpUFPZ5N5uXeXMj00rmXinAAkPr
+	 OOa74dhPFqt9R3diddfvr4YmpEQKJ5k7Pvm0W7lI7dNIQnhJl/4AAmvxtLdZn0fcTQ
+	 BmLqN52CjsMBk5HxoGNfZIkGDnLxDhMYInOequx9QOOjiXBh1C9nWG7uoy1uGzuNZi
+	 zcqYdl8p4af8TQJxjmL9KgDklEnCXNO6UkTRIGjv6ZTsjEu7Ifcc+ELLweUHsELCyA
+	 TM/rIA+7c0kRQ==
+From: Philipp Stanner <phasta@kernel.org>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: linux-pci@vger.kernel.org,
+	Philipp Stanner <phasta@kernel.org>
+Subject: [PATCH v2 0/3] PCI: Improve devres documentation
+Date: Thu,  3 Dec 2026 13:53:27 +0100
+Message-ID: <20261203125328.2421736-3-phasta@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,91 +56,30 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
- on resume
-To: arina.kharlamova@mbzuai.ac.ae, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Bjorn Helgaas <bhelgaas@google.com>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Philipp Stanner <phasta@kernel.org>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org
-References: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Changes in v2:
+  - Remove mention of forgotten / non-existent functions.
+  - Improve commit messages
 
-On 12/1/26 20:14, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> intel_eth_pci_resume() calls pcim_enable_device() although the device
-> is enabled in probe and intel_eth_pci_suspend() does not disable it.
-> Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
-> status bit") each call raises the enable count. Since commit
-> f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
-> a pcim_disable_device() devres action. Both pile up with every
-> suspend and resume until the device is unbound. The call does not
-> touch the hardware, because the enable count is already above zero
-> there.
-> 
-> The device stays enabled across suspend, so drop the call.
-> 
-> Fixes: 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled status bit")
-> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Recent discussions and bugs [1, 2] related to my past PCI devres rework
+have revealed that drivers have a hard time understanding the purpose of
+the managed pcim_ API. This series deprecates the most confusing /
+inconsistent functions and adds advice on which functions to use.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Based on master.
 
-Maxime
+[1] https://lore.kernel.org/all/20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae/
+[2] https://lore.kernel.org/netdev/7ca512d133f7a3bcfe00e9b0b2af5fe5f147ad77.camel@mailbox.org/
 
-> ---
-> I found this while checking the other drivers that call
-> pcim_enable_device() again on resume, after the discussion of the t7xx
-> fix:
-> https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
-> 
-> With the help of an AI coding assistant (Claude); I reviewed the
-> analysis and the fix. Not triggered at runtime. Compile-tested only,
-> not tested on hardware.
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c | 6 ------
->  1 file changed, 6 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> index fcd8008545c2..d624f61a35d9 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> @@ -1269,15 +1269,9 @@ static int intel_eth_pci_suspend(struct device *dev, void *bsp_priv)
->  static int intel_eth_pci_resume(struct device *dev, void *bsp_priv)
->  {
->  	struct pci_dev *pdev = to_pci_dev(dev);
-> -	int ret;
->  
->  	pci_restore_state(pdev);
->  	pci_set_power_state(pdev, PCI_D0);
-> -
-> -	ret = pcim_enable_device(pdev);
-> -	if (ret)
-> -		return ret;
-> -
->  	pci_set_master(pdev);
->  
->  	return 0;
-> 
-> ---
-> base-commit: c712df600d056cc35ef7621e43c8e12513bae886
-> change-id: 20261201-s2p-d103-40aa9498b98d
-> 
-> Best regards,
-> --  
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Philipp Stanner (3):
+  PCI: Deprecate public devres reversal functions
+  PCI: Better document pcim_enable_device()
+  PCI: Deprecate pcim_pin_device()
+
+ drivers/pci/devres.c | 30 ++++++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
+
+-- 
+2.56.0
 
