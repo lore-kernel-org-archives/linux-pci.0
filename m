@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310563;
-	b=Hlz0EbmIwW0Zj7kKAGvZg7ydB8bOzTQswZ2UYXvWLk1UdI5bSRnI78CJIXXyG5vRtmOd
-	 E9mDLIk0dhCa08vgQoWxXYwej1KLny5WT70vMMFyS7rw7ilTRgNoGEYfNF4U/PSWIzsJY
-	 STiO5CeqONpIpff+Egb2LCVzppSGIM/Wt1GGe31l2M5HdsSVBMgNEpQxOUtwmb7Zl4I6J
-	 aailPkZM1nR1eutcHudTHW/RKT2zt96dMaNS+DCUhA6bunEkc4mPV4iEtxB+YWL3rCEdL
-	 yLR6uTR5XpwXVa9bv8j+5hK3FDYTHHiyFBpkBiA8un9jSSto/RBIU6XbzhWBj4ikd5Q==
+	t=1796311004;
+	b=brBQOXMPRog6EG+RfTHWddkSFUmN3TpLyw1XmvaGBCUDWRGboIskH3pZrQ1+ijG0jko8
+	 v08RHaHz0Tlh8boppeGXcs7M63pZM8V5Amm9jGgNSTi66NED7C9wjt8vDStGLUlfOmXkA
+	 yoFDBEl0vS75ylVkWFNSd0wAenHKJu4djAWR44umSbP+J22NXuHsIba4Tvbp9ilVIlhdb
+	 /VGtfNZlvX68I8ikVx3B0wAZw/8kZHmgMqOIg5b+cRQZeaJnr8nygRpinQ7y45hgRbqx9
+	 vb8Bz1aBXncdwX3vbxPlraSa34/ygCSsH5j5GzxYPxGZq6ESn92kkXI8Us1F+M3FSGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311004;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ioWZJhlr5xG1GmHdEDwxu04jPI9Ul66ORScaAfujI2U=;
-	b=fcYTI+Gn2SNvIXvnu9qko5oOJ02f6mNo1gIBS3jYwfh5AHW5jexitbn1Q21Vl7OpY9YK
-	 gQBxR+2cQtEh/0VdYsWwkEB07jr5Yce685xsFIhBi9UxAnWmoM/u9HO0FRKRkyGpxdPDi
-	 se4VRIZQfgvVxMXniF4eAzCFU0EdDAZugqYYsqTtl7uIKDZaZC3osp2fZmFfngYQP5OW+
-	 GosO0sHZbGCOuF9ctnSstlNp4w7/Qdti/S9DKZH5OAVkdGm/Gg7L4eEuKOti60cUPN6UZ
-	 qh+v2cw6zwiDFitCPnoF6umhjoT7lXO1MnIRyyLQdslRAJMzPMZfI7hokU5VVDyJ/wg==
+	bh=BzLWJmQQc11I7Eb1JM3DImTnfolO6YSKh0IR/N6w4rU=;
+	b=szLn7+y1CwgEYzDaEIR3H8F40JIOLgUCdcNE9Naa7da1glbOZo0D+SDRzN8TFngDWcQW
+	 ZtXLztEI1JjygNA5QLw86FX2/TUMGoIW7SOxpVSCrDd3XGHj2sca6APTU52Ymq9IgSl4v
+	 P1CFmBTQFqsjYcl1ZaYIg2wB2fm2sOLOuCUfjpUbUkjq/sh4jxFb/3ixcRCuwjJQnRJ9C
+	 2ExTM0ZLcR8uKXH1UB0tdmzJi8IxpR5yy/QlBm+PXz+MMUiyGVs2KuGEwb3+Z/4mTLDGa
+	 A1l03AE2g/DoNJY+3aY58AmYTYkiqjE9adsCikTb4EAn0tnWLiZg1OQfiegaTU9MbiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f68FZEjP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cyFfUV/d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7220606A322
-	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 15:09:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471F5606A32C
+	for <linux-pci@vger.kernel.org>; Thu,  3 Dec 2026 15:16:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f68FZEjP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91D571F00893;
-	Thu,  3 Dec 2026 15:09:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyFfUV/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFDCB1F00893;
+	Thu,  3 Dec 2026 15:16:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310563;
-	bh=ioWZJhlr5xG1GmHdEDwxu04jPI9Ul66ORScaAfujI2U=;
+	s=k20260515; t=1796311003;
+	bh=BzLWJmQQc11I7Eb1JM3DImTnfolO6YSKh0IR/N6w4rU=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=f68FZEjPkQnzlqv0kXbTaHUKrS119vAJ84UfCqjLDCJw9ljCj9BymElYFF3yBMPv5
-	 iC3vdYvIunOpTsy5T5jr0nsqx0ephA5lWeCLDNNpKd4AFesPMWbrwTHb4ce+Euqqdl
-	 6zNjnw+9u8zIQZmZeOoNepfka+CFhfwzkSgSS6PmQ+D48eXfWgrWzVpnjNRM51Za1u
-	 V6EAY3IXqUKN1Y2SrDKY1VToEPBIiZs8WUks3+oFKrgw3trLcGNzETVbdrNAR2+4CK
-	 k47wDA6pHuvtRfWFOR79eIaZAqDoX/zw+YhGX+wsqQhN8KqnrRZ6TVUrdx5+E4EhW9
-	 o17kQuG4szuVQ==
-Message-ID: <sashiko-outbox-248074@kernel.org>
+	b=cyFfUV/dU/Jf3StVRifaHbeElP1ChAvB+oy4sgMg04tTnx73lUn+NT2H7lC/Odl33
+	 HcANTU75Rx/Rb0iDmkBUb/lirmeDB7NZGhOEReFKu+76w9iaL+yxlAD5J6Mvr3Zbv1
+	 5bAiPHZBklaTBd77yoDX9isQg3J8zWlY1EuTCIpQ5whR2DJcSF0bao+sGXciX1tu5U
+	 sxZjArbWY1iZM06HdSGN72Pt65ggpFf1zkQtBNl0XDtH2m3FuWe5fVvMDMzfK/ZJc6
+	 lAWYlEYukjfYNzqls/QHYuDQuLD3Q5oRGMU0Nlqmd49kBKaYDJA4xPcpL5UVBAH4kV
+	 samxDneQb+DWQ==
+Message-ID: <sashiko-outbox-248089@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] x86/PCI: Extend AMD erratum #1146 workaround to
- more root ports
+Subject: Re: [PATCH v3 1/2] x86/PCI: Work around AMD erratum #1146 on Family
+ 17h root ports
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Anthony Pighin" <anthony.pighin@nokia.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261203145647.707695-3-anthony.pighin@nokia.com>
+In-Reply-To: <20261203145647.707695-2-anthony.pighin@nokia.com>
 References: <20261203145647.707695-1-anthony.pighin@nokia.com>
- <20261203145647.707695-3-anthony.pighin@nokia.com>
+ <20261203145647.707695-2-anthony.pighin@nokia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 15:09:23 +0000
+Date: Thu, 03 Dec 2026 15:16:43 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,59 +62,53 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] x86/PCI: quirk_amd_dpc_rp_pio_syserror() lacks CPU gating for
-  0x1483
+- [Low] x86/PCI: blind write and resume log spam in
+  quirk_amd_dpc_rp_pio_syserror()
 --
 
-commit fef7a67559982357ef07371bab8932c87aa84604
+commit 190fbd0bc3523b02566ddeae4186a65e382ced19
 Author: Anthony Pighin <anthony.pighin@nokia.com>
 
-x86/PCI: Extend AMD erratum #1146 workaround to more root ports
+x86/PCI: Work around AMD erratum #1146 on Family 17h root ports
 
-This commit registers quirk_amd_dpc_rp_pio_syserror() as a header and
-early-resume PCI fixup for AMD PCI device ID 0x1483, extending the
-erratum #1146 workaround beyond device ID 0x1453.
+This commit adds a PCI quirk for AMD Family 17h root ports (device ID 0x145=
+3)
+that writes 0x00070707 to PCI_EXP_DPC_RP_PIO_SYSERROR at enumeration and on
+early resume to work around AMD erratum #1146.
 
-Link: https://docs.amd.com/v/u/en-US/56323_PUB_1.03_RG_Rome
+Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
 
 > diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-> index d8ea0e5292aee..be179e81550c7 100644
+> index 795d81c7a4de4..d8ea0e5292aee 100644
 > --- a/arch/x86/pci/fixup.c
 > +++ b/arch/x86/pci/fixup.c
-
+> @@ -1180,3 +1180,27 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
 [ ... ]
-
-> @@ -1204,3 +1207,5 @@ static void quirk_amd_dpc_rp_pio_syserror(struct pc=
-i_dev *dev)
->  }
->  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio=
+> +	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x000707=
+07);
+> +	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escal=
+ation\n");
+> +}
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio=
 _syserror);
->  DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_=
-rp_pio_syserror);
-> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1483, quirk_amd_dpc_rp_pio=
-_syserror);
-> +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1483, quirk_amd_dpc_=
+> +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_=
 rp_pio_syserror);
 
-[Severity: Medium]
-Should the 0x1483 fixup in quirk_amd_dpc_rp_pio_syserror() be gated by
-CPU family and model?
+[Severity: Low]
+Should quirk_amd_dpc_rp_pio_syserror() read PCI_EXP_DPC_RP_PIO_SYSERROR
+before writing it?
 
-Device ID 0x1483 is also used by Family 17h Model 71h and Family 19h
-Models 00h-0Fh and 21h, where Revision Guide 56683 omits erratum #1146.
-If PCI_EXP_DPC_RP_PIO_SYSERROR has standard active-high polarity on
-those parts, writing 0x00070707 enables escalation instead of disabling it.
+The unconditional 32-bit write clears upper reserved bits [31:19] (RsvdP)
+instead of updating only bits [18:0].  Because DECLARE_PCI_FIXUP_RESUME_EAR=
+LY
+runs on every runtime PM and system resume, pci_info() also spams dmesg per
+root port even when the register already has the expected value.
 
-Routine RP PIO errors such as link-down config reads or hot-unplug would
-then trigger System Errors or platform resets, while the quirk logs that
-escalation was disabled.  Reverting this commit later would also drop
-the documented Family 17h Models 30h-3Fh workaround.
-
-Gating 0x1483 with boot_cpu_data or x86_match_cpu() inside
-quirk_amd_dpc_rp_pio_syserror() to restrict it to confirmed affected
-models (Family 17h Models 30h-3Fh) would avoid regressing unaffected
-hardware until its register polarity is confirmed.
+Reading the register first, returning early when bits [18:0] are already
+0x00070707, and doing a read-modify-write on bits [18:0] (or using
+pci_info_once()) would preserve the reserved bits and avoid repeated resume
+logging.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203145647.7076=
-95-1-anthony.pighin@nokia.com?part=3D2
+95-1-anthony.pighin@nokia.com?part=3D1
