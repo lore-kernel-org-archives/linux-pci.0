@@ -1,85 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796426568;
-	b=21o0CEcdiNleGvdVMYbZH3kolmLj274LUnQJsixLRP1yuDiRr+L9vnOVCjB76sNJ5B1M
-	 t9PjqTJ66VQqNiAS56ynqEwN89ufwjTLDI+ITRAWn5o4WweMdP6pQFPGx0IzzR3tRF0SL
-	 sdgaWeaSLeeP76lZTJRdy+qJ9nzuEGQlEKMQKyeDwFiTz6WjuXk5aEhqG36eZvGZfl/3l
-	 6b4joRwKKG6AIRC8WnjYcFEjkNThqBLSs5Tfwu5Zrk5k1GD8BIhESf6W2VRySUmIyJJSw
-	 s0MjtJOkgYUGMstUZZEYn5U7uJ7nW/nX0dYQq3ATsnLh5fucwM92M7JCanhilDCyL6g==
+	t=1796426947;
+	b=nx5UJnrWJKxKjQP05fgQMQ8MXIoYRKB0NYwynCSd2TY6YSH52p6AabgRBonaKJzBDG9G
+	 nHl4Fim2+wIDz4gV3R2GW/QgQOx8xP3MAzFz4lJFH1ms2mVlZn8TMWcwB4MwsYS7itOm7
+	 Q1dBBifnzibUjKwrDoxP++zUM/01sydwIydTogZsXPd3/EDCe4SZqItyqiB4QwdFLN6e1
+	 bsOjiiIndh7KpV5SGGqyyT7XkFYJGc1ehkL/0FPRYuHns4hh4Pz1Bi+lumT8zUItj1S9K
+	 DaJ2MJzZL0ThM9VKkrQLxi3uNeoGhD99bbeqK6tyPpKaW83smWFj7wIC7CddXs7Uzrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796426568;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
-	bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
-	b=L0WVwpI0tr5LYTsMqyRZDAfh11rv6PKfOxa3Th/QT7hKK1fwo8fa0Uqwa8ZoX5/NAeYC
-	 1OL9dVf+gpBUxb+RPgmUkZ5lkhAFwGNIwEfTqAZDK5zHJGdoTsEy6Xdk+KABhXl34KuwR
-	 1oF6cmNdj91BNhCp9eH0cxzS9FOVwVgsww+Ll3uqOHaDlkDCxo/8yfUw84YvjSo2yiIL8
-	 c0K4h/agS4nVuu6H6dnmbVevjvX3VkXGaU0Fm3UKSelIdyLOD3AxQyySCZTfkVBkGhNmo
-	 Is0HovO5CdoqfePDnha2ZKXTXF++lG9T1nmlQ3ZmVW9dfTTXlxpfZQ8er4qF7ICK+tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426947;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=jKc8XMPTflGTD9CBXxANX+mo3DPURxZd3c6BGfeJA64=;
+	b=P//cgRCUHbW7pyEC3zBCdyb4bwQqLhxlPXxTsZHExLlksUxbVAgRL/XSFXqnvpnY8bWZ
+	 SNbiPihe9Gtxkqh+JyGxOPtGBWoeq90UKl1lqbqzUgBZmtAcrvbhK7MGA8istkYLzHclL
+	 EEuJQO3WFJ4QP3EjbdLJxQGDQKR5CUWz0fFTzsNpIwfiQBljI6gVgZWbO67rusp2F7MZQ
+	 LCy+Wi83hvst/GUY3GJpnT9niWLvrQKpc4QM76/RghoChZbtsj/JLK6tfYprFTscJ7dzF
+	 XJYeCVZ/b7ZhwL0/WwM1QgPTvUSu4L8Hr1RGWW1m5wUKSVb2e2rypPcCtWgnilqqNgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mKUcmb98;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnLceh5Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E89606A32C
-	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 23:22:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E89606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE92606A32C;
+	Fri,  4 Dec 2026 23:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mKUcmb98
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a07078200fso897441b3a.2
-        for <linux-pci@vger.kernel.org>; Fri, 04 Dec 2026 15:22:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796426567; x=1797031367; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
-        b=mKUcmb98a8j0WA2Q5tcJMvfY5GvvwqbV0RJNJETwj6rRJsa0pLQKQoJhXq8BUbGKoJ
-         9T26FsKREDXJ9XOmDd7V4C1K1V/y69899t0z7osJqXkJaEVzvhMtbHcOaYQr9dq9+XpH
-         BZeE/bUhiPFm1Fqvi3n0F7qMXqTIkL6sJgqLEe95EVtF2HOjsX7UwIPHYwN6kxT+PGQM
-         5OgGIzuqZDUbd5b832feGr2mwAc4fZ8hS7lgAxL5E0l6uIdpnZYmxHogNC3MfluNquPh
-         mSvWaAD1M2GT6dOyDDO/1yjaXQ5UhTpE1rndnNYEUqxNT05p77Fxyhrr93sYRNyZkcFK
-         eOhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796426567; x=1797031367;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=egEB4tqKAmYu1OVv3TLkXydv5XcabfSGoUbOmkXHZ48=;
-        b=Y4qUSt0px0HBMIEyxd9xSgIUchgsvKtSimCiZQ/Vj30hBB/woHoOJ64aExaXXvCFb0
-         iDFX8oIDYua7Dob5VgrImjJ0WhTrwmTQTqUMMHGDZg70b3kcvJwiPNPTBxGxAXodgv6o
-         9WywG5k0eE2sIFRafRQ7bKmxaAWBIwYTBh7QARwnMSDEEivCj0lHX/v8XibhivHv6Qrm
-         Jois6mD9PtazoVKwnrlYGxj94Xm1ZhanpZ7hhbKfLdIPzV7ZvjiuLKlXjKtcL6MzMk00
-         I7lVsv7QLGD+sNjXvQ1IXBApzLBzQdWTPOm3ClpR4WvpA1ypg/gh2izj8GfE5iWN9qtx
-         e1ZA==
-X-Forwarded-Encrypted: i=1; AL+hErGmzgTPuNcfnR/HthIpvDHNFBrZW9wQTA1OufHqQ5xpbqiOkAeTdJL6X4LAu05WscLVrRBTU3IQP+c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyfcpWKwi27YkuF1xRD/3xfQ+IzfQdBhpY6lX8F2orJowXiHZY
-	ZxNlbUyzJq4oVBaIvVvdWWBUzusZwFvy7H4/Q8lZNEa9nJ4tPNkY06+GofDtcHLf/w==
-X-Gm-Gg: AZFdTZdR4/NDqk9u2Id0NW+xhX8kTEoJGJ7tF19uViU13+BTXqwFRr9VlcAMJY5T/kF
-	n4lQ7MWH1wbOjUz1IJlZaUytgnOBFzRNW881R6Bf26zo48VABeuVUi9HSQbELBSJG14Wz8LD/cb
-	x5uO+URY+uq3eR3JTEkSDY9BAfj7CFLRFcOFy95d6adhabLMT01hVjE9A6cSiFwOU1KsNglenmN
-	1JS6AT6Eq1pd79kUILdRN3py1ULaBiTS9KcUmKUhf+QyGJ6QnRe5zkAHqDMGEjvm6XJRd/ia4sF
-	7nicpbe/oIOtz78SIEmii8l9X00MQWZVeIzIixxNJapmfdyBZINVbdZ7J8ZIbhlvlYyo7jucfMb
-	L22pDxasFYgP4XqU1GV8+h57JKEKR6/n5UD+d26b0aWNXzzUFM8qjegevuVQsz3Ce6JDQSIqvWA
-	jDhnq+HbmA2GB4zTRrXN7mC6kwAC1N1fVZdzP5fFsAgIgyJlu+woA1zW+pL+pWZsKtPtLZKbPeV
-	sxFiPPb0nGp4NQEKSuF9BSym2v2mRrJF2FKWKIlUR53pQ1G4rQXxhY2DdLaTLW2w7F8BT8gaJsg
-	c2aawHyZgclGM+kHzzNl+6aH0z7z3yixN3L9VoHukZUcb3hGn7udyi/inNEXWCU5dDs8MSv+qB1
-	VwvR/xW84xA==
-X-Received: by 2002:a17:90b:2d81:b0:3b5:35eb:5ea4 with SMTP id 98e67ed59e1d1-3b5e06a6759mr2859429a91.55.1796426567083;
-        Fri, 04 Dec 2026 15:22:47 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm651056a91.2.2026.12.04.15.22.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 15:22:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnLceh5Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ED331F00936;
+	Fri,  4 Dec 2026 23:28:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796426947;
+	bh=jKc8XMPTflGTD9CBXxANX+mo3DPURxZd3c6BGfeJA64=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=cnLceh5Q7C0X68PxEPZc21lR8AwfGkYEI2SKeY4/tceAO0E+813t80xJPQ0LXoCC6
+	 RJgamqifv6iV9twiPvccHNm/GDUoUbNcrtk2rVYxvgIIo96iNyWrV8W/wMvbpscPx+
+	 MDHSJLcoVQqZO+fnZrLivNnLFnu8AaGtmTzjo3KH1rcvc0I6T73O4AWGOd1PJh7VGo
+	 8fy/JFjQpLczemVoN8W7NB6p69hx9FSvMo52x0RFFKBTc8CrqJEjQCTaT3URhIMr3R
+	 P0lyTSFsiCmqO7C4dPY9Ll3YLYBiKvdgAMRIfSL2g/pJ19T7RPqsCjj2I6GjLZhfV9
+	 o6EUKVl276wjw==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -91,89 +51,50 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 15:22:45 -0800
-Message-Id: <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
- capability registers
-From: "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-3-dmatlack@google.com> <axL-e_DkBm68Osg4@wunner.de>
-In-Reply-To: <axL-e_DkBm68Osg4@wunner.de>
+Date: Sat, 05 Dec 2026 00:28:56 +0100
+Message-Id: <DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Manish Honap"
+ <mhonap@nvidia.com>
+To: "Alex Williamson" <alex@shazbot.org>
+References: <20261204144900.286240-1-xinmengs@nvidia.com>
+ <20261204144900.286240-3-xinmengs@nvidia.com>
+ <20261204161200.59447621@shazbot.org>
+In-Reply-To: <20261204161200.59447621@shazbot.org>
 
-On Fri Dec 4, 2026 at 9:55 AM PST, Lukas Wunner wrote:
-> On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
->> The store holds capability registers only. The configuration space heade=
-r
->> continues to be saved in pci_dev.saved_config_space, which is embedded i=
-n
->> struct pci_dev so that saving it cannot fail.
->
-> I'd prefer moving saved_config_space to the new store as well
-> for consistency and simplicity.  As an optional optimization,
-> the saved-caps library could skip the hweight and test_bit
-> operations for the lowest 16 dwords.
+On Sat Dec 5, 2026 at 12:12 AM CET, Alex Williamson wrote:
+> Why do we require VFIO_PCI_CORE is builtin?  This is not really an
+> acceptable requirement.
 
-Agreed, I'll do both in v3 (more details in my reply to your other email
-on this patch).
->
->> +/*
->> + * Return the slot holding the value saved for the DWORD containing @of=
-f, or
->> + * NULL if there is nowhere to save it. Reservations that do not fit in=
- the
->> + * device's configuration space and a failure to allocate the values we=
-re
->> + * reported during setup, so return NULL quietly for those. Reaching an=
-y other
->> + * register that was not reserved is a kernel bug.
->> + */
->> +static u32 *pci_saved_cap_slot(struct pci_dev *dev, unsigned int off)
->
-> Documentation should be kerneldoc-formatted so that it's recognized
-> by cross referencers such as elixir.
+This requirement does not come from the driver, but from the VFIO Rust core
+code. It is an existing build system limitation that exists for all subsyst=
+ems
+that have Rust code in the kernel.
 
-Will do.
+> Note Uwe's series[2].  If this makes v7.5, there will need to be some
+> post integration work to add support_driver_override during the rc
+> cycle.
 
-> The "slot" terminology is a little unfortunate as it sounds as if
-> there's a connection with struct pci_slot.=20
+Indeed, this is on my radar; I already have a corresponding PCI patch prepa=
+red
+for this.
 
-Yes, good point. I'll swap "slot" with "ptr" in the next version.
-
->> +/**
->> + * pci_write_saved_cap_word - change the saved value of a 16-bit regist=
-er
->> + * @dev: the PCI device
->> + * @off: offset of the register in configuration space
->> + * @val: value to save
->> + */
->> +void pci_write_saved_cap_word(struct pci_dev *dev, unsigned int off, u1=
-6 val)
->
-> Another naming issue:  "write" sounds like something is written to
-> config space.  You're actually updating the saved config store.
->
-> Same for pci_read_saved_cap_word().  Maybe "store" / "retrieve"?
-
-How about get/set?
-
-I'd like to avoid "retrieve" since patch 17 already uses it for Live
-Update, where it means something else
-(pci_liveupdate_retrieve_saved_state()).
-
-> Aside from the issues mentioned, this looks pretty good!
-
-Thanks for the review!
+Thanks,
+Danilo
