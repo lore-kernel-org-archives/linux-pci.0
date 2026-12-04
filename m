@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424704;
-	b=wqueviRQicXH+R7z3zoLG/rH56LdSiDl173xMyoH9HziaB6yrd8H5nED4S3uB8c12xD5
-	 p1BvlydR1oKKQ22VpWCf0cfuTcuTPn1sZFHkuPJwOD3sv1W+asvIE6ffbytzi0LYRkfYD
-	 Cn28XVfVIXY8CDQSmPHs7wJdHySbhaFiMet/J28yigAicR+7ltxxTRqCx01VlA0IRbbJh
-	 8FW+faFY6246eyx0sQJMFzaGw53cQQb2ONvdvlvNCEWRBWU0M6ujh1jo/d21F72ZReKlZ
-	 xYsc5zy/Ti7KGvLYb28/d6sR9OUhGunsXeexbBpmOjN5lbJHaGu31XuyhO10S62Tj+A==
+	t=1796424790;
+	b=LxRxkNa8clX52kRNYpExxhgTwfyhtMe0usmShtOw66+BUOJHey1UfnbiEqd0MO/X4fSP
+	 jWv0dpoyxQ9Ft4fyW+/bkaiwudyGEcLELREu0B48n0CK1k99efdZDvlNhyqeMlOeXYlxC
+	 BImJM7VT2//AvkPoHYedJaF1w+XIdDWUnodTp7FlTxTll2QjDkZxjr5rxWm2cuPhmeXK5
+	 TyXW6svXT67Hy9UoYEgqxRD/AcOv0Nr98Z6M/A0Rd274vzTDgbDmqLQgNp61rLYOdOX4E
+	 EVvMqPvSUJ9j9uZiKUPfYWNf7FhVQCiLQ+/nWY5QfTiisbYCS8TzuVSqjXO/107+ZQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424704;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6oWKCNu3oIANBB7HvClEniEILI4/OvXWvEq4WxnxygU=;
-	b=zKgB/MlG936sa+ACl5QW+gNRelaUAaPoje6YoJbWUtNIosq8PdPeeUDXOaa336ZMQHgq
-	 XyQ5RprnUA6XRri8j23K0E9hB0MQLZ7wPGmzkArRMlMymlV8zvnHm/wLj1e4i+3Q2kqeq
-	 fhaS5Bfp+1P4CVo9yZu2/kQUq0gvCzHhdNjA/idIbKGCiTNsO+yBRj1PJ2T92puoAxLAQ
-	 qYWY4NSgvRBoUtCP/ct88c6xRQEJpr9Lv06IxAJ7G2g0X6jNqNGzFeSBG4vE5zgRHk2v8
-	 sE7s0DNQZYDYPKNK1rmhOBd/Z0ggmBk5LlSZcLNQG2154u1lIlA4mf4Bf3P83fKeq+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+	b=POuVFzBx04HLS/gWQPpzDtmeQNMk6AFDPU0J/vhGOPJ4A2biUVUe48FZRG8TgVaD4nFU
+	 pRB6gnH9mREcpzMS3q5Yt4iGPZvnD/JbDN6siLPXJVzto7EXwggukTR8b7Rh2KUR5+oRO
+	 ZqyDTpoHlDEQoHChEOEVOVsQn7l2bHIoRmyjtUPeEly1l8/+9havusvUbZY7v8jri7ozk
+	 gxzXaJnHXvLQMYeIVuY3uZjolOLV2eK1AE85qlxIsnmg1AZUqvfLPc3hDYAiYo2NsGQuc
+	 dHK6jHCw52R0vZIe+cVdYQ7GYvxGzp1gCUw4Tq8zBG2aMw7T2etzOwnufegZkI2evvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JO9br+gL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=exUXWCN1;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C96D606A32C;
-	Fri,  4 Dec 2026 22:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432CA606A32D
+	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 22:53:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432CA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JO9br+gL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512C91F00936;
-	Fri,  4 Dec 2026 22:51:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424703;
-	bh=6oWKCNu3oIANBB7HvClEniEILI4/OvXWvEq4WxnxygU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JO9br+gLe/1rO9/0dt1IsG3CblCHUurNY+sWdo5Z259UVML3IMzqIGmktGZ7h63Pf
-	 8lSg77x3PgM6fV6MKKhiQGFNX7Hvu4n/P9m49SForcX+Bv5t6fSF1kU6VmfEGR4XQi
-	 FFcKSrPAaDCOts2HK/3JmQV2qEvzp6DN0oqd+i8K+afc9Ra4HHaT+OhdKIPQpHMlsu
-	 SNaOsz25dvnloIS0FrGfCnpaOj7PO9upioBk5cxMhHOPF8ND2O2ANgL8GKZiS7if7Y
-	 DqD4uL3avPpC//9DZPR/BMywe8XBMB6VJrcXCkpmvY4AybpgRKSq31Q3g0cLVh+B97
-	 5blLDQhB3NUIQ==
-Message-ID: <sashiko-outbox-250784@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/6] PCI: cs7542: Add CS7542 PCIe host support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261205-b4-cs7542-pcie-v4-5-6d0101b281b4@gmail.com>
-References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
- <20261205-b4-cs7542-pcie-v4-5-6d0101b281b4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:51:42 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=exUXWCN1
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce103a1cf0eso1074631a12.0
+        for <linux-pci@vger.kernel.org>; Fri, 04 Dec 2026 14:53:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796424789; x=1797029589; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+        b=exUXWCN196BZaNdvDE50JMQo3pbCN0TRbbd6Vf6utBlBwse4IzdublAKdaIlT5PKqV
+         0eJ7FeRr1wBlbzjC9amGGzALOtW0vvBB86zVlaUHtk0aLFyxbbUO9P9LUzm7YalM3AYa
+         Q8x3kyqWHjExUTXf0uIPfkY2lFIqffHboohgfrfVM+xzp9lOnAyxRMwW6crjZNk14lHV
+         7wZ56ndn0mLnBEsi9bUlQophcic9ULx3AlYLeKLBuubgrYq4QWk0KzpC4rwxHNs9NVEH
+         VwMDE2bVqsZ4HoT04IDbUJfKe58KmXA56VpscPVAad2+6xUCE3HTRmS1K+eVm5/Zv8cC
+         JHEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796424789; x=1797029589;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pRZuSFpXJJ9he3koxBOj9dbMkJVnVk3ICuuYyN5bAXc=;
+        b=HFLUJKidjTHVD8oUxQmB3pll2SWcGPGh6SPdwqJeysmw20BPMoO+DtBMl7W2x1A1Xg
+         kUtD4UxS+NvsgBH2hJLkg5MdfI/9LZy2i9GfUiW0JymsqDSz+lVFiG0SyFKJ0tNCASpa
+         St61y9NXSN6a/g9IHWOMg6PL95CXXfvUCfBjuETNQW6voRQNHcR2IynGqKnB0+f43/v/
+         qnXGefJAAzWUUfW7UjaFrBovtdvNgL1kmyo9meq7ClDeczRBWFbQXltfeOPaQwwx2b0N
+         e6l+Sg8GprCQKNzcwfuLHLA1Z+9HBnwQlFVV9AFfAB+ptgLsVyjVJ7+bzZAtTD+tMZnJ
+         n4Rw==
+X-Forwarded-Encrypted: i=1; AL+hErEhVGreO6GZop21D6EEs1+UeD8FOUiiEuf4Tr4+HlD6XKDnQrR0if9FwxV6eEbJN/OFki+BaTHaxBY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9uGGSpQjIe+fWQlQ6ugZ46edke+vrkIGhqZOwwYScS7DGy0NmX
+	bTpWavnQgdrBXcYfeS6qibfYbR1+NGI1BreYM+Pb6jdSCsTkhhOEfAABDNPtNAvUsA==
+X-Gm-Gg: AZFdTZeB5NhpbVsdz7EgPIHXSaqVfwxbuZMP0VM3i9PKUamVKZKWdpYjIqGq8HkphI2
+	01Ta1/kAIOcmzefvUd2v3foIb2kKZM/1kbeCT6ulTw/BEP3Kjf3mvhj2JfxY4GQufVLuKsSvt4y
+	fnplq7Tpikm36zHY7tVkHzotYm0zHKpIjGz7z2Qx/fGgAatow2eFQS+wLeq7BL8QtCqGwlu18fV
+	98msXr0y2XYEdxUpbcxhZMmD0ISGQ9g/Yd6ZM14/5OUcIFxwDzkWIodNPG+PXbb1w58NvjgJrRy
+	Am5wQfjyOC+7zkD4y8AOKLh3pemATH/GFYhCcNVMWS8zVPHgjMilqySr8gIWiBzy7rhP2t6koRk
+	Cd48KMKh3ITyF/ALEzNPMiAKvCKJjLu+ZN8P0EwPpdeN4bKxzS9llXI9yk+f8KgugPkVI/AGRqZ
+	2Wj4IGpxdTyuOWeBz4yzOvJXumlZDdvqTkigV6xxYjV1AsPsDiku0DTZA6bMTsfPgmK05Q7mYGx
+	z4yMl3j2065TGijFhpW9Lm4CBG6TK2CZeWQKRo+1bI7/uJv0C+OYvXCgbOekQIC8b0qq/FvpB3R
+	ofvH3C2esib3gzmYmZp87+7ZMty8vhQk4heFTW+Nb3Ag4uTZaFlyVzi+yGBxvl8mJueSDEDhcZC
+	ubs1TWqMOofk=
+X-Received: by 2002:a05:6a20:c998:b0:3e2:8114:12e3 with SMTP id adf61e73a8af0-41562226d3emr3907597637.41.1796424788923;
+        Fri, 04 Dec 2026 14:53:08 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12358ee24sm2073148a12.11.2026.12.04.14.53.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 14:53:08 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,355 +88,77 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 14:53:07 -0800
+Message-Id: <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
+Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
+ <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
+ Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
+ "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
+ <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
+ <vipinsh@google.com>
+Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
+ device setup
+From: "David Matlack" <dmatlack@google.com>
+To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
+X-Mailer: aerc 0.21.0
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-2-dmatlack@google.com> <axKnTqO7TXbMx43H@wunner.de>
+In-Reply-To: <axKnTqO7TXbMx43H@wunner.de>
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] PCI: cs7542: Root Port MSI enable deferred until after endpoint
-  probe
-- [High] PCI: cs7542: cortina_pcie_intx_map() registers
-  handle_simple_irq() for INTx
-- [Medium] PCI: cs7542: cortina_pcie_shutdown() races with
-  cortina_pcie_reset_root_port()
-- [Medium] PCI: cs7542: INT_LINK_DOWN enabled before initial link
-  training in probe
-- [Medium] PCI: cs7542: cortina_pcie_host_init() ignores
-  pp->ecam_enabled
-- [Medium] PCI: cs7542: blocking DBI before pci_bus_set_ops() stalls
-  pci_lock 45 ms
-- [Low] PCI: cs7542: INT_LINK_DOWN remains unmasked when
-  dw_pcie_stop_link() runs
-- [Low] PCI: cs7542: own config ops bypass slot check at offsets >=3D
-  0x200
-- [Low] PCI: cs7542: cortina_pcie_reset_root_port() unmasks IRQs before
-  clearing resetting
-- [Low] PCI: cs7542: cortina_pcie_reset_root_port() mixes guard(mutex)
-  and goto
-- [Low] PCI: dwc: stray extra blank line before endmenu in Kconfig
---
+On Fri Dec 4, 2026 at 3:43 AM PST, Lukas Wunner wrote:
+> On Fri, Nov 06, 2026 at 12:42:02AM +0000, David Matlack wrote:
+>> Allocate the DPC capability's save buffer in pci_dpc_init() rather than
+>> in dpc_probe(), and report an allocation failure, which dpc_probe()
+>> ignored.
+>
+> Good catch, could you amend dpc_probe() to handle the allocation failure?
 
-commit cd74c745d5af7edb29d42308afe716ec1276fe81
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+As you pointed out in your follow-up, a failure there only means DPC
+Control isn't saved and restored, and the per-capability buffers go away
+later in the series anyway. So I'll leave dpc_probe() as is in the next
+version.
 
-PCI: cs7542: Add CS7542 PCIe host support
+>> dpc_probe() runs when the portdrv DPC service binds to a port, which is
+>> long after the device has been added, and does not happen at all if the
+>> service is not enabled. Until then pci_save_dpc_state() silently saves
+>> nothing, so a reset in that window loses the DPC Control register.
+>
+> That shouldn't hurt.  I think the expectation is that until the
+> DPC port service driver binds, the DPC Extended Capability is in
+> power-on reset state and it's not managed by the kernel.  So the
+> kernel doesn't have to care about restoring it.
+>
+> Moreover according to PCI Firmware Spec r3.3 table 4-6 bit 7,
+> the kernel is not supposed to modify the DPC Extended Capability
+> unless it has been granted control by platform firmware.
+> It seems this is violated by moving the allocation to pci_dpc_init().
 
-This commit adds the DesignWare PCIe host controller driver for Cortina
-Systems CS7542 SoCs, including shared INTx/MSI interrupt dispatch,
-DBI/configuration-space filtering, and custom Root Port reset handling.
+You're right, thanks for catching this. I missed that the existence of
+the save buffer was also what kept the kernel from touching DPC Control
+when firmware hasn't granted control. With this patch, and through the
+rest of the series, pci_restore_dpc_state() writes DPC Control on every
+port with a DPC capability.
 
-> diff --git a/drivers/pci/controller/dwc/Kconfig b/drivers/pci/controller/=
-dwc/Kconfig
-> index 0a0d56fcf0ac9..a9b4898017706 100644
-> --- a/drivers/pci/controller/dwc/Kconfig
-> +++ b/drivers/pci/controller/dwc/Kconfig
+> So my impression is that this patch isn't needed
 
-[ ... ]
+Yeah. I'll drop this patch in v3.
 
-> @@ -577,4 +588,5 @@ config PCIE_ULTRARISC
->  	  By default, this symbol is enabled when ARCH_ULTRARISC is active,
->  	  requiring no further configuration on that platform.
-> =20
-> +
->  endmenu
+My plan is to keep reserving DPC Control in pci_dpc_init() and have
+pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
+flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
+behavior of restoring DPC Control only after the DPC service has bound
+to the port.
 
-[Severity: Low]
-This isn't a bug, but this adds an unrelated blank line before endmenu.
-
-[ ... ]
-
-> diff --git a/drivers/pci/controller/dwc/pcie-cs7542.c b/drivers/pci/contr=
-oller/dwc/pcie-cs7542.c
-> new file mode 100644
-> index 0000000000000..4be7a99f006d0
-> --- /dev/null
-> +++ b/drivers/pci/controller/dwc/pcie-cs7542.c
-
-[ ... ]
-
-> +static void cortina_pcie_stop_link(struct dw_pcie *pci)
-> +{
-> +	struct cortina_pcie *cp =3D to_cortina_pcie(pci);
-> +	u32 value =3D readl(cp->app + APP_CORE_CONFIG);
-> +
-> +	writel(value & ~CORE_CFG_LTSSM_EN, cp->app + APP_CORE_CONFIG);
-> +}
-
-[Severity: Low]
-Can cortina_pcie_stop_link() trigger a spurious INT_LINK_DOWN interrupt
-during driver removal or probe error unwind?
-
-dw_pcie_host_deinit() and the err_stop_link path of dw_pcie_host_init()
-call dw_pcie_stop_link() before pp->ops->deinit() runs
-cortina_pcie_quiesce().  Because INT_LINK_DOWN is still unmasked and
-cp->resetting is false, cortina_pcie_irq_handler() logs a spurious
-link-lost warning and latches cp->link_lost before dw_pcie_edma_remove().
-
-[ ... ]
-
-> +static struct irq_chip cortina_intx_chip =3D {
-> +	.name		=3D "cortina-INTx",
-> +	.irq_mask	=3D cortina_intx_mask,
-> +	.irq_unmask	=3D cortina_intx_unmask,
-> +};
-> +
-> +static int cortina_pcie_intx_map(struct irq_domain *domain, unsigned int=
- irq,
-> +				 irq_hw_number_t hwirq)
-> +{
-> +	irq_set_chip_and_handler(irq, &cortina_intx_chip, handle_simple_irq);
-> +	irq_set_chip_data(irq, domain->host_data);
-> +	return 0;
-> +}
-
-[Severity: High]
-Should cortina_pcie_intx_map() register handle_level_irq() instead of
-handle_simple_irq()?
-
-cortina_intx_chip provides hardware irq_mask and irq_unmask callbacks
-without irq_disable or IRQCHIP_ONESHOT_SAFE, and cortina_pcie_irq_handler()
-does not mask APP_INT_ENABLE before dispatching.  Unlike handle_level_irq(),
-handle_simple_irq() never calls mask_ack_irq() or mask_irq().
-
-For IRQF_ONESHOT threaded handlers (or any PCI INTx handler under
-threadirqs or CONFIG_PREEMPT_RT), INT_INTX_ASSERT remains unmasked in
-APP_INT_ENABLE while the handler thread runs, allowing an interrupt storm
-or re-entry on shared INTx lines.  It also breaks lazy disable_irq(),
-because handle_simple_irq() returns without masking hardware when an INTx
-arrives while disabled.
-
-[ ... ]
-
-> +	if (cp->link_lost || cp->resetting) {
-> +		ret =3D PCIBIOS_DEVICE_NOT_FOUND;
-> +	} else if (where >=3D RC_CFG_LIMIT || size > RC_CFG_LIMIT - where) {
-> +		*val =3D 0;
-> +		ret =3D PCIBIOS_SUCCESSFUL;
-> +	} else {
-> +		ret =3D pci_generic_config_read(bus, devfn, where, size, val);
-> +	}
-
-[ ... ]
-
-> +	if (cp->link_lost || cp->resetting)
-> +		ret =3D PCIBIOS_DEVICE_NOT_FOUND;
-> +	else if (where >=3D RC_CFG_LIMIT || size > RC_CFG_LIMIT - where)
-> +		ret =3D PCIBIOS_SUCCESSFUL;
-> +	else
-> +		ret =3D pci_generic_config_write(bus, devfn, where, size, val);
-
-[Severity: Low]
-Do cortina_pcie_rd_own_conf() and cortina_pcie_wr_own_conf() bypass the
-PCI_SLOT(devfn) > 0 check for offsets at or above RC_CFG_LIMIT?
-
-Slot validation only happens inside dw_pcie_own_conf_map_bus().  Checking
-RC_CFG_LIMIT first causes config reads to absent root-bus slots at offsets
->=3D 0x200 to return 0 and PCIBIOS_SUCCESSFUL (and writes to return
-PCIBIOS_SUCCESSFUL) instead of PCIBIOS_DEVICE_NOT_FOUND.
-
-[ ... ]
-
-> +static int cortina_pcie_reset_root_port(struct pci_host_bridge *bridge,
-> +					struct pci_dev *root)
-> +{
-> +	struct dw_pcie_rp *pp =3D bridge->bus->sysdata;
-> +	struct dw_pcie *pci =3D to_dw_pcie_from_pp(pp);
-> +	struct cortina_pcie *cp =3D to_cortina_pcie(pci);
-> +	struct pci_ops *saved_ops;
-> +	unsigned long flags;
-> +	u32 mask, status;
-> +	u16 control;
-> +	int ret;
-> +
-> +	guard(mutex)(&cp->reset_lock);
-
-[Severity: Low]
-This isn't a bug, but cortina_pcie_reset_root_port() mixes scope-based
-guard(mutex) with goto finish error unwinding in the same function.  Using
-mutex_lock()/mutex_unlock() or converting the cleanup avoids mixing the two
-styles.
-
-[ ... ]
-
-> +	WRITE_ONCE(cp->resetting, true);
-> +	cp->dbi_blocked =3D true;
-> +	mask =3D readl(cp->app + APP_INT_ENABLE) & ~INT_INTX_ASSERT_MASK;
-> +	writel(0, cp->app + APP_INT_ENABLE);
-> +	readl(cp->app + APP_INT_ENABLE);
-> +	raw_spin_unlock_irqrestore(&cp->lock, flags);
-> +
-> +	synchronize_irq(cp->irq);
-> +	/* Drain in-flight PCI config access before resetting the DBI aperture.=
- */
-> +	saved_ops =3D pci_bus_set_ops(root->bus, &cortina_reset_pci_ops);
-
-[Severity: Medium]
-Can setting cp->dbi_blocked before pci_bus_set_ops() stall global pci_lock
-for 45 ms with interrupts disabled?
-
-On ARM, PCI config accesses take raw_spin_lock_irqsave(&pci_lock).  A
-concurrent downstream config reader such as current_link_speed_show() does
-not check dev->block_cfg_access and can race with reset entry:
-
-CPU0                                  CPU1
-                                      pci_bus_read_config_word()
-                                        lock(&pci_lock)
-                                        dw_pcie_other_conf_map_bus()
-                                          dw_pcie_link_up() -> true
-cortina_pcie_reset_root_port()
-  cp->resetting =3D true
-  cp->dbi_blocked =3D true
-  pci_bus_set_ops()
-    lock(&pci_lock)  <-- spins 45 ms
-                                          dw_pcie_prog_outbound_atu()
-                                            mdelay(9) x 5  <-- DBI returns 0
-
-Because cortina_pcie_read_dbi() returns 0 while cp->dbi_blocked is set,
-dw_pcie_prog_outbound_atu() busy-waits 45 ms under pci_lock while CPU0
-spins waiting for it.  Setting cp->dbi_blocked only after synchronize_irq()
-and pci_bus_set_ops() return avoids blocking in-flight config accesses.
-
-[ ... ]
-
-> +finish:
-> +	pci_bus_set_ops(root->bus, saved_ops);
-> +	raw_spin_lock_irqsave(&cp->lock, flags);
-> +	if (!ret) {
-> +		writel(INT_LINK_DOWN | INT_LINK_UP, cp->app + APP_INT_STATUS);
-> +		if (cp->link_lost ||
-> +		    !(readl(cp->app + APP_PM_STATUS) & APP_LINK_ACTIVE))
-> +			ret =3D -ENOLINK;
-> +	}
-> +	if (ret)
-> +		WRITE_ONCE(cp->link_lost, true);
-> +	else
-> +		writel(mask | cp->intx_enabled, cp->app + APP_INT_ENABLE);
-> +	cp->dbi_blocked =3D false;
-> +	WRITE_ONCE(cp->resetting, false);
-> +	raw_spin_unlock_irqrestore(&cp->lock, flags);
-
-[Severity: Low]
-Can unmasking APP_INT_ENABLE before clearing cp->resetting cause an INTx
-handler on another CPU to fail downstream config accesses?
-
-CPU0                                  CPU1
-writel(..., cp->app + APP_INT_ENABLE)
-                                      cortina_pcie_irq_handler()
-                                        generic_handle_domain_irq()
-                                          ...
-                                            cortina_pcie_link_up()
-                                              READ_ONCE(cp->resetting)
-                                                <-- sees true, fails config
-WRITE_ONCE(cp->resetting, false)
-
-INTx dispatch runs without cp->lock, and cortina_pcie_link_up() reads
-cp->resetting locklessly.  Clearing cp->dbi_blocked and cp->resetting
-before writing APP_INT_ENABLE prevents this window.
-
-[ ... ]
-
-> +static int cortina_pcie_host_init(struct dw_pcie_rp *pp)
-> +{
-> +	pp->bridge->ops =3D &cortina_own_pci_ops;
-> +	pp->keep_rp_msi_en =3D true;
-> +	pp->bridge->reset_root_port =3D cortina_pcie_reset_root_port;
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does cortina_pcie_host_init() cause type confusion on bus->sysdata if
-dw_pcie_host_get_resources() enables ECAM?
-
-When the DT config window is 256 MiB-aligned and covers bus-range,
-dw_pcie_host_get_resources() sets pp->ecam_enabled =3D true and assigns
-pp->bridge->sysdata =3D pp->cfg (a struct pci_config_window *).  Overriding
-pp->bridge->ops and reset_root_port without checking pp->ecam_enabled then
-makes cortina_pcie_rd_own_conf(), cortina_pcie_wr_own_conf(), and
-cortina_pcie_reset_root_port() pass that pointer to to_dw_pcie_from_pp()
-and lock cp->lock out of bounds, corrupting memory or panicking during
-probe.  Rejecting pp->ecam_enabled here (or handling ECAM) avoids this.
-
-[ ... ]
-
-> +static const struct dw_pcie_host_ops cortina_pcie_host_ops =3D {
-> +	.init		=3D cortina_pcie_host_init,
-> +	.post_init	=3D cortina_pcie_enable_msi,
-> +	.deinit		=3D cortina_pcie_host_deinit,
-> +	.msi_init	=3D cortina_pcie_msi_init,
-> +};
-
-[Severity: High]
-Does wiring cortina_pcie_enable_msi() to post_init leave Root Port
-PCI_MSI_FLAGS_ENABLE cleared while downstream endpoint drivers probe?
-
-dw_pcie_host_init() runs pci_host_probe(bridge) before pp->ops->post_init().
-Inside pci_host_probe(), pci_msi_init() clears PCI_MSI_FLAGS_ENABLE on the
-Root Port, and pci_bus_add_devices() then synchronously probes downstream
-endpoint drivers before cortina_pcie_enable_msi() ever runs.
-
-If an endpoint driver allocates MSIs and waits for MSI completions during
-probe (for example with CONFIG_PCIEPORTBUS disabled or pcie_pme=3Dnomsi), it
-receives no MSIs and times out.  Similarly, unbinding a Root Port driver
-later can clear PCI_MSI_FLAGS_ENABLE via cortina_pcie_wr_own_conf() and
-break endpoint MSI delivery again.
-
-[ ... ]
-
-> +	irq_set_chained_handler_and_data(cp->irq, cortina_pcie_irq_handler, cp);
-> +	writel(INT_MSI | INT_ERR_MASK, cp->app + APP_INT_ENABLE);
-> +	pci->pp.ops =3D &cortina_pcie_host_ops;
-> +	ret =3D dw_pcie_host_init(&pci->pp);
-
-[Severity: Medium]
-Can unmasking INT_LINK_DOWN before dw_pcie_host_init() permanently latch
-cp->link_lost during initial link training?
-
-INT_ERR_MASK includes INT_LINK_DOWN, and cp->resetting is false during
-probe.  If initial link training or SPEED_CHANGE retraining triggers a
-transient INT_LINK_DOWN, cortina_pcie_irq_handler() sets cp->link_lost =3D
-true and writes 0 to APP_INT_ENABLE, and nothing clears cp->link_lost.
-
-Because dw_pcie_host_init() only aborts on -ETIMEDOUT from
-dw_pcie_wait_for_link() (ignoring -ENODEV and -EIO), probe can either fail
-or return 0 with a permanently dead host controller whose config/DBI
-accesses and interrupts are all blocked.
-
-[ ... ]
-
-> +static void cortina_pcie_shutdown(struct platform_device *pdev)
-> +{
-> +	struct cortina_pcie *cp =3D platform_get_drvdata(pdev);
-> +
-> +	cortina_pcie_quiesce(cp);
-> +	cortina_pcie_stop_link(&cp->pci);
-> +	gpiod_set_value_cansleep(cp->port.perst, 1);
-> +	reset_control_assert(cp->reset);
-> +}
-
-[Severity: Medium]
-Can cortina_pcie_shutdown() race with cortina_pcie_reset_root_port()
-because it does not acquire cp->reset_lock?
-
-device_shutdown() only holds device_lock() on the platform device and its
-parent, so a concurrent secondary bus reset (for example via sysfs reset
-or AER recovery) can interleave with shutdown:
-
-CPU0                                  CPU1
-cortina_pcie_reset_root_port()
-  lock(&cp->reset_lock)
-  writew(BUS_RESET, dbi_base + ...)
-  usleep_range(2000, 3000)
-                                      cortina_pcie_shutdown()
-                                        cortina_pcie_quiesce()
-                                        reset_control_assert(cp->reset)
-  writew(..., dbi_base + ...)
-    <-- DBI write while in reset
-
-If shutdown finishes while reset_root_port() is sleeping across
-reset_control_assert() or cortina_pcie_start_link(), reset_root_port()
-can also deassert cp->reset and PERST# and re-enable LTSSM after shutdown
-completes.  Acquiring cp->reset_lock before cortina_pcie_quiesce() drains
-any active reset and causes later resets to see cp->link_lost and return
--ENOLINK.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-b4-cs7542-=
-pcie-v4-0-6d0101b281b4@gmail.com?part=3D5
+The one difference is that pci_save_state() would read DPC Control on
+every port with a DPC capability, since saving reads every reserved
+register. My understanding is that a read doesn't count as modifying the
+capability, but I could gate the save on the same flag if you'd prefer.
