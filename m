@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796422969;
-	b=Dm356KG7OnJdfJMUqhEM85QoSk1Q1xBoRWq8uHd7tC302ALM22FkwMc1piOCFU4Z5b5m
-	 5FEsET/9C65x1Blc/kRFXqFqi6zs3bhOuY97RFKYRIlqrko8xas3M4dvDBIVCqQQQULnZ
-	 VH92dIt4Gr0zsSiRaiQ0/BP5awTehO4xfIXnETrVbAqGz2K3zI8/kebH4KCiHHk6UclA6
-	 8OFLS6dffHWgQlXmkvlWY2FXhoWkf4F4htfB0fTGWgkHrBM/q6u9jMXFy1Bj+CtKlK83Y
-	 5ORf/GWlhlssIUNoHT9N2GluTmFLal6HTOITWADl60krL+hrZLxaFvtESBR6EZQq5ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422969;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lSA+wX9NNEY3sTm7hObzBOSDNhatk2iNQOlIwAan+js=;
-	b=aJ7OHxsHAAPARKtbn6ZwXEXF6QNTg/dlkxGutjgAGrM/IvjQ2hAWRw+iMs1tHbYfsuc6
-	 /L2/PA1ND5sW2QOa/zLHsOWmdC7SU86nup67xax9EhgVOBOnV6KKlrpsdWxXnkcoCv1DL
-	 Cpl0Ez7elUyaU7wNAP656EYAwe/JFzDpHDXjSjyCwQEKoyeknHZfVjxvuxmh1ie0Zrj3a
-	 3eWQP9/XXyoAHa2Ihgae1CYP+UQH99ISR2Hm7ND4V0ubHTg9A2XXVsNtHKYEfm8EHYZHs
-	 7KxN8jDR0vNSBf/V89r5vfdmEQIruXZoPI8PbyIiWGIs+3xvoXcfb5EEeP5r8ZDAuUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVEGhSLX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796423581;
+	b=xd7vBYWCAhHpUFdWluR9IqqIlWsq/ib3/t0WhLqNNm4ILWCLTRLjkoZJaeFTGpfih/EG
+	 pivPEtsBxFvUlUsZ53gzO7hj3Gv4/pm3qhKJB3HyexKkoj/o2UOp2lbpUPeW2SuHzWCZW
+	 nm/59VQe70WLTALj2yvyHJbxGOBeQnDm0G4FYG7lvD9BGlcIGTBhwQGQc2tXMDByjJjia
+	 we3I7cf3dcWnwj9CwCsZvp9oz5R4j9RIp4a0gBtVHVF6Us90Tv2WfKNX40wou675nF9pq
+	 Gh26/XEx2SrB3IMN+OsoSpWUlQmDkEz74dpZ//YwQC1DsiosTO9ioAyQMt8Ui28QkkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423581;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=iY6zmL462r1MdVQ04qWsiw606X5Dg/T/MnW5n3nph7c=;
+	b=U61QEWQuTQdTKIBEG9L3W66uWDj3eQ0iENxnDB7JrjjIzgn5N/UTUYatyHtFd2jHXiPY
+	 My3LwxwYr3eSyid17frY49VHcazdzhnlvdkuI5IBZKU4IHcgVlgNqczgEWdAiX5opK7u9
+	 M4ptOFBMi4IBc4yOQ9UEYpWYNql8E6OUOEQIjURo367gjdJHcpGfc1VnOM7hQNFdetpHL
+	 sylWTb8s3FZAn6RTFtyUNhGnuLY+9OQ2+W4Egncd+3RbRmQmFOFem1mvdXKzWounbZ8Qt
+	 WEkS/hgoTz3sz7J3kK7ezVBcm6ZU5nHJm5CdE2862i6jN6QfwZNCz5KLrqAXe6F9kVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si5CWu1q;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84978606A689;
-	Fri,  4 Dec 2026 22:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E58606A322;
+	Fri,  4 Dec 2026 22:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVEGhSLX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796422969;
-	b=eUrkTERFACEtWSJ7mcvPAVJ/9ZAkxX4XYstw++wrvtfpX66sjyPApyu85u8gmi48rzew
-	 V0PQRwK57sJsAlfI9vi1LypQ+irYOVzucb9g/KwEacRnckt3rK0j2TiusgkrYCR3cP6H/
-	 a94W0WJRc0O1g3QDBXqNkBrFCp9KWqP1hHKsDAeeXTg8x4GnB4wAtLgfHH4Mkd9+S53ue
-	 VUsCiZ3Ve46BqmVZbmhz3VU29tjnoyXou3hCSBUMAYLLWFqhsJsmNRtiS8DqdiV5UFmBH
-	 cX6RjREQzsgYqbjKiu8QxdQYb0MwFuCXl1Opn7yd0+4Zt/eiISqrTQnAPE3JplW15zQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796422969;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lSA+wX9NNEY3sTm7hObzBOSDNhatk2iNQOlIwAan+js=;
-	b=bfbPcVS+J8aYf84aFnFXNP2KBtDmhOceL4oFaEcGGfLmifj3R3hli2QnmueJ/1yDnURf
-	 95c3bgAm6ZsaAriMRhynis3ROrm5eSxrlPl7BkZ9wmwrrWRyaZhW/Do4u9Z1B0se5K09V
-	 Zz/PpjjOe/P+CUpkz9YOIuTOM/LrG61ap8I4nxcqyNCPKHb/lHBJZ8w9aeHG3wEEsD9KZ
-	 otOzmhzLSF8sz9bbli0s3hiPGs17KUOneRCgha7eeEZAzm3oiICqthqW3uMMEdqe/ge0+
-	 8VhOsm0MkZr3RifiEkpcVxcRE4JN55nyY38mwuIURQ/uOE8HxaBGRzlQxQFPI4GdhsQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E3751F00A11;
-	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si5CWu1q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DE41F0093B;
+	Fri,  4 Dec 2026 22:33:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422969;
-	bh=lSA+wX9NNEY3sTm7hObzBOSDNhatk2iNQOlIwAan+js=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kVEGhSLXSqQ4oCBoeBNCieR2Fh2F2cHsOm/EO8WgQoFnALsvQOAj/9rvW8Q7hVCcY
-	 XKBNsnIoXOMEzLXfqgUSLbFffw/MPZFtjDQNXOaH4LdOR4K7aqaIDsXMUqDoKINO2G
-	 mlpShr+QcLsD7xk+smTQYqlxcN+4rZvCZNe4WSMMee606b5J88BFqFbhqsYb/vWNut
-	 vAgcAyebP3zKY4h/WsFf+h8p20vsDIcarR1jXYISzhbRmFTLJ77ntVdxtqeAkeUgSi
-	 WR+YBDJDQbPdqCdxLCfP3W5mI9jrpvklaVDdmg6rIrsP9AmN8CTxdhJS67vgo68IU6
-	 HUOSsMGRxRjJQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D406F50097;
-	Fri,  4 Dec 2026 22:22:46 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 01:22:46 +0300
-Subject: [PATCH v4 2/6] dt-bindings: phy: Describe CS7542 PCIe SerDes
+	s=k20260515; t=1796423581;
+	bh=iY6zmL462r1MdVQ04qWsiw606X5Dg/T/MnW5n3nph7c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Si5CWu1q7ua0lsdp5BqsiX+dncfwx7P2hKmnC2vT+LLRrLAyATdb/KfWyFInxuJm1
+	 NlNnTa7v9i1ohbr51XTOlwlm2ScCR8bTGvJHrmRdglTfff6LAd3gyDwfj8BkjQZnSh
+	 Dk1jVnMzBeJO8qJYqp1F7utC8uq1ekyuIxnc2cVjCdioUZYdrUn6FiOewad/h2udC2
+	 ckjHnvyvijgN1NHCDrGswXWydfUaWJdwjvtQsLxwvTkN2h+0gvxk3rnPCZjakmXKep
+	 HBfdJ9Hz2LgwdL75hFl2UUgNI86lrndnBZRLzWDOZJ4lr+O7ZL09eZfGi0T1eyyPmm
+	 O5M6oB7rhlXNQ==
+Message-ID: <sashiko-outbox-250760@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 4/6] dt-bindings: PCI: Describe the CS7542 host
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fil Dunsky" <filipp.dunsky@gmail.com>
+Cc: linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261205-b4-cs7542-pcie-v4-4-6d0101b281b4@gmail.com>
+References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
+ <20261205-b4-cs7542-pcie-v4-4-6d0101b281b4@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 22:33:00 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -81,121 +60,77 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-b4-cs7542-pcie-v4-2-6d0101b281b4@gmail.com>
-References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
-In-Reply-To: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Krzysztof Wilczynski <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, linux-pci@vger.kernel.org, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796422965; l=2484;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=MyL1iV5O/zQ+yKb0w2UWGAKIr38mntIf4hXKW1lxhNg=;
- b=YfnHp0YIZuEcsLlvee7aUWuI4kGn6V55k4vLbHOyMVLTg9MS1d/IY+EsV1kXlUW08bpPc773y
- F+nOfeGWM2HCzUSprPgrN47YOYUiMlu4/rE5yyZcrwHxMCdMPt1goKt
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] dt-bindings: pci: Root Port uses additionalProperties: true
+- [Low] dt-bindings: pci: Root Port regex allows extra non-existent
+  ports
+- [Low] dt-bindings: pci: redundant legacy phy-names for single PHY
+--
 
-Describe three Snow Bush lanes, their shared status bank, global reset
-controls and 24 MHz reference. PCIe is the only supported operating mode.
+commit 79b55635355834a2edd3875ad0c012643b49ab39
+Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- .../bindings/phy/cortina,cs7542-pcie-phy.yaml      | 67 ++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
+dt-bindings: PCI: Describe the CS7542 host controller
 
-diff --git a/Documentation/devicetree/bindings/phy/cortina,cs7542-pcie-phy.yaml b/Documentation/devicetree/bindings/phy/cortina,cs7542-pcie-phy.yaml
-new file mode 100644
-index 000000000..9ccde6e05
---- /dev/null
-+++ b/Documentation/devicetree/bindings/phy/cortina,cs7542-pcie-phy.yaml
-@@ -0,0 +1,67 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/phy/cortina,cs7542-pcie-phy.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 PCIe SerDes
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description: |
-+  Three Snow Bush SerDes lanes shared by PCIe and SATA. Only PCIe mode
-+  with a 24 MHz reference is described. The PHY specifier is the lane
-+  number, 0 through 2. The status resource contains the shared PHY
-+  status registers, with a stride of 0x80 bytes per lane.
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-pcie-phy
-+
-+  reg:
-+    items:
-+      - description: Lane 0 programming registers
-+      - description: Lane 1 programming registers
-+      - description: Lane 2 programming registers
-+      - description: Shared PHY status registers
-+
-+  reg-names:
-+    items:
-+      - const: phy0
-+      - const: phy1
-+      - const: phy2
-+      - const: status
-+
-+  clocks:
-+    maxItems: 1
-+    description: 24 MHz SerDes reference clock
-+
-+  cortina,global-syscon:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: Global control syscon providing lane reset and mode selection
-+
-+  "#phy-cells":
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - cortina,global-syscon
-+  - "#phy-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    phy@f00a1000 {
-+        compatible = "cortina,cs7542-pcie-phy";
-+        reg = <0xf00a1000 0x400>, <0xf00a5000 0x400>,
-+              <0xf00a9000 0x400>, <0xf00a0e00 0x180>;
-+        reg-names = "phy0", "phy1", "phy2", "status";
-+        clocks = <&ref24>;
-+        cortina,global-syscon = <&global>;
-+        #phy-cells = <1>;
-+    };
+This commit adds the Device Tree binding schema for the Cortina Systems
+CS7542 DesignWare-based PCIe host controller, documenting its register
+windows, clock, reset, PHY, combined interrupt, INTx domain, and single
+Root Port node.
 
--- 
-2.53.0
+> diff --git a/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.ya=
+ml b/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml
+> new file mode 100644
+> index 0000000000000..64cd7c7448513
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml
+> @@ -0,0 +1,157 @@
 
+[ ... ]
 
+> +  phys:
+> +    maxItems: 1
+> +
+> +  phy-names:
+> +    const: pcie
+
+[Severity: Low]
+Is phy-names needed here for a single PHY?
+
+The single clock and reset properties in this binding omit -names, and
+devm_phy_get(dev, NULL) resolves index 0 without it.  In addition,
+snps,dw-pcie-common.yaml categorizes "pcie" as a vendor-specific name to
+avoid in new bindings in favor of generic names like "pcie0".
+
+Consider dropping phy-names, or using "pcie0" if it is kept.
+
+[ ... ]
+
+> +patternProperties:
+> +  "^pcie@[0-9a-f]+,[0-7]$":
+
+[Severity: Low]
+Does this pattern allow extra non-existent Root Port nodes and invalid
+PCI device numbers above 0x1f to pass dtbs_check?
+
+The description states there is a single Root Port and required already
+fixes it to pcie@0,0.  Defining pcie@0,0 directly under properties (or
+narrowing the pattern to ^pcie@0,0$) would match the hardware topology.
+
+> +    type: object
+> +    $ref: /schemas/pci/pci-pci-bridge.yaml#
+> +    additionalProperties: true
+
+[Severity: Low]
+Should this use unevaluatedProperties: false instead of
+additionalProperties: true?
+
+Setting additionalProperties: true disables schema validation of unknown
+or misspelled properties (such as a typoed reset-gpio) inside the Root
+Port node.  With unevaluatedProperties: false, all properties from
+pci-pci-bridge.yaml remain allowed while unexpected ones are caught.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-b4-cs7542-=
+pcie-v4-0-6d0101b281b4@gmail.com?part=3D4
