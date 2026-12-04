@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.36
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796399609;
-	b=k4TI6F6z+ppmMyEDqv48ZFYgf6vIo1/MQClKQfHHiAj9mUgNnd45YD9neWPQFzcF4Bzq
-	 qZnT2ntJrknf7vmhb4L/0+WRwWmF+nOXV4S3VQpo78CrD6QtmfPZQ95doY7980Trm4eN0
-	 VCxOu8b0KGBxQboN55tru4H6iu2jC+/UkJKkg8LWU0Y933bySp4LShVsU60V+DQY9MlJn
-	 iNcA0gHQBSWs5ex0rU1sdBEEFDJ+tVTS254LMJQRmVr9d52IGGdxEUxt6Yz8cnJa3rzfy
-	 ugnYiC69SijkI0TSCnVv6P71GlWoxoTioEkosvUujnm1zyeddxoxcW4qnuksLRkwV1Q==
+	t=1796400145;
+	b=Y0gTfDpKb4ysFw6sz4hoPhdLvbEEz5uUHVSN5ULEiemZliPgL5ZRnJUnA+E18JL31QUA
+	 vfPv5x2GBDY2KmJHkWEFZuh3eDhnFM9o/NsJXRtle4fDt/bZWUY2q5HBj/m8TEqCTUmvf
+	 GdoiHyGZasmneIYmrJVvSsQ03J3RvzfzmeuoygrPZ+nCUvPYtXSOisKVNQg7vGI5PLUxN
+	 jBySoiXEJjoVbwWt6guovYz/+nWnoG0s//4GL0OOc+hCf0oKqtlkXHGUfZY7uTYiiiHsq
+	 p8OUmiVhpDspCRtrt7zHsI+PKTR6j2Uc4CFFv7BO101QtcbYWLK+ElyyNT1/yBPiuGA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399609;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
-	b=4RE0vQn0UBbCqcQH3b5xojDIFQjJYVu0HQv4IfF6heYZgs/tfE3zxcctZ+Y3RhsdxuCn
-	 mzyYCUnu9WSNXLmaSXlWERI1EmgyC1h0eT+O0mFHNmMS5tJFLhqAdS1HA+5cwmYDCuDcO
-	 mjOqAFvawVQOlyyHYLmHK8ei4ZF4hEiUvpmI6rkjmjKIIbLIAfdmIeWWJbsdyIO6yqFJy
-	 NHqcWl3yFRzxqKC+24OUmYg0LCQZa06Rsk79g8FVmFB4q/3fxDK4RWGSrCFhXDPVB4FqK
-	 sWtynon7lEQbKpjkk/ElzM0l/v+qKtA2J687KKDe4NrCMSX3x4Y68sw58LYwG7AX4og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400145;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dmnb6i38UK5L0p8giBG3IPp9U8Nn5M+r/8Iajx0uIQU=;
+	b=bRpWavCzEGYDc9vEMm8F1H+ZpyT333nTrFKr3qFrJWpXWNDXxAXn9j2hXZBH8MTETot/
+	 2ceXsQAqY2GMI7c+jJxXy4GYP7QkQlwiuuRZdJMsnc+1YeXrEo30ueTqtr0e7Y7KdULh2
+	 J/R1K8ZvBaBpAW1PIcdjne2lHwViSYr/aO7pWwkP494rDw6uwMtMuW2q2rzlpalJBhiWZ
+	 KGgjqnPROpUCvv3tNJn7d09O8tCujKNscbLWO8K29ajZ4yIeA5LJF+igkfrU8fKQMRduk
+	 JzrGmuU4Z5aDY7WLJcSqB23L8/RA6DZ6qCSbVsCNg7zucGE80plmlFXvE1GjDCma11w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8nzdIei;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bfqoX3jJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.36
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012036.outbound.protection.outlook.com [52.101.48.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C23F60A260E
-	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 15:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C23F60A260E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3C4606A33F;
+	Fri,  4 Dec 2026 16:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF3C4606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8nzdIei
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b30cbfa628so7359777b3.0
-        for <linux-pci@vger.kernel.org>; Fri, 04 Dec 2026 07:53:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796399608; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z/j+Ap1zAV/I+ZHdsrydu2PSsyt2UzXd21ILbHJG2COJq8cBNCUSTh7ZVaoNzKl8iJ
-         5sRiW59aF1DKdQpokwj88Ym6GhXQCVC3apCr0aFN7GaZReoDVhDe+271Ky9N4unlUCkd
-         Db8cZNUTduzthv6M+sM68L7SjtgdTFgeJCI5jKDEjmRUEJppTVvliNAj6uYi9SfSSVe5
-         lYvCyjalM0F9Eg8b60vGYgsCI10yRbrFa9ovtg9cS67eoQu3i1aoeI18RIeA6JZfSC1Y
-         uj9+R25jg26R2YK8SXmn8j+86pL9R/IIp3sDjGN9FEfRhdjSJTsnavvytWnLAOhDCCeR
-         4F3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
-        fh=o9Jqy1EGtpfbuFH387L2fx3LFHl1ogHvSHRvcntNIOc=;
-        b=ArNqcj9e1jjZABzx/LOnu5IxYxmCH0c2H+DxjOaQSp8VGzCnF4hvhhSq7oYEhlOPXI
-         OZXkQr84TWSs+Qno7y8Bf1zGGJWgmRYXqWzrt6DygfwH2Ko8CycnrPKxpnfGILiOiMtg
-         snrJqQbNMVnXhY2yrc3kbxB8yCs4i8g8N1dQN6FyLeK7BSnDCmwzL1Oiu2cQCaSH3beG
-         LIQziCPBE36OFu7eOP5PPZmOFIq2GcHM0TSwFR/CbnRt01MMFG3eaULoYJV4Q5USl4r7
-         fTdOQSUf45R1gLZ9xSFKk112mEfXLx9sa97lKRcVTx9y+lK9SgYSBFWnU2OTCXwXt3+4
-         j7qQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796399608; x=1797004408; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
-        b=i8nzdIeiNXFvzy1A5qgj5NKPp/YG7jszE6egca7z1pWnWsjWHN+fmoXIlFPhh1ESao
-         hzr6iJhbGVJtOxFCx704pTcztPXbKs9wL0EYTehWihPLVbeCrupYducaH/1rfgMk2rP7
-         QSYUs7QppW0aOuASlrLaPAkVe5/OX/U01xyVKCEY6nxZ52VZkWDQfFl4h636sqfKfQO2
-         UUhriHhwq6hNS+XsDAtzH+wxQInfSnupb4nIIKoC/cs08foaWk2hfEa9UIstArxsM4/H
-         0+vAXtv/11jvjSYLzfN+SJnZ4jNtRM762h7R/D2PlwgZJ0ITHmh7RA2GVK3GmkpubxdM
-         cI7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399608; x=1797004408;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FUsWs920JrVkYLbbTjj6QnZbe2l3nX1V9IKqyhXfJKE=;
-        b=iR34ponhVUVmMyyqi4LuWY/J7Xu+W3rSho8PnwZDzZWIjqletSY9CBuFfP0126USez
-         ZuqO+VDZszKI0q8tVcwK27NmUh8/z4R/hWZgldBOaEs08Oqd7RPSdPwe4td/EbryK1rb
-         v3twK8qwK69WPZWNqjsrejy92w+SgG1nh8yUJnX1oTqAVL5rUOxT1hRgvI+RNF9ae/JV
-         nBz0EwwEizF4IWWN4sd3FoSviiG0gDXxPmICiN6s+T5Kb9oAsp3se0Wf4e+f290QYAp1
-         wfaqwzSAFOydL2i+Eh+8XStkC2H/xK9DrKdLukuVv4Cx5NcGUta36RoD4nAr1cRwrlOJ
-         t4Kw==
-X-Forwarded-Encrypted: i=1; AL+hErG9ycgi5WBRPbHnu2r1Ed//NqO3bqaMB6xghe/c6XVokQwy7ey4vjA2yrrJAmG66HYmpjSckJYi3tc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2k8Z3k2B3PINZt7gPfUl0WcdCt++AIx6gaFG2lYmFf2+E7sfn
-	pr9qGQW4AVLT5KOyyGCl8oOx5KSmoDKNw/FRpjPVE1e3PnSiMZdvXD5EdwRvzxU0P4J2Z2HK139
-	To5WO7D9CPhU9ike41wzgfQkC+Ean5p1BBid4VP5AgA==
-X-Gm-Gg: AZFdTZe8HGiPN8rx3DywG35U6GTegR2Ha6J9QYBjRBqqcM9gzDOhflTL1AWU1vKFClD
-	pkSsHAi+qbPdS/66VcEJ+GLev5EzdMrmQu6zUGINSeTke/6RP+tHm8PaXQ3z9rmG8J70FaTKz11
-	Z1IAk1LREn7tF32l7skhC0Q8W0UJouuHcVQv0NOP5+d2WBRjLxg6+ivzcbhrwnTtXsc/wFpqVjM
-	/yzM9wu7O57aTf0FbMYCXiQa2yQGNGiE7KWFsgMGBIlKK8wbgs/Zi6p+9iVAcbLh9OqqQVlhrxS
-	nWQ3fFrJtvSyW1jaPMB+sFXICAyJOSkH4+mVCMKwwPLJxzzZ8nYU/rPQpW/6B6YJ+XIprItvXRd
-	rMHkW7FeYE8queATIXnQiQsw+lsihUKEjcYUeQadrqOTWU7UEcy9b+GCf00DxopFDv0FugLxgby
-	G4o80GapVraRts7RpUfLp2Xd3YaOem346mGc6e/tMD4YlG60guOx8wEL3hmyXrDXeFmyy4vDjHz
-	+rYgkPQ
-X-Received: by 2002:a05:690c:3510:b0:8b1:f47:9c07 with SMTP id
- 00721157ae682-8b660d4724fmr13560907b3.25.1796399608451; Fri, 04 Dec 2026
- 07:53:28 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bfqoX3jJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v2Ig6CEvnzGP+Wx6w5qdIPgh7r9+B0nvMv1KsHSx5Hou6Zn0uuWk9fiM+QJojcu4YNIVOtyasUPyn9x9b/kfN59M7CD2QrGvFyWChYIrKTELgrLlG1NQQQSJ8PsvT7ngypRKITPdbljhXafjzklWMlgUDbegT0mBQNqXDYUL9oC6g5Mb81Je2IDsQ+iwiq3TTDjoLotTARf6mwaIDbOGL8Uwg+PXqBpxHw7tHKYttv8ZvDGHzPolC2M97qbLa5SWikIZ2t347gNHa7QnEAuKO5cJ4MWfgZWj+TNT1HUEsJUB1RW1K4sjuZ7Q5fwfGeOOeK2REq6/hjnZ/jZvmYsnLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dmnb6i38UK5L0p8giBG3IPp9U8Nn5M+r/8Iajx0uIQU=;
+ b=T6e4yxGOZB1QUOaS97LcR3vf5zDQdbmmChgf2arMUZs3QWZKen5AefSZsliD6erh8/BD/owqsU0W2Vuuj4Rl6CTbMOjHBHQ0nNG9VTONCHZy9+8ZtdRerC/gEDFgQJzjmYU+GLgBJy1fSvWAGbN3P0MTPhvZ9WMWXkz1sJlSpjock+JkKP3XgHXslMQEAPJ7c8UsflGhfInk01xOsPkssbW0IqPSGS2WWQafyAnKQXZmlbLZ93UK3ZvrzYlcC7gE+c4HDn5H1Bn5Ifx4zXqhQj45SrAQncdBhB3RGEF2eh44vVmL/0kMQbHG8u+/6lUG0CqddbD4uGm3IXdYfDLTNA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dmnb6i38UK5L0p8giBG3IPp9U8Nn5M+r/8Iajx0uIQU=;
+ b=bfqoX3jJtElJKmsI5iUkTFl/tDdxbfFIYCSVLWsN9vMU+KjB9UttoVg6ILanRwcuXDTKkAXojO7TCOBAZ0MKe0ENOLREqVamOIETxahd9kuKXLekkFLeYdxrU8DCkxMgT1eU1p3NFKPCVQ55jDUsCs1UEACwjgCxB5+lFjNwCHI=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from EAYPR12MB923140.namprd12.prod.outlook.com
+ (2603:10b6:303:2fd::15) by DS0PR12MB999264.namprd12.prod.outlook.com
+ (2603:10b6:8:42e::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 16:02:20 +0000
+Received: from EAYPR12MB923140.namprd12.prod.outlook.com
+ ([fe80::b986:8b81:beda:c167]) by EAYPR12MB923140.namprd12.prod.outlook.com
+ ([fe80::b986:8b81:beda:c167%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 16:02:20 +0000
+Date: Fri, 4 Dec 2026 11:02:04 -0500
+From: Yazen Ghannam <yazen.ghannam@amd.com>
+To: Anthony Pighin <anthony.pighin@nokia.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	x86@kernel.org, linux-kernel@vger.kernel.org,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	David Laight <david.laight.linux@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] x86/PCI: Work around AMD erratum #1146 on Family
+ 17h root ports
+Message-ID: <20261204160204.GA1054818@yaz-khff2.amd.com>
+References: <20261203145647.707695-1-anthony.pighin@nokia.com>
+ <20261203145647.707695-2-anthony.pighin@nokia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203145647.707695-2-anthony.pighin@nokia.com>
+X-ClientProxiedBy: BN9PR03CA0524.namprd03.prod.outlook.com
+ (2603:10b6:408:131::19) To EAYPR12MB923140.namprd12.prod.outlook.com
+ (2603:10b6:303:2fd::15)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -106,300 +98,141 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com> <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
-In-Reply-To: <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Fri, 4 Dec 2026 10:53:17 -0500
-X-Gm-Features: Aa3M54rc1EQFYyAxM5JwsOS1uomEKEUarhnZKurOBoDTSwDICueLvz3xF0TD0KA
-Message-ID: <CABBYNZ+FRuQ8Yw7ZNFZ17nra6h8XNne+xLsmKqkm=CUorqbe8w@mail.gmail.com>
-Subject: Re: [PATCH v2 1/5] Bluetooth: hci_qca: Add auxiliary driver for PCIe
- M.2 modules
-To: manivannan.sadhasivam@oss.qualcomm.com
-Cc: Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Song Xue <song.xue_1@nxp.com>, Alex Zhou <alex.zhou@nxp.com>, 
-	Amitkumar Karwar <amitkumar.karwar@nxp.com>, Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, 
-	linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
-	Wei Deng <wei.deng@oss.qualcomm.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Rahul Samana <rahul.samana@oss.qualcomm.com>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: EAYPR12MB923140:EE_|DS0PR12MB999264:EE_
+X-MS-Office365-Filtering-Correlation-Id: be774fc9-5f40-4315-33cc-08df521ffa3a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021123027099003|261102123227099003|261102124527099003|261022113327099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	s5Hbn2TjbkUUtYpfurMPYcpp+qvVdbf8+HNB27vlFtPwBmv0uKFKne7bk2zV+AoQRUUS685i4Q3jzY0Ra7+JTHdMXuXLGu+ME6eYlBbT7uhvMZAPoBOjFq2ENd7Hjn4eJQ0v1HYaqg3xeqNk+ROESquociKVxy+/Pq0ZsLsTJsGnUxH0q4ivlcCf26zIB+uBR+xbOqzg20pnp3wsli8YGOeBJoNsxkkTTKpCS/NUEgcvqs3uDiE7o6coQjR1pDITfKgaIqRFW/dMh6SCKBU+Pf1t6IUAtStUyLd+nuSYyuZuzVX3UZZzl5EXKJsVhQ1uT5m4V+O2e8/e+N/QUfpjClIZCEak4nde8Xp2nwnTQEwzsOxxt/02lI6fiyQUxwq7MVl6dgyPIle8ihPtKk3rONIkwWru4sbu1fRzhv9F0RLgXDGYc6XAEm+B+06QHH0EU0gWOa+cZQex447dsN9sov5i7zd76lGkELo392IyOtIPfyAW5CF2/E2eI9K3fRBH2cK89XfhD5H6fcKZcPavtjdA3AHrHT09b7U0/+vBER2FvI9A2uk8AlEeMQ94z18+gRPou85LSniXaRL6WzLtDscu37oN71T9hTVsd9emz7k30esLiuXqn0p22hZ8P1h0
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EAYPR12MB923140.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261102124527099003)(261022113327099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?/e9bA/sl1pKNXbpxmuGZkthUuNmJg1qdJs3TkshQsKXEEs0DzBAxtRPqCT3F?=
+ =?us-ascii?Q?7mtzfWV50CYqZmSqjWvjsPrYP3i/PXOyI5M1kZUe6IcGR6XoOUJEtxmei6Lg?=
+ =?us-ascii?Q?8rXxZ9j5s+EnQVXNTnjrDZ1tyXjTtA5LUyxzPDSwV2Exvv9TaoeECf3Vljop?=
+ =?us-ascii?Q?qLNnI7LezPEmA5vuuLa1A9vPtNwxcYzarPR/njNWjQBrlkO2ZfEEcqavrnyu?=
+ =?us-ascii?Q?GE4CYbLNEwXi/Al+owFxhDLMacIy+mHzp5ncggpWd/XoKm5eg+ZfdaPhWe/A?=
+ =?us-ascii?Q?g+24bRIygW99ZevQkXNI4Z8l1/j9aTo/NlT0eeEtaBJ9T4SwmgfSSGtxe7+P?=
+ =?us-ascii?Q?5U/7qfYDcqOGh3vlAP6i+oD1BAUJnWkIEgt3qQvqEAIwTN4DAwkW0qIyVoAN?=
+ =?us-ascii?Q?z5DXPZD959gIfAkeb3HBe2JB2PxAttyJEJYntNk8OKYgJZs/Ssqqqh4PuJfz?=
+ =?us-ascii?Q?bV4JVMdWUNVmiPT9ANR0LIoOJY3vSHN17Gjq5Bp6jsFxrBybw+FJJio34NoF?=
+ =?us-ascii?Q?HfM5ZoTieupK7cdmezP/X1NjD5t2fLPPu+J1hqpxRjUNGkQgnpfYjVmzEJ6s?=
+ =?us-ascii?Q?mKv/iwhvd4eyGsf6F6uHMT0zfObX53bXMyBLvvKFxKMj8ClkxwVvq0SytYhB?=
+ =?us-ascii?Q?t0CkyFs7Ap9T4FNUnnfz3o2Zd3vgvw/dJbadSN7HzJMc53iG/fPxqNB4yfZ1?=
+ =?us-ascii?Q?6VEFBpkrymNY3YY0kpWRH7Y1Sjk5RLxC7yNhLUNmhsTmio6/G/aDQomhS5z/?=
+ =?us-ascii?Q?AQ7a55lF5+Oqg0zX7tQYpFR+CHKdPcc96u9mrptMlHOfTgauNF0KeAlsCe8m?=
+ =?us-ascii?Q?lHD5yJgZAl6RqexhyWalidkr0IvgApAzDQKFD+nYHgZL33EJBWaMlHtcmIjz?=
+ =?us-ascii?Q?nf35Bwk5DZ4HpBmAYvnJ6k3AlDo8KUyQy4X3M/+hIxiTf1YM/0NWWc67p+Y8?=
+ =?us-ascii?Q?KBl5TDTrz/L3h/flMlJn+0Z36y+NvpvpoZw+wRTrVD5zceXNFmiv3zxhyph1?=
+ =?us-ascii?Q?mrBYPYgfBif94tgKHaZwcryDeqDa5Wk0nEcDpRxjp/gq+wj0lKGXxhr+dWSv?=
+ =?us-ascii?Q?1JNFV/uPEQzvzLkNfixZvFL0cvk4pPF0XP3pJLjVkWXIURFeUoX2b5ADi2Wt?=
+ =?us-ascii?Q?DEzKYK19n79xys/ih1D9VIKf5A6wLlOVbqN9yfegUGPOrbITqFrV6OsY73Z+?=
+ =?us-ascii?Q?7abKwbriqt+rgUQHPUX6M6josP67/w8EnvIFQz54FQkFoBXUV5Pu0OdQtHVx?=
+ =?us-ascii?Q?tL2++JG21DQtj1ufcAweHY71nj8yvyTEOlC4Z1ozuCD87D0PBmdp5akBsbj4?=
+ =?us-ascii?Q?K359NHTZ5GCcFIZ2eG5DLA9oe9UXObiyugT+qw1HZ08r2NI31SZ0tfgVhTWB?=
+ =?us-ascii?Q?43mVlB1Oma7XCfy4YkaCI0DA/LjnzJLFimTZ11vizdVHUhF56Mcg/flvg5Fp?=
+ =?us-ascii?Q?H/6ykjSHXVqB3s2gpSqR3Bt1R4yPQm9hrLmiVqv2q4y3aHSNaNj0ryPPtQjM?=
+ =?us-ascii?Q?hmcxm4JQXIvP+Lza03eTPUyBVGpg3atxUj8bP/sYwMK5GvbnZpXNdotzZEDW?=
+ =?us-ascii?Q?hsXIBJS6fwYnrFTzxYBnzfaGaAjaQ3RyD6QHzvIllOCDynlr+Iu4M6StOi5J?=
+ =?us-ascii?Q?q9PkDAx4ik9NCchxDaPQceD1ViFRw0smCijymrqoEZY00/ZyCoh6UDErB6kf?=
+ =?us-ascii?Q?3/9oj4SuChb0vtRU5u9eSh/Ct+zIXd275yWfcQIwAv/jPCBI?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: be774fc9-5f40-4315-33cc-08df521ffa3a
+X-MS-Exchange-CrossTenant-AuthSource: EAYPR12MB923140.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:02:20.6813
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: IWHEWYkwq06TOGLP12nLy1WjO7ecQGZobbTHE/o6maKdO6Umg8bjItnM/ffB4pXBsul/zmzO02ZupGo85ZMdOw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB999264
 
-Hi,
+On Thu, Dec 03, 2026 at 09:56:46AM -0500, Anthony Pighin wrote:
+> AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
+> "PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
+> SysError register in the DPC Extended Capability has inverted enable
+> bits, so its zero reset value enables System Error reporting of RP PIO
+> errors on every root port, and the processor may mishandle such a System
+> Error. No fix is planned. The documented workaround is to program bits
+> [18:0] of the register to 0x7_0707.
+> 
+> With the register at zero, a config read to a root port whose link is
+> down (e.g. after Link Disable or during an endpoint reset) completes
+> with an RP PIO error that is escalated even when all RP PIO errors are
+> masked. When that coincides with MMIO to an endpoint behind another root
 
-On Mon, Nov 30, 2026 at 7:20=E2=80=AFAM Manivannan Sadhasivam via B4 Relay
-<devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
->
-> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
->
-> The QCA2066, WCN6855 and WCN7850 combo modules expose Bluetooth over
-> UART. Since these modules are attached over PCIe, these are not described
-> in firmware like devicetree. So these modules are discovered at runtime
-> over PCIe by the power sequencing driver, which allocates the UART serdev
-> and creates an auxiliary device carrying that transport and the power
-> sequencing target to power up the Bluetooth function.
->
-> Add an auxiliary driver that binds to this device. It reuses the serdev
-> provided by the producer, brings up the controller through the existing
-> UART transport with hci_uart_register_device() and drives power through
-> the sequencer obtained with devm_pwrseq_get().
->
-> Add a shared header describing the auxiliary device so that the power
-> sequencing driver and hci_qca agree on its layout.
->
-> Tested-by: Wei Deng <wei.deng@oss.qualcomm.com> # QCC2072 over UART
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
-com>
+"...even when...masked"
+
+This refers to "RP PIO Mask Register", correct? Can you please share the
+value from your system?
+
+I'm trying to reproduce this behavior, and so far the masking prevents
+escalation.
+
+So I just want to make sure the commit message is accurate.
+
+> port of the same PCIe controller, the system takes a data fabric sync
+> flood and resets. With the workaround, the same reads return all-ones
+> and are logged by AER as Advisory Non-Fatal errors.
+> 
+> Apply the workaround to affected root ports that implement the DPC RP
+> Extensions, at enumeration and on resume, since the DPC state saved
+> across suspend does not include this register.
+> 
+> Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
 > ---
->  MAINTAINERS                       |   1 +
->  drivers/bluetooth/Kconfig         |   1 +
->  drivers/bluetooth/hci_qca.c       | 105 ++++++++++++++++++++++++++++++++=
-++++++
->  include/linux/pwrseq/pcie-m2-bt.h |  38 ++++++++++++++
->  4 files changed, 145 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 09713dc4c6a7..d670f691b6da 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -22219,6 +22219,7 @@ S:      Maintained
->  F:     Documentation/devicetree/bindings/connector/pcie-m2-e-connector.y=
-aml
->  F:     Documentation/devicetree/bindings/connector/pcie-m2-m-connector.y=
-aml
->  F:     drivers/power/sequencing/pwrseq-pcie-m2.c
-> +F:     include/linux/pwrseq/pcie-m2-bt.h
->
->  POWER STATE COORDINATION INTERFACE (PSCI)
->  M:     Mark Rutland <mark.rutland@arm.com>
-> diff --git a/drivers/bluetooth/Kconfig b/drivers/bluetooth/Kconfig
-> index b18482b5677f..c77f526495e5 100644
-> --- a/drivers/bluetooth/Kconfig
-> +++ b/drivers/bluetooth/Kconfig
-> @@ -258,6 +258,7 @@ config BT_HCIUART_QCA
->         depends on BT_HCIUART_SERDEV
->         select BT_HCIUART_H4
->         select BT_QCA
-> +       select AUXILIARY_BUS
->         help
->           The Qualcomm Atheros protocol supports HCI In-Band Sleep featur=
-e
->           over serial port interface(H4) between controller and host.
-> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-> index d51db761f5a6..1212520ab6f0 100644
-> --- a/drivers/bluetooth/hci_qca.c
-> +++ b/drivers/bluetooth/hci_qca.c
-> @@ -16,6 +16,7 @@
->   */
->
->  #include <linux/kernel.h>
-> +#include <linux/auxiliary_bus.h>
->  #include <linux/clk.h>
->  #include <linux/completion.h>
->  #include <linux/debugfs.h>
-> @@ -29,6 +30,7 @@
->  #include <linux/acpi.h>
->  #include <linux/platform_device.h>
->  #include <linux/pwrseq/consumer.h>
-> +#include <linux/pwrseq/pcie-m2-bt.h>
->  #include <linux/regulator/consumer.h>
->  #include <linux/serdev.h>
->  #include <linux/string_choices.h>
-> @@ -2920,15 +2922,118 @@ static struct serdev_device_driver qca_serdev_dr=
-iver =3D {
->         },
->  };
->
-> +static int qca_bt_aux_probe(struct auxiliary_device *adev,
-> +                           const struct auxiliary_device_id *id)
-> +{
-> +       struct pcie_m2_bt_auxdev *bt_auxdev =3D to_pcie_m2_bt_auxdev(adev=
-);
-> +       struct serdev_device *serdev =3D bt_auxdev->serdev;
-> +       const struct qca_device_data *data;
-> +       struct device *dev =3D &adev->dev;
-> +       struct qca_serdev *qcadev;
-> +       struct hci_dev *hdev;
-> +       bool controllable;
-> +       int err;
-> +
-> +       data =3D (const struct qca_device_data *)id->driver_data;
-> +       if (!data)
-> +               return -ENODATA;
-> +
-> +       qcadev =3D devm_kzalloc_obj(dev, *qcadev);
-> +       if (!qcadev)
-> +               return -ENOMEM;
-> +
-> +       qcadev->serdev_hu.serdev =3D serdev;
-> +       qcadev->btsoc_type =3D data->soc_type;
-> +       serdev_device_set_drvdata(serdev, qcadev);
-> +
-> +       qcadev->pwrseq =3D devm_pwrseq_get(dev, bt_auxdev->pwrseq_target)=
-;
-> +       if (IS_ERR(qcadev->pwrseq))
-> +               return dev_err_probe(dev, PTR_ERR(qcadev->pwrseq),
-> +                                    "failed to acquire power sequencer\n=
-");
-> +
-> +       /*
-> +        * When the host cannot gate the BT power individually, treat it =
-as
-> +        * always-on.
-> +        */
-> +       controllable =3D pwrseq_is_controllable(qcadev->pwrseq);
-> +       if (!controllable) {
-> +               err =3D pwrseq_enable(qcadev->pwrseq);
-> +               if (err)
-> +                       return dev_err_probe(dev, err,
-> +                                            "failed to power on BT devic=
-e\n");
-> +               qcadev->pwrseq =3D NULL;
-> +       }
-> +
-> +       err =3D hci_uart_register_device(&qcadev->serdev_hu, &qca_proto);
-> +       if (err)
-> +               return dev_err_probe(dev, err,
-> +                                    "failed to register hci_uart device\=
-n");
-> +
-> +       hdev =3D qcadev->serdev_hu.hdev;
-> +
-> +       if (controllable) {
-> +               hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
-> +               hdev->shutdown =3D qca_hci_shutdown;
-> +       }
-> +
-> +       if (data->capabilities & QCA_CAP_WIDEBAND_SPEECH)
-> +               hci_set_quirk(hdev, HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED);
-> +
-> +       if (!(data->capabilities & QCA_CAP_VALID_LE_STATES))
-> +               hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LE_STATES);
-> +
-> +       if (data->capabilities & QCA_CAP_HFP_HW_OFFLOAD)
-> +               qcadev->support_hfp_hw_offload =3D true;
-> +
-> +       auxiliary_set_drvdata(adev, qcadev);
-> +
-> +       return 0;
-> +}
-> +
-> +static void qca_bt_aux_remove(struct auxiliary_device *adev)
-> +{
-> +       struct qca_serdev *qcadev =3D auxiliary_get_drvdata(adev);
-> +
-> +       hci_uart_unregister_device(&qcadev->serdev_hu);
-> +}
-> +
-> +static const struct auxiliary_device_id qca_bt_aux_id_table[] =3D {
-> +       {
-> +               .name =3D "pwrseq_pcie_m2.qca2066-bt",
-> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_qca2066,
-> +       },
-> +       {
-> +               .name =3D "pwrseq_pcie_m2.wcn6855-bt",
-> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_wcn6855,
-> +       },
-> +       {
-> +               .name =3D "pwrseq_pcie_m2.wcn7850-bt",
-> +               .driver_data =3D (kernel_ulong_t)&qca_soc_data_wcn7850,
-> +       },
-> +       { }
-> +};
-> +MODULE_DEVICE_TABLE(auxiliary, qca_bt_aux_id_table);
-> +
-> +static struct auxiliary_driver qca_bt_aux_driver =3D {
-> +       .name =3D "qca_bt",
-> +       .probe =3D qca_bt_aux_probe,
-> +       .remove =3D qca_bt_aux_remove,
-> +       .id_table =3D qca_bt_aux_id_table,
-> +};
-> +
->  int __init qca_init(void)
->  {
->         serdev_device_driver_register(&qca_serdev_driver);
->
-> +       auxiliary_driver_register(&qca_bt_aux_driver);
-> +
->         return hci_uart_register_proto(&qca_proto);
+>  arch/x86/pci/fixup.c | 24 ++++++++++++++++++++++++
+>  1 file changed, 24 insertions(+)
+> 
+> diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+> index 795d81c7a4de..d8ea0e5292ae 100644
+> --- a/arch/x86/pci/fixup.c
+> +++ b/arch/x86/pci/fixup.c
+> @@ -1180,3 +1180,27 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
 >  }
->
->  int __exit qca_deinit(void)
->  {
-> +       auxiliary_driver_unregister(&qca_bt_aux_driver);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1502, quirk_tuxeo_rp_d3);
+>  #endif /* CONFIG_SUSPEND */
 > +
->         serdev_device_driver_unregister(&qca_serdev_driver);
->
->         return hci_uart_unregister_proto(&qca_proto);
-> diff --git a/include/linux/pwrseq/pcie-m2-bt.h b/include/linux/pwrseq/pci=
-e-m2-bt.h
-> new file mode 100644
-> index 000000000000..39e7475d7962
-> --- /dev/null
-> +++ b/include/linux/pwrseq/pcie-m2-bt.h
-> @@ -0,0 +1,38 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
 > +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + * Author: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com=
->
+> + * AMD erratum #1146 (Family 17h Models 00h-0Fh Revision Guide 55449). The
+> + * DPC RP PIO SysError register has inverted enable bits, so its zero reset
+> + * value escalates Root Port PIO errors to a System Error that the processor
+> + * may mishandle. Write the documented value to disable the escalation.
 > + */
-> +
-> +#ifndef __POWER_SEQUENCING_PCIE_M2_BT_H__
-> +#define __POWER_SEQUENCING_PCIE_M2_BT_H__
-> +
-> +#include <linux/auxiliary_bus.h>
-> +#include <linux/container_of.h>
-> +
-> +struct serdev_device;
-> +
-> +/**
-> + * struct pcie_m2_bt_auxdev - Auxiliary device for the Bluetooth functio=
-n of a
-> + *                            PCIe M.2 module.
-> + * @adev: Auxiliary device.
-> + * @serdev: Serdev device representing the UART transport. Allocated and=
- owned
-> + *          by the producer (power sequencing driver).
-> + * @pwrseq_target: Power sequencing target the consumer requests to powe=
-r up the
-> + *                 Bluetooth function.
-> + *
-> + * On M.2 modules exposing Bluetooth over UART, the controller is not de=
-scribed
-> + * in firmware. The power sequencing driver detects the module over PCIe=
- and
-> + * publishes this auxiliary device so that the Bluetooth driver can bind=
- to the
-> + * pre-allocated serdev transport and drive power sequencing.
-> + */
-> +struct pcie_m2_bt_auxdev {
-> +       struct auxiliary_device adev;
-> +       struct serdev_device *serdev;
-> +       const char *pwrseq_target;
-> +};
-> +
-> +#define to_pcie_m2_bt_auxdev(_adev) \
-> +       container_of(_adev, struct pcie_m2_bt_auxdev, adev)
-> +
-> +#endif /* __POWER_SEQUENCING_PCIE_M2_BT_H__ */
->
-> --
-> 2.53.0
->
 
-Netdev sashiko flagged quite a few problems with these changes:
+Question for the maintainers: should these details be left to the commit
+message rather than code comments?
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-pci-m2-bt-rewo=
-rk-v2-0-922fcad88987%40oss.qualcomm.com
+> +static void quirk_amd_dpc_rp_pio_syserror(struct pci_dev *dev)
+> +{
+> +	u16 dpc, val;
+> +
+> +	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
+> +	if (!dpc)
+> +		return;
+> +
+> +	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
+> +	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
+> +		return;
+> +
+> +	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x00070707);
+> +	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escalation\n");
+> +}
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
+> +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
+> -- 
 
-Please watch over these reviews, I won't merge until it is all green
-with sashiko.
+Otherwise, looks good to me.
 
---=20
-Luiz Augusto von Dentz
+Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
+
+Thanks,
+Yazen
+
