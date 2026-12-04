@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796350399;
-	b=Fd/ssEvKU/O34xMR3wFmAXoGmoQfaRub/R7Tv8NKB1xPZjVtdX3ilTx3sAZvdjfmduLK
-	 nTDgfNlmlo1NKY57cIJTE1Q9kMM9f3eFooe20nuM0dhc3MScpe2eTG9YxRLDS27vUO9QY
-	 m6/lUFG7nRQSqZVIwMYf/9k8EEIAs56bk6Ov7REUQPIskg49HiN9X01wgYpf/EczKq0Ua
-	 dKDD+kvZbJcZeskTcLI6UU4XoV7Y/fv+DlJrQjyd3zWj90HpZtzrkhI67NTeeUxYfMrmq
-	 CET7ws4XxjquDAtYNbKAcT18kUFGt+xOZKEnGf5rw+K/I4dLau3fy8JOJ+/XONhsr5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350399;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=c4DzXMovfsr1lDZRnTi83BIgcfyErCQVGuxEBXMgPss=;
-	b=Trs9UaWQla/Mz9DE+2GWVztHGQle23oYYiD9F0gxmsBZYFs7aKmOaR/Kp6+Sotd5/mX0
-	 5v+gUP76pltUraMrC/fEWX/oF3NVu60ttRWW9+sZ9YI2COrXgdTcQ+7BPChSe1gTaCFqo
-	 tOUT5/h8zLM0d3+yjjFRw9XY6/hSf+OexouMI/kKhHl845IwLBgtZPu+ijc4VQpsOe729
-	 DT7cn69gBoABPck/KF7j/lBSrkX4JtSSvf08AZwUGPPlRFGWa8LmiiMvPgZMGuENsPptT
-	 6loQ5O7CMzCmuAVyPrqM8BKchHoY+/j1N/ZkLzEgkr/5UH7pOlxLskD7Ae4bu3S6NBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q2Ay3Gfp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.31
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010031.outbound.protection.outlook.com [52.101.56.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796350459;
+	b=NV6YtdaUxq3kew/eTVuaqcBkkw3Vyfb483picg229e6yj08GTFXetx7k8kOxvUIXVhVX
+	 ml+F7s4MhzYJfJsCdlmR9QJuv1/9RX5yXurulis1BICsCKQUsMKhjgGPpTqoe/cs80XPP
+	 8xZlbYI892+iVlnhy2cY/3A/knDcKAWgYqNitWdBZoINJ5u2JSQHoqkbsXlhyTpYj4J22
+	 GsTAFMWa0vSuRacKGuvgHI4Ygzi3lbgFjlcReQPJo+zEg5d48IlSY5ATo9FZTPOvpa3ye
+	 pnvGjv6rlJcrsXuwW7A23M63VtwIo+rKmgJhf+Qw97dy4ECNG46lQqbGhJU3UuZ+D5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350459;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2MyD+s8pxg38EE3mOvgmtLojnSnij2Gc2ZYBWWkxZ5I=;
+	b=sSBxQtPiy48ESqDGmfhOXyQZItKHb27B0URCsZvBp2LRBMnu+yhJ2+7hD5uzoHaq3WUv
+	 nMnIlqUd4nYv4+00H1HchRMPebMSWdD7gW8n0YZyvRqx9IeeMSoRaU8AP6TRNDmTwE1o7
+	 uKVCKQUs9iZXF1ZVbTEizE60slfTgK1Z+x8FcmVWVNHf49Rw8JEerbG+0sIe4CsFNNSpA
+	 PBJ4BHfWtTIctNXdVjj6NqPn4SCZc3yK4JTNFF5QWpfZvsalVKnBpBxEQ2pRRtP9esr3X
+	 Mc94h+uxFxMbOSKz+6TK31o2ykRP6sxHFHz5ZAxDrylHxVOmjn6nm/sJs12oC/9REPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="fuh/cgvY";
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5281606A32C;
-	Fri,  4 Dec 2026 02:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5281606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED0E606A333;
+	Fri,  4 Dec 2026 02:14:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED0E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q2Ay3Gfp
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Qtv9LQObpfyDObokEIUuvXWwhzCzdxxgPEamvMD2TyHlqH/6lzgSelb59i4YzLi3PboL+GWE1uAubX595QajvpkM9KRBq0hpuzggPqXUHDyrSgoO8IaS51mb65ljFRYGNAJ8SUvze/pOoT1QwSkrgSzBFwwSRU6BE5TPKEzH1AxD2RUsmfvVVvIPFFpEqc1cA6SCuL1Pvuw6rYOicGc9mGS9CumL+Soexe+pbEWtOnS0xaXiMgehwKxR4bHf/G6vnj8GdpYZjSogcnrk9MF5XnLIsPKz7G1uHfARlMQDkvgmcom5mFCVhAnIZvogCxE1IAO/519IQT3SsJNKfeyzmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c4DzXMovfsr1lDZRnTi83BIgcfyErCQVGuxEBXMgPss=;
- b=Bltusl9QhLo8MaEfc0RQPTykI0klIC/kZwbo7JLbhwFg/GuKll8Y/MDPU7CzR734IZUAsHBAl4bw7m/OcpgV8MupV3CSHCvLU2KFaI8KKH44HTUg9VKk8ihUnGnKgxxTKG201Sej6BOnwemmIMma6sFYN3midrEBfY9xvfr9nRgvduYTTgXDy8juytdB8qap6ese7lxld+FGiyI7nMWR3Gv42biav3h4qlVPxMS08JLXwEEQtuwX4ynv3qXzMyG6yXP4W0nxrWFCsO6b18zMfs7y6squJzjw8bRUMqp66Djs+N0cEl2dYQfFsJKh1HlEX7BhiFhNLXSU8BlHqWyTug==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=c4DzXMovfsr1lDZRnTi83BIgcfyErCQVGuxEBXMgPss=;
- b=Q2Ay3GfpXlQqF7gXNgw3qgJlXsUWziJzqvaB9SKoeL9FItb0xfSHWlMFmpKYzcgQjL0W8j84dkC2QbC4mApEOOFkwO+gt6tsZDCOoNnvc4yOGgi9qG044xEeBSxy7VnSJ1SxyVVc5V/NfSiZ5uo5oAkvEiDX75fMBFcahhrh7/CsBU4/GbRfiBsX7npvy20zwSaOUkUD59Je4laRK7ww1Z/io4V0DUZeJ/7UTk+pExLCiExb+qEkyU4JhXsRtsYNGWrtd2poH5hTKNeswyUROLbRtLGX1O8q3tF3Oxos33Z4UNIyK/8zbj7Mn0/kFhgyjPafKgd3R/vMLi3bihj84w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
- by CYYPR12MB8750.namprd12.prod.outlook.com (2603:10b6:930:be::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 02:13:08 +0000
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 02:13:08 +0000
-Message-ID: <67968e48-afca-4ee6-a259-437d4a778edf@nvidia.com>
-Date: Thu, 3 Dec 2026 21:12:59 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/5] rust: vfio: add PCI variant driver abstractions
-To: Danilo Krummrich <dakr@kernel.org>, Gary Guo <gary@garyguo.net>
-Cc: acourbot@nvidia.com, kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
- nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org, alex@shazbot.org,
- jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com,
- kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org,
- alex.gaynor@gmail.com, boqun.feng@gmail.com, bjorn3_gh@protonmail.com,
- lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
- tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com,
- cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com,
- ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com,
- targupta@nvidia.com, linux-kernel@vger.kernel.org, zhiwang@kernel.org,
- zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com,
- kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org,
- "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
- Lorenzo Stoakes <ljs@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-4-xinmengs@nvidia.com>
- <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
- <DNAKJDWJ4JHK.JRY1IDO00NSZ@kernel.org>
-Content-Language: en-US
-From: Simon Song <xinmengs@nvidia.com>
-In-Reply-To: <DNAKJDWJ4JHK.JRY1IDO00NSZ@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR05CA0087.namprd05.prod.outlook.com
- (2603:10b6:a03:332::32) To CY5PR12MB6549.namprd12.prod.outlook.com
- (2603:10b6:930:43::6)
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=fuh/cgvY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796350449;
+	bh=2MyD+s8pxg38EE3mOvgmtLojnSnij2Gc2ZYBWWkxZ5I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fuh/cgvYt3WRU6za4IlzixuX7jNXiVhohLV9sXGIlSepK77snYwpRAM4/VOBn1Dur
+	 3jjgubgAlqG3NtlPz5fgGXait8CdbUIGAge4C5V0KeHbIT4FQAfMuRTClF/UjM99fu
+	 kEEqOzyQ42iaCBHR7pU1LcHLkL9ua/iSEXfeVXlI=
+Received: from localhost.localdomain ([107.173.101.132])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 3831C655; Fri, 04 Dec 2026 10:14:03 +0800
+X-QQ-mid: xmsmtpt1796350443tipq869h9
+Message-ID: <tencent_244240C50457B73D6BD4DCD9C2269E33A808@qq.com>
+X-QQ-XMAILINFO: Mi+38GKm5OhVyhcLIydVEE/a1JkMYgMYpXSomW5Jqe9+NXtHOJyKugTwSBXxZr
+	 VMOoY2P6EdxMu95xzty5wAIEXMFBfaZL8K2oQTqX7YEQKGHejjbJ6EXGEMg+OH6tiuQks+H9dCy+
+	 VRD00K9iPJb0AEomeEdo4DXV74QQXA7ZL5YfK2/gUYxuOL9ytfAcRdqW9A7sd+GhJJ0H5d4iTtX4
+	 g29CM0bfWI4fiDqeUxECAZCQrYIDCTJRGHhWz/T86295nhnaKIoXbeExaMqTeJA33zjYDO2CBIND
+	 zgdXeaa1HB/0/5O3eHa2aqgclrK5tB3AGege+XqgAh+2CuovpiAaGQ6pyY02Hty1wzmpiT8lJLgW
+	 CYBbIA0KjMm8sdZayePB0EgqVLEONyPpxaMtWf5atDujp1Q6dJvA3Did/C5fjm6WQjvq5gkx0dMx
+	 oAgtMvW5rtlZ+BzvNnAWrdXBaEgaQmO87yTNzSDDfFHx5S1OI97BjhG1QSqXsAqgb8I5pA6xcxIx
+	 OfNs8bF9igXoXQFjHMtMDm5j1fDcjz5ZmWHwyVQnO63iNV2FX6zBsfSkpgzUwCcnuS9mGyNEMUvb
+	 VDqPZwavkc+PR3WzT+ixYzOnrupzv+FU2+71mGd0Q0zSowcrCyJeTgADOHunbdm9wHOSxrg/MloE
+	 vTCXTy+bAJPXwLPc2kw9wUaiDMriZtQx3hViknAKKu8WvZhs2uUGLNJ0DJh98SIQZhpUuuJ/ZzC0
+	 2tsAo/tjQSc03vd8AOI9KP2RjDv5pMsh4XQavUxgNBQC4NkOAX/TV2+zCkp4UItI4N7vTqSGJR9B
+	 aitNCBR85kegnRXQVH1jr33Z+0HPipmEm9VfGpro3XVK7rySmM5YOKjGEdEbeoWzVUG+r4Ge0J/h
+	 ITE1pBO86KSKp+bKHwK+6jvaUitNO0sVeKKDxjdSXfbW5uILjl/SD/Sgwo+apSFYaVLfiaVybIoN
+	 QbC8Nac2paSEoRQoJ8vgWW6Cl7nie79IDFhN4eQ9kr5LsgpYE6J311NpkXw7+8
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
+To: lukas@wunner.de
+Cc: helgaas@kernel.org,
+	bhelgaas@google.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] PCI/DPC: Increase recovery timeout to 60 seconds
+Date: Fri,  4 Dec 2026 10:14:02 +0800
+X-OQ-MSGID: <20261204021402.2360805-1-ziyou.dev@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <tencent_BA4D887B4358C473171507488D60E3F66205@qq.com>
+References: <tencent_BA4D887B4358C473171507488D60E3F66205@qq.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -113,131 +83,17 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|CYYPR12MB8750:EE_
-X-MS-Office365-Filtering-Correlation-Id: cf34b227-18a6-4d29-d394-08df51ac233d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|261026121527099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261021121427099003|261009223027099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	3hISp1+GlIhslNjfDEdxdyr2u34du+THX8DjMBK1p85GhOx7ITu0DJQpBEe6jRp3BwyP9FnMP9hcg2Tcd6rh9erwnI6Ea7CFOzuKuv83ROntElKv5VuEmijzhYOix+ZbA4Rqvt9jV24KRUglDWBh999A1gEdWQT73bXeae/rlZddcPGg+g8m5aTdhpDk1QrwGx29ow49RLqBjsNCt4R5SesbBi9Ck3Chzs0bppYQEl1q7Kml8z6n0owsSO4+XS/62X9hwmhdA6DBf0SXOyfnxKFJxPu1Gb9IXiUJBByDAv/eLO46ArYptHx+C3dWWIMg2zX4FYG4sbcIUVzzt/91keQtpSa/UqA3urnP5WlvEmYfKzzetGXv2iOb3KuKPcOaRh3j5XoO6KqNtzKO/LAOc9ETBoSf5f3OXXJVlfYN51shWEm4DMZDRGRvqh5MZlgdgFwnF8xEDJE6lt60REYak7TKw96Mhb/ws2zoPfKvruIRKbZ5lfwpvoAQrJYvXrjMBiU7XDs4mJGQWKZO5089iZ7lzXew1+UTKbkpmfWsawCZFoCfWhgVNVc2i0Fkvp6AoORKfegr1Sq1jiAPijFVATCd5MJ+ZAyot86ghBDhbYINuzvesFe2/1ImKyVHvsspdkBxX49a9HqaeHoKh/1HO758yemWKfHslw6GgfOPW2E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6549.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261026121527099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WXVPVGJHSDVoN3VIWGFsZi9GbmdvamlpUk8zZU1TZnFXTjhZUzdOalBra1ZE?=
- =?utf-8?B?ek44U3hNQ0lMRDVLRGx0d3dkYmVDTTI2NmtrQUN4Z0tqTXgyUEpObHcrakZN?=
- =?utf-8?B?dEVMT0owR0k2anZ2WWdEZE1lTDZseVpFMGU4SHROZUo4YWhIY0MxMnZFdjUr?=
- =?utf-8?B?YnFPeFplRjNTbWVPRER4SVJVMGUxYkNMUEJIZWc0WldnTU5MT0ZGS21La1VS?=
- =?utf-8?B?UXkwd1I5VUUzekxCZWg5ZWRuUG8rU2c3S3NVaVIwRzNnYzR6TEdmcnJmUDFm?=
- =?utf-8?B?Q3J6cHhybHR4TGZJNlFIYStYQVBWYzBNM2QrRzBjWko2NTFyNE1wZmF3cUI3?=
- =?utf-8?B?ajd3RjJFWFAyWW1lNTZoUnFJc1RiTERBMUt5dmJZT2ZzVmk4NU1vbHdRT2Ew?=
- =?utf-8?B?b3QwUkxMSmlpUko2Q2Q1bnNmWXg4VGg0MGo0KzJrNVlscmh1UVJxWXQ1Qmt6?=
- =?utf-8?B?Z0tZZUJacmMyeFoyS05Ec0pDNUp5WTQyZGw1NUlBVEFUb1l3TWVzQnN2VUVG?=
- =?utf-8?B?TElBVXFpTFcwMmNsRW1ncWU4WW9NWUNyQk5EWEY5clVFcndJTEVRRTZCZzkv?=
- =?utf-8?B?dzJ2S3pjNE1FQ2MvM0JKOGNvVFVtd2UvaEhTbkJwOTQvYjIrdDhJTTZYTXov?=
- =?utf-8?B?K0FMZmpDSG9tbXpKOUgrZDA2cDFWK21aMGFHY0tpdFJpaE9ldllaK25IUDl1?=
- =?utf-8?B?UmxNcTAvaDV5VlkyZXo0eHRQVGpJdW5kNGFiRm5sRUplc2xKQUhrMnZZcmNm?=
- =?utf-8?B?NWk4SlpKNmJmT3FpUTBIKzh0NW9Hemh2Y0Q4OW5JejR5Ym9OM2E3dC9LY1Ft?=
- =?utf-8?B?SGZYbk4xYU1jM3UrbXQ1Ny9XVFk0UXJVMDdmTkNnK0dLZTFTMkpQUHQ1TWpD?=
- =?utf-8?B?QnBOdHNBU1pRU1FkMEF3RWt3MHBSMDZTNDNpNUtBTmpIODV2cWVGTlA5TkJk?=
- =?utf-8?B?S2RsTmNYcmQ4VWRJRDc1c0dVeHBLcFQzV1Y5NUNRZGxyVUQ5Z0lXd2dRS0d4?=
- =?utf-8?B?U0dIRG5yZmtWV1YwaTE2d0V2cDRVNnJ5YXJISVdyR3YzZUxadkxwUnF2QXU0?=
- =?utf-8?B?YzY2R3R4VnlrbjdZcWVoN1huZ0I3ZE9BdHNSM0tpQkVCY2c2d0hqTFh2ZVNh?=
- =?utf-8?B?MzhMSlhhQ3BlVEdvaHB0dkdDMk5FdElBeWV1dDZ5Unl1VFFvbmpKQzNKd1Z4?=
- =?utf-8?B?K3pMUXZ2cnRGRHJyTUNmRVJFRkRqdUVrR0FOT2pFVVN5anZSNGxNZzFLUHY5?=
- =?utf-8?B?akxNOTdNY2RqY25IQ045clNQUWJPMXpOcksxUWJlWSt5OE9zdElFU3RhMzlE?=
- =?utf-8?B?NWxmdFVSOFJndHVBeEFSR2hVRWx2SUM4VHVWTk1tSmZ6c1AxSnZpbDErSjdH?=
- =?utf-8?B?YTJpL01pc1h3UFAyMXdpNURjS2w3eGU2N21DcWcrN2tDelN1a2I2NENzSDRP?=
- =?utf-8?B?MlhESW1VTk5WU0pkMDgvNDE2UVN5RTQ5cFg3Q2hMejU2bWlYbmsxVFBQbzdo?=
- =?utf-8?B?UDdLQmVNRVhTMXV6SFBodlZGK2FnY01rTm5YZkZvc1FoWmIra0hQSmthUmpx?=
- =?utf-8?B?VzNOQWVFMDJkcG9KY25NaEltejhsbWYvZGxGUExLbGdMOHpBZGtpdmRiNzds?=
- =?utf-8?B?VkxIVGUwN1JOTDd3SXFxN3NldXplUG5PUXJqQ0p4Q1UwV2pzU1pKd2pqMFNP?=
- =?utf-8?B?RlN5czViRHdNYXdGNFY0TDJ3YXpQQ2thTlNzMGI2NWE5bGp4UUkwUVRqTDIy?=
- =?utf-8?B?ci8xRmwvWnVNRk5xOVE3eXJFQ0pkUEpqb1JTRXdWQUdqak1WUmlJQ3ZkWWdM?=
- =?utf-8?B?anNnVUpTNXh3Vnpsb2d3NEplbm5vRk90YXNyVDlBN0ZJMy94RXo1TTFZR2pT?=
- =?utf-8?B?RkZXbWdkWUdZSC9JUUtOamdhT0NFRE1RbDYyVlVxQVF3OUYrcDJxUkdQbWF1?=
- =?utf-8?B?NkU0VVNBcThKejdFQW9lTXhDMEgzTWhldG12UkM2RFBkVDZJNXZnRkwrT01Y?=
- =?utf-8?B?dElPQ0lsSzM1SUZoaXBzOXFlOTIxTFpubzZZaTN5OGVhK3drQmcxbjJqckZh?=
- =?utf-8?B?YVlVaXg5ZjkwZ3FKbVdaZmlXdVFxeVdHb1BpNkg3L1I3T0UrYkd6emRPdlJG?=
- =?utf-8?B?Vi8zNkhSU3VjNCtpaXZEdG1VYmJncnJXeXkzbW5DVmM5VEFnVnNxcGVMMUx2?=
- =?utf-8?B?alB2RmxCTzdCUXVJSWw0VDBma0dWOGY0WU5QRDkzMVRyUWI1T21yYkp1bWFW?=
- =?utf-8?B?OEhscmRNc0hLRFdWWmU0MldPbFRTT3BrTmR1RGNoR2ZFN0d2TVhHQ1FYeXZq?=
- =?utf-8?B?VG5MRmExMWxNK1Y5L0s1eXVCR2pSay9JRDQ4REFLOVBLdjJFbklaUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cf34b227-18a6-4d29-d394-08df51ac233d
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 02:13:07.8977
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FvBZgGABWZ5RqyroQ/giPjIyfk6MeBUuWxGJBm30JfJShsKmT3YlrRyBIm8MhzPq/cUu9QXXYyz89+myuTJ79g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8750
+Content-Transfer-Encoding: 8bit
 
-On 12/2/2026 4:35 PM, Danilo Krummrich wrote:
-...
->> D has no association with `pci::Device` at all so it can be completely arbitrary
->> and the checks here don't really serve any soundness purpose.
-> 
-> The unsafe contract currently requires D to be the bound driver, but we can
-> avoid relying on that by checking the actual driver. I suggest adding the
-> following methods to pci::Device<Bound> instead.
-> 
-> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-> index 03b210a21cef..444a791ee534 100644
-> --- a/rust/kernel/pci.rs
-> +++ b/rust/kernel/pci.rs
-> @@ -795,6 +795,34 @@ pub fn pci_class(&self) -> Class {
->      }
->  }
->  
-> +impl Device<device::Bound> {
-> +    /// Returns whether the bound driver manages DMA ownership.
-> +    #[inline]
-> +    pub fn driver_has_managed_dma(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchanged.
-> +        let driver = unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct pci_driver`.
-> +        let driver = unsafe { container_of!(driver, bindings::pci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `driver_managed_dma` is immutable while registered.
-> +        unsafe { (*driver).driver_managed_dma }
-> +    }
-> +
-> +    /// Returns whether the bound driver provides an SR-IOV configuration callback.
-> +    #[inline]
-> +    pub fn driver_has_sriov_configure(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchanged.
-> +        let driver = unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct pci_driver`.
-> +        let driver = unsafe { container_of!(driver, bindings::pci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `sriov_configure` is immutable while registered.
-> +        unsafe { (*driver).sriov_configure }.is_some()
-> +    }
-> +}
-> +
->  impl<'a> Device<device::Core<'a>> {
->      /// Returns the total number of VFs, or [`None`] if SR-IOV is not available.
->      #[inline]
-> 
-> We could also have a new type pci::BoundDriver with Opaque<bindings::pci_driver>
-> having the corresponding methods, but that seems overkill for now.
+Hi Bjorn, Lukas,
 
-I will add this in next patch, then dropped D from Registration::new and check the bound driver at runtime:
+Gentle ping on this patch.  It's been two weeks since I replied to
+Lukas' question about the ACS Violation in the log.  Happy to provide
+more details or rework the patch if needed.
 
--    pub unsafe fn new<D: pci::Driver>(
-+    pub unsafe fn new(
-         pdev: &'a pci::Device<device::Core<'_>>,
-         reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
-     ) -> Result<Self> {
--        const_assert!(D::DRIVER_MANAGED_DMA.is_some(), ...);
--        const_assert!(!D::HAS_SRIOV_ENABLE && !D::HAS_SRIOV_DISABLE, ...);
-+        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_configure() {
-+            return Err(EINVAL);
-+        }
+This fixes a DPC recovery failure on devices that need a few seconds
+to become config-ready again, and is marked for stable.
+
+Thanks,
+Ziyou
+
