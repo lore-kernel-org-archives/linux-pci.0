@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.56.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1796408179;
-	b=P2+6fmkGOwZ9KqZgs9Ylf10/LTAz37juWUPUjdg4UklfIxDky3o4LgodYiMaKM2uk+Ct
-	 sek6OWSZN772JVTO24pfTO1pCzj4vMD8MV720WzaaZGEm7Joj/9oDoX3PRMjhH/cERjxp
-	 i/PCO5DEZvZMweeCugWk9mZ6BgDmlu41gidmh4L+sW3/zj4BbgRlEx4lfs22ekkQSFaK3
-	 b9zTUTEst1u+xGNZtkqjojA1cNdA6IHVrONxEvfi3EmpKRn4lKsZ29+G5OdAb7oeHVDJs
-	 HnlkOfZ9FVTEeYJ+yfDDGNAq6bK8XkCRVSkGHQP0+y0G1mMQyh5hQIb15skJLmd8cgg==
+	b=BAuiifd2niEdIhtjMwByatkw1PNA/gt02fXn6POfgAWY0aX0DBWJsbhQ345HPUy6GX4M
+	 fCgSDP42CDjaU0osECR3gdGpzKVnRIDHup/77nPv1jsKJv5r4+m4nSfKPCaZkvAwZ/mON
+	 poxAOhxekxjIZa6M75ud7/xLqpTehyDqcuFoa3g2GqP0rGIvmwblcVFgDNcx1u302vJKK
+	 J1Qc5i4m6mue0tKabcc0qr5eIZ3UoaKco3HPEEMryf7W2f+/8Hxphjzdsl2px2xQlxFEN
+	 eL+dEs8m8u/V21jZDQeDogc+pNQUN4ZVj804o9tn119IuAUmbJQAKsZRXlZnT21yIxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796408179;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
 	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ji+We4iGWHywGf3jhzqgnrkB+ngBAuf/evmDjRwE2W8=;
-	b=q8qyXXWs19Ak6PfHCyTL+OmssWhk7Tob6NdMJEro140nRcSRvQXQpHimXXJDBwzagANG
-	 cBcGEPQCaWaYHC5r9N14K09A52pwTW5tD35aCrracL88mTGSAwrv6n4OBTRJO7LW0waDQ
-	 3Kzfxj6VFV+dn9ru5JqUHpzIKQdAQQ9qKAmESQ+v4LaNkh/OJUJULnb+/mOKuc6vn+aJu
-	 uqp1Ymbl5lyoSDQB3JHW1ZlowDhaLhchh079gwwqK7HniT8f2TCHytn8RdQvPSx5szZPi
-	 UB4FLe0yd+8mDOuq0k+/gewOUxfkfsSSF50e8FQ0NJ0Bvm6EYpnkrfcF4U1ThTJeAFw==
+	bh=tFbzXj1zM/pUBetSvI2QeSXq8mbBDkxgO4MAotu5oVQ=;
+	b=revxhjjTjZ+mCVsRVcEDuN0yhX+XpKLK/ySw0yfWbMO5lWa4ME+ujZF/xbgpMI+Ry4wZ
+	 aqoWAZZ2koUtE/Mf8+LuWAOYXw920x0r9/6/qSHidwcV1eupmZpqoKSXkOsfJc/baruMX
+	 +4geTFhi+zOBQrmSmQF4ErdvqlcPB/y9vupuyXWFj0jXOewZwJCyo4GuHUebPzjRpm+GJ
+	 vo8cRqxJhyTDbbzaLyPMxVlzmpzMEvI5sG8DPFsiz+xcO2kdBQwmaSXBaz549YEUJW4Qj
+	 tVx/iRNS+4cI3Zm0JNaHe9bPNffQsB0p+gSLNQJ8lcHaui0UOA8NUvXPYIEQW8O4qVg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vH4Qe0Kd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.30
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012030.outbound.protection.outlook.com [52.101.48.30])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="jMAFVee/";
+	arc=fail smtp.remote-ip=52.101.56.3
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010003.outbound.protection.outlook.com [52.101.56.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4ED606A322;
-	Fri,  4 Dec 2026 18:16:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC4ED606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E76D606A32C;
+	Fri,  4 Dec 2026 18:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E76D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vH4Qe0Kd
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jMAFVee/
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YTLB+aoW9VSA+WOyBr+0gnXFsnP4hrxvV3jEAn8ZfBepp4Vn+MjTkgJUV39OVLK40wMiWHoDXoHU7WK3khbEOOWObGBTZNxk/Jh/y83R3rpQ4lNUC7rAJDf/qq9Uvj7BJ+CBkh/lg9XCBFtSMoao1+2AKY5kVwMaRXaC/bJQlJwoNPFrAPhxPtKC9AURtT15bjOiGzxcPAK+aM0pjigZRAcT1siti5HjSBZH50kMD2sBx8HdIloMzbVQzZwY3RAX9D+5iUEP/MWJbnyNldqGW+1dFZatCv64o6ipuVaLCsI4poYf2XV80OyBDrRpwCc8cxILpxEEZZLt8UdlMgNhiw==
+ b=o4T/Z6vHMytiIK9t2ub40o8fWUzkZ4Q1ghIi4IeoIL/ggLjGNF1H7Tl6bJn1er3U3EVBzRWMrtLjPOzghkWmkdghaC2JSMVXwhvd5igjANE42ZE5t+jb32FDEWxWXykp2ktnYMIQTqgzKvpFL15gOJlcUObllM6i2U4d2IAHXarug1nyQj3gxJt8jK0q/lIZGfWE3B0vkQGtHmaD3g0/j1VmbEZ2EGPyxM1Y7m+xIBWkMTMsGm8a6tSZ1qLbPWd1jIOwM2ksHfn35VZd0L2x+0MJ/VPHxQR7OrfQcOcXusjJ1uhOdHk7UvhVXrzvEiSS+p4EUYCNLPXCjL06DI3Z5w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ji+We4iGWHywGf3jhzqgnrkB+ngBAuf/evmDjRwE2W8=;
- b=tcNod3BcfWP6OduuV8fpeigofr0Zmg2C88HYDPMd5f/69IWKhfRE/R17XRQtmuAbQsFFoEC5MNZqxA69BpNWaefbySo3/GL8VflWItMVL1MzqAOj/cRgXbueltKAGZ70sd8tUg1Alemz1VNV72qPOU5lvgUEep6AmU6WJWSj2AmjVEuwlnF47XZPVz3a/nVtP7YaFbxmKGR7okVSN2WU/9e2q6iyrcsp2hBiZHEpLlL3q6ZaUQ/ufy/QObnHNcTujZQ5GLn6IOF0nhskm/O22zlcMPL7PinS4bt+VQfnePXqERT5EH22rrz15+8BYPg9otku1fYP/h89jB1lN60Iyg==
+ bh=tFbzXj1zM/pUBetSvI2QeSXq8mbBDkxgO4MAotu5oVQ=;
+ b=fxb4vFDsqxFPx4DeH6gvWWNQd2bD+Xu/yK2qw+MBwUAOPaS2SnnARtgmO16HyvRob2131/ouxz8kTnQWsm7aimyQL92IWSX7l7FgP61F8n0z21r6x42yyIA7tbGJws9pWHt63FXQ9d567Jg+7p6Ji0vmm+aaQa7stjJXk0rX1biV1CwhiUH42T3PgPXSGUyUPzjSV53n4ZMCnYE2ssTUq54hbO1E+sxtaGUlyxrt02WDhihtTBrW8I3kVFSMEOJ+UTNvN6IroiM/qrvHcfOIfHXfhJixty69oee7QuBXmnXhh+/aYqELkraLge7BNgeHP5/QyiAvaha+RDnBSYy1hw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ji+We4iGWHywGf3jhzqgnrkB+ngBAuf/evmDjRwE2W8=;
- b=vH4Qe0KdziD7Cukp6H1l2jVif1WIQFiv7Exltk5q0YEzY9Mq0KUDaqQhzYi6eAeMp7F/vRSO8XXijURUduJ7z2hBaoV22YwZU69SAJeuuzyuPgh16egU/lutNFW45VdbB9++7sWMrsWrh7WLflSsU03Kip8SssN+xLPggnD2XLI=
-Received: from CH2PR16CA0012.namprd16.prod.outlook.com (2603:10b6:610:50::22)
- by SAWPR12MB999292.namprd12.prod.outlook.com (2603:10b6:806:55c::24) with
+ bh=tFbzXj1zM/pUBetSvI2QeSXq8mbBDkxgO4MAotu5oVQ=;
+ b=jMAFVee/EABkCtMUh493h/D2STnsvTK5THLrmv5WzosbiO1kEfxgCk8AeAoPg9ELYn/EZiG0DJItKul0fNYeRGjMzqWQA1hFkLRCrmpoiIf8avhoVna80R7aL5qSVeRVgGFQWuEvWtMQIIkQxvXazFbZDrziaXCNqHgBih2Gwn4=
+Received: from CH2PR16CA0003.namprd16.prod.outlook.com (2603:10b6:610:50::13)
+ by IA3PR12MB870165.namprd12.prod.outlook.com (2603:10b6:208:711::15) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 18:16:15 +0000
+ 2026 18:16:16 +0000
 Received: from BL2PEPF000352CD.namprd02.prod.outlook.com
- (2603:10b6:610:50:cafe::1a) by CH2PR16CA0012.outlook.office365.com
- (2603:10b6:610:50::22) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:610:50:cafe::5d) by CH2PR16CA0003.outlook.office365.com
+ (2603:10b6:610:50::13) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 18:16:15 +0000
+ Dec 2026 18:16:16 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -82,19 +82,19 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  BL2PEPF000352CD.mail.protection.outlook.com (10.167.249.135) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 18:16:15 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 18:16:16 +0000
 Received: from quartz-7b1chost (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 12:16:06 -0600
+ 2026 12:16:07 -0600
 From: Yazen Ghannam <yazen.ghannam@amd.com>
 To: <bhelgaas@google.com>, <linux-pci@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-acpi@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>
 CC: Yazen Ghannam <yazen.ghannam@amd.com>
-Subject: [PATCH v3 1/6] PCI/portdrv: Group PCI Exp Cap services into a single mask
-Date: Fri, 4 Dec 2026 12:15:49 -0600
-Message-ID: <20261204181556.1418843-2-yazen.ghannam@amd.com>
+Subject: [PATCH v3 2/6] PCI: Add pci_clear_and_set_config_word()
+Date: Fri, 4 Dec 2026 12:15:50 -0600
+Message-ID: <20261204181556.1418843-3-yazen.ghannam@amd.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204181556.1418843-1-yazen.ghannam@amd.com>
 References: <20261204181556.1418843-1-yazen.ghannam@amd.com>
@@ -107,113 +107,86 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL2PEPF000352CD:EE_|SAWPR12MB999292:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8c17f91a-5b47-4b69-cb1f-08df5232af4b
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352CD:EE_|IA3PR12MB870165:EE_
+X-MS-Office365-Filtering-Correlation-Id: aacdb205-839a-4394-cada-08df5232afc4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021121427099003|261102123227099003|261021123027099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|376014|23010399003|11063799006|261009223027099003|18002099003|22082099003|56012099006|261102130727099003|10067099003|261102123227099003|261021121427099003|261026121527099003;
 X-Microsoft-Antispam-Message-Info:
-	THmTXTTMTEZ7uRlUQazF7mZIwal6LNwlYWwGnhBtg7nWnI7oV7Lb1ZFbN7gIq0ns0TkBlltmVYOCBzATEh/WBSkxPzZy02hzjIsKWdp2/uoi77Hzfx9YYQCP3TT0LhMDeV0OlbQA5L8RWDWDCNDFtrSq0aGFjDBb7JjVdaPXA6Rl70LJderwVWoTMllxpirayvMXLc/mMzOqPyK3lx7G8dUuH5BSQujYRodh+WxynRBIvNWIPf08M+v196p0SzQ9Nqwc0sJ4AaXXWMcV6hVpvs5EcgQAAY/32hFj759/QsiVpy/aumGzfqj8axc7ZnysHmAkK56yTjLfWDrrl9QDDOaao+mv+Jd5isKelS64z90UJAj1PHZdDVnNG9FTLIgIrb3FhYTskfxB7bHNYfm9I2yfIgkOnCkSm0wZCEMucJiaOrfrW8m7+9x/CuE0aRcVf71lKNVP5EMxrWk66IGXdhKSDTcpu8rS2hp8QZy5y+zjf8h/V+6dNYzLZwq1Sc6f9IphrMknNvreC3Vgrt8roXDp11Gcu6pYbvYQ8TwoLMkeGAqSG5JnHiiHpuifL3Xhw1ss4tT8CR9PXOQYuN6qVr1U+jPtLdpTvTatpaGJzbW9icQ2i1nLDpUcMNNC5jA7o56aYSoGkT6TBZXtDEV48/Ss0s7CE3NbjOn1edpeXuVpkxfU18HOj18EXL54hnnC9uyUmhp9SopmbdhzAmdneg==
+	IYJfairXyGDpAwiwtFhgxmC48VvsPHT18m/ouierqPqiJcs3oqX6D3WolJjJL8gNdGaLabMBZKZV+WWWRZXS79IqwwCNnuN0VKkDPtS8lce6ivXeQqU1x2XjuA87wofCaEDGtZU0lQKrLqg9DCawrs6wPJBUAfIlrr4nOpsOsuyUgDhzcvQlnwnrpAPtdL5Ybm5+lF9lnZZDYBmBYFZ+Zj8vp1thrWwl3ILu8XCfTC+XBf9jcrpvrjVseeRnmCU/tl5TDsHsTXNuJ1rsPma4VTIOkAdcna7Jmev+ZeEmUTguqgIsOboJp0xMGnn3a0K213Xm6qwtfqEH7sATA+baYiymEHbqO8yD8pj1mHSwBFuJzs8h51pTXOQx+mmuTowfls6a2Fkhm8nSEENckJd971Vj8k763In+TsibkeuNNayTnsEIgkZtVRQGwxTR+LxhuYLLo1s69G9/sX0nOEiMKmbc4t/u+qIJzVoHlrwzX6ERzLDWyYZt1EXIqhN1ivMVDlQW3+ylhXjJ6icyx/DKjF+8CgLGxbaoNI8seUVIwl4FzcDkC0s18YDYQXtWEY1/iZaQ7vpAV1e7+k0J+Z5UDmtlsu1WoSQ5obEPnnpq2B0mm/t92yOHmkt7/ozadib2Sa3HVY4xLXnePNsju0qXie8un0E1JJR2D4RRppcQ38x9iJ8UAoSfzoykSwvWkfdmFtVIFycGXjKj1xKdEQHdBA==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(376014)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102130727099003)(10067099003)(261102123227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	vrilW5J+pIJuB0pdhmt8C6ewYoOTQVmoikd9DKPbE9q+ZWxlZDH61achEH9KEXH73VolKudZyDtFMcwUfD1u+zA9omHWo+55Mv+RpZ/1/CkJZY/x/U+2UQYydZy+ud3oA0J5uaGerNwDy/4ZkEFapw+4xmEKz2txWD3Dal1/EW8hSn271nsKCBL/HmYB6iuKPkp+EhFEiPLAWuMuuGEYO6D04diVUfU/vhWlFt7Crvjuw6zsh543XW5Ob1/HMO2JzGC0Jin1Ei+JD9VCsz3iBA2TwbhFvRXmPZO1eamq2rR5AZawIo0OEcI8j/AXz95DEL5Hnqtcv7h53NZjJbDg4Bsv2lAiJ8Z7o+3JDzwC0v07eRTQEBokGtLyM5a6U5p8zmN3UUL0ttdTS0MbiJBGgSa9C9FuNbWq2/+PUTgCLOxHvpxTewfQUzptanYeidph
+	HjaW//alu4gV77dv+a/BvELqV4nUQGPqDuGDoQd+P2ufsL0VLSTaUyftCbdRmKAVH5lAadiXjXlorL3TUKOvpWQEzqf7uhk2LgTStvxYqcTMyz9Xi58jtTtbFp5vPeTwrMTkhlatb1CKNfPKfD47iyd4TPMBLMIfWYNzoLZnK76tg1vaPxnOaPOKJEQHt3QJB1zuzoiP+6hA+M6oJOZtbKpmAj+5/XrkQftZNMk38XlVAs3nON4PUD/aohWRFXYxDYoYszdaGLOru56FiyquBO5jHRsQaGIw69K2HbszgaVsk5n6UiQzoc8G3Em4w81YZL7hu0L8tfrOuy7NKGAv6eRNjFmB7L805gD1uwkZzBYJJiLLUBuhseSgjISPcFLR7s/ySUGpMP78ifnO9HblMDN58op/KSBId6z7Zhz7jpNPR1xG4mSDK0jwCIPLNP/9
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:16:15.2251
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:16:16.0304
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8c17f91a-5b47-4b69-cb1f-08df5232af4b
+X-MS-Exchange-CrossTenant-Network-Message-Id: aacdb205-839a-4394-cada-08df5232afc4
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	BL2PEPF000352CD.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAWPR12MB999292
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB870165
 
-PME, hotplug and bandwidth notification share the PCI Express Capability
-interrupt vector. The set is open-coded as a bitmask in two places.
+A word register that shares its dword with RW1CS bits cannot use
+pci_clear_and_set_config_dword(). Writing the dword back would clear any
+status bits that are set.
 
-Define PCIE_PORT_SERVICES_EXPCAP beside the service bits and use it.
-Assign the shared vector by iterating the mask, so adding a service is a
-single edit.
+Add the word-sized counterpart. Only the PCI core needs it, so declare it
+in drivers/pci/pci.h and don't export it.
 
-The loop writes only the irqs[] slots of services in the mask. The old
-code also filled the other slots of the group, which were never read.
-
-No functional change intended.
-
+Suggested-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Yazen Ghannam <yazen.ghannam@amd.com>
 ---
- drivers/pci/pcie/portdrv.c | 16 ++++++++--------
- drivers/pci/pcie/portdrv.h |  5 +++++
- 2 files changed, 13 insertions(+), 8 deletions(-)
+ drivers/pci/access.c | 11 +++++++++++
+ drivers/pci/pci.h    |  2 ++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-index f1beb440a3dc..17a2d4a12349 100644
---- a/drivers/pci/pcie/portdrv.c
-+++ b/drivers/pci/pcie/portdrv.c
-@@ -67,8 +67,7 @@ static int pcie_message_numbers(struct pci_dev *dev, int mask,
- 	 * 7.8.2, 7.10.10, 7.31.2.
- 	 */
+diff --git a/drivers/pci/access.c b/drivers/pci/access.c
+index b123da16b63b..38619bc9c7f9 100644
+--- a/drivers/pci/access.c
++++ b/drivers/pci/access.c
+@@ -613,6 +613,17 @@ int pci_write_config_dword(const struct pci_dev *dev, int where,
+ }
+ EXPORT_SYMBOL(pci_write_config_dword);
  
--	if (mask & (PCIE_PORT_SERVICE_PME | PCIE_PORT_SERVICE_HP |
--		    PCIE_PORT_SERVICE_BWCTRL)) {
-+	if (mask & PCIE_PORT_SERVICES_EXPCAP) {
- 		pcie_capability_read_word(dev, PCI_EXP_FLAGS, &reg16);
- 		*pme = FIELD_GET(PCI_EXP_FLAGS_IRQ, reg16);
- 		nvec = *pme + 1;
-@@ -114,6 +113,8 @@ static int pcie_port_enable_irq_vec(struct pci_dev *dev, int *irqs, int mask)
- {
- 	int nr_entries, nvec, pcie_irq;
- 	u32 pme = 0, aer = 0, dpc = 0;
-+	unsigned long expcap;
-+	unsigned int i;
- 
- 	/* Allocate the maximum possible number of MSI/MSI-X vectors */
- 	nr_entries = pci_alloc_irq_vectors(dev, 1, PCIE_PORT_MAX_MSI_ENTRIES,
-@@ -148,13 +149,12 @@ static int pcie_port_enable_irq_vec(struct pci_dev *dev, int *irqs, int mask)
- 			return nr_entries;
- 	}
- 
--	/* PME, hotplug and bandwidth notification share an MSI/MSI-X vector */
--	if (mask & (PCIE_PORT_SERVICE_PME | PCIE_PORT_SERVICE_HP |
--		    PCIE_PORT_SERVICE_BWCTRL)) {
-+	/* These services share the PCIe Capability Interrupt Message Number */
-+	expcap = mask & PCIE_PORT_SERVICES_EXPCAP;
-+	if (expcap) {
- 		pcie_irq = pci_irq_vector(dev, pme);
--		irqs[PCIE_PORT_SERVICE_PME_SHIFT] = pcie_irq;
--		irqs[PCIE_PORT_SERVICE_HP_SHIFT] = pcie_irq;
--		irqs[PCIE_PORT_SERVICE_BWCTRL_SHIFT] = pcie_irq;
-+		for_each_set_bit(i, &expcap, PCIE_PORT_DEVICE_MAXSERVICES)
-+			irqs[i] = pcie_irq;
- 	}
- 
- 	if (mask & PCIE_PORT_SERVICE_AER)
-diff --git a/drivers/pci/pcie/portdrv.h b/drivers/pci/pcie/portdrv.h
-index e1b6a8af6f71..31fda7a09f0f 100644
---- a/drivers/pci/pcie/portdrv.h
-+++ b/drivers/pci/pcie/portdrv.h
-@@ -23,6 +23,11 @@
- #define PCIE_PORT_SERVICE_BWCTRL_SHIFT	4	/* Bandwidth Controller (notifications) */
- #define PCIE_PORT_SERVICE_BWCTRL	(1 << PCIE_PORT_SERVICE_BWCTRL_SHIFT)
- 
-+/* Services sharing the PCI Express Capability Interrupt Message Number */
-+#define PCIE_PORT_SERVICES_EXPCAP	(PCIE_PORT_SERVICE_PME | \
-+					 PCIE_PORT_SERVICE_HP | \
-+					 PCIE_PORT_SERVICE_BWCTRL)
++void pci_clear_and_set_config_word(const struct pci_dev *dev, int pos,
++				   u16 clear, u16 set)
++{
++	u16 val;
 +
- #define PCIE_PORT_DEVICE_MAXSERVICES   5
- 
- #ifdef CONFIG_PCIEAER
++	pci_read_config_word(dev, pos, &val);
++	val &= ~clear;
++	val |= set;
++	pci_write_config_word(dev, pos, val);
++}
++
+ void pci_clear_and_set_config_dword(const struct pci_dev *dev, int pos,
+ 				    u32 clear, u32 set)
+ {
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index aa392bb6a482..2f21246380dd 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -286,6 +286,8 @@ void pci_dev_adjust_pme(struct pci_dev *dev);
+ void pci_dev_complete_resume(struct pci_dev *pci_dev);
+ void pci_config_pm_runtime_get(struct pci_dev *dev);
+ void pci_config_pm_runtime_put(struct pci_dev *dev);
++void pci_clear_and_set_config_word(const struct pci_dev *dev, int pos,
++				   u16 clear, u16 set);
+ void pci_pm_power_up_and_verify_state(struct pci_dev *pci_dev);
+ void pci_pm_init(struct pci_dev *dev);
+ void pci_ea_init(struct pci_dev *dev);
 -- 
 2.55.0
 
