@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796409919;
-	b=KXDC9qsN4l3130pBTqJz5+D3h3wdhOvPUXkWELBY8IsJFV1BM9z2xaV945c/OsFFWm+q
-	 wNXwF6wkpMWyiQv0n6E+4TDqM3iffmvRIrkQnIb6ruR637U6jC7C0NlT56oeS/hBdcgkD
-	 ttRExllFOXIc8Ex3wOJobl0fB+lHTn+ptMkdFDBARbDRr2tolZHY8LFMGf9IrdHkHoitp
-	 svLJMI9T2njoTgGMa6fgOBafCQynQI5SeYkRNoVJi8f6y45/2or8ko6Tp6DZl2OjNnTf9
-	 xMWYu0s8JK+J8XIyCeiDiuTpCLDCAx9bU+XoLSUDnPSDcI/LhRx1v8Rkt6fvn0ruDIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409919;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zE7L8baF+v7QlVMcHekuGpssCPPzVcU7fBQWmrmXlVg=;
-	b=mwkZjiGIE2aUTKtoZ+D+RgtxqlyF5Ga6Mx/VUXptt7tg3WzZfVxDizZjQKDFOsyWvc3s
-	 XX3gsc1vTk1NB0//Uoa8BOHb2ylnJOOEO4FrkIKEa7cJG/wbe0xkBo6kWwjYrk5xcqRj0
-	 9IndgPZxklQ1BFxCYHbRXhFuYZpUKYDiWsg1ftEmnLi60aDFLb/fQW1KDovu0QG/0FF5t
-	 405OmGqgn/yxf5W2lUP+SLLgGBoZB+mAM58RZUpIyUd3wJxYuSYeM/K/N+UX6mdCSQYth
-	 ar5QOxvrULcRS36M+ohEgeTeUfKkv8uvISekjkyUJqxxJ2i1WBgCPjVLYDond01g0rw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bthquKUQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.61
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010061.outbound.protection.outlook.com [52.101.193.61])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796409976;
+	b=17gLZ2KE+y5tKJSnYEoN2raQ6qFWyUic8vYH3do4ztiGXaR5GU9QSpL51FQ+vTZs3/JH
+	 PTOZ/mOwLnLbQZpzTh95/RuREOKvajwBQFIwfiKy6ULLURFFd43dRcZhzDL1VY4TPoJp8
+	 1davUucvXG0xFhRkl7XkBqi0kmNNb8b2bcSxfn+95FsZSQcvxcF38sr3AzhTGdtJW7yol
+	 24FFeO08VQJeThkFOaCAzHwJ2Dk2WkEELPYVq6csL3mwbvyCUAp+ga/XOIHEqGI0JTvuc
+	 6YEeDOAACI8uuHByqh+n4K5lUXrnq80kfAV00Y/bM8Ho/4yMnhlN9gfCZnFkjuylQaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409976;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=r7Gwj3gHa4aJ43lspcGg0kUAyVk105uHRXjPoaWMW/8=;
+	b=gFTx4PLM2Ohicn9ezh99MAIoTdqNz6bshj0sySEPdsE1YLesPQsRK/03VXMYg91MMPUG
+	 QAWjhaV7nAcUDr4HmUPZGT1PXsOp86sIso1zL9wjt4Fd7EdMeQC1WdtFZXrOIaZe3aSc8
+	 oXSW6HT/qsHQtrLeo2bjqCgPAFCEOuat44wVi/FdogCGjsW/ngxSymKSNU9A3wiDyct5P
+	 EBxLw0GkS7q6xEjwwZMEVw4zTDkPHAUkldPAdAPHkT5p20GQz7D2pq9nyNgt/RZVtvN7G
+	 82vQsch87Ou686Ms2n6DLZJ4GQ6adTfVe/RagRcTaOVXFFnFeJ6b23zLlqAHakCKePQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN4cfXCh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05FF606A33F;
-	Fri,  4 Dec 2026 18:45:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C05FF606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69911606A32C
+	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 18:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bthquKUQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q0MMnnM91JRDvkzswm0E33+PM+i//QR+8KpY4dOGDn0febswIp1IhbeVYBYa920nP/FSTQPaQvvYIXvsmW/xl708Hs2HN8twaAtwCqvCXHP8XA9pbYBTS3YcN716JTqy0M7eqH14QzAWOkXt8ukyyMbvCrSg4jVyFHuZBLnXa7D9h4WJgVnZ17pNzTo94aJ2lBCPCsWegXRpFh5vVQ71cKxHjFSQ7FRoTtfA3S2PxD6ZflTfAtYg8/bhWMMbFVpN8/Sur5nD2vC4AvlgaXYjwRE99GIJpbUuRXOYWNU0adCEaWuaoJeWtJSU/djminrNiE10xPM9VMsG5z14oRycsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zE7L8baF+v7QlVMcHekuGpssCPPzVcU7fBQWmrmXlVg=;
- b=BcXiSpFky2uAMsfkNdTkZ+5/k9ThABC13/NxeBUoxglMGGkUBKg66IcvpHSYiDrAV5YZ459e9rtq/2Vkav0WyoQ2mzxruRCPXMUtGdbMtieJ3/8W7yo8AJdvO5g6VITZjjMYw/aokYjPc3JwYFnuoR8ZR7KzT6zFnBuV0NQiWyuh0ENKiFoVfim7kHO19gCKl/GUBssBrNrkszdRNAxPcHx5Bv08Co6mbE2z0fSv380a+56PaBRmTP555xcKdKw135kytULTFt7JihPSIk7t5sUOahUYT4ORh669po2McABUFldWc9irdkJiWanfSnAyloE7NgM9dozENOPhlPRaTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zE7L8baF+v7QlVMcHekuGpssCPPzVcU7fBQWmrmXlVg=;
- b=bthquKUQlQV3bwhRq0thrJSzKtclURPuro9FaIH6Y2Y/dSgsfTqnyoYKwVJYps8y+UYiWoRIGeLecJbMSGCrjdpTVevbiVFpbBImt8xxbnCFJMKfCc+wje+ILNVtQN2scVwsOUzwA/JQ/zQWK/wVT+SgaGZthhDlEqG1GL++Ol6HCzMGR0wdCYyd+ZFpRV76JHU6YPSvUc7eCtutj9DDMDnGoChAOy2piQDfkELtFVZQj/0mjRfPxu9QmMKK1lzooqoLdeD4tS3QhwtwiFCAXBe0IrcBtRoFAZDEDL0bxBDW/hm3PnlA7mpH+WZswPoH5BN0JA2/y7SEPzVcoLB2iw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by SJ1PR12MB6172.namprd12.prod.outlook.com
- (2603:10b6:a03:459::22) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 18:45:12 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 18:45:11 +0000
-Date: Fri, 4 Dec 2026 14:45:10 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Yao, Jiewen" <jiewen.yao@intel.com>,
-	"Reshetova, Elena" <elena.reshetova@intel.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"seanjc@google.com" <seanjc@google.com>,
-	"Xu, Yilun" <yilun.xu@intel.com>,
-	"pbonzini@redhat.com" <pbonzini@redhat.com>,
-	"Tian, Kevin" <kevin.tian@intel.com>,
-	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
-	"Fang, Peter" <peter.fang@intel.com>,
-	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
-	"Gao, Chao" <chao.gao@intel.com>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"aik@amd.com" <aik@amd.com>, "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
- guest-host talk
-Message-ID: <20261204184510.GG1691862@nvidia.com>
-References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
- <ac8a2fc285baeff816d2bd72aa4eeb84e6103a54.camel@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ac8a2fc285baeff816d2bd72aa4eeb84e6103a54.camel@intel.com>
-X-ClientProxiedBy: BL1PR13CA0264.namprd13.prod.outlook.com
- (2603:10b6:208:2ba::29) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN4cfXCh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E32251F0093B;
+	Fri,  4 Dec 2026 18:46:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796409976;
+	bh=r7Gwj3gHa4aJ43lspcGg0kUAyVk105uHRXjPoaWMW/8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=FN4cfXChRG7gqqDp6lsAh78xPQwDVFwgsJR8HMqix3JJpt/ifKEnnlRRqR9GxeJ5A
+	 Z1/C3ZGzNA5Kg/AUE6TcMkyEU9icEAkLrmd7qSBc+HVVGghZgbU6E0NErRS/sAPFZd
+	 g7fJlQFl7lt4ZeWyUifjv+/7ZYZJugPk2Pbbh9zLXXXjMRyrfH3lp18BJgtV2nbsy4
+	 AI4QJ4rpZP51U0Uf/u9tSh5PAP+5bXFigLAiyKlfwbE5gSi81kXNow4/eL8ENgssBE
+	 o7C7JFPnkbWTO0OHfYnGKQQrSmxLfJsw9hZOb09YjaEjfj4s41Nf7DedJ6kiKIKgdQ
+	 nfij1s1FFowIA==
+Message-ID: <sashiko-outbox-250456@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/6] PCI/FLIT: Signal Flit Error Counter events with
+ ERR_COR
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yazen Ghannam" <yazen.ghannam@amd.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261204181556.1418843-6-yazen.ghannam@amd.com>
+References: <20261204181556.1418843-1-yazen.ghannam@amd.com>
+ <20261204181556.1418843-6-yazen.ghannam@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 18:46:15 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -111,87 +59,340 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SJ1PR12MB6172:EE_
-X-MS-Office365-Filtering-Correlation-Id: b37dc166-d154-4ee3-2417-08df5236ba59
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261022075727099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261102123227099003|18002099003|22082099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	uijpXRn2cYzfN9JJ1O8+XixV9A1TCiNh5o87HGi5W1uWrE0qjGeq/KdqLzvUftWNk5letJ2IOslSATPM1CdkopEAhGOMm/CsB/cyaacWz8oo960NwcxZ4PaKsScsKqRS+SHIj8ot3tMSRTLPV+XwdQ/Vl8yb0CgO+2F6FMPxMaJdz+6TALxpfVpB7SIOHTjdVexmLX7KtDlzl1vCvunCHEGKswOpzvEeqaOKvzdeIFV+gTmtErSsAQGB2ZCqnE13dczmMR8KO+RXpRn7yLlAAyWI/J8UTEWZ7f8rj49qt+RS+P6bR8gdqgd/rDx3aLO+dOMI3fnBXRBRd0zHJBWWiRIyNqEl3xTIWrSqqgbkFC5NS89aDy8QpriD3/gCEWR1PZs6r7KR4lduWVWkFBjZOnVzLB6C9BgQQaLnr4S6cyEdWiqkS1bf1gnMzCAsg9L5epbxWXfF7aj5LjqICPQuE85XC1mKAgXbD4UCo9ZTfc1EM8XrqgyZ0F/TVxPdwGtCHEOvLz6SerVIi3y9aFwjQepI/O9V+hT21VNz905aDCo8nQvAXS8vtBFGR0e05JAR14TkOG6y0gy1VH044eLrlEkjNlIvdhBBq9Tu0q+KhUb5bNYW1hkwVUc/LDs+gJLXF55hONTYemoFjy0OmIJKG/ktu8+sMIgv5OLPqDlhCq0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xS3ELRIqgRborCERy1gJa5revcPI7MOG9TFyqqy1ZHyyBNr/yj+8lOcnp9oM?=
- =?us-ascii?Q?05E5DE2xXvtxnNKalF3vbQkTWtoPtq3wfNetG1CWrJywM/Un8adAP0gKwzy3?=
- =?us-ascii?Q?It+OHZtgH8FKXt9Cv4iWrmBNEUR32U1gwXuhhwpMm4kFpPjq+1iNLNTAsUqh?=
- =?us-ascii?Q?2Vqc9m6d6BufCGjPCoDkuCw+jx6aZn5U6WrN3lK0f/W7SA/N72s7OaZgJCTr?=
- =?us-ascii?Q?3PIMwe4pw9EIW6TCehI+G2opevXuBud+E11BHZtqX+lphJAnqZ0T0mqvB0gk?=
- =?us-ascii?Q?frsoRbAnvPyZMEYj9dmum+iweXHquu/DZidkdj1tuR+b3B44owghQSO+7+Qi?=
- =?us-ascii?Q?Vz0sO/cHR+QIxUePTIM7U7ZFsHF3zP0tecpbLy5cUMU1a8jk09mA8JaO7MmC?=
- =?us-ascii?Q?Ol++KjJjGNUM+xDfuTxiciIL306GaSGrZ3QZIBMVC/jqSEBbol8wT/IljrAK?=
- =?us-ascii?Q?SlvVzgqQX1G3iOIBEnJGF5P67kliPekVBgIcJmXS0xPd0M4NfDor+ZZgL6Tl?=
- =?us-ascii?Q?sBsTdyd4TrpgpaLpPaFF4VwMwohqSBcX/ZJSRRQgbg2Ev3Ft3yHJEcIDceoe?=
- =?us-ascii?Q?2wmed1iFNGz+GoUDfK6Wdx0edaZkNQNnivLviUpT394qTZAQcojB+7sMT0B6?=
- =?us-ascii?Q?h11IEXj+AnFaCUizxgQc9ZvNZlpDt5vzEUp1+4yKjYSk6yhup2fbncE/Q+zz?=
- =?us-ascii?Q?jJ5Zz8VAbcjMVE8V6AjHgNYDw11QmFbwtPLnb7f4JAX5O/yswMAhu3BQS6dL?=
- =?us-ascii?Q?/KaQVMsjBvy0TdbSixNc2XwKQHSNB90Izv3SxIM1cQ1avV1UXn6MYXQJweTz?=
- =?us-ascii?Q?XtucLDMIYoIdBPclL75il2XBMhfrXLBwVX90hP64qN81t2N2z8VwXP6eImgt?=
- =?us-ascii?Q?3CtW0yl90ekwpx5bycmTzJ0qwedKFo8skC9igNX07X5rxtLvY638U47XPh5A?=
- =?us-ascii?Q?HTCqPTJhoRYugr7PcZ8Lwb7IR4hgW5osU999faHcVt9PGn3Bhp60yZB5duZo?=
- =?us-ascii?Q?z/C4vIpNjuWpuGRPn67JAetKO/Zj8XBVaGRt7C6baQaeYYf1OxOoxhvH0dX2?=
- =?us-ascii?Q?AL85UdVO6eOitRc3yZK8MaanO2zVfJAg+EZ+NNxbjBfW+T3p1Btgcur2XrvO?=
- =?us-ascii?Q?vjFuZZTK0/omfWUl8vXb23Gx1DEXpGTYmrKOJJu6jer2Zn/95EudX6bg0Rzk?=
- =?us-ascii?Q?LFwouCtrSdHJGX0CoNYQyu8PymDyTmO1bodWmoIGIZ4+JyYI5fG8hAq8Bwxb?=
- =?us-ascii?Q?JI6qQPf4pyGwHQUMCVJ3w45aIPddV7YtHZvG9sv6Ma2PPg+KmIwvf+rtrPdD?=
- =?us-ascii?Q?QFLzSjsYBgQTolW8+BA230lOM9eQLIElIjJbku3y/y/1obH9RS3IfgSTrIWx?=
- =?us-ascii?Q?lSFQayVO+WoxhRPwz6hbiHj8ld/dog/WB4vCv+w3JiCXEbpIXg5SfIQqvxh4?=
- =?us-ascii?Q?WnUWCPi5lg5gmvB8W5qqzpPkc2Kr2r7GiYVZj8ETx01j61mLkAG6OxOqAmEw?=
- =?us-ascii?Q?5maFN2cTp1fLclcX6pgSUQ9Cpz1mMIgU9HLplyLt5uBbV5TBdixsRHEb74wB?=
- =?us-ascii?Q?IyFfBf/lfS0jNwXRMrqgfMNNFN4vCiszJNYXHRvqC8OxwuDvYY2IYmARErdw?=
- =?us-ascii?Q?dB6laIc+VdXq9BFRkXZoJYLX+MgJtXAUZpHvNk7/sFcfYt9j6PFEgqxUadLY?=
- =?us-ascii?Q?eEwirsM7qGTgwBVUQ9+WG2OUe7/M7gbVqXpgFvAwcp1mfNDZ?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b37dc166-d154-4ee3-2417-08df5236ba59
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:45:11.9011
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vJlEKkVCVqXY2vOkKSa+gu3MMuIQeKdTkeUYU4xaYAhSTQjsovY389dQyxJohWzE
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6172
 
-On Fri, Dec 04, 2026 at 06:10:37PM +0000, Edgecombe, Rick P wrote:
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [Medium] PCI/AER: aer_root_reset() clears root status without
+  re-arming Flit counters
+- [Medium] PCI/AER: find_device_iter() overflow permanently silences
+  Flit counters
+- [Medium] PCI/FLIT: pci_flit_init() enables ERR_COR before device is on
+  bus->devices
+- [Medium] PCI/FLIT: flit_err_cor_usable() ignores pcie_ports_disabled
+  on non-ACPI
+- [Medium] PCI/FLIT: pci_flit_rearm() accesses D3cold devices and resets
+  idle counters
+- [Medium] PCI/FLIT: Root Port runtime resume discards Flit ERR_COR
+  without re-arming
+- [Medium] PCI/AER: aer_enable_rootport() rearms Flit counters before
+  aer_enable_irq()
+- [Medium] PCI/FLIT: pci_restore_flit_state() races with flit_service()
+  counter pause
+- [Medium] PCI/FLIT: flit_cntr_enable() leaves ERR_COR_EN set in IRQ
+  fallback mode
+- [Low] PCI/AER: is_error_source() gates Flit ERR_COR check on
+  PCI_EXP_AER_FLAGS
+--
 
-> We expect these will need to be passed to userspace too? So at least on the SNP
-> side, these will either need to go out with one big KVM exit type, or morphed
-> into 7-8 individual exits. Since the specific TDISP operation is embedded in the
-> data in the shared memory, it probably ends up looking like one big
-> exit.
+commit 9ac7a72e2e543419624dd388eb814ff690ac98e9
+Author: Yazen Ghannam <yazen.ghannam@amd.com>
 
-Yeah, all the GHCI mechanisms related to tdisp should go out to
-userspace, the VMM has to relay them back into the kernel on a
-different uAPI that is tied to the vdevice.
+PCI/FLIT: Signal Flit Error Counter events with ERR_COR
 
-KVM doesn't have enough information to forward these on its own and we
-don't want to teach kvm about the vfio devices, or how the VMM has
-layed out the vPCI bus and so on.
+This commit uses ERR_COR signaling instead of the PCIe Capability
+interrupt for Flit Error Counter events when Capability Version 2h
+supports it.  It hooks into AER to identify and service those events and
+re-arms ERR_COR counters when AER enables a Root Port or RCEC.
 
-I feel like everyone has already set their guest side specifications,
-so it is unlikely at this point we can just say we don't support those
-in a Linux hypervisor. So a new method is just going to be added along
-side the old ones without making things in aggregate simpler.
+> diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+> index 1973b6eba6b38..376ee74981087 100644
+> --- a/drivers/pci/pcie/aer.c
+> +++ b/drivers/pci/pcie/aer.c
+> @@ -1210,6 +1210,11 @@ static bool is_error_source(struct pci_dev *dev, s=
+truct aer_err_info *e_info)
+>  	if (!(reg16 & PCI_EXP_AER_FLAGS))
+>  		return false;
+> =20
+> +	/* A Flit Error Counter event sets no AER status bit */
+> +	if (e_info->severity =3D=3D AER_CORRECTABLE &&
+> +	    pci_flit_err_cor_pending(dev))
+> +		return true;
+> +
 
-The time for standards was ages ago when all could have got together
-and made a Guest/VMM message channel with some standard messages on it
-for every implementation. That would have been tremendously helpful to
-the industry and greatly sped up upstreaming all of this.
+[Severity: Low]
+Should the pci_flit_err_cor_pending() check come before the
+PCI_EXP_AER_FLAGS check?
 
-Oh well.
+Flit Error Counter ERR_COR generation is gated by
+PCI_FLIT_ERR_CNTR_CTRL_ERR_COR_EN rather than PCI_EXP_DEVCTL, and
+flit_err_cor_usable() only checks the Root Port's aer_cap.  If
+PCI_EXP_AER_FLAGS is clear on the device -- for example after an OOM in
+pci_aer_init() skips pci_enable_pcie_error_reporting() -- a multi-error
+search skips the device and leaves its Flit Error Counter permanently
+silent.
 
-Jason
+[ ... ]
+
+> @@ -1594,6 +1599,8 @@ static inline void aer_process_err_devices(struct a=
+er_err_info *e_info)
+> =20
+>  	/* Report all before handling them, to not lose records by reset etc. */
+>  	for (i =3D 0; i < e_info->error_dev_num && e_info->dev[i]; i++) {
+> +		if (e_info->severity =3D=3D AER_CORRECTABLE)
+> +			pci_flit_handle_err_cor(e_info->dev[i]);
+>  		if (aer_get_device_error_info(e_info, i))
+>  			aer_print_error(e_info, i);
+>  	}
+
+[Severity: Medium]
+Can an AER multi-error overflow permanently silence Flit Error Counters on
+devices beyond the fifth match?
+
+find_device_iter() stops walking the bus once add_error_device() hits
+AER_MAX_MULTI_ERR_DEVICES (5), so aer_process_err_devices() never calls
+pci_flit_handle_err_cor() for any remaining device with a pending Flit
+ERR_COR.  Because a Flit counter stays silent until its err_cor_gen bit is
+cleared, an overflowed device stops reporting Flit errors until another
+multi-error burst visits it first or the Root Port re-arms it.
+
+[ ... ]
+
+> @@ -1805,6 +1818,15 @@ static void aer_enable_rootport(struct aer_rpc *rp=
+c)
+>  	pci_read_config_dword(pdev, aer + PCI_ERR_UNCOR_STATUS, &reg32);
+>  	pci_write_config_dword(pdev, aer + PCI_ERR_UNCOR_STATUS, reg32);
+> =20
+> +	/* Re-arm Flit Error Counters whose ERR_COR was never serviced */
+> +	if (IS_ENABLED(CONFIG_PCIE_FLIT)) {
+> +		pci_flit_rearm(pdev);
+> +		if (pci_pcie_type(pdev) =3D=3D PCI_EXP_TYPE_RC_EC)
+> +			pcie_walk_rcec(pdev, flit_rearm_iter, NULL);
+> +		else if (pdev->subordinate)
+> +			pci_walk_bus(pdev->subordinate, flit_rearm_iter, NULL);
+> +	}
+> +
+>  	aer_enable_irq(pdev);
+>  }
+
+[Severity: Medium]
+Can re-arming Flit Error Counters before aer_enable_irq() drop a new
+ERR_COR?
+
+While the walk drains logs on downstream devices, an earlier re-armed
+device can reach its trigger and emit an ERR_COR while
+PCI_ERR_ROOT_CMD_COR_EN is still clear.  On Root Ports or RCECs that do
+not retroactively fire an MSI/MSI-X when PCI_ERR_ROOT_CMD_COR_EN is set
+with PCI_ERR_ROOT_COR_RCV already latched, that event is never serviced
+and the counter stays silent.  Moving the re-arm walk after
+aer_enable_irq() avoids this window since flit_service() already
+serializes with aer_isr() via service_lock.
+
+[Severity: Medium]
+Does aer_root_reset() also need to re-arm Flit Error Counters when it
+clears PCI_ERR_ROOT_STATUS?
+
+aer_root_reset() masks AER interrupts on root, runs FLR or a secondary bus
+reset, clears PCI_ERR_ROOT_STATUS, and re-enables interrupts:
+
+drivers/pci/pcie/aer.c:aer_root_reset() {
+	...
+	if (host->native_aer && aer) {
+		/* Clear Root Error Status */
+		pci_read_config_dword(root, aer + PCI_ERR_ROOT_STATUS, &reg32);
+		pci_write_config_dword(root, aer + PCI_ERR_ROOT_STATUS, reg32);
+
+		aer_enable_irq(root);
+	}
+	...
+}
+
+Any Flit ERR_COR sent by root or an un-reset sibling port during that
+reset window is discarded when PCI_ERR_ROOT_STATUS is cleared, leaving
+that counter permanently silent.
+
+> diff --git a/drivers/pci/pcie/flit.c b/drivers/pci/pcie/flit.c
+> index 97395b6942389..83a6b50221ef1 100644
+> --- a/drivers/pci/pcie/flit.c
+> +++ b/drivers/pci/pcie/flit.c
+
+[ ... ]
+
+> @@ -143,6 +151,48 @@ static void flit_select_cntr(struct pci_dev *pdev)
+>  	info->cntr =3D &flit_ext_cntr;
+>  }
+> =20
+> +/*
+> + * The Root Port or RCEC needs AER to log the ERR_COR, and system firmwa=
+re must
+> + * not claim it through SIG_SFW Enable or RC ECS Handling. The device it=
+self
+> + * needs no AER Capability.
+> + */
+> +static bool flit_err_cor_usable(struct pci_dev *pdev)
+> +{
+> +	struct flit_info *info =3D pdev->flit_info;
+> +	struct pci_dev *root;
+> +	u32 root_cmd, sfw;
+> +	u16 ctrl;
+> +
+> +	if (!(info->cntr_cap & PCI_FLIT_ERR_CNTR_CAP_ERR_COR))
+> +		return false;
+> +
+> +	if (!pci_aer_available())
+> +		return false;
+
+[Severity: Medium]
+Should flit_err_cor_usable() also check pcie_ports_disabled?
+
+On non-ACPI platforms booted with pcie_ports=3Dcompat (or PowerNV, which
+sets pcie_ports_disabled unconditionally), pci_init_host_bridge() leaves
+native_flit set while pcie_portdrv_init() skips registering aerdriver.
+Because pci_aer_available() does not check pcie_ports_disabled,
+pci_flit_init() enables ERR_COR signaling with no AER driver bound to
+service the messages.
+
+[ ... ]
+
+> @@ -210,6 +271,12 @@ void pci_flit_init(struct pci_dev *pdev)
+>  	pci_dbg(pdev, "Flit Logging Extended Capability present, using the %s\n=
+",
+>  		flit_ext(info) ? "Extended Flit Error Counter" :
+>  				 "Flit Error Counter");
+> +
+> +	/* ERR_COR needs no port service, so start here, after pci_aer_init() */
+> +	if (info->err_cor) {
+> +		pci_dbg(pdev, "Flit Error Counter events signaled with ERR_COR\n");
+> +		flit_cntr_enable(pdev);
+> +	}
+>  }
+
+[Severity: Medium]
+Can enabling the ERR_COR counter here lose the first event on hotplug or
+rescan?
+
+pci_device_add() calls pci_init_capabilities() (and then several other
+initializers, including DOE mailbox exchanges and
+platform_pci_configure_wake()) before adding dev to bus->devices.  If the
+counter fires an ERR_COR beneath an already-probed Root Port before dev is
+on bus->devices, aer_irq() clears Root Error Status, find_source_device()
+cannot locate dev, and the counter stays permanently silent.
+
+[ ... ]
+
+> @@ -344,6 +424,10 @@ static void flit_cntr_enable(struct pci_dev *pdev)
+> =20
+>  	/* A 0->1 transition of Counter Enable clears stale event status */
+>  	__flit_cntr_ctrl_update(pdev, cntr->en, 0);
+> +
+> +	if (info->err_cor)
+> +		__flit_err_cor_enable(pdev);
+> +
+>  	__flit_cntr_ctrl_update(pdev, cntr->trigger | ctrl,
+>  				field_prep(cntr->trigger, info->trigger) |
+>  				info->enable);
+
+[Severity: Medium]
+When falling back to IRQ mode on a Capability Version 2h port, does
+flit_cntr_enable() leave PCI_FLIT_ERR_CNTR_CTRL_ERR_COR_EN set?
+
+If ERR_COR_EN was already set in hardware (for example across kexec into a
+kernel booted with pci=3Dnoaer), neither flit_select_cntr() nor
+flit_cntr_enable() clears it or its saved copy in FLIT_SAVE_CNTR_CTRL.
+Each trigger then emits both a PCIe interrupt and an unhandled ERR_COR
+message.
+
+[ ... ]
+
+> @@ -448,9 +532,71 @@ static irqreturn_t flit_isr(int irq, void *context)
+>  	return IRQ_WAKE_THREAD;
+>  }
+> =20
+> +/*
+> + * flit_isr() and flit_ist() in one, for ERR_COR. The AER thread and the
+> + * rearm walk can both get here, and must not drain one log at once.
+> + */
+> +static void flit_service(struct pci_dev *pdev)
+> +{
+> +	struct flit_info *info =3D pdev->flit_info;
+> +
+> +	mutex_lock(&info->service_lock);
+> +	flit_cntr_pause(pdev);
+> +	flit_cntr_write(pdev, info->cntr->sta, info->event);
+> +	flit_drain_log(pdev);
+> +	flit_cntr_resume(pdev);
+> +	mutex_unlock(&info->service_lock);
+> +}
+
+[Severity: Medium]
+Can pci_restore_flit_state() race with flit_service() and re-enable the
+counter while it is paused?
+
+flit_service() runs without device_lock() and drops info->lock right after
+flit_cntr_pause().  A concurrent pci_restore_flit_state() (from
+pci_reset_function(), DPC slot reset, or runtime resume) takes only
+info->lock and writes the saved control register with cntr->en set:
+
+CPU0                              CPU1
+flit_service()
+  flit_cntr_pause()
+    /* cntr->en: 1 -> 0 */
+                                  pci_restore_flit_state()
+                                    /* writes saved cntr->en =3D 1 */
+  /* new event latches sta */
+  flit_cntr_write(sta, event)     <-- clears new event before AER runs
+  flit_drain_log()
+  flit_cntr_resume()              <-- no 0 -> 1 transition to re-arm
+
+If errors reach the trigger before flit_cntr_write(), the RW1C write
+clears the new event status and flit_cntr_resume() misses the 0->1
+transition needed to re-arm the counter.  Tracking the paused state under
+info->lock and masking cntr->en in pci_restore_flit_state() while paused
+would prevent this.
+
+> +
+>  bool pci_flit_uses_irq(struct pci_dev *pdev)
+>  {
+> -	return !!pdev->flit_info;
+> +	return pdev->flit_info && !pdev->flit_info->err_cor;
+> +}
+
+[Severity: Medium]
+Does Root Port runtime resume discard latched Flit ERR_COR events without
+re-arming the counters?
+
+Returning false here keeps flitdriver (and its runtime_resume callback)
+from binding in ERR_COR mode, while aerdriver has no runtime_resume
+callback.  When a Root Port runtime-resumes from D3hot,
+pci_restore_state() calls pci_aer_clear_status() to clear
+PCI_ERR_ROOT_STATUS, and pci_restore_flit_state() writes Counter Enable
+with no 0->1 transition, leaving any counter whose ERR_COR was latched
+during D3hot permanently silent.
+
+[ ... ]
+
+> +/**
+> + * pci_flit_rearm - service a counter whose ERR_COR may have been discar=
+ded
+> + * @pdev: PCI device reporting to a Root Port or RCEC AER is enabling
+> + *
+> + * An ERR_COR that AER cleared while enabling the Root Port or RCEC would
+> + * leave the counter silent for good.
+> + */
+> +void pci_flit_rearm(struct pci_dev *pdev)
+> +{
+> +	struct flit_info *info =3D pdev->flit_info;
+> +
+> +	if (info && info->err_cor)
+> +		flit_service(pdev);
+>  }
+
+[Severity: Medium]
+Can pci_flit_rearm() access D3cold subordinate devices during system
+resume?
+
+Because pcie_portdrv_probe() sets DPM_FLAG_SMART_SUSPEND, runtime-
+suspended subordinate ports can stay in D3cold when the parent Root Port
+runs aer_resume() -> aer_enable_rootport().  Calling flit_service()
+without checking runtime PM or PCI_D3cold state issues config
+read-modify-writes to D3cold devices right before aer_enable_irq(),
+causing spurious Unsupported Request errors and risking corrupting the
+control register if racing with runtime resume.
+
+Also, because pci_flit_rearm() does not check pci_flit_err_cor_pending(),
+it pauses and resumes healthy idle D0 counters (dropping accumulated
+counts) and drains logs under pci_bus_sem on every Root Port probe and
+resume.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204181556.1418=
+843-1-yazen.ghannam@amd.com?part=3D5
