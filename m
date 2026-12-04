@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.57
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.58
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796408189;
-	b=L+0yLVxxoAgI7jl9a43GS5S3GdecCQmRijHKIM/HUoNlEquROUXxU1yBE24DlD6ArDZv
-	 6iclrAjeKbjxHGyuUBg2uTlGG6tU/6hUh0+4V84L7U4UokPNsXeGCyhKrb4xDSYWvmmcm
-	 TzdU0LmUzLP+Y6guq1+Ok/8w0kTe9wrKjwJoUpEZWCUZp6ogY7bSr63dmS840l5HhVbYl
-	 aHtAeX8JUHY3ZTydMYFAyju7PMYas3mG5/ZYTc7k9VSutp3wOwNK7A9QsukXH/rF0Bw4S
-	 BgIfsPG2K6dKwQTfrTcRFr+rV93t4iVyIIRCyu9OiJgOtuU44eB0ef4NooN4I8OkakA==
+	t=1796408185;
+	b=r/U8h9GuB6ws/uqcXMD+4/mU5IEGQY1X2OAr8s9MvYARFoiqDJx7ygjVH+IeBsjJTAL/
+	 EGq1mJPGef5rdsmy+DwG5x0W9ZHvWee8AdOk2L5JWbVR+RwI37uLc7WNU6ewUrMBmAlEu
+	 /5ZR5Ni2DdUUKYKhQDQFW77gccwHtJEzecEB0PXAhdwGTA2Y8NjDIVwC2cOdnjn7LU3J6
+	 U0wJtvHDCqxpqjx5cYxFC7gPws8GSrcxg4QVzG9MYFLZZonE3meTYGF3fsLWFEniDLc82
+	 XSAeUw1DVxB/gtz1XAOJFoWpEb4tcRXvBlUjP0+bp5ty0Lwnq2I5AxsKSXBRwKiznWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408185;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 From:To:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wYALiJMuSpKhgOdvCcza74Uxpw+RxSqrLVGGvYPZjQQ=;
-	b=Sfv58wJnoTBytOW4HqAMzZppnk9W3pYXlU0+qccGqGsgZs3uc4DiddH36jhrJBqVdJZB
-	 H0EttFVVE90rz1fZ8Mc2bkg7YYY4HglJsDabONH1jq3SNQySfWq8ZsWVb6p+tng3VX5RY
-	 RCD5GJXQcZcmHakqWSQpXRO8LOR1xid2dT7u3YDeqwsX+nRzOKxWN+dtPVXtQLdY6f3WL
-	 VkCER5mOI5spLeJtVFSMM/JdL81HwMxZ+Kglf5NSMZsGWqVxB/kzoDHujzT0n2FU4ou1d
-	 Nov1zw8aUTIr7poTyJyfNBwvk8LgQUOaIg6yHCpCxOGyqAeoiqIr60HmxjEjKgHD8xA==
+	bh=08UQV+E7J6+Z24J4MZiw6ZFCcm2C80VuPMZBhTQK4Kk=;
+	b=u/0Z2rjOfzkHwNKUNUSbAKZjelkr2SNHdB6mIZ9yXNbD5jgZjO4OklvTjB/i3ekL0MHY
+	 u4cZ8dN6UrVXkAcr/cPBOsb0HIAQHSZTSDoP9oG50f68LTUiovJpuxwx60lCWlq5lz9H8
+	 YJ1pSmGsC/57gCL9uB8WUCyU/DZ/iFsbOmNTcemOKdvBY8OQZrcLwJBHtaxx9edE0SWj7
+	 SMLPb37EtTBWZq37+Nns6Af7PIW+pcGxVJOdKtnQtOmctiGFP7Y4DICp2tMt7tvPxxGxc
+	 cu7h0tzaaaNh5Ux+7f1ua/ezUmGNGTkPmeS/82t6M/aymDS8Xl0F61HT4/mNIUN/TLg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Qze2t9d+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.57
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010057.outbound.protection.outlook.com [52.101.56.57])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PA+PyAR4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.58
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011058.outbound.protection.outlook.com [52.101.57.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B4B606A6A8;
-	Fri,  4 Dec 2026 18:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57B4B606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5F9606A68E;
+	Fri,  4 Dec 2026 18:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE5F9606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Qze2t9d+
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PA+PyAR4
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x7z27PyC0tIa0yBF0TkCR0Pc8mZQL1GFNKyNnpKbmL4e5q/MFPkiwMn73fvZiqTjwQY42ZXqQDyURGOZXA/RguBmhjnmkRWifop4cYb+3lLM/DTPTltGeWNPbyYE85/G99DOjowugUgqG+AYe5KFEnS6uc8Vgl+GUj2pGdjqUwI/Oebu85fm61n469yuTBnr/7OM/D5biVQRKvESuf/tCMeRSgSwjqxVg+vYUMGnJofSSbaAw/FVxI1JHQK6pWwojW7xOFPkv4AjjCBDkU5Shi1LcVkzKfnXv6qkZ78C/+69714hihA10fRpWF057djaleK0xrZD7HPI/g4GEgpFdA==
+ b=BV1PkQIdjVIp2gjLZztPkbwM3zK1ck0sWS+WSAOAUQYpsZP9MENER6buMFh7MeiEl/Qx77jAvEolbWeE8JbVSSYnB+43+ZGUHNRqgVJmNk1scmJhBSddy0s25AELBj467+7StJxWP8iaTL7VJGi6AWCz1BqwHUZBR0ERzzVZTGZeib9l/Vmurqv17l/FGP1gTq92BK/20bl0VI1MbONNXCKW0cvUoPBefkyju5Kmt1iTBV5rXwxdcrbJnqf2OFYlzoE1GrNgoFhjZSjhwAV0C8aZPjw7nTKavgRXVI6MpDxieNPGAmk6HCSmr1YqCWVkvXkzdkPLy4N24FycBypJPw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wYALiJMuSpKhgOdvCcza74Uxpw+RxSqrLVGGvYPZjQQ=;
- b=oSwUKk/4/LRccdAJmlsmrQf+n+V2Xw+bsWAccYvAKEvhs6QviaNCZ88BgADrOcGSrqUc8CBDF//e1EdADGNQRSxtCv8DaL1oZqN6oIsfBAk5p3Khitkgqod/uTK53wJxzlxliM33m/OvnVPu7qoCz9pT5niQNc1k0cHFkaXhmn/V6+49P/PH6ZHxXsS5pOcs26EkTJNIOngQpuYC/r84xCYlIr41+bifAEoXIYI3/nPJI2Fd14lrE03hdHnSJDZeCKVdv9RmIvl/6o4iJg8vIKtEa8ZNLMDYcyrIqg1lllGaC3dqIH6mtANqFWEh/dZbcSNWyvXU1rjYN7tkNGGG3w==
+ bh=08UQV+E7J6+Z24J4MZiw6ZFCcm2C80VuPMZBhTQK4Kk=;
+ b=gcx7yd50aIQ3JG3JSuVDak96EsKvKikQhQOk58RZ9OCkWtbcJggtpVqKLns84qxr6U04UZJoAJnvIIGDudqJc2nEMGryj78ujEShe0AFUa4oah7q9fXYdbhaRO51pJJXga+zyG7znaoYIE4+67j/2Ze3BNGmazyaCep1JVHw3w8HfgKoxllviHjrAh9qdoSxdVyXPru0Joe84RblK+s0trtVHmMYe9IQKMVUYq1ls2YMMT9yoUVFhi6aq0VVc6KplgDnv8vhmkB/PixvmrIlmn1CFONbb6iir7NxkTVnC8LSPWkRbbnWWI3Bs0O8ovhQmkBazOARYqKDVVT0Yj2EvA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wYALiJMuSpKhgOdvCcza74Uxpw+RxSqrLVGGvYPZjQQ=;
- b=Qze2t9d+/d1OOW52E1dDIw5YrpUIXpCeQ6wDooKsWif68qBjlqnlqV7H/U1q+VWN7gkrR5kFPIvMHxefvnFctvtPuLUxw3JJiK6LXOEDh+SWciiaGH4ZoalZvLu79ntQGmaTgMxs5kJhhdFlm25H+IvJH61eKI8Txkq0hMbxqUI=
-Received: from CH2PR16CA0017.namprd16.prod.outlook.com (2603:10b6:610:50::27)
- by CH3PR12MB9249.namprd12.prod.outlook.com (2603:10b6:610:1bc::7) with
+ bh=08UQV+E7J6+Z24J4MZiw6ZFCcm2C80VuPMZBhTQK4Kk=;
+ b=PA+PyAR4CBOX5dAf9+uxIAwkyX72F6GIBDzRhcK8k00ERWr1WsunugSpSSMQBpuy/VgOJ+gmf44E1qgwTclq0I8r+EmuFwhTIvLUZbLRclHr2GHLuhbbmjRyMYpweVCXuTqPIH47HDBbKcISBK1xL3Ob63XcNqHNbfo2ryK0i0k=
+Received: from CH2PR16CA0001.namprd16.prod.outlook.com (2603:10b6:610:50::11)
+ by CH3PR12MB9219.namprd12.prod.outlook.com (2603:10b6:610:197::20) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 18:16:19 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 18:16:13 +0000
 Received: from BL2PEPF000352CD.namprd02.prod.outlook.com
- (2603:10b6:610:50:cafe::13) by CH2PR16CA0017.outlook.office365.com
- (2603:10b6:610:50::27) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:610:50:cafe::38) by CH2PR16CA0001.outlook.office365.com
+ (2603:10b6:610:50::11) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 18:16:19 +0000
+ Dec 2026 18:16:13 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -82,22 +82,19 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  BL2PEPF000352CD.mail.protection.outlook.com (10.167.249.135) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 18:16:19 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 18:16:13 +0000
 Received: from quartz-7b1chost (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 12:16:09 -0600
+ 2026 12:16:06 -0600
 From: Yazen Ghannam <yazen.ghannam@amd.com>
 To: <bhelgaas@google.com>, <linux-pci@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-acpi@vger.kernel.org>,
 	<linux-edac@vger.kernel.org>
-CC: Yazen Ghannam <yazen.ghannam@amd.com>
-Subject: [PATCH v3 5/6] PCI/FLIT: Signal Flit Error Counter events with ERR_COR
-Date: Fri, 4 Dec 2026 12:15:53 -0600
-Message-ID: <20261204181556.1418843-6-yazen.ghannam@amd.com>
+Subject: [PATCH v3 0/6] PCIe Flit Logging Ext Capability Support
+Date: Fri, 4 Dec 2026 12:15:48 -0600
+Message-ID: <20261204181556.1418843-1-yazen.ghannam@amd.com>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204181556.1418843-1-yazen.ghannam@amd.com>
-References: <20261204181556.1418843-1-yazen.ghannam@amd.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -107,436 +104,114 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL2PEPF000352CD:EE_|CH3PR12MB9249:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2201225b-8c7b-4e4e-f24e-08df5232b191
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352CD:EE_|CH3PR12MB9219:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4b39905c-59a4-4b19-1c5a-08df5232ae3b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|261022105027099003|10067099003|5023799004|11063799006|261102123227099003|261009223027099003|261021121427099003|261022075727099003|261021123027099003|261026140227099003|261028144727099003|56012099006|22082099003|18002099003|6133799003;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|18002099003|261026140227099003|56012099006|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261022075727099003|261021123027099003|10067099003|261009221227099003|261009223027099003|11063799006|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	ZRLDYXErqiTPVhACQ6nq67/E+13hrt2c2F3DHMPETATwhnqIjRzIALzxRCpKGhd21lmyNfCC0Td0nGyCgzRTqpPG9YEblTxLyojd9pjtSJlRxO6IR6GvKa9FWHc5hW7+zYR4DwrOIClv4GXNdLwZCagsLU930DJ/cc3H4IH6PAMtq4gBAIr7EqBo5X8xUWqyudZE33WeNk3bEPy45pOUdKWjDGv5NrVdy+zSlW9qt7Yv0jfR/aZplB1r8NX9fpltZzeqrB0ajKQVlGx/r2GwdwRnj5cRObw7IoGhf+X87A+rLQoN0ne8cEOOjJICW6hUq/AjLGgaEipGdqTOJwhLQJFQrxsD3dDdMm5AQeKtBykMxIPnGQRzDJuEPyxzKq3ZUcmKSqg7gTTyEZsfvKYFj5N7/pJoAfXC8c0YvTiPjz3JO23SQ+QWxqhC6CnOpYbWynAFK2yxil8mg9TuElGl2NjHEkpBYEaC2EKIV/CsPi6jVDOliOutyVPTuXRFCIrLE3tE+nnUCyEf5DlqDUtjasDB0MGDxZak06zeTmNSD5dXOvdKId6p5Rosry2HTzJbcIRvtSHrHsqQXN/dJZOIkdPBs/KhkrDIPydS2DF2vyeI0Vha0BGMtXd0CLTqOgItDTGpZpO9MvxxQXAcdvHijw0z/rSYz+o84IOcFi0nYVOWJFeguSoVDAqfu5PYWsQJK/OxkK7d3mqseo9fgPJKaw==
+	v7ezCUTESZ5uQcnKLojeyUHKVcus8dTXelNyYHFt8+5gikSFedBrw0Tp/GVGqdcjAUk0NaVrzLNBqe3xwcO5ZLxD1w/dtXLu8hnUZfVzHXNrnrdQ8iQedrbzDx3mgkWn/B5llFbItV2ua2YknYxQOJlAjESsrLOjdf8p86PJt71Nk29n/uuIi7Ij6UQG1a0breo3EdMMNUQos7UwU2dV3JCBWOgIPv7p9NQoFE50JMSMZVaksDubdG2Tk9KziObZXErlzcjeDUWWL8ZbSFOCvSGUNXyN47jmwrAzbprVzXtSJ/rzD+oD5a2AKeb+Fdo8aUVeOSP5wyFkb3+G4mFh/rAurfUoky22pZFuCzJsskX/cnPyGcaQC1Pe9ov3vi4moJ50sRZbgedXKXtd53bNPGKPXHYv6MEc5El/wnA4QLo0m7zbqtrL6mS8yWKRYmUQ/BbZu3dUTbAVl2M97BWVHMMCdY6mdf6YoSWowg4eM54aLlXC3mvNRmPcVuasmHvfU81pxrkNn2+RQekUFQRkXi74rW+NerE6SF5uXy4dpxqizgZWlMavZQfM0hq3rbIiSZH2WyFWMzZYrNWGJT1HWHFdSNZD8EhB8S0yMpbfFDjFD4ofyBodvaFNjs58GIePr/tX3V3zlul4W/FRD7pmiw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(261022105027099003)(10067099003)(5023799004)(11063799006)(261102123227099003)(261009223027099003)(261021121427099003)(261022075727099003)(261021123027099003)(261026140227099003)(261028144727099003)(56012099006)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(18002099003)(261026140227099003)(56012099006)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261022075727099003)(261021123027099003)(10067099003)(261009221227099003)(261009223027099003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Y5rSaKLXaM+PhSCYYOp4y0GhdrmV1Hp9M853pEWesvCivYDIywHtvF04HWAi2A0oxku2dzTnAZPw24sKxmbOWm+BTwiDvrfn/IFciMWC3JQMngXRzvka5jfMKhvBOX+0T6TJNMW4N0LNRIoZDT5x95Qr5IIY+ZVW1X8XbqX7eGJLh8efpf/wO1WwBe2FW+CjyQcpvNHxpDC96pLFuHPPBvPrC6DE0BjjYfoyIX3CmfbiBQ+ThPrW+eVrrP1GbBkLqv4Mx5uSjOMC93qByyDQoyNSBdhUEalODcMq15CXIkUgiTEFz7Fdk+4r8HILnDy4HrDgkcXrtl59HNPp0qvGGw8Jly+Fcu7JhohCXP2L7d8WyjkThOSmSYirMOab7Ior7J6OHg5Mt5Ix8ud12P5fCGv1At+HdurzGYflaBMUQaV5DVugRzju3qlQfvUI/c0W
+	HMjNx1Oaajn7JP0o8RzsQ3BSWScZqsP0TkOP49q5YNZdQsoYzIIID7RCQ2F8oXSRqwwUocMuEWs9oZMbiZv7XR9xMoETlHON52mGOxEAc4z0Hj9aeL+r0p6TM23PtqQ4MOlvP0j74eWbB5cRNiDTl0AGy96boXxIimJKPGEGEd5Yp8UttdQ4VYOhTSeSAp6492GVP4yKrNBb3M1v0f7JDsmgD5aiYG7mfqI7rfTs/mErcIAhKV5EaW5TZz6L3v1/VgatyKFnHbECH4OUkqXhB7pvf9QIg7hZa+awm9Cdl+XCfv6zRf+ZQjqq9yctieo0MULGoF6I2Nkj3p9xTzVifBNpm52jkwG07cQmmKTxdHFmfempq5aUdOFbGXJJJaAQTxZ5d5WF2B9xCfbzB3A4zBlOZPidYNlJIoK/TDaJePfY7V4UrHg0KAUnZEUiNXie
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:16:19.0437
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:16:13.4394
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2201225b-8c7b-4e4e-f24e-08df5232b191
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4b39905c-59a4-4b19-1c5a-08df5232ae3b
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	BL2PEPF000352CD.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9249
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9219
 
-A Flit Error Counter event is signaled with the PCI Express Capability
-interrupt, which only a port service can own. An Endpoint has no way to
-report one.
+Hi all,
 
-Capability Version 2h can signal the event with an ERR_COR Message
-instead.[1] Use it when supported, and keep the interrupt otherwise.
+This set adds support for the PCIe Flit Logging Extended Capability,
+including Capability Version 2h from PCIe r7.1.
 
-The event sets no AER status bit, so AER logs the ERR_COR but nothing
-services it. Have AER check each correctable error source with the Flit
-driver, both to find the source and to drain the log and restart the
-counter.
+I wanted to focus on the feature enablement and handling part. So I left
+out the ratelimiting and sysfs changes from the previous revision.
 
-A counter stays silent until its event is serviced. AER clears Root
-Error Status when it enables a Root Port or RCEC, which can discard an
-ERR_COR, so service every ERR_COR counter below it then.
+Also, I thought it'd be good to include the 'Version 2h' capability
+features along with 'Version 1h'. The goal was to avoid a bunch of
+rework by keeping them together.
 
-The Extended Flit Error Counter has no ERR_COR enable of its own. Read
-Flit Error Counter ERR_COR Enable as covering both counters.
+Hardware is not yet available for the 'Version 2h' capability. So these
+patches are based on interpreting the spec and testing with QEMU models.
 
-[1] PCIe r7.1, sec 6.2.4.1.3, 6.2.12, 7.7.9.4, 7.7.9.5, 7.7.9.17 and
-    7.7.9.20
+Thanks,
+Yazen
 
-Signed-off-by: Yazen Ghannam <yazen.ghannam@amd.com>
----
- drivers/pci/pci.h             |   6 ++
- drivers/pci/pcie/aer.c        |  22 +++++
- drivers/pci/pcie/flit.c       | 150 +++++++++++++++++++++++++++++++++-
- include/uapi/linux/pci_regs.h |   8 ++
- 4 files changed, 184 insertions(+), 2 deletions(-)
+Tool use: an LLM coding assistant drafted code, comments and commit
+messages under the author's direction, checked the patches against the
+spec, and wrote the QEMU model and tests. The author reviewed, edited
+and tested all patches.
 
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index c755b2f3aef7..c76c812b9524 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -960,12 +960,18 @@ void pci_flit_exit(struct pci_dev *pdev);
- void pci_save_flit_state(struct pci_dev *pdev);
- void pci_restore_flit_state(struct pci_dev *pdev);
- bool pci_flit_uses_irq(struct pci_dev *pdev);
-+bool pci_flit_err_cor_pending(struct pci_dev *pdev);
-+void pci_flit_handle_err_cor(struct pci_dev *pdev);
-+void pci_flit_rearm(struct pci_dev *pdev);
- #else
- static inline void pci_flit_init(struct pci_dev *pdev) { }
- static inline void pci_flit_exit(struct pci_dev *pdev) { }
- static inline void pci_save_flit_state(struct pci_dev *pdev) { }
- static inline void pci_restore_flit_state(struct pci_dev *pdev) { }
- static inline bool pci_flit_uses_irq(struct pci_dev *pdev) { return false; }
-+static inline bool pci_flit_err_cor_pending(struct pci_dev *pdev) { return false; }
-+static inline void pci_flit_handle_err_cor(struct pci_dev *pdev) { }
-+static inline void pci_flit_rearm(struct pci_dev *pdev) { }
- #endif
- 
- #ifdef CONFIG_PCIEPORTBUS
-diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index 1973b6eba6b3..376ee7498108 100644
---- a/drivers/pci/pcie/aer.c
-+++ b/drivers/pci/pcie/aer.c
-@@ -1210,6 +1210,11 @@ static bool is_error_source(struct pci_dev *dev, struct aer_err_info *e_info)
- 	if (!(reg16 & PCI_EXP_AER_FLAGS))
- 		return false;
- 
-+	/* A Flit Error Counter event sets no AER status bit */
-+	if (e_info->severity == AER_CORRECTABLE &&
-+	    pci_flit_err_cor_pending(dev))
-+		return true;
-+
- 	if (!aer) {
- 		pcie_capability_read_word(dev, PCI_EXP_DEVSTA, &reg16);
- 		return reg16 & severity2devsta[e_info->severity] &&
-@@ -1594,6 +1599,8 @@ static inline void aer_process_err_devices(struct aer_err_info *e_info)
- 
- 	/* Report all before handling them, to not lose records by reset etc. */
- 	for (i = 0; i < e_info->error_dev_num && e_info->dev[i]; i++) {
-+		if (e_info->severity == AER_CORRECTABLE)
-+			pci_flit_handle_err_cor(e_info->dev[i]);
- 		if (aer_get_device_error_info(e_info, i))
- 			aer_print_error(e_info, i);
- 	}
-@@ -1766,6 +1773,12 @@ static int clear_status_iter(struct pci_dev *dev, void *data)
- 	return 0;
- }
- 
-+static int flit_rearm_iter(struct pci_dev *dev, void *data)
-+{
-+	pci_flit_rearm(dev);
-+	return 0;
-+}
-+
- /**
-  * aer_enable_rootport - enable Root Port's interrupts when receiving messages
-  * @rpc: pointer to a Root Port data structure
-@@ -1805,6 +1818,15 @@ static void aer_enable_rootport(struct aer_rpc *rpc)
- 	pci_read_config_dword(pdev, aer + PCI_ERR_UNCOR_STATUS, &reg32);
- 	pci_write_config_dword(pdev, aer + PCI_ERR_UNCOR_STATUS, reg32);
- 
-+	/* Re-arm Flit Error Counters whose ERR_COR was never serviced */
-+	if (IS_ENABLED(CONFIG_PCIE_FLIT)) {
-+		pci_flit_rearm(pdev);
-+		if (pci_pcie_type(pdev) == PCI_EXP_TYPE_RC_EC)
-+			pcie_walk_rcec(pdev, flit_rearm_iter, NULL);
-+		else if (pdev->subordinate)
-+			pci_walk_bus(pdev->subordinate, flit_rearm_iter, NULL);
-+	}
-+
- 	aer_enable_irq(pdev);
- }
- 
-diff --git a/drivers/pci/pcie/flit.c b/drivers/pci/pcie/flit.c
-index 97395b694238..83a6b50221ef 100644
---- a/drivers/pci/pcie/flit.c
-+++ b/drivers/pci/pcie/flit.c
-@@ -12,10 +12,12 @@
- #define pr_fmt(fmt) "Flit: " fmt
- #define dev_fmt pr_fmt
- 
-+#include <linux/aer.h>
- #include <linux/bitfield.h>
- #include <linux/dev_printk.h>
- #include <linux/init.h>
- #include <linux/interrupt.h>
-+#include <linux/mutex.h>
- #include <linux/pci.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
-@@ -51,6 +53,7 @@ struct flit_cntr {
- 	u32 intr_en;			/* Interrupt Enable */
- 	u32 trigger;			/* Trigger Event on Error Count */
- 	u32 intr_gen;			/* Status: Interrupt Generated */
-+	u32 err_cor_gen;		/* Status: ERR_COR Generated */
- };
- 
- static const struct flit_cntr flit_base_cntr = {
-@@ -61,6 +64,7 @@ static const struct flit_cntr flit_base_cntr = {
- 	.intr_en	= PCI_FLIT_ERR_CNTR_CTRL_INTR_EN,
- 	.trigger	= PCI_FLIT_ERR_CNTR_CTRL_TRIGGER,
- 	.intr_gen	= PCI_FLIT_ERR_CNTR_STA_INTR_GEN,
-+	.err_cor_gen	= PCI_FLIT_ERR_CNTR_STA_ERR_COR,
- };
- 
- static const struct flit_cntr flit_ext_cntr = {
-@@ -72,14 +76,18 @@ static const struct flit_cntr flit_ext_cntr = {
- 	.intr_en	= PCI_FLIT_EXT_CNTR_CTRL1_INTR_EN,
- 	.trigger	= PCI_FLIT_EXT_CNTR_CTRL1_TRIGGER,
- 	.intr_gen	= PCI_FLIT_EXT_CNTR_STA_INTR_GEN,
-+	.err_cor_gen	= PCI_FLIT_EXT_CNTR_STA_ERR_COR,
- };
- 
- struct flit_info {
- 	spinlock_t lock;	/* serializes Counter Control read-modify-write */
-+	struct mutex service_lock;	/* serializes flit_service() */
- 	const struct flit_cntr *cntr;	/* the counter the driver runs */
- 	u32 cntr_cap;		/* Flit Error Counter Capability, 0 in 1h */
- 	u32 enable;		/* what flit_cntr_enable() turns on */
-+	u32 event;		/* Status bit that flags an event to service */
- 	u16 trigger;		/* Trigger Event on Error Count to program */
-+	bool err_cor;		/* events are signaled with ERR_COR */
- 	bool cntr_enabled;	/* Counter Enable as the driver intends it */
- };
- 
-@@ -143,6 +151,48 @@ static void flit_select_cntr(struct pci_dev *pdev)
- 	info->cntr = &flit_ext_cntr;
- }
- 
-+/*
-+ * The Root Port or RCEC needs AER to log the ERR_COR, and system firmware must
-+ * not claim it through SIG_SFW Enable or RC ECS Handling. The device itself
-+ * needs no AER Capability.
-+ */
-+static bool flit_err_cor_usable(struct pci_dev *pdev)
-+{
-+	struct flit_info *info = pdev->flit_info;
-+	struct pci_dev *root;
-+	u32 root_cmd, sfw;
-+	u16 ctrl;
-+
-+	if (!(info->cntr_cap & PCI_FLIT_ERR_CNTR_CAP_ERR_COR))
-+		return false;
-+
-+	if (!pci_aer_available())
-+		return false;
-+
-+	pci_read_config_word(pdev, pdev->flit_cap + PCI_FLIT_ERR_CNTR_CTRL,
-+			     &ctrl);
-+	if (ctrl & PCI_FLIT_ERR_CNTR_CTRL_SIG_SFW_EN)
-+		return false;
-+
-+	if (pci_pcie_type(pdev) == PCI_EXP_TYPE_RC_EC)
-+		root = pdev;
-+	else
-+		root = pcie_find_root_port(pdev);
-+
-+	if (!root || !root->aer_cap)
-+		return false;
-+
-+	if (pdev->devcap & PCI_EXP_DEVCAP_ECS)
-+		sfw = PCI_ERR_ROOT_CMD_ECS_SIG_OS_SFW;
-+	else
-+		sfw = PCI_ERR_ROOT_CMD_ECS_LEGACY_SFW;
-+
-+	pci_read_config_dword(root, root->aer_cap + PCI_ERR_ROOT_COMMAND,
-+			      &root_cmd);
-+
-+	return !(root_cmd & sfw);
-+}
-+
- static u32 flit_cntr_read(struct pci_dev *pdev, u16 reg)
- {
- 	int pos = pdev->flit_cap + reg;
-@@ -170,6 +220,8 @@ static void flit_cntr_write(struct pci_dev *pdev, u16 reg, u32 val)
- 		pci_write_config_word(pdev, pos, val);
- }
- 
-+static void flit_cntr_enable(struct pci_dev *pdev);
-+
- void pci_flit_init(struct pci_dev *pdev)
- {
- 	struct flit_info *info;
-@@ -193,11 +245,20 @@ void pci_flit_init(struct pci_dev *pdev)
- 	pdev->flit_info = info;
- 
- 	info->cntr_cap = flit_read_cntr_cap(pdev);
-+	info->err_cor = flit_err_cor_usable(pdev);
- 
- 	spin_lock_init(&info->lock);
-+	mutex_init(&info->service_lock);
- 
- 	flit_select_cntr(pdev);
--	info->enable = info->cntr->en | info->cntr->intr_en;
-+
-+	if (info->err_cor) {
-+		info->enable = info->cntr->en;
-+		info->event = info->cntr->err_cor_gen;
-+	} else {
-+		info->enable = info->cntr->en | info->cntr->intr_en;
-+		info->event = info->cntr->intr_gen;
-+	}
- 
- 	ctrl = flit_cntr_read(pdev, info->cntr->ctrl);
- 	trigger = field_get(info->cntr->trigger, ctrl);
-@@ -210,6 +271,12 @@ void pci_flit_init(struct pci_dev *pdev)
- 	pci_dbg(pdev, "Flit Logging Extended Capability present, using the %s\n",
- 		flit_ext(info) ? "Extended Flit Error Counter" :
- 				 "Flit Error Counter");
-+
-+	/* ERR_COR needs no port service, so start here, after pci_aer_init() */
-+	if (info->err_cor) {
-+		pci_dbg(pdev, "Flit Error Counter events signaled with ERR_COR\n");
-+		flit_cntr_enable(pdev);
-+	}
- }
- 
- void pci_flit_exit(struct pci_dev *pdev)
-@@ -332,6 +399,19 @@ static void __flit_save_state_update(struct pci_dev *pdev,
- 	slots[slot] |= set;
- }
- 
-+/* The extended counter has no ERR_COR enable, so this one covers both */
-+static void __flit_err_cor_enable(struct pci_dev *pdev)
-+{
-+	u16 ctrl = PCI_FLIT_ERR_CNTR_CTRL_ERR_COR_EN;
-+
-+	lockdep_assert_held(&pdev->flit_info->lock);
-+
-+	pci_clear_and_set_config_word(pdev,
-+				      pdev->flit_cap + PCI_FLIT_ERR_CNTR_CTRL,
-+				      0, ctrl);
-+	__flit_save_state_update(pdev, FLIT_SAVE_CNTR_CTRL, 0, ctrl);
-+}
-+
- static void flit_cntr_enable(struct pci_dev *pdev)
- {
- 	struct flit_info *info = pdev->flit_info;
-@@ -344,6 +424,10 @@ static void flit_cntr_enable(struct pci_dev *pdev)
- 
- 	/* A 0->1 transition of Counter Enable clears stale event status */
- 	__flit_cntr_ctrl_update(pdev, cntr->en, 0);
-+
-+	if (info->err_cor)
-+		__flit_err_cor_enable(pdev);
-+
- 	__flit_cntr_ctrl_update(pdev, cntr->trigger | ctrl,
- 				field_prep(cntr->trigger, info->trigger) |
- 				info->enable);
-@@ -448,9 +532,71 @@ static irqreturn_t flit_isr(int irq, void *context)
- 	return IRQ_WAKE_THREAD;
- }
- 
-+/*
-+ * flit_isr() and flit_ist() in one, for ERR_COR. The AER thread and the
-+ * rearm walk can both get here, and must not drain one log at once.
-+ */
-+static void flit_service(struct pci_dev *pdev)
-+{
-+	struct flit_info *info = pdev->flit_info;
-+
-+	mutex_lock(&info->service_lock);
-+	flit_cntr_pause(pdev);
-+	flit_cntr_write(pdev, info->cntr->sta, info->event);
-+	flit_drain_log(pdev);
-+	flit_cntr_resume(pdev);
-+	mutex_unlock(&info->service_lock);
-+}
-+
- bool pci_flit_uses_irq(struct pci_dev *pdev)
- {
--	return !!pdev->flit_info;
-+	return pdev->flit_info && !pdev->flit_info->err_cor;
-+}
-+
-+/**
-+ * pci_flit_err_cor_pending - check for a counter event signaled with ERR_COR
-+ * @pdev: PCI device that may have sent an ERR_COR
-+ *
-+ * Return: true if @pdev has an event awaiting pci_flit_handle_err_cor().
-+ */
-+bool pci_flit_err_cor_pending(struct pci_dev *pdev)
-+{
-+	struct flit_info *info = pdev->flit_info;
-+	u32 sta;
-+
-+	if (!info || !info->err_cor)
-+		return false;
-+
-+	sta = flit_cntr_read(pdev, info->cntr->sta);
-+
-+	return !PCI_POSSIBLE_ERROR(sta) && (sta & info->event);
-+}
-+
-+/**
-+ * pci_flit_handle_err_cor - service a counter event signaled with ERR_COR
-+ * @pdev: PCI device AER identified as the source of an ERR_COR
-+ *
-+ * Called from the AER interrupt thread for every correctable error source.
-+ */
-+void pci_flit_handle_err_cor(struct pci_dev *pdev)
-+{
-+	if (pci_flit_err_cor_pending(pdev))
-+		flit_service(pdev);
-+}
-+
-+/**
-+ * pci_flit_rearm - service a counter whose ERR_COR may have been discarded
-+ * @pdev: PCI device reporting to a Root Port or RCEC AER is enabling
-+ *
-+ * An ERR_COR that AER cleared while enabling the Root Port or RCEC would
-+ * leave the counter silent for good.
-+ */
-+void pci_flit_rearm(struct pci_dev *pdev)
-+{
-+	struct flit_info *info = pdev->flit_info;
-+
-+	if (info && info->err_cor)
-+		flit_service(pdev);
- }
- 
- static int flit_probe(struct pcie_device *dev)
-diff --git a/include/uapi/linux/pci_regs.h b/include/uapi/linux/pci_regs.h
-index 803bfb6fbf49..7302d8edee41 100644
---- a/include/uapi/linux/pci_regs.h
-+++ b/include/uapi/linux/pci_regs.h
-@@ -505,6 +505,7 @@
- #define  PCI_EXP_DEVCAP_ATN_IND	0x00002000 /* Attention Indicator Present */
- #define  PCI_EXP_DEVCAP_PWR_IND	0x00004000 /* Power Indicator Present */
- #define  PCI_EXP_DEVCAP_RBER	0x00008000 /* Role-Based Error Reporting */
-+#define  PCI_EXP_DEVCAP_ECS	0x00010000 /* ERR_COR Subclass Capable */
- #define  PCI_EXP_DEVCAP_PWR_VAL	0x03fc0000 /* Slot Power Limit Value */
- #define  PCI_EXP_DEVCAP_PWR_SCL	0x0c000000 /* Slot Power Limit Scale */
- #define  PCI_EXP_DEVCAP_FLR     0x10000000 /* Function Level Reset */
-@@ -824,6 +825,8 @@
- #define  PCI_ERR_ROOT_CMD_COR_EN	0x00000001 /* Correctable Err Reporting Enable */
- #define  PCI_ERR_ROOT_CMD_NONFATAL_EN	0x00000002 /* Non-Fatal Err Reporting Enable */
- #define  PCI_ERR_ROOT_CMD_FATAL_EN	0x00000004 /* Fatal Err Reporting Enable */
-+#define  PCI_ERR_ROOT_CMD_ECS_LEGACY_SFW 0x00000008 /* ECS Legacy Handling by SFW */
-+#define  PCI_ERR_ROOT_CMD_ECS_SIG_OS_SFW 0x00000020 /* ECS SIG_OS Handling by SFW */
- #define PCI_ERR_ROOT_STATUS	0x30
- #define  PCI_ERR_ROOT_COR_RCV		0x00000001 /* ERR_COR Received */
- #define  PCI_ERR_ROOT_MULTI_COR_RCV	0x00000002 /* Multiple ERR_COR */
-@@ -1201,9 +1204,13 @@
- #define  PCI_FLIT_ERR_CNTR_CTRL_EN	0x0001		/* Flit Error Counter Enable */
- #define  PCI_FLIT_ERR_CNTR_CTRL_INTR_EN	0x0002		/* Flit Error Counter Interrupt Enable */
- #define  PCI_FLIT_ERR_CNTR_CTRL_TRIGGER	0x0ff0		/* Trigger Event on Error Count */
-+#define  PCI_FLIT_ERR_CNTR_CTRL_ERR_COR_EN 0x1000	/* Flit Error Counter ERR_COR Enable */
-+#define  PCI_FLIT_ERR_CNTR_CTRL_SIG_SFW_EN 0x2000	/* Flit Error Counter SIG_SFW Enable */
- #define PCI_FLIT_ERR_CNTR_STA		0x0e		/* Flit Error Counter Status Register */
- #define  PCI_FLIT_ERR_CNTR_STA_INTR_GEN	0x0008		/* Interrupt Generated based on Trigger */
-+#define  PCI_FLIT_ERR_CNTR_STA_ERR_COR	0x0020		/* Flit Error Counter ERR_COR Status */
- #define PCI_FLIT_ERR_CNTR_CAP		0x3c		/* Flit Error Counter Capability Register */
-+#define  PCI_FLIT_ERR_CNTR_CAP_ERR_COR	0x00000001	/* ERR_COR Signaling Supported */
- #define  PCI_FLIT_ERR_CNTR_CAP_EXT	0x00000002	/* Extended Flit Error Counter Supported */
- #define PCI_FLIT_EXT_CNTR_CTRL1		0x40		/* Ext Flit Error Counter Control 1 */
- #define  PCI_FLIT_EXT_CNTR_CTRL1_EN	0x00000001	/* Ext Flit Error Counter Enable */
-@@ -1213,6 +1220,7 @@
- #define PCI_FLIT_EXT_CNTR_CTRL2		0x44		/* Ext Flit Error Counter Control 2 */
- #define PCI_FLIT_EXT_CNTR_STA		0x48		/* Ext Flit Error Counter Status */
- #define  PCI_FLIT_EXT_CNTR_STA_INTR_GEN	0x00000080	/* Intr Generated on Ext Trigger */
-+#define  PCI_FLIT_EXT_CNTR_STA_ERR_COR	0x00000100	/* ERR_COR Generated on Ext Trigger */
- 
- /* Native PCIe Enclosure Management */
- #define PCI_NPEM_CAP     0x04 /* NPEM capability register */
+
+v2->v3:
+* Drop the AER sysfs fixes (v2 1-4), now in pci/aer.
+  https://lore.kernel.org/r/20261110215614.3931232-1-yazen.ghannam@amd.com
+* Defer the ratelimit accessors, trace event, ratelimiting and sysfs
+  (v2 5, 8-10) and Sashiko's v2 10/10 findings to a later set.
+* New patch 2. (Ilpo)
+* Patch 3: address Ilpo's comments.
+  https://lore.kernel.org/r/3d907699-9f79-0740-2b84-7990f1e9eac1@linux.intel.com
+* Patch 3: disable the counter before free_irq(). (Sashiko)
+  https://lore.kernel.org/r/20260918151242.B1A821F000FF@smtp.kernel.org
+* Patch 3: treat Flit Logging like the other port services, copy it to
+  VMD, depend on PCIEAER.
+* Patch 3: restore under lock.
+* New patches 4-6.
+* Drop the Assisted-by trailers. See the tool use note.
+
+v2: https://lore.kernel.org/r/20260918145619.3016889-1-yazen.ghannam@amd.com
+
+v1->v2:
+* Address Sashiko bot feedback.
+* Fix sysfs issues found during development.
+* Add sysfs controls for Flit logging parameters.
+
+v1: https://lore.kernel.org/r/20260714183950.1620016-1-yazen.ghannam@amd.com
+
+Yazen Ghannam (6):
+  PCI/portdrv: Group PCI Exp Cap services into a single mask
+  PCI: Add pci_clear_and_set_config_word()
+  PCI/FLIT: Add support for Flit Logging Extended Capability
+  PCI/FLIT: Add support for the Extended Flit Error Counter
+  PCI/FLIT: Signal Flit Error Counter events with ERR_COR
+  PCI/FLIT: Manage Flit Logging on Endpoint Upstream Ports
+
+ drivers/acpi/pci_root.c       |  15 +-
+ drivers/pci/access.c          |  11 +
+ drivers/pci/controller/vmd.c  |   1 +
+ drivers/pci/pci.c             |   2 +
+ drivers/pci/pci.h             |  22 ++
+ drivers/pci/pcie/Kconfig      |   9 +
+ drivers/pci/pcie/Makefile     |   1 +
+ drivers/pci/pcie/aer.c        |  22 ++
+ drivers/pci/pcie/flit.c       | 669 ++++++++++++++++++++++++++++++++++
+ drivers/pci/pcie/portdrv.c    |  20 +-
+ drivers/pci/pcie/portdrv.h    |  16 +-
+ drivers/pci/probe.c           |   3 +
+ include/linux/acpi.h          |   1 +
+ include/linux/pci.h           |   6 +
+ include/uapi/linux/pci_regs.h |  37 +-
+ 15 files changed, 822 insertions(+), 13 deletions(-)
+ create mode 100644 drivers/pci/pcie/flit.c
+
+
+base-commit: dd1f6bb875acef47745790b92fe321e15df05139
 -- 
 2.55.0
 
