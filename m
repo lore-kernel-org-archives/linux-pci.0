@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423581;
-	b=xd7vBYWCAhHpUFdWluR9IqqIlWsq/ib3/t0WhLqNNm4ILWCLTRLjkoZJaeFTGpfih/EG
-	 pivPEtsBxFvUlUsZ53gzO7hj3Gv4/pm3qhKJB3HyexKkoj/o2UOp2lbpUPeW2SuHzWCZW
-	 nm/59VQe70WLTALj2yvyHJbxGOBeQnDm0G4FYG7lvD9BGlcIGTBhwQGQc2tXMDByjJjia
-	 we3I7cf3dcWnwj9CwCsZvp9oz5R4j9RIp4a0gBtVHVF6Us90Tv2WfKNX40wou675nF9pq
-	 Gh26/XEx2SrB3IMN+OsoSpWUlQmDkEz74dpZ//YwQC1DsiosTO9ioAyQMt8Ui28QkkQ==
+	t=1796423604;
+	b=1z/kN+pdH5qjSzK47beifB+4JEjM+rYUAGUbcvyBcJMgxzjfUsJTp8MMi2LB0ulyeKH7
+	 SjeDdyeCRMi2nUtCJ4leZFzO+j4onjoGDf0wPQNICVD20nZlKQsE4zKwacE8nzFmgJcDJ
+	 waHFI+WFF4Mx0m8N7oOxsZ+eX7uxgf1Iau5tFl6hhDj0Ji593p5sXcJGFwDHPHUHr+mLx
+	 8rCtSruEDMBIAujAB/+JugtNxLbKUNtGWo8uqE6yz8mTlapzfniM1JwMiy7SZqSugO3H4
+	 Yvvt58d5h/870oll5bjdPLRo2Ol/zxqcsOOljj/fwxa5RU72Ftmplu9be+njPsgAM0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423604;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=iY6zmL462r1MdVQ04qWsiw606X5Dg/T/MnW5n3nph7c=;
-	b=U61QEWQuTQdTKIBEG9L3W66uWDj3eQ0iENxnDB7JrjjIzgn5N/UTUYatyHtFd2jHXiPY
-	 My3LwxwYr3eSyid17frY49VHcazdzhnlvdkuI5IBZKU4IHcgVlgNqczgEWdAiX5opK7u9
-	 M4ptOFBMi4IBc4yOQ9UEYpWYNql8E6OUOEQIjURo367gjdJHcpGfc1VnOM7hQNFdetpHL
-	 sylWTb8s3FZAn6RTFtyUNhGnuLY+9OQ2+W4Egncd+3RbRmQmFOFem1mvdXKzWounbZ8Qt
-	 WEkS/hgoTz3sz7J3kK7ezVBcm6ZU5nHJm5CdE2862i6jN6QfwZNCz5KLrqAXe6F9kVA==
+	bh=KRTh9FgEKTMN4+xD26OqanYQY4y66AmmOXdswEsa9eM=;
+	b=tPaN2A1uuv+iiW+uqq7XQTAsAxskEFdExiWN4ikXt6F5RDHBPCMRULk4PST68cJMa1Vq
+	 bbQs5WG1NaqcNYy8Tk/co5Ql1KFZPBmerjO6UVoKhbSYHZHjyQ4LkK7y//m/1WKWimKqi
+	 TOqkaU8sENN4LY/7XLk2v1lQVjYz8chy67k8CyoX7nkg51dNMw2vSYaNuL6Ne8LsmQEDr
+	 9qgAraHZw5KVjP1Yu9tLbxaHuEVccPw1pgHPLvI9vW9QOaJFLjbKio4aDyOGC/swFFNYr
+	 naw8cfcvfjo94oougwY9hFWOhpj0X+uIQlGcb/pTa9ExoOhW/RJ0PD9TVZc0vptu90Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si5CWu1q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVJ9Venj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E58606A322;
-	Fri,  4 Dec 2026 22:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E7C606A322;
+	Fri,  4 Dec 2026 22:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Si5CWu1q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DE41F0093B;
-	Fri,  4 Dec 2026 22:33:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVJ9Venj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD3B1F0093B;
+	Fri,  4 Dec 2026 22:33:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796423581;
-	bh=iY6zmL462r1MdVQ04qWsiw606X5Dg/T/MnW5n3nph7c=;
+	s=k20260515; t=1796423604;
+	bh=KRTh9FgEKTMN4+xD26OqanYQY4y66AmmOXdswEsa9eM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Si5CWu1q7ua0lsdp5BqsiX+dncfwx7P2hKmnC2vT+LLRrLAyATdb/KfWyFInxuJm1
-	 NlNnTa7v9i1ohbr51XTOlwlm2ScCR8bTGvJHrmRdglTfff6LAd3gyDwfj8BkjQZnSh
-	 Dk1jVnMzBeJO8qJYqp1F7utC8uq1ekyuIxnc2cVjCdioUZYdrUn6FiOewad/h2udC2
-	 ckjHnvyvijgN1NHCDrGswXWydfUaWJdwjvtQsLxwvTkN2h+0gvxk3rnPCZjakmXKep
-	 HBfdJ9Hz2LgwdL75hFl2UUgNI86lrndnBZRLzWDOZJ4lr+O7ZL09eZfGi0T1eyyPmm
-	 O5M6oB7rhlXNQ==
-Message-ID: <sashiko-outbox-250760@kernel.org>
+	b=hVJ9VenjjCfe1SUDAVdA0gLa4kebyh23p4OK2Vyb50TjPPHFHw76r4BsU7GAhgYio
+	 HGFFSGtrcMcVjZMotCx90MSQeBuXlotcNpXNG4qHoIMTvw0DWuRuyYYd8q2y9gfC+m
+	 iyt5PmYWqMh2BhNUhHmMTJ2Q0sVXmUsLR++4vGG1pmaXwDmHZH+y/YZLQSPivCCiBc
+	 AsqKPIeHPD3yGqD+In224aJ50dE8hQJ2YXQvsQWjpSyal4VrmQ8gkFcc4ocD/85oHv
+	 H89Yvz1SiEweH/6VEQOSCpSq/imzcWdm3d27glIq8e/fxyr1+HXkfmxN5PtqY/YtIe
+	 5tknQ37yr+FZQ==
+Message-ID: <sashiko-outbox-250761@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/6] dt-bindings: PCI: Describe the CS7542 host
- controller
+Subject: Re: [PATCH v4 2/6] dt-bindings: phy: Describe CS7542 PCIe SerDes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fil Dunsky" <filipp.dunsky@gmail.com>
 Cc: linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261205-b4-cs7542-pcie-v4-4-6d0101b281b4@gmail.com>
+In-Reply-To: <20261205-b4-cs7542-pcie-v4-2-6d0101b281b4@gmail.com>
 References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
- <20261205-b4-cs7542-pcie-v4-4-6d0101b281b4@gmail.com>
+ <20261205-b4-cs7542-pcie-v4-2-6d0101b281b4@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:33:00 +0000
+Date: Fri, 04 Dec 2026 22:33:22 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,76 +60,55 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] dt-bindings: pci: Root Port uses additionalProperties: true
-- [Low] dt-bindings: pci: Root Port regex allows extra non-existent
-  ports
-- [Low] dt-bindings: pci: redundant legacy phy-names for single PHY
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: phy: PCIe-only compatible for shared PCIe/SATA
+  CS7542 SerDes
 --
 
-commit 79b55635355834a2edd3875ad0c012643b49ab39
+commit ab0f5c945bd0055d9e1269a6a87dd8ad9ed65cf6
 Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-dt-bindings: PCI: Describe the CS7542 host controller
+dt-bindings: phy: Describe CS7542 PCIe SerDes
 
-This commit adds the Device Tree binding schema for the Cortina Systems
-CS7542 DesignWare-based PCIe host controller, documenting its register
-windows, clock, reset, PHY, combined interrupt, INTx domain, and single
-Root Port node.
+This commit adds a Device Tree binding schema for the Cortina Systems
+CS7542 PCIe SerDes PHY, describing its three lane register blocks, shared
+status registers, 24 MHz reference clock, and global control syscon.
 
-> diff --git a/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.ya=
-ml b/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml
+> diff --git a/Documentation/devicetree/bindings/phy/cortina,cs7542-pcie-ph=
+y.yaml b/Documentation/devicetree/bindings/phy/cortina,cs7542-pcie-phy.yaml
 > new file mode 100644
-> index 0000000000000..64cd7c7448513
+> index 0000000000000..9ccde6e054ec5
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/pci/cortina,cs7542-pcie.yaml
-> @@ -0,0 +1,157 @@
+> +++ b/Documentation/devicetree/bindings/phy/cortina,cs7542-pcie-phy.yaml
+> @@ -0,0 +1,67 @@
 
 [ ... ]
 
-> +  phys:
-> +    maxItems: 1
+> +description: |
+> +  Three Snow Bush SerDes lanes shared by PCIe and SATA. Only PCIe mode
+> +  with a 24 MHz reference is described. The PHY specifier is the lane
+> +  number, 0 through 2. The status resource contains the shared PHY
+> +  status registers, with a stride of 0x80 bytes per lane.
 > +
-> +  phy-names:
-> +    const: pcie
+> +properties:
+> +  compatible:
+> +    const: cortina,cs7542-pcie-phy
 
 [Severity: Low]
-Is phy-names needed here for a single PHY?
+Should the compatible string and binding scope be protocol-agnostic rather
+than cortina,cs7542-pcie-phy?
 
-The single clock and reset properties in this binding omit -names, and
-devm_phy_get(dev, NULL) resolves index 0 without it.  In addition,
-snps,dw-pcie-common.yaml categorizes "pcie" as a vendor-specific name to
-avoid in new bindings in favor of generic names like "pcie0".
+This node owns all three Snow Bush SerDes lanes shared by PCIe and SATA and
+controls lane mode selection via cortina,global-syscon.  Restricting the
+binding to PCIe mode with a 24 MHz reference documents current driver
+support rather than the hardware, contrary to writing-bindings.rst.
 
-Consider dropping phy-names, or using "pcie0" if it is kept.
-
-[ ... ]
-
-> +patternProperties:
-> +  "^pcie@[0-9a-f]+,[0-7]$":
-
-[Severity: Low]
-Does this pattern allow extra non-existent Root Port nodes and invalid
-PCI device numbers above 0x1f to pass dtbs_check?
-
-The description states there is a single Root Port and required already
-fixes it to pcie@0,0.  Defining pcie@0,0 directly under properties (or
-narrowing the pattern to ^pcie@0,0$) would match the hardware topology.
-
-> +    type: object
-> +    $ref: /schemas/pci/pci-pci-bridge.yaml#
-> +    additionalProperties: true
-
-[Severity: Low]
-Should this use unevaluatedProperties: false instead of
-additionalProperties: true?
-
-Setting additionalProperties: true disables schema validation of unknown
-or misspelled properties (such as a typoed reset-gpio) inside the Root
-Port node.  With unevaluatedProperties: false, all properties from
-pci-pci-bridge.yaml remain allowed while unexpected ones are caught.
+Once DTBs ship with cortina,cs7542-pcie-phy, future SATA consumers will
+have to reference a PCIe-named compatible or require deprecation and
+dual-compatible maintenance.  Using a protocol-agnostic name such as
+cortina,cs7542-serdes avoids baking driver limits into the DT ABI.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-b4-cs7542-=
-pcie-v4-0-6d0101b281b4@gmail.com?part=3D4
+pcie-v4-0-6d0101b281b4@gmail.com?part=3D2
