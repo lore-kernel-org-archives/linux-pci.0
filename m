@@ -1,111 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796368959;
-	b=WpcH49cnyvwl/A2Cd9CsrteBPTcGRaCKCeeGiEJ2VPc6axASAsgwxZSOefX7Ti1qyJNX
-	 nIOSlPcNOd1OMvDa8/0FATUpJbAUSrRu7JxL9EyllzluXD4Y7dUEdUfOSp7nD0s2Ddk9l
-	 mEAB0w/p7puyqZd07MmLt+gX8tacgGs/aMTm/jIWqNUm5QdqnqAkK8lrr8j/cDxwGj0zB
-	 anl7/IeWUwW6ldPp0ntJwauR98C2+eJKO3wr28D7wPHx6ZDGw3SdHYGbZx6GXHSKjF+zR
-	 QoEOfqdGz16LQtzORxHA128fNAF0pogi4xJePFzmO4GANhZn3/Ko6PNiWrtTdABjIlA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368959;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dtDgcx3Jc9VvFka4iEKIf+ib5N90b5JDrE80k6iyWPw=;
-	b=ycrBDTiJr0Xmv2NI106dfaz4y6pBTUj+Kc3TQ+RyI55e4bAokPNXeJhzae0J+6QWepIa
-	 hrMYDwAQ7YFaV/Js3S5Hk1Po771bqrNqfyKWUlM3IxzXxsCjg7qw8vvNtpJ7Ia/LzMaQo
-	 cY58JzUG32bSNAzJozSZa6IB1V5gNPeVBAWI7dJ9RAG8RUT4QAKFyI4v0E79RdD1yjshm
-	 0X3troWPjYgXvJUCU1CsRDOnTQrn4X6EvhJ2DWvh73FNGzdL8VZkE+FtufA4io5kRI1HP
-	 C6+THG8Gs9jWU/sWykNfheD2RHZevSsaHNdTSN04XUswGpj616KMzFMyZ3doJjHfncA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c7YboQKO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.58
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010058.outbound.protection.outlook.com [52.101.85.58])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796370198;
+	b=imDozn37Xi7VXjQhvWkbvZpQd+/bpldzvlIs4WbXEP2zCGzpzyQhvYUjXvOrcjRs+gC1
+	 sXOZdWGjGXfNdcejpHb7uOnucwaVyyWt9wdxtvRfvjCl5WYH7gEsahLOqYLU+PAbYGeYq
+	 4DkhOYrZZlGoMTEBZ7xrzWDQp2ovhSl261ui0vccXSj2m/3MoAgtheM4d6V1V2RxeuDVq
+	 gujiVpiqb/6EgYiheIjnvntbviYx6uPjBukIxI5L8xibgtOGj8AScbZl8ba24SuTaJm/E
+	 9LPTeUN0cRWvdatkW4+bcZuZ2GnoDcFpwLGwHLu/ZKJU/bIFhxPu7MLsnVdLzeF+ffA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370198;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=WXGs/j3pvh083/gyx6lvX9n03WR51rilr/upBlnGqNA=;
+	b=2TetXQBLFMVlzRmjob5DiGJgY4dykf/bdvlYl36VlVRlZfHEKqb0B6DJQb/8YyYxaU3B
+	 H8kxT57W8shcvWo+2GBcEnxpQWOdjRTt2nZ60iBpDwyD5lnGrp/xsrniF0ylrDSwT5/pZ
+	 SlR+se2EuswIJ1NPBzF7PgPamlpFZ687oBehOtfUrssYu1jCcbE/kr3x7A8uCD68yATpS
+	 onCt7vYnWKEQqdS6yjN4CXd+7Y6gnpiMpvxGX63We+asRrucUYUqyGjQRsVn5ejM5ytHP
+	 efLuLc5hs9Oxwgw0GWitSoyOqNT5O9qLCIrwjXOXW77TSDyD7XpU2xIO0M1loJEm7dA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SnChS1Z7;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D232C606A322;
-	Fri,  4 Dec 2026 07:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D232C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCC5606A6A8;
+	Fri,  4 Dec 2026 07:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BCC5606A6A8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c7YboQKO
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kLM9N3V6aFuHoTS52gEEzXipCIHVXMpMZEOWT4yBXIPMiu43Rm+haQ2hRZCiA2zZUWEkWA99epNokHgd27uuC20Jka6/cxT1iMzEWm50ls5y4XxDCmbvjjt346NG5G4qJfBuQgZkZxFX8Pu08057CIDdDuhNrIffHcmJwaegk0G1mmTSy23iIyVBvd1pNH7Sdj9AFt0DOY2SMg7XmsyNzSG69h2XX0BVHc3MVssamIDFNzSEX5t45Amd8thmhHnsyVhB7EPLnMOCLB8mE/DTsp1f0ZltQNktcRDpcG7OnbcFspsHePrbKlwNxnJ9jeZne7Ci84OKeBFvk2mVf5IUxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dtDgcx3Jc9VvFka4iEKIf+ib5N90b5JDrE80k6iyWPw=;
- b=sBfibs02CIuY8zQtsgZGtCza8i43eskuHu5EFcDGOVMVw5mUMQRVnQXyO9dNAvjZE0+ZRAQbny7Rayt1Y/3104l3TTSNXFs7mfVFeZTk1mbYYcq2KkN83vpSj5GCyxTzVxzB0BY5QnNvfmFhoLI+G0NHcld9q6oWCOdE7ctT551enFI8C3GPKSk7Kp3yPA0aFKWtoi+AL9jqlICj72sv0JKOzLMIraP+SN2dsmv09viC9Nv+XSyDfOM2DEnlFzwx4qzqPlhYa2TZuRTk1fZRq+BN2YKoQiCGgvY8diGho5bAHoHWwdOuJv1NuNDGhUZfx4FNkTEpQUIo4TdzwlC1MQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dtDgcx3Jc9VvFka4iEKIf+ib5N90b5JDrE80k6iyWPw=;
- b=c7YboQKOKP5YMq8/GAE1kG8zDLLkH0JvqiTKwG8PilPXu3/nsZTF4FkzNu18Lobc1dRDIYTUbmXW7rZjpQcS/EcQkx/d0f/KqhhHovkKIXOTILJMk8VNp1rIV31KCJJ5YapDYUuF+Eg0aDtgBRdZtOtGvnGbCc2EVsUGfnFPVTHDmipZEwQT2tJXV2ajbumrP/oPqVGt/pqdkLO6Jzxj1dJLR0y0pXLUCqeFLN7IbL3ceQUbTvTuuDxyJrYPKkOLuk3Y5e6ZfG2042Xs0n+wpB1LMibS+1t6hQqOX1DUhVYXfnvxcKQ2akJlwpWMHUgKa6pjhgHQTF2/PnlvyAi0GA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- DS0PR12MB7745.namprd12.prod.outlook.com (2603:10b6:8:13c::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.13; Fri, 4 Dec 2026 07:22:32 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 07:22:32 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 16:22:25 +0900
-Message-Id: <DNBRN8VK3XL4.2HDDF2HUT7UTP@nvidia.com>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
- <apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>,
- <xinmengs@nvidia.com>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 1/1] gpu: nova-core: send GPU timeout defaults in
- GSP_INIT
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261117061053.915254-1-alkumar@nvidia.com>
- <20261117061053.915254-2-alkumar@nvidia.com>
-In-Reply-To: <20261117061053.915254-2-alkumar@nvidia.com>
-X-ClientProxiedBy: JK5P305CA0016.IDNP305.PROD.OUTLOOK.COM
- (2603:1096:180:9::29) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SnChS1Z7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796370198; x=1827906198;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=WXGs/j3pvh083/gyx6lvX9n03WR51rilr/upBlnGqNA=;
+  b=SnChS1Z7DTv+LFlTaxdC8u2QAydPYuTWu43yu7hOHYWs+k/cO8lbDNrl
+   RZwQGZGS4ID5w9DC0A5enVxSYxjWBMaoD8iKnNF1tAxqkqKmXpcWTI9Z/
+   xpYNFbUx5zdDM6hEYeZQyANS82UgeZZHSBiJpHacr8K6GvIraMVIfYtlF
+   An+K7XJfFfT/DaZsYpfHBfp3ofmn7cx4h+IV0D4V73xRH8mErSZ9j1DN2
+   7pxDQhfhgdB4J4SUa9ufN01Dbm6uaADYRXK55H5RKw2aGGcb8m0VIiPsM
+   kAM6eLbEFgCX2m5g+MaNjmIVyN5lLa8glI5NaxIsDLTpthk9nxVWzdUCT
+   w==;
+X-CSE-ConnectionGUID: jdvhgRDLQZGRa1OSRy0F2g==
+X-CSE-MsgGUID: M0tsM9ptRP2FX1QRRMY9vQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5393135"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5393135"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:43:17 -0800
+X-CSE-ConnectionGUID: 2D4d6XPYRQi1u7ou31CqgQ==
+X-CSE-MsgGUID: BmYyB845QSe4exE7mlljcg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14217562"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa001.jf.intel.com with ESMTP; 03 Dec 2026 23:43:14 -0800
+Date: Fri, 4 Dec 2026 15:32:02 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: kvm@vger.kernel.org, linux-coco@lists.linux.dev
+Cc: yilun.xu@linux.intel.com, yilun.xu@intel.com, seanjc@google.com,
+	pbonzini@redhat.com, jgg@nvidia.com, kevin.tian@intel.com,
+	rick.p.edgecombe@intel.com, linux-pci@vger.kernel.org,
+	kas@kernel.org, aneesh.kumar@kernel.org, aik@amd.com,
+	x86@kernel.org, zhenzhong.duan@intel.com, peter.fang@intel.com,
+	chao.gao@intel.com, xiaoyao.li@intel.com, jiewen.yao@intel.com,
+	elena.reshetova@intel.com
+Subject: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
+ guest-host talk
+Message-ID: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -115,83 +81,93 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|DS0PR12MB7745:EE_
-X-MS-Office365-Filtering-Correlation-Id: c84ce6c8-419c-4454-c321-08df51d75c24
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|7416014|23010399003|11063799006|4143699003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	6LH/Bq4lwtlsHs3j12kXQpcpYN8pObF4rTFoZQLsCsKAvu84cxA0ucfibuF/Cfwh+AnBojGJB9lLljaKwA/NaFvw+QuJzKVGWd72Z0j7jrQH0W5FnjyKkQ3MN4I4KwOWkFGfbfZewjEMPm1xJIT0aAuJQtAfdvEDaUIVci/6xHDOrV4uz0RYWTex7haV2iDtzH1InOgVdomch7yfNDMoMoIK3XeqK2PTBqdc0LFhGC3zQ5L1hubPFLirvn5+/M5j+78L/zxb9s+jGmSd5nPL5A2p9khj18NpUfo9LH7H4l5G7+wjXrDhG9a50HFGyqyDRMMQdPH8JBJu3qopz6BX89ZXU2Fu4PG//QFEQou7SYpsqcwwIQ7JQfjmUrpTZwTsY3tvRacipio0w+Am/jYVU0IVInjpS8jGv+MhthuLbIDtFbaRanPnD+EbOPx8DaezHjYMp5rwfKbuGChvxJZXuPITWko2cIgC4npbS73SQxlL8LJshO98LY2eK5yXBKJGblR/o0HVqLrP8p3vps5TGkwyrCeTwCOBNcgfGZnMh+rO/Iu1g9c7D6I1E/0qcdb8u3pY+/O3E12TsvXWfi6u4cQqMoJzipdORFiOHt5+5C7NHN0GI4FtU1xUO+T7quQ0wRKy1xc2NpuYLNbAaxI+AoDm1WlfoltS0kt7Nz+tbJw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(7416014)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dGltUjA4Tnh0Q2ZDakg5SVFMVm5kcTE0cVlQSk8wNU5oMkxMb0tsMDc4RkNt?=
- =?utf-8?B?cDFFRkJHRzhFU3dtSGVhTmJUbHlteUxlOU9reWVta25rbjlVcFNEajAwU2pB?=
- =?utf-8?B?NEtQMXhTVTZXU2tKSzM4Nms0eHJvdENxSzE4WnU4eCtRc2NUOGdxUVVCa3Ux?=
- =?utf-8?B?WHdWNkNldDFDaFVuTmN4a3RMdXc4Q3RqdlNwYWl5YlNmMG93Yy9WcVpOOVhO?=
- =?utf-8?B?UjBGWUFkMjlKS3RwNHlNV2ZlQ2s2dmxCMHVGQ0h2c29QVEdYdTgzZE1DdmRt?=
- =?utf-8?B?MEZZNnN4M2x4cWhtc1pZMHZjUGRwUG43NkNqZXZna1hGWUF6dzBKZHVLK1pP?=
- =?utf-8?B?WDhweDhJelIwejBPc3FRdXhGZXl0QXkxOTNaa1dEUlJEdERseUQ2V1doVm5s?=
- =?utf-8?B?aUxkOXliNGs5Mks3VGlkeW5JdmpHVXo3TENGOTZqQ0dCck01eDhNL0JVN0Fl?=
- =?utf-8?B?VXdmczllazIrUVZFYTJXT01KaExhOVVMU2J1VUhBalN4YnJSRUVVWlJxeTFk?=
- =?utf-8?B?MzFvVGFHSitGZ0Yva3QzSVplYklvWHRHZUZaRmFyNC9HZkgzeTlzYTFOc0lR?=
- =?utf-8?B?UjlaS2V0WitwMlZvSi9ZOVJ6SVhwdnVGbHhybUhDbjlXVzY4MDhFK3h6WjY4?=
- =?utf-8?B?NHQ0b3JMT0JvNER5REFLeGk4QkpoaXFsSTdhVE14di9MZlUvd0RrMTExR0Yv?=
- =?utf-8?B?K29uK09NNGc4SWNLajZvTmVneVV5cDRCRG1hOUZqOUQ5THU4b1lzRStSZjFx?=
- =?utf-8?B?ZTRyQjZKY2NtWmgxUDNJdmxQTTRZcXF2VmlWRGlJbERTYVU1cU9mOHYxOGF6?=
- =?utf-8?B?QmxNS1lVKzk5UFhWNTlPZlhoYVBKLytuN2JCRUlQVmhySTVjbmh1MERyZnhG?=
- =?utf-8?B?VVIzRWdieGVhZ2laaXNFOEZjVzZlTUUwY0ZidnNqbzJFc244N3IwL3RpUi85?=
- =?utf-8?B?YW1LZkxBbVJQNlZvaFFjTjlvS291cGI2bmFGTXM1TVJob1o3YTdQejhXYkRL?=
- =?utf-8?B?MnhuVUpSQm44YWFnYWpYUG1JVENSTThxcnF3NEkzSTdWMjdYbmdmUWEyZUdS?=
- =?utf-8?B?QjFYTWRsWVk1ZmdxUXVWbUNkb2ZjR21ibnVaZnlJK0dLWCthQitKeEJmVGR3?=
- =?utf-8?B?VUFFdmFWK0FqbG1RcW1RbjgreHpEbWlISElaQTB4ZXJteXdrS1gyNEg0SUdW?=
- =?utf-8?B?cm12MkI4QTRVdmppajArL3hnaDNyWVpBcUszckgvQkpReWdGRnRoeldjK240?=
- =?utf-8?B?b0Y2blcrQkJKTlFjVnRNZE1QYmhKN296cDJndXI4VjJwMVFnakJiNWpYOVVS?=
- =?utf-8?B?bUs4Z2F2MlA1SVpVUnU2L2VsSGo5Y0F2eGl6NGtGdlFQVmVxRWQvckFVQTlG?=
- =?utf-8?B?NXU1TmJaQkRnYnd0QlRCbHJzcTJ3Vm5KM3dYZTVjV0NmNWZING9HK2V3TkRE?=
- =?utf-8?B?ZEdTMkIrMS9oSCt4TS8vRHpkUVpIRlRlaDI5OUxnc1ZjVEJ2R285VWpwdnUr?=
- =?utf-8?B?R2dLbzhMRWVaVEtKekVKd2NVNnp1RWR1SGw4NDFRK1BVbUQ0R1Bpbzk1bVBy?=
- =?utf-8?B?Rk9yZkxGcTZrU0JwMW41OEhudkZtdlNiL1RoWDczWCs0WExxck11UUZVM0py?=
- =?utf-8?B?V25LTGxaM2JBTktOWGVZZW5RbmJKc0tOQnA0Z0piNi9OcUFLMzloYitvUmJG?=
- =?utf-8?B?K0pXdEgyUTN4d3YyMXBHeGhPOTJOQ0FTcXpFZ3Z0MmU4dm9PS3lmck9jOUpK?=
- =?utf-8?B?T25MVWVMdDl2NmNNMCtKanB6NkRJZmd2Z1BmdzVQQ0xQaENyWnJQWkQ2dlBX?=
- =?utf-8?B?VE9heitVSkluSzBDczZHaEJEWFEvRTkyWFJaNVQzL1pwU21IZXFwT2tTcDky?=
- =?utf-8?B?cm5Oa0lhNTBWOWQ0d25rVndJTzhPYjZiRCtTcWdzSjNMN1ZiSi96SUhXcWxH?=
- =?utf-8?B?TUFFczNWNHB4L3FDcmdPUmtsMEw5SEJiQUsyZFR5ZGFqa2FKZ3NVazY0Uitm?=
- =?utf-8?B?dkc0UXhsQzlDRmNwY3hoRDRGK3gwOGMybDlsVlBIL3hqMnpYcWR0Y2pMYTRy?=
- =?utf-8?B?RXYzbTlMQ0VQbjNOUkNjN0hYVEQyYXRuOVZHT1IxeldKWE1HNnUxSHNEdDhO?=
- =?utf-8?B?WGFnV0UxbGljK3VGMzhNVk5CUkFuTWRDY1gvcW11N1FNZUgzK1JNTW1rcExV?=
- =?utf-8?B?SHhmSFZWWms5YWcvUytNVmx1WmJ0U3pMOEFpbk9CWVU3U3BOb2cvVDFsVExq?=
- =?utf-8?B?M2tYS01YMy9NQzA3SHBRb3BzWGh6UXlkY2VaNFdZUERFVEhjTmxUZjlGMFEz?=
- =?utf-8?B?NkJLb2xnL3ozTXlBMS9Bb015RXlxR2VhMjF0NGtzbW1jNTk1ZjRHQ0VMb1pu?=
- =?utf-8?Q?5kJIT8u/fMjoWTw4pqp1UsAO3x41GQi0aSoqqHsOR3ZD4?=
-X-MS-Exchange-AntiSpam-MessageData-1: 9DT6JLbN8VdVjA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c84ce6c8-419c-4454-c321-08df51d75c24
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:22:31.8727
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3KBWYeyWSdGKy0VHasSzK7N2/VZidUtZFh2x14F5DfCs9TNlug46nnUZ+se7oZxj2riQ+4Lc9DTQL/tmwZappg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7745
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Tue Nov 17, 2026 at 3:10 PM JST, Alok Kumar wrote:
-> GSP firmware requires a nonzero vGPU timeout in GSP_INIT.
->
-> Populate the NVKV keys as u32 values:
->
->   0xA0: vGPU timeout,          1,800,000 us
->   0xA1: graphics-mode timeout, 4,000,000 us
->   0xA2: compute-mode timeout,  30,000,000 us
->
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
-> ---
+Hi all,
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+This is to discuss the use of MMIO-based protocols for generic guest-host
+communication, e.g., getting a TSM report, delivering TDISP requests...
 
+Note this is not formal proposals that have been agreed internally, just
+to start the conversation and gather feedback.
+
+
+Background & Problem
+====================
+In CoCo world, many vCPU operations are handled by VMM via firmware-based
+vmcalls(GHCI/GHCB). The scope also extends to system operations like page
+attribute conversion & system event reporting. KVM handles these requests.
+
+Later, people tend to use this vmcall mechanism as a generic communication
+channel: guest exchanges some requests with userspace VMM/firmware on the
+channel. KVM doesn't actually handle these requests.
+
+So KVM needs to interpret each vendor's vmcall opcode to find out which
+request needs to be parsed by KVM, which passes through to userspace/firmware.
+KVM also would like to define every request exiting to userspace via KVM uAPI
+instead of punting all vendor defined register states to userspace [1]. It is a
+maintenance burden that KVM doesn't act on these pass-through requests but
+needs continuous changes to relay them according to vendor SPEC.
+
+TSM report(Quote) are the existing ones that use vmcalls to exchange
+attestation blobs with the firmware, see SVM_VMGEXIT_(EXT)_GUEST_REQUEST for
+AMD and TDVMCALL_GET_QUOTE for Intel. Trusted I/O are the upcoming ones,
+SVM_VMGEXIT_SEV_TIO_OP for AMD [2] and TDVMCALL_TDCM for Intel [3].
+
+[1]: https://lore.kernel.org/kvm/Zg18ul8Q4PGQMWam@google.com/
+[2]: https://lore.kernel.org/all/20260916115159.1938195-15-aik@amd.com/
+[3]: https://lore.kernel.org/all/20260924041032.1096569-3-zhenzhong.duan@intel.com/
+
+BTW, more background for Trusted I/O requests: A guest exchanges TDISP-related
+requests/responses with the host to move an untrusted assigned device(TDI) into
+a trusted state. These requests include: TDI state transition (LOCK -> RUN ->
+UNLOCK); getting TDI attestation blobs; even some platform-specific requests,
+e.g., AMD has some requests to let the firmware verify that the MMIO/DMA mapping
+are set up as required and finally enable Trusted DMA. These Trusted I/O requests
+don't require KVM action, but need host driver (vendor TSM driver) mediation.
+For example, TDISP messages go through PCIe DOE mailbox, but the firmware can't
+control the device directly, the TSM driver relays the message.
+
+
+New Direction
+=============
+Actually KVM doesn't need to be involved.
+
+In last KVM forum, Sean mentions if we could use emulated MMIO to exit to
+userspace VMM and carry these request blobs ([1] also mentioned this approach).
+It seems we would need to define some virtual device. The guest writes the
+request into a shared buffer and triggers the VMM handler by an MMIO access.
+
+Some research has been done before, mainly leveraging the virtio-vsock. The
+main concern was that virtio is too complex, and some VMMs, guests and guest
+boot phases can't support it. So we are looking for a lightweight MMIO-based
+protocol.
+
+Some ideas:
+==========
+- Option 1:
+
+ - An lightweight virtio-mmio like device, enumerated by ACPI or Device tree.
+   It supports all "guest requests" that GHCI/GHCB now has: Each vCPU can issue
+   guest requests in parallel via its shared page.
+ - Concerns:
+   - The definition of the device is vague, the architectures decides which
+     requests go through it. No clear definition.
+   - To mimic the nature of vmcalls which executes on per vCPU basis. A
+     device should have per vCPU interfaces, seems weird.
+
+- Option 2:
+
+ - Narrow the scope to Trusted-I/O. A virtual PCIe capability (a DVSEC) for
+   TDISP capable devices which forwards the TDISP state transition/attestation
+   request to the userspace VMM/firmware, so the scope of carried requests are
+   naturally affined to the device
+ - One PCI config register receives a shared communication page (GPA).
+ - Another config register for the doorbell.
+  -  Concerns:
+      - No support to other features like TSM report. Keep on using vmcall or
+     make a dedicated MMIO device for it?
+
+
+Thanks for your time.
