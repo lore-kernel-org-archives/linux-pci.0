@@ -1,55 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366153;
-	b=G1fd8j5ttVfGkK2PRY9OM3yFc6u7j5BiQBj1w6KtRH1lwumHD/hyLUg777KwKdTJuSaR
-	 dtVg41jIxM5hjO1A5hjjkK8E4CH0cEJa07IIQp9CfCoAyb5PjO0S2s0C9s0pRApbO3oRb
-	 aa/SiSxD8F+/gNffSSttVX4JwXXEz4YcTu0rhzt7VHebIBBvmbBfoWLoFEyMhWAqOYnOl
-	 3bbH+dw+7lYZXITmp9acvNPDHo38BoC5Lq0vsUZrGW1qBoRDdyhOEfXuPdG6lvTF6F9Lo
-	 Iiu5Ok48t8TRAb8HxAmGkAJED9nFNOXdZQzbZuZMqmtanA7TlnHojbQrK+m19rx84yA==
+	t=1796367551;
+	b=belyo0QnlrBT1/GRwnrm8K5eo/guzDQj+8g50hri0X1qDwm+40zbOyy0PYp9o+ihZmvi
+	 6hCG/KxNaekkLIpwOVVPJjeK8KDKscT3nhEz4ejj9E50mf7exR+Pn3xxqTFLdQcHDsPjE
+	 Gz0f7G3bPAa2azi5ff/AMWwqH11TKn8H2RC65ytCwd54ShSu4gPAXHMOjTA4foEYcZfwo
+	 3jaUMXJx/eqSCCCKlsltg6aAPHOGo4eTbfarWDrcVJd3MIziaZwKjxK11hlGwkOBaRuag
+	 IR/9CtmElgoyuD43ByS934clPM4wxFRlhUIj6PGf7Mxkd/7sRum40g47U3Gsb9RfY9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366153;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=43BsHsRHXZtwjKL/bnRZxUw1ijxlGkLjhYNqqyWOnS8=;
-	b=LM6Mujq7RswYUSE9BZ9G5AwdyY/i6EcH6Pjhu7NL+iFGoN6v/Jf4YXcDbGuSFYb7823Q
-	 /hiVHwer9FdLtxkmQ3Q2g7tSepLjFMGDo/a3Hg2WLf3RBn7q9fU/VA1Eoa7kgFViZM6Aw
-	 kfhdhLD/9s/SSlwaqKmR6jVN+xk1dHvLlfcQrVV8ODEJYUII6fACeyFq9xWrGjrAaQEnN
-	 ntLUA92WhUKn0aRB4D0VFLYp+4WH44aesKitdx3FyTOB/UyiaKL8lk8ZNtOpjlSxQpdak
-	 IdbvIl4EtbZTy7m3K4YyP/869ifkJduYLMqpziOk2jOzEmjDKqMnFBayunR4AwF0Kdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367551;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=yMAFaiSmKJZoNcrXcbt0TbR8BkQBz7nXnsYno4SNEag=;
+	b=vTyrEUyvePpAs0ZMUg/IFxGn2pH89CkGJDMfsQf9K12U2EewyiqxRGbX+gkPDxVxGF8e
+	 gitRd6PFVOsTFVZGJhNZQK7UQMkj+ylaN65hO5DAxZnX7lhiaFeOH2/4Igbz6OoZK+S6b
+	 OnA/jmIjwpwoZ1K6XF/BDPKdQh3oXhorBO4fduGBGOJIWkV7TMmrK1kI/PDZv4gOInLVh
+	 zTu+c3xbPy8Zxjyzd8D+ozDPGGClDpNecMfjzJDLT4NXAVzrWp06nQfOTuXZ3QcdkMmTM
+	 TGe0ZV6NrMigDLv0GQ4lzhuwBGwwPIpLPtvwZZf4f3ON3D0EIDRAlhHYEugFgonR/bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mua9EFF8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZ3TMb+6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC64606A322
-	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 06:35:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3BA606A322;
+	Fri,  4 Dec 2026 06:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mua9EFF8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C99A1F000CE;
-	Fri,  4 Dec 2026 06:35:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZ3TMb+6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61AB01F000C2;
+	Fri,  4 Dec 2026 06:59:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796366153;
-	bh=43BsHsRHXZtwjKL/bnRZxUw1ijxlGkLjhYNqqyWOnS8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Mua9EFF8cmqI6RRNmtaMAa9Qzetm0soIlhlX9fV7FYSiVkNbslC7vGCheniRVmquC
-	 jO1CVbeu4mzN42scSgWdcHSwiJjjqRUx+WmgmkfXAtYDUPCmeq2AQXqiwiTFpITana
-	 iF9+erI5WkmtBvqN4KiHpr1EA0bHTv816oPN4e/Q2Qwnw5M0eZvAxBONB4N9HaUgf1
-	 BYoomb0G/FOIvNqL22S6C+1+DgkVTZEnM7ikXGTV0B0LDZIIn7NQ4Yggr87kBpvav+
-	 YUaJhCpVGJe7J7X2wgTCE+jKg7NnlJslldptkO6bLVE/f/20v6LXfR3znF7nmDs1h5
-	 9fIh7/baEECKA==
-Message-ID: <sashiko-outbox-249234@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: Save Root Port state before resetting it with
- reset_root_port()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261204060150.1239223-1-rosenp@gmail.com>
-References: <20261204060150.1239223-1-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:35:52 +0000
+	s=k20260515; t=1796367550;
+	bh=yMAFaiSmKJZoNcrXcbt0TbR8BkQBz7nXnsYno4SNEag=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=DZ3TMb+6pS+U88of+9LRwcjUc+oqirIOHJIXi8lCfglYFqwXOWqJCU3GlhkTZkBg/
+	 MkKG2brh5jBjimzEAh1jsL+5AOLbd+VcN7wjc1MO2FtQvdy0Hww4krjC+1xrCRHGKC
+	 aQrK42CwFNgO98MTW8puZeXwFrwWU0GytydxGh9qNnUpMaU8MJdm1k++kqdC4D7MWJ
+	 R4J/3lIe4palAEzABbhRBFjIzvzmH1hYoEVjOjL/oJiWxo+F/QoBJr5MXbQEBeQjnd
+	 iBNKwI8Y7mM9fiT0kGdH3B9q8b7BE+onRkM3V5e/Ddx8oHRqExINk7+xGBJZvB6vUe
+	 ymqKwjxsxmxGQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Baolu Lu <baolu.lu@linux.intel.com>, linux-coco@lists.linux.dev
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
+ backing with a tag
+In-Reply-To: <yq5a7bhp36gc.fsf@kernel.org>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-15-aneesh.kumar@kernel.org>
+ <9517555a-ca6f-4a6e-afcb-4414729ade5a@linux.intel.com>
+ <yq5a7bhp36gc.fsf@kernel.org>
+Date: Fri, 04 Dec 2026 12:28:57 +0530
+Message-ID: <yq5a4ict351q.fsf@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,61 +89,141 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pci: retry after failed reset_root_port() clobbers saved Root
-  Port state
---
+Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
 
-commit 77ceb3990e3d801d01b81aa8059b11a31337a68a
-Author: Rosen Penev <rosenp@gmail.com>
+> Baolu Lu <baolu.lu@linux.intel.com> writes:
+>
+>> On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+>>> When allocating a vDEVICE or nested HWPT, IOMMUFD checks that the device
+>>> and its vIOMMU use the same physical IOMMU.
+>>> 
+>>> The next patch adds vIOMMUs implemented by a TSM. These store a TSM
+>>> pointer instead of a physical IOMMU pointer, so the same comparison
+>>> cannot be used.
+>>> 
+>>> Add a backing field to identify vIOMMUs that use a physical IOMMU, and
+>>> perform the comparison only for those vIOMMUs. All existing vIOMMUs
+>>> select that value, so their behavior is unchanged.
+>>> 
+>>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>>> ---
+>>>   drivers/iommu/iommufd/hw_pagetable.c | 10 ++++++----
+>>>   drivers/iommu/iommufd/viommu.c       | 11 +++++++----
+>>>   include/linux/iommufd.h              |  5 +++++
+>>>   3 files changed, 18 insertions(+), 8 deletions(-)
+>>> 
+>>> diff --git a/drivers/iommu/iommufd/hw_pagetable.c b/drivers/iommu/iommufd/hw_pagetable.c
+>>> index ae62db50885c..859eadf05f1d 100644
+>>> --- a/drivers/iommu/iommufd/hw_pagetable.c
+>>> +++ b/drivers/iommu/iommufd/hw_pagetable.c
+>>> @@ -404,10 +404,12 @@ int iommufd_hwpt_alloc(struct iommufd_ucmd *ucmd)
+>>>   		struct iommufd_viommu *viommu;
+>>>   
+>>>   		viommu = container_of(pt_obj, struct iommufd_viommu, obj);
+>>> -		iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> -		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> -			rc = -EINVAL;
+>>> -			goto out_unlock;
+>>> +		if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
+>>> +			iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> +			if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> +				rc = -EINVAL;
+>>> +				goto out_unlock;
+>>> +			}
+>>
+>> What happens when viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU? A
+>> nested hwpt is not valid for such a viommu, but this code skips the
+>> check and still calls iommufd_viommu_alloc_hwpt_nested(). That function
+>> dereferences viommu->iommu_dev->ops, which after the next patch aliases
+>> tsm_dev. How about rejecting it explicitly:
+>>
+>>          if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU) {
+>>                  rc = -EOPNOTSUPP;
+>>                  goto out_unlock;
+>>          }
+>>
+>
+> I add a similar check in PATCH 16 https://patch.msgid.link/20261125081121.379481-17-aneesh.kumar@kernel.org 
+> I can move that check into this patch.
+>
+>>
+>>          iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>          if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>                  rc = -EINVAL;
+>>                  goto out_unlock;
+>>          }
+>>
+>>>   		}
+>>>   		hwpt_nested = iommufd_viommu_alloc_hwpt_nested(
+>>>   			viommu, cmd->flags, &user_data);
+>>> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
+>>> index 472381b96a8e..dab499d24c45 100644
+>>> --- a/drivers/iommu/iommufd/viommu.c
+>>> +++ b/drivers/iommu/iommufd/viommu.c
+>>> @@ -105,6 +105,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>>>   	 * pluggable IOMMU instance (if exists) is responsible for refcounting
+>>>   	 * on its own.
+>>>   	 */
+>>> +	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
+>>>   	viommu->iommu_dev = iommu_dev;
+>>>   
+>>>   	rc = ops->viommu_init(viommu, idev->dev,
+>>> @@ -218,10 +219,12 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>>>   		goto out_put_idev;
+>>>   	}
+>>>   
+>>> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> -	if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> -		rc = -EINVAL;
+>>> -		goto out_put_idev;
+>>> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
+>>> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
+>>> +		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+>>> +			rc = -EINVAL;
+>>> +			goto out_put_idev;
+>>> +		}
+>>
+>> Similar concern here, although a tsm-backed viommu does need vdevices,
+>> so this path can't simply be rejected. Skipping the check means the core
+>> accepts any idev for a tsm viommu, without verifying that the device is
+>> managed by viommu->tsm_dev.
+>>
+>
+>
+> cca_vdevice_init() performs the required check. This keeps the vIOMMU
+> backing validation close to where it is used. I can add a comment here
+> stating that vdevice_init() must validate the vIOMMU backing tag.
+>
 
-PCI: Save Root Port state before resetting it with reset_root_port()
+something like
 
-This commit calls pci_save_state() on the Root Port before invoking
-host->reset_root_port() in pcibios_reset_secondary_bus().
+modified    drivers/iommu/iommufd/hw_pagetable.c
+@@ -306,6 +306,10 @@ iommufd_viommu_alloc_hwpt_nested(struct iommufd_viommu *viommu, u32 flags,
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 	if (!user_data->len)
+ 		return ERR_PTR(-EOPNOTSUPP);
++
++	if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU)
++		return ERR_PTR(-EOPNOTSUPP);
++
+ 	if (!viommu->ops || !viommu->ops->alloc_domain_nested)
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 
 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index e2607cc84ff1c..50e8e248058a8 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -5100,6 +5100,12 @@ void __weak pcibios_reset_secondary_bus(struct pci=
-_dev *dev)
->  	int ret;
-> =20
->  	if (pci_is_root_bus(dev->bus) && host->reset_root_port) {
-> +		/*
-> +		 * The state saved when the port was enumerated or probed may
-> +		 * predate changes made since, e.g. memory decoding enabled
-> +		 * once a device below the port was enabled.
-> +		 */
-> +		pci_save_state(dev);
->  		ret =3D host->reset_root_port(host, dev);
->  		if (ret)
->  			pci_err(dev, "Failed to reset Root Port: %d\n", ret);
+modified    drivers/iommu/iommufd/viommu.c
+@@ -227,6 +227,11 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
+ 		}
+ 	}
+ 
++	/*
++	 * vdevice_init() performs any additional device compatibility
++	 * checks required by the vIOMMU backing.
++	 */
++
+ 	mutex_lock(&idev->igroup->lock);
+ 	if (idev->destroying) {
+ 		rc = -ENOENT;
 
-[Severity: Medium]
-Can a retry after a failed host->reset_root_port() clobber the Root Port's
-saved config space?
-
-When host->reset_root_port() fails, pcibios_reset_secondary_bus() skips
-pci_restore_state().  In qcom_pcie_reset_root_port(), if
-dw_pcie_wait_for_link() returns -ETIMEDOUT or -EIO after dw_pcie_setup_rc(),
-the hardware is left with bare reset defaults such as zeroed bridge windows.
-
-A later reset attempt then calls pci_save_state() and overwrites the valid
-saved state with those defaults, so even a successful retry restores broken
-state and leaves downstream devices unreachable.
-
-If host->reset_root_port() fails with clocks disabled or reset asserted, as
-on error paths in rockchip_pcie_rc_reset_root_port(), a retry's
-pci_save_state() also reads unclocked DBI registers, risking an external
-abort or bus hang.
-
-Skipping pci_save_state() when a prior reset_root_port() failed would keep
-the last valid saved state and avoid touching an unclocked controller.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060150.1239=
-223-1-rosenp@gmail.com?part=3D1
