@@ -1,88 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389333;
-	b=27rQN+cfHSu2Kk+l5r3/Kn4lzv7LeaiM1XlnIBsTYMXAvoARDbZPq83uTlAeFgbO6gfC
-	 LrKsnovMFLnHgIucuChnlaF8yCKE+JT22QfCbqZ1L8OksoRXm2ExWlIYFxODrk8hzvxXM
-	 PXmrYNhWRwu8bLt79SS6B+DAqdvcf8fo3fXIbhK4LELD6kX5FWNihr8+rVz07FESjzgow
-	 Tr9XdrkQA7e/gPRjtCBZRYgNM3UeOj1mSZfVQfG3iWf4H8KAHOKcgjTU7LSu+oMUO7vnP
-	 Bw/LRXWWIwspJpJkDjtu5td8BE6FSpIjMWYiI4ykRPBGeWFKel23OmsJCUPdmqtu/+A==
+	t=1796390306;
+	b=nHlqtlnaMtaHR21TEp7HdXr97iiDMdmWAqSR/faTrzDsatcYy+kXaBk7Swz60ygUXvmt
+	 QbVJfmHY1+NbN2WwIcJQ+xqL56GxGjGTBX5XK4GmBqQZKTZduKhjfKJCJpE5WE7G/IKtn
+	 UEvnU/Q8r1c6NTfOf7UlDDR36Y1yg0FlG+4R5Vj75gqOsN5MnheBlixoIbM6cXqihl3yP
+	 hSJmHzFVH1YoZChzlysIpbjnGEhup0YIa6QXjrh+CAGZqYiNEADGKNK4OVua45xdIChu/
+	 HXbMOFREHTuhhnEoP0O/k+uPUAPRiYXebfE045JcoHKYKRYudKsYLfvy68PdU/POZjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390306;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
-	b=TSc77FdbrO0O7VPJ7IGIhJK2qd7CjSEIudJ8o4XX5W1xAf7YbevMuiYjPvcabtBm/qFr
-	 cApxxjE01rQoe83D2iLTmAQiDV+TLiBxh5wiB0HPlAegYtfu2+6mVD8me/FdsD2nsF/l+
-	 LO9kA9/mxM7JnxohWqw7IIqy8+gOZ6UvR8R6rLmDBWxaeUT4CFipcGiMALo3njmwSQvQk
-	 104m5tjH5Qt+5dnOFCZVxZZ9wVLrwZqgsa4nBwmW/bhK/vra8hKcQ+O/lknpmVjseM+FE
-	 uqIh6IQ6R6jYoGk5jnwARsjkTDKmHyXgFOIxEsHXOm+pTvdQqmaq/VW+pClgstURbHg==
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=HNC3xNuV916LbbZqDPgOxzCy0p59yG1wEh9qz4lvdv1CFoL9SaK69v/eprOsy2u4vUG/
+	 0Wquu/GgfOs9jqMeMTu65zjMSUTQcnDaQki7vRtUS1qQ6cjeHRjtgKCjx7/RL2vgWYGT6
+	 REqYRQg7NKBowNkQaATkx35TyC/nemhA1VHYnhRrdhd02h6oRQ3WNMLEGFXsOTJn9J5La
+	 x9vnu+GkXcHohhDPIfP/tmN+bsPIXJnb5sLQu3vbRk9278uz4MHEY51xCHc6S6nvBLvsd
+	 YUjhY8Qd0pddLselIj7c10aRfFIm2lL34UIZQi9U4TZ0Nhs3fcYyAkhXQmRKBdE952g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=jZrUI7zT;
-	arc=none smtp.remote-ip=74.125.231.193
-Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA4E606A322
-	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 13:02:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA4E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52134606A335
+	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52134606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=jZrUI7zT
-Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so229939b6e.0
-        for <linux-pci@vger.kernel.org>; Fri, 04 Dec 2026 05:02:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386ab9ab619so1491867eec.1
+        for <linux-pci@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796389331; x=1796994131; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
-        b=jZrUI7zTzvOShEMKlqGi+ap9wrmcO98J3fjPVNn9XEhpKfkVq8nAX7oX+Jn7xuxmEG
-         B+utpwhf5xvT/lITOyERchmtr2Xp2OzF//cYy4tmW6FWYqHmNoGXbGwCz7cAc2QqkQne
-         zBFDxwzYJy7atGTl0/6tc0nUfoqQgghCQqDnddJ8d0UJRCj5Y+Ie237WgBmne2VpBKwv
-         YFGHjv+tRdvWLPgYgBhIGvrQAB6D4YMmjV3SX69e06l9KjGiLmw8YJVfoIsT+HW1e6rR
-         OurN8sTERqhKVlCSNDn7d+Z49fe4R/q63USJH+zDidXJytJbTDeF9dF6nS4tanoA47yP
-         5vWA==
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
+         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
+         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
+         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
+         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
+         sxng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796389331; x=1796994131;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+nDlhDIuu7xFc1MIHhcVNyFkxX/wjaSYEks0m6cZjVI=;
-        b=gupav/jWqe05QE7MSfr2Y0ssgup7zxbw/kyrnHKmpHUK8DuEcmzQXELFHil0iFPH34
-         Q7zbUwP3hLXlqTup7cNs8NFBaSNs6F0y+UdZAM01TrSbNDEiMc4FE69RLAHFy1TKNaSJ
-         yhh+KQe543qr+qBCJkcRf3cO6ICt1D9Anl1m1lUzTMogNG2OxZYqNw77Pr78MEqwQexp
-         iyVoiNTyj6GeRLDN6vgttt4JvV+xmYiUXXKe/0PYOHLmUEkkVD8w9nfJH0wU031qlGT5
-         YvEo5i1RkHZlxXPKbVFzCjEbDxGatGtG6RsumSEmZBtXklSKLzghwWcHs+ecOq1j++2S
-         qPCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHnalQ2Df3JqhB4eh5xV96iY3V+tsdKa2eySA3rGEtZaTzHNDeuczmcyiveZiKnMyy4SoeWEmBqG4A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Nbvm+ioCkhAIgUp2VRS0wbLifQClHitSnBqdEVRS0vhLEb5nS
-	xgpE6o05lQ8iZ3eGPBSzLUTRGS933tWy6FaPgAdyQ79FL8P/xw/RScKS5kFMQ0H188o=
-X-Gm-Gg: AZFdTZc2SSmgBdR6dSynwWs8G2PyHFqz5YeWLbF6LBHkuZCeW2ImPNMe63L4aj/H4Ra
-	UCiouFiZ6dM5TkwHT9ak2uHBNqchFWOIv3/bVJE//o+OzdDFc6ccsXQNj+RHW2nJdWYVRp60Hbd
-	047TsKGwtHcY5abkTpMhENVsPR8UExgs6IHNuaoMzuIs5gd18T28k+7Ajyh+jBZNVe2HbotsWw8
-	WswKAGeZDxgFoWPDUsWxW2KRSAN5V/xWH04t3auO96iknn/TOYwFSt9SU+YjfsF0wBa1J2BDnzX
-	0h2dT1dMwAhBJd+vTeLzfgrKeegbSrFpAatAzo6veaum7Gyul4nYBEhdaeZ2KiZv784+R+WSnPT
-	8dupJ6+rJkFZMgdMXSYD3PIm4Q7QoAUwfLPN+o9LC1EB1Rz4StHcd4h/LlKi+bb1PrsqYvgNaJL
-	DRgSGrZExDjjmcVawZ/uhLE57JmB2P0oDo9lFKo8qU91UBHE8PWDuN0mMoPkURSwZlsLz2IWD8Y
-	oP9QJ6Qy1faXnS+bWdToGETuDb5AVNhXJqTWeYjUJ/UB11C6EetIJTaJG8hh+w4I0nOTBY6rxH6
-	4IRu+ITC0XYYoU+2ygd9Nk605AXQq6uJOFye1H8SUtrTyThpvsMg
-X-Received: by 2002:a05:6808:1207:b0:4f4:813c:6a21 with SMTP id 5614622812f47-57f205c3680mr1483593b6e.20.1796389330829;
-        Fri, 04 Dec 2026 05:02:10 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f16740bsm1558479b6e.0.2026.12.04.05.02.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 05:02:10 -0800 (PST)
-Message-ID: <178d9cfb-9078-420b-ac88-c06bdaa78d3a@riscstar.com>
-Date: Fri, 4 Dec 2026 07:02:09 -0600
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=r0l6/Xp45pelEMQ2V+2gmFpGDxQmOkhG6WbZ1/ullTMRL/R5u/a3krGacokX5hLmL+
+         8m3ttfPCdwP0huJ8SL+pQ1YFvv1xhbutt29kcnuZpvxxhG6qftgEtm5vCCdnDTCzhsim
+         WN4vNCNCRC+0j6POsSWoIcS0yjFeVCfJHr+uKwWinLPMCPlRBMCzWo3dd1jb28YkgDI5
+         XnU/nOTo9elgLyWbuXCjFfVv04FutcS3jZzxhqFzmWwkOvUT7PZbWWuSSayRSDYPGocT
+         dwnL4ix7kqhoHC/OgIzgrhhLDQVlfBHPQpqPCyPat7QzkXyNPgCAZbI2ta+T3wmxw85/
+         HvrQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+rLb89JY0zAl+I3j/v1mSpnhx7CmObASILnH/CQBS7lsyJGA3029uTEznLvdpzojGI6k3soySabM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdNY0srbXsYBeg8Lz/Vk4e/1MnP4MweYdbocGSPcBtk1EUCwSg
+	q7xA79QvceF+JjdHWWTstNkIWyNYHSoLjJA7iodz6Y5Vv9/M6RnFhEg=
+X-Gm-Gg: AZFdTZf+M/O8FOxJ6vVlFMw8m61dyFWU2xBFvldYWMj10B1bqDoBtEymI1eha2dBOuB
+	3baIfuxwHxMjLuWyKmk8yizUtExQJJxlO7vUVRce6yKYHN2OpnllluQuPNYrTPrDfdzzTngT3i4
+	tRIzquqdr8Q0lrDvMFFHgKUXnJDe7X5i7iTpfyRg5fno4WYMcYptv8ubZv0fLFOnvZM63uTnE0N
+	EOtPv+LYwQlLocboDjpfqLxRAqS7eO8+WdAR0QR1vcANipjpBHZszRe+aSylkpEmX0dwkc9/mEo
+	YG3O6dXKVpu4WwjS0VdS3LsNm8vP1SqEE178ScS8xd1GpE7juCVMQLx9rgR1l8sZLsf1344BG07
+	cjg1BUtkJg6LmAKqK7N7SjD5MMaCjWGNvInS7MURvfnuNroh+1daozC8r1BSfIPzlQCG6hlaHQw
+	9dN5RjqkM+3sjPczNOZoup5ttNXqJ2C3mbOm0xUMFqqO2XnN1vMiNVUI8x8ZHXZnQdqjIpJz+/V
+	M3V9xBJv3K2XF8Wjh3871l0zviNnww0yvaOwVzIadefc3BzDoOyxQAk67+AevWzvrmEcTsHQtMv
+	CWbw0WPnBBlBWzPHXnPhma1wTFLmEK1VdMDJF1Hat1gajCQUSgzs2lJFtL7qBw==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -92,120 +145,117 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
-To: Alexander Stein <alexander.stein@ew.tq-group.com>, bhelgaas@google.com,
- robh@google.com, krzk+dt@kernel.org, conor+dt@kernel.org,
- linux-pci@vger.kernel.org
-Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261105212412.591931-1-elder@riscstar.com>
- <5372347.31r3eYUQgx@steina-w>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <5372347.31r3eYUQgx@steina-w>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/4/26 4:58 AM, Alexander Stein wrote:
-> Hi Alex,
-> 
-> Am Donnerstag, 5. November 2026, 22:24:10 Mitteleuropäische Normalzeit schrieb Alex Elder:
->> This series fixes a bug in PCI devicetree handling code.
->>
->> If a PCI endpoint function is represented in devicetree, and it
->> implements a PCI endpoint bus, its ranges property must be created
->> dynamically.  This is because the PCI function's BAR addresses are
->> assigned during PCI enumeration, and a static ranges property cannot
->> assume a particular static BAR address matches what was assigned.
->>
->> The solution is to dynamically generate a ranges property for PCI
->> functions defined in devicetree that implement a PCI endpoint bus.
-> 
-> Thanks for the series. I've picked your dynamic_ranges-v4 branch and
-> managed to create DT devices for BARs on a FPGA attached to
-> an imx8mp, including the dynamic ranges.
-> But I noticed I had to add my own PCIe fixup regarding
-> of_pci_make_dev_node for it to take effect. Is this really necessary
-> or can it be done automatically?
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
 
-It is necessary.  A few months ago we talked about using a
-different mechanism than the PCI quirks to handle this.
-I offered to help on that, but I won't until I've got my
-current work (including this series) accepted.
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
 
-   https://lore.kernel.org/all/20260918173003.GA1166280@bhelgaas/
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
+
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
+
+The series is organised as follows:
+
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
 
 
-> FWIW:
-> Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
 
-I think this is extremely helpful and I really appreciate it.
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
 
-					-Alex
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
 
-> Best regards,
-> Alexander
-> 
->>
->> 					-Alex
->>
->> Note: this series depends on the patch "PCI: of: drop the reg_num
->> argument to of_pci_set_address()" found in this series:
->>    https://lore.kernel.org/lkml/20261105153801.435566-5-elder@riscstar.com/
->>
->> The entire series (based on v7.4-rc1 and including that series as
->> prerequisite) is available here:
->>    https://github.com/riscstar/linux/tree/outgoing/dynamic_ranges-v4
->>
->> Version 3 is available here:
->>    https://lore.kernel.org/lkml/20260924222444.1351466-1-elder@riscstar.com/
->>
->> Between version 3 and version 4:
->> - Dramatically simplified the description in this cover letter.  See
->>    earlier versions for a more lengthy explanation.
->> - Dropped the first patch, which allowed a null pointer for the flags
->>    argument to of_pci_get_addr_flags().  This wasn't really necessary
->>    and didn't really add value.
->> - Indicated clearly that Andrea della Porta has tested this series on
->>    the Raspberry Pi 5, which uses PCI endpoint bus for its RP1 chip.
->>    The current statically-defined ranges property works for this system,
->>    and when the necessary PCI quirk is enabled, the dynamically generated
->>    ranges property works correctly as well.
->>
->> Between version 2 and version 3:
->> - The ranges property for a PCI endpoint with an existing devicetree node
->>    is only updated if its ranges property has an empty value (i.e., it is
->>    "ranges;", or is not defined)
->>
->> Version 2 is available here:
->>    https://lore.kernel.org/lkml/20260910021919.3421449-1-elder@riscstar.com/
->>
->> Between version 1 and version 2:
->> - Included the first patch (which was previously posted in a different
->>    series)
->> - Modified the last patch so the ranges property is updated only for
->>    PCI endpoints having at least one "pci-ep-bus" node
->> - Rebased on v7.3-rc2 (and the prerequisite series)
->>
->> Version 1 is available here:
->>    https://lore.kernel.org/lkml/20260813220717.1394644-1-elder@riscstar.com/
->>
->>
->>
->> Alex Elder (2):
->>    PCI: of: introduce of_pci_build_prop_ranges()
->>    PCI: of: introduce of_pci_update_endpoint_node_ranges()
->>
->>   drivers/pci/of.c          |  97 ++++++++++++++++++++++++++---
->>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
->>   drivers/pci/pci.h         |   1 +
->>   3 files changed, 173 insertions(+), 51 deletions(-)
->>
->>
->> base-commit: 8c786803613eb0d3352417509611d1db877c65af
->>
-> 
-> 
+-- 
+2.55.0
 
