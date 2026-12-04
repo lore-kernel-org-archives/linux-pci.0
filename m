@@ -1,110 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393585;
-	b=EGnSX4LE5wa65K6NyFotgnUiBQBzyxDkg4/+UKfTxYYv0No/FuqsW+X9vUxyRRDe4Ing
-	 cVGOX0lhTlrua8aI0KS0jt8Lsojjun09Lve60Bv8ePXwY1Da15z9iEdaRP4Z3LHmpRBy3
-	 X3uS8yWV4KDdV0GO90dpsAyZzy2LefX36DzAR7popXVbp0FD7sDRPVb43pr+DpfoaH8ET
-	 vdPhIgG0ejv1hUnUbwmTL9hxagK7iKa77qG3fu9deV5Yweav5ypoyVhe8S1DN5vaJN7we
-	 3XZREEQdPg1tPMGYK3tuERU8a3w6fZVwgubER8nsFNBNRY2pdz1VzJL4Nz4/w2hkKDw==
+	t=1796393682;
+	b=JkpIVhJxFVdP+0Aoz5bK7WL0r1TiORsXuXI2jsoULYijm8yZHWhucMwoPiDX8dh95P7H
+	 x6turRY8j7F3rQKSC9JaTiBkUNGN+rRTW3Smc3fyPZUehbY6efiJXef71EKce30Whc8cd
+	 J8/Z2xmrvo/0a/64WwvXKge53JiweKq5KeBJGCMg+Gllg11ORr8C3nAWk1HFYtF3WMfLb
+	 zn8TneT3TfLgFbO8OJdwDwgWAE5WfkP7fgZ2mwCmOOzWy7D8L16Xg5i8KtirDlPelF7dO
+	 YGXXTP6POxrFLBzvZQDPcxM7a8CIeMvZ01GtyT/obJUD5NrQz/wDyd3zPwLEWrxU3hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393585;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=DtCfjAt0M2LXPZxmQiDjRQJ3cNi5imdILpWawbew3tQ=;
-	b=qZlFpypcDYLkigg6WjRHCXFenN+vT0XLYWonQIGO246whkL0SoE/9OCutYSEiDjuaSqJ
-	 4iUuUJOOXFWbTRzKlZEgbloD446f3qIaaRZRz3lWqup/KBtzuJtWMGIf9v+8Dk+wIfYy7
-	 kUSNc1lbWihLkL2MFgafRHybmkIFIa7wiWjsfFtbliDLp3t/AOwIoYBEO+gRYkEtzZebj
-	 992kYMtFNr9FQ/37ZNi5QmjWSVIUaN3EInlG4SWmSZKWcMhhqUzHhbnqoxBIsuZQkYtkq
-	 QnUGrxxuSnPh15MOpdNnGwBSmIuYDfDTWKX9b3H8aJ3IcddVPjtk7ZfhAUK32tDg1gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393682;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=WImrbbD+tiCwP90l96WXdR9ayNF0fhlCDdyOKaNSZw8=;
+	b=Rer5ojqzX3WKaDM6od6qyTjN4lKO4x0/z+Dm1F+gQYFH+4ItjD/JthxJGcgP3+pbMwHj
+	 Px3ZVz0M88P6fxQ/xqRbrBUs5MRGNhEImvkRmmr9HV2jg+Iei3ABK92MEmmrXZcRPm2kN
+	 ylQGEwejaJT0WpYdpvKNxcHskJf9kty/xczsYu74jpnDlloT7avVZP25ODnfIZQCBs/tL
+	 sWPPXnw/TXAfrIlX/t7Ew9A1QmknPhAln8ni6CD34feQimFvljivUP576N9v52MQMGrGl
+	 +EssEJumod20K0ppETCOj+O+wMjVds6Zo2vWkhomy+CxKWCHReSls0Kpa/UjmXtWQ0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKV12Hqh;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GIbw93pb;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AAE606A32C;
-	Fri,  4 Dec 2026 14:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56AAE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF3B606A337;
+	Fri,  4 Dec 2026 14:14:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF3B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKV12Hqh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796393586; x=1827929586;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DtCfjAt0M2LXPZxmQiDjRQJ3cNi5imdILpWawbew3tQ=;
-  b=mKV12Hqh9faPCUWDngj/zAwKldmw14Jln08GLfAHoSWCjl9Kiwwaoc3h
-   DebLgpGP68RddI24BAx81ySvJb04kyN1eruEavtEcnAf15WT5GBSlIh5F
-   RHJw2+MTzQRKmRCJn2uYK3lqzdFz4PViGay8EsELp6tRsYvcrKbs52h80
-   GGQH3xNqzgwEBhFk8b11EtntZqAGPkKiAQT7KcBCDTJki3aUxXdjTZp3f
-   qMjNTn61HS7d58UwdonFf80ulXhuv3aUKGUMg3d86NixXoGzgyqg4yPhp
-   2G9+Qsj0GHl8NNgUXcew7cKVNfV/EcPt+t8fsKRzMQtl+3bvEmFL6I1KH
-   g==;
-X-CSE-ConnectionGUID: 93F5xHBGTGiFn7+vsxlaWQ==
-X-CSE-MsgGUID: 5dfcBGZEQSqqK36Bt1rilA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5393364"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5393364"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:13:05 -0800
-X-CSE-ConnectionGUID: 05K2PdLZT4GEB+xRSYZy8g==
-X-CSE-MsgGUID: Jnc9HB3ER0+xB/GWgTndcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15848120"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:12:53 -0800
-Date: Fri, 4 Dec 2026 16:12:50 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Message-ID: <axLKYu1AxH7NJF1Z@ashevche-desk.local>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GIbw93pb
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYow6367118;
+	Fri, 4 Dec 2026 14:14:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pp1; bh=WImrbbD+tiCwP90l96WXdR9ayNF0
+	fhlCDdyOKaNSZw8=; b=GIbw93pbhva9W4tQmA01aEX/Mf77oKP7wpy9NBfwv7PH
+	7yTH0IYa25+xNZfoErNYAudaz+czd+oP/lZtYIzPuxAtbHm/Uy4+/02hOmUOlXzM
+	TpstqEPRJWlS9IMWQGOOfI/ZeiPwB7RXWzBi7pvE2QthBmC6t6pC5rqAKNStoH2w
+	wvmzUFpAkZ2N0fLAoNcvxG+cz9H/1IvgbuU/qu6EnMjGVxKQxA1ihuxPZke+TBpP
+	X4yFBn5mzRPh2ga66DqlNtiVGTb0kxBJpyfR91jv5iYrJBiWVvjW05immlmLuCw3
+	/NTqzJuPE/sCNKNuR7A1cSKaIS29MxhA4VWRL8NnZA==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgct754-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 14:14:26 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJOiG1297671;
+	Fri, 4 Dec 2026 14:14:25 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajskb2w-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 14:14:25 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4EEOFj30802644
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 14:14:24 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8881F58061;
+	Fri,  4 Dec 2026 14:14:24 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 70DD258060;
+	Fri,  4 Dec 2026 14:14:20 +0000 (GMT)
+Received: from [127.0.1.1] (unknown [9.87.85.9])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 14:14:20 +0000 (GMT)
+From: Niklas Schnelle <schnelle@linux.ibm.com>
+Subject: [PATCH v6 0/4] PCI: Fix isolated function probing and enable ARI
+ for s390
+Date: Fri, 04 Dec 2026 15:14:01 +0100
+Message-Id: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -114,97 +88,152 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23P3WoDIRCG4VsJHteg43+Peh+lLLqOjdDsFm0kJ
+ ey914T+kd3D94N5YC6kYslYyePuQgq2XPM89dAPOzIe/PSKNMfeBBhIZkBSX/IwzUM41SFiowo
+ CeDBJSK1JP3ovmPL5Bj6/9D7k+jGXz5vf+HX9pgS7pxqnnJqI3Gijk0v49Jan03mfw3E/zkdy5
+ Rr8EY7bFQGdsGJM3jnOLKQtQvwQikluVoToRPDS9pec99JsEfKX4AzEipCUUSstIGDkLMQtQv0
+ n3IpQnYjOK/RBG4zsnliW5Qt3V/XkvAEAAA==
+X-Change-ID: 20240724-ari_no_bus_dev-52b2a27f3466
+To: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen <chenhuacai@kernel.org>,
+        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring <robh@kernel.org>
+Cc: Juergen Gross <jgross@suse.com>, Ajay Kaher <ajay.kaher@broadcom.com>,
+        Alexey Makhalov <alexey.makhalov@broadcom.com>,
+        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+        Thomas Gleixner <tglx@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Bibo Mao <maobibo@loongson.cn>,
+        linux-s390 <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
+        Farhan Ali <alifm@linux.ibm.com>,
+        Matthew Rosato <mjrosato@linux.ibm.com>,
+        Tianrui Zhao <zhaotianrui@loongson.cn>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Gerd Bayer <gbayer@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
+        x86@kernel.org, Niklas Schnelle <schnelle@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3385;
+ i=schnelle@linux.ibm.com; h=from:subject:message-id;
+ bh=rYEPKfSWmVJl3r+HM2ky9o+TdK6L8k0A1gj0LhhOyAw=;
+ b=owGbwMvMwCX2Wz534YHOJ2GMp9WSGLKFTu1ij2Ces/NJXpPAj2cO3F9VbhgYrFIvkAzY55iUu
+ D/2gcGZjlIWBjEuBlkxRZZFXc5+6wqmmO4J6u+AmcPKBDKEgYtTACYycyHDP3NxvZD/N+rn3ow+
+ ZZoQHn5K6Zl4/Z2wSffOfPpwscCvrZCR4f3Oz/N55bfdaCgLPah8XP6lTZKSbQ4by3LeF7eq73/
+ VZAIA
+X-Developer-Key: i=schnelle@linux.ibm.com; a=openpgp;
+ fpr=9DB000B2D2752030A5F72DDCAFE43F15E8C26090
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: x7lBXjzqdxZezphDsDuEbEFbFDh0laxa
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX5KPS4zBaOhsm
+ 3M0WOp7svUoxmWjRZrAAvimFfTfioikCAllEjG3DD2lk4Z4TQvUvfV56wh5NMhB2lwoXExPQeGB
+ NgIGXbFomBkrNvR1L2z+YqIj3JXx0lVlvk8HcQn6orDAjCFyF4IsgHrHvgcaU6nKmnhoGwWCgkP
+ M69SsSuKlYioDZtkZp3YbHvkXPHAZUMPk9u8Qnqht4SMMBBORTYbo2cIlGB43EzvdObqOikcyhB
+ Z/6S4L3+chhGqmcneSPaY3LI1MeDpJdypINCE0tviAeAQuBSdWm+fYCw405uYBOVPuW9lnaoM5Q
+ R0cav8/JD0YAlubfBZvuAzFZMwMnOzVU4qiTpLdlF0sSukj4lVduQkiUGTk1Ut9rj4fyCFp8bKs
+ wU1vAM36L3sSbLyty2pgp5BM6e/MCjHeCu1Fbmnug89fkIb3nXa+ElcIHBCj4wZ9YryWVRruljx
+ 17UkTZenFflVeJApM+w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX5aoMukoNPC1t
+ 1aB1krlYVIUcT5JIkhxjd5t7txABHq9l3Y8ApQadzKrs0Pqx16Z23Ye4ycDzxmFBv0EJsKN5I/9
+ fKTjB66fBYIHHRniiIncIZEv8TFkscY=
+X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b12cac3 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=JbK4PTJI6oI6KIPyxQAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: s2hk3yK7eoVmZXwPGc8v6c3Y9B6DUHL0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
+ suspectscore=0 clxscore=1011 impostorscore=0 spamscore=0 phishscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040056
 
-On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
-> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-> work correctly on T2 Macs, so the clock from the SMC is
-> used instead.
-> 
-> On these machines the time offset is kept in the SMC instead
-> of NVMEM, and the clock rate is read from the SMC too.
+Hi Bjorn, Hi Huacai,
 
-...
+This series originally aimed to correctly detect ARI as being used on
+s390. I had missed however that this breaks the isolated function
+probing because the ARI chain may be broken due to only a subset of the
+chain being passed through. So instead of following ARI chains simply
+probe all possible functions blindly. On platforms with virtualized
+config space accesses this is generally safe and on s390 at least, it is
+also fast as config access for non-existent functions gets
+short-circuited..
 
-> +static bool force_clkm;
-> +module_param(force_clkm, bool, 0644);
-> +MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
+Besides the effect on s390 moving ari_enabled to the bus should also
+ensure that VFs on a virtual bus created via virtfn_add_bus() correctly
+present ARI as enabled. Sadly, I don't have access to any affected
+device to test this.
 
-No, why?!
+In v5 it turned out however that this breaks Loongson systems with
+hidden functions which must not be touched. So now the first patch
+detangles the LoongArch bare metal use case for handling missing
+function 0 from the hypervisor use case and drop LoongArch's claim
+for the latter.
 
-...
+If LoongArch still requires the hypervisor use-case too we could add
+a virtualization check in hypervisor_isolated_pci_functions() and get
+the existing behavior on bare metal and blind probing in VMs where it is
+safe but so far I could not find evidence that LoongArch actually relies
+on the hypervisor use case.
 
->  struct macsmc_rtc {
->  	struct device *dev;
->  	struct apple_smc *smc;
->  	struct rtc_device *rtc_dev;
->  	struct nvmem_cell *rtc_offset;
-> +	uint8_t shift;
+Note on Testing: 
+- Tested on a Xeon Sapphire Rapids x86_64 system with both as is and
+  with a temporary hack to return true from
+  hypervisor_isolated_pci_functions(). 
+- Tested on s390 as is and with a temporary disable of the special
+  handling of VFs with their parent PF not visible introduced by commit
+  25f39d3dcb48 ("s390/pci: Ignore RID for isolated VFs")
+- I need help testing on Loongson as I don't have the hardware
 
-No, use kernel types.
+Thanks,
+Niklas
 
-> +	bool async_rtc;
->  };
+Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
+---
+Changes in v6:
+- Detangle LoongArch's missing function 0 from the use of
+  hypervisor_isolated_pci_functions()
+- On s390 don't disable ARI on a bus just because one device
+  doesn't have the capability, ARI is always enabled.
+- Add a leak fix for jailhouse_paravirt() on non-x86
+  found by LLM review.
+- Link to v5: https://lore.kernel.org/r/20251029-ari_no_bus_dev-v5-0-d9a5eab67ed0@linux.ibm.com
 
-...
+Changes in v5:
+- Rename variables to match "fn" abbreviation
+- Add Cc stable
+- Rebase on v6.18-rc3
+- Link to v4: https://lore.kernel.org/r/20251023-ari_no_bus_dev-v4-0-8482e2ed10bd@linux.ibm.com
 
-> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
-> +{
-> +	u64 request = 0xffffffffffffULL;
-> +	u64 response = 0;
-> +	int i, j, ret;
-> +
-> +	for (i = 0; i < 4; i++) {
-> +		for (j = 0; j < 40; j++) {
-> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-> +			if (ret == RTC_BYTES)
-> +				break;
-> +		}
-> +		if (ret != RTC_BYTES)
-> +			continue;
-> +
-> +		msleep(20);
-> +
-> +		for (j = 0; j < 20; j++) {
-> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-> +			if (ret == RTC_BYTES) {
-> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
-> +					return -EAGAIN;
-> +
-> +				if (response != 0xffffffffffffULL) {
-> +					*ctr = response;
-> +					return RTC_BYTES;
-> +				}
-> +			}
-> +			fsleep(1000);
-> +		}
-> +	}
-> +
-> +	return -EIO;
-> +}
+---
+Niklas Schnelle (4):
+      jailhouse: Fix leak of device node in jailhouse_paravirt() on non-x86
+      PCI: loongson: Handle missing function 0 explicitly not via isolated functions
+      PCI: Fix isolated PCI function probing with ARI and SR-IOV
+      PCI: s390: Handle ARI on bus without associated struct pci_dev
 
-Really, folks, read the last a year code or so to understand why the above is
-no go (style-wise). It's your homework, you can find all of the typical issues
-in the mailing list archives.
+ arch/s390/pci/pci_bus.c               |  9 ++++++++-
+ drivers/pci/controller/pci-loongson.c | 16 +++++++++++++++
+ drivers/pci/pci.c                     |  4 ++--
+ drivers/pci/probe.c                   | 38 ++++++++++++++++++++++-------------
+ include/linux/hypervisor.h            |  7 +++----
+ include/linux/pci.h                   |  5 +++--
+ 6 files changed, 56 insertions(+), 23 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20240724-ari_no_bus_dev-52b2a27f3466
 
-...
-
-> +MODULE_ALIAS("platform:macsmc-rtc");
-
-Are you sure it's a best approach?
-
-...
-
-Overall impression that you copied'n'pasted AI slop without much effort made on
-editing and understanding. Also looks like each patch requires a logical split
-to a mini-series.
-
+Best regards,
 -- 
-With Best Regards,
-Andy Shevchenko
-
+Niklas Schnelle
 
