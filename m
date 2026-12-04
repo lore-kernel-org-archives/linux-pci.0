@@ -1,84 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393713;
-	b=4VxEogSti2P57QKsofsOgjXlrDLPk1Wenv4KEiBY+g3Bf7IOwUnSudxWsxA0tVnRV+0o
-	 IuRcPo7Ty47ie2kkT3kzdL9Yzhsy3NuqfqaZaf9POgAp1Q3oBtD65xDHWYI0+fNt8Vlot
-	 OJsp5FoCgRcD2YaXBd6RXhnwHZLDfykzTO6KXlgR9QED8xFW4PynS8F/NNnh7DBue3pHz
-	 /xBHu4O0L3ROgsacCo2K6sBtjB0aYGJkwWxti7620Lw1YbHLhWHPODRd90qNNeySHgSzb
-	 KNNiaUxgfeQGH8ObIpbwezaqI1Wc0hxTtwNDt6G22bxDq4vDIIEXYdvIc3fQEAgL7Ng==
+	t=1796393787;
+	b=vYl5dT/jqHKV77/pLmRyKeQ63ZsKCKjvJQInt5xF/DRNpeLMwcPRlLf6uioSQWZGpkXj
+	 0AmcrFLR07WVqv4IbNgKOkZd+OGvnkZJmWFSkpa1tMwx62hA6+KGp4YFYI5WcaNLCwvBE
+	 y7cx9iubn1ytS4pYN1UnbRF/7TNT81u+EF3xFT8/w4LO4vJC9n9gM1Bd5X4fEA0Ozu251
+	 i6KVzEHnsUJZAk25AaC6v+YVbPA2Jjqc8kWHTjqnhmRphLKRSC0nF8B9a4PhbHmTvXuTM
+	 50bjig7qN9wNX5QdjH3cQRMdAnECsdRkaEHMsCKr3VMidOloya2Q6iAagfo64Muku7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393713;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HewR9ntDC0G5j9EhtbVSdfGk4Py+em7jl7N53/rjeB4=;
-	b=xNVebikOehZ3h9KfNQLGQPbs+l5EX7Bhl5WKJGypTbEubTCp4jEs51IQUmaYdHzj/kKw
-	 cnos3CvfMZrvLyvkCReFx6BmKqugmcd/CMt/oZ6Fn8emc1xJ9eNWvCx2YFhMdtClka13n
-	 93IKz1YtOzh7hHyvPonsLZ0q/7J/ywTbD8VAP7Qk30ElEfMtM1vglhx3/2ocxw5NSaf6G
-	 z26XIVzSGyw5wv5ME16vp76Rz9h6kzSKbfAMzv/2lA2ZyKzr4srELG/RwQI3xiSJ3bZtr
-	 wgeLcqWRFtiBGNmaKjfV1n49urKkNkCPC1jX7hkc2j3Tk4IaqcLLKUygJlXOJTnbIBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393787;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=sHNNLgcTnC5eqVs2xi4+pVYgScY0AADVPb/ze12eL9g=;
+	b=cXoW/qZs8E2+D8iYsYYW5OlsyLo1Ii5rb1C0pQNBhV/VcXd6phQLCJulpeI/GmRqhvlg
+	 Jtk0WeKrlb83ci2Yb3pXIdXK1HCzvl6ETHzMgetvMB9pkZl2pKlyHVXCpGwOZO4bOddPq
+	 NPnBLVtulju2gN7DtkAuZhyYFgSQVd24QiPFBIgagqKfA0zKKES8mPpqX6WdRVq2hgzHo
+	 m5axUyFk6j+UjYXne3jBTvNU1ptSxDdRGc03vlLWiabodu4SSHQfG14wi4S/a8FVdDv7N
+	 gkVIWKdNeUwDg+bTac7N1cT1iAQ3VANU8P398px4D1DvE6DvqAWb9zYEzZyR4cHWeIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y0OOzfHM;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4b9G4ig;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9EF606A322;
-	Fri,  4 Dec 2026 14:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A9EF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCF2606A335;
+	Fri,  4 Dec 2026 14:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y0OOzfHM
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ8Wh2003373;
-	Fri, 4 Dec 2026 14:14:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=HewR9n
-	tDC0G5j9EhtbVSdfGk4Py+em7jl7N53/rjeB4=; b=Y0OOzfHMnUYQHyXew9Ebl/
-	GtCKcZ/t0aDF0IiRy4bKCkYEJV78BZvETgWE+8Jb2aOCVRhSqgll74DLDJQg4Lcz
-	zVwLLy3077Vzov7r41ovyo2j7tW9Y9OQw3qEWLXztsMyFjR15JGCbEfds6GH8TcN
-	PrQSvnZEyXWv2stUdYUhVs3VtHIYnHt/W5q2HJUrOKJm2UROoB1LAPzUJlCRqVTr
-	GMeDyc6iy07xXxPh5rrVqalbOQWi3Psh/rc1mJbpqBlR4UUR58PFoX/n8tHypVaT
-	Wohk/KGZuwsXt0H1vfh+icUI82r41T4IEZFZpzN5wlAFfGodQBZ0mUHHbgvluKxg
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg242r-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:14:43 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJNIf3120332;
-	Fri, 4 Dec 2026 14:14:43 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbnggjbb9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:14:43 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4EEfrm23855822
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 14:14:42 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D65BD58060;
-	Fri,  4 Dec 2026 14:14:41 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C81F658061;
-	Fri,  4 Dec 2026 14:14:37 +0000 (GMT)
-Received: from [127.0.1.1] (unknown [9.87.85.9])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 14:14:37 +0000 (GMT)
-From: Niklas Schnelle <schnelle@linux.ibm.com>
-Date: Fri, 04 Dec 2026 15:14:05 +0100
-Subject: [PATCH v6 4/4] PCI: s390: Handle ARI on bus without associated
- struct pci_dev
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4b9G4ig
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939581F000C2;
+	Fri,  4 Dec 2026 14:16:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393787;
+	bh=sHNNLgcTnC5eqVs2xi4+pVYgScY0AADVPb/ze12eL9g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V4b9G4igCBV3CcvoYv2N3IxwhbGB6/IVGM0h3PrFfE8zrU51xMC0NYQvjqp0qwaCN
+	 WB2T0279vc7ZZqoGz1jqwHEbRXOmTYdINX/OHFaMBTV7HST5Jm1GAi/eDov+1tO2zb
+	 zKXuV99uY3qaCRwOpI6ZUvFGUln56JtvMA8R3jfB+tzRpoTFM5SiWJfYXpkdV3uhFp
+	 Ko43AjrEuK2BG6+7zr9WVs0XTujKOFAL+Ecuj0azihq5d5+feD5me8a8wPQPdBFJ62
+	 nzi79U/PA4MntrmUMwe/7Y7ofqrGfqhk3ugSDvPFcS4lq//EIqAF86CahSOwiDIb1a
+	 FWKcB8hvkWx0Q==
+Message-ID: <sashiko-outbox-249947@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
+Cc: "Aditya Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
+ Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
+ Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
+ Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
+ Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
+ =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
+ Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
+ Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
+ Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:16:25 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -87,184 +76,155 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-ari_no_bus_dev-v6-4-855e75237600@linux.ibm.com>
-References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-In-Reply-To: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen <chenhuacai@kernel.org>,
-        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring <robh@kernel.org>
-Cc: Juergen Gross <jgross@suse.com>, Ajay Kaher <ajay.kaher@broadcom.com>,
-        Alexey Makhalov <alexey.makhalov@broadcom.com>,
-        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-        Thomas Gleixner <tglx@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bibo Mao <maobibo@loongson.cn>,
-        linux-s390 <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
-        Farhan Ali <alifm@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>,
-        Tianrui Zhao <zhaotianrui@loongson.cn>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Gerd Bayer <gbayer@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
-        x86@kernel.org, Niklas Schnelle <schnelle@linux.ibm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4332;
- i=schnelle@linux.ibm.com; h=from:subject:message-id;
- bh=9dIwIfDR49g4oDwu3mJuoleuNpV9anwbUNERiqW6ZGc=;
- b=owGbwMvMwCX2Wz534YHOJ2GMp9WSGLKFTu3WiqqQbGS6Fbx51sMLPx/JzfC2U9q11+RMwY9tj
- B8PrhN931HKwiDGxSArpsiyqMvZb13BFNM9Qf0dMHNYmUCGMHBxCsBEym0YGc4KzjqowRRer7in
- s0rxju2hr8r34rdmz29ptp6+yKBkTRAjw8bfPpf2yDrPVjj5vc/9nqx7fKK01aJF819XzXU+JiP
- +hwEA
-X-Developer-Key: i=schnelle@linux.ibm.com; a=openpgp;
- fpr=9DB000B2D2752030A5F72DDCAFE43F15E8C26090
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: tjUJeGqYbTjrHK_t8m7assf1qowj9zAB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfXxuyqKmkGnEsi
- dHXEqUeiqEFDCK22modeVX0JCQN8dbY+vCII+LP0JTHwXPp0ZJMSZo1Mve85ndeU9bkZjr//4QN
- YJSFUXuiMlpqSUWXbdFDIJbo7jSjxg4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX8K4OMD2aiirL
- 5OZSkI+GzdnrfwA0rmhSn7szW5d6hOOgyiuor1P82q1NZ7zO7QG/zBvEFV1BZtPbs3YdB7HKYCh
- 5h3gwjXeHuGkAcEcOj5loA/F0VO7wi8PF9xIp5re//5tvSxiHOMPZZhDWHo5izaK/WR+1Kkd9GM
- aVTAjjj3F6/S3w0ZBvu58Vo1NpUoWSCS+DDMHn+jAS4BqDvO+KTERhnckJFQGIgEE178n4Tr0l3
- q1pO4rcqY7Ic3qcSLcokcZJa0uU4U5fU4g6H9tUAXohwrG/OiJ5yoRp1QBtPYqqHeUXbM7lgkO0
- KCxpPtMl2D+iaKzjHx6x8MNNOpSxstyGzuvzZB/YydlBM4va9V2AnUNL+tCj0HuPZ6AiRL/JTt8
- otU1VpIzlAYzYUYqoizMAopkNh3xZWqNgsn6oXF12K1Xgy8QBjEmg5oE+zIzy7amn2qKABpjk5w
- x5snWJJyyrNJ4tu4w6g==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12cad4 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=eWnx4U2jtIa7uR6ULugA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: xyVWGH53dWgWJ8uQosBf-EqZ_eLXGejc
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040056
 
-On s390 PCI buses are virtualized and the downstream ports are
-invisible to the OS and self in struct pci_bus is NULL. This associated
-struct pci_dev is however relied upon in pci_ari_enabled() to check
-whether ARI is enabled for the bus. ARI is therefore always detected as
-disabled. At the same time, firmware on s390 always enables and relies
-upon ARI thus causing a mismatch.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] rtc: macsmc: shift underflow and UB on invalid CLKR in
+  macsmc_rtc_probe()
+- [Medium] rtc: macsmc: valid timestamps rejected with -EAGAIN in
+  macsmc_rtc_read_clkl()
+- [Medium] rtc: macsmc: unthrottled CLKL retries amplify SMC timeouts to
+  160+ seconds
+- [Low] rtc: macsmc: inconsistent CLKR and key logging in
+  macsmc_rtc_probe()
+- [Low] rtc: macsmc: undocumented CLKL protocol, magic values, and
+  force_clkm param
+--
 
-Despite simply being a mismatch this causes problems as some PCI devices
-present a different SR-IOV topology depending on PCI_SRIOV_CTRL_ARI.
+commit 6ab7cff8bec4fb4d17c73d18ad219c5e9e888129
+Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-A similar mismatch may occur with SR-IOV when virtfn_add_bus() creates new
-buses with no associated struct pci_dev. Here too pci_ari_enabled()
-on these buses returns false even if ARI is actually used.
+> rtc: add support for x86 macs in macsmc-rtc
+>
+> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+> work correctly on T2 Macs, so the clock from the SMC is
+> used instead.
+>
+> On these machines the time offset is kept in the SMC instead
+> of NVMEM, and the clock rate is read from the SMC too.
+>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-Prevent both mismatches by moving the ari_enabled flag from struct
-pci_dev to struct pci_bus making it independent from self in struct
-pci_bus. Let the bus inherit the ari_enabled state from its parent bus
-when there is no bridge device such that buses added by virtfn_add_bus()
-match their parent. For s390 set ari_enabled unconditionally on all
-buses in the awareness that all PCIe ports on s390 systems are ARI
-capable.
+[Severity: Low]
+This isn't a bug, but the commit message does not explain the new CLKL
+latch/poll protocol or the force_clkm module parameter.  Documenting why CL=
+KL
+is needed over CLKM and what its magic values (0xffffffffffffULL, 0x7fff, 5,
+6) mean in the changelog and comments would help maintainability.
 
-Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
----
- arch/s390/pci/pci_bus.c | 9 ++++++++-
- drivers/pci/pci.c       | 4 ++--
- drivers/pci/probe.c     | 1 +
- include/linux/pci.h     | 4 ++--
- 4 files changed, 13 insertions(+), 5 deletions(-)
+Also, the CLKL/CLKM read logic is duplicated in macsmc_rtc_get_time() and
+macsmc_rtc_set_time(), and macsmc_rtc_probe() splits the rtc->smc->is_acpi
+check across two adjacent if blocks.
 
-diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
-index 36a4807285fa..df2fa3de3e78 100644
---- a/arch/s390/pci/pci_bus.c
-+++ b/arch/s390/pci/pci_bus.c
-@@ -192,7 +192,14 @@ static int zpci_bus_create_pci_bus(struct zpci_bus *zbus, struct zpci_dev *fr, s
- 	bus = pci_create_root_bus(NULL, ZPCI_BUS_NR, ops, zbus, &zbus->resources);
- 	if (!bus)
- 		goto out_remove_msi_domain;
--
-+	/*
-+	 * On s390 PCI buses are virtualized and the bridge
-+	 * devices are invisible to the OS.  Thus the normal
-+	 * ARI detection does not work. At the same time firmware
-+	 * has always enabled ARI. Reflect the actual state by
-+	 * setting ari_enabled unconditionally on the bus.
-+	 */
-+	bus->ari_enabled = 1;
- 	zbus->bus = bus;
- 	dev_set_msi_domain(&zbus->bus->dev, zbus->msi_parent_domain);
- 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..5b095a4ecbee 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -3603,11 +3603,11 @@ void pci_configure_ari(struct pci_dev *dev)
- 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ARI)) {
- 		pcie_capability_set_word(bridge, PCI_EXP_DEVCTL2,
- 					 PCI_EXP_DEVCTL2_ARI);
--		bridge->ari_enabled = 1;
-+		dev->bus->ari_enabled = 1;
- 	} else {
- 		pcie_capability_clear_word(bridge, PCI_EXP_DEVCTL2,
- 					   PCI_EXP_DEVCTL2_ARI);
--		bridge->ari_enabled = 0;
-+		dev->bus->ari_enabled = 0;
- 	}
- }
- 
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 404dce0a4f80..fca0344957c8 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -1240,6 +1240,7 @@ static struct pci_bus *pci_alloc_child_bus(struct pci_bus *parent,
- 
- 	if (!bridge) {
- 		child->dev.parent = parent->bridge;
-+		child->ari_enabled = parent->ari_enabled;
- 		goto add_dev;
- 	}
- 
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 5cac6b6d4094..f1e66205d21b 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -474,7 +474,6 @@ struct pci_dev {
- 	unsigned int	irq_reroute_variant:2;	/* Needs IRQ rerouting variant */
- 	unsigned int	msi_enabled:1;
- 	unsigned int	msix_enabled:1;
--	unsigned int	ari_enabled:1;		/* ARI forwarding */
- 	unsigned int	ats_enabled:1;		/* Address Translation Svc */
- 	unsigned int	pasid_enabled:1;	/* Process Address Space ID */
- 	unsigned int	pri_enabled:1;		/* Page Request Interface */
-@@ -744,6 +743,7 @@ struct pci_bus {
- 	unsigned int		is_added:1;
- 	unsigned int		unsafe_warn:1;	/* warned about RW1C config write */
- 	unsigned int		flit_mode:1;	/* Link in Flit mode */
-+	unsigned int		ari_enabled:1;   /* ARI forwarding */
- };
- 
- #define to_pci_bus(n)	container_of(n, struct pci_bus, dev)
-@@ -2899,7 +2899,7 @@ static inline bool pci_is_dev_assigned(struct pci_dev *pdev)
-  */
- static inline bool pci_ari_enabled(struct pci_bus *bus)
- {
--	return bus->self && bus->self->ari_enabled;
-+	return bus->ari_enabled;
- }
- 
- /**
+> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
+> index 8fe8830669569..900a46339f72f 100644
+> --- a/drivers/rtc/rtc-macsmc.c
+> +++ b/drivers/rtc/rtc-macsmc.c
 
--- 
-2.53.0
+[ ... ]
 
+> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+> +{
+> +	u64 request =3D 0xffffffffffffULL;
+> +	u64 response =3D 0;
+> +	int i, j, ret;
+> +
+> +	for (i =3D 0; i < 4; i++) {
+> +		for (j =3D 0; j < 40; j++) {
+> +			ret =3D apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
+> +			if (ret =3D=3D RTC_BYTES)
+> +				break;
+> +		}
+> +		if (ret !=3D RTC_BYTES)
+> +			continue;
+> +
+> +		msleep(20);
+> +
+> +		for (j =3D 0; j < 20; j++) {
+> +			ret =3D apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
+
+[Severity: Medium]
+Can these retry loops block for 160+ seconds when the SMC is unresponsive?
+
+The outer and inner loops perform up to 160 apple_smc_write() attempts with
+no delay, backoff, timeout bailout, or signal check, followed by msleep(20)
+and up to 80 apple_smc_read() attempts.  In macsmc-acpi.c, SMC_TIMEOUT_MS is
+1000 ms, so timed-out CLKL transactions amplify into multi-minute stalls.
+
+Because RTC callers hold rtc->ops_lock and every SMC transaction takes the
+shared smc->mutex, a stall exceeds the hung-task timeout and blocks sibling
+SMC subdevices as well as boot, suspend/resume, and sysfs RTC readers.  Even
+on healthy hardware, msleep(20) adds at least 20 ms to every CLKL access.
+
+> +			if (ret =3D=3D RTC_BYTES) {
+> +				if ((response & 0x7fff) =3D=3D 5 || (response & 0x7fff) =3D=3D 6)
+> +					return -EAGAIN;
+> +
+> +				if (response !=3D 0xffffffffffffULL) {
+> +					*ctr =3D response;
+> +					return RTC_BYTES;
+> +				}
+> +			}
+
+[Severity: Medium]
+Will masking response with 0x7fff reject valid timestamps with -EAGAIN?
+
+The lower 15 bits of the 48-bit counter are the sub-second ticks at 32768 H=
+z,
+so any valid counter value whose low 15 bits equal 5 or 6 (twice every seco=
+nd)
+aborts immediately.  Neither macsmc_rtc_read_clkl() nor RTC core callers su=
+ch
+as rtc_hctosys() retry on -EAGAIN, causing sporadic RTC read/write failures.
+
+[ ... ]
+
+> @@ -102,18 +171,40 @@ static int macsmc_rtc_probe(struct platform_device =
+*pdev)
+
+[ ... ]
+
+> +	if (rtc->smc->is_acpi) {
+> +		ret =3D apple_smc_read_u32(rtc->smc, SMC_KEY(CLKR), &clkr);
+> +		if (ret < 0 || clkr =3D=3D 0xFFFFFFFF)
+> +			rtc->shift =3D RTC_SEC_SHIFT;
+> +		else
+> +			rtc->shift =3D ffs(clkr) - 1;
+
+[Severity: Medium]
+Can an invalid CLKR value underflow rtc->shift and cause shift-out-of-bounds
+undefined behavior?
+
+If firmware returns clkr =3D=3D 0, ffs(0) - 1 wraps uint8_t rtc->shift to 2=
+55.
+That makes the 64-bit shifts for range_min/range_max in macsmc_rtc_probe()
+(by 271 bits) and the shifts in macsmc_rtc_get_time() and
+macsmc_rtc_set_time() (by 255 bits) undefined behavior.
+
+Any non-power-of-two clkr also silently computes the wrong shift.  Checking
+ret < 0 || !is_power_of_2(clkr) rejects 0, 0xFFFFFFFF, and non-powers of two
+while keeping rtc->shift in 0..31.
+
+[ ... ]
+
+> +	dev_info(&pdev->dev, "%u clock, using %s key\n", (clkr !=3D 0xFFFFFFFF)=
+ ? clkr : 32768,
+> +				rtc->async_rtc ? "CLKL" : "CLKM");
+
+[Severity: Low]
+Can this dev_info() log a bogus clock rate or the wrong key?
+
+If apple_smc_acpi_port_read() fails partway through reading CLKR, it has
+already written partial bytes into clkr before returning -EIO, so clkr is no
+longer 0xFFFFFFFF even though rtc->shift fell back to RTC_SEC_SHIFT.  Using
+1U << rtc->shift avoids printing that corrupted value.
+
+Also, rtc->async_rtc ? "CLKL" : "CLKM" ignores force_clkm, so with
+force_clkm=3D1 on a CLKL system probe logs "using CLKL key" while get/set_t=
+ime
+actually use CLKM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
+-1-atharvatiwarilinuxdev@gmail.com?part=3D7
