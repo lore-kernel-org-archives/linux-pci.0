@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365914;
-	b=1IKazdQWBV6yKKN+hlzmheY/PTsxSBvOuqAuBUYTG3j3QFv8b77dqx5vD31D2so1Q6LW
-	 +fZWQXd+K2FhehAFNF/3m1kP/MXqRtl61S5Ks5CavBZnnPVbWTo0ifLD8tMczREZRDhru
-	 +LXYHN3GLGOzPnAoGUXg4vkFoeiWV2hHbPNkVyahIqd8LER5t+gKqwdrnwNTeJdRpB/2T
-	 xwUr0sTDHRhqt/4EId8PNTcvAHXpLgRHrWkbc5WCp0xFxqk+vgMHOuBTTyPa3Qtc8pnVU
-	 9XLgbqEF5tPHDnNmwvuPWWnX2NeJ5TAaizW6QlVJz3fblxgYl+pCKdvAueKLyA+PWqQ==
+	t=1796366153;
+	b=G1fd8j5ttVfGkK2PRY9OM3yFc6u7j5BiQBj1w6KtRH1lwumHD/hyLUg777KwKdTJuSaR
+	 dtVg41jIxM5hjO1A5hjjkK8E4CH0cEJa07IIQp9CfCoAyb5PjO0S2s0C9s0pRApbO3oRb
+	 aa/SiSxD8F+/gNffSSttVX4JwXXEz4YcTu0rhzt7VHebIBBvmbBfoWLoFEyMhWAqOYnOl
+	 3bbH+dw+7lYZXITmp9acvNPDHo38BoC5Lq0vsUZrGW1qBoRDdyhOEfXuPdG6lvTF6F9Lo
+	 Iiu5Ok48t8TRAb8HxAmGkAJED9nFNOXdZQzbZuZMqmtanA7TlnHojbQrK+m19rx84yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366153;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=toqaaIvqreDoyYwf1AQf980wVtdV/rq9HvofENlD7IQ=;
-	b=qjKgqfdMmJiBy9DsNDO47bjkny97HEFNkcz+x/vIm+beezG2FRmSkg1pviQKEB8OWiUZ
-	 LgNB8q7/0dMMBAS5khgI1Ff0id3HtV/pMbw0T8bMMZd6Bfs8DFki983JfJ3oyUZJJC0Oj
-	 8powlJ6c0ssy+DcwdUqU3h+2f8G47yeMTjNaEOfQb2J+N4JmfTF7m5CVQa0hhTZf3kg4S
-	 c0HvqOeWQcuwjSmJi6Y3DeeRRLiondzVJMLpsBSbphmglXEgbh6/VKi/AkXUOXtLnurrU
-	 3txNsRk/15hmpG3NMUmez+8SUVrKRaZXWwHO62EHFkV6x8fjJ77oUiIXeBSCpP/angQ==
+	bh=43BsHsRHXZtwjKL/bnRZxUw1ijxlGkLjhYNqqyWOnS8=;
+	b=LM6Mujq7RswYUSE9BZ9G5AwdyY/i6EcH6Pjhu7NL+iFGoN6v/Jf4YXcDbGuSFYb7823Q
+	 /hiVHwer9FdLtxkmQ3Q2g7tSepLjFMGDo/a3Hg2WLf3RBn7q9fU/VA1Eoa7kgFViZM6Aw
+	 kfhdhLD/9s/SSlwaqKmR6jVN+xk1dHvLlfcQrVV8ODEJYUII6fACeyFq9xWrGjrAaQEnN
+	 ntLUA92WhUKn0aRB4D0VFLYp+4WH44aesKitdx3FyTOB/UyiaKL8lk8ZNtOpjlSxQpdak
+	 IdbvIl4EtbZTy7m3K4YyP/869ifkJduYLMqpziOk2jOzEmjDKqMnFBayunR4AwF0Kdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llKcP7GV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mua9EFF8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3070606A322
-	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 06:31:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC64606A322
+	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 06:35:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llKcP7GV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700391F000CE;
-	Fri,  4 Dec 2026 06:31:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mua9EFF8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C99A1F000CE;
+	Fri,  4 Dec 2026 06:35:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796365914;
-	bh=toqaaIvqreDoyYwf1AQf980wVtdV/rq9HvofENlD7IQ=;
+	s=k20260515; t=1796366153;
+	bh=43BsHsRHXZtwjKL/bnRZxUw1ijxlGkLjhYNqqyWOnS8=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=llKcP7GVC5nD/sbO2xE0vuu+mNZgtUSYmjsaeOkxyEaeVVBqTrSeB/2TahuERX0A+
-	 v3w8e0nY4ZVUfgAtY8b9hYcJUuDFlftP7XkSyMuQFy8ufB3N57rwa1dg+DpL2535xP
-	 CFDakoj9neBB5ykFTn3Kljd4wn+Htx4nTCwqlN/KGaZ8fZQ18x6Zfk8fGXHRcuvvvi
-	 Ya61BxB5b+Iu8FJDiRL0QwYgHfvt4b3YRX9AWf6l9Q1d+bZzHxIdhdqxDl7TtIXgga
-	 jHSLOhQNfWEkrDnl3m/PpK9jN6eH2MunHJh2qhn0DjL4v4EZhwlsNbYHSdNpLv+Ueh
-	 ahdjkLdDyZg7Q==
-Message-ID: <sashiko-outbox-249230@kernel.org>
+	b=Mua9EFF8cmqI6RRNmtaMAa9Qzetm0soIlhlX9fV7FYSiVkNbslC7vGCheniRVmquC
+	 jO1CVbeu4mzN42scSgWdcHSwiJjjqRUx+WmgmkfXAtYDUPCmeq2AQXqiwiTFpITana
+	 iF9+erI5WkmtBvqN4KiHpr1EA0bHTv816oPN4e/Q2Qwnw5M0eZvAxBONB4N9HaUgf1
+	 BYoomb0G/FOIvNqL22S6C+1+DgkVTZEnM7ikXGTV0B0LDZIIn7NQ4Yggr87kBpvav+
+	 YUaJhCpVGJe7J7X2wgTCE+jKg7NnlJslldptkO6bLVE/f/20v6LXfR3znF7nmDs1h5
+	 9fIh7/baEECKA==
+Message-ID: <sashiko-outbox-249234@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: mvebu: Reset Root Ports with PERST#
+Subject: Re: [PATCH] PCI: Save Root Port state before resetting it with
+ reset_root_port()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rosen Penev" <rosenp@gmail.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261204060752.1243189-1-rosenp@gmail.com>
-References: <20261204060752.1243189-1-rosenp@gmail.com>
+In-Reply-To: <20261204060150.1239223-1-rosenp@gmail.com>
+References: <20261204060150.1239223-1-rosenp@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:31:54 +0000
+Date: Fri, 04 Dec 2026 06:35:52 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,123 +59,60 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] PCI: mvebu: stale pci_restore_state() clears Root Port
-  PCIE_CMD_OFF
-- [High] PCI: mvebu: unexported pci_reset_secondary_bus() breaks modular
-  build
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pci: retry after failed reset_root_port() clobbers saved Root
+  Port state
 --
 
-commit 90009b7c04d34fd6a20b51652628a203f71fd40f
+commit 77ceb3990e3d801d01b81aa8059b11a31337a68a
 Author: Rosen Penev <rosenp@gmail.com>
 
-PCI: mvebu: Reset Root Ports with PERST#
+PCI: Save Root Port state before resetting it with reset_root_port()
 
-This commit implements the reset_root_port() callback for mvebu PCIe
-Root Ports to pulse PERST# via the port reset GPIO, falling back to
-pci_reset_secondary_bus() when no reset GPIO is present.
+This commit calls pci_save_state() on the Root Port before invoking
+host->reset_root_port() in pcibios_reset_secondary_bus().
 
-> diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/=
-pci-mvebu.c
-> index 4e9544d616226..d5c874d6c2b3a 100644
-> --- a/drivers/pci/controller/pci-mvebu.c
-> +++ b/drivers/pci/controller/pci-mvebu.c
-
-[ ... ]
-
-> @@ -1397,6 +1403,43 @@ static void mvebu_pcie_powerdown(struct mvebu_pcie=
-_port *port)
->  	clk_disable_unprepare(port->clk);
->  }
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index e2607cc84ff1c..50e8e248058a8 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -5100,6 +5100,12 @@ void __weak pcibios_reset_secondary_bus(struct pci=
+_dev *dev)
+>  	int ret;
 > =20
-> +/*
-> + * Reset the device below a Root Port. The in-band hot reset that
-> + * pci_reset_secondary_bus() triggers through the emulated bridge does n=
-ot
-> + * reset every device (some only return to their boot ROM on PERST#), so
-> + * pulse PERST# when the port has a reset GPIO.
-> + */
-> +static int mvebu_pcie_reset_root_port(struct pci_host_bridge *bridge,
-> +				      struct pci_dev *dev)
-> +{
-> +	struct mvebu_pcie *pcie =3D pci_host_bridge_priv(bridge);
-> +	struct mvebu_pcie_port *port;
-> +	bool up;
-> +	int ret;
-> +
-> +	port =3D mvebu_pcie_find_port(pcie, dev->bus, dev->devfn);
-> +	if (!port)
-> +		return -ENODEV;
-> +
-> +	if (!port->reset_gpio) {
-> +		pci_reset_secondary_bus(dev);
-> +		return 0;
-> +	}
+>  	if (pci_is_root_bus(dev->bus) && host->reset_root_port) {
+> +		/*
+> +		 * The state saved when the port was enumerated or probed may
+> +		 * predate changes made since, e.g. memory decoding enabled
+> +		 * once a device below the port was enabled.
+> +		 */
+> +		pci_save_state(dev);
+>  		ret =3D host->reset_root_port(host, dev);
+>  		if (ret)
+>  			pci_err(dev, "Failed to reset Root Port: %d\n", ret);
 
-[Severity: High]
-Does this break modular builds with CONFIG_PCI_MVEBU=3Dm?
+[Severity: Medium]
+Can a retry after a failed host->reset_root_port() clobber the Root Port's
+saved config space?
 
-CONFIG_PCI_MVEBU is tristate, but pci_reset_secondary_bus() in
-drivers/pci/pci.c is not exported, so building pci-mvebu as a module
-fails at modpost with an undefined symbol error.
+When host->reset_root_port() fails, pcibios_reset_secondary_bus() skips
+pci_restore_state().  In qcom_pcie_reset_root_port(), if
+dw_pcie_wait_for_link() returns -ETIMEDOUT or -EIO after dw_pcie_setup_rc(),
+the hardware is left with bare reset defaults such as zeroed bridge windows.
 
-[ ... ]
+A later reset attempt then calls pci_save_state() and overwrites the valid
+saved state with those defaults, so even a successful retry restores broken
+state and leaves downstream devices unreachable.
 
-> @@ -1622,6 +1665,7 @@ static int mvebu_pcie_probe(struct platform_device =
-*pdev)
->  	bridge->child_ops =3D &mvebu_pcie_child_ops;
->  	bridge->align_resource =3D mvebu_pcie_align_resource;
->  	bridge->map_irq =3D mvebu_pcie_map_irq;
-> +	bridge->reset_root_port =3D mvebu_pcie_reset_root_port;
-> =20
->  	return pci_host_probe(bridge);
->  }
+If host->reset_root_port() fails with clocks disabled or reset asserted, as
+on error paths in rockchip_pcie_rc_reset_root_port(), a retry's
+pci_save_state() also reads unclocked DBI registers, risking an external
+abort or bus hang.
 
-[Severity: High]
-Can registering reset_root_port here cause pcibios_reset_secondary_bus()
-to clear PCIE_CMD_OFF on the Root Port with stale boot-time state?
-
-Whenever host->reset_root_port() returns 0, the PCI core restores the
-Root Port's saved config space:
-
-drivers/pci/pci.c:pcibios_reset_secondary_bus() {
-    ...
-	if (pci_is_root_bus(dev->bus) && host->reset_root_port) {
-		ret =3D host->reset_root_port(host, dev);
-		if (ret)
-			pci_err(dev, "Failed to reset Root Port: %d\n", ret);
-		else
-			pci_restore_state(dev);
-
-		return;
-	}
-    ...
-}
-
-During probe, mvebu_pcie_setup_hw() clears PCI_COMMAND_IO,
-PCI_COMMAND_MEMORY, and PCI_COMMAND_MASTER in PCIE_CMD_OFF before
-pci_bus_add_device() captures the initial pci_save_state() snapshot.
-Even with CONFIG_PCIEPORTBUS enabled, pcie_port_device_register() calls
-pci_clear_master() right before pcie_portdrv_probe() saves state because
-mvebu_pcie_map_irq() returns 0 for bus 0 and service IRQ allocation
-fails.
-
-Later, pci_enable_bridge() enables those bits in hardware and sets
-enable_cnt and is_busmaster on the Root Port without updating its saved
-state.  On any subsequent function or bus reset (including on ports
-without reset_gpio), pci_restore_state() writes the stale PCI_COMMAND
-back to PCIE_CMD_OFF via mvebu_pci_bridge_emul_base_conf_write(),
-clearing bus mastering (and IO/memory decoding when CONFIG_PCIEPORTBUS
-is disabled).
-
-Because enable_cnt and is_busmaster remain set in software,
-pci_enable_bridge() returns early on endpoint driver rebind and never
-re-enables PCIE_CMD_OFF, breaking downstream DMA/MSI and MMIO until
-reboot.  Calling pci_save_state(dev) before returning from
-mvebu_pcie_reset_root_port() would keep the live Root Port state from
-being overwritten.
+Skipping pci_save_state() when a prior reset_root_port() failed would keep
+the last valid saved state and avoid touching an unclocked controller.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060752.1243=
-189-1-rosenp@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060150.1239=
+223-1-rosenp@gmail.com?part=3D1
