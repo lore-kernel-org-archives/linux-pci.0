@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410783;
-	b=pgMOCi0ZHmU7jm686Elos7o68/MtqbHyxO1xIzDl5WVZjqbWe8K0DBo6lCbu/d3ItDtI
-	 HpPZgn9R7aWL+vh2B310I/Bmt2yy4ErjIx4Gyex6AHVmHoCvcBBntHWTRBojB9XyZfuIy
-	 F0j/QTb1IEKR6YrwDgyEPGy1C9nmJUV10LdWQ+rwnuifIQk6dAcLnK/umB9+dLHCs53IZ
-	 4VIxPQF/oJ5Rsgy662e9QIdCmGHdFWESOH/5vQUrF75mhQr+sIcPWAgiReutlZJd1j+jT
-	 YUAmB1NtfsJz/tDkcEOs+0UNseoCQbTJc3Vbx/ZensJdThNqBI5WwPTlPoOrQjCNjiQ==
+	t=1796412916;
+	b=ywGNjHLj73m1Bzhlog3ErCa+0oumVuvilEcyi/jRjaC8FBE5tobP5byGWL+U6K/dD9N1
+	 KBACG95UyQf75MyHnJX88V7m5ihxna7Tb4po+TDEkzOp7HKOikq9VdHKoMuWu+gANoljI
+	 iP29OiPZ4/SAtHj8ti+VfajiUe+hdhUL4RHxxl4XCXck73ZTHcFYOtYf9t3de6ytCi1FL
+	 2vODY92bdxNHM2lFP/Vk8bZXGMJgm2DllJDh4bWiEcF04ngmEfLPvKKuxuv1cRnni4DW/
+	 ZuSLA70c6Odzoi1y3kzvgKXAXvnDRFr+uJWpy0ad22rtoQAl9geXd1uyBJ1PvLrzTZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412916;
 	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
 	 In-Reply-To;
-	bh=ycgOYNB+vt11AUpgvl/5CBk965GGucgH98cxo4yoD34=;
-	b=l5YuI7FWuqMj2U9EA8to6GTfnbkgq8pSmDtraaMYB5VYXPK4ZgLuKweNzHl8YBLLUHEr
-	 sZz5AyE1i0A93ykSwyi9pbH5deSDBM0rGg0wZGFDuF+LIB/5WHKG2pOyiEyB3ZBydoSFS
-	 Goz/01Qd6SGugl7gcAzf/4Pzt6MFqcBbvOmRGvqR04wLnqvP8m/c41Sf47GmfEFAGFtyR
-	 rh4Yj8v1NgxWzCLkh43qmhlZfLJyF9rX0d2e/QSp8uKdPwH6hnbgkYShitjxKR6x3psy2
-	 jXRPHILk2H2aH4UAxdY/I9V85ZXO/pa8xJ+Nl84niQD3pvnnUn40h/xl4nWUq1i70yg==
+	bh=E5PfgxyBCrq4v7AbUuC+ez+H3iqnyEcYjKAc+I1uMKU=;
+	b=z3ptKtMWmUNJoR5zD1MFyVahQjgIpQ/s30QQ8+j8J3q0bPF2G7MJ/OiAWepyfhckrNu9
+	 1fFiVQJ7j3QlxERbAo2lsIBrzbZgQH/cDnG0Fmqdp2Z6xxwtcZGpdydo28fvIxu7msISc
+	 kub3k536pCgIfISQJB9qU2LOSrhMQvXvObxibfGXXarB4Cwtmsrx8Xm/7xqE1Nn2InOym
+	 nIRMdzOAR2gThwZhL+CiyLttdErXe/ojttIRl2B31nwe+iP/JjyiWDNsaPPaY9QtAG+WU
+	 gXmvONC57KTTPtpViD96q0RWMyxfxOJt1JiJyQ+jzMCHm88zIsY7IGeQEB4oWxlCuYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgroquqK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPufYS10;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A432D606A322;
-	Fri,  4 Dec 2026 18:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7785A606A322;
+	Fri,  4 Dec 2026 19:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgroquqK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD171F00A11;
-	Fri,  4 Dec 2026 18:59:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPufYS10
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9981F0093B;
+	Fri,  4 Dec 2026 19:35:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796410783;
-	bh=ycgOYNB+vt11AUpgvl/5CBk965GGucgH98cxo4yoD34=;
-	h=Date:To:From:Subject:Cc:References:In-Reply-To;
-	b=YgroquqKMw2CWTyqs5FIWiJ/tkzFwwIbNXeGWP1a+vnSCmeEErOBbgD1hnOB8Sbwv
-	 heutAJ7OXYJj8B2SXTvHCoCv1hx2OR4RVVfswU8INyB9ExXNA16+PBoQexzsHjd0RT
-	 xbSgAb3eiaq7QSTQNGw/pylTdCbL2hDeXtSNxR5p9DnK56TsGTdO97N4a4NbSsB2hk
-	 Zt5dgpsSJY+oByLeLF0POz5Jhzj6Fdb/yiXL0ihn0a/kVRSQTIS+U9w8+ByfFj4iwQ
-	 rf5phcbFCwDq7/W0MqSJuAoVG/CGZakDMUOlkSeybgb33WDTNJZM6oxvyo+XN/aivl
-	 o6tqiMcV9uQQw==
+	s=k20260515; t=1796412916;
+	bh=E5PfgxyBCrq4v7AbUuC+ez+H3iqnyEcYjKAc+I1uMKU=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=UPufYS10Tq0X5R5y4Fc60bjjF0ZCytg5QIMUb5qw4HARtHWMQkeaV9lg7BVmgBs8H
+	 /zeIds0zdCwIYvdAQnM/UYebRn2t7N6avqrEjWXFJXUXZpzYaI52qx8/O4PaAj/XlK
+	 KSlTK9+KkxiavOOYjvMHfIK7CFWrsBFHcaCEmcZuDHm2aK/ElWS3Eklkl0AE+2waxV
+	 okMD98U2mgf/zW3ipUYIBP2SBRPEbn6VxhOsuiNLdnpRAt2E+VPpDTGYYPRtnAa57H
+	 +NXHbh3YeTB7+f6GCeOTyxXuMMgh1qXnScGY7UZanadCibONrhgxOh1oQpMMFm6cWm
+	 EoVkpFif4w2ag==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,11 +51,9 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 19:59:33 +0100
-Message-Id: <DNC6H0KO23TM.2SDGOKKTAZ2QP@kernel.org>
-To: "Alok Kumar" <alkumar@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 12/34] gpu: nova-core: mm: add VramRegion
+Date: Fri, 04 Dec 2026 20:35:06 +0100
+Message-Id: <DNC788CJTLSQ.1TK0KU1FNOOFW@kernel.org>
+Subject: Re: [PATCH v6 13/34] gpu: nova-core: mm: add BarMapping
 Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
  <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
@@ -73,96 +71,153 @@ Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
  <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
  <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
  <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
 References: <cover.1796191007.git.alkumar@nvidia.com>
- <d7914835fe2fc1582b8239cc09f1e7ad7a3b09ba.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <d7914835fe2fc1582b8239cc09f1e7ad7a3b09ba.1796191007.git.alkumar@nvidia.com>
+ <d01864cd0dfa8d0bc5e8539f588b76a358024bf2.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <d01864cd0dfa8d0bc5e8539f588b76a358024bf2.1796191007.git.alkumar@nvidia.com>
 
 On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
-> diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/=
-vram.rs
-> index 63bc0ce93663..be3076d065c6 100644
-> --- a/drivers/gpu/nova-core/mm/vram.rs
-> +++ b/drivers/gpu/nova-core/mm/vram.rs
-> @@ -21,6 +21,21 @@
->      PAGE_SIZE, //
->  };
-> =20
-> +/// Rebases the nonempty range `rel`, relative to the start of `base`, o=
-nto `base`.
-> +///
-> +/// Returns `EINVAL` if `rel` is empty or does not fit within `base`.
-> +fn rebase(base: &Range<u64>, rel: Range<u64>) -> Result<Range<u64>> {
-> +    let start =3D base.start.checked_add(rel.start).ok_or(EINVAL)?;
-> +    let end =3D base.start.checked_add(rel.end).ok_or(EINVAL)?;
-> +
-> +    // Check that the rebased range on not empty and fits within `base`.
-> +    if start >=3D end || end > base.end {
-> +        return Err(EINVAL);
-> +    }
-> +
-> +    Ok(start..end)
+> +/// A BAR mapping that borrows its backing VRAM allocation.
+> +#[must_use]
+> +pub(crate) struct BarMapping<'pool, 'map, 'gpu> {
+
+This can be reduced to only two lifetimes, without Mutex<GpuMm<'gpu>> makei=
+ng
+'gpu invariant (which goes away on latest drm-rust-next) it can even be uni=
+fied
+to a single lifetime.
+
+However, a single lifetime may be inconvinient for the region() accessor, a=
+s it
+would only expose a common lifetime. So I think it makes more sense to keep=
+ two
+lifetimes.
+
+I think 'res or 'env for the shared lifetime of BarUserAccess and GpuMm, an=
+d
+'reg for the region lifetime is reasonable. A generic lifetime ('a, 'b) sho=
+uld
+be fine too.
+
+> +    /// Mapping of `region`.
+> +    access: BarUserAccess<'map, 'gpu>,
+> +    mm: &'map Mutex<GpuMm<'gpu>>,
+> +    /// The VRAM region that is mapped.
+> +    region: VramRegion<'pool>,
+> +    unmap_error: Option<Error>,
+
+Ugh, I don't like that, some more on this below.
+
 > +}
 > +
->  /// A physically contiguous VRAM allocation.
->  ///
->  /// # Invariants
-> @@ -38,6 +53,47 @@ impl VramBlock {
->      pub(crate) const fn range(&self) -> &Range<u64> {
->          &self.range
->      }
+> +#[expect(dead_code)]
+> +impl<'pool, 'map, 'gpu> BarMapping<'pool, 'map, 'gpu> {
+> +    /// Maps `region`, which must start and end on a page boundary.
+> +    pub(crate) fn new(
+> +        bar_user: &'map BarUser<'gpu>,
+> +        mm: &'map Mutex<GpuMm<'gpu>>,
+> +        region: VramRegion<'pool>,
+> +        writable: bool,
+> +    ) -> Result<Self> {
+> +        const U64_PAGE_SIZE: u64 =3D cv!(PAGE_SIZE);
 > +
-> +    /// Creates a byte range relative to this allocation, borrowing its =
-backing storage.
-> +    pub(crate) fn region(&self, range: Range<u64>) -> Result<VramRegion<=
-'_>> {
-> +        Ok(VramRegion {
-> +            backing: self,
-> +            // INVARIANT: `rebase` returns a nonempty range.
-> +            range: rebase(&self.range, range)?,
-> +        })
-> +    }
-> +}
+> +        let range =3D region.range();
+> +        if !range.start.is_multiple_of(U64_PAGE_SIZE) || !range.end.is_m=
+ultiple_of(U64_PAGE_SIZE) {
+> +            return Err(EINVAL);
+> +        }
 > +
-> +/// A byte range borrowing its backing VRAM allocation.
-> +///
-> +/// # Invariants
-> +///
-> +/// `range.start < range.end`, and `range` lies within the range of `bac=
-king`.
-> +#[derive(Clone)]
-> +pub(crate) struct VramRegion<'pool> {
-> +    backing: &'pool VramBlock,
-
-'pool seems odd here, I think 'block would be reasonable, but in this case =
-I'd
-just use 'a.
-
-> +    range: Range<u64>,
-> +}
+> +        let num_pages =3D usize::try_from(region.len() / U64_PAGE_SIZE).=
+map_err(|_| EOVERFLOW)?;
+> +        let mut pfns =3D KVec::with_capacity(num_pages, GFP_KERNEL)?;
+> +        for page in 0..num_pages {
+> +            let address =3D u64::from_safe_cast(page)
+> +                .checked_mul(U64_PAGE_SIZE)
+> +                .and_then(|byte_offset| byte_offset.checked_add(range.st=
+art))
+> +                .ok_or(EOVERFLOW)?;
+> +            pfns.push(Pfn::from(VramAddress::from_raw(address)), GFP_KER=
+NEL)?;
+> +        }
 > +
-> +impl VramRegion<'_> {
-> +    /// Returns the range covered by this region.
-> +    pub(crate) const fn range(&self) -> &Range<u64> {
-> +        &self.range
-> +    }
+> +        let access =3D bar_user.map(&mut mm.lock(), &pfns, writable)?;
 > +
-> +    /// Returns the length of this region in bytes.
-> +    pub(crate) const fn len(&self) -> u64 {
-> +        self.range.end.saturating_sub(self.range.start)
-
-saturating_sub() seems unnecessary given the type invariant.
-
-> +    }
-> +
-> +    /// Creates a nonempty subregion relative to this view's start.
-> +    pub(crate) fn subregion(&self, range: Range<u64>) -> Result<Self> {
 > +        Ok(Self {
-> +            backing: self.backing,
-> +            // INVARIANT: `rebase` returns a nonempty range.
-> +            range: rebase(&self.range, range)?,
+> +            access,
+> +            mm,
+> +            region,
+> +            unmap_error: None,
 > +        })
 > +    }
->  }
-> =20
->  impl GpuMm<'_> {
+> +
+> +    pub(crate) fn region(&self) -> &VramRegion<'pool> {
+> +        &self.region
+> +    }
+> +
+> +    fn access(&self) -> Result<&BarUserAccess<'map, 'gpu>> {
+> +        if self.access.mapped.is_none() {
+> +            return Err(ENODEV);
+> +        }
+> +        if let Some(error) =3D self.unmap_error {
+> +            return Err(error);
+> +        }
+> +        Ok(&self.access)
+> +    }
+> +
+> +    /// Returns a typed MMIO view of a `T` located at the start of the m=
+apped region.
+> +    ///
+> +    /// Returns an error if the mapping is not live anymore, if a `T` do=
+es not fit within the
+> +    /// region, or if the region is not properly aligned for `T`.
+> +    pub(crate) fn view<T>(&self) -> Result<Mmio<'_, T>> {
+> +        // The mapping covers exactly the region, so this also checks th=
+at the `T` fits within it.
+> +        self.access()?.view(0)
+> +    }
+> +
+> +    /// Unmap while retaining the mapping and its backing storage on fai=
+lure.
+> +    ///
+> +    /// The first error is retained; later calls do not retry the operat=
+ion.
+> +    pub(crate) fn unmap(&mut self) -> Result {
+> +        if let Some(error) =3D self.unmap_error {
+> +            return Err(error);
+> +        }
 
+So, this checks whether unmap() is called although it has been unmapped
+already...
+
+> +        let result =3D self.access.unmap(&mut self.mm.lock());
+> +        if let Err(error) =3D result {
+> +            self.unmap_error =3D Some(error);
+> +        }
+
+...and here the internal option is set, which also the below destructor nee=
+ds to
+distinguish between the two states 'mapped' and 'unmapped'.
+
+This is much better reflected by having separate types.
+
+> +        result
+> +    }
+> +}
+> +
+> +impl Drop for BarMapping<'_, '_, '_> {
+> +    /// Drop unmaps the region and may sleep. Call [`Self::unmap`] to ob=
+serve errors;
+> +    /// on failure the owner must retain this object until device teardo=
+wn.
+> +    fn drop(&mut self) {
+> +        if self.unmap_error.is_some() {
+> +            return;
+> +        }
+> +        if let Err(error) =3D self.unmap() {
+> +            kernel::pr_err!("failed to unmap BAR1 region: {:?}\n", error=
+);
+> +        }
+> +    }
+> +}
+> +
