@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.28
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796401521;
-	b=zOLVMpSxyGRqQVDRZGFM1KlJqrtg9MEmwukuG8ylSEAocgmGfz9M1CvUItdctP1JDS67
-	 aqC0xtVaZlIOYy0sOjUHyj7D2WHSwOCCPaVwxH2TkVFF9l829AElxPGH3vfsTK1YVxUVh
-	 qCysZj0Ggok83J4dA0v2pniXYYay9YwCJZNLyQKpxXKL8dUBb2DYdc9V99ANjgKERXXdR
-	 +PpevkE/DivifOOGYLqg59I2v+OS8YutTkZI0Qx3qdOMTsaX+4rP2/81jddB46qRtnhC2
-	 DZh+PzU2uu/QUM+OFU5nSXTjg/x8emcNec3fN03hie16aQ5mm0UQCDPAhjt2uNOwCLg==
+	t=1796401973;
+	b=vzARm53gpFF6DHwGN4nxVts/NvttNq10lApdQ3d+o7iE3raj16cxkFLGReNMiIO9Vuwz
+	 vmJJf3VD57u81Fh0PJZaVwCxtSgjMEaYZfVmj5vdYrs/D/DGaKj6TFdmIG7AsBlwop4CR
+	 T9uNIzpmOG6PyaI+xRVrVTmRYZiCiTK4Cue3ECS5EuLHwsnPIewFvtxd2SV8IhDNsSQ4V
+	 tBXCy0FJgqfqb/Gw+cfxstrdqVU3T8qf435gs/DxA4ZAyJdv1DYY8xh0KHWKFXXAPOd0O
+	 3y6RfhAffFQSLte5zbxBgbdniZP1nznGPD9lLZ1rgl/vBE8Iy/RgoQO1MDDmgBCvOoQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401521;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401973;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -24,75 +24,85 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=grKekqH00oSvhpeQWkKMyKbqL7us4U8+JzMSR0gNoX4=;
-	b=HTWPL86OMe/+il8xrxMpE9zUE22ckVISsrcTn6Z14HUzXDTxJumn1GZdLEN3HBdOwHjp
-	 SrJFXwJItePmDCW7IL7IsiK5WiSJVBlB1GGLdq007nAUxaSVkJAomvHj0EwpVNYw4maoo
-	 9ofJXeTa3iHZU25lwUP/0zZXlQ5wccWRiOUnRCtPagvo/ByMf+qhialvRJkcHAjiMmewr
-	 stm58Pa25vCCK/OB87UriwUwB6F5qwA2U5SjFhr2OQZ/gJZkoj1rSpAILa7OZjnpzudTF
-	 /8zs7YK+Fsxl9JtwjcTMIIVt9M8h90DGsRKh2Mqc/Brp3rH9FtHMNRH2fp5nHawncxQ==
+	bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+	b=yfIT12fn7+5yZU48xm2/a0qF7JAFv5Oc6tDTdEpU5JiFXS1SWjiWZRJn8QXDXUCDM78Z
+	 HLQhu8Hy53zsNMzBJqXh1usUsH4gvFiO0U0hxqY7muGJKNzyVPyG9k31GPfyFUME/mJhA
+	 6aKg5MRfpS0JrWeH+Yc157cEE96YpKX9XbttfnegUTZ3NKiwFHg7AE/DPgoSb2g+RFqlb
+	 MFPWllyBtbtOSZVEcCwpWKDk3SbpbOJd1c/XJLGoc7Q7LhvGH65FQdPNlaCyPfRpDq0Q1
+	 3aXAL1lJsLv/S4/1NnyD055e60ItaCXppQCFWuafIIKQ0ATKSA/fKClYrFCaV9Trn8A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nokia.com;
-	spf=fail smtp.mailfrom=nokia.com;
-	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b="eVIGc/o7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.28
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012028.outbound.protection.outlook.com [52.101.43.28])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VMq6E29E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.7
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010007.outbound.protection.outlook.com [52.101.201.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B1D606A322;
-	Fri,  4 Dec 2026 16:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B1D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA218606A322;
+	Fri,  4 Dec 2026 16:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA218606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=eVIGc/o7
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VMq6E29E
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=q+Gvw+u5iaIRtUsmNgMS1pwo4vWXL48aqXDj5N4SNgFSJKtOs8gzQjcNZMaArlHcg2HI8bAH9AOfskW64Vs4XLsAMEV/pepaBMxE04ZwUR7hRhL/t66IwqPTVT75hY5AnxGmxaWWTpan46MjmTYu37TGgd6CxPrLurieIa5vcRpyOsh/QQKrSx4FOz+jMB0HYZz9aI7VjCWdtktuN7LOHMp7UFGPoCyiy81doW3BCJFTyLjEU+WPRIoUCizqwbyO+OJcNmtQwo2GBEZdnr8nwzTW1H+/IjBeG2wu9C99jeCBA7tD/ShKsOAYGPpxcU3wAwzlEOWVSB42GVBdIp8TpA==
+ b=BKulboVZesX1yVtO2UKLU0yfLSOU49KLepowOIlKskb4JqIhEIGwYlsDQuOEoO6p30gBkocRODyZvil43IIKRzwp7P5TXgpaxWBpKqGUiDvItF8BhZ9KCbu0N35EmJCrbnhy6omoDwyFs0BdMZNo/fkhGkIr9yWlDTMS6MQ0mwuz7DmyXyMnruIzl3U6B7UGBbKooExIojPzPzWxM0DxtXmK046lLMqrl39703PzU8M+ct2qQjjFhBxynnTZa9xXppNAaD2kFvSBuyyUyO9oyBZHnTTtwoVULp78pmmdVwfDYSyh0u/G82dGA8Xpp7brXrbtNFHVzIO3+qmtO8aRnA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=grKekqH00oSvhpeQWkKMyKbqL7us4U8+JzMSR0gNoX4=;
- b=wETk//zCTCL0GYO+6fztx10oGUHFkGGi2+j7l3j146MA3DAWPa91xwgR8DWccv40hIfOB0BaWoyTDtdnM6Y/oxbOhn2yBksL2dJ7OF2pwrwdcqg2zej4pROuOrBzOJvH3OLM98fRMz/AS6XVSmcAN6jZRF4XiNIa6HVG8rVCim5eBoB3EffuBKO/CTzkRwKUPIqAc9g6RKngM9dCcPGXpMaHmn6cMdM1dKagk+ihnySYeFu1NO4VEFZ/SUC+axn7QDKAIRQVtsED5RMr5uUgz2jHQUEWvO0CmKdCVvKyCQXShKyXKQ5qvrarVIgm0OJH5ywxjChf3q8ZGtZO4l0EMQ==
+ bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+ b=Cz46KeA8XET7RszWCZc5oXwVj50rh5rggTqXtK9SEnjVQvCi75V3t7KShmy/I8FLsBGuP2Tzh/UOxwaG9F9uS42xbKO3QrNnzpzu64JphWU3+0XQB7ziuZqv3dEOTSs4cl4LKvUguAu2h0LR0j7YUHhkMVGv86yeK5JWJAbeDSeowl+x2QES+USL6AiFOJM0l1gTV5TBU87uxDHuxyJsZQyrxfhJ5Kc+HVCaBGfSZpi6KSmpxdNJ/USb5pRANqFG3XC395Mr0HjVnfdeOJy2zOsEtffup5M7Zzsy8qkbld/TEVf4IlQ0zfwg9YIqj+eEKPApC0Z+34K44CTONfizYA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
- dkim=pass header.d=nokia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
- s=selector1;
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=grKekqH00oSvhpeQWkKMyKbqL7us4U8+JzMSR0gNoX4=;
- b=eVIGc/o7VNr68oK0xaYJU1600RBEMim3V0UvyW7XvZhz38HCyS+akkrf53wSNPmlP9agWltePb/CiDwzNZCiH6Cfnq5VkCVmIz2lYZXPp3B3oSo/qWDOil3SPSLAG6A9HRCp2L/Mn8yVRxD1mJBjSnmsJ88wJoNWFivWKcgVCHT1hGrtgKLsw4mRc5PpLTucU8HRbatEu5kQ4aHDjtKCwMvA8QBdaP2Q+Sji418ryTMgU+iQTPn3DMbvzBa7Ej1PQfrrqzSQ/nxZt76GG+oJrllMFO+f72gD7sK6RD3nFVLqUvwQ4CglbbYokf4+pLroqqeS92R5GzKqhABlDJWzSQ==
+ bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+ b=VMq6E29E9jpppaTeVyrEDxnmPGz2a6Q5H3UeXZMRPFnhANAGxTEzHsgV6G5BYEwblg+in+eYOZtzf7D9aKk1p7LjlBr7nkTBbBmIUlB/0Ts1FNlGs19tpI6mdTwOw+/2Roj3QSAsbDjWIiHZ+QzFJqF5xoFrpIkRTbNHRyTpEP+Zwyd7oGA/GDs3HkoVkvFwxNFNrFQsfzoStnJ07kWe20eOiWLOziqG1mHRtjLVWTz8cKrZEEciidSPXKmEoytY3gBnLv2+xWqbOvANXv58Ev0MLpAoZRgxqMUaIbOz2Ya/DiqxDEeD/h2Q8AJpUBOSTJ8yYbG4CDycDxILLOIP9g==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nokia.com;
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
- by LV3PR08MB8863.namprd08.prod.outlook.com (2603:10b6:408:19e::6) with
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
+ by IA1PR12MB6212.namprd12.prod.outlook.com (2603:10b6:208:3e4::7) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 16:25:16 +0000
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 16:25:15 +0000
-From: Anthony Pighin <anthony.pighin@nokia.com>
-To: Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Mario Limonciello <superm1@kernel.org>,
-	David Laight <david.laight.linux@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] x86/PCI: Work around AMD erratum #1146 on Family 17h root ports
-Date: Fri,  4 Dec 2026 11:25:12 -0500
-Message-ID: <20261204162512.2350887-1-anthony.pighin@nokia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204160204.GA1054818@yaz-khff2.amd.com>
-References: <20261203145647.707695-1-anthony.pighin@nokia.com> <20261203145647.707695-2-anthony.pighin@nokia.com> <20261204160204.GA1054818@yaz-khff2.amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CH0P223CA0002.NAMP223.PROD.OUTLOOK.COM
- (2603:10b6:610:116::21) To BN0PR08MB6951.namprd08.prod.outlook.com
- (2603:10b6:408:128::14)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 16:32:48 +0000
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 16:32:47 +0000
+Message-ID: <acc245fb-6fcf-4222-a30a-557a3d6601bc@nvidia.com>
+Date: Fri, 4 Dec 2026 11:32:41 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 05/34] gpu: nova-core: gsp: decode the FIFO engine
+ table
+To: Alok Kumar <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
+ boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com,
+ lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+ tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com,
+ apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com,
+ cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com,
+ aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
+ linux-kernel@vger.kernel.org, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com,
+ kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Content-Language: en-US
+From: Simon Song <xinmengs@nvidia.com>
+In-Reply-To: <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MN0PR03CA0017.namprd03.prod.outlook.com
+ (2603:10b6:208:52f::11) To CY5PR12MB6549.namprd12.prod.outlook.com
+ (2603:10b6:930:43::6)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -103,107 +113,188 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|LV3PR08MB8863:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0bf59705-8e9f-4476-8299-08df52232d67
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|IA1PR12MB6212:EE_
+X-MS-Office365-Filtering-Correlation-Id: 129f5505-2895-4153-dacb-08df52243aeb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|22082099003|18002099003|10067099003|56012099006|261022113327099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261022075727099003|261026140227099003|261102123227099003|4143699003|11063799006|6133799003;
+	BCL:0;ARA:13230040|1800799024|376014|366016|7416014|23010399003|3023799007|4143699003|18002099003|22082099003|11063799006|56012099006|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261021135927099003|261009223027099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	jXY0aEvpVVnsGWukcjsN/bn7ufv4NEFdwrvTHpJhOiqcrZgkTHtAWW1981d2b+YK7Q2rLZ4w4npfifnQXkqDlpi5CiODXLpbOlJuQRFKr9d14g1m7JEmSfSll5fwxEtwqXEvytELLRgdaYkXPcPKyBmAVUNLMnct0b4TTcLQAXe3aIbO89l+D5oGVzil5IOof2rL3kR2zb9RbJceDtSmNrN3aQ7PFO4lgePj683dDQRF5FVABm3w7ziVvs/Yzrr0g7mKi6pXENr71hRFtB61nmtWyoDovbsQeyQXfBsBvNyQZY+FcimsMPZMYJeNn5jJMm+Bx9+GX3ao2BWjrT4ylndP05plCZvFRuaiLOIbMZNd8AG+mpvUycSTOUYnWOASaTMkIuvTOGL7HSejZhImheuvAY4KUV/Von9uYI+I3qb3db3h6NeM997z3OWlKAKifaJbGYNwHwBzci0J/gPFU1rwmZ0Wifqnqg8nciK8LmBf04wEqYU9GRAJWH0heQlYOEri969rsDwWEIP5gkk35IK0o9y0PynZXsqK1QD/VkKmDShmBTLF3KnvFftjU82JikrzG5KmjUmn2cZr76fjJsiRAYexJ2/ETdEUPPvb49X2/PFmRBHWi52vu79Abk7d
+	WzgCyPjFljbnHNuY6P132/Mao65TI2k3LuHkhSY/K1J4YiSAlscASjNf2YT/3c6KASo874i9iz8F2uHCTkftlOcB11hqqi0IKN9YOkn0hzRkwtDb0xrtJTevm8K0XEtokHcQsWpfjYcwvDO1SL8y/PVl4wBd99zV2wMxrl6simwxekKKzjX4XifWq3FG6GaYxUMcoXzZZCG+zxuaXFmxxSF/OkuIXgiKgkyqAypDt33UhDie8kyCfzIBOKxcrtnKZBY9p0wDvfxiaQY/3VBhV0+SSVmiyqEY9WtxrvULAusT395jm2cYAnSghTbzWHNsh+FaGnoLFQM1N8o/kGuteXJ0zZI/dEFihmJRLCA3YaQWKel/zf3Pv/DRVczRIzXccMOGJNCnzMCWj/gvSRrkhYVpuNMt/87SfwvyLAVMDnfKH9msoK5lBvyvQymutNNXkgboEC9oyCKDTyvoXigmCfk2cebjmLh1L7r8upjolEty0/mfzHBtuXnJsdDiLQto6AXY/L+gWv0kJZexw/J90I2LtleweTruv/L9+/lUHQksZ4eUhmfgdKPXl8Wr3olncKZypPJxKup20pZ3Pddh6DqjIjPIjNqB9GaVkR+J+ltYegqWFdpveKcFbOBWbPvD078mNLsg6YVARc3HFbIks1O82ycWn1GdSHLTe7KqiBE=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261022113327099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022075727099003)(261026140227099003)(261102123227099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6549.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(7416014)(23010399003)(3023799007)(4143699003)(18002099003)(22082099003)(11063799006)(56012099006)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261021135927099003)(261009223027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?QBGF8Ny35mtyxrl05iH8CKXN1JbqXrMp/+owmmNLKDy9xSyNBwJiZE+arfYf?=
- =?us-ascii?Q?/fr845SHZIKTmb+PKnQ+fHCW27zgMlYKaqfElC6WbFCXmCd/6zUyOKHJAtpB?=
- =?us-ascii?Q?8abidi/CVnlUjZf59Ln5VP8BXnf0Rl96Q2tTHZx4hLxP6vHu8YsU27i+8aB6?=
- =?us-ascii?Q?otFZhyQMnQqwtty0VMZi++IPAsmKv5yt3cF3pa6Vn/kK9YjQUCxWLjgEmPBj?=
- =?us-ascii?Q?dVeyhOdTPLGcgec8jA5UThWvbWbTAzYzFozLTaDp/WvT/b6PG2RdeRy3lMZj?=
- =?us-ascii?Q?w/sgTthhc/NKXrbkO3p1fD38gSjqnnOwSH8LXGaVSwI5pd2Nd2FFG4cp6SMV?=
- =?us-ascii?Q?i/T0g8kkITz+7M5eK7YH1DJxqAr088q0GJG+KPU1CRPaZ+I9lJdBxGaUhYMo?=
- =?us-ascii?Q?GKNnFfSmqiB4GmU8hSPLrDrYlcTY/xLgYtRHIlDYkq9bF0ELwd2PuPUUWV5c?=
- =?us-ascii?Q?915pQFzL5AcGPka88Rgh79WFc/NNO46DIUgN2cHk4V3NZFgkI2mUvEBodvaq?=
- =?us-ascii?Q?3LC5aZEUE75ZjTpVKwYHUVXJWmYyT6m4RxvhWqcrAl0xTJprcqZLmbLMyasG?=
- =?us-ascii?Q?yZE/f/KqGYYwITGOsLMJFIdkjDjMN4t1LQp2wu/ty5r02NXYaYSAIrdes4k6?=
- =?us-ascii?Q?MTWraexj1ubPw3XSweleux6vdYqV+N1hcM/KOZgknYaJ7C/LmFYujLJW2Cf6?=
- =?us-ascii?Q?7zqg0/RiHc/xVlKqmbOBSERRqK4YCFip/ab9Fuk/SF3Xrm339tHSKOcaCnHp?=
- =?us-ascii?Q?85p1ZTk3Q0aBQA+Ljuoamjipn1TlDXpAlm/4fCQxNUKwRwaC/6RTEoe8cH7R?=
- =?us-ascii?Q?gjE1gI9RlYBKhyesyUktWi6zUJI3gV8Ds+sJf4ConrWLo3T//zIny32mhsFH?=
- =?us-ascii?Q?91Pmvusbjzml2o0Tgz+6MHLuRAnyE7Htkjp/3TUPB0fo9HTM1icbYzUIZco4?=
- =?us-ascii?Q?EDW38c/yA2kpOJsT6mCpLhninqlKRY2FztxIBYCz/FIZRxdOUzoIgAT7OuVx?=
- =?us-ascii?Q?cTFvbHFmvCwbmcjBoPN5NXHkGSnDQiMjYrwCd6k+jicpx9G6nByrh7H157w9?=
- =?us-ascii?Q?7qQZl/sONZWZ/ojDEGdmHuf5SPEWSk9q5AAA2X/nlFqXu+5b/47X0bU4pHcx?=
- =?us-ascii?Q?boDz0wN13SpdkxJn775QT8uiQeTUxRLSMEP7i2DSO3qJtwlWcDsWiCvV8F9G?=
- =?us-ascii?Q?JKLqhIYL0hIuwfgd+Fghi551CP0pPoGEGRtoSj/Dnfa8UwLTNVzL/U66A2M9?=
- =?us-ascii?Q?wInlvpngHTRTB7WffThT4wCT8bgBZyzJzlDHX5FwyYb2kIZm5QoX+Y3zG9d/?=
- =?us-ascii?Q?94ki6kYd91JH+SVwx8tX0uXN5y5BPHCNbM1jQ+MHbWA1O1/m6H6bNg5APEdB?=
- =?us-ascii?Q?RNPFVzz1LD5rsGLNrYKGWquZXNBqQdJu8NhM2SpDea+v+MBAsU6oP+LKKPb/?=
- =?us-ascii?Q?6rTbEuWWA1RrlINw+jBZDvM4kKNXXI/GXOT7YoQo5QlO7IC0PdrrKE3u9UmA?=
- =?us-ascii?Q?rAACQ9hnBlFo5FF9+7CLhm73M5bfGoeGFz171KlgN3yk82jYCritZwHlWvUl?=
- =?us-ascii?Q?nyfZoq5KKUY14EGb9VmJUe/a9JiUEttIFbLEkTLDvW4+uslU45i+RFnfpE4a?=
- =?us-ascii?Q?cRMfhDNDt9vqQgEnR9wmO8a4TIyAFO8tf/rGPVy2yYfCf/WbBdBnPZGZsPMO?=
- =?us-ascii?Q?PIFq+ERbv6Xzn/Ir0sNkqyeRTEXaXVQPcontQIJ4JLDOh1vKitf8XG8+Q02s?=
- =?us-ascii?Q?Pf0Jetfx7g=3D=3D?=
-X-OriginatorOrg: nokia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0bf59705-8e9f-4476-8299-08df52232d67
-X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+	=?utf-8?B?VU9OL2wxQzN2djYvZ1k4a3lNd3R3SmxOaFBwSEtabk12OXdSbFkvVHVQUStP?=
+ =?utf-8?B?c0RrZlVETkhCK205cURMaFhCVFZqMXNhWWl1WTBZN2hOaTNGbE0vNVRONUdQ?=
+ =?utf-8?B?N0xYcmF6NjAvT3NHSnpEVk9MOC9BRmNYTWh4YytxN3h1TGRYQXJmRnpRY0Jh?=
+ =?utf-8?B?VXpEZmljYm4xMmJnM04vd1V1M09TSWJ0RVd4YzVLTDAxaVVLYndDY3FlYU0z?=
+ =?utf-8?B?WTNuVHZEQ240b3FDSzBRbWdkcXZYZlEzQWFZcWpzZzh6b1hKRm5MUUtQYVgx?=
+ =?utf-8?B?Mk0vZ3BmSFRqV3BVcFhqVUdOMWlHWUQxQ2J5TjBzYVFwQVJXd2ZUL1dOV0Ix?=
+ =?utf-8?B?THJmekdSWjNYYm5qQ0o2anRXOWJqczByMDdoRmZKRlllN3hERHdBWHY2Ym1J?=
+ =?utf-8?B?cUNUbXRWZjRHZzBGRzB5TEliWitsTGk3aklRaUtTMVh3eWpEcUNUOFBnZ1cx?=
+ =?utf-8?B?QUgveTQ1WUpXYmxRQ3daREszSS80MUZtOHNHeFdyQnpFQnUxT0psRmdIVjZI?=
+ =?utf-8?B?cWpzQlhrL05VR3VFMC9GdzRhaElhVXBqVnJBVzNZaUVlQ0J0cHlaaXhGakVX?=
+ =?utf-8?B?QUdjUExPUDVKWHp6aG9LdXFZVEZSdHV0UCszcVZxQlFMbmdHRU5LbDRRUU1O?=
+ =?utf-8?B?bFY3dTJnK0ZpazkzZlNEZjhnMmJTdnlNc0VtZWcwWlhCdVY4a0tVS2VqbjE0?=
+ =?utf-8?B?WVJhVTQ0RDdraDROazV2SUlIdW5nRmYzQk51TXZHSHBrZjU2WTluRnhCUlo1?=
+ =?utf-8?B?d1hUNFR5ZlN6OE9RQUpYMW9kcEFGcERWU3lXTktNOXNrY2FMVVNVVHYzNmtu?=
+ =?utf-8?B?M2dIeVpHd2FvcDZ1dllWamJqbEZIS2hCYWRBbXhkZ2UvWndwemwwMWJLUlY3?=
+ =?utf-8?B?d1hmMG1UQ1dhYXB1ZXpMMlMralV4VUZUMEw4R0wxY3VjVjlyM2xsR2NmSW9z?=
+ =?utf-8?B?TmNiTVkyOXpNenhpR2xpdTVNc2J3RURPRXdTVmxRYlZDbDA1ZmJkeGtBYWNO?=
+ =?utf-8?B?Wk1seFQydmViWlJCY0hrZVF2WElVMjRUbzZKQ25RWEtuNGVZRGJkVG9vV24x?=
+ =?utf-8?B?bURhL2VlWHo2T0tLM2U4WG1TR2srOTJDU2Z4SkVscEhRaGFsTlN4dmwxajBW?=
+ =?utf-8?B?OHpoVGplenpMV0ZMZ3cyM0Jla3lZNGU4VHZHWW41eEdqQlBMay91bEFRelNJ?=
+ =?utf-8?B?TGV5a3ZUVi9aeEdnWTFzNysya1MwckdyL1hBYVRWdmdIUGxiZDBLTnd6YzJp?=
+ =?utf-8?B?SlFXUzhjQXpRczFXazdpdFY3RkwrWDlsejN1MjB2VXpuaEpNMlJEaVJ3SjBQ?=
+ =?utf-8?B?bkZTblR5NnUvRkxya2dSK2h0Tzg4UTVha2xCZTZPTzNYWEltY0Jvb3ozeXFF?=
+ =?utf-8?B?UnVmZ2F0Uk03bEhjNE5QTWRxT0xYdlJNVDUvYW1lZ1puVFJtR0ltQ29VSWhQ?=
+ =?utf-8?B?aHRTRUtZUkttbUp6eXlUZ29YQ2o1OXpaL1N2N21CYmVlRE5hbGpYQjkrV3k4?=
+ =?utf-8?B?ZTV2L0p3eXZ4Y2NqUXNyaStUOFVHVXEycFRFMmRRR2s0dVdzNllHTHFnWGdD?=
+ =?utf-8?B?MlpRMHc3VGZDMXVuNjZYTVJFVGJZaU5GdGtkUzRiN3VhcjRUNzIrVEhxKy8v?=
+ =?utf-8?B?S2RnRDJDYU1mWThON29YTVRvcjVyQ1J5Zk1teVV2Q1lBMUIxbHJ2b2cxOXRQ?=
+ =?utf-8?B?c0puUWtpUmtsOUhKMlJEU08rMDQwa1JHY3RkeW1VOHJmQ3dRTXppTlArVXAz?=
+ =?utf-8?B?MXFLa2I5K1Y0cXRxbGRHaXMwVjBKL1ZJc1ZYbytzQ1N3em11bC9sQUQzVWdJ?=
+ =?utf-8?B?c2xiak9PZEdmVlJyWENNcnRpaGZsQ3VlTGM3T21sK29iNHFRZkZ2ZURFRXND?=
+ =?utf-8?B?dGZ5V25qTmNpYVRVRy9RWkJ1YVZXRjNqbDJ5Z0lOM0RiNVFJVHNHYnZFdXJE?=
+ =?utf-8?B?YjRubXJxZTNKZXNEaUhRdFNKMWJqZDJINUQ3TmpWRWVsYU9Ra1NXRXV1Q255?=
+ =?utf-8?B?WU9ITjlZRWRRcjRIWXBQditWVm9Hc0MzS3ZhRExzZEJzRTlWcStzNnNxbkVO?=
+ =?utf-8?B?MlBVc0pFcXRaTThCMEpjV1paMkNLbzJJUU1RU01FSmRENWNseHB5UFdkeGtu?=
+ =?utf-8?B?aG5jWmFuWjRLMUtHMWhnTU1jOGVjc0tzenZNaUxlNEZRTEc3V3hWQUtHMFZR?=
+ =?utf-8?B?ZXJvNjhTbXQ1KysrOXZhbGR6eHVocjN3OEozOFprMmJKNU9NYlJiZzI2bDhz?=
+ =?utf-8?B?QmkyNTQ3ajlOcUd5N1F2QzFUNnFQdTUrMzhNOVJ5ZmRvblUybmdXSWJrekQ1?=
+ =?utf-8?B?RFJRaEZWOE8zL1FCOWtxN21oKzYwbnBLd1l3NGRPNmQyYmhsQll5dz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 129f5505-2895-4153-dacb-08df52243aeb
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:25:15.0782
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:32:47.2934
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tQphAJykiBFCmlLhxZg8nJy0JZEploh/fiHue6F7PcIwMnSrKdGaadgkXnxBjuRkWCDUeg8Eh9aQSkleUfOoHSNX69mFPrJlKbzJbEThPTs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR08MB8863
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZiEMzZDcdJozL+lpwmJMife6XmPGCSHH/5i67V4yjh30LS9gcdR7fykcvxxPs2j2Jefr45/iYvaFHgsbf64StA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6212
 
-On Fri, Dec 04, 2026 at 11:02:04AM -0500, Yazen Ghannam wrote:
-> On Thu, Dec 03, 2026 at 09:56:46AM -0500, Anthony Pighin wrote:
-> > With the register at zero, a config read to a root port whose link is
-> > down (e.g. after Link Disable or during an endpoint reset) completes
-> > with an RP PIO error that is escalated even when all RP PIO errors are
-> > masked. When that coincides with MMIO to an endpoint behind another root
->
-> "...even when...masked"
->
-> This refers to "RP PIO Mask Register", correct? Can you please share the
-> value from your system?
->
-> I'm trying to reproduce this behavior, and so far the masking prevents
-> escalation.
->
-> So I just want to make sure the commit message is accurate.
+On 12/2/2026 3:28 AM, Alok Kumar wrote:
+[...]
+>  // Decode:
+>  
+> +const MAX_FIFO_ENGINES: usize = 256;
+> +
+> +/// Bit mask for `NVGMC_SC_ENGINE_FLAGS_IS_HOST_DRIVEN`.
+> +const ENGINE_FLAGS_IS_HOST_DRIVEN: u32 = 1 << 0;
+> +
+> +/// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
+> +///
+> +/// # Invariants
+> +///
+> +/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
+> +#[derive(Copy, Clone)]
+> +pub(crate) struct FifoEngineList {
+> +    gmc_ids: [u32; MAX_FIFO_ENGINES],
+> +    count: usize,
+> +}
 
-Yes. On my system, firmware leaves the RP PIO Mask at 0x00070707 and
-Severity at 0 on all root ports, and the kernel does not write them.
-With the mask unchanged, the reproducer survived 120 seconds with
-SysError at 0x00070707. Setting SysError back to 0 at runtime gave a
-sync flood within seconds (IOHC SYNCFLOOD_STATUS 0x100).
+with MAX_FIFO_ENGINES increased to 256, and FifoEngineList implemented with Copy, it could overflow the stack,
+could we consider moving this to heap, similar to what's done in openRM?
 
-The trigger is narrow, which may be why you don't see it. Config reads
-(about 20 per second is enough) to a device behind a root port with Link
-Disable set complete with Cfg CTO. They only cause the sync flood while a
-tight MMIO read loop runs to an endpoint behind another root port of the
-same PCIe controller (an I210 in my case). Config reads alone, slow MMIO,
-MMIO to on-die devices, or an endpoint on another controller do not fail.
+something like this:
 
-This first appeared after commit 4d909bf1a53e ("PCI: Refactor extended
-capability search into PCI_FIND_NEXT_EXT_CAP()"). Its extended capability
-walk no longer skips disconnected devices, so every walk after an
-endpoint reset issues hundreds of config reads behind the down link.
-The fix for that [1] is still pending. It removes the burst, but not
-the underlying exposure that this patch addresses.
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -331,19 +331,21 @@
+ /// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
+ ///
+-/// # Invariants
+-///
+-/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
+-#[derive(Copy, Clone)]
++/// The IDs are kept on the heap, so that the list can be moved without copying them.
+ pub(crate) struct FifoEngineList {
+-    gmc_ids: [u32; MAX_FIFO_ENGINES],
+-    count: usize,
++    gmc_ids: KVec<u32>,
+ }
 
-You're right that "escalated" is my inference from the sync flood. I
-don't observe the System Error itself. If a v4 is needed, I can reword
-it to what I observed.
+ impl FifoEngineList {
+     pub(crate) fn gmc_ids(&self) -> &[u32] {
+-        // PANIC: The type invariant bounds `count` by the array capacity.
+-        &self.gmc_ids[..self.count]
++        &self.gmc_ids
++    }
++
++    /// Returns a copy of the list.
++    pub(crate) fn try_clone(&self) -> Result<Self> {
++        let mut gmc_ids = KVec::with_capacity(self.gmc_ids.len(), GFP_KERNEL)?;
++        gmc_ids.extend_from_slice(&self.gmc_ids, GFP_KERNEL)?;
++        Ok(Self { gmc_ids })
+     }
+ }
+@@ -450,12 +452,8 @@
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+-        // INVARIANT: The list starts empty and appends at most one ID per supported input slot.
+-        let mut fifo_engine_list = FifoEngineList {
+-            gmc_ids: [0; MAX_FIFO_ENGINES],
+-            count: 0,
+-        };
++    pub(crate) fn fifo_engine_list(&self) -> Result<FifoEngineList> {
++        let mut gmc_ids = KVec::new();
+         for (&gmc_id, &flags) in self
+             .fifo_engine_gmc_ids
+             .iter()
+@@ -463,13 +461,10 @@
+             if flags & ENGINE_FLAGS_IS_HOST_DRIVEN != 0 {
+-                // PANIC: At most one slot is filled per input, and the input has at most
+-                // MAX_FIFO_ENGINES entries, so the next retained ID always fits.
+-                fifo_engine_list.gmc_ids[fifo_engine_list.count] = gmc_id;
+-                fifo_engine_list.count += 1;
++                gmc_ids.push(gmc_id, GFP_KERNEL)?;
+             }
+         }
+-        fifo_engine_list
++        Ok(FifoEngineList { gmc_ids })
+     }
 
-> Question for the maintainers: should these details be left to the commit
-> message rather than code comments?
+--- a/drivers/gpu/nova-core/gsp/commands.rs
++++ b/drivers/gpu/nova-core/gsp/commands.rs
+@@ -70,8 +70,8 @@
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+-        self.fifo_engine_list
++    pub(crate) fn fifo_engine_list(&self) -> &FifoEngineList {
++        &self.fifo_engine_list
+     }
 
-Fine with me to reduce the comment to the erratum reference if Bjorn
-prefers.
+--- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -172,7 +172,7 @@
+-            fifo_engine_list: reply.fifo_engine_list(),
++            fifo_engine_list: reply.fifo_engine_list()?,
 
-Anthony
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -164,10 +164,10 @@
+-    ) -> impl PinInit<Self> + use<'gpu> {
+-        let fifo_engine_list = info.fifo_engine_list();
++    ) -> Result<impl PinInit<Self> + use<'gpu>> {
++        let fifo_engine_list = info.fifo_engine_list().try_clone()?;
+         let vmmu_segment_size = info.vmmu_segment_size;
+-        pin_init!(Self {
++        Ok(pin_init!(Self {
+@@ -180,7 +180,7 @@
+                 fifo_engine_list,
+             }),
+-        })
++        }))
 
-[1] https://lore.kernel.org/r/20261019165159.1268120-1-anthony.pighin@nokia.com
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -634,7 +634,7 @@
+                             &gsp_resources.boot_result.static_info,
+                             TOTAL_CHANNELS,
+-                        ),
++                        )?,
+                         GFP_KERNEL,
+                                      
