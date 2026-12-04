@@ -1,105 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796405242;
-	b=LM2jlRes4FD6ogLgU79S1cJOxLAiuaCVORVjigqVc20RrS/5O0RHgzCPm4GSscMNMb0l
-	 6SWpr5qgQf56PQ8abC7yyl3o9hbS77WO4EtSQ4g6YDcK74ehR8/bAqcFycJy5c2nxGFi6
-	 2WgyKkFaM2eOm3GzuHx7NUPhahv+yD9vQAAml5aWaDd4VJ7tUBDa7OHiamgauGuTGHVZR
-	 SwvWs/Gia6qAoaLQx6olkS+/RW+QbYk9AURFL/CwAUKxEme9+z8rQRQibbGKUGJptWko5
-	 P82j9d6bfXEFB5p0qE/e+rOGE/JngCQajFZiszIi0P+ldAHVYddMLycuUipvGO8tF/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405242;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
-	b=JykXp21Lbav9BxtcNp1eV2DgkRJ3nK2sdgxlAHpm98ss6IllxchNI1VpaFXiA2KYaRUW
-	 egddXzBqRCl7ksOhOf1t33AMsUBKwW34BmeFCxDyww1fRNSQQCwe5a8hRklF06aZV/J5o
-	 B6jZ5mwIerWgYRHz1imLgBHgaL99B3pcv08hOOgCS3wAOPo2Xq/VZoZEVZ+10Ki+uk/vr
-	 Eushif6qf3WIJYUhh/3iO+0pnpd4n9X+234f1SbNOPxhcXPpI5m6+nwhtQcBieC0PTWPt
-	 pKRl0fQnEIeYbHc+AMqDipuu9lsLCZgg7D60JCjdQ+39wOeTFbx5HZkcWAIgU9g1AsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxurMEwx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.2
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011002.outbound.protection.outlook.com [40.107.130.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796406030;
+	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
+	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
+	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
+	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
+	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
+	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
+	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
+	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
+	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
+	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5F1606A322;
-	Fri,  4 Dec 2026 17:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5F1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
+	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxurMEwx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hrB8BWvWWbXUiWKXwBJQXCLxOXzmqsu9DT9gLL4cHqRX/3Am6tCvgUyyBZyTF+vGyjkVv1ITWI4kgiBUct5yU5vd5nWfJ/cr74ZQu9eHhw+wFPg5ubhXzm+2JxycWYepuRS9dwXEO5sI7garz2NXzlIy8XUNfk7xlm8DBUaWLxeqiA4MEOTpLwaxp3QfuYJ2Kdrhyyxnr+RZenSh9yOdijsrX1rxwyidC7e81l4oiCxJ1UZsnby1VY1LWDnEqRM7H0l0cop/QYdLh73e07SlZrm4cZt6VhWYLVTclMmDLifcjjNBM+XESE+ZHwFe+doDUIiNvLWU5mEmefmV7SM4uw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
- b=n5ZTwUQSPKP/yHmKSydlctNVnfGBriQIvohljEtCZlRMisv+FG/wxbiiUPPKn18QxrdTmmoI4AEmGh/dctK5aDClN453t75HUmn3HIOM/Qvx7PSD5NeBN9vaDpNB3Pe7c0w7wejYkN+kGiNDvlfOhA1xeFpzeaL7vWIOeIXztDAjiTIV1JfZuCpV2XhsCz/JCkHr6vZaMJTcUKb1ddzqFno2V+V1htlH5BkjnWY+oshCwYnzgLN8/Erl1qW/9uCPl+U7xa39/iHBL4WP30OCgj/c3K2sZFb/usz0wW5dsAR3Mo+iZZtdQ4dZZi+WguCLEh0vnQ2nS0czS+hbsRUHOQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
- b=qxurMEwxJBIrR0CxjrR7syBLmTTmfcLS4vNa5O2TEamLiSTi7kFk4nR4a1T0RBOOKWCZe1SeX3mm8wUgUEV6yEaE6s+3WmkEknYFYlNOZ7kAd45uHXp6u3tt5JVKU/lSAPP9jojdO5O3p2JcMqJYZoZehkjnqmu99atRZzJOIiyc+y8tspkqIjmsWYspPMx+W+cyH/DLThEASfZIwJNuiO/WIR8rcab5DGT4VhlnBLo3ZVO/Jswskt4HdudwtHQvW5LGpZcqm1kuRh6kkQo4DivF9UaD7I32EkoUQwjHGTtnInpXIxKfVVOgLEu+EzOd1Uf7QDAVnLECAn7JotZmBw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB12210.eurprd04.prod.outlook.com (2603:10a6:800:335::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 17:27:15 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 17:27:15 +0000
-Date: Fri, 4 Dec 2026 11:27:02 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Bharat Kumar Gogada <bharat.kumar.gogada@xilinx.com>,
-	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@kernel.org>,
-	Hyun Kwon <hyun.kwon@xilinx.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Michal Simek <michal.simek@amd.com>, Rob Herring <robh@kernel.org>,
-	Sean Anderson <sean.anderson@linux.dev>,
-	LKML <linux-kernel@vger.kernel.org>,
-	kernel-janitors@vger.kernel.org,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Subject: Re: [PATCH v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
- nwl_pcie_probe()
-Message-ID: <axL35g4qQ5fUxGeO@SMW015318>
-References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
-X-ClientProxiedBy: PH8P221CA0060.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:349::9) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
+	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796406030;
+	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
+	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
+	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
+	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
+	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
+	 c12A3oehcgwOA==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -108,144 +48,148 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB12210:EE_
-X-MS-Office365-Filtering-Correlation-Id: a304176d-7efa-44c0-2fb5-08df522bd731
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|366016|376014|7416014|261102123227099003|261021121427099003|261021123027099003|11063799006|56012099006|10067099003|22082099003|18002099003|261009223027099003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	YDjD6wbux8s9Gna/YfvdQlW8I1bfirCTfIba7SvvTPWBrfPICKkZYgsWAskeZ4Ecl+/UF1RrDqxVkZgAIIaNncj0JJ8XOL2Cd7Lwch/WHWPs/qvpRtCKD7YJeo4UGFfd4oczWaHcKvNQseEEoaOUcidGd7xQn0eAhHWNgVv7m2BUch/iQCZf9O5NVKCWFjbbB+ISvIfZt0JuZogq+59Cqe9cLjeWsrwj5beENvFBVi5XxI49Wxh/rhNTi886FEl1+2zztdpNJXbmDBjOH/yL4gYAAWkGT0C2NQAA6Agaa189gI7RE2ZAcywJOXbtFWLUyCaiNvQdPsPywZzWcA98nnNe3y5oiQ9CQ5RL20xMLsf/Wxjj/iAMeydiTBCz2wm8QwAynG1GTwR33scq89Z5r5lOX4wuqnU+5CTShdSLr6xI7gos7KO8Clm63AEorHYQzLJ+hXlhVudeGuHDPtkeUkLDCwpBcspoq0drlXw+VJ305dCq/KAV/Hmke+aj+/rB+xxlzM1byuBFs3EnrxGkybeR2NkEQdgqh39fJY32oeViM0FWmkmqc3Fg7iz4GHIKTtLe7dGK5S8XR4dGVk236szuw9TsX6LBGoGCmtQPr2Bqz8n0+r7h9klEFZeG9lpIR2OQHjUWz0KFLZZzhfZiCuVWSKpvCQG4YYrhx3N7kJc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(366016)(376014)(7416014)(261102123227099003)(261021121427099003)(261021123027099003)(11063799006)(56012099006)(10067099003)(22082099003)(18002099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TXUwVWV2bG5tdDNsdWNsZzBxSC8zK3YvdEJPR2gzaWgvM09tZWZ6UHhYd0Mr?=
- =?utf-8?B?cm0yRnVYYUx1VHZERGEwQjROZ2ZDcXhhUDlFSUlKZGtGVWg4ZDB3NmJXUnpa?=
- =?utf-8?B?eTV2RmVadjg1OXRHNFAwT1dGOUg2YWJkZVJsY2xCM2NzTWtMOVJqc2p1VldS?=
- =?utf-8?B?Ukx3SGNiUWFNRnhCSmxIRFQvYW1Wa2YrbndNNUJHZTVLSHlWNWZXcWt1U0lM?=
- =?utf-8?B?NHpYOExZdzZBWGU5SWY0V1RHM0FrYlA5VHN1MGUvTGRTR1BsKzZLNDRKV01h?=
- =?utf-8?B?SnlzQmJndkJ3NnE0K3NoV01ZdlYySE1FV2JvY0p5bTViMVluRGt0dFJHUGZP?=
- =?utf-8?B?SlRxRCtzdVRrRVo3UUlvaGJXOUUxMXV3R25iK3ZuZTZHTnh6cU14S2xHRmMy?=
- =?utf-8?B?ZXE1KzUxMXI1ZEVJM0t3Wng4VE1Xa1JRaTJMU05wRTNNVVg1SE9SMEg2SEhL?=
- =?utf-8?B?dEsvRTZWZURpcjRERzBYcFArclFHRllYZ2duSEU1dlppU3M1d0dYd0s3dlQy?=
- =?utf-8?B?QnlHTXIwcWlWb0hUQ2pobkZSRXRTMWUwcWUzVktOWlFra2ZCRlBBaUNTYklG?=
- =?utf-8?B?aTVXaWo0c0FoUXdMYndIeTcyd3loRXZHd1huQVpPbnVtRUl4eFprNTNqSXls?=
- =?utf-8?B?blZzalcvWTI0eHVYa0lIQ1NERnc5V1ljOVVacWh3ZnFZdk0vN3V4S2hKTU43?=
- =?utf-8?B?dFE0a2d2cHJpZU9PYXFYM0orU2VtSFJzamdSSG40dVN4WjJrK0ppbWlDa0lF?=
- =?utf-8?B?TnIvb2taV1J3RUM2NTExU3VUaVVpUGk3bXhtWWl5YzN1c3BpMklYd0YzRnVJ?=
- =?utf-8?B?V3VXNWxjL2xqY0NRbUZRVnpaQWd1S2tocUE4T0ZqSXRLWG12RXZ2KzJqM3pz?=
- =?utf-8?B?U0pMOWNFWEN1TmZ0MkVJbTFEcXZPQ29JMjJoblhvWm9PVXRDVTRTamRtUFF0?=
- =?utf-8?B?bmJJVlJIb1M2RGk1bHJ5TXBkN3YveWdiVys3Z1Fvc2VmeXl2dmc3QlZFMUk4?=
- =?utf-8?B?QzF4MzBaSHgxNjh2T3lkbHV0aXN0d01RT01GYmsxbzB1cndrb1FFZVl0aitn?=
- =?utf-8?B?eCtSQllLQ2V0SmNFazk4SG5lZVVMMTJlbU1SOEtFbUMzVkhCakpmY3VYVnFh?=
- =?utf-8?B?d1dTRlhZREV0TWxYckNJSUJYZmJubGhsQjdVWW5GMVdhaSt1Q3h6S21Cd3VW?=
- =?utf-8?B?MHkxLzFCSEtKamRlQTZ3eHpHSHdMaU9GbTZwajh3SVpVYnVYQ1diL0JPanV4?=
- =?utf-8?B?b0h2aWdjbEZNTEhoaHhtYmpLVlUrenFRNTIzUkdDQ3NZTXdJZjhqTHFsTW9R?=
- =?utf-8?B?RWUxdjRKWVhpT2xvL3Z0VVc5UkJRYWNxaEhVYnI4N0RXRzZFWkRmU2ZlUTBq?=
- =?utf-8?B?djlETm5DK2tpelpZZDhORWh0ZjRKRVBvYWNUYUpubHRESXd2dk9OYXFWUDhs?=
- =?utf-8?B?OWlWQ0thcXBQSkFEeGJVOGFVWmFlNGg5ekZmNkpkUEIzMDhOS09VekhRaEIv?=
- =?utf-8?B?dGFTUHhHSmtwMEtaN3lKTWtUWFgrQUlwUXhUbWJoRW43a2VCS1JhK3NvR0pj?=
- =?utf-8?B?alEzakFvMGVJU24zZ3hvOTJIblVXTDRMWkZyYjc4SWZ4aDhPL2lmOWpvbEVL?=
- =?utf-8?B?ZS9mbDg4SDQyU25Ld0ZhSG9sMDVId3VzOVBCNTNReUhIT1Nsenp3a2RVNFNQ?=
- =?utf-8?B?WmlDNG53b0NUMDl2OXZNZkFUdlorN0ZNY2ZySUd1Y0IzWEFGdUxIaThCZkxU?=
- =?utf-8?B?Zkozb09qR08yM2Nad0txL2hWR1YvdGxpZ1BkZUVhWWRtb01kZkswd3VLdWpl?=
- =?utf-8?B?eGh1a0dDYXRHTG9zUDlOQ2dhTU1CVmFNWEFUUUx6RHYwZUFlckZ5Z1FyeC91?=
- =?utf-8?B?cFVSNGFSbHloeGRYVmZVV2FwWTRYZEE3VHZHKzhtdE5Ydlc2bHc4MU1NaU1s?=
- =?utf-8?B?OEsyNFI3VkFlUzlxS0JRbGdGa1phZU1uRnh6MmJjQjhGNGxtUDNqcHdvU2hu?=
- =?utf-8?B?VVd2K3M3NmFjbkhiZ3kvYlA0RUI0cTNORW4xQURxa08xcElSTXdkdnNXK1Q1?=
- =?utf-8?B?OC9VTlV2ZXpDK3FLZktNTENqMTJ4VkplV25reEF6TmZzZjRJMmVULy9sUk8v?=
- =?utf-8?B?Y3Z6V296Y2pxb2xLM2NvQitiRUJZUmFnNWR3NWNkK1lwU0JTRXF5TjZjNXZR?=
- =?utf-8?B?a3BONjJqWThnRUYvL3ZMSDN6dU9EOEZ4dW1qUGZHSk9ncGV2ODhDLzMzY0cz?=
- =?utf-8?B?SVBzcUhUZlpTOERhV2V1VHRuZzh0RDNQSC9WMmFWWXpHZnkxMDQycjN1cjF4?=
- =?utf-8?B?QU9qckViQndzN2kyZDd2Ylg1RTJaU2NwT0J5UkpvNWRqOG00R3ZIVlErdDFR?=
- =?utf-8?Q?BPDLD7FDn3ZRQy6lNuCnaTeYwevFFbxiU9jVF?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a304176d-7efa-44c0-2fb5-08df522bd731
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:27:15.9299
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DDaGh4jwFLukf5Ds/L2MSzW+7NAHYW0546hLLuVIuq3E5/bFuN1CDpCS8Ro5XY85/MxClFQx7uiMGHB9I5+xOHcP8SWfbSqb/9/wEfL7WQXR24+QzKsL2aT3aIuaJa1w
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12210
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:40:13 +0100
+Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
+ default
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
+ <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
+ <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
+ Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
+ <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
+ <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
+ <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
+ <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
+ <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
+ Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
+ <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
+ "Mathieu Poirier" <mathieu.poirier@linaro.org>,
+ <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
+ "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
+ <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
+ Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
+ <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
+ <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
+ Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
+ "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
+ <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
+ <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
+ Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
+ "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
+ "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
+ <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
+ Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
+ "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
+ =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
+ Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
+ "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
+ <xinmengs@nvidia.com>, <qat-linux@intel.com>,
+ <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
+ "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
+ "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
+ "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
+ <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+ <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
+ <s.nawrocki@samsung.com>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 
-On Fri, Dec 04, 2026 at 03:22:39PM +0100, Markus Elfring wrote:
-> From: Markus Elfring <elfring@users.sourceforge.net>
-> Date: Fri, 4 Dec 2026 15:00:34 +0100
->
-> Replace the combination of devm_clk_get() and clk_prepare_enable()
-> by a devm_clk_get_enabled() call.
+On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
+> Danilo Krummrich wrote that he expects a stable branch won't be needed
+> and just taking the whole patch set via driver-core should be fine. I'd
+> give him the responsibility to judge if the patches without maintainer
+> feedback should be picked, too. If you're such a maintainer, an ack
+> would be helpful for sure. That would be:
 
-Nit: Need a empty line between paragraph.
+On this point, I think it makes sense to provide some general context.
 
-> Delete a clk_disable_unprepare() call on an error handling path
-> and in the implementation of the function “nwl_pcie_remove”.
-> Drop the label “err_clk”.
->
-> This issue was detected by using the Coccinelle software.
->
-> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
-> ---
+For a treewide series that is a consequence of a subsystem API change, and =
+given
+that the changes are sufficiently trivial or purely mechanical, it should
+usually be fine if not all of the patches have explicit ACKs (and as always=
+ this
+is also a case by case consideration).
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+In my opinion it is more important to make sure the underlying change (whic=
+h is
+often the more interesting one) has enough visibility to the other affected
+subsystems and drivers and that people have enough time to have the chance =
+to
+chime in.
 
+IOW, the interesting part is not necessarily the one that touches another
+subsystem's files. This patch series is a great example of this: It is the =
+first
+patch of the series which touches driver-core code that is a change for eve=
+ry
+bus that uses the driver-core's driver_override feature, whereas the other =
+10
+patches are purely mechanical to preserve the existing behavior in some pla=
+ces.
+
+That said, I do of course prefer to gather as many explicit ACKs as possibl=
+e and
+I usually send a few reminders before picking up treewide series (which the
+driver-core has regularly).
+
+(For this series, you already did this in your cover letters; thanks for do=
+ing
+this!)
+
+With regards to routing, my experience has been that (most) people consider=
+ it
+unnecessary noise to have to pick up trivial or mechanical changes that
+originate from another subsystem changing its API (contract).
+
+When I generalized the subsystem-specific driver_override implementations i=
+n the
+driver core, I offered to route the conversions through the corresponding
+subsystem trees, since some were not entirely trivial.
+
+I remember that Linus questioned whether splitting them across those trees =
+had
+any advantage, given that they were adaptations to a driver-core interface
+change, and indeed, nobody seemed interested in picking them up themselves.
+
+> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+>   Bjorn Helgaas <bhelgaas@google.com>
 >
-> V2:
-> Frank Li and Manivannan Sadhasivam requested a different change description.
+> - patch #7: vfio: Allow untainted use of driver_override
+>   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+>   given he is the author of the patch)
 >
+> - patch #8: uio: Allow untainted use of driver_override
+>   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 >
->  drivers/pci/controller/pcie-xilinx-nwl.c | 13 ++-----------
->  1 file changed, 2 insertions(+), 11 deletions(-)
+> - patch #9: clk: imx: scu: Allow untainted use of driver_override
+>   Stephen Boyd <sboyd@kernel.org>
+>   Brian Masney <bmasney+clk@redhat.com>
+>   Jerome Brunet <jbrunet+clk@baylibre.com>
 >
-> diff --git a/drivers/pci/controller/pcie-xilinx-nwl.c b/drivers/pci/controller/pcie-xilinx-nwl.c
-> index 0dee19fa24ca..fd134317e9c4 100644
-> --- a/drivers/pci/controller/pcie-xilinx-nwl.c
-> +++ b/drivers/pci/controller/pcie-xilinx-nwl.c
-> @@ -844,20 +844,14 @@ static int nwl_pcie_probe(struct platform_device *pdev)
->  		return err;
->  	}
+> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
+de
+>   Srinivas Kandagatla <srini@kernel.org>
 >
-> -	pcie->clk = devm_clk_get(dev, NULL);
-> +	pcie->clk = devm_clk_get_enabled(dev, NULL);
->  	if (IS_ERR(pcie->clk))
->  		return PTR_ERR(pcie->clk);
->
-> -	err = clk_prepare_enable(pcie->clk);
-> -	if (err) {
-> -		dev_err(dev, "can't enable PCIe ref clock\n");
-> -		return err;
-> -	}
-> -
->  	err = nwl_pcie_phy_enable(pcie);
->  	if (err) {
->  		dev_err(dev, "could not enable PHYs\n");
-> -		goto err_clk;
-> +		return err;
->  	}
->
->  	err = nwl_pcie_bridge_init(pcie);
-> @@ -889,8 +883,6 @@ static int nwl_pcie_probe(struct platform_device *pdev)
->
->  err_phy:
->  	nwl_pcie_phy_disable(pcie);
-> -err_clk:
-> -	clk_disable_unprepare(pcie->clk);
->  	return err;
->  }
->
-> @@ -899,7 +891,6 @@ static void nwl_pcie_remove(struct platform_device *pdev)
->  	struct nwl_pcie *pcie = platform_get_drvdata(pdev);
->
->  	nwl_pcie_phy_disable(pcie);
-> -	clk_disable_unprepare(pcie->clk);
->  }
->
->  static struct platform_driver nwl_pcie_driver = {
-> --
-> 2.56.1
->
+> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+>   Liam Girdwood <lgirdwood@gmail.com>
+>   Mark Brown <broonie@kernel.org>
+>   Jaroslav Kysela <perex@perex.cz> (?)
+>   Takashi Iwai <tiwai@suse.com> (?)
+
+I'll pick this up soon and give it a few more days in driver-core-testing w=
+ith
+ACKs (and of course objections) still welcome.
+
+Thanks,
+Danilo
