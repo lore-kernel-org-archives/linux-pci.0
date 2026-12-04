@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403705;
-	b=ahzxdkLvpj297IHhz2oktzeKQCdt/NOzlbAjFW2LComRlRw5QtCFjCddBL9iNd/FMUEu
-	 RZAmAfgkyJsNiMovcn/gV9ZX5oyP5kJSKBCAKhT/oOKqLTq83tC29Ts3jhNKqoMMMvrhW
-	 xdwz6wfxZvlT/uPYhbCZTRlcJI+sJYDGNcZmuXEyG7GeYIGSUDdQ0HTebR1sw7yp8kaj1
-	 BwsaEzI7sxvhRUOtlbL8f120K6m4CfOxZFEnWA3nC6swyb8NzcXZMWf09/DUr8MaQ10A6
-	 X+958oOAIk5auZTZVfIaWO315j5T6DoAdL7nAXSJAo4sS2IXD86Ck5pP1tRtaf06O7Q==
+	t=1796404022;
+	b=0AElPImuPzKMfa98KQS9e/06mr4iZ+/NjxXssAyL9yK1SH63dKvX8mHsgnv59zKcLJAe
+	 5ui21J31ncBlLEOqKojQOxmnwJiVws4NmboN5i2wtNbMSs88VsX2MlHngwm+sb5ZlH6Kb
+	 yesburRwpDRZe3xnRLIV3DzcckjHzwLSBEsvWcyWQgqKn0FU0FQ8Av6+vk96JLW2c0nxq
+	 LWYBgJ/mS6KAcbBsDo20XdLZ1qdEy79XkFaiMJm7WtKCOoLtVkAXL9PI0yT9yXFIjipkg
+	 cjcFJ4uwZs3Ieq5pD3BzhDsTvvXAFYdAYoceIJotq1/adWZg5s7+N8JAf9d+2GmPo5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403705;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=1dGTjUPmFxL0XnRWks5KmL+HldBuErHyk+nh61dXiNY=;
-	b=r/SX4r4//Ud+OpQdIabCgivLPUQJ1KJIAH22JtJ++gwZiCziKlb0OSIxaP5BGhMWHFa/
-	 7QAUzLhH9yZ+mTr+cO6knG30Nc6wMDxWqdLHb4tn9TqtD+gnaWneTd00EJZ3CLbaVURuP
-	 pvQ61Je/o71dgoqrGHbk4/lBHrRY9ROF705UYY1UZOQMRPTFALhgbGEeA8PT53+uRPtdM
-	 ByoH8HovCGjO+iQumfSNeZ27WaOyqfECVg/4HwHzfJ5C6jxJKuUvKl+d1cRe2rHd7lcNb
-	 HrY+O7bqlmm4I4S1Dokaz8H/0iJnj9m3n2EoKVkFrax7luCWGzSSEYxLsa9+ofucMOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404022;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Zob7oJZD80WsEmfFcAtdqT3BwaoKgNn2oysUsDEKlxo=;
+	b=pDBrT9NOZArarGwmaYrYidtNKVRgPxfXBWY3U81LHZFSY6nE4jONW93H44pybiu52vBT
+	 Texf+v8SqqQOB8LYgEoowdKZwKFnw+Qm7FtyaRsF3UhLpT6uxIL3uoYM0+u1QXZTdsTe1
+	 xaO7PZE7PgFBpjq86VfjYAufXF3fvA+VponC0E7KoGCN2IhRGetBe/SUIyKskoES409GT
+	 a+ZmYi4spjlBe+FLD6pv/i8KtsNvqKEmtmoekbwrP9rWkVRaKCiSoH7Wef2/FJKl7c0EG
+	 aLWdaWqnlgWuDT/vHfUxAPhk/n9CSYF2Ybq6WGJFSGY8HoRWVXqbYv0jf67e/N7MD/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqh4sAhO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LZ4Ad2zm;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6928E606A681
-	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 17:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2D1606A322;
+	Fri,  4 Dec 2026 17:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqh4sAhO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E8531F00A10;
-	Fri,  4 Dec 2026 17:01:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796403704;
-	bh=1dGTjUPmFxL0XnRWks5KmL+HldBuErHyk+nh61dXiNY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iqh4sAhO5KGWeHdicAPNiCoYK/KMWRACCpnRq9r8phKihGH4OzWfG/GgexPefvI8K
-	 +dPhdPW6D3VN86hiIsxIj474s5mSjnR99ZU0bM8Q8BTt7M1l+9IzgW0RK/11UjgE+i
-	 qLYvFdglxCGzAjmf6lHhibpzuCLdkeHh71TAvApQxQxkzijXIgsWig3WhWdCPThROH
-	 96+kyUq3x5CvWKBYu4c2JUaP6lx6OW3k9n97EhWxX2iVsudJlzt+Pg9USLYk4TPnNM
-	 nOOBVO2MSn7gyzc2SYaom+iBo4iAkVrF8aORBJR2GCAB9lKZU2QKpsnkG/8FDBH/td
-	 TX06IArQKLjfg==
-Message-ID: <sashiko-outbox-250252@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] PCI/MSI: Allow opt-in teardown of per-device MSI
- domains
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Narayana Murty N" <nnmlinux@linux.ibm.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261204164141.20530-5-nnmlinux@linux.ibm.com>
-References: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
- <20261204164141.20530-5-nnmlinux@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:01:43 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LZ4Ad2zm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796404022; x=1827940022;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Zob7oJZD80WsEmfFcAtdqT3BwaoKgNn2oysUsDEKlxo=;
+  b=LZ4Ad2zmlNH6szCMrMMTYLshatU5h3CyIkJyRle8EhF+RK85QZFjelzZ
+   s9iD+pojBhlDTmuw7fOu1nyKIrklBxw1zuicYwWyYmlh42l6G1lncLaw2
+   WCXRbJfYJ9t950MOXQyGM8PIuhyr1D3CaT+e5REB8EGp6VtOgWIPOuGbz
+   cjNn9TMvhqR/JenMijpW78cZLmHFKNGw5p1hqlhvvthtG7BZlNZOcjEv9
+   MA7kBehkPPfOcsHmXX7Em0txtw2i/SwOp2L86KR23EY5FCR+M8l9t6mOv
+   8Rcrjjn661bD32LCBEEI+lkxZ5NgBdCTvwG300hH8QqQ7lDps/YineG4K
+   Q==;
+X-CSE-ConnectionGUID: roxdZum8QUCZdZmdwCt9wg==
+X-CSE-MsgGUID: LP03psKTRZuk1xhMgkjGcw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5294148"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5294148"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:07:01 -0800
+X-CSE-ConnectionGUID: pzgRZIY3ShWS6RKuJX/zBw==
+X-CSE-MsgGUID: 8iVqHb2iS4K71DIURQhRhQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14415607"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:06:50 -0800
+Date: Fri, 4 Dec 2026 19:06:47 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Message-ID: <axLzJ855jcuues_Q@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+ <axLKYu1AxH7NJF1Z@ashevche-desk.local>
+ <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,51 +115,40 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] PCI/MSI: stale domain lifetime kernel-doc in irqdomain.c
---
+On Fri, Dec 04, 2026 at 08:18:54PM +0530, Aditya Garg wrote:
+> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
+> > On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
 
-commit e180b4378f5af0655116ebc5f45d8cebbdc50358
-Author: Narayana Murty N <nnmlinux@linux.ibm.com>
+...
 
-PCI/MSI: Allow opt-in teardown of per-device MSI domains
+> > Overall impression that you copied'n'pasted AI slop without much effort made on
+> > editing and understanding. Also looks like each patch requires a logical split
+> > to a mini-series.
+> 
+> The whole code is being developed before AI was compatible enough to generate
+> all this. Thanks for the AI insight. The logical split is good enough IMO.
 
-This commit adds MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN and
-pci_msi_teardown_device_domain() so MSI parent providers can opt in to
-tearing down per-device PCI MSI/MSI-X domains when vectors are disabled
-or when enabling vectors fails terminally.
+Not only me thinks otherwise.
 
-> diff --git a/drivers/pci/msi/irqdomain.c b/drivers/pci/msi/irqdomain.c
-> index 6e65f0f44112e..9cebee81f970a 100644
-> --- a/drivers/pci/msi/irqdomain.c
-> +++ b/drivers/pci/msi/irqdomain.c
-> @@ -19,6 +19,13 @@ int pci_msi_setup_msi_irqs(struct pci_dev *dev, int nv=
-ec, int type)
->  	return pci_msi_legacy_setup_msi_irqs(dev, nvec, type);
->  }
-> =20
-> +void pci_msi_teardown_device_domain(struct pci_dev *dev)
-> +{
-> +	if (msi_device_domain_has_flag_locked(&dev->dev, MSI_DEFAULT_DOMAIN,
-> +					      MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN))
-> +		msi_remove_device_irq_domain_locked(&dev->dev, MSI_DEFAULT_DOMAIN);
-> +}
-> +
->  void pci_msi_teardown_msi_irqs(struct pci_dev *dev)
->  {
->  	struct irq_domain *domain;
+> Pretty much same as what Asahi Linux did.
 
-[Severity: Low]
-Should the kernel-doc comments for pci_setup_msi_device_domain() and
-pci_setup_msix_device_domain() in this file also be updated?
+Is Asahi Linux now the Golden Standard for the Linux kernel patches?
 
-Both still state that the created domain is preserved until the device is
-removed or the opposite MSI/MSI-X domain is created, without mentioning
-that domains with MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN are also removed on
-vector disable or terminal enable failure.
+> I would be nicer if you could elaborate the split by a few examples rather
+> than just making a statement.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204164141.2053=
-0-4-nnmlinux@linux.ibm.com?part=3D1
+Examples? Hmm... I'm puzzled a bit by the request, but if you really want
+something, take any of my 8+ patch series in the past from Git history.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
