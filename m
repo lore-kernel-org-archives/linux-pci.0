@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381280;
-	b=ODW+n2QO/+IzuItB/olBQVxOzpjdLRdyoTfgJ5XAyab8qPWJn7zt94hbDjVK5sQyuFeH
-	 RHv01MDWYoRY+Gp/aDYbK850Thg1UKT41i680qvZh0+D2Zr0iUnEyxoG0jd94PPKUZdAe
-	 4CnWbPcG5Ct2VK+bL+M9uzHDusy00cExakKDT5473eTot3Tum67fRhOviAqReOmPZnibW
-	 QN1B/cD8IukGIkn03sTxojh1YVZ31kZAdN84USRLZ0X9S9rD0F+kP1CPvuuvlXLZsJzKh
-	 LJDYJdcxIDZ0dD1G3FxQVfu+TCpKEDsuNVCH/94+2aVVkziDB+8fPVwHJZNR9/ra9QQ==
+	t=1796381896;
+	b=rwiZwdPe9NhRGXNuvjLjtFnhDNb/7ZhcuuvVZk6bzPOcgrQ7f4j1fd4yWP33iBPpdD83
+	 VvnZfluLcn5scrUH67yP/WUdsxIWjHnb1t9YrmnII0/Kv6J8ZhGqcajfupLru1lwzSyPq
+	 byZtC21U0EU8HMhHNSGePRixClnhAP6FBobuzVFcsRwovFU9e6lJicix7xcImi6nJ5idZ
+	 CtzIuooOkJsnMzqISSKdWHt8Lh/j40sO0MvlRzu2owd2QvlZV7FsGVF/h2dWYG3Hlo4g4
+	 d4ty5EjNFpQJKFQgQBfsMGBY0fzv46xqr2jAz/eeaDLhFWzugp7XbF6g9fblMRXjVuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381280;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=qef27PcZJvP2u5KzAap3qmnKPOxORTxDlOEWZW9v6jA=;
-	b=PGFX1nALnj6JTogbSBe7f3YKPF93g7TQo24khP3ZHO3iUYksV5s99uZ3gyoBBB+oTGav
-	 dc+g/8fFCUEvINq0AsADATxssWvqlGY/LQX/C0k2vsfJtSbx4D5VD/zHfnELjNFa7g1Ly
-	 EKeB+5qwXrvFFJAsH9wQobqRymMn84lwYiDqZ3RDa/3iuEryIZ9gZr1qwKzmmNJ775ywV
-	 TtvmQHIJHSaUoEySb5bKma2G9cLDMLI4GujGUz5GxUQqAY+N8GbJyTn6m/MvmXdYNYSuu
-	 0wYTAVuf3ULzs36tD7klLNpYnhmXa96eKYRUgymnnYhbfIm3GgIj4ldrOMBnm/KY8YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381896;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=sh20fU4VbNIpUHqRmqT2i688FjY/U/u6FVMdkIrDeRY=;
+	b=q132FvoMzSsRWad4a5SFPfEyBZiUeF1tJJhgKPXsukN6UXVMIQzzVypYiHCpUgi8qb94
+	 jqVozS4F9Fmm7UfhdGAu5QK4akbYPBoZKEXOMBvW0pJ3Tv7kCVU4H3UnYIGtIbpNaJdC8
+	 gQcT0BgrD2IKkoWHLhBMOa2MffEgMffNIwdaBaOe/ZHB96S685rvYMQW1v0X2rXpercxL
+	 dZJ02IwxPsET/kOJkBTsDEBhqhLgfv91i4L3cST/17hgG4UAN2+iOgL9OpO6spuXoEbgO
+	 BjrI5MHz6krXw8uKTwT8BA6/QU613/kGc22pTha24wFA2FF3prCBr53M1N/kN2arX5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=loay4Lcx;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=nIBHTyiV;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52689606A698
-	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 10:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52689606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BB8606A330;
+	Fri,  4 Dec 2026 10:58:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6BB8606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=loay4Lcx
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso7428785e9.0
-        for <linux-pci@vger.kernel.org>; Fri, 04 Dec 2026 02:48:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796381279; x=1796986079; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qef27PcZJvP2u5KzAap3qmnKPOxORTxDlOEWZW9v6jA=;
-        b=loay4LcxqkjGD33foZ1FolY0eRHxB82wZkVJHeusPgkf5uZIVDw6/M028Iuf8GdclT
-         JW1FJXawgjtvkhStBpRDabhA9QrSlObmSMwZ5NEdXYcfVGrBziDw0K+F14ps4PyNdbkQ
-         Qxkn6VBsE5+0bRmTdahVminqdAY/zMJKOr5eJzvrTmEw1f6HRnIwvy7ZzJmsmksCIwwk
-         dyfom2fxKh01DhPdn4QeMkLwrDvrUNBzbzm3HYzx1lta+SxnvGpzKG0B8nlCkVP1nNrR
-         SKyvIe0/b/5W7TGFbwb4cYco9iV/oGGPpfKZGaeygKb2zxZSNzM5ZlQWPAI7x8hT4tHW
-         oAmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381279; x=1796986079;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qef27PcZJvP2u5KzAap3qmnKPOxORTxDlOEWZW9v6jA=;
-        b=Ljny64BhqTApF3RTbfuKueZX7LDfprUdAXEVxY/g39V2fglaazKqXLflcBYySq09O0
-         asrksSpLipgYK4ljloVWM0n+EQhupSthIk3+mo+OCFJaKzabc55fK5HkWY6AWuKn8PTm
-         r7ZcNauQBzoZ7VAa+sdJ/5Cui04TOwYRqAH/G1zNDaBhTLjxb/XiT1dz0QeHtLPobHwm
-         AjFGdnw1DNLfTrYK6OlWiD1kub7SBMjiRRdEZRdRfPMMgQqvg+UnGx+6fVkzcQ5uN/hM
-         oCw8ETT4TfnK+jfmH+tJ9bsG8+YFrIii4G9ev9yWQ91JALXb3OeIBYU6VLVKMLHMKKL0
-         8aKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNLFQAv0+X9STuIu56LIdqXYV82pYHYUyHO20vOZqcYRcTkG5ODXGSblzwECxwSlewtrqyf6/ST1g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dw/wJ5AwAHRNB9SKrh1WETlHaApTSoiukSkPi3+K1PW3mSOWN
-	E/OlhT9lVRZ8NsxqAamx5lv25Lp1CRHBp1m7OJlnRjjRrU3bV6wXUUIuztw30p+3HLQ=
-X-Gm-Gg: AZFdTZeDWia4aBS4FBvKNeU00YwO1+mW4fLi0474zSHe0r37+U0A+4Jd4GUstzv/mNG
-	INJh3Lfp/+LVc+CUrpFrpV4D4WkwSoqGKFowmxwaUG6DwaAOjY5q2Bpa/5mcC8XP73ivq+AvRNh
-	lvV5JnDucRkdOtaXW0cEjYzNfTEbswxk29oXuWaTF6TFyBemqgMOpQG8owNUJV98ZTSuUsWbm4E
-	4EBhDr9xHGhoRrNhx5+twD8oxbC1ryla1WScCTbHNcXHBcGw7dAOwnglCL+s+WWQ2FeMpDP+qd0
-	WY2OrP/pkQUsdm59toBiuEB54sPnHFrRjFxFAwvZvlq2Rkc0u0GOqsCjjugkxtOt8VFaQU44o9u
-	N3iy2p/vXDxssVksLlLPumFfKueM0SWYRPdrM/b5AAkQwFbreUX9NkJ/Gv/Vo48C/euusisAs5r
-	fZlcYYUHfLaarVax+x5GCbeucbZ8XPox+KipcrpFNpvwI0Ou1B7WOIHcKQR2ayz/We++XbZP9RN
-	uJXLGCMSGSTVm5wGNTBXh/A1t1TXOEI8yXzo/kglg9Mi2ZYC48kqlWS7gfXMoA/t+DxfjZe3Hsy
-	jIRSEl1AmcKLbr7rHe27y7bFPT/er4iImx2DNyNKS3eUYFk39llmP0tBUHGZLUZZuf0o8iojVi2
-	TBqI74uEoSojNnTo3
-X-Received: by 2002:a05:600c:8b13:b0:4bb:d8f0:20a4 with SMTP id 5b1f17b1804b1-4bbeb8cde5dmr28950545e9.26.1796381278744;
-        Fri, 04 Dec 2026 02:47:58 -0800 (PST)
-Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbea2aa993sm38966165e9.2.2026.12.04.02.47.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:47:58 -0800 (PST)
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Alex Williamson <alex@shazbot.org>,
-	linux-pci@vger.kernel.org
-Subject: [PATCH v3 06/11] PCI: Allow untainted driver_override for PCI stub drivers
-Date: Fri,  4 Dec 2026 11:47:24 +0100
-Message-ID:  <b17ab3a3cb5b80d55101a36bacc0ca81dbb28cf5.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=nIBHTyiV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=sh20fU4VbNIpUHqRmqT2i688FjY/U/u6FVMdkIrDeRY=; b=nIBHTyiVV/KrkKLAD9MacC6VQ3
+	ncUnfrgynwbOwwEWwns2yVK7G3UyAmNREl3gaedSYcW71+Yl4q2UcKDWaIGylw6LMR7MoDGhbJWWu
+	Uj8h5B3UCCIcmujJt9T8EGygwk4Uu9YBtixim39Zesw4j3CQnefrqQKqNKtC7AHdbzHdaeVE4lMRB
+	AlQGDIkDP1+lbMUNTtrZ5Ibo7+RMjTmdi8KlmaomJnHx8eYLf53B3ZZ1lugZjJ01JdU8/FrilnfuS
+	DoTY2jBu5Is7JYdHkmMNa+Hq+l74mBGGcs4FOjqYggEMr8pCrTWCIM+xmvdsbTUJF6bRYf6bnuo5R
+	CmtE2sVw==;
+Received: from sslproxy06.your-server.de ([78.46.172.3])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xZQzO-000Iaq-3D;
+	Fri, 04 Dec 2026 11:58:07 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy06.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xZQzO-0003BA-1p;
+	Fri, 04 Dec 2026 11:58:06 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-pci@vger.kernel.org
+Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Alex Elder <elder@riscstar.com>
+Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
+Date: Fri, 04 Dec 2026 11:58:05 +0100
+Message-ID: <5372347.31r3eYUQgx@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <20261105212412.591931-1-elder@riscstar.com>
+References: <20261105212412.591931-1-elder@riscstar.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -102,59 +78,106 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1825; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=wwIpBnH7/FMxoJQKQ1ykQkA4R4DlpUTvstfOyp8UPc0=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEppFq3kBMn5eB4QDEz+/cRs7oiZu8Z7uNP9IK 1CwyAeanayJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaRQAKCRCPgPtYfRL+ TkUIB/9EWnNDqr0ePNh9nClhjbAqoOTbe4b2czQgsFGiGSBm9V9Oggud/fpvQZHHzbxhwpP/cSl +OF3fQc6TVCWABUV+JEOhOeQ/luJYQQdCigig3RUXo0OTcqXj75l6TQBssr404Im0w0HmPd9HRO T6qtfOI+P04W+cNqCXUOwRKqaeauBuhORVDBKBaVmCkrSjHrNA78HPoXdFphc3ZiNE4fXJcOJQc 6AmA2aZkbI0Q9XY0W9n1qT9Fp+89EknM1rx5bBRZiichpvafsKrEcVauco7hWO2ZR2pmps2PLf2 1fAd0ec7jD3CBSy31XvqZY/zmJv4arW1frJ3JfSa9sr7xhyb
-X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28201/Fri Dec  4 07:28:40 2026)
 
-From: Alex Williamson <alex@shazbot.org>
+Hi Alex,
 
-As the name suggests, the pci-stub driver is only a stub, it performs
-no hardware access and is typically used only to prevent other drivers
-from binding to the device.
+Am Donnerstag, 5. November 2026, 22:24:10 Mitteleurop=C3=A4ische Normalzeit=
+ schrieb Alex Elder:
+> This series fixes a bug in PCI devicetree handling code.
+>=20
+> If a PCI endpoint function is represented in devicetree, and it
+> implements a PCI endpoint bus, its ranges property must be created
+> dynamically.  This is because the PCI function's BAR addresses are
+> assigned during PCI enumeration, and a static ranges property cannot
+> assume a particular static BAR address matches what was assigned.
+>=20
+> The solution is to dynamically generate a ranges property for PCI
+> functions defined in devicetree that implement a PCI endpoint bus.
 
-Similarly, pci-pf-stub only interacts with devices through the SR-IOV
-capability, and may be used to create VFs on any PF that otherwise does
-not require a PF driver.
+Thanks for the series. I've picked your dynamic_ranges-v4 branch and
+managed to create DT devices for BARs on a FPGA attached to
+an imx8mp, including the dynamic ranges.
+But I noticed I had to add my own PCIe fixup regarding
+of_pci_make_dev_node for it to take effect. Is this really necessary
+or can it be done automatically?
+=46WIW:
+Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 
-Both of these are often used with driver_override, as this is our
-standard, non-racy mechanism for associating a driver to a device.
-With the introduction of support_driver_override in driver core, this
-use case needs to be explicitly flagged as safe or else the bind will
-be denied or taint the kernel.  Declare these drivers as safe for use
-with driver_override.
+Best regards,
+Alexander
 
-Signed-off-by: Alex Williamson <alex@shazbot.org>
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
----
- drivers/pci/pci-pf-stub.c | 1 +
- drivers/pci/pci-stub.c    | 1 +
- 2 files changed, 2 insertions(+)
+>=20
+> 					-Alex
+>=20
+> Note: this series depends on the patch "PCI: of: drop the reg_num
+> argument to of_pci_set_address()" found in this series:
+>   https://lore.kernel.org/lkml/20261105153801.435566-5-elder@riscstar.com/
+>=20
+> The entire series (based on v7.4-rc1 and including that series as
+> prerequisite) is available here:
+>   https://github.com/riscstar/linux/tree/outgoing/dynamic_ranges-v4
+>=20
+> Version 3 is available here:
+>   https://lore.kernel.org/lkml/20260924222444.1351466-1-elder@riscstar.co=
+m/
+>=20
+> Between version 3 and version 4:
+> - Dramatically simplified the description in this cover letter.  See
+>   earlier versions for a more lengthy explanation.
+> - Dropped the first patch, which allowed a null pointer for the flags
+>   argument to of_pci_get_addr_flags().  This wasn't really necessary
+>   and didn't really add value.
+> - Indicated clearly that Andrea della Porta has tested this series on
+>   the Raspberry Pi 5, which uses PCI endpoint bus for its RP1 chip.
+>   The current statically-defined ranges property works for this system,
+>   and when the necessary PCI quirk is enabled, the dynamically generated
+>   ranges property works correctly as well.
+>=20
+> Between version 2 and version 3:
+> - The ranges property for a PCI endpoint with an existing devicetree node
+>   is only updated if its ranges property has an empty value (i.e., it is
+>   "ranges;", or is not defined)
+>=20
+> Version 2 is available here:
+>   https://lore.kernel.org/lkml/20260910021919.3421449-1-elder@riscstar.co=
+m/
+>=20
+> Between version 1 and version 2:
+> - Included the first patch (which was previously posted in a different
+>   series)
+> - Modified the last patch so the ranges property is updated only for
+>   PCI endpoints having at least one "pci-ep-bus" node
+> - Rebased on v7.3-rc2 (and the prerequisite series)
+>=20
+> Version 1 is available here:
+>   https://lore.kernel.org/lkml/20260813220717.1394644-1-elder@riscstar.co=
+m/
+>=20
+>=20
+>=20
+> Alex Elder (2):
+>   PCI: of: introduce of_pci_build_prop_ranges()
+>   PCI: of: introduce of_pci_update_endpoint_node_ranges()
+>=20
+>  drivers/pci/of.c          |  97 ++++++++++++++++++++++++++---
+>  drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
+>  drivers/pci/pci.h         |   1 +
+>  3 files changed, 173 insertions(+), 51 deletions(-)
+>=20
+>=20
+> base-commit: 8c786803613eb0d3352417509611d1db877c65af
+>=20
 
-diff --git a/drivers/pci/pci-pf-stub.c b/drivers/pci/pci-pf-stub.c
-index da4db4928907..328fb4a57092 100644
---- a/drivers/pci/pci-pf-stub.c
-+++ b/drivers/pci/pci-pf-stub.c
-@@ -36,6 +36,7 @@ static struct pci_driver pf_stub_driver = {
- 	.id_table		= pci_pf_stub_whitelist,
- 	.probe			= pci_pf_stub_probe,
- 	.sriov_configure	= pci_sriov_configure_simple,
-+	.driver.support_driver_override = true,
- };
- module_pci_driver(pf_stub_driver);
- 
-diff --git a/drivers/pci/pci-stub.c b/drivers/pci/pci-stub.c
-index 9bc478df4e8f..acbd43c17adc 100644
---- a/drivers/pci/pci-stub.c
-+++ b/drivers/pci/pci-stub.c
-@@ -37,6 +37,7 @@ static struct pci_driver stub_driver = {
- 	.id_table	= NULL,	/* only dynamic id's */
- 	.probe		= pci_stub_probe,
- 	.driver_managed_dma = true,
-+	.driver.support_driver_override = true,
- };
- 
- static int __init pci_stub_init(void)
--- 
-2.47.3
+
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
+
 
