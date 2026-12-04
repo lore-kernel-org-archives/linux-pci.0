@@ -1,45 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418202;
-	b=oV1B59eqBliznzDY8ITutrsE/L/Z18+cS0tY5JyfatEAtGL1Cj0AsILCkPtdMfXLNNNP
-	 NsT2wcK+swLpvjJBqZ2o+mdzhJBjworOU0ttBYTCo9JIHY4P0f4ntcmnexX5qcFs/XR8B
-	 FgcHaK6JBi/Re95UcXI6ntTYtvEZ1Q7KPtSD0pD5l+fbZVxgMVdTQEeUPsIKzB9W60SF5
-	 cE9eS1EPsh5jcKe/myvS2sQur8e7nLpcVMCTCikUW8PGgHX+gyDEl7JPyV2c9H3uBzu7Q
-	 2C/q+FSUznypeekshk+KoHSSM7q+K7/5m73vbuipm/QV5Is1MwDJkvHmRNMuMK5i1jg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418202;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=sRO5/kQGEI0EKsLM+L+5ZUTcgqy0KntpWcvfLDzV39s=;
-	b=SmgeyQ4pX7AcC9FGCRxswjmEPfnN/Ox8uWR/yH9/QCqED9qb9UkpZOUucs3HaSvfg2nT
-	 JUaO9NSvWWKpkrJCvxQRDz+UEPiOdXFpgBvWXXAOJvZuE+Sc1jSnqgW4thajBM6tH5Dz5
-	 Dl9Eq6BEawR33cL1PnIh5774FQSFBcNX7RBZdClp56bynnYIKdXn56gpJf4Cq0a99+A5U
-	 vjkSO0w2wiB2jv4xsWl8yoCievJiRnBuLVWp+nSK7ASQeuX1KTTj2UrSqLRlY1pvA0bSw
-	 tRsExe7hRCD7lG4doUHmmsh4mBLhidyKLs82rHcv1f1Xu8cC6ofXtlmIpENsgZJtvjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIIktiEk;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796422968;
+	b=TfVxdq2QetyAuc/fl+3Isq+BLMs64Q1gHyf3fEYcl/1iZZAvoy03qqLqa+/uL8FuEnja
+	 a2oAnNERY7HyIsf0oNLmNJwDbu0X9hNYyyM/Hvnkuy51jtjUlybJ/dPaoRkGsoRoEKd/p
+	 CUAs3QaPrcVOZscSny9OLRIGfLKDaXrf5Jop20GpqNZ/DRawF+ATVDelR1xfPHDextW+1
+	 yrkZXmZ9rjRXU8omGBxuGzP+rdES7Y0iwiK5uztRCOx5ko2p/HaJuWUSfVxDS1FwiiQwN
+	 ccz4rvJ8FkkOzR0/nOJXT1K84VIsG9OAaNyg+njilnlEPUqffMSg2oxvjjkewHXk4iQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422968;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9tyMkUr9+zYWv3mAdl+/oTYNIcjMUy1JAChBbK6vIio=;
+	b=o7oZuxCUxnFmjdL/j1m/BJuL24Zp/ky/8jtecVjtQ/tUL+ooXLipHGO0Uz8AOY6i2d0R
+	 feoN509sf+dNkpUFIEdNBFfNv3MIvfi0zx1MOamWEP4soTPqWhQgJLFJJk67tHLxu+/1V
+	 jLZN2W550UOT0mb4G5G0bG2mxekTqnBSSHuEkL8Ol91iR/19SurO96K3OnG86cIRfLCiZ
+	 D3wuLZBzcbjzXblER1BsS+5OExdbuiPN/1hJrtJohuJozdXdMRDNOs6QVuN3Reg9PdBuo
+	 mZOc3lhWZYsuobMlcdkapc86mgNpppNGRzv0C5WZ9sNmYmAa2vGxioec2Wjv5ykFixg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l2oM/nEx";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98262606A322;
-	Fri,  4 Dec 2026 21:03:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E65D606A32C;
+	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIIktiEk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851A41F00936;
-	Fri,  4 Dec 2026 21:03:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2oM/nEx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796422967;
+	b=zr5lZ4QJiU+UzKo8g0o7DV8vbBxueoECHCnryQrAxX1FCDL8lrkgB+uo2z/4opXMzrWb
+	 0tkxkdg9/g0+sHcpzk7FMg6jRrcc+csRIrwdZef0/5wlt1ZupuejBMv+AdRWhotv56awO
+	 o34BxaqbQHMytNHvIEcRQpXgDze6ABMTZTMeW1l5Ozckuccl75t2XUBjOtPjhj6rlpFqf
+	 r/Zg2Gu9rfwFRfc1ncbhF3rLTNVcxjXkesgPyD9EMdE11CxkiyLv0CBvvDcpfFnp4Pu1F
+	 3mQ782vcmNMCXwgR4bzrorD+9+Sp8JnsQd4FRMKpbbQDOJCSqGVhAGX1tAsH8KGy7RA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796422967;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9tyMkUr9+zYWv3mAdl+/oTYNIcjMUy1JAChBbK6vIio=;
+	b=C1g8/vcrGPTWhRwxKztP0+4KzQ22T34KYAWRkfG0WM1ar3EbaiS9rxSevneGcff2Duwf
+	 AX20VyRC4e9lAvrAwg0qlBBR5ewHVyriJeNI1vmHTF4dAhKMUUZL5bHFt7rKFoTIg0mz2
+	 drTd0nbbxjCbbU4sF8E9i+CbQqUf4TEcw7UhxsC/vv/ie80L+c8Y7+qy/A9VWKeUwUTzg
+	 I9qwI9LPyRV9XRMRoXdt2/2bzJDHof5FbzXBZ0/a9HRJORwzO2Q3eTEJxiq9mv1wvgilv
+	 oSSugS3OhTCf1mfs2eDuwxjWS/EBfPycAQePPX0mxLHjYjF9uOHR2/dM81druPzKOXw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 283CC1F0093B;
+	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796418202;
-	bh=sRO5/kQGEI0EKsLM+L+5ZUTcgqy0KntpWcvfLDzV39s=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=GIIktiEk/VJVtyqPjiH8s5Iv0yw08C8E/pL9u4o5k5v+uEwvmYPkbdlM2eXtN4mLC
-	 CcTyzxMCRfl3fhDwpa31+te2rZ/zqmans8B+C3FQJk77hh6Z9W7M7Rd6DlJJ/wtp0E
-	 7y7UD6RXCay1/gz4hLl7qhSuqRToxKf+AIAm3Iw0R+SwCTXRzLmwqPQZBVF81N3Lhl
-	 N0ifHnoEIJsPTKUFKwB9crKBd4IjbTgnswUUvlLBbSJsZOrWIxaPF2m2waMcoWxM4/
-	 VMitZmMkYDQCz4fglM7IjwW7uSCLsy749JvK8Bcrma3JdEfG1UdsWJf1OfXu56UN4Q
-	 NSaxONBVrif6g==
+	s=k20260515; t=1796422967;
+	bh=9tyMkUr9+zYWv3mAdl+/oTYNIcjMUy1JAChBbK6vIio=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=l2oM/nExOgb6P7Vj2PZUDyOMb7Bs8X9+QXnLP++k+1IUEQTcgyqNYvNrRo66uSXm1
+	 vcW4T4zXqkI+vdbe3PkSoPfCbiDAJtCvVDMcxsCiDZ7iFUSfnT7nwuSKdqCv40RtZj
+	 IP+Olse8b1O/aoYlTESY4pggmbyDCv+NvCg8aF9b5RPhR5UHoY4hftkJxA5aEG3WkS
+	 PKAHeq6PH3ffPTM5HV3qKTdjsBwl+YBCtb1X+KdAd/H6/vbd+gm1Y8bBA/ti9q//cp
+	 8bZfjj1A1wWKkOKdUkIOnEzMBsPTJVGlT+WiBNY2H7DqMbwlYKEFdOyJ+5oBNVC66F
+	 J8eYHwv9eNjMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AD46D50093;
+	Fri,  4 Dec 2026 22:22:46 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 01:22:45 +0300
+Subject: [PATCH v4 1/6] PCI: dwc: Export the multiplexed MSI interrupt
+ handler
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,116 +82,60 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 22:03:11 +0100
-Message-Id: <DNC93OIE132Q.SO7BIP559JLG@kernel.org>
-Subject: Re: [PATCH v6 21/34] gpu: nova-core: vgpu: query VF assignments and
- properties
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <cover.1796191007.git.alkumar@nvidia.com>
- <3c007bb2a13cd7120a30a03e40007b1902b4e527.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <3c007bb2a13cd7120a30a03e40007b1902b4e527.1796191007.git.alkumar@nvidia.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-b4-cs7542-pcie-v4-1-6d0101b281b4@gmail.com>
+References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
+In-Reply-To: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
+To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Krzysztof Wilczynski <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, linux-pci@vger.kernel.org, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796422965; l=872;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=Mna9V2FvctfGCov2fj28CrWMP+FmQdEcH5a5uq4pt5U=;
+ b=dln1TOShnvuhWFkakrVWolPGjRvjo7+LrRntKHs0AjaGw58EGYJb2ulR+ZHigLDECKEJl+56L
+ 4tusnkft6EGAVADcDZveBWkZ0lWnYJN6oyVWOqqYwcXroxTWafu5/Jk
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
-> +struct QueryAssignedVfVgpuType(Dbdf);
-> +
-> +impl CommandToGsp for QueryAssignedVfVgpuType {
-> +    const COMMAND: GmcCommandId =3D GmcCommandId::QueryAssignedVfVgpuTyp=
-e;
-> +    type Command =3D u64;
-> +    type Reply =3D AssignedVfVgpuType;
-> +    const MAX_REPLY_SIZE: u32 =3D cv!(size_of::<AssignedVfVgpuType>());
-> +    type InitError =3D Infallible;
-> +
-> +    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
-> +        u64::from(self.0.into_raw()).to_le()
-> +    }
-> +}
-> +
-> +impl MessageFromGsp for AssignedVfVgpuType {
-> +    type InitError =3D Error;
-> +
-> +    fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::Init=
-Error> {
-> +        payload.read()
-> +    }
-> +}
-> +
-> +/// Query the vGPU type assigned to a VF by its DBDF.
-> +#[expect(dead_code)]
-> +pub(super) fn query_assigned_vf_type(
-> +    _dev: &device::Device,
-> +    cmdq: &Cmdq<'_>,
-> +    dbdf: Dbdf,
-> +) -> Result<u32> {
-> +    let reply =3D cmdq
-> +        .send_gmc_command(QueryAssignedVfVgpuType(dbdf), |_| Ok(()))?
-> +        .map_err(|_| EIO)?;
-> +
-> +    Ok(reply.vgpu_type_id)
-> +}
-> +
-> +struct QueryVgpuProperties(u32);
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Please don't use freestanding functions for this, this should instead be
+Allow modular host glue with a combined application interrupt to dispatch
+the internal MSI receiver without installing a second chained handler.
 
-	struct QueryAssignedVfVgpuType(Dbdf);
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ drivers/pci/controller/dwc/pcie-designware-host.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-	impl QueryAssignedVfVgpuType {
-	    pub(super) fn new(dbdf: Dbdf) -> Self {
-	        Self(dbdf)
-	    }
+diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+index bbb02458a..1d076bb62 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-host.c
++++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+@@ -85,6 +85,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp)
+ 			generic_handle_demux_domain_irq(pp->msi_irq_domain, irq_off + pos);
+ 	}
+ }
++EXPORT_SYMBOL_GPL(dw_handle_msi_irq);
+ 
+ /* Chained MSI interrupt service routine */
+ static void dw_chained_msi_isr(struct irq_desc *desc)
 
-	    pub(super) fn send(self, cmdq: &Cmdq<'_>) -> Result<u32> {
-	        let reply =3D cmdq
-	            .send_gmc_command(QueryAssignedVfVgpuType(dbdf), |_| Ok(()))?
-	            .map_err(|_| EIO)?;
+-- 
+2.53.0
 
-	        Ok(reply.vgpu_type_id)
-	    }
-	}
 
-Such that this can be called as
-
-	let type_id =3D QueryAssignedVfVgpuType::new(dbdf).send(cmdq)?;
-
-> +/// Query and decode the firmware properties of one vGPU type.
-> +#[expect(dead_code)]
-> +pub(super) fn query_vgpu_properties(
-> +    _dev: &device::Device,
-> +    cmdq: &Cmdq<'_>,
-> +    type_id: u32,
-> +) -> Result<KBox<VgpuProperties>> {
-> +    let properties =3D cmdq
-> +        .send_gmc_command(QueryVgpuProperties(type_id), |_| Ok(()))?
-> +        .map_err(|_| EIO)?;
-> +
-> +    if properties.type_id !=3D type_id || properties.max_instance =3D=3D=
- 0 {
-> +        Err(EINVAL)
-> +    } else {
-> +        Ok(properties)
-> +    }
-> +}
-
-Same here.
