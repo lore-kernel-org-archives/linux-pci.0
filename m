@@ -1,85 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365731;
-	b=dD84swv5QFI9I5iDb3DbhNWDkW1RgBtkZfycUgJbtmbCgkdFe8+TPwgXLCOq1OFgC9RQ
-	 KQb3gdjSS0cS50hD4TL4D0+wFupNGi+ucZrmRjgeZNTmDe3jyU7gsBOAmsul9PPbJgXCq
-	 j9FGoxAt/EuWSvOjlA6yR+XTMHpNFFYh/8UXkchjutIXug0609J2yYYfZ6w/fV7jLLWNR
-	 2be4DkHH5IA/uxckEFo2nGmC/aqdIc8hs7EIPOj/rovzuvssAmttDLFdq3geWIoXxsAOX
-	 nQYgHk7kNGjT8LD0wMdV57G5GBFYpU1gbW88dYwQRbEZ3Fp3uQa0+GTuWQi4HKvQHtg==
+	t=1796365914;
+	b=1IKazdQWBV6yKKN+hlzmheY/PTsxSBvOuqAuBUYTG3j3QFv8b77dqx5vD31D2so1Q6LW
+	 +fZWQXd+K2FhehAFNF/3m1kP/MXqRtl61S5Ks5CavBZnnPVbWTo0ifLD8tMczREZRDhru
+	 +LXYHN3GLGOzPnAoGUXg4vkFoeiWV2hHbPNkVyahIqd8LER5t+gKqwdrnwNTeJdRpB/2T
+	 xwUr0sTDHRhqt/4EId8PNTcvAHXpLgRHrWkbc5WCp0xFxqk+vgMHOuBTTyPa3Qtc8pnVU
+	 9XLgbqEF5tPHDnNmwvuPWWnX2NeJ5TAaizW6QlVJz3fblxgYl+pCKdvAueKLyA+PWqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365731;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=VyeP43OD0oLG/6KZ9Xs87uogsCMQus8LEmHXh8B0hZs=;
-	b=np94jboWQKIm34+W0eFmem9dkCuWl0XkRYRsa96q5XafFCosXxBCnLh9QDsovM2ElUvP
-	 3FEY62RYoro2yk3yjhDB1pMbcrb/Pps1U/agCbu9kvqDYgEzX5F8k0cf6XG3SnfFunx9O
-	 weyXLmu7kn4ycJ7UOgBxaGXHiyRU9WBCKfBhoDeA15n0Eps9TDyE7vw06bPg3edNUodlk
-	 G6o/gTdbfp9mOhHnKY8W5x53JJx6l5PoU+VMTDb02WujeznJFB2mxm2Y5lI3FoK0MBkHm
-	 heabsObwZj0SAepVLJTWUzSlHxHg1xMusp1MFMFtY1lPRZPZCg07M+Ss6CqX6FuZFCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365914;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=toqaaIvqreDoyYwf1AQf980wVtdV/rq9HvofENlD7IQ=;
+	b=qjKgqfdMmJiBy9DsNDO47bjkny97HEFNkcz+x/vIm+beezG2FRmSkg1pviQKEB8OWiUZ
+	 LgNB8q7/0dMMBAS5khgI1Ff0id3HtV/pMbw0T8bMMZd6Bfs8DFki983JfJ3oyUZJJC0Oj
+	 8powlJ6c0ssy+DcwdUqU3h+2f8G47yeMTjNaEOfQb2J+N4JmfTF7m5CVQa0hhTZf3kg4S
+	 c0HvqOeWQcuwjSmJi6Y3DeeRRLiondzVJMLpsBSbphmglXEgbh6/VKi/AkXUOXtLnurrU
+	 3txNsRk/15hmpG3NMUmez+8SUVrKRaZXWwHO62EHFkV6x8fjJ77oUiIXeBSCpP/angQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nsxb/GvD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llKcP7GV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F61606A322;
-	Fri,  4 Dec 2026 06:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3070606A322
+	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 06:31:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nsxb/GvD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DFA1F000CE;
-	Fri,  4 Dec 2026 06:28:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llKcP7GV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700391F000CE;
+	Fri,  4 Dec 2026 06:31:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796365730;
-	bh=VyeP43OD0oLG/6KZ9Xs87uogsCMQus8LEmHXh8B0hZs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Nsxb/GvDLSiFfPnZvlk9Hd7bwxqnffQQE3bhQeLy2m0Q0j9l1X/y/Qm7wNV2tg23O
-	 AGMp3AsZgqDNJuaOlZdVPAdBea1gUKly99sbgtO9apU3WrmImbXF1B3UakwpaQBfTj
-	 K82zZJhodo/A6tk02A7/kl8/UFpSOgpbHvuSUeKi7R8hgzX2hvOH8T4lmnTzPNuDEu
-	 XXciNVHQPvV9KRnNDGxRv+QAxg33k02UVsQzGn6TVjtmOR/GgaGwu78f9hvZO/HvLw
-	 /Nc94UnPQ3Kfajf2hHSjeU1H8UYmMcXKIh/a+yIzTaKN7pzYZj1cPcykLs+mROwpL3
-	 lzZzIbSLcBFig==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Baolu Lu <baolu.lu@linux.intel.com>, linux-coco@lists.linux.dev
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-In-Reply-To: <9517555a-ca6f-4a6e-afcb-4414729ade5a@linux.intel.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-15-aneesh.kumar@kernel.org>
- <9517555a-ca6f-4a6e-afcb-4414729ade5a@linux.intel.com>
-Date: Fri, 04 Dec 2026 11:58:35 +0530
-Message-ID: <yq5a7bhp36gc.fsf@kernel.org>
+	s=k20260515; t=1796365914;
+	bh=toqaaIvqreDoyYwf1AQf980wVtdV/rq9HvofENlD7IQ=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=llKcP7GVC5nD/sbO2xE0vuu+mNZgtUSYmjsaeOkxyEaeVVBqTrSeB/2TahuERX0A+
+	 v3w8e0nY4ZVUfgAtY8b9hYcJUuDFlftP7XkSyMuQFy8ufB3N57rwa1dg+DpL2535xP
+	 CFDakoj9neBB5ykFTn3Kljd4wn+Htx4nTCwqlN/KGaZ8fZQ18x6Zfk8fGXHRcuvvvi
+	 Ya61BxB5b+Iu8FJDiRL0QwYgHfvt4b3YRX9AWf6l9Q1d+bZzHxIdhdqxDl7TtIXgga
+	 jHSLOhQNfWEkrDnl3m/PpK9jN6eH2MunHJh2qhn0DjL4v4EZhwlsNbYHSdNpLv+Ueh
+	 ahdjkLdDyZg7Q==
+Message-ID: <sashiko-outbox-249230@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: mvebu: Reset Root Ports with PERST#
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261204060752.1243189-1-rosenp@gmail.com>
+References: <20261204060752.1243189-1-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 06:31:54 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -88,110 +57,124 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
 
-Baolu Lu <baolu.lu@linux.intel.com> writes:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] PCI: mvebu: stale pci_restore_state() clears Root Port
+  PCIE_CMD_OFF
+- [High] PCI: mvebu: unexported pci_reset_secondary_bus() breaks modular
+  build
+--
 
-> On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
->> When allocating a vDEVICE or nested HWPT, IOMMUFD checks that the device
->> and its vIOMMU use the same physical IOMMU.
->> 
->> The next patch adds vIOMMUs implemented by a TSM. These store a TSM
->> pointer instead of a physical IOMMU pointer, so the same comparison
->> cannot be used.
->> 
->> Add a backing field to identify vIOMMUs that use a physical IOMMU, and
->> perform the comparison only for those vIOMMUs. All existing vIOMMUs
->> select that value, so their behavior is unchanged.
->> 
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> ---
->>   drivers/iommu/iommufd/hw_pagetable.c | 10 ++++++----
->>   drivers/iommu/iommufd/viommu.c       | 11 +++++++----
->>   include/linux/iommufd.h              |  5 +++++
->>   3 files changed, 18 insertions(+), 8 deletions(-)
->> 
->> diff --git a/drivers/iommu/iommufd/hw_pagetable.c b/drivers/iommu/iommufd/hw_pagetable.c
->> index ae62db50885c..859eadf05f1d 100644
->> --- a/drivers/iommu/iommufd/hw_pagetable.c
->> +++ b/drivers/iommu/iommufd/hw_pagetable.c
->> @@ -404,10 +404,12 @@ int iommufd_hwpt_alloc(struct iommufd_ucmd *ucmd)
->>   		struct iommufd_viommu *viommu;
->>   
->>   		viommu = container_of(pt_obj, struct iommufd_viommu, obj);
->> -		iommu_dev = iommufd_device_get_iommu_dev(idev);
->> -		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->> -			rc = -EINVAL;
->> -			goto out_unlock;
->> +		if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
->> +			iommu_dev = iommufd_device_get_iommu_dev(idev);
->> +			if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->> +				rc = -EINVAL;
->> +				goto out_unlock;
->> +			}
->
-> What happens when viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU? A
-> nested hwpt is not valid for such a viommu, but this code skips the
-> check and still calls iommufd_viommu_alloc_hwpt_nested(). That function
-> dereferences viommu->iommu_dev->ops, which after the next patch aliases
-> tsm_dev. How about rejecting it explicitly:
->
->          if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU) {
->                  rc = -EOPNOTSUPP;
->                  goto out_unlock;
->          }
->
+commit 90009b7c04d34fd6a20b51652628a203f71fd40f
+Author: Rosen Penev <rosenp@gmail.com>
 
-I add a similar check in PATCH 16 https://patch.msgid.link/20261125081121.379481-17-aneesh.kumar@kernel.org 
-I can move that check into this patch.
+PCI: mvebu: Reset Root Ports with PERST#
 
->
->          iommu_dev = iommufd_device_get_iommu_dev(idev);
->          if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->                  rc = -EINVAL;
->                  goto out_unlock;
->          }
->
->>   		}
->>   		hwpt_nested = iommufd_viommu_alloc_hwpt_nested(
->>   			viommu, cmd->flags, &user_data);
->> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
->> index 472381b96a8e..dab499d24c45 100644
->> --- a/drivers/iommu/iommufd/viommu.c
->> +++ b/drivers/iommu/iommufd/viommu.c
->> @@ -105,6 +105,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->>   	 * pluggable IOMMU instance (if exists) is responsible for refcounting
->>   	 * on its own.
->>   	 */
->> +	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
->>   	viommu->iommu_dev = iommu_dev;
->>   
->>   	rc = ops->viommu_init(viommu, idev->dev,
->> @@ -218,10 +219,12 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
->>   		goto out_put_idev;
->>   	}
->>   
->> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
->> -	if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->> -		rc = -EINVAL;
->> -		goto out_put_idev;
->> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
->> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
->> +		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
->> +			rc = -EINVAL;
->> +			goto out_put_idev;
->> +		}
->
-> Similar concern here, although a tsm-backed viommu does need vdevices,
-> so this path can't simply be rejected. Skipping the check means the core
-> accepts any idev for a tsm viommu, without verifying that the device is
-> managed by viommu->tsm_dev.
->
+This commit implements the reset_root_port() callback for mvebu PCIe
+Root Ports to pulse PERST# via the port reset GPIO, falling back to
+pci_reset_secondary_bus() when no reset GPIO is present.
 
+> diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/=
+pci-mvebu.c
+> index 4e9544d616226..d5c874d6c2b3a 100644
+> --- a/drivers/pci/controller/pci-mvebu.c
+> +++ b/drivers/pci/controller/pci-mvebu.c
 
-cca_vdevice_init() performs the required check. This keeps the vIOMMU
-backing validation close to where it is used. I can add a comment here
-stating that vdevice_init() must validate the vIOMMU backing tag.
+[ ... ]
 
--aneesh
+> @@ -1397,6 +1403,43 @@ static void mvebu_pcie_powerdown(struct mvebu_pcie=
+_port *port)
+>  	clk_disable_unprepare(port->clk);
+>  }
+> =20
+> +/*
+> + * Reset the device below a Root Port. The in-band hot reset that
+> + * pci_reset_secondary_bus() triggers through the emulated bridge does n=
+ot
+> + * reset every device (some only return to their boot ROM on PERST#), so
+> + * pulse PERST# when the port has a reset GPIO.
+> + */
+> +static int mvebu_pcie_reset_root_port(struct pci_host_bridge *bridge,
+> +				      struct pci_dev *dev)
+> +{
+> +	struct mvebu_pcie *pcie =3D pci_host_bridge_priv(bridge);
+> +	struct mvebu_pcie_port *port;
+> +	bool up;
+> +	int ret;
+> +
+> +	port =3D mvebu_pcie_find_port(pcie, dev->bus, dev->devfn);
+> +	if (!port)
+> +		return -ENODEV;
+> +
+> +	if (!port->reset_gpio) {
+> +		pci_reset_secondary_bus(dev);
+> +		return 0;
+> +	}
+
+[Severity: High]
+Does this break modular builds with CONFIG_PCI_MVEBU=3Dm?
+
+CONFIG_PCI_MVEBU is tristate, but pci_reset_secondary_bus() in
+drivers/pci/pci.c is not exported, so building pci-mvebu as a module
+fails at modpost with an undefined symbol error.
+
+[ ... ]
+
+> @@ -1622,6 +1665,7 @@ static int mvebu_pcie_probe(struct platform_device =
+*pdev)
+>  	bridge->child_ops =3D &mvebu_pcie_child_ops;
+>  	bridge->align_resource =3D mvebu_pcie_align_resource;
+>  	bridge->map_irq =3D mvebu_pcie_map_irq;
+> +	bridge->reset_root_port =3D mvebu_pcie_reset_root_port;
+> =20
+>  	return pci_host_probe(bridge);
+>  }
+
+[Severity: High]
+Can registering reset_root_port here cause pcibios_reset_secondary_bus()
+to clear PCIE_CMD_OFF on the Root Port with stale boot-time state?
+
+Whenever host->reset_root_port() returns 0, the PCI core restores the
+Root Port's saved config space:
+
+drivers/pci/pci.c:pcibios_reset_secondary_bus() {
+    ...
+	if (pci_is_root_bus(dev->bus) && host->reset_root_port) {
+		ret =3D host->reset_root_port(host, dev);
+		if (ret)
+			pci_err(dev, "Failed to reset Root Port: %d\n", ret);
+		else
+			pci_restore_state(dev);
+
+		return;
+	}
+    ...
+}
+
+During probe, mvebu_pcie_setup_hw() clears PCI_COMMAND_IO,
+PCI_COMMAND_MEMORY, and PCI_COMMAND_MASTER in PCIE_CMD_OFF before
+pci_bus_add_device() captures the initial pci_save_state() snapshot.
+Even with CONFIG_PCIEPORTBUS enabled, pcie_port_device_register() calls
+pci_clear_master() right before pcie_portdrv_probe() saves state because
+mvebu_pcie_map_irq() returns 0 for bus 0 and service IRQ allocation
+fails.
+
+Later, pci_enable_bridge() enables those bits in hardware and sets
+enable_cnt and is_busmaster on the Root Port without updating its saved
+state.  On any subsequent function or bus reset (including on ports
+without reset_gpio), pci_restore_state() writes the stale PCI_COMMAND
+back to PCIE_CMD_OFF via mvebu_pci_bridge_emul_base_conf_write(),
+clearing bus mastering (and IO/memory decoding when CONFIG_PCIEPORTBUS
+is disabled).
+
+Because enable_cnt and is_busmaster remain set in software,
+pci_enable_bridge() returns early on endpoint driver rebind and never
+re-enables PCIE_CMD_OFF, breaking downstream DMA/MSI and MMIO until
+reboot.  Calling pci_save_state(dev) before returning from
+mvebu_pcie_reset_root_port() would keep the live Root Port state from
+being overwritten.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060752.1243=
+189-1-rosenp@gmail.com?part=3D1
