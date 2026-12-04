@@ -1,95 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415844;
-	b=CiYYIyuCh9aa2lAqS6hZbB3ActjO3tknjQJRB7uF/dxrw4z1RxGlwc74DKjDz0LpHt4N
-	 eN717QCP0Fcomw7qS9BOFXcwQOsi7bVy9CsrVV7aZ4F6taJNhHvAc94kKVKnAfMwYe4lN
-	 P+Ym+nhqut1tfBkwHpHbtoFpup2bXdVNH1NjrvEC9ESPaRrHCS6YV45xksBAaQiiPSn+S
-	 SSRaiKWGnx8Zo2wGDEjDJXgO1GaODCesVZETBK7bs9iG0QL769/nL0HDW16nwVcIb9SRx
-	 MZYyzSKvHO6JmKx1C8oGHSkyJ4x/5nHr0nqO9QLFH3j+dDtknXmJM5pF5P8pS4zA4Pg==
+	t=1796416059;
+	b=Bf9LToJaZbl1RPwoqUBrhvoFSNcpgXTZdN3I2zCZD8Mrnn2wDliVHz7mV5CpTwZC9eP8
+	 pIpioiR2891ncH92W56n4+KHcetWLwq5AqOWMjduA1kiM+o2qqXTlIYSfRQQl/naxzjmj
+	 wAJrO7MuoR2G4ewTsge3M5cgg6EbohZWQge1x5gRoyi2kbA9G0Rau4t7z5dFGgP4O9Re0
+	 Ya+OmXjPfhSlyuL+3zC/sPCn1tqZNBsmI0xIdgn/p6JXcl7faK2rDRQigF/TndCD4Shwx
+	 f/zY2LIckTtF3dNj1M+9MKRzyMiQJOCxrmVwxuNvA/ECa/ekDXZHe1CRCvgeikLMeJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415844;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
-	b=r2WHy5qqw2ZAS9jaZ0bl2xlSKU+6tLNFv2amjH0SPT23y39np3VlIaXMp66UL1IxWzrP
-	 8wq6qMcaXeT6pR6YnbZKTNIbPDNBwVx6InF37IE+KkhdK3DIMIQcgOD9bOa1szAra/1sd
-	 3a/mxMz7lCj0gMmh1mkNWJEJhLipeLW25eLE3sGz/3pHwfdL4mx/vyrb31XTCv9wVizjp
-	 of7aZVhfL6xAcz8qSzL6KNIpMIcHEaFg7iNCPIGkQ5tX1jjagXUgbEGTBplRjSE5ExXPj
-	 enMqxzetQNjajolr+3MnA9PduXSOgGbiUnxa1sYweRTUR89hNju1jhdtZVgNPNt+V/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416059;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JJAScCTUFA07Psuxm1iZ7ZNiRKT4pYAV++hAYrPglk0=;
+	b=F5tvhMfWwsbD64mzfTNbzkG8RHLYf1SAe/nXs9Hd1lC8q3oCfWEQy+bNVKqsQ/86S5DG
+	 YhvUomUDvndzbJldtcumpFVcGEujZOfRdo15Wh6ArjnlZvJc27sw55z9SEpDsY8OqFU4q
+	 vR7/Bxr49cot4kcaKR3lBuFEP/wGyduQDtzNb4hx1Lj8FQVivb1kwu0418tC+/zyb4JUP
+	 tNO2ekEZ7JwxMg7cWiv5N83w5gOiEuY1usuARUu5+wJIk3G701lMZY3UTXgLF/XbR5Msc
+	 W0doBrOb8KXxngDx7KtY1IxePyJ7RSdpQMCoE41ioGvpwayf+EoOCvuuwQEZnOfsvUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD8ZoLN6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5307C606A32C;
-	Fri,  4 Dec 2026 20:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5307C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F26606A322;
+	Fri,  4 Dec 2026 20:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796415844; x=1827951844;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
-  b=h5zH57XoRzbxe6Cs87YRg3/aoYhQnRLF5oiTkSVrE5D1K9Jy08isEaqM
-   Edz7zBjRTLuyB2LPjzzQF5AeFD28H95U1sUnF7W+Icb9FMKzX0roDCFAj
-   ExrYbkKwASWJZkYCHRCshoBZX6KDZ3V4mHi4ZbgiOAYbwcSfLbGdSLlmu
-   xAmBVfMoMcSc5wdA2bxI3hGrbKHBtlK9SK2NV8v7xBPr15nOJfxLzKu6i
-   vnwnuqVowgWSciwC9gtPtAroHkAq0Xa3inlRqS7tXTLHL13lWbPCAx++Y
-   YajySLLGApioo7ZRIKgPXxQD9blzemaHKMSmxNxOzqhEYAJtYIMoNcJAq
-   w==;
-X-CSE-ConnectionGUID: WGBVWasBTGKLywalrQEfMw==
-X-CSE-MsgGUID: rSeiO3lpTTSKN62nBWw9Yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5293523"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5293523"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:24:03 -0800
-X-CSE-ConnectionGUID: LJUu7G39TUa94pw6NujqVA==
-X-CSE-MsgGUID: 85YT5Rq0RW64O/8liq8jbw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14421976"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:23:51 -0800
-Date: Fri, 4 Dec 2026 22:23:49 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: aditya.garg@linux.dev, alexandre.belloni@bootlin.com, andy@kernel.org,
-	asahi@lists.linux.dev, bhelgaas@google.com, bp@alien8.de,
-	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com,
-	dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
-	griffin@kroah.com, hansg@kernel.org, hpa@zytor.com,
-	ilpo.jarvinen@linux.intel.com, j@jannau.net, jarkko@kernel.org,
-	jic23@kernel.org, jmorris@namei.org, keyrings@vger.kernel.org,
-	lee@kernel.org, lenb@kernel.org, linusw@kernel.org,
-	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux@roeck-us.net,
-	mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
-	nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
-	platform-driver-x86@vger.kernel.org, pv4k@odayny.com,
-	rafael@kernel.org, roberto.sassu@huawei.com, serge@hallyn.com,
-	sidemantoine@gmail.com, sre@kernel.org, sven@kernel.org,
-	tglx@kernel.org, wim@linux-watchdog.org, x86@kernel.org,
-	zohar@linux.ibm.com
-Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-Message-ID: <axMhVQ8seOE1nIVD@ashevche-desk.local>
-References: <axLL5X8wA-DULZgY@ashevche-desk.local>
- <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD8ZoLN6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5401F0093B;
+	Fri,  4 Dec 2026 20:27:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796416059;
+	bh=JJAScCTUFA07Psuxm1iZ7ZNiRKT4pYAV++hAYrPglk0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gD8ZoLN6yDtko+PN5aQnvA/ov0wrhX1oEpzrd0+yShv281ARuqatS6MdLEIj0Isuc
+	 Clibq0DFVsPe9CAzMnE5K+ytCixghWcdN7ZM5CQaXItLNo0v+GLTLemHQdC/rKovL9
+	 88CWNmWYTGRtHoDJaIr+ib053VW0tAulfsEMBmU6Em+ACpw/6G2pv9lWnnnv1bs47w
+	 NlxNu9uQPa7JM8NvwZOwYvARYoU+ZiOAH9X8NCn/FTcgUZDn6lgY0sHyCZd68AGjKt
+	 unH9bctEQgwzWe7e7lLIW/YGrUPuE56AVMG96hpWI5AQDpzkt6m3rc6i2SpxCV/uov
+	 wrLLH+y5gTVKQ==
+Date: Fri, 4 Dec 2026 14:27:37 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Frank Li <Frank.Li@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	mhi@lists.linux.dev, Kishon Vijay Abraham I <kishon@kernel.org>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH 07/11] dt-bindings: PCI: qcom-ep: Add Nord PCIe Endpoint
+Message-ID: <179641605715.1173308.9817664490954999393.robh@kernel.org>
+References: <20261122-nord_ep-v1-0-6d8839ffa9aa@oss.qualcomm.com>
+ <20261122-nord_ep-v1-7-6d8839ffa9aa@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -101,52 +73,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261122-nord_ep-v1-7-6d8839ffa9aa@oss.qualcomm.com>
 
-On Fri, Dec 04, 2026 at 02:57:44PM -0500, Atharva Tiwari wrote:
 
-...
-
-> > > +	bool has_interrupt;
-> > 
-> > Why? Isn't non-positive value means no interrupt?
-
-> > > +	bool interrupt_enabled;
-> > 
-> > Why? Isn't IRQ core provides something for this?
+On Sun, 22 Nov 2026 08:26:20 +0530, Krishna Chaitanya Chundru wrote:
+> Add the qcom,nord-pcie-ep compatible for the PCIe Endpoint controller on
+> the Qualcomm Nord platform.
 > 
-> Sorry if i was not clear, but basically
+> Like the other DMA-capable controllers, it has three interrupts, requires
+> an IOMMU and uses the same five clocks as sa8775p. The instance that
+> supports MSI-X additionally exposes a dedicated MSI-X BAR as an eighth
+> "msix" register region, so permit Nord to carry seven or eight reg
+> entries while leaving the other controllers at seven.
 > 
-> has_interrupt means that there is a interrupt line present in ACPI and
-> the driver should write to NTOK key.
+> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/pci/qcom,pcie-ep.yaml      | 38 +++++++++++++++++++++-
+>  1 file changed, 37 insertions(+), 1 deletion(-)
 > 
-> interrupt_enabled means that interrupts are enabled (NTOK written successfully)
-> and interrupts can be used for reading and writing, thats why when a interrupt
-> is missed, the driver sets interrupt_enabled to 0:
 
-Okay, so this is the state of the communication with the remote side.
-
-> +	if (smc->interrupt_enabled) {
-> +		if (wait_for_completion_timeout(&smc->cmd_done,
-> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
-> +			return 0;
-> +
-> +		smc->interrupt_enabled = 0;
-> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
-> +	}
-> 
-> interrupt_enabled is not used anywhere else except in the resume code.
-> 
-> I will remove the has_interrupt variable, because you said non-positive irq
-> means no interrupt.
-
-This is usual interpretation of a value in IRQ (that's why in many places in
-the code it's signed; where it's unsigned 0 means NOIRQ).
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
