@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.212.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479906;
-	b=g1DM+q1qQA+DsemXgz/1KT0y2lOEDjYXx8zFUogItv9QP1rKGmBC+OYY/CbjofUHTBlE
-	 kxle1Ixc/qsq+VU8PACuZolwYn0GojeU7VBi5aMEUPRXQY2GWgAg3aEuBgjK4QMgVciKt
-	 XECQyhPJ8OBnp8lhf3kj3Z9ApAPLUYaB+LFHYBZIhxGX1Xb+u3/V4cESPNQ3Mq+buK1rg
-	 UR/uiBIfXh34M1o/t0pmv0YzMb5JN9twsZb6kRljhdyPyOYbDz+suaWNid9ZijqSXt+kF
-	 oWN/DZXZvlBV61DOvGUtXcQ6sxitamK8Ta4WLEZaA2E0FyubARWvbJ14STi2F+6cnHQ==
+	t=1796482211;
+	b=KFG4FViw3UNs5M9H14wy71TgPBsEtrD5t94vK35WQrNBjRh/1qYbH6po5ZOcogoyN2Gq
+	 zaqRnGim2/5M8Kc2hYQVK3ZXkJ5KBgUXm0dU/B8H+2a0OKOuscc/lOHKK7foYvzjVjIqi
+	 KZoI7VGRuRuTmJ/TvbFLxAxMPhhMaV+oRoieczPdGoGVnxH+fQqgtO3JfevVnSil+CTDQ
+	 EAxJUfghk2GDPcSJYtR5nan/uPADnFTHu9yuKE2BaNzd4i3uD4JWtUs1EzSyoZUsCQreG
+	 WfDF+NgltKg9vTElS4xAhhAdNZmQElcoS+DdS5eHGbdyRGToO9XBNqsJoAhbQrJfhNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479906;
-	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Obese-Trail:
-	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
-	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-CM-Envelope:X-AuthUser:
-	 X-CM-Analysis:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=mb/Pf/HlZhCbRZIx9SewdSLwTfo27lsp9vNj3ssW3jQ=;
-	b=DGzpzbygYubVovIDNLD3M1eNYU8Df+X6F7qO+EYQkqr5CEr+Y/z9mKia7w9cdhOhLX8J
-	 oeJNGSF1r7WKy4aXiTAxeKxP0yU+rbOa1xSAT79RDZQMJ8pA/BjbBTJGRKdPEJ9aDURmh
-	 FiUDhOBTSjhjeJtss1iOv8fqwbQygeGebtRM7yb2f+W9yLSkCB5cGEtgG/YeUovAm6hZz
-	 Qf/4R52bclgit3GmWZ0mAyXtwrgI7DaPTYqTIgF4wKostQ3nUWhKCRKqCWqa/yQBzngLS
-	 6PPc0uOwl2vRQ5Q2CoHFwvhrTb8EQAvzWPdWzYTxR4knpPB/KIyF5bdNSAiDzggQX1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482211;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OzFDBWeBQ967fPEIGVFgqBvENwigXB9MhhEgk6dQjJ0=;
+	b=tA7oM4Lrae1LniM0alR8TqWAwMeUnzQN4XnNf6OP/O446jjMb6Azz056rQqaWD+WpbJi
+	 XbmeUK9ow9GYC2T7c3lOUyL0ybkKf6OMBE8B9bV1hp6TXlX0sUVBnu1sZNahxywK0+ut7
+	 3dEB2eMMOh9bTNBJ62vIBn0+WAjrnouSMzcpllsxOu1I2nkOBUmdvUAEf190ubgyOlIvL
+	 MHwzxpC7IilO0hmSAHzMoGsneLyBabHw+G2oVkJPpDW0QVDcgOnjJ0F1vRxpQA8zhEFZf
+	 b32I75r/5g2+hvgX1J1EFuatrJpcg+vrd5/g+AY97sX+QOu1ymhljK339wpI/woPQpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kairaprime.com;
-	spf=pass smtp.mailfrom=kairaprime.com;
-	dkim=pass header.d=kairaprime.com header.i=@kairaprime.com header.a=rsa-sha256 header.s=hostingermail-a header.b=NGgn27c7;
-	arc=none smtp.remote-ip=23.83.212.18
-Received: from bisque.elm.relay.mailchannels.net (bisque.elm.relay.mailchannels.net [23.83.212.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyRaCfnH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77195606A322
-	for <linux-pci@vger.kernel.org>; Sat,  5 Dec 2026 14:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77195606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kairaprime.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kairaprime.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B78606A322;
+	Sat,  5 Dec 2026 14:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kairaprime.com header.i=@kairaprime.com header.a=rsa-sha256 header.s=hostingermail-a header.b=NGgn27c7
-X-Sender-Id: hostingeremail|x-authuser|ufuk@kairaprime.com
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id A40B11613E4
-	for <linux-pci@vger.kernel.org>; Sat, 05 Dec 2026 14:11:40 +0000 (UTC)
-Received: from fir2.relay.mail.hostinger.com (100-96-3-121.trex-nlb.outbound.svc.cluster.local [100.96.3.121])
-	(Authenticated sender: hostingeremail)
-	by relay.mailchannels.net (Postfix) with ESMTPA id 099CB160696
-	for <linux-pci@vger.kernel.org>; Sat, 05 Dec 2026 14:11:35 +0000 (UTC)
-X-Sender-Id: hostingeremail|x-authuser|ufuk@kairaprime.com
-X-MC-Relay: Neutral
-X-MailChannels-SenderId: hostingeremail|x-authuser|ufuk@kairaprime.com
-X-MailChannels-Auth-Id: hostingeremail
-X-Obese-Trail: 454a45ee5f1920e7_1796479900568_78411739
-X-MC-Loop-Signature: 1796479900568:2584452564
-X-MC-Ingress-Time: 1796479900568
-Received: from fir2.relay.mail.hostinger.com (fir2.relay.mail.hostinger.com
- [148.222.54.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.96.3.121 (trex/8.0.2);
-	Sat, 05 Dec 2026 14:11:40 +0000
-X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibGludXgtcGNpQHZnZXIua2VybmVsLm9yZyIsInR
-	lbmFudCI6InVmdWs9a2FpcmFwcmltZS5jb20iLCJ4X2N1c3RvbWVyIjoidWZ1a0BrYWlyYXByaW
-	1lLmNvbSJ9
-X-Hostinger-Mail-Id: c65eecc4f0b511f1bc76bc241188ec74
-Received: from smtp.hostinger.com (94.110.69.244)
-  by smtp.hostinger.com (KumoMTA ::ffff:127.0.0.1) 
-  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id c65eecc4f0b511f1bc76bc241188ec74 for <linux-pci@vger.kernel.org>;
-  Sat, 5 Dec 2026 14:11:33 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kairaprime.com;
-	s=hostingermail-a; t=1796479893;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=mb/Pf/HlZhCbRZIx9SewdSLwTfo27lsp9vNj3ssW3jQ=;
-	b=NGgn27c79RtipaYTsV/8JWTuBpkeZdaX1nPKtJGPu1UKyAJwNxgExhFpd166h9p2h5XhYl
-	lA8ziG8LgokR3sTIT+lfFoKnAwl1e4taskKUNdiikc0uhZ/H4YWN+PKkd5OVyozpZyCRis
-	mN+oXcXg0a/cAMZKYS1VATBqGGpBneTNmqeaXoE0FBXvB/NMhOvX4GkSyBykxAbu4rP0io
-	gRaFsfJm6skjMM3qBQlxL3jxLOHAC5pGYRq5RKL77UhTr5yijLlbCe7siz+NoolTWo+l8n
-	Xvdt2doPpL7nW4uBjJoKMbBT6FPq0BJAROZc1RwBxnr9qetscYlhlWzTSRb4+A==
-X-CM-Envelope: MS4xfIVur16yZq5EV/+r8VZkRuKhcPksYYl9a9htRp2zqpr0R/c8D24QH6QD0ltLD1s35E1svwfGnJAxaqBqyby08KKN8trjWcJarUW3m/vjhmynh8s5uIoo FO04XZEhF88deSjWX8jcCshxfOwSkFdSa4ka6zrRtAFYPc6y6nKkuvAF42HKzjgyjcOtnMfuhYSXsd++VSmT4p112iZTOFhEV01M21/3CKjMuBFZXbV6uWPY /7FcJztfaPsYYPEF4hlhiFnBdgbQfpLr/NJUonlLAdh30JQoXNMAYwLNp8DspzCSUPwIw1RGYF9RqvlfrVzTzHfhgE48XaL080GMtCawA9O0ZUWT5lgU7h72 kluQzvynFLuw9NcQHuyMcs6mG4QVoDOOt6p+c2XO1qcrU+gI3aM=
-X-AuthUser: ufuk@kairaprime.com
-X-CM-Analysis: v=2.4 cv=CoDtcW4D c=1 sm=1 tr=0 ts=6b141b95 a=j1xvbcE0a2Xj2/IcAejDdQ==:117 a=j1xvbcE0a2Xj2/IcAejDdQ==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=SbHULL-TUm-zD8PSbaMA:9 a=QEXdDO2ut3YA:10
-Received: from [127.0.1.1] ([94.110.69.244])
-	by smtp.hostinger.com with ESMTPSA
-	id GC4tBZQbFGsbZDYAms3YdA
-	(envelope-from <ufuk@kairaprime.com>); Sat, 05 Dec 2026 14:11:32 +0000
-From: Ufuk Kazan <ufuk@kairaprime.com>
-To: Mika Westerberg <westeri@kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
- Yehezkel Bernat <YehezkelShB@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>,
- linux-usb@vger.kernel.org, linux-pci@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [BUG] thunderbolt: Titan Ridge (8086:15ea) hard platform hang
- under thunderbolt_net RX load; BIOS-enabled ASPM L1 + LTR survive
- pcie_aspm=off
-In-Reply-To: <179646396933.3956466.15961095004833114090@kairaprime.com>
-References: <179646396933.3956466.15961095004833114090@kairaprime.com>
-Date: Sat, 05 Dec 2026 15:11:31 +0100
-Message-ID: <179647989176.872911.14603165681111567690@kairaprime.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyRaCfnH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC31E1F0092B;
+	Sat,  5 Dec 2026 14:50:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796482211;
+	bh=OzFDBWeBQ967fPEIGVFgqBvENwigXB9MhhEgk6dQjJ0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fyRaCfnHvEnM1Tu055blO0yN6e/dqUmuCjYPReZLG+6FafNBqYU75w/8dh0rr/urm
+	 myEXauAGAIJBk2vWwTYowOLRaHzVj8/T+jdF+HWDIjaHR6V6Z75juOvqFeXazriS/8
+	 SZddqcjmUqKzvaBwq/nvvock1Dqoj0fnyh1Sfrs8M6C+cEurkIJ6/16ORSvqkPmu4l
+	 5wZWZcRxatfb8OJZgWtkGXq2zqvTW6OqqGdptuPJdu5rOCfi5Lv3XZmnSmk06to6Ek
+	 fKIYx4rRHkZZq38PdsSDfviyYChKNH2b0bsDTV3LhPxRSz4uHlwBYGT11KMqmH8Tn6
+	 vOUY98YWH2kGw==
+Message-ID: <sashiko-outbox-251657@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/2] gpu: nova-core: publish typed SR-IOV PF APIs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Simon Song" <xinmengs@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: "Zhi Wang" <zhiw@nvidia.com>, alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, "Liam
+ R. Howlett" <liam@infradead.org>, linux-mm@kvack.org, "Lorenzo Stoakes" <ljs@kernel.org>
+In-Reply-To: <20261204144900.286240-2-xinmengs@nvidia.com>
+References: <20261204144900.286240-1-xinmengs@nvidia.com>
+ <20261204144900.286240-2-xinmengs@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 14:50:09 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,21 +60,107 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Correction to my report below: the XPS rows for ring 2048 and 4096
-were not valid. A leftover modprobe.d file kept the module at
-ring_size=1024 during those runs. I re-ran them with the ring size
-verified after each reboot (20 s, 2 streams per direction, uncapped):
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: sriov_enable() enables VFs when vGPU is
+  disabled
+- [Low] gpu: nova-core: unnecessary pin_data and existential lifetime on
+  NovaCoreVfApi
+--
 
-  XPS RX at ring 1024 / 2048 / 4096:
-    from ZBook-A, one link:      66 /   0 /   0 errors/GB  (~1.7 GB/s)
-    from ZBook-B, one link:      17 /   0 /   0 errors/GB  (~1.7 GB/s)
-    both links at once, link A: 475 /   0 /   0 err/GB (1.09/1.38/1.38 GB/s)
-    both links at once, link B: 331 /   0 /   0 errors/GB  (~1.4 GB/s)
+commit 173e704bc431988bf97e2a84f11723ac19f1a271
+Author: Zhi Wang <zhiw@nvidia.com>
 
-So on the TB4 side a 2048-entry ring removes the receive errors
-completely, also with both links loaded; 4096 adds nothing. The ZBook
-numbers (ring 256 vs 1024) and the rest of the report stand.
+gpu: nova-core: publish typed SR-IOV PF APIs
 
-Ufuk Kazan
+This commit registers NovaCoreVfApi as typed SR-IOV PF data during probe,
+implements the sriov_enable() and sriov_disable() callbacks, and exposes a
+VF-side handle and instance guard for managing vGPU instances.
+
+> diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driv=
+er.rs
+> index bea1b1b0844c9..34c35b5e648fc 100644
+> --- a/drivers/gpu/nova-core/driver.rs
+> +++ b/drivers/gpu/nova-core/driver.rs
+
+[ ... ]
+
+> @@ -154,4 +169,21 @@ fn probe<'bound>(
+>              },
+>          })
+>      }
+> +
+> +    fn sriov_enable<'a>(
+> +        _dev: &'a pci::Device<Core<'_>>,
+> +        _this: Pin<&Self::Data<'a>>,
+> +        token: pci::SriovEnable<'a>,
+> +    ) -> Result<pci::SriovEnabled<'a>> {
+> +        token.enable_all()
+> +    }
+
+[Severity: Medium]
+Can sriov_enable() enable hardware VFs on a PF that booted with vGPU
+disabled?
+
+probe() unconditionally installs _vf_registration even when
+VgpuState::Disabled leaves gpu.vgpu_manager() as None (for example on
+non-vGPU architectures or when FSP disables vGPU), so SriovEnable::enable()
+sees a non-null registration pointer and calls pci_enable_sriov().
+
+Writing to sriov_numvfs then creates PCIe VFs on a GPU whose GSP firmware
+booted in bare-metal mode without SR-IOV mode or WPR2 VF partitions, leaving
+unconfigured VFs that NovaCoreVfApi::handle() rejects with ENODEV.
+
+Should sriov_enable() check _this.gpu.vgpu_manager().is_some() and return
+Err(ENODEV) when vGPU is disabled?
+
+[ ... ]
+
+> diff --git a/drivers/gpu/nova-core/vgpu/vgpu_api.rs b/drivers/gpu/nova-co=
+re/vgpu/vgpu_api.rs
+> index b263e96098a80..1064e461cd269 100644
+> --- a/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+> +++ b/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+
+[ ... ]
+
+> @@ -51,27 +52,38 @@ fn from(vgpu_properties: &VgpuProperties) -> Self {
+>  }
+> =20
+>  /// PF-owned operations available while a VF driver is bound.
+> -pub struct NovaCoreVfApi<'gpu> {
+> +#[pin_data]
+> +pub struct NovaCoreVfApi<'gpu>
+> +where
+> +    // The GPU resources are invariant in their lifetime, which outlives=
+ this API borrow.
+> +    exists<'gpu_resources>: 'gpu,
+> +{
+>      pdev: &'gpu pci::Device<device::Bound>,
+> -    cmdq: &'gpu Cmdq<'gpu>,
+> -    vgpu: Option<&'gpu VgpuManager<'gpu>>,
+> +    #[uses('gpu_resources: invariant)]
+> +    cmdq: &'gpu Cmdq<'gpu_resources>,
+> +    #[uses('gpu_resources: invariant)]
+> +    vgpu: Option<&'gpu VgpuManager<'gpu_resources>>,
+>      total_vfs: Option<NonZero<u16>>,
+>  }
+
+[Severity: Low]
+Does NovaCoreVfApi need #[pin_data] and exists<'gpu_resources>: 'gpu?
+
+Both Cmdq and VgpuManager already hide their internal invariant lifetimes
+behind their own existential clauses so they remain covariant, and Gpu itse=
+lf
+is covariant as relied on by NovaCoreApi::new().  The comment claiming the
+borrowed GPU resources are invariant is therefore inaccurate.
+
+Because any T implements PinInit<T, Infallible>, NovaCoreVfApi can remain a
+plain struct returned directly from NovaCoreVfApi::new(), avoiding the
+with_vgpu() and with_project_ref() closures and letting open_instance() take
+&self like close_instance(), reset_instance(), and is_available().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144900.2862=
+40-1-xinmengs@nvidia.com?part=3D1
