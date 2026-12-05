@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796446074;
-	b=iFTS9MtET0089VMR9m1s8Jd45pv+gdsnZrVjiUU/aOlkwaZqflip7QsuwHbWHdeO92M2
-	 7KeUgNNEirADS7odW03AjIe8QdyzG7YgU+qwG7qjdjvytqkATw66oyrYfeaf16Ib58o5Y
-	 YSNpoJM2PHa/MSwChe4x9aduyiw25w8lw4hjfv9xldcrwDwcCmG+ZhbL/qsPmRtmaNH5H
-	 SQckXX6blyGp2md06DBKcAuMk4OUTvfAcFL42PlmQeOQXF1Ut5wOWcK0/aIxbFaitcz+D
-	 6WrzxJTF1qhimcUi3tq5c+0b7LSUtTyZzVBkqMWpWFIQLoonWanw0wk03NjMiI+cDUQ==
+	t=1796446094;
+	b=rxDmQdvMMQ1RWZWShIK0tmzwn7/XfW8FgnF+s6avm08iS+8BnHJDBgtZqQTYXBUd1TEX
+	 6w5lbvMHqISxrxoCOc96/PVI4Xo/ZK25spsEneGTxs3UtiHkBlo1oV7E/oxw6i36g/k+a
+	 69ZRK8K9DXww2M2MPio48muya+dneLZ1CKGkU4umIYLjxWNyTkkFYhY1Shdsp9ocECMwv
+	 n4Up1JuPIrzMSdAtZhoyHr+YzgH/e0vnW8Dn5Oy+UuwvguNWzaeys6AL/xGGmgeYiOTmx
+	 XgBFCbAd1576jhg8vrvGiqmetcDJCKzDl9A/E43M2KfDrjkeCxREfXC1XPUPG9n4fTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796446074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796446094;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vtIPKpEtAuKc4cxqBVxej6RYhKOW8Qg1G1wJpcfd7JI=;
-	b=efG/0Ff5VcDBHTck80AUQw9gfKzb7LxKRvaEMUeuvZJwuPMpnPjM1i6yzae+4ltc+XST
-	 geX6CvkUfccpU//NthheFmKGZkHnGKxGZ8sxaYwqUzX3P8WZlxp6a3bm1BCjFKw3Za5o/
-	 mjTvYAicMSP5OD13nlmHXime/jkTcKeVj+ldpApXIQVgKGxd+3A+0yONDbrAaILDtm36q
-	 UHANAtoTlwEd4YtM7/nNXBjLwL7jj+DdzwGbe2ZE7YJPlu5i/VW9QIMVOTPTp9ST0M+gS
-	 mCbsuhaBOZZ19Yeh62LkHV5H5NElr1usFSJrBP/p0khSC7khf/znvVFIKAqokOI1lpw==
+	bh=8vqbXaHOJ4YLt4JoV82nOukJYEdAs5SsNVJcgIVl1UI=;
+	b=L/Lr1qVlRTWHEStsb83Nem9c0oZhucDibr6IOlFwkHrH8U2GNjbVz4nCKYEEADjE5bZM
+	 n+8iadbrkzAfDK6mKvXgAvhsCdSpzFbsrUfiNlfnGT1OeFiaSKUkTeGQzVwtltBMGOOmO
+	 R+dIvilzeuvriAcm2rG9+7W6+LkP1fUpLWHV305DuI/iYqaqEW4FfTGza4n9PdKfgm4mB
+	 /noPka5zhvd3p4kEE3jGawRKGtJPFBju6u3nnzbxydAdOcQj4hLJxgtm8Lf7+jxvCA+ls
+	 qSMZsrfCAvb90Bou4HlIOkZshUBoTdf1XnSI0etl3k7CDE+NoXo4uuhmsZiAwBjuHHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1frOcWz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SADimyAl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B98606A322;
-	Sat,  5 Dec 2026 04:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15E1606A330;
+	Sat,  5 Dec 2026 04:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1frOcWz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E54641F00936;
-	Sat,  5 Dec 2026 04:47:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SADimyAl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6F71F00936;
+	Sat,  5 Dec 2026 04:48:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796446074;
-	bh=vtIPKpEtAuKc4cxqBVxej6RYhKOW8Qg1G1wJpcfd7JI=;
+	s=k20260515; t=1796446094;
+	bh=8vqbXaHOJ4YLt4JoV82nOukJYEdAs5SsNVJcgIVl1UI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=l1frOcWz5hKSmp8i8ScjeQ79+WrefAI7tHMF5Yrs7LvkDMvZzadgL2pzLGTDT8ySN
-	 pxu5lEv/84x8gqo4n81WlfPAlNahG+o5lFVlcsdYvcAiKtJrj1yetvEYayplB7U9xK
-	 MS2FuZO0t43T4Bu4RKe/qocyZDCKgKCkABDunFssfy89iyNP/8011GZE5nw48Ukih+
-	 RSPO6m0FvE2GLnsvfo4t0ADu/NcFTY/Nq+ntq5/tiNHHCyYWC+H5gEOuI6v3UinT3u
-	 DK91gEERhTb9R8HEELiyRMKZG90PO6vDlX/Rk+2eFlkB4XPtqeIp2qeXbgAwI3UPEH
-	 iUbwbzLL8qI1Q==
-Message-ID: <sashiko-outbox-251099@kernel.org>
+	b=SADimyAltP/dXJxoXdAf6qVy5lhkZv9KSMNN+IPQfje6HZbE0ICQ6CMGpiEkBD9zA
+	 wpGhY36SHTqnkgzcBVqHh+e5A3Sb5+4geCwLosV24AnFRsn/u5dsT2Bm1MBRAv8Msi
+	 7yVfFf0t5Rye/2wxxGJl4Ek1Uet0wZTA0CKKTIUlinasWodF0SAEKeIp1wgoo5X7Nc
+	 zMbK27q+X87o+hUpGbZMQjjffiB3wqlWByCdIO4vpACOdlXahJtkpWYBB2gnc7//Z+
+	 XsRNP8sh217cjKDbSXd9F8oEfuQ86p3BF1tKKV5/CuGQEn03o3/wf3OM6a6PTCJ2lw
+	 0a0/040Pz/Idg==
+Message-ID: <sashiko-outbox-251100@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 17/19] PCI/CXL: Restore CXL state after CXL bus
- reset
+Subject: Re: [PATCH v18 16/19] PCI/CXL: Expose CXL Reset as a PCI reset
+ method
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Srirangan Madhavan" <smadhavan@nvidia.com>, linux-cxl@vger.kernel.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261205041453.3946529-18-smadhavan@nvidia.com>
+In-Reply-To: <20261205041453.3946529-17-smadhavan@nvidia.com>
 References: <20261205041453.3946529-1-smadhavan@nvidia.com>
- <20261205041453.3946529-18-smadhavan@nvidia.com>
+ <20261205041453.3946529-17-smadhavan@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:47:53 +0000
+Date: Sat, 05 Dec 2026 04:48:14 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,264 +60,288 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [High] PCI/CXL: bus reset precedes cxl_bus and bypasses CXL state
-  restore
-- [Medium] PCI/CXL: cxl_restore_command_after_pci_reset() enables BME
-  before CXL.cache
-- [Medium] PCI/CXL: clear HDM reset flags before
-  cxl_reset_save_disabled_state()
-- [Medium] PCI/CXL: cxl_hdm_cache_copy_decoders() restores stale
-  global/DVSEC control
+- [High] PCI/CXL: cxl_reset_function() omits cxl_reset when enabled
+  after probe
+- [High] PCI/CXL: cxl_reset_function() falls back to FLR with single CXL
+  protocol
+- [High] PCI/CXL: VFIO guest can clear DVSEC control to bypass
+  cxl_reset_function()
+- [High] PCI/CXL: cxl_reset_function() can run before Normalized
+  Addressing discovery
+- [High] PCI/CXL: cxl_reset_function() state_saved check breaks raw
+  reset callers
+- [Medium] cxl: devm_cxl_enable_hdm() fails to update cached global_ctrl
+- [Medium] pci/cxl: cxl_reset_wait_cache_wbi() omits final status poll
+  after timeout
+- [Medium] PCI/CXL: cxl_reset_execute() writes stale dvsec_ctrl after
+  cxl_port unbind
+- [Medium] PCI/CXL: unlocked bus->devices check and TOCTOU race in
+  cxl_reset_function()
+- [Medium] PCI/CXL: cxl_port probe/unbind races with
+  cxl_reset_function()
+- [Medium] PCI/CXL: cxl_reset_hdm_unmark() runs before state cleanup and
+  HPA release
 --
 
-commit c319055ba82e6bf1029bb7ad4f1963f988e31965
+commit 3a501efb8899451afa7458cc7065fa2f49abb4dc
 Author: Srirangan Madhavan <smadhavan@nvidia.com>
 
-PCI/CXL: Restore CXL state after CXL bus reset
+PCI/CXL: Expose CXL Reset as a PCI reset method
 
-This commit saves and restores cached CXL HDM decoder and DVSEC control
-state across a CXL bus reset, refreshing per-decoder settings from the
-live cache before restoring them.
-
-> diff --git a/drivers/cxl/core/hdm_state.c b/drivers/cxl/core/hdm_state.c
-> index 497709bffff2b..139a141c0eac3 100644
-> --- a/drivers/cxl/core/hdm_state.c
-> +++ b/drivers/cxl/core/hdm_state.c
-> @@ -284,6 +284,37 @@ struct cxl_hdm_info *cxl_hdm_cache_snapshot(struct c=
-xl_hdm_info *const *slot)
->  	return copy;
->  }
-> =20
-> +/**
-> + * cxl_hdm_cache_copy_decoders() - refresh the decoders of a snapshot
-> + * @slot: cache pointer owned by the device
-> + * @dst: snapshot of the same device from cxl_hdm_cache_snapshot()
-> + *
-> + * Copy only the per-decoder settings, which region commit and teardown =
-keep
-> + * current. Leave the rest of @dst, including global and DVSEC control, =
-as
-> + * captured: a refresh during a reset may have read those registers from=
- a
-> + * device that returned all-ones.
-> + *
-> + * Return: 0 on success, -ENXIO when nothing is published, or -EINVAL wh=
-en
-> + * @dst holds a different number of decoders.
-> + */
-> +int cxl_hdm_cache_copy_decoders(struct cxl_hdm_info *const *slot,
-> +				struct cxl_hdm_info *dst)
-> +{
-> +	struct cxl_hdm_info *info;
-> +
-> +	lockdep_assert_held_write(&cxl_rwsem.region);
-> +	guard(rwsem_read)(&cxl_rwsem.dpa);
-> +	info =3D *slot;
-> +	if (!info)
-> +		return -ENXIO;
-> +	if (info->decoder_count !=3D dst->decoder_count)
-> +		return -EINVAL;
-> +
-> +	memcpy(dst->settings, info->settings,
-> +	       flex_array_size(info, settings, info->decoder_count));
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can leaving global_ctrl and dvsec_ctrl unrefreshed restore stale control
-bits over a concurrent cxl_port unbind or bind?
-
-cxl_port bind and unbind hold device_lock(&endpoint->dev), not
-device_lock(&pdev->dev) or cxl_rwsem.region, and clear_mem_enable() /
-disable_hdm() do not check reset_pending or regs_offline:
-
-CPU0 (PCI reset)                  CPU1 (cxl_port unbind)
-cxl_reset_hdm_prepare()
-  snapshot pdev->hdm
-  (MEM_ENABLE=3D1, HDM_ENABLE=3D1)
-  ...                             clear_mem_enable()
-                                    cxl_set_mem_enable(..., 0)
-                                      clears MEM_ENABLE in HW
-                                      and pdev->hdm->dvsec_ctrl
-cxl_reset_hdm_restore()
-  cxl_hdm_cache_copy_decoders()
-    copies settings[] only
-  pci_cxl_restore_state()
-    writes stale dvsec_ctrl  <-- re-enables MEM_ENABLE after unbind
-
-Hardware is left with PCI_DVSEC_CXL_MEM_ENABLE and CXL_HDM_DECODER_ENABLE
-re-enabled while the endpoint is unbound and pdev->hdm records them
-cleared; a later cxl_port rebind then sees those bits already set and
-skips registering disable_hdm() and clear_mem_enable(), losing teardown
-ownership.
-
-Also, the comment's reason for skipping global_ctrl and dvsec_ctrl does
-not appear to hold, since the cache writers (cxl_set_mem_enable(),
-disable_hdm(), and cxl_hdm_read_state()) already filter out all-ones
-reads before updating pdev->hdm.  Should cxl_port bind/unbind be
-serialized against reset and global_ctrl/dvsec_ctrl refreshed along with
-settings[]?
+This commit registers cxl_reset_function() in pci_reset_fn_methods[] ahead
+of FLR, adjusts its probe error returns to -ENOTTY, and rejects execution
+when pdev->state_saved is false.
 
 > diff --git a/drivers/pci/cxl.c b/drivers/pci/cxl.c
-> index cc2d5a4f67df5..0d5225e8141b2 100644
+> index 1053aa2f66071..cc2d5a4f67df5 100644
 > --- a/drivers/pci/cxl.c
 > +++ b/drivers/pci/cxl.c
-> @@ -479,9 +479,14 @@ static struct cxl_hdm_info *cxl_reset_hdm_prepare(st=
-ruct pci_dev *pdev,
->  }
-> =20
->  /*
-> - * Restore window. Take the region lock again to write the HDM state bac=
-k. The
-> - * pending mark stays set: the caller does the host cache flush without =
-the
-> - * lock and then calls cxl_reset_hdm_unmark().
-> + * Restore window. Take the region lock to refresh the decoder settings =
-in
-> + * @snapshot from the cache and write the HDM state back. Leave @pdev di=
-sabled
-> + * on failure.
-> + *
-> + * Refresh the decoders now rather than rely on the copy taken before the
-> + * reset: a region commit or teardown during the reset has updated the c=
-ache,
-> + * and restoring older decoders would leave the device decoding ranges t=
-he
-> + * CXL core considers free.
->   */
->  static int cxl_reset_hdm_restore(struct pci_dev *pdev,
->  				 struct cxl_hdm_info *snapshot, u16 *command)
-> @@ -489,7 +494,9 @@ static int cxl_reset_hdm_restore(struct pci_dev *pdev,
->  	int rc;
-> =20
->  	cxl_region_quiesce_lock();
-> -	rc =3D pci_cxl_restore_state(pdev, snapshot, command);
-> +	rc =3D cxl_hdm_cache_copy_decoders(&pdev->hdm, snapshot);
-> +	if (!rc)
-> +		rc =3D pci_cxl_restore_state(pdev, snapshot, command);
->  	/* The registers are usable again; later teardowns write them. */
->  	cxl_hdm_cache_set_regs_offline(pdev, false);
->  	cxl_region_quiesce_unlock();
 
 [ ... ]
 
-> +int cxl_restore_state_after_pci_reset(struct pci_dev *pdev,
-> +				      struct cxl_hdm_info *snapshot,
-> +				      u16 *command)
-> +{
-> +	int rc;
-> +
-> +	device_lock_assert(&pdev->dev);
-> +	rc =3D cxl_reset_hdm_restore(pdev, snapshot, command);
-> +	if (rc)
-> +		cxl_reset_save_disabled_state(pdev);
-> +
-> +	return rc;
-> +}
-
-[Severity: Medium]
-Does clearing regs_offline and dropping cxl_region_quiesce_lock() before
-cxl_reset_save_disabled_state() open a race with concurrent region commits
-and teardowns on restore failure?
-
-cxl_decoder_commit() and cxl_decoder_reset() synchronize on
-cxl_rwsem.region and the reset flags rather than device_lock(&pdev->dev).
-If pci_cxl_restore_state() fails after re-enabling PCI_COMMAND_MEMORY (and
-similarly after commit "PCI/CXL: Flush host and device caches for CXL bus
-reset" adds cxl_reset_hdm_unmark() before cxl_reset_save_disabled_state()),
-a concurrent commit can run while the device is about to be disabled:
-
-CPU0 (reset restore error)        CPU1 (region commit)
-cxl_reset_hdm_restore()
-  pci_cxl_restore_state()
-    enables PCI_COMMAND_MEMORY
-    fails
-  set regs_offline =3D false
-  cxl_region_quiesce_unlock()
-                                  commit_store() -> cxl_decoder_commit()
-                                    programs HDM MMIO
-cxl_reset_save_disabled_state()
-  clears PCI_COMMAND_MEMORY  <-- disables device under live commit
-
-In addition, if cxl_hdm_cache_copy_decoders() fails before
-pci_cxl_restore_state() runs, regs_offline is still cleared even though
-BARs and PCI_COMMAND_MEMORY were never restored, allowing a concurrent
-cxl_decoder_reset() to access disabled HDM MMIO registers.  Should
-cxl_reset_save_disabled_state() run before unmarking reset_pending and
-keep regs_offline set when restoration fails?
-
-> +int cxl_restore_command_after_pci_reset(struct pci_dev *pdev,
-> +					const struct cxl_hdm_info *snapshot,
-> +					u16 command)
-> +{
-> +	int rc;
-> +
-> +	device_lock_assert(&pdev->dev);
-> +	rc =3D cxl_reset_save_restored_state(pdev, command);
-> +	if (rc)
-> +		return rc;
-> +
-> +	rc =3D cxl_reset_enable_cache(pdev, snapshot);
-> +	if (rc)
-> +		cxl_reset_save_disabled_state(pdev);
-> +
-> +	return rc;
-> +}
-
-[Severity: Medium]
-Should cxl_reset_enable_cache() run before cxl_reset_save_restored_state()
-here?
-
-Calling cxl_reset_save_restored_state() first re-enables Bus Master Enable
-and interrupts and overwrites saved PCI state before CXL.cache is
-restored.  If cxl_reset_enable_cache() then fails, BME has already been
-enabled in hardware before cxl_reset_save_disabled_state() attempts to
-disable it again, whereas cxl_reset_execute() enables CXL.cache first and
-calls cxl_reset_save_restored_state() last.
-
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index 9ab647719c9f3..3d9647c110dda 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-
-[ ... ]
-
-> @@ -5112,7 +5118,15 @@ static int cxl_reset_bus_function(struct pci_dev *=
-dev, bool probe)
->  		pci_write_config_word(bridge, dvsec + PCI_DVSEC_CXL_PORT_CTL,
->  				      reg);
+> @@ -823,7 +823,7 @@ int cxl_reset_function(struct pci_dev *pdev, bool pro=
+be)
 > =20
-> +	if (!rc && snapshot)
-> +		rc =3D cxl_restore_state_after_pci_reset(dev, snapshot, &command);
-> +
->  	pci_dev_reset_iommu_done(dev);
-> +
-> +	/* Enable bus mastering only once the IOMMU translates again. */
-> +	if (!rc && snapshot)
-> +		rc =3D cxl_restore_command_after_pci_reset(dev, snapshot, command);
-> +
->  	return rc;
->  }
+>  	rc =3D cxl_pci_read_config_word(pdev, dvsec + PCI_DVSEC_CXL_CTRL, &ctrl=
+);
+>  	if (rc)
+> -		return rc;
+> +		return probe ? -ENOTTY : rc;
+>  	if (!(ctrl & PCI_DVSEC_CXL_CACHE_ENABLE) ||
+>  	    !(ctrl & PCI_DVSEC_CXL_MEM_ENABLE))
+>  		return -ENOTTY;
 
 [Severity: High]
-Can standard bus reset still bypass CXL state restoration when SBR is
-already unmasked on the upstream CXL port?
+Does checking PCI_DVSEC_CXL_CTRL before the probe early-return permanently
+exclude cxl_reset when firmware leaves CXL.mem or CXL.cache disabled at
+boot?
 
-In pci_reset_fn_methods[], pci_reset_bus_function ("bus") precedes
-cxl_reset_bus_function ("cxl_bus"), and pci_reset_bus_function() only
-returns -ENOTTY for a CXL port when cxl_sbr_masked(bridge) is true.  When
-PCI_DVSEC_CXL_PORT_CTL_UNMASK_SBR is already set, standard bus reset
-probes and executes first (for example via VFIO device reset or
-pci_reset_function()), wiping active HDM decoder and DVSEC control
-registers without restoring them while the CXL core still assumes they are
-programmed.
+pci_init_reset_methods() runs once in pci_init_capabilities() before any
+driver binds, and nothing refreshes dev->reset_methods[] when
+cxl_hdm_decode_init() -> devm_cxl_enable_mem() later enables
+PCI_DVSEC_CXL_MEM_ENABLE.  Any subsequent PCI reset then skips cxl_reset
+and runs FLR instead, leaving active CXL protocol state unreset and CXL
+memory uncleared.
 
-Should cxl_bus precede bus in pci_reset_fn_methods[], or should
-pci_reset_bus_function() decline devices below a CXL port even when SBR is
-already unmasked?
+Should the probe path check only static PCI_DVSEC_CXL_CAP bits and defer
+the dynamic PCI_DVSEC_CXL_CTRL checks until reset execution?
+
+[Severity: High]
+Can returning -ENOTTY when only one of CXL.cache or CXL.mem is enabled
+cause __pci_reset_function_locked() to fall through to FLR while the other
+CXL protocol is still active?
+
+For example, cxl_pci only sets PCI_DVSEC_CXL_MEM_ENABLE, and a failed CXL
+reset that keeps caching off also leaves MEM_ENABLE set with CACHE_ENABLE
+cleared.  Because cxl_reset sits immediately ahead of flr, returning
+-ENOTTY lets the next reset execute FLR without resetting the active CXL
+protocol or clearing CXL memory.
+
+Should -ENOTTY be returned only when neither protocol is enabled, with a
+non--ENOTTY error if single-protocol states cannot be reset?
+
+[Severity: High]
+Can a VFIO guest bypass cxl_reset by clearing PCI_DVSEC_CXL_CACHE_ENABLE
+or PCI_DVSEC_CXL_MEM_ENABLE in hardware config space?
+
+vfio_pci_init_perm_bits() sets ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn to
+vfio_raw_config_write, passing guest DVSEC writes directly to hardware.
+If a guest clears either bit before device release, cxl_reset_function()
+reads the live register and returns -ENOTTY, letting
+__pci_reset_function_locked() fall through to FLR.  FLR then succeeds and
+vfio_pci_core_disable() clears vdev->needs_reset, leaving guest CXL memory
+and protocol state uncleared across reassignment.
+
+> @@ -831,5 +831,11 @@ int cxl_reset_function(struct pci_dev *pdev, bool pr=
+obe)
+>  	if (probe)
+>  		return 0;
+> =20
+> +	/* Raw reset callers may not have saved the PCI state needed for restor=
+e. */
+> +	if (!pdev->state_saved) {
+> +		pci_err(pdev, "CXL reset requires saved PCI state\n");
+> +		return -EINVAL;
+> +	}
+
+[Severity: High]
+Does rejecting !pdev->state_saved with -EINVAL break raw callers of
+__pci_reset_function_locked()?
+
+__pci_reset_function_locked() does not require callers to save PCI state
+beforehand, and returning -EINVAL aborts its loop without trying any later
+reset method.  In xen-pciback, pcistub_init_device() clears
+dev->state_saved via pci_restore_state(), and pcistub_put_pci_dev() and
+pcistub_device_release() later call pcistub_reset_device_state() ->
+__pci_reset_function_locked() before reloading saved state.  Because
+pcistub_reset_device_state() ignores the return value, the device is left
+completely unreset on guest release and unbind, letting guest state and
+CXL memory persist across domain handoff.
+
+> +
+>  	return cxl_reset_execute(pdev, dvsec, cap);
+>  }
+
+[Severity: Medium]
+Can cxl_reset_wait_cache_wbi() return a spurious -ETIMEDOUT if the task is
+preempted past the deadline?
+
+cxl_reset_wait_cache_wbi() checks while (time_before(jiffies, deadline))
+before sleeping and reading PCI_DVSEC_CXL_STATUS2, with no final status
+read after the loop exits (unlike cxl_reset_wait_done()).  If the thread
+is delayed past the 100 ms deadline while hardware has already set
+PCI_DVSEC_CXL_CACHE_INV, the reset aborts with -ETIMEDOUT instead of
+succeeding.
+
+[Severity: Medium]
+Can cxl_reset_enable_cache() re-enable PCI_DVSEC_CXL_MEM_ENABLE after a
+concurrent cxl_port unbind has disabled it?
+
+pci_reset_function() holds device_lock(&pdev->dev) rather than
+device_lock(&endpoint->dev), and drops cxl_rwsem.region after
+cxl_reset_hdm_restore() re-enables MSE:
+
+CPU0 (pci_reset_function)         CPU1 (cxl_port unbind)
+cxl_reset_hdm_restore()
+  /* MSE on, CACHE_ENABLE off */
+  drop cxl_rwsem.region
+                                  clear_mem_enable()
+                                    cxl_set_mem_enable(cxlds, 0)
+                                    cxl_hdm_cache_set_dvsec_ctrl()
+                                  disable_hdm()
+                                    /* clears HDM_DECODER_ENABLE */
+cxl_reset_enable_cache()
+  write snapshot->dvsec_ctrl  <-- re-enables MEM_ENABLE
+
+Hardware is left with MEM_ENABLE set and CXL_HDM_DECODER_ENABLE cleared
+while pdev->hdm->dvsec_ctrl records both MEM_ENABLE and CACHE_ENABLE as
+cleared, causing a subsequent cxl_port rebind to fail with -ENXIO in
+cxl_hdm_decode_init().  Note that commit "PCI/CXL: Restore CXL state after
+CXL bus reset" refreshes decoder settings but still leaves
+snapshot->dvsec_ctrl stale.
+
+[Severity: Medium]
+Does calling cxl_reset_hdm_unmark() before state cleanup and
+cxl_hdm_quiesce_destroy() unblock concurrent decoder commits and teardowns
+too early?
+
+cxl_decoder_commit() and cxl_decoder_reset() rely on reset_pending and
+regs_offline under cxl_rwsem.region, not device_lock(&pdev->dev):
+
+CPU0 (__cxl_reset_execute)        CPU1 (commit_store)
+cxl_reset_hdm_unmark(pdev)
+  /* clears reset_pending */
+                                  cxl_decoder_commit()
+                                    /* reset_pending is false */
+if (rc)
+  cxl_reset_save_disabled_state()
+    /* clears PCI_COMMAND_MEMORY */
+                                    HDM MMIO access  <-- BAR disabled
+
+On failure paths this allows HDM MMIO while PCI_COMMAND_MEMORY is being
+cleared (or already off), producing Unsupported Requests and -EIO.  On
+success paths it also lets a newly committed region fail
+devm_request_mem_region() with -EBUSY before cxl_hdm_quiesce_destroy()
+releases the cxl_reset HPA reservation.
+
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index 5a8338340d232..9ab647719c9f3 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -5204,6 +5204,7 @@ const struct pci_reset_fn_method pci_reset_fn_metho=
+ds[] =3D {
+>  	{ },
+>  	{ pci_dev_specific_reset, .name =3D "device_specific" },
+>  	{ pci_dev_acpi_reset, .name =3D "acpi" },
+> +	{ cxl_reset_function, .name =3D "cxl_reset" },
+>  	{ pcie_reset_flr, .name =3D "flr" },
+>  	{ pci_af_flr, .name =3D "af_flr" },
+>  	{ pci_pm_reset, .name =3D "pm" },
+
+[Severity: High]
+As reported by Alison Schofield on v17 [1], can cxl_reset execute before
+CXL endpoint and region discovery resolve Normalized Addressing?
+
+pci_bus_add_device() runs pci_save_state() and pci_cxl_hdm_cache_init()
+from raw HDM registers before CXL drivers bind, whereas
+CXL_DECODER_F_NORMALIZED_ADDRESSING is only recorded into pdev->hdm later
+in cxl_add_to_region() -> cxl_hdm_cache_set_normalized().  If a reset runs
+before region discovery completes (or while CXL drivers are unbound),
+cxl_hdm_ranges_collect() misses the flag instead of returning -EOPNOTSUPP
+and passes the raw normalized base to request_mem_region() and
+cpu_cache_invalidate_memregion().  cxl_clear_memory() then clears device
+memory without flushing the true host SPA cachelines, risking silent data
+corruption or machine checks.
+
+[Severity: Medium]
+Does devm_cxl_enable_hdm() forget to update cached global_ctrl via
+cxl_hdm_cache_set_global_ctrl()?
+
+Unlike disable_hdm() right above it, devm_cxl_enable_hdm() writes
+CXL_HDM_DECODER_ENABLE to hardware without updating pdev->hdm->global_ctrl,
+while devm_cxl_enable_mem() immediately updates dvsec_ctrl with
+PCI_DVSEC_CXL_MEM_ENABLE.  A CXL reset racing during the 20 ms
+cxl_settle_decoders() sleep in devm_cxl_enumerate_decoders() then sees
+MEM_ENABLE set with CXL_HDM_DECODER_ENABLE clear, causing
+cxl_hdm_snapshot_is_dvsec_decoded() to return true and
+cxl_reset_hdm_prepare() to fail with -EOPNOTSUPP.
+
+[Severity: Medium]
+Is the list_is_singular(&pdev->bus->devices) check in cxl_reset_function()
+missing pci_bus_sem and pci_rescan_remove_lock?
+
+pci_device_add() and pci_destroy_dev() mutate bus->devices under
+pci_bus_sem and pci_rescan_remove_lock without taking
+device_lock(&pdev->dev), so reading bus->devices here is a data race and
+leaves an ARI TOCTOU window across cxl_reset_execute():
+
+CPU0 (cxl_reset_function)         CPU1 (dev_rescan_store)
+list_is_singular(&bus->devices)
+  /* true, unlocked */
+                                  pci_lock_rescan_remove()
+                                  pci_rescan_bus(pdev->bus)
+                                    pci_device_add(sib)
+                                      down_write(&pci_bus_sem)
+                                      list_add_tail(&sib->bus_list, ...)
+                                      up_write(&pci_bus_sem)
+                                    /* binds driver to sib */
+cxl_reset_execute(pdev, ...)
+  cxl_clear_memory(...)  <-- resets active ARI sibling
+
+If a previously removed ARI sibling is rescanned after list_is_singular()
+passes, CXL Reset resets the active sibling without saving its PCI state
+or quiescing its driver.
+
+[Severity: Medium]
+Can concurrent cxl_port probe or unbind issue config and HDM MMIO accesses
+during the CXL Reset quiet period?
+
+pci_reset_function() holds device_lock(&pdev->dev) and
+pci_cfg_access_lock(pdev), which neither blocks kernel
+pci_{read,write}_config_*() calls nor serializes against
+device_lock(&port->dev) on the endpoint cxl_port:
+
+CPU0 (__cxl_reset_execute)        CPU1 (cxl_endpoint_port_probe)
+cxl_reset_regs_offline(pdev)
+cxl_clear_memory(pdev, ..., true)
+cxl_reset_wait_done(...)
+  /* 100 ms - 100 s quiet period,
+     MSE off, no cxl_rwsem.region */
+                                  device_lock(&port->dev)
+                                  read_cdat_data()  <-- DOE config access
+                                  devm_cxl_endpoint_decoders_setup()
+                                    /* DVSEC config & HDM MMIO */
+
+Neither cxl_endpoint_port_probe() nor cxl_port unbind (clear_mem_enable()
+and disable_hdm()) checks regs_offline or reset_pending.  Running during
+cxl_reset_wait_done() issues non-Status2 config and HDM MMIO accesses
+while MSE is cleared, risking PCIe Unsupported Requests, AER errors, and
+stale pdev->hdm cache updates.
+
+[1] https://lore.kernel.org/r/avyQ2sXKfvdz9SVs@aschofie-mobl2.lan
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205041453.3946=
-529-1-smadhavan@nvidia.com?part=3D17
+529-1-smadhavan@nvidia.com?part=3D16
