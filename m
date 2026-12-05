@@ -1,69 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491523;
-	b=w2ytF6DsUfGfn19AvtDBBHjJZXgLd/vmss2UGW1XMJH+Gqgdm3yiAr4ONmDVSs0DvTHq
-	 LaFnd0AfvMhLAHQA1GPKIPjEtZRAh6BZdQdcSeqj8z+UG26+6Oo1/JeqWSw+Bbm2Lao1R
-	 qkk4e7+xQYo1R81Wm4tlc6vRdkNVtyDawOhG5fjpQrSqI7zT6d0gWOxjWM1upXBCWMuxw
-	 XATI9sIpJ2G3BbffucYPftxEm1DtC7szoGP88P3zCxR0MWZZUEH0vIbP/evcr28wMASSQ
-	 yEB4oqamG7ZAYkOVzbtlkS78FgUKUXq8MduhNXgB5u71pkEJU0gUcDMuO2Wbyk9GFfw==
+	t=1796491717;
+	b=ro93KRErE+ZECHsCV2D3frpIsv9YX0SYx3xmnS0Gd/AKk5ImxgB//8J0c4vSxBblu0E+
+	 62wmybvCtds3DVJ339buijC2ju3FbdYazm1uiFVREGIzKNw5IGfmm/4D1n5PlLQ7SGU9x
+	 IgOh9/3nrlYvevEvjDCPhzEAQDpN/dTX/Otujozn7tTXmA3m9fKxlAYDGgRpgysDHpKFr
+	 H4KhAys9b513k1DSD0QmtCnOowx5figv2ViIJHZc9nj/7PDW9koLcNj8Io3R8zJtkFt83
+	 jf0+p/+PXZCQXZvwMVoEKc5tghAL1vi5I0jG0UNQ5l3DDgZRlCfkF2I7NaOFd7MlvSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491523;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FJK95/tFyoizyMlVJyWVF1j0A9S+F8peAvfqNf6jMBc=;
-	b=qVOi3PigkXnJ5OhgGaYUm0wA6rpdzw9xbZ6JlONRl/ZXtL5zjtYT464as+DM103y1O8w
-	 c8BSvLP7hIaBfiDNrXmNcFy4BcNL285ZUwS6zzzlBqhub0MPY+Am77wyoKLnUAaPZkL5c
-	 C8tEq5jlGq+lhiCTL2y4YM6Y6hCbv5A25YQoTE+nzJaw/jVTkNucFHRhkID7CeR12XMJF
-	 KFRE/Pog+ElKcP8r1u+/Le3Ux1ezaYrwE7+CyCksFtsXbNHPaJfIg/NtJ29SCj1zC7UN2
-	 DLtOlHGpo8YZ5uOwL6cFvuih1sRslB2difZKnERn315tlp3jY9DlcQ2dnp/4zFe4vBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491717;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zciP3adGS5jlZJF0+YgnQgbjRGnGAd0a9Ic8Cpdc6cs=;
+	b=VP7xIP4NIEvuAtMyHIK9DrCg+UvXET6CA/NWXxMqO8acsmK0ODkgVa2isd1IYIWtR9ly
+	 HWpOao5TKvnxEzVmkvPIrJylzSDFTJeFx/E59gQvfcKQ8iZTZHivBnIsLE4JZ5tj4rJqi
+	 PIw+xDDer3BSYohKnZXfoOolo8UIeANeGGO9Ya6G6nsZac74+anNnwTStDqmhHn2DPW1W
+	 bseEigao7ArKIyZTu40OgOfvF25yi/JH3Vuv/QHELApCcKeiGfivsgqtkbYc39fcRBuM6
+	 jhfseLP2nvWoF5bQS6068LayHOZ42OUTkMkaqQk8WtnsP1XjXY6JXByMoD90O+Njhvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I+f8xPMs;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbSYNdWK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DAB606A684
-	for <linux-pci@vger.kernel.org>; Sat,  5 Dec 2026 17:25:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DAB606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00499606A31F;
+	Sat,  5 Dec 2026 17:28:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I+f8xPMs
-X-Envelope-To: linux-pci@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FJK95/tFyoizyMlVJyWVF1j0A9S+F8peAvfqNf6jMBc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796491520; v=1; x=1797096320;
- b=I+f8xPMslJhDd7hVaLQt4avpSTopt/zczfFRRcQofPNsBCin9KNrfLW/cX1c7CXkAtYj3cjI
- FHV5gzU2MguhXJU2gE/N8An8gNKueO+GvNGTAcXencmHmn/cbRDOL+5YbREoitKuoy8zyMjyhRy
- BmEE/saliVIGal81739t5Sco=
-X-Envelope-To: linux-pci@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 831316b2336dfab0;
-	Sat, 05 Dec 2026 17:25:16 +0000
-X-Mizu-Trace-ID: 831316b2336dfab0
-X-Migadu-Flow: FLOW_OUT
-From: Igor Korotin <igor.korotin@linux.dev>
-To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, david.m.ertman@intel.com, iweiny@kernel.org,
- leon@kernel.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- aliceryhl@google.com, tmgross@umich.edu, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
- bhelgaas@google.com, kwilczynski@kernel.org, markus.probst@posteo.de
-Cc: driver-core@lists.linux.dev, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-serial@vger.kernel.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 5/7] rust: i2c: remove the unbind() callback
-In-Reply-To: <20261112005455.1224352-6-dakr@kernel.org>
-References: <20261112005455.1224352-6-dakr@kernel.org>
-Message-ID: <1796491510449.3251c715df864fa786afb370f6daac9a@linux.dev>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbSYNdWK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A05241F00936;
+	Sat,  5 Dec 2026 17:28:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796491716;
+	bh=zciP3adGS5jlZJF0+YgnQgbjRGnGAd0a9Ic8Cpdc6cs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=kbSYNdWKsNUsb6z5hEq4OqmuDB2B8eT6ABiOV1ITRa1sFECbmLMts1VIKHspN2Jx/
+	 68mcvsRcD2pKAmGOAOcFMhn2+fHSe144x5kwIyABxQHnBswQ2tNp3QxsTkWSpStpzI
+	 PTLVaB40QR1jdDblINcepZ68qRtUcCYnLWOCUWz5GnkDyJ+wGmHSdU8Dnu6GLZY3hb
+	 fdPU26YDWKSUIYICdOe7YaIhdreHti2aDadKixA8wMnS7Xc/7s23vHc6VeUbki9sB7
+	 i4X0CxbQul5uwtEeY+O39Aqzm73kxH8DeptrndTx/nZ/E2yGg9MVQpfKgX2XAgydgC
+	 oTk6eZRR0u9Tw==
+Date: Sat, 5 Dec 2026 11:28:35 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Yifan Zhang <yifan1.zhang@amd.com>
+Cc: bhelgaas@google.com, Alexander.Deucher@amd.com,
+	amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI: Avoid D3 in rumtime PM for AMD gfx v12 PCIe switch
+ upstream port
+Message-ID: <20261205172835.GA974792@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -73,8 +57,102 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 05 Dec 2026 17:25:16 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203021508.3231344-1-yifan1.zhang@amd.com>
 
-Acked-by: Igor Korotin <igor.korotin@linux.dev>
+On Thu, Dec 03, 2026 at 10:15:08AM +0800, Yifan Zhang wrote:
+> Do not put the upstream link on gfx v12 cards to D3 at runtime due to hardware
+> limitation. It can still runtime suspend, but then stays in D0.  System
+> suspend is not affected and still uses D3.
+> 
+> Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+> ---
+>  drivers/pci/quirks.c | 50 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 50 insertions(+)
+> 
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index b09f27f7846f..5f87606bf7a2 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -2085,6 +2085,56 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, quirk_ryzen_xhci_d3hot);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, quirk_ryzen_xhci_d3hot);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, quirk_ryzen_xhci_d3hot);
+>  
+> +/*
+> + * Do not put the upstream link on gfx v12 cards to D3 at runtime due to hardware
+> + * limitation. It can still runtime suspend, but then stays in D0.  System
+> + * suspend is not affected and still uses D3.
 
-Igor
+D3 is a power management state of a device, not of a link.  I guess
+there's an integrated switch [1002:1478], and we can't put that device
+into D3?
+
+Can we say anything more about the hardware limitation?  Is there some
+published erratum about it that we can reference?  What happens if we
+*do* put it in D3?
+
+I'm guessing "It can still runtime suspend, but then stays in D0"
+basically means runtime suspend won't do anything with this device,
+except maybe save the config state in pci_pm_runtime_suspend()?
+
+Wrap this to fit in 80 columns like the rest of the file.
+
+Pick either one or two spaces after period and use it consistently
+(also in commit log).
+
+> + *
+> + * The switch has the same device ID on all Navi cards, so the affected ones
+> + * are identified by the major and minor revision of the port, which are the
+> + * upper and lower nibble of the PCI Revision ID.
+> + */
+> +#define AMD_NAVI_SWUS_REV_MAJOR		GENMASK(7, 4)
+> +#define AMD_NAVI_SWUS_REV_MINOR		GENMASK(3, 0)
+> +
+> +static bool amd_gfx12_swus_no_runtime_d3(struct pci_dev *pdev)
+> +{
+> +	u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
+> +	u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
+> +
+> +	/* gfx v12 sw.us revision id 2.4 - 2.5 */
+> +	return major == 2 && minor >= 4 && minor <= 5;
+> +}
+> +
+> +/* Only log that the quirk applies, the suspend fixup below handles the flag */
+> +static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
+> +{
+> +	if (!amd_gfx12_swus_no_runtime_d3(pdev))
+> +		return;
+
+I think it's needlessly confusing to negate a function called
+"no_runtime_d3".
+
+> +	pci_info(pdev, "PCIe switch upstream port (rev %lu.%lu), disabling D3 for runtime PM\n",
+> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
+> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
+> +}
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_no_d3);
+> +
+> +/*
+> + * pci_fixup_suspend runs before the PCI core selects the power state, for
+> + * runtime suspend as well as for system suspend.  Keep the port out of D3
+> + * only for the former.
+> + */
+> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
+> +{
+> +	if (!amd_gfx12_swus_no_runtime_d3(pdev))
+> +		return;
+> +
+> +	if (pm_suspend_in_progress())
+> +		pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
+> +	else
+> +		pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
+> +}
+> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_suspend);
+> +
+>  #ifdef CONFIG_X86_IO_APIC
+>  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+>  {
+> -- 
+> 2.53.0
+> 
