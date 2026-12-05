@@ -1,84 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428330;
-	b=JR5s18dNZ+wpskJ2iquWUfAOlpJ0/Qk++QK1OiQqqLwz451wY3orULh3/LMx7SAsuzkl
-	 IyHqp8Zq4i6Ry8mCA5gqYNfBaQflpM5K/OHlTvMgEugfcMi/LAuxjwDQ7F5BcPbFdCn6x
-	 9El+DiPCdHKbhH+ZM3T8ShRX/lFHp/RKo7Rxou+n87m1y5i7Nza4CbE+IVXQi5YUfHHmF
-	 vLU900dwLPZmyyjDif9wri5p4ZjJxGwBwUvdx7Bx1JcQJxlRsk/6QLszaQuA+Si0OrK8a
-	 XzsxSTal7PhSQQXNaZvi0jn2t+/uPJ6EFeoApFMuZObuT1S56t0muXSH9pPForu8Mlg==
+	t=1796429356;
+	b=aMAMCD/Cx9Bng7QYAb6RvqFCKA1AI+nvf58vg5bvqO2zp9Xq5dbLJ+DTolpWa9D1n+It
+	 iDpsekvXcCePNNtO7MidIff/tJdocwUp6MKq1RoZTpgCZZSl7cobgVyVdZ/Ny04NKFg86
+	 kBHYeoKsOAxz/YWuH6uPOpJ+8f5zoEdF4HjBxfIpeyX3tYg/1MofqtOWClPS4o1aGZ72h
+	 oCTNE1/o9r4DVQocOuS3+yQstPSaf3mRjBvsfg+G1mWOPv+5alSR4BBOj+24HsaypuBWl
+	 Vdu7b5E9SxEVWJy36XoU6AiWHiu5m9JFOFAqr1HSDa8ULYkLN7gX/HreY/D/J/mNu4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
-	b=1xYmzaKK8htKCd9JE5tRdG1R2/dlWtvPXQ9qkFFsaVv3X1GfLQQO1cQtsP5O+ROI8ell
-	 gY9z2ABQxZhe7rgTmJ7xJCG5WJkRIY6WQtbvqOu9Bz+Au9GSf82SQ9EQA5GdC9WmOYPzS
-	 4v47r5+GD4Nh2RHk9tkkV/cPo2Bs7WvR8rh1adGFqVO/iJq5e4qHkSWA1mfbBFBBlioYA
-	 bDOks2471rYWMcgOTy78Iul3C2oCPDrMKb0/w8nDGHA8tDo4A3su4w5KwkuelsPLWD9Sj
-	 Bn7iwOnT+uqHXiCXk3FhNOfbBM999SazOI4h9dyZukEnABxhw9S8XqsSOlvrADR3DVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429356;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=uF/2pYpCyg+9GqLX/ja7tkjIEMSGXcyCO7rbZZNK7m4=;
+	b=vzEbC2lWvhh2ByoWvLOSWwWEaa+6Y+e8dkQgJe48OVvol+Tki1Sh+Iimx2sCyzXhCJhP
+	 pvKNjYYU6UvV7q8+H8kVRu7F/WhYmAdBQnpV52ecECr8k3p22js14WWHZxZuwYzcKS3Mj
+	 i7D0gFXJ+eVlbU2n7q0oKWa5302Ki088jOgBaSLlmWloApzYBTxsUi5nyKmWB5erjdC3V
+	 G4GrKpv5JX4vDt638wA078N1pF3S8xQX6pjygjkOW8SAbV8RuGctFkau2O/ixeupwITMX
+	 tBNi+2ZdCap1JQVMHTJVEvu4KbpVnk5juavfHl6sLIkgBuTtiEbN/o8YKOCYxSkckQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wog9aUOw;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dIh/9L/E";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B09E606A322
-	for <linux-pci@vger.kernel.org>; Fri,  4 Dec 2026 23:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B09E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C19C606A322;
+	Sat,  5 Dec 2026 00:09:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wog9aUOw
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so1096330a91.3
-        for <linux-pci@vger.kernel.org>; Fri, 04 Dec 2026 15:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796428329; x=1797033129; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
-        b=Wog9aUOw7LZupVxwZXFIACJU0BKpZx/0EChq0q18MDWpQonZhq+RPP62PPEwnZbzrR
-         B34hNBA4NdCDcYG+k01wWP89jxo+7zjRCzt1vgEb7n7tTEzDiWojRhD6W/XFr0UkikQi
-         ZiR2L2Xdvx0uJnqp2QJF08QitWgJo5C5dPbBmhw4Zglaybo7Zl1hxY1BHpwJ0mtBf4/f
-         JL8wPji11ARqCVvGP4IiIU9ifvMYFDdn0KOtVkUBy/Z693mvrtu5Ip/BDzrVPg9lZh7/
-         EF2WrG2/OJr2dEdIBf/sk/0jHGOZqZLBTKQ5+C4Tprr1x56mtPEVEcsDqmCQuc2uGEoh
-         HdMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796428329; x=1797033129;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mWTxaFRGc8JV+Vg03A2tGLcG6B8RzsnjQaf9kK7P+bk=;
-        b=d6PMZLlDGcjFdYXEycL0liij8BHMYY9L+6qTEA4svBa0QJ3e9rq3+Ug2vdOPzo222M
-         hKtW32qeyY76GByvurvWe+UYztvhaWaMgyv8WPnl7bbdkhQhelwON/fJZpPJKJNj3Cz5
-         gWFCFv8mRWxZzHEjH+L6Htb/iS2Kz+0It8UVcTcfnXzcbRyyfnBh5PGwZx05wdK4Zskc
-         MLuZzd+cycDyKBSh5j9iTLbo5ZlH7L7JHRMvQbOtEcQu+QpEGJX28W/mGpjPDuA7nGwK
-         xDeJ1c15asjtFa4jUFzKyfQ1orvTbjyADURPzHermwxI2OvH1+XJTdKICzd3fUMNILOh
-         hT9w==
-X-Forwarded-Encrypted: i=1; AL+hErEmvN2C8gjVzsrNpSQ7PZldu4TIgah87nHojmGyxXs6K54Q3GQ1T9Ivk/QISb02AkHGrTzKX0k9oNY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEp7Natp3df86/LE2QsDsZx5DSHRfiKTSIIveQddYFzZ9MLwEBL
-	VTx36i0vu1wLR5//dwbbISr7r+BOI5xhq4PXQ8py9hKQUwb5NTt3NE33vONwRWT6gg==
-X-Gm-Gg: AZFdTZfJ/uaqCJ31zbjrf1kU7Zt1Z+BJJzJeEpUuzekzbDtrrIltB2sNa9MNlgUD8D3
-	bWVROk79vqjzaOp/Sehrf5ODwCAA1DiNnV9Rl6r54ZDMVx4ehMITPiDmoEfYWU01+HZ46gAehzG
-	Rtg45umIiUZ/GWsFmEYHuHw3vmrWXLbVWiLY69V3HAOd9SurO7nVGst8r+RM7LB9wgeSwjDGumw
-	shHenVpbQ//3Dn1mPXJm0fj3xw9PATBRQnSh2cce16+02nyBMBOwNYczJpLCm5uwQ71USWoJJri
-	csYDWMRvjDtgVT3+u93Dbveu17Uc5svi6ct2n+nC5Goay00AmNh5Uq6aehXO7CrgVSnrosozYhx
-	4Etg30a150EwdoB1Vcnd6dCYi7Aw75IOTfNpaR4FdrWxThKqw09dz7huI4eiyQNqksZT2LStrM9
-	8EbIt9wa2vAcuwUlOL+RQXaDtnZil+GJbZ+SMEzI8T9wLhkBRsiEZiqMhoLb6odGa8xIuCUf7rR
-	L52ObVjaOJ8LOA+WnU7kz71W9tMSSdp7cUuFayf32XSO72W0t70iJujCqpNa6oFQrvYKiSF8H30
-	B4XPzw/oOQ7d3qK/CpMmc/rMjarJDjfYGu4C5pql6PFbR/+9rbdtbGVqbSSVdzYJ
-X-Received: by 2002:a17:90b:1a84:b0:3aa:6b5d:a00a with SMTP id 98e67ed59e1d1-3b5e069989bmr3270082a91.53.1796428328904;
-        Fri, 04 Dec 2026 15:52:08 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12eb05d3sm2434892b3a.38.2026.12.04.15.52.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 15:52:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIh/9L/E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46671F0092B;
+	Sat,  5 Dec 2026 00:09:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796429356;
+	bh=uF/2pYpCyg+9GqLX/ja7tkjIEMSGXcyCO7rbZZNK7m4=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=dIh/9L/EUMvHeAncLZokYxre0Py2OWDS8p1Vhn2Ccjo1rdKy84M1znz1adftnmgdn
+	 WsgvywfeSJPVM4F5rTxNtpLB1sPy2DwkobCyBPuJUb6d9LVc20R9vZOh46GrZbTYMh
+	 0UFeBq/0EAJh2PHBRmMe3yxlhML5PjaAWMSq16hLRwPb60AI2n6XzE9P0WJ8mwr3r0
+	 6/dpKIKctfuBz5lpyI7pPZdHuGATkVuScQ+yaOM7S1EXdtoXnajCqu+2byxoTpdw6c
+	 Xf2+Op8sMDP+zmTnAhYv1kwo2xlIeRsYC4SnDR1wR3gXg/mMoIIXLzgxxqC1Qzcrvj
+	 QnBD70BScsp9g==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -90,95 +51,120 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 15:52:05 -0800
-Message-Id: <DNCCOZQVWA7E.336UCT8YKTMM8@google.com>
-Subject: Re: [PATCH v2 2/2] PCI/DOE: Poll briefly for a response before
- sleeping
-From: "David Matlack" <dmatlack@google.com>
-To: "Michal Clapinski" <mclapinski@google.com>, "Bjorn Helgaas"
- <bhelgaas@google.com>, <linux-pci@vger.kernel.org>
-Cc: "Lukas Wunner" <lukas@wunner.de>, <linux-kernel@vger.kernel.org>, "David
- Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261103163101.1696520-1-mclapinski@google.com>
- <20261103163101.1696520-3-mclapinski@google.com>
-In-Reply-To: <20261103163101.1696520-3-mclapinski@google.com>
+Date: Sat, 05 Dec 2026 01:09:05 +0100
+Message-Id: <DNCD20ALVCNJ.154U4LAFILO72@kernel.org>
+Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Manish Honap"
+ <mhonap@nvidia.com>
+To: "Alex Williamson" <alex@shazbot.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204144900.286240-1-xinmengs@nvidia.com>
+ <20261204144900.286240-3-xinmengs@nvidia.com>
+ <20261204161200.59447621@shazbot.org>
+ <DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
+ <20261204163753.4b4a9df8@shazbot.org>
+In-Reply-To: <20261204163753.4b4a9df8@shazbot.org>
 
-On Tue Nov 3, 2026 at 8:31 AM PST, Michal Clapinski wrote:
-> +static int pci_doe_wait(struct pci_doe_mb *doe_mb, unsigned int *delay_u=
-s)
->  {
-> +	if (test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags))
-> +		return -EIO;
-> +
-> +	if (*delay_us <=3D PCI_DOE_POLL_SPIN_MAX_US &&
-> +	    !hrtimer_highres_enabled()) {
-> +		udelay(*delay_us);
-> +		*delay_us *=3D 2;
-> +		return 0;
-> +	}
-> +
-> +	if (*delay_us < jiffies_to_usecs(PCI_DOE_POLL_INTERVAL)) {
-> +		fsleep(*delay_us);
-> +		*delay_us *=3D 2;
-> +		return 0;
-> +	}
-> +
->  	if (wait_event_timeout(doe_mb->wq,
->  			       test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags),
-> -			       timeout))
-> +			       PCI_DOE_POLL_INTERVAL))
->  		return -EIO;
->  	return 0;
->  }
+On Sat Dec 5, 2026 at 12:37 AM CET, Alex Williamson wrote:
+> On Sat, 05 Dec 2026 00:28:56 +0100
+> "Danilo Krummrich" <dakr@kernel.org> wrote:
+>
+>> On Sat Dec 5, 2026 at 12:12 AM CET, Alex Williamson wrote:
+>> > Why do we require VFIO_PCI_CORE is builtin?  This is not really an
+>> > acceptable requirement. =20
+>>=20
+>> This requirement does not come from the driver, but from the VFIO Rust c=
+ore
+>> code. It is an existing build system limitation that exists for all subs=
+ystems
+>> that have Rust code in the kernel.
+>
+> Suggestions for where we can make a RUST_VFIO_PCI_ABSTRACTIONS Kconfig
+> that depends on VFIO_PCI_CORE=3Dy, allowing NOVA_VGPU_VFIO_PCI to depend
+> on that and moving the requirement into Rust space?  Thanks,
 
-I think this could be simplified to a fixed busy-poll followed by the
-existing wait_event_timeout():
+I think something like this would be needed if you prefer a separate Kconfi=
+g for
+this.
 
- - Backing off exponentially doesn't buy much while we're spinning,
-   since the CPU time is spent either way, and it means a response can
-   sit unnoticed for longer. Instead, re-poll the DOE Status register
-   every couple of microseconds for a fixed budget (e.g. ~250 us), which
-   notices a response almost as soon as it's ready.
+diff --git a/drivers/vfio/Kconfig b/drivers/vfio/Kconfig
+index b9d6e1c22aed..3b8a647d8ba4 100644
+--- a/drivers/vfio/Kconfig
++++ b/drivers/vfio/Kconfig
+@@ -14,6 +14,14 @@ menuconfig VFIO
+          If you don't know what to do here, say N.
 
- - Do this unconditionally rather than only until high resolution
-   timers are enabled. That bounds the wasted CPU time to the same
-   budget per wait, behaves the same at boot and at runtime (including
-   with CONFIG_HIGH_RES_TIMERS=3Dn, where hrtimer_highres_enabled() is
-   always false), and avoids depending on hrtimer_highres_enabled(),
-   which as far as I can tell has no other users outside of kernel/time.
+ if VFIO
++
++config RUST_VFIO_ABSTRACTIONS
++       bool "Rust VFIO abstractions"
++       depends on RUST && VFIO=3Dy
++       help
++         This enables the Rust abstractions for the VFIO API, used by Rust
++         drivers that expose devices to userspace through VFIO.
++
+ config VFIO_DEVICE_CDEV
+        bool "Support for the VFIO cdev /dev/vfio/devices/vfioX"
+        depends on IOMMUFD && !SPAPR_TCE_IOMMU
+diff --git a/drivers/vfio/pci/Kconfig b/drivers/vfio/pci/Kconfig
+index dd9b755262a4..02d7c1eebf98 100644
+--- a/drivers/vfio/pci/Kconfig
++++ b/drivers/vfio/pci/Kconfig
+@@ -7,6 +7,13 @@ config VFIO_PCI_CORE
+        select VFIO_VIRQFD
+        select IRQ_BYPASS_MANAGER
 
- - After the budget, fall back to the existing wait_event_timeout()
-   with PCI_DOE_POLL_INTERVAL. Operations that take longer than the
-   budget behave the same as they do today, so there's no regression
-   for slower devices, and this keeps the change small. A finer-grained
-   sleep between the two could always be added later if a device needs
-   it.
-
-Something like this (untested):
-
-	static int pci_doe_wait(struct pci_doe_mb *doe_mb, unsigned int *polls)
-	{
-		if (test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags))
-			return -EIO;
-
-		if ((*polls)++ < PCI_DOE_POLL_SPIN_COUNT) {
-			udelay(PCI_DOE_POLL_SPIN_US);
-			return 0;
-		}
-
-		if (wait_event_timeout(doe_mb->wq,
-				       test_bit(PCI_DOE_FLAG_CANCEL, &doe_mb->flags),
-				       PCI_DOE_POLL_INTERVAL))
-			return -EIO;
-		return 0;
-	}
-
-where callers start with polls =3D 0, so they don't need to know about a
-minimum delay.
-
-One thing to watch out for is that this does more config reads during
-the busy-poll. On devices where the DOE mailbox is handled by the same
-firmware that services config requests, polling too aggressively could
-slow down the response. Could you measure a couple of step sizes (e.g. 2
-us vs 5 us) on the B200 and see if it affects the response time?
++config RUST_VFIO_PCI_ABSTRACTIONS
++       bool "Rust VFIO PCI abstractions"
++       depends on RUST_VFIO_ABSTRACTIONS && VFIO_PCI_CORE=3Dy
++       help
++         This enables the Rust abstractions for writing VFIO PCI variant
++         drivers using the VFIO PCI core API.
++
+ config VFIO_PCI_INTX
+        def_bool y if !S390
+        depends on VFIO_PCI_CORE
+diff --git a/drivers/vfio/pci/nova-vgpu/Kconfig b/drivers/vfio/pci/nova-vgp=
+u/Kconfig
+index 29fad96340ce..ec1ab3528f69 100644
+--- a/drivers/vfio/pci/nova-vgpu/Kconfig
++++ b/drivers/vfio/pci/nova-vgpu/Kconfig
+@@ -1,8 +1,8 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ config NOVA_VGPU_VFIO_PCI
+        tristate "VFIO support for the NVIDIA vGPU"
+        depends on NOVA_CORE && PCI_IOV && RUST
+-       depends on VFIO_PCI_CORE=3Dy
++       depends on RUST_VFIO_PCI_ABSTRACTIONS
+        help
+          This option enables VFIO (Virtual Function I/O) support for
+          NVIDIA virtual GPUs (vGPU). It allows the assignment of a virtual
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index 061e22fb09cf..6cb471b386b4 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -147,7 +147,7 @@
+ pub mod uaccess;
+ #[cfg(CONFIG_USB =3D "y")]
+ pub mod usb;
+-#[cfg(CONFIG_VFIO =3D "y")]
++#[cfg(CONFIG_RUST_VFIO_ABSTRACTIONS)]
+ pub mod vfio;
+ pub mod workqueue;
+ pub mod xarray;
