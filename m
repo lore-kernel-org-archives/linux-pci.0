@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796493383;
-	b=Fpk+Tpt4hW7YXx2bTp4sOXzNKfOsifkVIxDLngt/JBVBf1OO0geEXQP0D5PsvCViXA6l
-	 c/9Uf6CragoTBBVb0ZrkryyT1/gPcYMhe81zbv/tTlTurSpYT6atPFcU8kKBToQuPNwDL
-	 o/fXTTE4QPYju7Opq3gk+d4cgv5yMIH8/5NsJLo2Gtb0gYTAjcqRYySeNqChNM1dm109w
-	 O6NWwoXSAP49D0DUG3Iogy3nSyHoslirldPLlTWkaxDQkXfc4oj7xCztrUUN/R0P5Dz86
-	 2xuymfMVSBczqAj13WMXpTgceHAWto/zjZRxNvdVS+FSk/5WLA7D4MUvpqhSJb4I+xw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796493383;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+ipUs/EVrt+XnX4bdMzsb1VFIpeE01Mqs1txMPVNtjM=;
-	b=MggOjUzvUqENrsDAacNhd/b0e631XAkdc4YJgIsFI9kFWRLDVw7XQbVQ/aQIivLXrpwX
-	 8zCsjo8BO9tMyvDFHJMDexJ7LYZ7JoZpc0+d0P0TqPDlewdvKDgzs5OOqlaypZPLgPkye
-	 2zv11Mi0DvmoNaHviCOgy0mSj3PMbE9uhKaWNzo64XibQhbL9qzijB987OM4ndw+xUhz+
-	 cBIczEPddTDuVWgqFwq/Wg+3LRCnWSyacqOHtaUK2O+gqoIss0VIw989TX0jy084kfpAX
-	 0pOkKbPPB6QQ4V3bf92H30UzqKYLsNb0a7V08qyGob0JOHoKkz9bWzWIwb6TDw8RH2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n8GN/zsJ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796497623;
+	b=be2h3ioEX3U8PMrfgoJUFi7pI7/Kq+y3RVqyT5fGOagtR/HzsrCYaAKhSDzSfIItYVi5
+	 Pd/EUihCerJVKOPn5sWDFHlTcghsc9GlTG5slJQ018n+1TFDSvfOZJdbtKM1ueF0142ue
+	 bKm711LC/vHwL9zAymgnevGn4/jWtBvUEYF2k5f20e+YPxAjYzTG6DBp3NBzAv/YO18Wt
+	 l/bkylR6tm21Bif4PWFIPoR7wbJMq+MVE/1e/Bpf9qrI/oGtgD4VNPTBk3fJ+cibzCB9o
+	 4D4dS9GjGFT7tHG8tseF0wyJsSwj/87PJ3q523PTyBmPmKVCLatyZhglYhK379QBorQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796497623;
+	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-ZohoMailClient;
+	bh=+8hxKWfjrhCH2lOGX3R93gBjZ/3azXcdFhBDfO1CpTQ=;
+	b=DnylF1sHDvjRa1Tjbrwp0cB97nKDMwGak/DrLb8y4ncdi6rStOhnswwcfnk6Vu1XtRFQ
+	 1msx0iJSrFcbZzQx+aAnXxHRD4MipjOdBXIYyZ8Yyv7WAly8w/LWRtZvjcL0/U5RqXajp
+	 hVt0ewgVWkTzZuO32WlHLmaYoAjG5NMkN9q/hspjCl83ItksqIOJG5Glvr9u+Hp2m4ceB
+	 10GMWknji3/6bPCD62WNrU4pXUcGSoq07tnJBHtUIOmmySY4TEA0SsqK3wk2+P/OtioYQ
+	 yCoWMLz5jDpOfoVnJZmcVNnKctFLSUzyqkT00L4GnplXNvMBCtA49QCJegvvnJgT1rw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=BT8Uznzf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ACC606A31F;
-	Sat,  5 Dec 2026 17:56:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDEB606A31F;
+	Sat,  5 Dec 2026 19:07:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8GN/zsJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2D861F0092B;
-	Sat,  5 Dec 2026 17:56:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796493383;
-	bh=+ipUs/EVrt+XnX4bdMzsb1VFIpeE01Mqs1txMPVNtjM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=n8GN/zsJjyn/+h2KfZsyE6DtRQ3w6Mmkh/j33/22Wgn2nDuVfw+2WWkxrn8aARwik
-	 KmPbTFPv6x9mZ+t6Xtw9ecy0+oC3ZIxtIaxVazPcH6SSukku/MJjdpHoBjrCjHApE1
-	 /yRh5evMDWR+PdI6tClhzLYsHaUeT3nLgt9oE1X4sogSaKUDyTqrF4kUBeFXb1y9+6
-	 qwgIYT6kH0zytuX5klweWCQUUA94Bjqw7YPdupCaR6Q6tiHAQvyLL52AE055xyURvY
-	 DzRQX3z0z73YZD7Wg/UxYn/lyfQjfvkB7bdp/u+aGMoVnRul4D0duBQevF+nmmBARK
-	 UyUb5wCLziIHA==
-Date: Sat, 5 Dec 2026 11:56:21 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Alex Elder <elder@riscstar.com>
-Cc: bhelgaas@google.com, robh@kernel.org, herve.codina@bootlin.com,
-	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 0/4] PCI: of: warn on bogus device_type property
-Message-ID: <20261205175621.GA982448@bhelgaas>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=BT8Uznzf
+ARC-Seal: i=1; a=rsa-sha256; t=1796497578; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=IXKUgD7von0SGm7Uf5ytrgJxOT/kmVIWjTZ+4n2YcuiqQzHp8ZZemP7x6yHqKQraHMW8DsHo7QcqTXiwD0ODpONX0q69NHD7H57FMDb4sJ0Q/UvXvNikGRaTVFqJ7ihY5YCjnQaUJVzs1W7px3PiVAp95lPlRQdKZnhRKLdS42A=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796497578; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=+8hxKWfjrhCH2lOGX3R93gBjZ/3azXcdFhBDfO1CpTQ=; 
+	b=PpipvutRaKaIy1vF26YZx9iFTTAF5+eSTMJesovzFhSBdmllUS9wB6LjAHL8Du/9oS7WZVGc+aDWJ+lxV0qe6jYLR7M97UbBCnrLTuxsKaj0iQsIXAQGOkl8hc8xZaiF8MSOzO8iwePKJWwK/77xD7nPEeOQgpJxx5QVFwJpBVc=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
+	dmarc=pass header.from=<daniel.almeida@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=BT8Uznzf7uM/nUso5A1zWak4F0p/fNQVkv2q7yZydbmkluw8v5uBZcWOgkT2aoe3cX1Cp4WT0uxohFbnM/cf2lMAbxw3MpQAXDyvAyuO/9nHbCffRt4XjDHfII9+zXqJcTOHrwk6CirxB4uoau1mzNpVn9+63Vz55PPqw9jLtew=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=+8hxKWfjrhCH2lOGX3R93gBjZ/3azXcdFhBDfO1CpTQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796497576501736.2092759093401;
+	Sat, 5 Dec 2026 11:06:16 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -56,91 +57,44 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261105153801.435566-1-elder@riscstar.com>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 6/7] rust: usb: remove the disconnect() callback
+From: Daniel Almeida <daniel.almeida@collabora.com>
+In-Reply-To: <20261112005455.1224352-7-dakr@kernel.org>
+Date: Sat, 5 Dec 2026 16:05:57 -0300
+Cc: gregkh@linuxfoundation.org,
+ rafael@kernel.org,
+ johan@kernel.org,
+ david.m.ertman@intel.com,
+ iweiny@kernel.org,
+ leon@kernel.org,
+ ojeda@kernel.org,
+ boqun@kernel.org,
+ gary@garyguo.net,
+ bjorn3_gh@protonmail.com,
+ lossin@kernel.org,
+ a.hindborg@kernel.org,
+ aliceryhl@google.com,
+ tmgross@umich.edu,
+ tamird@kernel.org,
+ acourbot@nvidia.com,
+ work@onurozkan.dev,
+ igor.korotin@linux.dev,
+ bhelgaas@google.com,
+ kwilczynski@kernel.org,
+ markus.probst@posteo.de,
+ driver-core@lists.linux.dev,
+ rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org,
+ linux-serial@vger.kernel.org,
+ linux-usb@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <E9FD32AB-0B63-4EFB-9441-1A2CF84C0E0B@collabora.com>
+References: <20261112005455.1224352-1-dakr@kernel.org>
+ <20261112005455.1224352-7-dakr@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-ZohoMailClient: External
 
-On Thu, Nov 05, 2026 at 09:37:57AM -0600, Alex Elder wrote:
->   *** Bjorn seems happy with this series, and Herve has reviewed ***
->   ***  almost all of it, but we'd prefer to get an ACK from Rob  ***
-> 
-> Add a check when adding a PCI device to ensure the device_type
-> property is (or is not) correctly defined when the device has
-> a non-null devicetree node pointer.
-> 
-> This series also includes three other minor cleanups to the PCI
-> devicetree code.  The first patch prevents a possible null pointer
-> dereference that Sashiko pointed out some time back.  The second
-> and third patches are simple cleanups.  The last adds the new PCI
-> devicetree node checks and warnings.
-> 
-> 					-Alex
-> 
-> Between version 6 and version 7:
-> - Simplified the wording on this cover letter
-> - No longer check for snprintf() overflow in of_pci_prop_compatible()
-> - Rebased onto 7.4-rc1
-> 
-> Version 6 is available here:
->   https://lore.kernel.org/lkml/20260924150222.1179235-1-elder@riscstar.com/
-> 
-> Between version 5 and version 6:
-> - Simplified the patch header on the last patch, as suggested by
->   Bjorn
-> - Rebased on v7.3-rc4; otherwise no code changes
-> 
-> Version 5 is available here:
->   https://lore.kernel.org/lkml/20260908213459.2519059-1-elder@riscstar.com/
-> 
-> Between version 4 and version 5:
-> - Made a local variable (bufp) a pointer type in the first patch
-> - Eliminated an unused local variable (i) in the first patch
-> 
-> Version 4 is available here:
->   https://lore.kernel.org/lkml/20260904134607.1856121-1-elder@riscstar.com/
-> 
-> Between version 3 and version 4:
-> - Insert a first patch that fixes a Sashiko-reported issue
-> - Drop the final "duplicate warning" patch from v3
-> - Include "pciex" as a valid PCI bridge device_type property value
-> - Add Herve's Reviewed-by tag on the last patch
-> 
-> Version 3 is available here:
->   https://lore.kernel.org/lkml/20260901011338.1323243-1-elder@riscstar.com/
-> 
-> Between version 2 and version 3:
-> - Drop a patch that made a change only needed by a different series
-> - Switch a function header to use kernel-doc format
-> - Add a warning if a PCI bridge node has no device_type property
-> - Added a patch to remove a duplicate warning in the devicetree code
-> 
-> Version 2 is available here:
->   https://lore.kernel.org/lkml/20260812172247.276554-1-elder@riscstar.com/
-> 
-> Between version 1 and version 2:
-> - Check the PCI devicetree node even when PCI_DYNAMIC_OF_NODES is
->   not enabled
-> 
-> Version 1 is available here:
->   https://lore.kernel.org/lkml/20260807194100.455599-1-elder@riscstar.com/
-> 
-> Alex Elder (4):
->   PCI: of: avoid allocations in of_pci_prop_compatible()
->   PCI: of: drop the reg_num argument to of_pci_set_address()
->   PCI: of: don't zero flags in of_pci_get_addr_flags()
->   PCI: of: introduce of_pci_verify_node()
-> 
->  drivers/pci/bus.c         |  1 +
->  drivers/pci/of.c          | 32 +++++++++++++++++++++++++++++
->  drivers/pci/of_property.c | 43 +++++++++++++++++++++------------------
->  drivers/pci/pci.h         |  3 +++
->  4 files changed, 59 insertions(+), 20 deletions(-)
-
-Applied to pci/of for v7.5, thank you!
-
-I changed the title of the last to
-
-  PCI: of: Warn on invalid 'pci' or 'pciex' usage
-
-to be more specific.
+Acked-by: Daniel Almeida <daniel.almeida@collabora.com>
