@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796456197;
-	b=3ZMG/RcDZZ5IB5iS9BHwhKrxqCnxfynxqyh6s1wZ99b7nP28Stf4A1dbfJNMYyJgDNhc
-	 xs3YtQ24hFtJw15LoxFTNN3jBH/ZTWZERQJ8kn2OBgZMeo3ixXFPf56P4M5J6uUH75QZL
-	 yB4HdjiZzWOlgFMr21QdM6IEY/dUNck94aOBI2qncu2gYf6JehtBW/YjJR5r1EHITM9u/
-	 HZ1m3fwPw3sPp/LQKaeLdXSyu1ksCyfFUWrRrcQoSDLrqoZoTNBeKqa78lxTRRVCdUWXR
-	 CeAwsLJBeO7J7SoSqwT1r/trGF5/yXTOAMU00qFtqYO0+UV9ldCgMV8D38YLziWPQDA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796456197;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=CYvKDSXjoKvW5W1RHLm4ymcuSEMC3g9i9CH9Quqq3Ds=;
-	b=eWdvS14ae26e9KOwz8FgZXjv9A2OiHCWg/khNpbN7iLT8GJVn1YS8cxX2e5rtByhvNoi
-	 pFq9SHlgpTLeJme+5jW9i3GfbpY3nfo6zeR6lrIYHR0GLJJTLnvE1B+pKhdkWZp/7E9IF
-	 ZadC9B5/FBgZVlevInksilbw4zlcCLeWgd95+DhWWqwwYIneAcJCVh+hF73lCE5bW3JUp
-	 qonfMnW/7nmj38vyV8GJgXbX0NZ8t3BKW4uDyw6UBCsTynq2d/87n8OqZa/sAyzMGelI2
-	 Zi+jJW4uZuBFzyOkWCct9Xy7wjDENLaSzNLVDSeei/vvCdsERZ5fsTtGKveIWHjDaBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=arFVuZtF;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.63
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796457607;
+	b=ABUUHbEo+md2V41lMT0aI9id3fdsnNunhWbZbdqyzih9IIQA9ulKkwqzv20rn4DCIuP6
+	 c1aQo1bgGtBLNjW0QcA+ubrmkzU3EgS+D2NvQKVqSksQGh+orIWPJkEJ9sY1lEAIo5cBI
+	 6tEWyoVFIJnmqSrEvcWuh24ZL05HESzYnC6IrPolQ4MBkKMthapHndjCP1tEfSxaaBSqK
+	 wV51csRWdgV9iIjJE5I5n+WX7+nbVsX62t2te+fNzCur0VEAwSYhPCGgaRds+EOj6k93b
+	 ZXOe2nQM55w9ClvtorxbFjgsNsf0SphdqEjcb3uD9n4rsM5QoNZZYEk/uwQKtiRWrrQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796457607;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=e/dRJdLWkk+3k5SChp3bPxIU0hbfTZ9M15pKHq+B+Jk=;
+	b=VkvQ8P4k23FOz5xnuJlw9zWPt00bVHcDMCp/qf8IV+eFRjoxOpvzKvFG7H13HkfhPWTp
+	 cclTT4K9zVr2wJE5QAqxDvs/P/0oTBnaVg5hqcb7NqmlEcHHlndbyMgdYZMnWEWmtPG5v
+	 WVItmAeT9cmCdng/btlAjUa2X42tUh6nJbp0z/GG0rCZizVDcp/fFcWzPCSsi8d4PV9zT
+	 EY9fj10FiqUuVeieiu/yeF4aDUeNuRJviFGEwwIrwaFAWa/+5qRLaA1HpSO5k9vinUh8H
+	 Dy7yafhxAZxt+nM/FcW2XnfNw1hDglWorTGm0gbjQrtC3dZ5cAT6K+I3lF46NtZEzlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="CrH/GNZ6";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.63
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013063.outbound.protection.outlook.com [40.107.201.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B07A606A322;
-	Sat,  5 Dec 2026 07:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B07A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEFC606A330;
+	Sat,  5 Dec 2026 08:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AEFC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=arFVuZtF
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=CYvKDSXjoKvW5W1RHLm4ymcuSEMC3g9i9CH9Quqq3Ds=;
-	b=arFVuZtFseBVYXtcX9zeojWwmoHxJ3Kv3HyFV7PoBRpMOKJ1gFvcmsUpGZq1M7W/Osh1WlLVV
-	s6uNnDP/4BLwL6AAXanLsGZMjscDm27kupvDIHw26YVyAxvOS9YTSF2Oe5MYKpZrnYVwUkN0/LV
-	S2IUs85yu1QM7aKlWRI7sJM=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jhKrj2h5kzpStk;
-	Sat,  5 Dec 2026 15:35:01 +0800 (CST)
-Received: from whupemo200004.china.huawei.com (unknown [7.152.184.18])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5FDE920333;
-	Sat,  5 Dec 2026 15:36:21 +0800 (CST)
-Received: from [10.67.120.233] (10.67.120.233) by
- whupemo200004.china.huawei.com (7.152.184.18) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 5 Dec 2026 15:36:18 +0800
-Message-ID: <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
-Date: Sat, 5 Dec 2026 15:36:17 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CrH/GNZ6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GDy8Ye8YS2crpXW8navFCgKy4CErD+ZQZ0IHss6QlaxGN7qgd/RUej8+az6INBgus4CGbvPLqkyEOA3jFkO/m8aaBoZM3HuM9LFrNmdmuKEqglVyso41p3S4J2mNezYib3xPqFTn2ArC3beownnvLf3EH3QoBFTLKcA5TZmxZjCZL/xxlTXECEcRgAvHcMalUipxXQjUYPXHcbMJghvFoAZh0a0rGDX2dwgsoIfw0ybb8Nxur8t65PWycQraJj7J3H771P1FMKtE6WpNc96dy6E2cBBwbbT5c2fu/F6TWrdESgZXR2UrE7pOvsKSLzmRzCbmNv3Hlz1a4yjPcaLuJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=e/dRJdLWkk+3k5SChp3bPxIU0hbfTZ9M15pKHq+B+Jk=;
+ b=biiYLOeJdkISHZlGi2Lv7Xayrjzf+KQpwuBszikQo+lAs4rJkCPqDXU+swXKEOE7gSA6/fv6hX4zoe7KXNRHEZvVG3NVS9Pn/sm10jrwbGGICY4Xzr6orepQDUe+MEPhaRVjdpHgiLfjPnuxyVorLDfFPMy1UjGFqtACw8iVmgRpiQEhMpg8x7hqdblrsuTmV2riI/LatnvBBlMmnlbBsoQMuYVJ84RzyVv4rjj8V788eVyTrchHeIu3brbyOP+Ia79C/OrL7rr2t4lP5wSFJr+wI9xdWJLRC7pWb2SnNgD4l699gDKTGZB0rF3Nu+fLweby1UyieGN81T2zGyqjPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=e/dRJdLWkk+3k5SChp3bPxIU0hbfTZ9M15pKHq+B+Jk=;
+ b=CrH/GNZ65l5K0YuuZ5/Q5VXEh665xPDx64J5AgxfJYRegrSAzjwITA+5cAgfPFVDydyKU/3JiOsXXr0IbHrQR8avgJ1z2MMHVA1Y+rLYWOQM1o4QfeEgDZlnee0LWnOKcQSLp0lkLL5+KRpV+IhMSE/6flqpu9uNPxPE3EBhqSwkEXpHiiJ1uVcdyyKGbemKSy/gt2GVTSOOITO1xdSR/ZLUWXKWvQxkts3iad07RA3a8s71Ja+BWLCuQq2uqxdjHm9dn1M88w1OZkozJvcjHRgsaG87Ah1U+k44CJTFlsqf3+8uodfBEyN1sXS7qd04CwVRAgqgkjHfj00HbiaJ+Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LY0PR12MB727857.namprd12.prod.outlook.com
+ (2603:10b6:408:3ba::5) by BL3PR12MB6523.namprd12.prod.outlook.com
+ (2603:10b6:208:3bf::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 08:00:01 +0000
+Received: from LY0PR12MB727857.namprd12.prod.outlook.com
+ ([fe80::843e:82cd:41ca:f522]) by LY0PR12MB727857.namprd12.prod.outlook.com
+ ([fe80::843e:82cd:41ca:f522%5]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
+ 08:00:01 +0000
+Message-ID: <6ae892b8-75e8-4deb-bd92-881abaae52f9@nvidia.com>
+Date: Fri, 4 Dec 2026 23:59:57 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v17 09/19] cxl: Refresh cached PCI HDM decoder settings
+To: Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Ira Weiny <iweiny@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Li Ming <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>,
+ Alex Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
+ alwilliamson@nvidia.com,
+ Sai Yashwanth Reddy Kancherla <skancherla@nvidia.com>,
+ Vishal Aslot <vaslot@nvidia.com>, Manish Honap <mhonap@nvidia.com>,
+ Jiandi An <jan@nvidia.com>, Richard Cheng <icheng@nvidia.com>,
+ linux-tegra@vger.kernel.org
+References: <20261105185917.2667656-1-smadhavan@nvidia.com>
+ <20261105185917.2667656-10-smadhavan@nvidia.com>
+ <6e795d77-081e-4c32-87ab-931d031a419c@intel.com>
+Content-Language: en-US
+From: Srirangan Madhavan <smadhavan@nvidia.com>
+In-Reply-To: <6e795d77-081e-4c32-87ab-931d031a419c@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BY1P220CA0034.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:4ba::15) To LY0PR12MB727857.namprd12.prod.outlook.com
+ (2603:10b6:408:3ba::5)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,216 +109,84 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
- parsing and versioning
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-CC: <rostedt@goodmis.org>, <mhiramat@kernel.org>,
-	<mathieu.desnoyers@efficios.com>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <bhelgaas@google.com>, <yangyccccc@gmail.com>,
-	<jic23@kernel.org>, <john.g.garry@oracle.com>, <will@kernel.org>,
-	<james.clark@linaro.org>, <mike.leach@arm.com>, <leo.yan@linux.dev>,
-	<peterz@infradead.org>, <mingo@redhat.com>, <namhyung@kernel.org>,
-	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>,
-	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>,
-	<wangyushan12@huawei.com>, <wuzongyu1@huawei.com>,
-	<linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
-	<linux-perf-users@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-doc@vger.kernel.org>, <linuxarm@huawei.com>,
-	<prime.zeng@hisilicon.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
-References: <20260908140509.2485649-1-liusizhe5@huawei.com>
- <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
- <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
-From: Sizhe Liu <liusizhe5@huawei.com>
-In-Reply-To: <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- whupemo200004.china.huawei.com (7.152.184.18)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LY0PR12MB727857:EE_|BL3PR12MB6523:EE_
+X-MS-Office365-Filtering-Correlation-Id: b21f1184-bbd8-40cf-c0fa-08df52a5c352
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|18002099003|921020|10067099003|56012099006|261102130727099003|261026121527099003|261022075727099003|261009223027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	bjU5PXd1dlqKB15RrgTY6zvm9uHwZTgTdJXeB7FbeyA+K9P4+ry/MwJEcTSzQIAqfxeCa8MofwziIVvbTUZdNCNDScvw+0LzrQCp6d/5OoYOMDBR47M/KmNMF0bYIl1rN2g8hL6d2YSgIRzDAjl7HFCh/E/wU+Tg3sa84x08ENOslkcX7X8W15uxSGzHKiDi5SsBQXtfioQg3E+UK1PJCCKmmDCV+xzy+BXTeQDzWmKav4lFin7e8Sa5EEKSFTr+tkazFco1fESw+Ib8VDISLuh+nzcFV8ZjwAAfnHFpgP0TpL7fRrcPVDHqyuVP4/et+bz26OwiyfkCmIOziriRbVUOkI1F7WZDuUvnLTm54sA1vGsl4KxporduzLz1Xrk9qm1hIQS+8b66jfAQjDfc3aA1uwCAHy5DniKgKcCr+Yly5VBtvgl/H1n6hCtv+xR1lh+t2zdcaXDZEBs4incxiag305ZHxfWmojGUIBnjedW4cLOnpqypR0PJ3nX3LUuf41dZmKN0pnhQxWbFKi5K7/cqKWw8kF8Kuul6BqzqGI4oPxxUwanoZqbz3eaz7+IQ+vfWLdNiz0vPBpDQuiwvhkfFo8ryhhGPnaSK/ODEuhcYoPefLrzlmt0AJX8OiEphX/cHTQHg9p5mchZXnLow4T9ytlzjTYi3eDUDSg9iaJ+19gLGoifC3n0tqeFruTBH+JQ5iaYHzB0En6GfnN+k7A==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR12MB727857.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102130727099003)(261026121527099003)(261022075727099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZGpNY3NFR1UzVm9LRVoxV2I2bkErTVBURDBuUXRCOHQwRTlEVWVkM1p1NHM4?=
+ =?utf-8?B?ZVZzczZxRkxKWnhOV2VUbEVSM0NKZUhSMmsvaFhxRk05M0YvMm54a1JkcWRE?=
+ =?utf-8?B?RDRkRVpyK2ZNUk1yWllGLzhqZnFPV0NBeE9pb3JsQTNjbGwvMXI5RktoYks4?=
+ =?utf-8?B?REk1TjRTa2NycEVIOVRrc0U3a2VUWnNDQUpmMlU4UlJ3MXhwcEtXTEs3WXU4?=
+ =?utf-8?B?UUtCWEllKzVSZlJsMXdRWlFwNHhGdGtzSmZqN3ZpK0lNUzRuNEg5dkt3cVA0?=
+ =?utf-8?B?U0VkeFpnNzhEZHJWMEIybVNzckdWQjFDVEp0RFZlTXg4T3NMdmRXeDExZGJR?=
+ =?utf-8?B?elN2NXg5R2h2MVI3VldBdGd3MlN2b0JRc2Q1cGtaTmY0QjAwUWN2M0k0ZytI?=
+ =?utf-8?B?L1dQUVdFRFZ5WEwrTSt3YkJJbEV1V0lEZjlxZ3UrUEdpa3Vsa0I3U2R2ZlVD?=
+ =?utf-8?B?SW5DVWFVTHBBelJkTWExUm5KOGRqcEJmaWlvSERRZmhHSFRaclJPUEtBUGkv?=
+ =?utf-8?B?Nzh4dXQxMnFnK3Eza2kyWnhVTlR0QWE5T1Q2K3NCS053ZzRnNVdTMVNvS2F1?=
+ =?utf-8?B?WVBXTjlmRUVqcmYrVER3a1UrZ1Qzd09pdm9CbnE2NlBxTHdZR043b2w3Q1NE?=
+ =?utf-8?B?cDZ3Qm80RHB6aGZTeXJIVFRqaFZvZVRUZ2J0c0ZjNWpwMWg1UTFlelFHaXBy?=
+ =?utf-8?B?ekNEcWozSmJCY2x4R2dqTHpWcGk0VDNhVDUvNjVWcmJYSS80ZEMwM2RoQ1lL?=
+ =?utf-8?B?VmZHMFAvbVVhcDN1aUd3NUkwVCtiMkR5UytJWmFlQkduYkdrUFJtVzE1RjJV?=
+ =?utf-8?B?eHB3UktQQ2pGY1haa09Cekg0cHI0OC9oWnhsV0oxNmdEK3NsejNSMnBPWnFy?=
+ =?utf-8?B?OXdiVy9YUURsa1RKSCtwYlRtTkhlWjRlK2dvVzBtMUsrQU8rUHBJaW0vQkVj?=
+ =?utf-8?B?UXZhclAwYnhFbVMrelk4SnQzNDN6cWNScCtpTEVDSE85VTh6WU02OFoySXZZ?=
+ =?utf-8?B?a2pCRkl5Ujk5NkRXa2wwUENHeFZveHJxNkhCcy9GUHg5UWlPZEoyNkw0Q1Zz?=
+ =?utf-8?B?em5jNVRsblk3LzVHQVYzYlp0SDljMFZ2RXJseEtwbDZTc2lLMWMyYTNHTm00?=
+ =?utf-8?B?dzRkNlNNQzRTczRiaEhXZHQ5L1B5QUZEa0lGN00zMDg0VGlldVlpczV3bzRi?=
+ =?utf-8?B?bk9CZnhxWm9MT21EeHZhTWdBZGpTT0NTK3lRbG1jdCtub3Ntd0RINjNQNys5?=
+ =?utf-8?B?aFRyUEswaWRBRUZ4bk1KOWJTWExhQ0FOU3RSdkhFUzRsbENrV1ZxdlZha0Vu?=
+ =?utf-8?B?WGlsL3c4TTRZQUlPZ3VRRm85WkVqWTdLVEd6MTdPWlBUS085NVJPOVNMN3Ur?=
+ =?utf-8?B?K3cyWlRkVUtwektxckRVYi9URlV6OXJ4TG1mc1VENVhTS05pVnhaa3p2SVdO?=
+ =?utf-8?B?bkRhMUJ1ZTBxSnd2dzBjTjlWR3lIRENoY2VWTklnR2IwRVdXWjNLeTdOb01O?=
+ =?utf-8?B?cDBxYUE2dTRhNVZoRStJVXEyNWt2WERXdkNCQ0hrTzNQeWRMSEI3S08vc0s3?=
+ =?utf-8?B?N1diVXFuNkc4ZVlRKzBNN25wREhWdVU1Q3M2UkpXVnAwVXdIV3hkbUgrM2FW?=
+ =?utf-8?B?d29zL0cvUFlwSE5sdmJtcmVHY1pxbXk2bldyUFZqOElJUW9tNlVtRWRxdnI1?=
+ =?utf-8?B?MitJZlBDZzRjUmV6ak0zZGcrUjYwVkJDaXNxdDBhZFVHdFEzRnU1Ymp5cFN2?=
+ =?utf-8?B?OUtORW5ZcmdzS0pvL3RiUnlOY3Q2OUtLSm1ObW5vR0syaTNDdHAwT1p0eisy?=
+ =?utf-8?B?c0ZrKzFqSzRjaHpaVmtpcGpxN0ljeDgwdHJodWQ4WWI1dTZIc0tjaDBkYnZr?=
+ =?utf-8?B?M3o3RzFLeWd4TGNpemExY1FpdnAwNW11Z1Bmek1zSXJUL2ZoUnZic1MvSGc4?=
+ =?utf-8?B?NFVySjRxR1JQaG44WXJrUXJ4a3JsSGQ2QmJadmNud1lXZHo1cUhWSmFYVzZw?=
+ =?utf-8?B?Rytsam9HaHM4YTVGMWk3Nm1rTUpteUdOamY5a3V0Y0NZV3pScG1qZ1BFb2JO?=
+ =?utf-8?B?dGs0bkpBcS9IWGJWZnJsRlc0MXNsVjlub3NDcW00SDJLNUp1UVJhdnl6eXND?=
+ =?utf-8?B?NlJ6bWtuV2NpZkY1dnNTOGhMdmZrZ2ZwdTBjdk51dDNGV3F5Ny9Jb080OUwz?=
+ =?utf-8?B?ZEZxMm1nOHVUT3hGTnl0SXZkQXVkNDFNdHYzTitaTkhJYUliUXdKNGhCSlVB?=
+ =?utf-8?B?OHU3VWIyUEZ5bG5ORW5vV05CZndEeHlzRDlRZ2VlQ1dNeVhaQ2VGVHlVd2pz?=
+ =?utf-8?B?MmQ3OXFkTzJvUDh3TVR6cEVlM0hYaFdvV2k3dHlTS0wvdVM3MVZLQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b21f1184-bbd8-40cf-c0fa-08df52a5c352
+X-MS-Exchange-CrossTenant-AuthSource: LY0PR12MB727857.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 08:00:01.1775
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lBYwsfr2BhRrH60gLTyKnubD2EStTaHlCerdnLISvGD+WWRqVEXN06/ADSzla/9zADaQbScXX1U7ErGphE2auQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6523
 
-On 2026/12/1 0:03, Suzuki K Poulose wrote:
-> Hi Sizhe,
+On 11/12/26 4:38 PM, Dave Jiang wrote:
+>> +}
+>> +EXPORT_SYMBOL_FOR_MODULES(cxl_hdm_cache_check_decoder_count, "cxl_core");
+> kdoc header for exported symbol. Also are you sure this symbol needs to be exported?
 > 
-> On 11/09/2026 07:41, Sizhe Liu wrote:
->> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
->>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
->>>> The original hisi-ptt-decoder only prints raw hex values with
->>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
->>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
->>>> defined packet format.
->>>>
->>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
->>>> decoder in perf tool to provide detailed field-level parsing of TLP
->>>> headers based on message type, and adds a versioning mechanism for
->>>> backward compatibility both in hisi_ptt driver and perf tool.
->>>
->>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
->>> kernel and tools, I wouldn't have a problem if it was processed by whoever
->>> maintains the kernel part.
->>>
->>> - Arnaldo
->>>
->>
->> Hi Suzuki,
->>
->> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
->> driver and tools. Arnaldo is fine with the tools part. Would you mind
->> reviewing the driver part and picking it up through your tree if it looks good?
->>
->> If there are any changes needed, please let me know.
->>
->> Link: https://lore.kernel.org/all/20260908140509.2485649-1- liusizhe5@huawei.com/
-> 
-> I ran AI review and it came up with the following. Now, I am not an
-> expert on the topic, so take it with a pinch of salt. Please could
-> you take a look ?
-> 
-> For patch "perf hisi-ptt: Add field-level parsing for header DW0/DW1/DW2/DW3"
-> 
-> 
-> Under the documented TLP layout, MRd requests with TH=1 carry a steering tag in DW1’s low byte. Both new printers interpret this as byte enables. A synthetic request with DW1=0x123456a5 produces:
-> 
->       Tag<7:0> 56 Last DW BE a First DW BE 5
-> 
->       It should report ST<7:0> a5. I reproduced this with both trace formats. Related cases include MWr with TPH, where the tag field carries ST, and AtomicOp requests, whose byte-enable fields are reserved when TH is clear. The decoder needs to retain TH
->       and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
-> 
-That's right, in non-flit mode, the mapping of ST[7:0] is different
-for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
-The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
-in Memory Write Request Header; The ST[7:0] reuses the Byte7
-(Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
-Request Headers.
+> DJ
+Hi Dave,
 
-I think it's ok for this patch series, because there is a more general
-representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 2-36
-and fig 2-37.
+Yes, it needs the export. hdm_state.o is built in, and the only caller,
+in drivers/cxl/core/pci.c, is in cxl_core, which can be a module. v18
+limits the export to cxl_core with EXPORT_SYMBOL_FOR_MODULES() and adds
+the kernel-doc you asked for.
+https://lore.kernel.org/linux-cxl/20261205041453.3946529-1-smadhavan@nvidia.com/
 
-AI brought up something worth optimizing, a more detailed division for
-Memory Requests of TPH scenario. I will consider it as the next patch work.
-
+-- 
 Regards,
-Sizhe> 
-> 
-> Here is a test that it generated :
-> 
-> $ cat decoder-test.py
-> 
-> # SPDX-License-Identifier: GPL-2.0
-> import pathlib
-> import random
-> import subprocess
-> import sys
-> 
-> root = pathlib.Path(__file__).resolve().parent
-> 
-> def decode(binary, words, pattern, header):
->      args = [str(root / binary), str(words), str(pattern)]
->      args += [hex(n) for n in header]
->      return subprocess.check_output(args, text=True)
-> 
-> rng = random.Random(12345)
-> for words in (4, 8):
->      for _ in range(32):
->          header = [rng.getrandbits(32) for _ in range(4)]
->          before = decode("decoder-baseline", words, 0, header)
->          after = decode("decoder-current", words, 0, header)
->          assert before == after, (words, header, before, after)
-> print("PASS: legacy output matches origin/next for 64 pairs of packets")
-> 
-> # PCIe memory read with a TPH Steering Tag (TH=1), not byte enables.
-> for words in (4, 8):
->      head0 = (1 << 22) if words == 4 else (1 << 16)
->      output = decode("decoder-current", words, 1, [head0, 0x123456a5, 0x1000, 0])
->      (root / ("tph-" + str(words) + "dw.txt")).write_text(output)
->      print("TPH example:", words, "DW:", output.splitlines()[1 if words == 4 else 2].strip())
-> 
-> # AtomicOp FetchAdd: byte enables are reserved when TH=0.
-> for words in (4, 8):
->      head0 = (2 << (30 if words == 4 else 29)) | (0xc << (25 if words == 4 else 24))
->      output = decode("decoder-current", words, 1, [head0, 0x12345600, 0x1000, 0])
->      (root / ("atomic-" + str(words) + "dw.txt")).write_text(output)
-> print("Saved TPH/AtomicOp reproducer output.")
-> 
-> if "--fixed" in sys.argv:
->      count = 0
->      for words in (4, 8):
->          for fmt in range(4):
->              for typ in range(32):
->                  h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 if words == 4 else 24))
->                  header = [h0, 0x123456a5, 0x1000, 0]
->                  old = decode("decoder-current", words, 0, header)
->                  new = decode("decoder-fixed", words, 0, header)
->                  assert old == new
->                  if typ not in (0xc, 0xd, 0xe) or fmt < 2:
->                      assert decode("decoder-current", words, 1, header) == decode("decoder-fixed", words, 1, header)
->                  count += 1
->      for words in (4, 8):
->          for fmt, typ in ((0, 0), (1, 0), (2, 0), (3, 0), (2, 0x1b), (3, 0x1b), (2, 0xc), (3, 0xc), (2, 0xd), (3, 0xd), (2, 0xe), (3, 0xe)):
->              for th in (0, 1):
->                  h0 = (fmt << (30 if words == 4 else 29)) | (typ << (25 if words == 4 else 24)) | (th << (22 if words == 4 else 16))
->                  out = decode("decoder-fixed", words, 1, [h0, 0x123456a5, 0x1000, 0])
->                  line = out.splitlines()[1 if words == 4 else 2]
->                  if th and typ == 0 and fmt >= 2:
->                      assert "ST<7:0> 56" in line and "Tag<7:0>" not in line
->                      assert "Last DW BE a First DW BE 5" in line
->                  elif th:
->                      assert "ST<7:0> a5" in line and "DW BE" not in line
->                  elif typ in (0xc, 0xd, 0xe):
->                      assert "Reserved a5" in line and "DW BE" not in line
->                  else:
->                      assert "Last DW BE a First DW BE 5" in line
->      print("PASS: candidate fix, 48 TH/type/width cases and", count, "compatibility cases")
-> 
-> 
-> 
-> 
->>
->> Thanks for your time!
->> Sizhe
->>
->>>> --- Changes in v4: - Add missing space in hisi-ptt.rst (Sashiko). -
->>>> Widen the pattern bit field in struct hisi_ptt_trace_ctrl (Sashiko). - Add protocol defined TLP header length parsing in patch 05/08. -
->>>> Add MRd and DMRr message types parsing in patch 05/08. - Add comment
->>>> for enum hisi_ptt_pkt_msg_type in patch 05/08. - Add DW0 and DW1
->>>> fields analysing in patch 06/08. - Refine bit-fields parsing of DW0/
->>>> DW1/DW2/DW3 based on different requests in patch 06/08. - Refine the
->>>> description of pattern=1 in the document in patch 07/08. - Extract
->>>> the bit-field printing of v1 version into functions in patch 08/08. -
->>>> Link to v3: https://lore.kernel.org/linux-
->>>> pci/20260903075241.1445338-1-liusizhe5@huawei.com/
->>>>
->>>> Changes in v3: - Add explicit inclusion of <stdbool.h> (Sashiko). -
->>>> Make patch 07/08 apply cleanly to mainline (Yushan). - Pick up the
->>>> reviewed-by tag (Yushan). - Link to v2: https://lore.kernel.org/
->>>> linux-pci/20260827140442.2031128-1-liusizhe5@huawei.com/
->>>>
->>>> Changes in v2: - Split patch 01/10 and patch 02/10 from series v1
->>>> into independent patch series for backporting (Bjorn). - Use bitwise
->>>> operations instead of C bitfields for cross-platform cases (Sashiko).
->>>> - Add `pattern` parameter in hisi_ptt driver for layout
->>>> compatibility. - Link to v1: https://lore.kernel.org/linux-
->>>> pci/20260604075005.2219785-1-liusizhe5@huawei.com/
->>>>
->>>> --- Sizhe Liu (8): perf hisi-ptt: Abstract trace data buf and offset perf hisi-ptt: Complete the field names for 4DW and 8DW packets perf
->>>> hisi-ptt: Extract the raw data printing part perf hisi-ptt: Merge
->>>> 4DW and 8DW HEAD0 printing perf hisi-ptt: Add parsing of supported
->>>> message types and proto length perf hisi-ptt: Add field-level
->>>> parsing for header DW0/DW1/DW2/DW3 hwtracing: hisi_ptt: Add pattern
->>>> PMU config for trace format selection perf hisi-ptt: Pass pattern
->>>> version to decoder for compatibility
->>>>
->>>> Documentation/trace/hisi-ptt.rst              |  26 +- drivers/
->>>> hwtracing/ptt/hisi_ptt.c              |  25 +- drivers/hwtracing/ptt/
->>>> hisi_ptt.h              |   4 + tools/perf/arch/arm64/util/hisi-
->>>> ptt.c         |  18 + .../hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
->>>> | 593 ++++++++++++++++-- .../hisi-ptt-decoder/hisi-ptt-pkt-
->>>> decoder.h   | 241 ++++++- tools/perf/util/hisi-
->>>> ptt.c                    |  51 +- tools/perf/util/hisi-
->>>> ptt.h                    |   9 +- 8 files changed, 872
->>>> insertions(+), 95 deletions(-)
->>>>
->>>> -- 2.33.0
->>
-> 
-
+Srirangan
