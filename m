@@ -1,45 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796429845;
-	b=PVvm37WzHHZhWif20zgcTZARGAldK6iLqUYFDadJfui+dtg6QIG4G2iqC7ihD/rqB3TX
-	 7IZT43luxR6YN4XTQTtNPCs0kCjhmfode/Vri1+b7uqK8u198kNLNVLpHF9akJZwS2/uL
-	 PlkDtyuxjNaim937/Ba7xBfzy51XVhTXp1oFQ0EMqboTMyK7h+TfTc99NdvRUPO9TBuYr
-	 pw3veW/0nqNYh1jCVC2OF1mhnBjKxAssDRhDiyjIAT8jDQNrqCJppT39q4JhzaXFQo4j+
-	 pYj+RG4/8StKagrWnajVm6nk6h4X2HRjHAAdeIcWd2VrNh0igMfBHo9qP/TXx+0TFZQ==
+	t=1796430554;
+	b=Z5cbNbVTY65vBOI3vFvUyny7cj6gtb6CqJfTgSSynlW+O6MQUA0mD7uwmy2iDZDPSEjk
+	 gBQcLK8Y+X+L6aKcTd2trnXng8ghs0b18U5syR1nL7jk/GtFRVPbUp+gDx3ypVsiyL1fu
+	 4gKGxPoLnMBrG0UvyfbnX1c/B+Dt5OjsLLa8OnWrke5mU6vFHFwEZxgZc4hc9/Ar2iSYg
+	 AXDk+8ZHh/lhdSSOe/3qRMp+FPX/rJkmAOM32O1Ddlf216IJLI0DNqrA2O/StAigg6CP/
+	 X6Re/QU+ZZaa7j3/GrXX5dzQpEyDix1NWq0HySplR08jfNdTdfpeitgTJfRegbkxkiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796429845;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
-	 In-Reply-To;
-	bh=PxTQDoYJSAvyXMsWqnZYQ52zQodnBSMj0vlW1KRHezA=;
-	b=wCDvxOHA4r0CNnknUFq1FDzZaLkqu53rLjrYMrjld/T4vgfmZxHneKCsGLrnpkZ2t2wF
-	 13K7cHNxrNbPTbRdCFrACgtbG6An4GTOyB3A/f1OImYooz1pJVsQSKUUrFGS37fAiVxWV
-	 AdFh8bcvMePlYnh7j1/bpQ7HS/9Y7UYbQmCDgiGGjjBl3044XxNjEreDUCX1gixMhfUJI
-	 334XhnO52pqN5CvAmjFDPtwAqnyy0elCNux7WC0Eg1wZAWuDW38O6Z4gIdANXD8c+6m9y
-	 ZuTIUbrAsG0aAg+g6kOQXtyGHEAnNQ94N4dHtoE9Fz9sC2xedAVdx1X7r+4kUAR0BTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796430554;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=bZ+dfe5DAalpGB9NCHuBmwiRNm13yzKfNXhG3m6pwOw=;
+	b=zkk3rLozZLgK5rZVLRmhYnatt9Jtr9VQve6dK0h9t89AnCMp5CE+0wgZ/qk0f2tk1VTy
+	 k993kvMrON7YaNOeOdN5UUyxpCozr8tzCJmSaoZ7A7/1kf9y9NXwmuy1i924Lc4L4ozsa
+	 s4X8Iae7MVQqJIVaoDAMWb0EKIiykS/+rSSsgnmkxp40BxqTxrsDnsUQvJ+mJfGIknCuC
+	 5JC4H4HGymOSye2uL8M3zaHJnT4KzWn6j4s+AOzdOQ+4TeFJLyBkz8RiFkl2rcAocfvsi
+	 N6coowHSN4nn7yQlsLH0U8PLdFM22jF7PlLmtKgyMgqryXMDO1Jibd8SBQBRM8c9NlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iukBDaN3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C136606A322;
-	Sat,  5 Dec 2026 00:17:25 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SDuTOV3y;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 167B0606A32C;
+	Sat,  5 Dec 2026 00:29:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 167B0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iukBDaN3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43D311F00936;
-	Sat,  5 Dec 2026 00:17:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796429844;
-	bh=PxTQDoYJSAvyXMsWqnZYQ52zQodnBSMj0vlW1KRHezA=;
-	h=Date:To:From:Subject:Cc:References:In-Reply-To;
-	b=iukBDaN3fKvCSZiNC+9vex3hzhdIwfSaL0ixRar7EV1VlGo8zU+DJsuMpZWcZyWBo
-	 Glzv7FY22yH+ARoo9qgscxZnorgUQHviOZTRBgtPRxANQ6ICFE/3mCn6zYQvXp1u0h
-	 rWXtKVLiMU+TaeZMDlr6IzrnvioCWIosLxmb3zShPMyQzEpwrvG9rz2gEourktZsfJ
-	 UWMf1zjD9HGUeV8uFldkNV/RCPLmgX5y/VsMdzE/iGSq0K/c3Z9jNDBvE4SLemAqmV
-	 ESvCusYAXeYIbH069Dd6PDj96ampNB2mZdlIF0Htl4ULJ/EiG0h8M3d+vsvxww4vgj
-	 YMIwUa8deWcxQ==
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SDuTOV3y
+Received: from localhost (unknown [4.194.122.162])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 19D4920B7178;
+	Fri,  4 Dec 2026 16:28:59 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 19D4920B7178
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796430552;
+	bh=bZ+dfe5DAalpGB9NCHuBmwiRNm13yzKfNXhG3m6pwOw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=SDuTOV3y9tyXJEgNy4iS39UeenCHzah8/oM17nxpYle44HwfmApmYbPcFSkBq0OtI
+	 tD5dxcTZ4ipu2KirFrY5Dm6OSpjbAPWv7K8PsaFjoF///T7kiQHOwYkXj/ZlP6hkaj
+	 lO/amItJlW1B/9cJ0JuFAfQqZZX6bRia3yrhYt+Y=
+Date: Fri, 4 Dec 2026 16:28:55 -0800
+From: Jacob Pan <jacob.pan@linux.microsoft.com>
+To: "Tian, Kevin" <kevin.tian@intel.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, "Aneesh Kumar K.V (Arm)"
+ <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
+ <linux-coco@lists.linux.dev>, Alex Williamson <alex@shazbot.org>, Alexey
+ Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, Catalin
+ Marinas <catalin.marinas@arm.com>, Joerg Roedel <joro@8bytes.org>,
+ "Jonathan Cameron" <jic23@kernel.org>, Jonathan Hunter
+ <jonathanh@nvidia.com>, "Krishna Reddy" <vdumpa@nvidia.com>, Lukas Wunner
+ <lukas@wunner.de>, Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy
+ <robin.murphy@arm.com>, Samuel Ortiz <sameo@rivosinc.com>, Shameer Kolothum
+ <shameerali.kolothum.thodi@huawei.com>, Steven Price
+ <steven.price@arm.com>, Suravee Suthikulpanit
+ <suravee.suthikulpanit@amd.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>, "Vasant Hegde"
+ <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
+ <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
+ <herbert@gondor.apana.org.au>, Jonathan Cameron
+ <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
+ <iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
+ <linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
+ <linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
+ <patches@lists.linux.dev>, jacob.pan@linux.microsoft.com
+Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
+ backing with a tag
+Message-ID: <20261204162855.00002cfc@linux.microsoft.com>
+In-Reply-To: <CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+	<20261125081121.379481-15-aneesh.kumar@kernel.org>
+	<CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+	<20261203155422.GE1074888@ziepe.ca>
+	<CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
+Organization: LSG
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,138 +87,71 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 01:17:14 +0100
-Message-Id: <DNCD8960M1ZK.P9ZOHXOW58O6@kernel.org>
-To: "Alok Kumar" <alkumar@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 22/34] gpu: nova-core: vgpu: add instance
- create/destroy
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-References: <cover.1796191007.git.alkumar@nvidia.com>
- <d2ec58e2f9d947888c7542b0fa529778be828f62.1796191008.git.alkumar@nvidia.com>
-In-Reply-To: <d2ec58e2f9d947888c7542b0fa529778be828f62.1796191008.git.alkumar@nvidia.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
-> @@ -390,7 +390,9 @@ unsafe fn new(
->  #[pin_data]
->  pub(crate) struct Gpu<'gpu> {
->      pub(crate) spec: Spec,
-> -    vgpu: Option<VgpuManager<'chid_pool>>,
-> +    /// Drops before the MM and BAR1 mappings needed for instance teardo=
-wn.
-> +    #[uses('bar_user, 'chid_pool)]
-> +    vgpu: Option<Pin<KBox<VgpuManager<'mm>>>>,
+Hi Kevin,
 
-Ugh, I don't like this, but there's currently no alternative.
+On Fri, 4 Dec 2026 02:49:22 +0000
+"Tian, Kevin" <kevin.tian@intel.com> wrote:
 
-I thought that we could probably add a new pin::Option type (internally usi=
-ng
-MaybeUninit) to overcome this, so I asked Gary about it. Turns out that Ben=
-no
-has a WIP implementation with exactly this for quite a while.
+> > From: Jason Gunthorpe <jgg@ziepe.ca>
+> > Sent: Thursday, December 3, 2026 11:54 PM
+> > 
+> > On Thu, Dec 03, 2026 at 06:42:51AM +0000, Tian, Kevin wrote:
+> >   
+> > > this patch and next intend to put that constraint only on the
+> > > legacy usage, probably based on the observation that there is
+> > > only one tsm in a platform so one tsm viommu can support all
+> > > kinds of devices behind different  
+> > physical  
+> > > IOMMUs.  
+> > 
+> > That won't be true for ARM or AMD. Any viommu that has a direct
+> > bypass command queue to the guest must have viommu 1:1 with piommu.
+> > 
+> > For these tsm cases the viommu driver should be selecting if it is
+> > compatible
+> > 
+> > And maybe that is the proper generalization, make all the drivers
+> > work that way and the physical drivers simple always require 1:1  
+> 
+> yes, that way we keep the current semantics. No need of various
+> backing tags as done here.
+> 
+> >   
+> > > We have two options here. One is to inherit the current uapi
+> > > definition for tsm then abandon this patch. otherwise to not
+> > > break the existing uapi we'd better introduce a new viommu_alloc
+> > > flag to explicitly mark the viommu as CC type which then can be
+> > > defined with a different semantics from legacy.  
+> > 
+> > Not sure I see the uAPI issue? The VMM basically needs to know the
+> > rules for the viommu it selected when it selects it. If it is a 1:1
+> > with physical or not is baked into the selection, I Think, or should
+> > be returned by one of the driver's GET_INFOs ?
+> >   
+> 
+> the 1:1 restriction is written in current uAPI description, while
+> this patch seems to violate it for tsm viommu in iommufd core.
+> 
+> I'd opt for inheriting the 1:1 restriction for all tsm viommus. It's
+> simpler.
 
-Gary mentioned that he'd be happy to provide an implementation for this, bu=
-t
-there's of course no reason to block this series on it.
+I think mshv/pkvm use case of viommu may present a subtle exception
+here.
 
->      /// GSP event interrupt registration, and the enable of its subtree.
->      ///
->      /// Must be kept declared *before* `gsp_resources`, so that the hand=
-ler is unregistered, and
-> @@ -403,7 +405,8 @@ pub(crate) struct Gpu<'gpu> {
->      ///
->      /// Must be kept declared *before* `gsp_resources`, so that its comp=
-onents are dropped while
->      /// the GSP is still operational.
-> -    mm: GpuMm<'gpu>,
-> +    #[pin]
-> +    mm: SharedGpuMm<'gpu>,
+In case of attaching device to a VM with hypervisor owned S2, it is mshv
+or pkvm that owns the pIOMMU, so host IOMMUFD has no visibility into the
+mapping of 1:1 mapping. As we discussed earlier [1], we could fish the
+viommu ops from partition vm file. viommu is per VM[2]. So in this case,
+the iommu_dev is synthetic, does not represent a physical slice of the
+hw iommu.
 
-As mentioned previously, that shouldn't be needed.
+I think this restriction "device->iommu_dev == viommu->iommu_dev" still
+works for mshv but just wanted to see if there are things I missed.
 
-> +/// A vGPU instance and the resources reserved for it.
-> +#[expect(dead_code)]
-> +struct VgpuInstance<'pool, 'gpu> {
-
-Technically this could be unified, but I assume it's easier not to do so fo=
-r
-storing it in the registry.
-
-In any case, I think the names are confusing, both could be generic lifetim=
-es,
-but 'gpu should probably be 'res and 'pool actually comes from the VramBloc=
-k,
-right?
-
-> +    gfid: Gfid,
-> +    dbdf: Dbdf,
-> +    vgpu_type: VgpuType,
-> +    vm_pid: u32,
-> +    chids: ChannelIdReservation<'gpu>,
-> +    vram_slot: VgpuVramSlot<'pool>,
-> +}
-> +
-> +/// Identity and firmware profile used to allocate an instance.
-> +pub(super) struct InstanceInfo {
-> +    gfid: Gfid,
-> +    dbdf: Dbdf,
-> +    vgpu_type: VgpuType,
-> +    vm_pid: u32,
-> +}
-> +
-> +#[expect(dead_code)]
-> +impl InstanceInfo {
-> +    pub(super) fn new(gfid: Gfid, dbdf: Dbdf, properties: &VgpuPropertie=
-s, vm_pid: u32) -> Self {
-> +        Self {
-> +            gfid,
-> +            dbdf,
-> +            vgpu_type: VgpuType::from(properties),
-> +            vm_pid,
-> +        }
-> +    }
-> +}
-> +
-> +/// Instance registry and cached VRAM pool for one physical GPU.
-> +pub(super) struct VgpuInstances<'gpu> {
-> +    pool: Option<Pin<KBox<VgpuInstancePool<'gpu>>>>,
-> +}
-
-I'd just use a generic lifetime for this.
-
-> +
-> +/// Instances borrow the pool, and are destroyed before its backing allo=
-cation.
-> +#[pin_data]
-> +struct VgpuInstancePool<'gpu> {
-
-Same here, 'pool as an invariant lifetime is fine though.
-
-> +/// Registry of instances borrowing one layout's pool.
-> +struct InstanceRegistry<'pool, 'gpu> {
-> +    instances: KVec<VgpuInstance<'pool, 'gpu>>,
-> +    pool: &'pool VgpuVramSlotPool,
-> +}
-
-Should probably be 'res instead of 'gpu. 'pool seems fine, but could also j=
-ust
-be a generic lifetime.
+[1] https://lore.kernel.org/all/20261109184901.GQ663069@ziepe.ca/
+[2]
+https://lore.kernel.org/all/20260925190742.1575380-3-jacob.pan@linux.microsoft.com/
