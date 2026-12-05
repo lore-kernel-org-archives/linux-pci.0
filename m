@@ -1,55 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796477561;
-	b=Ca8itkFlxuTQxNk67eGIpleIMoGGYq04hb/9y5XhwbRfojMPo8YsOkDQ/bWoo2/N4TES
-	 wavFRIKhNLfZ81NPosf+SrelG3qlIySuAvIG0KwITbqizF33Zi9ufmS/nDRyLVQhP4nkZ
-	 VvdcDiw9znhMbvE9tJOWNcicNuXLbF8B6FwocHXGIL5rDDigbc8ZNpPNKa826jD3VPRqw
-	 xN187x0pZQySDJ3M1xtpHE56Jj4WKACu6i3BzC9T/y07RGHn/46ACn0B0xcfptLCGJv/D
-	 u63fPqRkouFyEQqvQPLiT57hFJmzNfVPkzZrMGe6sTUjqUlNF13FCkSqvmbantg0MyQ==
+	t=1796477617;
+	b=EL9uBA/W2TD4vlFk+mHIXUSCfKpX9UwlDHQHMeOSCP1qJx+4gxUGkq/Lf8WqHszgFVfS
+	 r9xm5RKtQevhMKVlbJ6S3PqycCWoznK58RlO+umunJ/y4onwxEn86CSV8dXQTjd03Wsuu
+	 TbwtuqkaHT3dcvmx1+DaAEKrn4A/tLOpWC39oi2nJBth3cGCHbxqUIh2mKpSxRon9Tr23
+	 C6NHozNVPpNXCdAW4IbYe2jKP4gRO1iy2PbtiOXkAylBTmo6Y5SQV52PDkqEOW1PxEc9P
+	 EVj/FT+MucdYpvM6734L8nwXE36jsmXRs8LSRy2WI/uqaCXChjG8XHOQJ8QuLrbEAqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477561;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Q39JIyqwAQUOPENiqeSmQ3xQV83bGAke30SNmhQHwzg=;
-	b=rSUpUCAU/m3MMGQcPDBFPBclmdLnntNOnzDn/OxJCZ+FzjuWjJf4Imjn6y+B89/GkETC
-	 GJToLKhPafLn9bxMNo1Os7yO/Fj2lrLH8Ld3Ox9+qB6+oi3wKdkOkUL1358hNJ5AAYrxp
-	 PMu/+EuUp/0WkmSkStdiKs33Vnd7tZrLqcuW+KlF+52d7VBmTGmTVQ4cl5GdZ9qxSo8y5
-	 fxmbVgO01Njcquj45DhHgcQA/zGl/3WNpfTRmwkBm5MG/n1dHOaYNgYHmIqUBS5JUqO1p
-	 2nIQIJ4YUDl2ZIk+FyKy0+397KlwRuj52f1sOl4J56PWg70jbSr/GMgi0P8B6NdSsgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477617;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9NuaCt54ieQBtJIotZDQXwSy5/waO8zCdm4m0PGU0f4=;
+	b=0dqDWFZZIoXme4cfP1KjtR+W1dUsFDAnOt/th1/QgWQH1xRaGlkttl27YB/E/WAXBtiX
+	 Ojio9DNi+H1USbWEi/yAAMW9N24H9aIEafGKJU4ZuHV3DxX9psnY2RY6hFH/IaK+J6u7H
+	 qE3F5ejKbtJ0lC4M00E23rbGNl6V2vMqKstfdoAyemygk4ebY+L09ih4ahwbYXQtJEudH
+	 rYfE+3LySxHTcVpf06a7+NSNy+kfhfzywnt73FFnPs6qOQAGUWSFBkgk8S8Qi49vbYvR/
+	 vzY8w87xsV4WGDk30XARgLEbj889RzBx8JCNQ6Hp+bkyCi8T+CyjDf23+7YYfA2uhyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ml7RESCR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B74606A68D
-	for <linux-pci@vger.kernel.org>; Sat,  5 Dec 2026 13:32:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ml7RESCR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AB41F00A15;
-	Sat,  5 Dec 2026 13:32:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796477561;
-	bh=Q39JIyqwAQUOPENiqeSmQ3xQV83bGAke30SNmhQHwzg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ml7RESCRStNhCFdAUykIUQ8Q4/1VMsDvaEo/3WO4npy43ltwepwGhSJFpUgOUNFWY
-	 2rjnf3v0P1VKOgrGJ+db96hpJ5hFKpIxTZm0fJxM3/BaHBcZwzK4hmrlujPJq9Q8zA
-	 XvOjxlEtIac9OCo12mdsQyqQLD4RR6ItPekEG0TJEk/pbEdJxESyfoUpNgzuEGUrrC
-	 A4HamwrDMaTY6t010JCkF+CLbjWc53OYml3N0da4p+Qul7/4TrlQMoYrRAIfFQLJ7k
-	 LTBZbNPctpxKBrgzKsVxKSrS4/rBRRODe7pmv9mGj3YwUOFM9K6fxxQeaZDP+tImJz
-	 rOv7hJezSHAwA==
-Message-ID: <sashiko-outbox-251576@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/VGA: Serialize per-file resource counters
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261205131649.84007-1-zhaogongyi@bytedance.com>
-References: <20261205131649.84007-1-zhaogongyi@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 13:32:40 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF24F606A333;
+	Sat,  5 Dec 2026 13:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF24F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id AC04310045C; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id CB110C0A51; Sat,  5 Dec 2026 14:30:11 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:30:11 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Lee Jones <lee@kernel.org>, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2 05/53] MIPS: PCI: xtalk-bridge: reassign slots whose
+ devio window maps elsewhere
+Message-ID: <axQR4-MH4W68dlRi@alpha.franken.de>
+References: <cover.1791890466.git.kaloz@kernel.org>
+ <c9b11207110efb9df3663aafed9fe900658b104b.1791890466.git.kaloz@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,112 +51,25 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c9b11207110efb9df3663aafed9fe900658b104b.1791890466.git.kaloz@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI/VGA: incomplete priv->lock coverage in vga_arb_write()
-  target and unlock
---
+On Tue, Oct 13, 2026 at 03:16:25PM +0200, Imre Kaloz wrote:
+> The PROM may point the devio window covering a BAR elsewhere. On an
+> Octane, window 2 maps the IOC3 while the RAD1 BAR sits in it, so RAD1
+> writes land in the IOC3. Reassign such slots like unconfigured ones.
+> 
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+> ---
+>  arch/mips/pci/pci-xtalk-bridge.c | 58 ++++++++++++++++++++++++++++++++
+>  1 file changed, 58 insertions(+)
 
-commit 49358fe981ccf86702231b1775d742792b053d29
-Author: Zhao Gongyi <zhaogongyi@bytedance.com>
+applied to mips-next
 
-PCI/VGA: Serialize per-file resource counters
+Thomas.
 
-This commit protects per-file VGA resource counter updates in
-vga_arb_write() with priv->lock and drops vga_user_lock before releasing
-resources in vga_arb_release().
-
-> diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
-> index 3e58b2c05c854..5d30a6d0df584 100644
-> --- a/drivers/pci/vgaarb.c
-> +++ b/drivers/pci/vgaarb.c
-
-[ ... ]
-
-> @@ -1234,22 +1237,26 @@ static ssize_t vga_arb_write(struct file *file, c=
-onst char __user *buf,
->  			goto done;
->  		}
-> =20
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		if (io_state & VGA_RSRC_LEGACY_IO && uc->io_cnt =3D=3D 0) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val =3D -EINVAL;
->  			goto done;
->  		}
-> =20
->  		if (io_state & VGA_RSRC_LEGACY_MEM && uc->mem_cnt =3D=3D 0) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val =3D -EINVAL;
->  			goto done;
->  		}
-> =20
-> -		vga_put(pdev, io_state);
-> -
->  		if (io_state & VGA_RSRC_LEGACY_IO)
->  			uc->io_cnt--;
->  		if (io_state & VGA_RSRC_LEGACY_MEM)
->  			uc->mem_cnt--;
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		vga_put(pdev, io_state);
-> =20
->  		ret_val =3D count;
->  		goto done;
-
-[Severity: Medium]
-Can a concurrent "target" write still cause uc->io_cnt or uc->mem_cnt to
-underflow?
-
-The "target" branch in vga_arb_write() still updates priv->target and
-initializes priv->cards[] entries without holding priv->lock:
-
-drivers/pci/vgaarb.c:vga_arb_write() {
-    ...
-		priv->target =3D pdev;
-		for (i =3D 0; i < MAX_USER_CARDS; i++) {
-			if (priv->cards[i].pdev =3D=3D pdev)
-				break;
-			if (priv->cards[i].pdev =3D=3D NULL) {
-				priv->cards[i].pdev =3D pdev;
-				priv->cards[i].io_cnt =3D 0;
-				priv->cards[i].mem_cnt =3D 0;
-				break;
-			}
-		}
-    ...
-}
-
-CPU0                                    CPU1
-vga_arb_write("target ...")
-  priv->target =3D pdev
-  priv->cards[i].pdev =3D pdev
-                                        vga_arb_write("lock io")
-                                          vga_get_uninterruptible(...)
-                                          spin_lock_irqsave(&priv->lock)
-                                          priv->cards[i].io_cnt++  (-> 1)
-                                          spin_unlock_irqrestore(...)
-                                        vga_arb_write("unlock io")
-                                          uc =3D &priv->cards[i]
-                                          spin_lock_irqsave(&priv->lock)
-                                          uc->io_cnt =3D=3D 0  (false)
-  priv->cards[i].io_cnt =3D 0
-                                          uc->io_cnt--  <-- underflow
-
-When the file is closed, vga_arb_release() then loops over the wrapped
-unsigned counter calling vga_put() without yielding, reproducing the RCU
-stall.
-
-A concurrent "target" can also zero a counter after "lock" increments it
-(leaking the VGA lock) or collide with another "target" on the same slot.
-In "unlock", scanning priv->cards[] before taking priv->lock also leaves
-the uc lookup racing with those slot updates.
-
-Holding priv->lock around the priv->cards[] scan and initialization in
-"target" (updating priv->target once the slot is ready) and before scanning
-priv->cards[] in "unlock" would close these races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205131649.8400=
-7-1-zhaogongyi@bytedance.com?part=3D1
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
