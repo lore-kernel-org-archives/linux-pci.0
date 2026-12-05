@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796477620;
-	b=Enc8IwAbV+1lJis5uTCjjY1QC1RVMp3Ml+LWqvkgahQ24PZuli9G0zwmyw+LKKgYyVuf
-	 I763VAU3NHy3H+yuTnE0zqES3dgfkGUwl1pqEJf6g9K0Bbas9sXBTVgROnEQH76TbVF7b
-	 4rVdcENPk/a1z1m3JC0IDtxPKzzOk3g4H9hnCZN/8Qn8t4E7Kq+BtKbQv9XVvtz1uBzRD
-	 jHwwz+PUmPboI3ye5J4zX3wcf/7rWZFb3BnIQc5+5S8aBlDg37O61Y7rYesQrl7ytLhr9
-	 lcv8Wrz6TnwhmVrfs/ia/RJPf36KeCvkLcvRjf7344WU556ZcwZr6xuEsre+mpQoAMQ==
+	b=hD6TYx021puGv/ugXXucbyBFonFDES9VvENUhRD1sJMa/D34VYoRipTQPaW6wj9kILKz
+	 xe1E/87ISysn4UXoK5Bcj+igeuNUzJxqhex2WJNmHc3Ic+xTEYkrFNSdb8pnxDUyKZf+N
+	 hhcuBeCGqowvh4SWsARWZZ7HwkMhkRxgXad6rrCG5qzIU6whqEzgnFv5JHW2j9ZBFF39B
+	 yP5oE73XcpmrfPKmeWg4CwaG7KhLdDSxCsNPD/e7lmuSOzK5yhbRgN8UC5Qx9ki4ySTXB
+	 ZylDbh74mUfT3Pq1xIKNGXSdSQyQnlbUawqvhgWEoapClj/cYYLhqdwZE3eLK7otmHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796477620;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ept2gWsPqHW3ZKUavPE82JNs3OCWN+q04PBIcXPpdhs=;
-	b=Wgqj+RkmUIblCwMoFMTdw/nQ/iETPwzFXBKEhc1mJx7AbGCkKRb/yNW7AL3iGfRxhWe1
-	 5R3Zpj3piNsN/H53bGpvf73tMeqGdx91UAtPXhnpwvFD8OWYVfECELbchdVx+WvLNQSX7
-	 WqmHImULXLR4LW6M0bFw3lVbQCpYJGLrSq5raQ76sa5mYZY3LDFszKcVD2BfSzxsXtvFQ
-	 GfxxiJb8T1YciaBaBcjRyWRA2BucuE7sX7sB5ZXn1am5XBnfZt4lV5dwRzP9+3uRC4wGL
-	 Ds+zsithUWqolNp+kQIdGgVWhKSZ7E3C/wEOaGIbhTsspAoP4d968ZLSXPZGRIDB1kw==
+	bh=Eh5fKodZNnJRk/3E2Ey4ek6LjZV5k9dmw38bnJlsMcI=;
+	b=a5bDK7oW702mrqE/XKylNbnuVnu4JJKRuxXeFu7mjLmjY1jwo6XeGSQo+H3d8vn8XcLB
+	 HzSb1RnTDO/MKOUYxd/4BOfb49594mOT73MKpNZekJXk/Z5Gl0V2RQkrDAqZJKQlfLDHJ
+	 rVF2P9DA5yPFlm07sEaE2AD0a8xoLpBG8tRy8UcEJ4Lcv2PkX+d6wMW3tObHbx1QNzj4c
+	 6G6ooJPSBddRO4qNzTEvgbs1Q1I40ZunbCPAGbSYyfLYSRoolNN23ePGSAr3m1XmZ51LO
+	 fZjo87CB3R3wnCVlXLP4+RR4kl/5L2JLgBcnihxTeWaPwEoPV0TtXRR4zsAyPRRW/Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,26 +24,25 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251A560A2604;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2508160A2600;
 	Sat,  5 Dec 2026 13:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 251A560A2604
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2508160A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id DBD0010042C; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
+	id CC239100453; Sat,  5 Dec 2026 14:33:33 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 5E16CC097F; Sat,  5 Dec 2026 14:29:13 +0100 (CET)
-Date: Sat, 5 Dec 2026 14:29:13 +0100
+	id 59888C0A20; Sat,  5 Dec 2026 14:29:28 +0100 (CET)
+Date: Sat, 5 Dec 2026 14:29:28 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
 To: Imre Kaloz <kaloz@kernel.org>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Lee Jones <lee@kernel.org>, stable@vger.kernel.org,
-	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2 03/53] MIPS: PCI: xtalk-bridge: write a type 1 IOC3
- through the type 1 window
-Message-ID: <axQRqZpxgtD6wnAq@alpha.franken.de>
+	Lee Jones <lee@kernel.org>, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2 04/53] MIPS: PCI: xtalk-bridge: flush config space
+ writes
+Message-ID: <axQRuOp0dUQsRt_T@alpha.franken.de>
 References: <cover.1791890466.git.kaloz@kernel.org>
- <b332c21ef99e06405ce95b70fa9a77919c2efc10.1791890466.git.kaloz@kernel.org>
+ <65b97d9c34280ad7f85004641d992115d3af5215.1791890466.git.kaloz@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -55,32 +54,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <b332c21ef99e06405ce95b70fa9a77919c2efc10.1791890466.git.kaloz@kernel.org>
+In-Reply-To: <65b97d9c34280ad7f85004641d992115d3af5215.1791890466.git.kaloz@kernel.org>
 
-On Tue, Oct 13, 2026 at 03:16:23PM +0200, Imre Kaloz wrote:
-> The IOC3 case of the type 1 config write goes through the root bus
-> slot's type 0 window and so writes a different device.  Use the type 1
-> window, as the matching read does.
+On Tue, Oct 13, 2026 at 03:16:24PM +0200, Imre Kaloz wrote:
+> PIC hangs on a config access issued behind a config write that is still
+> posted, as when probing an SGI PCI digital audio board.  Read the widget
+> flush register after each config write other than an IOC3's.
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
 > Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
->  arch/mips/pci/pci-xtalk-bridge.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  arch/mips/pci/pci-xtalk-bridge.c | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
 > diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
-> index 2fa9ac8d0a1c..18251a68fa06 100644
+> index 18251a68fa06..16c1ac2c2551 100644
 > --- a/arch/mips/pci/pci-xtalk-bridge.c
 > +++ b/arch/mips/pci/pci-xtalk-bridge.c
-> @@ -277,7 +277,7 @@ static int pci_conf1_write_config(struct pci_bus *bus, unsigned int devfn,
->  	 * generic PCI code a chance to look at it for real ...
->  	 */
->  	if (cf == (PCI_VENDOR_ID_SGI | (PCI_DEVICE_ID_SGI_IOC3 << 16))) {
-> -		addr = &bridge->b_type0_cfg_dev[slot].f[fn].l[where >> 2];
-> +		addr = &bridge->b_type1_cfg.c[(fn << 8) | (where & ~3)];
->  		return ioc3_cfg_wr(addr, where, size, value);
->  	}
+> @@ -252,6 +252,9 @@ static int pci_conf0_write_config(struct pci_bus *bus, unsigned int devfn,
+>  	if (res)
+>  		return PCIBIOS_DEVICE_NOT_FOUND;
+>  
+> +	/* PIC hangs on a config access behind an unflushed config write. */
+> +	bridge_read(bc, b_wid_tflush);
+> +
+>  	return PCIBIOS_SUCCESSFUL;
+>  }
+>  
+> @@ -293,6 +296,8 @@ static int pci_conf1_write_config(struct pci_bus *bus, unsigned int devfn,
+>  	if (res)
+>  		return PCIBIOS_DEVICE_NOT_FOUND;
+>  
+> +	bridge_read(bc, b_wid_tflush);
+> +
+>  	return PCIBIOS_SUCCESSFUL;
+>  }
 >  
 > -- 
 > 2.47.3
