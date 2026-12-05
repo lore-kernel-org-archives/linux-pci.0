@@ -1,55 +1,98 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796446490;
-	b=PhYHH/CNv5FbY64yZyFCsm01+gR8efOukCveTBHqZvghZTHkZybPEnII8lDWC6fB/dhO
-	 hZJ/CQIXxQ6wayTUqLZ/MqGfS+nbQZvQzlR6rvpil4fwt2A7ArK1AZsiV3fuPAgU1k6Hq
-	 RuYZ/7m4UQjN2foI9jlAd6MLvYyK5AutwsAKvYh7RwkguifRHChCpr1bqo9wGQflglK1P
-	 Vdfxf95g8CuHgKzktpB8La6tJ5hZac/kh1gYbVrF3MJKQa31nbw7fidM828jSl5cnR772
-	 MslDAL8eB5cD5eKVRKLw8/DwfdjT+wKH2aJ00wnKILrR2dSqR04hZNav8ZojB2mIuiQ==
+	t=1796453666;
+	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
+	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
+	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
+	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
+	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796446490;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mGdqbosHJSFZuCfXWL/cOwUd7Y4pO09T24iLwYuhXNI=;
-	b=Hx1QqaJKW1szrEIUK7mBwzPFo6fNH4QxrK5NZ3de3aCW5NYUY5YV3LRoa+ILAEpqmgtJ
-	 fRC0YnJnIQYBjb0nx8Wo9uP3YuAPylLFl8B++IdeofHd1Hvr3IK/EKetDXNC/9c0LbpPw
-	 vf+dccoptYmqteXyscokl5Gdi3TWxkxPg9hl81fS3j+uxcg9Q5rkc6Igx6r2g6cMJwTG8
-	 8r2jV5LpWIZs2K2C5MeYOS6V+h3RdTMCiQ41FS5pH2End/JljeCqoU9op6A7rVZ3kOTKm
-	 +rWITBSlwfNl5wmYsDauHakiEL1MFZ+ApD3AckUYLPmfvcQJkfGnBAEz4oc5RhL8MTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
+	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
+	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
+	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
+	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eefGf8pd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEEE606A322
-	for <linux-pci@vger.kernel.org>; Sat,  5 Dec 2026 04:54:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
+	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eefGf8pd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B5B61F0092B;
-	Sat,  5 Dec 2026 04:54:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
+	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796446490;
-	bh=mGdqbosHJSFZuCfXWL/cOwUd7Y4pO09T24iLwYuhXNI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eefGf8pdbCT/UravgTIxHhvObaaiWKxe8wV/PMVhwRly8rM9y1ZDynVkEfGlVZq9B
-	 rTKN5h198IpN2nDaFc4Inz8eu52UO9OjzD8rjEfCRGNEmApgEg6zHtabcCJL/JcyVO
-	 Boucp8t5r2e05OVNx+fJp9zMrNvjD+CSNsXHSx1ZQNwQZstNZCI6KVnMf5/Ug24ORL
-	 A8pp3fbn3fdV4EX55MV/n4yo5SVeJt1twYDUMu1ibWHF3uy2a3f6b4vDWMNbPh0rrd
-	 9r0eHOwzb+v2cKDKHDD0o5EJAPaxs3ghMOfw+lV/yVzSmsVb2dxWUFOp09R8grN8nR
-	 MUMcRuZbcmkkA==
-Message-ID: <sashiko-outbox-251106@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 00/19] PCI/CXL: Add CXL reset support for Type 2
- devices
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srirangan Madhavan" <smadhavan@nvidia.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261205041453.3946529-1-smadhavan@nvidia.com>
-References: <20261205041453.3946529-1-smadhavan@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:54:49 +0000
+	s=k20260515; t=1796453665;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
+	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
+	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
+	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
+	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
+	 X1GpKO+1Q1+Qg==
+Date: Sat, 5 Dec 2026 08:54:17 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <20261205065417.GC31440@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <2026120528-unsigned-carnage-fa75@gregkh>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,38 +101,71 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
 
-Sashiko has finished reviewing this 19-patch series:
+On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
+> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> > Device trust policies need to precede driver setup, including manual
+> > attachment, so userspace can authorize devices before they operate.
+> > 
+> > This series introduces device trust policy, authorization, and lifetime
+> > commitment. Authorization does not reconfigure ATS capabilities or replace
+> > IOMMU domains selected during discovery and further ATS and IOMMU integration
+> > will follow in a separate series.
+> > 
+> > The table below tries to summarize the possible kernel command line
+> > options and system behavior after that:
+> 
+> <snip>
+> 
+> As many/most of these patches (or at least the start of the series),
+> deal with USB locking issues, let me go take those patches now, through
+> the USB tree, so that you can build on top of them for later releases.
+> That way we can get this work into 7.5-rc1 and then we can go and argue
+> policy and naming and the like for the rest of the series, and you
+> aren't having to juggle USB stuff around.
+> 
+> Sound good?  I can make you a named/tagged branch for this as well
+> (which I probably should anyway...)
 
-- Patches 1-4, 6, 8, and 10: no issues found.
-- Patch 5 ("cxl: Introduce endpoint HDM decoder settings"): 1 potential
-  issue (1 Low)
-- Patch 7 ("cxl: Share HDM decoder register unpacking"): 2 potential
-  issues (2 Low)
-- Patch 9 ("cxl: Refresh cached PCI HDM decoder settings"): 4 potential
-  issues (3 Medium, 1 Low)
-- Patch 11 ("PCI/CXL: Cache endpoint HDM state during PCI enumera..."):
-  7 potential issues (3 High, 4 Medium)
-- Patch 12 ("PCI/CXL: Add CXL Device Reset sequencing"): 4 potential
-  issues (4 Medium)
-- Patch 13 ("cxl: Validate and synchronize HDM ranges around reset"): 9
-  potential issues (2 High, 6 Medium, 1 Low)
-- Patch 14 ("PCI/CXL: Reject reset with unsafe function scope"): 7
-  potential issues (1 High, 3 Medium, 3 Low)
-- Patch 15 ("PCI/CXL: Restore CXL state after PCI reset"): 7 potential
-  issues (7 Medium)
-- Patch 16 ("PCI/CXL: Expose CXL Reset as a PCI reset method"): 11
-  potential issues (5 High, 6 Medium)
-- Patch 17 ("PCI/CXL: Restore CXL state after CXL bus reset"): 4
-  potential issues (1 High, 3 Medium)
-- Patch 18 ("PCI/CXL: Flush host and device caches for CXL bus reset"):
-  7 potential issues (2 High, 5 Medium)
-- Patch 19 ("cxl: Add KUnit checks for HDM decoder unpacking"): 2
-  potential issues (2 Low)
+Sounds good. I'll need a named branch so I can rebase the series and resend it
+before then. We are still at v7.4-rc5, with approximately four weeks until
+v7.5-rc1. I'm sure we'll receive comments by then.
 
-Detailed reviews have been sent as separate replies to patches 5, 7, 9,
-and 11-19.
+It would be great if you could take patches 1 through 20, excluding patch 19:
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205041453.3946=
-529-1-smadhavan@nvidia.com
+Note that patch 19 is excluded from this list. I’ll need to send it separately
+to trigger netdev CI, as PHY has many corner cases:
+      net: phy: Use the compatibility driver attachment API
+
+If it helps, I can prepare a proper PR for you.
+
+Thanks a lot.
+
+> 
+> thanks,
+> 
+> greg k-h
