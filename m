@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460384;
-	b=3rhMCs1AmrmaYpsF/RWFcBAOxHcjZi5uVMZhawf7gX/OX8E8HcSysb91FOj5S0LXJNk/
-	 rMcU9h4GQCmhPFOSM5ZI+f+1a/PUKkjQNezqrmTaarODlDC5hrc0XhFTn7D/R8wriHUkn
-	 JMaQWBQDQyU+K9YMqq1lX7tdoauyMulVBhCnqXgnKNMGXAf+Z8AbgO0gTQN7qvxww9vjl
-	 gQL64vxqNQPiNc5GniTHY8Y9RfolcWrgmUw5g/04W2bViGEN1YqG4eejNdA/+yDmbOFxo
-	 ZBM+jeX3vjrpkk5Kc4ue8PFbGlGNjLZbdxW5VLObEghtTyWH5uJr4W/ULIcQL2tk5JA==
+	t=1796461159;
+	b=tYvR5GSfWaQrK4xldMIV7sDswEjMryUokTqVPCHJWT19FB4nEFQHZ4HPHLfTicTcOJD4
+	 iaFaRJZK6WnteWihDwl4IjjNbBtZskqrUG+GIjlo4oVizMyLGD5a9Nj7net5xHIXA9Jau
+	 1EjXAQxvEsjtkx2ME1s8CQjCYEyDGm44blDmiapim43tb+1xt3yyQc2PUrZafun8wyNzv
+	 Yyvocu4q0bUa82OoCFk6ao5ouEAJNPtmLrgGBCWlw2r1O+1H3NnzDO50QDeGu8Tvycl0x
+	 ayLdVZJh1Cj+Hr2Uuiq2IgndelLqHJkj+Y0D/mPTC9IeZ5u3Ch17Su7Oui0xQpLGvqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796461159;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E+/iwkFEFcAnD3ceGuz3yy41Z8UefgoL5pmYtry0+0M=;
-	b=5TzZRXJgHZn+j6RXuoZoBHY4EaAsPpQfx4YgxNJKDi7mMRH3gfqRPmpbOvkdBmkBhzUx
-	 FHYiYEDsXeHvSNMBNgrYfQ1ezp/rT/hyDEObUCayePIW9vDm8n7FSRQpzMSM2V+vlLC1u
-	 j2yfbWCJPuaAR2LwfkE99FE/6KKWCDekDt+lEFuR8M+HF6KD0tIjAibWYcs9pV6FtU2YX
-	 YkRibD+sZFcR1nIQ3b7zC2er8AaJzyQgK6TCD9A5EEydaH+3SsPaQMmoyEHNqv23t5ENy
-	 gp33/x+FVtzwjbJ/ns5rCN3SPrkcEjsp43v0jHMH/bhnYwLY/2ol+wwH9ujHMAlO5TQ==
+	bh=agcXenA3WQkAklD3Y3bzBipOip2lPc+pJDXXsMiPiik=;
+	b=4QbOKgwlwBLcvv95A4r9neHY/0xEUc8F7rtig4YONKEH57uZyX3V9xOyvgBeCY+M+CBH
+	 6QApt5VlxcK0K2yUv4LXVfCzO/xP+IF3BODaEHCFQh+QSDNEETWHqvLvU389hC5PpO+dt
+	 TcCuUX/TGprovbl0r4j7whvChdG/LQ7ogAw9+NJsIagYA/Hut+kTYr5w9bkqUo102YzTo
+	 pSMJNEwGlvZPnK6zbKagOamP6DOyEVW741uZOQ3CxcF1eEJs+/uD420/KGwlT+BFowU0e
+	 lxDsmVZYQdrc13/W0ID67h6uH9vLehFZ5Md/BvQFmdWUuEejHWGLRocWR1U3MpxILbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=wunner.de;
 	spf=pass smtp.mailfrom=wunner.de;
@@ -24,9 +24,9 @@ Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E64606A322;
-	Sat,  5 Dec 2026 08:46:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E64606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505E8606A322;
+	Sat,  5 Dec 2026 08:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 505E8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
 Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
@@ -34,11 +34,11 @@ Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df
 	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
 	 client-signature ECDSA (secp384r1) client-digest SHA384)
 	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id B0C0510610;
-	Sat, 05 Dec 2026 09:46:19 +0100 (CET)
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id 0FEEC10610;
+	Sat, 05 Dec 2026 09:59:17 +0100 (CET)
 Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 87BB8603191F; Sat,  5 Dec 2026 09:46:19 +0100 (CET)
-Date: Sat, 5 Dec 2026 09:46:19 +0100
+	id ECD68602D623; Sat,  5 Dec 2026 09:59:16 +0100 (CET)
+Date: Sat, 5 Dec 2026 09:59:16 +0100
 From: Lukas Wunner <lukas@wunner.de>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
@@ -58,13 +58,13 @@ Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
 	Samiullah Khawaja <skhawaja@google.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
- device setup
-Message-ID: <axPPWzneNOTaBbiA@wunner.de>
+Subject: Re: [PATCH v2 02/17] PCI: Add an offset-indexed store for saved
+ capability registers
+Message-ID: <axPSZBcskpnb6LxA@wunner.de>
 References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-2-dmatlack@google.com>
- <axKnTqO7TXbMx43H@wunner.de>
- <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
+ <20261106004218.604799-3-dmatlack@google.com>
+ <axL-e_DkBm68Osg4@wunner.de>
+ <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -76,44 +76,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
+In-Reply-To: <DNCC2J72O3PV.1QZM3C8BV4RFQ@google.com>
 
-On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
-> My plan is to keep reserving DPC Control in pci_dpc_init()
+On Fri, Dec 04, 2026 at 03:22:45PM -0800, David Matlack wrote:
+> On Fri Dec 4, 2026 at 9:55 AM PST, Lukas Wunner wrote:
+> > On Fri, Nov 06, 2026 at 12:42:03AM +0000, David Matlack wrote:
+> >> +/**
+> >> + * pci_write_saved_cap_word - change the saved value of a 16-bit register
+> >> + * @dev: the PCI device
+> >> + * @off: offset of the register in configuration space
+> >> + * @val: value to save
+> >> + */
+> >> +void pci_write_saved_cap_word(struct pci_dev *dev, unsigned int off, u16 val)
+> >
+> > Another naming issue:  "write" sounds like something is written to
+> > config space.  You're actually updating the saved config store.
+> >
+> > Same for pci_read_saved_cap_word().  Maybe "store" / "retrieve"?
+> 
+> How about get/set?
+> 
+> I'd like to avoid "retrieve" since patch 17 already uses it for Live
+> Update, where it means something else
+> (pci_liveupdate_retrieve_saved_state()).
 
-I'd be fine with that.  An alternative approach would be to allow
-multiple calls to pci_saved_caps_finalize() and have it reallocate
-the buffer if necessary.
-
-> and have
-> pci_restore_dpc_state() skip the write unless the kernel owns DPC, via a
-> flag set in dpc_probe() and cleared in dpc_remove(). That keeps today's
-> behavior of restoring DPC Control only after the DPC service has bound
-> to the port.
-
-We've changed this cycle how the kernel decides whether to instantiate
-a DPC port service:  The check at the top of dpc_probe() is gone.
-There's now only a check in get_port_device_capability() and it's very
-small:
-
-	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC) &&
-	    host->native_dpc)
-		services |= PCIE_PORT_SERVICE_DPC;
-
-So you don't need a new flag.  You can just check for "pdev->dpc_cap &&
-pci_find_host_bridge(pdev->bus)->native_dpc".
-
-Those changes are queued on the pci/aer branch:
-
-https://web.git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/log/?h=aer
-
-> The one difference is that pci_save_state() would read DPC Control on
-> every port with a DPC capability, since saving reads every reserved
-> register. My understanding is that a read doesn't count as modifying the
-> capability, but I could gate the save on the same flag if you'd prefer.
-
-Either way is fine, but perhaps checking the flag is more consistent
-since you have to check it in pci_restore_state() as well.
+get/set seems fine.  My thesaurus otherwise only lists "fetch" (for
+"retrieve") and "stash", "cache" (for "store") as viable alternatives.
 
 Thanks,
 
