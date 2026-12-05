@@ -1,81 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.205
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796473246;
-	b=h/Mif8SW5HE1kjzZq0CjkBB9RTi8aJpUYGt34by7YPwOEVcJcUNPCWX2E5Qn4u4ZF03j
-	 8U5oA+XhZaRv/OXt6qUt9srkkPJFj6yiPCxYWqXH/L5rMv3IxwifPfXGx5D+cY7KYg9jr
-	 6wj30g91dWNxhKmT+lNtyx/U6pNK6wwkv6YGbvSwaDSvrfGDv6VehsU8jcLo6IR0bvKza
-	 Nikund+tWDF3Tg/bhxUXyqCzzH4DQ+EAAMRnLZgIBK9uiD82RqNoGbAgo2mSYUnEvvhwY
-	 1xXRFTfq0T9ArBFzDrf8l+qhrTX/xu+w9/noqa8uVLbrNSyUD4dorqJ1W5GLpf83p2w==
+	t=1796474087;
+	b=vmuC3PDE1Pkuq89Awqk+sl3iioxBHIUeavngoMgWEHp9E6KxUVa6X3HSlz+JIYBQjqx9
+	 FzkNGvV54rX7GJIqcxZOagesg79wLbMW1pfcIUE8ZRXREkriuBvEZKl3/S4a30MP4kLQ1
+	 yFaNPJ692AJnI/iGWY7/gsBpFwDlVG6N3kYItpznFyidcgBUN5yAylm9mNmmD8zsrUikX
+	 oiAs3UtgRxOzPR18rQgiN/teAJ19evlSpAw53OnFH6BQd3MUu9KwgabvUYTG7DUBAyHl2
+	 gw9GdX7uGryOUG4OgBmBKAH6uyFkGNr24pfHhpQ3u+2aVoCC+NY3JMBQnDo6Pvqplwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473246;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1gL1C/5vHoQYrxRFOf9KrXOIYoUgDuXdUQxNaxIeEPs=;
-	b=puUAb5YDcBHRn6mOs8hwbnf9+4wmcaY/YkKrYuoENKZDWmLPiy37i2iybTbghznkxgz4
-	 FOVmo+2ocFFvVLYPMMABsxeG2bQL5FaKHKzqN6aRFPyItIntmfB2pO6NYJlwOTo/lHcWG
-	 6/Njy1PB/RjQPOKJ4h/ZQSpGKW404btwWteS4NmUAz/7tPkAPvxfSo7wq5iI33REBwIba
-	 oWMsl+MEKcuPps/eFS3YbOYqZPrfU2fA8iO8Ecx6LGmSfzx+XfKk123EfkMZoLgBpnMBE
-	 goRIHtz7faULtlDg+9dqudKsvkZusfksqltuAsFAZXviLFm3FLBllEeloDUYV0vRhqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796474087;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=B2NzkqiM/dnO4mcW4JY8ktpKG7ZDku9dMJG/eG5mEQA=;
+	b=WavMtK7A0ozrq1c61jYw69tc3qQbVQYq9xgGv/zztL55zdYCbusgql/qtUzRkUxv2Ic+
+	 wv5gPitVXueVvRttTKvCpZUHhMVLqaTWNi8UUqVOTiQMbFqGBIdcoet9vOmegGovTC+JA
+	 TXLOtR0U5+ND2a7t3488ahM5/25Oub8oIVy1K2j2f8s9PGdXs7nZGVmKsrRhXa/Bzh0zd
+	 JCFNowC0lCngz5OkOJCJodz4rLOHLlPqJ5k3Q08nztSrS52NQIwBnJEoUwgApHK3ufS25
+	 aHBdtp10GdpC0j5Sd0sg5/BRpaUv6o+rSzqNBZmNfGajc0tQn4p8euC0mkSskNpqEQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BAQn6wAx;
-	arc=none smtp.remote-ip=203.205.221.205
-Received: from out203-205-221-205.mail.qq.com (out203-205-221-205.mail.qq.com [203.205.221.205])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTcoHaE+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C3E606A322;
-	Sat,  5 Dec 2026 12:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C3E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402F8606A322
+	for <linux-pci@vger.kernel.org>; Sat,  5 Dec 2026 12:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BAQn6wAx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1796473232;
-	bh=1gL1C/5vHoQYrxRFOf9KrXOIYoUgDuXdUQxNaxIeEPs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BAQn6wAxLhyeY4SYIhOBzIx4fuyTvBMIsOPyjdV1N6c01Mrm92r2ZJ9Zy8DRysBfb
-	 b1Lg7quETzimAWaWrW8lmNAK0wcJwgNUIF7nf6Bd/rOZkC+KhmYYpV4BqxYLh4MR+B
-	 HDNcgZkxFz2nKRvFglpBMwjUnsjFS9UR4xGIkFpE=
-Received: from localhost.localdomain ([107.173.101.132])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 51B20A58; Sat, 05 Dec 2026 20:20:27 +0800
-X-QQ-mid: xmsmtpt1796473227tlz1dlpo2
-Message-ID: <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
-X-QQ-XMAILINFO: MMwjR1C73eIsVdBjes9L/IFtmE7ZxgxXsnAQ8MhcrswxGFEAAWDYu/RTZLJ++E
-	 GYmog4/EXLRjiUz3e0/qauqgLMsthdo/t4NDBYfTbRsJLM71M0iDCBhU6O/jSLAQd5SEjgjpubu4
-	 hes5oNHHEa2U3Z/b2sA9/obWb/0dJvDLR5f8sHkfaDRzbFfayMU6SHh5Gbuy1lohR4+tYUhAoIlL
-	 /94Cx9YRdSe7+O5Dh3aTaAx83Z9DkWbCV9cWQhrjIAX3Axf5gi+a9jpls5Krr+nQtpCwUClDUbYb
-	 VmRgejEAWYSwXZ2NMMWp6OieFe6oPzXSKdkA1h0qJMaS7xFkoP+8CRh+gG2W8uEvtkAbJKCZiDMl
-	 juokaIza+FwB2RPSIHrAZ6KTA3RYndgiFgvAZgCj09nCRkZu35kLMAkzsSRqQme2ZQZBB4BV38py
-	 YbAmD3fSDfXg9sCP6vZpJpdLAnV3P/1HitdLJp/5U3yd/1lfoG5y4GaGDrJ/ueF7qbQqjOe+Z8v8
-	 ceZ9AvlbjRjCzPQoO2hFb3ji4GfX63ZoqoERkTAtHdiUaw6Dyf5hAbtgfj4kd8MgHm7A7XXcxTxp
-	 zcHQbsCnsoQqYzumz7xpfwB5bRHkpgFHtfJZ37Uex/sKEyFmczNDlLdiDZm6JCMU83qCTh8ZFyoV
-	 KBCTMt9OBRTZMdYKxup4FvhbkW7sxgsFk+5KKpGwqm/VpVkVhjmvZGcGEKg+DJ8/P80WxO1xdcnC
-	 LZgB0bNq1aBv1vXzcWpCbvBcH8h9RSfPN3gk9cXEhjBaROasI3lyeLcQcQ3+1XkASkxPdIv3OlwY
-	 Y2z8u42T+d/ct6fVj1VrrdiFmCLRaQOITaNe0gKT/RHCF1/MZmQtqhwrxfoJScukQJeMv59VugMU
-	 RdkPI9zPq4pr8BtFjKtNN1WFRCoY7vzoR6n6ZybOW/uiknh2jmJ+ssicx6NsvTp9GKD0lwXuUBJF
-	 Lis5V6Jm8KmBoknDY545wXalnwE4N3pp4fmSQVVYRSP5UWbSsXMk8MmgJn3YFYLmiG5C68M/GpBp
-	 3RF6CM/2BjtIfeC1+xDQ0bAoTHDB4+ENMxbS/4UB5D4PU2k8ix
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
-To: lukas@wunner.de
-Cc: bhelgaas@google.com,
-	brett.creeley@amd.com,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	sathyanarayanan.kuppuswamy@linux.intel.com,
-	stable@vger.kernel.org,
-	ziyou.dev@foxmail.com
-Subject: [PATCH v3] PCI/DPC: Increase recovery timeout to 60 seconds
-Date: Sat,  5 Dec 2026 20:19:49 +0800
-X-OQ-MSGID: <20261205121949.2372405-1-ziyou.dev@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axKZk6YJzi-gvlIR@wunner.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTcoHaE+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB2C81F0092B;
+	Sat,  5 Dec 2026 12:34:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796474086;
+	bh=B2NzkqiM/dnO4mcW4JY8ktpKG7ZDku9dMJG/eG5mEQA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OTcoHaE+sAwDa8hNnpYRbxXeRsIvav0RtWrqfNEHQddKazl8TH4k+1MhHYg/Ep/Lh
+	 ecK/8cxdUXf+2vZukJSBpgE80/2aK5YpgFaQgzoQgAIbNXRgIAaCNfbI4m8ALsV/hx
+	 qVbELyBo8rvKfazDai9v91wLat5dD0YD7LbW3r3qrD9Z55Rra6AzU0cBUAPUdb2f5i
+	 acrlpPBMjCruW/mXR/nKvx+gacai8WCANJMeir7x9Lr1f7hxgNwQgDwSam9t9DXwZY
+	 d1yPVOoHlNsconUDv7p2Bh8gLAlps5ZogAjxCzEIV2SYM413jLW09QPl6hb//SjvyQ
+	 RVAXENzdexZkg==
+Message-ID: <sashiko-outbox-251495@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] PCI/DPC: Increase recovery timeout to 60 seconds
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Wml5b3UgV2FuZyAoTGVub3ZvKQ==?= <ziyou.dev@foxmail.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
 References: <axKZk6YJzi-gvlIR@wunner.de>
+ <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 12:34:46 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -84,106 +59,111 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Some NVMe devices need more than 5 seconds to recover after DPC
-containment, but pci_dpc_recovered() waits only 4 seconds.  If the device
-hasn't recovered by then, pciehp reports "device recovery failed" and
-the device is re-enumerated.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] PCI/DPC: pci_dpc_recovered() 60s timeout still expires before
+  bus wait
+- [Medium] PCI/DPC: 60s pci_dpc_recovered() timeout stalls pciehp_ist()
+  on abort
+- [Low] PCI/DPC: inaccurate Fixes tag should cite 53b54ad074de
+- [Low] PCI/DPC: commit message misattributes device recovery failed to
+  pciehp
+--
 
-Move PCIE_RESET_READY_POLL_MS definition from pci.c to pci.h so it can be
-used in dpc.c.  Use PCIE_RESET_READY_POLL_MS (60 seconds) as the timeout
-so pciehp waits as long as pci_bridge_wait_for_secondary_bus() does,
-which is sufficient for all known devices.
+commit 9a32d3980f0ddb00d7fceea27e5dec2fdeb80fe2
+Author: Ziyou Wang (Lenovo) <ziyou.dev@foxmail.com>
 
-Tested with INNOGRIT NVMe SSD [1dbe:5668] with ACS Fatal error
-injection:
+PCI/DPC: Increase recovery timeout to 60 seconds
 
-Upstream kernel (7.3.0-master+, 4s timeout):
-  [123.018691] nvme: not ready 1023ms after DPC; waiting
-  [124.106690] nvme: not ready 2047ms after DPC; waiting
-  [125.642703] pciehp: Slot(64): Link Down
-  [126.218696] AER: subordinate device reset failed
-  [126.218700] AER: device recovery failed
-  Device re-enumerated as nvme1
+This commit moves PCIE_RESET_READY_POLL_MS from drivers/pci/pci.c to
+drivers/pci/pci.h and increases the wait_event_timeout() in
+pci_dpc_recovered() from 4 seconds to 60 seconds.
 
-With this patch (60s timeout):
-  [74.894811] nvme: not ready 1023ms after DPC; waiting
-  [75.982813] nvme: not ready 2047ms after DPC; waiting
-  [78.094810] nvme: ready 4095ms after DPC
-  [78.094816] nvme: restart after slot reset
-  [78.111620] AER: device recovery successful
-  Device works normally
+> Some NVMe devices need more than 5 seconds to recover after DPC
+> containment, but pci_dpc_recovered() waits only 4 seconds.  If the device
+> hasn't recovered by then, pciehp reports "device recovery failed" and
+> the device is re-enumerated.
 
-Fixes: a97396c6eb13 ("PCI: pciehp: Ignore Link Down/Up caused by DPC")
-Cc: stable@vger.kernel.org
-Cc: Brett Creeley <brett.creeley@amd.com>
-Signed-off-by: Ziyou Wang (Lenovo) <ziyou.dev@foxmail.com>
----
-v3: remove stale comment in pci.c, update comment in dpc.c,
-    reference pci_bridge_wait_for_secondary_bus() in commit message
+[Severity: Low]
+Does pciehp report "device recovery failed" here?  When
+pci_dpc_recovered() times out, pciehp_handle_presence_or_link_change()
+logs "Slot(%s): Link Down" and tears down the slot; that concurrent
+teardown causes dpc_reset_link() to fail, and pcie_do_recovery() logs
+"AER: device recovery failed".
 
- drivers/pci/pci.c      | 8 --------
- drivers/pci/pci.h      | 8 ++++++++
- drivers/pci/pcie/dpc.c | 4 ++--
- 3 files changed, 10 insertions(+), 10 deletions(-)
+[ ... ]
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..eaa985e250af 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -74,14 +74,6 @@ struct pci_pme_device {
-  */
- #define PCI_RESET_WAIT 1000 /* msec */
- 
--/*
-- * Devices may extend the 1 sec period through Request Retry Status
-- * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
-- * limit, but 60 sec ought to be enough for any device to become
-- * responsive.
-- */
--#define PCIE_RESET_READY_POLL_MS 60000 /* msec */
--
- static void pci_dev_d3_sleep(struct pci_dev *dev)
- {
- 	unsigned int delay_ms = max(dev->d3hot_delay, pci_pm_d3hot_delay);
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 77efa4c5c960..bac130508348 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -70,6 +70,14 @@ struct pcie_tlp_log;
-  */
- #define PCIE_RESET_CONFIG_WAIT_MS	100
- 
-+/*
-+ * Devices may extend the 1 sec period through Request Retry Status
-+ * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
-+ * limit, but 60 sec ought to be enough for any device to become
-+ * responsive.
-+ */
-+#define PCIE_RESET_READY_POLL_MS	60000 /* msec */
-+
- /* Parameters for the waiting for link up routine */
- #define PCIE_LINK_WAIT_MAX_RETRIES	10
- #define PCIE_LINK_WAIT_SLEEP_MS		90
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index 2b779bd1d861..4cad4de74a9e 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -118,10 +118,10 @@ bool pci_dpc_recovered(struct pci_dev *pdev)
- 	/*
- 	 * Need a timeout in case DPC never completes due to failure of
- 	 * dpc_wait_rp_inactive().  The spec doesn't mandate a time limit,
--	 * but reports indicate that DPC completes within 4 seconds.
-+	 * so use the same timeout as pci_bridge_wait_for_secondary_bus().
- 	 */
- 	wait_event_timeout(dpc_completed_waitqueue, dpc_completed(pdev),
--			   msecs_to_jiffies(4000));
-+			   msecs_to_jiffies(PCIE_RESET_READY_POLL_MS));
- 
- 	return test_and_clear_bit(PCI_DPC_RECOVERED, &pdev->priv_flags);
- }
--- 
-2.53.0
+> Fixes: a97396c6eb13 ("PCI: pciehp: Ignore Link Down/Up caused by DPC")
 
+[Severity: Low]
+Should the Fixes: tag cite commit 53b54ad074de ("PCI/DPC: Await
+readiness of secondary bus after reset") instead?
+
+When a97396c6eb13 ("PCI: pciehp: Ignore Link Down/Up caused by DPC")
+added the 4-second timeout, dpc_reset_link() only waited on
+pcie_wait_for_link().  The later commit replaced that with
+pci_bridge_wait_for_secondary_bus(), introducing the timeout mismatch.
+
+[ ... ]
+
+> diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+> index e030811a43c78..c3f4317b2eb35 100644
+> --- a/drivers/pci/pcie/dpc.c
+> +++ b/drivers/pci/pcie/dpc.c
+> @@ -108,10 +108,10 @@ bool pci_dpc_recovered(struct pci_dev *pdev)
+>  	/*
+>  	 * Need a timeout in case DPC never completes due to failure of
+>  	 * dpc_wait_rp_inactive().  The spec doesn't mandate a time limit,
+> -	 * but reports indicate that DPC completes within 4 seconds.
+> +	 * so use the same timeout as pci_bridge_wait_for_secondary_bus().
+>  	 */
+>  	wait_event_timeout(dpc_completed_waitqueue, dpc_completed(pdev),
+> -			   msecs_to_jiffies(4000));
+> +			   msecs_to_jiffies(PCIE_RESET_READY_POLL_MS));
+> =20
+>  	return test_and_clear_bit(PCI_DPC_RECOVERED, &pdev->priv_flags);
+>  }
+
+[Severity: Medium]
+Can this 60-second timeout still expire before
+pci_bridge_wait_for_secondary_bus() finishes?
+
+Before pci_bridge_wait_for_secondary_bus() starts, DPC runs driver
+error_detected() callbacks plus up to 2 s in pcie_wait_for_link() and
+dpc_wait_rp_inactive().
+
+Inside pci_dev_wait(), delay doubles after each msleep() and checks
+delay > timeout (59900 ms) before sleeping, so at delay =3D=3D 32768 the
+cumulative wait in pci_dev_wait() alone reaches 65535 ms.
+
+For a device that takes more than ~32.8 s to respond,
+pci_dpc_recovered() times out and pciehp tears down the slot
+concurrently with dpc_reset_link().  If dpc_reset_link() then sets
+PCI_DPC_RECOVERED, that stale bit can hide a later Link Down event.
+
+Since dpc_reset_link() always clears PCI_DPC_RECOVERING and wakes
+dpc_completed_waitqueue on exit, waiting while PCI_DPC_RECOVERING is set
+does not need to be capped at 60 seconds.
+
+[Severity: Medium]
+Will extending this wait to 60 seconds stall pciehp_ist() for a full
+minute when DPC recovery aborts?
+
+If dpc_wait_rp_inactive() fails after 1 s in dpc_reset_link(), it jumps
+to out: without clearing PCI_EXP_DPC_STATUS_TRIGGER and wakes
+dpc_completed_waitqueue.  Because dpc_completed() still sees that bit
+set, wait_event_timeout() sleeps for the remaining ~59 seconds.
+
+While stalled with ctrl->ist_running set, pciehp_ist() delays slot
+teardown and blocks sysfs slot enable/disable on ctrl->requester and
+pciehp_remove() in pciehp_free_irq().  Any later PDC or DLLSC event
+repeats the 60-second stall while PCI_EXP_DPC_STATUS_TRIGGER stays set.
+
+Signaling DPC abort to dpc_completed(), or separating a short wait for
+PCI_EXP_DPC_STATUS_TRIGGER from waiting on PCI_DPC_RECOVERING, would
+avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_646202B910D=
+8DCC6ADF5705708D37A8EA20A@qq.com?part=3D1
