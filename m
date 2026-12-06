@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796573797;
-	b=UAwj7uGsFNTeRKuaqnkdSyKtoQCn70D7ghQIh/93A+89PG/wvsqu8tsG4lyRturCPuA/
-	 dZ8XiD/tlrjcF5kw06i5/3fB/Juhq2RylfYgSPet2EVvN6VyWFZNJmiNt7LZiJu3IvqNQ
-	 MfT37iR2rzRhUS53z1caWLMZ9bsR1865kWNHyaRgbeH/GTBXce7J65Kaw0dfxjr+mDAp/
-	 l/z/VmjQzVvf/9eeFLzUFZ2G+8zFZM97l2RmN69TntfcuDNdhn65PEi+dxl6lk6m5mr6R
-	 vOTXwMYcbX5L1njzh9SfSnhvKh+nQ38rKJrDfub0q3pJeXV1TbBiunXLdNOtRciKkzw==
+	t=1796574140;
+	b=PdxNKwoq8lIiCOE5AS3rLjVxM/bvD+VrqbhLskWe0HSUvpa768nAvV0Lb0KnQ/joyAq6
+	 4s1pl38JYb6YaXIAF3ZWPqz2lm2f6QOh/Wqm4Ytqo+X2YD9h7sdec3r1BJ6IEkGpq8iZ8
+	 jMGRFySIuBOeNaT5ZY7yEKmWR6Gv/4tybGuzMqez/c4njEAfT/vA1jaX5QHjqW9MY+1IX
+	 RQaf7/n0wxOwcZ+ZCKmJIZ+Ppgvc35WZ2JvNN/yf8uWbihY/GFwPm17R/paONH9hal5s2
+	 Rr8Mm2+CBc8Jj0Axl1B0YwoAAqLNPAPJBomNZLdRfrtCcncRMXAme68t4/xDauLxggA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796573797;
-	h=DMARC-Filter:DKIM-Signature:To:Content-Transfer-Encoding:
-	 X-Original-From:Content-Type:Cc:From:Message-Id:Mime-Version:X-Mailer:
-	 X-Lms-Return-Path:Subject:Date;
-	bh=9Kq0npbONv0RtEsj4TxyTHTpbAqvK0CMDiF+3l1nnCU=;
-	b=tCDuo65i2zrE8gJ3w/djjiosdso9NnwQS1f02HQnZ5TnCXiukMF6RBZYVkdpoo6j4Txv
-	 VlbWssPT3HXVY0YtiBS77p/9dRNi91hiwAi88Yjc6ZxjSiF6EZNekOZ+II6nqwmfQR9cD
-	 uAP/MAKa4jHf91ryrK5Dn9rYVTUYRqePNDnyMwyqmKa4ebGl28tDUsxIgIjsa6vUIEvOc
-	 nvM77cbyubDncVWzP/F4GWwc5b3z6Rrl3E/kEXw+CNNb9rWHUMRNVR15M8Nvgwnui7HpO
-	 Bx/NBe676pds1eh2QFzvqpDWGhCwiqk7eVyDZOaGDyTgxQeO8XFa7T1iR8ozxkrzJvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574140;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HfBsgP+oAWqZONe7msR1jnKXIL70jKVaOulJz6JExb4=;
+	b=0GgYgXgjDQ1Dov1zyc/KvLKqV0kU7aYQdkqulJZ3dWDkSiG9F1yUfTTtoTRYIhAHADLe
+	 hnJLYJvohRjNRQegUCXhaCdHdCubwJcuHULFk0AMVth/fOo971n/fN4UPjiYqTPPZTk04
+	 9YmK+Mxc523FNNoShbuZWSW0bV4fH56c0UBar+Z/x4gbfbMQzkS9A/zGox0Vn0Vz7hDxl
+	 tYs+Tf4I3zHI0IIRs3aB7lIrrgK2D6cMiCL0AxvbEraGDHO9ikjvllC5PMfZkgegm+uW+
+	 jXA33PPB8BmLX6lXCQYv6l2STzJ8ZhE5TuRGmTq7CKOVDtapwqSgY3hVy/6Yv7afaUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Ji8W2wve;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogiasVjE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA75606A31F
-	for <linux-pci@vger.kernel.org>; Sun,  6 Dec 2026 16:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCA75606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E25606A31F;
+	Sun,  6 Dec 2026 16:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Ji8W2wve
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796573789; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=9Kq0npbONv0RtEsj4TxyTHTpbAqvK0CMDiF+3l1nnCU=;
- b=Ji8W2wveaj+YFfJ5aP0TXWvx4hZ/NQluZIJcOhemyyxGSh0NnwUJhcgPPr1WPLjJSpcH6R
- L2n0WSLAk1budBxx3gbS6jV6lBnxJxf/+iQ0uQ/peu2WmnSMIc2YzsJaHaj9KJ+S6jpaDy
- ELFAuQT5swFetjlZvfasil196p9SdGmyztd0VG1yPKIbgGjDdp3zhJHUeiYa2KR3Hm6c4H
- wLj/jAngyPzU1U+cQO+5Am9Gs7Anj+5vR5fyLnLCdQ9GKGrFynFKxDD8Vcw3mtqmyJSF7w
- l8M/N+hmMSX9IRXYsWcmfckernWRkD4EjiV1LZj5C74I1QOGoOzH+4FndqAIfg==
-To: "Bjorn Helgaas" <bhelgaas@google.com>
-Content-Transfer-Encoding: 7bit
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Message-Id: <20261206161608.55780-1-zhaogongyi@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogiasVjE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17ED71F0092B;
+	Sun,  6 Dec 2026 16:22:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796574140;
+	bh=HfBsgP+oAWqZONe7msR1jnKXIL70jKVaOulJz6JExb4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ogiasVjE25/5vDaRsGoUMU6XbQXZq/F3G+nyqxOhwzhjH/2to+ChwkLLh5JXUhbZE
+	 S/EkQjr/QrRD9VdPULSHT0BTTg15z7Ejw0ZgXZGiNQ/LZf+lQUd8wei7LzbdRUTuw9
+	 zEjrRpiRwZdxMz3/3GD3v9k0NX2wWk0Q5OtCzL4h2ZNqOYyG5dBzs/ePtQ3Zdj955G
+	 tH9dNsGMX2MsAa+RLMmgl/NPyFt9+IDTiFrEb5hhDEMgFqsYd3uOWMX9dJMQbhIq/L
+	 AGphnODc6uJT9VuVnx+7F9SgLlE5+msQSFsVvwtNfXYvNXnpt40tHZyCNNRPogGZsm
+	 2pEEP0Md0vj5Q==
+Date: Sun, 6 Dec 2026 17:22:16 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Marek Vasut <marek.vasut@mailbox.org>, Rob Herring <robh@kernel.org>,
+	linux-pci@vger.kernel.org,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
+ rcar_gen4_pcie_common_init()
+Message-ID: <axWLuOpgjLf9doYu@ryzen>
+References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+ <aw0wuZd7GEyuH6R1@z790sl>
+ <acc0d399-cb0f-4dc0-833f-ec64315266aa@mailbox.org>
+ <aw_hWjIxZp3WoNhw@z790sl>
+ <axGea-ozOExpmTNX@ryzen>
+ <axIRrVqGQm2I_23s@z790sl>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,236 +69,42 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Lms-Return-Path: <lba+26b158a5b+b426bb+vger.kernel.org+zhaogongyi@bytedance.com>
-Subject: [PATCH v2] PCI/VGA: Serialize per-file resource counters and target publication
-Date: Mon,  7 Dec 2026 00:16:08 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axIRrVqGQm2I_23s@z790sl>
 
-Concurrent unlocks on the same file can both pass the zero check and
-underflow a resource counter. On close, vga_arb_release() can then loop
-over the inflated count with interrupts disabled. Syzkaller reported an
-RCU stall in this loop:
+Hello Koichiro,
 
-  __sanitizer_cov_trace_pc+0xc/0x70
-  vga_arb_release+0x1a2/0x330
+On Fri, Dec 04, 2026 at 11:26:03AM +0900, Koichiro Den wrote:
+> For S4, Figure 104.5 in S4 UM puts SRNS and SRIS in the same "Separate REFCLK"
+> branch. So I'd expect the S4 driver to use the same controller settings for
+> "srns" and "sris" at that step. That's where it seems to me to differ from
+> RK3588.
+> (Marek, I'm sure you know much better than I do. If I've missed a knob in the
+> controller or its PHY for selecting between SRIS and SRNS, please let me know.)
 
-Use priv->lock to serialize counter updates, including the zero checks
-and decrements in unlock. Drop vga_user_lock after unlinking the file,
-since final release has exclusive access to its counters.
+If we look at the patch in $subject:
+https://lore.kernel.org/linux-pci/20261129154135.277882-1-marek.vasut+renesas@mailbox.org/
 
-Initialize the card slot and publish priv->target under the same lock
-so slot initialization cannot race with counter updates. Keep the old
-target if the card table is full. In unlock, read the target and find
-its slot in the same critical section as the counter update. Take a
-target snapshot under priv->lock for read, lock, trylock and decodes.
-Keep the VGA arbiter calls outside the per-file lock.
-
-Fixes: deb2d2ecd43d ("PCI/GPU: implement VGA arbitration on Linux")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
-Changes in v2:
-- Register the card slot under priv->lock before publishing the target.
-- Use priv->lock for target snapshots and the unlock slot lookup.
-
-v1: https://lore.kernel.org/r/20261205131649.84007-1-zhaogongyi@bytedance.com
-v1 review: https://lore.kernel.org/r/sashiko-outbox-251576@kernel.org
-
-Testing on fe6ff8d5d675: the RCU stall was observed in 4/4 baseline runs
-and 0/4 runs with v2.
-
- drivers/pci/vgaarb.c | 47 ++++++++++++++++++++++++++++++++++----------
- 1 file changed, 37 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
-index 3e58b2c05c8546cacc00ba8b881f625c195e0c83..b2beba560fe1a52cad1ce551037c2ebd12013212 100644
---- a/drivers/pci/vgaarb.c
-+++ b/drivers/pci/vgaarb.c
-@@ -1085,11 +1085,14 @@ static ssize_t vga_arb_read(struct file *file, char __user *buf,
- 	if (lbuf == NULL)
- 		return -ENOMEM;
+@@ -265,6 +266,9 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
+ 	if (dw->num_lanes < 4)
+ 		val |= BIFUR_MOD_SET_ON;
  
-+	/* Snapshot the target before taking vga_lock. */
-+	spin_lock_irqsave(&priv->lock, flags);
-+	pdev = priv->target;
-+	spin_unlock_irqrestore(&priv->lock, flags);
++	if (rcar->drvdata->sris_mode)
++		val |= APP_SRIS_MODE;
 +
- 	/* Protect vga_list */
- 	spin_lock_irqsave(&vga_lock, flags);
- 
--	/* If we are targeting the default, use it */
--	pdev = priv->target;
- 	if (pdev == NULL || pdev == PCI_INVALID_CARD) {
- 		spin_unlock_irqrestore(&vga_lock, flags);
- 		len = sprintf(lbuf, "invalid");
-@@ -1140,6 +1143,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 	struct vga_arb_private *priv = file->private_data;
- 	struct vga_arb_user_card *uc = NULL;
- 	struct pci_dev *pdev;
-+	unsigned long flags;
- 
- 	unsigned int io_state;
- 
-@@ -1172,8 +1176,11 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 			goto done;
- 		}
- 
-+		spin_lock_irqsave(&priv->lock, flags);
- 		pdev = priv->target;
--		if (priv->target == NULL) {
-+		spin_unlock_irqrestore(&priv->lock, flags);
-+
-+		if (!pdev) {
- 			ret_val = -ENODEV;
- 			goto done;
- 		}
-@@ -1185,6 +1192,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 		}
- 
- 		/* Update the client's locks lists */
-+		spin_lock_irqsave(&priv->lock, flags);
- 		for (i = 0; i < MAX_USER_CARDS; i++) {
- 			if (priv->cards[i].pdev == pdev) {
- 				if (io_state & VGA_RSRC_LEGACY_IO)
-@@ -1194,6 +1202,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 				break;
- 			}
- 		}
-+		spin_unlock_irqrestore(&priv->lock, flags);
- 
- 		ret_val = count;
- 		goto done;
-@@ -1219,8 +1228,10 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 			  */
- 		}
- 
-+		spin_lock_irqsave(&priv->lock, flags);
- 		pdev = priv->target;
--		if (priv->target == NULL) {
-+		if (!pdev) {
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			ret_val = -ENODEV;
- 			goto done;
- 		}
-@@ -1230,26 +1241,30 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 		}
- 
- 		if (!uc) {
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			ret_val = -EINVAL;
- 			goto done;
- 		}
- 
- 		if (io_state & VGA_RSRC_LEGACY_IO && uc->io_cnt == 0) {
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			ret_val = -EINVAL;
- 			goto done;
- 		}
- 
- 		if (io_state & VGA_RSRC_LEGACY_MEM && uc->mem_cnt == 0) {
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			ret_val = -EINVAL;
- 			goto done;
- 		}
- 
--		vga_put(pdev, io_state);
--
- 		if (io_state & VGA_RSRC_LEGACY_IO)
- 			uc->io_cnt--;
- 		if (io_state & VGA_RSRC_LEGACY_MEM)
- 			uc->mem_cnt--;
-+		spin_unlock_irqrestore(&priv->lock, flags);
-+
-+		vga_put(pdev, io_state);
- 
- 		ret_val = count;
- 		goto done;
-@@ -1270,14 +1285,18 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 		   }
- 		 */
- 
-+		spin_lock_irqsave(&priv->lock, flags);
- 		pdev = priv->target;
--		if (priv->target == NULL) {
-+		spin_unlock_irqrestore(&priv->lock, flags);
-+
-+		if (!pdev) {
- 			ret_val = -ENODEV;
- 			goto done;
- 		}
- 
- 		if (vga_tryget(pdev, io_state)) {
- 			/* Update the client's locks lists... */
-+			spin_lock_irqsave(&priv->lock, flags);
- 			for (i = 0; i < MAX_USER_CARDS; i++) {
- 				if (priv->cards[i].pdev == pdev) {
- 					if (io_state & VGA_RSRC_LEGACY_IO)
-@@ -1287,6 +1306,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 					break;
- 				}
- 			}
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			ret_val = count;
- 			goto done;
- 		} else {
-@@ -1336,7 +1356,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 			goto done;
- 		}
- 
--		priv->target = pdev;
-+		spin_lock_irqsave(&priv->lock, flags);
- 		for (i = 0; i < MAX_USER_CARDS; i++) {
- 			if (priv->cards[i].pdev == pdev)
- 				break;
-@@ -1348,6 +1368,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 			}
- 		}
- 		if (i == MAX_USER_CARDS) {
-+			spin_unlock_irqrestore(&priv->lock, flags);
- 			vgaarb_dbg(&pdev->dev, "maximum user cards (%d) number reached, ignoring this one!\n",
- 				MAX_USER_CARDS);
- 			pci_dev_put(pdev);
-@@ -1355,6 +1376,8 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 			ret_val =  -ENOMEM;
- 			goto done;
- 		}
-+		priv->target = pdev;
-+		spin_unlock_irqrestore(&priv->lock, flags);
- 
- 		ret_val = count;
- 		pci_dev_put(pdev);
-@@ -1370,8 +1393,11 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
- 			ret_val = -EPROTO;
- 			goto done;
- 		}
-+		spin_lock_irqsave(&priv->lock, flags);
- 		pdev = priv->target;
--		if (priv->target == NULL) {
-+		spin_unlock_irqrestore(&priv->lock, flags);
-+
-+		if (!pdev) {
- 			ret_val = -ENODEV;
- 			goto done;
- 		}
-@@ -1432,6 +1458,8 @@ static int vga_arb_release(struct inode *inode, struct file *file)
- 
- 	spin_lock_irqsave(&vga_user_lock, flags);
- 	list_del(&priv->list);
-+	spin_unlock_irqrestore(&vga_user_lock, flags);
-+
- 	for (i = 0; i < MAX_USER_CARDS; i++) {
- 		uc = &priv->cards[i];
- 		if (uc->pdev == NULL)
-@@ -1443,7 +1471,6 @@ static int vga_arb_release(struct inode *inode, struct file *file)
- 		while (uc->mem_cnt--)
- 			vga_put(uc->pdev, VGA_RSRC_LEGACY_MEM);
- 	}
--	spin_unlock_irqrestore(&vga_user_lock, flags);
- 
- 	kfree(priv);
- 
 
-base-commit: 85a0cf7926b9e6883cbc515b8b5f77090d3b1889
--- 
-2.39.5 (Apple Git-154)
+
+This would come from device tree rather than from static struct
+rcar_gen4_pcie_drvdata.
+
+Setting this bit obviously enables SRIS mode, not setting this bit would
+be SRNS mode.
+
+(I assume that S4 has another bit that controls "Separate REFCLK", which
+is independent from the APP_SRIS_MODE bit.)
+
+
+Kind regards,
+Niklas
