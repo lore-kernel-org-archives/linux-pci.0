@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593873;
-	b=Hco5HGq265aDXkB3Vh/qOlZF7xcv8VcxIEktNc8fGV5NfRMg4O3A+reefxuTIbRPz9wm
-	 HA6EYq2W/hXunkd42PGxpoAFJoMKS+/9lf0DdxoKeePcTYZeL3T1a5r9TM5wLwF/6ccoG
-	 xZF04+IaBZUMMme8qkoQelx9QbK9WaqUtbmkLkMDWK0SDVnpVEWQyKgsyDvOUREi1ZMOa
-	 ISBIdlagWFERHSAaSTlRtd5NGt5eSHryedU29eUwNruw53thdR/scRrDaemt0tGGIw5N/
-	 TxtQC+FMla4hj71i5toe1+v0dXJ6Vt4djf/jKagI1yQsHKg+/uxdZvBhcmWQ4iKdDZA==
+	t=1796594586;
+	b=AvzjW5Ua2Jnsjz/C6nwut+dcRp4E1hb75chCNP7+euEVsiKjeQoXln8GA2vk8Vx3JwD6
+	 VtMwldkZlxwNmp8DirLmFWDglwuArUBLOs1MCmj6PkPFBhFXp/feSVoLHs9h+VzocGvlf
+	 9WACXw+k6phP8HNbcIpcdFwLB5Ew6JKntaE8XS4PGC8vuEK+kYwIONF8MTEUZoU8F9PwN
+	 s9qv0gBzGnvwzDHha/P2QAPrsgPEN7IGWfrD16V/9RgMXxZi7GA8gb6PPmwJElou9L59v
+	 dtbEyqFUDejiIDyv2dCfDVwxi+9jLI2lIe2nWOLqMMI9eQLz6eAMZ3a3uMU7b/IF/+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594586;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
-	b=Xa7vaWpow5tW+yWVTQvGvgWPQ8cc1eH/3r+q2tScAX2ubH27glIGuFWOSJGmn9ngCrZE
-	 OOXBXLlWfHPSlYFf7hWFw17eFg5wLoHLJ9CbiHohRh4xNvG8io5i1ysQMVKislRt0NxSx
-	 eOjNh+kNzFzMXYw64ybrGwHwlTaOYsOIj33Jd4g8e6eQRd2e46a4A7jMc2qm87z7DiyRh
-	 fd3DjTNf9v7e+drkRwuhQsi+cDU0/tuvwnOe4Y9KWGs6tt57EzErbUT1wGyE/aoVdTY7k
-	 pAq7DfVKpSoJZvYb2dak2NmnjRz5nMFQqGIYNPLIM2jsupat7okQ6uBUqDZYuwHg7WQ==
+	bh=hKPvKR+mKTGomzkfswVfuJmgEiWBoeHImQAHTLVjHEI=;
+	b=WQLnCA55CI3uUOR/06yCeSyab8U7X/3IRwnPZS4p5Lzskf21cb3/OXovQ88nVgt4lvsZ
+	 4ID6gIJTQcaaOGWMDkS6I4NCPXtY/1nmZOD1Sxy3s+iCWjQBtaUKf1mAUWGZKeW5SPSXm
+	 QC7SY7IuEfjaCaHG3CT0ewiIhvoEdi4nOvHkjgfR1J+X/F7+D29gZXl0Z3k15mD3/xpQh
+	 gtg3K/491cIpSGpbS9L/PUBFbN+QqHXTrtOBAk3r9/tG4fh7XkbOPCagbXft3ll6TiTbt
+	 2qvCwT95ELC+iXwQagdj4f7gUYtYbvyF9sx13Sz9CCEOlnIbZ502EKD9UGjMOKuEnTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuCJxCDL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4284606A321;
-	Sun,  6 Dec 2026 21:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E600606A31F;
+	Sun,  6 Dec 2026 22:03:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089551F0093B;
-	Sun,  6 Dec 2026 21:51:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuCJxCDL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0361F0093B;
+	Sun,  6 Dec 2026 22:03:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796593873;
-	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
+	s=k20260515; t=1796594585;
+	bh=hKPvKR+mKTGomzkfswVfuJmgEiWBoeHImQAHTLVjHEI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=NT9dQON+K0teR8VKXCReZj2VkwyW0CiabAx559P+kHq83fKsVvbEq/gby93Iu3UcQ
-	 X58rC6neRzHWZM5Pih9H+SxGN50rYS6PMk5AqCRKEPWYPrq7mxapnywduwgCi1eamo
-	 eDypQUBqBM6mlxdkg1Qft9WDpUM0IN1otS8+DX0jrBhybswsAszmL2yPmzrzsMiQm3
-	 uYC4oOvkJJG768+iH7DY5RI8xkKHA6iWUEeejArzMNrkF+QcB5kY9Gu+uT+mH6fiPa
-	 EQ1+aoFrNDjrRmmFTs2Uq4Y2QiPLW7g+MZfBDTr52I5Cu0k83kY5CVTUHu1LRpJTTC
-	 BNh+S1344dW0Q==
-Date: Sun, 6 Dec 2026 15:51:11 -0600
+	b=fuCJxCDL2UPyybao5cjLuCYxDuBNM1MFM2UmKXYAGXqDUcSCngd99EpnjUkA6O5n7
+	 ZQ/mW0s7VeifXzgTZa1M6lGP5lO2MAbDnEWCTGtk7I9hfbef3Xfy1/3fKA+WH9JljI
+	 rn5JqcCVg+v8WpxUSUbSsztaNW4UC6MiSaSNVk2RHaGJyWA/Ooqlz5NRvq8UZC9Lxo
+	 0dKqTp0OQbyCUFo7+bp23xSPCLOsLfnulWuQoTlyoEJZR/zh7YajKQemtGyNVnV85i
+	 GuYOyv+7JlzSCtAptQuzYhWOHTZMOW5GstIz78pPT+rFl3feQMdQyypSrPF3MUVIBn
+	 uDkfUvDIUD98Q==
+Date: Sun, 6 Dec 2026 16:03:04 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
 To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
 Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	linux-kernel@vger.kernel.org,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alex Dubov <oakad@yahoo.com>,
-	Dominik Brodowski <linux@dominikbrodowski.net>,
-	linux1394-devel@lists.sourceforge.net, linux-mmc@vger.kernel.org,
-	Maxim Levitsky <maximlevitsky@gmail.com>,
-	Sascha Sommer <saschasommer@freenet.de>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH 00/11] PCI/CardBus: Disable properly when CARDBUS=n & fix
- some issues along the way
-Message-ID: <20261206215111.GA1259962@bhelgaas>
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kw@linux.com>,
+	David Matlack <dmatlack@google.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 00/17] PCI: Serialize bridge window sizing and
+ resource assignment
+Message-ID: <20261206220304.GA1269481@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,79 +65,107 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261109210714.3862-1-ilpo.jarvinen@linux.intel.com>
+In-Reply-To: <20261125230925.2441-1-ilpo.jarvinen@linux.intel.com>
 
-On Mon, Nov 09, 2026 at 11:07:00PM +0200, Ilpo Järvinen wrote:
+On Thu, Nov 26, 2026 at 01:08:59AM +0200, Ilpo Järvinen wrote:
 > Hi all,
->  
-> When CARDBUS=n, there are still leftovers in the bridge setup code that
-> add annoying corner cases by confusing CardBus bridges with normal PCI
-> devices. This series attempts to truly disable CardBus bridges when
-> config asks to do so as it seems the most reasonable way to prevent
-> those corner cases. That is, this series removes ability to select only
-> "partial CardBus support", full support for CardBus remains in kernel
-> and can still be enabled with CONFIG_CARDBUS. The alternative to this
-> would be to sprinkle pci_is_cardbus_bridge() everywhere to work around
-> the corner case is not reasonable given CardBus is quite old and rarely
-> used legacy technology.
->  
-> Disabling CARDBUS also implies the entire Multi-Function Device is lost
-> because CardBus bridge at Function 0 gates enumeration of the rest of
-> the functions that are not CardBus related (multiple drivers affected).
-> This is intentionally not addressed with Kconfig dependencies; see the
-> changelogs for the rationale. Towards the end, part of the patches are
-> marked as RFC because they might have an impact on existing configs for
-> that reason.
 > 
-> The series first fixes a few issues in PCI core and CardBus integration
-> (4 patches, the first one is totally unrelated to CardBus but CardBus
-> integration will use the same label in a later change). The fixes can
-> be applied on their own if needed. After that, there are some
-> preparatory changes and the main move of CardBus setup into
-> setup-cardbus.c. Finally, the series moves a few CardBus specific
-> quirks and the resource name getter into setup-cardbus.c to keep them
-> out of the other PCI core code.
+> Bridge window sizing and resource assignment can be started from
+> multiple entrypoints: rescan and hotplug under pci_rescan_remove_lock,
+> and BAR resize from sysfs or driver probe under device_lock() only. As
+> the entrypoints hold pci_bus_sem at most for read, nothing prevents two
+> sizing and assignment passes from running concurrently on the same
+> bridge windows and BARs.
+> 
+> Multiple issues due to these races could be reproduced some on a real
+> host and more in QEMU with a synthetic PCI host bridge (not part of
+> this series) by looping BAR resize against a rescan through sysfs. The
+> failures include spurious BAR resize failures, a WARN in
+> pci_dev_res_restore(), a NULL pointer dereference in
+> __release_resource(), and a bridge window programmed over RAM. None of
+> them occurred with this series applied.
+> 
+> The series adds pci_bus_size_and_assign_resources() and
+> pci_assign_unassigned_slot_resources() so that PCI core can hold the
+> locks across both phases. It converts the callers (alpha nautilus
+> retains an extra sizing call to avoid complex refactoring). The
+> entrypoints are made to consistently hold pci_bus_sem for read and
+> use guard(). A per host bridge pci_res_setup_lock is added to
+> serialize the sizing and assignment passes. Last, the series converts
+> the remaining pci_bus_assign_resources() users and removes it.
+> 
+> Drivers that call pci_assign_resource() or pci_release_resource()
+> directly are not covered by this series.
+> 
+> I've another series coming up which will add struct pci_setup_data that
+> is to be held across the entire sizing and assignment algorithm, which
+> is another reason why those actions have to be kept together going
+> forward. The goal of that upcoming series is to size also assigned
+> bridge windows properly and we need a place to keep the alignment
+> because STARTALIGN is lost when a resource gets assigned.
+> 
+> v3:
+> - Move the new lock under pci_host_bridge
+> - Make pci_find_host_bridge() input const bus
+> - Reduce number of lockdep asserts as finding the lock is more costly now
+> 
+> v2:
+> - Expand BAR Resize lock coverage to include the parent window acquire
+>   (sashiko)
+> - Add pci_assign_unassigned_slot_resources()
+> - Refactor acpiphp, replaces sizing call in the loop with one
+>   pci_assign_unassigned_slot_resources() after the loop to not hold
+>   locks across scan
+> - Keep pci_res_setup_lock local to setup-bus.c (drops setup-cardbus.c
+>   assert that was of minor importance anyway)
+> - Minor language tweaks to changelogs
 > 
 > 
-> Cc: Adrian Hunter <adrian.hunter@intel.com>
-> Cc: Alex Dubov <oakad@yahoo.com>
-> Cc: Dominik Brodowski <linux@dominikbrodowski.net>
-> Cc: linux1394-devel@lists.sourceforge.net
-> Cc: linux-mmc@vger.kernel.org
-> Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
-> Cc: Maxim Levitsky <maximlevitsky@gmail.com>
-> Cc: Sascha Sommer <saschasommer@freenet.de>
-> Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-> Cc: Ulf Hansson <ulfh@kernel.org>
+> Ilpo Järvinen (17):
+>   PCI: Add pci_bus_size_and_assign_resources()
+>   alpha/PCI: Convert to pci_bus_size_and_assign_resources()
+>   PCI: Use guard() for pci_bus_sem in
+>     pci_do_resource_release_and_resize()
+>   PCI: Add pci_assign_unassigned_slot_resources()
+>   PCI: acpiphp: Use pci_assign_unassigned_slot_resources()
+>   PCI: Hold pci_bus_sem across sizing and assignment entrypoints
+>   PCI: Make pci_find_host_bridge() take a const bus
+>   PCI: Serialize bridge window sizing and resource assignment
+>   PCI: Make internal sizing and assignment functions static
+>   EDAC/i82875p: Convert to pci_assign_unassigned_bus_resources()
+>   platform/x86: asus-wmi: Convert to
+>     pci_assign_unassigned_bus_resources()
+>   platform/x86: eeepc-laptop: Convert to
+>     pci_assign_unassigned_bus_resources()
+>   parisc/PCI: Convert to pci_assign_unassigned_bus_resources()
+>   PCI: octep_hp: Convert to pci_assign_unassigned_bus_resources()
+>   PCI: ftpci100: Convert to pci_assign_unassigned_bus_resources()
+>   PCI: hv: Convert to pci_assign_unassigned_bus_resources()
+>   PCI: Remove pci_bus_assign_resources()
 > 
-> 
-> Ilpo Järvinen (11):
->   PCI: Free device name when pci_setup_device() fails
->   PCI: Use Header Type in __pci_bridge_assign_resources()
->   PCI: Use Header Type to detect CardBus bridges in
->     pci_resource_alignment()
->   PCI: Fix off-by-one in CardBus resource names
->   PCI: Move pci_read_bases() wrapper with BUILD_BUG_ON() to pci.h
->   mmc: sdricoh_cs: Depend on CARDBUS
->   pcmcia: yenta_socket: Always select CARDBUS
->   PCI: Move CardBus device setup to setup-cardbus.c
->   PCI: Move CardBus legacy mode quirk to setup-cardbus.c
->   PCI: Move Ricoh RL5C476 MMC quirk to setup-cardbus.c
->   PCI: Move CardBus resource names to setup-cardbus.c
-> 
->  drivers/mmc/host/Kconfig    |  2 +-
->  drivers/pci/pci.c           | 25 +---------
->  drivers/pci/pci.h           | 23 ++++++++-
->  drivers/pci/probe.c         | 27 +++++-----
->  drivers/pci/quirks.c        | 45 -----------------
->  drivers/pci/setup-bus.c     |  6 +--
->  drivers/pci/setup-cardbus.c | 99 +++++++++++++++++++++++++++++++++++++
->  drivers/pci/setup-res.c     |  2 +-
->  drivers/pcmcia/Kconfig      |  2 +-
->  9 files changed, 144 insertions(+), 87 deletions(-)
+>  arch/alpha/kernel/sys_nautilus.c      |   2 +-
+>  arch/arm/kernel/bios32.c              |   5 +-
+>  arch/m68k/coldfire/pci.c              |   3 +-
+>  arch/mips/pci/pci-legacy.c            |   5 +-
+>  arch/sh/drivers/pci/pci.c             |   3 +-
+>  drivers/edac/i82875p_edac.c           |   2 +-
+>  drivers/parisc/dino.c                 |   2 +-
+>  drivers/parisc/lba_pci.c              |   7 +-
+>  drivers/pci/controller/pci-ftpci100.c |   2 +-
+>  drivers/pci/controller/pci-hyperv.c   |   2 +-
+>  drivers/pci/host-bridge.c             |   8 +-
+>  drivers/pci/hotplug/acpiphp_glue.c    |   8 +-
+>  drivers/pci/hotplug/octep_hp.c        |   2 +-
+>  drivers/pci/pci.h                     |   6 +-
+>  drivers/pci/probe.c                   |   2 +
+>  drivers/pci/setup-bus.c               | 108 ++++++++++++++++++++------
+>  drivers/pcmcia/cardbus.c              |   3 +-
+>  drivers/platform/x86/asus-wmi.c       |   2 +-
+>  drivers/platform/x86/eeepc-laptop.c   |   2 +-
+>  include/linux/pci.h                   |  16 +++-
+>  20 files changed, 125 insertions(+), 65 deletions(-)
 
-I applied these (except "PCI: Use Header Type in
-__pci_bridge_assign_resources()", which I understand to be superceded
-by "PCI: Consistently use Header Type to detect bridge headers" at
-https://lore.kernel.org/all/20261201155844.2278-5-ilpo.jarvinen@linux.intel.com/k)
-to pci/cardbus for v7.5, thank you!  Sorry for the delay.
+Applied (with the exception of "EDAC/i82875p: Convert to
+pci_assign_unassigned_bus_resources()", which I dropped per Boris), to
+pci/resource for v7.5, thank you!
+
