@@ -1,82 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598762;
-	b=xk0HejH0yI4Ez1yNkAggL+ft0KJyWELJ9vhx7Bgotc/99oemv6/cqW7YL+tsFZhLKdVf
-	 S0e/t0UGXzB2mrDnpuvn7QCzIATF9jSLisjW9z5qrWpMQIslXPiuUF4tMQgvwGComwgiN
-	 WVF3+55MpuKd3V3pJFfriSEfX9tuZALkZuNJc75ov3uZqtiHu8RfT1kyv+LqV/crH6c38
-	 wjUTxKUxNhRRgMVbS2h1h/Rd25DkXmeA0L0xem6/YpJRQphQ9jA+FNZO49IpOsbC+TYHJ
-	 eHXkVfoxKLVePPMGxa+ZCAnFdrdKI0SLxvBwH+pEipDlbzGZj5r/q7vGbAorDqQtEgg==
+	t=1796600486;
+	b=zwCNCVNEmx6lbi/Htya7/2AMZSV8oJUezo8euEeR4js08ioEGiGha5KW2u3dpJtLGA8I
+	 5bL3VdN67GVXVRgn1UMvvhiApq9EWT76wZ0ieFzSmPRi1fKYybxnlsEbgeWdw7nJncevu
+	 nh5JIDLtm5kDv9IINMYV1lbMUHvJSa0AkarSOU+a8zRw7lOFRGzKl2GpvV/e9EUGmTIfV
+	 6wtHXix31703M07rqkoW7S0zigu2ENpXfgcH7pxU+VP9hkYiy3ZyLZzl2a0VeNS3LPrGn
+	 UgL0CBIJcGEbJMyykwir7CnoqrK9wVmIZzdNFUuzckchlH4P3XkKoCRgP5rYQgZzHtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600486;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
-	b=txig55pZceaLmpBWHb/kfk3RJWUQ6nVdO6S3yeWqSoWCYvh8fzHwe7vwXvGa0UHdaWvL
-	 CSYSNJ5TbPdmWgTKnBnz1O5tbEVY5sfuV3sO8+6/UayVkWsnPN5eSWNR31XlPHlZoroZH
-	 hLsDWTxs4KpWHu73uV3WWLIfJ29y5Qg8ZP++T1dlPBS5vS5w5rS+Qwp/NhnEyjROMQmkL
-	 fXUP81Jjcq8z0AJIctA2j170qLx1gmLNi9cow5/0N53IwP2ylZ7UgYab7ZUPrCxOQgWeG
-	 PQkdeLafEQQJE+uiXJUAqNszdoDDmXUXsZJMpDvaGCKx4lu8D4kHfqA7iu4HaILIcEw==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0Ku9ESS+3ZPwL9JTLtVr4ISYd1AQW6PrGeeLr4mJS+o=;
+	b=LPWSJdsiyV4tXPNfZkSQ+YqPnWl5sPmlIM64cea9jWfSGD+v/9fZGJhJNKKAefKOwIZ8
+	 /7FsvicaIx/OX28GS2g2jqrIVY/5/CzM1N4ZXxCTYlezHlU+s4kE803NdSqVDBdS8euJv
+	 Laul1qaoKdjIro+k6K57TWBWCHVIZvUCW+oNYz/PSUSIQXF8d+3xuVtiwe4ShSjNDx0+y
+	 H8ftlnN+JASDNc0GmiuEbzxWf+VYiVxLHor7Caec1FkewE54v/R8gFJO2Pymim1hyfss6
+	 KLuwov0MeKpT4UC4hq3ykP9T58IbMlDTuCGTlDYMUiutXnayQDKsdjg6yfd6AEBo8pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT+bV0Rs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D0606A31F;
-	Sun,  6 Dec 2026 23:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1EC606A31F;
+	Sun,  6 Dec 2026 23:41:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F33D1F0092B;
-	Sun,  6 Dec 2026 23:12:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT+bV0Rs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1BB41F0092B;
+	Sun,  6 Dec 2026 23:41:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598762;
-	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jk3WU6OM9o5/nutW6Nexi98tuQke6xXyjNqW/cATRWn6q7u9K/C5uvQLKeBYUoD9/
-	 Om2bgpyvYnaHPT6xlbpZofCbKHbkXqQCp4qDdnOiVNCQz2UGz8iqrFsD4pM+CVJP0m
-	 8PtSQ5+LiB4XwI8r8PqP5gRY6Qn/Hiw0CjxTqn6RPbAPBEv7M1p4MlzfP2SbEm3AsN
-	 IhZyaYJQinq9RPEASdWRD/4OgWLu60o4GWHP7xXQM3FcdnENAaxbxclKCDjkxLLS7f
-	 Aikyu6KYv+NxKY9krS58kdHplIgr5WXCV/24cFS8dLtpyrJ7J4ixJBhg+i+uyreeCL
-	 6tVL+yTdZuKoA==
-Date: Sun, 6 Dec 2026 23:12:29 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas
- <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
- <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
- <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
- <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
- =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
- <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
- Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
- Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
- <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
- <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Message-ID: <20261206231229.17e0a8b6@jic23-hlaptop>
-In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-	<20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796600486;
+	bh=0Ku9ESS+3ZPwL9JTLtVr4ISYd1AQW6PrGeeLr4mJS+o=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=OT+bV0RsZ9fz6w2y9PDRY/CHfvf3Z8iZWEVVeinGjsPrYMv3YDSG59Ld3pHtQXS9t
+	 xk6+JTuOULLwoZSWUlxNSf4mIY6vqXNbaa+hh9Lk4NtJQQmqzSA2G4MvyCFifFqgaC
+	 Io9xDfrDOUNLBCT4h0VG8dVv3zxTIRok47r8ncJSmPhLa1dx1HiwrZEJAKpqQudhK3
+	 R9xqjo6+gMgT2ZZvpbwSbdZDfYYvwIXPQDVOhBYsOoynLlVyGJ0FaJs82XNoWyWvVG
+	 e+JYTk3x24n5iAqGZa/sjk5gJ8EsGsaAyvNdL4R6B2LYZTI7nQgXN+pU0MrIkQ6r1P
+	 FBSyv7ayc9M2Q==
+Date: Sun, 6 Dec 2026 17:41:24 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>,
+	Saket Dumbre <saket.dumbre@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dan Williams <djbw@kernel.org>, Ira Weiny <iweiny@kernel.org>,
+	Li Ming <ming.li@zohomail.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-edac@vger.kernel.org,
+	linux-doc@vger.kernel.org, pawel.chmielewski@intel.com,
+	rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com,
+	Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com,
+	maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Message-ID: <20261206234124.GA1292060@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -86,74 +81,79 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 
-On Fri,  4 Dec 2026 08:12:47 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
-
-> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-> work correctly on T2 Macs, so the clock from the SMC is
-> used instead.
+On Thu, Dec 03, 2026 at 01:40:27PM +0000, Ahmed Tiba wrote:
+> Add a firmware-first CPER provider that reuses the shared
+> GHES helpers, wire it into the RAS Kconfig/Makefile and
+> document it in the admin guide.
 > 
-> On these machines the time offset is kept in the SMC instead
-> of NVMEM, and the clock rate is read from the SMC too.
+> Update MAINTAINERS now that the driver exists.
 > 
-> Tested-by: Aditya Garg <aditya.garg@linux.dev>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-
-One small comment below.
-
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 > ---
->  drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
->  1 file changed, 112 insertions(+), 20 deletions(-)
+>  Documentation/admin-guide/RAS/main.rst |  15 ++
+>  MAINTAINERS                            |   1 +
+>  drivers/Makefile                       |   1 +
+>  drivers/acpi/Kconfig                   |   5 +
+>  drivers/acpi/acpi_extlog.c             |   7 +-
+>  drivers/acpi/apei/Kconfig              |   1 +
+>  drivers/acpi/apei/Makefile             |   1 -
+>  drivers/acpi/apei/ghes.c               |   9 +-
+>  drivers/acpi/apei/ghes_cper.c          |  46 +++--
+>  drivers/pci/pcie/aer.c                 |   4 +-
+>  drivers/ras/Kconfig                    |  13 ++
+>  drivers/ras/Makefile                   |   1 +
+>  drivers/ras/cper-esource.c             | 356 +++++++++++++++++++++++++++++++++
+>  include/acpi/ghes_cper.h               |  23 ++-
+>  include/cxl/event.h                    |   2 +-
+>  15 files changed, 456 insertions(+), 29 deletions(-)
 > 
-> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
-> index 8fe883066..900a46339 100644
-> --- a/drivers/rtc/rtc-macsmc.c
-> +++ b/drivers/rtc/rtc-macsmc.c
-
-> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
-> +{
-> +	u64 request = 0xffffffffffffULL;
-> +	u64 response = 0;
-> +	int i, j, ret;
+> diff --git a/Documentation/admin-guide/RAS/main.rst b/Documentation/admin-guide/RAS/main.rst
+> index c1040e5a5b35..b75c27f1e3c1 100644
+> --- a/Documentation/admin-guide/RAS/main.rst
+> +++ b/Documentation/admin-guide/RAS/main.rst
+> @@ -205,6 +205,21 @@ Architecture (MCA)\ [#f3]_.
+>  .. [#f3] For more details about the Machine Check Architecture (MCA),
+>    please read Documentation/arch/x86/x86_64/machinecheck.rst at the Kernel tree.
+>  
+> +Firmware-first CPER providers
+> +-----------------------------
 > +
-> +	for (i = 0; i < 4; i++) {
-FWIW it is now generally considered fine to do
-	for (unsigned int i = 0; i < 4; i++)
-in kernel code to keep the scope of index variables tighter.
-
-> +		for (j = 0; j < 40; j++) {
-
-I'd do that here as well so it is clear this j is locally scoped.
-Ideally add any info you have on why 40 times.
-
-> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-> +			if (ret == RTC_BYTES)
-> +				break;
-> +		}
-> +		if (ret != RTC_BYTES)
-> +			continue;
+> +Some systems expose Common Platform Error Record (CPER) data through
+> +platform firmware, with the error source described in DeviceTree.
+> +Enable ``CONFIG_RAS_CPER_ESOURCE`` to support those providers. The
+> +current in-tree binding is
+> +``Documentation/devicetree/bindings/firmware/arm,ras-cper.yaml``.
 > +
-> +		msleep(20);
-> +
-> +		for (j = 0; j < 20; j++) {
-> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-> +			if (ret == RTC_BYTES) {
-> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
-> +					return -EAGAIN;
-> +
-> +				if (response != 0xffffffffffffULL) {
-> +					*ctr = response;
-> +					return RTC_BYTES;
-> +				}
-> +			}
-> +			fsleep(1000);
-> +		}
-> +	}
-> +
-> +	return -EIO;
-> +}
+> +The DeviceTree node describes the firmware-owned status buffer and ack
+> +buffer used to exchange CPER data with the OS. The driver reuses the
+> +shared GHES CPER handling helpers, so parsing, logging, notifier
+> +delivery, and memory failure handling follow the same paths as ACPI
+> +GHES whether the error source is described by ACPI or DeviceTree.
 
+I think "CPER" is defined by UEFI, and "GHES" is an ACPI thing; maybe
+there should be some pointers so readers can learn about them?
 
+"Firmware-first" is also an ACPI concept and I don't know how it
+applies in a DeviceTree platform.  Maybe some sketch of how this works
+would be useful?
+
+> +++ b/drivers/acpi/acpi_extlog.c
+> @@ -235,9 +235,10 @@ static int extlog_print(struct notifier_block *nb, unsigned long val,
+>  			struct cxl_cper_sec_prot_err *prot_err =
+>  				acpi_hest_get_payload(gdata);
+>  
+> -			cxl_cper_post_prot_err(prot_err,
+> -					       gdata->error_severity,
+> -					       gdata->error_data_length);
+> +			if (IS_ENABLED(CONFIG_ACPI_APEI_PCIEAER))
+> +				cxl_cper_post_prot_err(prot_err,
+> +						       gdata->error_severity,
+> +						       gdata->error_data_length);
+
+This change doesn't look obviously related to a DeviceTree CPER
+provider.  Maybe this and similar changes could be separate
+preliminary patches to make things easier to review?
