@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796515493;
-	b=R4EjiTyHi+LET7gULtbJBKa9igUXQjahYmLhoyP68GIlFO3BulZEeaM/lomp7gOI4+Sp
-	 /+PkL3f0UdeXwVjYZTlrO+wufP2CqSwYnHJU8WlLtczfBndWBR70pDruEDA09m4J5E/HB
-	 g+3Z34iRdEyg1OOjjUE1XszvNPsQjrlZ5ujGzh1gYeVY/c2/a/NAy0/FGgvK4oi7FF+VE
-	 J4nHxvSDr7KyIIFwuuNS+jheOg62HEtDFynVKxiQs+Svu+BbVuSfy8+lfg3gtXJG9tZ6n
-	 RVrkG3zK5OJg/5otHhtc1uAKfnJGkN8mfxbtcQRcNUpNIodbfG7IYrzOhU96UPQIWxw==
+	t=1796515665;
+	b=RxZSnyL1IDGeTRJUpeqVSIilkphYVBi7IGlR/ZWkE9YO1eM6gvz5w4kATH4mikTswQbv
+	 IkKlk96s4BPVwvceSyhC3tPKWOpBMw09MGMeBs+5F9J8x4M9JilkpuG2UJnq+sQOIyp/3
+	 IMCSxIugswg4fJGvgaYtqTQHHaQYfS1te3/qysDSpaLfhUySpPP0n74H0BuBVgrc9o2P1
+	 j7t9jbz2Qpq1CPIKkK9oMJt/yLszb/xM/C46l4S6pQINPvKtzuXWeb1x/DPlp2Dz1rm9O
+	 c83oZ7Q8lArpupND3e95PEAY1WOrYYj2+H/NvvU87wBoLIzhTKVPd2/i76//HURQgAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796515493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796515665;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tw08uajm+UKnKhtemOtlXyUJjReTLUq2vfXZ5XdbGTc=;
-	b=4kNVYCDxpCEYBueSWTgPS2Ykec7RspDLfutzt1kALved7rXE4jLRGP45yOnKPPzHVk/8
-	 F1REB7wR8yH8A0uZxOSWMwfA3ff6PlNz/1PEkw1r2fCfg6um2/pzzyjpSvkVoqzfTpgxd
-	 bFfKKb7Jnm5wnytrW7e7d1Al+Esln4gHufZy0wkbLB7ynb5RWMJZ1DxfAbLR9y4L5//PC
-	 dhkofvHuArSQAuuQPRJDex3wDJCE62Q9SvkD4sl0BoM87SX1Y0997BpcKOnlszU0+pxZo
-	 GO7OdRcT0JqpTXq0qPQaOukoY4RNLApqizMCJ2h0W9X+5l8kIibE3TNBPNSDpQFBHYg==
+	bh=kSEGGqgnOQqVPs7af1rljdKWIj5LEuNmJc1TuL2DGvQ=;
+	b=mNyeD2wK7DVUTffMpWnS6iRwsPukLkISsLffszUdan5V7fXqhJOBsbjWsQ3a96tfdnDZ
+	 ZiMyrSUSHkL2PU/9tQTXtP25wtXn97/69vwZs2YkXoJZsvpVrBg54Q77Werpa1p6aIK6u
+	 qzu7NSWjxbBSHmOhtxTVT1d0t1DENUGd20Gexw9ByP62Kvat3SFRm5R/OZzd6T/xciIdh
+	 jclyAy3rI7Zm3PAusdnD4mjj3rFg7T6r1fVEqlvA1bLvnsCylyLtYggk8VGfuC360y2l9
+	 dsNu+yypH80W2nB+553Ba76rp1k9xzhPu1qv5WJ/OkkY5QGZBzQP0zhfgdvmLbHvkiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TB8ZI6rP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGn3UCmy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F086606A31F;
-	Sun,  6 Dec 2026 00:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 789FA606A680;
+	Sun,  6 Dec 2026 00:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TB8ZI6rP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5CF1F0092B;
-	Sun,  6 Dec 2026 00:04:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGn3UCmy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E421C1F00A13;
+	Sun,  6 Dec 2026 00:07:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796515493;
-	bh=tw08uajm+UKnKhtemOtlXyUJjReTLUq2vfXZ5XdbGTc=;
+	s=k20260515; t=1796515665;
+	bh=kSEGGqgnOQqVPs7af1rljdKWIj5LEuNmJc1TuL2DGvQ=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=TB8ZI6rPzPOBNznFhP8uU/3RQRD0bUgEdVmAUXyMpVzIjHcTxKkCs/Yk9pKwBdDAQ
-	 CZOrF/kc57zWRTt6KxjzMJjEBSm8uFzForYnAZttIrqoTUZcgbf0ieopiKhputBAOQ
-	 eF9AOyoihX1Xh+geVxqzwV/5XkUASiK6CpSXElt21KTwc7bvUs5FiBRSnG8GNsBRk0
-	 Zi/birf9SJ+DEoMx/L2sRmnqCv2Yfg6dFeGSOBd2SzPcBBzAFdh+fvuPud8rbfAV3c
-	 M5499PXFeESFuQtneWL6ze8+61LXk6+JHSqV/VQ13rTc7e4pHWy6KECACkq0t0QSND
-	 to11CDDNuFt/g==
-Date: Sat, 5 Dec 2026 18:04:51 -0600
+	b=HGn3UCmy0U8Wgg2RW/QPHfWuCpuA/aX9tk/mDGAenEuL7vm6gIu7T9BqNn+yDaZuc
+	 RQ4ctncyE4jaYrju5y3LPfOOMW7g05skWIDM7oQfnUr7py4tlu1JdtDAPvZ65YLYej
+	 yEshsZ1lTv63vYFuJ4kzHvXipHv/6QJb9uIS4E7H+bD12rKN7yaJhs5SAcJMonDSxD
+	 sYfZk+WwJxL53S/jAxYhP71szUSnyArqJz5xEVSGg+VCFjpW3mHUO0EqfjXrAxxark
+	 LRhz8JN5CeyRsiIXdwgZl1BQkcL9cRd1sFcV5uK316Tq40pF5IeoImustojnaGmwcI
+	 3PKj3MFNJwhxw==
+Date: Sat, 5 Dec 2026 18:07:43 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: xianhutan@asrmicro.com
-Cc: linux-pci@vger.kernel.org, bhelgaas@google.com, lukas@wunner.de,
-	linux-kernel@vger.kernel.org,
-	"Rafael J. Wysocki" <rafael@kernel.org>
-Subject: Re: [PATCH v2] PCI/PM: Reject invalid PMCSR when checking PME status
-Message-ID: <20261206000451.GA1174821@bhelgaas>
+To: Alex Elder <elder@riscstar.com>
+Cc: bhelgaas@google.com, krzk+dt@kernel.org, conor+dt@kernel.org,
+	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Andrea della Porta <andrea.porta@suse.com>,
+	Rob Herring <robh@kernel.org>
+Subject: Re: [PATCH v4 2/2] PCI: of: introduce
+ of_pci_update_endpoint_node_ranges()
+Message-ID: <20261206000743.GA1177022@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,84 +62,223 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202062959.3519241-1-xianhutan@asrmicro.com>
+In-Reply-To: <20261205233426.GA1163688@bhelgaas>
 
-[+cc Rafael, author of 58ff463396ad ("PCI PM: Add function for
-checking PME status of devices"), which sashiko suggested as Fixes:]
+[fix Rob H's email addr]
 
-On Wed, Dec 02, 2026 at 02:29:59PM +0800, xianhutan@asrmicro.com wrote:
-> From: Xianhu Tan <xianhutan@asrmicro.com>
+On Sat, Dec 05, 2026 at 05:34:27PM -0600, Bjorn Helgaas wrote:
+> On Thu, Nov 05, 2026 at 03:24:12PM -0600, Alex Elder wrote:
+> > Commit 407d1a51921e9 ("PCI: Create device tree node for bridge")
+> > introduced the PCI_DYNAMIC_OF_NODES Kconfig option, which creates
+> > a devicetree node for a PCI bridge as part of pci_bus_add_device().
+> > Its successor commit ae9813db1dc5a ("PCI: Add quirks to generate
+> > device tree node for Xilinx Alveo U50") shows how to use a PCI final
+> > fixup quirk to also create a devicetree node for a non-bridge PCI
+> > device.  In both cases, of_pci_make_dev_node() uses an OF changeset
+> > to dynamically create a node populated with appropriate properties
+> > and apply it to the live devicetree.
+> > 
+> > The dynamic devicetree node for a PCI device will include a "ranges"
+> > property, and a new type of 3-cell address is introduced for use
+> > within an endpoint.  The endpoint's ranges property will contain a
+> > range entry for each of the endpoint's BARs.  The "child address"
+> > portion of each range will use the BAR number in the "flags" (first)
+> > cell in the address.  This allows addresses within the endpoint to
+> > be expressed relative to whatever address gets assigned to each BAR.
+> > 
+> > Unfortunately, if a PCI endpoint device had a devicetree node set
+> > up statically, its "ranges" property (if present) will be static,
+> > and it cannot contain the addresses assigned to the endpoint's BARs
+> > during enumeration.
 > 
-> pci_check_pme_status() reads the PMCSR and checks the PME_STATUS
-> bit without validating the value read from the device.
+> It looks like this can update the DT "ranges" at the time of
+> pci_bus_add_device(), but what about BARs assigned by
+> pci_assign_unassigned_resources() and other later changes like ReBAR?
 > 
-> If the device or its upstream bridge is inaccessible, a
-> configuration read may return all ones. Since bit 15 of 0xffff
-> is set, the PCI core incorrectly interprets the value as an
-> asserted PME_STATUS bit and reports a spurious PME event.
+> Can we also update the subject lines of both these patches to say
+> something about the purpose and/or what the benefit is?
 > 
-> This can cause an unnecessary runtime resume of a suspended
-> device.
-> 
-> The issue occurs in pci_pme_list_scan(), which scans devices
-> on the PME list and calls pci_check_pme_status() to check
-> their PME status.
-> 
-> On the affected platform, reading the PMCSR after the device
-> enters D3hot with the PCIe link in L1 returns 0xffff, causing
-> the PME scan to trigger a false PME event.
-
-What is the affected platform and why is it relevant?  And why is L1
-relevant?  I thought L1 should be a hardware concern, not something
-software needs to worry about.
-
-Reading config space, including PMCSR, while in D3hot is supposed to
-work, isn't it?
-
-I do agree that we shouldn't interpret a 0xffff value from PMCSR as
-having PME_STATUS set, because 0xffff is not a valid value for that
-register, so the patch itself seems fine to me.
-
-I guess I'm only probing for whether there's something special about
-some platform.  If not, maybe we can trim down the commit log a bit.
-
-> Use PCI_POSSIBLE_ERROR() to reject an invalid PMCSR value
-> before checking PME_STATUS.
-> 
-> This also prevents writing the invalid PMCSR value back to
-> the device when clearing the PME status.
-> 
-> Tested on:
-> - ARM32 platform with PCIe endpoint.
-> 
-> Test cases:
-> - PMCSR read returns 0xffff: no false PME event is reported.
-> - Normal PME status handling remains unchanged.
-> 
-> Signed-off-by: Xianhu Tan <xianhutan@asrmicro.com>
-> ---
-> v2: Use PCI_POSSIBLE_ERROR() instead of open-coding the 0xffff check,
->     and drop the return value check of pci_read_config_word(), since the
->     PCI core already sets PCI_ERROR_RESPONSE on failed config reads.
->     (Lukas Wunner)
-> 
->  drivers/pci/pci.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index 7c6f2aba8144..29ef31411dc8 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -2331,6 +2331,9 @@ bool pci_check_pme_status(struct pci_dev *dev)
->  
->  	pmcsr_pos = dev->pm_cap + PCI_PM_CTRL;
->  	pci_read_config_word(dev, pmcsr_pos, &pmcsr);
-> +	if (PCI_POSSIBLE_ERROR(pmcsr))
-> +		return false;
-> +
->  	if (!(pmcsr & PCI_PM_CTRL_PME_STATUS))
->  		return false;
->  
-> -- 
-> 2.34.1
-> 
+> > This means that the "BAR number" based addressing scheme doesn't
+> > work for PCI endpoints whose devicetree nodes are created statically.
+> > 
+> > To remedy this, modify of_pci_make_dev_node() to dynamically create
+> > a "ranges" property even if the device already has a devicetree
+> > node--just as is done when the endpoint has none.  A few conditions:
+> >   - A PCI bridge node's ranges property is never updated
+> >   - If a PCI endpoint node defines a ranges property with a
+> >     non-empty value (i.e., it's not just "ranges;"), that
+> >     ranges property is preserved
+> > 
+> > Otherwise a new ranges property is created using assigned addresses,
+> > and it replaces (or adds) that property to the PCI endpoint node.
+> > 
+> > As a result, "BAR number" addresses work correctly even when the
+> > endpoint's devicetree node is created statically.  This has been
+> > verified by Andrea della Porta (with both static and dynamic ranges
+> > properties) on the Raspberry Pi 5 RP1.
+> > 
+> > Tested-by: Andrea della Porta <andrea.porta@suse.com>
+> > Signed-off-by: Alex Elder <elder@riscstar.com>
+> > ---
+> >  drivers/pci/of.c          | 97 +++++++++++++++++++++++++++++++++++----
+> >  drivers/pci/of_property.c |  2 +-
+> >  drivers/pci/pci.h         |  1 +
+> >  3 files changed, 91 insertions(+), 9 deletions(-)
+> > 
+> > diff --git a/drivers/pci/of.c b/drivers/pci/of.c
+> > index 5a040ed836744..fa9e9377c3eb9 100644
+> > --- a/drivers/pci/of.c
+> > +++ b/drivers/pci/of.c
+> > @@ -17,6 +17,9 @@
+> >  #include <linux/of_pci.h>
+> >  #include <linux/platform_device.h>
+> >  #include <linux/pm_wakeirq.h>
+> > +
+> > +#include <asm/byteorder.h>
+> > +
+> >  #include "pci.h"
+> >  
+> >  #ifdef CONFIG_PCI
+> > @@ -742,20 +745,98 @@ void of_pci_remove_node(struct pci_dev *pdev)
+> >  	of_node_put(np);
+> >  }
+> >  
+> > +/* Returns true if the ranges property was added or updated successfully */
+> > +static bool of_pci_update_endpoint_node_ranges(struct pci_dev *pdev)
+> > +{
+> > +	struct device_node *np = pci_device_to_OF_node(pdev);
+> > +	struct property *prop;
+> > +	u32 *value;
+> > +	u32 size;
+> > +
+> > +	prop = kzalloc_obj(*prop);
+> > +	if (!prop)
+> > +		return false;
+> > +
+> > +	value = of_pci_build_prop_ranges(pdev, &size);
+> > +	if (!value) {
+> > +		kfree(prop);
+> > +		return false;
+> > +	}
+> > +
+> > +	prop->name = "ranges";
+> > +	prop->length = size * sizeof(u32);
+> > +	prop->value = value;
+> > +
+> > +	/* The property value needs to be in big-endian byte order */
+> > +	while (size--)
+> > +		cpu_to_be32s(value++);
+> > +
+> > +	/* of_update_property() consumes the allocated property */
+> > +	of_update_property(np, prop);
+> > +
+> > +	return true;
+> > +}
+> > +
+> > +/*
+> > + * Create a devicetree node for a PCI device.  If the device is a bridge
+> > + * and it already has a devicetree node, there's nothing further to do.
+> > + * If it is a bridge without an existing devicetree node, one is created
+> > + * dynamically.
+> > + *
+> > + * This function can also be called (via PCI quirk) for a PCI endpoint
+> > + * (function) that implements a PCI endpoint bus.  As with a PCI bridge,
+> > + * if the endpoint has no existing devicetree node, one is created
+> > + * dynamically.  The node will include a ranges property that maps
+> > + * BAR-relative addresses in the child to the PCI address ranges
+> > + * assigned to the PCI endpoint BARs.
+> > + *
+> > + * If an endpoint already has a devicetree node, and it includes a
+> > + * "pci-ep-bus" sub-node, its ranges property must still be dynamically
+> > + * populated so that it can take into account the BAR ranges assigned
+> > + * during PCI enumeration.
+> > + */
+> >  void of_pci_make_dev_node(struct pci_dev *pdev)
+> >  {
+> > -	struct device_node *ppnode, *np = NULL;
+> > +	struct device_node *np = pci_device_to_OF_node(pdev);
+> > +	struct device *dev = &pdev->dev;
+> > +	struct device_node *ppnode;
+> > +	struct of_changeset *cset;
+> >  	const char *pci_type;
+> > -	struct of_changeset *cset;
+> >  	const char *name;
+> >  	int ret;
+> >  
+> > -	/*
+> > -	 * If there is already a device tree node linked to this device,
+> > -	 * return immediately.
+> > -	 */
+> > -	if (pci_device_to_OF_node(pdev))
+> > +	/* See if the PCI device already has a devicetree node */
+> > +	if (np) {
+> > +		struct device_node *child;
+> > +		unsigned int rlen = 0;
+> > +
+> > +		/* Nothing further needed for a bridge */
+> > +		if (pci_is_bridge(pdev))
+> > +			return;
+> > +
+> > +		/*
+> > +		 * A ranges property is only needed if the endpoint's
+> > +		 * devicetree node includes a "pci-ep-bus" sub-node.
+> > +		 */
+> > +		child = of_get_child_by_name(np, "pci-ep-bus");
+> > +		if (!child)
+> > +			return;
+> > +		of_node_put(child);
+> > +
+> > +		/* If the ranges property is non-empty, just keep it.*/
+> > +		if (of_get_property(np, "ranges", &rlen) && rlen)
+> > +			return;
+> > +
+> > +		/*
+> > +		 * Otherwise create a ranges property, defining an entry for
+> > +		 * each BAR, and map BAR offsets to the PCI bus address based
+> > +		 * on the BAR's assigned range.
+> > +		 */
+> > +		if (!of_pci_update_endpoint_node_ranges(pdev))
+> > +			dev_err(dev, "failed to update ranges property\n");
+> > +
+> >  		return;
+> > +	}
+> >  
+> >  	/* Check if there is device tree node for parent device */
+> >  	if (!pdev->bus->self)
+> > @@ -794,7 +875,7 @@ void of_pci_make_dev_node(struct pci_dev *pdev)
+> >  
+> >  	np->data = cset;
+> >  
+> > -	ret = device_add_of_node(&pdev->dev, np);
+> > +	ret = device_add_of_node(dev, np);
+> >  	if (ret)
+> >  		goto out_revert_cset;
+> >  
+> > diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+> > index b202f45b3660b..44e169f4fbf4d 100644
+> > --- a/drivers/pci/of_property.c
+> > +++ b/drivers/pci/of_property.c
+> > @@ -122,7 +122,7 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
+> >   *
+> >   * Caller is responsible for ensuring the returned pointer gets freed.
+> >   */
+> > -static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
+> > +u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
+> >  {
+> >  	bool bridge_device = pci_is_bridge(pdev);
+> >  	struct of_pci_range_entry *entries;
+> > diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+> > index e93f602b9ca48..af21a46cfdb3c 100644
+> > --- a/drivers/pci/pci.h
+> > +++ b/drivers/pci/pci.h
+> > @@ -1324,6 +1324,7 @@ struct of_changeset;
+> >  #ifdef CONFIG_PCI_DYNAMIC_OF_NODES
+> >  void of_pci_make_dev_node(struct pci_dev *pdev);
+> >  void of_pci_remove_node(struct pci_dev *pdev);
+> > +u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count);
+> >  int of_pci_add_properties(struct pci_dev *pdev, struct of_changeset *ocs,
+> >  			  struct device_node *np);
+> >  void of_pci_make_host_bridge_node(struct pci_host_bridge *bridge);
+> > -- 
+> > 2.53.0
+> > 
