@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796522161;
-	b=30s4ed1zBCzqTzH1ORhi3BfeSSrbw1kmoZYXCPn5lVAOB/SzK7lA95Rmm6KT4nWA4i8/
-	 s1LYCiSEQYUFB62rakX6lHcQrrup9Q4K+/1NGkbMopQ2EBx7N2EO+UMtpUUcG1IkZRD7T
-	 gtzqzzT3+/+bgHOIjGqL1rJbohdcaOH2xRcjD6uvLRvePEqgjR3+sppi3Mbtd1J8Fm4FE
-	 UWIJcU8fAWO248INzMeFQ1Ml7fdc8RLEdkiGFU4jYxeC92DhLOlm9d1TBYZ7AqsEEiwKp
-	 DTovWPC+2gRX0zBZG0DYaExQ9T/MK2mGSvlu7OKFo+Z0Bke42eWpuOdT4+akfGCgKZg==
+	t=1796545808;
+	b=xs4+3fm0P7rJ5CwfFsTF8DEp4PAshJgtwl7YhJKFqEoyqeghq37gOj4U59MnUTuEYuRT
+	 1u3Onu6D6vKq3dUC34Y+A1mgnQxG/jOUnNaQrqNDuuEg8qd6Q4g3MMUl3LTa73ZgWMbwf
+	 llsYrgN+n0JlPgbeBk023DDb+w9wAQ7RsKqw8SDkshc1c0cFBMkkcBGtqCFD+zGTVkHYM
+	 NmT+cCcaFkeJ/egk7jbLg8/Z6Ozir8kDPLkvNmLrNf9ChxRhgWUmTCpYq3xEAFP3sbMid
+	 irCcZkW8LUezznrpR/sLpD+HUeQO7qiaSbvEaG1SMU9pCqpLsme2dKnzc4OlQ/quU5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796522161;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=u7wJuB5XXA5G3EC6WXpT657+yJ7Uc1JBN50K8TGR5AE=;
-	b=oUfA6p6dOGAkOu/k15E8RgWWNGn7IBOGRrra9m/DUk2wiDISj12d6MBBy0jj9aJBao4V
-	 YzNwJ7+/m/9CI+DYUWNbCk6NS6/shJojxWIQ6rhFWenfz53ZhRe2KW7wW2LDjsLcQBb+v
-	 I3CGDo2pcAQFQCXdzJYRX8dA+hzsQnhmtVicYxUvx29/x7u1gBzMl0p696LZh/0yFLVs8
-	 /FyMQ1JQVOr83Unyt2OQ0G0E8bsnUvtNuve57FXMk1K+3jyxoGxj3gey7pc4BeVoU+A2t
-	 6FPBIY6yHY/+OnzocEHsCwcVEo2XYcgc+XYyzCvBcck/q1yUd/AqLXZ0TjZNAyuEKrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796545808;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=gctpWWajVFSF6pO/zzIUD0rqVlVvyjs3K6MCIujOEsQ=;
+	b=WyozC+2cY22K+NhIDpS8GE9NjLxZazzJuaf/j9kABc3AwccZEKtLY7CKSKWsl1HVlukC
+	 KvCfSmrOJPtbzmSKWOsMMX7lhgk7dA3s7zt3JnE6rN/iSsFPyjlFlsZG6eQuBglaJr5KP
+	 4hhwNRlqtdN0Q/Pu1LKx/gQBHwnPnWS+dFik1s4Om6i0e5BkbsCQoYdrmyNLWboIKUEr9
+	 nU8s2CCSQyArFTRJ/uW1RGOiMhc2BHfYK5OoP5eh2hyZ5lVHsjNS5rrZOtlhV67NOA7bo
+	 4IyjTFEDYooHFshtC35j53sPAD5g0/FD3/ScTV7FOvHfrT8tBDSzouws6GcpwAh58ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fdrDv7AQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Qj/M1UTo";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFC8606A31F
-	for <linux-pci@vger.kernel.org>; Sun,  6 Dec 2026 01:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C952B606A330;
+	Sun,  6 Dec 2026 08:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C952B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fdrDv7AQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899EE1F0092B;
-	Sun,  6 Dec 2026 01:56:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796522161;
-	bh=u7wJuB5XXA5G3EC6WXpT657+yJ7Uc1JBN50K8TGR5AE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fdrDv7AQVjM/j/pH66US5mnu1TFhEB1n2zSvtBMepo9QhvUZUxKFuCT1MZ4JOU0AU
-	 XIUjP7hawLlRfsCPv4Z1kSAtcNFqsTRNWGcnLHnAq2jmdLq5RYjEyOHQlwhQ2Pscwo
-	 DWW1nYOw3WffftRu714mdvlc0tQ4m/OUSytOZbkBtYyvdquEhWaW7FeESjiulp/d7/
-	 oqUPy6GzDPeF5Pu3xQVOP+ktkhuGof/qO5SDGWo16vtaydAnGUC238JZYHaVnoh7uF
-	 Q/IsPFfpgLS7YCfNO6jtS1R7D4eVIuFRqgelWNnC5YTvQn7MacuPj7j7HuO4bN93y7
-	 nWrstIt/WNHsg==
-Message-ID: <sashiko-outbox-252046@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: hv: Fix potential MMIO leak on bridge window
- allocation failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tian Xuechen" <202300460064@mail.sdu.edu.cn>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261206014239.3413261-1-202300460064@mail.sdu.edu.cn>
-References: <20261206014239.3413261-1-202300460064@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 01:56:01 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qj/M1UTo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=gc
+	tpWWajVFSF6pO/zzIUD0rqVlVvyjs3K6MCIujOEsQ=; b=Qj/M1UToA1+4akWu/A
+	s+XlDet1onv56CAiu3qyHIT/hGWhSjpXDBCnitVQVCp5Vx2rQDXDNpWOmYAr1Bay
+	SVTZmDxXwQy7ZyuLGyTMYlolVRokndLiu8RosvpSgQ46FRDMuPIThV9Gkxp3w4LA
+	kyOl8oRNT2/iiRsmpfF5b6lZY=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDH2pT2HBVrjJOvKA--.30494S2;
+	Sun, 06 Dec 2026 16:29:43 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] PCI: endpoint: check epf->epc and epf->sec_epc under locks in pci_epc_add_epf()
+Date: Sun,  6 Dec 2026 16:29:42 +0800
+Message-ID: <20261206082942.1296-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,24 +63,86 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDH2pT2HBVrjJOvKA--.30494S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4fXryfGr18AF13Gw17KFg_yoW5GF17pr
+	13JFy8Gr1kGw4xXw4UXw4DuasxZw1kWFy09w1xG3ZIkF1avF4IkF1Yv3WI9FyrtrsxXa17
+	tF43K343ZrWUA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jKdgAUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hdktGsVHPeVgQAA3o
 
-> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
->=20
-> The low MMIO resource has IORESOURCE_BUSY cleared when it becomes a
-> bridge window. If high MMIO allocation then fails, vmbus_free_mmio()
-> cannot release that resource because release_mem_region() requires
-> the busy flag.
->=20
-> Restore the flag before rollback, as the normal teardown does.
->=20
-> This issue was found by our static analysis tool under development.
->=20
-> Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for Microsof=
-t Hyper-V VMs")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+pci_epc_add_epf() checks epf->epc and epf->sec_epc before acquiring
+epc->list_lock or epf->lock.  Concurrent calls binding the same EPF via
+configfs can both pass the unlocked check, allocate two function numbers,
+and call list_add_tail() twice on the same list_head, corrupting
+epc->pci_epf.
 
-Sashiko has reviewed this patch and found no issues.
+Acquire epc->list_lock followed by epf->lock (matching the lock order in
+pci_epc_linkup() and the other EPC notification helpers) before checking
+and updating epf->epc and epf->sec_epc, and hold epf->lock symmetrically
+in pci_epc_remove_epf().
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206014239.3413=
-261-1-202300460064@mail.sdu.edu.cn?part=3D1
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
+
+Fixes: 5e8cb4033807 ("PCI: endpoint: Add EP core layer to enable EP controller and EP functions")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/pci/endpoint/pci-epc-core.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/pci/endpoint/pci-epc-core.c b/drivers/pci/endpoint/pci-epc-core.c
+index 831b40458..14deff2cb 100644
+--- a/drivers/pci/endpoint/pci-epc-core.c
++++ b/drivers/pci/endpoint/pci-epc-core.c
+@@ -797,13 +797,15 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
+ 	if (IS_ERR_OR_NULL(epc) || epf->is_vf)
+ 		return -EINVAL;
+ 
+-	if (type == PRIMARY_INTERFACE && epf->epc)
+-		return -EBUSY;
++	mutex_lock(&epc->list_lock);
++	mutex_lock(&epf->lock);
+ 
+-	if (type == SECONDARY_INTERFACE && epf->sec_epc)
+-		return -EBUSY;
++	if ((type == PRIMARY_INTERFACE && epf->epc) ||
++	    (type == SECONDARY_INTERFACE && epf->sec_epc)) {
++		ret = -EBUSY;
++		goto ret;
++	}
+ 
+-	mutex_lock(&epc->list_lock);
+ 	func_no = find_first_zero_bit(&epc->function_num_map,
+ 				      BITS_PER_LONG);
+ 	if (func_no >= BITS_PER_LONG) {
+@@ -830,6 +832,7 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
+ 
+ 	list_add_tail(list, &epc->pci_epf);
+ ret:
++	mutex_unlock(&epf->lock);
+ 	mutex_unlock(&epc->list_lock);
+ 
+ 	return ret;
+@@ -855,6 +858,7 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
+ 		return;
+ 
+ 	mutex_lock(&epc->list_lock);
++	mutex_lock(&epf->lock);
+ 	if (type == PRIMARY_INTERFACE) {
+ 		func_no = epf->func_no;
+ 		list = &epf->list;
+@@ -866,6 +870,7 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
+ 	}
+ 	clear_bit(func_no, &epc->function_num_map);
+ 	list_del(list);
++	mutex_unlock(&epf->lock);
+ 	mutex_unlock(&epc->list_lock);
+ }
+ EXPORT_SYMBOL_GPL(pci_epc_remove_epf);
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
+
