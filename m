@@ -1,52 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598409;
-	b=ej/oM0PFqhfQ6Nr/9zcp1+y9eWhhBU9CDg8q+EZAiZBDuBTSotqYGHlx+OSKnHvb5Toi
-	 gJZlH4V6PECHMGrLxD3pQVz7u8LWJ6qKMJcdmrruL0M6aDOo9muUxK/ayxeHXgIeTPvjw
-	 rT/L/HcbZ4B7beQY+3GEHz6MLOTIZidAzGLhFuKg2bi6uRJxw9aPX9D1xdRRoUB4ZzdjU
-	 tbcHs3wTmOK3EwytRodE4V5g45jNZYgalFyMxhkHSxBiwzl8fTr1LGClFEzb09k/XUr68
-	 +quSydxLMH7xwW2gZ7NhEQemQLRpTMr/yZ02dTQdhUZvEl8NNcJGaxkPjcJmj25IOHQ==
+	t=1796598698;
+	b=Fpoy15wDuHGmCQmzvO4IRJjy0/yboidFLg35Gz5oQghwZ14v8+0dgmLCfqBSxjhbfJgI
+	 fpgWOWn3YIwnWQJJaKZAix7PW4A7x6ZZlHHMxCUeqMfFVyscJVzaj1rJA1p3mjMAf+XQW
+	 fhhDTH5ChZD5u1pgpZH9sx8eBzhhn4V9XfUhztT4dp0Q9NQfZ1GaLcCjmyNb1kcAxeIpj
+	 m8O3f0txZpLsKeYl7Dfey8h+ApLXf1JEaLPkQWF3SYQC+m0aVrOXTpz/wcKT/P5UivHEF
+	 6lWYboSeUdKOksK+Q9A7f49yJM/XjY80tXA3mpeTGH+pIlHIhtju4DePJ9NuzqY10eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598698;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6mygNfF97J0zTC0y6499cwX94itIy2v0erDHwd+hZVg=;
-	b=2q54fYn5K7cUO33H4zqEQ+wlfVENKkZort2iP/HXfZC8pisv010fGYweCV98MPQs9qAd
-	 /mD4Rkwgl/k7bfbfTU6aSfNECedkROvf8V6GfEmkTpvpT28fvy6tD2CbCtaBHyu8C0WRV
-	 eH/BjiYWK4sBp+tWypHWcLAkjBV61mZ021G7n2Yg8jNR95nTOmJQtRDTghQ0I5bZCYbnU
-	 v3TWoYoJ8MUvWJ53sYYDYFtgErCXkT6ND1dDdtzn2fDal/Eq10HChOWsTqylBePhKsbaD
-	 zCbOxKbon0NCExPwjDJaJ28p/FlLcZSa0blhxqN/EvpcqKYXqUOvrTnP8BrE1FsIh3Q==
+	bh=GMOyH1oaDD3mBxfz1iljlT3OWvDc9dXxtFpmdxckEIc=;
+	b=gUVge0OZZsbk2urfNA11+/drZbpo5NZ6fmPIkoY2+N3sp+qA9VmP4jzmay+ikeNYNKlA
+	 wHAeDU1ZiYqRXNKE0EP08ScWjpCo2kqExCGbirqZDHKzqesbRZm9pX0EQdmSCXZeMSGoo
+	 T76fd3pXgKpZEYQuK6RCge1zutiK+KAN2yHLtwS89Nrjzcl7rVkSPRtMv6jW8KrLMudBo
+	 I7WCUTKwFZQg5JDhsx/mxOjIyBRq8y9eahiDLzGaO2d0hHCbXQ0p5xnJZ14qQmDMdCfeq
+	 j8RhyOcd6ALgTpm/aYPck8Y9wsEEThF1YTYvsTgHmExWhb8h9BBS0GNvq0d/3XpTUUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ME9nEJCi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OtSo2/Cx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CAA606A324;
-	Sun,  6 Dec 2026 23:06:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574D4606A31F;
+	Sun,  6 Dec 2026 23:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ME9nEJCi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AA011F0092B;
-	Sun,  6 Dec 2026 23:06:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtSo2/Cx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B6E1F0092B;
+	Sun,  6 Dec 2026 23:11:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598408;
-	bh=6mygNfF97J0zTC0y6499cwX94itIy2v0erDHwd+hZVg=;
+	s=k20260515; t=1796598698;
+	bh=GMOyH1oaDD3mBxfz1iljlT3OWvDc9dXxtFpmdxckEIc=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=ME9nEJCiEzvLDo6Qpi+A/lfukQvxSRhNeC64Ue3vKBIcLar+dQo4xk5D6ugcMli5j
-	 9SeVweWfz+E7heRouHhxI+wOCFx/jCvA/YWyfPM0OXiukm95R4inekX/Dv/KuPNs8V
-	 fd91w4xfqmowEmFfnwukC17qkZlz0ft/FdNcoTr/XzeROLSzUp/Wnz6wWSQvdg1MLe
-	 YyXkPRXIjFco+pfSfK0l1Z0oAyBKwQ7AaLD/hjKFie8hq3gZgczuEb5sV8/CPdU4GQ
-	 1S3tCGzhB5P+oD8JzwsytIe5DdsLbw4wEoBUgtKlVFiHOxXxdOLTvaQoDG7wGFyPmO
-	 yjRAO6OrNhaOA==
-Date: Sun, 6 Dec 2026 17:06:47 -0600
+	b=OtSo2/CxhS1DE7sFurC00yYXw/lyKW5IyLZM+KslrNCUitBFkJ2bjBZMQpP/vRieU
+	 /lOUUsmQ21XOfNdTBgsmFF1U8wUUqaLVdXSLixfNR0iLhbpFLEj/nGPJlpxntS6OQL
+	 VUqQRJXLSHZXgk93lTZqLycQBxcKKdsskD55KJP4ouoirs0RjXFiqlfigTAoXl8s9D
+	 3+9ziDa9X/DAEPw/QmSNToETridTlo1cYcCbN4n4HewixSXFccjHNrVX8OmxeNbbf0
+	 psoRXaea/O6UMOCsvVKpYW7xfhTf9Ax+ZiMJitd+Kf929XYAhAvdFVp3f5CicAKLjV
+	 vqsRPjfCwElWQ==
+Date: Sun, 6 Dec 2026 17:11:36 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/VGA: Serialize per-file resource counters and
- target publication
-Message-ID: <20261206230647.GA1285005@bhelgaas>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Christophe Leroy <chleroy@kernel.org>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Radu Rendec <radu@rendec.net>, sbhat@linux.ibm.com,
+	harshpb@linux.ibm.com, gautam@linux.ibm.com,
+	Nam Cao <namcao@linutronix.de>, Nilay Shroff <nilay@linux.ibm.com>,
+	Vivian Wang <wangruikang@iscas.ac.cn>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	"Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Farhan Ali <alifm@linux.ibm.com>,
+	Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
+	Yuanhe Shu <xiangzao@linux.alibaba.com>,
+	Vidya Sagar <vidyas@nvidia.com>, Hans Zhang <18255117159@163.com>,
+	Miles Krause <mileskrause5200@gmail.com>,
+	Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] PCI/MSI: Allow opt-in domain teardown for pSeries
+ RTAS
+Message-ID: <20261206231136.GA1287832@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,240 +79,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206161608.55780-1-zhaogongyi@bytedance.com>
+In-Reply-To: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
 
-On Mon, Dec 07, 2026 at 12:16:08AM +0800, Zhao Gongyi wrote:
-> Concurrent unlocks on the same file can both pass the zero check and
-> underflow a resource counter. On close, vga_arb_release() can then loop
-> over the inflated count with interrupts disabled. Syzkaller reported an
-> RCU stall in this loop:
+On Fri, Dec 04, 2026 at 10:11:42PM +0530, Narayana Murty N wrote:
+> PCI per-device MSI domains normally remain in place after their
+> MSI/MSI-X vectors are freed. This allows a later allocation to reuse
+> the domain, but can leave firmware-managed MSI state out of sync with
+> the device when the vectors are disabled and re-enabled across a reset
+> or reconfiguration.
+> 
+> Commit daaa574aba6f ("powerpc/pseries/msi: Switch to
+> msi_create_parent_irq_domain()") moved pSeries RTAS MSI release from
+> the legacy msi_post_free() callback to the per-device domain's
+> msi_ops->msi_teardown() callback. Freeing the vectors does not normally
+> destroy that domain. Consequently, neither the firmware teardown nor a
+> subsequent msi_ops->msi_prepare() is guaranteed to run across complete
+> vector disable/re-enable cycles while the device remains present.
+> 
+> This series adds a PCI-specific, opt-in domain teardown policy and
+> enables it for pSeries. For providers that request it, the domain is
+> removed after normal MSI/MSI-X disable and on terminal allocation
+> failure, so subsequent allocation creates a new domain and re-runs
+> firmware preparation. The domain is retained during internal retry with
+> fewer vectors attempts. Providers that do not opt in retain the
+> existing behavior.
+> 
+> The issue was investigated while debugging missing MSI-X delivery,
+> NVMe timeouts and subsequent EEH recovery in a pSeries guest with
+> a physical NVMe device assigned through VFIO. With the series applied,
+> testing on Linux 7.4.0-rc5+ in QEMU/KVM pSeries using direct KVM MSI-X
+> completed NVMe initialization and an XFS filesystem mount. The QEMU
+> MSI-X shadow changes used during these tests were held in the test
+> configuration; the result should not be interpreted as an isolated
+> kernel-only A/B comparison.
+> 
+> The first patch provides the opt-in PCI/MSI infrastructure. The second
+> selects it for pSeries to match the RTAS resource lifetime to the MSI
+> vector lifetime.
+> 
+> 
+> Narayana Murty N (2):
+>   PCI/MSI: Allow opt-in teardown of per-device MSI domains
+>   powerpc/pseries/msi: Release RTAS MSI state on vector disable
+> 
+>  arch/powerpc/platforms/pseries/msi.c |  3 +-
+>  drivers/pci/msi/api.c                |  2 ++
+>  drivers/pci/msi/irqdomain.c          |  7 +++++
+>  drivers/pci/msi/msi.c                | 36 ++++++++++++++++-------
+>  drivers/pci/msi/msi.h                |  1 +
+>  include/linux/msi.h                  |  4 +++
+>  kernel/irq/msi.c                     | 43 ++++++++++++++++++++++++++--
+>  7 files changed, 82 insertions(+), 14 deletions(-)
 
-I think this underflow is on "io_cnt" or "mem_cnt" in vga_arb_write(),
-right?  Comments there refer to "client"; would it be accurate to use
-the following for the first sentence above as an aid to reviewers?
-
-  In vga_arb_write(), concurrent 'unlock' on the same client can both
-  pass the zero check and underflow io_cnt or mem_cnt. 
-
->   __sanitizer_cov_trace_pc+0xc/0x70
->   vga_arb_release+0x1a2/0x330
-> 
-> Use priv->lock to serialize counter updates, including the zero checks
-> and decrements in unlock. Drop vga_user_lock after unlinking the file,
-> since final release has exclusive access to its counters.
-> 
-> Initialize the card slot and publish priv->target under the same lock
-> so slot initialization cannot race with counter updates. Keep the old
-> target if the card table is full. In unlock, read the target and find
-> its slot in the same critical section as the counter update. Take a
-> target snapshot under priv->lock for read, lock, trylock and decodes.
-> Keep the VGA arbiter calls outside the per-file lock.
-> 
-> Fixes: deb2d2ecd43d ("PCI/GPU: implement VGA arbitration on Linux")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
-> ---
-> Changes in v2:
-> - Register the card slot under priv->lock before publishing the target.
-> - Use priv->lock for target snapshots and the unlock slot lookup.
-> 
-> v1: https://lore.kernel.org/r/20261205131649.84007-1-zhaogongyi@bytedance.com
-> v1 review: https://lore.kernel.org/r/sashiko-outbox-251576@kernel.org
-> 
-> Testing on fe6ff8d5d675: the RCU stall was observed in 4/4 baseline runs
-> and 0/4 runs with v2.
-> 
->  drivers/pci/vgaarb.c | 47 ++++++++++++++++++++++++++++++++++----------
->  1 file changed, 37 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
-> index 3e58b2c05c8546cacc00ba8b881f625c195e0c83..b2beba560fe1a52cad1ce551037c2ebd12013212 100644
-> --- a/drivers/pci/vgaarb.c
-> +++ b/drivers/pci/vgaarb.c
-> @@ -1085,11 +1085,14 @@ static ssize_t vga_arb_read(struct file *file, char __user *buf,
->  	if (lbuf == NULL)
->  		return -ENOMEM;
->  
-> +	/* Snapshot the target before taking vga_lock. */
-> +	spin_lock_irqsave(&priv->lock, flags);
-> +	pdev = priv->target;
-> +	spin_unlock_irqrestore(&priv->lock, flags);
-> +
->  	/* Protect vga_list */
->  	spin_lock_irqsave(&vga_lock, flags);
->  
-> -	/* If we are targeting the default, use it */
-> -	pdev = priv->target;
->  	if (pdev == NULL || pdev == PCI_INVALID_CARD) {
->  		spin_unlock_irqrestore(&vga_lock, flags);
->  		len = sprintf(lbuf, "invalid");
-> @@ -1140,6 +1143,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  	struct vga_arb_private *priv = file->private_data;
->  	struct vga_arb_user_card *uc = NULL;
->  	struct pci_dev *pdev;
-> +	unsigned long flags;
->  
->  	unsigned int io_state;
->  
-> @@ -1172,8 +1176,11 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			goto done;
->  		}
->  
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		pdev = priv->target;
-> -		if (priv->target == NULL) {
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		if (!pdev) {
->  			ret_val = -ENODEV;
->  			goto done;
->  		}
-> @@ -1185,6 +1192,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  		}
->  
->  		/* Update the client's locks lists */
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		for (i = 0; i < MAX_USER_CARDS; i++) {
->  			if (priv->cards[i].pdev == pdev) {
->  				if (io_state & VGA_RSRC_LEGACY_IO)
-> @@ -1194,6 +1202,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  				break;
->  			}
->  		}
-> +		spin_unlock_irqrestore(&priv->lock, flags);
->  
->  		ret_val = count;
->  		goto done;
-> @@ -1219,8 +1228,10 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			  */
->  		}
->  
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		pdev = priv->target;
-> -		if (priv->target == NULL) {
-> +		if (!pdev) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = -ENODEV;
->  			goto done;
->  		}
-> @@ -1230,26 +1241,30 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  		}
->  
->  		if (!uc) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = -EINVAL;
->  			goto done;
->  		}
->  
->  		if (io_state & VGA_RSRC_LEGACY_IO && uc->io_cnt == 0) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = -EINVAL;
->  			goto done;
->  		}
->  
->  		if (io_state & VGA_RSRC_LEGACY_MEM && uc->mem_cnt == 0) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = -EINVAL;
->  			goto done;
->  		}
->  
-> -		vga_put(pdev, io_state);
-> -
->  		if (io_state & VGA_RSRC_LEGACY_IO)
->  			uc->io_cnt--;
->  		if (io_state & VGA_RSRC_LEGACY_MEM)
->  			uc->mem_cnt--;
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		vga_put(pdev, io_state);
->  
->  		ret_val = count;
->  		goto done;
-> @@ -1270,14 +1285,18 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  		   }
->  		 */
->  
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		pdev = priv->target;
-> -		if (priv->target == NULL) {
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		if (!pdev) {
->  			ret_val = -ENODEV;
->  			goto done;
->  		}
->  
->  		if (vga_tryget(pdev, io_state)) {
->  			/* Update the client's locks lists... */
-> +			spin_lock_irqsave(&priv->lock, flags);
->  			for (i = 0; i < MAX_USER_CARDS; i++) {
->  				if (priv->cards[i].pdev == pdev) {
->  					if (io_state & VGA_RSRC_LEGACY_IO)
-> @@ -1287,6 +1306,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  					break;
->  				}
->  			}
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			ret_val = count;
->  			goto done;
->  		} else {
-> @@ -1336,7 +1356,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			goto done;
->  		}
->  
-> -		priv->target = pdev;
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		for (i = 0; i < MAX_USER_CARDS; i++) {
->  			if (priv->cards[i].pdev == pdev)
->  				break;
-> @@ -1348,6 +1368,7 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			}
->  		}
->  		if (i == MAX_USER_CARDS) {
-> +			spin_unlock_irqrestore(&priv->lock, flags);
->  			vgaarb_dbg(&pdev->dev, "maximum user cards (%d) number reached, ignoring this one!\n",
->  				MAX_USER_CARDS);
->  			pci_dev_put(pdev);
-> @@ -1355,6 +1376,8 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			ret_val =  -ENOMEM;
->  			goto done;
->  		}
-> +		priv->target = pdev;
-> +		spin_unlock_irqrestore(&priv->lock, flags);
->  
->  		ret_val = count;
->  		pci_dev_put(pdev);
-> @@ -1370,8 +1393,11 @@ static ssize_t vga_arb_write(struct file *file, const char __user *buf,
->  			ret_val = -EPROTO;
->  			goto done;
->  		}
-> +		spin_lock_irqsave(&priv->lock, flags);
->  		pdev = priv->target;
-> -		if (priv->target == NULL) {
-> +		spin_unlock_irqrestore(&priv->lock, flags);
-> +
-> +		if (!pdev) {
->  			ret_val = -ENODEV;
->  			goto done;
->  		}
-> @@ -1432,6 +1458,8 @@ static int vga_arb_release(struct inode *inode, struct file *file)
->  
->  	spin_lock_irqsave(&vga_user_lock, flags);
->  	list_del(&priv->list);
-> +	spin_unlock_irqrestore(&vga_user_lock, flags);
-> +
->  	for (i = 0; i < MAX_USER_CARDS; i++) {
->  		uc = &priv->cards[i];
->  		if (uc->pdev == NULL)
-> @@ -1443,7 +1471,6 @@ static int vga_arb_release(struct inode *inode, struct file *file)
->  		while (uc->mem_cnt--)
->  			vga_put(uc->pdev, VGA_RSRC_LEGACY_MEM);
->  	}
-> -	spin_unlock_irqrestore(&vga_user_lock, flags);
->  
->  	kfree(priv);
->  
-> 
-> base-commit: 85a0cf7926b9e6883cbc515b8b5f77090d3b1889
-> -- 
-> 2.39.5 (Apple Git-154)
+Thomas, let me know if you want me to take this (after your
+review/ack).  Otherwise I assume you'll deal with it.
