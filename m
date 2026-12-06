@@ -1,68 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796557233;
-	b=5UFx+gqWoOx4Ck+6x3HBv92YX81R8nB4bs2L00JOWYOFENg9jld0WKalNICss6AmfSjC
-	 x4LhYizWKNVqWK/Konmo8h7r3XSW/CUikyPemgThqwESJsZqp8VkGqX/eKuZa07VZ80sY
-	 4/g3IJ2KKqqhjP633c0bzDpbtpJf4xEacm1sKAr4H01oF9DvrJxoMn1IX5eoo5pF9Hcuj
-	 JJIfv8DlUWH5CEHAeu2eCv2vuT52xgGb9WMOYlj/H82zAlOxZ52KjCEikNbdLx7mfq9pW
-	 qWvj+A4mR6ohfN587r2Nnmz4qXjiLe4IHrxppTZJgEjDZfeAj3HC5KqY0qjmdrJcCtg==
+	t=1796560572;
+	b=qdXZl9HtJsb3aj37x3FYRVHdT2Zm1wlZB3J8xUU88DB42iDZmSR7NqJH5w7vF9m/udYO
+	 Tso2Gr8au+cZd3VWqmrrEhmW7ztO73+2V/C93XdNVYvHRZGeaS0M+tDcABtIz8wWMIkk5
+	 SHHsuVw2uxkWI5Vyx1xjquzwGEjesJqe3/NvQqECdfQ7z5A87xWLuTMJY1l+/uRgoooVx
+	 9ZFss0GbzffXsJueFsOCQW18FJ+DTrRb5+BiX9nA41c4ct6hecc/Q0hrMCW/tasKiqqWx
+	 LA2tpE2ptQSfNy1JL8ukUfY7b7zbMzEapQe1zZlfx3iFLogqhoghgXndjxqQ+bmjkkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796557233;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XiWuagX0WuZLpnk92PhYRrN38pcaY0leP4evGn53wFg=;
-	b=ifTJOeO2HJV2ks3inulk96Z9DvaH7okzcY8m9Lw7vnC6BIJpVZRQRcGfOTT2jt0BPR/a
-	 5NaIBBRfgNHqOLc28Y5VrvsvgHaDTD5mAHiKxmqgWMYd3G+x6uBAY5/bab/BZ8PhdEMoO
-	 jT+fKBGgpOiLCwc2dzpjNyC58asy9u4mWk5lMHNgoWwM5NtQ8O1CsSm8sGFJol9CNf+Ar
-	 R7xRNZH2alEbgzoOC5fx2sw66jY19dbpE92xq0NhRL6uidSTxAV9EhsSF3Xh+K21F3gMd
-	 KCcNrB6WtEKjf44QRBkBoyJVZXLXMh3rKkQsiOG3SuXgVsb6LldDrcU296vHKmQgcuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560572;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
+	b=VSct8t6K/952srpuGpRnbAFHezXvJzsKvfiqehhjsbi4n0yr/r1Zaf81D73RAzw4HRwl
+	 dEsCMFtQW80wpSdYzpow2pFxi5Xjv6NJSuyTk2pI/qNWhzYXVXjpqaEhaTa6fdpNoEL0J
+	 P6awPunDViichxWHRNNBgwNHCO2arO6kk05Pi7qanJRoLvkmRQBvPaWwc9Y1jVQIOLrRP
+	 ueJU7JOEmbYnIeOWvndXWaHvQ9dOKduG0Qr4xRDmB6gqwYq14IhSd+Nv3xOblk+jOs6c/
+	 frWgmVZ3NeOseUjGVKO8husmiVyW7KabN3nDuaOczqhXS2SDJv30qD7lqW86yCVNLrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043B9606A31F;
-	Sun,  6 Dec 2026 11:40:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 043B9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 6E0E578C9;
-	Sun, 06 Dec 2026 12:40:23 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 5573260208B4; Sun,  6 Dec 2026 12:40:23 +0100 (CET)
-Date: Sun, 6 Dec 2026 12:40:23 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Alexander Graf <graf@amazon.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5536B606A33A;
+	Sun,  6 Dec 2026 12:36:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FCBB1F00A17;
+	Sun,  6 Dec 2026 12:36:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796560572;
+	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=waxDaA0D1n74FNUCl1gBXCrfWuf09t23ckpt75sBaZmy1+EE2Z63qzxSYwLRSybNm
+	 AfU5X0I63z5sE1ai+veby/XzP7ZFHuWds4ljNUWfOISh2CeNRaO2ns7hk1MNgBgWJ0
+	 HSmge/V3zy2eXvHaN1HKHkbk7N41JpL2dmT+Duz4=
+Date: Sun, 6 Dec 2026 21:36:07 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 08/17] PCI/AER: Save AER state in the saved capability
- store
-Message-ID: <axVJp-ZdbKErCpdd@wunner.de>
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-9-dmatlack@google.com>
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <2026120645-lash-matchbox-0008@gregkh>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <2026120528-unsigned-carnage-fa75@gregkh>
+ <20261205065417.GC31440@unreal>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -72,55 +100,69 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261106004218.604799-9-dmatlack@google.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205065417.GC31440@unreal>
 
-On Fri, Nov 06, 2026 at 12:42:09AM +0000, David Matlack wrote:
->  void pci_restore_aer_state(struct pci_dev *dev)
->  {
-> -	int aer = dev->aer_cap;
-> -	struct pci_cap_saved_state *save_state;
-> -	u32 *cap;
-> +	unsigned int i;
->  
-> -	if (!aer)
-> +	if (!dev->aer_cap)
->  		return;
->  
-> -	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
-> -	if (!save_state)
-> -		return;
-> +	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-> +		pci_restore_cap_dword(dev, dev->aer_cap + aer_saved_regs[i]);
-> +}
+On Sat, Dec 05, 2026 at 08:54:17AM +0200, Leon Romanovsky wrote:
+> On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
+> > On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> > > Device trust policies need to precede driver setup, including manual
+> > > attachment, so userspace can authorize devices before they operate.
+> > > 
+> > > This series introduces device trust policy, authorization, and lifetime
+> > > commitment. Authorization does not reconfigure ATS capabilities or replace
+> > > IOMMU domains selected during discovery and further ATS and IOMMU integration
+> > > will follow in a separate series.
+> > > 
+> > > The table below tries to summarize the possible kernel command line
+> > > options and system behavior after that:
+> > 
+> > <snip>
+> > 
+> > As many/most of these patches (or at least the start of the series),
+> > deal with USB locking issues, let me go take those patches now, through
+> > the USB tree, so that you can build on top of them for later releases.
+> > That way we can get this work into 7.5-rc1 and then we can go and argue
+> > policy and naming and the like for the rest of the series, and you
+> > aren't having to juggle USB stuff around.
+> > 
+> > Sound good?  I can make you a named/tagged branch for this as well
+> > (which I probably should anyway...)
+> 
+> Sounds good. I'll need a named branch so I can rebase the series and resend it
+> before then. We are still at v7.4-rc5, with approximately four weeks until
+> v7.5-rc1. I'm sure we'll receive comments by then.
+> 
+> It would be great if you could take patches 1 through 20, excluding patch 19:
+>       wifi: mac80211_hwsim: lock device for manual driver binding
+>       Bluetooth: btusb: Fix MediaTek ISO claim locking
+>       USB: Lock interfaces during manual driver binding
+>       USB: serial: Register USB drivers with their owning module
+>       USB: Reject claims of DT-disabled interfaces
+>       USB: Reject usbfs connect requests for unregistered interfaces
+>       USB: Release interface claims according to binding state
+>       USB: Reject claims after interface registration failure
+>       ALSA: usb-audio: Release interface claims when probe fails
+>       USB: Pin modules for unregistered interface claims
+>       USB: Add helpers to release unpublished interface claims
+>       USB: Unwind interface claims after registration or binding failure
+>       PNP: Attach card devices through the driver core
+>       cdx: Propagate DMA configuration errors
+>       driver core: Report deferred probes through sysfs drivers_probe
+>       driver core: Add a compatibility API for manual driver attachment
+>       Input: gameport - use the compatibility driver attachment API
+>       Input: serio - use the compatibility driver attachment API
+>       USB: Drain usbfs when a device is unregistered
+> 
+> Note that patch 19 is excluded from this list. I’ll need to send it separately
+> to trigger netdev CI, as PHY has many corner cases:
+>       net: phy: Use the compatibility driver attachment API
+> 
+> If it helps, I can prepare a proper PR for you.
 
-I'd keep the local "aer" variable, both here and in pci_save_aer_state(),
-it makes the diff smaller and easier to review and avoids multiple
-dereferences of dev->aer_cap (unless the compiler avoids that
-automatically).
+A proper emailed set of patches would be great, saves me from having to
+hack up just the ones to apply here, thanks!
 
-> +static void pci_reserve_aer_state(struct pci_dev *dev)
-> +{
-> +	unsigned int i;
-> +	int rc;
-> +
-> +	for (i = 0; i < aer_nr_saved_regs(dev); i++) {
-> +		unsigned int off = dev->aer_cap + aer_saved_regs[i];
-> +
-> +		rc = pci_reserve_saved_cap(dev, off, sizeof(u32));
-> +		if (rc) {
-> +			pci_err(dev, "unable to reserve AER save state (%pe)\n",
-> +				ERR_PTR(rc));
-> +			return;
-> +		}
-> +	}
->  }
-
-Same comment as before, the error message seems gratuitous because
-either a WARN splat is emitted by pci_reserve_saved_cap() or it's
-supposed to fail quietly per the code comment in pci_reserve_saved_cap().
-
-Thanks,
-
-Lukas
+greg k-h
