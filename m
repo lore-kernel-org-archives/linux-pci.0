@@ -1,68 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796596057;
-	b=IC6gAO3uL06fcTKx/5nGhOJz3ziU5wN5/EZStpJxs5sE83vHpfgsqL8PTLv2qteSuWMQ
-	 xLklcDGvLL8t/LP9uXTIUy47H34cIPg+NndNf5Jkc/b4Pony9yZ5/dXOksE4skR+1XW6w
-	 H1Y0Yq6nvX+GocYIej8EOgdMk/zotnkg5MgcESiZc51QpLxyuprGInlaBoRinyj3z2Phu
-	 CWOkEwlv1g1X7Cqc1IvQGeO06kbiDkDO7FRwaAhDrM/zwOsAqMC1OT1cq+1f4doA0wjgh
-	 560MGOwVpBTfHgT/nQwwSvJ66Q+jzMlnRtklLfci8e0XhOhUn3zmILzNEUUTPw1/jtg==
+	t=1796596579;
+	b=RyL140hOBzgHmGGdPQMMrakmJgBY7SoLzUAlorx8TPxPWHtwZt5ks7ff01kM8ZHm5wrj
+	 3N5dz4Nba1hxDS1HWR8TLzzGGTBki4sXb79c3m0gzrJAqt1NuVT0iT9gSpsWkCAN6Umb3
+	 2Hy4uQ6lPCTjmG4xDlgtKquMo/FCa7TzUw2ahD/T4Au4Ma7Z3xdSQDDiitp0vlilzSXJX
+	 RJ7OZuoTDF2hNWPg8DQdECVnDDCdr7Nd3gnzUO5YiU5oQl+kBDdtN06yQcJcr0lFHgyaO
+	 IsF9qIihjxxFNAgF+dIt3MCyySdxtwGDEQyJ2oqxack7T6+hi2oCUtCWxH+I8AjY+eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596057;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=P7S0U1edkvCacofeEnlYgM0huWVlEbehBqmuQ+YIumo=;
-	b=4KN/4LHfUoYwOLWzB8dEUe+FOw2gNsfRZ0vH0FE0vorLKUH8FPXsAu8IjHlbdBZzy63Z
-	 FbvP7mT5wcickKazKUuJxPXccTNQAjoJVqgoqr/KARUeLqzyg0uG1VO/+4q1aTAoDWhEx
-	 Y9GLw39P4zNDCWKMmd/TddHDVqao0apMhARAXQgaFPfboBQDETXa645S8OG9oyZ1LE4Pi
-	 WnFvQdSxUtwtHK9D6z7gidpKPsmN2rLTQzkdg3POfssmsG1sCWP0pbvntOfDJANXvnVvk
-	 nLQMXpsav7owmUjMQntuggh5oc36KIXlzYTl+Rq2YvESiLNcIHQoB10Vvo9EGQls8JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596579;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FGFE/YohC863fafislrbhnFI/GBCaWX5bOiPHm5ogpI=;
+	b=PM8nMVKOtowNleJEqvpmIsh6ocgRmcxcG/D2fo+UbuPxgxHMV9ArHgeYws0t/HjmgoDs
+	 a8IzSwdbucZrbnE9UVbDDPCRE4mdLUoqw5AfDTvvdrpary8bfYZKOeglCWPfVhryEXuTq
+	 PYtmws10PszH8kzKZd+X3n/JBsL3zGt4I7cNypPq1hH9V6X8WI41uXiZq+/fQyrRxvH7g
+	 GyUUcDCKtHugtHJG66J+laxQM/0UJ+W47csJfucCtpNcR17OXGhHC+8vYoWvIf4936eoG
+	 HKfb1Gc8r3AHURQKP8QJ9IYxrhtPc3DU9jMLeNy/TkY44jck/mH9Bv8Q2T3sqtROGzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJWZIlws;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTloPzDM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C191606A322;
-	Sun,  6 Dec 2026 22:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719F3606A330;
+	Sun,  6 Dec 2026 22:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJWZIlws
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EFE1F00A10;
-	Sun,  6 Dec 2026 22:27:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTloPzDM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C8E1F00A10;
+	Sun,  6 Dec 2026 22:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596057;
-	bh=P7S0U1edkvCacofeEnlYgM0huWVlEbehBqmuQ+YIumo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eJWZIlws3TqeLKfXdTf6pJJXONCswGoIptMUpBYOI+Ey18kIk31aCbTDoo+ny2LFD
-	 8hKKDMHmR9gtvlcQPzBK9Jd4k8+xeTZlutJqogFIc0hRLhqyXVX1j/f3tJJrzrFpNj
-	 vl2sdlVs4A7n+rDtCu8gwTRlyMcGB51NCEQfrPuI8lzyGZfbDjNofSv/9T5GMzO4/n
-	 DBzPtYY4/xZ96pCWcd63HE3FJM7pK3LAejUddQYC2sBy7J7oQn2mOY7plOymPR8R2a
-	 deMs0uFTmOjezJKFcIxOXw0KF34M7EudzgUBm41Bt/uflpeGkF7dnzbSBwgas4bfD3
-	 Jt56mMA4yYp5A==
-From: Niklas Cassel <cassel@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Koichiro Den <den@valinux.co.jp>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org,
-	Niklas Cassel <cassel@kernel.org>
-Subject: [PATCH 5/5] arm64: dts: rockchip: Set refclk-mode in the ROCK 5B PCIe overlays
-Date: Sun,  6 Dec 2026 23:26:12 +0100
-Message-ID: <20261206222606.2922399-12-cassel@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206222606.2922399-7-cassel@kernel.org>
-References: <20261206222606.2922399-7-cassel@kernel.org>
+	s=k20260515; t=1796596579;
+	bh=FGFE/YohC863fafislrbhnFI/GBCaWX5bOiPHm5ogpI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=fTloPzDM52xOtse+JR0sxNFJ3YfrI7Wtw0oDz2ioTLDoTvkb0Qt8paxp+M9vifb4h
+	 A7PVLwz2DBnbGaN3MLV5507OKiC7zv21mMvmLT38izn9JlpgboXuDKdCyIeCEWLVjF
+	 /ZRuwbSLaWT3T4iEaPINkpKfjoDVgKfGJcE8n4+zAA/Voz+WH07fn5+rS0UoGHJhvC
+	 NSlfX4Qe6gNcLsSloCMNdnEbLLwouVnnikja2z+a12s3VFcJXBZct7ffSbjPwZWofv
+	 EgMP8Pf2WTE1IkHuwrWbE0Xz2J/yZkK7HsMMrAqs4YqSOsWzwXPryh1YLQTO7S8qaw
+	 D3wnkFPNT5v5Q==
+Date: Sun, 6 Dec 2026 16:36:17 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Maciej Grochowski <Maciej.Grochowski@sony.com>,
+	Geramy Loveless <gloveless@jqluv.com>,
+	Eric Auger <eauger@redhat.com>,
+	Alexey Fomenko <alexey.fomenko@intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kw@linux.com>,
+	Mesih Kilinc <Mesih.Kilinc@sony.com>,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v5 00/14] PCI: Resource placement algorithm fixes
+Message-ID: <20261206223617.GA1279306@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -72,48 +64,35 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1506; i=cassel@kernel.org; h=from:subject; bh=p692mn8fg37wc1L48BGREnugnN0yUkTuJHcp4NC0zKU=; b=owGbwMvMwCV2MsVw8cxjvkWMp9WSGLJFH/xXXiqjaDt545zJK89cmndCaZPs+fWmi7bJXf517 mCksORJqY5SFgYxLgZZMUUW3x8u+4u73accV7xjAzOHlQlkCAMXpwBMpGgpI8OCPc6HV/wwaVEI 9tk13Z9tv4AFQ1tEpuL8+Zb+bDyzvC8w/C+eV3B1bom+g2jmj3WdCQnH3vryzLnQKyyQ9VJdTC/ KggEA
-X-Developer-Key: i=cassel@kernel.org; a=openpgp; fpr=5ADE635C0E631CBBD5BE065A352FE6582ED9B5DA
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <47e6cb2d-f84c-4aef-b658-7dac5e046434@kernel.org>
 
-Both overlays configure the PCIe3_4L controller for SRNS, but only for
-the PHY, using the vendor specific rockchip,rx-common-refclk-mode
-property. Also describe the Link with the generic refclk-mode property,
-so that e.g. the Slot Clock Configuration bit gets cleared.
+On Tue, Nov 10, 2026 at 02:06:30PM -0600, Mario Limonciello wrote:
+> > 
+> > The regression is the same genoa iomem blackhole we discussed in the v3
+> > thread:
+> > 
+> > https://lore.kernel.org/linux-pci/20261013130948.6231-9-ilpo.jarvinen@linux.intel.com
 
-Keep rockchip,rx-common-refclk-mode until the PHY driver can derive the
-receiver mode from refclk-mode.
+I don't think the genoa_iomem_black_hole() approach in that patch is
+viable because the problem of hidden non-PCI enumerable devices that
+consume PCI address space is generic and machines will have different
+devices there that BIOS knows about but doesn't want the OS to use.
 
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
----
- arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso   | 1 +
- arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso | 4 ++++
- 2 files changed, 5 insertions(+)
+> > There were multiple possible possible ways to quirk this and it comes down
+> > to which one you (Bjorn) prefer. I just left my quirk patch out of these
+> > v4 and v5 series because it seemed the least likely to be the one taken.
+> > 
+> > If you want me to test a specific quirk approach on the affected system,
+> > just let me know. I already did test reverting your change that freed the
+> > e820 reserved regions for iomem use and that did prevent the regression.
+> 
+> Yeah with any luck our best bet for everyone is reverting commit
+> 07eab0901ede ("efi/x86: Remove EfiMemoryMappedIO from E820 map").
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
-index f229cb49da68..8e3df994a40c 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
-@@ -20,6 +20,7 @@ &pcie3x4 {
- };
- 
- &pcie3x4_ep {
-+	refclk-mode = "srns";
- 	vpcie3v3-supply = <&vcc3v3_pcie30>;
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
-index 1a0f1af65c43..f2a82a323322 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
-@@ -14,3 +14,7 @@
- &pcie30phy {
- 	rockchip,rx-common-refclk-mode = <0 0 0 0>;
- };
-+
-+&pcie3x4 {
-+	refclk-mode = "srns";
-+};
--- 
-2.56.1
+If we can revert 07eab0901ede (while solving that issue in some other
+way), I would love it.  07eab0901ede was always a gross hack because I
+couldn't think of a better way to solve it in a semi-generic way.
 
+Bjorn
