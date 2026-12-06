@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585934;
-	b=Ms/OvVPVWX4wGCEuiESbx7wFMM/WZVLTPgMl8Y1PnaAdqLeWllVUU7kcoEbqSQoJzRwx
-	 FGSGA0KEJtRQfCtMRfLyqf64RAE6uCvagFxImFNIZd8Xu1aQCG/vcYwl2p1ya5OEsgfhR
-	 hP+uPxctSH8ohmfAOAiWGbk6lJRlLCEgqfYHGC2jMCDZ3Peyrhgfb7oHLR8b1hBzU9pgM
-	 pf3tFOwfMIfYUidzFoN35ulZ6wJ1BRh7BAKX1oovQMSDyHfui2zuNqtzPEe0m1Xl/FDz1
-	 Rl84gw82JSz7DVKFQJw4ctWFqmsR5LsMWTxllxqA0FnEdAsPxa1Cyhlk3+sy1O1SuIg==
+	t=1796593873;
+	b=Hco5HGq265aDXkB3Vh/qOlZF7xcv8VcxIEktNc8fGV5NfRMg4O3A+reefxuTIbRPz9wm
+	 HA6EYq2W/hXunkd42PGxpoAFJoMKS+/9lf0DdxoKeePcTYZeL3T1a5r9TM5wLwF/6ccoG
+	 xZF04+IaBZUMMme8qkoQelx9QbK9WaqUtbmkLkMDWK0SDVnpVEWQyKgsyDvOUREi1ZMOa
+	 ISBIdlagWFERHSAaSTlRtd5NGt5eSHryedU29eUwNruw53thdR/scRrDaemt0tGGIw5N/
+	 TxtQC+FMla4hj71i5toe1+v0dXJ6Vt4djf/jKagI1yQsHKg+/uxdZvBhcmWQ4iKdDZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585934;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xWr1RB40JIwZVpOJiS+vB7pqs3wmlpULasqHQXr/RPU=;
-	b=zKyn0G6TTW0rO/eIB4a2EXOP+CpPp0OlRkpuZYiWu1a6V3BvrOjK1RpRDrOWfJLQPe03
-	 QR7KB/sMwhAYDLPdoiZEdjRN4SXiLNuNEKyoWLcm9dCStAVFZLv7zxGpxKmIJo22oNRzl
-	 Yayyejh/hpSy4vCFBTYn6NZ/MVIuFNVxNLdelROlhJJZbzc27E/SlXvUEGZ4AFTKIxmKi
-	 wNo4t0zlalbWCCleYIlsRraB7watajD1H5w0aS8XE96num0OxffHE0tv8H+6jRaKP7us0
-	 A5+FuVJcSYbykzIUXO1qSTJcxVeyyjtNzTMCYnZGlcfaIk3xDUObuRAmM57jg86bcWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593873;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
+	b=Xa7vaWpow5tW+yWVTQvGvgWPQ8cc1eH/3r+q2tScAX2ubH27glIGuFWOSJGmn9ngCrZE
+	 OOXBXLlWfHPSlYFf7hWFw17eFg5wLoHLJ9CbiHohRh4xNvG8io5i1ysQMVKislRt0NxSx
+	 eOjNh+kNzFzMXYw64ybrGwHwlTaOYsOIj33Jd4g8e6eQRd2e46a4A7jMc2qm87z7DiyRh
+	 fd3DjTNf9v7e+drkRwuhQsi+cDU0/tuvwnOe4Y9KWGs6tt57EzErbUT1wGyE/aoVdTY7k
+	 pAq7DfVKpSoJZvYb2dak2NmnjRz5nMFQqGIYNPLIM2jsupat7okQ6uBUqDZYuwHg7WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gke4vjMV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0C4606A31F
-	for <linux-pci@vger.kernel.org>; Sun,  6 Dec 2026 19:38:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4284606A321;
+	Sun,  6 Dec 2026 21:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gke4vjMV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666D31F0093B;
-	Sun,  6 Dec 2026 19:38:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089551F0093B;
+	Sun,  6 Dec 2026 21:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796585934;
-	bh=xWr1RB40JIwZVpOJiS+vB7pqs3wmlpULasqHQXr/RPU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=gke4vjMV+i0zxDELn6yQbB7zD1a9afGZw6/EQ+RyxV2QL2QWjFcH3mUUuLUJtQtUl
-	 TfRPagp+TxdEh1e33hlZ0x1ULm5SqqCtD/BWhLJs5xovBjk7nc6QXEgz2/QInXNZyZ
-	 cIm2Dj/Atf6RD4qWP/PVC9D/ZUCxPKDVkrWECmrPEdgRLEJQtYq3nwswByducIJ0BW
-	 HNdVB9a+FYJWeT+HsS5DZLFPUdNxOMEgCU1tba1BqcozyttNUfetsqfF2z5bd11Qa/
-	 uiyKPWKA4eDg9pZqY1uoEmyuj3e8NLZVxz+B8S2RmgluqfHLP5UhDDlvX+dwu5u5ZC
-	 29C8uhfQSIYPw==
-Message-ID: <sashiko-outbox-252799@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] pci: Prefer MMCONFIG for all config space accesses
- on x86-64, if available
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Josh Triplett" <josh@joshtriplett.org>, linux-pci@vger.kernel.org
-In-Reply-To: <70e179ed86b4e3068a2ea1e5a5ed93b0dde2c961.1796583540.git.josh@joshtriplett.org>
-References: <70e179ed86b4e3068a2ea1e5a5ed93b0dde2c961.1796583540.git.josh@joshtriplett.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:38:54 +0000
+	s=k20260515; t=1796593873;
+	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=NT9dQON+K0teR8VKXCReZj2VkwyW0CiabAx559P+kHq83fKsVvbEq/gby93Iu3UcQ
+	 X58rC6neRzHWZM5Pih9H+SxGN50rYS6PMk5AqCRKEPWYPrq7mxapnywduwgCi1eamo
+	 eDypQUBqBM6mlxdkg1Qft9WDpUM0IN1otS8+DX0jrBhybswsAszmL2yPmzrzsMiQm3
+	 uYC4oOvkJJG768+iH7DY5RI8xkKHA6iWUEeejArzMNrkF+QcB5kY9Gu+uT+mH6fiPa
+	 EQ1+aoFrNDjrRmmFTs2Uq4Y2QiPLW7g+MZfBDTr52I5Cu0k83kY5CVTUHu1LRpJTTC
+	 BNh+S1344dW0Q==
+Date: Sun, 6 Dec 2026 15:51:11 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	linux-kernel@vger.kernel.org,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alex Dubov <oakad@yahoo.com>,
+	Dominik Brodowski <linux@dominikbrodowski.net>,
+	linux1394-devel@lists.sourceforge.net, linux-mmc@vger.kernel.org,
+	Maxim Levitsky <maximlevitsky@gmail.com>,
+	Sascha Sommer <saschasommer@freenet.de>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH 00/11] PCI/CardBus: Disable properly when CARDBUS=n & fix
+ some issues along the way
+Message-ID: <20261206215111.GA1259962@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,195 +65,83 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261109210714.3862-1-ilpo.jarvinen@linux.intel.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] x86/pci: negative reg offset in raw_pci_write() causes OOB
-  MMCONFIG write
-- [Low] x86/pci: pci_no_prefer_mmconf in .bss shares cacheline with
-  pci_config_lock
-- [Low] Documentation: pci=3Dno_prefer_mmconf tagged [X86] instead of
-  [X86-64]
-- [Low] x86/pci: pci_direct_init() logs type 1 for base access when ECAM
-  is preferred
-- [Low] x86/pci: data race on raw_pci_ext_ops in raw_pci_read() and
-  raw_pci_write()
---
+On Mon, Nov 09, 2026 at 11:07:00PM +0200, Ilpo Järvinen wrote:
+> Hi all,
+>  
+> When CARDBUS=n, there are still leftovers in the bridge setup code that
+> add annoying corner cases by confusing CardBus bridges with normal PCI
+> devices. This series attempts to truly disable CardBus bridges when
+> config asks to do so as it seems the most reasonable way to prevent
+> those corner cases. That is, this series removes ability to select only
+> "partial CardBus support", full support for CardBus remains in kernel
+> and can still be enabled with CONFIG_CARDBUS. The alternative to this
+> would be to sprinkle pci_is_cardbus_bridge() everywhere to work around
+> the corner case is not reasonable given CardBus is quite old and rarely
+> used legacy technology.
+>  
+> Disabling CARDBUS also implies the entire Multi-Function Device is lost
+> because CardBus bridge at Function 0 gates enumeration of the rest of
+> the functions that are not CardBus related (multiple drivers affected).
+> This is intentionally not addressed with Kconfig dependencies; see the
+> changelogs for the rationale. Towards the end, part of the patches are
+> marked as RFC because they might have an impact on existing configs for
+> that reason.
+> 
+> The series first fixes a few issues in PCI core and CardBus integration
+> (4 patches, the first one is totally unrelated to CardBus but CardBus
+> integration will use the same label in a later change). The fixes can
+> be applied on their own if needed. After that, there are some
+> preparatory changes and the main move of CardBus setup into
+> setup-cardbus.c. Finally, the series moves a few CardBus specific
+> quirks and the resource name getter into setup-cardbus.c to keep them
+> out of the other PCI core code.
+> 
+> 
+> Cc: Adrian Hunter <adrian.hunter@intel.com>
+> Cc: Alex Dubov <oakad@yahoo.com>
+> Cc: Dominik Brodowski <linux@dominikbrodowski.net>
+> Cc: linux1394-devel@lists.sourceforge.net
+> Cc: linux-mmc@vger.kernel.org
+> Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
+> Cc: Maxim Levitsky <maximlevitsky@gmail.com>
+> Cc: Sascha Sommer <saschasommer@freenet.de>
+> Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+> Cc: Ulf Hansson <ulfh@kernel.org>
+> 
+> 
+> Ilpo Järvinen (11):
+>   PCI: Free device name when pci_setup_device() fails
+>   PCI: Use Header Type in __pci_bridge_assign_resources()
+>   PCI: Use Header Type to detect CardBus bridges in
+>     pci_resource_alignment()
+>   PCI: Fix off-by-one in CardBus resource names
+>   PCI: Move pci_read_bases() wrapper with BUILD_BUG_ON() to pci.h
+>   mmc: sdricoh_cs: Depend on CARDBUS
+>   pcmcia: yenta_socket: Always select CARDBUS
+>   PCI: Move CardBus device setup to setup-cardbus.c
+>   PCI: Move CardBus legacy mode quirk to setup-cardbus.c
+>   PCI: Move Ricoh RL5C476 MMC quirk to setup-cardbus.c
+>   PCI: Move CardBus resource names to setup-cardbus.c
+> 
+>  drivers/mmc/host/Kconfig    |  2 +-
+>  drivers/pci/pci.c           | 25 +---------
+>  drivers/pci/pci.h           | 23 ++++++++-
+>  drivers/pci/probe.c         | 27 +++++-----
+>  drivers/pci/quirks.c        | 45 -----------------
+>  drivers/pci/setup-bus.c     |  6 +--
+>  drivers/pci/setup-cardbus.c | 99 +++++++++++++++++++++++++++++++++++++
+>  drivers/pci/setup-res.c     |  2 +-
+>  drivers/pcmcia/Kconfig      |  2 +-
+>  9 files changed, 144 insertions(+), 87 deletions(-)
 
-commit 3eef68c44404c9872e368e4ee5ab654a2f3d291c
-Author: Josh Triplett <josh@joshtriplett.org>
-
-pci: Prefer MMCONFIG for all config space accesses on x86-64, if available
-
-This commit prefers MMCONFIG over I/O port accesses for base (<256) PCI
-configuration space accesses on x86-64 when available, while disabling the
-preference on x86-32, AMD K8 systems, pre-2015 BIOSes, or when
-pci=3Dno_prefer_mmconf is passed.
-
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentat=
-ion/admin-guide/kernel-parameters.txt
-> index e75344f4e0cde..7344a7d202d73 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -5084,6 +5084,8 @@ Kernel parameters
->  				disable the use of PCIE advanced error reporting.
->  		nodomains	[PCI] Disable support for multiple PCI
->  				root domains (aka PCI segments, in ACPI-speak).
-> +		no_prefer_mmconf	[X86] Don't prefer use of MMCONFIG for
-> +				base (<256) config space accesses.
->  		nommconf	[X86] Disable use of MMCONFIG for PCI
->  				Configuration
->  		check_enable_amd_mmconf [X86] check for and enable
-
-[Severity: Low]
-Should no_prefer_mmconf be tagged [X86-64] rather than [X86]?
-pci_quirk_no_prefer_mmconf() unconditionally disables MMCONFIG preference on
-CONFIG_X86_32, so the parameter is a no-op on 32-bit x86.
-
-[ ... ]
-
-> diff --git a/arch/x86/pci/common.c b/arch/x86/pci/common.c
-> index 63105b29fbf54..3f3b110fae31f 100644
-> --- a/arch/x86/pci/common.c
-> +++ b/arch/x86/pci/common.c
-> @@ -26,6 +26,9 @@ unsigned int pci_probe =3D PCI_PROBE_BIOS | PCI_PROBE_C=
-ONF1 | PCI_PROBE_CONF2 |
-> =20
->  static int pci_bf_sort;
->  int pci_routeirq;
-> +#ifdef CONFIG_PCI_MMCONFIG
-> +static int pci_no_prefer_mmconf;
-> +#endif
->  int noioapicquirk;
->  #ifdef CONFIG_X86_REROUTE_FOR_BROKEN_BOOT_IRQS
->  int noioapicreroute =3D 0;
-
-[Severity: Low]
-Can pci_no_prefer_mmconf share a cacheline with pci_config_lock in .bss?
-
-pci_no_prefer_mmconf is read on every raw_pci_read() and raw_pci_write()
-call, while pci_config_lock in the same file is dirtied on every conf1,
-conf2, or pcbios access.  Annotating pci_no_prefer_mmconf with
-__ro_after_init (or __read_mostly, like raw_pci_ops and raw_pci_ext_ops)
-would isolate it from pci_config_lock.
-
-> @@ -40,9 +43,20 @@ const struct pci_raw_ops *__read_mostly raw_pci_ext_op=
-s;
->  int raw_pci_read(unsigned int domain, unsigned int bus, unsigned int dev=
-fn,
->  						int reg, int len, u32 *val)
->  {
-> +	bool tried_mmconf =3D false;
-> +
-> +#ifdef CONFIG_PCI_MMCONFIG
-> +	if (!pci_no_prefer_mmconf && raw_pci_ext_ops =3D=3D &pci_mmcfg) {
-> +		int ret =3D raw_pci_ext_ops->read(domain, bus, devfn, reg, len, val);
-> +
-> +		if (ret !=3D -EINVAL)
-> +			return ret;
-> +		tried_mmconf =3D true;
-> +	}
-> +#endif
->  	if (domain =3D=3D 0 && reg < 256 && raw_pci_ops)
->  		return raw_pci_ops->read(domain, bus, devfn, reg, len, val);
-> -	if (raw_pci_ext_ops)
-> +	if (!tried_mmconf && raw_pci_ext_ops)
->  		return raw_pci_ext_ops->read(domain, bus, devfn, reg, len, val);
->  	return -EINVAL;
->  }
-
-[Severity: Low]
-Is there a data race on raw_pci_ext_ops in raw_pci_read() and
-raw_pci_write()?
-
-On x86, PCI_LOCKLESS_CONFIG is always enabled, so domain 0 base (<256)
-config accesses now read raw_pci_ext_ops without any lock.  On a system
-booted without MCFG, ACPI PCI host bridge hotplug with _CBA can update
-raw_pci_ext_ops concurrently:
-
-CPU0                                CPU1
-raw_pci_read()                      acpi_pci_root_add()
-  raw_pci_ext_ops =3D=3D &pci_mmcfg       ...
-                                      setup_mcfg_map()
-                                        raw_pci_ext_ops =3D &pci_mmcfg <-- =
-race
-
-This triggers a KCSAN data race splat.  Loading raw_pci_ext_ops once with
-READ_ONCE() in raw_pci_read() and raw_pci_write() and pairing it with
-WRITE_ONCE() in setup_mcfg_map() would close the race.
-
-> @@ -50,9 +64,20 @@ int raw_pci_read(unsigned int domain, unsigned int bus=
-, unsigned int devfn,
->  int raw_pci_write(unsigned int domain, unsigned int bus, unsigned int de=
-vfn,
->  						int reg, int len, u32 val)
->  {
-> +	bool tried_mmconf =3D false;
-> +
-> +#ifdef CONFIG_PCI_MMCONFIG
-> +	if (!pci_no_prefer_mmconf && raw_pci_ext_ops =3D=3D &pci_mmcfg) {
-> +		int ret =3D raw_pci_ext_ops->write(domain, bus, devfn, reg, len, val);
-> +
-> +		if (ret !=3D -EINVAL)
-> +			return ret;
-> +		tried_mmconf =3D true;
-> +	}
-> +#endif
->  	if (domain =3D=3D 0 && reg < 256 && raw_pci_ops)
->  		return raw_pci_ops->write(domain, bus, devfn, reg, len, val);
-> -	if (raw_pci_ext_ops)
-> +	if (!tried_mmconf && raw_pci_ext_ops)
->  		return raw_pci_ext_ops->write(domain, bus, devfn, reg, len, val);
->  	return -EINVAL;
->  }
-
-[Severity: High]
-Can a negative reg offset reach pci_mmcfg_write() or pci_mmcfg_read() here
-and cause an out-of-bounds MMCONFIG access?
-
-proc_bus_pci_write() truncates loff_t *ppos into a signed int pos, so a
-pwrite64() at offset 0xfffff000ULL on /proc/bus/pci/<bus>/<slot>.<func>
-passes pos =3D -4096 down to raw_pci_write().  Previously, reg < 256 routed
-domain 0 accesses to pci_conf1_write(), which masked reg into I/O ports.
-
-With this patch, pci_mmcfg_write() is called first, and its bounds check
-only tests reg > 4095 on signed int reg, writing to cfg->virt + reg below
-the ECAM mapping.  That either panics on an unmapped vmalloc guard page
-while holding pci_lock with IRQs disabled, or corrupts adjacent memory.
-
-Checking reg < 0 in pci_mmcfg_read() and pci_mmcfg_write() (or using an
-unsigned comparison) alongside fixing the truncation in
-proc_bus_pci_write() would prevent this.
-
-[ ... ]
-
-> diff --git a/arch/x86/pci/init.c b/arch/x86/pci/init.c
-> index 0bb3b8b44e4e2..f452adc25c375 100644
-> --- a/arch/x86/pci/init.c
-> +++ b/arch/x86/pci/init.c
-> @@ -13,6 +13,8 @@ static __init int pci_arch_init(void)
-> =20
->  	type =3D pci_direct_probe();
-> =20
-> +	pci_quirk_no_prefer_mmconf();
-> +
->  	if (!(pci_probe & PCI_PROBE_NOEARLY))
->  		pci_mmcfg_early_init();
-> =20
-
-[Severity: Low]
-Does pci_direct_init() now log a misleading message when MMCONFIG is
-preferred for base access?
-
-pci_arch_init() calls pci_quirk_no_prefer_mmconf() and
-pci_mmcfg_early_init() before pci_direct_init(), yet pci_direct_init() still
-unconditionally prints "PCI: Using configuration type %d for base access"
-even when ECAM is used first for registers below 256.
-
-Nothing logs whether MMCONFIG base-access preference is active or disabled
-by quirks or pci=3Dno_prefer_mmconf, which makes dmesg misleading when
-diagnosing PCI issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/70e179ed86b4e3068a2=
-ea1e5a5ed93b0dde2c961.1796583540.git.josh@joshtriplett.org?part=3D1
+I applied these (except "PCI: Use Header Type in
+__pci_bridge_assign_resources()", which I understand to be superceded
+by "PCI: Consistently use Header Type to detect bridge headers" at
+https://lore.kernel.org/all/20261201155844.2278-5-ilpo.jarvinen@linux.intel.com/k)
+to pci/cardbus for v7.5, thank you!  Sorry for the delay.
