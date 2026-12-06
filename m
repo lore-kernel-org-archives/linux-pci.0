@@ -1,73 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598698;
-	b=Fpoy15wDuHGmCQmzvO4IRJjy0/yboidFLg35Gz5oQghwZ14v8+0dgmLCfqBSxjhbfJgI
-	 fpgWOWn3YIwnWQJJaKZAix7PW4A7x6ZZlHHMxCUeqMfFVyscJVzaj1rJA1p3mjMAf+XQW
-	 fhhDTH5ChZD5u1pgpZH9sx8eBzhhn4V9XfUhztT4dp0Q9NQfZ1GaLcCjmyNb1kcAxeIpj
-	 m8O3f0txZpLsKeYl7Dfey8h+ApLXf1JEaLPkQWF3SYQC+m0aVrOXTpz/wcKT/P5UivHEF
-	 6lWYboSeUdKOksK+Q9A7f49yJM/XjY80tXA3mpeTGH+pIlHIhtju4DePJ9NuzqY10eA==
+	t=1796598762;
+	b=xk0HejH0yI4Ez1yNkAggL+ft0KJyWELJ9vhx7Bgotc/99oemv6/cqW7YL+tsFZhLKdVf
+	 S0e/t0UGXzB2mrDnpuvn7QCzIATF9jSLisjW9z5qrWpMQIslXPiuUF4tMQgvwGComwgiN
+	 WVF3+55MpuKd3V3pJFfriSEfX9tuZALkZuNJc75ov3uZqtiHu8RfT1kyv+LqV/crH6c38
+	 wjUTxKUxNhRRgMVbS2h1h/Rd25DkXmeA0L0xem6/YpJRQphQ9jA+FNZO49IpOsbC+TYHJ
+	 eHXkVfoxKLVePPMGxa+ZCAnFdrdKI0SLxvBwH+pEipDlbzGZj5r/q7vGbAorDqQtEgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598762;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GMOyH1oaDD3mBxfz1iljlT3OWvDc9dXxtFpmdxckEIc=;
-	b=gUVge0OZZsbk2urfNA11+/drZbpo5NZ6fmPIkoY2+N3sp+qA9VmP4jzmay+ikeNYNKlA
-	 wHAeDU1ZiYqRXNKE0EP08ScWjpCo2kqExCGbirqZDHKzqesbRZm9pX0EQdmSCXZeMSGoo
-	 T76fd3pXgKpZEYQuK6RCge1zutiK+KAN2yHLtwS89Nrjzcl7rVkSPRtMv6jW8KrLMudBo
-	 I7WCUTKwFZQg5JDhsx/mxOjIyBRq8y9eahiDLzGaO2d0hHCbXQ0p5xnJZ14qQmDMdCfeq
-	 j8RhyOcd6ALgTpm/aYPck8Y9wsEEThF1YTYvsTgHmExWhb8h9BBS0GNvq0d/3XpTUUA==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
+	b=txig55pZceaLmpBWHb/kfk3RJWUQ6nVdO6S3yeWqSoWCYvh8fzHwe7vwXvGa0UHdaWvL
+	 CSYSNJ5TbPdmWgTKnBnz1O5tbEVY5sfuV3sO8+6/UayVkWsnPN5eSWNR31XlPHlZoroZH
+	 hLsDWTxs4KpWHu73uV3WWLIfJ29y5Qg8ZP++T1dlPBS5vS5w5rS+Qwp/NhnEyjROMQmkL
+	 fXUP81Jjcq8z0AJIctA2j170qLx1gmLNi9cow5/0N53IwP2ylZ7UgYab7ZUPrCxOQgWeG
+	 PQkdeLafEQQJE+uiXJUAqNszdoDDmXUXsZJMpDvaGCKx4lu8D4kHfqA7iu4HaILIcEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OtSo2/Cx";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574D4606A31F;
-	Sun,  6 Dec 2026 23:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D0606A31F;
+	Sun,  6 Dec 2026 23:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtSo2/Cx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B6E1F0092B;
-	Sun,  6 Dec 2026 23:11:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F33D1F0092B;
+	Sun,  6 Dec 2026 23:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598698;
-	bh=GMOyH1oaDD3mBxfz1iljlT3OWvDc9dXxtFpmdxckEIc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=OtSo2/CxhS1DE7sFurC00yYXw/lyKW5IyLZM+KslrNCUitBFkJ2bjBZMQpP/vRieU
-	 /lOUUsmQ21XOfNdTBgsmFF1U8wUUqaLVdXSLixfNR0iLhbpFLEj/nGPJlpxntS6OQL
-	 VUqQRJXLSHZXgk93lTZqLycQBxcKKdsskD55KJP4ouoirs0RjXFiqlfigTAoXl8s9D
-	 3+9ziDa9X/DAEPw/QmSNToETridTlo1cYcCbN4n4HewixSXFccjHNrVX8OmxeNbbf0
-	 psoRXaea/O6UMOCsvVKpYW7xfhTf9Ax+ZiMJitd+Kf929XYAhAvdFVp3f5CicAKLjV
-	 vqsRPjfCwElWQ==
-Date: Sun, 6 Dec 2026 17:11:36 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Narayana Murty N <nnmlinux@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Radu Rendec <radu@rendec.net>, sbhat@linux.ibm.com,
-	harshpb@linux.ibm.com, gautam@linux.ibm.com,
-	Nam Cao <namcao@linutronix.de>, Nilay Shroff <nilay@linux.ibm.com>,
-	Vivian Wang <wangruikang@iscas.ac.cn>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	"Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Farhan Ali <alifm@linux.ibm.com>,
-	Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
-	Yuanhe Shu <xiangzao@linux.alibaba.com>,
-	Vidya Sagar <vidyas@nvidia.com>, Hans Zhang <18255117159@163.com>,
-	Miles Krause <mileskrause5200@gmail.com>,
-	Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] PCI/MSI: Allow opt-in domain teardown for pSeries
- RTAS
-Message-ID: <20261206231136.GA1287832@bhelgaas>
+	s=k20260515; t=1796598762;
+	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jk3WU6OM9o5/nutW6Nexi98tuQke6xXyjNqW/cATRWn6q7u9K/C5uvQLKeBYUoD9/
+	 Om2bgpyvYnaHPT6xlbpZofCbKHbkXqQCp4qDdnOiVNCQz2UGz8iqrFsD4pM+CVJP0m
+	 8PtSQ5+LiB4XwI8r8PqP5gRY6Qn/Hiw0CjxTqn6RPbAPBEv7M1p4MlzfP2SbEm3AsN
+	 IhZyaYJQinq9RPEASdWRD/4OgWLu60o4GWHP7xXQM3FcdnENAaxbxclKCDjkxLLS7f
+	 Aikyu6KYv+NxKY9krS58kdHplIgr5WXCV/24cFS8dLtpyrJ7J4ixJBhg+i+uyreeCL
+	 6tVL+yTdZuKoA==
+Date: Sun, 6 Dec 2026 23:12:29 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas
+ <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
+ <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
+ <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
+ <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
+ <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
+ Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+ <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
+ <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Message-ID: <20261206231229.17e0a8b6@jic23-hlaptop>
+In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	<20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,59 +86,74 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 10:11:42PM +0530, Narayana Murty N wrote:
-> PCI per-device MSI domains normally remain in place after their
-> MSI/MSI-X vectors are freed. This allows a later allocation to reuse
-> the domain, but can leave firmware-managed MSI state out of sync with
-> the device when the vectors are disabled and re-enabled across a reset
-> or reconfiguration.
-> 
-> Commit daaa574aba6f ("powerpc/pseries/msi: Switch to
-> msi_create_parent_irq_domain()") moved pSeries RTAS MSI release from
-> the legacy msi_post_free() callback to the per-device domain's
-> msi_ops->msi_teardown() callback. Freeing the vectors does not normally
-> destroy that domain. Consequently, neither the firmware teardown nor a
-> subsequent msi_ops->msi_prepare() is guaranteed to run across complete
-> vector disable/re-enable cycles while the device remains present.
-> 
-> This series adds a PCI-specific, opt-in domain teardown policy and
-> enables it for pSeries. For providers that request it, the domain is
-> removed after normal MSI/MSI-X disable and on terminal allocation
-> failure, so subsequent allocation creates a new domain and re-runs
-> firmware preparation. The domain is retained during internal retry with
-> fewer vectors attempts. Providers that do not opt in retain the
-> existing behavior.
-> 
-> The issue was investigated while debugging missing MSI-X delivery,
-> NVMe timeouts and subsequent EEH recovery in a pSeries guest with
-> a physical NVMe device assigned through VFIO. With the series applied,
-> testing on Linux 7.4.0-rc5+ in QEMU/KVM pSeries using direct KVM MSI-X
-> completed NVMe initialization and an XFS filesystem mount. The QEMU
-> MSI-X shadow changes used during these tests were held in the test
-> configuration; the result should not be interpreted as an isolated
-> kernel-only A/B comparison.
-> 
-> The first patch provides the opt-in PCI/MSI infrastructure. The second
-> selects it for pSeries to match the RTAS resource lifetime to the MSI
-> vector lifetime.
-> 
-> 
-> Narayana Murty N (2):
->   PCI/MSI: Allow opt-in teardown of per-device MSI domains
->   powerpc/pseries/msi: Release RTAS MSI state on vector disable
-> 
->  arch/powerpc/platforms/pseries/msi.c |  3 +-
->  drivers/pci/msi/api.c                |  2 ++
->  drivers/pci/msi/irqdomain.c          |  7 +++++
->  drivers/pci/msi/msi.c                | 36 ++++++++++++++++-------
->  drivers/pci/msi/msi.h                |  1 +
->  include/linux/msi.h                  |  4 +++
->  kernel/irq/msi.c                     | 43 ++++++++++++++++++++++++++--
->  7 files changed, 82 insertions(+), 14 deletions(-)
+On Fri,  4 Dec 2026 08:12:47 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-Thomas, let me know if you want me to take this (after your
-review/ack).  Otherwise I assume you'll deal with it.
+> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+> work correctly on T2 Macs, so the clock from the SMC is
+> used instead.
+> 
+> On these machines the time offset is kept in the SMC instead
+> of NVMEM, and the clock rate is read from the SMC too.
+> 
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+
+One small comment below.
+
+> ---
+>  drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
+>  1 file changed, 112 insertions(+), 20 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
+> index 8fe883066..900a46339 100644
+> --- a/drivers/rtc/rtc-macsmc.c
+> +++ b/drivers/rtc/rtc-macsmc.c
+
+> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+> +{
+> +	u64 request = 0xffffffffffffULL;
+> +	u64 response = 0;
+> +	int i, j, ret;
+> +
+> +	for (i = 0; i < 4; i++) {
+FWIW it is now generally considered fine to do
+	for (unsigned int i = 0; i < 4; i++)
+in kernel code to keep the scope of index variables tighter.
+
+> +		for (j = 0; j < 40; j++) {
+
+I'd do that here as well so it is clear this j is locally scoped.
+Ideally add any info you have on why 40 times.
+
+> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
+> +			if (ret == RTC_BYTES)
+> +				break;
+> +		}
+> +		if (ret != RTC_BYTES)
+> +			continue;
+> +
+> +		msleep(20);
+> +
+> +		for (j = 0; j < 20; j++) {
+> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
+> +			if (ret == RTC_BYTES) {
+> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
+> +					return -EAGAIN;
+> +
+> +				if (response != 0xffffffffffffULL) {
+> +					*ctr = response;
+> +					return RTC_BYTES;
+> +				}
+> +			}
+> +			fsleep(1000);
+> +		}
+> +	}
+> +
+> +	return -EIO;
+> +}
+
+
