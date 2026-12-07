@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637258;
-	b=mQZpBPJKZm/OeOFETwq3yWTj+pz/FASAsemp6NeE6ZR7vTc0hYzN9rC+Yz5J4nTz99nv
-	 gFkLdAeMH/ZGPFau89AYjuewwaxHa73qTUyY2d2a0ug83UGeRyENYzE7h8+V+WYfBcCHd
-	 gN3X/fK5lz+RUTNv8ubPsWDhjlN9zFzIC1QUGYtyD/dxB9WGoz1mIiJ2cQvq07YVMjdeg
-	 91Rpsh+SBVn2UogcOTg/3WqydqJgoPn/ylJkNspVXXxvuUC/leKH9+j/sNEpY0nKs0+n8
-	 tsEblTobgRRamg4auCsx/ui/yle4teusyi/0/n4zc/hD26i/FvGd08svXHPuYFvcXqw==
+	t=1796637329;
+	b=stPkQl+XFtZ1zcE6U5BQ5HHUY6FBmvADsoKCe26fwCnG8gO9ahQZg/2WQd+AIKrDPqi9
+	 s1P38T8wNVzPz179MVzryy2Pk/kDQEZUERo6LN0UQgKnXJ7XZTRHlfZtE0O9Z/mRsxt1Y
+	 62Z0gzhVhxWdKAWixdzOeGgkyMKhOj2NMwIe+cYfmWsGE33wisOxbtG6n/MViQIj5T4xi
+	 PHxTLeJ4Cx+iodsnVAWEMKLuyUlZ2BffXzvByYOfFfYoIvOsFcjalhhGt2yHD0QuijJab
+	 vlKEqRwcwuoy+ZKRoKg415LCjhQb7hDTu1EwnrdyUDAUegahqxl1P8wjdAp00pgTQkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637329;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=AQDTG6+Zjyb4v8KCPsyHfrlx30tuEutSF5AnAEjHgcI=;
-	b=K3/HCU6k7l4qYgch9maplkvGJTPf1yqIicOv/JSkKWFobOYG7ldOTEs8IjxIPdHZsK3d
-	 LgFxv1buWmZBxUXkdi3sitzrI8gWgz6IHZCKsEReFnijGcZ8GYk5KiEBk51bnFwr8CgPF
-	 ypNgqzZXLbifxEq9ilocvW/RlmuBiCfIfkwXCv8BVL6R9YI/jAjRd44SJBjJYvudJIxQ7
-	 4musIIOpqNrRfqueOjGVes/rMLobu8MjlATKFenl8Qk0RGLgdgLsPX6YZhENe824vfzGK
-	 kbsTN+uRa91/DvWxbBIB9IJg+x5aYrrkVkn5OMkVCTMJkqzW2vM2kiPKlgpoLkeuDnw==
+	bh=ojMw099ghvGdA8sTeXo1i/pPvtpb7RrcTVEXWs6LNDg=;
+	b=kCxP/RNYlNk/zzPyEWulI1hKNdk6AVIZqECLmkWFKcH8QDP+hTuZtGScMUTneo2AVBVP
+	 JuFSd34n4VkpScqvt4KTr65yrikm0zXjep6jBe8doC3o7Xk8/NV85136NxteBc8jTlYUR
+	 jCy8qAFNyL1EQfMaNLvSCftldijMDss54qAVcCkEiBdmvsr1s1ngs1vsVuPbKgc7GnCas
+	 FyhEbBeEBRWJEGoOLI88vzhOZ46riYaKqeQUrJ1yuh2SFskQtjKnAAg6a9FGWkhLT+MX1
+	 N19xZWD9yDcMAuP3oqrVQi8mRccQHOSsNXIkMJcEtQwqCUr/4/OvVGWuJcgAkngoDew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c86f7pcY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOO2s0id;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5A0606A31F;
-	Mon,  7 Dec 2026 09:54:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C2E606A31D;
+	Mon,  7 Dec 2026 09:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c86f7pcY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28511F00A07;
-	Mon,  7 Dec 2026 09:54:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOO2s0id
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B026B1F00A07;
+	Mon,  7 Dec 2026 09:55:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637258;
-	bh=AQDTG6+Zjyb4v8KCPsyHfrlx30tuEutSF5AnAEjHgcI=;
+	s=k20260515; t=1796637329;
+	bh=ojMw099ghvGdA8sTeXo1i/pPvtpb7RrcTVEXWs6LNDg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c86f7pcYQ315MEq3svSAaNuywXfXw9h/fKwLaie7Wy7u9SU0A/8oAyyrHEJiCvKFY
-	 AevXEOVpDnihG2V/hXoHNoDb38mfUIw4/xpLrlEdJOXL95Vaj/0wFC2SHq21Ja87i3
-	 0KApStUAWxqpVh7pmbymy8AmtE52uQYgmuaEDuhRgOMIeg+Q4sw9sz9zqtGFdJ7HZF
-	 rsh0EohTcImLwsqSCF91vqSFtOiwn7/PKqOuIPXEZ0o/kpJf625OSMtN6hJPjkEdUr
-	 j19X+A8nIjUxWn2SMiw3zfjrzUwgVB2Vu5zXe+WQvMY4es9zjFH4zUKA4gh+NMVVgx
-	 82VPhGPnTWoig==
-Message-ID: <sashiko-outbox-253740@kernel.org>
+	b=KOO2s0id1ETEToe0D/bbx7it907/yQc6V5cP9T8nJGYLIrT3k4kkI97KINa58MMu1
+	 2Ja4HDFRJgwPWKv9Nd0/QOk1pEfqDmuhhqx82/AvI5To/UZxrVwAcAqN78SIGajhny
+	 GskcE1Lj45gxfMvDEwB1S0GDdlLP/sU+K4fuFA64NGpY4hR/B0hS2Ld/2QN41FVbzn
+	 4jpdCNZvjKjAs7HbhQmbI8BaN1YR/34drlnsU4r01sQaWDH4Gh97P4e7FYQv+gr9Lf
+	 rfu6mLcM+83BHNa2fhSOI1fqQXJJlLhls1ticl62qKDWSZmDpVZHfbVHz2owydvIsA
+	 jLAM0PKFldwpA==
+Message-ID: <sashiko-outbox-253741@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] arm64: dts: imx95: Add fsl,max-link-speed to
- PCIe EP nodes
+Subject: Re: [PATCH v2 3/4] arm64: dts: imx94: Add fsl,max-link-speed to
+ PCIe EP node
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
 Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207094559.2858121-3-stefan.ghetu@nxp.com>
+In-Reply-To: <20261207094559.2858121-4-stefan.ghetu@nxp.com>
 References: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
- <20261207094559.2858121-3-stefan.ghetu@nxp.com>
+ <20261207094559.2858121-4-stefan.ghetu@nxp.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:54:17 +0000
+Date: Mon, 07 Dec 2026 09:55:28 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,18 +63,18 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: imx95: commit message contradicts parent commit Gen3
-  default
+- [Low] arm64: dts: imx94: commit message contradicts pci-imx6 default
+  link speed
 --
 
-commit 35a4b3ff9ae804a5aa06199670b3aec1b9a07ad1
-Author: Richard Zhu <hongxing.zhu@nxp.com>
+commit 9806c4650b019d62ded89e42b3706016f703c979
+Author: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-> arm64: dts: imx95: Add fsl,max-link-speed to PCIe EP nodes
+> arm64: dts: imx94: Add fsl,max-link-speed to PCIe EP node
 >
 > The pci-imx6 driver initializes pci->max_link_speed to 1 and only
-> overrides it from the fsl,max-link-speed property. The i.MX95 PCIe EP
-> nodes do not set this property.
+> overrides it from the fsl,max-link-speed property. The i.MX94 PCIe EP
+> node does not set this property.
 >
 > During endpoint initialization, dw_pcie_ep_init_registers() calls
 > dw_pcie_setup() through dw_pcie_ep_init_non_sticky_registers(), and
@@ -82,29 +82,27 @@ Author: Richard Zhu <hongxing.zhu@nxp.com>
 > PCI_EXP_LNKCAP_SLS to 2.5 GT/s. As a result, the endpoint is limited
 > to Gen1.
 >
-> The RC nodes of the same controllers already set
-> fsl,max-link-speed =3D <3>. Add the same setting to the pcie0_ep and
-> pcie1_ep nodes.
+> The RC node of the same controller already sets
+> fsl,max-link-speed =3D <3>. Add the same setting to the pcie0_ep node.
 >
-> Fixes: 3b1d5deb29ffd ("arm64: dts: imx95: add pcie[0,1] and pcie-ep[0,1] =
-support")
-> Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
+> Fixes: 8cd439f177589 ("arm64: dts: imx94: Add pcie0 and pcie0-ep supports=
+")
 > Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 
 [Severity: Low]
-Is this commit message still accurate after the preceding patch in this
-series?
+Is this commit message still accurate after commit "PCI: imx6: Add default
+max link speed to i.MX95 driver data" earlier in this series?
 
-The preceding commit "PCI: imx6: Add default max link speed to i.MX95 driver
-data" already sets max_link_speed to 3 for IMX95_EP in imx_pcie_drvdata to
-avoid duplicating fsl,max-link-speed in DT nodes, so imx_pcie_probe() no
-longer limits i.MX95 endpoints to Gen1.
+In imx_pcie_probe(), pci-imx6 now initializes pci->max_link_speed from
+drvdata->max_link_speed, which is set to 3 for IMX95_EP.  Because
+pcie0_ep falls back to "fsl,imx95-pcie-ep", the endpoint already defaults
+to Gen3 rather than Gen1.
 
-If setting fsl,max-link-speed =3D <3> in the DT is still intended (for
-example, for compatibility with older kernels or conformance with the DT
-binding default), updating the commit message to state that rationale would
-avoid contradicting the earlier patch.
+Setting fsl,max-link-speed =3D <3> in the DT still makes sense for binding
+compliance (the schema defaults to 1) and for older kernels or independent
+tree merges that lack the driver change, so the changelog could explain
+that rationale instead.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207094559.2858=
-121-1-stefan.ghetu@nxp.com?part=3D2
+121-1-stefan.ghetu@nxp.com?part=3D3
