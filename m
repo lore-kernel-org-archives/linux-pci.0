@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683068;
-	b=BohN4iBFBQT5oO8cLYSzz+GiAm505ernE/iU5TD3wdbD7dzCf7zYZSlPOgtqMx0Ln4YJ
-	 oRa0HZ47ZLv8iZ27GWjw6oQYKVB7f6trXe8cw/K2AYMkPDFZ9YjNeyITOB/3lwb7S6A1G
-	 0kQ6lEYzax96OwbtELfqi8GeVnCCV3Ga1bPwOHeNZ1l+x7fBBzYfRZCZlxshj6rus2X9r
-	 C6JIi14so/GA0LgG7PqGnF0Awc17tu/k+ykYwiv3yuBKC0nchiVj/vhBUOXTpcOoXqW7G
-	 RQK34sDBkOs8X2zyjgg20PusPQKjbiLzT2zdjdT1CdfsOCXfP8bMnwdE7M43xr8PoCw==
+	t=1796683331;
+	b=PLr2xY+XQcgLcHhl2plKyw73c/vWIlG9SRkPTkw1Fmox87bJnbNWH9kQX+pwnw/5WA5X
+	 3JZi+rDNS0kZetBNqIxri5EF8WJ69Mwu8HVmDMR3ORLHpZ7DCAtKKeAKcealsu0/mnYZ7
+	 RknEimF+fko2u6ltXh9KO8VAlEkRzZveKbR769UWlp8yfQa6kXB7Zm1QcCEaIZtHE+Pl4
+	 k5ILb+wjVV+8p4a3Sk5MkYh4ku8vMmfiRBF3U9vYUlyYB5bSizBdet8xuPEjI5uBzPOWM
+	 kgq3+SFH0TogF4IItAkZx36omWIiHEkKu0OFbt188v5QyvHh037K041yIy4y2CZYDFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683068;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683331;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cV+WfFR+1MQscoyGtDu3B2/YrY95Y8AR7zmsXu4e7SI=;
-	b=Pmd+TrUPRmCNMJKBucFUIrhzG+48M29/MlaQsncST7OAfrArxemOE/qcenKlpzcEY5n+
-	 iy1dNjcoEzNgVlNaA/EKeE9YXkyWaayA75Qpy1PIQfmUUC0t+yXgRSEzLwZq9kNlgSI+b
-	 bWKcLUHkvTcsxEab3Nb1Fcdonzc3dIXA2qlSid1RQlLJ5UQVsknML1BlclIkaak3piAhj
-	 +KS7tpzGOEKmT0SfLqC4MpbBbl94qSTrLjKet/wD1dKpJQnqqjhl9giwNclWzDfgTqCDG
-	 cL9A6oy4JIECHK8Izt0Rw3ZjsN9e3CEFRfSuwGlyf6KmZTqvWw97YDtJXnQkbVfYGXQ==
+	bh=RkU3rPOYp5rraPw0NiAShJw4rHLokzF05l8yg7ntLSo=;
+	b=lfWYgPtjxGFy1eSzcpRZTBut8EyF39Fdh1oLYUFRCF+MNa6rUw/IeemItT48OwzqU4ny
+	 fXytdU//rfzK8yC03dagf7TmjYRNOelxoiBkHp4lSpJs5Jmn4NuyF5fHCQS48Ruj3wZce
+	 OioBZtyPtfjbk/D1JELaOez33WjjB0aF9WCo7LBL+TrYQzxANv5NyOQbyqsV7ocI3LjZJ
+	 OKhMIyz4bCR+mwv98fNUlPcdnotJWKpi4xy+ZiEcfYYtjs+CoYVDWJSQQ5rjdBNmZmDaA
+	 bcLr/gPHj8XtLK4bwZkp/+sBBXH9p78ey2gpceNCGO0WmyaIr1U4zpAIm8D+IzXvYEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jjNW/3l4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCt2zaZz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D719606A31D
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 22:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC53606A31D;
+	Mon,  7 Dec 2026 22:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjNW/3l4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6B7F1F0093B;
-	Mon,  7 Dec 2026 22:37:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCt2zaZz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6591F0093B;
+	Mon,  7 Dec 2026 22:42:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683068;
-	bh=cV+WfFR+1MQscoyGtDu3B2/YrY95Y8AR7zmsXu4e7SI=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=jjNW/3l4MiS+dK48tXy7BhbGqmJOLi0as+7K/S7IYJaaqB1niCURNyC9fmvCGABQT
-	 g2/D9JGIAjejyvCl6pzHKOSNdH5rqwzSGpG7Y1tQc7U0Mv/CFf744alfTFDdiU3O5O
-	 lL3QVz6iWMj5MEPh03YMg+NV0CnJ1+jN1glNDwrwbWAfjQayP65HDYROAcLY5wPX3r
-	 NTAJkbtE4xMAKs+x2LrN3C4vp38JZHcreS4lqmB9bEwp385oaaGUL3Eqbl+umM6w9M
-	 DRNoZaXed0NXUhqyHfIUUliYw1qT2W4zphjfENtITWdJ/SrpDhCaKpOTv0Jut9DAFF
-	 DVIyHJrocj0hw==
-Message-ID: <sashiko-outbox-255310@kernel.org>
+	s=k20260515; t=1796683330;
+	bh=RkU3rPOYp5rraPw0NiAShJw4rHLokzF05l8yg7ntLSo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mCt2zaZz7+hDYchM4gYP1F74gsxjrOyv8sFCCZIScNN8ZywRP1/O/ItP67/V+2GTL
+	 1lXSgq4qSGChnyKm5EIumdETFOBZegVThR2DTAy7eCut5+tY0ty/Yd0mcAZLAeOAcp
+	 XuQyzr33Enx6pL3q7cna/UqLkLT6RfqjSFOxULU4VqNTed58ue2vB+ac2ooyaSnBo6
+	 9C2OVxaoxA3xzi9cn3zKAZSxJGFcH/yIVHawCax5/kgIlPL46wBU+LvQH1x94v4gZp
+	 MH9ecs4XIwESMwgFJj3dY1WQUruP8vpI0F9HZf/T73/IWGevDyY3MozlKpdj5QFDVO
+	 +K2FR6vVoICZw==
+Message-ID: <sashiko-outbox-255321@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/7] PCI: Handle bridge window sizing corner cases
+Subject: Re: [PATCH v7 20/34] gpu: nova-core: vgpu: add VRAM slot pool
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
-References: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <56c2e7ca611d327f0bca17927da5218c30d5face.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <56c2e7ca611d327f0bca17927da5218c30d5face.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:37:47 +0000
+Date: Mon, 07 Dec 2026 22:42:07 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,14 +60,112 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Sashiko has finished reviewing this 7-patch series:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: VgpuVramSlotPool::new() collides with Simple
+  PT allocations
+- [Low] gpu: nova-core: VgpuVramLayout::new() masks invalid fb_align
+  below 4 KiB
+--
 
-- Patches 1, 2, and 4-7: no issues found.
-- Patch 3 ("PCI: Don't log disabling an already disabled bridge..."): 1
-  potential issue (1 Medium)
+commit f4239fba206a63606c2506daa0891c83bb2d3752
+Author: Alok Kumar <alkumar@nvidia.com>
 
-A detailed review has been sent as a separate reply to patch 3.
+gpu: nova-core: vgpu: add VRAM slot pool
+
+This commit adds VgpuVramLayout, VgpuVramSlot, and VgpuVramSlotPool to
+reserve a single contiguous VRAM range for all slots of a vGPU layout and
+provide borrowed framebuffer and management-heap regions for each slot.
+
+> diff --git a/drivers/gpu/nova-core/vgpu/vram.rs b/drivers/gpu/nova-core/v=
+gpu/vram.rs
+> new file mode 100644
+> index 0000000000000..c5f0c25c2e7c3
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/vgpu/vram.rs
+
+[ ... ]
+
+> +impl VgpuVramLayout {
+> +    pub(super) fn new(
+> +        type_id: u32,
+> +        max_slots: u32,
+> +        fb_size: u64,
+> +        heap_size: u64,
+> +        fb_align: u64,
+> +    ) -> Result<Self> {
+> +        if max_slots =3D=3D 0 || fb_size =3D=3D 0 || heap_size =3D=3D 0 {
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        let fb_align =3D core::cmp::max(fb_align, VRAM_SLOT_MIN_ALIGN);
+> +
+> +        if !fb_align.is_power_of_two()
+> +            || !fb_size.is_multiple_of(fb_align)
+> +            || !heap_size.is_multiple_of(VRAM_SLOT_MIN_ALIGN)
+> +        {
+> +            return Err(EINVAL);
+> +        }
+
+[Severity: Low]
+Does clamping fb_align up to VRAM_SLOT_MIN_ALIGN before checking
+is_power_of_two() mask invalid alignments below 4 KiB?
+
+A non-zero, non-power-of-two value such as 3072 is promoted to 4096 and
+accepted instead of returning EINVAL, even though 4096 is not a multiple
+of the requested alignment and invalid values above 4 KiB are rejected.
+
+Checking fb_align !=3D 0 && !fb_align.is_power_of_two() before max() would
+reject malformed values while still treating 0 as the default minimum.
+
+[ ... ]
+
+> +impl VgpuVramSlotPool {
+> +    /// Reserve the VRAM for all possible slots of `layout`, and returns=
+ a [`VgpuVramSlotPool`] that
+> +    /// can provide these slots.
+> +    pub(super) fn new(mm: &GpuMm<'_>, layout: VgpuVramLayout) -> impl Pi=
+nInit<Self, Error> {
+> +        let max_slots =3D u64::from(layout.max_slots);
+> +        // Keep guest VRAM slots contiguous so each starts at `fb_align`;
+> +        // interleaving page-aligned heaps could misalign later slots.
+> +        let sizes =3D layout
+> +            .fb_size
+> +            .checked_mul(max_slots)
+> +            .zip(layout.heap_size.checked_mul(max_slots))
+> +            .and_then(|(fb, heap)| fb.checked_add(heap).map(|total| (fb,=
+ total)));
+> +
+> +        // Retain the allocator without borrowing `mm` or reserving VRAM=
+. Overflow uses an empty
+> +        // placeholder; the initializer reports the error before attempt=
+ing the allocation.
+> +        let pool_size =3D sizes.map_or(0, |(_, total)| total);
+> +        let backing =3D mm.alloc_vram_range(0..pool_size, cv!(VRAM_SLOT_=
+MIN_ALIGN));
+
+[Severity: Medium]
+Can reserving 0..pool_size here fail permanently with ENOSPC when
+switching to a larger vGPU layout?
+
+When the first pool reserves 0..pool_size1, splitting the lowest buddy
+root block leaves a low-order free right-buddy block immediately at
+pool_size1.  Subsequent BAR1 page-table allocations in
+PtMapInner::alloc_and_zero_page() use GpuBuddyAllocMode::Simple.
+
+In drivers/gpu/buddy.c:alloc_from_freetree(), non-top-down allocations
+stop at the lowest non-empty free_tree order rather than picking the
+highest-offset block across all orders, so the 4 KiB page-table page
+lands right above pool_size1 instead of at the top of VRAM.
+
+Because Vmm::unmap_pages() keeps page-table pages pinned in
+Vmm::page_table_allocs until GPU teardown, dropping the smaller pool and
+reserving 0..pool_size2 for a larger layout hits that pinned page and
+fails with ENOSPC even when most of VRAM is free.
+
+Using GpuBuddyAllocMode::TopDown for page-table allocations (or isolating
+the vGPU pool range from Simple allocations) would avoid this collision.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207213748.2954=
--1-ilpo.jarvinen@linux.intel.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D20
