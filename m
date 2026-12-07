@@ -1,105 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677229;
-	b=KdxrIasIrsnxLJxGqCORoN49slYhBzeLnyVD59zJKcI6DDRvNEzZ+t3ja9meU7kiFaZ2
-	 2Vq4fZj+A2i6Yx/IC0oWAl8PovARdQQWOcpT4Bv09EYYLID6D6+EyIX7wcCz/KZaKgsj4
-	 FkAMLDKy5eADi47tqB6uJTqxvYVfctMNVEEWsRD55uiBqS++GhKhRMNOaoZEI+K3a94W1
-	 R5tNKVMU/4cPlMRmz3hOTH7zXWKaSXWaK6voDQbko6EFQvG2n+qv4Motacey41UeWTqbJ
-	 JghyngigxVWo53FRaksh7j64cmHVuifD3mnDZyQidCo+iBiXu8uyQMQ9JGve55dZ4+g==
+	t=1796677429;
+	b=JIBbJufr4KKHoZoneECxUM3o8+OWTgfb9BBtdy+f4M6QhnWR9uOgcz6W9J0BKa8m1INm
+	 Ve70L3TxR7jddSkfb2IjVOsoVoE+UE+nLhfrM4pZ9s1o3hHD79sxWifLUWZkYfeS76mAy
+	 8VpZHZ5IcefEjXgOy7jGGT0ZksfLxje3gYOBQ+cqWyDsW3eAgvKWj6lAvp2Ufzmm7Ijyw
+	 T9kllE0SMMJqBWU5Qvcxk0sYUm3H4Y/R/UD1UYrbUt154M6DlABFjC9w1sMf5SpasQPZF
+	 nPUyL5D693w6sJ6HhS/OXjqmfDzCU4jF2yVK0ej2gG4TadzshatOn1siI414hWxSC2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677229;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Umx38CJIezTzWWeq+yIyEC8aUXmcBb50dCD9OEEzvvE=;
-	b=q/81kzX1MfTXvkEcDZjIi2LqdtbVvXN1A1yYKnH/YngxM+ZCgcfJwOmxDX34gYb1aRnU
-	 wZYTd/ZItyZFqqB4GhiLIcywbxdKoBQzoRcX4EVRjFt8xXP0eaMaHoOXP88p3ICdnEEff
-	 TyxAHsDQyT3KUxe+VGKsG2grYwc471+6buKinQjlW1IOtOiBbVruqNoTbbQrGfbTt7/R+
-	 nLJhgYIIOsn8SGH2axBF66HNkeSzY7YtwPFcvAB8Vq/XI7g0AN3f8yCf/Uzf54/AwW6aH
-	 Rk+83UKpmBbS/DYjFX2vpAVX2o4xfMCRJuGtyy8Jyw+twsuSEbigBYLhsqgR9pZIZzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677429;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
+	b=NRkd5sVCEm0kXC8/eAtGedy6Ymd8nMP5dsBNzW0hitOXUo/SQEPjPrq6vXyAEAF4wskg
+	 3dpKZGHMkHLnhGqUuN9a7oAjU/rn0tR/SCdAdZpPS0Co2gc90yUPlbaQTnD3NNpdW+r+j
+	 b0YJ+i6zy1/WhoygtUp1B0lisqjTysTbSWMNbnU33vBarbZ6kdx+TsBf3Ad2HmVXO0cPf
+	 PcN6GmkxnxWT2MOifnGjb+q8j+N9HIy6vGBkjlgb5WtjIqdD7cyI8pg4XZU9QSBAdKZ4s
+	 UqTnMOQX387UZB41pZ8/R6Kv4mBhUbXDO+eyco1ZnRyz3JF+DIAYl8eac1NZ/fmuCfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TDD6OU40;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=ZKrrZRYt;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5563606A32D
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 21:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5563606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDED1606A31D
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 21:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDED1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TDD6OU40
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f02f04a426so29824265ad.1
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 13:00:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677228; x=1797282028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Umx38CJIezTzWWeq+yIyEC8aUXmcBb50dCD9OEEzvvE=;
-        b=TDD6OU40VQidOuBM16+d4zj+0Gr60MvONY7rf9GSZSgdfJogD/HIwOmjWjdm4wFLD9
-         xdBrRSg6J/zATGkTDOS0dK5+oCadB3qsv3WOvdH6NLWElSTxDrnjj3ytomBLTCguZC+S
-         rtwg7h1zBLoEbBmD61vIYQxGW3I7z74XI7DwBz8IerRU2yuASvyCkuzNQhg5VyagvR6z
-         zqaCqt4Q4yDL6AL5Hs5oXDDd7qOVK904CVx2glGEJLLWUijEWZ4ZBD3sMgjHRMH27yRx
-         HygT74vx30uoCXiWOo2aCQ3ZhTw0HIUlcMx+5vuIGDRPUS17iyOVPoRToYpz4FkB/YUY
-         diIQ==
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=ZKrrZRYt
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id DA75C3F1F8
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 21:03:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796677418;
+	bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type;
+	b=ZKrrZRYtcM9uEHGGW8Mdn9hUeEp6ukimDFMa97yfXhnpm23f5u0rQ7HuUs+Pdh5AI
+	 nCmvuj44MIXQIxjjof7O3mqqWp6yCndS9IyUgYhBQyxRuNS7MfToeMadnDoUNzx6J+
+	 s3AzaMZvHlTZvWkb2nEHgraxcuqdC1dI6ySE4ntF4q1WluAUYaEJsU4UgezogDo89W
+	 qHHvWgiax1l951dzl/nsdJz3JEeisDLMSVJ3nM22K51eGz2iLWccRABovzQPZAMWFw
+	 o8diFmxldqamYtsjY4W2Q+EKdtMZwxRyAUqqupp/ovd9VCjfg+L0OsVU89DH1g5BFr
+	 jRhJVd/Yl55+njmZ6em+RPAa1FWWcRvjDnZpU5unGlrHL+Gzs0gga+wefNWtTORGDi
+	 HbsEccQM2amFAgB+kMN8us2L7lcSDa2TfMMoCOKBR5a1Gi0qfeMf1EQrHXYwkfRAkD
+	 uAfxHREnQAnRuJbTykO+u0A2ixTNcK+OI+nYIGI/Og8LID55ESaWGWwdKiBCA9G7uU
+	 7M1FmAvnpQNDNQ/J6q7itABDcks+TyHxSAPWvaMy+ThQ07ybkOr+fgyUFpOkDixOOg
+	 LK3dvjgJbHzcMbXftEIDFbavf7AkQHd8Lajxghg487wxdbsb2bR5kfdAP8W0bZgjHc
+	 aHJ2ujctPT0nhPnWPm69Y0Mk=
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso2272580f8f.1
+        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 13:03:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677228; x=1797282028;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Umx38CJIezTzWWeq+yIyEC8aUXmcBb50dCD9OEEzvvE=;
-        b=PuarLLu31MpEOQgyRvD94yn6Sx1lk6ZDV0RRPk/lP1ZHxRUGfIsyLx/j3L+zz+IxZa
-         OyEC1I8tcZXMdOgVqYtw6D7pUOfQzttEb1U8pyuSiL8R1gn59UtcIxCTDAo0YrlBTu2V
-         gGMM6Mtt1Fpp9vUKxaPRivuLYy8o/1HUaEFHwcnsRtib8bVwplPq8sf5B41Zcg9MXBPy
-         adOM2dQBphKhAjzlTmRthvkWqJFQFhImubvPU9JPAx8VfAoLOp0YRwguz/QIZdY+aO48
-         +bUcOzgRlsQus6NDe5dZCQ09dmKzaozrWwCy8jmPs6eiWsFtScTl2Pl2sbROpx3jh4ba
-         MUwQ==
-X-Forwarded-Encrypted: i=1; AL+hErENoeMOLpWco1dyAFL/vmyT2y4rjaaQJamGWHL8bSP1hhrVeG+A5YKiqnqp5u8yTbi4TOe9ZEAk2iw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGULcNoGXIiwjxhROjqaZ+cXOveIuyqOWI44Kiu9v2fPruJwVmj
-	WoHq0g71PkcLoBlQMV432L5NHzR4BMvIULC11ZuLtjAGcpoFxHISR1mZ
-X-Gm-Gg: AZFdTZcRNkZbmf1V59p6SCsaw00QtZbf7/3YZ2iaiwuvHysRXr5m9bD3kWQ57T7SGwn
-	ijQRUGcJQok8Wo1exuO2dzMAM6WHNey9+rYEQWflGxk+NmZh3/gI7mSvhiow/Rcky4YbEY0xelR
-	mPXClHLfKR33rRINczUdQpvZp+q+36goFzhOZhFHS7ESx0Ay6t5ZAJcHNrAoGC1JU8hZRwpHuUA
-	t2K7sZKUfEuiEjUiAvHmFaw1KYOUmAWQ4GnR6kesaut3znJrLMvVPC/9GNQiw95Q5nq18jZU7GE
-	emRh+NOuYT5G10U2OZy4LSwU85lO40cN21DSeD5mtFjL/0S4MG/3SVciC5wbD98fLyNjpGOb5Ep
-	I/FXVPoF02ZBREfjfcg3wFFCL8tE5U8ZYmeJBzkW5hIARE+8Y39iB39hla3KpzE7YyRpQ2SVGU2
-	a/auPzNP3Z0ms4Pom7FhXQ2R30qGhp4otbjS7EwcFegC1Hy2MwPGFZYJyxG+cE4oIaLoFUE60ks
-	upbPhGzIWrwxN5gfqAPSN/vxE6OCJhyci+20gj7BGk/v22/z0j+8P+1Xu9zlThDR8thkf+NccPW
-	gG5uv9GbAguZO8t8+dMIG9IBq4U6wBxr04bjnSjMYwiDWLYFhtWeCJknaE1p++kV67ele44WWvp
-	6HSS1jupqSB08em269Bdkq+baXT7mbnr1qCpNRZ+RJDxIUb6KYPdP4Y8N9LuebqFFebvpGiHNbg
-	==
-X-Received: by 2002:a17:90b:4c4b:b0:3b4:a90:7f3a with SMTP id 98e67ed59e1d1-3b5e0699768mr11842049a91.55.1796677228023;
-        Mon, 07 Dec 2026 13:00:28 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd8c8fasm819876a91.5.2026.12.07.13.00.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:00:27 -0800 (PST)
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-To: bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	torvalds@linux-foundation.org,
-	gregkh@linuxfoundation.org,
-	kuba@kernel.org,
-	bhelgaas@google.com,
-	robin.murphy@arm.com,
-	saeedm@nvidia.com,
-	leonro@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com
-Subject: [PATCH bpf-next 12/12] net: bpf_nic: mlx5: Add steering, RSS and the port
-Date: Mon,  7 Dec 2026 20:58:58 +0000
-Message-ID: <20261207205900.4033348-13-alexei.starovoitov@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+        d=1e100.net; s=20260707; t=1796677418; x=1797282218;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v+Ng2zTLq2R4dC2MZpue5aUgK9Lb5aCKqVF4M4LPQys=;
+        b=nfa0UcfJsz1/BqT/aLoJgk2nCKLtvMjtOy63imZ9JoawlQy4qId+nrbdTHa7x/hSlO
+         q6hkW18BMyMW0SAAP6T5wgX1wITgvzTtT67chNfsCQUnmX85rsq4/Tpo9mHHWmT1oQlX
+         nOUSvl4eAMR8Pm3PEZWBJZBpOsctaXdBGq5rRm+FU3BoL6U6PdjzLhkiG24XsajnEyw+
+         V93Ag4C11gxOY9psTgmbk6xzdYQ+OuAz3S6swNSuVF1ECkba+noSXWpNRDeRYyKrAfwH
+         5SoZPDO0YilrUrnh68gA+YARUieN12Kz3RPVugkhN7ln2HrKgEYYQ6EmgGLGL+4Q+R2z
+         LOxQ==
+X-Gm-Message-State: AB4q+uFwyBk2wX5L1+H7b9vn2NaFVdPLdPN/dPuYmCY7I7V7hKYkEz/1
+	ogmz39Ao7qC4q2GhKVGf2Ge25W8BWlZVpq2fXX7bSyGM8pvpTYE4l8HlIlIZyHIkHo7mFGRAP97
+	qWyjS0khy6D+k1QInqQ9f4hfq/uJKTbMgbKT5ZYkP3fMvNPfVGlW357FK4+LJMNojZpMqWeBBnP
+	2FeA==
+X-Gm-Gg: AZFdTZeiHd+ybJVLtwDsBDRDn8s7scPwyIKqHweSkAXAnXr3viItomdk1/UarynuaC3
+	yNbvNaDWf3IohRV15dsbikmfTnqWahWNVg1FBvFESv59dMWOAmgmwibZTaPk2mbiQuGUYkaQizk
+	msQb3PJkqdvts9pnP37o1fTwW7zhQhXLfLubXNvJvNTRtLdScujbuqjQu4a2PjDZl/vmbi7jeIG
+	WnDeRy5o8VCA6z7uIpDtyip5GD5xbSvtJHO+fFdkcEI5GCZbMJvjunHPTBQF12qCBpDKzgFUdIf
+	/yLw0ls7Cnw5tOIg14ZTYDdgpp48hahCB+R9JEqTx76dd5owdWChFqIvPAPcw2gQHMLxCkTpTQf
+	Y86kJ2rxk+T+NWJcvRNa13KqevNRfnlsgHSEpHYJBZZ9HBUCtlQsQxa4+uLQSDqktwDXzYdx6Hc
+	qmfUOkX/EdvxG2GJjjuMiTkWDS/veSMJax/sNaYoP4dkneLvP+LmYnUMpZMmX7OFMmHlQlmrhr
+X-Received: by 2002:a05:6000:43c5:10b0:491:68e2:bf2f with SMTP id ffacd0b85a97d-4d1ec44a40amr18662662f8f.52.1796677418480;
+        Mon, 07 Dec 2026 13:03:38 -0800 (PST)
+X-Received: by 2002:a05:6000:43c5:10b0:491:68e2:bf2f with SMTP id ffacd0b85a97d-4d1ec44a40amr18662603f8f.52.1796677418019;
+        Mon, 07 Dec 2026 13:03:38 -0800 (PST)
+Received: from ?IPV6:2a02:908:1242:30e0:9bd8:5a47:37cf:e4df? ([2a02:908:1242:30e0:9bd8:5a47:37cf:e4df])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm27168665f8f.35.2026.12.07.13.03.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 13:03:37 -0800 (PST)
+Message-ID: <b57c0048-ee09-488e-a918-fdaf9bc4aef3@canonical.com>
+Date: Mon, 7 Dec 2026 22:03:34 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -109,1120 +102,317 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 6/6] PCI: spacemit-k1: Add Spacemit K3 PCIe host
+ controller support
+To: Inochi Amaoto <inochiama@gmail.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, Yixun Lan <dlan@gentoo.org>,
+ Longbin Li <looong.bin@gmail.com>, Aurelien Jarno <aurelien@aurel32.net>,
+ Jingoo Han <jingoohan1@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Frank Li <Frank.Li@nxp.com>, Sherry Sun <sherry.sun@nxp.com>,
+ Niklas Cassel <cassel@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Xincheng Zhang <zhangxincheng@ultrarisc.com>,
+ Randolph Lin <randolph@andestech.com>,
+ Senchuan Zhang <zhangsenchuan@eswincomputing.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Pengpeng Hou <pengpeng@iscas.ac.cn>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?=
+ <u.kleine-koenig@baylibre.com>,
+ Gustavo Pimentel <gustavo.pimentel@synopsys.com>,
+ Alex Elder <elder@riscstar.com>, Sarah Emery <sarah.emery@canonical.com>,
+ Emil Renner Berthing <emil.renner.berthing@canonical.com>
+References: <20261125041523.242588-1-inochiama@gmail.com>
+ <20261125041523.242588-7-inochiama@gmail.com>
+Content-Language: en-US
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+In-Reply-To: <20261125041523.242588-7-inochiama@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+On 11/25/26 05:15, Inochi Amaoto wrote:
+> The PCIe controller on Spacemit K3 is almost a standard Synopsys
+> DesignWare PCIe IP with extra link and reset control. Unlike
+> the PCIe controller on K1, this controller supports external MSI
+> interrupt controller and can use multiple PHYs at the same time.
+> 
+> For PCIe controller on Spacemit K3, each controller can have
+> multiple phys for many lanes in one port. Each phy can provide
+> 1/2 lanes, depends on the APMU configuration. This driver does
+> not care about the APMU configuration and only consume the phy
+> phandles in the device tree.
 
-Tell the card which frames to receive, and on which queue:
+Hello Inochi,
 
-  frame -> L2 table -> TTC table -> TIR -> RQT -> RQ
-           our         type of      RSS    queue
-           address?    traffic      hash   number
+You leave the APMU configuration as a fixed value in the device tree
+(spacemit,apmu on the combo PHY). I think the best configuration can
+be inferred by reading a GPIO. SpacemiT's own software does that for
+the K3 generically: the vendor kernel has optional spacemit,bifurcation
+and spacemit,device-detect GPIO properties on the PCIe ports, EDK II
+has a DeviceDetectGpio per port, and U-Boot has spacemit,device-detect.
+A board only has to wire the GPIO.
 
-configure() sets the MTU, and adds and deletes rules of the L2 table. VLANs
-are not filtered. service() handles events from the card, and reports the
-link and its speed. It returns an error if a queue has failed.
+The K3 Pico-ITX is an example. It has an M.2 M-key 2280 slot and an M.2
+B-key 2242/2230 slot. Two lane switches (U22, U26) route SoC phy1
+either to M-key lanes 2/3 or to the B-key socket. Their select is the
+net MUX_SEL33. It is pulled up by SR141 and goes to B-key pin 21, CFG0,
+so it changes when a B-key module is inserted. The table on the same
+sheet lists MUX_SEL 1 as M-key x4 and MUX_SEL 0 as M-key x2 plus B-key
+x2. MUX_SEL33 also drives the gate of Q1 (2N7002K), which inverts it.
+Its drain is the net MUX_CPU_M2B2, pulled up to MAIN_VCC1V8 by SR43,
+which goes to the SoC pad GPIO[4]_89 (gpiochip2 line 25). That pad
+reads high when a B-key module is present and low when the socket is
+empty. That single read tells which layout to use: low means
+spacemit,apmu = 0x11 (Port A x4, no Port B), high means 0x19
+(Port A x2 plus Port B x2).
 
-Another function can own the port, and a VF can lack the right to change
-its vport. Ignore such errors. Otherwise the kernel would restart the
-driver for ever. Two errors are not ignored: a jumbo MTU that the port
-refuses, and loopback that cannot be turned off.
+These are my results with Ubuntu's 7.3.0-10-generic kernel which is
+based on a prior version of this series.
 
-The driver is complete. Load it in test_progs too.
+   M-key   B-key   GPIO   apmu   result
+   ------  ------  -----  -----  ----------------------------------
+   970EVO  -       low    0x11   drive on Port A, link x4
+   970EVO  -       low    0x19   Port A "Device not found", drive
+                                 on Port B
+   -       SN520   high   0x11   drive on Port A, link x2
+   -       SN520   high   0x19   Port A "Device not found", drive
+                                 on Port B, link x2
+   970EVO  SN520   high   0x11   only the SN520 enumerates
+   970EVO  SN520   high   0x19   both enumerate, x2 each
 
-It was tested on a VF of a BlueField-3, in an arm64 guest with 64K pages,
-with IPv6 and an MTU of 1500. Other setups, a PF too, were tested only on
-a software model.
+GPIO is the level of GPIO[4]_89 (net MUX_CPU_M2B2, gpiochip2 line 25).
+970EVO is a Samsung 970 EVO 2280, SN520 is a WD SN520 2242.
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
----
- drivers/net/bpf_nic/progs/mlx5.bpf.c          | 745 ++++++++++++++++++
- drivers/net/bpf_nic/progs/mlx5.h              | 104 +++
- .../selftests/bpf/prog_tests/bpf_nic.c        |   2 +
- .../selftests/bpf/progs/bpf_nic_mlx5.c        |   5 +
- 4 files changed, 856 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c
+The firmware does not help to set the value. SpacemiT's EDK II and
+U-Boot both implement EFI_DT_FIXUP_PROTOCOL, but don't update
+PCIe nodes.
 
-diff --git a/drivers/net/bpf_nic/progs/mlx5.bpf.c b/drivers/net/bpf_nic/progs/mlx5.bpf.c
-index 704adb608538..069bd55b15b3 100644
---- a/drivers/net/bpf_nic/progs/mlx5.bpf.c
-+++ b/drivers/net/bpf_nic/progs/mlx5.bpf.c
-@@ -10,6 +10,7 @@
-  * Copyright (c) 2013-2021, Mellanox Technologies. All rights reserved.
-  * Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES.
-  */
-+#include <linux/in.h>
- #include "mlx5.h"
- 
- static struct mlx5_dev __arena *mdev;
-@@ -272,6 +273,11 @@ static int mlx5_reg_exec(struct bpf_nic *nic)
- 	return mlx5_cmd_query(nic, mdev->cmd.inlen);
- }
- 
-+static void __arena *mlx5_reg_out(void)
-+{
-+	return MLX5_ADDR_OF(access_register_out, &mdev->cmd.out, register_data);
-+}
-+
- /*
-  * Objects that the firmware creates, such as rings and tables. A new object can
-  * use older ones. So they are on a stack, and the newest is destroyed first.
-@@ -313,6 +319,18 @@ static int mlx5_destroy_obj(struct bpf_nic *nic, struct mlx5_obj __arena *obj)
- 	/* Commands poll EQs. This one must not poll the EQ that it destroys. */
- 	obj->exists = false;
- 
-+	if (op == MLX5_CMD_OP_DESTROY_FLOW_TABLE) {
-+		in = mlx5_cmd_init(op, MLX5_ST_SZ_BYTES(destroy_flow_table_in));
-+		MLX5_SET(destroy_flow_table_in, in, table_id, obj->id);
-+		return mlx5_cmd_exec(nic);
-+	}
-+	if (op == MLX5_CMD_OP_DESTROY_FLOW_GROUP) {
-+		in = mlx5_cmd_init(op, MLX5_ST_SZ_BYTES(destroy_flow_group_in));
-+		MLX5_SET(destroy_flow_group_in, in, table_id, obj->table_id);
-+		MLX5_SET(destroy_flow_group_in, in, group_id, obj->id);
-+		return mlx5_cmd_exec(nic);
-+	}
-+
- 	in = mlx5_cmd_init(op, MLX5_ST_SZ_BYTES(dealloc_pd_in));
- 	MLX5_SET(dealloc_pd_in, in, pd, obj->id);
- 	return mlx5_cmd_exec(nic);
-@@ -527,6 +545,15 @@ static void mlx5_handle_event(struct bpf_nic *nic, struct mlx5_eqe __arena *eqe)
- 		else
- 			mlx5_give_pages(nic, function, npages);
- 		break;
-+	case MLX5_EVENT_TYPE_CQ_ERROR:
-+	case MLX5_EVENT_TYPE_WQ_CATAS_ERROR:
-+	case MLX5_EVENT_TYPE_WQ_INVAL_REQ_ERROR:
-+	case MLX5_EVENT_TYPE_WQ_ACCESS_ERROR:
-+		mdev->queue_error = true;
-+		break;
-+	case MLX5_EVENT_TYPE_PORT_CHANGE:
-+		mdev->link_changed = true;
-+		break;
- 	}
- }
- 
-@@ -552,6 +579,7 @@ __weak __noinline void mlx5_poll_eq(struct bpf_nic *nic __arg_trusted,
- static void mlx5_poll_events(struct bpf_nic *nic)
- {
- 	mlx5_poll_eq(nic, &mdev->pages_eq, false);
-+	mlx5_poll_eq(nic, &mdev->async_eq, false);
- }
- 
- /* A command that creates a ring ends with the list of its pages */
-@@ -596,6 +624,9 @@ static int mlx5_start_events(struct bpf_nic *nic)
- 	int err;
- 
- 	err = mlx5_alloc_eq(nic, &mdev->pages_eq);
-+	if (err)
-+		return err;
-+	err = mlx5_alloc_eq(nic, &mdev->async_eq);
- 	if (err)
- 		return err;
- 
-@@ -876,6 +907,10 @@ static int mlx5_check_caps(struct bpf_nic *nic)
- 	    !MLX5_CAP_GEN(mdev, nic_flow_table))
- 		return -EOPNOTSUPP;
- 
-+	err = mlx5_get_caps(nic, MLX5_CAP_FLOW_TABLE, HCA_CAP_OPMOD_GET_CUR,
-+			    mdev->caps.flow_table);
-+	if (err)
-+		return err;
- 	err = mlx5_get_caps(nic, MLX5_CAP_ETHERNET_OFFLOADS,
- 			    HCA_CAP_OPMOD_GET_CUR, mdev->caps.eth);
- 	if (err)
-@@ -913,6 +948,7 @@ static int mlx5_function_teardown(struct bpf_nic *nic)
- 	int err;
- 
- 	mdev->pages_eq.obj.exists = false;
-+	mdev->async_eq.obj.exists = false;
- 
- 	if (mdev->initialized) {
- 		mlx5_cmd_init(MLX5_CMD_OP_TEARDOWN_HCA,
-@@ -1358,6 +1394,7 @@ static int mlx5_query_vport(struct bpf_nic *nic)
- {
- 	u32 outlen = MLX5_ST_SZ_BYTES(query_nic_vport_context_out);
- 	void __arena *ctx, *out = &mdev->cmd.out;
-+	__be64 __arena *addr;
- 	int err;
- 
- 	mlx5_cmd_init(MLX5_CMD_OP_QUERY_NIC_VPORT_CONTEXT,
-@@ -1368,6 +1405,8 @@ static int mlx5_query_vport(struct bpf_nic *nic)
- 
- 	ctx = MLX5_ADDR_OF(query_nic_vport_context_out, out, nic_vport_context);
- 	mlx5_set_min_inline(ctx);
-+	addr = MLX5_ADDR_OF(nic_vport_context, ctx, permanent_address);
-+	mdev->perm_addr = be64_to_cpu(*addr) & MLX5_ADDR_BROADCAST;
- 	return 0;
- }
- 
-@@ -1658,6 +1697,648 @@ static void mlx5_update_missed(struct bpf_nic *nic)
- 	mdev->out_of_buffer = count;
- }
- 
-+/* The port, which functions share, and the vport of this function */
-+
-+static int mlx5_query_max_mtu(struct bpf_nic *nic)
-+{
-+	void __arena *reg;
-+	u32 mtu;
-+	int err;
-+
-+	reg = mlx5_reg_init(MLX5_REG_PMTU, MLX5_ST_SZ_BYTES(pmtu_reg), false);
-+	MLX5_SET(pmtu_reg, reg, local_port, 1);
-+	err = mlx5_reg_exec(nic);
-+	if (err)
-+		return err;
-+
-+	mtu = MLX5_GET(pmtu_reg, mlx5_reg_out(), max_mtu);
-+	mdev->max_mtu = mtu - min(mtu, MLX5E_ETH_HARD_MTU);
-+	return 0;
-+}
-+
-+static void __arena *mlx5_modify_vport_init(void)
-+{
-+	return mlx5_cmd_init(MLX5_CMD_OP_MODIFY_NIC_VPORT_CONTEXT,
-+			     MLX5_ST_SZ_BYTES(modify_nic_vport_context_in));
-+}
-+
-+static int mlx5_set_mtu(struct bpf_nic *nic, u32 mtu)
-+{
-+	u32 hw_mtu = mtu + MLX5E_ETH_HARD_MTU;
-+	void __arena *in, *reg;
-+
-+	if (mtu == mdev->mtu)
-+		return 0;
-+
-+	reg = mlx5_reg_init(MLX5_REG_PMTU, MLX5_ST_SZ_BYTES(pmtu_reg), true);
-+	MLX5_SET(pmtu_reg, reg, local_port, 1);
-+	MLX5_SET(pmtu_reg, reg, admin_mtu, hw_mtu);
-+	/* Another function can own the port. Standard frames pass anyway. */
-+	if (mlx5_reg_exec(nic) && mtu > ETH_DATA_LEN)
-+		return -EINVAL;
-+
-+	in = mlx5_modify_vport_init();
-+	MLX5_SET(modify_nic_vport_context_in, in, field_select.mtu, 1);
-+	MLX5_SET(modify_nic_vport_context_in, in, nic_vport_context.mtu,
-+		 hw_mtu);
-+	mlx5_cmd_exec(nic);	/* a VF may lack the right */
-+
-+	mdev->mtu = mtu;
-+	return 0;
-+}
-+
-+/* Do not receive the frames that this function sends */
-+static int mlx5_disable_local_lb(struct bpf_nic *nic)
-+{
-+	void __arena *in, *ctx;
-+
-+	if (!MLX5_CAP_GEN(mdev, disable_local_lb_mc) ||
-+	    !MLX5_CAP_GEN(mdev, disable_local_lb_uc))
-+		return 0;
-+
-+	in = mlx5_modify_vport_init();
-+	MLX5_SET(modify_nic_vport_context_in, in,
-+		 field_select.disable_mc_local_lb, 1);
-+	MLX5_SET(modify_nic_vport_context_in, in,
-+		 field_select.disable_uc_local_lb, 1);
-+	ctx = MLX5_ADDR_OF(modify_nic_vport_context_in, in, nic_vport_context);
-+	MLX5_SET(nic_vport_context, ctx, disable_mc_local_lb, 1);
-+	MLX5_SET(nic_vport_context, ctx, disable_uc_local_lb, 1);
-+	return mlx5_cmd_exec(nic);
-+}
-+
-+/* Ignore errors, since another function can own the port */
-+static void mlx5_set_admin_state(struct bpf_nic *nic, bool up)
-+{
-+	void __arena *in, *reg;
-+
-+	reg = mlx5_reg_init(MLX5_REG_PAOS, MLX5_ST_SZ_BYTES(paos_reg), true);
-+	MLX5_SET(paos_reg, reg, local_port, 1);
-+	MLX5_SET(paos_reg, reg, ase, 1);
-+	MLX5_SET(paos_reg, reg, admin_status,
-+		 up ? MLX5_PORT_UP : MLX5_PORT_DOWN);
-+	mlx5_reg_exec(nic);
-+
-+	if (!MLX5_CAP_GEN(mdev, eswitch_manager) ||
-+	    !MLX5_CAP_GEN(mdev, uplink_follow))
-+		return;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_MODIFY_VPORT_STATE,
-+			   MLX5_ST_SZ_BYTES(modify_vport_state_in));
-+	MLX5_SET(modify_vport_state_in, in, op_mod,
-+		 MLX5_VPORT_STATE_OP_MOD_UPLINK);
-+	MLX5_SET(modify_vport_state_in, in, admin_state,
-+		 up ? MLX5_VPORT_ADMIN_STATE_AUTO :
-+		      MLX5_VPORT_ADMIN_STATE_DOWN);
-+	mlx5_cmd_exec(nic);
-+}
-+
-+/* In Mb/s, by enum mlx5e_ext_link_mode */
-+static const u32 mlx5_link_speeds[] = {
-+	[0]		= 100,
-+	[1]		= 1000,
-+	[3]		= 5000,
-+	[4]		= 10000,
-+	[5]		= 40000,
-+	[6]		= 25000,
-+	[7 ... 8]	= 50000,
-+	[9 ... 11]	= 100000,
-+	[12 ... 14]	= 200000,
-+	[15 ... 17]	= 400000,
-+	[19 ... 20]	= 800000,
-+	[23]		= 1600000,
-+};
-+
-+static u32 mlx5_query_speed(struct bpf_nic *nic)
-+{
-+	void __arena *reg;
-+	u32 modes;
-+
-+	reg = mlx5_reg_init(MLX5_REG_PTYS, MLX5_ST_SZ_BYTES(ptys_reg), false);
-+	MLX5_SET(ptys_reg, reg, local_port, 1);
-+	MLX5_SET(ptys_reg, reg, proto_mask, MLX5_PTYS_EN);
-+	if (mlx5_reg_exec(nic))
-+		return 0;
-+
-+	modes = MLX5_GET(ptys_reg, mlx5_reg_out(), ext_eth_proto_oper);
-+	if (!modes)
-+		return 100 * MLX5_GET(ptys_reg, mlx5_reg_out(), data_rate_oper);
-+
-+	for (u32 i = 0; i < ARRAY_SIZE(mlx5_link_speeds); i++) {
-+		if (modes & BIT(i))
-+			return mlx5_link_speeds[i];
-+	}
-+	return 0;
-+}
-+
-+static void mlx5_update_carrier(struct bpf_nic *nic)
-+{
-+	u32 state;
-+
-+	/* Clear it first. The commands below poll events, and can set it. */
-+	mdev->link_changed = false;
-+
-+	mlx5_cmd_init(MLX5_CMD_OP_QUERY_VPORT_STATE,
-+		      MLX5_ST_SZ_BYTES(query_vport_state_in));
-+	if (mlx5_cmd_query(nic, MLX5_ST_SZ_BYTES(query_vport_state_out)))
-+		return;
-+
-+	state = MLX5_GET(query_vport_state_out, &mdev->cmd.out, state);
-+	bpf_nic_set_link(nic, state == VPORT_STATE_UP, mlx5_query_speed(nic));
-+}
-+
-+/*
-+ * Steering and RSS. How a frame gets to its queue:
-+ *
-+ *   frame
-+ *     v
-+ *   L2 table   does a rule match the address?  --no--> drop
-+ *     v
-+ *   TTC table  which type of traffic is it?    --not IP--> TIR --> RQ 0
-+ *     v
-+ *   TIR        hash the headers of that type
-+ *     v
-+ *   RQT        look up the hash
-+ *     v
-+ *   RQ         of one channel
-+ */
-+
-+static const struct mlx5_match mlx5_ttc_rules[MLX5_NUM_TT] = {
-+	[MLX5_TT_IPV4_TCP]		= { ETH_P_IP,   4, IPPROTO_TCP },
-+	[MLX5_TT_IPV6_TCP]		= { ETH_P_IPV6, 6, IPPROTO_TCP },
-+	[MLX5_TT_IPV4_UDP]		= { ETH_P_IP,   4, IPPROTO_UDP },
-+	[MLX5_TT_IPV6_UDP]		= { ETH_P_IPV6, 6, IPPROTO_UDP },
-+	[MLX5_TT_IPV4_IPSEC_AH]		= { ETH_P_IP,   4, IPPROTO_AH },
-+	[MLX5_TT_IPV6_IPSEC_AH]		= { ETH_P_IPV6, 6, IPPROTO_AH },
-+	[MLX5_TT_IPV4_IPSEC_ESP]	= { ETH_P_IP,   4, IPPROTO_ESP },
-+	[MLX5_TT_IPV6_IPSEC_ESP]	= { ETH_P_IPV6, 6, IPPROTO_ESP },
-+	[MLX5_TT_IPV4]			= { ETH_P_IP,   4 },
-+	[MLX5_TT_IPV6]			= { ETH_P_IPV6, 6 },
-+};
-+
-+static const struct {
-+	u32 first;
-+	u32 last;
-+	struct mlx5_match mask;
-+} mlx5_groups[MLX5_NUM_FG] = {
-+	[MLX5_FG_ADDRS] = {
-+		.first	= 0,
-+		.last	= MLX5_MAX_ADDRS - 1,
-+		.mask	= { .dmac = MLX5_ADDR_BROADCAST },
-+	},
-+	[MLX5_FG_ALLMULTI] = {
-+		.first	= MLX5_L2_ALLMULTI,
-+		.last	= MLX5_L2_ALLMULTI,
-+		.mask	= { .dmac = MLX5_ADDR_MULTICAST },
-+	},
-+	[MLX5_FG_PROMISC] = {
-+		.first	= MLX5_L2_PROMISC,
-+		.last	= MLX5_L2_PROMISC,
-+	},
-+	[MLX5_FG_TTC_L4] = {
-+		.first	= MLX5_TT_IPV4_TCP,
-+		.last	= MLX5_TT_IPV6_IPSEC_ESP,
-+		.mask	= { 0xffff, 0xf, 0xff },
-+	},
-+	[MLX5_FG_TTC_L3] = {
-+		.first	= MLX5_TT_IPV4,
-+		.last	= MLX5_TT_IPV6,
-+		.mask	= { 0xffff, 0xf },
-+	},
-+	[MLX5_FG_TTC_ANY] = {
-+		.first	= MLX5_TT_ANY,
-+		.last	= MLX5_TT_ANY,
-+	},
-+};
-+
-+static int mlx5_create_rqt(struct bpf_nic *nic)
-+{
-+	u32 size = BIT(MLX5_CAP_GEN(mdev, log_max_rqt_size));
-+	__be32 __arena *rqns;
-+	void __arena *in;
-+
-+	size = min(size, MLX5_RQT_SIZE);
-+	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_RQT,
-+			   MLX5_ST_SZ_BYTES(create_rqt_in));
-+	MLX5_SET(create_rqt_in, in, rqt_context.rqt_max_size, size);
-+	MLX5_SET(create_rqt_in, in, rqt_context.rqt_actual_size, size);
-+
-+	rqns = mlx5_cmd_put(size * sizeof(*rqns));
-+	for (u32 i = 0; i < size; i++) {
-+		u32 queue = i % mdev->num_channels;
-+
-+		rqns[i] = cpu_to_be32(mdev->channels[queue].rq.obj.id);
-+	}
-+	return mlx5_create_obj(nic, &mdev->rqt, MLX5_CMD_OP_DESTROY_RQT);
-+}
-+
-+static void mlx5_set_tir_rss(void __arena *tirc, const struct mlx5_match *rule)
-+{
-+	u8 proto = rule->ip_protocol;
-+	u32 fields = MLX5_HASH_IP;
-+	void __arena *sel;
-+
-+	MLX5_SET(tirc, tirc, disp_type, MLX5_TIRC_DISP_TYPE_INDIRECT);
-+	MLX5_SET(tirc, tirc, indirect_table, mdev->rqt.id);
-+	MLX5_SET(tirc, tirc, rx_hash_fn, MLX5_RX_HASH_FN_TOEPLITZ);
-+	arena_memcpy(MLX5_ADDR_OF(tirc, tirc, rx_hash_toeplitz_key),
-+		     mdev->rss_key, sizeof(mdev->rss_key));
-+
-+	if (proto == IPPROTO_TCP || proto == IPPROTO_UDP)
-+		fields = MLX5_HASH_IP_L4PORTS;
-+	else if (proto == IPPROTO_AH || proto == IPPROTO_ESP)
-+		fields = MLX5_HASH_IP_IPSEC_SPI;
-+
-+	sel = MLX5_ADDR_OF(tirc, tirc, rx_hash_field_selector_outer);
-+	MLX5_SET(rx_hash_field_select, sel, selected_fields, fields);
-+	if (rule->ethertype == ETH_P_IPV6)
-+		MLX5_SET(rx_hash_field_select, sel, l3_prot_type,
-+			 MLX5_L3_PROT_TYPE_IPV6);
-+	if (proto == IPPROTO_UDP)
-+		MLX5_SET(rx_hash_field_select, sel, l4_prot_type,
-+			 MLX5_L4_PROT_TYPE_UDP);
-+}
-+
-+static int mlx5_create_tir(struct bpf_nic *nic, u32 tt)
-+{
-+	void __arena *in, *tirc;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_TIR,
-+			   MLX5_ST_SZ_BYTES(create_tir_in));
-+	tirc = MLX5_ADDR_OF(create_tir_in, in, ctx);
-+	MLX5_SET(tirc, tirc, transport_domain, mdev->td.id);
-+	if (tt == MLX5_TT_ANY)
-+		MLX5_SET(tirc, tirc, inline_rqn, mdev->channels[0].rq.obj.id);
-+	else
-+		mlx5_set_tir_rss(tirc, &mlx5_ttc_rules[tt]);
-+	return mlx5_create_obj(nic, &mdev->tirs[tt], MLX5_CMD_OP_DESTROY_TIR);
-+}
-+
-+static int mlx5_create_rss(struct bpf_nic *nic)
-+{
-+	int err;
-+
-+	arena_random(mdev->rss_key, sizeof(mdev->rss_key));
-+	err = mlx5_create_rqt(nic);
-+	if (err)
-+		return err;
-+
-+	for (u32 tt = 0; tt < MLX5_NUM_TT; tt++) {
-+		err = mlx5_create_tir(nic, tt);
-+		if (err)
-+			return err;
-+	}
-+	return 0;
-+}
-+
-+static int mlx5_create_ft(struct bpf_nic *nic, struct mlx5_obj __arena *ft,
-+			  u32 level, u32 log_size)
-+{
-+	void __arena *in, *ctx;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_FLOW_TABLE,
-+			   MLX5_ST_SZ_BYTES(create_flow_table_in));
-+	ctx = MLX5_ADDR_OF(create_flow_table_in, in, flow_table_context);
-+	MLX5_SET(flow_table_context, ctx, level, level);
-+	MLX5_SET(flow_table_context, ctx, log_size, log_size);
-+	return mlx5_create_obj(nic, ft, MLX5_CMD_OP_DESTROY_FLOW_TABLE);
-+}
-+
-+static int mlx5_set_root_ft(struct bpf_nic *nic, struct mlx5_obj __arena *ft)
-+{
-+	void __arena *in;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_SET_FLOW_TABLE_ROOT,
-+			   MLX5_ST_SZ_BYTES(set_flow_table_root_in));
-+	MLX5_SET(set_flow_table_root_in, in, table_id, ft->id);
-+	return mlx5_cmd_exec(nic);
-+}
-+
-+static void mlx5_set_match(void __arena *param, const struct mlx5_match *m)
-+{
-+	void __arena *h = MLX5_ADDR_OF(fte_match_param, param, outer_headers);
-+
-+	MLX5_SET(fte_match_set_lyr_2_4, h, dmac_47_16, m->dmac >> 16);
-+	MLX5_SET(fte_match_set_lyr_2_4, h, dmac_15_0, m->dmac);
-+	MLX5_SET(fte_match_set_lyr_2_4, h, ip_protocol, m->ip_protocol);
-+	if (MLX5_CAP_FLOWTABLE_NIC_RX(mdev, ft_field_support.outer_ip_version))
-+		MLX5_SET(fte_match_set_lyr_2_4, h, ip_version, m->ip_version);
-+	else
-+		MLX5_SET(fte_match_set_lyr_2_4, h, ethertype, m->ethertype);
-+}
-+
-+static bool mlx5_is_ttc_group(u32 group)
-+{
-+	return group >= MLX5_FG_TTC_L4;
-+}
-+
-+static int mlx5_create_group(struct bpf_nic *nic, u32 group)
-+{
-+	const struct mlx5_match *mask = &mlx5_groups[group].mask;
-+	struct mlx5_obj __arena *ft, *fg = &mdev->groups[group];
-+	void __arena *in;
-+
-+	ft = mlx5_is_ttc_group(group) ? &mdev->ttc_ft : &mdev->l2_ft;
-+	fg->table_id = ft->id;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_CREATE_FLOW_GROUP,
-+			   MLX5_ST_SZ_BYTES(create_flow_group_in));
-+	MLX5_SET(create_flow_group_in, in, table_id, ft->id);
-+	MLX5_SET(create_flow_group_in, in, start_flow_index,
-+		 mlx5_groups[group].first);
-+	MLX5_SET(create_flow_group_in, in, end_flow_index,
-+		 mlx5_groups[group].last);
-+	if (mask->dmac || mask->ethertype)
-+		MLX5_SET(create_flow_group_in, in, match_criteria_enable,
-+			 MLX5_MATCH_OUTER_HEADERS);
-+	mlx5_set_match(MLX5_ADDR_OF(create_flow_group_in, in, match_criteria),
-+		       mask);
-+	return mlx5_create_obj(nic, fg, MLX5_CMD_OP_DESTROY_FLOW_GROUP);
-+}
-+
-+static int mlx5_add_rule(struct bpf_nic *nic, u32 group, u32 index,
-+			 const struct mlx5_match *match)
-+{
-+	u32 dest_type = MLX5_IFC_FLOW_DESTINATION_TYPE_FLOW_TABLE;
-+	struct mlx5_obj __arena *fg = &mdev->groups[group];
-+	u32 dest_id = mdev->ttc_ft.id;
-+	void __arena *in, *ctx, *dest;
-+
-+	if (mlx5_is_ttc_group(group)) {
-+		dest_type = MLX5_IFC_FLOW_DESTINATION_TYPE_TIR;
-+		dest_id = mdev->tirs[index].id;
-+	}
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_SET_FLOW_TABLE_ENTRY,
-+			   MLX5_ST_SZ_BYTES(set_fte_in));
-+	MLX5_SET(set_fte_in, in, table_id, fg->table_id);
-+	MLX5_SET(set_fte_in, in, flow_index, index);
-+
-+	ctx = MLX5_ADDR_OF(set_fte_in, in, flow_context);
-+	MLX5_SET(flow_context, ctx, group_id, fg->id);
-+	MLX5_SET(flow_context, ctx, action, MLX5_FLOW_CONTEXT_ACTION_FWD_DEST);
-+	MLX5_SET(flow_context, ctx, destination_list_size, 1);
-+	mlx5_set_match(MLX5_ADDR_OF(flow_context, ctx, match_value), match);
-+
-+	dest = mlx5_cmd_put(MLX5_ST_SZ_BYTES(dest_format_struct));
-+	MLX5_SET(dest_format_struct, dest, destination_type, dest_type);
-+	MLX5_SET(dest_format_struct, dest, destination_id, dest_id);
-+	return mlx5_cmd_exec(nic);
-+}
-+
-+static int mlx5_del_rule(struct bpf_nic *nic, struct mlx5_obj __arena *ft,
-+			 u32 index)
-+{
-+	void __arena *in;
-+
-+	in = mlx5_cmd_init(MLX5_CMD_OP_DELETE_FLOW_TABLE_ENTRY,
-+			   MLX5_ST_SZ_BYTES(delete_fte_in));
-+	MLX5_SET(delete_fte_in, in, table_id, ft->id);
-+	MLX5_SET(delete_fte_in, in, flow_index, index);
-+	return mlx5_cmd_exec(nic);
-+}
-+
-+static u32 mlx5_ttc_group(u32 tt)
-+{
-+	if (tt == MLX5_TT_ANY)
-+		return MLX5_FG_TTC_ANY;
-+	return tt < MLX5_TT_IPV4 ? MLX5_FG_TTC_L4 : MLX5_FG_TTC_L3;
-+}
-+
-+/* The L2 table starts empty, configure() fills it */
-+static int mlx5_create_steering(struct bpf_nic *nic)
-+{
-+	int err;
-+
-+	err = mlx5_create_ft(nic, &mdev->ttc_ft, MLX5_TTC_FT_LEVEL,
-+			     MLX5_LOG_TTC_FT_SIZE);
-+	if (err)
-+		return err;
-+	err = mlx5_create_ft(nic, &mdev->l2_ft, MLX5_L2_FT_LEVEL,
-+			     MLX5_LOG_L2_FT_SIZE);
-+	if (err)
-+		return err;
-+	err = mlx5_set_root_ft(nic, &mdev->anchor_ft);
-+	if (err)
-+		return err;
-+
-+	for (u32 group = 0; group < MLX5_NUM_FG; group++) {
-+		err = mlx5_create_group(nic, group);
-+		if (err)
-+			return err;
-+	}
-+	for (u32 tt = 0; tt < MLX5_NUM_TT; tt++) {
-+		err = mlx5_add_rule(nic, mlx5_ttc_group(tt), tt,
-+				    &mlx5_ttc_rules[tt]);
-+		if (err)
-+			return err;
-+		mdev->num_ttc_rules++;
-+	}
-+	return mlx5_set_root_ft(nic, &mdev->l2_ft);
-+}
-+
-+/* Turn promisc or allmulti on or off: add or delete the one rule of @group */
-+static int mlx5_set_wildcard(struct bpf_nic *nic, u32 group,
-+			     bool __arena *is_on, bool on)
-+{
-+	u32 index = mlx5_groups[group].first;
-+	int err;
-+
-+	if (*is_on == on)
-+		return 0;
-+
-+	if (on)
-+		err = mlx5_add_rule(nic, group, index,
-+				    &mlx5_groups[group].mask);
-+	else
-+		err = mlx5_del_rule(nic, &mdev->l2_ft, index);
-+	if (err)
-+		return err;
-+
-+	*is_on = on;
-+	return 0;
-+}
-+
-+/*
-+ * MPFS, the switch between the PFs of a port, has to know the unicast addresses
-+ * of each PF. Its table is small.
-+ */
-+static bool mlx5_is_for_mpfs(u32 index, u64 addr)
-+{
-+	return MLX5_CAP_GEN(mdev, eswitch_manager) &&
-+	       !(addr & MLX5_ADDR_MULTICAST) &&
-+	       index + 1 < BIT(MLX5_CAP_GEN(mdev, log_max_l2_table));
-+}
-+
-+static int mlx5_find_addr(const u64 __arena *addrs, u64 addr)
-+{
-+	for (u32 i = 0; i < MLX5_MAX_ADDRS; i++) {
-+		if (addrs[i] == addr)
-+			return i;
-+	}
-+	return -ENOENT;
-+}
-+
-+static int mlx5_add_addr(struct bpf_nic *nic, u64 addr)
-+{
-+	struct mlx5_match match = { .dmac = addr };
-+	u32 index = mlx5_find_addr(mdev->addrs, 0);
-+	void __arena *in;
-+	int err;
-+
-+	err = mlx5_add_rule(nic, MLX5_FG_ADDRS, index, &match);
-+	if (err)
-+		return err;
-+	mdev->addrs[index] = addr;
-+
-+	if (mlx5_is_for_mpfs(index, addr)) {
-+		in = mlx5_cmd_init(MLX5_CMD_OP_SET_L2_TABLE_ENTRY,
-+				   MLX5_ST_SZ_BYTES(set_l2_table_entry_in));
-+		MLX5_SET(set_l2_table_entry_in, in, table_index, index);
-+		MLX5_SET64(set_l2_table_entry_in, in, mac_address, addr);
-+		mlx5_cmd_exec(nic);
-+	}
-+	return 0;
-+}
-+
-+static int mlx5_del_addr(struct bpf_nic *nic, u32 index)
-+{
-+	u64 addr = mdev->addrs[index];
-+	void __arena *in;
-+	int err;
-+
-+	err = mlx5_del_rule(nic, &mdev->l2_ft, index);
-+	if (err)
-+		return err;
-+	mdev->addrs[index] = 0;
-+
-+	if (mlx5_is_for_mpfs(index, addr)) {
-+		in = mlx5_cmd_init(MLX5_CMD_OP_DELETE_L2_TABLE_ENTRY,
-+				   MLX5_ST_SZ_BYTES(delete_l2_table_entry_in));
-+		MLX5_SET(delete_l2_table_entry_in, in, table_index, index);
-+		mlx5_cmd_exec(nic);
-+	}
-+	return 0;
-+}
-+
-+/* The rules of the addresses that stay are not touched, so no frame is lost */
-+static int mlx5_sync_addrs(struct bpf_nic *nic)
-+{
-+	u64 addr;
-+	int err;
-+
-+	for (u32 i = 0; i < MLX5_MAX_ADDRS; i++) {
-+		addr = mdev->addrs[i];
-+		if (!addr || mlx5_find_addr(mdev->new_addrs, addr) >= 0)
-+			continue;
-+		err = mlx5_del_addr(nic, i);
-+		if (err)
-+			return err;
-+	}
-+	for (u32 i = 0; i < MLX5_MAX_ADDRS; i++) {
-+		addr = mdev->new_addrs[i];
-+		if (!addr || mlx5_find_addr(mdev->addrs, addr) >= 0)
-+			continue;
-+		err = mlx5_add_addr(nic, addr);
-+		if (err)
-+			return err;
-+	}
-+	return 0;
-+}
-+
-+static void mlx5_set_vport_list(struct bpf_nic *nic, u32 type, u32 log_max)
-+{
-+	u64 kind = type == MLX5_NVPRT_LIST_TYPE_MC ? MLX5_ADDR_MULTICAST : 0;
-+	void __arena *in, *ctx;
-+	__be64 __arena *entry;
-+	u32 size = 0;
-+
-+	in = mlx5_modify_vport_init();
-+	for (u32 i = 0; i < MLX5_MAX_ADDRS && size < BIT(log_max); i++) {
-+		u64 addr = mdev->new_addrs[i];
-+
-+		if (!addr || (addr & MLX5_ADDR_MULTICAST) != kind)
-+			continue;
-+		entry = mlx5_cmd_put(sizeof(*entry));
-+		*entry = cpu_to_be64(addr);
-+		size++;
-+	}
-+
-+	MLX5_SET(modify_nic_vport_context_in, in,
-+		 field_select.addresses_list, 1);
-+	ctx = MLX5_ADDR_OF(modify_nic_vport_context_in, in, nic_vport_context);
-+	MLX5_SET(nic_vport_context, ctx, allowed_list_type, type);
-+	MLX5_SET(nic_vport_context, ctx, allowed_list_size, size);
-+	mlx5_cmd_exec(nic);
-+}
-+
-+/* Tell the eswitch what to pass to this function. It is free to refuse. */
-+static void mlx5_update_vport(struct bpf_nic *nic)
-+{
-+	void __arena *in, *ctx;
-+
-+	mlx5_set_vport_list(nic, MLX5_NVPRT_LIST_TYPE_UC,
-+			    MLX5_CAP_GEN(mdev, log_max_current_uc_list));
-+	mlx5_set_vport_list(nic, MLX5_NVPRT_LIST_TYPE_MC,
-+			    MLX5_CAP_GEN(mdev, log_max_current_mc_list));
-+
-+	in = mlx5_modify_vport_init();
-+	MLX5_SET(modify_nic_vport_context_in, in, field_select.promisc, 1);
-+	ctx = MLX5_ADDR_OF(modify_nic_vport_context_in, in, nic_vport_context);
-+	MLX5_SET(nic_vport_context, ctx, promisc_mc, mdev->allmulti);
-+	MLX5_SET(nic_vport_context, ctx, promisc_all, mdev->promisc);
-+	mlx5_cmd_exec(nic);
-+}
-+
-+/* The addresses to receive are in mdev->new_addrs */
-+__weak __noinline int mlx5_set_rx_mode(struct bpf_nic *nic __arg_trusted,
-+				       bool promisc, bool allmulti)
-+{
-+	int err;
-+
-+	err = mlx5_set_wildcard(nic, MLX5_FG_PROMISC, &mdev->promisc, promisc);
-+	if (err)
-+		return err;
-+	err = mlx5_set_wildcard(nic, MLX5_FG_ALLMULTI, &mdev->allmulti,
-+				allmulti);
-+	if (err)
-+		return err;
-+	err = mlx5_sync_addrs(nic);
-+	if (err)
-+		return err;
-+
-+	mlx5_update_vport(nic);
-+	return 0;
-+}
-+
-+/* A table can be destroyed when it is not the root and has no rules */
-+static int mlx5_stop_traffic(struct bpf_nic *nic)
-+{
-+	int err;
-+
-+	if (mdev->up)
-+		mlx5_set_admin_state(nic, false);
-+	err = mlx5_set_root_ft(nic, &mdev->anchor_ft);
-+	if (err)
-+		return err;
-+
-+	if (mdev->up) {
-+		mdev->up = false;
-+		arena_memset(mdev->new_addrs, 0, sizeof(mdev->new_addrs));
-+		err = mlx5_set_rx_mode(nic, false, false);
-+		if (err)
-+			return err;
-+	}
-+
-+	for (u32 tt = 0; tt < mdev->num_ttc_rules; tt++) {
-+		err = mlx5_del_rule(nic, &mdev->ttc_ft, tt);
-+		if (err)
-+			return err;
-+	}
-+	mdev->num_ttc_rules = 0;
-+	return 0;
-+}
-+
- /* The ops that sleep */
- 
- /* The cards of this driver, for probe() and for the loader */
-@@ -1704,17 +2385,31 @@ int BPF_PROG(mlx5_probe, struct bpf_nic *nic, const struct bpf_nic_hw *hw)
- 	if (err)
- 		return err;
- 
-+	err = mlx5_disable_local_lb(nic);
-+	if (err)
-+		return err;
- 	err = mlx5_create_resources(nic);
-+	if (err)
-+		return err;
-+	/* An empty table, to be the root while there is no other */
-+	err = mlx5_create_ft(nic, &mdev->anchor_ft, MLX5_ANCHOR_FT_LEVEL, 0);
- 	if (err)
- 		return err;
- 	mdev->last_probe_obj = mdev->last_obj;
- 
- 	err = mlx5_query_vport(nic);
-+	if (err)
-+		return err;
-+	err = mlx5_query_max_mtu(nic);
- 	if (err)
- 		return err;
- 	err = mlx5_alloc_channels(nic, hw->max_queues);
- 	if (err)
- 		return err;
-+	err = bpf_nic_set_info(nic, mdev->perm_addr, mdev->num_channels,
-+			       mdev->max_mtu);
-+	if (err)
-+		return err;
- 
- 	return 0;
- }
-@@ -1725,6 +2420,10 @@ int BPF_PROG(mlx5_remove, struct bpf_nic *nic)
- 	if (!mdev || !mdev->enabled)
- 		return 0;
- 
-+	/* Delete the rules of a failed open(), to free their tables */
-+	if (mdev->anchor_ft.exists && mlx5_stop_traffic(nic))
-+		return mlx5_function_teardown(nic);
-+
- 	mlx5_destroy_objs(nic, NULL);
- 	return mlx5_function_teardown(nic);
- }
-@@ -1734,25 +2433,66 @@ int BPF_PROG(mlx5_open, struct bpf_nic *nic)
- {
- 	int err;
- 
-+	mdev->queue_error = false;
-+	err = mlx5_create_eq(nic, &mdev->async_eq, 0,
-+			     BIT(MLX5_EVENT_TYPE_PORT_CHANGE) |
-+			     BIT(MLX5_EVENT_TYPE_CQ_ERROR) |
-+			     BIT(MLX5_EVENT_TYPE_WQ_CATAS_ERROR) |
-+			     BIT(MLX5_EVENT_TYPE_WQ_INVAL_REQ_ERROR) |
-+			     BIT(MLX5_EVENT_TYPE_WQ_ACCESS_ERROR));
-+	if (err)
-+		return err;
- 	err = mlx5_open_channels(nic);
-+	if (err)
-+		return err;
-+	err = mlx5_create_rss(nic);
-+	if (err)
-+		return err;
-+	err = mlx5_create_steering(nic);
- 	if (err)
- 		return err;
- 
-+	mdev->up = true;
-+	mlx5_set_admin_state(nic, true);
-+	mdev->link_changed = true;	/* no event comes if it was up */
- 	return 0;
- }
- 
- SEC("struct_ops.s")
- int BPF_PROG(mlx5_close, struct bpf_nic *nic)
- {
-+	int err;
-+
-+	err = mlx5_stop_traffic(nic);
-+	if (err)
-+		return err;
- 	return mlx5_destroy_objs(nic, mdev->last_probe_obj);
- }
- 
-+SEC("struct_ops.s")
-+int BPF_PROG(mlx5_configure, struct bpf_nic *nic,
-+	     const struct bpf_nic_config *cfg)
-+{
-+	int err;
-+
-+	err = mlx5_set_mtu(nic, cfg->mtu);
-+	if (err)
-+		return err;
-+
-+	mdev->new_addrs[0] = cfg->addr;
-+	mdev->new_addrs[1] = MLX5_ADDR_BROADCAST;
-+	for (u32 i = 0; i < BPF_NIC_MAX_MC; i++)
-+		mdev->new_addrs[2 + i] = i < cfg->mc_count ? cfg->mc[i] : 0;
-+	return mlx5_set_rx_mode(nic, cfg->promisc, cfg->allmulti);
-+}
-+
- SEC("struct_ops.s")
- int BPF_PROG(mlx5_service, struct bpf_nic *nic)
- {
- 	u64 now = bpf_ktime_get_ns();
- 
- 	mlx5_poll_eq(nic, &mdev->pages_eq, false);
-+	mlx5_poll_eq(nic, &mdev->async_eq, true);
- 
- 	if (now >= mdev->next_health_poll) {
- 		mdev->next_health_poll = now + MLX5_HEALTH_POLL_NS;
-@@ -1762,9 +2502,13 @@ int BPF_PROG(mlx5_service, struct bpf_nic *nic)
- 		mlx5_poll_heartbeat(nic);
- 		mlx5_update_missed(nic);
- 	}
-+	if (mdev->up && mdev->link_changed)
-+		mlx5_update_carrier(nic);
- 
- 	if (mdev->lost)
- 		return -ENETRESET;
-+	if (mdev->up && mdev->queue_error)
-+		return -EIO;
- 	return 0;
- }
- 
-@@ -1774,6 +2518,7 @@ struct bpf_nic_ops driver = {
- 	.remove		= (void *)mlx5_remove,
- 	.open		= (void *)mlx5_open,
- 	.close		= (void *)mlx5_close,
-+	.configure	= (void *)mlx5_configure,
- 	.service	= (void *)mlx5_service,
- 	.xmit		= (void *)mlx5_xmit,
- 	.tx_flush	= (void *)mlx5_tx_flush,
-diff --git a/drivers/net/bpf_nic/progs/mlx5.h b/drivers/net/bpf_nic/progs/mlx5.h
-index 92d8f3291b4d..54840c648a70 100644
---- a/drivers/net/bpf_nic/progs/mlx5.h
-+++ b/drivers/net/bpf_nic/progs/mlx5.h
-@@ -50,6 +50,9 @@
- 	MLX5_GET(cmd_hca_cap, (mdev)->caps.gen_max, cap)
- #define MLX5_CAP_ETH(mdev, cap) \
- 	MLX5_GET(per_protocol_networking_offload_caps, (mdev)->caps.eth, cap)
-+#define MLX5_CAP_FLOWTABLE_NIC_RX(mdev, cap) \
-+	MLX5_GET(flow_table_nic_cap, (mdev)->caps.flow_table, \
-+		 flow_table_properties_nic_receive.cap)
- 
- #define PCI_VENDOR_ID_MELLANOX		0x15b3
- #define MLX5_DEV_ID_CONNECTX6_DX	0x101d
-@@ -86,12 +89,16 @@
- #define MLX5_EQN_SHIFT			24
- 
- /* Registers of the command ACCESS_REG */
-+#define MLX5_REG_PMTU			0x5003
-+#define MLX5_REG_PTYS			0x5004
-+#define MLX5_REG_PAOS			0x5006
- #define MLX5_REG_HOST_ENDIANNESS	0x7004
- #define MLX5_HOST_ENDIANNESS_SZ		16
- 
- /* Capabilities */
- #define MLX5_CAP_GENERAL		0
- #define MLX5_CAP_ETHERNET_OFFLOADS	1
-+#define MLX5_CAP_FLOW_TABLE		7
- #define MLX5_LOG_MAX_QP			12
- #define MLX5_LOG_MAX_LSO		16
- 
-@@ -327,12 +334,86 @@ struct mlx5_db {
- 	DIV_ROUND_UP(MLX5_INLINE_OFFSET + BPF_NIC_TX_MAX_HDR + \
- 		     sizeof(struct mlx5_wqe_data_seg), MLX5_SEND_WQE_BB)
- 
-+/* The port and the vport */
-+#define MLX5E_ETH_HARD_MTU		(ETH_HLEN + VLAN_HLEN + ETH_FCS_LEN)
-+#define MLX5_PORT_UP			1
-+#define MLX5_PORT_DOWN			2
-+#define MLX5_PTYS_EN			BIT(2)
-+#define VPORT_STATE_UP			1
-+#define MLX5_VPORT_ADMIN_STATE_DOWN	0
-+#define MLX5_VPORT_ADMIN_STATE_AUTO	2
-+#define MLX5_NVPRT_LIST_TYPE_UC		0
-+#define MLX5_NVPRT_LIST_TYPE_MC		1
-+
-+/* RSS */
-+#define MLX5_RQT_SIZE			256
-+#define MLX5_RSS_KEY_SIZE	MLX5_FLD_SZ_BYTES(tirc, rx_hash_toeplitz_key)
-+#define MLX5_L3_PROT_TYPE_IPV6		1
-+#define MLX5_L4_PROT_TYPE_UDP		1
-+#define MLX5_HASH_IP			0x03
-+#define MLX5_HASH_IP_L4PORTS		0x0f
-+#define MLX5_HASH_IP_IPSEC_SPI		0x13
-+
-+/* Steering. Addresses are in the format of ether_addr_to_u64(). */
-+#define MLX5_MATCH_OUTER_HEADERS	BIT(0)
-+#define MLX5_ADDR_MULTICAST		0x010000000000
-+#define MLX5_ADDR_BROADCAST		0xffffffffffff
-+#define MLX5_MAX_ADDRS			(2 + BPF_NIC_MAX_MC)
-+
-+/* A table can only forward to a higher level */
-+#define MLX5_L2_FT_LEVEL		1
-+#define MLX5_TTC_FT_LEVEL		2
-+#define MLX5_ANCHOR_FT_LEVEL		3
-+
-+/* The entries of the L2 table: one for each address, then these two */
-+#define MLX5_L2_ALLMULTI		MLX5_MAX_ADDRS
-+#define MLX5_L2_PROMISC			(MLX5_MAX_ADDRS + 1)
-+#define MLX5_LOG_L2_FT_SIZE		8
-+
-+/* The entries of the TTC table, the classifier of traffic types */
-+enum mlx5_traffic_types {
-+	MLX5_TT_IPV4_TCP,
-+	MLX5_TT_IPV6_TCP,
-+	MLX5_TT_IPV4_UDP,
-+	MLX5_TT_IPV6_UDP,
-+	MLX5_TT_IPV4_IPSEC_AH,
-+	MLX5_TT_IPV6_IPSEC_AH,
-+	MLX5_TT_IPV4_IPSEC_ESP,
-+	MLX5_TT_IPV6_IPSEC_ESP,
-+	MLX5_TT_IPV4,
-+	MLX5_TT_IPV6,
-+	MLX5_TT_ANY,
-+	MLX5_NUM_TT,
-+};
-+
-+#define MLX5_LOG_TTC_FT_SIZE		4
-+
-+/* A flow group is a range of entries that have the same mask */
-+enum {
-+	MLX5_FG_ADDRS,
-+	MLX5_FG_ALLMULTI,
-+	MLX5_FG_PROMISC,
-+	MLX5_FG_TTC_L4,
-+	MLX5_FG_TTC_L3,
-+	MLX5_FG_TTC_ANY,
-+	MLX5_NUM_FG,
-+};
-+
-+/* The value of an entry, or the mask of a group */
-+struct mlx5_match {
-+	u16 ethertype;
-+	u8 ip_version;
-+	u8 ip_protocol;
-+	u64 dmac;
-+};
-+
- /* The rest is the state of the driver. Counters of rings are free running. */
- 
- /* Something that a command has created in the card */
- struct mlx5_obj {
- 	struct mlx5_obj __arena *prev;
- 	u32 id;
-+	u32 table_id;		/* of a flow group */
- 	u16 destroy_opcode;
- 	bool exists;
- };
-@@ -417,6 +498,7 @@ struct mlx5_dev {
- 		u32 gen[MLX5_ST_SZ_DW(cmd_hca_cap)];
- 		u32 gen_max[MLX5_ST_SZ_DW(cmd_hca_cap)];
- 		u32 eth[MLX5_ST_SZ_DW(cmd_hca_cap)];
-+		u32 flow_table[MLX5_ST_SZ_DW(cmd_hca_cap)];
- 	} caps;
- 
- 	struct mlx5_obj __arena *last_obj;
-@@ -424,6 +506,7 @@ struct mlx5_dev {
- 	struct mlx5_obj uar;
- 	struct mlx5_eq pages_eq;	/* polled, never armed */
- 
-+	struct mlx5_eq async_eq;	/* from open() to close() */
- 	struct mlx5_obj pd;
- 	struct mlx5_obj td;
- 	struct mlx5_obj mkey;
-@@ -432,9 +515,30 @@ struct mlx5_dev {
- 	u32 out_of_buffer;
- 	u32 inline_mode;
- 	u32 min_inline;
-+	bool queue_error;
-+	bool up;
- 	u32 num_channels;
- 	struct mlx5_channel channels[BPF_NIC_MAX_QUEUES];
- 
-+	struct mlx5_obj rqt;
-+	struct mlx5_obj tirs[MLX5_NUM_TT];
-+	u32 rss_key[MLX5_RSS_KEY_SIZE / sizeof(u32)];
-+
-+	struct mlx5_obj anchor_ft;
-+	struct mlx5_obj l2_ft;
-+	struct mlx5_obj ttc_ft;
-+	struct mlx5_obj groups[MLX5_NUM_FG];
-+	u32 num_ttc_rules;
-+	u64 addrs[MLX5_MAX_ADDRS];	/* by entry of l2_ft, 0 if free */
-+	u64 new_addrs[MLX5_MAX_ADDRS];
-+	bool allmulti;
-+	bool promisc;
-+
-+	u64 perm_addr;
-+	u32 max_mtu;
-+	u32 mtu;
-+	bool link_changed;
-+
- 	/* pages_cmd can run while cmd does, see mlx5_cmd_run() */
- 	struct mlx5_cmd cmd;
- 	struct mlx5_cmd pages_cmd;
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_nic.c b/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
-index 1e6d6414fbeb..c7618f463395 100644
---- a/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
-+++ b/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
-@@ -91,6 +91,8 @@ void test_bpf_nic(void)
- 
- 	if (test__start_subtest("igb"))
- 		load_driver("bpf_nic_igb.bpf.o");
-+	if (test__start_subtest("mlx5"))
-+		load_driver("bpf_nic_mlx5.bpf.o");
- 
- 	for (i = 0; i < ARRAY_SIZE(refusals); i++)
- 		if (test__start_subtest(refusals[i].map))
-diff --git a/tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c b/tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c
-new file mode 100644
-index 000000000000..743057c675f2
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c
-@@ -0,0 +1,5 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) && \
-+	defined(__BPF_FEATURE_LOAD_ACQ_STORE_REL)
-+#include "bpf_nic/progs/mlx5.bpf.c"
-+#endif
+I guess the bifurcation logic should be implemented in a follow up series.
+
+Best regards
+
+Heinrich
+
+> 
+> Add driver to support PCIe controller on Spacemit K3 PCIe.
+> 
+> Link: https://spacemit.com/community/document/info?lang=en&nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/14_connectivity/pcie.md
+> Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+> Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+> ---
+>   drivers/pci/controller/dwc/Kconfig            |   4 +-
+>   drivers/pci/controller/dwc/pcie-spacemit-k1.c | 137 ++++++++++++++++++
+>   2 files changed, 139 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/Kconfig b/drivers/pci/controller/dwc/Kconfig
+> index 0a0d56fcf0ac..b936672fa306 100644
+> --- a/drivers/pci/controller/dwc/Kconfig
+> +++ b/drivers/pci/controller/dwc/Kconfig
+> @@ -443,7 +443,7 @@ config PCIE_SOPHGO_DW
+>   	  Sophgo SoCs.
+>   
+>   config PCIE_SPACEMIT_K1
+> -	tristate "SpacemiT K1 PCIe controller (host mode)"
+> +	tristate "SpacemiT PCIe controller (host mode)"
+>   	depends on ARCH_SPACEMIT || COMPILE_TEST
+>   	depends on HAS_IOMEM
+>   	select PCIE_DW_HOST
+> @@ -451,7 +451,7 @@ config PCIE_SPACEMIT_K1
+>   	default ARCH_SPACEMIT
+>   	help
+>   	  Enables support for the DesignWare based PCIe controller in
+> -	  the SpacemiT K1 SoC operating in host mode.  Three controllers
+> +	  the SpacemiT SoC operating in host mode. Three controllers
+>   	  are available on the K1 SoC; the first of these shares a PHY
+>   	  with a USB 3.0 host controller (one or the other can be used).
+>   
+> diff --git a/drivers/pci/controller/dwc/pcie-spacemit-k1.c b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> index f20c74eca73e..9fd0c946bc59 100644
+> --- a/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> +++ b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> @@ -31,8 +31,18 @@
+>   #define SMLH_LINK_UP			BIT(1)
+>   #define RDLH_LINK_UP			BIT(12)
+>   
+> +#define INTR_STATUS				0x0010
+> +
+>   #define INTR_ENABLE				0x0014
+>   #define MSI_CTRL_INT			BIT(11)
+> +#define RDLH_LINK_UP_INT		BIT(20)
+> +
+> +#define K3_PHY_AHB_IRQSTATUS_INTX		0x0008
+> +
+> +#define K3_ADDR_INTR_STATUS1			0x0018
+> +
+> +#define K3_CACHE_MSTR_AWCACHE_MODE	GENMASK(14, 11)
+> +#define K3_CACHE_MSTR_AWCACHE_BEHAVIOR	0xf
+>   
+>   /* Some controls require APMU regmap access */
+>   #define SYSCON_APMU			"spacemit,apmu"
+> @@ -47,6 +57,9 @@
+>   
+>   #define PCIE_CONTROL_LOGIC			0x0004
+>   #define PCIE_SOFT_RESET			BIT(0)
+> +#define PCIE_PERSTN_OE			BIT(24)
+> +#define PCIE_PERSTN_OUT			BIT(25)
+> +#define PCIE_IGNORE_PERSTN		BIT(31)
+>   
+>   struct k1_pcie;
+>   
+> @@ -318,6 +331,121 @@ static int k1_pcie_parse_port(struct k1_pcie *k1)
+>   	return ret;
+>   }
+>   
+> +static int k3_pcie_init(struct dw_pcie_rp *pp)
+> +{
+> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> +	struct k1_pcie *k1 = to_k1_pcie(pci);
+> +	u32 reset_ctrl = k1->pmu_off + PCIE_CLK_RESET_CONTROL;
+> +	u32 val;
+> +	int ret;
+> +
+> +	regmap_clear_bits(k1->pmu, reset_ctrl, LTSSM_EN);
+> +
+> +	k1_pcie_toggle_soft_reset(k1);
+> +
+> +	/* K3: Set IGNORE_PERSTN and drive PERSTN_OE high (assert reset) */
+> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> +			   PCIE_IGNORE_PERSTN | PCIE_PERSTN_OE |
+> +			   PCIE_PERSTN_OUT,
+> +			   PCIE_IGNORE_PERSTN | PCIE_PERSTN_OE);
+> +
+> +	ret = k1_pcie_enable_resources(k1);
+> +	if (ret)
+> +		goto failed_resources;
+> +
+> +	regmap_set_bits(k1->pmu, reset_ctrl, PCIE_AUX_PWR_DET);
+> +	regmap_clear_bits(k1->pmu, reset_ctrl, APP_HOLD_PHY_RST);
+> +
+> +	ret = phy_bulk_init(k1->phy_count, k1->phys);
+> +	if (ret)
+> +		goto failed_phy_init;
+> +
+> +	ret = phy_bulk_power_on(k1->phy_count, k1->phys);
+> +	if (ret)
+> +		goto failed_phy_power_on;
+> +
+> +	msleep(PCIE_T_PVPERL_MS);
+> +
+> +	regmap_set_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> +			PCIE_PERSTN_OUT | PCIE_PERSTN_OE);
+> +
+> +	val = dw_pcie_readl_dbi(pci, GEN3_EQ_CTRL);
+> +	val = u32_replace_bits(val, BIT(7), GEN3_EQ_CTRL_PSET_REQ_VEC);
+> +	dw_pcie_writel_dbi(pci, GEN3_EQ_CTRL, val);
+> +
+> +	k1_pcie_set_device_id(k1);
+> +
+> +	/* Finally, as a workaround, disable ASPM L1 */
+> +	k1_pcie_disable_aspm_l1(k1);
+> +
+> +	return 0;
+> +
+> +failed_phy_power_on:
+> +	phy_bulk_exit(k1->phy_count, k1->phys);
+> +failed_phy_init:
+> +	k1_pcie_disable_resources(k1);
+> +failed_resources:
+> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> +			   PCIE_PERSTN_OUT | PCIE_PERSTN_OE, PCIE_PERSTN_OE);
+> +
+> +	return ret;
+> +}
+> +
+> +static void k3_pcie_deinit(struct dw_pcie_rp *pp)
+> +{
+> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> +	struct k1_pcie *k1 = to_k1_pcie(pci);
+> +
+> +	/* Assert fundamental reset (drive PERST# low) */
+> +	regmap_update_bits(k1->pmu, k1->pmu_off + PCIE_CONTROL_LOGIC,
+> +			   PCIE_PERSTN_OUT | PCIE_PERSTN_OE, PCIE_PERSTN_OE);
+> +
+> +	phy_bulk_power_off(k1->phy_count, k1->phys);
+> +	phy_bulk_exit(k1->phy_count, k1->phys);
+> +
+> +	k1_pcie_disable_resources(k1);
+> +}
+> +
+> +static int k3_pcie_msi_host_init(struct dw_pcie_rp *pp)
+> +{
+> +	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+> +	u32 val;
+> +
+> +	dw_pcie_dbi_ro_wr_en(pci);
+> +
+> +	/* For IMSIC interrupt */
+> +	val = dw_pcie_readl_dbi(pci, COHERENCY_CTRL3);
+> +	val = u32_replace_bits(val, K3_CACHE_MSTR_AWCACHE_BEHAVIOR,
+> +			       K3_CACHE_MSTR_AWCACHE_MODE);
+> +	dw_pcie_writel_dbi(pci, COHERENCY_CTRL3, val);
+> +
+> +	dw_pcie_dbi_ro_wr_dis(pci);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct dw_pcie_host_ops k3_pcie_host_ops = {
+> +	.init		= k3_pcie_init,
+> +	.deinit		= k3_pcie_deinit,
+> +	.msi_init	= k3_pcie_msi_host_init,
+> +};
+> +
+> +static int k3_pcie_parse_port(struct k1_pcie *k1)
+> +{
+> +	u32 status0, status1, status2;
+> +
+> +	/* Clear the status registers */
+> +	status0 = readl_relaxed(k1->link + K3_PHY_AHB_IRQSTATUS_INTX);
+> +	status1 = readl_relaxed(k1->link + INTR_STATUS);
+> +	status2 = readl_relaxed(k1->link + K3_ADDR_INTR_STATUS1);
+> +
+> +	writel_relaxed(status0, k1->link + K3_PHY_AHB_IRQSTATUS_INTX);
+> +	writel_relaxed(status1, k1->link + INTR_STATUS);
+> +	writel_relaxed(status2, k1->link + K3_ADDR_INTR_STATUS1);
+> +
+> +	return k1_pcie_parse_port(k1);
+> +}
+> +
+>   static int k1_pcie_probe(struct platform_device *pdev)
+>   {
+>   	const struct k1_pcie_device_data *data;
+> @@ -395,8 +523,17 @@ static const struct k1_pcie_device_data k1_pcie_device_data = {
+>   	.device_id	= PCI_DEVICE_ID_SPACEMIT_K1,
+>   };
+>   
+> +static const struct k1_pcie_device_data k3_pcie_device_data = {
+> +	.host_ops	= &k3_pcie_host_ops,
+> +	.ops		= &k1_pcie_ops,
+> +	.parse_port	= k3_pcie_parse_port,
+> +	.max_phy_count	= 6,
+> +	.device_id	= PCI_DEVICE_ID_SPACEMIT_K3,
+> +};
+> +
+>   static const struct of_device_id k1_pcie_of_match_table[] = {
+>   	{ .compatible = "spacemit,k1-pcie", .data = &k1_pcie_device_data },
+> +	{ .compatible = "spacemit,k3-pcie", .data = &k3_pcie_device_data },
+>   	{ }
+>   };
+>   MODULE_DEVICE_TABLE(of, k1_pcie_of_match_table);
+
