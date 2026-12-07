@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670146;
-	b=ZDjS5OCcgScMY+hSdtGNKdCn/mmF3EcBvxBewWqLVNX5PwJwu3vSM3MO0IN9ncsIoP59
-	 e51zhkPgbp562ovtpddKFMG+fj7nuggbAmTN1PJ3f3mOSlWjCmmD4LaGzMU0QyXzAlTpj
-	 wSezgtUgaKet/gbz5EkgyE8hAenCkjfRWIrVaOsvrB3OWq6mNhhTPYI5yLjYsDQcTr6rL
-	 LFvP/KsdC/ISk0dROnXdJS9pex3j7NFlnd8Yta+xQ1DhM0RrNwRWqf0xXyh0SwT0cSe12
-	 gZpsrcI8yzzHAKbjtcYEuN2BH+9dFSFLWOuQxxo35LGEDEmK3vgzE6pPEV+S3igB1+g==
+	t=1796670273;
+	b=jOi2aEATp86SZAQbZXoUbglLRU3THXgZxBof3bWHnUmbKTshxl0yXcODsOY8jveTCwJr
+	 g84VMbea1NYajMVNIc55K6GUjw+yRxJxGz67kuBfnNJWyAEvHlJpvydMUGMV2CalBr58w
+	 isNB5laLoRpM8VTTGGGQfQZexKG4Z65M0bmCB2A+6Qc67YWrGGcjFliwk9ZqYMNMMCAdU
+	 fYbqVz0FSMy4rYyPqrfjO3GGlpGAHZ117lqgkVMPAL+3lOcaXA9L/SO8dwVtsY6atFJyc
+	 qiKYnbf5jtGYo5doCXAXD8gjPnlmQy2hhADoKR+rRbkihgBskP1lbjgK65sjQ8NOVtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670146;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dVa92KPqmtkXbZ4WvhGfCWPAPSoyZrWm3vbeAXtenjY=;
-	b=nYolLYWhkqkFXrZFw65cQESlvsERFDvVYq+LTy8UH8BAxTqQALwv7E3w3O4AT64VfrhG
-	 8fIVGeHq1wxNGPrapvwvIj+y5MyamXnrmhalse+KkK+oUNZaYSK1UC9I+T+xg3V36upZY
-	 DlqmA9AuNRHTbBJGsTiaaZ4o8qc63MOXnaKDzHGnPHKMoQ1a1KVAIm4s+puJSoCGFxhCi
-	 xnRp3vPG4wLoArAq50QI/RsbBDy7q+aylegfbx2DOIBkq4zoMDye3S06Na7p+v9LK0+sm
-	 9fGvI44QxmzgwnbUi4FaFpgQxHuzpNKWTwtodi54KEADE6dECVX6Esq45QdiYooTRZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670273;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7mF2JP8SeOAKFlqtet+CiXSgovvUUHv6gqtPjevlGlk=;
+	b=Set2MnCRm8dKbklTsAaArQtv2HoF1VRQBoNe7WyvwkbpeDvWOu9MpVBl6HIeYJxF6+1y
+	 GL6ecEp8xGULvPft5+UCZzvraBZ5VRIhjkEATH8RaGebOQhYs7+8zU4zK6K42xzoQNRJw
+	 8Dc3KfdNZG9aULN9uYH+AUDzMXRjS8iQ0lngf1jkUJrz25FnQiB4gT41w6KdoYIVrunE3
+	 BsELva8FrKDHWDb1g6ztSvj5NxxdX+a6SRR+1pPyoMxBfPYC9qxVJfcRA/Rik5WLsyJSJ
+	 5+AkZR61hPRmVPyMRaZQPoTFhgC5GrM6mIZVPAnSXicfGkSeKP4miWgH3L+yUnrhExg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+MrHyV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KtUvUT9m;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7148F606A32F;
-	Mon,  7 Dec 2026 19:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB524606A335
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 19:04:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB524606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+MrHyV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6A41F00936;
-	Mon,  7 Dec 2026 19:02:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670146;
-	bh=dVa92KPqmtkXbZ4WvhGfCWPAPSoyZrWm3vbeAXtenjY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UB+MrHyVHQ1xXjJzD8Cq4gCpJUeVrqc8GLg4DKLtbB0U+mqW/JHOp53+DS3z64+9M
-	 cOYZPRS2Co0fIWYydTvYZNjFU/B3TlZ58sqxNEvmcxTHf9ocRCIbBe6SUuT/mQBIXd
-	 jYXBOi2iXSKxpDiVYrm/oHBMU6pm83R1WXuwH+iSAtr1+wcStbGzGz78+Mo/mpNYDS
-	 eFeNPA51yTj5+3t9sNA2EjuOff0izHyiruEXJSAeqmjAoUqfr8v/4FdpAEZfSWqAwd
-	 8xwFYffPtigcK+HK9qMoz1NC85kUYmj7u0lTV/pbxwFe7US+9PxIO70T1OjOhcxMUq
-	 YLEdJWVqCUt2A==
-Message-ID: <sashiko-outbox-254814@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 01/34] gpu: nova-core: populate VF information in
- GSP_INIT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <d8218646f43ae8ad09c575827db4202c24b79e5c.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <d8218646f43ae8ad09c575827db4202c24b79e5c.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:02:24 +0000
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KtUvUT9m
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id DDC8E40E0252;
+	Mon,  7 Dec 2026 19:04:24 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 5SF_Lq0gpFzV; Mon,  7 Dec 2026 19:04:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796670261; bh=7mF2JP8SeOAKFlqtet+CiXSgovvUUHv6gqtPjevlGlk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=KtUvUT9mOvz6Pg/+BxUf0ovl+YykJRtxtzmlzF+4bZXXIDRnC8WfD6bLO2VSXDuYp
+	 vtDETCQeNaqaDogdwkoiARwQtG3nTcwmJBL6/Es+89CdHTcxPitlQjJctm7ogUCvrW
+	 UL0p6+bWeo9bLiuE5KJI6dZq9jA5ZZF7/d3qOCqPEpkyT7iSwiKZgXtdtnxHJpBj48
+	 UiZ7sO/aLrR8MEgxYv5/lju2IAZ3wM0KvJzoQ5pNsX4pN7MQMrojjz3b8uXN7RFFbU
+	 aAyw2jD2hQqB0O3rtngbP+WE2bt/DT9266XcHrx7Sy/IQJBVr+OcAtHoMwu/vV/WnC
+	 t927pnc5WZ0Ojg+A2N/4hfgYpHK8wMALqkNNcRrJ3pA0U8G/vmJFhpCHcSIduPkInY
+	 0qT6F7YjJsMreMA+bVquTsAKoFI0O2tAnyARGVvm6M5fKpOl+c/7/AWQBHbuFgZwFl
+	 30dVj/DbqKdhF44pDo57h4mb+s3odHZ3f//7waepzYZ//TCeiKapYP4eg7tAUikP1v
+	 jdaX6yOBZ13kqN3fmu65ENbuigmdENgoS4Aimqlx2jBgjZej8Cst/Tqi+cphcjUvem
+	 aBP9xdOUslym35QGkg8tV15TUs+r+foFiiJeoxjMLOmh38WRjm6CJIqO+B+tzS+dSb
+	 pzLN/SoEqZuijy1FFY7cNiJ8=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 1358540E00B8;
+	Mon,  7 Dec 2026 19:04:15 +0000 (UTC)
+Date: Mon, 7 Dec 2026 11:04:12 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	kernel test robot <lkp@intel.com>, oe-kbuild-all@lists.linux.dev,
+	linux-pci@vger.kernel.org
+Subject: Re: [pci:resource 23/31] drivers/edac/i82875p_edac.c:293:17: error:
+ implicit declaration of function 'pci_bus_assign_resources'; did you mean
+ 'pci_bus_claim_resources'?
+Message-ID: <20261207190412.GEaxcDLNDmZzElB8H8@fat_crate.local>
+References: <2b200af7-b981-1094-a518-454918d1973c@linux.intel.com>
+ <20261207184446.GA1344347@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,48 +82,22 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207184446.GA1344347@bhelgaas>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: stale Errors docs on GspInitRequest::new() and
-  GspInit::new()
---
+On Mon, Dec 07, 2026 at 12:44:46PM -0600, Bjorn Helgaas wrote:
+> I dropped the "PCI: Remove pci_bus_assign_resources()" so both
+> branches should build and can be merged in either order, and we can
+> remove pci_bus_assign_resources() in the next cycle.
 
-commit d6ec8b62061b1e3fb013a37f0eb8606e102e28e1
-Author: Zhi Wang <zhiw@nvidia.com>
+If me dropping the EDAC patch simplifies handling, lemme know.
 
-gpu: nova-core: populate VF information in GSP_INIT
+Thx.
 
-This commit populates the VfInfo section of GspInitRequest from the PCI
-SR-IOV extended capability when vGPU mode is enabled.
+-- 
+Regards/Gruss,
+    Boris.
 
-> diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-=
-core/gsp/fw/commands.rs
-> index 1ed839f0eb155..6cfd6c48eac4b 100644
-> --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
-
-[ ... ]
-
-> @@ -273,7 +318,7 @@ pub(crate) fn new(
->              host_arch: HostArch::host().into(),
->              bus_device_func: u64::from(DomainBusDevice::new(dev)).into(),
->              regkeys,
-> -            vf_info: None,
-> +            vf_info: Self::build_vf_info(dev, vgpu_state)?,
->          })
->      }
->  }
-
-[Severity: Low]
-Should the # Errors doc comments on GspInitRequest::new() and its wrapper
-GspInit::new() in drivers/gpu/nova-core/gsp/commands/gmc.rs be updated to
-mention ENODEV and EINVAL?
-
-Both still document ENOMEM as the only error, while build_vf_info() can now
-return ENODEV if the SR-IOV extended capability is absent or EINVAL if the
-extended config space or VF BARs cannot be decoded.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D1
+https://people.kernel.org/tglx/notes-about-netiquette
