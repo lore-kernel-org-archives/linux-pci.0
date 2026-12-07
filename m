@@ -1,45 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679004;
-	b=RkBuP6pDjPQv9HAvB6Q3MiIzeGfEQ7pAGe4s2yokdP9T7oMp3vdg4hKbSeLcYHPUMcR8
-	 2/TqiYk4iaJssofoJZ4vTrJxC0iOnV/dCjPXoDPkztv68BqJLbUeULtaGhU7LBfjldYvv
-	 L1MsMSC8zFYevB/1aFW4/1Ov3y2BkNB/b6UrpLzGAbI7ZKxuxhdvxjEu+p0szmF4CgcAh
-	 6gMiI0oS5tyBcRi3+r0xfQwRb0rjzIoPS4XMRVNDOfD0NVHMTiesarHtcV1WSd3Aj8Jei
-	 FVOLvf+Jjf+jHAmTN1459UgmReol3UGoeg1UGIzifBzQhKKAMrS1byPdRzoO8EpAtkA==
+	t=1796679271;
+	b=DbA9QUp0hW0H6MxCF/FRp4eLBilJuOiVvtf7IbI4m04vgSauwxLbSVv8y2FWuJX3FV3N
+	 +7WWgCUQhfh5DX/ozl2s0UmSjMUiAKFP9JBMNuKinhMqJ0mSCQ6jRos2iXSRlvpDxvxho
+	 /heu2juxMkwSCqZauFNf9qi0pQNaaQ/N01z3jRh8OkWE45QBWRvHyjupZvHizGXeek3R2
+	 Lf1r1Hht1nvtCvEZi4yKnStzz5dOD0sgjs8+YRFGYUqSCZhOKk0hMBZRq5XbkrLk2IuBD
+	 6AdhAMMR2kYAelVPXHxosX9DqftDeIz2U7sBZoPUr4OW9tXL8aUlxX41HO0/orK42Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679004;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=cg2Tbs0raLZi/+zxMmLN03UpppoJMxt3uqWEEk6Ig/w=;
-	b=n8DKAFv4msUR7qoNmXtin2fSWengSd4VDsosjREv1aKpnyNMUNXash3fC1OZ8WKXChug
-	 VRlEm9z6AseVr2UxDwP+oDVueulxQMfPDo8M+jqrdFqQNxVqs6A/lq3dlOVq/KJ6xcC0D
-	 iHkJx47KyRh2VvTJEv6TKPthQ4ERPNNSLvQrQOLNo9K2A4B3nGk98thNr8aKKyITbPa0j
-	 vD4LHItUp8X6JW789ud2xNv/e6jC/lEXvPa5PG7S2MiyIPd/XpoeCtCnlvZycq+cnfNmp
-	 8oFWH3CbQn26k/UxrRWNHVqFa2XBoehqgg4zwDRwZAQ2Cf99hjieyMAnGmfK+caYOuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679271;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=B8UR35KHxfLrGp/O0k6J9RysKElizxbTgk1chCEwt2M=;
+	b=E1w9O7Uvy1Tl2wJniy2DvOUxUJtDIjHWhr4/hsrmlheOwAHCNh5VkGqKdIOqSceOWLGO
+	 H7qTfyeORyhV/cYrShHXMxfR3uLE5oRwyfju3UWsR7RycGz1CATHId6dV1C0fDkoTwE7U
+	 HTbN+3Eo3a2VfEqF9hZN7+cYfzwNtr984zuDqVjNz5O89SNJPmeY5KJWLoVxk1bS+wLGL
+	 kogkJAlf8GKUTsapyqpJ3vGATHFmg0iw8o2iq95cvqOp2yAjRX7JehPKc0feEVCghohbx
+	 oQby3Z4wtm3O96djwP4x1b7wqQ+lsGh757Ghd4TEhtAJ7IQXnPor4X6PKdF0szOna9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhepECVE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKAYMLif;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A9F606A31D;
-	Mon,  7 Dec 2026 21:30:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746C3606A31C
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 21:34:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhepECVE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1D61F00A10;
-	Mon,  7 Dec 2026 21:30:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKAYMLif
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E35C1F00936;
+	Mon,  7 Dec 2026 21:34:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679004;
-	bh=cg2Tbs0raLZi/+zxMmLN03UpppoJMxt3uqWEEk6Ig/w=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=PhepECVEmwCP6aAnFY4PApf8YL0EGHD79FLT4b9OfVa2w3xY5LdIuG6AqZrafXtOI
-	 BD/DAmebInW05h99SLkLFvzjXDPGtJsPM4eRM+DczhrgirZD4wEJ+TpNQ2Sgx7HXsd
-	 Xf97UZfTHxGfCn1F30xg2jhj6t8XKSl42FGYxvZGuUaBfJWbscRqwARiK7S5pKvLqk
-	 0pPJCivQWoEKTDZpUiQ7Crar/LP7AZoRC3jrXsI9E9TIMyoAkwdIlKtcV6g8QpZ3go
-	 99yClpgb27VCI5zOSkRCDZp5Yg6ZtCt6rHz0t6VrtpZsYIErKGs87dGdiEThLqe9Da
-	 EHL3p3xWWL/gA==
-Content-Type: multipart/mixed; boundary="===============2343720894969371418=="
+	s=k20260515; t=1796679271;
+	bh=B8UR35KHxfLrGp/O0k6J9RysKElizxbTgk1chCEwt2M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LKAYMLif9+iwFiAv2M4+5ozlY38ag94XViTGJsni2zCg+omieHPY3QD8ua744HDmy
+	 LO8tb8dKftH5So/StpB0TcN9LFqNS0Gc+7sQl9ofMFQb72FYISfIE/OxcaTnZ0xBgr
+	 SFHm/XFrWWMT+yU7VR9XXbeJ4lLNHhduXWVfs/fWpI0jaxrOdJiK4siw1JMPgEwcMS
+	 ATPd/hRjXGCxUnHjbpJEbzuVNjAAq7f3EUCJw3VP/FMxAeSjMCiwwipXJ4zsk45s3a
+	 1YtVh84BQuvgihfV2p+og1h1ip7xu9S/llPjg7sbLv1kJN2qxJ5sDg21yFHMCoMke6
+	 JlB10Con9htJg==
+Message-ID: <sashiko-outbox-255176@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] PCI/MSI: Enforce power of two allocations for MSI
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Thomas Gleixner" <tglx@kernel.org>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <87ik14kdrf.ffs@fw13>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+ <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13> <87o6awkdw7.ffs@fw13>
+ <87ik14kdrf.ffs@fw13>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:34:23 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,81 +66,69 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <c4f503f1d4733fd99a8c6a65d4c70f0e0cba1582ed3ada48b5474b2f5f049df1@mail.kernel.org>
-In-Reply-To: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
-Subject: Re: [PATCH bpf-next 09/12] selftests: drv-net: Test bugs in a NIC driver in BPF
-From: bot+bpf-ci@kernel.org
-To: alexei.starovoitov@gmail.com,bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,linux-pci@vger.kernel.org,iommu@lists.linux.dev,torvalds@linux-foundation.org,gregkh@linuxfoundation.org,kuba@kernel.org,bhelgaas@google.com,robin.murphy@arm.com,saeedm@nvidia.com,leonro@nvidia.com,tariqt@nvidia.com,mbloch@nvidia.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 21:30:02 +0000 (UTC)
 
---===============2343720894969371418==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: hv: hv_compose_msi_msg() uses nvec_used instead of
+  nvec_alloc
+--
 
-> selftests: drv-net: Test bugs in a NIC driver in BPF
+commit 33b2d4ab3b94150d3ac8ca929770810bb99f34e0
+Author: Thomas Gleixner <tglx@kernel.org>
 
-TL;DR: Selftest issue, not a kernel bug: bpf_nic.sh fails instead of skipping
-when the IOMMU or interrupt remapping is missing, so the driver is refused
-with -EPERM. Should it skip?
+PCI/MSI: Enforce power of two allocations for MSI
 
-> diff --git a/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
-> new file mode 100755
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
+This commit rounds multi-MSI vector allocations up to a power of two in
+struct msi_desc, extends affinity arrays to match, and frees MSI domain
+interrupts in bulk.
+
+> diff --git a/kernel/irq/msi.c b/kernel/irq/msi.c
+> index e1d85035dbc83..42fbad3a74fea 100644
+> --- a/kernel/irq/msi.c
+> +++ b/kernel/irq/msi.c
 
 [ ... ]
 
-> +	begin "load"
-> +	if ! load igb; then
-> +		echo "The driver does not start on $NIC, see dmesg"
-> +		exit "$ksft_fail"
-> +	fi
+> @@ -1334,20 +1357,25 @@ static int __msi_domain_alloc_irqs(struct device =
+*dev, struct irq_domain *domain
+> =20
+>  		ops->set_desc(&arg, desc);
+> =20
+> -		virq =3D __irq_domain_alloc_irqs(domain, -1, desc->nvec_used,
+> +		virq =3D __irq_domain_alloc_irqs(domain, -1, desc->nvec_alloc,
+>  					       dev_to_node(dev), &arg, false,
+>  					       desc->affinity);
+>  		if (virq < 0)
+>  			return msi_handle_pci_fail(domain, desc, allocated);
+> =20
+> -		for (i =3D 0; i < desc->nvec_used; i++) {
+> +		for (i =3D 0; i < desc->nvec_alloc; i++) {
+>  			irq_set_msi_desc_off(virq, i, desc);
+>  			irq_debugfs_copy_devname(virq + i, dev);
+>  			ret =3D msi_init_virq(domain, virq + i, vflags);
+>  			if (ret)
+>  				return ret;
+>  		}
 
-[ ... ]
+[Severity: Medium]
+Should hv_compose_msi_msg() in drivers/pci/controller/pci-hyperv.c also be
+updated to use msi_desc->nvec_alloc instead of msi_desc->nvec_used?
 
-> +if [ ! -e "$IGB/$NIC/net" ] || [ ! -e "$IGB/$PEER/net" ] ||
-> +   [ ! -e /sys/bus/pci/drivers/bpf_nic ]; then
-> +	log_test_skip "needs CONFIG_BPF_NIC, and two igb cards in NIC and PEER"
-> +	exit "$EXIT_STATUS"
-> +fi
-> +require_command socat
+When a Hyper-V vPCI device requests a non-power-of-two multi-MSI count (for
+example 3 vectors), __msi_domain_alloc_irqs() now allocates and activates
+desc->nvec_alloc (4) vectors while PCI_MSI_FLAGS_QSIZE enables 4 vectors on
+the device.
 
-this isn't a bug, but should a missing IOMMU setup be a skip here rather
-than a failure?
+hv_compose_msi_msg() still passes vector_count =3D msi_desc->nvec_used to t=
+he
+Hyper-V host, and for each subsequent vector (including over-allocated ones)
+computes int_desc->data past the requested host entries.
 
-The skip check above covers CONFIG_BPF_NIC, the two igb cards and socat,
-but not the IOMMU setup.  bpf_nic_check_isolation() in
-drivers/net/bpf_nic/dma.c refuses the card with -EPERM when no IOMMU
-translates its DMA, or when its interrupts are not remapped.  That
-happens with a boot without intel_iommu=on, a QEMU run without
--device intel-iommu,intremap=on, or a kernel without CONFIG_IRQ_REMAP
-(CONFIG_BPF_NIC does not depend on it).
+If the Hyper-V host rejects the non-power-of-two vector_count,
+hv_compose_msi_msg() fails and returns a zero MSI message.  If the host
+accepts it, over-allocated vectors point past the host allocation instead of
+targeting the extra guest vectors on spurious interrupts.
 
-In those cases load igb fails in setup(), which runs exit "$ksft_fail",
-and run_one() records 'not ok' for a missing feature.
-
-A subsystem pattern for selftests flags this: exiting with a status other
-than KSFT_SKIP when a feature or config option is missing breaks the
-"unconfigured" rule in Documentation/dev-tools/kselftest.rst.
-
-Mitigating points: the directory is in SKIP_TARGETS, the test only runs
-when NIC and PEER name two igb cards, the header asks for intel_iommu=on
-and intremap=on, and the failure message points to dmesg.  With no IOMMU
-the card is refused before any buggy driver runs, so nothing unstable
-happens.
-
-Could a check before setup() skip with $ksft_skip, for example by looking
-for $PCI/$NIC/iommu_group, or by testing whether the refusal message
-appears in the log?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47919704757
---===============2343720894969371418==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87ik14kdrf.ffs@fw13=
+?part=3D1
