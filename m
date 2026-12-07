@@ -1,55 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639439;
-	b=Vw7X/DNkpqbqdavJarEIyopIv5z7N4kvCIOPUjIWLi5xBtW86pjCTWf0f923ddO7ReNg
-	 lOsXdhfc1nKpnvHEXN+1wIP9WkjJHzQoGZViHINEqAOruqkRME9Qot8GEoPsXoAKSu+uO
-	 ofa1plEODDazBclgBKGT8VJKHzXx1a5XvIOIPVdg81JpBjn/QNs8bvfoN105bIifbr8RD
-	 ccbJaS7XVXQdlHy2ggGnOxT4GcyWnf+PB2uEqTnkwe4tPOgMpVZRw8PFdpQNgqZExsjoH
-	 Xb4BFYR3Dok+Ce08GI5dOkhf9xrE4espdGK5C22QP4tmb8FWLoEwrCiyG3UcynGlP5g==
+	t=1796640396;
+	b=5kDHt4crV8vA0S637akjsIvwUObAEYb9MuNWy4gxRKsFtFZnycApTVIjVB4moCAzN49l
+	 C6FyTEssCAcqX6J0remEhZA5rfvyo5wPvsIi5IPGUYFKBNBQlBadcf0EC8KCB7rsfEw37
+	 BoEp4p2ns7aNokHKohDILN5g1PtZiaJm2k3GeuPsuO9LBa7koH/9ERCYVNkEeRIvj/Iir
+	 qRdmJPiuroA6xTGy5s4Na9J6uiBfU/gY+hvlMcvNh5Vt8aS58knJlpdN0vif6F82AlTN1
+	 9yOQ+vMpSfepsXhCpyV3cV5V4mls532df2HTycXAHM07jumXTTpFa6lAzCsWq8HTFEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639439;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=d0J/BplOovcCbqKwmvPV8O77JJhwyO6MpPdZSJEWr/Y=;
-	b=pLeUurFcMOciXKGBjpNQUZ3SvNFWlR2LlJAbVj3QhX9EwNt3NoZKnSdWZKXHC7eMyA1H
-	 4xyrAs+Vob5agvBZcbzWE2yyfIWdr2OZ+nYOOq/yfQ6FlHh1mhEnDQukh5vTFPflwsPUU
-	 omoiQxf0EIVgmdouC3OZvoqWGEayFOCKxVQcr16mG8tf9AJl1T/EtJ0JTL1uPdiFR1UTi
-	 f8EkiYQKQkOPYav5O5UEDVqqmSS3K0XLmIUIogj7PP3J8E/V18rMbvVMIaiicBl4zE6hi
-	 2/oT4Dsbubi+1PboZHXzkLl7oiEg/KfgkV7VyDNVSOmoKSqvf1EkS4tCCScVinE8s6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640396;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=J8YsUuhpj7k0uoj6Ns/44DBk2gdveSIoYRplk9xmLKQ=;
+	b=vX0ElRZ/lp30A6bu7ZbVdCJEaEYamxxZLKmqhW3JHgZ0sCO2qYor2p+6OtONupcpFI7z
+	 qQXDzFk364mguhhk6QWecehPFqg2gJIt8uptDWKz24Ea1VBGmZlfehCQv5tugVn5t+LWD
+	 miWmtQgaLnP5Ne0SOx8CG2GvnjfUhoSgtYEp+zgTTkwE9bT3D7XukLPv0bbQ1iY4R5MKT
+	 T2fdrny7WxyCbm9SUvor3STqXwcn989unAyfl6N8EfVVsHw/VvoAT2kbaPTbTSbrJGzvp
+	 M9eFD0wKWJRkLDKsjbMWjvezgVeLT+H2AicrbIwgpVT5hysjRGjGiR+5pA+DiCfuwiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwDfDunY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IueFRqKO;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A60606A31D
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 10:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF80606A31D;
+	Mon,  7 Dec 2026 10:46:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DF80606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwDfDunY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9171F00A07;
-	Mon,  7 Dec 2026 10:30:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796639438;
-	bh=d0J/BplOovcCbqKwmvPV8O77JJhwyO6MpPdZSJEWr/Y=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mwDfDunYAqUZex+uklmy2mtaXn7+vt6oabtR4BPvg6PjtdmULRYSXBQO5cbzfa/dU
-	 uKVW4gMi77xLt897ztqAdWkZvIvi2bIbCcafw9X+WEJfny4j43DZko8RfemjwUoszq
-	 cb+Hn8b6SBp+C3iBhyKspvNFqnU+pNBmKozop4GMFOgxntHn90hBtuXulXMeu7/FER
-	 Kk/G0f2JgWMh8tmCzYHybZ3fY2nXSdPBV6+xiMWlAZ02iQC0siY0GgoZjhvp52uOFt
-	 z3lC5Si5O0lX0sPDj+fj0p7p5pkGBzKAB+Y3x8/6eb0OcDiPjE558PUDWfGPSEm3cg
-	 PX/7K1xw4EYag==
-Message-ID: <sashiko-outbox-253808@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] x86/PCI: Avoid ECAM when allocating MMIO
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yang Siyuan" <hsyysy@163.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261207100335.1563974-4-hsyysy@163.com>
-References: <20261207100335.1563974-1-hsyysy@163.com>
- <20261207100335.1563974-4-hsyysy@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 10:30:38 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IueFRqKO
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUDL32048835;
+	Mon, 7 Dec 2026 10:46:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=J8YsUuhpj7k0uoj6Ns/44DBk2gdveSIoYRplk9xmL
+	KQ=; b=IueFRqKO+/ZLReVrC5ZjKIGniyZdFMGNWgBNSTN1OpKw48qr02ImFNhP5
+	8bLHHf63Tz2WNV7N0NYpoZsWIbfNm2ldr7iU9h3gOg5BzIbt2jOr6h7LvR78p/lp
+	IQStqvpD6eZ8UgiGIJs+2pcbZhf0fhJ/4IvxU4D5p+yGf7hrPuq41wTg7Hd+M+dO
+	5zaSo5fQ20xBIV9buamFXSpsrPBEkHCdNzbqf2meoI4Outuxolb0yQfSFjmh6QDe
+	aODJMWHdAaTmLaod6eDuUDiomaDgCkyyXxjbah30Brij0lc6gAPL+RWORn/sgcYw
+	FF4zgGXjM3h8yH1nKWyk8j4EcfyPQ==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca430btg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 10:46:04 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYMwJ1243062;
+	Mon, 7 Dec 2026 10:46:03 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gvj77-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 10:46:03 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7Ak2ns2163344
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 10:46:02 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 619B75803F;
+	Mon,  7 Dec 2026 10:46:02 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id ED27E5805A;
+	Mon,  7 Dec 2026 10:45:52 +0000 (GMT)
+Received: from Narayanas-MacBook-Pro.bl1-in.ibm.com (unknown [9.123.0.66])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 10:45:52 +0000 (GMT)
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, Radu Rendec <radu@rendec.net>,
+        sbhat@linux.ibm.com, harshpb@linux.ibm.com, gautam@linux.ibm.com,
+        Nam Cao <namcao@linutronix.de>, Nilay Shroff <nilay@linux.ibm.com>,
+        Vivian Wang <wangruikang@iscas.ac.cn>,
+        Shawn Lin <shawn.lin@rock-chips.com>,
+        "Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Farhan Ali <alifm@linux.ibm.com>,
+        Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
+        Yuanhe Shu <xiangzao@linux.alibaba.com>,
+        Vidya Sagar <vidyas@nvidia.com>, Hans Zhang <18255117159@163.com>,
+        Miles Krause <mileskrause5200@gmail.com>,
+        Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
+        linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] PCI/MSI: Allow opt-in domain teardown for pSeries RTAS
+Date: Mon,  7 Dec 2026 16:15:19 +0530
+Message-ID: <20261207104518.55726-4-nnmlinux@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,218 +106,94 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMSBTYWx0ZWRfX3dofJENukxri
+ AbL7zAI02Dq0K6/YCsEnLrd85sAQE22cB63rKtvToB5djhPhR3gPmDcBFhZlvhIRmM9ZCfgtDyq
+ ITNEQ9CPwfHRz5TBrQSYFXgwlGxUsLmpWbpJ3ZWnRPf/RjDZjadcaV73Oz9WMsxJupIx7ZBGYEp
+ iZfwHMbp3brcRTPPzzwE5HR88XzYMzoHMCSyZehEx8pR0NelbkVgp1kuJ2C090HNn/PCQXKUmrB
+ ZV/7BeFBkbD0bxlR26sMIjYaSLTFHHtCFIYpDtjJf0mWMMegc4B41qa9vOvkdEynXIHhfGqxFlU
+ 8Bp8nMuQPRLh1SdLSustEWkekkyvBi8Mc8lHdcNS7xzNaqaFMzYEfBdtuK/PnQS8nUeOclge9SV
+ lmYJD0I7teWek0TYvbp5Nv72BQjVitlrqtDS0uTH0Cu4AF/yHx4wVs7ygyD1FSB9bS2KwywoWo0
+ wfjh8tb83GzXaE1dpYg==
+X-Proofpoint-GUID: b4uwXMpFSxh-AxqDn-oMdHWrE8UEVCGO
+X-Proofpoint-ORIG-GUID: pJGJ_CaiQHhrY7LIFeAQeX8FA0sr8d26
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b168e6c cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=Q2mGSSjlkzDRq4e419YA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMSBTYWx0ZWRfX9I0pJuudGW5u
+ v61/EIqxQJBaZChkPhXCnT9SbhYNjMcXmED8hEMEW+IGi7lT5jnJKckLu3q0KUxfjcXRQubNirj
+ Ni73JnlHWJCaAcbCHmVzoK/gkVa8aXQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070031
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] x86/PCI: pcibios_bar_overlaps() falsely rejects ECAM on
-  unassigned start-0 BARs
-- [Medium] x86/PCI: data race and TOCTOU in pcibios_bar_overlaps()
-  against BAR updates
-- [Low] x86/PCI: duplicate PCI prefix in pr_warn() in
-  pcibios_alloc_one()
-- [Low] x86/PCI: dead ECAM retry and unsafe unlocked rollback in
-  pcibios_alloc_one()
---
+PCI per-device MSI domains normally remain in place after their
+MSI/MSI-X vectors are freed. This allows a later allocation to reuse
+the domain, but can leave firmware-managed MSI state out of sync with
+the device when the vectors are disabled and re-enabled across a reset
+or reconfiguration.
 
-commit 8f5caa1de3ee6643a4cab3367cebb059d5729246
-Author: Yang Siyuan <hsyysy@163.com>
+Commit daaa574aba6f ("powerpc/pseries/msi: Switch to
+msi_create_parent_irq_domain()") moved pSeries RTAS MSI release from
+the legacy msi_post_free() callback to the per-device domain's
+msi_ops->msi_teardown() callback. Freeing the vectors does not normally
+destroy that domain. Consequently, neither the firmware teardown nor a
+subsequent msi_ops->msi_prepare() is guaranteed to run across complete
+vector disable/re-enable cycles while the device remains present.
 
-x86/PCI: Avoid ECAM when allocating MMIO
+This series introduces MSI_FLAG_REMOVE_UNUSED_DOMAIN as a generic
+parent-provider requirement. PCI/MSI conditionally removes the device
+domain after successful vector disable or a terminal allocation failure,
+while retaining the domain during retry-with-fewer-vectors attempts.
+Other MSI providers are unaffected. pSeries opts in to restore RTAS MSI
+resource teardown and preparation across complete vector lifecycles.
 
-This commit implements pcibios_alloc_resource() on x86 to split MMIO
-allocation ranges around ECAM, E820, and BIOS ROM reservations, and adds
-BAR overlap checks and pci_mmcfg_lock serialization to
-pci_mmconfig_insert() and pci_mmcfg_late_insert_resources().
+The issue was investigated while debugging missing MSI-X delivery,
+NVMe timeouts and subsequent EEH recovery in a pSeries guest with
+a physical NVMe device assigned through VFIO. With the series applied,
+testing on Linux 7.4.0-rc5+ in QEMU/KVM pSeries using direct KVM MSI-X
+completed NVMe initialization and an XFS filesystem mount. The QEMU
+MSI-X shadow changes used during these tests were held in the test
+configuration; the result should not be interpreted as an isolated
+kernel-only A/B comparison.
 
-> diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-share=
-d.c
-> index 41cf6ffbc6214..4ce652f50304e 100644
-> --- a/arch/x86/pci/mmconfig-shared.c
-> +++ b/arch/x86/pci/mmconfig-shared.c
+The first patch provides the opt-in PCI/MSI infrastructure. The second
+selects it for pSeries to match the RTAS resource lifetime to the MSI
+vector lifetime.
 
-[ ... ]
+Changes log:
+v1:
+  - Followed Thomas Gleixner's suggested implementation.
+  - Replaced the PCI-specific flag with MSI_FLAG_REMOVE_UNUSED_DOMAIN.
+  - Read the required policy from the MSI parent domain.
+  - Removed the additional locked generic MSI helpers.
+  - Released the MSI descriptor lock before conditional domain removal.
+  - Split MSI/MSI-X allocation retry loops from terminal error cleanup.
+  - Relocated the conditional removal helper next to domain management.
+  - Updated device-domain lifetime documentation.
+  - Validated the updated series in two pSeries VFIO configurations.
 
-> @@ -800,6 +822,266 @@ static int __init pci_mmcfg_late_insert_resources(v=
-oid)
+Narayana Murty N (2):
+  PCI/MSI: Allow opt-in removal of unused device MSI domains
+  powerpc/pseries/msi: Release RTAS MSI state with unused device domains
 
-[ ... ]
+ arch/powerpc/platforms/pseries/msi.c |  3 +-
+ drivers/pci/msi/api.c                | 16 +++--
+ drivers/pci/msi/irqdomain.c          | 13 +++++
+ drivers/pci/msi/msi.c                | 87 ++++++++++++++++------------
+ drivers/pci/msi/msi.h                |  1 +
+ include/linux/msi.h                  |  6 ++
+ 6 files changed, 81 insertions(+), 45 deletions(-)
 
-> +/*
-> + * Check an allocation result against a freshly read ECAM list.  A host
-> + * bridge hot-add can publish a new ECAM region after the caller scanned
-> + * the list; insert_resource() may then reparent the bus window below the
-> + * new ECAM, so allocate_resource() itself cannot see the new ancestor.
-> + * Release the allocation and retry if it overlaps the new region.
-> + */
-> +static int pcibios_alloc_one(struct resource *root, struct resource *res,
-> +			     resource_size_t size, resource_size_t min,
-> +			     resource_size_t max, resource_size_t align,
-> +			     resource_alignf alignf, void *alignf_data)
-> +{
-> +	struct resource saved;
-> +	bool was_linked =3D !!res->parent;
-> +	int ret;
-> +
-> +	if (was_linked)
-> +		saved =3D *res;
-> +
-> +	ret =3D allocate_resource(root, res, size, min, max, align, alignf,
-> +				alignf_data);
-> +	if (ret || !(res->flags & IORESOURCE_MEM))
-> +		return ret;
-> +	if (!pcibios_ecam_in_range(res->start, res->end))
-> +		return 0;
-> +
-> +	if (!was_linked) {
-> +		release_resource(res);
-> +		return -EAGAIN;
-> +	}
-> +
-> +	/*
-> +	 * This was a reallocation of an already linked resource.  Do not
-> +	 * leave it unlinked: pci_reassign_resource() only restores flags
-> +	 * when assignment fails, so put the old range and parent back.
-> +	 */
-> +	if (!saved.child) {
-> +		if (res->parent)
-> +			release_resource(res);
-> +		res->parent =3D NULL;
-> +		res->sibling =3D NULL;
-> +	}
-> +	res->start =3D saved.start;
-> +	res->end =3D saved.end;
-> +	res->flags =3D saved.flags;
-> +	if (!saved.child && request_resource(saved.parent, res))
-> +		pr_warn("PCI: failed to restore resource %pR\n", res);
+-- 
+2.54.0
 
-[Severity: Low]
-This file already defines pr_fmt(fmt) as "PCI: " fmt, so this pr_warn()
-will print a doubled "PCI: PCI: " prefix.
-
-> +
-> +	return -EBUSY;
-> +}
-
-[ ... ]
-
-> +restart:
-> +	if (retries++ > 8)
-> +		return -EBUSY;
-
-[Severity: Low]
-Can pcibios_ecam_in_range(res->start, res->end) in pcibios_alloc_one()
-ever return true?
-
-pcibios_alloc_resource() holds pci_mmcfg_lock across the entire
-pcibios_alloc_resource_locked() call, and pci_mmconfig_insert() and
-pci_mmconfig_delete() also hold pci_mmcfg_lock when modifying
-pci_mmcfg_list.  Because every subrange passed to allocate_resource() is
-already disjoint from pci_mmcfg_list, the post-allocation check, the
-rollback path, and the -EAGAIN retry loop are unreachable, and the
-comment above pcibios_alloc_one() contradicts pcibios_alloc_resource().
-
-If that rollback path were ever reached, it would also be unsafe: when
-saved.child is non-NULL it modifies res->start, res->end, and res->flags
-on a linked resource without write_lock(&resource_lock), and when
-saved.child is NULL it drops resource_lock between release_resource()
-and request_resource(), leaving a window for another allocator to claim
-the old range.  Dropping pcibios_alloc_one() and the restart loop to
-call allocate_resource() directly would remove both.
-
-[ ... ]
-
-> +static bool pcibios_bar_overlaps(const struct resource *ecam)
-> +{
-> +	struct pci_dev *dev =3D NULL;
-> +	int i, last =3D PCI_ROM_RESOURCE;
-> +
-> +#ifdef CONFIG_PCI_IOV
-> +	last =3D PCI_IOV_RESOURCE_END;
-> +#endif
-> +
-> +	for_each_pci_dev(dev) {
-> +		for (i =3D 0; i <=3D last; i++) {
-> +			const struct resource *res =3D &dev->resource[i];
-> +
-> +			if (!(res->flags & IORESOURCE_MEM) ||
-> +			    res->end < res->start)
-> +				continue;
-> +			/*
-> +			 * A BAR that is already in the resource tree is
-> +			 * committed even if PCI core has not cleared
-> +			 * IORESOURCE_UNSET yet.
-> +			 */
-> +			if ((res->flags & IORESOURCE_UNSET) && !res->parent)
-> +				continue;
-
-[Severity: High]
-Can pcibios_bar_overlaps() falsely reject a valid ECAM aperture on an
-unassigned BAR whose start is 0?
-
-When firmware leaves a BAR unprogrammed, __pci_read_base() initializes
-res to [0, size - 1] with res->parent =3D=3D NULL and without setting
-IORESOURCE_UNSET (and sriov_init() scales unprogrammed VF BARs the same
-way).  On a multi-root system, acpi_pci_root_add() adds devices under
-root bridge 0 at subsys_initcall time before pcibios_assign_resources()
-assigns them at fs_initcall time.
-
-If any device has an unassigned BAR or SR-IOV VF BAR array of 4GB or
-more, its [0, size - 1] range overlaps a 32-bit ECAM window when a
-subsequent root bridge calls setup_mcfg_map() -> pci_mmconfig_insert().
-That causes pci_mmconfig_insert() to reject ECAM with -EBUSY; on any
-non-zero PCI segment, check_segment() turns that into -EIO and aborts
-acpi_pci_root_create(), leaving the entire host bridge unusable.
-
-Skipping unlinked resources when !res->parent && (!res->start ||
-(res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED))) would avoid
-matching unassigned start-0 BARs.
-
-> +			if (resource_overlaps(res, ecam)) {
-> +				pci_dev_put(dev);
-> +				return true;
-> +			}
-> +		}
-> +	}
-> +
-> +	return false;
-> +}
-
-[Severity: Medium]
-Can pcibios_bar_overlaps() race with concurrent BAR release and restore
-paths to allow an active BAR to overlap a newly inserted ECAM region?
-
-acpi_pci_root_add() calls pci_acpi_scan_root() -> pci_mmconfig_insert()
-before acquiring pci_lock_rescan_remove(), so pcibios_bar_overlaps()
-reads dev->resource[] under only pci_mmcfg_lock without resource_lock or
-pci_rescan_remove_lock.  During concurrent host-bridge hot-add and BAR
-resizing:
-
-CPU0                                CPU1
-acpi_pci_root_add()                 pci_do_resource_release_and_resize()
-  pci_acpi_scan_root()                pci_release_resource(res)
-    pci_mmconfig_insert()               /* parent=3DNULL, IORESOURCE_UNSET =
-*/
-      mutex_lock(&pci_mmcfg_lock)     pci_assign_unassigned_bus_resources()
-      pcibios_bar_overlaps()            pcibios_alloc_resource()
-        /* skips released BAR */          mutex_lock(&pci_mmcfg_lock)
-      insert_resource_conflict()            /* blocks */
-        /* reparents bridge win */
-      list_add_sorted(cfg)
-      mutex_unlock(&pci_mmcfg_lock)
-                                          /* realloc fails, unlocks */
-                                      pci_dev_res_restore()
-                                      pci_claim_resource()
-                                        <-- BAR overlaps active ECAM
-
-Because insert_resource_conflict() reparents any contained bridge window
-underneath cfg->res, CPU1's pci_claim_resource() only checks siblings
-inside that bridge window and succeeds without holding pci_mmcfg_lock,
-committing a BAR that overlaps ECAM and corrupting config space.
-
-The unlocked reads in pcibios_bar_overlaps() also data-race with
-non-atomic updates in pci_release_resource() and pci_revert_fw_address(),
-which can expose transient states or torn 64-bit bounds on 32-bit PAE.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207100335.1563=
-974-1-hsyysy@163.com?part=3D3
