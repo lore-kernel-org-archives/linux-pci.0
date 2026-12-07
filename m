@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673072;
-	b=Y2LBrk90MuTKopE0HJYGRJEQZG0L5CNm2K6HzgCQWBlsZe4Z0IAu5INUH0PHB4HgzMUt
-	 iYLpiU7/HUm9lqe4i5RXY3SZ4hkHEwwl1hSTlMb57vW/sWJvyX15aWJXhmLZAmYw/JFqj
-	 TN3JkiaMcKiL1c42wUMlFGBt5mMhvRjrVqIRanEcaLjjRTpYHqKbGWLSB0PIrVQtkpAtM
-	 rHo9GpZcBp2AGKzBZe2wL73jKJWmxwg7x0JsAf53prTn6ye1JOOEHhaJMLQ14NkrFjvTO
-	 LAABOq1IDyMTOWSvJWDf8CoMgSCRuwps8+HYiYURw4E4RYfmBypimb9Nao1ca0g9+TA==
+	t=1796673393;
+	b=EhZZIR7xPpWcK4b00dR8XcEh+5i58OUDHyNIo672uljrWrRgI12tEZBm3Bknwf/Qtk4P
+	 8/7d1XJzHZPuH7+F2gXXNadhnxDCrJ8b7tCYm8y+eAraoi/J0Q0id7sRQHPf5zhG/MGVe
+	 wd8DpTNKRYisBqIbNSBMzZ3RhH3L+y2D+CXjY7JbRhw0EejE8EV1ZxUQ4N2z39Y8BTMZy
+	 g32v0uj6SY+qV3q+IlgmYPF9McOdxC89TuGovZWg+G9C5NkQi8oQtzRvlyF8/Dwz8+/pX
+	 JnlxbK/OICnOjZbaL6LfG8KKQs6bEn1Epg0HQI/yqq3cJRWdmlj/3FiMkDtRkuJMkJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673072;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+IoJGGDvs6cnBzeHtD2lPY/9zhFO8bCJkq0xmlSdH00=;
-	b=XgqzIlTskpv3gZud6a0LpcByT1ZK7gWAkEJcRrVxo0sbOoiL6MIC3u3HjReAWyqubbCW
-	 nerjfAsQ3Rwh997UPJeXvjARM/eEKcBtFoJEKMGixD9HyP0djnTT29ejrEOLLMJiF0aPR
-	 LHmSSIBAc7nreWpNiQ80oOZYh2DJOQXsIhAMP9vlq/Z1mbaC4h8p9dRVa8Do996avT5Qg
-	 HtEiwAGR/8rHEBLQsrC4K7yVjE+YgxQnGYAmN21+LrmslBiOsSRUzQxF1Sj4k2A7HVwwK
-	 d68NFdVnAg9nYsvCTXo8jrjJzqDQxgzCIgccDcsLh6XdPYA6AFueFkIY77VJWeTAzEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673393;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 User-Agent:X-Scanned-By;
+	bh=deB4PyV+l8ZilXzTLJPR6WCExo5fW4qeDEwAPQMSEnc=;
+	b=zIT85CvDj6ZbG/FZZcPUXI+7bRzeSqNCAClfzCuDLNiN5rykubRhFC2mW7+jWXisb9N2
+	 LL0kxCyvlewdSvTTz8nUGjMC2maVIxTyjMjDBox8padR0CHkau4lZYdZTUg0mzhBxbA1P
+	 u9r7Glok2K8e3m0nC6v+jHAlKVSNs0TuzFMMCbDdBW+Y1Ua+HuQmhWKyHU8HJhC8q4QPk
+	 rEXE54ANTLVUeMHpcpRGrYv/H2j8APjJ8qvf+cWEip2MUy2lNX9Z9QnB8lRCgFglszgWc
+	 nIlITVj2qOTPb76E0qPO3tsiFfeL//u3i5fGmdWC5reBAGHYuCihFKm7uFvXcaZpPcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy5eLw+y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hK+91eSV;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 781A3606A6A7;
-	Mon,  7 Dec 2026 19:51:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794BB606A31C
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 19:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794BB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy5eLw+y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41CC91F00936;
-	Mon,  7 Dec 2026 19:51:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673072;
-	bh=+IoJGGDvs6cnBzeHtD2lPY/9zhFO8bCJkq0xmlSdH00=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oy5eLw+yCJeKH88wccoetQux+EBJwqJmT86Kv8RVBRlMJziWsK+9xYLIOQQCwPe/l
-	 K4dD1cINBbNkhvQ9XiOBRgE35i+zjFdHT3Xbp2vatSMy1lSGIsecVUp176UemmPUpG
-	 /ebib5Lo3Q5ZM5qu6qDfOBINNapni6BD3ILUmw9PF7Ohn1iAVk5r8GHYJkXqPdhOHw
-	 t4AepMh8X/MaBkqKK2Go+zNqSDkeiUeUfGd8T/l+VFGSzP3HUEuxlfr+DM5DKxLvM5
-	 gjmu9n1za0YaM/fows7D0+ZoMmEYmHRmFTkL872vhMR+baEI3sV/5ZrYGISBB+3urs
-	 TXOdJ1YMApmgw==
-Message-ID: <sashiko-outbox-254941@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/34] gpu: nova-core: vgpu: reserve the 48-VM WPR2
- heap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <1a6a038e50554d25c0550c7ed07fe17d720c841b.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <1a6a038e50554d25c0550c7ed07fe17d720c841b.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:51:09 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hK+91eSV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796673391;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=deB4PyV+l8ZilXzTLJPR6WCExo5fW4qeDEwAPQMSEnc=;
+	b=hK+91eSVw6UJTY5AuaR3OaJURIZlHffRt83HKDS0OiVFQRyinZ/BZZYDpNNIFatx6ODtIa
+	3Br6/rJ1L/vR1MINtaxc/DgZ9LeFiN0ucYqDn/Hy/GL/wln4rX9P3QMuQlFueomK0zv3Qe
+	UV3pIByEvEWIS2Qd80WnHAKFnwLY9sM=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-193-_7C4O6OhNrGdI2odBADrcw-1; Mon,
+ 7 Dec 2026 19:56:29 +0000
+X-MC-Unique: _7C4O6OhNrGdI2odBADrcw-1
+X-Mimecast-MFC-AGG-ID: _7C4O6OhNrGdI2odBADrcw_1796673388
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D59E81977405;
+	Mon,  7 Dec 2026 19:56:27 +0000 (UTC)
+Received: from arozansk-thinkpadp1gen8.ibmlowe.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2BD72300039A;
+	Mon,  7 Dec 2026 19:56:27 +0000 (UTC)
+Received: by arozansk-thinkpadp1gen8.ibmlowe.csb (Postfix, from userid 10668)
+	id C31DD254163; Mon, 07 Dec 2026 14:56:25 -0500 (EST)
+Date: Mon, 7 Dec 2026 14:56:25 -0500
+From: Aristeu Rozanski <aris@redhat.com>
+To: linux-pci@vger.kernel.org
+Cc: Bjorn Helgaas <bhelgaas@google.com>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Michal Tesar <mtesar@redhat.com>
+Subject: [PATCH] pcie: increase link retraining timeout
+Message-ID: <69d2946e-3821-4729-98fa-28cca3012763@work>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,47 +75,49 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: NeoMutt/20260616
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: bypass bindings alias in
-  LibosParams::vgpu_wpr_heap_size()
---
+When DLLLA polling was added to pcie_retrain_link() in 680e9c47a2293,
+the algorithm was similar but not exactly the same: in the
+pcie_wait_for_link_delay(), the loop would run exactly a hundred times
+with a 10ms delay. That effectively took longer than 1000ms because it
+didn't account for everything else in the loop. The pcie_retrain_link()
+on the other hand uses time_after() to determine when to stop, which
+will take in account everything, along with faster polling (less chance
+to get a ~10ms round up).
 
-commit 1ea9eb4843c0812d7d5a3d96fe9de527a8cc0fac
-Author: Zhi Wang <zhiw@nvidia.com>
+This slight reduction of time retraining the link affects Broadcom
+BCM57414 (OCP 3.0) cards after hotplug. On our tests, it uses ~1150ms
+average total to initialize, which isn't enough anymore with exact
+1000ms.
 
-gpu: nova-core: vgpu: reserve the 48-VM WPR2 heap
+This patch bumps the timeout to 1200ms to compensate the loss.
 
-This commit adds the 48-VM vGPU WPR2 heap size binding and selects it in
-LibosParams::vgpu_wpr_heap_size() when more than 32 VFs are configured,
-keeping the default size for 2 through 32 VFs.
+Cc: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Maciej W. Rozycki <macro@orcam.me.uk>
+Cc: Michal Tesar <mtesar@redhat.com>
+Co-developed-by: Michal Tesar <mtesar@redhat.com>
+Signed-off-by: Aristeu Rozanski <aris@redhat.com>
+---
+ pci/RHEL-295734/rhel9/linus/drivers/pci/pci.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
-fw.rs
-> index 39cbb740b8af4..fa2600b0ebeb8 100644
-> --- a/drivers/gpu/nova-core/gsp/fw.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw.rs
-> @@ -145,8 +145,11 @@ pub(crate) fn from_chipset(chipset: Chipset) -> &'st=
-atic LibosParams {
->      }
-> =20
->      /// Returns the WPR heap size to reserve when vGPU is enabled.
-> -    pub(crate) fn vgpu_wpr_heap_size() -> u64 {
-> -        u64::from(bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT)
-> +    pub(crate) fn vgpu_wpr_heap_size(total_vfs: u16) -> u64 {
-> +        u64::from(match total_vfs {
-> +            2..=3D32 =3D> bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT,
-> +            _ =3D> r000_00::GSP_FW_HEAP_SIZE_VGPU_48VMS,
-> +        })
->      }
+--- a/drivers/pci/pci.h	2026-12-07 13:48:54.875185219 -0500
++++ b/drivers/pci/pci.h	2026-12-07 13:49:08.407101011 -0500
+@@ -20,7 +20,7 @@ /* Number of possible devfns: 0.0 to 1f.
+ 
+ #define PCI_VSEC_ID_INTEL_TBT	0x1234	/* Thunderbolt */
+ 
+-#define PCIE_LINK_RETRAIN_TIMEOUT_MS	1000
++#define PCIE_LINK_RETRAIN_TIMEOUT_MS	1200
+ 
+ /*
+  * Power stable to PERST# inactive.
 
-[Severity: Low]
-Should this use bindings::GSP_FW_HEAP_SIZE_VGPU_48VMS instead of referencing
-r000_00 directly?  gsp/fw.rs aliases r000_00 as bindings so that firmware
-version updates only need to change that single import, and the arm right
-above uses bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT.
+-- 
+Aristeu
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D7
