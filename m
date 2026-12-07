@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.13.118.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609403;
-	b=axbmnikuz40I0jWPJeydTEgDLK67MrRQaa9XCIurHhYRj/sbkJTZTyex1VjQBBsGJQ42
-	 OFjwauk3rx9cKkmAhikzSauwBkJaDKgi/dNLZR7g4bEPnuw8aVM9fZG2osOH0CbF0l/WZ
-	 UBY3/eK4b2T4b7Pa82bfZPN1Eow28zmcaW98quxum9ReKZYgRLqTSkDuS27nZFCV08kJU
-	 lC365vEiLvOTp/LcNDHTUxqKkegFuD9a69pOPNkmL3p3in80A5116dm7l75tDpObd+t1P
-	 Jruflo2Wi6E31xmSvmik4sddQ8jWnROvd1nAZdbiKiwyPRha2Scvf+NcoKUxDPBSkxw==
+	t=1796611140;
+	b=vCelNnkSDk3Wdie/V7wy+l6fRht0VRRZhg+8hO8AdGmu4EF9wgSEqKO+E99hFepZsYX5
+	 aGnAdfLBpN2koJF0gjHhDupaXwbsVxipu1NIRN+lGZYRUZpoCgCrzneThVonl+/A03rl5
+	 loH+oKHCFYcRmLXYNH24bmOd+FZxJNsICH0pzRa0uUr6ThBqkSG09s2q57D2LumzNvx3Y
+	 aHcPj3wihTTjgW5EvCiiqxnuRDgoT3cB0Umj+0xSC8H+2hRYfiBDNestLNQnoa1MdsAza
+	 YnpM3ItXT+UKuINPDlgY2cyx+nH42KU5c5XBzYy9gsr68CghBvOIx+xlh2h3Kg2S3eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609403;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:X-DNSRBL:
-	 X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=XeeemykT/sy2Ubo2WpwQ9AARYKBxHRGX+oTVboxm6Bo=;
-	b=sB7BfmuFb1Qwu7u4HxFqL2Cx30uTGGbap7iYln4Pom54TrpDU9oBxYEXTYo4ZdANsGP0
-	 mZnmYkb4X+M+2Y+C5QAv3wj3KynfMMTdOWqWKKQW4uAnvKVTq/zhPeHIajyDaL3AGqWdz
-	 +jzDmj6SJ6pdOVqvnvX6vDRKkxSgylaxYVq60Nqsj54fW3OJ/69BV8CFmA/VGsJou2fKy
-	 RVYUZen7Z/b8jC/AXSAroJKUveyB4N980+J2g+csReeNqE4pBQMg9wYtQq+/LItykBgM4
-	 T0I2E8PeYjG7mVxK4A5UfJ3Kx0Y9OrNwaFdcfj7FjRz0iKPjCI3TR042LYRFVQAyF1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611140;
+	h=DMARC-Filter:DKIM-Signature:In-Reply-To:Content-Type:
+	 X-Lms-Return-Path:From:Message-Id:Content-Transfer-Encoding:
+	 User-Agent:To:Cc:Date:References:X-Original-From:Subject:
+	 Mime-Version;
+	bh=A76F+Ouoa2cQ0OBmkTAP5db1n9EuCjTZhRsdW2RZJEI=;
+	b=fCHMT9t0zwhJToVqXpNgLf9zyZtphycPKwzINnUaJ3kBkH8GsI3ZEY3bAmPkgLo+0wBS
+	 hvti93Yi0hacRG0A3gd5nz3raMCDWsmFd9qpPJ6ZY6I4qtnXylEtxnnj5Y+s6KfT04VEI
+	 r3I3remMXOuOgtEjBDYKFVF6uUS7XzBTON3+Tdw2Ab5OQmzM9ALM6thSIwM/Dr1bFze2p
+	 ptmvbNut5x7q5DdU36g0LhK57ZlYDGGZkiUOrglLhGSk6P6ozoA1uZArXfi4WOZmGt38Z
+	 tipt1Ms+l3y8D/tDedmPjwxpcPlj1ZvmwZHAAbEMLKdZuJVQcd3ij2FN8G5uJG/VhrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=asrmicro.com;
-	spf=pass smtp.mailfrom=asrmicro.com;
-	arc=none smtp.remote-ip=210.13.118.86
-Received: from spam.asrmicro.com (asrmicro.com [210.13.118.86])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=oDjlLdjd;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC7606A31F;
-	Mon,  7 Dec 2026 02:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59AC7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asrmicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asrmicro.com
-Received: from sh-exch01.asrmicro.com (sh-exch01.asrmicro.com [10.1.24.97])
-	by spam.asrmicro.com with ESMTPS id 6B729OOl000126
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 7 Dec 2026 10:09:24 +0800 (GMT-8)
-	(envelope-from xianhutan@asrmicro.com)
-Received: from asrmicro.com (10.26.130.183) by sh-exch01.asrmicro.com
- (10.1.24.97) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_RSA_WITH_AES_128_CBC_SHA) id 15.2.1748.39; Mon, 7 Dec 2026
- 10:09:25 +0800
-From: <xianhutan@asrmicro.com>
-To: Bjorn Helgaas <helgaas@kernel.org>
-CC: Xianhu Tan <xianhutan@asrmicro.com>, <linux-pci@vger.kernel.org>,
-        <bhelgaas@google.com>, <lukas@wunner.de>,
-        <linux-kernel@vger.kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>
-Subject: Re: [PATCH v2] PCI/PM: Reject invalid PMCSR when checking PME status
-Date: Mon, 7 Dec 2026 10:09:22 +0800
-Message-ID: <20261207020922.1563835-1-xianhutan@asrmicro.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261206000451.GA1174821@bhelgaas>
-References: <20261202062959.3519241-1-xianhutan@asrmicro.com> <20261206000451.GA1174821@bhelgaas>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE9D606A31F
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 02:38:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE9D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=oDjlLdjd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796611133; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=A76F+Ouoa2cQ0OBmkTAP5db1n9EuCjTZhRsdW2RZJEI=;
+ b=oDjlLdjdUd0oGuZcYSDNZLkzabT1Q+kVh6XITAdiDG9jzs67ivZPHDMS/VOGEM4CForQ0s
+ 9BIvJp4ROBYc/wjw6RdZFV1Uo8qrGxWH66jS5kFFTJFnp1JyPMamGeCL0uEYkmfzD3KRYf
+ gZ/eUD5XibhpYGqxXYC1olMDv7nuepp45ddK/RGs9KgH6n69mCf6CS5fyV17gEj4gQc5vy
+ oEn8yWb3OPsJNkU6mL3BF+NeEWD3bkIM7fAU4rYL/FY0Pw12vHvzodUHHHJG5BhwWPMOMY
+ G7OSgi6E1RTZRocWnbeZmOr2xgDpqOy4lbMUMHYewCiB7l+UETBe/s3hf2+Jmw==
+In-Reply-To: <20261206230647.GA1285005@bhelgaas>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b161c3b+ea257e+vger.kernel.org+zhaogongyi@bytedance.com>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Message-Id: <e70db529-1b80-492a-80ee-8b2c80de4e4c@bytedance.com>
+Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+To: "Bjorn Helgaas" <helgaas@kernel.org>
+Cc: "Bjorn Helgaas" <bhelgaas@google.com>, <linux-pci@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Date: Mon, 7 Dec 2026 10:38:39 +0800
+References: <20261206230647.GA1285005@bhelgaas>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Subject: Re: [PATCH v2] PCI/VGA: Serialize per-file resource counters and target publication
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,53 +66,16 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: sh-exch01.asrmicro.com (10.1.24.97) To
- sh-exch01.asrmicro.com (10.1.24.97)
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:spam.asrmicro.com 6B729OOl000126
+Mime-Version: 1.0
 
-From: Xianhu Tan <xianhutan@asrmicro.com>=0D
+Hi Bjorn,
 
-Hi Bjorn,=0D
-=0D
-Thanks for taking a look.  Replies inline.=0D
-=0D
-> What is the affected platform and why is it relevant?  And why is L1=0D
-> relevant?  I thought L1 should be a hardware concern, not something=0D
-> software needs to worry about.=0D
-=0D
-There is no platform-specific quirk to describe here.  The failure is=0D
-generic: a failed config read returns all ones, and since bit 15 of=0D
-PMCSR is PME_STATUS, the core used to mistake 0xffff for an asserted=0D
-PME and trigger a spurious runtime resume.  I shouldn't have attributed=0D
-it to D3hot or L1 -- L1 is a link power state that software does not=0D
-need to care about, since any configuration access brings the link back=0D
-to L0.=0D
-=0D
-> Reading config space, including PMCSR, while in D3hot is supposed to=0D
-> work, isn't it?=0D
-=0D
-Yes, it is.  D3hot keeps config space accessible; the 0xffff read just=0D
-means the device or its upstream bridge was inaccessible at that=0D
-moment, not that the device was in D3hot.  My commit log wording was=0D
-misleading.=0D
-=0D
-> I do agree that we shouldn't interpret a 0xffff value from PMCSR as=0D
-> having PME_STATUS set, because 0xffff is not a valid value for that=0D
-> register, so the patch itself seems fine to me.=0D
-=0D
-Thanks for confirming.=0D
-=0D
-> I guess I'm only probing for whether there's something special about=0D
-> some platform.  If not, maybe we can trim down the commit log a bit.=0D
-=0D
-Agreed.  I've trimmed the commit log to say just that and will follow up=0D
-with a v3 carrying the updated log.=0D
-=0D
-Thanks,=0D
-Xianhu=0D
-=0D
+On 12/7/26 7:06 AM, Bjorn Helgaas wrote:
+>    In vga_arb_write(), concurrent 'unlock' on the same client can both
+>    pass the zero check and underflow io_cnt or mem_cnt.
+Yes, that's accurate. Here, "client" refers to a single open instance
+of /dev/vga_arbiter. Please feel free to use your wording in the
+commit message.
+
+Thanks,
+Gongyi
