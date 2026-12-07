@@ -1,56 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633406;
-	b=LBF61FQv14R6Tucj8je+0Y9QHDDC+mbip+93bor0O0p5ZUYnsQoedUadb2thup26uL0Y
-	 NY/GBosWe6vXOa2Q2LYq2U4mNRKc36XyckvN2k1uwPPEk0DPA9sWuOJnLqV+yr9IScEiP
-	 ppp2a1cOwvu9gp1zh8l9FvHNhXQvtitADFRKT6YlweMJCBdjXCSAKCeD8ToCCVDWwZ3bh
-	 KhBGHFS6gbhX9ihyFq6Lwt1VJVJicLoqbBEh6QouHhi1WnAYZ/fm3xVIfs5aXmI6cY55D
-	 6X6C+PzPDETcQ7CUk0rKIWbjks+78JgMwUaYvsErVkil2DEOUoBHwdU1p+Ji1brcLMQ==
+	t=1796635927;
+	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
+	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
+	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
+	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
+	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633406;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=G6ek5jVQrJRTCD9WQAtmbPc6RQ1GxpZqPRGA3BIArEQ=;
-	b=yoFBbbHFUypMpE6UcUgcAE01uqFonXwmNGQmfa+lxMJ6/UtwnYjG3FZDKyDfYxW2Hiap
-	 N149NdLWvW504oHJJ9J8SMhLfRlUq4c25Pk90I+X4IyTc1eEXz068Tqg2KZGcNJaL/otP
-	 MQoxukJ+YBknymr6T82WFR0HtXHIVSpNQFPSCQu85pUsEwjgBDI99/o2PGWxWco3+u1TQ
-	 2O3NxoKzCAuhAKd2f9fm77xM0L0PbpeNvU1sHE56uGendkAMVSWs5J+5+GY/f78vhtL66
-	 LTrycAGdI0MKDpPmONISIqBYnlNEwhvjtu78o1jO0xbA8XN5QCnVwzLowim2OXlvBXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
+	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
+	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
+	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
+	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/YDlu+L";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D59D606A31D
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 08:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
+	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/YDlu+L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35C81F00936;
-	Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
+	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796633406;
-	bh=G6ek5jVQrJRTCD9WQAtmbPc6RQ1GxpZqPRGA3BIArEQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k/YDlu+Lv00j6i3MFv+8Hdizdb8Q+ajBIAvSuR/Z5pbV5PV5IjTDsoGBP+fQffqvm
-	 vHy2/XocKEqp1Ntu2+CJh9f5CAPKBVTg303KKWsphSEUsEQTG3F1UGUXa++089gFgo
-	 xQsB1YXZjzoqylVx8vRCYOCV0o2ExfemYxuVMtiLEPekdkKIQmP0qYRsrLOh2gpNjO
-	 wWnoq6dyHA3HUL6dV8i/qDsV9asR/Hvhver//bV5IrSYJlnfmEMIH0qAYsaY9SBH9L
-	 FZlZvHrvgMiQNkf23SxOW36at81iwL4ZyaPG/fpCWsnNZmRMR0w1pGtr1Z1/cSvbuM
-	 amtuVTbTubK2Q==
-Message-ID: <sashiko-outbox-253629@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
- switch upstream port
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yifan Zhang" <yifan1.zhang@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
-References: <20261207082844.3937459-1-yifan1.zhang@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 08:50:05 +0000
+	s=k20260515; t=1796635926;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
+	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
+	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
+	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
+	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
+	 nV7EIgUNxN8fg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
+In-Reply-To: <20261116144103.GU11319@unreal>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
+ <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
+ <20261116144103.GU11319@unreal>
+Date: Mon, 07 Dec 2026 15:01:52 +0530
+Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,135 +93,67 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] PCI: Runtime D0 quirk lets parent Root Port enter D3 above D0
-  switch port
-- [High] PCI: pm_suspend_in_progress() race allows runtime D3hot on AMD
-  gfx12 swus
-- [Medium] PCI: quirk_amd_gfx12_swus_suspend() disables D3 during
-  hibernation poweroff
-- [Low] pci: data race on pdev->dev_flags in
-  quirk_amd_gfx12_swus_suspend()
---
+Leon Romanovsky <leon@kernel.org> writes:
 
-commit fdbdeb23b7f38a4078f476395e12192a45db6308
-Author: Yifan Zhang <yifan1.zhang@amd.com>
+> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
+>> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
+>> > > +static inline bool
+>> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
+>> > > +{
+>> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
+>> > > +
+>> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
+>> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
+>> > > +}
+>> > > +
+>> > 
+>> > Could you clarify how this series will work alongside device acceptance
+>> > and private-memory access?
+>> > 
+>> > In particular, what should callers of device_cc_accepted() use under
+>> > this model?
+>> 
+>> Who is calling device_cc_accepted? I thought we were keeping that
+>> internal to the DMA PI?
+>> 
+>> > My understanding is that trust describes the operating
+>> > policy, not TDISP acceptance or DMA access to private memory.
+>> 
+>> Right.
+>> 
+>> > Therefore,
+>> > neither FULL nor ADVERSARY alone indicates whether a device can access
+>> > private memory?
+>> 
+>> Right.
+>> 
+>> Once you turn on TDISP you effectively activate DMA, just like turning
+>> on the IOMMU.
+>> 
+>> Userspace then gets to choose how the rest of the system behavess. You
+>> can still run a strict viommu with an adversarial driver even if you
+>> enabled TDISP and can DMA to all memory.
+>> 
+>> I don't know if many people would choose that combination, but it is
+>> there.
+>> 
+>> > You also mention that once a trust level other than DISABLED is set, it
+>> > cannot be changed during the device's lifetime. If a device initially
+>> > operates in ADVERSARY mode and later attestation justifies FULL
+>> > operation, is that transition intentionally unsupported for the existing
+>> > device object? As documented, unbind/rebind and reset preserve the
+>> > committed level.
+>> 
+>> I think it should only be for the duration of a bound driver?
+>
+> For now, I decided to disallow state changes because the IOMMU may outlive the
+> bound device. Unbinding does not fully reset the device, so we must quiesce it
+> to ensure complete security.
+>
 
-PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch upstream port
+Can we allow this when the guest has no IOMMU and uses dma-direct instead?
 
-This commit adds PCI quirks for the AMD gfx v12 PCIe switch upstream port
-[1002:1478] (revisions 2.4 and 2.5) to set PCI_DEV_FLAGS_NO_D3 during
-runtime suspend while clearing it during system suspend.
-
-> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-> index fff85df3c301c..be7d750984579 100644
-> --- a/drivers/pci/quirks.c
-> +++ b/drivers/pci/quirks.c
-> @@ -2092,6 +2092,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0,=
- quirk_ryzen_xhci_d3hot);
-
-[ ... ]
-
-> +/*
-> + * pci_fixup_suspend runs before the PCI core selects the power state, f=
-or
-> + * runtime suspend as well as for system suspend.  Keep the port out of =
-D3
-> + * only for the former.
-> + */
-> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
-> +{
-> +	if (!quirk_amd_gfx12_swus_match(pdev))
-> +		return;
-> +
-> +	if (pm_suspend_in_progress())
-> +		pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
-> +	else
-> +		pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3;
-> +}
-> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
-> +			  quirk_amd_gfx12_swus_suspend);
-
-[Severity: High]
-Does leaving the switch upstream port in D0 while runtime suspend succeeds
-allow the parent Root Port to enter D3hot or D3cold above a D0 child?
-
-With PCI_DEV_FLAGS_NO_D3 set, __pci_set_power_state() returns 0 with
-current_state still PCI_D0, so pci_pm_runtime_suspend() succeeds and lets
-the parent Root Port autosuspend.  pci_dev_check_d3cold() does not check
-PCI_DEV_FLAGS_NO_D3, so bridge_d3 remains enabled on the Root Port.
-
-Unlike pci_pm_suspend_noirq_common(), pci_pm_runtime_suspend() does not
-propagate skip_bus_pm to the parent bridge.  The Root Port can then enter
-D3hot above a D0 child (violating PCI PM r1.2 Table 6-1), or continue into
-D3cold without putting [1002:1478] into D3hot first.
-
-[Severity: Medium]
-Will pm_suspend_in_progress() return false during hibernation poweroff and
-disable D3 for S4 as well?
-
-hibernation_platform_enter() calls dpm_suspend_end(PMSG_HIBERNATE) ->
-pci_pm_poweroff_late() without changing pm_suspend_target_state, so
-pm_suspend_in_progress() returns false and sets PCI_DEV_FLAGS_NO_D3.
-
-pci_pm_poweroff_noirq() then leaves [1002:1478] in D0, and
-pci_pm_suspend_noirq_common() propagates skip_bus_pm to the parent Root
-Port, keeping both out of D3 during S4 poweroff.  Using
-pm_sleep_transition_in_progress() instead would cover hibernation too.
-
-[Severity: High]
-Can a runtime suspend race with pm_suspend_target_state and put [1002:1478]
-into D3hot at runtime?
-
-pm_wq is not freezable, so runtime suspend can run while
-pm_suspend_target_state is still non-PM_SUSPEND_ON.  During resume,
-device_complete() re-enables runtime PM before console_resume_all() and
-platform_resume_end() finish resetting pm_suspend_target_state:
-
-CPU0 (resume)                      CPU1 (pm_wq)
-suspend_devices_and_enter()
-  dpm_resume_end(PMSG_RESUME)
-    device_complete()
-      pm_runtime_unblock(dev)
-      pm_runtime_put(dev)
-                                   pci_pm_runtime_suspend()
-                                     quirk_amd_gfx12_swus_suspend()
-                                       pm_suspend_in_progress() =3D=3D true
-                                       dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3
-                                     pci_finish_runtime_suspend()
-                                       <-- enters D3hot at runtime
-  console_resume_all()
-  platform_resume_end()
-  pm_suspend_target_state =3D PM_SUSPEND_ON
-
-Because PCI_DEV_FLAGS_NO_D3 is cleared, the port enters D3hot at runtime
-and can trigger the exact L1-exit hang this patch avoids (a similar window
-exists on suspend entry before device_prepare() blocks runtime PM).
-Concurrent access to pm_suspend_target_state is also a plain data race.
-
-Distinguishing runtime suspend from system sleep in the PCI PM core rather
-than polling global pm_suspend_target_state would avoid this race.
-
-[Severity: Low]
-Is mutating pdev->dev_flags in pci_pm_runtime_suspend() a data race with
-lockless readers?
-
-__rpm_callback() releases dev->power.lock before calling
-pci_pm_runtime_suspend(), so quirk_amd_gfx12_swus_suspend() updates
-pdev->dev_flags with a plain read-modify-write while holding no lock.
-Previously, dev_flags was only written during enumeration and probe.
-
-Concurrently, updating IRQ affinity for a downstream device runs
-amd_ir_set_affinity() -> iommu_flush_irt_and_complete() ->
-pci_for_each_dma_alias(), which reads ancestor bridge dev_flags with a
-plain load and no runtime PM reference.
-
-Because PCI_DEV_FLAGS_NO_D3 changes value on the first runtime suspend
-after boot and after each system resume, this triggers KCSAN data-race
-reports even though concurrent readers test disjoint bits.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207082844.3937=
-459-1-yifan1.zhang@amd.com?part=3D1
+-aneesh
