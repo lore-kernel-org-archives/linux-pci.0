@@ -1,84 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669680;
-	b=JGvv3U2J0RJDjnmUbomOMjpRDMJaQ3sQMhpPMS1r7lsqEUyDBM49iUJsZD5bB020dtkI
-	 lvPgQSfQDXeWjzHyH/1h3D1ql99DnSeUwTKRUR423tA/GobcODyvp8deKTb2blc4TMkSG
-	 kqz0cXc05B/FqBZnY5u/XjSPPJO4iGCNwgofJysa0AOa3xw4r0hYNPonZlBmshh1Zj2PM
-	 cR28xDehDOI/6a36t+CqQjuAGJTgoTIrw7qKDZGkeLLtJ5eg5FYd+icmRyqTlf7+FEXwd
-	 E8ZvZy6+GW9Xx+brJ5ghthX+R8KHXpPx4eowYGijGT2dBnBRFWyRXoPFwcB2RfaQ5ZA==
+	t=1796669816;
+	b=c26g3LMABwHHlFPhQGa9UiiKKb6m7AIV0ZooLVLRYvGqNfy9DNEk6n3EBewaleZ+lh5Y
+	 eTLwz9V6NWDEOWbzg2HofNrm8P2pnxgp50E8S05tHLugTdyyEJTOKqGZJHOS1MsMciwRm
+	 vm821jccBu5mOf1a2uBtmXmohlK8ukSFffug8HGlDEwFgpsWYuaI7R6AogDlQNSCWnMrG
+	 WLatMCumNyl7Z+bzKAXihoOrG0NSqacmzh0OVs0GahUeHBP62RHhI8k6Fb4Rcj/N/3bQq
+	 jWy8tTHbXs/s7jt7p1R8x8MXD4yQ+PxXfkh9W3F27DspLSi80hIzll2iHA+5+yH3/KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
-	b=uE1FyLWAPS3ydvajlOGftimbKWFqBEwK3XqBhuBfuHG9CY0P5ky0zoHL+tvKfuBSx9fo
-	 3uqSv4VSNonoczLlWM/7OMnnZ9UcAjP5sT3SVG1IHrXxb0ZaDOsErM+LYtQ/X/GZuLh3X
-	 IB4n7menDLTSVVCazYfqJe9sZ1loFmGWrd4940wo6bIJM+p/PBsB2xtZE7NNyj0VqeYcm
-	 HEUTzvr/sjydl7e8QJ4dR6YHozopZ1euou6JHxOb6pLC7E/u8DyELKIaG6soqQ+hq38Kf
-	 EBe5SB5X6I0FVV5Zvv5CysERMI8Rm6iBnt+v1gquePfjk//wezo2hdlD8MNjJlCWB0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669816;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=BNkTf8qYkQGZXZUbigmbo9CO04WAo+cB/71D7Fu2X3o=;
+	b=iIZSJ4BFyZi1O1uXcpsY1kPvnY2FtNuWr/4s3ktoRDLJvwV3IjRnwqODn0Xf7UsnFqX2
+	 Dzf41zEtcSp9gU/F4l9t5cmR0Sc4KD6XtjRhVQS8AACekoh0IGYz3bp08CXcm2fJyGjoo
+	 IrM1eMvPJ5lAsQeGBgQfZlU/fSqRcibVrab/8SywjOgCfuOon9HEzMzSvfTd9cMFafxPW
+	 5joJhKGkeuz92pWN/yrBMU78bEgc8sXgO7XNhc8cvLZSEVz+5OE/9hG0tv8TR/1O0RyR1
+	 tfjDf9zl93BtydnxKw1kbnzo643+xULXUZ0tMviWdgZsWFvWs+96gWe+ZJyh9UXPvmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CkIn4+5N;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=da4T87w0;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A787F606A684
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 18:54:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A787F606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1706606A31D;
+	Mon,  7 Dec 2026 18:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1706606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CkIn4+5N
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b271e573adso1656567b3a.2
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 10:54:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796669676; x=1797274476; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
-        b=CkIn4+5NFRmaBiY59YHThVGK7rnCFI+c3hSLHn3JxDDXmYB4Qlhl5QF/za2ZGm0U0j
-         +wdEJcy41elTYLSLRNgtuwDJpX6SlK958ImmH1Gy/4Qy3qtETZNPyQdr6Rb8Uv7RQ1Sk
-         eIANoSwuW1rdsackkMV5kDjUa6IpO8lyrncJLZoLDKhiEhr4mLDz+TQMj1mDLFbqB0E8
-         hQIy320lgFdOHW4MhE3qA+0O47t8OPOlOa8lfC3a/qgh2JIF1NCozCCzi7TbGctdXrmK
-         UlEz8SprkGV924joqwPnLzL7M5FOctNMrIqJeZydWeOtZBrqLvyLRbhgYxG+SaQfVWxl
-         22Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796669676; x=1797274476;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8s39BfSpRZ0DPgPHvPBHv4ihCpFyvBYU6qNxA906jOg=;
-        b=Kqod3GlTXH0Qk2CPduJ2O/7Rd1gX++Uk467O6jMraW87hfUvnMQt1TAadKBeJd+lSK
-         HWruIHvyJ+i1bFtnhszjyJO2HwV4T7h3Z6IB+j0E6LU5r9Ipkw3rNV+ABa3tY6hcrTK4
-         ThivIy/9QZjgThFMZaKnwPBR2is8RMLtglKcslDTngIFHfqNyyev/iBDXGSYC3WS7NDH
-         WaPxpbL/3w3cTKRUEkmW+bYthZv2nI8zfemg4am+TnWxY4pYbe+ESfCTnjk65T9zO+W3
-         jFJnVbpKwP5u0cZIWoXpXl7SpW2Nj8i3fVz/2d+luZU9fHdKocehjADuafE/wvVxRi8I
-         PL+A==
-X-Forwarded-Encrypted: i=1; AL+hErHaqD3e7WTeNHsWnWjv1rcoT4JmeU84/ztdt4xVs0/ucu+swIPauP3TtpYUDnJ+BKZ3x1eYG5bKV00=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8TmBcfN6EmF6KYP/sOfnM9gF0AxiB3H30ElhDte4VoiMkyYB2I
-	PBF6snW8gHUQeLKYB/xkz9RgX5bHL8H/rbC3DwscP+TAL/5dxahkjq8A+eAs+YaPig==
-X-Gm-Gg: AZFdTZfdriRxrANmzUu/pJ0dyEtQMRYOCNLU2oFSFuYcQqSgBhHrrSNKiTxlF41gVBW
-	S90ggX9wjyrzR522CyadFvIWhPSjqW2XXwyyRjfy4qQikC2mkIbWPzMo9iG2/KVHaRXIk+guDee
-	Z86zmgzzbSWhUa8ViN+zKBXTX68V/v6bn7GUnWehF1yyQft9AXhRKK7UwIy+XSEDeUEEgy3nBxh
-	tEvf2b4bDc4le0pv9yEYWsusgH9OnUw35g3TPrfeUTc+rq/Rp06c+1FlGAJEcP0rKHYhd+3nhhH
-	XEj/9RGzUOYapYwkaVnBKZ/1fUNbE5/Mq5GSw+AeAFS9sSazYRRbvRqWEJORQCRoBvCXOjQZW0F
-	JykAwZVG4aVMR2uDKQjjsCLPgRs5QBFQiAUnLoDlwZnOjrbilOZNaAP1sIfec+t0YsqCJz3L/ZH
-	iqd5gTuorxvGq591XeOYuDhCEQxk0MS5VPY6IuTXAx8T48JBYPPEmNoT4w/neUBMd4JltOAPk46
-	CyeAVakkry/Xn6eefGoOasUL/Pp/+JiJBBY4E+hHxGC0SxFurGT2QmGscX1mwm5JOE8SpW5mIs9
-	ZtMjVeYRy1XbFmN2DB1czAMQivQRu9oarS7eFBjRs3L+Wp9zgiBmZA4HZUHQoCkA
-X-Received: by 2002:a05:6a00:a213:b0:881:158b:ea8c with SMTP id d2e1a72fcca58-8de2d915297mr10046361b3a.26.1796669675252;
-        Mon, 07 Dec 2026 10:54:35 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12abdcbdsm6478790b3a.31.2026.12.07.10.54.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:54:34 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=da4T87w0
+Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 700a47b63;
+	Tue, 8 Dec 2026 02:56:50 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -87,164 +48,132 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 10:54:33 -0800
-Message-Id: <DNEQ8TOH2D0W.BLLHFV01LIKM@google.com>
-Cc: <kexec@lists.infradead.org>, <linux-doc@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-pci@vger.kernel.org>, <linuxppc-dev@lists.ozlabs.org>, "Alexander
- Graf" <graf@amazon.com>, "Alex Williamson" <alex@shazbot.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josh Hilke" <jrhilke@google.com>,
- "Mahesh J Salgaonkar" <mahesh@linux.ibm.com>, "Mike Rapoport"
- <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Pratyush Yadav" <pratyush@kernel.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Vipin Sharma"
- <vipinsh@google.com>
-Subject: Re: [PATCH v2 04/17] PCI: Save PCIe state in the saved capability
- store
-From: "David Matlack" <dmatlack@google.com>
-To: "Lukas Wunner" <lukas@wunner.de>, "David Matlack" <dmatlack@google.com>
-X-Mailer: aerc 0.21.0
-References: <20261106004218.604799-1-dmatlack@google.com>
- <20261106004218.604799-5-dmatlack@google.com> <axSAst7RrbhjpzKg@wunner.de>
-In-Reply-To: <axSAst7RrbhjpzKg@wunner.de>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] PCI: keystone: Set ks_pcie->pci before requesting the error 
+ IRQ
+Message-Id: <2294420F-67F0-421E-A24D-37076F25E66B@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 02:56:40 +0800
+Cc: linux-kernel@vger.kernel.org,
+ Frank Li <Frank.Li@nxp.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Yuho Choi <dbgh9129@gmail.com>,
+ Koichiro Den <den@valinux.co.jp>,
+ Niklas Cassel <cassel@kernel.org>,
+ Kees Cook <kees+treewide@kernel.org>,
+ Hans Zhang <18255117159@163.com>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-pci@vger.kernel.org,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ kwilczynski@kernel.org,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Rob Herring <robh@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa251dda86a03a1kunm3cbd9f181262c8
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTB9MVhgZSklMH0MZGENPGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
+	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=da4T87w0nx49uUEyCVp5xXq+ojof+9GX7DfSn3PApktEPpSfFKNwjtA9M3IUzNk+OMXiLBhKBd1LYpCKpI0iFYSc9r6lwTB3rAY+nUTbQDow9aKj8gE7e7hZr8yuy9vGXkIOCfmewPcLCvYcdgIExgquiUkx5zaRajaKfjZTR1o=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=BNkTf8qYkQGZXZUbigmbo9CO04WAo+cB/71D7Fu2X3o=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sat Dec 5, 2026 at 1:22 PM PST, Lukas Wunner wrote:
-> On Fri, Nov 06, 2026 at 12:42:05AM +0000, David Matlack wrote:
->> +static void pci_reserve_pcie_state(struct pci_dev *dev)
->> +{
->> +	unsigned int i;
->> +	int rc;
->> +
->> +	if (!pci_is_pcie(dev))
->> +		return;
->> +
->> +	for (i =3D 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
->> +		unsigned int off =3D dev->pcie_cap + pcie_saved_regs[i];
->> +
->> +		rc =3D pci_reserve_saved_cap(dev, off, sizeof(u16));
->> +		if (rc) {
->> +			pci_err(dev, "unable to reserve PCI Express save state (%pe)\n",
->> +				ERR_PTR(rc));
->> +			return;
->> +		}
->> +	}
->>  }
->
-> The code comment in pci_reserve_saved_cap() says that in the
-> "off + len > PCI_CFG_SPACE_EXP_SIZE" case, the function fails
-> "silently", but here it fails with an error message?
->
-> The other two error cases in pci_reserve_saved_cap() are both
-> caused by programming errors which result in a WARN splat.
-> An additional error message probably doesn't add much value.
->
-> So maybe get rid of the error message?
+ks_pcie_probe() registers ks_pcie_err_irq_handler() with IRQF_SHARED
+before it stores the dw_pcie object in ks_pcie->pci.  Once
+devm_request_irq() has returned, any interrupt on that line runs the
+handler, and the first thing the handler does is to read
+ks_pcie->pci->dev.  If that happens before the assignment further down
+in ks_pcie_probe(), the kernel dereferences NULL in hard interrupt
+context and panics:
 
-I'll drop the error messages from all of the per-capability reserve
-helpers.
+BUG: KASAN: null-ptr-deref in ks_pcie_err_irq_handler+0x2d/0x120 =
+[kscombo]
+Read of size 8 at addr 0000000000000000 by task sh/76
+Call Trace:
+ <IRQ>
+ ks_pcie_err_irq_handler+0x2d/0x120 [kscombo]
+ __handle_irq_event_percpu+0x115/0x430
+ handle_irq_event+0x59/0xc0
+ handle_edge_irq+0x1a1/0x360
+ __common_interrupt+0x58/0x120
+ </IRQ>
+RIP: 0010:ks_pcie_err_irq_handler+0x30/0x120 [kscombo]
+CR2: 0000000000000000 CR3: 000000000b08c006 CR4: 0000000000770ef0
+Kernel panic - not syncing: Fatal exception in interrupt
 
-The comment was meant to say that the store fails quietly and leaves
-reporting to the caller, but a capability name doesn't add much. In v3
-the store will print a single warning itself, with the offending offset,
-the first time a device describes a register past the end of its config
-space. And with the bitmap allocated in v3, an allocation failure will
-be reported once during device setup rather than by every capability.
+Move the assignment ahead of devm_request_irq().  The handler only
+reads pci->dev, which is already set there, and nothing else between
+the old and the new location reads ks_pcie->pci.
 
->> @@ -1873,14 +1891,13 @@ static void pci_restore_pcie_state(struct pci_de=
-v *dev)
->>  	 */
->>  	pci_bridge_reconfigure_ltr(dev);
->> =20
->> -	cap =3D (u16 *)&save_state->cap.data[0];
->> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_RTCTL, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, cap[i++]);
->> -	pcie_capability_write_word(dev, PCI_EXP_SLTCTL2, cap[i++]);
->> +	for (i =3D 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
->> +		u16 reg =3D pcie_saved_regs[i];
->> +		u16 val;
->> +
->> +		if (pci_read_saved_cap_word(dev, dev->pcie_cap + reg, &val))
->> +			pcie_capability_write_word(dev, reg, val);
->> +	}
->>  }
->
-> The API would be more fun to use if the return value wouldn't have
-> to be checked, e.g. if the following was possible:
->
-> 	pcie_capability_write_word(dev, reg,
-> 				   pci_read_saved_cap_word(dev,
-> 							   dev->pcie_cap + reg);
->
-> Or alternatively:
->
-> 	val =3D pci_read_saved_cap_word(dev, dev->pcie_cap + reg);
-> 	pcie_capability_write_word(dev, reg, val);
->
-> Naively, one would assume that the purpose of the if-condition is to
-> check whether the word has actually been saved before.  But that's
-> not what the if-condition does.  It once again checks for programming
-> errors or a nonsensical location of the PCIe Capability.  Perhaps
-> it's okay to just return 0 in that case and emit a WARN splat
-> (or fail silently for the nonsensical location).
+Fixes: 0790eb175ee0 ("PCI: keystone: Cleanup error_irq configuration")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on Linux 7.3 in an x86_64 QEMU guest (KASAN, lockdep).  The
+unmodified pci-keystone.c and DWC core sources of that tree were built
+as an out-of-tree module (kscombo above) and bound to a synthetic
+ti,keystone-pcie platform device whose error IRQ line is shared with
+the 16550 UART; a second CPU kept writing to that UART while the driver
+probed.
 
-The if-condition also covers the case where the store couldn't be
-allocated, where returning 0 would mean writing zeros to Device Control,
-Link Control, etc. on restore. But that's better handled once per
-function than once per register.
+  without this patch: NULL deref in ks_pcie_err_irq_handler() in 8 of 8
+    boots with the probe window stretched to 2 s by a kretprobe module,
+    and in 5 of 12 boots with unmodified timing
+  with this patch: no splat in 7 boots with the window stretched and in
+    6 boots with unmodified timing, under the same conditions; in a
+    separate run with a kretprobe counter on the handler, IRQ 4 fired
+    57,678 times during the probe and the handler ran 57,201 times
+  a boot with no UART traffic prints the same kernel messages from the
+    module load onward with and without the patch
+  both module builds are warning-free
 
-So in v3 the get accessors will return the value, and the few callers
-that write a saved value back (PCIe, L1SS, VC and the Device Control
-update in pcie_set_mps()) will check a new pci_saved_config_available()
-once up front. Trying to get a value that was never reserved, or getting
-one when the store isn't available, will WARN since both indicate a
-kernel bug.
+  Rechecked on master (Linux v7.4-rc6, commit 292ac9b693fa) with the
+  unmodified driver, built the same way as an out-of-tree kscombo
+  module from that tree, bound to the same synthetic platform device
+  with the shared 16550 UART IRQ and the kretprobe window stretched to
+  2000 ms: 3 of 3 boots reproduced with the same signature,
+  BUG: KASAN: null-ptr-deref in
+  ks_pcie_err_irq_handler+0x2d/0x120 [kscombo].
 
-Eventually I'd like to fail creating the pci_dev if allocating the
-saved state fails, at which point pci_saved_config_available() can go
-away too.
+On master the patch was only applied with git am and run through
+checkpatch --strict; it was not built or run there.  A reproducer is
+available privately on request.
+---
+ drivers/pci/controller/dwc/pci-keystone.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
->> +++ b/drivers/pci/quirks.c
->> @@ -5561,27 +5556,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev=
- *pdev)
->>  		ret =3D pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
->>  		if ((ret !=3D PCIBIOS_SUCCESSFUL) || (PCI_POSSIBLE_ERROR(status)))
->>  			pdev->cfg_size =3D PCI_CFG_SPACE_SIZE;
->> -
->> -		if (pci_find_saved_cap(pdev, PCI_CAP_ID_EXP))
->> -			return;
->> -
->> -		/* Save PCIe cap */
->> -		state =3D kzalloc(sizeof(*state) + size, GFP_KERNEL);
->> -		if (!state)
->> -			return;
->> -
->> -		state->cap.cap_nr =3D PCI_CAP_ID_EXP;
->> -		state->cap.cap_extended =3D 0;
->> -		state->cap.size =3D size;
->> -		cap =3D (u16 *)&state->cap.data[0];
->> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_RTCTL,  &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL2, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL2, &cap[i++]);
->> -		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL2, &cap[i++]);
->> -		hlist_add_head(&state->next, &pdev->saved_cap_space);
->>  	}
->>  }
->
-> Took me a while to understand why these lines are no longer needed
-> (the explanation is buried in the commit message) but this is a neat
-> simplification.  Same for the ASPM changes.
+diff --git a/drivers/pci/controller/dwc/pci-keystone.c =
+b/drivers/pci/controller/dwc/pci-keystone.c
+index ebf341b45cd6..ce5bc9a4ff15 100644
+--- a/drivers/pci/controller/dwc/pci-keystone.c
++++ b/drivers/pci/controller/dwc/pci-keystone.c
+@@ -1185,6 +1185,12 @@ static int ks_pcie_probe(struct platform_device =
+*pdev)
+ 	if (irq < 0)
+ 		return irq;
+=20
++	/*
++	 * The error IRQ is shared, so the handler can run as soon as it =
+is
++	 * registered and it dereferences ks_pcie->pci unconditionally.
++	 */
++	ks_pcie->pci =3D pci;
++
+ 	ret =3D devm_request_irq(dev, irq, ks_pcie_err_irq_handler, =
+IRQF_SHARED,
+ 			       "ks-pcie-error-irq", ks_pcie);
+ 	if (ret < 0) {
+@@ -1211,7 +1217,6 @@ static int ks_pcie_probe(struct platform_device =
+*pdev)
+ 	}
+=20
+ 	ks_pcie->np =3D np;
+-	ks_pcie->pci =3D pci;
+ 	ks_pcie->num_lanes =3D num_lanes;
+ 	ks_pcie->phy =3D phy;
+=20
+--=20
+2.43.0
 
-Thanks. I'll move the explanation into its own paragraph near the top of
-the commit message in v3, here and in the ASPM patches.
