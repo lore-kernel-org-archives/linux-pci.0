@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659094;
-	b=XYlVLb3PKIjqSDurRSnXPFZv9mHSKuugMUwoxcTjeV+YttutvfF9NxGehWfPDB05kcal
-	 u9CdLtel2OVtPyowky7VVkFX42tX5kLYJOHy3IjNOkooRT2Dokw+8P6UagmPSaQsgyY6n
-	 Nn+SN3yWZEQWBUv2txO2r/0ZR8teRJWaCUIUDpyofs2Ta8FQB4nskkd0zfC4LnPAzwenK
-	 CSKBjxrvfLhSpfcPuYJwryQIrtscrReUwCIEHParj8zgYe8wXS9U2CrttjnXtyiIWh6I6
-	 KBRY63RjOr3XL9WZPyHFM/a9doHDk9yD9AwI7ojDHCGSQgwLwz/xCBY2sUkUJ6rb7zA==
+	t=1796659794;
+	b=i4XpnbOjvtt0hjx+baX28TeL8Y4e7dXHlEo7RzFb8JQkoJ/2nLPvD0wUsQjBZTnJVSpo
+	 CuRmcO3g9XwoX/Ov9oLr1Jmb5zAIlHx/tsA5qDkxXG78ZvazFZcgU8xoGfGbnEz950WFy
+	 XS4u7N1aIMcuOQ/w24wl44o3Xsa0epwp9/zoCi2eBYTzi170b0utZ9L3BT1/8WnERm0vI
+	 oGkDJpjLR+O/j8OFIOzlMb8REkzL7FvQUuFNoDNZuYdT/A/0Y4wOFLryjYSr4zkrQOgHH
+	 XZBJf94mzzGKuu0cw4vkkzABJ1P1W9JHeHSZatMQsWZvvGyutGSV9PTe9Sc6ZDjg4vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659094;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=Gn919W6KL1goFRDIb/e1hAS03pivfcI5TgvvgZdXWgA=;
-	b=3on8ChTX+tWBtOjxdAgYuPkWpVSWrg3CQXsAPQjSm8u9rtlrrva/1DGBpO7IDE158uqM
-	 WMaBMoUqO4UWvWhgwhySUY+O6laIZB264j2mBWO0a8eKEkyB9yxdOIec+QtVMcFCk33qQ
-	 a0j9THxLYNO8i07bpRWFcvGBUsyt+8REQXNRxVKivzIcgrsyFtlBuhxbLk+SCU3Nbnsxe
-	 rDl0du8lC9F4QaZsgszfhZqXDZhI9trj5fWHx255T2ppacBeWZGVXMIi2kR1MmCo3zfe6
-	 1z9+dZdmXYCEFeLlQoiJQL0eWyuij6wSZFOAF7ptuJ2ODF1i0MIBqaZkt/jv8gB5dIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659794;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jkxeKVAjUZg72y8ssR4HLdRxcPM2LJIpTyQ6ed24ChI=;
+	b=EzIHjvN2TzTDWaJ2DKAAjA2UWKTvomlMea49PHWqSjqaWnec31EYSTrpF+0DIRTZrisl
+	 icrdBfq+YjgyLVO1dppySf8G0i8Z3dWl+EGYTL66gHae4592dQA8ZSc3jsGi3BHybZ4Bp
+	 8P99/UPLSiKB2WpgQWY9nml9NeQDOUrnD9c8wVqnHujHZBgV2R68GsiW7tWVHSUcC4P3Q
+	 GI7HuKzpdfsx9+5/XOaNInys8vg1vjxUcRbh86s+J9T5cK7hOZIz9IZTo54w5yqKVdLSw
+	 8E86qJMPHAoh+aAkoAcl4Dx+cmmEbTUc8oCFlHDt96bis6FtZ7N+8TaCG6SHMncUg1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjlI0314;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSGo7Y6Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FD2606A31D;
-	Mon,  7 Dec 2026 15:58:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB30606A31F;
+	Mon,  7 Dec 2026 16:09:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjlI0314
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44A01F00936;
-	Mon,  7 Dec 2026 15:58:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSGo7Y6Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F0F1F00936;
+	Mon,  7 Dec 2026 16:09:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659094;
-	bh=Gn919W6KL1goFRDIb/e1hAS03pivfcI5TgvvgZdXWgA=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=ZjlI0314iW1lMXemdZIKiYpkLezSgOIenZfQO67JdAHrB+zJuChBXLSDKwWhyzBDi
-	 UlitgtBxr71p03BHOmuzB3tiO5y9DtGUI3uEb7+4UXNJOeoiCIqvgc0KOp0x9qHMF3
-	 HZWTXBCinvjK97971IYkn0yd1RK7DeCwYPf0MhLjunseDvJZPMAI1LHdC7nEYsbrg3
-	 6R0E39ccClNFMWQ3RmZ6HmpzEh7gnxAD4Aef4gUdXdY/j5mfU1+v87sRAw5XYxpatP
-	 cAyrGWgixp0B4Jqa4/zHRmK3EitNOrqcTjsyGwNCSX/6T93gRgrD5Kgd9EKgCnm0ml
-	 5bp8SKUeyBuwg==
+	s=k20260515; t=1796659793;
+	bh=jkxeKVAjUZg72y8ssR4HLdRxcPM2LJIpTyQ6ed24ChI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PSGo7Y6Z9aKZuCTBnCSnHoeDl93Fs50E1J+T4v/9DIKcqDJWbKddIg9wl1Bdh4b2o
+	 3OixJHRgyDfObelHbiPhaJZVgvMd3lgQwvwptFtQ7aEXfD5CTE3dVUeNzCQbX5/eZC
+	 BZmnDPs4bvFwRRnbcsBxjeqm86l4bDBI2wrvuHMHtbT8ZO53wk5ev0V66En9rsFjfm
+	 54d0VKtQ0TwKYQv6La4gS8eAZgP6cHvOwEzeFnMtrF/JBeO5VspQQjB8vI87uF4y4G
+	 kBV2QVdRl1/PyjZBRB8zMklfnGl5F54k0hryYUevRXvocr36DejeT5O5u5jcHYAL09
+	 ncNn57kFAx/fg==
+Message-ID: <sashiko-outbox-254432@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/1] PCI: imx6: Add default max link speed to i.MX95
+ driver data
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stefan Ghetu" <stefan.ghetu@nxp.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261207150040.2949859-2-stefan.ghetu@nxp.com>
+References: <20261207150040.2949859-1-stefan.ghetu@nxp.com>
+ <20261207150040.2949859-2-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:09:51 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,158 +60,77 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 16:58:04 +0100
-Message-Id: <DNEMHOUF4F6Z.3EZ8AAA26YW9@kernel.org>
-Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
- <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
- <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
- <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-5-xinmengs@nvidia.com>
- <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
- <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
- <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
-In-Reply-To: <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
 
-On Mon Dec 7, 2026 at 4:40 PM CET, Gary Guo wrote:
-> On Mon Dec 7, 2026 at 3:33 PM GMT, Danilo Krummrich wrote:
->> On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
->>> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
->>>> +/// The registration of a VFIO PCI variant device.
->>>> +///
->>>> +/// Owns both the VFIO device reference and the registration data, ty=
-ing
->>>> +/// resource lifetimes to the PCI binding scope `'a`. The device is r=
-egistered
->>>> +/// on construction and unregistered when the `Registration` is dropp=
-ed.
->>>> +pub struct Registration<'a, T: Operations> {
->>>> +    dev: ARef<Device<T>>,
->>>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
->>
->> This should just be T::RegistrationData<'a> and Registration should be
->> #[pin_data].
->>
->>>> +impl<'a, T: Operations> Registration<'a, T> {
->>>> +    /// Allocate a VFIO PCI device for `pdev` and register it with it=
-s callback data.
->>>> +    ///
->>>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not=
- manage DMA ownership, or if
->>>> +    /// it provides an SR-IOV configuration callback, which this abst=
-raction does not support.
->>>> +    ///
->>>> +    /// # Safety
->>>> +    ///
->>>> +    /// The returned `Registration` must be stored in the bus device =
-private data of the driver
->>>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped=
- while that driver is being
->>>> +    /// unbound from `pdev`, or when its probe fails.
->>>> +    pub unsafe fn new(
->>>> +        pdev: &'a pci::Device<device::Core<'_>>,
->>>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
->>
->> This could also be a generic error E.
->>
->>>> +    ) -> Result<Self> {
->>
->> This should return impl PinInit<Self, Error> where Error: From<E>.
->>
->>>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_co=
-nfigure() {
->>>> +            return Err(EINVAL);
->>>> +        }
->>>> +
->>>> +        let dev =3D Device::<T>::new(pdev)?;
->>>> +
->>>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pi=
-n_init(reg_data, GFP_KERNEL)?;
->>>
->>> Eh, why does this need to be boxed? Actually, why do we need to allocat=
-e
->>> separately at all? Couldn't `Device` just hold the registration data by=
- itself
->>> instead of having to hold a pointer?
->>
->> Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do=
- access
->> T::RegistrationData via Registration (see below),
->
-> If it's part of the device we could also access it via the device.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: imx6: IMX95 Gen3 default contradicts fsl,max-link-speed
+  DT binding
+--
 
-It would involve unsafe code though.
+commit c4e266d1a1befeca1ece58aaba94544332795481
+Author: Stefan Ghetu <stefan.ghetu@nxp.com>
 
->> plus the registration data's
->> lifetime is better represented by Registration having explicit ownership=
-.
->
-> True, but we also don't have unpublishing methods so the `Device` will al=
-ways
-> have a reference to the registration data, so whether having a dangling
-> reference in the `Device` or having already-dropped-data in `Device` does=
-n't
-> look like a big difference to me.
+PCI: imx6: Add default max link speed to i.MX95 driver data
 
-In this aspect it is not a big difference indeed, but since you agree that =
-it
-better represents the lifetime, is consistent with other implementations (e=
-.g.
-DRM), and saves an allocation, let's keep it in Registration.
+This commit adds a max_link_speed field to struct imx_pcie_drvdata, sets
+it to 3 for IMX95 and IMX95_EP, and uses it in imx_pcie_probe() as the
+default when fsl,max-link-speed is not set in devicetree.
 
-> The only mechanism that prevents `DeviceBase::open` from touching
-> `RegistrationData` is the assumption(?) that it won't be called after
-> unregistration?
+> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controll=
+er/dwc/pci-imx6.c
+> index 38a59795f98f1..149c1c3a4c155 100644
+> --- a/drivers/pci/controller/dwc/pci-imx6.c
+> +++ b/drivers/pci/controller/dwc/pci-imx6.c
 
-This is guaranteed by the subsystem, we could theoretically represent this
-invariant with a trait, e.g.
+[ ... ]
 
-	trait RegisteredContext: DeviceContext {}
+> @@ -1973,8 +1974,11 @@ static int imx_pcie_probe(struct platform_device *=
+pdev)
+>  				 &imx_pcie->tx_swing_low))
+>  		imx_pcie->tx_swing_low =3D 127;
+> =20
+> -	/* Limit link speed */
+> -	pci->max_link_speed =3D 1;
+> +	/*
+> +	 * Use the SoC default link speed, falling back to Gen1 if none is
+> +	 * provided. The fsl,max-link-speed property can still override it.
+> +	 */
+> +	pci->max_link_speed =3D imx_pcie->drvdata->max_link_speed ?: 1;
+>  	of_property_read_u32(node, "fsl,max-link-speed", &pci->max_link_speed);
+>  	imx_pcie->supports_clkreq =3D of_property_read_bool(node, "supports-clk=
+req");
+> =20
+> @@ -2183,6 +2187,7 @@ static const struct imx_pcie_drvdata drvdata[] =3D {
+>  	},
+>  	[IMX95] =3D {
+>  		.variant =3D IMX95,
+> +		.max_link_speed =3D 3,
+>  		.flags =3D IMX_PCIE_FLAG_HAS_SERDES |
+>  			 IMX_PCIE_FLAG_HAS_LUT |
+>  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+> @@ -2243,6 +2248,7 @@ static const struct imx_pcie_drvdata drvdata[] =3D {
+>  	},
+>  	[IMX95_EP] =3D {
+>  		.variant =3D IMX95_EP,
+> +		.max_link_speed =3D 3,
+>  		.flags =3D IMX_PCIE_FLAG_HAS_SERDES |
+>  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+>  			 IMX_PCIE_FLAG_SUPPORT_64BIT,
 
-but that seems overkill as other than in DRM it would mostly serve a
-documentation purpose.
+[Severity: Medium]
+Does defaulting IMX95 and IMX95_EP to Gen3 contradict the
+fsl,max-link-speed devicetree binding and break backwards compatibility?
 
->>>> +    /// Prepare the variant driver's state for a PCI reset.
->>>> +    pub fn reset_prepare(&self) {
->>>> +        T::reset_prepare(&self.reg_data);
->>>> +    }
->>>> +
->>>> +    /// Complete the variant driver's state update after a PCI reset.
->>>> +    pub fn reset_done(&self) -> Result {
->>>> +        T::reset_done(&self.reg_data)
->>>> +    }
->>>> +
->>>> +    /// Signal the VFIO error interrupt and return the PCI recovery r=
-esult.
->>>> +    pub fn error_detected(&self) -> pci::ErsResult {
->>>> +        // SAFETY: This owner keeps the initialized VFIO core device =
-alive.
->>>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detec=
-ted(self.dev.as_raw()) };
->>>> +        // The VFIO PCI core only returns results `pci::ErsResult` re=
-presents.
->>>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::No=
-ne)
->>>> +    }
->>>> +}
+Documentation/devicetree/bindings/pci/fsl,imx6q-pcie-common.yaml defines
+default: 1 for fsl,max-link-speed unconditionally, and both
+fsl,imx6q-pcie.yaml and fsl,imx6q-pcie-ep.yaml inherit it without
+overriding the default for i.MX95, i.MX94, or i.MX943.
 
+An existing board DTB or overlay that omits fsl,max-link-speed relying on
+the documented Gen1 cap (for instance due to signal-integrity limits)
+would now advertise and negotiate 8 GT/s (Gen3) instead of 2.5 GT/s
+(Gen1).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207150040.2949=
+859-1-stefan.ghetu@nxp.com?part=3D1
