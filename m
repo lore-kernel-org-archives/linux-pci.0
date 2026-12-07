@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644567;
-	b=Kx2KCtl9Cz9zG5Xh7kRF7nbulywCYZ8DdoeqvpnVF8U/0EcRpuVdr+hAYPGPVKXc428c
-	 dHUmTxLJJW+lrPkK5kTAm+63oHhZgo9DcLw91Yi6CKVYohXtEuJ5glOiYGrNJPCifmpyJ
-	 bId+wgOzksTn8jp7BvIyRev6/fuyObgUZBJsv2QmmBWtdtXrVxbbLn/ML0eUsVTOiq/rU
-	 lMWg+tFX/6bqw89ftrg966mL/wd+NDD9WWkvOf1+58dYCL/w8MRR6LsMdIOKpa725ay4p
-	 7y4Fnw09Q7H1F6nmqyHMx4S30Ye0u4qW+Z4k0SmepPivwzt5acr58oWXn5nmkOmoa2A==
+	t=1796645255;
+	b=Nf5Nlz8a+YVYif9Vxsmi5zHWTQmN9FqrAkA3EivXGk9RGyMChv5H7YMYYgzBKjAWOxjI
+	 fQuxpOgM/yQvAFxW9HMGMnblKeVMm5exO+RWAXfx33JLeO03OqCRod1ivSM5+ChY/AMfw
+	 6YEGYOkCHM5AlvMqLmIctmVkmOpND1fE5MjOqRVx1QFgehT+6MTeTZxhFbQolK41b6UHl
+	 8SolpKXB9i4NEA/ZY62frsQMDQy3cFICe0DwdvhdlfGqb+ujIBs0kakMTRt2/bwL3PBD9
+	 Qe2gpeoCJoIUPfxy7EONS/PBoBU6oVwyB00E9T16GmxU6HnNz794ZS7qn2JRxn5aOWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644567;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=DO7zay5UIQMZPCaaIJ9ht8QCtLqjEu19To/UbTdD2pE=;
-	b=d3+VEfuJ/gTIhnXlsIy9yeWRVILbXQTzgHUTawu9HeH1peXfMnPZzGAT/4uYyQ5Mm1Ir
-	 o/u9azUXpF/ZIdOd3Q4AYvG5VON2lb8BYpoVomhDgbOQFd8uFInMSXK8yvv0EE/kLop88
-	 CtLKkl8hK4xYrTuGiVrpsd1qmTJ/PFScKcVOEaxuyLZId+kWqPd4qz7yS6a6j/obuoW81
-	 Z64ebcKlzYJdUkz5UTt4EC/9N92CLgPnAnRxiiPixcW8SN/vf1WtvIXV4zNhCP1pMmnLs
-	 mrL2AjxxIY0bZ+AgWk49qkyKsQrttbtdIO7LQIbjHSZUT2HsML+eMnURsQlsRmCXeWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645255;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=bFe6daseyG7Il94TBcnyz4i14Wv2e7T1HsCYifefU+w=;
+	b=ozXZXtD7w9WmVX8NlFdYnYOEZGjaD0h2/XzE3pCIKCfI/YRI/8Vbyn0oBwBZc0hcTobC
+	 33j6woF/MjEUFfP6yCU3TqwoHyt+fSplNWAIHA/UjLQFE7S9m6CynEpKrojury3VeUI/z
+	 NoTIAFyd2KnvQXW/gTQDTivtZDo+ey+Jadu3LwFDT1tFpTtivXYM1EIuv54FCY5Hn/pv7
+	 RlUZVmGCEoRqiX5oxB1xADHzSv+Vc90UHLlDFrvmE2futq4A/CfvjoCCMIX1FAvBzrech
+	 LvPKj7k+3XKl23vNxZvWZriQJC1taq+TgTuG3+69ZBTYhQ1IS9iE8J2R1gjJbdoxSVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ok6tMI3G;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRRvtJ6h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D464606A6BC;
-	Mon,  7 Dec 2026 11:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D464606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B76606A31F;
+	Mon,  7 Dec 2026 12:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ok6tMI3G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DO
-	7zay5UIQMZPCaaIJ9ht8QCtLqjEu19To/UbTdD2pE=; b=Ok6tMI3Gracqf6qdXv
-	ZtNcs38EkhiVxjr8trDKUXWKgxoDW4mlNPWL/kcO36Uhp5rgVUQAlGk6ri3UdtNb
-	AlQH+5eXiMcHFMYkcqVGc8uELgeGyowFq6UWIH0xYaKeCGMj2LuYaqRn1qw7Bw2R
-	dXrENiDxaByqt2LdECsQHp4mk=
-Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S4;
-	Mon, 07 Dec 2026 19:55:24 +0800 (CST)
-From: Yang Siyuan <hsyysy@163.com>
-To: linux-pci@vger.kernel.org
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	x86@kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/8] PCI: Add pcibios_alloc_resource() hook
-Date: Mon,  7 Dec 2026 19:54:58 +0800
-Message-ID: <20261207115504.1682865-3-hsyysy@163.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207115504.1682865-1-hsyysy@163.com>
-References: <20261207115504.1682865-1-hsyysy@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRRvtJ6h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 951931F0093B;
+	Mon,  7 Dec 2026 12:07:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796645255;
+	bh=bFe6daseyG7Il94TBcnyz4i14Wv2e7T1HsCYifefU+w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TRRvtJ6hVwmfHCMFpEND9ohn0t1ObALrkEG5W4P75fShaUk7iQ+r0q5wiQ0bj0BF5
+	 UWQSX1goCaChvwBNewGCJjAJzygFHubQ6sQKvAEiIi3qMZ7PgMLkPX3bPgSgNV7vmp
+	 N3pXBUDVJnv6eclUkGOmkNlTeG7RafoP4XzB3FcZUCI7lEBlSPCM8c5wdTVnzTPPGO
+	 +xFwOYXQtWMwNWlLga/xX1+8RaINYr9SfBkHj1C95XnKEg37C1rGg8r6wvVKiGebPE
+	 xNS9imvH3bqPjpYdCuIKTRf6wRwmOs/UUdynw1B2I1wzDc7ssBKOYXnL1qmCEQXa9e
+	 4w6TYp7T4zN6w==
+Date: Mon, 7 Dec 2026 17:37:27 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: HyeongJun An <sammiee5311@gmail.com>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+	Slark Xiao <slark_xiao@163.com>, mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+	linux-pci@vger.kernel.org
+Subject: Re: bus: mhi: host: pci_generic: DW5930e does not come back from
+ D3cold on a Latitude 9420
+Message-ID: <axafv71RtE4Yt4Aq@debian>
+References: <20261106141605.2918662-1-sammiee5311@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -68,81 +59,93 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWFyfKF13Wr4UtF15WF45ZFb_yoW5Xr43pa
-	yxCw45CFWrWF13WanIyw4DAFs3u3Wv9rW3KFW3t3s3Aay7Ja4DtFy5JFyUWrWUGr4DKF17
-	tFn0yr1UCFWDJF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUYFAUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7gwzZ2sWnqzLIgAA3Q
+In-Reply-To: <20261106141605.2918662-1-sammiee5311@gmail.com>
 
-pci_bus_alloc_from_region() currently calls allocate_resource()
-directly.  Add a weak pcibios_alloc_resource() so architectures can
-adjust which ranges are tried, e.g., to skip an aperture that must not
-be assigned to a device.
+Hi,
 
-The default implementation simply calls allocate_resource(), so behavior
-is unchanged for architectures that do not override it.
+On Fri, Nov 06, 2026 at 11:16:05PM +0900, HyeongJun An wrote:
+> Hello Mani,
+> 
+> On a Dell Latitude 9420, the Foxconn DW5930e (105b:e0b0, firmware
+> T99W175.F0.1.0.0.9.DF.015) fails every runtime resume from D3cold. I
+> would like to ask which way you want it fixed before I send anything.
+> 
+> The modem sits under root port 00:1c.4. The modem's _PR0 and _PR3 and
+> the root port's _PR0 all use the same ACPI power resource
+> (\_SB.PC00.RP05.PXP_). When the modem runtime suspends, it goes to
+> D3cold. On 7.4-rc1 the first resume after boot gives this, and the
+> modem is gone until reboot:
+> 
+> [   24.704019] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
+> [   24.706039] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
+> [   24.706667] mhi mhi0: Resuming from non M3 state (SYS ERROR)
+> [   24.707418] mhi-pci-generic 0000:a5:00.0: failed to resume device: -22
+> [   24.707731] mhi-pci-generic 0000:a5:00.0: device recovery started
+> [   24.728030] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
 
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
----
- drivers/pci/bus.c   | 13 +++++++++++--
- include/linux/pci.h | 11 +++++++++++
- 2 files changed, 22 insertions(+), 2 deletions(-)
+'Unable to change power state from D3cold to D0, device inaccessible' log gives
+you the indication that the device is dead. So MHI can't do much here and
+even the recovery won't bring back the device if the power to the device was
+truly lost.
 
-diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
-index b489aeca2..6879c39b6 100644
---- a/drivers/pci/bus.c
-+++ b/drivers/pci/bus.c
-@@ -194,6 +194,15 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
- 	}
- }
- 
-+int __weak pcibios_alloc_resource(struct resource *root, struct resource *res,
-+				  resource_size_t size, resource_size_t min,
-+				  resource_size_t max, resource_size_t align,
-+				  resource_alignf alignf, void *alignf_data)
-+{
-+	return allocate_resource(root, res, size, min, max, align, alignf,
-+				 alignf_data);
-+}
-+
- static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
- 		resource_size_t size, resource_size_t align,
- 		resource_size_t min, unsigned long type_mask,
-@@ -247,8 +256,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
- 			continue;
- 
- 		/* Ok, try it out.. */
--		ret = allocate_resource(r, res, size, min_used, max,
--					align, alignf, alignf_data);
-+		ret = pcibios_alloc_resource(r, res, size, min_used, max,
-+					     align, alignf, alignf_data);
- 		if (ret == 0)
- 			return 0;
- 	}
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 4c1b1e557..e726730c1 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -1223,6 +1223,17 @@ int __must_check pcibios_enable_device(struct pci_dev *, int mask);
- /* Architecture-specific versions may override this (weak) */
- char *pcibios_setup(char *str);
- 
-+/*
-+ * Architecture-specific versions may override this (weak).  Allocate
-+ * @size bytes for @res from @root within [@min, @max], using @align and
-+ * @alignf.  An architecture may split the search to skip ranges that
-+ * must not be assigned to devices.
-+ */
-+int pcibios_alloc_resource(struct resource *root, struct resource *res,
-+			   resource_size_t size, resource_size_t min,
-+			   resource_size_t max, resource_size_t align,
-+			   resource_alignf alignf, void *alignf_data);
-+
- /* Used only when drivers/pci/setup.c is used */
- resource_size_t pcibios_align_resource(void *data, const struct resource *res,
- 				       const struct resource *empty_res,
+> [   24.730020] mhi-pci-generic 0000:a5:00.0: reset
+> [   26.742093] pcieport 0000:00:1c.4: unlocked secondary bus reset via: pci_reset_bus_function+0x1a9/0x1d0
+> [   26.885444] mhi mhi0: Requested to power ON
+> [   26.885794] mhi mhi0: Power on setup success
+> [   47.157078] mhi-pci-generic 0000:a5:00.0: failed to power up MHI controller
+> 
+> On 7.3-rc7, Ubuntu's 7.0 and a mainline 6.15.11, the reset brings it
+> back to mission mode instead. The mhi_pci_status_cb() then calls
+> pm_runtime_allow(), the modem runtime suspends to D3cold again, and the
+> same failure repeats every 58 seconds (7.3-rc7) or 79 seconds (7.0,
+> 6.15.11). After 3 to 20 rounds the reset fails with "Failed to reset
+> MHI due to syserr state" and the modem is gone. On 7.0, and in the
+> first rounds on 6.15.11, the resume fails with "Did not enter M0
+> state, MHI state: M3, PM state: M3->M0" and -5 instead of -22. These
+> kernels also log DMAR write faults from a5:00.0 in every round. 7.4-rc1
+> logged none.
+> 
+> Setting d3cold_allowed=0 on the modem from boot stops all of this.
+> There are no errors, runtime suspend to D3hot works, and s2idle works.
+> But then 00:1c.4 stays in D0, and the PCH never reaches S0ix (SLP_S0
+> residency 0, SPB not power gated). So disabling D3cold looks like the
+> wrong fix on this machine.
+> 
+
+MHI driver handles the D3Cold to D0 transition well if the device is back during
+resume. But it looks like the device is not fully back again.
+
+> Is this modem expected to resume from D3cold with M3 -> M0 at all?
+
+Yes, most of the platforms do retain power during suspend (especially during
+runtime suspend).
+
+> If
+> not, should the driver treat a resume from D3cold as a cold start
+> instead of going through the recovery?
+
+The sequence is, the driver attempts M3->M0 transition (most common flow) and if
+it fails then it assumes that the power was lost and it tries recovery.
+
+> Or does this look like a
+> platform problem with how PXP_ is turned back on, in which case I will
+> take it to the PCI and ACPI side.
+> 
+
+I guess the issue is in the PCI/ACPI layer. I asked LLM to do a visual bisect
+and it spotted below commits which could be the culprit:
+
+2f4ddf2bd1ba ACPI: scan: Stop calling acpi_bus_init_power() early
+5636eebb7bb1 ACPI: PM: Drop parent state update from acpi_device_get_power()
+
+Try reverting them separately and see if it helps. If not, then I'd suggest
+running git bisect to find the real culprit. In any case, please keep me in loop
+as I'm curious to know what breaks the power sequencing during suspend.
+
+- Mani
+
 -- 
-2.56.1
-
+மணிவண்ணன் சதாசிவம்
