@@ -1,45 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669816;
-	b=c26g3LMABwHHlFPhQGa9UiiKKb6m7AIV0ZooLVLRYvGqNfy9DNEk6n3EBewaleZ+lh5Y
-	 eTLwz9V6NWDEOWbzg2HofNrm8P2pnxgp50E8S05tHLugTdyyEJTOKqGZJHOS1MsMciwRm
-	 vm821jccBu5mOf1a2uBtmXmohlK8ukSFffug8HGlDEwFgpsWYuaI7R6AogDlQNSCWnMrG
-	 WLatMCumNyl7Z+bzKAXihoOrG0NSqacmzh0OVs0GahUeHBP62RHhI8k6Fb4Rcj/N/3bQq
-	 jWy8tTHbXs/s7jt7p1R8x8MXD4yQ+PxXfkh9W3F27DspLSi80hIzll2iHA+5+yH3/KQ==
+	t=1796670146;
+	b=ZDjS5OCcgScMY+hSdtGNKdCn/mmF3EcBvxBewWqLVNX5PwJwu3vSM3MO0IN9ncsIoP59
+	 e51zhkPgbp562ovtpddKFMG+fj7nuggbAmTN1PJ3f3mOSlWjCmmD4LaGzMU0QyXzAlTpj
+	 wSezgtUgaKet/gbz5EkgyE8hAenCkjfRWIrVaOsvrB3OWq6mNhhTPYI5yLjYsDQcTr6rL
+	 LFvP/KsdC/ISk0dROnXdJS9pex3j7NFlnd8Yta+xQ1DhM0RrNwRWqf0xXyh0SwT0cSe12
+	 gZpsrcI8yzzHAKbjtcYEuN2BH+9dFSFLWOuQxxo35LGEDEmK3vgzE6pPEV+S3igB1+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669816;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=BNkTf8qYkQGZXZUbigmbo9CO04WAo+cB/71D7Fu2X3o=;
-	b=iIZSJ4BFyZi1O1uXcpsY1kPvnY2FtNuWr/4s3ktoRDLJvwV3IjRnwqODn0Xf7UsnFqX2
-	 Dzf41zEtcSp9gU/F4l9t5cmR0Sc4KD6XtjRhVQS8AACekoh0IGYz3bp08CXcm2fJyGjoo
-	 IrM1eMvPJ5lAsQeGBgQfZlU/fSqRcibVrab/8SywjOgCfuOon9HEzMzSvfTd9cMFafxPW
-	 5joJhKGkeuz92pWN/yrBMU78bEgc8sXgO7XNhc8cvLZSEVz+5OE/9hG0tv8TR/1O0RyR1
-	 tfjDf9zl93BtydnxKw1kbnzo643+xULXUZ0tMviWdgZsWFvWs+96gWe+ZJyh9UXPvmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670146;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=dVa92KPqmtkXbZ4WvhGfCWPAPSoyZrWm3vbeAXtenjY=;
+	b=nYolLYWhkqkFXrZFw65cQESlvsERFDvVYq+LTy8UH8BAxTqQALwv7E3w3O4AT64VfrhG
+	 8fIVGeHq1wxNGPrapvwvIj+y5MyamXnrmhalse+KkK+oUNZaYSK1UC9I+T+xg3V36upZY
+	 DlqmA9AuNRHTbBJGsTiaaZ4o8qc63MOXnaKDzHGnPHKMoQ1a1KVAIm4s+puJSoCGFxhCi
+	 xnRp3vPG4wLoArAq50QI/RsbBDy7q+aylegfbx2DOIBkq4zoMDye3S06Na7p+v9LK0+sm
+	 9fGvI44QxmzgwnbUi4FaFpgQxHuzpNKWTwtodi54KEADE6dECVX6Esq45QdiYooTRZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=da4T87w0;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+MrHyV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1706606A31D;
-	Mon,  7 Dec 2026 18:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1706606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7148F606A32F;
+	Mon,  7 Dec 2026 19:02:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=da4T87w0
-Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a47b63;
-	Tue, 8 Dec 2026 02:56:50 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+MrHyV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6A41F00936;
+	Mon,  7 Dec 2026 19:02:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796670146;
+	bh=dVa92KPqmtkXbZ4WvhGfCWPAPSoyZrWm3vbeAXtenjY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UB+MrHyVHQ1xXjJzD8Cq4gCpJUeVrqc8GLg4DKLtbB0U+mqW/JHOp53+DS3z64+9M
+	 cOYZPRS2Co0fIWYydTvYZNjFU/B3TlZ58sqxNEvmcxTHf9ocRCIbBe6SUuT/mQBIXd
+	 jYXBOi2iXSKxpDiVYrm/oHBMU6pm83R1WXuwH+iSAtr1+wcStbGzGz78+Mo/mpNYDS
+	 eFeNPA51yTj5+3t9sNA2EjuOff0izHyiruEXJSAeqmjAoUqfr8v/4FdpAEZfSWqAwd
+	 8xwFYffPtigcK+HK9qMoz1NC85kUYmj7u0lTV/pbxwFe7US+9PxIO70T1OjOhcxMUq
+	 YLEdJWVqCUt2A==
+Message-ID: <sashiko-outbox-254814@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 01/34] gpu: nova-core: populate VF information in
+ GSP_INIT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <d8218646f43ae8ad09c575827db4202c24b79e5c.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <d8218646f43ae8ad09c575827db4202c24b79e5c.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:02:24 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,132 +60,48 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] PCI: keystone: Set ks_pcie->pci before requesting the error 
- IRQ
-Message-Id: <2294420F-67F0-421E-A24D-37076F25E66B@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:56:40 +0800
-Cc: linux-kernel@vger.kernel.org,
- Frank Li <Frank.Li@nxp.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Yuho Choi <dbgh9129@gmail.com>,
- Koichiro Den <den@valinux.co.jp>,
- Niklas Cassel <cassel@kernel.org>,
- Kees Cook <kees+treewide@kernel.org>,
- Hans Zhang <18255117159@163.com>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-pci@vger.kernel.org,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- kwilczynski@kernel.org,
- Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Rob Herring <robh@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251dda86a03a1kunm3cbd9f181262c8
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTB9MVhgZSklMH0MZGENPGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
-	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=da4T87w0nx49uUEyCVp5xXq+ojof+9GX7DfSn3PApktEPpSfFKNwjtA9M3IUzNk+OMXiLBhKBd1LYpCKpI0iFYSc9r6lwTB3rAY+nUTbQDow9aKj8gE7e7hZr8yuy9vGXkIOCfmewPcLCvYcdgIExgquiUkx5zaRajaKfjZTR1o=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=BNkTf8qYkQGZXZUbigmbo9CO04WAo+cB/71D7Fu2X3o=;
-	h=date:mime-version:subject:message-id:from;
 
-ks_pcie_probe() registers ks_pcie_err_irq_handler() with IRQF_SHARED
-before it stores the dw_pcie object in ks_pcie->pci.  Once
-devm_request_irq() has returned, any interrupt on that line runs the
-handler, and the first thing the handler does is to read
-ks_pcie->pci->dev.  If that happens before the assignment further down
-in ks_pcie_probe(), the kernel dereferences NULL in hard interrupt
-context and panics:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] gpu: nova-core: stale Errors docs on GspInitRequest::new() and
+  GspInit::new()
+--
 
-BUG: KASAN: null-ptr-deref in ks_pcie_err_irq_handler+0x2d/0x120 =
-[kscombo]
-Read of size 8 at addr 0000000000000000 by task sh/76
-Call Trace:
- <IRQ>
- ks_pcie_err_irq_handler+0x2d/0x120 [kscombo]
- __handle_irq_event_percpu+0x115/0x430
- handle_irq_event+0x59/0xc0
- handle_edge_irq+0x1a1/0x360
- __common_interrupt+0x58/0x120
- </IRQ>
-RIP: 0010:ks_pcie_err_irq_handler+0x30/0x120 [kscombo]
-CR2: 0000000000000000 CR3: 000000000b08c006 CR4: 0000000000770ef0
-Kernel panic - not syncing: Fatal exception in interrupt
+commit d6ec8b62061b1e3fb013a37f0eb8606e102e28e1
+Author: Zhi Wang <zhiw@nvidia.com>
 
-Move the assignment ahead of devm_request_irq().  The handler only
-reads pci->dev, which is already set there, and nothing else between
-the old and the new location reads ks_pcie->pci.
+gpu: nova-core: populate VF information in GSP_INIT
 
-Fixes: 0790eb175ee0 ("PCI: keystone: Cleanup error_irq configuration")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on Linux 7.3 in an x86_64 QEMU guest (KASAN, lockdep).  The
-unmodified pci-keystone.c and DWC core sources of that tree were built
-as an out-of-tree module (kscombo above) and bound to a synthetic
-ti,keystone-pcie platform device whose error IRQ line is shared with
-the 16550 UART; a second CPU kept writing to that UART while the driver
-probed.
+This commit populates the VfInfo section of GspInitRequest from the PCI
+SR-IOV extended capability when vGPU mode is enabled.
 
-  without this patch: NULL deref in ks_pcie_err_irq_handler() in 8 of 8
-    boots with the probe window stretched to 2 s by a kretprobe module,
-    and in 5 of 12 boots with unmodified timing
-  with this patch: no splat in 7 boots with the window stretched and in
-    6 boots with unmodified timing, under the same conditions; in a
-    separate run with a kretprobe counter on the handler, IRQ 4 fired
-    57,678 times during the probe and the handler ran 57,201 times
-  a boot with no UART traffic prints the same kernel messages from the
-    module load onward with and without the patch
-  both module builds are warning-free
+> diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-=
+core/gsp/fw/commands.rs
+> index 1ed839f0eb155..6cfd6c48eac4b 100644
+> --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
+> +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
 
-  Rechecked on master (Linux v7.4-rc6, commit 292ac9b693fa) with the
-  unmodified driver, built the same way as an out-of-tree kscombo
-  module from that tree, bound to the same synthetic platform device
-  with the shared 16550 UART IRQ and the kretprobe window stretched to
-  2000 ms: 3 of 3 boots reproduced with the same signature,
-  BUG: KASAN: null-ptr-deref in
-  ks_pcie_err_irq_handler+0x2d/0x120 [kscombo].
+[ ... ]
 
-On master the patch was only applied with git am and run through
-checkpatch --strict; it was not built or run there.  A reproducer is
-available privately on request.
----
- drivers/pci/controller/dwc/pci-keystone.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> @@ -273,7 +318,7 @@ pub(crate) fn new(
+>              host_arch: HostArch::host().into(),
+>              bus_device_func: u64::from(DomainBusDevice::new(dev)).into(),
+>              regkeys,
+> -            vf_info: None,
+> +            vf_info: Self::build_vf_info(dev, vgpu_state)?,
+>          })
+>      }
+>  }
 
-diff --git a/drivers/pci/controller/dwc/pci-keystone.c =
-b/drivers/pci/controller/dwc/pci-keystone.c
-index ebf341b45cd6..ce5bc9a4ff15 100644
---- a/drivers/pci/controller/dwc/pci-keystone.c
-+++ b/drivers/pci/controller/dwc/pci-keystone.c
-@@ -1185,6 +1185,12 @@ static int ks_pcie_probe(struct platform_device =
-*pdev)
- 	if (irq < 0)
- 		return irq;
-=20
-+	/*
-+	 * The error IRQ is shared, so the handler can run as soon as it =
-is
-+	 * registered and it dereferences ks_pcie->pci unconditionally.
-+	 */
-+	ks_pcie->pci =3D pci;
-+
- 	ret =3D devm_request_irq(dev, irq, ks_pcie_err_irq_handler, =
-IRQF_SHARED,
- 			       "ks-pcie-error-irq", ks_pcie);
- 	if (ret < 0) {
-@@ -1211,7 +1217,6 @@ static int ks_pcie_probe(struct platform_device =
-*pdev)
- 	}
-=20
- 	ks_pcie->np =3D np;
--	ks_pcie->pci =3D pci;
- 	ks_pcie->num_lanes =3D num_lanes;
- 	ks_pcie->phy =3D phy;
-=20
+[Severity: Low]
+Should the # Errors doc comments on GspInitRequest::new() and its wrapper
+GspInit::new() in drivers/gpu/nova-core/gsp/commands/gmc.rs be updated to
+mention ENODEV and EINVAL?
+
+Both still document ENOMEM as the only error, while build_vf_info() can now
+return ENODEV if the SR-IOV extended capability is absent or EINVAL if the
+extended config space or VF BARs cannot be decoded.
+
 --=20
-2.43.0
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D1
