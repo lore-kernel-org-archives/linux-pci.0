@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676029;
-	b=RwGnQ6tHrOFaQDP3kScnvRq2Ny2/LgZ6HuFvVkY44Ml1gqyyLVZZ7i3HjVGqkbHLfKmo
-	 REogjdVssslatJbgSp4WD5vggmMS87wM6EzyNYF4O8gta6MzWFcCmaoE3nKzUjppr8BLE
-	 lkJl9OP8DcxO7FwEGSPsRi9m6xxso+o7tHRB4Myl4zeb95CttiGRck7JzQNkxlayZ5cb5
-	 92k/hh6qTeT+qJ4aoUBch7vGbiYVaY/7wLgeE/qJxGu0ZF7RyF+BKnMOWHfZ6AFBiG/dc
-	 0RO7gnhna7cKKej1K1w37sorY3kUUlWwO11HbOo0mw7KnK7gbzxoj4WnFjg+DkNjBDA==
+	t=1796676112;
+	b=vKFNXjn9x8wgO21qlXtdUAi+INML2o5nQt1XEwCkVUe9WQB827dX6RPBXErIb1tTC4T9
+	 FR9+k/PDlOCEr86kd3Us4MNyuxkeqXqlM8kEavLmPntl/nVHo8YMIsbgEXh6FRE/0tmGo
+	 YeAa9lb/ezD7zR0bg9OSsEpBTlcUbIwxa68ZishEtxGAh+yy9+iLYKvXutdzMenYhpk/h
+	 7eEk00dwdx70R2F2heT4nnz3qWlxKICHhWRv7vmXhtwQRgztilzbbDUHMPJCM+EEIoJri
+	 MhM8xJ59QpE1ZY6zT9z2c/oADGbiKvtsjG4XNo2B7VONAyx5VISHa8zyVzkIk3f2IFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676029;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=N9jFDFv/yb+0aCZXOqvmfWm0vShwd0d14enAygxgt0E=;
-	b=JicJrwAxICHtwRCPOIy/rWzW/IqDtxOQDKBp0BAwNk4RPxlGVTrvUTcLLwi5qrw3GiUy
-	 RVrbJ5HtxuYYzjCIOPITI0811b19mft+owOvWz+cDltmC5enIdfBKPhv3FKfNM7k8kO5e
-	 5wzarq3ZQpgkHoR3wWsZDtNtNlrqJLiOnABF+pe6WEl2Mc95QmynQ1JkFZIrtou6+G6YG
-	 B6NK/U/aNv8maA1ULz7FF7U2Yr+uEx/yfBssGooXsTj01LYqh8b+ZmUa8Ya++I/zHZRW6
-	 Ggpy8bmKTMzsnC4B08fzZwAoZnDu4KEO6osiVnbAA53oCy9kVMTqZpkfn5Lsj/Ow3ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676112;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=uStWzT/GlTsNu7WfXuweSMCxHdQlKwDkyv9vgcBlLh8=;
+	b=oabemtGxcZ3Q3XhHyp/02r1Vii7QidDTJEoLpqCgqIdH0+HPfriR+lsF7aN/5TPs69rg
+	 6Lv9DK/cKJM1eFpyKd6MjtBPSc741gwiTNFYWSopFaJSq+lXPcVJh2qXCbNT8wIwkY1bH
+	 OGhwAFedBr4TMEBaqR2+Mud+OtXtnck6vjFcu2ApHrOSRVJrhybMKXWU3e/Hzh3NBgxhp
+	 Nq2zSA1yobmehofZyA4Qh3YoGa2nF5M2StN9hS+TcdGTttQn3AnNM8Bep+/dRxsGCbwrX
+	 UScLnH2eKXzFoA+tVN6IEftfWoTGBoyrGUkeoOj0+lpas7i4/j+0g+t+m1x47HVu06w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oqww2+Fw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqG37t2j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A19B606A68C;
-	Mon,  7 Dec 2026 20:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E30606A69A;
+	Mon,  7 Dec 2026 20:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oqww2+Fw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7936C1F00936;
-	Mon,  7 Dec 2026 20:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqG37t2j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D5A1F0093B;
+	Mon,  7 Dec 2026 20:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796676028;
-	bh=N9jFDFv/yb+0aCZXOqvmfWm0vShwd0d14enAygxgt0E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Oqww2+FwT3NdXqDoOiIM955elmkoWiUlT5BJtHWhOOBRjEyESmh9jPxwZU3fiO17N
-	 3qIwGDyDL9eMjCHLlDjADhmkd6uXdV3KJflRBIyeVo0IIBaKlBAtnK7ss4GNkdmGpn
-	 9PVTcEe79RHqAvKQBeplyXexYzur4rIgWc4XcNlFnh2Ml5d/5Ii66VoiBLVBcSbljP
-	 mlMLWeQzixzmig5RQYwKGyc7R8ujtZcXN8t/6uoPQ7cIKI3mT/hmEpq+ESgV1L9Q6O
-	 dnPMeU9Sp512VSHiHitZeyc7Db78opJgp7FF8rl0lpmPwgfYU54XsZC9X6I3XdRqIz
-	 c4ob1J51qvn1w==
-Message-ID: <sashiko-outbox-255047@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/34] gpu: nova-core: mm: borrow BarUser for
- temporary BAR1 access
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <53752d867c9cc1a18b624569807ebd91ab38e10c.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <53752d867c9cc1a18b624569807ebd91ab38e10c.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:40:26 +0000
+	s=k20260515; t=1796676111;
+	bh=uStWzT/GlTsNu7WfXuweSMCxHdQlKwDkyv9vgcBlLh8=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=CqG37t2juj/5zKqfs0cEyKHmA/7nlPitCaE7NJ5q/2xgJIrKRRCFA7ahLhphYEYYV
+	 Y6+M4Ru+HvWs3XNDf2nlCmM0nClt2sqB4d4R7x0Ke24rZE5qrGJj+fFwX08bV23xmH
+	 si643evJhZlyMhPxjnxWWw7rFh4uUDJFOj+i9JHv9m9koJjcn70I2JBnyKk8N8vryI
+	 Q4IBAjk64bh9+Ggls3PBJ99K9Rg7HsVi+X7Om44LLUgjSmHygBIcHxX7O6q2Y+owCW
+	 EcwvEUFDCi3DStiJsNIB7Pw6SCXWwqVqRmNTeUUci+/tzvcpH1okDRfAJjAqjsPm2E
+	 X0CFwj2MGsXYg==
+From: Thomas Gleixner <tglx@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org
+Subject: Re: PCI/MSI: Enforce power of two allocations for MSI
+In-Reply-To: <sashiko-outbox-254475@kernel.org>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+ <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13>
+ <sashiko-outbox-254475@kernel.org>
+Date: Mon, 07 Dec 2026 21:41:48 +0100
+Message-ID: <87qzfskelv.ffs@fw13>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,42 +63,77 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpu: nova-core: commit message describes already-merged
-  BarUser changes
---
+On Mon, Dec 07 2026 at 16:29, sashiko-bot@kernel.org wrote:
 
-commit b33912cabdb2969cd56a9b1bbe83ebf643201dce
-Author: Zhi Wang <zhiw@nvidia.com>
-
-> gpu: nova-core: mm: borrow BarUser for temporary BAR1 access
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] genirq/msi: slab OOB read and is_managed corruption in
+>   msi_alloc_desc()
+> - [Medium] genirq/msi: unguarded irq_default_affinity breaks !CONFIG_SMP
+>   builds
+> --
 >
-> Temporary BAR1 access needs a borrow of the GPU-owned BarUser. Store
-> BarUser inline in Gpu and borrow it in BarUserAccess, avoiding a separate
-> allocation and reference counting for these accesses. Update the existing
-> self-test entry points to accept the borrowed interface.
+> commit fab289efaf5353f15832b53f6dd97af91cbec77e
+> Author: Thomas Gleixner <tglx@kernel.org>
 >
-> No functional change is intended.
+> PCI/MSI: Enforce power of two allocations for MSI
 >
-> Cc: Alistair Popple <apopple@nvidia.com>
-> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+> This commit rounds multi-MSI vector allocations up to a power of two in
+> struct msi_desc, over-allocates the affinity array to match, and frees MSI
+> vectors in bulk in irq_domain_free_irqs_hierarchy().
+>
+>> diff --git a/kernel/irq/msi.c b/kernel/irq/msi.c
+>> index e1d85035dbc83..5d3574f9008ac 100644
+>> --- a/kernel/irq/msi.c
+>> +++ b/kernel/irq/msi.c
+>> @@ -83,12 +83,24 @@ static struct msi_desc *msi_alloc_desc(struct device *dev, int nvec,
+>>  
+>>  	desc->dev = dev;
+>>  	desc->nvec_used = nvec;
+>> +
+>> +	/* PCI Multi-MSI allocations must be power of two aligned */
+>> +	desc->nvec_alloc = roundup_pow_of_two(nvec);
+>> +
+>>  	if (affinity) {
+>> -		desc->affinity = kmemdup_array(affinity, nvec, sizeof(*desc->affinity), GFP_KERNEL);
+>> +		/*
+>> +		 * Over-allocate and set the affinity of the unused vectors to
+>> +		 * default. The caller initialized @affinity for @nvec, but
+>> +		 * interrupt descriptor allocation requires @desc::nvec_alloc size.
+>> +		 */
+>> +		desc->affinity = kcalloc(desc->nvec_alloc, sizeof(*desc->affinity), GFP_KERNEL);
+>>  		if (!desc->affinity) {
+>>  			kfree(desc);
+>>  			return NULL;
+>>  		}
+>> +		memcpy(desc->affinity, affinity, desc->nvec_alloc * sizeof(*desc->affinity));
+>
+> [Severity: High]
+> Does this memcpy() read past the end of the caller's affinity array when
+> nvec is not a power of two?
 
-[Severity: Medium]
-Does the commit message match the actual changes in this patch?
+I'm an idiot. This should be obviously desc->nvec as the comment above says.
 
-Storing BarUser inline in Gpu, borrowing it in BarUserAccess, and updating
-the self-tests to take &BarUser were already merged in 224618807575 ("gpu:
-nova-core: remove unnecessary Arc around BarUser") and 05e647ea4069 ("gpu:
-nova-core: mm: get rid of Arc<BarUser> in BarUserAccess").
+> msi_capability_init() allocates affinity for nvec elements via
+> irq_create_affinity_masks(), so copying desc->nvec_alloc elements causes
+> a slab out-of-bounds read.
+>
+> Because the loop below only overwrites .mask, the out-of-bounds bytes
+> also clobber the zeroed is_managed bitfield on the extra entries, which
+> alloc_descs() then reads to set managed IRQ flags on unused vectors.
+> Copying nvec * sizeof(*desc->affinity) bytes would avoid both issues.
+>
+>> +		for (unsigned int i = nvec; i < desc->nvec_alloc; i++)
+>> +			cpumask_copy(&desc->affinity[i].mask, irq_default_affinity);
+>
+> [Severity: Medium]
+> Will referencing irq_default_affinity here break !CONFIG_SMP builds?
+>
+> irq_default_affinity is only declared and defined under CONFIG_SMP, while
+> kernel/irq/msi.c is compiled whenever CONFIG_GENERIC_MSI_IRQ is enabled
+> regardless of SMP.
 
-The diff only replaces &this.bar_user with this.bar_user.as_ref().get_ref()
-in Gpu::run_selftests() and narrows bar_user::run_self_test() from
-pub(crate) to pub(super).  Should this patch be dropped as a rebase remnant,
-or rewritten to describe these two cleanups?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D10
+Good point.
