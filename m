@@ -1,84 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677156;
-	b=q1IklDKMinMtM5hEWTkt0z77Qki3Sv+zGJfRZDlB81Jz32m9fwZ86ExUMwxm/dvRLmrC
-	 P6mmO9f9dC+/qpaa1BvMbLVK5i1bjcP8GsUWviZ6HXk2OxH4ut5a26sJMiKSIGRjAgqKN
-	 AL6+OUczd6ehzDtqQC28ZfQ8RgiFfAx73jxDT1tDvHss6Zg4HDznQ6sd/GCyNej7w54am
-	 eOo0Ej+fFS+5FN35a5ENbtNLzE15nLmCyxAQ7pTq4wU1/EAWhcGzKuvztRxNmBsBH3/wW
-	 HP4AFebxnEj1Nhe1AzfCcEXPRPPCzrx5R+cWK3z8+AmvUDNAYhdYLcM5urlFN4rGJHQ==
+	t=1796677163;
+	b=wF6PljVKLBcmH7ZQmIS6mUmwHTTziVenVNP1Axq2oFGufYu+0KegdyTfLMqPPz7hISKh
+	 YnyNF2HOT8nMWd3tT2AMEhrjBeU8prZwDHLTJU40JENkaJNvMEnCRTM3ydoZQt4f+AGxx
+	 hyFXL81tvG4xWvz6fgP1SrR9nWqa5sWQ4tIvKYAtg1Jf2z45fuUwHbqcbDC2zLUuYsw2Z
+	 PCZxIWIyK02K0GAfro3VtREiVvMF4hB4PWvAcCtDSlTVIK6ydKdiYw50IdjRlw4yBKiUd
+	 HUEJgRNiPbqHHMbSvlGWmnGUKivYUNsKEy6DgUyrTv66A+pV1yZkJa1DUYQwl9Ct6ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TUK9AcVCxHZi8OgfC2P4cq/RoarWqkb9M+UeH0mSb4A=;
-	b=nFtWn5CEUZTgnS8nQXTPIhcETbw9VqCUq/2KaU3YwhRFr4pt11WATgqSCPa8wrnMva5j
-	 u3xpnt0yIq7NviAn4piWqkLCwfORpO3cBY5ddKsB8yqPsE5/sJo9feAhUVGvHscafbzdV
-	 jj9sv9x9XD832Ffuu+LDNUCrIBwZXGlZiTQyq2QyxzR0Pc1Q2XfU47B36Ovr5qSuAjUOU
-	 dPWVWrTNNqHgYP1z93G5+WDWBp61js6AjMD5VS/i7GJXvCIx8N1tVva+ENIZ/Ez2i1+Kk
-	 VPyH9fApIKO6gid/g06xsnE2s8SPhzYXepBIDHsvynbohC4+ddiPBj9xUd82rAkkPRg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fy6h0fYl3uOe+lvsql6Zkl7sMUJOFt65g4hzmY+qLJo=;
+	b=wXsvEpCW6fH8tvwcDQox5ShovMU/JIidmtVPLz2HXY0lGykE01ExqHmpVU+GBkAyG4TY
+	 esPN8kBeRHcrxV9yY/AvB6OHsxnf32V6W68GyoaxpXMk66fye5xx9kRT1LhqrnpcJqPmn
+	 6PH2vaB0nuEJUUxdtdcwMRbbx5vUfUlbu8iKsHfeNpSTYC+LWDULrlJ5tvorhWu0YVZ0i
+	 ECiOeX+XEZUb6OBU72v66GZoBRfEblgax1KmHwHZsZvqewcHXrwdgvMz+s3N0kXsqQEys
+	 uqsILlM9daxAkXodHc8C6au7zaL3bMF6pnzxxdZFqRGMl3ga0zVu15sgNwYnP2nkQYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tWhNcGvD;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YianWLCE;
 	arc=none smtp.remote-ip=209.85.210.182
 Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2C2606A682
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 20:59:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC2C2606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3ED606A688
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 20:59:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3ED606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tWhNcGvD
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so1080386b3a.0
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 12:59:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YianWLCE
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so2711925b3a.2
+        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 12:59:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677155; x=1797281955; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TUK9AcVCxHZi8OgfC2P4cq/RoarWqkb9M+UeH0mSb4A=;
-        b=tWhNcGvDtK0UF3FRs0O2j9QaS9ZxI5zi6xoGcycAdI8laMLMqPAKqyLs0cifivqjVV
-         XaSGjMjd7tXvUqmUbYNbcq2B7SGdwHZwkrpEiQneGIgzPAc7eRn/v7PF43EmEjCOILd9
-         xelr/UFMH9cw0uDelxMt7VwBU9yLluiEr19y1efHhbPw99TgoCFueb6luHP7jI5GT7sR
-         iPiQ6wZ5Iub3s9PQkP5uKJsMu79Zg6ZF9mS6qShFFB0vSBiNhejvGmCN+FFUFv+lK+Ah
-         axhwEkg4VHfput1CRiLwAK9ywE+fQbsf5sJkYuP084OiFC/2wzf4kgoAu3qqtbnoZPSr
-         s4Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677155; x=1797281955;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796677161; x=1797281961; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TUK9AcVCxHZi8OgfC2P4cq/RoarWqkb9M+UeH0mSb4A=;
-        b=lnW6WOVnZiXz+XuLoni79KcLAcRTl/V6DMgI5w0xF0H3zXgC0OZxdI9HQBBJ58mHAF
-         SCMMl6few0z80YABzDSyN4UrrbVkBU87Jdmqa5nD0cogqvdQrHJTdp6cNClFcrtwrIze
-         IRvB7s/getAAuN9mH6GR0D2vgHRK+EOJj2bHOdXd0EKh5FrFW18dO6alekpZKNs3F+NB
-         iBaYcSs9d82PXfonnTlI6B/nDExzemh+PtgLITzVgpHF9tk93wOONaDmcWWvT6IG/2vg
-         r9ON2pOWjw5px8eHXgxjUmfRRuGClq1rY62LPTK+nBR1o6p2MtQ7uyAsv4dcBQEI3i9x
-         nD9A==
-X-Forwarded-Encrypted: i=1; AL+hErFOM9VB6QZEtZ37K0Nwpr9VXFYkNIxN2P+E3qXrWa4em+5rHwoyNbkNOSKdZJtLMzsUgYUaHK2J1O8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/CS6ylKryohHR3OiW2KbXqoO+J5PwH8bqWcOkYXM5FCcKxIBLM
-	lvzjBmsyNXEoG5eCIb+DA0Dpf61A5GN2BlbkN/VrNFtVHxKz+L0A6vaw
-X-Gm-Gg: AZFdTZc/nnjl1oCwQizrGSuNmTzmkXisFh28QABims7s4VZYDu02Ha0+9rZRD4t3blc
-	9xhkleE3dNs0srA7kLCw/yJp0plgj4EsqFYaXXJA8P2Wh75GtnALl03rWPxzG96asfZ/8On8ptc
-	SdiK3PUrvqHfa7T9vOWojoP9ERZ7+TILIZklfqXo/vfe3PcPJ1eiUkK6ExQsDXMajC7DNqUnvcF
-	744z2gWBT5qtYY+O7ING74ROpHkDE3SllNUBUawjh/CYSK8B8zMzjDK8Ee4dC1L63LFJbrq8dxl
-	9RCd8Cki/W0r5cFnCkdixKmdVCJr/5+JjvAEjaiZTpfC8iYWcdBEkxmXWxiLSOk59MDEPkHgkDt
-	CXf/2heW8QCdcTJFLwRgsPlPbzLQidli6BjCcPDufFKivkByTlrbT/HoQmf4iwpVmW1YIV+YQaA
-	EMAkQ4zt+zVdc3bp81bANsWgpbH0SwybaQDe889SRv8A1SLOiqp1tbni4BzzsqQrPTlkftxwuZ9
-	uEm35N56jR5cijmacEBBgT2Kpv60xiD9McWZcNaKgvW4SqY2Sz9ZGGfMLSWBkG34tQOuu08qTMK
-	94RSEqsDDMksJPBHdS44EZvAOxpfgDIpWeQAgYrNH/nebwgnjM7NHDD0oEFnoK/Tqh+OST/Cuta
-	2huxp6ZDzjuBDMcyScVkevTqerpHgk93nMCq2udO38U6Sg5su4MjX0I93Pvxn+Sg6wQLPVNGvxQ
-	==
-X-Received: by 2002:a05:6a00:90a8:b0:8e1:f4ea:1d7c with SMTP id d2e1a72fcca58-8e1f4ea2c96mr3212295b3a.42.1796677154698;
-        Mon, 07 Dec 2026 12:59:14 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.242])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12abdcbdsm6602528b3a.31.2026.12.07.12.59.14
+        bh=fy6h0fYl3uOe+lvsql6Zkl7sMUJOFt65g4hzmY+qLJo=;
+        b=YianWLCE86WPhEYNnQH6vdnJcB+r9DzuZck4CkZJI53mOClWnqmUHAHgglyvT6E+Xf
+         Gaz2Kj8cAOW0aQ1kExa8kasvpnUTPLMuXBjVWzbeqUER4Afh/YT6WIojq8/pUfEMwCF+
+         XLuKY6e1+ykSvbvcVWe1G3T6Xraz/299uLNbxZc/GvZyhUtqfm1ZOly7ADWrZpoYHaLe
+         9PYwAjXocsj2p0UkmqMD7LV4xBOn5SjJulaQLi6jXqZoPZXNbmLsNGd7wJwgdoFhadt0
+         yLVoiXdvsRHA74LRSykk2S2sNRxBi+VJRV6eIy+m/0Qa3HRlpRrgeI7TQw1zRV4LHrGM
+         ZsbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677161; x=1797281961;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fy6h0fYl3uOe+lvsql6Zkl7sMUJOFt65g4hzmY+qLJo=;
+        b=2SolJvU5m/VApeoyncVyDi/dXH7tw7CkjIZkMo81AN1yLWmrXg8eYCVyhHzLucJcb4
+         raIrazG60vd9NrxmbrS90r7GngI96nf4+VKggGWoy1ljDS3R9VLdCnDKOIEPYUy1CIUd
+         +zebp71eUYeMiI3Kyq8KtklhBaDnjuVYqciiWKqHaHmgSMucBE9a3ieW/F5fLnX2trA/
+         mpHc8Q6+jmm/HZMdL6+OErZeK1PyJngUkdniFFq1385U1Cs7kqns57sqMrLsO6UDmC7Y
+         taKlnmrNjAzju4voXzHyCo0pynNU1Fpst8kP2XIu+awZrNEowUEmqZQGzSCfN48wf2tm
+         lcHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGkzuSbJhH4PEnwENmYnlVxUP7Wv0j5BYNqvw8D2IWhzLLpe8qks0kz77MdamJ2j8wbHo00C3RWcMc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9almxwJf0TTlRFdnd69Zc/UaUMfHjXyHWpd/AVHBCBS18yd6k2
+	sS8ylCJ6VGeUdia/gTJVTygE2TtwbytXVrMtpX9wWS3fzyXrFam6xVW1
+X-Gm-Gg: AZFdTZcriz92Lk+cAGxnC3v1AciIKnSjRjlDU1FoGaCtwRme0wj0L29R1hslj78cuKS
+	Uk/gEe+a9SlDw15z3m1N22admYYuuEC04Eul5iuBewOUnOPT0LUUqyFWjfZNQLrQvmso1khgCPw
+	ey63S5Lrbeu/dS0Ux4UU8fep8yF38uj7arAYqS0SjK5togvYutCeAgk+lYmOhh3BQk4FMJCz6Cx
+	e1wSKrUiogY7Rooxa25fCkV1kJA8iKFq8U5dGVng1J9AOXdhQEUf8iTLTuPap5OEhNPlRpbqmXa
+	28fERk7ssx/uEXIz5AzXJ2+zOhXhAOw4FkWPwQu5wGLu89hPl8VibtogMiSpBbA8bAu0b5EQUrX
+	k6ZebHgG7TTDokbpUQZGzoajsyp6XtgXAu8m4mrSoeb7hgMm3tgjrp0gjEG0grDDo6bkpngFn3A
+	aJq+65fDa0WTM7tfEad9H3JlXIPwwnhugAKUnWJgNfIOjS19ys3bqzm17kBZ4H4XdvdLwfi9ERi
+	AdKrYX+zLocSTOxu8ySltOIcMDGLv5JlOlyeJ0h6qzf51ue1Lavh5a2cwyvg095jj+dsEQoCNot
+	gii5JxPOiPTGCQc+cfeRQCYdwlBS8YFSC7YxYiylWWH7SsaXqxwP+psEr2dCrEiDEfJZs7ogA6D
+	M9MjapmL5m8udLmWHbFqs0Yj1BEwNcLSvo9DY2DIPZAMCzndU9jIt5NO1s9v4TbuwSwWnJkM7Zz
+	k=
+X-Received: by 2002:a05:6a00:1ca1:b0:8e2:4cf:d43a with SMTP id d2e1a72fcca58-8e204cfd6fcmr3971835b3a.18.1796677160856;
+        Mon, 07 Dec 2026 12:59:20 -0800 (PST)
+Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.252])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de120fef66sm6485052b3a.10.2026.12.07.12.59.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:59:14 -0800 (PST)
+        Mon, 07 Dec 2026 12:59:20 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: netdev@vger.kernel.org,
@@ -93,10 +94,12 @@ Cc: netdev@vger.kernel.org,
 	leonro@nvidia.com,
 	tariqt@nvidia.com,
 	mbloch@nvidia.com
-Subject: [PATCH bpf-next 00/12] net: NIC drivers in BPF
-Date: Mon,  7 Dec 2026 20:58:46 +0000
-Message-ID: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 01/12] net: bpf_nic: Define the interface of NIC drivers in BPF
+Date: Mon,  7 Dec 2026 20:58:47 +0000
+Message-ID: <20261207205900.4033348-2-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -110,315 +113,474 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-The goal is a more secure kernel. Most bugs in a NIC driver should no
-longer crash the kernel or corrupt its memory.
+A bug in a NIC driver can crash the kernel or corrupt its memory. Make the
+driver a BPF program, so that most bugs stay in the driver. The kernel
+restarts a driver that fails. The user can load a fixed driver while the
+netdev and its sockets stay.
 
-bpf_nic is sched_ext for NIC drivers. It is less than 2000 lines of C, it
-is off by default, and it does not change the stack.
+Split a NIC driver in two:
 
-A NIC driver handles input from the network and from the card. A driver in
-C can write to all kernel memory. One wrong pointer in it is a crash or a
-security hole. A BPF program cannot write to kernel memory. It keeps its
-rings and buffers in a BPF arena. So make the driver a BPF program:
+  bpf_nic, in C                        driver, in BPF
+  -------------                        --------------
+  netdev, NAPI, skbs                   rings and buffers in its arena
+  PCI function, interrupts             registers of the card
+  IOMMU mappings                       firmware of the card
 
-  bug in the driver        driver in C              driver in BPF
-  -----------------        -----------              -------------
-  NULL pointer             kernel crash             driver is restarted
-  write past a ring        memory corruption        stays in the arena
-  use after free           memory corruption        stays in the arena
-  frame length too big     memory corruption        frame is dropped
-  wrong DMA address        card can overwrite       IOMMU blocks the card
-                           kernel memory
-  DMA to a buffer that     card can overwrite       IOMMU blocks the card,
-  the kernel has freed     kernel memory            or it hits the arena
-  wrong page refcount      memory corruption        driver has no refcounts
-  endless loop             CPU lockup               driver is restarted
-  ----------------------------------------------------------------------
-  after the bug            reboot                   load the fixed driver,
-                                                    sockets stay open
+The driver is a struct_ops:
 
-The kernel keeps the netdev, the skbs, PCI and the IOMMU. The driver
-programs the card:
+  ops                      called when                          context
+  ---                      -----------                          -------
+  probe, remove            the card starts and stops            can sleep
+  open, close              the netdev goes up and down          can sleep
+  configure                address, MTU or filters change       can sleep
+  service                  card interrupts, and once a second   can sleep
+  xmit, tx_flush           the stack sends a frame              BH off
+  poll, irq_enable         the card has sent or received        BH off
 
-        sockets, TCP/IP
-              ^
-              | skbs
-              v
-  +-----------------------+  ops: xmit, poll, ..  +-----------------------+
-  | bpf_nic, in C         | --------------------> | NIC driver, in BPF    |
-  |                       |                       |                       |
-  | netdev, NAPI, skbs    | <-------------------- | descriptors, doorbells|
-  | PCI, interrupts, IOMMU|  kfuncs: rx, tx_copy  | setup of the card     |
-  +-----------------------+                       +-----------------------+
-              ^                                               ^
-              | copy or lend frames                           | load, store
-              v                                               v
-  +-----------------------------------------------------------------------+
-  | arena: rings, buffers, state of the driver                            |
-  +-----------------------------------------------------------------------+
-              ^
-              | DMA. The IOMMU maps pages of the arena and nothing else.
-              v
-            card
-
-What each side can reach:
-
-            kernel memory    arena              registers (BAR 0)
-  driver    read only        read and write     with kfuncs
-  card      nothing          mapped pages       -
-
-Send a frame:
-
-  bpf_nic (C)                driver (BPF)               card
-  -----------                ------------               ----
-  check the headers
-  xmit()          ------->   find room in the arena
-  copy the frame  <-------   bpf_nic_tx_copy()
-                             write descriptors
-  tx_flush()      ------->   ring the doorbell  ----->  read the frame
-                                                        from the arena,
-                                                        send it
-  NAPI            <-----------------------------------  interrupt
-  poll()          ------->   read the completion
-                  <-------   bpf_nic_tx_done()
-  free the skb
-
-Receive a frame:
-
-  bpf_nic (C)                driver (BPF)               card
-  -----------                ------------               ----
-                                                        write the frame
-                                                        to the arena
-  NAPI            <-----------------------------------  interrupt
-  poll()          ------->   read the descriptor
-  check the length,  <----   bpf_nic_rx()
-  copy or lend the frame
-                             post a free buffer  ---->  can use the buffer
-  pass the skb to GRO
-
-The kernel copies a small frame into an skb. It lends a large one: the skb
-has a copy of the headers, and its frags point into the arena. The driver
-posts a spare buffer in place of a lent one. If the spare is still lent,
-the kernel copies the frame. So a slow reader never stops a queue.
-
-There is no page_pool, because it assumes a driver without bugs. Such a
-driver has to return each page exactly once. One put too many is a use
-after free, and one too few is a leak. In bpf_nic only the kernel takes and
-drops references to pages. So the whole class of bugs with a wrong refcount
-is gone.
-
-The IOMMU solves another class of bugs: the driver gives a buffer back to
-the kernel, but the card writes to it later. With a driver in C the buffer
-can have a new owner by then, and the kernel crashes. bpf_nic holds a page
-as long as the card can reach it. Late DMA lands in the arena, or is a
-fault in the IOMMU.
-
-The kernel cancels an op that loops for too long, or that touches a page of
-the arena that is not allocated. When an op is cancelled or returns an
-error:
-
-  carrier off -> stop the driver -> reset the card -> start the driver
-
-An update of the bpf_link takes the same path with a new driver. On a 400G
-card under load, traffic stops for 0.8 seconds when the mlx5 driver is
-updated. TCP connections survive, and there is nothing to configure again.
-
-This is the difference to rmmod and insmod of mlx5_core. For the networking
-stack the netdev never goes away:
-
-                           rmmod + insmod       update of a driver in BPF
-                           --------------       -------------------------
-  netdev                   removed, new one     stays, bpf_nic owns it
-  addresses, routes        gone                 stay
-  qdiscs, tc, bond ports   gone                 stay
-  cached routes of TCP     dead                 stay valid
-  driver                   replaced             replaced, with its arena
-  card                     reset                reset
-
-The state of a TCP connection is in the socket: sequence numbers, timers and
-all data that the peer has not acknowledged. The driver has none of it. The
-socket finds its way out by a cached route, and that points to the netdev,
-not to the driver. So for TCP an update is a short loss of packets:
-
-  carrier off -> frames are lost -> carrier on -> TCP retransmits
-
-Frames that were received, but not read yet, stay valid too. The skb holds
-the pages of the old arena.
-
-rmmod does not wait for the users of a netdev. It unregisters the netdev
-while sockets still send through it. They have no route until user space
-has configured the new netdev.
-
-The verifier checks the new driver while the old one still runs. If the new
-one does not start, the old one runs again.
-
-Each driver is built into a binary of its own:
-
-  bpf_nic_igb 0000:01:00.0        # take the card from the driver in C
-  bpf_nic_igb.fixed 0000:01:00.0  # load the fixed driver
-  bpf_nic_igb 0000:01:00.0 off    # give the card back
-
-The driver is trusted not to be malicious. Loading one takes CAP_BPF,
-CAP_PERFMON and CAP_SYS_RAWIO. Some bugs are not contained:
-
-- A driver that drops or damages frames. The kernel does not notice.
-- A driver that posts a buffer while it is lent. The card then overwrites
-  payload that the stack has already checked or authenticated, and a user
-  can read frames of other sockets.
-- PCIe errors that the platform makes fatal.
-- Bugs in bpf_nic itself, less than 2000 lines of C.
-
-The goal is to have bpf_nic and the drivers in BPF in the tree. A driver in
-the tree can also be built into vmlinux, as a light skeleton. Then no extra
-tools or binaries are necessary to run it. That is a follow-up. bpf_nic
-replaces no driver in C.
-
-The series is for bpf-next, since it depends on the recent improvements of
-the verifier. It will be a separate pull request in the merge window.
-
-Questions and answers:
-
-  Is the problem real?     In two years about 2100 fixes went into
-                           drivers/net/ethernet. More than 400 of them
-                           mention a crash, memory corruption or a hang.
-
-  Does it get in the way   No. It has its own directory and its own
-  of anyone?               option in Kconfig, and replaces nothing.
-
-  Why not Rust?            It is not one or the other. Safe Rust prevents
-                           most memory bugs, but a panic still takes the
-                           kernel down, and Rust does not stop an endless
-                           loop or a wrong DMA address. Soon Rust will
-                           compile to BPF, that is work in progress. Then
-                           a driver in Rust gets both.
-
-  Why not VFIO?            It takes the card away from the stack. Here the
-                           sockets, TCP and all tools stay.
-
-  Why not reload a         After an oops a module cannot be reloaded. And
-  module?                  a reload removes the netdev.
-
-  Will vendors ship        A driver has to be GPL, the verifier refuses
-  blobs?                   others.
-
-  Will vendors leave       The ops are not UAPI. A driver out of the tree
-  the tree?                can break in any release.
-
-  Who maintains it?        I and my bots will maintain it.
-
-  Why no page_pool?        It trusts the driver, see above.
-
-There are two drivers. igb is the example, and runs in QEMU. mlx5 shows the
-performance. Both have RSS, checksum offload, TSO and jumbo frames. bpf_nic
-needs x86-64 or arm64, and an IOMMU that isolates the card and remaps
-interrupts.
-
-Native XDP, netpoll, SR-IOV, PTP, RDMA, devlink and PREEMPT_RT are not in
-this series, to keep the driver minimal yet fully usable. XDP as it is now
-is probably not optimal anymore. When the driver itself is BPF, we can do
-better: XDP 2.0, that is integrated with the driver and has access to all
-offloads of the hardware.
-
-mlx5 has run on a VF of a BlueField-3, a 400G card on PCIe Gen5 x16. It ran
-in an arm64 guest with 64K pages, with IPv6 and an MTU of 1500. Other
-setups, a PF too, have run only on a software model. These numbers are from
-a slightly older version, between two VFs of one card, in Gbit/s:
-
-                                           mlx5_core    BPF
-  TCP receive, 1 stream                           54     53
-  TCP receive, 1 stream, hardware GRO            >70      -
-  TCP receive, 1 stream, all frames copied         -     36
-  TCP receive, 32 streams                        245    263
-  TCP receive, 32 streams, all frames copied       -    235
-  TCP send, 1 stream                              53     54
-  TCP send, 32 streams                           291    290
-  TCP send, 1 stream, writes of 500 bytes        8.2    6.9
-  TCP both ways, writes of 3000 bytes            105     89
-  UDP receive, 8 readers, UDP_GRO, 200 bytes      60     56
-  UDP send, 1 flow, 200 bytes                   1.26   1.09
-
-mlx5_core had the IOMMU in passthrough mode. Hardware GRO was off, except
-in the row that names it, since the BPF driver has none. All frames are
-copied when the readers are slow. To receive, the BPF driver uses no more
-cycles than mlx5_core. To send bulk data, it uses 50% to 65% more, mostly
-for the copy.
+The ops are not UAPI. The next patches implement them. The document
+describes the flow of packets, and lists the bugs that are contained and
+those that are not.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-
-Alexei Starovoitov (12):
-  net: bpf_nic: Define the interface of NIC drivers in BPF
-  net: bpf_nic: Let a device reach the arena and nothing else
-  net: bpf_nic: Add the netdev and the data path
-  net: bpf_nic: Add the PCI driver
-  net: bpf_nic: Register the struct_ops
-  net: bpf_nic: Add the loader and what drivers share
-  net: bpf_nic: Add a driver for igb
-  selftests/bpf: Load the NIC drivers
-  selftests: drv-net: Test bugs in a NIC driver in BPF
-  net: bpf_nic: mlx5: Bring up the firmware
-  net: bpf_nic: mlx5: Add the queues
-  net: bpf_nic: mlx5: Add steering, RSS and the port
-
- Documentation/networking/bpf_nic.rst          |  240 ++
- Documentation/networking/index.rst            |    1 +
- MAINTAINERS                                   |   10 +
- drivers/net/Kconfig                           |    2 +
- drivers/net/Makefile                          |    1 +
- drivers/net/bpf_nic/Kconfig                   |   15 +
- drivers/net/bpf_nic/Makefile                  |    6 +
- drivers/net/bpf_nic/dma.c                     |  170 ++
- drivers/net/bpf_nic/netdev.c                  |  352 +++
- drivers/net/bpf_nic/nic.h                     |  113 +
- drivers/net/bpf_nic/ops.h                     |  154 +
- drivers/net/bpf_nic/pci.c                     |  336 +++
- drivers/net/bpf_nic/progs/Makefile            |   42 +
- drivers/net/bpf_nic/progs/driver.h            |  239 ++
- drivers/net/bpf_nic/progs/igb.bpf.c           |  564 ++++
- drivers/net/bpf_nic/progs/load.c              |  181 ++
- drivers/net/bpf_nic/progs/mlx5.bpf.c          | 2527 +++++++++++++++++
- drivers/net/bpf_nic/progs/mlx5.h              |  585 ++++
- drivers/net/bpf_nic/struct_ops.c              |  331 +++
- drivers/net/bpf_nic/txrx.c                    |  483 ++++
- tools/testing/selftests/Makefile              |    3 +-
- tools/testing/selftests/bpf/Makefile.skel     |    9 +-
- tools/testing/selftests/bpf/config.x86_64     |    2 +
- .../selftests/bpf/prog_tests/bpf_nic.c        |  100 +
- .../selftests/bpf/progs/bpf_nic_fail.c        |   46 +
- .../testing/selftests/bpf/progs/bpf_nic_igb.c |    5 +
- .../selftests/bpf/progs/bpf_nic_mlx5.c        |    5 +
- .../selftests/drivers/net/bpf_nic/Makefile    |   27 +
- .../drivers/net/bpf_nic/bad_probe.bpf.c       |    4 +
- .../selftests/drivers/net/bpf_nic/bpf_nic.sh  |  355 +++
- .../selftests/drivers/net/bpf_nic/buggy.bpf.c |  144 +
- .../selftests/drivers/net/bpf_nic/config      |   15 +
- .../selftests/drivers/net/bpf_nic/settings    |    1 +
- 33 files changed, 7066 insertions(+), 2 deletions(-)
+---
+ Documentation/networking/bpf_nic.rst | 236 +++++++++++++++++++++++++++
+ Documentation/networking/index.rst   |   1 +
+ MAINTAINERS                          |   8 +
+ drivers/net/bpf_nic/ops.h            | 154 +++++++++++++++++
+ 4 files changed, 399 insertions(+)
  create mode 100644 Documentation/networking/bpf_nic.rst
- create mode 100644 drivers/net/bpf_nic/Kconfig
- create mode 100644 drivers/net/bpf_nic/Makefile
- create mode 100644 drivers/net/bpf_nic/dma.c
- create mode 100644 drivers/net/bpf_nic/netdev.c
- create mode 100644 drivers/net/bpf_nic/nic.h
  create mode 100644 drivers/net/bpf_nic/ops.h
- create mode 100644 drivers/net/bpf_nic/pci.c
- create mode 100644 drivers/net/bpf_nic/progs/Makefile
- create mode 100644 drivers/net/bpf_nic/progs/driver.h
- create mode 100644 drivers/net/bpf_nic/progs/igb.bpf.c
- create mode 100644 drivers/net/bpf_nic/progs/load.c
- create mode 100644 drivers/net/bpf_nic/progs/mlx5.bpf.c
- create mode 100644 drivers/net/bpf_nic/progs/mlx5.h
- create mode 100644 drivers/net/bpf_nic/struct_ops.c
- create mode 100644 drivers/net/bpf_nic/txrx.c
- create mode 100644 tools/testing/selftests/bpf/prog_tests/bpf_nic.c
- create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_fail.c
- create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_igb.c
- create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_mlx5.c
- create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/Makefile
- create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/bad_probe.bpf.c
- create mode 100755 tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
- create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/buggy.bpf.c
- create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/config
- create mode 100644 tools/testing/selftests/drivers/net/bpf_nic/settings
 
-
-base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
+diff --git a/Documentation/networking/bpf_nic.rst b/Documentation/networking/bpf_nic.rst
+new file mode 100644
+index 000000000000..0fe41d4e24ce
+--- /dev/null
++++ b/Documentation/networking/bpf_nic.rst
+@@ -0,0 +1,236 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++==================
++NIC drivers in BPF
++==================
++
++Why
++===
++
++bpf_nic makes the kernel more secure. It lets a BPF program drive a PCI network
++card, so that most bugs in the driver do not crash the kernel or corrupt its
++memory. The kernel stops a driver that fails, resets the card and starts the
++driver again. A fixed driver is loaded without a reboot. The netdev, its
++addresses and its sockets stay.
++
++=====================  ========================  ==========================
++Bug in the driver      Driver in C               Driver in BPF
++=====================  ========================  ==========================
++NULL pointer           kernel crash              driver is restarted
++write past a ring      memory corruption         stays in the arena
++use after free         memory corruption         stays in the arena
++frame length too big   memory corruption         frame is dropped
++wrong DMA address      card can overwrite        IOMMU blocks the card
++                       kernel memory
++endless loop           CPU lockup                driver is restarted
++=====================  ========================  ==========================
++
++Parts
++=====
++
++bpf_nic is C code in the kernel. It owns the skbs, the PCI function and the
++IOMMU mappings. The driver is a struct_ops in BPF: a table of functions, the
++ops, that the kernel calls. It programs the card. Its memory is a BPF arena::
++
++          sockets, TCP/IP
++                ^
++                | skbs
++                v
++    +------------------------+  ops: xmit, poll, ..  +------------------------+
++    | bpf_nic, in C          | --------------------> | NIC driver, in BPF     |
++    |                        |                       |                        |
++    | netdev, NAPI, skbs     | <-------------------- | descriptors, doorbells |
++    | PCI, interrupts, IOMMU |  kfuncs: rx, tx_copy  | setup of the card      |
++    +------------------------+                       +------------------------+
++                ^                                                ^
++                | copy or lend frames                            | load, store
++                v                                                v
++    +-------------------------------------------------------------------------+
++    | arena: rings, buffers, state of the driver                              |
++    +-------------------------------------------------------------------------+
++                ^
++                | DMA. The IOMMU maps pages of the arena and nothing else.
++                v
++              card
++
++What each side can reach:
++
++======  =============  ==============  =================
++Side    Kernel memory  Arena           Registers (BAR 0)
++======  =============  ==============  =================
++driver  read only      read and write  with kfuncs
++card    nothing        mapped pages    n/a
++======  =============  ==============  =================
++
++Flow of packets
++===============
++
++Send
++----
++
++The kernel copies a frame into the arena, and the card reads it from there::
++
++    bpf_nic (C)                driver (BPF)               card
++    -----------                ------------               ----
++    check the headers
++    xmit()          ------->   find room in the arena
++    copy the frame  <-------   bpf_nic_tx_copy()
++                               write descriptors
++    tx_flush()      ------->   ring the doorbell  ----->  read the frame from
++                                                          the arena, send it
++    NAPI            <-----------------------------------  interrupt
++    poll()          ------->   read the completion
++                    <-------   bpf_nic_tx_done()
++    free the skb
++    irq_enable()    ------->   enable the interrupt
++
++The kernel stops a tx queue before the rings of the driver can be full.
++
++Receive
++-------
++
++The card writes a frame into the arena. The kernel copies it into an skb, or
++lends it to the stack::
++
++    bpf_nic (C)                driver (BPF)               card
++    -----------                ------------               ----
++                                                          write the frame to
++                                                          the arena
++    NAPI            <-----------------------------------  interrupt
++    poll()          ------->   read the descriptor
++    check the length,  <----   bpf_nic_rx()
++    copy or lend the frame
++                               post a free buffer  ---->  can use the buffer
++    pass the skb to GRO
++    irq_enable()    ------->   enable the interrupt
++
++The stack runs after poll() has returned. There is one irq_enable() for a round
++of NAPI, when no work is left.
++
++Lent frames
++-----------
++
++A small frame is copied into an skb. A large one is lent to the stack. The skb
++gets a copy of the headers, and its frags point into the arena::
++
++       skb head                        arena
++    +-------------+            +---------+--------------------+
++    |   headers   | <-- copy --| headers |      payload       |
++    +-------------+            +---------+--------------------+
++    |   frags     | -----------------------^
++    +-------------+   each frag holds a reference to its page
++
++The buffer is busy until the stack has dropped these references. Until then the
++driver posts a spare buffer in its place. If the spare is busy too, the frame is
++copied. So a slow reader does not stop a queue, and the driver never needs more
++buffers. There is no page_pool.
++
++- One unread byte keeps a whole buffer busy. So one slow reader can make its
++  queue copy the frames of all flows. A process that has touched the buffers in
++  an mmap() of the arena can do the same.
++- truesize counts the frame, not the pages that it pins.
++- The skb has SKBFL_SHARED_FRAG, since a buggy driver can write to its frags.
++- Nothing waits for lent frames. Their pages outlive a restart, an update and
++  the netdev. So sockets can hold one set of rx buffers for each restart. No
++  cgroup is charged for these, like for the rx pages of a driver in C.
++
++Life of a driver
++================
++
++A driver always starts on a card that was just reset, with nothing mapped::
++
++    reset --> probe() --> open() --> configure() --> traffic
++      ^                                                 |
++      |                                     op fails, op is cancelled,
++      |                                     tx timeout, update
++      |                                                 |
++      +------- remove() <------- close() <--------------+
++
++An op fails if it returns anything but 0. The kernel log has the number. -125
++is ECANCELED: the op made a bad access to the arena, or looped for too long.
++Then the carrier goes off, and the kernel takes the path above. If the driver
++keeps failing, the pause between restarts doubles from 1 to 30 seconds. An
++open() that failed gets no close(), but every probe() gets a remove().
++
++An update is a restart with the new driver. The new driver has to run as many
++queues as the old one. If it does not start, the old one runs again. While the
++netdev is down, only probe() of the new driver is tried.
++
++probe() has 70 seconds, the other ops that sleep have 10. After that
++bpf_nic_sleep() returns at once and registers read as all ones.
++
++Security
++========
++
++The driver is trusted not to be malicious. Loading one takes CAP_BPF,
++CAP_PERFMON and CAP_SYS_RAWIO. bpf_nic limits the damage that driver bugs do:
++
++- The driver writes only to its arena, its maps and BAR 0 of its card. It can
++  read kernel memory.
++- The card reaches only pages of the arena. A wrong DMA address is a fault in
++  the IOMMU.
++- The kernel checks the lengths, counts and results that the driver reports.
++- A fault in the arena or an endless loop cancels the op, and the driver is
++  restarted.
++
++The design does not contain:
++
++- Frames that the driver drops or damages. An update fixes it.
++- A bad pointer into memory of the arena that is in use. It damages the state of
++  the driver, not the kernel.
++- A buffer that is written or posted while it is lent. The stack reads the same
++  memory, so payload can change after it was checked, and a socket can see the
++  frames of others.
++- PCIe errors that the platform makes fatal, and what the firmware of the card
++  lets the PCI function do.
++- A bug in bpf_nic itself.
++
++Loading a driver
++================
++
++The kernel needs CONFIG_BPF_NIC, on x86-64 or arm64. The PCI function needs:
++
++- an IOMMU group of its own, coherent DMA and remapped interrupts
++- no memory that the platform maps for it (RMRR)
++- no VFs of its own. A reset of the PF would break them. bpf_nic can run on a
++  VF.
++- ATS off. With ATS a card can bypass the page tables of the IOMMU, and an unmap
++  waits for an answer from the card.
++- MSI-X, its registers in BAR 0, and a reset method
++
++On Intel, boot with ``intel_iommu=on`` unless that is the default. Building the
++drivers needs clang 21, and the loader needs a mounted bpffs.
++
++Each driver is built into a binary of its own, which needs only libc::
++
++  make -C drivers/net/bpf_nic/progs OUTPUT=/tmp/o; cd /tmp/o
++
++  ./bpf_nic_igb 0000:01:00.0          # take the card from the driver in C
++  ./bpf_nic_igb.fixed 0000:01:00.0    # load the fixed driver
++  ./bpf_nic_igb 0000:01:00.0 off      # give the card back
++
++The loader takes the card only if the driver lists it and passes the verifier.
++If the attach then fails, the driver in C gets the card back. A card that
++bpf_nic had before stays with it until ``off``. Only an update keeps the netdev.
++The link is pinned at /sys/fs/bpf/nic-0000:01:00_0.
++
++The loader overwrites ``driver_override`` and the type of the IOMMU group, and
++``off`` sets them to their defaults. Run one loader at a time on a card.
++
++To see where poll() was cancelled::
++
++  bpftool prog tracelog stderr name igb_poll
++
++If two cards run the same driver, name the program by ``id``. If the attach or
++the update fails, the new driver is unloaded and its stderr is lost.
++
++Limitations
++===========
++
++- A frame to send is always copied, since the card reaches only the arena.
++- Every error and every update resets the card, so traffic stops for a moment.
++
++Reference
++=========
++
++.. kernel-doc:: drivers/net/bpf_nic/ops.h
+diff --git a/Documentation/networking/index.rst b/Documentation/networking/index.rst
+index 44a422ad3b05..476e0f71661a 100644
+--- a/Documentation/networking/index.rst
++++ b/Documentation/networking/index.rst
+@@ -44,6 +44,7 @@ Contents:
+    arcnet
+    atm
+    bonding
++   bpf_nic
+    cdc_mbim
+    dctcp
+    devmem
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b430b29e3878..c5018e13f459 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -5210,6 +5210,14 @@ F:	net/core/filter.c
+ F:	net/sched/act_bpf.c
+ F:	net/sched/cls_bpf.c
+ 
++BPF [NIC DRIVERS]
++M:	Alexei Starovoitov <ast@kernel.org>
++L:	bpf@vger.kernel.org
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/networking/bpf_nic.rst
++F:	drivers/net/bpf_nic/
++
+ BPF [RINGBUF]
+ M:	Andrii Nakryiko <andrii@kernel.org>
+ L:	bpf@vger.kernel.org
+diff --git a/drivers/net/bpf_nic/ops.h b/drivers/net/bpf_nic/ops.h
+new file mode 100644
+index 000000000000..e04c9dc2efa4
+--- /dev/null
++++ b/drivers/net/bpf_nic/ops.h
+@@ -0,0 +1,154 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * The interface between the kernel and a NIC driver that is written in BPF.
++ * Drivers include this file. It is not UAPI and can change at any time.
++ *
++ * The kernel calls the driver through struct bpf_nic_ops. The driver calls the
++ * kernel through kfuncs. All structures are read-only for the driver, so that
++ * its bugs do not corrupt the kernel.
++ */
++#ifndef _BPF_NIC_OPS_H
++#define _BPF_NIC_OPS_H
++
++#define BPF_NIC_MAX_QUEUES	32
++#define BPF_NIC_MAX_MTU		9216
++#define BPF_NIC_MAX_MC		128
++
++/*
++ * The kernel stops a tx queue when this many frames or bytes are in flight. A
++ * driver makes its tx rings large enough for that, so they are never full.
++ */
++#define BPF_NIC_TX_FRAMES	256
++#define BPF_NIC_TX_BYTES	(1024 * 1024)
++#define BPF_NIC_TX_MAX_LEN	(65 * 1024)
++#define BPF_NIC_TX_MAX_HDR	(18 + 60 + 60)	/* VLAN, IPv4 and TCP options */
++
++struct bpf_nic;
++
++/**
++ * struct bpf_nic_hw - what probe() is told about the device
++ * @dma_base: DMA address of the start of the arena, see bpf_nic_dma_map()
++ * @max_queues: the most pairs of rx and tx queues that the driver can use
++ * @node: NUMA node
++ * @vendor: PCI vendor ID
++ * @device: PCI device ID
++ */
++struct bpf_nic_hw {
++	u64 dma_base;
++	u32 max_queues;
++	int node;
++	u16 vendor;
++	u16 device;
++};
++
++/**
++ * struct bpf_nic_config - what the device has to receive, besides broadcasts
++ * @addr: its own address, in the format of ether_addr_to_u64()
++ * @mtu: the MTU
++ * @promisc: all frames
++ * @allmulti: all multicast frames
++ * @mc_count: number of entries in @mc
++ * @mc: multicast addresses
++ */
++struct bpf_nic_config {
++	u64 addr;
++	u32 mtu;
++	bool promisc;
++	bool allmulti;
++	u16 mc_count;
++	u64 mc[BPF_NIC_MAX_MC];
++};
++
++/**
++ * struct bpf_nic_tx - a frame to send
++ * @queue: the queue
++ * @len: length, at least ETH_ZLEN
++ * @l3_offset: start of the IP header
++ * @l4_offset: start of the TCP or UDP header, 0 if no checksum is needed
++ * @csum_offset: place of the checksum in that header
++ * @hdr_len: length of all headers for TSO, else 0
++ * @mss: segment size for TSO, else 0
++ *
++ * A frame that needs a checksum is TCP or UDP over IPv4 or IPv6. It has at most
++ * one VLAN tag and no extension header. The kernel has checked its headers.
++ */
++struct bpf_nic_tx {
++	u32 queue;
++	u32 len;
++	u16 l3_offset;
++	u16 l4_offset;
++	u16 csum_offset;
++	u16 hdr_len;
++	u16 mss;
++	/* private: */
++	struct sk_buff *skb;
++};
++
++/**
++ * struct bpf_nic_poll - one round of NAPI
++ * @queue: the queue
++ * @budget: how many times bpf_nic_rx() can be called
++ */
++struct bpf_nic_poll {
++	u32 queue;
++	u32 budget;
++	/* private: */
++	struct bpf_nic_queue *q;
++};
++
++/* Flags of bpf_nic_rx() */
++#define BPF_NIC_RX_ERROR	BIT(0)	/* count the frame and drop it */
++#define BPF_NIC_RX_CSUM_OK	BIT(1)	/* the TCP or UDP checksum is good */
++#define BPF_NIC_RX_HASH_L4	BIT(2)	/* the hash covers the ports */
++#define BPF_NIC_RX_LEND		BIT(3)	/* the payload may stay in the arena */
++
++/**
++ * struct bpf_nic_ops - a NIC driver
++ * @device: name of the PCI function, such as "0000:01:00.0"
++ * @probe: set up a device that was just reset, call bpf_nic_set_info()
++ * @remove: undo probe(), even if probe() failed. A reset follows.
++ * @open: start the queues. Queue n interrupts on MSI-X vector n + 1.
++ * @close: stop the queues
++ * @configure: apply the settings, after open() and whenever they change
++ * @service: runs after an interrupt on vector 0, and once a second
++ * @xmit: post a frame, see bpf_nic_tx_copy()
++ * @tx_flush: ring the doorbell for the frames that were posted, if any
++ * @poll: report frames with bpf_nic_rx() and bpf_nic_tx_done()
++ * @irq_enable: let the queue interrupt again, at once if it has work
++ *
++ * ==============  ==========================  ==============================
++ * Ops             Called from                 Context
++ * ==============  ==========================  ==============================
++ * probe           after a reset               can sleep, device lock
++ * remove          before a reset              can sleep, device lock
++ * open, close     ifup, ifdown, restart       can sleep, netdev lock
++ * configure       open, new address, MTU ...  can sleep, netdev lock
++ * service         a worker                    can sleep, netdev lock
++ * xmit, tx_flush  ndo_start_xmit              BH disabled, tx queue lock
++ * poll            NAPI                        BH disabled
++ * irq_enable      NAPI, after it is complete  BH disabled
++ * ==============  ==========================  ==============================
++ *
++ * Of the ops that can sleep, one runs at a time. The others run only between
++ * open() and close(). irq_enable() can run at the same time as the next poll().
++ *
++ * An op returns 0 or an error. After an error, or when the op was cancelled,
++ * the kernel resets the device and starts the driver again.
++ */
++struct bpf_nic_ops {
++	char device[32];
++
++	int (*probe)(struct bpf_nic *nic, const struct bpf_nic_hw *hw);
++	int (*remove)(struct bpf_nic *nic);
++	int (*open)(struct bpf_nic *nic);
++	int (*close)(struct bpf_nic *nic);
++	int (*configure)(struct bpf_nic *nic, const struct bpf_nic_config *cfg);
++	int (*service)(struct bpf_nic *nic);
++
++	int (*xmit)(struct bpf_nic *nic, struct bpf_nic_tx *tx);
++	int (*tx_flush)(struct bpf_nic *nic, u32 queue);
++	int (*poll)(struct bpf_nic *nic, struct bpf_nic_poll *poll);
++	int (*irq_enable)(struct bpf_nic *nic, u32 queue);
++};
++
++#endif /* _BPF_NIC_OPS_H */
