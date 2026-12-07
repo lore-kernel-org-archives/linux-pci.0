@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.6
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.34
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796636777;
-	b=MJQrZPol452FxY2+LjWFYqfYv5qsXIIFT2ayl26aRtDzE4nxkInH61MIDooHJyTJ4VQX
-	 G8wU2hKmyL6rgG7usL9zcXr0TTXA3Qgk4ArBXwHg+P6DY44eGBfUFn6QKhvu7KvzyZYVQ
-	 huApbNYEViy4r3g7TbfB25Y6KbWM2M8+3cBt/910MIKcag7zc2z9yQX6WAYiO838ejzhW
-	 mf/RO+gB3twxC6sgADvU3rZ7S52+o8QVKqT+zaoxNyDVA1HOwSvR4hBiLVZZxs7ovLKDz
-	 02/C9C+G4RAsQ5ZPg80WKdPB8Qz+xNwkro62VJ2iOGXvxlOcNdWs6rUE0Tr7yLOfCDw==
+	t=1796636778;
+	b=U5IuQBAmwNJVgBNYTkDedf1ZONplSTS9bxeL6wfHrJmViGVUkXFYz7D2Hm4Y/JVCQEW9
+	 qQD5MSl4XeZyV9Tq/UuYVQokxbaNWRzRYyHBAA1xU0kvw6T3D3JGHx3lSMNf8jFBt0ghz
+	 tNulFkCD4I5C9NoudRXEdzTk/rYQ612lwsdVxAOCGDyCuzM6RNUxvsj6SXxg1JJEZ/1Tk
+	 jrm12t/vhlGFrinAdEKkIdkzUDvVOZD5nlBNJS8OfVthqiLgWfSkk3pvHuctYdblcmkfq
+	 9bu2yTHhYXctjM0MnjqnWsoM2ctRkOPq2twJ5ni3P02trn52h0FvpB9AhAhwZrWFhVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636778;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -25,51 +25,51 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kzYl8++lr3qIg8Tro+cY7qEnolJm17CqHRm9URkMHdk=;
-	b=ZXOkaqM8Nq1yeouhShWJi9sWkp9yZQFBlToFDKJgPtusWP4kHtl/f3ZvlX5Mu9ndsTrT
-	 Qn5qEJxiyu0GIhbPb5Eo64QhUy1FdotZB8zFSAIXIm0orLgwnLDufro1KtQgFSJZ+a5tr
-	 rOgyixLOOiSQBLWzikVBiaSmPUh7sQ+qYaGezdsU6XNwLGmbLqNTV3Gmyx3FtR9hcg4jq
-	 bptL3lFS/POIojex8xA1i6P4Je9RR7aIDAr2hvpG8D+YW1jEKm/HNkYkMBjQwT0//loaU
-	 TEG45MkXhm2FkwmznwLFbhSZOzRUo0i6tuYhBEwMyQK9NG95GxZrqZ4k2IjaOQLNpcQ==
+	bh=BZd45YfJsOCeSkGi4x5zP6wayrpAEFlUdrnubOoFItw=;
+	b=XE7Girc19bW/AETPu/wM4Hz2bZ7oEQsYZ86ID5DEEN9xGpfuW73BqCdj1+EwUkhN7xe4
+	 LqF8dWHpgpEY8z4u7q25FAkMhgY8YNdxFGJe4ZPIepGoEP8SV82vgH3KobH4uP6Wtczxl
+	 hkcVmBYmBaOI/lIW2NVMnwm6hGQBYiwuFa1KuvIrPWlhO36LZdacJVI2pubf3MEtrkmrO
+	 31Jr6qJQsM6blIO3A973X4aYoaE45CP1RCMs8cbf7WC9orVoyIb2AOASVcFKrL596ehSy
+	 e8POf4wWbZtUi5gj7L0P2wmV40zxJcRgHr11wSNmYN60QtowuakvKQVEybS6xoIxLKg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ihCC5AAj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.6
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013006.outbound.protection.outlook.com [40.107.159.6])
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=IwRphvGD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.34
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010034.outbound.protection.outlook.com [52.101.84.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F721606A326;
-	Mon,  7 Dec 2026 09:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F721606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6D7606A338;
+	Mon,  7 Dec 2026 09:46:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F6D7606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ihCC5AAj
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=IwRphvGD
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uN1DizRSE07hvxZ9a/oZEuX1jUFC3jUeMhN5BRbElfbX4mWLJrEbX4I/Gp1p4U4M03vMcax2UoNW+qpnhYojeQ6d0tf7PTyr7Zx5Glc/sqXZpLk4JTTWb7Sr4tywQ78KYS2V/vxWRpiSd4G5EpwZt7Dhrbd3eqrqKUGtiUtzKojUHKFrqLSIFDid8aWHYEHwZhiIVXshWjVJdna8VbF0FY4KKDa4zcA/9JyXnSg/loRQn+ZMuChLrs4vF7NbM+EuVaxdygvqDmJHObGWMJMwO22pczk8OBPeyu/oxQ+BCO8Iwyh502PDklTPEEdSdS7FEN+I7l6XHiAfDWLfl7+pow==
+ b=vtSSkghV6aKsIMaxD55oZZEwRMQJts1yQNW/TExfT283jMXrvI/nXgN/UdswAy4Tto+9xcGRlMY6Md/e/BHEJ1tFa170Gu6leuLQrcOVzR4LWzoB0jNhmFYrJKU0t5cyqV4qmQqoWj8bVTJ5ujsJKAOyV6tpWJKgpoB9cQa1sPUHpQwMNLPbctqoHpJOxkrLjpOHRmk9mhXm5ZhscfLvx2tfpguc7nRgeGoNZ+IEpRuvuMrZi07KK+nhTmlT8s0BSzM1of89s9YeRugiB9aSuxoBl5E8X/PGR7p3XXKMGOhXAtxl06hfpxcgvZmbPwFaBf9dF6U2oGK0r4IP+dw2Sg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kzYl8++lr3qIg8Tro+cY7qEnolJm17CqHRm9URkMHdk=;
- b=RBEmGx1hZh22M68Qcf+k7w0WK9fT7cxUhyoB3U3FRkUdFLuneh649oZHZB+0fra8EJKU1kupw4h360c+sWeNu7Ogl+JRlIzUQVEAqjiSlnIduq1PnIDFRCvGf3fKtx8jPXuFJUC7+DbU7pknBviFtg58IkeRgLQbiop8lkdyPYkS1MAUxN0bGZgHmvStxHj6HjNkdMLTB/bzYvvWOST9v21WZHH/WvVNK1FddAUfwrcJPF+LnvH4ijzwQjmw/UOf0uvbCGtTQx5LXrj6CzghsVg8AXwdWM+uDYt5+UZjpVMitSBoDDB+QDL70uN2O2TjqCzj5Aij8WV/1ak/gJmLSQ==
+ bh=BZd45YfJsOCeSkGi4x5zP6wayrpAEFlUdrnubOoFItw=;
+ b=g6f2N661uM3zmX2TW9D7olhIYoJHEhHVHWkNGE8VlbODNjOpQMfNqMAIAGcdwsI0uycvLO/++2ZdECZsZUuLP6l/r4DsjUeuXhws29vmUgYLY+MohL/5XDWhpTlxLjeiWBBa0lacbDpXlStSb4f1o6ZOEoL5KVEy8loefMA1EJNGQ5V/YCEf4gpLATZJdvgT3NWYL0wUdpTjxLcY8sCa5IuuubU/9cqwHxTRGEfU91RlKBFhDU7GoZKolGyS3J3rHECslZbfieSEpMt/GIql8Lc+tC89jXY/VHmGIoHNZUUlaBruKcYJceEqdztWTON/rHevE/y746sgJPmJh0ZbnQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
  header.d=nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kzYl8++lr3qIg8Tro+cY7qEnolJm17CqHRm9URkMHdk=;
- b=ihCC5AAjFUqhV0+YXF7PB7HKgjIOaPukO4+8CafR+hLkVmvL0x0PZyteflm1SejjoeRBC+QsfqqjTYoQi9Ubb0KHEXX+/1mjw7QGQrQDXxt+BSzFdAwZYYwZ1A732RBz1kOOJBvmPf0Buh3ihqDF2IGlQ2PIPhA7Y8lOrAC5ApYN9pX7ZG86+Vme+mBBqE65qSPjjduTLP8980DN3hUaNwk8kUf2yRxzuBmsHO6RWgY+Mpo77DW1JdwRDW9bNn8WeYSJANjO70NnirJcNOJzJsKY8PVWyecMAd6sVtsCB0ywPRa9Qqys3ds5TgrDW/WHvLPgNc07fkABZsSzYy8FdQ==
+ bh=BZd45YfJsOCeSkGi4x5zP6wayrpAEFlUdrnubOoFItw=;
+ b=IwRphvGDXxeipPC3wM2f5ip/tpz1dXL7ZkB4Gho7dCisEvAhsJN0O5MVgwzwMPdgSVmiNdkYcYqzSwy7Q0bWkibQuoUiXhKVOBj0RjXVQ5/up/jY9mm9TwyLPoAbD3nC5aDTRt3SvgK4fgGFFFZNM3cJmtctzkvV0AESr+pI+BezP7xdduNSg5mXJHWM50Ji80m/5CE5aCCT58CV+UnVZ+wL1x96ynmck0jp8IE6rWU0bcqcwar0VOj2ykNlPuaW4jx8B939VodVDaMGR0imKobBG3ffdgqOs/VV83RIRiRS6ii6D9TGgv9isorQx5Pq1SIt61fuQm6CUT8vj09EUw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nxp.com;
 Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by GV2PR04MB12272.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 09:46:12 +0000
+ by VI1PR04MB10028.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
+ 2026 09:46:09 +0000
 Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
  ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
  ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 09:46:12 +0000
+ 09:46:09 +0000
 From: Stefan Ghetu <stefan.ghetu@nxp.com>
 To: Richard Zhu <hongxing.zhu@nxp.com>,
 	Lucas Stach <l.stach@pengutronix.de>,
@@ -92,16 +92,16 @@ Cc: Rob Herring <robh@kernel.org>,
 	LnxRevLi@nxp.com,
 	stable@vger.kernel.org,
 	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH v2 3/4] arm64: dts: imx94: Add fsl,max-link-speed to PCIe EP node
-Date: Mon,  7 Dec 2026 11:45:57 +0200
-Message-ID: <20261207094559.2858121-4-stefan.ghetu@nxp.com>
+Subject: [PATCH v2 2/4] arm64: dts: imx95: Add fsl,max-link-speed to PCIe EP nodes
+Date: Mon,  7 Dec 2026 11:45:56 +0200
+Message-ID: <20261207094559.2858121-3-stefan.ghetu@nxp.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
 References: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: FR2P281CA0065.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:93::11) To AM6PR04MB4472.eurprd04.prod.outlook.com
+X-ClientProxiedBy: FR2P281CA0123.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9d::16) To AM6PR04MB4472.eurprd04.prod.outlook.com
  (2603:10a6:20b:23::20)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -112,65 +112,67 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|GV2PR04MB12272:EE_
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|VI1PR04MB10028:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 90c087be-6d21-4baa-af98-46644d4223e3
-request-id: 6f7112c9-6ead-4e20-8429-08df5446eda9
-X-MS-Office365-Filtering-Correlation-Id: 6f7112c9-6ead-4e20-8429-08df5446eda9
+client-request-id: 46267748-bc65-47ff-96ff-0a192da99ada
+request-id: 27e994e9-a1d8-4b84-7b14-08df5446ebe3
+X-MS-Office365-Filtering-Correlation-Id: 27e994e9-a1d8-4b84-7b14-08df5446ebe3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|366016|23010399003|7416014|1800799024|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022113327099003|261022075727099003|261022105027099003;
+	BCL:0;ARA:13230040|19092799006|7416014|376014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|261028144727099003|10067099003|56012099006|261102123227099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261022113327099003;
 X-Microsoft-Antispam-Message-Info:
-	1VeWlqTdltb1MagrhWOjp83Se2jOrx5BL45vEn9IAgKIa7qL94HNUStd33FtV4axC+KG95Ee3yB7srlcO2VusL/xsONzaSl5l0K8DFm2H8yf6VVMPj/LYXIvmhdHu0TWEeIGwWX5AJvtAA0LQouLGwNbTtPs/3Xa1ufGEX8mU9SkIANsbAvXpg81Qa7W9AZX8b3V1kLnVCzyopC+K/t7iGrQF/BOGBetjBSRsYpDgUD5MVwcLIhVTjrMicHlgGwFNVQ7wB0sWnyJw0EpcDoAXrqOBA/Wwl2QeWhu0CeSCaElze9sfRyCLjs9Y92iM6fLuy6vzd46xIRPvmA2xBLKMY2KL7c/N8LIKQw9rB5tIx72dLgHwFaaz07KG/UjnUTTT/Iept8+FvShXY2GUsyg7vFS8Uh+TuAiAmzzVBX9mhLrmBMo4rj86BD6osjfPv902qxjRUST4JgCmvn2DrGCYrUP8QCQ3bsSMT0EMw6TAcx4efd30/SKCVXl79LAAqr9Tyoki1iOYIRIZI2s5AT07nIW7a6w4vGU1rZoeitSEhUW6Re0qZZZKGg2Ruj6PrIaIOlCCAYZCBmco0Z+RvRxFVZB2XKz+1Zw54TSXhdP3wQY+InisFawrsEVMMzxKx+fbtZM+ys4viQyZmkGz/60Ma31nK1CisAPybWaKYJUWpA=
+	yHdNKzLQCDHL8htskjb/qOTmisxJ8Vo1Pkl7wCtw5AcjNH6CHsUQ+82PzeovTFxmgN/AeK6Ssom3UvBxq+MUD7Lf7Z2K9QsgFDC6NsVYgV1/SPBCfDuhWeAYEnCK1yzhXZsA/Z8sSBdZTBAZMZ0AxW7bl2JPmREO1epTXqyF3y50K1T0E4bpeRx8wVB/aOao8iDQbNwNWdTS0m99nJDIGuyvlDLcsYddGb08/I2QTYRPb6DqWLt2BrjgUfpOd9CFN8fC/3kdO2sfcfcsYn7otQMWrd3tnKq5j2xI7Dd6/xAjXBzuH7OEELFQS0nWk0GwfavOMH2cN+Bf7f0IwqEVh/MlA9wx8cD1JV1DdAmS9cd8JTIo0Yr0hkkjXtTb2EqUzUwVRglbDDq33PCXb7+wS81o/fhpf7vw6c8BY3UprpjsmeJ/0RukR0+AWIExzDi9Wdr5yimHVGyIFtyZ5AcjvgtdFMtU5HPSD7JOPQxUHrZfOblOpnkXwtk5puMkcSlAq/GrH+KMzSVyPyf90afe7FObP66+2y7JCwUDYEywf+YYI71XzYMEU/wpsMfeL6cMgUN5DmTHsIUgZjToOieML/JYuebv0KPT/hmrStsfawNBn8GSyzZ7YoTwsRZNJW1pnKldChqIdKxqJHo8CLFp79apg4k+tgOLmFMc3j7oz4Y=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(366016)(23010399003)(7416014)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022113327099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261022113327099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?AwG7SHHcN8WMbF38wlUCNqnf/PQXOW1Im1iFUgPI/jIKOZ0p/ZtmZC3y+COZ?=
- =?us-ascii?Q?ikN04BYMgWF5yKA9RQZA7APutaWvhClEvkLCeen5h+uD+6NVcSvdNH+6wzl2?=
- =?us-ascii?Q?gD3/LOG4m6GuVGlqA47cZYP+LawIGpzPrPgSR2dwTfM+hRxEx9qG/aHEl+IB?=
- =?us-ascii?Q?hvpWMRtMyfvNAK6LIAcu1CzJbooV9vojnV0hxxATbUdfL8Gi4W29lq/q8PvU?=
- =?us-ascii?Q?xm2x8ys3SojMKt2xR2/gjC5L7ZkZxO/O7LzoGWhWBKAXf/KHG632QOpnpX41?=
- =?us-ascii?Q?qCMFJTd/2DxboN3f/f2lo8BtnbK9dn+hpQFPWiPuGeZMqrLpoZeD0Ro5j1lm?=
- =?us-ascii?Q?2iL3gjIjwx028/cx7Y2v9EC7mjwXjqOI/wAZ+fkIE5d+yt9/RMjWq4x56qdE?=
- =?us-ascii?Q?rDbpq2pVjNaH51YSefiTDl9TOo2OUWbYlpNYwIKPMgzq/hFIiHcrR6jQaKbV?=
- =?us-ascii?Q?VYTuO0NwtrN150mpUA6vp9O8vUH17E3Fj589IJi51fDM2uBSS48H46/YtwZl?=
- =?us-ascii?Q?H0RxkrWsE8dMk3K8yVdrNXgAqBr26Nekc4y8HUuFscufwiASQ/lmCBfLxdWK?=
- =?us-ascii?Q?xuv8Dc2FOkr6UyM3Jp69UXxZmlGWbd/N/eE44GlPKm6o8eJRN/Vpm2sSDfps?=
- =?us-ascii?Q?nFGfsoxK466P/foCAcJHd9yCS6zUFF1DbRbNq8csLLPkAGqeoUahLbze/Tg5?=
- =?us-ascii?Q?9ycuhsRv01qv/w26zM34HfIbo4PmSbdipQM4qNsIWit7L8xBomIMfX9iA7fA?=
- =?us-ascii?Q?wo7nA5dkkaj1fcn5hn7EUfSftlhPcY+2t6QEeoU0ECr8KoZ1PYxu8gmHoGHS?=
- =?us-ascii?Q?Z8prXlKO2Tqfg2Aj2GnvzGuv0cx+NpYL97wfiwekxDkd6ZtWEIGdeTcVRZze?=
- =?us-ascii?Q?HOAE5aZP4seigp8l3x/E8B2cHJudZYR/88PxnGX9laNnXIR8TdGGquBMQ+8a?=
- =?us-ascii?Q?0wMfw+SkWAb2czXXvdsO4t8Ljtg7JQxK0Lmv1J/v+9cBh8mM0kEuWHa/fw5j?=
- =?us-ascii?Q?dIGikl5/Vbr1yDYHpNu6bES5JEYsAhcyIf+3ySop8jBkuMXdYZ42NAq+2pJ3?=
- =?us-ascii?Q?xuEUaYKgXnvy85KM20NlhH+3wyX1CGRAXH9JzeK3FPVFF3MNyRQJmsLTaXBu?=
- =?us-ascii?Q?s6t/1GGsnDqX/HpTaKlXNTn6HxoQZ10wyGAVTSVPdhOO8voTCg3CLHf6vdYf?=
- =?us-ascii?Q?DmhAYdrRNSyE5MzvLJ4ZWg03blJs3uGh0vS8crn4Pv3quWfU/nyKfkPl5BpE?=
- =?us-ascii?Q?2IbRoaGVHzLrrogYgXtfKYQRAtnfv9ryr5h9AxVt6peMA4oOO1qXKLFS2YO+?=
- =?us-ascii?Q?iGouIdJqI2qLhT93cYymlkXL6/53uneMEfXENtfQxR+qmigagVGQpa8b/hip?=
- =?us-ascii?Q?fV7IYEingpBNRWuCQrg5ynbgHkSPuXIvj5rtpMWJed2DSrM14eZr59gsxOED?=
- =?us-ascii?Q?UyvaqAszjdShtGeNAS/iv81hp4CyAlOr5vMBH/ZditV5uYcK3yvVPpMd6OwT?=
- =?us-ascii?Q?tQPYcnFhcZVvGZ5tQuarKXQH/9QaZiDdPhpX9X3lTb7ahj9zve5KwZVxNnRZ?=
- =?us-ascii?Q?pfjb+7C7wWEwDaA3xoAG8QqbJ4EELYYKwS8IBoNS39d+c1AQo7PqfEFJevkV?=
- =?us-ascii?Q?ShYKgoOzKYrRvRz7cuOJE4ZEbgS9W6z6w4uR7lxO3mag2fj/d8XneoX9LKX/?=
- =?us-ascii?Q?b2RXKP7EDDi56X7aSRBqC7l4zZ6UD3QrJE/M6jDbiUCN0q6V?=
+	=?us-ascii?Q?PtBss7Okyk+YoP9aXsuRZcJeRob0iw24HiYtVoG/Gtde5IuhVyDAQFP3XA8f?=
+ =?us-ascii?Q?nNSHvb/nGDGWJNkFGj5fbJLERkcQgg6IEyndfN9xeSHx8nGnR6o7QsmAmIQ4?=
+ =?us-ascii?Q?QwLnQsCLtblxglynVCC1JwDNSci/7KqJYbMz0ZQeK1ku4qwAlT8BOKQ6bNzV?=
+ =?us-ascii?Q?sSxWA4cPk3pFr47oPjvf/7DfZ9tqTlUnnTmYUSGbRRNQVOTbEADTckKiCz+P?=
+ =?us-ascii?Q?xvpghv1qwOFPJ71hgIybNr4JbPGi1016ZjJu/+/47en8cvREaNmNA5dFS4n+?=
+ =?us-ascii?Q?6lwxcr8Ai6EYlNUWiodTo604DSAUwZjWKjHuVVjQ9jM5UTHQHvRyVSgGcrBY?=
+ =?us-ascii?Q?+9YT26ADlWYb8VQWgL0EwRhckLW80qWVkXv3BMrq9L0ruBvMDJcyQPWoXJn1?=
+ =?us-ascii?Q?dTm29/mrx+DenuwksEZLKSmcaki7XUbmK95bsdapNgaDvkf55WjvKslbL/uK?=
+ =?us-ascii?Q?nw41VDTBsg6wjKRDy2ms6jlazdIunDS1+Fo1SrvfNTA84z06km6JNk0ooQ5Y?=
+ =?us-ascii?Q?sNT7ookvIQQV6FGKpRIdzmEMAj0l8pliVvKddmV0PdF7j2+BDhj2B9gtN1Qo?=
+ =?us-ascii?Q?L7T8OSGxzZRcj6oI0pUemyOIOa8B0J6V4oUrB1C78902X//T0mA/g93PQyVD?=
+ =?us-ascii?Q?d+8WpQ96nxIkiOAEjb8W6LXhiS7fMivBMn+1+msXWhDq651GfJzGqfc69/in?=
+ =?us-ascii?Q?p4QpBUU1OU4M8F7zZzqdNtWRQviIAEE+ngkzprQA2b4BJNO1iB7h1KMejTv2?=
+ =?us-ascii?Q?y2BdHAHxkKAEx9GJ1H72YaQo0kk85FfeKp2fxqvTe6T8IbL/Bfu/UnNkkRDu?=
+ =?us-ascii?Q?uhXy+C9AqJfcdOOsB0vIBHIfElKUoWGRPxujvQGf7jc4l308XissdBxOhLJv?=
+ =?us-ascii?Q?H7fERQizQUGwy366Mjq5RCpnKj7VWlCXMGNTgmfZamqzyOy44OR7tjUFJ0/C?=
+ =?us-ascii?Q?AXrLW2Ac3y2iavP/K1T5c9odtfvYfsWKD/xLxKQ1/78fxK17XVdgcx2yiUiM?=
+ =?us-ascii?Q?69/cC0OLnUOLskJD3lI0BOWaAWv7X4T9bhCHpBho4SIKlpq/Xk1k0o8pik60?=
+ =?us-ascii?Q?QeIeuEAv5pdfhvbeZRurXO+mFlSGr6udJBRUr5bpfi1U3uREiEyUFkurQR8k?=
+ =?us-ascii?Q?uPdIdXVnc4OWLFGmXs5Zqa0veMff9nWWzD2RgOAE4RJMIZrHm2SjHfXhcvIK?=
+ =?us-ascii?Q?JW5vWQxUeHjgPyGD5jWukIU3ObEFi3waaJUqfENdJg79bPAguyOv6NKYWJoc?=
+ =?us-ascii?Q?izWEsbSAj7I1z9qPdxuU8EGAgB1Qy6Rn/iMhU++4K3s1aXVf2ulTPjlS8ox0?=
+ =?us-ascii?Q?E7XwpHjRZM/kFzSPXkUimZK9BEr2e5Wnfwy78vSsSzYMYfYXjPisMAvQn8x+?=
+ =?us-ascii?Q?w80/s5zuCZHExXiQmmQNwjRaSZlZUG1jck1P6OyevBuedmW5qCRNdNIq3tfW?=
+ =?us-ascii?Q?nh8CySZ6BSOFMzXPI3vo4k/cYyvStV/Ftj5T2al7IMmRgCf+Le9UZIROVIQ0?=
+ =?us-ascii?Q?flfmrmcBIfRO1PWqNWB+2BXEBee176CzEwQtNK+/KSY4rDv9Th81jIImM2aG?=
+ =?us-ascii?Q?FpDJNL8mPbBAOVN3FgTufOh4qlDq0MaV4Bp1YmtOyYa1AGuzITyV1HozEO/u?=
+ =?us-ascii?Q?5J+EXUnsSDNiMsZPOROh8hE9JAIkgUV7tg2KZi3pGitni+TfvGS6m8YtJDmH?=
+ =?us-ascii?Q?6VDZG0PxHOb6HZ2e0YLF68wcrmk8H9Yh2mVoef2Bkp9Bejm/?=
 X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6f7112c9-6ead-4e20-8429-08df5446eda9
+X-MS-Exchange-CrossTenant-Network-Message-Id: 27e994e9-a1d8-4b84-7b14-08df5446ebe3
 X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:46:12.3046
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:46:09.3351
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ySJjeQ3eOAAUrt/JlEjD3pe/lJdKetvAgWyeCmg98e6CjY1/6Viy2refrtgzAZCxHFsip/4u1jIf2VKo668mSQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12272
+X-MS-Exchange-CrossTenant-UserPrincipalName: Js3R3e604vJcvVAVPfy6lX1sf9vJ9vcMZt1vkb7eihg2RZgJ6nNJnfnKhdLtF/aCJyhcBtCojJ+MaOK5yWxP4A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB10028
+
+From: Richard Zhu <hongxing.zhu@nxp.com>
 
 The pci-imx6 driver initializes pci->max_link_speed to 1 and only
-overrides it from the fsl,max-link-speed property. The i.MX94 PCIe EP
-node does not set this property.
+overrides it from the fsl,max-link-speed property. The i.MX95 PCIe EP
+nodes do not set this property.
 
 During endpoint initialization, dw_pcie_ep_init_registers() calls
 dw_pcie_setup() through dw_pcie_ep_init_non_sticky_registers(), and
@@ -178,26 +180,36 @@ dw_pcie_link_set_max_speed() then programs PCI_EXP_LNKCTL2_TLS and
 PCI_EXP_LNKCAP_SLS to 2.5 GT/s. As a result, the endpoint is limited
 to Gen1.
 
-The RC node of the same controller already sets
-fsl,max-link-speed = <3>. Add the same setting to the pcie0_ep node.
+The RC nodes of the same controllers already set
+fsl,max-link-speed = <3>. Add the same setting to the pcie0_ep and
+pcie1_ep nodes.
 
-Fixes: 8cd439f177589 ("arm64: dts: imx94: Add pcie0 and pcie0-ep supports")
+Fixes: 3b1d5deb29ffd ("arm64: dts: imx95: add pcie[0,1] and pcie-ep[0,1] support")
+Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
 Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 ---
 Changes in v2:
 - None
 
- arch/arm64/boot/dts/freescale/imx94.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/freescale/imx95.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx94.dtsi b/arch/arm64/boot/dts/freescale/imx94.dtsi
-index b2bfe651b7be1..b3ddc7c796701 100644
---- a/arch/arm64/boot/dts/freescale/imx94.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx94.dtsi
-@@ -1469,6 +1469,7 @@ pcie0_ep: pcie-ep@4c300000 {
- 						 <&scmi_clk IMX94_CLK_SYSPLL1_PFD1_DIV2>;
+diff --git a/arch/arm64/boot/dts/freescale/imx95.dtsi b/arch/arm64/boot/dts/freescale/imx95.dtsi
+index ed5f4759f05ea..5e039f8d8191d 100644
+--- a/arch/arm64/boot/dts/freescale/imx95.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx95.dtsi
+@@ -2024,6 +2024,7 @@ pcie0_ep: pcie-ep@4c300000 {
+ 						 <&scmi_clk IMX95_CLK_SYSPLL1_PFD1_DIV2>;
  			msi-map = <0x0 &its 0x10 0x1>;
- 			power-domains = <&scmi_devpd IMX94_PD_HSIO_TOP>;
+ 			power-domains = <&scmi_devpd IMX95_PD_HSIO_TOP>;
++			fsl,max-link-speed = <3>;
+ 			status = "disabled";
+ 		};
+ 
+@@ -2117,6 +2118,7 @@ pcie1_ep: pcie-ep@4c380000 {
+ 						 <&scmi_clk IMX95_CLK_SYSPLL1_PFD1_DIV2>;
+ 			msi-map = <0x0 &its 0x98 0x1>;
+ 			power-domains = <&scmi_devpd IMX95_PD_HSIO_TOP>;
 +			fsl,max-link-speed = <3>;
  			status = "disabled";
  		};
