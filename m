@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677192;
-	b=SP6QqTPDeqcLIRADa3QgCxsBykJWWFSv7GpB0CJii2LIsqbx6ubR5vBBAfSe0Bf2svkb
-	 T0/qDy58Q0b8zEaOqGciZGNb782WUsUbXz85KWrsHu5vsdEaEo8YkSOA/2/6BQYP2mTOw
-	 ogbWYDC4DxYtzf+bVGDdn7hrbId9tu44YaDVLRAyGAzQ35B39fab50aritsRtKVKiyPBV
-	 NehJXXlPAu9ZYOIBIVivLipzvkhC/3XAUR9dhOx2EaGOBdKlx5Wbm1ODL34iMSpjjCoAr
-	 7eePPiXKXm5Z9Rr8mzE1MTP8+0PnUWY+QNakvjBYkKvXTu1pYO3ioi1HLrroxvJJbJw==
+	t=1796677199;
+	b=CTGL4n+wWGpMLKcCxedV1vmv0HBQQj6/gcxO6xwvLPQrdgXFuv8iiZY/kotKaUp8NGNu
+	 6icWZS+t6tzVE7J5/OgxI4yxjqi/wKYhMbufyp0E6CxGhmsT4GsPN2DBCARvy9HiD8Q+8
+	 EChjqOC6uPseGEOIeGX91XrhXJUN+LuJjHwhun6yDZBkDbcZiPL0xJq6M2B26DQU9WvjF
+	 rQlzEZyOl7tFRphh5lSl5gbOrZAvfrClWIB1w3w0rsK9OPAnML9BY7hN9x3VCMpweBUeT
+	 SqE0P6h+jbM17wtcTCSyJqM27GvLAaZkWFT7XwEEv0x48jSOJoEwS/FxtKTZmddDDhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677199;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IceUhU2jf5mCLsmieHDIGjonasczz2oIBM6AdqyjwSY=;
-	b=fDS0iB2OMlqQLS1c4njGBANjXPmRuWcjcpZIHdhlA24XjZxpOO3c+xCkA6RsieKBNVXE
-	 qs++GTkRww2pAoIc0qcokORr5Z6UhhM/sg/p6FnI9za+BTL3w3b8Q0ADAbxJyr2DQ0S0s
-	 QZrHsc/nKqtEHRfD4zCO7txKSvToGZzpfZpsLBzoWUQ8DjbmAbV3xfpL43UDrb480vL6z
-	 XWTmnahuxE38opihBMUisJWwqNJssNCO1baMaSaJ1w/pByWXIX7HYT9I/cvrC5W+XG11Q
-	 Paascbmxt0uEUwa6j3o4p/CYj98U25ebOXlJ+/qPF+USMmCaGHxKvY2fekH7+HMK9Kg==
+	bh=BOBYWua3idLKkWgZSFnJSE6DoHsUTrd83Ps6gwmQ95o=;
+	b=Cl0zcs+ZOPBwcVnbEXRgE4yVvrzYzvSzOf77nFr2et5fZ+RAGLcAlfoa3I0RwXybLC7L
+	 Nkwwxox0ksIahtLQ8aiy69ExZ4yHPasI4Fa39aHGJ3i1NPqmM0URqinLTn4CIc3WeBfao
+	 H1mGP033r0BMykAgSLE1Rsfs5qGToGZVB/MpU6S0xi5DauSgjPe0LfEQd5iEqQFdiWWdm
+	 GeTd8i5wRHg6XT3RHVSA2jgHRIsJwES2gpgk+FssTBOPhilegzORO8NgCVRNXwsDe8rAg
+	 aAQng2o4YBN2+A24WdRUR4PSTP1YPrZTha05WM557yoqIokSdaybA8jgx2kDtuXtcfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmB5hdzA;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVjEnfg1;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2675606A33C
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 20:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2675606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1830606A31C
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 20:59:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1830606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmB5hdzA
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdece95eca4so1649460a12.1
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 12:59:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVjEnfg1
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so2172606a91.0
+        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 12:59:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677191; x=1797281991; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796677198; x=1797281998; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IceUhU2jf5mCLsmieHDIGjonasczz2oIBM6AdqyjwSY=;
-        b=qmB5hdzAXKmQXbUSxFmkC8LLAJjiw0zOSoL87dwW57A9fslzXlZHZx6ikioAKSubFf
-         0H/woJRr39Z+wiDyfEnsQn3B5b+UBo4qcgCh45r042Qx1FGZQ+nodcmaEYE2ksb+fxnA
-         J/VmEqiLpkHACdEQ5xewKn5OFuJI2jZ6Bf77+FnzuqqaN68cK+wpPcLToO1D9oNVCMF6
-         W/eObFpfACQytG4W8ysClqHYlCy3En/J4bPWMrefyU8L5xJu0W6ubNKndi4JwbfTUWBZ
-         hhgbEY3UW6/YRB7Tm5qmBHXzCCycC2n0vaGAG8Dpgu98cNXUMjDE0dSxkuCULq9j2NkG
-         Eo0w==
+        bh=BOBYWua3idLKkWgZSFnJSE6DoHsUTrd83Ps6gwmQ95o=;
+        b=hVjEnfg1qFlHAUq+AbEwInE3K734+nfGKR7LkX7wWTkyCu/Q3b2hfvGR00tvVapL+W
+         l/kG7YcL6E5dp7MRwtoAbxe+CpxgScxawJ3IYC+fWKjsamcLkD3tCWZU1DA5zjct7ozX
+         rCUaWjEhcE/0iOTbiZs68Dl3DiBgNCyYxYWXng42GNyA/jq7vgx0fZ2mifGmrAVjwB16
+         rbot+KC9CXNqAgjuQU2QMcKt8pPuOJm6aQZeMVZwts2nQ7/9O/9eI15S8M+zk3/eaTFF
+         /t1ZOPOFhs1gyCM/H1fpPOnQS9Obc3Mq00flu8S0utfFHlzgKnpufD+D6TwnbxjK+1Ad
+         C5HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677191; x=1797281991;
+        d=1e100.net; s=20260707; t=1796677198; x=1797281998;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IceUhU2jf5mCLsmieHDIGjonasczz2oIBM6AdqyjwSY=;
-        b=cX1xC/qlK4C3meXOxCU6mwOxOJhQXxY6GFn7wM4Bb6ngq0XJ0wwfBsi2N8+tv7D+RX
-         5acNl4zqzM5mnw+V7bAuuA7+Bb1t8Zlzo1tbD6Vv7XrLH91G5jE0g0h+YM74DFB2IBOl
-         ciNN/tV+CzXPExzbAnvThrp8jIHv4cY0QXD2A97rnC3cYTb1Fe8rDFOpui+s9KXh0wSV
-         n0533PHtuOp7trbSc2wdQF0WjR0/mTsSjRVbkYVJGhkUgUfZndUIEZDjFUX8FHMdmaqy
-         djZHcWVyK0tF/pQ3UKBjArc7j8oLOcdd66pgqtgpUlhdSpGxcOP8zLo1WA8RpjjVfyLM
-         IapA==
-X-Forwarded-Encrypted: i=1; AL+hErGXxpQTGXMmvQJqGBfSHcuuIyNL7B9e847oH5y1dn6xbk8V80PB60h2Pf6bXIzM41LoBAl37kYzkxo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+oAM/xKQunWd54bvJ3vWpd2xut1TIWeESc5Qn2n4KIdkWM0ZqZ
-	oybG5temRL69vlKhDvFrhX/0/pBHJICVps/CryjUHHXodpmbNMwgT/Qq
-X-Gm-Gg: AZFdTZd50da+ld6had3uhdPDmjzPN62frd18cshLAmvHgCVz+9+JNEXVHEo0I493FeZ
-	F4vZVvfVKhs6uxKETbouaicq1Lo3z6fpIIoZ1QAjyoPyycXMVJNTtGVgIP//7WVq0rTKGbuqaBQ
-	54KNNL3qukXASqcyb3+4s0jv4Vl7gnk6BXlmRgDHzAGJzO+Rn4Iy6PhO8luIvObxmNxKh+2HJFN
-	ejJYyF+wGV++oC6F3x+t0t5m7HHXRbdcBp6oCGhvpblof9I4C/K3IYrKdZdrvZ0Q8LwrWVB6OVj
-	w3WFoAI6tHrIkwQFsID6Hul0B4z9986OHAXTUCPB+/2Co61rnXpRiq4yDa7UuKuqWVGBKQhs1Dq
-	z7HBDF8qSJT2hXMr7Jjff5KG0ThvkXLJIFAn+SMYz/St2CmDxOQQsNqGx5hf7r/RJrFKb7Nl37E
-	Lt8HG3aiMajlz/cBfWk8mrNYRG8y/yGZ9SUrCdjZ33240LkT4Xx/YBLfFHKv570/QIv5Y2IDKAL
-	QNf/GHJtsEaKGbmKyuf50ZzWTIc6PSxFcoH/1eF94MV0yJilvUGX/xnM7PgRA6Fi0TmASHimVWW
-	64O+e8GQzSIFHt3ZcBo43yiq9iDOR9ypILVwflDfnLyuhM9QmG7VI+DExITkQYfursOAttBYiXb
-	5Wm7uyWKfTk+tSj77Gcb1TYNK4rPbSAbV/NIeJtZKb30t0vDNJ+j85s9GIEZ6Yae2PY2dwNWwOV
-	U=
-X-Received: by 2002:a05:6a21:3e0a:b0:3fa:db87:fc3f with SMTP id adf61e73a8af0-41562d18516mr9138351637.84.1796677190992;
-        Mon, 07 Dec 2026 12:59:50 -0800 (PST)
+        bh=BOBYWua3idLKkWgZSFnJSE6DoHsUTrd83Ps6gwmQ95o=;
+        b=jwXJlLwyCFThJKuwNDYAlMzj6Z3QpueZuaE5O6tfUcLkR9xoxAoHdooYogK7yezhaP
+         j1a/j819F5hOjadocVbZFzObc0hbvXX7tzx/IgNrtqAiytznYBcevJygBkPDHzrgxBCe
+         aoFAF3THMtglwtNYkn7nF428WpUkodsTS5LkBV54D6Ptc/TcBxjTS/bsUdzsK3MgSk/a
+         QVu2t/K/MZY/13np34bvfDA2l7JRaiQsrrNizh/vkuM62t0PQNHh7q9l9aDyV+FkYY2G
+         H5vGqrNsM6rYLc/D0WfKeoMuMau7iXeF+oKrXkAr6WIuxXbTc8NdbRjXbkjfilLXe8wM
+         0EAg==
+X-Forwarded-Encrypted: i=1; AL+hErGwQv8jZvW4ZRrp95EWg5ExtOPdnkd2hsi7Zz44B1gC8bxwDq20yp79W/N1x0mRde8+a3j6Xmhez6g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE44tbgoBEF7X/MXyLTJ7k6L8emRBjOxQbrqGB49KQvkWBWjFR+
+	h7XzolphCo3fXiWUePsNFIr81BNavW31ylzjt8oE+ZU/6eep/ksXp9Ej
+X-Gm-Gg: AZFdTZeWehUZmzbeoDK2s/2XI14a7M09qAIkojIFpuw79cE9jzUhoTgMVz6b7WFv01J
+	t4/R+l/VOqIj7HotaYJSRTZD6lm+RgWrLaHCjRcChm2HMgzAd/V/9Mzw1k7DJVgMUO40ViTqQtZ
+	W6cl09tjuLrq0y0oSYW6vc3kiHCeOYxcbC94j0ehqS9m0HGNIhJQP21IEMtw9rrHby+vsw0hKvq
+	O4WsSt8IDFw61qbukXoYlVEm1Z+RcX1VGhfqrm1VTM1jUDhIfCrOJDzNGLqTRfCJv4DxQud4DJi
+	79ezhx0j7KGRxCkgNq9tYu08dr8dHWrU6VEXN1zi7uiTxf/U6wbVn7Z4hlpHCf5/46crehlA/zN
+	oIzQx2wjCbYJU7EPZOHA83jwWcbRx5rhNOYGSbeRTP8rBshKk2j+IdEzRwUmoYmILwWuPP4mYol
+	itcPesGgSsyJ+Gnrvr6H8l0aPfDSv69notPFn4pSnXq3uusmklFa1ty1d0joAnyoVMlDqCWYtZM
+	esA/VS3iGdPbX0NpC7KoG9y9P414AFEzyWbryisVQljp5kZVCMpu6/mYI8IGpWGUOO1NmlTRZHY
+	ikYts8qJFlH7VE5sYsR/2FvNeFl8ECx8VtqEbL9nbHWRs667pu86iChHUkmqFmf1DqbAwI9zNJq
+	cqRCwSwScHJzrCLxpJ9D1uuFLj6Rw6H8uejeN/8o/GCGWQBL8t8ep3f4totBcpQ8RXwJmPqwFJQ
+	==
+X-Received: by 2002:a17:90b:52d0:b0:3b4:139d:33ba with SMTP id 98e67ed59e1d1-3b5e054940amr10603309a91.4.1796677196963;
+        Mon, 07 Dec 2026 12:59:56 -0800 (PST)
 Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.241])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237b964dsm5779391a12.19.2026.12.07.12.59.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd8c9a0sm787205a91.3.2026.12.07.12.59.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:59:50 -0800 (PST)
+        Mon, 07 Dec 2026 12:59:56 -0800 (PST)
 From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 To: bpf@vger.kernel.org
 Cc: netdev@vger.kernel.org,
@@ -94,9 +94,9 @@ Cc: netdev@vger.kernel.org,
 	leonro@nvidia.com,
 	tariqt@nvidia.com,
 	mbloch@nvidia.com
-Subject: [PATCH bpf-next 06/12] net: bpf_nic: Add the loader and what drivers share
-Date: Mon,  7 Dec 2026 20:58:52 +0000
-Message-ID: <20261207205900.4033348-7-alexei.starovoitov@gmail.com>
+Subject: [PATCH bpf-next 07/12] net: bpf_nic: Add a driver for igb
+Date: Mon,  7 Dec 2026 20:58:53 +0000
+Message-ID: <20261207205900.4033348-8-alexei.starovoitov@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
 References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
@@ -113,521 +113,590 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-Every driver needs the types, the kfuncs, memory for its rings, and
-buffers for its frames. Put them into driver.h.
+Add a driver in BPF for the Intel 82576. QEMU emulates this card, so
+everybody can run it. It is the example for other drivers.
 
-Each rx buffer has a spare. A frame larger than 1024 bytes is lent to the
-stack if the spare is free. The spare then takes the place of the buffer:
+It supports 4 queues with RSS, checksum offload, TSO, jumbo frames,
+promiscuous mode and link state. It includes the register headers of the
+driver in C.
 
-  rx ring      spare         bpf_nic_rx()
-  -------      -----         ------------
-  buffer A     B is free     lends the frame in A, then the driver posts B
-  buffer B     A is busy     copies the frame, the driver posts B again
-  buffer B     A is free     lends the frame in B, then the driver posts A
-
-So a slow reader never stops a queue.
-
-load.c and the light skeleton of a driver make one binary. It needs only
-libc:
-
-  bpf_nic_igb 0000:01:00.0        # take the card, or update its driver
-  bpf_nic_igb 0000:01:00.0 off    # give it back to the driver in C
-
-The loader takes the card only if the driver lists it and passes the
-verifier. If the attach then fails, the driver in C gets the card back.
-
-A driver works with any page size. The loader sets max_entries of the
-arena, which is in pages.
-
-The build of the kernel does not need clang. Build the drivers with
-"make -C drivers/net/bpf_nic/progs".
+It does not support the other chips of the family, multicast and VLAN
+filters, flow control, SR-IOV, PTP and wake on LAN. It was tested only in
+QEMU.
 
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 ---
- drivers/net/bpf_nic/progs/Makefile |  42 +++++
- drivers/net/bpf_nic/progs/driver.h | 238 +++++++++++++++++++++++++++++
- drivers/net/bpf_nic/progs/load.c   | 181 ++++++++++++++++++++++
- 3 files changed, 461 insertions(+)
- create mode 100644 drivers/net/bpf_nic/progs/Makefile
- create mode 100644 drivers/net/bpf_nic/progs/driver.h
- create mode 100644 drivers/net/bpf_nic/progs/load.c
+ drivers/net/bpf_nic/progs/igb.bpf.c | 564 ++++++++++++++++++++++++++++
+ 1 file changed, 564 insertions(+)
+ create mode 100644 drivers/net/bpf_nic/progs/igb.bpf.c
 
-diff --git a/drivers/net/bpf_nic/progs/Makefile b/drivers/net/bpf_nic/progs/Makefile
+diff --git a/drivers/net/bpf_nic/progs/igb.bpf.c b/drivers/net/bpf_nic/progs/igb.bpf.c
 new file mode 100644
-index 000000000000..56a021fb88f7
+index 000000000000..2fd66159f1e4
 --- /dev/null
-+++ b/drivers/net/bpf_nic/progs/Makefile
-@@ -0,0 +1,42 @@
-+# SPDX-License-Identifier: GPL-2.0
-+# Build each NIC driver in BPF into a binary that loads it:
-+#
-+#   igb.bpf.c --> igb.bpf.o --> igb.bpf.o.skel --+--> bpf_nic_igb
-+#                                       load.c --+
-+#
-+# make -C drivers/net/bpf_nic/progs [OUTPUT=dir] [CLANG=clang] [CROSS_COMPILE=]
-+srctree := $(abspath ../../../..)
-+out := $(abspath $(or $(OUTPUT),.))
-+tools := $(out)/bpftool/bootstrap
-+
-+CC := $(CROSS_COMPILE)gcc
-+CLANG ?= clang
-+
-+INCLUDES := -I$(tools)/libbpf/include -I$(srctree)/tools/include/uapi
-+BPF_CFLAGS := --target=bpfel -mcpu=v4 -O2 -g -Wall -Werror -Wno-gnu \
-+	-fno-builtin -fno-jump-tables -fno-strict-aliasing $(INCLUDES) \
-+	-iquote $(srctree)/drivers/net -iquote $(srctree)/include \
-+	-idirafter /usr/include/$(shell uname -m)-linux-gnu
-+
-+all: $(patsubst %.bpf.c,$(out)/bpf_nic_%,$(wildcard *.bpf.c))
-+
-+$(out)/%.bpf.o: %.bpf.c $(wildcard *.[ch]) ../ops.h | $(tools)/bpftool
-+	$(CLANG) $(BPF_CFLAGS) -c $< -o $@
-+
-+$(out)/bpf_nic_%: $(out)/%.bpf.o load.c
-+	$(tools)/bpftool gen skeleton -L $< name drv > $<.skel
-+	$(CC) $(CFLAGS) -O2 -Wall -I$(srctree)/tools/include $(INCLUDES) \
-+		-DSKEL='"$<.skel"' load.c $(LDFLAGS) -o $@
-+
-+# bpftool runs on the host. Keep the flags of the target away from it.
-+MAKEOVERRIDES :=
-+$(tools)/bpftool:
-+	mkdir -p $(@D)
-+	CFLAGS= LDFLAGS= $(MAKE) -C $(srctree)/tools/bpf/bpftool \
-+		OUTPUT=$(out)/bpftool/ SKIP_CRYPTO=1 bootstrap
-+
-+clean:
-+	rm -rf $(out)/*.bpf.o* $(out)/bpf_nic_* $(out)/bpftool
-+
-+.PHONY: all clean
-+.SECONDARY:
-diff --git a/drivers/net/bpf_nic/progs/driver.h b/drivers/net/bpf_nic/progs/driver.h
-new file mode 100644
-index 000000000000..bebb7b7770ce
---- /dev/null
-+++ b/drivers/net/bpf_nic/progs/driver.h
-@@ -0,0 +1,238 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Common code of the NIC drivers in BPF: types, kfuncs, the heap in the arena,
-+ * and the tx and rx buffers. Each driver includes this file.
-+ */
-+#ifndef _BPF_NIC_DRIVER_H
-+#define _BPF_NIC_DRIVER_H
-+
-+#include <stdbool.h>
-+#include <linux/bpf.h>
-+#include <linux/errno.h>
-+#include <linux/if_ether.h>
-+#include <bpf/bpf_core_read.h>
-+#include <bpf/bpf_endian.h>
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+
-+/*
-+ * Do not include vmlinux.h. If the C driver of a card is built in, vmlinux.h
-+ * has its types too. They clash with the register headers of that C driver,
-+ * which the BPF driver includes.
-+ */
-+typedef __u8 u8;
-+typedef __u16 u16;
-+typedef __u32 u32;
-+typedef __u64 u64;
-+typedef __s32 s32;
-+
-+#define __arena		__attribute__((address_space(1), btf_type_tag("arena")))
-+#define __cacheline	__attribute__((aligned(64)))
-+
-+#define BIT(n)			(1UL << (n))
-+#define DIV_ROUND_UP(x, d)	(((x) + (d) - 1) / (d))
-+#define ALIGN(x, a)		(DIV_ROUND_UP(x, a) * (a))
-+#define READ_ONCE(x)		(*(volatile typeof(x) *)&(x))
-+#define WRITE_ONCE(x, val)	(*(volatile typeof(x) *)&(x) = (val))
-+#define smp_load_acquire(p)	__atomic_load_n(p, __ATOMIC_ACQUIRE)
-+#define smp_store_release(p, v)	__atomic_store_n(p, v, __ATOMIC_RELEASE)
-+
-+static inline u32 min(u32 a, u32 b)
-+{
-+	return a < b ? a : b;
-+}
-+
-+#pragma clang attribute push(__attribute__((preserve_access_index)), \
-+			     apply_to = record)
-+#include "../ops.h"
-+#pragma clang attribute pop
-+
-+/* Opaque. libbpf does not match a forward declaration with a struct. */
-+struct bpf_nic {};
-+
-+/* For the ops that can sleep */
-+u32 bpf_nic_read32(struct bpf_nic *nic, u32 offset) __ksym;
-+int bpf_nic_sleep(struct bpf_nic *nic, u32 usecs) __ksym;
-+int bpf_nic_dma_map(struct bpf_nic *nic, void __arena *mem, u32 size) __ksym;
-+int bpf_nic_set_info(struct bpf_nic *nic, u64 addr, u32 queues,
-+		     u32 max_mtu) __ksym;
-+void bpf_nic_set_link(struct bpf_nic *nic, bool up, u32 speed) __ksym;
-+
-+/* For all ops */
-+void bpf_nic_write32(struct bpf_nic *nic, u32 offset, u32 val) __ksym;
-+void bpf_nic_write64(struct bpf_nic *nic, u32 offset, u64 val) __ksym;
-+void bpf_nic_dma_rmb(void) __ksym;
-+void bpf_nic_dma_wmb(void) __ksym;
-+void bpf_nic_rx_missed(struct bpf_nic *nic, u32 frames) __ksym;
-+
-+/* For xmit() and poll() */
-+int bpf_nic_tx_copy(struct bpf_nic_tx *tx, void __arena *buf) __ksym;
-+void bpf_nic_tx_done(struct bpf_nic_poll *poll, u32 frames) __ksym;
-+void bpf_nic_rx(struct bpf_nic_poll *poll, void __arena *data, u32 len,
-+		u32 hash, u32 flags) __ksym;
-+bool bpf_nic_rx_busy(struct bpf_nic_poll *poll, void __arena *buf,
-+		     u32 size) __ksym;
-+
-+void __arena *bpf_arena_alloc_pages(void *map, void __arena *addr, u32 pages,
-+				    int node, u64 flags) __ksym;
-+void bpf_arena_free_pages(void *map, void __arena *addr, u32 pages) __ksym;
-+
-+enum page_size_enum___l { __PAGE_SIZE___l };
-+#define PAGE_SIZE bpf_core_enum_value(enum page_size_enum___l, __PAGE_SIZE___l)
-+
-+#define HEAP_START	BIT(24)		/* no pages below, so NULL faults */
-+#ifndef HEAP_END
-+#define HEAP_END	BIT(28)		/* the most that a leak can take */
-+#endif
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_ARENA);
-+	__uint(map_flags, BPF_F_MMAPABLE | BPF_F_NO_USER_CONV);
-+	__uint(max_entries, HEAP_END / 65536);	/* for pages of 64K */
-+	__ulong(map_extra, BIT(32));
-+} arena SEC(".maps");
-+
-+/* The loader knows the size of a page, and sets max_entries from this */
-+const u64 arena_size = HEAP_END;
-+
-+static struct {
-+	u64 next;
-+	u64 dma_base;
-+	int node;
-+} heap;
-+
-+/* For probe(). Frees all pages that the driver had before the reset. */
-+static inline void heap_init(const struct bpf_nic_hw *hw)
-+{
-+	bpf_arena_free_pages(&arena, (void __arena *)HEAP_START,
-+			     (HEAP_END - HEAP_START) / PAGE_SIZE);
-+	heap.next = HEAP_START;
-+	heap.dma_base = hw->dma_base;
-+	heap.node = hw->node;
-+}
-+
-+/* Returns zeroed pages. A hole follows them, so an overrun faults. */
-+static inline void __arena *heap_alloc(u32 size)
-+{
-+	void __arena *addr = (void __arena *)heap.next;
-+	u32 pages = DIV_ROUND_UP(size, PAGE_SIZE);
-+
-+	heap.next += (pages + 1) * PAGE_SIZE;
-+	return bpf_arena_alloc_pages(&arena, addr, pages, heap.node, 0);
-+}
-+
-+/* Like heap_alloc(), and maps the pages for DMA until the next reset */
-+static inline void __arena *dma_alloc(struct bpf_nic *nic, u32 size)
-+{
-+	void __arena *mem = heap_alloc(size);
-+
-+	if (!mem || bpf_nic_dma_map(nic, mem, ALIGN(size, PAGE_SIZE)))
-+		return NULL;
-+	return mem;
-+}
-+
-+/* The low 32 bits of an arena pointer are the offset in the arena */
-+static inline u64 dma_addr(const void __arena *mem)
-+{
-+	return heap.dma_base + (u32)(unsigned long)mem;
-+}
-+
-+/*
-+ * xmit() copies frames into a ring of bytes. A frame that does not fit before
-+ * the end goes to the start, and leaves a gap:
-+ *
-+ *	| frame | pad | free ... | frame | pad | frame | pad | gap |
-+ *	              ^ next                                       ^ TX_BUF_SIZE
-+ *
-+ * The ring cannot overflow. It has room for the gap, and for all frames that
-+ * the kernel lets be in flight, each padded to 64 bytes.
-+ */
-+#define TX_BUF_SIZE	(BPF_NIC_TX_BYTES + 64 * BPF_NIC_TX_FRAMES + \
-+			 2 * BPF_NIC_TX_MAX_LEN)
-+
-+struct tx_buf {
-+	u8 __arena *mem;	/* dma_alloc(nic, TX_BUF_SIZE) */
-+	u32 next;
-+};
-+
-+/* For xmit(). Returns the copy of the frame, or NULL. */
-+static inline u8 __arena *tx_buf_copy(struct tx_buf __arena *buf,
-+				      struct bpf_nic_tx *tx)
-+{
-+	u8 __arena *data;
-+
-+	if (buf->next + tx->len > TX_BUF_SIZE)
-+		buf->next = 0;
-+	data = buf->mem + buf->next;
-+	buf->next += ALIGN(tx->len, 64);
-+	return bpf_nic_tx_copy(tx, data) ? NULL : data;
-+}
-+
-+/*
-+ * Each rx buffer has a spare. So there is always memory to post, even if
-+ * sockets keep their frames for a long time:
-+ *
-+ *	device --DMA--> mem --+--> spare is free: lend the frame to the stack,
-+ *	                      |                   swap mem and spare, post mem
-+ *	                      |
-+ *	                      +--> spare is busy: copy the frame, post mem again
-+ *
-+ * A small frame is always copied.
-+ */
-+#define RX_COPYBREAK	1024	/* frames up to this length are copied */
-+
-+struct rx_buf {
-+	u8 __arena *mem;	/* the device writes frames here */
-+	u8 __arena *spare;	/* busy while the stack has frames in it */
-+	u32 size;
-+	bool asked;		/* bpf_nic_rx_busy() was called for spare */
-+	bool lent;		/* spare is free, so large frames are lent */
-+};
-+
-+static inline int rx_bufs_alloc(struct bpf_nic *nic, struct rx_buf __arena *buf,
-+				u32 count, u32 size)
-+{
-+	u8 __arena *mem = dma_alloc(nic, 2 * count * size);
-+
-+	if (!mem)
-+		return -ENOMEM;
-+
-+	for (u32 i = 0; i < count; i++) {
-+		buf[i].mem = mem + i * size;
-+		buf[i].spare = mem + (count + i) * size;
-+		buf[i].size = size;
-+	}
-+	return 0;
-+}
-+
-+/* For open() and poll(). Returns the memory that the device gets next. */
-+static __always_inline u8 __arena *rx_buf_post(struct rx_buf __arena *buf)
-+{
-+	u8 __arena *mem = buf->mem;
-+
-+	if (buf->lent) {
-+		buf->mem = buf->spare;
-+		buf->spare = mem;
-+	}
-+	buf->asked = false;
-+	buf->lent = false;
-+	return buf->mem;
-+}
-+
-+/* For poll(). Passes the frame at @offset to the stack, lent or copied. */
-+static __always_inline void rx_buf_pass(struct rx_buf __arena *buf,
-+					struct bpf_nic_poll *poll, u32 offset,
-+					u32 len, u32 hash, u32 flags)
-+{
-+	if (len > RX_COPYBREAK && !buf->asked) {
-+		buf->asked = true;
-+		buf->lent = !bpf_nic_rx_busy(poll, buf->spare, buf->size);
-+	}
-+	if (len > RX_COPYBREAK && buf->lent)
-+		flags |= BPF_NIC_RX_LEND;
-+	bpf_nic_rx(poll, buf->mem + offset, len, hash, flags);
-+}
-+
-+char _license[] SEC("license") = "GPL";
-+
-+#endif /* _BPF_NIC_DRIVER_H */
-diff --git a/drivers/net/bpf_nic/progs/load.c b/drivers/net/bpf_nic/progs/load.c
-new file mode 100644
-index 000000000000..552691900287
---- /dev/null
-+++ b/drivers/net/bpf_nic/progs/load.c
-@@ -0,0 +1,181 @@
++++ b/drivers/net/bpf_nic/progs/igb.bpf.c
+@@ -0,0 +1,564 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * The loader of the NIC drivers in BPF. It attaches a driver to a PCI function,
-+ * or updates the BPF driver that the function already has.
++ * NIC driver in BPF for the Intel 82576 with a copper PHY. QEMU calls this
++ * device igb. Other drivers can use this one as an example.
 + *
-+ * This file is built once for each driver. SKEL is the file with the light
-+ * skeleton of that driver, struct drv.
++ * The descriptor rings and the buffers of each queue are in the arena:
++ *
++ *	send:     skb --igb_xmit() copies--> tx_buf --DMA--> device
++ *	                                       ^
++ *	                                    tx_ring, doorbell: igb_tx_flush()
++ *
++ *	receive:  device --DMA--> rx_buf --igb_poll() lends or copies--> skb
++ *	                            ^
++ *	                         rx_ring, doorbell: igb_clean_rx()
++ *
++ * The device sets DD (descriptor done) in the descriptor of a frame that it has
++ * sent or received, and interrupts. Then NAPI calls igb_poll():
++ *
++ *	igb_clean_tx()      report the frames that were sent
++ *	igb_clean_rx()      pass frames to the stack, post buffers again
++ *
++ * When NAPI is complete, igb_irq_enable() unmasks the interrupt.
++ *
++ * Derived from drivers/net/ethernet/intel/igb,
++ * Copyright(c) 2007 - 2018 Intel Corporation.
 + */
-+#include <err.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <libgen.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <linux/kernel.h>
++#include "driver.h"
++#include "ethernet/intel/igb/e1000_regs.h"
++#include "ethernet/intel/igb/e1000_defines.h"
++#include "ethernet/intel/igb/e1000_82575.h"
++#include "ethernet/intel/igb/e1000_phy.h"
 +
-+#include SKEL
-+#include "../ops.h"
++/* The values of the C driver. Its other headers do not compile for BPF. */
++#define PCI_VENDOR_ID_INTEL	0x8086
++#define E1000_DEV_ID_82576	0x10c9
++#define IGB_20K_ITR		196
++#define IGB_RETA_SIZE		128
++#define IGB_RSS_KEY_SIZE	40
 +
-+static char pin[PATH_MAX];
-+static const char *dev;
-+
-+/* Paths are relative to the directory of the function in sysfs */
-+static unsigned int sysfs_read(const char *path)
-+{
-+	int fd = open(path, O_RDONLY);
-+	char val[16] = {};
-+
-+	if (fd < 0 || read(fd, val, sizeof(val) - 1) < 0)
-+		err(1, "%s", path);
-+	close(fd);
-+	return strtoul(val, NULL, 0);
-+}
-+
-+static int sysfs_write(const char *path, const char *val)
-+{
-+	int fd = open(path, O_WRONLY), ret;
-+
-+	if (fd < 0)
-+		return fd;
-+	ret = write(fd, val, strlen(val));
-+	close(fd);
-+	return ret;
-+}
-+
-+static bool is_supported(const struct drv *skel)
-+{
-+	for (int i = 0; i < ARRAY_SIZE(skel->rodata->pci_devices); i++)
-+		if (sysfs_read("device") == skel->rodata->pci_devices[i])
-+			return sysfs_read("vendor") == skel->rodata->pci_vendor;
-+	return false;
-+}
++#define IGB_MAX_QUEUES	4
++#define IGB_RX_RING	256
++#define IGB_RX_BUF	(10 * 1024)
++/*
++ * The tx ring is never full. A frame takes at most three descriptors, and one
++ * more for each 4K of its length. BPF_NIC_TX_* limit the frames in flight.
++ */
++#define IGB_TX_RING	2048
 +
 +/*
-+ * Unbind the old driver, set the type of the IOMMU group, bind the new driver.
-+ * Ignore errors of these steps, since some of them may not be needed. The
-+ * caller finds out whether the new driver has the card.
-+ */
-+static void rebind(const char *unbind, const char *driver, const char *iommu)
-+{
-+	if (sysfs_write("driver_override", driver) < 0)
-+		err(1, "driver_override");
-+	sysfs_write(unbind, dev);
-+	sysfs_write("iommu_group/type", iommu);
-+	sysfs_write("subsystem/drivers_probe", dev);
-+}
-+
-+static void take_card(void)
-+{
-+	if (!access("virtfn0", F_OK))
-+		errx(1, "%s has VFs, and would lose them", dev);
-+	rebind("driver/unbind", "bpf_nic", "DMA");
-+}
-+
-+static void give_card_back(void)
-+{
-+	rebind("subsystem/drivers/bpf_nic/unbind", "\n", "auto");
-+	unlink(pin);
-+	if (access("driver", F_OK))
-+		errx(1, "no other driver has taken %s", dev);
-+}
-+
-+static int pin_cmd(enum bpf_cmd cmd, int fd)
-+{
-+	union bpf_attr attr = { .pathname = (long)pin, .bpf_fd = fd };
-+
-+	return skel_sys_bpf(cmd, &attr, offsetofend(union bpf_attr, bpf_fd));
-+}
-+
-+static void load_driver(struct drv *skel)
-+{
-+	struct bpf_nic_ops ops = {};
-+	static char log[1 << 24];
-+
-+	/* The skeleton fills in the rest of the ops */
-+	snprintf(ops.device, sizeof(ops.device), "%s", dev);
-+	skel->maps.driver.initial_value = (long)&ops;
-+	skel->maps.arena.max_entries = skel->rodata->arena_size / getpagesize();
-+	if (!drv__load(skel))
-+		return;
-+	if (errno == ENOENT)
-+		errx(1, "the kernel lacks CONFIG_BPF_NIC or a kfunc");
-+
-+	/* The load failed. Try again, to get the log of the verifier. */
-+	skel->ctx.log_level = 1;
-+	skel->ctx.log_buf = (long)log;
-+	skel->ctx.log_size = sizeof(log);
-+	if (drv__load(skel))
-+		err(1, "%sload", log);
-+}
-+
-+static void update_driver(const struct drv *skel)
-+{
-+	union bpf_attr attr = {
-+		.link_update.link_fd = pin_cmd(BPF_OBJ_GET, 0),
-+		.link_update.new_map_fd = skel->maps.driver.map_fd,
-+	};
-+
-+	if ((int)attr.link_update.link_fd < 0)
-+		err(1, "open %s", pin);
-+	if (skel_sys_bpf(BPF_LINK_UPDATE, &attr, sizeof(attr.link_update)))
-+		err(1, "update %s (see dmesg)", dev);
-+}
-+
-+/*
-+ * The first attach shows which driver has the card:
++ * A descriptor. e1000_82575.h has unions for the same layout.
 + *
-+ *	0	bpf_nic without a BPF driver: pin the link
-+ *	EBUSY	bpf_nic with a BPF driver: update the link that is pinned
-+ *	ENODEV	not bpf_nic: take the card, attach again, pin the link
++ *	                     lo                hi
++ *	rx, driver writes    DMA address       0
++ *	rx, device writes    RSS hash, type    length, status with DD
++ *	tx context           header lengths    MSS, TCP header length, command
++ *	tx data              DMA address       options, command, length
++ *	tx, device writes    reserved          status with DD
 + */
-+static void attach_driver(struct drv *skel)
-+{
-+	int link = drv__driver__attach(skel);
++struct igb_desc {
++	u64 lo;
++	u64 hi;
++};
 +
-+	if (link < 0 && errno == EBUSY)
-+		return update_driver(skel);
-+	if (link < 0 && errno != ENODEV)
-+		err(1, "attach to %s, left as it was (see dmesg)", dev);
-+	if (link < 0) {
-+		take_card();
-+		link = drv__driver__attach(skel);
-+	}
-+	if (link < 0) {
-+		warn("attach to %s (see dmesg)", dev);
-+	} else {
-+		unlink(pin);	/* left by a link whose device was unbound */
-+		if (!pin_cmd(BPF_OBJ_PIN, link))
-+			return;
-+		warn("pin %s (needs bpffs)", pin);
-+	}
-+	give_card_back();
-+	exit(1);
++struct igb_queue {
++	/* poll() */
++	struct igb_desc __arena *rx_ring __cacheline;
++	u32 rx_next;
++	u32 frames_done;
++	struct rx_buf rx_bufs[IGB_RX_RING];
++
++	/* xmit() */
++	struct igb_desc __arena *tx_ring __cacheline;
++	struct tx_buf tx_buf;
++	u32 tx_next;
++	u32 frames_sent;
++	struct igb_desc __arena *last_desc[BPF_NIC_TX_FRAMES];
++};
++
++static struct igb_queue __arena *queues;
++static u32 nr_queues;
++
++static void igb_modify(struct bpf_nic *nic, u32 reg, u32 clear, u32 set)
++{
++	bpf_nic_write32(nic, reg, (bpf_nic_read32(nic, reg) & ~clear) | set);
 +}
 +
-+int main(int argc, char **argv)
++static int igb_wait(struct bpf_nic *nic, u32 reg, u32 mask, u32 want)
 +{
-+	bool off = argc == 3 && !strcmp(argv[2], "off");
-+	struct drv *skel = drv__open();
-+
-+	if (argc != 2 && !off)
-+		errx(2, "usage: %s 0000:01:00.0 [off]", argv[0]);
-+	if (!skel || chdir("/sys/bus/pci/devices") || chdir(argv[1]))
-+		err(1, "%s", argv[1]);
-+	dev = basename(getcwd(NULL, 0));
-+	if (!is_supported(skel))
-+		errx(1, "%s is not a card of this driver", dev);
-+
-+	/* bpffs takes no dots */
-+	snprintf(pin, sizeof(pin), "/sys/fs/bpf/nic-%s", dev);
-+	*strchr(pin, '.') = '_';
-+
-+	if (off) {
-+		give_card_back();
-+		return 0;
++	for (int ms = 0; ms < 100; ms++) {
++		if ((bpf_nic_read32(nic, reg) & mask) == want)
++			return 0;
++		bpf_nic_sleep(nic, 1000);
 +	}
++	return -ETIMEDOUT;
++}
 +
-+	load_driver(skel);
-+	attach_driver(skel);
++static u32 igb_rx_flags(u64 lo, u64 status)
++{
++	u32 flags = 0;
++
++	if ((status & E1000_RXDEXT_ERR_FRAME_ERR_MASK) ||
++	    !(status & E1000_RXD_STAT_EOP))
++		return BPF_NIC_RX_ERROR;
++
++	if (BIT(lo & 0xf) & E1000_RSS_L4_TYPES_MASK)
++		flags |= BPF_NIC_RX_HASH_L4;
++	if ((status & (E1000_RXD_STAT_TCPCS | E1000_RXD_STAT_UDPCS)) &&
++	    !(status & (E1000_RXD_STAT_IXSM | E1000_RXDEXT_STATERR_TCPE |
++			E1000_RXDEXT_STATERR_IPE)))
++		flags |= BPF_NIC_RX_CSUM_OK;
++	return flags;
++}
++
++static void igb_clean_rx(struct bpf_nic *nic, struct bpf_nic_poll *poll)
++{
++	struct igb_queue __arena *q = &queues[poll->queue];
++	u32 i;
++
++	for (i = 0; i < poll->budget; i++) {
++		struct igb_desc __arena *desc = &q->rx_ring[q->rx_next];
++		struct rx_buf __arena *buf = &q->rx_bufs[q->rx_next];
++		u64 status = READ_ONCE(desc->hi);
++		u16 len = status >> 32;
++
++		if (!(status & E1000_RXD_STAT_DD) || !len)
++			break;
++		bpf_nic_dma_rmb();	/* read the frame after DD */
++		rx_buf_pass(buf, poll, 0, len, desc->lo >> 32,
++			    igb_rx_flags(desc->lo, status));
++
++		desc->lo = dma_addr(rx_buf_post(buf));
++		desc->hi = 0;
++		q->rx_next = (q->rx_next + 1) % IGB_RX_RING;
++	}
++	if (i)
++		bpf_nic_write32(nic, E1000_RDT(poll->queue),
++				(q->rx_next - 1) % IGB_RX_RING);
++	/*
++	 * More frames may be left, but their interrupt can be cleared already.
++	 * Set it again. It fires when igb_irq_enable() unmasks it.
++	 */
++	if (i == poll->budget)
++		bpf_nic_write32(nic, E1000_EICS, BIT(poll->queue + 1));
++}
++
++static void igb_clean_tx(struct bpf_nic_poll *poll)
++{
++	struct igb_queue __arena *q = &queues[poll->queue];
++	u32 sent = smp_load_acquire(&q->frames_sent);	/* see igb_xmit() */
++	struct igb_desc __arena *desc;
++	u32 i;
++
++	for (i = 0; i < BPF_NIC_TX_FRAMES && q->frames_done != sent; i++) {
++		desc = q->last_desc[q->frames_done % BPF_NIC_TX_FRAMES];
++		if (!(READ_ONCE(desc->hi) >> 32 & E1000_TXD_STAT_DD))
++			break;
++		q->frames_done++;
++	}
++	bpf_nic_tx_done(poll, i);
++}
++
++SEC("struct_ops")
++int BPF_PROG(igb_poll, struct bpf_nic *nic, struct bpf_nic_poll *poll)
++{
++	igb_clean_tx(poll);
++	igb_clean_rx(nic, poll);
 +	return 0;
 +}
++
++SEC("struct_ops")
++int BPF_PROG(igb_irq_enable, struct bpf_nic *nic, u32 queue)
++{
++	bpf_nic_write32(nic, E1000_EIMS, BIT(queue + 1));
++	return 0;
++}
++
++static struct igb_desc __arena *igb_tx_desc(struct igb_queue __arena *q,
++					    u64 lo, u32 cmd, u32 info)
++{
++	struct igb_desc __arena *desc = &q->tx_ring[q->tx_next];
++
++	desc->lo = lo;
++	desc->hi = (u64)info << 32 | cmd;
++	q->tx_next = (q->tx_next + 1) % IGB_TX_RING;
++	return desc;
++}
++
++/*
++ * The checksum field holds the sum of the pseudo header. For TSO the device
++ * adds the length of each segment to it, so remove the total length.
++ * The device also fills in the IP fields that are cleared here.
++ */
++static void igb_tso_headers(const struct bpf_nic_tx *tx, u8 __arena *data,
++			    bool ipv4)
++{
++	u16 __arena *ip = (u16 __arena *)(data + tx->l3_offset);
++	u16 __arena *check;
++	u32 sum;
++
++	check = (u16 __arena *)(data + tx->l4_offset + tx->csum_offset);
++	sum = *check + (u16)~bpf_htons(tx->len - tx->l4_offset);
++	*check = sum + (sum >> 16);
++
++	if (ipv4) {
++		ip[1] = 0;	/* tot_len */
++		ip[5] = 0;	/* check */
++	} else {
++		ip[2] = 0;	/* payload_len */
++	}
++}
++
++/* Post a context descriptor. Returns the options of the data descriptor. */
++static u32 igb_tx_offload(struct igb_queue __arena *q,
++			  const struct bpf_nic_tx *tx, u8 __arena *data)
++{
++	u32 cmd = E1000_ADVTXD_DTYP_CTXT | E1000_ADVTXD_DCMD_DEXT;
++	u32 popts = E1000_TXD_POPTS_TXSM, tso = 0;
++	bool ipv4 = data[tx->l3_offset] >> 4 == 4;
++
++	if (tx->csum_offset == 16)	/* offsetof(struct tcphdr, check) */
++		cmd |= E1000_ADVTXD_TUCMD_L4T_TCP;
++	if (tx->mss) {
++		igb_tso_headers(tx, data, ipv4);
++		tso = tx->mss << E1000_ADVTXD_MSS_SHIFT |
++		      (tx->hdr_len - tx->l4_offset) << E1000_ADVTXD_L4LEN_SHIFT;
++		if (ipv4) {
++			cmd |= E1000_ADVTXD_TUCMD_IPV4;
++			popts |= E1000_TXD_POPTS_IXSM;
++		}
++	}
++	igb_tx_desc(q, tx->l3_offset << E1000_ADVTXD_MACLEN_SHIFT |
++		    (tx->l4_offset - tx->l3_offset), cmd, tso);
++	return popts << 8;
++}
++
++SEC("struct_ops")
++int BPF_PROG(igb_xmit, struct bpf_nic *nic, struct bpf_nic_tx *tx)
++{
++	u32 cmd = E1000_ADVTXD_DTYP_DATA | E1000_ADVTXD_DCMD_DEXT |
++		  E1000_ADVTXD_DCMD_IFCS;
++	struct igb_queue __arena *q = &queues[tx->queue];
++	struct igb_desc __arena *desc;
++	u32 left = tx->len, info;
++	u8 __arena *data;
++
++	data = tx_buf_copy(&q->tx_buf, tx);
++	if (!data)
++		return -EFAULT;
++
++	/*
++	 * QEMU takes padding for payload when it computes a checksum, so leave
++	 * the padding to the device. Only IPv4 can be that short.
++	 */
++	if (left == ETH_ZLEN && tx->l4_offset)
++		left = tx->l3_offset + data[tx->l3_offset + 3];	/* tot_len */
++
++	info = (left - tx->hdr_len) << E1000_ADVTXD_PAYLEN_SHIFT;
++	if (tx->l4_offset)
++		info |= igb_tx_offload(q, tx, data);
++	if (tx->mss)
++		cmd |= E1000_ADVTXD_DCMD_TSE;
++
++	/*
++	 * One descriptor for each 4K page: QEMU drops a descriptor whose data
++	 * is not contiguous in RAM.
++	 */
++	do {
++		u32 len = 4096 - dma_addr(data) % 4096;
++
++		if (len >= left) {
++			len = left;
++			cmd |= E1000_ADVTXD_DCMD_EOP | E1000_ADVTXD_DCMD_RS;
++		}
++		desc = igb_tx_desc(q, dma_addr(data), cmd | len, info);
++		data += len;
++		left -= len;
++		info = 0;
++	} while (left);
++
++	q->last_desc[q->frames_sent % BPF_NIC_TX_FRAMES] = desc;
++	/* Publish last_desc to igb_clean_tx(), maybe on another CPU */
++	smp_store_release(&q->frames_sent, q->frames_sent + 1);
++	return 0;
++}
++
++SEC("struct_ops")
++int BPF_PROG(igb_tx_flush, struct bpf_nic *nic, u32 queue)
++{
++	bpf_nic_write32(nic, E1000_TDT(queue), queues[queue].tx_next);
++	return 0;
++}
++
++/* Take or drop the PHY, which is shared with the firmware */
++static int igb_own_phy(struct bpf_nic *nic, bool own)
++{
++	u32 func = bpf_nic_read32(nic, E1000_STATUS) & E1000_STATUS_FUNC_MASK;
++	u32 mask = func ? E1000_SWFW_PHY1_SM : E1000_SWFW_PHY0_SM;
++
++	for (int i = 0; i < 200; i++) {
++		u32 sync;
++		bool ok;
++
++		/*
++		 * Ignore a timeout: an op that was cancelled can have left the
++		 * semaphore taken.
++		 */
++		igb_wait(nic, E1000_SWSM, E1000_SWSM_SMBI, 0);
++		igb_modify(nic, E1000_SWSM, 0, E1000_SWSM_SWESMBI);
++
++		sync = bpf_nic_read32(nic, E1000_SW_FW_SYNC);
++		ok = (bpf_nic_read32(nic, E1000_SWSM) & E1000_SWSM_SWESMBI) &&
++		     !(own && (sync & mask << 16));
++		if (ok)
++			igb_modify(nic, E1000_SW_FW_SYNC, mask, own ? mask : 0);
++
++		igb_modify(nic, E1000_SWSM,
++			   E1000_SWSM_SMBI | E1000_SWSM_SWESMBI, 0);
++		if (ok)
++			return 0;
++		bpf_nic_sleep(nic, 5000);
++	}
++	return -EBUSY;
++}
++
++/* Power up the PHY and let it negotiate with its defaults */
++static int igb_start_phy(struct bpf_nic *nic)
++{
++	int err;
++
++	igb_modify(nic, E1000_CTRL, E1000_CTRL_FRCSPD | E1000_CTRL_FRCDPX,
++		   E1000_CTRL_SLU);
++
++	err = igb_own_phy(nic, true);
++	if (err)
++		return err;
++	bpf_nic_write32(nic, E1000_MDIC,
++			E1000_MDIC_OP_WRITE | 1 << E1000_MDIC_PHY_SHIFT |
++			PHY_CONTROL << E1000_MDIC_REG_SHIFT |
++			MII_CR_AUTO_NEG_EN | MII_CR_RESTART_AUTO_NEG);
++	err = igb_wait(nic, E1000_MDIC, E1000_MDIC_READY | E1000_MDIC_ERROR,
++		       E1000_MDIC_READY);
++	igb_own_phy(nic, false);
++	return err;
++}
++
++static int igb_reset(struct bpf_nic *nic)
++{
++	bpf_nic_write32(nic, E1000_RCTL, 0);
++	bpf_nic_write32(nic, E1000_TCTL, E1000_TCTL_PSP);
++	bpf_nic_sleep(nic, 10000);
++
++	igb_modify(nic, E1000_CTRL, 0, E1000_CTRL_RST);
++	bpf_nic_sleep(nic, 1000);
++	igb_wait(nic, E1000_EECD, E1000_EECD_AUTO_RD, E1000_EECD_AUTO_RD);
++
++	bpf_nic_write32(nic, E1000_IMC, ~0);
++	bpf_nic_write32(nic, E1000_EIMC, ~0);
++	return igb_wait(nic, E1000_CTRL, E1000_CTRL_RST, 0);
++}
++
++/* The cards of this driver, for probe() and for the loader */
++const u16 pci_vendor = PCI_VENDOR_ID_INTEL;
++const u16 pci_devices[] = { E1000_DEV_ID_82576 };
++
++SEC("struct_ops.s")
++int BPF_PROG(igb_probe, struct bpf_nic *nic, const struct bpf_nic_hw *hw)
++{
++	u64 addr;
++	int err;
++
++	if (hw->vendor != pci_vendor || hw->device != pci_devices[0])
++		return -ENODEV;
++
++	heap_init(hw);
++	nr_queues = min(hw->max_queues, IGB_MAX_QUEUES);
++	queues = heap_alloc(nr_queues * sizeof(*queues));
++	if (!queues)
++		return -ENOMEM;
++
++	for (u32 i = 0; i < nr_queues; i++) {
++		struct igb_queue __arena *q = &queues[i];
++
++		q->rx_ring = dma_alloc(nic, IGB_RX_RING * sizeof(*q->rx_ring));
++		q->tx_ring = dma_alloc(nic, IGB_TX_RING * sizeof(*q->tx_ring));
++		q->tx_buf.mem = dma_alloc(nic, TX_BUF_SIZE);
++		if (!q->rx_ring || !q->tx_ring || !q->tx_buf.mem ||
++		    rx_bufs_alloc(nic, q->rx_bufs, IGB_RX_RING, IGB_RX_BUF))
++			return -ENOMEM;
++	}
++
++	/* A reset loads the address from the NVM */
++	err = igb_reset(nic);
++	if (err)
++		return err;
++	addr = bpf_nic_read32(nic, E1000_RAL(0));
++	addr |= (u64)bpf_nic_read32(nic, E1000_RAH(0)) << 32;
++
++	return bpf_nic_set_info(nic, bpf_be64_to_cpu(addr) >> 16, nr_queues,
++				MAX_STD_JUMBO_FRAME_SIZE);
++}
++
++/* Nothing to undo: a reset follows, and the next probe() frees the memory */
++SEC("struct_ops.s")
++int BPF_PROG(igb_remove, struct bpf_nic *nic)
++{
++	return 0;
++}
++
++static int igb_open_queue(struct bpf_nic *nic, u32 n)
++{
++	struct igb_queue __arena *q = &queues[n];
++	int err;
++
++	q->tx_next = 0;
++	q->frames_sent = 0;
++	q->frames_done = 0;
++	bpf_nic_write32(nic, E1000_TDBAL(n), dma_addr(q->tx_ring));
++	bpf_nic_write32(nic, E1000_TDBAH(n), dma_addr(q->tx_ring) >> 32);
++	bpf_nic_write32(nic, E1000_TDLEN(n), IGB_TX_RING * sizeof(*q->tx_ring));
++	bpf_nic_write32(nic, E1000_TXDCTL(n), E1000_TXDCTL_QUEUE_ENABLE);
++
++	q->rx_next = 0;
++	for (int i = 0; i < IGB_RX_RING; i++) {
++		q->rx_ring[i].lo = dma_addr(rx_buf_post(&q->rx_bufs[i]));
++		q->rx_ring[i].hi = 0;
++	}
++	bpf_nic_write32(nic, E1000_RDBAL(n), dma_addr(q->rx_ring));
++	bpf_nic_write32(nic, E1000_RDBAH(n), dma_addr(q->rx_ring) >> 32);
++	bpf_nic_write32(nic, E1000_RDLEN(n), IGB_RX_RING * sizeof(*q->rx_ring));
++	bpf_nic_write32(nic, E1000_SRRCTL(n),
++			IGB_RX_BUF >> E1000_SRRCTL_BSIZEPKT_SHIFT |
++			E1000_SRRCTL_DESCTYPE_ADV_ONEBUF |
++			E1000_SRRCTL_DROP_EN);
++	bpf_nic_write32(nic, E1000_RXDCTL(n), E1000_RXDCTL_QUEUE_ENABLE);
++	err = igb_wait(nic, E1000_RXDCTL(n), E1000_RXDCTL_QUEUE_ENABLE,
++		       E1000_RXDCTL_QUEUE_ENABLE);
++	if (err)
++		return err;
++	bpf_nic_write32(nic, E1000_RDT(n), IGB_RX_RING - 1);
++
++	/* The vector of the rx queue is in byte 0, that of tx in byte 1 */
++	bpf_nic_write32(nic, E1000_IVAR0 + 4 * n,
++			((n + 1) | E1000_IVAR_VALID) * 0x101);
++	bpf_nic_write32(nic, E1000_EITR(n + 1), IGB_20K_ITR);
++	return 0;
++}
++
++static void igb_setup_rss(struct bpf_nic *nic)
++{
++	u32 reta = 0;
++
++	for (int i = 0; i < IGB_RSS_KEY_SIZE / 4; i++)
++		bpf_nic_write32(nic, E1000_RSSRK(i), bpf_get_prandom_u32());
++
++	/* Four entries in a register */
++	for (int i = 0; i < IGB_RETA_SIZE; i++) {
++		reta = reta >> 8 | (i % nr_queues) << 24;
++		if (i % 4 == 3)
++			bpf_nic_write32(nic, E1000_RETA(i / 4), reta);
++	}
++
++	/* The hash takes the place of the raw checksum in the descriptor */
++	igb_modify(nic, E1000_RXCSUM, 0, E1000_RXCSUM_PCSD);
++	bpf_nic_write32(nic, E1000_MRQC, E1000_MRQC_ENABLE_RSS_MQ |
++			E1000_MRQC_RSS_FIELD_IPV4 |
++			E1000_MRQC_RSS_FIELD_IPV4_TCP |
++			E1000_MRQC_RSS_FIELD_IPV6 |
++			E1000_MRQC_RSS_FIELD_IPV6_TCP);
++}
++
++SEC("struct_ops.s")
++int BPF_PROG(igb_open, struct bpf_nic *nic)
++{
++	int err;
++
++	igb_modify(nic, E1000_CTRL_EXT, 0, E1000_CTRL_EXT_DRV_LOAD);
++	/* An erratum: the device must not parse IPv6 extension headers */
++	igb_modify(nic, E1000_RFCTL, 0, E1000_RFCTL_IPV6_EX_DIS);
++	igb_setup_rss(nic);
++
++	/* A reset enables queue 0. Disable it until its rings are set up. */
++	bpf_nic_write32(nic, E1000_TXDCTL(0), 0);
++	bpf_nic_write32(nic, E1000_RXDCTL(0), 0);
++	igb_modify(nic, E1000_TCTL, 0, E1000_TCTL_EN | E1000_TCTL_PSP);
++	bpf_nic_write32(nic, E1000_RCTL, E1000_RCTL_EN | E1000_RCTL_BAM |
++			E1000_RCTL_MPE | E1000_RCTL_LPE | E1000_RCTL_SECRC);
++
++	/* MSI-X mode first, or the settings of the vectors do not stick */
++	bpf_nic_write32(nic, E1000_GPIE, E1000_GPIE_MSIX_MODE | E1000_GPIE_PBA |
++			E1000_GPIE_EIAME | E1000_GPIE_NSICR);
++	bpf_nic_write32(nic, E1000_IVAR_MISC, E1000_IVAR_VALID << 8);
++	bpf_nic_write32(nic, E1000_EIAC, BIT(nr_queues + 1) - 1);
++	bpf_nic_write32(nic, E1000_EIAM, BIT(nr_queues + 1) - 1);
++	bpf_nic_write32(nic, E1000_IMS, E1000_IMS_LSC | E1000_IMS_DRSTA);
++
++	for (u32 i = 0; i < nr_queues; i++) {
++		err = igb_open_queue(nic, i);
++		if (err)
++			return err;
++	}
++	return igb_start_phy(nic);
++}
++
++SEC("struct_ops.s")
++int BPF_PROG(igb_close, struct bpf_nic *nic)
++{
++	return igb_reset(nic);
++}
++
++/* All multicast frames are received, the stack filters them */
++SEC("struct_ops.s")
++int BPF_PROG(igb_configure, struct bpf_nic *nic,
++	     const struct bpf_nic_config *cfg)
++{
++	u32 max_frame = ETH_HLEN + 8 + cfg->mtu + ETH_FCS_LEN;	/* two tags */
++	u64 addr = bpf_cpu_to_be64(cfg->addr << 16);
++
++	bpf_nic_write32(nic, E1000_RAL(0), addr);
++	bpf_nic_read32(nic, E1000_STATUS);	/* keep the writes apart */
++	bpf_nic_write32(nic, E1000_RAH(0),
++			addr >> 32 | E1000_RAH_AV | E1000_RAH_POOL_1);
++
++	igb_modify(nic, E1000_RCTL, E1000_RCTL_UPE,
++		   cfg->promisc ? E1000_RCTL_UPE : 0);
++	bpf_nic_write32(nic, E1000_RLPML, max_frame);
++	return 0;
++}
++
++SEC("struct_ops.s")
++int BPF_PROG(igb_service, struct bpf_nic *nic)
++{
++	u32 status, speed = 10;
++
++	/* The other port has reset the device, or the device is gone */
++	if (bpf_nic_read32(nic, E1000_ICR) & E1000_ICR_DRSTA)
++		return -ENETRESET;
++
++	status = bpf_nic_read32(nic, E1000_STATUS);
++	if (status & E1000_STATUS_SPEED_1000)
++		speed = 1000;
++	else if (status & E1000_STATUS_SPEED_100)
++		speed = 100;
++	bpf_nic_set_link(nic, status & E1000_STATUS_LU, speed);
++	bpf_nic_rx_missed(nic, bpf_nic_read32(nic, E1000_MPC));
++
++	/* Unmask vector 0, whose interrupt runs service() */
++	bpf_nic_write32(nic, E1000_EIMS, BIT(0));
++	return 0;
++}
++
++SEC(".struct_ops.link")
++struct bpf_nic_ops driver = {
++	.device		= "none",	/* the loader sets it */
++	.probe		= (void *)igb_probe,
++	.remove		= (void *)igb_remove,
++	.open		= (void *)igb_open,
++	.close		= (void *)igb_close,
++	.configure	= (void *)igb_configure,
++	.service	= (void *)igb_service,
++	.xmit		= (void *)igb_xmit,
++	.tx_flush	= (void *)igb_tx_flush,
++	.poll		= (void *)igb_poll,
++	.irq_enable	= (void *)igb_irq_enable,
++};
