@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.2
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.1
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796666717;
-	b=anSYLkD2jYebRzmSTjRAqrXBjytJo2sJcF/QTOSfNUZJCM88xqle3cA4Y3uCNwRvNJea
-	 s6uYJGJVIMunIQEYg154a8oIjxQf6rCdx5ljLpVS4Sg63WMO9NQYNKXnmbFoJhV6Ynri3
-	 z8gyy9ntM+jUSoU9qNj2gKkWs/T2TD+Jcd7lWYgiqS/rvGumhNz9S7fMxIZHq9+M3dVO9
-	 iXHFOAnifCxIr+8XfHNGZIjbTCdYxSMfvU+gh7Mnw1pzKoGBJ5q6cNKjJUZBHXKiArjKe
-	 A2KVfEeD4KcgGZ3MkzWN0vyWr1qlhBiJk/T/SHYLIRGD8SPro9Pr0dD8yiouyLl3cUw==
+	t=1796666729;
+	b=zK6g0H/0iIN2c3iQPSLpFXQOgofPFxoeE+w8FNhtlU3+rs8M3adFFYmvI5SiAcb68gzN
+	 Ewe+0k8ce451+rB0jBMvTHbonOEcf0JnEC5DbfXdirgxu9kbsjMiodbc4138gnH/KqmfV
+	 mJDSBZZKJZQ0gnLix68VlzXtMEjXoM7VfHrlUx2XFesidmq4ADXMCcgPF6ngv136HUl+O
+	 BsvCZQTE1U3lRuUhQt7ZdFy97i2tpm5COSIAov8SECVTlVUdiNjCnbjWxltgXtca9HGJN
+	 pEecF5tUeCfbPrxNXOVJEu7Bw8/ezSz2GrPdXkwRu3c6uNRGxxolvLXV9UmYdXWdMLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666717;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666729;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,72 +26,72 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lpFQJLytSbAxMSRfVEa2HeTKbQeeYVdBk0vP49MN0Wk=;
-	b=qYRyYjDlfX6CJO5QDNtDJLakLYbs/tH9C8APhOsxjg6x4R24rOxFh4aRWtIxTd17KNZ9
-	 X6jubZ7fKSibpQCgf5sAmqzfjEq/GOSqqBMtz7wwTuVlHLPoG5Gdq1DorXydfvzJKkUjo
-	 H7jDcYk30fWbu+Mm7iFwUS4HMYjoKwVyHGz6vh0Vp1FzTKc+COZuDvStJ86GzRommNtX2
-	 5iYHjzGmpG2oa8FYvFZhVXk0b7yd7Vkrb3cXZb15JWKX0MjJ5pXLU7LY2lj9KNq0x5juO
-	 W7Z7MP2DM8hWDHmPSkeW6O78HSmCoOuH0RZx3XZwpBgY1uIesOyF2qiuZyY/L++WkBQ==
+	bh=iSrlLKRiPICw7QsYIgs7wGTFmJJbpeEDPWbYovXMVOM=;
+	b=hXaPwvuyFafmwIMKOyBKj7Gpp24rDVA7SqhbZyQaCgcad7jJfbr4iQhIE8THexBaym0g
+	 LasVZ2BzGdtsoqNp6Oxv7BLKqCFB40ujCkOkRrnbjESlAmBdf50SlFbJ7AucmW+DWV8H7
+	 WtSDRVUTpkm6+rBn6DQ4cyWIrb49jKCHiADXBYLSpT5v6KzN5ilHuCpHm4GF/1PGwVnUg
+	 +JOHDnEYkWLDM73lNirAz+GGReR7R0xTxhSYnWr7PbA0kI1BuJJOrdWUi8eu6hiJkZXWl
+	 I6bSmURTS3HjYnX9xUjnAFT62UGUu/pjdOFJ/MGGqY4eiREZA0BEwcBB1bO/saAOYnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Stwj1ISU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.2
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012002.outbound.protection.outlook.com [52.101.53.2])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gC6FcSZx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.1
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013001.outbound.protection.outlook.com [40.93.201.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E480D606A336;
-	Mon,  7 Dec 2026 18:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E480D606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DAC606A31D;
+	Mon,  7 Dec 2026 18:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32DAC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Stwj1ISU
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gC6FcSZx
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=h4EE77C8SOIEIfOfAK1xTB9LBSIkg2OeVpzpLAsYOID8pl8Q36J/2oZQ9B1vUWVmE6rYf59W0SsuZMx8GnJtvPG18FweED2aDeVbk8juz5B77jnayXSVzW0GMlayAzpg+lEbKAOPmITpPeg/otXDKltEh3XAk6bAbUK22sV0vUl1Buao0Gt25IRpKXJt2Et+ZDYgjnJJXmMNrV1KKjFiYSh5ExuntT5zu1sNgyCgQ/ExWPqh+ELG20sww3ZtxneR0oP0pU4Fu/ogqxWFDDXgpSLsHndCoYbweAT0OUuwLu6Zn8o/veiyn6RzdBU4h+LIXpdKqWWaX7tdf3MfohaPtg==
+ b=oM8fTYNBhEL+NRt/vVhE0Py3yOh7HXPI1gMhIDsO0QivGnmJ+uIiZ0KF2NrLT+vNBZEEynV900zAx4K6tvD76PQsYXZEyoJ6moiM8+fgEky+NdxCJPpkdWGOP17cMPemleyTSDnCVoNm1oPK8XjBn54nlAdSHlT/gvWbp8CjfkyQe71QhTYYSp8o752+8mqPs6NFXTGdEyEpiRHFNsIojqWRJ22M8bH4fi0qSAjv1eFqR/ybE4YO01dvHYTCLuC03fW6mlXhrypg7bcFejbAII06OCU2vdW5A20jIlqjAGp8ubrSKovSSS89TfMrBCbRrmy9omwjJymARt38LhhYyA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lpFQJLytSbAxMSRfVEa2HeTKbQeeYVdBk0vP49MN0Wk=;
- b=klRqW0zjy36ZLVmw7+9x50BkX3qSStOF/EC01XrHLGCBMqSjFzf5IR2CGHipaBwzjHGNP06UGppMtPo3/BrF2BxZa+4rg9C6ifeJnxoJeyEAGRPDdzJ7ab7th2y/1XqM6veuGm5cX9naPK2dcwCWntjLtgbA7e9heIVP2I9yPpRlP8ZDpMVAt4ArE8zi8Fodb5zmMeJ72/9mor9yWJMDzYp991VGh3WDt8nA9SWcQ4DD4u9PVQQxIGOegYU4U/+/jUsSYmyxM3r229FO32l4BJxJ0MoYRtyswB7oBfiGt5lOc9gUcsMK9Lj2itipNw9OBWChMW8tb1JJo4QwckPtNw==
+ bh=iSrlLKRiPICw7QsYIgs7wGTFmJJbpeEDPWbYovXMVOM=;
+ b=cYFYJNhk07A0yf+eAOZvOsJD2ae6yW3l84XC7NFPuQyhQzyzQCRP4yYR4AHU1MkRiv3iKXjEW9tblBqvMNhrxs8f42U6T33PYS6RNXTPpClzCtRtSvEF1Y0WhTsX9RLwX1MgMgahvp9i0Vgutdhqsn8Y4kpYOF5IgbV3iZYHTfYkwY+GmMwgH0/YzzWwK5fxYs/yaR3GpoC98mEuC1Mfghf6bR6rB67APWwwGS7O78ZeoOv5uu1pxw3pNNmfoxadeEqWoSZggMvcMaYB0FsxyQbWNkuqJ6vIL2AThuxTiv+xD3xfCWrJhl70Bwa82TWPbDTC4Ff/kEwxXWkC+qYQnQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lpFQJLytSbAxMSRfVEa2HeTKbQeeYVdBk0vP49MN0Wk=;
- b=Stwj1ISUit+gPuvhy6rGB0Ii1QpijGvVUKtFWB802bCD/WgcD2ynwKwi8ogYVqvqtptQc0M/NnkSL0SakL0ydfeiFFAIzx/cfHxChOa/mXBNUmK73Al9Xh15DGzobGX1vVJF8Gr+yyl5rtgIZV+MTZrJvtYurzk2bG6fkQHtCPIaYYgpPHF/a6wGggvCSKIjsiZ+YH8ZcLch2/E9swJjnOOR0iXrt+wU8LJmCcFnVxfWTNsLfFXiwHaj6hLf6+h3vmzYMjtGbiUxEFVo8AzTwqGd/uWR9vvQt6sYPHkGlVMXFjUoLEz5Tl6xcnPilKUZlGgF3LC+GK+Ih/5Pc0ZFMw==
-Received: from PH7P222CA0008.NAMP222.PROD.OUTLOOK.COM (2603:10b6:510:33a::35)
- by DSVPR12MB803185.namprd12.prod.outlook.com (2603:10b6:8:3ea::7) with
+ bh=iSrlLKRiPICw7QsYIgs7wGTFmJJbpeEDPWbYovXMVOM=;
+ b=gC6FcSZxbHtKrK9QauU9O8lAH4KICNJPgryIMskEsu/MMDrzl6ke8oRVMUb4XY0tVNiw8BeO5l50RTnTjkbNaB03DRM/I+VV1ge3F4OmEngvVRep1H6/tXe4V030jEvA/DW1eC6Fn501p2r//pTxDST6t5kzR5zaC474l+zBnA9b6gMWj2+0S/Gn8v/5Vmc6gBwn7TD74INAB50nfFmmIaJC0a+0JqI7yFfh3rZqML1wCEjj2wTj3LDKi9FZAsTslh4sTgNrFSggT8wIXQ0MXZaiQB0ZgZjd/R43SbcE7ChmhYZ1duPsTPvB9vx0B5yjbFbLyAP08AZp1pCd6MxmPQ==
+Received: from MW4PR03CA0199.namprd03.prod.outlook.com (2603:10b6:303:b8::24)
+ by MW4PR12MB7262.namprd12.prod.outlook.com (2603:10b6:303:228::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 18:05:07 +0000
-Received: from SJ5PEPF000001E9.namprd05.prod.outlook.com
- (2603:10b6:510:33a:cafe::47) by PH7P222CA0008.outlook.office365.com
- (2603:10b6:510:33a::35) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 18:05:14 +0000
+Received: from SJ1PEPF000037B4.namprd05.prod.outlook.com
+ (2603:10b6:303:b8:cafe::46) by MW4PR03CA0199.outlook.office365.com
+ (2603:10b6:303:b8::24) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 18:05:06 +0000
+ Dec 2026 18:05:14 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- SJ5PEPF000001E9.mail.protection.outlook.com (10.167.242.197) with Microsoft
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ SJ1PEPF000037B4.mail.protection.outlook.com (10.167.244.196) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 18:05:05 +0000
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 18:05:13 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 10:04:34 -0800
+ 2026 10:04:48 -0800
 Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 10:04:20 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 10:04:34 -0800
 From: Alok Kumar <alkumar@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
 	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
@@ -111,9 +111,9 @@ CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
 	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
 	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
 	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v7 12/34] gpu: nova-core: mm: add VramRegion
-Date: Mon, 7 Dec 2026 23:30:51 +0530
-Message-ID: <749c9e649d193ab786627c3cc1ae6d0de4c1295f.1796642647.git.alkumar@nvidia.com>
+Subject: [PATCH v7 13/34] gpu: nova-core: mm: add BarMapping
+Date: Mon, 7 Dec 2026 23:30:52 +0530
+Message-ID: <09cf888237fe98b092e1fe690f588fcc315afd4b.1796642647.git.alkumar@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796642647.git.alkumar@nvidia.com>
 References: <cover.1796642647.git.alkumar@nvidia.com>
@@ -132,46 +132,46 @@ X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001E9:EE_|DSVPR12MB803185:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0d4f7e26-3af2-479a-a93a-08df548c9f9f
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B4:EE_|MW4PR12MB7262:EE_
+X-MS-Office365-Filtering-Correlation-Id: a125e21d-69ed-458c-a9d5-08df548ca459
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|376014|7416014|23010399003|18002099003|22082099003|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021135927099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|7416014|82310400026|18002099003|22082099003|10067099003|261021135927099003|261021123027099003|56012099006|261028144727099003|261022075727099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	BimgPOenJLKKUFk4yQdKzHL/fYgJ5GNWeI/DhCFzm0mnDWSUjSlFuKhQROOmGlKLGtnnJPMcPlgjrP0+AysNz6xKUc817P5y7z9RmUJpE4R9N6dgRzU0xdtYK0c7UJActGyTMhxiqjHnAamWCJFQq0WoJRIjnfU8Sk6dVE6sLvhXNVCe8mCOO4CU9NAd2axir3Uatqf3HAzUBQ7oq2H+hY1ieu7tdo3RyRb/xVnqHbdtRYoLz7tyZ9QRdWgPuCpbKVepF4A7I+s0FWCoFpH391XkhH5GpOeQPTgTlNHg08XshjAXVnjF9HPiNQFzvUEGZyIYT2sjV24N4Frk1wwHCZfeCVLuR+eWaxWsYxFCrjNQGTbCGfEnl9r0A/VI3BYdgqjsJw+ghxFfSwtM8rLb5viYcS2w6CZc7CCnC2lINN4Q4s85gRc00gZUH4KoXSQDLy02VFJPXEC0sL07ZGxYNsbKqDsOi+xkxWShOZ28eGZIFz3SbRufCNMmohp+ffjOxYohynH+2IfvBnkEy1HXMsLJYL52Q4w8mhHsfFL4nIsbNOzFveA7Q1PZT5h0520qvnr3tDuIKV1S15kn0ilvrnfEmtzyqA33bR0QZdJhIu7Tdss4HAj2CSuIsZv7s8oKClL3eTTA9Qihyw4p1gllIOgkzUM83BANYfKrmOMHNExjoUq6dPAs219Y4Btrt1QYZJh7DHgA+b2HNe4iKEvQzg==
+	eQjiMm2r7FLrO36WBKEzh+8qDht4OZl0nFmGYbui3cCsbjwphIRo7/Sh36AuC3c5jFvX6VXZHuHr/4d4mgGdF9e43aU0m+qqimaw5wkOCrTZJf5wrcmGYJ9i2KRBPW0kRRBjp9C+UiBYDv3gTm4Tnbx6z3DlFvJns8ABmibUoQipwmEQZXJPJ+N7+sBetDNVVNd/CI9iEOzATAEqxaFAsDnlTpyq+8p1H7IFN4LVsdjq144Fh4tS5+ow/sBZKclj/r3HGTO010H6PhPNucR5d1TjT3R6LkFzulidYdpHUcM8ktpMVzB7xWvOPqxGQX7Wzfbo/uyJW0+YiQs1qc39UXdWo2KE03D2IT+Zm+wS9Y32L8jkBGW3zXZE8nyP1GC889yi4AkDZLZIZrfcI5JcKuARMbagVtUkDZrDqai5aVA2oBZr8LtljuE5A3DQByJfSrpQmM17PkUPT/P6vlnQZ88KgAcloHAzF4SD7WnK+Yh0b6zcwJxe3H1HoEgX1y8MHlrYLkNXV/acMocHBRH8zxkYc2q8R2IMC8dss1nq/ArsX1arDdQuna56YgwiUsgLgHpJlazuVNuqQm47ZJAlb8txhx16QF5XK87ue3bR6HT4RA6MgthBw9BFRlySwjcIyWgAHi6YNovvSpvClm07pH4BLzNNOoLIZP3WN8Fatx0rAoYuw5RhUL/mZR/xVfy86VBpUOVIkCle2VfLiTzayg==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(7416014)(23010399003)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021135927099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(7416014)(82310400026)(18002099003)(22082099003)(10067099003)(261021135927099003)(261021123027099003)(56012099006)(261028144727099003)(261022075727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	CW7Ja5aKKGtbqkZ56t0dEhsNB2xB/ZedzRgZxUxjGG5k2F/a1k6Exb3iX/8ljrEwnBcWoA89Oi+ZYu0kJ/vIAEBZrz908ILk7t92nwB2N056iewvnZSSWnpJgcDJh6/lqNbrN67rc0b//7BtM3WXOdz86kLtxwzIEy+ASPUlVUmFAbXmapBDe5TRWLKHNIj9UIymZPrOTN3IjduvxN1AUxGAIFcvKlSmGZHRXPg6uN5hSrPGlWQCESBanN7RXSa/m4Wt2+L93YS0G0mH9OAR2j12FF2IVruXNIllWXde+77Cpg0ubS7k53GPO1pRXanDb/M+BcVEO954+DvLQCGHgG0ZxSl7Qo2lqFlRmNE+QWXuM+s4NqWLOw54Eioe2RGCgYHgchEP/zUICNrGfh/pBw3GQZENw5Icwh8Wne+WpvE6fO2oxrZHayXL+UZqfI+r
+	fFp/OzqJvr7cEYMJvl1s8bM3hmpSooMIziWy5eYMCFNBygJFwZNdwzsgFOe6BtVEzSgm976XCvC5PgpJ9871UcLbJlgNlPIYkJDxehnzdIr+ZTwv+XW9rPPMUzNzkZGm09/fAPVSRdf3JKwCO6xw9yT7eGDxOJ6w14XP6OgpadwhWNMOo9mqb1FUl/B49urHjYG7P5Ivft9EZ9loEMUSVtlDMjTaqsBFXfu7bvtnx7+ldDhivA9pbemXC+UiE0bZ4Tv7VGLomOK+ZWXlKcNEcdQmjSJy1+dMxRT0/QlXT3s8KPGAxOnt+R8ywhwoqsdRLQzTDfKVgwYvoeTnx49WDmtnS3mbk7z1x4a008T5VRJrHcP347mwBsxrz0XcgqyzElQ0J9AHOVxyUKifsbqZR/NIkwn5GkhEkNl0QV+NZLvrEHsDBgQarmS7M6X7xFpr
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:05:05.9837
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:05:13.9108
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0d4f7e26-3af2-479a-a93a-08df548c9f9f
+X-MS-Exchange-CrossTenant-Network-Message-Id: a125e21d-69ed-458c-a9d5-08df548ca459
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001E9.namprd05.prod.outlook.com
+	SJ1PEPF000037B4.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB803185
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7262
 
 From: Zhi Wang <zhiw@nvidia.com>
 
-BAR mappings do not necessarily cover an entire VRAM block. A region
-view lets a mapping select a byte range within an existing allocation.
+vGPU communication buffers need CPU access to regions within their
+VramBlocks. Add BarMapping to map these regions through BAR1.
 
-For vGPU, communication buffers occupy only part of the management heap
-and need a BAR mapping of that range.
+Store a VramRegion view that borrows its backing allocation, and carry
+that borrow through the mapping's lifetime. Borrow BarUser and the MM
+mutex for mapping operations, and unmap on drop using the retained MM
+dependency. The mapping does not acquire shared ownership of VramBlock.
 
-Add VramRegion as a bounds-checked view that borrows its backing
-VramBlock. Carry the backing borrow through subregions so Rust prevents
-these views from outliving the allocation. Creating or cloning a view
-does not acquire shared ownership of the reservation.
-
-The owner remains responsible for ending device accesses before dropping
-the backing allocation.
+Provide an explicit unmap operation so owners can observe errors before
+releasing resources. Keep the mapping and borrowed region on failure,
+remember the first error and reject subsequent accesses. Owners must
+retain failed mappings and their backing allocation until device teardown;
+drop does not retry an unmap that already failed.
 
 Cc: Alistair Popple <apopple@nvidia.com>
 Signed-off-by: Zhi Wang <zhiw@nvidia.com>
@@ -179,78 +179,141 @@ Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/gpu/nova-core/mm/vram.rs | 56 ++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
+ drivers/gpu/nova-core/mm/bar_user.rs | 109 ++++++++++++++++++++++++++-
+ 1 file changed, 108 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/vram.rs
-index 70d2eea21817..45b3b323cc62 100644
---- a/drivers/gpu/nova-core/mm/vram.rs
-+++ b/drivers/gpu/nova-core/mm/vram.rs
-@@ -19,6 +19,21 @@
+diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
+index d87a887ce0c4..8f665fb674e1 100644
+--- a/drivers/gpu/nova-core/mm/bar_user.rs
++++ b/drivers/gpu/nova-core/mm/bar_user.rs
+@@ -10,8 +10,10 @@
+         Mmio, //
+     },
+     new_mutex,
++    num::casts::FromSafeCast,
+     prelude::*,
+-    sync::Mutex, //
++    sync::Mutex,
++    types::ScopeGuard, //
+ };
  
- use super::PAGE_SIZE;
- 
-+/// Rebases the nonempty range `rel`, relative to the start of `base`, onto `base`.
-+///
-+/// Returns `EINVAL` if `rel` is empty or does not fit within `base`.
-+fn rebase(base: &Range<u64>, rel: Range<u64>) -> Result<Range<u64>> {
-+    let start = base.start.checked_add(rel.start).ok_or(EINVAL)?;
-+    let end = base.start.checked_add(rel.end).ok_or(EINVAL)?;
-+
-+    // Check that the rebased range on not empty and fits within `base`.
-+    if start >= end || end > base.end {
-+        return Err(EINVAL);
-+    }
-+
-+    Ok(start..end)
-+}
-+
- /// A physically contiguous VRAM allocation.
- ///
- /// # Invariants
-@@ -79,4 +94,45 @@ pub(crate) fn new(
-     pub(crate) const fn range(&self) -> &Range<u64> {
-         &self.range
+ use crate::{
+@@ -22,6 +24,7 @@
+             MappedRange,
+             Vmm, //
+         },
++        vram::VramRegion,
+         GpuMm,
+         Pfn,
+         Vfn,
+@@ -171,6 +174,110 @@ fn drop(&mut self) {
      }
-+
-+    /// Creates a byte range relative to this allocation, borrowing its backing storage.
-+    pub(crate) fn region(&self, range: Range<u64>) -> Result<VramRegion<'_>> {
-+        Ok(VramRegion {
-+            backing: self,
-+            // INVARIANT: `rebase` returns a nonempty range.
-+            range: rebase(&self.range, range)?,
-+        })
-+    }
-+}
-+
-+/// A byte range borrowing its backing VRAM allocation.
-+///
-+/// # Invariants
-+///
-+/// `range.start < range.end`, and `range` lies within the range of `backing`.
-+#[derive(Clone)]
-+pub(crate) struct VramRegion<'a> {
-+    backing: &'a VramBlock,
-+    range: Range<u64>,
-+}
-+
-+impl VramRegion<'_> {
-+    /// Returns the range covered by this region.
-+    pub(crate) const fn range(&self) -> &Range<u64> {
-+        &self.range
-+    }
-+
-+    /// Returns the length of this region in bytes.
-+    pub(crate) const fn len(&self) -> u64 {
-+        self.range.end - self.range.start
-+    }
-+
-+    /// Creates a nonempty subregion relative to this view's start.
-+    pub(crate) fn subregion(&self, range: Range<u64>) -> Result<Self> {
-+        Ok(Self {
-+            backing: self.backing,
-+            // INVARIANT: `rebase` returns a nonempty range.
-+            range: rebase(&self.range, range)?,
-+        })
-+    }
  }
+ 
++/// Resources required to access and tear down one BAR1 mapping.
++struct BarMappingResources<'res, 'reg> {
++    access: BarUserAccess<'res>,
++    mm: &'res Mutex<GpuMm<'res>>,
++    region: VramRegion<'reg>,
++}
++
++/// A live BAR mapping that borrows its backing VRAM allocation.
++///
++/// The resource borrow and the backing allocation's borrow are independent. Dropping a live
++/// mapping attempts to unmap it and may sleep. Use [`Self::unmap`] to handle errors explicitly.
++#[must_use]
++pub(crate) struct BarMapping<'res, 'reg> {
++    inner: ScopeGuard<BarMappingResources<'res, 'reg>, fn(BarMappingResources<'res, 'reg>)>,
++}
++
++/// Resources retained after a failed BAR1 unmap, with no further MMIO access or unmap attempts.
++///
++/// The owner must retain this object, and its backing allocation, until device teardown makes
++/// the stale mapping harmless. Dropping this object does not retry the failed operation.
++#[must_use]
++pub(crate) struct FailedBarUnmap<'res, 'reg> {
++    resources: BarMappingResources<'res, 'reg>,
++    error: Error,
++}
++
++#[expect(dead_code)]
++impl<'reg> FailedBarUnmap<'_, 'reg> {
++    pub(crate) fn error(&self) -> Error {
++        self.error
++    }
++
++    pub(crate) fn region(&self) -> &VramRegion<'reg> {
++        &self.resources.region
++    }
++}
++
++#[expect(dead_code)]
++impl<'res, 'reg> BarMapping<'res, 'reg> {
++    /// Maps `region`, which must start and end on a page boundary.
++    pub(crate) fn new(
++        bar_user: &'res BarUser<'res>,
++        mm: &'res Mutex<GpuMm<'res>>,
++        region: VramRegion<'reg>,
++        writable: bool,
++    ) -> Result<Self> {
++        const U64_PAGE_SIZE: u64 = cv!(PAGE_SIZE);
++
++        let range = region.range();
++        if !range.start.is_multiple_of(U64_PAGE_SIZE) || !range.end.is_multiple_of(U64_PAGE_SIZE) {
++            return Err(EINVAL);
++        }
++
++        let num_pages = usize::try_from(region.len() / U64_PAGE_SIZE).map_err(|_| EOVERFLOW)?;
++        let mut pfns = KVec::with_capacity(num_pages, GFP_KERNEL)?;
++        for page in 0..num_pages {
++            let address = u64::from_safe_cast(page)
++                .checked_mul(U64_PAGE_SIZE)
++                .and_then(|byte_offset| byte_offset.checked_add(range.start))
++                .ok_or(EOVERFLOW)?;
++            pfns.push(Pfn::from(VramAddress::from_raw(address)), GFP_KERNEL)?;
++        }
++
++        let access = bar_user.map(&mut mm.lock(), &pfns, writable)?;
++
++        Ok(Self {
++            inner: ScopeGuard::new_with_data(
++                BarMappingResources { access, mm, region },
++                Self::unmap_on_drop,
++            ),
++        })
++    }
++
++    pub(crate) fn region(&self) -> &VramRegion<'reg> {
++        &self.inner.region
++    }
++
++    /// Returns a typed MMIO view of a `T` located at the start of the mapped region.
++    ///
++    /// Returns an error if a `T` does not fit within the region or is not properly aligned.
++    pub(crate) fn view<T>(&self) -> Result<Mmio<'_, T>> {
++        // The mapping covers exactly the region, so this also checks that the `T` fits within it.
++        self.inner.access.view(0)
++    }
++
++    /// Consumes the live mapping, returning its region only after unmapping succeeds.
++    ///
++    /// On failure the returned object retains the resources, prohibits further MMIO access,
++    /// and prevents automatic cleanup from retrying the operation.
++    pub(crate) fn unmap(self) -> Result<VramRegion<'reg>, FailedBarUnmap<'res, 'reg>> {
++        let mut resources = self.inner.dismiss();
++        match resources.access.unmap(&mut resources.mm.lock()) {
++            Ok(()) => Ok(resources.region),
++            Err(error) => Err(FailedBarUnmap { resources, error }),
++        }
++    }
++
++    fn unmap_on_drop(mut resources: BarMappingResources<'res, 'reg>) {
++        if let Err(error) = resources.access.unmap(&mut resources.mm.lock()) {
++            kernel::pr_err!("failed to unmap BAR1 region: {:?}\n", error);
++        }
++    }
++}
++
+ /// Run MM subsystem self-tests during probe.
+ ///
+ /// Tests page table infrastructure and `BAR1` MMIO access using the `BAR1`
