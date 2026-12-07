@@ -1,103 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796657567;
-	b=PzmJNHUkTR3sVPyKlr6QU58pMJW+QT4f+4dYrEAAFz6Xzy5dcOH4qGiZxcZlDMvQ4TvY
-	 BwEcYzmt6tX2DKTumYxL4ef+ZteqdcbAP/DK4i91a0R6lgBBUJdD6qV/33rSH1zvC0+US
-	 /Qffr3zfBAGua7yU0SFrlHw/zzipsmf/ENc9o4Vi4nMp90zSu+wpI+r8qlZcWEmjxy0UB
-	 wJ961CG/vvsgnxHnlZWGpnPG9+0pxvwsjzxcFVXfAZsenwF5G0B46SDG3RPGMmDUVuUAG
-	 gU1zxMh1zX4Qr9Y+x1HQpB+/1oPKI+k8cp9m2fpx2e37ElQdfPszomDjVfiYlwZLoRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657567;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hat0zR6byxVj8IDjnQeA4zF0JoL7+blYhSC1wHumSZY=;
-	b=uf09aDiRHjF+mFkh5LxFh1gykQz3BOOmVkqb5UcfYzvNPs7oao5bvbNzGMG4lH+1X3sp
-	 NrJ8leLW5FUUYUDtCHX64wyZE3C284WZq0mRgchc/JUHJDxWpFElRLCjNSNmTTZLyGkSz
-	 y1xUNXwGl9uohx36w7SyR3OWIMTqazRATh9nL5K0H+GjuGIb7tpmjjSOlI64KQsnKHNzd
-	 AuTwg9gBUkoGTHjDDcGwQmJm46DTLsfe14zv5Jum8f6luP6HzMSDhxc6RiBnVcz48TXxf
-	 Feef92GXW3KhrbYzGI7D6k3/bwylWn48I/pu+CTyR/p7LF6Jos4ZgkUkQmVCZiZGgGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tyUMJ9M9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.28
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010028.outbound.protection.outlook.com [52.101.84.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657607;
+	b=U2Q9g5LH4U910Bx3l5V8OcZLCGz2VSziNZjVOlTEPrZLVMYZx02AwPi6rgWaTnlAmXJ5
+	 1ECtH79uvmTxAqVyeSE+zzdKak2t0aQLZ0CgwB7G2Tjjub/RC+oij5yFR3iz7+X2cW/SJ
+	 bvDYaOh2nzpD2gGeuT79NJGnloQwOWpy6L3XwMILfNlRs3FDiCk2vJ+0KWCu8kgw/6Nf8
+	 80nJMWLD8FwX10i90SvSylFiRNlRaIRDR6c4e7SBXkHVjTqUDNLZnrSVyywRdt4fkSwTZ
+	 eJ7u7tsmOjS/OB3JBqBuCToy8QP6aPM4w+Ae0XZS49bRUY8CR2sOXlTvzZ9f+qE/fOw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657607;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=rKI+dkfgEw89BGPxcsmkwI3t8yXrBPXrHZEqYkw+SEI=;
+	b=YOq7ckFt6aqsY91tkG6lzuMgjtmOinO97zPep699gyFps/DikXsEQhk/0I+ta7xP/TvB
+	 s/BXOkgHJcjfOSjwPJMTe6PBIa76GOJ8s5JTfx1yLOSrKnvHEZa5Fi90mfnVElmpa7PLi
+	 iOMLwsOTYcsCfNXEHF6tJ9Elve6YErQS5xq97DRvedmITux7h39TrjfYu57Eq++qbLND4
+	 UYua0g5d0To0BzoFRpdgQW5udhRPUp+6IY8+YzjlTv/QJNJtEUYRsGpfc46zvNlA8IP8c
+	 B1yDgTWd6xKhH5ZpOv7L6/IbYz6Z3jHGMbqoxPU6f0nkU8+CMneTHPg+0LaSGuqCB+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko7Xb3oC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B828E606A680;
-	Mon,  7 Dec 2026 15:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B828E606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AEB606A684;
+	Mon,  7 Dec 2026 15:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tyUMJ9M9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ndf0428RDN9va7LFZ6HC1p1x4/Cx294Exrl5jfcbsz183a2+1G3dGfT+CEjI9z6KRJ/xWd6D4DXxEDrVHRvbHbCW2OrAjTHLKT77R0ppsY4VYsjuogcHH+X5oWqlgrjiQw4obKqOsToxP6CWmMMiNeq4X0mDTZQ9iaBuu3MTYEJIAbKATJEJxJ5fDjvyKAdKVVWNitnjHsB1n/obRKNxvfoyNjatVf+6YzEBr598890BEW7zTAnzVcY8c33AHkHzo5SwBSWJtkkNlHCKCVjgzBZYIhU8lRI7TVMy16Ez3Z8ZwFWepkomvLy9ZDHSUCdlKBOfagg1rMDV/Csshvpk1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hat0zR6byxVj8IDjnQeA4zF0JoL7+blYhSC1wHumSZY=;
- b=o5/j0h7S3IVi6cAPbWgjP0IthTyMAvFUR+92bHhsie9J3tXwBwJUeOY4nVwgWu5sKqteQMov0VpSiwdM+WbkCkHlWjrYb7ngGxm0J/7BfSng6DwP0BtpZX0jJyt3jCvyMgmphtKKjHJB5zyl6EhuS9flYIRK+40E1uuBUq0qAkdiU8iDCL4W4mzPwQBz4R2pAlvlnmrz3+ZWgMt20b96IsCdy3DnF6zCQfrav/FKSHzrfw4fmEDcTM8GxC+dMm+ZWX1AXwuHSVXDtQsUyhuwdZisZLEGdrzFZuOxjIBGcvTWNayU+CNrrR6GnM6hl/0Yqx7UxOw8zsgupmdye5qLkw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hat0zR6byxVj8IDjnQeA4zF0JoL7+blYhSC1wHumSZY=;
- b=tyUMJ9M99/qVqQBC31zW3d9nC/tjnErYfHAKiuD8LG/lyndL9wExScVaXPjwyTCuWj81zPcegxsSNucWV0M55vROep9t22+czR6Nrx/nIFcTErd3YhA6HNThVJlMVTKVFM1sLUONWLhkfWs6ehdXaLJK652c97Rzhx3Zcpil5OzhTDCub/lzGl2FALJTsF3KxYB6JUMAww60f578kn0bvt/zGgGtRAcwT6rKNgpTGE3Gf5ZxvTpIlgb2QW4WPNdkZ061+u7o/fZoo59hScqW2wEkjwdcArvMhr8gl1ayGcan8K4Da0ltEEy84IFFy9Qd5jikSQpChnyad13OhckYUg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV1PR04MB10941.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec
- 2026 15:32:39 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 15:32:39 +0000
-Date: Mon, 7 Dec 2026 09:32:29 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Richard Zhu <hongxing.zhu@nxp.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
-	Rob Herring <robh@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, LnxRevLi@nxp.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/1] PCI: imx6: Add default max link speed to i.MX95
- driver data
-Message-ID: <axbRjc-OFib2RkrX@SMW015318>
-References: <20261207150040.2949859-1-stefan.ghetu@nxp.com>
- <20261207150040.2949859-2-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207150040.2949859-2-stefan.ghetu@nxp.com>
-X-ClientProxiedBy: CPAP307CA0011.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::8)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko7Xb3oC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99CC11F00936;
+	Mon,  7 Dec 2026 15:33:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796657607;
+	bh=rKI+dkfgEw89BGPxcsmkwI3t8yXrBPXrHZEqYkw+SEI=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=ko7Xb3oCmcEBYqoqjCGf2D6SL9XZNKHA+geEWkc6Ucy9/RDnwipwZnD53ax91Giid
+	 h7S+BTn4WM/YUICmEptiHCCYQwp1hDawF7ssPzHg32USMVDCQS8PqRtDuIrFZ5N27g
+	 eSSNxFrH+BuVBa+eiydb7e0zXusQLXvXz0OLU3Aol8Ba48PXUbtfG0Phg6w+2p7byj
+	 GEzLtGeJtdLc6Y25g2zihh2lL9NKYy19v97hbxXt2uJKy5EslRdrVQJZoiCBZ9hVD7
+	 MX9wvBBtd4MaFGapRrdLTUH/1s4HpKuM6eHWJgKDbfvaxiHLg/S1NAVDWXGSnYRLJY
+	 KMs+73+aPjVZQ==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -106,138 +48,121 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB10941:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 18dd7ad6-51a5-44be-9d56-6711d1d54e17
-request-id: b2d3f8a4-ada2-4071-8d58-08df54775369
-X-MS-Office365-Filtering-Correlation-Id: b2d3f8a4-ada2-4071-8d58-08df54775369
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022075727099003|261021123027099003|261026121527099003|261021121427099003|261009223027099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	mi8xZGocT1pYq9bvXtgUOzoBsb8sMdfbx4dUMGLomF0faeebRIkyIHvO1dVpmlYh6l+GS7jNB3/xMSQP8MUoG9l680Zlrw2fp4in+g8OMhKTl/sDP/CzUD+IrMGk6mWetXNFDdmo7N13nU5nakNRoqOxvL431/LbSr/KXxWuUutfr0CMH6k/w3IXhaQaABkwpFmMQX6tbo7Zs6awl7p8Z0sgGhMuNO7DqWfyCLr3YTnS1q2QIWnpqEMt/DG9t50J44QHM4R2mPMVZ2HPlq2qNDCotznKBzMya3orX4dyeyKgb2hLSefytYAoah46SdCBRM2aIBVd8iUjUx+pFn+uJMpLHQXPwEclg4y3ceDNGrgT1nHRcraDn34iVfD3x7IEtmUtGildEz7fdW4NySvSUd0nzilP+voDFOjZor+N+J4qPdzLSS73HEymZRN4DQGPG8rGku2VLaIqEa8VIc2xE/lq+5xECGjtzdcMztC+x7D//QiEBmksgv10by+gVzDfQ1Qb+CY6xw15nDwJMaar7pVw0aNZJPRnFDl6JsrenYC/qs/KHd/eqKxytCwI56xI2GriN1QzJmyKIkN4Gd2Ds9BpjzDYfzcwpscRo8j90+SCmest7yKqFJZa0tuu/UdVjRQtIAjViKi5HsKau5EB7cnQRLspGILpGHGgK+LLOaI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261021123027099003)(261026121527099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?jk1vL81inY0fWCviBnT3VlDjqi53yyYSHAgkv2Ol5eGYG9KITRYTKh3z9dtE?=
- =?us-ascii?Q?XpXj0t572ZtrsSf07WjybhpOKcuv6CBAGl1jOi8pdxxB6bf5BF0RV8YkiABR?=
- =?us-ascii?Q?EqgeVG4X4fOiR2EP17Qm+Bum1tXBebcgdQciew8ombjnlMJzUJ276JI4SZD4?=
- =?us-ascii?Q?R7IAstqv5mUPLqVhls+JmFlqwz5hi5JJLOAahYig2fAcrCxjQE5UcutQCj9a?=
- =?us-ascii?Q?f0ipDfrprYzMc1fyv5TpuYTX8snTBfQq+2P8CnCO1dZCeJZkeXV6Pk6QUCRC?=
- =?us-ascii?Q?MZko5a5F+78X9PknJkShN0hIejQP9uTi5FZI8VyUAw3nHdKuTb5N9I1HOjhU?=
- =?us-ascii?Q?LtqAQc5GfNigOlWm8Eg83WgGUl5Tqyy8mpaQxoziNLASYN9yVBhBXsKDXrq7?=
- =?us-ascii?Q?jSYlCmikAMkjwaFC04iB4kiw+kHhtR5qVTPvehiHYOu+5PrMMsDwW3tqG29B?=
- =?us-ascii?Q?E+K5AjZro/WI4Lc30IPM4MtbRyfN5sF+2WuYeNq3qw7kh2TOUDK8Vyc/JYy3?=
- =?us-ascii?Q?vL8MhvdP1UesouqpCuVrR78ZTkX05B/0SdhAv7QjL6Qjo3lUKh7kS4KM6whU?=
- =?us-ascii?Q?lohwKRl/eBbc2PD4/aNXCC7Mmrw0SOXwugRO/dUsBIYXmUMVd9HNaCohMn6Y?=
- =?us-ascii?Q?MFzTKaZJ1WYo1tXLyu+EpZyf4YfLZtAuawA8PNHjcZYW9wAJf6kK7iqXGO8N?=
- =?us-ascii?Q?0H5InT/vJ6QXXl0iYFRHxiSHJpZnRi9Xe3TOgqM/9Fp61j3dxU1qo9EL4C/H?=
- =?us-ascii?Q?iAamB3hWnL3VDMdCGze5G5wIw8T3raoRnpMDjEqOvFimRO5c4nwnZSzWUPG1?=
- =?us-ascii?Q?BrtmvIP96rCjKiJITA3YqFdk6QABHEE3jWoZEBlFCbCEREn6cqE/s8B7wDsO?=
- =?us-ascii?Q?GAyqin17lbpok9SsTK2QPHuJL3tzEnQAmMHEZmm2EVd/IsJFgrrpePHs39S5?=
- =?us-ascii?Q?LjsorccunFmqGjO9gGvuXzEJyGlMlk7TNFhekyVgipcEw+xMzhGy+AffJbMN?=
- =?us-ascii?Q?8xCWWZIEpLFFh081t5SL6/SOtm4W0cyW6PZkpL4v+J9CpiEVynm0F/sphCwE?=
- =?us-ascii?Q?ds2UYaRsKXBZBjkvbcHg+R3ADXB6+RsHrYQaOwbq3/R2066xjD1JRIDsB5df?=
- =?us-ascii?Q?3YX28i3DM6Bfa/46nxG3Zw3pYW00poK42FCHkSL8jFteeFK0J5ATyl3W2iXH?=
- =?us-ascii?Q?/SkGktwxMfb6CTtaAWzo5PQ+sJb0KlJVv/FzMWpfwj8NbCgXkg7WFKn3Wr8d?=
- =?us-ascii?Q?4Pf77/TXhMJTTKnEe/xii7U+udYaj1N4iiEj0Oub5Lxiw7Aqr12VodIqSrj2?=
- =?us-ascii?Q?pYJZMKzI0mS3bZA0CKPzDZcZGb3jL9/mCXLbGs2vT/YwivoOsL5vu0/kZips?=
- =?us-ascii?Q?W/JYUICfHzcXgyovzsbRbvD3a8eyMzj1qTN8G3FyeJN567dH2qaQ4LZjQywy?=
- =?us-ascii?Q?qYW9p5bklhO3WvBvQJe47Ovb17PHi5OyujXWpjw0JiBXlB8IFrCbsQZ2rv0v?=
- =?us-ascii?Q?p0kl4wmabZtpfqatSyX+ICleZy25I1XTeb0wcHYwekXL+Q3cEwmVkmq7e9Y4?=
- =?us-ascii?Q?aJhSohitiF7cFyN9PqsuIOX3jfd57oHdiyR0XI8FSa1F58CiBdVJrBfbZtYv?=
- =?us-ascii?Q?SEn0J22UkajEF3wn8JOZXaF1G9CZSUvPUSquRkjDOFDWMUKnTUfmCPOBagXN?=
- =?us-ascii?Q?tMDQYE8ZMqq91HCwb2f4MmevcQV1p2vX7NhIrqOxp6mXZMq291Gk9bSJC7jK?=
- =?us-ascii?Q?mnjO1RNSaS0HX6uYC33qXWkLRXxd0yfb+N1sjmZErYrQMGTxet+l?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b2d3f8a4-ada2-4071-8d58-08df54775369
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:32:39.0072
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gbpX5tZokgqeAeeA9bKMRnRaHl6mtd+a0BFdMgo4/juZxLfeB8wch5xhNc/32eSUNjqRgqak3SmEdLE6HQEoUy5OmoBtpfw+gHhScuyqFK1X3JWvxckHNg+ZYGbzJMX1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10941
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 16:33:17 +0100
+Message-Id: <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-5-xinmengs@nvidia.com>
+ <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
+In-Reply-To: <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
 
-On Mon, Dec 07, 2026 at 05:00:40PM +0200, Stefan Ghetu wrote:
-> The driver initializes pci->max_link_speed to 1 and only overrides it
-> from the optional fsl,max-link-speed property. The i.MX94/i.MX95 PCIe
-> EP nodes do not set this property, so dw_pcie_link_set_max_speed()
-> limits the endpoint to 2.5 GT/s (Gen1) even though the controller
-> supports 8 GT/s.
->
-> Rather than duplicating fsl,max-link-speed in every DT node, add a
-> max_link_speed field to struct imx_pcie_drvdata and use it as the
-> default. Set it to 3 (8 GT/s) for IMX95 and IMX95_EP. Variants that do
-> not set it keep the Gen1 default, and fsl,max-link-speed still
-> overrides the value.
->
-> Fixes: b7d67c6130ee0 ("PCI: imx6: Add iMX95 Endpoint (EP) support")
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
-> Changes in v3:
-> - None
->
-> Changes in v2:
-> - New patch
->
->  drivers/pci/controller/dwc/pci-imx6.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-> index 38a59795f98f1..149c1c3a4c155 100644
-> --- a/drivers/pci/controller/dwc/pci-imx6.c
-> +++ b/drivers/pci/controller/dwc/pci-imx6.c
-> @@ -146,6 +146,7 @@ struct imx_pcie_drvdata {
->  	enum dw_pcie_device_mode mode;
->  	u32 flags;
->  	int dbi_length;
-> +	u32 max_link_speed;
->  	const char *gpr;
->  	const u32 ltssm_off;
->  	const u32 ltssm_mask;
-> @@ -1973,8 +1974,11 @@ static int imx_pcie_probe(struct platform_device *pdev)
->  				 &imx_pcie->tx_swing_low))
->  		imx_pcie->tx_swing_low = 127;
->
-> -	/* Limit link speed */
-> -	pci->max_link_speed = 1;
-> +	/*
-> +	 * Use the SoC default link speed, falling back to Gen1 if none is
-> +	 * provided. The fsl,max-link-speed property can still override it.
-> +	 */
-> +	pci->max_link_speed = imx_pcie->drvdata->max_link_speed ?: 1;
+On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
+> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
+>> +/// The registration of a VFIO PCI variant device.
+>> +///
+>> +/// Owns both the VFIO device reference and the registration data, tyin=
+g
+>> +/// resource lifetimes to the PCI binding scope `'a`. The device is reg=
+istered
+>> +/// on construction and unregistered when the `Registration` is dropped=
+.
+>> +pub struct Registration<'a, T: Operations> {
+>> +    dev: ARef<Device<T>>,
+>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
 
-Can you update all drvdata's .max_link_speed? I suppose only imx6 and imx7
-is Gen1. You can check related dts.
+This should just be T::RegistrationData<'a> and Registration should be
+#[pin_data].
 
-Frank
+>> +impl<'a, T: Operations> Registration<'a, T> {
+>> +    /// Allocate a VFIO PCI device for `pdev` and register it with its =
+callback data.
+>> +    ///
+>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not m=
+anage DMA ownership, or if
+>> +    /// it provides an SR-IOV configuration callback, which this abstra=
+ction does not support.
+>> +    ///
+>> +    /// # Safety
+>> +    ///
+>> +    /// The returned `Registration` must be stored in the bus device pr=
+ivate data of the driver
+>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped w=
+hile that driver is being
+>> +    /// unbound from `pdev`, or when its probe fails.
+>> +    pub unsafe fn new(
+>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
 
->  	of_property_read_u32(node, "fsl,max-link-speed", &pci->max_link_speed);
->  	imx_pcie->supports_clkreq = of_property_read_bool(node, "supports-clkreq");
+This could also be a generic error E.
+
+>> +    ) -> Result<Self> {
+
+This should return impl PinInit<Self, Error> where Error: From<E>.
+
+>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_conf=
+igure() {
+>> +            return Err(EINVAL);
+>> +        }
+>> +
+>> +        let dev =3D Device::<T>::new(pdev)?;
+>> +
+>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pin_=
+init(reg_data, GFP_KERNEL)?;
 >
-> @@ -2183,6 +2187,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
->  	},
->  	[IMX95] = {
->  		.variant = IMX95,
-> +		.max_link_speed = 3,
->  		.flags = IMX_PCIE_FLAG_HAS_SERDES |
->  			 IMX_PCIE_FLAG_HAS_LUT |
->  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
-> @@ -2243,6 +2248,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
->  	},
->  	[IMX95_EP] = {
->  		.variant = IMX95_EP,
-> +		.max_link_speed = 3,
->  		.flags = IMX_PCIE_FLAG_HAS_SERDES |
->  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
->  			 IMX_PCIE_FLAG_SUPPORT_64BIT,
-> --
-> 2.53.0
->
->
+> Eh, why does this need to be boxed? Actually, why do we need to allocate
+> separately at all? Couldn't `Device` just hold the registration data by i=
+tself
+> instead of having to hold a pointer?
+
+Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do ac=
+cess
+T::RegistrationData via Registration (see below), plus the registration dat=
+a's
+lifetime is better represented by Registration having explicit ownership.
+
+>> +    /// Prepare the variant driver's state for a PCI reset.
+>> +    pub fn reset_prepare(&self) {
+>> +        T::reset_prepare(&self.reg_data);
+>> +    }
+>> +
+>> +    /// Complete the variant driver's state update after a PCI reset.
+>> +    pub fn reset_done(&self) -> Result {
+>> +        T::reset_done(&self.reg_data)
+>> +    }
+>> +
+>> +    /// Signal the VFIO error interrupt and return the PCI recovery res=
+ult.
+>> +    pub fn error_detected(&self) -> pci::ErsResult {
+>> +        // SAFETY: This owner keeps the initialized VFIO core device al=
+ive.
+>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detecte=
+d(self.dev.as_raw()) };
+>> +        // The VFIO PCI core only returns results `pci::ErsResult` repr=
+esents.
+>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::None=
+)
+>> +    }
+>> +}
