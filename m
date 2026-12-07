@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.13.118.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625854;
-	b=Xt65SAVTEaT41EOTakeQ7L2xcTJHFhsyG+sRJcBoeOSwthPmpqdTHkUXyeisEB32diJd
-	 Y1v7cBMxd1GZlMtKESKku64Bft3nbt90sOCvWlkWj29IvFbN2TVrCLRDZooSdR0phxcMB
-	 rJeU2thWHJDTzy3Dplg9jzsP8nm1WU4AC80WhKVCNoYTFepEks3VefRfmF+TrXSSdhv8J
-	 pTbF8hEXZy2qG53nf7T7jJktkp7pjCZfODrJyfTDx1Mz886eoXacDkV21CLsW3SAaXjET
-	 lVTTI9bKuFvvGplIcQjRc5XJeGiHcj7ZFMPHDU8v1dE1jmYZIXwzZbHCTheizLiv21w==
+	t=1796626637;
+	b=FhLmZdXghRXfMUdK5dPKygGkDrR21ENfqvTiZYwGnh3Ucg9TyefnZMeKRjgIXZS6iSB3
+	 luz8RRNeJXGWVjb4rfPLE5oZQBWPa9//QL13k5Bl3Z4nhu6Gx755N8xkir2gXHZzC4r9C
+	 MfTr9SdGcyK02GVlm6T3xMx7Y0S1Z21h7AtchNjo0vsZfkRkjrY0rG7KG0hvjuvVLUUyA
+	 TIoD7cRl9XuSJW7aUkZtyeNi5wYQLWt/x9C5w0uOyJb5N9oKmAWdN0qIFPNV6k95LksSb
+	 C/MGP0u1Ud5iLyK0Y7LIh1NkQs87fyUGr0H+WTva9XoZnQSI5ZMr8Jsd81G5xoCJGZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625854;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=49tAvGe2OaBKeqwjagLWyzC8NjHAMZv24zYgKVtxTFo=;
-	b=QwTpgqrAlsq6AKgRGiuTPf5QFs21cgCavKhHRL8iVlzLXRR6US+4mviYoYMqIEOqFWmI
-	 7AQ881fvlKW8mIQK0Pl4aBKjT7BjLFr08D4cVK/bLugC0hcjXlhuHRkEN8mPfZSCJLVhm
-	 kpdxjthq4dhz0ej1SpfKAmVm7wX6HTm2K0V2iX0yie01iVOlTlgmfY8XwvWaqEyucz9HN
-	 ZWITig4TQXIs2Ss/U45g8RfS+0E+/QOhFPtWj0oWuIfHJgIpNFhbO6Tvm7n7+G6Okxojl
-	 0q8fvtHgmiVPveWKQdCqAu1ExhS0OCH5Ym32x9tRm6NnLGbpKgBzkoB3XfMKJo8kgNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626637;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jk7EEtu1WakLP7/rFjn/uV76MMKWeAONALXNpLOaLas=;
+	b=Ue5K0v4UeYXEutW4Hwo3tXQhL+/tomR0BjK8RywHXUzKxP7w0wUKHG5cWNkQKYp/fTU/
+	 m37inqC3U+f8djvaxIx8axRyFvyoayJibtXmNHnNc0NlaN09DFIyL5vdYm4chzPi2oecI
+	 WmC/5r0h7ClwAOqBmVIiZgGiDE5YqkKmZaFPLhsEVWdfPM8ThziLUsIDdPVajvYwYt+L3
+	 vngwzkLWqxYunU/Kno6pSRGgaWQD8tj7TpiQZBsOTSobVu8omXrE94VVc/PLlT4lanvwP
+	 3JOopUjcWzjlD0vfiiIzaAzHIR3/unt66r71MijAOI7LfQiNAIIc2pWZ5tqRfxcg2mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=asrmicro.com;
-	spf=pass smtp.mailfrom=asrmicro.com;
-	arc=none smtp.remote-ip=210.13.118.86
-Received: from spam.asrmicro.com (asrmicro.com [210.13.118.86])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmVTMgEX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585BD606A31F;
-	Mon,  7 Dec 2026 06:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 585BD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asrmicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asrmicro.com
-Received: from sh-exch01.asrmicro.com (sh-exch01.asrmicro.com [10.1.24.97])
-	by spam.asrmicro.com with ESMTPS id 6B76hxnF015261
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 7 Dec 2026 14:43:59 +0800 (GMT-8)
-	(envelope-from xianhutan@asrmicro.com)
-Received: from asrmicro.com (10.26.130.183) by sh-exch01.asrmicro.com
- (10.1.24.97) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_RSA_WITH_AES_128_CBC_SHA) id 15.2.1748.39; Mon, 7 Dec 2026
- 14:44:02 +0800
-From: <xianhutan@asrmicro.com>
-To: Bjorn Helgaas <helgaas@kernel.org>
-CC: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        <lukas@wunner.de>, "Rafael J. Wysocki" <rafael@kernel.org>,
-        Xianhu Tan
-	<xianhutan@asrmicro.com>
-Subject: [PATCH v3] PCI/PM: Reject invalid PMCSR when checking PME status
-Date: Mon, 7 Dec 2026 14:43:58 +0800
-Message-ID: <20261207064358.1565299-1-xianhutan@asrmicro.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261206000451.GA1174821@bhelgaas>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B62606A326
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 06:57:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmVTMgEX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5AE81F00A11;
+	Mon,  7 Dec 2026 06:57:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796626636;
+	bh=jk7EEtu1WakLP7/rFjn/uV76MMKWeAONALXNpLOaLas=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HmVTMgEXBRIGMbfg9jp7bc/8fikZMQJdByqREbMaNZLByf5js8wJoQmHlssJul1/C
+	 Q2RzMe5e7gFsItcuMnmGrNHE9wYFu5CEfEOgtWEW/rsNAh8rr6p6XjFwP2HTFY6Sck
+	 5SKgafUnI3XdgAXA0uysKlYj3utO55eJLXH0Mm5Dv4v4qNOzonkVl7dm4q3BGg5cd/
+	 3SVgRr9SDoHQTfdWXHkdqToq5rq/5iGbnVyskQmFWf9qOjBlVDMf3JKk2F3vtnjubX
+	 oPcPoK9imRTAZ8JN1AKg1+JeUFVj+iog6OQou27Cq9PY4SyUSm5D+II7waxcF42ZxI
+	 ItYCAjpTAyt4Q==
+Message-ID: <sashiko-outbox-253431@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] PCI/PM: Reject invalid PMCSR when checking PME
+ status
+Reply-To: sashiko-reviews@lists.linux.dev
+To: xianhutan@asrmicro.com
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261207064358.1565299-1-xianhutan@asrmicro.com>
 References: <20261206000451.GA1174821@bhelgaas>
+ <20261207064358.1565299-1-xianhutan@asrmicro.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 06:57:16 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,70 +60,55 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: sh-exch01.asrmicro.com (10.1.24.97) To
- sh-exch01.asrmicro.com (10.1.24.97)
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:spam.asrmicro.com 6B76hxnF015261
 
-From: Xianhu Tan <xianhutan@asrmicro.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI/PM: missing Fixes trailer for pci_check_pme_status() bug fix
+--
 
-pci_check_pme_status() reads the PMCSR and checks the PME_STATUS
-bit without validating the value read from the device.
+commit a905b261676b3a209a8c4015d4ef1c5b8cf1de12
+Author: Xianhu Tan <xianhutan@asrmicro.com>
 
-If the device or its upstream bridge is inaccessible, a
-configuration read may return all ones. Since bit 15 of 0xffff
-is set, the PCI core incorrectly interprets the value as an
-asserted PME_STATUS bit and reports a spurious PME event.
+> PCI/PM: Reject invalid PMCSR when checking PME status
+>
+> pci_check_pme_status() reads the PMCSR and checks the PME_STATUS
+> bit without validating the value read from the device.
+>
+> If the device or its upstream bridge is inaccessible, a
+> configuration read may return all ones. Since bit 15 of 0xffff
+> is set, the PCI core incorrectly interprets the value as an
+> asserted PME_STATUS bit and reports a spurious PME event.
+>
+> This can cause an unnecessary runtime resume of a suspended
+> device.
+>
+> The issue occurs in pci_pme_list_scan(), which scans devices
+> on the PME list and calls pci_check_pme_status() to check
+> their PME status.
+>
+> Use PCI_POSSIBLE_ERROR() to reject an invalid PMCSR value
+> before checking PME_STATUS.
+>
+> This also prevents writing the invalid PMCSR value back to
+> the device when clearing the PME status.
+>
+> Tested on:
+> - ARM32 platform with PCIe endpoint.
+>
+> Test cases:
+> - PMCSR read returns 0xffff: no false PME event is reported.
+> - Normal PME status handling remains unchanged.
+>
+> Signed-off-by: Xianhu Tan <xianhutan@asrmicro.com>
 
-This can cause an unnecessary runtime resume of a suspended
-device.
+[Severity: Low]
+This fixes a bug in pci_check_pme_status() where an unvalidated PMCSR
+read returning 0xffff causes spurious PME wakeups and an invalid
+write-back.  Should this include:
 
-The issue occurs in pci_pme_list_scan(), which scans devices
-on the PME list and calls pci_check_pme_status() to check
-their PME status.
+  Fixes: 58ff463396ad ("PCI PM: Add function for checking PME status of dev=
+ices")
 
-Use PCI_POSSIBLE_ERROR() to reject an invalid PMCSR value
-before checking PME_STATUS.
-
-This also prevents writing the invalid PMCSR value back to
-the device when clearing the PME status.
-
-Tested on:
-- ARM32 platform with PCIe endpoint.
-
-Test cases:
-- PMCSR read returns 0xffff: no false PME event is reported.
-- Normal PME status handling remains unchanged.
-
-Signed-off-by: Xianhu Tan <xianhutan@asrmicro.com>
----
-v3: Drop the platform-specific D3hot/L1 description from the commit
-    log, which was misleading (Bjorn Helgaas).
-v2: Use PCI_POSSIBLE_ERROR() instead of open-coding the 0xffff check,
-    and drop the return value check of pci_read_config_word(), since the
-    PCI core already sets PCI_ERROR_RESPONSE on failed config reads.
-    (Lukas Wunner)
-
- drivers/pci/pci.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..29ef31411dc8 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -2331,6 +2331,9 @@ bool pci_check_pme_status(struct pci_dev *dev)
- 
- 	pmcsr_pos = dev->pm_cap + PCI_PM_CTRL;
- 	pci_read_config_word(dev, pmcsr_pos, &pmcsr);
-+	if (PCI_POSSIBLE_ERROR(pmcsr))
-+		return false;
-+
- 	if (!(pmcsr & PCI_PM_CTRL_PME_STATUS))
- 		return false;
- 
--- 
-2.34.1
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207064358.1565=
+299-1-xianhutan@asrmicro.com?part=3D1
