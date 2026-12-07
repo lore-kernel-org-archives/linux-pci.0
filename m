@@ -1,58 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601303;
-	b=XPP8rqfNRuIPoQGpuNJHVcNfDmqxUj5eOV1vbyFhz8x5t4qzobcCuJywGDC5qqq3D0cE
-	 EuNHqFl1joOgTgGYrqvKIFus08BKb/Sgps+4eZWFQIfY5bM1vMhCPTv+ZJCnUcrCUSYOC
-	 BVtdI4zVTVXajj4OZvybArCZRLtfe3GQLmYaQJSJsCHZHeDLhoG+eE7WjLPOrBXsQU1rj
-	 3fARgs8BThRgbJQanh/B7ZCNGCXOQT1lLeo/7tEKvHyw3B5TdbcOahwBKyCzlidec5PVi
-	 nDNYsJSZvPUI0BkgQUUsv8BVsS+7dkKMDV13Y0zgTHuGm+7IT2vUngXLZxXekYT3HKg==
+	t=1796605595;
+	b=xuopCnot6jTUprL6kWsObNalT3bQQTf4xwgzqFKRYH0/kI76hMGdpH8IiV1hvhSU4p/N
+	 AF8AVYzZRwaWKw/V68s/PR8wRAUa/gmwtEePjr3IVRa8mINqHZbn87gJProqM/MosImx1
+	 tABbLPG76VfMEU8V5k92JiCQNoiTTzQFoIUhEy58JWP4+tDMUZq84bQB+h9LOVMJ/dgRw
+	 gSGgArMWfkixgwT+Bwu0+sYXBg/qXH4KnKQN5Vup5GBwg3nmnHV9PohyTg6iNKv0SGsm5
+	 EzzF6PK3SGbZ67HxEXG/q1i0JL83URHtVLKaGLFsOVF2TC3XJcBU3bShJnnHUfQncjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601303;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XL2ERMAz9m6tj7WcuJ/yxU0ho9JArxNfqKsSX2y1H2c=;
-	b=PbAtCWJJcYsOCSSisN43T0ZKPuR9JN1EStrAk6NljIem32SnjlgpVXLmO6KNYRa54B2c
-	 JN9gG9Kl7Diduy8/rfEhSH3pdgaQn3InA90IT4FSYPBbfbrCOkkkawZb8B/CMTtpC5gIv
-	 AydvQtv0df00WJeQBJMU11FaI55L4pTDX59T3gt9RZx80xQSorax88jeb+H579BZtvqye
-	 gfN/72X5jzKugxYnEvgIxA6NRm00SAIRzv9xqKw9iYkNvuXpyeu9kIR5XHNWhGKxTgyAN
-	 b2kAzghaf6b1341xKEPvBbtaS6fRpfamFkHE+AeEIfeK1oSihUafVF7qxyqjA6mUgDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605595;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1kJP/bA2kViPAlOChZVHYGcXMLQVykSGhC1GtWJT8s8=;
+	b=UGJ+GWjXjquTuEBMSB0MairaPrWG4WmWyMD42AmNMRs8Y0KLQT4bI5ayQ/UGTnKoBotA
+	 T9Tejhh2GiUo5etz70/zj8NSu5G0FxjqiLOYcW5LeS14idDV4jKsvOLaVQidX5hsPWf1F
+	 pGGngYjovLse0CKSLTybqqP2iYSn0bsGqJSc3gwtGsmZ/0afX/11o+L86sWoG4kDAII66
+	 JTqaAz/oWxRqoHZdai3ieQaUvk4HCGcblYO4iK2AuPXnr/7pcB90p18ZDCXLx9g/QIiQL
+	 ve3eN1oquL64KhSUEs2+UL+eZdTeEJzyJMhkJK3TlozqgS5eErzhD1Wjuu7sfrrpaaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvN7R7t4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKNCuDt7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B4D606A31F;
-	Sun,  6 Dec 2026 23:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63D7606A322;
+	Mon,  7 Dec 2026 01:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvN7R7t4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5BE61F0092B;
-	Sun,  6 Dec 2026 23:55:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKNCuDt7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E17BC1F00A15;
+	Mon,  7 Dec 2026 01:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796601303;
-	bh=XL2ERMAz9m6tj7WcuJ/yxU0ho9JArxNfqKsSX2y1H2c=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=mvN7R7t42pDibNH3Su+7Ev2g4pY9le/A/h1aXLV7I5KiorPKfmeanYt+gKhkxfzmj
-	 73hM3F08VTNnucivGyIPYrFAu/38f4APkLTETEEdwlUpPX22Rgyedf30zYGZv3wDK/
-	 V+H8s74O4OF3doopcIsbBowFfpW9sxvMPcQXoc6dx8hUgFSIkTBf4MZzxONxd8OACW
-	 5PKypztVWayEM4HRYAaV3d6W0h5ip0IaHepGRkV+0PxNmxs3Q0xQu93AKhIVoRm48M
-	 QfZ7B/xjSvKuQ8RDq79v7E2X5W4xYQnctoIIVJigiI7wzhCHSnSq7RDRfMi1iflC5T
-	 Gugp4Ni8PTl/A==
-Date: Sun, 6 Dec 2026 17:55:01 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Daniel Walker <daniel@prophecytech.org>
-Cc: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+	s=k20260515; t=1796605594;
+	bh=1kJP/bA2kViPAlOChZVHYGcXMLQVykSGhC1GtWJT8s8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HKNCuDt7bIRRf0cCCigYh/vYl2HDp8g/xdG2ADP4t81kDlb3XMxPxQzL7unKIPTu4
+	 prdO+TrobLQsyTefAeNKAVcTyLjwxovDU4QQxh3tgBY9IFGHToSctOOCUtsSLmWGU/
+	 a0deNud4JrzXk3nuOT0R4oDlPV6RivXzPLMGfMb0eqYs03Fb2f4aV8QL0h7H97zwrx
+	 PRodZzKlpId55Ev8JDhpx8CNgHtDvTRifsELtUJCinE6v4XRO/fdzaW3QMSl9fCWK/
+	 I4Uo1egU/I+PUg7DrzflBjq1mQRe5P0MpXI1DZeKFIeRuW5L3kGRVxJat5dk4NNmz0
+	 bBSTlhPUVin5Q==
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [REGRESSION] 7.3: NVIDIA dGPU BAR1 enumerates at 256 MiB instead
- of ReBAR size on Lenovo Legion 5 Pro Gen 7 (Alder Lake PEG 8086:460d); state
- persists across warm reboot
-Message-ID: <20261206235501.GA1296680@bhelgaas>
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/5] Tegra264 GB10B boards the bus
+Date: Mon,  7 Dec 2026 02:06:20 +0100
+Message-ID: <20261207010623.877028-3-thierry.reding@kernel.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261204-b4-t264-igpu-pci-v2-0-e36cd85f4778@nvidia.com>
+References: <20261204-b4-t264-igpu-pci-v2-0-e36cd85f4778@nvidia.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,72 +73,27 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <GcK5J3j20zqWaa19DT8Z5Zkzz39LQgOs3IpQ5IzvPGYiFSZplxYM1mb4kUZFwDw83zjScW8SztBcgQB7pMTXjUfZPdvHpoXighO-SQQ6uqI=@prophecytech.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 12:49:28AM +0000, Daniel Walker wrote:
-> #regzbot introduced: ff8a969f7dc8
-> #regzbot title: PCI: Legion 5 Pro Gen 7 dGPU BAR1 sized at 256 MiB since empty-port Target Speed quirk skip removed an incidental 2 s delay
-> 
-> Hi,
-> 
-> Follow-up with a cause and a tested workaround. Two corrections to my
-> report first:
-> 
-> - The range "v7.2..v7.3" was wrong. Mainline v7.3 is not affected as
->   far as I can tell; the failing kernels are the stable releases that
->   carry this backport:
-> 
->     ff8a969f7dc8 ("PCI: Skip Target Speed quirk on clamped ports
->     with no link")
->     linux-7.3.y:  6ef8cc5c3441, first in 7.3.4
->     linux-6.18.y: a3048a0145db, first in 6.18.63
-> 
-> - I said the timing around the GPU port looked the same on good and
->   bad kernels. That came from journald receive timestamps, which
->   compress early boot. The real kernel timestamps differ by ~2 s.
-> 
-> The commit itself looks correct. What it changed on this machine is
-> how long the kernel waits before it first reads the GPU. With the
-> real timestamps (7.2.15 vs 7.3.4, representative boots):
-> 
->   7.2.15:
->     0.5518  00:01.0: removing 2.5GT/s downstream link speed restriction
->     0.5788  00:1d.0: removing 2.5GT/s downstream link speed restriction
->     1.5788  00:1d.0: retraining failed
->     2.5828  01:00.0: [10de:25e0] ...
->     2.5828  01:00.0: BAR 1 [mem 0x00000000-0xffffffff 64bit pref]
-> 
->   7.3.4:
->     0.5341  00:01.0: removing 2.5GT/s downstream link speed restriction
->     0.5641  01:00.0: [10de:25e0] ...
->     0.5642  01:00.0: BAR 1 [mem 0x00000000-0x0fffffff 64bit pref]
-> 
-> 00:1d.0 is an empty PCH root port that happens to be scanned between
-> the GPU's root port 00:01.0 and the GPU at 01:00.0. Its two 1 s
-> retrain timeouts gave the GPU about 2 s after its own link retrain
-> before the first config read. With the commit, the read comes ~30 ms
-> after the retrain. Across my journal, every kernel without the commit
-> (7.2.9..7.2.15, ~30 boots) was good; 7.3.4 was bad on 5 of 6 boots,
-> and 6.18.63 was bad once.
-> 
-> The GPU changes its own ReBAR size during that window. With an
-> instrumented 7.3.4 (diagnostic reads only, no writes to the GPU's
-> ReBAR control):
-> 
-> - The first readable ReBAR control for BAR 1 after the 2.5 GT/s
->   retrain was 0x00000801 (256 MiB). On a failing boot it was still
->   0x00000801 at BAR sizing, and the sizing mask agreed (low
->   0xf000000c, high 0xffffffff).
-> - With only 6ef8cc5c3441 reverted, the first readable value was
->   again 0x00000801, but it read 0x00000c01 (4 GiB) just before
->   sizing, after the 00:1d.0 timeouts. Linux did not write it.
-> 
-> So the endpoint (or its firmware) moves from the 256 MiB default to
-> the 4 GiB size some time after the link comes up, and 7.3.4 sizes
-> BAR 1 before that happens.
+From: Thierry Reding <treding@nvidia.com>
 
-I don't have any ideas, but this doesn't sound right to me.  I don't
-think it's legit for a device to autonomously change its BAR size
-after it starts responding to config accesses.
+On Fri, 04 Dec 2026 12:05:12 +0900, Mikko Perttunen wrote:
+> The integrated GB10B GPU on the Tegra264 SoC is connected to an internal
+> PCIe bus. However, it won't enumerate on the bus unless its BPMP-managed
+> power domain is enabled.
+> 
+> This series uses the PCI pwrctrl framework to allow enabling the power
+> domain before enumerating the bus, and adds the device tree changes
+> necessary to make the GPU appear.
+> 
+> [...]
+
+Applied, thanks!
+
+[4/5] arm64: tegra: Add node for the GB10B GPU on Tegra264
+      commit: e5be1143bc94
+
+[5/5] arm64: tegra: Enable and mark the Tegra264 GPU PCIe controller as ATS supported
+      commit: db88ac9ed4ef
+
+Branch: for-7.5/arm64/dt
