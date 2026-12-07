@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644112;
-	b=i4t62ROVjhuiiFy3PUKHGWipNjV06GQxqT0hd5DyBH6DIao3xRU7Kcp7lXBH90fxpKDf
-	 dVR1TjoL9yvdR8uOJu4wWw3u9UhZXUF3Dra2vLrhZtDDQkTcKQurj6kQpdg3RS0SEYJQw
-	 ZJtsJ3q81l/1UjFyQY1yV7diyH5CaFEL4W27I5q4Cbvsi5UzQCcQBTvbsWP0hiz/EshqM
-	 yfti/Rdpm8fU8k8U+UPCzIpf4UawwnIVn7hUqn9GJ5RkF7jLpNRGMiAsIb+arrSI3PPhK
-	 3Rm0xt3WxxjKvEOtYzXV9/0cZewhnQJXnbMwyeTAPGUNJgJyZgOKP/2c6EOhMGwXvwA==
+	t=1796644113;
+	b=GsKkeWNrzKFFHQCibvWtETJd8wuClovnCTBrP2Z3hjTQHgAy827Sd+awq6bfM1vvTiCo
+	 n62qw3+XWIldS7yWZ6hgQ4SAxIJjQWhTyGsBtzQnBn+2/BTQ8CuIBhZWnNB7tHcDTtT5u
+	 y7mSUkrCMVC6Q0WxpLJkem5Xz0TZ0MoFjnTvf7VaeTn/+r1rqLISvyy3YHXrbiR+v3lt6
+	 447vtg7e3mghMfQR8v/5RIIgf3U+j6kY8t5GwvBc6+VIFLSz5esSUrRX+T3vRp0gORyK6
+	 NE91VydGlI12UvLNsUTpeXJsY5p7rPjagUWcqIoVpGPOdZ/30NV4clQSe4IE8zcHSqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644113;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=2XSH471mCKZLcUzN3jl3lXJ95FLdcKUpXbbYGeJP7Jo=;
-	b=lr+D4ThbgPv6nhJ6UlnL52FslI8aVW9k75rAxQlEkcIW5S3PUWyLHfIEcu1VIe9QzhlS
-	 jf1N9J6kvMjgu7mQr/bBedXzJA5g1qoE9/bxsJZOjiUjftw8SdKdIEUtEHkKscIjzj4t8
-	 Sg0bfZ60aXU1cxXeAfm+g3OmGXFM63E6NNWx4CxHSxmTjg0ne0o7FQjAkVodU/42fsYl/
-	 WjJZb9nVa6bdv6eHy5cPoP2EudTkDfTIs9UYLfHVPK6EMmsp6v4IrbuIWS1q0CI4R7Sw4
-	 sJI89FQwrTI4ikTtpu3/AqluYal8+l58pjkgbQU1Vq4EHkMKKlu/m/1XQjG675TKYyw==
+	bh=DYqc3cawvIJpr56G9HjmQw0FwAkpDQS+qHyM4V8Umd8=;
+	b=CRgchMs+swP4LR3+VB5KN6Rk5VjG2qZkpauxJPgNXrBky6YoiL+mrtaKbihMGyYlN2ix
+	 X9h71X7gRyMmcl5yJ+6IQcYigqN4CE2BZO6POswfuMzp7PMupdArhhrIFBQTqScqGnX/9
+	 DSrEa46SesUnFelzLFLKJTZ4xWf8GBGgsXFxm2ElgWKVed2lG6JgA6QXbfVlUVY8iU3sS
+	 jncCRl4tl6XVeeeJIsOMdoWPIgdeKqBAaN0+7rrGWFa7uYsD0QMpRHRURss/bAfMpBJw8
+	 fD2SwF75mKmerHmnhw22s87YmgT7p2LhEKNMT7rRoqJUp4CleHxXT6LIVXgeUUdKijg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zdcFuGot;
-	arc=none smtp.remote-ip=113.46.200.220
-Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=V92LJpfc;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79699606A69F;
-	Mon,  7 Dec 2026 11:48:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79699606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DB1606A33D;
+	Mon,  7 Dec 2026 11:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58DB1606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zdcFuGot
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=V92LJpfc
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=2XSH471mCKZLcUzN3jl3lXJ95FLdcKUpXbbYGeJP7Jo=;
-	b=zdcFuGotcbO5JXgBG0+vYyAweEfwTuqGCA9FA9T0CdZ60wuyQpXmihe7FntATAVg8JqDwBNFC
-	m7+9LM825u1O2iy6T6jBGcvA24XRkfpDwwdPr+G0h7duRfq93n/RRJM8beE0t20qx9viYwPAcXI
-	NeV8thA5BAMHMQRzR1rexp8=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jjgMR2zqTz12LdJ;
-	Mon,  7 Dec 2026 19:47:47 +0800 (CST)
+	bh=DYqc3cawvIJpr56G9HjmQw0FwAkpDQS+qHyM4V8Umd8=;
+	b=V92LJpfcFfA4xB2omwb8o4HCv7i/EBaoUlm4uySKuOBatBy1QWf/HsFcXJ36tnvc+eL6+s5T2
+	fOBKb99U9tYKu9a4SfVYIf5y/b/z4qkizv4Tgl/YF+ge/9vFMRInC3rnLFF/WxUssmFWp8MUJDT
+	N4dRn/A2yGUYktKJ6WgABAY=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLW3DFYz1prLv;
+	Mon,  7 Dec 2026 19:46:59 +0800 (CST)
 Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8A1B12017D;
-	Mon,  7 Dec 2026 19:48:28 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 84C2C4058C;
+	Mon,  7 Dec 2026 19:48:26 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 19:48:27 +0800
+ 15.2.2562.56; Mon, 7 Dec 2026 19:48:25 +0800
 From: Chengwen Feng <fengchengwen@huawei.com>
 To: <alex@shazbot.org>, <jgg@ziepe.ca>, <helgaas@kernel.org>
 CC: <wathsala.vithanage@arm.com>, <wei.huang2@amd.com>, <zhipingz@meta.com>,
 	<wangzhou1@hisilicon.com>, <wangyushan12@huawei.com>,
 	<liuyonglong@huawei.com>, <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: [PATCH v23 10/14] vfio/pci: Reset PCIe TPH state on device open and close
-Date: Mon, 7 Dec 2026 19:48:14 +0800
-Message-ID: <20261207114818.44003-11-fengchengwen@huawei.com>
+Subject: [PATCH v23 05/14] PCI/TPH: Refactor pcie_tph_get_cpu_st & add requester variant
+Date: Mon, 7 Dec 2026 19:48:09 +0800
+Message-ID: <20261207114818.44003-6-fengchengwen@huawei.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20261207114818.44003-1-fengchengwen@huawei.com>
 References: <20261207114818.44003-1-fengchengwen@huawei.com>
@@ -74,53 +74,141 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  kwepemo500009.china.huawei.com (7.202.194.199)
 
-Hardware resets clear PCI TPH registers, but PCI core software TPH state
-may remain stale across VFIO device open/close cycles.
+Refactor pcie_tph_get_cpu_st() and add pcie_tph_get_cpu_st_ext() extended
+variant with explicit requester type parameter.
 
-Invoke pcie_disable_tph() at enable and disable boundaries:
-- In vfio_pci_core_enable(): pcie_disable_tph() runs before device reset,
-  to prevent stale TPH state from being saved/restored by PCI core reset
-  logic
-- In vfio_pci_core_disable(): pcie_disable_tph() is placed before
-  vfio_pci_set_irqs_ioctl(), disabling TPH ahead of MSI-X state teardown.
+- Preserve original pcie_tph_get_cpu_st() as a compatibility wrapper,
+  using the default negotiated tph_max_type automatically, so existing
+  callers require no modification.
+- Add exported pcie_tph_get_cpu_st_ext() to accept an explicit requester
+  type argument for ST namespace selection, used by upcoming VFIO TPH
+  support.
+- Add requester type validation to reject invalid values and enforce the
+  hardware negotiated tph_max_type capability limit.
+
+Update pci-tph.h header and CONFIG_PCIE_TPH stub inline definitions
+to match the new function signatures.
 
 Signed-off-by: Chengwen Feng <fengchengwen@huawei.com>
 ---
- drivers/vfio/pci/vfio_pci_core.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/pci/tph.c       | 45 ++++++++++++++++++++++++++++++++---------
+ include/linux/pci-tph.h | 10 +++++++--
+ 2 files changed, 44 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index 4cecccfaa0ec..919d400350c2 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -22,6 +22,7 @@
- #include <linux/notifier.h>
- #include <linux/pagemap.h>
- #include <linux/pci.h>
-+#include <linux/pci-tph.h>
- #include <linux/pm_runtime.h>
- #include <linux/slab.h>
- #include <linux/types.h>
-@@ -595,6 +596,9 @@ int vfio_pci_core_enable(struct vfio_pci_core_device *vdev)
- 	if (ret)
- 		goto out_power;
+diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
+index a5e0a92a18fa..c2ef795f4596 100644
+--- a/drivers/pci/tph.c
++++ b/drivers/pci/tph.c
+@@ -233,20 +233,22 @@ static int write_tag_to_st_table(struct pci_dev *pdev, int index, u16 tag)
+ }
  
-+	/* Reset TPH state for new user session */
-+	pcie_disable_tph(vdev->pdev);
-+
- 	/* If reset fails because of the device lock, fail this path entirely */
- 	ret = pci_try_reset_function(pdev);
- 	if (ret == -EAGAIN)
-@@ -706,6 +710,9 @@ void vfio_pci_core_disable(struct vfio_pci_core_device *vdev)
- 	/* Stop the device from further DMA */
- 	pci_clear_master(pdev);
+ /**
+- * pcie_tph_get_cpu_st() - Retrieve Steering Tag for a target memory associated
+- * with a specific CPU
++ * pcie_tph_get_cpu_st_ext() - Retrieve Steering Tag for a target memory
++ * associated with a specific CPU, with explicit requester type selection
+  * @pdev: PCI device
+  * @mem_type: target memory type (volatile or persistent RAM)
++ * @req_type: TPH requester type to select ST namespace
+  * @cpu: associated CPU id
+  * @tag: Steering Tag to be returned
+  *
+- * Return the Steering Tag for a target memory that is associated with a
+- * specific CPU as indicated by cpu.
++ * Return the Steering Tag for a target memory associated with a specific CPU,
++ * using the specified TPH requester type to select the correct ST namespace.
++ * Validates requester type against hardware negotiated capability limits.
+  *
+  * Return: 0 if success, otherwise negative value (-errno)
+  */
+-int pcie_tph_get_cpu_st(struct pci_dev *pdev, enum tph_mem_type mem_type,
+-			unsigned int cpu, u16 *tag)
++int pcie_tph_get_cpu_st_ext(struct pci_dev *pdev, enum tph_mem_type mem_type,
++			    u8 req_type, unsigned int cpu, u16 *tag)
+ {
+ #ifdef CONFIG_ACPI
+ 	struct pci_dev *rp;
+@@ -255,6 +257,10 @@ int pcie_tph_get_cpu_st(struct pci_dev *pdev, enum tph_mem_type mem_type,
+ 	u32 cpu_uid;
+ 	int ret;
  
-+	/* Reset TPH state on user session exit */
-+	pcie_disable_tph(vdev->pdev);
++	if (req_type == PCI_TPH_REQ_DISABLE || req_type == 2 /* reserved */ ||
++		req_type > pdev->tph_max_type)
++		return -EINVAL;
 +
- 	vfio_pci_set_irqs_ioctl(vdev, VFIO_IRQ_SET_DATA_NONE |
- 				VFIO_IRQ_SET_ACTION_TRIGGER,
- 				vdev->irq_type, 0, 0, NULL);
+ 	ret = acpi_get_cpu_uid(cpu, &cpu_uid);
+ 	if (ret != 0)
+ 		return ret;
+@@ -270,17 +276,38 @@ int pcie_tph_get_cpu_st(struct pci_dev *pdev, enum tph_mem_type mem_type,
+ 		return -EINVAL;
+ 	}
+ 
+-	*tag = tph_extract_tag(mem_type, pdev->tph_req_type, &info);
++	*tag = tph_extract_tag(mem_type, req_type, &info);
+ 
+-	pci_dbg(pdev, "get steering tag: mem_type=%s, cpu=%d, tag=%#04x\n",
++	pci_dbg(pdev, "get steering tag: mem_type=%s, req_type=%u, cpu=%d, tag=%#04x\n",
+ 		(mem_type == TPH_MEM_TYPE_VM) ? "volatile" : "persistent",
+-		cpu, *tag);
++		req_type, cpu, *tag);
+ 
+ 	return 0;
+ #else
+ 	return -ENODEV;
+ #endif
+ }
++EXPORT_SYMBOL(pcie_tph_get_cpu_st_ext);
++
++/**
++ * pcie_tph_get_cpu_st() - Retrieve Steering Tag for a target memory associated
++ * with a specific CPU
++ * @pdev: PCI device
++ * @mem_type: target memory type (volatile or persistent RAM)
++ * @cpu: associated CPU id
++ * @tag: Steering Tag to be returned
++ *
++ * Return the Steering Tag for a target memory associated with a specific CPU,
++ * using the default negotiated TPH requester type.
++ *
++ * Return: 0 if success, otherwise negative value (-errno)
++ */
++int pcie_tph_get_cpu_st(struct pci_dev *pdev, enum tph_mem_type mem_type,
++			unsigned int cpu, u16 *tag)
++{
++	return pcie_tph_get_cpu_st_ext(pdev, mem_type, pdev->tph_max_type,
++				       cpu, tag);
++}
+ EXPORT_SYMBOL(pcie_tph_get_cpu_st);
+ 
+ /**
+diff --git a/include/linux/pci-tph.h b/include/linux/pci-tph.h
+index f021419251cc..04c93822ee6d 100644
+--- a/include/linux/pci-tph.h
++++ b/include/linux/pci-tph.h
+@@ -25,8 +25,9 @@ enum tph_mem_type {
+ #ifdef CONFIG_PCIE_TPH
+ int pcie_tph_set_st_entry(struct pci_dev *pdev,
+ 			  unsigned int index, u16 tag);
+-int pcie_tph_get_cpu_st(struct pci_dev *dev,
+-			enum tph_mem_type mem_type,
++int pcie_tph_get_cpu_st_ext(struct pci_dev *dev, enum tph_mem_type mem_type,
++			    u8 req_type, unsigned int cpu, u16 *tag);
++int pcie_tph_get_cpu_st(struct pci_dev *dev, enum tph_mem_type mem_type,
+ 			unsigned int cpu, u16 *tag);
+ void pcie_disable_tph(struct pci_dev *pdev);
+ int pcie_enable_tph_ext(struct pci_dev *pdev, u8 mode, u8 req_type);
+@@ -37,6 +38,11 @@ u32 pcie_tph_get_st_table_loc(struct pci_dev *pdev);
+ static inline int pcie_tph_set_st_entry(struct pci_dev *pdev,
+ 					unsigned int index, u16 tag)
+ { return -EINVAL; }
++static inline int pcie_tph_get_cpu_st_ext(struct pci_dev *dev,
++					  enum tph_mem_type mem_type,
++					  u8 req_type, unsigned int cpu,
++					  u16 *tag)
++{ return -EINVAL; }
+ static inline int pcie_tph_get_cpu_st(struct pci_dev *dev,
+ 				      enum tph_mem_type mem_type,
+ 				      unsigned int cpu, u16 *tag)
 -- 
 2.17.1
 
