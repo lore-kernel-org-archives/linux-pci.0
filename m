@@ -1,88 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677016;
-	b=4FpQCCPvw+vgNQ2g+DKyvYFZJg0yScctRGQrfAsU1HBcbOGUjHJp2u/9ohs2C1OGkgL4
-	 8eFzpiErCBfSsKWPQDsNw4AXXyA6AepMz79iIeUchKpiU+bcCrbuqqCXneVRFPkBL+FMW
-	 rukhFaesAi8/uTB1lwvJIq97FST5CwAdP5eOuGopnJEhL6PUJM4WnF+PrJbkk9VdSJgv+
-	 EbjWhQipJR3gQaC+mpDKr49gXewT3ezke/LBC816IGMN+w5RrBOD5AuYlXQDMPXG3XjMT
-	 9lLJJKGOKW+9wrtiwL8iF4mraQ2DJ6CX47p3DG8L7NZzDQ8CSzgVUQXP/wWgnZNz81w==
+	t=1796677035;
+	b=zQkELvCflt7hEm3iy6dmxxlww8dHZgZeK2zNagA79Co1aZ1Cy3KwmtxxYZ3NtKL8iMO+
+	 tzr8Ct2qnl8DWr0ddpSkuqjzPf4Wv2X1M8COlRlvm4/HggsN1ljS2yT3CN9DOVVTPCz7j
+	 Z9n8gUaDO25RrAzf+Y4afIIY2EhehkFHR82LDlcNcrD1qiPwI0Q0zeow13BHhNjGYmp9X
+	 hzxwnToGoVWDDJpihn1MJxF2D8GF2JYQbRUnegMi22ak5QcmuZmQ3lrWLHn2XkqO853kv
+	 wmRLOhrS7M3Ic6esBcH5DC1Zl1dfipYBMVRLxl94vJZT6Kx/vfxyTR9ZcpU1uUK89dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677016;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-	b=AjZjb6oxCLD2Ev0SR6VjmoRo0M9+YZ8ths3vNbggHHPHpx+MP3Rrq/5nflXNpjEQLmJE
-	 14Pz8hRlpp0Lj9S/+GbpNm+Ann4FZLVuCnskVrqOgc8BRy0KKMIWrMd3O3VIdls/Q27Gn
-	 HzND77B9/HfLXtATglTiWqbewgnm1Qj7JZS4sttGCbCL36MiRvlxMjnjAhAzn7MQG8dVF
-	 Zx9CND99jxPOd6tuqRutlmTwssUvlIma4oofnP31R3DxsYK0QHzUqFzqINf9C992Xkr5h
-	 SXdmJIJ+CLH6N6vKVqpx4t+ItCHhH5ePhh81v+0LiiftFUli//jZ3GdMJfl3Qh59A3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677035;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=3xtV45ItZlivRDewp8h+6kh209gtiWabYWsveWnxanQ=;
+	b=bgJd0YDagBf88Pp6zw1cVXv4j34W5SE7ip3exfcQ3Lt85JxDACNPV1NlV2TQp6b+9DZZ
+	 UtnsTwSBoR37CY+jmvTguC2rN36HECrtWL/LD5m6z8G+AJ6ChbeYWetOrpeAu1mbk28DQ
+	 ymsXJXK7zew22bg8+bFbbyBgwvL+SwGD+ajrCJsrSgvOui4ysxuUw+s47icVA/anMTE9w
+	 q7y9aPMZNOYiVTHxUoerF2pd7j+t2+6xyQu3YcsnuOworsmowKFL3ucNWdvC/SveNrKS/
+	 0Q1EB8HBu8asKsiga8L8D8WTjmCWt3kmUF/l3TnIkfIFzOr4G5eANerpQ1WZ9yVwE/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=UZZ3wkWU;
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwoWOn7J;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1115F606A31D
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 20:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1115F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8EE606A31C;
+	Mon,  7 Dec 2026 20:57:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=UZZ3wkWU
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-70b875f6f1fso3296346eaf.2
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 12:56:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796677015; x=1797281815; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-        b=UZZ3wkWUSPEKTC8XAd2KL9iVuS4mdTudv4EVzvUX8x51j6cvhTE6bG/ESrspNBKkDF
-         9gdnF8siUE9d+SIb1ZnnyRtBct7m4Tb3lzKg5C1MEU3UEZz30Dn9a3e6NBpRrqE3RCWV
-         MwSVD+V+pFu35qlXK/DTpkreZzLOxzXZ9T9wmmceDuFmhxOntgX2EC30D9lhOCqJYCpM
-         NRLj1g4qqYIQaYWOB2v/jUIYwPVSHZpFeRX9G041StE2pPsUuTdcXTKlCsPs72VHBCJg
-         eyDmgPPMLOtOol9ChUJSBFoe46RZ2ONAZdyHkXsyv71TLEC9CAZD/p15iq5xqEvTSZz3
-         frqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677015; x=1797281815;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TOnMpcuYQTMCCQEsiDLcAxVrCvi52RjgosDe0t0KiQ0=;
-        b=QqE/WWCcejQQWQYmeo5D8aeO5NLdQZyw27X9NXM7y6pCRV+gluEHYAl0RzKLOYaqNu
-         RdKAJUZfIg9TCGQULhNcBN4lTdtKQxxuKKC6/5gdTnLOCvenvjTKP/2FGPTkwKRCjeuN
-         KC0/bqiowGccxLrY4+9EFi2plgFXu4Ej18rGpyxoGnathSFjQ50m3/6kXCUIYTGMfgXe
-         kB9zadigahGhC4COXtG8XRI63dHONX3nQZ96+r3bftvHoa0Ty36TO92fUKHQrwPtISIF
-         Z6lhZ5rmc0uCnmd0afPXEeMPGVn1xmFc7AMt/3zjLq0VqYz49W8SgjF18RsstCZ/qGPH
-         TiNQ==
-X-Forwarded-Encrypted: i=1; AL+hErHFhBM5x/5LJUzfgLcICvmNwb40yUx/6LpuCRPw2xzpHGNJ2r8A6L9uz7BVMZBrmrmPvam0UcowKms=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YkgHkR8n7G4aTFEp+4LpffD6vQIZp5nF5ASRnEWPPlv6eX3Gk
-	VYulir2keRwQ6FWXVMd/AHhmzg0RVCxs8AR1XTOx4qyjiBa+SpwPiHWb1LaUcxS5l9c=
-X-Gm-Gg: AZFdTZcks/hFdFWoebfRw0mNylF1FM181dlYymEvT7yLg3zzatW9W+9oVN47WN3Sp5T
-	JIvj92nrb6ZJtIgkAIrRIJgkL1s6EIeoEOt3G+KinRkRQnbPVST4pocu56UVD7efcZJo1OeuXHE
-	4sYTN2sS7M3a3ruDMoKl2E59g5Icqam7Wf4czMXo3JkMg91Ev0x1DfzuGG6+OMVIPk8C9GRSL25
-	2Um+JaPx9giliR5vhEob0o+59ehI/Bw8EfTe3Xq309SsKC0rpqxsp47a0PwpgmROS0l1c1v/uI0
-	mM5FSxuqOUvUknCvX+tSBpX/3wuCChduYTw8Dk6hqamPKBq3V+YorxVeQff4vfMnyvOI0yZrf+G
-	JGuA/cxqlXhdAjUQ+GcFI8439EcyZ/35gdvSy0xsbanXU/ed7gZ+/6mINVFXHslJQF8Y7fahpPh
-	GoCEBe4FERmpKJ871LENkKmDkRMB5LXk+uRZHPkLkiojQYErKZmRPx7VMsepzTIMTMrEbOe2SM+
-	ubUU8FBEYAiMgidV9SizdBtNWVhK+z3CmoGY2gBIVSK/SNmTakXtKqefvNqgRTNRNZLP+FbuSAo
-	VlnU2olK3/tfxg0C4E+3ooYR7UbZi+s=
-X-Received: by 2002:a05:6820:c60d:20b0:71a:ef8b:4765 with SMTP id 006d021491bc7-71bf2067ab8mr6079607eaf.47.1796677014986;
-        Mon, 07 Dec 2026 12:56:54 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3a6e3d5easm8086268fac.1.2026.12.07.12.56.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 12:56:54 -0800 (PST)
-Message-ID: <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
-Date: Mon, 7 Dec 2026 14:56:53 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwoWOn7J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045A61F0093B;
+	Mon,  7 Dec 2026 20:57:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677035;
+	bh=3xtV45ItZlivRDewp8h+6kh209gtiWabYWsveWnxanQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=IwoWOn7JEh9FHm10fRrnX1YUBVzYMikxsEBAmtA2rSjlJKmqMZ1LRRpJLlSi+swqS
+	 BaZ3IuXs/oJIHHhYDQu4ts91y1d4EPafx1I5M+LYTRHwZD5rvaEREEpyEfuih+xzHe
+	 2+u6uKYgfC8kpH7jgzVZwByeittej7vag2tRbEvGa05c59dzP8JmIZ+i/0e2stoHNd
+	 cIUfoCVx6JKGneZesm9MzKcMvRaH447wYL75AM/Nx6QkWLYFdqhgabi7mu9FTYX0J8
+	 TFiss0vukspiG3brIC/pplSiHdzsq0/+Z1k9cR1eE5YyrlDIdlM4diqhhyII8Gm/di
+	 +LRQU/3OHOZvA==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Han / =?utf-8?B?7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, jim2101024@gmail.com,
+ florian.fainelli@broadcom.com, lpieralisi@kernel.org,
+ kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com,
+ bcm-kernel-feedback-list@broadcom.com, robh@kernel.org,
+ linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Inochi
+ Amaoto <inochiama@gmail.com>, Radu Rendec <radu@rendec.net>, Chaoyong Zhou
+ <zhouchaoyong@ruijie.com.cn>
+Subject: [PATCH v2] PCI/MSI: Enforce power of two allocations for MSI
+In-Reply-To: <87wlpljfcw.ffs@fw13>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+ <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13>
+Date: Mon, 07 Dec 2026 21:57:12 +0100
+Message-ID: <87o6awkdw7.ffs@fw13>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -92,174 +70,214 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org,
- conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Andrea della Porta <andrea.porta@suse.com>
-References: <20261105212412.591931-1-elder@riscstar.com>
- <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <179665171109.82809.12982423677725704055.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
-> On 2026-11-05 15:24 -0600, Alex Elder wrote:
->> Move the bulk of what happens inside of_pci_prop_ranges() into
->> a helper function that builds up the value to be passed to
->> of_changeset_add_prop_u32_array().
->>
->> This helper will be used in the next commit to build the ranges
->> property for a statically-defined PCI endpoint devicetree node
->> when it has a "pci-ep-bus" sub-node.
->>
->> Tested-by: Andrea della Porta <andrea.porta@suse.com>
->> Signed-off-by: Alex Elder <elder@riscstar.com>
->> ---
->>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
->>   1 file changed, 83 insertions(+), 43 deletions(-)
->>
->> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
->> index 702675672fbc5..b202f45b3660b 100644
->> --- a/drivers/pci/of_property.c
->> +++ b/drivers/pci/of_property.c
->> @@ -8,6 +8,10 @@
->>   #include <linux/of_irq.h>
->>   #include <linux/bitfield.h>
->>   #include <linux/bits.h>
->> +#include <linux/ioport.h>
->> +#include <linux/slab.h>
->> +#include <linux/wordpart.h>
->> +
->>   #include "pci.h"
->>   
->>   #define OF_PCI_ADDRESS_CELLS		3
->> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
->>   					       ARRAY_SIZE(bus_range));
->>   }
->>   
->> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset *ocs,
->> -			      struct device_node *np)
->> +/*
->> + * Build a "ranges" property value that defines the mapping between
->> + * child and parent PCI address space for each of the given PCI
->> + * device's resources.
->> + *
->> + * Returns a dynamically allocated array of u32 devicetree cells, or
->> + * a null pointer if allocation fails.  The cell array is built as a
->> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in host
->> + * byte order.  It is suitable for use as the value of a PCI device
->> + * node "ranges" property passed to of_changeset_add_prop_u32_array().
->> + * The total number of cells in the array is returned in *count.
->> + *
->> + * Caller is responsible for ensuring the returned pointer gets freed.
->> + */
->> +static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
->>   {
->> -	struct of_pci_range_entry *rp;
->> +	bool bridge_device = pci_is_bridge(pdev);
->> +	struct of_pci_range_entry *entries;
->> +	struct of_pci_range_entry *ep;
->> +	u32 resource_count = 0;
->>   	struct resource *res;
->> -	int i, j, ret;
->>   	u32 flags, num;
->> -	u64 val64;
->> +	u32 first;
->> +	u32 i;
->>   
->> -	if (pci_is_bridge(pdev)) {
->> +	if (bridge_device) {
->> +		first = PCI_BRIDGE_RESOURCES;
->>   		num = PCI_BRIDGE_RESOURCE_NUM;
->> -		res = &pdev->resource[PCI_BRIDGE_RESOURCES];
->>   	} else {
->> +		first = PCI_STD_RESOURCES;
->>   		num = PCI_STD_NUM_BARS;
->> -		res = &pdev->resource[PCI_STD_RESOURCES];
->>   	}
->>   
->> -	rp = kzalloc_objs(*rp, num);
->> -	if (!rp)
->> +	/* First count how many resources will get a range property */
->> +	res = pci_resource_n(pdev, first);
->> +	for (i = 0; i < num; i++, res++)
->> +		if (resource_size(res) && !of_pci_get_addr_flags(res, &flags))
->> +			resource_count++;
->> +
->> +	entries = kzalloc_objs(*entries, resource_count);
->> +	if (!entries)
->> +		return NULL;
->> +
->> +	ep = entries;
->> +	res = pci_resource_n(pdev, first);
->> +	for (i = 0; i < num; i++, res++) {
->> +		u64 size = resource_size(res);
->> +
->> +		if (!size || of_pci_get_addr_flags(res, &flags))
->> +			continue;
->> +
->> +		/* Record the size in the range entry */
->> +		ep->size[0] = upper_32_bits(size);
->> +		ep->size[1] = lower_32_bits(size);
->> +
->> +		/* Record the parent bus address from the resource */
->> +		of_pci_set_address(pdev, ep->parent_addr,
->> +				   pci_bus_address(pdev, first + i),
->> +				   flags, false);
->> +
->> +		/*
->> +		 * For a bridge device, the child address matches the
->> +		 * parent address (including its flags cell).  For an
->> +		 * endpoint device, the (flags) cell contains the BAR
->> +		 * number, and the two address cells are zero.
->> +		 */
-> 
-> The encoding of the 'ranges' property for an Endpoint node is not properly
-> documented anywhere. Even in the pci-ep-bus.yaml binding, only the constraints
-> of the property is documented, but not the actual encoding. So the driver is the
-> only place where this property gets a proper definition, which is wrong. This is
-> present even before this series, but since this series touches the same code and
-> tries to extend it, it is the high time the property gets a proper
-> documentation.
+PCI/MSI supports multiple interrupts. The hardware allows to enable up to
+the maximum supported number in power of two steps. Quite some MSI parent
+domains require power of two allocations for that as well.
 
-I agree with you.  The 3-cell "BAR addresses" are clearly different
-from 3-cell PCI addresses, and I think it might have been helpful
-to have had that better documented before I began.
+Device drivers do not necessarily request a power of two aligned number of
+interrupts and on teardown the PCI/MSI domain the core code frees the
+interrupts one by one, which leaves the unused overallocated vectors stale
+and unusable in the MSI parent domain.
 
-So I will take a shot at documenting this address type (and
-the use of a PCI function's BAR number in its first cell) in
-"pci-ep-bus.yaml".
+PCI/MSI-X is not affected because it allocates vectors one by one and does
+not have the MSI requirement of consecutive vectors which all are based on
+a single MSI message where the device MSI mechanism indicates in the lower
+bits which of the consecutive vectors to trigger.
 
-Is there anywhere else you think it should go?  I haven't really
-reviewed this code for a month or so, but if it seems like the
-code is lacking a good description of the format I'll try to
-improve that as well.
+Fix this by enforcing power of two allocations for multi-MSI. This requires
+addinitional changes:
 
-> Please update the 'ranges' property definition in pci-ep-bus.yaml to properly
-> define the encoding. Especially, how cell 0 should be defined and cells 1/2
-> should be zero.
+  - The affinity spreading must take the extra unused vectors into account
+    and initialize their affinity mask with the default affinity mask.
+    Otherwise the interrupt descriptor allocation which copies the masks
+    would access the mask array out of bounds for the extra allocated
+    vectors. This is handled in msi_alloc_desc() to confine the insanity to
+    the MSI internals. The PCI/MSI core still creates the affinity
+    descriptors based on the number of used vectors.
 
-I'm not sure the last two of three cells is required to be 0x0.
-It makes sense to do that, but it seems to me *someone* might
-have a reason to use a different BAR-relative offset.
+  - Free MSI vectors in bulk and not one by one to ensure that the
+    allocated space is freed in one go.
 
-(Maybe I'm missing something though--please correct me if that's
-wrong.)
+    That ensures that power of two allocations in the MSI parent domains
+    are freed in one go.
 
-> Nit: While respinning the series, please fix double spaces after full stop in
-> comments.
+The downside is that this approach uses a bit more memory for the unused
+vectors, but the upside is that these unused interrupts become the target
+for a spurious interrupt on misbehaving hardware instead of triggering an
+adjacent vector which is owned by some other device.
 
-These are very old habits and I doubt they'll ever change for me.
-But it's no big deal and I'll do what you ask.
+The extra allocations are unlikely to exhaust the vector space on CPUs
+which provide a large space, e.g. the ARM[64] GIC variants. On vector space
+constraint CPUs, e.g. x86, this is not a problem either because those do
+not natively support multi-MSI. On such CPUs multi-MSI is only available
+with interrupt remapping. Interrupt remapping itself is a memory table
+which is sized to the maximum supported vectors of a device anyway. The
+actual vector consumption of the overallocated interrupts is not an issue
+because unrequested interrupts are remapped to a catch all spurious vector.
 
-					-Alex
+Fixes: 4615fbc3788d ("genirq/irqdomain: Don't try to free an interrupt that has no mapping")
+Reported-by: Han Sangwoo <sangwoo.han@nearthlab.com>
+Reported-by: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+---
+V2: Use nvec and not nvec_alloc for memcpy() and make the
+    affinity allocation depend on CONFIG_SMP. !SMP kernels hand in NULL
+    because irq_calc_affinity_vectors() is a stub so the whole thing
+    can be optimized out. - sashiko
+---
+ include/linux/msi.h    |   28 +++++++++++++++-------------
+ kernel/irq/irqdomain.c |   13 +++++++++++++
+ kernel/irq/msi.c       |   27 ++++++++++++++++++++++-----
+ 3 files changed, 50 insertions(+), 18 deletions(-)
 
-> - Mani
-
+--- a/include/linux/msi.h
++++ b/include/linux/msi.h
+@@ -161,29 +161,32 @@ struct msi_desc_data {
+ 
+ /**
+  * struct msi_desc - Descriptor structure for MSI based interrupts
+- * @irq:	The base interrupt number
+- * @nvec_used:	The number of vectors used
+- * @dev:	Pointer to the device which uses this descriptor
+- * @msg:	The last set MSI message cached for reuse
+- * @affinity:	Optional pointer to a cpu affinity mask for this descriptor
+- * @iommu_msi_iova: Optional shifted IOVA from the IOMMU to override the msi_addr.
+- *                  Only used if iommu_msi_shift != 0
+- * @iommu_msi_shift: Indicates how many bits of the original address should be
+- *                   preserved when using iommu_msi_iova.
++ * @irq:		The base interrupt number
++ * @nvec_used:		The number of vectors used
++ * @nvec_alloc:		The number of vectors allocated. pow2(@nvec_used) for PCI Multi-MSI
++ * @msi_index:		Index of the msi descriptor
++ * @dev:		Pointer to the device which uses this descriptor
++ * @msg:		The last set MSI message cached for reuse
++ * @affinity:		Optional pointer to a cpu affinity mask for this descriptor
++ * @iommu_msi_iova:	Optional shifted IOVA from the IOMMU to override the msi_addr.
++ *			Only used if iommu_msi_shift != 0
++ * @iommu_msi_shift:	Indicates how many bits of the original address should be
++ *			preserved when using iommu_msi_iova.
+  * @sysfs_attrs:	Pointer to sysfs device attribute
+  *
+  * @write_msi_msg:	Callback that may be called when the MSI message
+  *			address or data changes
+  * @write_msi_msg_data:	Data parameter for the callback.
+  *
+- * @msi_index:	Index of the msi descriptor
+- * @pci:	PCI specific msi descriptor data
+- * @data:	Generic MSI descriptor data
++ * @pci:		PCI specific msi descriptor data
++ * @data:		Generic MSI descriptor data
+  */
+ struct msi_desc {
+ 	/* Shared device/bus type independent data */
+ 	unsigned int			irq;
+ 	unsigned int			nvec_used;
++	unsigned int			nvec_alloc;
++	u16				msi_index;
+ 	struct device			*dev;
+ 	struct msi_msg			msg;
+ 	struct irq_affinity_desc	*affinity;
+@@ -198,7 +201,6 @@ struct msi_desc {
+ 	void (*write_msi_msg)(struct msi_desc *entry, void *data);
+ 	void *write_msi_msg_data;
+ 
+-	u16				msi_index;
+ 	union {
+ 		struct pci_msi_desc	pci;
+ 		struct msi_desc_data	data;
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -1611,6 +1611,19 @@ static void irq_domain_free_irqs_hierarc
+ 	if (!domain->ops->free)
+ 		return;
+ 
++	/*
++	 * MSI free() operations free the interrupts of each assigned MSI
++	 * descriptor. Except for PCI multi-MSI there is only one per MSI
++	 * descriptor. PCI multi-MSI free() can be done in bulk. If the domain
++	 * data exists for the first interrupt, then related interrupts must
++	 * have domain data as well.
++	 */
++	if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_PARENT | IRQ_DOMAIN_FLAG_MSI_DEVICE)) {
++		if (irq_domain_get_irq_data(domain, irq_base))
++			domain->ops->free(domain, irq_base, nr_irqs);
++		return;
++	}
++
+ 	for (i = 0; i < nr_irqs; i++) {
+ 		if (irq_domain_get_irq_data(domain, irq_base + i))
+ 			domain->ops->free(domain, irq_base + i, 1);
+--- a/kernel/irq/msi.c
++++ b/kernel/irq/msi.c
+@@ -83,12 +83,24 @@ static struct msi_desc *msi_alloc_desc(s
+ 
+ 	desc->dev = dev;
+ 	desc->nvec_used = nvec;
++
++	/* PCI Multi-MSI allocations must be power of two aligned */
++	desc->nvec_alloc = roundup_pow_of_two(nvec);
++
+ 	if (affinity) {
+-		desc->affinity = kmemdup_array(affinity, nvec, sizeof(*desc->affinity), GFP_KERNEL);
++		/*
++		 * Over-allocate and set the affinity of the unused vectors to
++		 * default. The caller initialized @affinity for @nvec, but
++		 * interrupt descriptor allocation requires @desc::nvec_alloc size.
++		 */
++		desc->affinity = kcalloc(desc->nvec_alloc, sizeof(*desc->affinity), GFP_KERNEL);
+ 		if (!desc->affinity) {
+ 			kfree(desc);
+ 			return NULL;
+ 		}
++		memcpy(desc->affinity, affinity, desc->nvec_alloc * sizeof(*desc->affinity));
++		for (unsigned int i = nvec; i < desc->nvec_alloc; i++)
++			cpumask_copy(&desc->affinity[i].mask, irq_default_affinity);
+ 	}
+ 	return desc;
+ }
+@@ -1333,20 +1345,25 @@ static int __msi_domain_alloc_irqs(struc
+ 
+ 		ops->set_desc(&arg, desc);
+ 
+-		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_used,
++		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_alloc,
+ 					       dev_to_node(dev), &arg, false,
+ 					       desc->affinity);
+ 		if (virq < 0)
+ 			return msi_handle_pci_fail(domain, desc, allocated);
+ 
+-		for (i = 0; i < desc->nvec_used; i++) {
++		for (i = 0; i < desc->nvec_alloc; i++) {
+ 			irq_set_msi_desc_off(virq, i, desc);
+ 			irq_debugfs_copy_devname(virq + i, dev);
+ 			ret = msi_init_virq(domain, virq + i, vflags);
+ 			if (ret)
+ 				return ret;
+ 		}
++
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS) {
++			/*
++			 * This only exposes desc->nvec_used and ignores the
++			 * overallocated MULTI-MSI ones.
++			 */
+ 			ret = msi_sysfs_populate_desc(dev, desc);
+ 			if (ret)
+ 				return ret;
+@@ -1610,13 +1627,13 @@ static void __msi_domain_free_irqs(struc
+ 			continue;
+ 
+ 		/* Make sure all interrupts are deactivated */
+-		for (i = 0; i < desc->nvec_used; i++) {
++		for (i = 0; i < desc->nvec_alloc; i++) {
+ 			irqd = irq_domain_get_irq_data(domain, desc->irq + i);
+ 			if (irqd && irqd_is_activated(irqd))
+ 				irq_domain_deactivate_irq(irqd);
+ 		}
+ 
+-		irq_domain_free_irqs(desc->irq, desc->nvec_used);
++		irq_domain_free_irqs(desc->irq, desc->nvec_alloc);
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS)
+ 			msi_sysfs_remove_desc(dev, desc);
+ 		desc->irq = 0;
