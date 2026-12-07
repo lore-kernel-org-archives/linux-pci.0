@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679509;
-	b=tZJNgpYaVkVFoDkulBcKhKkeWi+HYXsYZRxdbFTZtwSjAQbn7ORFbKb9Q61rDE3Y0+z6
-	 wlRKODlHW2sE8FjOcwi3LIX2m+3ceSYFGHwaA3hv1QLftVsLlAPZa/h6WcnmH5KozTfwj
-	 lwgHlEajqAL+iNJRvu10nzyyYXbmXqCTkEK2hPgTGVRVzsGH0u/SG03fLqYhkfhZAfAFv
-	 fOs0KJI+Vq9m+rrRN8aHske/4Z+Csg2eSqvrRh+5fW0Wg6IKw4Sv8hJx72shmszYyqcfZ
-	 9IXzgfoPYrKb2Hq9bD0C+ilktr3EcBedqyW8ARNnOuXjINBSwnmaQzvw+5om+Fvqb/g==
+	t=1796679511;
+	b=sxBqSjKXA9dgPpQos41D2ChkGmlYHWAmQs2BmYOt98qvMiSPA9BdvsJRyLKef+KeX320
+	 zd/muEHHpk/cz1IW166L+v/iAopPMQh8IMof9MzSyJTsbUYJD0ou041ZYT+JlgZ7889lJ
+	 otGEUgKgz18gc8tEMh3S2aUDw+dcLFauFLS089UM/qXOWyohxiYsJclcysQPhbla03vXW
+	 9E9JVsVSyBQRaW1Y6g3UsFTNu9WCEr8k5/xK+tAzOMxQXvhiWKihzdpdF2maXfUmts3hx
+	 OTSaVhwsnDbtxT//ii/5gaanyfuICqDYsfszvx6bSAKW3FH6S426uJt1XVeotrcZO1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679509;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=sUp3rYAjH2adRIuu8/oGacs4pNl88mv+ZZA6TlBd+xM=;
-	b=I+ebc+cPCssD1VFKSYGJdiQNnbXT3pDex5W/WJ8PEV3GAd2qHLB6YKIM/b4n5c7p+ddm
-	 eIL9Y8dlOzNNf7Xhdb7tTR9coUPLHAavpQtTLjgAho3PDDU2MNOrhThCglieZibStnT++
-	 RW9iMI+XOpQAjovbefOP9dBKQz0NE2ICHEKZ1lhJDv+R5r876Nbp4RUfdZdkOESAyTXyo
-	 ZjdPvP/J9TQ32guJez0QoTaYHGe/k+2WDHhoCypce2Pr/R+rDWrqG2X9krGb9As4Sjzts
-	 hzjPzhqfupmbR8NWDfoPBuvp+xPsKHAam1tBecPdt2qgG8XIbbfJ+GVI0+UPwAbappQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679511;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=s2QULc0YPQcbb4hZzDY0BMS4D6DSVpDnGbflTotpY7g=;
+	b=3dBpzu433qO9JVpd1jfmQ5xfR+PV0DyxaN55Xi95yOkp6g1i16uO2sXUYy43GTf9Gnvq
+	 PfAs41Jdk7IZRQZMBMIGYtQ+RtwrRdA6olLQqnILsRz/1JcXY7lNjBLShx6DNlfrFIxo7
+	 WOkhUhv0U2gE+UUl/5WUPnXMUQm9QCeLTNowROHFbnfhGoE4VMQvzv5z+tpCvaQJB6ZBZ
+	 1EZPz5TC9JrqPpJ+pz0Y1O2/sowSjf0/h75snO0oLtH3ca9i7Vt1uYQYHLsTuajc3twG6
+	 308ONyFTaM02dgcrZtG7eewa5tUqTlI3xJKRHQfwEGRDOfFHpVCK6umof60UVI7gKIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ag3JGJUS;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BML+cQiK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C50606A31C;
-	Mon,  7 Dec 2026 21:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C50606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47688606A33A;
+	Mon,  7 Dec 2026 21:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ag3JGJUS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796679509; x=1828215509;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=sUp3rYAjH2adRIuu8/oGacs4pNl88mv+ZZA6TlBd+xM=;
-  b=ag3JGJUSB0JYUkGNqPVuzJNETjxMcuVixwTR5UyZIOXiKjRRqQ03nASr
-   3IrwvZfOvqscnmzM41oKCM0mZhgRG1DRn3ENjsctertDcKjDqpE7Lt2Qd
-   P1/2RgwrOuHzZ/Q5SdUt2tmCuiWw8NnldrJacEDh/YZdEoENzv7cFndD6
-   gjuJAucmuntAfFJU5UHlMmU6/sKJTAuxzYGnXJncin5nT4IrNpjy8YObZ
-   Vl6lczvqKhYn9hAkMDKcmFc0hFDX5ojtt2XHPBjP7cS7WDWvA9JX1BgHW
-   H0r4TTk1BYbenavwl7nHBEQsLkOOyDH/D+sGWi0k/rFLE4QdBPktjUFiB
-   w==;
-X-CSE-ConnectionGUID: k/farWKrRuKSfNP/OzZ4bg==
-X-CSE-MsgGUID: h6y4zggWS1SMHqI2jcuAJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5547243"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5547243"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:28 -0800
-X-CSE-ConnectionGUID: cFqp3VB3TnOhIeTu7QY3rw==
-X-CSE-MsgGUID: NLf229/LSYKRy+ynDGzxww==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15057601"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.41])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:26 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH 4/7] PCI: Calculate optional size beforehand
-Date: Mon,  7 Dec 2026 23:37:43 +0200
-Message-ID: <20261207213748.2954-5-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
-References: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BML+cQiK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060CC1F00936;
+	Mon,  7 Dec 2026 21:38:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679510;
+	bh=s2QULc0YPQcbb4hZzDY0BMS4D6DSVpDnGbflTotpY7g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BML+cQiKpOSIsmfHuqJ8ZkpdIQO72uBsyVETOUxGMgk+ulWEtKady6CxEm5OLCbwm
+	 eGo+lPZB8YbDhbhg45SfvnAXTNM3xl+HJ7pzgwy8ME8ubkunPebScoZDGeIUIqTADp
+	 s8n/beU9/BbDpKP9Ku8FyG8f3SpmX+CPekN52gyH5p2cbuAq/0n2nifQihGFidNPbo
+	 jF//qd3Cp0jitCvzIbRwN6gdtlaKvfv2mbVAPBJB0UA59OVzBWj6ZCgXagv4xcZ7yW
+	 z4Q5c+fo9t56kuXpdphBwutIsrdD/t30fT4Xm24M51SgHRQRSakNkxEAIgYKTqOydC
+	 B2vL9opps+Bww==
+Message-ID: <sashiko-outbox-255185@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 14/34] gpu: nova-core: mm: add SharedGpuMm
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <7163e0b8f8fe10158742f7c217fc3609f5e4b62d.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <7163e0b8f8fe10158742f7c217fc3609f5e4b62d.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 21:38:28 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -80,59 +59,117 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-pbus_size_io() and pbus_size_mem() calculate the optional size of the
-bridge window only for the realloc_head entry and compare size1 against
-size0 to decide whether an entry is needed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: BarMapping remains invariant due to
+  ScopeGuard fn pointer
+- [Medium] gpu: nova-core: coarse SharedGpuMm lock violates DMA fence
+  reclaim rules
+--
 
-Calculate the optional size into add_size before the decision and use
-it for both. pbus_size_io() reuses its add_size parameter for it, as
-pbus_size_mem() already does. No functional changes intended.
+commit 9527f5329ebdb4fbb881856654c94d8fac5b85f8
+Author: Alexandre Courbot <acourbot@nvidia.com>
 
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
----
- drivers/pci/setup-bus.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+gpu: nova-core: mm: add SharedGpuMm
 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index 65fd7def4beb..4a352b058d34 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -1143,13 +1143,14 @@ static void pbus_size_io(struct pci_bus *bus, resource_size_t add_size,
- 
- 	resource_set_range(b_res, min_align, size0);
- 	b_res->flags |= IORESOURCE_STARTALIGN;
--	if (bus->self && size1 > size0 && realloc_head) {
-+
-+	add_size = size1 > size0 ? size1 - size0 : 0;
-+	if (bus->self && realloc_head && add_size) {
- 		b_res->flags &= ~IORESOURCE_DISABLED;
- 		pci_dev_res_add_to_list(realloc_head, bus->self, b_res,
--					size1 - size0, min_align);
-+					add_size, min_align);
- 		pci_info(bus->self, "bridge window %pR to %pR add_size %llx\n",
--			 b_res, &bus->busn_res,
--			 (unsigned long long) size1 - size0);
-+			 b_res, &bus->busn_res, (unsigned long long) add_size);
- 	}
- }
- 
-@@ -1377,9 +1378,10 @@ static void pbus_size_mem(struct pci_bus *bus, struct resource *b_res,
- 
- 	resource_set_range(b_res, min_align, size0);
- 	b_res->flags |= IORESOURCE_STARTALIGN;
--	if (bus->self && realloc_head && (size1 > size0 || add_align > min_align)) {
-+
-+	add_size = size1 > size0 ? size1 - size0 : 0;
-+	if (bus->self && realloc_head && (add_size || add_align > min_align)) {
- 		b_res->flags &= ~IORESOURCE_DISABLED;
--		add_size = size1 > size0 ? size1 - size0 : 0;
- 		pci_dev_res_add_to_list(realloc_head, bus->self, b_res,
- 					add_size, add_align);
- 		pci_info(bus->self, "bridge window %pR to %pR add_size %llx add_align %llx\n",
--- 
-2.47.3
+This commit introduces SharedGpuMm to wrap Mutex<GpuMm> behind an
+existential lifetime so it stays covariant, and updates BarMapping to
+use it.
 
+> diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
+> index 7183bdf8bbdf0..680f3d9321d9a 100644
+> --- a/drivers/gpu/nova-core/mm.rs
+> +++ b/drivers/gpu/nova-core/mm.rs
+
+[ ... ]
+
+> @@ -126,6 +128,33 @@ pub(crate) fn tlb(&self) -> &Tlb<'gpu> {
+>      }
+>  }
+> =20
+> +/// A [`GpuMm`] shared between several users, serialized by a mutex.
+> +#[pin_data]
+> +pub(crate) struct SharedGpuMm<'gpu>
+> +where
+> +    // Hide the mutex's invariant resource lifetime so `SharedGpuMm` rem=
+ains covariant.
+> +    exists<'res>: 'gpu,
+> +{
+> +    #[pin]
+> +    #[uses('res: invariant)]
+> +    inner: Mutex<GpuMm<'res>>,
+> +}
+> +
+> +impl<'gpu> SharedGpuMm<'gpu> {
+> +    /// Creates a pin-initializer sharing `mm`.
+> +    #[expect(dead_code)]
+> +    pub(crate) fn new(mm: GpuMm<'gpu>) -> impl PinInit<Self> + 'gpu {
+> +        pin_init!(Self {
+> +            inner <- new_mutex!(mm, "nova-core::gpu-mm"),
+> +        })
+> +    }
+> +
+> +    /// Runs `f` with the memory manager locked.
+> +    pub(crate) fn with_locked<R>(&self, f: impl FnOnce(&mut GpuMm<'_>) -=
+> R) -> R {
+> +        self.with_inner(|inner| f(&mut inner.lock()))
+> +    }
+> +}
+
+[Severity: Medium]
+As reported by Danilo Krummrich on v5 [1], does wrapping the entire
+GpuMm in a single mutex violate DMA fence reclaim rules?
+
+GpuBuddy and Tlb already have internal mutexes, and Tlb's lock is
+documented as part of the DMA fence signalling critical path that must
+never be held across reclaimable allocations.
+
+With SharedGpuMm, callers such as BarMapping::new() -> BarUser::map() ->
+Vmm::prepare_map() hold SharedGpuMm::inner across GFP_KERNEL allocations.
+This will deadlock with memory reclaim calling dma_fence_wait() once
+fence signalling uses Pramin or Tlb, and serializes GpuBuddy-only callers.
+
+Synchronizing Pramin directly (or rebasing onto the granular inner
+GpuMm locking in drm-rust-next) avoids coupling GpuBuddy and Tlb to a
+coarse lock.
+
+> diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core=
+/mm/bar_user.rs
+> index 8f665fb674e14..4b5b8a6bee3a1 100644
+> --- a/drivers/gpu/nova-core/mm/bar_user.rs
+> +++ b/drivers/gpu/nova-core/mm/bar_user.rs
+
+[ ... ]
+
+> @@ -177,7 +178,7 @@ fn drop(&mut self) {
+>  /// Resources required to access and tear down one BAR1 mapping.
+>  struct BarMappingResources<'res, 'reg> {
+>      access: BarUserAccess<'res>,
+> -    mm: &'res Mutex<GpuMm<'res>>,
+> +    mm: &'res SharedGpuMm<'res>,
+>      region: VramRegion<'reg>,
+>  }
+
+[Severity: Medium]
+Does BarMapping<'res, 'reg> still end up invariant in both 'res and
+'reg despite switching BarMappingResources::mm to SharedGpuMm?
+
+BarMapping stores ScopeGuard<BarMappingResources<'res, 'reg>,
+fn(BarMappingResources<'res, 'reg>)>.  Because ScopeGuard<T, F> is
+covariant in both T and F, the function pointer puts 'res and 'reg in
+contravariant position alongside the covariant T, making it invariant.
+
+Callers therefore still cannot shorten either lifetime or store
+BarMapping covariantly in a pin_data self-referential struct.
+
+Using a higher-ranked function pointer for<'a, 'b>
+fn(BarMappingResources<'a, 'b>) with a late-bound unmap_on_drop
+function, or replacing ScopeGuard with Option<BarMappingResources> and
+a Drop implementation, would preserve covariance.
+
+[1] https://lore.kernel.org/r/DN5GUG9ZOIR0.1MSRUTV4H8B67@kernel.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D14
