@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660902;
-	b=3bA++YX6/o9QbRpf4fXs8i8yOGTeB7CaXZKMqQPK22Y+Y5QWXeM7irun6bb+/3n/0/t9
-	 Uc1b6KUixnvAiRqUpssN3nERWcIW/yIGerq2mghSiJQv1XVrk6iRgnqLqh4mhlYhbQKv7
-	 Ny+AVWcz5GeiY80EAIr34XclIbncWPODQMXNJD7Fr8ah1DDsb6xsLDnUvT0c45hRPQSp2
-	 tlRV9UPkValgYoN+dYfUgGX8c7nT7FnzNp3dfIZBmuah23dHZ9VzBAC1P564IIHtc2KRe
-	 y+R3Kw3wxt7rZDXsehVgLt1F80RkdnQpIuAx6ffrd5PjpaqOSDpLVWuE96ba2bfm8BA==
+	t=1796660974;
+	b=FdSZcadk3M8eXatjsamRssSnrP1Q39xxGFbLOk7iSz3DlShwVs3H8j4qXWCF2GKuIsJq
+	 4OgPPBNAgoiq22NGhn9ZcnS/GXXY1XnI6PuoFTExSwj8P7ABWS6IDg9DRfn0rju69cMLL
+	 5OE4h1wgEjNAma9ImG1zOF3MEhWpDp7Ljzqy/zo8Can2Jzul7bZvq/2c/sw3Zd753YH6x
+	 7NN0NPp/xCprta9gy3xw9it4gJSo6ynX/1H6W3sfd1ShUla+g0KkiSHOwWf2X/GHy3DKq
+	 NMbVqVKmtsQI6PSsjxZIL0XBPf3j605ewQ82Nfg2n2O39HdnulCmwSx3hzKthzDRNZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660974;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Yk2fqnrFrbA/c8XlI+BzzwWnRvoW0ZS4n6NiC8tohC0=;
-	b=cfDNHIMXp+Idf4Y2eCSw+Nnd73k8qdm3XAIkewZoCtj6K3JK9R8ytIenTmYmgUV5eiRE
-	 vkiihToUB+uW1f3Udy1g4+YAH+UGlfQ8/6YJkvR0LIyHcxhLoNSHWf3eYrTHHCYZQNLhT
-	 x8sb4kssXQuvljb+RIqp3lGi/GFi3kMcscd8Y0igwj7lEPh4xbWIlk+f9MFD4Hj+Nv9DS
-	 Y8dr8UX1JlQ7f+FwRnSreN4a/W40vYdxdqJ96KVvf7AgRjoykwUt0oirgU8Mr6a9xWgUs
-	 IV3kzPbZYVw1SckNqHIkdDSsIpz8s9maayyHrVbklpgO1xeeLX2ON+8DN6l+2YccNmA==
+	bh=FVLclx0Mf4vP2elHX9oOv7zcuRrL839iC5UaXKmdcZg=;
+	b=5hIm//csg7SLANACghZ0LX+70L88Wh72TSpYXFUZeTfkpR/KB7+tUsXGxC1izLvS9oZl
+	 W+51rccfF4fkaaOqbrF61HNyEUgTYfDLKQDF3jWWK5z3VqsgV6xxd0Rb6xIpmsOGs0+vw
+	 9MaduOqZ2JqtjFvd8NY9FvAinKLLlM5fFfT16I/vcmUernzQY+ZDZ7JZ6ZBTWpX/Usvt8
+	 FQxSwUSEy++LNgy2azCwebxbH52rSzg7OHja6XApXSNPd3myIEOckl9RNplvGv/zWTCzH
+	 tdkpcO4pu1xMKj7BoAnApKcR2CIpookujz5kfTMIefTJW7yDQaewHy+PILqV2iaS5qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JwGmWP2N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XMsvV/jO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD52606A322
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 16:28:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A626606A31D
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 16:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JwGmWP2N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84D5B1F00A07;
-	Mon,  7 Dec 2026 16:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMsvV/jO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C888B1F00A10;
+	Mon,  7 Dec 2026 16:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660902;
-	bh=Yk2fqnrFrbA/c8XlI+BzzwWnRvoW0ZS4n6NiC8tohC0=;
+	s=k20260515; t=1796660973;
+	bh=FVLclx0Mf4vP2elHX9oOv7zcuRrL839iC5UaXKmdcZg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JwGmWP2NyKpswavmsMnDof5aLF6AjTn/6pOrYWYmfW53H/QklDTj5WnSyq80A1XOI
-	 wM8ErTAe5zmpbcit8W4x+GIINWNp4Ia9yiBBKMiIz7DMC/w9Hx9xosftWQDwFpKjev
-	 9zU2RGp4PmKchRsbrnfZJFm1xg3nZEBchK23h1/7TrBjfKplTO9o0OFzTz+MZx9wWz
-	 mW85oIBj0yFW03Qm5kE6UpdVYSWYanB4W8CJQKlaCJ03zEVffANJCQSUVOWG7wwaUY
-	 z+sev+RP1kI4M7w2nhf3VBXVUK8JpAL6K8xN16KpSs0+KebWUesvhP6LIpBg+el2Zv
-	 Qg4dOWU0kC4Yw==
-Message-ID: <sashiko-outbox-254472@kernel.org>
+	b=XMsvV/jOIbwGB11EY1U+pezUtQR35vABJorYlWy65VCUfVyp+7YnygqtbxEI5uFr3
+	 tDtdxMT4uYHY1RU+caFsgeB1raRKlWjhrdFlmylMrqQbCGQgH1kMtbFEce2YosxUB/
+	 aR+FMyhNcVq9lcwhLnkdtSK59WN/Vixx5hWpU8h8Od8Sfz9H2lfOd6OXgJSOrSeo0y
+	 i60tiQFf0I7NSr7Dn4XUiALJYjv1inLW/X5Ab6LiS2Aq2PujdCLZGA6NPnUOC14TBs
+	 BmV+lIiOk8CLFeYW3QJEiawBZWCrGXbF7IdvO7ltrmRrzhMUqF93Q9a48u3t3+Bzzi
+	 AVzJv8kX3U8JA==
+Message-ID: <sashiko-outbox-254475@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v23 00/14] vfio/pci: Add PCIe TPH support
+Subject: Re: PCI/MSI: Enforce power of two allocations for MSI
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chengwen Feng" <fengchengwen@huawei.com>
+To: "Thomas Gleixner" <tglx@kernel.org>
 Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261207114818.44003-1-fengchengwen@huawei.com>
-References: <20261207114818.44003-1-fengchengwen@huawei.com>
+In-Reply-To: <87wlpljfcw.ffs@fw13>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+ <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:28:22 +0000
+Date: Mon, 07 Dec 2026 16:29:33 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,33 +66,76 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Sashiko has finished reviewing this 14-patch series:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] genirq/msi: slab OOB read and is_managed corruption in
+  msi_alloc_desc()
+- [Medium] genirq/msi: unguarded irq_default_affinity breaks !CONFIG_SMP
+  builds
+--
 
-- Patches 1, 3, 8, and 9: no issues found.
-- Patch 2 ("PCI/TPH: Fix tph_enabled concurrent update race by b..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 4 ("PCI/TPH: Refactor pcie_enable_tph and add requester..."): 1
-  potential issue (1 Low)
-- Patch 5 ("PCI/TPH: Refactor pcie_tph_get_cpu_st & add requeste..."): 3
-  potential issues (2 Medium, 1 Low)
-- Patch 6 ("PCI/TPH: Add helpers to check standard and extended..."): 3
-  potential issues (2 Medium, 1 Low)
-- Patch 7 ("PCI/TPH: Add pcie_tph_set_st_entries() batch ST entr..."): 4
-  potential issues (2 Medium, 2 Low)
-- Patch 10 ("vfio/pci: Reset PCIe TPH state on device open and close"):
-  1 potential issue (1 Medium)
-- Patch 11 ("vfio/pci: Add basic NO-ST TPH VFIO device feature su..."):
-  7 potential issues (1 High, 5 Medium, 1 Low)
-- Patch 12 ("vfio/pci: Add IV-ST TPH policy and TPH_PROGRAM batch..."):
-  19 potential issues (1 High, 14 Medium, 4 Low)
-- Patch 13 ("vfio/pci: Add DS-ST TPH policy and TPH_RESOLVE capab..."):
-  5 potential issues (1 High, 3 Medium, 1 Low)
-- Patch 14 ("vfio/pci: Expose per-device TPH state via debugfs"): 3
-  potential issues (3 Low)
+commit fab289efaf5353f15832b53f6dd97af91cbec77e
+Author: Thomas Gleixner <tglx@kernel.org>
 
-Detailed reviews have been sent as separate replies to patches 2, 4-7,
-and 10-14.
+PCI/MSI: Enforce power of two allocations for MSI
+
+This commit rounds multi-MSI vector allocations up to a power of two in
+struct msi_desc, over-allocates the affinity array to match, and frees MSI
+vectors in bulk in irq_domain_free_irqs_hierarchy().
+
+> diff --git a/kernel/irq/msi.c b/kernel/irq/msi.c
+> index e1d85035dbc83..5d3574f9008ac 100644
+> --- a/kernel/irq/msi.c
+> +++ b/kernel/irq/msi.c
+> @@ -83,12 +83,24 @@ static struct msi_desc *msi_alloc_desc(struct device =
+*dev, int nvec,
+> =20
+>  	desc->dev =3D dev;
+>  	desc->nvec_used =3D nvec;
+> +
+> +	/* PCI Multi-MSI allocations must be power of two aligned */
+> +	desc->nvec_alloc =3D roundup_pow_of_two(nvec);
+> +
+>  	if (affinity) {
+> -		desc->affinity =3D kmemdup_array(affinity, nvec, sizeof(*desc->affinit=
+y), GFP_KERNEL);
+> +		/*
+> +		 * Over-allocate and set the affinity of the unused vectors to
+> +		 * default. The caller initialized @affinity for @nvec, but
+> +		 * interrupt descriptor allocation requires @desc::nvec_alloc size.
+> +		 */
+> +		desc->affinity =3D kcalloc(desc->nvec_alloc, sizeof(*desc->affinity), =
+GFP_KERNEL);
+>  		if (!desc->affinity) {
+>  			kfree(desc);
+>  			return NULL;
+>  		}
+> +		memcpy(desc->affinity, affinity, desc->nvec_alloc * sizeof(*desc->affi=
+nity));
+
+[Severity: High]
+Does this memcpy() read past the end of the caller's affinity array when
+nvec is not a power of two?
+
+msi_capability_init() allocates affinity for nvec elements via
+irq_create_affinity_masks(), so copying desc->nvec_alloc elements causes
+a slab out-of-bounds read.
+
+Because the loop below only overwrites .mask, the out-of-bounds bytes
+also clobber the zeroed is_managed bitfield on the extra entries, which
+alloc_descs() then reads to set managed IRQ flags on unused vectors.
+Copying nvec * sizeof(*desc->affinity) bytes would avoid both issues.
+
+> +		for (unsigned int i =3D nvec; i < desc->nvec_alloc; i++)
+> +			cpumask_copy(&desc->affinity[i].mask, irq_default_affinity);
+
+[Severity: Medium]
+Will referencing irq_default_affinity here break !CONFIG_SMP builds?
+
+irq_default_affinity is only declared and defined under CONFIG_SMP, while
+kernel/irq/msi.c is compiled whenever CONFIG_GENERIC_MSI_IRQ is enabled
+regardless of SMP.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
-3-1-fengchengwen@huawei.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/87wlpljfcw.ffs@fw13=
+?part=3D1
