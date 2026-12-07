@@ -1,109 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.133
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796656324;
-	b=OWgUlgqZvdMYvUHMefYUcpX8zByFfCBZdYsB2kvIzfssNfvrh98zb0Mkv9tXWaEkqS2/
-	 Lbu/fkLUqXkMWGc/oQlU4ANwCRuAEun1kKZhiepRPvRsaWjX5hfxCW6MD329aN/Bgs6s6
-	 6lt7CN2vCouw44731p8JjhIP+zzuh9sq9TOaL92p+PM+hRr++3vbTIuekGBHUFvmxNyGq
-	 plzGV/yzJRTB7SYRpqG0n0gsueWXWsCrtJ8Bd1eC1z+ssvWL/6cNyxQJ3Phw1xV7zd5Nn
-	 sbesYci67HTaClajZ8DhETzr4eRQzkIgY/RqHTrYzyWnJOuitpzgl1E3Wu4e5MEtOfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656324;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=H3hwgPrvBwDB2mYkLnBeCNqZ0AVQZIz3AGiA8VTPTvc=;
-	b=rWtOylXcQJu2FBa5FRmIdNkjp4POAUdMZi224SJ7UIn3mOHEh5vUJ/ZsEajOobM24d9a
-	 Ha37+zdIb12vt+Quh5jwXXsti1TPUCnX9eellSpS4TCfAqjLc2c/y7JK9Ti+YNWIoeARB
-	 mCDVdr6Yj67gwhpKrJ6gEKmftbO7xED7eHn4fGvXUVp1pZSIzDztBvZ9uJM64udzALgjq
-	 QHlkohx35ol1cAjp7IQefFQ+iG7uYDyM61q1rvAegKDZw3Dd+iF7Tx/U5iTp6KeX1qAaw
-	 wACC/axfUL/U2JtbZdEeFKOPCne5uKXV6xgctTMQeT/L8oZaXtQiZUYMG9pWFEXv/xg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ivcW8x+B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.133
-Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020133.outbound.protection.outlook.com [52.101.195.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796656823;
+	b=OULuQVo5arFf2aeFE6c4LhXGODvTfICNhLihn+RaOf/6XLtt36iUs6wd+2UjgVZwaAsy
+	 H7VlHKMU7fg4jBPBVBA39C4AbKZsnwXIKpIuwuCmHWt1krhnChGXzEM3lml7RAq2xENVw
+	 Qwo9ePsGJFQXhTJmLJfMXBWTDNCVXxYVESW/8tLZO76R8mixR3l+UOubRZOPPxOJnj3Nj
+	 xMw3A0IQxK8FJgvRTYJJHk7GKYaM11FePmwVf6T4v8X6JwKlqVd7qCx1UyOd3VdT7GDTg
+	 wdJJ2vfsDDEa7S0iNkkdycMQPbm4peql3j1f/zA16mzC2A1a6+mHc1oXv56TDX22BbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656823;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=KXMakJNQhDmEl4gFGpMeaCnvM/yrjAPmor/eqZND2zU=;
+	b=HhovprH+TkVZ57O9Fu7MLZNJaO3pPbLWB1Qbcov3lsQNuYuJ/zD6EcopWR15a0pUhpAC
+	 b4kRw8bKtSkho6kwQtgSVahgGAqofiacns1zSTVyxCLiKbRNiczxgWXZ9E14AV0RJ0B29
+	 BbCl6+hYXUVGem0QZCSU76OL17ynZReg+lIzpwBcKn9KSCDESx4bgrUiZK7IREHrSM/rA
+	 Xx8equE9WWtABrJnEqKzgf/LgifafxZh6+6dEfTCcafoAUP8LoBQX/+F5hywFZQOEUZAe
+	 5NXtNbOOdtLEyWLvRmxQMD9Itdskj615j4wKID5zGOZZ7tK+D3ukNG+sl1aclJcTm6Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaM+S8aH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAB1606A692;
-	Mon,  7 Dec 2026 15:12:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEAB1606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4389C606A685;
+	Mon,  7 Dec 2026 15:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ivcW8x+B
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EA9jveUQx+ylQABvM+lgUtc/DQ9++6TZhS+Ydb/L6WPELhE9/sn4wQjjaD2SLzai8Ft6/9wrUNNDNF7RAh7J7eoTzwxnbsfDVM+WyAzfmthjtvoK9heBVBFG46K4AfXvdntTUa9tkQUqfIKT944mMvtmszqzFq/jftOkq/gUyrNv1JKQlNTV4h27fOl8OHiVJVaHpyDpYWyY4rSy86mQiD8ziCqhNWQlvXCv1gh74mZ3MyL4GeW3dEf35wTdE7ehO93IRTDcb6yukrvrWshAllJ7cJvHL2qg+z79AB4c6hOnjXO4K4a/28KIs/WwNf16wcBJNKscK1T8B0QUjzW+4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=H3hwgPrvBwDB2mYkLnBeCNqZ0AVQZIz3AGiA8VTPTvc=;
- b=j2f1QE/hVDlWX9sVjVdcdIDhUIy5ybb4+G8aKmClSsmJLASKoEck+PlA65BtpBIlxR4wAEwMBcoF2pC/ZSiM0BC7ZxrIt6CtyOYsx4TRyESpqKQFtyJX8EvvopPJFB+JiKJoxp1/lY+bQjJ25DPVFtB5lYEtmA2EAV2e3CwJPePHrrY6PumCm75Tiji/4DHuN/3e/H+RbAD/cOmX5yr8SsshrcApRWEhjouyU1yxtWDfw6RLuRIWmfV8uiic5U4t0HGKPRlhE6MHIPTNwwh3cioNtIsYXTqFiGNKGV+xraxWJ+T3U5endBRCGa66iW8b4i6HdvsSduyl6inIvRMmAg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=H3hwgPrvBwDB2mYkLnBeCNqZ0AVQZIz3AGiA8VTPTvc=;
- b=ivcW8x+B8417rMIQQxr8m+RjwZRXy4x8timfAk/5aiES0evtCNm5K68lKIDo3J7rt9be/dyBxm6Rx5xmpgivoRQChiqk6Wa/hVBqpJEuFkR6NiOtGWFtG2ARFyyfz2xm6WQiXo80Qn2BNmRj6XNsDi/5GmXYsZfo84iHNztN7h0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWXP265MB5830.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1ac::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 15:11:58 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 15:11:57 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaM+S8aH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE1611F0093B;
+	Mon,  7 Dec 2026 15:20:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656823;
+	bh=KXMakJNQhDmEl4gFGpMeaCnvM/yrjAPmor/eqZND2zU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LaM+S8aHAEV9g3JSVGADwTIqqR/1kMEBctpyVx+r2MIZIqcflLu0atBbX77L3/QCX
+	 cVulsirQBWjobgDs9WzVDsw6Zxuw0pYzDfMfx3scHla8EIatvIYLoQdWS18dDRBYU3
+	 E0vVhQkxmWtcY86HDwzq96ZqrpEfVg7cAr+RYlPuRSmWf1iJ0j7cuf/J8bZrKHL1wy
+	 XXbNl11Fx/F7dTZtOt+hL3TiVtkTacACX5DgaNr6n7xlJYjwkf5PS5imm7P4/4GKIz
+	 n3/SbfBNArKRSxnpuXs/f7SIfzTN1cAXLR5qRTDOU08eLLKQY8DM1+3tOZB/qxP5Uc
+	 tG08knyYzEk0g==
+Message-ID: <sashiko-outbox-254340@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v23 11/14] vfio/pci: Add basic NO-ST TPH VFIO device
+ feature support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chengwen Feng" <fengchengwen@huawei.com>
+Cc: kvm@vger.kernel.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261207114818.44003-12-fengchengwen@huawei.com>
+References: <20261207114818.44003-1-fengchengwen@huawei.com>
+ <20261207114818.44003-12-fengchengwen@huawei.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 15:11:56 +0000
-Message-Id: <DNELID5ZT1UD.26E0982C7B7ZG@garyguo.net>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-Subject: Re: [PATCH v5 3/4] rust: mm: add VmaRef::size() and VmaRef::pgoff()
-From: "Gary Guo" <gary@garyguo.net>
-To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-4-xinmengs@nvidia.com>
-In-Reply-To: <20261204041727.4021092-4-xinmengs@nvidia.com>
-X-ClientProxiedBy: LO3P123CA0019.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:388::15) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+Date: Mon, 07 Dec 2026 15:20:22 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -112,84 +60,263 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWXP265MB5830:EE_
-X-MS-Office365-Filtering-Correlation-Id: 347e1c46-2432-4e91-0cf1-08df54746f58
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|366016|376014|7416014|23010399003|10067099003|261102123227099003|56012099006|261021121427099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	AUl+BNrQLf6PQV+YzrFgksk9h+ELlBdOtUVtCd0BK4XI6Caao8nYwLu0M1HuegVOOc5QovO8xLCAufEO/5zKCWbhgL1NcP+0A8szNX0HkuCPMLd2Q1xffEDlFUx4dl1CJMEPB0Lo07Yd5hIM1kn6HxUnpqtRVsVYrVf1VJoSwScBSQy1ZbJ7vo850KF4/tLi7ek/7tJmdabNQb23mG7cJ4q1MYLzq8p0K51rtejvr61iLXQM6AUDOVszpzdlP9Fmy2PX3Qv1tr1nXsMhqmVqfmGrwbvJDAot4ZGHUXUPP71KtMXfm9/l+RYf1m0mUIDe4FgLj38JINZ2hyT1yWyky+CEn/0b+4MaqNdUgVVRID5kftvrGqQjOaDEIsWB+gGiPenkx0SJUOTvzTyDWoOc2wtAXJwvJhU/8x9qU3BzfHVBdBpVXKiHmhowhgsMJ0GtDr0MWm51j3IF0R4TuIWbd+Q3rWAU6Fe+bosJSZQoBdC7ACRVmAKTU9dms5g/3dcO9LeL90gqyfs0kk3SwH5D6DflFFb3BOozvJmHuAVm5/BRhcRlgt7kTEvr1aDe9ZFt3rWvDAhn1pCADWRiAPXyprcmcc6WW0of8NyGGLUuPY0VDIZHSd/QTpupS9jYUroFnwkJHTYXYpsd+uGhseb3I1bsHavIxkRHjf1leUaSsLE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(366016)(376014)(7416014)(23010399003)(10067099003)(261102123227099003)(56012099006)(261021121427099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Z3dENHJCVTJ3dmtWSFp3ajRyWE1odmVjU2NpN2paWDM4VysrbWZ6OWV2U1Qw?=
- =?utf-8?B?bDZvbEwxekllVGJ3bmVHSTJmVS9xTnJtbVp2bllwQzJDRTRYUnhRaUg0T0E2?=
- =?utf-8?B?U2tYSlRRc2p3c1YxWGRRYjJEdXdoYldjN3FpSHlKZnpBYmIySUNDTHU0N3Mr?=
- =?utf-8?B?YlRlMVh5Y1lFVk9RUzZnSTMvYVAyalpkRzBFeFdHOExUVlB2SlQ5b2dzWTNY?=
- =?utf-8?B?VXpGYWNGVUpnQXBnOXRSSG15UEJpSTNYWEpJS1ViY0JvVmJ5R05SZlV1MDYv?=
- =?utf-8?B?cFNBRlo1YUlIdHhyRkVWTlVDN2ZLcXN4R0EwVzNFYmQ1WVJmRHZXQm1QdmNk?=
- =?utf-8?B?cmVLWkFvcHVwbEJvQ1dZbndmZEh1Ui9XMGZxU0FXeUZMWm1iR09oSTBYbDdv?=
- =?utf-8?B?SVB3dkZxRDFxTSt2RXFsL0ZnbXp1dFBnaGUxckEwT052dG5Bc3JUdzhoSVVP?=
- =?utf-8?B?RU1RdmN6TkkrWU1FbTU0ZXlOSE9oaXJaeGhsUnpUVFQ3ZCs3YkcwRENDZXB5?=
- =?utf-8?B?RWhLaVI1bU1IMWtSWnFxdTJoaHNUOG1HS29TTzlySGsvRThNS0cxQWxhQXY0?=
- =?utf-8?B?Ykl0elhVeSs3dFlkTGtxWXNsQ1d5bSt1am9PZGRnQ2JoUytmL2tOQjA2aXRy?=
- =?utf-8?B?Nzh0eEVwTkNpSjU2OUwxR3c5VFlHMm1qcEdDWWlVYmVSVklKOXZVQVFHMlM0?=
- =?utf-8?B?YUVwdDhZRHhCK2NQdnF3UlpMeS9WNWZPZmZ5blMwMFJPbC9DT2xVQk5hR2lZ?=
- =?utf-8?B?djdMQXVueHlLT2VBRG0xRUs3U1VyY2dFQWg3TWNyWTk0b3ducmVnNlRIY3ZT?=
- =?utf-8?B?a09GOFlEZmFJOGVwWDQxOHl4eTZyVk5JK2pwVGtlaWl1WW9XVG9pTlgra05S?=
- =?utf-8?B?ZTcrRWdhTTBzK1RKUkpsSmo1SHVpaFV5eStyVXR0N2JrSzJsdUZaREhVNFRk?=
- =?utf-8?B?Rzh5Rk14U05hcEJ5NzVsUnI4eXB2ZlEzejc3ZEsvc0V5UG9nM2RZNGl4VW0x?=
- =?utf-8?B?YnVjcFZScDZTcThuZDRRRWxJV296SVptbC9WNlhTYTNjVmg1TFdIRGpkY3Vy?=
- =?utf-8?B?aUd4K3ZZcVdCbDl0RitTTDhJUXk5c0tjTVhKNFNSdmE2VmRBdGZpN0FJc202?=
- =?utf-8?B?N2tTZkkramtRcDR5azZJU0xWT3JKWDVwd2ltVDJ3NDU1RTRGbmxRTlBxVUM5?=
- =?utf-8?B?eEdRSnRFQ21HRUxLaUlsZ2NJZTQvNGFheFp1S29HMjdkRlI0VzlPeVV2ZDNN?=
- =?utf-8?B?K0psdlZhYU1ONjF3YmNZVkIydzkwOFowZlhBdkxibDhMRGFkbmtWZC8zejcz?=
- =?utf-8?B?NjVnRVAvSUVSb1NJRGg4UXFLNEdWMTRZcHBUdVkvblA3Q2RMMGpqUWpkdkpp?=
- =?utf-8?B?ZEtHYlFBOUxNMktKU1gyKzJxYmdwRE9RaEJCbWE1a2RNbkFjSWJlSm1YRUZp?=
- =?utf-8?B?b05BblgvODdycExmVVErUkFTUWhiTVB4bEM1YkNGdW9SSldwTmRtUUlyZnF5?=
- =?utf-8?B?VlpLY0xtcnJSQjVBWUVMQ0FjUi9TWE10UzNqSU0wV1J0dTcrUnZoR3hxanN3?=
- =?utf-8?B?alY0VUdYWTd2MHp3cEp5T2EzU2VQVFo3czdCUUhGeXR6SzZPc1NBNVhDRW1O?=
- =?utf-8?B?bDNHcDhQZ3p5aUd1WjR2RDhaN20yZ2hJcGtneCtXclRHZ28zV21vL29jOU5p?=
- =?utf-8?B?ZXFmRnhtcVY1ZzRZb3IvK3M1T090UmUrb0FEMmtFcG1sbWx0UDdEWGJCV21U?=
- =?utf-8?B?aUNicTBIb2tuZC9ab0xqVm1yTllzcElHMDRYQWpaald0aDA4NjNQcmdiVmZ1?=
- =?utf-8?B?MFZLZ3VicXRtNUcyZjJwam1YeEtOWFpLdG4xdUxqZUZPTjVzM1dnSU5Qcldm?=
- =?utf-8?B?MjlGaWI4SHV6c2Rza0xwMXVjNUozOTVyRWVKUDBHbEp2RXV5WCt3NXZiYjV6?=
- =?utf-8?B?OFNIZm5OWUdtdzROOHhnRXFiVWlONGJxdTVyenZ0dS9KczRibzdlR0NpdGQ1?=
- =?utf-8?B?MDdSTUxJM3prQlExMUhVMSsySTJRTXZsWmlPendhNmlJelhwYlQ3cmVaMklD?=
- =?utf-8?B?aWFwMUVYM2JHaHJMbHBZU09jaEVML044U2x4NWc0V1dYTGlMK1VlQU1rcThE?=
- =?utf-8?B?MWRBTDMyUmt6c1F4Vm5mT2hRVUl2UHlPZkxrTWR3QkRLOUJVVjVrekRob01T?=
- =?utf-8?B?cTBEUlEvaHNjMU9qcFdMUEwrbGdvcVpFNks3NFVsRzZLdmZrblF5c3NXWjk4?=
- =?utf-8?B?MEhjbjQ3ZExHUlREbzdmeWMxMHVCTU9HcGxLVlN1NXdpdXF2R3pTNzFtSHh5?=
- =?utf-8?B?UGhpQWllWUJHVi9XN0ZnTmRiWlZhckRwRk9MVHdNSnU2aGZRUTFoQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 347e1c46-2432-4e91-0cf1-08df54746f58
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:11:57.2396
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wW43LkgqRsZ8v8Payx+DfuYtkfRowDOeVn32Qd4a6IUXKeDyb65NJXuv/pdX6LvY/UwkHzgZdxUlayJXpXoaTA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWXP265MB5830
 
-On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
-> The forthcoming VFIO PCI abstraction needs VMA page offsets and byte
-> lengths for mapping bounds checks. Keeping these queries on VmaRef
-> confines unsafe field access to the MM abstraction and avoids repeated
-> length calculations in callers.
->=20
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
-> Acked-by: Alice Ryhl <aliceryhl@google.com>
-> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] vfio/pci: vfio_tph_config_write() clobbers PCI_COMMAND via
+  memory_lock helper
+- [Medium] vfio/pci: vfio_tph_config_write() ignores config read errors
+  and returns count
+- [Medium] vfio/pci: vfio_tph_config_write() cannot disable pre-existing
+  hardware TPH
+- [Medium] vfio/pci: vfio_tph_config_write() races with PCI resets on
+  TPH state
+- [Medium] vfio/pci: VFIO_DEVICE_FEATURE_TPH ignores pci=3Dnotph and
+  silently fails
+- [Medium] vfio/pci: VFIO_DEVICE_FEATURE_TPH GET gated behind
+  irreversible SET opt-in
+- [Low] vfio/pci: data race on vdev->tph_opt_in across ioctl and config
+  write
+--
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+commit a2a4a0578d2eca2a91965dec60fcc81fb0e86609
+Author: Chengwen Feng <fengchengwen@huawei.com>
 
-> ---
->  rust/kernel/mm/virt.rs | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
+vfio/pci: Add basic NO-ST TPH VFIO device feature support
 
+This commit adds basic PCIe TPH support restricted to NO-ST mode, including
+a tph_policy module parameter, virtualized TPH extended capability handling,
+and the VFIO_DEVICE_FEATURE_TPH ioctl for opt-in and capability queries.
+
+> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_p=
+ci_config.c
+> index 9914f3ac69aef..38f747de82d85 100644
+> --- a/drivers/vfio/pci/vfio_pci_config.c
+> +++ b/drivers/vfio/pci/vfio_pci_config.c
+
+[ ... ]
+
+> +static int vfio_tph_config_write(struct vfio_pci_core_device *vdev, int =
+pos,
+> +				 int count, struct perm_bits *perm,
+> +				 int offset, __le32 val)
+> +{
+> +	u16 start =3D vfio_find_cap_start(vdev, pos);
+> +	struct pci_dev *pdev =3D vdev->pdev;
+> +	u8 mode, org_mode, req, org_req;
+> +	u32 org_ctrl, new_ctrl, cap;
+> +	__le32 ctrl_val =3D 0;
+> +	u16 cmd;
+> +	int ret;
+> +
+> +	if (!vdev->tph_opt_in || offset >=3D PCI_TPH_BASE_SIZEOF ||
+> +		offset < PCI_TPH_CTRL)
+> +		return count;
+> +
+> +	cmd =3D vfio_pci_memory_lock_and_enable(vdev);
+
+[Severity: High]
+Can vfio_pci_memory_lock_and_enable() and vfio_pci_memory_unlock_and_restor=
+e()
+clobber concurrent PCI_COMMAND updates here?
+
+vfio_tph_config_write() does not hold vdev->igate or vdev->irqlock, and
+vfio_pci_memory_unlock_and_restore() unconditionally writes back the full
+16-bit PCI_COMMAND snapshot even when PCI_COMMAND_MEMORY was already set:
+
+CPU0 (vfio_tph_config_write)       CPU1 (<hardirq> vfio_intx_handler)
+vfio_pci_memory_lock_and_enable()
+  down_write(&vdev->memory_lock)
+  pci_read_config_word(PCI_COMMAND)
+                                   spin_lock(&vdev->irqlock)
+                                   pci_check_and_mask_intx()
+                                     sets PCI_COMMAND_INTX_DISABLE
+                                     ctx->masked =3D true
+                                   spin_unlock(&vdev->irqlock)
+vfio_pci_memory_unlock_and_restore()
+  pci_write_config_word(PCI_COMMAND, cmd)  <-- clears INTX_DISABLE
+
+Clearing PCI_COMMAND_INTX_DISABLE while ctx->masked remains true unmasks an
+asserted level-triggered INTx line, causing subsequent interrupts to return
+IRQ_NONE and trigger an unhandled interrupt storm on a potentially shared
+host IRQ line.
+
+Restoring the stale word can also overwrite concurrent 1-byte writes to
+PCI_COMMAND + 1 in vfio_basic_config_write(), which bypass vdev->memory_loc=
+k.
+In addition, vfio_pci_memory_lock_and_enable() forces PCI_COMMAND_MEMORY on
+even when userspace has disabled memory decoding or transitioned the device
+to D3hot, although vfio_tph_config_write() only accesses PCIe config space.
+
+> +	/*
+> +	 * Synchronize the CTRL value of the hardware to the virt. Otherwise,
+> +	 * the value will be inconsistent when the device is reset.
+> +	 */
+> +	vfio_user_config_read(pdev, start + PCI_TPH_CTRL, &ctrl_val, 4);
+> +	vfio_default_config_write(vdev, start + PCI_TPH_CTRL, 4, perm,
+> +				  PCI_TPH_CTRL, ctrl_val);
+> +	org_ctrl =3D le32_to_cpu(ctrl_val);
+> +
+> +	/* Do write operation to virt. */
+> +	ret =3D vfio_default_config_write(vdev, pos, count, perm, offset, val);
+> +	if (ret !=3D count)
+> +		goto out;
+
+[Severity: Medium]
+Should the return value of vfio_user_config_read() be checked, and should
+errors be propagated instead of returning count at out:?
+
+On a PCI config read failure (for example during surprise hot-unplug or link
+down), pci_user_read_config_dword() sets ctrl_val to 0xffffffff and returns=
+ a
+negative errno.  Writing that error response into vdev->vconfig seeds
+org_ctrl and vconfig with MODE_SEL=3D7 and REQ_EN=3DPCI_TPH_REQ_EXT_TPH, so=
+ a
+partial 1-byte write to byte 0 can merge with it and trigger a spurious
+pcie_enable_tph_ext() call.
+
+When vfio_default_config_write() fails (ret !=3D count), jumping to out: al=
+so
+discards ret and returns count to userspace instead of the error code.
+
+[ ... ]
+
+> +	org_req =3D FIELD_GET(PCI_TPH_CTRL_REQ_EN_MASK, org_ctrl);
+> +	org_mode =3D FIELD_GET(PCI_TPH_CTRL_MODE_SEL_MASK, org_ctrl);
+> +	if (req =3D=3D org_req && mode =3D=3D org_mode)
+> +		goto out; /* No change to requester type or ST mode. */
+> +
+> +	if (req =3D=3D PCI_TPH_REQ_TPH_ONLY || req =3D=3D PCI_TPH_REQ_EXT_TPH) {
+> +		pcie_disable_tph(pdev);
+> +		pcie_enable_tph_ext(pdev, mode, req);
+> +	} else if (req =3D=3D PCI_TPH_REQ_DISABLE) {
+> +		pcie_disable_tph(pdev);
+> +	}
+
+[Severity: Medium]
+Can userspace disable hardware TPH if the device enters VFIO with
+PCI_TPH_CTRL already enabled?
+
+pci_tph_init() leaves pdev->tph_enabled at 0 without clearing hardware
+PCI_TPH_CTRL, and pcie_disable_tph() returns early whenever
+!pdev->tph_enabled.  On a device without working function reset, both
+vfio_pci_core_enable() and a userspace write of PCI_TPH_REQ_DISABLE leave
+hardware TPH stuck enabled, and the req =3D=3D org_req && mode =3D=3D org_m=
+ode check
+also prevents re-enabling to resync pdev->tph_enabled.
+
+> +out:
+> +	vfio_pci_memory_unlock_and_restore(vdev, cmd);
+> +	return count;
+> +}
+
+[Severity: Medium]
+Does vfio_tph_config_write() race with external PCI resets on pdev->tph_ena=
+bled
+and hardware PCI_TPH_CTRL?
+
+vfio_tph_config_write() mutates pdev->tph_enabled and issues raw config
+writes without holding pci_cfg_access_lock(pdev), while reset_store() ->
+pci_reset_function() does not acquire vdev->memory_lock:
+
+CPU0 (vfio_tph_config_write)       CPU1 (reset_store)
+vfio_user_config_read()
+                                   pci_reset_function()
+                                     device_lock()
+                                     pci_cfg_access_lock()
+                                     pci_save_tph_state()
+                                       sees tph_enabled =3D=3D 0, skips save
+                                     __pci_reset_function_locked()
+pcie_enable_tph_ext()
+  writes PCI_TPH_CTRL during reset
+  sets pdev->tph_enabled =3D 1
+                                     pci_restore_tph_state()
+                                       sees tph_enabled =3D=3D 1
+                                       restores unsaved 0  <-- HW disabled
+
+This allows raw PCI_TPH_CTRL and PCI_COMMAND writes during an active reset
+and leaves pdev->tph_enabled out of sync with hardware.  Acquiring
+pci_cfg_access_lock(pdev) around the TPH update would serialize against PCI
+core resets.
+
+[ ... ]
+
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci=
+_core.c
+> index 919d400350c25..429fced126f28 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+
+[ ... ]
+
+> +static int vfio_pci_core_feature_tph(struct vfio_pci_core_device *vdev,
+> +				     u32 flags,
+> +				     struct vfio_device_feature_tph __user *arg,
+> +				     size_t argsz)
+> +{
+> +	struct vfio_device_feature_tph tph;
+> +	int ret;
+> +
+> +	if (!pcie_std_tph_supported(vdev->pdev))
+> +		return -EOPNOTSUPP;
+
+[Severity: Medium]
+Should this also reject TPH when the host booted with pci=3Dnotph?
+
+pci_tph_init() populates pdev->tph_max_type without checking
+pci_tph_disabled, so pcie_std_tph_supported() still returns true under
+pci=3Dnotph.  VFIO_DEVICE_FEATURE_TPH then allows PROBE, SET, and GET to
+succeed and virtualized PCI_TPH_CAP still advertises TPH, while every
+subsequent PCI_TPH_CTRL write calls pcie_enable_tph_ext(), which returns
+-EINVAL that vfio_tph_config_write() discards, silently leaving TPH disable=
+d.
+
+> +	ret =3D vfio_check_feature(flags, argsz,
+> +			VFIO_DEVICE_FEATURE_GET | VFIO_DEVICE_FEATURE_SET,
+> +			sizeof(tph));
+> +	if (ret !=3D 1)
+> +		return ret;
+> +
+> +	if (copy_from_user(&tph, arg, sizeof(tph)))
+> +		return -EFAULT;
+> +
+> +	if (flags & VFIO_DEVICE_FEATURE_SET) {
+> +		if (tph.flags !=3D 0)
+> +			return -EINVAL;
+> +		vdev->tph_opt_in =3D 1;
+> +		return 0;
+> +	}
+
+[Severity: Low]
+Is there a data race on vdev->tph_opt_in between SET and concurrent GET or
+PCI_TPH_CTRL writes?
+
+vfio_device_fops_unl_ioctl() and vfio_device_fops_write() can run
+concurrently on the same device fd without a shared lock, so this plain sto=
+re
+races with the plain loads on GET and in vfio_tph_config_write() and will
+trigger KCSAN warnings.  Using WRITE_ONCE() and READ_ONCE() would avoid the
+unmarked race.
+
+> +	if (!vdev->tph_opt_in)
+> +		return -EINVAL;
+> +
+> +	tph.flags =3D vfio_pci_tph_get_capability(vdev);
+> +
+> +	return copy_to_user(arg, &tph, sizeof(tph)) ? -EFAULT : 0;
+> +}
+
+[Severity: Medium]
+Should VFIO_DEVICE_FEATURE_TPH GET be allowed before SET opt-in?
+
+VFIO_DEVICE_FEATURE_TPH advertises GET support on PROBE, yet GET returns
+-EINVAL until userspace performs the irreversible one-shot SET opt-in, which
+immediately unlocks PCI_TPH_CTRL config-space writes for the lifetime of the
+open fd.  Because vfio_pci_tph_get_capability() only reads static device
+capabilities, gating GET behind SET locks into the UAPI that userspace cann=
+ot
+inspect VFIO-usable TPH capabilities before deciding whether to opt in.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
+3-1-fengchengwen@huawei.com?part=3D11
