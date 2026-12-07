@@ -1,57 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684823;
-	b=dnRnpoD+kqYgUryJQJnTtkeXWI7pT5cS3hB2lX7x76rVG3Wmh5Z8Yki1kBny1zRbW24Z
-	 uhf3GBNH44t+GILEunq/eepaSQsCBao0zpnEg4x1KhHjv6ntFVf3yBTg/FKN7icW91gJF
-	 cisRcp5HGW2botJLakGzLJXzbRe6ljXzNgCisSrJKrvNiqCrMU9k3AFUREqhwpzvg3w62
-	 kPy1hfFGLn/P4ze/VB77FJ4vsGDBFYV38WUG30xtDloEa12gWl5zKtfmhKKAuA8dKnDnf
-	 65E059qIUUfXyccA0GKHykMR/KDTUuucisKpy/75cRy7t8Hzo8+BqLb/PJMTZtYGQYw==
+	t=1796685555;
+	b=4j8OWeWGnM1P+Eh8ytG9SCZ60j+MEz4D7WPI0KyuRUyOeV9QATIsCAmJzZbmlzUiMF2P
+	 hxQI61GYrBIqY1o3AEv2UJjVvTilI2JlSNj2CGLHjWZQod6ZphNfN+T95oOYI5pJ8Sd9c
+	 wR1mxVG1wo7+A4uKTAEOkD+3IXlhmQ+QGHaXs4aoEWAQUq36G2SBsfkQj2m+LqYBZDlb8
+	 Otc0pEG8K3BCweBQC8s2w0GNaXiVNLKgI2oKgURn4nbB40gehqSWSo2DDY8yWv787sgs9
+	 Tc1jy3tmiCDCU0C0JgSf5cjQPCalLbqSrCwEkXPNYu5J43dL7jsaWm1K1sisgquSWBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684823;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=GABBpojMYSBAGfWf0DjRpJQfwOVGAZYpYaTngc5/7k4=;
-	b=yP/ygvPmwP2+ALW40A3XlIFwvJpiGD7Xc5h8eGjpBkC+Jt3CIqtpQ6uca823xxhu/Glg
-	 8uxfexnhyCtjnKZUIqNvVaoOngYz/v27rXhpXnZt+pE3dgmljUU+Seh0qpO2hRXdzk6mm
-	 vwvD+IjTyLuD9eZk1s348Fe4p9cpKzrri/HXmBtGPDHI4h5wrXSpM2I5jlM2al+9Nrz44
-	 DdSFq5RoGNGbBJLj5j0mvKiAAfzFA1algYdFJpXqBtHS++1anK2BKv4dg4AZ6vk0j/8dP
-	 LadNp1ugLAv3ef9xfrXYjcC+fB+9U57I7q5Ib6XRzZ9D935cEmY1Vq92SqZVqYuM4hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685555;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=upiJRY48a3cyAN9rxbjOnbAZuGEMZoKJson4onLKSy0=;
+	b=K2w34Ap4BlJS+MGzK132d8C+dFPAffqloPZmGXlrkEEwUah3JhbaKH8nmbJBgxRiWDnT
+	 rDtTrp5CO5iTPl9sgI+YtZI43/B1owhybwqSjmqa5HeUTspyTdxMa9ztQWdPb+o8ZpBO8
+	 /gEX054tgDMxTvtm13b7OtNEHc98bqP7Low0qiBMM4R/B1cIQ2WX35V3Ru6r4LEQ8sTl7
+	 KYpTmiO4dapHYbuYQBQM4phujqHAABPiGUgIs1/8EElctQXCWzloFx+5PC3VBd0RFy6/h
+	 CR2vysRP0LXxVj/TIOj574zHaK1nClvjdJKZzeLz9EJErTGmaL6Fj/kABxWmkG31DSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obTZo42A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ6quY4B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14498606A32F;
-	Mon,  7 Dec 2026 23:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE19E606A69A;
+	Mon,  7 Dec 2026 23:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obTZo42A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C403B1F00936;
-	Mon,  7 Dec 2026 23:07:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ6quY4B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20101F00A15;
+	Mon,  7 Dec 2026 23:19:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684822;
-	bh=GABBpojMYSBAGfWf0DjRpJQfwOVGAZYpYaTngc5/7k4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=obTZo42AaapEh5ILrXBL56mNvwIu/Aej7UCyC0E1cG2HDDfHj8jzn4nK8VP5nxNAN
-	 PcSMtJAkkRVE4W0tbQyi2mZJDBUDE8PaWbNYInSGYt8SUrW8+giSP1J0SrPj18UJJY
-	 s12NgAwhV/BaCSilNra9+aZDY8+Fw9rlB3gFD+EIo639aRb2CQXbnMXx9JlNCzmuXC
-	 PioUWV6XFzCcBg2MWDPTL6Rx1Jjblg09B2uiCHmle2vNAYTUUEUa2EaBufmBhncs2u
-	 SzHo4L3ytY+N0LDSkcbq17Ow0GSINWuEb9vYYY9h70boXU9DpDx58LPdVNUXQnexuA
-	 PSud4EVFL2TEw==
-Message-ID: <sashiko-outbox-255356@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 21/34] gpu: nova-core: vgpu: query VF assignments and
- properties
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <680d00238288b8929c924c267bf8cbc45b025b50.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <680d00238288b8929c924c267bf8cbc45b025b50.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:07:00 +0000
+	s=k20260515; t=1796685555;
+	bh=upiJRY48a3cyAN9rxbjOnbAZuGEMZoKJson4onLKSy0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gQ6quY4B+zGAO3DY76k8RxAhf0oFLUXdtIsYjhCnMc1YIJjPA8zXzNhMTXrSWPJlO
+	 4iMk8qp7M8gForAe3CTsAM0FwWdqKdxTCAXKWbebJTNwdbfIiCzuoNdQ51x+aEqc2s
+	 blg4kEQ8S7yuSLMXfnO18iHcj4KdCKKdo3yIMROStxQZNSQdWHprl8TczwBa9HAX5m
+	 7Q9tiDQ77QJGHhixS2rY87WQDp+KOJVMUEMjvs3oLW23/j0mg1PsbrJFR/fhOHzt+h
+	 ZH0S6L1l6SPVaI+D6xAvEG4m7+6NsBFvTnifHUpIfO9wse/ny0fMniuET6NCDkAuhy
+	 BhkApFx0+zQiQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Alex Elder <elder@riscstar.com>,
+	Daniel Thompson <daniel@riscstar.com>,
+	Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v5 5/5] arm64: dts: qcom: qcs6490-rb3gen2: Enable TC9563 embedded GPIO controller
+Date: Mon,  7 Dec 2026 17:18:48 -0600
+Message-ID: <179668553318.339392.18134961002999108951.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260909-pci-tc9563-aux-v5-5-c9b33f56c8d3@oss.qualcomm.com>
+References: <20260909-pci-tc9563-aux-v5-5-c9b33f56c8d3@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,46 +78,28 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: stray pub(crate) widening of gsp::fw::r000_00
---
 
-commit 3b5d14657231359e0b34fff72c48815f504060a5
-Author: Zhi Wang <zhiw@nvidia.com>
+On Wed, 09 Sep 2026 16:55:57 +0200, Lorenzo Bianconi wrote:
+> The Toshiba TC9563 PCIe switch embeds a GPIO controller providing 37 GPIO
+> lines. The controller is registered as an auxiliary device by the TC9563
+> power controller driver and accessed through the same i2c device.
+> 
+> Describe the switch node itself as the embedded GPIO controller and us
+> it to drive the PERST# reset lines of the two external downstream port
+> (pcie@1,0 and pcie@2,0), as expected by the TC9563 power controller after
+> switching to the GPIO descriptor API for per-port resets.
+> 
+> [...]
 
-gpu: nova-core: vgpu: query VF assignments and properties
+Applied, thanks!
 
-This commit adds firmware command helpers to query the vGPU type assigned
-to a VF by DBDF and to fetch and NVKV-decode the corresponding vGPU
-properties.
+[5/5] arm64: dts: qcom: qcs6490-rb3gen2: Enable TC9563 embedded GPIO controller
+      commit: be6040f6be8a9a770185248746c2e1b5a111b716
 
-> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
-fw.rs
-> index 7a2a45192c9a2..0ea27cb547b48 100644
-> --- a/drivers/gpu/nova-core/gsp/fw.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw.rs
-> @@ -2,7 +2,7 @@
->  // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & =
-AFFILIATES. All rights reserved.
-> =20
->  pub(crate) mod commands;
-> -mod r000_00;
-> +pub(crate) mod r000_00;
-> =20
->  // Alias to avoid repeating the version number with every use.
->  use r000_00 as bindings;
-
-[Severity: Low]
-Is widening r000_00 to pub(crate) needed here?  No code outside
-drivers/gpu/nova-core/gsp/fw.rs references gsp::fw::r000_00, and gsp::fw
-itself remains private to crate::gsp so vgpu cannot access it anyway.
-
-drivers/gpu/nova-core/gsp/fw/r000_00.rs documents that the raw bindgen
-bindings must only be used through the parent gsp::fw module, so this
-looks like a stray change that breaks that encapsulation boundary.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D21
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
