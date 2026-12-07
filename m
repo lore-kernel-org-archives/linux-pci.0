@@ -1,60 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676112;
-	b=vKFNXjn9x8wgO21qlXtdUAi+INML2o5nQt1XEwCkVUe9WQB827dX6RPBXErIb1tTC4T9
-	 FR9+k/PDlOCEr86kd3Us4MNyuxkeqXqlM8kEavLmPntl/nVHo8YMIsbgEXh6FRE/0tmGo
-	 YeAa9lb/ezD7zR0bg9OSsEpBTlcUbIwxa68ZishEtxGAh+yy9+iLYKvXutdzMenYhpk/h
-	 7eEk00dwdx70R2F2heT4nnz3qWlxKICHhWRv7vmXhtwQRgztilzbbDUHMPJCM+EEIoJri
-	 MhM8xJ59QpE1ZY6zT9z2c/oADGbiKvtsjG4XNo2B7VONAyx5VISHa8zyVzkIk3f2IFg==
+	t=1796676696;
+	b=aDIq8LwwcZh36CxpAcLymRtnQk6u8mf6aGdQbPRefuM3oKv0dtVz/rBu5VJ4ARXGJXf0
+	 CKbk4Sp8pwnHAp0fkU78PhzNY7Rz0Wfx+ICVJm2Yd3v5ZtXZoVvuiuOAeuDo7UC9SAj88
+	 809sgLmCCgsftPQ19k0DsnKl1e384VW72nZJad2aF1f7uxJgJbCu7U9OVh+xJMoZI1JMJ
+	 h8bKyIAPCSBRrEgDJx2vCIkM9uLmwy1+WzFNHhPluCUXMps0gCRjjGjhLCyIlCblyf0kK
+	 lrJezo4dqy6+Afd37P7GRAUfEjOP3E0EalM+87ElsLQTpjHu1EPjvjWzCXYWdTAn0RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676112;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=uStWzT/GlTsNu7WfXuweSMCxHdQlKwDkyv9vgcBlLh8=;
-	b=oabemtGxcZ3Q3XhHyp/02r1Vii7QidDTJEoLpqCgqIdH0+HPfriR+lsF7aN/5TPs69rg
-	 6Lv9DK/cKJM1eFpyKd6MjtBPSc741gwiTNFYWSopFaJSq+lXPcVJh2qXCbNT8wIwkY1bH
-	 OGhwAFedBr4TMEBaqR2+Mud+OtXtnck6vjFcu2ApHrOSRVJrhybMKXWU3e/Hzh3NBgxhp
-	 Nq2zSA1yobmehofZyA4Qh3YoGa2nF5M2StN9hS+TcdGTttQn3AnNM8Bep+/dRxsGCbwrX
-	 UScLnH2eKXzFoA+tVN6IEftfWoTGBoyrGUkeoOj0+lpas7i4/j+0g+t+m1x47HVu06w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676696;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=fNj5XNxKjkkA3oh4EV2QxlaupzquadrPMg83wBX2Mhk=;
+	b=LLSXP0QQ4ASFeOs/gdWwO+qg20vhXvVj2vzyFuvtTzNhW1eWfLanbJzPDCzpdf2K6ODd
+	 XnmZD+c8dmJdOUPnUc7VMvZLZz1n4608H64fNl99qNDklkTQQVLlM5atf71Mfi9uRci8d
+	 hdj8wmYD93+wgQFzyYAVo+WpijIA3ArJ1Aqx47kZaFrRK7LDs5Uxvs1/IDjhAlBcYk6Ob
+	 5OdZ4dOLtuKI+3kriu1oQ3XNU4RaE3F4HikUJF+vaYN1R229HDSxLFuzU0gXBXDMUIDIZ
+	 aiRXu00H+G1ZiFeMfHkFefgJGUIcFdIyk2OBe7IKG2J2s4alCMWTHdsw10UPe8qES2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqG37t2j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AHpjOXkp;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E30606A69A;
-	Mon,  7 Dec 2026 20:41:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5427606A31C;
+	Mon,  7 Dec 2026 20:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5427606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqG37t2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D5A1F0093B;
-	Mon,  7 Dec 2026 20:41:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796676111;
-	bh=uStWzT/GlTsNu7WfXuweSMCxHdQlKwDkyv9vgcBlLh8=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=CqG37t2juj/5zKqfs0cEyKHmA/7nlPitCaE7NJ5q/2xgJIrKRRCFA7ahLhphYEYYV
-	 Y6+M4Ru+HvWs3XNDf2nlCmM0nClt2sqB4d4R7x0Ke24rZE5qrGJj+fFwX08bV23xmH
-	 si643evJhZlyMhPxjnxWWw7rFh4uUDJFOj+i9JHv9m9koJjcn70I2JBnyKk8N8vryI
-	 Q4IBAjk64bh9+Ggls3PBJ99K9Rg7HsVi+X7Om44LLUgjSmHygBIcHxX7O6q2Y+owCW
-	 EcwvEUFDCi3DStiJsNIB7Pw6SCXWwqVqRmNTeUUci+/tzvcpH1okDRfAJjAqjsPm2E
-	 X0CFwj2MGsXYg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org
-Subject: Re: PCI/MSI: Enforce power of two allocations for MSI
-In-Reply-To: <sashiko-outbox-254475@kernel.org>
-References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
- <20261013160612.GA1522005@bhelgaas>
- <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
- <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
- <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
- <87qzg2r6vg.ffs@fw13>
- <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
- <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13>
- <sashiko-outbox-254475@kernel.org>
-Date: Mon, 07 Dec 2026 21:41:48 +0100
-Message-ID: <87qzfskelv.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AHpjOXkp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=fNj5XNxKjkkA3oh4EV2QxlaupzquadrPMg83wBX2Mhk=; b=AHpjOXkpCJm4lV9hXxbwbEwKJF
+	HVKXqn0ctQ4w/yh1b461TmEsRTGJSb9GeeX3hwYSXo1q8x4XV5yfB2k6KVSJtVMUJ2pCwVRJu/BoD
+	191eGnCT5LJxMFsYN7Eo2bZx7+SCT/o68G0epfjMHxCvScbxKjDGAMFVGa1NgRUlTdzPit2bw8biz
+	iDSRpz82DjSfnKpezpm3QTA/n4Q5NKp6m3DL/19Ql9cwmKDigpTH3IJ0odMDe5SxnoIgc56dr0pZH
+	MCqf5o8nb2uLIoW02XN2nyRbpaGzrGTSbkygPxyZBFi7AOgXvfZnHt6ZIxgPebuBPjuuYX3BW++54
+	a8OUnnnw==;
+Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xafgH-0000000BudD-0Uh7;
+	Mon, 07 Dec 2026 20:51:29 +0000
+Date: Mon, 7 Dec 2026 20:51:28 +0000
+From: Matthew Wilcox <willy@infradead.org>
+To: Josh Triplett <josh@joshtriplett.org>
+Cc: Borislav Petkov <bp@alien8.de>, Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+	x86@kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] pci: Prefer MMCONFIG for all config space accesses if
+ available
+Message-ID: <axccUHKPUs4Lf5Us@casper.infradead.org>
+References: <4b37c09a330f78db0ac3265a9b8e278d1d7d6f1c.1796103197.git.josh@joshtriplett.org>
+ <aw9vbgMPcrTMU2Uh@casper.infradead.org>
+ <aw-_Znnqcrv53WKd@localhost>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,76 +72,28 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw-_Znnqcrv53WKd@localhost>
 
-On Mon, Dec 07 2026 at 16:29, sashiko-bot@kernel.org wrote:
+On Tue, Dec 01, 2026 at 10:49:10PM -0800, Josh Triplett wrote:
+> On Wed, Dec 02, 2026 at 01:07:58AM +0000, Matthew Wilcox wrote:
+> > On Mon, Nov 30, 2026 at 09:35:51PM -0800, Josh Triplett wrote:
+> > > Even when MMCONFIG is available, PCIe currently defaults to IO-based
+> > > accesses for the first 256 bytes of config space.
+> > 
+> > Yes; did we fail to document why?  It's been 20 years since I looked at
+> > it, but there was always funkiness on Intel systems when the MMCONFIG
+> > regin aliased the builtin GFX BAR, which happens during BAR sizing.
+> > I recall we tried a lot of different things, and just gave up on
+> > MMCONFIG for the low 256 bytes.
+> 
+> On which systems, specifically? We have systems with a lot more devices
+> than we did 20 years ago, and accessing them via IO and a lock is a
+> bottleneck. I'd be happy to either extend the denylist (if you can
+> characterize the systems where it was a problem) or if we *have* to, we
+> can make it a broad allowlist.
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] genirq/msi: slab OOB read and is_managed corruption in
->   msi_alloc_desc()
-> - [Medium] genirq/msi: unguarded irq_default_affinity breaks !CONFIG_SMP
->   builds
-> --
->
-> commit fab289efaf5353f15832b53f6dd97af91cbec77e
-> Author: Thomas Gleixner <tglx@kernel.org>
->
-> PCI/MSI: Enforce power of two allocations for MSI
->
-> This commit rounds multi-MSI vector allocations up to a power of two in
-> struct msi_desc, over-allocates the affinity array to match, and frees MSI
-> vectors in bulk in irq_domain_free_irqs_hierarchy().
->
->> diff --git a/kernel/irq/msi.c b/kernel/irq/msi.c
->> index e1d85035dbc83..5d3574f9008ac 100644
->> --- a/kernel/irq/msi.c
->> +++ b/kernel/irq/msi.c
->> @@ -83,12 +83,24 @@ static struct msi_desc *msi_alloc_desc(struct device *dev, int nvec,
->>  
->>  	desc->dev = dev;
->>  	desc->nvec_used = nvec;
->> +
->> +	/* PCI Multi-MSI allocations must be power of two aligned */
->> +	desc->nvec_alloc = roundup_pow_of_two(nvec);
->> +
->>  	if (affinity) {
->> -		desc->affinity = kmemdup_array(affinity, nvec, sizeof(*desc->affinity), GFP_KERNEL);
->> +		/*
->> +		 * Over-allocate and set the affinity of the unused vectors to
->> +		 * default. The caller initialized @affinity for @nvec, but
->> +		 * interrupt descriptor allocation requires @desc::nvec_alloc size.
->> +		 */
->> +		desc->affinity = kcalloc(desc->nvec_alloc, sizeof(*desc->affinity), GFP_KERNEL);
->>  		if (!desc->affinity) {
->>  			kfree(desc);
->>  			return NULL;
->>  		}
->> +		memcpy(desc->affinity, affinity, desc->nvec_alloc * sizeof(*desc->affinity));
->
-> [Severity: High]
-> Does this memcpy() read past the end of the caller's affinity array when
-> nvec is not a power of two?
-
-I'm an idiot. This should be obviously desc->nvec as the comment above says.
-
-> msi_capability_init() allocates affinity for nvec elements via
-> irq_create_affinity_masks(), so copying desc->nvec_alloc elements causes
-> a slab out-of-bounds read.
->
-> Because the loop below only overwrites .mask, the out-of-bounds bytes
-> also clobber the zeroed is_managed bitfield on the extra entries, which
-> alloc_descs() then reads to set managed IRQ flags on unused vectors.
-> Copying nvec * sizeof(*desc->affinity) bytes would avoid both issues.
->
->> +		for (unsigned int i = nvec; i < desc->nvec_alloc; i++)
->> +			cpumask_copy(&desc->affinity[i].mask, irq_default_affinity);
->
-> [Severity: Medium]
-> Will referencing irq_default_affinity here break !CONFIG_SMP builds?
->
-> irq_default_affinity is only declared and defined under CONFIG_SMP, while
-> kernel/irq/msi.c is compiled whenever CONFIG_GENERIC_MSI_IRQ is enabled
-> regardless of SMP.
-
-Good point.
+G33 era of Intel chipsets were affected by this.  Which you might say
+is ancient, but it's a popular qemu target.  I don't know if the
+fidelity of the qemu implementation extends to emulating this problem.
