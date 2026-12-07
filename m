@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639082;
-	b=w/uBj0aYlslmVmwuHZ59QjzNmf6hwZ6bmvbmHKD1fRlSfg4BEURLXOrxokfeaqD4I9qg
-	 i4sfBT+FK2zbtOGJ+BoTvN8yV84IoWOt1zCy6YWCPVUJkOLd6vx8E0WJ5pS4mG8ImhV1t
-	 MurdbvJb6v1EbSlhLtvWpm2x6WsZ9sE9aKaEqFiDslsxPXAjsFs2ruBusFTgQKnyzMF3g
-	 vazxolI4MKJSXCZ5lwK3ArLYh+iasKwKFTwFi+iH3xCPE4zdpC5QufSeFlmphc62BA59C
-	 275HJNUYDuxLumx3oND00IOn4Ta2ocmzMeqS+96YHQoflVmO4Daz18jSkBuHknmJvBg==
+	t=1796639134;
+	b=rjSCDXhKGArYMv2tjHo5SBmEJsxmxB+tPzQI8Ukr4wnbYGIsVZnKKOfcoSbVYklIqaDV
+	 ERZUtPJtdykR8vH9NfydrwIcXncss3Q/6YZ3fkmRaVF3MAPNl+xqHJgJn7MIo55rjXUb0
+	 6G4JZHxnKQQ+amMzsVsn1ycz+j0RydkEAuI2LpM5JT3QeV3Fy8ZIwLoZFNhvAlfa5WsGM
+	 8IkGw5RKylCnuh/ALJWbxSsE7kie12Xpn3DGS5bzFUKRadEAN5CgPka9ntjvdqOK17fJV
+	 uRmbkvwHXJQ9yG/8pqxPcjGTUJqYF3jjSOybBoHPQI+Y4KblXoWFA04QvMecIlfgcpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639134;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NQmPrJxax48bOJIbuS3T1G4ZYfL0QS5TQHjn2m+Hm0E=;
-	b=2fcaRBI8B2ngqXqYcVSuFiOZfLp35+Q+q8fDdxFBdw9iO9WqyT5ffDCe9xC8wCoX6FNv
-	 GnXjyShfXSbTFLDmhSqpGUHK3UA7dOK4JE7w5HgdpYxzCgMWZHnfenJrlzuQkobVljI+M
-	 DSe+0kDLPhNMGV06TLC58QS4tRLPtmRt0kIfgDg9Rzzd6awtRF2JW5rbfn79qnh9B6mBI
-	 STV5Q3nDGLcQuMe1K9acMCUg9Fzgol4yNl0XppPJPIQbPSZWedkHAuNJfjLDos9KOr2v4
-	 hcLZ+izoMe6tRtwdhvg2gQv3iEy9HAocWQjFUc2zryRGPDIWsvQE2Te4IN99/I2rFiw==
+	bh=s8mSH7QGMrYVRKzVsoxxajTRRiCAGLkooPiX60Nptyk=;
+	b=Gf3TBHEI1J8O1dGkmAw5gluAarCVFHWfjtjHETUeo87sHDCOHvSvhlGADmjuOOM5qJoc
+	 WRc7kZOufr19WFB3L17WT39cfSdcUhvWBwXOCFJj5A/UplJiCE40AHpvah9s5DgQMvKLK
+	 x1YikgkXQr6h80xacxmkflM844pJ1mYhzm/6/7mcJINrSBr4yync0+2vBmeItgYLc0ZaP
+	 j86oxDB99r5cjoA79yQv+XC4kGXOUGnsiuvuZFLRXGxspDGS7e3I3Okt00qjl9m45E//W
+	 mmaCmcOE46y8tubfMQpA+oH/R3wLBNOSZNoeFnqG6Ae73KRwj00LC8P75OiwWfOAKWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVNMxTTd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8UAtZol;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0DF606A31D
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 10:24:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E38D606A31D
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 10:25:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVNMxTTd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B931F00936;
-	Mon,  7 Dec 2026 10:24:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8UAtZol
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC9891F00936;
+	Mon,  7 Dec 2026 10:25:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796639082;
-	bh=NQmPrJxax48bOJIbuS3T1G4ZYfL0QS5TQHjn2m+Hm0E=;
+	s=k20260515; t=1796639133;
+	bh=s8mSH7QGMrYVRKzVsoxxajTRRiCAGLkooPiX60Nptyk=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eVNMxTTd0z7SMEKaWumFMVV5iOMdNbS7DYvTkRCkV3zm1mFi/MitEMEDG2G8jCtaD
-	 vP0z4hFD5JLz8TD3+H/4LdUbMvvzBKOb72U0uIsX4/4etjtrTutVS1TRQ2Asu7Q64M
-	 WbmyVcuDfNK9HKjDf0n2SFdCJJbra5zmYqrva71Hl4COeeYcL0swr0E4huEJBY3s6z
-	 lncjc/1n9/uIbpDYdsBdP9OVKotnCX82yfuYzkSUaehqBVfu831Cm9WlQll7U00y9I
-	 NQ8KoMKGJTyi71ArFgsPpt3ZihIo1o5tPBGKu4KaeyddIKyNjZ2WlUgK0NdEnJwDXM
-	 hpzF0PUPXTqTg==
-Message-ID: <sashiko-outbox-253793@kernel.org>
+	b=Q8UAtZolc7r6d9dV8kO1GNTJy+TYBM6ELEnWjQcgSDY9ucOz4B4NeyqBeZMYo8bxm
+	 iCj46nUNtKJffMjN69Xaj10pNTMIgj8aodZoSjS9YCabXX4l3kUdRWST8lwZr9DI77
+	 afNH+S9l9P8mywLtZnW8bFzlBouwuwWalf3tG06kyWypW0bxxwYlvo5SWqzAhwsTog
+	 yoNDY7sXo8SuRwgfPytEen9Ox5WtFff0pwQxjGiysqG4ihATPjJMNzZxi3y4Dwt7hq
+	 AcTNTADHmaeDG6ubcX5mDZMlh7OGqyH5MNFjBwQ3/RdBgKbuaKImIfdm4xGMpxojlT
+	 BzYg9mUpAiDrA==
+Message-ID: <sashiko-outbox-253797@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] x86/PCI: Fix ECAM hot-remove after range trimming
+Subject: Re: [PATCH 4/5] x86/PCI: Warn when BARs overlap ECAM
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yang Siyuan" <hsyysy@163.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261207100335.1563974-6-hsyysy@163.com>
+In-Reply-To: <20261207100335.1563974-5-hsyysy@163.com>
 References: <20261207100335.1563974-1-hsyysy@163.com>
- <20261207100335.1563974-6-hsyysy@163.com>
+ <20261207100335.1563974-5-hsyysy@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 10:24:41 +0000
+Date: Mon, 07 Dec 2026 10:25:33 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,119 +59,173 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Low] x86/PCI: commit bundles three unrelated bug fixes under a narrow
-  title
-- [Low] x86/PCI: bug-fix commit is missing Fixes trailers
-- [Low] x86/PCI: unlocked list_empty() before mutex in
-  pci_mmcfg_for_each_region()
+- [Medium] x86/PCI: pcibios_check_bar_overlaps() skips unclaimed fixed
+  BARs
+- [Low] x86/PCI: two-pass RCU snapshot in pcibios_check_ecam_overlaps()
+  can drop ECAM
+- [Low] x86/PCI: pcibios_check_bar_overlaps() duplicates
+  pcibios_bar_overlaps()
+- [Low] x86/PCI: pcibios_check_bar_overlaps() misses unprogrammed
+  zero-based BARs
+- [Low] x86/PCI: unsynchronized dev->resource reads in
+  pcibios_check_bar_overlaps()
 --
 
-commit b83aaca4c7347ea7f11994d9819201716da41369
+commit fa14572c80ca57bbd03f7e7fbd7f6def6d1bf921
 Author: Yang Siyuan <hsyysy@163.com>
 
-> x86/PCI: Fix ECAM hot-remove after range trimming
->
-> pci_mmconfig_delete() matches the bus range recorded by ACPI.  If
-> is_mmconf_reserved() reduced cfg->end_bus when the ECAM was added,
-> the original range no longer matches and hot-remove returns -ENOENT.
-> Re-adding the same host bridge then returns -EEXIST and ACPI keeps the
-> old mapping.
->
-> Match a region with the same start whose (possibly reduced) range is
-> contained in the recorded range.
->
-> The deletion path also used release_resource(), which unlinks ECAM
-> without reparenting its children.  A bridge window that was nested under
-> ECAM during insertion is left with a parent pointer to the freed cfg.
-> Use remove_resource() so the children are moved back to ECAM's parent.
->
-> Finally, pci_mmcfg_for_each_region() walks the list through
-> arch_apei_filter_addr without holding pci_mmcfg_lock or an RCU read-side
-> critical section, so hot-remove could free a region during the walk.
-> The callback may allocate memory, so take pci_mmcfg_lock (the same lock
-> hot-remove uses) instead of an RCU read-side section.
->
-> Use pcibios_ecam_range() for the reported range as well.  cfg->res can
-> have been reset by a hotplug reallocation while the actual mapping still
-> uses address/start_bus/end_bus.
+x86/PCI: Warn when BARs overlap ECAM
 
-[Severity: Low]
-Should this be split into three separate patches?  The subject only
-describes the trimmed bus-range match in pci_mmconfig_delete(), while the
-diff also switches release_resource() to remove_resource() and fixes
-locking and range calculation in pci_mmcfg_for_each_region().  Splitting
-these independent fixes makes git bisect and targeted stable backports
-cleaner.
-
-> Signed-off-by: Yang Siyuan <hsyysy@163.com>
-
-[Severity: Low]
-These are bug fixes, so should they include Fixes trailers?  Specifically:
-
-  Fixes: 9c95111b330d ("x86/PCI: add pci_mmconfig_insert()/delete() for PCI=
- root bridge hotplug")
-  Fixes: d91525eb8ee6 ("ACPI, EINJ: Enhance error injection tolerance level=
-")
+This commit adds a late_initcall that snapshots ECAM regions under RCU and
+walks all PCI devices to warn when a standard, ROM, or SR-IOV BAR overlaps
+an ECAM range.
 
 > diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-share=
 d.c
-> index f4136b0469c31..94d5997b6ceef 100644
+> index 4ce652f50304e..f4136b0469c31 100644
 > --- a/arch/x86/pci/mmconfig-shared.c
 > +++ b/arch/x86/pci/mmconfig-shared.c
+> @@ -1082,6 +1082,96 @@ static bool pcibios_bar_overlaps(const struct reso=
+urce *ecam)
+>  	return false;
+>  }
+> =20
+> +static void __init pcibios_check_bar_overlaps(const struct resource *eca=
+m)
+> +{
+> +	struct pci_dev *dev =3D NULL;
+> +	int i, last =3D PCI_ROM_RESOURCE;
+> +
+> +#ifdef CONFIG_PCI_IOV
+> +	last =3D PCI_IOV_RESOURCE_END;
+> +#endif
+
+[Severity: Low]
+Can pcibios_check_bar_overlaps() share a helper with pcibios_bar_overlaps()
+right above it?  Both duplicate the for_each_pci_dev() walk, BAR index
+bounds, and resource filter checks.  The #ifdef CONFIG_PCI_IOV block can
+also be replaced with i < PCI_BRIDGE_RESOURCES, and passing the snapshotted
+ecam array into a single for_each_pci_dev() walk would avoid rescanning all
+PCI devices once per ECAM region.
+
+> +	for_each_pci_dev(dev) {
+> +		/*
+> +		 * Check the standard BARs, the ROM BAR and the SR-IOV VF
+> +		 * BAR resources.  Bridge windows are not reported: they
+> +		 * legitimately cover ECAM, and a BAR is what aliases
+> +		 * configuration space accesses.
+> +		 */
+> +		for (i =3D 0; i <=3D last; i++) {
+> +			const struct resource *res =3D &dev->resource[i];
+> +
+> +			if (!(res->flags & IORESOURCE_MEM) ||
+> +			    res->end < res->start)
+> +				continue;
+> +			if ((res->flags & IORESOURCE_UNSET) && !res->parent)
+> +				continue;
+
+[Severity: Medium]
+Does this skip immovable IORESOURCE_PCI_FIXED BARs that overlap ECAM?
+
+When pci_claim_resource() fails on a fixed BAR during
+pcibios_allocate_dev_resources() (for example because the ECAM range is
+already reserved or outside host bridge windows), it sets IORESOURCE_UNSET
+and leaves res->parent NULL.  Because IORESOURCE_PCI_FIXED is set,
+pcibios_allocate_dev_resources() keeps the active hardware range in
+res->start..res->end, and pdev_assign_fixed_resources() leaves it unclaimed
+through late_initcall.  Checking (res->flags & IORESOURCE_UNSET) &&
+!res->parent then silently skips the overlapping fixed BAR.
+
+[Severity: Low]
+Could this warn falsely on an unprogrammed zero-based BAR?
+
+__pci_read_base() leaves an unprogrammed memory BAR at [0, size - 1] with
+res->parent NULL and IORESOURCE_UNSET clear, and
+pcibios_allocate_dev_resources() skips !r->start without setting
+IORESOURCE_UNSET.  For devices skipped by pdev_resources_assignable() (such
+as host bridges), pdev_sort_resources() never clears these resources either,
+so if size reaches ecam->start this emits a spurious overlap warning.
+Skipping !res->start && !res->parent alongside the IORESOURCE_UNSET check
+avoids that.
+
+> +			if (!resource_overlaps(res, ecam))
+> +				continue;
+> +
+> +			pci_warn(dev, "resource %d %pR overlaps ECAM %pR; configuration space=
+ access may be corrupted\n",
+> +				 i, res, ecam);
+> +		}
+> +	}
+> +}
+
+[Severity: Low]
+Is reading dev->resource[i] here racy with concurrent hotplug or BAR
+resizing?
+
+pcibios_check_bar_overlaps() holds neither pci_rescan_remove_lock nor
+device_lock(&dev->dev).  At late_initcall, an asynchronous or deferred
+driver probe can call pci_resize_resource() (and pciehp/acpiphp hotplug
+bringup is already active since device_initcall):
+
+CPU0                                  CPU1
+pcibios_check_ecam_overlaps()         pci_resize_resource()
+  pcibios_check_bar_overlaps()          ...
+                                        pci_release_resource()
+                                          release_resource(res)
+                                          res->end =3D resource_size(res) -=
+ 1
+                                          res->start =3D 0
+    resource_overlaps(res, ecam)  <-- data race / spurious pci_warn()
+                                          res->flags |=3D IORESOURCE_UNSET
+
+Between clearing res->start and setting IORESOURCE_UNSET, a large resizable
+BAR transiently appears as [0, size - 1] and can trigger a spurious overlap
+warning or a KCSAN data-race report (and torn 64-bit reads on 32-bit PAE).
 
 [ ... ]
 
-> @@ -681,16 +681,28 @@ static int pci_mmcfg_for_each_region(int (*func)(__=
-u64 start, __u64 size,
->  				     void *data), void *data)
->  {
->  	struct pci_mmcfg_region *cfg;
-> +	u64 start, end;
->  	int rc;
-> =20
->  	if (list_empty(&pci_mmcfg_list))
->  		return 0;
-> =20
-> +	/*
-> +	 * The callback may allocate memory, so use the mutex rather than
-> +	 * an RCU read-side critical section.  Hot-remove takes the same
-> +	 * lock before it unlinks and frees a region.
-> +	 */
-> +	mutex_lock(&pci_mmcfg_lock);
+> +	rcu_read_lock();
+> +	list_for_each_entry_rcu(cfg, &pci_mmcfg_list, list)
+> +		n++;
+> +	rcu_read_unlock();
+> +
+> +	if (!n)
+> +		return 0;
+> +
+> +	ecam =3D kcalloc(n, sizeof(*ecam), GFP_KERNEL);
+> +	if (!ecam)
+> +		return 0;
+> +
+> +	rcu_read_lock();
+> +	list_for_each_entry_rcu(cfg, &pci_mmcfg_list, list) {
+> +		if (i =3D=3D n)
+> +			break;
 
 [Severity: Low]
-Can the unlocked list_empty(&pci_mmcfg_list) check bypass pci_mmcfg_lock
-during ECAM hot-remove?
+Can a concurrent ACPI host bridge hot-add cause this two-pass RCU snapshot
+to drop an existing ECAM region?
 
-CPU0                           CPU1
-pci_mmconfig_delete()
-  mutex_lock(&pci_mmcfg_lock)
-  list_del_rcu(&cfg->list)
-  synchronize_rcu()
-                               apei_resources_request()
-                                 ...
-                                   pci_mmcfg_for_each_region()
-                                     list_empty(&pci_mmcfg_list) -> true
-                                     return 0
-                                 request_mem_region()  <-- fails -EINVAL
-  pci_mmcfg_arch_unmap(cfg)
-  remove_resource(&cfg->res)
-  mutex_unlock(&pci_mmcfg_lock)
+CPU0                                  CPU1
+pcibios_check_ecam_overlaps()
+  rcu_read_lock()
+  counts n entries
+  rcu_read_unlock()
+  kcalloc(n, ...)
+                                      pci_mmconfig_insert()
+                                        list_add_sorted(new)
+  rcu_read_lock()
+  copies first n entries
+  if (i =3D=3D n) break  <-- trailing boot ECAM dropped
+  rcu_read_unlock()
 
-When pci_mmconfig_delete() removes the last ECAM region, list_del_rcu()
-empties pci_mmcfg_list before synchronize_rcu() and
-remove_resource(&cfg->res).  A concurrent apei_resources_request() (for
-example from EINJ) returns early without waiting on pci_mmcfg_lock, skips
-filtering the ECAM range, and request_mem_region() collides with the
-still-active cfg->res and fails with -EINVAL.
-
-A symmetric window exists during pci_mmconfig_insert() of the first
-region, which inserts cfg->res into iomem_resource before
-list_add_sorted(cfg).  Dropping the unlocked list_empty() check lets
-list_for_each_entry() under pci_mmcfg_lock handle the empty list cleanly.
+Because list_add_sorted() inserts by (segment, start_bus), a newly added
+region can be placed ahead of an existing boot-time entry, pushing that
+entry past index n - 1.  Holding pci_mmcfg_lock across counting, kcalloc(),
+and copying (as pci_mmcfg_late_insert_resources() already does) eliminates
+the race and simplifies the snapshot.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207100335.1563=
-974-1-hsyysy@163.com?part=3D5
+974-1-hsyysy@163.com?part=3D4
