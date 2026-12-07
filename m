@@ -1,105 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677204;
-	b=j8yU05a/zU1k/InwXc2qD1f7ezxHGx42m2t4RJX9YmduzKg4Uo1d/TMu64RrwyBEYOs+
-	 INMhwOHjWgSK8IS5958DfFsBDRX9785JPT6USNbgZ5bfw2jn3hKcZyV6QRl6gbbaCAu7B
-	 YEaX/PWKFCeFQYhG07BUm34X/3HNqWlHMPiW1e2fgEImnM8geif0umvXMYO9fWogJPIsO
-	 SljJX7AT6dA0LUb7osOzWDWw2pApz1w8gHk4JMGWF11v7P4HVuEyLdgJBRyjmjPm0Arji
-	 gKdv9GJX2gIlgn/hM7OSDX2gKiQsZo0CZBmH0wYa//giRP3cP9oberE+A4J2GC1Xm4g==
+	t=1796677208;
+	b=p1ojz+CT0I6pk/aHfNMB0LqMf/7JGvTKqzpY9AmPIbnqqtEV/gNhDi4kUnA+3n53L3le
+	 QFIGeBlAlMMGB816NP6DE1k3uTRylGD90A2Em4jp5YaERBPS0c23juRojq/ra13Igrfr3
+	 qbRZQguafTf08MJSFefKnkCQwQp4wekw8Vcz6FXTsggKV3I0Hv1vKPc8XQMmuQ07SksE/
+	 HoW7/WU+gPCdbEwEsQz5D+8cUgKYuw8ALJwIpoBlG8Y/YAJlx9AUGfBuwQy7lghE3gHB/
+	 ++l0a6r+Mj009+6gh3KswNcVEXsNJV7d8M8qg+WNc1x9PLaupUuDhqWYIqivIGKpkBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677204;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jrY2ZTh1lmW9q2CoObGhNeGlDajOp3zm2G8bhJ0WdLo=;
-	b=jJ5nrimOf9iiuQ7h6pYpSsd2XMTJ0qXqnDa4yASfMFz/XOHSK3go/xpuqTIiSmgzgPaX
-	 9l9woFob1tKSj9DCB7B/hieLzkCu6ggvIO7M5lapNT9Kv+uDm6nRBPl2tZAGKClA2h2eV
-	 fE15359t2lWIaGMJlFgM96JUKtmdeQ3cncIrdEKqtSOzQTGPKFZNSySLvYh+h6zS2YvFq
-	 XngR8R15L7ByLQr2VW7EkFW1HBQjF3xDU0UwujLTOfom+63q3vwz4h0HrQEiCF5Oc5nXC
-	 jUny3EAaeRD7hcuZd4318c9wQV3bb+rWU+KJJqS027uyggMmnjC5nZ0wUXv+guMgxrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677208;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=tnI/KGkPltlFPti09vp3Ci233FBkMWTZIgk2VBX271s=;
+	b=ibW5pfJu0hM7CzA231+eWNjI4NRgSJD7AsBaen1UXMW7IsErJRU9wO+oKT65PYeX+cGd
+	 tCA00jO8poKzLgTVB3yTcdPGXdNpTJ88KLNNA3w99Gaok+1f6s7j7Mah5lUTyGAnAxE9Y
+	 RsWkkLsNbr2x4Lgt2hLz90JdpfyIdQVBsy3gkb+DcYV8cCopVrTrf7ydyYcpw7OKOWp+Z
+	 /ywBqt6i0teK/UU/Y4eJKKih+mvliU4Pvr/aCbWxF/Ef+frDh9zC5s/je975E4kZrsDhd
+	 GbDYB/9rs5cUGV1vQX5TAjVJVwPlpjx5eOxv6BDLhKlU+mgiZRSoINjTkbjOnJxpAbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCqavaok;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7t7T0Gz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D0F606A333
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 21:00:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D0F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167C7606A339;
+	Mon,  7 Dec 2026 21:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCqavaok
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8dfe501002eso1416581b3a.0
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 13:00:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677203; x=1797282003; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jrY2ZTh1lmW9q2CoObGhNeGlDajOp3zm2G8bhJ0WdLo=;
-        b=uCqavaokWHZlJNYbIXXi9SqS4Rw9LEmxGh5YiAo8P8hQSo93/04MdQwBFi2OKPelp1
-         W5MvKzoE+vuimPCasxIoBMhmYTzjQu+p0b0sThS/JE7CFdYjtWFLi69R0VezHVg83vMu
-         xEgVVrCnqRnlopqGQYyBFe/xYAgb5l0IUEeo7hKRvNXch16YjFL3hQCxu5yzoq2XSfFY
-         J1GCvv9yyo5dqsxvyr/SnsgP59dKQ3kEECJHLk9AyMsy2gVguZUddNBmA6p460lHR0RR
-         XiUdfJEvUKiFTSLmcdradJDD0fAb6QujfmKihT0Dk7sXSFVwOWa2SWndNUYyCOoQTyaW
-         /PXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677203; x=1797282003;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jrY2ZTh1lmW9q2CoObGhNeGlDajOp3zm2G8bhJ0WdLo=;
-        b=HXoGaZo6yNQKFQF791sl6acsx+7C2iwtidmY1k3xJDBHzC6WfDFKxu1gjdtTKaZYFB
-         LBEyBRqg2cIPcLum8RLRDidaXMDs1LtWXW21AuorzjVGnrlvExR7b3UgRyELaz2iYBI4
-         50xY6/A+sdwd67jO8zZ5fh22fZjHyFwOGeT/uEmXNbchet85F3xmeChNR6CgYod4mF0C
-         laHKBEQn+6nl3AsYKE6aMHMZ1c5GlvEyWVjodlNArIGww7sqvbq02BByr+Se8rfI2h6m
-         PPCNrLIi6zIp0jDcvoEWHnsbDjeHObQsynAKdwTUBsjghdU0hpx0eiLqSYdmTHutPf4c
-         NRlw==
-X-Forwarded-Encrypted: i=1; AL+hErHSEf6AhZ8p3GNeg8xjdGJSKHNGgnQ/k6cRYafncJrRDbKEAqhsylCE/d8qN7PUg/fn1yc1gYGrBeE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0LamUce2lujLktI6iUd5jC1bYvRtl4x9wgt8oXBR+r1wyYtwX
-	8oxJb/XFlitgoznO4GYlN7BRFMw2vVphL4T4t9TX69xKnZPXb54N/NTk
-X-Gm-Gg: AZFdTZfay7D7eMi4wsT2sJ8UC4ZoT8N0qkXitm31aJDKcqIAmBcviQp8aaK7XjrFjKd
-	2MYbrBcIOmOV4pgwBGijQnun+bmF6QKVYxzbx25rjrk3AsSyx8jCduthWT56T7OB3MorsXVTEVa
-	Kd+818IS03yrvqqsgEoGv7Ekwwh/OehYD9cKiAMTeekd3IuviItKa0mqtG5TbWr5YwLfV3AG0H2
-	qGKiTN5iMX8ED9yCeFNKayaVT6avsrMXVB2Ad0kGsiy8cr9FTJ6SUmBZz05LqZe92DAEiAHrRIp
-	ulJqP/vXdPmyV4EbosYxtOtweh1aDWoIw+JZOItgddYTHQ/0OQ0dKL3LNhDH84s368pTqH7SjdX
-	1caMBa9W4JW06RothdgB3d9v4daU4cA/gBdhN/deddndcsNIl4SzrjP69jvvNmhIZ8jLJ9Etz8D
-	8ZqSYhWU5RgT4YQFBkw00Hvjl2cE3DCncCGvhcn1HV2rEAiLPFM6PYdkneU092CMNdJ6Lduhg1c
-	Cn/IoPD92BLA/J5jCakIfs4uft2ywXiK20L08M5KELrqPNF0sqasW2mUbi7iTJjuzwp/GrrJIdV
-	0mkhkgSmG0pyVEJa7IaIKw7ZsalCcErCZzB+0hxApO+/x1SQcsr8S3aV3JwFG8Fmjqx/L3jfp/z
-	enf0wkAEMTTXFm04vHjR98YFbKFqQkfPO41vYvrtLxtWuBm/WhP11Vk6A6lQ1S3djPR95LEtxV8
-	Fg5bhkSLTOr6L6NlcfbzE=
-X-Received: by 2002:a17:90b:580b:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b5e069afa9mr11081823a91.60.1796677203276;
-        Mon, 07 Dec 2026 13:00:03 -0800 (PST)
-Received: from coder-ast-ast-dev-ml-0.tail2dda0.ts.net ([153.61.198.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdf185bsm797704a91.16.2026.12.07.13.00.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:00:02 -0800 (PST)
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-To: bpf@vger.kernel.org
-Cc: netdev@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	torvalds@linux-foundation.org,
-	gregkh@linuxfoundation.org,
-	kuba@kernel.org,
-	bhelgaas@google.com,
-	robin.murphy@arm.com,
-	saeedm@nvidia.com,
-	leonro@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com
-Subject: [PATCH bpf-next 08/12] selftests/bpf: Load the NIC drivers
-Date: Mon,  7 Dec 2026 20:58:54 +0000
-Message-ID: <20261207205900.4033348-9-alexei.starovoitov@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7t7T0Gz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC6791F0093B;
+	Mon,  7 Dec 2026 21:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677207;
+	bh=tnI/KGkPltlFPti09vp3Ci233FBkMWTZIgk2VBX271s=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=X7t7T0GzI2fL8zwvXW/+AB9Lh7ZjU3Jlp0Gjpa496D3iIUq3U8sq7GhmUTCZAQwt3
+	 EPM1kI34YjBk0Qi8Jk8pgL4hPSxLeG9RAOKWe9Y+wsLmD9fWGl/gDUMW53jtWGdjWI
+	 H+T9+nBIvJinyASoZe/n/l4pYe9AGr5STYkgeX/K65McZDrpqUbwtVp48lITRcTij2
+	 sfeM5d09ynzSUpVvoAg+k6udPMUl28qKkV/z1yzc/kGCERqA5+byKweOl31W640m4+
+	 j83MjCmSbsCQ0B3gV9txH/H+4cmG5GNSZvXD7IVoSVyGiV9MM9khfcIPvEJHr129MU
+	 n9C/B+jDD8qvw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Han / =?utf-8?B?7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, jim2101024@gmail.com,
+ florian.fainelli@broadcom.com, lpieralisi@kernel.org,
+ kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com,
+ bcm-kernel-feedback-list@broadcom.com, robh@kernel.org,
+ linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Inochi
+ Amaoto <inochiama@gmail.com>, Radu Rendec <radu@rendec.net>, Chaoyong Zhou
+ <zhouchaoyong@ruijie.com.cn>
+Subject: [PATCH v3] PCI/MSI: Enforce power of two allocations for MSI
+In-Reply-To: <87o6awkdw7.ffs@fw13>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+ <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13> <87o6awkdw7.ffs@fw13>
+Date: Mon, 07 Dec 2026 22:00:04 +0100
+Message-ID: <87ik14kdrf.ffs@fw13>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -109,262 +70,238 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Alexei Starovoitov <ast@kernel.org>
+PCI/MSI supports multiple interrupts. The hardware allows to enable up to
+the maximum supported number in power of two steps. Quite some MSI parent
+domains require power of two allocations for that as well.
 
-A change to the verifier or to clang must not break the NIC drivers. Load
-igb.bpf.c in test_progs. It needs no card: the attach has to fail with
--ENODEV.
+Device drivers do not necessarily request a power of two aligned number of
+interrupts and on teardown the PCI/MSI domain the core code frees the
+interrupts one by one, which leaves the unused overallocated vectors stale
+and unusable in the MSI parent domain.
 
-Check that the verifier rejects:
+PCI/MSI-X is not affected because it allocates vectors one by one and does
+not have the MSI requirement of consecutive vectors which all are based on
+a single MSI message where the device MSI mechanism indicates in the lower
+bits which of the consecutive vectors to trigger.
 
-  op         what it does
-  --         ------------
-  xmit()     sleeps
-  poll()     reads a register, which can be slow
-  poll()     writes to its argument
-  poll()     passes its stack as a frame
+Fix this by enforcing power of two allocations for multi-MSI. This requires
+addinitional changes:
 
-The drivers need clang 21 and -mcpu=v4, so only test_progs-cpuv4 runs the
-test.
+  - The affinity spreading must take the extra unused vectors into account
+    and initialize their affinity mask with the default affinity mask.
+    Otherwise the interrupt descriptor allocation which copies the masks
+    would access the mask array out of bounds for the extra allocated
+    vectors. This is handled in msi_alloc_desc() to confine the insanity to
+    the MSI internals. The PCI/MSI core still creates the affinity
+    descriptors based on the number of used vectors.
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+  - Free MSI vectors in bulk and not one by one to ensure that the
+    allocated space is freed in one go.
+
+    That ensures that power of two allocations in the MSI parent domains
+    are freed in one go.
+
+The downside is that this approach uses a bit more memory for the unused
+vectors, but the upside is that these unused interrupts become the target
+for a spurious interrupt on misbehaving hardware instead of triggering an
+adjacent vector which is owned by some other device.
+
+The extra allocations are unlikely to exhaust the vector space on CPUs
+which provide a large space, e.g. the ARM[64] GIC variants. On vector space
+constraint CPUs, e.g. x86, this is not a problem either because those do
+not natively support multi-MSI. On such CPUs multi-MSI is only available
+with interrupt remapping. Interrupt remapping itself is a memory table
+which is sized to the maximum supported vectors of a device anyway. The
+actual vector consumption of the overallocated interrupts is not an issue
+because unrequested interrupts are remapped to a catch all spurious vector.
+
+Fixes: 4615fbc3788d ("genirq/irqdomain: Don't try to free an interrupt that has no mapping")
+Reported-by: Han Sangwoo <sangwoo.han@nearthlab.com>
+Reported-by: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 ---
- MAINTAINERS                                   |  1 +
- tools/testing/selftests/bpf/Makefile.skel     |  9 +-
- tools/testing/selftests/bpf/config.x86_64     |  2 +
- .../selftests/bpf/prog_tests/bpf_nic.c        | 98 +++++++++++++++++++
- .../selftests/bpf/progs/bpf_nic_fail.c        | 46 +++++++++
- .../testing/selftests/bpf/progs/bpf_nic_igb.c |  5 +
- 6 files changed, 160 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/bpf_nic.c
- create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_fail.c
- create mode 100644 tools/testing/selftests/bpf/progs/bpf_nic_igb.c
+V3: Use the actual correct version of the change
+V2: Use nvec and not nvec_alloc for memcpy() and make the
+    affinity allocation depend on CONFIG_SMP. !SMP kernels hand in NULL
+    because irq_calc_affinity_vectors() is a stub so the whole thing
+    can be optimized out. - sashiko
+---
+ include/linux/msi.h    |   28 +++++++++++++++-------------
+ kernel/irq/irqdomain.c |   13 +++++++++++++
+ kernel/irq/msi.c       |   48 ++++++++++++++++++++++++++++++++++++++----------
+ 3 files changed, 66 insertions(+), 23 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c5018e13f459..6ce4be7da3d0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5217,6 +5217,7 @@ L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/networking/bpf_nic.rst
- F:	drivers/net/bpf_nic/
-+F:	tools/testing/selftests/bpf/*/bpf_nic*
+--- a/include/linux/msi.h
++++ b/include/linux/msi.h
+@@ -161,29 +161,32 @@ struct msi_desc_data {
  
- BPF [RINGBUF]
- M:	Andrii Nakryiko <andrii@kernel.org>
-diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/selftests/bpf/Makefile.skel
-index 84f12e9a008f..c3186d9c8b98 100644
---- a/tools/testing/selftests/bpf/Makefile.skel
-+++ b/tools/testing/selftests/bpf/Makefile.skel
-@@ -21,7 +21,7 @@ BPF_SRCS := $(notdir $(wildcard progs/*.c))
- BPF_OBJS := $(patsubst %.c,$(RDIR)/%.bpf.o,$(BPF_SRCS))
+ /**
+  * struct msi_desc - Descriptor structure for MSI based interrupts
+- * @irq:	The base interrupt number
+- * @nvec_used:	The number of vectors used
+- * @dev:	Pointer to the device which uses this descriptor
+- * @msg:	The last set MSI message cached for reuse
+- * @affinity:	Optional pointer to a cpu affinity mask for this descriptor
+- * @iommu_msi_iova: Optional shifted IOVA from the IOMMU to override the msi_addr.
+- *                  Only used if iommu_msi_shift != 0
+- * @iommu_msi_shift: Indicates how many bits of the original address should be
+- *                   preserved when using iommu_msi_iova.
++ * @irq:		The base interrupt number
++ * @nvec_used:		The number of vectors used
++ * @nvec_alloc:		The number of vectors allocated. pow2(@nvec_used) for PCI Multi-MSI
++ * @msi_index:		Index of the msi descriptor
++ * @dev:		Pointer to the device which uses this descriptor
++ * @msg:		The last set MSI message cached for reuse
++ * @affinity:		Optional pointer to a cpu affinity mask for this descriptor
++ * @iommu_msi_iova:	Optional shifted IOVA from the IOMMU to override the msi_addr.
++ *			Only used if iommu_msi_shift != 0
++ * @iommu_msi_shift:	Indicates how many bits of the original address should be
++ *			preserved when using iommu_msi_iova.
+  * @sysfs_attrs:	Pointer to sysfs device attribute
+  *
+  * @write_msi_msg:	Callback that may be called when the MSI message
+  *			address or data changes
+  * @write_msi_msg_data:	Data parameter for the callback.
+  *
+- * @msi_index:	Index of the msi descriptor
+- * @pci:	PCI specific msi descriptor data
+- * @data:	Generic MSI descriptor data
++ * @pci:		PCI specific msi descriptor data
++ * @data:		Generic MSI descriptor data
+  */
+ struct msi_desc {
+ 	/* Shared device/bus type independent data */
+ 	unsigned int			irq;
+ 	unsigned int			nvec_used;
++	unsigned int			nvec_alloc;
++	u16				msi_index;
+ 	struct device			*dev;
+ 	struct msi_msg			msg;
+ 	struct irq_affinity_desc	*affinity;
+@@ -198,7 +201,6 @@ struct msi_desc {
+ 	void (*write_msi_msg)(struct msi_desc *entry, void *data);
+ 	void *write_msi_msg_data;
  
- SKEL_BLACKLIST := btf__% test_pinning_invalid.c test_sk_assign.c	\
--		  arena_data_ptrs_fail.c
-+		  arena_data_ptrs_fail.c bpf_nic_%
+-	u16				msi_index;
+ 	union {
+ 		struct pci_msi_desc	pci;
+ 		struct msi_desc_data	data;
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -1614,6 +1614,19 @@ static void irq_domain_free_irqs_hierarc
+ 	if (!domain->ops->free)
+ 		return;
  
- LINKED_SKELS := test_static_linked.skel.h linked_funcs.skel.h		\
- 		linked_vars.skel.h linked_maps.skel.h linked_arena.skel.h \
-@@ -87,6 +87,13 @@ progs/btf_dump_test_case_packing.c-bpf_gcc-CFLAGS := -Wno-error
- progs/btf_dump_test_case_padding.c-bpf_gcc-CFLAGS := -Wno-error
- progs/btf_dump_test_case_syntax.c-bpf_gcc-CFLAGS := -Wno-error
- 
-+# These include the NIC drivers, which include headers of the drivers in C
-+NIC_DIR := $(TOOLSDIR)/../drivers/net/bpf_nic
-+NIC_OBJS := $(filter $(RDIR)/bpf_nic_%,$(BPF_OBJS))
-+$(NIC_OBJS): $(wildcard $(NIC_DIR)/ops.h $(NIC_DIR)/progs/*.[ch])
-+$(NIC_OBJS): BPF_CFLAGS += -fno-builtin -fno-jump-tables -Wno-gnu	\
-+			   -iquote $(NIC_DIR)/.. -iquote $(TOOLSDIR)/../include
-+
- cmd_bpf_compile = $(BPF_CC) $(BPF_CFLAGS) $(BPF_SYS_INCLUDES) $(BPF_DEFINES) \
- 	$($<-CFLAGS) $($<-$(FLAVOR)-CFLAGS) $(BPF_CC_FLAGS) -c $< -o $@ $(call skip_on_fail,BPF)
- 
-diff --git a/tools/testing/selftests/bpf/config.x86_64 b/tools/testing/selftests/bpf/config.x86_64
-index 523e0d29bbd4..94fb9c2620fa 100644
---- a/tools/testing/selftests/bpf/config.x86_64
-+++ b/tools/testing/selftests/bpf/config.x86_64
-@@ -17,6 +17,7 @@ CONFIG_BLK_DEV_THROTTLING=y
- CONFIG_BONDING=y
- CONFIG_BOOTTIME_TRACING=y
- CONFIG_BPF_JIT_ALWAYS_ON=y
-+CONFIG_BPF_NIC=y
- CONFIG_BPF_PRELOAD=y
- CONFIG_BPF_PRELOAD_UMD=y
- CONFIG_BSD_DISKLABEL=y
-@@ -102,6 +103,7 @@ CONFIG_HWPOISON_INJECT=y
- CONFIG_HZ_1000=y
- CONFIG_INET=y
- CONFIG_INPUT_EVDEV=y
-+CONFIG_INTEL_IOMMU=y
- CONFIG_INTEL_POWERCLAMP=y
- CONFIG_IP_ADVANCED_ROUTER=y
- CONFIG_IP_MROUTE=y
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_nic.c b/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
-new file mode 100644
-index 000000000000..1e6d6414fbeb
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/bpf_nic.c
-@@ -0,0 +1,98 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test NIC drivers in BPF without a device: the verifier accepts the drivers
-+ * and refuses bad ops. The tests that need a device are in
-+ * selftests/drivers/net/bpf_nic.
-+ */
-+#include <test_progs.h>
-+#include <bpf/btf.h>
-+
-+static const struct {
-+	const char *map;
-+	const char *msg;
-+} refusals[] = {
-+	{ "sleepable_xmit",	"attach to unsupported member xmit" },
-+	{ "read_in_poll",	"to call sleepable kfunc bpf_nic_read32" },
-+	{ "store_to_budget",	"only read is supported" },
-+	{ "rx_from_stack",	"R2 type=fp expected=arena" },
-+};
-+
-+static void refuse(const char *name, const char *msg)
-+{
-+	LIBBPF_OPTS(bpf_object_open_opts, opts);
-+	struct bpf_object *obj;
-+	char log[16384] = "";
-+	struct bpf_map *map;
-+
-+	opts.kernel_log_buf = log;
-+	opts.kernel_log_size = sizeof(log);
-+	obj = bpf_object__open_file("bpf_nic_fail.bpf.o", &opts);
-+	if (!ASSERT_OK_PTR(obj, "open"))
-+		return;
-+	map = bpf_object__find_map_by_name(obj, name);
-+	if (!ASSERT_OK_PTR(map, "map"))
-+		goto out;
-+
-+	bpf_map__set_autocreate(map, true);
-+	ASSERT_ERR(bpf_object__load(obj), "load");
-+	ASSERT_HAS_SUBSTR(log, msg, "log");
-+out:
-+	bpf_object__close(obj);
-+}
-+
-+static void load_driver(const char *file)
-+{
-+	struct bpf_object *obj;
-+	struct bpf_link *link;
-+	struct bpf_map *map;
-+
-+	obj = bpf_object__open(file);
-+	if (!ASSERT_OK_PTR(obj, "open"))
-+		return;
-+	map = bpf_object__find_map_by_name(obj, "driver");
-+	if (!ASSERT_OK_PTR(map, "map"))
-+		goto out;
-+
-+	/* Set bpf_nic_ops.device, the first member, so that attach fails */
-+	sprintf(bpf_map__initial_value(map, NULL), "no such device");
-+	if (!ASSERT_OK(bpf_object__load(obj), "load"))
-+		goto out;
-+
-+	link = bpf_map__attach_struct_ops(map);
-+	ASSERT_EQ(libbpf_get_error(link), -ENODEV, "attach");
-+	bpf_link__destroy(link);
-+out:
-+	bpf_object__close(obj);
-+}
-+
-+static bool supported(void)
-+{
-+	struct bpf_object *obj = bpf_object__open("bpf_nic_fail.bpf.o");
-+	struct btf *btf = btf__load_vmlinux_btf();
-+	bool ret;
-+
-+	/* The objects are empty unless a recent clang built them for cpu v4 */
-+	ret = ASSERT_OK_PTR(obj, "open") && ASSERT_OK_PTR(btf, "btf") &&
-+	      bpf_object__next_program(obj, NULL) &&
-+	      btf__find_by_name_kind(btf, "bpf_nic_ops", BTF_KIND_STRUCT) > 0;
-+	btf__free(btf);
-+	bpf_object__close(obj);
-+	return ret;
-+}
-+
-+void test_bpf_nic(void)
-+{
-+	int i;
-+
-+	if (!supported()) {
-+		test__skip();
++	/*
++	 * MSI free() operations free the interrupts of each assigned MSI
++	 * descriptor. Except for PCI multi-MSI there is only one per MSI
++	 * descriptor. PCI multi-MSI free() can be done in bulk. If the domain
++	 * data exists for the first interrupt, then related interrupts must
++	 * have domain data as well.
++	 */
++	if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_PARENT | IRQ_DOMAIN_FLAG_MSI_DEVICE)) {
++		if (irq_domain_get_irq_data(domain, irq_base))
++			domain->ops->free(domain, irq_base, nr_irqs);
 +		return;
 +	}
 +
-+	if (test__start_subtest("igb"))
-+		load_driver("bpf_nic_igb.bpf.o");
-+
-+	for (i = 0; i < ARRAY_SIZE(refusals); i++)
-+		if (test__start_subtest(refusals[i].map))
-+			refuse(refusals[i].map, refusals[i].msg);
-+}
-diff --git a/tools/testing/selftests/bpf/progs/bpf_nic_fail.c b/tools/testing/selftests/bpf/progs/bpf_nic_fail.c
-new file mode 100644
-index 000000000000..2eafe8c69cae
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/bpf_nic_fail.c
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Ops that the verifier has to refuse. The test creates one map at a time. */
-+#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) && \
-+	defined(__BPF_FEATURE_LOAD_ACQ_STORE_REL)
-+#include "bpf_nic/progs/driver.h"
-+
-+SEC("struct_ops.s")
-+int BPF_PROG(xmit_sleeps, struct bpf_nic *nic, struct bpf_nic_tx *tx)
+ 	for (i = 0; i < nr_irqs; i++) {
+ 		if (irq_domain_get_irq_data(domain, irq_base + i))
+ 			domain->ops->free(domain, irq_base + i, 1);
+--- a/kernel/irq/msi.c
++++ b/kernel/irq/msi.c
+@@ -62,6 +62,28 @@ static inline int msi_sysfs_create_group
+ static int msi_domain_prepare_irqs(struct irq_domain *domain, struct device *dev,
+ 				   int nvec, msi_alloc_info_t *arg);
+ 
++static bool msi_desc_alloc_affinity(struct msi_desc *desc, const struct irq_affinity_desc *affinity)
 +{
-+	return 0;
-+}
++#ifdef CONFIG_SMP
++	if (!affinity)
++		return true;
 +
-+SEC("?.struct_ops.link")
-+struct bpf_nic_ops sleepable_xmit = { .xmit = (void *)xmit_sleeps };
++	/*
++	 * The caller initialized @affinity for @desc::nvec, but interrupt
++	 * descriptor allocation requires @desc::nvec_alloc size.
++	 */
++	desc->affinity = kcalloc(desc->nvec_alloc, sizeof(*desc->affinity), GFP_KERNEL);
++	if (!desc->affinity)
++		return false;
 +
-+SEC("struct_ops")
-+int BPF_PROG(poll_reads, struct bpf_nic *nic, struct bpf_nic_poll *poll)
-+{
-+	return bpf_nic_read32(nic, 0);
-+}
-+
-+SEC("?.struct_ops.link")
-+struct bpf_nic_ops read_in_poll = { .poll = (void *)poll_reads };
-+
-+SEC("struct_ops")
-+int BPF_PROG(poll_stores, struct bpf_nic *nic, struct bpf_nic_poll *poll)
-+{
-+	poll->budget = 1000;
-+	return 0;
-+}
-+
-+SEC("?.struct_ops.link")
-+struct bpf_nic_ops store_to_budget = { .poll = (void *)poll_stores };
-+
-+SEC("struct_ops")
-+int BPF_PROG(poll_stack, struct bpf_nic *nic, struct bpf_nic_poll *poll)
-+{
-+	u8 frame[ETH_ZLEN] = {};
-+
-+	bpf_nic_rx(poll, (void __arena *)(long)frame, sizeof(frame), 0, 0);
-+	return 0;
-+}
-+
-+SEC("?.struct_ops.link")
-+struct bpf_nic_ops rx_from_stack = { .poll = (void *)poll_stack };
++	memcpy(desc->affinity, affinity, desc->nvec_used * sizeof(*desc->affinity));
++	/* Set the extra over-allocated affinities to default */
++	for (unsigned int i = desc->nvec_used; i < desc->nvec_alloc; i++)
++		cpumask_copy(&desc->affinity[i].mask, irq_default_affinity);
 +#endif
-diff --git a/tools/testing/selftests/bpf/progs/bpf_nic_igb.c b/tools/testing/selftests/bpf/progs/bpf_nic_igb.c
-new file mode 100644
-index 000000000000..2f070060a315
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/bpf_nic_igb.c
-@@ -0,0 +1,5 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#if defined(__BPF_FEATURE_ADDR_SPACE_CAST) && \
-+	defined(__BPF_FEATURE_LOAD_ACQ_STORE_REL)
-+#include "bpf_nic/progs/igb.bpf.c"
-+#endif
++	return true;
++}
++
+ /**
+  * msi_alloc_desc - Allocate an initialized msi_desc
+  * @dev:	Pointer to the device for which this is allocated
+@@ -83,12 +105,13 @@ static struct msi_desc *msi_alloc_desc(s
+ 
+ 	desc->dev = dev;
+ 	desc->nvec_used = nvec;
+-	if (affinity) {
+-		desc->affinity = kmemdup_array(affinity, nvec, sizeof(*desc->affinity), GFP_KERNEL);
+-		if (!desc->affinity) {
+-			kfree(desc);
+-			return NULL;
+-		}
++
++	/* PCI Multi-MSI allocations must be power of two aligned */
++	desc->nvec_alloc = roundup_pow_of_two(nvec);
++
++	if (!msi_desc_alloc_affinity(desc, affinity)) {
++		kfree(desc);
++		return NULL;
+ 	}
+ 	return desc;
+ }
+@@ -1333,20 +1356,25 @@ static int __msi_domain_alloc_irqs(struc
+ 
+ 		ops->set_desc(&arg, desc);
+ 
+-		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_used,
++		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_alloc,
+ 					       dev_to_node(dev), &arg, false,
+ 					       desc->affinity);
+ 		if (virq < 0)
+ 			return msi_handle_pci_fail(domain, desc, allocated);
+ 
+-		for (i = 0; i < desc->nvec_used; i++) {
++		for (i = 0; i < desc->nvec_alloc; i++) {
+ 			irq_set_msi_desc_off(virq, i, desc);
+ 			irq_debugfs_copy_devname(virq + i, dev);
+ 			ret = msi_init_virq(domain, virq + i, vflags);
+ 			if (ret)
+ 				return ret;
+ 		}
++
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS) {
++			/*
++			 * This only exposes desc->nvec_used and ignores the
++			 * overallocated MULTI-MSI ones.
++			 */
+ 			ret = msi_sysfs_populate_desc(dev, desc);
+ 			if (ret)
+ 				return ret;
+@@ -1610,13 +1638,13 @@ static void __msi_domain_free_irqs(struc
+ 			continue;
+ 
+ 		/* Make sure all interrupts are deactivated */
+-		for (i = 0; i < desc->nvec_used; i++) {
++		for (i = 0; i < desc->nvec_alloc; i++) {
+ 			irqd = irq_domain_get_irq_data(domain, desc->irq + i);
+ 			if (irqd && irqd_is_activated(irqd))
+ 				irq_domain_deactivate_irq(irqd);
+ 		}
+ 
+-		irq_domain_free_irqs(desc->irq, desc->nvec_used);
++		irq_domain_free_irqs(desc->irq, desc->nvec_alloc);
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS)
+ 			msi_sysfs_remove_desc(dev, desc);
+ 		desc->irq = 0;
