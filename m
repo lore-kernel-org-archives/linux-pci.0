@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.20
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.65
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796614600;
-	b=O88+Vl8vDaC9GdgUk0qKLcESKU3eSUWYgjE874sVt90E9dUTCUOzq0qPnmqissbgqBUq
-	 o23nl2zD3taGJBfA++mSSBajjxzjMk5pOh/3yDVih4g3ZbHYp1KXyejJMM6/r/HY0WMN/
-	 t7/ZqQcg0ZwCz/LPbSlyNHhtlvRYHXI3S8EIwehbdOZk+mXxKXMnrsHSERrGBaE9u1iED
-	 lZk0nxS6cUjw+DmgsdEO25Sqe4e5DLm2KNEZHYy+Gx/HCYS72nJsmmXdC/XHHwMTdaa5m
-	 5dgnsAoDwnpQ3wPz3kpt4sTEGsfNRqV22GxYanmpuuacxBoulf5PAWzOJEUASEzDTig==
+	t=1796619165;
+	b=3KoaX6AvQ1bhVVr1z84+7WhvLEdjvgXyeeYmNxmSJdMi7p4GhiNwoNsbEiyXgHf5TsXQ
+	 bZmiaswkCQ+BdReQ1K1PgTiNvKUavpmI88TBedxk9Ipcfn6+xSD+iLrJJTVjLsfAz/65k
+	 tKo94MtJZyxM6gfHBB0yrUnAzeZujq53uT4GguOyRjlCjVQA3E8s3h0xEdK8eapwpbr36
+	 UcdHRwcpVC5pUFKBpvvjV+sglyD6K4A/HW7PxK4t81S4CdGhD501kjyns3NcM130e/e2n
+	 auAJX6dk/X+vsGpKxtjCXR0Di9ky+Rh9WdpHi1iBfUlhtAGwwwfejKZbguHMM620pwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614600;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619165;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -24,78 +24,89 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sjpnoSWoYMElY8LJnCnXLqlBUB3VYTpRL/ubP3/Yth8=;
-	b=qalhfcGluklQm20lnMaLYYQc1aHA4rcwnKujX7lBWnTZWG3ujJw4My4PYcgDT3qEV30S
-	 NdMSGLLQIMCGOCuZ8cExPcBAHaNasc9RbAoLtVWeJbXr6pQE8SkOyxmgwLM5Ysj9jx8Il
-	 cskjgdPBl0rbrrhoaT4ET2zwm4IenTuxGQ0DOLL9xRiNrFzJnqTN3X4V5v+nsVakPgY+G
-	 K87Pto7oXyNyJHxMAWRwZ3a6Pv4/U456Kk1AjDo0EO/SwvqmnYrS4uB84mpQ+jqI6dNIR
-	 LhR86m7PjVnAVaM5rmGBg+DeDyGP91V+hD5sv7f9QBEv4NAdbsTzFAiyZ9mwBO9dnKA==
+	bh=yWZWwfmgIikWx2UvHwPet9PbzIvpXNaqm40r1sSAh4I=;
+	b=f7F7fAZsPsPm/KzDP56eVbuyWIVG6+K9+k0Nv9Osy8gLA+uqC3s9lZMSntywBVJYo1IR
+	 v4iWiaWf+rwCjuOCBalqpW3c+j/VeSDLC/OsMlgnPRJDuOfkvhsb8uV80Sm7xr0ELf7j0
+	 HKXHnmBICVXw4BymzMve4xbbxNADa73GYwQHHmtxT4m3MzrL7uXEiP4dptJsLMXBUv/6g
+	 Qi9Ne/FtBQlHdqnz/d1nPd7OsL2BAXKnIvNtwytb2Q3oaryILYKMibdYq4yEWGg8NesXe
+	 lMAgRn4CVuo9DJgqPx6A/bpc/UQRmqvimX7YD41/2ZUa4xqbbDFViZqzyMbMgOUymsQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nokia.com;
-	spf=fail smtp.mailfrom=nokia.com;
-	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b="AL8/U4VB";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.20
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010020.outbound.protection.outlook.com [52.101.193.20])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ikN2Yhd1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.65
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010065.outbound.protection.outlook.com [52.101.85.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24DE8606A330;
-	Mon,  7 Dec 2026 03:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24DE8606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A697606A31D;
+	Mon,  7 Dec 2026 04:52:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A697606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=AL8/U4VB
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ikN2Yhd1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J+RxtaT2T5pg5tU2H2ctv3jpD+qhsIWZCO7i6m8Wyk14I18DeWZfDTjumpx1y8EbKlOgHz2WehwGC62cYoD7X2CyjVHEYuTQr5XXl5CtEf0fug2QzD6Ax60vUDS9ZE+/7q29Yks1toWvMfBCQT4nZVPorIGrI9TPU0WAK8zTCpJWyN6JQ3zOT9wAhUG/FNMYpuyadAUY1ZQ3dDzv2CNv3L8VBDWFH3FUih1DrNtGNK3g6GHVd/TFXHdrkLGVQNmAKpEqkkFs4NjyRtMMuECzV0h0ahKnPx4KYM5HHzVLL0gSXlgCtreKeuvCv5+ta35kqQhB0ah/+L89SdL+b2GMbQ==
+ b=IRgzcj6IG7QU/zkDZiWQmneXRqwl+8WIxwGd+94uFap8W6U4v1LXaKjYUnd2euXj3PaTxy1aWTRDa2j+nSN7yQ1FwWkzf9xy6lNeXda8fyUG7b766SbArhUsdJnTAoMXZ2kVJP4yHmTp/4LnKl2ZoItZQPVJ1+PEA/HBAlo7IrZbQaA4veoXvoKK0gvujqDam9PR9LHbEQvo2kiVYQFXMvRfrspu1P/UVcAEjMT4lgjhi3lnmiGk4ZLVEUpqMlyu7gRLPb97uLVlXdqTJ35gqv6eLRW2RcC8X/O+4TJDXH2xmt+R9UpKYux7H+5Vq0AZ35ECtnVuIq5PtS/mGRPirA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sjpnoSWoYMElY8LJnCnXLqlBUB3VYTpRL/ubP3/Yth8=;
- b=MSDGoX7/80ICYWAUxIk6LS9j3HoJFVD1bhEZdR5O1J3pBvqQn3+WXVX2+ECAtmtj1OkKOTtU3bpncIVCVO8I5/zY53C14YWFjCqUHOsj54OExeKtsnsrBCvkAxW3gghO9v7NcqaE7fWLqWghiLc5seZg8DtiSr8akvlGtENj8+1AtylkYoz7IduX4YY6XLRIoKjogHgCWZh+QBk2VQYX7vnqzkgNyEvfV6Y4/zLJjqFK68kVJjDnXGzWHv4plVDgBCDr01ME64LbpIMIHG8HZ+DFnVpY0qf3rlDtze152QCKNm9Jpn5LQTHtsGKGBkdvkUbIBjtQ4EHunkXtAnmjOQ==
+ bh=yWZWwfmgIikWx2UvHwPet9PbzIvpXNaqm40r1sSAh4I=;
+ b=hn8T2bs5YhV2eRRrmYcDFNM2oWUArdazqGRSHjZSQQ9/k9o+heryYzAeF/ZtXmed1WKCzlvB1MZgAAp+OVh9JYfe4gor4ci09YiP9boyvoBt+3if6KBtNbIPwkIyL5+/53PqsnPyIVEkPIccndeeO0cLgFwPGsJJZZUidUUaH9yUu2bA3MXt4YTzzSVIevJPGn/tkT8xuKfKxcpBu3TlOtsln3oBbzIAEDFI/KHmSSvI3dp4jEe6sy6t5QfxAwcIaS2deccUqfd9V0GVPa307BwxrEoWd50F6nebrK6+DlbcgQibc/Y7yFf68s1Xl3Gml/u1OUmqdl6C6D2iRHDXYw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
- dkim=pass header.d=nokia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
- s=selector1;
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sjpnoSWoYMElY8LJnCnXLqlBUB3VYTpRL/ubP3/Yth8=;
- b=AL8/U4VBhxQvALL6eqbyiH/c2L5Z++tevox7+w96vvNg0RTxf/X7fHhoeQHjIC9jPRIgyOxJyYTZaV2ruNTpJyatja42odR4ih+WVZifd9R1sJ9FKnpFgdIQmQyl52tlo8B17zDyQ4dzL9F9KDvxlrCettH27y9wndOrY5d93+msER6tcOtqEXQat72qFMcr0kIxHiImoVOqZWhgzZWs1iyaDP0HWD8GHiTGkqC9do0NYduimnsIrpNgQmt8+BNaNJnSOS1UlSUYbpRyox7rXYzTfnk7SS4Fn59rOq9crMQcM/b0NQa+4F6gm1LG+RuIJlYYrbh+h4fJhYqIpwb5ug==
+ bh=yWZWwfmgIikWx2UvHwPet9PbzIvpXNaqm40r1sSAh4I=;
+ b=ikN2Yhd1mCISXaZOac2qpI+aO1aEm7t5ecPhM/mEWiGvYpSIeBeD2RTNOm4sj74rifzxHq2nMLcBFZ78HVstQq6htnox6tR1AtPmW1F50glRhz+cr2aco41givDUxPyMlvUUEfAmEzRrzz+bJV88nhg2Btl2Kipz6KOI0x7b9oA=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nokia.com;
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
- by BL4PR08MB990053.namprd08.prod.outlook.com (2603:10b6:207:302::14) with
- Microsoft SMTP Server (version=TLS1_2,
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CH3PR12MB8660.namprd12.prod.outlook.com
+ (2603:10b6:610:177::5) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 03:36:36 +0000
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 03:36:36 +0000
-From: Anthony Pighin <anthony.pighin@nokia.com>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Mario Limonciello <superm1@kernel.org>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	stable@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-Subject: Re: [PATCH v3 1/2] x86/PCI: Work around AMD erratum #1146 on Family 17h root ports
-Date: Sun,  6 Dec 2026 22:36:33 -0500
-Message-ID: <20261207033633.330924-1-anthony.pighin@nokia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261205232144.GA1152559@bhelgaas>
-References: <20261203145647.707695-1-anthony.pighin@nokia.com> <20261203145647.707695-2-anthony.pighin@nokia.com> <20261205232144.GA1152559@bhelgaas>
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CH0PR03CA0271.namprd03.prod.outlook.com
- (2603:10b6:610:e6::6) To BN0PR08MB6951.namprd08.prod.outlook.com
- (2603:10b6:408:128::14)
+ 2026 04:52:42 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 04:52:42 +0000
+Message-ID: <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+Date: Mon, 7 Dec 2026 15:52:34 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+ "Reshetova, Elena" <elena.reshetova@intel.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "patches@lists.linux.dev" <patches@lists.linux.dev>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca> <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261201133245.GE1856591@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0026.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:202::19) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -106,127 +117,106 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|BL4PR08MB990053:EE_
-X-MS-Office365-Filtering-Correlation-Id: fd9204f6-b2fe-4689-3421-08df54134bd3
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH3PR12MB8660:EE_
+X-MS-Office365-Filtering-Correlation-Id: a82e00ae-9ee1-484f-4a66-08df541ded4f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261021135927099003;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|11063799006|4143699003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261026121527099003|261022115727099003|261021121427099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	hG5/YxCPufUb/9OEn6N9teZd99i+8QMVnsQXPVeNPHdMZja4mZ0epwEC5ndW4emWWTorAcvQzjYqvkMdKXbP0PCt1rVWmOkiAYUkLUsOsoyo9EZmEVsFdONiuaUVrmA1wbiXx7WyyK/Q0eZ1z+Y69RWaiFWEj6z3j6VRPaf3v2W+aHevgZT0rUY8eWm2UlfQdyEKfBi/CWeIWffIcunSv5rl/ZrDmJrykvNWLJnomLQ4f7poKIA0FO1THGmRSWxWIejAM4br2Ja+L3VKhlELthzNlP68sz5Dy1QotDKVxp+Wzr7i67CpVDwc0U9dUYXoafkJwW5DW44WY9zZAaJQ1nULEhbzSJNGcoN07UlnkknLA+zsJswlwclsTIbn5bbaP5RUXTePYBzu20o8695D/z9AV/LelWFzua5lJi18EWaswx6CxXOrKruaFCWi1G3LaWwXZXgf0IDdYiU6eJer603MQKsSObrcl4uBbxp8GOmdUOMDZKyKGp6LQrpW3jO6UrgIe7yqqJqYTIqvcPZhFI3LmZUuCpSZdxXrHbRsUUx6TDh79Kk7OSWNEvlvNwLo9ifzozfOFYaoUKutytn+cQ1690/Fm1qkW4vJEpc2lZMKXv2NpsSu2bvFb3s84G7li0olgzkwJ9A2Yxsy/svO5lHK2msFTYTMR+l0d2vNeHs=
+	btKtPHimM5wUyBPPhhtjd4bAOpPV2MAnBtffNaD76SYmw3anqDaemvKXttnKSrfBn/+BofQm92rD4fNPTKpxC6qyjtErqtohDH+RSuZJ6j/hYyG0SDfCKi5e8Q0vgSaQIteDg7j/jWTuA1ra5BM5PxUIe/YkBKMi2BPBEEc7fhLKDNC9jAPJXq6bAx/ehOrIzjtthuwLqi6Avr66S+uCB1OJ2HBteHs9r4ln+/h11nk3YiQkdl96W5KpAlZGuIlfYp+mdOLg6qNxqr3psEn6Hz7N5pR4oUnvW43gMV8qBfYiYCJ8+RkUr4/SLvfRi+8Wob2d/rD+2pnL+a0fPxq6dEa+ODAm1BjjZNxD2kJgsMiBn/BicLZJgE0b+WFo19lcNIxBQzQcZIZedw5NmfSB7PUkdArPiQ+g1wew2dZ/7WnXU3PwzSfwZnkNYkZgHTMzMk47rPREmgEJW6yXgzC03PFafeTpO/DHZhROH/XSJ0cBMMlA/4SibmTP0214cMQA8AMBhFwzg7mkTc9XRxhskw7N74vcCGyXb48yRx8VCQkUUb5MQgTb8q5OJvVf6vSXNS8Xz9e03XwL0bi7Vi4tUFuod6gwIVskos8IlGW1b8/ORFpHD7bq9bPFu86TRkg4B9Wo8KuMuK5xFMsBwwCyz9TPSbYoP8kHma+74G7A27g=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021135927099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(11063799006)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261026121527099003)(261022115727099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dWRdP07qM9jHYYIZuSUPe4hHfZ8tYPM6CJ7yJogNOpitm7qzWKcV4AE/EjlF?=
- =?us-ascii?Q?cv2WSC21Rxp7BRkm7162WkECXiWW5nOFqLE9GZx+Q6Ngz+fCnPrtx3WMxSsr?=
- =?us-ascii?Q?yCzC2Sp5SL9zlK3HiquscFboMHlnphVopn2Zl3Jwqn1a27k4izIJAkBud829?=
- =?us-ascii?Q?4csVRTWOz+uVXkIoZzQQAHS1hCqZA/XdbbrgId7FYmM5BycD6gQGDzY+xino?=
- =?us-ascii?Q?fmGnUnKyPezu34Ee8ZV6krXEdhSmMTHZEtRXPaOKXTACmOe24DL9ubkBa5GE?=
- =?us-ascii?Q?BxEr0EKGcgLxMoPEXM8UTp3DMtLioSVmmmzs49tgmM6CObnC97VrbA3/R5e+?=
- =?us-ascii?Q?l+FuOAQNvCcLFwPySPffaRucUvrNKtXd4BBKhsMvZZ5idSIuu+8C7O6Eq9Vh?=
- =?us-ascii?Q?ZCcVkieoaWewI73V7pCHaailFQ0zSGmNIxsTuK8Ih85JJRD4rkMZFSWdQsBI?=
- =?us-ascii?Q?gTMevewN93yRr1qNDjlizuAtgBvyBPGDwPVGzeV5VuuFx3ooSsmGj/DGSWix?=
- =?us-ascii?Q?6uTB6szdcicNXS7lTaP/BJtKajmf1JWGydAfDDC7ZstcxU6F2PyUHcfpRaSq?=
- =?us-ascii?Q?+YGEkJI85aRuHeSVBNt+tmZ5A3b+kpxle4vEfDAAe7I/F9VLrSSrxJ/2sDoV?=
- =?us-ascii?Q?cokRSyQfLVDEVRNiZLW5ObSrsfnE13hsImroj8+iGv1Zv2/zMRSGujmD4rJ/?=
- =?us-ascii?Q?wGz/RSwH0TQ+Et5WH+5XCS76Dl/9g6vGXI06T0zo4Qu/kg1LlGO3bnn5ZBEk?=
- =?us-ascii?Q?VA8uea7+eEA/ZWqLt2qkJerjESlatjJmprJt10ygYRECLEUOPsXv//lg4avD?=
- =?us-ascii?Q?cnXmvHmVdOd7OoqVtL0MXG3VF1vv42IVoEgu5hW8IYyI5YDBtCG1z7+vbv7v?=
- =?us-ascii?Q?pTDD1D4KSLuRoPE0CaiWhvIs8MGxpzqvBC5EbKQv9irrMTwRriqtJ46CTLTP?=
- =?us-ascii?Q?SQ2H58CpzUGYG0gC8EvahVWcUEIf5o0GwVWWWJPfIzwtWq9T4uviGQBZvhie?=
- =?us-ascii?Q?A5fME8hC+DRt3LzJ5ZC/EoRQRebH0C2eTq3yVw2zng0/K5wlsFkIkUL3BDn0?=
- =?us-ascii?Q?YG+opl17kXQr5SXgrjof2X5D/unImMG0FleRD1H3wmG1KrSsiaWalirjyE3x?=
- =?us-ascii?Q?cm+k3grjDxw/T0xZAWLqDzXRVIby6SuJJ4Mp04OjqKCwLKfpvWXvj/wboWnA?=
- =?us-ascii?Q?Ib51V0/0KPWrydvkQLRme4bx7qgIOkIwJBSFc52KPTxvgn80/PBZqHegJVZS?=
- =?us-ascii?Q?E4Ji8G9K/ox+ibwrPD8AGhOBbV4MU+8qJq0ZhiiZ1RSR+/v68UbYdXGYup7y?=
- =?us-ascii?Q?2n0VaeOazTjqM+McT287kYR9mjaiKd1LvnY4pdgJoMnIwvI8aJCX1ZosyRxg?=
- =?us-ascii?Q?tN1mw3Tk935R9ljg2QdAUA1Fxwdo3rJGBt+N3PEE+tzkjuYeGiVy1lUyX+YO?=
- =?us-ascii?Q?yw6BA2S6i9NQVKmMuRqm5DZamXqO2FPOrMdxw5jc5cKoo31/Qapqnigs4DeY?=
- =?us-ascii?Q?Av1y6asrU1WMNyeTsLmVLsmiobbL6gdY0oHrCMX8p8JEyfpzn0wDZp57qhP2?=
- =?us-ascii?Q?gpDX57uFTN/PdHpUp0dCufqnicmX2rBunBkPhZETc6VVfWeYHZEYn3Hz+Vbf?=
- =?us-ascii?Q?hOCH72qubtNLmMzq1RGTbjGbYjIxFKpuwc4t+Eg94y2nk+IQpW/pTLxI/tKk?=
- =?us-ascii?Q?OUhz/bsyAKUetIp9zivkkZfT1xdzqluWnUg5vQ+EU795E85qN8eNgm9plQBN?=
- =?us-ascii?Q?fxCueL5fSRqbTImGeDq+QxJVTsG5hrs=3D?=
-X-OriginatorOrg: nokia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fd9204f6-b2fe-4689-3421-08df54134bd3
-X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+	=?utf-8?B?bjJzdUtCSncxakdCUlhmNnNtYklmYWN4UjUzcHJ2aFc4cHVPWUkwYiswNXFm?=
+ =?utf-8?B?eXpsQVNrc0xud0RrM29YMzJJMnljQlQvUk1pVGVOaFpZSkdGTWFtSGFtaysy?=
+ =?utf-8?B?UllYMEt0MzZYRFVzVGg3aGl1ZklSNUNKVzVqTEJQMkZRWC81V3hBaFNocStw?=
+ =?utf-8?B?TEl2ak1ZemZFVnZIenM1Ty9xNTVtdDdidUhMcUttZk55RVR0ZHVabC9UTXNL?=
+ =?utf-8?B?Mm82N0p0VXFobll3dGVuTUFJWnc1VGNUWENoZGdldGNFd2JxSnNFb0taeFZH?=
+ =?utf-8?B?T2FRU0g2MElFeHhuZmZoWHMrMVE5b2czLzgyeHp3TWxFSnZ6UDB1eEVHYUZh?=
+ =?utf-8?B?emxrQzExNEVlNWkzcXRiN0tKVmxwQ0ZmRzlJSjIxcmM3VUhiNFdKTW9qSUdG?=
+ =?utf-8?B?TzJqc3k4eHhqMlhIMHZMOUI3dm01alY4T2NTWlRQamFtZzc2K0JlZ3UzVjgy?=
+ =?utf-8?B?YjhNdjZqRk5wWUxpMlowQkdwV2N1cjRFUjJ1eWJIUkVweG5USVJuQktDUkIx?=
+ =?utf-8?B?eVozaXhydXNkQkZEeDQzYTdCYWxGNlI3bUJFYVNVODJXMThJUlpIQjZpbnBa?=
+ =?utf-8?B?aVRuOHFhazk0WmdTRXhaalpIMWdmOHlTVklkY1dCaVJuaXFZYzgxeithMGd5?=
+ =?utf-8?B?T3NSRExFZlBSU2VqbFlWMmxFdzVzeWxzcTNwaU5zWU5GSE50TVpUcWlpYWxa?=
+ =?utf-8?B?RVZsOTZ6Tis5VndiNkxoV250aUhlZnQwUWZIUzh4c3c5KzUzam1ZYUdqVU5T?=
+ =?utf-8?B?UFVON3Q2S1N0WkltMVNrNzh5bjVtRnJvMzVYYlVsYmFCSUxYZnQ1ZFJ5OXBX?=
+ =?utf-8?B?Mmkxc2dXS0tvc0dPL0t1djdLVHFUc1UxeTVaOUFKdktDOGJ4SFV5MXRhaWQ0?=
+ =?utf-8?B?VmV3dmtoRktMZWhLRFFwZUxrUUgxcS9EakMxRC82cUgvcS92aWJUY2dzNGdk?=
+ =?utf-8?B?dkE4dGF5S2Vpa3Bsdmg0bHdMNWZkSk5DYlRGTTRxTndkeTFtNVNyU0tXZ0Jy?=
+ =?utf-8?B?SUF4R1dTN1NkeWRxbG1Yd2hlRkVob3JYRzZIZjRXQmc3VmxBdXFiMFRnSUp3?=
+ =?utf-8?B?blQ4RnZ6UC9tZjlyTkJiTzU3cVk2aWt3bVl4REFiNGdXT2VvYjg2QlZmUGVM?=
+ =?utf-8?B?QzBteVA0VWltZlE0UFZEWlVVOWhDZ0pyVm50ZjZLQTlpMy9mZ0xneGM4TzRK?=
+ =?utf-8?B?RlNNb1dmVW5oY1pzSlRlbDkyb0hCMGh3R3FqZ0F6djUzQjJzWkhXRi9PZTY3?=
+ =?utf-8?B?YkhVVzVINXdUM3hLTUR3aE01d2h0VkpnNVQ5ejNyT2luQXh5cDhlVFdldEM0?=
+ =?utf-8?B?d2h5THg0VitQb1pobndONjl1VXIxNUovbDJTWmhYRGdydFZzZ0ExcFFtcHFZ?=
+ =?utf-8?B?Tk8rZm52WmhSVXlYbWlJWGR3UGs5TlBvWWxUV1NDOGhWV2llMVZvbHc1Zi8x?=
+ =?utf-8?B?Vld1c2tlS1kvK1lScEJsbklHeE9SZE5KWFFtcElTN1Z5UmdHMEVTdEF6TG1q?=
+ =?utf-8?B?MkJ3djlnT0xrOUlnK1dPZXVVWTRZUkU0R3dvNEE3WWN0WXFFT0dIMGVnSjVt?=
+ =?utf-8?B?eWZVY3pRR2d1SWxpZWFZMGZkOW1mdFZYVEVYSVVuTFd5Vy9zS2dVcGRwOWFm?=
+ =?utf-8?B?TU5JOFBsNFBhWHRBb20wWHM1TW5LWXIzWW5uMEpITGxmaWJkQkcvVGk5UktR?=
+ =?utf-8?B?ZDZJdFRBSDRXSnFPQ1YrWUc5NFVSdW42S2hIKzlzbDU5Q3loZzduZ2g1VklF?=
+ =?utf-8?B?VjBLblp5MW85N3lFVi8xMWR6Rm5ZV21NM0t0em1oUkpNRE4vbkFySkZPaTlm?=
+ =?utf-8?B?OEJDNzdjZ0phRjJWMWdKU3J1dzMxdjhiV213ZEVxVXR2N1ZJNzVLQlRMVFJo?=
+ =?utf-8?B?REZsdXpmUVZabUdDVFJGM1NtN01NQUdUOWtxMktxMjVacmgzUzgwYTVXYzZs?=
+ =?utf-8?B?d1NUc1RpWnMrV2E1SjI2amdXZlVjaGVIMmEvTmd0b3MyeVBpVGhpaUpqZU02?=
+ =?utf-8?B?NXJ5Sjh1dXgzTnY3Sm43a3RKczdMTGRjcDFVR3Z6Yzl5OG9QYng4MWhwNlRZ?=
+ =?utf-8?B?ZW5TaHNEQk56WGlnWHRBaVUrTjRMZjhrdEgycnQxY2JmcCswSlQvRzI1YkpW?=
+ =?utf-8?B?L0VpSFpRWW1yQ0JRRTIyMUJGVXR4UEhsZ0QyQndVNnJTVXR3L1hRLy8vZmhk?=
+ =?utf-8?B?cEpMaUxBUWdweWxWMC9OUkJhUjgwZmFBb0REWDAzMUVXVkJsbDhjdWwwYXBD?=
+ =?utf-8?B?MXpSazk0UjcwNEJEcWtrQVZoRFp0T0R5R2c4eU9FSkpJdTRScjNiNEpSZ0JV?=
+ =?utf-8?Q?kSA2jbHveYweUibjzU?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a82e00ae-9ee1-484f-4a66-08df541ded4f
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 03:36:36.6365
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:52:42.4648
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: V0PNXAJh/+1mNj90XPAIy76eGEX+9bM3SJDq9ih9m4c6l9YHIQZD7D7x9sNaAVRqCsbPzO+Q/yEUZPfbr9rxOd2m/DHX6oAsZ+2KBbPVCAk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR08MB990053
+X-MS-Exchange-CrossTenant-UserPrincipalName: EbHwJn9BFnM471uRJahCd2diKRxKqaUUI/plKV/JQlHxclJimCyxXBbhFkrajqSEZwxS00E0/l4+0xppsJNvsA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8660
 
-On Sat, Dec 05, 2026 at 05:21:44PM -0600, Bjorn Helgaas wrote:
-> On Thu, Dec 03, 2026 at 09:56:46AM -0500, Anthony Pighin wrote:
-> > SysError register in the DPC Extended Capability has inverted enable
-> > bits, so its zero reset value enables System Error reporting of RP PIO
-> > errors on every root port, and the processor may mishandle such a System
-> > Error.
->
-> By "processor may mishandle", I guess you mean Linux doesn't have the
-> code required to recover from it?  Or is there another erratum in how
-> the CPU itself executes whatever the SysError causes?
+On 2/12/26 00:32, Jason Gunthorpe wrote:
+> On Mon, Nov 30, 2026 at 04:18:28PM +0000, Reshetova, Elena wrote:
+> 
+>> I have a question on this:
+>> "Independent host audit must not change guest-visible
+>> data; current CCA has no separate host-audit measurement operation."
+>>
+>> TDX is the same, i.e. there is a single command on the host to collect
+>> measurements from the device with a supplied nonce
+>> (RMI_VDEV_GET_MEASUREMENTS in your case, TDH.SPDM.MNG
+>> (GET_MEASUREMENTS) in our case).
+> 
+> TDX is not quite the same, RMI_VDEV_GET_MEASUREMENTS requires a realm
+> to exist before you can even call it, so it is impossible for the host
+> to get measurements at all. This is obviously broken and ARM will fix
+> it.
+> 
+> TDX at least doesn't seem to have that limitation, but it does have
+> the issue that the TDH.SPDM.MNG always changes guest visible
+> information.
+> 
+> So the TSM driver must block the host from calling TDH.SPDM.MNG once
+> an iommufd vdevice exists, to prevent guest corruption. Intel should
+> correct this so they can have full host audit as well. I imagine this
+> will just be some simple ERRNO return.
+> 
+> AMD seems to be similar to Intel.
 
-Sorry, I wasn't clear. It is the processor. The erratum says:
+This "similar" confuses me. On AMD, the host calls the PSP for measurement for itself and for a guest (and there is an additional guest request for the digest), nonce is generated by whoever wants the measurements, I will need to take care of a race (because it is 2 requests to the PSP) but other that that - host + guest or 2 guests - the measurements fetching works the same so existance of vdevice cannot be a blocker.
 
-  The DPC Extended Capability RP PIO SysError [...] register incorrectly
-  inverts the sense of its enable bits, so that a bit value of 0b
-  enables the function and a bit value of 1b disables the function. In
-  addition, when enabled an RP PIO System Error may not be handled
-  correctly by the processor resulting in unpredictable system behavior.
+So, a silly question: what is that exact guest visible information which corrupts the guest if the HV reads the measurements and changes that?
 
-My system hard hangs until the hardware watchdog resets it. A BERT
-record is left for the next boot, and the I/O hub controller's sticky
-SYNCFLOOD_STATUS register is left set.
+Thanks,
 
-> I guess this config read would be to a device *below* the root port?
-> It should be perfectly fine to do config accesses to a root port even
-> if the link is down.
+> 
+> Jason
 
-Yes. I'll fix the wording.
+-- 
+Alexey
 
-> Maybe this is a clue that the DPC state saved across suspend *should*
-> include this register?  And also the mask and severity registers, as
-> pci_save_aer_state() does?
-
-That's an interesting idea. I hadn't considered it, but it does seem to
-make for a clearer approach (as you mention below).
-
-> We never write PCI_EXP_DPC_RP_PIO_SYSERROR anywhere else, so I guess
-> we currently run with the default value or whatever firmware put
-> there?
-
-Yes. On my system, all root ports read back zero, so firmware does not
-apply the workaround. I can't guarantee that other firmware doesn't, but
-even then the quirk would simply reapply it. I suppose I could skip the
-quirk if the bits are already set, and that would also remove the
-misleading log.
-
-> This quirk will disable SysError generation on RP PIO errors
-> regardless of whether CONFIG_PCIE_DPC is set, and regardless of
-> whether firmware has granted DPC ownership to the OS.
->
-> Is that what we want?  If not, I think checking dev->dpc_cap would do
-> this only if CONFIG_PCIE_DPC is set and the OS owns DPC.
-
-Good question. I think we should respect ownership. I'll look at how
-dev->dpc_cap gets set, since I haven't looked at that in detail before.
-
-> I think sashiko is right that we should read/modify/write to preserve
-> the RsvdP bits in the register.
-
-Will do.
-
-> It would also be nice to complain only once at boot-time instead of
-> every resume.  If we save/restore the register across suspend, that
-> should take care of that part and remove the need for the
-> DECLARE_PCI_FIXUP_RESUME_EARLY(), right?
-
-Correct. I'll wait for consensus on the DPC save/restore before changing
-that.
-
-Anthony
