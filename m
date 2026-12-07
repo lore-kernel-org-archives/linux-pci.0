@@ -1,56 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681566;
-	b=eqq4lxvZGF4p2Q04gCaGcv8ZajiB84i2sGT3COAdCo+ItfZegZ/aR3z8KvLW78JBGNUB
-	 nQSF9rN5tmcSRCTVCy8rreyh/OdxVPBKhBrz+E46VBsQGUDhgnf5/5mxiZIJ81MTRQcLK
-	 97yy8biGUheoYLOHi6AaxT53LAYn4ls/EYJP5ABfrlE8U+7ITahtEYrvOnA+DMysEaG79
-	 HOexFdE8KSRD3XzG5y+pevDHXNf6yIV5/DijWoBslV4Gk2sAx8Zm7Z5pA3s93YmnWIdXb
-	 B58x7YGoG+p3hPXOUJe2BwStu3Zl2EpeXQi36QltC+ojn7GTDcQ45YSqj7mSvc8bIqQ==
+	t=1796681612;
+	b=Cm4t3OzM9x6Gx2lP7T8PYjxRwWKyQoCGzoXdJ5HYA6y0TxB+ciLTbrYA/swfG1E3tGrW
+	 KrgW1ZO5S3R79kch2yvVYzAEL86ykLHVu6U4RxdAZWUP86nLjQhbTZqi8+tWOvLIjEk8j
+	 1rBSTjF4MPbi9JFDpycUhCAPL9R3KvTc2koWGRt/Pmw2f3kdlIo37aoTfs6MU6XrZWBGw
+	 pMxwIHrM5RN/gpCbzhHGWUqcyRbMJ4oP7U6i8JjopHvlAp9vHH8tBDRW7OVpNGCrjUE89
+	 ALTAa1UZcKa5N8m8i3eGFDSKepPAH4nf+lSuDljOwIgYfmftecNmIj1gGNx3XTMpf/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681566;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vLTp92DiEsxrkbOUjZsBlaTkkUdORABD8Ss++BsAAJY=;
-	b=WcKlOPeMYDKLUH20faNH7o4JuHbQdFd6qpR29Wyi8Y9iUHh+kkn4hPoibyLu+GqGyVNY
-	 uMJexu1x2TURuChx7UAV8gNFsnrWRVhndiwQ9uLtdhGWQ0ZItD4uFEFDXvPU6+mutMsUi
-	 rSRf/ZtkbfBwSxDknGLG+xknTbSvtvD5uCcP1AvZZwTIECyfOj5GCpnlIMyYaAQm514O6
-	 PIRErV7NtRer/n+7Qj5b1sTq1dxm36u4k2H0lkR60QiL+b3PrrrwbdYHoNeOkt8/nR+4f
-	 QzBOMX6hG1LmH5R5AXsPfSHE/07iAxrMz5cjk4dORrhYxjEJTfFpBOoSt/nP7gawcvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681612;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7nuB+PSvRyWfQjWWmEKaKj8RUcx072Tnp4PeTsMookM=;
+	b=pZ4piHStmIVUnV2xGwfw9emFKMdRtwcZEkqRTc9AGJaxoWb22dU4ejewzMIrGdc7jt81
+	 Cd4tBdDT30XLbkn8n8mi12P+FiEUvGOEAarR7ChYQD4J1Lo3I0DHo846V5KtFJmgLlQVw
+	 zGOKNDPDkQ3p6lT/P+23WSbczvNUt/pBxcaJnlyxhyga7D9UOz1uP4XQ42+oV41VJdlIT
+	 E6x0p48oUeWgNu1wXNpwuLxud/VP3VSGT1SQKM2AebExHORE3zBVusyOJLol7+T8V5wGT
+	 k0oKOxwoJueP4YymZRTleS0UbW49xqx3Xez8i7Rfp2MQuVG7zdshsJDjkqPlcFfZcEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MQcPn/tj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckyr0iHF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99477606A32D;
-	Mon,  7 Dec 2026 22:12:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6A6606A334;
+	Mon,  7 Dec 2026 22:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQcPn/tj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 301191F00A04;
-	Mon,  7 Dec 2026 22:12:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckyr0iHF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D305B1F00A06;
+	Mon,  7 Dec 2026 22:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681566;
-	bh=vLTp92DiEsxrkbOUjZsBlaTkkUdORABD8Ss++BsAAJY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MQcPn/tj0L34PAlxxCgDz9wO6wLNG6cdlkQURe5fqgdVwPLcXLsV+SkU2vW7J+Aal
-	 OoWvO3aJOgfv+j83tWiemFt5BsS5CmmOlhNd6FDQdzWSfEa8Qvrbq+TuWIwyMQzVpx
-	 8PRS3ryP1jaNvDCl5XWd5StBH462q08Tem4SkL3JKo9fuabYs3yilSywPBU3KnCGCk
-	 O4Pt7H2MfloKS5jqjjhQVAHr0oeLBaz32JZghecGqF/+Qkj0ah8J0lxlPOpnUHRMzZ
-	 QhdJVnuGUsAnNqke2OU2Jh50zOnNUTQV8aN3OyUsGLDYnhRcxw2bUpEJiTi5r9/TbS
-	 AXsmAoAkGV0Gw==
-Message-ID: <sashiko-outbox-255255@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 18/34] gpu: nova-core: vgpu: add r000 plugin bindings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <15bc8bb364f1f1045c1fdce91ae3546f69adf8ef.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <15bc8bb364f1f1045c1fdce91ae3546f69adf8ef.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:12:43 +0000
+	s=k20260515; t=1796681612;
+	bh=7nuB+PSvRyWfQjWWmEKaKj8RUcx072Tnp4PeTsMookM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=ckyr0iHFPQKfKSo8rlqDeay1tqrzyqXTMv6SctVWIUNCswEWM3CbQEE78RCV5wQ7z
+	 0DT30Pp+LrZp14SPuM8NXTTgPQrwTjURAO0HkLXNJIiyspbnROrOTLrhqnqjFW0OCt
+	 bU/Qo8WtVgrp+QjPVmszaxH4lM/knTDmoteRF1/XweTpnNyc0DGmlmZpwIbaVGH9f1
+	 BITbQQViYZq3U8o+IhATkIly64P+9WAQMe8x6i3nhqIby/xFc6VQbxHbD2h2EHoUez
+	 GSEDew2ifL1ru3wQPg2Uozbx7OWlBjLwiBjDBo7uSIngZomUIONxl+I7f43VQzclEl
+	 t6HvCO+f961tw==
+Date: Mon, 7 Dec 2026 16:13:30 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Rob Herring <robh@kernel.org>
+Cc: Alastair D'Silva <alastair@d-silva.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	devicetree@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/9] dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add
+ binding
+Message-ID: <20261207221330.GA1461221@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,65 +71,36 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207212820.GA3369152-robh@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] gpu: nova-core: stray copyright edit in untouched
-  gsp/fw/r000_00/bindings.rs
-- [Low] gpu: nova-core: commit message mismatches separate
-  vgpu/fw/r000_00 module
---
+On Mon, Dec 07, 2026 at 03:28:20PM -0600, Rob Herring wrote:
+> On Mon, Nov 30, 2026 at 02:18:16PM -0600, Bjorn Helgaas wrote:
+> > On Mon, Nov 30, 2026 at 04:24:44PM +1100, Alastair D'Silva wrote:
+> > > Add Devicetree binding for the Allwinner A733 (sun60i) DesignWare PCIe
+> > > Root Complex controller.
+> > 
+> > Please structure in a way that allows multiple Root Ports per
+> > controller.  Even if no current devices will have multiple RPs, future
+> > ones might, and it's helpful to use a similar structure across
+> > drivers.  See
+> > https://lore.kernel.org/linux-pci/20250625221653.GA1590146@bhelgaas/
+> > for examples.
+> 
+> I agree, but the only thing I see in this that should be moved is 
+> 'vpcie3v3-supply' being a somewhat standard PCI slot signal. 'phys' 
+> might be, but really we don't know for controller specific things 
+> what could be per RP until we have more than one RP. If there is more 
+> than 1 in the future, then that's going to be a new compatible and 
+> binding anyways.
 
-commit ce01ada8bee355cc6ba9ddeec3cfc8b032c3950d
-Author: Zhi Wang <zhiw@nvidia.com>
+Thanks Rob, I'm not DT-literate enough to really opine here so I meant
+more of a heads-up than anything.  I do see things like
+max-link-speed and num-lanes that seem RP-specific.  A new compatible
+solves the issue, but doesn't it still lead to have two separate paths
+in the driver, i.e., one that looks in the RC stanza and another
+that looks in the RP stanza?
 
-gpu: nova-core: vgpu: add r000 plugin bindings
-
-This commit adds generated r000 bindgen definitions for the vGPU GSP plugin
-interface under drivers/gpu/nova-core/vgpu/fw/r000_00/.
-
-> Extend the existing r000 binding set with the nova-core subset of
-> dev_vgpu_gsp_shared.h. The bindings expose the control and response
-> region types, message IDs, and firmware-defined region sizes. Keep the
-> raw declarations private and expose only the symbols needed by the GSP
-> plugin communication layer.
-
-[Severity: Low]
-Does the commit message match what this patch actually does?
-
-Instead of extending drivers/gpu/nova-core/gsp/fw/r000_00/, this patch adds
-a separate module tree under drivers/gpu/nova-core/vgpu/fw/r000_00/ without
-explaining why the vGPU bindings are kept separate or naming the OpenRM
-release version, unlike 7c45e83dd0a8 ("gpu: nova-core: gsp: fw: add the
-r000 bindings for the GMC API header").
-
-In addition, drivers/gpu/nova-core/vgpu/fw.rs only declares a private
-mod r000_00 and exposes no symbols yet; the re-exports are added later in
-commit "gpu: nova-core: vgpu: add GSP plugin communication buffer".
-
-[ ... ]
-
-> diff --git a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs b/drivers/g=
-pu/nova-core/gsp/fw/r000_00/bindings.rs
-> index fa17d3e2edf6c..f836d7ee84a02 100644
-> --- a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-> @@ -1,4 +1,5 @@
->  // SPDX-License-Identifier: GPL-2.0
-> +// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFIL=
-IATES. All rights reserved.
-> =20
->  #[repr(C)]
->  #[derive(Default)]
-
-[Severity: Low]
-Is this copyright header addition in gsp/fw/r000_00/bindings.rs a stray
-leftover from moving the bindings into vgpu/fw/r000_00/bindings.rs?
-
-No bindings are added to gsp/fw/r000_00/bindings.rs in this patch, and
-neither vgpu/fw/r000_00.rs nor vgpu/fw/r000_00/bindings.rs carries this
-SPDX-FileCopyrightText line, so this unrelated hunk can be dropped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D18
+Bjorn
