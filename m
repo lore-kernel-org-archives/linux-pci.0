@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632781;
-	b=GYjTVjcBawgABk6SrUdOMqg/+B8GRmYTpwIOdJCKG3IJdBh+xK52ETQ4npifvfyciiHA
-	 hB/roIqrRZ3Nb9S6F9dvI78MJhqpceogKDL3IaY0MNVGY2mnjCB7H9oJlrnx9NGEeIH7L
-	 Lps1xpmHzJ0rQiXn5qiL+401w6njHCE08q6FJng6mMGeUeAKeXHoXlEu/5xCdZP8g+zYA
-	 nvNeowsxcv5HwcMgJ9q337yfNJ47kZIhAk4ke0qC6gpmMn78tUX5sfv38fw35XzUHPYls
-	 ZJ+f4EKPn/Jn4ZWHahqHmiZVJr6olyxPizML9OVUBBafbLN9PYIj5VGhOZH/6OOkXUg==
+	t=1796633406;
+	b=LBF61FQv14R6Tucj8je+0Y9QHDDC+mbip+93bor0O0p5ZUYnsQoedUadb2thup26uL0Y
+	 NY/GBosWe6vXOa2Q2LYq2U4mNRKc36XyckvN2k1uwPPEk0DPA9sWuOJnLqV+yr9IScEiP
+	 ppp2a1cOwvu9gp1zh8l9FvHNhXQvtitADFRKT6YlweMJCBdjXCSAKCeD8ToCCVDWwZ3bh
+	 KhBGHFS6gbhX9ihyFq6Lwt1VJVJicLoqbBEh6QouHhi1WnAYZ/fm3xVIfs5aXmI6cY55D
+	 6X6C+PzPDETcQ7CUk0rKIWbjks+78JgMwUaYvsErVkil2DEOUoBHwdU1p+Ji1brcLMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632781;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9ee5ingu46ej1yk0gR0w8BXLLXuguyUhZTj7Gskw8jA=;
-	b=EbGMWKdBUrYUiLAy8RQxqNGhX3xuoVIGqZiiWxMoin/hNZS9PA2x7L5rtOf+U//8qgRk
-	 g1LmSPVV5fBBSD62D2R9zTXA/LUwa/Ezy/kW1/J1PgMptHFuLRCDws4thcQIQFbGEtqa0
-	 6Jp9fqkVPABjHAAB9ioCrhWfNVYxCYwOopydd3Hm10WuMeiE56rHtG5UIm8sh+F7gMJ6F
-	 oAlOKXJlQmdUpMmBjPahcAWcE2PwJRK4RKca5kpAcGwN0MQKa1uPit9SBkUT97mZShJPu
-	 DMP25dcoQDmk+Es8xMVtijf6P5YZdXY1clTFk3NjMXk3t/8uuPg/QrpHqwOZ6O9nCFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633406;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=G6ek5jVQrJRTCD9WQAtmbPc6RQ1GxpZqPRGA3BIArEQ=;
+	b=yoFBbbHFUypMpE6UcUgcAE01uqFonXwmNGQmfa+lxMJ6/UtwnYjG3FZDKyDfYxW2Hiap
+	 N149NdLWvW504oHJJ9J8SMhLfRlUq4c25Pk90I+X4IyTc1eEXz068Tqg2KZGcNJaL/otP
+	 MQoxukJ+YBknymr6T82WFR0HtXHIVSpNQFPSCQu85pUsEwjgBDI99/o2PGWxWco3+u1TQ
+	 2O3NxoKzCAuhAKd2f9fm77xM0L0PbpeNvU1sHE56uGendkAMVSWs5J+5+GY/f78vhtL66
+	 LTrycAGdI0MKDpPmONISIqBYnlNEwhvjtu78o1jO0xbA8XN5QCnVwzLowim2OXlvBXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mT2Pf5vh;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/YDlu+L";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A910606A322
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 08:39:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A910606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D59D606A31D
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 08:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mT2Pf5vh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796632780; x=1828168780;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=9ee5ingu46ej1yk0gR0w8BXLLXuguyUhZTj7Gskw8jA=;
-  b=mT2Pf5vhS3eqNo6Z2K+kU8V5RmmHdqP7dYihuFrZMc8cBX70nIKj2USj
-   yYzNk9E7VuNAZEpSTcsnmVH0oFprbed5hHXgX5GaysZjlPgpwvb2UPSaU
-   poVjIoIfRoMUsTWTGwjUDhIRskzlgXPzWitt9v9714B7E5glwiZAhqvmU
-   7pzcnDeEg/T6R278aqhQEDssMTrRrG7hwrty6Fe9UQ23UJ4i4TaxIr0z3
-   uFn7ccgxQA1+XBfY73GuKPgfz99YgUjUSO7ZzS9PXGQ/yMYBmk7JLst3o
-   cipAjj0Amz0KXrS7wTr3GkQU4K1e6XJhXlbdeJGMFGMFNXBs/JUQ9dQo2
-   A==;
-X-CSE-ConnectionGUID: U4PG9rM5T2SWrBq6WBL/Zw==
-X-CSE-MsgGUID: bfsVxd/YSMKTH8MKKIhKAA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5389963"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5389963"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:39:39 -0800
-X-CSE-ConnectionGUID: l5gJfHYLQW64KYe7v9RFgA==
-X-CSE-MsgGUID: 99n75Q26T2mtEcHg38FpVw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14687219"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 07 Dec 2026 00:39:38 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaUFz-000000005QA-2X3W;
-	Mon, 07 Dec 2026 08:39:35 +0000
-Date: Mon, 07 Dec 2026 09:38:49 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Ilpo =?utf-8?Q?J=C3=A4rvinen"?= <ilpo.jarvinen@linux.intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-pci@vger.kernel.org,
- Bjorn Helgaas <helgaas@kernel.org>
-Subject: [pci:resource 23/31] drivers/edac/i82875p_edac.c:293:17:
- error: implicit declaration of function 'pci_bus_assign_resources'; did you
- mean 'pci_bus_claim_resources'?
-Message-ID: <20261207092922.9M12Bv7u-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/YDlu+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35C81F00936;
+	Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796633406;
+	bh=G6ek5jVQrJRTCD9WQAtmbPc6RQ1GxpZqPRGA3BIArEQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k/YDlu+Lv00j6i3MFv+8Hdizdb8Q+ajBIAvSuR/Z5pbV5PV5IjTDsoGBP+fQffqvm
+	 vHy2/XocKEqp1Ntu2+CJh9f5CAPKBVTg303KKWsphSEUsEQTG3F1UGUXa++089gFgo
+	 xQsB1YXZjzoqylVx8vRCYOCV0o2ExfemYxuVMtiLEPekdkKIQmP0qYRsrLOh2gpNjO
+	 wWnoq6dyHA3HUL6dV8i/qDsV9asR/Hvhver//bV5IrSYJlnfmEMIH0qAYsaY9SBH9L
+	 FZlZvHrvgMiQNkf23SxOW36at81iwL4ZyaPG/fpCWsnNZmRMR0w1pGtr1Z1/cSvbuM
+	 amtuVTbTubK2Q==
+Message-ID: <sashiko-outbox-253629@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yifan Zhang" <yifan1.zhang@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+References: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:50:05 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -83,144 +59,135 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git resource
-head:   f3e72ae65605707d433fa96e87afc3594eafe7a1
-commit: 970e8e3c8ee834ff713fabc71dc1d3ac3cf7708c [23/31] PCI: Remove pci_bu=
-s_assign_resources()
-config: i386-randconfig-2105-20261207 (https://download.01.org/0day-ci/arch=
-ive/20261207/20261207092922.9M12Bv7u-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261207/20261207092922.9M12Bv7u-lkp@intel.com/reproduce)
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] PCI: Runtime D0 quirk lets parent Root Port enter D3 above D0
+  switch port
+- [High] PCI: pm_suspend_in_progress() race allows runtime D3hot on AMD
+  gfx12 swus
+- [Medium] PCI: quirk_amd_gfx12_swus_suspend() disables D3 during
+  hibernation poweroff
+- [Low] pci: data race on pdev->dev_flags in
+  quirk_amd_gfx12_swus_suspend()
+--
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207092922.9M12Bv7u-lkp=
-@intel.com/
+commit fdbdeb23b7f38a4078f476395e12192a45db6308
+Author: Yifan Zhang <yifan1.zhang@amd.com>
 
-All errors (new ones prefixed by >>):
+PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch upstream port
 
-   drivers/edac/i82875p_edac.c: In function 'i82875p_setup_overfl_dev':
->> drivers/edac/i82875p_edac.c:293:17: error: implicit declaration of funct=
-ion 'pci_bus_assign_resources'; did you mean 'pci_bus_claim_resources'? [-W=
-error=3Dimplicit-function-declaration]
-     293 |                 pci_bus_assign_resources(dev->bus);
-         |                 ^~~~~~~~~~~~~~~~~~~~~~~~
-         |                 pci_bus_claim_resources
-   cc1: some warnings being treated as errors
+This commit adds PCI quirks for the AMD gfx v12 PCIe switch upstream port
+[1002:1478] (revisions 2.4 and 2.5) to set PCI_DEV_FLAGS_NO_D3 during
+runtime suspend while clearing it during system suspend.
 
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index fff85df3c301c..be7d750984579 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -2092,6 +2092,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0,=
+ quirk_ryzen_xhci_d3hot);
 
-vim +293 drivers/edac/i82875p_edac.c
+[ ... ]
 
-0d88a10e566d46 Alan Cox                           2006-01-18  268 =20
-1318952514d565 Doug Thompson                      2006-06-30  269  /* Retur=
-n 0 on success or 1 on failure. */
-1318952514d565 Doug Thompson                      2006-06-30  270  static i=
-nt i82875p_setup_overfl_dev(struct pci_dev *pdev,
-466b71d58413a5 Dave Jiang                         2007-07-19  271  				stru=
-ct pci_dev **ovrfl_pdev,
-466b71d58413a5 Dave Jiang                         2007-07-19  272  				void=
- __iomem **ovrfl_window)
-0d88a10e566d46 Alan Cox                           2006-01-18  273  {
-1318952514d565 Doug Thompson                      2006-06-30  274  	struct =
-pci_dev *dev;
-1318952514d565 Doug Thompson                      2006-06-30  275  	void __=
-iomem *window;
-0d88a10e566d46 Alan Cox                           2006-01-18  276 =20
-1318952514d565 Doug Thompson                      2006-06-30  277  	*ovrfl_=
-pdev =3D NULL;
-1318952514d565 Doug Thompson                      2006-06-30  278  	*ovrfl_=
-window =3D NULL;
-78d86a71de6ea7 Uwe Kleine-K=C3=B6nig (The Capable Hub  2026-05-27  279) 	de=
-v =3D pci_get_device(PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_82875_6, NULL=
-);
-0d88a10e566d46 Alan Cox                           2006-01-18  280 =20
-1318952514d565 Doug Thompson                      2006-06-30  281  	if (dev=
- =3D=3D NULL) {
-1318952514d565 Doug Thompson                      2006-06-30  282  		/* Int=
-el tells BIOS developers to hide device 6 which
-0d88a10e566d46 Alan Cox                           2006-01-18  283  		 * con=
-figures the overflow device access containing
-0d88a10e566d46 Alan Cox                           2006-01-18  284  		 * the=
- DRBs - this is where we expose device 6.
-0d88a10e566d46 Alan Cox                           2006-01-18  285  		 * htt=
-p://www.x86-secret.com/articles/tweak/pat/patsecrets-2.htm
-0d88a10e566d46 Alan Cox                           2006-01-18  286  		 */
-0d88a10e566d46 Alan Cox                           2006-01-18  287  		pci_wr=
-ite_bits8(pdev, 0xf4, 0x2, 0x2);
-1318952514d565 Doug Thompson                      2006-06-30  288  		dev =
-=3D pci_scan_single_device(pdev->bus, PCI_DEVFN(6, 0));
-e7ecd891029356 Dave Peterson                      2006-03-26  289 =20
-1318952514d565 Doug Thompson                      2006-06-30  290  		if (de=
-v =3D=3D NULL)
-1318952514d565 Doug Thompson                      2006-06-30  291  			retur=
-n 1;
-62456726d71504 John Feeney                        2007-05-08  292 =20
-307d114441f905 Jarkko Lavinen                     2008-12-01 @293  		pci_bu=
-s_assign_resources(dev->bus);
-617b4157a5c82a Bjorn Helgaas                      2014-05-30  294  		pci_bu=
-s_add_device(dev);
-0d88a10e566d46 Alan Cox                           2006-01-18  295  	}
-e7ecd891029356 Dave Peterson                      2006-03-26  296 =20
-1318952514d565 Doug Thompson                      2006-06-30  297  	*ovrfl_=
-pdev =3D dev;
-1318952514d565 Doug Thompson                      2006-06-30  298 =20
-1318952514d565 Doug Thompson                      2006-06-30  299  	if (pci=
-_enable_device(dev)) {
-1318952514d565 Doug Thompson                      2006-06-30  300  		i82875=
-p_printk(KERN_ERR, "%s(): Failed to enable overflow "
-1318952514d565 Doug Thompson                      2006-06-30  301  			"devi=
-ce\n", __func__);
-1318952514d565 Doug Thompson                      2006-06-30  302  		return=
- 1;
-0d88a10e566d46 Alan Cox                           2006-01-18  303  	}
-0d88a10e566d46 Alan Cox                           2006-01-18  304 =20
-1318952514d565 Doug Thompson                      2006-06-30  305  	if (pci=
-_request_regions(dev, pci_name(dev))) {
-0d88a10e566d46 Alan Cox                           2006-01-18  306  #ifdef C=
-ORRECT_BIOS
-637beb697b8dc7 Dave Peterson                      2006-03-26  307  		goto f=
-ail0;
-0d88a10e566d46 Alan Cox                           2006-01-18  308  #endif
-0d88a10e566d46 Alan Cox                           2006-01-18  309  	}
-e7ecd891029356 Dave Peterson                      2006-03-26  310 =20
-0d88a10e566d46 Alan Cox                           2006-01-18  311  	/* cach=
-e is irrelevant for PCI bus reads/writes */
-1dca00bd028e96 Arjan van de Ven                   2009-01-06  312  	window =
-=3D pci_ioremap_bar(dev, 0);
-1318952514d565 Doug Thompson                      2006-06-30  313  	if (win=
-dow =3D=3D NULL) {
-537fba28928c01 Dave Peterson                      2006-03-26  314  		i82875=
-p_printk(KERN_ERR, "%s(): Failed to ioremap bar6\n",
-537fba28928c01 Dave Peterson                      2006-03-26  315  			__fun=
-c__);
-637beb697b8dc7 Dave Peterson                      2006-03-26  316  		goto f=
-ail1;
-0d88a10e566d46 Alan Cox                           2006-01-18  317  	}
-0d88a10e566d46 Alan Cox                           2006-01-18  318 =20
-1318952514d565 Doug Thompson                      2006-06-30  319  	*ovrfl_=
-window =3D window;
-1318952514d565 Doug Thompson                      2006-06-30  320  	return =
-0;
-0d88a10e566d46 Alan Cox                           2006-01-18  321 =20
-1318952514d565 Doug Thompson                      2006-06-30  322  fail1:
-1318952514d565 Doug Thompson                      2006-06-30  323  	pci_rel=
-ease_regions(dev);
-0d88a10e566d46 Alan Cox                           2006-01-18  324 =20
+> +/*
+> + * pci_fixup_suspend runs before the PCI core selects the power state, f=
+or
+> + * runtime suspend as well as for system suspend.  Keep the port out of =
+D3
+> + * only for the former.
+> + */
+> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
+> +{
+> +	if (!quirk_amd_gfx12_swus_match(pdev))
+> +		return;
+> +
+> +	if (pm_suspend_in_progress())
+> +		pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
+> +	else
+> +		pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3;
+> +}
+> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
+> +			  quirk_amd_gfx12_swus_suspend);
 
-:::::: The code at line 293 was first introduced by commit
-:::::: 307d114441f905e4576871ff28d06408a1af1a7e i82875p_edac: fix overflow =
-device resource setup
+[Severity: High]
+Does leaving the switch upstream port in D0 while runtime suspend succeeds
+allow the parent Root Port to enter D3hot or D3cold above a D0 child?
 
-:::::: TO: Jarkko Lavinen <jlavi@iki.fi>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
+With PCI_DEV_FLAGS_NO_D3 set, __pci_set_power_state() returns 0 with
+current_state still PCI_D0, so pci_pm_runtime_suspend() succeeds and lets
+the parent Root Port autosuspend.  pci_dev_check_d3cold() does not check
+PCI_DEV_FLAGS_NO_D3, so bridge_d3 remains enabled on the Root Port.
+
+Unlike pci_pm_suspend_noirq_common(), pci_pm_runtime_suspend() does not
+propagate skip_bus_pm to the parent bridge.  The Root Port can then enter
+D3hot above a D0 child (violating PCI PM r1.2 Table 6-1), or continue into
+D3cold without putting [1002:1478] into D3hot first.
+
+[Severity: Medium]
+Will pm_suspend_in_progress() return false during hibernation poweroff and
+disable D3 for S4 as well?
+
+hibernation_platform_enter() calls dpm_suspend_end(PMSG_HIBERNATE) ->
+pci_pm_poweroff_late() without changing pm_suspend_target_state, so
+pm_suspend_in_progress() returns false and sets PCI_DEV_FLAGS_NO_D3.
+
+pci_pm_poweroff_noirq() then leaves [1002:1478] in D0, and
+pci_pm_suspend_noirq_common() propagates skip_bus_pm to the parent Root
+Port, keeping both out of D3 during S4 poweroff.  Using
+pm_sleep_transition_in_progress() instead would cover hibernation too.
+
+[Severity: High]
+Can a runtime suspend race with pm_suspend_target_state and put [1002:1478]
+into D3hot at runtime?
+
+pm_wq is not freezable, so runtime suspend can run while
+pm_suspend_target_state is still non-PM_SUSPEND_ON.  During resume,
+device_complete() re-enables runtime PM before console_resume_all() and
+platform_resume_end() finish resetting pm_suspend_target_state:
+
+CPU0 (resume)                      CPU1 (pm_wq)
+suspend_devices_and_enter()
+  dpm_resume_end(PMSG_RESUME)
+    device_complete()
+      pm_runtime_unblock(dev)
+      pm_runtime_put(dev)
+                                   pci_pm_runtime_suspend()
+                                     quirk_amd_gfx12_swus_suspend()
+                                       pm_suspend_in_progress() =3D=3D true
+                                       dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3
+                                     pci_finish_runtime_suspend()
+                                       <-- enters D3hot at runtime
+  console_resume_all()
+  platform_resume_end()
+  pm_suspend_target_state =3D PM_SUSPEND_ON
+
+Because PCI_DEV_FLAGS_NO_D3 is cleared, the port enters D3hot at runtime
+and can trigger the exact L1-exit hang this patch avoids (a similar window
+exists on suspend entry before device_prepare() blocks runtime PM).
+Concurrent access to pm_suspend_target_state is also a plain data race.
+
+Distinguishing runtime suspend from system sleep in the PCI PM core rather
+than polling global pm_suspend_target_state would avoid this race.
+
+[Severity: Low]
+Is mutating pdev->dev_flags in pci_pm_runtime_suspend() a data race with
+lockless readers?
+
+__rpm_callback() releases dev->power.lock before calling
+pci_pm_runtime_suspend(), so quirk_amd_gfx12_swus_suspend() updates
+pdev->dev_flags with a plain read-modify-write while holding no lock.
+Previously, dev_flags was only written during enumeration and probe.
+
+Concurrently, updating IRQ affinity for a downstream device runs
+amd_ir_set_affinity() -> iommu_flush_irt_and_complete() ->
+pci_for_each_dma_alias(), which reads ancestor bridge dev_flags with a
+plain load and no runtime PM reference.
+
+Because PCI_DEV_FLAGS_NO_D3 changes value on the first runtime suspend
+after boot and after each system resume, this triggers KCSAN data-race
+reports even though concurrent readers test disjoint bits.
 
 --=20
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207082844.3937=
+459-1-yifan1.zhang@amd.com?part=3D1
