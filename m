@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644566;
-	b=sS508jm38VeanVTXTl65e+gA7FOpFL7dc910+Q/S3LvLGANpebYqCYNvD+3wYae1UXMk
-	 ogMUm9/8qa2VZfKqHAyNyKKEdhMruAd0hSLZbjx3qQUqMGi6W58I7HB+iyZWUXwSSXJZg
-	 QVvA2lFjkLxeAd4FqSj4ecLljYoPocnK7M5l/VettuFWfr39fQwMbdU2J1H3ulgcMqGF9
-	 qRG82Q0KS/LXQK4U8S4JeBf+8Pit6N8vXJA9q3VIDqmshETgpTfn/V5fsL9xH7fdtOjMg
-	 CqQRjj+VNYCqfuWb/UVpZRWOrWH/b+k0oIkuZ1Ri4/H9n+valeANj1wGofDMN3ZuEzw==
+	t=1796644567;
+	b=Kx2KCtl9Cz9zG5Xh7kRF7nbulywCYZ8DdoeqvpnVF8U/0EcRpuVdr+hAYPGPVKXc428c
+	 dHUmTxLJJW+lrPkK5kTAm+63oHhZgo9DcLw91Yi6CKVYohXtEuJ5glOiYGrNJPCifmpyJ
+	 bId+wgOzksTn8jp7BvIyRev6/fuyObgUZBJsv2QmmBWtdtXrVxbbLn/ML0eUsVTOiq/rU
+	 lMWg+tFX/6bqw89ftrg966mL/wd+NDD9WWkvOf1+58dYCL/w8MRR6LsMdIOKpa725ay4p
+	 7y4Fnw09Q7H1F6nmqyHMx4S30Ye0u4qW+Z4k0SmepPivwzt5acr58oWXn5nmkOmoa2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644567;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=RT/cMVAIZUJEaWmNYXAdiM9VlFPABno2hMwJpFC8jOU=;
-	b=0KTW1sACHxj1xZctkdgCB8SJaA0COELOplY96PaUlg++7l09sKNcAWg3e9oUZON1+S/u
-	 yU9FmZRiKhmMX4wVpa/vj1m65DS6ztQ8z3hIduiBk7vb2rPTm7EfbOS42AR7ffvGFc6LB
-	 kNO9v0B1jQFfoPjTcxlmo/TVm8sg5FFOmnSQL4eMWkRH8y7s8uOLL3bHgFMMV6Rxv0OKs
-	 H24olfjwp+Wl7N0/N+YoNazqRDfIH6WXzM7I7tg0QJRcjaWBo5EFefbaE+/o1jvgmx4rk
-	 UiTl93f5FWNLhlfB7k7KnF3df+zxPzVCVNv8YWQ+k4Z3cu6EGvtDwi8cJ++HV56WKoA==
+	bh=DO7zay5UIQMZPCaaIJ9ht8QCtLqjEu19To/UbTdD2pE=;
+	b=d3+VEfuJ/gTIhnXlsIy9yeWRVILbXQTzgHUTawu9HeH1peXfMnPZzGAT/4uYyQ5Mm1Ir
+	 o/u9azUXpF/ZIdOd3Q4AYvG5VON2lb8BYpoVomhDgbOQFd8uFInMSXK8yvv0EE/kLop88
+	 CtLKkl8hK4xYrTuGiVrpsd1qmTJ/PFScKcVOEaxuyLZId+kWqPd4qz7yS6a6j/obuoW81
+	 Z64ebcKlzYJdUkz5UTt4EC/9N92CLgPnAnRxiiPixcW8SN/vf1WtvIXV4zNhCP1pMmnLs
+	 mrL2AjxxIY0bZ+AgWk49qkyKsQrttbtdIO7LQIbjHSZUT2HsML+eMnURsQlsRmCXeWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NL5grUpL;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ok6tMI3G;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D33606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D464606A6BC;
 	Mon,  7 Dec 2026 11:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D33606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D464606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NL5grUpL
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ok6tMI3G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=RT
-	/cMVAIZUJEaWmNYXAdiM9VlFPABno2hMwJpFC8jOU=; b=NL5grUpLidYLdaDSIE
-	ZzUu5A6l/eD6TsHm1SHhlBRXykc9GIa+WmW3RCJCCbsCBzyxT73mJQhMm8Fh0BxQ
-	uu90Qdtz54thPt2gZkUURiC9+GxT2P4oUog5P3N2Ky2phMoWAOgCxfDi9LDoz9m9
-	4tzkQFxs3OoegTI4fn15gfi+M=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DO
+	7zay5UIQMZPCaaIJ9ht8QCtLqjEu19To/UbTdD2pE=; b=Ok6tMI3Gracqf6qdXv
+	ZtNcs38EkhiVxjr8trDKUXWKgxoDW4mlNPWL/kcO36Uhp5rgVUQAlGk6ri3UdtNb
+	AlQH+5eXiMcHFMYkcqVGc8uELgeGyowFq6UWIH0xYaKeCGMj2LuYaqRn1qw7Bw2R
+	dXrENiDxaByqt2LdECsQHp4mk=
 Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S10;
-	Mon, 07 Dec 2026 19:55:27 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S4;
+	Mon, 07 Dec 2026 19:55:24 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -53,9 +53,9 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 8/8] x86/PCI: Protect APEI ECAM walk with pci_mmcfg_lock
-Date: Mon,  7 Dec 2026 19:55:04 +0800
-Message-ID: <20261207115504.1682865-9-hsyysy@163.com>
+Subject: [PATCH v2 2/8] PCI: Add pcibios_alloc_resource() hook
+Date: Mon,  7 Dec 2026 19:54:58 +0800
+Message-ID: <20261207115504.1682865-3-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207115504.1682865-1-hsyysy@163.com>
 References: <20261207115504.1682865-1-hsyysy@163.com>
@@ -69,66 +69,80 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S10
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WrykXF1fur47Ar4DWFy5twb_yoW8Aw15p3
-	4Y9ryYyr4rXw13urs3Xr18ur4ruan2gFyrJa1xGws7Zrn8u3WxtFnrtryvqasYv3ykWrWY
-	vFyq9FZ7WFn8ZFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlLvNUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Q8zZ2sWnq-ADAAA32
+X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWFyfKF13Wr4UtF15WF45ZFb_yoW5Xr43pa
+	yxCw45CFWrWF13WanIyw4DAFs3u3Wv9rW3KFW3t3s3Aay7Ja4DtFy5JFyUWrWUGr4DKF17
+	tFn0yr1UCFWDJF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUYFAUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7gwzZ2sWnqzLIgAA3Q
 
-pci_mmcfg_for_each_region() walks pci_mmcfg_list through
-arch_apei_filter_addr without holding pci_mmcfg_lock or an RCU read-side
-critical section, so host bridge hot-remove could free a region during
-the walk.
+pci_bus_alloc_from_region() currently calls allocate_resource()
+directly.  Add a weak pcibios_alloc_resource() so architectures can
+adjust which ranges are tried, e.g., to skip an aperture that must not
+be assigned to a device.
 
-Take pci_mmcfg_lock for the whole walk.  The callback can allocate
-memory, so an RCU read-side section is not an option.
+The default implementation simply calls allocate_resource(), so behavior
+is unchanged for architectures that do not override it.
 
-Use pcibios_ecam_range() for the reported range as well.  cfg->res can
-have been reset by a hotplug reallocation while the actual mapping still
-uses address/start_bus/end_bus.
-
-Fixes: d91525eb8ee6 ("ACPI, EINJ: Enhance error injection tolerance level")
 Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- arch/x86/pci/mmconfig-shared.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ drivers/pci/bus.c   | 13 +++++++++++--
+ include/linux/pci.h | 11 +++++++++++
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
-index dd0dcd9ec..f21c3dbdd 100644
---- a/arch/x86/pci/mmconfig-shared.c
-+++ b/arch/x86/pci/mmconfig-shared.c
-@@ -681,16 +681,25 @@ static int pci_mmcfg_for_each_region(int (*func)(__u64 start, __u64 size,
- 				     void *data), void *data)
- {
- 	struct pci_mmcfg_region *cfg;
-+	u64 start, end;
- 	int rc;
- 
--	if (list_empty(&pci_mmcfg_list))
--		return 0;
--
-+	/*
-+	 * The callback may allocate memory, so use the mutex rather than
-+	 * an RCU read-side critical section.  Hot-remove takes the same
-+	 * lock before it unlinks and frees a region.
-+	 */
-+	mutex_lock(&pci_mmcfg_lock);
- 	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
--		rc = func(cfg->res.start, resource_size(&cfg->res), data);
--		if (rc)
-+		if (!pcibios_ecam_range(cfg, &start, &end))
-+			continue;
-+		rc = func(start, end - start + 1, data);
-+		if (rc) {
-+			mutex_unlock(&pci_mmcfg_lock);
- 			return rc;
-+		}
+diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
+index b489aeca2..6879c39b6 100644
+--- a/drivers/pci/bus.c
++++ b/drivers/pci/bus.c
+@@ -194,6 +194,15 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
  	}
-+	mutex_unlock(&pci_mmcfg_lock);
- 
- 	return 0;
  }
+ 
++int __weak pcibios_alloc_resource(struct resource *root, struct resource *res,
++				  resource_size_t size, resource_size_t min,
++				  resource_size_t max, resource_size_t align,
++				  resource_alignf alignf, void *alignf_data)
++{
++	return allocate_resource(root, res, size, min, max, align, alignf,
++				 alignf_data);
++}
++
+ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+ 		resource_size_t size, resource_size_t align,
+ 		resource_size_t min, unsigned long type_mask,
+@@ -247,8 +256,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+ 			continue;
+ 
+ 		/* Ok, try it out.. */
+-		ret = allocate_resource(r, res, size, min_used, max,
+-					align, alignf, alignf_data);
++		ret = pcibios_alloc_resource(r, res, size, min_used, max,
++					     align, alignf, alignf_data);
+ 		if (ret == 0)
+ 			return 0;
+ 	}
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557..e726730c1 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1223,6 +1223,17 @@ int __must_check pcibios_enable_device(struct pci_dev *, int mask);
+ /* Architecture-specific versions may override this (weak) */
+ char *pcibios_setup(char *str);
+ 
++/*
++ * Architecture-specific versions may override this (weak).  Allocate
++ * @size bytes for @res from @root within [@min, @max], using @align and
++ * @alignf.  An architecture may split the search to skip ranges that
++ * must not be assigned to devices.
++ */
++int pcibios_alloc_resource(struct resource *root, struct resource *res,
++			   resource_size_t size, resource_size_t min,
++			   resource_size_t max, resource_size_t align,
++			   resource_alignf alignf, void *alignf_data);
++
+ /* Used only when drivers/pci/setup.c is used */
+ resource_size_t pcibios_align_resource(void *data, const struct resource *res,
+ 				       const struct resource *empty_res,
 -- 
 2.56.1
 
