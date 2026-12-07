@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679511;
-	b=sxBqSjKXA9dgPpQos41D2ChkGmlYHWAmQs2BmYOt98qvMiSPA9BdvsJRyLKef+KeX320
-	 zd/muEHHpk/cz1IW166L+v/iAopPMQh8IMof9MzSyJTsbUYJD0ou041ZYT+JlgZ7889lJ
-	 otGEUgKgz18gc8tEMh3S2aUDw+dcLFauFLS089UM/qXOWyohxiYsJclcysQPhbla03vXW
-	 9E9JVsVSyBQRaW1Y6g3UsFTNu9WCEr8k5/xK+tAzOMxQXvhiWKihzdpdF2maXfUmts3hx
-	 OTSaVhwsnDbtxT//ii/5gaanyfuICqDYsfszvx6bSAKW3FH6S426uJt1XVeotrcZO1w==
+	t=1796679515;
+	b=D+sARfIgJ9qHr/UD+Z4soWq/lnxltt9U/AS+7mzg4gbwKI98wcsZz5t13uPPS9N0AnEO
+	 uY7WX/HX0ONubAoLDcqbhYVxTe8o/eao52gZRTfwc+ZrAeFjJN/qKMBUpGLIXCiRIOByE
+	 27Ue7CRrEURDcQ5xLBQENKb5I1tKlNwxo/HtWD/pD1ZdfFP7KW0IRREEvjHUXX02tNDWt
+	 Debr57+IY2OJQ2jVXav/8JqMaRjU/VwLKDeRcTHsPqruTZtPtlnslr6JL96cCDttq7Dhv
+	 I0ffTYwDmjJCag4bSdTWwEFTrChg3NA6Cw7kjcDM0o7ZNk2MSeymo2ujZuUoxc2SR8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679511;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=s2QULc0YPQcbb4hZzDY0BMS4D6DSVpDnGbflTotpY7g=;
-	b=3dBpzu433qO9JVpd1jfmQ5xfR+PV0DyxaN55Xi95yOkp6g1i16uO2sXUYy43GTf9Gnvq
-	 PfAs41Jdk7IZRQZMBMIGYtQ+RtwrRdA6olLQqnILsRz/1JcXY7lNjBLShx6DNlfrFIxo7
-	 WOkhUhv0U2gE+UUl/5WUPnXMUQm9QCeLTNowROHFbnfhGoE4VMQvzv5z+tpCvaQJB6ZBZ
-	 1EZPz5TC9JrqPpJ+pz0Y1O2/sowSjf0/h75snO0oLtH3ca9i7Vt1uYQYHLsTuajc3twG6
-	 308ONyFTaM02dgcrZtG7eewa5tUqTlI3xJKRHQfwEGRDOfFHpVCK6umof60UVI7gKIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679515;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mux3mYAFq9Eee+U3wU1Ai57eVXVOAKApiPgkF97dDjw=;
+	b=0F5KH/WG5eM0KUjuLdjiCZ5HldTIXeOj6aeP3DMOmybNVZLOsbJ1p9MswIdVOSv+3qcX
+	 HKvzXClNyqJAaRWwwQA9yYFXymCVQ0FNokYv3rGshONL/bxJg/ESJxPgy12GkhJaU3hUj
+	 82FfLycaafJGrqFXwoYZupLF7azHxPcgIZYdhpJFMTp9KvXA5pBtlIzmoeaRiXlCazyoS
+	 T+N+SlZagy3V7aKdCBIzwcJ1d6Uh2oOqYcjHnnhoRccwrsEigz1OF82XG6pWbD2krGZOh
+	 gl/ACow1E/pu9b3u0gl1eCHAxs/vbFrMArRCi1BuV89I1dAQj234q+ti04teDJFVHIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BML+cQiK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gc+nUBD1;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47688606A33A;
-	Mon,  7 Dec 2026 21:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B41606A31C;
+	Mon,  7 Dec 2026 21:38:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B41606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BML+cQiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060CC1F00936;
-	Mon,  7 Dec 2026 21:38:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679510;
-	bh=s2QULc0YPQcbb4hZzDY0BMS4D6DSVpDnGbflTotpY7g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BML+cQiKpOSIsmfHuqJ8ZkpdIQO72uBsyVETOUxGMgk+ulWEtKady6CxEm5OLCbwm
-	 eGo+lPZB8YbDhbhg45SfvnAXTNM3xl+HJ7pzgwy8ME8ubkunPebScoZDGeIUIqTADp
-	 s8n/beU9/BbDpKP9Ku8FyG8f3SpmX+CPekN52gyH5p2cbuAq/0n2nifQihGFidNPbo
-	 jF//qd3Cp0jitCvzIbRwN6gdtlaKvfv2mbVAPBJB0UA59OVzBWj6ZCgXagv4xcZ7yW
-	 z4Q5c+fo9t56kuXpdphBwutIsrdD/t30fT4Xm24M51SgHRQRSakNkxEAIgYKTqOydC
-	 B2vL9opps+Bww==
-Message-ID: <sashiko-outbox-255185@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 14/34] gpu: nova-core: mm: add SharedGpuMm
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <7163e0b8f8fe10158742f7c217fc3609f5e4b62d.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <7163e0b8f8fe10158742f7c217fc3609f5e4b62d.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:38:28 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gc+nUBD1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796679516; x=1828215516;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=mux3mYAFq9Eee+U3wU1Ai57eVXVOAKApiPgkF97dDjw=;
+  b=gc+nUBD1ee9eYsELF2o8+DYzMYbur1YDJ/yQw7S8FZoBEtK8oMjOtv9T
+   VWEsZaJpmIUTWeVLOoC/6SCaIf2a+klroF0uYYd4zwA6XMMgPHJgyEJJQ
+   12jUw2UPMVeGWOyBsZPAdiw4JIWvcrI9kjzxA27Fhvhf0J6iEl3mqeyM+
+   1nPOZdJYH0dgCdalma1H8EGSAcQrCmC+3IoMHWjjlVkwHU+4eWHgPibOT
+   Jeui3uMKQQNdrl0jJp5lWnv7vBi93LXzfMzx2fY4oaxKmVkMi0qQhmLRR
+   XDB7pGwJ/6YvTSUcyYMHyCRMpwmDJqRVkxiGA/qAkFNhNPLzfl01yo5Mj
+   Q==;
+X-CSE-ConnectionGUID: w/63IR1RS0SvyJhclwyrsw==
+X-CSE-MsgGUID: 2fnUejo0S0a7jethcnE+Lw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5547257"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5547257"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:35 -0800
+X-CSE-ConnectionGUID: AbdHXW70Rmu3dRrDX9xGJA==
+X-CSE-MsgGUID: iRmptY0rQBiaYPzbXCjFDg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15057637"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.41])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:33 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH 5/7] PCI: Share the end of bridge window sizing between I/O and memory
+Date: Mon,  7 Dec 2026 23:37:44 +0200
+Message-ID: <20261207213748.2954-6-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
+References: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,117 +80,152 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpu: nova-core: BarMapping remains invariant due to
-  ScopeGuard fn pointer
-- [Medium] gpu: nova-core: coarse SharedGpuMm lock violates DMA fence
-  reclaim rules
---
+pbus_size_io() and pbus_size_mem() end the same way once the sizes are
+calculated: they disable an unused window, set the required size, and
+add the optional size to realloc_head. Only the I/O window has no
+separate alignment for the optional size.
 
-commit 9527f5329ebdb4fbb881856654c94d8fac5b85f8
-Author: Alexandre Courbot <acourbot@nvidia.com>
+pbus_size_io() and pbus_size_mem() update the window resource flags and
+address early, before the optional size is calculated. Nothing has
+looked at the window in between since commit 3958bf16e2fe ("PCI: Stop
+over-estimating bridge window size"), so the early updates are no
+longer needed.
 
-gpu: nova-core: mm: add SharedGpuMm
+Move the shared ending into pbus_size_finish(), which clears
+IORESOURCE_DISABLED and sets the window address in one place.
 
-This commit introduces SharedGpuMm to wrap Mutex<GpuMm> behind an
-existential lifetime so it stays covariant, and updates BarMapping to
-use it.
+pbus_size_io() passes min_align as the alignment with the optional size,
+which does not change anything except that the realloc_head print now
+shows add_align for the I/O window too.
 
-> diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
-> index 7183bdf8bbdf0..680f3d9321d9a 100644
-> --- a/drivers/gpu/nova-core/mm.rs
-> +++ b/drivers/gpu/nova-core/mm.rs
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+---
+ drivers/pci/setup-bus.c | 82 ++++++++++++++++++++---------------------
+ 1 file changed, 40 insertions(+), 42 deletions(-)
 
-[ ... ]
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index 4a352b058d34..c4bd84694f00 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -1067,6 +1067,42 @@ static void pbus_disable_unused_window(struct pci_bus *bus,
+ 	b_res->flags |= IORESOURCE_DISABLED;
+ }
+ 
++/*
++ * Finish sizing @b_res with the required size @size0, the size with the
++ * optional resources @size1, and their alignments @min_align and
++ * @add_align.
++ */
++static void pbus_size_finish(struct pci_bus *bus, struct resource *b_res,
++			     resource_size_t size0, resource_size_t size1,
++			     resource_size_t min_align,
++			     resource_size_t add_align,
++			     struct list_head *realloc_head)
++{
++	resource_size_t add_size;
++
++	if (!size0 && !size1) {
++		pbus_disable_unused_window(bus, b_res);
++		return;
++	}
++
++	resource_set_range(b_res, min_align, size0);
++	b_res->flags |= IORESOURCE_STARTALIGN;
++	if (size0)
++		b_res->flags &= ~IORESOURCE_DISABLED;
++
++	add_size = size1 > size0 ? size1 - size0 : 0;
++	if (!bus->self || !realloc_head ||
++	    (!add_size && add_align <= min_align))
++		return;
++
++	b_res->flags &= ~IORESOURCE_DISABLED;
++	pci_dev_res_add_to_list(realloc_head, bus->self, b_res, add_size,
++				add_align);
++	pci_info(bus->self, "bridge window %pR to %pR add_size %llx add_align %llx\n",
++		 b_res, &bus->busn_res, (unsigned long long)add_size,
++		 (unsigned long long)add_align);
++}
++
+ /**
+  * pbus_size_io() - Size the I/O window of a given bus
+  *
+@@ -1127,31 +1163,14 @@ static void pbus_size_io(struct pci_bus *bus, resource_size_t add_size,
+ 	size0 = calculate_iosize(size, realloc_head ? 0 : add_size, size1, 0, 0,
+ 			resource_size(b_res), min_align);
+ 
+-	if (size0)
+-		b_res->flags &= ~IORESOURCE_DISABLED;
+-
+ 	if (realloc_head && (add_size > 0 || children_add_size > 0)) {
+ 		size1 = calculate_iosize(size, 0, size1, add_size,
+ 					 children_add_size, resource_size(b_res),
+ 					 min_align);
+ 	}
+ 
+-	if (!size0 && !size1) {
+-		pbus_disable_unused_window(bus, b_res);
+-		return;
+-	}
+-
+-	resource_set_range(b_res, min_align, size0);
+-	b_res->flags |= IORESOURCE_STARTALIGN;
+-
+-	add_size = size1 > size0 ? size1 - size0 : 0;
+-	if (bus->self && realloc_head && add_size) {
+-		b_res->flags &= ~IORESOURCE_DISABLED;
+-		pci_dev_res_add_to_list(realloc_head, bus->self, b_res,
+-					add_size, min_align);
+-		pci_info(bus->self, "bridge window %pR to %pR add_size %llx\n",
+-			 b_res, &bus->busn_res, (unsigned long long) add_size);
+-	}
++	pbus_size_finish(bus, b_res, size0, size1, min_align, min_align,
++			 realloc_head);
+ }
+ 
+ static inline resource_size_t calculate_mem_align(resource_size_t *aligns,
+@@ -1360,35 +1379,14 @@ static void pbus_size_mem(struct pci_bus *bus, struct resource *b_res,
+ 	size0 = calculate_memsize(size, realloc_head ? 0 : add_size,
+ 				  0, win_align);
+ 
+-	if (size0) {
+-		resource_set_range(b_res, min_align, size0);
+-		b_res->flags &= ~IORESOURCE_DISABLED;
+-	}
+-
+ 	if (realloc_head && (add_size > 0 || children_add_size > 0)) {
+ 		add_align = max(min_align, add_align);
+ 		size1 = calculate_memsize(size, add_size, children_add_size,
+ 					  win_align);
+ 	}
+ 
+-	if (!size0 && !size1) {
+-		pbus_disable_unused_window(bus, b_res);
+-		return;
+-	}
+-
+-	resource_set_range(b_res, min_align, size0);
+-	b_res->flags |= IORESOURCE_STARTALIGN;
+-
+-	add_size = size1 > size0 ? size1 - size0 : 0;
+-	if (bus->self && realloc_head && (add_size || add_align > min_align)) {
+-		b_res->flags &= ~IORESOURCE_DISABLED;
+-		pci_dev_res_add_to_list(realloc_head, bus->self, b_res,
+-					add_size, add_align);
+-		pci_info(bus->self, "bridge window %pR to %pR add_size %llx add_align %llx\n",
+-			   b_res, &bus->busn_res,
+-			   (unsigned long long) add_size,
+-			   (unsigned long long) add_align);
+-	}
++	pbus_size_finish(bus, b_res, size0, size1, min_align, add_align,
++			 realloc_head);
+ }
+ 
+ void __pci_bus_size_bridges(struct pci_bus *bus, struct list_head *realloc_head)
+-- 
+2.47.3
 
-> @@ -126,6 +128,33 @@ pub(crate) fn tlb(&self) -> &Tlb<'gpu> {
->      }
->  }
-> =20
-> +/// A [`GpuMm`] shared between several users, serialized by a mutex.
-> +#[pin_data]
-> +pub(crate) struct SharedGpuMm<'gpu>
-> +where
-> +    // Hide the mutex's invariant resource lifetime so `SharedGpuMm` rem=
-ains covariant.
-> +    exists<'res>: 'gpu,
-> +{
-> +    #[pin]
-> +    #[uses('res: invariant)]
-> +    inner: Mutex<GpuMm<'res>>,
-> +}
-> +
-> +impl<'gpu> SharedGpuMm<'gpu> {
-> +    /// Creates a pin-initializer sharing `mm`.
-> +    #[expect(dead_code)]
-> +    pub(crate) fn new(mm: GpuMm<'gpu>) -> impl PinInit<Self> + 'gpu {
-> +        pin_init!(Self {
-> +            inner <- new_mutex!(mm, "nova-core::gpu-mm"),
-> +        })
-> +    }
-> +
-> +    /// Runs `f` with the memory manager locked.
-> +    pub(crate) fn with_locked<R>(&self, f: impl FnOnce(&mut GpuMm<'_>) -=
-> R) -> R {
-> +        self.with_inner(|inner| f(&mut inner.lock()))
-> +    }
-> +}
-
-[Severity: Medium]
-As reported by Danilo Krummrich on v5 [1], does wrapping the entire
-GpuMm in a single mutex violate DMA fence reclaim rules?
-
-GpuBuddy and Tlb already have internal mutexes, and Tlb's lock is
-documented as part of the DMA fence signalling critical path that must
-never be held across reclaimable allocations.
-
-With SharedGpuMm, callers such as BarMapping::new() -> BarUser::map() ->
-Vmm::prepare_map() hold SharedGpuMm::inner across GFP_KERNEL allocations.
-This will deadlock with memory reclaim calling dma_fence_wait() once
-fence signalling uses Pramin or Tlb, and serializes GpuBuddy-only callers.
-
-Synchronizing Pramin directly (or rebasing onto the granular inner
-GpuMm locking in drm-rust-next) avoids coupling GpuBuddy and Tlb to a
-coarse lock.
-
-> diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core=
-/mm/bar_user.rs
-> index 8f665fb674e14..4b5b8a6bee3a1 100644
-> --- a/drivers/gpu/nova-core/mm/bar_user.rs
-> +++ b/drivers/gpu/nova-core/mm/bar_user.rs
-
-[ ... ]
-
-> @@ -177,7 +178,7 @@ fn drop(&mut self) {
->  /// Resources required to access and tear down one BAR1 mapping.
->  struct BarMappingResources<'res, 'reg> {
->      access: BarUserAccess<'res>,
-> -    mm: &'res Mutex<GpuMm<'res>>,
-> +    mm: &'res SharedGpuMm<'res>,
->      region: VramRegion<'reg>,
->  }
-
-[Severity: Medium]
-Does BarMapping<'res, 'reg> still end up invariant in both 'res and
-'reg despite switching BarMappingResources::mm to SharedGpuMm?
-
-BarMapping stores ScopeGuard<BarMappingResources<'res, 'reg>,
-fn(BarMappingResources<'res, 'reg>)>.  Because ScopeGuard<T, F> is
-covariant in both T and F, the function pointer puts 'res and 'reg in
-contravariant position alongside the covariant T, making it invariant.
-
-Callers therefore still cannot shorten either lifetime or store
-BarMapping covariantly in a pin_data self-referential struct.
-
-Using a higher-ranked function pointer for<'a, 'b>
-fn(BarMappingResources<'a, 'b>) with a late-bound unmap_on_drop
-function, or replacing ScopeGuard with Option<BarMappingResources> and
-a Drop implementation, would preserve covariance.
-
-[1] https://lore.kernel.org/r/DN5GUG9ZOIR0.1MSRUTV4H8B67@kernel.org
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D14
