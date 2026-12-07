@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679479;
-	b=eU2Dj8lSbq5i9QEi9328k7rqlXtZfsRJLOq1qTgvDkcTO/1Ym6TTHR3/yMTyA9YS8Xvm
-	 DIwcYKEt7Yhfzbj7JuOOWLFv26F21tYI2NtcPxu1SwwTrNbhOFH+j6vZ2RPpPl3pYYc3s
-	 eoCTNDZLo1isxfFXPHtWuAT8f2QBhvPkfmZU5V80hhPICVYUgIVWvamEjR8poApFvXVOM
-	 rpKZ2GQJtl3lQgcsJBEcBmvCk65dW+vgyb+DS8VDI8VBXdsaVZJqD7FS6q2sIqNjPYvgB
-	 z4QB6gk+3D5TE+pBzCIFShUHkM6LFbgqqVC7RqHGfieALk0F2FWAy934oPzywWFNzTg==
+	t=1796679488;
+	b=MUJioLdU7ToiMKz6CPL/RyQaSnZ4uNxkh+MpEXgWbENUtOGzSFVOVOzQZ2eBRf4CsI1P
+	 lnxNyp2oEfS/Nx3kyFbK3HZxHCoqm0jdnrRRzOPJgwcYODUDgGZirfgVP4obI/ehvR14+
+	 msXX/PyJK4C4cIJs8YLd+XmDa1tgZ0vvnHutFabf8ZZO9HrWfWpK52xzPIbcKtgMQeRhk
+	 6uvSbcZFVwf5bqxZHOn9hkOqHzXZ1F4LyDRMCRCZuFDnK2ydDfF+AtcHF4sszwN3op+5X
+	 4BWYJxOzqFoNpTRjbn6jrV+eFX/tAlV9fR3DfapuP6Bf52LlVymqV9fGzx8WZ1xBaOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679488;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=N2/aYbMux6DAE+CyA+Kn5fGJB31BdBMHPmvatG+W6L8=;
-	b=isEwQp+UyAz+WodNdS1nUY9rvoEHI2k8XG0XRhntWGxW80Taq5KfMbC47K1jkTM84Ozc
-	 CriMfsNSOnxxIX4SulXRRjjxc3MWbYGsN8JUNFD+QAoeaYIfqOozYV9GOQNs+NJrcj7AZ
-	 US1mreSQGj3zr/aH0vFohTsym95K9sE9NsA56PMPN97bl5BClUNi5vwErFwvoa4iCV77z
-	 sxoDwmCNT6OcHOsNfbfdK6DIQAHIHYCB+SWfVanfmOosUaMZNx8zbDXrJ/Re46kYZwYBe
-	 Tdgx7FHLfFUoob6m7fwjtOX5fWT1M39bT3QO8QLSNPQKHY+i/bXsmNTFjAhoXFHgNBw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0W9XJ8wqV1/wfhh9bmfn3Rmhmh5SMi9NevkmQaM5nOY=;
+	b=BYIVaufitjWrgs4prGzphIEAdPI2Ptt6hHuOhZQrluQEaHRIc8YyehwXd6NUP9dsiwcr
+	 MQ+3iIVyQEM8xdvCc9JqQqa02mYXtQ20Zd5T0JxopvRaTWUuSxHj3wJ3RFaPcQ4Q5JJoW
+	 KwvPSVEW2QKGJm2AJ1KHnCiDy+cfRbxP75Ncfix6FODptUj56kiN1QuIIJ1MSPMq3hR4p
+	 kGxnMPUO0t6YKvWItz3hdNiNxXtc3OCBB6U9rlxXCxqi7oBeJdoaQw/002zXbqkHDFrLu
+	 j6w2p6DZyi1j1Mi8Kd745KElZ4enzzjL/1U5ZSVHG+Mt12eq1brjR7hMR7VvECHssHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oF3gmYlJ;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JxjQ7+dl;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBB0606A330;
-	Mon,  7 Dec 2026 21:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECBB0606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07E9606A31D;
+	Mon,  7 Dec 2026 21:38:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07E9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oF3gmYlJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JxjQ7+dl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796679478; x=1828215478;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=N2/aYbMux6DAE+CyA+Kn5fGJB31BdBMHPmvatG+W6L8=;
-  b=oF3gmYlJDMnGwBYFW3fu7RoqxAEDqejN9B7H6Ok2uqoDktlzgPqiS+SJ
-   YqkSi2JZt7csQosim2cxTYZCHXKknYkEvuLTSa0uiSoMUp11idd820AlP
-   AWlqzXe0RUa8O7bJQdCh0i3ZBBPJ9ANVf5P7o/rSsoQsC1VKWsAqowKvW
-   tcXmd0yRHQjQl8hYXf/uQIic2FsGia/wO1aJiQXgQ0uqVzG4EcChPhqqx
-   fc15W8cq4lT4D/BT8xCnWVKFnpj/mEb3iu84qu2cxx6HqTg8iXBAipp4H
-   aWeN5suwvn4ZAZ4GgdYTgLP8GBlGGHXRDtiScAhIahRdz/WJ8qgQsRTRt
-   w==;
-X-CSE-ConnectionGUID: 69Zmof93SEOwEYEXfn7rKg==
-X-CSE-MsgGUID: Dx1SehisTHaJRVpFb5BAwQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5614510"
+  t=1796679487; x=1828215487;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=0W9XJ8wqV1/wfhh9bmfn3Rmhmh5SMi9NevkmQaM5nOY=;
+  b=JxjQ7+dl3hzgwR37/ahH52Rc7f4OcfH0vcDcJ+qQMcq6/fpGRxCWo88M
+   wESrfkc/xSLK9cmlYIrzwQ1QHn2tk1mXB2ic2hmA5e+soJMabH3mSIfgv
+   +vDyE8bYc4+4MpR7h1fbisjUJXscdkseotx7Pr3rM7NaSKbMUrUdHey43
+   5dlAijHvRKrTIjgfC8dwldUX7A16IEfrMCeHIpS0GPvfJoFOvCGHyX9al
+   d4oMprzlvunsD2hwgFucAFJNwpdkOxWGpuASoAEeUJXBQZ1BXMgO7l4fv
+   KJU1MsOTg6dB5gZrSfXvMSpl8nbmxhNegdeB8t5LEEhGMWMXQqu52Vk/+
+   g==;
+X-CSE-ConnectionGUID: Py5/jHRUQ0uqwh/HrV7QWw==
+X-CSE-MsgGUID: mzX9rhilQRufiv8L8v4HzA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5617849"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5614510"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:37:57 -0800
-X-CSE-ConnectionGUID: pnztduKzSBSFMwDDfAJBbw==
-X-CSE-MsgGUID: Kq+CRliJQ9uupC+BxwBtpg==
+   d="scan'208";a="5617849"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:07 -0800
+X-CSE-ConnectionGUID: OWuis2o4ToaFmLbKPk5CBw==
+X-CSE-MsgGUID: h5WFmvY3SCeUVhWrR0jjTw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14685090"
+   d="scan'208";a="14946060"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.41])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:37:55 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 13:38:04 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH 0/7] PCI: Handle bridge window sizing corner cases
-Date: Mon,  7 Dec 2026 23:37:39 +0200
-Message-ID: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
+	linux-pci@vger.kernel.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 1/7] PCI: Fix double counted I/O size in optional I/O window sizing
+Date: Mon,  7 Dec 2026 23:37:40 +0200
+Message-ID: <20261207213748.2954-2-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
+References: <20261207213748.2954-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -82,35 +85,35 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+pbus_size_io() accumulates the sizes of I/O resources of at least 1k
+into size1 and passes it to calculate_iosize(). The optional size
+calculation reuses size1, but size1 is overwritten with size0 before the
+calculation. As size0 already includes all I/O resources, the I/O
+resources smaller than 1k are counted twice and the optional size of
+the I/O window ends up too large.
+
+Remove the assignment as size1 only matters when the optional size is
+calculated.
+
+Fixes: a55bf64b30e4 ("PCI: Simplify size1 assignment logic")
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/pci/setup-bus.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index ed16ef7c26fa..272d43b96022 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -1119,7 +1119,6 @@ static void pbus_size_io(struct pci_bus *bus, resource_size_t add_size,
+ 	if (size0)
+ 		b_res->flags &= ~IORESOURCE_DISABLED;
  
-pbus_size_io() and pbus_size_mem() mishandle a few corner cases: the
-optional I/O size, already disabled windows, and allocation failure.
- 
-The first patch fixes the I/O size double counting. The rest make the
-end of I/O and memory window sizing shared, so the remaining corner
-cases are handled in one place.
- 
-I'm preparing another series to fix many resource ->flags related
-corner cases.
-
-There's a small conflict with the pending patches of the PCI resource
-placement generalization series (v5).
-
-Ilpo Järvinen (7):
-  PCI: Fix double counted I/O size in optional I/O window sizing
-  PCI: Add pbus_disable_unused_window()
-  PCI: Don't log disabling an already disabled bridge window
-  PCI: Calculate optional size beforehand
-  PCI: Share the end of bridge window sizing between I/O and memory
-  PCI: Disable bridge window if adding its optional size fails
-  PCI: Store old window size in pbus_size_io()
-
- drivers/pci/setup-bus.c | 115 ++++++++++++++++++++++------------------
- 1 file changed, 64 insertions(+), 51 deletions(-)
-
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-	size1 = size0;
+ 	if (realloc_head && (add_size > 0 || children_add_size > 0)) {
+ 		size1 = calculate_iosize(size, 0, size1, add_size,
+ 					 children_add_size, resource_size(b_res),
 -- 
 2.47.3
 
