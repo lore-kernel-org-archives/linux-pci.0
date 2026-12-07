@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658991;
-	b=h/1MvPF/j+rLdXa8xWeyeq7Gi//RNuYkehgoIQyW0flSXV47z/GOE2gYVkCWk5nlFTHk
-	 xyVGL19CKPSMk2kaCfxDAzz+fHCpV+Q3ujU8lefA6afLNXcqd53rZv1O+uH+2ALhxemAb
-	 Fee6LpwpOUPckDXf6HgM8tPY5mXM1EgSNvoUwUXDsH6dvXNryn9N+FopRopdTcSygFcDt
-	 cwn8/LU5cytyDi4sIAwUmpWKEYgssyOydIlC5xS9mrEiWy5iHn2rrUkaNz7iuvHmTZcZ9
-	 4Gkv6r8+PV+MP3bDBJ6/y5IeDt9I8f67HxuW1xED9XcE6MV0ksfi38yo4aWglflOzLQ==
+	t=1796659094;
+	b=XYlVLb3PKIjqSDurRSnXPFZv9mHSKuugMUwoxcTjeV+YttutvfF9NxGehWfPDB05kcal
+	 u9CdLtel2OVtPyowky7VVkFX42tX5kLYJOHy3IjNOkooRT2Dokw+8P6UagmPSaQsgyY6n
+	 Nn+SN3yWZEQWBUv2txO2r/0ZR8teRJWaCUIUDpyofs2Ta8FQB4nskkd0zfC4LnPAzwenK
+	 CSKBjxrvfLhSpfcPuYJwryQIrtscrReUwCIEHParj8zgYe8wXS9U2CrttjnXtyiIWh6I6
+	 KBRY63RjOr3XL9WZPyHFM/a9doHDk9yD9AwI7ojDHCGSQgwLwz/xCBY2sUkUJ6rb7zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658991;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2pf7b7ofGGe1qAW/v2Y0W4IUE74t0kdwO+7ObZdABKI=;
-	b=qCBMpukRcnDhQoRtd4LJMvcmDVWKPDt5sJQbqU/p6WbRVBs77TiZ7+oVkwjRYrm3q4iR
-	 GG11Y1WS02FiYBECTFk1ujL5JY5kZ7VDeQtUrFE+fLaSot9eGHk7onGKa0fs4P5yw2Z7n
-	 YaB2NicX6ycK3MW0UciFmQZHcu2NERUVTT5uXSnFdlERM+PK7CQ9i+yEkL1/+vjrGDu6o
-	 xQR7NIv4w9CuY39B56cb7PZL01250k7nVflWPde+O2aPOx5QrN0B4LP5GTmWGLkjdggX7
-	 mwFJfk/y5mQiwjw1a7l+iqpk9TeHm8Ec3qLKNqC4fwm1W9me6ThwV6LtiafG9YoKrTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659094;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=Gn919W6KL1goFRDIb/e1hAS03pivfcI5TgvvgZdXWgA=;
+	b=3on8ChTX+tWBtOjxdAgYuPkWpVSWrg3CQXsAPQjSm8u9rtlrrva/1DGBpO7IDE158uqM
+	 WMaBMoUqO4UWvWhgwhySUY+O6laIZB264j2mBWO0a8eKEkyB9yxdOIec+QtVMcFCk33qQ
+	 a0j9THxLYNO8i07bpRWFcvGBUsyt+8REQXNRxVKivzIcgrsyFtlBuhxbLk+SCU3Nbnsxe
+	 rDl0du8lC9F4QaZsgszfhZqXDZhI9trj5fWHx255T2ppacBeWZGVXMIi2kR1MmCo3zfe6
+	 1z9+dZdmXYCEFeLlQoiJQL0eWyuij6wSZFOAF7ptuJ2ODF1i0MIBqaZkt/jv8gB5dIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyxPibfY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjlI0314;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4A2606A31F
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 15:56:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FD2606A31D;
+	Mon,  7 Dec 2026 15:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyxPibfY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459341F0093B;
-	Mon,  7 Dec 2026 15:56:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjlI0314
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44A01F00936;
+	Mon,  7 Dec 2026 15:58:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658991;
-	bh=2pf7b7ofGGe1qAW/v2Y0W4IUE74t0kdwO+7ObZdABKI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZyxPibfYP1L8r8MXdjVz++xjLx4UuP3hHYPTvw/PGdSm7hPuovF2Pu8mE2hI5McUV
-	 dw35ufH4gLke6fvQsg3XpoS2MckO7fddryyW6EJhf0VgNPQZ6+241MSJOEo+ThIFPI
-	 C6H5ZHxKsWQ/ocgAFFrJfRhaDYGoFWOSt20K9jPCcaWT7Q/jHp6TRNAv1M/pYt5tSs
-	 RUHRvGFWveidJ/b4gIW2shHkpIl6c1X+2Ir6yltK11Ns60nAwipqh81FWexXVm58oU
-	 qGto3vXPPI8X4BTRdD7m/XUWiJMY3w50w0cI8kPLfcLzx4WpbpAkOMB3HTtqf6vd0X
-	 kK7DNywiTuJCA==
-Message-ID: <sashiko-outbox-254409@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] PCI: qcom: Implement .reset_root_port() for
- firmware-managed controllers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261207-pcie-controller-reset-v3-1-1c9217745e70@oss.qualcomm.com>
-References: <20261207-pcie-controller-reset-v3-0-1c9217745e70@oss.qualcomm.com>
- <20261207-pcie-controller-reset-v3-1-1c9217745e70@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:56:30 +0000
+	s=k20260515; t=1796659094;
+	bh=Gn919W6KL1goFRDIb/e1hAS03pivfcI5TgvvgZdXWgA=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=ZjlI0314iW1lMXemdZIKiYpkLezSgOIenZfQO67JdAHrB+zJuChBXLSDKwWhyzBDi
+	 UlitgtBxr71p03BHOmuzB3tiO5y9DtGUI3uEb7+4UXNJOeoiCIqvgc0KOp0x9qHMF3
+	 HZWTXBCinvjK97971IYkn0yd1RK7DeCwYPf0MhLjunseDvJZPMAI1LHdC7nEYsbrg3
+	 6R0E39ccClNFMWQ3RmZ6HmpzEh7gnxAD4Aef4gUdXdY/j5mfU1+v87sRAw5XYxpatP
+	 cAyrGWgixp0B4Jqa4/zHRmK3EitNOrqcTjsyGwNCSX/6T93gRgrD5Kgd9EKgCnm0ml
+	 5bp8SKUeyBuwg==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,225 +48,158 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 16:58:04 +0100
+Message-Id: <DNEMHOUF4F6Z.3EZ8AAA26YW9@kernel.org>
+Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-5-xinmengs@nvidia.com>
+ <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
+ <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+ <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
+In-Reply-To: <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] PCI: qcom: pm_runtime_force_suspend/resume misuse skips resume
-  in reset
-- [High] PCI: qcom: concurrent unpowered ECAM access during firmware
-  reset
-- [High] PCI: qcom: unmasked MSI IRQs can access powered-off DBI during
-  reset
-- [Medium] PCI: qcom: lockless dw_pcie_msi_init() in reset races with
-  MSI mask updates
-- [Medium] PCI: qcom: unlocked pm_runtime_force_suspend() in fw reset
-  races with PM
-- [Low] PCI: qcom: redundant cfg->priv duplicates drvdata in ECAM host
-  init
---
+On Mon Dec 7, 2026 at 4:40 PM CET, Gary Guo wrote:
+> On Mon Dec 7, 2026 at 3:33 PM GMT, Danilo Krummrich wrote:
+>> On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
+>>> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
+>>>> +/// The registration of a VFIO PCI variant device.
+>>>> +///
+>>>> +/// Owns both the VFIO device reference and the registration data, ty=
+ing
+>>>> +/// resource lifetimes to the PCI binding scope `'a`. The device is r=
+egistered
+>>>> +/// on construction and unregistered when the `Registration` is dropp=
+ed.
+>>>> +pub struct Registration<'a, T: Operations> {
+>>>> +    dev: ARef<Device<T>>,
+>>>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
+>>
+>> This should just be T::RegistrationData<'a> and Registration should be
+>> #[pin_data].
+>>
+>>>> +impl<'a, T: Operations> Registration<'a, T> {
+>>>> +    /// Allocate a VFIO PCI device for `pdev` and register it with it=
+s callback data.
+>>>> +    ///
+>>>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not=
+ manage DMA ownership, or if
+>>>> +    /// it provides an SR-IOV configuration callback, which this abst=
+raction does not support.
+>>>> +    ///
+>>>> +    /// # Safety
+>>>> +    ///
+>>>> +    /// The returned `Registration` must be stored in the bus device =
+private data of the driver
+>>>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped=
+ while that driver is being
+>>>> +    /// unbound from `pdev`, or when its probe fails.
+>>>> +    pub unsafe fn new(
+>>>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>>>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
+>>
+>> This could also be a generic error E.
+>>
+>>>> +    ) -> Result<Self> {
+>>
+>> This should return impl PinInit<Self, Error> where Error: From<E>.
+>>
+>>>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_co=
+nfigure() {
+>>>> +            return Err(EINVAL);
+>>>> +        }
+>>>> +
+>>>> +        let dev =3D Device::<T>::new(pdev)?;
+>>>> +
+>>>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pi=
+n_init(reg_data, GFP_KERNEL)?;
+>>>
+>>> Eh, why does this need to be boxed? Actually, why do we need to allocat=
+e
+>>> separately at all? Couldn't `Device` just hold the registration data by=
+ itself
+>>> instead of having to hold a pointer?
+>>
+>> Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do=
+ access
+>> T::RegistrationData via Registration (see below),
+>
+> If it's part of the device we could also access it via the device.
 
-commit 5fcd488f668f33ed9f1920aa4d7794b510b2757b
-Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+It would involve unsafe code though.
 
-PCI: qcom: Implement .reset_root_port() for firmware-managed controllers
+>> plus the registration data's
+>> lifetime is better represented by Registration having explicit ownership=
+.
+>
+> True, but we also don't have unpublishing methods so the `Device` will al=
+ways
+> have a reference to the registration data, so whether having a dangling
+> reference in the `Device` or having already-dropped-data in `Device` does=
+n't
+> look like a big difference to me.
 
-This commit implements the reset_root_port() callback for firmware-managed
-Qualcomm PCIe controllers by power-cycling the controller via
-pm_runtime_force_suspend() and pm_runtime_force_resume(), then
-reinitializing DWC MSI registers.
+In this aspect it is not a big difference indeed, but since you agree that =
+it
+better represents the lifetime, is consistent with other implementations (e=
+.g.
+DRM), and saves an allocation, let's keep it in Registration.
 
-> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/control=
-ler/dwc/pcie-qcom.c
-> index a890acd3ddb19..c1e0ffa912e31 100644
-> --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-> @@ -1874,6 +1874,35 @@ static int qcom_pcie_set_max_opp(struct device *de=
-v)
->  	return ret;
->  }
-> =20
-> +/*
-> + * Reset for firmware-managed controllers: power-cycle via runtime PM and
-> + * reprogram DWC MSI registers on resume.
-> + */
-> +static int qcom_pcie_fw_reset_root_port(struct pci_host_bridge *bridge,
-> +					struct pci_dev *pdev)
-> +{
-> +	struct pci_config_window *cfg =3D bridge->sysdata;
-> +	struct device *dev =3D bridge->dev.parent;
-> +	struct dw_pcie_rp *pp =3D cfg->priv;
-> +	int ret;
-> +
-> +	ret =3D pm_runtime_force_suspend(dev);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to force runtime suspend for reset: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	ret =3D pm_runtime_force_resume(dev);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to force runtime resume after reset: %d\n", ret);
-> +		return ret;
-> +	}
+> The only mechanism that prevents `DeviceBase::open` from touching
+> `RegistrationData` is the assumption(?) that it won't be called after
+> unregistration?
 
-[Severity: High]
-Can pm_runtime_force_resume() silently skip resuming the controller here?
+This is guaranteed by the subsystem, we could theoretically represent this
+invariant with a trait, e.g.
 
-pm_runtime_force_suspend() and pm_runtime_force_resume() are intended for
-system sleep, where device_prepare() holds an extra usage_count reference.
-Because qcom_pcie_probe() leaves usage_count at 1, once the Root Port
-runtime-suspends (child_count =3D=3D 0), pm_runtime_need_not_resume() retur=
-ns
-true during a runtime reset such as a sysfs reset_subordinate write or
-pcie_do_recovery() on an empty subordinate bus.
+	trait RegisteredContext: DeviceContext {}
 
-pm_runtime_force_suspend() then sets RPM_SUSPENDED without setting
-needs_force_resume, so pm_runtime_force_resume() skips
-genpd_runtime_resume() and returns 0 while the controller is still powered
-off.  dw_pcie_msi_init() and the subsequent pci_restore_state() in
-pcibios_reset_secondary_bus() then access powered-off DBI and ECAM
-registers, causing an SError or external abort and leaving the device stuck
-in RPM_SUSPENDED.
+but that seems overkill as other than in DRM it would mostly serve a
+documentation purpose.
 
-The same silent skip also happens on any retry after a failed
-pm_runtime_force_resume(), because its error path marks the device
-RPM_SUSPENDED and clears needs_force_resume.
+>>>> +    /// Prepare the variant driver's state for a PCI reset.
+>>>> +    pub fn reset_prepare(&self) {
+>>>> +        T::reset_prepare(&self.reg_data);
+>>>> +    }
+>>>> +
+>>>> +    /// Complete the variant driver's state update after a PCI reset.
+>>>> +    pub fn reset_done(&self) -> Result {
+>>>> +        T::reset_done(&self.reg_data)
+>>>> +    }
+>>>> +
+>>>> +    /// Signal the VFIO error interrupt and return the PCI recovery r=
+esult.
+>>>> +    pub fn error_detected(&self) -> pci::ErsResult {
+>>>> +        // SAFETY: This owner keeps the initialized VFIO core device =
+alive.
+>>>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detec=
+ted(self.dev.as_raw()) };
+>>>> +        // The VFIO PCI core only returns results `pci::ErsResult` re=
+presents.
+>>>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::No=
+ne)
+>>>> +    }
+>>>> +}
 
-In addition, genpd_runtime_suspend() calls void genpd_power_off(), which
-silently ignores power-off failures, and gating bridge->reset_root_port on
-CONFIG_PM_SLEEP disables runtime Root Port reset when CONFIG_PM=3Dy and
-CONFIG_PM_SLEEP=3Dn.
-
-[Severity: High]
-Is anything preventing concurrent ECAM reads while the controller is powered
-off?
-
-When downstream PCI devices are active (child_count > 0),
-pm_runtime_force_suspend() powers off the domain via
-genpd_runtime_suspend() but leaves runtime_status and last_status at
-RPM_ACTIVE.  In rpm_resume(), a device with disable_depth > 0 and both
-statuses at RPM_ACTIVE returns 1 immediately:
-
-CPU0                                   CPU1
-qcom_pcie_fw_reset_root_port()
-  pm_runtime_force_suspend(dev)
-    genpd_runtime_suspend(dev)
-    (power off; status still RPM_ACTIVE)
-                                       current_link_speed_show()
-                                         pci_config_pm_runtime_get()
-                                           rpm_resume() -> returns 1
-                                         pcie_capability_read_word()
-                                           <-- unpowered ECAM read
-  pm_runtime_force_resume(dev)
-
-World-readable PCI sysfs attributes such as current_link_speed bypass
-block_cfg_access and issue ECAM MMIO reads to the powered-off controller,
-causing an SError or external abort.
-
-[Severity: High]
-Should the chained MSI parent IRQs be masked and synchronized before
-powering off the controller?
-
-On firmware-managed controllers without a DT msi-map (pp->use_imsi_rx is
-true), qcom_pcie_fw_reset_root_port() runs in process context with
-interrupts enabled, unlike suspend_noirq().  In qcom_pcie_shutdown(), this
-driver calls dw_pcie_mask_msi() before powering down for the same reason:
-
-qcom_pcie_fw_reset_root_port()
-  pm_runtime_force_suspend(dev)
-    genpd_runtime_suspend(dev)        (controller powered off)
-  <hardirq>
-    dw_chained_msi_isr()
-      dw_handle_msi_irq()
-        dw_pcie_readl_dbi(...)        <-- unpowered DBI read
-
-A pending or spurious MSI parent interrupt, or a concurrent
-dw_pci_bottom_mask() or dw_pci_bottom_unmask() call, will access
-powered-off DBI registers and cause a bus error or SError.
-
-[Severity: Medium]
-Can calling pm_runtime_force_suspend() and pm_runtime_force_resume() without
-device_lock(dev) race with other PM paths?
-
-Both helpers write dev->power.needs_force_resume and
-dev->power.smart_suspend without dev->power.lock.  In struct dev_pm_info,
-needs_force_resume shares a byte with disable_depth, runtime_auto, and
-request_pending, so unlocked read-modify-write updates can corrupt adjacent
-PM flags:
-
-CPU0                                   CPU1
-qcom_pcie_fw_reset_root_port()
-  pm_runtime_force_suspend(dev)
-    needs_force_resume =3D true
-    (unlocked RMW on dev->power byte)
-                                       control_store()
-                                         device_lock(dev)
-                                         pm_runtime_allow(dev)
-                                           lock(&dev->power.lock)
-                                           runtime_auto =3D true
-                                             <-- lost update / data race
-
-During system suspend or resume when genpd->prepared_count > 0,
-genpd_power_off() also returns early without powering off the domain, so
-qcom_pcie_fw_reset_root_port() returns 0 without resetting the hardware.
-
-Without locking &pdev->dev, a reset can also race with qcom_pcie_shutdown()
-and re-power the controller and reprogram MSI enable registers after
-shutdown has masked MSIs and disabled runtime PM.
-
-> +
-> +	dw_pcie_msi_init(pp);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can dw_pcie_msi_init() race with dw_pci_bottom_mask() or
-dw_pci_bottom_unmask() on pp->irq_mask[]?
-
-dw_pci_bottom_mask() and dw_pci_bottom_unmask() update pp->irq_mask[ctrl]
-and PCIE_MSI_INTR0_MASK under pp->lock, while dw_pcie_msi_init() reads
-pp->irq_mask[ctrl] and writes PCIE_MSI_INTR0_MASK without holding pp->lock.
-Because qcom_pcie_fw_reset_root_port() runs at runtime with active MSI
-vectors, a concurrent CPU hotplug IRQ migration or endpoint driver unmask
-can interleave with it:
-
-CPU0                                   CPU1
-qcom_pcie_fw_reset_root_port()
-  dw_pcie_msi_init(pp)
-    read pp->irq_mask[ctrl] (bit B=3D1)
-                                       dw_pci_bottom_unmask()
-                                         lock(&pp->lock)
-                                         pp->irq_mask[ctrl] &=3D ~BIT(B)
-                                         dw_pcie_writel_dbi(...)
-                                         unlock(&pp->lock)
-    dw_pcie_writel_dbi(..., stale)
-      <-- vector B re-masked in hw
-
-Software then considers vector B unmasked while hardware leaves it masked,
-causing lost interrupts or endpoint I/O hangs.  Acquiring
-guard(raw_spinlock_irqsave)(&pp->lock) inside dw_pcie_msi_init() would
-serialize the register write with mask updates.
-
-[ ... ]
-
-> @@ -2061,6 +2090,8 @@ static int qcom_pcie_ecam_host_init(struct pci_conf=
-ig_window *cfg)
->  	/* Stash pcie so qcom_pcie_shutdown() can mask the MSI IRQ(s) later */
->  	platform_set_drvdata(to_platform_device(dev), pcie);
-> =20
-> +	cfg->priv =3D pp;
-> +
->  	return devm_add_action_or_reset(dev, qcom_pci_free_msi, pp);
->  }
-
-[Severity: Low]
-This isn't a bug, but cfg->priv =3D pp duplicates
-platform_set_drvdata(to_platform_device(dev), pcie) on the line above.
-Retrieving pcie via dev_get_drvdata(dev) in qcom_pcie_fw_reset_root_port()
-would match qcom_pcie_reset_root_port() and qcom_pcie_shutdown() and avoid
-storing the pointer in two places.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-pcie-contr=
-oller-reset-v3-0-1c9217745e70@oss.qualcomm.com?part=3D1
