@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672948;
-	b=oo0CwiHhh4M31OxJZU/qxgBcNPomegfhwx5rg7dPUh+0detIeZXpGdppoD6YoyJAHAc/
-	 iEhZVsurgf1GHGxU2u9FM02xMAPzrthYyBskrjH/4V8NkU78egDa8TAOKfwa35mVZrBf9
-	 UODWU7nuilgCkKNHSs/vdPcIe+KeGqu9K3LMRp1W6T6nkVvqs2E81KCGvwn40LD/BT0H/
-	 2rzvqaUWUAcwZHGd3zffl/jWypQXS25fGu2Qpms880S+AVYT/uPX1tYxPrB9zoKMGgWhj
-	 fK5v+I68NdyPpTQ3vMWaHctJp48hNVuzVv0IYt+FZy/IXAywGXmHF/gb3r3XXUVvsmw==
+	t=1796673072;
+	b=Y2LBrk90MuTKopE0HJYGRJEQZG0L5CNm2K6HzgCQWBlsZe4Z0IAu5INUH0PHB4HgzMUt
+	 iYLpiU7/HUm9lqe4i5RXY3SZ4hkHEwwl1hSTlMb57vW/sWJvyX15aWJXhmLZAmYw/JFqj
+	 TN3JkiaMcKiL1c42wUMlFGBt5mMhvRjrVqIRanEcaLjjRTpYHqKbGWLSB0PIrVQtkpAtM
+	 rHo9GpZcBp2AGKzBZe2wL73jKJWmxwg7x0JsAf53prTn6ye1JOOEHhaJMLQ14NkrFjvTO
+	 LAABOq1IDyMTOWSvJWDf8CoMgSCRuwps8+HYiYURw4E4RYfmBypimb9Nao1ca0g9+TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672948;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673072;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XUAnYAHVOrsQ4HE4MyRHOQC2nkuVmwwV7Vu3KqCVrUk=;
-	b=As1V2ZVBZWu5ZT8WFOLyGWb0X1Bw5wGeqZqlxZrYTJUHoFmXFLhwfpJhStOcrpOh6FAH
-	 oPxtGxjD0qVbHXSsoqtIkgzWTIyGDBCK5uDjAMZ9IR5htgXCRYNWJ7ndpGouazcQNQYFP
-	 /evEOEFObIyRHykgbg5nHDJDTOkf+xXtMWxagFC+Fnf7T4keyLml8s7PmQCiqfS6Dq6WD
-	 1MO2Fk6rjIFUEUEufDniOCKC8UvjpX9g9HJ9MMKl3EHE4dy8xCniqupaD2dHdIH/nd12e
-	 xUxTdqZDCaf0uOIMU0LYzdBTye97YJQ0b2y9vNomZFXkcIADnNYM/UQGOnd7oNz57WA==
+	bh=+IoJGGDvs6cnBzeHtD2lPY/9zhFO8bCJkq0xmlSdH00=;
+	b=XgqzIlTskpv3gZud6a0LpcByT1ZK7gWAkEJcRrVxo0sbOoiL6MIC3u3HjReAWyqubbCW
+	 nerjfAsQ3Rwh997UPJeXvjARM/eEKcBtFoJEKMGixD9HyP0djnTT29ejrEOLLMJiF0aPR
+	 LHmSSIBAc7nreWpNiQ80oOZYh2DJOQXsIhAMP9vlq/Z1mbaC4h8p9dRVa8Do996avT5Qg
+	 HtEiwAGR/8rHEBLQsrC4K7yVjE+YgxQnGYAmN21+LrmslBiOsSRUzQxF1Sj4k2A7HVwwK
+	 d68NFdVnAg9nYsvCTXo8jrjJzqDQxgzCIgccDcsLh6XdPYA6AFueFkIY77VJWeTAzEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqSppkCR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy5eLw+y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209CB606A31C
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 19:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 781A3606A6A7;
+	Mon,  7 Dec 2026 19:51:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqSppkCR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C05B1F00A04;
-	Mon,  7 Dec 2026 19:49:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy5eLw+y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41CC91F00936;
+	Mon,  7 Dec 2026 19:51:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796672947;
-	bh=XUAnYAHVOrsQ4HE4MyRHOQC2nkuVmwwV7Vu3KqCVrUk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=AqSppkCRDZBR6A1lyUxNCeSsj9qy/QCqttJgodGjIvMcQEhQAt7izpYcBGYWsP0tV
-	 oFY20jaUBKWT7k5KdHtEQAm6N8MngPWUkar5nhN4S/pZHIGnbI1frlaNKLWC7b1P17
-	 RmnT5GEWYT5WE6SA/vg/Q+a2fwek7C1jAl6qywtHx9wUGfzb9LqP5fWiBA2Jm6Gpmh
-	 Ox/OQ2E0B3hMX45sMx7s/Mz++RCagbeZZOzXXgbVk/tpLoBrsZV/Lx/jHvOQ0QsLOw
-	 Pv+kmvZ8yRSvNi1dYgYQyb1Ura49e0V6h1uPzc7NpYyl+i0jlVUboi2IiqzscHBTb5
-	 EYnO41ur+J2zQ==
-Message-ID: <sashiko-outbox-254938@kernel.org>
+	s=k20260515; t=1796673072;
+	bh=+IoJGGDvs6cnBzeHtD2lPY/9zhFO8bCJkq0xmlSdH00=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oy5eLw+yCJeKH88wccoetQux+EBJwqJmT86Kv8RVBRlMJziWsK+9xYLIOQQCwPe/l
+	 K4dD1cINBbNkhvQ9XiOBRgE35i+zjFdHT3Xbp2vatSMy1lSGIsecVUp176UemmPUpG
+	 /ebib5Lo3Q5ZM5qu6qDfOBINNapni6BD3ILUmw9PF7Ohn1iAVk5r8GHYJkXqPdhOHw
+	 t4AepMh8X/MaBkqKK2Go+zNqSDkeiUeUfGd8T/l+VFGSzP3HUEuxlfr+DM5DKxLvM5
+	 gjmu9n1za0YaM/fows7D0+ZoMmEYmHRmFTkL872vhMR+baEI3sV/5ZrYGISBB+3urs
+	 TXOdJ1YMApmgw==
+Message-ID: <sashiko-outbox-254941@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: keystone: Set ks_pcie->pci before requesting the
- error IRQ
+Subject: Re: [PATCH v7 07/34] gpu: nova-core: vgpu: reserve the 48-VM WPR2
+ heap
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-pci@vger.kernel.org
-In-Reply-To: <2294420F-67F0-421E-A24D-37076F25E66B@stu.pku.edu.cn>
-References: <2294420F-67F0-421E-A24D-37076F25E66B@stu.pku.edu.cn>
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <1a6a038e50554d25c0550c7ed07fe17d720c841b.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <1a6a038e50554d25c0550c7ed07fe17d720c841b.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:49:07 +0000
+Date: Mon, 07 Dec 2026 19:51:09 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,59 +63,44 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] PCI: keystone: devm_request_irq() runs before
-  pm_runtime_get_sync()
+- [Low] gpu: nova-core: bypass bindings alias in
+  LibosParams::vgpu_wpr_heap_size()
 --
 
-commit 2248f669603feb978c4fe00145a586b6921b8b04
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+commit 1ea9eb4843c0812d7d5a3d96fe9de527a8cc0fac
+Author: Zhi Wang <zhiw@nvidia.com>
 
-PCI: keystone: Set ks_pcie->pci before requesting the error IRQ
+gpu: nova-core: vgpu: reserve the 48-VM WPR2 heap
 
-This commit moves the ks_pcie->pci assignment in ks_pcie_probe() ahead of
-devm_request_irq() so that ks_pcie_err_irq_handler() does not dereference a
-NULL ks_pcie->pci pointer if the shared error IRQ fires during probe.
+This commit adds the 48-VM vGPU WPR2 heap size binding and selects it in
+LibosParams::vgpu_wpr_heap_size() when more than 32 VFs are configured,
+keeping the default size for 2 through 32 VFs.
 
-> diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/cont=
-roller/dwc/pci-keystone.c
-> index ebf341b45cd62..ce5bc9a4ff15d 100644
-> --- a/drivers/pci/controller/dwc/pci-keystone.c
-> +++ b/drivers/pci/controller/dwc/pci-keystone.c
-> @@ -1185,6 +1185,12 @@ static int ks_pcie_probe(struct platform_device *p=
-dev)
->  	if (irq < 0)
->  		return irq;
+> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
+fw.rs
+> index 39cbb740b8af4..fa2600b0ebeb8 100644
+> --- a/drivers/gpu/nova-core/gsp/fw.rs
+> +++ b/drivers/gpu/nova-core/gsp/fw.rs
+> @@ -145,8 +145,11 @@ pub(crate) fn from_chipset(chipset: Chipset) -> &'st=
+atic LibosParams {
+>      }
 > =20
-> +	/*
-> +	 * The error IRQ is shared, so the handler can run as soon as it is
-> +	 * registered and it dereferences ks_pcie->pci unconditionally.
-> +	 */
-> +	ks_pcie->pci =3D pci;
-> +
->  	ret =3D devm_request_irq(dev, irq, ks_pcie_err_irq_handler, IRQF_SHARED,
->  			       "ks-pcie-error-irq", ks_pcie);
->  	if (ret < 0) {
+>      /// Returns the WPR heap size to reserve when vGPU is enabled.
+> -    pub(crate) fn vgpu_wpr_heap_size() -> u64 {
+> -        u64::from(bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT)
+> +    pub(crate) fn vgpu_wpr_heap_size(total_vfs: u16) -> u64 {
+> +        u64::from(match total_vfs {
+> +            2..=3D32 =3D> bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT,
+> +            _ =3D> r000_00::GSP_FW_HEAP_SIZE_VGPU_48VMS,
+> +        })
+>      }
 
-[Severity: Medium]
-Can ks_pcie_err_irq_handler() still access unclocked PCIe registers here
-because devm_request_irq() runs before pm_runtime_get_sync()?
-
-Right after reading ks_pcie->pci->dev, ks_pcie_handle_error_irq() reads
-ERR_IRQ_STATUS via ks_pcie_app_readl().  On Keystone 2 (ti,keystone-pcie),
-keystone_pm_domain only prepares the PSC clock at device add time and
-enables it in pm_clk_runtime_resume() during pm_runtime_get_sync().
-
-If devm_phy_optional_get() returns -EPROBE_DEFER with CONFIG_DEBUG_SHIRQ
-enabled, devres teardown runs __free_irq(), which invokes the handler while
-the PSC module is still disabled and can cause a bus abort or hang.
-
-Moving devm_request_irq() after pm_runtime_get_sync(), for instance right
-before ks_pcie_enable_error_irq(), would fix both the NULL pointer
-dereference and the unclocked MMIO access.
-
-The commit message also states that the handler only reads pci->dev, which
-overlooks the ERR_IRQ_STATUS register read.
+[Severity: Low]
+Should this use bindings::GSP_FW_HEAP_SIZE_VGPU_48VMS instead of referencing
+r000_00 directly?  gsp/fw.rs aliases r000_00 as bindings so that firmware
+version updates only need to change that single import, and the arm right
+above uses bindings::GSP_FW_HEAP_SIZE_VGPU_DEFAULT.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2294420F-67F0-421E-=
-A24D-37076F25E66B@stu.pku.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D7
