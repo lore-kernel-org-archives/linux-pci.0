@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645255;
-	b=Nf5Nlz8a+YVYif9Vxsmi5zHWTQmN9FqrAkA3EivXGk9RGyMChv5H7YMYYgzBKjAWOxjI
-	 fQuxpOgM/yQvAFxW9HMGMnblKeVMm5exO+RWAXfx33JLeO03OqCRod1ivSM5+ChY/AMfw
-	 6YEGYOkCHM5AlvMqLmIctmVkmOpND1fE5MjOqRVx1QFgehT+6MTeTZxhFbQolK41b6UHl
-	 8SolpKXB9i4NEA/ZY62frsQMDQy3cFICe0DwdvhdlfGqb+ujIBs0kakMTRt2/bwL3PBD9
-	 Qe2gpeoCJoIUPfxy7EONS/PBoBU6oVwyB00E9T16GmxU6HnNz794ZS7qn2JRxn5aOWA==
+	t=1796645555;
+	b=1Fmi3Ah5shpzODafJzNtsAu0EKZSNoTSP+BwB+dNzerGAh9d+TBXiCQVzLWY1rQWORcC
+	 BQIxOcXsnRBdGb77/KNucZ3hQTc8xHhWBtn8aJnZ7NBS+y8jgen66PrT9UHRETSe7hi1Q
+	 b9cVW7Cr9lTuoE3qZblI+IdQTuouLzUjlr8HEJ74pxtDR0pCISx+D5L+7Cu6r52ELq29U
+	 rwO6oxe1LiFGut7K/vf9rd7IgfOfF7IL2nd8X47YqHKRmkezEpgsLb7Ma/wlZV3CaomzV
+	 x1AEtizPN/owfNlTbC2NSExRI/kyK00M24MgoGsfsGYbyh/GJU9Vpo0ZWi3q4JNGOAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645555;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=bFe6daseyG7Il94TBcnyz4i14Wv2e7T1HsCYifefU+w=;
-	b=ozXZXtD7w9WmVX8NlFdYnYOEZGjaD0h2/XzE3pCIKCfI/YRI/8Vbyn0oBwBZc0hcTobC
-	 33j6woF/MjEUFfP6yCU3TqwoHyt+fSplNWAIHA/UjLQFE7S9m6CynEpKrojury3VeUI/z
-	 NoTIAFyd2KnvQXW/gTQDTivtZDo+ey+Jadu3LwFDT1tFpTtivXYM1EIuv54FCY5Hn/pv7
-	 RlUZVmGCEoRqiX5oxB1xADHzSv+Vc90UHLlDFrvmE2futq4A/CfvjoCCMIX1FAvBzrech
-	 LvPKj7k+3XKl23vNxZvWZriQJC1taq+TgTuG3+69ZBTYhQ1IS9iE8J2R1gjJbdoxSVQ==
+	bh=arouqxuJfzBqhUkuumzxFEp5KiAsvqxAQi8krCfVO4k=;
+	b=Xu7ioJsxoZ2HlnkDri384bhzpRvEn4jffKXtbNiSXLHGhGUZder3O3DccZ/uPmfudd1f
+	 h92yruqXVMnNjWhwrW1VNMZbhxdmEsuDt/SABRsQY5Fvzc3zza96HMZ4L7wkf8MUCl2Tc
+	 00XoexP+LR+tWMNKmPWzhjTWpiJspjEmTcisSv8VzL+xy3PLIWuTQjlAJgvrDrCewWgwE
+	 ue5bySR8DfLXHQaLYczwgvXA4A+wlpq6jK/ngG1d+qZ/nl/aklR6T7HtVUZC9C/r2YrFq
+	 eFvk8TR4eAqP/3SV2Qo+pemLttLddy1Ht7GHDWOEZkhDh1JgawZMwhYMK3Cfjw+dNVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRRvtJ6h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPzaQzA5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B76606A31F;
-	Mon,  7 Dec 2026 12:07:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C99E606A31D;
+	Mon,  7 Dec 2026 12:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRRvtJ6h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 951931F0093B;
-	Mon,  7 Dec 2026 12:07:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPzaQzA5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897681F00A07;
+	Mon,  7 Dec 2026 12:12:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796645255;
-	bh=bFe6daseyG7Il94TBcnyz4i14Wv2e7T1HsCYifefU+w=;
+	s=k20260515; t=1796645554;
+	bh=arouqxuJfzBqhUkuumzxFEp5KiAsvqxAQi8krCfVO4k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TRRvtJ6hVwmfHCMFpEND9ohn0t1ObALrkEG5W4P75fShaUk7iQ+r0q5wiQ0bj0BF5
-	 UWQSX1goCaChvwBNewGCJjAJzygFHubQ6sQKvAEiIi3qMZ7PgMLkPX3bPgSgNV7vmp
-	 N3pXBUDVJnv6eclUkGOmkNlTeG7RafoP4XzB3FcZUCI7lEBlSPCM8c5wdTVnzTPPGO
-	 +xFwOYXQtWMwNWlLga/xX1+8RaINYr9SfBkHj1C95XnKEg37C1rGg8r6wvVKiGebPE
-	 xNS9imvH3bqPjpYdCuIKTRf6wRwmOs/UUdynw1B2I1wzDc7ssBKOYXnL1qmCEQXa9e
-	 4w6TYp7T4zN6w==
-Date: Mon, 7 Dec 2026 17:37:27 +0530
+	b=EPzaQzA56kLNYsDRuWLAVGN9T6DdPhI1mZUJ9PaStEDV8hkKv2CF7G5t+E1yJmCLF
+	 6znMD6QXJuk9C6rmwmLVm+hk2rX8IHdvGN/wMHQFK2/BqEt6EHHyuhFn/o2f52NZxH
+	 eOljzIXJfn53fljLv+5VRKLe6N9X4qDBfh+Vx4c+Xnue+JS/awZeP7v2Sta7ZT8wN/
+	 pVkZ2oOWZov1XGma/J87Dh3DNkpXXHpb9fuGdX4pwtCxJcErhZYFxprTYFfDjTLiRT
+	 gF8EhsYOKkJU3uWuB/wykYCLEMD+pAFFSNeO8B1r+nlWPZ4XkTT4i5WhKZ0We4rt82
+	 d65ccg7+IScyQ==
+Date: Mon, 7 Dec 2026 17:42:22 +0530
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: HyeongJun An <sammiee5311@gmail.com>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
-	Slark Xiao <slark_xiao@163.com>, mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
-	linux-pci@vger.kernel.org
-Subject: Re: bus: mhi: host: pci_generic: DW5930e does not come back from
- D3cold on a Latitude 9420
-Message-ID: <axafv71RtE4Yt4Aq@debian>
-References: <20261106141605.2918662-1-sammiee5311@gmail.com>
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Niklas Cassel <cassel@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, mhi@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-phy@lists.infradead.org, Anvita T <anvita.t@oss.qualcomm.com>
+Subject: Re: [PATCH 00/11] PCI: qcom-ep: Add Nord PCIe Endpoint controller
+ support
+Message-ID: <axaiLjFR6a3bMrTo@debian>
+References: <20261122-nord_ep-v1-0-6d8839ffa9aa@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,88 +69,55 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261106141605.2918662-1-sammiee5311@gmail.com>
+In-Reply-To: <20261122-nord_ep-v1-0-6d8839ffa9aa@oss.qualcomm.com>
 
-Hi,
-
-On Fri, Nov 06, 2026 at 11:16:05PM +0900, HyeongJun An wrote:
-> Hello Mani,
+On Sun, Nov 22, 2026 at 08:26:13AM +0530, Krishna Chaitanya Chundru wrote:
+> The Qualcomm Nord platform has four PCIe controllers (A/B/C/D) that can
+> operate either as root complex or as endpoint. The root-complex support
+> was added earlier; this series enables endpoint mode on top of it.
 > 
-> On a Dell Latitude 9420, the Foxconn DW5930e (105b:e0b0, firmware
-> T99W175.F0.1.0.0.9.DF.015) fails every runtime resume from D3cold. I
-> would like to ask which way you want it fixed before I send anything.
+> Bringing up endpoint mode touches several subsystems, so the series is
+> arranged as a set of generic, independently-useful changes followed by
+> the Nord-specific enablement:
 > 
-> The modem sits under root port 00:1c.4. The modem's _PR0 and _PR3 and
-> the root port's _PR0 all use the same ACPI power resource
-> (\_SB.PC00.RP05.PXP_). When the modem runtime suspends, it goes to
-> D3cold. On 7.4-rc1 the first resume after boot gives this, and the
-> modem is gone until reboot:
+> Generic (useful to any platform, can be reviewed/applied on their own):
+> - PCI: epf-mhi: Pass the actual number of MSI vectors to pci_epc_set_msi()
+>      Fix a pre-existing double-encoding of the MSI count; a prerequisite
+>      for the MSI-X patch below to request the correct vector count.
+> - PCI: qcom-ep: Add MSI-X support
+>      Advertise an MSI-X-capable epc_features variant and route
+>      PCI_IRQ_MSIX in ->raise_irq(). No change for existing SoCs.
+> - PCI: dwc: Preserve glue-provided eDMA HDMA channel separation
+>      dw_pcie_edma_init_data() hardcoded the HDMA channel register
+>      separation (ch_space_sz) to 256 bytes, overwriting anything a glue
+>      driver programmed. Only apply the default when it is unset, so a
+>      glue driver can describe hardware that spaces the per-channel
+>      register blocks further apart. Builds on the recently merged
+>      Channel Separation support.
+> - PCI: epf-mhi: Add MSI-X support
+>      Let the MHI endpoint function raise MSI-X when the controller
+>      supports it, using a dedicated MSI-X BAR from an optional "msix"
+>      region. Falls back to MSI otherwise.
+> - phy: qcom: qmp-pcie: Add PCIe endpoint mode support
+>      Add a .set_mode() hook and an optional per-config EP-mode table
+>      delta, applied as a second pass over the PLL/TXRXZ/PCS blocks when
+>      the PHY is put into endpoint mode before power-on.
 > 
-> [   24.704019] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
-> [   24.706039] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
-> [   24.706667] mhi mhi0: Resuming from non M3 state (SYS ERROR)
-> [   24.707418] mhi-pci-generic 0000:a5:00.0: failed to resume device: -22
-> [   24.707731] mhi-pci-generic 0000:a5:00.0: device recovery started
-> [   24.728030] mhi-pci-generic 0000:a5:00.0: Unable to change power state from D3cold to D0, device inaccessible
-
-'Unable to change power state from D3cold to D0, device inaccessible' log gives
-you the indication that the device is dead. So MHI can't do much here and
-even the recovery won't bring back the device if the power to the device was
-truly lost.
-
-> [   24.730020] mhi-pci-generic 0000:a5:00.0: reset
-> [   26.742093] pcieport 0000:00:1c.4: unlocked secondary bus reset via: pci_reset_bus_function+0x1a9/0x1d0
-> [   26.885444] mhi mhi0: Requested to power ON
-> [   26.885794] mhi mhi0: Power on setup success
-> [   47.157078] mhi-pci-generic 0000:a5:00.0: failed to power up MHI controller
+> Nord-specific enablement:
+>   - dt-bindings: PCI: qcom-ep: Add Nord PCIe Endpoint
+>   - PCI: qcom-ep: Add Nord PCIe Endpoint controller support
+>     (HDMA, NO_SNOOP override, MHI RAM parity-check disable, MSI-X, and
+>      the 4K HDMA channel separation via edma.ch_space_sz)
+>   - PCI: epf-mhi: Add Nord endpoint support
+>   - bus: mhi: host: pci_generic: Add support for Qualcomm Nord
+>     (lets a Linux host enumerate and drive the Nord endpoint over MHI)
+>   - phy: qcom: qmp-pcie: Add Nord endpoint mode init sequences
+>   - arm64: dts: qcom: nord: Add PCIe endpoint nodes (disabled by default)
 > 
-> On 7.3-rc7, Ubuntu's 7.0 and a mainline 6.15.11, the reset brings it
-> back to mission mode instead. The mhi_pci_status_cb() then calls
-> pm_runtime_allow(), the modem runtime suspends to D3cold again, and the
-> same failure repeats every 58 seconds (7.3-rc7) or 79 seconds (7.0,
-> 6.15.11). After 3 to 20 rounds the reset fails with "Failed to reset
-> MHI due to syserr state" and the modem is gone. On 7.0, and in the
-> first rounds on 6.15.11, the resume fails with "Did not enter M0
-> state, MHI state: M3, PM state: M3->M0" and -5 instead of -22. These
-> kernels also log DMAR write faults from a5:00.0 in every round. 7.4-rc1
-> logged none.
-> 
-> Setting d3cold_allowed=0 on the modem from boot stops all of this.
-> There are no errors, runtime suspend to D3hot works, and s2idle works.
-> But then 00:1c.4 stays in D0, and the PCH never reaches S0ix (SLP_S0
-> residency 0, SPB not power gated). So disabling D3cold looks like the
-> wrong fix on this machine.
-> 
+> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 
-MHI driver handles the D3Cold to D0 transition well if the device is back during
-resume. But it looks like the device is not fully back again.
-
-> Is this modem expected to resume from D3cold with M3 -> M0 at all?
-
-Yes, most of the platforms do retain power during suspend (especially during
-runtime suspend).
-
-> If
-> not, should the driver treat a resume from D3cold as a cold start
-> instead of going through the recovery?
-
-The sequence is, the driver attempts M3->M0 transition (most common flow) and if
-it fails then it assumes that the power was lost and it tries recovery.
-
-> Or does this look like a
-> platform problem with how PXP_ is turned back on, in which case I will
-> take it to the PCI and ACPI side.
-> 
-
-I guess the issue is in the PCI/ACPI layer. I asked LLM to do a visual bisect
-and it spotted below commits which could be the culprit:
-
-2f4ddf2bd1ba ACPI: scan: Stop calling acpi_bus_init_power() early
-5636eebb7bb1 ACPI: PM: Drop parent state update from acpi_device_get_power()
-
-Try reverting them separately and see if it helps. If not, then I'd suggest
-running git bisect to find the real culprit. In any case, please keep me in loop
-as I'm curious to know what breaks the power sequencing during suspend.
+This series is clearly not v1. Please revision the changes properly and add
+changelogs.
 
 - Mani
 
