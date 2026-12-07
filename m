@@ -1,101 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796632149;
-	b=15Yznx98D6A1pDGQA/7Ut5iVRpM9AE5a6jjN075oQEEx5ZEQDOw1NYQoUQt3vExmsvYz
-	 p+ZNnayix6PI4KdTKEZF0h3b0mnaeG/bJ6rxLRuryTcZV0dXuOExltseBiz42A6G7IqY8
-	 aax8rWggh9T81Y5S18cPs7rDCWF6sIDXtIiKY1Te7TuisCSWXWyfYjF+u8Q81JNy0D/g/
-	 jEWrnR3ZpptpxO/LifXeordyyyLdElMKYAnOAF2pqMFK5ayBz5oja3TmfnrsxJiwnvPIg
-	 LW+H3XdX4mxakHLEIwBPbaASM7f/ZyRRCNPJiMubXKxeqpV1pbxvwqFhGgJxiRZgNnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632149;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6hD5uaFEeczh8A6HPr0TAtExBc8vf0BdEstVzXxZLHs=;
-	b=Udb4SvHCYdJigSElN/RUGCFkVFea4WKSF5Cw7Id8VyKofa24G8EXi8Fv5lHfljoZon9Y
-	 Z6N/WD3jc9Rz9Mb1SKH1D5FEKh21BgBzxgL2lBre/Jd7cue1ZTCHWTCGRH0w+WHgawfXN
-	 L8Ykbgys4Xwdn8lNyi2KFA2s5NulpGhMUGZzJk/8BXgiFNbScrrz0Apc61YdNBEWEDkPD
-	 k/akFwiP8YXDRy8+ZSB6PRjqHt131OvzIAK7I1G5+YxMueRQVHB0ySVIXdzbWtfJvHOdz
-	 03nWhT6QydxHo7HIpRVM/3E2CiQVU1yqJGOieO4qhKlv2hkj97sMveumkOFeZ5G3n8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PV5CvNmv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.15
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011015.outbound.protection.outlook.com [52.101.57.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796632212;
+	b=sistm373Of01lwo9+ryby51RrUqGcPD5Z+JMbOUUYjCaDISntU8OoJEXfgthqw+6YIoe
+	 5mOL68un7CQD4o1zuWgP8x/n0fu3bpGrSww+WJ/WwRMT/x/EL8Lz8RDo5vzWrul3K1hgU
+	 rzhUptpNjtRKOauSRl9e3sP8lt1CGD1ZF2BHq9ZLGGNUug81Et/hkqILA6gsnrE/p2UEm
+	 eYMml9KobBDNSzy666yzDc1Bx32UZubW9aOGrTuPQSmJnciN25gCLE2E7WFQotHXYisfp
+	 K5W0RB9O+JBRk+Y96rDyp/PNwWvVsSkuUW6ZZ7lPXb+/Jh3BJ5EbzPGD2vX9L9Woz4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632212;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=FBmCDBPraveOTqDK4uRYaPQH6vdvji+Znq4jAU6Snew=;
+	b=qJ4aj5pXap6lgTXKaithGk2QnXLQcXXCzLtntVV8PEaIbYz2F7a1OCT/LDvthHyfio5c
+	 +xlVz4ChkPgYjNPst+RmukB3MoAs13FAfPMCfTbS/26Otj/nBo1p+ynWv40qtAOgjkj7L
+	 c8/ca7ut+Oh+ZIUde1OtNvq/BxbLhVCrcTzOPSEZxji4GD0c6nH712ce1CR07QnZ05pTJ
+	 s9cmq3C6XWMVM387MuZnedvUxBUMOPXwYkYr/MOp50B71k0XnrnwLSGq4fC9OjTBdlg8R
+	 m8aj82OOsG0b5wECeCyDYmtQ18gbsYDEJmOxSKbYity3MN1xomW1l/cMKDrmf/QVI0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="fIORYa/J";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EA6606A334;
-	Mon,  7 Dec 2026 08:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0EA6606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2DB606A324;
+	Mon,  7 Dec 2026 08:30:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E2DB606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PV5CvNmv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vlxegdighuSuFA1HXs+omenVVo6azgA4OMRHa54xfdNcVLURaPMmTSYVBfvBYGF8bQtL3I40ZGt6gIdCikteNVa0xf0enESHnbvEW90u+dd6zRX8Y5kGXu1i4i3SxwIP3Wnj7/FOG3pu5qS5mnEaw1WGvOvchM2mFrz87Y38oITq00mJYD0BAh3g6Hb7BMU1OqmI9ExGaCsb81vvRwIIQXXYl0OCBlniElxzr4QLFks7wHAp0MYv5j8gtpP5JvANsqJ66nc/yJsBsCtKqCubhRHbLBwvef6pgFmlHAAYvvWH8ZxxEcv6sfBOekD1xnH8IFl0tJ3nCB4TX3mlbLwA/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6hD5uaFEeczh8A6HPr0TAtExBc8vf0BdEstVzXxZLHs=;
- b=GvjEewKX2GSyDXbYKZaIUVxfl0xEPzUZD6hWSQrs7Sff4rsnlJWPMwQPO+R2I0Zj0sfK44VdVHTRT6HyjM6Nr2QI+iyaZX9OXQX3YV3344Z0XudZcJCn53bwcO+//5WibhB53MytoH4yFXnmoweD3BF3E8wev9F77OMvgocJFJK7Qny0315AzmMRi4nyQJ2GgUvt/2QKbGddFVqUI4p5QE0eO8UuXK4+iEWcHKLA70k8quSkL2NoEL1IjMACNe+kfrsH00Spg4oLrLZfkcUnHBjIGUf6axmiGxncJozbVMyJIocI+p3T4bb9hR+77i7NYya/ghlU+SrWsz0kVwIP1Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6hD5uaFEeczh8A6HPr0TAtExBc8vf0BdEstVzXxZLHs=;
- b=PV5CvNmvu4+XZIuNXOc5a/Bg37A+Ob3VoLn7zyPO2OJmtmeH2b2hY7sROpQBsL7BpUBqJzOH24Sta47Gbsv81z+EogUavVOjckquFvb0oLHgXYsNna0DDZL7rEG4rMyYpHZdJcKckR63sMWjLd+rSgtDB+UYsfdPoTolND0ezLU=
-Received: from BL0PR05CA0007.namprd05.prod.outlook.com (2603:10b6:208:91::17)
- by DSWPR12MB999129.namprd12.prod.outlook.com (2603:10b6:8:36d::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 08:29:02 +0000
-Received: from LV8PEPF00000065.namprd03.prod.outlook.com
- (2603:10b6:208:91:cafe::21) by BL0PR05CA0007.outlook.office365.com
- (2603:10b6:208:91::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 7
- Dec 2026 08:29:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- LV8PEPF00000065.mail.protection.outlook.com (10.167.248.37) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 08:29:01 +0000
-Received: from yifan.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 02:28:59 -0600
-From: Yifan Zhang <yifan1.zhang@amd.com>
-To: <bhelgaas@google.com>, <Alexander.Deucher@amd.com>
-CC: <amd-gfx@lists.freedesktop.org>, <linux-pci@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Yifan Zhang <yifan1.zhang@amd.com>, "Alex
- Deucher" <alexander.deucher@amd.com>
-Subject: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch upstream port
-Date: Mon, 7 Dec 2026 16:28:44 +0800
-Message-ID: <20261207082844.3937459-1-yifan1.zhang@amd.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fIORYa/J
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770EFm1501004;
+	Mon, 7 Dec 2026 08:29:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=FBmCDB
+	PraveOTqDK4uRYaPQH6vdvji+Znq4jAU6Snew=; b=fIORYa/JlgyoUhvVb8NmPZ
+	iVbVItlnvS4tTwBTalh6jBe+IuWlpnlcPDDH97yoL8DAgCWodGeRvStFPLhoZP4b
+	sVnhyetW6/3lglqe2IqeXQr9PRCGnu2t/Vys0/WVEnravUubdrlWgLsFFdF36S/9
+	+uSfq0p9iJoXkOi+49oahsRcPFur7h+TbmgbkoX6PWWvjHawX2AQm0KsQt9Nc34Y
+	rgJ5BwkeLCuvWbzOFJBX4sY+Z8WxxHAREdCjsjr2wLL9fB7jtxmNc6Txy+rk8wuY
+	yCNUSqzR1E6wS8L1G8iCnHlfgkzye25F+FVB4PrmC8LWWLOHU56ol3FVI5hSTMiQ
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3qt04-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:29:01 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nadv1397537;
+	Mon, 7 Dec 2026 08:29:00 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavmdhq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:29:00 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78S6km7013076
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 08:28:06 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D32295805E;
+	Mon,  7 Dec 2026 08:28:58 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B34AC58052;
+	Mon,  7 Dec 2026 08:28:49 +0000 (GMT)
+Received: from [9.123.0.66] (unknown [9.123.0.66])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 08:28:49 +0000 (GMT)
+Message-ID: <fb1f5860-478f-40ee-a086-a3db7706b2d9@linux.ibm.com>
+Date: Mon, 7 Dec 2026 13:58:48 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,121 +86,408 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF00000065:EE_|DSWPR12MB999129:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8b961608-4a32-4b43-a14f-08df543c25ba
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|10067099003|56012099006|261022105027099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	2owCR2q5jkIGUvp51I5L/t2vGSUJZsB5UKH8vLS1SCn3Lwk+p6wtHwaPZX8Ftm8OW2nr1c4mzVGo57tI2qHDACP3RlLVkurhk6AU/udj4zxKCO8eIj2SdL25EVtkXCA7osOLu/o+j6VmEtn/ih4iw+mMPs2XAbnPLgEC5inPVYLzvZgPcnKF3VoDlesLwgE/QkjIxsnSIasDcIhLDEggJnRsuhW0RkSKaNkdfcJd6FCsCKb24MqJTL7tRDGPH2tWNCos5meyXO6JyssxutOyCa9hh5K9bw+4Qscm1gsocFRtNXEPgS4llBbCjK6tH4+WkfyioUdMnw8hDTnrrea9qQjaHxktBUdsnm3mf0iCiK7oQLaRJ2Pc3B0ECdCiZIT0Ek8E5tQKuVlsthLwD/02aqiL/9OX125DK0jTZZqbAFBWjsYYEY7f+wIiDpDfd23X2GTN1W2x3ATuV/dubcJM2LkSx3+dHaINqHnlg+tMJ6Z6t8AS2eihbKtKjUBnEnRxMrGURI59dMwHHHBdkd72RxEbRLN4wZuKCSS7tN/Yo4LjYjQljwJhyl64qBDJ17gtMaWcIo9kQLG/msF9HakWKTOzPe+8miBbNJJjVHpea92db5SFcuxNHG+wdraeogUTKMKlwDOUEbPbTo8epunBQF98OZVkUFgfVLPw0lg2FEc70aYetrvSoa0lNa/ajJqMmoQ098lmGMo2C4/fqBYCMw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261022105027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	4xaf5E93ObQeHPwXelEfztl8zhCmMNEuL/t2uVwg2cYCq8LrfgV/jcsVzo9PDdbt4wgFUyN4ISkOAJ7xjYVy0tyvo6gRKgACRF3rhdrVNCd05sSBi4yWGz8Qxk53mvwZQuOl177RtPCqF3Xxs3ZZAdEY47Jjx2pvdvk8gpG+/zg48IVXKQDE4uDdrmFDeT4ZvkK0DuCQOhplLUCsBDdzcBd9k+gUoQK56KrSqFdoivmTVgcK9iN0AkifahcnOcWz8SxYdHkK3hjDkiMUqRn4fll29GszTZeQfCxKJZVtAlBy1tuNuLtnQu76LBWeFyN8/mSZhHQw62aUmi+PcINFY+ixmvQqVrebtIeOgeg8N2m8u8fxjwa0XLh6b0oRQ/8aO88SyLMdO8Gl+civf+wkj32BCq4ypn1R3ptvvsMqMzp7fkhsRzsDoohVyAI+3Vjn
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:29:01.7280
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b961608-4a32-4b43-a14f-08df543c25ba
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF00000065.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR12MB999129
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] PCI/MSI: Allow opt-in teardown of per-device MSI
+ domains
+To: Thomas Gleixner <tglx@kernel.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Bjorn Helgaas <bhelgaas@google.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin
+ <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, Radu Rendec <radu@rendec.net>,
+        sbhat@linux.ibm.com, harshpb@linux.ibm.com, gautam@linux.ibm.com,
+        Nam Cao <namcao@linutronix.de>, Nilay Shroff <nilay@linux.ibm.com>,
+        Vivian Wang <wangruikang@iscas.ac.cn>,
+        Shawn Lin <shawn.lin@rock-chips.com>,
+        "Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Farhan Ali <alifm@linux.ibm.com>,
+        Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
+        Yuanhe Shu <xiangzao@linux.alibaba.com>,
+        Vidya Sagar <vidyas@nvidia.com>, Hans Zhang <18255117159@163.com>,
+        Miles Krause <mileskrause5200@gmail.com>,
+        Randy Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
+        linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
+ <20261204164141.20530-5-nnmlinux@linux.ibm.com> <871p7tluey.ffs@fw13>
+Content-Language: en-US
+From: Narayana Murty N <nnmlinux@linux.ibm.com>
+In-Reply-To: <871p7tluey.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfXzFPUqquf84VP
+ Ryc7LtJygS0vWnRleaz57ELEa7AHRsYQgkpZ0CoQI6F7IwdMeX3Ra3m7Zh49+NYNISTt4hA7KlX
+ qZjEu5DxdYtHFM/Pi/55eeXs6YpXLMtrArVcc0/wDCZ7exLNiiuppysXX2qY3tkbaZ285vZkgYN
+ 4mraOEFb7ItfimoafS391ypcc1ST1815ToqhdH4eW3ho2/vuu9XJEkalYCGk7VSfgqb4xXnhXmO
+ k/R2vfA/CEE+L4Wy/m2vT4p/C7rrVLb1BAqVr9DzfNTByIS8nQkmMCP8oM+lGpLN3cvwn9KpyMX
+ RcvtVCBfOFV5NuHV8yaJtdJB/T9SK2XriVf34ij/MxKvDPm1N7Y2MTKetg1aMuMc/C6xjfvgte8
+ tleb9ivslnwkPKPxTRPqaSNQtiWQGQ+u0PhTJ82b48gTmYZ2FZ+9JbjBS56goKC5ndUJsjaQL5L
+ kRm1bj/e2KsFbGnR5ug==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX6AHXOZnkjL2O
+ J4i4TB3pcaRxr0yprNKmpC7iOrYMatngD5qYGR22EdoPMPmp6m6GYZMRIXBBqsDq0Vuy0pCPjm+
+ D0kM+mw1duXAdXAhW9TZsCOSBWE5B18=
+X-Proofpoint-GUID: yZkdJfjXuh-f4pkiBfF4_KlZIvjde7ad
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b166e4d cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VF89TBGp9xJ9QyARkd8A:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ZPPEnCSUoMChWJOBqw8WanxvuHP_rENZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
 
-The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
-fast enough when the link above the switch upstream port [1002:1478]
-exits L1.  The link enters L1 whenever that port is in D3hot and exits
-it for any traffic, so putting the port into D3hot can hang the system.
+Thanks Thomas and Bjorn Helgaas for the review and the suggested changes.
 
-Do not put the port into D3 at runtime.  It can still runtime suspend:
-the PCI core then saves its config space and sets up wakeup as usual,
-but leaves it in D0. System suspend is not affected due to different
-power sequence and still uses D3.
+On 07/12/26 7:32 AM, Thomas Gleixner wrote:
+> On Fri, Dec 04 2026 at 22:11, Narayana Murty N. wrote:
+>> diff --git a/drivers/pci/msi/api.c b/drivers/pci/msi/api.c
+>> index c18559b6272c..b042c92e1114 100644
+>> --- a/drivers/pci/msi/api.c
+>> +++ b/drivers/pci/msi/api.c
+>> @@ -56,6 +56,7 @@ void pci_disable_msi(struct pci_dev *dev)
+>>   	guard(msi_descs_lock)(&dev->dev);
+>>   	pci_msi_shutdown(dev);
+>>   	pci_free_msi_irqs(dev);
+>> +	pci_msi_teardown_device_domain(dev);
+> 
+> I don't see a real reason for doing this locked. If there would be
+> concurrency vs. device teardown, domain setup or interrupt
+> allocation/free, then the domain teardown is the least of your worries.
+> 
+> The other two functions require the lock as they access or call stuff
+> which has lockdep checks inside.
+> 
+> The check for the condition can be done lockless if done right and the
+> domain removal itself takes the lock. So keeping it held around the
+> whole thing is pointless.
+> 
+Agreed. The additional locked removal and flag-query helpers are 
+unnecessary. I'll keep the descriptor lock around interrupt shutdown and 
+IRQ cleanup, and use the existing msi_remove_device_irq_domain() 
+interface for the subsequent conditional domain removal.
+> Also this function wants to have a _cond_ in the name for clarity.
+> 
+Agreed. I'll rename it to pci_cond_remove_msi_device_domain().
 
-Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
----
- drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+>>   void pci_msi_teardown_msi_irqs(struct pci_dev *dev)
+>>   {
+>>   	struct irq_domain *domain;
+>> diff --git a/drivers/pci/msi/msi.c b/drivers/pci/msi/msi.c
+>> index 8a0133a6a286..0e0a977d0a20 100644
+>> --- a/drivers/pci/msi/msi.c
+>> +++ b/drivers/pci/msi/msi.c
+>> @@ -465,8 +465,10 @@ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
+>>   	for (;;) {
+>>   		if (affd) {
+>>   			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
+>> -			if (nvec < minvec)
+>> -				return -ENOSPC;
+>> +			if (nvec < minvec) {
+>> +				rc = -ENOSPC;
+>> +				break;
+>> +			}
+>>   		}
+>>   
+>>   		rc = msi_capability_init(dev, nvec, affd);
+>> @@ -474,12 +476,18 @@ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
+>>   			return nvec;
+>>   
+>>   		if (rc < 0)
+>> -			return rc;
+>> -		if (rc < minvec)
+>> -			return -ENOSPC;
+>> +			break;
+>> +		if (rc < minvec) {
+>> +			rc = -ENOSPC;
+>> +			break;
+>> +		}
+>>   		nvec = rc;
+>>   	}
+>> +
+>> +	scoped_guard (msi_descs_lock, &dev->dev)
+>> +		pci_msi_teardown_device_domain(dev);
+>> +	return rc;
+> 
+> So why not leaving all of this readable, split the function into the
+> pre-checks and the loop. Call the loop function after the prechecks and
+> react on the return value.
+>
+Agreed. I'll move the retry loops into separate MSI and MSI-X helpers, 
+following your suggestion. This will keep the prechecks and 
+terminal-failure cleanup separate while preserving the domain across 
+retry attempts.
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index b09f27f7846f..b83f8c077544 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, quirk_ryzen_xhci_d3hot);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, quirk_ryzen_xhci_d3hot);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, quirk_ryzen_xhci_d3hot);
- 
-+/*
-+ * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast
-+ * enough when the link above the switch upstream port [1002:1478] exits L1.
-+ * The link enters L1 whenever that port is in D3hot and exits it for any
-+ * traffic, so putting the port into D3hot can hang the system.
-+ *
-+ * Do not put the port into D3 at runtime.  It can still runtime suspend: the
-+ * PCI core then saves its config space and sets up wakeup as usual, but
-+ * leaves it in D0.  System suspend is not affected and still uses D3.
-+ *
-+ * The switch has the same device ID on all Navi cards, so the affected ones
-+ * are identified by the major and minor revision of the port, which are the
-+ * upper and lower nibble of the PCI Revision ID.
-+ */
-+#define AMD_NAVI_SWUS_REV_MAJOR		GENMASK(7, 4)
-+#define AMD_NAVI_SWUS_REV_MINOR		GENMASK(3, 0)
-+
-+static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev)
-+{
-+	u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
-+	u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
-+
-+	/* gfx v12 sw.us revision id 2.4 - 2.5 */
-+	return major == 2 && minor >= 4 && minor <= 5;
-+}
-+
-+/* Only log that the quirk applies, the suspend fixup below handles the flag */
-+static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
-+{
-+	if (!quirk_amd_gfx12_swus_match(pdev))
-+		return;
-+
-+	pci_info(pdev,
-+		 "Switch upstream port (rev %lu.%lu), disabling runtime D3\n",
-+		 FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
-+		 FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
-+}
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_no_d3);
-+
-+/*
-+ * pci_fixup_suspend runs before the PCI core selects the power state, for
-+ * runtime suspend as well as for system suspend.  Keep the port out of D3
-+ * only for the former.
-+ */
-+static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
-+{
-+	if (!quirk_amd_gfx12_swus_match(pdev))
-+		return;
-+
-+	if (pm_suspend_in_progress())
-+		pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
-+	else
-+		pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
-+}
-+DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
-+			  quirk_amd_gfx12_swus_suspend);
-+
- #ifdef CONFIG_X86_IO_APIC
- static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
- {
--- 
-2.53.0
+>> +	/* Remove the PCI device MSI domain on vector disable */
+>> +	MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN	= (1 << 11),
+> 
+> That flag is a misnomer and it has nothing to do with 'vector disable'
+> as the code tears it also down on allocation failures. Also there is
+> nothing PCI specific about this. The flag is generic and can be used as
+> a condition to signal this to device domain management code,
+> e.g. PCI/MSI.
+
+Agreed. MSI_FLAG_REMOVE_UNUSED_DOMAIN better describes the intended 
+lifecycle policy without making it PCI-specific.
+
+> 
+> As I said above there is no reason to retrieve this information from the
+> actual device domain. The same information is available via
+> 
+>         dev_get_msi_domain(&pdev->dev)->msi_parent_ops->required_flags
+> 
+> with a few sanity checks obviously. Similar to pci_msi_domain_supports().
+> 
+
+I'll use the parent domain's required_flags with the appropriate domain 
+checks, rather than inspecting the instantiated device domain.
+>> --- a/drivers/pci/msi/irqdomain.c
+>> +++ b/drivers/pci/msi/irqdomain.c
+>> @@ -19,6 +19,13 @@ int pci_msi_setup_msi_irqs(struct pci_dev *dev, int nvec, int type)
+>> 	 return pci_msi_legacy_setup_msi_irqs(dev, nvec, type);
+>>   }
+>>
+>> +void pci_msi_teardown_device_domain(struct pci_dev *dev)
+>> +{
+>> +	if (msi_device_domain_has_flag_locked(&dev->dev, MSI_DEFAULT_DOMAIN,
+>> +					      MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN))
+>> +		msi_remove_device_irq_domain_locked(&dev->dev, MSI_DEFAULT_DOMAIN);
+>> +}
+> 
+> You couldn't have found a more random place to stick this in? What has
+> this to do with setup/teardown of the interrupts? The domain functions
+> are further down, no?
+> 
+Agreed. I'll move the conditional removal helper alongside the PCI 
+device-domain management functions.
+> Something like the uncompiled below should just work.
+
+I'll use your proposed diff as the basis for v2, verify it against the 
+current tree, and validate the MSI/MSI-X retry, terminal-failure, and 
+domain teardown paths before posting the revision.
+
+Thanks for the review and the suggested implementation.
+
+Regards,
+Narayana.
+> 
+> Thanks,
+> 
+>          tglx
+> ---
+>   drivers/pci/msi/api.c       |   16 +++++---
+>   drivers/pci/msi/irqdomain.c |   11 +++++
+>   drivers/pci/msi/msi.c       |   87 ++++++++++++++++++++++++--------------------
+>   drivers/pci/msi/msi.h       |    1
+>   include/linux/msi.h         |    6 +++
+>   5 files changed, 77 insertions(+), 44 deletions(-)
+> 
+> --- a/drivers/pci/msi/api.c
+> +++ b/drivers/pci/msi/api.c
+> @@ -53,9 +53,11 @@ void pci_disable_msi(struct pci_dev *dev
+>   	if (!pci_msi_enabled() || !dev || !dev->msi_enabled)
+>   		return;
+>   
+> -	guard(msi_descs_lock)(&dev->dev);
+> -	pci_msi_shutdown(dev);
+> -	pci_free_msi_irqs(dev);
+> +	scoped_guard(msi_descs_lock, &dev->dev) {
+> +		pci_msi_shutdown(dev);
+> +		pci_free_msi_irqs(dev);
+> +	}
+> +	pci_cond_remove_msi_device_domain(dev);
+>   }
+>   EXPORT_SYMBOL(pci_disable_msi);
+>   
+> @@ -195,9 +197,11 @@ void pci_disable_msix(struct pci_dev *de
+>   	if (!pci_msi_enabled() || !dev || !dev->msix_enabled)
+>   		return;
+>   
+> -	guard(msi_descs_lock)(&dev->dev);
+> -	pci_msix_shutdown(dev);
+> -	pci_free_msi_irqs(dev);
+> +	scoped_guard(msi_descs_lock, &dev->dev) {
+> +		pci_msix_shutdown(dev);
+> +		pci_free_msi_irqs(dev);
+> +	}
+> +	pci_cond_remove_msi_device_domain(dev);
+>   }
+>   EXPORT_SYMBOL(pci_disable_msix);
+>   
+> --- a/drivers/pci/msi/irqdomain.c
+> +++ b/drivers/pci/msi/irqdomain.c
+> @@ -282,6 +282,17 @@ bool pci_setup_msix_device_domain(struct
+>   	return pci_create_device_domain(pdev, &pci_msix_template, hwsize);
+>   }
+>   
+> +void pci_cond_remove_msi_device_domain(struct pci_dev *pdev)
+> +{
+> +	struct irq_domain *domain = dev_get_msi_domain(&pdev->dev);
+> +
+> +	if (!domain || !irq_domain_is_msi_parent(domain))
+> +		return;
+> +
+> +	if (domain->msi_parent_ops->required_flags & MSI_FLAG_REMOVE_UNUSED_DOMAIN)
+> +		msi_remove_device_irq_domain(&pdev->dev, MSI_DEFAULT_DOMAIN);
+> +}
+> +
+>   /**
+>    * pci_msi_domain_supports - Check for support of a particular feature flag
+>    * @pdev:		The PCI device to operate on
+> --- a/drivers/pci/msi/msi.c
+> +++ b/drivers/pci/msi/msi.c
+> @@ -421,11 +421,30 @@ static int msi_capability_init(struct pc
+>   	return __msi_capability_init(dev, nvec, masks);
+>   }
+>   
+> +static int pci_do_enable_msi_range(struct pci_dev *dev, int minvec, int nvec,
+> +				   struct irq_affinity *affd)
+> +{
+> +	for (int rc; ; nvec = rc) {
+> +		if (affd) {
+> +			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
+> +			if (nvec < minvec)
+> +				return -ENOSPC;
+> +		}
+> +
+> +		rc = msi_capability_init(dev, nvec, affd);
+> +		if (rc == 0)
+> +			return nvec;
+> +		if (rc < 0)
+> +			return rc;
+> +		if (rc < minvec)
+> +			return -ENOSPC;
+> +	}
+> +}
+> +
+>   int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
+>   			   struct irq_affinity *affd)
+>   {
+> -	int nvec;
+> -	int rc;
+> +	int nvec, rc;
+>   
+>   	if (!pci_msi_supported(dev, minvec) || dev->current_state != PCI_D0)
+>   		return -EINVAL;
+> @@ -462,24 +481,10 @@ int __pci_enable_msi_range(struct pci_de
+>   	if (nvec > maxvec)
+>   		nvec = maxvec;
+>   
+> -	for (;;) {
+> -		if (affd) {
+> -			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
+> -			if (nvec < minvec)
+> -				return -ENOSPC;
+> -		}
+> -
+> -		rc = msi_capability_init(dev, nvec, affd);
+> -		if (rc == 0)
+> -			return nvec;
+> -
+> -		if (rc < 0)
+> -			return rc;
+> -		if (rc < minvec)
+> -			return -ENOSPC;
+> -
+> -		nvec = rc;
+> -	}
+> +	rc = pci_do_enable_msi_range(dev, minvec, nvec, affd);
+> +	if (rc < 0)
+> +		pci_cond_remove_msi_device_domain(dev);
+> +	return rc;
+>   }
+>   
+>   /**
+> @@ -799,6 +804,26 @@ static bool pci_msix_validate_entries(st
+>   	return true;
+>   }
+>   
+> +static int pci_do_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int minvec,
+> +				    int nvec, struct irq_affinity *affd)
+> +{
+> +	for (int rc; ; nvec = rc) {
+> +		if (affd) {
+> +			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
+> +			if (nvec < minvec)
+> +				return -ENOSPC;
+> +		}
+> +
+> +		rc = msix_capability_init(dev, entries, nvec, affd);
+> +		if (rc == 0)
+> +			return nvec;
+> +		if (rc < 0)
+> +			return rc;
+> +		if (rc < minvec)
+> +			return -ENOSPC;
+> +	}
+> +}
+> +
+>   int __pci_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int minvec,
+>   			    int maxvec, struct irq_affinity *affd, int flags)
+>   {
+> @@ -847,24 +872,10 @@ int __pci_enable_msix_range(struct pci_d
+>   	if (!pci_setup_msix_device_domain(dev, hwsize))
+>   		return -ENODEV;
+>   
+> -	for (;;) {
+> -		if (affd) {
+> -			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
+> -			if (nvec < minvec)
+> -				return -ENOSPC;
+> -		}
+> -
+> -		rc = msix_capability_init(dev, entries, nvec, affd);
+> -		if (rc == 0)
+> -			return nvec;
+> -
+> -		if (rc < 0)
+> -			return rc;
+> -		if (rc < minvec)
+> -			return -ENOSPC;
+> -
+> -		nvec = rc;
+> -	}
+> +	rc = pci_do_enable_msix_range(dev, entries, minvec, nvec, affd);
+> +	if (rc < 0)
+> +		pci_cond_remove_msi_device_domain(dev);
+> +	return rc;
+>   }
+>   
+>   void __pci_restore_msix_state(struct pci_dev *dev)
+> --- a/drivers/pci/msi/msi.h
+> +++ b/drivers/pci/msi/msi.h
+> @@ -117,6 +117,7 @@ enum support_mode {
+>   bool pci_msi_domain_supports(struct pci_dev *dev, unsigned int feature_mask, enum support_mode mode);
+>   bool pci_setup_msi_device_domain(struct pci_dev *pdev, unsigned int hwsize);
+>   bool pci_setup_msix_device_domain(struct pci_dev *pdev, unsigned int hwsize);
+> +void pci_cond_remove_msi_device_domain(struct pci_dev *dev);
+>   
+>   /* Legacy (!IRQDOMAIN) fallbacks */
+>   
+> --- a/include/linux/msi.h
+> +++ b/include/linux/msi.h
+> @@ -567,6 +567,12 @@ enum {
+>   	MSI_FLAG_PCI_MSI_MASK_PARENT	= (1 << 9),
+>   	/* Support for parent startup/shutdown */
+>   	MSI_FLAG_PCI_MSI_STARTUP_PARENT	= (1 << 10),
+> +	/*
+> +	 * Flag to signal that unused device domains should be removed. Not used
+> +	 * in the core code. The flag is set for code which manages device
+> +	 * domains, e.g. the PCI/MSI core.
+> +	 */
+> +	MSI_FLAG_REMOVE_UNUSED_DOMAIN	= (1 << 11),
+>   
+>   	/* Mask for the generic functionality */
+>   	MSI_GENERIC_FLAGS_MASK		= GENMASK(15, 0),
 
