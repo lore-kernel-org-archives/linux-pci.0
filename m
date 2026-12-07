@@ -1,55 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621901;
-	b=RexButR8Xje4FH31FTph5GFLYUszGDcdofFNosm2vzkjmLG4sxABU4sVNnn9tNg69WhN
-	 G6soJ/5nTG7/itxLxbfZpra/ydkozThaWbLQ2V5ZwgysxLS8DCd96pYTU8wfo2ZNmjzf1
-	 JGT12/Gnqo2I+hNBQw9IIFClQ25WcfbV5kxE1sVkN4+j5SZs3qTqSG8N8qYe+Bm9teBoH
-	 INaEv+j1qk7PJiyQtVz9kWv5Hn6UkbxyQluY9qjC1UMF0hGbr4+IB2cW77b6QmGUU15Q+
-	 pwj8bgdj9sQb3uCdL1lyKXpIS4soZx4qLOl4MZMUG+3IOvCH0yLV0l328XnHwhcfeAg==
+	t=1796622060;
+	b=HXRQirv+uM8MxVjq8Vlt7sNAhAye8d8xZ+BmMt5xicoDZq+8BOrM0Hz59FwmJWFcEpE7
+	 O9oLcQzBGNSJqF5sR50D5GxQ2+oHgb3w87sYyKy9sUV18A4W35HhixOsK2mu6a5SuCiJL
+	 UEvNd4Xt+1GTL6lf6uQ+AFTf2K5mgG947NyRDB3TaSlIzyj2PN1Nbk54T0Nlkm2PVgZhK
+	 LZfMDyQFGKl6OVaQisvYwcO/rVsS0ndJwGwd8eFWb+8avcYsMEB7W3bnmF0VuKTkxuNgS
+	 zay0PI4ZRhOVelH6jPq+xlOkGvRullU2PZ93ViknLVEursHLjiKcRcd/p+yxGpk5DTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621901;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=sZPoSBI/x00c+7cIMFrN/g/UseDVk2XEeQamCIni9w4=;
-	b=NgLQbKL5mwZVsT9jRnShCrSZ00Djkiok9s3l+hXbJ+uppW9KelbxwN7QN81uc2M7Y5Aw
-	 K8p8yp6pB2OOfsTN3ovZDdkit8GvyfYsOlRYfhA+31dE0arMdXreRcyiTODLHK3bJ65o+
-	 u/CG1kQGqt7AylDMmfrDneyUWeRms009XPSCiTnSIXKcvnrFJ2lVzWQToyKCuvxB2ZiYK
-	 2b6ZmUjuzwpZxebkB6GqaqGawH2evhRpuEWOyCnyo/J4wB/YopnES298H09MREz4TLCSS
-	 Cykrwy2CpK1CEdb8YbitETOcOBGxZ0l0I37NUS+6SDEbBpJrGYkbLLlxdK5iZUeRsHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622060;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cGgVSqP2hkXJA49bCgXSXHMhgMlp2mWZASIfJeGFbjY=;
+	b=pjQ/Q59tRHgyBxB2KqnHOxpTgtQvGEONaXcOE13LFT/T5YpoCeV7fRB8vUrgmeFI+c36
+	 jdsaky7FB6V9uw8lHQjP6e9OrTBhe+lRIpuDieh93hpuLw30/oSi4tM2V5GMxONCMnL9k
+	 hZix4CxC70CzaEokPLhoUzgT8jcX/Tl9sIwufHoVe6fBQ+Hw1SAUm7Jl+eIIK23vLbJBM
+	 PHcazc3w3enofaiRet+Qn8LRrEcGcjpkyRAk/kgkOCsVCcD0a0Yq6utAHi6zyijQiq3qs
+	 MNlw0LfdQlStBTVPhkhCH1Z5j/hZwVluWOJslmRixaNk0Ll7ag2d6H/lC4+ZTS/nQvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxlTp5oV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L8O0uuLV;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2AD606A31D
-	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 05:38:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7283C606A31D;
+	Mon,  7 Dec 2026 05:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7283C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxlTp5oV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08B381F0093B;
-	Mon,  7 Dec 2026 05:38:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621901;
-	bh=sZPoSBI/x00c+7cIMFrN/g/UseDVk2XEeQamCIni9w4=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=MxlTp5oVO7eamLqCkCH3MqUzZiOmkUe+y9COYuA5xzU7dU3iMr9F/nDR5irFOyxne
-	 J+s4CVEOBnL5r1jvvS2vuKRQ+UU2g/Ex60sv32fVsZHc0SgraE+JE35BUCjtvoyps8
-	 m+7EbLjJF2mwW86nocL34jLDAFcQ2Bgb8mADtd6/chEMPRKX/fWwIL1J2aSL4EBP/4
-	 LwTSuolmi5k2WmnxZ9fMJsZxb9xqQyGVgnlGvVY1ClPS93ArWl6hsSVeFOichMz6e2
-	 nVL00xYmVX0cDG0KhMrwtgWBRZv7+soCCX9uOSgKJVP6K+bVsLwF7cU3QAsOOjfhmQ
-	 OkE/gRj4CCaEA==
-Message-ID: <sashiko-outbox-253370@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/AER: Make pcie_aer_is_native() a static inline
- helper
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Riana Tauro" <riana.tauro@intel.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261207053236.250114-2-riana.tauro@intel.com>
-References: <20261207053236.250114-2-riana.tauro@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:38:20 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L8O0uuLV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796622060; x=1828158060;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cGgVSqP2hkXJA49bCgXSXHMhgMlp2mWZASIfJeGFbjY=;
+  b=L8O0uuLVOV7DuH0yBN1+h6ylWAM7N+t0b+beO+1/kX724QQx5sQIJO2u
+   Ggezkvbv4Sp9frxU0bVNYtM2rtZK3YJrVlXfR000f0oGoZNqlx7RwHHkf
+   0NAsaWLs8C5fPJK/yQUYxjPn3SlXehg5cCFbzp/SCcFMx8yrUpEsY4vJa
+   qTQR8SqA+O9CuQO7H82852UXO9e/y5U6nZvKrxIxIJRHQuIqeDRQzmDRt
+   HrFIlbg6Rh1RfkDibsTQF9mZD7nMDK02gZ5a6Mm+7pdj6BBrFmwX8WEej
+   TBYTjyYhmdou6b3kC25eNHGEfxSaV7rbOpzdNMRSX82+90lNDKWhUEPpt
+   A==;
+X-CSE-ConnectionGUID: 8GSDIN1+SjWytqAydyXyrA==
+X-CSE-MsgGUID: 8yAxUi2MTkSWnz12CWjyHw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5440144"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5440144"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 21:40:59 -0800
+X-CSE-ConnectionGUID: /oKcnM+yRIGub8Ap7V7t0A==
+X-CSE-MsgGUID: 9V0LEjUvS9O30xwudtS2zQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14723039"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa008.fm.intel.com with ESMTP; 06 Dec 2026 21:40:57 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 521A498; Mon, 07 Dec 2026 06:40:56 +0100 (CET)
+Date: Mon, 7 Dec 2026 06:40:56 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Ufuk Kazan <ufuk@kairaprime.com>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-usb@vger.kernel.org,
+	linux-pci@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [BUG] thunderbolt: Titan Ridge (8086:15ea) hard platform hang
+ under thunderbolt_net RX load; BIOS-enabled ASPM L1 + LTR survive
+ pcie_aspm=off
+Message-ID: <20261207054056.GG953667@black.igk.intel.com>
+References: <179646396933.3956466.15961095004833114090@kairaprime.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,32 +84,33 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179646396933.3956466.15961095004833114090@kairaprime.com>
 
-> Commit 49f776724e64 ("PCI/AER: Export pcie_aer_is_native()") exported
-> pcie_aer_is_native() to the "CXL" symbol namespace so that the CXL
-> driver could check whether the operating system owns AER.
->=20
-> After the rework in [1], the helper is a trivial wrapper around the
-> native_aer flag of the host bridge. There is now a use case outside of
-> CXL: Xe driver needs to check whether the OS owns AER before programming
-> the AER registers of a device directly [2].  Requiring such drivers to
-> import the CXL symbol namespace for a generic PCI check is not
-> appropriate.
->=20
-> As suggested by Lukas Wunner in [1], move the helper to <linux/aer.h> as a
-> static inline bool function so that any driver can use it without a
-> namespaced export.
->=20
-> [1] https://lore.kernel.org/r/6a21637111397810d75679d1ca597766f3bf5605.17=
-90531238.git.lukas@wunner.de/
-> [2] https://lore.kernel.org/intel-xe/20261203174452.1398280-5-soham.purka=
-it@intel.com/
->=20
-> Suggested-by: Lukas Wunner <lukas@wunner.de>
-> Signed-off-by: Riana Tauro <riana.tauro@intel.com>
+Hi,
 
-Sashiko has reviewed this patch and found no issues.
+On Sat, Dec 05, 2026 at 10:46:09AM +0100, Ufuk Kazan wrote:
+> Hi,
+> 
+> I am reporting a reproducible hard hang on HP ZBook Fury 15 G7 laptops
+> with the Intel JHL7540 Titan Ridge controller when receiving bulk traffic
+> over thunderbolt_net, together with a workaround that fixes it completely.
+> 
+> Hardware / software
+> - 2x HP ZBook Fury 15 G7 (BIOS S92 01.25.00), JHL7540 Titan Ridge 4C
+>   (8086:15ea/15eb/15ec), NVM 62.0.1.2.1 (latest available from HP).
+>   Both units behave the same.
+> - Peer: Dell XPS 15 9520 (integrated TB4). Topology:
+>   ZBook-A <-> XPS <-> ZBook-B, point-to-point thunderbolt_net links.
+> - Cables: certified USB4 40 Gbps, 0.5 m (also swapped, no change).
+> - Kernels: 7.0.14 (Proxmox VE) and 7.0.0 (Ubuntu); thunderbolt_net with
+>   MTU 1500 and 65520.
+> - Command line on the ZBooks: pcie_aspm=off pcie_port_pm=off
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207053236.2501=
-14-2-riana.tauro@intel.com?part=3D1
+Please drop all these from the command line first and then try again.
+pcie_aspm=off effectively disables your hosts native PCIe support
+completely.
+
+You can keep thunderbolt.dyndbg=+p, drop the rest.
