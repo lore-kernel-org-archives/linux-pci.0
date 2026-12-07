@@ -1,20 +1,21 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.36
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796636768;
-	b=28Kkjj3fZBpM0zfhPNeciikwKr/cd1aY/NB9HmbsvolzLBmECaKxQGoMBh1AmwNI34q4
-	 A+FXQJL5GRHtw34ZxKpODSOosHYLYCXd6PPeI3YLCy6rH6t1BmzDmtlofQdSHpVurwxgw
-	 PNgRPpQYA+pvgp/fuqbPShHrCr7LfYiRwOB9wGbvJm0Qty8cpyBYh7CnwOETPUaGSa1eQ
-	 nxVu98hR68oPnMi2GSbdkUP/SdG0aSHD7EmbFKjQ7K02ClDQKd+Wnv1s4VHUKixfJOKjy
-	 XTYtTm3KgMXbcMHqkBA4YqMDjBclygZTKrSEko0Y1kHwc6aExjOnfd7dWKO/0JZErJw==
+	t=1796636770;
+	b=tSx3Ep362B0ncTUsij1J+IxoXz+bRz0wg+eEZ3PqduA+N1pCIYWBJEAEOV2udIu2svhC
+	 iQdPTEAk9ckOihtJApJEysMzyUsS5pPh0qsY6egsW4j279XlhAJtDXvVic8UXp0SByafJ
+	 Og6JEWC4zZPL16NFWI6dUjmvnD0eXIWz20V+3cexjEKxMIxnnKFt7mK+zLUcORWHxSPOa
+	 vmMkRxJ30RQnIGOQAMfGin5y6Wa9z3dwShFHYFUE6Gmbb0i34EwUf8owNJsox5SwJNuJi
+	 Zt95bWa24O8LZB/ZXQSpg3ET3ziv6pLQfdPn80FhJ/ZLV4afQZvup39wSnwuocIMIvQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636770;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,51 +25,51 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=90u4KHmq1d3caw1ZMJ04URQU6D25upXw73WBwNQ2JPs=;
-	b=sT/IIDhdFY/eRpWecMgGLFHvcm+jKbQAQRQT8+XK4VTgkdpVx22BwHcrzWepfvM40yXw
-	 46A8Dw5SczenMgRuJKdhXWsh37Aq4nq7gIr6x9kbfRLpm93olqyMHfAAEozMB8zCckV+v
-	 kVwMLTQFVmUrPyk1xE27k9aE/WQ6pL1kf0i1RCk/BJDKwDDIgsm46KcKchhfc6nQOydXt
-	 PnszIGpidf87gNgF9//I6HQOCva2dFZIjhImxhyYhIsdMlLjKopmoXlq+g7WYSk+NxaIL
-	 myDRPbYvmG5UJVe/Ch8DKmt0JJsRaw9gOvi0xoZLu6BzPQj81FUwY+SgYUHq6t6/9Kw==
+	bh=KkHxfHjcvpSzmq/ZQ4erOXPewdTz4x0wuclEtlydYbw=;
+	b=aPuKqukgm3zUw7Nv0Wn9m7PDZ/bfO449t4VFj4UMJmhrpFH4oRD1TWlYlpmIiNdvvVp5
+	 8UX81TY1RMtc4B5ma67EDYcKs1mM4aB/duJ9Blu8k035OXO7wAfBCZtfl/cUY+XftspFC
+	 iyC9xzSBSHN7YuxSXnyQLNfCbun9HItsyNdODVCQ5eAPkfz0s2Caz0tc8CU8B/wWlfv3N
+	 qd96hDzMPglJtAsJM81wmzHJU79SWL6WFq9vVYbHmvbCtMLRDf17VIQkbTo7gK7EbcvL7
+	 5z640i8UuKE5NTxwOB8K5t/jP+E6BnKo0ujiVyM4gtU29aVL1wd8NM/hqAoXdzozPZw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=K5tN4qCn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.47
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013047.outbound.protection.outlook.com [40.107.159.47])
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MibvWFIo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.36
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010036.outbound.protection.outlook.com [52.101.69.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC14606A31D;
-	Mon,  7 Dec 2026 09:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BC14606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB939606A330;
+	Mon,  7 Dec 2026 09:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB939606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=K5tN4qCn
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MibvWFIo
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wJjHnaSTynQzB4n+nq9xU4Vb8C3LoQdLRDoELDRCA5BgyCVjCtW8RLjBwdvkB3mQpAqhKqg/RCuTQPsFAdi4843kQITwOWtJIuk+PXxomraA277XaLzT2kW7pBkV+JSzw3GBX/lza+KEIpEs2OE3W6vakasgWSuyhv1JDYSwkH0nBieHe1j98NDMZAlNDuZ9EVGM7giQgFZss8wHrA8mzIL+uqz1r7nwgVu5LTScKRamAfEWflAtr1lYsdKDnd0q/zSNdezHQS8LfwtObmcYrJCdEtWB6D5/jkBsrqPhT8ow8mJEwtbZ/qWlhpIrSExxnFyb+/p6sgXgI5c3hSPSDQ==
+ b=o85hE/JIMYsBgOgM3UUlaJoQURrxv0JXtc14szFD4or5krDQVuBrwjWsoNLX13mUYdRan7l26sQ6o8pZEMbyptV6yUUtzzW9MtuM877I+yRB/ALsn2xXOu0NSC3GfOfClv4N+VyMwgAzLTsJisyaUO/QNyuQKGvQ6/eepxq+KL7b1lNqD/9TM8edSM0LyAJJn3c2jda0+QvzSVrOLHC4jSSpN31SoCA6E5Fo/UO2JuaF8PiilKDayviDsE4YeqdJjxZgBYYhIMbcBpdeUzt1eowoJrriZFG4JCVDN0msRBm0dpK57o12sk3aaR3cd+cupJG8k9OnLE9ztDuO/IR9Yw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=90u4KHmq1d3caw1ZMJ04URQU6D25upXw73WBwNQ2JPs=;
- b=Z9eoiUFgXVHHYr1Fyva374bPoRfqYiQHdbcplOfgxgZqftZaQeaX2b9XBDq95hzm7as+esbRh5SGCZZvWWbszY9KhiN+oyJhw6I2Co1yWr8uUZ4SLgrIE9KFvxGJvzjlqRFw7aE7LVAKt0ET+aiuEIzuQvj00FEOY/2tc1FfJ4ZQ9QI9CKM8+3Wx6ly1hZiUFFerDoXgb/vvLqm5lUdw8b0Mo2rcslkyNFqgwfB2v7ZaaDwu9zXsA4xBmus6htxH2mKWcvtioTAU9HTSHlDviYJojlHz2znrdkJ6QBVPnZSErdmtHlS0svS9vMQBl6XdCUUuZiAsUbnAbFDjOvIKeg==
+ bh=KkHxfHjcvpSzmq/ZQ4erOXPewdTz4x0wuclEtlydYbw=;
+ b=rDhJrngYarL61PxyGXTEryEq4TlENvS56LD0QpKw8rcDNKly7T/F/BdeeUNQahnpgPAlsa9JZ9gXhDMiuiHS/mfG7Q3PoYsBaKImzkdGfOIjXWGXd4mWU8YT7Lz1jUMvJ878iu+bKEq/KpYnih6LSYjbv+bwi8/otU677Mgq0iWhbNCDGuGfu4Ngopco0VqinETpckaoVCKA28CJY5ND9RJ4kbHL/Bq8ZLehsdFtRTjRFRJPiIQnCmo2E+B8bxGYVN9H6nR4VnLHocWhhqjZPg+7U1H9UVfo4at5Q1EeKcP5YdNcH2q1vSnJAkGCKBGnXNllD79uWeQIPRJGfy0xEg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
  header.d=nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=90u4KHmq1d3caw1ZMJ04URQU6D25upXw73WBwNQ2JPs=;
- b=K5tN4qCnxKUo+2Mk+28dQegWKOkFVpg4mbTP5oKA3IXm1kUwr15QVGQEa+Y5fY2Fc8D+vTZkpOeDYnVFS5WC6YdjE0xGap/7PWY/065T/CQxT26tcLeqmYNp9DQ/DXLc7yXq/RgjW93/32ZTfzlZ7r7cfgr0M1Fnsa3Y2fkeXkWioXnZ2aChCGA9yn7waunkMrbvvHJ6eSgubse5D5xJ7nPtof3QgFzwrdXRkPHVUPEjGtcXtvzNDu21odOdJDOGBk7dqcz9pfg1SuTWs/2JF5t+82cy0MNNclwEQnB2id4364PmCXLKvi+zk7QZSKW8wKZHPYi6T82fx4LbQ6dkAA==
+ bh=KkHxfHjcvpSzmq/ZQ4erOXPewdTz4x0wuclEtlydYbw=;
+ b=MibvWFIoc/Gp3vFmOQDhUAk4B6c7D4yRJRmGekTPgp0AXmLmo3ysJkNTEEbIWCZXw1lSVofhGXZHPqz/QGET1Eia1sret84N5CQvT/iJ1z6VubyNfuh/UO9JWU/r+39EC+eqeWa9ZKvn+ZSrVcM/IHNyGxrM9G0CCALpY/AvnV9YS2DTn+1QbpYS7V/C83uNND4VDfZ0EaT/ycQxW/6D5jOqU7dD6/+toGnxHS3CQL6+GMAfxpctZBNd/fhzrfFvRz6QBHAxdvAl/gWkDTh7ntJcsh4B6p5k3bU6gKQ4o2E/otVwaHonjuIzWI4pi3QMFeHr1zEULjxoQA4ISVOrjg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nxp.com;
 Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by DB9PR04MB8432.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 09:46:03 +0000
+ by AS5PR04MB9769.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 09:46:06 +0000
 Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
  ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
  ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 09:46:03 +0000
+ 09:46:06 +0000
 From: Stefan Ghetu <stefan.ghetu@nxp.com>
 To: Richard Zhu <hongxing.zhu@nxp.com>,
 	Lucas Stach <l.stach@pengutronix.de>,
@@ -91,14 +92,16 @@ Cc: Rob Herring <robh@kernel.org>,
 	LnxRevLi@nxp.com,
 	stable@vger.kernel.org,
 	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH v2 0/4] imx9x: PCIe EP max link speed fixes
-Date: Mon,  7 Dec 2026 11:45:54 +0200
-Message-ID: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
+Subject: [PATCH v2 1/4] PCI: imx6: Add default max link speed to i.MX95 driver data
+Date: Mon,  7 Dec 2026 11:45:55 +0200
+Message-ID: <20261207094559.2858121-2-stefan.ghetu@nxp.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
+References: <20261207094559.2858121-1-stefan.ghetu@nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: FR4P281CA0176.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:b7::7) To AM6PR04MB4472.eurprd04.prod.outlook.com
+X-ClientProxiedBy: FR2P281CA0116.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9d::9) To AM6PR04MB4472.eurprd04.prod.outlook.com
  (2603:10a6:20b:23::20)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -109,99 +112,125 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DB9PR04MB8432:EE_
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|AS5PR04MB9769:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 376bc1f5-0417-410e-94fe-4f7986a273bc
-request-id: 04797dba-4bfc-4f5b-ab7d-08df5446e86d
-X-MS-Office365-Filtering-Correlation-Id: 04797dba-4bfc-4f5b-ab7d-08df5446e86d
+client-request-id: 731c2c48-1c00-4b09-af12-f8fc584b49da
+request-id: d6cec438-1480-4781-2134-08df5446ea12
+X-MS-Office365-Filtering-Correlation-Id: d6cec438-1480-4781-2134-08df5446ea12
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|7416014|23010399003|366016|1800799024|11063799006|261009223027099003|261021123027099003|261021121427099003|3023799007|18002099003|56012099006|261102123227099003|261026121527099003|261022113327099003|261022075727099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|19092799006|366016|376014|7416014|23010399003|10067099003|261102123227099003|56012099006|261026121527099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	9qrn8VU5VPA45K7fceWza9Uve2pVOMlVo8/gQ3qSi1qlk92n1fMI1ZIhGK5slDAxqkwRWWV1B64Vt2Z/5/4JRPJrowD0l0wtSU2fWGNc54neZ3WQwaU19SPa0hci1RVUp0lM3sTVv/VkiGiej7tULnwyYEE5SuAShK3hI42WI8Wnw7lSk3yJka3BtMglhIKQvaLeANIKVkLM5xYEf8CdM/mKzNVs+no1OAGZqgIlgAVSpJj1L98w+lQdRjqFmA+a0+blgzg8OyR49iZkwDWpkYVadTSMKNRLHk9sHj/64tVx40PfZ7C3TKy8IkDdu7f+5hZ6PoLmhvmBjxN98nbmXu2RptmZiWJzTziG1Dt3L2D18VlPViLLjR/Z4BbTYdE4hQLzdd2kvvTz3Xnmliq7ylyZf6rznWhdUoyyyqiHKWoj8MmjM1M4tj/7kjpDxU7pPBm3ELqgcloKFVFzIlUnOqGKPi7pEMyBqKOrgh5StA/pEsQdo7/SC9WuqGm8tkhDO8gpSMFvqWwffa/GAS0FTZPu5tLsZ6f7Ud8UvXeJqRnvCyVRpA5rtwDzgdYuXy3Y90XEnB7n0fZWDflRZ7wif27qM0rHDaN8zYKURKUlkP9xfRmCb7DmEqAwvPuerfkkI5BSWOKRT0sktcR73xviYFo5Iy0ogstyDN8Dj78NzHg=
+	94APDbPJmYxRRj1RzXZl8AbtVyk8H4LHl/IiFk5SbL3ROEBXaoPjB1LOHGZ7hB8BlrUNg9lMx56Bo+fAa1x6aP71CnOwzf7Qaq6yV584h0D8Pfpi7OW/yg3G4E6pGr+Qh/YF5iTP4Eic2eF7Q35ewoFbcGL58BlFf+sy94Pl9oE3Et6R6c026T5VF1272b+0Jvr71kihfp7wChKb66hBoiawxCB16/JYfEqPJZ22l1KHeHh5hKndMbnFul1CxrZHG2Rmq4ZnerBhGDNU7t5iPEYdYKaLtZCu14htSuXPwGpGakZn7xS6KuG8r+8adUA7KzartUICeAywSMrYZUO47b/4Uo+m99ZQwxhUS592sTSyL7Fm0YqkoSUItM1T5mpkPaO1NtRAEE40O2j1ZPkpyEaf4/zXyYMY6DTTdemoYEnancCsOWYBKVjfggonEirza4wtkBnDoY4LRS0KlznXDK3m0m6xf7jBZukEWwlxaUI77xQFbjHM5xehymSXW0tgDE+GzkXuniOomZV+NJmKQqq7agQoYfywoC0797r+WYpRw5pFhwyuRzrHcBqz/n1fjlrdbB2arkVq8adEy02SJeiMJ3oJzoVWAdYKVqH5b30mdMUsDTrjxAceFMcIhVokqLtmStEkHsnsKA7KE8FT2KNE82kacKggTLaZGl1VFIo=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(261009223027099003)(261021123027099003)(261021121427099003)(3023799007)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261022113327099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(376014)(7416014)(23010399003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?83hrLvVqyPu5uFO2/A1iqHcYUXgRr4jNmL6S0psPrJr+A2nQve0qu+FE6bjz?=
- =?us-ascii?Q?P8U5+z5qdcO8Xs2Sy9n9eqi+iUkT6lUbkB+/oYj6Qnw5lnjXS0KTxrFdWCoW?=
- =?us-ascii?Q?D+pVIq1VeFIZ2KDdFq1yx9q1SoDNCQVWCmAK1eq8uaD01qL0+iUcddwq3RBf?=
- =?us-ascii?Q?8Hh/9/jTZRucKMptSIn1EWaFJnZa45o/Oac1j9oyzqzKZpFXHkgd2PZiTTcn?=
- =?us-ascii?Q?3VisEjlQVBvuSDPfOk4WCSvTDW6VoiN6RFQbs9bnmN79rD5nHdUhWyNYFtzR?=
- =?us-ascii?Q?+eYsfCL3uNW2SmUv58khGWiWCmLGV8DbwwDco/9xaqeo+AgLfb0cijpX16FH?=
- =?us-ascii?Q?E91uBA8KhG5domfB4xq45+TfVxwHRMXo1YEgtBmE9/QUzlUcP0qwTG0/S7Ac?=
- =?us-ascii?Q?rlH50uTA8lH+DixkIE8TdwEwTVDXn9t7yGUK+kA1/3Jlf0XtUae6leMKAa+Q?=
- =?us-ascii?Q?xt9kiTBSXKCzS43FhONH6yMdORqqLB+B2ipHxObURf9q1DYa9lMfLAWokm3c?=
- =?us-ascii?Q?0cUDK2bKMuW+tlVWdDtffTGeSVL8WGp0wzXpXLibLi3cCCyAN5MSkdyj89tj?=
- =?us-ascii?Q?GbHfAkXAVCCPbT9hsV0epR4I/YAEvZZoBPGLD1/+LHBe1qsE7tdGiR97DglH?=
- =?us-ascii?Q?MsPBRKPEyLbUkz9tWCg+xC7HGeEx/Vf0BbxeyjoH5B9F0sbVhGp54lbwS4tz?=
- =?us-ascii?Q?rISDfxDIK/XvRgZPiETZGVui3d3sSknd3Yef4u5GrZTFKCVC8/oJxLF4D47k?=
- =?us-ascii?Q?q7gkZLT+E4M18XD8sJjdrrUd7Kki3yXESADNgE/DC+Wyjjy1+/17AMfqMW1P?=
- =?us-ascii?Q?VbWZqEHa7NONQLvDlUuXzla5oLdAZqzMne42LbIAZwSKGKKbOnKJ3jduyUFl?=
- =?us-ascii?Q?q97zlkO5ff277hBZqE7Jy6Rl1lowQRKvHtmkXtvd8SFcae23FHZYiiO10uMy?=
- =?us-ascii?Q?2x2bE28Yl15/guqSGmTVGowvJFA+wmx95lRFWiYIfjFs6kzPbXW973fCg1MY?=
- =?us-ascii?Q?3a+0Y8do9TwwqTrJ54lYD3aUoXiJuHedQEcnLkLe2bLhRy+eRDrnpmd98rIv?=
- =?us-ascii?Q?fa6UqhYOAwquHKTapaBJV7A6OCbSj520FOwGV4MRTG35xQVkWZ3gj9mW8OtN?=
- =?us-ascii?Q?BDeins7aDhqh2PnYQUalkvOzfIYAVtM0zkZd+OkZwCpcbo1z/gWSO9jydzwN?=
- =?us-ascii?Q?QKirbt1f2bTdg5W1/1Vv10QfojQBEEJ/E4VvnPBConmc3AA0kYMITBOe+rvH?=
- =?us-ascii?Q?RnyW9SqzSimob2Q3NF6SvSIMioi/B8vkuW0Vfyyk/x7DOFtEqp2++RKFMf6Q?=
- =?us-ascii?Q?/uE3oOQ0A1Fiz2bedE7hKnmi4ZRH451L3w11sA+yGLhXZf0Vxv0wrLm7AzJX?=
- =?us-ascii?Q?Pp9thp9R5L1g4Dx6I76kaiJWTtvjwOOdj5CiL5m62zLHAxMlcr+IJHvCPn91?=
- =?us-ascii?Q?zrdzkS6nmJIdQ9dcrQP8b2RR633F9GXQKr9knK4ZZTYNWIW9Dz78rCRuyNzb?=
- =?us-ascii?Q?kh2Z5HiHGRzgJY/o6raTv3eJIW0xRmNoKVNu9prsCJDbFcN1FVnCMnHM57Qd?=
- =?us-ascii?Q?6pA8RkXXBvOHrFEehNSLfKeZLDm+mZgzFf9GundNOxtSiKssAizve9Aylm8V?=
- =?us-ascii?Q?puAyB+SmJbiT4s3aQkY4lnn7sjGi27m2ZIiR2gIWzBWvPpFNZHtQntymU5/5?=
- =?us-ascii?Q?WVGGDP/iwqU2K/CWjUMKXEKDIckaQjjN9K0GHzdLdqXHKTKkd6yEZ+/Xd+QC?=
- =?us-ascii?Q?ufuah+kG3w=3D=3D?=
+	=?us-ascii?Q?UlvbhjWgYwfZ+4Ru+Br4tgPn56V4FXvIHpWWOUc1fHhttvTd/AYLWC93WD0Z?=
+ =?us-ascii?Q?zuzbfNvlNIFFRQEJWkumo3WL1yU3xA7R175TLq6T3fuqq9wVPVPiMuYQ7AKb?=
+ =?us-ascii?Q?pQ8NuJfwrwVFCD9EcZT+DvsQPPjdeZKWegrA0xsv/M/KX4D91UkTS85QEMpQ?=
+ =?us-ascii?Q?Gi/LA0+NQBBJ3FVkn9qEjVBp2KTOr56l8ObO+jKM+ioYsLxeVwAjA1Lar5eY?=
+ =?us-ascii?Q?ck9ma6n8CcbJ4fwbnb4NJ5ecoSBuURA564luPgN1utOOc2vmTmTVOpKksXAN?=
+ =?us-ascii?Q?h+bB05ZZzj00nfWmArHXUrCKqy8DIvaufWG9iru0biNauD7LIDE41SDKCznx?=
+ =?us-ascii?Q?QRFxlaY0Cd4MSRTHat+jhOJ0NvS4TKb2mf32Kg1WK7IP0stL3Pls2Dp5WahI?=
+ =?us-ascii?Q?duxjcakcoByDi2b/cqOWOp63PiDSW9qq1/VUbgUFViv89qTHrgNDEj626yVl?=
+ =?us-ascii?Q?e8t4js+NaEM6wSBIpKj3yUM9JEjxFfWRaUKtArbdTc6E/7eJ7VxbsBLblGVP?=
+ =?us-ascii?Q?lKXsFgdWRksWWaTaICWs1RY5tK/74FKDuCBu6EXZJ6Zyz2sHHQR1Jy0UAXts?=
+ =?us-ascii?Q?7UcM2sQO3Q6yIc1e1ghIYIw9CRloeULTlQ3ecwRpzR5u8e4ETrDuQ2nlgjFm?=
+ =?us-ascii?Q?rh2hY9all4XBJUiUSyVnJtqycbnpyGZQa9tV8jwyEbzxt4YbkFBAgHKKBlKR?=
+ =?us-ascii?Q?MBL+M2rcew7HzR6n7dz+kScBawhANOJIpt7KHVe4Oe6xOr7fWEFx7fMUdysM?=
+ =?us-ascii?Q?24htw6KXK0NhY5a8mFJ2iI89rgw5ibGshsFgqLTK5069IR28TnA0BW8kSdOI?=
+ =?us-ascii?Q?f6LANJ/a14aTiHBF3YFsnWVF1N3JS3oyLopdMyMGBKpw4DT4+UPE4smB74WB?=
+ =?us-ascii?Q?fuAdSzs6IQbP7MtdveQu+Inf0bfPgnXJW1bZ0r0JZz9Uttw9CXT0WwxHClMK?=
+ =?us-ascii?Q?ifqamaVldGDiUn2mI2X7J8mQ3dRzRw4woB4vk32LQFYqhhLw17ewZe+K3nnE?=
+ =?us-ascii?Q?OycKU3Iu46UfeYRD7s43IDtZAyKRKkOKhPAwClKVSIkd/nti/6TFWVLG9cxd?=
+ =?us-ascii?Q?NUfIeLOYCJQRJKhfSLoxK4DGJqo24A5tW8CmUP8yOykFX0qVwLRV1Au7q/0M?=
+ =?us-ascii?Q?FO2Ln5VpvZ4qgNZJsT0xq8PiODZW/Xc6eKvzz9FBqLxijHBq0I4xBfkfuoN4?=
+ =?us-ascii?Q?TWgEmLAyZU+JGHBVpvV/oYjTcrVGnBkrPtJcP5YQ+PByG5pDwZmWeAKVZ5/T?=
+ =?us-ascii?Q?7t+C27dTHW/Y2U4esAw5mBXEUko5q11gBtaaEp3Oj++h4xjRhHMiMKyOW0ya?=
+ =?us-ascii?Q?SCa9p7QXmpitN0KaWjNRWmemD4hUOxgm8rBDQXC93uxgPbmg/vYxtvnKm/yM?=
+ =?us-ascii?Q?u6nQ7yIUc7e0biRF4IftJkpTgFEISGBi1/9G1S/on8xEfKkKe734nsDGBMGx?=
+ =?us-ascii?Q?uY+doeYPCtLGGMMTtq4X+y5UWkPTKhady5jhUNqmKHAlcYvJBKnt0cNm8Orv?=
+ =?us-ascii?Q?SttJxF62yftVK//zsn4Y5RUnwwUAVUEKsX+oEIcTum5jjdb7dZhT7Vj9VsV4?=
+ =?us-ascii?Q?/H1tBnKTqJFQc3/XvDJ4OIE7yqWEr+VKMggVRQLBD9QxMr9E2tZUKuwklow4?=
+ =?us-ascii?Q?hzRWVYZH3cfJIicVy1qGQ1ScuOWLbTxviIirzDVmjlZl8IqcGHeNAESRE+CX?=
+ =?us-ascii?Q?9sZ6b10QIM/mgMcov22dQmdvN9MbB5fZH6mj8mX/dKptr672?=
 X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04797dba-4bfc-4f5b-ab7d-08df5446e86d
+X-MS-Exchange-CrossTenant-Network-Message-Id: d6cec438-1480-4781-2134-08df5446ea12
 X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:46:03.5414
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:46:06.2955
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xfcEOZVTQocKS51ZK3p3JhKe3uToRl9RMYOho7runSw7V6MVoM4763aFRYNhxJywmcIHQe6XihpMj1Jw5owwsA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8432
+X-MS-Exchange-CrossTenant-UserPrincipalName: KXb1SF8wKnY5CxV4FtMaL7Xjh6aZdsVhC8ZkrJrtZxlY86VAxxrp65GHjzsEIP8wZVlnUuDazbwXt4q0PWsH4Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR04MB9769
 
-The i.MX95, i.MX94 and i.MX943 PCIe endpoint nodes do not set
-fsl,max-link-speed, while the RC nodes of the same controllers set it
-to <3>. The pci-imx6 driver initializes pci->max_link_speed to 1 and
-only overrides it from that property, so dw_pcie_link_set_max_speed()
-programs PCI_EXP_LNKCTL2_TLS and PCI_EXP_LNKCAP_SLS to 2.5 GT/s and
-the endpoint is limited to Gen1.
+The driver initializes pci->max_link_speed to 1 and only overrides it
+from the optional fsl,max-link-speed property. The i.MX94/i.MX95 PCIe
+EP nodes do not set this property, so dw_pcie_link_set_max_speed()
+limits the endpoint to 2.5 GT/s (Gen1) even though the controller
+supports 8 GT/s.
 
-Instead of adding fsl,max-link-speed to each
-DT node, this adds a max_link_speed default to struct imx_pcie_drvdata
-and sets it to 3 for the i.MX95 RC and EP variants. i.MX94 and i.MX943
-use the "fsl,imx95-pcie(-ep)" fallback compatible, so all affected EP
-nodes get Gen3 without DT changes. fsl,max-link-speed can still
-override the default.
+Rather than duplicating fsl,max-link-speed in every DT node, add a
+max_link_speed field to struct imx_pcie_drvdata and use it as the
+default. Set it to 3 (8 GT/s) for IMX95 and IMX95_EP. Variants that do
+not set it keep the Gen1 default, and fsl,max-link-speed still
+overrides the value.
 
+Fixes: b7d67c6130ee0 ("PCI: imx6: Add iMX95 Endpoint (EP) support")
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
 Changes in v2:
-- Set the default max link speed in imx_pcie_drvdata instead of adding
-  fsl,max-link-speed to each EP node (Frank)
-- Add patch 1/4 (PCI: imx6) with the driver default
-- Patches 2/4 to 4/4 (DTS) unchanged from v1
+- New patch
 
-Richard Zhu (1):
-  arm64: dts: imx95: Add fsl,max-link-speed to PCIe EP nodes
+ drivers/pci/controller/dwc/pci-imx6.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Stefan Ghetu (3):
-  PCI: imx6: Add default max link speed to i.MX95 driver data
-  arm64: dts: imx94: Add fsl,max-link-speed to PCIe EP node
-  arm64: dts: imx943: Add fsl,max-link-speed to PCIe EP node
-
- arch/arm64/boot/dts/freescale/imx94.dtsi  |  1 +
- arch/arm64/boot/dts/freescale/imx943.dtsi |  1 +
- arch/arm64/boot/dts/freescale/imx95.dtsi  |  2 ++
- drivers/pci/controller/dwc/pci-imx6.c     | 10 ++++++++--
- 4 files changed, 12 insertions(+), 2 deletions(-)
-
-
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+index 38a59795f98f1..149c1c3a4c155 100644
+--- a/drivers/pci/controller/dwc/pci-imx6.c
++++ b/drivers/pci/controller/dwc/pci-imx6.c
+@@ -146,6 +146,7 @@ struct imx_pcie_drvdata {
+ 	enum dw_pcie_device_mode mode;
+ 	u32 flags;
+ 	int dbi_length;
++	u32 max_link_speed;
+ 	const char *gpr;
+ 	const u32 ltssm_off;
+ 	const u32 ltssm_mask;
+@@ -1973,8 +1974,11 @@ static int imx_pcie_probe(struct platform_device *pdev)
+ 				 &imx_pcie->tx_swing_low))
+ 		imx_pcie->tx_swing_low = 127;
+ 
+-	/* Limit link speed */
+-	pci->max_link_speed = 1;
++	/*
++	 * Use the SoC default link speed, falling back to Gen1 if none is
++	 * provided. The fsl,max-link-speed property can still override it.
++	 */
++	pci->max_link_speed = imx_pcie->drvdata->max_link_speed ?: 1;
+ 	of_property_read_u32(node, "fsl,max-link-speed", &pci->max_link_speed);
+ 	imx_pcie->supports_clkreq = of_property_read_bool(node, "supports-clkreq");
+ 
+@@ -2183,6 +2187,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
+ 	},
+ 	[IMX95] = {
+ 		.variant = IMX95,
++		.max_link_speed = 3,
+ 		.flags = IMX_PCIE_FLAG_HAS_SERDES |
+ 			 IMX_PCIE_FLAG_HAS_LUT |
+ 			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+@@ -2243,6 +2248,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
+ 	},
+ 	[IMX95_EP] = {
+ 		.variant = IMX95_EP,
++		.max_link_speed = 3,
+ 		.flags = IMX_PCIE_FLAG_HAS_SERDES |
+ 			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+ 			 IMX_PCIE_FLAG_SUPPORT_64BIT,
 -- 
 2.53.0
 
