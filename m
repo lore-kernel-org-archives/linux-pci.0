@@ -1,66 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644119;
-	b=eU/IvAJVI0D6zdr3+hfre2XIcicENhgq7ZoPSlT7dc3hTccF8THCeG+Q+zIHvI6dcP6E
-	 L+yAY13qmk8lizTAq72opJ5cwgdfinS088x18oAQL6zNHnEy3HDD1GnQGSJh0qI40mhqV
-	 H2uYV6bIiI04zvsVQuhfOYqimEoNAXDvZJJUXDcPBCGUlBWqlpwXevNulFOfQ0xayP7Qu
-	 EAbevkbaXxHfg4zgDugz9oZKv7lFLk68Saaw/6NTFnYbi+iEu2Q9exRyMaHgzRIPm+Zfo
-	 8GCTme9WBUlFV4ze1MWWkvy6A5/yKm/ggoUhGkkZGLYJP4SFWKRACaMVXOEpCmLgS1w==
+	t=1796644563;
+	b=gWQInIF0vksUBJYA8BZDOopkzoKMke7mXZgxchKP4FJCgadS+7wZpCUmr6dU6ZxtqJ0Z
+	 HUMVe6dSgUXfRTBDOE6mqVSOTTKzze0gJoISrh/3to8z0Gkl0FUqpTaFPXMgEloWVRxF8
+	 iDcO0aQxnaaUjdYX1ZYax1H4OnFXUyXVET+8YWXhe/crkZ/wbJlvB1X3grqeZFViyInrf
+	 o2yrtev6rQh0DUPN7tb+TWjBuBpeunR3EuxbvM50EAxPvw9CuMTTShlh9WSI2Ow7y/qTp
+	 hFDWBRqsu4bn4NxDVYWt9MuoBrpTxQUJM0p20ChbGIZYW6+VMrE5TddYyAGlhkdJR+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644119;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=04C8IbCGTQhnirUrtkfw/rDhodPM+KuTtLq0NhkOSH8=;
-	b=kUVk8t2DUZOgqOM0mTB7JVrzuDE86E8nqI5+BPBjvPDhi0tOM1cvhdqw16L3F0NT/uPk
-	 t2GQz7XCuIYVrDQEtddb/qqaOqyBNq7JrOm3r12ljeEXDzLOjqALtYw0VyLWMEWUn49zN
-	 be8lWNpWDTRAM0RQQDVO6kbQYDbUiLsYpFG2waYpSYQM/pCXmD0ZJLdBVC5bNcBKXPxHy
-	 HDKvjHVAccT4qP/DdxCa4Q8TA3WZYpktT3Bi6LW0vsJwf8S7vGB4d63PLxSzh/N1qMtNX
-	 dH16yEKqQNnM3zZd3eKSbNWqg7CBMe4ezhXMUx9MNxvuExi/fvx9i+HrI3IFjMk8OBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644563;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=z6xFmKc+n35mSQSVLgkHTklIxut9mVXYYaX+ilZcfjo=;
+	b=U31zvcbyNhKXGFN+dOiMDAnwfI1VEGwvWDAeual4Js5QZjgKaFhECV3jFT7gqyM6oN4A
+	 DF+8KiPWYSS00ul5jgc7Oht51ULHJ2ZEhxOfzYSym7F3fmlGmtC4IctMo+S9efbx8N5jV
+	 1HmKt9NYZz4PqCqC4UdqN0uNEYxF4nLWjTZAC2gQd5DNqvXUQAtk+CA73u1tB2qhEZ7MJ
+	 NQ0TL9Nx4Q3E3hEPEvBw5sk9CjwmCkHYD9o2OiCsPAuONHyJFpzOwD8vwFWNdFGEAEMzJ
+	 6/9scRNwBIqWuACkOgOEm458vGnOB28oUFHweqF+6FaJ/QF1eieRR08OoHu7chN2SKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zNVP31y8;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=g1Wn5yxc;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780B2606A6BA;
-	Mon,  7 Dec 2026 11:48:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 780B2606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C016606A31D;
+	Mon,  7 Dec 2026 11:55:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C016606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zNVP31y8
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=04C8IbCGTQhnirUrtkfw/rDhodPM+KuTtLq0NhkOSH8=;
-	b=zNVP31y8pjab5QkIyYV2VFp8p4cpyswvUM0z7MGf0YdX3M7JVtdD3U3s0w802kgn0iqeKCY+J
-	Wp2UqmA7oNKS9AIwAnVBV+G8Iw+2sKDxGIMdE7DBNg6+IBRIp+6FtckSKuvjrz1HF7BS6affauH
-	jdIMjCRLhPZ9QV3ielt7D/U=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLb2v1fz1K9Xh;
-	Mon,  7 Dec 2026 19:47:03 +0800 (CST)
-Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3046940572;
-	Mon,  7 Dec 2026 19:48:30 +0800 (CST)
-Received: from localhost.localdomain (10.50.163.32) by
- kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 19:48:29 +0800
-From: Chengwen Feng <fengchengwen@huawei.com>
-To: <alex@shazbot.org>, <jgg@ziepe.ca>, <helgaas@kernel.org>
-CC: <wathsala.vithanage@arm.com>, <wei.huang2@amd.com>, <zhipingz@meta.com>,
-	<wangzhou1@hisilicon.com>, <wangyushan12@huawei.com>,
-	<liuyonglong@huawei.com>, <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: [PATCH v23 14/14] vfio/pci: Expose per-device TPH state via debugfs
-Date: Mon, 7 Dec 2026 19:48:18 +0800
-Message-ID: <20261207114818.44003-15-fengchengwen@huawei.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20261207114818.44003-1-fengchengwen@huawei.com>
-References: <20261207114818.44003-1-fengchengwen@huawei.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=g1Wn5yxc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=z6
+	xFmKc+n35mSQSVLgkHTklIxut9mVXYYaX+ilZcfjo=; b=g1Wn5yxcdMaBTg01JR
+	ZKsskr/vRU2a0Aubfj3jLEVjcrp3JzlZNRi3MqlK70oBt8JtmWYR72qvcn4tMkT4
+	E2u2takFXYtns60gsO6/icNbXKs0I4WUpPs8djYLEHjGGayud5scbJr/mDIHZKLX
+	M1WIFRPfbfiCJUPfXOIOK4h4E=
+Received: from SYPC (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S5;
+	Mon, 07 Dec 2026 19:55:24 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: linux-pci@vger.kernel.org
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	x86@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 3/8] x86/PCI: Sync ECAM resource after bus number fixup
+Date: Mon,  7 Dec 2026 19:54:59 +0800
+Message-ID: <20261207115504.1682865-4-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207115504.1682865-1-hsyysy@163.com>
+References: <20261207115504.1682865-1-hsyysy@163.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -70,59 +68,76 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemo500009.china.huawei.com (7.202.194.199)
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S5
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uw47Ww4UZw18ZrWktr1UWrg_yoW5JryfpF
+	WSvr15Kr45W3W3WrsayFyxZr1fZana9FW5Aw47J3sxJw4UC34Sgr4xt34DtFyUXrZ7Xryj
+	vFZ0vrWUGFsrJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jy5lUUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7g0zZ2sWnq3LNwAA3F
 
-Add read-only debugfs file "tph" to report per-device TPH runtime state:
-- effective tph_policy mode
-- virtual TPH capability value
-- tph_opt-in user enable state
+pci_mmcfg_check_end_bus_number() adjusts cfg->end_bus when
+hostbridge-probed regions overlap, but leaves cfg->res.end and the
+resource name describing the original range.  The stale resource can
+cover MMIO beyond the aperture Linux actually maps, so
+pci_mmcfg_late_insert_resources() and anything else looking at cfg->res
+see a larger region than the hardware uses.
 
-Align debugfs comments to include tph_policy and new tph debug entry.
+Recompute res.end and the resource name from the final bus range, but do
+it after pci_mmcfg_reject_broken().  is_mmconf_reserved() uses the
+current resource size as the starting point when it halves the range to
+find a firmware reservation; changing res.end before that check would
+change the sizes it tries and can disable ECAM on older machines.
 
-Signed-off-by: Chengwen Feng <fengchengwen@huawei.com>
+Fixes: 56ddf4d3cf04 ("x86/PCI: MMCONFIG: add resource to struct pci_mmcfg_region")
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- drivers/vfio/pci/vfio_pci_core.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ arch/x86/pci/mmconfig-shared.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index 86c3f6ba5970..5063dc69057d 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -130,10 +130,20 @@ static int vfio_pci_core_debugfs_disable_idle_d3(struct seq_file *seq,
- 	return 0;
- }
+diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
+index 9749820f6..41cf6ffbc 100644
+--- a/arch/x86/pci/mmconfig-shared.c
++++ b/arch/x86/pci/mmconfig-shared.c
+@@ -680,6 +680,29 @@ static int pci_mmcfg_for_each_region(int (*func)(__u64 start, __u64 size,
+ #define set_apei_filter()
+ #endif
  
-+static int vfio_pci_core_debugfs_tph(struct seq_file *seq,
-+					    void *data)
++/*
++ * Sync cfg->res with the bus range that will be mapped.  Do this only
++ * after pci_mmcfg_reject_broken(): is_mmconf_reserved() uses the current
++ * resource size as the starting point when it halves the range to find a
++ * firmware reservation, so changing it before that check would alter the
++ * sizes it tries.
++ */
++static void __init pci_mmcfg_sync_resources(void)
 +{
-+	struct vfio_pci_core_device *vdev = vfio_pci_core_debugfs_private(seq);
++	struct pci_mmcfg_region *cfg;
 +
-+	seq_printf(seq, "policy=%u cap-virt=0x%x opt-in=%u\n",
-+		vdev->tph_policy, vdev->tph_vcap, vdev->tph_opt_in);
-+	return 0;
++	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
++		if (cfg->end_bus < cfg->start_bus)
++			continue;
++
++		cfg->res.end = cfg->res.start +
++			PCI_MMCFG_BUS_OFFSET(cfg->end_bus - cfg->start_bus + 1) - 1;
++		snprintf(cfg->name, PCI_MMCFG_RESOURCE_NAME_LEN,
++			 "PCI ECAM %04x [bus %02x-%02x]",
++			 cfg->segment, cfg->start_bus, cfg->end_bus);
++	}
 +}
 +
- /*
-- * disable_idle_d3 and nointxmask are writable module parameters latched
-- * per device at init, so a device's effective value can differ from the
-- * current parameter setting.  Expose the per-device (read-only) values
-+ * disable_idle_d3, nointxmask and tph_policy are writable module parameters
-+ * latched per device at init, so a device's effective value can differ from
-+ * the current parameter setting.  Expose the per-device (read-only) values
-  * here for visibility; read-only parameters can't drift and are omitted.
-  */
- static void vfio_pci_core_debugfs_init(struct vfio_pci_core_device *vdev)
-@@ -149,6 +159,8 @@ static void vfio_pci_core_debugfs_init(struct vfio_pci_core_device *vdev)
- 				    vfio_pci_core_debugfs_nointxmask);
- 	debugfs_create_devm_seqfile(dev, "disable_idle_d3", pci_dir,
- 				    vfio_pci_core_debugfs_disable_idle_d3);
-+	debugfs_create_devm_seqfile(dev, "tph", pci_dir,
-+				    vfio_pci_core_debugfs_tph);
- }
- #else
- static inline void vfio_pci_core_debugfs_init(struct vfio_pci_core_device *vdev)
+ static void __init __pci_mmcfg_init(int early)
+ {
+ 	pr_debug("%s(%s)\n", __func__, early ? "early" : "late");
+@@ -688,6 +711,8 @@ static void __init __pci_mmcfg_init(int early)
+ 	if (list_empty(&pci_mmcfg_list))
+ 		return;
+ 
++	pci_mmcfg_sync_resources();
++
+ 	if (pcibios_last_bus < 0) {
+ 		const struct pci_mmcfg_region *cfg;
+ 
 -- 
-2.17.1
+2.56.1
 
