@@ -1,48 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644563;
-	b=K8eu0F9GPaCaZbKJbFATWBUecG/5Bsx+Vz66YqIIXCi4VuONb3hHbqeFvAienXPW04e9
-	 7PH1UiH1aM2kBbqwx51pdlB3XGRHlD5fX31ZF9M/1o8IqNlEqhsN+r9L1iaXhDCkvl3eD
-	 0b1Mf59DJIglBcreW/wvewXeymnuPGQ1kXpU3nA1RMm7shHa57oSzEvUsCYE0PF1xhUsF
-	 4PmX1J82MW5BjK76Nwud4cqRKXJbg7s1WrY4slJDVZyL+OamJN2+ViJy/mBIu0I2+MKxf
-	 IWgOU43uE/AjbRXwbT1wNwG7uZwKd/XoiSmZu1yxV5283w5FdkEZLIIHzmLeRfTiE5Q==
+	t=1796644564;
+	b=OSTPd8ZVnBqyF4yORcNijXxxdCresoV7kjRvZdTMAApLznFDAWUmtjFgX2lKmtdIqtiX
+	 kqAq8FuQgI+Hu3dw7Oz1NXqBpAGKFuUvmSbMk1LxsPsILPspVuM7/f5kHyJngMaP4JOiw
+	 ZIKm8ZLL1LFThWLkFar8tSt0lSWozgqUCxVaL04s8wXn64dcoOnwNqD8h4Fx8Roenu/9E
+	 mStc2GILy7YHGFLua2NZGXlMsBBdJiYQn9hDtpe7pVCMoa/GEwXvvUoPvwTAKc2y2bYjd
+	 6MwrOI3pGwIC+0QSI7W2MQhxlCS+an0j2KIp1rjpmqrSD1oNPHlRmE3l9kOCElss2YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644564;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=y7/JOhMBkpeB1qsdTck8E34AVJfBdyMPfIbYkwAAr8c=;
-	b=Iznpiw4rNLfdgyFh0PJiDSmEp9v35FCxFoYeBZodDkNG89BuZEzTjo3GrHV02znpzE1x
-	 uI6Vgmz8GZ/fVsRPNvgpEfqX08VSLsHzhiKh00ZdPRcvvKOVreeoW4oMoj73iUfKgaPBL
-	 mQWQhS2FBN51eUIHctDc3ly2TIhN4G993EYH8/mPynlzpXsrqTlTBXyXwhoZE7TE7CJUN
-	 WEpQSeIjDhUJO9rhSj0g/dl2A+FTtNQQE4mEqO8Tw51p744IyI4VIt53yNxeQCYAhQ/l4
-	 vHwd7q3MZNjCNXUNyQxXUdsbI7cW/FMMCNBTJco0AqvGhN2HXn4jd2OpkJLHHWMKIMw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=ZO1fMLttIHkTCyszlbkrJnKKvnU7RL1WPeeLaLLTGWc=;
+	b=eZc9gz4x0MblOAEWGR2XX8vhZRbJGCT87QYifjNUE3OmhRE9OGpD6p9B3VCZUBZP/ML+
+	 97xOw3EYzZsJH9SqJ/kruIhqS/0nPiNJ6SYkWMoCbXGI6xvbOXxxvkCWtX0rVDyaZWuLZ
+	 Wu1uCq6UYshlahH8EcEamZ0fy5+4LjIjmjDLvvzLaMw/5bjN2VR0BmWLfxomfVsHAJHWI
+	 wT4YQTN3CcyqMIsx3OA5gnpjz6fFtOL4BcTL168NHESFkHvvSyL6e6z0CMfaFxeSk649t
+	 Q9JJVMLFWHdnFGj/KpqinJ/dh3TEVFm+cz6GNNs3ZTgHwWD3nJQlrXuoeVhmghvaklw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fgn1vHOS;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QVUoNIrc;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E05606A326;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E05606A32D;
 	Mon,  7 Dec 2026 11:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0E05606A326
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E05606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fgn1vHOS
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QVUoNIrc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=y7
-	/JOhMBkpeB1qsdTck8E34AVJfBdyMPfIbYkwAAr8c=; b=fgn1vHOSGy9I5xkm2w
-	ogImqkNbXLPgKPybGAO21ITzp4khhobs4417I2Y4TDZHso/JrcreoO2bjRuG0i0X
-	xgYUTZYtL7gCq0R91JTGUrcrDeCid143Zm7lefePqLrQ+xvcjfOjCueFiChZdlq5
-	hco0PYsZSo2HiqX3JhYcWF+NI=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ZO
+	1fMLttIHkTCyszlbkrJnKKvnU7RL1WPeeLaLLTGWc=; b=QVUoNIrcjIA2JJGVLY
+	uIjmDEH0gmhiU/JhWi4u/taAPW5uxb7qWA1r+a+Yf/O50mq+IwBhq2MYnMlen3Qp
+	DtOr0zK5WnQgiwZ172VnzYX0v9anhQH04/hu9rUJGbOLJyjZWlIptOmn/HwEOiNj
+	9FcZCenqlOOYtzcWgD8bQrvm0=
 Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S7;
-	Mon, 07 Dec 2026 19:55:25 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD354aonhZrDhbdNA--.39806S2;
+	Mon, 07 Dec 2026 19:55:21 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -53,12 +52,10 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 5/8] x86/PCI: Warn when BARs overlap ECAM
-Date: Mon,  7 Dec 2026 19:55:01 +0800
-Message-ID: <20261207115504.1682865-6-hsyysy@163.com>
+Subject: [PATCH v2 0/8] x86/PCI: Keep ECAM out of the MMIO allocator
+Date: Mon,  7 Dec 2026 19:54:56 +0800
+Message-ID: <20261207115504.1682865-1-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207115504.1682865-1-hsyysy@163.com>
-References: <20261207115504.1682865-1-hsyysy@163.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,145 +66,88 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S7
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1kCrW7tw47Zw47KFyrXrb_yoWrZFy7pF
-	ySkan8Kr45Xr1fWrsxJ3W8Zrs5uayv9FW5Jw13Gwn3ZwsxAry7Xr1Uta4jgry3XrWqqFyY
-	qFZ0vrWUGF4DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlLvNUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7g4zZ2sWnq7LTwAA39
+X-CM-TRANSID:_____wD354aonhZrDhbdNA--.39806S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWryDKFyDur1fWrW8JF48Crg_yoWrGFy8pF
+	Z3Xws8Kw4DWryIyFsIvr109ryrua9YgF45JF47Gw1xAanxGF12qr4jka45X34rCr4SgFWj
+	vFW5G3y8Cr45AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDKs8UUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7QsyZmsWnqu-jQAA3I
 
-insert_resource() nests a resource that is completely contained in ECAM
-under cfg->res and returns success, so checking the result of
-insert_resource_conflict() misses the most interesting case: a BAR that
-firmware programmed inside ECAM.  It also reports empty bridge windows
-that merely contain ECAM.
+pci_assign_unassigned_resources() can assign device MMIO inside the ECAM
+aperture.  Linux accepts an ECAM region even when firmware did not
+reserve it in E820 (199f968f1484), the E820 clipping is disabled by
+default on machines with a 2023+ BIOS (0ae084d5a674), and the "PCI ECAM"
+resource is only inserted into iomem_resource at late_initcall, after the
+addresses have already been assigned.
 
-Walk the PCI device list at late_initcall and report standard, ROM and
-SR-IOV VF BARs whose ranges overlap an ECAM region.  A single device
-walk compares each BAR against all snapshotted ECAM ranges.
+On an AMD platform this placed a 32-bit device BAR inside the ECAM
+window.  The overlapping BAR aliased configuration space accesses and
+made the device unusable.
 
-Treat a BAR that is already linked as valid even if PCI core has not
-cleared IORESOURCE_UNSET yet, and keep an unlinked fixed BAR that
-pci_claim_resource() failed to claim.  Skip unlinked zero-based, unset,
-or disabled resources.  Read dev->resource[] under
-pci_rescan_remove_lock() and device_lock(), so PCIe hotplug reallocation
-and sysfs BAR resize cannot expose a transient range.
+Patch 1 fixes a pre-existing underflow in pci_clip_resource_to_region()
+that can turn a non-intersecting resource into an all-ones range.
 
-Snapshot the ECAM ranges under pci_mmcfg_lock, so a concurrent host
-bridge hot-add cannot push an existing region out of the array.  Derive
-the range from address, start_bus and end_bus like the allocator does,
-so a stale cfg->res.end or a cfg->res reset by
-release_child_resources() does not change what is reported.
+Patch 2 adds a pcibios_alloc_resource() hook to the generic PCI
+allocation path.  Patch 3 keeps cfg->res in sync with the bus range that
+pci_mmcfg_check_end_bus_number() corrected; it does this after the early
+reservation check so the sizes tried by is_mmconf_reserved() do not
+change.
 
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
----
- arch/x86/pci/mmconfig-shared.c | 93 ++++++++++++++++++++++++++++++++++
- 1 file changed, 93 insertions(+)
+Patch 4 implements the hook on x86.  It splits the requested range around
+ECAM and the other reservations the allocator would clip (E820 entries
+when pci_use_e820 is set, and the BIOS ROM area), then tries every free
+subrange.  This keeps the space on both sides usable, checks alignment
+per side, and also covers a root window that is itself inside ECAM.  BAR
+allocation and ECAM registration share pci_mmcfg_lock; a hot-added
+aperture is rejected if any valid BAR overlaps it, including a BAR that
+contains the aperture and fixed BARs that were not claimed.
 
-diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
-index 115a1e5ca..c693ccb9b 100644
---- a/arch/x86/pci/mmconfig-shared.c
-+++ b/arch/x86/pci/mmconfig-shared.c
-@@ -1028,6 +1028,99 @@ static bool pcibios_bar_overlaps(const struct resource *ecam)
- 	return false;
- }
- 
-+static void __init pcibios_check_bar_overlaps(const struct resource *ecam,
-+					      int n)
-+{
-+	struct pci_dev *dev = NULL;
-+	int i, j;
-+
-+	/*
-+	 * PCIe hotplug reallocates resources under pci_rescan_remove_lock
-+	 * without taking device_lock() for every BAR write.
-+	 */
-+	pci_lock_rescan_remove();
-+	for_each_pci_dev(dev) {
-+		device_lock(&dev->dev);
-+		/*
-+		 * Check the standard BARs, the ROM BAR and the SR-IOV VF
-+		 * BAR resources.  Bridge windows are not reported: they
-+		 * legitimately cover ECAM, and a BAR is what aliases
-+		 * configuration space accesses.
-+		 */
-+		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
-+			const struct resource *res = &dev->resource[i];
-+
-+			if (!pcibios_bar_valid(res))
-+				continue;
-+
-+			for (j = 0; j < n; j++) {
-+				if (!resource_overlaps(res, &ecam[j]))
-+					continue;
-+
-+				pci_warn(dev, "resource %d %pR overlaps ECAM %pR; configuration space access may be corrupted\n",
-+					 i, res, &ecam[j]);
-+			}
-+		}
-+		device_unlock(&dev->dev);
-+	}
-+	pci_unlock_rescan_remove();
-+}
-+
-+/*
-+ * Report BARs that ended up inside ECAM.  insert_resource() nests a
-+ * resource that is completely contained in ECAM under cfg->res and
-+ * returns success, so looking at the insertion result alone misses the
-+ * most interesting case.  Walk the device list instead and report the
-+ * actual BARs; this also avoids reporting empty bridge windows that
-+ * merely contain ECAM.
-+ *
-+ * Snapshot the ECAM ranges while holding pci_mmcfg_lock, then walk the
-+ * devices under device_lock.  Use the same address/start_bus/end_bus
-+ * range as the allocator: cfg->res can be stale or reset by a hotplug
-+ * reallocation round.
-+ */
-+static int __init pcibios_check_ecam_overlaps(void)
-+{
-+	struct pci_mmcfg_region *cfg;
-+	struct resource *ecam;
-+	int n = 0, i = 0;
-+	u64 start, end;
-+
-+	mutex_lock(&pci_mmcfg_lock);
-+	list_for_each_entry(cfg, &pci_mmcfg_list, list)
-+		n++;
-+	if (!n) {
-+		mutex_unlock(&pci_mmcfg_lock);
-+		return 0;
-+	}
-+
-+	ecam = kcalloc(n, sizeof(*ecam), GFP_KERNEL);
-+	if (!ecam) {
-+		mutex_unlock(&pci_mmcfg_lock);
-+		return 0;
-+	}
-+
-+	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
-+		if (!pcibios_ecam_range(cfg, &start, &end))
-+			continue;
-+		if ((u64)(resource_size_t)start != start ||
-+		    (u64)(resource_size_t)end != end)
-+			continue;
-+		ecam[i].start = (resource_size_t)start;
-+		ecam[i].end = (resource_size_t)end;
-+		ecam[i].flags = IORESOURCE_MEM;
-+		i++;
-+	}
-+	mutex_unlock(&pci_mmcfg_lock);
-+
-+	if (i)
-+		pcibios_check_bar_overlaps(ecam, i);
-+
-+	kfree(ecam);
-+	return 0;
-+}
-+late_initcall(pcibios_check_ecam_overlaps);
-+
- /* Add ECAM information for host bridges */
- int pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
- 			phys_addr_t addr)
+Patch 5 reports BARs that still overlap ECAM, including BARs that
+insert_resource() silently nests under the ECAM resource.  It uses a
+single device walk under pci_rescan_remove_lock() and device_lock(), and
+snapshots ECAM ranges under pci_mmcfg_lock.
+
+Patches 6-8 fix hot-remove: match the bus range recorded by ACPI even
+when is_mmconf_reserved() reduced end_bus; use remove_resource() so
+bridge windows nested under ECAM are reparented instead of left
+dangling; and protect the APEI list walk with pci_mmcfg_lock while
+reporting the actual mapped range.
+
+Changes since v1:
+- Add patch 1 for the pci_clip_resource_to_region() underflow.
+- Fix the hostbridge-probed wording and add Fixes: 56ddf4d3cf04 to
+  the cfg->res sync patch.
+- Rework the registration check: scan all valid BARs, including a BAR
+  that contains the aperture and fixed BARs that were not claimed.
+  Drop the cfg->res.child check so a same-range PNP0C02 reservation is
+  not rejected, and remove the unreachable allocation rollback/retry.
+- Use pci_rescan_remove_lock() and device_lock() in the diagnostic
+  walk, and snapshot ECAM ranges under pci_mmcfg_lock.
+- Split the hot-remove fix into three patches, add Fixes tags, and protect
+  the APEI walk with pci_mmcfg_lock while reporting the mapped range.
+- v1: https://lore.kernel.org/linux-pci/20261207100335.1563974-1-hsyysy@163.com/
+
+The reported platform has an ECAM region that is not described in E820,
+and the host bridge _CRS window covers it; the accompanying report
+includes the relevant dmesg and /proc/iomem data.
+
+Yang Siyuan (8):
+  PCI: Avoid underflow when clipping a resource to a region
+  PCI: Add pcibios_alloc_resource() hook
+  x86/PCI: Sync ECAM resource after bus number fixup
+  x86/PCI: Avoid ECAM when allocating MMIO
+  x86/PCI: Warn when BARs overlap ECAM
+  x86/PCI: Match trimmed ECAM range on hot-remove
+  x86/PCI: Reparent ECAM children on remove
+  x86/PCI: Protect APEI ECAM walk with pci_mmcfg_lock
+
+ arch/x86/pci/mmconfig-shared.c | 397 ++++++++++++++++++++++++++++++++-
+ drivers/pci/bus.c              |  28 ++-
+ include/linux/pci.h            |  11 +
+ 3 files changed, 420 insertions(+), 16 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
 2.56.1
 
