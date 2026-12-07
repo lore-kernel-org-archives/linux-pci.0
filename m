@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.102
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649911;
-	b=Ss3Ek7/Ez8hsuvwSR8xGe/bpDHWKlD7IKp7fzxonkPpI39dBoPrEMwS1KJjVBJH1XBBG
-	 3xygwF9I2IhHnzNjke6pOSs46mOTB9IAhIVJySgRi0y+t7Ch+UebAmB+OWAisYUKpGpAz
-	 5q14KN7Z2igCJi788SYI/vGW96WG8QL4cIpqmuum+95TT49elcgh5PENKnnniDtuc/C7Z
-	 gqc6HMV5n8o5v1d2DmXuaI5v8LGQUDQz3FHU2cqvK/i/Gjr2ZibP1T2cxMlGAm3V6TU5O
-	 +X3K0B/oQyF3U77LiKUP5RGG5wcaG2eYuEO1nQE8+e2fJB0iPzaGXyWzzWY5N4wUCjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649911;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DtpJpa0AmswWI4G0YtmOygn5Yb4IYGLj6L9F+EZePXc=;
-	b=mI4eQLjzHEAd+EVth9Fn0+R01ekZrKG0FWNEwT/AspUchn0+UwAdfTYMD4Rs17ylXkyg
-	 Mc9gtJqcCPcVirnoxGiVN82X0FA2XHahaYO+3CqGHqCJ6UR1Nu3S5g/YDaxpGhIyMlCSn
-	 TpIUWXr6oFZGXSgPaB7ftga29X/JaDeSIhc0LmhjVJ7OtKYANGEk4zJwPGoUX/X83mwRd
-	 11bjC2sBE/KN3uwYhv9qqPw2FyGdaujVLYzfCD2L+dM4JJvjirf9MjViNhhpMHSYXFU+2
-	 TKd88FVD+bqi6zOuBlAOhZTZdqvkjUxmNX9crZNvGWyM6BL5s4moSv51080Vyfbg7bQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=LEWdquIg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.102
-Received: from LO0P265CU003.outbound.protection.outlook.com (mail-uksouthazon11022102.outbound.protection.outlook.com [52.101.96.102])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796649962;
+	b=iVugpSxb4S4qCR0NfVRq07wg4Y0WQrcZr4BJkhx26qOpDaFFtBDoquZfHts5Ds+5qH66
+	 0fyjOSa9u5upefgylNj5ENaSyjX2Jej1LtFyZA7fE6QvHBrQbI05IOoQYu8B70Ue96a9+
+	 DrCAJ5VjtQ7zoaiKBNzF/bMm5fN7LjeLHcHPc7DHFQAJjAYPn/p4OcxF6YeO3KwKTWb8R
+	 wZf62dZ547VprxE3BBOMiRaD+KxS5ROoVKGoh/5oeI6SIoStBAgQkCadWYFjN2IxpQn9r
+	 gfOFGkRkeC4Ys7+vRS0ucEVjRjy01nRByIRJ6ixONOANQ+vuUaLajasPWhfI31cZDog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649962;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=abK0gpi5oSs3KaU5Gm5f8vss42WWIZi1lYlOUMrl2X4=;
+	b=TWyGc5AdmnjJh+F++U0k3mdRu1393Q9ApaJLLdDU5f1MCc6k3zucuTjNM3feykJZlY4k
+	 O+nBHzEbg3fWIFg+ieYhWWmrQ6vp1FfrQaRN6TXvfJT5zun9qjS9DTRWJTZBUVGDKuuOp
+	 zSUxdtRxVtyuq4oIiFFyiOqghP9xgX5AvCNHpZYzwOOO+tfpzZVaVP0iUsUsEkDaqDhtr
+	 aMsT9zZ2Utzz0tUCmcdsJ8lP9vhpxlumSspDyc7ubWEO9tpi6myrYBo3tDfi38VMoyUEW
+	 4bqXe9+KuMJkqWXHxrvozWX5A0OFiye9C/EjbqSslVjT1Vyxa34ESqQnfBWYIBRUI6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdoEEeNd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0432E606A31F;
-	Mon,  7 Dec 2026 13:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0432E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAD0606A31F
+	for <linux-pci@vger.kernel.org>; Mon,  7 Dec 2026 13:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=LEWdquIg
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tm+ruLSfVygayrgitGtyhHsUS7/WYWYeh0W6kOUssdJiSRsuUh/4FQcT8EgS4m1UpA86n5+kuxyT4Fc0zeNNTsJxpLH0ZKOy9r/ow3XsbsHBdB1qvVaMU7G5c5eN6Phi/ADuQ5PEbM08vHgXazyfv8H5HELqXD+1hZEWbDYQSWTBsrdxru+CtG8MD3KZZwuzS4Kgm2TNw8fRK3PoiHiJ7ZVFCx0EeftMaqyvzxL4/1ENgtyeUgXtaREK07+FrRqI4YSRyt380+Salj3T3X4Ht/pE5Zl04QXbbCEbbcM4Dmao6jhfMlL7BubOiuXKHyGCmJMNjk/D/XxyMK+VNKS8hQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DtpJpa0AmswWI4G0YtmOygn5Yb4IYGLj6L9F+EZePXc=;
- b=h8wlVoDhEj+YHJrtOqgC/HzFIL/H14jYsMbMD3fdUBWFmVrwDb5yvnMEprAkua6hpMtiftsagWriIF5YSkzQ765ZxoAE9gBURSBIr5upLBwDkp0HtLjoxSSNY35PQrOfwa85WB6BcAUFTmD7Qj1+6fGlwzHqyngx72mFZKMyHDflcreSW/MLNXX1aj6lTZjwKl1AQO5+lJf0BVhJgDCFlpHflYSSXurvluTFk543ijJgr07UvVXN5aSsBhAdsrzuyKy0weZIOAlbACfbLWidpJEIfTxwcAXBizYa5H7DdCzUoEvBvXxYzLYZOU8cvYXoOf+SiUTth32BAjp51Vn6hg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DtpJpa0AmswWI4G0YtmOygn5Yb4IYGLj6L9F+EZePXc=;
- b=LEWdquIgWssfjcN5QJpU5GOzfrEN7CqytFrxHQnfT2pEB0UI/614+LQYaILp4nYzbjbEpbJROZraLiqgXgop7ovB9oKfGLQeBzH1IULSlTw9UVGtwZHdRaD+jRqOZIO6PE+eKR1yLG2qwOl7sPRvB7CWpRnGzky37aHCQN9JzqQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWXP265MB1863.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:3b::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 13:25:06 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:25:06 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdoEEeNd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1CBF1F00936;
+	Mon,  7 Dec 2026 13:26:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649961;
+	bh=abK0gpi5oSs3KaU5Gm5f8vss42WWIZi1lYlOUMrl2X4=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=WdoEEeNdTgpTSkm2iuMyZuNDGV3bsSny0c8AnX/s/GCVl6gwi17CckxfiYEQB5eE7
+	 fV3TDYHh37gPJdvjDXKZT6RgAuXqsPZ1Lgo7OOLhORqBzzyBA/dCAsKgjBU4ShDP+4
+	 aUb6MP3yhl6R9wplsOxrBCY1gWQMV/HxeFI+7OMIhd3cJp1+MECHW63P6mx6GGt7Ln
+	 bthNsg0kyWKYV+0JA3tuBdBvtCm8lmaNkmM0btXA2SeV40NjOHEAbUQPWXDrYnYdWT
+	 DhIvEVMOikaM8LTdLGbVh4k+orh7P9NTmpVCgN86hmLcCZLQ2OZSHGzvtKM1P9vLnA
+	 bpV59n1MhvVQQ==
+Message-ID: <sashiko-outbox-254128@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/8] x86/PCI: Avoid ECAM when allocating MMIO
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yang Siyuan" <hsyysy@163.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261207115504.1682865-5-hsyysy@163.com>
+References: <20261207115504.1682865-1-hsyysy@163.com>
+ <20261207115504.1682865-5-hsyysy@163.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 13:25:05 +0000
-Message-Id: <DNEJ8K4QVLXI.2Y83XEKYTT2X0@garyguo.net>
-Subject: Re: [PATCH 0/7] rust: treewide: remove driver unbind callbacks
-From: "Gary Guo" <gary@garyguo.net>
-To: "Danilo Krummrich" <dakr@kernel.org>, "Gary Guo" <gary@garyguo.net>
-Cc: <gregkh@linuxfoundation.org>, <rafael@kernel.org>, <johan@kernel.org>,
- <david.m.ertman@intel.com>, <iweiny@kernel.org>, <leon@kernel.org>,
- <ojeda@kernel.org>, <boqun@kernel.org>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <acourbot@nvidia.com>, <work@onurozkan.dev>, <igor.korotin@linux.dev>,
- <bhelgaas@google.com>, <kwilczynski@kernel.org>, <markus.probst@posteo.de>,
- <driver-core@lists.linux.dev>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
- <linux-serial@vger.kernel.org>, <linux-usb@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261112005455.1224352-1-dakr@kernel.org>
- <DMT4Y6N50BGG.3IEM84MO461ZY@garyguo.net>
- <DMTB44YUT8RP.1TL0XPUEC4H6J@kernel.org>
-In-Reply-To: <DMTB44YUT8RP.1TL0XPUEC4H6J@kernel.org>
-X-ClientProxiedBy: LO4P265CA0148.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2c7::12) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+Date: Mon, 07 Dec 2026 13:26:01 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,93 +58,137 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWXP265MB1863:EE_
-X-MS-Office365-Filtering-Correlation-Id: ab72ed87-0cfe-467b-9663-08df54658210
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|10070799003|23010399003|366016|1800799024|376014|10067099003|261021135927099003|56012099006|261028144727099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261026121527099003|261102123227099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	lhV3abUatX7WXx0cQYcTUXZceoWo77Pbjdaw0j8+Vfbaf+LY2vehYT2xnOEE3TM7O8fAObmoTaVYD1TA97HtyPNHCvMEBbm92GYR+LyQ9Z0niB0LyPukwK0DmFk+F52GbR9uF2RB0fMv4mjfk9zphT3j+1R0Dns1uFVPbI+hOgWQM0D8RhOTloKb5RBU8Lc9jqMSJ3EksD73qsYi48Mf1jLgJieRCOixUUa2nP5A0kXZGvpAQAFIMjLVxwnsnRllZiJT69HiH7j7/uX12wQkWT99rRi+IWBAZcyiuyhjmw5lVL0c4OE5fTxeLxrACUmNAaUaZKKBgCP9JXlhipmQ3QQYYkdH0+aFkREmRuD5HtN+hAEl1pWuq1pnoZlConweru28cj9Q5NlNqXUh9JXOOlZ47rZhBSkMOF1K1mYaZX6liYXP7RDzDQubk6YZveOAY99SUi4h86T11DXQSpYMvIBRlXz3PDm97/RuT2ob5k5FOM6VV+cwM334dYaZXFEHKuJIx+zR8k59I8p/tgZAFpuyvFFAR+VllomGQsoD+u09nMB2eF5ZZKSywN75kOBWsuMGE2IVgrYy9liUHBeaz8YsfN9Xl4s1dVujGbzB5d38O4i9eKL8/fBDKarS+YcOb1atqVfDth2H5AnsZM010nORp4XwjZru3JGm+79O8c8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(23010399003)(366016)(1800799024)(376014)(10067099003)(261021135927099003)(56012099006)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261026121527099003)(261102123227099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?V0ZnUVpqazlnSDYvbU1pTVlSaDZVMkExdkhNVTlQQTl4WUtWSWR4TVp3K01C?=
- =?utf-8?B?c2JFdXJkNnhPMWg1QnMxeTlyNS9POGt2WFRDaXlpM1l4dWxkYTFkTVFmK3Na?=
- =?utf-8?B?MjJKMUR0WXQ3Q3BJdFNOeFVpTXlJWFRaVTBQSC9la21udXpVMHBnbEVpbnVX?=
- =?utf-8?B?VWhzRFRUY0tjSG8rdk1hRnpQWWNhTmJOY3UyMEtRQ3Z3UUk0OHh2QThXUG9Q?=
- =?utf-8?B?aDh2SDUxbWx1c011VlQyT3F2dG5ZRXVjakNZbU0xdEJGRHZYeFVGVkxuZWFu?=
- =?utf-8?B?WUZGT3BBVitzMFBPN21CUnBSWURvV1I4c1Ivd01URmJDY1ZTeDhlbWRrZnZN?=
- =?utf-8?B?WXZtUitOelFlZjZ1K2pMTk81ZU0xdVVjQjlweWl1enNrd3VCRUJDWHg2d09p?=
- =?utf-8?B?andBeTVUZXZNWHYwMmhVeUtpZlNYdzlwNk9lQzY3RXpZK25EOEhteWhpaVdq?=
- =?utf-8?B?aXB3anV6UHJCQ2RNQ1RvT2VkNUQ5OWVESjJtam93eDZEUnh5Um0wOEF0cWV0?=
- =?utf-8?B?QXZDWWZVNWlkTndxdFBvWGpML2IvRThXZms1WnNuMnlDYWlTbWltM0pveGFY?=
- =?utf-8?B?Ymh0dG0wODlHSnQvZFNuMDBscUhOYVhYMHo4dVovSWlMa2VJWXJINFNweDRG?=
- =?utf-8?B?ZXFlZW8rZnNza3lVU1pJS2JVbUF1YTBXUGM5dnJXQ2V1MXJRNkMwb00yNmN1?=
- =?utf-8?B?OC9xK2ZNTHVEYnJ6WFc0RmJOQ3FWMzZyY28wVjB1dVlIZ2lVa1crQnBIbm9X?=
- =?utf-8?B?V2RPeXRmaitqUUgvcStMQ2JaK0VQNyttMWdqSEFzRWZ4ZmJLWU9IcTZNVEN2?=
- =?utf-8?B?eXg4NXdaSkhQUitpb1lCV1VVV2twbjFxZFRxV3dPYm52a3A0UHZPbzNNazRK?=
- =?utf-8?B?c0tmSks1c1ZqNHdsVW9yYmNOb2QvSnJXRmlCbWs2Y09DK1FXTDd0ZVJpOGtu?=
- =?utf-8?B?a3ZvbE5RR2syMnRDckwyQkdQWkNCUE9mWGpyaGZmL3BvMjYrY2h5RnVDU2Zq?=
- =?utf-8?B?ckZjTXhCN2JNWEJKcW01VVdGMXpoWithSngrS0wvUmlIWWhqdXROaXl1UkxQ?=
- =?utf-8?B?Q2IyWit6K1k0U08xa2hRbHREeDFWaUo0YzZlb2JhNWZFQWh5dXNiaEVoeEVX?=
- =?utf-8?B?OUFjTlpCdDRvcmwra2FaczMrUnVQQ1JjbXYxakd1VGdweEJveUM3ZkJNSTYr?=
- =?utf-8?B?Q3Q0eFMvREVidmJBWkJmNnFjYjdmbXhyRVkzTCtTMGdvc0xZQ0o3S21aTmRB?=
- =?utf-8?B?WHVuYkN4L29CZktPcm8vM21NWVhvbzVPZ0pyZ2d5bmlkYVdOUk9VRmp6TXFY?=
- =?utf-8?B?RjZOV1htRERYTVpMQzBQV1dzZnlVV01KbVlmdTlaN0N2Y0NISFJFWUJJSmto?=
- =?utf-8?B?NEN3Rm8xYjh5SHhXcXJDdkRIRUhzMjZiT09xbDhjZzlmMVU3aUhrOUN6QWZW?=
- =?utf-8?B?cFdtdWJ4N2FkR1NQTG8xUFRMa2wwZjhzajQ3Z0NrR0NXdWRnY2xRZ2hvSHhR?=
- =?utf-8?B?ZjZmeDM2K3AySzVhbXdDcVlFenJtaFBDeDZBV3YvMWJZeU4rbWY5bVpuMmVI?=
- =?utf-8?B?Sm8xWHRRWlp4T2RCSjJUWmY1WXluMCt3bCtVV21ZQWEzMXNDRkJIT0RtQ3Fy?=
- =?utf-8?B?TEpPamtFVzgvVGhyYUZ5QXcwVGhyVnZjRDZJejV0a2ZiZC9ienFWOFNsZzRw?=
- =?utf-8?B?Z3AwWTkralZvczBUQnpEMnRIc255ODZsaStINk5kOWo5ZVFqYkJ0dFdMNEsr?=
- =?utf-8?B?WmEwZnJjcTJBWERCWDdnYkM3RWVqZGZMZHZUaW1xVzNpRmNLUG9uK0VVVjBI?=
- =?utf-8?B?ZDU0T3BvbzNjU09hYzQ2a0dOV0F3NmZsL2RscWFzY1czOXQydUJkUEVLY3d4?=
- =?utf-8?B?K1FDVi9YYWxQVm9SL3p2b05oODFQUjdTUnJvcHZIMW9aL2Rjc01FNndmUXlW?=
- =?utf-8?B?RG5JZ2dVdVpMQU0ycXMyRzRtb2g2MGo4NFRYYWVpVGlnNHlacDNiaHFtYXFr?=
- =?utf-8?B?WWhjK0JjeGIzOXdkdUpnNldzVHdoNGNTbm11c1JSTVBkbExXV2lHRjFXcjJ4?=
- =?utf-8?B?N0NoZGViamVqdnVEWng4K1ZwME1adjJmRVJJVDk4aDl4Q2JxSmNKMTh3Nis2?=
- =?utf-8?B?d0hJTEU1TzN0OVFLbkVVSnRYWHNaRmtHQUhTSnpOd1doS3JKSWpDaGV6N1ly?=
- =?utf-8?B?T3N3cnVic3VtaHU1MUZUT0d5T3I3ajYzWjFlYnA0YnM5TlBSekVOQ3hrczAz?=
- =?utf-8?B?OHBkTjJFQjdtdHVIODhCNjQ0QWRTLzhxSHZ0ZXBLcjh4cGlEUmhsVXY2VS9i?=
- =?utf-8?B?akN3UXMzaDdadmFZVG4vQkIrVElHUkNaaEJqRG1xNDZJZC9OUU9LUT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: ab72ed87-0cfe-467b-9663-08df54658210
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:25:06.1850
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: J4vgsqz5gKZvkKntGaRiNSAiTmoOEWpn4CpPJy5SeSFEM827diNo9jBFEGx4T7zdiU8lofxEvcnaKcscrE+VIQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWXP265MB1863
 
-On Thu Nov 12, 2026 at 2:37 PM GMT, Danilo Krummrich wrote:
-> On Thu Nov 12, 2026 at 10:47 AM CET, Gary Guo wrote:
->> On Thu Nov 12, 2026 at 12:52 AM GMT, Danilo Krummrich wrote:
->>> The driver model uses native Rust lifetimes, allowing driver data to
->>> retain device resources and a bound device reference for use in its
->>> destructor. Separate teardown callbacks are therefore no longer needed.
->>>
->>> Remove unbind() from the PCI, platform, auxiliary, serdev and I2C drive=
-r
->>> traits, and disconnect() from the USB driver trait. Move the affected
->>> sample teardown into destructors and update the driver documentation.
->>
->> unbind() has the `Device<Core>` state, which the destructor won't be abl=
-e to
->> get. Are we sure we won't need it in the future?
->
-> Yeah, unbind() was only ever meant to provide a Device<Bound>, so drivers=
- could
-> access device resources (such as I/O memory) to communicate with the devi=
-ce for
-> teardown.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] x86/PCI: data race and TOCTOU in pcibios_bar_overlaps()
+- [Medium] x86/PCI: pcibios_bar_overlaps() skips P2P and CardBus bridge
+  windows
+--
 
-Ok.
+commit accc3e976f6555b526fdcf7120b829dc0948c65c
+Author: Yang Siyuan <hsyysy@163.com>
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+x86/PCI: Avoid ECAM when allocating MMIO
+
+This commit implements pcibios_alloc_resource() on x86 to split MMIO BAR
+allocation ranges around ECAM, E820, and BIOS ROM reservations, and adds
+an overlap check in pci_mmconfig_insert() to reject hot-added ECAM
+apertures that collide with existing BARs.
+
+> diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-share=
+d.c
+> index 41cf6ffbc6214..115a1e5caa936 100644
+> --- a/arch/x86/pci/mmconfig-shared.c
+> +++ b/arch/x86/pci/mmconfig-shared.c
+
+[ ... ]
+
+> @@ -800,6 +822,212 @@ static int __init pci_mmcfg_late_insert_resources(v=
+oid)
+>   */
+>  late_initcall(pci_mmcfg_late_insert_resources);
+
+[ ... ]
+
+> +/*
+> + * Check whether any valid BAR overlaps the new aperture.  This catches
+> + * both a BAR inside ECAM and ECAM inside a larger BAR; the latter would
+> + * otherwise be nested below that BAR by insert_resource_conflict().
+> + */
+> +static bool pcibios_bar_overlaps(const struct resource *ecam)
+> +{
+> +	struct pci_dev *dev =3D NULL;
+> +	int i;
+> +
+> +	for_each_pci_dev(dev) {
+> +		for (i =3D 0; i < PCI_BRIDGE_RESOURCES; i++) {
+> +			const struct resource *res =3D &dev->resource[i];
+> +
+> +			if (!pcibios_bar_valid(res))
+> +				continue;
+> +			if (resource_overlaps(res, ecam)) {
+> +				pci_dev_put(dev);
+> +				return true;
+> +			}
+> +		}
+> +	}
+> +
+> +	return false;
+> +}
+
+[Severity: Medium]
+Should this loop also check PCI-to-PCI and CardBus bridge windows
+(PCI_BRIDGE_RESOURCES through PCI_BRIDGE_RESOURCE_END)?
+
+Unlike host bridge windows on pci_host_bridge->windows,
+dev->resource[PCI_BRIDGE_RESOURCES..] are positively-decoded downstream
+MMIO windows.  If one contains a hot-added ECAM aperture,
+insert_resource_conflict() nests cfg->res under that bridge window.
+
+Hot-removing the P2P bridge then calls release_resource() in
+pci_free_resources() without reparenting children and frees the pci_dev,
+leaving cfg->res.parent dangling for a use-after-free when
+pci_mmconfig_delete() later runs.
+
+In the reverse containment direction, the bridge keeps decoding MMIO
+inside ECAM while new BAR allocations behind it fail.
+
+[ ... ]
+
+> @@ -844,9 +1072,12 @@ int pci_mmconfig_insert(struct device *dev, u16 seg=
+, u8 start, u8 end,
+>  	} else if (!pci_mmcfg_reserved(dev, cfg, 0)) {
+>  		dev_warn(dev, FW_BUG "ECAM %pR isn't reserved\n",
+>  			 &cfg->res);
+> +	} else if (pcibios_bar_overlaps(&cfg->res)) {
+> +		dev_warn(dev, "ECAM %pR overlaps an assigned BAR; not using ECAM\n",
+> +			 &cfg->res);
+>  	} else {
+>  		/* Insert resource if it's not in boot stage */
+> -		if (pci_mmcfg_running_state)
+> +		if (pci_mmcfg_running_state && !cfg->res.parent)
+>  			tmp =3D insert_resource_conflict(&iomem_resource,
+>  						       &cfg->res);
+
+[Severity: Medium]
+Can pcibios_bar_overlaps() race with concurrent BAR release, resize, or
+restore paths on another bus?
+
+acpi_pci_root_add() calls pci_acpi_scan_root() -> setup_mcfg_map() ->
+pci_mmconfig_insert() before acquiring pci_lock_rescan_remove(), so
+pcibios_bar_overlaps() runs with only pci_mmcfg_lock held.  PCI core
+paths like pci_do_resource_release_and_resize() do not take that lock:
+
+CPU0                                CPU1
+                                    pci_do_resource_release_and_resize()
+                                      pci_release_resource()
+                                      ...
+                                      pcibios_alloc_resource()
+                                        mutex_lock(&pci_mmcfg_lock)
+acpi_pci_root_add()
+  ...
+  pci_mmconfig_insert()
+    mutex_lock(&pci_mmcfg_lock)
+    pcibios_bar_overlaps(&cfg->res)
+      /* skips released BAR */
+    insert_resource_conflict(...)
+    list_add_sorted(cfg)
+    mutex_unlock(&pci_mmcfg_lock)
+                                        /* allocation fails */
+                                      pci_dev_res_restore()
+                                      pci_claim_resource()
+                                        <-- BAR overlaps active ECAM
+
+When insert_resource_conflict() reparents a contained bridge window under
+cfg->res, the subsequent pci_claim_resource() only checks siblings inside
+that bridge window and succeeds, leaving an active BAR aliasing ECAM.
+
+Separately, pcibios_bar_valid() reads res->flags, res->start, res->end,
+and res->parent unlocked while pci_release_resource() or
+pci_revert_fw_address() updates them in separate non-atomic stores,
+causing a data race (including torn 64-bit reads on 32-bit PAE x86).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115504.1682=
+865-1-hsyysy@163.com?part=3D4
