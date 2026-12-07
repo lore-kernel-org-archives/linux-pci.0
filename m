@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796644117;
-	b=Yepy2lALnOna/QHH5MGJcS3VNspDjJRllL814dHJJHSyWJ7yhlLbbZkIQSLROeKECdyB
-	 8W9pADDujpMw56a87JhnzcvA/mglRlnIB00NE7wXXOejSOKeEn/Ouou8lHPToNXXgrnRn
-	 GnH1G4W8U3SvrWvm9bla4/KK+LPirQHIreUOgxWbG4obzJ+4zy6Nx1ULPxyUylx2qjanU
-	 aKjY1Wb98x2NzsW0yCD0x6YbbUey3O90yMfTFXsXp8nwNxfiLS7a1uQzk0uJS5VgmwL5d
-	 MF5mP+A2jSX3C6ZSnJHLGbp2NM8gk+jwTDT6K/2+ybOH7Hc3n7WPWuskQRwfBLUJEog==
+	b=RsRe241kpqbE5w9FjUVFvnamTgAkUw/HOAiCDn+nGKcMxsSwlLvJSMQ1PiiwjgFp0IRV
+	 cEri34pQ3+vmwQkvJcKjPKZwi19s2yaFZqTM91iVHmzwECEGu6kEK1ORxQ1273p3bQpbd
+	 ggvftH2em0ODe2LqNgDpoHZzOmCbnV3UgBnWm5yOpoHwh2QjcWM/me0UUvWdUG1kTZB2V
+	 egMpOpy8E6lgDjqnsYOJgshCgBjMzje6dOrdAmOJQhu6xxyEsu1hSeFp2x866C9hhduoC
+	 pXuiNRWcTWIn1uJPx3CGDbGAn3xrINHzmnVXkMfRSsllxIZj88xZH6H4j1AnfEJ/4XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796644117;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=ytFygL01IZ7HHv86cGigiJKtfO8IsE10habZV9YxFjM=;
-	b=HjWB/IvwK1yTFqdMYiUyNo1jRWH8d/4gcccxVfD45uS1+Qq7Gstsux91Mtey/XDcjaVQ
-	 Qx3TfdDDoIA5Qc+c+VXRf0XYD5NsMGiW+odQV+t6zKuIfMesO6gwYANhGL3Ed65Ds36j7
-	 Kz7dQTwRR6MCk1JG65Ygg6aXBQlzUAZZxvn1j2Ce6DtLRaxHdMCbC87pJRm3hLFRH/byq
-	 QsAPHAdIVVA1soTI7NKvWU3z6hZnROkBk3EE21tnLCKuB9Eojkvs97woeJf7Ijnqhcqxd
-	 D9MoRSss5DyUijbe3ykKZ+O9g7833+IZ+md8kwADESarHM4+esqys3RcjH5jqaycOyA==
+	bh=c1ILTsC/pkNNediG0Jw6kwp9w6iv2q28b/hkvZhbxZ8=;
+	b=LCfShaooDZR0gkmkdu+uekW08wpvYPGIYzG2P2S3G/6OmSUV9poyi6ldUITdx6rCvcTe
+	 LZCW+UiGTflgC6WV1CDaITGXVROgGmU9M4N3sF/NofWMNStbae7v6Rtl1LTAZ0Kf8e7NS
+	 eDqH+3wZwOz/PIM713ySIFex/1x9nkDGknZn4nksMN063K1pYw9BcVJHz6tKQwhFPrE/2
+	 /KJHKqANA3rKRxDs8bBUpoArHtkcDHQfGPrw+3L9EiKtax5C11w0MHOix0g38tUwGCf7x
+	 1sXEtdBYAN34G4LVkIcw8peIlZeaOYor1fELUAe8ZEh04SzfgA2AHHWk/CrjtDz+Hqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KZBngAdy;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UgYnci6P;
 	arc=none smtp.remote-ip=113.46.200.225
 Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E93606A31D;
-	Mon,  7 Dec 2026 11:48:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E93606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B3F606A336;
+	Mon,  7 Dec 2026 11:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B3F606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KZBngAdy
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UgYnci6P
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=ytFygL01IZ7HHv86cGigiJKtfO8IsE10habZV9YxFjM=;
-	b=KZBngAdyAkL7xm7h6k+8vsokXSjnDp7XndwJyk3sTGeu9fu7LBpmPj8C8rxun30EbeHGM0HJa
-	3A7tID0i6evPniuJ3vGnKvLC1PfVXL1V81Ixe/sTHKJgYweDbNAh+3GatDwMzGTtDgIRXrgiefE
-	c72VaMt9s0GdKFV67Jy1y3o=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLV6Svhz1K9VW;
-	Mon,  7 Dec 2026 19:46:58 +0800 (CST)
+	bh=c1ILTsC/pkNNediG0Jw6kwp9w6iv2q28b/hkvZhbxZ8=;
+	b=UgYnci6PzFOD3SlMl0eN4Ir/bgC1bT2bEzpmRAe12tY1yvJtHcNiR2FlxBE1Q1J1CsHw/WtHo
+	yyLFyzUZ3U6cd/cDnsCUIYJyrZGf8nUYOicVf9WEj4STY9qMozLkgPF72pWTVfiNDZkH9zTLMS6
+	tABpxgxd2C7kpOIEqPUqqjM=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLY02qDz1K9VW;
+	Mon,  7 Dec 2026 19:47:01 +0800 (CST)
 Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id AD6134055B;
-	Mon,  7 Dec 2026 19:48:25 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id C2D6940563;
+	Mon,  7 Dec 2026 19:48:27 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 19:48:25 +0800
+ 15.2.2562.56; Mon, 7 Dec 2026 19:48:27 +0800
 From: Chengwen Feng <fengchengwen@huawei.com>
 To: <alex@shazbot.org>, <jgg@ziepe.ca>, <helgaas@kernel.org>
 CC: <wathsala.vithanage@arm.com>, <wei.huang2@amd.com>, <zhipingz@meta.com>,
 	<wangzhou1@hisilicon.com>, <wangyushan12@huawei.com>,
 	<liuyonglong@huawei.com>, <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: [PATCH v23 03/14] PCI/TPH: Cache negotiated max requester type at probe time
-Date: Mon, 7 Dec 2026 19:48:07 +0800
-Message-ID: <20261207114818.44003-4-fengchengwen@huawei.com>
+Subject: [PATCH v23 08/14] PCI/TPH: Add pcie_tph_dsm_supported() helper to detect device TPH ST _DSM
+Date: Mon, 7 Dec 2026 19:48:12 +0800
+Message-ID: <20261207114818.44003-9-fengchengwen@huawei.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20261207114818.44003-1-fengchengwen@huawei.com>
 References: <20261207114818.44003-1-fengchengwen@huawei.com>
@@ -74,126 +74,78 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  kwepemo500009.china.huawei.com (7.202.194.199)
 
-pcie_enable_tph() recalculates the TPH requester capability and queries
-root port completer type on every invocation, causing redundant config
-space reads.
+Add new helper pcie_tph_dsm_supported() to check whether the root port
+of a given PCI device exposes the TPH ST ACPI _DSM method.
 
-Calculate the negotiated maximum requester type once during pci_tph_init()
-and cache it in a new pdev->tph_max_type bitfield. Simplify the enable path
-by reusing the cached value to eliminate repeated hardware access.
+Wrap all ACPI logic under CONFIG_ACPI guard, return false directly
+when ACPI is disabled.
+
+This helper is prepared for follow-up VFIO TPH virtualization patches
+to uniformly judge platform CPU TPH resolving support.
 
 Signed-off-by: Chengwen Feng <fengchengwen@huawei.com>
 ---
- drivers/pci/tph.c   | 45 ++++++++++++++++++++++++---------------------
- include/linux/pci.h |  4 +++-
- 2 files changed, 27 insertions(+), 22 deletions(-)
+ drivers/pci/tph.c       | 28 ++++++++++++++++++++++++++++
+ include/linux/pci-tph.h |  3 +++
+ 2 files changed, 31 insertions(+)
 
 diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
-index c4ceb08204d6..58f7ba41e1f7 100644
+index da5459a50478..5bb2333ab7ee 100644
 --- a/drivers/pci/tph.c
 +++ b/drivers/pci/tph.c
-@@ -375,9 +375,8 @@ EXPORT_SYMBOL(pcie_disable_tph);
-  *   - PCI_TPH_ST_DS_MODE: Device Specific Mode
-  *
-  * Check whether the mode is actually supported by the device before enabling
-- * and return an error if not. Additionally determine what types of requests,
-- * TPH or extended TPH, can be issued by the device based on its TPH requester
-- * capability and the Root Port's completer capability.
-+ * and return an error if not. Automatically uses the pre-cached tph_max_type
-+ * value, the negotiated maximum requester type between device and root port.
-  *
-  * Return: 0 on success, otherwise negative value (-errno)
-  */
-@@ -385,7 +384,6 @@ int pcie_enable_tph(struct pci_dev *pdev, int mode)
- {
- 	u32 reg;
- 	u8 dev_modes;
--	u8 rp_req_type;
- 
- 	/* Honor "notph" kernel parameter */
- 	if (pci_tph_disabled)
-@@ -397,6 +395,9 @@ int pcie_enable_tph(struct pci_dev *pdev, int mode)
- 	if (pdev->tph_enabled)
- 		return -EBUSY;
- 
-+	if (pdev->tph_max_type == PCI_TPH_REQ_DISABLE)
-+		return -EINVAL;
-+
- 	/* Sanitize and check ST mode compatibility */
- 	mode &= PCI_TPH_CTRL_MODE_SEL_MASK;
- 	dev_modes = get_st_modes(pdev);
-@@ -405,23 +406,7 @@ int pcie_enable_tph(struct pci_dev *pdev, int mode)
- 
- 	pdev->tph_mode = mode;
- 
--	/* Get req_type supported by device and its Root Port */
--	pci_read_config_dword(pdev, pdev->tph_cap + PCI_TPH_CAP, &reg);
--	if (FIELD_GET(PCI_TPH_CAP_EXT_TPH, reg))
--		pdev->tph_req_type = PCI_TPH_REQ_EXT_TPH;
--	else
--		pdev->tph_req_type = PCI_TPH_REQ_TPH_ONLY;
--
--	/* Check if the device is behind a Root Port */
--	if (pci_pcie_type(pdev) != PCI_EXP_TYPE_RC_END) {
--		rp_req_type = get_rp_completer_type(pdev);
--
--		/* Final req_type is the smallest value of two */
--		pdev->tph_req_type = min(pdev->tph_req_type, rp_req_type);
--	}
--
--	if (pdev->tph_req_type == PCI_TPH_REQ_DISABLE)
--		return -EINVAL;
-+	pdev->tph_req_type = pdev->tph_max_type;
- 
- 	/* Write them into TPH control register */
- 	pci_read_config_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL, &reg);
-@@ -508,13 +493,31 @@ void pci_no_tph(void)
- 
- void pci_tph_init(struct pci_dev *pdev)
- {
-+	u8 tph_req_type, rp_req_type;
- 	int num_entries;
- 	u32 save_size;
-+	u32 reg = 0;
- 
- 	pdev->tph_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_TPH);
- 	if (!pdev->tph_cap)
- 		return;
- 
-+	/* Get req_type supported by device and its Root Port */
-+	pci_read_config_dword(pdev, pdev->tph_cap + PCI_TPH_CAP, &reg);
-+	if (FIELD_GET(PCI_TPH_CAP_EXT_TPH, reg))
-+		tph_req_type = PCI_TPH_REQ_EXT_TPH;
-+	else
-+		tph_req_type = PCI_TPH_REQ_TPH_ONLY;
-+
-+	/* Check if the device is behind a Root Port */
-+	if (pci_pcie_type(pdev) != PCI_EXP_TYPE_RC_END) {
-+		rp_req_type = get_rp_completer_type(pdev);
-+		/* Final req_type is the smallest value of two */
-+		tph_req_type = min(tph_req_type, rp_req_type);
-+	}
-+
-+	pdev->tph_max_type = tph_req_type;
-+
- 	num_entries = pcie_tph_get_st_table_size(pdev);
+@@ -591,3 +591,31 @@ void pci_tph_init(struct pci_dev *pdev)
  	save_size = sizeof(u32) + num_entries * sizeof(u16);
  	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_TPH, save_size);
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 2d113848c19e..48104c9ddf2c 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -604,7 +604,9 @@ struct pci_dev {
- 	struct gpio_desc *wake;		/* WAKE# GPIO */
+ }
++
++/**
++ * pcie_tph_dsm_supported - Check if root port exposes TPH ST _DSM
++ * @pdev: target PCI device
++ *
++ * Return: true if root port of @pdev provides TPH ST DSM function,
++ *	   false otherwise (ACPI disabled or DSM missing).
++ */
++bool pcie_tph_dsm_supported(struct pci_dev *pdev)
++{
++#ifdef CONFIG_ACPI
++	struct pci_dev *rp = pcie_find_root_port(pdev);
++	acpi_handle handle;
++
++	if (!rp || !rp->bus || !rp->bus->bridge)
++		return false;
++
++	handle = ACPI_HANDLE(rp->bus->bridge);
++	if (!handle)
++		return false;
++
++	return acpi_check_dsm(handle, &pci_acpi_dsm_guid, 7,
++			      BIT(TPH_ST_DSM_FUNC_INDEX));
++#else
++	return false;
++#endif
++}
++EXPORT_SYMBOL(pcie_tph_dsm_supported);
+diff --git a/include/linux/pci-tph.h b/include/linux/pci-tph.h
+index 703876d35ebe..ace65be00bc8 100644
+--- a/include/linux/pci-tph.h
++++ b/include/linux/pci-tph.h
+@@ -54,6 +54,7 @@ int pcie_enable_tph_ext(struct pci_dev *pdev, u8 mode, u8 req_type);
+ int pcie_enable_tph(struct pci_dev *pdev, u8 mode);
+ u16 pcie_tph_get_st_table_size(struct pci_dev *pdev);
+ u32 pcie_tph_get_st_table_loc(struct pci_dev *pdev);
++bool pcie_tph_dsm_supported(struct pci_dev *pdev);
+ #else
+ static inline bool pcie_std_tph_supported(struct pci_dev *pdev)
+ { return false; }
+@@ -85,6 +86,8 @@ static inline u16 pcie_tph_get_st_table_size(struct pci_dev *pdev)
+ { return 0; }
+ static inline u32 pcie_tph_get_st_table_loc(struct pci_dev *pdev)
+ { return PCI_TPH_LOC_NONE; }
++static inline bool pcie_tph_dsm_supported(struct pci_dev *pdev)
++{ return false; }
+ #endif
  
- #ifdef CONFIG_PCIE_TPH
--	u16		tph_cap:15;	/* TPH capability offset */
-+	u16		tph_cap:13;	/* TPH capability offset */
-+	u16		tph_max_type:2; /* Negotiated max TPH requester type
-+					   between device and root port */
- 	u16		tph_enabled:1;	/* Whether TPH is enabled */
- 	u8		tph_mode;	/* TPH mode */
- 	u8		tph_req_type;	/* TPH requester type */
+ #endif /* LINUX_PCI_TPH_H */
 -- 
 2.17.1
 
