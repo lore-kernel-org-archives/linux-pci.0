@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682109;
-	b=mFk91MT1/0/cwrfOW1O8csD8HHOTm3KOX+75UNtfXJevdPUQxCcbUnkHBRsgU3Eo8nn6
-	 Hvr84CnP8kTwyLj0Xtxkoh6bHx8aRho1QyTzBrho1avAmAqVm159oBa95nOqReJtjD68r
-	 21MzGWtHOjoWEXW12dVpxzbLfQN4DzkmEhKXBll7g8mDUTc1WemSN3C+L3Y3kR4Qiy3gw
-	 nuJsn3RXS/Q6ljlge4oUankFTFOKqmbpbHt0/I8fUZSG1+Mo7u5M19G0KglMh2eqDcnIr
-	 PRxFUPP8UnSn/qk4Bq+N3RkRqTl8NHmfSuhlva+cl+YYEduDMd7tr2M5U4wN9mUbFCQ==
+	t=1796682927;
+	b=vOyKZjss8iG811UC+L63NAvJQ5RA3FvRog8ixChZXvrlg61xm5R77bQ6pG5zXjk8cioB
+	 O+XlB8sz/YdIeQyVssymCczdFrbBL0rt9Or7QR3s7AvDzHGoA5TQzdHYzvOPLrR0rDAl0
+	 0WiMwJgze2bJYAWHVbjBQ9xANVKuGKEzKs95yvpXrSnpQY7OhexsmhKGfqUfBI9PZ++6P
+	 LeawXL2QlZb8+45n7RC8jDAXyIeTePMPXMYZ32lzJzlQAHPuRc9NyqzydsuCL21DhAlPl
+	 ck60uyYslALH+Ea1F0MoUgAMkK+zcUhNHXkYwRC47mkadKBZzszaqA+65FYXyuNB3VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682927;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WZ874SvvbFyYAW0m7Uf5gHpobo0HMNSAqQxAIZB7Bpc=;
-	b=VTwYyoFQCzT5xCam7VG/AkNxHtE/eWw60hi82B56Ztabc+i//wkw6k5WJTGyt2YWBATp
-	 bibgXuQwcphEd+Bubb8khMv2GzyMeQK5WyXj8zF/8xtSVFfpV7xiXZurIqgNSlkC1yOJJ
-	 6xWhaex+Z2SQrOOwbl3TKXhgG6j6tKHGCy9V1GdpkJipxUT41i5PLz6BOyBLndMtT2Mpy
-	 0oGLYUS9Mne3quhQaCDo+o6g8QOTUCulSN1zfCfqXFYca9WpUhkJBs3IkampDkGB8cKHY
-	 I4ZsqYp0yl5K90Zv1WD9m/85MOFEqL0u/8NM1PaB7yca58hMoMBIBJuif5FnO1TgKmw==
+	bh=mrFqvyMT1lleLNfbFU7sColo2taIzCNJYMR93BBsmv8=;
+	b=cIYTO/gCJuuIfT70cjoWBcTT9yBJnqIBzOTE+5db5KvMK63gu2F17dNkw+xbLUJcodlk
+	 Bpko/cEjw7RHEUmWJkHe+7uofNxLKyM3oo/1pzfAzR+mPG9qwG+QiNYkTz5XoiSzWfxSI
+	 LGXxJh5mym9YgbfPMmVYV7bWIKJwYih4cCZhPnzzrxiwm0+88LV3QAohDO5wwZackNSLC
+	 kwh2CDlDrxCRl9OyHvLmxFzSL8SlajzMos6o33Wteans91b0IIUeXt36B/6i44Wc9CXzr
+	 SBWhqFeGHUhnTb+MkLd06ih1F1/y9lxTG0PPHP2nrNh2K7cTF49WjYnig4crbhLngiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ3fCBWw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7WpuL7C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718F7606A690;
-	Mon,  7 Dec 2026 22:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B710606A31D;
+	Mon,  7 Dec 2026 22:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ3fCBWw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238151F00A06;
-	Mon,  7 Dec 2026 22:21:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7WpuL7C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEB91F00936;
+	Mon,  7 Dec 2026 22:35:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682109;
-	bh=WZ874SvvbFyYAW0m7Uf5gHpobo0HMNSAqQxAIZB7Bpc=;
+	s=k20260515; t=1796682926;
+	bh=mrFqvyMT1lleLNfbFU7sColo2taIzCNJYMR93BBsmv8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MQ3fCBWw2ZyGM/v39BnC3ft2UbJu36tyfwZpLkSwu5nWhUQhx2Bzrzi7KYDnWhHBC
-	 5R1esospnkDM3gyZ9fFxbq5Ay/qFlZROBpXDs+xuh2wmGfL86r+46pN9nz8ES3WU9k
-	 Rc/XWDXEbURqxT4BYO6ZTGDMzbUAQ770NTINmPmIZ8FlcLwrPh3snwe3csa8ZsYByx
-	 SwQl8cWMAAiFy6+BAqIHEF2ROcPVVNYmY1cMoKN1A4GcbZwXy99Y6544b5oA7RHIah
-	 cFy0zLKZj/54BL6eiLlWod/DFw4ayY72yoYMuCgfZ+0EgaQEMvNOIlPRpWjHstHENQ
-	 XdC48pM/OMORA==
-Message-ID: <sashiko-outbox-255271@kernel.org>
+	b=O7WpuL7CYBdGAvxVnEZdzSfMXw8f6ugd6dh8+9kGkdzzeuZk8dSJDLWHqk9ylsUAI
+	 ZeAu9R9Q7AE98w+0baNk+rvtl0KZTLCRAIW/4Y6Nk91l3n0rddDv94p2XpEOg/8XFk
+	 ZENK57eycPbw4NC3KoaQC2t41wMEIkyYP6n3PQKVAt+Ek/Uim06kzuLkORwIE3Zs/F
+	 If/Gn+n5jx56i4KLTX0gR59OIn1qHf4c/UHnLS4HG8FTfFeZr0YI0I5vnISrBGnGOs
+	 /oKaFVg5L5QgoLs7a0jew34WnAFCxc78v9ooQBZ2X6anNmPUNgLS0CLccqyOzK+nlU
+	 msBhu9GcB0Acg==
+Message-ID: <sashiko-outbox-255304@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 19/34] gpu: nova-core: gsp: factor out NVKV payload
- conversion
+Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <6b06563ca0ad147daa5e47bc6eb5c7a6336aae04.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <6b06563ca0ad147daa5e47bc6eb5c7a6336aae04.1796642647.git.alkumar@nvidia.com>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:21:46 +0000
+Date: Mon, 07 Dec 2026 22:35:26 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,109 +60,160 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: nvkv_words() takes raw slices instead of
-  MessagePayload
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] net: bpf_nic: bpf_nic_reset() resets bus without upstream
+  bridge lock
+- [Medium] net: bpf_nic: bpf_nic_probe() requests and enables legacy I/O
+  BARs
+- [Medium] net: bpf_nic: AER perm failure restart leaves MSI-X
+  unprogrammed
+- [Medium] net: bpf_nic: bpf_nic_reset_done() starts driver after failed
+  reset
 --
 
-commit 90f643c0ec6a05176d6731ea09e2780e0962ff18
-Author: Zhi Wang <zhiw@nvidia.com>
+commit c0bcaaab885b77c31144cc5895f439453c814be9
+Author: Alexei Starovoitov <ast@kernel.org>
 
-gpu: nova-core: gsp: factor out NVKV payload conversion
+net: bpf_nic: Add the PCI driver
 
-This commit extracts the NVKV byte-to-word conversion helper nvkv_words()
-into the gsp::nvkv module, makes gsp::nvkv pub(crate), and updates
-GspStaticInfo::read() to use it.
+This commit adds the PCI driver for bpf_nic, which binds through
+driver_override, owns BAR 0 and MSI-X vectors, and drives attach,
+replace, detach, and error recovery through PCI function resets.
 
-> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
--core/gsp/commands/gmc.rs
-> index 6174e9bd1f063..01d83bb66da1e 100644
-> --- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
-> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> diff --git a/drivers/net/bpf_nic/pci.c b/drivers/net/bpf_nic/pci.c
+> new file mode 100644
+> index 0000000000000..2a3cae17ca529
+> --- /dev/null
+> +++ b/drivers/net/bpf_nic/pci.c
 
 [ ... ]
 
-> @@ -146,16 +147,7 @@ impl MessageFromGsp for GspStaticInfo {
->      fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
->          let bytes =3D payload.flush_into_kvec(GFP_KERNEL)?;
-> =20
-> -        let chunks =3D bytes.chunks_exact(size_of::<u64>());
-> -        if !chunks.remainder().is_empty() {
-> -            return Err(EINVAL);
-> -        }
-> -        let mut words =3D KVVec::with_capacity(chunks.len(), GFP_KERNEL)=
-?;
-> -        for chunk in chunks {
-> -            // `chunks_exact` yields slices of exactly `size_of::<u64>()=
-` bytes.
-> -            let word =3D chunk.try_into().map_err(|_| EINVAL)?;
-> -            words.push(u64::from_le_bytes(word), GFP_KERNEL)?;
-> -        }
-> +        let words =3D nvkv_words(&bytes, &[])?;
-> =20
->          let decoder =3D Decoder::new(&words, UnknownKeyPolicy::Ignore);
->          let mut schema =3D KBox::init(GspInitResponseSchema::init(), GFP=
-_KERNEL)?;
-> diff --git a/drivers/gpu/nova-core/gsp/nvkv.rs b/drivers/gpu/nova-core/gs=
-p/nvkv.rs
-> index f81a9e60d89cd..5887a61af02af 100644
-> --- a/drivers/gpu/nova-core/gsp/nvkv.rs
-> +++ b/drivers/gpu/nova-core/gsp/nvkv.rs
-> @@ -20,11 +20,40 @@
->  use kernel::{
->      alloc::ArrayVec,
->      bitfield,
-> -    num::Bounded, //
-> +    num::Bounded,
-> +    prelude::*, //
->  };
-> =20
->  use crate::bounded_enum;
-> =20
-> +use crate::sbuffer::SBufferIter;
+> +static void bpf_nic_reset_done(struct pci_dev *pdev)
+> +{
+> +	struct bpf_nic *nic =3D pci_get_drvdata(pdev);
 > +
-> +/// Joins the two halves of a wrapped payload into the `u64` words an NV=
-KV stream is made of.
-> +///
-> +/// # Errors
-> +///
-> +/// - `EINVAL` if the combined length is not a whole number of words.
-> +/// - `ENOMEM` if the buffer cannot be allocated.
-> +pub(crate) fn nvkv_words(payload_0: &[u8], payload_1: &[u8]) -> Result<K=
-VVec<u64>> {
-> +    const WORD_SIZE: usize =3D size_of::<u64>();
+> +	if (!nic)
+> +		return;
 > +
-> +    // Each byte slice is at most `isize::MAX` bytes, so their sum fits =
-in `usize`.
-> +    let len =3D payload_0.len() + payload_1.len();
-> +    if len % WORD_SIZE !=3D 0 {
-> +        return Err(EINVAL);
-> +    }
-> +
-> +    let mut words =3D KVVec::with_capacity(len / WORD_SIZE, GFP_KERNEL)?;
-> +    let mut bytes =3D SBufferIter::new_reader([payload_0, payload_1]);
-> +    for _ in 0..len / WORD_SIZE {
-> +        let mut word =3D [0u8; WORD_SIZE];
-> +        bytes.read_exact(&mut word)?;
-> +        words.push(u64::from_le_bytes(word), GFP_KERNEL)?;
-> +    }
-> +
-> +    Ok(words)
+> +	bpf_nic_dma_unmap_all(nic);
+> +	if (!bpf_nic_can_start(nic))
+> +		return;
+> +	pci_set_master(pdev);
+> +	bpf_nic_start(nic);
 > +}
 
-[Severity: Low]
-Should nvkv_words() take &mut MessagePayload (or a generic &mut SBufferIter)
-directly instead of raw (&[u8], &[u8]) slices?
+[Severity: Medium]
+Can bpf_nic_reset_done() restart the driver on a device whose reset
+failed?
 
-MessagePayload is already a two-slice SBufferIter, and nvkv_words() wraps
-its arguments right back into one.  Taking raw slices forces callers like
-GspStaticInfo::read() to flatten payload into a temporary KVec via
-flush_into_kvec() and pass &[], causing an extra allocation and double copy.
+pci_reset_function_locked() invokes pci_dev_restore() -> reset_done()
+even when __pci_reset_function_locked() returns an error, such as
+-ETIMEDOUT.  bpf_nic_reset_done() then enables bus mastering and calls
+bpf_nic_start(), clearing nic->failed and reopening the netdev.
 
-Accepting &mut MessagePayload (or &mut SBufferIter) directly and reading
-8-byte words until empty would avoid the intermediate allocation and copy.
+bpf_nic_reset() returns that error without halting the driver or
+clearing bus mastering, and bpf_nic_restart() ignores the return value.
+Because nic->iova reuses the same dma_base, stale DMA engines on the
+un-reset device can access newly mapped arena pages.
+
+> +
+> +/* The caller holds the device lock */
+> +static int bpf_nic_reset(struct bpf_nic *nic)
+> +{
+> +	int err;
+> +
+> +	pci_cfg_access_lock(nic->pdev);
+> +	err =3D pci_reset_function_locked(nic->pdev);
+> +	pci_cfg_access_unlock(nic->pdev);
+> +	if (err)
+> +		return err;
+> +	return READ_ONCE(nic->failed) ? -EIO : 0;
+> +}
+
+[Severity: Medium]
+Is it safe to call pci_reset_function_locked() here without locking the
+upstream PCI bridge?
+
+When a device falls back to bus reset (e.g. no FLR/PM reset or bus in
+sysfs reset_method), pci_reset_function_locked() calls
+pci_bridge_secondary_bus_reset() without bridge->block_cfg_access held.
+That triggers pci_warn_once() and races on PCI_BRIDGE_CONTROL.
+
+Compare pci_reset_function(), which locks pci_upstream_bridge(dev)
+before locking dev.  Since callers of bpf_nic_reset() already hold the
+child device lock, the upstream bridge must be locked before the child
+to preserve parent-before-child lock order.
+
+[ ... ]
+
+> +static int bpf_nic_probe(struct pci_dev *pdev, const struct pci_device_i=
+d *id)
+> +{
+> +	int err;
+> +
+> +	err =3D bpf_nic_check_isolation(pdev);
+> +	if (err)
+> +		return err;
+> +	err =3D pcim_request_all_regions(pdev, "bpf_nic");
+> +	if (err)
+> +		return err;
+> +	err =3D pci_enable_device(pdev);
+> +	if (err)
+> +		return err;
+> +	pci_save_state(pdev);
+> +	dma_set_mask(&pdev->dev, DMA_BIT_MASK(48));
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should bpf_nic_probe() enable and request only memory BARs instead of
+all regions?
+
+bpf_nic only uses MMIO space, but pcim_request_all_regions() and
+pci_enable_device() also claim legacy I/O BARs.  On ARM64 systems
+without a PCI I/O aperture, probing a NIC with an unassigned I/O BAR
+(such as igb) fails with -EBUSY or -EINVAL.
+
+Using pci_enable_device_mem() followed by memory-only region requests
+would match drivers like igb and avoid this failure.
+
+[ ... ]
+
+> +static pci_ers_result_t bpf_nic_error_detected(struct pci_dev *pdev,
+> +					       pci_channel_state_t state)
+> +{
+> +	bpf_nic_suspend(&pdev->dev);
+> +	if (state !=3D pci_channel_io_perm_failure)
+> +		return PCI_ERS_RESULT_CAN_RECOVER;
+> +
+> +	/*
+> +	 * The PCI core does not call resume() after this. But another device
+> +	 * can be the one that failed, so let bpf_nic_work() try a restart.
+> +	 */
+> +	bpf_nic_resume(&pdev->dev);
+> +	return PCI_ERS_RESULT_DISCONNECT;
+> +}
+
+[Severity: Medium]
+Does restarting after pci_channel_io_perm_failure leave MSI-X vectors
+unprogrammed?
+
+When pcie_do_recovery() fails because another device under the bridge
+cannot recover, pdev->error_state remains pci_channel_io_frozen.
+pci_device_is_present() still returns true in that state, so
+bpf_nic_can_start() allows bpf_nic_work() to reset and restart the NIC.
+
+During pci_reset_function_locked() -> __pci_restore_msix_state(),
+__pci_write_msi_msg() and pci_msix_write_vector_ctrl() check
+pci_channel_offline(pdev) and silently skip programming and unmasking
+the MSI-X table.
+
+The netdev then comes back up with dead interrupts, causing TX timeouts
+and repeated restart loops.  Checking !pci_channel_offline(nic->pdev)
+in bpf_nic_can_start() would prevent restarting while the channel is
+offline.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D19
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
+348-1-alexei.starovoitov@gmail.com?part=3D4
