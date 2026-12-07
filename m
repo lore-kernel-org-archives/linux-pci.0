@@ -1,56 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677100;
-	b=sXLEsYjJegvrQWDrUSfOEr/FL56DXqlON9lcWvD+XNWBJojrVVukNLY7wOOxfm+RUAUS
-	 Ot+lsbXboTnZKPiKLLwx9rQNXuqrBgFzdTlnJPTcUZmd/cThwdPu+B5gG9WgfLHHOnVTz
-	 WhHMlPm+ZsQcwWh+fV3qMw+ITiv7ZYTfOGisMEBMa4ZVnEmTU2nphFPPgamNrGejlEFNj
-	 Ilb9KkST49WsUO3NdC+FzkknCgHTSKeAdhDzFekdQchzUPbs25V9snt1KINyBHkt3RVqz
-	 IbU7tRFoLuKogPBQdvhVCXmXUIHCPHwY3ZLb8Emrwdj5UUsPszlfC5+EYSDtZTW2FIQ==
+	t=1796677121;
+	b=SRNe6Nkr0wEc+QBSx8Mp6/Nsga3JMBQZ0CwsUCZWljrPEXBjBfTdr+7uGeHcMp1OVlY7
+	 MwX5+8ickYLGfTrtD9UpPgtGRi4lK+kXDx9dnN5Gh+g5Mz3c/JqolczyivljY7Ev7YIz9
+	 Ufa7pcTt7riIQIoXcID0CL7TiyYIXEIKrYOxKmJncuq5OYlDi61vEjbuJvO0WzXDEGXoD
+	 002uIsx5uptEt0eBZXLZJUpRTAQ7Ha+iuTCCA5V+fB8TQ4mGXTcnJJj9XbAmH0nkDHxX9
+	 guzoSerGa8HAdv5fATd65jAfpdYegAdNGfmYTtIG+R2wegxzBqRwBYPj/DdPpP8zsdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677100;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qh5YryEIGeJcspJf+yo8rVpdr5i6S5IVIfhBSZhjkzk=;
-	b=pow+YLhcQAjjH2uJh55AOzFqeNF/cJhkhoebEHXUP1r4QQwJ2KWdJrkrpljwKhGzmUlN
-	 fcNwxFVlNbKJHQ77wlnrlpu+jnBLgguGsMLYc07KIj/sRpM6zHE7LyI4h9+b2INk/YPeM
-	 jjxrhvS2I8smYkdy+ggKDx8Ra1b6e7esnEH2DHVgqnEnL1vpKv7AdhFFi2S+3dZvLB7Dz
-	 xszA9mF6YFzNHMNhEI8sS7qoswfS79wgL23s3Rk1DPZWCK7Wz0QznG4FNWhdE47fy5E6h
-	 bVzSvxJMDs1i9Izq9H4CzVHMUgyVN+oeAPZpmdJQfQEauai61PO6tifmW26oC5Wryfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677121;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=94ZR+Zem7bZSXVcA5Ebk3FzFcwrUc2rM3YO2bEQufTY=;
+	b=gJcLerZy3yR+d/EQFfskYvyVPaY0/OCAa3L06MUufRv3Z0hKBBKeGiy+D0ie/WlRz937
+	 oduxvE5uICucAkeDqBsZl8YWcQwrhZpCFh6XM3nVaUh2U9V/uPXzXObUTogB8/vrsAlUH
+	 THn203pQKF+/H0oRaqREJ0Amd+zmzFkrnJFiVSrJ3zMM3parWJENEMQGBZyQmNNitRqXU
+	 IzTnG1GsqIcd/bYkNqw9C57kC6SEd0pjDsvbAHZVWPFuYuYlgz38Com9uCM7VQixMh8lp
+	 5QyXsiEzRg+fkVpxfJQkl2ONiV2RHEXgWAVFACI2gtmHSg3eb3YDspRvL0p/Qz2q+mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNHHdSQa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsjWohm3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE02606A31C;
-	Mon,  7 Dec 2026 20:58:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F3A606A33F;
+	Mon,  7 Dec 2026 20:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNHHdSQa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2BCC1F00A04;
-	Mon,  7 Dec 2026 20:58:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsjWohm3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2771F00A04;
+	Mon,  7 Dec 2026 20:58:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677099;
-	bh=qh5YryEIGeJcspJf+yo8rVpdr5i6S5IVIfhBSZhjkzk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cNHHdSQaamO52BX0484spo1cyvX4U5+7I/aEaqssDanzhQm/2CEDIyZeJNIMObqo9
-	 QtIKw8Vz2N3zr5Y1JWv8gzwUXYJbaQBs3G3Px/9em82jZ8hOl+XT1HKbTCnw047xg9
-	 eDK6K8+WCNEdvJzGDC0NBn61r/hw9ZSrAqzIPoC4gjcSDbEM7uwFRjlsI4FLTGSbfg
-	 rNQC2wppJOYuq9X9uwKbGy0k99k0F3doel97Pfr1Q970Iqxu3XFXILdHo9hi7yEzgM
-	 LBwdXt8YSNuKolSsOHz4dsWEPG8n0sDltN4TyiRVq8WSibHzH+shydaWJILxFwXmIP
-	 IqBu5yr05v3Rw==
-Message-ID: <sashiko-outbox-255087@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 11/34] gpu: nova-core: mm: add VramBlock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <ba3081453e4378d915135444e905d305323c4739.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <ba3081453e4378d915135444e905d305323c4739.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:58:17 +0000
+	s=k20260515; t=1796677121;
+	bh=94ZR+Zem7bZSXVcA5Ebk3FzFcwrUc2rM3YO2bEQufTY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=UsjWohm3f9klxN9fbMZUxj08Y2rJrNUcW6NOjU1A1OPfD4YFhgYZgjdFmk3X9MLtR
+	 AmSHry8MommHe5ccOQpMX/w/5bwNZGfQNdLWDdspG62uK/s/N4KK+ZKj23JVZOmtL5
+	 Hb7G64+SEeU75F/P4ZOz4jAJKOQtIfZ3FXcxjabNsyHTh7gVNnjH5XwpfIgsXKSc3X
+	 nElpTRkOiuK9ccG7vZEJmGGCRVbKqhDAh41bhjE6KpGAiA9yDSUcJNPs/ADdhj+Uqj
+	 5RodvRwFEk1jmiBM1i3r1VC5UZJz02xMU82WirC/CO2Mfh1XSTFL/pwgwTMe3RrNic
+	 twewLwgvY1jxg==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Han / =?utf-8?B?7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, jim2101024@gmail.com,
+ florian.fainelli@broadcom.com, lpieralisi@kernel.org,
+ kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com,
+ bcm-kernel-feedback-list@broadcom.com, robh@kernel.org,
+ linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Inochi
+ Amaoto <inochiama@gmail.com>, Radu Rendec <radu@rendec.net>, Chaoyong Zhou
+ <zhouchaoyong@ruijie.com.cn>
+Subject: Re: [PATCH v2] PCI/MSI: Enforce power of two allocations for MSI
+In-Reply-To: <87o6awkdw7.ffs@fw13>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+ <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13> <87o6awkdw7.ffs@fw13>
+Date: Mon, 07 Dec 2026 21:58:38 +0100
+Message-ID: <87ld60kdtt.ffs@fw13>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,93 +69,12 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpu: nova-core: VramBlock::new() uses u64::is_multiple_of,
-  breaking MSRV builds
-- [Low] nova-core: missing expect(dead_code) on
-  GpuMm::alloc_vram_range()
---
+On Mon, Dec 07 2026 at 21:57, Thomas Gleixner wrote:
+> PCI/MSI supports multiple interrupts. The hardware allows to enable up to
+> the maximum supported number in power of two steps. Quite some MSI parent
+> domains require power of two allocations for that as well.
 
-commit 403415c2e70b85a3789c0b3492fbb34ae520cbb5
-Author: Zhi Wang <zhiw@nvidia.com>
-
-gpu: nova-core: mm: add VramBlock
-
-This commit adds VramBlock and GpuMm::alloc_vram_range() to reserve fixed
-byte ranges from the GPU buddy allocator using a pinned initializer.
-
-> diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
-> index f53886f9ed91e..7183bdf8bbdf0 100644
-> --- a/drivers/gpu/nova-core/mm.rs
-> +++ b/drivers/gpu/nova-core/mm.rs
-
-[ ... ]
-
-> @@ -99,6 +101,15 @@ pub(crate) fn new(
->          })
->      }
-> =20
-> +    /// Creates an initializer for an exact byte range relative to the b=
-uddy allocator's base.
-> +    pub(crate) fn alloc_vram_range(
-> +        &self,
-> +        range: ops::Range<u64>,
-> +        align: Alignment,
-> +    ) -> impl PinInit<vram::VramBlock, Error> {
-> +        vram::VramBlock::new(self.buddy(), range, align)
-> +    }
-
-[Severity: Low]
-Does GpuMm::alloc_vram_range() need #[expect(dead_code)] here?
-
-mm.rs only enables module-wide dead_code suppression when
-CONFIG_NOVA_CORE_SELFTESTS is disabled, so builds with
-CONFIG_NOVA_CORE_SELFTESTS=3Dy and CONFIG_WERROR=3Dy fail until commit
-"gpu: nova-core: vgpu: add VRAM slot pool" adds the first caller.
-
-Adding #[expect(dead_code)] here and dropping it in that later commit
-would keep intermediate commits bisectable.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/=
-vram.rs
-> new file mode 100644
-> index 0000000000000..70d2eea218174
-> --- /dev/null
-> +++ b/drivers/gpu/nova-core/mm/vram.rs
-
-[ ... ]
-
-> +        pin_init::pin_init_scope(move || {
-> +            if range.start > range.end {
-> +                return Err(EINVAL);
-> +            }
-> +            let start =3D base.checked_add(range.start).ok_or(EOVERFLOW)=
-?;
-> +            let end =3D base.checked_add(range.end).ok_or(EOVERFLOW)?;
-> +            if !start.is_multiple_of(u64::from_safe_cast(align.as_usize(=
-))) {
-> +                return Err(EINVAL);
-> +            }
-
-[Severity: Medium]
-Does start.is_multiple_of() break builds on Rust 1.85 and 1.86?
-
-u64::is_multiple_of() was stabilized in Rust 1.87.0, while
-scripts/min-tool-version.sh sets the minimum rustc version to 1.85.0.
-
-rust/kernel/lib.rs enables feature(unsigned_is_multiple_of) for the
-kernel crate, but scripts/Makefile.build omits it from
-rust_allowed_features for driver crates, so CONFIG_NOVA_CORE fails to
-compile on Rust 1.85.x and 1.86.x.
-
-Since align is already a power-of-two Alignment, checking
-start.align_down(align) !=3D start via kernel::ptr::Alignable avoids the
-unstable method.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D11
+Please ignore. Picked the wrong file....
