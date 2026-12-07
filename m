@@ -1,66 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677035;
-	b=zQkELvCflt7hEm3iy6dmxxlww8dHZgZeK2zNagA79Co1aZ1Cy3KwmtxxYZ3NtKL8iMO+
-	 tzr8Ct2qnl8DWr0ddpSkuqjzPf4Wv2X1M8COlRlvm4/HggsN1ljS2yT3CN9DOVVTPCz7j
-	 Z9n8gUaDO25RrAzf+Y4afIIY2EhehkFHR82LDlcNcrD1qiPwI0Q0zeow13BHhNjGYmp9X
-	 hzxwnToGoVWDDJpihn1MJxF2D8GF2JYQbRUnegMi22ak5QcmuZmQ3lrWLHn2XkqO853kv
-	 wmRLOhrS7M3Ic6esBcH5DC1Zl1dfipYBMVRLxl94vJZT6Kx/vfxyTR9ZcpU1uUK89dA==
+	t=1796677100;
+	b=sXLEsYjJegvrQWDrUSfOEr/FL56DXqlON9lcWvD+XNWBJojrVVukNLY7wOOxfm+RUAUS
+	 Ot+lsbXboTnZKPiKLLwx9rQNXuqrBgFzdTlnJPTcUZmd/cThwdPu+B5gG9WgfLHHOnVTz
+	 WhHMlPm+ZsQcwWh+fV3qMw+ITiv7ZYTfOGisMEBMa4ZVnEmTU2nphFPPgamNrGejlEFNj
+	 Ilb9KkST49WsUO3NdC+FzkknCgHTSKeAdhDzFekdQchzUPbs25V9snt1KINyBHkt3RVqz
+	 IbU7tRFoLuKogPBQdvhVCXmXUIHCPHwY3ZLb8Emrwdj5UUsPszlfC5+EYSDtZTW2FIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677035;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=3xtV45ItZlivRDewp8h+6kh209gtiWabYWsveWnxanQ=;
-	b=bgJd0YDagBf88Pp6zw1cVXv4j34W5SE7ip3exfcQ3Lt85JxDACNPV1NlV2TQp6b+9DZZ
-	 UtnsTwSBoR37CY+jmvTguC2rN36HECrtWL/LD5m6z8G+AJ6ChbeYWetOrpeAu1mbk28DQ
-	 ymsXJXK7zew22bg8+bFbbyBgwvL+SwGD+ajrCJsrSgvOui4ysxuUw+s47icVA/anMTE9w
-	 q7y9aPMZNOYiVTHxUoerF2pd7j+t2+6xyQu3YcsnuOworsmowKFL3ucNWdvC/SveNrKS/
-	 0Q1EB8HBu8asKsiga8L8D8WTjmCWt3kmUF/l3TnIkfIFzOr4G5eANerpQ1WZ9yVwE/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677100;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=qh5YryEIGeJcspJf+yo8rVpdr5i6S5IVIfhBSZhjkzk=;
+	b=pow+YLhcQAjjH2uJh55AOzFqeNF/cJhkhoebEHXUP1r4QQwJ2KWdJrkrpljwKhGzmUlN
+	 fcNwxFVlNbKJHQ77wlnrlpu+jnBLgguGsMLYc07KIj/sRpM6zHE7LyI4h9+b2INk/YPeM
+	 jjxrhvS2I8smYkdy+ggKDx8Ra1b6e7esnEH2DHVgqnEnL1vpKv7AdhFFi2S+3dZvLB7Dz
+	 xszA9mF6YFzNHMNhEI8sS7qoswfS79wgL23s3Rk1DPZWCK7Wz0QznG4FNWhdE47fy5E6h
+	 bVzSvxJMDs1i9Izq9H4CzVHMUgyVN+oeAPZpmdJQfQEauai61PO6tifmW26oC5Wryfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwoWOn7J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNHHdSQa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8EE606A31C;
-	Mon,  7 Dec 2026 20:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE02606A31C;
+	Mon,  7 Dec 2026 20:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwoWOn7J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045A61F0093B;
-	Mon,  7 Dec 2026 20:57:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNHHdSQa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2BCC1F00A04;
+	Mon,  7 Dec 2026 20:58:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677035;
-	bh=3xtV45ItZlivRDewp8h+6kh209gtiWabYWsveWnxanQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=IwoWOn7JEh9FHm10fRrnX1YUBVzYMikxsEBAmtA2rSjlJKmqMZ1LRRpJLlSi+swqS
-	 BaZ3IuXs/oJIHHhYDQu4ts91y1d4EPafx1I5M+LYTRHwZD5rvaEREEpyEfuih+xzHe
-	 2+u6uKYgfC8kpH7jgzVZwByeittej7vag2tRbEvGa05c59dzP8JmIZ+i/0e2stoHNd
-	 cIUfoCVx6JKGneZesm9MzKcMvRaH447wYL75AM/Nx6QkWLYFdqhgabi7mu9FTYX0J8
-	 TFiss0vukspiG3brIC/pplSiHdzsq0/+Z1k9cR1eE5YyrlDIdlM4diqhhyII8Gm/di
-	 +LRQU/3OHOZvA==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Han / =?utf-8?B?7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
-Cc: Bjorn Helgaas <helgaas@kernel.org>, jim2101024@gmail.com,
- florian.fainelli@broadcom.com, lpieralisi@kernel.org,
- kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com,
- bcm-kernel-feedback-list@broadcom.com, robh@kernel.org,
- linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Inochi
- Amaoto <inochiama@gmail.com>, Radu Rendec <radu@rendec.net>, Chaoyong Zhou
- <zhouchaoyong@ruijie.com.cn>
-Subject: [PATCH v2] PCI/MSI: Enforce power of two allocations for MSI
-In-Reply-To: <87wlpljfcw.ffs@fw13>
-References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
- <20261013160612.GA1522005@bhelgaas>
- <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
- <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
- <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
- <87qzg2r6vg.ffs@fw13>
- <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
- <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13>
-Date: Mon, 07 Dec 2026 21:57:12 +0100
-Message-ID: <87o6awkdw7.ffs@fw13>
+	s=k20260515; t=1796677099;
+	bh=qh5YryEIGeJcspJf+yo8rVpdr5i6S5IVIfhBSZhjkzk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cNHHdSQaamO52BX0484spo1cyvX4U5+7I/aEaqssDanzhQm/2CEDIyZeJNIMObqo9
+	 QtIKw8Vz2N3zr5Y1JWv8gzwUXYJbaQBs3G3Px/9em82jZ8hOl+XT1HKbTCnw047xg9
+	 eDK6K8+WCNEdvJzGDC0NBn61r/hw9ZSrAqzIPoC4gjcSDbEM7uwFRjlsI4FLTGSbfg
+	 rNQC2wppJOYuq9X9uwKbGy0k99k0F3doel97Pfr1Q970Iqxu3XFXILdHo9hi7yEzgM
+	 LBwdXt8YSNuKolSsOHz4dsWEPG8n0sDltN4TyiRVq8WSibHzH+shydaWJILxFwXmIP
+	 IqBu5yr05v3Rw==
+Message-ID: <sashiko-outbox-255087@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 11/34] gpu: nova-core: mm: add VramBlock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <ba3081453e4378d915135444e905d305323c4739.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <ba3081453e4378d915135444e905d305323c4739.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:58:17 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,215 +59,93 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
 
-PCI/MSI supports multiple interrupts. The hardware allows to enable up to
-the maximum supported number in power of two steps. Quite some MSI parent
-domains require power of two allocations for that as well.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: VramBlock::new() uses u64::is_multiple_of,
+  breaking MSRV builds
+- [Low] nova-core: missing expect(dead_code) on
+  GpuMm::alloc_vram_range()
+--
 
-Device drivers do not necessarily request a power of two aligned number of
-interrupts and on teardown the PCI/MSI domain the core code frees the
-interrupts one by one, which leaves the unused overallocated vectors stale
-and unusable in the MSI parent domain.
+commit 403415c2e70b85a3789c0b3492fbb34ae520cbb5
+Author: Zhi Wang <zhiw@nvidia.com>
 
-PCI/MSI-X is not affected because it allocates vectors one by one and does
-not have the MSI requirement of consecutive vectors which all are based on
-a single MSI message where the device MSI mechanism indicates in the lower
-bits which of the consecutive vectors to trigger.
+gpu: nova-core: mm: add VramBlock
 
-Fix this by enforcing power of two allocations for multi-MSI. This requires
-addinitional changes:
+This commit adds VramBlock and GpuMm::alloc_vram_range() to reserve fixed
+byte ranges from the GPU buddy allocator using a pinned initializer.
 
-  - The affinity spreading must take the extra unused vectors into account
-    and initialize their affinity mask with the default affinity mask.
-    Otherwise the interrupt descriptor allocation which copies the masks
-    would access the mask array out of bounds for the extra allocated
-    vectors. This is handled in msi_alloc_desc() to confine the insanity to
-    the MSI internals. The PCI/MSI core still creates the affinity
-    descriptors based on the number of used vectors.
+> diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
+> index f53886f9ed91e..7183bdf8bbdf0 100644
+> --- a/drivers/gpu/nova-core/mm.rs
+> +++ b/drivers/gpu/nova-core/mm.rs
 
-  - Free MSI vectors in bulk and not one by one to ensure that the
-    allocated space is freed in one go.
+[ ... ]
 
-    That ensures that power of two allocations in the MSI parent domains
-    are freed in one go.
+> @@ -99,6 +101,15 @@ pub(crate) fn new(
+>          })
+>      }
+> =20
+> +    /// Creates an initializer for an exact byte range relative to the b=
+uddy allocator's base.
+> +    pub(crate) fn alloc_vram_range(
+> +        &self,
+> +        range: ops::Range<u64>,
+> +        align: Alignment,
+> +    ) -> impl PinInit<vram::VramBlock, Error> {
+> +        vram::VramBlock::new(self.buddy(), range, align)
+> +    }
 
-The downside is that this approach uses a bit more memory for the unused
-vectors, but the upside is that these unused interrupts become the target
-for a spurious interrupt on misbehaving hardware instead of triggering an
-adjacent vector which is owned by some other device.
+[Severity: Low]
+Does GpuMm::alloc_vram_range() need #[expect(dead_code)] here?
 
-The extra allocations are unlikely to exhaust the vector space on CPUs
-which provide a large space, e.g. the ARM[64] GIC variants. On vector space
-constraint CPUs, e.g. x86, this is not a problem either because those do
-not natively support multi-MSI. On such CPUs multi-MSI is only available
-with interrupt remapping. Interrupt remapping itself is a memory table
-which is sized to the maximum supported vectors of a device anyway. The
-actual vector consumption of the overallocated interrupts is not an issue
-because unrequested interrupts are remapped to a catch all spurious vector.
+mm.rs only enables module-wide dead_code suppression when
+CONFIG_NOVA_CORE_SELFTESTS is disabled, so builds with
+CONFIG_NOVA_CORE_SELFTESTS=3Dy and CONFIG_WERROR=3Dy fail until commit
+"gpu: nova-core: vgpu: add VRAM slot pool" adds the first caller.
 
-Fixes: 4615fbc3788d ("genirq/irqdomain: Don't try to free an interrupt that has no mapping")
-Reported-by: Han Sangwoo <sangwoo.han@nearthlab.com>
-Reported-by: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
----
-V2: Use nvec and not nvec_alloc for memcpy() and make the
-    affinity allocation depend on CONFIG_SMP. !SMP kernels hand in NULL
-    because irq_calc_affinity_vectors() is a stub so the whole thing
-    can be optimized out. - sashiko
----
- include/linux/msi.h    |   28 +++++++++++++++-------------
- kernel/irq/irqdomain.c |   13 +++++++++++++
- kernel/irq/msi.c       |   27 ++++++++++++++++++++++-----
- 3 files changed, 50 insertions(+), 18 deletions(-)
+Adding #[expect(dead_code)] here and dropping it in that later commit
+would keep intermediate commits bisectable.
 
---- a/include/linux/msi.h
-+++ b/include/linux/msi.h
-@@ -161,29 +161,32 @@ struct msi_desc_data {
- 
- /**
-  * struct msi_desc - Descriptor structure for MSI based interrupts
-- * @irq:	The base interrupt number
-- * @nvec_used:	The number of vectors used
-- * @dev:	Pointer to the device which uses this descriptor
-- * @msg:	The last set MSI message cached for reuse
-- * @affinity:	Optional pointer to a cpu affinity mask for this descriptor
-- * @iommu_msi_iova: Optional shifted IOVA from the IOMMU to override the msi_addr.
-- *                  Only used if iommu_msi_shift != 0
-- * @iommu_msi_shift: Indicates how many bits of the original address should be
-- *                   preserved when using iommu_msi_iova.
-+ * @irq:		The base interrupt number
-+ * @nvec_used:		The number of vectors used
-+ * @nvec_alloc:		The number of vectors allocated. pow2(@nvec_used) for PCI Multi-MSI
-+ * @msi_index:		Index of the msi descriptor
-+ * @dev:		Pointer to the device which uses this descriptor
-+ * @msg:		The last set MSI message cached for reuse
-+ * @affinity:		Optional pointer to a cpu affinity mask for this descriptor
-+ * @iommu_msi_iova:	Optional shifted IOVA from the IOMMU to override the msi_addr.
-+ *			Only used if iommu_msi_shift != 0
-+ * @iommu_msi_shift:	Indicates how many bits of the original address should be
-+ *			preserved when using iommu_msi_iova.
-  * @sysfs_attrs:	Pointer to sysfs device attribute
-  *
-  * @write_msi_msg:	Callback that may be called when the MSI message
-  *			address or data changes
-  * @write_msi_msg_data:	Data parameter for the callback.
-  *
-- * @msi_index:	Index of the msi descriptor
-- * @pci:	PCI specific msi descriptor data
-- * @data:	Generic MSI descriptor data
-+ * @pci:		PCI specific msi descriptor data
-+ * @data:		Generic MSI descriptor data
-  */
- struct msi_desc {
- 	/* Shared device/bus type independent data */
- 	unsigned int			irq;
- 	unsigned int			nvec_used;
-+	unsigned int			nvec_alloc;
-+	u16				msi_index;
- 	struct device			*dev;
- 	struct msi_msg			msg;
- 	struct irq_affinity_desc	*affinity;
-@@ -198,7 +201,6 @@ struct msi_desc {
- 	void (*write_msi_msg)(struct msi_desc *entry, void *data);
- 	void *write_msi_msg_data;
- 
--	u16				msi_index;
- 	union {
- 		struct pci_msi_desc	pci;
- 		struct msi_desc_data	data;
---- a/kernel/irq/irqdomain.c
-+++ b/kernel/irq/irqdomain.c
-@@ -1611,6 +1611,19 @@ static void irq_domain_free_irqs_hierarc
- 	if (!domain->ops->free)
- 		return;
- 
-+	/*
-+	 * MSI free() operations free the interrupts of each assigned MSI
-+	 * descriptor. Except for PCI multi-MSI there is only one per MSI
-+	 * descriptor. PCI multi-MSI free() can be done in bulk. If the domain
-+	 * data exists for the first interrupt, then related interrupts must
-+	 * have domain data as well.
-+	 */
-+	if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_PARENT | IRQ_DOMAIN_FLAG_MSI_DEVICE)) {
-+		if (irq_domain_get_irq_data(domain, irq_base))
-+			domain->ops->free(domain, irq_base, nr_irqs);
-+		return;
-+	}
-+
- 	for (i = 0; i < nr_irqs; i++) {
- 		if (irq_domain_get_irq_data(domain, irq_base + i))
- 			domain->ops->free(domain, irq_base + i, 1);
---- a/kernel/irq/msi.c
-+++ b/kernel/irq/msi.c
-@@ -83,12 +83,24 @@ static struct msi_desc *msi_alloc_desc(s
- 
- 	desc->dev = dev;
- 	desc->nvec_used = nvec;
-+
-+	/* PCI Multi-MSI allocations must be power of two aligned */
-+	desc->nvec_alloc = roundup_pow_of_two(nvec);
-+
- 	if (affinity) {
--		desc->affinity = kmemdup_array(affinity, nvec, sizeof(*desc->affinity), GFP_KERNEL);
-+		/*
-+		 * Over-allocate and set the affinity of the unused vectors to
-+		 * default. The caller initialized @affinity for @nvec, but
-+		 * interrupt descriptor allocation requires @desc::nvec_alloc size.
-+		 */
-+		desc->affinity = kcalloc(desc->nvec_alloc, sizeof(*desc->affinity), GFP_KERNEL);
- 		if (!desc->affinity) {
- 			kfree(desc);
- 			return NULL;
- 		}
-+		memcpy(desc->affinity, affinity, desc->nvec_alloc * sizeof(*desc->affinity));
-+		for (unsigned int i = nvec; i < desc->nvec_alloc; i++)
-+			cpumask_copy(&desc->affinity[i].mask, irq_default_affinity);
- 	}
- 	return desc;
- }
-@@ -1333,20 +1345,25 @@ static int __msi_domain_alloc_irqs(struc
- 
- 		ops->set_desc(&arg, desc);
- 
--		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_used,
-+		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_alloc,
- 					       dev_to_node(dev), &arg, false,
- 					       desc->affinity);
- 		if (virq < 0)
- 			return msi_handle_pci_fail(domain, desc, allocated);
- 
--		for (i = 0; i < desc->nvec_used; i++) {
-+		for (i = 0; i < desc->nvec_alloc; i++) {
- 			irq_set_msi_desc_off(virq, i, desc);
- 			irq_debugfs_copy_devname(virq + i, dev);
- 			ret = msi_init_virq(domain, virq + i, vflags);
- 			if (ret)
- 				return ret;
- 		}
-+
- 		if (info->flags & MSI_FLAG_DEV_SYSFS) {
-+			/*
-+			 * This only exposes desc->nvec_used and ignores the
-+			 * overallocated MULTI-MSI ones.
-+			 */
- 			ret = msi_sysfs_populate_desc(dev, desc);
- 			if (ret)
- 				return ret;
-@@ -1610,13 +1627,13 @@ static void __msi_domain_free_irqs(struc
- 			continue;
- 
- 		/* Make sure all interrupts are deactivated */
--		for (i = 0; i < desc->nvec_used; i++) {
-+		for (i = 0; i < desc->nvec_alloc; i++) {
- 			irqd = irq_domain_get_irq_data(domain, desc->irq + i);
- 			if (irqd && irqd_is_activated(irqd))
- 				irq_domain_deactivate_irq(irqd);
- 		}
- 
--		irq_domain_free_irqs(desc->irq, desc->nvec_used);
-+		irq_domain_free_irqs(desc->irq, desc->nvec_alloc);
- 		if (info->flags & MSI_FLAG_DEV_SYSFS)
- 			msi_sysfs_remove_desc(dev, desc);
- 		desc->irq = 0;
+[ ... ]
+
+> diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/=
+vram.rs
+> new file mode 100644
+> index 0000000000000..70d2eea218174
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/mm/vram.rs
+
+[ ... ]
+
+> +        pin_init::pin_init_scope(move || {
+> +            if range.start > range.end {
+> +                return Err(EINVAL);
+> +            }
+> +            let start =3D base.checked_add(range.start).ok_or(EOVERFLOW)=
+?;
+> +            let end =3D base.checked_add(range.end).ok_or(EOVERFLOW)?;
+> +            if !start.is_multiple_of(u64::from_safe_cast(align.as_usize(=
+))) {
+> +                return Err(EINVAL);
+> +            }
+
+[Severity: Medium]
+Does start.is_multiple_of() break builds on Rust 1.85 and 1.86?
+
+u64::is_multiple_of() was stabilized in Rust 1.87.0, while
+scripts/min-tool-version.sh sets the minimum rustc version to 1.85.0.
+
+rust/kernel/lib.rs enables feature(unsigned_is_multiple_of) for the
+kernel crate, but scripts/Makefile.build omits it from
+rust_allowed_features for driver crates, so CONFIG_NOVA_CORE fails to
+compile on Rust 1.85.x and 1.86.x.
+
+Since align is already a power-of-two Alignment, checking
+start.align_down(align) !=3D start via kernel::ptr::Alignable avoids the
+unstable method.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D11
