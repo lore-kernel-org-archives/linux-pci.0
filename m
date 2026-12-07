@@ -1,45 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657114;
-	b=hbBL0kbKUbxrScjOTUsmclLzNrmUoOLRypfozzPXbi/QhzN1TbtH6F6FqKrFJGKIleWC
-	 IHaFhbMENBD5bONUZBYa89cGx/IwwHUrFBWA4EqMx+T8FsktD9PGCUGMNYUQestsDrkCM
-	 m4UPK+JW+uNq+EbEHYTw4fVN6NfctK8wOxJerlZKHdcZzJP3DvDTL68zET4Qta6HvHOS+
-	 syUC5xvDGdyS06vWyxhUZGF9X7sYNrGHyUyjdHwka9XaBcSY7PJJELd4ELvnPkrPkWX9P
-	 8RrVYauhOHVGAR4U78YOn9KNNffanO6EsO0gfTaxG9V4QnxxFUdRg1jL9wSCaTcF/XA==
+	t=1796657394;
+	b=uXdCrZ6LwvIBpdPHagxWuXAVOu/CiW0mQR6NqEbiVYsLpgBdmo5Vq3OPUvI87hgikJyM
+	 iimzt2WzOjFv3WN6As6IFZbj/5k7RyLT0pWuB6AN+jOfhhM96zy0zl9I8rp8KNyPJFiNK
+	 nOvxBhpAH7g0jiz5r4L6Qn28ZtNn4hvyMc9m4w5Ji9gQZhr3aOo9IwP7k2o0nUWvVsAOF
+	 jBT/xJnGl3kgyjAJPEvOYVEDAjQE6b2DCT8wzqP7PDECjaustq/WSjyEaazMbAFYr+fcW
+	 7jjxrIxB3nneUZ4FQOU4lPZB5ohaPsVsi7p48Fq01ePiuJ2rzEdUwTw350PNALv/07Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657114;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=bF23IFBUQFUe/nk7wX8WhFvN4gX49fVXrsgwcxwBhLw=;
-	b=qvMt3sDe9Q4NRagCi46Ef8Sh2OGiZGXX6Km++nlTtiuSh73zbIYrAfO2Bf07cRTe5Z9F
-	 Ze0Qje3/NJ3QqzAFWXveoUrfPm7tsF/xWUMLvslGLiIsfw8206g4V1QkLJJrh8X7XAR1L
-	 pCFl6gc27n8zwz9m+eZ0zowfs4IB9BUp89434QdMAsrq2V9EqeVWVMVgImG/R9R8+T1SI
-	 Y0EpYk45u4ypxO2bX5k87RwtVnGI9DuiO1PbawOxm+MFZSqYHti9i4hbYjX95D6lC+3ia
-	 x4wPUBwCWqM2bumjKPuIs8ybtvdIfJd9FQFPAarHVJXXMeau3SV/m5xgYY2oweHTEoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657394;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c9kLIZtmvmiTyavCdRf6JCV2O29t+AvgVN7aQKOz2tg=;
+	b=XxeKanKY+JMnWeb8An8MlVcG/Ib7t40IxFB64Xfa57gJbxGBS0dxPMIh77hE9UaXdpnz
+	 KU2QDw3fgKFK8KVao8an8seKq6WAX3LMtbNd9B2KWOGTOwI3GltopBhfqcar50+N594ao
+	 xPQGeaIzlV6tQKekGd2z6W7ubv9xpM9h0GTBT4pkb8pbherwpFkW69seOHxaoqvoniZV5
+	 FQ/kXRjIqcaQZvKKduhJhh6RuOFMNyqIk7mJwTV5P/sy7hpmlj6hvjznhmdLibER4DoRK
+	 zjD6kMQlq9VwAY8XTEhKctljJFnp4d4XPhlsyu40yxw9he+nkrmcjjQ9e6f3kLXIBZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYXZ9SiL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGOq8gwX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75EBA606A680;
-	Mon,  7 Dec 2026 15:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEB6606A333;
+	Mon,  7 Dec 2026 15:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYXZ9SiL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9637A1F00936;
-	Mon,  7 Dec 2026 15:25:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGOq8gwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 323121F00A10;
+	Mon,  7 Dec 2026 15:29:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657114;
-	bh=bF23IFBUQFUe/nk7wX8WhFvN4gX49fVXrsgwcxwBhLw=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=IYXZ9SiLa8pFTWZLYs6VkcX7SctHLREU7gtr9gzBpZCG6VqmRH/4WqcbQY2BO1+Um
-	 v47O3IatloOAtCFCG6a2eYX/KLB6DxpF3InNUS+N0tBAoC/ZqNN+4GA9q1wGVNEG3Z
-	 IyLRtGMOP+GVxJidR+uztCOiBr/8SBvxS0qrtkYZEcd4haHCrRX8NC45a9ViTNozPt
-	 xhQRktErED7cXuUZ48xzBik7C45Z48QTT1frqgW6mSGTBcWZIFGr3qy4hKCn/2QpZd
-	 QO+ieoeA4Pskgl5lY5SxGf6zzW8xrTx7EImfHKgQT++YSBPGy3dGCPM6ZdTPJ4zoak
-	 FM40exHirz1GA==
+	s=k20260515; t=1796657394;
+	bh=c9kLIZtmvmiTyavCdRf6JCV2O29t+AvgVN7aQKOz2tg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KGOq8gwXx8IHxcROGH+qBK0x6fLS5x2uFtbmGtRoBslhTnQxYk+7n8ln9EybGwLfG
+	 yWn7SXKUg4F2EXwWJm1Hgz6UYW23eD/CI3btkRArqbHscj+dPaNNKPXHSYgMCHyKnG
+	 CdDgvzRtpJLEIE2ys6jZl3XsT0v84e2A+bnhWrEhkK3Q6raFEb4S68INIGJWplmJye
+	 V1QiagptXS2CAkkz+DrgKPfYMoIQrNGmDlgo3s3dLtA/G2QeGCArVIINAUuqyOHDA6
+	 3ksKB7/Esr8AHM1GDKAMORR6x3c7/tJShb4sxk6sIdlLzF6L52mYIb9Tdcbii6mPM/
+	 vy+X/aOSJ13oQ==
+Date: Mon, 7 Dec 2026 09:29:49 -0600
+From: Rob Herring <robh@kernel.org>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-pci@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/4] thermal/of: Add thermal_zone_get_zone_by_node() API
+Message-ID: <20261207152949.GA27187-robh@kernel.org>
+References: <20261125-glymur-thermal-fix-v1-0-b93a9feae156@oss.qualcomm.com>
+ <20261125-glymur-thermal-fix-v1-1-b93a9feae156@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,115 +68,49 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 16:25:03 +0100
-Message-Id: <DNELSF4CEQ1J.QYFLGJI7NZE9@kernel.org>
-Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-5-xinmengs@nvidia.com>
-In-Reply-To: <20261204041727.4021092-5-xinmengs@nvidia.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-glymur-thermal-fix-v1-1-b93a9feae156@oss.qualcomm.com>
 
-On Fri Dec 4, 2026 at 5:17 AM CET, Simon Song wrote:
-> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-> index 078da469d98a..ae701027b101 100644
-> --- a/rust/kernel/pci.rs
-> +++ b/rust/kernel/pci.rs
-> @@ -459,6 +459,19 @@ pub enum ErsResult {
+On Wed, Nov 25, 2026 at 11:17:41AM +0100, Manivannan Sadhasivam wrote:
+> Add an API to allow the drivers to get a registered thermal zone from OF
+> node.
+> 
+> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> ---
+>  drivers/thermal/thermal_of.c | 21 +++++++++++++++++++++
+>  include/linux/thermal.h      |  8 ++++++++
+>  2 files changed, 29 insertions(+)
+> 
+> diff --git a/drivers/thermal/thermal_of.c b/drivers/thermal/thermal_of.c
+> index 9e96fb1b033e..e38f67c19c8e 100644
+> --- a/drivers/thermal/thermal_of.c
+> +++ b/drivers/thermal/thermal_of.c
+> @@ -530,6 +530,27 @@ void devm_thermal_of_zone_unregister(struct device *dev, struct thermal_zone_dev
 >  }
-> =20
->  impl ErsResult {
-> +    #[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
-> +    #[inline]
-> +    pub(crate) fn from_raw(result: bindings::pci_ers_result_t) -> Option=
-<Self> {
-> +        match result {
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NONE =3D> Some(Self:=
-:None),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_CAN_RECOVER =3D> Som=
-e(Self::CanRecover),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NEED_RESET =3D> Some=
-(Self::NeedReset),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_DISCONNECT =3D> Some=
-(Self::Disconnect),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_RECOVERED =3D> Some(=
-Self::Recovered),
-> +            _ =3D> None,
-> +        }
-> +    }
+>  EXPORT_SYMBOL_GPL(devm_thermal_of_zone_unregister);
+>  
+> +/**
+> + * thermal_zone_get_zone_by_node() - get a registered zone from its OF node
+> + * @np: device tree node of the thermal zone
+> + *
+> + * Thermal zones described in the device tree are registered using the name
+> + * of their device tree node, so resolve @np to its registered thermal zone
+> + * by that name.
+> + *
+> + * Return: a valid thermal zone on success, an ERR_PTR otherwise (-EINVAL for
+> + * an invalid argument, -ENODEV if no zone matches @np and -EEXIST if the name
+> + * is not unique).
+> + */
+> +struct thermal_zone_device *thermal_zone_get_zone_by_node(struct device_node *np)
+> +{
+> +	if (!np)
+> +		return ERR_PTR(-EINVAL);
 > +
+> +	return thermal_zone_get_zone_by_name(np->name);
 
-This should be a separate patch.
+Don't use the name pointer directly. I want to get rid of it (we store 
+name with and without the unit-address currently).
 
-Also, please just make the function public and document that it should only=
- be
-used from PCI and VFIO core code. Once we have the new build system pub(cra=
-te)
-won't work for this anymore.
-
->      fn as_raw(self) -> bindings::pci_ers_result_t {
->          match self {
->              Self::None =3D> bindings::pci_ers_result_PCI_ERS_RESULT_NONE=
-,
-> @@ -813,6 +826,32 @@ pub fn domain_nr(&self) -> u32 {
->          // handle.
->          domain_nr as u32
->      }
-> +
-> +    /// Returns whether the bound driver manages DMA ownership.
-> +    #[inline]
-> +    pub fn driver_has_managed_dma(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchan=
-ged.
-> +        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct p=
-ci_driver`.
-> +        let driver =3D unsafe { crate::container_of!(driver, bindings::p=
-ci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `driver_managed_dma` is immutab=
-le while registered.
-> +        unsafe { (*driver).driver_managed_dma }
-> +    }
-> +
-> +    /// Returns whether the bound driver provides an SR-IOV configuratio=
-n callback.
-> +    #[inline]
-> +    pub fn driver_has_sriov_configure(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchan=
-ged.
-> +        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct p=
-ci_driver`.
-> +        let driver =3D unsafe { crate::container_of!(driver, bindings::p=
-ci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `sriov_configure` is immutable =
-while registered.
-> +        unsafe { (*driver).sriov_configure }.is_some()
-> +    }
->  }
-
-This should also be a seaparet patch.
+Rob
