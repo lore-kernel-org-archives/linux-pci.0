@@ -1,44 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.88.81.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796606514;
-	b=odgOzGwQzzcKqnuf5wstuoTWz/hsi2Vx2iHeri5cx60HB9TeMwGnhoOQZjvTxRUbawEg
-	 XMeOXdx76iptuWW8S6jWOEvx68Bv9FiqblcJDsLfXxzlw3WrzWG+rrTvKH97zEt86i7uV
-	 Zguo6AnRsCJ7XQLANaf1nmG8k+nfOF6tItr6LJMvTf0dIJaN3EEuoZHVo9x16a/x+gLpX
-	 Wg0jHMWGxydx10XAAZb0/ETDS6L+UAIkscTcEST4KsLhynq+yP2QwVlAEbmJyaPArZdJW
-	 3+5eO6xaMHPczda2JjrcztwPUQPx2EPmETuRDMbWu41bK4oOy66pkqlQCU2DTh+VEiw==
+	t=1796608968;
+	b=NM37Zp4r+j5BXGnBWSE/2WEMft3CDf9OHQEwbitmybkm+ryW/hnFK/VfMGPbH0Ok4K7O
+	 8GcLyR4aTXX63I38dYgYNl+0ZeZI/wp53nBwfZ+RyuQCRrbzSK8s52aVC1rrf36aQVjbl
+	 dCyC1k8FspOnwVOFoF0DdpPPACJ2ykad1BRHtjuM4E94SVkpaENqR82Y1k/55SbLRQDqD
+	 eQ48eF56Y0MB7J4SJ5seAGL4K2kNuqAkmW1HR8vVvWT35I1GiSZyh9azuP8nAsDzFcgb8
+	 ig7JEf0Etsl39ur37yGVkYRIZLEH16xQvXQcHiD+YBVuujv9uXH8lESaHaRSRU66rzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796606514;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=qup2tJz237HlIlNgw7fExD9enLFtSYEWS+vnUs39Yic=;
-	b=eJty43mXRv1e022vcInCtF/lSgpuIKSskBG71emKtehRi8XVkn9OcQeX8+9PbvRhqV74
-	 igOaa6/XJCqqHoynHuiYwnEoekgbvoyblsVrlWaQUqe+RjKFadxiynkrSUcAET6TVVjWa
-	 3F61e8xGsteiiGMQso0xV1oURFAolNlDIr7aLvtC9yPkSig4sD3ekfj9JwIhrdLyCm72w
-	 YReNUh17YppKss4bkzJbRfz+VECUCZ2i1K5ltLdCYX6YvXTb7dq4AVhGBxV2ty5S4t06W
-	 O9VdtbRHzo75AHENe0h6Ep/awNIhitc+nfaomfQKKhkduZrkgd9RfiDA2mpUusUuvfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796608968;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=lYStxntrCEnrNYti3rgsze2XNMAaD6R0lw5C+XN2yLI=;
+	b=ChByLUNAdYML1CbqpAJ9URdZAZMy+V30Fi2Kc/9BbpXbPynX9e78D1efmD11tjb4qfkH
+	 QMHgYopZ8uUbIm/EE+T/ycGwXrVlL5xyzDgbXPd5enHXS32RluXAaVX9vkgLzO5sR08c/
+	 uYZVeTMS/kc3ur0H7j+gJ14di73zbcHjYoFUL6vbjqbCZo+yFSDGAy3TvRACzkTRy9TV5
+	 G8D9feJvl4tJ/2nKqA2lhcK1BzZ6WrzYlRTgkK6ZfRtW8qLyKIR0b/Ej7DhMmvCwRYyWl
+	 pQ/PxZ5hJ8HHXoIzPAJPYj4sZHZzMrUeKVTx2h0YyG9jnuW5o9qm2SXDp2f/gvKCfaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=U2a6UE3e;
-	arc=none smtp.remote-ip=47.88.81.167
-Received: from mail-m81167.netease.com (mail-m81167.netease.com [47.88.81.167])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/txzLf5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C7E606A339;
-	Mon,  7 Dec 2026 01:21:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57C7E606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BF2606A31F;
+	Mon,  7 Dec 2026 02:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=U2a6UE3e
-Received: from [172.16.12.48] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6fe957f33;
-	Mon, 7 Dec 2026 09:21:42 +0800 (GMT+08:00)
-Message-ID: <77a2fa49-8404-4408-a0ca-c6f3548d39e9@rock-chips.com>
-Date: Mon, 7 Dec 2026 09:21:41 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/txzLf5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62C61F00936;
+	Mon,  7 Dec 2026 02:02:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796608968;
+	bh=lYStxntrCEnrNYti3rgsze2XNMAaD6R0lw5C+XN2yLI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=S/txzLf5eapT8E/qo95M+PAfnsCcfWRZW+uhiy0ODmDxfosSk2B6gMymie/NKRsfE
+	 52E+oTwvENcCroP0IXpn1te3FB8Bch4pbT7lwkrALk/kPWId0jYzF0nu7IzZi8hlBN
+	 RYeGYheFk/V4oVpWwq7zfUW4E/Qzg6B8TRb8kzxsmxwGU2XFDlipPtR3tIm5E87n+a
+	 vu8TglOYh6EPsthNQYCAiBujusuHmLoNvNa4XylUePddbwbHesodNukq38hrrzRfpo
+	 nEhxthSeqlBfz7mGlT3KyJRiP7wRL2IFZccAtvnzR3gbsFMktlJ5afzTxlpMwD5/6V
+	 YKXoDWemqab9Q==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>, Madhavan Srinivasan
+ <maddy@linux.ibm.com>, Bjorn Helgaas <bhelgaas@google.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin
+ <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, Ritesh Harjani
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Radu
+ Rendec <radu@rendec.net>, sbhat@linux.ibm.com, harshpb@linux.ibm.com,
+ gautam@linux.ibm.com, Nam Cao <namcao@linutronix.de>, Nilay Shroff
+ <nilay@linux.ibm.com>, Vivian Wang <wangruikang@iscas.ac.cn>, Shawn Lin
+ <shawn.lin@rock-chips.com>, "Rafael J . Wysocki"
+ <rafael.j.wysocki@intel.com>, Jonathan Cameron <jic23@kernel.org>, Lorenzo
+ Pieralisi <lpieralisi@kernel.org>, Farhan Ali <alifm@linux.ibm.com>,
+ Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>, Yuanhe Shu
+ <xiangzao@linux.alibaba.com>, Vidya Sagar <vidyas@nvidia.com>, Hans Zhang
+ <18255117159@163.com>, Miles Krause <mileskrause5200@gmail.com>, Randy
+ Dunlap <rdunlap@infradead.org>, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] PCI/MSI: Allow opt-in teardown of per-device MSI
+ domains
+In-Reply-To: <20261204164141.20530-5-nnmlinux@linux.ibm.com>
+References: <20261204164141.20530-4-nnmlinux@linux.ibm.com>
+ <20261204164141.20530-5-nnmlinux@linux.ibm.com>
+Date: Mon, 07 Dec 2026 03:02:45 +0100
+Message-ID: <871p7tluey.ffs@fw13>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,82 +72,315 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
- devicetree@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Damien Le Moal <dlemoal@kernel.org>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>,
- Koichiro Den <den@valinux.co.jp>, Heiko Stuebner <heiko@sntech.de>,
- linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 5/5] arm64: dts: rockchip: Set refclk-mode in the ROCK 5B
- PCIe overlays
-To: Niklas Cassel <cassel@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-References: <20261206222606.2922399-7-cassel@kernel.org>
- <20261206222606.2922399-12-cassel@kernel.org>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261206222606.2922399-12-cassel@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24e17a50f03a4kunmacfbd1172fdf84
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGUxKHlZCTUsdTU4ZH0
-	4aHklWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=U2a6UE3eb9oaZqy9Rqf1k1wkMz2TIxTD+QyLIxxcT8Cys55OWMG7SrZ4VRcfMk+ZiFjFFBE1m+Fm0YCgp+JiIjwYrUGssYMkXRhMsIT5w+pz9Hantundxi/HAvcXaBzwiciNlZbXWCX8srviSb7VMfjrDpNL0OgKgoN71Goh6qI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=qup2tJz237HlIlNgw7fExD9enLFtSYEWS+vnUs39Yic=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain
 
-Hi Nikals,
+On Fri, Dec 04 2026 at 22:11, Narayana Murty N. wrote:
+> diff --git a/drivers/pci/msi/api.c b/drivers/pci/msi/api.c
+> index c18559b6272c..b042c92e1114 100644
+> --- a/drivers/pci/msi/api.c
+> +++ b/drivers/pci/msi/api.c
+> @@ -56,6 +56,7 @@ void pci_disable_msi(struct pci_dev *dev)
+>  	guard(msi_descs_lock)(&dev->dev);
+>  	pci_msi_shutdown(dev);
+>  	pci_free_msi_irqs(dev);
+> +	pci_msi_teardown_device_domain(dev);
 
-在 2026/12/07 星期一 6:26, Niklas Cassel 写道:
-> Both overlays configure the PCIe3_4L controller for SRNS, but only for
-> the PHY, using the vendor specific rockchip,rx-common-refclk-mode
-> property. Also describe the Link with the generic refclk-mode property,
-> so that e.g. the Slot Clock Configuration bit gets cleared.
-> 
-> Keep rockchip,rx-common-refclk-mode until the PHY driver can derive the
-> receiver mode from refclk-mode.
-> 
-> Signed-off-by: Niklas Cassel <cassel@kernel.org>
-> ---
->   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso   | 1 +
->   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso | 4 ++++
->   2 files changed, 5 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
-> index f229cb49da68..8e3df994a40c 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
-> @@ -20,6 +20,7 @@ &pcie3x4 {
->   };
->   
->   &pcie3x4_ep {
-> +	refclk-mode = "srns";
->   	vpcie3v3-supply = <&vcc3v3_pcie30>;
->   	status = "okay";
->   };
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
-> index 1a0f1af65c43..f2a82a323322 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
-> @@ -14,3 +14,7 @@
->   &pcie30phy {
->   	rockchip,rx-common-refclk-mode = <0 0 0 0>;
->   };
+I don't see a real reason for doing this locked. If there would be
+concurrency vs. device teardown, domain setup or interrupt
+allocation/free, then the domain teardown is the least of your worries.
+
+The other two functions require the lock as they access or call stuff
+which has lockdep checks inside.
+
+The check for the condition can be done lockless if done right and the
+domain removal itself takes the lock. So keeping it held around the
+whole thing is pointless.
+
+Also this function wants to have a _cond_ in the name for clarity.
+
+>  void pci_msi_teardown_msi_irqs(struct pci_dev *dev)
+>  {
+>  	struct irq_domain *domain;
+> diff --git a/drivers/pci/msi/msi.c b/drivers/pci/msi/msi.c
+> index 8a0133a6a286..0e0a977d0a20 100644
+> --- a/drivers/pci/msi/msi.c
+> +++ b/drivers/pci/msi/msi.c
+> @@ -465,8 +465,10 @@ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
+>  	for (;;) {
+>  		if (affd) {
+>  			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
+> -			if (nvec < minvec)
+> -				return -ENOSPC;
+> +			if (nvec < minvec) {
+> +				rc = -ENOSPC;
+> +				break;
+> +			}
+>  		}
+>  
+>  		rc = msi_capability_init(dev, nvec, affd);
+> @@ -474,12 +476,18 @@ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
+>  			return nvec;
+>  
+>  		if (rc < 0)
+> -			return rc;
+> -		if (rc < minvec)
+> -			return -ENOSPC;
+> +			break;
+> +		if (rc < minvec) {
+> +			rc = -ENOSPC;
+> +			break;
+> +		}
+>  		nvec = rc;
+>  	}
 > +
-> +&pcie3x4 {
-> +	refclk-mode = "srns";
-> +};
+> +	scoped_guard (msi_descs_lock, &dev->dev)
+> +		pci_msi_teardown_device_domain(dev);
+> +	return rc;
 
-Now, controller or phy has its own reclk mode property, which
-BSP need to check both to make it right.
-Couldn't we use phy_set_mode or something similar for controller
-driver to configure the PHY?
+So why not leaving all of this readable, split the function into the
+pre-checks and the loop. Call the loop function after the prechecks and
+react on the return value.
 
+> +	/* Remove the PCI device MSI domain on vector disable */
+> +	MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN	= (1 << 11),
 
+That flag is a misnomer and it has nothing to do with 'vector disable'
+as the code tears it also down on allocation failures. Also there is
+nothing PCI specific about this. The flag is generic and can be used as
+a condition to signal this to device domain management code,
+e.g. PCI/MSI.
+
+As I said above there is no reason to retrieve this information from the
+actual device domain. The same information is available via
+
+       dev_get_msi_domain(&pdev->dev)->msi_parent_ops->required_flags
+
+with a few sanity checks obviously. Similar to pci_msi_domain_supports().
+
+> --- a/drivers/pci/msi/irqdomain.c
+> +++ b/drivers/pci/msi/irqdomain.c
+> @@ -19,6 +19,13 @@ int pci_msi_setup_msi_irqs(struct pci_dev *dev, int nvec, int type)
+>	 return pci_msi_legacy_setup_msi_irqs(dev, nvec, type);
+>  }
+>
+> +void pci_msi_teardown_device_domain(struct pci_dev *dev)
+> +{
+> +	if (msi_device_domain_has_flag_locked(&dev->dev, MSI_DEFAULT_DOMAIN,
+> +					      MSI_FLAG_PCI_MSI_TEARDOWN_DOMAIN))
+> +		msi_remove_device_irq_domain_locked(&dev->dev, MSI_DEFAULT_DOMAIN);
+> +}
+
+You couldn't have found a more random place to stick this in? What has
+this to do with setup/teardown of the interrupts? The domain functions
+are further down, no?
+
+Something like the uncompiled below should just work.
+
+Thanks,
+
+        tglx
+---
+ drivers/pci/msi/api.c       |   16 +++++---
+ drivers/pci/msi/irqdomain.c |   11 +++++
+ drivers/pci/msi/msi.c       |   87 ++++++++++++++++++++++++--------------------
+ drivers/pci/msi/msi.h       |    1 
+ include/linux/msi.h         |    6 +++
+ 5 files changed, 77 insertions(+), 44 deletions(-)
+
+--- a/drivers/pci/msi/api.c
++++ b/drivers/pci/msi/api.c
+@@ -53,9 +53,11 @@ void pci_disable_msi(struct pci_dev *dev
+ 	if (!pci_msi_enabled() || !dev || !dev->msi_enabled)
+ 		return;
+ 
+-	guard(msi_descs_lock)(&dev->dev);
+-	pci_msi_shutdown(dev);
+-	pci_free_msi_irqs(dev);
++	scoped_guard(msi_descs_lock, &dev->dev) {
++		pci_msi_shutdown(dev);
++		pci_free_msi_irqs(dev);
++	}
++	pci_cond_remove_msi_device_domain(dev);
+ }
+ EXPORT_SYMBOL(pci_disable_msi);
+ 
+@@ -195,9 +197,11 @@ void pci_disable_msix(struct pci_dev *de
+ 	if (!pci_msi_enabled() || !dev || !dev->msix_enabled)
+ 		return;
+ 
+-	guard(msi_descs_lock)(&dev->dev);
+-	pci_msix_shutdown(dev);
+-	pci_free_msi_irqs(dev);
++	scoped_guard(msi_descs_lock, &dev->dev) {
++		pci_msix_shutdown(dev);
++		pci_free_msi_irqs(dev);
++	}
++	pci_cond_remove_msi_device_domain(dev);
+ }
+ EXPORT_SYMBOL(pci_disable_msix);
+ 
+--- a/drivers/pci/msi/irqdomain.c
++++ b/drivers/pci/msi/irqdomain.c
+@@ -282,6 +282,17 @@ bool pci_setup_msix_device_domain(struct
+ 	return pci_create_device_domain(pdev, &pci_msix_template, hwsize);
+ }
+ 
++void pci_cond_remove_msi_device_domain(struct pci_dev *pdev)
++{
++	struct irq_domain *domain = dev_get_msi_domain(&pdev->dev);
++
++	if (!domain || !irq_domain_is_msi_parent(domain))
++		return;
++
++	if (domain->msi_parent_ops->required_flags & MSI_FLAG_REMOVE_UNUSED_DOMAIN)
++		msi_remove_device_irq_domain(&pdev->dev, MSI_DEFAULT_DOMAIN);
++}
++
+ /**
+  * pci_msi_domain_supports - Check for support of a particular feature flag
+  * @pdev:		The PCI device to operate on
+--- a/drivers/pci/msi/msi.c
++++ b/drivers/pci/msi/msi.c
+@@ -421,11 +421,30 @@ static int msi_capability_init(struct pc
+ 	return __msi_capability_init(dev, nvec, masks);
+ }
+ 
++static int pci_do_enable_msi_range(struct pci_dev *dev, int minvec, int nvec,
++				   struct irq_affinity *affd)
++{
++	for (int rc; ; nvec = rc) {
++		if (affd) {
++			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
++			if (nvec < minvec)
++				return -ENOSPC;
++		}
++
++		rc = msi_capability_init(dev, nvec, affd);
++		if (rc == 0)
++			return nvec;
++		if (rc < 0)
++			return rc;
++		if (rc < minvec)
++			return -ENOSPC;
++	}
++}
++
+ int __pci_enable_msi_range(struct pci_dev *dev, int minvec, int maxvec,
+ 			   struct irq_affinity *affd)
+ {
+-	int nvec;
+-	int rc;
++	int nvec, rc;
+ 
+ 	if (!pci_msi_supported(dev, minvec) || dev->current_state != PCI_D0)
+ 		return -EINVAL;
+@@ -462,24 +481,10 @@ int __pci_enable_msi_range(struct pci_de
+ 	if (nvec > maxvec)
+ 		nvec = maxvec;
+ 
+-	for (;;) {
+-		if (affd) {
+-			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
+-			if (nvec < minvec)
+-				return -ENOSPC;
+-		}
+-
+-		rc = msi_capability_init(dev, nvec, affd);
+-		if (rc == 0)
+-			return nvec;
+-
+-		if (rc < 0)
+-			return rc;
+-		if (rc < minvec)
+-			return -ENOSPC;
+-
+-		nvec = rc;
+-	}
++	rc = pci_do_enable_msi_range(dev, minvec, nvec, affd);
++	if (rc < 0)
++		pci_cond_remove_msi_device_domain(dev);
++	return rc;
+ }
+ 
+ /**
+@@ -799,6 +804,26 @@ static bool pci_msix_validate_entries(st
+ 	return true;
+ }
+ 
++static int pci_do_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int minvec,
++				    int nvec, struct irq_affinity *affd)
++{
++	for (int rc; ; nvec = rc) {
++		if (affd) {
++			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
++			if (nvec < minvec)
++				return -ENOSPC;
++		}
++
++		rc = msix_capability_init(dev, entries, nvec, affd);
++		if (rc == 0)
++			return nvec;
++		if (rc < 0)
++			return rc;
++		if (rc < minvec)
++			return -ENOSPC;
++	}
++}
++
+ int __pci_enable_msix_range(struct pci_dev *dev, struct msix_entry *entries, int minvec,
+ 			    int maxvec, struct irq_affinity *affd, int flags)
+ {
+@@ -847,24 +872,10 @@ int __pci_enable_msix_range(struct pci_d
+ 	if (!pci_setup_msix_device_domain(dev, hwsize))
+ 		return -ENODEV;
+ 
+-	for (;;) {
+-		if (affd) {
+-			nvec = irq_calc_affinity_vectors(minvec, nvec, affd);
+-			if (nvec < minvec)
+-				return -ENOSPC;
+-		}
+-
+-		rc = msix_capability_init(dev, entries, nvec, affd);
+-		if (rc == 0)
+-			return nvec;
+-
+-		if (rc < 0)
+-			return rc;
+-		if (rc < minvec)
+-			return -ENOSPC;
+-
+-		nvec = rc;
+-	}
++	rc = pci_do_enable_msix_range(dev, entries, minvec, nvec, affd);
++	if (rc < 0)
++		pci_cond_remove_msi_device_domain(dev);
++	return rc;
+ }
+ 
+ void __pci_restore_msix_state(struct pci_dev *dev)
+--- a/drivers/pci/msi/msi.h
++++ b/drivers/pci/msi/msi.h
+@@ -117,6 +117,7 @@ enum support_mode {
+ bool pci_msi_domain_supports(struct pci_dev *dev, unsigned int feature_mask, enum support_mode mode);
+ bool pci_setup_msi_device_domain(struct pci_dev *pdev, unsigned int hwsize);
+ bool pci_setup_msix_device_domain(struct pci_dev *pdev, unsigned int hwsize);
++void pci_cond_remove_msi_device_domain(struct pci_dev *dev);
+ 
+ /* Legacy (!IRQDOMAIN) fallbacks */
+ 
+--- a/include/linux/msi.h
++++ b/include/linux/msi.h
+@@ -567,6 +567,12 @@ enum {
+ 	MSI_FLAG_PCI_MSI_MASK_PARENT	= (1 << 9),
+ 	/* Support for parent startup/shutdown */
+ 	MSI_FLAG_PCI_MSI_STARTUP_PARENT	= (1 << 10),
++	/*
++	 * Flag to signal that unused device domains should be removed. Not used
++	 * in the core code. The flag is set for code which manages device
++	 * domains, e.g. the PCI/MSI core.
++	 */
++	MSI_FLAG_REMOVE_UNUSED_DOMAIN	= (1 << 11),
+ 
+ 	/* Mask for the generic functionality */
+ 	MSI_GENERIC_FLAGS_MASK		= GENMASK(15, 0),
