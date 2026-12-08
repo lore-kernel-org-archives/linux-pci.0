@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744069;
-	b=BKFY1q9QvNWVlnSh8RYplVoezELCoQcpygMDZZ2IdypysOKY7646Vi5CS4ly3jfA/k6m
-	 a9ULiIKDJ1xEvEtdUUBC5RYuiEo2aDFMbgm9ECrZt2Ma1i3DfZdjhdc6wfDZWZDHe/8BX
-	 o5u6A28QKyqY1yermNz85Mzn+5l/dVZmik4zXmpf2xo8yAuKKYbFEZz8vjQrFmsn1XzAs
-	 cnPUBSvkyyjIyC7Hm3sF+ygB3/Ns4HfUDxbsVqKNyx1CxcX4ic0kmZkW6MBaeck5yxdMS
-	 exhUp0IqyvbAIOHQa22pUh/Jl9Vg/XH71kyqTAbgogN7VTEB1Z5TuEhkOFp7YfC0Pcg==
+	t=1796744073;
+	b=A+iL6uIoucLogRtM39HQFsgy576jGQ3WBODUIzg1xTxpj+m5VDT+Ji3Y2iuWKi30WsDz
+	 dDMZIBKGXpHQ36bS8ZikTQCJo774jyoIT+pC4H1SVAyHd2IZHQ+aGpbGW6patvY+wFpKA
+	 EmAf3G+xdoXYquIVhkF657+5fC4BuwUdQrB9o22qcmDmH4YSZDM54IZIWKpcs7ToJShKH
+	 Mg8wnxoDKG4JR8OVcCfkcwGR02hDE3FRjcbOb37LPT0pF5ZcpCb257uA9sTcTQf5ssmKX
+	 5+OeB21ARcVZmVZJSlcjRQ2kLdYo+uNefbFeQqbGtgmLQYRcS+v+rpjfdUPxkUcmf9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744073;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=H+WE8Rl+DRX7f/C/oJov0ter4pfm98qVl5hUPGQ6C8o=;
-	b=RnMNFIEnaQMhD3EJ9HO87RVaNUJLBOYslhjJOnuLhDTQdAeOpY/TJRl0AXlb8JG+bz5O
-	 APnOPgy+32zZLyVbwcxJiytoZ7c+SCZq1Ggtncual9H/NbxqdzpjjTCIjECvOwJc9tBqT
-	 Gd/MaRQgcqGWASzVCKBNmCOsK2pJpRLev3k+jUH/pvX3eaKk7GwpDOdBiXA3gnL2D3NvW
-	 h3/6iZBDRZ1rNcaSeu0QBpD02A+EqA9KreUv6GUhaZr7asujDGIqS1yJEIqKKhykYyoxI
-	 mAOkBCpCtPEAZmXlWkbtDnIFOoiIxtcMRhNKb721sDqNm9tfa+xWy5b6BTfowErZ02g==
+	bh=HzzRy/QFK0sfjOgvBpyjIzHVQahFqbWDHGJu8Me9jlg=;
+	b=A+hUckmjESnKBj4z4BsLeSPnLyedWjwiif/F8yCo27fnZQs1nVmP+YuefKzcxLl5j25M
+	 LSqs8neZJuZaiRhAGC85aRvW5kj/TtyVKy1fMjdOAyNGWs8jd6IF78v8IgMvMbnOyNMtV
+	 aU7249mc/hZih1JS7bJxo58+DrwI0IrYf+jVUZzE8lQW+c9Uo0834sen6V+/y/i/NAgzq
+	 ojFS5gFXGQNh+bzTh26+IIRPIT0H8J1/N2feoYu8kTEvlT9nHvSsF/bfu0rQG5LjmyHmb
+	 ykLlhxypjXC07oOz70iLLetx7INfWWqhcMqYeimdmFxuSzDXAkDkD4vecFTPj97AfZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KivJPg9z;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aNRh5TC8;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81CB606A680;
-	Tue,  8 Dec 2026 15:34:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81CB606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3956C606A6BF;
+	Tue,  8 Dec 2026 15:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3956C606A6BF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KivJPg9z
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aNRh5TC8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=H+
-	WE8Rl+DRX7f/C/oJov0ter4pfm98qVl5hUPGQ6C8o=; b=KivJPg9z4mrJGo5Cz7
-	LR9C0ZIrsEH5UFU8AL7B6FNY+6j+fIb6aj7A7D/tT9/j4SVWx2Ga84HVEdk0uPCx
-	P7kLTI00DLXUiv/ImcfSmfchZzfE6jPotBcz0Xw8F7YWFzQObmDVxPC5AtQJSZ5l
-	tE5UVM5KtPXW8I1DIFzG3rb9s=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Hz
+	zRy/QFK0sfjOgvBpyjIzHVQahFqbWDHGJu8Me9jlg=; b=aNRh5TC8/dH7unt54Q
+	VhVcSKEJEtlhozXTaNqmTkBUbRpjez9RLDTX0vMZiLXurCC2u+1Jg8zb9tZAXMTD
+	e7NTYEZdQd4ScuDyzn52agTbAZzikPXJPrVIqTXbCr/GFBmSI8bYtluZRM7cW6ct
+	aXoaaqYq4MeOlRBGgNE7Lggvk=
 Received: from SYPC (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgC3D0NMIxhrWJcdKw--.55975S3;
-	Tue, 08 Dec 2026 23:33:33 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgC3D0NMIxhrWJcdKw--.55975S5;
+	Tue, 08 Dec 2026 23:33:34 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -54,9 +54,9 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 01/13] PCI: Avoid underflow when clipping a resource to a region
-Date: Tue,  8 Dec 2026 23:32:58 +0800
-Message-ID: <20261208153307.3326815-2-hsyysy@163.com>
+Subject: [PATCH v4 03/13] x86/PCI: Sync ECAM resource after bus number fixup
+Date: Tue,  8 Dec 2026 23:33:00 +0800
+Message-ID: <20261208153307.3326815-4-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
 References: <20261208153307.3326815-1-hsyysy@163.com>
@@ -70,65 +70,96 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgC3D0NMIxhrWJcdKw--.55975S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CF1fZryDWr1fWFW5GFWxWFg_yoW8Zr48p3
-	yfJay8Cr4fXr1xua1vqa4UZFZIva4vvrW3KrW7J3s3Za1UJryUtFy8J34UtF15G392gF12
-	yr90yr17GasFyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2q2NUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Q288GsYI00FdwAA3D
+X-CM-TRANSID:PigvCgC3D0NMIxhrWJcdKw--.55975S5
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF4Utr4fCw13Kr4xKFyUWrg_yoW5CF1rpF
+	WSvr15Kr4UX343GFZ3tFyxZr1fuana9FW5tr43G3s3Aw4UCryIqr4UtryDtFyDXrWkXryY
+	vFZ0v3yUGF4DJFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jy4E_UUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7Q+88GsYI08FowAA3X
 
-pci_clip_resource_to_region() represented a resource that does not
-intersect the requested region as [start, start - 1].  If start is zero,
-start - 1 wraps to the maximum resource_size_t, so the resulting range is
-[0, U64_MAX] rather than empty; the caller then uses that value as max.
+pci_mmcfg_check_end_bus_number() adjusts cfg->end_bus when
+hostbridge-probed regions overlap, but leaves cfg->res.end and the
+resource name describing the original range.  The stale resource can
+cover MMIO beyond the aperture Linux actually maps, so
+pci_mmcfg_late_insert_resources() and anything else looking at cfg->res
+see a larger region than the hardware uses.
 
-Make the helper return false when there is no intersection and skip the
-resource in the caller.  This matches resource_intersection() and avoids
-constructing an invalid range.
+Recompute the resource size and name from the final bus range with
+adjust_resource(), so an already-inserted cfg->res is updated under
+resource_lock rather than written live, but do it after
+pci_mmcfg_reject_broken().  is_mmconf_reserved() uses the
+current resource size as the starting point when it halves the range to
+find a firmware reservation; changing res.end before that check would
+change the sizes it tries and can disable ECAM on older machines.
 
-Fixes: f75b99d5a77d ("PCI: Enforce bus address limits in resource allocation")
+Fixes: 56ddf4d3cf04 ("x86/PCI: MMCONFIG: add resource to struct pci_mmcfg_region")
 Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- drivers/pci/bus.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ arch/x86/pci/mmconfig-shared.c | 44 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
-index 655ed5343..0031a8de7 100644
---- a/drivers/pci/bus.c
-+++ b/drivers/pci/bus.c
-@@ -169,7 +169,7 @@ static struct pci_bus_region pci_high = {(pci_bus_addr_t) 0x100000000ULL,
-  * addresses of resources we allocate, e.g., we may need a resource that
-  * can be mapped by a 32-bit BAR.
-  */
--static void pci_clip_resource_to_region(struct pci_bus *bus,
-+static bool pci_clip_resource_to_region(struct pci_bus *bus,
- 					struct resource *res,
- 					struct pci_bus_region *region)
- {
-@@ -182,9 +182,10 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
- 		r.end = region->end;
+diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
+index 9749820f6..cb781b520 100644
+--- a/arch/x86/pci/mmconfig-shared.c
++++ b/arch/x86/pci/mmconfig-shared.c
+@@ -680,6 +680,48 @@ static int pci_mmcfg_for_each_region(int (*func)(__u64 start, __u64 size,
+ #define set_apei_filter()
+ #endif
  
- 	if (r.end < r.start)
--		res->end = res->start - 1;
--	else
--		pcibios_bus_to_resource(bus, res, &r);
-+		return false;
++/*
++ * Sync cfg->res with the bus range that will be mapped.  Do this only
++ * after pci_mmcfg_reject_broken(): is_mmconf_reserved() uses the current
++ * resource size as the starting point when it halves the range to find a
++ * firmware reservation, so changing it before that check would alter the
++ * sizes it tries.
++ */
++static void __init pci_mmcfg_sync_resources(void)
++{
++	struct pci_mmcfg_region *cfg;
 +
-+	pcibios_bus_to_resource(bus, res, &r);
-+	return true;
- }
- 
- static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
-@@ -220,7 +221,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
- 			continue;
- 
- 		avail = *r;
--		pci_clip_resource_to_region(bus, &avail, region);
-+		if (!pci_clip_resource_to_region(bus, &avail, region))
++	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
++		resource_size_t size;
++
++		if (cfg->end_bus < cfg->start_bus)
 +			continue;
++
++		size = PCI_MMCFG_BUS_OFFSET(cfg->end_bus - cfg->start_bus + 1);
++
++		/*
++		 * pci_mmcfg_reserved() may already have inserted cfg->res
++		 * (is_efi_mmio()).  Use adjust_resource() so an inserted
++		 * resource is updated under resource_lock rather than
++		 * written live.
++		 */
++		if (WARN_ON(adjust_resource(&cfg->res, cfg->res.start, size)))
++			continue;
++
++		/*
++		 * The EFI path may already have inserted cfg->res with
++		 * res.name pointing at cfg->name.  Don't rewrite a live
++		 * name buffer; that path never changes the bus range.
++		 */
++		if (cfg->res.parent)
++			continue;
++
++		snprintf(cfg->name, PCI_MMCFG_RESOURCE_NAME_LEN,
++			 "PCI ECAM %04x [bus %02x-%02x]",
++			 cfg->segment, cfg->start_bus, cfg->end_bus);
++	}
++}
++
+ static void __init __pci_mmcfg_init(int early)
+ {
+ 	pr_debug("%s(%s)\n", __func__, early ? "early" : "late");
+@@ -688,6 +730,8 @@ static void __init __pci_mmcfg_init(int early)
+ 	if (list_empty(&pci_mmcfg_list))
+ 		return;
  
- 		/*
- 		 * "min" is typically PCIBIOS_MIN_IO or PCIBIOS_MIN_MEM to
++	pci_mmcfg_sync_resources();
++
+ 	if (pcibios_last_bus < 0) {
+ 		const struct pci_mmcfg_region *cfg;
+ 
 -- 
 2.56.1
 
