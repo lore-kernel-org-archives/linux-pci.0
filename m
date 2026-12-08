@@ -1,67 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763619;
-	b=gGUc9a58hMYPAG6JOOmJAxT0S67QG3oLr4cKVbQxjml5LJLuc0KsYAPxnnG4i3CsjtJv
-	 jM6vza6Z5KR+9riEk/P3V7sOHY9izGvkTtaiwyKgYF5fWj+I2UJFi2Pp5mUcFIMv2160a
-	 fuT5NU7G+AoNxeloBEBrAUtNRco5OvqOmL07CoryhaNS2DD0/ZjhICbGbFZgvJ6AYFYfg
-	 Eo2WwPaBBYeY0SCbUonwk93vER/eN3+3Skpu7iAydXU6I091+uArvLXeO4Hzs8xXPmXoq
-	 ZKQ+frCTnSRCt3eUjCWs0jnP29CMW3y9qPiLJCG6UGSDfr9/o7WjdRhD/0M/Fkca7/A==
+	t=1796764140;
+	b=S49gP4FtebynNjWdP8zO3xBJi5yf/ud50Kga03fB1F2nOJhEhAIk0FbkfDFce3nC9oHy
+	 wou7dpp+vIDEB+svhcVu0+GHryIRW4sF6UNqZdldb2pp7twgitR+o+rFGBKB8U5jBjdfu
+	 woiTqIyqDp8i2XuvGb+0q3q0kiZYf5dih318zMLUg4HQr7/CY5j3S+O6arGLKN/oVNJFa
+	 LPrlAk5cDpIqWuZgnab1qVtdydQ1SJBGCmxh3Dyaywr/jfZgPv3cIwBWYsZk+w3HiZhIv
+	 8dTtx+0SUTsexVAaYLasi4nY8i415646+Y9av22nkbh4dO8pwfxzNTT1C3JwFs7YdgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763619;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NfUOG6SAT7juUOHRKnpWQSP7mpzJ2UimuoDjtPmKPww=;
-	b=ISEZHzfDxN6iTPEhVeRW4lUjARpSKZi/cMaCK41cwOJ+GXT+gcgq5Cr2H27NDZYGZZpF
-	 NLQkA7mlSlnEAT2bnHAd4xJX95sv15nvnlcf78v/LlrY8LWNEf7IJZ405OxZPpqu9qJLc
-	 joQhdzWiz4i3jVZETuPHMsBOzORDOtvMI4d01sUY/0Ke+CrlkZWJG7uLzXip2GIeNInTL
-	 he+SyIOQ9rl5vZHDbimi6+KAC2T8ODDnhMVe5s/pJUk7EpqZwpV7yMSmjOHdTb+qvJlWi
-	 bCxBtPS/Rg2nDtQcaCkUZeL9JgCmTjzvyXWQnmeJDh1qSyYtZ6WqjzBXqk792JOAwSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764140;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
+	b=EnmeVQhgKCQ2PnuGM/GPsiiVOCfH4kUtHWVmzRgJqXDMP+Y7oq+KI5AYYZl3hYG0fetA
+	 41z8DUESJSqC9F1i+0oUB45x1Lw/YFQ4stD6N9WJUQbLo9x/1GXG/9iCfIxAjCw/cTbcM
+	 vqAz218hZNGVMxVnBzR8/1NfLJ4Fnk3fNn0+2hhO8BUyaYT92TJJqFZAP8BcYt2UISfEY
+	 NNHhSDCGJ6qvrJ6aGAtmyA0KH9AKuvKlmfWMThI6KQrW7sxSov+ycQ+Y/XakYyUaj39F7
+	 SkwTV36FpD1KnavVWNE9BvXMeHhrOjgrlFQc8DRbMjZ6RMSMeqk1XM97R82jlY+OonA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kppc26g/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kICdO1dG;
+	arc=none smtp.remote-ip=209.85.217.54
+Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFA8606A330;
-	Tue,  8 Dec 2026 21:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134CB606A335
+	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 21:08:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 134CB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kppc26g/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556691F0092B;
-	Tue,  8 Dec 2026 21:00:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796763619;
-	bh=NfUOG6SAT7juUOHRKnpWQSP7mpzJ2UimuoDjtPmKPww=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Kppc26g/YJeCsNFIdt5QXn45jiYwkoGt9FHvk7BHdkAdlsdcxMyGOkY+slcxUxqKs
-	 rXYvNsaBTvdYzIoNz/NB3eTKf+3o1NZ5rtyKkje04U2/266Tt5DUd2J4XiWyA+TvQe
-	 /vdMgXabG6pabwlxw828QzhxDYqEvG2oVv2EENAiyxheY9h6u6mKhELIk2Bln00WLw
-	 ETK+bcW0wJeUXR1Dsvowt3hGlXb0n+Lprm3F6LijEd5T/pfUkDi8B1RlPzwy5Q8CZ6
-	 XLoNU6cQ4FZ82obm2oOSWDOuaj6WHDiN/UYCEoo3Bfy4yuhNHoHTSqYkEgPqkd9crG
-	 9KZD88/Hk/vTg==
-Date: Tue, 8 Dec 2026 21:00:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Srirangan Madhavan <smadhavan@nvidia.com>
-Cc: Alison Schofield <alison.schofield@intel.com>, Bjorn Helgaas
- <bhelgaas@google.com>, Dave Jiang <dave.jiang@intel.com>, Davidlohr Bueso
- <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>, Vishal Verma
- <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Li Ming
- <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>, Alex
- Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
- alwilliamson@nvidia.com, Sai Yashwanth Reddy Kancherla
- <skancherla@nvidia.com>, Vishal Aslot <vaslot@nvidia.com>, Manish Honap
- <mhonap@nvidia.com>, Jiandi An <jan@nvidia.com>, Richard Cheng
- <icheng@nvidia.com>, linux-tegra@vger.kernel.org, Alejandro Lucero Palau
- <alejandro.lucero-palau@amd.com>
-Subject: Re: [PATCH v18 04/19] cxl: Embed decoder configuration in a
- standalone structure
-Message-ID: <20261208210016.36bbd91b@jic23-hlaptop>
-In-Reply-To: <20261205041453.3946529-5-smadhavan@nvidia.com>
-References: <20261205041453.3946529-1-smadhavan@nvidia.com>
-	<20261205041453.3946529-5-smadhavan@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kICdO1dG
+Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7cc603a168fso65044137.3
+        for <linux-pci@vger.kernel.org>; Tue, 08 Dec 2026 13:08:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796764139; x=1797368939; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
+        b=kICdO1dGcl3n79LR4cim7/0yiU9fSR4YNhb/EaubK/MqLhGFRdX3yCnC23oKmi2yNY
+         Z453WnMtgJhU9xqvtP5PycrCbssUBL5ayAEXgwKb/Nfr7u6rjuOv+Qxus/4zbSvAQop8
+         04qEeV2dmqFTcQDxH57Udaq28jjBRud9imx9o=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796764139; x=1797368939;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=w58TOqWa/Y1VkGT9bPNIKgkESsIBbp5GXEpiaTqQhbc=;
+        b=lMv1lhsEo2AX1mS8YhZBcB0SLs/scoL1JbQeEsha9VMZ7Bp/wXCtfu9o9ZNnEdzELa
+         nQkJ4YzSHVkpenLQcvI/yQ34k/8B4qFu/4eBSiDq2opTmHjB2mMQn+ZJOq869hOLfKc6
+         w/aJnZQBbPNd2yi/pRnj/nvgw1uxjdUNpXRx4H0Tsi6v/OM8E9l4RUH25U/er8edP08i
+         Gz5bzm5esvXsKXoihSV5r3rtozc1eC6+T6Y9IPo7JcNH5c4pB84EjLn1AjGXOWp2HAGu
+         dBiI6H5IueaFcusK3w9J2g35932Vx0F08mU73jPaGYH12zeWPYPhkEBWP3mLvfri3AFW
+         A0Bw==
+X-Forwarded-Encrypted: i=1; AL+hErHEQGUxdrKWfXbGMoWuudWCwv0LsMSeC5c1xqPUCLnH3hIuL7xNB1NvT8eTkniPIZVOPUnHgbKSS3M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsoGHqNIrJZPT1xFc4213NcxFUYuhemkhOrh2o9QG5uNnOJDbc
+	UCmFVwB/MqtFuO+1gZznb3HSdBceszdXIa/zlJT37cUvIRBsi1+MqugEfYAUQ2UzLw==
+X-Gm-Gg: AZFdTZcvlyZ17nzI7+bNukaNj/iasLuDdKedhFMRSkJjl5YSsluQKF7PDHup0AgELrF
+	wad6EsBlEr+5Q38nTiiay2y18oTWamwgRZWNV5kaQ36SGqmSRdHeuCXFigZz5JLh60+TVlg1n89
+	+QQYvdpSPmFQ9PIeZDDZdSPIazUDeazmrU8RSgF5/ticaZjtKSDyhGvnrlqGzLXRWN8uEn4Snzv
+	L4E6W9wLBUVhnhxJLp0eZ0cpK+9yiBPaCuY5UGIwmA1pXQybv3oqfcxSO2WTbRrPq4V6bX1ocL2
+	ZO7NJqpTeO6Y/Xe5oxkk1b46VAvM3JhcMuOOORDo2QkvIgR6CgEVofGtIr7yLgTp/cd1B2oDOyw
+	UzZTmkBTElV8WEyJ8MINwm3iSnt539HeMMtxS1WM6/p9XkX5bbBCdQVpwnbgGt2LMNx7XwMlVzZ
+	ZXRUTh2WQE5YMjai8HS9Q0+qGYMVcthsNbViM7J3KgovV35LiYF9iToytXClILrFk3BPCJr6ex8
+	ecLX1t7j93+JJafX57K4KhUZYKBAWwMuRVdVNxYGpQUh8OqsZDeUVwh92lmGifYzt4hO8JZzSTK
+	GjpkPEMu8r8SDoz5pVjA/c5STUcyqqwdM1A0DkrVGzHNPABZLLNgDqCUsHQ2N/1HcuKjgj/IorS
+	ZDaaPdwrKsSaGjh2WPWU=
+X-Received: by 2002:a05:6102:e14:b0:7db:1611:487f with SMTP id ada2fe7eead31-7db48fa0dc7mr329562137.23.1796764139004;
+        Tue, 08 Dec 2026 13:08:59 -0800 (PST)
+Received: from ripwilburliny3.c.googlers.com (237.250.145.34.bc.googleusercontent.com. [34.145.250.237])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4847de7esm263667137.4.2026.12.08.13.08.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 13:08:58 -0800 (PST)
+From: Steven 'Steve' Kendall <skend@chromium.org>
+Date: Tue, 08 Dec 2026 21:08:55 +0000
+Subject: [PATCH v3] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI
+ class on Gauteng W3S
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -71,306 +89,231 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-gauteng-audio-class-set-v3-1-b8310e16c75e@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAOZxGGsC/4WNwQ6CMBAFf4X0bA27SAVP/ofxUNot1Cg1LTQaw
+ r9L8WBiYjxO8t7MxAJ5S4Edsol5ijZY1y9QbDKmOtm3xK1emGGOAgBq3spxoL7lctTWcXWVIfB
+ AA8dSmL2olYRix5b33ZOxj9V8Or85jM2F1JB0adHZMDj/XNMR0u5/JQIHThVoYbTAXOqj6ry72
+ fG2db5lKRTxo8K8+q3CRWUagQiFlKWBL9U8zy/DCJuHHgEAAA==
+X-Change-ID: 20261119-gauteng-audio-class-set-256f769ca134
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, 
+ Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Mark Brown <broonie@kernel.org>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ sound-open-firmware@alsa-project.org, linux-pci@vger.kernel.org, 
+ Steven 'Steve' Kendall <skend@chromium.org>
+X-Mailer: b4 0.15.2
 
-On Sat,  5 Dec 2026 04:14:38 +0000
-Srirangan Madhavan <smadhavan@nvidia.com> wrote:
+Gauteng Education Dept MODEL-W3S laptops advertise PCI class 0x040300
+(HD Audio, no DSP) on the Intel Apollo Lake audio controller
+([8086:5a98]) even though the board uses an I2S ES8336 codec with no
+analog HDA codec and the firmware otherwise sets up the DSP.
+Consequently both snd_intel_dsp_driver_probe() and SOF's
+hda_dsp_probe_early() reject the device for DSP use and fall back to
+the legacy HDA driver.
 
-> Define cxl_decoder_config independently and embed it in cxl_decoder. Update
-> decoder field accesses without changing behavior, so reset snapshots can
-> reuse the configuration type without struct_group_tagged().
-> 
-> Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
-> Reviewed-by: Richard Cheng <icheng@nvidia.com>
-> Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-> Reviewed-by: Li Ming <ming.li@zohomail.com>
+Add a shared snd_intel_dsp_check_pci_class() helper in
+intel-dsp-config that treats PCI class 0x040300 as 0x040100 on
+Gauteng W3S Apollo Lake systems without modifying pci->class, and use
+it from both snd_intel_dsp_driver_probe() and hda_dsp_probe_early()
+so SOF can claim the device. This fixes internal speaker and
+headphone audio output but not jack detection.
 
-This got me looking at cxl_hdm_decoder_init().
+This patch and its initial changelog were generated by Google
+Gemini during an interactive debugging session given
+dmesg, lspci, DMI, and ACPI DSDT dumps from Gauteng W3S and MODEL-W3S
+laptops to diagnose why SOF failed to bind. This change was tested
+on physical MODEL-W3S hardware.
 
-For cases other than CFMWS decoders and pass through ones we
-are using an ida to get an id we already know  (as it is the
-number of the decoder) and then assuming we can use that as the
-index of the decoder.  This seems very odd to me.
+Signed-off-by: Steven 'Steve' Kendall <skend@chromium.org>
+---
+Changes in v3:
+- Fix Signed-off-by line
+- Link to v2: https://patch.msgid.link/20261208-gauteng-audio-class-set-v2-1-fb62213aa5f1@chromium.org
 
-Maybe we can separate the different cases and avoid the ida
-where not needed?  
+Changes in v2:
+- Move the DMI quirk out of drivers/pci/quirks.c into
+  sound/hda/core/intel-dsp-config.c. 
+- Link to v1: https://patch.msgid.link/20261119-gauteng-audio-class-set-v1-1-e81d6fd620ad@chromium.org
+---
+ include/sound/intel-dsp-config.h  |  9 ++++++
+ sound/hda/core/intel-dsp-config.c | 68 +++++++++++++++++++++++++++++++++------
+ sound/soc/sof/intel/hda.c         | 15 ++++-----
+ 3 files changed, 74 insertions(+), 18 deletions(-)
 
-Passthrough is always 0 anyway so easy.  Only the fixed memory
-window ones need the ida.  So move it up a layer, then pass it
-in to cxl_decoder_init()
-
-The reason I was wondering is that if we do there are bunch of
-places in this refactor that can bcome
-
-	->config = (struct cxl_decoder_config) {
-		.id = id,
-		...
-
-Which would be a readability improvement I think.
-
-Note the gain only really occurs after the config structure is
-added and hence the init of the data is separate from the struct
-device.
-
-Would need a precursor patch looking something like (LLM generated,
-I haven't done more than check it did what I asked it to!)
-
-
-diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
-index 6329eb3b9214..f1b4ed62efce 100644
---- a/drivers/cxl/core/hdm.c
-+++ b/drivers/cxl/core/hdm.c
-@@ -62,7 +62,7 @@ static int devm_cxl_add_passthrough_decoder(struct cxl_port *port)
-        cxlhdm->interleave_mask = ~0U;
-        cxlhdm->iw_cap_mask = ~0UL;
+diff --git a/include/sound/intel-dsp-config.h b/include/sound/intel-dsp-config.h
+index 34c975910574..ec584227fd98 100644
+--- a/include/sound/intel-dsp-config.h
++++ b/include/sound/intel-dsp-config.h
+@@ -8,6 +8,8 @@
+ #ifndef __INTEL_DSP_CONFIG_H__
+ #define __INTEL_DSP_CONFIG_H__
  
--       cxlsd = cxl_switch_decoder_alloc(port, 1);
-+       cxlsd = cxl_switch_decoder_alloc(port, 0, 1);
-        if (IS_ERR(cxlsd))
-                return PTR_ERR(cxlsd);
- 
-@@ -1254,7 +1254,7 @@ static int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
-                if (is_cxl_endpoint(port)) {
-                        struct cxl_endpoint_decoder *cxled;
- 
--                       cxled = cxl_endpoint_decoder_alloc(port);
-+                       cxled = cxl_endpoint_decoder_alloc(port, i);
-                        if (IS_ERR(cxled)) {
-                                dev_warn(&port->dev,
-                                         "Failed to allocate decoder%d.%d\n",
-@@ -1265,7 +1265,7 @@ static int devm_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
-                } else {
-                        struct cxl_switch_decoder *cxlsd;
- 
--                       cxlsd = cxl_switch_decoder_alloc(port, target_count);
-+                       cxlsd = cxl_switch_decoder_alloc(port, i, target_count);
-                        if (IS_ERR(cxlsd)) {
-                                dev_warn(&port->dev,
-                                         "Failed to allocate decoder%d.%d\n",
-diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
-index f3705ea44db7..e8db74787dfb 100644
---- a/drivers/cxl/core/port.c
-+++ b/drivers/cxl/core/port.c
-@@ -433,7 +433,6 @@ static void __cxl_decoder_release(struct cxl_decoder *cxld)
- {
-        struct cxl_port *port = to_cxl_port(cxld->dev.parent);
- 
--       ida_free(&port->decoder_ida, cxld->id);
-        put_device(&port->dev);
- }
- 
-@@ -465,7 +464,9 @@ EXPORT_SYMBOL_NS_GPL(to_cxl_root_decoder, "CXL");
- static void cxl_root_decoder_release(struct device *dev)
- {
-        struct cxl_root_decoder *cxlrd = to_cxl_root_decoder(dev);
-+       struct cxl_port *port = to_cxl_port(dev->parent);
- 
-+       ida_free(&port->decoder_ida, cxlrd->cxlsd.cxld.id);
-        if (atomic_read(&cxlrd->region_id) >= 0)
-                memregion_free(atomic_read(&cxlrd->region_id));
-        mutex_destroy(&cxlrd->regions_lock);
-@@ -2028,24 +2029,21 @@ static struct lock_class_key cxl_decoder_key;
-  * cxl_decoder_init - Common decoder setup / initialization
-  * @port: owning port of this decoder
-  * @cxld: common decoder properties to initialize
-+ * @id: decoder instance id, unique within @port
-  *
-  * A port may contain one or more decoders. Each of those decoders
-  * enable some address space for CXL.mem utilization. A decoder is
-  * expected to be configured by the caller before registering via
-  * cxl_decoder_add()
-  */
--static int cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld)
-+static void cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld,
-+                            int id)
- {
-        struct device *dev;
--       int rc;
- 
--       rc = ida_alloc(&port->decoder_ida, GFP_KERNEL);
--       if (rc < 0)
--               return rc;
--
--       /* need parent to stick around to release the id */
-+       /* need parent to stick around until the decoder is released */
-        get_device(&port->dev);
--       cxld->id = rc;
-+       cxld->id = id;
- 
-        dev = &cxld->dev;
-        device_initialize(dev);
-@@ -2062,19 +2060,19 @@ static int cxl_decoder_init(struct cxl_port *port, struct cxl_decoder *cxld)
-                .start = 0,
-                .end = -1,
-        };
--
--       return 0;
- }
- static int cxl_switch_decoder_init(struct cxl_port *port,
--                                  struct cxl_switch_decoder *cxlsd,
-+                                  struct cxl_switch_decoder *cxlsd, int id,
-                                   int nr_targets)
- {
-        if (nr_targets < 1 || nr_targets > CXL_DECODER_MAX_INTERLEAVE)
-                return -EINVAL;
- 
-        cxlsd->nr_targets = nr_targets;
--       return cxl_decoder_init(port, &cxlsd->cxld);
-+       cxl_decoder_init(port, &cxlsd->cxld, id);
++#include <linux/pci_ids.h>
 +
-+       return 0;
- }
+ struct pci_dev;
  
- /**
-@@ -2093,7 +2091,7 @@ struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
-        struct cxl_root_decoder *cxlrd;
-        struct cxl_switch_decoder *cxlsd;
-        struct cxl_decoder *cxld;
--       int rc;
-+       int id, rc;
+ enum {
+@@ -21,11 +23,18 @@ enum {
  
-        if (!is_cxl_root(port))
-                return ERR_PTR(-EINVAL);
-@@ -2102,9 +2100,20 @@ struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
-        if (!cxlrd)
-                return ERR_PTR(-ENOMEM);
+ #if IS_ENABLED(CONFIG_SND_INTEL_DSP_CONFIG)
  
-+       /*
-+        * Root decoders describe platform address windows (e.g. CFMWS) that
-+        * have no hardware instance number, so allocate one.
-+        */
-+       id = ida_alloc(&port->decoder_ida, GFP_KERNEL);
-+       if (id < 0) {
-+               kfree(cxlrd);
-+               return ERR_PTR(id);
-+       }
++int snd_intel_dsp_check_pci_class(struct pci_dev *pci);
+ int snd_intel_dsp_driver_probe(struct pci_dev *pci);
+ int snd_intel_acpi_dsp_driver_probe(struct device *dev, const u8 acpi_hid[ACPI_ID_LEN]);
+ 
+ #else
+ 
++static inline int snd_intel_dsp_check_pci_class(struct pci_dev *pci)
++{
++	/* Assume DSP is present when CONFIG_SND_INTEL_DSP_CONFIG is disabled */
++	return PCI_CLASS_MULTIMEDIA_AUDIO << 8;
++}
 +
-        cxlsd = &cxlrd->cxlsd;
--       rc = cxl_switch_decoder_init(port, cxlsd, nr_targets);
-+       rc = cxl_switch_decoder_init(port, cxlsd, id, nr_targets);
-        if (rc) {
-+               ida_free(&port->decoder_ida, id);
-                kfree(cxlrd);
-                return ERR_PTR(rc);
-        }
-@@ -2134,6 +2143,7 @@ EXPORT_SYMBOL_NS_GPL(cxl_root_decoder_alloc, "CXL");
- /**
-  * cxl_switch_decoder_alloc - Allocate a switch level decoder
-  * @port: owning CXL switch port of this decoder
-+ * @id: HDM decoder instance number within @port
-  * @nr_targets: max number of dynamically addressable downstream targets
-  *
-  * Return: A new cxl decoder to be registered by cxl_decoder_add(). A
-@@ -2143,6 +2153,7 @@ EXPORT_SYMBOL_NS_GPL(cxl_root_decoder_alloc, "CXL");
-  * Host Bridges / Root Ports.
-  */
- struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
-+                                                   int id,
-                                                    unsigned int nr_targets)
+ static inline int snd_intel_dsp_driver_probe(struct pci_dev *pci)
  {
-        struct cxl_switch_decoder *cxlsd;
-@@ -2156,7 +2167,7 @@ struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
-        if (!cxlsd)
-                return ERR_PTR(-ENOMEM);
+ 	return SND_INTEL_DSP_DRIVER_ANY;
+diff --git a/sound/hda/core/intel-dsp-config.c b/sound/hda/core/intel-dsp-config.c
+index f0a44fd111f3..d11fa89c5553 100644
+--- a/sound/hda/core/intel-dsp-config.c
++++ b/sound/hda/core/intel-dsp-config.c
+@@ -678,9 +678,63 @@ static int snd_intel_dsp_check_soundwire(struct pci_dev *pci)
+ }
+ #endif
  
--       rc = cxl_switch_decoder_init(port, cxlsd, nr_targets);
-+       rc = cxl_switch_decoder_init(port, cxlsd, id, nr_targets);
-        if (rc) {
-                kfree(cxlsd);
-                return ERR_PTR(rc);
-@@ -2171,14 +2182,15 @@ EXPORT_SYMBOL_NS_GPL(cxl_switch_decoder_alloc, "CXL");
- /**
-  * cxl_endpoint_decoder_alloc - Allocate an endpoint decoder
-  * @port: owning port of this decoder
-+ * @id: HDM decoder instance number within @port
-  *
-  * Return: A new cxl decoder to be registered by cxl_decoder_add()
-  */
--struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port)
-+struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port,
-+                                                       int id)
++/*
++ * Gauteng Education Dept MODEL-W3S laptops report PCI class 0x040300
++ * (HD Audio, no DSP) on the Apollo Lake audio controller ([8086:5a98])
++ * even though the Audio DSP (BAR 4), NHLT ACPI table, and I2S ESSX8336
++ * codec are enabled and no analog HDA codec is present.
++ */
++static const struct dmi_system_id dsp_pci_class_quirk_table[] = {
++	{
++		.ident = "Gauteng Education Dept W3S",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Gauteng Education Dept"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "W3S"),
++		}
++	},
++	{}
++};
++
++/**
++ * snd_intel_dsp_check_pci_class - Check PCI class for Intel Audio DSP presence
++ * @pci: PCI device
++ *
++ * Return: effective PCI class (0x040100 or 0x040380) if DSP is present,
++ * -ENODEV if PCI class indicates legacy HDA only (0x040300), or
++ * -EINVAL for an unrecognized PCI class.
++ */
++int snd_intel_dsp_check_pci_class(struct pci_dev *pci)
++{
++	u32 class = pci->class;
++
++	if (pci->vendor == PCI_VENDOR_ID_INTEL &&
++	    pci->device == PCI_DEVICE_ID_INTEL_HDA_APL &&
++	    class == 0x040300 &&
++	    dmi_check_system(dsp_pci_class_quirk_table)) {
++		dev_info_once(&pci->dev, FW_BUG "Overriding PCI class 0x040300 -> 0x040100\n");
++		class = 0x040100;
++	}
++
++	/*
++	 * detect DSP by checking class/subclass/prog-id information
++	 * class=04 subclass 03 prog-if 00: no DSP, use legacy driver
++	 * class=04 subclass 01 prog-if 00: DSP is present
++	 *  (and may be required e.g. for DMIC or SSP support)
++	 * class=04 subclass 03 prog-if 80: use DSP or legacy mode
++	 */
++	if (class == 0x040300)
++		return -ENODEV;
++	if (class != 0x040100 && class != 0x040380)
++		return -EINVAL;
++
++	return class;
++}
++EXPORT_SYMBOL_GPL(snd_intel_dsp_check_pci_class);
++
+ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
  {
-        struct cxl_endpoint_decoder *cxled;
-        struct cxl_decoder *cxld;
--       int rc;
+ 	const struct config_entry *cfg;
++	int ret;
  
-        if (!is_cxl_endpoint(port))
-                return ERR_PTR(-EINVAL);
-@@ -2190,11 +2202,7 @@ struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port)
-        cxled->pos = -1;
-        cxled->part = -1;
-        cxld = &cxled->cxld;
--       rc = cxl_decoder_init(port, cxld);
--       if (rc)  {
--               kfree(cxled);
--               return ERR_PTR(rc);
--       }
-+       cxl_decoder_init(port, cxld, id);
+ 	/* Intel vendor only */
+ 	if (pci->vendor != PCI_VENDOR_ID_INTEL)
+@@ -703,21 +757,15 @@ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
+ 	if (dsp_driver > 0 && dsp_driver <= SND_INTEL_DSP_DRIVER_LAST)
+ 		return dsp_driver;
  
-        cxld->dev.type = &cxl_decoder_endpoint_type;
-        return cxled;
-diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
-index baa6df2d362a..c8e151be071e 100644
---- a/drivers/cxl/cxl.h
-+++ b/drivers/cxl/cxl.h
-@@ -571,7 +571,7 @@ struct cxl_dax_region {
-  * @endpoints: cxl_ep instances, endpoints that are a descendant of this port
-  * @regions: cxl_region_ref instances, regions mapped by this port
-  * @parent_dport: dport that points to this port in the parent
-- * @decoder_ida: allocator for decoder ids
-+ * @decoder_ida: allocator for root decoder ids
-  * @reg_map: component and ras register mapping parameters
-  * @regs: mapped component registers
-  * @nr_dports: number of entries in @dports
-@@ -807,9 +807,11 @@ bool is_endpoint_decoder(struct device *dev);
- struct cxl_root_decoder *cxl_root_decoder_alloc(struct cxl_port *port,
-                                                unsigned int nr_targets);
- struct cxl_switch_decoder *cxl_switch_decoder_alloc(struct cxl_port *port,
-+                                                   int id,
-                                                    unsigned int nr_targets);
- int cxl_decoder_add(struct cxl_decoder *cxld);
--struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port);
-+struct cxl_endpoint_decoder *cxl_endpoint_decoder_alloc(struct cxl_port *port,
-+                                                       int id);
- int cxl_decoder_add_locked(struct cxl_decoder *cxld);
- int cxl_decoder_autoremove(struct device *host, struct cxl_decoder *cxld);
- static inline int cxl_root_decoder_autoremove(struct device *host,
-diff --git a/tools/testing/cxl/test/cxl.c b/tools/testing/cxl/test/cxl.c
-index e3bed17ae253..8b6e41e85ca0 100644
---- a/tools/testing/cxl/test/cxl.c
-+++ b/tools/testing/cxl/test/cxl.c
-@@ -1476,7 +1476,7 @@ static int mock_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
-                if (target_count) {
-                        struct cxl_switch_decoder *cxlsd;
+-	/*
+-	 * detect DSP by checking class/subclass/prog-id information
+-	 * class=04 subclass 03 prog-if 00: no DSP, use legacy driver
+-	 * class=04 subclass 01 prog-if 00: DSP is present
+-	 *  (and may be required e.g. for DMIC or SSP support)
+-	 * class=04 subclass 03 prog-if 80: use DSP or legacy mode
+-	 */
+-	if (pci->class == 0x040300)
++	ret = snd_intel_dsp_check_pci_class(pci);
++	if (ret == -ENODEV)
+ 		return SND_INTEL_DSP_DRIVER_LEGACY;
+-	if (pci->class != 0x040100 && pci->class != 0x040380) {
++	if (ret < 0) {
+ 		dev_err(&pci->dev, "Unknown PCI class/subclass/prog-if information (0x%06x) found, selecting HDAudio legacy driver\n", pci->class);
+ 		return SND_INTEL_DSP_DRIVER_LEGACY;
+ 	}
  
--                       cxlsd = cxl_switch_decoder_alloc(port, target_count);
-+                       cxlsd = cxl_switch_decoder_alloc(port, i, target_count);
-                        if (IS_ERR(cxlsd)) {
-                                dev_warn(&port->dev,
-                                         "Failed to allocate the decoder\n");
-@@ -1486,7 +1486,7 @@ static int mock_cxl_enumerate_decoders(struct cxl_hdm *cxlhdm,
-                } else {
-                        struct cxl_endpoint_decoder *cxled;
+-	dev_dbg(&pci->dev, "DSP detected with PCI class/subclass/prog-if info 0x%06x\n", pci->class);
++	dev_dbg(&pci->dev, "DSP detected with PCI class/subclass/prog-if info 0x%06x\n", ret);
  
--                       cxled = cxl_endpoint_decoder_alloc(port);
-+                       cxled = cxl_endpoint_decoder_alloc(port, i);
+ 	/* find the configuration for the specific device */
+ 	cfg = snd_intel_dsp_find_config(pci, config_table, ARRAY_SIZE(config_table));
+diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
+index 9fc95806697e..42309d632f89 100644
+--- a/sound/soc/sof/intel/hda.c
++++ b/sound/soc/sof/intel/hda.c
+@@ -760,22 +760,21 @@ int hda_dsp_probe_early(struct snd_sof_dev *sdev)
  
-                        if (IS_ERR(cxled)) {
-                                dev_warn(&port->dev,
+ 	if (!sdev->dspless_mode_selected) {
+ 		/*
+-		 * detect DSP by checking class/subclass/prog-id information
+-		 * class=04 subclass 03 prog-if 00: no DSP, legacy driver is required
+-		 * class=04 subclass 01 prog-if 00: DSP is present
+-		 *   (and may be required e.g. for DMIC or SSP support)
+-		 * class=04 subclass 03 prog-if 80: either of DSP or legacy mode works
++		 * Detect DSP by checking PCI class/subclass/prog-if
++		 * (see snd_intel_dsp_check_pci_class() for details).
+ 		 */
+-		if (pci->class == 0x040300) {
++		ret = snd_intel_dsp_check_pci_class(pci);
++		if (ret == -ENODEV) {
+ 			dev_err(sdev->dev, "the DSP is not enabled on this platform, aborting probe\n");
+ 			return -ENODEV;
+-		} else if (pci->class != 0x040100 && pci->class != 0x040380) {
++		}
++		if (ret < 0) {
+ 			dev_err(sdev->dev, "unknown PCI class/subclass/prog-if 0x%06x found, aborting probe\n",
+ 				pci->class);
+ 			return -ENODEV;
+ 		}
+ 		dev_info_once(sdev->dev, "DSP detected with PCI class/subclass/prog-if 0x%06x\n",
+-			      pci->class);
++			      ret);
+ 	}
+ 
+ 	chip = get_chip_info(sdev->pdata);
 
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261119-gauteng-audio-class-set-256f769ca134
 
-> ---
->  drivers/cxl/acpi.c           |  26 +++---
->  drivers/cxl/core/atl.c       |   4 +-
->  drivers/cxl/core/hdm.c       | 118 +++++++++++++-------------
->  drivers/cxl/core/pci.c       |   8 +-
->  drivers/cxl/core/port.c      |  36 ++++----
->  drivers/cxl/core/region.c    | 102 +++++++++++-----------
->  drivers/cxl/cxl.h            |   2 +-
->  drivers/cxl/pci.c            |   2 +-
->  drivers/cxl/port.c           |   4 +-
->  include/cxl/cxl.h            |  29 +++++--
->  tools/testing/cxl/test/cxl.c | 158 +++++++++++++++++------------------
->  11 files changed, 248 insertions(+), 241 deletions(-)
->
+Best regards,
+--  
+Steven 'Steve' Kendall <skend@chromium.org>
+
