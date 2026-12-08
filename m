@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706623;
-	b=eilMrkdUfJsvSmswopkQTUPelPy67SzGgr3/tEnuS8UtYAJYjdZgPKWNVzoBPHxaZBeI
-	 4zBDc7n+TZBMlRuZuobovn1VlcoleiAAzUM8JwPGZQ+Ioe/ZUdKNqb9nQoekF0apB0bls
-	 QZQAOcQ4buel9dtvVJnXew6i0BbNdU+GPUq+ewxCvt2ZaLE5l3tMhVck4tSQUcNtbj2nC
-	 qTErNlo9idpNcWfH8YexhHOmJ5mkRNX4Z3V6Lal+uyMdcuG0xhUsCGN0vkHj4aZFqoFWd
-	 mBC2ZmK95GL1Y//KlPyraUxUhtpyDqor0d2Ip5+cyaRqzbX61ViQ4TTZgWJror+kUXw==
+	t=1796708054;
+	b=G8cQm+kDE3QatSHk/t+LRDjs0qshtFE2WIzKI74B2s1xfIL6ErjPG4o+uZQ5aL9sYaZc
+	 Rmv29cU6DikS0QUoXrRftKPB9EqXY/smxMMx1gWdAawaRNVbp+isN5HJiHZ8jS1PlDY+H
+	 iUqG+El8731By5b2VRKbyZMLE8M7O05S9vYB4GEYC1XhT8ux298kiV9FJMz1f9uFS/Liv
+	 Z1Y5yQsq2g6sNiv+b0rlj8IJqon35AapoMPy1PSMbsU7K9Vh6VWglutrUU1/Ba40KcYiH
+	 x4stBGVSY/WdsHw/YI6xLfKg6bSrvuhnXbnsb7zQGygVo/wL3S5J2faLZpkuyyADLZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706623;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708054;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KohMZ2OPUqfxaYPPvfdLpdu/LAtBohkBUbCpMPi00gw=;
-	b=qAboyC5dMzudgD+/byRP27dbCGxTVUm0Io6QewqAjjG/e5sWGI9sWSuCvetS0cEmqZmV
-	 sg9vfo81NizRN/nEND2lU8TxsQq5alP/EumgEafzOaQe7FMiKJ66IcPN2O8huTEbgTs9m
-	 PzbLqIZedDkiKO3g7hcqUocnpCbblqtvPvNYE2WX5urLSAJLeDtKikOshoHvblNkB+X/o
-	 81Wt8gFycdMV/6XWTOSUkTT/4v6XGLTyw4bEgvbCvydol5EjM/Hce9Zpm0YXzte2YEftG
-	 2Ocj5gQfyzqkZh7fbWP3D2eMPB10IaAEB5V6Qrsyowokq5fMXaydPdIvyuoPvyrkl0g==
+	bh=0wSYw3sOCOVAB61AJXEDpXpF0DDI0IDJ5tJWIRl07BE=;
+	b=FWAiZDoifx5d3UjAwyVe/jUb17Od9yqV+1Nsbm7DSuo0KXi007u5zkfYEr0iF6oj0qBp
+	 b5iWlrKFKLAwqloYyp8uycPvRPvWLJLjLxsejur0NgcA82aXBHcJVK1uahwgcA/mMK9ba
+	 2uvGWvkwvPrEFhXcRCGp08FqIfm6r1XAbzO98ZwkUUywGwIMcxGY10HPAN68C/WDr1gNl
+	 2wbX9rrQ23urYyshkG/ojKaa7R4FbumP+mVihaBVS3Egwe6Wc9QNNXGBYe6plOS+PjkRL
+	 BfxLo8ze/ifl8XUunQxjaus3fH/vh9y9Gvauu+R9BnpDZp+YW90veH/5ABDxiQ9K4Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3rTFrPG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SO4SnU3p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF98606A336;
-	Tue,  8 Dec 2026 05:10:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F29D606A32D
+	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 05:34:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3rTFrPG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6126B1F00A11;
-	Tue,  8 Dec 2026 05:10:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SO4SnU3p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0E171F00936;
+	Tue,  8 Dec 2026 05:34:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796706622;
-	bh=KohMZ2OPUqfxaYPPvfdLpdu/LAtBohkBUbCpMPi00gw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C3rTFrPGAeTWqfdmQNu4h8CdosEqKKHmrJyRIoeUIdLTnckF6IMCOTxLgE0EQrews
-	 9M1c8QtnODm7XLGOtB7mrWfoSgO0qdzxoPM45fcf/LO5VINh57uwtc4IaaD0Syovww
-	 fUlia1K13SWkhE5Od0iDzIjatsdoD0rl0/6F4JOue4bIGItkONP2yQgzzzX8CDzotR
-	 UZGYvve+JyJlcOQ/B0a8+Yjq+ZecwrCiiJbTnMMFvuRecoPclpdNX8Ifu+RFCOL9sE
-	 hrEiUEyZKcgR4zqooxTxXWb44moFaWAC4OtKkTi+CD4TWp10EUuUh1iPkK/am8Utoj
-	 QXcpizQiOWjbg==
-Message-ID: <sashiko-outbox-255782@kernel.org>
+	s=k20260515; t=1796708054;
+	bh=0wSYw3sOCOVAB61AJXEDpXpF0DDI0IDJ5tJWIRl07BE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=SO4SnU3pVPMUhwLrY9S2tTfKVPDtER0TeqdPJXliPkqBeMSH7boy23cAN+AjPyA03
+	 hhZEHxCKgCz8uKKh1k42nBmTpZaZJ+pjgO70o91WealNVJgxqFAB6USxVvrCRrQYqi
+	 IN+9JygeN8YgAuXIBqNQS2rZeC9G/pxlIFbtqVw+dqJU6nZSWYs8KEudUXa0Fvbabl
+	 fZIMvpAFsd1S0UafvIAviGoSIeqpEemsN8wAisA1zxLXvc0tCcsYoo/5b0C3RM0C3L
+	 98b0w2mF8A09qY/mR/flt4DBg4cbmo16c4RKELXdd+q9vv23nZHSypIN1QVgka7K6S
+	 2eJGJiMKEcl2w==
+Message-ID: <sashiko-outbox-255807@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/9] clk: qcom: negcc-nord: Register set_hwmode_dev
- callback for USB GDSCs
+Subject: Re: [PATCH v3 03/13] x86/PCI: Sync ECAM resource after bus number
+ fixup
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-5-9d9ef2e48434@oss.qualcomm.com>
-References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
- <20261208-usb-pcie-gdsc-suspend-v2-5-9d9ef2e48434@oss.qualcomm.com>
+To: "Yang Siyuan" <hsyysy@163.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261208035054.2801415-4-hsyysy@163.com>
+References: <20261208035054.2801415-1-hsyysy@163.com>
+ <20261208035054.2801415-4-hsyysy@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,56 +60,94 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 05:10:22 +0000
+Date: Tue, 08 Dec 2026 05:34:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] clk: qcom: negcc-nord: missing hwmode get/detach leaves
-  hw_stay_on stale
+- [Low] x86/PCI: pci_mmcfg_sync_resources() writes live iomem_resource
+  without lock
 --
 
-commit 4fc0c698881e9d5f1740f3c3ab4c57272a553bbe
-Author: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+commit 236489703c77e913535052b9e5d6e3b7cf5208ea
+Author: Yang Siyuan <hsyysy@163.com>
 
-clk: qcom: negcc-nord: Register set_hwmode_dev callback for USB GDSCs
+x86/PCI: Sync ECAM resource after bus number fixup
 
-This patch registers gdsc_set_hw_stay_on as the set_hwmode_dev callback for
-the five USB GDSCs in the Nord NE_GCC driver so USB consumers can keep their
-GDSCs enabled in host mode.
+This commit adds pci_mmcfg_sync_resources() and calls it from
+__pci_mmcfg_init() after pci_mmcfg_reject_broken() to update each ECAM
+region's resource size and name from its final bus range.
 
-> diff --git a/drivers/clk/qcom/negcc-nord.c b/drivers/clk/qcom/negcc-nord.c
-> index 0e33737475d98..78b5f551d61d7 100644
-> --- a/drivers/clk/qcom/negcc-nord.c
-> +++ b/drivers/clk/qcom/negcc-nord.c
-> @@ -1711,6 +1711,7 @@ static struct gdsc ne_gcc_usb20_prim_gdsc =3D {
->  	.clk_dis_wait_val =3D 0xf,
->  	.pd =3D {
->  		.name =3D "ne_gcc_usb20_prim_gdsc",
-> +		.set_hwmode_dev =3D gdsc_set_hw_stay_on,
->  	},
->  	.pwrsts =3D PWRSTS_OFF_ON,
->  	.flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+> diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-share=
+d.c
+> index 9749820f68f7e..6c635c6b96256 100644
+> --- a/arch/x86/pci/mmconfig-shared.c
+> +++ b/arch/x86/pci/mmconfig-shared.c
+> @@ -680,6 +680,29 @@ static int pci_mmcfg_for_each_region(int (*func)(__u=
+64 start, __u64 size,
+>  #define set_apei_filter()
+>  #endif
+> =20
+> +/*
+> + * Sync cfg->res with the bus range that will be mapped.  Do this only
+> + * after pci_mmcfg_reject_broken(): is_mmconf_reserved() uses the current
+> + * resource size as the starting point when it halves the range to find a
+> + * firmware reservation, so changing it before that check would alter the
+> + * sizes it tries.
+> + */
+> +static void __init pci_mmcfg_sync_resources(void)
+> +{
+> +	struct pci_mmcfg_region *cfg;
+> +
+> +	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
+> +		if (cfg->end_bus < cfg->start_bus)
+> +			continue;
+> +
+> +		resource_set_size(&cfg->res,
+> +				  PCI_MMCFG_BUS_OFFSET(cfg->end_bus - cfg->start_bus + 1));
+> +		snprintf(cfg->name, PCI_MMCFG_RESOURCE_NAME_LEN,
+> +			 "PCI ECAM %04x [bus %02x-%02x]",
+> +			 cfg->segment, cfg->start_bus, cfg->end_bus);
+> +	}
+> +}
+> +
+>  static void __init __pci_mmcfg_init(int early)
+>  {
+>  	pr_debug("%s(%s)\n", __func__, early ? "early" : "late");
+> @@ -688,6 +711,8 @@ static void __init __pci_mmcfg_init(int early)
+>  	if (list_empty(&pci_mmcfg_list))
+>  		return;
+> =20
+> +	pci_mmcfg_sync_resources();
 
-[Severity: Medium]
-Can registering set_hwmode_dev without get_hwmode_dev or detach_dev leave
-sc->hw_stay_on stuck true on ne_gcc_usb20_prim_gdsc and the other four USB
-GDSCs?
+[Severity: Low]
+Can pci_mmcfg_sync_resources() race with concurrent iomem_resource readers
+by writing cfg->res.end and cfg->name without resource_lock?
 
-If a consumer detaches while sc->hw_stay_on is true (for example, when
-dwc3_qcom_remove() returns early after pm_runtime_resume_and_get() fails),
-genpd_remove_device() frees gpd_data without clearing hw_stay_on, so
-gdsc_disable() keeps skipping power-down with no consumers attached.
+When pci_mmcfg_late_init() runs from acpi_init() after smp_init(),
+pci_mmcfg_reserved() can insert cfg->res into iomem_resource when
+is_efi_mmio(&cfg->res) is true.  pci_mmcfg_sync_resources() then writes
+cfg->res.end and cfg->name on that live resource without resource_lock:
 
-When a consumer later reattaches, genpd_add_device() initializes
-gpd_data->hw_mode to false because get_hwmode_dev is NULL.  Any later
-dev_pm_genpd_set_hwmode(dev, false) then returns early without calling
-gdsc_set_hw_stay_on(), leaving sc->hw_stay_on stuck true.
+CPU0                              CPU1
+acpi_init()
+  pci_mmcfg_late_init()
+    __pci_mmcfg_init(0)
+      pci_mmcfg_reject_broken(0)
+        pci_mmcfg_reserved()
+          insert_resource_conflict(...)
+      pci_mmcfg_sync_resources()  ioremap()
+        resource_set_size(...)      iomem_map_sanity_check()
+          <-- unlocked write          read_lock(&resource_lock)
+                                      for_each_resource(...) <-- data race
 
-Unbinding and rebinding ne_gcc_nord_driver has the same stale-state problem
-because neither gdsc_init() nor gdsc_unregister() resets sc->hw_stay_on.
-Registering matching get_hwmode_dev and detach_dev callbacks and clearing
-sc->hw_stay_on in gdsc_init() would keep genpd and gdsc state in sync.
+On the current is_efi_mmio() path, cfg->end_bus was not adjusted, so the
+writes store the same values already in cfg->res.end and cfg->name.  Even
+so, mutating an already-inserted resource without resource_lock violates
+the resource_lock contract and is a data race under CONFIG_KCSAN_STRICT.
+
+Skipping entries with cfg->res.parent set or whose resource size did not
+change would avoid writing to live iomem_resource nodes.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-pcie-g=
-dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208035054.2801=
+415-1-hsyysy@163.com?part=3D3
