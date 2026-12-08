@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708151;
-	b=DkKRQ4GPwbC7bbc7CziuvmUQFPzMGYF82NOJ7sdEmkOtl+ejdca8nFZ6qmD1H8FxohB9
-	 Fu+akDORFIsIT4ITPvrgrS9FcjDM36hGPTp5SA3DwkCPHLYoIXpkw2knYK4Q9Xqg+A/4i
-	 fpM8ssYtAGP38sjBD8kndeiUqSbGzVnrcIsaw3sHk7LvXqLxmAKCCyGPjB6zbix4HwQae
-	 GnklTOPOl1tboOjHs5KHVvbErF4D30OGwv6G0mD9DEC1fs9HZTaSf3ih8Ug7dwYGYumFb
-	 xvhfIVlSfky6fAt1k2qO98SRzjt3juULyc1iQ/vn3HBs3azW/Hc9ZDochDwiHtzeNdA==
+	t=1796708265;
+	b=CykQksz/EQkufnStyGvoEcOQX5ODUcafVAOTFp/5fDjXsgKW7DHhQ0vvLtCnswDPJaJO
+	 zSOM+t3hFw1B7Z1c9z4AoEiwuJHygBTG0tT9LQd9xp1EgBVfC5GcGzEGI5yuxDQvDk+ME
+	 8qI5t7dQIhTsu7U5HvExWGp/0DeZwR2ebazWcw2HwxgC50axwP2xpf+c8124DHpeCst3v
+	 gtjve6Irfy187xAa3FGCAmsqy7fRhUAjrTZV7ORiiecVJZH8zILpqR2fRU6xwEulvFWxB
+	 CHrbMKom3KF3PKHuXh4WCHI3nfjh7T44MWw1KYJegsuD9QaTebbua9Ck/VhlUIkQrQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708151;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708265;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oY+YGA9tFgAn3Xfi2RZBfw9XvGMHK5jZvTf+kgIvTts=;
-	b=hwLL2iQVvMyDymNSNTQRnn3RmPWpGJRF2mwWNogq0bRNbEEBTjruOP/YslQzyiZRwGKb
-	 A/cWjFx/wxs7Y33E9AZBEIVgDP/Sw+449huh4oZ94xkUG8qApI1o2475lNMI3L5MU52xG
-	 hFJV9j6ucUUCMpF+F71HL7sQ9+ReOHa4AmG9k5tZsUpKb8acqPArZwQudREK6xAagQooY
-	 ug+5spaWpORzGM7PxrRzVVwQba2PVQN2yb/xoNLOKZCTt/fq53OwxxapNehEDU4skKgqP
-	 oEoX136Lu4iyKTDJdzGzmnKIhlKGUndNNIwS/mJjzOlzivUtexk+pbZ/tUCTK3RIbDg==
+	bh=ecXlNxm+hllEiYnZNakTqwgNnruoXNKaXQmsjM/lXzs=;
+	b=q1DxTCuljSOtAuP6oE5rwTUHqcKoDdWS19Pmpfi0jUhLrcFqCm/UHZWg4MvytP0JGbss
+	 37KnjYvWyg6T8yvUckILB+pTPq/zXWEqCUQPRErZHaisJ9gh4TXv1hKzRssrqz0ftbEd7
+	 1rtpHSq0V93z6yq32Moal05g/e6c04cBwfM1FpgL7eVEraYRXMBaQs01md0N0piD80ezT
+	 oS3o/bU8A5NR2Tr8Tqp4Q6czA7UjXeE10ktPddYky5U6RlzmAVuvJybt3R9D482ERyvmw
+	 AUxnwejX+4/9s2sv4CHJkxirlImCaZnRbP0Z99dMI6ZQprNzeVp3LSFuhzQN2pM9tqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9p1OgW1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kg0duDC9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F25C606A31D
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 05:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FA6606A31D;
+	Tue,  8 Dec 2026 05:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9p1OgW1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A001F0092B;
-	Tue,  8 Dec 2026 05:35:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kg0duDC9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81001F0092B;
+	Tue,  8 Dec 2026 05:37:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796708151;
-	bh=oY+YGA9tFgAn3Xfi2RZBfw9XvGMHK5jZvTf+kgIvTts=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=k9p1OgW1LhSGA1PwJvH4jU/0OLyx7nlYaC7cdznYjq+zlXzdzHFT6ZCRKccNmzOy4
-	 wxDzmSC59IZOmysq5+yG0+VhLVJp9tRPE6OJXqznHMfHeJQ7xwau+q3THS4yaZxtBv
-	 RzzdeP11tTZrotUaNP5nycUGEPWrKNPdprdFdEbVAOKaZr1FLQLFQb0K4LItwb8dgO
-	 RSpJMGYXYkXC1tdm6zsLjQLwTKHU3UuvepbcuEYfluyhnZarVGM9NrePxzHHWMpS2P
-	 ApbLusNHjDivsuxnqVNoCRDrgpNikK48Fl8pHMJYuqbyuKP3EGsOfVTQdrehvdM5tu
-	 78rGDeN8ccGFA==
-Message-ID: <sashiko-outbox-255809@kernel.org>
+	s=k20260515; t=1796708265;
+	bh=ecXlNxm+hllEiYnZNakTqwgNnruoXNKaXQmsjM/lXzs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kg0duDC9C+y86H32t0hYxhTAc2WBXueOX7RM3xYE4QIKE+BWkyvzGL67aLd+IS3hB
+	 Dkkb62h04bgm3KsgO5OCjmByaYo9yrx33ZjxQ8k2QC62f+1w/nib3I/AfNZ8jZRgCa
+	 nvnT3w4EW+u+dNNpn9S7Wt/yD5gi4mqbw/NStorhqoJLlicizkHss1yqkstlNoAcgY
+	 /ddeFj/5JWRtH2BzhwlYfAtkCHhhxQAmGnzYw/SJ2K+V/OxFXR99aXbbrtc7kfxLHm
+	 C3/ib2970Bz9DlD0ZYMekz+Cb1bXsBvux2m9ODx+DfqmRv6f5CAJ9cNJQlcly5cE5X
+	 U2zf/nW9tYPQQ==
+Message-ID: <sashiko-outbox-255811@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 13/13] PCI: Serialize ECAM registration with BAR
- resize
+Subject: Re: [PATCH v2 6/9] usb: dwc3: qcom: Add support to keep GDSC On
+ during host mode bus suspend
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yang Siyuan" <hsyysy@163.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261208035128.2801816-3-hsyysy@163.com>
-References: <20261208035054.2801415-1-hsyysy@163.com>
- <20261208035128.2801816-1-hsyysy@163.com>
- <20261208035128.2801816-3-hsyysy@163.com>
+To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-6-9d9ef2e48434@oss.qualcomm.com>
+References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
+ <20261208-usb-pcie-gdsc-suspend-v2-6-9d9ef2e48434@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,131 +61,86 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 05:35:50 +0000
+Date: Tue, 08 Dec 2026 05:37:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] x86/PCI: pci_mmcfg_late_insert_resources() omits
-  pci_resize_lock
-- [Medium] x86/PCI: pcibios_bar_overlaps() races without
-  pci_rescan_remove_lock
+- [Medium] usb: dwc3: qcom: GDSC stays on in non-wakeup suspend after
+  runtime suspend
+- [Medium] usb: dwc3: qcom: dwc3_qcom_resume() clears GDSC hwmode before
+  clk enable
 --
 
-commit 179bbe46c3508838d7030838f6a5a3cb0ad3c629
-Author: Yang Siyuan <hsyysy@163.com>
+commit d03fcb357c48aa85cbf83b65a556ecefe1edee61
+Author: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
 
-PCI: Serialize ECAM registration with BAR resize
+usb: dwc3: qcom: Add support to keep GDSC On during host mode bus suspend
 
-This commit adds pci_resize_lock to serialize pci_resize_resource() with
-pci_mmconfig_insert() and pci_mmconfig_delete() so ECAM regions cannot be
-registered or removed while BAR resources are temporarily released during a
-resize.
+This commit enables genpd hardware mode in dwc3_qcom_suspend() when
+suspending in host mode with wakeup enabled, and clears it in
+dwc3_qcom_resume().
 
-> diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-share=
-d.c
-> index e1ed41fb0d285..123bc314ea898 100644
-> --- a/arch/x86/pci/mmconfig-shared.c
-> +++ b/arch/x86/pci/mmconfig-shared.c
-> @@ -1179,6 +1179,8 @@ int pci_mmconfig_insert(struct device *dev, u16 seg=
-, u8 start, u8 end,
->  	struct resource *tmp =3D NULL;
->  	struct pci_mmcfg_region *cfg;
-> =20
-> +	guard(mutex)(&pci_resize_lock);
-> +
->  	dev_dbg(dev, "%s(%04x [bus %02x-%02x])\n", __func__, seg, start, end);
-> =20
->  	if (!(pci_probe & PCI_PROBE_MMCONF) || pci_mmcfg_arch_init_failed)
-
-[Severity: Medium]
-Can pcibios_bar_overlaps() in pci_mmconfig_insert() still race with PCI
-hotplug or sysfs rescan?
-
-During ACPI host bridge hot-add, acpi_pci_root_add() calls
-pci_acpi_scan_root() -> acpi_pci_root_create() -> setup_mcfg_map() ->
-pci_mmconfig_insert() before taking pci_lock_rescan_remove().  Meanwhile,
-hotplug and sysfs rescan serialize resource release and reassignment under
-pci_rescan_remove_lock, not pci_resize_lock:
-
-CPU0 (ACPI host bridge hot-add)   CPU1 (PCI hotplug / sysfs rescan)
-acpi_pci_root_add()
-                                  pci_lock_rescan_remove()
-                                  ...
-                                  pci_bridge_release_resources()
-                                    pci_release_resource()
-  pci_acpi_scan_root()
-    ...
-    pci_mmconfig_insert()
-      guard(mutex)(&pci_resize_lock)
-      mutex_lock(&pci_mmcfg_lock)
-      pcibios_bar_overlaps()      <-- data race / misses released BAR
-      insert_resource_conflict()  <-- inserts ECAM over released range
-                                  __assign_resources_sorted()
-                                    pci_revert_fw_address() <-- fails
-
-Without pci_rescan_remove_lock (which pcibios_check_ecam_overlaps() takes
-before pci_mmcfg_lock), pcibios_bar_overlaps() reads res->start, res->end,
-res->flags, and res->parent without synchronization and can miss a
-temporarily released BAR or bridge window, letting ECAM claim a range that
-hotplug or rescan cannot later revert.
+> diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+> index 850e377aaab6b..0b514a6b28691 100644
+> --- a/drivers/usb/dwc3/dwc3-qcom.c
+> +++ b/drivers/usb/dwc3/dwc3-qcom.c
 
 [ ... ]
 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index 0a40d4a719d81..4cf7f9b8e36ff 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -39,6 +39,13 @@
+> @@ -410,6 +411,7 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, =
+pm_message_t msg)
+>  		for (i =3D 0; i < qcom->num_ports; i++)
+>  			qcom->ports[i].usb2_speed =3D dwc3_qcom_read_usb2_speed(qcom, i);
+>  		dwc3_qcom_enable_interrupts(qcom);
+> +		dev_pm_genpd_set_hwmode(qcom->dev, true);
+>  	}
 > =20
->  DEFINE_MUTEX(pci_slot_mutex);
-> =20
-> +/*
-> + * Serialize BAR resize/rollback transactions with ECAM registration and
-> + * removal.  ECAM can make the old BAR address invalid while it is
-> + * temporarily released for a resize.
-> + */
-> +DEFINE_MUTEX(pci_resize_lock);
-> +
->  const char *pci_power_names[] =3D {
->  	"error", "D0", "D1", "D2", "D3hot", "D3cold", "unknown",
->  };
+>  	qcom->is_suspended =3D true;
 
 [Severity: Medium]
-Does pci_mmcfg_late_insert_resources() also need pci_resize_lock?
+Can this leave the GDSC powered on during a non-wakeup system suspend
+after runtime suspend?
 
-do_initcalls() advances from device_initcall to late_initcall without
-calling async_synchronize_full(), so an async or deferred probe of a
-built-in GPU driver can run pci_resize_resource() concurrently with
-pci_mmcfg_late_insert_resources():
+Host-mode runtime suspend calls dwc3_qcom_suspend() with
+PMSG_AUTO_SUSPEND, so dwc3_qcom_wakeup_enabled() returns true even when
+device_may_wakeup(qcom->dev) is false.  That sets hwmode to true, and
+genpd_runtime_suspend() -> gdsc_disable() then skips collapsing the GDSC
+while still marking genpd->status as GENPD_STATE_OFF.
 
-CPU0 (async GPU probe)            CPU1 (late_initcall)
-pci_resize_resource()
-  guard(mutex)(&pci_resize_lock)
-  pci_do_resource_release_and_resize()
-    pbus_reassign_bridge_resources()
-      pci_release_resource(bridge)
-                                  pci_mmcfg_late_insert_resources()
-                                    mutex_lock(&pci_mmcfg_lock)
-                                    insert_resource(..., &cfg->res)
-    /* resize fails, rollback */
-    pci_claim_resource(bridge)
-      request_resource_conflict() <-- -EBUSY (conflicts with cfg->res)
+If system suspend later runs with wakeup disabled while
+qcom->is_suspended is still true, the early return in dwc3_qcom_suspend()
+disarms wakeup interrupts but leaves hwmode enabled, keeping the GDSC
+powered on across system sleep.
 
-When a downstream PCI-to-PCI bridge window encloses a boot-time ECAM region
-whose cfg->res.parent is still NULL, pbus_reassign_bridge_resources() sees
-!res->child and temporarily releases the window.  If
-pci_mmcfg_late_insert_resources() inserts cfg->res in the interim, rollback
-fails with -EBUSY because request_resource_conflict() does not reparent
-cfg->res beneath the window.  The bridge window and device BARs are left
-IORESOURCE_UNSET while drivers such as i915 and xe re-enable
-PCI_COMMAND_MEMORY to stale hardware BAR addresses.
+Simply clearing hwmode on that early return would not collapse the GDSC
+either, because gdsc_set_hw_stay_on() only clears sc->hw_stay_on and
+genpd_sync_power_off() returns early when genpd->status is already
+GENPD_STATE_OFF.
 
-pci_mmcfg_late_insert_resources() also sets pci_mmcfg_running_state =3D true
-without holding pci_resize_lock or pci_mmcfg_lock, whereas
-pci_mmconfig_insert() reads it under both.  Acquiring pci_resize_lock
-before pci_mmcfg_lock in pci_mmcfg_late_insert_resources() and updating
-pci_mmcfg_running_state under those locks would close both races.
+> @@ -426,6 +428,8 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, p=
+m_message_t msg)
+>  	if (!qcom->is_suspended)
+>  		return 0;
+> =20
+> +	dev_pm_genpd_set_hwmode(qcom->dev, false);
+> +
+>  	if (dwc3_qcom_is_host(qcom) && wakeup)
+>  		dwc3_qcom_disable_interrupts(qcom);
+
+[Severity: Medium]
+Should dev_pm_genpd_set_hwmode(qcom->dev, false) wait until after
+clk_bulk_prepare_enable() succeeds?
+
+If clk_bulk_prepare_enable() fails during host-mode runtime resume,
+genpd_runtime_resume() rolls back via genpd_power_off() -> gdsc_disable().
+Because sc->hw_stay_on was already cleared, gdsc_disable() collapses the
+GDSC and wipes DWC3 and xHCI state.
+
+Since rpm_resume() reverts the device to RPM_SUSPENDED without setting
+runtime_error, a later runtime resume skips dwc3_core_init_for_resume()
+and resumes xHCI with dwc->xhci_power_lost still 0 against wiped state,
+causing an xHCI crash or SMMU fault.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208035054.2801=
-415-1-hsyysy@163.com?part=3D13
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-pcie-g=
+dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D6
