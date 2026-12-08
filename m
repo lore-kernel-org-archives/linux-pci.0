@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796700632;
-	b=Pwn3m2xpJcLbpGRM8M0wnBkmxdHrahfM+48YrgYnA6XUgCU7DeD0N51DG5teCoUFjHIm
-	 FYUBMHoegpN6l3BAc5uZJMWKkf8VMXaVo+Lh25haudaA2Wxvq0LYldjtTE/b8C7RdP+KR
-	 w9Umy8w0ZQ1HjJRc8D7sZFHk+Jyczcj7l0C45ASzaMEAHH8LyhsfpVtWoOkg8T9EJodYq
-	 JWoKu0GBahpNHroATlRID6ZxWRHtBN3Kd8HKVFtyVVLK27az1jwRDXWbLVS57sMdPFsUA
-	 zGTBoBHd0VylOYGdRBqIvwuaND6P9/n9+mSkS+Zg0FLA1D8WGGHZ//CF17XcXMRJhtg==
+	t=1796701519;
+	b=wNrF8wFHEwa0+3b5HDHylTaXmsNPiyvSoZpPe7bmt+4tb2VOmrDDTjNTYfjlExVtq6re
+	 iZmfhqfDxvTDVmXJekQAN+hgyi4jDY4cXVU77kXuHsV1APgvsEQ5G1QJJEUj0cej7ty7I
+	 vraybHIw9+iUA0FzVc3QuBGqrqANv17zOkd04Cfa3ZAXTAQQExPyj79+Gn3/TQDTa40eL
+	 lT9h6za8lj8u7JnLWXS+M+fj8ZN72B0hplS2LxV4q9ZaW8hH9krU8DpmXnPPRX8CUI8Yj
+	 0sMT86Art3Plg1ukfxGgQpKru9mawt0j+Eylji6WUeD8dc9S/1ajBLvzhK08w7rgnSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700632;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5fLZQqDTmVOK/tkSG+iey5+qaq0J1eoHgVdlnlAXCUI=;
-	b=OurKG+ULML9LrXpX01tbdTFWgGdU1YO2V3QiOp7C7zj5U98D1mtqV8dNLUh1FyUFEgxj
-	 2jxoZ5vfAmzzSq1r4noJKUMK+aWE0kgUBWD5HjE3o32uTm+O7iszysMo03TJSwLxvfi1w
-	 ax2tZcQ9cS4mluPnil+2HNMhpNBTfRB2wf5EhNtBaoPG1m/NjBoBS5CHBaEHJ2ZSCdXeh
-	 WdARrmwpDPx9ooXiJhSn7MjaJ8A75YLUkOfOjH/MR3wiUN+2cKhM2KuZWxjKcvO+tZSXl
-	 20V1dAv/q85kP3z54SvvR4TkMqZFfPapqDfvTk8A8wZ4n/UVnkmJjfNA+qeeO7CPKMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701519;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1jCG91GIhnS0qJNk9q+WFiRkIjf/y1nOzDhDvBsNpR0=;
+	b=2jOKRmnCBWh6Kiy8WK3NquKTeQriBASZBjuhBZ9w/NbOd9oBUNjWQNzntMLAIujRC6sw
+	 cMUMAT9VjXFO47Bvy7es8ZLQ2pIp8pAAJ7TKNTiyjNAuRRfMTW1nC6OjuTuWIPgS/cn4O
+	 sJCGNI+4LYi9l0z0nYwkb+afBJj+TVyk4r1LV2bleeT/0YkZUd80mA90AEO2+9UKsREsy
+	 KL21uhP38CY7+bo1aFJMI7jFKZkUXqMIY5JwWf41qP2aeiRu3LdnhE5uH2gkyQPvPrg03
+	 CxbacUwqIKR+lJBK08Ttecw434p2Z9Ok8C+VTHIRXVGRuHsl4PDApw8Mw1VgcqxR4Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=flK8Qcdb;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfcJxFCD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D67606A32F;
-	Tue,  8 Dec 2026 03:30:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D67606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95672606A330;
+	Tue,  8 Dec 2026 03:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=flK8Qcdb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5f
-	LZQqDTmVOK/tkSG+iey5+qaq0J1eoHgVdlnlAXCUI=; b=flK8Qcdb2/m3VbP29k
-	wmDWWJJm7eXdmM+4/bnIW5IqA+FS+EA3zbJdNKBt66nwLACEADh8WYzpaJSkmyQe
-	kCwlaCKFLMs8VamjAOsALTjFQQPcbMLQan32cah+htekyxlWI09Kyh0Gbin02GFo
-	spFecfEaEuhZOWVh2rqJAeI9s=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wAH5SG4eRdrY_rZNA--.45248S2;
-	Tue, 08 Dec 2026 11:30:01 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Frank Li <Frank.li@oss.nxp.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] PCI: endpoint: check epf->epc and epf->sec_epc under locks in pci_epc_add_epf()
-Date: Tue,  8 Dec 2026 11:29:59 +0800
-Message-ID: <20261208032959.50429-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfcJxFCD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7661F00936;
+	Tue,  8 Dec 2026 03:45:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796701519;
+	bh=1jCG91GIhnS0qJNk9q+WFiRkIjf/y1nOzDhDvBsNpR0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BfcJxFCD6YWHgGTAa8VQ4vRSHVHD0DwAvY7Mo/bevw3m65e4wCKmr4pUNtRSupUtB
+	 g12qnI3ojQSzhpAPqWTOLnzsC45aQkSvzPVSSedsEhpw4/a8MZBwgH9sdteInm2e1q
+	 lrs1x0oGKE3uX3ee3wdt9lD6RmqztbLLwmoBRp7qlPLLqLceMBsmIiWwvaIqGNC99c
+	 eCO3D3cNewJuka4QL0k7la9kLLJoup9Pi+P1aMrU7bWe1EmrI5zWIMpgl+8VTD1Uhh
+	 qo0Equp1EgzuduH2ZDRtk80CiR1XOlepaehHg5wquK2dSS9kwDisyFNXBTk/YYDrip
+	 3RiEcNZuEuI1A==
+Message-ID: <sashiko-outbox-255703@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 34/34] gpu: nova-core: mm: keep BAR1 self-test page
+ tables alive
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <7f4417619c424dc70b56af326815d933ad327f3d.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <7f4417619c424dc70b56af326815d933ad327f3d.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -65,120 +61,41 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAH5SG4eRdrY_rZNA--.45248S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4DXr1kCr4UJF1xCr48Zwb_yoW5trW5pF
-	y3AFyxGr4kGw48Jw47Xr4Du3Zavw1kWFy09r17C3sIkr12vF4IkF1Yv3W0gFyrtrZrZw48
-	tF4Yg345Z3yqy3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXjjkUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RotfWsXebqErQAA3x
+Date: Tue, 08 Dec 2026 03:45:16 +0000
 
-pci_epc_add_epf() checks epf->epc and epf->sec_epc before acquiring
-epc->list_lock or epf->lock.  Concurrent calls binding the same EPF via
-configfs can both pass the unlocked check, allocate two function numbers,
-and call list_add_tail() twice on the same list_head, corrupting
-epc->pci_epf.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nova-core: commit message wrongly claims temporary BarUser in
+  run_self_test()
+--
 
-Acquire epc->list_lock followed by epf->lock using guard(mutex) (matching
-the lock order in pci_epc_linkup() and the other EPC notification helpers)
-before checking and updating epf->epc and epf->sec_epc, and hold epf->lock
-symmetrically in pci_epc_remove_epf().
+commit e476267818fd8958be7f7cd46fe57b76824d5671
+Author: Zhi Wang <zhiw@nvidia.com>
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+gpu: nova-core: mm: keep BAR1 self-test page tables alive
 
-Fixes: 5e8cb4033807 ("PCI: endpoint: Add EP core layer to enable EP controller and EP functions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-Changes in v2:
-- Use guard(mutex) in pci_epc_add_epf() and pci_epc_remove_epf() to avoid
-  the goto label (suggested by Frank Li).
-- Link to v1: https://lore.kernel.org/r/20261206082942.1296-1-zihengw03@163.com
+This commit changes run_self_test() to lock bar_user.vmm instead of
+allocating a temporary Vmm instance, keeping the installed BAR1 page
+tables owned by the persistent BarUser until GPU teardown.
 
- drivers/pci/endpoint/pci-epc-core.c | 27 +++++++++++----------------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+> The BAR1 self-test creates temporary Vmm and BarUser instances on the
+> live BAR1 page directory. Dropping them releases their page-table pages
+> while parent PDEs still point to those pages.
 
-diff --git a/drivers/pci/endpoint/pci-epc-core.c b/drivers/pci/endpoint/pci-epc-core.c
-index 831b40458..08b9dd26d 100644
---- a/drivers/pci/endpoint/pci-epc-core.c
-+++ b/drivers/pci/endpoint/pci-epc-core.c
-@@ -6,6 +6,7 @@
-  * Author: Kishon Vijay Abraham I <kishon@ti.com>
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/device.h>
- #include <linux/slab.h>
- #include <linux/module.h>
-@@ -792,29 +793,25 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
- {
- 	struct list_head *list;
- 	u32 func_no;
--	int ret = 0;
- 
- 	if (IS_ERR_OR_NULL(epc) || epf->is_vf)
- 		return -EINVAL;
- 
--	if (type == PRIMARY_INTERFACE && epf->epc)
--		return -EBUSY;
-+	guard(mutex)(&epc->list_lock);
-+	guard(mutex)(&epf->lock);
- 
--	if (type == SECONDARY_INTERFACE && epf->sec_epc)
-+	if ((type == PRIMARY_INTERFACE && epf->epc) ||
-+	    (type == SECONDARY_INTERFACE && epf->sec_epc))
- 		return -EBUSY;
- 
--	mutex_lock(&epc->list_lock);
- 	func_no = find_first_zero_bit(&epc->function_num_map,
- 				      BITS_PER_LONG);
--	if (func_no >= BITS_PER_LONG) {
--		ret = -EINVAL;
--		goto ret;
--	}
-+	if (func_no >= BITS_PER_LONG)
-+		return -EINVAL;
- 
- 	if (func_no > epc->max_functions - 1) {
- 		dev_err(&epc->dev, "Exceeding max supported Function Number\n");
--		ret = -EINVAL;
--		goto ret;
-+		return -EINVAL;
- 	}
- 
- 	set_bit(func_no, &epc->function_num_map);
-@@ -829,10 +826,8 @@ int pci_epc_add_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	}
- 
- 	list_add_tail(list, &epc->pci_epf);
--ret:
--	mutex_unlock(&epc->list_lock);
- 
--	return ret;
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(pci_epc_add_epf);
- 
-@@ -854,7 +849,8 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	if (IS_ERR_OR_NULL(epc) || !epf)
- 		return;
- 
--	mutex_lock(&epc->list_lock);
-+	guard(mutex)(&epc->list_lock);
-+	guard(mutex)(&epf->lock);
- 	if (type == PRIMARY_INTERFACE) {
- 		func_no = epf->func_no;
- 		list = &epf->list;
-@@ -866,7 +862,6 @@ void pci_epc_remove_epf(struct pci_epc *epc, struct pci_epf *epf,
- 	}
- 	clear_bit(func_no, &epc->function_num_map);
- 	list_del(list);
--	mutex_unlock(&epc->list_lock);
- }
- EXPORT_SYMBOL_GPL(pci_epc_remove_epf);
- 
+[ ... ]
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+> Use the supplied persistent BarUser for all tests so the installed page
+> tables remain owned until GPU teardown.
 
+[Severity: Low]
+Is the commit message accurate in claiming that run_self_test() creates
+a temporary BarUser?
+
+Test 4 already uses the supplied bar_user since commit 05e647ea4069
+("gpu: nova-core: mm: get rid of Arc<BarUser> in BarUserAccess"), so
+this patch only replaces the temporary Vmm::new() in Tests 1-3 with
+bar_user.vmm.lock().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D34
