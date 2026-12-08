@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703681;
-	b=jmsj08sTK4h7jaG+YhkLf7s3WOaSqQ6jZlufkdFmu1pWDpnSuNKNPdD8NaAnzESnAih/
-	 cKGQZ0/fkPcapDMCQ4/ilIp3EfQdkBG3kZ8dO58G8te5ppNpO0OKG12tl5afFahL7N3y6
-	 VvUCAX7SxrX2Lcy6sF46yieq72rcL5/iYN8ee6qsBcy7mIWXnqUhE6ox+BMUDXJgYSyQW
-	 u79diq6rXvAnReBaUyGSNeHQaB8lLIFmuMmzt3f2rd0PCa7L/pbARWCn0dADWhdpQd12A
-	 AlMTSZtpqhCtdwGbNWXaZYHBOklfnCe1UTvDnfCEz50fXu4VotFR4ZPBKdv9/sT8aog==
+	t=1796703927;
+	b=OAJG1XvuW/hjdXbfE7bYAc35WORvvp2ZOT2ZImNojEbDSvMQGZ4sWFf5uB8NX60S0ycG
+	 UFdGTVU8+i+ygF1suIRoiVsFLYj03zZIkk7mX0YNToUajKtHmoNsZbuoLOWPkBIuo0iN9
+	 hSbXyiIIEiEUhFbV8zbmwoHlOVoKMsHOr7U1FsL5L3vWnXlhDGCgVr4YEYjX0Q4Wn0P7c
+	 svA8fR66LK1Y2xcKEB1xkrQpeE22mraeKgEHZnQbnCB3DgWhxo6+qs8DQa+7OJzta/TEK
+	 0jGbZC+PU9eizzL53p4NalJYyL46NpgN27KrkgpTg1bYOHLJvFGcWKd9wglt5UjQ+3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703681;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=g5qRz/IFkfcwdH68GwzhF0tKADyvZJ1bWAe136jUwC4=;
-	b=XhDD3je0qmKbXeUfJhptScgsFFsWMzcv5gI07ECEgPiY5OjhSJFYVnZgnQbagf1+8QsH
-	 wO0KkPbgZDwyUZwexlMP7/mxchOftExiKIrhzrNluQsjOEF27O1iI915gjvr/3O+FdY+5
-	 ocUWqw2DR6zu2qyBcXX3W0w32bfspUulf0YHDrZswYMrga0wGzOwUXBOsN9QzE6pHKgKE
-	 Gh3qmxMKMsGwgkiuXSSxO8REgKH3QqiO8JKgV8U2NpkNeP60Y6Puty4FPpCMtR7OaE7Ou
-	 mcGvxPAxZxwtxeaRNvKN+sgiQDCCuPs4lDFLylCc+k57FYPSXxCfJvVkGmlkYBA9DfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703927;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qRvidA7nNPiqkf8GostArzkBiDD+HIU93uqbeDrnOCE=;
+	b=VIt2R5vOTHqUJoUYi9qw7M/Nhyj4QjDWxWTP0nYCVlZE7N6qk1LIaAwezO5aEThBBv/A
+	 uNjaBfz6qSRJUeBjhnL696VlcLjKXwbSDbg8OZGqM5LMk4fUxRzNfDmCJb6dA/9HZTE+h
+	 pKtWYSpoFZUKfvlH3TWiunuXpSeyzzckD2te9PKbO1NyPVWeTtVzrVxWiKJrjMzU5AKiN
+	 hne5gFbLKpUVFhwl8RRVYAUuGTCmjq67XPdNODiXRQmlao0wPdhn7e+k0Dv/AkNc/PT2W
+	 85zRsgt0mleMr+OfRUWO0IxZ2FKzxH6WB+8xDtsH3Ql5i4433pYE6RXjKymdpuMxKyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Q7/ob67r";
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBp13AqE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9874E606A330;
-	Tue,  8 Dec 2026 04:21:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9874E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8BF606A31D;
+	Tue,  8 Dec 2026 04:25:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q7/ob67r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796703681; x=1828239681;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=g5qRz/IFkfcwdH68GwzhF0tKADyvZJ1bWAe136jUwC4=;
-  b=Q7/ob67rX2W2QLPDogyQGyUaKt//XaP4HbOJGwbP4PxXn4JliA8TUV4V
-   L3AyF42RPLSDIHihIY48hmfo5O2dCdZISsaQxcEa3iD2oZYQO3gd1v0A0
-   LhclOdnvOp9IM4+tTZ+KppHSDB7AmC1t794cy9uacESAIt2MRvw8GJ4L3
-   3/fWCXw3q0Sw/pAHSj5xjROtRDEtuyjufjr0/JEysIAb0GFdaXoo1yWS0
-   TQbq3nnq/IWg/m3S1XREHe6vgXag3XsfF0Dn14ePswGujlnuI00fydnGv
-   Z4whEbiv+e3ulxUisJVHo1p4Yrl3NKQtZpgeyRbEmB+51P+txkGbFQdpx
-   w==;
-X-CSE-ConnectionGUID: QOUEvayXTj24f8vGSVrhcw==
-X-CSE-MsgGUID: R6psYVlARE6dEJGwv75xXg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5742549"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5742549"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 20:21:20 -0800
-X-CSE-ConnectionGUID: 9FHR3QubQeSHpwxuj98vIA==
-X-CSE-MsgGUID: T5NO+a7bSLuURAWrsIG9WA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14679057"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa004.jf.intel.com with ESMTP; 07 Dec 2026 20:21:16 -0800
-Date: Tue, 8 Dec 2026 12:09:33 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Yao, Jiewen" <jiewen.yao@intel.com>,
-	"Reshetova, Elena" <elena.reshetova@intel.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"seanjc@google.com" <seanjc@google.com>,
-	"Xu, Yilun" <yilun.xu@intel.com>,
-	"pbonzini@redhat.com" <pbonzini@redhat.com>,
-	"jgg@nvidia.com" <jgg@nvidia.com>,
-	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
-	"Fang, Peter" <peter.fang@intel.com>,
-	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
-	"Gao, Chao" <chao.gao@intel.com>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"aik@amd.com" <aik@amd.com>, "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
- guest-host talk
-Message-ID: <axeC/dosR0vBUjXR@yilunxu-OptiPlex-7050>
-References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
- <ac8a2fc285baeff816d2bd72aa4eeb84e6103a54.camel@intel.com>
- <CO1PR11MB4835925ACBDA84AE646D0F068C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBp13AqE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439A01F00936;
+	Tue,  8 Dec 2026 04:25:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796703926;
+	bh=qRvidA7nNPiqkf8GostArzkBiDD+HIU93uqbeDrnOCE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HBp13AqEk3txz82/S55y9JSJ+lUWr7Jyuu42pvaseRCT42XVGinaSSv1FCMHly5oi
+	 e9+yNUMunXKVjOVn2g/jlaZbqoybDrKo4FaG6EN57gsFTg7ASFKVP1LPNye3y8AQfh
+	 r8ANCqeYMP3DyvwSUj29fQHU4yHg3To+cswY+Rk99f/6tZel5Z+XKZYt4eC1jDfNWb
+	 s7QqIQ8yKpLQblldwHyM18Ikjfti/qrHwR3jF0AkKX0y+BylZzhKgejYJdwd95sO5z
+	 DLfDJTYgJ0qPIo584A7bXVe7yx9PKOU37UrY9dgVkeq7OGoWVc5J85h6UVzofWyOfj
+	 CxYQQsDVDCzYA==
+Message-ID: <sashiko-outbox-255736@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/9] clk: qcom: gdsc: Use GenPD hwmode to keep GDSC
+ enabled across suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-1-9d9ef2e48434@oss.qualcomm.com>
+References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
+ <20261208-usb-pcie-gdsc-suspend-v2-1-9d9ef2e48434@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -96,51 +61,85 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CO1PR11MB4835925ACBDA84AE646D0F068C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+Date: Tue, 08 Dec 2026 04:25:25 +0000
 
-On Mon, Dec 07, 2026 at 07:38:43AM +0000, Tian, Kevin wrote:
-> > From: Edgecombe, Rick P <rick.p.edgecombe@intel.com>
-> > Sent: Saturday, December 5, 2026 2:11 AM
-> > 
-> > On Fri, 2026-12-04 at 15:32 +0800, Xu Yilun wrote:
-> > 
-> > I was initially pretty excited about this, for the reason of getting to skip
-> > adding KVM support for each new type of data that needs to be shuffled to
-> > userspace. But I've started to wonder if it actually makes sense once you
-> > apply
-> > it to the specific cases.
-> > 
-> > > Some ideas:
-> > > ==========
-> > > - Option 1:
-> > >
-> > >  - An lightweight virtio-mmio like device, enumerated by ACPI or Device tree.
-> > >    It supports all "guest requests" that GHCI/GHCB now has: Each vCPU can
-> > > issue
-> > >    guest requests in parallel via its shared page.
-> > >  - Concerns:
-> > >    - The definition of the device is vague, the architectures decides which
-> > >      requests go through it. No clear definition.
-> > >    - To mimic the nature of vmcalls which executes on per vCPU basis. A
-> > >      device should have per vCPU interfaces, seems weird.
-> 
-> is there an example that a vcpu-scoped request wouldn't want KVM to handle
-> explicitly?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: qcom: gdsc: stale hw_stay_on across device detach and
+  provider rebind
+- [Low] clk: qcom: gdsc: missing kernel-doc for hw_stay_on in struct
+  gdsc
+--
 
-I think KVM_CAP_X86_USER_SPACE_MSR.
+commit f5c282cf6accad697fc0bcf3f00e7413db628938
+Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-> reading this I feel Sean's concern is more on platform side which
-> is not virtualized by KVM. 
+clk: qcom: gdsc: Use GenPD hwmode to keep GDSC enabled across suspend
 
-Yeah. I feel the concern is not about whether KVM exits to userspace or
-not. It is about the correct definition of a feature, whether it is a vCPU
-feature (implemented via vmcalls) or a device feature (implemented via
-mmio/pio).
+This commit adds a hw_stay_on flag to struct gdsc and exports
+gdsc_set_hw_stay_on() as a GenPD set_hwmode_dev callback so consumers can
+request that gdsc_disable() skip powering down the GDSC across suspend.
 
-KVM always handles vCPU features, even if it exits to userspace it still
-need some filtering mechanism. So if we treat some device-specific features
-as vCPU features, it would cause meaningless definitions and code churn in
-KVM.
+> diff --git a/drivers/clk/qcom/gdsc.c b/drivers/clk/qcom/gdsc.c
+> index be9c14eb7b064..7b2b9ad0485e6 100644
+> --- a/drivers/clk/qcom/gdsc.c
+> +++ b/drivers/clk/qcom/gdsc.c
+
+[ ... ]
+
+> @@ -746,3 +753,17 @@ int gdsc_gx_disable(struct generic_pm_domain *domain)
+>  	return 0;
+>  }
+>  EXPORT_SYMBOL_GPL(gdsc_gx_disable);
+> +
+> +/*
+> + * set_hwmode_dev callback for GDSCs that let a consumer request that the
+> + * GDSC stay powered in HW across suspend, instead of being torn down.
+> + */
+> +int gdsc_set_hw_stay_on(struct generic_pm_domain *domain, struct device =
+*dev, bool enable)
+> +{
+> +	struct gdsc *sc =3D domain_to_gdsc(domain);
+> +
+> +	sc->hw_stay_on =3D enable;
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(gdsc_set_hw_stay_on);
+
+[Severity: Medium]
+Can sc->hw_stay_on stay stuck true across a consumer unbind/rebind?
+
+genpd_remove_device() does not call set_hwmode_dev(genpd, dev, false) on
+detach, so unbinding a consumer while hw_stay_on is set leaves
+sc->hw_stay_on true.
+
+When the device later re-attaches, genpd_add_device() initializes
+gpd_data->hw_mode to false because get_hwmode_dev is unset.  Subsequent
+dev_pm_genpd_set_hwmode(dev, false) calls then short-circuit, leaving the
+GDSC unable to power off when unused.
+
+Similarly, gdsc_init() does not reset sc->hw_stay_on, so rebinding a clock
+provider with static struct gdsc instances inherits a stale true value.
+Clearing hw_stay_on on detach (or providing get_hwmode_dev) and resetting
+it in gdsc_init() would keep the state in sync.
+
+> diff --git a/drivers/clk/qcom/gdsc.h b/drivers/clk/qcom/gdsc.h
+> index 2f9665b664e60..12bf74a1b2a43 100644
+> --- a/drivers/clk/qcom/gdsc.h
+> +++ b/drivers/clk/qcom/gdsc.h
+> @@ -79,6 +79,7 @@ struct gdsc {
+>  	bool				needs_icc;
+>  	unsigned int			icc_path_index;
+>  	struct icc_path			*icc_path;
+> +	bool				hw_stay_on;
+>  };
+
+[Severity: Low]
+struct gdsc has a kernel-doc comment block above it, so adding hw_stay_on
+without an @hw_stay_on description triggers a W=3D1 / scripts/kernel-doc
+warning.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-pcie-g=
+dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D1
