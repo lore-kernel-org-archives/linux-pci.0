@@ -1,53 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770797;
-	b=3e6uSTQ0anO0S9fJihAZIu1CE370beE6PvBsRxhpsBA8RJrXN6tmF8OBYGoOxUhg6yGQ
-	 8ZHAbbDqvihu2nDmtahwUwjH8Oy35Tn9JpsglYArkJovYDJ90vIGtKJ/VYNoJRBXFz/p0
-	 iqLvA1YHsjk2sOnrY4La1ZKCqC2bP8JuhvvTZKmQjiKJnq/EN/Z1pkj+xzlpJiNrHiFNb
-	 +8fv66mJ1MP3N6YHyg0X7S2BSk1n1pIUIobEcsmLEJO9FNqJu7Ur4JuKt/vdjQQD52++m
-	 O7NqTr9C8+faei4DjPEl+qkD4d/CnilYZ4tfGl+Js4oCLqOfehaaN0W5L2dzz5x4YYQ==
+	t=1796772698;
+	b=CAQUneqrIcNNR3NSpC2Tfrt25S+XMXNR/t67JH/XILSLlEIAd6b//zIdjAdoyQXA9kyD
+	 TUChuJI0KINggxfZywSBFxCb0M6hdJGgEqA+zWvkAjxf35TD4v6WBwwTeuixZVwhIKunf
+	 jFh4XBZxRBvxY8BAYM++kqqb9iion0rep6qFNIbmug4bJpUX0nhH5mGbrm2olRIqwH5rF
+	 YaUMaR/p11ElObSnm6XBT0FE0V+LEcuwYp8vhNGrz/Dx9bZMWtsIfq0A2uveLiudSGIb8
+	 CmvFCpxySE0XUoAEPnaj4QknBSsUY8oNvMGOYQ/AjjsZ3C932xLNpvjCAJenAT44VZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772698;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lK01NA0AJAziicfck4mTSwUby9MH0T4g/R3rvgva3yU=;
-	b=kElTUY1oBgOJOWdIJUpEgts6AuT5eTwYbevBRqSleNGi/1v/OiEAAM1GX1MkgPPPF0JP
-	 urbFRd7WDw1zi8jKN4VMnMcqOiE8Zu4/FZ8LkdVtoA4NmT/uY4GQs9BpEs+zgWOkcMHe0
-	 EGYkdtFXWQBAHXzMsLIJLs6N+GpaDq8vTzOq2NlJpSClulOxrOMPNAJAKJ6ZGI/sW69gP
-	 5FkrKJ0KFAanL4u2XSJ419lPDaoCtSD+ihr3ERXrosWoQRLu+cBgb0zn49j/MrzikmOcK
-	 y6UKH5Pz/8B94UIxdv24JRDLaSMYVLzIyCzBYc3xbiLCdRAvSpkrlksj49WYJwBwwDg==
+	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
+	b=nrHlIm08Yhge2LEVR1JD6xmjI4djFKDxdLaWEknJxKfMzTmrwK4hFAh5N1UQdlPXxcn1
+	 6Y4RRwEJUI1TIuZNs/VIj8sVEFu800ZAxgN8QghA/ev4emgqoWhnXfTjznTThjx6STmik
+	 mI6aJqTFd3/bphZh3LCLOKTd02WdZp6dtumur0YAXix4ZX0KPeGIGk46uBNQ9WVf/zjYt
+	 Ig2xTEwLDmHRKxvraws2/p2YwutM5l44pD93QtatCtUFVNXf9s331NXRSDzWCsHuX7c/h
+	 7KQgDkaEQMaeucN1GqyyEwrgmwtkYdPQtjFUTI+HcTlLtlknyO3XT0h1Bsnzf7aWg3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6Qw5fYs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58F3606A31D;
-	Tue,  8 Dec 2026 22:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8629606A31D;
+	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6Qw5fYs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714FE1F0092B;
-	Tue,  8 Dec 2026 22:59:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D69E1F00936;
+	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796770797;
-	bh=lK01NA0AJAziicfck4mTSwUby9MH0T4g/R3rvgva3yU=;
+	s=k20260515; t=1796772697;
+	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=N6Qw5fYsdlOw0rM1edZStTEj8sLAWoKoqQ+qIvOxGxyMDWOXvSE5d6nxdB24mt94j
-	 TaoGkVPvy09/v265oTLHLAXzXzzkvzu2A2qspxwuwJ6fyQIgG27OMivv1O2Pk6jBCv
-	 j2caJwxWdqdfMHRfWQdI1OnX9e1ilEGWfFc/uBW/LdM0UiCqsVuJpgMRxGNkA67Dac
-	 14bWktHq9T8jKB1nwPbnz3xAUx5mENoWA6I9zsaaLN//XfgyqGQUd9O4G9XZ+u5YNH
-	 UWkSFAuiFkA0Xvc+sEeHe5HA4EwTeEdW+n/739z1Ecs5E8bLsHldFEcU3ADazggx1T
-	 DcUh7CXavV5ng==
-Date: Tue, 8 Dec 2026 16:59:56 -0600
+	b=GdHW4y+MCSAPWnfuI1epBin0+4KxoxuHMx3G2sEq5tbXRFER3pFEMpMqHfpoysB8h
+	 4HgWq29sXdiPEatRa/lsGbHHg82dT2tw1qzz6/M9fyGxsYbay8ynRfDOGkYfCFTl2G
+	 RuwDqNdf8u2jgqNNZtOy2rwXsMvY8C9oACiDO5pSthhVppy5clLZi6LQkS7DVOWqfg
+	 QiYOBBVBxXgT/Agg9Fu1tD6yCr5trzdMA/q2BLB8y+NqhHZnw5TQtl6d8c5qad7tfO
+	 ZSjiguGIQR5mAw+w5PMj5K9p19S0Q4FsCruHeaM0q9DTA8Gxc4uff+WwRepDMtz4RO
+	 TD81+A/fwpxXg==
+Date: Tue, 8 Dec 2026 17:31:36 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Matthew Wood <thepacketgeek@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kbusch@kernel.org,
-	Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] PCI/sysfs: Wait for config access lock in sysfs
- attributes
-Message-ID: <20261208225956.GA1607586@bhelgaas>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v2 1/5] PCI/pwrctrl: Enable pwrctrl for devices powered
+ by a power domain
+Message-ID: <20261208233136.GA1610699@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,59 +69,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261029192032.1325629-1-thepacketgeek@gmail.com>
+In-Reply-To: <20261204-b4-t264-igpu-pci-v2-1-e36cd85f4778@nvidia.com>
 
-On Thu, Oct 29, 2026 at 12:20:24PM -0700, Matthew Wood wrote:
-> Many PCI sysfs attributes that read from config space are using kernel
-> accessors that don't wait for pci_cfg_access_lock() holders before reading:
-> 
-> - serial_number
-> - max_link_width
-> - current_link_*
-> - *_bus_number
-> 
-> If userspace attempts to read from these attributes while config space is not
-> available (e.g. during a reset) there's no telling what values will be
-> returned: All ones, zeros, or garbage.
-> 
-> Looking at attribute addition history it seems like this was an oversight
-> instead of a specific decision so this series tries to resolve the attributes
-> above to match the sysfs attributes that do use user accessors: config & vpd.
-> 
-> Patch 1 is a prerequisite for the rest of the series. The kernel
-> accessors these attributes use today skip devices marked disconnected
-> but the user accessors don't, so switching over alone would make the
-> attributes start sending config reads to disconnected devices. Patch 1
-> adds the same pci_dev_is_disconnected() check to the user read
-> accessors.
-> 
-> Note: That check also affects their existing callers. On a disconnected
-> device, VPD reads and writes, VFIO config reads, and VFIO writes to
-> PCI_COMMAND now fail with -ENODEV, rather than returning ~0 data or,
-> for VPD writes, timing out with a "firmware bug" warning.
-> pciconfig_read() fails with -EIO, and the sysfs "config" file and
-> /proc/bus/pci still return ~0 data.
-> 
-> Changes were successfully tested by continuously reading sysfs attributes
-> while a reset was issued.
-> 
-> Changes in v2:
->   - Patch 5: check DSN read errors in serial_number_show() and return
->     -EIO instead of an all-ones serial number
->   - Collected Reviewed-by from Keith Busch on patches 2-4
-> 
-> v1: https://lore.kernel.org/linux-pci/20261025000836.58294-1-thepacketgeek@gmail.com/
-> 
-> Matthew Wood (5):
->   PCI: Add disconnected device checks to user config reads
->   PCI/sysfs: Use user config accessors for bus number attributes
->   PCI: Add pcie_capability_user_read_{word,dword}()
->   PCI/sysfs: Use user config accessors for link attributes
->   PCI/sysfs: Use user config accessors for serial_number
-> 
->  drivers/pci/access.c    | 57 +++++++++++++++++++++++++++++++++++++++--
->  drivers/pci/pci-sysfs.c | 37 ++++++++++++++++++--------
->  drivers/pci/pci.h       |  2 ++
->  3 files changed, 83 insertions(+), 13 deletions(-)
+On Fri, Dec 04, 2026 at 12:05:13PM +0900, Mikko Perttunen wrote:
+> Update pci_pwrctrl_is_required to return true for devices that require a
+> power domain specified by the power-domains property, such as the
+> integrated GPU on Tegra264.
 
-Applied to pci/sysfs for v7.5, thank you!
+Add () on pci_pwrctrl_is_required() above.
+
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
+
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+
+Most of this series is pcie-tegra264.c stuff, so I assume Mani will
+handle it.
+
+> ---
+>  drivers/pci/pwrctrl/core.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/pwrctrl/core.c b/drivers/pci/pwrctrl/core.c
+> index 0e2387cf4657..437507699beb 100644
+> --- a/drivers/pci/pwrctrl/core.c
+> +++ b/drivers/pci/pwrctrl/core.c
+> @@ -146,8 +146,8 @@ EXPORT_SYMBOL_GPL(devm_pci_pwrctrl_device_set_ready);
+>   * 1. Presence of compatible property with "pci" prefix to match against the
+>   *    pwrctrl driver (AND)
+>   * 2. At least one of the power supplies defined in the devicetree node of the
+> - *    device (OR) in the remote endpoint parent node to indicate pwrctrl
+> - *    requirement.
+> + *    device (OR) in the remote endpoint parent node (OR) a power-domains
+> + *    property in the device node to indicate pwrctrl requirement.
+>   */
+>  static bool pci_pwrctrl_is_required(struct device_node *np)
+>  {
+> @@ -165,6 +165,9 @@ static bool pci_pwrctrl_is_required(struct device_node *np)
+>  	if (of_pci_supply_present(np))
+>  		return true;
+>  
+> +	if (of_property_present(np, "power-domains"))
+> +		return true;
+> +
+>  	if (of_graph_is_present(np)) {
+>  		for_each_endpoint_of_node(np, endpoint) {
+>  			struct device_node *remote __free(device_node) =
+> 
+> -- 
+> 2.56.1
+> 
