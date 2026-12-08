@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706474;
-	b=U7RvT3japn13c76TTgUNmXMaTDe5nZSB07oRRSeks2vz+5L2637mZv4lXdkPTbIQSzrg
-	 krA+h43IYx4pgb5uVhGD1MwDFvOjN7qB2V+JEci0kPqIsdiExeg4nZkuaEVauOsH6Eog5
-	 sxTsYi2ZnCedC5F1k2PYEI7i7SpO/VMOvL8ZCqkTt+23Gy4T+8OajxbHa46wOhrtcSh8Q
-	 cSlXjGn2AmFUiAq4Xx8mFZq+sxh99J1f9wf+WPXpXEvc+8j9TgGFsHQMPt4GvrWCD8K3D
-	 n3+FufaGmVW9fFS+13SLsZc+ccj2Y3mrjkvLEQuF2NEU2AsGqTbe+SNGQSbLRFzTUOA==
+	t=1796706520;
+	b=egSk6uevUZlTrB+EUzYuvac8Jt7GS/rEmHX/JoNp8GYB0AaPJWwuNH1qnylfrJUTOd7U
+	 6k4KT12lDdKE9fGl5RRmNVTDp4dFDFfqQjhtqkmz8jggcZkRdOEPx+ty2tghmtHAd52+W
+	 8/pd+bsmbh1wxstbuZeEZhIHcH7g4PpEN9VqKDnKYJDMFpM3iNmwNglvGBxOZOSCRyu3B
+	 11usICVb1zotx52ita5PfN6OYeMiDuFhaPiwxrw3n5o24ZAM38lJx2tVF68xkqsFDrfjc
+	 tuWNbqdDHI5eU7k3qU5LtY1M1he8Dwh2+2IQptyCgsBahopyKecj8p23pSxge306bqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706474;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=r9I9U8O9jtJlAilOHmtrVral/QnGoBxuPbP12roPULc=;
-	b=Z0dKLEyJPBvnBdm3FkQ6BAPzAU4nNtYwBcrF41CCllVJrMhvH6X6OXpgVUnJAWL0rZiL
-	 7hH3W7Tv+urq6hhceUyZAyjpDOf30m6ZKp+l8DL3XDjrj5Yn3r07r9TV8ZsaoP10+02Nm
-	 nzYhVYFK20vxmQedF+2RcCqm6J+amAWDGtSXfj5dP0Bos2OGYLVr8Maew06AGSGBD0r79
-	 lgSYhvEYbbrRHSls9DpYBIrC3eS170eFfzDvNe+ywbySgfZPeC1Sof7RWFIyWL3epY3Sn
-	 ginrZianRNxGOg1Ax4PR4ZUfTF3mKjiAMLt4x5CtT/A8FgIKKWbsEvFDCZ5ibmzAIJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706520;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ml7o0Wxt5fDG5qgHpEEpwouHI20d3iR8+4PnVLGO42c=;
+	b=Xx+LbtpHoAGPq3omSAK2+EXHbMFJLw6yBfsRam0lVWIjGk9DVegx86Qwehx4d9jLTbO5
+	 YnTuJ51iPQr2jOYMiraMCrFj0EH6vPfTPiMtuo2GT+rW5wtBueFBhNm5xQSV76zj24Zhk
+	 ByUy5j3FsxvZJvkLde0juiiiyF0fNmFGxJk/hm6anSiz+lP1nR3KJtL73aQZPNOkwgFFg
+	 ocFn0YkiUP4PFL6uqEIOIHlCoRH/fVjZD6mXtC+TZvNnOQjhfJ08FkRV2iFBSZLf0/Y9M
+	 GsDeXGi/SdzzCBnb0m5Hv+6susAwPape3LWT25Te0iw3kEet9/qLbSb2X4TnuZyVz8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cC0LzbrU;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhFoUOCA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BAE606A32D;
-	Tue,  8 Dec 2026 05:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3BAE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB68606A31D;
+	Tue,  8 Dec 2026 05:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cC0LzbrU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796706474; x=1828242474;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=r9I9U8O9jtJlAilOHmtrVral/QnGoBxuPbP12roPULc=;
-  b=cC0LzbrUUVcmiNhus60QYiU/4f6oJ7qToc5PUNw5UH9Oi2w8u86MkUlf
-   Q4XHD/UN1uzstSTH2WrqDYMiX1zepKXaK6DMWXOQ7yB3SsXHuUzamm8nt
-   kKKMIs9GehJhIn+IRxYuwtI0BELCO0MPXalFPiy4CdC6UUPc/HSmMicMo
-   hpH4+PpmW7iNzyQAbSMNKaH3SfinRj7hdZxMmKCiH07iTuqkNsZZ1DKqn
-   AN6RD0JjOWs/7pYTJPlC81+rz1acaCM3qlPRxB8hwWOBzWAbWxeoygBpc
-   Jj5q4to22mdBF9o9vpZpVHtqGL/d52uvo4jg5VEtpkVgrMlU86f0hma9q
-   Q==;
-X-CSE-ConnectionGUID: GxmAA6TJT3KbIjKbhpTHyQ==
-X-CSE-MsgGUID: mkO9jf9MQ86yusXFxQd8Bg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5562240"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5562240"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 21:07:53 -0800
-X-CSE-ConnectionGUID: rI2zR4ePQlG+WL0qbHAekA==
-X-CSE-MsgGUID: eg5pc26ITBa5VGmaVgYKSA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15186863"
-Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 21:07:49 -0800
-Message-ID: <da1c8988-052f-4ab1-91cd-6e466114dec5@intel.com>
-Date: Tue, 8 Dec 2026 13:07:46 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhFoUOCA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6871F0092B;
+	Tue,  8 Dec 2026 05:08:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796706519;
+	bh=ml7o0Wxt5fDG5qgHpEEpwouHI20d3iR8+4PnVLGO42c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QhFoUOCABbBmkLegk3CNd7DWReqnLly68ECUW+Ozm3A45EE5wRCm4RSn7cHxnERSI
+	 YfYlltYwhofMV0X934s6eA+Z3oCRBTSeSEF4kevVKRyjGtzlQ8qHOpBditJCu9iBv0
+	 01VWNEv6WycQOIeWhvVyV6KLF/0BdpnXkQpNQrcdbixDe//7XdDly51Jqy6FvWjDJP
+	 QybYIsRqZ3AeRQrhig+OYumGHOeCUSLeXtcYg2OoAexYKrieh2Nl+X8QFXZu8zLJdN
+	 XLFJ2VcKRQawmr6Tyo1zcT0gH+CDvVuOfrKgvVzVArnwg1y5vumx+keksPta0dsrLg
+	 V7VRpTjxI28fw==
+Message-ID: <sashiko-outbox-255777@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 9/9] PCI: qcom: Keep GDSC enabled during non-D3cold
+ suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-9-9d9ef2e48434@oss.qualcomm.com>
+References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
+ <20261208-usb-pcie-gdsc-suspend-v2-9-9d9ef2e48434@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -72,58 +61,73 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
- guest-host talk
-To: Xu Yilun <yilun.xu@linux.intel.com>, "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "Yao, Jiewen" <jiewen.yao@intel.com>,
- "Reshetova, Elena" <elena.reshetova@intel.com>,
- "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
- "Xu, Yilun" <yilun.xu@intel.com>, "pbonzini@redhat.com"
- <pbonzini@redhat.com>, "jgg@nvidia.com" <jgg@nvidia.com>,
- "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
- "Fang, Peter" <peter.fang@intel.com>,
- "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "Gao, Chao"
- <chao.gao@intel.com>, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>, "aik@amd.com" <aik@amd.com>,
- "x86@kernel.org" <x86@kernel.org>
-References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
- <ac8a2fc285baeff816d2bd72aa4eeb84e6103a54.camel@intel.com>
- <CO1PR11MB4835925ACBDA84AE646D0F068C572@CO1PR11MB4835.namprd11.prod.outlook.com>
- <axeC/dosR0vBUjXR@yilunxu-OptiPlex-7050>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <axeC/dosR0vBUjXR@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 05:08:39 +0000
 
-On 12/8/2026 12:09 PM, Xu Yilun wrote:
->>>> Some ideas:
->>>> ==========
->>>> - Option 1:
->>>>
->>>>  - An lightweight virtio-mmio like device, enumerated by ACPI or Device tree.
->>>>    It supports all "guest requests" that GHCI/GHCB now has: Each vCPU can
->>>> issue
->>>>    guest requests in parallel via its shared page.
->>>>  - Concerns:
->>>>    - The definition of the device is vague, the architectures decides which
->>>>      requests go through it. No clear definition.
->>>>    - To mimic the nature of vmcalls which executes on per vCPU basis. A
->>>>      device should have per vCPU interfaces, seems weird.
->> is there an example that a vcpu-scoped request wouldn't want KVM to handle
->> explicitly?
-> I think KVM_CAP_X86_USER_SPACE_MSR.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] PCI: qcom: hwmode not cleared in qcom_pcie_resume_noirq() or
+  shutdown
+- [Medium] PCI: qcom: missing hwmode rollback on error in
+  qcom_pcie_suspend_noirq()
+--
 
-I think you want to say KVM_X86_SET_MSR_FILTER, with which the userspace can
-filter the guest access to MSRs to cause the exit to userspace for handling
-instead of being handled in KVM.
+commit a89251fd61aaf22fc563f0ddf9ed5392748fbf9e
+Author: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 
-But I don't think it's a good example. This userspace exit is explicitly
-opted-in by userspace, so it's conditional and special.
+PCI: qcom: Keep GDSC enabled during non-D3cold suspend
 
-I think what Kevin wanted is an example of a vcpu-scoped request that is
-essentially not cared by KVM at all.
+This commit toggles GenPD hwmode in qcom_pcie_suspend_noirq(), disabling it
+on the D3cold path and enabling it on the non-D3cold path to keep the PCIe
+GDSC powered on during suspend.
+
+> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/control=
+ler/dwc/pcie-qcom.c
+> index a890acd3ddb19..8fba93c91ba65 100644
+> --- a/drivers/pci/controller/dwc/pcie-qcom.c
+> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
+
+[ ... ]
+
+> @@ -2527,7 +2528,12 @@ static int qcom_pcie_suspend_noirq(struct device *=
+dev)
+> =20
+>  		if (pcie->use_pm_opp)
+>  			dev_pm_opp_set_opp(pcie->pci->dev, NULL);
+> +
+> +		dev_pm_genpd_set_hwmode(dev, false);
+>  	} else {
+> +		/* Keep the GDSC ON in non-D3 cold usecase. */
+> +		dev_pm_genpd_set_hwmode(dev, true);
+> +
+>  		/*
+>  		 * Set minimum bandwidth required to keep data path
+>  		 * functional during suspend.
+
+[Severity: Medium]
+Should qcom_pcie_resume_noirq() clear hwmode with
+dev_pm_genpd_set_hwmode(dev, false)?
+
+After a non-D3cold suspend and resume, sc->hw_stay_on remains set during
+runtime.  On a later shutdown or reboot, qcom_pcie_shutdown() drops runtime
+PM via pm_runtime_put_sync() without clearing hwmode, so gdsc_disable()
+returns early and leaves the PCIe GDSC powered on.
+
+Clearing hwmode in qcom_pcie_resume_noirq() and before pm_runtime_put_sync()
+in qcom_pcie_shutdown() avoids leaving the GDSC on across shutdown.
+
+[Severity: Medium]
+Can an interconnect error here leave hwmode enabled after suspend aborts?
+
+In the non-D3cold branch, dev_pm_genpd_set_hwmode(dev, true) runs before
+icc_set_bw() and icc_disable().  If either fails, qcom_pcie_suspend_noirq()
+returns without rolling back hwmode, and device_resume_noirq() skips
+qcom_pcie_resume_noirq() because is_noirq_suspended is not set.
+
+That leaves sc->hw_stay_on latched to true even if resume clears hwmode, so
+later gdsc_disable() calls skip powering off the GDSC.  Moving
+dev_pm_genpd_set_hwmode(dev, true) after the interconnect calls succeed, as
+in the D3cold branch, avoids leaking hwmode on error.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-pcie-g=
+dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D9
