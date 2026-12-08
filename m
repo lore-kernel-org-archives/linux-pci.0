@@ -1,55 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766823;
-	b=BMxlivwxSLkWsp52AhCnurKFtw+QckpWfDpZ2gJaCLw7vaaIOz3iXbmjTYuidUkBnffM
-	 TTvoP15vpPQ03WO4H1yjGoV5J+2Rn6r54s/bQujyk7hKMon53Gh/9XbxSVOdmOPMwLVuu
-	 w0T4ZnUr2Ffab0enTHt8ihVR+QzKR1SgnUpqX0dq3SFpvNfVhHI6jpjO1CudKMeEl/cRq
-	 iPMaY2+ta5mGgif1hKFjEiUPBGS38HSfKSnnuOSHQ8cHAEsP0mRBHHlEsnOj1BJ8cUA8Y
-	 u9SaaptFnI7mnZwJIof8ccDu04Zu4AvLGptPt+dRgzyMD9NLC9gzmgLpu5nwsPRAm/w==
+	t=1796768486;
+	b=zW74jo/Nuz0cpfhv+mK7YB7wT9OXlKpnUdo4rzeJHS2C64W8jbfgtdjDBvb0J2XJOTGA
+	 0ideMs09c89HFrLqUWMF9m1vLLF+auxmUfpDHwOsNc8EHscWh9YgCXJ0BoNoOe6wodws7
+	 9WDMb8CJcvfOZSE4yk24QUA02+NMdxgQVg5TcGisOm5ezNGk/GjohZY65BX1I3iiuQunc
+	 xkcZ0tkC+hbo1ugB5XvvcwwVNG8kcYQoYps7qR3CHOGfIpbk78NadGnv4E6PDdIwYdRDQ
+	 IUTb2NMBk1IFQJNtYyqB0ESsAV244iUFxh5m2WESspPF/oKevoE3Sxnsbj1S4264+Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766823;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bkygfn9oi8RwkMn6RdfmS4Lcwd1Hx+gQ8Iv60at7+xc=;
-	b=ZaQZrZvajKEoFtEbZViL5urE9rSEXnCDhLQHlTk6DYUgwpm3rbcK8ELAzzkyke4dI2UZ
-	 JBl3VzYynQGlxMcUbfI66vPbpyR07e2sZrzl164kVX/iO5jF2/FbcvbtdkKCBgtPkWztO
-	 2XuxhR2s7Fr/fXCd+TkFxyFFLE5gNJrOpdeiI68ZPoS6k0w1xxWOhGZ9SUtL4oHxQ1nGQ
-	 sZIk9n0jd5sYQAsrvUPt1ti8e6itYknxK1YD/jhwogjzDgO1eL6HRRZ/QD4eVcUqAQhyw
-	 0q8OJW4M7cf1jvySl/u7qpz/lEgJopzLqDEDVPyE9IJq7pEsh9d2SOv0gb+OKP10FlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768486;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=efkQeEnxg4VQbTB8bVufARbUWUHvFT0T2JhIQFRTOXQ=;
+	b=yfTyzNLbeLVqKK+95NgdPlCyvlOEkPK6YoGrwsrbq7FgXP+NDHAFUaug0OUhlPi0ltSD
+	 3MQjEcIntMCuKZVbSnni1LuPbwu3cNkwhS2EG33wGJ4TUOqi+BbNiHuClAntgIEMQs4lX
+	 l103N3yFMByxABfUqMY5l28VqXCcHwXkrjeC+HpNlhVcX5n1GImk/kXFqKomrKG2ZL2Gg
+	 W6O5pDl3MyrdSp3MMoUPk53V5SdzCttsNslFe9X8LL+klgKbi7j3V0/LvVMH/jr5yU//1
+	 ZtjK20cdrilc+OI13VT5VSFrIu4Xv9v3P0MRg/OAcuZret222g6birtN4TaEngyw99g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0pnH1oc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcMuwDCj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A326606A31D
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 21:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF27606A31D;
+	Tue,  8 Dec 2026 22:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0pnH1oc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10241F00936;
-	Tue,  8 Dec 2026 21:53:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcMuwDCj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E951F0092B;
+	Tue,  8 Dec 2026 22:21:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796766822;
-	bh=bkygfn9oi8RwkMn6RdfmS4Lcwd1Hx+gQ8Iv60at7+xc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=l0pnH1ocYBpALQpX+at7yOkE7IwkZ5XesYLXOlQcjYx4UdZGXQAtGtonu1ZIGwhm6
-	 V8gZVC+cJ+pWCkKje2jtR1AR+xmOmQ8kwLaQM27D7yPqBTr0LSPtghUSc2fuO2A1ZS
-	 6FIRNzZcFvZNGX+yWgtQinmZFBKhlbuP+hPC0GoQnyh4AmA+huQA7TxMzIpw8rPSUL
-	 UCjEDcg/JWqNNKAc0RrrbwmRfNuyu6XparqZFAIS/SLY386mMHu7PyazdYemGJtM1f
-	 kWz7LGzM7b39xjGNVl+Lyl4aX39qPUk+x9wf0r5HSaox7o1/BYINqKTeNsY4xjjBB8
-	 qPXvReWsPAH/w==
-Message-ID: <sashiko-outbox-257567@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: Avoid bridge D3 on Qualcomm SC8280XP
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alex Robinson" <alex@ironrobin.net>, linux-pci@vger.kernel.org
-In-Reply-To: <20261208213516.3216-2-alex@ironrobin.net>
-References: <20261208213516.3216-1-alex@ironrobin.net>
- <20261208213516.3216-2-alex@ironrobin.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796768486;
+	bh=efkQeEnxg4VQbTB8bVufARbUWUHvFT0T2JhIQFRTOXQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NcMuwDCjdprsKmrTReuN8zI16CRN0gTkfoSFodhXgA1ZjHJoZXgmxHIW7trwKAZze
+	 dXTW7JTcd9xDrctB7C0bVQxVhVuu9mukh+e5cnjSuQjSpdNZ+63iM0C80D7m/Fb72k
+	 f9AiaZ50/NeU1RxhZZAsl2DhV6VVwsb4WGAywHJGzz6xRqMKcwFGOWgOUZ4cT1xkGB
+	 OEzyRKm20X3OiHWZp9IZM4G70J5bcBkXpQqkn03Fcx6jkjNgsIVslGKB/gMSMTc9L+
+	 lGxqDcnNJSVlSJG/ru9ZB39ewmLAwkpmjyLE9rmePY6wQDGfGjjek1w5Em11Qo0Y7L
+	 oVCvkW5VGwgUQ==
+Date: Tue, 8 Dec 2026 23:21:18 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
+	Hans Zhang <18255117159@163.com>, Keith Busch <kbusch@kernel.org>,
+	mx2pg@pm.me, Lukas Wunner <lukas@wunner.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Mahesh Vaidya <mahesh.vaidya@altera.com>,
+	Ricardo Pardini <ricardo@pardini.net>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Rob Herring <robh@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Myron Stowe <myron.stowe@redhat.com>, Jon Mason <jdmason@kudzu.us>,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v2 2/3] PCI: Configure Root Port MPS after scanning its
+ hierarchy
+Message-ID: <axiC3mGLlW1q0Toh@ryzen>
+References: <20261020122854.1500883-7-cassel@kernel.org>
+ <20261208212255.GA1593242@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,21 +78,51 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:53:42 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208212255.GA1593242@bhelgaas>
 
-> Since commit d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable
-> Root Ports on non-x86 platforms"), suspend entry crashes on Qualcomm
-> SC8280XP systems when a Root Port enters D3.
->=20
-> Keep PCI bridges in D0 on SC8280XP until the controller-specific issue
-> is understood and fixed.
->=20
-> Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports=
- on non-x86 platforms")
-> Signed-off-by: Alex Robinson <alex@ironrobin.net>
+On Tue, Dec 08, 2026 at 03:22:55PM -0600, Bjorn Helgaas wrote:
+> On Tue, Oct 20, 2026 at 02:28:56PM +0200, Niklas Cassel wrote:
+> > With the default MPS strategy (PCIE_BUS_DEFAULT), pci_configure_mps()
+> > only matches each device's Maximum Payload Size (MPS) to its upstream
+> > bridge.  Root Ports have no upstream bridge, so their MPS stays at
+> > whatever firmware or the hardware default (128 bytes) left there, and the
+> > hierarchy below them inherits that value even if the Root Port and all
+> > devices below it support more.
+> > 
+> > Once the hierarchy below a Root Port has been scanned, and before drivers
+> > are bound, set the Root Port and every device below it to the largest MPS
+> > they all support, even if that is more than firmware programmed.  Do this
+> > from pcie_bus_configure_settings(), which the host bridge, ACPI and
+> > hotplug paths call after scanning, and from pci_rescan_bus() and
+> > pci_rescan_bus_bridge_resize(), which don't.
+> 
+> I can't parse that last sentence.  Which don't what?  Maybe this needs
+> to be split into two sentences, one for
+> pcie_bus_configure_default_mps() and another for
+> pcie_rescan_configure_default_mps()?
 
-Sashiko has reviewed this patch and found no issues.
+pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
+pcie_bus_configure_settings().
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208213516.3216=
--1-alex@ironrobin.net?part=3D1
+
+If splitting the sentence:
+
+Once the hierarchy below a Root Port has been scanned, and before drivers
+are bound, set the Root Port and every device below it to the largest MPS
+they all support, even if that is more than firmware programmed.
+
+The host bridge, ACPI and hotplug paths call pcie_bus_configure_settings()
+after scanning, so do this there, in pcie_bus_configure_default_mps().
+
+pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
+pcie_bus_configure_settings(), so make them call
+pcie_rescan_configure_default_mps(), which does the same for every Root
+Port hierarchy a rescan may have added devices to.
+
+Tell me if you want me to respin.
+
+
+Kind regards,
+Niklas
