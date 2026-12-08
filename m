@@ -1,145 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720131;
-	b=qQsUfQS31Ks8ROxr9gODRmoXc5ONcjmXVMidoSBIiyoLI3hdmmpEJbsTifyCyPZyw3iD
-	 v0ZshwuHEWK8HOFZBhNn+ruydseiW6X+OqK/8g5XuadMpo8N3msIsFljE1vusohZruFaU
-	 wGoV4G04PuKDjbm6LmgTk/+LPRMOqH5UAJGn1igS8Y+d8qGa+WnQUUk9qZNxhbryHwbdX
-	 cM3CuVajN1i6lHB/9uEX+Ff/8Ud2wyRz9/b8aQzdm8yiQLQxhlRrSWrwhlubWTCO2bugy
-	 9jaPCSt/VPAyYuBofuLLBNux++cKdR0jlQkiTw2ogp3c5X4zPh4JR6axEcKOkkvBCLg==
+	t=1796720676;
+	b=urY8FHMf88eY3f1n+fT388fbSc9tjZuoxyCq7DvHOc/GvMCk9ea7o25EyddD7PJogeBf
+	 OES7g0VgV9+pP5yHvXAw67XXosff77o8+9G3v6jcspCt2nWtjX5teHh+3mpz443+Dqssl
+	 XL+UBjIibuFRlry3+xsmkk8ZreOMCHwylHYmHUQPFQ+knk0dAMtigtsPFq93KX86YGMFg
+	 Z6DBRulJO/P9We1tPLNQ95cCVEEP901NRTZU3TZNkzLLGwSShiRpnK7a2c+djBaiuYtJ6
+	 hiTS7zMhi1jx9nXr+/s5ksr9yNjIIo4Ntm4LMYhk5W8KVXT32MG/P45TKWD4pLvOc8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720131;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-	b=Nmy4DQ7WKHquYdbUw8xWxY5P1O0EJkc5oBRxXm/PIOy1kIBp1BM4+I8WPZh9bytqJDbG
-	 8Z0ZJUsuDzUIrxne+jI3xA4Y2+vjQ4NPfO6hEYrY7MHMUEP8tlIqOOdAOKNqxHmd7REyi
-	 pBFgpC7Ltqm2X0x77u9WKBIys1UkHBTMb2tpAOxxjD0qJUHHqg15ODdQWcmsgRP5U+H1c
-	 uyZ/KEcUhErj2jGLiU5CiV5OHzCB9fqsdmcgrUWSULoM0vLLYsC/9H4jumIzlcqAehXEm
-	 Xf2IDdNSB7OknilLUUL2otPVok7fXEZnLdHkGZuQGL30gUmqQESBBe3hF1SeJ/HDROQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720676;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=y6vhSM6aYYtzjkINAaN6TGd2IvgLKX9mAFpe+GzBqUc=;
+	b=S5MJByge8DLyjZg8Ze3b+bEacKrvD8i8LYrlpeYAFT6kW7FL943t3mDJUDVIrvgrNZvx
+	 WgImT70hhJ7NNNs4GTo8rkTrT9DN3SlGREdWrguNl7wobMhQ01AT7+EhyKv3R7jZdSt7/
+	 ARzdLUlLpZjkLFE1GndD4DwtXoinAtSXpTfCw7yBpPMfhzQKZK3tEWhd50GkLbfByRjoU
+	 30sTwuGnMDejl5xDDNeif81spWyopD6XmZiE+MG2VGamFnhUlP0GaqPmrdR4EV35hr32n
+	 4pHVgg+DIvAT5QFOuYCdyHymD/D+69KJHD4UBv1b7h2R+8auh7qRRTx+AHQsU96pQCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+AwdVHR;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Su9SpPyh;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E492606A33E
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 08:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E492606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC629606A32D
+	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 09:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC629606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+AwdVHR
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38190551625so5781549eec.1
-        for <linux-pci@vger.kernel.org>; Tue, 08 Dec 2026 00:55:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796720129; x=1797324929; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-        b=q+AwdVHRius8tDAeVKTyjmaYYOGs1/SlmITZMuKKrxG76yuKt+WUEEZpfDyHKFoTlQ
-         h8Yz+NfHAX9xHa1lqB9kqZFSh8kulZBHDBNsqfLWRjbuBYc35zwMQbbmW1fnpQXnKg9d
-         6darqmRZKdPt/1zg3x6tp2V4bHSGgrghs1ERuMwKpdeMPgfzIb/GtesW4Pri8cPCo9Jm
-         +55RpzqkA04J4VAdTm2Q98DC/2sECk4W6jXgVWIDPZnrpQZSPK4oLCwTJhLFRALpPkOf
-         9a4BDRXVs3HLydE4lWlS61WXLhjs6VxyzHbAciUJENpycG2hPEypVJd5TtYRYNwoLy32
-         BC3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720129; x=1797324929;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-        b=W61I0JPVx+3kGN0eVG70NiqibEdatBmC4HaN/N6BvB/Gk/uB4j5zru9pXOp1CMPIYU
-         SsXI/copK6+wOLJH5OdaXUEVCMy8ehavPt+GvqePO3pfqkxnnQg2N2Xz4h3Mi+MTgJp2
-         Y71u4gG/rQdBFEHfUc4xFaTak2pwKKSt43zKCIXGiAtRH4cNyiz1Aq+SejLaUuWJphNn
-         rVuMrfcW6PEwn8WajbG97cgyVzT0hWF7aDWcdYfOeSrf1l2GoxQCPETVQDsX46VZ4nql
-         RO4S9NYYNgCvNhhqdA3i6karw8E6/vjUyY3xG5aOAGzyZ1YSW0HhGh2LlM4jsH0o8MAR
-         p98w==
-X-Forwarded-Encrypted: i=1; AL+hErFzfGs07HL+4mAv3fPQRDIRiqEleR/OzMUGFZLo9AQQTgZuL/Nxjnn/i4842531HiYtBpSHPrzJKXo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8uRksM2rLnEItyJHfud5P8Gf7ULUMt3Vzk2V4BOY9tHivFJ1U
-	VIkxXBHfcg0J+21RVn1O2zdSB7V6LlL7jJ+T4oAbYKWBhlCy4UKy8es=
-X-Gm-Gg: AZFdTZcLFc3Gg7O2rv3IukXfxttPu/7h1B+zZ2ILtp2zYeXrPW7HZZIN3ikV/ZQPA/W
-	xUrn+6oYGfbW1yvMXcIYT/WOYxK2MN5xJtw1uOtxo4LBVf0msDS+VDqJGI4EsdMK5a7c90f7DJh
-	LPKCtjxmMJisttRrQyB+LPlbpVWC2N/tlDozdHXQRejmbJ7en3dLLrmmOAN/DxOKxxbXEI4BacT
-	J0HTWG57wjHZSl6RihkMeigKUvQJh8V/qS/9n1t2Dw6g07vrWhsZwaeVi5ZlXZOCkk/WL+sKrgM
-	9dqfufnFgUZZ26grZi4WAn0WcXFHQUwbjKFRqONQS+o9X1TOLL/zdVj1hyn4W9Fd+wI4mCXOiJ1
-	ZjkJjnm9mcG6pzXTgvYimxnVasw0CyVyFqt1v+HKgBIZiWIc6u+IWemx4zJjVBImxtqurVd3wfT
-	8jFUwvGOmwPx8NDbMWUE5Y3i9CeHc9q8K6NFCHPOh29clb06F2g66Z4XNWr7nHQyLEmPRVbaJKz
-	y9GlxhLLu6wIvt1AyawDuzhWMaolfIad37rEWttvVqt1xTW32lqAKrXSA7+/ImAaa5vOzy3RVAa
-	kYZ78/y7N7VcuUwAV8IsJbrqfyHPbXOvqqEYeXhME6fgUZxzjhTN/fH9WH2T1M2Cmw==
-X-Received: by 2002:a05:7300:6d2c:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38751fe24b0mr18970076eec.2.1796720129270;
-        Tue, 08 Dec 2026 00:55:29 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm56475527eec.19.2026.12.08.00.55.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 00:55:28 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: jic23@kernel.org
-Cc: alexandre.belloni@bootlin.com,
-	andy@kernel.org,
-	asahi@lists.linux.dev,
-	atharvatiwarilinuxdev@gmail.com,
-	bhelgaas@google.com,
-	bp@alien8.de,
-	brgl@kernel.org,
-	dave.hansen@linux.intel.com,
-	dlechner@baylibre.com,
-	dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com,
-	griffin@kroah.com,
-	hansg@kernel.org,
-	hpa@zytor.com,
-	ilpo.jarvinen@linux.intel.com,
-	j@jannau.net,
-	jarkko@kernel.org,
-	jmorris@namei.org,
-	keyrings@vger.kernel.org,
-	lee@kernel.org,
-	lenb@kernel.org,
-	linusw@kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux@roeck-us.net,
-	mfd@lists.linux.dev,
-	mingo@redhat.com,
-	neal@gompa.dev,
-	nuno.sa@analog.com,
-	paul@paul-moore.com,
-	pavel@kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	pv4k@odayny.com,
-	rafael@kernel.org,
-	roberto.sassu@huawei.com,
-	serge@hallyn.com,
-	sidemantoine@gmail.com,
-	sre@kernel.org,
-	sven@kernel.org,
-	tglx@kernel.org,
-	wim@linux-watchdog.org,
-	x86@kernel.org,
-	zohar@linux.ibm.com
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Date: Tue,  8 Dec 2026 03:55:06 -0500
-Message-ID: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261206225510.5bda292a@jic23-hlaptop>
-References: <20261206225510.5bda292a@jic23-hlaptop>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Su9SpPyh
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jkChG1k5Lz872Q;
+	Tue,  8 Dec 2026 10:04:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796720654;
+	bh=B96lET5CyA6T/y+vSgSkPnUxe5ko1xJv8/HfEu+Egho=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Su9SpPyhxiuXUEyGfF1EsOfPPk6pzHmLnbs+mg7mz+5dXgh9T3TZRiMl5JE4wtnuG
+	 5wnk3js08I04EB7AaV9H9jCOnP+s81jok3KMIFinvUXQtRD30TR/ZbCHjr7YmWsN6x
+	 1NPcRQBB0fIdMc7zwLdZnHSkhsCp5ulgNdW0ohLLZC/0MxTaKZ0fKhAUuOvfyVpk8K
+	 8nZaHs9Ds/D6ODBS9GGkPzFcJ5HWW4vQHNGoRsvNYyWpMN1lu3V4vuMeyKmfKhrjjp
+	 tqGHy9icXCZc3rLEg2pHOSDNdaHYyTICS9aC2eCsiAQctk3/lo9Llb+vMt0RwNIXB8
+	 4HesP+SUGlYgg==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jkChG1120z4yT7;
+	Tue,  8 Dec 2026 10:04:14 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jkChF0jkpz8sgW;
+	Tue,  8 Dec 2026 10:04:12 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 542A35FA07;
+	Tue,  8 Dec 2026 10:04:12 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <5f116c99-8e4d-45dc-bc66-a36b271f9ca5@leemhuis.info>
+Date: Tue, 8 Dec 2026 10:03:41 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -149,17 +73,183 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] PCI: sibling bridge windows undersized after rescan
+ since f909e3ee3ed1 ("Remove old_size limit from bridge window sizing")
+To: matt.protacio@pm.me, "linux-pci@vger.kernel.org"
+ <linux-pci@vger.kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+References: 
+ <aw593qmbGeozzzeSm1vyhxbK4gXyV-yVyDA8-ZHeKwFbW_VS40s9LwMVMr9NWgJl2uPqVpMegCZPGub7MkswOWo3SfngaHNDj8ayjgHR14o=@pm.me>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <aw593qmbGeozzzeSm1vyhxbK4gXyV-yVyDA8-ZHeKwFbW_VS40s9LwMVMr9NWgJl2uPqVpMegCZPGub7MkswOWo3SfngaHNDj8ayjgHR14o=@pm.me>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179672065269.1725670.7685196813906258754@mxe9fb.netcup.net>
+X-NC-CID: 5XZWkuR1FVQv6WZ9ZDLVi8PXVkjZoFCFF+8bTHSZ5AiJ+KOypQk=
 
-> This turns up quite a bit with devm_ actions added to unregister it again.
-> Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-> I would be a little more complex as it would need to allocate storage for
-> the two pointers needed to unregister but not too hard and there
-> are a lot of devres examples that do this to copy.
+On 10/25/26 14:51, matt.protacio@pm.me wrote:
 > 
-> If that's for some reason not acceptable outside this driver you could
-> still have a local version.
+> Since v7.0, a remove + rescan of a PCIe switch with four sibling
+> downstream ports, each holding a device with a 32G and a 32M 64-bit
+> prefetchable BAR, no longer assigns resources to three of the four
+> devices. v6.19 and earlier assign all four. I bisected it to:
+> 
+>   f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window sizing")
+> 
 
-I agree that this should be a devm_ action but IMO it should be a separate patch
-outside of this patchset, as it does not really make sense for a generic change to
-be in a driver addition.
+Thx for the report. Sorry for the late reply. And note that this is not
+my area of expertise, but FWIW:
+
+I wonder if mainline (7.4-rc6) is still affected. And if the following
+series from Ilpo (who is slowly working through a bunch of problems in
+that area) is fixing things for you, even if none of those patches refer
+to the commit you identified as culprit:
+
+PCI: Resource placement algorithm fixes
+https://lore.kernel.org/linux-pci/20261106134341.39493-1-ilpo.jarvinen@linux.intel.com/
+
+Ciao, Thorsten
+
+> Hardware
+> --------
+> - Intel i9-13900K, ASUS PRIME Z790-P WIFI (BIOS 1840)
+> - Broadcom PEX88096 switch card (1000:c010) under root port 00:01.1
+> - 4x NVIDIA Tesla V100-SXM2-32GB (10de:1db5), one per switch
+>   downstream port. Each has BAR0 16M (32-bit non-prefetchable),
+>   BAR1 32G (64-bit prefetchable) and BAR3 32M (64-bit prefetchable).
+>   No Resizable BAR capability.
+> 
+> Topology after rescan:
+> 
+>   00:01.1 root port
+>    02:00.0 PEX upstream
+>     03:00.0 (pair A)                  03:04.0 (pair B)
+>      04:00.0                           08:00.0
+>       05:10.0 -> 06:00.0 V100           09:00.0 -> 0a:00.0 V100
+>       05:18.0 -> 07:00.0 V100           09:08.0 -> 0b:00.0 V100
+> 
+> The board firmware hangs at POST if the GPUs are powered at boot, so
+> they are powered after boot and hot-added with:
+> 
+>   echo 1 > /sys/bus/pci/devices/0000:00:01.1/remove
+>   echo 1 > /sys/bus/pci/rescan
+> 
+> Command line: pci=realloc intel_iommu=on iommu=pt. The firmware's
+> 64-bit root window is too small and fragmented for this, so the host
+> uses an ACPI table override (initrd DSDT upgrade + SSDT) adding a
+> second root window, 0x8000000000-0xffffffffff. The problem also
+> reproduces in a VM without that override (see "VM reproduction").
+> 
+> Result on the host
+> ------------------
+> Prefetchable windows after rescan:
+> 
+>   bridge     v6.17 (good)                v7.0.14 (bad)
+>   00:01.1    6400000000-93ffffffff 192G  6800000000-8807ffffff 128G+128M
+>   03:00.0    6400000000-7bffffffff  96G  6800000000-7803ffffff  64G+64M
+>   03:04.0    7c00000000-93ffffffff  96G  not assigned
+>   05:10.0    6400000000-6fffffffff  48G  6800000000-7001ffffff  32G+32M
+>   05:18.0    7000000000-7bffffffff  48G  not assigned
+>   09:00.0    7c00000000-87ffffffff  48G  not assigned
+>   09:08.0    8800000000-93ffffffff  48G  not assigned
+> 
+> On v7.0 only 06:00.0 gets BAR1. The other three log:
+> 
+>   pci 0000:0a:00.0: BAR 1 [mem size 0x800000000 64bit pref]: can't assign; no space
+> 
+> and the parent ports log:
+> 
+>   pci 0000:09:00.0: bridge window [mem size 0x802000000 64bit pref]: can't assign; no space
+> 
+> There is plenty of free root window space when this happens. The
+> failure is inside the switch: pair A's window is the plain sum of its
+> two children (2 x (32G + 32M)), but after the first child's BAR1 at
+> 0x6800000000 and its BAR3 at 0x7000000000, the second child's 32G
+> BAR1 needs the next 32G-aligned address, 0x7800000000, which runs
+> past the end of the pair window at 0x7803ffffff. Two such siblings
+> need about 96G of parent window, not 64G + 64M.
+> 
+> VM reproduction
+> ---------------
+> To bisect without rebooting the host, I reproduced it in a QEMU/KVM
+> guest (q35, OVMF) with the same shape of topology built from emulated
+> switches, and the four V100s passed through with vfio-pci behind it:
+> 
+>   pcie-root-port -> x3130-upstream -> 2x xio3130-downstream
+>     -> each: x3130-upstream -> 2x xio3130-downstream -> V100
+> 
+> with the guest's 64-bit hole set to 512G (pci-hole64-size). Inside the
+> guest, a remove of the root port + rescan gives exactly the host's
+> numbers: 48G port windows and 4/4 BAR1 on good kernels; 32G+32M port
+> windows, 64G+64M pair windows and 1/4 BAR1 on bad kernels. I can share
+> the exact QEMU arguments if that would be a useful test case.
+> 
+> Release results (Ubuntu mainline builds, plus v7.3 built from stable):
+> 
+>   v6.17.12  good
+>   v6.18     good
+>   v6.19     good
+>   v7.0      bad
+>   v7.0.14   bad
+>   v7.1      bad
+>   v7.2      bad
+>   v7.3-rc3  bad
+>   v7.3      bad
+> 
+> Bisect
+> ------
+> Between v6.19 and v7.0, limited to drivers/pci, kernel/resource.c,
+> include/linux/pci.h and include/linux/ioport.h. 
+> The parent of f909e3ee3ed1, 4326ab1806a5, is good; f909e3ee3ed1 is bad.
+> 
+> # bad: [028ef9c96e96197026887c0f092424679298aae8] Linux 7.0
+> # good: [05f7e89ab9731565d8a62e3b5d1ec206485eeb0b] Linux 6.19
+>         git bisect start 'v7.0' 'v6.19' '--' 'drivers/pci' 'kernel/resource.c' 'include/linux/pci.h' 'include/linux/ioport.h'
+> # bad: [cb3ca564682a0a02a9f95b7b22ad434a7389daaf] Merge branch 'pci/controller/cadence-j721e'
+>         git bisect bad cb3ca564682a0a02a9f95b7b22ad434a7389daaf
+> # good: [bf37448d9b7793544904ccf21e5844b6ff4af3c0] Merge branch 'pci/pwrctrl'
+>         git bisect good bf37448d9b7793544904ccf21e5844b6ff4af3c0
+> # bad: [73b4779864b1e6adad015d14047ae63b88ef9c4c] Merge branch 'pci/resource'
+>         git bisect bad 73b4779864b1e6adad015d14047ae63b88ef9c4c
+> # bad: [9629f71722bb994f4b95088bc37a14f9aeaa5f90] PCI: Log reset and restore of resources
+>         git bisect bad 9629f71722bb994f4b95088bc37a14f9aeaa5f90
+> # bad: [f909e3ee3ed1a44202f09ac7e637a0f9ec372225] PCI: Remove old_size limit from bridge window sizing
+>         git bisect bad f909e3ee3ed1a44202f09ac7e637a0f9ec372225
+> # good: [bc75c8e5071120e919beb39e69f0979cccfdf219] PCI: Rewrite bridge window head alignment function
+>         git bisect good bc75c8e5071120e919beb39e69f0979cccfdf219
+> # good: [4326ab1806a52888d1cd076b9020677703e25545] resource: Increase MAX_IORES_LEVEL to 8
+>         git bisect good 4326ab1806a52888d1cd076b9020677703e25545
+> # first bad commit: [f909e3ee3ed1a44202f09ac7e637a0f9ec372225] PCI: Remove old_size limit from bridge window sizing
+> 
+> 
+> Notes
+> -----
+> From the patch discussion, f909e3ee3ed1 fixed Simon Richter's xe BAR
+> resize failure (the aligned old size used as a lower bound after
+> 3baeae36039a), so I assume a plain revert would bring that back. I
+> haven't tested a revert of v7.0 either: it conflicts with later
+> changes in setup-bus.c and I didn't want to hand-port it.
+> 
+> My reading of setup-bus.c, offered as a guess rather than a diagnosis:
+> pbus_size_mem() sizes a window as the plain sum of max(r_size, align)
+> over its children, while placement in __assign_resources_sorted()
+> goes in descending alignment order. When a child window's size is not
+> a multiple of its alignment (here 32G + 32M at 32G alignment), the
+> next sibling's start has to skip to the next 32G boundary, and the
+> plain sum leaves no room for that gap. Before f909e3ee3ed1 the old
+> size lower bound seems to have covered it in my case. I couldn't work
+> out exactly where the 48G per-port windows on v6.19 come from, so I
+> may be missing something.
+> 
+> I'm happy to test patches, a revert, or debug output on both the host
+> and the VM. The VM setup makes it quick to try kernels.
+> 
+> Thanks,
+> 
+> Matt
+
