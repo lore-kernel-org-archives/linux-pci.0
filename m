@@ -1,74 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768486;
-	b=zW74jo/Nuz0cpfhv+mK7YB7wT9OXlKpnUdo4rzeJHS2C64W8jbfgtdjDBvb0J2XJOTGA
-	 0ideMs09c89HFrLqUWMF9m1vLLF+auxmUfpDHwOsNc8EHscWh9YgCXJ0BoNoOe6wodws7
-	 9WDMb8CJcvfOZSE4yk24QUA02+NMdxgQVg5TcGisOm5ezNGk/GjohZY65BX1I3iiuQunc
-	 xkcZ0tkC+hbo1ugB5XvvcwwVNG8kcYQoYps7qR3CHOGfIpbk78NadGnv4E6PDdIwYdRDQ
-	 IUTb2NMBk1IFQJNtYyqB0ESsAV244iUFxh5m2WESspPF/oKevoE3Sxnsbj1S4264+Cg==
+	t=1796770370;
+	b=rDvff+MMXr7ktmWWimWROFqTKHiYvBx8M+c/Dk9nW97m/kpu+ixaldK7k/K9PYgo8/Hl
+	 A1ONcL7uFM9/OcNtT7TvtOGr8yxqJxI9e2b6O4P6w56VYkh4o1CV7PfusSL199Fx5DQpb
+	 uAP/EgPMwetbGLlxdPwzPq428z3YuXBv1Cx0NUEVvwhWYKWlYncRdJiOlHmVpnseaISX+
+	 3Zy2mv9BDZz485/bGXSvAnWOxialYBmgRvLpVyVYDARIyG8Pl2Swo2Cdt2kmikims/Ef4
+	 GEcb0XEILuj3gV8/7OIhZZe0G+WbHklpClzPm0XtKWHMNnSM9Vij4iFNqa3cw6o5mSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770370;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=efkQeEnxg4VQbTB8bVufARbUWUHvFT0T2JhIQFRTOXQ=;
-	b=yfTyzNLbeLVqKK+95NgdPlCyvlOEkPK6YoGrwsrbq7FgXP+NDHAFUaug0OUhlPi0ltSD
-	 3MQjEcIntMCuKZVbSnni1LuPbwu3cNkwhS2EG33wGJ4TUOqi+BbNiHuClAntgIEMQs4lX
-	 l103N3yFMByxABfUqMY5l28VqXCcHwXkrjeC+HpNlhVcX5n1GImk/kXFqKomrKG2ZL2Gg
-	 W6O5pDl3MyrdSp3MMoUPk53V5SdzCttsNslFe9X8LL+klgKbi7j3V0/LvVMH/jr5yU//1
-	 ZtjK20cdrilc+OI13VT5VSFrIu4Xv9v3P0MRg/OAcuZret222g6birtN4TaEngyw99g==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mJ7QStiIJEWEQabxSwHP5Ju+eo8TrBuYG2q8SqII1lI=;
+	b=KE9FaSdeXnRnD56P7WdwkuYTb/iamkeBAxUXuk5nlwb1OWilcDpF4k+f0W3U2Epeyqc1
+	 d6BIPssDLA+Wpb4Mg2pqkmz0YS3l3MviIdK3nWY/RHsyVBUbcH/4Y5uhvrxmEsXdh1QEi
+	 rXz6KPNQK4jcFyoABQ1pTztWF5eWw66vT93UJyCm2T4dYIWkHeMS6vDQUmjploBYzDnIx
+	 dw8Z/R6TBLZCWbMxWc133ZjnkLbOi8uXFvM96FEEUk8+0HWbUsqLAoL9lIOwkbOWL21Qw
+	 2dQTCdSigyhmYM/NjR/Ed3TEfVyK3c28Kvg9+5I72xhTKEdd2aCTiSY1PRVT11oEHdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcMuwDCj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jdiklz0k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF27606A31D;
-	Tue,  8 Dec 2026 22:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87642606A31D;
+	Tue,  8 Dec 2026 22:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcMuwDCj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E951F0092B;
-	Tue,  8 Dec 2026 22:21:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jdiklz0k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1CE1F0092B;
+	Tue,  8 Dec 2026 22:52:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796768486;
-	bh=efkQeEnxg4VQbTB8bVufARbUWUHvFT0T2JhIQFRTOXQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NcMuwDCjdprsKmrTReuN8zI16CRN0gTkfoSFodhXgA1ZjHJoZXgmxHIW7trwKAZze
-	 dXTW7JTcd9xDrctB7C0bVQxVhVuu9mukh+e5cnjSuQjSpdNZ+63iM0C80D7m/Fb72k
-	 f9AiaZ50/NeU1RxhZZAsl2DhV6VVwsb4WGAywHJGzz6xRqMKcwFGOWgOUZ4cT1xkGB
-	 OEzyRKm20X3OiHWZp9IZM4G70J5bcBkXpQqkn03Fcx6jkjNgsIVslGKB/gMSMTc9L+
-	 lGxqDcnNJSVlSJG/ru9ZB39ewmLAwkpmjyLE9rmePY6wQDGfGjjek1w5Em11Qo0Y7L
-	 oVCvkW5VGwgUQ==
-Date: Tue, 8 Dec 2026 23:21:18 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
-	Hans Zhang <18255117159@163.com>, Keith Busch <kbusch@kernel.org>,
-	mx2pg@pm.me, Lukas Wunner <lukas@wunner.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Mahesh Vaidya <mahesh.vaidya@altera.com>,
-	Ricardo Pardini <ricardo@pardini.net>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Rob Herring <robh@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Myron Stowe <myron.stowe@redhat.com>, Jon Mason <jdmason@kudzu.us>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 2/3] PCI: Configure Root Port MPS after scanning its
- hierarchy
-Message-ID: <axiC3mGLlW1q0Toh@ryzen>
-References: <20261020122854.1500883-7-cassel@kernel.org>
- <20261208212255.GA1593242@bhelgaas>
+	s=k20260515; t=1796770370;
+	bh=mJ7QStiIJEWEQabxSwHP5Ju+eo8TrBuYG2q8SqII1lI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=Jdiklz0kKLLwi11ztJA/4cE5Hjm3VxUjSmBva3HmzIa8FwEsgY1WvhHNyfJoz191m
+	 NVx60s5WIT+jikQoqWZSN8UPWDoLUjRjMR6NIbMBukD+38Dqsrd541YcVYdPDB6ul9
+	 EZ7YcvCvtgeVKrEZKUHULdmthOYlwva7fNUUuG/8G16ViP0atw5D8lrnXxaGHN4JEO
+	 1/MJ7LOiGmFeuW8gz0aSEJd2gpnvalwh/CjXyH2+KGlL7+z1IMFAngfQs2okICHHLr
+	 BjUWjRdIBTvPz/29gnXznOeBV0ydn/z/XPEgT3acf0C7yFy5YhjiDejdec73lKSNC7
+	 gYHv7Iry8As0A==
+Date: Tue, 8 Dec 2026 16:52:49 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Matthew Wood <thepacketgeek@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kbusch@kernel.org,
+	Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org,
+	Nikita Vetoshkin <nikita.vetoshkin@gmail.com>
+Subject: Re: [PATCH v2 1/5] PCI: Add disconnected device checks to user
+ config reads
+Message-ID: <20261208225249.GA1605303@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -80,49 +60,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208212255.GA1593242@bhelgaas>
+In-Reply-To: <20261029192032.1325629-2-thepacketgeek@gmail.com>
 
-On Tue, Dec 08, 2026 at 03:22:55PM -0600, Bjorn Helgaas wrote:
-> On Tue, Oct 20, 2026 at 02:28:56PM +0200, Niklas Cassel wrote:
-> > With the default MPS strategy (PCIE_BUS_DEFAULT), pci_configure_mps()
-> > only matches each device's Maximum Payload Size (MPS) to its upstream
-> > bridge.  Root Ports have no upstream bridge, so their MPS stays at
-> > whatever firmware or the hardware default (128 bytes) left there, and the
-> > hierarchy below them inherits that value even if the Root Port and all
-> > devices below it support more.
-> > 
-> > Once the hierarchy below a Root Port has been scanned, and before drivers
-> > are bound, set the Root Port and every device below it to the largest MPS
-> > they all support, even if that is more than firmware programmed.  Do this
-> > from pcie_bus_configure_settings(), which the host bridge, ACPI and
-> > hotplug paths call after scanning, and from pci_rescan_bus() and
-> > pci_rescan_bus_bridge_resize(), which don't.
+On Thu, Oct 29, 2026 at 12:20:25PM -0700, Matthew Wood wrote:
+> Since commit 4b1038834739 ("PCI: Don't attempt config access to
+> disconnected devices") the kernel config read accessors skip devices
+> marked disconnected, returning PCIBIOS_DEVICE_NOT_FOUND and ~0 data.
+> The user config read accessors still issue the read, and if the host
+> bridge completes it with ~0 data and no error, they report success.
 > 
-> I can't parse that last sentence.  Which don't what?  Maybe this needs
-> to be split into two sentences, one for
-> pcie_bus_configure_default_mps() and another for
-> pcie_rescan_configure_default_mps()?
+> Check pci_dev_is_disconnected() in pci_user_read_config_*() as well,
+> failing with -ENODEV and ~0 data. Do the check after waiting for any
+> pci_cfg_access_lock() holder so a reader blocked behind a reset also
+> sees a device that was disconnected while it waited.
+> 
+> This prepares for converting sysfs attributes from the kernel
+> accessors to the user accessors so they keep skipping disconnected
+> devices.
+> 
+> On a disconnected device, existing callers of the user read accessors
+> now behave as follows:
+> 
+>   - The sysfs "config" file and /proc/bus/pci ignore the return value
+>     and return the same ~0 data as before
+>   - pciconfig_read() fails with -EIO
+>   - VPD reads and VFIO config reads fail with -ENODEV instead of
+>     returning ~0 data
+>   - VPD writes fail with -ENODEV instead of timing out with a
+>     "firmware bug" warning
+>   - VFIO writes to PCI_COMMAND fail with -ENODEV, since VFIO reads the
+>     current value first
+> 
+> Signed-off-by: Matthew Wood <thepacketgeek@gmail.com>
+> Tested-by: Nikita Vetoshkin <nikita.vetoshkin@gmail.com>
+> ---
+>  drivers/pci/access.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/access.c b/drivers/pci/access.c
+> index b123da16b63b..18a206bb2a94 100644
+> --- a/drivers/pci/access.c
+> +++ b/drivers/pci/access.c
+> @@ -237,8 +237,11 @@ int pci_user_read_config_##size						\
+>  	raw_spin_lock_irq(&pci_lock);					\
+>  	if (unlikely(dev->block_cfg_access))				\
+>  		pci_wait_cfg(dev);					\
+> -	ret = dev->bus->ops->read(dev->bus, dev->devfn,			\
+> -				  pos, sizeof(type), &data);		\
+> +	if (pci_dev_is_disconnected(dev))				\
+> +		ret = PCIBIOS_DEVICE_NOT_FOUND;				\
+> +	else								\
+> +		ret = dev->bus->ops->read(dev->bus, dev->devfn,		\
+> +					  pos, sizeof(type), &data);	\
 
-pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
-pcie_bus_configure_settings().
+pci_dev_is_disconnected() is always racy, so I assume this is mostly
+an optimization, and nothing blows up if this config read races with
+another thread that sets dev->error_state to
+pci_channel_io_perm_failure, which will cause
+pci_dev_is_disconnected() to become true?
 
+I think it's OK if winning the race means we return ~0 data with a
+success return value, and future reads *after* dev->error_state is set
+will return ~0 data and -ENODEV.
 
-If splitting the sentence:
-
-Once the hierarchy below a Root Port has been scanned, and before drivers
-are bound, set the Root Port and every device below it to the largest MPS
-they all support, even if that is more than firmware programmed.
-
-The host bridge, ACPI and hotplug paths call pcie_bus_configure_settings()
-after scanning, so do this there, in pcie_bus_configure_default_mps().
-
-pci_rescan_bus() and pci_rescan_bus_bridge_resize() don't call
-pcie_bus_configure_settings(), so make them call
-pcie_rescan_configure_default_mps(), which does the same for every Root
-Port hierarchy a rescan may have added devices to.
-
-Tell me if you want me to respin.
-
-
-Kind regards,
-Niklas
+>  	raw_spin_unlock_irq(&pci_lock);					\
+>  	if (ret)							\
+>  		PCI_SET_ERROR_RESPONSE(val);				\
+> -- 
+> 2.53.0-Meta
+> 
