@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744063;
-	b=TgPjHKBAQrtNGTyQ+pN1bZeE0shpgT+/mwvWeTdhxbgyI3sFrdSn0oSLctpefwLlEHiW
-	 Vm2/+lq0X6GRpJc42/1CLvtTzGtnnFpm4h/8Qcys+C4rO5NbpL/AZpvIa/kyb+LQz+bJM
-	 HZbjmVJp1NCJTJZ3XXZayYunQwwo11QiefSWAMUZyhoM7Ysf3MP7KgZOnAaPUQPInKb2S
-	 LtuKejO6YLQupqtC8AxVr+1VXhtTRMCQrbBrQU4q9PIEcVWdejbAgFvWR7/0nxcMaZc1b
-	 FnvT7HCDWh5wT/evcpm0wTQJjApwK+RMSE8lNGOg2dC7U4MZzJobiLS7IGO997PTWpA==
+	t=1796744059;
+	b=xRYcLW/2kXmIb7Z22Kc0lqRwHOPpXHDLRujKHg9HQqV/qyrsK9PFbs8S4u2F6GvnRz6e
+	 rzMRTiHTEUZKJR0N/QrYSc9UIBqoyGBDX48UkwbqEebmkR6CJrPwuRNJphvHres9crnJO
+	 yRM+rEw+Kz8VflCh3caHFfJDw9g7Xd+GXHeTZteAgHM13iRVl5dlazSbKmFPMokafBhca
+	 AWXC94L2B525PAA+SAQsMYj5Lw1HPvNNaLPgcCJxV2OZ/fq15LIrPAaH8WRJ8CkzRYlJO
+	 7jtcCpSpVzYWOxZhC8vXPq+e26DNRcIlwPmdYaiemT2HAP+YYLTg6uQ+d9Rqfnacp+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744059;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=+4uD5ivjC6AB5uJ6fvwdCCSVwsDS5EkPvG7xWI12oJ0=;
-	b=icA1h+DWkrD0xmdph1jzY/TEp21xyTHThIJsC6u4GNfjApDEjbVkEkEZkAV6KM66KeBW
-	 TJS81pZvrk8DO2jILzpXsgrs/O2oCnskH69BA5MiXhSsVEF39lBK6Np8eeHItKQanEnTq
-	 pPyOaUHlAMPsZkaPp++FeGM3/+trHU43WS/N53tXQXudJ91xi2q5DJDdBgPTIj3LSSQEo
-	 81Pz6bqU3gX52ZXiZjD+j6WK1zseuTZNP34QC+x2z8OQF2TIvyeIrTZvjYCzXcoxEt/Ml
-	 ZD9SZyoMC1/LDVaOMIictX8Zt1ex/U9ZQNEcAdD7i750DzYWNuCOrmdGKpiu/mDjV3w==
+	bh=0O6UbJPog9jUI4OoUdHCH5OdMyq6SwvyD+/dz5iEzMw=;
+	b=Tf7Az7NC57pRzAOzJKxhkrxuY4dlR7l+6dJ2OuUFUZ6idwQ/PmXL98vBEJICgLJpDHof
+	 W8s+YeGitYw0SVP1iee8fVHgHFwGeDZpQP9IgIzKFkdVK429MWZ+uDZApuyXKX79pEaFc
+	 US3SOX6gv67ljw5qzyBMyQUb/2iu+HTgPwdcELrQTxxF9CkQ47z4Ny4NsQikpv2sxFxt3
+	 nZWPn4UDrlTO37H794+KOqbZQSrjwSTaraaoSBfRR4yXl7yqh2ipT7HoM8cYSG0NQ8q4p
+	 BeZqNNI5xabiGLuuCEwvj/qfmf8CeXnBKgwm2CrgPeqa64LJg3CV5S7le8tVnUW5Tdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IHNPKhUr;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HUTGDYuh;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FA260A380C;
-	Tue,  8 Dec 2026 15:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7FA260A380C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD7BC606A6BE;
+	Tue,  8 Dec 2026 15:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD7BC606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IHNPKhUr
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HUTGDYuh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+4
-	uD5ivjC6AB5uJ6fvwdCCSVwsDS5EkPvG7xWI12oJ0=; b=IHNPKhUrhcTZG1Rsi/
-	0JmuN/gkABLkc38fjt3hFEKMClJt1wT6bgtOKq7eULoaC02PG85plWX+5A8X3ETE
-	wUGH/PqFh1Ng/MisbzAfPmciI2oL/b3cZMMLOLG95jjOliIPMCaq4i7B7nll7eKE
-	Ci4U4VyqJyb65f+THa7HPgVFI=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=0O
+	6UbJPog9jUI4OoUdHCH5OdMyq6SwvyD+/dz5iEzMw=; b=HUTGDYuho/wO5bP9Jg
+	hPldhvx6G0ntJC6c4sJe3jzQklP//T8Oyoqfv74qalOrEUBVbfdB1sALmX8c4cDO
+	QLi42KmZkRTnrvvgl8ZFZwSnFNl+MhVNUPbedgFam1DSay6oD1CtNtoj9Ayc7iwm
+	69l3VJhdkjTHQePt4HFYip34I=
 Received: from SYPC (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgC3D0NMIxhrWJcdKw--.55975S8;
-	Tue, 08 Dec 2026 23:33:36 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgC3D0NMIxhrWJcdKw--.55975S10;
+	Tue, 08 Dec 2026 23:33:37 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: linux-pci@vger.kernel.org
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -54,9 +54,9 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 06/13] x86/PCI: Keep E820 clipping within resource_size_t
-Date: Tue,  8 Dec 2026 23:33:03 +0800
-Message-ID: <20261208153307.3326815-7-hsyysy@163.com>
+Subject: [PATCH v4 08/13] x86/PCI: Warn when BARs overlap ECAM
+Date: Tue,  8 Dec 2026 23:33:05 +0800
+Message-ID: <20261208153307.3326815-9-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
 References: <20261208153307.3326815-1-hsyysy@163.com>
@@ -70,271 +70,196 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgC3D0NMIxhrWJcdKw--.55975S8
-X-Coremail-Antispam: 1Uf129KBjvJXoW3WFyUGry8Aw1rur45Xw43KFg_yoWfWry3pa
-	1xC3yrGr4Fgr1UXrs3AF1DAF4fur409w45ta43K3s3Za1aqry2qF1UJayj9FyrG34qgF4j
-	yFs0y347CFZ8JaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlNtsUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7RC98WsYI1AF4AAA3U
+X-CM-TRANSID:PigvCgC3D0NMIxhrWJcdKw--.55975S10
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XF1Dtw1Utr4xZr1xZrW5Jrb_yoW7KrykpF
+	y3Cay5Krs5Wr1Sgrs3J3W8Zrs5uw4v9FW3Jry3Gwn3Zay3A347Xr13tFyUAr98WrZFvF90
+	qF4qkrW5WFWDAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlJPiUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hK98WsYI1IUPwAA3Z
 
-On 32-bit non-PAE, resource_size_t is 32 bits while E820 entries are
-u64.  remove_e820_regions() passes a >4GB E820 start/end to
-resource_clip(), truncating it and potentially clipping a low address.
+insert_resource() nests a resource that is completely contained in ECAM
+under cfg->res and returns success, so checking the result of
+insert_resource_conflict() misses the most interesting case: a BAR that
+firmware programmed inside ECAM.  It also reports empty bridge windows
+that merely contain ECAM.
 
-Add e820__range_clip_resource_size_t() to skip entries entirely above
-resource_size_t and clamp an entry that straddles 4GB.  Use it in both
-remove_e820_regions() and pcibios_next_reserved() so the old allocator
-clipping and the new splitter share the same range handling.  The new
-splitter starts the E820 scan at the first entry that can overlap the
-candidate and stops after the first overlapping entry, since the table
-is sorted.
+Walk the PCI device list at late_initcall and report standard, ROM and
+SR-IOV VF BARs whose ranges overlap an ECAM region.  A single device
+walk compares each BAR against all snapshotted ECAM ranges, and uses
+pci_resource_n()/pci_resource_name() for the resource and its name.
 
-Also handle the case where the clamped entry covers the whole candidate
-range.  resource_clip() would compute end + 1 and wrap the start back to
-0.  Make resource_clip() and arch_remove_reservations() report whether
-any space remains, and have __find_resource_space() skip an empty
-candidate without moving full_avail.start.  This avoids both the wrap
-and moving the search cursor backwards for reallocate_resource().
+Try to take pci_rescan_remove_lock() before pci_mmcfg_lock(), matching
+host bridge removal, and keep it through the walk so hotplug cannot
+reassign the range between the snapshot and the walk.  Skip the lock and
+the walk entirely when MMCONFIG is not in use, and skip the diagnostic
+if the rescan lock is busy: this is best-effort and must not stall boot
+behind a slow driver bind.  Use device_trylock() for the same reason.
 
-Fixes: 4dc2287c1805 ("x86: avoid E820 regions when allocating address space")
+Clear IORESOURCE_UNSET in a copy before printing, so %pR includes the
+conflicting range.  Clamp an ECAM range that straddles 4GB on 32-bit
+instead of dropping it entirely.
+
 Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- arch/x86/include/asm/e820/api.h | 20 +++++++++++++++
- arch/x86/kernel/resource.c      | 43 ++++++++++++++++++++++++---------
- arch/x86/pci/mmconfig-shared.c  | 39 ++++++++++++++++++++++++++----
- include/linux/ioport.h          |  2 +-
- kernel/resource.c               |  6 +++--
- 5 files changed, 91 insertions(+), 19 deletions(-)
+ arch/x86/pci/mmconfig-shared.c | 114 +++++++++++++++++++++++++++++++++
+ drivers/pci/probe.c            |   6 ++
+ include/linux/pci.h            |   1 +
+ 3 files changed, 121 insertions(+)
 
-diff --git a/arch/x86/include/asm/e820/api.h b/arch/x86/include/asm/e820/api.h
-index bbe0c8de9..612d63a29 100644
---- a/arch/x86/include/asm/e820/api.h
-+++ b/arch/x86/include/asm/e820/api.h
-@@ -10,6 +10,26 @@ extern struct e820_table *e820_table_firmware;
- 
- extern unsigned long pci_mem_start;
- 
-+/*
-+ * Clamp an E820 entry to resource_size_t.  Return false if the entry is
-+ * empty or entirely above the range resource_size_t can represent.
-+ */
-+static inline bool e820__range_clip_resource_size_t(const struct e820_entry *entry,
-+						    u64 *start, u64 *end)
-+{
-+	u64 s = entry->addr;
-+	u64 e = entry->addr + entry->size - 1;
-+
-+	if (!entry->size || s > (u64)(resource_size_t)-1)
-+		return false;
-+	if (e > (u64)(resource_size_t)-1)
-+		e = (resource_size_t)-1;
-+
-+	*start = s;
-+	*end = e;
-+	return true;
-+}
-+
- extern bool e820__mapped_raw_any(u64 start, u64 end, enum e820_type type);
- extern bool e820__mapped_any(u64 start, u64 end, enum e820_type type);
- extern bool e820__mapped_all(u64 start, u64 end, enum e820_type type);
-diff --git a/arch/x86/kernel/resource.c b/arch/x86/kernel/resource.c
-index 44d4b2c53..fdedb5383 100644
---- a/arch/x86/kernel/resource.c
-+++ b/arch/x86/kernel/resource.c
-@@ -4,13 +4,22 @@
- #include <asm/e820/api.h>
- #include <asm/pci_x86.h>
- 
--static void resource_clip(struct resource *res, resource_size_t start,
-+static bool resource_clip(struct resource *res, resource_size_t start,
- 			  resource_size_t end)
- {
- 	resource_size_t low = 0, high = 0;
- 
- 	if (res->end < start || res->start > end)
--		return;		/* no conflict */
-+		return true;	/* no conflict */
-+
-+	/*
-+	 * If the whole candidate is reserved, leave it untouched and tell
-+	 * the caller there is no space left.  Computing end + 1 below
-+	 * would wrap to 0 when an E820 end was clamped to resource_size_t
-+	 * max on 32-bit non-PAE.
-+	 */
-+	if (res->start >= start && res->end <= end)
-+		return false;
- 
- 	if (res->start < start)
- 		low = start - res->start;
-@@ -23,9 +32,11 @@ static void resource_clip(struct resource *res, resource_size_t start,
- 		res->end = start - 1;
- 	else
- 		res->start = end + 1;
-+
-+	return true;
- }
- 
--static void remove_e820_regions(struct resource *avail)
-+static bool remove_e820_regions(struct resource *avail)
- {
- 	int i;
- 	struct e820_entry *entry;
-@@ -33,14 +44,19 @@ static void remove_e820_regions(struct resource *avail)
- 	struct resource orig = *avail;
- 
- 	if (!pci_use_e820)
--		return;
-+		return true;
- 
- 	for (i = 0; i < e820_table->nr_entries; i++) {
- 		entry = &e820_table->entries[i];
--		e820_start = entry->addr;
--		e820_end = entry->addr + entry->size - 1;
-+		if (!e820__range_clip_resource_size_t(entry, &e820_start,
-+						      &e820_end))
-+			continue;
- 
--		resource_clip(avail, e820_start, e820_end);
-+		if (!resource_clip(avail, e820_start, e820_end)) {
-+			pr_info("resource: avoiding allocation from e820 entry [mem %#010Lx-%#010Lx]\n",
-+				e820_start, e820_end);
-+			return false;
-+		}
- 		if (orig.start != avail->start || orig.end != avail->end) {
- 			pr_info("resource: avoiding allocation from e820 entry [mem %#010Lx-%#010Lx]\n",
- 				e820_start, e820_end);
-@@ -55,9 +71,11 @@ static void remove_e820_regions(struct resource *avail)
- 			orig = *avail;
- 		}
- 	}
-+
-+	return true;
- }
- 
--void arch_remove_reservations(struct resource *avail)
-+bool arch_remove_reservations(struct resource *avail)
- {
- 	/*
- 	 * Trim out BIOS area (high 2MB) and E820 regions. We do not remove
-@@ -65,8 +83,11 @@ void arch_remove_reservations(struct resource *avail)
- 	 * cards requiring a memory range.
- 	 */
- 	if (avail->flags & IORESOURCE_MEM) {
--		resource_clip(avail, BIOS_ROM_BASE, BIOS_ROM_END);
--
--		remove_e820_regions(avail);
-+		if (!resource_clip(avail, BIOS_ROM_BASE, BIOS_ROM_END))
-+			return false;
-+		if (!remove_e820_regions(avail))
-+			return false;
- 	}
-+
-+	return true;
- }
 diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
-index 96cbb38cf..acd2e4849 100644
+index acd2e4849..6e1e7b5c2 100644
 --- a/arch/x86/pci/mmconfig-shared.c
 +++ b/arch/x86/pci/mmconfig-shared.c
-@@ -919,6 +919,29 @@ int pcibios_request_resource(int resno, struct resource *root,
- 	return *conflict ? -EBUSY : 0;
+@@ -1143,6 +1143,120 @@ static bool pcibios_bar_overlaps(const struct resource *ecam)
+ 	return false;
  }
  
-+/*
-+ * Return the index of the first E820 entry that ends after @addr.  The
-+ * table is sorted, so entries before it cannot overlap [addr, max].
-+ */
-+static int e820_first_entry_ending_after(u64 addr)
++static void __init pcibios_check_bar_overlaps(const struct resource *ecam,
++					      int n)
 +{
-+	int lo = 0, hi = e820_table->nr_entries;
++	struct pci_dev *dev = NULL;
++	int i, j;
 +
-+	while (lo < hi) {
-+		int mid = lo + (hi - lo) / 2;
-+		struct e820_entry *entry = &e820_table->entries[mid];
++	for_each_pci_dev(dev) {
++		/*
++		 * Skip a device that is being probed or resized.  This is
++		 * a best-effort diagnostic; blocking PID 1 on a slow async
++		 * probe is worse than missing a warning.
++		 */
++		if (!device_trylock(&dev->dev))
++			continue;
 +
-+		if (entry->addr >= addr)
-+			hi = mid;
-+		else if (entry->addr + entry->size <= addr)
-+			lo = mid + 1;
-+		else
-+			hi = mid;
++		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
++			const struct resource *res = pci_resource_n(dev, i);
++			struct resource display;
++
++			if (!pcibios_bar_valid(res))
++				continue;
++
++			/*
++			 * %pR prints only the size for IORESOURCE_UNSET;
++			 * clear it in a copy so the warning includes the
++			 * conflicting range.
++			 */
++			display = *res;
++			display.flags &= ~IORESOURCE_UNSET;
++
++			for (j = 0; j < n; j++) {
++				if (!resource_overlaps(res, &ecam[j]))
++					continue;
++
++				pci_warn(dev, "%s %pR overlaps ECAM %pR; configuration space access may be corrupted\n",
++					 pci_resource_name(dev, i), &display,
++					 &ecam[j]);
++			}
++		}
++		device_unlock(&dev->dev);
 +	}
-+
-+	return lo;
 +}
 +
- /*
-  * Find the lowest address >= start that must not be used for MMIO.
-  * Besides ECAM, mirror what arch_remove_reservations() would clip from
-@@ -950,20 +973,26 @@ static bool pcibios_next_reserved(u64 start, u64 max, u64 *res_start,
- 	rcu_read_unlock();
- 
- 	if (pci_use_e820) {
--		for (i = 0; i < e820_table->nr_entries; i++) {
-+		for (i = e820_first_entry_ending_after(start);
-+		     i < e820_table->nr_entries; i++) {
- 			struct e820_entry *entry = &e820_table->entries[i];
- 
--			if (!entry->size)
-+			if (!e820__range_clip_resource_size_t(entry, &s, &e))
- 				continue;
--			s = entry->addr;
--			e = entry->addr + entry->size - 1;
--			if (e < start || s > max)
-+			/* e820_table is sorted; later entries start higher. */
-+			if (s > max)
-+				break;
-+			if (e > max)
-+				e = max;
-+			if (e < start)
- 				continue;
- 			if (!found || s < *res_start) {
- 				*res_start = s;
- 				*res_end = e;
- 				found = true;
- 			}
-+			/* The first overlapping entry has the lowest start. */
-+			break;
- 		}
- 	}
- 
-diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index f7930b3df..337bfd050 100644
---- a/include/linux/ioport.h
-+++ b/include/linux/ioport.h
-@@ -252,7 +252,7 @@ extern struct resource *insert_resource_conflict(struct resource *parent, struct
- extern int insert_resource(struct resource *parent, struct resource *new);
- extern void insert_resource_expand_to_fit(struct resource *root, struct resource *new);
- extern int remove_resource(struct resource *old);
--extern void arch_remove_reservations(struct resource *avail);
-+bool arch_remove_reservations(struct resource *avail);
- extern int allocate_resource(struct resource *root, struct resource *new,
- 			     resource_size_t size, resource_size_t min,
- 			     resource_size_t max, resource_size_t align,
-diff --git a/kernel/resource.c b/kernel/resource.c
-index 0c315c917..3c987791c 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -705,8 +705,9 @@ int region_intersects_soft_reserve(resource_size_t start, size_t size)
++/*
++ * Report BARs that ended up inside ECAM.  insert_resource() nests a
++ * resource that is completely contained in ECAM under cfg->res and
++ * returns success, so looking at the insertion result alone misses the
++ * most interesting case.  Walk the device list instead and report the
++ * actual BARs; this also avoids reporting empty bridge windows that
++ * merely contain ECAM.
++ *
++ * Take pci_rescan_remove_lock() before pci_mmcfg_lock() (the order used
++ * by host bridge removal), keep it through the device walk so hotplug
++ * cannot reassign the range between snapshot and walk, and skip devices
++ * whose device_lock is busy instead of blocking boot on an async probe.
++ */
++static int __init pcibios_check_ecam_overlaps(void)
++{
++	struct pci_mmcfg_region *cfg;
++	struct resource *ecam;
++	int n = 0, i = 0;
++	u64 start, end;
++
++	/*
++	 * Taking pci_rescan_remove_lock() would block PID 1 behind a slow
++	 * async probe even on systems that never use MMCONFIG.  This is a
++	 * best-effort diagnostic, so skip it if the lock is busy.
++	 */
++	if (!(pci_probe & PCI_PROBE_MMCONF) || pci_mmcfg_arch_init_failed)
++		return 0;
++
++	if (!pci_trylock_rescan_remove())
++		return 0;
++
++	mutex_lock(&pci_mmcfg_lock);
++	list_for_each_entry(cfg, &pci_mmcfg_list, list)
++		n++;
++
++	if (!n)
++		goto out;
++
++	ecam = kcalloc(n, sizeof(*ecam), GFP_KERNEL);
++	if (!ecam)
++		goto out;
++
++	list_for_each_entry(cfg, &pci_mmcfg_list, list) {
++		if (!pcibios_ecam_range(cfg, &start, &end))
++			continue;
++		if (start > (u64)(resource_size_t)-1)
++			continue;
++		if (end > (u64)(resource_size_t)-1)
++			end = (resource_size_t)-1;
++
++		ecam[i].start = (resource_size_t)start;
++		ecam[i].end = (resource_size_t)end;
++		ecam[i].flags = IORESOURCE_MEM;
++		i++;
++	}
++	mutex_unlock(&pci_mmcfg_lock);
++
++	if (i)
++		pcibios_check_bar_overlaps(ecam, i);
++
++	kfree(ecam);
++	pci_unlock_rescan_remove();
++	return 0;
++
++out:
++	mutex_unlock(&pci_mmcfg_lock);
++	pci_unlock_rescan_remove();
++	return 0;
++}
++late_initcall(pcibios_check_ecam_overlaps);
++
+ /* Add ECAM information for host bridges */
+ static int __pci_mmconfig_insert(struct device *dev, u16 seg, u8 start, u8 end,
+ 				 phys_addr_t addr)
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 89a7c52ac..a7670e5b5 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -3525,6 +3525,12 @@ void pci_lock_rescan_remove(void)
  }
- EXPORT_SYMBOL_GPL(region_intersects_soft_reserve);
+ EXPORT_SYMBOL_GPL(pci_lock_rescan_remove);
  
--void __weak arch_remove_reservations(struct resource *avail)
-+bool __weak arch_remove_reservations(struct resource *avail)
++int pci_trylock_rescan_remove(void)
++{
++	return mutex_trylock(&pci_rescan_remove_lock);
++}
++EXPORT_SYMBOL_GPL(pci_trylock_rescan_remove);
++
+ void pci_unlock_rescan_remove(void)
  {
-+	return true;
- }
+ 	mutex_unlock(&pci_rescan_remove_lock);
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 09546ac36..0bd9ce010 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1581,6 +1581,7 @@ void set_pcie_hotplug_bridge(struct pci_dev *pdev);
+ /* Functions for PCI Hotplug drivers to use */
+ unsigned int pci_rescan_bus(struct pci_bus *bus);
+ void pci_lock_rescan_remove(void);
++int pci_trylock_rescan_remove(void);
+ void pci_unlock_rescan_remove(void);
  
- static void resource_clip(struct resource *res, resource_size_t min,
-@@ -749,7 +750,8 @@ static int __find_resource_space(struct resource *root, struct resource *old,
- 			goto next;
- 
- 		resource_clip(&full_avail, constraint->min, constraint->max);
--		arch_remove_reservations(&full_avail);
-+		if (!arch_remove_reservations(&full_avail))
-+			goto next;
- 
- 		/* Check for overflow after ALIGN() */
- 		avail.start = ALIGN(full_avail.start, constraint->align);
+ /* Vital Product Data routines */
 -- 
 2.56.1
 
