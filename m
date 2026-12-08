@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745130;
-	b=XAe0v3jqaLd5vXeX9UxqiMj5151mIBFuiA6SUpmXZI1dTjK0H9Y9/4/0TxczYcm2MLO2
-	 jaU7wqyJRmwI5Y3cYRTPoiKSU+QZx+R6tSH8Ee7N1sC/xYusKdqbkzZqZ+/0CbOkF0Pkx
-	 gDd0sME/pDtkqay5btp9fbfAA0jVDB46Xt0YqMAA9gcvyVsIP6oScYxZsE43WXHdzfT/i
-	 K3250S1g+ykmUznSeAPP3zfs6K8xfhwYR+ASKK9I66f+XXOYUwSGukUKOKAbzT02jx5c8
-	 xG6itsdvi/TVl2NtHsZ5WI///iCgpt/QTed8JHcScqbvokh8R9QMwjpqM9ZYL2j5h8g==
+	t=1796746543;
+	b=F5UyPhmoQp9wRHmo/8zhwzQQ3uvhsdiE7nb1Ww7+xeJo5DcEFt0O6ogEl8mdrtCrZAlt
+	 28Q/YiO9dn8nYr2b/oXJV4vuLIEHJSzuMcsaD60nwaifTeioZK0IT5sL+pqZKZhX6f94y
+	 R8gh+ZcTd+k/MpLkM9bLFpvoS4iC+zAhbU9YFHpBAy8EKMQf0ChA7fM8oFdstWcsz1HVv
+	 pbxglVvGjZ/NumLo/qHCo5UJgzFRDUrd+35/9/Z0q1ou4g1Vje6e4VuUgHNf7zFU2pfCA
+	 Hsc6kAL8oVVUqyfyUTy4rnvqPT5x0gw0B6FtB2EUIvsoauqICAoTOofSmgWkPJVgKnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745130;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=C7GneWl9hq+VSADQtrk3tvffK3OOONlHT+zY3DBMm3k=;
-	b=uljtJKYYYch2gZ+i1RwkX0jBG7wN9HgE25n8973gXTx72QZqWi9D65s/uCkidYQsgJB9
-	 l9EjFzuEWxSUU9tsjfn9FVanIAKPS6dWYk4ttoRNloMP8B3akNwp70GCxpkNp5L63GLT/
-	 qdmjmRnpGdCiLWGfy4L4wVHFg4BevGerpOAjrR7r1HpP1wFyphiO9du2RGV2BaVu4fooL
-	 0QzpckXpgkepWx0w7BGemn3c/ATPW/UCDWK2nyuYi1Gy/nzxzMAqB13hRgNwK9NJ8YciP
-	 p6vSJ5LYmWsAFcGYfF93gEWMp0tSU6I26/l04R4xEzlfLxCtbM5EhlWsqU4YSYvJBOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746543;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=rTywi3FaI1DxcNxZ6Jg9euH4I1UNZWjSWKTV0E85V3Q=;
+	b=3qOaTHbAqUMikJw0qMRuRx+9Taf17g7Su6TAPkm9F+0sbEz8qLsgf2FNlkP4MH4EEddt
+	 BmQ2qw8Eo5IxyALSwOCNxgbUE3ZcKFN5nMSIgXR2DwxZaqZmUdhhhD/gwlirU0/Z2oPS3
+	 4nzyxOSzjg0acc3oX3PXVaffiw0hxza+6bCZAXCqGoeS3kEAO6LzM+nbLZ7/K2pNU2eVm
+	 Fxx6l+huoSKqsmPteevXuUg8Iv+WsVpmeNu4mynHjB82kIb3tkjL2NmbYIeSg+eKYZKD6
+	 4COC0xvGZ97GzJBBMQa7rAiZLXfZHrntlSHuhdZefo+B9cEEYmjQX2R1cxM0HeF9+qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O7mXmI3/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=YRolhFdJ;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1044B606A32F;
-	Tue,  8 Dec 2026 15:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ABE606A31D;
+	Tue,  8 Dec 2026 16:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38ABE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7mXmI3/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7171F0092B;
-	Tue,  8 Dec 2026 15:52:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745129;
-	bh=C7GneWl9hq+VSADQtrk3tvffK3OOONlHT+zY3DBMm3k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O7mXmI3/GS7SsT0TyIxbGTQUPTb553+6H/JGIyB200tkNkppJXjs4lhxM1hU/4pku
-	 3bRX45O5pP2ZjMNZ7X242xz/3dqpB18WQl8LuGsT9Papbr8SXBxdO1Wx1qdFUGfrk0
-	 2p/ljODJhifon8A06yzAdf/Vk7sbuQ6MPvithgmDwvOCr/EJhm8f5lPXVn0Cl6FNq0
-	 000Uj+LHB2TzolmIGQzblkCvoX9CFHTPmnh/z01FdDfT+0+QKQoDDufY6RMxdJoy4g
-	 T5le31qquBKzWuqSJuMxxFSSCbL8pnhpAo3IdeaPP6Ma/195mNJ1F3XU7/ViA0TeK3
-	 /fTHG3mJ/tA9g==
-Message-ID: <sashiko-outbox-256949@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/1] PCI: hv: Keep MSIX table decrypted in the CoCo
- VM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tianyu Lan" <ltykernel@gmail.com>
-Cc: linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261208153708.130491-1-tiala@microsoft.com>
-References: <20261208153708.130491-1-tiala@microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=YRolhFdJ
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id E928C40E0279;
+	Tue,  8 Dec 2026 16:15:40 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 1-1uI1Ijcgex; Tue,  8 Dec 2026 16:15:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796746537; bh=rTywi3FaI1DxcNxZ6Jg9euH4I1UNZWjSWKTV0E85V3Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=YRolhFdJ4XEu3z61d3yUK+Hhp4W+hQJAVgf1TwdHOhfO+GIYggGsPj3vN3LpyrLfJ
+	 b1SQ0sQW8nH8j6aUa3lDFBLlpHnrRa9FcNqn1Mx9JknSUzh12M9+/EyyLsyS7sMjo3
+	 LHh+H5uV+3tQRKLyE8pWyRyA7jFOHssZ/fHwF0+8QUqrJOOvDqx+T2nUIStB4v8xw5
+	 rGwxc6CJZnuN9S7PD3xB6NDzoeVVIeVySnKMOT7sBR6gF/L5q0vRJsobLAPF5LfszW
+	 KMMpj7J4BLhLpaC0CqmpnyJbAvbxSR9X9oeOfsnOdePeSPpdMjoGt4exliKZiGQHV/
+	 gyOQB/opqU2ESYPIzti9jxnUT4YsrfbiBLcJtYY4WskTOkf2Xr6dfnmwN2S5zZykSx
+	 ifk/Ugdb08Kq5ra+hzLPdPwUfXe0iU7w3FJgSGURDnmLhfhbthemZoP/osT8I3N1BC
+	 9jQTHojgTyxaYKL5zCS1t4PFolAXcliRaIfmpxg0OclOhmMBd+rjhyHeNokR4ohXiG
+	 lJzizRkLa1SvkPEXAj9HCp/dkmQA/0zyEBwvgDaod0xUShER9I0SAW9hh3ey67kXca
+	 0ML70KJci3oQB9RRlQ5CEWHmL9fFtwkEkrXXXToigdKd0PyZc+kfmJtx7jfeKLFDZU
+	 gzmI1WnQWmugWgnW6KXy4oAM=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4558840E0244;
+	Tue,  8 Dec 2026 16:15:27 +0000 (UTC)
+Date: Tue, 8 Dec 2026 08:15:24 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Yang Siyuan <hsyysy@163.com>
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 00/13] x86/PCI: Keep ECAM out of the MMIO allocator
+Message-ID: <20261208161524.GBaxgtHGmgGoVirHKy@fat_crate.local>
+References: <20261208153307.3326815-1-hsyysy@163.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,360 +82,38 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:52:09 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
 
-Thank you for your contribution! Sashiko AI review found 18 potential
-issues to consider:
-- [High] PCI: hv: missing Signed-off-by trailer in commit message
-- [High] PCI: hv: hv_pci_msix_prepare_desc() misses initial descs and
-  leaks ioremap
-- [High] PCI: hv: pci_free_msi_irqs() calls iounmap() on vmap_pfn()
-  msix_base
-- [High] PCI: hv: PAGE_KERNEL_IO in msix_remap() breaks ARM64 build
-- [High] PCI: hv: msix_remap() maps PCI MSI-X MMIO as Write-Back
-  cacheable on x86
-- [High] PCI: hv: msix_remap() drops sub-page offset in size and
-  returned address
-- [High] PCI: hv: NULL pointer dereference of hpdev in
-  hv_pci_msix_prepare_desc()
-- [High] PCI: hv: hpdev reference count leak in
-  hv_pci_msix_prepare_desc()
-- [High] PCI: hv: broken lifecycle and data race on hpdev->msix_remap
-- [High] PCI: hv: missing config-read and BAR validation in msix_remap()
-- [Medium] PCI: hv: commit message contradicts T-Disp MMIO and runs on
-  non-CoCo VMs
-- [Medium] PCI: hv: hpdev->msix_remap races with bus relations and is
-  stale on re-enable
-- [Medium] PCI: hv: hv_pci_msix_prepare_desc() stores ERR_PTR(-ENOMEM)
-  in msix_base
-- [Medium] PCI: hv: prepare_desc installed unconditionally for non-MSI-X
-  domains
-- [Medium] PCI: hv: missing static on hv_pci_msix_prepare_desc() and
-  __iomem mismatch
-- [Medium] PCI: hv: per-vector lock scan and unconditional vmap_pfn() in
-  prepare_desc
-- [Low] PCI: hv: msix_remap() returns void * as void __iomem *
-- [Low] PCI: hv: msix_remap() frees kvmalloc_array() buffer with kfree()
---
+On Tue, Dec 08, 2026 at 11:32:57PM +0800, Yang Siyuan wrote:
+> pci_assign_unassigned_resources() can assign device MMIO inside the ECAM
 
-commit ea9cdc953fa4e129265c52d1d912ed15ca2c3d73
-Author: Tianyu Lan <ltykernel@gmail.com>
+v3 and v4 in one day?!?
 
-> PCI: hv: Keep MSIX table decrypted in the CoCo VM
->
-> MSIX table should be decrypted in the CoCo and hypervisor
-> may get guest interrupt information to emulate
-> interrupt deliver.
->
-> MSIX table locates in the PCI Bar and these MMIOs are mapped
-> as decrypted now in the CoCo VM. PCI device with T-Disp support
-> in CoCo VM may support decrypted MMIO and so the MSIX also may
-> be mapped as decrypted in the MSI core code.
->
-> To keep MSIX table to be mapped as decrypted in T-Disp case, remap
-> the table in PCI Hyper-V driver and T-Disp capability check will be
-> added in the future.
+Please stop spamming!
 
-[Severity: High]
-This commit message is missing a Signed-off-by trailer.
+From: Documentation/process/submitting-patches.rst
 
-> diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller=
-/pci-hyperv.c
-> index 824cf27e85e67..0dae582eeee91 100644
-> --- a/drivers/pci/controller/pci-hyperv.c
-> +++ b/drivers/pci/controller/pci-hyperv.c
+Don't get discouraged - or impatient
+------------------------------------
 
-[ ... ]
+After you have submitted your change, be patient and wait.  Reviewers are
+busy people and may not get to your patch right away.
 
-> @@ -1879,6 +1881,41 @@ static u32 hv_compose_msi_req_v3(
->  	return sizeof(*int_pkt);
->  }
-> =20
-> +static void __iomem *msix_remap(struct pci_dev *dev)
-> +{
-> +	resource_size_t phys_addr;
-> +	u32 table_offset;
-> +	int nr_entries, i;
-> +	unsigned long n_pfn, pfn;
-> +	unsigned long *pfns;
-> +	u16 control;
-> +	void *vaddr;
-> +	u8 bir;
-> +
-> +	pci_read_config_word(dev, dev->msix_cap + PCI_MSIX_FLAGS, &control);
-> +	nr_entries =3D ((control & PCI_MSIX_FLAGS_QSIZE) + 1);
-> +
-> +	pci_read_config_dword(dev, dev->msix_cap + PCI_MSIX_TABLE,
-> +			      &table_offset);
-> +	bir =3D (u8)(table_offset & PCI_MSIX_TABLE_BIR);
-> +	table_offset &=3D PCI_MSIX_TABLE_OFFSET;
-> +
-> +	phys_addr =3D pci_resource_start(dev, bir) + table_offset;
+Once upon a time, patches used to disappear into the void without comment,
+but the development process works more smoothly than that now.  You should
+receive comments within a week or so; if that does not happen, make sure
+that you have sent your patches to the right place.  Wait for a minimum of
+						     ^^^^^^^^^^^^^^^^^^^^^
 
-[Severity: High]
-Can msix_remap() map invalid or out-of-BAR physical addresses here?
+one week before resubmitting or pinging reviewers - possibly longer during
+^^^^^^^^
 
-The return values of pci_read_config_word() and pci_read_config_dword()
-are ignored, and neither bir < PCI_STD_NUM_BARS, pci_resource_flags(dev,
-bir), nor the table bounds against pci_resource_len(dev, bir) are checked.
-On a disconnected device returning all-ones, or if an untrusted CoCo host
-alters PCI_MSIX_TABLE, bir can index past standard BARs or table_offset
-can escape the BAR, passing unintended PFNs to vmap_pfn() or hitting
-WARN_ON_ONCE(pfn_valid(pfn)) in vmap_pfn_apply().
+busy times like merge windows.
 
-> +	n_pfn =3D PFN_UP(nr_entries * PCI_MSIX_ENTRY_SIZE);
-> +
-> +	pfns =3D kvmalloc_array(n_pfn, sizeof(*pfns), GFP_KERNEL);
-> +	if (!pfns)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	for (i =3D 0, pfn =3D PFN_DOWN(phys_addr); i < n_pfn; i++, pfn++)
-> +		pfns[i] =3D pfn;
+-- 
+Regards/Gruss,
+    Boris.
 
-[Severity: High]
-Does msix_remap() drop the sub-page offset of phys_addr in both n_pfn and
-the returned virtual address?
-
-PCI_MSIX_TABLE_OFFSET is only 8-byte aligned.  When
-offset_in_page(phys_addr) is non-zero, returning the page-aligned vaddr
-causes MSI-X writes to corrupt BAR registers before the table, and
-omitting offset_in_page(phys_addr) from n_pfn leaves the last page
-unmapped when the table crosses an extra page boundary, faulting on the
-vmalloc guard page.
-
-> +	vaddr =3D vmap_pfn(pfns, n_pfn, pgprot_decrypted(PAGE_KERNEL_IO));
-
-[Severity: High]
-Does PAGE_KERNEL_IO break the ARM64 build?
-
-PCI_HYPERV depends on ARM64 as well as x86_64 in drivers/pci/Kconfig, but
-PAGE_KERNEL_IO is not defined on ARM64.
-
-[Severity: High]
-Does PAGE_KERNEL_IO map the MSI-X MMIO table as Write-Back cacheable on
-x86?
-
-On x86, __PAGE_KERNEL_IO is identical to __PAGE_KERNEL (Write-Back),
-whereas ioremap() explicitly adds _PAGE_CACHE_MODE_UC_MINUS on top of it
-(or PAGE_KERNEL_IO_NOCACHE can be used).  Mapping PCI MMIO registers as
-Write-Back breaks MMIO ordering and visibility and creates conflicting WB
-and UC- PAT aliases for the BAR pages.
-
-[Severity: High]
-Will pci_free_msi_irqs() corrupt x86 PAT accounting when it calls
-iounmap() on this vmap_pfn() mapping?
-
-vmap_pfn() leaves area->phys_addr as 0 without reserving a PAT memtype and
-expects teardown via vunmap().  When MSI-X is disabled,
-pci_free_msi_irqs() calls iounmap(dev->msix_base), which on x86 invokes
-memtype_free(0, size) on unrelated low RAM or logs an invalid memtype
-error.
-
-> +	kfree(pfns);
-
-[Severity: Low]
-Should pfns be freed with kvfree() instead of kfree() since it was
-allocated with kvmalloc_array()?  Because the array is at most 72 bytes on
-4KB pages, kmalloc_array() with kfree() would also work.
-
-> +	return vaddr;
-> +}
-
-[Severity: Low]
-Does returning plain void * vaddr from a void __iomem * function trigger a
-sparse address-space mismatch warning?
-
-[ ... ]
-
-> @@ -2126,6 +2163,33 @@ static void hv_compose_msi_msg(struct irq_data *da=
-ta, struct msi_msg *msg)
->  	msg->data =3D 0;
->  }
-> =20
-> +void hv_pci_msix_prepare_desc(struct irq_domain *domain, msi_alloc_info_=
-t *arg,
-> +			   struct msi_desc *desc)
-
-[Severity: Medium]
-Should hv_pci_msix_prepare_desc() be static?  It has no header prototype,
-which triggers -Wmissing-prototypes and fails builds under CONFIG_WERROR.
-Separately, msix_remap() returns void * as void __iomem *, causing a
-sparse warning.
-
-> +{
-> +	struct pci_dev *pdev =3D msi_desc_to_pci_dev(desc);
-> +	struct hv_pcibus_device *hbus;
-> +	struct hv_pci_dev *hpdev;
-> +	void __iomem *base;
-> +
-> +	hbus =3D container_of(pdev->bus->sysdata, struct hv_pcibus_device, sysd=
-ata);
-> +	hpdev =3D get_pcichild_wslot(hbus, devfn_to_wslot(pdev->devfn));
-
-[Severity: High]
-Can hpdev be NULL here and cause a NULL pointer dereference on
-hpdev->msix_remap?
-
-get_pcichild_wslot() returns NULL if the child device was concurrently
-removed from hbus->children (for example during hot-unplug or a host
-PCI_EJECT).
-
-[Severity: High]
-Does hv_pci_msix_prepare_desc() leak the hpdev reference taken by
-get_pcichild_wslot()?
-
-get_pcichild_wslot() increments hpdev->refs, but put_pcichild(hpdev) is
-never called before returning.  Because ops->prepare_desc runs for every
-allocated vector, hpdev->refs never reaches zero and struct hv_pci_dev can
-never be freed.
-
-[Severity: Medium]
-Does running get_pcichild_wslot() and msix_remap() inside prepare_desc
-regress MSI-X setup performance across all Hyper-V guests?
-
-__msi_domain_alloc_irqs() calls ops->prepare_desc in a loop for every
-allocated vector (up to 2048 per device), so every vector now takes
-hbus->device_list_lock with IRQs disabled and linearly scans
-hbus->children.  Without a CoCo guard, it also runs kvmalloc_array() and
-vmap_pfn() on every non-CoCo guest after msix_map_region() already called
-ioremap().
-
-> +
-> +	/*
-> +	 * The msix remap should only work in CVM with T-Disp
-> +	 * and will add such check later.
-> +	 */
-> +	if (pdev->msix_enabled && !hpdev->msix_remap) {
-> +		base  =3D msix_remap(pdev);
-> +		if (!base)
-> +			pr_err("Fail to remap MSIX table.\n");
-> +		else
-> +			pdev->msix_base =3D base;
-> +		hpdev->msix_remap =3D true;
-> +	}
-> +
-> +	pci_msix_prepare_desc(domain, arg, desc);
-> +}
-
-[Severity: Medium]
-Should this remap be gated on a Confidential Computing or isolation check
-such as cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT) or
-hv_is_isolation_supported()?
-
-As written, every standard non-CoCo Hyper-V guest executes msix_remap()
-unconditionally.  Also, the second paragraph of the commit message
-contradicts the third by stating that T-Disp devices may support decrypted
-MMIO and be mapped decrypted in MSI core code, when T-Disp supports
-encrypted MMIO.
-
-[Severity: Medium]
-Can this install ERR_PTR(-ENOMEM) into pdev->msix_base and crash the
-kernel?
-
-When kvmalloc_array() fails, msix_remap() returns ERR_PTR(-ENOMEM), which
-passes the if (!base) check.  msix_capability_init() then calls
-msix_mask_all(dev->msix_base, tsize) and faults on writel().
-Additionally, hpdev->msix_remap is set to true even when remapping fails.
-
-[Severity: High]
-Does overwriting pdev->msix_base here leak the original ioremap() mapping
-and leave all initial MSI-X descriptors pointing to it?
-
-msix_capability_init() maps dev->msix_base via msix_map_region() and then
-calls __msix_setup_interrupts(), which populates all initial descriptors
-via msix_setup_msi_descs() before calling pci_msi_setup_msi_irqs():
-
-drivers/pci/msi/msi.c:__msix_setup_interrupts() {
-    ...
-	int ret =3D msix_setup_msi_descs(dev, entries, nvec, masks);
-	if (ret)
-		return ret;
-
-	ret =3D pci_msi_setup_msi_irqs(dev, nvec, PCI_CAP_ID_MSIX);
-    ...
-}
-
-By the time hv_pci_msix_prepare_desc() runs, every initial descriptor has
-already cached the original mapping in desc->pci.mask_base, and
-pci_msix_prepare_desc() skips updating it because desc->pci.mask_base is
-non-NULL.  Overwriting pdev->msix_base without unmapping also permanently
-leaks the original ioremap() vm_struct, page tables, and PAT reservation.
-
-[Severity: Medium]
-Can hpdev->msix_remap stay stale across MSI-X disable/re-enable, or race
-with pci_devices_present_work()?
-
-Disabling and re-enabling MSI-X (for example on driver reload or device
-reset) clears dev->msix_base in pci_free_msi_irqs() without resetting
-hpdev->msix_remap, so the new mapping is never remapped.  Conversely,
-pci_devices_present_work() resets hpdev->msix_remap under
-hbus->device_list_lock while hv_pci_msix_prepare_desc() accesses it
-without that lock, racing and leaking mappings on later dynamic MSI-X
-allocations.
-
->  static bool hv_pcie_init_dev_msi_info(struct device *dev, struct irq_dom=
-ain *domain,
->  				      struct irq_domain *real_parent, struct msi_domain_info *info)
->  {
-> @@ -2135,6 +2199,7 @@ static bool hv_pcie_init_dev_msi_info(struct device=
- *dev, struct irq_domain *dom
->  		return false;
-> =20
->  	info->ops->msi_prepare =3D hv_msi_prepare;
-> +	info->ops->prepare_desc =3D hv_pci_msix_prepare_desc;
-
-[Severity: Medium]
-Should overriding info->ops->prepare_desc be restricted to
-info->bus_token =3D=3D DOMAIN_BUS_PCI_DEVICE_MSIX?
-
-msi_lib_init_dev_msi_info() also accepts DOMAIN_BUS_PCI_DEVICE_MSI,
-DOMAIN_BUS_DEVICE_MSI, and DOMAIN_BUS_WIRED_TO_MSI.  Running
-hv_pci_msix_prepare_desc() and pci_msix_prepare_desc() on non-MSI-X
-domains invokes msi_desc_to_pci_dev() and checks desc->pci.mask_base on
-descriptors where desc->dev may not be a pci_dev or mask_base aliases
-other union fields.
-
-[ ... ]
-
-> @@ -2757,6 +2822,7 @@ static void pci_devices_present_work(struct work_st=
-ruct *work)
->  	spin_lock_irqsave(&hbus->device_list_lock, flags);
->  	list_for_each_entry(hpdev, &hbus->children, list_entry) {
->  		hpdev->reported_missing =3D true;
-> +		hpdev->msix_remap =3D false;
->  	}
->  	spin_unlock_irqrestore(&hbus->device_list_lock, flags);
-
-[Severity: High]
-Does unconditionally clearing hpdev->msix_remap here race with
-hv_pci_msix_prepare_desc() and leak mappings on active devices?
-
-pci_devices_present_work() writes hpdev->msix_remap under
-hbus->device_list_lock, while hv_pci_msix_prepare_desc() reads and writes
-it under msi_descs_lock without holding hbus->device_list_lock:
-
-CPU0                                  CPU1
-__msi_domain_alloc_irqs()
-  hv_pci_msix_prepare_desc()
-    pdev->msix_base =3D msix_remap()
-    hpdev->msix_remap =3D true
-                                      pci_devices_present_work()
-                                        lock(&hbus->device_list_lock)
-                                        hpdev->msix_remap =3D false  <-- ra=
-ce
-                                        unlock(&hbus->device_list_lock)
-  hv_pci_msix_prepare_desc()
-    pdev->msix_base =3D msix_remap()    <-- overwrites and leaks previous m=
-ap
-
-Even without a concurrent race, any bus-relations update (such as sibling
-hotplug or resume) resets hpdev->msix_remap for still-present devices, so
-a subsequent dynamic pci_msix_alloc_irq_at() remaps and leaks the previous
-vmap_pfn() mapping while splitting descriptors across mismatched bases.
-Meanwhile, pci_free_msi_irqs() never resets hpdev->msix_remap on MSI-X
-teardown, so re-enabling MSI-X skips remapping, and remap failures still
-latch hpdev->msix_remap to true.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208153708.1304=
-91-1-tiala@microsoft.com?part=3D1
+https://people.kernel.org/tglx/notes-about-netiquette
