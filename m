@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690157;
-	b=yrIhBSgNIXVAOuJ7Yfuo4sxXiPC61F1T5JcdsMNp66JyC+rUBeZ+h9PLcdyKOGN+UK/j
-	 2GgkC1LSo1iCznd3nklSlncXHceMtYB48Q6mA5ReKmcyyIZaEQU3/uH+NXiHNlSSvRKRt
-	 4GqEM2OsDfYmeajDWnn2JQf1me/i9d7YpUhmibeyQJDBr9YFeQS0JI7q+rpp+AmlkwQql
-	 25De52Qsq0qzWgpqXR4lHzqfdHVpIAurX+Go8BYt/z8xvPA1FF5wUTa8aDpzMNUMKgOZp
-	 HD6HBW0cU4V4yAoOap6dYPpqD5yViV+W2vYB86Jp5O6iuUB8P6Bn4o06Ac5xh3zYQTw==
+	t=1796690364;
+	b=efF+xkXTCJ5vgMi7hqoTi+gWgWWRZkF7C2vdPL2+C3UAkF29YAX/eoaa/EExu2tSNKkF
+	 X8imvGXiTJqVSjHC2uTP6EQVQTCMLMeA9q0sgJs3D7DAbvIBthgv0sLbhLcERnHMhz994
+	 w8RtISHedUXD0Cp2FTnwsHbguVHeGmGA7CCsB5aFgVYFTcFZow33+ErgPCl3x9AAR28Ov
+	 sSUQEmvWxJLirs30YB3ySdKR3jMBuvfchjz7Gnoe7cuBKBmdmEfKnsOL053FtEp0bD6KJ
+	 Hxr0fgGTfqt4woHBrP/MI2LvWapudOoXaEmXaJOeCTzBIOLUMthlMpVzDHdNjS4jn+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690364;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yQjggRKnodCyDjBqUOjNadVetNaPoDbqDsaMg75I3xE=;
-	b=CkPXDvm8jEKRpJ5LcPmx8t0yHNqk0axcCnT/O3ZFVLiX1LHgDn/YTMAasFSYd4+X3NEu
-	 Q05ZfrLgAdrEqrP8ayVeVAElCeLReVS1uLR0AGGez61DbyBAiPUZhIXIVKFfNT31AGCmZ
-	 bmsRfoFiE4JmCXuKL1Xxp18snFg9zYqR6xgT/APulNsv8p6JOu60gGqIYH2+rg3hweLEk
-	 GVQ3d/Rkts6EsBk1wtMUOo7r21rc1Iljd6yWrjbvtull4zbbsvJIaq3pP3fI9VSgOl/a5
-	 yPnrzTZeLK4b7u7W+1KJiMt37+RxPruye0S7xl7hbTETk/d1+5uA1dp7St1LIAxv/nA==
+	bh=VRFe+zfdnmXEUbUyzaPjADj24WzqIfB1g/q3BwhXCzE=;
+	b=Ukbu8Fu97GeWqe1F2XI9TIDgec4DKMI+EFMhrvePoUQIiaNHzROYuoE4tGsaCGeTqqdq
+	 NEZHEt/zlpYuTgn/TYChvUSi1N1iWm7k/KlpeNLf1HIVLYqtbUEio7KtX0MPi2V7cufCg
+	 JX57A2m05ZVK7A+1yna0tzHWbmo+vVjdq/HERz6dJvkM7DQKRoX6JkzRM1LXzsexxl735
+	 BzKoKnfCEd4ovmawOcQ+hhZLEB9oLcy2Die0oghkJ2y73ZwWm/S+4Gg4tDNwUNNDoa0si
+	 BwGx0djTOoJ5Ni6+vzvvNztFXwc9J6mfWX7lffdSR7PxikIH9HmlovrpMzXH1aAKMAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ME1f8nZe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kofuHNBN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D3D606A31D;
-	Tue,  8 Dec 2026 00:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D061C606A688;
+	Tue,  8 Dec 2026 00:39:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ME1f8nZe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C07D1F0092B;
-	Tue,  8 Dec 2026 00:35:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kofuHNBN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89CE61F00A06;
+	Tue,  8 Dec 2026 00:39:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690157;
-	bh=yQjggRKnodCyDjBqUOjNadVetNaPoDbqDsaMg75I3xE=;
+	s=k20260515; t=1796690364;
+	bh=VRFe+zfdnmXEUbUyzaPjADj24WzqIfB1g/q3BwhXCzE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ME1f8nZeDDvKVpw2GrJfo2oyJ7adkUzDFElZzBZtP8kOhArb55j6/IztSLuMf57eH
-	 Sm+CODxQVjgC1PQZrGC0WecvV3GZvbpmC5aZosOYzJ4ugziVw5DSPa2fOQ1cTbk2Np
-	 JvGay5UBpVjPanuGh+gJjW1oo6orQpoQzvD/eW6HLn2hdIn4qGNhVB1Ohiw0eFzztp
-	 S9BbmNSOxd1mIjMS9Es5RFaHvSbF35EOQ62Q6O7HzB9QJ9QeQ8k1d2oA/i55c8+voP
-	 iKygHyX11mcytzt/iTn438dWZdW4IqMphCFof7MtXhfeydSkFMHW38uYzGQyGia7tD
-	 tdV2aI031BnLw==
-Message-ID: <sashiko-outbox-255469@kernel.org>
+	b=kofuHNBNAZv0Uh2ugjRSeXbJ8gRcCqYjmPFEWGVT8vbO8DPeuUdgqm3TDT+Xa0Gug
+	 uVBoQbWniNBD+qfEXxUHcHr0MuFFL473bGE4Yiw6cYTIWzgkj7v9uP112lUju70SZg
+	 vfW+kt5SOQfNabCGI5jFlkOIj8d47Ez09jp+bj+iAv9xe9fkShocSdaUTCn1nqMHzJ
+	 4JF4zPtDzaJ65qUtJjj3BL731qxdJtkZZlXE0vSrmVXopaRHiBILq9cx2CU9UV8TF7
+	 Fs4SJa+xg9hIyBfmn9WJlreDjkJUJzrOdgAwwDGzs35MfjqulDerFdCZATXMc+KGO1
+	 vapkYPiPIQyhQ==
+Message-ID: <sashiko-outbox-255474@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next 09/12] selftests: drv-net: Test bugs in a NIC
- driver in BPF
+Subject: Re: [PATCH v7 25/34] gpu: nova-core: vgpu: add instance boot
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <20261207205900.4033348-10-alexei.starovoitov@gmail.com>
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <8aa93d75036bec0f352d37232b7feaa9e041022d.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <8aa93d75036bec0f352d37232b7feaa9e041022d.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:35:56 +0000
+Date: Tue, 08 Dec 2026 00:39:22 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,208 +60,107 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] selftests: bpf_nic: finish() coproc write can SIGPIPE main
-  shell
-- [Low] selftests: drv-net: missing .gitignore for bpf_nic generated
-  files
-- [Low] selftests: bpf_nic: read_after() leaks background TCP sender on
-  error
-- [Low] selftests: bpf_nic: keep_pinging() races with read_after() in
-  bug 17
-- [Low] selftests/bpf_nic: target CC leaks into host bpftool bootstrap
-  feature check
+- [Medium] nova-core: send_bootload() hides firmware rejection from
+  teardown rollback
+- [Low] gpu: nova-core: wait_plugin_ready() duplicates
+  read_poll_timeout()
 --
 
-commit 08f2c3deec344af03fd6da917ea06288fb69ac10
-Author: Alexei Starovoitov <ast@kernel.org>
+commit e1032e15023f74b0f7f369444beba81f2d4739a4
+Author: Zhi Wang <zhiw@nvidia.com>
 
-selftests: drv-net: Test bugs in a NIC driver in BPF
+gpu: nova-core: vgpu: add instance boot
 
-This commit adds a kselftest under tools/testing/selftests/drivers/net/bpf_=
-nic/
-that exercises an igb BPF NIC driver across traffic, live updates, slow
-readers, 17 injected driver bugs, and unbinding back to the C driver.
+This commit retains the command queue and memory references in
+VgpuManager, maps the plugin communication buffer during instance
+allocation, and bootloads the GSP vGPU plugin before waiting for its
+ready marker.
 
-> diff --git a/tools/testing/selftests/drivers/net/bpf_nic/Makefile b/tools=
-/testing/selftests/drivers/net/bpf_nic/Makefile
-> new file mode 100644
-> index 0000000000000..f96caaef277f9
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/bpf_nic/Makefile
-> @@ -0,0 +1,27 @@
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +TEST_PROGS :=3D bpf_nic.sh
-> +
-> +TEST_GEN_FILES :=3D \
-> +	bpf_nic_bad_probe \
-> +	bpf_nic_buggy \
-> +	bpf_nic_igb \
-> +# end of TEST_GEN_FILES
-> +
-> +TEST_INCLUDES :=3D \
-> +	$(wildcard ../../../net/lib/sh/*.sh) \
-> +	../../../net/lib.sh \
-> +# end of TEST_INCLUDES
-> +
-> +EXTRA_CLEAN =3D $(OUTPUT)/*.bpf.o* $(OUTPUT)/bpftool
-
-[Severity: Low]
-Should this directory include a .gitignore for the generated binaries
-(bpf_nic_bad_probe, bpf_nic_buggy, bpf_nic_igb) and the bpftool/ build
-directory?
-
-Running make directly in this directory, as documented in bpf_nic.sh, leaves
-those artifacts untracked in git status because none of the parent .gitigno=
-re
-files cover them.
-
-> +
-> +include ../../../lib.mk
-> +
-> +export CLANG ?=3D clang
-> +PROGS :=3D $(top_srcdir)/drivers/net/bpf_nic/progs
-> +
-> +# The Makefile of the drivers builds them all, and bpftool with the firs=
-t one
-> +$(TEST_GEN_FILES): $(wildcard *.c $(PROGS)/*.[ch] $(PROGS)/../ops.h)
-> +	$(MAKE) -C $(PROGS) CC=3D"$(CC)" OUTPUT=3D$(@D) VPATH=3D$(CURDIR) $@
-
-[Severity: Low]
-Can passing CC=3D"$(CC)" on the command line leak the target cross-compiler
-into the host bpftool bootstrap feature check?
-
-When cross-compiling (for example with CROSS_COMPILE=3Daarch64-linux-gnu- or
-LLVM=3D1 ARCH=3Darm64), lib.mk sets CC to the target compiler.  Passing it =
-on the
-make command line exports CC into child recipe environments in
-drivers/net/bpf_nic/progs/Makefile, where clearing MAKEOVERRIDES does not
-unexport it and the $(tools)/bpftool rule only clears CFLAGS and LDFLAGS.
-
-Inside tools/bpf/bpftool/Makefile, allow-override preserves environment-ori=
-gin
-CC, so tools/build/Makefile.feature probes libelf-zstd with the target CC
-instead of HOSTCC and uses the result to decide whether to add -lzstd to
-LIBS_BOOTSTRAP.  If the host and target sysroots disagree on libelf-zstd,
-linking the host bootstrap bpftool fails.
-
-Unexporting CC (or invoking the bpftool sub-make with env -u CC, rather than
-CC=3D) would keep the target compiler out of the host bootstrap build.
-
-> diff --git a/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh b/too=
-ls/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
-> new file mode 100755
-> index 0000000000000..656fea2abc9c7
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/bpf_nic/bpf_nic.sh
+> diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-co=
+re/vgpu/commands.rs
+> index f554f8248546f..a255c2ba4c06a 100644
+> --- a/drivers/gpu/nova-core/vgpu/commands.rs
+> +++ b/drivers/gpu/nova-core/vgpu/commands.rs
 
 [ ... ]
 
-> +# Send $1 bytes to the echo server of the peer, and read the reply late:
-> +#
-> +#   reply is in the socket -> run "${@:2}" -> flood_with_x -> read the r=
-eply
-> +read_after()
-> +{
-> +	local full=3D$(($(netdev_attr statistics/rx_bytes) + $1))
+> @@ -122,3 +128,33 @@ fn read(payload: &mut MessagePayload<'_>) -> Result<=
+Self, Self::InitError> {
+>          Ok(properties)
+>      }
+>  }
+
+[ ... ]
+
+> +/// Send BOOTLOAD and check its firmware status.
+> +pub(super) fn send_bootload(_dev: &device::Device, cmdq: &Cmdq<'_>, payl=
+oad: &[u64]) -> Result {
+> +    cmdq.send_gmc_command(BootloadPluginTask(payload), |_| Ok(()))?
+> +        .map_err(|_| EIO)
+> +}
+
+[Severity: Medium]
+Should send_bootload() distinguish an explicit firmware rejection
+(Ok(Err(_))) from a transport error (Err(_))?
+
+Because both collapse into a plain Result, commit "gpu: nova-core: vgpu:
+add instance shutdown" sets needs_teardown unconditionally before calling
+send_bootload().  When firmware rejects bootload, rollback teardown still
+sends a shutdown command for a plugin that never booted.
+
+That stalls for up to 10 seconds under the instances mutex waiting for
+shutdown completion, and on timeout aborts before freeing CeUtils and
+unmapping BAR1.  The failed instance then stays in the registry until
+unbind, leaking its resources and failing retries with EEXIST.
+
+Returning a typed error like CeUtilsAllocError from commit "gpu:
+nova-core: vgpu: add CeUtils commands" would let bootload() skip teardown
+when firmware explicitly rejected the request.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-co=
+re/vgpu/instance.rs
+> index 06a952676cf99..607a3d02a4a7b 100644
+> --- a/drivers/gpu/nova-core/vgpu/instance.rs
+> +++ b/drivers/gpu/nova-core/vgpu/instance.rs
+
+[ ... ]
+
+> @@ -29,6 +47,49 @@
+>      VgpuManagerInner, //
+>  };
+
+[ ... ]
+
+> +fn wait_plugin_ready(dev: &device::Device, comm: &CommBufferRegion<'_, '=
+_>) -> Result {
+> +    let start =3D Instant::<Monotonic>::now();
 > +
-> +	{
-> +		slowwait "$WAIT_TIMEOUT" until_counter_is ">=3D $full" \
-> +			netdev_attr statistics/rx_bytes > /dev/null &&
-> +			"${@:2}" && pings_pass && flood_with_x && echo go
-> +	} | ip netns exec "$NIC_NS" bash -c "
-> +		sysctl -qw net.ipv4.tcp_rmem=3D'4096 100000000 100000000'
-> +		exec 3<> /dev/tcp/$PEER_V4/7
-> +		seq $1 | head -c $1 >&3 &
-> +		read && timeout $WAIT_TIMEOUT head -c $1 <&3"
+> +    loop {
+> +        if comm.is_plugin_ready()? {
+> +            dev_dbg!(dev, "vGPU plugin ready after {:?}\n", start.elapse=
+d());
+> +            return Ok(());
+> +        }
+> +        if start.elapsed() >=3D PLUGIN_READY_TIMEOUT {
+> +            return Err(ETIMEDOUT);
+> +        }
+> +        fsleep(Delta::from_millis(1));
+> +    }
 > +}
 
 [Severity: Low]
-Does read_after() leak the background "seq $1 | head -c $1 >&3 &" sender wh=
-en
-the left-hand side fails or timeout expires?
+Could wait_plugin_ready() use kernel::io::poll::read_poll_timeout() instead
+of open-coding the polling loop?
 
-If slowwait or another step on the left fails, the pipe closes without
-printing "go", read returns non-zero, and the non-interactive bash -c exits
-without killing its background job.  The orphaned sender keeps fd 3 and the
-peer's forked cat alive across subsequent tests, where it can inject stale
-TCP traffic once the driver recovers.
-
-Adding an EXIT trap inside the inner bash -c to kill the background job wou=
-ld
-prevent this leak.
-
-[ ... ]
-
-> +# This has to hold after each test
-> +finish()
-> +{
-> +	local reply
-> +
-> +	pings_pass
-> +	check_err $? "pings are lost"
-> +
-> +	echo "$NAME" >&"${CONN[1]}" &&
-> +		read -r -t "$WAIT_TIMEOUT" -u "${CONN[0]}" reply
-> +	[ "$reply" =3D "$NAME" ] ||
-> +		check_err 1 "the TCP connection is lost"
-
-[Severity: Medium]
-Can writing to "${CONN[1]}" directly from the main shell terminate the test
-script with SIGPIPE when the persistent TCP connection breaks?
-
-When the TCP connection is lost, socat exits and closes the read end of the
-coprocess pipe.  Because neither bpf_nic.sh nor net/lib.sh traps or ignores
-SIGPIPE, echo in the main shell dies with SIGPIPE instead of reaching
-check_err, bypassing "trap defer_scopes_cleanup EXIT" and leaving the PCI
-devices in leaked namespaces and bound to bpf_nic.
-
-Once bash reaps the exited coprocess, it also unsets CONN, so later finish()
-calls hit an ambiguous redirect error on >&"${CONN[1]}".  Checking
-[ -n "${CONN[1]}" ] and doing the write in a subshell (or ignoring SIGPIPE)
-would keep failures contained so check_err and EXIT cleanup still run.
-
-[ ... ]
-
-> +	# BUG_LEN + nr, less the headers
-> +	keep_pinging -s $((1200 + nr - 42))
-> +	if [[ $proof =3D rx_* ]]; then
-> +		counted "$proof" && ! logged ".* failed: .*"
-> +	elif [[ $proof =3D iommu_fault ]]; then
-> +		# In the words of VT-d or SMMUv3
-> +		slowwait "$WAIT_TIMEOUT" logged "(fault addr|.* iova:) .*"
-> +	else
-> +		slowwait "$WAIT_TIMEOUT" logged "$proof"
-> +	fi
-> +	check_err $? "the bug did not fire as it should"
-> +	for expect in "${@:4}"; do
-> +		"$expect"
-> +		check_err $? "not true with the bug: $expect"
-> +	done
-
-[ ... ]
-
-> +	bug 17 early_post rx_missed_errors    frames_change
-
-[Severity: Low]
-Does keep_pinging() race with read_after() during bug 17 (early_post)?
-
-bug() defers killing keep_pinging until finish(), so for nr=3D17 it keeps
-receiving 1217-byte ping replies every 20 ms (~60 KB/s) while frames_change=
-()
-calls read_after().  Because read_after() waits on interface-wide
-statistics/rx_bytes to detect the 100 KB TCP reply, concurrent ping traffic
-can satisfy the threshold early on slower or debug kernels, running
-flood_with_x() before the TCP reply is buffered and causing frames_change()
-to fail spuriously.
-
-In addition, 1217-byte ICMP replies exceed RX_COPYBREAK and carry 0x78 ('x')
-in iputils ping's default pattern, so they can overwrite lent buffers
-independently of flood_with_x().  Stopping keep_pinging before running the
-expect callbacks would avoid the race.
+read_poll_timeout() is already used elsewhere in nova-core and
+unconditionally calls might_sleep() before the first poll (so
+CONFIG_DEBUG_ATOMIC_SLEEP catches invalid contexts even on an immediate
+ready hit) as well as cpu_relax() between iterations.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207205900.4033=
-348-1-alexei.starovoitov@gmail.com?part=3D9
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D25
