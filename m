@@ -1,112 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701644;
-	b=qQ7vIzE71MAZ9dmc8//uOGNcEHossKDthAp2ctf2FiLjeRIqh8eXHu4KsAsWIIVNSPxK
-	 +JAh/q2h5dSPgEAt74vW/Bm2AN0s5oh9gLWd8f26zYayZdxa92/KzjPpBTTeZM2fMCzES
-	 f2xmendYT4KfYISOdbP2TMIqaWSJiU09Vyo91G/Zjfz/L8n6JZ2ZlDIefhkI5BpGGH5sG
-	 Sww7PSdJQmW/P8eohoRpPddbCW/scawToWsJQuIWaqss7ZwypqxZMvosyFGa6PeYOKdOV
-	 fCkt2iUFGNptHfx21B2PM/KWlfLWTiS0tjnJiM0j7glD/ftAJgWp4yfmU26nDwJynLA==
+	t=1796701911;
+	b=aujnv35vjKDNfMufPI6eQloY2alav4Lm7jRTU0Xa1mh55Yer2bhaB6W7hAnQZcjRGgir
+	 2PTvFDtwI51Y2wrjv4S/UzRIaOfX+QLj42nfPKbcrtpB7QTwkHjJZ6N0GwRwCdt6KwmYm
+	 IsCKzzISo81bQUJygvJLhY/qM2im79fD9/87qXOUfnniB127dq6CFDdquhw5+QZ3O6Jpr
+	 Vld3HJcb34oratst5bDhsrPgzKAiPlkC99s9c9qm2RYMy5z7A/SERRZDJrtjVx5vMkKJB
+	 n2FyvrE+lj7c6sq2jxCEle/+rgwIBafn/qeIHUbzllcXAsWMCseMa7PiU6IPATDBKiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701644;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=K0CTVAF0eNs3XJu5aF0IjWPsl5YY81hTmKAwEZ0hXDU=;
-	b=4UQLKi3yn8gyQn8SSu7wikfXft9HpMbZs4lXTBIsJzcrMfV3F0/DVm3/5YJCD0BIL2JP
-	 zRtdHYDH8cYf09q4OFcZXeX8VMEGL0+7Z97c4UUresz8e9r0NN25nU52cBDQKtbe/Y7KC
-	 aI2VfEmXrSF/6wJ6hY4cvDOpr5l2udPzo2TqbyKEHoqGq520wTFu0kVfmYJTUrdwvEW5R
-	 Wskuk+7bHSYAtnUUcwzZUZgzY5tHdK/4PjUjnzGTQH5kpq48Yp+T/yYBgUwpRXOws3M7p
-	 6LmCG/c35hnQ0j0YWdeukqy1AY9Fia5Ouvw+2Gw5/jWmABY7q8M1+akXRg+FokNM+gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701911;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=JY1S3HcRGKUSUWRr0Eku77OE6QDTQabWmvV/yNgRTvY=;
+	b=rF3bdxHz10m7c0J+AH4t5pV4ARKND8b1vdXGiiNElZ0kntaG20ubFL5XWzDCC1gv6ymh
+	 NDy03KFEAdRaXO34NYy8OpjORzhfQz0Dp3agRsV/1Ag+m4VCBJC2W9DF9QYqFnfs4mCq8
+	 /CcFy786x+iwIXsuoVwcLqwitDJxb1uHXCliaLtJjk9XXJQhGLs4icDynJ+N429PoccNO
+	 pesVA/Q02myAHR6Fk66WPMtNVSYwG9GxyBFK8ZkNlqckYxkWiUPX3N18zOFgWSWjBcmFx
+	 JKLdChiHpfdwUpcgN8K2ccwbWZhVMHU1pNvc85IVGoNOq0uikSb312OPXF0GglipqeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OmbbOFrE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SnnU2FxS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c5AYW5HE;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929D3606A31D
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 03:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 929D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C4A606A682;
+	Tue,  8 Dec 2026 03:51:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C4A606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OmbbOFrE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SnnU2FxS
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDNqh956213
-	for <linux-pci@vger.kernel.org>; Tue, 8 Dec 2026 03:47:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	K0CTVAF0eNs3XJu5aF0IjWPsl5YY81hTmKAwEZ0hXDU=; b=OmbbOFrEGQcB19N7
-	mQzcJt25/NUYDrRrwUROMn8O82yerD6z1bessthvGJrnykuhxA5bSfJjEdDldm1c
-	Cb9zpTvlUvQA+3+qNNiJVd1dPocHUk8Y9Zz62FVKjEiG7M93eAULsm12FOf1bkXx
-	gHJSWbL9ud6pkDbVSKgfh5FlxJYWfV3FZ3k+V6oUa5t0fuJFjpQMJdVqLd3zIfyt
-	vRlJLkKCcq75SY7W3znYFFnD/KDEB0rMNS9HHOvzmxBT2dDNE4YPgvP4zA1TCgub
-	qGGmW9ZcOWZguTTK0W/eVcholJJIxO5y8h3USVht+4DUnTvUOB1mPJtkY2CxEWkr
-	zE78bQ==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hcs6h8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Tue, 08 Dec 2026 03:47:22 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0651873abso37303495ad.2
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 19:47:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796701641; x=1797306441; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K0CTVAF0eNs3XJu5aF0IjWPsl5YY81hTmKAwEZ0hXDU=;
-        b=SnnU2FxSpqz6Ej+m+NFQ2Fa4A6m4NQhEdRKgPXeXkQKSR3TEFt/zR4l+7pSny4pIK+
-         O3paVblbuY5zkHZvrs7cvfBPhRV4k6bjBk4lwG9ld/mbUdrKRS58O6Icoke97bmZTl6a
-         K0GGgXOTiyFJG5qamOestDzarFQ1C/9G30SmRbRmyyDVipw0aMEE30/pjAP88eGVfly/
-         OyLvKzlfAHX5dxNhVws/GG3Sc8EUgPtC1KjgXTEL39vD/EA0Mzw029iyNk2E7hxQ5XqX
-         yNUk26SUAD8dOpgdP0jp495rS14hknZWwPjFoIJAF8KdJTxWp+uKugl15VH2MlAjO2c5
-         iIjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701641; x=1797306441;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K0CTVAF0eNs3XJu5aF0IjWPsl5YY81hTmKAwEZ0hXDU=;
-        b=eFMI8EJh+TUXQSdcUyGG0Q+UVY7KStEQ2LNbRRWKq0n66vLvUoufG/yOk0RWwV6wl3
-         6A7teco12NTQ16LBQ5iPKq6YEAqldgtRL1ZYxBOOORGb0nXJ/G3B/JeZLORmLTRlAIVS
-         pyKrn6wQFfIviPnHUjE2Y1glEsK0bIpurF3PomfERNG+NcUaGLhcRw+jkoxwlYpjbw6R
-         BA5akkoLHnSyTR5CBZk97gVsMDz9ijmCMtSvWss/vwIHYVqlbGSDjCF54mVKRagSV7w6
-         ryw6Toqud154AA3oJb47Kpa3xCW0k5xI0hwfToPrx3X5D/95PFWwP4ZKQaxhRgMQzAn9
-         p4Sw==
-X-Forwarded-Encrypted: i=1; AL+hErFeobxzZsNbIW1dp3Cj1UOMaxMgtRiHSJiYBqSxQxDYlUoe0xw8IBVVirrYs2sSeZSGJ0hxcDeAURw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrQ6wQRPw6nirgYSIjUBtwvsbC2YNPSoylDVsv04plZHTWM/b8
-	2FICyaB+G397yXZhjnoi16uexRgXV57+l2ad8v1GEv6GNcdl9JQR5S3cPorL+sdhb7qIOK3oLLF
-	g5+oU4FRNK/PEwjn5HmqxPflKlPNJGw69ZY78V79ALyiJYPvJNlwZqOxNcBg3T2g=
-X-Gm-Gg: AZFdTZchExxc0hBHm5qdfv3SFj2Vj0haFHkPjwObwQXWdSl4oP4yIHXKe5MI1dBXT2O
-	WqPmdNf0BQqdTEeDWqlpFQFEf9LOCNjmr3Pj7eHKV5evc3YoqHKmM7ssFck/tJVOkK2tCyqBvFS
-	2iWqxfj0QMhK4LywtOXilr1g9x+CCIHBFTDQk8Yjrr7GLKQXfJ9NE+RbzFwOGxnh5fvNCVJ0kTk
-	bSGS/0HIYPoIq43GLmdEllYH96HqpFlUAYCCc8kNR0LINBfUpe4P9KtdQztwbba1UzCVVTzjwxI
-	w3MIR7t23C3pYs4gpVwqHxQ0uKTN5hkWffpsX0jyzQa9kNb+4tudaCxzCAXamk0ouu0O09BZBPM
-	AZW1sU20jQbVjlT87VPrYZeYN/RKp9T16ZsBs3eZObAqkUl0cVHJMb2QimZF+ArnIbgKl9JocLk
-	0xdGR3
-X-Received: by 2002:a17:902:ec8f:b0:2f0:313b:3f99 with SMTP id d9443c01a7336-2f1ba1583dcmr117151325ad.46.1796701641461;
-        Mon, 07 Dec 2026 19:47:21 -0800 (PST)
-X-Received: by 2002:a17:902:ec8f:b0:2f0:313b:3f99 with SMTP id d9443c01a7336-2f1ba1583dcmr117150935ad.46.1796701640962;
-        Mon, 07 Dec 2026 19:47:20 -0800 (PST)
-Received: from hu-jkona-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm58800275ad.46.2026.12.07.19.47.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:47:20 -0800 (PST)
-From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 09:16:00 +0530
-Subject: [PATCH v2 9/9] PCI: qcom: Keep GDSC enabled during non-D3cold
- suspend
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c5AYW5HE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=JY
+	1S3HcRGKUSUWRr0Eku77OE6QDTQabWmvV/yNgRTvY=; b=c5AYW5HEvULSKGszsR
+	UFa7Tu9Q0f8nMv1Bf97Egl3CGGwXiJ/5Tj2pFy5Ri7BdiQGGbsDNWpAVu5bWgUd8
+	sXa2RZLYzchdU+YhVbkncwx9KmDke54MaWk6jsx6vw0nWRbOYO13HtjlEKxJhlZq
+	f3aVWJdcVMJ95fo29xA5lGtz4=
+Received: from SYPC (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCnB4WzfhdrgbdVKg--.34383S8;
+	Tue, 08 Dec 2026 11:51:19 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: linux-pci@vger.kernel.org
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	x86@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 06/13] x86/PCI: Keep E820 clipping within resource_size_t
+Date: Tue,  8 Dec 2026 11:50:47 +0800
+Message-ID: <20261208035054.2801415-7-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208035054.2801415-1-hsyysy@163.com>
+References: <20261208035054.2801415-1-hsyysy@163.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -116,104 +69,224 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-usb-pcie-gdsc-suspend-v2-9-9d9ef2e48434@oss.qualcomm.com>
-References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
-In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-        Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-pci@vger.kernel.org,
-        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>
-X-Mailer: b4 0.14.2
-X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b177dca cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=qWrkvF7FP1bAQ4F7tlgA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-ORIG-GUID: Q-bJNEitulDGUHg6UuyoR1B7gVXecIap
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfX2ICPjlliZKB5
- GgI+CMLcbxctKh6UxCWp8Dqdw3mGcYjzC3oO01/EfyT1IL3tlRpDKNbeDtDXWO6/vNf0S3WfHgJ
- 9Ddas4Bcsd3C+YAfYgxEYNWBYUun5Pjj+jPUQdhtABVOc+hcZldvtaEwLFi4LktR97xZCSpO9Qh
- gkvWkKiXAdeckjWmOIsQnoi0fIsWHocErlt0dKAEf10y6QolBg7aSBD2eYy901srftuEMvawZfI
- 8tEi3C+47B3sE+aoCgi4YGvcZvPTpNfVnHzTUaYPELEYeOdduxLdKojY2Us4zVTpTw7P/ibDE9Q
- XrltuLPYqGlTwlODUKIlKobBlDP9IGE35JuR0MguooAfpdgoSJFJ4u5QCl76tXJUy07mq9IUf/g
- BK/qgY5jQU3of+tvpbFWuKhtv/lBNlq+QPaS1sPu9Arpp9Nv6q0UdSW6OfDacyKuyajJXlHooGx
- wlrAWfblwHXhvkJh+GA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfXz+VI+6/5Y8eV
- XAWrj22b+k/E7U6tc1CxQoAE9KHad1OoYgOterUPhWZeW4xPNsvJpU7nYn79Nsexb75sIqWPG+/
- sOpr+dN+XALpAGsYdLMPHi3FsVM0L7Y=
-X-Proofpoint-GUID: Q-bJNEitulDGUHg6UuyoR1B7gVXecIap
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080014
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgCnB4WzfhdrgbdVKg--.34383S8
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WFyUGry8Aw1rur45Xw43KFg_yoW3XF4rpa
+	1xCw4rGr4Fgr1DXrsxAF1DZa1fuF409w43ta43K3s3Za1aqry2qF1UJa4j9FyrJ34DKF1j
+	yFn0y3W7CFyDJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ul9aPUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7RhuomsXfrjNGwAA3V
 
-From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+On 32-bit non-PAE, resource_size_t is 32 bits while E820 entries are
+u64.  remove_e820_regions() passes a >4GB E820 start/end to
+resource_clip(), truncating it and potentially clipping a low address.
 
-The PCIe controller powers down the link during D3cold suspend but the
-GDSC is required to be kept ON for non-D3 cold usecases.
+Add e820__range_clip_resource_size_t() to skip entries entirely above
+resource_size_t and clamp an entry that straddles 4GB.  Use it in both
+remove_e820_regions() and pcibios_next_reserved() so the old allocator
+clipping and the new splitter share the same range handling.
 
-Set the GDSC hwmode to true for non-D3cold suspend paths to keep the
-GDSC ON during suspend since the link remains operational and the
-controller resources are still required and set it to false for the D3cold
-link shutdown sequence to disable the GDSC.
+Also handle the case where the clamped entry covers the whole candidate
+range.  resource_clip() would compute end + 1 and wrap the start back to
+0.  Make resource_clip() and arch_remove_reservations() report whether
+any space remains, and have __find_resource_space() skip an empty
+candidate without moving full_avail.start.  This avoids both the wrap
+and moving the search cursor backwards for reallocate_resource().
 
-Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Reviewed-by: Ulf Hansson <ulfh@kernel.org>
-Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- drivers/pci/controller/dwc/pcie-qcom.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/x86/include/asm/e820/api.h | 20 +++++++++++++++
+ arch/x86/kernel/resource.c      | 43 ++++++++++++++++++++++++---------
+ arch/x86/pci/mmconfig-shared.c  | 10 +++++---
+ include/linux/ioport.h          |  2 +-
+ kernel/resource.c               |  6 +++--
+ 5 files changed, 63 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-index a890acd3ddb19cca47d2233d5be24db7adf69572..8fba93c91ba6559a9a6c80a8adada749c23730d4 100644
---- a/drivers/pci/controller/dwc/pcie-qcom.c
-+++ b/drivers/pci/controller/dwc/pcie-qcom.c
-@@ -26,6 +26,7 @@
- #include <linux/pci.h>
- #include <linux/pci-ecam.h>
- #include <linux/pci-pwrctrl.h>
-+#include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
- #include <linux/pm_runtime.h>
- #include <linux/platform_device.h>
-@@ -2527,7 +2528,12 @@ static int qcom_pcie_suspend_noirq(struct device *dev)
+diff --git a/arch/x86/include/asm/e820/api.h b/arch/x86/include/asm/e820/api.h
+index bbe0c8de9..612d63a29 100644
+--- a/arch/x86/include/asm/e820/api.h
++++ b/arch/x86/include/asm/e820/api.h
+@@ -10,6 +10,26 @@ extern struct e820_table *e820_table_firmware;
  
- 		if (pcie->use_pm_opp)
- 			dev_pm_opp_set_opp(pcie->pci->dev, NULL);
+ extern unsigned long pci_mem_start;
+ 
++/*
++ * Clamp an E820 entry to resource_size_t.  Return false if the entry is
++ * empty or entirely above the range resource_size_t can represent.
++ */
++static inline bool e820__range_clip_resource_size_t(const struct e820_entry *entry,
++						    u64 *start, u64 *end)
++{
++	u64 s = entry->addr;
++	u64 e = entry->addr + entry->size - 1;
 +
-+		dev_pm_genpd_set_hwmode(dev, false);
- 	} else {
-+		/* Keep the GDSC ON in non-D3 cold usecase. */
-+		dev_pm_genpd_set_hwmode(dev, true);
++	if (!entry->size || s > (u64)(resource_size_t)-1)
++		return false;
++	if (e > (u64)(resource_size_t)-1)
++		e = (resource_size_t)-1;
 +
- 		/*
- 		 * Set minimum bandwidth required to keep data path
- 		 * functional during suspend.
-
++	*start = s;
++	*end = e;
++	return true;
++}
++
+ extern bool e820__mapped_raw_any(u64 start, u64 end, enum e820_type type);
+ extern bool e820__mapped_any(u64 start, u64 end, enum e820_type type);
+ extern bool e820__mapped_all(u64 start, u64 end, enum e820_type type);
+diff --git a/arch/x86/kernel/resource.c b/arch/x86/kernel/resource.c
+index 44d4b2c53..fdedb5383 100644
+--- a/arch/x86/kernel/resource.c
++++ b/arch/x86/kernel/resource.c
+@@ -4,13 +4,22 @@
+ #include <asm/e820/api.h>
+ #include <asm/pci_x86.h>
+ 
+-static void resource_clip(struct resource *res, resource_size_t start,
++static bool resource_clip(struct resource *res, resource_size_t start,
+ 			  resource_size_t end)
+ {
+ 	resource_size_t low = 0, high = 0;
+ 
+ 	if (res->end < start || res->start > end)
+-		return;		/* no conflict */
++		return true;	/* no conflict */
++
++	/*
++	 * If the whole candidate is reserved, leave it untouched and tell
++	 * the caller there is no space left.  Computing end + 1 below
++	 * would wrap to 0 when an E820 end was clamped to resource_size_t
++	 * max on 32-bit non-PAE.
++	 */
++	if (res->start >= start && res->end <= end)
++		return false;
+ 
+ 	if (res->start < start)
+ 		low = start - res->start;
+@@ -23,9 +32,11 @@ static void resource_clip(struct resource *res, resource_size_t start,
+ 		res->end = start - 1;
+ 	else
+ 		res->start = end + 1;
++
++	return true;
+ }
+ 
+-static void remove_e820_regions(struct resource *avail)
++static bool remove_e820_regions(struct resource *avail)
+ {
+ 	int i;
+ 	struct e820_entry *entry;
+@@ -33,14 +44,19 @@ static void remove_e820_regions(struct resource *avail)
+ 	struct resource orig = *avail;
+ 
+ 	if (!pci_use_e820)
+-		return;
++		return true;
+ 
+ 	for (i = 0; i < e820_table->nr_entries; i++) {
+ 		entry = &e820_table->entries[i];
+-		e820_start = entry->addr;
+-		e820_end = entry->addr + entry->size - 1;
++		if (!e820__range_clip_resource_size_t(entry, &e820_start,
++						      &e820_end))
++			continue;
+ 
+-		resource_clip(avail, e820_start, e820_end);
++		if (!resource_clip(avail, e820_start, e820_end)) {
++			pr_info("resource: avoiding allocation from e820 entry [mem %#010Lx-%#010Lx]\n",
++				e820_start, e820_end);
++			return false;
++		}
+ 		if (orig.start != avail->start || orig.end != avail->end) {
+ 			pr_info("resource: avoiding allocation from e820 entry [mem %#010Lx-%#010Lx]\n",
+ 				e820_start, e820_end);
+@@ -55,9 +71,11 @@ static void remove_e820_regions(struct resource *avail)
+ 			orig = *avail;
+ 		}
+ 	}
++
++	return true;
+ }
+ 
+-void arch_remove_reservations(struct resource *avail)
++bool arch_remove_reservations(struct resource *avail)
+ {
+ 	/*
+ 	 * Trim out BIOS area (high 2MB) and E820 regions. We do not remove
+@@ -65,8 +83,11 @@ void arch_remove_reservations(struct resource *avail)
+ 	 * cards requiring a memory range.
+ 	 */
+ 	if (avail->flags & IORESOURCE_MEM) {
+-		resource_clip(avail, BIOS_ROM_BASE, BIOS_ROM_END);
+-
+-		remove_e820_regions(avail);
++		if (!resource_clip(avail, BIOS_ROM_BASE, BIOS_ROM_END))
++			return false;
++		if (!remove_e820_regions(avail))
++			return false;
+ 	}
++
++	return true;
+ }
+diff --git a/arch/x86/pci/mmconfig-shared.c b/arch/x86/pci/mmconfig-shared.c
+index 0f797345b..c76564a06 100644
+--- a/arch/x86/pci/mmconfig-shared.c
++++ b/arch/x86/pci/mmconfig-shared.c
+@@ -898,11 +898,13 @@ static bool pcibios_next_reserved(u64 start, u64 max, u64 *res_start,
+ 		for (i = 0; i < e820_table->nr_entries; i++) {
+ 			struct e820_entry *entry = &e820_table->entries[i];
+ 
+-			if (!entry->size)
++			if (!e820__range_clip_resource_size_t(entry, &s, &e))
+ 				continue;
+-			s = entry->addr;
+-			e = entry->addr + entry->size - 1;
+-			if (e < start || s > max)
++			if (s > max)
++				continue;
++			if (e > max)
++				e = max;
++			if (e < start)
+ 				continue;
+ 			if (!found || s < *res_start) {
+ 				*res_start = s;
+diff --git a/include/linux/ioport.h b/include/linux/ioport.h
+index f7930b3df..337bfd050 100644
+--- a/include/linux/ioport.h
++++ b/include/linux/ioport.h
+@@ -252,7 +252,7 @@ extern struct resource *insert_resource_conflict(struct resource *parent, struct
+ extern int insert_resource(struct resource *parent, struct resource *new);
+ extern void insert_resource_expand_to_fit(struct resource *root, struct resource *new);
+ extern int remove_resource(struct resource *old);
+-extern void arch_remove_reservations(struct resource *avail);
++bool arch_remove_reservations(struct resource *avail);
+ extern int allocate_resource(struct resource *root, struct resource *new,
+ 			     resource_size_t size, resource_size_t min,
+ 			     resource_size_t max, resource_size_t align,
+diff --git a/kernel/resource.c b/kernel/resource.c
+index 0c315c917..3c987791c 100644
+--- a/kernel/resource.c
++++ b/kernel/resource.c
+@@ -705,8 +705,9 @@ int region_intersects_soft_reserve(resource_size_t start, size_t size)
+ }
+ EXPORT_SYMBOL_GPL(region_intersects_soft_reserve);
+ 
+-void __weak arch_remove_reservations(struct resource *avail)
++bool __weak arch_remove_reservations(struct resource *avail)
+ {
++	return true;
+ }
+ 
+ static void resource_clip(struct resource *res, resource_size_t min,
+@@ -749,7 +750,8 @@ static int __find_resource_space(struct resource *root, struct resource *old,
+ 			goto next;
+ 
+ 		resource_clip(&full_avail, constraint->min, constraint->max);
+-		arch_remove_reservations(&full_avail);
++		if (!arch_remove_reservations(&full_avail))
++			goto next;
+ 
+ 		/* Check for overflow after ALIGN() */
+ 		avail.start = ALIGN(full_avail.start, constraint->align);
 -- 
 2.56.1
 
