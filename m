@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706479;
-	b=dd+aJVVEYZ3cC9/9B2B5Fj59bzSLjzDjx5tWa+We1/8YAbI61fUDs5JtmtQTkmu3376j
-	 Cif8AJgnNoLrQXs8xRcRg/5iyJ2YCIQG+JtfijGI8uuRU41zXbG0+qaiJ50SKfvJUfiXU
-	 bD/B5kjdpV3tlUnV0Nv7v/9LJFgQR47s4YkVGmmF3/nYK+ggHzxQvO0FFeei6Apslvyen
-	 JK0eRXZvWwetjvUNTjVqV+yjmjd3KqGiRz9wnS2ESaHdw8sdhjKiGzVnzJMGch7qx4YSZ
-	 4je2tWnZQD96ZxWn2RojBlEdoveptwqhS+3+H5JJF5lEnhCG4yJ/ZMxfOzC2d+YnCnA==
+	t=1796706474;
+	b=U7RvT3japn13c76TTgUNmXMaTDe5nZSB07oRRSeks2vz+5L2637mZv4lXdkPTbIQSzrg
+	 krA+h43IYx4pgb5uVhGD1MwDFvOjN7qB2V+JEci0kPqIsdiExeg4nZkuaEVauOsH6Eog5
+	 sxTsYi2ZnCedC5F1k2PYEI7i7SpO/VMOvL8ZCqkTt+23Gy4T+8OajxbHa46wOhrtcSh8Q
+	 cSlXjGn2AmFUiAq4Xx8mFZq+sxh99J1f9wf+WPXpXEvc+8j9TgGFsHQMPt4GvrWCD8K3D
+	 n3+FufaGmVW9fFS+13SLsZc+ccj2Y3mrjkvLEQuF2NEU2AsGqTbe+SNGQSbLRFzTUOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706479;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vpufx4xJCSXBFV1tWEZ1H5h5MbQO0zXCE6xcYbwJ5nc=;
-	b=Y91xfEamG4uH3Lmj9zG+N5rrhO5QBzkRM0pzro8h205KLUk1k7LR6vRJDllwbl7Tp/at
-	 keZxXFkOxJMd2RePjRHkkqDWkzNkpu4QNzPqnkf+Wl9JZjxQ/cg4FeJZ3bhsN+J16OVYX
-	 vTa8RbGrznP+cSgpkvQG9RiEd2ZafE6YuHg+05xMIDzqa9tBCAUUSZ1Sazv0NydxNm0WW
-	 00OP7mfh8SRT7o70PfEtLv0XsmrghKnsncqhSbAd5I4CnsDWzP/0NNAplbt6IoigcwkdQ
-	 MLMnTQsrElKMQvUovJWMNwGLDzNxa/epk3J0QHQssjQ7mVz9hhDsdp1q/hiR99ETkiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706474;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=r9I9U8O9jtJlAilOHmtrVral/QnGoBxuPbP12roPULc=;
+	b=Z0dKLEyJPBvnBdm3FkQ6BAPzAU4nNtYwBcrF41CCllVJrMhvH6X6OXpgVUnJAWL0rZiL
+	 7hH3W7Tv+urq6hhceUyZAyjpDOf30m6ZKp+l8DL3XDjrj5Yn3r07r9TV8ZsaoP10+02Nm
+	 nzYhVYFK20vxmQedF+2RcCqm6J+amAWDGtSXfj5dP0Bos2OGYLVr8Maew06AGSGBD0r79
+	 lgSYhvEYbbrRHSls9DpYBIrC3eS170eFfzDvNe+ywbySgfZPeC1Sof7RWFIyWL3epY3Sn
+	 ginrZianRNxGOg1Ax4PR4ZUfTF3mKjiAMLt4x5CtT/A8FgIKKWbsEvFDCZ5ibmzAIJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUYij2zk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cC0LzbrU;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537EB606A31D
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 05:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BAE606A32D;
+	Tue,  8 Dec 2026 05:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3BAE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUYij2zk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA451F00936;
-	Tue,  8 Dec 2026 05:07:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796706478;
-	bh=vpufx4xJCSXBFV1tWEZ1H5h5MbQO0zXCE6xcYbwJ5nc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=PUYij2zkKV3At2JZpRhPMDAf9gr2XSdXD0WditKHw94m8UfGL+jBOSe5vbi8oqrL8
-	 PELcXLGYlrdURqpl/88wm4m6vSanNt6+7XYpDuAIlhbqvWsGAGp1DEvTnmItZRN2iG
-	 DrHNEWv4yrjPuGlbnVlx82cc7Ac48fEUg6ZiGQVR48cUp4w6Kc9XDCFBU4h9mUa7t2
-	 dSkEgeOuGA863Oj8o/k2QTHecasOVuo0rwaok9nT+ueIkkoia2ngyFW1NGntb00nHw
-	 16dc4AZl5fcV9owiPJaHGe9jdaViEqqIugbQhLRJdns3fdPOwb/xAsSIJKvtg8ZNMN
-	 FUujDTvvbDZjQ==
-Message-ID: <sashiko-outbox-255776@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 04/13] PCI: Add pcibios_request_resource() hook
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yang Siyuan" <hsyysy@163.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261208035054.2801415-5-hsyysy@163.com>
-References: <20261208035054.2801415-1-hsyysy@163.com>
- <20261208035054.2801415-5-hsyysy@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cC0LzbrU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796706474; x=1828242474;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=r9I9U8O9jtJlAilOHmtrVral/QnGoBxuPbP12roPULc=;
+  b=cC0LzbrUUVcmiNhus60QYiU/4f6oJ7qToc5PUNw5UH9Oi2w8u86MkUlf
+   Q4XHD/UN1uzstSTH2WrqDYMiX1zepKXaK6DMWXOQ7yB3SsXHuUzamm8nt
+   kKKMIs9GehJhIn+IRxYuwtI0BELCO0MPXalFPiy4CdC6UUPc/HSmMicMo
+   hpH4+PpmW7iNzyQAbSMNKaH3SfinRj7hdZxMmKCiH07iTuqkNsZZ1DKqn
+   AN6RD0JjOWs/7pYTJPlC81+rz1acaCM3qlPRxB8hwWOBzWAbWxeoygBpc
+   Jj5q4to22mdBF9o9vpZpVHtqGL/d52uvo4jg5VEtpkVgrMlU86f0hma9q
+   Q==;
+X-CSE-ConnectionGUID: GxmAA6TJT3KbIjKbhpTHyQ==
+X-CSE-MsgGUID: mkO9jf9MQ86yusXFxQd8Bg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5562240"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5562240"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 21:07:53 -0800
+X-CSE-ConnectionGUID: rI2zR4ePQlG+WL0qbHAekA==
+X-CSE-MsgGUID: eg5pc26ITBa5VGmaVgYKSA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15186863"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 21:07:49 -0800
+Message-ID: <da1c8988-052f-4ab1-91cd-6e466114dec5@intel.com>
+Date: Tue, 8 Dec 2026 13:07:46 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,69 +72,58 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 05:07:58 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
+ guest-host talk
+To: Xu Yilun <yilun.xu@linux.intel.com>, "Tian, Kevin" <kevin.tian@intel.com>
+Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "Yao, Jiewen" <jiewen.yao@intel.com>,
+ "Reshetova, Elena" <elena.reshetova@intel.com>,
+ "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
+ "Xu, Yilun" <yilun.xu@intel.com>, "pbonzini@redhat.com"
+ <pbonzini@redhat.com>, "jgg@nvidia.com" <jgg@nvidia.com>,
+ "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+ "Fang, Peter" <peter.fang@intel.com>,
+ "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "Gao, Chao"
+ <chao.gao@intel.com>, "linux-pci@vger.kernel.org"
+ <linux-pci@vger.kernel.org>, "aik@amd.com" <aik@amd.com>,
+ "x86@kernel.org" <x86@kernel.org>
+References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
+ <ac8a2fc285baeff816d2bd72aa4eeb84e6103a54.camel@intel.com>
+ <CO1PR11MB4835925ACBDA84AE646D0F068C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <axeC/dosR0vBUjXR@yilunxu-OptiPlex-7050>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <axeC/dosR0vBUjXR@yilunxu-OptiPlex-7050>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI: assign_fixed_resource_on_bus() bypasses
-  pcibios_request_resource()
---
+On 12/8/2026 12:09 PM, Xu Yilun wrote:
+>>>> Some ideas:
+>>>> ==========
+>>>> - Option 1:
+>>>>
+>>>>  - An lightweight virtio-mmio like device, enumerated by ACPI or Device tree.
+>>>>    It supports all "guest requests" that GHCI/GHCB now has: Each vCPU can
+>>>> issue
+>>>>    guest requests in parallel via its shared page.
+>>>>  - Concerns:
+>>>>    - The definition of the device is vague, the architectures decides which
+>>>>      requests go through it. No clear definition.
+>>>>    - To mimic the nature of vmcalls which executes on per vCPU basis. A
+>>>>      device should have per vCPU interfaces, seems weird.
+>> is there an example that a vcpu-scoped request wouldn't want KVM to handle
+>> explicitly?
+> I think KVM_CAP_X86_USER_SPACE_MSR.
 
-commit a2efcb4398d7bb61d298a7c60d6fb359e94e2e23
-Author: Yang Siyuan <hsyysy@163.com>
+I think you want to say KVM_X86_SET_MSR_FILTER, with which the userspace can
+filter the guest access to MSRs to cause the exit to userspace for handling
+instead of being handled in KVM.
 
-PCI: Add pcibios_request_resource() hook
+But I don't think it's a good example. This userspace exit is explicitly
+opted-in by userspace, so it's conditional and special.
 
-This commit adds the weak pcibios_request_resource() hook and uses it in
-pci_claim_resource() and pci_revert_fw_address() so architectures can
-serialize reserved-aperture checks with resource insertion.
-
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index 376f09630a4ab..51fe5eeaa151b 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-
-[ ... ]
-
-> @@ -200,12 +206,21 @@ resource_size_t __weak pcibios_retrieve_fw_addr(str=
-uct pci_dev *dev, int idx)
->  	return 0;
->  }
-> =20
-> +int __weak pcibios_request_resource(int resno, struct resource *root,
-> +				    struct resource *res,
-> +				    struct resource **conflict)
-> +{
-> +	*conflict =3D request_resource_conflict(root, res);
-> +	return *conflict ? -EBUSY : 0;
-> +}
-
-[Severity: Medium]
-Should assign_fixed_resource_on_bus() in drivers/pci/setup-bus.c also use
-pcibios_request_resource()?  Right now it calls request_resource() directly
-for IORESOURCE_PCI_FIXED resources, bypassing both the reserved-aperture
-check and the architecture's serialization lock.
-
-On x86 boot, if an IORESOURCE_PCI_FIXED MMIO BAR overlaps an uninserted ECAM
-aperture, pcibios_allocate_dev_resources() -> pci_claim_resource() rejects
-it, sets IORESOURCE_UNSET, and preserves r->start and r->end with r->parent
-left NULL.
-
-Before late_initcall(pci_mmcfg_late_insert_resources) runs,
-fs_initcall(pcibios_assign_resources) calls pdev_assign_fixed_resources() ->
-assign_fixed_resource_on_bus().  Because pdev_assign_fixed_resources() does
-not check IORESOURCE_UNSET, it calls request_resource() and claims the
-rejected BAR into iomem_resource anyway.
-
-On hotplug and rescan paths, the same bypass lets fixed MMIO BARs be claimed
-without holding the architecture's serialization lock, allowing accesses ov=
-er
-a reserved aperture such as ECAM.
-
-Passing the resource index from pdev_assign_fixed_resources() to
-assign_fixed_resource_on_bus() and calling pcibios_request_resource() there
-would close both gaps.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208035054.2801=
-415-1-hsyysy@163.com?part=3D4
+I think what Kevin wanted is an example of a vcpu-scoped request that is
+essentially not cared by KVM at all.
