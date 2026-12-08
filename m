@@ -1,103 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796727183;
-	b=nvehPbRLyR4f0WpwQeIIUjhMOkBmOTetPSPicZHuKo5B6WT9akpl88cEh1QQqHhOPBlf
-	 dbyPqTBJyUMifvT61x2kvpD9UcA4ip/ZeBZJUV+xSEhH/C3rMGSzNUW2L4lT6zjRYyzN3
-	 YSdv5bnSBHxujSKhbOVKXejGOEgz2vbgIjsYy5pA8gOUbQeSLcdPIE5+3LJ4+yMYHYWTL
-	 SY3MqoS0apZx+Dhk5TiX6L+di00CLE7SOhieXNiW2WGJD/gMqlrDDIyqxfWznY/vuFXKS
-	 7OkpUQxIo+OJa/HIUIIfjo4wGyeJbHLbMJU68Pgvh/42sFQ/ySqZ0v0y/Rstwj6kcuA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796727183;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Y6F204cyIve2ZaV5TzfZE0BVQUG4BtOwNwaaEJgUzOY=;
-	b=lX8a3jwdTzhMKyOW/E3ttfPZyGubnGfZS1v/oF3bkHHX3zbH2pYk7P6FXuECQj6BXHrT
-	 8UL1UsDXtxxZCfTuixZA7+DjInZKNOTJRQE6J3oYUVgAvJw7zt2oZLDjngtRJrbadd85a
-	 GHsXbWD8atkcT9GWJRjbvHOrlCsjbwXZH9ydwCz7+8D8Kbw/ek9w396gt6BGCX5zCA+gy
-	 D/QiywTyXE5iYcy3wQKfJjyFhjv7abVERWKXEof60jLKp2qk7/jKAeo4mxSnZV8sugSj7
-	 jjFdjirnFIosUhkS6VlKuMK2O74qBIZng1+rYkQoAwHPfmtrJ9XkWrtL56Hv7b0OUgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImQUvikk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796727518;
+	b=ObHuXVhjNR9yO4oBlhAayxHNl/XPerk5GQmytF9n8RBXbYJh4ZdnX8ipY+9wUZ//FNZH
+	 /P8TSFLQYWJedVVqSQAJOq1OkWvL+TWgLnRbgSwkYOJ2FN40bEHKOywLvqeoLME3Q/5Pe
+	 IepHwg4xJic6ry/c7tdSsAXVLhA1pE7oCEfT9rrFsY39auh7J1pZ4YwtOvrJfPmZKpNuJ
+	 HuMowINNUG8nRplUlWZaW4fZ3IpFA+uCkZZ1E8mVIiTeQJsivesXb583RZEDRMP1DKfJv
+	 9HrF2zOE/Zu9Qn/+X0x+oEnTY281fUK5WgELI0WJd12QP+F82HFNpw4VfEavlI/SoZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796727518;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BINqbohSRmvFXw9R10STpPZXSHqh6gaeq7V1idW8bnk=;
+	b=LvTjy9wVs1IB5BdJ5jKZJMXHuHPYuHsh7UoVjnf7hhFQXrb9KpGaPZvfz7TfBaY0EVK5
+	 RoVURi8v4ji7iM+M8WneYlmTLpGDa7t8Y/Eq8TE3tXEzV2Y+kvMT3dPbA2rvgnzvzATne
+	 Rc8spxA5uqjr9yKvETBejadmjQhhVGD2RWoY0QK9/ioqaER2JH3qNE3qG3+HxSGlKhjUz
+	 87yHnXevwMLxAyaAM/bRHTl3UNz1KARWiMoskqSIFJKUb7Y3mFNcX5eNzDexXvJzUT9ZT
+	 ABn3tqZcv0xfkqU4YLucIY924Qslvo9pTSIV2UIVCgq3Q29J0cCUX8hfT+HqddAjBNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CA4606A31D
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 10:53:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CA4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImQUvikk
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b01d6c2194so3024471fa.3
-        for <linux-pci@vger.kernel.org>; Tue, 08 Dec 2026 02:53:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796727182; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hioxGe7Bx56c7EWx27xUOscKnBxJjCfgYNDX69owJkgpx8EYR6lBpwfh9aTur7WBgZ
-         cjOLrc9FIBCe2FjGToLzJmKIAujtSkBIavCdGkwH6D2I1lulSdCzOakDP6DWp5DJWqrl
-         HtXVD56bYM5DjaVV6wJ5+PZkQ0cleWaKexnx+/2bSc5z6ZvmOQ/u0phUnFEV1MDQ1iOr
-         xLmQkIKCDw570jcJShvGp0G3Yreb5aHZaXeanZIu16oHEgl6yjeIDU2eKz3YozpHKBUf
-         kHlz5xwRm9kBdPUAGnlF/Af3L+kxHM79Q6g4ftB2MzkXYeF1p8GPtdlSBFyb3sdQ/Vok
-         0mRw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Y6F204cyIve2ZaV5TzfZE0BVQUG4BtOwNwaaEJgUzOY=;
-        fh=NtCcn9azcAI/i8dTUixbpO0W7n9XZktSTsbKw8e2F60=;
-        b=TsNWXL4c6HeerK0ZHXTi5LBmZz6gcmiRfQpZLXXK8RXTNXHNkP6WPixRV/NjJAXEie
-         7T/c6K1XH+WMOH5cqgvHNDZBmdwKVwo2VAhY4wXdCjJ9182qUYPHvnsQAvOYoPh0KKIY
-         ccama4NQ3BnK4KkvYU9uG6oBNOuiVZXz81+VogDfTNLzR9GwkThtX3FzeT2meD3YnNL6
-         Xr3Dc93gA4BE1eH/eaDu8pjxBI1Xy7Svj9Ff4KBW45YRiZHM6fYSfr23hzHYnjrt09AN
-         KrqVkMqajF5SCzllY20OlJUnWD/cQJMmVU3gwnDbalybpt2Xyta12QU7WX9YQbzQJlaP
-         a04Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796727182; x=1797331982; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Y6F204cyIve2ZaV5TzfZE0BVQUG4BtOwNwaaEJgUzOY=;
-        b=ImQUvikkGwEOMwuXrxdovJN5XOKAtR9SPUo5K9FMA/uxdpYXj6IQzyM6wCMXSkN4v8
-         bq8i6AQIM4/YOwXV13YN3kKlnezer0TVgiD4jfH0Z0IUHYjevUn9HdqO5xi2/14vrLQu
-         OibLD8GLUuT0Q0zjpFYCa+tjko0+T5NsGGuc2W8+MkLtYriGfi7sDBOMM5eATHZzqC+B
-         CRcOAzqqreMwicw7IdFs3mcoBwtfBkYHfmtroKhtEBcTZ4/1G5IsvbgxQiEnCZZl6+9W
-         RmMOwEWyXu3Q6UUEbaM5ZwevfZ5WRcnIf2tx5IXZGCDMCrCg4qutBoaoubWNdJlMGIhR
-         RIzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796727182; x=1797331982;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y6F204cyIve2ZaV5TzfZE0BVQUG4BtOwNwaaEJgUzOY=;
-        b=Cm1iMgWopKuZ29NCdB8gFAiXOV4Z0slT2Fr8mEjtGh8oYw+AMSOFGC+UwjTmJc7W5U
-         XM893p3zcBIT87hME1VNorgDKcnrlEA7vIOPXglmcgvWpgKVGgwQGahSwU2twyrVVrR/
-         sM0w4IC0/XfO0yhi1eToCVVqiDq+er+K/4CUKZJT28H+eTpWSzaw5roV+K93nj7VSTqI
-         l0fIkUJGkkJ1E+43hMIgCqGbNeu8tESadaPGHbxdRDq/xkZ09wWzhWtTy5t40C8v5sYE
-         GexFGE1FX5RQHzna/aMyif8yo9FL+Afc/r20iZ3qn/jf6d5wJLJkzN36SBrBuU0FjNRC
-         A7MQ==
-X-Forwarded-Encrypted: i=1; AL+hErGG9TBm1ZIyUrfr2t7dPE6wlQmR1GAiPHq+hc5pOA6cyOl5c4sD3SxEabYzrU3Ufd81bULgoQMYtDM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvllt8P5LwwDEh3vyHmv9aFUtfeed1Dfn8YIEsJ71PnYGoD1Un
-	fy8eWeDKzNX2E3aV5Q2hsk6MakWTYzvqLbzxa/YEVL4Pq9ucj1c7ITgkUPrIXX6R2VZkhIK1hXX
-	log87j6ErCLj/qVVM/tpgDMjkTQNKf14=
-X-Gm-Gg: AZFdTZePvEtgABwsPlS+Y1l80Q+O6RFxoqPKje3V20Ds4PsEnSchJD1HhWl/J9OH2vn
-	HTsAVUXejwbBMq37e0kT2Ylsc0CgtHgGTPh233K0ftBVMObq6d72DLCqQqFFrqJzA1ikXqVGclH
-	3kd5/pf3EKHgA7DrrDuGrowx6Ss/sHIIhaNdBWfTt61Y4STLoRDGpTb4h7UbrboFg0zjGyfAMo4
-	Is+WEeXoGcvcfHUF6WRwmYzGOKXpeqbLe8QUDI9M3zj6z8cszj5LWX1hHR/EWrqOCR/cDa3+Mij
-	l+M6nqp1D2A3lEQJOqcuH/k7dLOS8eR8BDr0RzSsufpuD/0ZbhWY500eB0SVbpFlPVKk/tF47Mc
-	1tClNuRNWy2uWatoJep2JETdzNOs0RJ0kVUsSCiidjAGERz/RXbbTTG0kY6OeZqLn2oyo4cEwjV
-	uqsOSpdNGj0o0/Irz/TYkFu9qHBBBZyK+3v39LsOLDt5S7H+I/3rCAc8D4cGh6cmmlECh8Vsil0
-	IovsYd/M8buXKxssdJys7JZ1FFr7hhlsfEU6GKnYWY8oKp3H7Pp62r3Xgu30TUdTKkXchF6Zwtc
-	4pW7/kAo8UCcEdR5lg==
-X-Received: by 2002:a2e:9cce:0:b0:3ac:dec0:158e with SMTP id
- 38308e7fff4ca-3b00df59d1bmr22655201fa.2.1796727181459; Tue, 08 Dec 2026
- 02:53:01 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B6D606A32F;
+	Tue,  8 Dec 2026 10:58:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B6D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 65E76F4F;
+	Tue, 08 Dec 2026 11:58:29 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 5A38E606F4D1; Tue,  8 Dec 2026 11:58:29 +0100 (CET)
+Date: Tue, 8 Dec 2026 11:58:29 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	Alexander Graf <graf@amazon.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 01/17] PCI/DPC: Allocate the DPC save buffer during
+ device setup
+Message-ID: <axfi1ZbP0jth4yl9@wunner.de>
+References: <20261106004218.604799-1-dmatlack@google.com>
+ <20261106004218.604799-2-dmatlack@google.com>
+ <axKnTqO7TXbMx43H@wunner.de>
+ <DNCBFUE7MLMO.3UIPJ2Q4IDPXT@google.com>
+ <axPPWzneNOTaBbiA@wunner.de>
+ <DNEPYWARLRC9.UNUN3Z0Y9OQD@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -107,37 +76,54 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-dev-num-v1-1-a1b907bfd440@garyguo.net>
-In-Reply-To: <20261130-dev-num-v1-1-a1b907bfd440@garyguo.net>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 8 Dec 2026 11:52:49 +0100
-X-Gm-Features: Aa3M54pcQhZxzPEXAT2rIOaBxKJ6cimI7Cd36TXb_QxL0UdR3MjghKCt_GvBDF8
-Message-ID: <CANiq72kAntqRsFqoqN1MO9WvxhAgzoQyqfuqZ80JWvci_MtssQ@mail.gmail.com>
-Subject: Re: [PATCH] rust: num: remove narrowing `uX_into_uY` functions
-To: Gary Guo <gary@kernel.org>
-Cc: Alexandre Courbot <acourbot@nvidia.com>, Yury Norov <yury.norov@gmail.com>, 
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Bjorn Helgaas <bhelgaas@google.com>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	rust-for-linux@vger.kernel.org, linux-pci@vger.kernel.org, 
-	Gary Guo <gary@garyguo.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNEPYWARLRC9.UNUN3Z0Y9OQD@google.com>
 
-On Mon, Nov 30, 2026 at 3:18=E2=80=AFPM Gary Guo <gary@kernel.org> wrote:
->
-> From: Gary Guo <gary@garyguo.net>
->
-> Their functionality has been superseded by the `cv!` macro. Thus remove
-> them.
->
-> Signed-off-by: Gary Guo <gary@garyguo.net>
+On Mon, Dec 07, 2026 at 10:41:35AM -0800, David Matlack wrote:
+> On Sat Dec 5, 2026 at 12:46 AM PST, Lukas Wunner wrote:
+> > On Fri, Dec 04, 2026 at 02:53:07PM -0800, David Matlack wrote:
+> >> My plan is to keep reserving DPC Control in pci_dpc_init()
+> >
+> > I'd be fine with that.  An alternative approach would be to allow
+> > multiple calls to pci_saved_caps_finalize() and have it reallocate
+> > the buffer if necessary.
+> 
+> I'd prefer to keep a single finalize.
 
-Applied to `rust-next` -- thanks everyone!
+Fair enough.
 
-Cheers,
-Miguel
+> Eventually I'd like to fail
+> creating the pci_dev if allocating the saved state fails, so that no
+> code has to handle the saved state sometimes not being there.
+
+Hm, I'm skeptical about that.  Limping on with no saved state
+(as we do now) is probably better than not having a pci_dev at all.
+
+> >> The one difference is that pci_save_state() would read DPC Control on
+> >> every port with a DPC capability, since saving reads every reserved
+> >> register. My understanding is that a read doesn't count as modifying the
+> >> capability, but I could gate the save on the same flag if you'd prefer.
+> >
+> > Either way is fine, but perhaps checking the flag is more consistent
+> > since you have to check it in pci_restore_state() as well.
+> 
+> At the end of the series, the saving becomes dead simple: one pass that
+> reads every reserved DWORD. I'd prefer to keep it that way without any
+> per-capability logic if possible.
+
+That's fair.
+
+> But since native_dpc is set when the host bridge is created, before any
+> devices below it are enumerated, I think I can get the consistency you
+> want by applying the check at reservation time instead. pci_dpc_init()
+> would reserve DPC Control only if the host bridge has native_dpc set.
+> Then the register is neither saved nor restored on ports where firmware
+> kept control of DPC, and save and restore need no DPC-specific checks at
+> all.
+
+Perfect!
+
+Thanks,
+
+Lukas
