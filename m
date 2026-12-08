@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796705100;
-	b=BVs6zR+wBe3XZhZi6HNjpFtpxjhQb5g5iU6oplgxGCc7EBefWhVRnKA6Lmdyma/T/8om
-	 bx1xbTY2VONdSL5obfNcTNL3s0oRs7XatkHcx/axbNMQFULIVknN/hXuxkkM6rkk748L2
-	 mMfm97fkoT+vJVCwWky/1OhhfRTlkIEDDulV3cGf9OSYjkt21julqXHmXi3cgsVIf2clT
-	 wbRjUAAp2zjKh0uLYYVt+qhBSZr3SqyaKj4Rq4KnFNL1MMg9G6sXGShaX5kU60IQt6Yjd
-	 x+OATc3MnEsKU6w+pK49/dzjqGHKQqmJbf7OwNG1MoLb8yNfUWDmJD5EKQZAtxz7fcw==
+	t=1796705859;
+	b=cX+zhWgR0qlTobW8dJcQvsK30khw0HwLmIwBxwA95QoB549HSraxkgy8GKZh97eih5g5
+	 BiptUqxSSzea8NWn84r00s87k4HjXNM9v4YnHMmA6FbweuZjRV6hSBzgZuIuZ1AZClCiv
+	 GHT7PnRV0+GhkodbvYUPs3zLJVpQhA3GOwmZpeG5HQdPGLKGNoIfvVurq74rw7Rr1Q6z/
+	 +GGFG8JJ/8YozlaSFO2tHL+7/Soy17P9mIM/qeLFciJ1HN9dQily0KVgXdoWTQ0V9tgQS
+	 61/JhEcUlSghH3ncNlrWn+V7NF5AuOV+8xuk3ECF75jbxBd/OydJO/+qBIU9hi0xMZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796705100;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2M8tA2X05k4wvATHVt3pHkUJFIYGDElGH09ukQJZsWA=;
-	b=TeQ0H0UP+vgV3E50oIyHB8YWNsm8X8nGTikkQ0M3SkFeHUmm4N5nnAnt7UZWwjW67d4x
-	 NqBAh94vGzPf4ik9jg0MFrccKF5dujWD+zEMDdZLnDicSHPvt7B2RBR3YHAq3pGdf4iV7
-	 n2kI0nPrPBulXcTr3l0uAxsdPFCbuJNLMr1cAvWv/6z9xMDyfa/Z5TcqlCRc0+0NAfCer
-	 kbuvXDXBlxTzsFHqhqPx2noF8iKdD0qUU/T3eshmjmTa2jn+KfJb311+lCpypQxPP3gve
-	 QLpThwoxhedb/HI88lN8rsHGLmq+QRVIeOA6nIzFsSWucCFtHd2cDUXYj/rVGo+rUeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796705859;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=CQxKEEJnmF/9aR0vLUcsKnzIUUrW5Et5Xduz+OJdzrk=;
+	b=JYc6pXyLH1qLvBI+4kQrLinhVoy3+7AGc6jZvap3yfy9w+qW3r2ybWaaqLUZvwQ0fCOr
+	 QkS7UNshCkNsyIURJvwNRQhL98u1AhZvtr7AfbTtnJn5xlysxwUSGsRpeqTlJ8G6dNJrE
+	 ShGLGvnvpffDHk9pv0CWgHwDKsCYV3+zDpA4OKZYOMyNGfTY+8Y1aT0dKg3/oBGmIE9JO
+	 x6tEmNjU5c5lJ2uUp7xRM1eQJv7njJFWtowqdKLtBDI57rG/Y8xZiqUe5lIGhrC6BKVCL
+	 SBR7eC0L+CRg8z59MbU/HWkd179ERSJ7WuhM9MNYHo93Mg/+lzu15Oz79bRB9QQTRiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7PQDC6m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=TmiUPq+u;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E199606A32D;
-	Tue,  8 Dec 2026 04:45:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C80606A32F
+	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 04:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C80606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7PQDC6m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1FE1F00A04;
-	Tue,  8 Dec 2026 04:44:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796705100;
-	bh=2M8tA2X05k4wvATHVt3pHkUJFIYGDElGH09ukQJZsWA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d7PQDC6mq64MRB5bJx01G4Lt11zTUm8LBj9FwNdleV20Ej4ZQfeVPAqrIII0l0e/3
-	 jV09gUMUASv2t905+E3xqOPKMaQKhp+PgackX3+SjBKSY018m+phVw2MsX6ypYW43l
-	 7Dv54mNnzf3+yEf+CVAwMRDmoPtyBLnyYmIUeJOg=
-Date: Tue, 8 Dec 2026 13:44:53 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, torvalds@linux-foundation.org,
-	kuba@kernel.org, bhelgaas@google.com, robin.murphy@arm.com,
-	saeedm@nvidia.com, leonro@nvidia.com, tariqt@nvidia.com,
-	mbloch@nvidia.com
-Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
-Message-ID: <2026120810-triumph-email-a8ab@gregkh>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
- <2026120844-marlin-abroad-828f@gregkh>
- <DNF04W61TCGH.P1DUPLYG91Y9@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=TmiUPq+u
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so4825430a12.0
+        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 20:57:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1796705857; x=1797310657; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CQxKEEJnmF/9aR0vLUcsKnzIUUrW5Et5Xduz+OJdzrk=;
+        b=TmiUPq+u2Q0rgZVqdhiuwkUFCn77ym6Rw3cxt9Tod8wCgSp16zS5swHQuXvJILwtx+
+         Zuqwnwd5+EY6/TE2QyJzH96MLCoFU94oi2bGHoc+1J4XPy0mlUchGldCgATzksXosFn9
+         qel2F8OdZir7gtOBlGeqVgXoqj+uy4wmSXfMQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796705857; x=1797310657;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CQxKEEJnmF/9aR0vLUcsKnzIUUrW5Et5Xduz+OJdzrk=;
+        b=1gogTy/4xABhHRl2enPTBtk6lreE4tyXZIJkqHFhuAfaro+jI4LbJqx15D8TsEcyH6
+         XiQ9sZQU5ip7MhI9Ob+d3jtAxMYV2dPDH3zmIP5QsEl62QJrKmk0X9eXD1ufAS7SCUAR
+         Q3DxSvORTFGLbb1vbj6lC8xNQuIsysxQRZ00OxX7iAVTYeCp1AxIwxzh6etWccfXvYqj
+         r+epPVtzxGjkg4/CRgb5HtQyDuTDpOHLAlvdf3Rd8jW4E1j/X9niJenZL+EcbVlqaM2Q
+         9bg7e2Z/0Fp1PoUK5/40OYfpMkqHeF7EjDwdtaMQta27an8IMOmhuaJ1jrKyep6JwHlZ
+         lmtQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzSoWfi9f9QAC+UJECyR8zUp5k45kcCWFTpGGS1SeAGqwSPcSnGwGZwui9YWFEu45mpO4ZS8Eqy6M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2l7ymG4RFauNZHBXR34bvuN4qWmSyNXmMoPcuXhZHEdjyJ425
+	1rchpa84aq78tn2Eie+o07RbR282Ts+5s8wYR7obu3HCxi9i4nislYsMK4Q85SIUi4twu5+y6xT
+	ziMzuQQc=
+X-Gm-Gg: AZFdTZcVCMW0HR6ObqHHaIir0aP+sVv/8maAZK9ObJle1hJeUg2oCd1+XpQGHRs+rIT
+	fl2RK+h8EEZbz5maxSGAxrcVF6kH8W9LrlQNSGn7kbkPH7t8Wc8rpF568AEZtp/f5xmbU6OyK4l
+	xV60K8X3WoY5PIM8xvedF0huH7SvCKUPawvwUSGSjKy9EB0xhkrgH9SmqDIMRSHyOmQgHnkn/Fk
+	zY2euBHNx4j9hvWigot4u6KFbvZkUtPrjVvWrD0RgMm+bav6oPBz7ZzIP2eYCELa0xHpTUYS5PN
+	eNyHOds/hdzfMVj0due+HuSiG0SUFqOchDLrLk40LTcyJFzvhNoqJqjrOnskwqkawH3jwwPTXeO
+	1FZSEb5tvcapTxqx81Y7DBCfxUCIqq/zL5Mq2hTAV63h2KJWYhMzTZuQt+W9OGeMR+GUdwKhcmf
+	kppwXJC2dX32rBEaD0Q1eJPLJH9iqcUgxKk6Nz5pg6T5pXe1622t035njIxj9Mo2Nq+QlgGC3+s
+	DnJ0R1DS4mNjO++e/mjzE6wQdgUARtb0csKhRTnXCvU9ZQYgw8j7CNJJx6633T2kaYEr6qgDTBD
+	h8uO4gV/cUW7yN6G16PgQ1yjUlIgDj0axI9Jm/VtfxLRtx9karat190CJ8NyyUdgY7vqdhmZPTz
+	g2Q==
+X-Received: by 2002:a05:6402:2109:b0:6bc:a422:faa4 with SMTP id 4fb4d7f45d1cf-6bcc1c0fe86mr6543683a12.23.1796705857233;
+        Mon, 07 Dec 2026 20:57:37 -0800 (PST)
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com. [209.85.208.50])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfcd34csm3635544a12.17.2026.12.07.20.57.36
+        for <linux-pci@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 20:57:36 -0800 (PST)
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so5728987a12.2
+        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 20:57:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGILEhs0stMnui/wnjCwSZMZSjGlVvtB0BqqS5CpZa+dw1CJkTHOn5QHls/lPE0UUWOdhQD8oA+GK8=@vger.kernel.org
+X-Received: by 2002:a05:6402:1f87:b0:6b1:b97b:745 with SMTP id
+ 4fb4d7f45d1cf-6bcc1d1ef26mr7027254a12.29.1796705856073; Mon, 07 Dec 2026
+ 20:57:36 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,62 +94,55 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNF04W61TCGH.P1DUPLYG91Y9@gmail.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-8-alexei.starovoitov@gmail.com> <CAHk-=wjhFNqv9CYa8FVhsZeQ5MHysk9Far4ONPK-YQ_cWZfWzA@mail.gmail.com>
+ <DNETWU894459.MXG4RIXG1QAN@gmail.com>
+In-Reply-To: <DNETWU894459.MXG4RIXG1QAN@gmail.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 7 Dec 2026 20:57:19 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wh6e+2wqiuvnQc2zO23dBJk=qkKptvN+nBeQrSYfEOObg@mail.gmail.com>
+X-Gm-Features: Aa3M54qHCknD0IAhLKvCsop9ibeLIa5MmHJB_l3C54XIWww7l7-0jYlLyDGNmXc
+Message-ID: <CAHk-=wh6e+2wqiuvnQc2zO23dBJk=qkKptvN+nBeQrSYfEOObg@mail.gmail.com>
+Subject: Re: [PATCH bpf-next 07/12] net: bpf_nic: Add a driver for igb
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org, 
+	iommu@lists.linux.dev, gregkh@linuxfoundation.org, kuba@kernel.org, 
+	bhelgaas@google.com, robin.murphy@arm.com, saeedm@nvidia.com, 
+	leonro@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 02:39:36AM +0000, Alexei Starovoitov wrote:
-> On Mon, Dec 07, 2026 at 04:01 PM Greg KH <gregkh@linuxfoundation.org> wrote:
-> >> Add the PCI driver. It owns BAR 0 and the MSI-X vectors. It has no table
-> >> of devices, and binds through driver_override.
-> >
-> > Ugh, really?  We are trying to get rid of driver_override and want to
-> > taint when that happens.  Please use a real pci device table, that way
-> > you get all the proper functionality of autoloading and the like.
-> 
-> I cut autoloading out of v1 to minimize the diff.
-> I didn't realize driver_override is frowned upon.
-> Will drop and use real pci table.
+On Mon, 7 Dec 2026 at 13:47, Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> As a stopgap we can add a macro like [..]
 
-Great!
+Ahh, ok, so it's kind of similar to the system call interface issues,
+and that macro you (don't really) suggest would be kind of similar to
+the (even more disgusting) SYSCALL_xyz wrapper games we play.
 
-> Say, vmlinux ships with two drivers: mlx5_core and bpf-mlx5.
-> The question is which driver takes the card.
-> xe and i915 had the same problem, so I'm thinking to do what xe did:
-> 
->   bpf_nic.force_probe=0000:01:00.0       this PCI function
->   bpf_nic.force_probe=pci:15b3:a2dc      all devices with this ID
->   bpf_nic.force_probe=*                  all devices in the table
-> 
-> It can be a comma separated list with kconfig default.
-> bpf_nic_probe() will be built into vmlinux and gets to probe the device first:
-> - if bpf_nic.force_probe -> load bpf_prog
-> - else -> ENODEV, mlx5_core takes the device
-> 
-> By default the list is empty and mlx5_core takes all devices.
+But:
 
-Yeah, this has been an "issue" for 25+ years, ever since we added
-autoloading of modules.  We've never really come up with a solid general
-solution, sorry.
+> Now BPF has support for 6+ arguments. So both bpf trampoline and
+> struct_ops can be redesigned to pass arguments in a natural way.
+> Then the prog will be a normal C function without macros and casts:
+>
+>   SEC("struct_ops")
+>   int igb_poll(struct bpf_nic *nic, struct bpf_nic_poll *poll)
+>
+> This might improve performance too, since copy to stack
+> will be gone and the cost of bpf trampoline and calling from
+> kernel into bpf via struct-ops will be lower.
 
-But yes, that seems sane to do.
+Yeah, at least for bpf it sounds like you should be able to walk away
+from that horror. That would be nice.
 
-> > Otherwise you are attempting to do all of that in userspace and that's
-> > only going to cause problems in the long term (i.e. look at the mess
-> > that dpdk and virtio does with overrides...)
-> 
-> I don't quite get the dpdk concern. People used it forever and
-> will keep using it. The only way linux can compete is to be better:
-> more flexible, faster, etc.
+For the system call tables, we kind of can't.
 
-Ah, no, sorry, I was just trying to compare this to the fact that dpdk
-uses the 'unbind' sysfs attribute to rip away a driver from a device and
-take it over.  I'm all for what you are doing here, it looks both crazy,
-and very cool, nice work.  No objection from me at all, it's interesting
-to watch how a bpf program can control a PCI device.  If this lands I
-can see other types of drivers being able to also do much the same, very
-nice work.
+With compat layers and things like various other odd architecture
+issues (sign extension rules by ABI not necessarilyl honored by user
+space, odd register pairing rules for 64-bit arguments on 32-bit
+targets etc etc) the system call side pretty much is what it is.
 
-thanks,
+Thanks for looking into it,
 
-greg k-h
+             Linus
