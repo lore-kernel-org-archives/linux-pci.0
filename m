@@ -1,69 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720676;
-	b=urY8FHMf88eY3f1n+fT388fbSc9tjZuoxyCq7DvHOc/GvMCk9ea7o25EyddD7PJogeBf
-	 OES7g0VgV9+pP5yHvXAw67XXosff77o8+9G3v6jcspCt2nWtjX5teHh+3mpz443+Dqssl
-	 XL+UBjIibuFRlry3+xsmkk8ZreOMCHwylHYmHUQPFQ+knk0dAMtigtsPFq93KX86YGMFg
-	 Z6DBRulJO/P9We1tPLNQ95cCVEEP901NRTZU3TZNkzLLGwSShiRpnK7a2c+djBaiuYtJ6
-	 hiTS7zMhi1jx9nXr+/s5ksr9yNjIIo4Ntm4LMYhk5W8KVXT32MG/P45TKWD4pLvOc8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720676;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=y6vhSM6aYYtzjkINAaN6TGd2IvgLKX9mAFpe+GzBqUc=;
-	b=S5MJByge8DLyjZg8Ze3b+bEacKrvD8i8LYrlpeYAFT6kW7FL943t3mDJUDVIrvgrNZvx
-	 WgImT70hhJ7NNNs4GTo8rkTrT9DN3SlGREdWrguNl7wobMhQ01AT7+EhyKv3R7jZdSt7/
-	 ARzdLUlLpZjkLFE1GndD4DwtXoinAtSXpTfCw7yBpPMfhzQKZK3tEWhd50GkLbfByRjoU
-	 30sTwuGnMDejl5xDDNeif81spWyopD6XmZiE+MG2VGamFnhUlP0GaqPmrdR4EV35hr32n
-	 4pHVgg+DIvAT5QFOuYCdyHymD/D+69KJHD4UBv1b7h2R+8auh7qRRTx+AHQsU96pQCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Su9SpPyh;
-	arc=none smtp.remote-ip=46.38.247.119
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796726490;
+	b=a+nDv5ULnseWbgPBCTcwGR4YaknqV3ilFgTvVPFZVhxkWfLKOOpvNZrP0SYBlk4kLWew
+	 nqhgSbyli5HPNjGK+xwpRbyTRWYNDsFBdcBxMgl7RTAS5faNcMxK4Zcyg0K+pL3RdLFk2
+	 20Q3emTrFAOW8osGASMJ6mLwVqRpL516IuvAiYSQIIyetu7UulKohzR5dyDuZCIIYZVjv
+	 tYAJsXzLQXpHzemtUikrD0qRztL3DT48LzpMdqViRqHtfxVhi5YP+CIAPY6ebhlkTLEAQ
+	 UynYySi+//VTSLUxga4gb53QV23iddVOywXSk7cFVbE0JVKeFWhvBxlIoznx2ixkpTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726490;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2OUSdysvoDChZPgaeedtfrCKghebo8ciWYLP2SZWiO4=;
+	b=cZZO7n/iFdN5Kn/xKBsmgzgbrKlAtIOnjHS1zA80+TVC8RLkVzjy+BVteDho6jBEUipA
+	 rfPb5LgB3TvsmwdImQVVWzImbUsDAn2bJvIozpYa7DTR/u9STAB8+aFCALN4BEVYFw7Px
+	 Kh3q8Ua86XJtBnsFYDozqi1EmmkdJ88RutK8VEL0a+VStWkNt8mfsV5VW+JptHFlfnqXu
+	 FC6bD1I8kDrn9ax+MysulmDhvmQdMKsCS5QEqhH0pxlrM8EzdHjW8oT2iia00ZlJJgF3I
+	 4kJ9ZJ2kZXyyVh9kqmIF5jQzBW+1UevTskXrWLdD4QYDpklPOEMx6pPLcb3bJUS4ipQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZWBArLR+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WoDaPcZR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC629606A32D
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 09:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC629606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643A5606A330
+	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 10:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643A5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Su9SpPyh
-Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jkChG1k5Lz872Q;
-	Tue,  8 Dec 2026 10:04:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796720654;
-	bh=B96lET5CyA6T/y+vSgSkPnUxe5ko1xJv8/HfEu+Egho=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Su9SpPyhxiuXUEyGfF1EsOfPPk6pzHmLnbs+mg7mz+5dXgh9T3TZRiMl5JE4wtnuG
-	 5wnk3js08I04EB7AaV9H9jCOnP+s81jok3KMIFinvUXQtRD30TR/ZbCHjr7YmWsN6x
-	 1NPcRQBB0fIdMc7zwLdZnHSkhsCp5ulgNdW0ohLLZC/0MxTaKZ0fKhAUuOvfyVpk8K
-	 8nZaHs9Ds/D6ODBS9GGkPzFcJ5HWW4vQHNGoRsvNYyWpMN1lu3V4vuMeyKmfKhrjjp
-	 tqGHy9icXCZc3rLEg2pHOSDNdaHYyTICS9aC2eCsiAQctk3/lo9Llb+vMt0RwNIXB8
-	 4HesP+SUGlYgg==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jkChG1120z4yT7;
-	Tue,  8 Dec 2026 10:04:14 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jkChF0jkpz8sgW;
-	Tue,  8 Dec 2026 10:04:12 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 542A35FA07;
-	Tue,  8 Dec 2026 10:04:12 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <5f116c99-8e4d-45dc-bc66-a36b271f9ca5@leemhuis.info>
-Date: Tue, 8 Dec 2026 10:03:41 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZWBArLR+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WoDaPcZR
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B886miF1745464
+	for <linux-pci@vger.kernel.org>; Tue, 8 Dec 2026 10:41:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2OUSdysvoDChZPgaeedtfrCKghebo8ciWYLP2SZWiO4=; b=ZWBArLR+Xi0x6fpo
+	oHhHN6BOU1t6J3x8Nado/qFUzHdq4BEkYfomiJ84bSUsU3Zeq+tfOLjpDBep0kRs
+	NH3H0sNKslHujFqM78E7Glm/Lp4q0WOCFK0t5hGBZ85ZL+TNXegofmJUX8BH39Yo
+	xPkbo1QlV97aAdTa79U2N2gx+fgFXebhH/xvqttu5BOLino1LQ2nkiogvOCotKNu
+	DbLrJbfBXP2rYyKeYd2aXN+1iYgqDJ3Z7X2wuEh1HyyEvGBZEEtm1Kv9k87pq52S
+	GNHhdHMjXrch5d5U425lyhzxZAgE2pIkS15QXZcvoRKMYGoJ5y9dnkgQDyrMUbUM
+	SOubOA==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3erhqn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pci@vger.kernel.org>; Tue, 08 Dec 2026 10:41:29 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd65070d3feso463896a12.0
+        for <linux-pci@vger.kernel.org>; Tue, 08 Dec 2026 02:41:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796726488; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BWtaKSsYmYheXPeNPy9UvqvRFgNsyYfwLur1NY8kJsANgRE85O0RpF5VaXyb1Pd+Rh
+         OBttdnQyrdBiAibnhgbdMinImP0tQxiS1SUikRFiRrIIadoHreIoGhjrBjGZtO1fJHGf
+         CXvCAcL11bpvjAY8V6N86DSvoonj4C3bhYJOadcA/z/gHfwznKS3oUNCsT2IkXu2vw8H
+         7R+fskm1B0Hl2cXTno1hXF9te0OQlZcA7E35fR2/J4aw47HyZvPNL0zzCpTVQXsFHyxW
+         EyDfkV8fP8H+dk0s2zQTnV5knZ89xksMd3gK4aUHireUMMy7VAEMEfrOVuiMtHy721pi
+         HyEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2OUSdysvoDChZPgaeedtfrCKghebo8ciWYLP2SZWiO4=;
+        fh=UFs3IaQ/Omuhjp2RP0m4tw8zzyyXOcwYzo2wwjwHePM=;
+        b=iFcJzvm3OBMu3r1D9OFAY/TDYh3Uf5v6D1hSAyjk6WdNtSzEmyiUOVR2oydYa4MZD8
+         JV8RJmHPO1pX3p/hXKEg1v4dsV/U/rXPgvmhYtuRDSnZat5OD2IPGPT7vJkPPzBiP+q6
+         +IIu/j7LYtc84dJUiZ2+tC1U8XUen+H6ZldwcQEJjwnHThtD7Y3xTtIVddtfgum3OjxE
+         IuGO50i3c5kDgCgE+bXGCAXBWk6FPUKXMxpMLPcjo3V9+6h9qe3nSApkg/LdblboFsKZ
+         wdexFGwcZ3qjFAHqrJq6Mh3VJift//U52y5tM4DUru0hBJfjkFN48Rz0azbix1uvjc4Q
+         SInA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796726488; x=1797331288; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2OUSdysvoDChZPgaeedtfrCKghebo8ciWYLP2SZWiO4=;
+        b=WoDaPcZRYKfxcs9z06RSUJS+JWRg5L97YidevtUcfsA3TVAXOF9Q0kQZOIFevfqxZE
+         nNazOCpBizUH7Kwc9uWX3ID2pSmAq+ShfaEqjfH8zcwxWz95vjgLQyY/KJg1c5RRgmoH
+         g1UYWwHPXrgxo8Zqi6x80v25xbNKAM9qtJ/UlKfVpVL+9cVj402g6n/yQxo1+GUO138X
+         9FrVCkkIcmWps4vrA+p4qG/J61x8uh9nIUweOlzf0DgCc6JIm6dXcHU7tiuIb6O4anvW
+         8VnmZgRHJ6WMPyaVqRI+Gjha6dgknCOc2oIe2flAUIRCAbBkCwXJGaDrF24AiuB0VOiv
+         SCsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796726488; x=1797331288;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2OUSdysvoDChZPgaeedtfrCKghebo8ciWYLP2SZWiO4=;
+        b=2GcEkkFI7lhFYRHpJwrirD4ZvoDYuHsmjbbqydFBQun/gkC22eGMMBfzdt1lqMNoY8
+         ddADmrThO3YZ5mZ3EKHqq8eFJY/HbUdVulO1/fi3ykgC29HFzg3ViHXHmuoZM6mcy/9r
+         ySZYh3sbH51D0QLGyo4Goryu5iibU2+fdVpSgg1tPnoHqGlOq80AYGpxkTmphLFk6wdd
+         EF9levlLTqG5wWiw9RGRNHz2lA0DlQcIE0XUVGEigpqxgzmG+1f/lW3uH0MPacWSdTit
+         5toOK/6C+LS07A7HSw5P5ZZy8wK2tn3f1A7LsIin7YeMrr1HI/zzH+Wf+ex/PYclCFNK
+         iTQg==
+X-Forwarded-Encrypted: i=1; AL+hErEQy5Nc10OgQKGp94KlTk5kx4+WB8Ybh/sFXo7UI/Qirqn6PoLiU/zzIVfYBThja12NgTjEoo7XqvY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGu3BvsBeiZlJXq+IyZeWsOzC6gQzskjwB77298hJkZtEkWyC12
+	PE2P+0CjWl6FyEx2/4zx2LnBDQURc8opaRbw9JNSokonP6iRs/f5uy6fj9MxJzx8ZJzE+uMkC3j
+	xeNkXWLBAjEyTWYMAass91G6EWi7HcguTr5GPu2X37AUR7VJihaHLFJrTtKZaj8Nz59JBhPQDzX
+	6rX+TZ07gfEfpELRIEmyH0yD6eZZXdX0N997HGGg==
+X-Gm-Gg: AZFdTZebp+wrPSrh4R+4945x/FtOuJV7F+F5NjiAQgRSqzRM/L5YapQRhp66OntMyI5
+	vT8nCNGRjbB18qs43x1EkZ31frdjRuG8KTse4GM4wJGbbNKMoKVvCIF1Wr0eYT2I+iCfoxmRR9C
+	Uemf3zuwuopPwCKJBUv+2zJgRQeI6oOCo+Y6vfqp6jRmz45fxeRzj1UeJ9hA==
+X-Received: by 2002:a17:902:fd88:b0:2e9:199c:f800 with SMTP id d9443c01a7336-2f3fe845500mr16140645ad.37.1796726488123;
+        Tue, 08 Dec 2026 02:41:28 -0800 (PST)
+X-Received: by 2002:a17:902:fd88:b0:2e9:199c:f800 with SMTP id
+ d9443c01a7336-2f3fe845500mr16140535ad.37.1796726487655; Tue, 08 Dec 2026
+ 02:41:27 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -73,183 +127,132 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] PCI: sibling bridge windows undersized after rescan
- since f909e3ee3ed1 ("Remove old_size limit from bridge window sizing")
-To: matt.protacio@pm.me, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: 
- <aw593qmbGeozzzeSm1vyhxbK4gXyV-yVyDA8-ZHeKwFbW_VS40s9LwMVMr9NWgJl2uPqVpMegCZPGub7MkswOWo3SfngaHNDj8ayjgHR14o=@pm.me>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <aw593qmbGeozzzeSm1vyhxbK4gXyV-yVyDA8-ZHeKwFbW_VS40s9LwMVMr9NWgJl2uPqVpMegCZPGub7MkswOWo3SfngaHNDj8ayjgHR14o=@pm.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179672065269.1725670.7685196813906258754@mxe9fb.netcup.net>
-X-NC-CID: 5XZWkuR1FVQv6WZ9ZDLVi8PXVkjZoFCFF+8bTHSZ5AiJ+KOypQk=
+References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
+ <20261208-usb-pcie-gdsc-suspend-v2-5-9d9ef2e48434@oss.qualcomm.com>
+In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-5-9d9ef2e48434@oss.qualcomm.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 11:41:15 +0100
+X-Gm-Features: Aa3M54po2wWQmUc1KaE6FrbKxRelc_z_dqebU4nmyMk7ilGeoCpnZppYCGhSL18
+Message-ID: <CAPx+jO8+JCNQ4fMqvGjrL6Gek8HgnUVA-Yz6JkBXBMhP1qzWAQ@mail.gmail.com>
+Subject: Re: [PATCH v2 5/9] clk: qcom: negcc-nord: Register set_hwmode_dev
+ callback for USB GDSCs
+To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+        Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-pci@vger.kernel.org,
+        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: uipw5K9Robv1kv6dZnG3z4_HDhjNKBkC
+X-Authority-Analysis: v=2.4 cv=QaTzLcbv c=1 sm=1 tr=0 ts=6b17ded9 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
+ a=YItbXUUC7HZeSR3BX0gA:9 a=QEXdDO2ut3YA:10 a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNSBTYWx0ZWRfX7h3a66CF2kBi
+ mW5PRs95rdYtLaFY2a8qUbsgkfV2iI8meZoLdVYCWS/hinBUZX7yD7zon8kjE8lZf18y7gQ18GK
+ A2nelympq4Q0FqCP2abXZ2475Vs994U=
+X-Proofpoint-ORIG-GUID: uipw5K9Robv1kv6dZnG3z4_HDhjNKBkC
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNSBTYWx0ZWRfXzoc9zPK/yVRG
+ BxTUaHCngjC1e3bAaXs6hgIWUb4bdJI3/09iKo43YbYvkstOLv1gYBPw2Q+2FD0dSMTf2IaZgZq
+ tFcMEjPXxAcwIr/BCLmVl8S+JlDTsxcHdyweZfSBIM4rNsM6SuwWfu3eLzZ7YfAN9lQ9C73NLDE
+ 9HD7X+uo1WViXOyfTxkO5GItUCgYRMmn4vjRZZx2D4oeZGt1L9bFeTjbONizdlgWuYlKVcGK/Sd
+ kx23Kg3vJoH+cgZCQMtStMX9PWNrItWS3c0sPNjcP83D6eNgpuRhmmLkk5vVf/83iO0nyGz3jtj
+ aEMkdEZZ+1Y2RJSNi95n0SfE4gB+yYq+cbcUNt+UtHbVpGNGc2iWuz43zq6hnryzA4P2TN0fjXh
+ FH5bT3zmhMjLwffG7VUlGSzht/EBhdRxHT42RrWKdXxmXRYfZz1BtlwirL86O2As/cXTljyZxk+
+ ZS7Jm2c4U0WBM8cZ+XA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 bulkscore=0 suspectscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080035
 
-On 10/25/26 14:51, matt.protacio@pm.me wrote:
-> 
-> Since v7.0, a remove + rescan of a PCIe switch with four sibling
-> downstream ports, each holding a device with a 32G and a 32M 64-bit
-> prefetchable BAR, no longer assigns resources to three of the four
-> devices. v6.19 and earlier assign all four. I bisected it to:
-> 
->   f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window sizing")
-> 
+On Tue, Dec 8, 2026 at 4:46=E2=80=AFAM Jagadeesh Kona
+<jagadeesh.kona@oss.qualcomm.com> wrote:
+>
+> From: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+>
+> Register gdsc_set_hw_stay_on as set_hwmode_dev callback for USB GDSCs to
+> allow the USB consumer drivers to keep the GDSC ON based on the
+> requirement in USB host mode.
+>
+> Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-Thx for the report. Sorry for the late reply. And note that this is not
-my area of expertise, but FWIW:
+Reviewed-by: Ulf Hansson <ulfh@kernel.org>
 
-I wonder if mainline (7.4-rc6) is still affected. And if the following
-series from Ilpo (who is slowly working through a bunch of problems in
-that area) is fixing things for you, even if none of those patches refer
-to the commit you identified as culprit:
+Kind regards
+Uffe
 
-PCI: Resource placement algorithm fixes
-https://lore.kernel.org/linux-pci/20261106134341.39493-1-ilpo.jarvinen@linux.intel.com/
 
-Ciao, Thorsten
-
-> Hardware
-> --------
-> - Intel i9-13900K, ASUS PRIME Z790-P WIFI (BIOS 1840)
-> - Broadcom PEX88096 switch card (1000:c010) under root port 00:01.1
-> - 4x NVIDIA Tesla V100-SXM2-32GB (10de:1db5), one per switch
->   downstream port. Each has BAR0 16M (32-bit non-prefetchable),
->   BAR1 32G (64-bit prefetchable) and BAR3 32M (64-bit prefetchable).
->   No Resizable BAR capability.
-> 
-> Topology after rescan:
-> 
->   00:01.1 root port
->    02:00.0 PEX upstream
->     03:00.0 (pair A)                  03:04.0 (pair B)
->      04:00.0                           08:00.0
->       05:10.0 -> 06:00.0 V100           09:00.0 -> 0a:00.0 V100
->       05:18.0 -> 07:00.0 V100           09:08.0 -> 0b:00.0 V100
-> 
-> The board firmware hangs at POST if the GPUs are powered at boot, so
-> they are powered after boot and hot-added with:
-> 
->   echo 1 > /sys/bus/pci/devices/0000:00:01.1/remove
->   echo 1 > /sys/bus/pci/rescan
-> 
-> Command line: pci=realloc intel_iommu=on iommu=pt. The firmware's
-> 64-bit root window is too small and fragmented for this, so the host
-> uses an ACPI table override (initrd DSDT upgrade + SSDT) adding a
-> second root window, 0x8000000000-0xffffffffff. The problem also
-> reproduces in a VM without that override (see "VM reproduction").
-> 
-> Result on the host
-> ------------------
-> Prefetchable windows after rescan:
-> 
->   bridge     v6.17 (good)                v7.0.14 (bad)
->   00:01.1    6400000000-93ffffffff 192G  6800000000-8807ffffff 128G+128M
->   03:00.0    6400000000-7bffffffff  96G  6800000000-7803ffffff  64G+64M
->   03:04.0    7c00000000-93ffffffff  96G  not assigned
->   05:10.0    6400000000-6fffffffff  48G  6800000000-7001ffffff  32G+32M
->   05:18.0    7000000000-7bffffffff  48G  not assigned
->   09:00.0    7c00000000-87ffffffff  48G  not assigned
->   09:08.0    8800000000-93ffffffff  48G  not assigned
-> 
-> On v7.0 only 06:00.0 gets BAR1. The other three log:
-> 
->   pci 0000:0a:00.0: BAR 1 [mem size 0x800000000 64bit pref]: can't assign; no space
-> 
-> and the parent ports log:
-> 
->   pci 0000:09:00.0: bridge window [mem size 0x802000000 64bit pref]: can't assign; no space
-> 
-> There is plenty of free root window space when this happens. The
-> failure is inside the switch: pair A's window is the plain sum of its
-> two children (2 x (32G + 32M)), but after the first child's BAR1 at
-> 0x6800000000 and its BAR3 at 0x7000000000, the second child's 32G
-> BAR1 needs the next 32G-aligned address, 0x7800000000, which runs
-> past the end of the pair window at 0x7803ffffff. Two such siblings
-> need about 96G of parent window, not 64G + 64M.
-> 
-> VM reproduction
-> ---------------
-> To bisect without rebooting the host, I reproduced it in a QEMU/KVM
-> guest (q35, OVMF) with the same shape of topology built from emulated
-> switches, and the four V100s passed through with vfio-pci behind it:
-> 
->   pcie-root-port -> x3130-upstream -> 2x xio3130-downstream
->     -> each: x3130-upstream -> 2x xio3130-downstream -> V100
-> 
-> with the guest's 64-bit hole set to 512G (pci-hole64-size). Inside the
-> guest, a remove of the root port + rescan gives exactly the host's
-> numbers: 48G port windows and 4/4 BAR1 on good kernels; 32G+32M port
-> windows, 64G+64M pair windows and 1/4 BAR1 on bad kernels. I can share
-> the exact QEMU arguments if that would be a useful test case.
-> 
-> Release results (Ubuntu mainline builds, plus v7.3 built from stable):
-> 
->   v6.17.12  good
->   v6.18     good
->   v6.19     good
->   v7.0      bad
->   v7.0.14   bad
->   v7.1      bad
->   v7.2      bad
->   v7.3-rc3  bad
->   v7.3      bad
-> 
-> Bisect
-> ------
-> Between v6.19 and v7.0, limited to drivers/pci, kernel/resource.c,
-> include/linux/pci.h and include/linux/ioport.h. 
-> The parent of f909e3ee3ed1, 4326ab1806a5, is good; f909e3ee3ed1 is bad.
-> 
-> # bad: [028ef9c96e96197026887c0f092424679298aae8] Linux 7.0
-> # good: [05f7e89ab9731565d8a62e3b5d1ec206485eeb0b] Linux 6.19
->         git bisect start 'v7.0' 'v6.19' '--' 'drivers/pci' 'kernel/resource.c' 'include/linux/pci.h' 'include/linux/ioport.h'
-> # bad: [cb3ca564682a0a02a9f95b7b22ad434a7389daaf] Merge branch 'pci/controller/cadence-j721e'
->         git bisect bad cb3ca564682a0a02a9f95b7b22ad434a7389daaf
-> # good: [bf37448d9b7793544904ccf21e5844b6ff4af3c0] Merge branch 'pci/pwrctrl'
->         git bisect good bf37448d9b7793544904ccf21e5844b6ff4af3c0
-> # bad: [73b4779864b1e6adad015d14047ae63b88ef9c4c] Merge branch 'pci/resource'
->         git bisect bad 73b4779864b1e6adad015d14047ae63b88ef9c4c
-> # bad: [9629f71722bb994f4b95088bc37a14f9aeaa5f90] PCI: Log reset and restore of resources
->         git bisect bad 9629f71722bb994f4b95088bc37a14f9aeaa5f90
-> # bad: [f909e3ee3ed1a44202f09ac7e637a0f9ec372225] PCI: Remove old_size limit from bridge window sizing
->         git bisect bad f909e3ee3ed1a44202f09ac7e637a0f9ec372225
-> # good: [bc75c8e5071120e919beb39e69f0979cccfdf219] PCI: Rewrite bridge window head alignment function
->         git bisect good bc75c8e5071120e919beb39e69f0979cccfdf219
-> # good: [4326ab1806a52888d1cd076b9020677703e25545] resource: Increase MAX_IORES_LEVEL to 8
->         git bisect good 4326ab1806a52888d1cd076b9020677703e25545
-> # first bad commit: [f909e3ee3ed1a44202f09ac7e637a0f9ec372225] PCI: Remove old_size limit from bridge window sizing
-> 
-> 
-> Notes
-> -----
-> From the patch discussion, f909e3ee3ed1 fixed Simon Richter's xe BAR
-> resize failure (the aligned old size used as a lower bound after
-> 3baeae36039a), so I assume a plain revert would bring that back. I
-> haven't tested a revert of v7.0 either: it conflicts with later
-> changes in setup-bus.c and I didn't want to hand-port it.
-> 
-> My reading of setup-bus.c, offered as a guess rather than a diagnosis:
-> pbus_size_mem() sizes a window as the plain sum of max(r_size, align)
-> over its children, while placement in __assign_resources_sorted()
-> goes in descending alignment order. When a child window's size is not
-> a multiple of its alignment (here 32G + 32M at 32G alignment), the
-> next sibling's start has to skip to the next 32G boundary, and the
-> plain sum leaves no room for that gap. Before f909e3ee3ed1 the old
-> size lower bound seems to have covered it in my case. I couldn't work
-> out exactly where the 48G per-port windows on v6.19 come from, so I
-> may be missing something.
-> 
-> I'm happy to test patches, a revert, or debug output on both the host
-> and the VM. The VM setup makes it quick to try kernels.
-> 
-> Thanks,
-> 
-> Matt
-
+> ---
+>  drivers/clk/qcom/negcc-nord.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> diff --git a/drivers/clk/qcom/negcc-nord.c b/drivers/clk/qcom/negcc-nord.=
+c
+> index 0e33737475d98f1c37853a5e234831d03dd50aec..78b5f551d61d7f8a5d363adb1=
+f364135ffe1b3bf 100644
+> --- a/drivers/clk/qcom/negcc-nord.c
+> +++ b/drivers/clk/qcom/negcc-nord.c
+> @@ -1711,6 +1711,7 @@ static struct gdsc ne_gcc_usb20_prim_gdsc =3D {
+>         .clk_dis_wait_val =3D 0xf,
+>         .pd =3D {
+>                 .name =3D "ne_gcc_usb20_prim_gdsc",
+> +               .set_hwmode_dev =3D gdsc_set_hw_stay_on,
+>         },
+>         .pwrsts =3D PWRSTS_OFF_ON,
+>         .flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+> @@ -1723,6 +1724,7 @@ static struct gdsc ne_gcc_usb31_prim_gdsc =3D {
+>         .clk_dis_wait_val =3D 0xf,
+>         .pd =3D {
+>                 .name =3D "ne_gcc_usb31_prim_gdsc",
+> +               .set_hwmode_dev =3D gdsc_set_hw_stay_on,
+>         },
+>         .pwrsts =3D PWRSTS_OFF_ON,
+>         .flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+> @@ -1735,6 +1737,7 @@ static struct gdsc ne_gcc_usb31_sec_gdsc =3D {
+>         .clk_dis_wait_val =3D 0xf,
+>         .pd =3D {
+>                 .name =3D "ne_gcc_usb31_sec_gdsc",
+> +               .set_hwmode_dev =3D gdsc_set_hw_stay_on,
+>         },
+>         .pwrsts =3D PWRSTS_OFF_ON,
+>         .flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+> @@ -1747,6 +1750,7 @@ static struct gdsc ne_gcc_usb3_phy_gdsc =3D {
+>         .clk_dis_wait_val =3D 0x2,
+>         .pd =3D {
+>                 .name =3D "ne_gcc_usb3_phy_gdsc",
+> +               .set_hwmode_dev =3D gdsc_set_hw_stay_on,
+>         },
+>         .pwrsts =3D PWRSTS_OFF_ON,
+>         .flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+> @@ -1759,6 +1763,7 @@ static struct gdsc ne_gcc_usb3_sec_phy_gdsc =3D {
+>         .clk_dis_wait_val =3D 0x2,
+>         .pd =3D {
+>                 .name =3D "ne_gcc_usb3_sec_phy_gdsc",
+> +               .set_hwmode_dev =3D gdsc_set_hw_stay_on,
+>         },
+>         .pwrsts =3D PWRSTS_OFF_ON,
+>         .flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+>
+> --
+> 2.56.1
+>
