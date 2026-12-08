@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796750804;
-	b=zi66KnRx34AdDhcFAmN1rWOtsAsLXc0Jc/PIgqoV3BqdWwetwYXSByJm/IYuFAIfGY+M
-	 Js34MtIIe5vo8ZLLmifN0qkohPqo0O1HMIAKkfvssYf9cDhjBVHz/uIpnvRrPvclJ5dvO
-	 DqBkjGGF2Pv1DWJhswAdXj1+9r/srMujyOPSXNv4GX6PczvEvOPIDZIWpoS6hMnQgDWnD
-	 v6GPWdqQ9JOUw8BEiQmIxKJf6bOVmF6zB0mZLkZKdFXx5dkuGQOyVeHnNirrm+xc92PKQ
-	 cfs0Gbq4u/T4iyesGevowb3/IAvRN6cTzc5XpIVSZc7RPxbDzD79WY8e6s+7hsPAbKA==
+	t=1796753858;
+	b=EbtljZ0AzNZNrnI951xGZ+MDYzJcG2SqyraRuzqYBQJ2aMhNN1dvr+9fww33Y7SuJp+k
+	 uOV/QecpLIVHQ0cISEOKdh95VisemdVLRAwOflxJn6qxUfMb+9uHEbJeWcpHVV2ucAXiA
+	 ObGvl9XpR9ezbXSI+2+4pT4lMXXOa/s2eaiZTDKAFdEw6Np0p23ZbtX6Zqkd0rhmyi0Wb
+	 8HArgFsFjuI/vYLTGQgTGNtzmwl5T4avFV5e3oHxA7z+Ip8aVaqdN/QxRNIfDH5c3+05Q
+	 E3BmJvlZPLFJHmXpEoZike+D+uyD2GUoDhfKSrqqAA9byb6rX9/u9YWwn9GjBhRZxrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796750804;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VsB55qJ18+sxGgDu6M0+5pY6goPNC+QKISUwlGgL2OE=;
-	b=cd1JyD6dYFH1ljmyGb4WA60Yc9v+jcKmg45bEWQWfvViq6lqxvOko3Xj2FI+kVO6yFj3
-	 iv0IZlJev0+8AXtg2DbBRi4KxZS6/L9nWCM/f1jVdYAijzrwspMbijxLjmseB2VImAzB5
-	 6f/hYpX0wU7mN3beX11sTICprwSMlbCrAKYbXgqzf7iiZzmOePwMNqdzSxRDA9RUnaYbv
-	 912IpYgM1Y6+uzuDEyLtnMTOlsOrQcWCxQRQSk1iow8bdX+5lmspfQxz4yeFkhq6yIarY
-	 gIb+Whj0qguu9ov3Tuyb1O5Gb1RxzBPB005EN4ICB/KIuwTW3MGou5KZFRQK3HI410g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753858;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hHMtC0393ccxXO2Tij/NTAFpINfJ2ZPk1fn/U9cckpg=;
+	b=Zg9dATgZncFp3GD89z1ycNRl9NIEmvefjW3WP/s/JeCLNgCd7mdYeDdSNBFrJSyTTHK1
+	 Xom/QI24Lw7i3L7MrM5OOuYpwgQJs8pe17IBtdDGDGHukqiXWeQL3WAUF12Qpu8erkt0y
+	 edrBXQNbWnrQwrgWkatNkrU0H6hTJesLiD31JVoirmwksxnYy5CTO6nPaOr1GZTcwXq2c
+	 X5n92hqnBp3oN/VKiQdWmWP1ggSXW/y7FKX3j+LuiHH7Lcb8gOkBbUGdw7dCCZPU6LaKz
+	 ewgzdgMdSUVwr08Kkqaj69s1OMTyCjSz3ji6upPVp6GuRsoBUKukcL5JA77dkXMJ26Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtSC6g8X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC296606A32F;
-	Tue,  8 Dec 2026 17:26:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtSC6g8X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11CA31F00936;
-	Tue,  8 Dec 2026 17:26:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796750804;
-	bh=VsB55qJ18+sxGgDu6M0+5pY6goPNC+QKISUwlGgL2OE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AtSC6g8XJxStYwK4hXCNgVwQ2jwqDo/NyZNfsMfi+oZ35VLV39qfkrnSBl5Ys0RP5
-	 jBYn+2T718aYNZdmTO7I5DepfdyT4y37rE632HugMqDzQZrD3paadqu8rkCyn1VKHW
-	 qg5bzfiC9qQOXBsrUwnuh6ibtSDMUesm0AOECTOFmefRzNkoIzkBl89gaeeX27ylDA
-	 ipZMe0171NBsMxioUP9bpGgk+IvEWqg+VzvASgGeIZe4lJNwIxG5oEat+9cN485jpE
-	 DAWfowlBRjb1iX3b+b2y8kRJrbadHgO6ROJeoy0pgKfGgB5jzQFSyxE2DBsL2JIk7W
-	 zt9rbBE/85Glw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: bhelgaas@google.com,
-	kwilczynski@kernel.org,
-	alex@shazbot.org,
-	xinmengs@nvidia.com,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev,
-	driver-core@lists.linux.dev,
-	linux-pci@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rust: pci: let drivers opt in to driver_override
-Date: Tue,  8 Dec 2026 18:26:37 +0100
-Message-ID: <20261208172637.922115-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206193147.618146-1-dakr@kernel.org>
-References: <20261206193147.618146-1-dakr@kernel.org>
-X-Patch-Reply: applied
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14830606A31D
+	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 18:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14830606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id DF948E98;
+	Tue, 08 Dec 2026 19:17:28 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 9888060B481A; Tue,  8 Dec 2026 19:17:28 +0100 (CET)
+Date: Tue, 8 Dec 2026 19:17:28 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Riana Tauro <riana.tauro@intel.com>
+Cc: linux-pci@vger.kernel.org, helgaas@kernel.org, dave.jiang@intel.com,
+	anshuman.gupta@intel.com, aravind.iddamsetty@linux.intel.com,
+	mattc@purestorage.com, sathyanarayanan.kuppuswamy@linux.intel.com,
+	yurypm@arista.com, terry.bowman@amd.com,
+	intel-xe@lists.freedesktop.org, raag.jadav@intel.com,
+	badal.nilawar@intel.com, soham.purkait@intel.com
+Subject: Re: [PATCH] PCI/AER: Make pcie_aer_is_native() a static inline helper
+Message-ID: <axhJuHMLe_0HH_1v@wunner.de>
+References: <20261207053236.250114-2-riana.tauro@intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -78,22 +59,53 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207053236.250114-2-riana.tauro@intel.com>
 
-On Sun,  6 Dec 2026 20:31:03 +0100, Danilo Krummrich wrote:
-> [PATCH] rust: pci: let drivers opt in to driver_override
+On Mon, Dec 07, 2026 at 11:02:37AM +0530, Riana Tauro wrote:
+> Commit 49f776724e64 ("PCI/AER: Export pcie_aer_is_native()") exported
+> pcie_aer_is_native() to the "CXL" symbol namespace so that the CXL
+> driver could check whether the operating system owns AER.
+> 
+> After the rework in [1], the helper is a trivial wrapper around the
+> native_aer flag of the host bridge. There is now a use case outside of
+> CXL: Xe driver needs to check whether the OS owns AER before programming
+> the AER registers of a device directly [2].  Requiring such drivers to
+> import the CXL symbol namespace for a generic PCI check is not
+> appropriate.
+> 
+> As suggested by Lukas Wunner in [1], move the helper to <linux/aer.h> as a
+> static inline bool function so that any driver can use it without a
+> namespaced export.
 
-Applied, thanks!
+Code change itself looks fine to me, but commit message could be
+a little more precise:
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+It refers to a pending series to explain that the xe driver needs to
+modify AER registers, but more relevant than the pending series is
+upstream commit 7d8c45885481.  So linking to that pending series seems
+confusing.  Also, instead of references in square brackets, just
+add a Link: tag at the bottom of the commit message.
 
-[1/1] rust: pci: let drivers opt in to driver_override
-      commit: 8eb4e7133d46
+How about something like the below?
 
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
+-- >8 --
 
-The patch is in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+Commit 7d8c45885481 ("drm/xe/xe_ras: Initialize Uncorrectable AER
+Registers") amended the xe driver to unmask Uncorrectable Internal Errors
+in the AER Extended Capability and change their severity.
+
+The driver should only do that if the platform has granted AER control to
+the operating system (PCI Firmware r3.3 sec 4.5.1 table 4-6 bit 3).  But
+the helper to check for AER control, pcie_aer_is_native(), is confined to
+the CXL namespace and thus unusable by the xe driver.
+
+Move the helper to <linux/aer.h> and turn it into a static inline.  This
+is more appropriate than changing its namespace because its size has
+shrunk to a two-liner with commit d1073f5e3fa3 ("PCI/AER: Move AER
+capability check out of pcie_aer_is_native()").
+
+Link: https://lore.kernel.org/r/avs1MPhrZtf7u_uB@wunner.de/
+Suggested-by: Lukas Wunner <lukas@wunner.de>
+Signed-off-by: Riana Tauro <riana.tauro@intel.com>
