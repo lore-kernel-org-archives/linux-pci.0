@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764893;
-	b=wBdBePlgpUW4bNDDAcebEm52JzXk6Ax+tCfQ7+VF57uG5/iBmdtGN1OACfSgFwDfQ4RN
-	 MjOjDSpTMkrxTP31S7rFXWqQg6cMa8xfO7L71lN+C8vCJJUNEG5YGgtfFmimzhkJqFfbd
-	 l+jt3jfIpk8IEkrW8m1pljZ+x/TiWj3E3cENRtzEVjv0+PBrF9UHDM+hjYzgMdBMnVA/W
-	 QirVK1OgfiQ7mWr9FOM/ilg8Cm6olcG6U26yUWTvPBiJq8i5UHs8B6fUTreQLYwW0rFsT
-	 zf02ayVT8DLaNSfbHs7XGzupOuZokuk7D0FnLPrEpieyk9WYHLxFtyudNEu2WsS2Ifg==
+	t=1796764976;
+	b=31tNcGPYKPGwGo8qkdPiDVIjCmx1HsFcoQHJA66sEJIV6AteoVqAnKW2AkpykOG6LJPs
+	 AYfjjo+4EMeOlPpifWEDyh8teVUbo+bGnqLZdhxWt0pXwjVu1Ri/pGfkmSgD05c6lj4Kj
+	 efztvj2DObai8b/xr6dRf2Gj5IgIPfhcEqt9TuskxWfe6NjnxjCdnnIIDglgTd1BxAw4j
+	 f/nigTcAOD1IHzt1PeJK8/vVc9QggigMEvfWh0Plb5ydCrh1XxGME+berXYLvYyHZOYwp
+	 Viha9/WFDulDO9hPclc8TjKxQShNMBH1g3eH6VQahh8XYjmxNjVNqXZw730eC09FY+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764976;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uX+4QhwiFLIIy6vwzEjPAvBw75Nt+RILTVLgZy6AS0I=;
-	b=UMdBVA4oaGJOk47xAIOJfR0r5HNZ8jw2H+lgLsAemc7WoaenbgaEnFDkkQe8D8GGgMP/
-	 X19F4QgZLXcSH+BSWjfrHnljVa2VT3EyzYVx2goUayOJCkEKaLhGGYPIRl8CvRCbplLAn
-	 lv54Rd0RyQIi7OoNUAlaYn0qeKlBnFPT6V0EWsStL1dRfHI087Bxjalj7kLklHu5AstzF
-	 VwNI5SkPdb6bdnBE35vFbvJGI8FIw1MODINIXAK1bGdBYByobj7Ixtq0zApRuSOR41kZ1
-	 smrv60hR1MlVysxqrZlvD6SdipD5swlhA1APTOVipOBl2eT/9pQpTrk2SeZ1MlIWO9A==
+	bh=kexmdLajC7dNQzWyVPyWvmbX5uIYrvf7nBmsZe5Of30=;
+	b=hRbIzEjVAeeIqdKkVzU8mJu8ecZnKMqFAe8blcUvgxb0pfXM0N/aQIlW2K9mj2bS2oFV
+	 Z6IY6CEscWweYkEfgFDFe9XEMisi7tq/yoaTU9Lf0qo7k1yH83aBeeC9xrcjk99UhrNqr
+	 5r6M9jYkHB0MxzjTFpzwUPCFKYqZLq+0FT0L5hvuYpsLArnacoIFqdAt55KzqroZyuIHP
+	 83aOQefJQVFNhs4s0Sjc/hy/ZAuwr4HMCtwSjErlvmC+bhOUkSWnJU0jlmfuk36h1+0V7
+	 8dwoQDgK8+/+tQuLBgkN/FEHmLuMPO85gL5djBQDBV5htBYM/pllblJuXXEQHbWMm7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGQAoQsu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYkMZyMk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD72606A339;
-	Tue,  8 Dec 2026 21:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55CA7606A32D;
+	Tue,  8 Dec 2026 21:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGQAoQsu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3261F00936;
-	Tue,  8 Dec 2026 21:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYkMZyMk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02E101F00A04;
+	Tue,  8 Dec 2026 21:22:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764892;
-	bh=uX+4QhwiFLIIy6vwzEjPAvBw75Nt+RILTVLgZy6AS0I=;
+	s=k20260515; t=1796764976;
+	bh=kexmdLajC7dNQzWyVPyWvmbX5uIYrvf7nBmsZe5Of30=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=LGQAoQsuJaFc/vpR/2MeMEjO1dOSxGl1ln3IpNXS1gnd3h+G23N8vorDTG80xb+YP
-	 LBJy6DPLLqoxm730oEs6LMEprD52QDNEll4e2dN5292MKLfVv7uaEJ4OUGvmYmA0J6
-	 TxQ59K/Yb+7sb9+QPcdVLBHvu1+OD00/Ny+fdbkRourVt8ZkQqe7jLpB9D8CjrziAo
-	 0JpQldXVC0rhHLyH41GSnUF//z5tzeUR37t2wTpz4rSHWHn5FSw0a6Q+RkYS1uGdIi
-	 NwauvMLReQhnx5XmZxB1nYh/8Dj+ac8u5GnRduGartf0WqiFVb7QMD7cwD9DkuTJcv
-	 qa4sv+LYFFnJA==
-Date: Tue, 8 Dec 2026 15:21:31 -0600
+	b=WYkMZyMkTUL3r8zUw96FHbey/DzX62hjhGokz9GyVjBp79n7Uhssmrhf50eni1jg4
+	 GBO/xLEEmG4eV5rhBL0gfSdLDl6hn1PXnzF9h9k80ZoIr/TIVxz0iCgMfM72z/f0ru
+	 Ef4BQiJTJXwwChTfabO5cpnwAonSuHUPc5lWlTRvoNjJHxZyh2bDMsAjcJ3TN2Ru5O
+	 eHEK/acl7KHJsN38qmPRjtl3KeweYqDcW7SlZTVjBJ696EenirMWFXhd8CuvptDYn3
+	 ZtQ4xLOsdKdEhDyQaQ4h4AxLvh8X+IntgOZPixwDJxptZ3NEAdat6PxnqZDZ4YxASp
+	 Jj4eqaHhWE3fQ==
+Date: Tue, 8 Dec 2026 15:22:55 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
 To: Niklas Cassel <cassel@kernel.org>
 Cc: Bjorn Helgaas <bhelgaas@google.com>,
@@ -47,25 +47,26 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>,
 	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
-	Hans Zhang <18255117159@163.com>, Rob Herring <robh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
-	Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
+	Hans Zhang <18255117159@163.com>, Keith Busch <kbusch@kernel.org>,
+	mx2pg@pm.me, Lukas Wunner <lukas@wunner.de>,
+	Frank Li <Frank.Li@nxp.com>,
 	Mahesh Vaidya <mahesh.vaidya@altera.com>,
 	Ricardo Pardini <ricardo@pardini.net>,
 	Shawn Lin <shawn.lin@rock-chips.com>,
 	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Rob Herring <robh@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	Myron Stowe <myron.stowe@redhat.com>, Jon Mason <jdmason@kudzu.us>,
 	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 3/3] PCI: meson: Remove redundant MPS configuration
-Message-ID: <20261208212131.GA1595470@bhelgaas>
+Subject: Re: [PATCH v2 2/3] PCI: Configure Root Port MPS after scanning its
+ hierarchy
+Message-ID: <20261208212255.GA1593242@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,127 +78,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261020122854.1500883-8-cassel@kernel.org>
+In-Reply-To: <20261020122854.1500883-7-cassel@kernel.org>
 
-On Tue, Oct 20, 2026 at 02:28:57PM +0200, Niklas Cassel wrote:
-> From: Hans Zhang <18255117159@163.com>
+On Tue, Oct 20, 2026 at 02:28:56PM +0200, Niklas Cassel wrote:
+> With the default MPS strategy (PCIE_BUS_DEFAULT), pci_configure_mps()
+> only matches each device's Maximum Payload Size (MPS) to its upstream
+> bridge.  Root Ports have no upstream bridge, so their MPS stays at
+> whatever firmware or the hardware default (128 bytes) left there, and the
+> hierarchy below them inherits that value even if the Root Port and all
+> devices below it support more.
 > 
-> The Meson PCIe controller driver manually configures maximum payload
-> size (MPS) through meson_set_max_payload, duplicating functionality now
-> centralized in the PCI core.  Deprecating redundant code simplifies the
-> driver and aligns it with the consolidated MPS management strategy,
-> improving long-term maintainability.
+> Once the hierarchy below a Root Port has been scanned, and before drivers
+> are bound, set the Root Port and every device below it to the largest MPS
+> they all support, even if that is more than firmware programmed.  Do this
+> from pcie_bus_configure_settings(), which the host bridge, ACPI and
+> hotplug paths call after scanning, and from pci_rescan_bus() and
+> pci_rescan_bus_bridge_resize(), which don't.
 
-*Sort of* duplicated.  It looks like meson_set_max_payload() has
-always been broken because it always set the Root Port MPS to 256,
-regardless of what downstream devices supported.
-
-This series makes the core smarter and less broken than that, so we
-should definitely remove meson_set_max_payload(), and removing it
-should actually *fix* things, e.g., downstream devices that only
-support 128B MPS.
-
-We might even consider a Fixes tag, although this area is sensitive
-enough that I would hesitate to backport to stable, at least for a
-while:
-
-Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-
-> With meson_set_max_payload() gone, meson_size_to_payload() is only used
-> for MRRS.  Rename it to meson_size_to_mrrs(), update its comment and
-> warning message, and drop the now-unused PCIE_CAP_MAX_PAYLOAD_SIZE and
-> MAX_PAYLOAD_SIZE macros.
-> 
-> Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-> Signed-off-by: Hans Zhang <18255117159@163.com>
-> Signed-off-by: Niklas Cassel <cassel@kernel.org>
-> ---
->  drivers/pci/controller/dwc/pci-meson.c | 27 ++++----------------------
->  1 file changed, 4 insertions(+), 23 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-> index 8559d132dcde..48e88e425474 100644
-> --- a/drivers/pci/controller/dwc/pci-meson.c
-> +++ b/drivers/pci/controller/dwc/pci-meson.c
-> @@ -21,7 +21,6 @@
->  
->  #define to_meson_pcie(x) dev_get_drvdata((x)->dev)
->  
-> -#define PCIE_CAP_MAX_PAYLOAD_SIZE(x)	((x) << 5)
->  #define PCIE_CAP_MAX_READ_REQ_SIZE(x)	((x) << 12)
->  
->  /* PCIe specific config registers */
-> @@ -37,7 +36,6 @@
->  #define PM_CURRENT_STATE(x)		(((x) >> 7) & 0x1)
->  
->  #define PORT_CLK_RATE			100000000UL
-> -#define MAX_PAYLOAD_SIZE		256
->  #define MAX_READ_REQ_SIZE		256
->  #define PCIE_RESET_DELAY		500
->  #define PCIE_SHARED_RESET		1
-> @@ -256,45 +254,29 @@ static void meson_pcie_ltssm_enable(struct meson_pcie *mp)
->  	meson_cfg_writel(mp, val, PCIE_CFG0);
->  }
->  
-> -static int meson_size_to_payload(struct meson_pcie *mp, int size)
-> +static int meson_size_to_mrrs(struct meson_pcie *mp, int size)
->  {
->  	struct device *dev = mp->pci.dev;
->  
->  	/*
-> -	 * dwc supports 2^(val+7) payload size, which val is 0~5 default to 1.
-> +	 * dwc supports 2^(val+7) MRRS, which val is 0~5 default to 1.
->  	 * So if input size is not 2^order alignment or less than 2^7 or bigger
->  	 * than 2^12, just set to default size 2^(1+7).
->  	 */
->  	if (!is_power_of_2(size) || size < 128 || size > 4096) {
-> -		dev_warn(dev, "payload size %d, set to default 256\n", size);
-> +		dev_warn(dev, "MRRS %d, set to default 256\n", size);
->  		return 1;
->  	}
->  
->  	return fls(size) - 8;
->  }
->  
-> -static void meson_set_max_payload(struct meson_pcie *mp, int size)
-> -{
-> -	struct dw_pcie *pci = &mp->pci;
-> -	u32 val;
-> -	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
-> -	int max_payload_size = meson_size_to_payload(mp, size);
-> -
-> -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
-> -	val &= ~PCI_EXP_DEVCTL_PAYLOAD;
-> -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
-> -
-> -	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
-> -	val |= PCIE_CAP_MAX_PAYLOAD_SIZE(max_payload_size);
-> -	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
-> -}
-> -
->  static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
->  {
->  	struct dw_pcie *pci = &mp->pci;
->  	u32 val;
->  	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
-> -	int max_rd_req_size = meson_size_to_payload(mp, size);
-> +	int max_rd_req_size = meson_size_to_mrrs(mp, size);
->  
->  	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
->  	val &= ~PCI_EXP_DEVCTL_READRQ;
-> @@ -363,7 +345,6 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
->  
->  	pp->bridge->ops = &meson_pci_ops;
->  
-> -	meson_set_max_payload(mp, MAX_PAYLOAD_SIZE);
->  	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
->  
->  	return 0;
-> -- 
-> 2.56.0
-> 
-> 
-> _______________________________________________
-> linux-amlogic mailing list
-> linux-amlogic@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-amlogic
+I can't parse that last sentence.  Which don't what?  Maybe this needs
+to be split into two sentences, one for
+pcie_bus_configure_default_mps() and another for
+pcie_rescan_configure_default_mps()?
