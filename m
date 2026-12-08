@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762320;
-	b=S67opc2rglmW7KSsIstS4zpMG4XOnVcMoqqFsvROKDbL/1wZBJaiil56mejtgFHFAyN8
-	 vkC6YmKan2QfyGKi4MyjtAsQp9+hHsH6miCMgOPtajIxle1qW94YSctZm/MoLrmcQnoFX
-	 Z3E2Hef3h/u7lFy3siJ6+FQV8e/ZTuSKL5d7+jaVw4v6GSKBCT9GjPgzFfNXpUVAX8idR
-	 1iBNAwpHuZp+WrY2it5PZspxsb2TDuNc0MD6pc/AIIh94/Fs7FLGWGCJ49YMFZPhvwnIP
-	 h4z2KMUfJPOGg+rZByCEWl7d5Qts0xscel1C6nOOeiNhIlorWYQZ43vvPBFiXtI83pQ==
+	t=1796762437;
+	b=JW624H8/x/inQdXWMIjRNBZM8WiPAV98a2bkqvXmwcdm/DDLg+ht4xRoQb5stL4dWuaC
+	 HO/QP6HWXKwqSmJ7DeEZLB2PLnIXsVE+n7QHcWCO7nCOx79nutZ0/ACNQUMcZwNm0B6Yd
+	 5wI43hAqPYcE9vNdSB1usBxL6zsLTS/LQQk9Ze8VKCBUqTPTUonzCdvNhhu5UVYtChfsg
+	 hl0+z7Y5Apy2ng9L81M13cvRQtIVQjEeWCQwuDz+8pUokMDLELCSo5yLehsa1fTlQtfIB
+	 B1Si9/7YCNeq4EeoMbnQor2b8ksMRSlhUj0zl8ev50QkWSq0oiSCKaxIhGyNZS9tnAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762437;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fF3RjqFrMCKtxjeJcAX1OhjMj314WJxIb2Bz3UrKUig=;
-	b=ttsm7cMODSpozUdWH9Ctb0BiDYszWdVno1cSzwCvnKdTdb0F9R2Yht6lnezJMCuLCb6k
-	 ZjPwbeTScDs5824tlXPPsITX+osTZkoKhEfVfZ3OvQM8Pm2QmLEoHgSrF1ShXG9F9wgpf
-	 EIfVXxVeq3Qjiafkszh5wGxB8kxbnFiGPppafRAymms9CptF78bqgmostJqlrEI6jbybc
-	 hXjY5MWbqs2/pa6BX1eVps2qDZ04Fnjl/PY2QZrgL+bLJVIvhEUhfEhaOskxq7UzttwFI
-	 cq+im5Twso6x5JkpvCMdbQIBb5FsGepC7hBwppdsLLHRU+SpVjTCcKlSBDyZ5j3ueoQ==
+	bh=99wcGZO001P+swkA5ulrJ1wSjQRIxwvdxw9WpDyYxH0=;
+	b=rogYsNyb0l+FMKfnW+6SJSkZJjPp1Spe0Z2qx/JGLENaBz2Vn34Q2dP+SFn14dbymUSM
+	 HBMLSjUw5lCCXjOqwC8ZMDDbAaJoUjwT6pTXhIU9BoNMLXpM8OJNHLlaDtz1PWlbvGQlZ
+	 +fqTsKftAP1l/GInu/HERarl37sZabJrMGGbJmUXKjx6nbey8nOfBtneojW+yJvdm6vad
+	 1mp5Hzn00wmnbQOqmfJn6/ZtzTej07oZDxzft/edwvzpIhS1/NaSMi0viO0QGYUQ4EXlZ
+	 Y6KDn4CRvRaIGzwUm8TYPxpDs5DP/aIo7kg7AJ4RMvD4MK5jt+xP/qg4bkfqdpu58fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4zr4L0P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiNRiBoW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792F8606A31D
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 20:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213A2606A32F;
+	Tue,  8 Dec 2026 20:40:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4zr4L0P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4A91F00A10;
-	Tue,  8 Dec 2026 20:38:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iiNRiBoW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36AE1F0092B;
+	Tue,  8 Dec 2026 20:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762320;
-	bh=fF3RjqFrMCKtxjeJcAX1OhjMj314WJxIb2Bz3UrKUig=;
+	s=k20260515; t=1796762437;
+	bh=99wcGZO001P+swkA5ulrJ1wSjQRIxwvdxw9WpDyYxH0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H4zr4L0PkFtPF1ZdwUVTQLuSQWMmpYylbiSt1hor4SprxUOX52ljjOMVmLhmdv4/T
-	 ngSkEJRKR2Cwn6nSsnHdRXk8HyKLOgGaf8cwn4OIUNWDOBtYHV2BCFh1usZIR3eCVe
-	 a/fdw09cBJwKchMgsgbC2JtcjLq1PWqqMqyYekMN17fhue2m0zNTRfyj0asS9lIyjR
-	 1qR9sY0jaKOvnlVdBYUCRKAWW7IBRMBrvHKPjDzgrLByM9AYLsdRoxVe1aVN3V7l0O
-	 FfBx3TY1Q83JQX8Cfuev7nrfGh+VM3VTr6bCxUTCcz9JgTelT4eRksE0tPLOs/biak
-	 /C2YURpdSXqEg==
-Message-ID: <sashiko-outbox-257431@kernel.org>
+	b=iiNRiBoWtLqb01bkB8gWuR+FpMOjTZwFPPiVp49ZLvY9ANXef2Qm8ux6nt25fsEhP
+	 bdmxIoNxCmYTc5kZtu6KTAxuuENKbUQt5avVxMFSEHNJOK2LehMN7iUWVimTjcjYBK
+	 ATlgHlIy/PKKLEaseziaiyAqvd4cQBgh+CN3F9MZ+E+Qf2v5rtozkLqIz2VmOt0VXC
+	 jmtZqFoyi8DiM3xSvZFgdxfDQhhb0e7n8GeTT6PQrMzeHilhvqD+Ma6YAESx4A8O8k
+	 j49Mnr/xgsUJN9Sl/isN3hDDVd+VbzJAqvBPC+dRz+pkPQOcCDlOlzBNJsQHFvMhm7
+	 WvTYsI5B4V2Ug==
+Message-ID: <sashiko-outbox-257443@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/7] PCI: rzg3s-host: Fixes
+Subject: Re: [PATCH v2] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI
+ class on Gauteng W3S
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudiu Beznea" <claudiu.beznea@kernel.org>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
-References: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
+To: =?utf-8?b?U3RldmVuICdTdGV2ZScgS2VuZGFsbA==?= <skend@chromium.org>
+Cc: linux-sound@vger.kernel.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261208-gauteng-audio-class-set-v2-1-fb62213aa5f1@chromium.org>
+References: <20261208-gauteng-audio-class-set-v2-1-fb62213aa5f1@chromium.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -59,21 +60,46 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 20:38:35 +0000
+Date: Tue, 08 Dec 2026 20:40:36 +0000
 
-Sashiko has finished reviewing this 7-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ALSA: hda/intel-dsp-config: missing Signed-off-by trailer in
+  commit message
+--
 
-- Patches 2-4 and 6: no issues found.
-- Patch 1 ("PCI: rzg3s-host: Track the controller suspend state"): 1
-  potential issue (1 Low)
-- Patch 5 ("PCI: rzg3s-host: Initialize the IRQ domains after th..."): 1
-  potential issue (1 Medium)
-- Patch 7 ("PCI: rzg3s-host: Fix NVMe resume errors after s2idle"): 2
-  potential issues (1 High, 1 Medium)
+commit 398a9ae49d1fc0395fc979ef9baaf2e9030d7e8e
+Author: Steven 'Steve' Kendall <skend@chromium.org>
 
-Detailed reviews have been sent as separate replies to patches 1, 5, and
-7.
+> ALSA: hda/intel-dsp-config: Override Apollo Lake PCI class on Gauteng W3S
+>
+> Gauteng Education Dept MODEL-W3S laptops advertise PCI class 0x040300
+> (HD Audio, no DSP) on the Intel Apollo Lake audio controller
+> ([8086:5a98]) even though the board uses an I2S ES8336 codec with no
+> analog HDA codec and the firmware otherwise sets up the DSP.
+> Consequently both snd_intel_dsp_driver_probe() and SOF's
+> hda_dsp_probe_early() reject the device for DSP use and fall back to
+> the legacy HDA driver.
+>
+> Add a shared snd_intel_dsp_check_pci_class() helper in
+> intel-dsp-config that treats PCI class 0x040300 as 0x040100 on
+> Gauteng W3S Apollo Lake systems without modifying pci->class, and use
+> it from both snd_intel_dsp_driver_probe() and hda_dsp_probe_early()
+> so SOF can claim the device. This fixes internal speaker and
+> headphone audio output but not jack detection.
+>
+> This patch and its initial changelog were generated by Google
+> Gemini during an interactive debugging session given
+> dmesg, lspci, DMI, and ACPI DSDT dumps from Gauteng W3S and MODEL-W3S
+> laptops to diagnose why SOF failed to bind. This change was tested
+> on physical MODEL-W3S hardware.
+
+[Severity: High]
+The applied commit message is missing a Signed-off-by trailer because the
+Signed-off-by line was placed below the "---" separator and stripped by
+git am.  Moving the Signed-off-by line above "---" will preserve it in the
+commit message.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208201605.4099=
-948-1-claudiu.beznea@kernel.org
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-gauteng-au=
+dio-class-set-v2-1-fb62213aa5f1@chromium.org?part=3D1
