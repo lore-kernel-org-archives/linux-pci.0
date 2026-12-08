@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701582;
-	b=PdE9rQPsh59hLU/+5ze3ybfe2R92PYs5jxYS3lsQBiPGGbi0nCV7GsuwRTfTfOUpcJvE
-	 VkekP/e25EV5qgLtuOynw1iIFNi9OkbORi8VvW0C3M/EssaYN8Y/4RZTZRAIlqaDj5jJI
-	 hOmJabZpZRLmaRc0leOQB7qiiv9/mfNwVwlji9HojWP6nzkJ/hwGLssu8Vvnv5ljqW0AR
-	 Fxdobdy6srD/xYpFOIVanGlL7408ZOptfuEEQeClJEyqStlGygwzFm9/WM/xfPm/GJ+fi
-	 c7ddZd8YtakoJYS6KO4XLEX5ghHKVjwyrc6VZ/etiyinE5KpzXEYlBzsyUI7bIiOwGA==
+	t=1796701589;
+	b=mLywpgLcCd5Jvx+QJPEVT8MgpLoxtNoMBiVrlPb2NKhuDpNdjRhvYmgOe6E8Yv/0O4Ll
+	 j1lDRvU8YBFRMoQCVvnwyIHjni+SOlONNcF/lHUPGAiGONZW9B4jUYyNZbEPVBa3WeWHU
+	 aJS2bt5uWL+2oWz6LCgL+OH+tfwe0rEKkbSFAFy6TzQonP0RdhZ3G7CcO2fdvBHDdPORx
+	 1jnHBLpypPYyO8JMEL5SNaRWCXTAn/giVKUDNP5yyodTEK68ijYk/FsWCpO1lwdZpRblU
+	 qtHB7aJ7AWSW38RvjOICHze+B6CGo3JNXAHpAlpK0+6HQT8HtXsLmyelxGfZESGnw5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701589;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+tAQ4E4sSN/itxKw6l5Nz2BvQzBQTz+d7KDjsH5duUk=;
-	b=DPUHRzm02Ib+xWDZVvcbzVmJXdP67zHqzqH1cvGilJrW44IZITbMp0K5m4yioUyZVHu2
-	 YChCr9RE2SIrTpd2/SaU1mxGSksG0gwSdBEcr4BuhwpSWut+zPM1a4xdjKBgwoJHr7FeC
-	 C2OFsk5vQUTgAqe+jo1Ipr3G4i3QqT5dLBeyuv6GQcNyyPnLENmTKhscVn2gDVazyOSsL
-	 MajRa1TuppCR9NUQ7DJX5bbSmln6UHZN+XUKvAd/+PX0jsmhvKWi1lQjoCKE6dWOnHDDy
-	 GGpZji21LMd1CuXLCYI3D3ADl6ZMYCOFWSw2CoF21KKz1wwAb94O1beaxcGaQeqS2YQ==
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=GefHDor+fBiQdas0lfr835tZuvqkPaekiReePF3zxj0=;
+	b=uamdv1VirXerOcL6Jf0tC3/U9ewTvRcHYK5VgIC64uA79bYCBHoFGhdd3WZMe5YuVIGj
+	 G7UiD6sNih8LxcIyBhaZfdjFaxFMgWh/bPN/Z87fVqqCfk/QcVxde1z088reclnY/cLLg
+	 tj6D5CeyJN8TDtbpMnf0399GhkyhgHxShP6+iJvEXsXnuSJJQUyjP5+CUY4HyIThNzgDs
+	 uqL7KYgYmKhrHKPhbwMmx/p+pmjzyUNdYvSBX52DUF8KwmvzIxDa8UYLhLrCE0bnsngqj
+	 5Gg039nzXUdPLFSL4AqYQ8IKb9VToqI2DuYzCjCiTAjGR/3tYJuVRU+eeCpl+DJ+XtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gqWxUjqP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=by0b3mFs;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DAF7mCJY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UcXVRLe9;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A793606A31D
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 03:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A793606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE5B606A33C
+	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 03:46:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE5B606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gqWxUjqP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=by0b3mFs
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDLTX956176
-	for <linux-pci@vger.kernel.org>; Tue, 8 Dec 2026 03:46:20 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DAF7mCJY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UcXVRLe9
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDMex3117798
+	for <linux-pci@vger.kernel.org>; Tue, 8 Dec 2026 03:46:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	+tAQ4E4sSN/itxKw6l5Nz2BvQzBQTz+d7KDjsH5duUk=; b=gqWxUjqPLIuL5ZoP
-	Pfvu55rKRVndnwITmeTL6LkOXaIBLXEw8/I+JjgmuN9uo/Qa3sGLuR7PA5Z2mvc8
-	rKpUBOEXR71rDH7dXD9ZSuTwamPY+SUWyXKReTrLdqjxfDIPZuSBYQ1elrgthRRo
-	ctBKZZ+NWl14n93WPrD6lgkinhq+X+4sJ+7I1ah2u2YkMQUFXt9mci+fuW7IYPFT
-	AxrFRRF7afFxnJmGgVfOghTI51mJ+ZPqbpzdJFEUaKxcq23t/pEo93byTGZM0QRc
-	bFEoW8jTI46Ou9IetaBguv+rJN5ZC/dXotGcSSxYWD7w6U3uEbaqGhbzN98J00BP
-	2zX+nw==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hcs6b3-1
+	GefHDor+fBiQdas0lfr835tZuvqkPaekiReePF3zxj0=; b=DAF7mCJYnemeUO2i
+	f1r54B7NaP10kiUGQSI3kVtnpGfHSMzIDKlyV/Ky/fhApK89Ct5dZgHN6P/O6/eu
+	iN3dOzd3xkge0UY5LcmQoEB9O/kXew3kMrrS1L4mY1GD4MIXF9DmBJ8ORL9wKYQ3
+	ji+s7YV4nMWYtft+lsNjqgcHdsLMEuwNEM+c6AWbXYJsKXM1QT7WBgUxg3OC7L3s
+	DeipYrLNTWrK3PhuYEupIj5Bfgr6SHhAKGIutTPcSR7HtlZmlHtwSgAZsC2LX95G
+	MncfuhkbhSMtSZiuG7C6d967trUrOeFVsJuvdftOCWDk6KjiShyS+eO6INnMPH2p
+	Ox8/zg==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw9vub1t-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Tue, 08 Dec 2026 03:46:19 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f022026e60so5729715ad.0
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 19:46:19 -0800 (PST)
+	for <linux-pci@vger.kernel.org>; Tue, 08 Dec 2026 03:46:28 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0651873abso37295235ad.2
+        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 19:46:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796701579; x=1797306379; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796701587; x=1797306387; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+tAQ4E4sSN/itxKw6l5Nz2BvQzBQTz+d7KDjsH5duUk=;
-        b=by0b3mFsYwiXfyCkg7ygkaqG7Fl4zGgsN9SrHcnaeHV+XBjLHVj62kzohtggb/Rzns
-         zbo3f6htrqMPSDyURw00/W5+JeVQbAp8v7PXk+kO2IF4Dwo2usgStJ0DyKmGSMetr3Ki
-         GF78DynEa2PVxBgmkgakEZb1zCw9vISNYqqpb+21Ex2Nf6lBwJjosL+WiMXJKEBKpkfs
-         MY3CyDcu5NeMIOA7wO0wHt9zo0OE1gEc+itwyJ81ACZ1aDx2wl/SMpa1tCakA0BljzgS
-         YmHnxNqJhdJ03pvhuAUYKfl1Ruh5OGgJvah+k9TPZRX5t+DrBBZ01sRACUzd0alKEM2g
-         Yi4A==
+        bh=GefHDor+fBiQdas0lfr835tZuvqkPaekiReePF3zxj0=;
+        b=UcXVRLe93Z3iQsowV2pDPNu5NfLrQzayUrFI9khZ0gLeKGzikwQw02kNGUuEqfQMS+
+         DtURo8K9cn+OPQvTFvBLjjMs478+vwIVVhgH5aDB7+9XyX+wgRga7WnkTUzClS3muPdj
+         QqqNNOBFDIs1R9uDS8C7La/9vBccoEhcSgdNPF4NGsRZq267BCrM4B7ly/qOjclQIfvK
+         RTqh3J1ajvg2ZTqY10cT+p2zFTpLcANAvC5bd6MYPhKuS3YjpI/eXV3qhtj6hQxiW/Vg
+         YzqhYCxhu3wSCZQpghM73fxruTZIiU/52g7oB7uJ3D9kbTIBb0t8z9p2e5hcjEKMFmRp
+         2hJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701579; x=1797306379;
+        d=1e100.net; s=20260707; t=1796701587; x=1797306387;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+tAQ4E4sSN/itxKw6l5Nz2BvQzBQTz+d7KDjsH5duUk=;
-        b=UlM7GsQopIVb1FBBSYuN9ctVUOjzf24NKEbcczf3DgWhMvqCRFCeIvHk6Dn3bYMCQQ
-         q7Q02DDCJVNRh5X6ikYJ+1DGStrUiLJzFegw0ewrLIt9ru64Yo+AB8AkxZ+hyx/Vzdv7
-         hHcdSIldqoXe0Wc4Ho5yut6oI24uWm3fXz5HCsOg0y1svFbXDRyAB2DiCmmTa31pL700
-         2FTOmuszz5dI8KeB5mq1xkzB02fVgGgjOVVA1nUcP1RLfMnSOeVL0Xn1Y3lsvA1Glrb6
-         SlXA6Fsi8QtGt34cKgNuHGNx4K3KgT91/oxEe+167aLfSoOKQvNfhlD/6sNdTLXQYcWd
-         OnVA==
-X-Forwarded-Encrypted: i=1; AL+hErHuaUNVPUKH8xJjl1iFvEtscnFpsMMUQ8yFbvoeL/lctUM1NGAaRk1imFeLUyRWSP5SOqHJ2bpNnbo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvBv/BRudL36uurU2/eykH6lSSSaQ0w/zXMNP/+MPsMBDdsR/S
-	cqgna/Fhi6X7e/15lQfUZODBdUFdUIMmmoirTQp02e9OpnZxHfWBTYupvGIAAT93H1rAPW4P4KC
-	Ip7kQ+xIHlCkeV6NPabUt0jEv+gEnes0gMvI2Yc9mNoI1Llh/oqGvyb+m1Qh0kWg=
-X-Gm-Gg: AZFdTZfdSszH6BdVzPwt9RJRxuSavc0w+iBrWvsam7MR5jsZsqN1ryWvQA+6r/ACOZG
-	Eoq98cmiQKHnCDh48DidAajDer81O7EsUGxWrow2evnFoFlAJCMT/vzsLCk992teorZk8jVoVk+
-	jWSymA8XvFR+vRKxKFdb2+m2yDONBizgUeEzx1Bo5Vlpnhydc2eN8+//o9FOLn3TBm2jVuEBJE9
-	hBtrn3wVasBqygHZYGyI9EpFb4L9ng8eETHH6s4hbg8hhHyHfK2jKw/hZ01JpbOYXmmzlGcjaRn
-	oRhaG/GYKH1G3P0Axi9t9pF0lip0O1aE31BlK4UGKAtCUYAl8vCQk4eIyzPeA6aJHJe7OjJfZ2H
-	/MdAeaqm7GHW1NVmzsYr90l2DeN6Y9lHV++vzxgWIB/sBnS3XGPKBuFHyYOsEP5oKEH26B6mkEL
-	zPLqjV
-X-Received: by 2002:a17:903:350c:b0:2ed:238b:7db1 with SMTP id d9443c01a7336-2f3fe160bf3mr10577525ad.13.1796701578876;
-        Mon, 07 Dec 2026 19:46:18 -0800 (PST)
-X-Received: by 2002:a17:903:350c:b0:2ed:238b:7db1 with SMTP id d9443c01a7336-2f3fe160bf3mr10577285ad.13.1796701578391;
-        Mon, 07 Dec 2026 19:46:18 -0800 (PST)
+        bh=GefHDor+fBiQdas0lfr835tZuvqkPaekiReePF3zxj0=;
+        b=Oui83YMFuT3qkX1n3p+PCchMLprL1VoV+QxJKvoaVTLtW0JZXo70krAnmaYimn3ZmA
+         j0j/uNpN4bnyobqSl4iWXbjyaLMLLh0yzTZdhh2RIzN+Qqe6tY0L3KAsPqwcIyLRafcY
+         oN3jSiCjULmEXJT1T31fG7+vyFJbvOKOPI8PEQalLsmx+f+x99LfTxEwQGWvU/6oabOA
+         /Ufhxu275Tb1ZI/xnTlrVvarJZ2cTHv0KrbzvBWQ2FkC66oW9hceR86X76R76mAKI9wt
+         L4CXppalsa+V4Jt+GODDvgTtoPIqaZN/awIhpOJpHWE4Wf2iG+w7fX9Z11MP2EyGIzol
+         /HDg==
+X-Forwarded-Encrypted: i=1; AL+hErH1YuFN5OrmPw5aHTKgI/9ywmEDhtxBfkTy59Md3xADXHaCSK9A6Oy3cIkmHFySuP3WVNFDwVt3dO8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGivTVPvv45hoF1DXCv+28MFPDH1//L3yE00sk2+l7hNun+AoNH
+	2R+NHrKCgqyUf9DYlHdWhM93Kiz5WCaR6g8UPyLFQS9Mh0V7mBHUBVqtCnabRaDRWceTgFABBU5
+	0h3SY6+EuoMjPDZqkETnP763JSu7AvJqwGLHvlOPefFm7YjTXC1JJCxf84HfH09U=
+X-Gm-Gg: AZFdTZdQSWumBS1FLBY12/2uHV/fdbpFEuBn/SHNmc56y9OVVTh7EIk8XGNL1C/3SM5
+	xq7pyBB8P7Mo1KIwUZ0Hh3ggB6kE3wYJxO4sfI/N4vGMsq8iqJXUN0yW1Du+Y+YKqTcg0CMrY4h
+	R4Z8O22AwTTOj5y2SY6We8dC4sr73qYDVa+IODhNcdmivEwcAw2fY4tNN6v5b0D1/3wIXNfjpSH
+	CzQDAuS1ihAcyurgWZOje46gc0ttrgR0+yspC+iPE1lwxs78Y+ASo7ALebF4qkVj/aZl78VZ3u3
+	1d35rNeC9kQ+EbXswVDZpW3S4UgoJYmizGb5/6tL7dskyqxeK/UYJnrDAYb7uuYNdNvXAkXk9X+
+	wZkv0Hmuf5BfjwjcLQBO23e6QEk7F+T6LKCvsheeqbAweOqtFZntPnx2Hb+bwvsEp2/1Mu1hPv6
+	k7aRo5
+X-Received: by 2002:a17:903:450b:b0:2f0:b7be:24ac with SMTP id d9443c01a7336-2f1ba0c83f6mr82138985ad.17.1796701586612;
+        Mon, 07 Dec 2026 19:46:26 -0800 (PST)
+X-Received: by 2002:a17:903:450b:b0:2f0:b7be:24ac with SMTP id d9443c01a7336-2f1ba0c83f6mr82138805ad.17.1796701586081;
+        Mon, 07 Dec 2026 19:46:26 -0800 (PST)
 Received: from hu-jkona-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm58800275ad.46.2026.12.07.19.46.11
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f321sm58800275ad.46.2026.12.07.19.46.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:46:18 -0800 (PST)
+        Mon, 07 Dec 2026 19:46:25 -0800 (PST)
 From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Date: Tue, 08 Dec 2026 09:15:52 +0530
-Subject: [PATCH v2 1/9] clk: qcom: gdsc: Use GenPD hwmode to keep GDSC
- enabled across suspend
+Date: Tue, 08 Dec 2026 09:15:53 +0530
+Subject: [PATCH v2 2/9] clk: qcom: gcc-glymur: Register set_hwmode_dev
+ callback for USB, PCIe GDSCs
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-usb-pcie-gdsc-suspend-v2-1-9d9ef2e48434@oss.qualcomm.com>
+Message-Id: <20261208-usb-pcie-gdsc-suspend-v2-2-9d9ef2e48434@oss.qualcomm.com>
 References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
 In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -142,110 +142,289 @@ Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
         Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
         Ulf Hansson <ulfh@kernel.org>
 X-Mailer: b4 0.14.2
-X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b177d8b cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=bd7+w+PB c=1 sm=1 tr=0 ts=6b177d94 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=NuUCN_VPl_z90dSYpTgA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-ORIG-GUID: N6oH_0X2EsYngOSSGZ_1TtSj6JHeVRPx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfX6ivc1MhH9aS0
- 4PnFFIkFEUVwh12F6V/xr71RcQHYxGwLpKcDGt/lJMtotYhS6ZuCvoEcU0C/pRn2T8eJx3FF32e
- iQBMo3W969p6aaDHsfaR15kvV5S5i2nso8c88s+eHt0+bPm9Oy2t5n3W8iGdhXIgOaHQtY0wt0B
- 2v2cJdCzO5pTIJa7JPfra+LkgN7TTihVw7pSs7qqV3rZqLImp0dkfM6RS8E3MyICj/9beZ7huaU
- wo6DJdPvyzM+FQb5ZjwR3EMP/uRwsEMG7U9lbGMAJydJIah5x+XvvOuiKxK5cE5/j0WvVZU4xB0
- As/jtOkFkytO114VGhFDanPLlLHy/92yHouJWwFx/yu5lpxZ+hfnIpBZytfjif4GX4ZsVHNXqXb
- in/35xoDgbB5/tYGdERboIgiAbaN3gMPytDhHfYCylfE0tQUmihkrR34sJDnyEq5f9RdIhxAKW2
- Jq0Jqd+hUQdl7mFeu6w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfXwBbRR9baUzAY
- ePdoq426wn+77wXB+uvy+F670cwbVAohpY2pkEgeWPMEv4rza0S2kd9DcjOHVOYlqAmOay3Zg4c
- Yw0kkPQG9m6nq1jZ7its57MsO4zaXpY=
-X-Proofpoint-GUID: N6oH_0X2EsYngOSSGZ_1TtSj6JHeVRPx
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=DIGDBJpTELtvEum99LgA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfXyWVTiGAOHY/x
+ D1o/A1iJTUOf6rX57fMaDa/zreuiAsknFwjl/Bf7L1YAhRDzlSwYevkQqpcOu3hVA8L+ReWj2W+
+ v98C3o0DDEuQqogYp8l8BpIpn4IFa03tmOuo21EHexB5bhuH1whV2La7uJe/6ZY7106Y4L2rlzU
+ 3mflvGlNxg/x9dbcshmMZoY8YO+nkmvOC5rY0kxUBliT1nefpwYYBNhzDbbN3BWjD+kmXWtJWZO
+ W3yJrteyNstOcS/kGhtvEZKZhFePFm3ase3BHLcdFZ9HN/LzHFRUne1pdxbw+YfwO4oXiXkJR7l
+ ln+ouTia7zL6d7K8CD+73lP2WljyI6/0NebeVgT5cv2xH8lV0wNQPmj59Hv2tD3owUhgg9DbWfH
+ zBwDg1tDLOnjkZ1RLrMyctKJxnbHesGIkMHepCZTXTfjXf7HyVQDBQ73ozukZBTEgLgmn56MLY6
+ SdogIf6srrtnWO4TGXw==
+X-Proofpoint-GUID: zrfpM5IK1ENRXlDaFQLGaBQCAQ4v5jC9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxNCBTYWx0ZWRfX3dVffZ0moJUo
+ 3MB+oFFqYblhT9gzD2f475iGEJWuHy/rkAt8KJ90Hnb1CtpLpOXecIkFCniGSEXl7/rlufWbcZE
+ x8kYVvsQ/sXmtIwAs3k3ete+IkYmqnE=
+X-Proofpoint-ORIG-GUID: zrfpM5IK1ENRXlDaFQLGaBQCAQ4v5jC9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080014
+ priorityscore=1501 adultscore=0 phishscore=0 lowpriorityscore=0
+ impostorscore=0 bulkscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080014
 
-USB and PCIe GDSCs need to remain enabled across system suspend for
-certain use cases, such as USB host mode and PCIe non-D3cold. These
-GDSCs currently use PWRSTS_RET_ON, which keeps them enabled after
-their first enable even when consumers no longer require them.
-
-These GDSCs have a HW mechanism to stay enabled during suspend while
-allowing the parent voltage rails to turn off, with HW handling the
-parent transition to active voltage rails. Use the existing GenPD
-hwmode interface to let consumers dynamically request this behavior
-only when required, and clear it once no longer needed, allowing the
-GDSC to be powered off when unused.
+Register gdsc_set_hw_stay_on as set_hwmode_dev callback for USB & PCIe
+GDSCs to allow the USB & PCIe consumer drivers to keep the GDSC ON based on
+the requirement in USB host mode and PCIe non-D3 cold usecases. Also drop
+the PWRSTS_RET_ON flag for USB GDSC's.
 
 Reviewed-by: Taniya Das <taniya.das@oss.qualcomm.com>
 Reviewed-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 ---
- drivers/clk/qcom/gdsc.c | 21 +++++++++++++++++++++
- drivers/clk/qcom/gdsc.h |  2 ++
- 2 files changed, 23 insertions(+)
+ drivers/clk/qcom/gcc-glymur.c | 46 +++++++++++++++++++++++++++++++++----------
+ 1 file changed, 36 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/clk/qcom/gdsc.c b/drivers/clk/qcom/gdsc.c
-index be9c14eb7b064f988bb4b330c8784cab82e43b2d..7b2b9ad0485e6035af6c72d035ceb2bb8f4155e5 100644
---- a/drivers/clk/qcom/gdsc.c
-+++ b/drivers/clk/qcom/gdsc.c
-@@ -345,6 +345,13 @@ static int gdsc_disable(struct generic_pm_domain *domain)
- 	struct gdsc *sc = domain_to_gdsc(domain);
- 	int ret;
- 
-+	/*
-+	 * Skip GDSC disable if consumer drivers requested
-+	 * to keep the GDSC ON in HW even after suspend.
-+	 */
-+	if (sc->hw_stay_on)
-+		return 0;
-+
- 	if (sc->pwrsts == PWRSTS_ON)
- 		return gdsc_assert_reset(sc);
- 
-@@ -746,3 +753,17 @@ int gdsc_gx_disable(struct generic_pm_domain *domain)
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(gdsc_gx_disable);
-+
-+/*
-+ * set_hwmode_dev callback for GDSCs that let a consumer request that the
-+ * GDSC stay powered in HW across suspend, instead of being torn down.
-+ */
-+int gdsc_set_hw_stay_on(struct generic_pm_domain *domain, struct device *dev, bool enable)
-+{
-+	struct gdsc *sc = domain_to_gdsc(domain);
-+
-+	sc->hw_stay_on = enable;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(gdsc_set_hw_stay_on);
-diff --git a/drivers/clk/qcom/gdsc.h b/drivers/clk/qcom/gdsc.h
-index 2f9665b664e606234fcc632c3f6b302a448d06a7..12bf74a1b2a431cefdab955de15ae6b01db7a10a 100644
---- a/drivers/clk/qcom/gdsc.h
-+++ b/drivers/clk/qcom/gdsc.h
-@@ -79,6 +79,7 @@ struct gdsc {
- 	bool				needs_icc;
- 	unsigned int			icc_path_index;
- 	struct icc_path			*icc_path;
-+	bool				hw_stay_on;
+diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
+index 186c779e30846fef5fbcf66d114d58389d72efa7..4ef6d1a43d6e2e99e611bb094602d4ea2b6c394c 100644
+--- a/drivers/clk/qcom/gcc-glymur.c
++++ b/drivers/clk/qcom/gcc-glymur.c
+@@ -7485,6 +7485,7 @@ static struct gdsc gcc_pcie_0_tunnel_gdsc = {
+ 	.collapse_mask = BIT(2),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_tunnel_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7499,6 +7500,7 @@ static struct gdsc gcc_pcie_1_tunnel_gdsc = {
+ 	.collapse_mask = BIT(1),
+ 	.pd = {
+ 		.name = "gcc_pcie_1_tunnel_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7513,6 +7515,7 @@ static struct gdsc gcc_pcie_2_tunnel_gdsc = {
+ 	.collapse_mask = BIT(3),
+ 	.pd = {
+ 		.name = "gcc_pcie_2_tunnel_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7527,6 +7530,7 @@ static struct gdsc gcc_pcie_3a_gdsc = {
+ 	.collapse_mask = BIT(4),
+ 	.pd = {
+ 		.name = "gcc_pcie_3a_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7541,6 +7545,7 @@ static struct gdsc gcc_pcie_3a_phy_gdsc = {
+ 	.collapse_mask = BIT(5),
+ 	.pd = {
+ 		.name = "gcc_pcie_3a_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7555,6 +7560,7 @@ static struct gdsc gcc_pcie_3b_gdsc = {
+ 	.collapse_mask = BIT(6),
+ 	.pd = {
+ 		.name = "gcc_pcie_3b_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7569,6 +7575,7 @@ static struct gdsc gcc_pcie_3b_phy_gdsc = {
+ 	.collapse_mask = BIT(7),
+ 	.pd = {
+ 		.name = "gcc_pcie_3b_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7583,6 +7590,7 @@ static struct gdsc gcc_pcie_4_gdsc = {
+ 	.collapse_mask = BIT(10),
+ 	.pd = {
+ 		.name = "gcc_pcie_4_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7597,6 +7605,7 @@ static struct gdsc gcc_pcie_4_phy_gdsc = {
+ 	.collapse_mask = BIT(11),
+ 	.pd = {
+ 		.name = "gcc_pcie_4_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7611,6 +7620,7 @@ static struct gdsc gcc_pcie_5_gdsc = {
+ 	.collapse_mask = BIT(8),
+ 	.pd = {
+ 		.name = "gcc_pcie_5_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7625,6 +7635,7 @@ static struct gdsc gcc_pcie_5_phy_gdsc = {
+ 	.collapse_mask = BIT(9),
+ 	.pd = {
+ 		.name = "gcc_pcie_5_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7639,6 +7650,7 @@ static struct gdsc gcc_pcie_6_gdsc = {
+ 	.collapse_mask = BIT(12),
+ 	.pd = {
+ 		.name = "gcc_pcie_6_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7653,6 +7665,7 @@ static struct gdsc gcc_pcie_6_phy_gdsc = {
+ 	.collapse_mask = BIT(13),
+ 	.pd = {
+ 		.name = "gcc_pcie_6_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+@@ -7677,8 +7690,9 @@ static struct gdsc gcc_usb20_prim_gdsc = {
+ 	.clk_dis_wait_val = 0xf,
+ 	.pd = {
+ 		.name = "gcc_usb20_prim_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
  };
  
- struct gdsc_desc {
-@@ -94,6 +95,7 @@ int gdsc_register(struct gdsc_desc *desc, struct reset_controller_dev *,
- void gdsc_unregister(struct gdsc_desc *desc);
- int gdsc_gx_do_nothing_enable(struct generic_pm_domain *domain);
- int gdsc_gx_disable(struct generic_pm_domain *domain);
-+int gdsc_set_hw_stay_on(struct generic_pm_domain *domain, struct device *dev, bool enable);
- #else
- static inline int gdsc_register(struct gdsc_desc *desc,
- 				struct reset_controller_dev *rcdev,
+@@ -7689,8 +7703,9 @@ static struct gdsc gcc_usb30_mp_gdsc = {
+ 	.clk_dis_wait_val = 0xf,
+ 	.pd = {
+ 		.name = "gcc_usb30_mp_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7701,8 +7716,9 @@ static struct gdsc gcc_usb30_prim_gdsc = {
+ 	.clk_dis_wait_val = 0xf,
+ 	.pd = {
+ 		.name = "gcc_usb30_prim_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7713,8 +7729,9 @@ static struct gdsc gcc_usb30_sec_gdsc = {
+ 	.clk_dis_wait_val = 0xf,
+ 	.pd = {
+ 		.name = "gcc_usb30_sec_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7725,8 +7742,9 @@ static struct gdsc gcc_usb30_tert_gdsc = {
+ 	.clk_dis_wait_val = 0xf,
+ 	.pd = {
+ 		.name = "gcc_usb30_tert_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7737,8 +7755,9 @@ static struct gdsc gcc_usb3_mp_ss0_phy_gdsc = {
+ 	.clk_dis_wait_val = 0x2,
+ 	.pd = {
+ 		.name = "gcc_usb3_mp_ss0_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7749,8 +7768,9 @@ static struct gdsc gcc_usb3_mp_ss1_phy_gdsc = {
+ 	.clk_dis_wait_val = 0x2,
+ 	.pd = {
+ 		.name = "gcc_usb3_mp_ss1_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7761,6 +7781,7 @@ static struct gdsc gcc_usb4_0_gdsc = {
+ 	.clk_dis_wait_val = 0xf,
+ 	.pd = {
+ 		.name = "gcc_usb4_0_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+@@ -7773,6 +7794,7 @@ static struct gdsc gcc_usb4_1_gdsc = {
+ 	.clk_dis_wait_val = 0xf,
+ 	.pd = {
+ 		.name = "gcc_usb4_1_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+@@ -7785,6 +7807,7 @@ static struct gdsc gcc_usb4_2_gdsc = {
+ 	.clk_dis_wait_val = 0xf,
+ 	.pd = {
+ 		.name = "gcc_usb4_2_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+ 	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+@@ -7797,8 +7820,9 @@ static struct gdsc gcc_usb_0_phy_gdsc = {
+ 	.clk_dis_wait_val = 0x2,
+ 	.pd = {
+ 		.name = "gcc_usb_0_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7809,8 +7833,9 @@ static struct gdsc gcc_usb_1_phy_gdsc = {
+ 	.clk_dis_wait_val = 0x2,
+ 	.pd = {
+ 		.name = "gcc_usb_1_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
+@@ -7821,8 +7846,9 @@ static struct gdsc gcc_usb_2_phy_gdsc = {
+ 	.clk_dis_wait_val = 0x2,
+ 	.pd = {
+ 		.name = "gcc_usb_2_phy_gdsc",
++		.set_hwmode_dev = gdsc_set_hw_stay_on,
+ 	},
+-	.pwrsts = PWRSTS_RET_ON,
++	.pwrsts = PWRSTS_OFF_ON,
+ 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+ };
+ 
 
 -- 
 2.56.1
