@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690364;
-	b=efF+xkXTCJ5vgMi7hqoTi+gWgWWRZkF7C2vdPL2+C3UAkF29YAX/eoaa/EExu2tSNKkF
-	 X8imvGXiTJqVSjHC2uTP6EQVQTCMLMeA9q0sgJs3D7DAbvIBthgv0sLbhLcERnHMhz994
-	 w8RtISHedUXD0Cp2FTnwsHbguVHeGmGA7CCsB5aFgVYFTcFZow33+ErgPCl3x9AAR28Ov
-	 sSUQEmvWxJLirs30YB3ySdKR3jMBuvfchjz7Gnoe7cuBKBmdmEfKnsOL053FtEp0bD6KJ
-	 Hxr0fgGTfqt4woHBrP/MI2LvWapudOoXaEmXaJOeCTzBIOLUMthlMpVzDHdNjS4jn+g==
+	t=1796690377;
+	b=YfzEILvtWJcqs6m79xB79junCTo1z51uJyxNO4I4DvCJqVL1OQgHQF87sv08pWbbt+lu
+	 WeXB//PWQDzODL0ehY34Mk0Bhv4XKENXiF4hufLWI7MQZXFJuvxoNJRh/P7HKdiKF5IBF
+	 wf5YmvA8XapAoBNrKtQOtWqjSJnHSjEa+kY8CpbNQqx0fIpGda2pULv17RYlmtW3CXgnK
+	 3P0kHs4hjuH0Msu9aYehWaIXnHNlmelav3Ga8lUzVWQlXtK3EjkgoBaPYqAVj2YPT+x8w
+	 bZgqY9k/94YDvyoU87IMV8LQAiLafvBMS5Nm2tDRdTFJkThY2+bE8ZOuW6QXggUlsWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690364;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VRFe+zfdnmXEUbUyzaPjADj24WzqIfB1g/q3BwhXCzE=;
-	b=Ukbu8Fu97GeWqe1F2XI9TIDgec4DKMI+EFMhrvePoUQIiaNHzROYuoE4tGsaCGeTqqdq
-	 NEZHEt/zlpYuTgn/TYChvUSi1N1iWm7k/KlpeNLf1HIVLYqtbUEio7KtX0MPi2V7cufCg
-	 JX57A2m05ZVK7A+1yna0tzHWbmo+vVjdq/HERz6dJvkM7DQKRoX6JkzRM1LXzsexxl735
-	 BzKoKnfCEd4ovmawOcQ+hhZLEB9oLcy2Die0oghkJ2y73ZwWm/S+4Gg4tDNwUNNDoa0si
-	 BwGx0djTOoJ5Ni6+vzvvNztFXwc9J6mfWX7lffdSR7PxikIH9HmlovrpMzXH1aAKMAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690377;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uYZuPTtXZIqUpKt5/Ht5ubf/7dGAA20CuxfOQRhT+qc=;
+	b=jNn2V6FiVlSBZhXX2noeXnmnn8+VfnybWn6PNbU6+KEUHk1U2D+8DD1+yHvIy7AjXHtw
+	 pPMPzDDish1CJhmWGfYCC7Wm+2mM7ORQ0wIyhJFZtdoCbEHcw50kzE82Iqrko0Om22aFP
+	 LlLHlcjjhpvDglr/omkfwlxHxM55WhQ7FVi5D/JL8XyW/ykOI/k4ab/wQVL0+IjouQl0b
+	 Zks6WQHaGmE3dddEAiN357OTIdDTseCHC/uqUSj225PZdA4Yje04Vn+U7k3hNGyYmaGQd
+	 M3xWk+HSgC/VOooxRuEozz1OweEFhuo8IlOyxeIO3ZKe//hhUX7GZN2sl1+yMYbvlVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kofuHNBN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDHQ7shU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D061C606A688;
-	Tue,  8 Dec 2026 00:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47349606A31D;
+	Tue,  8 Dec 2026 00:39:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kofuHNBN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89CE61F00A06;
-	Tue,  8 Dec 2026 00:39:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDHQ7shU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A171F00A04;
+	Tue,  8 Dec 2026 00:39:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690364;
-	bh=VRFe+zfdnmXEUbUyzaPjADj24WzqIfB1g/q3BwhXCzE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kofuHNBNAZv0Uh2ugjRSeXbJ8gRcCqYjmPFEWGVT8vbO8DPeuUdgqm3TDT+Xa0Gug
-	 uVBoQbWniNBD+qfEXxUHcHr0MuFFL473bGE4Yiw6cYTIWzgkj7v9uP112lUju70SZg
-	 vfW+kt5SOQfNabCGI5jFlkOIj8d47Ez09jp+bj+iAv9xe9fkShocSdaUTCn1nqMHzJ
-	 4JF4zPtDzaJ65qUtJjj3BL731qxdJtkZZlXE0vSrmVXopaRHiBILq9cx2CU9UV8TF7
-	 Fs4SJa+xg9hIyBfmn9WJlreDjkJUJzrOdgAwwDGzs35MfjqulDerFdCZATXMc+KGO1
-	 vapkYPiPIQyhQ==
-Message-ID: <sashiko-outbox-255474@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 25/34] gpu: nova-core: vgpu: add instance boot
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <8aa93d75036bec0f352d37232b7feaa9e041022d.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <8aa93d75036bec0f352d37232b7feaa9e041022d.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:39:22 +0000
+	s=k20260515; t=1796690376;
+	bh=uYZuPTtXZIqUpKt5/Ht5ubf/7dGAA20CuxfOQRhT+qc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=GDHQ7shUAAizkIaYreuV5h/fBYfLJcaeDjm6JU8JStGEez0ecPnxdyLKOx3q495uK
+	 jb51SVx8wXhrgaDR+In7zDfJ8Z1zJjkDsi3hWSYt2jcDzZ99f5H8QXqCH6AvNOqRED
+	 8EdTbOb3J8JQKgShmkOe1v7TwD+hjSYt6tA+bo5bNNK4emibcuYuEpjwfwBD74EBFV
+	 4MMOhBTfO1uEhjEoYbUZPgviTZkvz1XibycJLxi2LR77er7Y+ymw3jzNzGUPjVIfnX
+	 KSE+kEU0wzyOkxpVk1cas3LdwBY8kJTr1uZ033HoH7kvh+2LNm7ScKxSP+8fDke260
+	 89JfuqqgEKwog==
+Date: Mon, 7 Dec 2026 18:39:35 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: "Li,Rongqing" <lirongqing@baidu.com>,
+	Philipp Stanner <pstanner@redhat.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: =?utf-8?B?562U5aSNOiBbUEFUQ0ggdjI=?= =?utf-8?Q?=5D?= PCI: Fix
+ pcim_iomap_regions() error path rollback and leak
+Message-ID: <20261208003935.GA1526030@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,108 +58,70 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <27c4c4d50f9340a0a1a73336f28f7ae3@baidu.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] nova-core: send_bootload() hides firmware rejection from
-  teardown rollback
-- [Low] gpu: nova-core: wait_plugin_ready() duplicates
-  read_poll_timeout()
---
+[cc->to: Philipp]
 
-commit e1032e15023f74b0f7f369444beba81f2d4739a4
-Author: Zhi Wang <zhiw@nvidia.com>
+On Mon, Dec 07, 2026 at 08:22:04AM +0000, Li,Rongqing wrote:
+> > From: Li RongQing <lirongqing@baidu.com>
+> > 
+> > pcim_iomap_regions() has two problems in its error path.
+> > 
+> > First, the rollback loop walks every BAR index below the failing one and unmaps
+> > it, regardless of whether that BAR is in the mask this call was asked to map.
+> > pcim_iounmap_region() matches devres entries by (type, bar) only, so it can
+> > release a mapping that an earlier
+> > pcim_iomap_region()/pcim_iomap_regions() call made. The driver is then left
+> > with an __iomem pointer that has been unmapped and a legacy table entry
+> > cleared. Restrict the rollback to bars in mask.
+> > 
+> > Second, when pcim_add_mapping_to_legacy_table() fails, the current bar's
+> > mapping is not released: the rollback loop starts at --bar, so the failing BAR itself
+> > is skipped, and the mapping stays registered until the driver detaches. Release it
+> > on this path as well.
+> > 
+> > Fixes: bbaff68bf4a4 ("PCI: Add managed partial-BAR request and map
+> > infrastructure")
+> > Signed-off-by: Li RongQing <lirongqing@baidu.com>
+> 
+> Ping, thanks
 
-gpu: nova-core: vgpu: add instance boot
+Philipp, any chance you could take a look at this?
 
-This commit retains the command queue and memory references in
-VgpuManager, maps the plugin communication buffer during instance
-allocation, and bootloads the GSP vGPU plugin before waiting for its
-ready marker.
-
-> diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-co=
-re/vgpu/commands.rs
-> index f554f8248546f..a255c2ba4c06a 100644
-> --- a/drivers/gpu/nova-core/vgpu/commands.rs
-> +++ b/drivers/gpu/nova-core/vgpu/commands.rs
-
-[ ... ]
-
-> @@ -122,3 +128,33 @@ fn read(payload: &mut MessagePayload<'_>) -> Result<=
-Self, Self::InitError> {
->          Ok(properties)
->      }
->  }
-
-[ ... ]
-
-> +/// Send BOOTLOAD and check its firmware status.
-> +pub(super) fn send_bootload(_dev: &device::Device, cmdq: &Cmdq<'_>, payl=
-oad: &[u64]) -> Result {
-> +    cmdq.send_gmc_command(BootloadPluginTask(payload), |_| Ok(()))?
-> +        .map_err(|_| EIO)
-> +}
-
-[Severity: Medium]
-Should send_bootload() distinguish an explicit firmware rejection
-(Ok(Err(_))) from a transport error (Err(_))?
-
-Because both collapse into a plain Result, commit "gpu: nova-core: vgpu:
-add instance shutdown" sets needs_teardown unconditionally before calling
-send_bootload().  When firmware rejects bootload, rollback teardown still
-sends a shutdown command for a plugin that never booted.
-
-That stalls for up to 10 seconds under the instances mutex waiting for
-shutdown completion, and on timeout aborts before freeing CeUtils and
-unmapping BAR1.  The failed instance then stays in the registry until
-unbind, leaking its resources and failing retries with EEXIST.
-
-Returning a typed error like CeUtilsAllocError from commit "gpu:
-nova-core: vgpu: add CeUtils commands" would let bootload() skip teardown
-when firmware explicitly rejected the request.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-co=
-re/vgpu/instance.rs
-> index 06a952676cf99..607a3d02a4a7b 100644
-> --- a/drivers/gpu/nova-core/vgpu/instance.rs
-> +++ b/drivers/gpu/nova-core/vgpu/instance.rs
-
-[ ... ]
-
-> @@ -29,6 +47,49 @@
->      VgpuManagerInner, //
->  };
-
-[ ... ]
-
-> +fn wait_plugin_ready(dev: &device::Device, comm: &CommBufferRegion<'_, '=
-_>) -> Result {
-> +    let start =3D Instant::<Monotonic>::now();
-> +
-> +    loop {
-> +        if comm.is_plugin_ready()? {
-> +            dev_dbg!(dev, "vGPU plugin ready after {:?}\n", start.elapse=
-d());
-> +            return Ok(());
-> +        }
-> +        if start.elapsed() >=3D PLUGIN_READY_TIMEOUT {
-> +            return Err(ETIMEDOUT);
-> +        }
-> +        fsleep(Delta::from_millis(1));
-> +    }
-> +}
-
-[Severity: Low]
-Could wait_plugin_ready() use kernel::io::poll::read_poll_timeout() instead
-of open-coding the polling loop?
-
-read_poll_timeout() is already used elsewhere in nova-core and
-unconditionally calls might_sleep() before the first poll (so
-CONFIG_DEBUG_ATOMIC_SLEEP catches invalid contexts even on an immediate
-ready hit) as well as cpu_relax() between iterations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D25
+> > ---
+> > Diff with v1: s/bar/BAR/
+> > 
+> >  drivers/pci/devres.c | 6 +++++-
+> >  1 file changed, 5 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/pci/devres.c b/drivers/pci/devres.c index f075e78..9bdb4de
+> > 100644
+> > --- a/drivers/pci/devres.c
+> > +++ b/drivers/pci/devres.c
+> > @@ -689,14 +689,18 @@ int pcim_iomap_regions(struct pci_dev *pdev, int
+> > mask, const char *name)
+> >  			goto err;
+> >  		}
+> >  		ret = pcim_add_mapping_to_legacy_table(pdev, mapping, bar);
+> > -		if (ret != 0)
+> > +		if (ret != 0) {
+> > +			pcim_iounmap_region(pdev, bar);
+> >  			goto err;
+> > +		}
+> >  	}
+> > 
+> >  	return 0;
+> > 
+> >  err:
+> >  	while (--bar >= 0) {
+> > +		if (!mask_contains_bar(mask, bar))
+> > +			continue;
+> >  		pcim_iounmap_region(pdev, bar);
+> >  		pcim_remove_bar_from_legacy_table(pdev, bar);
+> >  	}
+> > --
+> > 2.9.4
+> 
