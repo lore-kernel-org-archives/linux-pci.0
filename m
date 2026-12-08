@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760989;
-	b=ebjT++DrBg/megoLlwv005/w6nBSHqpGJRoiXiF/G7gj/gchEZVUJzfFnXA+aPh0BVE5
-	 VD7YsBVXtcK7REECN0n9LI6IIjldK3cb+USwhSgVY4Ja65BhSaSL4iU3YOXFoTekWh+cs
-	 w3Zy7y8s1CUNoyunDtENWjWpJ9ASTA7Ge0RJ0jV8R9PUOvdfkF7D3ING6otAb2BMUn34D
-	 NMmHPXddbmuqoBXJPwmlfkZTeJFH/9aF8ix4x7yHw8KEMw5l7R61F67ZpqD6s3n04KW0l
-	 zeXf204q/qyUnnDCvWwFyaQcFBFDjbZhbzBd4zZPrhuEjfjTS6yalgzsOjHa5nEmR5g==
+	t=1796760996;
+	b=e9/1zt5AFqxMzI/JIkQZOGX4aLTkNgJaQ0Fr9RupfVm2M8AjSvwSIQ4GKixDMZRzSkXS
+	 9HhR7XrCprz08P0JeWpTIUAE9gp1C3497pruYBcRxakzOlZpK/y5zgUdGl1SLQTEpHTm5
+	 Cwd4z2Ho5sZS1yqED3mmRCUWjeFFwk4tGR0PG7Apyzy/3zaYu028QlF7zaMeMgPF0PHmU
+	 zOwLh8lpiXjuI8YtFvSarNkL/hqOODD17mOrgkfhZilQJbqYc6xOcQWkgKadQN82UKm4e
+	 iIWRvRd1rJiF++bxikW/+GpHZd1sjU+kPPOACFudR9IOXRzD2OorKVfk4M4hlIwPeSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760996;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=apEhFXihjUlRETfjVRyezGHwPWDztxDGQjhsW6E5By4=;
-	b=KqHVu+QSZ4XsUBKBxX59V6AHf/t391A4szq44fVQOrYPT1Dd7j4lG7NfBa2Qn3Ws9i2F
-	 WS/jRnDCOTuUxSw2Ek/bGmdkQ/kcbhTRsvZPNJP/GqvfAW38Taz9Tj3f7UXTtzB4VT3eo
-	 fZDKh4YsR9arOxJCL7E7+VcZCQGecIQ3YWIeXBbF1e654IVxnQSUS20tb7OC5/zwv0BAE
-	 +U06Pf1xWkhfpZuj3IdgkJHNgAML1Nte7AWlZkqNGBxXO4Z8c1g9y6wvsm1ae0+An8fPb
-	 jHbpXCgydJVLgbMaMYXQ4VeCQ23ioJFJPB8iLGUZLcPztzmPpmfgQYfgPE6Be/i3F6Q==
+	bh=HOAmH54ZAeCa/kz/lpn7g4LY7vkXl+JpFMepnp/3xno=;
+	b=o/pVM7qPAd/5uNONAR/AbOvPIXlGV4eGHRUFTtCfEcucCtmp84H6mhcVA0eijg2wOcun
+	 Z66dl8fQaSuluDgA9WN1YmaI5aHxwYgW9/BjCKNgJhpFbW7pEFJVLxC5fqh74Jv9QNKh3
+	 bdWpYdbhDJnq08Vw1lsq/RXxAEMDVoW1unCWJc9y+sjC8PIotQgDG3UFU0obwC1DnIaqe
+	 xJjUqPPTELD7fPuMTiRlIDI+eC2prYqO7M1p36RUkPUqa59Y0OlazunUa/9sq7P6yBLoX
+	 ZN0elUjGKZP6YV2xQA9APMhs4iXhlC0+q7Lv0ghyjCMXCG65xeXAs1epDzTGZ9AzGyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCk3w9yv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmjI1AG4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB908606A31D;
-	Tue,  8 Dec 2026 20:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653C8606A338;
+	Tue,  8 Dec 2026 20:16:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCk3w9yv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80D601F00A04;
-	Tue,  8 Dec 2026 20:16:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmjI1AG4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EEEB1F0092B;
+	Tue,  8 Dec 2026 20:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796760989;
-	bh=apEhFXihjUlRETfjVRyezGHwPWDztxDGQjhsW6E5By4=;
+	s=k20260515; t=1796760996;
+	bh=HOAmH54ZAeCa/kz/lpn7g4LY7vkXl+JpFMepnp/3xno=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XCk3w9yvZinOptkNM5CObeN44X4nTYkSETrpcvOxQm7YV3UgjBpRLVsw0S9UaQwLG
-	 LFitbhcWaRnFNYxV3fOIzGGoEToorNJ/lEuzq6bOZLjVnkai6WqNJ0KH3Z+A3FMOcc
-	 D/aAAnAPeA0VJ3hL3qhTLZBbGGegWqgXaHMWv20YaKZHQ7tLdZQqlIzbCtcUsnE8n/
-	 7fmvyEXhweYuCKCtsSnKJtRwXaOznpft57mVUoqztBfXXA8+DMU9FOyahGT39che8Z
-	 F42+Sy2rxyMsJDfeIAltPJX/+gIbbm1WxlfUHp5Fp4uG6MzOjV7htklcHFrCcV4J64
-	 HVT5sTNrknpWw==
+	b=fmjI1AG4xLXdOhrmJqboX5D4WNWEs9jOrJdEgEi5k/0YMx+USfsKtS7dJPQgouVif
+	 7IA6AaEoVT+6kV1bYviTvLCbQdkNfkErrb1FFlxt5uNOq5gViKIdX4gtOvwAd1thzI
+	 QI6UXqH84h577OiqZXibm3wpnfcAvSlZ2bClIKwOLPLYUP451pf/tYvzoSJ7ghMm7Q
+	 Mu3qsa0vYtxHKUzyAUB6ff6zFmwC4LmJVl9h58vNHVR+YYiQHD56DzDAgQQeggAuHr
+	 hhPxBEkAY7ywNEdl/6lTg8tmlr3+SdbnCjEhUdheW5wvpawrwhh4H4orvJMO7Nl4ZQ
+	 9GCfXDFRoPIqw==
 From: Claudiu Beznea <claudiu.beznea@kernel.org>
 To: lpieralisi@kernel.org,
 	kwilczynski@kernel.org,
@@ -51,11 +51,10 @@ Cc: claudiu.beznea@tuxon.dev,
 	linux-renesas-soc@vger.kernel.org,
 	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
 	stable@vger.kernel.org,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
 	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: [PATCH v2 3/7] PCI: rzg3s-host: Fix runtime PM handling in the NOIRQ suspend/resume phase
-Date: Tue,  8 Dec 2026 22:16:01 +0200
-Message-ID: <20261208201605.4099948-4-claudiu.beznea@kernel.org>
+Subject: [PATCH v2 5/7] PCI: rzg3s-host: Initialize the IRQ domains after the IRQs are masked
+Date: Tue,  8 Dec 2026 22:16:03 +0200
+Message-ID: <20261208201605.4099948-6-claudiu.beznea@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
 References: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
@@ -72,128 +71,135 @@ Content-Transfer-Encoding: 8bit
 
 From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-The runtime PM documentation states the following:
-- During system suspend, pm_runtime_get_noresume() is called for every
-  device right before executing the subsystem-level .prepare() callback
-  (in device_prepare()). In addition, the PM core disables runtime PM for
-  every device right before executing the subsystem-level .suspend_late()
-  callback (in device_suspend_late()).
-- During system resume, pm_runtime_enable() is called for every device
-  right after executing the subsystem-level .resume_early() callback (in
-  device_resume_early()), and pm_runtime_put() is called right after
-  executing the subsystem-level .complete() callback (in
-  device_complete()).
+The IRQ domain initialization requests the interrupts and installs the
+chained handlers before rzg3s_pcie_irq_init() masks the controller
+interrupt sources. An interrupt left enabled (e.g. by the bootloader,
+or latched from a previous controller state) could therefore fire
+before the controller initialization is complete and be handled on
+half-initialized state.
 
-The driver's .suspend_noirq() callback is invoked after .suspend_late(),
-while .resume_noirq() is invoked before .resume_early().
-
-If:
-- the device is not part of the wake-up path, and
-- its runtime PM status is not RPM_SUSPENDED,
-the generic power domain .suspend_noirq()/.resume_noirq() callbacks
-(genpd_suspend_noirq()/genpd_resume_noirq()) invoke the driver's
-.suspend_noirq()/.resume_noirq() callbacks and call
-genpd_stop_dev()/genpd_start_dev() after and before them, respectively.
-
-Calling genpd_stop_dev()/genpd_start_dev() allows devices whose power is
-controlled by generic power domains to be powered off and on during
-system suspend and resume, even though their runtime PM usage count does
-not reach zero.
-
-Since the runtime PM usage count is incremented in device_prepare() and
-decremented in device_complete(), runtime PM operations performed from
-the driver's .suspend_noirq()/.resume_noirq() callbacks are no-ops. The
-actual power transitions are handled by the generic power domain
-.suspend_noirq()/.resume_noirq() callbacks.
-
-Moreover, attempting to runtime resume a device while runtime PM is
-disabled may return -EACCES. This may cause system resume to fail when
-resuming after a failed Root Port reset, as described in a subsequent
-patch adding hot-plug support.
-
-Remove the runtime PM calls from the driver's
-.suspend_noirq()/.resume_noirq() callbacks and rely on the generic power
-domain callbacks to power the device off and on.
+Move the IRQ domain initialization after rzg3s_pcie_irq_init(), so that
+all the interrupt sources are masked by the time the handlers are
+installed. While at it, disable and clear the MSI and INTx IRQs and
+flush the writes before requesting the interrupts.
 
 Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
 Cc: stable@vger.kernel.org
-Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Tested-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
 
 Changes in v2:
-- adjusted patch description and the GENPD specific comment in
-  rzg3s_pcie_resume_noirq()
+- disabled the MSI and INTx in rzg3s_pcie_irq_init() and flush the
+  writes
+- adjusted the patch description to reflect this
 
 Changes since [1]:
 - collected tags
 
 [1] https://lore.kernel.org/all/20261019065025.2146539-1-claudiu.beznea@kernel.org
 
- drivers/pci/controller/pcie-rzg3s-host.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ drivers/pci/controller/pcie-rzg3s-host.c | 40 ++++++++++++++----------
+ 1 file changed, 24 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
-index c86d9f64acf1..f6f9b46937fe 100644
+index 22db863677aa..537d8469ce38 100644
 --- a/drivers/pci/controller/pcie-rzg3s-host.c
 +++ b/drivers/pci/controller/pcie-rzg3s-host.c
-@@ -1962,21 +1962,20 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
+@@ -1308,6 +1308,15 @@ static void rzg3s_pcie_irq_init(struct rzg3s_pcie_host *host)
+ 
+ 	/* Clear all message receive interrupts */
+ 	writel_relaxed(~0U, host->axi + RZG3S_PCI_MSGRCVIS);
++
++	/* Disable MSI, INTx. */
++	writel_relaxed(0, host->axi + RZG3S_PCI_PINTRCVIE);
++
++	/* Clear MSI, INTx. */
++	writel_relaxed(~0U, host->axi + RZG3S_PCI_PINTRCVIS);
++
++	/* Flush the writes before the interrupts are requested. */
++	readl_relaxed(host->axi + RZG3S_PCI_PINTRCVIS);
+ }
+ 
+ static int rzg3s_pcie_power_resets_deassert(struct rzg3s_pcie_host *host)
+@@ -1416,7 +1425,10 @@ static int rzg3s_pcie_host_init_port(struct rzg3s_pcie_host *host)
+ 	return ret;
+ }
+ 
+-static int rzg3s_pcie_host_init(struct rzg3s_pcie_host *host)
++static int
++rzg3s_pcie_host_init(struct rzg3s_pcie_host *host,
++		     int (*init_irqdomain)(struct rzg3s_pcie_host *host),
++		     void (*teardown_irqdomain)(struct rzg3s_pcie_host *host))
+ {
+ 	u32 val;
+ 	int ret;
+@@ -1443,10 +1455,14 @@ static int rzg3s_pcie_host_init(struct rzg3s_pcie_host *host)
+ 	/* Initialize the interrupts */
+ 	rzg3s_pcie_irq_init(host);
+ 
++	ret = init_irqdomain(host);
++	if (ret)
++		goto config_deinit_and_refclk;
++
+ 	/* SoC-specific post-configuration */
+ 	ret = host->data->config_post_init(host);
  	if (ret)
- 		goto config_reinit;
+-		goto config_deinit_and_refclk;
++		goto teardown_irqdomain;
  
--	ret = pm_runtime_put_sync(dev);
--	if (ret)
--		goto power_resets_restore;
-+	/*
-+	 * Since the power domain's genpd_suspend_noirq() will disable clocks,
-+	 * there is no need to manually invoke runtime PM API here.
-+	 */
+ 	/* Wait for link up */
+ 	ret = readl_poll_timeout(host->axi + RZG3S_PCI_PCSTAT1, val,
+@@ -1464,6 +1480,8 @@ static int rzg3s_pcie_host_init(struct rzg3s_pcie_host *host)
  
- 	ret = rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
+ config_deinit_post:
+ 	host->data->config_deinit(host);
++teardown_irqdomain:
++	teardown_irqdomain(host);
+ config_deinit_and_refclk:
+ 	clk_disable_unprepare(host->port.refclk);
+ config_deinit:
+@@ -1719,15 +1737,10 @@ rzg3s_pcie_host_setup(struct rzg3s_pcie_host *host,
+ 		return dev_err_probe(dev, ret,
+ 				     "Failed to set outbound windows!\n");
+ 
+-	ret = init_irqdomain(host);
++	ret = rzg3s_pcie_host_init(host, init_irqdomain, teardown_irqdomain);
  	if (ret)
--		goto rpm_resume;
-+		goto power_resets_restore;
+-		return dev_err_probe(dev, ret, "Failed to init IRQ domain\n");
+-
+-	ret = rzg3s_pcie_host_init(host);
+-	if (ret) {
+-		dev_err_probe(dev, ret, "Failed to initialize the HW!\n");
+-		goto teardown_irqdomain;
+-	}
++		return dev_err_probe(dev, ret,
++				     "Failed to initialize the HW!\n");
  
- 	host->suspended = true;
+ 	ret = rzg3s_pcie_set_max_link_speed(host);
+ 	if (ret)
+@@ -1736,11 +1749,6 @@ rzg3s_pcie_host_setup(struct rzg3s_pcie_host *host,
+ 	pci_host_common_link_train_delay(host->max_link_speed);
  
  	return 0;
+-
+-teardown_irqdomain:
+-	teardown_irqdomain(host);
+-
+-	return ret;
+ }
  
- 	/* Restore the previous state if any error happens */
--rpm_resume:
--	pm_runtime_resume_and_get(dev);
- power_resets_restore:
- 	reset_control_bulk_deassert(data->num_power_resets,
- 				    host->power_resets);
-@@ -2014,13 +2013,14 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
- 			goto assert_rst_rsm_b;
- 	}
+ static int rzg3s_pcie_get_controller_id(struct rzg3s_pcie_host *host)
+@@ -1915,8 +1923,8 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
+ 	return 0;
  
--	ret = pm_runtime_resume_and_get(dev);
--	if (ret)
--		goto assert_rst_rsm_b;
-+	/*
-+	 * Since the power domain's genpd_resume_noirq() already enabled
-+	 * clocks, there is no need to manually invoke runtime PM API here.
-+	 */
- 
- 	ret = rzg3s_pcie_power_resets_deassert(host);
- 	if (ret)
--		goto rpm_put;
-+		goto assert_rst_rsm_b;
- 
- 	ret = rzg3s_pcie_host_setup(host, rzg3s_pcie_msi_hw_setup,
- 				    rzg3s_pcie_msi_hw_teardown);
-@@ -2038,8 +2038,6 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
- assert_power_resets:
- 	reset_control_bulk_assert(data->num_power_resets,
- 				  host->power_resets);
--rpm_put:
--	pm_runtime_put_sync(dev);
- assert_rst_rsm_b:
- 	rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
- 	return ret;
+ host_probe_teardown:
+-	clk_disable_unprepare(host->port.refclk);
+ 	rzg3s_pcie_teardown_irqdomain(host);
++	clk_disable_unprepare(host->port.refclk);
+ 	host->data->config_deinit(host);
+ power_resets_assert:
+ 	reset_control_bulk_assert(host->data->num_power_resets,
 -- 
 2.43.0
 
