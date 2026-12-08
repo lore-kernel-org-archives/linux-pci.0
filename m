@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746543;
-	b=F5UyPhmoQp9wRHmo/8zhwzQQ3uvhsdiE7nb1Ww7+xeJo5DcEFt0O6ogEl8mdrtCrZAlt
-	 28Q/YiO9dn8nYr2b/oXJV4vuLIEHJSzuMcsaD60nwaifTeioZK0IT5sL+pqZKZhX6f94y
-	 R8gh+ZcTd+k/MpLkM9bLFpvoS4iC+zAhbU9YFHpBAy8EKMQf0ChA7fM8oFdstWcsz1HVv
-	 pbxglVvGjZ/NumLo/qHCo5UJgzFRDUrd+35/9/Z0q1ou4g1Vje6e4VuUgHNf7zFU2pfCA
-	 Hsc6kAL8oVVUqyfyUTy4rnvqPT5x0gw0B6FtB2EUIvsoauqICAoTOofSmgWkPJVgKnA==
+	t=1796748251;
+	b=bVI3tIM8h3AHT3EqTDR5wcbx9aXfpJwgzxxK7emYbefBjrdgFBy7AUiYlR9D7WVqmYgD
+	 CmSfHUPzo7iwYsvhv7D247H3YUPQANOOlHOkiAy2m73/IMIfGDQyMDnzsdOXrrYV1/izg
+	 0v1PheE3rwG+e2Kbpx27W2kDysCzyZ2E8+8a+H4Ise/8V+qwMlS8BRoyCE7PrMzvb4Sbu
+	 QziPQJEGP/kPbp0OPCBpC+RQJfurPrMuZVwPx7DHj/W6F4lpP0U/FUmvFIwkkll9KF8WB
+	 7jwFaMOW78/oE4I0EkCkuSd2GMrSp/VEcQVZt/xBP6uWxPxUan1fk77gybKPrMGj+2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746543;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rTywi3FaI1DxcNxZ6Jg9euH4I1UNZWjSWKTV0E85V3Q=;
-	b=3qOaTHbAqUMikJw0qMRuRx+9Taf17g7Su6TAPkm9F+0sbEz8qLsgf2FNlkP4MH4EEddt
-	 BmQ2qw8Eo5IxyALSwOCNxgbUE3ZcKFN5nMSIgXR2DwxZaqZmUdhhhD/gwlirU0/Z2oPS3
-	 4nzyxOSzjg0acc3oX3PXVaffiw0hxza+6bCZAXCqGoeS3kEAO6LzM+nbLZ7/K2pNU2eVm
-	 Fxx6l+huoSKqsmPteevXuUg8Iv+WsVpmeNu4mynHjB82kIb3tkjL2NmbYIeSg+eKYZKD6
-	 4COC0xvGZ97GzJBBMQa7rAiZLXfZHrntlSHuhdZefo+B9cEEYmjQX2R1cxM0HeF9+qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796748251;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w846OZHJLvgqOew8fpjWwIPlNbWkRRphTEgpmwg1Es0=;
+	b=01ngY/rxbc0gWXwtYyS0DR7PACBS1FKepoALnJDXlH9pVqQOqmkj5bVVXi9mxfa7yaNZ
+	 KdOzNe5nkA5LsrhJNIAwcV0YlMoe87/bXqfKi6isrgIDfFWKnmrPDSbW6Aimkiv7MdmWN
+	 Xn6GLl0X1zwZ4Ugam8eVg0olN4jbgM19ZnF6dm3aWirRBHXCukG8XR+04We1Rp8Ilbp2W
+	 0z0TjnxvGKKvJAbh4nHPi4l9AwFGsubiJAlIVgt2SibFXS+dNJIZJI5InCMzY+ziatxsT
+	 rRuI3mJSLBrTW4yDCDx37CWTnOQc/l3s5fENS0MxIbJxcFhbB1B+su0R3hYaYmvlquw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=YRolhFdJ;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp9Fe5Rq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38ABE606A31D;
-	Tue,  8 Dec 2026 16:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38ABE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09A6606A32D;
+	Tue,  8 Dec 2026 16:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=YRolhFdJ
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id E928C40E0279;
-	Tue,  8 Dec 2026 16:15:40 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 1-1uI1Ijcgex; Tue,  8 Dec 2026 16:15:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796746537; bh=rTywi3FaI1DxcNxZ6Jg9euH4I1UNZWjSWKTV0E85V3Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=YRolhFdJ4XEu3z61d3yUK+Hhp4W+hQJAVgf1TwdHOhfO+GIYggGsPj3vN3LpyrLfJ
-	 b1SQ0sQW8nH8j6aUa3lDFBLlpHnrRa9FcNqn1Mx9JknSUzh12M9+/EyyLsyS7sMjo3
-	 LHh+H5uV+3tQRKLyE8pWyRyA7jFOHssZ/fHwF0+8QUqrJOOvDqx+T2nUIStB4v8xw5
-	 rGwxc6CJZnuN9S7PD3xB6NDzoeVVIeVySnKMOT7sBR6gF/L5q0vRJsobLAPF5LfszW
-	 KMMpj7J4BLhLpaC0CqmpnyJbAvbxSR9X9oeOfsnOdePeSPpdMjoGt4exliKZiGQHV/
-	 gyOQB/opqU2ESYPIzti9jxnUT4YsrfbiBLcJtYY4WskTOkf2Xr6dfnmwN2S5zZykSx
-	 ifk/Ugdb08Kq5ra+hzLPdPwUfXe0iU7w3FJgSGURDnmLhfhbthemZoP/osT8I3N1BC
-	 9jQTHojgTyxaYKL5zCS1t4PFolAXcliRaIfmpxg0OclOhmMBd+rjhyHeNokR4ohXiG
-	 lJzizRkLa1SvkPEXAj9HCp/dkmQA/0zyEBwvgDaod0xUShER9I0SAW9hh3ey67kXca
-	 0ML70KJci3oQB9RRlQ5CEWHmL9fFtwkEkrXXXToigdKd0PyZc+kfmJtx7jfeKLFDZU
-	 gzmI1WnQWmugWgnW6KXy4oAM=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4558840E0244;
-	Tue,  8 Dec 2026 16:15:27 +0000 (UTC)
-Date: Tue, 8 Dec 2026 08:15:24 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Yang Siyuan <hsyysy@163.com>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-	x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 00/13] x86/PCI: Keep ECAM out of the MMIO allocator
-Message-ID: <20261208161524.GBaxgtHGmgGoVirHKy@fat_crate.local>
-References: <20261208153307.3326815-1-hsyysy@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rp9Fe5Rq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49CE21F00936;
+	Tue,  8 Dec 2026 16:44:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796748250;
+	bh=w846OZHJLvgqOew8fpjWwIPlNbWkRRphTEgpmwg1Es0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Rp9Fe5RqZsHr8/hJOiqDdh8w3CgxJWO3oCxmsSkIfkHzfej80cg+IQD09VuniNkxm
+	 BnjeaFHHhvTtkPYX83V/lzn6WeFp7wplFB+YVRibQ5ej2GRUCjwEm7OKL5pRdIyyRf
+	 tDmqDgsQuNmJVRZcFRUOjqRlwymRdeK7jtnQ1MIqcfxfH+3AIIG/jvk2Vq+mbVYaZf
+	 wmaN9ZhcAnYKua9A7QJkgR6gS8hyYTRibLH3QUGPqiZcCUxmzpS3rp6UYUvkvS9EG9
+	 vpTvwA9MWaSYtlo+lw+/nBLH5nPnAU6mSfeS0wyTkVK3d8e1/ow02usKa0DAoZkzDy
+	 3gL/AJVB0a85Q==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	johan@kernel.org,
+	david.m.ertman@intel.com,
+	iweiny@kernel.org,
+	leon@kernel.org,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	igor.korotin@linux.dev,
+	bhelgaas@google.com,
+	kwilczynski@kernel.org,
+	markus.probst@posteo.de,
+	driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH 0/7] rust: treewide: remove driver unbind callbacks
+Date: Tue,  8 Dec 2026 17:44:02 +0100
+Message-ID: <20261208164402.887515-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261112005455.1224352-1-dakr@kernel.org>
+References: <20261112005455.1224352-1-dakr@kernel.org>
+X-Patch-Reply: applied
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -82,38 +86,34 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208153307.3326815-1-hsyysy@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 11:32:57PM +0800, Yang Siyuan wrote:
-> pci_assign_unassigned_resources() can assign device MMIO inside the ECAM
+On Thu, 12 Nov 2026 01:52:54 +0100, Danilo Krummrich wrote:
+> [PATCH 0/7] rust: treewide: remove driver unbind callbacks
 
-v3 and v4 in one day?!?
+Applied, thanks!
 
-Please stop spamming!
+  Branch: driver-core-testing
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-From: Documentation/process/submitting-patches.rst
+[1/7] rust: pci: remove the unbind() callback
+      commit: 9e6b9ff01bf6
+[2/7] rust: platform: remove the unbind() callback
+      commit: d6e06f2a3a78
+[3/7] rust: auxiliary: remove the unbind() callback
+      commit: 14f249e49eba
+[4/7] rust: serdev: remove the unbind() callback
+      commit: f8b96c650fa2
+[5/7] rust: i2c: remove the unbind() callback
+      commit: 9e59b6c05ee6
+[6/7] rust: usb: remove the disconnect() callback
+      commit: 03f129eda812
+[7/7] rust: driver: document teardown through destructors
+      commit: 71ecf74d5007
 
-Don't get discouraged - or impatient
-------------------------------------
+The patches will appear in the next linux-next integration (typically within 24
+hours on weekdays).
 
-After you have submitted your change, be patient and wait.  Reviewers are
-busy people and may not get to your patch right away.
-
-Once upon a time, patches used to disappear into the void without comment,
-but the development process works more smoothly than that now.  You should
-receive comments within a week or so; if that does not happen, make sure
-that you have sent your patches to the right place.  Wait for a minimum of
-						     ^^^^^^^^^^^^^^^^^^^^^
-
-one week before resubmitting or pinging reviewers - possibly longer during
-^^^^^^^^
-
-busy times like merge windows.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+The patches are in the driver-core-testing branch and will be promoted to
+driver-core-next after validation.
