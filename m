@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706116;
-	b=MOaP59FCtaahPKQt530a2W8BrQXuEf3+rN8alRDilGfuUIe++bFQwHof99V2Mi8Xp+Cf
-	 7k8lyG3GsZVx6s4+7V/emDPxJ8k5dhxGmvIeDe7C0KVPtZzoA0vhDR6oT7urFkK5Pc2IR
-	 RIdpSWg8wqqUtD4fhCXQ1URLlVdouTiu1xxV0j8d8Myi4XYvGTpaPAvGtdoRu4LZ/M5LQ
-	 4yE5xuMoq9weOcA+soCRnxZ2+z/4xdqAkhGIQlXM4zcyeq+0rK/bgAPifORJ/M2wzx3O4
-	 OCJhX3OVdv+POuKjmKTlg78AHmCF2C7rKUj9vDb+D0o56U9qX6guHT+rRHSGREsF68g==
+	t=1796706258;
+	b=oialPfQssdBaD5xbN2qqIKE8ZYUCotvIiGBshgHCIMgwoVQ8EsKzrGc+0b8gMa+t66tL
+	 K6Ae3iMm4NqoMArjvVB3CSDG64GLl5qP735ZU5mZiFT+Udbs3DqeJ9D4hdMVGUR0opPEz
+	 BrudT5fSoEBhHv9C7xKP+G3GKj6Dq5JRh76EEwwvdpSZCl7XXbEpFc/Q0QJuVimhXpgzk
+	 pb3/LsUFpiOXkVPhyxsk970FHlswAo07RIXcYSueAk7zhh9AtJrvXW4makTsc990mzs1P
+	 h/Oj724obaqyijBkWgkxVY6+YeqIpqJTnYaJjpEm4tHqA8khZ6yO6A5/F+o/41LuXQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706116;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706258;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uPbjkRIMXYMkcnMHKktCdcYwyIv6SWOrP0uTrXVo9kg=;
-	b=HQzKp1dDF/Qei+pP+NITcf5NI6uqNJpEWniWQOnRNDZszdQBeIKdkCKYrSXORtCMD4Ny
-	 arVpIDq4VG0TtdL8oyy47YB59NTmWCYaVxbwcTjid42mBi8532mzEuvUBfCU1f5U97iS9
-	 2rQG/GjMQ438OxqsVPkXFC7+X/RKbkL+D8tnaTUl4f8Z+dhuG2RBGMs3kTkqVyanqG+Ci
-	 GXMIsXM19FJAR7sFNvnsOXRUiQ2L39Mk/iCOuejSM9pKjkyfH2/6V4oQzU21XaACW8biW
-	 TZ3k1COveNCMpeoLhc/3tLh4IU8V6gRqmXJ3JlTZsHB/wLpvDPU71JyvQR0Uv6MY96g==
+	bh=0pAPNnRp5fr0R+r/q4bvkyJvE0J7wpCxQZucTnAMnd8=;
+	b=Gbvxdkulbift/9M4GPtDrEV8GPSaqH8HAhiUSht4uAdYwo0dVeWyBUsKxEFtNa7wrie+
+	 fUstqZz3Mx3WLJuQgvtMzeA6jllXmgmkMQ2B31kU3OR7w72FC3ONBzaYzW7UKEcTJ9zAv
+	 pQmqez5WcKn1EJrNkweV6zyTjZEd67bJwqstXgh52p4iJaK5lpXSjylZwOA3fRissKnLi
+	 y/oxHch+P+Car/MM2NJ9hyUiD41sjC1k20l87wCouFecHXq1ALH6iaYqx/X6+LMbG3DWb
+	 N0CNJnfnDBhd6X/roRSiOPlfgGW7ZnVqF+FTkzhFZjvnagXDpyysRJzRUxnujfeC3qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5JgcZA5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCGxRMbB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DD1606A31D;
-	Tue,  8 Dec 2026 05:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA49606A31D
+	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 05:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5JgcZA5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7606C1F00936;
-	Tue,  8 Dec 2026 05:01:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCGxRMbB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA96A1F0092B;
+	Tue,  8 Dec 2026 05:04:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796706115;
-	bh=uPbjkRIMXYMkcnMHKktCdcYwyIv6SWOrP0uTrXVo9kg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N5JgcZA5lQvfzOc155tDTG1EsViANMxn01JBFFsGV2c9GeY/2CuEFw7kg2nWgfJzP
-	 86Tctjx6O1leVbbfoKIbE0cVJJzaIpeSxI4iGNe3Wz0+5SYQDqcVASakkab0Vxvuzv
-	 tHFrfIv4Wf1G5jMEX++6mK7YcBhRMfRg0gmseUrPpQjq4Tr+tKPvBsyh+r4u8oxUWZ
-	 xWI09o+5zJNzC2Tz3NMmwagEAuLkT9n0N029gwTkcSrQJuHAJmmo1LhZxem3Sxmm+w
-	 VW4tJ5LgIWj2yO+Uhmked5LHu52u6X5gCm025R5Hcf1vgXgPpNgsZUBQxHlvhpGz56
-	 9V7CrykJWZbUw==
-Message-ID: <sashiko-outbox-255764@kernel.org>
+	s=k20260515; t=1796706257;
+	bh=0pAPNnRp5fr0R+r/q4bvkyJvE0J7wpCxQZucTnAMnd8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=kCGxRMbBBjXZwrdgIjhj4Mn2nAknQ1SJCg1Qfe5ZYyUg+lIMMBFysKIPp8jg9zqJh
+	 4lI0qyQzySIRfIzM5uqhKt3Vt2WX8nASiLNNjGtfuab3r26Hk6utvVtJNS3QpYdAug
+	 03BeXaKtFi+L68g+HByy3QUPVkkDuD2mH+QSKzyTlMo6h6RpiCimBGl93AmRLONDqX
+	 uTrucnlK1FIR1NiNEQyDGAnW4JkH6f9nG316nbC/TG56diN/R81Uutlr5nlEl58MbT
+	 LZLNFaJglApOBxcIllGfJScfcSUhCQzs0x/v3PTAKpfhVEORmlJtQSbHRpQEqXju7m
+	 TugG7DDpQC3oQ==
+Message-ID: <sashiko-outbox-255769@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/9] clk: qcom: gcc-shikra: Register set_hwmode_dev
- callback for USB, PCIe GDSCs
+Subject: Re: [PATCH v3 06/13] x86/PCI: Keep E820 clipping within
+ resource_size_t
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-4-9d9ef2e48434@oss.qualcomm.com>
-References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
- <20261208-usb-pcie-gdsc-suspend-v2-4-9d9ef2e48434@oss.qualcomm.com>
+To: "Yang Siyuan" <hsyysy@163.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261208035054.2801415-7-hsyysy@163.com>
+References: <20261208035054.2801415-1-hsyysy@163.com>
+ <20261208035054.2801415-7-hsyysy@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,60 +60,44 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 05:01:55 +0000
+Date: Tue, 08 Dec 2026 05:04:17 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] clk: qcom: gcc-shikra: PWRSTS_RET_ON makes USB
-  gdsc_set_hw_stay_on() a no-op
+- [Low] x86/PCI: missing Fixes trailer for commit 4dc2287c1805
 --
 
-commit 3ccee0430a9247cca5d678b8c29ce952eb794d35
-Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+commit 0ac09eb968bed2af9607b86ee5c56c5b5223f45d
+Author: Yang Siyuan <hsyysy@163.com>
 
-clk: qcom: gcc-shikra: Register set_hwmode_dev callback for USB, PCIe GDSCs
+> x86/PCI: Keep E820 clipping within resource_size_t
+>
+> On 32-bit non-PAE, resource_size_t is 32 bits while E820 entries are
+> u64.  remove_e820_regions() passes a >4GB E820 start/end to
+> resource_clip(), truncating it and potentially clipping a low address.
+>
+> Add e820__range_clip_resource_size_t() to skip entries entirely above
+> resource_size_t and clamp an entry that straddles 4GB.  Use it in both
+> remove_e820_regions() and pcibios_next_reserved() so the old allocator
+> clipping and the new splitter share the same range handling.
+>
+> Also handle the case where the clamped entry covers the whole candidate
+> range.  resource_clip() would compute end + 1 and wrap the start back to
+> 0.  Make resource_clip() and arch_remove_reservations() report whether
+> any space remains, and have __find_resource_space() skip an empty
+> candidate without moving full_avail.start.  This avoids both the wrap
+> and moving the search cursor backwards for reallocate_resource().
+>
+> Signed-off-by: Yang Siyuan <hsyysy@163.com>
 
-This commit registers gdsc_set_hw_stay_on as the set_hwmode_dev callback
-for the PCIe and USB GDSCs in gcc-shikra so consumer drivers can keep
-them powered on when needed.
+[Severity: Low]
+This fixes E820 address truncation in remove_e820_regions() and end + 1
+wraparound in resource_clip() on 32-bit non-PAE systems.  Should this
+include:
 
-> diff --git a/drivers/clk/qcom/gcc-shikra.c b/drivers/clk/qcom/gcc-shikra.c
-> index 5f717b0c9c395..4a58dd107b604 100644
-> --- a/drivers/clk/qcom/gcc-shikra.c
-> +++ b/drivers/clk/qcom/gcc-shikra.c
-
-[ ... ]
-
-> @@ -4068,6 +4069,7 @@ static struct gdsc gcc_usb20_gdsc =3D {
->  	.clk_dis_wait_val =3D 0xf,
->  	.pd =3D {
->  		.name =3D "gcc_usb20_gdsc",
-> +		.set_hwmode_dev =3D gdsc_set_hw_stay_on,
->  	},
->  	.pwrsts =3D PWRSTS_RET_ON,
->  	.flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
-> @@ -4080,6 +4082,7 @@ static struct gdsc gcc_usb30_prim_gdsc =3D {
->  	.clk_dis_wait_val =3D 0x2,
->  	.pd =3D {
->  		.name =3D "gcc_usb30_prim_gdsc",
-> +		.set_hwmode_dev =3D gdsc_set_hw_stay_on,
->  	},
->  	.pwrsts =3D PWRSTS_RET_ON,
->  	.flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
-
-[Severity: Medium]
-Does keeping PWRSTS_RET_ON make gdsc_set_hw_stay_on() a no-op for
-gcc_usb20_gdsc and gcc_usb30_prim_gdsc?
-
-In gdsc_disable(), PWRSTS_RET_ON skips gdsc_clear_mem_on() and returns 0
-before reaching gdsc_toggle_logic(sc, GDSC_OFF, ...) regardless of
-sc->hw_stay_on.  Once enabled, neither USB GDSC can power off even when
-USB is idle or suspended without wakeup, wasting power.
-
-Switching both GDSCs to PWRSTS_OFF_ON, as done in commit "clk: qcom:
-gcc-glymur: Register set_hwmode_dev callback for USB, PCIe GDSCs", would
-allow them to power off when hw_stay_on is not set.
+Fixes: 4dc2287c1805 ("x86: avoid E820 regions when allocating address space=
+")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-pcie-g=
-dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208035054.2801=
+415-1-hsyysy@163.com?part=3D6
