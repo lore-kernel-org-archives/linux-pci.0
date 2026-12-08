@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796704921;
-	b=VlH0hmwBTDYEtB1YsjlCa7YATOEF7QvzB169C280eQhMouS4bWOBiXH4k7jTxdlYN3Cg
-	 smyRXmn3d9sP0J4tlhUW4vJN1FC8tcV6zFeSvucx6Wwd1UMEIUjSNCSvYnrIru57AjCTY
-	 KeskhdZV1zYa1Tjf+pfgu2yBWfbIyF0OS+32jDCHeEvVsYQpuvcKJ0N1ihNzVc5tNg9co
-	 +L6+oOwQ+oOh7Y5PIBTAqUD2j5MCA889VPqQ+voaliTW0KcYu9AG1vezKdh6EsrvKHpr0
-	 x7yHBO0OCEMGl2/+TXbkmC2SGEqQ/itiWVdN1FmASrYhbZd/1cdD/INrQYYuNJRtjdw==
+	t=1796705100;
+	b=BVs6zR+wBe3XZhZi6HNjpFtpxjhQb5g5iU6oplgxGCc7EBefWhVRnKA6Lmdyma/T/8om
+	 bx1xbTY2VONdSL5obfNcTNL3s0oRs7XatkHcx/axbNMQFULIVknN/hXuxkkM6rkk748L2
+	 mMfm97fkoT+vJVCwWky/1OhhfRTlkIEDDulV3cGf9OSYjkt21julqXHmXi3cgsVIf2clT
+	 wbRjUAAp2zjKh0uLYYVt+qhBSZr3SqyaKj4Rq4KnFNL1MMg9G6sXGShaX5kU60IQt6Yjd
+	 x+OATc3MnEsKU6w+pK49/dzjqGHKQqmJbf7OwNG1MoLb8yNfUWDmJD5EKQZAtxz7fcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796704921;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=o97RjKgUXwtZAirYTmX2UFzZcrdakhksqA/dW3j/VMI=;
-	b=3Sq2EfUB1jcONaeMAXLXYtB27QVLuJvh9u9MMB6d3cabVCLkGSAj8yKXai2sA87LRjgT
-	 3Y8Z+UJtwbizO/ZHAavRj2Vu/Hd38CTX1Zqysq8TKO5ecnWS0dTrtt1p/xXx5P8IoK8zt
-	 oUCGmEWMX/B6QZlSLIbgbXfU7A6ifSf48ZSpx5a6q3xXzfj8mCQa6dxvExGQ2dw5LIGlD
-	 +PXEn/SW5ySHETraneBVwKYCNrJFrpJh8SdtiWOj7e5TX1jWVHvemAsyXZvhNvMz3mzId
-	 t0j7wbWicsQWqY8+qXDyufbiX2irbMs3M+5gIlP8FIEJ9gcHbv3YAv1TcWjm2XMW5CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796705100;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2M8tA2X05k4wvATHVt3pHkUJFIYGDElGH09ukQJZsWA=;
+	b=TeQ0H0UP+vgV3E50oIyHB8YWNsm8X8nGTikkQ0M3SkFeHUmm4N5nnAnt7UZWwjW67d4x
+	 NqBAh94vGzPf4ik9jg0MFrccKF5dujWD+zEMDdZLnDicSHPvt7B2RBR3YHAq3pGdf4iV7
+	 n2kI0nPrPBulXcTr3l0uAxsdPFCbuJNLMr1cAvWv/6z9xMDyfa/Z5TcqlCRc0+0NAfCer
+	 kbuvXDXBlxTzsFHqhqPx2noF8iKdD0qUU/T3eshmjmTa2jn+KfJb311+lCpypQxPP3gve
+	 QLpThwoxhedb/HI88lN8rsHGLmq+QRVIeOA6nIzFsSWucCFtHd2cDUXYj/rVGo+rUeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMSPvWZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7PQDC6m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8113D606A31D;
-	Tue,  8 Dec 2026 04:42:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E199606A32D;
+	Tue,  8 Dec 2026 04:45:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMSPvWZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCDD1F0092B;
-	Tue,  8 Dec 2026 04:42:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796704921;
-	bh=o97RjKgUXwtZAirYTmX2UFzZcrdakhksqA/dW3j/VMI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=faMSPvWZC5nw1sqWx3VTW8xl1FePZ+FYAJREiHQOJO4ur+NcfNXzZqjPDba9LV0SI
-	 lrssry3MMv3YQViTG55UdXAuUAv5R9w4dSl7y8d1DQw9bet6N8hYGsRri/sY/dWgoU
-	 ERuWWAfNaiJCIZucn91xzZ2xgIPspd9ImTpmyKNrOYzfzDItc+nnxeRKOT6ZZq6xSj
-	 SfZ1b8EVG+2jfdgHMWPlKzos9QqP6qbfHnMrSR1OsZk1K92mSZKkm3tcFZKWcNTnJQ
-	 7br5VpbKq9KL/ujd+zXUCUFloTFDxY6q81RjY/CWm2xNSWmB3BHyBQgaEDCicaQox7
-	 VSKBwap3+6dBA==
-Message-ID: <sashiko-outbox-255757@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/9] clk: qcom: gcc-glymur: Register set_hwmode_dev
- callback for USB, PCIe GDSCs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-2-9d9ef2e48434@oss.qualcomm.com>
-References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
- <20261208-usb-pcie-gdsc-suspend-v2-2-9d9ef2e48434@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7PQDC6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1FE1F00A04;
+	Tue,  8 Dec 2026 04:44:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796705100;
+	bh=2M8tA2X05k4wvATHVt3pHkUJFIYGDElGH09ukQJZsWA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d7PQDC6mq64MRB5bJx01G4Lt11zTUm8LBj9FwNdleV20Ej4ZQfeVPAqrIII0l0e/3
+	 jV09gUMUASv2t905+E3xqOPKMaQKhp+PgackX3+SjBKSY018m+phVw2MsX6ypYW43l
+	 7Dv54mNnzf3+yEf+CVAwMRDmoPtyBLnyYmIUeJOg=
+Date: Tue, 8 Dec 2026 13:44:53 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, torvalds@linux-foundation.org,
+	kuba@kernel.org, bhelgaas@google.com, robin.murphy@arm.com,
+	saeedm@nvidia.com, leonro@nvidia.com, tariqt@nvidia.com,
+	mbloch@nvidia.com
+Subject: Re: [PATCH bpf-next 04/12] net: bpf_nic: Add the PCI driver
+Message-ID: <2026120810-triumph-email-a8ab@gregkh>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-5-alexei.starovoitov@gmail.com>
+ <2026120844-marlin-abroad-828f@gregkh>
+ <DNF04W61TCGH.P1DUPLYG91Y9@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,91 +59,62 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 04:42:00 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNF04W61TCGH.P1DUPLYG91Y9@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] clk: qcom: gcc-glymur: dropping PWRSTS_RET_ON before USB/PHY
-  hwmode support
-- [Medium] clk: qcom: gcc-glymur: missing get_hwmode_dev/detach_dev
-  desyncs hw_stay_on
---
+On Tue, Dec 08, 2026 at 02:39:36AM +0000, Alexei Starovoitov wrote:
+> On Mon, Dec 07, 2026 at 04:01 PM Greg KH <gregkh@linuxfoundation.org> wrote:
+> >> Add the PCI driver. It owns BAR 0 and the MSI-X vectors. It has no table
+> >> of devices, and binds through driver_override.
+> >
+> > Ugh, really?  We are trying to get rid of driver_override and want to
+> > taint when that happens.  Please use a real pci device table, that way
+> > you get all the proper functionality of autoloading and the like.
+> 
+> I cut autoloading out of v1 to minimize the diff.
+> I didn't realize driver_override is frowned upon.
+> Will drop and use real pci table.
 
-commit 12398207b725c80bbb1c77d19b36c0cbef75e3d3
-Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Great!
 
-clk: qcom: gcc-glymur: Register set_hwmode_dev callback for USB, PCIe GDSCs
+> Say, vmlinux ships with two drivers: mlx5_core and bpf-mlx5.
+> The question is which driver takes the card.
+> xe and i915 had the same problem, so I'm thinking to do what xe did:
+> 
+>   bpf_nic.force_probe=0000:01:00.0       this PCI function
+>   bpf_nic.force_probe=pci:15b3:a2dc      all devices with this ID
+>   bpf_nic.force_probe=*                  all devices in the table
+> 
+> It can be a comma separated list with kconfig default.
+> bpf_nic_probe() will be built into vmlinux and gets to probe the device first:
+> - if bpf_nic.force_probe -> load bpf_prog
+> - else -> ENODEV, mlx5_core takes the device
+> 
+> By default the list is empty and mlx5_core takes all devices.
 
-This commit registers gdsc_set_hw_stay_on as the set_hwmode_dev callback
-for the Glymur PCIe and USB GDSCs and switches ten USB controller and PHY
-GDSCs from PWRSTS_RET_ON to PWRSTS_OFF_ON.
+Yeah, this has been an "issue" for 25+ years, ever since we added
+autoloading of modules.  We've never really come up with a solid general
+solution, sorry.
 
-> diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
-> index 186c779e30846..4ef6d1a43d6e2 100644
-> --- a/drivers/clk/qcom/gcc-glymur.c
-> +++ b/drivers/clk/qcom/gcc-glymur.c
-> @@ -7485,6 +7485,7 @@ static struct gdsc gcc_pcie_0_tunnel_gdsc =3D {
->  	.collapse_mask =3D BIT(2),
->  	.pd =3D {
->  		.name =3D "gcc_pcie_0_tunnel_gdsc",
-> +		.set_hwmode_dev =3D gdsc_set_hw_stay_on,
->  	},
->  	.pwrsts =3D PWRSTS_OFF_ON,
->  	.flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE | VOTABLE,
+But yes, that seems sane to do.
 
-[Severity: Medium]
-Can registering set_hwmode_dev =3D gdsc_set_hw_stay_on without
-get_hwmode_dev or detach_dev across these PCIe and USB GDSCs leave
-sc->hw_stay_on stuck true after a consumer unbinds and rebinds?
+> > Otherwise you are attempting to do all of that in userspace and that's
+> > only going to cause problems in the long term (i.e. look at the mess
+> > that dpdk and virtio does with overrides...)
+> 
+> I don't quite get the dpdk concern. People used it forever and
+> will keep using it. The only way linux can compete is to be better:
+> more flexible, faster, etc.
 
-When a Glymur QMP USB or combo PHY suspends while initialized, it sets
-sc->hw_stay_on =3D true and does not clear it on resume.  Unbinding the PHY
-frees gpd_data in genpd_remove_device() without clearing sc->hw_stay_on,
-so gdsc_disable() leaves the GDSC powered on with no consumers.
+Ah, no, sorry, I was just trying to compare this to the fact that dpdk
+uses the 'unbind' sysfs attribute to rip away a driver from a device and
+take it over.  I'm all for what you are doing here, it looks both crazy,
+and very cool, nice work.  No objection from me at all, it's interesting
+to watch how a bpf program can control a PCI device.  If this lands I
+can see other types of drivers being able to also do much the same, very
+nice work.
 
-On rebind, genpd_add_device() initializes gpd_data->hw_mode to false
-because get_hwmode_dev is NULL.  A later dev_pm_genpd_set_hwmode(dev,
-false) short-circuits on dev_gpd_data(dev)->hw_mode =3D=3D enable, keeping
-the GDSC powered on when idle while genpd reports software mode.
+thanks,
 
-gdsc_init() also does not reset sc->hw_stay_on on the static struct gdsc
-globals if gcc-glymur itself is unbound and rebound.  Wiring
-get_hwmode_dev and clearing sc->hw_stay_on on detach and in gdsc_init()
-would keep genpd and the GDSC state in sync.
-
-[ ... ]
-
-> @@ -7677,8 +7690,9 @@ static struct gdsc gcc_usb20_prim_gdsc =3D {
->  	.clk_dis_wait_val =3D 0xf,
->  	.pd =3D {
->  		.name =3D "gcc_usb20_prim_gdsc",
-> +		.set_hwmode_dev =3D gdsc_set_hw_stay_on,
->  	},
-> -	.pwrsts =3D PWRSTS_RET_ON,
-> +	.pwrsts =3D PWRSTS_OFF_ON,
->  	.flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
->  };
-
-[Severity: High]
-Does dropping PWRSTS_RET_ON on these ten USB controller and PHY GDSCs
-before any USB or PHY consumer calls dev_pm_genpd_set_hwmode()
-reintroduce the USB resume regression fixed by commit 39477c344da4
-("clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs")?
-
-At this commit, neither dwc3-qcom nor the QMP PHY drivers call
-dev_pm_genpd_set_hwmode(), so sc->hw_stay_on stays false.  During USB
-host-mode runtime or system suspend, gdsc_disable() now collapses all ten
-USB GDSCs, dropping hardware state that resume does not reinitialize.
-
-Later patches in this series (commit "usb: dwc3: qcom: Add support to
-keep GDSC On during host mode bus suspend" and the QMP combo/USB PHY
-hwmode patches) add the consumer calls, but switching here breaks
-bisectability and regresses if clk merges ahead of usb and phy.
-
-Keeping PWRSTS_RET_ON here and switching the Glymur USB GDSCs to
-PWRSTS_OFF_ON in a separate patch after the USB and PHY consumer patches
-would avoid this regression.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-pcie-g=
-dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D2
+greg k-h
