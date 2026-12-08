@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796705859;
-	b=cX+zhWgR0qlTobW8dJcQvsK30khw0HwLmIwBxwA95QoB549HSraxkgy8GKZh97eih5g5
-	 BiptUqxSSzea8NWn84r00s87k4HjXNM9v4YnHMmA6FbweuZjRV6hSBzgZuIuZ1AZClCiv
-	 GHT7PnRV0+GhkodbvYUPs3zLJVpQhA3GOwmZpeG5HQdPGLKGNoIfvVurq74rw7Rr1Q6z/
-	 +GGFG8JJ/8YozlaSFO2tHL+7/Soy17P9mIM/qeLFciJ1HN9dQily0KVgXdoWTQ0V9tgQS
-	 61/JhEcUlSghH3ncNlrWn+V7NF5AuOV+8xuk3ECF75jbxBd/OydJO/+qBIU9hi0xMZQ==
+	t=1796706116;
+	b=MOaP59FCtaahPKQt530a2W8BrQXuEf3+rN8alRDilGfuUIe++bFQwHof99V2Mi8Xp+Cf
+	 7k8lyG3GsZVx6s4+7V/emDPxJ8k5dhxGmvIeDe7C0KVPtZzoA0vhDR6oT7urFkK5Pc2IR
+	 RIdpSWg8wqqUtD4fhCXQ1URLlVdouTiu1xxV0j8d8Myi4XYvGTpaPAvGtdoRu4LZ/M5LQ
+	 4yE5xuMoq9weOcA+soCRnxZ2+z/4xdqAkhGIQlXM4zcyeq+0rK/bgAPifORJ/M2wzx3O4
+	 OCJhX3OVdv+POuKjmKTlg78AHmCF2C7rKUj9vDb+D0o56U9qX6guHT+rRHSGREsF68g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796705859;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=CQxKEEJnmF/9aR0vLUcsKnzIUUrW5Et5Xduz+OJdzrk=;
-	b=JYc6pXyLH1qLvBI+4kQrLinhVoy3+7AGc6jZvap3yfy9w+qW3r2ybWaaqLUZvwQ0fCOr
-	 QkS7UNshCkNsyIURJvwNRQhL98u1AhZvtr7AfbTtnJn5xlysxwUSGsRpeqTlJ8G6dNJrE
-	 ShGLGvnvpffDHk9pv0CWgHwDKsCYV3+zDpA4OKZYOMyNGfTY+8Y1aT0dKg3/oBGmIE9JO
-	 x6tEmNjU5c5lJ2uUp7xRM1eQJv7njJFWtowqdKLtBDI57rG/Y8xZiqUe5lIGhrC6BKVCL
-	 SBR7eC0L+CRg8z59MbU/HWkd179ERSJ7WuhM9MNYHo93Mg/+lzu15Oz79bRB9QQTRiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706116;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uPbjkRIMXYMkcnMHKktCdcYwyIv6SWOrP0uTrXVo9kg=;
+	b=HQzKp1dDF/Qei+pP+NITcf5NI6uqNJpEWniWQOnRNDZszdQBeIKdkCKYrSXORtCMD4Ny
+	 arVpIDq4VG0TtdL8oyy47YB59NTmWCYaVxbwcTjid42mBi8532mzEuvUBfCU1f5U97iS9
+	 2rQG/GjMQ438OxqsVPkXFC7+X/RKbkL+D8tnaTUl4f8Z+dhuG2RBGMs3kTkqVyanqG+Ci
+	 GXMIsXM19FJAR7sFNvnsOXRUiQ2L39Mk/iCOuejSM9pKjkyfH2/6V4oQzU21XaACW8biW
+	 TZ3k1COveNCMpeoLhc/3tLh4IU8V6gRqmXJ3JlTZsHB/wLpvDPU71JyvQR0Uv6MY96g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=TmiUPq+u;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5JgcZA5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C80606A32F
-	for <linux-pci@vger.kernel.org>; Tue,  8 Dec 2026 04:57:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C80606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DD1606A31D;
+	Tue,  8 Dec 2026 05:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=TmiUPq+u
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so4825430a12.0
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 20:57:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796705857; x=1797310657; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CQxKEEJnmF/9aR0vLUcsKnzIUUrW5Et5Xduz+OJdzrk=;
-        b=TmiUPq+u2Q0rgZVqdhiuwkUFCn77ym6Rw3cxt9Tod8wCgSp16zS5swHQuXvJILwtx+
-         Zuqwnwd5+EY6/TE2QyJzH96MLCoFU94oi2bGHoc+1J4XPy0mlUchGldCgATzksXosFn9
-         qel2F8OdZir7gtOBlGeqVgXoqj+uy4wmSXfMQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796705857; x=1797310657;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CQxKEEJnmF/9aR0vLUcsKnzIUUrW5Et5Xduz+OJdzrk=;
-        b=1gogTy/4xABhHRl2enPTBtk6lreE4tyXZIJkqHFhuAfaro+jI4LbJqx15D8TsEcyH6
-         XiQ9sZQU5ip7MhI9Ob+d3jtAxMYV2dPDH3zmIP5QsEl62QJrKmk0X9eXD1ufAS7SCUAR
-         Q3DxSvORTFGLbb1vbj6lC8xNQuIsysxQRZ00OxX7iAVTYeCp1AxIwxzh6etWccfXvYqj
-         r+epPVtzxGjkg4/CRgb5HtQyDuTDpOHLAlvdf3Rd8jW4E1j/X9niJenZL+EcbVlqaM2Q
-         9bg7e2Z/0Fp1PoUK5/40OYfpMkqHeF7EjDwdtaMQta27an8IMOmhuaJ1jrKyep6JwHlZ
-         lmtQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzSoWfi9f9QAC+UJECyR8zUp5k45kcCWFTpGGS1SeAGqwSPcSnGwGZwui9YWFEu45mpO4ZS8Eqy6M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2l7ymG4RFauNZHBXR34bvuN4qWmSyNXmMoPcuXhZHEdjyJ425
-	1rchpa84aq78tn2Eie+o07RbR282Ts+5s8wYR7obu3HCxi9i4nislYsMK4Q85SIUi4twu5+y6xT
-	ziMzuQQc=
-X-Gm-Gg: AZFdTZcVCMW0HR6ObqHHaIir0aP+sVv/8maAZK9ObJle1hJeUg2oCd1+XpQGHRs+rIT
-	fl2RK+h8EEZbz5maxSGAxrcVF6kH8W9LrlQNSGn7kbkPH7t8Wc8rpF568AEZtp/f5xmbU6OyK4l
-	xV60K8X3WoY5PIM8xvedF0huH7SvCKUPawvwUSGSjKy9EB0xhkrgH9SmqDIMRSHyOmQgHnkn/Fk
-	zY2euBHNx4j9hvWigot4u6KFbvZkUtPrjVvWrD0RgMm+bav6oPBz7ZzIP2eYCELa0xHpTUYS5PN
-	eNyHOds/hdzfMVj0due+HuSiG0SUFqOchDLrLk40LTcyJFzvhNoqJqjrOnskwqkawH3jwwPTXeO
-	1FZSEb5tvcapTxqx81Y7DBCfxUCIqq/zL5Mq2hTAV63h2KJWYhMzTZuQt+W9OGeMR+GUdwKhcmf
-	kppwXJC2dX32rBEaD0Q1eJPLJH9iqcUgxKk6Nz5pg6T5pXe1622t035njIxj9Mo2Nq+QlgGC3+s
-	DnJ0R1DS4mNjO++e/mjzE6wQdgUARtb0csKhRTnXCvU9ZQYgw8j7CNJJx6633T2kaYEr6qgDTBD
-	h8uO4gV/cUW7yN6G16PgQ1yjUlIgDj0axI9Jm/VtfxLRtx9karat190CJ8NyyUdgY7vqdhmZPTz
-	g2Q==
-X-Received: by 2002:a05:6402:2109:b0:6bc:a422:faa4 with SMTP id 4fb4d7f45d1cf-6bcc1c0fe86mr6543683a12.23.1796705857233;
-        Mon, 07 Dec 2026 20:57:37 -0800 (PST)
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com. [209.85.208.50])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfcd34csm3635544a12.17.2026.12.07.20.57.36
-        for <linux-pci@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 20:57:36 -0800 (PST)
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so5728987a12.2
-        for <linux-pci@vger.kernel.org>; Mon, 07 Dec 2026 20:57:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGILEhs0stMnui/wnjCwSZMZSjGlVvtB0BqqS5CpZa+dw1CJkTHOn5QHls/lPE0UUWOdhQD8oA+GK8=@vger.kernel.org
-X-Received: by 2002:a05:6402:1f87:b0:6b1:b97b:745 with SMTP id
- 4fb4d7f45d1cf-6bcc1d1ef26mr7027254a12.29.1796705856073; Mon, 07 Dec 2026
- 20:57:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5JgcZA5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7606C1F00936;
+	Tue,  8 Dec 2026 05:01:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796706115;
+	bh=uPbjkRIMXYMkcnMHKktCdcYwyIv6SWOrP0uTrXVo9kg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=N5JgcZA5lQvfzOc155tDTG1EsViANMxn01JBFFsGV2c9GeY/2CuEFw7kg2nWgfJzP
+	 86Tctjx6O1leVbbfoKIbE0cVJJzaIpeSxI4iGNe3Wz0+5SYQDqcVASakkab0Vxvuzv
+	 tHFrfIv4Wf1G5jMEX++6mK7YcBhRMfRg0gmseUrPpQjq4Tr+tKPvBsyh+r4u8oxUWZ
+	 xWI09o+5zJNzC2Tz3NMmwagEAuLkT9n0N029gwTkcSrQJuHAJmmo1LhZxem3Sxmm+w
+	 VW4tJ5LgIWj2yO+Uhmked5LHu52u6X5gCm025R5Hcf1vgXgPpNgsZUBQxHlvhpGz56
+	 9V7CrykJWZbUw==
+Message-ID: <sashiko-outbox-255764@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/9] clk: qcom: gcc-shikra: Register set_hwmode_dev
+ callback for USB, PCIe GDSCs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-4-9d9ef2e48434@oss.qualcomm.com>
+References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
+ <20261208-usb-pcie-gdsc-suspend-v2-4-9d9ef2e48434@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -94,55 +61,60 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
- <20261207205900.4033348-8-alexei.starovoitov@gmail.com> <CAHk-=wjhFNqv9CYa8FVhsZeQ5MHysk9Far4ONPK-YQ_cWZfWzA@mail.gmail.com>
- <DNETWU894459.MXG4RIXG1QAN@gmail.com>
-In-Reply-To: <DNETWU894459.MXG4RIXG1QAN@gmail.com>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 7 Dec 2026 20:57:19 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wh6e+2wqiuvnQc2zO23dBJk=qkKptvN+nBeQrSYfEOObg@mail.gmail.com>
-X-Gm-Features: Aa3M54qHCknD0IAhLKvCsop9ibeLIa5MmHJB_l3C54XIWww7l7-0jYlLyDGNmXc
-Message-ID: <CAHk-=wh6e+2wqiuvnQc2zO23dBJk=qkKptvN+nBeQrSYfEOObg@mail.gmail.com>
-Subject: Re: [PATCH bpf-next 07/12] net: bpf_nic: Add a driver for igb
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org, 
-	iommu@lists.linux.dev, gregkh@linuxfoundation.org, kuba@kernel.org, 
-	bhelgaas@google.com, robin.murphy@arm.com, saeedm@nvidia.com, 
-	leonro@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 08 Dec 2026 05:01:55 +0000
 
-On Mon, 7 Dec 2026 at 13:47, Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> As a stopgap we can add a macro like [..]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: qcom: gcc-shikra: PWRSTS_RET_ON makes USB
+  gdsc_set_hw_stay_on() a no-op
+--
 
-Ahh, ok, so it's kind of similar to the system call interface issues,
-and that macro you (don't really) suggest would be kind of similar to
-the (even more disgusting) SYSCALL_xyz wrapper games we play.
+commit 3ccee0430a9247cca5d678b8c29ce952eb794d35
+Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-But:
+clk: qcom: gcc-shikra: Register set_hwmode_dev callback for USB, PCIe GDSCs
 
-> Now BPF has support for 6+ arguments. So both bpf trampoline and
-> struct_ops can be redesigned to pass arguments in a natural way.
-> Then the prog will be a normal C function without macros and casts:
->
->   SEC("struct_ops")
->   int igb_poll(struct bpf_nic *nic, struct bpf_nic_poll *poll)
->
-> This might improve performance too, since copy to stack
-> will be gone and the cost of bpf trampoline and calling from
-> kernel into bpf via struct-ops will be lower.
+This commit registers gdsc_set_hw_stay_on as the set_hwmode_dev callback
+for the PCIe and USB GDSCs in gcc-shikra so consumer drivers can keep
+them powered on when needed.
 
-Yeah, at least for bpf it sounds like you should be able to walk away
-from that horror. That would be nice.
+> diff --git a/drivers/clk/qcom/gcc-shikra.c b/drivers/clk/qcom/gcc-shikra.c
+> index 5f717b0c9c395..4a58dd107b604 100644
+> --- a/drivers/clk/qcom/gcc-shikra.c
+> +++ b/drivers/clk/qcom/gcc-shikra.c
 
-For the system call tables, we kind of can't.
+[ ... ]
 
-With compat layers and things like various other odd architecture
-issues (sign extension rules by ABI not necessarilyl honored by user
-space, odd register pairing rules for 64-bit arguments on 32-bit
-targets etc etc) the system call side pretty much is what it is.
+> @@ -4068,6 +4069,7 @@ static struct gdsc gcc_usb20_gdsc =3D {
+>  	.clk_dis_wait_val =3D 0xf,
+>  	.pd =3D {
+>  		.name =3D "gcc_usb20_gdsc",
+> +		.set_hwmode_dev =3D gdsc_set_hw_stay_on,
+>  	},
+>  	.pwrsts =3D PWRSTS_RET_ON,
+>  	.flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
+> @@ -4080,6 +4082,7 @@ static struct gdsc gcc_usb30_prim_gdsc =3D {
+>  	.clk_dis_wait_val =3D 0x2,
+>  	.pd =3D {
+>  		.name =3D "gcc_usb30_prim_gdsc",
+> +		.set_hwmode_dev =3D gdsc_set_hw_stay_on,
+>  	},
+>  	.pwrsts =3D PWRSTS_RET_ON,
+>  	.flags =3D POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
 
-Thanks for looking into it,
+[Severity: Medium]
+Does keeping PWRSTS_RET_ON make gdsc_set_hw_stay_on() a no-op for
+gcc_usb20_gdsc and gcc_usb30_prim_gdsc?
 
-             Linus
+In gdsc_disable(), PWRSTS_RET_ON skips gdsc_clear_mem_on() and returns 0
+before reaching gdsc_toggle_logic(sc, GDSC_OFF, ...) regardless of
+sc->hw_stay_on.  Once enabled, neither USB GDSC can power off even when
+USB is idle or suspended without wakeup, wasting power.
+
+Switching both GDSCs to PWRSTS_OFF_ON, as done in commit "clk: qcom:
+gcc-glymur: Register set_hwmode_dev callback for USB, PCIe GDSCs", would
+allow them to power off when hw_stay_on is not set.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-pcie-g=
+dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D4
