@@ -1,63 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772698;
-	b=CAQUneqrIcNNR3NSpC2Tfrt25S+XMXNR/t67JH/XILSLlEIAd6b//zIdjAdoyQXA9kyD
-	 TUChuJI0KINggxfZywSBFxCb0M6hdJGgEqA+zWvkAjxf35TD4v6WBwwTeuixZVwhIKunf
-	 jFh4XBZxRBvxY8BAYM++kqqb9iion0rep6qFNIbmug4bJpUX0nhH5mGbrm2olRIqwH5rF
-	 YaUMaR/p11ElObSnm6XBT0FE0V+LEcuwYp8vhNGrz/Dx9bZMWtsIfq0A2uveLiudSGIb8
-	 CmvFCpxySE0XUoAEPnaj4QknBSsUY8oNvMGOYQ/AjjsZ3C932xLNpvjCAJenAT44VZw==
+	t=1796772788;
+	b=sjeFBjZatCcKWb243ESL5xLUgYhvj5YYupR5pDqEfuuaEQLa4FI7PioXoBSaIcs378aS
+	 xAzqpJUCSgL7mWT1P3ktGUkJ2q1ORPnONjkK5LCgSIUhr2sOy0CGg3aQLRoGPC1bMAi48
+	 guaUc/vvsCEvhA5Fa3oI7U+3JvZxfDydPDFDOgsw50O6J4YQ3YdrmQff9V1ugF+6TpcmW
+	 HK6vRZRQJTNuV216MLVNN+Ycw7t2gppLdLnjS3l+aeLG/4XfxhKC6ZZh3Yzylxus9Ccd3
+	 ndba/XGaHMyMiKVtsyUd/rIy6ylQ2Ps5mo+7WbudhyNdDL4SEgsl2crW53nNuwqRyBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772788;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
-	b=nrHlIm08Yhge2LEVR1JD6xmjI4djFKDxdLaWEknJxKfMzTmrwK4hFAh5N1UQdlPXxcn1
-	 6Y4RRwEJUI1TIuZNs/VIj8sVEFu800ZAxgN8QghA/ev4emgqoWhnXfTjznTThjx6STmik
-	 mI6aJqTFd3/bphZh3LCLOKTd02WdZp6dtumur0YAXix4ZX0KPeGIGk46uBNQ9WVf/zjYt
-	 Ig2xTEwLDmHRKxvraws2/p2YwutM5l44pD93QtatCtUFVNXf9s331NXRSDzWCsHuX7c/h
-	 7KQgDkaEQMaeucN1GqyyEwrgmwtkYdPQtjFUTI+HcTlLtlknyO3XT0h1Bsnzf7aWg3w==
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=1vWsfSKaoNzaZ5fFU2hoieiWn79iZ3AWPBLPS/uIroE=;
+	b=338DVJUd0OIbnbnGUZliGmSe45QosJcUE6f5xrZc4cSQvcJ+Uca5yJ2krU5WFwyGQM8x
+	 +xdnTFAbnzb53z2vQp3v4YeT1Bl27TeguwTkJPSeM4tY0461SiQUMv381qYPvLAmfwzt/
+	 rJE2tWscqzymqMNkchi0rS2+3wRz5LdkrxSXqIevoGSmIcXE/cKnydtPxl2ytiShFlKy5
+	 7iGAuCwMa1d+1eX6KczEhnTZwIdABDDq9l+c+nIglhf0BC3FKsbn1pdvIkCa5tlQOt3pq
+	 HGNWQ6siePmAtLSuUC7wETwnpEm+BNhqR2Z2LsEcuH3ajW8HMUKmdooct7TAPG3tgUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LELc0bcm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8629606A31D;
-	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F32606A31D;
+	Tue,  8 Dec 2026 23:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D69E1F00936;
-	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LELc0bcm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72F841F00A12;
+	Tue,  8 Dec 2026 23:33:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772697;
-	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
+	s=k20260515; t=1796772787;
+	bh=1vWsfSKaoNzaZ5fFU2hoieiWn79iZ3AWPBLPS/uIroE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=GdHW4y+MCSAPWnfuI1epBin0+4KxoxuHMx3G2sEq5tbXRFER3pFEMpMqHfpoysB8h
-	 4HgWq29sXdiPEatRa/lsGbHHg82dT2tw1qzz6/M9fyGxsYbay8ynRfDOGkYfCFTl2G
-	 RuwDqNdf8u2jgqNNZtOy2rwXsMvY8C9oACiDO5pSthhVppy5clLZi6LQkS7DVOWqfg
-	 QiYOBBVBxXgT/Agg9Fu1tD6yCr5trzdMA/q2BLB8y+NqhHZnw5TQtl6d8c5qad7tfO
-	 ZSjiguGIQR5mAw+w5PMj5K9p19S0Q4FsCruHeaM0q9DTA8Gxc4uff+WwRepDMtz4RO
-	 TD81+A/fwpxXg==
-Date: Tue, 8 Dec 2026 17:31:36 -0600
+	b=LELc0bcmOm8xwhEW3xIldt1RmMWwPHYaMA4xoJnjBlwmvHrKMtF2JMb2bLtvUvFrr
+	 kKOm2Adjbm6Q1Zx+2d3exlq0Q69o9H+qYDC8WGFyIFxL8bEYprIYSuHWibV4MFxvGE
+	 M5AInkbyMjGprHPT27AK4aFrKxMblQEZzmmqXCJ6oP+BOMRUtwMphyN2xrJMuYKUiH
+	 pFYdVrpKRnR/YFWOEAaJ6ZaPLFPJlyHWmZIKU3HmuwcOtrQ0dJWpFzAbW/dQceMpF6
+	 e6xk2zCRph4ViHBtEYDcDXWyn4ZqPsMRJ5C1+WJvzVg3dTHHe5dltvf+pHSGpdB5/l
+	 2NWF9lGYdfLpw==
+Date: Tue, 8 Dec 2026 17:33:06 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/5] PCI/pwrctrl: Enable pwrctrl for devices powered
- by a power domain
-Message-ID: <20261208233136.GA1610699@bhelgaas>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mikko Perttunen <mperttunen@nvidia.com>, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v2 2/5] PCI/pwrctrl: Add the Tegra264 iGPU to the generic
+ match table
+Message-ID: <20261208233306.GA1611055@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -67,55 +57,68 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261204-b4-t264-igpu-pci-v2-1-e36cd85f4778@nvidia.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-249047@kernel.org>
 
-On Fri, Dec 04, 2026 at 12:05:13PM +0900, Mikko Perttunen wrote:
-> Update pci_pwrctrl_is_required to return true for devices that require a
-> power domain specified by the power-domains property, such as the
-> integrated GPU on Tegra264.
+On Fri, Dec 04, 2026 at 03:27:42AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] PCI/pwrctrl: slot_pwrctrl_power_on/off() lack power-domain
+>   control
 
-Add () on pci_pwrctrl_is_required() above.
+Will wait for resolution of this...
 
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-
-Acked-by: Bjorn Helgaas <bhelgaas@google.com>
-
-Most of this series is pcie-tegra264.c stuff, so I assume Mani will
-handle it.
-
-> ---
->  drivers/pci/pwrctrl/core.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
+> --
 > 
-> diff --git a/drivers/pci/pwrctrl/core.c b/drivers/pci/pwrctrl/core.c
-> index 0e2387cf4657..437507699beb 100644
-> --- a/drivers/pci/pwrctrl/core.c
-> +++ b/drivers/pci/pwrctrl/core.c
-> @@ -146,8 +146,8 @@ EXPORT_SYMBOL_GPL(devm_pci_pwrctrl_device_set_ready);
->   * 1. Presence of compatible property with "pci" prefix to match against the
->   *    pwrctrl driver (AND)
->   * 2. At least one of the power supplies defined in the devicetree node of the
-> - *    device (OR) in the remote endpoint parent node to indicate pwrctrl
-> - *    requirement.
-> + *    device (OR) in the remote endpoint parent node (OR) a power-domains
-> + *    property in the device node to indicate pwrctrl requirement.
->   */
->  static bool pci_pwrctrl_is_required(struct device_node *np)
->  {
-> @@ -165,6 +165,9 @@ static bool pci_pwrctrl_is_required(struct device_node *np)
->  	if (of_pci_supply_present(np))
->  		return true;
->  
-> +	if (of_property_present(np, "power-domains"))
-> +		return true;
-> +
->  	if (of_graph_is_present(np)) {
->  		for_each_endpoint_of_node(np, endpoint) {
->  			struct device_node *remote __free(device_node) =
+> commit 1bafcd2e006741d3689d96eb13759cb82bf489d9
+> Author: Mikko Perttunen <mperttunen@nvidia.com>
+> 
+> PCI/pwrctrl: Add the Tegra264 iGPU to the generic match table
+> 
+> This commit adds "pci10de,2b00" to slot_pwrctrl_of_match[] so the generic
+> PCI power-control driver binds to the Tegra264 GB10B GPU platform device.
+> 
+> > diff --git a/drivers/pci/pwrctrl/generic.c b/drivers/pci/pwrctrl/generic.c
+> > index 04aa52ef7fe2b..9c0d3baafb95e 100644
+> > --- a/drivers/pci/pwrctrl/generic.c
+> > +++ b/drivers/pci/pwrctrl/generic.c
+> > @@ -118,6 +118,10 @@ static const struct of_device_id slot_pwrctrl_of_match[] = {
+> >  	{
+> >  		.compatible = "pciclass,0604",
+> >  	},
+> > +	/* NVIDIA Tegra264 GB10B GPU */
+> > +	{
+> > +		.compatible = "pci10de,2b00",
+> > +	},
+> >  	/* Renesas UPD720201/UPD720202 USB 3.0 xHCI Host Controller */
+> >  	{
+> >  		.compatible = "pci1912,0014",
+> 
+> [Severity: High]
+> Does binding pci-pwrctrl-generic to pci10de,2b00 break the Tegra264 GPU
+> across system suspend and resume because generic.c does not manage power
+> domains?
+> 
+> slot_pwrctrl_power_on() and slot_pwrctrl_power_off() only handle pwrseq,
+> regulators, and clocks.  TEGRA264_POWER_DOMAIN_GPU is therefore powered on
+> only as a side effect of platform_probe() calling dev_pm_domain_attach(),
+> which leaves genpd's noirq sleep callbacks hooked to the pwrctrl device.
+> 
+> On system suspend (s2idle or mem), genpd_suspend_noirq() ->
+> genpd_finish_suspend() -> genpd_sync_power_off() powers off the GPU domain
+> while the PCIe link is active, because tegra264_pcie_driver has no system
+> PM ops to quiesce the link or retrain it on resume.
+> 
+> Under s2idle when the GPU stayed in D0, pci_pm_resume_noirq() also skips
+> pci_pm_default_resume_early(), leaving the cold-powergated GPU with
+> uninitialized PCI configuration space.
+> 
+> More broadly, because pci_pwrctrl_create_device() registers the pwrctrl
+> device as a child of the PCI host controller, implicit genpd noirq
+> callbacks cut endpoint power before the parent's suspend_noirq quiesces
+> the link and restore it after resume_noirq calls slot_pwrctrl_power_on().
 > 
 > -- 
-> 2.56.1
-> 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261204-b4-t264-igpu-pci-v2-0-e36cd85f4778@nvidia.com?part=2
