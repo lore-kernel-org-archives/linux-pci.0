@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706520;
-	b=egSk6uevUZlTrB+EUzYuvac8Jt7GS/rEmHX/JoNp8GYB0AaPJWwuNH1qnylfrJUTOd7U
-	 6k4KT12lDdKE9fGl5RRmNVTDp4dFDFfqQjhtqkmz8jggcZkRdOEPx+ty2tghmtHAd52+W
-	 8/pd+bsmbh1wxstbuZeEZhIHcH7g4PpEN9VqKDnKYJDMFpM3iNmwNglvGBxOZOSCRyu3B
-	 11usICVb1zotx52ita5PfN6OYeMiDuFhaPiwxrw3n5o24ZAM38lJx2tVF68xkqsFDrfjc
-	 tuWNbqdDHI5eU7k3qU5LtY1M1he8Dwh2+2IQptyCgsBahopyKecj8p23pSxge306bqg==
+	t=1796706587;
+	b=RJ7db9lhg48OyERg9noGqUUnVOJSk6cKdaBpSuUcc1Z4ImwxrUDAXdyIknYAT/T0kG5T
+	 9NUKVhlRPDYMvMIljxnimcPKftbvI4F7Eubd6+dJZmFyCO7z9rOEYh/JT4HLk0Zsy89nj
+	 J3L/hDYwHmIWcoR6TPSx67SMqrdq8sxwBEBL2NqOwhrH65VrG5ebxCNVUs55NriaYUKlq
+	 N5tfawdDjs7t2fvGDeMXm4UFvvAFbst2Ha1hQ8yMkyM2PHLP1+tQKbPTE2X78DVed1vq2
+	 75XIdhqEQQBbN+43QUZfUCOXObrK7JnFuSnxANonTeKtNNqf0PwZ96GDxESJtkiD20A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796706587;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ml7o0Wxt5fDG5qgHpEEpwouHI20d3iR8+4PnVLGO42c=;
-	b=Xx+LbtpHoAGPq3omSAK2+EXHbMFJLw6yBfsRam0lVWIjGk9DVegx86Qwehx4d9jLTbO5
-	 YnTuJ51iPQr2jOYMiraMCrFj0EH6vPfTPiMtuo2GT+rW5wtBueFBhNm5xQSV76zj24Zhk
-	 ByUy5j3FsxvZJvkLde0juiiiyF0fNmFGxJk/hm6anSiz+lP1nR3KJtL73aQZPNOkwgFFg
-	 ocFn0YkiUP4PFL6uqEIOIHlCoRH/fVjZD6mXtC+TZvNnOQjhfJ08FkRV2iFBSZLf0/Y9M
-	 GsDeXGi/SdzzCBnb0m5Hv+6susAwPape3LWT25Te0iw3kEet9/qLbSb2X4TnuZyVz8A==
+	bh=W7lyKcZoaVTIvYVXRDtcltql6pRRysQlrYxIo43xeBI=;
+	b=yi6DhCyR+lyaKuErx3LPS5b1DJ3ryNfbJbT+jT2gHTfEfvpyAnmF90watIK9TV2W2FuE
+	 6EN15VB7oGgBjPAJ9gAHI8jagQDBeSLI+7KPyRqzdw3jGFgm7p7S8Dmclp/IIZzT+f53a
+	 Yq1HDLHuvyA3Jb0xwgMceddPj2z7zrtj0pO2bM7aBLVo/LhFPE1VWxXWlIPSTVTcf/G2j
+	 7mV1g0DFpgg0NPPeXtaOmOFYuw+pfmztmKJ8OT/nheVRem4glJue+DEgx2hsduDBA1A2W
+	 y+rZ7mvsrIpIMuLR1l2Z/gXENHEd/nHmqyB19r6drWHPzlzu031NVynOTlmiTbxa1QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhFoUOCA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2mHVjmT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB68606A31D;
-	Tue,  8 Dec 2026 05:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB8E606A31D;
+	Tue,  8 Dec 2026 05:09:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhFoUOCA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6871F0092B;
-	Tue,  8 Dec 2026 05:08:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2mHVjmT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2A1E1F0092B;
+	Tue,  8 Dec 2026 05:09:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796706519;
-	bh=ml7o0Wxt5fDG5qgHpEEpwouHI20d3iR8+4PnVLGO42c=;
+	s=k20260515; t=1796706587;
+	bh=W7lyKcZoaVTIvYVXRDtcltql6pRRysQlrYxIo43xeBI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QhFoUOCABbBmkLegk3CNd7DWReqnLly68ECUW+Ozm3A45EE5wRCm4RSn7cHxnERSI
-	 YfYlltYwhofMV0X934s6eA+Z3oCRBTSeSEF4kevVKRyjGtzlQ8qHOpBditJCu9iBv0
-	 01VWNEv6WycQOIeWhvVyV6KLF/0BdpnXkQpNQrcdbixDe//7XdDly51Jqy6FvWjDJP
-	 QybYIsRqZ3AeRQrhig+OYumGHOeCUSLeXtcYg2OoAexYKrieh2Nl+X8QFXZu8zLJdN
-	 XLFJ2VcKRQawmr6Tyo1zcT0gH+CDvVuOfrKgvVzVArnwg1y5vumx+keksPta0dsrLg
-	 V7VRpTjxI28fw==
-Message-ID: <sashiko-outbox-255777@kernel.org>
+	b=E2mHVjmTRBVCzmqSa/HM7uOpnz5VSPgvZ/avgbMbMahW6yPmfz+4Tt06QIxa/RnTy
+	 2PzJHvfVfL+xHUfHwzYqpF+KMUYwBrxq1G/8HQnQvxVpTZTHUbx6ZMn58Exz5BtYhg
+	 D20UtS+yjE2pLYyXwB00Kg7ilWzPVyCBvpuzTL+m1dHeUeB+5HIs43JaXg3SzX7oGJ
+	 kxkri9wvoxaS/jIA5zUMB64eHaC94d8y89hhnD1d3dXZSEzDJMQ0eWgcHTXFqU7ihb
+	 7kLYFeQI67S7sfeo2iR/45ijk1mHelqiVikdwtvC/Z3gEsMTbYVTrOjvmtkova8QuI
+	 qZ02u4HijZigw==
+Message-ID: <sashiko-outbox-255778@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 9/9] PCI: qcom: Keep GDSC enabled during non-D3cold
- suspend
+Subject: Re: [PATCH v2 3/9] clk: qcom: gcc-qcs615: Register set_hwmode_dev
+ callback for USB, PCIe GDSCs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
 Cc: linux-clk@vger.kernel.org, linux-usb@vger.kernel.org, linux-phy@lists.infradead.org, linux-pci@vger.kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-9-9d9ef2e48434@oss.qualcomm.com>
+In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-3-9d9ef2e48434@oss.qualcomm.com>
 References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
- <20261208-usb-pcie-gdsc-suspend-v2-9-9d9ef2e48434@oss.qualcomm.com>
+ <20261208-usb-pcie-gdsc-suspend-v2-3-9d9ef2e48434@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,73 +61,54 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 05:08:39 +0000
+Date: Tue, 08 Dec 2026 05:09:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI: qcom: hwmode not cleared in qcom_pcie_resume_noirq() or
-  shutdown
-- [Medium] PCI: qcom: missing hwmode rollback on error in
-  qcom_pcie_suspend_noirq()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: qcom: gcc-qcs615: gdsc hw_stay_on not reset on detach or
+  reinit
 --
 
-commit a89251fd61aaf22fc563f0ddf9ed5392748fbf9e
-Author: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+commit eb216e358da1d7f5849ae0414e042ef7d7ccb3ec
+Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-PCI: qcom: Keep GDSC enabled during non-D3cold suspend
+clk: qcom: gcc-qcs615: Register set_hwmode_dev callback for USB, PCIe GDSCs
 
-This commit toggles GenPD hwmode in qcom_pcie_suspend_noirq(), disabling it
-on the D3cold path and enabling it on the non-D3cold path to keep the PCIe
-GDSC powered on during suspend.
+This commit registers gdsc_set_hw_stay_on as the set_hwmode_dev callback
+for the pcie_0_gdsc, usb20_sec_gdsc, and usb30_prim_gdsc power domains in
+the QCS615 GCC driver.
 
-> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/control=
-ler/dwc/pcie-qcom.c
-> index a890acd3ddb19..8fba93c91ba65 100644
-> --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-
-[ ... ]
-
-> @@ -2527,7 +2528,12 @@ static int qcom_pcie_suspend_noirq(struct device *=
-dev)
-> =20
->  		if (pcie->use_pm_opp)
->  			dev_pm_opp_set_opp(pcie->pci->dev, NULL);
-> +
-> +		dev_pm_genpd_set_hwmode(dev, false);
->  	} else {
-> +		/* Keep the GDSC ON in non-D3 cold usecase. */
-> +		dev_pm_genpd_set_hwmode(dev, true);
-> +
->  		/*
->  		 * Set minimum bandwidth required to keep data path
->  		 * functional during suspend.
+> diff --git a/drivers/clk/qcom/gcc-qcs615.c b/drivers/clk/qcom/gcc-qcs615.c
+> index 4c7d44187dae4..db0d8fa2555e2 100644
+> --- a/drivers/clk/qcom/gcc-qcs615.c
+> +++ b/drivers/clk/qcom/gcc-qcs615.c
+> @@ -2654,6 +2654,7 @@ static struct gdsc pcie_0_gdsc =3D {
+>  	.clk_dis_wait_val =3D 0x2,
+>  	.pd =3D {
+>  		.name =3D "pcie_0_gdsc",
+> +		.set_hwmode_dev =3D gdsc_set_hw_stay_on,
+>  	},
+>  	.pwrsts =3D PWRSTS_OFF_ON,
+>  };
 
 [Severity: Medium]
-Should qcom_pcie_resume_noirq() clear hwmode with
-dev_pm_genpd_set_hwmode(dev, false)?
+Can pcie_0_gdsc.hw_stay_on (and the same field on usb20_sec_gdsc and
+usb30_prim_gdsc) get stuck set to true across unbind/rebind or detach?
 
-After a non-D3cold suspend and resume, sc->hw_stay_on remains set during
-runtime.  On a later shutdown or reboot, qcom_pcie_shutdown() drops runtime
-PM via pm_runtime_put_sync() without clearing hwmode, so gdsc_disable()
-returns early and leaves the PCIe GDSC powered on.
+During a non-D3cold suspend, qcom_pcie_suspend_noirq() calls
+dev_pm_genpd_set_hwmode(dev, true), setting pcie_0_gdsc.hw_stay_on, and
+qcom_pcie_resume_noirq() never clears it.  If gcc-qcs615 is unbound,
+detach_dev is NULL and gdsc_unregister()/gdsc_init() do not reset it.
 
-Clearing hwmode in qcom_pcie_resume_noirq() and before pm_runtime_put_sync()
-in qcom_pcie_shutdown() avoids leaving the GDSC on across shutdown.
+On reattach, genpd_add_device() initializes gpd_data->hw_mode to false
+because get_hwmode_dev is NULL, out of sync with hw_stay_on.  A later
+dev_pm_genpd_set_hwmode(dev, false) short-circuits on that cached state,
+so gdsc_disable() returns early and the GDSC can no longer collapse.
 
-[Severity: Medium]
-Can an interconnect error here leave hwmode enabled after suspend aborts?
-
-In the non-D3cold branch, dev_pm_genpd_set_hwmode(dev, true) runs before
-icc_set_bw() and icc_disable().  If either fails, qcom_pcie_suspend_noirq()
-returns without rolling back hwmode, and device_resume_noirq() skips
-qcom_pcie_resume_noirq() because is_noirq_suspended is not set.
-
-That leaves sc->hw_stay_on latched to true even if resume clears hwmode, so
-later gdsc_disable() calls skip powering off the GDSC.  Moving
-dev_pm_genpd_set_hwmode(dev, true) after the interconnect calls succeed, as
-in the D3cold branch, avoids leaking hwmode on error.
+Providing a get_hwmode_dev callback returning sc->hw_stay_on, clearing
+sc->hw_stay_on in detach_dev, and resetting it in gdsc_init() and
+gdsc_unregister() would avoid both the stale state and cache mismatch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-pcie-g=
-dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D9
+dsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com?part=3D3
