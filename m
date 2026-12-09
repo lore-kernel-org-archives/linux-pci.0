@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837615;
-	b=VxCiKACPZP/47ncUIbinI4VIgD3Yqu7nurKS2yYIwYWMv/C+qEj7Fw6tvha5zBp/pIGz
-	 PgJcw8Sw7cXAtZJcebQHel4CcbR/EvHQhMSjV5OZnoHYWO6LbMGZBNCRvMa3ppw4S2uql
-	 eWdZSqweE9Fnthml364Kq8QupQH918rpL0X4+vk2uUmDJBhh+24zL7YyB823eyTw8fciQ
-	 pzPsmOkBADEojmJxyFoGoC4REYjiFVIyo8FpW+cZV2lKfx1HWuOZr3qVh7Muc9h6FCjl+
-	 GzMsGRj+844kgAGK3GKECGOp7h2IUV6+oR3sJms2DTDuIr5Dx4uYELIleAioAAINDAA==
+	t=1796837624;
+	b=oBfWRzZg3m4xvdp3BKU2xSGHd4CY77xDMC8gN4pOdVL9UoWi1BnglTSw6iPCOifcwWez
+	 iaRIQHBRuqDhwJ6zqZj0wAtLFmWdTMrLcn0EkRom/wUdJthD0jX/WdmU1BjWavxJonMFn
+	 55OqvODAhxcTra0L8nGnDRHR9Et1UaR8Df/X83PLtheb3m4XYxFEFjzOx3OFyAQSFTqau
+	 bhi2sRjuWfIsv9fuCtVmJc59lZsntvpPuHDH85OYSh092LMtrEbPkCo0BSMyN1l1ktHvY
+	 zTQ5aW8PFlIgKfzbFT4AU8tA8kOodczqW57KU+pcoMYaSXXXqQgj4mhC86lr3cEt2lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837624;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
-	b=wCxSZxNs2N72QBF71duykiplvosdrkuOvHu+DbE7TCvOpUg3Pn1+TdOPlx60827a9VcS
-	 M6UsWzKm5gKooEoNM2mLMy3ESwXaoYRn/Vac8OlBHOR33B/A1iwQembCUfIvV9dp7DK91
-	 rHhF93jO8flTa0UvvdV9GokQ++HCWt1iOU8l2H6AbVG4Tx9cKU+fkUA4uX5XwjQ7Y00gi
-	 nExNDz3b3SkWoQBRr6Zq1i8t3l8no+SbbM2EZnOUp/M4vpfGk2g9k3YAIq/zp5cp7uJpm
-	 20dcxwyhaFlMeo3/sQs6CPEE3pIDT+0QrO+c2rTgL7Tm0ir0pX0p8k31SlzPdq+NQJw==
+	bh=7f8bltjYeLTvJf9T6VAw7LvYO4SD8jd9zess93Y7olc=;
+	b=XD+3fjlUNtDOHVOg3pHaeJD0uOI30vfhOLGzqGdIQQCGtLygIAXuO72HzeyxJayp83TU
+	 JEWA/q8tQMYTc03nzX+6+gVplpk2RTHwFWWcL1t94Qjtk6Ru0MC72KRk0mRYecF7mqyic
+	 nTQtY77ne9vwRSqCyLN3tdbfYppe7qrK1yeaJSrp8zo2fz/uLGGaqXvoKa3e1ADb3rbxN
+	 jW66wXj7aLGWUSP/4RwsXfrW9p4cQpKs8ICgS7Mm28wAUr0ymP1545skablo0gp/f3puk
+	 QK4bV3lY9hn/0AJ6xaYQQRhwDkVF1BryyDO53jDQdUOuLjRkPUT5w6Gi2YQtoZnpwyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xu/O04zV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlzK9nWk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5C4606A69B;
-	Wed,  9 Dec 2026 17:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D48606A688;
+	Wed,  9 Dec 2026 17:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu/O04zV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB5F1F00A04;
-	Wed,  9 Dec 2026 17:33:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlzK9nWk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1FD21F00936;
+	Wed,  9 Dec 2026 17:33:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837614;
-	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
+	s=k20260515; t=1796837623;
+	bh=7f8bltjYeLTvJf9T6VAw7LvYO4SD8jd9zess93Y7olc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Xu/O04zVAs7zBelsVjdzqipEESfHlcRx2D8FPGPyClp1PtkWEZpmAjVdFcREQLUSE
-	 oOUK08NbzjAYCjKFDVMHbTRw5j0lT6c29Pdel4SA0KyBDl9oEsTSetzVjwNlzm7UxP
-	 fzDAAcLZh22xijFSVykM2JQaQrNaTd46Ig/BBS6hZ4ayf6ZYdLDOc2ZTC0yas8cj6d
-	 pZ5RPBJsilkJ7Ih6s1iHBmUgP4M1D2DcIz19zV2R9x09F8sKRzJzHrPEZglLk/wwO2
-	 crwtwTrqLGjp2Y2oWYt6ROFkJtEWJjDGG0A05ISaCcX8exhAu6c5u41Kx3I2V2Sx3Z
-	 w7sDdhegJ1lFA==
+	b=OlzK9nWkeMfQzBPOPoQ+bXvA1Nnk1G+DyClQknE/yFJsUJlZf7iDXuzO4BHvZBJCE
+	 nRnjE9qgCvlDzbWbar4f6EpmU7HDTEELDJflF5n3IW5OUsGACusRwyzRETQOzfRiFT
+	 +KE4e7puoYmppuEr/JAdh7ZvxEjJj4vWYnqqKkM3HeuHYcqxcy4NH7v7cLp2N64jFl
+	 XrR87EIruGeD3QDy2MMfpgMZPK/3wTNlQauNDK0FJRofm/QsgairoKatJG/7k2Oayx
+	 bwS7n2/WAYJ+582kfavqSyUGksJsXc3JXiWp1mfob1O5zrPc0tmKcZ8C7WRGyJxE0O
+	 2RB3nam9gaybA==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: linux-pci@vger.kernel.org, Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Richard Zhu <hongxing.zhu@nxp.com>, 
- Lucas Stach <l.stach@pengutronix.de>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+To: Jingoo Han <jingoohan1@gmail.com>, 
+ Yuri Zaporozhets <yuriz@vodafonemail.de>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
  Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Sahil Malhotra <sahil.malhotra@nxp.com>
-In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
-References: <20261124131432.695946-1-stefan.ghetu@nxp.com>
-Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external
- aborts
-Message-Id: <179683760899.687900.13689136123313269106.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:03:28 +0530
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261128221127.147325-1-yuriz@vodafonemail.de>
+References: <20261128221127.147325-1-yuriz@vodafonemail.de>
+Subject: Re: [PATCH] PCI: dwc: Don't warn when the 32-bit MSI address
+ allocation fails
+Message-Id: <179683762034.687951.139460301184820220.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:03:40 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -71,20 +67,21 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Tue, 24 Nov 2026 15:14:32 +0200, Stefan Ghetu wrote:
-> When a user-space process (e.g., memtool) accesses an OP-TEE protected
-> memory region, the SoC raises an external abort (FSR code 8). The
-> imx6q_pcie_abort_handler() registered for this fault code attempts to
-> decode the faulting instruction by directly dereferencing the saved PC:
-> 
->     unsigned long instr = *(unsigned long *)pc;
+On Sat, 28 Nov 2026 23:11:27 +0100, Yuri Zaporozhets wrote:
+> Since commit f3a296405b6e ("PCI: dwc: Strengthen the MSI address
+> allocation logic"), dw_pcie_msi_host_init() first tries to allocate the
+> iMSI-RX target address below 4 GiB, and falls back to a 64-bit address
+> if that fails. The fallback exists for platforms that have no 32-bit DMA
+> addresses, so on those platforms the first allocation is expected to
+> fail. The cfg0_base shortcut taken before it does not apply when the
+> "config" window itself is above 4 GiB, as it is on the K3.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: imx6: Fix kernel oops on user-mode external aborts
-      commit: 7d85a7415b7b98dfc50eca7dfdfdd35fdec0e725
+[1/1] PCI: dwc: Don't warn when the 32-bit MSI address allocation fails
+      commit: 570becf6960fda543f5253796ebc058ec92146a1
 
 Best regards,
 -- 
