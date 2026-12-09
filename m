@@ -1,132 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.98
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796826023;
-	b=gkQxSzLkrsMZEly7wPYOlVUQeddU3UAzamHoiVdXgVsb+qHhezbVHe3gsru/tESe8Evo
-	 QYgisdgd8E6Btf1ZY2nAEONBo9NK99jXrSMit9x/0d1uVOi92JUGthk/NQ39QoITc4wwm
-	 bIxcAJ9EWXK4c8NiAD9cj6j3+ZJLT57JfyZVkQyaYMmSB1irI7c/rvp44s9SXshEkC+lF
-	 Yvz3Ye4NbGwVznk18HrBoiZvPYeoNxPlbgupsGw2Wkds+Yi4+tHxz/DSNKJlAkq4kHnEO
-	 G7DGDE6g0/mPBh/HBAJFkEzoGC+j44UH/VKVkn04/GBd/veV9kNubNqOcRWdpCOQEkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826023;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SMnaXF5p4wCxAlK8iaMnC6AUBc/ctfYmsVZTdEzg1Y0=;
-	b=CNkszzny1/xyJe0RnNWGxnRGwAweyCN6GbXtxQdpO557qPFLckwi/pkvk/8SfB1lKclo
-	 W1Pqs8EbEoWqWkwCaSH4VziUBMo5HsmI7CoBBqmv6fV4SlcLTKTiVmg8lt4MKluosDxy4
-	 ZAQppLmA0d5+JPEGSy0szeYdBRY0PTxvSZwe7lhrHfjA0AA6nfLrZ3irQIyAarklwopHR
-	 HH5LBb30E5+LkTsPqN/mpDcV+EYeXUvpEMjsnU+zjEcVYDpbh3fCi2k7sXFfXwkNEhSVW
-	 +55DtA1285cWI7g9VAMuQsHZ7pF4zUd/bos/PswbABcKoBcNMKLhOTbuB4MZROn6YqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b="Gb/L/LJt";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.98
-Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021098.outbound.protection.outlook.com [52.101.100.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796826515;
+	b=KBj9ghnbRyvrGTyeo5qpPPey/znZJU+8ip4ql6wewU39bLSrV+RweDwzeBBOH2gLlNKi
+	 VRBlSMpleEg8MEt2i0zGU5OIR/bqWnCl7htQBzOik7iVeIveAB9uYBSSSMxCNe9NrIf5M
+	 43Ox0w4UFmhihAyDBur/RgPugPb6Obb0c6UxfS7SbE4V6bgURc+JF/Sb4SUiApNG+yn5o
+	 LLQO0VGZ3Gt+oRbQ3TrQS+QxQ7Asbg/idYnpQs1hRBOQl3xJk0CKwSQsAMzTUe+6yfG8x
+	 fPPit/Qxhe4GjeBUBh5LnBLu+JIDGVSDDqEc5tPoDwiZspUGHP7RQHumU85LY6nTSyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826515;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=oUCMfQbpmBxPnBCuladrv6DkIvP8oTMNn19OmuTC9hU=;
+	b=C6fXVb3Hu+fwXLTEq9xl65gWQay3LEpJ5PTx+Ykppgjd8qIGHRNM9/gmlaAY4UvIsRLI
+	 KhfwiFNf/U9DTYrr4KeZr3IRCT0uBsZnHW2Hh1K5LqrP+WWFiDHdO2gFa+Zv6zmY9G5Qv
+	 lNsnxaVVLM0oD5ygjSIw4UOGvBcxJk0c+1yF2JaEuUWzR07sMFF7Jzv2uRYVRk0TVGP5d
+	 qTYhkvxKtI9XF7yhnxnPsbji4pAHqc3PT4/SW7kdktnhrH/fpB4FrSGieVyIVB16bTVUq
+	 oXVUxSppKFu5B8Xd3hAgIC2JalsN8Hk7cB6MYVoj92IUNTdgqOMpLssifRolyBplLGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hzfDey3f;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2861E606A32D;
-	Wed,  9 Dec 2026 14:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2861E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5C8606A31D;
+	Wed,  9 Dec 2026 14:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5C8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=Gb/L/LJt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wZjT+qvlsV9i/WF0siu/r7m+/5gVMBNAzWC0sYw7nUT1jGdHDifIMOqC+C1n6Zf8hqpIYMM5lPfEy6gXaD4QIt7ORYMdZLj1MYWpPFqglXm2oW8kU6fKzM9eZCMlTEmmS/PFQYOcWySHU3lU9Pwcae3x44GLg+OJy+D4l+j9Pw2gBjcsiT1QiNL8vJvoAR0o/1nihW0okHPx9NB7nrQrmudoULMN2VgeHwlMUvf2UhogKEDy1heYNAe/jVNnwt1+Kh/u4CHBkerHjFg36JnDZUeZMRPhYvgUx/aNRz5y0QFJBHHeL2DIuj10L/tagom0eTebkApz87zJc/yBQV798A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SMnaXF5p4wCxAlK8iaMnC6AUBc/ctfYmsVZTdEzg1Y0=;
- b=KfNIkm+B3kRu4W8Bbf6KA2cdi8/GAcZC/PnbfZ5pKKZOERSA06Z3Z5+x3iMIaaIs/rabIc847embt51/5n/XJeieZpGtUKchW8hymbSrHF+FqId5V+xV9cxyztXivaHQS1Ht1daUOXBOQ6bOHgni+vxxapzJrRcDmzNa6pMGI5GOKtsXOgd0e6+qcZEsxzBoB2SQLmHhWN/SUR3wUAkQ0TzUuTZ3DgMan9RZSTtD3q/G7cJaG/99o7VeNZ+pWNLFav1QIWB9L+wTcpa1p1IWete9Wh7tmCaxSRYRahaDfDnyozyaxLzsMzR54AS+M0AItqTz5ldB1XwVC0hohbVx/w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SMnaXF5p4wCxAlK8iaMnC6AUBc/ctfYmsVZTdEzg1Y0=;
- b=Gb/L/LJtrc69ZmiZo8Fgp704iwmLQfVz8YtdBSrkpMuwnILIGEupyd7EzoLmppedhmhxzTFZHmsNIMquBfof68p8hsQwFIhehBrYCzbedw29usyex+Hmgc+NynmokC8GvyuwtV07MwV7WeQFbnd3DwyzRKYUK8ZY2n28NIUyVJc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO0P265MB6440.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2cd::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 14:20:14 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 14:20:14 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 14:20:12 +0000
-Message-Id: <DNG9NUJ3ZBEQ.29F42R09820FS@garyguo.net>
-Cc: "Philipp Stanner" <phasta@kernel.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
- <driver-core@lists.linux.dev>, <linux-block@vger.kernel.org>,
- <linux-security-module@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <linux-pwm@vger.kernel.org>,
- <linux-usb@vger.kernel.org>, <linux-media@vger.kernel.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-serial@vger.kernel.org>, "Oliver
- Mangold" <oliver.mangold@pm.me>, "Viresh Kumar" <viresh.kumar@linaro.org>,
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-From: "Gary Guo" <gary@garyguo.net>
-To: "Markus Probst" <markus.probst@posteo.de>, "Andreas Hindborg"
- <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>,
- "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary
- Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Lyude Paul"
- <lyude@redhat.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Christian Brauner" <brauner@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
- Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
- Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
- Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
- Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd"
- <sboyd@kernel.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, "Pavel
- Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski"
- <m.wilczynski@samsung.com>, "Ira Weiny" <iweiny@kernel.org>, "Matthew
- Brost" <matthew.brost@intel.com>, =?utf-8?q?Thomas_Hellstr=C3=B6m?=
- <thomas.hellstrom@linux.intel.com>, "Johan Hovold" <johan@kernel.org>,
- "Sumit Semwal" <sumit.semwal@linaro.org>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, "Dave Jiang" <dave.jiang@intel.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Saeed Mahameed" <saeedm@nvidia.com>, "Zhi Wang"
- <zhiw@nvidia.com>, "Jonathan Cameron" <jic23@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
- <20261116-unique-ref-v22-4-12029383206d@kernel.org>
- <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
- <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
- <f5adae1d6a9bf6339264f95754fe6430b281dbfc.camel@posteo.de>
-In-Reply-To: <f5adae1d6a9bf6339264f95754fe6430b281dbfc.camel@posteo.de>
-X-ClientProxiedBy: LO4P123CA0046.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:152::15) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hzfDey3f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796826516; x=1828362516;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=oUCMfQbpmBxPnBCuladrv6DkIvP8oTMNn19OmuTC9hU=;
+  b=hzfDey3fvPXNxSN0i2ejD3QFlx8nytyFEaxOZcRAFUnjHLe+Wz0yXDPW
+   qAp+oQsOwfYp+M066oBi6/Fon2exJHId1RvcjHxRxsCclNOa/OjUfzICw
+   gt3C4oe1n6od9CXjgOHezhbkzhstUoqfbfV2BCoZ5p6qVicz42FQCJ5+3
+   /0p37aUbqNu8qsL3rcHvHZ4rGkBdbH8qL782Znr8FWZdO39POeet7T19Q
+   teoghXdiA3yORjGWBlqwpfDi1l8oqhPjvRnJ4nBgTD1a8RVK0kpR70OmY
+   JzRTHJ0jNgLXnDYQABOK8Up80YQdFkFHyX9s2z/3w/vO+hTMhZ78Db/Jm
+   Q==;
+X-CSE-ConnectionGUID: aYaoGKo2R3Chs1YqXGwDjw==
+X-CSE-MsgGUID: f6gV8wRqQYG9cnEVdLlPNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5666373"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5666373"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:28:34 -0800
+X-CSE-ConnectionGUID: wNHykXQLT/q7WcFqmrI7Mg==
+X-CSE-MsgGUID: nre4bc2XQyuWpfC4DhwCoA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15296207"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:28:30 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 9 Dec 2026 16:28:26 +0200 (EET)
+To: Bjorn Helgaas <helgaas@kernel.org>
+cc: Maciej Grochowski <Maciej.Grochowski@sony.com>, 
+    Geramy Loveless <gloveless@jqluv.com>, Eric Auger <eauger@redhat.com>, 
+    Alexey Fomenko <alexey.fomenko@intel.com>, 
+    Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+    Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
+    Rob Herring <robh@kernel.org>, 
+    =?ISO-8859-2?Q?Krzysztof_Wilczy=F1ski?= <kw@linux.com>, 
+    Mesih Kilinc <Mesih.Kilinc@sony.com>, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v5 00/14] PCI: Resource placement algorithm fixes
+In-Reply-To: <b36b37f7-7255-bfc8-8fbb-c45e508c3933@linux.intel.com>
+Message-ID: <7c095dfa-a29d-b1ba-2858-e549390e0eca@linux.intel.com>
+References: <20261206224841.GA1280746@bhelgaas> <b36b37f7-7255-bfc8-8fbb-c45e508c3933@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -136,109 +84,244 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB6440:EE_
-X-MS-Office365-Filtering-Correlation-Id: 59b3ab0c-9ab5-463b-8edd-08df55ff8a73
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|7416014|23010399003|366016|376014|1800799024|921020|261022105027099003|10067099003|261028144727099003|56012099006|261026140227099003|261026121527099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	umHxjb6q18wi9FvK7G0cs7zuRMp3oDQ87x89jr80UG3Ujch3tYYf4Il+gCP09q4j7tp+Z+2BMI+flkhHlPMSSlc7N+cy/taF4koaglADqtGe4cOQZEYfbaTK2dVCzF5nAN0DC78mbj6HL2YPQNSE33/wu+TD0A6utiNNEFsdCnDc+0OIcytXEge6VVeRSOlQwCWmrhyGcMcJufnZPYKOKfXtc9oN5gwq8W9kUQFOJtIGlWKFiSd20+ZfuZkg9BiWFAwwhrlDnpnYNNzU8OCUTCEzRXacLNy7Nbbjc5vkNLfRqQmT8dzOh9wZnBziTy2KcPjy5TVJEgb8UVJ2cEQ/RFNd+CGr4ikz+iT89nigjSGofgpdFDaoWgQP+8Iaf+22V5yVvYnZHgb6g3Xy2EmyGU1gyYOu3bklGZnR8u37/H3GMlgBrvFPtq/dzH/VXS48bdY9JTPVNYEOZAIModRMh9mca/3I6t6tMEwtuUN2oPwKHmpdK2fCG1CeFehxNcepcTlFkMlng+KybaiMXHG49OsiV27DL9DEa1HzYNmUz/HoXEIKAkvbxkslCV+4WF/ofaFo7mE3SKsLlGtbFXXtAPjNebJ4aa6OmObY+pBQ0tla7uxHwlM++yfZSzXmqApQOAdGN6/w+9y0/6Xb0LzpwOpmZQprpCEbMbu7DUUkld6UEEvqZaVu0j3lB9WiefhM46068y0Csp4XHDMOmRVdHw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(7416014)(23010399003)(366016)(376014)(1800799024)(921020)(261022105027099003)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?T3U3YXZxMldFeC82SXBCc09OamNDcDB5dWVEYXJxQkRDWmIyaTI0VjNRMWtV?=
- =?utf-8?B?Wk44U01sMkh6Y1V3R1Q3VUxBdytNTUdNaG1vSDB2WUtqUmtoUDlxMEV6TExO?=
- =?utf-8?B?WWZaWlpadm5DZU1CVXIreXVsbDJEUmNWSmd2MXIrZ1VHaFdQbSs3UzE1aUpC?=
- =?utf-8?B?T1k3SExhN21jTTZuZERBWnhodHh0WGU0YmM5dmRhUjZ4TnFIY2ZuUWdoS3RU?=
- =?utf-8?B?N29wZlNvdDFQR3RWM01YdCtTWFJMNkFUaUxmaDJnTkp2aTc5ZEE4a0FjOFo5?=
- =?utf-8?B?elcvVkZYUS9Ibm9BbnJTVzVvNXA3TVlmMGIyemZxTENrOXlVRUgvVEtRSDgx?=
- =?utf-8?B?WWxWbmtEZUZkaVNKMEt5bGVsRVBRWFgvaUVjdWFLTUh0N0p4d0kwNGtIbW5H?=
- =?utf-8?B?NEJMNEZFODAwR1hDMWNZQUlBYm9mL0FlUmo1WFluR1pqU0ZaMGN1QXV2R0dh?=
- =?utf-8?B?bFI0UVJTYitOSzNOVnpBV0loVXpwK24ydldXRE5UMEozZFVVRE13b3NURjNm?=
- =?utf-8?B?NHJJLzE4Mll6YmZZSEFXS2dlK3h1aEZPbFZHb1MwcVlrR2R6YTFranEzY0FC?=
- =?utf-8?B?VW1Ic2oyTmFyT1FlbW9jTW45UXZSZTFjcFpNVXhiZmJvRUZiQXdwVFJPbUdE?=
- =?utf-8?B?SzlVRENkRFlGbHQ3NGRVN01xK0pXazhnTW9FclhDSklZUndOakgwaEhPays0?=
- =?utf-8?B?a0orVnVUamx3emRpUnlPSnU5R3J1VzlwaENKb216dnR4ZTZRVENDbUNXMUl6?=
- =?utf-8?B?Y25BKzdzUkNuMmhpZUhhVDhsTUcxRk9ZbjA1bUpNL0lxT01FcmtZSnk3TXZJ?=
- =?utf-8?B?VDJXb3dQK1hnTnptaHBsS2hWOFdFWkRhT2pDQUtFa1hHOEY5VWFqM1lIR3lT?=
- =?utf-8?B?OE1DUm1RTDB2RStKU1FNdUZIQldiZHR4QnNzZ2xkUnRjTytIbkRXc2xBSC8w?=
- =?utf-8?B?amJOSmdKTS9WRlZpbXk3VTNhd1NnMThkS2FialFCRCtlT0tURVZPdUM4YU5E?=
- =?utf-8?B?c2Y0UnQ0QkRyMU9PRDVYejdmWmVVN0VYUlBQV2FRdyt6Q0tXL1JtbGFmSW9U?=
- =?utf-8?B?bW1jcWlCazl6MDRSTjJyNE1weXUvVlN3WTYzS3hIcnJLZmJteE5vT1lPUHly?=
- =?utf-8?B?WW15by9uUUFtaXJaL2dKTEIwM1BGbU51SkdseUtrTEpNTzhiYUxjY25ZTXdU?=
- =?utf-8?B?aHlQc0lwMHRteHVxNU4rM0FISjFTU09uckt3eWp4b1EzOGMwYnVRcUQ5Lyt5?=
- =?utf-8?B?aWxkOWlyb3lCT2N6c28zaDNMOG1EZnRqM3pWaVY2bUlESkFFM0xEOWVVdE1x?=
- =?utf-8?B?em5nMWpTc1A1YS9rNDJSQ1B2YnE2VmV4LzNrZnJqcjFTbjdJNjlBRE5oNGd4?=
- =?utf-8?B?d0J1cGR1R0E3dlUzL3lpdEhvSDdiNmMxbjhabjl4TUE0WEhPNUNhZjdYUUZy?=
- =?utf-8?B?dGtGbTN1a2xrWUZGUnU0Qy9aVm1RYU5NSVF2RGZ5TGtrM1Y1cjJNVlFDYU5L?=
- =?utf-8?B?VXJoOC81SUJDeTQ3bGt0TjJhMHZDUGdnVXgvbC90ZjlaQ3VzS29XQjB4NWpt?=
- =?utf-8?B?V0RBSkhFL2h4ZEkwWTBYdk9ZaXlwdnppNW9xb1BER0hDeko0TExhdndzbEFa?=
- =?utf-8?B?M2dOZDBDeGJLUFZKdjBxbjlyWnpaK3MvMy85SFZqeE11RjBjaFhZMVp4SUNh?=
- =?utf-8?B?QXdVMHh3amtITG0vcC9nNng4Q3g2OHMzWDJERzk2VzVwSThMckVGZWNCMk1u?=
- =?utf-8?B?cmF3OVdaTnBvUjNURDg1NHVKdWJEVE1laDBHd0VoUVpIZTZQSmpldlppc0R5?=
- =?utf-8?B?WlBaWm1TaFNWRDhwUkdHTlg4dzJ5eTh4UHB1Yk1kNlo4NlpyMnRxN0N0cmpB?=
- =?utf-8?B?NFJuNzVOTmhoZHJoRktKcC9ZOWMvOUdMaEQ1Yng5Y3I5WUQraU5qYnVrTnpr?=
- =?utf-8?B?bGw5T3lmUzRLalVDUWpKWldXWSszS05Zdi9mSWtvbmV0R0JUT0V3ZmhNOG42?=
- =?utf-8?B?dEh2dHVvczl6Z1NLNi9LQkxIN2IrWGM1Y21tNmpzaW1Pb3NWaGdRbEhsWVht?=
- =?utf-8?B?WUs1bDZhT1YyeWJuSmJKRi8yL09pdVhHOFBDSWhRa0I3SjlaRFJlVFpKOEVN?=
- =?utf-8?B?WUkya2tibWF3Qnl0bGhxZk9SMUY3MWZrUHdlcnNPazRtOWtBZnZtenVuQXBX?=
- =?utf-8?B?dE1HZDROSUtkUmE4REhUb3JSUlIwWGN6cEJqcTIyVFpHa3BVSmpxVy9RYjM4?=
- =?utf-8?B?QTNUcWpFbUxNRS9Zbmg3dHJpWjVaUGxhK0gxRk1IOWVrYWcyQkVwMWJyNUo3?=
- =?utf-8?B?Z2dodmJVWURLbDRFVVh2ZWZIYldwQnNUSUpKS3N4dmVsU0JkYnRYUT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 59b3ab0c-9ab5-463b-8edd-08df55ff8a73
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:20:13.9880
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 60r/FqIcVMNzH6uiBFfziDELKpKWgGWQYE1BirKtSX+h81tWTV7F/EwCHIBA13zaKjfeCv1u/89qzB/Tp/8xnA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB6440
+Content-Type: multipart/mixed; boundary="8323328-1887253448-1796826506=:1170"
 
-On Wed Dec 9, 2026 at 1:29 PM GMT, Markus Probst wrote:
-> On Wed, 2026-12-09 at 14:21 +0100, Andreas Hindborg wrote:
->> Markus Probst <markus.probst@posteo.de> writes:
->>=20
->> There are types that may be both reference counted in some cases and
->> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
->> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
->>=20
->> For instance, in block we want to have both `Owned<Request<_>>` and
->> `ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
->> in this case, so it should not co-exist with the `ARef<_>` kind.
->>=20
->> Before applying this patch, it is always possible to obtain an `ARef<T>`
->> when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
->> would be possible to obtain an `ARef<Request<_>>` while holding an
->> `Owned<Request<_>>` via the deref on the latter.
->>=20
->> So we split up the trait to allow types that opt in on the `&Foo` ->
->> `ARef<Foo>` conversion, and types that do not. To do this, we rename
->> `AlwaysRefCounted` to `RefCounted` and add a new trait
->> `AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
->> ARef<T>` for the new trait so that only types that implement both the
->> traits get the conversion.
->>=20
->> Does that make sense?
-> It does. Thanks!
->
-> If I understood it correctly now, `Owned<T>` is an `ARef<T>` with the
-> invariant that the reference count is 1, which allows it to be safely
-> mutated.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Conceptually yes, although the reference count doesn't matter until it beco=
-mes a
-`ARef<T>`.
+--8323328-1887253448-1796826506=:1170
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-A type `T` can have no reference count at all and thus implement no
-`RefCounted` trait, so only initialize the reference count to 1 when
-transitioning from `Owned<T>` to `ARef<T>`.
+On Mon, 7 Dec 2026, Ilpo J=C3=A4rvinen wrote:
 
-Best,
-Gary
+> On Sun, 6 Dec 2026, Bjorn Helgaas wrote:
+>=20
+> > On Fri, Nov 06, 2026 at 03:43:21PM +0200, Ilpo J=C3=A4rvinen wrote:
+> > > V4 got quite many comments from sashiko, some of them were a bit
+> > > sketchy (bogus scenarios such as IOV BARs on a bridge) but there was
+> > > still good feedback hidden under the clearly flawed facade.
+> > >=20
+> > > There have been major changes so any retesting is appreciated (the
+> > > 4 candidates patch is largely the same so I kept the Tested-by tags b=
+ut
+> > > everything around has been changing so even that is on the borderline
+> > > when it comes to the validity of the existing tags).
+> > >=20
+> > > I ended up dropping the nested window fix which I had anyway realized
+> > > would not be necessary with the current resource code. I had earlier
+> > > planned to change the resource side code to only try start addresses
+> > > that qualify to size+align requirements and had thus kept the nested
+> > > win fix. But it just makes PCI side more complicated requiring extra
+> > > tweaks and checks. With that patch dropped, pci_align_resource() can
+> > > alone decide the placement making the code much simpler.
+> > >=20
+> > > Second major change is rewriting the gap calculation, which required
+> > > including pbus_size_mem() refactoring that I was planning on doing
+> > > anyway.
+> > >=20
+> > > As with v4, the quirk is not included and one approach should still
+> > > be selected to solve the Genoa/Zen4 iomem blackhole but that's not
+> > > likely the one I proposed within my series so I left it out.
+> > >=20
+> > > This series also does not attempt to address cases where user alignme=
+nt
+> > > override does not propagate to window size calculations and thus not
+> > > into the align given to resource placement code (reported by sashiko)=
+=2E
+> > > These are pre-existing issues and while they should be fixed
+> > > eventually, I've no plans on increasing the scope and complexity of
+> > > this series that is focused on solving real regressions caused by the
+> > > commit 9036bd0efcb6 ("PCI: Align head space better").
+> > >=20
+> > > For those who haven't read the previous version intros (no changes
+> > > from v4 in this):
+> > >=20
+> > > This series generalizes the resource placement algorithm. The commit
+> > > 9036bd0efcb6 ("PCI: Align head space better") special cased one
+> > > composite resource remainder case to fix a regression (in a long chai=
+n
+> > > of regression fixes). Unfortunately, it introduced another regression
+> > > (or a few, to be more accurate).
+> > >=20
+> > > Instead of building more special tricks, generalize the PCI resource
+> > > placement algorithm so it returns placement that gives better chances
+> > > for the greedy assignment algorithm to find suitable space for
+> > > subsequent assignments.
+> > >=20
+> > > In short words, the new approach tries to find a placement for the
+> > > current resource that blocks as little of the free space range as
+> > > possible, considering both alignment and continuous free span of the
+> > > remaining free space.
+> > >=20
+> > > In addition, the series corrects composite resource sizing to account
+> > > for gaps that have to be added due to alignment constraints and
+> > > remainder space not fully connecting (filling space all the way to
+> > > the bridge window align).
+> > >=20
+> > > More detailed explanations in the patches themselves.
+> > >=20
+> > > Unfortunately, this also causes yet another regression due to shuffli=
+ng
+> > > resources around. I've left my quirk out of this version as it seems
+> > > the least likely approach to be used to resolve the issue. Some appro=
+ach
+> > > should still be applied but that decision seems largely independent o=
+f
+> > > this series. The main part of the quirk discussion is here:
+> > >=20
+> > >   https://lore.kernel.org/linux-pci/20261013130948.6231-9-ilpo.jarvin=
+en@linux.intel.com/
+> > >=20
+> > > I find it likely that after this series the resources are packed tigh=
+t
+> > > enough to solve also
+> > >   https://bugzilla.kernel.org/show_bug.cgi?id=3D220016
+> > > from more than a year back but that remains to be seen (if we can sti=
+ll
+> > > get the reporter to test it).
+> > >=20
+> > >=20
+> > > I planning on making another series to properly honor
+> > > pci=3Dresource_alignment and improve locking as I realized the curren=
+t
+> > > approach allows parameter change to race with the fitting and
+> > > assignment algorithm.
+> > >=20
+> > > v5:
+> > > - Reordered series, "simple" patches first
+> > > - Added patch to skip resource with IORESOURCE_DISABLED
+> > > - Added patches to fix __ffs*() (__ffs64 & zero handling)
+> > > - Fix 2 more 1UL -> 1ULL, renamed roundup/down funcs to _u64
+> > > - Rework considering user/arch min align, always take it into
+> > >   account during placement if present (sashiko)
+> > > - Rename pci_init_pci_resreq_data() -> pci_init_resreq_data() and mak=
+e
+> > >   it non-inline func
+> > > - Drop nested window fix (unnecessary and w/o complexity is less)
+> > > - Rename .user_align -> .min_align
+> > > - Use struct to store candidate selection parameters
+> > > - Rework candidate selection precedence
+> > > - Calculate odd-multiple starting "2 blocks resource" using both bloc=
+ks
+> > > - Add a tie breaker to candidate selection using alignment of the lef=
+t
+> > >   edge
+> > > - Do not use candidate logic if there's no full block or
+> > >   rr->min_align > align (the latter is due to pre-existing problems
+> > >   elsewhere).
+> > > - If no candidate is possible, return right edge of the empty res
+> > >   (not strictly necessary because one of the candidates is at res->st=
+art
+> > >    and the caller should use large enough align if user align is pres=
+ent
+> > >    but it doesn't hurt either)
+> > > - Refactor pbus_size_mem() to support the new gap calculation
+> > > - Reworked gap calculation entirely
+> > > - Added debug print to sizing function
+> > > - Fix many grammar errors / typos / consistency improvements
+> > >=20
+> > > v4:
+> > > - Drop my own quirk patch (one approach should still be picked!)
+> > > - Use 1ULL to not lose bits in 32-bit case (sashiko)
+> > > - Copy avail flags from full_avail.flags (sashiko)
+> > > - Always return "resize" from pci_specified_resource_alignment() (sas=
+hiko)
+> > >=20
+> > > v3:
+> > > - Add roundup/down_pow_of_two64() (new patch) to avoid problems if
+> > >   resource_size_t is 64-bit and unsigned long is 32-bit + use __ffs64=
+()
+> > >   (multiple potential issues mentioned by sashiko)
+> > > - Do not print res->parent in parisc debug code as the resource is ne=
+ver
+> > >   in the resource tree (found by sashiko).
+> > > - Do not override user-alignment with the remainder moves (sashiko)
+> > > - Consider optional sizes properly when sizing bridge window gaps (sa=
+shiko)
+> > > - Move genoa quirk under arch/x86/
+> > > - Rename quirk's static resource variable
+> > >=20
+> > > v2:
+> > > - Add patch to cleanup parisc debug print (do dyndbg conversion)
+> > > - Add patch to prevent remainder tricks when alignment override is us=
+ed
+> > >   (found by sashiko)
+> > > - Do not use PCIBIOS_MIN_IO/MEM but 1U as min align. The former seem
+> > >   address space lower bounds even if parisc arch code misleadingly
+> > >   uses them for ALIGN() call.
+> > > - Fix res->end + 1 overflow case (found by sashiko)
+> > > - Tweak debug print formatting
+> > > - Reworked the iomem black hole quirk (now based on the bridge)
+> > >=20
+> > >=20
+> > > Ilpo J=C3=A4rvinen (14):
+> > >   resource: Mark free space assigned
+> > >   parisc/PCI: Clean up resource debug print & use dynamic debug
+> > >   PCI: Don't size or assign disabled BARs
+> > >   PCI: Use __ffs64() for resource_size_t typed align
+> > >   PCI: Prevent zero align from reaching __ffs64()
+> > >   linux/log2.h: Add 64-bit roundup/down_pow_of_two_u64() variants
+> > >   PCI: Derive aligns[] array size in a define
+> > >   PCI: Honor alignment overrides
+> >=20
+> > I applied everything above to pci/resource for v7.5.
+>=20
+> Thanks.
+>=20
+> > >   PCI: Place resources to either edge of the window
+> > >   PCI: Separate align/raw size calculation from pbus_size_mem()
+> > >   PCI: Calculate bridge window with optional sizes from scratch
+> > >   PCI: Move size/align calculation fully into __pbus_size_mem()
+> > >   PCI: Fix composite resource sizing
+> > >   PCI: Add debug printing to window sizing
+> >=20
+> > It looks like the following are basically restructuring and low-risk,
+> > so if you want, we could probably apply those too?  (They don't apply
+> > cleanly as is without the others, but probably fixable.)
+> >=20
+> >   PCI: Separate align/raw size calculation from pbus_size_mem()
+> >   PCI: Move size/align calculation fully into __pbus_size_mem()
+>=20
+> I think you'd need to take also (in order):
+>=20
+> PCI: Calculate bridge window with optional sizes from scratch
+>=20
+> While it changes the calculation, to me it feels low risk compared to=20
+> the main fixes in this series (the placement generalization and gap=20
+> calculation). There is an intentioanl functional change but it's not=20
+> intended to cause significant change in the calculation results which are=
+=20
+> the most important thing, not how we ended up with the numbers. There may=
+=20
+> be some rare corner cases where optional alignment is more accurately=20
+> calculated.
 
+Hi again,
+
+I looked into reversing the order of those two patches but size=20
+calculations just become too ugly for me to bear (effectively duplicating=
+=20
+the calculation in __pbus_size_mem()). So it ain't gonna happen in that=20
+order with my Sign-off on the last line, sorry.
+
+--=20
+ i.
+
+
+> These three do cause me some headache as I've some follow up series (so=
+=20
+> many that I've lost count by now) stacked above as they conflict with=20
+> these three somewhere (or one of their deps conflict).
+>=20
+> Trying to prioritize the pending work to get the more important ones sent=
+=20
+> first from those which relate to some only half-real corner cases (mostly=
+)=20
+> sashiko comes up that are nice to fix but not that urgent.
+>=20
+> Thanks again. I was almost there to send you a ping but got the first=20
+> applied mail right at the moment I was already writing the ping.
+>=20
+>=20
+--8323328-1887253448-1796826506=:1170--
