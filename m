@@ -1,81 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830128;
-	b=jFf+ik/D4EzbEhOIz5xHB476qYRGaKwcaGpuG3H7yZIlPQG8bsqrYOWFX7iPU1FpbbXb
-	 W6cOTVhv464pRYFlCDoDULdQ7cGPJngtr3yCw9ULocv1tbPQnpph6JYOcBzhYLlg7U+NU
-	 kR4g0XoH9EoOzbVhbJnqJZvuolpFx1jgM11ljxhmmUWaNP8qTIPrOE66QtBDMT72XZS48
-	 hHWvPexOmChhqkmmEDFNf04wE7ro3TeL+x571V0IbN8/vwk3ZaAdzQdMYwXV2QcnBp1J1
-	 5knDvvL/wlOfugqgs9wZkqezUxunyQfy2zRZ9zyhUDwOXfVwHk0RIzG05N3WpyB++LA==
+	t=1796830254;
+	b=ISQKdxdG36r75pAyudkjlaGZIK5cik1JDY03QeGfkAZeejD484ZDk3FDzfdl4IOw4sDP
+	 V8QSDC4PtKR828CYCg9SnURH8Fm3IbWXP+Mx666dOK1Z1jz6xhlyY60Ldivd0EIGGTH5G
+	 sIqvdYp7O5keaJWZDYfliM5O1SX3JRYJQIWItm9L0e1uS1KR1bWSrh+61xTYZAK4GLyM7
+	 D1g6ZC6a+5eLrpHqUsUiDv1E1YLyBUuie62Xm7H1+vw7uLRFEWx94bopeq3iA1nOstIJm
+	 /WuOaPqUJQVNKd07+i7JoGHru3eOQhjF5NEvfBrUYb+VUTPUds71zsyVv/xkYsjn/sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830128;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=w3NIuYlEQbmCdEcDuvAa6XmHuOHVNJMe+JHzMx9fhyA=;
-	b=cIrxpffcd7XeI1pK/537//oINRbh8YK0RwQlwq9ycJeLAaIEcNPDUnc2mnM/dWLbRzBr
-	 RbQyg66+shr8zpIWmAIysxsf3vi260YGAsYhNuu0aojlbwx65ScU9v59Vptb/EfmrIM2e
-	 P07vCQushF+zQcsDNsrCoMxkr/lVxsn/A6RZu4TfqUB7FKIxH6Nve97OP04OtsPGaYXlI
-	 iFTF3LCOZEOLpOMoWfonxROdoPjtLnnfYRoadhsLgdFdp6re+/H8357NOs+wK1C7UZTGH
-	 L5VtMyGQlbkm0Utex3cfgl56s8ZUni0sLFQ3H1lHioENep7oEaf+yOzWs6Ke6fWMo4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830254;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=9998Op+ciK4KzNkfg/cHkmiaE6KVNwv+CiIQ7yuk35I=;
+	b=iPNXNBwLLVKDQ7rfwUtrABWaNZF6NHcflC9bxaPqGLaCcp6JaDUQgqTI9TMbwDNxJMcr
+	 zTZUfKJkk3/TQVK0n+41Zh2nGB7q/fxAJljT0mgujNr3Bh/GlfedU4fCGTS9eOq5hlxmG
+	 5aaZlcgrnU6DqCsFMdzMGN2wUoThdIFezLw7JlT5bp2CfF8DUwUrQ3ZYrVEJHzy/tDOOh
+	 f+ORb9gVl1GdKx0n13NzqD/zgWDSgYA81yCObVxLEd7wbpqnX7pIPBxiCsubSZlwSTnZe
+	 /ZIEopYHVM8ENgCY+R/YSDU5Z1h1lYk4VucDFxQJjckA2dhs/TbLdYgrHEz2TTabJBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ANti4SXE;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPtE5iBy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EDC606A685;
-	Wed,  9 Dec 2026 15:28:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3EDC606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5683E606A330;
+	Wed,  9 Dec 2026 15:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ANti4SXE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796830128; x=1828366128;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=w3NIuYlEQbmCdEcDuvAa6XmHuOHVNJMe+JHzMx9fhyA=;
-  b=ANti4SXEWogh3N2K2t9NC0BvdPwyhY1D/5nda2U+C2MaxjXJFhUa3ZgX
-   Exw0804E9lzjFbk/c0YgDll93Lf7EdpqzHkbjLzhJimFyBVV21qUcCo1e
-   jN51Hbk5tL+DVeUok9bYExlJDFLwOT4ef5fs9tNQKf0aBWkgL4/OzlWl5
-   xCWTjT/bsH11roIh8C969JGxKLnCjqR1gXpPWuq/taQs49f/XuS9mHnUi
-   /0cHRFkbI28Cx6NAr4rH5pGzoQOC22ilHOkGviS30NdmhJ3f0zOmnNqKZ
-   fMsCFgl+GaDNYzFzIfH8CwVw1SCbArIZN++pYBg3jKU/ZAhQvqYebYVgY
-   g==;
-X-CSE-ConnectionGUID: 6EdX+N7lSfqxswYaWmI/Ew==
-X-CSE-MsgGUID: NeycPbIHQSawnXsQDEsEFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5827439"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5827439"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:28:47 -0800
-X-CSE-ConnectionGUID: Yru5t26sR4yqtu5emhNNTg==
-X-CSE-MsgGUID: /fRa6YnQSQiwfG/BoNBE2A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15258400"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa006.jf.intel.com with ESMTP; 09 Dec 2026 07:28:45 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 11FC299; Wed, 09 Dec 2026 16:28:44 +0100 (CET)
-Date: Wed, 9 Dec 2026 16:28:44 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: =?utf-8?B?SsOpcsOpbXk=?= Carrat <jeremy.carrat@icloud.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>, linux-usb@vger.kernel.org,
-	linux-pci@vger.kernel.org, Lukas Wunner <lukas@wunner.de>
-Subject: Re: thunderbolt/pciehp: Apple Thunderbolt Gigabit Ethernet adapter
- often fails to come up on MacBookPro10,1
-Message-ID: <20261209152844.GM210128@black.igk.intel.com>
-References: <179681523443.3740.1614337563862219452@icloud.com>
- <20261209115659.GL210128@black.igk.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPtE5iBy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4EB1F0092B;
+	Wed,  9 Dec 2026 15:30:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796830253;
+	bh=9998Op+ciK4KzNkfg/cHkmiaE6KVNwv+CiIQ7yuk35I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=hPtE5iBy4lNiNiNlAdaUlcA/0KT6hpUTwD+uXhWsncxXBuBQzzkY4QDxGm7qSWA6A
+	 0fjw8A3Z8JP3MitkF2TZ/5naRySmNyHMWZvwlQgrk4gzO6pKxx7Nsm1RrSQc/SAZ+4
+	 gHNxqc/Mul4QbgmrWFeppL7iwITLc78OCuhFh5/F+6Sz3c7tQPsJqmVL+jobzXVLrq
+	 eC5TU/dNV1lICZ2LU+CgLWyyODxZjoyULmZWG2SxORJLpVF7NpfKfx7TJe2ltrGwZ4
+	 2kWMCaHnTgVzHpsq6NZV4OgETNzO/LkeBfcR+nhQz1gerLhxRhWB0j0OjP5sZZW3u/
+	 7/qXfJYirJXCw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Wed, 09 Dec 2026 16:29:57 +0100
+Subject: [PATCH v23 1/5] rust: alloc: add `KBox::into_non_null`
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -85,27 +52,104 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209115659.GL210128@black.igk.intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-unique-ref-v23-1-e0aaf7edc1b5@kernel.org>
+References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+In-Reply-To: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Lyude Paul <lyude@redhat.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
+ Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
+ Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ Markus Probst <markus.probst@posteo.de>, Ira Weiny <iweiny@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ driver-core@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org, 
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1214; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=nnq/EApvqpnDipb7ZMMGHyUc30IDlzBw/XCY2d2nR2I=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrGXQSH3DVk1WUoaG9kGP+6bEsz5V7tNvchXKhR
+ OR2+J+pv4iJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaxl0EgAKCRD6UCkIqsW9
+ 0BwED/9vv5x+JsZHaOPPET2lwnkXor5spuAYTcZqSLVXfZa7/JWBAef7Z8HgIysNXS/7miPOUsb
+ EuEICeyoKKlRtYQJhbvdimTdD43yCleCOIN8EVjQsMTnLRXc8vDjrhD3ALySb9WLvUKCDc6Bwkd
+ K9Yymx4z1eKSjBrkqtB57SFwKq09tdeFpruV9lAzocmJry5WNRj1a3sCQsUjm/lSdPJ/UHz/Q0t
+ agegNd7MAraUz7S9uzFlZydWQRNs4qr56BEKmSnsyy5rUuQe1sSr7bt/G0Vz/rt2ILCgjpl5Fpe
+ kC1fzD+KTAGrEnx2WuDGMBKjuaK6c6ZVtyTvgTLjQ2cttuRr/wW4jSK/jBIZUiWsGOUCuxOxasg
+ O5xCk5PpIEYqdVM41R7YmGqeTv6eYUgufYRHTetZLR8oNVQMz8rhTF95VCSU+NzcE/1izD/cPPM
+ apjK7AJWFQ+b9urCHX1ZrvBv7yGWKUtEb8dx+Sllh//TQtqyjIgRtRdmRsIppwnzeRW0pzcPZTh
+ FePLtqbOol6ioIbOJx93ZpbcOGICxiFVWvUNHjcsSTZgr/9H+G/bD//cpPgIHDO6Aj5WKVZozNc
+ s+WKv+ZtnVD/se3TqeY50P5g/7LYLQVTyAE9PVD8+LDZ/AObx+3QHmTpFHAI41lI0uT3ijiEdlS
+ yPeyHVUS4sm8pyQ==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-On Wed, Dec 09, 2026 at 12:56:59PM +0100, Mika Westerberg wrote:
-> Hi,
-> 
-> On Wed, Dec 09, 2026 at 12:20:34PM +0100, Jérémy Carrat wrote:
-> > Hi,
-> > 
-> > The Apple Thunderbolt to Gigabit Ethernet adapter (Port Ridge 8086:1549 +
-> > BCM57762 14e4:1682) often fails to come up, or drops shortly after, on a
-> > MacBookPro10,1 (Cactus Ridge 4C, 8086:1547, software connection manager).
-> > The same adapter and cable work fine on a MacBook Pro (mid 2015,
-> > Thunderbolt 2) running macOS, so I don't think the adapter is at fault.
-> 
-> It used to work well. This was the system I used to develop the full SW CM
-> support so it was tested quite much at the time. I still have CR based mac
-> here, if it still boots I will try it on my side.
+Add a method to consume a `Box<T, A>` and return a `NonNull<T>`. This
+is a convenience wrapper around `Self::into_raw` for callers that need
+a `NonNull` pointer rather than a raw pointer.
 
-To my surprise it booted fine and tried several times the Port Ridge
-ethernet dongle (tg3), and I did not see any issues. I'm running a tiny
-buildroot so not a real distro but I don't think that matters.
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Reviewed-by: Gary Guo <gary@garyguo.net>
+Acked-by: Danilo Krummrich <dakr@kernel.org>
+---
+ rust/kernel/alloc/kbox.rs | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
+index 2c929eb1c3d6..7e8ce3b36673 100644
+--- a/rust/kernel/alloc/kbox.rs
++++ b/rust/kernel/alloc/kbox.rs
+@@ -211,6 +211,15 @@ pub fn leak<'a>(b: Self) -> &'a mut T {
+         // which points to an initialized instance of `T`.
+         unsafe { &mut *Box::into_raw(b) }
+     }
++
++    /// Consumes the `Box<T, A>` and returns a `NonNull<T>`.
++    ///
++    /// Like [`Self::into_raw`], but returns a `NonNull`.
++    #[inline]
++    pub fn into_non_null(b: Self) -> NonNull<T> {
++        // SAFETY: `Box::into_raw` returns a valid pointer.
++        unsafe { NonNull::new_unchecked(Self::into_raw(b)) }
++    }
+ }
+ 
+ impl<T, A> Box<MaybeUninit<T>, A>
+
+-- 
+2.54.0
+
+
