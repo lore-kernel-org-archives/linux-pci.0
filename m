@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837562;
-	b=UmfiN9l5UeJVKbyM3zqqZmONnCMC9I/y8svdslBhvPC8q8IkpIvTrPaN7vEiyfRHqy5r
-	 JcqXJyZC9RRrqKM9OAqUdMLIz8iRa9zUPLrwlfzR5j7wv/eVfGE4G1JkKJbViHJ7d2q2B
-	 jvq/iUK5lUKrSnu1p+qmZj+uPCOxYQ5VI/4ORIkF19DefcfWGgFWLySBjn+Q8zTjYyHI8
-	 X3CZE3u4guTBKNTOiLE2pmrHM51vsheuzQeplmiepLQknAGX17GLRYpzh9WU/U2PUng2E
-	 LvhkVz2DWN6uUZIa9NNMwktQniLc1kYEp6A6ajaiG8zks0Qn70O8mufNXlS9JQYtWEQ==
+	t=1796837580;
+	b=QJfXkdQbVzlYBBReBlNZSYojcomd3uzKJadaw4wa8ZThICc20wRl4R0S1GSHz5x3BFvd
+	 CpbeGo2UxApzBLuS1gv8Pn7N5RlPuBN+9Kwo7QVRVg1Oy1N3oaUT6Lf3SI1xzDfNW/nzS
+	 tC0mwZIJi3sFsMzimhHZ0P3WzyDCxSsSbc+1i0cbG8H7Ns3q0qXobwgNlhP2lfUomu7F7
+	 Egwl8hMxZyO52enUUZUuRp2ZGRvD2aQzSJA0Bkwes0hpfXqIYK0Pwsj50ULHtjXnjFKNC
+	 dIAgogvceAlVU09ZAj7GDw6wskXOyafXhCZY2jLbUlBaIutwztfErvGQVg4XZlWNNmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837580;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=GGdYArSoOia2HhoF7xdM7n44tKKDLJfO1vgE0JIow54=;
-	b=L5253HBiD6KMOfpomFnobbXHvRieorMoxIgKRFjMv01IybcyL9/p6cd0k/9jy9643CQs
-	 cR7RDOyYYiU7B7aROl1TmMtwDG3R161miQdBXSQhbBnIGm/u6jRZV0myCYL7i+kiiYw1g
-	 n1lauMVaWBL6qQnSV1AJOjuAwKOrO2lYQspTj0SawEoRoGYqu6GyJbRmx0Uj+sR4qpXX0
-	 WE+6hFApQvlsIqZl3eP3bM4DxPZKAQo0ugdsMInG+OeO1Pmw3HXPWfKD8VdaCEhgisC0d
-	 j4zSEws/Cs4Y8cLIctPYf1YJ8lXyCCLoHg2x2fNGMIoGQjevs7Gx+wbED+lo3fvj64g==
+	bh=79KKOzYlx0NL9FSUJgywC/hfUvZWSFdvqYDpnR3g4no=;
+	b=cijhhXPr5+HVYVFvJUTOxUbFp68dEAEhnQx6yrKeoE+c4eMzN+WGGFrCfUAhTzbfYgVQ
+	 UXSHW4+uFuY/nqUpSb1mDj92hgKWBWYBr68e7WMxM8fAiB+wqyRwt2XtIXTQP+Sqor8dP
+	 UdoD44ledDT6V1XXCnhQxvrl5/OdSwOiE+lQ2qStpqdVGQ+HO3+aGzvAO9YKIVjbNzfg0
+	 3IwV57Kn4ZCGJnFefI/a2Z78ZQvC5goH8f0TKM5QUDK87Qd8MA/sa35VzP0nOHaXCp7+n
+	 jPyEhsuZ5XOnUCMxI9j1nIb0OXh3WcxDQT571e/B0VkeOBDM7iThIaIGHJIadDqXtiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfZ3I8ci;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVgRBZ1t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA9A606A32D;
-	Wed,  9 Dec 2026 17:32:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F87F606A688;
+	Wed,  9 Dec 2026 17:33:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfZ3I8ci
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDA21F00A10;
-	Wed,  9 Dec 2026 17:32:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVgRBZ1t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2808A1F0092B;
+	Wed,  9 Dec 2026 17:32:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837562;
-	bh=GGdYArSoOia2HhoF7xdM7n44tKKDLJfO1vgE0JIow54=;
+	s=k20260515; t=1796837580;
+	bh=79KKOzYlx0NL9FSUJgywC/hfUvZWSFdvqYDpnR3g4no=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jfZ3I8cik8bJNDV7+AhQr7QZyUI561+cgZ+a1zs65WZ2goDxBEOSPxbO3M+F0i+Sn
-	 oB2m5KhMG3Z6GK8iftXOjv8SyA2v2vaOtLngboYdWpiWcNNLBiK+z16ZP+biQadxXL
-	 fTK1tWkrwy1BbyztkFQJi5d6wWL/Cht9NxhvDzMSIHyggi3nZ18BFRC9fBGJe4Ac9Q
-	 Y35Lt3y23G6Y34deLpwkJ5pObwhiqmi+LIwXD8rzdhxd2fREIWOGVt/l409F5pb1P2
-	 tNO2PUdxYWmk3aNOOjWrZrAYV0HO4r1NmKsvcF5JcpEWv7r7cyqNo1xA3BSnNyH32V
-	 Thpd7D/w6GrrA==
+	b=AVgRBZ1tpr0TxOstEzhD98H7oTjY4P4SvE8vm/KQfX4zXRl+wtq/bdGPwdcGSR8za
+	 UZ3iE5IH4cJ9djkhSRMTuVveZsuLugpMFpC7xeRtVZQzmVtkArYnjzimBY61TGynk0
+	 UKfqt5INLPZYj3iz+7lFQ19YnTOhAhZdWqaaLLqwHpAmM3E0lkCSXishzoBSd+c/uV
+	 66bTssyYW6wY1jhCbCi1E6uP3T419eEe44aGOMX/X6A/jj9FOOxjvhqEqnCo/ZlWbj
+	 uzCORFZ/GSvIZ2DGbzyG5llBdcpT3oLN55JmQhwdD0oX9SKdktTguyEwNWT628qNHy
+	 Q5+vP0ziZ6v6Q==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Conor Dooley <conor.dooley@microchip.com>, 
- Daire McNamara <daire.mcnamara@microchip.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Jiawen Liu <1298662399@qq.com>
-Cc: Rob Herring <robh@kernel.org>, linux-riscv@lists.infradead.org, 
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <tencent_06BA22104833DD66A70640855FE04AFC7A07@qq.com>
-References: <tencent_06BA22104833DD66A70640855FE04AFC7A07@qq.com>
-Subject: Re: [PATCH] PCI: microchip: handle clock cleanup registration
- failures
-Message-Id: <179683755889.687621.12116087758634708741.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:02:38 +0530
+ Bjorn Helgaas <bhelgaas@google.com>, Ian Rogers <irogers@google.com>
+Cc: Rob Herring <robh@kernel.org>, Nathan Chancellor <nathan@kernel.org>, 
+ linux-pci@vger.kernel.org, llvm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261203171642.440891-1-irogers@google.com>
+References: <20261203171642.440891-1-irogers@google.com>
+Subject: Re: [PATCH 0/2] PCI: endpoint: Set .owner = THIS_MODULE in struct
+ pci_epc_ops
+Message-Id: <179683757671.687727.12591842166744585358.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:02:56 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -68,21 +67,25 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Sun, 29 Nov 2026 17:44:54 +0400, Jiawen Liu wrote:
-> mc_pcie_init_clk() enables a FIC clock and registers a devres action to
-> disable it. If registering that action fails, the reset helper disables
-> the clock immediately, but the ignored error makes mc_pcie_init_clk()
-> return a valid clock pointer. Probe can then continue without retaining
-> the required clock enable.
+On Thu, 03 Dec 2026 09:16:39 -0800, Ian Rogers wrote:
+> pci_epc_get() / pci_epc_put() reference count epc->ops->owner, while
+> none of the four struct pci_epc_ops definitions under
+> drivers/pci/controller/ initialize .owner:
 > 
-> Return the registration error before proceeding with PCI host setup.
+>   1. pcie-cadence-ep (tristate CONFIG_PCIE_CADENCE_EP) - fixes missing
+>      module pinning when built as a module (has Fixes tag).
+>   2. pcie-designware-ep, pcie-rcar-ep, and pcie-rockchip-ep (currently
+>      bool) - initialized for consistency and to prepare for annotating
+>      pci_epc_ops::owner with __must_init.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: microchip: handle clock cleanup registration failures
-      commit: b92d6c701dfb87a723b674c06b3da93f2a77706d
+[1/2] PCI: cadence: Set .owner = THIS_MODULE in cdns_pcie_epc_ops
+      commit: 1b0c814bf2c579ba2231281b81a4da4f15d57421
+[2/2] PCI: endpoint: Set .owner = THIS_MODULE in remaining pci_epc_ops
+      commit: 3acea48585839409483d4ba245da85259aa31d61
 
 Best regards,
 -- 
