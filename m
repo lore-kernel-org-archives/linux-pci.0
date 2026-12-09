@@ -1,86 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857294;
-	b=VoXzMh6J4S+gAlL1GNDk3kkIMQRJEkNnaBq/Au4pTWzevAGIKYWtyjUbGFRpOQ5gygqx
-	 LNsmXnuZhOGK5H9a8FcGSV9iFUI5tEDdAgyytkAC//AcuCdE7VbDZ59fB7x1LBYa+3L4h
-	 WerPqYB2qTiWiRuqbQJwDnCSSfhmmI9Wh6gRJgK30gmhlEXQZFJRAoue2IywxosUXhfsR
-	 kEeg5r9ipyZoxyM9q+uBVwAfbIE7/2UD/vTs4xyL7rDCh4oU1IW/4tcHRVrCKCzm9dGC6
-	 EblBb/qrHJEH0C7xO+TRUO7H4OQSrND4QR8PeK9zJOvpb+MnJXP25w2VJQlr9xmtprg==
+	t=1796857585;
+	b=jzif3F63AyKiwvV9L1lCO2PHLdBoJYDvNLbynkcx38GExNQvZNyim2wPMSr3GBQV/FSY
+	 +RMBr18g4PgK4/ui8P3PCW/s5OTreu/spLlhIbumqoewx2mhcYcAeg4Ex7Ax1oCOqs6rI
+	 /InRj1QgUj0SGhJY/4XaqC7sLd9Zevw/lbLwqrBk5+f2ApLiO8+fJLuZCHYVJ+65Xs0Bx
+	 Jc9JXSGgxF98a/XBvS412bo5rGwtB3y0BVkN+RpLNXr3qGAy1KNrmIOVgekr/wGXumwyt
+	 R4X+JOB4IqbxIjEfwGnEFDtnwlTnxsEvmf7heYyNcRt5zhEjF1MQGFJSdQXZl4Yv+PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857294;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=S2ogZr4f3mll2E6f9ZARu5sDqrWD2tRE+15zMF3kvBE=;
-	b=t6WgYBhEakdjuHKm2wIxU1AzD54DraFfI0XBDLEd3IB7bCO5s+mXvxsJFsM1fdCvqMbx
-	 1a9GpVh7i7Rd8FaGX5tUEiwEr0KYI4wG0FuiwdtxpMYWY5cmWnbJBUzZyCxfcIfGwMTwg
-	 cf9Qko17G16eSlwmBqBbZCTOAYeOiGPbNbjw2PfaBSW92sglsH9N9yiBBb8fMYLUXLgUV
-	 3F8a58/3YfdlKJL+mipLTqe231mtit1KEPnazYZyNpc81O4LX1TisHUCGUSb7HQs3L810
-	 qs/fOqx8FMVA77eohwXWy43nMhs+FkNMoN0ksClaeXzBRch52RIbixwD1qbhPewnGqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857585;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6KitrvN/td0vgAP+lAvwCu4KZ/xC6lvlWeBTa1Oo2ss=;
+	b=EeMrpQ4kZU1i5eHJG4yaMqB06TKgnKdMHqd1JDSAIoRDr/mCcTvVFRQhTopuk6LH3C6M
+	 LVzhk/T9gM9fbu74gy9lOA9spLyc89UFrcs4tsj4Yq41ONxmFHN2TzZ2erthHxDpVlXFL
+	 SReEqLVP6es/vhOHBpsXLN8YUY16g27uXUYbKN6QA+1y56q/Zcq6TswALwrczl8NOJqu+
+	 OZbZX4vKiCiLb+3Cvh+BcwHOKC5n7m7bjMKicRA+zkCKpeoOWW1NfJpSio+Uz8WHPIM/E
+	 K2UppqjTD6WtJ7c7ueX3sQ3VXbNBJ4tUa7atSujyZqyrLTrnsO6dmodeqxmBlLm22KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=aIcJObkE;
-	arc=none smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UnG66L8Q;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524AC606A329
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 23:01:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524AC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 128B9606A31A;
+	Wed,  9 Dec 2026 23:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 128B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=aIcJObkE
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-48e9476e26aso590269fac.3
-        for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 15:01:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UnG66L8Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796857293; x=1797462093; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S2ogZr4f3mll2E6f9ZARu5sDqrWD2tRE+15zMF3kvBE=;
-        b=aIcJObkESU+ZIQyxINYryHBUM+ecIzrDUwDw786d2JbmwWxNx6s1XxsFnFJwwH3U+9
-         A5tvUhPnh02WOoyXPWG3QYHLuEWE+BXg8MtTZXNnEj6w1WC8l95e1eCu1llkSpi4h7P/
-         QJI1HnNtjYIgEmTs5NqEZHVC6BrrW5XHKktiRRVlKOswlQXGDyr5G9/4DIief0ujAweJ
-         fJaTafVlQSEuq9XT8j4ywg6llbxDKsG7F+TsaNrA63841wS7csgGsrbQAf8/q46yERGb
-         4EoqyvKvDyIhEyE0/KOYQyC1yoIAckvy/3Vebw4Cfr2sdel0I5S/EPkX6rUF4fZYVnjd
-         +uXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796857293; x=1797462093;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S2ogZr4f3mll2E6f9ZARu5sDqrWD2tRE+15zMF3kvBE=;
-        b=yb7V8C3925MzoNUsiPV/aUUI3VYvIK8UuU1BmTxwQnZv8wf3C3B6SlHSfuCGp0WLlG
-         rXR7wFOfNq6cG+4tcq8PwUt2Wl6BR0KLJ2bRePe0G3RVcOEuVogET3a1RwNfLoMHJ4uV
-         3lA8lYs64pVaNVUC0d/UbeEOPOIoc0ABwTlVMXMuvmET+AhzlqrUA79KbS/BfLB48JE3
-         NIXDOx7RT//d1o+kgjxNnHaOTQMhhLzqlLnds93YhHE4L8wAmYX9nINR48J90bw9axTF
-         lk1mr1qRFQ9djvPT8MsEhOlwfhtKHyMnTA4Rmu1KzJYBXsxgTQzXNAI/FJ95+dh9VUst
-         X/kA==
-X-Gm-Message-State: AB4q+uHkcmssPdm1TnADwZyZFVtxgkmDVPYI8ovHPzUWklni42GfhiEh
-	MZmCe3+0nXTvDBFxRsXUb5fx39zbRfIAMaYuRbXltI0NnGiUm4+gp/fHRaiF//BkUiM=
-X-Gm-Gg: AZFdTZfPqvJFAuWrm3lPB2JZIuI+RUw5SDVj4mMwY20Jmd/lPZvhS3dEZAGwKRD3znW
-	I2jMzAiQIc7F9WXjTf9tldnu5/HYt972EILCamnG2BVXl+6O0/pU1lySu00e52BCg8r7sTv8AdL
-	a62WlpERITXDBsLSjJmVQftP48DVGTfXhJ4aHzqasPQOjdH+8ERcEUy5ONIF8O9XWSxTZPM934E
-	K8vzdJS1tgm2EveapVv6v0+rgVlHlwsD+0A6addwid0VFiahZqFUQRNkZHGKE2f1EMKixuJz5RK
-	B8k0fmIEeegaboFEoey+Z6sm66+ray85nJx6AGkHF8dS8fqAh1s+Eaxnv+ztH+JgVZuvmGOx5SR
-	6sz3Ag69hEu98GFGNwHCBJn2uNAX4vMccDuY27lD2kaTeCPVmg5d4gC66nxhY502Yvg/2elzcZ6
-	Q3BrIiVcV5WYagCgUY9+PtNZ2g1KAqAiPO/HAhXmhJx6wTV8nmHcU7652KwsivOlCXNqsXvxrq7
-	gLXqhNa/UIdJwwVUxo30wEduN0K3qV4cMP1gKuqY6/k/2vwugb6kBj3e+6o4a7tgQac50N4jD/L
-	QfhuZO8Vsbx7rYVw2Rd3R4IBphxCR7I=
-X-Received: by 2002:a05:6870:b013:b0:4da:8fb9:1e75 with SMTP id 586e51a60fabf-4f514878981mr3489425fac.16.1796857293006;
-        Wed, 09 Dec 2026 15:01:33 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c0f3398fsm3091694fac.10.2026.12.09.15.01.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 15:01:32 -0800 (PST)
-Message-ID: <57d03d0b-7518-4a74-87ef-4396758cb03d@riscstar.com>
-Date: Wed, 9 Dec 2026 17:01:31 -0600
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796857584; x=1828393584;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=6KitrvN/td0vgAP+lAvwCu4KZ/xC6lvlWeBTa1Oo2ss=;
+  b=UnG66L8QlGa7AO7I/d82cJalQT5Hcamo6oA1LZ/+XBQLcLT6w9L8tPNX
+   5hkOHfhHdxZh87OVZBq6DVVrr9wtWEDA1rtAt427l6on71ndQhuqdGnAR
+   TQmrJ8+1xEIXywerSiMAnOxPBOX4CEPoLTnhqH4DwGkjO/OWvyf1QD1mI
+   0UBffkwft6+Z992wo/n4r6InXckqdvgdIGyJbJz4FayjeFywlKu/w5g0x
+   yysbhNrgce+nmPVKfbByd/M68lRIiB/6kQAsX+CJAUr5sB/eMOgygm3CS
+   xteavZjsdB4Gzd7x17Y6Il+y5g08ZazpY9+Ut5z1/oohy+cAmuWoZxwkG
+   g==;
+X-CSE-ConnectionGUID: w07hYhq0SsSYzH8cEdUJvg==
+X-CSE-MsgGUID: h4zr7aJRR4CMdhV0rFcPfw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5695557"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5695557"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:06:23 -0800
+X-CSE-ConnectionGUID: kXEDFAcaRa2dQYmzMxEh/Q==
+X-CSE-MsgGUID: oiVhIu5VRXmrf8VHmZH7YQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15839243"
+Received: from bradocaj-mobl.ger.corp.intel.com (HELO [10.125.109.15]) ([10.125.109.15])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:06:20 -0800
+Message-ID: <118db768-2bbb-4644-813d-7213e063a46f@intel.com>
+Date: Wed, 9 Dec 2026 16:06:19 -0700
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -91,205 +73,181 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] PCI: of: update PCI function ranges dynamically
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261209191511.2042230-1-elder@riscstar.com>
- <20261209191511.2042230-3-elder@riscstar.com>
- <sashiko-outbox-259508@kernel.org>
+Subject: Re: [PATCH v18 00/19] PCI/CXL: Add CXL reset support for Type 2
+ devices
+To: Srirangan Madhavan <smadhavan@nvidia.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Ira Weiny <iweiny@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Li Ming <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>,
+ Alex Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
+ alwilliamson@nvidia.com,
+ Sai Yashwanth Reddy Kancherla <skancherla@nvidia.com>,
+ Vishal Aslot <vaslot@nvidia.com>, Manish Honap <mhonap@nvidia.com>,
+ Jiandi An <jan@nvidia.com>, Richard Cheng <icheng@nvidia.com>,
+ linux-tegra@vger.kernel.org,
+ Alejandro Lucero Palau <alejandro.lucero-palau@amd.com>
+References: <20261205041453.3946529-1-smadhavan@nvidia.com>
+From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-259508@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <20261205041453.3946529-1-smadhavan@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 1:35 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [High] PCI: of: string literal in prop->name causes invalid kfree() on
->    dynamic node
-> - [High] PCI: of: memory leak in of_pci_prop_ranges()
-> - [Medium] PCI: of: dynamically updated ranges not reverted on remove,
->    stale on rescan
-> - [Medium] PCI: of: non-empty ranges check skips TC9564 DTS and
->    conflicts with binding
-> --
-> 
-> commit 652dc41bc1e4be43d8a43ee8c23e79ae8a77f3df
-> Author: Alex Elder <elder@kernel.org>
-> 
-> PCI: of: update PCI function ranges dynamically
-> 
-> This commit updates of_pci_make_dev_node() so that a PCI endpoint with a
-> pre-existing devicetree node and a "pci-ep-bus" child gets a dynamically
-> generated ranges property when its ranges property is absent or empty.
-> 
->> diff --git a/drivers/pci/of.c b/drivers/pci/of.c
->> index 03181e472f77b..a21a41877f3b3 100644
->> --- a/drivers/pci/of.c
->> +++ b/drivers/pci/of.c
-> 
-> [ ... ]
-> 
->> @@ -742,20 +745,98 @@ void of_pci_remove_node(struct pci_dev *pdev)
->>   	of_node_put(np);
->>   }
->>   
->> +/* Returns true if the ranges property was added or updated successfully */
->> +static bool of_pci_update_endpoint_node_ranges(struct pci_dev *pdev)
->> +{
->> +	struct device_node *np = pci_device_to_OF_node(pdev);
->> +	struct property *prop;
->> +	u32 *value;
->> +	u32 size;
-> 
-> [ ... ]
-> 
->> +	prop->name = "ranges";
->> +	prop->length = size * sizeof(u32);
->> +	prop->value = value;
->> +
->> +	/* The property value needs to be in big-endian byte order */
->> +	while (size--)
->> +		cpu_to_be32s(value++);
->> +
->> +	/* of_update_property() consumes the allocated property */
->> +	of_update_property(np, prop);
-> 
-> [Severity: High]
-> Can assigning a string literal to prop->name cause an invalid kfree() when
-> np is released?
 
-Yes it looks like it.  I tried finding where the property structure
-(and its name and value) got released after it was passed to
-of_update_property() but was not successful.  Now I know.
 
-I will set the name using kstrdup("ranges", GFP_KERNEL), and
-will free the allocated property and value if that fails.
-
-> of_update_property() links prop directly into np->properties without copying
-> it.  If np has OF_DYNAMIC set, such as a node created by a devicetree overlay
-> via of_overlay_fdt_apply() -> add_changeset_node() -> __of_node_dup(),
-> teardown runs of_node_release() -> property_list_free() -> __of_prop_free(),
-> which unconditionally passes prop->name to kfree().  Freeing the static
-> .rodata string literal corrupts the slab allocator or crashes the kernel.
+On 12/4/26 9:14 PM, Srirangan Madhavan wrote:
+> Hi folks,
 > 
-> Mutating an OF_OVERLAY node outside its changeset also leaves an unexpected
-> property reported by of_node_release().  Duplicating prop->name with
-> kstrdup("ranges", GFP_KERNEL) or applying the update through an of_changeset
-> avoids this.
+> This series adds CXL Reset for Type 2 devices through the existing PCI
+> reset_method and reset sysfs attributes. It disables CXL.cache, performs
+> supported cache writeback, initiates CXL Reset with Memory Clear, and
+> restores cached HDM decoder and CXL Device DVSEC state before PCI use
+> resumes. Active HDM ranges are reserved and CPU caches invalidated
+> before and after reset. The method remains limited to eligible
+> single-function devices with both CXL.cache and CXL.mem enabled. CXL bus
+> reset restores the same cached state and flushes the host and device
+> caches around the reset.
 > 
-> [ ... ]
+> The reset sequence follows the CXL 4.0 specification [5], including
+> CXL.cache disable, optional cache writeback, CXL Reset Memory Clear,
+> ResetComplete polling, and ResetError reporting. Sections 9.7.2 and
+> 9.7.3 define the completion timeout encodings and reset access
+> restrictions.
 > 
->> +		/* If the ranges property is non-empty, just keep it.*/
->> +		if (of_get_property(np, "ranges", &rlen) && rlen)
->> +			return;
+> The userspace ABI is the existing PCI reset interface:
 > 
-> [Severity: Medium]
-> Does skipping non-empty ranges properties leave the Toshiba TC9564
-> placeholder ranges untouched and conflict with the pci-ep-bus binding?
+>     /sys/bus/pci/devices/.../reset_method
+>     /sys/bus/pci/devices/.../reset
+> 
+> Userspace selects "cxl_reset" in reset_method and triggers the reset
+> through reset. Following Dan's v6 feedback, this uses the PCI interface
+> instead of adding a memdev-specific sysfs ABI.
+> 
+> For sysfs reset, the generic PCI path invokes the driver's
+> reset_prepare() callback when provided and disables PCI I/O, memory
+> decoding, and bus mastering. The CXL path reserves affected HDM ranges
+> exclusively and blocks IOMMU translations where applicable. It does not
+> offline memory or revoke mappings: userspace is expected to offline
+> CXL.mem users before reset. The reservation enforces this for claimed
+> ranges by failing the reset while a conflicting resource is claimed.
+> 
+> Locking changed in v18. The global region lock is no longer held across
+> the reset. Both reset paths take cxl_rwsem.region only for four short
+> windows:
+> 
+>     prepare:  snapshot the cache, validate and reserve the HPA ranges,
+>               set reset_pending
+>     (no region lock) host cache flush, device cache writeback
+>     offline:  set regs_offline
+>     (no region lock) reset, Memory Clear wait for cxl_reset
+>     restore:  re-read the cached decoders, restore the state,
+>               clear regs_offline
+>     (no region lock) host cache flush
+>     unmark:   clear reset_pending
+> 
+> While reset_pending is set, cxl_decoder_commit() returns -EBUSY for that
+> device, so no region using it can commit in the middle of a reset. While
+> regs_offline is set, a region teardown only updates the software state
+> and the cache and leaves the registers alone; the restore then programs
+> the decoders from the updated cache. Dave's lockdep reproducer [6] (a
+> region read, a device remove and a slot power-off during the reset) no
+> longer hangs.
 
-The intent of this series was to operate only on an empty or missing
-ranges property, so that one or more existing in-tree DTS files would
-that specified ranges would be unaffected by this change.
+Thanks for reworking the locking. Clang 23 context analysis is clean now
+for drivers/pci/cxl.c and drivers/cxl/, and lockdep stayed quiet through
+the tests below.
 
-However "pci-ep-bus.yaml" *does* say that minItems for the ranges
-property is 1, which is problematic.  It looks like ranges might be
-an optional property, however, in which case we can use a *missing*
-ranges property to signal that one should be generated dynamically.
+With test-only delays and a forced abort in QEMU I can hit three
+problems. Please take a look. Everything needed to reproduce them is at
+[1].
 
-I'll have to discuss this with devicetree maintainers.
-
-> In arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts, the TC9564 dev@0,0 and
-> dev@0,1 nodes define non-empty placeholder ranges annotated as being updated
-> dynamically, so rlen is non-zero and of_pci_make_dev_node() returns early
-> without updating them to the enumerated BAR addresses.
-
-The above is a correct statement.  However my intent was to update
-that so that the ranges property was empty (or perhaps, removed).
-I wasn't going to make that change until *this* series was accepted
-though.
-
-> In addition, Documentation/devicetree/bindings/pci/pci-ep-bus.yaml requires
-> at least one item in ranges and
-> Documentation/devicetree/bindings/misc/pci1179,0220.yaml lists ranges as
-> required, so neither an absent nor an empty "ranges;" property is currently
-> valid under the schema.
-
-I will need to update the example in "pci1179,0220.yaml" at least,
-in the same update as mentioned above (for the same reason).
-
-At that time I'll make the ranges property not required.
-
-At this time, no real hardware uses this code yet, so I think
-there's still time to tweak these bindings.
+I think reset_pending and regs_offline cover region commit and teardown,
+but not cxl_mem and cxl_port bind and unbind. Those don't take the PCI
+device lock, so the reset doesn't keep them out. The first two problems
+come from that. The third is about when regs_offline gets set.
 
 > 
->> +
->> +		/*
->> +		 * Otherwise create a ranges property, defining an entry for
->> +		 * each BAR, and map BAR offsets to the PCI bus address based
->> +		 * on the BAR's assigned range.
->> +		 */
->> +		if (!of_pci_update_endpoint_node_ranges(pdev))
->> +			dev_err(dev, "failed to update ranges property\n");
-> 
-> [Severity: Medium]
-> Will this leave stale BAR mappings in ranges across a PCI device remove and
-> rescan?
+> Changes from v17 [1]:
+> - Rebased onto cxl/for-7.5/cxl-kunit (Alison)
+> - Reworked the locking as described above, for both cxl_reset and
+>   cxl_bus (Dave, Alison) [6][7]. disable_hdm() now also updates the
+>   cached global control, and the restore re-reads the decoders from the
+>   cache (Dave)
 
-I honestly hadn't considered this case.
+The restore doesn't read global control from the cache, though.
+cxl_hdm_cache_copy_decoders() copies only settings[], and
+cxl_hdm_restore_state() still writes global_ctrl from the prepare
+snapshot. cxl_restore_dvsec_ctrl() does the same with dvsec_ctrl.
 
-I will look at this a little more closely and will report back
-with a plan of how to address it.
+So a cxl_mem unbind after the reset itself, but before the restore, gets
+undone. Afterwards HDM Global Control has enable=1 and CXLCtl shows
+Mem+, with cxl_mem unbound. The same unbind before a cxl_bus reset
+leaves both off. cxl_bus and cxl_reset both do this. To get the
+disable_hdm() and clear_mem_enable() actions registered, I cleared HDM
+enable and Mem_Enable before loading the driver.
 
-> When the device is removed, pci_stop_dev() calls of_pci_remove_node(), which
-> returns early for static (non-OF_DYNAMIC) devicetree nodes without reverting
-> the ranges property installed by of_update_property().  On a subsequent
-> rescan or hot-replug, of_pci_make_dev_node() sees a non-zero rlen and keeps
-> the old BAR addresses, so pci-ep-bus child devices can translate MMIO to
-> unmapped or reassigned address space.
-> 
-> Recording the update in a reversible of_changeset and reverting it in
-> of_pci_remove_node() would avoid preserving stale ranges across rescans.
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
->> index b6495e41d6684..56ed4daf97bb0 100644
->> --- a/drivers/pci/of_property.c
->> +++ b/drivers/pci/of_property.c
->> @@ -122,7 +122,7 @@ static int of_pci_prop_bus_range(struct pci_dev *pdev,
->>    *
->>    * Caller is responsible for ensuring the returned pointer gets freed.
->>    */
->> -static u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
->> +u32 *of_pci_build_prop_ranges(struct pci_dev *pdev, u32 *count)
->>   {
-> 
-> [Severity: High]
-> Does of_pci_prop_ranges() leak the buffer returned by
-> of_pci_build_prop_ranges()?
+Can the restore take global_ctrl and dvsec_ctrl from the cache too,
+under the lock? The comment on cxl_hdm_cache_copy_decoders() worries
+that a refresh during the reset read all ones. But the refresh skips the
+global control read while regs_offline is set, and the writers already
+drop all ones.
 
-This is a duplicate of what was reported on patch 1 of this series.
+There's one more catch. disable_hdm() reads HDM Global Control while
+Memory Space is off. On real hardware I'd expect all ones there, and
+then it doesn't update the cache either.
 
-					-Alex
+Second, an endpoint probe during the reset rewrites the cache.
+devm_cxl_enumerate_decoders() doesn't hold the region lock or the PCI
+device lock across the decoder read and the cache update. It reads the
+decoders from the device, and cxl_hdm_refresh_decoder() stores them. The
+regs_offline check there only skips the global control read. Sashiko
+flagged this on 13/19 too.
 
-> In commit "PCI: of: create a helper for building a ranges property" earlier
-> in this series, of_pci_prop_ranges() returns without freeing value:
-> 
-> drivers/pci/of_property.c:of_pci_prop_ranges() {
-> 	...
-> 	value = of_pci_build_prop_ranges(pdev, &count);
-> 	if (!value)
-> 		return -ENOMEM;
-> 
-> 	return of_changeset_add_prop_u32_array(ocs, np, "ranges", value, count);
-> }
-> 
-> of_changeset_add_prop_u32_array() copies array into its own temporary buffer
-> and never frees the caller's pointer, so the ranges allocation is leaked on
-> every dynamic PCI devicetree node creation.
-> 
+On a device with a locked firmware decoder, I unbound cxl_mem before a
+cxl_bus reset and bound it again after the bus reset, before the
+restore. The reset returned 0, but decoder 0 was no longer committed
+afterwards. Binding before the reset keeps it committed and locked.
 
+QEMU returns 0 for MMIO reads with Memory Space off. A real device
+usually reads as all ones, so there the probe may fail instead.
+
+Third, for a sysfs reset Memory Space is already off when prepare drops
+the lock, but regs_offline is set only right before the reset. A region
+decommit in that gap writes registers that the device ignores, then
+marks the decoder disabled in the cache.
+
+The comment above cxl_reset_regs_offline() says a teardown before that
+point still writes the registers. With Memory Space off, those writes
+don't reach the decoder. Sashiko flagged this one on 13/19 as well.
+
+That's fine if the reset goes ahead, since the restore uncommits from
+the cache. If the reset is abandoned, nothing writes the decoders back.
+With a forced abort of a cxl_reset after a decommit in the gap, decoder
+0 stayed committed while the region showed commit=0. A decommit before
+the reset leaves it uncommitted.
+
+Outside of the test knob, the abort can come from, for example, a WBI
+timeout, a failed host flush, a pending transaction timeout or an IOMMU
+prepare failure.
+
+[1] has a test-only kernel patch on v18 with the delays and a forced
+abort as pci_cxl_test.* parameters, a QEMU patch on top of Manish's RFC
+[4], the small Type 2 test driver, the guest scripts and my outputs. The
+README has the steps for each case.
+
+The QEMU patch runs the firmware decoder setup only once. As posted, the
+RFC redoes it on every reset, so QEMU itself recommits the decoder after
+a bus reset and the restore is not what puts it back.
+
+[2] is your v18 as posted, with only the test patch on top. [3] is the
+RFC with the QEMU patch on top.
+
+[1]: https://github.com/davejiang/cxl-testing/tree/cxl-reset-v18-kit
+[2]: https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git/log/?h=cxl-reset-v18-repro
+[3]: https://github.com/davejiang/qemu/tree/cxl-type2-reset-repro
+[4]: https://lore.kernel.org/all/20261106035911.1280066-1-mhonap@nvidia.com/
+
+DJ
