@@ -1,53 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853609;
-	b=GsqERONA4z+u7DXNNzgbunVbNmstZwCc4QwJuzoQ6Ok3zASZzxLk3Rkon8HAOiFNNv2I
-	 I9kjWKEX+53jMk9UbOGL2HkQIxSOjELBbdYKVv41kvkhTnxiiTg4DgRBjkm1MRS+tlFKD
-	 SlIaW3f4P0tYIAvp54+WNpvcFdJL64RKgXr4wUe3lIjRCMpHzbgMw4hbZEvO6AZ0Q83Fg
-	 mEYFvPIHSDp2mC9ofMRnbdxbY26ZGJ7/eLJGia0zHuoyfNfJCxcoAsBPrwVHBIZRfH4PJ
-	 9qTrj6KY0fgjo0EEXN2/Uyt1ksgZCO08a2yUWiE523oZjxt0ZZYmR/m78GjeVb4TQcA==
+	t=1796854221;
+	b=KTLsQuESt3CmsoLxJz/WWQOmoW4OxUspx7UF2JBBhveKaj2Zp14XPn9RVdo+Clo2v/Oz
+	 2l7a9aDTbPnaRWre0D0F3/5FxXilpNYffbF4aNep20F8nwR/XIJtQMUThIBiHWzSs2PZE
+	 Cp1yBRHHyE6g1lEL9pHG4dHtjOAnK7wEWxhIZdZah+YE/MeV1IkMlL/Gnlr6A/klkwxlJ
+	 gMZ97bysnD2zkZp4jYcW/FgEMtt6h3NdsFFSBqWRvJp+/BzLFcIj9oUghs7woVccmxEzZ
+	 oFPMIoOQoOuR8QzfYzbrgYpBZW/J7HIy6s3XhCmm9eSnGwMekPxIrcWhigM9mVxEWrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853609;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yxLYZlUnV1WuZZQBlweLEfet+2TvObhIAOlKiML/iRI=;
-	b=F/q+2qmXmtSWvTy+uCL1scq61sGn0tFaFw+jNL/Cy7ybAQfOaEiAeMjprp4OqPGA6SNT
-	 Y8Fao4ws8vdwkYXNRlQAxh3ZdG1KBycUSto1dQV1A8ZqUYX+7HEtCKBzh2RRt1XX11m63
-	 sWzzB9eyj08SJtZpc44RaWJ9JzqoqnmBh6QLAiWjNlAMsMgpIwCpI3u9d/+oS/qv19wkV
-	 sqFmKE/afFOjaehJM9tWZx/Ejj+M9ICjDzAtigcN6vH6QtJRL2mNucLPZJ127vWKgdD8I
-	 B0O02UfpFXM0aPW6UP9wpyeSyThIyoV2fcsVUsUjEyIC6IC/IRAM63VC6oSUvrqH3iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854221;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0KETRRRV9cUZxK3XCwDyRP+1kYTwS/3Lza8jUt+Jw2U=;
+	b=B7ZsBwnAEKGi9l4qTks+tbctCyHY3Dh/03fZU6vAZDOLK7euYKQpGI/NTTsNdr0g9MYp
+	 QUq6Je72cPbvM4wBqxs+/qObVVl3ZNrc9Ss6nuaM382pa+tkOlc1OPr/CIKBjG4hV1Xqk
+	 FH6v0x7PMNxoP2k8+8QkEbD5IRxuuYBAWQ+J+9AqhhIIgegWbC7DAdJkQ2kCABWKv6dsL
+	 EeZta6v/8iR6StirJr5wwA4Ft544aBCG2ldYorvGJliK3w1WJSjFaHCg+pWno+U8BAoiA
+	 MpdF9Mv50IO9TpG8QdVxfaDPAmwR1BLRnivrR2eLAXDRVgN/UONbhl15O6ZVL7yzfyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQehtWKh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aG5wtpEs;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CE6606A334;
-	Wed,  9 Dec 2026 22:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58314606A31A;
+	Wed,  9 Dec 2026 22:10:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58314606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQehtWKh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C620E1F00A07;
-	Wed,  9 Dec 2026 22:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796853609;
-	bh=yxLYZlUnV1WuZZQBlweLEfet+2TvObhIAOlKiML/iRI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NQehtWKhzGS4Pre1TmYPkbjUKuSwlrL7sqq0JC6ESHHh5jVO7NaonQuBRtTgnIVMX
-	 XirNq1Ta6kB2JHUkFFNkyaplP3IfTDh/7bbtk9dDumCa8LwwE7TZO/jfYBK5zxQ6xC
-	 M/kc5Qyf7Xa78MCRI2oXPO2TL1DGffrP6OJiceVQDaocUtHZWFDPVLf9zCso0M2ZDU
-	 bIcNoeKewYrp4mkNmAxCGo36TfL65JCP+tnx5t2yxhom66Dpf/vHpXJxHuSLgVlJ7n
-	 eeA9vx9tvLT3cCGHWYDcX3BH7V+t1t5TIzeeocjwr/UKJlMJ8eixs64akmezm2RYxM
-	 YNkbZFbf5w5wg==
-Date: Wed, 9 Dec 2026 23:00:06 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org
-Subject: Re: [PATCH] PCI: Limit MRRS of devices that can't match their
- upstream MPS
-Message-ID: <axnPZuaMInwvrOWT@ryzen>
-References: <20261209212528.3968087-2-cassel@kernel.org>
- <sashiko-outbox-259760@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aG5wtpEs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796854221; x=1828390221;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=0KETRRRV9cUZxK3XCwDyRP+1kYTwS/3Lza8jUt+Jw2U=;
+  b=aG5wtpEsv6rMnmoTUmACqqJ8h4W/9XXdzRi0qYRcgVsBRCEluYGCQYNT
+   JhatoV2RSFhGhU1mnJvRU2nvN22UuQwNBV5c8QdE8qJRTvpX8CkSkTNJj
+   Z/y9ZEX1pf97ci1x4uPgTS/hFJDLjH057LVuJfX/7XX/PnEyLYMv1SKM3
+   WgcQmXm1iIu2dLGi1KTTtNcygT6IhVHOCpxQ3ISjtQbEPx6mHQvGoPO8J
+   0dqFgQRDXadqBP5h3gO1lzEm71V3aBPNswveWiRyVO8E/kXEIrjpXV0Yz
+   u2gONVC7E6VrDpVqaBUhifwDpNNeyuj4X61DztrqrNUUCpkaTm0wMRYRT
+   g==;
+X-CSE-ConnectionGUID: 4X3Mjy9CTVKzPUgNZK0aIQ==
+X-CSE-MsgGUID: sztZ5dm7R6qxMqrR0LZgnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5691359"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5691359"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:10:20 -0800
+X-CSE-ConnectionGUID: 3xdoa824TkiIsdouw0X++w==
+X-CSE-MsgGUID: ylETFRuWTz6gfn5byC7euw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15584207"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 14:10:18 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: linux-pci@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH 0/6] PCI: Fix optional handling in resource assignment
+Date: Thu, 10 Dec 2026 00:10:03 +0200
+Message-ID: <20261209221011.2413-1-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,52 +79,37 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259760@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 09:41:19PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: MRRS clamping misses endpoints below mismatched switches
-> --
-
-(snip)
-
-> > @@ -5926,6 +5926,22 @@ int pcie_get_readrq(struct pci_dev *dev)
-> >  }
-> >  EXPORT_SYMBOL(pcie_get_readrq);
-> >
-> > +/*
-> > + * Return true if the MPS of @dev is smaller than that of its upstream bridge,
-> > + * which may then forward TLPs larger than @dev accepts. pci_configure_mps()
-> > + * leaves a device like this when it can't lower a hierarchy that is in use.
-> > + */
-> > +bool pcie_mps_smaller_than_upstream(struct pci_dev *dev)
-> > +{
-> > +	struct pci_dev *bridge = pci_upstream_bridge(dev);
-> > +
-> > +	/* MPS and MRRS are of type 'RsvdP' for VFs */
-> > +	if (!pci_is_pcie(dev) || dev->is_virtfn || !bridge || !pci_is_pcie(bridge))
-> > +		return false;
-> > +
-> > +	return pcie_get_mps(dev) < pcie_get_mps(bridge);
-> > +}
->
-> [Severity: Medium]
-> Does pcie_mps_smaller_than_upstream() miss endpoints behind a PCIe switch
-> whose upstream port could not match an ancestor bridge's MPS?
-
-Note that this patch is an optional improvement.
-
-Note that this patch is an optional improvement. Since 27d868b5e6cf ("PCI:
-Set MPS to match upstream bridge"), when pcie_set_mps() fails with the
-default strategy, the kernel only warns, and leaves the MPS and MRRS of
-the device unchanged.
-
-So the case Sashiko describes is not a regression, but I will try to
-address it in v2.
+__assign_resources_sorted() applies optional sizes by enlarging the
+resources in place. When the assignment fails, the enlarged sizes stay
+around, breaking failure evaluation, and the head list is not re-sorted
+when falling back to required sizes.
+ 
+This series applies the optional size only at assignment time and
+re-sorts the list before the fallback. The first three patches are simple
+consistency improvements related to areas the fixes are changing.
+ 
+In addition, properly determine resource optionality when the resource
+itself has already been reset.
 
 
-Kind regards,
-Niklas
+Ilpo Järvinen (6):
+  PCI: Rename pci_dev_resource min_align to add_align
+  PCI: Don't set IORESOURCE_START/SIZEALIGN when reassigning
+  PCI: Add a helper for selecting between assign/reassign
+  PCI: Apply optional sizes only while assigning a resource
+  PCI: Re-sort resources by required alignment before fallback
+    assignment
+  PCI: Use the saved flags to check failed resources in BAR resize
+
+ drivers/pci/pci.h       |   2 +-
+ drivers/pci/setup-bus.c | 170 ++++++++++++++++++++++++++--------------
+ 2 files changed, 111 insertions(+), 61 deletions(-)
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.47.3
+
