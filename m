@@ -1,32 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827393;
-	b=B4ZDB1NbHUGSmErLVvzka93GgjXJ4mplCtvU4jzL1L/X7YZAquZbKaKF1rTG5R8w4Xf+
-	 DquocXkGs/pN+G8LkDuYRatbbRaPvKq6DZqhyhMYcZSLj3pePiRq4zq8AuaHvU++1EcWj
-	 XC4oyQy1CV4ibdPGTqPGva/tgL9AxYmtMKiwhYJo/TsG+yZxJCBv5DGfDQWDq3lrlejzJ
-	 bwyIXXGZA5Y+Eav/koBOe8aGTwfADW8U0gJxALRJ5TNEzJZXuTDcdvHRnUB4LAQjiJPMr
-	 C0nigF031YYZAVNg1MeT/sK8mSOvi4YG90u8rk1PghilUNsFlECAVIVcnZzuVZrzEgA==
+	t=1796828259;
+	b=CVJUEI02BiOsUbjg+e8gEyFfsvG/BAlE3WpoloN5Gb26OW3Bi1hhfpXRlmmxOqunyLel
+	 Wttz0hLbM2SFeo9HUX3Fc/66Wd0DwPSIgkyLgdYunR+Zw5x/EIoHnRipY2aab462Saih1
+	 /1lts8kaEf7jXSuJ90RFZeQ6wUiAkLDjnckoxS/qu9HfxDqLQvn9iq1NMAqO5xIeXtofM
+	 5ri5KrRxKLMMUq4bgiR7glqHWP7sAhZBBzT1qHU5Cy0ARULRiBs4hR9Yr6sC0p/ZTkVlA
+	 wJdAYUIr+mI0/3xJGjz5GXn1vPiOB02xaboKTsuYh7Zn3v5iSYZ+tGnhtu6V0R2JmGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828259;
 	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
 	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=r5FRulEf8bnlhUS1xajg7Wkge0BWHTV5oVZCMCSKMEY=;
-	b=VjWxTFd+zCsZoUdlohZ/HSGG56ce698U7X8j1QsgWN58wXz6RoIObDB04foEh6JFakdQ
-	 Krs7JUzQkjDogQgaTw8QgqVv7/8ZgO9tU6CcDJn7IaYMVXQkF72qFV/ulpyVPaLOj587y
-	 IFSaeiKzfi3cl03v48k+6KVBxYlR8PTBKN0hKMi10oi6rtFjLklG/H+4NSKf1gA0duSqy
-	 zooyiE7o3WVkv1DOxS0+UGYwUpdJG6APKbHDNawLJ0EOoX9ZOrmV92BWcOvupJg8a904J
-	 jX69ZvpHPDt6/El62yaw3zVpjSA/J6sJCwOkEcK+Q8paxYZT9MxB9SdRtqksEKwEQmQ==
+	bh=lncYBuQAOKgS4cJc78vH4yqcnq40MZJZzjzocLdXGOI=;
+	b=QGN5dPG/FCMGnOkQPsdLy8MpUovWZwvm9J+vn08f4lN6ESgkEi7EEpVpUCabyYbVVdX9
+	 ma4unXIJiK8OUV1FQS26psmMLDt3YpeM2EyFTx+dQs38xpAcU60Fr4kx+1i8pINiTbFzi
+	 XOl6Uf/3MYqiPniIJAQZYiaWX3xp62wltRh3JKGDll1PAWyEe3HPur2l/FxWJwluZ+7Ci
+	 dYe1iYhtIdT5li2oaN6L6UmkfFpRMI9oa9bUHOqb6eUs9JBERsQSHN39DqoQeDS0rPZcb
+	 FdSkWHLsLgv0M0SUkiGls+fgZst6iazowgWDIBOi9S4hoKIqd622197dpdrUNVFfqqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C86C606A31D;
-	Wed,  9 Dec 2026 14:43:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E7C1F0092B;
-	Wed,  9 Dec 2026 14:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EB7606A31D;
+	Wed,  9 Dec 2026 14:57:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4E21F0092B;
+	Wed,  9 Dec 2026 14:57:33 +0000 (UTC)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -38,68 +38,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: meson: Fix potential use-after-free after PHY
- provider removal
+Subject: Re: [PATCH] PCI: hv: Don't use container_of() on non-vPCI buses in
+ config block ops
 From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261118-324f82bd41-pci-meson-0@mail.sdu.edu.cn>
-References: <20261118-324f82bd41-pci-meson-0@mail.sdu.edu.cn>
-Date: Wed, 09 Dec 2026 20:13:04 +0530
-Message-Id: <179682738418.82809.5399257347063075684.b4-reply@b4>
+To: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+Cc: Dexuan Cui <decui@microsoft.com>, haiyangz@microsoft.com, 
+ wei.liu@kernel.org, lpieralisi@kernel.org, kwilczynski@kernel.org, 
+ mani@kernel.org, robh@kernel.org, bhelgaas@google.com, davem@davemloft.net, 
+ jakeo@microsoft.com, saeedm@mellanox.com, linux-hyperv@vger.kernel.org, 
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ abhamidipati@microsoft.com, stable@vger.kernel.org
+In-Reply-To: <av+DI3Ff6qwD2yGc@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261119192937.570043-1-decui@microsoft.com>
+ <av+DI3Ff6qwD2yGc@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+Date: Wed, 09 Dec 2026 20:27:30 +0530
+Message-Id: <179682825019.82809.5094299434959594529.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1329;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4262;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=2JQa3VqKEaNfenfuLAIADc9pR+2v/i5LrL/+34SygV4=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGWj63QhlyqwdkI8c0duP++60Q6qaeL8PiQMX2
- WAnamDrYriJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlo+gAKCRBVnxHm/pHO
- 9ZQ0CACoXFDWsQshi7r1cAG7f8z4lLTiMzf0D2iWh5xre38YfOOp+g+MRLDtzFQFERPqJWjbZeV
- H/wp2q8Ix58Iyd28skiA27ZMKEplaHr1V1O7pm3pDj+t99uXePKDcbHMPdrrBPvKkFde+gqdVld
- YOfBFC0/CIAM540POIij+8oBh9zXWnNDbzKvOGpYcSHpxYIi0oW3uC3+Zeptzd8Qxh0bg7iZHeP
- qWzAZg8qoIDBHPxpIhMURf3SVdejBEyFrUAMOm53TD0Wiv0P8y1PFEGmDMbvEVk02X7C3vaO8OD
- taRtKJIT8vZeQjt/OBOf6IlLCFsiT0Z+L+pqHjdL2kqP2P13
+ bh=oFJa4YxTK977bO5AE4sI8dESrCH78MC3owYXoSHo7dM=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGWxckl2gaiZWIRGlHpMbe7i7h9+xJCf8PA4HW
+ /XkaevCGeOJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlsXAAKCRBVnxHm/pHO
+ 9dA9B/43GkQXslb/qBLeHgOMjZt5zh/lQ6ri7IlI4knq1WTkAtR6YjlKNGL4zeWG3wkrxvur5zR
+ wXPoYKYf40kK8aSBHWC4Iqd7ZODFKMdZIhwiK9Y+p8umc6r7B9+cSz3dU3GBwEqVRm7yKmtL8PW
+ VdYyYLhZTL+MqQ7n8NQ8x6JeVZ0ph/s1rgUcR3GT852PQ5Pk0Zay3o6YNu4h7SBBMFQrR2p17Np
+ XqA5p600dKX3qou58vf99h+3L8l/Yjfen4EIxVQvnvPQ/2J5ZjHUa/3kCD/y+XYERIL3tm1iHU/
+ E5KETw1wCTvV29onOUqsMIv7d3XUpvLJy/onANtEQ+80NJoo
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-18 22:28 +0800, Guangshuo Li wrote:
-> The PHY reference keeps the PHY device alive, but not the provider
-> driver resources used by its callbacks. Without a managed dependency,
-> unbinding the provider first can leave meson_pcie_power_off() accessing
-> freed provider data during PCIe removal.
+On 2026-11-19 18:15 -0500, Hamza Mahfooz wrote:
+> On Thu, Nov 19, 2026 at 11:29:37AM -0800, Dexuan Cui wrote:
+> > From: Aditya Bhamidipati <abhamidipati@microsoft.com>
+> > 
+> > hv_read_config_block(), hv_write_config_block() and
+> > hv_register_block_invalidate() are exported through hvpci_block_ops for
+> > mlx5_core, which calls them for its PCI function whenever it runs in a
+> > Hyper-V guest. They assume that pdev->bus->sysdata is embedded in a
+> > struct hv_pcibus_device and use container_of() on it.
+> > 
+> > That only holds for buses created by pci-hyperv. A Hyper-V guest can also
+> > have PCI devices behind other host bridges, for example the ACPI-enumerated
+> > ECAM root ports used for ePCIe (emulated PCIe) device assignment on Azure.
+> > For such a device, container_of() yields a bogus hv_pcibus_device, and
+> > mlx5_core crashes on a ConnectX VF. On a 7.0-based kernel it crashes in
+> > get_pcichild_wslot(), called from hv_register_block_invalidate() while
+> > the VF probes. On a 7.3-based kernel the VHCA invalidate work sends a
+> > packet on a bogus channel; UBSAN flags the spinlock, and a paging fault
+> > follows:
+> > 
+> >   UBSAN: array-index-out-of-bounds in kernel/locking/qspinlock.h:68:9
+> >   index 2129 is out of range for type 'long unsigned int [512]'
+> >   Workqueue: mlx5_hv_vhca mlx5_hv_vhca_invalidate_work [mlx5_core]
+> >   Call trace:
+> >    queued_spin_lock_slowpath+0x644/0x6e0
+> >    _raw_spin_lock_irqsave+0x98/0xf0
+> >    hv_ringbuffer_write+0x98/0x340
+> >    vmbus_sendpacket+0x9c/0x100
+> >    hv_read_config_block+0xf4/0x1b0
+> >    hyperv_read_cfg_blk+0x28/0x80
+> >    mlx5_hv_read_config+0x6c/0x130 [mlx5_core]
+> >    mlx5_hv_vhca_control_agent_invalidate+0x8c/0x280 [mlx5_core]
+> >    mlx5_hv_vhca_invalidate_work+0x88/0x120 [mlx5_core]
+> >    process_one_work+0x1dc/0x5b8
+> > 
+> > Commit 0d5acba6331c ("Drivers: hv: vmbus: Export hv_vmbus_exists() and
+> > use it in pci-hyperv") fixed the same crash for guests without VMBus, by
+> > not installing the ops at all. These guests do have VMBus, and their NIC
+> > and OS disk are on vPCI buses, so the ops are installed and a per-device
+> > check is still needed.
+> > 
+> > Treat the bus as a vPCI bus only if its ops are hv_pcifront_ops, and
+> > return -EOPNOTSUPP otherwise. mlx5_core ignores a failure to register the
+> > Hyper-V VHCA invalidate callback, so the VF probes normally.
+> > 
+> > Tested on an Azure ARM64 VM with 8 ConnectX VFs behind ACPI ePCIe host
+> > bridges, with a 7.0- and a 7.3-based kernel: all 8 VFs probe and their IB
+> > ports go Active, and a test module confirms that all three ops
+> > return -EOPNOTSUPP for a device that is not on a vPCI bus.
+> > 
+> > Fixes: e5d2f910cfec ("PCI: hv: Add a paravirtual backchannel in software")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Aditya Bhamidipati <abhamidipati@microsoft.com>
+> > Signed-off-by: Dexuan Cui <decui@microsoft.com>
+> > ---
+> > 
+> > It's based on the PCI tree's for-linus branch, and can also apply cleanly
+> > to v7.4-rc3, pci/next, hyperv-next and linux-next.
+> > 
+> >  drivers/pci/controller/pci-hyperv.c | 36 +++++++++++++++++++++--------
+> >  1 file changed, 27 insertions(+), 9 deletions(-)
+> > 
+> > diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
+> > index 824cf27e85e67..029d66a171216 100644
+> > --- a/drivers/pci/controller/pci-hyperv.c
+> > +++ b/drivers/pci/controller/pci-hyperv.c
+> > @@ -1451,6 +1451,21 @@ struct hv_read_config_compl {
+> >  	unsigned int bytes_returned;
+> >  };
+> >  
+> > +/*
+> > + * The config block ops are exported through hvpci_block_ops and can be called
+> > + * for any PCI device, including devices behind a non-Hyper-V host bridge
+> > + * (for example, ACPI-enumerated ePCIe roots). Only devices on a bus created by
+> > + * this driver are backed by a struct hv_pcibus_device.
+> > + */
+> > +static struct hv_pcibus_device *hv_pci_dev_to_hbus(struct pci_dev *pdev)
 > 
-> Add a managed link to the PHY provider so the PCIe controller is unbound
-> before the provider releases its resources.
+> nit: seems like this would be a good candidate for inlining.
 > 
-> This issue was found by our static analysis tool under development.
-> Fixes: 4b0dc84b2939 ("PCI: meson: Add missing remove callback")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/pci/controller/dwc/pci-meson.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-> index 8559d132dcde..251673bc5963 100644
-> --- a/drivers/pci/controller/dwc/pci-meson.c
-> +++ b/drivers/pci/controller/dwc/pci-meson.c
-> @@ -401,6 +401,10 @@ static int meson_pcie_probe(struct platform_device *pdev)
->  		return PTR_ERR(mp->phy);
->  	}
->  
-> +	if (!device_link_add(dev, mp->phy->dev.parent,
-> +			     DL_FLAG_AUTOREMOVE_CONSUMER))
-> +		return dev_err_probe(dev, -EINVAL, "failed to link PHY provider\n");
-> +
 
-NACK. This should be handled by fwdevlink.
+No, please don't do that. Nowadays, compilers are smart enough to inline a
+function on their own and also note that the 'inline' keyword only serves as a
+hint to them.
 
 - Mani
 
