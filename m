@@ -1,116 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796776531;
-	b=5Ur9ldlCcG2XXU/NNe6ND9wHYa2/zQyY/nB7tmDo5o5zaXtRPtGyby9tzVgNL1NQDY6r
-	 dK/BPJeGH08/I4GXMW7ljDcmoe/3nzttwXbciQSO8zh5FEtPt5B8/bk9jzxXMDntz/5mB
-	 9MvYnPHniTXIzC3EXfCNTyr689rBqXDGHjevBR7S4NZ+dsuDS/zMrOq2TjXAl4trbQdb/
-	 Yo/DFdook3YpFgxU9W2bV+qJLJLG4g8aRKH5xQClAjGwSlLFcZXS2U/z92kizCh/19rM6
-	 frOW/g4+l/ij9IYuy3wuNjdiUWwaVcf3kpzuCJcBh/iMtQI6K7qj/7UvGmjj+og3i9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776531;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=x91w9AbMM4mnrrjvlMQKocUJTHTEc+3S8xDR6ac831s=;
-	b=U6Vx3sWQf2bJK/cLvOZzkZPKf+Gg6EezjJBJYQ3cYbDyqREGqJ3pZoq5lF7c6xY+CEBh
-	 wL7XVHBGj4QZsJXbLAn651VksBsFLn6JBxBQGZtw8OXK8XWyVQiomsveKlfi6qKd4SNvv
-	 F3IP01tBXR8fh232Muwl5oAvOjKhuiTkeelD8O4zCqNj4zI2vDsicwGfl9709L0b0EOZD
-	 snV9TSlIjZ8W7HpUJ5FWpZH7akgccp7926WYjK8jpzNjqpcv2ac73+AB71pbK9fB13H/U
-	 nypvWb9Wv/mKTlwzTOrksTMIcYTWwGxw0kty/XD8p6F5kyVie6PhTEHS2NKZ/0QOyaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HFFsc7No;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.6
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012006.outbound.protection.outlook.com [52.101.43.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796777928;
+	b=q7HpLjiFQn+NPuCgvCQQKfGGKuk1z93hsFmH3D6keyT075B8VFI6IZVGFPomx8U5Wf3a
+	 g0RNoq4adQCsFARBI5pwYIUH+JEzks4RGMvLvJY8ySZ+FyHKWFGxqVua4pba6NhpW7Ztm
+	 KHop+c4+wgLFMiW4CEZxOzMBg01hJnmg5OWtgTK1bIW0md/PAiVxM7cXFXi1RLh4bV57h
+	 TykMB1K7RWIdC5zzRAeYeB6YfMyaXSPCVb5OAB99hveIMRxkz1goylPDMDOzrYXggwM0V
+	 WPeNSo9W6Qr/nzpWl1g+eDgMZ5vW2z4gTHPFLktPu+wWEJ/Bo3KcsPJgeqvKaKIGk0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777928;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=MEzjONOzvXJIGdZ7jpHtMz8qyb72wQOD8KBHizrZxB4=;
+	b=mwX3qWwss81YKs4lai70Z1KF74YktDfCB1yINJ/U2AtkTXosBSohr4C6vVcTcKHi1Zsy
+	 29iUWhSMeWmd8xzbr3z5mcuj7XJy1zC8Xj0bIRwMv9n7eihRzb9y9Sf4aMWMzQY8jPjY6
+	 M9lDA0y4yhfL4RhPrrtt+3JCWtaqcyx/ca+kCIc8GkAuo8lrXEym3W91UBIBlXhmNKg69
+	 1eiztCw7Jg5qaj5Qf1LR+nBBPDMHbeA9vTDNiuebL/Lbo3NHlQ4xKomuepE7LJpOfJwp9
+	 rku1RhrXIUZiKtChIOfE0I0j2lHXILrzYZOa/cWqQY1bKZBquYN+mk45hykBEVLmbxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kdrjan8n;
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6B9606A31D;
-	Wed,  9 Dec 2026 00:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D6B9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DD9606A32F;
+	Wed,  9 Dec 2026 00:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17DD9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HFFsc7No
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Hg6E/Be2pbEV3/VJ9QDjm7oKQJFtPwFzn9w50X2zBZT1A3H2g4ZUL9EU/w/Ss+HIKBBCxod1ltZav54quKP02redWpSWz6qteLTIAqByt1hvME3A1th1B6ivczVeVb2Eqj4y7SbpR7MJFsR0kRDLLacanE3YeP17AwcZdstrgf12EdcYO9IPB4ZTnMLz1oMkkoIZOBG06bPIIKo7okLGa97o9HNo97v1O/yUHArcAuwyQuLcruXjor1vCkwNSWJD5E76WaanzmNRqfGfRY+8lWCtEZnOYXl5KkSin4eB2WrzRxS0AffXCE3uJ/Q0IJYR8cjWr+m78ITAXeqGPwIgGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=x91w9AbMM4mnrrjvlMQKocUJTHTEc+3S8xDR6ac831s=;
- b=C6VbU7hoAFdNFg26/gkEHUX5OsWKV7hGqs4y3QZqygN3Ng2e25cKN8WdJIjqgmW/zqGXmiT70tdt3qx8r36Q0IU7ghogfA6I8CGoKuxDZb6lEdFt5QybfaE3APfEmehldQJc2d3nmdhC7Ynmzow3bsyiDSWO2RgU6gbUHyXqYeeQ4qUhGPnD9xjAN+whayFW7oS+GtLuACuKZ9n5xTsXTum412EgVi27jD1ROEvwoT68gSn+GpeIyiQ5RrZNhSwahrIf1Bfkbp40zBlp1uUadnkAA5Df1DiUNziR8wTvmBIdC7LR6iDszww6yzoeq1/c/DW3WTrJdc7pGiGIYpuu6A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=x91w9AbMM4mnrrjvlMQKocUJTHTEc+3S8xDR6ac831s=;
- b=HFFsc7NouE01bd4WJ8ueOESJNjiirlCEeawHJXWC3Hkvig5l8Drf1Z39WtTeVstTCxxz5igtLfHnQHHG6IZTln6+vsoEevPgK/gOpyS3etkOu19J5O/70tG7n31UNwCqD4Ua1PIY2XqwMBFPCtg9E1YLNXkKNFbDuV+PENE50Vg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by CH2PR12MB4117.namprd12.prod.outlook.com
- (2603:10b6:610:ae::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
- 2026 00:35:27 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 00:35:26 +0000
-Message-ID: <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
-Date: Wed, 9 Dec 2026 11:35:18 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
- <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
- Tom Lendacky <thomas.lendacky@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
- "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "patches@lists.linux.dev" <patches@lists.linux.dev>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca> <yq5ao6bd9tb5.fsf@kernel.org>
- <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
- <20261201133245.GE1856591@ziepe.ca>
- <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
- <20261207135024.GN1074888@ziepe.ca>
- <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
- <20261208133412.GV1074888@ziepe.ca>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261208133412.GV1074888@ziepe.ca>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P300CA0075.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:10:247::28) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kdrjan8n
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=MEzjONOzvXJIGdZ7jpHtMz8qyb72wQOD8KBHizrZxB4=;
+	b=kdrjan8naIi5bvovbMx2PknW0qRj1PFacOy0bo65mSZ6VQd5wnGStZIL4ch5FUGOVMlulpsRj
+	NA9tNur0akAAorPQvJe2+F5igZsGWtzAq80V0QwJGel+Ke0pBH4AZJnqDSv+jYyz8fSwB1NIMLs
+	Ys0wrpNdalixUxSPMufghaw=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jkcqs0wMmz1prLb;
+	Wed,  9 Dec 2026 08:57:13 +0800 (CST)
+Received: from whupemo200004.china.huawei.com (unknown [7.152.184.18])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1F8814057F;
+	Wed,  9 Dec 2026 08:58:41 +0800 (CST)
+Received: from [10.67.120.233] (10.67.120.233) by
+ whupemo200004.china.huawei.com (7.152.184.18) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 08:58:38 +0800
+Message-ID: <7d8ab1e4-2020-41b2-9f67-c50e4b3c264e@huawei.com>
+Date: Wed, 9 Dec 2026 08:58:37 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -120,110 +62,234 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH2PR12MB4117:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1a3c3e0a-e1b4-43fb-ce32-08df558c51e4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261021121427099003|10067099003|261022105027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	3TB/DD1abdOWK7U82T4TcsERD7HpykOCuDME2XMaQtd0YPpSOKZ2C7S9KDVlZUtebowyGZ2op0fwK/N0Cb3yt2HyQtP5SkZIDEPEIK6J633SSxPF3AbmnLWYqE7GtMI0EfTRLaoi6LHzIr6gEmfw7fvnaT+vS0B9ipdgfKn9E/gQcARE2jT/u+tWhYSdwRzd6uvENCDl2NGrNtWgc/DXdG0nFzk3Sks53t3eHJQKFmHLE8qUorjA9SrsAFwYs0bQx1PhSKloOBiOvufTbC/+0Awh7ye+78lyFapZMyoBjgTuKtlBXHA8RmgR6kjOTcJffhskvS7lzAfEPDrol32+TlfwO/Z2AXI8+P0MaeDvWV92/TN6sFv1nsGDUXu3PxNrdm1kwgUXlbsnbrv8DDgFhDdK8CDaMBQb+clg05A3T7PW6fFmq7siTsUk4Ei3yyOM/jjHHGby6LPxhhpvlycZ23PegdACJgaL82VTG5BoCSTj1QRFwmqcQbL91DNepGLu0LgJP/zsj1evk0RS4VjKZ17/wq+L/q976SGwAiakHaXvvRet09EgTHtYW118FAXt8kX3rexyg5QpaRFz11vc2clwME9KqeYsjxjbcCvPf3qGxAcWLMWCPdKyG0eQPuAWQmUdmNguC20tuiwpSthJh8DE7mspL56bJWtO+in/3h4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(10067099003)(261022105027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?b0MxWGVZb1p5UzFXdmRQbjJGY0YzUXBTR1ZqU1V0b2sweXJrU1FsbEI3bEF5?=
- =?utf-8?B?V3l4UDN3TEt5KzRtdEdyTERQOVA2RnFkSGJIbXBDbWNINTVNbWh0SFdJRURV?=
- =?utf-8?B?SFF2SytONXp4REVFeE1HM01aL1YzTS9Td1BwMWZFdURKM2ttRHJPR2pkWjdQ?=
- =?utf-8?B?UlVNWUtKTDI2bnVpeEhpSjFuNy9SNTBveUYvdVBmTnkrOUt5dlBmNk5MT21z?=
- =?utf-8?B?cDNDS0FVRHJwcXFKV09XWUkrODNEQzc0all0WDNkeDhiYVkwcURqWEI5SHo5?=
- =?utf-8?B?UEFsQ1NuTzFKLzBWV1p1NXVZNzd1ZVlHbEhYakhQb085TEdQMldDakd4bUlr?=
- =?utf-8?B?Q2JEdEovQzlKcUhrZGpXZElGcmI5dUR0cFVvcGYvSVdFK2FwaWlPQmFKRzJt?=
- =?utf-8?B?bjhuWVhhZ2FjaldGZXBmSmFwU1FTOEZ4Z3cyT2thVUJTWUZpK0NFWEdnM1hm?=
- =?utf-8?B?V0o0eFFJWUpMaXVVa3BuUEp6M0t4eHlhdHcrWFpvTkRBdlZxK3ZLUWhRay9O?=
- =?utf-8?B?R3RFUzZ2SWd0bmRBUVdScmRjMjBtbWN3d1ZDSXFaNElyZWVDOUdoZEZTK1d6?=
- =?utf-8?B?VXJoR2N4cDA1cms3ZElmWmhYVDQyTVovYWVyNVowSVdlTlQzeE1jZVA0L1Nn?=
- =?utf-8?B?dlBiUnlzR0pSWE10bjRvclNmTTduMVVwbVA2Q0w5eXZTdm5LUXVLbkJ2dytE?=
- =?utf-8?B?NHUzeFZJS2xEVjNDbDZZaElhUGhocEhmeVJPRmxkWjRoNWV0K3JXRHFrcHRK?=
- =?utf-8?B?dFVCS1JETmZibFJBdEhlczQ4cStyazU1b2tXd0xSREVQWjIyTEJORFVCM0xv?=
- =?utf-8?B?cEJNeDRyRUZwL3BxcmJjYXI1eno0Q1FpKzRwUnE4RmpmQS9nN0FheVVibk5Y?=
- =?utf-8?B?TnBEUU5kSXBzWlhGeEpzOE83OWd1RWloZXlOekY0OUhHdEJQN2NIVWZObTJj?=
- =?utf-8?B?dVp3MlZ1Z0kxYmVjTXc1Yk1kUmlKZ09iMkpDaUZYc2d4SzFuM2Z1d21hTy9y?=
- =?utf-8?B?eFJJYndmak1YK1VXNWx0WTdndVI3TVorZVNzNFlRb3AyL1hXME1rZ1FvaGE3?=
- =?utf-8?B?akdxcDdDZFVCc3dVTzN0ZnJLdytTdko5Wk1lcWpjb3I2cEsxT0JsbEwzTUFS?=
- =?utf-8?B?bXdrRDE5VmFxMFpBczlmamhTc2x5MHQrQXNrelk1LzBGaGdCcGxUR0RRU2dY?=
- =?utf-8?B?eEx5U3FhN3NtYXVwaXpwd1VQQ0ZYbVYxMGxxSDBYaGF6K21uY1BhQmFxbmh6?=
- =?utf-8?B?M1BhSkcyUDhVRzdXSTVLeFNLVkVqSHR2T0JFT21IYldhTmxBTFN6UkNIa2lC?=
- =?utf-8?B?ZWdpSW5yY2lucU5iUmpSRjJpQ1NldUNKYjFsYnJmQWh3dGxmYmVHbVVsd1VB?=
- =?utf-8?B?cGZSd3JCK3A0aS9jKytGRENEUURyOGoyKzdUUWZUQkZOWjEzOThrMk1DZ1p6?=
- =?utf-8?B?cm0rSXVHRkVlc0gxeEMvcHZLQVhMMXNqVURtNDdsWkR0ZmV2anRoc1JCUTFl?=
- =?utf-8?B?OXRwWWNMSVE5OEV6Y054aXZtSFZFTFoyTUpVQWJvblJpY0ljSjRIUTdwR1hq?=
- =?utf-8?B?ZkExeXZjaHRVQkR4NUhuTnUyTFpGS2ZIUFFjR1BGQmFsOHhXTWRsUDdnMVA2?=
- =?utf-8?B?WC9ndUdPSVdlWFdEV2RPdlJuVXVmbHd0c3FBNldJSmE2RGZyY0RhUVNZZTdk?=
- =?utf-8?B?aUxPNXpFMCtjTTY0UVF5dTE2VUo5ejk3d3c4ODVGeS9mMGFReDVoYzVRdDBq?=
- =?utf-8?B?eHNJK1lpN2xuNGVyTHZUNE5CZVJrNERSbG5udUlnd040RGpHQ2FweVp6QWtN?=
- =?utf-8?B?YVFoY2VIRzUyVGZPUm1nTWpTakU0SFFmU0x2a0RvamhYN3NFc056RXJ0ZEJT?=
- =?utf-8?B?ckVMdDVITnBBSW1YMGFHZE9QTHhvcUgybWtkaWJDKzlsY1djNlJKTmo4NDZG?=
- =?utf-8?B?Nkt0b21uWWcvSm1yZjU2TlpzR3Nmc1dxK05HMGF5M2IxTUNxbXBUYVc0N2wr?=
- =?utf-8?B?MnB1L043M3RXM1R2ZXA4cUp1VXdIdkxXU0lTVGhsRW1WUVA1Q2RpTWdhb0E3?=
- =?utf-8?B?VHpBMEU2eS9HN0h5akpuVE1xNnk4czVpbnNzK1BUVkxXR3RzbisrSTNiR1JM?=
- =?utf-8?B?N2NMejVBdEl0cC9VdkRLMUg2Um1oVHFEdElzU055QTdKNkxjaEJpcS82UlBH?=
- =?utf-8?B?Y1U3cFJpNWZwcTcxcEhra3lIK2ZyRVhCaG9VK0dHa0RyWjB6clUrcFFQWG1P?=
- =?utf-8?B?RUdxOXI5bUtKY3p6TFBUSkJMdityN2VqUUdBODRrRFJHWjlKN3hSeWU1RHJ2?=
- =?utf-8?Q?kwCXU1WhSUo4f+LnUA?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1a3c3e0a-e1b4-43fb-ce32-08df558c51e4
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 00:35:26.8802
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9At+dPp8OGCsnln92ixKex+mlYj7RFTsl5E2s24FxYVgZ8RKeUCfUC1p+boFDFIlT1moRL5ER+526ZuD6956Zw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4117
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/8] Enhance TLP packet decoder with field-level
+ parsing and versioning
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+CC: <rostedt@goodmis.org>, <mhiramat@kernel.org>,
+	<mathieu.desnoyers@efficios.com>, <corbet@lwn.net>,
+	<skhan@linuxfoundation.org>, <bhelgaas@google.com>, <yangyccccc@gmail.com>,
+	<jic23@kernel.org>, <john.g.garry@oracle.com>, <will@kernel.org>,
+	<james.clark@linaro.org>, <mike.leach@arm.com>, <leo.yan@linux.dev>,
+	<peterz@infradead.org>, <mingo@redhat.com>, <namhyung@kernel.org>,
+	<mark.rutland@arm.com>, <alexander.shishkin@linux.intel.com>,
+	<jolsa@kernel.org>, <irogers@google.com>, <adrian.hunter@intel.com>,
+	<wangyushan12@huawei.com>, <wuzongyu1@huawei.com>,
+	<linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
+	<linux-perf-users@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-doc@vger.kernel.org>, <linuxarm@huawei.com>,
+	<prime.zeng@hisilicon.com>, Arnaldo Carvalho de Melo <acme@kernel.org>
+References: <20260908140509.2485649-1-liusizhe5@huawei.com>
+ <aqB37YCMUYKodo3N@x2> <4019452b-b25f-4c17-bc5c-570a28782bf1@huawei.com>
+ <8b654253-c79d-46cf-9f80-220d36ec3226@arm.com>
+ <ca0fb25c-4942-4bda-99af-a052b83ea667@huawei.com>
+ <9103ff7f-41f9-463b-a235-64f8721ebf26@arm.com>
+ <0124dd3e-5c6f-4ab7-ada8-7a0ddc3e001d@huawei.com>
+ <43490f77-8168-4675-9f5e-a7f9d7d56075@arm.com>
+From: Sizhe Liu <liusizhe5@huawei.com>
+In-Reply-To: <43490f77-8168-4675-9f5e-a7f9d7d56075@arm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemo200004.china.huawei.com (7.152.184.18)
 
-On 9/12/26 00:34, Jason Gunthorpe wrote:
-> On Tue, Dec 08, 2026 at 01:52:02PM +1100, Alexey Kardashevskiy wrote:
->>> AMD has two messages to transfer the information.
+On 2026/12/9 3:09, Suzuki K Poulose wrote:
+> On 08/12/2026 13:58, Sizhe Liu wrote:
+>>
+>> On 2026/12/8 21:09, Suzuki K Poulose wrote:
+>>> On 05/12/2026 07:36, Sizhe Liu wrote:
+>>>> On 2026/12/1 0:03, Suzuki K Poulose wrote:
+>>>>> Hi Sizhe,
+>>>>>
+>>>>> On 11/09/2026 07:41, Sizhe Liu wrote:
+>>>>>> On 2026/9/9 5:02, Arnaldo Carvalho de Melo wrote:
+>>>>>>> On Tue, Sep 08, 2026 at 10:05:01PM +0800, Sizhe Liu wrote:
+>>>>>>>> The original hisi-ptt-decoder only prints raw hex values with
+>>>>>>>> generic field names for DW0/DW1/DW2/DW3, without classifying TLP
+>>>>>>>> types or decoding DW0/DW1/DW2/DW3 fields according to the hardware-
+>>>>>>>> defined packet format.
+>>>>>>>>
+>>>>>>>> This series enhances the HiSilicon PTT (PCIe Trace and Tuning) packet
+>>>>>>>> decoder in perf tool to provide detailed field-level parsing of TLP
+>>>>>>>> headers based on message type, and adds a versioning mechanism for
+>>>>>>>> backward compatibility both in hisi_ptt driver and perf tool.
+>>>>>>>
+>>>>>>> Series is sashiko clean by now, has a Reviewed-by, but it touches both
+>>>>>>> kernel and tools, I wouldn't have a problem if it was processed by whoever
+>>>>>>> maintains the kernel part.
+>>>>>>>
+>>>>>>> - Arnaldo
+>>>>>>>
+>>>>>>
+>>>>>> Hi Suzuki,
+>>>>>>
+>>>>>> The series is now Sashiko-clean and has Reviewed-by tags. It touches both
+>>>>>> driver and tools. Arnaldo is fine with the tools part. Would you mind
+>>>>>> reviewing the driver part and picking it up through your tree if it looks good?
+>>>>>>
+>>>>>> If there are any changes needed, please let me know.
+>>>>>>
+>>>>>> Link: https://lore.kernel.org/all/20260908140509.2485649-1- liusizhe5@huawei.com/
+>>>>>
+>>>>> I ran AI review and it came up with the following. Now, I am not an
+>>>>> expert on the topic, so take it with a pinch of salt. Please could
+>>>>> you take a look ?
+>>>>>
+>>>>> For patch "perf hisi-ptt: Add field-level parsing for header DW0/ DW1/ DW2/DW3"
+>>>>>
+>>>>>
+>>>>> Under the documented TLP layout, MRd requests with TH=1 carry a steering tag in DW1’s low byte. Both new printers interpret this as byte enables. A synthetic request with DW1=0x123456a5 produces:
+>>>>>
+>>>>>       Tag<7:0> 56 Last DW BE a First DW BE 5
+>>>>>
+>>>>>       It should report ST<7:0> a5. I reproduced this with both trace formats. Related cases include MWr with TPH, where the tag field carries ST, and AtomicOp requests, whose byte-enable fields are reserved when TH is clear. The decoder needs to retain TH
+>>>>>       and select the appropriate interpretation. See PCIe 6.0, §2.2.7.1 (https://courses.cs.washington.edu/courses/cse470/26sp/ readings/PCI%20Express%20Base%20Specification%20Revision%206.0.pdf)
+>>>>>
+>>>> That's right, in non-flit mode, the mapping of ST[7:0] is different
+>>>> for Memory Requests. Per PCIe r7.0 sec 2.2.7.1.1 fig 2-43 and fig 2-44,
+>>>> The Steering Tag (ST[7:0]) reuses the Byte6 (Tag[7:0]) position
+>>>> in Memory Write Request Header; The ST[7:0] reuses the Byte7
+>>>> (Last DW BE & First DW BE) position in Memory Read, DMWr, and AtomicOP
+>>>> Request Headers.
+>>>>
+>>>> I think it's ok for this patch series, because there is a more general
+>>>> representation of Memory Request Headers, per PCIe r7.0 sec 2.2.7.1 fig 2-36
+>>>> and fig 2-37.
 >>>
->>> The decrypted 'guest to host' operation to read the interface report
->>> bytes itself.
->>
->> Right. Which the host handles by asking the psp for the blob.
->>
->>> The encrypted TIO_MSG_TDI_INFO which carries CERTS_DIGEST,
->>> MEAS_DIGEST, INTERFACE_REPORT_DIGEST
 >>>
->>> You cannot allow any host operation under /dev/attestationX to modify
->>> the three digests in TIO_MSG_TDI_INFO. It is the exact same issue TDX
->>> has.>
->>> Given the guest can legally issue TIO_MSG_TDI_INFO at any time, there
->>> is no locking way to fix this.
+>>> For the record, the agent generated this patch as a fix. Do you think
+>>> this is reasonable ?
+>>>
+>>>
+>>>
+>>>
+>>>
+>>> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+>>> index 62b98d98b2e9..f65ae1df1884 100644
+>>> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+>>> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.c
+>>> @@ -169,6 +169,8 @@ static void hisi_ptt_parse_pkt_info(struct hisi_ptt_pkt_buf *pkt_buf,
+>>>           FIELD_GET(HISI_PTT_HEAD0_8DW_TYPE, dw);
+>>>
+>>>       pkt_buf->pkt_msg_type = hisi_ptt_parse_pkt_msg_type(format, type);
+>>> +    pkt_buf->th = dw & (pkt_buf->pkt_type == HISI_PTT_4DW_PKT ?
+>>> +               HISI_PTT_HEAD0_4DW_TH : HISI_PTT_HEAD0_8DW_TH);
+>>>       pkt_buf->proto_len = hisi_ptt_parse_pkt_header_proto_len(format);
+>>>   }
+>>>
+>>> @@ -269,28 +271,32 @@ static void hisi_ptt_print_head0(struct hisi_ptt_pkt_buf *pkt_buf)
+>>>       pkt_buf->pos += HISI_PTT_FIELD_LENGTH;
+>>>   }
+>>>
+>>> -static void hisi_ptt_print_head1_ar64_fields(uint32_t dw)
+>>> +static void hisi_ptt_print_head1_addr_fields(struct hisi_ptt_pkt_buf *pkt_buf,
+>>> +                      uint32_t dw)
+>>>   {
+>>> +    enum hisi_ptt_pkt_msg_type type = pkt_buf->pkt_msg_type;
+>>> +    const char *tag_desc = pkt_buf->th && type == HISI_PTT_PKT_TYPE_MWR ?
+>>> +                   "ST<7:0>" : "Tag<7:0>";
+>>> +
+>>>       color_fprintf(stdout, PERF_COLOR_BLUE,
+>>> -              "  %s %x %s %x %s %x %s %x\n",
+>>> +              "  %s %x %s %x",
+>>>                 "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR64_REQ_ID, dw),
+>>> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw),
+>>> -              "Last DW BE",
+>>> -              FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
+>>> -              "First DW BE",
+>>> -              FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
+>>> -}
+>>> +              tag_desc, FIELD_GET(HISI_PTT_HEAD1_AR64_TAG_7_0, dw));
+>>>
+>>> -static void hisi_ptt_print_head1_ar32_fields(uint32_t dw)
+>>> -{
+>>> -    color_fprintf(stdout, PERF_COLOR_BLUE,
+>>> -              "  %s %x %s %x %s %x %s %x\n",
+>>> -              "Requester ID", FIELD_GET(HISI_PTT_HEAD1_AR32_REQ_ID, dw),
+>>> -              "Tag<7:0>", FIELD_GET(HISI_PTT_HEAD1_AR32_TAG_7_0, dw),
+>>> -              "Last DW BE",
+>>> -              FIELD_GET(HISI_PTT_HEAD1_AR32_LAST_DW_BE, dw),
+>>> -              "First DW BE",
+>>> -              FIELD_GET(HISI_PTT_HEAD1_AR32_FIRST_DW_BE, dw));
+>>> +    if (pkt_buf->th && (type == HISI_PTT_PKT_TYPE_MRD ||
+>>> +               type == HISI_PTT_PKT_TYPE_DMWR ||
+>>> +               type == HISI_PTT_PKT_TYPE_ATOM)) {
+>>> +        color_fprintf(stdout, PERF_COLOR_BLUE, " ST<7:0> %x\n",
+>>> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
+>>> +    } else if (type == HISI_PTT_PKT_TYPE_ATOM) {
+>>> +        color_fprintf(stdout, PERF_COLOR_BLUE, " Reserved %x\n",
 >>
->> It is multiple guests talking to the PSP with their own measurements
->> nonces => multiple vdevices => the HV will have to do some
->> locking. And if it does so, then it can lock itself out of
->> get_measurements if a guest request is in flight.
+>> Nit: For consistency with the other print in this function, would it be better to use "%s %x\n" here?
+>>
+>>> +                  FIELD_GET(HISI_PTT_HEAD1_AR_ST_7_0, dw));
+>>> +    } else {
+>>> +        color_fprintf(stdout, PERF_COLOR_BLUE,
+>>> +                  " Last DW BE %x First DW BE %x\n",
+>>
+>> Same nit as above. In general, the patch looks good to me, so
+>>
+>> Reviewed-by: Sizhe Liu <liusizhe5@huawei.com>
 > 
-> It is not multiple devices, nor is it locking "in flight" it is you
-> cannot disturb the VM's context from the host.
+> Please could you spin this as a proper patch ? Or, even resend the series with a similar fix folded ? I don't have the expertise in the
+> area and don't want to author something that I don't understand ;-)
 > 
-> The host cannot fetch measurements while a VM is running if that fetch
-> will cause the VM state to be mutated. Very simple statement.
+> Cheers
+> Suzuki
+>
 
-I get the statement. And the state is "digests". What I miss is how the host can mutate the state to corrupt the guest. I am missing some assumptions here or I badly misunderstand the specs.
+No problem, I am working on a new patch series.
 
-The SPDM Measurements are collected for a PF, not a VF/TDI. The PSP remembers the last measurements + digest per a PF, not a TDI. The nonce is a part of the SPDM measurements transcript.
-
-The guest's TIO_MSG_TDI_INFO goes via the host anyway, the host sees the guest's nonce. The host sees the nonce from the guest and figures out that it is not the nonce which it used for the last measurements fetch (for another guest or for itself) from the PF via the PSP. So the host fetches the measurements again, with the guest nonce, this operation updates the digests in the PSP and the TIO_MSG_TDI_INFO response.
-
-What do I miss?
-
+Sizhe
+  
 > 
-> Jason
-
--- 
-Alexey
+>>
+>> Regards,
+>> Sizhe
+>>
+>>> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_LAST_DW_BE, dw),
+>>> +                  FIELD_GET(HISI_PTT_HEAD1_AR64_FIRST_DW_BE, dw));
+>>> +    }
+>>>   }
+>>>
+>>>   static void hisi_ptt_print_head1_cfg_fields(uint32_t dw)
+>>> @@ -333,10 +339,7 @@ static void hisi_ptt_print_head1_fields_v1(struct hisi_ptt_pkt_buf *pkt_buf,
+>>>       case HISI_PTT_PKT_TYPE_DMWR:
+>>>       case HISI_PTT_PKT_TYPE_ATOM:
+>>>       case HISI_PTT_PKT_TYPE_IO:
+>>> -        if (pkt_buf->proto_len == HISI_PTT_4DW_HEADER_PROTO_LEN)
+>>> -            hisi_ptt_print_head1_ar64_fields(dw);
+>>> -        else
+>>> -            hisi_ptt_print_head1_ar32_fields(dw);
+>>> +        hisi_ptt_print_head1_addr_fields(pkt_buf, dw);
+>>>           break;
+>>>       case HISI_PTT_PKT_TYPE_CFG:
+>>>           hisi_ptt_print_head1_cfg_fields(dw);
+>>> diff --git a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+>>> index f17ee6b549ca..5a67975300b8 100644
+>>> --- a/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+>>> +++ b/tools/perf/util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.h
+>>> @@ -76,6 +76,7 @@
+>>>   #define HISI_PTT_HEAD1_AR64_TAG_7_0        GENMASK_U32(15, 8)
+>>>   #define HISI_PTT_HEAD1_AR64_LAST_DW_BE        GENMASK_U32(7, 4)
+>>>   #define HISI_PTT_HEAD1_AR64_FIRST_DW_BE        GENMASK_U32(3, 0)
+>>> +#define HISI_PTT_HEAD1_AR_ST_7_0            GENMASK_U32(7, 0)
+>>>   #define HISI_PTT_HEAD2_AR64_RSV2        BIT_U32(31)
+>>>   #define HISI_PTT_HEAD2_AR64_REQ_SEG        GENMASK_U32(30, 23)
+>>>   #define HISI_PTT_HEAD2_AR64_RSV1        BIT_U32(22)
+>>> @@ -239,6 +240,7 @@ struct hisi_ptt_pkt_buf {
+>>>       size_t len;
+>>>       enum hisi_ptt_pkt_type pkt_type;
+>>>       enum hisi_ptt_pkt_msg_type pkt_msg_type;
+>>> +    bool th;
+>>>       size_t proto_len;
+>>>       size_t pattern;
+>>>   };
+>>>
+>>> ---
+>>>
+>>>
+>>> Cheers
+>>> Suzuki
+>>
+> 
 
