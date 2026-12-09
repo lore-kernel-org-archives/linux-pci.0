@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806744;
-	b=M2kKl+0NGCRkItCv8dY0cs0wjZLb6kl9PDx4WnldtrcopS/vxOi0QiJoTpkSw7QEZ4Ju
-	 9y1z35YFvqB9i8uXOnJoPtkljZ7hSH30xY5AglyMOyVa3qK3lJpcFNrcZ697smq6ZCjVZ
-	 v5d5Lxpnwg1O5CKm1qnCbTnmUUV7CUapjF7fNKcvLYvEgttJfezykdtgdtPskJV1UIsKe
-	 TwuH9dU0UmGXDuB5b4xXsxTfUnD0MYpn4hahvA8NJLeRN17lUNYwDI95G6nyC9lx1pklh
-	 OnxbwXGP/Y8ZyygyUl9W/AkTvcadgDt0rgmmA372CRpEsttuzhIBHvAlqJ2H/K58kqA==
+	t=1796810065;
+	b=wcEBf1B1Xjl6ht13dVBYw7UzafzaGxObGo+YcI1xv5wDGshPBvKJO6+Nc1BESAUO2tqr
+	 d8MIbu5tGDONEWJu/KZw40T087X2qs+e9QR9EeWR0ANH2MucEXPWUgLS65qWT3fFwJyJw
+	 tstfktaWayhHo2eWVQ7vSl0ATq2L0FoSRPWCpjlFKjPZ6SPQWem3Y+JFLS0TDmxt352RY
+	 MawTFav0DfI+/vICV8lRj8agDCvr8VabisV+ZWDTwULLqW0p6LaeQoRnQgKg7WlTuiEMp
+	 N49PqzvaiI73UVPCy8+6gessgUSp9apA/kNoeelrsUnJmKSwfvijvXPDXuJBtg+FroA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806744;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UHyBcuMq49Cjlm+QAfVakvg/QZxKeHelXsY8N1KUx/g=;
-	b=0A9ML6h2LAU3/8OswkiyHXLO90xhPetYPbZnEEkclqGcJx/CvkJiM4LKENCVc++pGvVo
-	 qeJkH2shnBRr9XWPsMI1lpydKTDC1K4geidFd1MxRFdpQXFUr7dBcheAIMCNlzKtaDdfp
-	 IRhGwFu0gFYIbzot3cYljflo/HEm+nJwFmCXWhyo1enULQjkyoOJJuYRmIArn9Ewb1kJv
-	 wfP5Yh2CYwWmISPvD138g3qcKz6osI5gVzYdBoABhFUsGo/18KdFurDYrfo0cd3iZWGTF
-	 Sd6pbRFr5v4VRBpgxwUvMnU7ONctx/VsyzHT7yU/JveKhEqFRUCogijV4gPqtFuuW/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810065;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=MCpY95wnJiZIy5zKdFTmW3Mie+Eh7pmXuYkaPBT0t4Y=;
+	b=fPhPgHC7W6JdFxZouBeYGv9ZwALd2ffmj57PY1h18OtvmbpbHC4JXuLp6A34FyN9Cl0m
+	 l64zpTFOgHyklIgexLFN+H9rG1DPdaUzELQEiucAzIxIxTRmywjte90jzvZ84dkpnDQa5
+	 gBEZ7lxgERTB/krrTgIoOxoOxKhSV3OqN8OWwYt+OSDLChwV0j72k/RVY4Tq+aDKXUJZU
+	 0XqgZAxVkX/LoCJJRf5DFM0K9iPcB4UHx966GwhzjELgXhwfARVTFLoN1IaT8kke5Xu1G
+	 Vf04v/1A/BvcFNjgUnUVpXz/RZInR1TvXQMF5vo37jqYNKtat0+XLZZ5/LZF96PIW+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II39qQUK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=mslogicmx.net;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=KZY5Hh30;
+	arc=none smtp.remote-ip=54.240.8.62
+Received: from a8-62.smtp-out.amazonses.com (a8-62.smtp-out.amazonses.com [54.240.8.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56718606A31D
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 08:59:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B16606A31D
+	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 09:54:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B16606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II39qQUK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CADB41F0092B;
-	Wed,  9 Dec 2026 08:59:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796806743;
-	bh=UHyBcuMq49Cjlm+QAfVakvg/QZxKeHelXsY8N1KUx/g=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=II39qQUKkzpkNEo0X1iTC1KvTUOSpSKn9WFnkAZb1c8NmnMdJANf+pVc3J6xUm2Ci
-	 Xro5mXx8gbeaYTKPOg5C5PIS84cfGUaUZL5PBSsh5ZUz+L++2bXaPnbECsIxp4Tiok
-	 s34b/+hUGYxLHUFgzEtbfLnkkYZ0dOznEtkxmM9+mX6AwRVR1iytHUxrKl46gwpbFV
-	 V6tEhkbGWI66nI0X0yTV+0KQ1XDpBhw5XZSbysWax6xUpAWgWdL9LsP7qRS0gGnCSl
-	 aH7wjjpG8HbAJyfUW2hlBxww8nVD4Qj1oW369FSugjPk31Q7XFLBObAzLex7/UtsOs
-	 /bklAj6W9qCrg==
-Message-ID: <sashiko-outbox-258313@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI: keystone: Fix NULL deref in error IRQ handler
- during probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-pci@vger.kernel.org
-In-Reply-To: <6508F583-C160-4EC7-996A-F6CB0A36138B@stu.pku.edu.cn>
-References: <20261207193457.GA1350506@bhelgaas>
- <6508F583-C160-4EC7-996A-F6CB0A36138B@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=KZY5Hh30
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796810064;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=MCpY95wnJiZIy5zKdFTmW3Mie+Eh7pmXuYkaPBT0t4Y=;
+	b=KZY5Hh30cFXVJmcb0CGsCIzuUwxyw/rsDtkhZJu/Ekt8H5Ll5cBrcy2QrS4OFmkP
+	hh1D6FClKYVSCPBDF2VsZ1NbQNi9nUILQ6FNgr8g2LvDL/NlRuAR5cvSSEt4hEQKcK8
+	+teZLSmME3ZcldVUGc41hw3gSNOXY2NyIZ0K2+Vk=
+From: Customer Billing <support@mslogicmx.net>
+To: linux-pci@vger.kernel.org
+Subject: =?UTF-8?Q?About_your_AWS_account_(?=
+ =?UTF-8?Q?suspension_12_December)=E2=80=8B=E2=80=8B?=
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,59 +53,22 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 08:59:03 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010001a25a39c216-b495e96c-667c-4200-bf24-6ec2da010b38-000000@email.amazonses.com>
+Date: Wed, 9 Dec 2026 09:54:24 +0000
+Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
+X-SES-Outgoing: 2026.12.09-54.240.8.62
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI: keystone: error IRQ still registered before clocks in
-  ks_pcie_probe()
---
+Hello,
 
-commit 79760141ca9f45554697a3312befa0833fed4518
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+We need to let you know that your AWS account will be suspended on 12 Decem=
+ber 2026 because a recent payment did not go through.
 
-PCI: keystone: Fix NULL deref in error IRQ handler during probe
+Please sign in to your AWS console to settle the balance:
 
-This commit moves the ks_pcie->pci assignment ahead of devm_request_irq()
-in ks_pcie_probe() so ks_pcie_err_irq_handler() does not dereference a
-NULL pointer if a shared interrupt fires during probe.
+https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
+l.html?ref=3Dbilling&utm_medium=3Daccount-notice
 
-Link: https://lore.kernel.org/r/2294420F-67F0-421E-A24D-37076F25E66B@stu.pk=
-u.edu.cn
-
-> diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/cont=
-roller/dwc/pci-keystone.c
-> index ebf341b45cd62..f05632cd6d04d 100644
-> --- a/drivers/pci/controller/dwc/pci-keystone.c
-> +++ b/drivers/pci/controller/dwc/pci-keystone.c
-> @@ -1185,6 +1185,8 @@ static int ks_pcie_probe(struct platform_device *pd=
-ev)
->  	if (irq < 0)
->  		return irq;
-> =20
-> +	ks_pcie->pci =3D pci;
-> +
->  	ret =3D devm_request_irq(dev, irq, ks_pcie_err_irq_handler, IRQF_SHARED,
->  			       "ks-pcie-error-irq", ks_pcie);
->  	if (ret < 0) {
-
-[Severity: Medium]
-Does keeping devm_request_irq() before pm_runtime_get_sync() leave an
-unclocked MMIO access in ks_pcie_err_irq_handler()?
-
-Right after reading ks_pcie->pci->dev, ks_pcie_handle_error_irq() reads
-ERR_IRQ_STATUS via ks_pcie_app_readl().  On Keystone2, the PCIe PSC
-clock is only enabled later in pm_runtime_get_sync(), because
-pm_clk_acquire() only calls clk_prepare() and clk_psc_ops has no .prepare.
-
-If a shared interrupt arrives before pm_runtime_get_sync(), the handler
-reads clock-gated PCIe registers and risks an external data abort or bus
-hang.  The same happens on probe deferral under CONFIG_DEBUG_SHIRQ, when
-__free_irq() invokes the handler during devres cleanup.
-
-Moving devm_request_irq() after pm_runtime_get_sync() would fix both the
-NULL pointer dereference and the unclocked MMIO access.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6508F583-C160-4EC7-=
-996A-F6CB0A36138B@stu.pku.edu.cn?part=3D1
+Kind regards,
+Customer Billing Team=E2=80=8C=E2=80=8C
