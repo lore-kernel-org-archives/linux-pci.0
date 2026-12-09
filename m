@@ -1,32 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835900;
-	b=YS1n1fHWK384CcuQj1ws3AQKuwmjzCFbQ5sMU34bQifSqe9yW+UNiJY8IqWaUdlWlBjz
-	 hHVn7uTyNHQ5VN9ZsznGQYIOzBPCouk1HDzYmGn11+6Tx0B5fexcuyecaf1dc639+r+Qb
-	 Hd6wjh60Vm7a0hbzzm8XcRUXioGVm1gdah5mmRvh5tkFWr8UQT2qGVeKG5YKUgLHo7sv1
-	 lPNW7Ed7uAu16gvApL3aXWmiHJqL+zD+F1H9DzLTSQBx9+UzRF9qj/NvJYTRHJQ1SASJB
-	 uYupyQFV6hn3mtLyUCjHlF13VXRQjyr0zmDTLwyjxcYsCsGOmwbKHn61g3KT+hi/9UQ==
+	t=1796836435;
+	b=UDRHYIJxLF0m5PFVsAYWWVAXYxen/LwAPqPcrLTmWD3vYjSrLlagTSk+aT83c90pb5kZ
+	 VQ0Jbzk1ObkMX/mJHI1vvoafyl51jWGLoUmbIZUtPD1f3gvzvPcXNcj53Kg/2bk2dmyLU
+	 V5y49lA3hks0TtJ64UQAvVkJEYO/SOkgONBrxbk/5lsOTEZZPw7e3PmEU2rC6N8JXMbku
+	 kQVdghaKWteQ+IB6z59MWgPfSNuGEWA32LB2M7pKflmn7url6JKT0BFji8NRDxxbxLjHA
+	 sXYycpdMoTJ+l/3lW0vY+zq2i4UsRLISRIdqIwBP3W8fU7z9K22RppVhOx7uXR9Hfbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836435;
 	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
 	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=Gu1Q1hgTWkqawj6H+1tEeSohz76S9n0FI0mHsYtCm2g=;
-	b=hla+Dg/0auURnMtEq9QbiBFEZ14mwXxYS0j9J/KfsWBsK2h2e7Zxd8mfYjlJV7XD3eMP
-	 bmA9c38lD5sgZDpN5rnuCofLH9etICa6IY2E3OHdyXCR72CDEmO0ZJKg5ynn8Bizs5FFg
-	 m2dGzL6niCq8Jr7zxAIW+VrHlRUec3jwY+dmPnauovUcKFh7+6F2O9awYt+SYC2vC1MKo
-	 cLS9JnpeHLFW7IQJelIGnGxmPUkyaIJ2ZmZq3iI0CLWdiIa/5U8jGFEp4OAhFux9fmxnB
-	 XtMsJQg0EeJbBcdIAoDWqSJe8L73w5c0lBC+ojh7b0YIJI6SumZc3T10JwNfnUgaKJg==
+	bh=SnYOx/1dDna+5EVCMtg8ina+se242zLk3JpU/XAwmzg=;
+	b=iaqGcNo0PIYByfUHZPfO9GAqNbKtX4tKY5H+PNChQMIzkGLASAXizRZsgWLZeEWMAooe
+	 /img99awOwq/WnQVBL0rYLS5Ea0TIhuIsxv6GGgmRfQaWxeGyjysBw+P8t+tsWyk2N8LA
+	 C461E2hdsovUiUFCcR/VYuBiPnvWehJq6/zjz0EvYMgcOtr88npBrrntY7zDFRgyeu5fD
+	 hpKYqyHBzVxF1W3HeappxghAUMYVGFNnm9I4r9s4SqPC5eOoA6PV0axp5++rNJQr/irLy
+	 gjsZeJLlDeGAS2gNNoo71OlzdKD5CnmYZ+kJ2EvTTivswjh2xbvT18y7doyiByWBMBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20B1606A32D
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 17:05:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DAF1F00936;
-	Wed,  9 Dec 2026 17:04:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23130606A31D;
+	Wed,  9 Dec 2026 17:13:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEF221F00936;
+	Wed,  9 Dec 2026 17:13:53 +0000 (UTC)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -38,48 +38,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: apple: Fix device node leak in apple_msi_init()
+Subject: Re: [PATCH v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
+ nwl_pcie_probe()
 From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Yuwei Chen <2522445001@qq.com>
-Cc: Marc Zyngier <maz@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- linux-pci@vger.kernel.org
-In-Reply-To: <tencent_516AA3AC2858D46B6E2B25A966A39463BB09@qq.com>
-References: <tencent_516AA3AC2858D46B6E2B25A966A39463BB09@qq.com>
-Date: Wed, 09 Dec 2026 22:34:55 +0530
-Message-Id: <179683589510.82809.9191280909514036646.b4-reply@b4>
+To: sashiko-reviews@lists.linux.dev
+Cc: Markus Elfring <Markus.Elfring@web.de>, linux-pci@vger.kernel.org
+In-Reply-To: <sashiko-outbox-249989@kernel.org>
+References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+ <sashiko-outbox-249989@kernel.org>
+Date: Wed, 09 Dec 2026 22:43:49 +0530
+Message-Id: <179683642954.82809.15500767727734023391.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=743;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=436;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=+PQdNHTkvuLnQ53tBi2qoje1m7RFAZ8GkPSjINooo7s=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYo5b3Ey17VFEbg/GWMfwWhyfP0YoOMoOGROo
- wUJQwrLkDGJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmKOQAKCRBVnxHm/pHO
- 9U9CB/sGm1eLpRv7merZKsHjdi2bu844shk7aSFS4zmHCngCKTjAKCD2PHTPonWeOP8+Rx1go+I
- akbvqbZA7caOjCd9HtVQYtC6LfyR3U0vjB/ibRHb07rM+XS7QtUzKamVAkiq9D8CkrWmBjNVovd
- gNzO5/7hnKm0iDCWdLGTWJG28cnWzjwb9zT1g4zkNJRNQkFfGy3EWhA26M6xpDW+XTYluhwP1wr
- 8O2PNWdKERsoPkXqJ0jFKD7WWm1xnpjOziydUKUcOFz5G5CEh37RIqd3ekzTJDS0Wc/6sOYSyio
- uKczklOnLtVs0G3786WryDfUlJgxt2uUs1PceUwY4hD5mX/T
+ bh=Tlh2NVXw/JJHDTfnrJ+Ov/x3AZjH2tp44aruulKOOQQ=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYxQdYMLpEdenjNRnu/+y0UwgN90tc31GRXHs
+ TXLf27u1T6JATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmMUAAKCRBVnxHm/pHO
+ 9XtMB/9VrIDCK6XdJ6G1hVUbo7s0P9pYMvYAxtKgga+scSM69NK7SGq8s0jc+qE8EoIEpPemVK6
+ ZwPxlL0amgRsZkuJOH6kJ1xlts6sa5LeOeBNVySxnkCG6IxQm5kaG98ei33d3CpNn1e5BBkeW7S
+ pptuM37vfJIXRe9cW4IczTr4zazCuSkEsc+92dOvZSaOo+8FB3b/GZ1Cqb9A2Wav24W2pZyyP8b
+ ih62QuQo2kSoIffDqhXpCcUmXYvUgVfPxMtrOczadQnReXwXGTmaNm5eg/0lZ7aRJxJK8/qXZfD
+ w7POnZcZyFnCYbsORwT/YtlSpk2x2xieJECeFSZhAqhr4GgT
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-12-03 12:20 +0800, Yuwei Chen wrote:
-> apple_msi_init() takes a reference on the parent interrupt controller
-> node with of_parse_phandle_with_args().  of_phandle_args_to_fwspec()
-> only copies the node pointer into pcie->fwspec, it does not take
-> another reference, and nothing in the driver drops the one returned by
-> the parse.  That reference is also still held on the error return that
-> follows the "msi-ranges" parse.
-> 
-> Drop it once the fwspec has been filled, and on that earlier error
-> return.
-> 
-> Fixes: 476c41ed4597 ("PCI: apple: Implement MSI support")
-> Cc: stable@vger.kernel.org
+On 2026-12-04 14:37 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] PCI: xilinx-nwl: commit message lacks rationale and prose
+>   formatting
+> - [Low] PCI: xilinx-nwl: unused clk field retained in struct nwl_pcie
+> - [Low] PCI: xilinx-nwl: dropped error log on clock failure in
+>   nwl_pcie_probe()
 
-Not needed.
-
-> Signed-off-by: Yuwei Chen <2522445001@qq.com>
-
-Please take a look at the Sashiko report.
+All are valid comments.
 
 - Mani
 
