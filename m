@@ -1,132 +1,32 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829899;
-	b=FatEKyxi0wAwepqbMK/fpcVt51JA4HCbQBkgduN9QK9Jx9CrMk87It9pmzrXh15XZeME
-	 x7nHh0xsaw46W12kgi1h8t4CfFT/0eFYBk1ouepahxUQ0V1ilgnw68snjS7A5qcs5FsoX
-	 FSeMgtrp8Z1NwzA3rlFtqxorks5y1X0SaflBNeK5RKhDurgy2vuI6d8tU8/T8rFqRhh6/
-	 TAJeKz2QIiLh4kc80LisJSPL2R4b03pVAGfLH5SdZDIfw+v8SkiTFk6ER7CTlfdZchzF1
-	 ZLqdsxLWNj1Jjq8MMikKHZe4QqbzLTxYbrq1ZAQnDdsiEVPsF56M1uxTXTe4lUP6hVQ==
+	t=1796829905;
+	b=s0QR7xTlua66p0ocHDub9h0pL/Aj9hcgLWEf96rwHApG4I1k+j7kwxoSKzXmtlQclXsA
+	 8zrUeNvVIUStkFz3iAwwuQ65QTc+xYGQxbUCEiAGmBAqnRSfFHCIXjG+0gFToVm9t51/B
+	 IR3wBh2iLMMox8SRmK+0/e/VHL3oclfey5zJ6fBijrOmXcshe9sPHG1S1aEmkZAhXjj0k
+	 JvAA7JR5mpgRu+7r/wQSbQnPx6EDIPaU7Y3pce0SiWZ9CZryTP+JDCdHTSg09FCXB7k5J
+	 Kve+WqucdvwHX9pOitwKqQgnya3wfSYS/J1/ZxqdIA1dy4CaSnh+rVyvD3fkQ2cigVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829899;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-	b=WO+yIqyccJYrcTLoJw/MWLvztHuSShBexpsGsY9Ofm6xB9mR2K/VdwHs/VqdQliLSkTG
-	 kTNrzeLMgNjn0tbb5gwb9kMHBP3zISy4IIZgMF2um20FRpIitMy2gMb4zdj/bQd+Zh7uI
-	 cNBahaJUoK/2Jq+yogxeiinNQ7JOhu3ORr0d/2fGNFH0iZrVHNta0oUHTe7FQalBISllO
-	 6OnYbS4G8hhTQ6R169st2gWwkI8lzKCg9vFJrHfA42WP+J8anfv8UYScdv9VbDLlRq2Nn
-	 P7+VqH47OwLj8f+ZmpQDVf1j7v7VmSR43XrFpVcMZ1wv1HdKH2PRgnZxPf1QjBA/MIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829905;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=2mG/AP4BTkGLJJ7pZH2qzNphHPddnWceOayMoylVJ3o=;
+	b=RsPhmGKat7d9HV83h6rm43/9o+2ssraPHiRwlGOWmo+r03FzTkJE9Baoo2n3a694+I2D
+	 1VBgwTsWVlJp0TAYnB8tBMdEXgyEvT19uwWMWqgyIgGDjYGN2Ytnk+UN6LehnDK8Ne3AD
+	 3WP5wva/IVxXNCWuRF6v4UrmVMaQTXCeFyRue60fHLyPk56QWivjgIjROtjXKNxgId7Bl
+	 LxTf4/YucQ6qWYG8m2TeWH6w6J7S6+U6TBRzKBhz3Yfr96RaKqLha8oHSIEMmmadyrr5w
+	 o10nb0bKesL7z4lAblhc7UTXLZ8ae/vxdqu4vg743QYhOHITuqMQyPqR5JRCDmgA++A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=d36FMA4C;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8C5606A6B6
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 15:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C8C5606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=d36FMA4C
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94961ed97bcso130454985a.1
-        for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 07:24:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796829898; x=1797434698; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-        b=d36FMA4CYx6vPiFHgtjYPXZgYtb8C2UMPvJnS2l1zI15A8JqHb1OJvRKaebEKP8mm/
-         A2+psixNaetvxiHd0a5PIqNA64LZNH0cwjr2Avep3Q+M9XW+5oi6T+Rfw+ZaRJlh+CXK
-         L/cmj6UwjvjdYcDl0oCJvuUqUtfxeIAXutCEX6VxVFgESPE1EbXKh7nRPVQJnSlV+ezR
-         V9eljM7Q1pjQ3U4G3nW0W8GNkxj/FZbFk+E6b6UuwV76siApRjFZk6a9qhnpAhnnAFat
-         fvbh+uxhte2ZwGlBK4layEzvFJjJ24UW5+JYnFYzGF5vjddJ7tjFdf2rAEm0BhXrlp31
-         QHvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796829898; x=1797434698;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-        b=cbIu26EOOxEU9Zez14lulnClsiJiGU+sgEE+fKxldr5TqAcy2LD2heDOCfl/XriMpn
-         ox78wdst68YJzs8fUvh7IXIO3wSUk9ys6st6T382YzHuzeCGioC0kaVjf+1xEIKjUxEl
-         aVJlUiUET/9W0Nc3pbbMsFQNYBCXAxKGT6gRaCl9nSFagiFP0H4aG0mP2Q5w10aelizE
-         BNVIvf18UIHltslizqk+RL2wQlqr5adQnngbvsuNNeCPiLlCW8yemj/dPHRXZ14CMltg
-         jvkq4pVjmlzQtz1R1NxOND5MBVaC3BP403kebkbtow/RfmbFR30Bu8eCipenMO45+E5a
-         cE8A==
-X-Forwarded-Encrypted: i=1; AL+hErFhYg/RYYRPshBLY9vQshdxS4qvlhRHS3elxVR56iDDCLSVt+4luTBbwQJc0m+aED2ndvyK/51tIIw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ul09HnoKbhcCnkyq7xxIlCj2guz4DYdJ43LplQKe4GE9vbOOB
-	g5/Sq7yPaUrPI0WA8Kf7kD9A/RKf3iwZwsUOeQihciTO5sKJAzJnSZv/oIXxYr8UiAw=
-X-Gm-Gg: AZFdTZe6afh9Zsdq3oLcXRTez7Z7Ka9hZbR7XdLTkDBLWtbo76egNsjNVM/jnPVu9Xc
-	DacgN+xgqh3Ywf2ruEdG0qtcu8VvbikmnkBtWZN4xN54/qROT8TNoCvECMIof8bCDx/w9BszOXw
-	oR3Ui68S0fzN9ugyFDUNFeIgjb8z4jLbiNqbHlVt1G1LXzU7695yhJVe4XQh9C/Vw9o5SdEFoDK
-	zyzxoYfrqHbAQesOGE6oGMlZlE6WjJqju9aKQdArQOewZhd5BKl1vI9PEaFrpsl5QSF4P4bYJHM
-	cDV7Nou4l24NuYmPfrQ5GVqSHTy9wzFrVayS3PP7mwkZcQTW3hzq0Q5klUTJpEX4vCACZx084D+
-	0xjbuWS7yxbAUDTyl4h3Vx7xg59tlCDnvM/zeJ61QYjV5IjBC+tPzFx8ZWjoGEbxoBu33e9RRJ6
-	blm441H+0i3tTrhKTXiogKiV/piqT1HVlJhi0ecuf8HIHJsYdqUB6717YXFXo4OXRTWvvNdELRU
-	lYD2cPQNZ8Bb+U4FwVF+v1Fqr5cpaPfPNG0eT4d5E9ZGjVBtyzCzvunM77IUmoG0PoKFwyg0WZX
-	5OsFGh4k2ta6RbmXO9MSNg0y7DOWI7Dv8HksS78J8mC8/Ez/y/gdLaBUqoyOYNNffxyjxYykN2X
-	DZmXgVcuL
-X-Received: by 2002:a05:620a:29cf:b0:94a:889:5a33 with SMTP id af79cd13be357-94ac2d3e5a0mr563016385a.30.1796829898111;
-        Wed, 09 Dec 2026 07:24:58 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44773a5sm200873285a.40.2026.12.09.07.24.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:24:57 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xbJXN-00000007B3C-02dA;
-	Wed, 09 Dec 2026 11:24:57 -0400
-Date: Wed, 9 Dec 2026 11:24:56 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Jacob Pan <jacob.pan@linux.microsoft.com>,
-	"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Message-ID: <20261209152456.GF1074888@ziepe.ca>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-15-aneesh.kumar@kernel.org>
- <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261203155422.GE1074888@ziepe.ca>
- <CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261204162855.00002cfc@linux.microsoft.com>
- <CO1PR11MB4835C3DEAC79712FD58A09958C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DA3606A69F;
+	Wed,  9 Dec 2026 15:25:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED821F0092B;
+	Wed,  9 Dec 2026 15:25:00 +0000 (UTC)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -136,42 +36,97 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB4835C3DEAC79712FD58A09958C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] PCI: rockchip-host: Support hibernation with endpoints
+ in D0
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Igor Velkov <iav@iav.lv>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+ Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Rob Herring <robh@kernel.org>
+In-Reply-To: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv>
+References: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv>
+Date: Wed, 09 Dec 2026 20:54:56 +0530
+Message-Id: <179682989692.82809.2778435780763816617.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2408;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=HZJR0zXJ0YP5OxUcNGLlt2qS7057rDFB2Cueq1FJrfg=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGXLL3sInnTMaI8jOW9sE9eIYJqWXL6epmyk2j
+ yfBaJs1SpSJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlyywAKCRBVnxHm/pHO
+ 9U/DB/9ZG2dgicZzEiCEKkdhFjdyKM64mGfI7d0jjc0HUQnYOAskCKBklnFEQJeDamez9TAfuEp
+ 5dD301RiXoUtd+SCv72IaodfsYZ8Ctif2/79dJ09vEN1zlOGSPupO4l0RT5CX7Vt7r9nsLCC3cw
+ mw2P3wHhjs2hMogpDugOcpsR45tL5lkW3GhK3bUUbMLCtOCfJv8YGNRpJfa614AfmUqPM0GGZSa
+ lQz6XN3b6kVo6xH88Dj86vaMMupYXjDgj9ZufR54crO1aJkgPANLnF0+tOB3/gZQ8NU4OieBvSF
+ jbIymMMq2QqFb7eltyS0DEfnAcr6xXq2qqWV+BdiUwnQgAiz
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On Mon, Dec 07, 2026 at 05:49:14AM +0000, Tian, Kevin wrote:
-> > I think mshv/pkvm use case of viommu may present a subtle exception
-> > here.
-> > 
-> > In case of attaching device to a VM with hypervisor owned S2, it is mshv
-> > or pkvm that owns the pIOMMU, so host IOMMUFD has no visibility into the
-> > mapping of 1:1 mapping. As we discussed earlier [1], we could fish the
-> > viommu ops from partition vm file. viommu is per VM[2]. So in this case,
-> > the iommu_dev is synthetic, does not represent a physical slice of the
-> > hw iommu.
-> > 
-> > I think this restriction "device->iommu_dev == viommu->iommu_dev" still
-> > works for mshv but just wanted to see if there are things I missed.
+On 2026-11-19 01:12 +0000, Igor Velkov wrote:
+
+Shouldn't the subject say 'Fix hibernation'?
+
+> The driver runs its suspend callback on every system sleep transition,
+> including hibernation freeze and the quiesce step of the kernel that
+> loads the image. The PCI core leaves the endpoints in D0 there, the
+> link does not enter L2 after PME_Turn_Off, and hibernation aborts:
 > 
-> yeah mshv could still fake a per-vm iommu_dev to ease it. I guess having
-> a valid iommu_dev pointer may be helpful in other cases, but no concrete
-> example now...
+>   rockchip-pcie f8000000.pcie: PCIe link enter L2 timeout!
+>   rockchip-pcie f8000000.pcie: PM: failed to freeze noirq: error -110
+> 
 
-There is HW where mshv cannot hide the per-iommu differences. Unless
-you fully give up on guest command queue.
+The driver should use pci_host_common_d3cold_possible() to check if D3Cold is
+allowed for the hierarchy and then only broadcast PME_Turn_Off in
+suspend_noirq(). This will avoid the freeze failure.
 
-So you need *some* way to create viommu objects linked to specific HW
-resources that encompass specific sets of struct devices.
+> Keep the link up across freeze and thaw. On restore, power the port
+> down and bring it up as on resume, because the kernel that loaded the
+> image may have left it in any state. The port may already be down if
+> poweroff_noirq ran, so track that state.
+> 
+> Signed-off-by: Igor Velkov <iav@iav.lv>
 
-And userspace has to discover this so it can create the right
-groupings.
+Fixes tag?
 
-You are probably right that a fake iommu driver per grouping is the
-right way forward for a future mshv.
+> ---
+> Tested on v7.4-rc3 with this patch, ROCK Pi 4A with a WD SN770 NVMe:
+> 5 of 5 hibernation cycles restored, the NVMe readable after each.
+> ---
+>  drivers/pci/controller/pcie-rockchip-host.c | 33 +++++++++++++++++++++++++++--
+>  drivers/pci/controller/pcie-rockchip.h      |  1 +
+>  2 files changed, 32 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
+> index 1e1556e436b8..df4b9b3ec031 100644
+> --- a/drivers/pci/controller/pcie-rockchip-host.c
+> +++ b/drivers/pci/controller/pcie-rockchip-host.c
 
-TSM has the same general issue, but it should be able to use the
-physical iommu as guidance for the grouping, and userspace already has
-visibility into this.
+[...]
 
-Jason
+> +/*
+> + * Freeze leaves the endpoints in D0 and the link does not reach L2 then,
+> + * so keep the link up across freeze and thaw; restore re-inits the port.
+> + */
+
+This can be dropped.
+
+>  static const struct dev_pm_ops rockchip_pcie_pm_ops = {
+> -	NOIRQ_SYSTEM_SLEEP_PM_OPS(rockchip_pcie_suspend_noirq,
+> -				  rockchip_pcie_resume_noirq)
+> +	.suspend_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
+> +	.resume_noirq = pm_sleep_ptr(rockchip_pcie_resume_noirq),
+> +	.poweroff_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
+> +	.restore_noirq = pm_sleep_ptr(rockchip_pcie_restore_noirq),
+
+With the above mentioned check, you can keep NOIRQ_SYSTEM_SLEEP_PM_OPS() and
+just override .restore_noirq().
+
+- Mani
+
+
