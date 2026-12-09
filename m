@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819929;
-	b=4PBbofl4J0Z6mjCvMuGqsX4HOcwgQwxtmWm+FQsRSYqFdbFUxCE94PTJpqxmpcB+Fork
-	 gX3cCaj/LWdUEMKnEjbOkoZGWMY5pteQmgcmMgZ3crAMyGr0xTLJ/u/Jk7nWYj+pSnurO
-	 L4P0rlcGBGJTOCaVlmrIZ0X+fo8JYOF4OQTg5vKcOAAQhioZIF9s1AVO765F4m0DhTG7i
-	 oFR7CnNLbM7c+4zGORsinxruyUWqTkIfHjQ9W9nDmeeIvzqQ52XWk/jcNSQJF8XT0SVRf
-	 HsKHAYXIZkvOIE4VMJrrS/dFkrmwdAXQeYCJu91SvmKyVFIbj2IdDpjIwXG7fKpVt0A==
+	t=1796819941;
+	b=Pcvo4QA2jALurnVcExyw4VDWnEgJ7HNnkwuoCwIHu7sCx92O22sAUJzjINVu1TtRmSUE
+	 Pyl91DFjnQhDInR8F2JGC9Bq/IYtd323m2Sx0H5g9CbNyTJmTe9HZRHuK4iZ1xLSr9yjb
+	 ZuZlWbnl9fRJsjfF69sqc0xFKdZHZUO2DuaTH1Q7QMBRg3fdbrSBKD6LhLsf4jtXeL2pT
+	 wL4t3KtZMDy6Rtne2gNAqY1f4pZvStPd2Bw3z+sQH51075b2CByNVaFFYNB4lREJvc+NU
+	 xUPdCKJ0wyq4q7+nwRjJrj1FqEqhjrWOkm8kyX63Xvy5YGkrQ9B/+/jWN+13M0iUKCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819941;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=n8pzPsppcisDp0WsJUqgbQVyHJWdeQtH0T4b/czjVKs=;
-	b=tVl/m8pd5XJCgosZ6TzC4iTZyc5lhbf6+yPmGh2L6XxCmFOFvq6XOU9oZ77mNtcKc0ta
-	 TZwZHV05Go/OdU6xKdtcCpXzQ2qfssQg+oLYb+mrgyv+aelCf03BrxVYsrmkBScruKMby
-	 GeyX6vkRaNinoWKdJTfWxc6yZPYJO4UmHA6n+fdfwrPOtzeTa4hSbOIbn6+NhADF90Q+M
-	 wMt3uriggJJUWPD5sQONnyBTriBWiohzavZDCusLe4KrEYCNRX1pvXrhiPpd18Fn+VgzT
-	 vAMsqNnGjJYrMQpSxWKlZXEjXzD7ut0ZVk1pRhvGtKBTZHrhjRsFQqbIbJzlp4p7Kxg==
+	bh=wATbyDQrcO8RzKtffnQXQBHWIMiLghyv8BTcMUngp1w=;
+	b=akl5yHSA9/o/Ku6tZ/FFL4SAvRGPAbsDnzpaS66R4iccaxze7YZcCTrf22nm9xurCDzb
+	 1/8lK/7HR7mwl1mUuIRoyoW+DSkJ+7daQ9yoNUbwiqpyY7SlM9u8DqTiH+W0ffR9d9qOz
+	 f56rA45jIBJ5AHy0LWph8/TLFFYpeB2xtS2BUtElrQM4HrYKyXwemTJMLsaJWjKzWXovk
+	 7NdnkvHX3bcXa230wezHDHaFnysl7X/5iJz5OYqUQI3L2kxsKtqrw2Fg1ja/70UJ9O2uY
+	 1nEfM7pWUXwEUvPmrB25mTcmWcCpasI1YSRcUfT/1tAjUMC/jAkl6qs70VZ7mMp9Xyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SBe9e8/5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8IxqkUF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0E2606A31D;
-	Wed,  9 Dec 2026 12:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389EF606A32D;
+	Wed,  9 Dec 2026 12:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBe9e8/5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9343E1F00936;
-	Wed,  9 Dec 2026 12:38:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8IxqkUF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CDCD1F0092B;
+	Wed,  9 Dec 2026 12:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819929;
-	bh=n8pzPsppcisDp0WsJUqgbQVyHJWdeQtH0T4b/czjVKs=;
+	s=k20260515; t=1796819940;
+	bh=wATbyDQrcO8RzKtffnQXQBHWIMiLghyv8BTcMUngp1w=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=SBe9e8/5xSnfSgPKG+PY08ybtvzlUfLPWE2HLpLOS/Q7fL/LYukcqtoUV7XVC9hn5
-	 dYDY/SnhiNAtpDH80f3KXussM8BmtnZffHNCzbMMXLOo1T/IpEWM+XV3qpU0IM+nvm
-	 DnbFMZvlAMB+X4WL8ZD+bmFiwFk5+0gRvR1dsE0Q38H6uQKnIyPmJdzmpikm11KZdY
-	 Xo728B50/biQv82XCyEqsqiqwf0yMZpQbEXrS0MEOpe4fHdPvjoooZfRPrzY1vGPiK
-	 4NaWdqIAczIlq3ofIexLQx9eMtpPREytxKWhgvTJ56XQaiwFNdhg2yudwq3yH3/Rh8
-	 SWKXe5tT83R3Q==
+	b=n8IxqkUFgI9thr7Z6K7NgXT0wac+fg5sX1mFV3s7K7zD4A4tzxWKLN50i3OArAHDM
+	 55h7og8TRC5xpNxUbOHo2vkXc+uKuDDFUGinxm2k5bp4N9MTy0faBT9P/QoSn8dndl
+	 CJ7F94v30dNDGSAIsNVoDz0YIMciJXMfp7mSsL6rUiR7gFecNzzwY3vUxaf2g5p1xi
+	 VoaAFkor1ZtTOOJ6Zgytr9x2/0Oe6aL1fcjpwg3YFA0+thErcZPWkOeIyt+XtL0wcj
+	 fM1CILCXkxie548mPKjNk0+J3bAMjx0yO5iiaGjQipAL6JR7AJXNa2DmW+UHlnVguz
+	 J1dwo0lhriP8g==
 From: Manivannan Sadhasivam <mani@kernel.org>
 To: Bjorn Helgaas <bhelgaas@google.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>
-Cc: linux-pci@vger.kernel.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, linux-rockchip@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
-References: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-Message-Id: <179681992606.611958.15987397570051520202.b4-ty@b4>
-Date: Wed, 09 Dec 2026 18:08:46 +0530
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
+Cc: Siddharth Vadapalli <s-vadapalli@ti.com>, linux-omap@vger.kernel.org, 
+ linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261110070944.996-1-zhaofeng2@cmss.chinamobile.com>
+References: <20261110070944.996-1-zhaofeng2@cmss.chinamobile.com>
+Subject: Re: [PATCH 0/2] PCI: j721e: fix OF node reference leaks
+Message-Id: <179681993796.612011.3175403820565739935.b4-ty@b4>
+Date: Wed, 09 Dec 2026 18:08:57 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -65,22 +65,22 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Wed, 11 Nov 2026 12:18:21 +0800, Shawn Lin wrote:
-> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
-> callback but ignores its result, so a platform that fails to send
-> PME_Turn_Off still has the link brought down as if the handshake had
-> completed.
-> 
-> Turn the callback into an int returning function and propagate its
-> error from dw_pcie_suspend_noirq(), matching how the generic
-> dw_pcie_pme_turn_off() path is already handled.
+On Tue, 10 Nov 2026 15:09:41 +0800, zhaofeng2 wrote:
+> j721e_pcie_ctrl_init() and j721e_enable_acspcie_refclk() resolve
+> syscon phandles with of_parse_phandle_with_fixed_args(), which takes
+> a reference on the resolved device node.  Neither of them drops it,
+> so the referenced device node is leaked at probe; and since
+> j721e_pcie_resume_noirq() re-invokes j721e_pcie_ctrl_init() on every
+> resume, the leaks repeat on each suspend/resume cycle.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: dwc: Check the pme_turn_off callback return value
-      commit: e0d1e235988722c8293c249eec800df5b23d803b
+[1/2] PCI: j721e: Fix OF node reference leak in j721e_pcie_ctrl_init()
+      commit: 52aea5b45089feb62135665fb6c09e5db45013ac
+[2/2] PCI: j721e: Fix OF node reference leak in j721e_enable_acspcie_refclk()
+      commit: 52aea5b45089feb62135665fb6c09e5db45013ac
 
 Best regards,
 -- 
