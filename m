@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829650;
-	b=HPuoFUqgBkVdpDHbkNA2C7IYvehcyGh53qXvjIa+NqJLLI14waLIXNEYnNrwT35vSHsY
-	 UimNDWZuKIkTim3CNpkkders8uOj+VPZsXYd0pU3GUASS/zPoELs+qfswSwYGs1o0iRT2
-	 /yXeeBudMYujUHoNKCga66ZBL3Oc9LSxkPe3QGULZB45wkQruQbBYQ/D0LNMIrYv3XYdE
-	 zaxFhLtREHRoju/+5fdciSf531/tLDD4T0DCzOz6+4xzgtS3VM4Ay0OFE+faS+Gw/fRfW
-	 0TMJNvayY8r9iC7n3bo21nJZy5lBAbQcJkUo2kD5ehxF3PAXy5BwJic9E2MnQ+pNL2g==
+	t=1796829660;
+	b=Nz6DRuMFUt+wMGejAbpYXdrYsc9BZKSJE9hosXpigWEm0weK656oQrbIfIEf85KC89lP
+	 w3n6e78ND0Gs8RYFj7CiFyA1vIVf+Efp5OwnxSekCLQOWYBcllohs3PeIzXZ1nWrwuJfB
+	 2VZgffCWIYGdh3bjx/jdnv63DtMN6SG85gN+ZMe6F7YNXxN5K9iK7cSmC7uC/f49x+wxZ
+	 pNMl8p5g3zwy0oaF01fOfuj400q2KMpSesbPJqy8/gYuQMi3STze7iJB09zfZNb3OVgMQ
+	 g/UJd7WLTJ708i4klgC3Xaq18Wf7gxCLKo4kWDScMTu4F5lYOKJFSnekRpT839fzblA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829660;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=7otzRCoNKdrnB+HC1OyNLvtf5l/KdD5RHQXeb1fcwts=;
-	b=X09Iv5BvFkqXMECDlhcpU371obDoWgVh/9/bpc2SLU1yvb7ohKc6sq/cephXak8OkVDH
-	 Gz4UqKB7GC1BtS5l/icqGeTAcjZCp4Axq86RHuQ1cuHgjmLPAfOipgr9G7/aXX2N40KKJ
-	 MCHtyIUI5vXTKqnqvvCNm/l5RnIfo4pGEwy6rwN8FoB7CAr3EfmnpqgUQHGFZJdGBYH4C
-	 subt/po4MTwRo5OGGiE+OSXNR7ApUSwHcgNUINvhTVd9XLdkDRoWV8FvwuG5u6DN41VIa
-	 E3bwiRpbx9/OCrCGcutwHHcxTf1mELG6CK1QX72IG+CjYrRVST2FRPfIKI7TDBwZeoQ==
+	bh=kvDAXYepi/5gpAvno5U7vR7mNjHBH+17dO2CSL0yaBg=;
+	b=3e17U6xB3GjfykJ4McMfRdLSZzoajzvp8GIDAgqPjkEQHzU4dQcHIzJ1XC3GwNUK8Gee
+	 VRUXkXevkgdlWcEkEe+AqTf0ks/uXgYQjp7pW+qMjeb2wnV3jaLxMUIxcB/4MOpB7Bj9J
+	 mQeKvcDJwTb6G+AcsUuv6jbpIJ6xUyfBj8gVBpjq+VdWPW9Yx0/S2Nki7tK1+g9YXLjGG
+	 2Wc6v6hiwbXYwvlazjy/eXHk86DVFw9FeCEqZFCIGYk8Pq5efMXHpDX2w29a8WvjNuk7g
+	 3xVnOkNe6xfZuU5x3/W95kzz3M17AtOBYnjhNiu3i93lJWfbEs70x1aqkDA6WrrkPSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdY83edL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9j4Xe7V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3B3606A32D;
-	Wed,  9 Dec 2026 15:20:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CB7606A31D;
+	Wed,  9 Dec 2026 15:21:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdY83edL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B3741F0092B;
-	Wed,  9 Dec 2026 15:20:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9j4Xe7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C5A1F0092B;
+	Wed,  9 Dec 2026 15:20:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829649;
-	bh=7otzRCoNKdrnB+HC1OyNLvtf5l/KdD5RHQXeb1fcwts=;
+	s=k20260515; t=1796829660;
+	bh=kvDAXYepi/5gpAvno5U7vR7mNjHBH+17dO2CSL0yaBg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=IdY83edLCnw41XOihsNoK5F508qGDF1SCA5eNCjbarG+RDx8vqC0DtWz8c83FGI4P
-	 iXlwDBIVY92vpvrwctJ/xDqWqYufP8QapjD4OsPaQWLz1hFjk1aSd0e/y1CyLG53xL
-	 90032C7kjY4IPxDgzVTXnhzLakI6R8p+glJRcBOBMgqN6i+k1JYO2riHviq5rIqRGI
-	 MbY5JYc9TXOSX2awuUSvrkRmxDfypRUAXvCCCmzKvC01mIH8PDJXd2SEgDWhrUqhiO
-	 DHFT3s09pOGLiOpl1MmZtTWHEq+/sWM1+0rYfppXRfzErdmZH92nNZCPJ2aigNVHJV
-	 +dJHfq1pOICSA==
+	b=J9j4Xe7VRO8TphnQ5H9qEKDYriEr8gDqqAmmuxQQsUYkNGaB8JGHGwwLt9von+2Ks
+	 +g3dBcqgfHZ1XkS1kqQx1vFYCwaOzprmtCsXBBFtuJpFOwUM0qz9IpAr7/omT3phhe
+	 09bj/LADt1lpO8OpGO5aRjHdZ07wvO0TV0RdHZxhC96HATeDELcvNPI9hrAVulFeen
+	 8dpu2JRwD0J9NzTl0l78JiJPZiFuChJ5CkX/ideZT9NHlgbwyGzinDlj8d0J2SHzX9
+	 QxLx5/OcWmrEipxYKxktjLrFLUe1s7chfJnyu9H263mrY4LDxJwBkUPyhyeqgxvuFZ
+	 bc9Eb4u8bNKdg==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
- Hongyan Xu <getshell@seu.edu.cn>
-Cc: Marc Zyngier <maz@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=E9=91=B9=E5=8D=BBki?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <179474326811.103840.15695658964160156282@seu.edu.cn>
-References: <179474326811.103840.15695658964160156282@seu.edu.cn>
-Subject: Re: [PATCH v2] PCI: apple: Prevent module unloading without IRQ
- teardown
-Message-Id: <179682964573.650866.18009482246295701519.b4-ty@b4>
-Date: Wed, 09 Dec 2026 20:50:45 +0530
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>
+Cc: Rob Herring <robh@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Alex Elder <elder@riscstar.com>, 
+ Encrow Thorne <encrow.thorne@linux.spacemit.com>, 
+ Aurelien Jarno <aurelien@aurel32.net>, linux-pci@vger.kernel.org, 
+ spacemit@lists.linux.dev, linux-riscv@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261117085508.83388-1-frederic.mahe@cirad.fr>
+References: <20261117085508.83388-1-frederic.mahe@cirad.fr>
+Subject: Re: [PATCH] PCI: spacemit-k1: Request the Gen2 speed change once
+ the link is up
+Message-Id: <179682965511.650919.2769677782493330972.b4-ty@b4>
+Date: Wed, 09 Dec 2026 20:50:55 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -68,25 +72,19 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Sun, 15 Nov 2026 19:47:48 +0800, Hongyan Xu wrote:
-> The driver suppresses userspace bind attributes but still registers
-> a module exit callback. Unloading it leaves the PCI hierarchy and
-> unmanaged IRQ domains and handlers referring to released resources
-> and unloaded driver code. Removing only the root bus does not make
-> the remaining IRQ state safe.
-> 
-> Register the driver without an exit callback so a normally loaded
-> module cannot be unloaded. This follows the maintainer's suggested
-> first step while complete controller removal remains unsupported.
-> Keep the tristate option, so loading the driver as a module remains
-> possible. This change addresses module unload, not dynamic removal
-> of the platform device or existing probe-error cleanup.
+On Tue, 17 Nov 2026 09:55:06 +0100, Frédéric Mahé wrote:
+> On a Banana Pi BPI-F3, an NVMe SSD in the M.2 slot (pcie1) always comes
+> up at 2.5 GT/s, although the root port and the drive both support
+> 5 GT/s. The Directed Speed Change that dw_pcie_setup_rc() requests
+> before the LTSSM is enabled has no effect on K1. Setting Retrain Link
+> in the root port's Link Control from userspace brings the link to
+> 5 GT/s, so the link itself is fine.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: apple: Prevent module unloading without IRQ teardown
+[1/1] PCI: spacemit-k1: Request the Gen2 speed change once the link is up
       (no commit info)
 
 Best regards,
