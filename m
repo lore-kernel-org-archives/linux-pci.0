@@ -1,32 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837204;
-	b=S7BXvEoSAnKrwC5GNiDwxdvhtS+4i4kY/8XVKzck4ZBkw9GueQx73QVUJvaTk2P35Idd
-	 ZwiAellC+UZiEoLRm09+cGstyaGexjHticJxkAokUH8G0Fn+J6E2tVNw1Zjo0a6VzO/Vm
-	 9mTJ6Fw6j5+htOc4VE2Utf+RNSoJ4OoWNxUjFCTqeiyDlyokqeL0wXtGWoJs8b3r3E6lk
-	 aoxcapS1b29ruTJ8utMEKlvkK6ksEua/8RfcDWNoj1kf8r0aQeBkk0A0p0oidZOUEXYNP
-	 rJtQhkJybEG1ZavOZF/3u/JRev2vuaZNWMWJUD+Gk3zo5H83RELwc1rJmYin7FypyZg==
+	t=1796837562;
+	b=UmfiN9l5UeJVKbyM3zqqZmONnCMC9I/y8svdslBhvPC8q8IkpIvTrPaN7vEiyfRHqy5r
+	 JcqXJyZC9RRrqKM9OAqUdMLIz8iRa9zUPLrwlfzR5j7wv/eVfGE4G1JkKJbViHJ7d2q2B
+	 jvq/iUK5lUKrSnu1p+qmZj+uPCOxYQ5VI/4ORIkF19DefcfWGgFWLySBjn+Q8zTjYyHI8
+	 X3CZE3u4guTBKNTOiLE2pmrHM51vsheuzQeplmiepLQknAGX17GLRYpzh9WU/U2PUng2E
+	 LvhkVz2DWN6uUZIa9NNMwktQniLc1kYEp6A6ajaiG8zks0Qn70O8mufNXlS9JQYtWEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837204;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=jokwyQbrfmCiUteEyVJzBnblwrrr9pxYVF2udhpvLis=;
-	b=a+Ir0twighumMmNJxQ0SuaiczgnlOqZbfCUk0HxtZec/88QttuNkk3hFLmf+fE1lQlzK
-	 7qqQ5FzaYsgev8kCOsAuugFyECGS3kIz/Gvh7rlgalqyY+ESu9PJmpkvArHcu+VRAmlIE
-	 JK0WEjjw8Anasyd4EgHyds3lK11uz6kNSvuHU51YiAbIzIz8udrgsi8RJLpcvMkJlapxG
-	 UTq1HPEXbNwzu6suxq83UxPAQUMyGE1MMOROEdc1OMFOWElbOm0dF9nHq2y6nuNbu9xDO
-	 +lus7Xji70qBgEl++Pr3dGNXP//efL1Cmn+PFhPUcB8UEeel0M9kiW4g2VKO/JgzHFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837562;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=GGdYArSoOia2HhoF7xdM7n44tKKDLJfO1vgE0JIow54=;
+	b=L5253HBiD6KMOfpomFnobbXHvRieorMoxIgKRFjMv01IybcyL9/p6cd0k/9jy9643CQs
+	 cR7RDOyYYiU7B7aROl1TmMtwDG3R161miQdBXSQhbBnIGm/u6jRZV0myCYL7i+kiiYw1g
+	 n1lauMVaWBL6qQnSV1AJOjuAwKOrO2lYQspTj0SawEoRoGYqu6GyJbRmx0Uj+sR4qpXX0
+	 WE+6hFApQvlsIqZl3eP3bM4DxPZKAQo0ugdsMInG+OeO1Pmw3HXPWfKD8VdaCEhgisC0d
+	 j4zSEws/Cs4Y8cLIctPYf1YJ8lXyCCLoHg2x2fNGMIoGQjevs7Gx+wbED+lo3fvj64g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfZ3I8ci;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351FD606A31D
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 17:26:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDAF11F0092B;
-	Wed,  9 Dec 2026 17:26:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA9A606A32D;
+	Wed,  9 Dec 2026 17:32:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfZ3I8ci
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDA21F00A10;
+	Wed,  9 Dec 2026 17:32:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796837562;
+	bh=GGdYArSoOia2HhoF7xdM7n44tKKDLJfO1vgE0JIow54=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=jfZ3I8cik8bJNDV7+AhQr7QZyUI561+cgZ+a1zs65WZ2goDxBEOSPxbO3M+F0i+Sn
+	 oB2m5KhMG3Z6GK8iftXOjv8SyA2v2vaOtLngboYdWpiWcNNLBiK+z16ZP+biQadxXL
+	 fTK1tWkrwy1BbyztkFQJi5d6wWL/Cht9NxhvDzMSIHyggi3nZ18BFRC9fBGJe4Ac9Q
+	 Y35Lt3y23G6Y34deLpwkJ5pObwhiqmi+LIwXD8rzdhxd2fREIWOGVt/l409F5pb1P2
+	 tNO2PUdxYWmk3aNOOjWrZrAYV0HO4r1NmKsvcF5JcpEWv7r7cyqNo1xA3BSnNyH32V
+	 Thpd7D/w6GrrA==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Conor Dooley <conor.dooley@microchip.com>, 
+ Daire McNamara <daire.mcnamara@microchip.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Jiawen Liu <1298662399@qq.com>
+Cc: Rob Herring <robh@kernel.org>, linux-riscv@lists.infradead.org, 
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <tencent_06BA22104833DD66A70640855FE04AFC7A07@qq.com>
+References: <tencent_06BA22104833DD66A70640855FE04AFC7A07@qq.com>
+Subject: Re: [PATCH] PCI: microchip: handle clock cleanup registration
+ failures
+Message-Id: <179683755889.687621.12116087758634708741.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:02:38 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -37,56 +64,28 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: dwc: Split iATU windows at region limit
- boundaries
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Han Gao <gaohan@iscas.ac.cn>
-Cc: Jingoo Han <jingoohan1@gmail.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Charles Mirabile <cmirabil@redhat.com>, 
- Randolph Lin <randolph@andestech.com>, Frank Li <Frank.Li@nxp.com>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Niklas Cassel <cassel@kernel.org>, linux-pci@vger.kernel.org, 
- Han Gao <rabenda.cn@gmail.com>
-In-Reply-To: <20261124-dwc-iatu-boundary-v1-1-03c8e58514e1@iscas.ac.cn>
-References: <20261124-dwc-iatu-boundary-v1-1-03c8e58514e1@iscas.ac.cn>
-Date: Wed, 09 Dec 2026 22:56:35 +0530
-Message-Id: <179683719521.82809.4653772308533275733.b4-reply@b4>
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=801;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=QooAMqDIj/L7pJMKhLAVaEV9dG5vRbMZO9BpjhFkqJ8=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGY9NgpK0zP3FfxBGtgNCrOYe+7Wdkzz88il7N
- LCS3BZN3SiJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmPTQAKCRBVnxHm/pHO
- 9VI/B/4hEYO1cliK5DBK4EA/CvQQAFXJmJiaDGim1w9HPBV4Jcg+Zf26Kq1SHymlnxGogOiyQqX
- wlF+1Rsip+AEotDC+C+Oiq8YIEUCLYq/EgEjejt/+Eh8hbUG2NKZWzXtnDFmTlDlq7qKlzHnqcb
- ew/Cyk4Al2y0ksm9DqEmcofzQdgrqALTDJJrguBgVPtAgpSa30Ufqn/k18KHb4MDXeY33+UP0V8
- g91piaHj9/zg4RmXuSrfbsjnVP+Ia7syTPX0uryhiAYqTqpnE6E+VIbwjpjQ+PmfVNINCdv66Gk
- qQBU1uTMJP0k/TSKjKtsMn34zFg7zgiLxKe9Y/0GhSWhY0Rw
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-24 03:29 +0800, Han Gao wrote:
-> dw_pcie_iatu_setup() splits a large window into region_limit + 1 sized
-> chunks starting at the window base. If the window doesn't start on a
-> region_limit boundary, the first chunk crosses one, the iATU programming
-> helpers reject it and the host fails to probe.
+
+On Sun, 29 Nov 2026 17:44:54 +0400, Jiawen Liu wrote:
+> mc_pcie_init_clk() enables a FIC clock and registers a devres action to
+> disable it. If registering that action fails, the reset helper disables
+> the clock immediately, but the ignored error makes mc_pcie_init_clk()
+> return a valid clock pointer. Probe can then continue without retaining
+> the required clock enable.
 > 
-> Stop each chunk at the next boundary instead. Inbound windows have the
-> same problem.
+> Return the registration error before proceeding with PCI host setup.
 > 
-> Fixes: e9a5415adb20 ("PCI: dwc: Use multiple iATU windows for mapping large bridge windows and DMA ranges")
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> ---
-> I hit this on a Zhihe A210, where the config and I/O windows sit at the
-> start of a 4 GiB aligned aperture and the memory window follows them.
+> [...]
 
-Could you please add the error log to the patch description?
+Applied, thanks!
 
-- Mani
+[1/1] PCI: microchip: handle clock cleanup registration failures
+      commit: b92d6c701dfb87a723b674c06b3da93f2a77706d
+
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
 
 
