@@ -1,53 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772788;
-	b=sjeFBjZatCcKWb243ESL5xLUgYhvj5YYupR5pDqEfuuaEQLa4FI7PioXoBSaIcs378aS
-	 xAzqpJUCSgL7mWT1P3ktGUkJ2q1ORPnONjkK5LCgSIUhr2sOy0CGg3aQLRoGPC1bMAi48
-	 guaUc/vvsCEvhA5Fa3oI7U+3JvZxfDydPDFDOgsw50O6J4YQ3YdrmQff9V1ugF+6TpcmW
-	 HK6vRZRQJTNuV216MLVNN+Ycw7t2gppLdLnjS3l+aeLG/4XfxhKC6ZZh3Yzylxus9Ccd3
-	 ndba/XGaHMyMiKVtsyUd/rIy6ylQ2Ps5mo+7WbudhyNdDL4SEgsl2crW53nNuwqRyBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772788;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=1vWsfSKaoNzaZ5fFU2hoieiWn79iZ3AWPBLPS/uIroE=;
-	b=338DVJUd0OIbnbnGUZliGmSe45QosJcUE6f5xrZc4cSQvcJ+Uca5yJ2krU5WFwyGQM8x
-	 +xdnTFAbnzb53z2vQp3v4YeT1Bl27TeguwTkJPSeM4tY0461SiQUMv381qYPvLAmfwzt/
-	 rJE2tWscqzymqMNkchi0rS2+3wRz5LdkrxSXqIevoGSmIcXE/cKnydtPxl2ytiShFlKy5
-	 7iGAuCwMa1d+1eX6KczEhnTZwIdABDDq9l+c+nIglhf0BC3FKsbn1pdvIkCa5tlQOt3pq
-	 HGNWQ6siePmAtLSuUC7wETwnpEm+BNhqR2Z2LsEcuH3ajW8HMUKmdooct7TAPG3tgUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LELc0bcm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796776531;
+	b=5Ur9ldlCcG2XXU/NNe6ND9wHYa2/zQyY/nB7tmDo5o5zaXtRPtGyby9tzVgNL1NQDY6r
+	 dK/BPJeGH08/I4GXMW7ljDcmoe/3nzttwXbciQSO8zh5FEtPt5B8/bk9jzxXMDntz/5mB
+	 9MvYnPHniTXIzC3EXfCNTyr689rBqXDGHjevBR7S4NZ+dsuDS/zMrOq2TjXAl4trbQdb/
+	 Yo/DFdook3YpFgxU9W2bV+qJLJLG4g8aRKH5xQClAjGwSlLFcZXS2U/z92kizCh/19rM6
+	 frOW/g4+l/ij9IYuy3wuNjdiUWwaVcf3kpzuCJcBh/iMtQI6K7qj/7UvGmjj+og3i9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796776531;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=x91w9AbMM4mnrrjvlMQKocUJTHTEc+3S8xDR6ac831s=;
+	b=U6Vx3sWQf2bJK/cLvOZzkZPKf+Gg6EezjJBJYQ3cYbDyqREGqJ3pZoq5lF7c6xY+CEBh
+	 wL7XVHBGj4QZsJXbLAn651VksBsFLn6JBxBQGZtw8OXK8XWyVQiomsveKlfi6qKd4SNvv
+	 F3IP01tBXR8fh232Muwl5oAvOjKhuiTkeelD8O4zCqNj4zI2vDsicwGfl9709L0b0EOZD
+	 snV9TSlIjZ8W7HpUJ5FWpZH7akgccp7926WYjK8jpzNjqpcv2ac73+AB71pbK9fB13H/U
+	 nypvWb9Wv/mKTlwzTOrksTMIcYTWwGxw0kty/XD8p6F5kyVie6PhTEHS2NKZ/0QOyaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HFFsc7No;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.6
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012006.outbound.protection.outlook.com [52.101.43.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F32606A31D;
-	Tue,  8 Dec 2026 23:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6B9606A31D;
+	Wed,  9 Dec 2026 00:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D6B9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LELc0bcm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72F841F00A12;
-	Tue,  8 Dec 2026 23:33:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772787;
-	bh=1vWsfSKaoNzaZ5fFU2hoieiWn79iZ3AWPBLPS/uIroE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=LELc0bcmOm8xwhEW3xIldt1RmMWwPHYaMA4xoJnjBlwmvHrKMtF2JMb2bLtvUvFrr
-	 kKOm2Adjbm6Q1Zx+2d3exlq0Q69o9H+qYDC8WGFyIFxL8bEYprIYSuHWibV4MFxvGE
-	 M5AInkbyMjGprHPT27AK4aFrKxMblQEZzmmqXCJ6oP+BOMRUtwMphyN2xrJMuYKUiH
-	 pFYdVrpKRnR/YFWOEAaJ6ZaPLFPJlyHWmZIKU3HmuwcOtrQ0dJWpFzAbW/dQceMpF6
-	 e6xk2zCRph4ViHBtEYDcDXWyn4ZqPsMRJ5C1+WJvzVg3dTHHe5dltvf+pHSGpdB5/l
-	 2NWF9lGYdfLpw==
-Date: Tue, 8 Dec 2026 17:33:06 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Mikko Perttunen <mperttunen@nvidia.com>, linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 2/5] PCI/pwrctrl: Add the Tegra264 iGPU to the generic
- match table
-Message-ID: <20261208233306.GA1611055@bhelgaas>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HFFsc7No
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Hg6E/Be2pbEV3/VJ9QDjm7oKQJFtPwFzn9w50X2zBZT1A3H2g4ZUL9EU/w/Ss+HIKBBCxod1ltZav54quKP02redWpSWz6qteLTIAqByt1hvME3A1th1B6ivczVeVb2Eqj4y7SbpR7MJFsR0kRDLLacanE3YeP17AwcZdstrgf12EdcYO9IPB4ZTnMLz1oMkkoIZOBG06bPIIKo7okLGa97o9HNo97v1O/yUHArcAuwyQuLcruXjor1vCkwNSWJD5E76WaanzmNRqfGfRY+8lWCtEZnOYXl5KkSin4eB2WrzRxS0AffXCE3uJ/Q0IJYR8cjWr+m78ITAXeqGPwIgGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=x91w9AbMM4mnrrjvlMQKocUJTHTEc+3S8xDR6ac831s=;
+ b=C6VbU7hoAFdNFg26/gkEHUX5OsWKV7hGqs4y3QZqygN3Ng2e25cKN8WdJIjqgmW/zqGXmiT70tdt3qx8r36Q0IU7ghogfA6I8CGoKuxDZb6lEdFt5QybfaE3APfEmehldQJc2d3nmdhC7Ynmzow3bsyiDSWO2RgU6gbUHyXqYeeQ4qUhGPnD9xjAN+whayFW7oS+GtLuACuKZ9n5xTsXTum412EgVi27jD1ROEvwoT68gSn+GpeIyiQ5RrZNhSwahrIf1Bfkbp40zBlp1uUadnkAA5Df1DiUNziR8wTvmBIdC7LR6iDszww6yzoeq1/c/DW3WTrJdc7pGiGIYpuu6A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=x91w9AbMM4mnrrjvlMQKocUJTHTEc+3S8xDR6ac831s=;
+ b=HFFsc7NouE01bd4WJ8ueOESJNjiirlCEeawHJXWC3Hkvig5l8Drf1Z39WtTeVstTCxxz5igtLfHnQHHG6IZTln6+vsoEevPgK/gOpyS3etkOu19J5O/70tG7n31UNwCqD4Ua1PIY2XqwMBFPCtg9E1YLNXkKNFbDuV+PENE50Vg=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CH2PR12MB4117.namprd12.prod.outlook.com
+ (2603:10b6:610:ae::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
+ 2026 00:35:27 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 00:35:26 +0000
+Message-ID: <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+Date: Wed, 9 Dec 2026 11:35:18 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "patches@lists.linux.dev" <patches@lists.linux.dev>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca> <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+ <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
+ <20261208133412.GV1074888@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261208133412.GV1074888@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P300CA0075.AUSP300.PROD.OUTLOOK.COM
+ (2603:10c6:10:247::28) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,68 +120,110 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-249047@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH2PR12MB4117:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1a3c3e0a-e1b4-43fb-ce32-08df558c51e4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261021121427099003|10067099003|261022105027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	3TB/DD1abdOWK7U82T4TcsERD7HpykOCuDME2XMaQtd0YPpSOKZ2C7S9KDVlZUtebowyGZ2op0fwK/N0Cb3yt2HyQtP5SkZIDEPEIK6J633SSxPF3AbmnLWYqE7GtMI0EfTRLaoi6LHzIr6gEmfw7fvnaT+vS0B9ipdgfKn9E/gQcARE2jT/u+tWhYSdwRzd6uvENCDl2NGrNtWgc/DXdG0nFzk3Sks53t3eHJQKFmHLE8qUorjA9SrsAFwYs0bQx1PhSKloOBiOvufTbC/+0Awh7ye+78lyFapZMyoBjgTuKtlBXHA8RmgR6kjOTcJffhskvS7lzAfEPDrol32+TlfwO/Z2AXI8+P0MaeDvWV92/TN6sFv1nsGDUXu3PxNrdm1kwgUXlbsnbrv8DDgFhDdK8CDaMBQb+clg05A3T7PW6fFmq7siTsUk4Ei3yyOM/jjHHGby6LPxhhpvlycZ23PegdACJgaL82VTG5BoCSTj1QRFwmqcQbL91DNepGLu0LgJP/zsj1evk0RS4VjKZ17/wq+L/q976SGwAiakHaXvvRet09EgTHtYW118FAXt8kX3rexyg5QpaRFz11vc2clwME9KqeYsjxjbcCvPf3qGxAcWLMWCPdKyG0eQPuAWQmUdmNguC20tuiwpSthJh8DE7mspL56bJWtO+in/3h4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(10067099003)(261022105027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?b0MxWGVZb1p5UzFXdmRQbjJGY0YzUXBTR1ZqU1V0b2sweXJrU1FsbEI3bEF5?=
+ =?utf-8?B?V3l4UDN3TEt5KzRtdEdyTERQOVA2RnFkSGJIbXBDbWNINTVNbWh0SFdJRURV?=
+ =?utf-8?B?SFF2SytONXp4REVFeE1HM01aL1YzTS9Td1BwMWZFdURKM2ttRHJPR2pkWjdQ?=
+ =?utf-8?B?UlVNWUtKTDI2bnVpeEhpSjFuNy9SNTBveUYvdVBmTnkrOUt5dlBmNk5MT21z?=
+ =?utf-8?B?cDNDS0FVRHJwcXFKV09XWUkrODNEQzc0all0WDNkeDhiYVkwcURqWEI5SHo5?=
+ =?utf-8?B?UEFsQ1NuTzFKLzBWV1p1NXVZNzd1ZVlHbEhYakhQb085TEdQMldDakd4bUlr?=
+ =?utf-8?B?Q2JEdEovQzlKcUhrZGpXZElGcmI5dUR0cFVvcGYvSVdFK2FwaWlPQmFKRzJt?=
+ =?utf-8?B?bjhuWVhhZ2FjaldGZXBmSmFwU1FTOEZ4Z3cyT2thVUJTWUZpK0NFWEdnM1hm?=
+ =?utf-8?B?V0o0eFFJWUpMaXVVa3BuUEp6M0t4eHlhdHcrWFpvTkRBdlZxK3ZLUWhRay9O?=
+ =?utf-8?B?R3RFUzZ2SWd0bmRBUVdScmRjMjBtbWN3d1ZDSXFaNElyZWVDOUdoZEZTK1d6?=
+ =?utf-8?B?VXJoR2N4cDA1cms3ZElmWmhYVDQyTVovYWVyNVowSVdlTlQzeE1jZVA0L1Nn?=
+ =?utf-8?B?dlBiUnlzR0pSWE10bjRvclNmTTduMVVwbVA2Q0w5eXZTdm5LUXVLbkJ2dytE?=
+ =?utf-8?B?NHUzeFZJS2xEVjNDbDZZaElhUGhocEhmeVJPRmxkWjRoNWV0K3JXRHFrcHRK?=
+ =?utf-8?B?dFVCS1JETmZibFJBdEhlczQ4cStyazU1b2tXd0xSREVQWjIyTEJORFVCM0xv?=
+ =?utf-8?B?cEJNeDRyRUZwL3BxcmJjYXI1eno0Q1FpKzRwUnE4RmpmQS9nN0FheVVibk5Y?=
+ =?utf-8?B?TnBEUU5kSXBzWlhGeEpzOE83OWd1RWloZXlOekY0OUhHdEJQN2NIVWZObTJj?=
+ =?utf-8?B?dVp3MlZ1Z0kxYmVjTXc1Yk1kUmlKZ09iMkpDaUZYc2d4SzFuM2Z1d21hTy9y?=
+ =?utf-8?B?eFJJYndmak1YK1VXNWx0WTdndVI3TVorZVNzNFlRb3AyL1hXME1rZ1FvaGE3?=
+ =?utf-8?B?akdxcDdDZFVCc3dVTzN0ZnJLdytTdko5Wk1lcWpjb3I2cEsxT0JsbEwzTUFS?=
+ =?utf-8?B?bXdrRDE5VmFxMFpBczlmamhTc2x5MHQrQXNrelk1LzBGaGdCcGxUR0RRU2dY?=
+ =?utf-8?B?eEx5U3FhN3NtYXVwaXpwd1VQQ0ZYbVYxMGxxSDBYaGF6K21uY1BhQmFxbmh6?=
+ =?utf-8?B?M1BhSkcyUDhVRzdXSTVLeFNLVkVqSHR2T0JFT21IYldhTmxBTFN6UkNIa2lC?=
+ =?utf-8?B?ZWdpSW5yY2lucU5iUmpSRjJpQ1NldUNKYjFsYnJmQWh3dGxmYmVHbVVsd1VB?=
+ =?utf-8?B?cGZSd3JCK3A0aS9jKytGRENEUURyOGoyKzdUUWZUQkZOWjEzOThrMk1DZ1p6?=
+ =?utf-8?B?cm0rSXVHRkVlc0gxeEMvcHZLQVhMMXNqVURtNDdsWkR0ZmV2anRoc1JCUTFl?=
+ =?utf-8?B?OXRwWWNMSVE5OEV6Y054aXZtSFZFTFoyTUpVQWJvblJpY0ljSjRIUTdwR1hq?=
+ =?utf-8?B?ZkExeXZjaHRVQkR4NUhuTnUyTFpGS2ZIUFFjR1BGQmFsOHhXTWRsUDdnMVA2?=
+ =?utf-8?B?WC9ndUdPSVdlWFdEV2RPdlJuVXVmbHd0c3FBNldJSmE2RGZyY0RhUVNZZTdk?=
+ =?utf-8?B?aUxPNXpFMCtjTTY0UVF5dTE2VUo5ejk3d3c4ODVGeS9mMGFReDVoYzVRdDBq?=
+ =?utf-8?B?eHNJK1lpN2xuNGVyTHZUNE5CZVJrNERSbG5udUlnd040RGpHQ2FweVp6QWtN?=
+ =?utf-8?B?YVFoY2VIRzUyVGZPUm1nTWpTakU0SFFmU0x2a0RvamhYN3NFc056RXJ0ZEJT?=
+ =?utf-8?B?ckVMdDVITnBBSW1YMGFHZE9QTHhvcUgybWtkaWJDKzlsY1djNlJKTmo4NDZG?=
+ =?utf-8?B?Nkt0b21uWWcvSm1yZjU2TlpzR3Nmc1dxK05HMGF5M2IxTUNxbXBUYVc0N2wr?=
+ =?utf-8?B?MnB1L043M3RXM1R2ZXA4cUp1VXdIdkxXU0lTVGhsRW1WUVA1Q2RpTWdhb0E3?=
+ =?utf-8?B?VHpBMEU2eS9HN0h5akpuVE1xNnk4czVpbnNzK1BUVkxXR3RzbisrSTNiR1JM?=
+ =?utf-8?B?N2NMejVBdEl0cC9VdkRLMUg2Um1oVHFEdElzU055QTdKNkxjaEJpcS82UlBH?=
+ =?utf-8?B?Y1U3cFJpNWZwcTcxcEhra3lIK2ZyRVhCaG9VK0dHa0RyWjB6clUrcFFQWG1P?=
+ =?utf-8?B?RUdxOXI5bUtKY3p6TFBUSkJMdityN2VqUUdBODRrRFJHWjlKN3hSeWU1RHJ2?=
+ =?utf-8?Q?kwCXU1WhSUo4f+LnUA?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1a3c3e0a-e1b4-43fb-ce32-08df558c51e4
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 00:35:26.8802
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9At+dPp8OGCsnln92ixKex+mlYj7RFTsl5E2s24FxYVgZ8RKeUCfUC1p+boFDFIlT1moRL5ER+526ZuD6956Zw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4117
 
-On Fri, Dec 04, 2026 at 03:27:42AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] PCI/pwrctrl: slot_pwrctrl_power_on/off() lack power-domain
->   control
+On 9/12/26 00:34, Jason Gunthorpe wrote:
+> On Tue, Dec 08, 2026 at 01:52:02PM +1100, Alexey Kardashevskiy wrote:
+>>> AMD has two messages to transfer the information.
+>>>
+>>> The decrypted 'guest to host' operation to read the interface report
+>>> bytes itself.
+>>
+>> Right. Which the host handles by asking the psp for the blob.
+>>
+>>> The encrypted TIO_MSG_TDI_INFO which carries CERTS_DIGEST,
+>>> MEAS_DIGEST, INTERFACE_REPORT_DIGEST
+>>>
+>>> You cannot allow any host operation under /dev/attestationX to modify
+>>> the three digests in TIO_MSG_TDI_INFO. It is the exact same issue TDX
+>>> has.>
+>>> Given the guest can legally issue TIO_MSG_TDI_INFO at any time, there
+>>> is no locking way to fix this.
+>>
+>> It is multiple guests talking to the PSP with their own measurements
+>> nonces => multiple vdevices => the HV will have to do some
+>> locking. And if it does so, then it can lock itself out of
+>> get_measurements if a guest request is in flight.
+> 
+> It is not multiple devices, nor is it locking "in flight" it is you
+> cannot disturb the VM's context from the host.
+> 
+> The host cannot fetch measurements while a VM is running if that fetch
+> will cause the VM state to be mutated. Very simple statement.
 
-Will wait for resolution of this...
+I get the statement. And the state is "digests". What I miss is how the host can mutate the state to corrupt the guest. I am missing some assumptions here or I badly misunderstand the specs.
 
-> --
+The SPDM Measurements are collected for a PF, not a VF/TDI. The PSP remembers the last measurements + digest per a PF, not a TDI. The nonce is a part of the SPDM measurements transcript.
+
+The guest's TIO_MSG_TDI_INFO goes via the host anyway, the host sees the guest's nonce. The host sees the nonce from the guest and figures out that it is not the nonce which it used for the last measurements fetch (for another guest or for itself) from the PF via the PSP. So the host fetches the measurements again, with the guest nonce, this operation updates the digests in the PSP and the TIO_MSG_TDI_INFO response.
+
+What do I miss?
+
 > 
-> commit 1bafcd2e006741d3689d96eb13759cb82bf489d9
-> Author: Mikko Perttunen <mperttunen@nvidia.com>
-> 
-> PCI/pwrctrl: Add the Tegra264 iGPU to the generic match table
-> 
-> This commit adds "pci10de,2b00" to slot_pwrctrl_of_match[] so the generic
-> PCI power-control driver binds to the Tegra264 GB10B GPU platform device.
-> 
-> > diff --git a/drivers/pci/pwrctrl/generic.c b/drivers/pci/pwrctrl/generic.c
-> > index 04aa52ef7fe2b..9c0d3baafb95e 100644
-> > --- a/drivers/pci/pwrctrl/generic.c
-> > +++ b/drivers/pci/pwrctrl/generic.c
-> > @@ -118,6 +118,10 @@ static const struct of_device_id slot_pwrctrl_of_match[] = {
-> >  	{
-> >  		.compatible = "pciclass,0604",
-> >  	},
-> > +	/* NVIDIA Tegra264 GB10B GPU */
-> > +	{
-> > +		.compatible = "pci10de,2b00",
-> > +	},
-> >  	/* Renesas UPD720201/UPD720202 USB 3.0 xHCI Host Controller */
-> >  	{
-> >  		.compatible = "pci1912,0014",
-> 
-> [Severity: High]
-> Does binding pci-pwrctrl-generic to pci10de,2b00 break the Tegra264 GPU
-> across system suspend and resume because generic.c does not manage power
-> domains?
-> 
-> slot_pwrctrl_power_on() and slot_pwrctrl_power_off() only handle pwrseq,
-> regulators, and clocks.  TEGRA264_POWER_DOMAIN_GPU is therefore powered on
-> only as a side effect of platform_probe() calling dev_pm_domain_attach(),
-> which leaves genpd's noirq sleep callbacks hooked to the pwrctrl device.
-> 
-> On system suspend (s2idle or mem), genpd_suspend_noirq() ->
-> genpd_finish_suspend() -> genpd_sync_power_off() powers off the GPU domain
-> while the PCIe link is active, because tegra264_pcie_driver has no system
-> PM ops to quiesce the link or retrain it on resume.
-> 
-> Under s2idle when the GPU stayed in D0, pci_pm_resume_noirq() also skips
-> pci_pm_default_resume_early(), leaving the cold-powergated GPU with
-> uninitialized PCI configuration space.
-> 
-> More broadly, because pci_pwrctrl_create_device() registers the pwrctrl
-> device as a child of the PCI host controller, implicit genpd noirq
-> callbacks cut endpoint power before the parent's suspend_noirq quiesces
-> the link and restore it after resume_noirq calls slot_pwrctrl_power_on().
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261204-b4-t264-igpu-pci-v2-0-e36cd85f4778@nvidia.com?part=2
+> Jason
+
+-- 
+Alexey
+
