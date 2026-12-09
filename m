@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843269;
-	b=ZNtQdQ6ZCNs7L/5ButgQKTmVstcqg83kB9fEVVLDBA7ezMdkPOPEs2SR+SRMjBcN6LEp
-	 eJJD+nyvI+o8rP/kGORY6DOrb5dzpLHM4Zfy8SzfLID5mlengzvZFDPmINBWF5+e/oN5e
-	 62PWCgJfRMHOSP2yGiaZapIaWpm2u6KOKC1uxQ43otbFjiS9TbzdYgXRpAO9sqYaFVjaG
-	 ctHBrAE/q3W9gc283vcbpAaSKCxcqRawaFKmAJ7IQ07IRUg89ii9PimJs+61OkN7kq7r8
-	 UMtmbgkreR3gDVh0NdKdqkE50yvKLkJD2nDWA0WZw240oPi5JtLJZrQEXtW3Oiamxdg==
+	t=1796843716;
+	b=nG904c86kAD+ra/QL/9FXMAaleX3HCwSTrpMaaYNa4y0516W/3hAyvAQN/WS4MOQdbCf
+	 uBAaBlkMzZv+6d/9uEZkns3EG7iFY+qWh5f00omnh1B9BgjYSeTJGHxvcRqJtb9WxmO8D
+	 4v7NZd6JcYp9EtyHauAnDTROWUsSBZ6ooSVH1xKTKe8gDxjresx64ZErroq+/A9WhMsOo
+	 o+c/uhDThWeOGlo3HXmojJ9KPJhLkPPc4HPTsHZ7xzXV0rsIoMrkNaki61ZHE+BN4NwYF
+	 nw5tNHeoofX4DKrqdKaEqXNarbq6DctRK8BsKBYfjKIMcLFRRNUdCYp9cgyvryQcg7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843269;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=h2qgJaCDSmlUdhNyAL9OPtsKpJupikzM8Ft2IjQIC9U=;
-	b=NkBTe7RTEBNroPHIURu3E+RIjAxz00j6Px0NksLFzMkX4G0Iv1FYuePs08+TQzjKX+7+
-	 sXDZyPYk20+THiz6a3lNR55jazJHHp/O1++buwh8GANfgXiJ+wj8apy5SnxxNYJ+oc9Nu
-	 d/j7Bg1oVYnrYj6OP4Md2CsOeLJVz1xfWzy/YWAW2IUcu6jVYIO1AM6gZwlAcmYLCFsrr
-	 xppF+5e8GdLRMGaHdjJtqANa0WvppgONDn8ldfKTCn1OE6yzBe+ianSHF4BLydjnPla6A
-	 a5eJYzdH9OlAFoxva9kzEJhOPzbK2FNfFE2bquzK4svZn3kxKCejF7goRmvK1FJQQNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843716;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=66XI9E/RT4O/8aPQaoYK7PQygnSVD6O/dXvRCYlCnQ4=;
+	b=L+0B9jHkr9iwBILx7ag4mdbvS7i2YYEjYJ0zbLKpwzvJPlOuqhrrU+HUTX8xLx/u1alL
+	 VSG7lXMqXWjP8cyx62L3AM87Iav93kQeHTOH+cP2eAMSFBdQDgXyJq/kJNd9BRDCT+1Af
+	 CX+WkZZC4ZOV+5uxE4RtEismP6nm/MaaUhannGVg+rK96n2oadlcJWpbnRlcf4dEizuQO
+	 yk0X2Gq+6fDEFYn05R64ClIPtX8AorK5H74BGww9AL4R0v9S+0iUOpyrLyg6O971yKm4F
+	 8uhPQ6vnf+E4/3L6/oHBTr0RtaMx/FQwab7vc50MxWWNosKzMPI6d5jlSl8HNNNrimA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf2Eh7kr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=2WKufn0+;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057A4606A325
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 19:07:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E41C2606A325
+	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 19:15:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E41C2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bf2Eh7kr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 579481F0092B;
-	Wed,  9 Dec 2026 19:07:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843268;
-	bh=h2qgJaCDSmlUdhNyAL9OPtsKpJupikzM8Ft2IjQIC9U=;
-	h=From:To:Cc:Subject:Date;
-	b=Bf2Eh7krMmmI9RdBQHuQ/DsZbmXw43hhbenYvag/6GXYH8icq3sIuHVGYS3Ajdzgd
-	 tr3WQrKM4NUoqJZpx6FHT+shT21BOECj9Ce42JaOXsTmxHaZvS0YrILlYcRh3R3EaJ
-	 F1Q+5PIsnRf59VG0beR21PEBURESGFBofFWYhv0KKkklNIZMXJ2tj6LMBGxaD8+YUq
-	 P4kj8FxctNP1scEtInIto9XhfxBQt2WcZX3LqllhTPPEZOEg3MXL4J+9bgNhJZQmFx
-	 8P2yx/ezb64f9hZk/4nOI85wZ52aoRz48guqYDvoG5ydYY78r+7YYKSDFgKYQPufQT
-	 ThjuxPGdHJrXw==
-From: =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Bjorn Helgaas <helgaas@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Matthew Garrett <mjg59@srcf.ucam.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-pci@vger.kernel.org
-Subject: [PATCH] PCI/sysfs: Move lockdown check to pci_write_legacy_io()
-Date: Wed,  9 Dec 2026 19:07:45 +0000
-Message-ID: <20261209190745.3877408-1-kwilczynski@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=2WKufn0+
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-862df509ccbso784839a34.2
+        for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 11:15:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796843715; x=1797448515; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=66XI9E/RT4O/8aPQaoYK7PQygnSVD6O/dXvRCYlCnQ4=;
+        b=2WKufn0+QRNDWwFWLkjPgVTLsS8FDc96jgm/cEBM2vOU45F8JwHTa9tr5MaX/q22Pn
+         4OXU8wTlFbzq0SAYTajJZngDZFt/xL+vjKPDTM6LV+MBHbSJGJGonhLN3WqrYpq/YGH5
+         /Y54/G9dz9hCSX10woAslrYIoSerbbEy9gXkIysCqQwsEc8dftwrFc8+sb6+ud8I8Ge1
+         yiWfkamTKPG4zx05aMMthi9lSrxdiSn0N8502gLwcAxze1Eu3w0H87OamA4G8+PsPY3m
+         8XHedojhQ3isBiSJOxe5++WvppdyXuoAno+FYvTG+IafqKOrLppxRRbaAlha2XJllGla
+         P92g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843715; x=1797448515;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=66XI9E/RT4O/8aPQaoYK7PQygnSVD6O/dXvRCYlCnQ4=;
+        b=MPI1i6dDz0AIlXpnVJNuiSCSeSuDmlCwraqaLVi4n+8dzxMwgJhPCUXPsvZ3h03a3l
+         6yMM+6dxGkw5zEmbfJYIRHIUZchx9frsrdFdO+ZbbE5LR3FbpGf34m52k/daBn1cqjJs
+         pDc279NjmxQz+fEn2GAmI7fkDvQUg9zGAbInbZAUpkeXCyD7Z33fhdr2pE5J1AbW8nYG
+         Eu0DSH1rFL1FoWKjIR6cycKlmiCPDLXNtMqa3Nzvzc+GDDsWR4FcI6jslm8bF79stG8N
+         Hq/79cakO8qASU7nOUh1XGZfO+TQhqfK3uEF8woki8C2qgsURRURMFemQSIn2Vof+cic
+         lYmw==
+X-Forwarded-Encrypted: i=1; AL+hErFhuhvriQvmW40CVjrtlFNOmcs/2mszD8AYkNlUOpKFPYDL9i01jV09t2nJA7Ok0GfhqNV5Q1NsZ1Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/g65KQHNNixFEBB95Qbp8EWAkl7vIgdvzyeudzWcVQ+O2ZTGth
+	GrRrSayCB9fgUH9y394s9IC766eATp7XKhF/rhzLcM6rlmjiMWklyjmY0SaZt7Y0N3M=
+X-Gm-Gg: AZFdTZfI42LkJ6gNJCKI0T8+hIMeWRPS8mDsyKpeR26oUBTeDenJ4AGqnWyRn4JpISm
+	1cjLKQvSOz4jVe/qPm3+ZmEsiRPEqEYFpSO/jaq5YH5S9NkQvqvaYv9z8/ekUR+O+RcOlEH6Kpr
+	cRzD/K5J/PZf2dyILJ/xqWpCBynxOfKgMoyhqjGlkZW1hphC3q9retYZjyS8XZsLxx0Na2JH8vF
+	3r5cN2yWIaYL1dl6vE2/Al/UG5rs/oTsO4NOoLizkomCnlfeDJ22Y/9UwS+8mGChTkCf7xPhNfA
+	AEUn2xzo+PQ1NcWbTEpIYt2j552CWW5I8GTfS1N63HrEu4hvkgjxXeA8xkMkLtCDeSAD7xaLW6X
+	zFBpp6LdhT6QJthwJ4enu/c4KbTEUAWRLuqWt994Tfpeh5lz+lYsMS56vTl1CobxWGt9ji8310C
+	/o+S2880Ku551KEGRUXj+5D0MHSwK86LZX8mTaAfBhjc3t7dNW6mZ3Km6T/0+c3BCoLaHOS3q/w
+	7kwn1KA+oWbYlUEIskmjScx1dr6snU9IZ2dFOm+SHQ0eLvdLACHWRwYxYSfDe348KWC/y2ptuHy
+	jn9gwxzaituV/eBmEinXG0D2Wyk5hm6loOsX
+X-Received: by 2002:a05:6830:3e03:b0:861:57d6:b2d8 with SMTP id 46e09a7af769-8643c312fbamr2977278a34.15.1796843714574;
+        Wed, 09 Dec 2026 11:15:14 -0800 (PST)
+Received: from zippy.localdomain ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d997c2dsm2838692a34.24.2026.12.09.11.15.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:15:14 -0800 (PST)
+From: Alex Elder <elder@riscstar.com>
+To: bhelgaas@google.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: daniel@riscstar.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com,
+	linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/2] PCI: of: update endpoint ranges dynamically
+Date: Wed,  9 Dec 2026 13:15:03 -0600
+Message-ID: <20261209191511.2042230-1-elder@riscstar.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,76 +101,77 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, pci_write_legacy_io() lacks the security_locked_down() check,
-so writes to legacy I/O ports would succeed even while the kernel is
-locked down.
+This series fixes a bug in PCI devicetree handling code.
 
-Commit dc76258d0132 ("PCI/sysfs: Fix out-of-bounds read in
-pci_write_legacy_io()") changed the context lines around the first hunk
-of the patch for commit 747b9bbbbdfd ("PCI/sysfs: Add lockdown checks to
-legacy I/O and memory handlers").  Each hunk then applied with fuzz to
-the next function:
+If a PCI endpoint function is represented in devicetree, and it
+implements a PCI endpoint bus, its ranges property must be created
+dynamically.  This is because the PCI function's BAR addresses are
+assigned during PCI enumeration, and a static ranges property cannot
+assume a particular static BAR address matches what was assigned.
 
-  - the hunk for pci_write_legacy_io() applied to pci_mmap_legacy_mem(),
-  - the hunk for pci_mmap_legacy_mem() applied to pci_mmap_legacy_io(),
-  - the hunk for pci_mmap_legacy_io() applied to __pci_legacy_is_visible().
+The solution is to dynamically generate a ranges property for PCI
+functions defined in devicetree that implement a PCI endpoint bus.
 
-While the kernel is locked down, __pci_legacy_is_visible() returns
--EPERM as umode_t (0xffff) before pci_legacy_has_sparse() runs.  The
-sysfs clears SYSFS_GROUP_INVISIBLE (020000) to produce 0157777, warns
-for each legacy attribute:
+					-Alex
 
-  Attribute legacy_io: Invalid permissions 0157777
+Version 4 is available here:
+  https://lore.kernel.org/all/20261105212412.591931-1-elder@riscstar.com/
 
-and masks the mode to 0664 instead of 0600 for all four legacy
-attributes, so all users can read legacy I/O ports through the
-legacy_io and legacy_io_sparse.
+Between version 4 and version 5:
+- Updated the subject lines for both patches
+- Reworded the second patch description.  It's still a bit long, but
+  it's much more direct in explaining its purpose.
+- Added Tested-by tag from Alexander Stein.
+- Added Reviewed-by tag from Mani.
+- Only one space (rather than two) follows a period in the source code
+  and patch header.
+  
+Version 3 is available here:
+  https://lore.kernel.org/lkml/20260924222444.1351466-1-elder@riscstar.com/
 
-This, move the security_locked_down() check from __pci_legacy_is_visible()
-to pci_write_legacy_io() so writes to legacy I/O ports fail while the
-kernel is locked down and sysfs creates only the applicable legacy
-attributes with mode 0600.
+Between version 3 and version 4:
+- Dramatically simplified the description in this cover letter.  See
+  earlier versions for a more lengthy explanation.
+- Dropped the first patch, which allowed a null pointer for the flags
+  argument to of_pci_get_addr_flags().  This wasn't really necessary
+  and didn't really add value.
+- Indicated clearly that Andrea della Porta has tested this series on
+  the Raspberry Pi 5, which uses PCI endpoint bus for its RP1 chip.
+  The current statically-defined ranges property works for this system,
+  and when the necessary PCI quirk is enabled, the dynamically generated
+  ranges property works correctly as well.
 
-Fixes: 747b9bbbbdfd ("PCI/sysfs: Add lockdown checks to legacy I/O and memory handlers")
-Reported-by: Jiri Slaby <jirislaby@kernel.org>
-Closes: https://lore.kernel.org/all/8a8fc5b8-cccf-4849-a0f4-b7878f1de511@kernel.org/
-Signed-off-by: Krzysztof Wilczyński <kwilczynski@kernel.org>
-Cc: stable@vger.kernel.org
----
- drivers/pci/pci-sysfs.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Between version 2 and version 3:
+- The ranges property for a PCI endpoint with an existing devicetree node
+  is only updated if its ranges property has an empty value (i.e., it is
+  "ranges;", or is not defined)
 
-diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
-index 6669e9ad5bd3..d337b9649f87 100644
---- a/drivers/pci/pci-sysfs.c
-+++ b/drivers/pci/pci-sysfs.c
-@@ -954,6 +954,11 @@ static ssize_t pci_write_legacy_io(struct file *filp, struct kobject *kobj,
- {
- 	struct pci_bus *bus = to_pci_bus(kobj_to_dev(kobj));
- 	u32 val;
-+	int ret;
-+
-+	ret = security_locked_down(LOCKDOWN_PCI_ACCESS);
-+	if (ret)
-+		return ret;
- 
- 	/* Only support 1, 2 or 4 byte accesses. */
- 	switch (count) {
-@@ -1035,11 +1040,6 @@ static inline umode_t __pci_legacy_is_visible(struct kobject *kobj,
- 					      bool sparse)
- {
- 	struct pci_bus *bus = to_pci_bus(kobj_to_dev(kobj));
--	int ret;
--
--	ret = security_locked_down(LOCKDOWN_PCI_ACCESS);
--	if (ret)
--		return ret;
- 
- 	if (pci_legacy_has_sparse(bus, type) != sparse)
- 		return 0;
+Version 2 is available here:
+  https://lore.kernel.org/lkml/20260910021919.3421449-1-elder@riscstar.com/
+
+Between version 1 and version 2:
+- Included the first patch (which was previously posted in a different
+  series)
+- Modified the last patch so the ranges property is updated only for
+  PCI endpoints having at least one "pci-ep-bus" node
+- Rebased on v7.3-rc2 (and the prerequisite series)
+
+Version 1 is available here:
+  https://lore.kernel.org/lkml/20260813220717.1394644-1-elder@riscstar.com/
+
+Alex Elder (2):
+  PCI: of: create a helper for building a ranges property
+  PCI: of: update PCI function ranges dynamically
+
+ drivers/pci/of.c          |  97 ++++++++++++++++++++++++++---
+ drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
+ drivers/pci/pci.h         |   1 +
+ 3 files changed, 173 insertions(+), 51 deletions(-)
+
+
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
 -- 
-2.56.1
+2.53.0
 
