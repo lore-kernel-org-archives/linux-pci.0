@@ -1,48 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820158;
-	b=q5pM+Ny8mNvR2Ckd8X0bAM4+pFdbYjMsUCmbcUbGc+iazpyyWsAbeKSBeMOhx0dxpPJE
-	 nyJfz4k3m19CQs7eDmeDqo+/phlM94jGs0HwvPOArjPpw0JHxyAkP94SCM1F3FhQcB6uM
-	 X8ZkrVS9AP7j3uSynvXeOwUgcVvwVOOylcMa37Fbg0Rpe1e8jfiBvDq9A9rvId3x0Aks9
-	 zsFw4hk8BC+WsNEHTwZAEGIuTrsg3B0gnRjFG14iCfY5U4YFOOnd1v5O6+N+w+AV/moJa
-	 lZeXrl62hwmVNF4f1ZL9alFbefFpPY2j01sbv26q6L7haInURK/4PboYrJD2+VjegSA==
+	t=1796820160;
+	b=Ap5RtdZuvoWDyaV3ShRD1kNL6Ru2xsvRmb2TF74aN3kuRIrbA4pNSkQ51g7kABUL8BFa
+	 ODToJYzJT8SOYkdtBG5laEDcXQ2IUZqdUIzBL0p4dtJ2O6iOh7sRck0/0OX5RmVq1kx84
+	 kYfZ1Qe77Q4OUH98lrhh+j0Brha2d9AYmak8O1e/5X07psjVrmSfJt5LugkFuBwNmMYGQ
+	 dTy7b7ZjS9k3BaHNuaFGwV29pghp5E3oHpzt1aiL72sNLQHF1g3+ES1uheqMJZPQVSj6V
+	 6OBE9heWWhJgoluWkG/X4tDeAmMN82YCkmiBMIfzPNlj/IdL98zKhV9mh6XeHZDI96g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820160;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=SudM1BIss8maAP8gmWJmbJAk/tGcHtpmA/8Mz9IOVtc=;
-	b=QjjLuyTOYtqEnH7zuLl/zDEk3dQcZNDZgkGhekCwvj2+/XpAp68ufHV3t9lwWPcwFWvM
-	 dZF0va13tTDwYIwKOBxUVnUAoD+3YNZ2rb0U7iYaQVr5oxvS1zDDvwEoMmks/uPmTf8cR
-	 wv3hscQEpLHpbjOyt0li708xfvndDOAMyzQNoPAvPv4hx2l1oYxiDxPsMGLieoDbL052m
-	 NmAr2wdn5L4R1o59OOMNDJkWd1OEvmiwAAsjaQWtxMEPLk0CFkKLCR8S0lYwUNB11mNhn
-	 vYaogtG+fVeNrxgUkXt0785xRRcXi+h5KB9FMPkHq7bucpGaDKyNmQo99oeKdwOaAtw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=oP4ljmXdqQJW7uv17WJwN3qmxwNzYLPkbcPMjy036rc=;
+	b=Gz3KbOlAvTS1hzIglK8Uq1oKKBICYhif7MEI2wm/gH6vJQUI2FQA/mX0FUTQlVEBti6X
+	 8ojejpdvamVvuzF2iy6qEC0pcimICorrVSZzOdv2MuZ4aasmeClb/zKeSdL7MoncIEA+H
+	 4g92MI59aOVKle41gpE23vFZY39Tt//g30J58wW0M1MF6OMVlMJ/OZSeXlT4m5YnHfTV9
+	 JpsuJj3y4E8OW4rdExspEMvzH1xaIctcMP6z2U+ZelPsOOBU3x5g1PXPLXybdC9clrFjI
+	 5o1wiK0UPeCp1hWDQyy+UTxIqt5oH5nD8dV8cPu3j+9klVZYDx+3mtg7jDvuMmrUT3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dO5nsucM;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JY4mh3sN;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD37606A31D;
-	Wed,  9 Dec 2026 12:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD37606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0D7606A32D;
+	Wed,  9 Dec 2026 12:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0D7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dO5nsucM
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JY4mh3sN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Su
-	dM1BIss8maAP8gmWJmbJAk/tGcHtpmA/8Mz9IOVtc=; b=dO5nsucMC+Epii32rx
-	cXTtjAwCq4+AhAqigcLSIcMGBc+Taz91r6/4cb6MZyOpCri82/2ZlM+lWyHg6SpS
-	RxZgRn/tw/AYTVkg2jXnDkLasZzHUym9wfl0b0Lv6fqL4Zxi9p1U44Ly2+Xh3dHU
-	01TiwZ4wG09KtZniiGGTKI504=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=oP
+	4ljmXdqQJW7uv17WJwN3qmxwNzYLPkbcPMjy036rc=; b=JY4mh3sNmrLmSeq7UI
+	FcWtZjRRcJ9XxIgMMzMkdXiiedc3Ab6bDaFull7pRfDRasXUAhZYzNRNdxnvqSRP
+	NsIXv7cs3BgrbXVGrnfhy1g0ZZjZE0c5HpRgSLdU31TMNbT2HmuqLkqxqP/4xroW
+	9PO7LbUobu4Pi9pFAwCZCGiBY=
 Received: from Precision-7960.. (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnD_WdTBlrrJ3_Ng--.5771S4;
-	Wed, 09 Dec 2026 20:42:08 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnD_WdTBlrrJ3_Ng--.5771S2;
+	Wed, 09 Dec 2026 20:42:07 +0800 (CST)
 From: Hans Zhang <18255117159@163.com>
 To: bhelgaas@google.com,
 	mani@kernel.org,
@@ -54,12 +53,10 @@ Cc: a-garg7@ti.com,
 	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hans Zhang <18255117159@163.com>
-Subject: [PATCH 2/2] PCI: sky1: Split root port and downstream config access
-Date: Wed,  9 Dec 2026 20:41:40 +0800
-Message-ID: <20261209124140.1766075-3-18255117159@163.com>
+Subject: [PATCH 0/2] PCI: cadence: Add ECAM support for HPA controllers
+Date: Wed,  9 Dec 2026 20:41:38 +0800
+Message-ID: <20261209124140.1766075-1-18255117159@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209124140.1766075-1-18255117159@163.com>
-References: <20261209124140.1766075-1-18255117159@163.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -70,75 +67,58 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnD_WdTBlrrJ3_Ng--.5771S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CrWkuFWUur43Gr1rAF18Krg_yoW8KF1kpa
-	1qqryakF48XFW3uanay3W5GF1av3Z3A3yDA397Cw1qvFya9a4UtF9a9FyYyFn3GrWxXry3
-	XF4DtFyxGrs5AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pN1v-UUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7ABcAGsZTKCx+wAA3k
+X-CM-TRANSID:_____wDnD_WdTBlrrJ3_Ng--.5771S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur1ktFWrAryrXrWxGw15Jwb_yoW8uFW7pa
+	9rWF1SyFZ7JFWSka9rWa1rXFy5ZFZ3Ja1jkwsrtw1UAwn09ryUCr4293WrGF9rWryfJw1j
+	vFn8Za4xCrsY9a7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUjhF7UUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7B9b-msZTJ+xngAA3Y
 
-The sky1 root port's Bridge Control and PCIe Link Control registers are
-controller-internal and are not exposed through the ECAM window.  Use a
-dedicated set of pci_ops for the root bus that redirects those registers
-to the controller's register space, and keep the generic ECAM ops for
-downstream buses via child_ops.
+This series adds ECAM (Enhanced Configuration Access Mechanism) support to
+the Cadence HPA (High Performance Architecture) PCIe host controller driver
+and enables it for the CIX sky1 SoC.
 
-Signed-off-by: Hans Zhang <18255117159@163.com>
----
- drivers/pci/controller/cadence/pci-sky1.c | 33 ++++++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
+The HPA driver currently programs outbound region 0 for a single-function
+configuration access.  HPA controllers can instead run in SBSA mode, where
+outbound region 0 routes the ECAM address window to the configuration space
+of the whole downstream bus range.
 
-diff --git a/drivers/pci/controller/cadence/pci-sky1.c b/drivers/pci/controller/cadence/pci-sky1.c
-index 82f4ae5c04a8..42e545827699 100644
---- a/drivers/pci/controller/cadence/pci-sky1.c
-+++ b/drivers/pci/controller/cadence/pci-sky1.c
-@@ -130,6 +130,36 @@ static const struct cdns_pcie_ops sky1_pcie_ops = {
- 	.link_up = sky1_pcie_link_up,
- };
- 
-+static void __iomem *sky1_pcie_own_conf_map_bus(struct pci_bus *bus,
-+						unsigned int devfn, int where)
-+{
-+	struct pci_host_bridge *bridge = pci_find_host_bridge(bus);
-+	struct cdns_pcie_rc *rc = pci_host_bridge_priv(bridge);
-+	struct sky1_pcie *pcie = dev_get_drvdata(rc->pcie.dev);
-+	void __iomem *addr;
-+
-+	if (PCI_SLOT(devfn) > 0)
-+		return NULL;
-+
-+	/*
-+	 * The root port's Bridge Control and PCIe Link Control registers are
-+	 * controller-internal and are not exposed through the ECAM window.
-+	 */
-+	if (where == PCI_BRIDGE_CONTROL ||
-+	    where == CDNS_PCIE_HPA_RP_CAP_OFFSET + PCI_EXP_LNKCTL)
-+		addr = pcie->reg_base + where;
-+	else
-+		addr = pci_generic_ecam_ops.pci_ops.map_bus(bus, devfn, where);
-+
-+	return addr;
-+}
-+
-+static struct pci_ops sky1_pcie_own_ops = {
-+	.map_bus = sky1_pcie_own_conf_map_bus,
-+	.read = pci_generic_config_read,
-+	.write = pci_generic_config_write,
-+};
-+
- static int sky1_pcie_probe(struct platform_device *pdev)
- {
- 	struct cdns_plat_pcie_of_data *reg_off;
-@@ -162,7 +192,8 @@ static int sky1_pcie_probe(struct platform_device *pdev)
- 	if (IS_ERR(pcie->cfg))
- 		return PTR_ERR(pcie->cfg);
- 
--	bridge->ops = (struct pci_ops *)&pci_generic_ecam_ops.pci_ops;
-+	bridge->ops = &sky1_pcie_own_ops;
-+	bridge->child_ops = (struct pci_ops *)&pci_generic_ecam_ops.pci_ops;
- 	rc = pci_host_bridge_priv(bridge);
- 	rc->ecam_supported = 1;
- 	rc->cfg_base = pcie->cfg->win;
+  - Patch 1 adds cdns_pcie_hpa_create_region_for_ecam(), which programs the
+    SBSA control register, the root port request ID, the primary/secondary/
+    subordinate bus numbers and outbound region 0 for ECAM accesses, and
+    uses it when the glue driver sets the ecam_supported flag.
+
+  - Patch 2 makes the sky1 glue use a dedicated set of pci_ops for the root
+    bus so that the root port's controller-internal Bridge Control and PCIe
+    Link Control registers are redirected to the controller's register
+    space, while downstream buses keep the generic ECAM ops via child_ops.
+
+This ECAM support was deferred from the HPA series; the earlier review
+feedback is addressed here:
+
+  - The ECAM base address is handled as a 64-bit value using
+    lower_32_bits()/upper_32_bits().
+
+  - The ECAM window base is programmed with 1 MiB granularity (bits [31:20]
+    of CPU_ADDR0) because each bus maps to a 1 MiB configuration space. The
+    256 MiB alignment implied by the PCIe spec for a 256-bus range does not
+    apply here since each controller is assigned a smaller bus range (48 or
+    64 buses on sky1).  The PCIe-side region is sized to the full 256 MiB
+    ECAM space (2^28) so that all 256 possible buses can be addressed.
+
+Tested on a CIX sky1 based board: the three enabled root ports enumerate
+correctly (two RTL8126 NICs and one NVMe SSD).
+
+Hans Zhang (2):
+  PCI: cadence: Add ECAM support for HPA controllers
+  PCI: sky1: Split root port and downstream config access
+
+ drivers/pci/controller/cadence/pci-sky1.c     | 33 ++++++-
+ .../cadence/pcie-cadence-host-hpa.c           | 93 ++++++++++++++++++-
+ 2 files changed, 124 insertions(+), 2 deletions(-)
+
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
 -- 
 2.43.0
 
