@@ -1,63 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835305;
-	b=KZ598tiJ9VzJNjCcb48YqTQfM2KWlDJNsk3FDdIBCkcHNnOd6XoO4QiSsI9UkZy6P4JQ
-	 R7R1J1NuJ0Foph9Wbyk5ksYWrRT6PtAXDYcCEU8OpwLwvdjwqvMAFIEPMwJqeJiMZwqiZ
-	 9vUlKGLJMyPBKoVcW1u59o8J51rCeb+eCcZfOzqOGXnjw1Qux6oWDEhTv2C2wQfG5nPCg
-	 sdAiyAoFXQ5ji1AOnYA0bRG/SINuA7sysNNj66k13111qFJbBOG5LXDcM/LumOI3PvZmM
-	 u4XpPBqG4nJCKzX7bXCA0VLl9yA96SYIABmkp7xHjsLue7HqkmLMn8R87xTMaZkW9vg==
+	t=1796835371;
+	b=d9m9E4F1pNLXaUT65bSfJdAkYmgM2z4m4SbN9cMB5A/HzIWiDoqrr51h+tX5XqKteBqB
+	 pjlDieVpIpEQq4hccTcbHVGdN1Qa9O3wPR7Z1N4HaRt+/5ik3p7tOjrdoLUPpi6sItYiV
+	 DJRvGs3kb/sOn4Hz/tOrDBzDuo6YHwlaWbHHORK+giUk8AOffmH85QQMOfGpTQtj5p32G
+	 iPBbszxZaMXMQD7+KFf3w2ciERqCGMN5L+JTS45gyRQvvsEYs1dHwzXVhuEOt0xFDunqR
+	 Hkf3RkRBnqXmsURghrAMUGZR+ASRb27dV870qq/tD88ZFDwq1xl2xujmh27s1Tz3+OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835305;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=;
-	b=p8bYeTEG83nxmXjOPSqo2wYh/Kz6xsLcnFr/6IlGiZSZ3ufehZuXdaSc11FFwC3IP8J2
-	 hWQX3XQilgDDVc7vCC9HJrfMgFbuZCQqt9inIdMeI5BVGW/u2cDhjVDtIorK+UtywblBz
-	 cyg3YOKCiPIID8NoCeH6/wY9pmi2bPb3yRjxSE75AWzLGlp7KPLpf+nmafiXMbrNZXUt8
-	 OmmCVyRscUK4JG76eoapU7gUe8IZRPFgD/IXKajABFsXFxmqnQWyxdUCT6Zot+BqZroMr
-	 2NGNudIX1b2Fs2CB5MpX/kvBREIOtkKWaRPcwrzMcAnTquFIWmdJw/imIHivGiCI3Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835371;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=HnFHWFZUFnemfZR43L0NjwF+twHozSxVfzU1MzPum8E=;
+	b=DaTp93RTSf2uXrQ/xpRakGV+zq4W2iVJ8lOq9B8cIFlku4X3Uc7+SsYYgLGr1KEaJvLh
+	 +4FsckbVEs56mdeFdjzCF5f+dgYIPDHdAfJ3oVMxQM5ArC2AXB/WtTgWX6K7rU3Q94qTl
+	 4kv7GFq6Z4qi80+dm2XUZFmKrs/jRPrVbQhNBJ4dmdJDXxNHenqOPSS+wSRmhhjowIAJ4
+	 lxnPbCxJFMXeCtfxcbgmrt3PIezD9VtPJ2OuXECdjCFsuHuFSo69H6AoF9yi0JpcpW8mn
+	 YXrHMapDCrp2zYcgb06IS7MW3MosJ47A992srXa/Ir9rXVlLTDtXvJPeaAVtaEPtATg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ysh/g7lR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA2E606A32D;
-	Wed,  9 Dec 2026 16:55:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysh/g7lR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054361F00936;
-	Wed,  9 Dec 2026 16:55:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835304;
-	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ysh/g7lROfWMNnIq9PSDjbtXAhwbaDst+TO5Pa9BFoTULbnK185IoQOLVjzVmtYSU
-	 XAcz0YO1w8VcrEY1FTn3YYP/EWbDrfVkO5Z3q3u61VbOCYIQHTJK8UWsPoiZYADRhy
-	 syq/oeUiQ71Us3R0fmO3ivbwV6h+V7Wm5M4ZiMFLBTwJUT96/G3dsvuwUCr+3e9vyp
-	 nEiKsdvZMM2C5ryi5Grn5tTy5rnaLKYSb4iVkh8/MpsOIAMGWQL1biYnpJXE0a7R+R
-	 0rCld8RztAFTAef3I8rHjYHvbemSbDDwanXPYAf2kvl1tmm6LR3sIPL17YrDo8yRD0
-	 y6GFJomCkLcwQ==
-Date: Wed, 9 Dec 2026 17:54:59 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
- unmasking it
-Message-ID: <axmH4_PRhFT0Pdr1@ryzen>
-References: <20261123121217.1107902-2-cassel@kernel.org>
- <179680191957.82809.8414332996685211269.b4-reply@b4>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC72606A684
+	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 16:56:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99C41F0092B;
+	Wed,  9 Dec 2026 16:56:07 +0000 (UTC)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -67,41 +36,44 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179680191957.82809.8414332996685211269.b4-reply@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] PCI: uniphier: Tear down legacy interrupts on host
+ removal
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: hayashi.kunihiko@socionext.com, lpieralisi@kernel.org, 
+ kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com, 
+ mhiramat@kernel.org, p.zabel@pengutronix.de, robh@kernel.org, 
+ linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261130-7242f82796-u44-0@mail.sdu.edu.cn>
+References: <20261130-7242f82796-u44-0@mail.sdu.edu.cn>
+Date: Wed, 09 Dec 2026 22:26:03 +0530
+Message-Id: <179683536385.82809.1150165211496527075.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=495;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=JE3Fa84WntYkJIB6OLiVN0oFtgeziVq2SxTJ/bmLbO0=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYgm8aW0ybMdERT0JwtBWFSyocDLV10yVNNgt
+ VUz9VvYgBSJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmIJgAKCRBVnxHm/pHO
+ 9cgoB/45byKz+jH/M8xUO8HUbU4mJQLxgYISkvUEPJTEmIts9cU0ZI8W0hgYtxe/Nh4uYCoq4aP
+ D/T348uFvCR/N98k9mtFXTCDDjWzEN/80Ijhsx2eGtdOqorqf2DKsb3dlwV5kAebkcTJs97b0I3
+ UMQZfiUVB+ARetPxHrXe/gRo+yi3bLHAyQ9MaQTgfF0yx2G6zGiXmk5SLkTo9w2vGn4K3nIWFlw
+ NvTSnX+Irhi63CB3+FuhzA83rDv7zEHiYUc0Bt4DuhOACCo04wPd+/E0QObdrfdhBKj4WVYtRw7
+ BCrQXfRC27astJpMxb76qVSztun3yWEJWGqROebtNkjWlXkA
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On Wed, Dec 09, 2026 at 01:08:39PM +0530, Manivannan Sadhasivam wrote:
-> On 2026-11-23 13:12 +0100, Niklas Cassel wrote:
-> > PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
-> > the RK3568 TRM "is asserted after power-on reset until first link up".
-> > The bit is thus already pending when the driver unmasks the interrupt
-> > after resetting the controller, both in probe and in .reset_root_port(),
-> > so the interrupt fires as soon as it is unmasked, even though the link
-> > is up. Since each recovery resets the controller again, this results in
-> > an endless loop, as seen on a Quartz64 Model B (RK3566):
-> > 
-> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
-> >   pcieport 0000:00:00.0: Root Port has been reset
-> >   pcieport 0000:00:00.0: AER: device recovery successful
-> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
-> > 
-> > Clear the bit before unmasking the interrupt, and in .reset_root_port()
-> > only unmask it once the link is back up, like in probe. Also keep the
-> > interrupt masked while .reset_root_port() resets the controller, so the
-> > link down caused by the reset itself is not reported.
-> > 
-> > Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
-> > Reported-by: James Le Cuirot <chewi@gentoo.org>
-> > Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Niklas Cassel <cassel@kernel.org>
+On 2026-11-30 00:30 +0800, Guangshuo Li wrote:
+> The host driver leaves its chained handler and INTx domain installed
+> when host initialization fails or the driver is removed. Detach the
+> handler and release the interrupt mappings in the host deinit callback.
+> On removal, stop the root bus before releasing the controller resources.
 > 
-> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Since this is a recent bug, it would be nice if this patch could be picked
-up during this release (7.4).
+Sorry, this is not recommended. Please see the NOTE section:
+https://docs.kernel.org/PCI/controller/pci-controller-drivers.html#remove
+
+- Mani
 
 
-Kind regards,
-Niklas
