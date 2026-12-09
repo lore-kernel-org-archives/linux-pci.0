@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844098;
-	b=sOEvEti5cMbOT3eHlCw2X/2JJpdSCGOnKRROrGXozA+qxQJeAkXEzV2sR1FA58G6/JF2
-	 w3KME98j4dDhLxgcP0nll7gMOjjwuAsD35egj9Q5yHWFVK36l6k8zrvLSZs+yMYOH9FiM
-	 u+v66nMFNRLA0Xi6ku6ITIpGs7tRww/EZOASFU8iC/s0Z/0KpAPORZF3ox+hIDqDCmSrq
-	 fVi8gU5mB4CQivEuYZ/tWXYvHJgNNNStahibegmbvJVsX6bzZaoWZ5NoNkdIbffYT/EsV
-	 QDoEuAv+gizquwpe8LPAfnApUb6ajtnXNomYNiUzeHJqA4kHPrVozdBKh0Miu7qd0yw==
+	t=1796844552;
+	b=kc3ULeMcSjsDARXlkBTAMHrWBRtqFYNZJXxHYXV17uQRC4ZYry6lLaZscsGhfzM2l7XC
+	 4uKqs6+ni5MmDCQxvoqxI1bspPd0C33QloG/SyRRjWWo3wEW+RfpeWF4zcF9fVTQkWn7q
+	 clBig27Re8/g3KDcb1J0RjqR9sCEEVd8a4GXzsx6pUbWBqaubb9PjPIJoSIibc5KdCkHy
+	 scPgAfIm83ygDcKaeUsc52GA3TDyCj16Q7J+XtBMYJK9BvZ5GMnKExWoVDqbmmDHa7WDY
+	 90g2ONf5cpu3GYBVQcezZkmXIaQEV3nk8SPoBB/XUg81pF2rd4hQGGDYHvPaG+DERKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844552;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=R5K52y/hDlOHoPgREL15do878tTrc7J1vqsfsCrJMd0=;
-	b=hoCu7q9uOL60sy8CtYt2Ue3gwSts8uz1xXQ2j6R/jrgGjsSGdOFJlg4m72VcBmXkGIsg
-	 7/dIdPJlTMABUhVgHKK1pOjD+Q8D+SQtCieImmblcCf5r0ANKnj4N5OQIGG/aFea+ssH+
-	 59AvXmDXohp5h6Tvj80sX2QQzfI4E/f+SvnbrXGW87EyJsGg73g7CDGIAJmKsGW6QM6KD
-	 4GMX/kcZIemxWEQkmbzsy/rpqPN9WqB+b/FHSNNqdBq3T7SYvYDgFi06GZkX26r6fowyA
-	 COyG4fn780sLO3+w6QbMBB5uhncLR0Xl60K/zgRNBpL5xfOQg9X8s5coqybswi9uppg==
+	bh=Az+tYgeJx7P5Xni2R0KrEENjnQpi89+4c3ZDMwIyR4o=;
+	b=BR7GNRByZLRACw93o42p/d/AlHC+M5y6vV1iQFcmOX30vL+COo81CbLGKr0MncqB18oj
+	 dc1lwsSzxqfclwzTvPEM6+h5QfkTwJ6L9SpvshhejvAFEnA00fUlfru073h02lZh09UBC
+	 ec4rTk3FIasE25G5/MzeytusuLgQB3VGS5XyjqMXPqlklU+PpJHqZlB06Njeiw+BMvqi1
+	 kv3VOM5Q3zkKeI4HZX9mo+YsGm7dpHPnHIYo2z2kTgA4gNSHNBMhKFQaY1CjpD3x6tJ1D
+	 Je6swkEAr8DftSKQ5PSI6vVAPBB2MAM5eFGu3gdF0C5Em6GAexAmVkIMFaIFHN7Llww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx80vdCN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4fQWGOK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A725E606A323
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 19:21:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11077606A31A;
+	Wed,  9 Dec 2026 19:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx80vdCN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257A11F00A07;
-	Wed,  9 Dec 2026 19:21:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4fQWGOK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628471F00936;
+	Wed,  9 Dec 2026 19:29:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844098;
-	bh=R5K52y/hDlOHoPgREL15do878tTrc7J1vqsfsCrJMd0=;
+	s=k20260515; t=1796844551;
+	bh=Az+tYgeJx7P5Xni2R0KrEENjnQpi89+4c3ZDMwIyR4o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tx80vdCNx0Iq4Z5zzT3IFY5awcnhsxadQ2fq6zzwjvtW1NOBS5sc6rC1hqWMcQIOb
-	 ypyjPbzfYzQ5bMwIdAzPfE4XXnk1LkPzIPRjaPVmqE6C1bG0Jm3BMfXvmeOB3W4xP1
-	 /9mwAtgfpE3mhPH53IqiFZ1D+h89tfXdQKEXIZ1n3hBQBaJ8VuY+sywwsCbaw0+lrS
-	 P1H4SiSoHk8JfFBUmbNKX9R8PfD+cgD/Xlll3mbNT9y0PjWt50F8DokwkrpbtHjMZH
-	 2lHe2cHEDFJ8AOU0YMYR0O7eqcZokFRYYUK9YguwOhORB3XuNKbzf3DQzQ9nwtS6oK
-	 TR9LXFYG+4KjA==
-Message-ID: <sashiko-outbox-259438@kernel.org>
+	b=F4fQWGOKUh8iGShgYcrZu5j7tOxZkPMyHVGoP8WT9SKWwv7PyrQVfjcqTTo9qdr6M
+	 +IsYeoazukNtnuG1TvR94sL9urqOB25x8ErcpWt6FJYiQ7/K/yr0S/MqdI3qFgc1td
+	 i9n5jWvNDx+fZk9kzR/E6BKKiZauHvsD0robkQJZ7TH4H108FbkUReDGvCcDSmF+Qy
+	 MonYcs0Q/HtCXPzgDZ2LepJUXFZ1RZYNviYeOTbH5YMJAdkibpFntr+bqk0WdvL4TQ
+	 5qCtSzZp3zPrqrSfjui3hXsOSoWxwJOm2w0bnpa4CKIfy63M/E94xq8ska3rJpD/vQ
+	 Ldh1moy0u4o3Q==
+Message-ID: <sashiko-outbox-259476@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/sysfs: Move lockdown check to pci_write_legacy_io()
+Subject: Re: [PATCH v5 1/2] PCI: of: create a helper for building a ranges
+ property
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261209190745.3877408-1-kwilczynski@kernel.org>
-References: <20261209190745.3877408-1-kwilczynski@kernel.org>
+To: "Alex Elder" <elder@riscstar.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261209191511.2042230-2-elder@riscstar.com>
+References: <20261209191511.2042230-1-elder@riscstar.com>
+ <20261209191511.2042230-2-elder@riscstar.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -59,35 +61,145 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:21:37 +0000
+Date: Wed, 09 Dec 2026 19:29:10 +0000
 
-> Currently, pci_write_legacy_io() lacks the security_locked_down() check,
-> so writes to legacy I/O ports would succeed even while the kernel is
-> locked down.
->=20
-> Commit dc76258d0132 ("PCI/sysfs: Fix out-of-bounds read in
-> pci_write_legacy_io()") changed the context lines around the first hunk
-> of the patch for commit 747b9bbbbdfd ("PCI/sysfs: Add lockdown checks to
-> legacy I/O and memory handlers").  Each hunk then applied with fuzz to
-> the next function:
->=20
->   - the hunk for pci_write_legacy_io() applied to pci_mmap_legacy_mem(),
->   - the hunk for pci_mmap_legacy_mem() applied to pci_mmap_legacy_io(),
->   - the hunk for pci_mmap_legacy_io() applied to __pci_legacy_is_visible(=
-).
->=20
-> While the kernel is locked down, __pci_legacy_is_visible() returns
-> [ ... ]
->=20
-> Fixes: 747b9bbbbdfd ("PCI/sysfs: Add lockdown checks to legacy I/O and me=
-mory handlers")
-> Reported-by: Jiri Slaby <jirislaby@kernel.org>
-> Closes: https://lore.kernel.org/all/8a8fc5b8-cccf-4849-a0f4-b7878f1de511@=
-kernel.org/
-> Signed-off-by: Krzysztof Wilczy=C5=84ski <kwilczynski@kernel.org>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] PCI: of: memory leak in of_pci_prop_ranges()
+- [Medium] PCI: of: unlocked two-pass resource scan in
+  of_pci_build_prop_ranges()
+- [Low] PCI: of: wrong struct name in of_pci_build_prop_ranges() comment
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 35ea207321e032afe14d3cf74f2bbeff07a855af
+Author: Alex Elder <elder@kernel.org>
+
+PCI: of: create a helper for building a ranges property
+
+This commit moves the logic that builds the "ranges" property cell array
+from of_pci_prop_ranges() into a new of_pci_build_prop_ranges() helper.
+
+> diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+> index bc0827e73871f..b6495e41d6684 100644
+> --- a/drivers/pci/of_property.c
+> +++ b/drivers/pci/of_property.c
+
+[ ... ]
+
+> @@ -104,60 +108,96 @@ static int of_pci_prop_bus_range(struct pci_dev *pd=
+ev,
+>  					       ARRAY_SIZE(bus_range));
+>  }
+> =20
+> -static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset =
+*ocs,
+> -			      struct device_node *np)
+> +/*
+> + * Build a "ranges" property value that defines the mapping between
+> + * child and parent PCI address space for each of the given PCI
+> + * device's resources.
+> + *
+> + * Returns a dynamically allocated array of u32 devicetree cells, or
+> + * a null pointer if allocation fails. The cell array is built as a
+> + * of_pci_prop_ranges structure consisting of 8 32-bit cells in host
+> + * byte order. It is suitable for use as the value of a PCI device
+> + * node "ranges" property passed to of_changeset_add_prop_u32_array().
+> + * The total number of cells in the array is returned in *count.
+> + *
+> + * Caller is responsible for ensuring the returned pointer gets freed.
+> + */
+
+[Severity: Low]
+This comment names of_pci_prop_ranges (the function below) as a single
+structure, whereas the cell array is an array of struct
+of_pci_range_entry.
+
+[ ... ]
+
+> +	/* First count how many resources will get a range property */
+> +	res =3D pci_resource_n(pdev, first);
+> +	for (i =3D 0; i < num; i++, res++)
+> +		if (resource_size(res) && !of_pci_get_addr_flags(res, &flags))
+> +			resource_count++;
+> =20
+> -	for (i =3D 0, j =3D 0; j < num; j++) {
+> -		if (!resource_size(&res[j]))
+> -			continue;
+> +	entries =3D kzalloc_objs(*entries, resource_count);
+> +	if (!entries)
+> +		return NULL;
+> =20
+> -		if (of_pci_get_addr_flags(&res[j], &flags))
+> +	ep =3D entries;
+> +	res =3D pci_resource_n(pdev, first);
+> +	for (i =3D 0; i < num; i++, res++) {
+> +		u64 size =3D resource_size(res);
+> +
+> +		if (!size || of_pci_get_addr_flags(res, &flags))
+>  			continue;
+
+[ ... ]
+
+> +		ep++;
+> +	}
+> +	*count =3D resource_count * sizeof(*ep) / sizeof(u32);
+
+[Severity: Medium]
+Can this two-pass scan overflow entries if a device's resources change
+between passes?
+
+During hotplug or sysfs rescan, pci_device_add() exposes
+resourceN_resize before pci_bus_add_device() calls
+of_pci_make_dev_node().  Since of_pci_build_prop_ranges() holds no
+resource lock, a concurrent CAP_SYS_ADMIN resize can mutate BARs:
+
+CPU0                                CPU1
+pci_bus_add_device()                __resource_resize_store()
+  ...                                 pci_resize_resource()
+    of_pci_build_prop_ranges()          ...
+                                          reset_resource()
+      pass 1: skips zeroed BAR
+      kzalloc_objs(..., resource_count)
+                                          pci_dev_res_restore()
+      pass 2: ep++ past entries  <-- slab out-of-bounds write
+
+If resource_count was 0 in pass 1, kzalloc_objs() returns ZERO_SIZE_PTR
+and pass 2 faults immediately.  In the opposite order, pass 2 populates
+fewer entries than resource_count, so *count emits trailing zeroed
+entries.
+
+Allocating the fixed upper bound (num entries) in a single pass and
+computing *count from (ep - entries), as of_pci_prop_ranges() did
+before, avoids the race.
+
+[ ... ]
+
+> +static int of_pci_prop_ranges(struct pci_dev *pdev, struct of_changeset =
+*ocs,
+> +			      struct device_node *np)
+> +{
+> +	u32 *value;
+> +	u32 count;
+> =20
+> -	ret =3D of_changeset_add_prop_u32_array(ocs, np, "ranges", (u32 *)rp,
+> -					      i * sizeof(*rp) / sizeof(u32));
+> -	kfree(rp);
+> +	value =3D of_pci_build_prop_ranges(pdev, &count);
+> +	if (!value)
+> +		return -ENOMEM;
+> =20
+> -	return ret;
+> +	return of_changeset_add_prop_u32_array(ocs, np, "ranges", value, count);
+>  }
+
+[Severity: High]
+Does this leak value?
+
+of_changeset_add_prop_u32_array() copies the array into its own
+allocated buffer and does not take ownership of value, so the buffer
+returned by of_pci_build_prop_ranges() is leaked on every call to
+of_pci_prop_ranges().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209190745.3877=
-408-1-kwilczynski@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209191511.2042=
+230-1-elder@riscstar.com?part=3D1
