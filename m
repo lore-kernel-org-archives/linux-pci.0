@@ -1,88 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834885;
-	b=Cz2IPZ4xQ9uhAuOwYuX2iVYtacAAMNro902ZgMdxRtRRcC5nVcHFuR1TiLtciYseInW6
-	 QkKEE0Hk9R2Qj1jrIJhlbLYNb3JKMg5NcVcfjPYwrTq2i0xm8eOWNuYq1X7DHqCvapUOh
-	 oFlj6sxDQMkyDBoiBHcTVj6NjE+LDEMTCQSzgMBYtskwbSDy0JEQ7PpU44+hAffsLEjj9
-	 htEDMTjveRJUrY4SodFXcL+4AuYf9GZnbE6Io767VdnikxL3U/3pkE1YFW4lfmOs29c/6
-	 AKsPnmt4ZaLMFlx7NpQppaJY+22ODgzmvJKPOkbX012c5g8qbVNbB2X5WM8WHoeN4NQ==
+	t=1796835305;
+	b=KZ598tiJ9VzJNjCcb48YqTQfM2KWlDJNsk3FDdIBCkcHNnOd6XoO4QiSsI9UkZy6P4JQ
+	 R7R1J1NuJ0Foph9Wbyk5ksYWrRT6PtAXDYcCEU8OpwLwvdjwqvMAFIEPMwJqeJiMZwqiZ
+	 9vUlKGLJMyPBKoVcW1u59o8J51rCeb+eCcZfOzqOGXnjw1Qux6oWDEhTv2C2wQfG5nPCg
+	 sdAiyAoFXQ5ji1AOnYA0bRG/SINuA7sysNNj66k13111qFJbBOG5LXDcM/LumOI3PvZmM
+	 u4XpPBqG4nJCKzX7bXCA0VLl9yA96SYIABmkp7xHjsLue7HqkmLMn8R87xTMaZkW9vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834885;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Gr3RZJD9vmr40GM1RdT+UxA0WyBbTcckvl/tQSdltdE=;
-	b=Bg6abHSV0m2+UZQrdDSuj8wY0FGFtnQSYWhd8QZT2zXBZF1jsGRlPmTPVdUOVw2ervt5
-	 DEN8QXkOiIJL5BydJ3dDQFLHlevbMFCx4d8m6fjAPmqUpk6nUhAU85HT+W4KbldqlRoy+
-	 0lTehslYgqsssh6ApLKkxEAp+/LcdcvHAVEhuIELl2WoUVzSMn/K6tU4GoY5ei8YZDxYi
-	 5yJfsNPEIcRwtEg6PcIATnBoNjTxefkM0g/SGDJl8gAUzB8UhcmQu6Jg0TA7hbzulLr/a
-	 +tQZMAKiVkhMTxb4oSBZFbBwoq+zBP9wqsdgsNef9NCoB8dkk8D3dqRJfqRfOdwyn8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835305;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=;
+	b=p8bYeTEG83nxmXjOPSqo2wYh/Kz6xsLcnFr/6IlGiZSZ3ufehZuXdaSc11FFwC3IP8J2
+	 hWQX3XQilgDDVc7vCC9HJrfMgFbuZCQqt9inIdMeI5BVGW/u2cDhjVDtIorK+UtywblBz
+	 cyg3YOKCiPIID8NoCeH6/wY9pmi2bPb3yRjxSE75AWzLGlp7KPLpf+nmafiXMbrNZXUt8
+	 OmmCVyRscUK4JG76eoapU7gUe8IZRPFgD/IXKajABFsXFxmqnQWyxdUCT6Zot+BqZroMr
+	 2NGNudIX1b2Fs2CB5MpX/kvBREIOtkKWaRPcwrzMcAnTquFIWmdJw/imIHivGiCI3Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="r9VdTBf/";
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ysh/g7lR";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE24606A33F
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 16:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE24606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA2E606A32D;
+	Wed,  9 Dec 2026 16:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=r9VdTBf/
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-716b58a4365so588062eaf.3
-        for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 08:48:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796834884; x=1797439684; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gr3RZJD9vmr40GM1RdT+UxA0WyBbTcckvl/tQSdltdE=;
-        b=r9VdTBf/nQm5JPNVVy4FuE273Wfi9vCiOC7v2IL6PPm7o+RV+QRghsfciejPAdQrtc
-         HS7kyK/GnK4fgC/BaACzduaPZLhOAF7TNus1O8uWPKxUPfsATgxwHeuY+/TFaObsAREv
-         O++sPfkExOnBFdEQosVq2Sn7lM5IIVMWRmgPWgU1s32Sb0PSfL8RKcGEK5YL9Jii9nx2
-         ZZTsx1gD91+BCTwioH4uAq/WCTSdwU9wQroTDRkMEK2zQ7yGPrAnEbnGZu5qFEtLnbXu
-         ERJDBEfj3MmtxzfXUKxwReZ7/hcRTlXQNbh4SjL9ACg40PMFTlmsEHAS0zY1mIgssI88
-         jh8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834884; x=1797439684;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gr3RZJD9vmr40GM1RdT+UxA0WyBbTcckvl/tQSdltdE=;
-        b=DdQYVPX1kIbw5T4YaJLMylV4ZHs0vPeoG5YbwDr8imUYx1pjqe1e+5v7U6qjQm3r+p
-         CYXtYcNQ4bIAQCTWItar2ZvsV2+MUBvXUDM0/l6oqu71OQsssn3k8OL2RMrM1Z2pK8J4
-         X+GzBUZi//Y0mVOTkSD5tD0yUx1MYXxRjrjT/9QB6qT26tkxlFT78uwyQXCpJnCFtESH
-         x3B0Uguk3RjvL3E4dk/5fVWtqfjNfYdSnLN9PytYtS0sI6UnzpM7b2sTMSaQWjhSHuWo
-         HY50w73+VK/uOccRkpNRBocUOUc6J7o7Uavs4qDMlX7mDO63PcGTHoSrc01UDx3eIK2Y
-         3fLw==
-X-Forwarded-Encrypted: i=1; AL+hErGk3swl4LGu5Rx2+PMPKWsk+ZUflgkiWsHWHWI9v94xbVLSSEgKHTOwc1PQCd/CMWieCzdBi5wGmWg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8x8yzUbh5xmH0YgcKXUi3RWSlbskG0N5WoPpC7vF/yyV7Uqrlw
-	umJ1k3JFo6EGmVcWHI9aPYHVQAmA5TYOQaibW7C4tM5hyatvKsbVgiR0NIh+ckhxir0=
-X-Gm-Gg: AZFdTZc09gbO0e9lbtVPtBOWvbpLqhvaCkSoF0hSP/zq0dwkGlYLqzSnoMVBkCK02+R
-	qcLJ4RBT50s6Cp1gAb+ZWEFZkTuep4oUfttzskxV0Y83E/i3YaFDcFiH2+CAygBnabVhnlvoO+g
-	DyoYjsXw/3KD+IhJcJBUhAWWXMrwn0k8PvcBzhJco+hcaEyosmUKvcH07aMl0AvAKs5cUiTVXy3
-	9/7FzUQgGCKTEFDD2gaGFhNYqCQsa4Pgy7SgKgxBjHf8MkctzVbNVJRIYEYClzVEpgmFVoHcSqc
-	IRLTGKkyalbvDWutp6qEvUvgiaImxJ87e0LoaQNdSuoNy742bQe8t2uujn6EqfaviryswXvpScw
-	GeFMfl6rkIk5y10sabDag/lwTiwPOBVSrNQdmvXl9mS8kaJlpK/zkp32bk+JZ63DhL5yMc5i6L/
-	cFwVZYXYU4r9eE+FtjQj6D5V5WzlhfIWf3HCZ5nbWuO/nZftpo6NYAIuFgK11GYoxfQMRthOWjg
-	M+hDE/BpXciC2Iih38k8ZAOPcGjM/Ofb7fPt3l9lQd4SlkJfe0PLmoXVFncee3iVCohY8HNWXoV
-	nStu0iNNwyC200AUXqvo7MXFYV8QF1lj
-X-Received: by 2002:a05:6820:c7c5:b0:6dc:e1c3:b2a7 with SMTP id 006d021491bc7-71c29a5cc1bmr1857076eaf.74.1796834884147;
-        Wed, 09 Dec 2026 08:48:04 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d47aa27sm2920592a34.0.2026.12.09.08.48.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 08:48:03 -0800 (PST)
-Message-ID: <3e591ef7-41a6-4171-a4d5-d8b4e18ff34e@riscstar.com>
-Date: Wed, 9 Dec 2026 10:48:02 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysh/g7lR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054361F00936;
+	Wed,  9 Dec 2026 16:55:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796835304;
+	bh=XfT6x3CVzwY1D4PO7UfEDjsvYzVFC4lu/QSAm6TZQoE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ysh/g7lROfWMNnIq9PSDjbtXAhwbaDst+TO5Pa9BFoTULbnK185IoQOLVjzVmtYSU
+	 XAcz0YO1w8VcrEY1FTn3YYP/EWbDrfVkO5Z3q3u61VbOCYIQHTJK8UWsPoiZYADRhy
+	 syq/oeUiQ71Us3R0fmO3ivbwV6h+V7Wm5M4ZiMFLBTwJUT96/G3dsvuwUCr+3e9vyp
+	 nEiKsdvZMM2C5ryi5Grn5tTy5rnaLKYSb4iVkh8/MpsOIAMGWQL1biYnpJXE0a7R+R
+	 0rCld8RztAFTAef3I8rHjYHvbemSbDDwanXPYAf2kvl1tmm6LR3sIPL17YrDo8yRD0
+	 y6GFJomCkLcwQ==
+Date: Wed, 9 Dec 2026 17:54:59 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
+ unmasking it
+Message-ID: <axmH4_PRhFT0Pdr1@ryzen>
+References: <20261123121217.1107902-2-cassel@kernel.org>
+ <179680191957.82809.8414332996685211269.b4-reply@b4>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -92,35 +67,41 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Rob Herring <robh@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, bhelgaas@google.com,
- krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Andrea della Porta <andrea.porta@suse.com>
-References: <20261105212412.591931-1-elder@riscstar.com>
- <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4>
- <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
- <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
- <axeNsj2UpTgSCjji@debian>
- <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
- <73a5a2e7-d772-4401-a2cf-479d8624c6b8@riscstar.com>
- <CAL_Jsq+xz6oywHrGe9evnh66ggCSuoGtRGfUZ7QL=3P2Px3CrA@mail.gmail.com>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <CAL_Jsq+xz6oywHrGe9evnh66ggCSuoGtRGfUZ7QL=3P2Px3CrA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179680191957.82809.8414332996685211269.b4-reply@b4>
 
-On 12/9/26 10:32 AM, Rob Herring wrote:
->> dropped
->>       in the pci-ep-bus node name for a bus that supports
->>       multiple BARs.)
-> You will find that that gives warnings. If you have 'reg' or non-bool
-> 'ranges', you must have unit-address. When there are multiple entries,
-> it should match the 1st one.
+On Wed, Dec 09, 2026 at 01:08:39PM +0530, Manivannan Sadhasivam wrote:
+> On 2026-11-23 13:12 +0100, Niklas Cassel wrote:
+> > PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
+> > the RK3568 TRM "is asserted after power-on reset until first link up".
+> > The bit is thus already pending when the driver unmasks the interrupt
+> > after resetting the controller, both in probe and in .reset_root_port(),
+> > so the interrupt fires as soon as it is unmasked, even though the link
+> > is up. Since each recovery resets the controller again, this results in
+> > an endless loop, as seen on a Quartz64 Model B (RK3566):
+> > 
+> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> >   pcieport 0000:00:00.0: Root Port has been reset
+> >   pcieport 0000:00:00.0: AER: device recovery successful
+> >   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> > 
+> > Clear the bit before unmasking the interrupt, and in .reset_root_port()
+> > only unmask it once the link is back up, like in probe. Also keep the
+> > interrupt masked while .reset_root_port() resets the controller, so the
+> > link down caused by the reset itself is not reported.
+> > 
+> > Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
+> > Reported-by: James Le Cuirot <chewi@gentoo.org>
+> > Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Niklas Cassel <cassel@kernel.org>
+> 
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-OK, thanks for the explanation.	-Alex
+Since this is a recent bug, it would be nice if this patch could be picked
+up during this release (7.4).
+
+
+Kind regards,
+Niklas
