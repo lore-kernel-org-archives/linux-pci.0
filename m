@@ -1,32 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801933;
-	b=y63RlcGrYejsLg+deXr8WBvmU2JZXuwdF8FF5I4jXnPBc09lboz8uq9ymEhgv1d2sw5c
-	 cA5i+midLEXvZH62BGO9uqFU21pvx1Oh5wNLp3NBR4gn8Af1nqSWUjxmk0TI3mGD5ykhA
-	 K4ExcY9IV51KRJmIN2VSG23L8Bx6mBkOobaIgsm5q77TgT+/NklqjCXCuY6U/K0LoFCWI
-	 ZqklEDsAfcA0N13jMHMNmDd+yxuOl56XhMrox78SFfF9a8VYmr0ZIqCjDIk9WCQyh50CF
-	 YrVOEsN7y6ctnhhFjJuIQyXXOPI6puNjJLrgCkGOP/qPkQAwtlW+mPdZUmRiyNTq8qA==
+	t=1796802138;
+	b=29PEZU426XzEmuuG79OnYw9qEDhoul5kqL4LOh7DrDbxV77G5VR/LLNjPBNwkGQA7Ooe
+	 kiE55BCRw5iFj9hypU2cNHq7OdqXLTgBjnPtMXIJaKWmBmuOTdZNGK/n5r8r+7dnkO1B4
+	 9ejgYVIV2PiaHXWZK2GoROTeEb+7sZtgpjNADkNav3s393ewO7BIqXRCQvaWMQdh6Tgyf
+	 Zo/0z2aVwiVVt1ULVzAvYilGbvKoHbIuXVSLoq3eRzgCCvYdI35Z352+RNn9gEN/ye39f
+	 3y+FapyG7eJaCTQGboRXGe+nACecr0V/l5IzjyrGUyn9ctYf4/OrsxGH/On+dWf2a+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802138;
 	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
 	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=X5xXnISq6RmKetxkiGsGys6dTkeWlXGN2mWABNN1Li4=;
-	b=K8Ac0BLXVrEEFR14WjGZzNedqRXLPy0nL+ou6tQe91gpCDVPZC2w1l2K5YI+LVKasy+Z
-	 2/cueF1GUnfvIJXXqIXn3bhO/sBK1FFE6UOQBd7GGi6k9sNvAGJlCvMPLtyUDvqKLRaNG
-	 6p68D0jdIQ5LLPWcYU0PBCc2xB6M/ehlt+XfRMqHVvhDiMSeerwAq8NfmgDjgpYBGrX7A
-	 Hbrpb7ucah169zK0ijrnHiERcEr/b2hIYELOmsDg1bPBwtmnB0q8kn9LQ5spIJNfm77uT
-	 6tmJVQzz8B/K4Vd/y/8jan25rhhXm2fKIW7sFVDu4NKdUY+++uGjIV7qFFSKfa5cV7w==
+	bh=vQeaxXmsOu1g2Tetyy2uWhJKgTtR1oMHjQnkNNNgsmk=;
+	b=E2JOtW2sYuGL6k9vdw2kpY9pZoP8D5Bzv0o/9q65KQ7wmrjlIfYkBHXIU5BbaeHf1OMW
+	 E2SW72sP1WT0wcVlu5szn85uGoJSMQ3+iy87qpak7mnIE8OxDwWRHPjIOi9/pK5LpZVAq
+	 c0ffYMvgkGpF38DFgXEteDnNOXZa99YEKbGsjAaVl6iA16f3ReEQYDEyooCaQFxv3NXeO
+	 2+uZtD4Hi+RBBH2L/W33hRUDsa/dIw/RWwsciYxLWw7mEhqhnh/SYjQQR0167fH1lDn9I
+	 nzTr1rR8RVJQq7jbXON0HLVOspXvMk7wfP3+wSSF/nskJckVtPDw7fJGlxfg8l3wIpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AE1606A31D;
-	Wed,  9 Dec 2026 07:38:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238A81F00936;
-	Wed,  9 Dec 2026 07:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C7B606A31D
+	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 07:42:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE6CC1F0092B;
+	Wed,  9 Dec 2026 07:42:16 +0000 (UTC)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -38,62 +38,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt
- before unmasking it
+Subject: Re: [PATCH] PCI: Update saved Max Read Request Size in
+ pcie_set_readrq()
 From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 To: Niklas Cassel <cassel@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Heiko Stuebner <heiko@sntech.de>, 
- Wilfred Mallawa <wilfred.mallawa@wdc.com>, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, James Le Cuirot <chewi@gentoo.org>, 
- stable@vger.kernel.org, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org
-In-Reply-To: <20261123121217.1107902-2-cassel@kernel.org>
-References: <20261123121217.1107902-2-cassel@kernel.org>
-Date: Wed, 09 Dec 2026 13:08:39 +0530
-Message-Id: <179680191957.82809.8414332996685211269.b4-reply@b4>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, 
+ Shawn Lin <shawn.lin@rock-chips.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261013195307.181647-2-cassel@kernel.org>
+References: <20261013195307.181647-2-cassel@kernel.org>
+Date: Wed, 09 Dec 2026 13:12:13 +0530
+Message-Id: <179680213316.82809.14193367216794525193.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1516;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1282;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=XkNoeW1ZEkx0xSmLZh+y5zfUVrVkstquVO7Ac4LlNDE=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGQWCPpBG4ju3RRCnp+PTKS+XMGXD/AOEAFaEo
- QpF4r8iFl6JATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxkFggAKCRBVnxHm/pHO
- 9U/vB/9U95sggmUrkAX60hr6aRKltumgVDKMvFb6M6eSmNA0KdJQdTjE0kY3bhj4grjX7ZplSiW
- e0LAeDxPwcaa9KOPopYb6Vo1IGT+1gz/ZAymI+nHGD9v5CefsI/9a62ncDct+/eP/GKKxxCupbW
- bo2WH1jK1O/Bj5YcpKvYLW96OgwbIpy/rutrH6Qtqb5XT9U/3yd7JDRi8tOPIg2JHglVY7g6aH7
- kG6BtBfPLTZ7GhvuuSd4NczjaDAJe5MVpCmEAeffygqKpDOuCn//zkjsMMsY07BENogFSiEM6+8
- WaAArcwbxDwv89U73P7b4DQlFzxhP8aaCIreqHU8NqJ8dmTE
+ bh=MGzC3TRNPUuXe94lTCBFThIqI7nuCyWKYypEXL/x4PA=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGQZXPXxI+fKH48q7xr/H+clejMijCjfA9g2Q9
+ YfW6L3KBJmJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxkGVwAKCRBVnxHm/pHO
+ 9ZUxCACdOymWLbPBQlLffplavETTmdwJQVFLH3+HQ9O015JIGQZ0IYxVONdweG+KSw4MCq+Iket
+ cBUsJgmTpEVWITf3C0hq8xp0ooFNO08NaICYdOEVvpQJSlcQ3Gdi8zuTETXHxaR47VhqkIVpI8h
+ JeS1BJYi9eq1SB7fIrsl8XsgwVhgyiAKocYgMTNbsALvCMpA9q3FswNrjCrKZwMz5aqyNIKTvZK
+ VwTf6yTJsgXjXtf3Xtet0QO/Z0//doVZhqIexL+Suo3uW1zBK38ZzkU6opIRnutTS3Vjev01ACf
+ dRwApBxT0LvHt5wSH2xdpMWB2tD32R824vwGwqdnTnAE9oev
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-23 13:12 +0100, Niklas Cassel wrote:
-> PCIE_LINK_REQ_RST_NOT_INT is set by smlh_req_rst_not, which according to
-> the RK3568 TRM "is asserted after power-on reset until first link up".
-> The bit is thus already pending when the driver unmasks the interrupt
-> after resetting the controller, both in probe and in .reset_root_port(),
-> so the interrupt fires as soon as it is unmasked, even though the link
-> is up. Since each recovery resets the controller again, this results in
-> an endless loop, as seen on a Quartz64 Model B (RK3566):
+On 2026-10-13 21:53 +0200, Niklas Cassel wrote:
+> pcie_set_readrq() changes the Max Read Request Size (MRRS) in the Device
+> Control register but leaves the copy saved by pci_save_state() alone, so
+> a pci_restore_state() that is not preceded by pci_save_state() puts back
+> the old value.
 > 
->   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
->   pcieport 0000:00:00.0: Root Port has been reset
->   pcieport 0000:00:00.0: AER: device recovery successful
->   pcieport 0000:00:00.0: Recovering Root Port due to Link Down
+> Since commit a2f1e22390ac ("PCI/ERR: Ensure error recoverability at all
+> times"), the PCI core saves the state of a device when the device is
+> added, before a driver is bound.  The MRRS is usually set after that, by
+> the driver or by an enable fixup, some of which limit the MRRS to what
+> the hardware can handle, e.g. quirk_brcm_5719_limit_mrrs() and the
+> keystone and Loongson fixups.  Unless the state is saved again, a
+> pci_restore_state() after a reset, e.g. in the driver's ->slot_reset()
+> during error recovery, puts back the MRRS that the device had when it
+> was added.
 > 
-> Clear the bit before unmasking the interrupt, and in .reset_root_port()
-> only unmask it once the link is back up, like in probe. Also keep the
-> interrupt masked while .reset_root_port() resets the controller, so the
-> link down caused by the reset itself is not reported.
+> Update the saved copy of Device Control when pcie_set_readrq() changes
+> the MRRS, like pcie_set_mps() does for the Max Payload Size.
 > 
-> Fixes: b376b3ff9cb0 ("PCI: dw-rockchip: Implement .reset_root_port() and use for link down")
-> Reported-by: James Le Cuirot <chewi@gentoo.org>
-> Closes: https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
-> Cc: stable@vger.kernel.org
+> Suggested-by: Shawn Lin <shawn.lin@rock-chips.com>
+> Assisted-by: LLM
+
+Not needed anymore.
+
 > Signed-off-by: Niklas Cassel <cassel@kernel.org>
 
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
