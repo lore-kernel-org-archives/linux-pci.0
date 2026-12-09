@@ -1,123 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796814610;
-	b=gT9B7PaVzBM9JbtesEJrnZ+Xi4jl8ZWa6Sv9UmmS+n/3xxtg3qw7p7whG/0PYWNlgQSt
-	 BhMafWRWcWg4Y0xFl1No2THPvanIOchnAO+fPySUYJvgopm0NyxOelN/RZLE5mIKPLD40
-	 TmpJBWCCJj0YAaZSIhnrO3rSGmxtflwDLkJ35IxlUZSvroQHLlXbpelcQBPU0ue272lym
-	 3YY+ybFH4S2NiKdJPRHkzKBQz6wyS0zViNXN4mwhNQDe7i49rvsBB1ruCFhhhuAfbPnLa
-	 7QvBGPre2ETEmzP+UDt3tS9fu5GQb0tgZQ8rmVmqfQ6ee2H/7TfrhFAjAivK1QJotHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814610;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=S44upMRARMLp9agS7ZYPa0fqlTMvwwBHwEPgUFZGYZA=;
-	b=xF5WxG1YZjk7O6HXKDuKfNkYlh83lhWolLXrvdtfT8IjDRJWGKa3cfQ/PnCUXvIzgxV+
-	 HGWn3cUr6+Ovr3XzgGpiMF2zrjyA/1FOhDPMMwxXOoXq9roRoHG7NgI/k5eSbTR7Zla/T
-	 FUwvuRwsYxls7+tr/eeBc5mlQyri49RltPBTnjE+cyF4abCq2xIN4izEfMqHE7pnd2Y50
-	 5gtvrfCx/GFcFsZC+e544OVIn+y7s1kPOt6faA7zg/3au97uZ010HidX1jUqiWCG3+TyD
-	 K44/HWXjUHTNsg0L/pRESa16Egz0vbig9KLKcTJCjCgS3gTolsK+mv+jJMQ5Pw5y8Sg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P1sy6ZfR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XR83KYtw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.69.88
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796815282;
+	b=QDGYLF6qQzwOF4EfGyD26+Ni/EGn5soQl0HhM/YVdRGPCZPAOUFlhBJEOYn9qDdDixXF
+	 r5Drb6pzCGvlcHo3R/eHn0HpPmpYVcA0+UQltQ72lYhLv7NSiaTzSqkeXqg4ZC1b5BgBN
+	 d8nnQmJwgdPDg4yIjpo90Zq+TKr2rJ4oxHsq0yhVCZa2VXf/X8kdmXbt2vZfGOA7HcE2c
+	 1GMAOZAx/HKpReziXE/gEB3SOvTqsFT840GSlQNbvK/AIZDzVbTzYU9h98+Mhdcn4b12x
+	 GMe5UiKTp2UkCkmlJvMW0Glg1BP5gwbMgsNzmaM9IX9idutKv+dckO0OVwr3BYRrtpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815282;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=T8Fq9ltfTIt+DoRgXUu1TPrPIAcxVCuGOiNsT45wT3o=;
+	b=qy4G+/B/Bh1HScrgn/Erq7yvNtPcisthtJcCxC1JOTWXFS3r8JNVmtTCQvuZ1htIkEWu
+	 ZCZh9VFs5/U2GyNZqTaqvm4LLcnF59eQmjUyBUt8mmkGxhS2o5bROgPxnDUOmpz1epBTx
+	 NTZNbgYW9S1hr7XkM64/4XqrSdXJhRS45FjucJDVMNYEZv+JCGLY+B0xscEy8w8pWcpVB
+	 C8jI4JlHBAyJ5hOi8tFjuZsfrfsF+XBpJ1FsWtd999Uwf8XR/pSGXSDRAfu2+DoNjflEe
+	 vjvAQ/N9DE5g0d+rkbXBIFChGDhxIVeJAq1ywAYaoH9oxUI1dMavbk3rC6+RpFOdg4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=sp+s0Tn9;
+	arc=none smtp.remote-ip=57.103.69.88
+Received: from outbound.mr.icloud.com (mr-2003e-snip4-5.eps.apple.com [57.103.69.88])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FB9606A336
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 11:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7FB9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E6D606A31D
+	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 11:21:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79E6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P1sy6ZfR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XR83KYtw
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASM9k1498682
-	for <linux-pci@vger.kernel.org>; Wed, 9 Dec 2026 11:10:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	S44upMRARMLp9agS7ZYPa0fqlTMvwwBHwEPgUFZGYZA=; b=P1sy6ZfRjpApaMOE
-	Uc7Tm+97Xr7aM/Uz3CXkvPhnPw2DwyJYfQJdTILT4OCidtmVvGy7AxgXtWSu5qHB
-	xtMls4MZAnVmJO50s3MIRzMxIpKV8+eZNjaIKLvK7fTy3ovwdfi7iaCac34Oz1l8
-	RPlO5SUT/5GyVI21Ny5z7DNcNwYocxpzOYiTsU8PxBSCND10Ev53yafB22FNakzE
-	P+DkmJ5T3UzkPuXHtlzlFBpjGJhSM4HU1wr6ytipDDlQqeVN++ydcBf0RwMISJ/j
-	y3bhIFbpcQfg5oFbeimc0GhuC0NAMuYEOcqh6hPW9GfFmoFDRoCT4SFfOs87u4Nc
-	9te7eQ==
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1b8uf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 11:10:08 +0000 (GMT)
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4b2d1eb484aso720135b6e.2
-        for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 03:10:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796814608; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FOydsQPBzpBgJIw2SGz9BONXTotYXyXI+jDiHauMw3+kgms8gH816Bv/iBGFTMNahx
-         mAlA68hR3jV6Cl0UcwYzgV3hdk4mkRM6/DouW8SNinWaCfp1w/ZQslo3doCBzACRQAAB
-         x3X3TdZYorL3ZVYrgGZFqD3EmW89YMTD4vaQ6eQARsd3Rp+qysLHhg28leTGLZSVqTg5
-         NIbqUsJPM2Hn0EmdO2C0YQVNaaDvmm9ygSkVhpLsnlm+R2Ti5jLufw/s2UtI7LBLiMau
-         NJ95N4SpcyGSU+LPg4OTMMZAo34MYRn51h5pe2zCuEkgIeI2+X/8lTkWPT5UAw6An+zU
-         ZUmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=S44upMRARMLp9agS7ZYPa0fqlTMvwwBHwEPgUFZGYZA=;
-        fh=N4XpqKRH+yth2rpIKhIOP/wbgTLo7f3fRPGAbnZL9uU=;
-        b=IrsCEA578/z+bWxwqY3nnJ/8tx+waobrh0ZwTjc0/BLlMvnt9TxosejV9d4BntmbMI
-         DA/m7N+2/aTaIzIBKb9vQZNN02x5cFufs1Who91R/de7E8jwPwN/jkjtnfEDxUTHOom9
-         VDYFKPS23aGU7WE0MgOQlCYxrZCGlkUjLxdsdhqmfj5ZyGLCToiQ6jOlvhAllAGr+3cS
-         B+3WwcVYnHTtRHAWIs7d2CMlTF95wV/Wxj0+b83GdJJZTD1OtVA4I2OGA+N6BZps8RaP
-         sDVWqr447JiIbconm9yiWTcvHKMeyfQ7S3rmbbXFhVQnQN9ZVLrCiXzB8tt9Uec9jbQr
-         kfpQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796814608; x=1797419408; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S44upMRARMLp9agS7ZYPa0fqlTMvwwBHwEPgUFZGYZA=;
-        b=XR83KYtwi93ZsWus4bNYPzp3iY40md/2SHh+xitured/z0aKKJP+lSLCQaoFyulWeU
-         3u4Oh3QvSjT+Rv9F93ggX5V5C5kr3FUxVY6y6jAl9j6uNrz99OaV3h34+JUzbxlzXhPY
-         FBAUSlAIOsfUcb57gAIKMvGiBZ8ZSzRuGdtqgOZ/NMWPWHLMg0BY6ITrtD2JKzOnVzBm
-         bYJFBRld5/nHH3ikZ7j8qDNEr0x3DRDcX3qOrn9QeQI4Q8Ml8dAxkVg3imx3TPP7TkJC
-         bnRLzwEmfsQxQMgZV8pUcj9xatCJnTQIiIwiG1Ob1Ls5t24ylh4L74zxNQrp2UpDwK7F
-         8Anw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814608; x=1797419408;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S44upMRARMLp9agS7ZYPa0fqlTMvwwBHwEPgUFZGYZA=;
-        b=fnopag0M++jNZ07CVCtIW317lYVoIBPXHXMM4uNCILRROdMrM2qmXI2rznXgDYQNV5
-         iBtQL4B2xF4tkapMegSYGNpXe5+2E8vtjRefDw7gyfiMMamOkjKNrPoBgTNK7fQUVLSB
-         1yG3xJlzm2QNc/dOgA+pBfePmcklQ1VUvYX26APtaLZQzvlIES8+kObjfYZAF8JySelG
-         u9HS6m5FvxhmDEBK51WKShQmI6fBuLld6BnlHfC1GsG18aOvnAaIO3r9iEQLod62dj95
-         FfzPIpdm+Pr9mln3Dtg7sz9fzGKIAUOWiHvjfLD8jZiImNCzgmN84/ucssOXQRtgkvBF
-         BQxw==
-X-Forwarded-Encrypted: i=1; AL+hErG3/kOEIlNvGh1tlbbXE7uyv1wsMYWb2J0LEdmEl5v3vHF0S+Ubfnh4JNPMbKkQU0HbWueW6TceK9I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcsuaLPjCvNhumfcPoZSRSoFI7sBk50tqb+M4ShRDeS24YITEK
-	1B9HVkZFy1XK/SIVjpVYiXLQllNS6M1tds29wDZcZVwI9Ul7EW2qQJuTw3q5XW7Puq93Qbobafd
-	Mnj/HPo3jiyrVccmJNA4I3PUIjZH8vgOPwTvgqs/jd9ErxB3JS3JtGz4Mq7wuwRudOmRQnNghVZ
-	9plFcvU7eI0qJIZNomGsK1sfubRk1btGGszQ95xg==
-X-Gm-Gg: AZFdTZd4aABffRbctmYcb1452FAxAO4bygUjtvFVpCz5I1K0LbsgKTD903Gp01wZ9YF
-	BWMe0Awh2FpEggB/Yq2vePNGS//vRzOjU9o4/4RTNHW0SPMx8chmAX8c1YWaRAUrp6YTbvhdk22
-	e48z2Rmh3KdQC85w2UDAnq81P8SC8FZ2N+3sO7c4TERJVUA6Lhktr3GqM=
-X-Received: by 2002:a05:6808:5094:b0:55b:f88d:919f with SMTP id 5614622812f47-57f93f01019mr1860325b6e.53.1796814607782;
-        Wed, 09 Dec 2026 03:10:07 -0800 (PST)
-X-Received: by 2002:a05:6808:5094:b0:55b:f88d:919f with SMTP id
- 5614622812f47-57f93f01019mr1860288b6e.53.1796814607121; Wed, 09 Dec 2026
- 03:10:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=sp+s0Tn9
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-2a-20-percent-2 (Postfix) with ESMTPS id 6D2C61800113;
+	Wed, 09 Dec 2026 11:21:16 +0000 (UTC)
+X-ICL-RepId: 01a25a89-493e-7602-9668-463023ecb433
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796815280; x=1828351280; bh=T8Fq9ltfTIt+DoRgXUu1TPrPIAcxVCuGOiNsT45wT3o=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=sp+s0Tn9bHOqAlGmSR6vSkUv/3/sbOxAf7DWeNM2Cso/EXcS+VDgyhaSAVLWbCraPyEbFGJXj4TXOgT15eQulmacIiYlKKji+28WCDu9T5NLzXtOyjCsmtVBGsrA3YItoQyYEiBrNMMlFq9kdOjXuZCNFpgQJXRBrlnxAnLc+I83CdM9qdiE+b6Ii3uSMC3bFHIKfgbkve39BFm6pL1qNUQGyYvs3ksLIFQFZ3XwdmwHJqBntbv4oOLSFRF/2eYRHOAbT270BZsW9NmlbnT8YhbKaxQkSg2pGZ6pJUWvw54uPVCL3TScDA0MIbT9biJ3RgNd+iyNh2HveMdV5O2FdQ==
+mail-alias-created-date: 1412714464000
+Received: from [192.168.1.112] (unknown [17.156.200.36])
+	by p00-icloudmta-asmtp-us-west-2a-20-percent-2 (Postfix) with ESMTPSA id 5C53A18005FF;
+	Wed, 09 Dec 2026 11:21:14 +0000 (UTC)
+From: =?utf-8?q?J=C3=A9r=C3=A9my?= Carrat <jeremy.carrat@icloud.com>
+To: Mika Westerberg <westeri@kernel.org>,
+ Andreas Noever <andreas.noever@gmail.com>,
+ Yehezkel Bernat <YehezkelShB@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-usb@vger.kernel.org,
+ linux-pci@vger.kernel.org
+Subject: thunderbolt/pciehp: Apple Thunderbolt Gigabit Ethernet adapter often
+ fails to come up on MacBookPro10,1
+Date: Wed, 09 Dec 2026 12:20:34 +0100
+Message-ID: <179681523443.3740.1614337563862219452@icloud.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -127,110 +63,1396 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
- <20261208-nord-pcie-fw-dt-v3-1-b77d42b85550@oss.qualcomm.com> <20261209-didactic-eager-coot-ae6f5f@quoll>
-In-Reply-To: <20261209-didactic-eager-coot-ae6f5f@quoll>
-From: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 16:39:55 +0530
-X-Gm-Features: Aa3M54rNjyBXkmcl_mnU9S50g7r2nJ7PFMsLe5BNp27h7prGw2M9ylB2uUMYxw4
-Message-ID: <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Document Nord
- firmware-managed PCIe
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        Rama Krishna <rama.krishna@oss.qualcomm.com>,
-        Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
-        Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: 4Bx7gtfmwC-r4aGNnWOzVsOFUp-sAw3z
-X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b193710 cx=c_pps
- a=WJcna6AvsNCxL/DJwPP1KA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=pUzeMeRbgrvGF5D9xiMA:9 a=QEXdDO2ut3YA:10 a=_Y9Zt4tPzoBS9L09Snn2:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX/3XU/hz2sWU6
- TmrluS4AtrZppzzt9Cw0zg3kqDjd3YITzS99l3cyLhIuPOpNOaWIBQPle/guVVrQafQYKaeORng
- BDbEWjpA2j4xvHMSxS8pGgZt7G3BPwhNcRJ3vmDRLtHbU59AXfvnzFIAsw0m0GfYnTf9TuOWYZZ
- 5EZtoDlLQR6fMTVO6zf/R5JF8JP0B1wTiO5nU7MTej6WYAuhTjCQIKqpRS3pCULWxNuj1zwxYLH
- m8fXp0YJTz+uLon+CBYxVrvBabosXbr27vKxxqqtxVI3tDaT8ydBsXNcULuZRMDW02pt+Z4tGDX
- Yn2o5J0mPriTZ+NMrd6tfWJyKXLHIraahIUe6UisN/Ustxa0gYMRnQG97CjZ4YV3sd5l8aXOMgS
- elHwdFGh7X6sDu4itzaeE2QF6amfMBa7Z8H1uGrAGDjGyX+YxdUyL9/82XTXdwQuA0cf1ki6B1I
- MuAcqvx5xeeVikUEoYg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX0YAk0KkyYgKX
- 5o1wwWVfF7rSi5zNz+e9lrwYBUF9BvI9id4QnNwWkkgYQcAqMYLw4YyRYEy2BfQl2+9DCqIiNZe
- OBKPxlX3m3nAKjgkFFfFxhqlElXNKtM=
-X-Proofpoint-GUID: 4Bx7gtfmwC-r4aGNnWOzVsOFUp-sAw3z
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090041
+Content-Type: multipart/mixed; boundary="===============3415029584065231535=="
+X-Proofpoint-ORIG-GUID: vvP_tG_LnZh6Zza1JM5MbKViBq6jsXrL
+X-Authority-Info-Out: v=2.4 cv=OMyyTiaB c=1 sm=1 tr=0 ts=6b1939ae
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
+ a=x7bEGLp0ZPQA:10 a=SdTBC3XCTZEA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=M9Sav1zvfn_GK7Wt-FcF:22 a=yIRkjSeDaT41nMiGEygA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=730C4iXTKaRaJCY42g8A:9
+ a=NkyNTNTTs9IHiME3:21 a=49ladYHvHUoA:10 a=O8hF6Hzn-FEA:10
+ a=o1iYKRPKCYDJQroRdtEA:9 a=LtWEs3oaoLTR1y9fi4QA:9
+X-Proofpoint-GUID: vvP_tG_LnZh6Zza1JM5MbKViBq6jsXrL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MiBTYWx0ZWRfX7IGZSWjtdkLO
+ JkrNiNIv9K8exG+oWlvr/St2gphBKKUfRCetFo3GiIsQN4vGEJokfkwqSyPE3cgUAvSqxdP42ih
+ P3dikmy6kT+GBHCJIQPkAP/WFnBl+WDhcDUo2gH3PRyVqryojWm0o1IXTGu6rxwE1ka4yIJh6Cr
+ sCbma3YoBHcauB9qB49v5LxvI5OLiVdHXJENh547cmcGPh+7hAjPZZUoIbfkhe3AhWcv+GAmkLd
+ QkeRYWZNhQlb9A8aZqs7a2i8cp29bEeULMsSLQWKa3wqweWj8+FkN1rUeZJSwGe5UWJozxHZGza
+ EiUdu6Y2vXvhl/GDFPkcqh5wlKL8+u+h5eFKd1qjrkgYNobgGd42qhs3XFH//o=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MiBTYWx0ZWRfX2bgGxNzDKmZc
+ FGMKPtF6XSFOGRGPQe6PIhowajbSTbfWX6C+HxILYb5SCFZ09Xv/jQ9WDCxT4cQFmaR2xpRAgWx
+ r3lPtDIX02TGfjiG6tmsYPjSgyNim3o=
+X-JNJ: AAAAAAAB39vN93ac6TFdGSdgBr29+uLrHv7xAFlATab/xXISKDrb1ms2/7bB0te4znymR3
+ IrBzD/P8gGhHqT2X8ZIxgcYNRQV0xr8FnuLuPuOG7euFDgg8CD/97QkgBjBdq9ajEuAVNk
+ ROLMdAyYotGmttaMtZTHHWkTDieRtBADSBdO79yQzmch4Ixzl/t/+9848o3TcgcZUacgAp
+ 5JiErByMeNfOBql48V6OJHQe0vQlZ9ypgiOGJSJ6oMuSTybgohnChX6w9Z1Amz6W2L2utW
+ tJRxTPqKyuCaCPo1IRdW0h3LZJVbP3LmOk/nON/KvBD7nm5TwaJF2NXs0D3TvMbmXGZ9Ui
+ 0Wdg54IwpOIIHNKtuqHyu4BdaTnpaDdKoE2kSeUvie1BxU+tiQ9rMu0dcFj4qHAHvWbv8A
+ jwjnKmM55EIq7C/Ueeqz2c/OHksQ7Nw/qVNyogfU0TULyZCde8ZW3hUiDLgnDN+FBPj15/
+ za4mSo0L2MFW3Q4CMUKsDCxbx2iPi8LotnvGeGbSqzI24KJaqtUSV093PhqeI/0p8Efbrb
+ 8ZhTcsdLGnXvB9zeSzTTmZ81WqLEJrY2POykFmBW0h6/DDE97oojucx8ewkwA0itK/64K0
+ bzi2DvzGYq/oE2xKUvEGOV035em4eOMcEfioD6wvpEOJYMsKEvbc9vMZ0L0dOYvXqz7c6r
+ cZ8swXahstW0LlxQhnnwGx7KRjdUlAiVVQuC69J5blHiteBGAqAgeF5Hog+q90ww5IuU4s
+ DjllB4vRcwVfPvJ6MWo3M0GebdOL1NwtvLa+t39OtxmjvUJNlCot4l6w0WB/hmCUOE9F36
+ UNMLageuVjEbMk6BMzU36cIQTXAN7rkd8ZwBlaARvk76Usg50czJVPsBAFA5tTGaGG6TX6
+ AbfO+15BaICdVoirGViv8wRBLcHcpLLuqhfCJoQjSG8hTrtO1Q/r5urxjDnJ8nL9cN7hWB
+ XOfjB80i3q1GOub6NfXQvJRQ3kIiRFb2H4gEwziapB8VemuBJq+unIGNBhra3JKDSjgT0B
+ Z0XYCEM6TdQ//OPGJa5HiWxEUyMgt1bOlvRN49Rga18hiKq9Z0uWVKXkO1tvB5uwqHdmt/
+ iENmg0IyI2dLHoXLx4UHz/e3pYh2f68vmvy/0GN5mgY1ESOBygJLLsXHG/hwdbk2Ni+3yD
+ yLGINqoMdzj3DlCnOXMy8FnuC2iEi8SUpJCveMD8ZKe7Kuzf67V0Dmi9PIbGfAtGav/N8m
+ 9F8dGhbC8Fs/P8MZkUHrj4QtRnFi/CKvtPjNDNRG8/3m6pOIs3WNVsfy0qs6v8Ri0mB67v
+ Ze4WIl7Jq/1JDniDI45fKXMuNBtpNewSoEHDD5c5ao5TRaczYwN2VQj63z00ExYUFEYyrP
+ pxet+rjw7p5X
 
-On Wed, Dec 9, 2026 at 1:58=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.org=
-> wrote:
->
-> On Tue, Dec 08, 2026 at 07:15:55PM +0530, Mrinmay Sarkar wrote:
-> > Document the PCIe root complex on the Qualcomm Nord SoC when the
-> > controller is managed by firmware and accessed through an ECAM region.
-> >
-> > Nord's firmware-managed PCIe controller is compatible with the SA8255P
-> > controller, so add "qcom,nord-pcie-fw" with "qcom,pcie-sa8255p" as a
-> > fallback compatible and reuse the existing binding.
-> >
-> > Nord exposes an I/O window in addition to the non-prefetchable and
-> > prefetchable memory windows, so allow up to three "ranges" entries.
-> > The controller also provides a "global" interrupt, so allow it as an
-> > optional ninth interrupt after the MSI interrupts.
-> >
-> > Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-> > ---
-> >  .../devicetree/bindings/pci/qcom,pcie-sa8255p.yaml        | 15 +++++++=
-++++----
-> >  1 file changed, 11 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.ya=
-ml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> > index 1f2d098b8638..349099e300da 100644
-> > --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> > +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> > @@ -16,7 +16,12 @@ description:
-> >
-> >  properties:
-> >    compatible:
-> > -    const: qcom,pcie-sa8255p
-> > +    oneOf:
-> > +      - const: qcom,pcie-sa8255p
-> > +      - items:
-> > +          - enum:
-> > +              - qcom,nord-pcie-fw
-> > +          - const: qcom,pcie-sa8255p
->
-> So how is PCIe called on Nord withut firmware managed?
->
-> Best regards,
-> Krzysztof
+--===============3415029584065231535==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Thanks Krzysztof for the review.
+Hi,
 
-Nord has separate non firmware-managed and firmware-managed PCIe
-implementations. The non firmware-managed controller is identified
-by qcom,nord-pcie, whereas the firmware-managed controller is
-identified by qcom,nord-pcie-fw.
+The Apple Thunderbolt to Gigabit Ethernet adapter (Port Ridge 8086:1549 +
+BCM57762 14e4:1682) often fails to come up, or drops shortly after, on a
+MacBookPro10,1 (Cactus Ridge 4C, 8086:1547, software connection manager).
+The same adapter and cable work fine on a MacBook Pro (mid 2015,
+Thunderbolt 2) running macOS, so I don't think the adapter is at fault.
 
--Mrinmay
->
+Kernel: 7.4.0-rc6 (vanilla build, b83b037f), untainted. Same behaviour
+on 7.3.8 and 7.2.11. Distribution: Fedora 45 KDE Plasma, NetworkManager.
+
+I see three different failures. The logs below are with thunderbolt and
+pciehp dynamic debug enabled.
+
+1) The Ethernet controller never shows up. The tunnel is set up and the
+   upstream link is fine, but the link between the adapter's Port Ridge
+   downstream port and the BCM57762 never trains. tg3 never probes
+   (checked with a kprobe on tg3_init_one), so the driver is not involved:
+
+     thunderbolt 0-1: new device found, vendor=0x1 device=0x8003
+     pcieport 0000:06:03.0: pciehp: Slot(3-1): Card present
+     pcieport 0000:06:03.0: ASPM: current common clock configuration is inconsistent, reconfiguring
+     pcieport 0000:09:00.0: pciehp: Slot(9): Card present
+     pcieport 0000:09:00.0: pciehp: Slot(9): No link
+
+   Link Status on 09:00.0 stays at 0x1011 (DLLLA=0, LT=0). A PCI rescan,
+   or setting Retrain Link or toggling Link Disable on 09:00.0, does not
+   get it to train either. Only a replug helps.
+
+2) The controller comes up and tg3 probes, then the link below
+   06:03.0 goes down less than a second later and stays down:
+
+     pcieport 0000:06:03.0: ASPM: current common clock configuration is inconsistent, reconfiguring
+     tg3 0000:0a:00.0 ens9: renamed from eth0
+     pcieport 0000:06:03.0: pciehp: Slot(3-1): Link Down
+     pcieport 0000:06:03.0: pciehp: Slot(3-1): Card present
+     pcieport 0000:06:03.0: pciehp: Slot(3-1): No link
+
+   This happens mostly when NetworkManager opens the interface right
+   away. If the interface is left down for a few seconds after the plug
+   and then opened, it usually stays up (1000 Mb/s). Once up, ip link
+   down/up (tg3 chip reset) does not cause any link change.
+
+   But with NetworkManager kept away, the link below 09:00.0 (Slot(9))
+   can still go down about 0.3 s after tg3 probes. On 7.4-rc6 this
+   happened on 2 of 6 plugs:
+
+     tg3 0000:0a:00.0 ens9: renamed from eth0
+     pcieport 0000:09:00.0: pciehp: Slot(9): Link Down
+     pcieport 0000:09:00.0: pciehp: Slot(9): Card present
+     pcieport 0000:09:00.0: pciehp: Slot(9): No link
+
+   I have also seen the same Link Down happen on its own a few seconds
+   after the link was up and working, without touching the adapter.
+
+3) Sometimes plugging the adapter produces no hotplug event at all,
+   even after several replugs. Unbinding and rebinding the thunderbolt
+   driver in that state shows the port stuck in state 1:
+
+     thunderbolt 0000:07:00.0: 0:3: is connected, link is not up (state: 1), retrying...
+     thunderbolt 0000:07:00.0: 0:3: failed to reach state TB_PORT_UP. Ignoring port...
+
+Runtime PM does not seem to matter: forcing power/control=on on all the
+Thunderbolt bridges did not change anything. ASPM is disabled on the
+whole path.
+
+As a workaround, a udev rule keeps NetworkManager away from the interface
+for 5 seconds after it appears. That avoids the drops below 06:03.0,
+but not the Slot(9) ones, nor 1) or 3).
+
+Any idea what could be missing compared to macOS? I can test patches.
+
+Attached: dmesg of a 7.4-rc6 boot with 6 plug cycles (2 failures, no
+dynamic debug), lspci -vvv of the Thunderbolt path and lspci -tv. I also
+have the dynamic debug logs from 7.3.8 if needed.
+
+Thanks,
+Jérémy
+
+--===============3415029584065231535==
+Content-Type: application/gzip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="dmesg-7.4-rc6.txt.gz"
+MIME-Version: 1.0
+
+H4sICOU4GWsCA2RtZXNnLTcuNC1yYzYudHh0ANRbW3PiyJJ+PvsrMmYfxj5j06rSnQ02lovdQ0xj
+c4zdM2c7HISQSlhjQIwkaLt//WaWLqgAY2yf87B0uJFE5ZdZWXmri74BfrSGJj/38CVarJ5gLZI0
+ihdgN4yGdq41Et9qcItxzW1MHH2i6XbYMAyrsfYW0WzmNULfMBtPjjW2DDiZx/7jZBXNgv+ZhIx5
+luVMbIcZZhB6vh96gT8JuC50jfmncDL1fTj53O2eAkMWDQZcQ0Yad+HkRgTwq5cVP5zrp2fw+eoO
+ZkElHm8YdoMINJtbp/CfDEaDIQxvLi4Gw9tx759X7UG/C78jTk/4AC5odpOxpm7D3W1XcvqPb2r3
+u/F87i0CmEUL0YTO9fXtuD9of75onTwE7Gy6zPjpp/Ucf139OH+PcpI4zlp3d/1e69tqFQX3+EA+
+C2feNG2lq8k6nrXoASQP0wn8tYpEBvM4WCbxRDQmM89/nEVp1vo+O5v4c0O3tHG8FIvtbnT616Nz
+pFlHAXZ++fCcRr43g5v2AObesrm3uXC41oRvczEH7Unb+pwrj5wgDMN7gNFzmmFzhH0ToiN2EcMc
+MRDryBeQiFQkaxG8CdbdFdQNPySot4s4ebugU2+pwvq7sKGEfYtwbHtcWJh/3tldvjvSvMD8yLjw
+ArgGa+Cf/n5BjeJvC9H4oKCEYaqwjhewDwhK5MYOoslzxHZ32Ierr6M34Zn6Dp71MQmtXQkdUZMw
+8DLvTYBOuA0oePgREYWu7SCWIr57tAljV9CAf0jQYGd0RPgvEDTcETQs+/8+QcPdrof/AkHDPYJ+
+JCI5k52I5IRu+NEA7ITeNizmo9B+WwAmEmcXxfmgcIThqrChCNjkbcIRib+L8lHNIQbf0hzajfXG
+1IUk9i6K+2HhQuHtwIZvzKtst94xrNB83Yqv/oCTiyfhrzIBvSj1JjNxCliAZcLPsFJtgoffa7FN
+1h72u00YZV4W+YAV2iyFaBFlkTeLfux2XoRREy4u+7BmWChPnqG9XM7E3lYUu1vak4zm+DSP5byh
+Vc+YgbUy6SF/wsjXYHD929pL5JM86sJe8CsqT8Ucq8vFFFB/OrOaMBj0ryHxFlPR+qY91dxj4xYn
+xm+dUwiTeA6kfCpFj8S3t/FrFr6x7BNmvZeBs8NgY6Ub6zxhLn+VQ2/Qbxa6pQkKWgHa8iJr7G0n
+RxD6C78BA8/vxPHjMImZdsY+4e15V7/o2t0e59zlrsMuz6TlgsHdhpb/A03/xJxPWGXxvfgD7GXy
+DOkszlJYxsvVzMtE0AT+aad9lvpNuPTSDG5HXTLGaJJ4ZLywSklPw/7tXpKeICPHaQa3XL1huwwG
+v/4g2/dFmsZJjYZx6x5yt1stsbAQ26Gh9Dqp7I2zQav13wcCA9O1ElYOah22FhIKJ97rw8zg9zDD
+vo+X4QJaSItub2k0vk9jL/EfNs9LWRVq5x4Gtzc3cnIFJuBwJ5FI0eAhjJ5QNb8AA/SsiOLCfxEo
+cAOnszRLznJrYlrVQEKldXwTO4gTyE/D9m0Tp6iLMJquirH5pp3b9034vQPwexfgrnuOf5DfD/P7
+32+h7seG7mz1VSbaY7qKhki6HmGcSwRMaJoa5MEuUNqwe9Jvrz/6rQqwVuiXY2G7gakpYZlo7HsZ
+pDDAecnsGTKpCf9B+I/pak4z/ijEOazs8z6eBivpb0a9YT3dt3vOBYU7ORsx4GStcYy7wy8XcKoA
+mCXAH6Pe7TYA62oSoCMBWAGQuy/qDsrGID95HmG6wsCsJLzEry0GXaKlm0vJwHiZwZf4MSruzEuV
+gVMy6O32gOcMjJ7ZVXpQRh0okh+D/tXtF+B05zJTYWDxWg9GKgN2UfbAUOzFMt9BU3Xk1+HFdkc6
+JY3uHBwKdkBTdtURSsBbDNolg063bixvY1D1etQZbffAqXqgvb8HlYouujtjbZcMTP3dDJxKRaMd
+Y7IvCwam3lYYjHCy2H7wc0gypwPG5JgHGFSGwVV/G8393nKZwVEM3AMM3IJBT79QGNylkyHhH8PA
+PaSicgyY6SpW1P/8a+DBkQysAwzMyoq4qqI0yEb6kQwOqUjPGTDzoqP0gBj0Pw/vjmCga/rLDKxi
+kJnbVq3odpINLz4zdhSDAyqyeoWKbNbLGQznNyIE6C5XWj8trEh/hcEBFVll1O7oOwyG83KQX2HA
+DqmoDHY6M3d6cHtkD9ghFZXBTrfbCoP2UsIfxYBrVd4ZtG+2GJSOpjlquO5/7RS5soxF7fbwS3Wn
+MqhUNOheft4KdhUDvfveYKfzSkU3srykclcm6bwKmedFtJeVxQxNoYrZR34Z6vcKnrOLJ3PyATy+
+wbMCc6LiuXvlGx3AY6LCw0s9/Lfi6dounkzdB/o72fSXtkxUPLaLJzP1ATxvg+dpE1V/Ot/Fk4n5
+AJ6zwXM0vtVffRdP5uEDePYGz9ZMruIZe+Q7bC92WOHZoam7Kp75drzN+OIlV+1Zt96O527w3EAP
+VDz77Xgb/dk2w1JXwXPejmdu8EyMryqe+3Y8fYNnmMJT8AztzXjWZjys0PXU8TXY2/GCDV5gM1/F
+42/H28Q/y5/oW3j62/E28cCa6MxQ8d7uH9YmHliebm/pb49/yNx1AG9jz3jpqPHK2OMfMlUdiAcb
+PLzU1XhlGpuM2oegXGDJYkhFtlrC+HrUP/mp5yXfo8VPp+Uq0oOXBN+9RNSQDJqIXMVwdTdog68s
+HITxahEoTbETl94jye7BIg5ETeCXt4M3y6N1LAexrq57F+Ne+7Z9op2CN5vFPi09lYhE51PSO8+v
+Q65i6Izqlo06+4tMzGCaeMuHyE/3qHRSrepXmwQ1NO5WIWI4OL+N5iKB/jUM4yRryqUOp9ZY16r4
+9IXSzvgKR+HE85fROAq+YdfR/R6i6QOIYCroqECGD9n9qQLhHobgr0Mw7TCEfgQEOwxhHAHBD0OY
+R0DohyGsIyCMwxD2xyGc1yE4drZ/TdTftPsmeMvIR2LgZ9WJFB2vvSBIRJoCLU3LrX7tDD6P+qCd
+c11Bq0wSa+vx6KY7vv56AyeTFZIC/j+Okr/wajqLJ95M3nAIwhn9KVJtqq8DOG4dx817OhNrsQVV
+BcY7ueYrtw1OBu3e7SkGjEQer1HDSLTA53N5rQDZyhJOFJCXOZpjeTiFgImXiqbUT7C1wKjLXEkL
+0IHwAjqFA5l0Vm/tRTOKpkpbHNIuzkSzeBnj5MB7asAsnsqjLkvPf/SmIm1iY6bQmC/SUNCTBIdp
+rlbzRt4WlihZwam5TeO+yCeIKjav0lDbLTYqjbnbn+whQeXlZH6cSBqu0Fg7/aF2O4wAjFfI6qxq
+hEo0Ne06WRszwXeyLafcGaEfEWEm7fUhzvBqKp/VQRw0i+GgiYY7EcnCyzfVbsQ0SjORYFpZxKm3
+LlNt89DGgoLK34laO8LkhDuo5jtRd3YrFFTrPai1Yz3VcR4F1X0Pau0MTnX2po7qvmu0agdmqoMy
+Cip/J6q1Qc1PTiioxvtQq3Mp1XkUBdV6J2pQTSSKwyMKqvM+1OrER3XSo4ZqaO8brc3xjN2NdkLF
+0Sr26GtHLqqjFpuILjPLsNsvtvhSBQRdqRPHGQWMpZd46yjJVvnuODyisFgTYhKaYNW7p/xFcgw9
+Plaej2m8SnxBG4Qh5pTg/M8oDGUUnnvpo0xFxUdug/nP/ox+3Dw+k8+jYCbGC/yBuUxzLdc1NN1l
+BnNhsZEa8zGtJ/1vjLlLbienTeU3FAlotpHH/z0FNts+HbitXEShnC9RdL4Phe2cnNkdIkLhhHJF
+CXy2g8KOKvYJRZey5PuzAGK+zJ6V39HBBvFaDvUP0kqaeUkmR114/oNMpUp7NPJ8E7Co8uVkJFfl
+djvIf8RHzaNUWRxdVWDc12BePFhahzG0V2BePrCpwPCDMIeOUyow+kGYQ4cd3wBz6ESiAmO8BvPi
+qUEFxnwF5uUzfQqM9RrMiyfuFBj7FZiXz8MpMAet+GgnpCMC/UWUEXW+SCAhtde9Yi8eJ7zrRQFy
+lvsthhsMfRiH0RGx8IfVYhPDd9yTm/wFBH4kgpwA70VwreMgbM3U90LovAkmO04Qg8lVlBdQ2LEY
+DnsRw9KPBrFeBDGOB3FfBHHNY0Fc/rIkxtEgB/R65Oi4umXvESXPaWhr6F/akUA2rRC8CGRaR+NQ
+wpM+OMZpkb9c4VzpZowTmlHTYS6HRTLGh1R4jCdRljad4gmWF8UNSSDvNjM91+A22nIJeDGfiIDe
+7XAKV/iEjyHlHNlbkEg+AWOG5TiwMrnBHacORca4RIpzuS7XPEyYL9612N+55trM5AqQoQJ9Q5fV
+0Ck46PLaABMssKFGIxelfstrN///+es2rmFw1MDd4nERf1+UFWm9V7JqnQsspFP4iZj8dAbfUU6Y
+0E9pmi/rrlKcP6c4gRaNOjYZEppXEM+b4CdYAtPhUAjQLpVW6EXLJFpkWMjO4ilMVljjJ/LkPvyC
+NRR+0TXasMUZOucv6FxYtKKDtYDhqKNpw+Q5q9uwxeisT4/OsT2Dj0UaldfpQ7GeXRxvI++SBgEn
+cRKIBJ2WnwGzbNvmrIA8k0rwks0qk2trtKTYJxs/fxmaoeOaaJEVNDsDR3ccS3NeRpZSp3GY0TyA
+1ndvv3SagNceLFZzcCrlogLkeuAlmu0EBxkkF1mSXknvx9of6o1pC7ojT+sxGRfIKlCEeTyJZlH2
+DNMkXi1pkhIvGgC3cSaXoOT6k8FsjbumgkZTzngW+c8SrFlEmVoTk+IrZW5vlcXnNOxNKpv9xyZK
+fPJDJPHpGTwInF3ljhcvitswEaIZh2GFZVoOpa/RlztUxa+/49xpumhZxhlcU5db2rl+BoNocT35
+U/hZ2sK4R0svLedMaiJtsRqSy5zSdT/dpXLJZyrykcOwmMazYu4oFsr5PIYzJQszV5glHk3Cis0A
+UpdlMX1zXhIjKy/DbJ3Y1naI5XnTMiJ/j7IHDDlyEDaEaGhkab3nhTePfBiiZnBqgj7i/XiuN6Kp
+euJjUC1aRGSID5FI6DRk/t5c9w6i+XIm5iip7GNDAbALgL9RQ7GmNS2SljoYpaU2VBKnTpKIFBXg
+S43IxTB5JLRIGi0ZkzFIbLJEy6mDcZq//+0Ww8wyliFHHiRFGeIQbjHLpFL+PVLkhDer4C0kLOcl
+O3c8FS+6Sw1Qo35+DhkBZitB5CnGgWA1E8m5WJBvkaIhEDPvmTSIBSsUM3YVVi9g28Gfq1Sqbypi
+jHgYtciX8bdx6C3iVTaeCS9sMetM0WIdi2FVRNLJjjRhJDKJlz5EYUba1yEP6XO6YRI6oxTuT8ae
+5N6qP9w7TpzXWADp/d/Ax9FNmpCj8fRv/jHCMpcbpmHIfkfJXxSPHPTtJcbEypHy58yqYdhWadMp
+McsDUCUrPUKLXfkZpNEPdEBa0A9oJcaPFxkOneIhGLZpo0lZh/n4+gtD98e0z/ODcJv1F2Tn0nmF
+x1AsiFPtfQo4L46yl3lLJhJpKdw0Ic5DIG0qak8nY/wsswQtlK5Oz3cf1TmSP3fjBYZAZOnHM+wm
+BKv5/Lk8t+5oT3yTAxycgLNa1hZTD3OBnwPAtyx7piPtW1EUiaxqW6UbJ3QYfh3lL0LTO9C1TUxs
+y9m2zh+WInu3wnXdcNBysOBzFGUbXB5eyd9jwTjsP8ht6uc5eSFG3f6nayqoRF4QK3T2vdx0x6wU
+p1m1a/Y9CjCY65bS1C2b9m5+7VXbR9VbSXKBBmRRJ5/XaWkGmNMGcy+R7whMx4QwJo5QUa8xnbGm
+htFpCX6x1iIs1CsHQc9CnDYzT0G2X5GKKVKxOq3F6lKxfVKxHalQUAelsrakMhWprKq/N4Obmy2p
+nImTnyIXi6D2tNgwV2CKzp33ESnf84QowKpotaBKqeox5Nt4ubT968HgDtSOujWcYi9wD8oGpE5s
+sxrxt8somcvCrrOa3qNjx7T/imkfy0ecs9G7F7ICi7D6Xp2h32PNnayW8k2f4qey8N5+gUDy4jVe
+9IKQdD8JuIukEBo1wkucFeYlfe69FFs3ZA34Z7yiehTWq9kCCwxqgW2xEdZ4f+bvimH8oUKvlukc
+Q+50PnHqMI7GzT9qfQpikS5+xkC8Wi7jJIM/uByreW1RFQEc2t5uNG77gwuUco2cYnrPS9fkJjZr
+YSUVLViLy1veOmd0T98bDFd6rBJRstQ/F7RSuxtWXggv3AoM02RByMytCGMYmu2aHAtFV1cijMtp
+FbJbvo9EXZZ1wSyOl3CSPkbLpQiwGs5riVpxkcf6fPsYy+K/VpgQnhsNMHXHbpgOdOJpPOgPR3Ay
+W/7ZoreXbJed1hnTjBtLMAwatw9CLpLPY0wncULARXiGk9uBQqWTqr/Qe1Ryfx0inIRs5jXGbx1a
+eToDPugAJmKDvurUtOhVow5epqazBkbxzT53QFNg3PvyHaxmoQl0Hpw9Yo1NOi93bus0VJ/MMVtO
+ZYmLdBdFF3OLLMxG4olknE92z/Ib+u8MpissZMcPGM7La/n/GYwGtyoyTWsU1mhao6WQQxetBYwy
+ym+dZ5oiN3F+UpI2X2xVOTWsIw+77mczhQHqY3TT6WFF9LXyPXJ0lMtHPSnu4sozFcQpQ/yvHFQR
+bkSWV9qK9ujQqkJyV03qt3pw2+8M90tJGzIDkrHevou1ayJ30POZvcoVA8PXwajbHl6oVMijg7Eu
+JA2JpygrlxmkQAqCWZObbXWVKPx4+fwp/e4tp1ToJWiJSSqL1LEcdljGMkJC6lGp9UM5CyIZWFuK
+KW/WHD6VNzcjnJ5eYnwmS8Wbqph8wtCW1xXE8uvg4o/Ne4gS3d5Cvyjj9k0xq0KTqIxGHnzDcFCm
+EvnOrQLnbsHNa9qooFGyIKJnGBL6eJkgAXQSb4Fi4iwyiPJI3sm1VcenzQd6lS+kVbxRHrMJ8Y9R
+++sF5n0vo1frKDNjUfDzk2NjARHnYU/qmQoFuS+b/vx/rF15c9u4kv8qrJc/xqnYMgGCIKjZ2Xq+
+knhjJ9ooSc1WNuWiJMrWxjpWlOLk1X747W7wAEhQojyTOSLL6B+uRqPR6G5YsKorLAfY4fCqDSfu
+iiMA5+zLny04GOxW4vzM4NCc3i2nU1ACv3LYu70wgqNY/j0dIfTXPJQWCjdQCmGkqYq2oJtVdFyx
+CmDhiVEFvDATaeH3G1AtJsl68punHZbK7ZXziK4oV7PJHexIoJGl02T7CKoySCWpgAEWs/l2Dj/6
+zKBBH2Tvv5J50odVNl7OScLOFpPp9tGEZhKgh1eUVgk6eF2cRlAbMIqFEsX+8Lbcxul29HzwuhY4
+jkUVxW8uJrgTg5RZ0cJYbxeLGqZEBfXLa5Aml7Psu/e/2yWcGb0J/n0ne7Lnm2XRPqPL4u93GObw
+2uRI+HFu4HtpgqA9/3a5Xeyi14NamPWAC3KrpNuoB6gR2osJlRbA3wmt8IxEvX4Nk5w9AHfNsSKc
+SzITZyiGFtvHx2lWkSny/8/mKwyA7ecKAvmnHn18SQczUAleerPoJFDc/89bEt3/9Hgv8t+8/Zd3
+NE3mM1SZ/J/ymPS0R/wcJMcerCNS6vDn2GiokgqmcpCuiXXhWOtdoZEJujy4Oh960/mGvTr2rn/8
+Ol/P0HuRTFAZ2mJPJmm68m7OPx57wJiPJ/p0NcZOwpI9zt1qB6C1T9bAZmuDf1SkdcZe4dxYuKyZ
+fwKrfKzLj2C3oYqaFEKZBKjrIMF9ChsyZkDI22XQCas8s8tDRRRxbfypOSpPLXKuySkm+2S1Xa+W
+cPSwKrX6g36rzfJWpbXqIotc5MNHiqlWkGt/TM8M8wRG5KEmx2jxFXR3OXGSR23kMh8r7fYJG9pj
+vQ1Fox1jFePRK5vdL/DuC1sAn6d4kUEStu+xKJJm8RiG6ioDXZs0b/INRbNeAqyDJmJEKFVwzFxB
+h77qmyPU0tHOx8VLNDZwYyBjPywMtG9No+xwh1WWqEoT6y2O4APWuFie5EbFBe4HYzJbe8L3TUqG
+u4F2EZ/P7tf53s9Kk/AvrZpnv3vKg7Y8Ttbpghwgyf78O5QEhTLL6BqRShrYCp1W0PP4KQGVZrK8
+L/e1Hq5vWNzQl0dtCtrikOAd5MPTCa7QnFHNpsY4NCCJ+qB8gNxAubVdeVmK+kmy/qWNycAFJQns
+YeioUgov2F37pYNVw7u3b9Hp1dPLfRVe5DcFOT+9YN4L7r0IvBfCexF6L6T3oprDIBSUIuFymKux
+96XvJ+5deDrACwy6sQJl9zuoOlmGZvieN0yh/5vNKuufnj49PfX0qaO3XN+fTpbj04fN/PEUj3vZ
+5jSZwP57cr+dTdJTGDI8Yp/OJ1kPy9B+OkddeJJu4Iye9eqNK5XoojVaTQf2QC6doR8caY4gRY3E
+Ln+5gT/m2ThZpXsbqYAvy6lebu8fNjjTjCbjGBjR9Jc1SutZ1vdRsB5VlZcj05oFrdcjAcdOvyfD
+8kxcbT4BHItxW8+d/0DtEbA+1btTJqViTPnvDE++Ix6ykL+rLkKxcUKJ4J23fsLpPUbTrVLw41L/
+CIMPCGikPfYkLP933iiDfUmBUEHoIt3HsQc/jOfJSfGF2UCBtptJ+mMzX02zviuDTlEIlcn5vEyL
+MkIVqpBoXN2el+Whj1WQEPpGFu6QpVf8+y9D0n0xB0e7+yqOiPKFqitLgI9BPsDns59kocicGg3p
+WYVCI2CEwjBou1ktMKdb0IRbrmuhIUcM5joqbN/Qeqajg8ih/RhOicgqMBjeu9l5WUfPqITcRX8u
+1/oQj67/eIj6levZI2D0Mm0HKcXT7UKfhjxglJ/51mPghTJ36/346YKsNXjZ2/fjvh+QSEj7ZN4+
+YfzEjys6HeD//uqT5ao6eH0HX91cv393Ch8/fvj86YpWKxzwYXmR4mVAhLlxuG/fh9A4Qfe9N68H
+d++uPr6/uoGZWur1mUCfQfUo7jCXlakKAKXsCvh/+BG9QLsBR7l5sjswHIC6QIeRQB+OjbZv3WW/
+Mms88++9+yXs5AuA+m2azNZ32QMcnn+zQNQhIKNkgebuxb2FgV7j3TFQWb57mmV2O1Dudccg2xVZ
+REyQEBXf8WqLdrLCeFbSgLKxLctGIoqiPKnU63WaUiDw62udGodC11DFKBynYcMW3H9nUuPYYwzS
+6mGlk3Z5b4FygBEQ6BF9Acfa9fLxEW3lpJ9XurjfCw2gGB2lgQLzgZzdFhIprZwH03iUJ0A6yg3u
+xS91ZM8EVvJsQSqh95VCh/yTuIpKxCp4UYWODbLjgDa/VimIEoQi/GSM24xJjodDHY2Cyky6BsLt
+3Dv/D8b5sXf+JVbH3tvhJY+9p+X6Oxod1xihCF9+wk24MikRFgw6uoKfbiZwqv50+SeIr9IEDrSg
+YW7wkIgXSyvYffHcVNGHPloDv5OTD3CI/uD9z3a+OlmuQALlNizz7h7DVgoKMuDnBfH2dFqpK0Yd
+HBnj7fY+JR+UdcWFvIeZ1mDNkvMEbj50HXtSreqaB0QDTAtn7wdM8hzvhZIFXmqg54fWURK7jgpH
+hnjruE5mE1nwdZZlafCTQwPHyOG/QEjcL9ezzYMxXpIsCXlAamFlheZSHKr3YQhMuZgs15lFUcY/
+npGfGoWs3i7xjj93FX9pFpfMUXxQ6CpOCr6T4uz+HsYcBJ+bOHQQ63jaqpwy4+EY18vz7PamcHjJ
+tsTjqBHCsI1zJZFu75fJxFA+QOmXosrXg/9pH/haGWmWqW6dSEsxiwpWBahquLuL28tT+Gt48Yf/
+U8pj/ApDb/EnbhHGJiEq/jpxAbRom/uiPaBpKUUHlkWWjO3dAjS5KvcB5aIzR86D0xxw0MMS5GRu
+h7+8vTaIZRXIXb/Nq8DIVFZgwQkUsQyMqMqt9N93w/O7frnAkRw6BTiFEQ3Pu95X35dplBr+zVyF
+TJQDUfgHfbi69T6RwnQD09c3C1eZtfIUKq/hj7qEf9g5KxLxqLNmlpkLI0dLW2YtqCCuYlP3tybm
+rLU1IsBMYpTQ5UzUErpcd0rowoFV4+6tAYnit7XGV7JIdcVYXGvNRcfWKFYlikJj1RpEJV421Jwj
+oKCRbAi1yaOcCTJv6HvDwBsKb2gBB34t2DW/5UYJalz5Lrcb48IX6BSuAGMfpE1mpA1vsAomy6fc
+fwuxf8ftYZGinIDzOF2Wef9YjWd/LJbjdfYPbbpNiVkTPBdb9dj77RXmm9THH63DUUsdtVcYsV/x
+SmE+l96bwRW52unTD4w9eh29LqliGcpycaAS8hGlRG5Z/ApfwIQfudQFWGEvTRTcs1C38QbvB/6Z
+r/q+36/WaJJpA8dYqzh4OkXw9G0eADp8O7goPp9dfcSWpBfJKskdLm8+ffQuBxffzArRCNWosBI0
+14vp8lsHBWmHOgRqCMj6FYjuGZ15aM/MQNcAVUFPgtGeGG36OIDmHMFYazhoW+XsQKXRjXc8uzN+
+3ScrNBHAxNOlu/d1tvRyzw2M4RhPo3zev1lg6iCwSRnG5wKLWDew1jhWJyg/BNSIIJymSTuoOAR0
+mk5ECToRog1UdgOtloFFrRxMCfy/0FfYxTVW32T4V56xEuCH26sTXAOvkONfIeu/MmtAZXiVJ93r
+07895HuUv32foUmAlHPg5PFjQnkJfEmMDUvvh3bWg0MRMiqocXTHUqFHDI3gFjqz0FmBzkx0GFbq
+gpYdmGXDhOTSBYkNqBaJHk32zaKLXXSeLf4Kns7zaVnRXwgS8E4gmkPGlXwYs1pMNoFFB4DFFViS
+x/55UuBlCexpNm4uC+ojdHv1wjjk0CZz6XuXwQMM8mUwXj5ODBCeL1sThBkzFx4+c5QVsgnpmrnw
+RI6+WaShi7Rl8nIzmqyNN1eqE0g+eWxaTp6OJrTB4uAQMB3ujWCTJNg1eQGLnIN00OSJoMnr3Ji8
++PDJE1K4IF2Tx83+CAcf8R2DPqlWzKQx6KFwN+KgwZFRnQ25KZPwHNWQeEFniUd3rU30c0xtWPVS
+VL2MDG4w+yrRnuUG4gXQqJIJo+lOmSBj3oYmimWTx+IGZn4+II18J+mX2SRdFv7JFEKRPSQwlTAB
+Hz/c2tmfjCdrJvU5VXFtaTNRTQdLA+aYjjHGrHaaDnLmbqLXpiOtpiP13dMRR5ELyMl6Tr5TlITE
+QpBWRxNHRyPVke/Qk9SFXu8oi1jRUfzY7KhqLFgNdNAaU6GotyYx+8on7knl3foa1peGRm/0FbPM
+5X2t7QVKBsoFcVAvY7/BXCOrl76jlwJliSFmL5Z4B/2TTqd4Wwy1XjV6HPtR4Kqp0eOKjSkavzG7
+cUML0kCH9Tuoa0FsbPab+QdvL7BMmQvStb0E3yw65aJr3V7G1Uof17cX9OA9CGxUgY12CN9Y1Let
+vHMHDXoY+Q0QZgw6P3zQw1i5IF2DLsz+SF+46FrHSVXjlDQGXUbS2YiDBkfV9yg2sVai/CvyBmRi
+6EJvyhtVyZuR3UtVVxc1xAG9BLHB67oFm5q9RDO746zGuuwggC4i0UDnFTraxxroDPE7odOtWBM9
+H8NCAYkVKSBxNXZIylgbKatIR2MiHdVIwzZSbtSq1Z44sklbGxwYteoGGxmDkZS3NthQtqSuNbIb
+zEUbaWixWiXoZTS1IaSz9lZNxSCVIm6QBsYy4s5lFHZkMKlCF3pTRan6FvmNTQyBYtYGVI5vOk3I
+Lje1GYLMrxUpK8wdzJ+kfX86CVuVf5KiV81eKelEtHtlGALq+ZgIImqDYI7jf7xD1Uc0e6Mw0YIC
+LelmTCC01u6FdWNJjZeVLdkLUjwdlLNtGkjoJNRoQKycKKiVwqy8GZ1mhgcRTdIoWUzIgRQdUOaz
+/EaX90LvzScoTWV+KnRO+U7RmoaVxDsao5H4kaKKGYc6mNR10AlHQQkDA36HIC+r1qJHU6O1rOSv
+lI12q4RN/sJMFS7E2qrxVTWOKrD5i4lQHW4yA7qaMAot2yAjHX+XypEHdH5eZZt1mswt7QPRhRPd
+1SppmoOQNPRdpLvNQWFtVMh9pwNI0xyU8PoSZjWhuw/MMAfJYMfyYzWtr8Atowuvfm5A0gKHf0ru
+M4NOcmd7ylutS+Zdcqu8czDa9BOkbtFSWCzYs8x8gc99e63L5zHc5fJp4WQ5TjffTXxX00xdgDMm
+XHRts8vLZG3wsc4qvGZDlh2nlDPbfCn3TCmUj52dPXxKOSVhtaCCv3Vegki58F3zok4CZY5moISL
+dLcoELUpCVTUCaSY3zKL3lg2RAEPbIPWPjBDFPBdooBTNssm7l6+EZK76Fr5RtgKTTkZz+Ab2Vg3
+4m/lGxmELnwH3wTxiYzN0ZS2lCpIW/gmdG4hXArRCSSfahns2EK4DPkBYBMuum0hXEon7l6+iZhy
+0bXyTcRi52Q8g2+UrFcd/q18o5QT38E3MjGHUjWWdrhTTlTaLfcb8x0z7gLbOy+xjFx0rfMSy9jZ
+2cPnRb+qYEHJv3NeAtZYz7JtXky9IaDokiZdB1WONU5jAV2PNcH2zUvAG8JO7poXKO8czOfMC+VW
+f5YqHQi01pY+xMNHgP+KXp6lx6lZ1la7o1b1zDjc6PcKWw43gbDNYpHz8GypU0F9ukQs2yCYASEq
+COHXIELm7NfeGQ9t34loj0YG5WNX+WfMuGCBfI4mK2qme1WfwvivHOlEoAIXuqtV8YmfWA2zbdFq
+n4pdqWC8sZUKYV+iq86nMfi4YyvNkyU2cPcxigjtOzW1h1GgvHscn8Eoij9XtYaFZbU6fh6vtEr7
+0Lc3wHgHt5isEvr2VWf8V1glpHzO3cG6skro2ypM3JFVwtouEu9hFSgfOgfxcFYJa5L0gNUbSts7
+JCnNqiIVfSaVy3DMd5lVw8g+kiXOncGaDX/HbER210w0bqCxCo3tQFO+s22GYXOqs3ebrxvUUWTt
+TjfZM3POOYMDSPScNSQl4888OelwjsOVZynj6DnKnYyi6HDPI6CLA4sngxpPJsGhPBn59uVB4ORJ
+61Z4B09Gvu2kFTh5ko2qO/0R24UmlAutxpNTtZMnI+5u00E8GYWy2RRWDfxo7FITcTtoHfiay1bg
+toGPeDVUfMdQqZC50A7qpOKBOtxhAegC+5QvLK4UQeLyGeG7dGgluO9CrA1OYtzB001L41oN0+21
+AXHnZX7scl0DoFA5W9S2h0F555g8Yw9TSsaHuzTAuVbFzAhayINFKISDrolu3r+rXkDM4+QwkZ5v
+QYi9EPXUgUAWh+EesvN9NcdVgF0rRLNm7ldvO7eQXeypGSCivRCumqN9NV/urbl6w74VwlEzC/bV
+fLWvZhZEeyFcNcf75vn13prjaC+Eo2ZeBTu2kL3ZVzOXYi+Eo2ZKVb6T7O2+munVxD0Qjppl9Xal
+HQ65XdQCIqlwYBbWKbjdBeUzIieJUJmEbwZXUIJFVonYCkzsYahU72Zwcd4DzLtatGWZpEKHGo/J
+iXCTmnic78bDdnxuD9qk2DKdCcpAjVDzpRSpfe9SJzorgp1w1+p7nxCCEmi2Ud2eFRSYm3K2+AHd
+mOhurCipvU6xbqUgDVhILzsOL4bXsCOMsl/ZBrYjR6oOLIkxK4+zEaaDKR/WxIhmHVfbqxfVg4Rb
+Am28n4fnLutXXnibjXQUuhGSvUifNINNk3GaZ8LCgtPs2dQP21FX2twDu6rWJKQT/Cq705QUGzsY
+DDHhMg5NDzOEO7tKVwYl3bB4E4Fowl7Qk96Jd7Fc/VrPMJUM6F3hCfwv8j4uJ8vH6dJ7M8M86puZ
+92/3+ad/4jMcP3uzzb9b9eA7d58GOi9sGXjrbhPeDV9dnl14t8C5XzClCcxqz5AVocDlmU5nP5K1
+nboh/85brtK1ncECqfB88T7d3CQjzKVm5tizSsVmqYKHKVEKpQ38A9OemASoBBkERR6RDEp+fn9z
+dn51c3XpXVwPhh9+CO/i7AY/mfR4ZDXot4tH/IQLdp1Mp3lCjift3JInHTTIKVZ/Pt6sMAHXIrmn
+NFckKJaL/IWBRUajXSY4wcm2EAJnhpTbC5iwlqwoSMbsAFeKey8key0eNuCMiyJOFYPkKDvfHaaN
+obyOmPYb5ZMU9hMjaGunuVbcrxaE9/Hstni+xBFW2ProJqHFh6CZD1gG9RsEQEONvDuamfln5ELj
+B6LJnWjiMLTqoUonWnggWvlApRNNHoZWPUzpRFMHoVUPUrrRDuMQOZUFnJBTB550xgn9uE+S9aiP
+jE9J1ZJMZ4P58uYsl/TdMfIDTxEiXaQZ6Q5QVYr59dMJJjcd07Mus+Ur6OcxmnaLz5TZ+4+F8bpQ
+s4LCeW9/L70jjI2GDlDqWnypYLmtEmDtRz6473WAbn3H7u7oeQFmZ/TA3+IFNL6oADUmG+/29vqD
+8aD1McrKDB8GV8f4lJj1bwuKItmerDFnSXYMEvMETR9MgEhWcGb3bt/+q0gBWCEElH7eSsqurfZa
+LTR+USVrr6hDesOgjE6+8DlFJw91TvUq1JynJHW5yf8hHUr20wpNK2q0QRdayWyisBNRYBPJTkSh
+TdRpWGRkE8VdiECpMIkivwtRzG0i1oVoxGnkR/Z4RK6R/5hn1SuI8xci4S972qKwAzFurFiziGrE
+URfiUBOHNrHwRZ2YmcRlQD/FB+mAflaT2CE9B9wJpMoKQNGdNkjcEURVIKoOwlhHkLgCiRsggQPk
+Yrl9nFA6rDxVoivXRXM7A7SwW5N4NThBEyQ6pEnF4ysaLQ4aaB2HWoQliGo0ifsHNWna/qo1ofFO
+TUqrbBVpEySwh5rVVsL+l9sJJHKAtPZLVGjChUau1As4awwWA63x49ncKKF4vUQfDgXbxQSOoLWH
+u7F0FLv25iTDnMKoEQhebM5wEIFD3WZm0ce+M3a6og92k7v9QSpyuZvcNsirBvme2gPfFaJZkYc7
+yPHGn9W2dJzmu9W8/sqK8+mm2rMq3Fdh5GNiZeNRFXwvGK9QHGfDa/iu9WyId3kgh68H3myCdiV3
+llGddL3IWhof289tNfKWBvhMO17ljVd3+PRburjDUy2+g3RH+K5K6E28oorw2DOTmrpqYHgUpgxW
+Jzjg2/XICavzq3bNII+4qAR9uhh4aYZQOoe88z1L3cACGtTC4oXLVmwSf4g9mi0mHZrbZaQpiwBg
+9r23JV5mWnCPzI4Uo4r1U10mVISTdjvABm6W39OFu9syUBUvRMdeEAftj4PiI2OoGX6+HOyfdQDL
+36dtBYuV2wDy+f31n5gf9ubDxdlNO7frnJUO+j8v2+0nAexF4rnOBX1M5vjbBi8OZ/Pf8VUrOhPo
+JyktfxarvmdfHD+vPreDi9PtunhqnBJrGY4MeCTTBiLzzS8Cdzp+HQBOni3t+LZoL3wfuuPLneC8
+A3hhz2J+PU2Wcdvtrk/rBPQzPeTqaQyrCU4H3AP6N/p/5q69OW1k2X+VOXX/WLtssDSjp+tk62DA
+CTdgE8Cb7OamXEIIm2MERIIkvp/+dLdeI5BkcMipzW4cg6Z/857pbvWjqn/mHuAH9m98WP+KQy69
+4AkHdAU+TYcFjyIQ7UjBowjMOH7wKMTVtT0XIQ05CfbRsEt4ycEQ8Sx0MuQSR1E9xjHqmaYZ86K6
+cjXYey63n+yJoR6jnqqe7HjklJ06cQ247vdruv4q4Mq2GnueIAe31XoVcFVbTfW/s0JM/qtXiKn9
+olE3jeOPuvXfOWFM+1efMJb6i/alxY++Ly39FQ4DSGcfy/UVwIotjF901UykX0mHjmD23ozki2Cq
+or7AdeftyBWZCy7E015hl4t0+9m2V7izAkixTfhrDOQBLM/yHslAHnCF8jprcyQVe7l3VA+SphzL
+4QTBjF/gcAK4uv467w0kNX/WMRpAdnibVztGI5j4BY7RiGu9zpYdSE3lZ72AEeRoXsAIZv4CL2DA
+Lb5SXrDaR7qjubwCmK2+wgUA6fRj+XcKnSvq65wlkVT8bNwRBDGOFXcEwexfEHcEcFXxuiAeYtsj
+6RWxegnEPFKsXgTjyvFj9RKueIVnCtKZR4qJi2B5T1BRFGVJjnpIOR8rOJfXOTYAna4cKRIjgenH
+j8SIuAVhJl92DxCRHcBRIh4imFkUq3+49Cl+VfJyJ7EoihIGbRbJVJ2zNeaei5MuUlgqzAgR5/XK
+VWMWRZ5PDJW0PXIBEIpdhaLvkQQAUSy1CsU4IPo/ofEqNPOAsP+EplWhWQfE+ye0nXj/qoSmvKAj
+TEI8lpCre2oHuWVXwfDD9YLc3plBvahfZee5zavI1X1PclurguGvOMPtnc1oVPRr5zK3zSpydd9r
+3LaqYPjhF7iIX4FLiGZhw6oldqHszJtVMTzaDrmoIlf3lByEolfB8MNlBqHszJt9UL+sKnJ1T7FR
+qEoVDD9cYBTqzjZ1DumXKqrI9++XVgXzqn5tH6uicL5KRLQkq0IJubqncCZUuwqGHy6WCb49X0bB
+fMlavhwxryJW95TKBNeqYPiLStIc1vZONcYH9MesIlb3FPAEt6pgDuuP2NmhvLhJlUx6EnZFghHF
+MJVssRCiCoYfzhALsXOyasUNq2RpNW4VZUdIo10kRt000rXfsRg/leltu4g+UpRPPPRtSnxHyJcE
++eTOzYg1JAxdUQszNCRFL1HT/nbYkUgsTRTFVvUoNkfUbkz37kzR2n+1/O4FteVCTvIA0gJXmB96
+MuNt5fVBCWpLiSAweeMak3SvoBLKoSxbuck4dqG2odkdMn8W+pgCHhNEG+wf5Ht0eh4n5dzxlhG6
+jWEiSuy1jHJjFIN446H3QM5Dg3gCSObo9L8ZuYJwPg/63f0KIxfXWdTC2XrDbhs9dtKBn6eFZQX6
+XcAc1ih9ceRSFCb+aOPlZgHLKvLBSNZG55adDD92bkfdq1MZCHdySgmFKBmq70RWz6n4QX+MsSuJ
+IdFX0+irL+zE0Hp5ZJzvUfCMDYAFsVmsHPeJUnxNQzbzMU+rE5JBZOD407Bez1wQNYOEwcTnLPRY
+7Nq4DjYhOr0/ec/YsVCmQI71vfccuSuO51AZGr4Vec1pBoUbwJS4COKtLylFNixAf3UPx0H4Bg3A
+nAVmBBbqKdn+kX3UG85hVN0nbx1/VpJiyqmEToaSM8pcMVs/w15Lcmm+j5pd6KGJZGaOrOe4j7OF
+l3S2jAqzfrjB82o9uYxsF1eb+69zb5F4ieXMTQyFMqIUrPlG923pijcwdpQ0uk747PveOpi5RcOL
+pdFzOCsEPcD8fiHs8t+AF7F/Kyaz8XXBFfk8wvkChcmx9cFbeAhyMg4fThOHzsSDValrsRsJO/Gd
+f8M655qWzYWhknUNXK4hem9sMOez/7U28ZwJGrYVNkNVcEvkSJ6ex+TMVFQYTT5zhcfTr8VFVfTp
+i/MEh7FfweorG3sL99F3gifyLQ69uefiEg9Dj//QMnIRmfpT0nFDu4eDDJbtygnD2EP8h2XU4IhL
+87bSqdH8ZBEqfRgO2xKcGdv8RHky8yq3PS8oQxOxAkMGSV5g4Ndp8Lz/EayxXi+u1osa638Pmutg
+XmO9QbdGX3cWE/qa/n23XPcpQ99wE6wC2PxnkXc7rosau1lSahj4btyH+7g1C2us222464G3OmMn
+Ua/9SZRAJkmILTfZiPXMW03Wdpus/V2abMbcyFaT9QN4CUOz4rg/RSD5fut/l37beuHqMg7pt55E
+ACoCyffb+Jv0W09CGstNTl4w55ts/12aTNkV4uTfTfzLGhNnhfzh50arD9N4slzU8MiViWyN7snV
+Zo1O+JMkNB5wBRex88NFcpxdRP4YLRiFC6KIfioymhy1YL3GW1kC/dzttCSpCoqjbimuvE8M6BVR
+VVXf3KpezfAMJYtlkVSfg/3c/zi4+iIT6GbagOHc81Z7NKC91QAu42XRY5IG5GA/D7v9XANU5ZAR
+6N58wh7cbLVAyIBZZvfSIbiWWgCcvI18dABczSWzuK5cqAYILPElf84EZxQaiTw/MZEe8UFbWaoF
+ZgxFngZW2LclNHc29xgwrsvgOeUW1LqQilPSna34FpPAv3eXiwVcvsvCq97kFPjRedxJIdN416S4
+ESQpqnVMW0FNd5e+T1c6bFX0PWVvxyv4d9gYNfJhPBDaKIRWL4xoBIBhXs0pWAFyOlkeduWHeprD
+sQpxpnPnAV0bSNhduF/ZymdoEuXOl2yF3Mt841MGZub5IXNWwDdnqEJDvVXohjNKuoxON1CD9Jzy
+TqTP1Z3nBnp+ps/5znMTPQrS52LnOcWXTp9r2881Mj9Pn+u7zzFntLN2oGXR4Ds/2B0ITheqEMwZ
+O8ATcrgm/pXlEGLRyRt9xkxRs+AriAJsvvJrK+CPRQ5dEDr0q3XX6/2Ze6TRI1H0SKdHWvkjveiR
+QY+M3Uf0wrPZuNmKfJLGUJGKUhzVHzBG94/u5PW6BQQySoHKFQymRlF4Suh+4G56h8m9m5GX+lxy
+zQZSlCpLSDHuC8apiTJIJzv4PH2dSw8WGx+Z+ezoNnUT76ESzEfXxY3h+GH8dspULZXhDktFEFTY
+sa+bWfAUSsIy/hnbQpHqoWhqHtDWdlMstiu7rdt4ZL1qxHQbF2FJrYeMGM9hmkeZBSFjmuWzQL1L
+A+UhOogYwMqsvGC48uRTWret8u5OvPHmIdrbud7YUSAh/AtnxE3cgXgjkT/mJZtN/vAWk2XwRp0Y
+43P42A+Wk427foMM5zkbu5MWlX9j1pVMbDMNBS/FUvBwTXoMEPanwRtxzhJQQIzuxRsaqDdqDtGS
+EWOSl9aBQYE1M7Kes9jAuYB50oM4BhIz6zDaNaUeuEadG5hjqT62xFgR5rSuaUb9m7OYzedOfepq
+eh0EznsQOHHGajBjck2oLMhqkjtymZtYiUbFM/pxM2ZqDZ7hZOEo4Rc0/nJJPHRyJbX4jpx4a5Kd
+pcIaHnVxU8RrplZUTK2u2BXgr5laHePPZoj7Ti0FF8rIfuHUUubArKa9ptZQ46kVL02twY2tkhVT
+a2HhQwKPhdTY+1ifJCOJaPjCmBPF5kU9K4i9RZdhAQb6rM4sRUNLp5s+rIYl6w8veBJrBTVD1N26
+RGTjAvKXm9CDNXMZlaePyRpCFhJV61ClM58zXw50Y5oKasKDtXvv+suQPNavYjONwaiJNzn77jx5
+kWJ+KC1ckxzuCwmlfoIUAEUUmcwsI0si1sRq2ihuGb0F4EZN5TXFHqkqCbEau4O2nagmsKqqpsvK
+OtOkjAOFFThzJ4AreLNC1OUCGHwY1sdz9iyezhnXYudctvgGN3UGaFMykZLLAFk6DvsS2N98buSU
+3lI4cqbRXNRIJw6rPFpvzdub687b+06vcd/qDBtX3fb9uxH+w2ZhGnmxzlqb1Xzm4osNKAn1OCFs
+Sp/cvL/DfqOgAmPUQ7qoUJ4wjBj4GBWeLx/qclOQedhqyoYiEV6mrAhsGUnQsRRSc2/RzJbuGta4
+VtcVOBDoEzuBedJrilbj1mmqZg4puo9fA3pv/i/UpYf1KFodfCNVQuGpcL/N71f0DieKRjln/Vr8
+SifhRAsiyFkquRgMPFgxTsRrzgKf3kVMYSq9OI4UTvp0igrtHINF7yg/T76QfhOGriIpJElAyKvB
+2lfcL1IDDNQbhCRf1eQ6d7+iiMQgKH6RVecqqlwXXpwKEZ4Cu7iQjgaoAC+siK6TqfBjfCTAaVNo
+kxfVia/C/NkCnkorU+d6OS+J5xcHQhh+DBF8HjGXUEsOwMqYHn5cpsfSBSqXS8EPvxkR0ZYR05ux
+km+2oviYGdmxbkYvZlNzNXG5ppKb0anLc6Dh0sP7jlffjFAS4yDlSvKym9HSdZSXd9fG5EU5w4oy
+FpSQHsLYy4uB8hyUYBZy5JZBlu1TuNoXFFAVQ57B0QAfwyUGZIVbrYaB0HIU1sG7eDrGqyvZhvD/
+dBydOkn4uq3QcnDHo5D9OIOdETjf2btOK44Fm5xxJ81T9r+zYMbeL8PZwpEpzQPDpEItOfKI2aG6
+cRKwbsSKKaSiAmWzSbBc3cMdOVsvg3zwTqhwjW8+qQiLizAMa5PvKqVQyBF+uh70kJoiDIcYBHgt
+l0d1pj9bGbDLlmPUweVeWUMB5JAKXjz2G833FeFRkBCjsTmLS5mXghvCSbuSC9EJBBRjdLcm1I6U
+VmNTMOKSZUq8At/mFSz5QLUtNGYBDi1YYkA84BA2QYCv/DFKH97Ol+ndxbODzVYpoXan32HhI+wC
+DDnMxsHSmbgOvuDb1nXaQsestfS28Z7YLDzU6D02C6PAHifC5pQ3ANqrAVNlqqe1309QCabDZa2d
+M2DILBVtvk8lWNJNSMty7YRPeH2HGXORlYbbp3ys9rh9bF1IopN23NsHwE2zAvzw2wcQLUVG3O/2
+QTJVJvtltw/WxOWaSm6fSV2eA1pJeKdo1bcPlEQpOley9Pax4biHo6oLKzg6sv0VOt/WgDv7BCyn
+zVwMzTQlnjiUqEy0GHbmDyQ44ctt4of8+SR0LJOdxL/U5rOxtGoN8vPpRu//M3j227UHy8ZhT16w
+AEY0iRD15D1fMkMI11V0PvWsiSFcOF1Udwq1K5quehrKccAaTU3nt6QaA8QLI5Z6eU2N7sHH2cNj
+LUTVk7y0Ek1ZbHGUbJAUSXDyG0Ak7eeQkN2AtXUdeF5iGhJM4rceGCAIOAvrfVoauD0U3SQVOJ3h
+IE0ZmLp7vArZyXAIux0ucNSJD+PVzISSGbYYmJBCjVDqKJNRQDPXxzjSF2rsYxP/7ygnQzjTr9uN
+0d2gPTwFrn4enSvLzVoGpFlPAUeNmgX/9PsgRg2HLTbs6Spvn7Pmp55iN9QP5znVvYRDqR5SHBvO
+PEw1BWcQvc4JgW4zX89gXGDbXTU0i900P7CTibcCll3w03PWaMhohtzNa8/BHQsHxrtOv8da8CMr
+a3D1uENiEOucAm6lAdjtuqGnL0+gGvqPtWYgT65rDdf1whAL4siy6JetsWU4rKz/AQ4J1rgZdi6Z
+LmHbaAIbTjLkxnrtUBhUqjCxzAkflDg7S0ZrKmgiL9N+DifOF2luoPoaSu0o6MJxMGeUWACG+UTH
+DPZXF5phsLezq9McqFEEqim2EWGtHp9DCUwmReuqXdKPwQzI4EDHcwxld5Azc1R2EVUPbng4ZBeh
+h6crEw7+VHLdR51SWXUUzzu93M/h3nUmO19Oll6I72ISFVSrf8tgCVzfNeRq9ML29QNimmGiQHKc
++RufdS5uI9teHKu8IaQBd79uVJ2jqI5oNi6ZYzmK4grVMMQUJJ6p7RrTKdeB4TK5J0zLmSrcGHMr
+OzttbiPj24KDiXIZAE/w4MG9gYv5BgcR5YrNfJ4RiCgSlvPg3S+/L1BvEO5kssBSKA+mBmn1aUgm
+cAUvbrEsCoFp2bhoDTjBiDHDA7SQTkeh62odTMPYxuyc/f8SBJ03zxgZbRoCZzRbP+MniYhSxmd2
+iLOHe7R+K8S3UZpIi3oLahfMQHFhMpbwHbogR3AQuY+zVXRTgwjmrmffIv0JPIKtgIZh/8hRa8WX
+sr9Eq7WKu9mwgYnkv/6WtTUDLZSoh405qYOSqH/AFixhpB/9S7QBgPWWEekKXknJsDgBDApuZDgw
+o7QZMy/MczNIglK3983P5CK6Y9t/9GITZ1R+roFLHG9gHC5zlHpMCRfLBie/HnqkE8sVMrYLDXsg
+4wDjdpIs5NNcebOkfPtTu1lGY5XQjAZwjPfuRu1DCXu9Rr+Mxt6mcVYrJwBeo4QA3+XkCWCGqgu4
+zsoBqRF+zZVT43LvoJE0KRSUU5XK6Liy4QiEFQA/VPzB8YeQypjb91h0Sqa3GdmZQk+eEhpTjVyG
+dhhSS+PsBH7UQtxEp1l5k2PU8WIG1tBjBtbQcwwsUJEDTzEVhvuMf9migk5jgpAeetr2HLg8Y3YR
+tt2lZuuXqqlLhU18SzBoDDGObYCMAUmJ7SAAxgiOgvk8MnmRrItTtbPJFYHdcudPyFWEscndZoFv
+LOJoqnJZlCGxWcAYrCYFFJGhf5QjRCIEpljJeNm47MRLjsOEq+UKz3hakwt6W7RFFZ9FkXn5CfYJ
+qE9TCFgsSg4C3/xGd/IqYgHIWv3RS4DwZq4tF/NnNgGe7JJpwL1o2TIB0cBUXmjEGg6VCxAYMfHO
+g7PKGqPCOSg1RjPQ7K8SKkK5KIDiNs+gdCEMWxJYXpCuLcUy89I112TpWpFEdxOT54hy7JxwrWTC
+tbIlXMuAlpXqNtUKORRKkilDrqRRIoeawBabXBK1jjoGFhmwlGG/YgwsEoQiCbt6DCwyFcuVtMrG
+wNBMvLB+WMaFD2do89HDxF3s49kncvCIGhmZkJ+jkQ4+QMYr3HpTSUDWFhAtUrTopyhdRBdHvk3I
+LIVTJqOfrh+BcDIHmwW7wD2dOI7gpkUZJ1cQr4PoZQzwmht613aZK6B/IVHoQo7FTQ+M6EHw+DDe
+/Z4QvcW3WbBcIGge04xI39322m8uck+s6MmoPei9kVgFtBPklLEhXkZ1aw99gCjUByCWoPQK8bas
+qz+BpaqKSPQdcbte2DyKhpsl2zxcV3PquXF9LCR0ShdXjn7g9iFIW7PTTQGQZRsIy8IfsVO2WJ0F
+xTmn6PvSuL40FrrjymNh6aoij4Wl1Lmewmtc1e0q+NxgqOXKSiFDGiIHmWorr2Gjjma+x961WNPx
+PeDdT642s/kaBIHTHICWA8jrLRurFSr3F249R6LnSPIKyM8B3FPfvMmXhELotk0CMtkLTD6rX4Bk
+Q/qKKUiDz3A+gGx4sQmDi+wKTusTpMrOU8e/Y2zxOrYB9aUs2CwWkXossUxAu1t2ctZv9NhZ467V
+GbGzYbvbubn7xGqNfr8x6N0O2BnKu2edfhseInOMZZrN216fnb29uRt1h+zstt++GQ67ANKEH1fd
+950WO2veDeBDu3t9N+pgoetO65YDUOsGfr7v3UKRbueqOfizPxq2R3f9rY/3/e7d287NkL6+bnWG
+UHG/OWgDcf/jh7tGtzP6E35V1ffY7A+D9k3ztgVtBIkPilz91enDP92/NHb26S929heAwM/hCGq9
+6l/fXw8avfbH2wGAXo2uocz7K+hS7/aGnd2NelFbGoPmu84f7VN5oNEFVR7oVrxF8sJW5H0kz5CB
+oQRkwkE2GZG6UiqtCqHmS6NSfYGv4mIvtn/6jjteLp9+l6hMHZ271qGLL3qmM3wFORo2c/l5XOBo
+x1FyOwyib4u6ZdqY9UdGwTQNudQABJlPC5D92UoQwI2J5phTVVG8rSwBwGuats41W1PVNE8A1Wjj
+bbZvfqGETuMWGa6nJ2dyyuOOKT3ltZJTXuM25TyTx3y8mtYCD48cd12bQg+6wx6DtYPX7EPg+CiA
+kcCUgthoc54H+bDxNqggxLc/7N/LMQk0cSK+WP2TzH/0KZ1QXdFMsdWk9o9VzJQnZs3etxpKarXx
+8//94JPNZjap/Ye9K21uG2fSf4XvN7sqlHgf2krt+o43Uay1nMy85TerokjK5loSNSJlx/Prt7sB
+kuApyvHMftmqydgmgacbB4FuoI97/P+PAS8hk/PCEAsN568yvhvyEgORFrmslCZoyLTBEpMyrEHQ
+F5xXAL9mR+24NkmXeM05JQgRmRw5O5CTJbpWFJBT/Fv6BsBJCQYtCrpgXryNAAJ/lavjktxRHV1e
+twIXuDNsa1yYql7h4gulk8AhibNlNZD/B6br2lsGaC0ko+USux8G2P9kb6Qpe3BEgwMljkUiFICq
+N5E28BLfumH0gNwBN4HMtKwCFp9Kn5nqxaBFZLM65TuQn70tXrVUoL+zp03YqNl3jTlvaDHsDLg6
+bKiZVrZX/CDpfA72QLLMinx5janbBvzyH5OXwmYLujA2SIoXWAdKSUx0ofPapPQN2Xp1poNCCuuH
+5z8JoOPsmXSyfl16ZEsw5W+5HyyJ/7DuPDzAFPTjdRCxBL6oMSTSS7hFjx6xo9za15u3rz5bck7y
+6cKeiG1BGdLcg8jOShMZD4MFVDwZzWbLmBUpIauKpjcKK7AebzePXhLKfEEsMPGAF/Z+6dTbbiM0
+LGEljosO24EWklb7Cq+h2d9TfrD2kdscggiVCCw5jrGnsc/c2kaGDXi3EVj7Hm3THXTiGbfGmdJ7
+scE6WfyK6JfAPiU/+cXJV9Bg4eI6W5CuNosIx4taQCsTpeqrk2wghWIKLlUSbHx+SEJpqY0owFb2
+4n2agWeWNAPMryVqBoWFBOLbqmp24/dVDUqgmloBzZWD09uzsabYiiZ9yrIs8ypVPvapA1DJRAEn
+17EGaodGhqFddaehtN6ik5kaBnD4IUWaPyOzafiFDRVPaVMyicLyhotaeON8/MvmSkHd0m314Jl6
+EF1xYmqOJazJ+SJ4rxkYCf2MHfdSctEdLBSwqiYJnbiIVss5mKGZmnJwzx3Gu0DMqnZUZfPDS6El
+CGPyZhsWO+BkG1KCz4gbyn/BUqJolog0bEXrRaPA78QzTDwfX+zwIphOpI54EnEymbIHhn1cFGbZ
+sjt784AtpsBlXhmdMwx++ulSQMTP9jWDBHkkoqM7cSZZGqXU62S3L2wOakMn7OuDA3ceAdtyKt95
+AB/kLpX9FYX7kEGjE+DYSwndaMnBImA7JxDg5ZnjHyw/2+StgoptUryVxrEpM1dnLOPiEdRecWBc
+WP8UcU3WeuiBZoseaKksmnqNQ2FAekhSOZwDG5daYe7AIzMFlkxxY9QGmpbju6qrOt34B2+MCKpX
+ezTfGLMNDqYBtvhz+DqPPdQApTsUajdeUMIxKzj7dktbNeiUnDviFwV6EC576vsRN/QbigZ/Q7QI
+HAI7Q2JpyBnLfuJei+X1kWKenI2w7wfoxi76+Bs5rw4IyaWOUnsdQlgtk88BjR/dPzxqaQMXI9Yt
+Hx4j+CZelML0+RmPcosuuT+o236gngZtkMV+4t0ihpUgBh1KCNvCIIwvY02tssb3undmTM0Zs2Ct
+02ojcejhtKZ4bSKoY9mO6e6jcPBhvWM5rltMd+ww5GqErLx9OqvDnMXit8rUBgonOGa6OLXzo3jX
+1E3yxogCObNra6hbnpBa+4QsNax9XJFhccppA0U1yZRe7Pc+C7zd+I0BnqOoqlGLd5E+wtQIt/N4
+WTeawkoq+aYkQdnGW+dB+6bnaPhcdW2U7lUjNEaqNfd/SEdbEIjVzHwUIW0y1VitfKUBADoIIwbc
+i3R+8CadnI9PeOr2HM3VKJBTpZcOn//z5vmPFHQSfrspHDj/ERaWPL1x/s/fY/5rxW/1+X+Kc9gQ
+578l8OVoXfOf1S3Pf706/8fkvFqa/POuya9VJr+KUc5gWMXZqcg6m/7ioH4AGZsN6c8sUzL86gDD
+IhSukDUoWoY/sCX5TniZxtJV9OBhhJSL9BEl2DQLYpRjWnbt29R7fJtOy7cJEjbd0FfwDp7Fjlue
+xaZSUAClYy+FAyUmDuvUYIvDhOUuTOM4fWTzo8lBgoE4Sg2kW2DSBpauW3h6dXp3ezkdZU1YenPQ
+OBbMIhGfoWdmuvXWCf5m6S67FUDDMOnIGenHUuJ7a/Jae0Wf6zWobobqHhdUDErOzZbNf82mp7MB
+LFDKYKJMtMHV5e+KmFcsfPaWO9R0Z+fTsQiBPk/rePccertK1u6mAGYWD2Bmi2yQ6WYzxtfv1+fX
+J9LVZ1WxASDE0EaeJlQ2TTvrKfhwFzHavLMRh344HqGzLQwNa368kEiRZxel7MZERMKhakdiE9zf
++rrmc3VotyosNwsgl5TVdqC8X5IkkOJNGq2iP0m5T0QMPMdqx4C5kx3He8nr2sejDR+25RKC3ouL
+xTYMuYlLCr/mCJbmoB7SPC7zKE4Kr2wHntkDzRpgkEE1Q3AV9NppQ3h+8LztHGc3N+0N8VHmAZlj
+qAp5SjZjLKA+5SgfR6fS1fn5rZnXQx9Rta1esF2NpO+3J+Oieqmi2Vnx6uT2bpTn4a7WdTrr3o3P
+pzw9ddZ52kApAGxnD9fjcTYTz24m/yS1nrty+vEmTwiPUK6jtn5W57fjbOG5Gn/7PT+BHJG7fiYt
+IZWvvP6cos0+PKbVeEtAylUU1JmaSdXcyY0ud3J9oGqgMqlN7uQZvjowBjq1XKRUOJGrGZShKxSb
+hrvZ8vrMC/ZoMVeO8Uxws41WHgZSEzxheVW3v4cuq9G+jgnuuCU2Wp1x9QHmLBZu+KoHnbehH0bP
+aNp7fYWmVywIxgTkElU64nWyG0gAcwxK6Ta9IKe8kSRNwu0qSmgGZgEJZngmh8eW/tJLksygBGdE
+wI0P4B0Znb+Wge0W4KfwZ+jPyLTzzdhON3YWXPnN+G4LPiv7Vli8u2uExeDAM8EL4Y0ENLyzaCSw
+8jYznw6lZ2RDyIHnm0UfVKutN7bxA7H6FtC2LsbERS+h0Poonu3oK9sPqpcm8xlVX4WrRTDDLf5Q
+ALSH9ubwOUu79dM6fuEMYQ4mUPo2Ocs8psk8zHgvEJn3d8ESIykVVv+ZL/cMROjtjCuGyUe1BGF2
+Q8SbcD1Ddqr1rO56mdfHjN2uz6h1FQi7G8JbvnivyYwEnxlvSiYu90PwH7bxbjNLQp9E2Qp5Z0/n
+rTezdZyAyDZjMi8KTBUItxsClD5YJzLys+R1hSYKlW6w9/BB4WRmeFaOzum4BpU7wd7DBBoUk7A1
+4+4INBNgfMowjrJ3LiHzs584GQ6uGi1mMI8DFBgrddWDurAFZM93sNitfRw9AekwAPadszlcrqh3
+V4T1apbGT/k3lFe2VJ0iWbZaa/II7Bw8g4aVxbQHuuLmN2Y66jO6W7OOolYCAKloH7im9rjCX7e7
+9RCRVGMAMlsJiRnu/b8R6F9qBMo6umqe1cMIVEfHK61qPXqgiaE+cA2djMP+hJcglAcBuQahJDii
+Z3ySGgMNUxdX7na5CV9CxpUypp7IrrCwCZlmFUiJMJkHAqCr1W7uYwrb3w5MlngUcfoWnxZguqa7
+zVZA1es1IMOTCaAraG5I+SH/w0d9nXnGeikI/AIRx6x8p+wGPmA2h/yN7KEZToL2k0/hK6xaA/Y2
+s0QcsmJDVkzmZQoqhl61gGuk8rRKYPV+TlvQ89cCsKP0AeYFkP9FgqZmjfhZ91KRgoapWcZhNHCa
+4U9+Hd1JDMvye2uBJCnb7SRx18txv6FPDcpV05DJgURIRLOq97UZcS95ktGdBoSPQOaq2GDjgR4p
+oy/ehlLjTHgBWHb/2MGESvD8KrtRZ5EDMHL2b1S4r7XZBIhc/MQQcR//QUv2Zvm6infp43CThTEi
+1m3T6L5qLjXhBcTIjP/LePuCFyuN7P+GwRErvAs9ZqlqxapyCo3ZbSRvl8bs8AsdiXDM0bpkHq0X
+q3QGQq0/KErI0sl2juoUELgAwWbHzinILgSYW2GoHMFIRDrJa07iaJ2W2DHd/lbOcj8TZ7li4swI
+OdbfYU5NtCg18t9Fy1B70KLtoQLNnpXBbKPTIggE2XXIPumKTVCwkuklv+xNRFTK9deBCv/SVxHw
+AeSTyTZebdIyTtVcpmqlviIrOcE+nVxFz0FLQ6msjOXYzdtZ2eJd3NUE8/KmTc0yNLMPZIMBfYNB
+FUO09D6IyF0TLDLYYJfPoN09fZnlXmoc7evsbRYtBCp+j5e7VXngyfTxl4z/CcbSun0IWOyJRka/
+h3u5tBWtyzoeJjbFtSvM1s/FIKIs6J0UeCEGp728vrwRsR3dVTqwl88rTYb/gZIgWvJ/+T5GJzxY
+xzlsItrGI65rVlfxRrt7cQcp4P9rF8K6jQcZtL+SEQbJfyGoL2T9le8sBUlLq63UjSQx/FywW20K
+chPml4oe9/AtwquyqT9hu6bTBxugkwIYBIcA+h5DE1+weCGw+w7Pw+xXgYDuWFYvAuhlv8arOWG4
+YQUWCMCv+J4y2GWW+7UGgX7Zhx5e7cEmjVpAKEywS/YYpjk6fI29NaxiSE8gYKpVC/1GAo/cc0wY
+/dyZrJV50zYO8UCRyXq27odyQka1NXTLcvt0zWqXhrncVgw5l81udulmB13DUjK0tsRW1T4OO3G8
+EjroW3buglTkm4U8ZvlTjm5uxsfS54hMNOqkNMVsdWxgh2oFicyjYSzGQP51bwbGh+a28oHOdAUX
+YwyInbEyYecUb2di9xQVXDiK3eeDJmvltPKp3dJDotI5uK7ea3C3lDlKnntJ5BeUblk+KS6fnuJL
+GA1UxZMaJVupeSJ1UWKHl8KcvcK/M4qN7k5IRKVTyb5E6Ha61hzc65P2dmiuc0A7MIaRvFl60bre
+bTy8UebHxvbaaZY583P4eiyQ1RW9xedHpJQmq710WAQ4UEug8Bvcf/znlcCVozi9O6PgjM+YjMFq
+FxuaqvRChWXsOUQbd4o5K7ac3khjHoy2db4YRk/+OaWa911GKfvAWimZ/TbPBNiFjUqel1eZKcUU
+5qksuSXoqUfBL6asBkoIz1EAen9BE4P/HUBzkdQIivrnfnq2Zdp96L0m0TpJPVE+4DSu2XPpLo6X
+ArCrK1Y/4N0m8NKwhvuNHgtCpaPUzOjfx+mSsCkV5n5s2CODeWXTlM691IN1NuQiS32XdDS3yvoY
+jwW4sio/7h5CCnoyyM4ZPu1wvMgrR1RkBKUVrw2dDszVH+iEnQNObqbXv8MSSa4+zEG7Fdk0q04f
+OTIejzBPWZnCduf43N3jnGJ5twFbTtWRuAkY/UThURUaDaTbebaVavQAb5eCArvxH5KEu9QI57Ml
+P5osvCLycTs5m16cza6m07ccfA3D1B8+befm4Cl8hUkh8KdWN4NFtEmY5B3L7LaErCWWnuhwdhqt
+cbHEjri8nkylUnm8zqCndJnRl13W9DOWmO5LtA4/IifZHR/y6ihVjT7CWJ8yi+a8zdnrSzE/lfsa
+pxerDexIQ/g8h8toPiTgIXmBZvR1RbE14691XEYqLDBRIxXST/MtqnBiZk9oTVgwbXUVUQy1D1Ky
+9jbJYwzyLEyBATdAClakJQcYs5MuN1AfRAUXp3eJl5oQBO2EGvPwP7K9v9MTTMpKHTgLWG0W1vHj
+PzIQgS8yT2vkK9iuullCu6Vf4Qbqi4y4Zgsj4SLCpCOgZXfzU5T7JbYKGIE7q+qJnnOHboHdfGGJ
+X+IIAQpeDMWwOtZYECKxvMzzXKLFRr7QXn6bXmQ2ui0LLeCr1cOt7Jz/jXdsAKlVZ1l23tcFjZsa
+fy2x15RYPktjIOLXTo2y/XyOJ4j+MvS2KImgLa+4nuBz7IJLeC5dQLe8StcL6e4RBDkkdJ0IN+Bv
+2i2A5jAzLRvCxMJ/sDImQxraLZHk9GXRGJc1qnqhJF52vWEQrHq0CDYIrbg4ZQRpk2K7obRE569s
+3RUJ2K7TzPBjNEd3KDz4wC6vDwEImKH0KSuVy7PXaLT7rv2e0/hCqYjida3bHUMx3y/oBCK6Tus+
+9AtBJwAZ7UT1PcjcTIm5e3jl7e6KPYO9k6fYoANqZkXJqXIpAvMYhGXSalXgFY5jVp7/WPZ2zQ+G
+2Bvp+lw8I3qXIyLkyXFaeYqThLmQl7og4+tmCkPHX78TN7qj7Qu/gRHTYGWWS5v/LXvIPjLsez4U
+pbsUcSh012w5GUs3IOYwl/1qoIML/JuaP739zJys36ndhqIqraOwfg7ixonx9Rn/n9s6M0//w4ek
+KqpnF0khrDPCJgpMGt1XLySHN968XOQhvKtXLgCrqh1RYJjjTKXxrOHcqeav+S7qxgS1mbhjIZ08
+dhfBLh9qEilp2Le4CrE14kwoKk5IW7O0PvS4i724HcTLYLMEBfNkuWTksltXAV+zTKvd4UVi+ejG
+5K4SSn8mIJ1jGOcts7T4IC0x1Z2kinBuk+7ObJD6q+4FoFM7KxMBD9TbBVhDt5phD1faBVSrevnc
+gNpbYy9w3Zo9xvvGByIauq608/4mSVgAtyzrvQN5AK4Oy6O9B/c9N+2CsKpWo6XVCL99QxLIWNV9
+jx0uxOt5xYRuE/p4x4npsJZc56ZtSsKCUkQB25OQW53/wlkESoNkKstOI2YcU2DZabtbenwJ5nJ2
+gCn0yHwXLQPpk7cN6GIgPyDsy+XXMAwSdgJKG5XAi9umy9R04MnSSxcxaOET9KPC08w0F51P0Gbz
+2Vv+ar8tkmFFGdZ109i3vG9hSGO0kQur38Vw6j2HKG7dUhHY4qGIsLjrtmM2hTYydX1faCOeVKXA
+MjTbdN45Zg7CGqbzfxaWjOhbprZP4KtIGe8s5Bmm1qh5vCWejIHZ2TXh7rw66Lmbl7+MWK49MgpE
+m8DFcpc8ovE3xrmUeL0c1wIlBacq2YONcg8/Mof3yR0Dlp4HnjtZQTzVsm1bU60MwbYVG+MDnASU
+U8XRHcdSjCeKyomKsGBuJoEMF6Ef7OtIVRTmbpImI1XySPcY5XWn0/Mk/95tx6BIk21JIzNLN5Yx
+kiKUyKtFJC+8JAXuQTDNkBxTpUjjVGb2sEL7/0sK2IC/566W+kAbqK50H62D8GdYKL6Oadhouxy5
+qpnnklO0wnGPYUXPr/NtFGCeAs4aRgFQLeuYG1bRCUQQJZul9yqEyFIwVWBI4eClr8OTnCqIchjm
+yPM3EXlhUzwYzIk1PZ1Kn85GWUbgjxiEV/kg/YEmPjN038cnam4Y7iqOjcdWDexfr2EZjAKKPHF7
+M5YeQzx6oUw2lPNrBGOVGRYqPz3PND9ID3HKgwKLBBytq39yP/EF9K30/fT6hru5JtLR99O74xwJ
+Y9WpP6SVn6UHXIVB5BVOpSPpWRkITTNdFS2m0wedE/aYt2eYPgL1u+ghXuvSPdoWrOOj07Oxa9q2
+pR1jTkoJf7Wg0g/pCNt/8ZPk4GOJMq0EAZ1X//w5Kv8nUlbbKWdW/NLk0z9x/UVapnSkKkP4APCf
+cophL+/ySAvH0tFvsMtMMYACrBkfpIuLC/h5LNJDj+0Were/+8lulUAN7Lens8eH24ure2ja+Dra
+/oG/nEwv8cfd9AY+cShXArZbgYOVN9u++Ol2ec+TSmMWbniI0aHvWUySEhb6F/HYHnN/BeqD8T5B
+mjQxaoedU7RUyjvTO7Es56mob1ASKspb95tHXvMjLrhd30hbWgNLKbcVxdAcufbokm4hlpGfcs/l
+mw06NcMHXi1KabnLj+xL6ehfk/H1zTFlIoelUHGGu5RPQllTjGORYVTPWViGm+mXEd3ps1jfnIN/
+Y83J8qaRcyJ58sNSzrrh30U4TKR9SPtNo9YC0+jdfrPeftPSof1Xk77tN9+5/e6B7dfrLdD/zvaj
+G+g7tt86cP43tUD7O9tvq+/aftwblxt/FvmPDWBHsCOw4E7eYsG3wodNFGPxHMV2Se6PHEWdJSuM
+MZUvbgsM6dIU60ThsU70YwHGRqv5Vpjp+BSesetV3LJoddvuNmmO4MBqiCrCOpg9Bt4MCywLkHlb
+3JWMF63gxdFVkqQbkFQeBKs3koYBn7qQikRZ4+m1WJEOizoqfkL9mEKDzNg1WLiNY9J/Yi4SMzRz
+oKiKhc43aAQUU9hcJmDQ3yj2kgefKGhoeTAsqK05FppvsGk3XaEX2ils8mhUzW+A7kEsw8gL+eMl
+CEr3pyd3KGDM+UMUMYCp4xzX1HQS7zvaOKfZVwpmcRRvEmn9bCozauoMD/HiNQCD+AdI+PaeB5L4
+IdAyLHTCvj2ZfJEm42+YaPYaVJ2I0n5q/y3rGqohS8ztqIOk9hPVAeZpB09US3cMRVolUvy8WLLg
++SIy5SfKkR9fGHC84NnOpM1GITtxJKRanFAJwNgD4PlPqL231rf2MaDKD5tdc33HphTPWVCy8xPp
+6/cIJc9P5+Pr4fnkw8ZffdT3STIKDziWD94wwbEbohO0wiQXJycJopJu7SNpvwNJNyMJX4COFuS7
+Z5/NeparhoJNMxXm2/9Wd669bRtLGP4rBPolQWN17xcB+ZDYThsgFx/HKXpQFIZsOYkR32DJTfrv
+z87eRIpLaUmunNMCaWxF8+xyOVzODl/O/r5vNyoPV/TGDXPM9W5LnPFY5M40QWBTOXNUJ/vvT7/N
+l/GHCbavkk3NWbGvjZm1gBXAV+/enx4fvnz//sQsWGefn8VVna/FDNWpvvhU0i+wbqi3xLaeMlVg
+/HCcBTBVdjPBdqx8s9AQe1rZvbvRQPgc7ZhWsNHe5r7qEn3FsU0uid/GKC8yDl4RAVJq2JjOLpoX
+sCL7evHPcxMuV59mN89JZea8u+eMVXa1/JyZi+P8/Dmqrh6+m3/8ejZ/Hrtipn+ryY9F0abuvRBo
+dVXbFr4nOSzH3h2eTOslgY5enb588/HwxDjJb3abwtvz2yvTi+vLq38atrTRBhRY9N4EmdlVqru6
+9lLF2paPDY5qcbzm0Szcu82g7G/N7A3Zf3GUZQhZlJrhh/33W80oknYZcPjHCdv7ZFbRsOvn06mr
+ZAYuuF7IrLr/5ZsLzG7v53ZU7SaKIJ6bVP95uPU/Q/2hmBg3zRCKaB8nOluar0ZrqgTUCPtq85Hz
+07t78/2vp4uvZ9OKcNia6ArqRi1spAaRXu34FLN1EO398PR+dgeFMK6vodiSm6nsTN+8M9RtoVJF
+lu15TN96Q5pp+HDTNIUdflvFYm2JwcuFd71n61WBgzWjhEDgV3OCL+byN7HE/tup2+f4cl5JWrnU
+urmY5MqUbjD1j1VDLUqlV2aMrF2SNbNPfsd3iN1XLTGC4FWCzizPn64Uw/FUy+nBUfXir1p9wHt4
+PeHi74vKKpDhweQzP8XbspAHR7VWOEnnkkJJuN9/fQGbo9pssMtSzqfV7dXcf/b88vbn64vrZ6tf
+p7ffbsLHq3bc6yqdR1Obf+imkmQOBfUY2yXJLBxPhLlDrOqRuWZW9chQjUNRXNraudh05pWX6lQv
+Hz6b6BL+8QlUX3zqCxgtqtOD9wfGM5a2qpH55UMdSPUa8Hd75w/VmYFkwtPrh6vl5R5k/6bVPwZZ
+mTuY/+nudrGEWeFpjcpsOtHdzBwP1iU5dy9IZk5sT07N8maC6kkdTGpNaIY3dvz1r0cfOzt+c5vs
+t7Y7q+f2e62rjYLgmEYqR4Snrj+/XVv4HmcmCGAb/G1/dgPnzyZIZzf/VOf3y3OQzsKe9YsaxSrV
+muudaXi8s/qaVOuzEdk2G8ULXRBzUGzzIrK+JvEObdckbursXpTA4a9WJAJ2HaotMuGCPT89X5iZ
+5ntlPgDMPj4w7e1/MJ8JM6Fd2pc6zOLk4a6yF5W1qT58gMp2SJxNiVqt2gQnUsgcPsSmTgFsoaE5
+2H7g9PZhuTAhzRP0/ewX9H1m/qDw56mtJT1d3F3Mvq6WQ9CsZDnNmv+8rWsFQSvol7U/TxtgmQn+
+cueYGJh6I1OhTKa5F95O7f+B/dxwGhiSiZlfft5z9th2pgHJHTh7IYadbb2tyLStqreXJlj9Hu/f
+QigOc28tQn9t3f5o/7fqNzO93H2BOgfbMtnm2qjF5H7KwCy0IiVlshmkvnx3eFQ9ifWWD82EZvVd
+T210jCe0YavbtibSgwX6dBUY2znxfLZY1k0Va5tuCzKNE2vRjIXf/vr2xPeM+K6Zu5s2q3+ajNv/
+8/po//jkOB21iwkVBEFNguOj/YalW0d9fPf6j9BJW9XNpfPc6yw1BAZV6jriYX63xUi2jZbn24xU
+0mgPIoO95dVii7VON/nu1Ye/2QTbKqoQ0cDj9Q6QnJiFhi1H1dg+01Z8md9+rkClsryo9o8+Vtzu
+HGszNfPKXG4WgNGEEffiW8cq9o2N0Ba2PMyygkdV1duzu8UzW+G7mj+Y1eD3OsqWK0+jXl3dfgs1
+7gHpNyg6+cMuyPxvx3/UaUp30g4PD+u7NDkrOmHC7UFU89LjV1DUqzo5+W+Hc3szyLy1zTZeFs5S
+IJKydBeGX4NjAfsCS8hgjrjpMzERJiaGteXF3ya08W9J2VjPJ7h9z5ScICYFvEtjpib3qqprU0wR
+hTbh4y93U5uZfEL38FN/sqFWSh0Bt5h8xD5UJYLu+NzmiqTs2rFVf36V4fGRSO0AJLKviplmTlfp
+75ndtuHm9B42nP3Tfj77C1zBS1fr5gR09k1z3TbXeymC1uY+gG2Q2Ow07l1/36OgfFoLNbT+PjCl
+tjrunmenfmYMRWFBvJt4gAp1iM1KRkyx3aLK7pKBsK+9au7S8FgGwXOHi1AM5+PdYmnmmOvqyPSl
+RqeQ0WjT4ZGFV0iYY3VnAv1Vt4MUe9uuClbfzHViZpQ/L018754hwaOkT58+NSEyC2IWg7VnU+6Z
+lN3fuAEDdfAYWCUYnFBzBppcmTzS+ETl0FdkrU5mnxc1O46T583PBIvqAFcHpP598MDEmXh7+NNq
++nAJywPkrKsD+gVeYaHmdj2voRTlnY734sMRJCoe7u9BhOSSJu4G5V/Oe/D7013CEgEqfDhJHpT0
+C18wh71qTSOWHHg/7GtQr2J54l1qz3jV0240QY2x18N8HybNpPdrwlSKv837NeE6ZdfL+zURPAuS
+4/2aKDoOlvZ+TVGSu837NWMyZdfl/eb7yREd4P1aEpU7pek9qupHKzlO9aKEK2vScOVZcGW/DZHd
+/sW6Mlq5MrFPaa0rH97M76A2XyQSV6q/TXz54rhC6RONOk800HQXjQygSZWigXBtA2udQlnyCLuc
+IuUOhCAoDpN3jc8a7mBMlc4JcMDKXBFzF4rPrXbQMKmqo7TMCnYyUBiJDU66fqHj1Sjj1oW+duig
+pTuFgLZyVvZ34+Sfb/wHjV7oYb3wc1dn02R705hsuOEMHADdewAg+BzSi9YA6N4DQPIH4JyQ0PS5
+IK7paWUmGEO+mDeg+cdzfkEDdE5oa1Q7+CKD7+6YzLHZhs6qbO/LHwGK8qFDRoCSDH7uCFC2dfav
+dRJ+zOskV1vvAwaGV1ycx1V4yx2hfp7Mj6s7QgePDp3WbanZ7OitfibqEN0n4Er5YAOm+sA2+16N
+S5AcFgoRYvVc2Qu8jkEiWPRYk20ZJJJeII0fJH/Zp1ZLqZFS6yPlL+uUfc/h2rBuGzhmVPYmZg8c
+5W242rBl3JqM0kGEakN0X4gUrBNSz7RUP+nqxXJ583J5s1cdfbvfX95f7VVvj9/s2Y9f38ztx/bv
+326XR1cPn3+uPjzc391fLi5+dqVYYam8V7273b+9vrsyn50dmQDu4HKxV7158+J8eXxx93P1xD5+
+3r+eV/Zb1cW9WTQ8XNe6TO0CaT19miXUBHvOJaT7H/llCt8ybNL4KC9ThPZ06ZcpPNguusa+TAEs
+oQn8ex+xGUZqIjVi6T70Su8HlCYl0vuRxvuk901ICgWGiF9sDclpB4RkY3PansRhamnldDty2tYG
+S/uCTeaSby0p7QlE8uyV3jqByolZ3OhkLr5fWjugGC63raxlUhQWCmsniLVOEEumtYFCBGONDAHV
+hdLans5Jkt6d2At2jYwD7ZnYixCRBdmc2AswQcfB1m/egauSR9qd2PN2Mj2y7cRe/L5Onok+iT2H
+4ojJTscrmNZ2rQmKkmdxVC7Qo1ljLURnxdLans8bC83I3+b9gjcy+dGul/cLzkkWJMf7hZX6j4Gl
+vV/Y58lt7jbvFzJ9cF3eLyRPjugA75dIkMwpjc72hP6rbqqSR1vAlc3VXU9D0LMRaW1PZJimiH3T
+2oFGWBeNDKBRkaLlprU9ReJknzLT2g6iKcGZ1zg9a7qDCS/WYxzTh/UIxVklctFC11G8hWqHS84f
+t6Iaz7nXnXRYVtcfRE5WN/RC8mG9WM/qrjdNMprWG244Awdg1nsAFBvWi9YAzHoPgObZTZ+LVWpz
+lkzqeihDKBs6JyymPsS2pG7k0wy+u2Nyx+YbOquyvS9/BDDOhg4ageZ0Nhs3Ag3VRHr2r3fS/JjX
+yWZok7wPGBhecXEeV6Itd4T6eRK0M60deWzotM6k7hG91c9EHaJUj4Ar5YN1mOY9YFt8r8bl6dA8
+IxTSvHkx6EGD1JT2bFuTbRkkTngPWI9BoqJztZQaKb0+UlR32vccLsbzSXljxnRfYv7ACdXKb9D8
+jLSFSIRYS/tHZ30h4VlcCvL/ltb2XVaqnpaO8+H2tDbYQ86OJOx3m9YOLVPR2XLRtHZsT3e2Nyyt
+HcCMdoKz09qWhZVq5JQja0Nam4kJllop3mmXndb2KN2N6pPWDjTZSUultQWeUEGVf9ibmfJsprUB
+ITWlOHvRtZ4WdgQmdPZaK0VQiLBxmVtLURIy17lScSzIhCEsJe7T8rtb+/apBUgxEVoTKH0zUuod
+UCDoLSX1BqaE64SOkXoDRXGJGNmF1DvQNekn9fZ2GLERUu8AyZQTbMkKelha4TkiK+i5aSXzhqyg
+syPpkU1kBcP36Wipt0cJ/ChSb9eaUoIUl3o7tEZY70bqHfhC9JN6BzspR0i9A2SsOrsOwwiXlXoH
+LsH9pN7ejgiWJ/WO3+ejpd4exTXqrW/ypgKz4lJvj5bNy3uM1NsTNWYlpN6BRmgJqXegUTpG6m0p
+wlz9fITU20HMbbi/1Nubajxe6h1QXk82RuodUEz/SKl36AXnjy71jk3rHyn1Dr0Q9NGl3qFpSQtK
+vSNU7kbqHfgKFZB6RxgrKPWOULkbqXfga1RA6h1hhaXejksQQWWl3oHb0L+MkHpHnh44rRPE2Qip
+d4CIElLvAJOorNQ7cNXAUAhM+Qipd4BoVkDq7WEYobJS78DFeJjUO9rTsVLvSBKlpN6RqHcg9fZw
+0k5n95B6ewiXaITU20OEpP8aqbfrMqUCD5N6W3vNO7TFO82Jh5bF40i9Y3ulpd4BDOmnsVJvYGlM
+O7Yx2JATl3JCsCKMZHnuE91KIQOACMpkPqCdYlQT2L5X9OhELQ1rgoWJRowKOljfHRF6rL7bkaTU
+JF/fbW2w4mKwvtsThNZD9d2EkAkUEYV5cKS+O6J0OX23ZWqihRzzlAAohFLG6C703YGuaT99t7fj
+iI/QdwdIpoZgczYvwNJ66uHZvMBlvJ++29uJ9Mi2s3nx+2y0vtuhGML6MfTdrjVBES+u7/Zopthu
+9N2eH6QZ2fruYNeoGNFX3x0hooC+O8DScqex3i+4Zv303d7OPtvM0XeH7zM0Wt/tUBJR1FvUFEw5
+La7v9mhCcSl9tyeuyVyH6rsDrZHIGazvDrTGe9i99d2eIrgaoe+2EIaatbHyhIDB1Md4Y/TdASXR
+aH13RP1QfXfohSKPru+OTfMfqe+OvZCPru8OTRfVd0eo3I2+O/J1AX23hzGEC+q7I5TuRt8d+SX0
+3REmyuq7A5eisvruwG2+8DVc3x15bOi0zrgcoe8OEMEK6LsjTJfVdweuVMNCIQaVTEfouyNEFtB3
+B5gmZfXdnssRGqbvjvZkrL47korpuyNR7kDf7eGCyBH6bg/R7VxcD323g+DwoOzfoO/2XZYSDdN3
+W3sT/Ddy4Y+i744tq8fRd4f2JCms745gPl7fbVlK2FRWH3032AnKdfuST3puO5dtAUyKTNdP5rIJ
+obANQAh8shj1XDYTE47dVocDRd0BsSFj1ZUqXc9lOxITPUTV1gYqJ7GhknJP0MMl5UTwiSKYSzVa
+lx1Q9p2BQrpsy6SKUjFGlw0ULaVGdBe67EDntJ8uO9gJMUKXHSASF9BlB5jSZXXZjmv8RPTTZXs7
+nC4Jnsjmhe+L0bpsjwoh7I512a41LSkrrsv2aKV3VILb8zXV/XTZwY6jEbrsCBEFdNkBJllZXXbg
+at5Pl23tFMJU5emy4/fHl+D2KMZYbzFSMBWyuC7bowXVpXTZnii7i2b3ymV7mlAldNmBNq4Et6OY
+JcqYEtwOQiTrr8sOphKP1mUHlBqvyw4ojX6kLjv2gj66Ljs2zX+kLjv2Qj66Lts3rZAoqMuOULUb
+XXbg4xK67AgjBXXZEcp2o8uOfF5Alx1hqqwuO3AZLqvLDlzByuiyI2/wtK6EHqHLDpDMV/M2y2cD
+TJGyuuzAHfCKWjSlI3TZHqL7Sak3D5JGvKwuO3A36Ko36rKjPR+ry44kVUqXHYgE70CX7eAUMTpC
+l+0hNFGfRfeFsExx6v9FLtt1WeuBJbiJEBOEuS1I/7i67NiyfBxddmiPosK67AguUILbskwwCIvO
+PrpsIvkECyYoHl2CO6JUiRLcgcZQdgnu/wEzIInkxu8BAA==
+
+--===============3415029584065231535==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Content-Disposition: attachment; filename="lspci-vvv-tb-path.txt"
+MIME-Version: 1.0
+
+00:01.1 PCI bridge [0604]: Intel Corporation Xeon E3-1200 v2/3rd Gen Core processor PCI Express Root Port [8086:0155] (rev 09) (prog-if 00 [Normal decode])
+	Subsystem: Apple Inc. Device [106b:00f7]
+	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0, Cache Line Size: 256 bytes
+	Interrupts: pin B disabled, MSI(X) routed to IRQ 25
+	Bus: primary=00, secondary=05, subordinate=6b, sec-latency=0
+	I/O behind bridge: 4000-6fff [size=12K] [16-bit]
+	Memory behind bridge: c1f00000-ce2fffff [size=196M] [32-bit]
+	Prefetchable memory behind bridge: ce300000-da3fffff [size=193M] [32-bit]
+	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort+ <SERR- <PERR-
+	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+	Capabilities: [88] Subsystem: Apple Inc. Device [106b:00f7]
+	Capabilities: [80] Power Management version 3
+		Flags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0+,D1-,D2-,D3hot+,D3cold+)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=0 PME-
+	Capabilities: [90] MSI: Enable+ Count=1/1 Maskable- 64bit-
+		Address: fee06000  Data: 0020
+	Capabilities: [a0] Express (v2) Root Port (Slot+), IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+			ExtTag- RBE+ TEE-IO-
+		DevCtl:	CorrErr- NonFatalErr- FatalErr- UnsupReq-
+			RlxdOrd- ExtTag- PhantFunc- AuxPwr- NoSnoop-
+			MaxPayload 128 bytes, MaxReadReq 128 bytes
+		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr- TransPend-
+		LnkCap:	Port #3, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s <256ns, L1 <8us
+			ClockPM- Surprise- LLActRep- BwNot+ ASPMOptComp+
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt+ AutBWInt+ FltModeDis-
+		LnkSta:	Speed 5GT/s, Width x4
+			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug- Surprise-
+			Slot #2, PowerLimit 75W; Interlock- NoCompl+
+		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet- CmdCplt- HPIrq- LinkChg-
+			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
+			Changed: MRL- PresDet+ LinkState-
+		RootCap: CRSVisible-
+		RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna- CRSVisible-
+		RootSta: PME ReqID 0000, PMEStatus- PMEPending-
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS- LN System CLS Not Supported, TPHComp- ExtTPHComp- ARIFwd-
+			 AtomicOpsCap: Routing- 32bit- 64bit- 128bitCAS-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+			 AtomicOpsCtl: ReqEn- EgressBlck-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCap2: Supported Link Speeds: 2.5-8GT/s, Crosslink- Retimer- 2Retimers- DRS-
+		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [100 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed+ WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending- InProgress-
+	Capabilities: [140 v1] Root Complex Link
+		Desc:	PortNumber=03 ComponentID=01 EltType=Config
+		Link0:	Desc:	TargetPort=00 TargetComponent=01 AssocRCRB- LinkType=MemMapped LinkValid+
+			Addr:	00000000fed19000
+	Capabilities: [d94 v1] Secondary PCI Express
+		LnkCtl3: LnkEquIntrruptEn- PerformEqu-
+		LaneErrStat: 0
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+
+05:00.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
+	Subsystem: Device [2222:1111]
+	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0, Cache Line Size: 128 bytes
+	Interrupts: pin B routed to IRQ 17
+	Bus: primary=05, secondary=06, subordinate=6b, sec-latency=0
+	I/O behind bridge: 4000-5fff [size=8K] [16-bit]
+	Memory behind bridge: c1f00000-ca2fffff [size=132M] [32-bit]
+	Prefetchable memory behind bridge: ce300000-d63fffff [size=129M] [32-bit]
+	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+	Capabilities: [80] Power Management version 3
+		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+		Address: 0000000000000000  Data: 0000
+	Capabilities: [ac] Subsystem: Device [2222:1111]
+	Capabilities: [c0] Express (v2) Upstream Port, IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ SlotPowerLimit 75W TEE-IO-
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+			MaxPayload 128 bytes, MaxReadReq 512 bytes
+		DevSta:	CorrErr+ NonFatalErr- FatalErr- UnsupReq+ AuxPwr+ TransPend-
+		LnkCap:	Port #0, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+		LnkSta:	Speed 5GT/s, Width x4
+			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS-
+			 AtomicOpsCap: Routing-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+			 AtomicOpsCtl: EgressBlck-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+	Capabilities: [200 v1] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [300 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending- InProgress-
+	Capabilities: [400 v1] Power Budgeting <?>
+	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+
+06:00.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
+	Subsystem: Device [2222:1111]
+	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0, Cache Line Size: 128 bytes
+	Interrupts: pin B routed to IRQ 17
+	Bus: primary=06, secondary=07, subordinate=07, sec-latency=0
+	I/O behind bridge: 0000f000-00000fff [disabled] [32-bit]
+	Memory behind bridge: c2100000-c21fffff [size=1M] [32-bit]
+	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+	Capabilities: [80] Power Management version 3
+		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+		Address: 0000000000000000  Data: 0000
+	Capabilities: [ac] Subsystem: Device [2222:1111]
+	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+			ExtTag+ RBE+ TEE-IO-
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+			MaxPayload 128 bytes, MaxReadReq 512 bytes
+		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+			ClockPM- Surprise- LLActRep- BwNot+ ASPMOptComp-
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+		LnkSta:	Speed 2.5GT/s, Width x4
+			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug- Surprise-
+			Slot #0, PowerLimit 0W; Interlock- NoCompl-
+		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet- CmdCplt- HPIrq- LinkChg-
+			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
+			Changed: MRL- PresDet+ LinkState+
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS- ARIFwd-
+			 AtomicOpsCap: Routing-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+			 AtomicOpsCtl: EgressBlck-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+	Capabilities: [200 v1] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [300 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending- InProgress-
+	Capabilities: [400 v1] Power Budgeting <?>
+	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+
+06:03.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
+	Subsystem: Device [2222:1111]
+	Physical Slot: 2
+	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0, Cache Line Size: 128 bytes
+	Interrupts: pin B disabled, MSI(X) routed to IRQ 27
+	Bus: primary=06, secondary=08, subordinate=38, sec-latency=0
+	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
+	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
+	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
+	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+	Capabilities: [80] Power Management version 3
+		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+	Capabilities: [88] MSI: Enable+ Count=1/1 Maskable- 64bit+
+		Address: 00000000fee01000  Data: 0024
+	Capabilities: [ac] Subsystem: Device [2222:1111]
+	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+			ExtTag+ RBE+ TEE-IO-
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+			MaxPayload 128 bytes, MaxReadReq 512 bytes
+		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+		LnkCap:	Port #3, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+		LnkSta:	Speed 2.5GT/s, Width x4
+			TrErr- Train- SlotClk+ DLActive+ BWMgmt- ABWMgmt-
+		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
+			Slot #3, PowerLimit 0W; Interlock- NoCompl-
+		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
+			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
+			Changed: MRL- PresDet- LinkState-
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS- ARIFwd-
+			 AtomicOpsCap: Routing-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+			 AtomicOpsCtl: EgressBlck-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+	Capabilities: [200 v1] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [300 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending- InProgress-
+	Capabilities: [400 v1] Power Budgeting <?>
+	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+
+06:04.0 PCI bridge [0604]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03) (prog-if 00 [Normal decode])
+	Subsystem: Device [2222:1111]
+	Physical Slot: 3
+	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0, Cache Line Size: 128 bytes
+	Interrupts: pin B disabled, MSI(X) routed to IRQ 28
+	Bus: primary=06, secondary=39, subordinate=69, sec-latency=0
+	I/O behind bridge: 5000-5fff [size=4K] [16-bit]
+	Memory behind bridge: c6300000-ca2fffff [size=64M] [32-bit]
+	Prefetchable memory behind bridge: d2400000-d63fffff [size=64M] [32-bit]
+	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+	Capabilities: [80] Power Management version 3
+		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+		Status: D3 NoSoftRst+ PME-Enable+ DSel=0 DScale=1 PME-
+	Capabilities: [88] MSI: Enable+ Count=1/1 Maskable- 64bit+
+		Address: 00000000fee04000  Data: 0021
+	Capabilities: [ac] Subsystem: Device [2222:1111]
+	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+			ExtTag+ RBE+ TEE-IO-
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+			MaxPayload 128 bytes, MaxReadReq 512 bytes
+		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+		LnkCap:	Port #4, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+		LnkSta:	Speed 2.5GT/s, Width x4
+			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
+			Slot #4, PowerLimit 0W; Interlock- NoCompl-
+		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
+			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet- Interlock-
+			Changed: MRL- PresDet- LinkState-
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS- ARIFwd-
+			 AtomicOpsCap: Routing-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+			 AtomicOpsCtl: EgressBlck-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+	Capabilities: [200 v1] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [300 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending+ InProgress-
+	Capabilities: [400 v1] Power Budgeting <?>
+	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+
+07:00.0 System peripheral [0880]: Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012] [8086:1547] (rev 03)
+	Subsystem: Device [2222:1111]
+	Physical Slot: 1
+	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0, Cache Line Size: 128 bytes
+	Interrupts: pin B disabled, MSI(X) routed to IRQ 33-48
+	Region 0: Memory at c2100000 (32-bit, non-prefetchable) [size=256K]
+	Region 1: Memory at c2140000 (32-bit, non-prefetchable) [size=4K]
+	Capabilities: [80] Power Management version 3
+		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+		Status: D0 NoSoftRst- PME-Enable- DSel=0 DScale=1 PME-
+	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+		Address: 0000000000000000  Data: 0000
+	Capabilities: [ac] Subsystem: Device [2222:1111]
+	Capabilities: [c0] Express (v2) Endpoint, IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0, Latency L0s <64ns, L1 <1us
+			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ FLReset- SlotPowerLimit 0W TEE-IO-
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+			MaxPayload 128 bytes, MaxReadReq 512 bytes
+		DevSta:	CorrErr+ NonFatalErr- FatalErr- UnsupReq+ AuxPwr+ TransPend-
+		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+		LnkSta:	Speed 2.5GT/s, Width x4
+			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+		DevCap2: Completion Timeout: Range B, TimeoutDis+ NROPrPrP- LTR-
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS- TPHComp- ExtTPHComp-
+			 AtomicOpsCap: 32bit- 64bit- 128bitCAS-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+			 AtomicOpsCtl: ReqEn-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [a0] MSI-X: Enable+ Count=16 Masked-
+		Vector table: BAR=1 offset=00000000
+		PBA: BAR=1 offset=00000fa0
+	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+	Capabilities: [200 v1] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [300 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending- InProgress-
+	Capabilities: [400 v1] Power Budgeting <?>
+	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+	Kernel driver in use: thunderbolt
+	Kernel modules: thunderbolt
+
+08:00.0 PCI bridge [0604]: Intel Corporation DSL2210 Thunderbolt Controller [Port Ridge 1C 2011] [8086:1549] (prog-if 00 [Normal decode])
+	Physical Slot: 3-1
+	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0
+	Interrupts: pin B routed to IRQ 16
+	Bus: primary=08, secondary=09, subordinate=38, sec-latency=0
+	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
+	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
+	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
+	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+	Capabilities: [80] Power Management version 3
+		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+		Address: 0000000000000000  Data: 0000
+	Capabilities: [c0] Express (v2) Upstream Port, IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+			ExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ SlotPowerLimit 0W TEE-IO-
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+			MaxPayload 128 bytes, MaxReadReq 512 bytes
+		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+		LnkCap:	Port #0, Speed 2.5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp-
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+		LnkSta:	Speed 2.5GT/s, Width x4
+			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS-
+			 AtomicOpsCap: Routing-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+			 AtomicOpsCtl: EgressBlck-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+	Capabilities: [200 v1] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [300 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending- InProgress-
+	Capabilities: [400 v1] Power Budgeting <?>
+	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+
+09:00.0 PCI bridge [0604]: Intel Corporation DSL2210 Thunderbolt Controller [Port Ridge 1C 2011] [8086:1549] (prog-if 00 [Normal decode])
+	Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0
+	Interrupts: pin B routed to IRQ 16
+	Bus: primary=09, secondary=0a, subordinate=38, sec-latency=0
+	I/O behind bridge: 4000-4fff [size=4K] [16-bit]
+	Memory behind bridge: c2200000-c62fffff [size=65M] [32-bit]
+	Prefetchable memory behind bridge: ce300000-d23fffff [size=65M] [32-bit]
+	Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- <SERR- <PERR-
+	BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B-
+		PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+	Capabilities: [80] Power Management version 3
+		Flags: PMEClk- DSI- D1+ D2+ AuxCurrent=0mA PME(D0+,D1+,D2+,D3hot+,D3cold+)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+	Capabilities: [88] MSI: Enable- Count=1/1 Maskable- 64bit+
+		Address: 0000000000000000  Data: 0000
+	Capabilities: [c0] Express (v2) Downstream Port (Slot+), IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0
+			ExtTag+ RBE+ TEE-IO-
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop+
+			MaxPayload 128 bytes, MaxReadReq 512 bytes
+		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+		LnkCap:	Port #0, Speed 5GT/s, Width x4, ASPM L0s L1, Exit Latency L0s unlimited, L1 unlimited
+			ClockPM- Surprise- LLActRep+ BwNot+ ASPMOptComp-
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt+ AutBWInt+ FltModeDis-
+		LnkSta:	Speed 2.5GT/s, Width x1
+			TrErr- Train- SlotClk+ DLActive+ BWMgmt- ABWMgmt-
+		SltCap:	AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+
+			Slot #9, PowerLimit 0W; Interlock- NoCompl-
+		SltCtl:	Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPIrq+ LinkChg+
+			Control: AttnInd Unknown, PwrInd Unknown, Power- Interlock-
+		SltSta:	Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ Interlock-
+			Changed: MRL- PresDet- LinkState-
+		DevCap2: Completion Timeout: Not Supported, TimeoutDis- NROPrPrP- LTR-
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS- ARIFwd-
+			 AtomicOpsCap: Routing-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIFwd-
+			 AtomicOpsCtl: EgressBlck-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCtl2: Target Link Speed: 5GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -3.5dB
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [100 v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+	Capabilities: [200 v1] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		AERCap:	First Error Pointer: 00, ECRCGenCap- ECRCGenEn- ECRCChkCap- ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [300 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending- InProgress-
+	Capabilities: [400 v1] Power Budgeting <?>
+	Capabilities: [500 v1] Vendor Specific Information: ID=1234 Rev=1 Len=01c <?>
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+
+0a:00.0 Ethernet controller [0200]: Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe [14e4:1682]
+	Subsystem: Apple Inc. Thunderbolt to Gigabit Ethernet Adapter [106b:00f6]
+	Physical Slot: 9
+	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0
+	Interrupts: pin B disabled, MSI(X) routed to IRQ 55-57
+	Region 0: Memory at ce300000 (64-bit, prefetchable) [size=64K]
+	Region 2: Memory at ce310000 (64-bit, prefetchable) [size=64K]
+	Expansion ROM at c2200000 [virtual] [disabled] [size=64K]
+	Capabilities: [48] Power Management version 3
+		Flags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0+,D1-,D2-,D3hot+,D3cold+)
+		Status: D0 NoSoftRst+ PME-Enable- DSel=0 DScale=1 PME-
+	Capabilities: [50] Vital Product Data
+		Product Name: Thunderbolt Ethernet
+		Read-only fields:
+			[PN] Part number: BCM957762
+			[EC] Engineering changes: 106679-15
+			[SN] Serial number: 0123456789
+			[MN] Manufacture ID: 14e4
+			[RV] Reserved: checksum good, 53 byte(s) reserved
+		Read/write fields:
+			[YA] Asset tag: XYZ01234567
+			[RW] Read-write area: 107 byte(s) free
+		End
+	Capabilities: [58] MSI: Enable- Count=1/8 Maskable- 64bit+
+		Address: 0000000000000000  Data: 0000
+	Capabilities: [a0] MSI-X: Enable+ Count=6 Masked-
+		Vector table: BAR=2 offset=00000000
+		PBA: BAR=2 offset=00000120
+	Capabilities: [ac] Express (v2) Endpoint, IntMsgNum 0
+		DevCap:	MaxPayload 128 bytes, PhantFunc 0, Latency L0s <4us, L1 <64us
+			ExtTag- AttnBtn- AttnInd- PwrInd- RBE+ FLReset- SlotPowerLimit 0W TEE-IO-
+		DevCtl:	CorrErr+ NonFatalErr+ FatalErr+ UnsupReq+
+			RlxdOrd- ExtTag- PhantFunc- AuxPwr+ NoSnoop-
+			MaxPayload 128 bytes, MaxReadReq 4096 bytes
+		DevSta:	CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ TransPend-
+		LnkCap:	Port #0, Speed 2.5GT/s, Width x1, ASPM L0s L1, Exit Latency L0s <2us, L1 <64us
+			ClockPM+ Surprise- LLActRep- BwNot- ASPMOptComp+
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+			ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt- FltModeDis-
+		LnkSta:	Speed 2.5GT/s, Width x1
+			TrErr- Train- SlotClk+ DLActive- BWMgmt- ABWMgmt-
+		DevCap2: Completion Timeout: Range ABCD, TimeoutDis+ NROPrPrP- LTR+
+			 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-
+			 EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-
+			 FRS- TPHComp- ExtTPHComp-
+			 AtomicOpsCap: 32bit- 64bit- 128bitCAS-
+		DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis-
+			 AtomicOpsCtl: ReqEn-
+			 IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+			 10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+		LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-
+			 Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-
+			 Compliance Preset/De-emphasis: -6dB de-emphasis, 0dB preshoot
+		LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationComplete- EqualizationPhase1-
+			 EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-
+			 Retimer- 2Retimers- CrosslinkRes: unsupported, FltMode-
+	Capabilities: [100 v1] Advanced Error Reporting
+		UESta:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UEMsk:	DLP- SDES- TLP- FCP- CmpltTO- CmpltAbrt- UnxCmplt- RxOF- MalfTLP-
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		UESvrt:	DLP+ SDES+ TLP- FCP+ CmpltTO- CmpltAbrt- UnxCmplt- RxOF+ MalfTLP+
+			ECRC- UnsupReq- ACSViol- UncorrIntErr- BlockedTLP- AtomicOpBlocked- TLPBlockedErr-
+			PoisonTLPBlocked- DMWrReqBlocked- IDECheck- MisIDETLP- PCRC_CHECK- TLPXlatBlocked-
+		CESta:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		CEMsk:	RxErr- BadTLP- BadDLLP- Rollover- Timeout- AdvNonFatalErr- CorrIntErr- HeaderOF-
+		AERCap:	First Error Pointer: 00, ECRCGenCap+ ECRCGenEn- ECRCChkCap+ ECRCChkEn-
+			MultHdrRecCap- MultHdrRecEn- TLPPfxPres- HdrLogCap-
+		HeaderLog: 00000000 00000000 00000000 00000000
+	Capabilities: [13c v1] Device Serial Number xx-xx-xx-xx-xx-xx-xx-xx
+	Capabilities: [150 v1] Power Budgeting <?>
+	Capabilities: [160 v1] Virtual Channel
+		Caps:	LPEVC=0 RefClk=100ns PATEntryBits=1
+		Arb:	Fixed- WRR32- WRR64- WRR128-
+		Ctrl:	ArbSelect=Fixed
+		Status:	InProgress-
+		VC0:	Caps:	PATOffset=00 MaxTimeSlots=1 RejSnoopTrans-
+			Arb:	Fixed- WRR32- WRR64- WRR128- TWRR128- WRR256-
+			Ctrl:	Enable+ ID=0 ArbSelect=Fixed TC/VC=ff
+			Status:	NegoPending- InProgress-
+	Capabilities: [1b0 v1] Latency Tolerance Reporting
+		Max snoop latency: 0ns
+		Max no snoop latency: 0ns
+	Kernel driver in use: tg3
+	Kernel modules: tg3
+
+
+--===============3415029584065231535==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Content-Disposition: attachment; filename="lspci-tree.txt"
+MIME-Version: 1.0
+
+-[0000:00]-+-00.0  Intel Corporation 3rd Gen Core processor DRAM Controller
+           +-01.0-[01]--+-00.0  NVIDIA Corporation GK107M [GeForce GT 650M Mac Edition]
+           |            \-00.1  NVIDIA Corporation GK107 HDMI Audio Controller
+           +-01.1-[05-6b]----00.0-[06-6b]--+-00.0-[07]----00.0  Intel Corporation DSL3510 Thunderbolt Controller [Cactus Ridge 4C 2012]
+           |                               +-03.0-[08-38]----00.0-[09-38]----00.0-[0a-38]----00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57762 Gigabit Ethernet PCIe
+           |                               +-04.0-[39-69]--
+           |                               +-05.0-[6a]--
+           |                               \-06.0-[6b]--
+           +-01.2-[02]--
+           +-02.0  Intel Corporation Ivy Bridge mobile GT2 [HD Graphics 4000]
+           +-14.0  Intel Corporation 7 Series/C210 Series Chipset Family USB xHCI Host Controller
+           +-16.0  Intel Corporation 7 Series/C216 Chipset Family MEI Controller #1
+           +-1a.0  Intel Corporation 7 Series/C216 Chipset Family USB Enhanced Host Controller #2
+           +-1b.0  Intel Corporation 7 Series/C216 Chipset Family High Definition Audio Controller
+           +-1c.0-[03]--+-00.0  Broadcom Inc. and subsidiaries NetXtreme BCM57786 Gigabit Ethernet PCIe
+           |            \-00.1  Broadcom Inc. and subsidiaries BCM57765/57785 SDXC/MMC Card Reader
+           +-1c.1-[04]----00.0  Broadcom Inc. and subsidiaries BCM4360 802.11ac Dual Band Wireless Network Adapter
+           +-1d.0  Intel Corporation 7 Series/C216 Chipset Family USB Enhanced Host Controller #1
+           +-1f.0  Intel Corporation HM77 Express Chipset LPC Controller
+           +-1f.2  Intel Corporation 7 Series Chipset Family 6-port SATA Controller [AHCI mode]
+           \-1f.3  Intel Corporation 7 Series/C216 Chipset Family SMBus Controller
+
+--===============3415029584065231535==--
