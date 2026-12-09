@@ -1,32 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835371;
-	b=d9m9E4F1pNLXaUT65bSfJdAkYmgM2z4m4SbN9cMB5A/HzIWiDoqrr51h+tX5XqKteBqB
-	 pjlDieVpIpEQq4hccTcbHVGdN1Qa9O3wPR7Z1N4HaRt+/5ik3p7tOjrdoLUPpi6sItYiV
-	 DJRvGs3kb/sOn4Hz/tOrDBzDuo6YHwlaWbHHORK+giUk8AOffmH85QQMOfGpTQtj5p32G
-	 iPBbszxZaMXMQD7+KFf3w2ciERqCGMN5L+JTS45gyRQvvsEYs1dHwzXVhuEOt0xFDunqR
-	 Hkf3RkRBnqXmsURghrAMUGZR+ASRb27dV870qq/tD88ZFDwq1xl2xujmh27s1Tz3+OA==
+	t=1796835632;
+	b=UB5P6iu6NUhoL+BRTiJJEAGKIlFSbK9OdP4Dgga++FHLAKY2dm8I/NNYjsOzqmqVWrzv
+	 BBWqrwM2I7sMskX1cDhvpze4yjIJjZwT8DlUEeNmwbO7eoz63btcLbbBrcgSvLKNNVsMx
+	 KAk1xrl9aq/hvsc2bVidlMAzGtacTM74rFJ8ozQoIuBi0+L+5Q5fsizm6xnFwheCuMSNW
+	 ngCL4SrIa44ntMVPIQu9FzCpkWpcZ++ZHxswwy4RFOfJzteQnZgCK+RZINhFBsNqayeGR
+	 f7rSh/UXAcXg18KsZguBdz76hwJZYOckb/AJzam12EfbCR1oInkx72KzyoHMYMHsw4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835632;
 	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
 	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=HnFHWFZUFnemfZR43L0NjwF+twHozSxVfzU1MzPum8E=;
-	b=DaTp93RTSf2uXrQ/xpRakGV+zq4W2iVJ8lOq9B8cIFlku4X3Uc7+SsYYgLGr1KEaJvLh
-	 +4FsckbVEs56mdeFdjzCF5f+dgYIPDHdAfJ3oVMxQM5ArC2AXB/WtTgWX6K7rU3Q94qTl
-	 4kv7GFq6Z4qi80+dm2XUZFmKrs/jRPrVbQhNBJ4dmdJDXxNHenqOPSS+wSRmhhjowIAJ4
-	 lxnPbCxJFMXeCtfxcbgmrt3PIezD9VtPJ2OuXECdjCFsuHuFSo69H6AoF9yi0JpcpW8mn
-	 YXrHMapDCrp2zYcgb06IS7MW3MosJ47A992srXa/Ir9rXVlLTDtXvJPeaAVtaEPtATg==
+	bh=5C6r/06+FEbaMwimoAsMFU6Cj8gos9JP12cpu3qBsws=;
+	b=Y/GR2laQqbFW7EEyKz7ZvME+cfNzvZVyCxOnOtK8mICmwQDwjbQ708CFjDXEr4S/5B2n
+	 vxeUdbBMVlrh56vRZf0uZAEyyCcNz7a+MwxqRhK6aEpy8e1klRuhnhx03ocKPRCq8bj1M
+	 6MgscjAgdr6qn5hOBBPHZJnjqqVzNFAA9oD2MxylF+WVSpzPgZOYSLX3ZbXCT32JPntCY
+	 p4rJ0o+ijO+b+zC/fmNYd0KQqMP28XcrOT35tauAN5h+ITglNnNRVtdHpVihBRzGtV1xo
+	 nCAffwnu34SrzBnRmHr5TCMxcnL7HcAMmB5+3kYi4WeG/FaIJUscYmMZf69VWVGVr2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC72606A684
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 16:56:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99C41F0092B;
-	Wed,  9 Dec 2026 16:56:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB359606A31D;
+	Wed,  9 Dec 2026 17:00:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014981F00A04;
+	Wed,  9 Dec 2026 17:00:27 +0000 (UTC)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -38,41 +38,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: uniphier: Tear down legacy interrupts on host
- removal
+Subject: Re: [PATCH v2 2/2] PCI: j721e: Put the syscon nodes after parsing
+ their arguments
 From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: hayashi.kunihiko@socionext.com, lpieralisi@kernel.org, 
- kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com, 
- mhiramat@kernel.org, p.zabel@pengutronix.de, robh@kernel.org, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261130-7242f82796-u44-0@mail.sdu.edu.cn>
-References: <20261130-7242f82796-u44-0@mail.sdu.edu.cn>
-Date: Wed, 09 Dec 2026 22:26:03 +0530
-Message-Id: <179683536385.82809.1150165211496527075.b4-reply@b4>
+To: Anton Protopopov <a.s.protopopov@gmail.com>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>, 
+ Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
+ linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201113427.342670-2-a.s.protopopov@gmail.com>
+References: <20261201113427.342670-1-a.s.protopopov@gmail.com>
+ <20261201113427.342670-2-a.s.protopopov@gmail.com>
+Date: Wed, 09 Dec 2026 22:30:24 +0530
+Message-Id: <179683562435.82809.18271074707301703282.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=495;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=904;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=JE3Fa84WntYkJIB6OLiVN0oFtgeziVq2SxTJ/bmLbO0=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYgm8aW0ybMdERT0JwtBWFSyocDLV10yVNNgt
- VUz9VvYgBSJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmIJgAKCRBVnxHm/pHO
- 9cgoB/45byKz+jH/M8xUO8HUbU4mJQLxgYISkvUEPJTEmIts9cU0ZI8W0hgYtxe/Nh4uYCoq4aP
- D/T348uFvCR/N98k9mtFXTCDDjWzEN/80Ijhsx2eGtdOqorqf2DKsb3dlwV5kAebkcTJs97b0I3
- UMQZfiUVB+ARetPxHrXe/gRo+yi3bLHAyQ9MaQTgfF0yx2G6zGiXmk5SLkTo9w2vGn4K3nIWFlw
- NvTSnX+Irhi63CB3+FuhzA83rDv7zEHiYUc0Bt4DuhOACCo04wPd+/E0QObdrfdhBKj4WVYtRw7
- BCrQXfRC27astJpMxb76qVSztun3yWEJWGqROebtNkjWlXkA
+ bh=DFiaOFAAf3Pp7vV+agzFyz4ZTibG8kgK0142Qy5wkLE=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYkrpddURA5VnqsGofB+zRwRl9FjP6BgIrY4n
+ oM2FGyuxGeJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmJKwAKCRBVnxHm/pHO
+ 9bx+B/oCXmWG6DpQ17XDHzoiligBinSW9UOkExBSsEZRB5c6kGQ0g3SOiFohdF/1uxTM2BUAtVz
+ GaFLzl37hDvAGXOJl/gEDHh6696jxfBufzy2vd49Cz2vY9HEJ39MG+ix2Lu3PLhlvm8OH9Keswm
+ O3szBxMbbh2PUyCjvLpJjAEVBMKVxOi2KtBtGZ3PegM1UeBDKVwfM4QBE+Y9NILjJ8pB+euGJWP
+ WeDKo/TEbHcRFlgb5hCT0ocXBNS1GwN9n7khTkPc5qhseHWQp4vWR4jMZavhP//Y9uGudC/5XE6
+ O47kE4RU6hOpk+T8ZTLihqXmS9aFloLBgaqRCwoDHxgnGnRB
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-30 00:30 +0800, Guangshuo Li wrote:
-> The host driver leaves its chained handler and INTx domain installed
-> when host initialization fails or the driver is removed. Detach the
-> handler and release the interrupt mappings in the host deinit callback.
-> On removal, stop the root bus before releasing the controller resources.
+On 2026-12-01 11:34 +0000, Anton Protopopov wrote:
+> The of_parse_phandle_with_fixed_args() function returns the node in
+> args.np with a reference. The j721e_pcie_ctrl_init() and
+> j721e_enable_acspcie_refclk() functions use only the argument and
+> never put the node. The j721e_pcie_ctrl_init() function runs on each
+> attempt to probe and on each resume, so every system resume leaks
+> one or two node references. Put the nodes after reading the
+> arguments.
 > 
+> Fixes: 7aa256234c4c ("PCI: j721e: Get offset within "syscon" from "ti,syscon-pcie-ctrl" phandle arg")
+> Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
+> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 
-Sorry, this is not recommended. Please see the NOTE section:
-https://docs.kernel.org/PCI/controller/pci-controller-drivers.html#remove
+Duplicate of:
+https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/commit/?h=controller/cadence&id=52aea5b45089feb62135665fb6c09e5db45013ac
 
 - Mani
 
