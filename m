@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819466;
-	b=5cDIW6WOwGXB3HbCtzerHdh2HdSgA5dP2nP0grQlUo5VJf6Gmp5BxrjOcqQ+KYbQZVQZ
-	 5CwaO+AnGcwv18IUNgE4ueeMRe43biLmyweBVX+E1lMthSEVp3elHICTaQ3pdyRQux9sA
-	 KlcVFbI31hy6VdVLEe+IQ7dIYq8YSmkm5TXxSpWU4O7bz5e85xprlAPU3I0R6E+JYTMF3
-	 FXN5PpRVagg/4BW20uti2SX01IhG6PF2ZURrP+YOccXlCf2AP9M55pbJrmZu2gOYTlX+4
-	 r4hQDbxu74iEsshNEOUknrg0EflafnIvvjlOwB4uRfsjd+nOv0Sx3dN4MBvQjjENYzQ==
+	t=1796819929;
+	b=4PBbofl4J0Z6mjCvMuGqsX4HOcwgQwxtmWm+FQsRSYqFdbFUxCE94PTJpqxmpcB+Fork
+	 gX3cCaj/LWdUEMKnEjbOkoZGWMY5pteQmgcmMgZ3crAMyGr0xTLJ/u/Jk7nWYj+pSnurO
+	 L4P0rlcGBGJTOCaVlmrIZ0X+fo8JYOF4OQTg5vKcOAAQhioZIF9s1AVO765F4m0DhTG7i
+	 oFR7CnNLbM7c+4zGORsinxruyUWqTkIfHjQ9W9nDmeeIvzqQ52XWk/jcNSQJF8XT0SVRf
+	 HsKHAYXIZkvOIE4VMJrrS/dFkrmwdAXQeYCJu91SvmKyVFIbj2IdDpjIwXG7fKpVt0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819466;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qNy3hhTp9df5OcjUqj4RKCmxdy5P2PVeZiOpfcbP8/g=;
-	b=C3atQ89pOsHVIyssznPL9hKzgFLQlkVS85Tv9goMGMqNgFCLk3gHoDapWM5/iPv8T9iq
-	 FWtjM0Cx3bDgNAhmtQ46mobI24L3WYL1OQVEPw+XqweaNNziqSIKsyWunmfGuReo3eime
-	 E8hfrxv4Xk6P6FHpSN2QMHngeCmPFT3ozN+7OF04AMkZdBStt5HauLPMpcBd49+XamzIb
-	 sSDM7gwZDeCMGf65yNHzqsRGv+xu6JJw5B9ZzwFC4HK+bf0ja4xePc9D+YhTvAqogjKgu
-	 kGpywYzmyP+1dS+Y+r3LWGuBBbMO51rAQPvcL9BqCno+QrXkkk7h8DPlcleZ1M4x+Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819929;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=n8pzPsppcisDp0WsJUqgbQVyHJWdeQtH0T4b/czjVKs=;
+	b=tVl/m8pd5XJCgosZ6TzC4iTZyc5lhbf6+yPmGh2L6XxCmFOFvq6XOU9oZ77mNtcKc0ta
+	 TZwZHV05Go/OdU6xKdtcCpXzQ2qfssQg+oLYb+mrgyv+aelCf03BrxVYsrmkBScruKMby
+	 GeyX6vkRaNinoWKdJTfWxc6yZPYJO4UmHA6n+fdfwrPOtzeTa4hSbOIbn6+NhADF90Q+M
+	 wMt3uriggJJUWPD5sQONnyBTriBWiohzavZDCusLe4KrEYCNRX1pvXrhiPpd18Fn+VgzT
+	 vAMsqNnGjJYrMQpSxWKlZXEjXzD7ut0ZVk1pRhvGtKBTZHrhjRsFQqbIbJzlp4p7Kxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gHho1yhN;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SBe9e8/5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685BE606A32D;
-	Wed,  9 Dec 2026 12:31:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685BE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0E2606A31D;
+	Wed,  9 Dec 2026 12:38:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gHho1yhN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796819466; x=1828355466;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qNy3hhTp9df5OcjUqj4RKCmxdy5P2PVeZiOpfcbP8/g=;
-  b=gHho1yhNXooDReHwo3yuppcjSWwYND4ECxqXXT9a8NqMaSK2Qs4VkAg8
-   qXe/qKVFAwlwspgtYOuUa43maIQVVloKyB1buadIYPB+fiQmKf13luVa2
-   0gYtOS03qtEAJqPE3XZ1zsue5O9EXtVRJ393RaUpZo22bjR7YtAOyJAyC
-   swFMgCZCsVnDRSsYQetPigk0f8skJrU3Y397IHUa1gxO3ZUWJzc+n9Zrj
-   od1iobmEZOOmmf8ibpDMKb3EZz4XU8XROOkwMab7EqtcNcdkIJ/0zb05q
-   7TDOvNO20aYgNUaggrNnPbuz9edFkUMD8IXdCbGLvzDxOFvLmfSDsirnb
-   A==;
-X-CSE-ConnectionGUID: Gzn2StgCT9mGzz8mBD0New==
-X-CSE-MsgGUID: 2jIZ3LRVTv2DQdNf6DriPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5715859"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5715859"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:31:05 -0800
-X-CSE-ConnectionGUID: waxHStNqTPKGbGZnEhtAJw==
-X-CSE-MsgGUID: b8oTLxxPTrmIHHwwrLIJgQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15033280"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO [10.245.245.99]) ([10.245.245.99])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:31:03 -0800
-Message-ID: <ac1dba6a-c321-43c7-8610-9153ee01a2ff@linux.intel.com>
-Date: Wed, 9 Dec 2026 14:31:00 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBe9e8/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9343E1F00936;
+	Wed,  9 Dec 2026 12:38:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796819929;
+	bh=n8pzPsppcisDp0WsJUqgbQVyHJWdeQtH0T4b/czjVKs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=SBe9e8/5xSnfSgPKG+PY08ybtvzlUfLPWE2HLpLOS/Q7fL/LYukcqtoUV7XVC9hn5
+	 dYDY/SnhiNAtpDH80f3KXussM8BmtnZffHNCzbMMXLOo1T/IpEWM+XV3qpU0IM+nvm
+	 DnbFMZvlAMB+X4WL8ZD+bmFiwFk5+0gRvR1dsE0Q38H6uQKnIyPmJdzmpikm11KZdY
+	 Xo728B50/biQv82XCyEqsqiqwf0yMZpQbEXrS0MEOpe4fHdPvjoooZfRPrzY1vGPiK
+	 4NaWdqIAczIlq3ofIexLQx9eMtpPREytxKWhgvTJ56XQaiwFNdhg2yudwq3yH3/Rh8
+	 SWKXe5tT83R3Q==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Bjorn Helgaas <bhelgaas@google.com>, 
+ Shawn Lin <shawn.lin@rock-chips.com>
+Cc: linux-pci@vger.kernel.org, imx@lists.linux.dev, 
+ linuxppc-dev@lists.ozlabs.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
+References: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
+Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
+Message-Id: <179681992606.611958.15987397570051520202.b4-ty@b4>
+Date: Wed, 09 Dec 2026 18:08:46 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -72,61 +60,30 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] usb: pci-quirks: Reset stubborn xHCI controllers
-To: Michal Pecio <michal.pecio@gmail.com>,
- Mathias Nyman <mathias.nyman@intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Paul Menzel <pmenzel@molgen.mpg.de>, Wen Xiong <wenxiong@linux.ibm.com>
-Cc: linux-usb@vger.kernel.org, linux-pci@vger.kernel.org
-References: <20261203194530.5d382b9e.michal.pecio@gmail.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261203194530.5d382b9e.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On 12/3/26 20:45, Michal Pecio wrote:
-> TUSB7340 has been reported to get stuck and refuse to halt after
-> kexec; at least in one case problems turned out to begin already
-> in xhci_shutdown() routine before kexec. Issuing a PCI function
-> reset to the chip was reported to restore operation.
+
+On Wed, 11 Nov 2026 12:18:21 +0800, Shawn Lin wrote:
+> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
+> callback but ignores its result, so a platform that fails to send
+> PME_Turn_Off still has the link brought down as if the handshake had
+> completed.
 > 
-> I obtained a PCIe card with TUSB7340 and found that problems are
-> not limited to kexec - ordinary reboot also triggers halt error
-> (seen over netconsole) if a busy device like keyboard (opened by
-> the kernel's VT) or a network interface (brought up) is present.
-> Some chips don't seem to appreciate halting mid-operation.
+> Turn the callback into an int returning function and propagate its
+> error from dw_pcie_suspend_noirq(), matching how the generic
+> dw_pcie_pme_turn_off() path is already handled.
 > 
-> The issue is also triggered by my BIOS if a keyboard is connected.
-> The BIOS doesn't halt xHCI chips used for legacy USB support at
-> all (USBSTS shows EINT | PCD), and when the booting kernel tries
-> to halt a TUSB7340, the chip locks up as usual.
-> 
-> All chips also get IOMMU faults on USB port connection if I patch
-> quirk_usb_handoff_xhci() not to halt them after the handoff and
-> blacklist xhci-hcd, but faulting addresses belong to a reserved
-> area so that's OK, at least in my BIOS. Good luck.
-> 
-> All things considered, it seems that when an xHCI chip is in the
-> "running" state (power-on default is "halted") and it refuses to
-> stop, it's better to take this seriously and give it a good kick.
-> This allows my TUSB7340 to work even after being used by BIOS:
+> [...]
 
-Does a host controller reset (write xHC HCRST bit) work here instead
-of pci_reset_function(pdev)?
+Applied, thanks!
 
-pci_reset_function() feels like a big sledgehammer. It may undo xHC
-firmware loading done by BIOS, or clear out any of the previous xHC
-quirks done here in pci-quirks.c
+[1/1] PCI: dwc: Check the pme_turn_off callback return value
+      commit: e0d1e235988722c8293c249eec800df5b23d803b
 
-If nothing else helps then I guess pci_reset_function() is the way
-to go, but it should be limited to the TUSB7340 host only.
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
 
-There is already a quirk for PCI_DEVICE_ID_TI_TUSB73X0 in this function
-as it has issues with the BIOS->OS handover bits, so something is
-off with this host.
-
-Thanks
-Mathihas
 
