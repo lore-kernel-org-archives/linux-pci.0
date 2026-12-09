@@ -1,72 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851684;
-	b=CBRtN0HX/ZS4oTyL22YHBCWoQSj8UjuT8dUvFvb0b2qQFLOQOtjTEjUPxU4HI6/hRudl
-	 mqrmBuQZviohUqLoztWQWUYOK2s3IRJRD2CiFFqi18aWPYxYNYB5U9zs4n4c8NRqUH3KY
-	 dI1Ln7B8mJFO2cSipzNiWAV/vl3jBDAcZs7DS/WeM+vmFZZ4ZRfgUxuUT+bC6TVvfJnrR
-	 4opCkY4Z4BgSNzVDalG/9y9mpARe/3XCA98jPMspEBmGpcviDP0J+N8EkDs3mgs8FvMSf
-	 d4XTNz/Vya+TTwmmrQTAjHPta1+rxzzNi47ArP2YdCMP1kGqSIJxE/Ebb/zX4jeC4dQ==
+	t=1796852480;
+	b=a/hJzOMep6U3KhwMKW1wbG6UeX4rFd3nkl3U4jE0n8Moh8PgA5sipheCaWXBFnCAo2Z4
+	 8G2zY47+pKgTSF9Ra245MN/GmfvmFy0iaXOpuMdhEFANAH5AF9SXuWCnGIRqXfYCCy6S9
+	 qAkvSzPJuwPrzJpkT3X6raCh3Vso2xurepD39O8/KUFVgw/ds+YgLdYrsvc4KPyyPDyi+
+	 OA3Ldmmq6nKv6QHnWlW6G87WFh8qYYnnCNgN1EUUkIfneCUq5iaHyVv/eFrS/BDoS9gNG
+	 JQmRc2gjiNfJ6kuheAW2GeHsSJPgjWraHr23JS/zhBxki++kx5WnPetfT7jKWrBhh5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851684;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p+zZpdlbDiaAkL1veXWJP/G9qX1sYs50mxrbirufSnE=;
-	b=vOgPTDZNxBlj7nKEtEgBlzMVqvMiyOfzylz/PsNl5L76T7U023ewJYNahew9W3Ahpk8I
-	 jvdqO1gmRDCCfKmes9IQrqWi8Sm4i01tqoj74eaKkBvN378cDuUU07SjMqy3uORzCms1y
-	 O9h8bIIj7Om9lpw3mSzP/rtQGNOFpS1XYrF5vnsGDgEraLCF8F5GykPBMxGGWAkjKlI5v
-	 mq8AOlnVzJlaNhwMcKfhaBzdfGjlqMZSVgOG0CsKOihkwRtRy6b+AvltFFhHayk1J1CwO
-	 6WP1UR2ndihqe+2v5aoFEcC435ckrT4pn3xLfCSMawUrwejmLoQ/cA7M97yUucyTWng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852480;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HGKNp2XxXTNQxve35VhP8V5O8vTWO2tJ32bKjIdxlMI=;
+	b=W8Nbb76M0ByHG0IqLP75CmKjZg/YEFOHwXBk85Q2DMtdMvlxQ5TuQGSKsrG8/eUo5t2K
+	 un6nmBDXzJeLUtAwlTBCL0tpt9mkoo2LMY7MP18xo91IhWiDb9cDdQgK0UtxPI4LjuniF
+	 ltJQpP3HMyuqEy+UCLApK6RId+N+bPDuLiKieFvN4Ne2kvKaFxX+AmbZAY/sQM1efu+4t
+	 kMssL6ms32c2TOBr4lt+RDcnREwhqt/DKUdxC9rkylpdOHy02BuHCHB8FJAQsGcttAwqe
+	 32DrjXNj7lZ8EmpN5Qk4Op8R00Le5p+mroJ4HK1gQm+9hZTgiE/wc312TfNIE9yNRBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIqZIQN1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RfGAMEI1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94E6606A325;
-	Wed,  9 Dec 2026 21:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB4F606A323
+	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 21:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIqZIQN1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331AC1F0092B;
-	Wed,  9 Dec 2026 21:27:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RfGAMEI1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 679051F00A06;
+	Wed,  9 Dec 2026 21:41:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796851683;
-	bh=p+zZpdlbDiaAkL1veXWJP/G9qX1sYs50mxrbirufSnE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VIqZIQN1uWiNLl5dtZ55Au5lT6kQ7w9EiluWwskjpJZ/w5jRvAerCes0Ja9iLbwbf
-	 qCW+Gy+1oFlJtGuaNqdYt/ZXWR3Xo6q0XosSpqTK+7mpaWypJ5bykTHOvLmMQFMOHY
-	 QkM1UUgQnQO6zCYVa3oSPFCcT/E0rGjMracXESr0tJEry33fNpKQpXu/P62YXBAoYz
-	 LUhWBJISfgsTPkdHCgGStaF4u1Y38rnNYgd4NDwyEAD5kv7KZhakVnmwZVuCDA+KkY
-	 1A5YIuk7AEqVt561eTBoHKhJ9183bKm4y7a+J8unRe7p0Qc6CKIJVNH6660UxOicRd
-	 pzOnQlV5K9aqQ==
-Date: Wed, 9 Dec 2026 22:27:55 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@amlogic.com>,
-	Hans Zhang <18255117159@163.com>, Rob Herring <robh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jon Mason <jdmason@kudzu.us>, Myron Stowe <myron.stowe@redhat.com>,
-	Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
-	Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
-	Mahesh Vaidya <mahesh.vaidya@altera.com>,
-	Ricardo Pardini <ricardo@pardini.net>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 0/3] PCI: Fix and improve default MPS configuration
-Message-ID: <axnH22GOkRUYQY2C@ryzen>
-References: <20261020122854.1500883-5-cassel@kernel.org>
- <20261208225931.GA1607305@bhelgaas>
+	s=k20260515; t=1796852480;
+	bh=HGKNp2XxXTNQxve35VhP8V5O8vTWO2tJ32bKjIdxlMI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RfGAMEI1F7YZolUgEq6Tw6u7pAGORXv5pI8Lt+Yl3zPxg9e99oG3QVV+k0QX4v1gW
+	 PWqSQDXIc38sV70zJatqunuszNMKogCzC07mam+Vkz3ic2NDgG/+8obgfYMkXwHw6Y
+	 U4SLvGg7iKdg6BqgpCBhPn7SkoaT+LlGoErwIvP0RD82bXZXypL80nkkMOeBBYngbm
+	 U+1Zxg4MLQm4InPx4wEpGhZN7GBERzVPdZ02ooK/wTpn5Zoorc2Fzr0R60tJi7OWyS
+	 iSJi8CiBUegMSfbTCIQpRPWrpihIOk5Zs4k+swKcBe60Fq+j8UIa47ICex8UXaTVsP
+	 LTu5hpf8vNfXw==
+Message-ID: <sashiko-outbox-259760@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: Limit MRRS of devices that can't match their
+ upstream MPS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Niklas Cassel" <cassel@kernel.org>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261209212528.3968087-2-cassel@kernel.org>
+References: <20261209212528.3968087-2-cassel@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -76,36 +60,76 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208225931.GA1607305@bhelgaas>
+Date: Wed, 09 Dec 2026 21:41:19 +0000
 
-On Tue, Dec 08, 2026 at 04:59:31PM -0600, Bjorn Helgaas wrote:
-> On Tue, Oct 20, 2026 at 02:28:54PM +0200, Niklas Cassel wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: MRRS clamping misses endpoints below mismatched switches
+--
 
-(snip)
+commit f1b78c38ef26b29e89138204bb745906223e1f64
+Author: Niklas Cassel <cassel@kernel.org>
 
-> > Hans Zhang (2):
-> >   PCI: Match the hierarchy's MPS to a device's MPSS as necessary
-> >   PCI: meson: Remove redundant MPS configuration
-> > 
-> > Niklas Cassel (1):
-> >   PCI: Configure Root Port MPS after scanning its hierarchy
-> > 
-> >  drivers/pci/controller/dwc/pci-meson.c |  27 +---
-> >  drivers/pci/probe.c                    | 194 ++++++++++++++++++++++++-
-> >  drivers/pci/quirks.c                   |   3 +-
-> >  3 files changed, 195 insertions(+), 29 deletions(-)
-> 
-> I put these on pci/mps for now for v7.5, pending possible tweaks to
-> the meson commit log, thank you!
+PCI: Limit MRRS of devices that can't match their upstream MPS
 
-Thank you Bjorn.
+This commit adds pcie_mps_smaller_than_upstream() and uses it in
+pci_configure_mps() and pcie_set_readrq() to cap a device's Max Read
+Request Size to its Max Payload Size under PCIE_BUS_DEFAULT when its MPS
+cannot be raised to match its upstream bridge.
 
-Please also consider these patches for the pci/mps branch:
-https://lore.kernel.org/linux-pci/20261013195307.181647-2-cassel@kernel.org/
-https://lore.kernel.org/linux-pci/20261209212528.3968087-2-cassel@kernel.org/
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index 7c6f2aba81443..a0c43e1996475 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -5926,6 +5926,22 @@ int pcie_get_readrq(struct pci_dev *dev)
+>  }
+>  EXPORT_SYMBOL(pcie_get_readrq);
+> =20
+> +/*
+> + * Return true if the MPS of @dev is smaller than that of its upstream b=
+ridge,
+> + * which may then forward TLPs larger than @dev accepts. pci_configure_m=
+ps()
+> + * leaves a device like this when it can't lower a hierarchy that is in =
+use.
+> + */
+> +bool pcie_mps_smaller_than_upstream(struct pci_dev *dev)
+> +{
+> +	struct pci_dev *bridge =3D pci_upstream_bridge(dev);
+> +
+> +	/* MPS and MRRS are of type 'RsvdP' for VFs */
+> +	if (!pci_is_pcie(dev) || dev->is_virtfn || !bridge || !pci_is_pcie(brid=
+ge))
+> +		return false;
+> +
+> +	return pcie_get_mps(dev) < pcie_get_mps(bridge);
+> +}
 
+[Severity: Medium]
+Does pcie_mps_smaller_than_upstream() miss endpoints behind a PCIe switch
+whose upstream port could not match an ancestor bridge's MPS?
 
-Kind regards,
-Niklas
+It only checks the immediate pci_upstream_bridge(dev).  If an in-use Root
+Port hierarchy runs at 256-byte MPS and a 128-byte-MPSS switch is added
+with an endpoint behind it, the switch's upstream port stays at 128 bytes
+and its downstream port inherits 128 bytes.
+
+For that endpoint, p_mps is 128 bytes, so pci_configure_mps() returns
+early on mps =3D=3D p_mps or succeeds in pcie_set_mps() without lowering MR=
+RS.
+Later pcie_set_readrq() calls from its driver or vfio_exp_config_write()
+see pcie_mps_smaller_than_upstream() return false and can raise MRRS.
+
+Reads larger than 128 bytes then get Completions sized to the Root Port's
+MPS.  Since switches do not split TLPs, those oversized Completions cause
+Malformed TLP errors at the switch or endpoint, breaking I/O and
+potentially triggering AER/DPC recovery on sibling devices.
+
+Walking all upstream PCIe bridges in pcie_mps_smaller_than_upstream() and
+clamping MRRS in pci_configure_mps() whenever it returns true under
+PCIE_BUS_DEFAULT (not just in the pcie_set_mps() error path after
+mps =3D=3D p_mps) would cover multi-level hierarchies too.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209212528.3968=
+087-2-cassel@kernel.org?part=3D1
