@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829670;
-	b=F2L2jRln2I02zbIjWtj7iDLGP/V4UvWuD+nFhnEe3EGdg+llEjvfaycipT3Yc+5psjoK
-	 4a7Y1IKYELm2V0ZgaybdPEezs8kwiziHGlP5H3zyIno0Inxoe7HfugdH3Z4a+155ln74L
-	 wqLoT2Q3VdFpjGquKhGykkcZJdp9RjfBziFBQbrUvZiyjgUuJNn5xb7OnuX2C7q55Dn3g
-	 TYyD8oxBaBIfcX07LslgLUFjK+pCXJ01Hp9gQnT7skDv1VVX2Nqsf/8IZCBCVbzuhHDkm
-	 9ER9+NSXtr7mEPk+go5LYcgyNKM5Pw5SHL8l2lO4iGvCJLlqvLL/NFC9Y+lyAsXT4+g==
+	t=1796829680;
+	b=VPyamdk5/qRxcHu1zjY4jhvOG8FdMNsFGEVo8ElyG4XN1yvaj7Vbg2rToOebGeZuUzk4
+	 1QU0PvCwl0Qg3IFZUfENnuUtS5DxbDN+VbzHh/1WDrA1Oie4tpy3zjmpuLiPW+90fwWht
+	 1CmMXU0gEedA1XrzGfnvKLbHVEVTIhwqxFIoYMa6BSbJmTpVF/m/bxJVsJbAjpWNB1BIn
+	 hgXwrMeUHWR6N8QsL7ZdLLMsXt2JzTgPsNfn10xf40Kz5KAQXID07GJEpJWAPCTHTmqYd
+	 2cGwwcLpqBI4aNicje+zRtvTlOdcio1RrfGn6nS93qYihjEPVtUtvS+Hode/rFDJ2+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829680;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=D9ns97f/54C0Q5cBY+je0MRg/1ykD+szOA4MDbo1U+s=;
-	b=OfrVWD6EZr2gwbLIvZ98d55C8e5o4JMZgofvGtDMD6Ba6FOkMY1zPBU/UVTQmAjCQ/5k
-	 qxR/1ca01I5O6KYFCs0zheB5zZ6NwYjOULERRC3JydLmhiQAX9vyQK112/9slA7/J8U/a
-	 s5CQv9FrhqeltEgNWoKRvXaqJR2+F+epRpLujoyrbxRsuX3QqD+da1O8ke4BDpgyZvJ3I
-	 DEKF327RMCGeXgHaSemz3GFNoIBC/q/eejCaspa6bwS6SVG04F9FPCWsSc8FUIWXVJFvQ
-	 /7R9W4jsH6vFYbcFZ+mUupCMBt2hT1SJl00t56NoYcpfr1zkc3j4YUHG4h4rAfKqwCQ==
+	bh=36YZDjCuPK0xKu2zNacq3psdAX13aHbWbSn3DZ5nlwM=;
+	b=AXDNcU7AkmrOOFJ/w0XARwxXWks/llQ5jsumXukpQBuXeafHnF51U1hZc95FZFm6E4lU
+	 Yo++8fMmzIdS/49OGgJdvwm5xMLGtL7gyblZ46pj/qKFl2PMgRekcVEvGX9Pn6kXa3PMR
+	 PzFsgtq28VLE/kDPxVeoJKuqTUuzl3Jq1IEDst/TXnDsNltidsbaRFrvA2cxgyohrsj67
+	 vuFgoLmhGnZt9+bRTE94SxVkfott5AnSJlNPRc+D0Rwl7YeJi0Yy8T8/vVQ/uTOkcx7Fm
+	 CKrGl5l7Z+MEa96Sj9tbsJZTJ/zOTMgmr0hZzLq0fUYkBp5XcWcgdI+7xctwnhZ8c5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIKPFXHD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCiaMz7B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCBD606A686;
-	Wed,  9 Dec 2026 15:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0903606A32D;
+	Wed,  9 Dec 2026 15:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIKPFXHD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 644C31F00936;
-	Wed,  9 Dec 2026 15:21:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCiaMz7B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48AEE1F0092B;
+	Wed,  9 Dec 2026 15:21:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829669;
-	bh=D9ns97f/54C0Q5cBY+je0MRg/1ykD+szOA4MDbo1U+s=;
+	s=k20260515; t=1796829680;
+	bh=36YZDjCuPK0xKu2zNacq3psdAX13aHbWbSn3DZ5nlwM=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=aIKPFXHDkXJJtUS//cGaUKSMfm9aCfAtRLuuB+MWjvPrT6OdlyDGVZzmjo6xnzs1l
-	 aregvNKVpCksaRB93iNV+Kdf5puz9LRmqw37lk3z1gfE/GVLH8ThyUEmeHkl6gP2CC
-	 UyhFGWluygfcrwZatfGotvyEEV2H8LKBuXUX7RTHLhyibevt20JhS8TCmEKGmtrdqj
-	 NaKXZ8dWlnK412imPUD4z5DRW23u5EBwgylgpu5gDDMKyz+4hztGLnWpvsiiu9zjvh
-	 7PXiywcYC2gmSKolxyEjLBXUNWWrqh2i1Hp3OmjsZ8e4/DpNm+rQaP6YKRI4YMMCs3
-	 Bd+g9RgNlffqA==
+	b=WCiaMz7BfYJ/Lxos9hq2nKR6Xz5z5h2YLUzl33PlfRBc6sIXRLx1nckGZHIcK6eoV
+	 hDfjic8+DiVLgozI4KGiQbEMb4ZTTIpXgFfkajFbId+rDncMDEFBIhu7uP+oXj3Yix
+	 3HMFtwbLcrBPmJcO3bNIn49OGRWpnz5+1OQtQ1fQ5XkmpfDH2GJ82vpYTnN97ykYeh
+	 Z6R5or/tmgKkXOzNTnLMXiPv2xTaNVgbZ9yHQK91atwpYM9fvcZASXiM3CPuLH4fik
+	 RWBE4JBXEw8RKiwXQN6yzw51me/gPlVM7sWmBdVp7DeWrQyQZyN1r9YLrcBSFfEDpj
+	 zLsUP3aXeuC6w==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Hou Zhiqiang <Zhiqiang.Hou@nxp.com>, 
+To: Richard Zhu <hongxing.zhu@nxp.com>, 
+ Lucas Stach <l.stach@pengutronix.de>, 
  Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Vishal Satle <vishalsatleit24@gmail.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261118093731.43980-1-vishalsatleit24@gmail.com>
-References: <20261118093731.43980-1-vishalsatleit24@gmail.com>
-Subject: Re: [PATCH v2] PCI: mobiveil: Drop unnecessary msi-parent check in
- ls_g4_pcie_probe()
-Message-Id: <179682966598.650958.6171457858259303540.b4-ty@b4>
-Date: Wed, 09 Dec 2026 20:51:05 +0530
+ Bjorn Helgaas <bhelgaas@google.com>, Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Rob Herring <robh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, linux-pci@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261123124110.563397-1-stefan.ghetu@nxp.com>
+References: <20261123124110.563397-1-stefan.ghetu@nxp.com>
+Subject: Re: [PATCH] PCI: imx6: Use dev_err_probe() when parsing Root Port
+ nodes
+Message-Id: <179682967483.651011.10934402957737964715.b4-ty@b4>
+Date: Wed, 09 Dec 2026 20:51:14 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,22 +72,19 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Wed, 18 Nov 2026 15:07:31 +0530, Vishal Satle wrote:
-> ls_g4_pcie_probe() calls of_parse_phandle(np, "msi-parent", 0) solely as
-> a boolean existence check without releasing the returned device_node via
-> of_node_put(), leaking a reference count on probe.
+On Mon, 23 Nov 2026 14:41:10 +0200, Stefan Ghetu wrote:
+> pci_host_common_parse_ports() returns -EPROBE_DEFER when the PERST#
+> GPIO of a Root Port node is provided by a GPIO controller that has not
+> probed yet, e.g. an I2C GPIO expander. imx_pcie_host_init() logs this
+> at error level on every probe attempt:
 > 
-> Instead of keeping the check with of_node_put(), drop the check
-> altogether. The driver does not use the phandle directly (the irqchip
-> layer handles it), other PCI controller drivers do not enforce this
-> check, and without "msi-parent" INTx still works even though MSIs will
-> not, so probing does not need to fail.
+>   imx6q-pcie 4c300000.pcie: Failed to parse Root Port nodes: -517
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: mobiveil: Drop unnecessary msi-parent check in ls_g4_pcie_probe()
+[1/1] PCI: imx6: Use dev_err_probe() when parsing Root Port nodes
       (no commit info)
 
 Best regards,
