@@ -1,122 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821228;
-	b=xK3mxfLzZhweDzRo3erwQdrynDJfEy1DYc3Bw3PS4zDUpCy3kLugja6J5JRdwZbbLeBI
-	 8IE4wkV2nIFTd8F0j0jcW/G0k6aRlJBVzgkx420kANkbNDx36y/6Lu4bFPccdOJSypGw9
-	 Mx8OZO1D3tczYn2Bvp4Rt4UDmXQ23J8ENn19Sa8MybqHNCCgJ9QKRazOJ/7mQtgafjPvG
-	 8lQsqsqPpc9B9u/26Au9Yi+Gvb2IxAaWK6ySJXwjbdbET4Ifffnm76ShiFm1v+/LWOTgz
-	 BaWZhma4oM8N5n0MxpNXGQpXrXvsUVXmy88u0RQhhhbHWHu4FYZJkv2guY7FTkz29jw==
+	t=1796821254;
+	b=MtNV/MwUU96ufzfBDVUpRE3ndyo86n1rKpGe0OtW984QkIy1sciErmD9YHLsdg5EZvHq
+	 0gBFpBycKkQPKDC/1HCtmF4XqGxiXy+fxtatWN+FdqEzBEeopsOO/41fuY6lMOQcIXGuF
+	 jscwUmhkFtFvkzUG6v+ayxCfrgo6nQE5V1FegbFz5VVzHniNjrVPvSvO9FZvms130ie66
+	 ubmVJ/c76PPchERSZ5fth/V0IhehmXC3T2XQjAbm7nUwQzTNY2Xwc5ZP+I7fNeSZhoDNi
+	 qmqPudSFm1ESrHcyZ0UEJPtqMClq1ZUNbuzRv2a8vdNIu3pH3lVNrjx+d0YP8+1+Tnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821228;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=tp2RjHFncoxeaBPV8pA4QHHRMRYK8kT5VB3/advIrb4=;
-	b=FDalyxtYmH4/M7Nx2Uay1VzdwvaAJMajb/L6oldJGzaSDcLd7+/RFAqFFFXlQd9+OYd3
-	 P6HlKiyJgsQGi597afcuI6RQJHm8pmmecnYvwE3Vr0K6TmcjP1JBP8Rv5UuwLznqc+bH2
-	 NSLJtF11CRVKcyJuF5z5SwPVAofjfZfiYpVwXefLKD/nXqSKbOaAt0YokobYdOFD+0jqk
-	 zzLkfzDM3imUtAysneZn7oMn2l7ju9gbX9bqyPijEOxTvZigu0JWc9EoG6C3wm3QFKcJN
-	 dYeDaV/9sfWJVsEU4TnwW7e4NGMib7U/RRSB1+U7t10eNmKmV9qImfXSZ0P2d+vvFWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821254;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CEpgPcqTugpEXlkr0kCYgFe8E2L2ON9gMhxcp8nF3uw=;
+	b=PcIVUxhpSmOT0ameBWzMtlghkJ6aKgB6IBHM0BTLVnwGuuu8I09Ky3vB4xMQ2aTsUF9Q
+	 HrCApA2Cig6wKwMyIW3P8T2swSEd7lehy/EdlFCQZ3398yZ4LSMgtwQwjsl37hHcRtyNz
+	 0jS27GDpVtSVOTaAu8Z3oQUM4BdHT6y/R8IAVwcBEGil9XxBXZmCdTtyJhS99cDtmzX3y
+	 hBIGMQ3hLIqjVK2UY/X0WxGGsRrvwPpbT6bkoyMcW8tYzhf0A+KW1MAvSBFHo3+EP72Lh
+	 aTWh4Rq5eta0vc2egztXLITFlYY6+ToiaVLP7uJkkIJh/TcGHXtdd1DUq26LC58TdXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=h3bzAwvN;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WlZQYTpa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63BE606A33F
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 13:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B63BE606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2B8606A32D
+	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 13:00:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=h3bzAwvN
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5430f70c827so7458971cf.2
-        for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 05:00:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796821226; x=1797426026; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tp2RjHFncoxeaBPV8pA4QHHRMRYK8kT5VB3/advIrb4=;
-        b=h3bzAwvNkOMFxHmn2qYevZCr/xvj9le+pggzFl7HujGBoZ1dMJsj5ExyKMyKyVDHxQ
-         mACKZPhtuP1SXfDqUUVQTCWPYpa4Y1uhqyzHdLRvwwkji3rfjVIPfJMyvOhL6TXEvOVk
-         d2QQBqt0A64omkMG//YV5KkaU7xLwPO1LuqndG1QmVg53XRO55iDRKvfhCyBfiChCW/b
-         uMkvwnl4j0M9kiEzhhRomT8tbAvwdRbczxJbwDFgDajAp5k+s8T4FhR+t61MqaJMviU8
-         vgLfYWrNRDW/t9YgaRpvrs2W9hf8sOk5KsndGDKwxJUbmf/FqGK35jJdqvlFpAEUJyA6
-         W1hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796821226; x=1797426026;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tp2RjHFncoxeaBPV8pA4QHHRMRYK8kT5VB3/advIrb4=;
-        b=0Nh+6lWKdCeTyUTHERG+Zy44VBErE7ApSiT5H0ndrhisEXmsYIxJC/ORSujJI5vR5Z
-         d7tKW/yL5A4YmtkJrqm/gY9SzpP7YWiKAp+Ai2puLPnzG5ucPC9HgfIv+I1bJJGTk6GR
-         tBedTmZd5jsgZ2JIN1wtZSHdcXOBDG5WKaePGsfUvGOpi/8JSfgkfIqGNduYP3OQrTua
-         JTr7dIdGY1O+bFkuayMR/Da0kwgFkGCjeJlaNpn37ZqC7PW5BMr6hCfTo9t8OacyUwVT
-         BCZbVWgRLJbkS8P3SWsj1Lemdic3koeEgBx+fEuANF+diNqAfxSvMg+MuMeteLfbKI2r
-         UPGA==
-X-Forwarded-Encrypted: i=1; AL+hErGUQv493EYFTmcPBX2oRlytG//erGiNODwDkzdECkstbppLk/Xm3nigBIuj5HvIMXOnO59PGtSyH8M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCk8YSarWddtezfXwULfv18YtnTWGxHMJMRnEsxqpT5dciSQVs
-	qRO4y7EwRm+Lwil7Ah2lx8SdIVNdihM8mu5t5jc+cZizK+l6cT2EJV/+0EQQqoRCb0A=
-X-Gm-Gg: AZFdTZfegyLtscZJNcM3TVmS5+1nVyb+5LCQyIxVEtOaHIWOGb6eSyYJN4GBfbsAl+u
-	9SIWInNHfpd4++IkWdo9gK0sSy9aAfa8us7oE+2JRup9dBEmY0XQDilxbTOEAEaJvtUNOjqLNn3
-	254J4wdNHLLZfAJru9k7+/uE+Dpd0M8IcvjbyKIRwNhA58C0EovLyoczhxGbOKPrEQ7KKOzL4yC
-	gOLaXPP6slr1+JNnx4nh9rUtxrtG6Ndy0wnfsSHaSDvz4Tr4aT6PIwkjs44q3pp1uE21dH+ZHHA
-	dq5LgYWAcp1SNk+Wc1zYNPFBSeX9Rqi53bia++LSC1R9kUEtkwlVWd3RVxvWcz0iBuapyFlvNnI
-	PVxo/8m/6kZ5b0KaJdUXUKNxT00yXbPmROhPxbAlr9TioZR4jgt5wrPlmnELt9RCz4hKz/RQEVH
-	FHSe5NULsddpeM+vgLtyug9PLknhB6Eqanu/bL9ZqNdZfAkUbF/CgEffVuT3lXOshfVLTLNKYhx
-	Qs9vdq/XT621Hoie7/wyd+QQWYqXcbmD5WCV9bWhD/lVNubEcYkSWRxgZVBYXnbc/6sbILrVbTS
-	pbEU59vRxQIdkP7uJzvzpDt5hGDi4ajHqjivMFK3fYY6OYiSjsv1p/Z7SDUEWaqwlq63bw==
-X-Received: by 2002:a05:622a:1f0e:b0:55d:36a7:81c2 with SMTP id d75a77b69052e-55e7d8cac11mr41223371cf.5.1796821226447;
-        Wed, 09 Dec 2026 05:00:26 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c469b40sm20824201cf.18.2026.12.09.05.00.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:00:25 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xbHHV-00000006qeA-0A7J;
-	Wed, 09 Dec 2026 09:00:25 -0400
-Date: Wed, 9 Dec 2026 09:00:25 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-Message-ID: <20261209130025.GB1074888@ziepe.ca>
-References: <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca>
- <yq5ao6bd9tb5.fsf@kernel.org>
- <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
- <20261201133245.GE1856591@ziepe.ca>
- <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
- <20261207135024.GN1074888@ziepe.ca>
- <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
- <20261208133412.GV1074888@ziepe.ca>
- <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WlZQYTpa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147BA1F00A10;
+	Wed,  9 Dec 2026 13:00:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796821254;
+	bh=CEpgPcqTugpEXlkr0kCYgFe8E2L2ON9gMhxcp8nF3uw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WlZQYTpa+C2xAYU5Q00vlEcEb8mBHzY9MmSDhYlLkxOdCgN++5OipzINkFi8giMCN
+	 4eOelitBlt1KQH+7pH9ugRrJsHZWjqIZ72cjiboXETse33xHm7YhPXTQKZb4ZQBnD7
+	 5NfY7Jm1AOvndqJpzdvQ8aswRx0+rjbU+CZaP4N/D3KV3Pb5InXDTobTMfyUaHE5l9
+	 OEs4cStZXKlpNq8bK6Gyj6W0rkGRSxfpnfI39Tv/QXdpcZ0g83LSt29lrrHo2pv54F
+	 yW72FhH8kuGElDls4FA3iX4eBaXf0cbi+GhPDFuW2RMoHmGBQwsRx0o81CHVOxYcrt
+	 OXGOjvAg102ig==
+Message-ID: <sashiko-outbox-258765@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] PCI: cadence: Add ECAM support for HPA controllers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hans Zhang" <18255117159@163.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261209124140.1766075-2-18255117159@163.com>
+References: <20261209124140.1766075-1-18255117159@163.com>
+ <20261209124140.1766075-2-18255117159@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -126,41 +60,133 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+Date: Wed, 09 Dec 2026 13:00:53 +0000
 
-On Wed, Dec 09, 2026 at 11:35:18AM +1100, Alexey Kardashevskiy wrote:
-> > It is not multiple devices, nor is it locking "in flight" it is you
-> > cannot disturb the VM's context from the host.
-> > 
-> > The host cannot fetch measurements while a VM is running if that fetch
-> > will cause the VM state to be mutated. Very simple statement.
-> 
-> I get the statement. And the state is "digests". What I miss is how
-> the host can mutate the state to corrupt the guest. I am missing
-> some assumptions here or I badly misunderstand the specs.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] PCI: cadence: cdns_pcie_hpa_create_region_for_ecam()
+  miscomputes ATU nbits
+- [Medium] PCI: cadence: cdns_pcie_hpa_create_region_for_ecam()
+  mismatches tag config
+- [Low] PCI: cadence: wrong ECAM comment in
+  cdns_pcie_hpa_create_region_for_ecam()
+--
 
-Guest triggers a collection
-Host triggers a collection
-Guest read digests
+commit 3dc96e087339f88f4c56b38300781bff83777f6a
+Author: Hans Zhang <18255117159@163.com>
 
-Guest finds digest == host collection, fails. Guest is now corrupted
-and may panic because it looks like the hypervisor is attacking it.
+PCI: cadence: Add ECAM support for HPA controllers
 
-> The guest's TIO_MSG_TDI_INFO goes via the host anyway, the host sees
-> the guest's nonce. The host sees the nonce from the guest and
-> figures out that it is not the nonce which it used for the last
-> measurements fetch (for another guest or for itself) from the PF via
-> the PSP. So the host fetches the measurements again, with the guest
-> nonce, this operation updates the digests in the PSP and the
-> TIO_MSG_TDI_INFO response.
+This commit adds cdns_pcie_hpa_create_region_for_ecam() to configure
+SBSA/ECAM mode and outbound ATU region 0 on Cadence HPA host
+controllers, and invokes it from
+cdns_pcie_hpa_host_init_address_translation() when rc->ecam_supported is
+set.
 
-No way, the device is free to change its measurements on every fetch,
-you can't guarentee the digests will match like this.
+> diff --git a/drivers/pci/controller/cadence/pcie-cadence-host-hpa.c b/dri=
+vers/pci/controller/cadence/pcie-cadence-host-hpa.c
+> index 54d7221f775e7..741af2558ba4f 100644
+> --- a/drivers/pci/controller/cadence/pcie-cadence-host-hpa.c
+> +++ b/drivers/pci/controller/cadence/pcie-cadence-host-hpa.c
+> @@ -187,6 +187,95 @@ static int cdns_pcie_hpa_host_init_root_port(struct =
+cdns_pcie_rc *rc)
+>  	return 0;
+>  }
+> =20
+> +static void cdns_pcie_hpa_create_region_for_ecam(struct cdns_pcie_rc *rc)
+> +{
 
-You must block host measurements once the guest can view the digests,
-or provide an API for the host to do a collection without updating the
-digests.
+[ ... ]
 
-Jason
+> +	size =3D resource_size(cfg_res);
+> +	nbits =3D fls64(size - 1);
+> +	if (nbits < 8)
+> +		nbits =3D 8;
+> +
+> +	rp_bdf =3D (busnr & 0xff) << 8;
+> +	rc_bus_nr =3D ((subbus & 0xff) << 16) | ((secbus & 0xff) << 8) |
+> +		    (busnr & 0xff);
+> +
+> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+> +			     CDNS_PCIE_HPA_TAG_MANAGEMENT, 0x200000);
+
+[Severity: Medium]
+Why does the ECAM path write 0x200000 to CDNS_PCIE_HPA_TAG_MANAGEMENT
+when cdns_pcie_hpa_create_region_for_cfg() writes 0x01000000?
+
+Previously cdns_pcie_hpa_host_init_address_translation() left this
+register untouched when rc->ecam_supported was set.  Neither
+pcie-cadence-hpa-regs.h nor the commit message documents this register,
+and if bits [24:16] set the outbound tag depth (32 vs 256), programming
+0x200000 in shared HPA code could cut concurrent outbound non-posted
+transactions by 8x on controllers capable of 256 tags.
+
+[ ... ]
+
+> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_CPU_ADDR0(0),
+> +			     (lower_32_bits(cfg_res->start) & GENMASK(31, 20)) |
+> +			     (nbits - 1));
+
+[Severity: High]
+Can computing nbits from resource_size(cfg_res) alone leave upper buses
+outside outbound region 0 when the ECAM window crosses a 2^nbits
+boundary?
+
+The outbound ATU matches AXI addresses by comparing bits [63:nbits], so
+the matched window is always naturally aligned to 2^nbits.  On CIX Sky1,
+pcie_x1_1_rc has cfg [0x23000000, 0x25ffffff] (buses 0x30..0x5f), where
+nbits =3D 26 only matches [0x20000000, 0x23ffffff].
+
+Config accesses to buses 0x40..0x5f then miss region 0 and break
+downstream enumeration.  Computing nbits =3D fls64(cfg_res->start ^
+cfg_res->end), as in rockchip_pcie_ep_ob_atu_num_bits(), covers the full
+ECAM window.
+
+Also, (nbits - 1) open-codes
+CDNS_PCIE_HPA_AT_OB_REGION_CPU_ADDR0_NBITS(nbits), and clamping nbits to
+8 is inconsistent with masking cfg_res->start by GENMASK(31, 20), which
+would drop bits [19:nbits] for nbits < 20.
+
+> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_CPU_ADDR1(0),
+> +			     upper_32_bits(cfg_res->start));
+> +
+> +	/* Type 1 configuration request to the downstream bus range */
+> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_DESC0(0),
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_DESC0_TYPE_CONF_TYPE1);
+> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_DESC1(0),
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_DESC1_BUS(busnr));
+> +
+> +	/*
+> +	 * The PCIe-side address of the region is 0 because the target bus,
+> +	 * device and function of a configuration access are carried in the
+> +	 * descriptor.  The region size must still cover the full 256 MiB ECAM
+> +	 * space (2^28), one MiB per possible bus, so that all 256 buses can
+> +	 * be addressed.
+> +	 */
+> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_PCI_ADDR0(0),
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_PCI_ADDR0_NBITS(28));
+> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_PCI_ADDR1(0), 0x0);
+> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_CTRL0(0),
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_CTRL0_SUPPLY_BUS |
+> +			     CDNS_PCIE_HPA_AT_OB_REGION_CTRL0_SUPPLY_DEV_FN);
+
+[Severity: Low]
+Is this comment accurate about where the target bus, device, and function
+come from?
+
+DESC0(0) and DESC1(0) are programmed once here with the Type 1 config TLP
+type and the root port primary bus number as the requester ID (together
+with CTRL0_SUPPLY_BUS | CTRL0_SUPPLY_DEV_FN).  In ECAM mode the target
+bus, device, function, and register offset come from the lower 28 AXI
+address bits passed through by PCI_ADDR0_NBITS(28), not the descriptor.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209124140.1766=
+075-1-18255117159@163.com?part=3D1
