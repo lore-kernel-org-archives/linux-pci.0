@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837633;
-	b=ElQq4uaPXl2CfpAqhtjy3X0IXIEM0jrAijF7cy4MOJxJSOhrC8Mr6rxcETbHwDssjn1G
-	 0kc4m2EtNO98MeRCvdcifub4WW/9D9agOoPC75YE9L7Lo4k3PA+17zFDr2iKSToq5z2zt
-	 eoJKvNOaOV2KmnwpHmlwdqJJrwP99eKv8pXNI28sQOn0T2DJJV2p6h/rHQZGAanNzTxik
-	 Qf6vLSgybNUXlda0AgzmMyighEt2StmeJ3Yl0whbWTSdjc8tqsUUSkBPv3MrKU1zFHOoR
-	 UecPzVVmPZU6HbqLa1uVLX4XOuEdW/stNnjgZJdny4ebQ1X9z80NEfCHL28yfaR5FfQ==
+	t=1796837644;
+	b=ptdgtfTaFXHUpnzXj8OudXMDep6U7uAoA9kGk1uy/sEa0kidrwElDknpPOfMrdsOGeJ6
+	 V5+BEvZzewBC8uQz7GJo0nu8kbXXJd/VGPxKbSj58Fovq9ygK18RtH2uLmF0+Nh17bkyL
+	 SGPqmScbzpVK5EY7MvkL+oSPmVNMTrln9kf9ZXSQEPbheWAEHO/DZByR7ehOJ7RWwS2Wf
+	 IjosbWGPRuNAriBa7K1zf86FB9LYsssMuAczTt2kzlvC/AjTFu1pH3Jb1hE1blN/6zcep
+	 bIx0PRnuRJ2NNI9q4l/i9yowRkgAj/mceg/YWGhrdpXdmEsPUwwG4pLeAWDPIlAAmqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837644;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=Age4nQoxUEIyyVN75VHw9RdRznUoFfSLiqby24vDUDs=;
-	b=YDGhH33SPRnVa9cbjU87Mx++kB/f/SMwD8nTsDbSBXdM15bwborT3uD5aRguGCofSv4Q
-	 fppXBXwgANbtpfjbm/9ZA8W19qFD8r9jdci4cSODM0MaHsSwHQ9AcvcMVpZes94b2eMuD
-	 TEaYTQsnod3yqStnaOA2Za2K7rpNT760gzkZDTO2yGyfgqZWZtpp/YC1S0/FfxWe6aaMx
-	 guXVBbe0eD2qYAlVTd7oDNRodEXHyboAa0/d6CsrufQs7P58Z6pNk3IBVvfBHch7X7Gge
-	 HlMRo0R5sj5JzRsOKJ+e7/MUIgnVOmSoBMXTWLegzZcbt2pcOOkrtTPct5PrFQMkzFg==
+	bh=rDgLjd6BWCayp8xeDrsTcVNqTGE/+37hgtifXd5ofyw=;
+	b=dPPE8ulW/PJNtsi/VWGx+lWiD+zwiCeBu7zvt0RjKjOi2zvO2wocnIAufvOxmYOTqJeQ
+	 lb1jx+WeurVfWhrnPjsbY1KHT04mnheQH5CEmAO1nOZ73IcbS8pqv/TqEZN3nipCJ91ZO
+	 d6piT0S9gaiKKHC/3R9yYImiCglGWoQpftzDzuT110T6fpJdd07jBa6FirQAhp9wfaVL/
+	 SuadpiyKSqvN5hkTjk0YCsu5vtG8HdkiXzfb2r15tiUc82olf++UtfcCffataDgY+edNq
+	 jpr0fp6L8JIslFgZOj1/Eke5f/lqtdBrasQZ1KbOSU8eGIQBWNLmdcsYUAj23DpgfNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJjAlSqb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7LMS5Eo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B97606A686
-	for <linux-pci@vger.kernel.org>; Wed,  9 Dec 2026 17:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77ED8606A685;
+	Wed,  9 Dec 2026 17:34:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJjAlSqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787061F00936;
-	Wed,  9 Dec 2026 17:33:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7LMS5Eo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AAA31F00A04;
+	Wed,  9 Dec 2026 17:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837633;
-	bh=Age4nQoxUEIyyVN75VHw9RdRznUoFfSLiqby24vDUDs=;
+	s=k20260515; t=1796837644;
+	bh=rDgLjd6BWCayp8xeDrsTcVNqTGE/+37hgtifXd5ofyw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=oJjAlSqb9go4h6PTSKcNVzf8/M0/xpprEA0CSt5QdfyEbBVBLJhBfSWjF+zsMBRNv
-	 dY5Y9VxbjKZuTgsrP2rewNfbFXnN6Icq7BqgNh0teDM6s7gu2qNiez+tm6p4kglPPs
-	 AHu2XcvwunlDm1VrNLSPw0HAJ/jc+cINMNm9jm/G7yyl3GLpmxrtI3kwbOa771R3hk
-	 9sKQt8esC3fM8ZSH44AucZCgR3QzXPPK24mYwh1kUG3uhN13dSbEfJH/gER5lphT9h
-	 Z0hpVC4Kk/53W4b0eJtnzegYfQ5IGejHxCLp7CfJOeLTqOx8GQT/W6ANTM2aE3Ksyo
-	 t9d0ONo+OAEoA==
+	b=Q7LMS5Eo0u06WMkkkG+VHAIirO/T462BSUH/ui9CL5gfqXmu3QZaVcTDMHeYe/xx9
+	 oVi5m4gJkrq7QCZ8wQSYIs0Tbwos8Cq8d9XbYZpV8JgJqlBuEGabpftq6ipnuKeqoN
+	 dZKnhtGIotdKGEff4wqx+Az7PlXYTp8PcA2iF8jSazRhCP5kQwhBDQASnXNx4XFQJt
+	 4JoCkAWom8nKlQig2esg2PrP/7U16KsusPiXql7/RHBxHC7qOSB5hHP7T56ZOlbRGE
+	 PBmJFP9JGiWXsidr0RIfPWSGmh3q0LN92KLLSzS3B3Ok+o6H91z9xlrrwcRRKpLZIr
+	 lHVcTF8Ug6XYQ==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: lpieralisi@kernel.org, kwilczynski@kernel.org, bhelgaas@google.com, 
- heiko@sntech.de, Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: robh@kernel.org, maz@kernel.org, pgwipeout@gmail.com, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org
-In-Reply-To: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
-References: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
-Subject: Re: [PATCH] PCI: rockchip-dw: Fix potential stale INTx handler on
- probe failure
-Message-Id: <179683762895.688010.15361759140694055216.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:03:48 +0530
+To: Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Yige Jiang <yigejiang86@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ stable@vger.kernel.org
+In-Reply-To: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
+References: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
+Subject: Re: [PATCH v2] PCI: mt7621: Release port reset controls on host
+ registration failure
+Message-Id: <179683763905.688077.195214579613918021.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:03:59 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -66,20 +72,22 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Tue, 01 Dec 2026 20:29:50 +0800, Guangshuo Li wrote:
-> If host initialization fails, probe cleanup releases the Rockchip
-> controller but leaves the chained INTx handler and its domain
-> registered. Both retain pointers to the freed controller.
+On Thu, 03 Dec 2026 22:51:20 +0800, Yige Jiang wrote:
+> mt7621_pcie_parse_port() takes an exclusive reset control for each
+> root port. If pci_host_probe() fails, mt7621_pcie_probe() returns the
+> error from mt7621_pcie_register_host() without releasing the reset
+> controls for the ports on pcie->ports. A subsequent probe can then
+> fail to acquire those controls.
 > 
-> Clear the chained handler and remove the unused domain before returning
-> the host initialization error.
+> Use the existing remove_resets path on host registration failure to
+> release the controls and return the original error.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: rockchip-dw: Fix potential stale INTx handler on probe failure
-      commit: cc744aa829fa97cd9c698caf7cc6e327a7b14de9
+[1/1] PCI: mt7621: Release port reset controls on host registration failure
+      commit: 2f8af638116192b9f5f0924f6ff472036195ddfb
 
 Best regards,
 -- 
