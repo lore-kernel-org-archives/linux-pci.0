@@ -1,53 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860623;
-	b=zhGjDuwm59OEYv4c+49ZqaovSczOr1qwY1vBh/Rpdbnwsb1RnGd+bFuk4A7fm7QpMObH
-	 WVH+k1rvS6dnsdjE+4e7nVv2v7twJYz6mT056BrQJWw2hxzJ648AN0XWXJZOHjhOFdQ48
-	 KfDcB2y4fUJi/jPZeoGCC15nGG7XWf91U4O6hjkDZGpPmjmUPCn1jS5iEpeIa9Cv0xpch
-	 MxfmPFlc1uiko3glf2fINzuNBVkT/Vy6oRCsuEZwWaPAZSQYwXk96CSFNQ1tP/26cSgF6
-	 gHggY8pAkr25+dt5MdnmVCPKDV84K26iGO8JWJgcMq2sVHX54Vhg9GUu6ihGst6AirQ==
+	t=1796860737;
+	b=y1/Fk1LBYUWCautNbY9K7TzONa1KC2L2KhMcIFPML0FN/oTtayXFfkQWrZE9muUQQ+Pz
+	 frtdmOzYpoTnJKjH5RHALy4zras4U+JhFaO2ETD9V1MSwpnVLONmpWwzhtBxYBdheYlaC
+	 oaT3bERus6nFuYU4wViCqpk5xACQeN8rkQBax1BG9p3Bk1OyOxXYxHKRnBQKR/dUZBwHR
+	 zM+NrpLjeDXHd2PJrGfZSyfnbhIkAOucA5tqNqOvCXqXY55Dc5GC1JyYDxOOOHi4RaeAW
+	 xnvDd8PTRMFxAEqX9J8xHtb6en2w5avhe8tSThwYokfloXgbm7400ed7AvjX+AHpjIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860623;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ihq37u4jvNrtD6JONOF95x07KOedwrnlxm7oY6+WQcM=;
-	b=OiFkPaMlCTwPVgRMMH2r6wQ88wS4I23Qh5E/N2VSiW3iXqFoIExEarJrd/gT9e8ePTiQ
-	 8nwcc3ueySdEBN66enRBciU+FWAGgJp9tu+jUbEZ8v6D+xHiY+HnUQG3sfrSlQievVA91
-	 WTgQ9HOiqzDA9pVL2INWBYfp1M2D3nCVEeJTeGcD0dee68hmRXFJVRSYKV4go5VmG00C2
-	 2NOsor0It8Ror0ymzhcX2u3DrZvdnRk0D11S6lLqHReIZ9WWp/VO1NNUQHVFfhLPRSex+
-	 cEwbgk8OILCDGYoyrIx1geAlSnCUFFmr51a2tPzNRLghBMtyOLatPbNA3eiUF5B83vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860737;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mU6zos76yajNjnbJ+zjfHura5+XpG2Vui9LpPwTvi3c=;
+	b=gXz/3bFegx/USnMHXBQM3RYScCo8CCm1Q9VCEFQM3hIYvH1Es3SLBYrzvSkgyr22oG00
+	 nm2eIPp4z8CS3pFTA+zgipbqGSPP5NH1iBf4s7qYwfJv+FaanpNH/beyWhvQut6TX4vSH
+	 8VavHK8dQw3sJjE+H48Cq/HlReAxrK/eKEc2aw0ih026U7WCpAlmppWRzu+1jlPwLDpjg
+	 /fjIk4vRuxpbRLycmU/FdBHmNM82QA9Qi3aC/s4ilkvkIl1DalgX2Mc6ju68n0U56Y0z/
+	 ToCx9FwadfHQigLrRc6TAMoEV8DEDhcUVXfEfY/T8FX99rnGlHF9ED13o2YnYe6ypTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nmhjvC/s";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mBYxqGcs;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B01606A31A;
-	Wed,  9 Dec 2026 23:57:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC112606A31A;
+	Wed,  9 Dec 2026 23:58:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC112606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmhjvC/s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8CA1F0092B;
-	Wed,  9 Dec 2026 23:57:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796860622;
-	bh=Ihq37u4jvNrtD6JONOF95x07KOedwrnlxm7oY6+WQcM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=nmhjvC/sv3Hcn/WN+UBf8xecY9y05CklFNAbt4dHmCjh9dk3qdO4EI7WpXAkXyknC
-	 3NDOLw7zU5XJckhh+C4MbscPFa6dILfHhXxiRlE6W8xXXx4KucdNOCd2O0LjvLirOM
-	 Br16a5pQTXpAlNuJpa75oVvIRKXK/Deif52ZAjGTn5USBiPTguSNZ11t9lSD4xXrnb
-	 6yPvNzwXuzWoIxxgen98akr+MfbwG1KaW94xNlodTKYfgQfjHwqkK8LZJdU2ofZVCe
-	 D3pHGzAqO7sisb5ihbVAJ42HUW6tGmFQiuYyQtOFfqx8rkTDz0YJFDprhhGZrhebQU
-	 MNy8H0voseymA==
-Date: Wed, 9 Dec 2026 17:57:01 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
-	imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
-	linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-Message-ID: <20261209235701.GA1694774@bhelgaas>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mBYxqGcs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796860738; x=1828396738;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=mU6zos76yajNjnbJ+zjfHura5+XpG2Vui9LpPwTvi3c=;
+  b=mBYxqGcskOs7xgDbEaCvOv1s0Aj0urF343LnLmIUdh1VgztPA3XLjX8d
+   pHchhXWjJLCKMyjXdeymm7AA1EZZnE1StlIkEmubUV3xMtIEn0g6Mz1Tp
+   w91h1tuXmNcYH1DWesJSSTWorOfY9oc06qMBKw15mZCLxQCxuLctYjXQC
+   QM+eSe+j1a1h8DhhHbytYhD0MyW/k3X4cj75d4sMPTR6Yu5tQFPUaERhK
+   uDd04UI78mGoMeRlyRq3C22TmbB6SihDoSaMpxdJzAc2pcckMxojtSRsc
+   UbBtTucdzkKoKTkv+gTzVXxFwAquaPeNTZ7yXsAW31mWtAFIO1Uxub5Qg
+   A==;
+X-CSE-ConnectionGUID: m7Ad6OTsS/CyDGCE+I1gbQ==
+X-CSE-MsgGUID: 4LoV+CE/QDKJjPVc2huqnw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5769550"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5769550"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:58:57 -0800
+X-CSE-ConnectionGUID: HEgZQi6uRlCq+gjfBjd1dg==
+X-CSE-MsgGUID: DMF4401AQ2+YI00bKubYng==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15301192"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:58:54 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org,
+	Yang Siyuan <hsyysy@163.com>
+Subject: [PATCH 1/1] PCI: Restore resource when firmware address is outside bridge windows
+Date: Thu, 10 Dec 2026 01:58:47 +0200
+Message-ID: <20261209235848.2707-1-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,287 +82,76 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
-> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
-> callback but ignores its result, so a platform that fails to send
-> PME_Turn_Off still has the link brought down as if the handshake had
-> completed.
-> 
-> Turn the callback into an int returning function and propagate its
-> error from dw_pcie_suspend_noirq(), matching how the generic
-> dw_pcie_pme_turn_off() path is already handled.
+pci_revert_fw_address() moves the resource to the firmware address and
+clears IORESOURCE_UNSET before looking for a parent resource. When the
+device is behind a bridge and no bridge window contains the firmware
+address, it returns -ENXIO and leaves the resource at the firmware
+address without IORESOURCE_UNSET, although nothing was assigned. Only
+the conflict path restores the resource.
 
-This tells me what the C code does (propagates errors).  What is it
-telling me in practical terms?  How will a user notice this change?
+Restore the original range and IORESOURCE_UNSET on both failure paths.
 
-If the PME_Turn_Off handshake fails, we previously ignored the failure
-and brought down the link?  And something bad happened because of
-that?
+Fixes: 0e3281839742 ("PCI: Sanitise firmware BAR assignments behind a PCI-PCI bridge")
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
+---
 
-And now we don't ignore it, so when the handshake fails we *don't*
-bring down the link?  And what does that mean to a user?  System still
-suspends but uses more power while suspended because the link remains
-up?
+Cc: Yang Siyuan <hsyysy@163.com>
 
-> All existing implementations return 0 except:
->   - the Layerscape PF LUT variant, which now returns -ETIMEDOUT when
->     the PME_Turn_Off handshake does not complete instead of only
->     logging it;
->   - the Rockchip host, which now returns an error only when
->     PME_Turn_Off could not be sent at all.  Its PME_TO_Ack and
->     L23-ready wait timeouts remain non-fatal and just log, consistent
->     with the generic path, which does not abort the suspend when an
->     endpoint fails to respond: such timeouts are an endpoint behaviour
->     and must not make the whole system suspend fail.
-> 
-> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> ---
-> 
->  drivers/pci/controller/dwc/pci-imx6.c         |  4 +++-
->  drivers/pci/controller/dwc/pci-layerscape.c   | 22 +++++++++++++------
->  .../pci/controller/dwc/pcie-designware-host.c |  4 +++-
->  drivers/pci/controller/dwc/pcie-designware.h  |  2 +-
->  drivers/pci/controller/dwc/pcie-dw-rockchip.c | 16 ++++++++------
->  drivers/pci/controller/dwc/pcie-eswin.c       |  4 +++-
->  drivers/pci/controller/dwc/pcie-qcom.c        |  4 +++-
->  drivers/pci/controller/dwc/pcie-ultrarisc.c   |  3 ++-
->  8 files changed, 39 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-> index 38a59795f98f..643b591c789f 100644
-> --- a/drivers/pci/controller/dwc/pci-imx6.c
-> +++ b/drivers/pci/controller/dwc/pci-imx6.c
-> @@ -1575,7 +1575,7 @@ static void imx_pcie_host_post_init(struct dw_pcie_rp *pp)
->   * register is reserved, so the generic DWC implementation of sending the
->   * PME_Turn_Off message using a dummy MMIO write cannot be used.
->   */
-> -static void imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct imx_pcie *imx_pcie = to_imx_pcie(pci);
-> @@ -1584,6 +1584,8 @@ static void imx_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  	regmap_clear_bits(imx_pcie->iomuxc_gpr, IOMUXC_GPR12, IMX6SX_GPR12_PCIE_PM_TURN_OFF);
->  
->  	usleep_range(PCIE_PME_TO_L2_TIMEOUT_US/10, PCIE_PME_TO_L2_TIMEOUT_US);
-> +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops imx_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-> index 475aea3ef58a..8bd879226971 100644
-> --- a/drivers/pci/controller/dwc/pci-layerscape.c
-> +++ b/drivers/pci/controller/dwc/pci-layerscape.c
-> @@ -117,7 +117,7 @@ static void ls_pcie_pf_lut_writel(struct ls_pcie *pcie, u32 off, u32 val)
->  		iowrite32(val, pcie->pf_lut_base + off);
->  }
->  
-> -static void ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
-> @@ -132,8 +132,12 @@ static void ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  				 val, !(val & PF_MCR_PTOMR),
->  				 PCIE_PME_TO_L2_TIMEOUT_US/10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
-> +		return ret;
-> +	}
-> +
-> +	return 0;
->  }
->  
->  static int ls_pcie_exit_from_l2(struct dw_pcie_rp *pp)
-> @@ -179,7 +183,7 @@ static int ls_pcie_host_init(struct dw_pcie_rp *pp)
->  	return 0;
->  }
->  
-> -static void scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
-> +static int scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
->  {
->  	/* Send PME_Turn_Off message */
->  	regmap_write_bits(scfg, reg, mask, mask);
-> @@ -195,14 +199,17 @@ static void scfg_pcie_send_turnoff_msg(struct regmap *scfg, u32 reg, u32 mask)
->  	 * to complete the PME_Turn_Off handshake.
->  	 */
->  	regmap_write_bits(scfg, reg, mask, 0);
-> +
-> +	return 0;
->  }
->  
-> -static void ls1021a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls1021a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
->  
-> -	scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMWRCR(pcie->index), PMXMTTURNOFF);
-> +	return scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMWRCR(pcie->index),
-> +					  PMXMTTURNOFF);
->  }
->  
->  static int scfg_pcie_exit_from_l2(struct regmap *scfg, u32 reg, u32 mask)
-> @@ -222,12 +229,13 @@ static int ls1021a_pcie_exit_from_l2(struct dw_pcie_rp *pp)
->  	return scfg_pcie_exit_from_l2(pcie->scfg, SCFG_PEXSFTRSTCR, PEXSR(pcie->index));
->  }
->  
-> -static void ls1043a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> +static int ls1043a_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct ls_pcie *pcie = to_ls_pcie(pci);
->  
-> -	scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMECR, PEXPME(pcie->index));
-> +	return scfg_pcie_send_turnoff_msg(pcie->scfg, SCFG_PEXPMECR,
-> +					  PEXPME(pcie->index));
->  }
->  
->  static int ls1043a_pcie_exit_from_l2(struct dw_pcie_rp *pp)
-> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-> index f531c5b51b3c..eb11556aca72 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
-> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-> @@ -1249,7 +1249,9 @@ int dw_pcie_suspend_noirq(struct dw_pcie *pci)
->  		return 0;
->  
->  	if (pci->pp.ops->pme_turn_off) {
-> -		pci->pp.ops->pme_turn_off(&pci->pp);
-> +		ret = pci->pp.ops->pme_turn_off(&pci->pp);
-> +		if (ret)
-> +			return ret;
->  	} else {
->  		ret = dw_pcie_pme_turn_off(pci);
->  		if (ret)
-> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-> index 0ece9c433229..9836ea9127bd 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware.h
-> +++ b/drivers/pci/controller/dwc/pcie-designware.h
-> @@ -440,7 +440,7 @@ struct dw_pcie_host_ops {
->  	void (*deinit)(struct dw_pcie_rp *pp);
->  	void (*post_init)(struct dw_pcie_rp *pp);
->  	int (*msi_init)(struct dw_pcie_rp *pp);
-> -	void (*pme_turn_off)(struct dw_pcie_rp *pp);
-> +	int (*pme_turn_off)(struct dw_pcie_rp *pp);
->  };
->  
->  struct dw_pcie_rp {
-> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> index 525a26ee1d07..ea7ef0be1214 100644
-> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> @@ -464,7 +464,7 @@ static void rockchip_pcie_host_post_init(struct dw_pcie_rp *pp)
->  	pp->bridge->broken_l1ss_resume = true;
->  }
->  
-> -static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct rockchip_pcie *rockchip = to_rockchip_pcie(pci);
-> @@ -478,18 +478,16 @@ static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  				 status, !(status & BIT(4)), PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
->  	if (ret) {
-> -		dev_warn(dev, "Failed to send PME_Turn_Off\n");
-> -		return;
-> +		dev_err(dev, "Failed to send PME_Turn_Off\n");
-> +		return ret;
->  	}
->  
->  	/* 2. Wait for PME_TO_Ack, bit 9 will be set once received */
->  	ret = readl_poll_timeout(rockchip->apb_base + PCIE_CLIENT_INTR_STATUS_MSG_RX,
->  				 status, status & BIT(9), PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret) {
-> +	if (ret)
->  		dev_warn(dev, "Failed to receive PME_TO_Ack\n");
-> -		return;
-> -	}
->  
->  	/* 3. Clear PME_TO_Ack and Wait for ready to enter L23 message */
->  	rockchip_pcie_writel_apb(rockchip, PME_TO_ACK, PCIE_CLIENT_INTR_STATUS_MSG_RX);
-> @@ -497,8 +495,12 @@ static void rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  				 status, status & PME_READY_ENTER_L23,
->  				 PCIE_PME_TO_L2_TIMEOUT_US / 10,
->  				 PCIE_PME_TO_L2_TIMEOUT_US);
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(dev, "Failed to get ready to enter L23 message\n");
-> +		ret = 0;
-> +	}
-> +
-> +	return ret;
->  }
->  
->  static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-eswin.c b/drivers/pci/controller/dwc/pcie-eswin.c
-> index 5639666d5148..ed498601312f 100644
-> --- a/drivers/pci/controller/dwc/pcie-eswin.c
-> +++ b/drivers/pci/controller/dwc/pcie-eswin.c
-> @@ -269,7 +269,7 @@ static void eswin_pcie_host_deinit(struct dw_pcie_rp *pp)
->  	clk_bulk_disable_unprepare(pcie->num_clks, pcie->clks);
->  }
->  
-> -static void eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  	struct eswin_pcie *pcie = to_eswin_pcie(pci);
-> @@ -281,6 +281,8 @@ static void eswin_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  	 * the skip_l23_ready has been set.
->  	 */
->  	pp->skip_l23_ready = pcie->data->skip_l23;
-> +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops eswin_pcie_host_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-> index eba1b2cb30f0..9548c6568c82 100644
-> --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-> @@ -1594,11 +1594,13 @@ static void qcom_pcie_host_post_init(struct dw_pcie_rp *pp)
->  		pcie->cfg->ops->host_post_init(pcie);
->  }
->  
-> -static void qcom_pcie_host_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int qcom_pcie_host_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
->  
->  	writel(ELBI_SYS_CTRL_PME_TURNOFF_MSG, pci->elbi_base + ELBI_SYS_CTRL);
-> +
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops qcom_pcie_dw_ops = {
-> diff --git a/drivers/pci/controller/dwc/pcie-ultrarisc.c b/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> index ee844ff7ed55..493b6c68b42f 100644
-> --- a/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> +++ b/drivers/pci/controller/dwc/pcie-ultrarisc.c
-> @@ -77,12 +77,13 @@ static int ultrarisc_pcie_host_init(struct dw_pcie_rp *pp)
->  	return 0;
->  }
->  
-> -static void ultrarisc_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-> +static int ultrarisc_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
->  	/*
->  	 * DP1000 does not support sending PME_Turn_Off from the RC.
->  	 * Keep this callback empty to skip the generic MSG TLP path.
->  	 */
-> +	return 0;
->  }
->  
->  static const struct dw_pcie_host_ops ultrarisc_pcie_host_ops = {
-> -- 
-> 2.25.1
-> 
+ drivers/pci/setup-res.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 376f09630a4a..0aed0cdca1af 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -206,6 +206,7 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
+ 	struct resource *root, *conflict;
+ 	resource_size_t fw_addr, start, end;
+ 	const char *res_name = pci_resource_name(dev, resno);
++	int ret;
+ 
+ 	fw_addr = pcibios_retrieve_fw_addr(dev, resno);
+ 	if (!fw_addr)
+@@ -222,8 +223,10 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
+ 		 * If dev is behind a bridge, accesses will only reach it
+ 		 * if res is inside the relevant bridge window.
+ 		 */
+-		if (pci_upstream_bridge(dev))
+-			return -ENXIO;
++		if (pci_upstream_bridge(dev)) {
++			ret = -ENXIO;
++			goto restore;
++		}
+ 
+ 		/*
+ 		 * On the root bus, assume the host bridge will forward
+@@ -240,12 +243,16 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
+ 	if (conflict) {
+ 		pci_info(dev, "%s %pR: conflicts with %s %pR\n", res_name, res,
+ 			 conflict->name, conflict);
+-		res->start = start;
+-		res->end = end;
+-		res->flags |= IORESOURCE_UNSET;
+-		return -EBUSY;
++		ret = -EBUSY;
++		goto restore;
+ 	}
+ 	return 0;
++
++restore:
++	res->start = start;
++	res->end = end;
++	res->flags |= IORESOURCE_UNSET;
++	return ret;
+ }
+ 
+ resource_size_t pci_resource_alignment(const struct pci_dev *dev,
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.47.3
+
