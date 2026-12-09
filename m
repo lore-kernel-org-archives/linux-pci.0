@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824449;
-	b=LoVlq3DHXOK0aHA4Zo9qLpTM3c9HV/HxzQxf/vqaIJzAlxYRgJVJAF0YboT6AQxAxL/1
-	 6yf5rgRwhPO6W1L0dPwFgu+BVi4vWj6P/S4kzWrSapd3l1SR3sFvIRPFxzYx+tEAOixHG
-	 34F0YhNbLUURUkRGF5ngecjw7lPsCYMbpz1Xid8BmsrN6aUMKwDcX5i/vZkqIvHCfLmmm
-	 DaeTYLqDdc7J077WxJ0eMrQcabhWbjkHDZ+/I77EmpgpKhRnRmHiykHe+eOznnR73HGMP
-	 Fk4K8jimsBV5v+t2kTQ6OBF2zQqLQKexdy1qa+BJvaJUEPdrz8CDU5SwQTCHZxzErlg==
+	t=1796825649;
+	b=UdR4R4lux+MQuqVcl0gMYh7jGEGKE7k6E39ovFfn/6vzVcfovp6fTw+qEfZt923xL2Up
+	 V80BJrJ4pDTlkPwy3xqKQYXcAdjBPXLD3AaI9DOj7MibcDYc0P6O0KaDGlE77kYz7Vt7v
+	 2CuH0eBgyxpDM3YMYx8BFHc2VW4RjBkI45Pg8Gmz+UBEwSnZTW115rAu1D0dQo4mFZ3yc
+	 +RxbSja1e9I+/ak39eub7iF19QY1CoY04tR2sR+xIcY6VvZFhBGHtkFLfulcGam5R61rD
+	 KHIxNfdmRvVGq1uMAEhRjNKFMUdih444NRkNyAG8lLp2OwGDNxyR9h5/DaVQZjzGSqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824449;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=uCzFj5URgLVnz2lTFd1PWg5UMSElRXzp0GxffLHNbPc=;
-	b=1golLliTmxpUGyhjOn6DqDEyK1oCj95MOn6i3BPYhN9zQhVPEUNEOygrvFjeUutu0l4y
-	 RrmdaYgnXa0DFGaBK2zcvwkYVGDM4/GoymCXv8MOxh/BEGdaXOLE2NhYOdDJk0pbY7rQb
-	 w03w1U+BneyLjAMor0ujqBHlrTHLI0RXAlWP+SVFb8RrRaNVucio3tugdYAQnq9O9DSOw
-	 4cLsMxMW61eQ+L2pn6MVUnfWW0qhFIfSSjMl2sgtqR1OiiLMZS2HwmH1TsfWpvynJ8d2A
-	 oPg9J3OuV9UrPezaPURG5LeqJZI0Zip125CSXYLdm/bA+1+CcDb26970bkwLESFT+8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825649;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=vt1tRs1P2SDaOLxF+PtXWY4BWOl0dg6wxSYC2wFYirA=;
+	b=wKS2aLTJEfitQ0hbLarprNqSD9KHWtREFIqlcrwjT2wMVL/ROZW4MEj4Gt7bVkLK+5J4
+	 8sD41CKmxA2ymRo1q2w/ckPZl9WhJerLoV7/SnGSCylqSVoAK/Va57TvwHTfilfWKDaim
+	 z/9m93nruhAl/BcdfCEQuJoA+vXz3UztZhZK2/rN86KLfDkHk58IiR4OCH+2BjRCAsZ3I
+	 99BhJ0GmN4MGU9HA2o6xRNJ8nuMZf9L8Xe+mD4LBcNQs1k9MQKsCGgjKWQxnhLrZ0++iK
+	 ZTbIxuRpRaIM7zCNUnYNak2EoKbIeltY+P0Vu2lUgHWhm3DMpP719BqiRuIwNeaDHCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW8306i0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FgTXSAtG;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C8E606A31D;
-	Wed,  9 Dec 2026 13:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCC2606A32D;
+	Wed,  9 Dec 2026 14:14:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCC2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW8306i0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B351F00A10;
-	Wed,  9 Dec 2026 13:54:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824449;
-	bh=uCzFj5URgLVnz2lTFd1PWg5UMSElRXzp0GxffLHNbPc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IW8306i070sxQ1hP+fbDftEqLXuZbG/7keyRbGKNEuprOhrRsad4Ustbdp3MmlTOp
-	 08P3lldB1XWr8FF+8sQiWMzHofrtBt0rPJ6Zufa+1WbbYk7p/YA65DhzRGRGxd0DkP
-	 sifbADPhDkZP0deUUdcV8ceVS0Dqj0mBxY8K7l0M5Tevm87LTtV3S9dAfySoLY8ML3
-	 oj2KL/T/mTd4xEWnB0EWayh5Y6XJR2rjEhv0T1gQPxt8SomdnDXa5Fzd5Dkr/YkfoC
-	 wot2tLbsQtbiz0PnjPl35o++sCR6VPSQCLCzLxDReRNraoJq5T2cwhs4ndT92T3kNL
-	 8PQTZqVuxbIpw==
-Message-ID: <30e849fc-ddc2-42b6-9566-59d31cf2ce30@kernel.org>
-Date: Wed, 9 Dec 2026 14:54:00 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FgTXSAtG
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70528c357;
+	Wed, 9 Dec 2026 22:13:54 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: vigneshr@ti.com
+Cc: lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	mani@kernel.org,
+	robh@kernel.org,
+	bhelgaas@google.com,
+	linux-pci@vger.kernel.org,
+	s-vadapalli@ti.com,
+	linux-omap@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2] PCI: dra7xx: Remove the IRQ domain with the root port
+Date: Wed,  9 Dec 2026 22:13:53 +0800
+Message-ID: <20261209141353.53963-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,107 +60,191 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Document Nord
- firmware-managed PCIe
-To: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- Rama Krishna <rama.krishna@oss.qualcomm.com>,
- Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
- Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-References: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
- <20261208-nord-pcie-fw-dt-v3-1-b77d42b85550@oss.qualcomm.com>
- <20261209-didactic-eager-coot-ae6f5f@quoll>
- <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25b2757c203a1kunm511d6ace4df96
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSRlIVksdTUJIT0pPTEJDH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=FgTXSAtGoR7YuzMMpNZBg/mePM0tYyuYVTmzp0O/yjhn2SXwi0fl++f1LQqsjYYVDGXdDQ6Dr7sKjLOG8hhyAqX5B0HWgLaox8EprF6Rw2T/UaOxn5U22XPhHaaFoqfpHrafH0gWZKAgUCKlM7dBWPe4XYY/aqHezrSVabJwvxo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=vt1tRs1P2SDaOLxF+PtXWY4BWOl0dg6wxSYC2wFYirA=;
+	h=date:mime-version:subject:message-id:from;
 
-On 09/12/2026 12:09, Mrinmay Sarkar wrote:
-> On Wed, Dec 9, 2026 at 1:58 PM Krzysztof Kozlowski <krzk@kernel.org> wrote:
->>> diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>> index 1f2d098b8638..349099e300da 100644
->>> --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>> +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
->>> @@ -16,7 +16,12 @@ description:
->>>
->>>  properties:
->>>    compatible:
->>> -    const: qcom,pcie-sa8255p
->>> +    oneOf:
->>> +      - const: qcom,pcie-sa8255p
->>> +      - items:
->>> +          - enum:
->>> +              - qcom,nord-pcie-fw
->>> +          - const: qcom,pcie-sa8255p
->>
->> So how is PCIe called on Nord withut firmware managed?
->>
->> Best regards,
->> Krzysztof
-> 
-> Thanks Krzysztof for the review.
-> 
-> Nord has separate non firmware-managed and firmware-managed PCIe
-> implementations. The non firmware-managed controller is identified
-> by qcom,nord-pcie, whereas the firmware-managed controller is
-> identified by qcom,nord-pcie-fw.
+Failed probe and driver removal can leave the chained handler and
+INTx domain pointing to freed controller data. Install the handler
+after creating the domain in the host init callback. Remove the
+handler, mappings and domain in the matching deinit callback.
 
-Hm, are you sure you did not invent a new naming now?
+Tear down the controller on removal before powering off the PHYs.
+In endpoint mode, stop the link and notify the endpoint functions
+before deinitializing the controller.
 
-Best regards,
-Krzysztof
+This issue was found by our static analysis tool under development.
+
+Fixes: 47ff3de911a7 ("PCI: dra7xx: Add TI DRA7xx PCIe driver")
+Fixes: 9a5595ab21a9 ("PCI: dwc: pci-dra7xx: Fix MSI IRQ handling")
+Fixes: 3b868d150efd ("PCI: dra7xx: Make it a kernel module")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+Changes in v2:
+  - Stop the endpoint link and notify endpoint functions before teardown.
+  - Add Fixes tags for the chained handler and module support.
+
+ drivers/pci/controller/dwc/pci-dra7xx.c | 65 +++++++++++++++++--------
+ 1 file changed, 44 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/pci/controller/dwc/pci-dra7xx.c b/drivers/pci/controller/dwc/pci-dra7xx.c
+index 1d8eeb013769..383cf122cf99 100644
+--- a/drivers/pci/controller/dwc/pci-dra7xx.c
++++ b/drivers/pci/controller/dwc/pci-dra7xx.c
+@@ -91,6 +91,7 @@ struct dra7xx_pcie {
+ 	struct phy		**phy;
+ 	struct irq_domain	*irq_domain;
+ 	struct clk              *clk;
++	int			main_irq;
+ };
+ 
+ struct dra7xx_pcie_of_data {
+@@ -176,16 +177,6 @@ static void dra7xx_pcie_enable_interrupts(struct dra7xx_pcie *dra7xx)
+ 	dra7xx_pcie_enable_msi_interrupts(dra7xx);
+ }
+ 
+-static int dra7xx_pcie_host_init(struct dw_pcie_rp *pp)
+-{
+-	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+-	struct dra7xx_pcie *dra7xx = to_dra7xx_pcie(pci);
+-
+-	dra7xx_pcie_enable_interrupts(dra7xx);
+-
+-	return 0;
+-}
+-
+ static int dra7xx_pcie_intx_map(struct irq_domain *domain, unsigned int irq,
+ 				irq_hw_number_t hwirq)
+ {
+@@ -342,7 +333,7 @@ static irqreturn_t dra7xx_pcie_irq_handler(int irq, void *arg)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
++static int dra7xx_pcie_host_init(struct dw_pcie_rp *pp)
+ {
+ 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+ 	struct device *dev = pci->dev;
+@@ -355,8 +346,6 @@ static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
+ 		return -ENODEV;
+ 	}
+ 
+-	irq_set_chained_handler_and_data(pp->irq, dra7xx_pcie_msi_irq_handler,
+-					 pp);
+ 	dra7xx->irq_domain = irq_domain_create_linear(of_fwnode_handle(pcie_intc_node),
+ 						      PCI_NUM_INTX, &intx_domain_ops, pp);
+ 	of_node_put(pcie_intc_node);
+@@ -365,11 +354,25 @@ static int dra7xx_pcie_init_irq_domain(struct dw_pcie_rp *pp)
+ 		return -ENODEV;
+ 	}
+ 
++	irq_set_chained_handler_and_data(pp->irq, dra7xx_pcie_msi_irq_handler, pp);
++	dra7xx_pcie_enable_interrupts(dra7xx);
+ 	return 0;
+ }
+ 
++static void dra7xx_pcie_host_deinit(struct dw_pcie_rp *pp)
++{
++	struct dra7xx_pcie *dra7xx = to_dra7xx_pcie(to_dw_pcie_from_pp(pp));
++	unsigned int i;
++
++	irq_set_chained_handler_and_data(pp->irq, NULL, NULL);
++	for (i = 0; i < PCI_NUM_INTX; i++)
++		irq_dispose_mapping(irq_find_mapping(dra7xx->irq_domain, i));
++	irq_domain_remove(dra7xx->irq_domain);
++}
++
+ static const struct dw_pcie_host_ops dra7xx_pcie_host_ops = {
+ 	.init = dra7xx_pcie_host_init,
++	.deinit = dra7xx_pcie_host_deinit,
+ };
+ 
+ static int dra7xx_pcie_ep_init(struct dw_pcie_ep *ep)
+@@ -490,10 +493,6 @@ static int dra7xx_add_pcie_port(struct dra7xx_pcie *dra7xx,
+ 	/* MSI IRQ is muxed */
+ 	pp->msi_irq[0] = -ENODEV;
+ 
+-	ret = dra7xx_pcie_init_irq_domain(pp);
+-	if (ret < 0)
+-		return ret;
+-
+ 	pci->dbi_base = devm_platform_ioremap_resource_byname(pdev, "rc_dbics");
+ 	if (IS_ERR(pci->dbi_base))
+ 		return PTR_ERR(pci->dbi_base);
+@@ -671,6 +670,19 @@ static int dra7xx_pcie_configure_two_lane(struct device *dev,
+ 	return 0;
+ }
+ 
++static void dra7xx_pcie_deinit(struct dra7xx_pcie *dra7xx)
++{
++	struct dw_pcie *pci = dra7xx->pci;
++
++	if (pci->mode == DW_PCIE_RC_TYPE) {
++		dw_pcie_host_deinit(&pci->pp);
++	} else {
++		dw_pcie_stop_link(pci);
++		pci_epc_deinit_notify(pci->ep.epc);
++		dw_pcie_ep_deinit(&pci->ep);
++	}
++}
++
+ static int dra7xx_pcie_probe(struct platform_device *pdev)
+ {
+ 	u32 reg;
+@@ -814,6 +826,7 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
+ 		dev_err(dev, "INVALID device type %d\n", mode);
+ 	}
+ 	dra7xx->pci->mode = mode;
++	dra7xx->main_irq = irq;
+ 
+ 	ret = devm_request_threaded_irq(dev, irq, NULL, dra7xx_pcie_irq_handler,
+ 					IRQF_SHARED | IRQF_ONESHOT,
+@@ -826,10 +839,7 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
+ 	return 0;
+ 
+ err_deinit:
+-	if (dra7xx->pci->mode == DW_PCIE_RC_TYPE)
+-		dw_pcie_host_deinit(&dra7xx->pci->pp);
+-	else
+-		dw_pcie_ep_deinit(&dra7xx->pci->ep);
++	dra7xx_pcie_deinit(dra7xx);
+ 
+ err_gpio:
+ err_get_sync:
+@@ -840,6 +850,18 @@ static int dra7xx_pcie_probe(struct platform_device *pdev)
+ 	return ret;
+ }
+ 
++static void dra7xx_pcie_remove(struct platform_device *pdev)
++{
++	struct dra7xx_pcie *dra7xx = platform_get_drvdata(pdev);
++	struct device *dev = &pdev->dev;
++
++	devm_free_irq(dev, dra7xx->main_irq, dra7xx);
++	dra7xx_pcie_deinit(dra7xx);
++	pm_runtime_put_sync(dev);
++	pm_runtime_disable(dev);
++	dra7xx_pcie_disable_phy(dra7xx);
++}
++
+ static int dra7xx_pcie_suspend(struct device *dev)
+ {
+ 	struct dra7xx_pcie *dra7xx = dev_get_drvdata(dev);
+@@ -923,6 +945,7 @@ static const struct dev_pm_ops dra7xx_pcie_pm_ops = {
+ 
+ static struct platform_driver dra7xx_pcie_driver = {
+ 	.probe = dra7xx_pcie_probe,
++	.remove = dra7xx_pcie_remove,
+ 	.driver = {
+ 		.name	= "dra7-pcie",
+ 		.of_match_table = of_dra7xx_pcie_match,
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
