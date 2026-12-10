@@ -1,123 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796881289;
-	b=s1wT6q6sVCQN5QdmVQXXwNDLo2RxHINlYK+mx1PSW1Q1YrTZ8MabsavUaTUbqnTijCDg
-	 Qm3oPee8tkcHlbJ+l4clvo3acXe1FQEvtp4ttPLBlGAk/oNDPpNAiAn/5pMwceiIwsgZK
-	 J7aQYh/5P6m/vPKyY7W7QB8juseRU+w3YFIT2FJ26DQuef2I44yUgOmaDW4weFWWLsMOz
-	 PkA7T/SRg5nodDJwrhZvz8YSoQ4ZcfdeKXhw66ICjduOIBbrvYKAXB4vaKr/vgrxMwBOw
-	 ZYH6IEU0B3ZfUPz/Z95mVqe6YhMigLaK0kV5KUpWz+Erdi+V51YUTHnd6NIJyJz94PQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881289;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kAm/FjE2m/WPB3fhA1s/HjW47QDX74oJEH2xGAyobds=;
-	b=IZFuOreHJvGF1TD+C7KOWMLPcsLTqUKbIqPByLNvlrz4tGdUkJnOJ5KlUS/pI670e+Br
-	 gK9FIq1WOEiOKqsa6N7wEXy2Ya2vAuSEItqwrZBQ6MhFFnDJszGgvEKWXHgaCglXA7BuS
-	 m4T4EMQca1n8758RV3i8iz2Hzb6UvCjLWvZD+qPzFJ5478dbSkhbTbJB3Kbm3KI3yoKEv
-	 RUSeyGhzicr7kVF1DjPOtpriVlFIxzT3udo3HOaSz1wy3Bgs7gZbnewiOrIb0SBZTx+89
-	 lPAa69Ucb29rDr3AjqrlqLyrt/w9Zh4juY9km0md+9Uhp/Y1w0ncj4AG19SBx227NbQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="V+/Fj92r";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KFnjw7RW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796881392;
+	b=H8jMb+WzTzSBR1k9yTh0xShLiyHq7UX7f2BNRwGb8y6uMZAJWG8h0aAimO8Ebme+zeM7
+	 L63nvp958Bxb4phIU3gFIRPHzT0Bsa/JpI38xrfbzlHbK1fEE80+xE+sJrRvI0j+X205i
+	 3ZJ8dkCy7v4jtXXr6U219osEaLOUPIhLmoItD6SRSoe2e7QiINWIxh8Zh2POdDTENXVtX
+	 z0wC+4+etzj7fbXmsH/XSvPbrXE2vamZUvGddIJIfv4r+GHTNJIxuSyj11c3tD+ZGAEy2
+	 Badook+1b6ys27e+0n07Etws2RMbWIcybrQUG4pyWKByfoKKcnw8LxGNcVh4nzNeKAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=EpGhlhbja3sy9cw5DqTRnluUgn3NQ59mrsqG7IA22Jc=;
+	b=AA8bdGUBxVXHzQeQEzBb4+wjQ8db58StopGUBZzlNikD3EzYQ+wU/BtOCPtqUCTvx3ac
+	 jT/j5j37nK90shMglJk/GEWYF4IIbi0RNDtzLWN/CvHvBzlps2/qLCmNGS06yEnVqTTAF
+	 Z4JJR5hyepFFmCdLSKUBtwhHbOEEYSRyShlP3kp5/s19Dp7roeimKP6uVUp5K7hR1aKCd
+	 Z0aivDnTJ2guBlDwEGetQF8Jv3GmSh6uxBe9rt0LEohdSZ3BRvq5PoR1Y5Ja2pPgkZkW5
+	 upxG4T4rAihGL5kuNjhnP11UhtIUYyKSv0PxwHbNo6ZxVUT9V7pkSoEhxzwHju6nggw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lWjhg5TY;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57AD606A31A
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 05:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A57AD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B21A606A31A
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 05:43:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B21A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V+/Fj92r;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KFnjw7RW
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9MXm1G2749118
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 05:41:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	kAm/FjE2m/WPB3fhA1s/HjW47QDX74oJEH2xGAyobds=; b=V+/Fj92rTXXgn6Kr
-	JBtTCcsevPPF1Wcb31FNSsssDUtRB5G2rYGpfsl82dCUlaeNXBWPGxgSgeCj6iP8
-	yX5VrSJLTR7drMiRJgImMekqvQH75fVBlbba27KZ7xO/A3iiAGkYRZDNkrbUAZ9h
-	zmZi3VA0YR0RfYrKldGWfan+5owpG/ZVHn1Q+IGQnlw5bqKp60VMyXB1lkITNP50
-	UWlS9mQF97dmxtDrmgRFXbonj8HcYkt+hPWxeJu3vxSt7uhLYFGbYlYCsSa0ogri
-	LIRF+l4Kgklsqz5NPgvG9TyOodgfl4ZlkdgRKfKfggw9eQE70OnFscLmIA0Gte7G
-	a11iow==
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb3bap67-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 05:41:27 +0000 (GMT)
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-863a494dddaso792206a34.1
-        for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 21:41:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796881287; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eKesc12TPB+ro2QW+OTTRnhZe0B3whlkSpwyGhpiG1CljlFVVLfxnOLHU1KZCdBIOr
-         ZWcY8WXPhQyfhsr+WBOcNxvfO+4tN84Vy+cYGSLwyAfHaxhwTAlrKrC1oICR52JR3ANc
-         A+Tz0NdKiRXEjM7w2bWabi3aRVM+8PcGr4ACgF0IemZarw+qHv5JTMrCWRlG0IFh9/DR
-         DYQlJ0OkqxtC6A+BbTALbd3Fdam94OdOK5+hRnJFpPK4cUulCC54hPWgA5ncIXwd6wD8
-         X11AtforUWDeAAWvVXX5pwdg24zfAYgRDWPkBpryLPh4RFCVIlG3HN/2rHd7sV/tNka/
-         5dfg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kAm/FjE2m/WPB3fhA1s/HjW47QDX74oJEH2xGAyobds=;
-        fh=+pSiSFD9n2gHnrV+TcvNlzRqAE0dbgsvHEtEZtkBF6w=;
-        b=SnKThDs68bu36zaqEyNJ4rMa1C3RiK1Da9JjXnVcPpzjleLEOGGJ07GUiUTHvtiavl
-         6arWySWP5NZM4y2b6OrMFusI2CtvnCaHh/O7/7V+iQoJb1Xzv5teWiZCELq931SIDC+P
-         LErNXIh/+buG7Jc+Sg6PjYEXhrgPHRKyqz9GM5U7uhOERJAi9vyAKlJc+7WoTVjQ5AA6
-         KeQebj0JdDMob5hHj3LGmCgSWoPq9joRwaICxezb+ydz6BjeuCr8Lhq7RcTNp7sGac6T
-         NIhGBN9+xeQDRqUxDnwqkvn1paIV16rJN8GE+7fa7HxylfNYdbJDkOT9QUMNPwOH+nWx
-         wLPw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lWjhg5TY
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so826602a91.0
+        for <linux-pci@vger.kernel.org>; Wed, 09 Dec 2026 21:43:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796881287; x=1797486087; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796881391; x=1797486191; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=kAm/FjE2m/WPB3fhA1s/HjW47QDX74oJEH2xGAyobds=;
-        b=KFnjw7RWsh50h7lQyClBLZAPpbz98K9rVjmTY2qEfL70jCvsyW3ojy6yqh8jAFVmzH
-         FRb8/5SIqb6C3e8yUjMvFvzHk9rUFv0wjnRZhHost6wWouSlWF9K6j8cMbeOLY753cfK
-         4Q84q/XdlO43fhCLA9HnuV3D+QZuc5s0ga+sVKgZMoZYaX5BVsXGXsy0OGgvXKFwCNEn
-         1Ngn1PjZaFpriBu0G/8H3ctx/vsXONxLHyyYvKTEyJfXGO/RZkYJqvYz8w2XyAwvrF5q
-         xwuX8B5PUdW2dUY5cjfHUSwsCQ9AyLjYeu7S+/QwEpY0QjX3f4kyMO1Q5zU1ckpIR4FP
-         Jvzg==
+        bh=EpGhlhbja3sy9cw5DqTRnluUgn3NQ59mrsqG7IA22Jc=;
+        b=lWjhg5TY+m4g4sHyRfWhVhdz+ZFiHLl1z/g1/mLxN/571T2zTIdoNqOXnsPtk+xw3O
+         xgnRANzr6ASKanKO5SJGKfjAMYoL8cK5VS3/II6HGvPYmNGRQxjwn6qyq2g5hhVW6YRg
+         Lm8zgUf/iu0MTWqPBCT6ZSaJEuDvDuwKd1v9S2vaMGOMjMGFLDTHkyPi4lDcMRYOgThm
+         2hFvcrrCQLlKX6izVJz9iTwgP03olMPEGyBleNl3a77itkRRFxZifKjudgaHpWfjBNi/
+         TDrXpanl/8354Wc/sqLBWxLtcGKFqQ4jtqxe1t5Oy1luiQ30+zCda1M/Q6LIUV7Oap0W
+         Ahpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881287; x=1797486087;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796881391; x=1797486191;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kAm/FjE2m/WPB3fhA1s/HjW47QDX74oJEH2xGAyobds=;
-        b=NT0XMsy5w1IMCwxHBCEKu8JZ953uowKvN5bEvzIWozsU0v7j+PlIRY5JeXACMxpMoB
-         nHodp20+RSD1/0seIQ+rLu+8fLqHnleGI/Yv09n9UO73G2i5tBgRfnMTcZwAHWL63xHF
-         BplnxeQ/FN1HP/N0HUTYQBvq3U2GSWUyDxvY5KpRbqEIycanw5CbxdHH/lhtLPVUtKeS
-         NZtBL7q7Xc4ZnhXkPvxwokcN+zqXUllnIfk7NUBuphXr7g2t8Tm8LhT7vStRmQfiDnFV
-         VGPDEFQqp6N6nD3C2CDA0B0crFs0aZKRSdJssmx9Ual/eA1+/lB/GK2pbRRXwW6J2sob
-         uEJw==
-X-Forwarded-Encrypted: i=1; AL+hErGarRLgza7okinFnEmHuPJQTeJ/0e/iB4eAIZ3I62kjLUg1JzIrP9gvoFADV/tqhdyiISKsli9cMOA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z837/R3hAx7MUmKEIyFpM3eZYM7dXVCixdNRmUJan5UG0mD3GIj
-	5ZRGLQ7OfFE1hNwmfvoSEEpS9KbhwbXl4yBAunqa1tKYFj+nP0NCXzWsrJ3MYFWFYb0nWVV+3JU
-	C7twznjm/WF4sFPc5zgEPqX78aOggIGNEr/umEVLLtyTQMGhq/eXpq1ZhP6O/mdTJneXXaVkgRo
-	mQB1IUNRLjcZ62orVPETD4wxQolT6f/43wjC75AA==
-X-Gm-Gg: AZFdTZfKX1Qd24rIbvP72Gp7RSU1ab6MlEIhFh3NkU+yXQyBHfuYZf6RWk7DHt8r7DJ
-	w+XpXUWHhkw+k30LiP5I3T5NzOPr3RamjaspnqeRrz3gY3O+OUAHfiQflBIyrddHthxqLMzT/MA
-	0ZP9S1k8xwpn0wW8rWT+nkfmvdPZm3vhIxKL5bctbjqGQ2k+KYKMRH/faOyA==
-X-Received: by 2002:a05:6808:3023:b0:4c2:e32c:1ee2 with SMTP id 5614622812f47-57faaf59361mr1430618b6e.22.1796881287089;
-        Wed, 09 Dec 2026 21:41:27 -0800 (PST)
-X-Received: by 2002:a05:6808:3023:b0:4c2:e32c:1ee2 with SMTP id
- 5614622812f47-57faaf59361mr1430604b6e.22.1796881286670; Wed, 09 Dec 2026
- 21:41:26 -0800 (PST)
+        bh=EpGhlhbja3sy9cw5DqTRnluUgn3NQ59mrsqG7IA22Jc=;
+        b=FZs+pWSAA8MkRkp3yqDlxp7+XytWiCYTRJQNYueI64CbxJ5E2YF5jxK7lO5EoudVDV
+         PyJfQZ6XWmBeTfM52ntQsfhXF8MCRZvdmRleJakgfFhI+hzpSuVUMoiUUVjSrUdh2mzF
+         EgNeyF+WBS/tK3vVKjvCiu9Hs5O9CBhn43gnk3cD6oB720R+RcBlMWaWyzMgSlvaduXT
+         gMXevw8960iZ7EirbzsSbN2vlqoSVw2Uaodx7UIj1E01QJ5K+LhfW9ZbyCmdr5TcYlgr
+         ReuojIOoE5ojEryRweo1GNaLwOOyaxP81LupaasRG1yRp1sOHoOkbDj2KypjOQaugjMG
+         bvGA==
+X-Forwarded-Encrypted: i=1; AL+hErElvdPS8/ac7HSpdqQeCmBI5ZUE2gGAdSUjdq6x4qXIy6y6GolkgE/zW19EC5RZ54j9eRBHGmFOiRY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHVwlyzgNaftV1JvlUxuvJthqzTHl8kkTm6F/NnY+AL6HQvtxf
+	2xQtJV9Vyi7CwHqYsgaABJW9sMnaaR7NRdR6eIVhfbX4PopNWrpzUFFw
+X-Gm-Gg: AZFdTZe4ZNZzKdE5ytAD3cFBidrztpcP6IEHRgTDAqQB6+xGsBxff/XcLx8a4bixI4T
+	lrwiMi3fmvM1KTEFAl4n2laRpzLW3iE2lCTUFDo5AN0lnImuB9AFTNy1LswiHHFSZRblHfZCIeQ
+	ExBdAHJnSu9JEDqT6bqbuJ820jizPvZP6joIgo/Ua50wkmEi6S6FJNrbXegpgUi6A6hNQ1LhEET
+	6YmpaJHlJ64jtzkbUbtHwkCkpeR+Sc4a0bqE7ColNfiSWhcGTnmpgd5WlA1il9bKe6LGmc0runI
+	yuv4A8BnueRx5muBwu5npqHNsivuSGvHC83HlNzCZ+7DxoVkX12BDl9TpnVu/x4fzYcwnOwOKnZ
+	uVeXw1Z55ZZO17afU6gg0xH3Apz6EKxXPt3XCJuQX84axVn8ExURp6Lq4i7aD5VMdD+Vf+MRQww
+	sUWwazYiWO9BeDLlultf6vD5eZIjkDx2YP0cbSshkLAVpk4tJuHDAzRr4s7+WWfuV2r36a05zHa
+	dkfmg2/OkdpJ2uas8fkZr1iwzOf/Z/F+jNx2SRZtnxFC9/h1er5/M91xlc64bUAV2T2QevcJms9
+	ajfzmS0kAAgio2fSTqvLAuAXctmOOiDQQV2845dscFNqub65OPFUb/qfUd3yq2XQcnfaaLfdyUK
+	RbN0Hrj3TlZrS2T2JsWHSr5toBc7IBKKzOA==
+X-Received: by 2002:a17:90b:6cf:b0:3b0:a3eb:759d with SMTP id 98e67ed59e1d1-3b86f6b8832mr5143142a91.10.1796881390847;
+        Wed, 09 Dec 2026 21:43:10 -0800 (PST)
+Received: from localhost ([153.61.198.251])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d35858asm2184912a91.4.2026.12.09.21.43.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 21:43:10 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 05:43:09 +0000
+Message-Id: <DNGTAIO6VZ3N.3MU0SLW28R066@gmail.com>
+Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
+ <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>,
+ <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
+ <saeedm@nvidia.com>, <leonro@nvidia.com>, <tariqt@nvidia.com>,
+ <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Stanislav Fomichev" <sdf.kernel@gmail.com>
+In-Reply-To: <axn5Wgokoc6j5mRg@devvm16445.scu0.facebook.com>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <axn5Wgokoc6j5mRg@devvm16445.scu0.facebook.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -127,106 +104,95 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-nord-pcie-fw-dt-v3-0-b77d42b85550@oss.qualcomm.com>
- <20261208-nord-pcie-fw-dt-v3-1-b77d42b85550@oss.qualcomm.com>
- <20261209-didactic-eager-coot-ae6f5f@quoll> <CAMyL0qMRJX1-QOakf_4rO_=jo90hwZd0gOkgKuQLtEoPwacOvg@mail.gmail.com>
- <30e849fc-ddc2-42b6-9566-59d31cf2ce30@kernel.org>
-In-Reply-To: <30e849fc-ddc2-42b6-9566-59d31cf2ce30@kernel.org>
-From: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 11:11:15 +0530
-X-Gm-Features: Aa3M54r5qnkE568pDAqiHxELobIW2akTVh8_wN6F-Zl9X3SmNoES1-DNwrrtrX0
-Message-ID: <CAMyL0qN5B5wq1JRAjUj4xxUiUphM8Wsw+Z480J0n7Qf46VDdSw@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Document Nord
- firmware-managed PCIe
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        Rama Krishna <rama.krishna@oss.qualcomm.com>,
-        Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
-        Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Shazad Hussain <shazad.hussain@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMiBTYWx0ZWRfX81ywAx+XYOcA
- /mnON2lo43cykMCoPAbNSCxROLsMdPGqsciDtKeiHmMoBXN8BU6aZWt+b+n9VoziouDAL2qdKaH
- 467RNbQu5K2426viQ4/d7aO1RrV8ygI=
-X-Authority-Analysis: v=2.4 cv=WYSZ+EhX c=1 sm=1 tr=0 ts=6b1a3b87 cx=c_pps
- a=OI0sxtj7PyCX9F1bxD/puw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8 a=2OaMoXhupKPQfH4EiNMA:9
- a=QEXdDO2ut3YA:10 a=Z1Yy7GAxqfX1iEi80vsk:22
-X-Proofpoint-GUID: Tg57bnfrCz20bPqZcQp4Uusd90bEDgk0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMiBTYWx0ZWRfX/4iqWP+ZodxC
- XR1FNj4O8/iUK89VqiAotj8UT/UaKGeOehZ0D2fHxbIdWNNunNQPfJNXZIE8Y9Ni8Meij0IaEEu
- AP6SKp0YTU+fiOWPL3VeV5/liAcBxDrn6oIIpoyGjmlKHbfyIIXK7QbFicK0JBk34MFbaNnBxFC
- 7Q5jEdbAS8LSxZKMqy/57+F6zOXlPZ/clu2KKEbQyc8cptI8LoZijEe9sxssOnMTJUWdebDyzNT
- k1XhmHJr4Ew+Smrdk8jnwthLsy6xjLTKbtqJWPBzNriWg2FApSdv3dp1s1WfD/5XUSHUtk+8g7w
- u1zYx8rDAc2A5HYLPnBCzDMSZ++9N9E6JEhChIYPPPPCv3JHOflMXIWY0frvlb99FaaEJYdrYOr
- ORLdDyvVetqh0xM36S2raGNJX9jmV34nhAj0J7Zg+2ZW639XXNbjBRJrBPHA5350NoWwKorfdkD
- 4S3cu2sFqFV8asGG8nQ==
-X-Proofpoint-ORIG-GUID: Tg57bnfrCz20bPqZcQp4Uusd90bEDgk0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 suspectscore=0 lowpriorityscore=0
- impostorscore=0 adultscore=0 phishscore=0 priorityscore=1501 bulkscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100022
 
-On Wed, Dec 9, 2026 at 7:24=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.org=
-> wrote:
->
-> On 09/12/2026 12:09, Mrinmay Sarkar wrote:
-> > On Wed, Dec 9, 2026 at 1:58=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel=
-.org> wrote:
-> >>> diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.=
-yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> >>> index 1f2d098b8638..349099e300da 100644
-> >>> --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> >>> +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> >>> @@ -16,7 +16,12 @@ description:
-> >>>
-> >>>  properties:
-> >>>    compatible:
-> >>> -    const: qcom,pcie-sa8255p
-> >>> +    oneOf:
-> >>> +      - const: qcom,pcie-sa8255p
-> >>> +      - items:
-> >>> +          - enum:
-> >>> +              - qcom,nord-pcie-fw
-> >>> +          - const: qcom,pcie-sa8255p
-> >>
-> >> So how is PCIe called on Nord withut firmware managed?
-> >>
-> >> Best regards,
-> >> Krzysztof
-> >
-> > Thanks Krzysztof for the review.
-> >
-> > Nord has separate non firmware-managed and firmware-managed PCIe
-> > implementations. The non firmware-managed controller is identified
-> > by qcom,nord-pcie, whereas the firmware-managed controller is
-> > identified by qcom,nord-pcie-fw.
->
-> Hm, are you sure you did not invent a new naming now?
->
-> Best regards,
-> Krzysztof
+On Wed, Dec 09, 2026 at 05:18 PM Stanislav Fomichev <sdf.kernel@gmail.com> wrote:
+> Do we have any examples of serious security issues in the drivers
+> themselves? AFAICT most of the recent issues were up the stack?
 
-Thanks Krzysztof.
-qcom,nord-pcie is the existing compatible for the non firmware-managed
-PCIe controller.
-This patch introduces qcom,nord-pcie-fw for the firmware-managed implementa=
-tion.
+few recent examples:
+9a24799e219b unprivileged user crashes mlx5.
+62b68b774f06 UAF in fbnic
+64dcbde7f8f8 crash in bnxt
+c0aceaf65b70 another crash in bnxt
 
--Mrinmay
+There are bugs, RCE, LPE all over the place. Got to start somewhere.
+
+> Any plans on taking a look at the other subsystems that deal with untrusted
+> inputs, like file systems? (basically wondering why start with the nics)
+
+I have no experience with file systems, but I imagine similar approach can work there.
+fuse did it, so, I guess, bpf can hook in similar places?
+
+bpf was born in networking. Then we did XDP in mlx4, then mlx5,
+so I can judge the design of networking pieces and steer bots
+into reasonable struct-ops api that imo fits overall networking stack.
+
+> This might be a good excuse to work on netdevs in rust? Then even bpf_nic
+> parts can be positioned as hardened vs "unsafe c".
+> We'd need somebody on netdev side to review (I can volunteer) and the
+> buyout from the maintainers ofc.
+
+well. there is rust-for-linux and there is rust-bpf.
+They are quite different.
+In rust-bpf we do panic=unwind and using bpf arenas.
+rust-for-linux promises memory safety.
+rust-bpf adds on top software fault isolation (via arenas), no deadlock,
+no hang, no crash guarantees.
+I say bpf_nic in C and bpf_nic in rust-bpf are equally safe.
+
+While rust-for-linux isn't really an answer to safety and security
+that I'm after.
+
+I still need to push few patches into rustc and into llvm.
+Then I was planning to do bpf_nic mlx5 in rust-bpf and compare performance.
+
+> Why do we want the drivers in the tree? If we can give the environment
+> that's hard/impossible to screw up, maybe that's a good excuse for us
+> to not spend time reviewing driver changes? The distros can package the
+> drivers for a seamless user experience.
+
+I think bpf_nic drivers need to be in the tree.
+If vendors will not volunteer to maintain their bpf_nic drivers,
+I can maintain them. Not a difficult thing to do with bots.
+
+Also consider hid-bpf. All bpf progs go into drivers/hid/bpf/progs/ first,
+but there is udev-hid-bpf and people do ship out-of-tree fixes.
+
+All production sched_ext schedulers are out-of-tree and I don't want to
+repeat that. See bpf-oom thread when I insist on having builtin bpf-oom prog.
+
+> Btw, Kuba is on pto for a couple more weeks in case you're looking for
+> his input (I see him explicitly on CC).
+
+Good to know. I do want his input.
+
+> Would be nice to also get a sense on where this is going long term:
+> - What are the plans for full feature parity?
+
+I'm not going after feature parity. I was planning to add bpf_nics
+with features that I need. If vendors/whoever wants to add features to
+them, then great. Let's collaborate in the tree like we always did.
+But there are limits. Take mlx5. It's a jumbo driver that supports
+all generation of connect-x. Some of that HW is long dead,
+but the code is there in plain mlx5_core driver.
+Do we want that in bpf_nix-mlx5 ? No.
+The drivers need to support only modern hw and aggressively
+drop old things from the code.
+
+> - Is bpf_nic the new meta in driver development?
+
+Too early to say. igb is a simplest thing to run selftests.
+mlx5 is fully functional and tested. I have couple others. 
+
+> - Should we encourage new driver submissions to go that way?
+
+Way too soon.
+
+> - Are we gonna rewrite the existing ones on top of bpf_nic?
+
+No. Take mlx5 again. It covers all hw including rdma.
+I see bpf-mlx5 powering the card where security is critical
+and mlx5_core handling a different card potentially on the same server.
+Or mlx5_core powering the hypervisor and bpf-mlx5 VFs in VM.
+
+That's my thoughts so far. We're learning by doing.
