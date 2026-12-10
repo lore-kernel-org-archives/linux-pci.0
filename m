@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903422;
-	b=PkaXM0NoSx89x7GW70YMqFYd1oT3gqaJzOczduSzijZYsCsRPvXRQF7t57A9aF6nvGTu
-	 fZp8+7Nbm1AiDx/SHUomX/2wKSYUlJ6Du1OrBDngZ0DSNK91FeFAWIxiC5rG1bjmPkIUe
-	 QZSNXrcsPjUt1LRLVigDSQ+/7YXg46NbAs33R8Rr2L7RVdaj5aDNj4RQeXyQ+kmJxEtpw
-	 AV/YYTbZeWEV10JL/vwZSJLJip8UwHIcMCaJNvMJ5/adt7uVRWdcgKGS88hHeTPiF5v16
-	 L+DYmCwbJyAHndnKuwloqxrWhfviScsI4q7tiWy+d6SHq4lC6rXpV2kzCjTshiSsoXQ==
+	t=1796905546;
+	b=w/LII9w5esZ+Kioptrw1aO0tOw/LwFq1b3HVwgNuWvlvvQtOBS0bzzZZmxnT4Hn37cvM
+	 HVzzgyZgdunb2WmAsUVwFOonrFPqA1hLQ0mGpU3ECLlvZ1EZbLlg9O6aQIZGCeLNaXIPq
+	 loaAa3zAr430a3yYTv5Yyay07bRWir8DQZNKKrGWIpGrZuuOiWZotA6syd5BMD1SK+UOa
+	 ltCMtdTlr59WiBBDz54tw+7OJY2IiIck2O9EGHz2er5qnB3EEE5PSm+rEvJLx2s7sE3AP
+	 M0yCt6yFEZq8ySVHTCoqqcyzo6iEhnE+8Ueiv+N5oP5iIShF8D40iFd7FjBH9J8LUPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903422;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
-	b=qXPpXtMdoydIO5iGi0ZmuBSPD+BbbnF8Ib7cVnfzVh4r7wgF8WxK7+7BeyoYjwCMgMyz
-	 9NyrIcYyyn/ue8Ay2QqnY3shlvTioPgmosZVF5vwARolljPjXbRzoP+llzF6zYZYDjhCd
-	 A0XZD9zgeHDQSnxHT4IczyVKInAY6mh2Ot8VRac+tsLN3HLnNDnMxhErWMobQykRRPFWE
-	 UEpcmTCu6cEy2lO5YWgCMEwAulfnPZOwAZNvV6fxWVq05DQa+rZJ4GlIw7nlQf8mtqDvx
-	 k9DpW644zaplC27YxFtm+grv/eLJI9furbRYIVIarAaQzN/+9A+yWKSflIojEN010FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sfe3qR/VuqZrcIIv9wO+odL09LZ/kMf8Ax9jG0dLMMA=;
+	b=Yn0yVHAkucbteVyyh9g9u8DpmVNNxZuiAtuY6W8MOlEHL0SB1Cj0pa9FzXS8Wm6I75rr
+	 XQ2mh0gg04tKb5TFpbsOaAsW+t6K4/Sk524E1q0anBehWhYBU6WDRH9lP/pYILBvXvhSa
+	 XeIt7hfxGI2ElnQNwWiHn5fmiZxvzU2MnyixVxrQ1NX41ceuUHI6Nr+rNFLOGDFuh8TOd
+	 MDdLPy3ocj3kGPZARmrTuVBpESCyHoifDmd6LiLWk6dGfkqf/kTaay9SiIy2oz3VjEqtl
+	 vNvPICUmjweL0RvcOW+kLxcJypYUlrRoRnsSmpkAM2HWbJeJ2Kz91a0d0q+Fm2zTK6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LndqIZ0w;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF28606A32D;
-	Thu, 10 Dec 2026 11:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF28606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94117606A31D
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 12:25:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94117606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ISHtMK9H
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 767434E4194C;
-	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1E1F2604ED;
-	Thu, 10 Dec 2026 11:50:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D838111ED1238;
-	Thu, 10 Dec 2026 12:49:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796903413; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ZprezNrZB3xSM8Lhf3o4bHD5KEMs11sEjDqTTats3Z8=;
-	b=ISHtMK9HjtSbtI2KSq3TpbOOMicr2I6iztPeMLHC53HELUq1E69uurQBYpLwTYRqC7G+P8
-	aWFU/k2enpOBZLZ9f/XcoxSgjyq1IWawHhk5i09c+IhVNp0Y2ffQLARny6u6utblx3lE+j
-	byRkeQiJhGC0rtKQt32r8hqa2Koaz4uYhCd5mL/H/kf+nuj6WvC2wOJediGjFWVJ2/zhCG
-	7U4SXhWa1D2RCAkwbiwSPm2m58im7JzV9szamP9BaOZHnSKU+il9dVC19fAcEStkHBFoLI
-	ArgoE6tmuOl7V7cbO45WEBzkGgIL3gIb8GQHcNZr05VbqCUnbRFgE9ZAwqundg==
-Date: Thu, 10 Dec 2026 12:49:57 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: Abdurrahman Hussain <abdurrahman@nexthop.ai>, Richard Cheng
- <icheng@nvidia.com>, Andrew Lunn <andrew@lunn.ch>, Rob Herring
- <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
- <johan@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rhodes
- <david.rhodes@cirrus.com>, Richard Fitzgerald <rf@opensource.cirrus.com>,
- Charles Keepax <ckeepax@opensource.cirrus.com>, Linus Walleij
- <linusw@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Daniel Scally <djrscally@gmail.com>, Heikki Krogerus
- <heikki.krogerus@linux.intel.com>, Sakari Ailus
- <sakari.ailus@linux.intel.com>, Bartosz Golaszewski <brgl@kernel.org>, Len
- Brown <lenb@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Jonathan
- Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, Alison
- Schofield <alison.schofield@intel.com>, Vishal Verma
- <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, Ira Weiny
- <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Herve Codina
- <herve.codina@bootlin.com>, Lizhi Hou <lizhi.hou@amd.com>
-Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-sound@vger.kernel.org,
- patches@opensource.cirrus.com, linux-gpio@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-cxl@vger.kernel.org, Allan Nielsen
- <allan.nielsen@microchip.com>, Horatiu Vultur
- <horatiu.vultur@microchip.com>, Daniel Machon
- <daniel.machon@microchip.com>, Steen Hegelund
- <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v14 00/10] lan966x pci device: Add support for SFPs, PCI
- part
-Message-ID: <20261210124918.3f8dd31d@bootlin.com>
-In-Reply-To: <20261125092240.43499f8f@bootlin.com>
-References: <20261103155540.365294-1-herve.codina@bootlin.com>
-	<20261125092240.43499f8f@bootlin.com>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LndqIZ0w
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4d07494b0so9618777b3.0
+        for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 04:25:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796905544; x=1797510344; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sfe3qR/VuqZrcIIv9wO+odL09LZ/kMf8Ax9jG0dLMMA=;
+        b=LndqIZ0wo2C6Jorj46xUB9qZ+8JJaP9VTNzIvMxXOwdgQtsbJY40XandHIRaPGBzRK
+         GQr2p5BYvQ+FcFcWL0AlzsO7zET6+rZj91G8zObqvNDwPHwyhRQTZWu4HqCbfTmXXDAe
+         ix6JQnK/2M5egGd3x37i9zhmZeBAJX/FAFW3i5kJVPI0zSQ/uUBCORw5zS9iw/eeAq+0
+         8uEToGY2NsbB2eaf7GOpxdVpkepOhfXmyw8bza/EHqCkGzr1Z6Nsdxa4LFRJZwvxUOqy
+         2VPjUjP6IlN+n9I4dEMkZtItjV0broOxxDP6xkzXEo5xaEKbo2piAOOIdNY8KJrUiH3W
+         rMzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796905544; x=1797510344;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sfe3qR/VuqZrcIIv9wO+odL09LZ/kMf8Ax9jG0dLMMA=;
+        b=qJXxRGCFVYNJwWRIIWkus/9MCTIla+8N8E0NMQ4ehshaAVieHWJwjk84Cx9AsUEAXg
+         7v7D0C1vQgTMK5WdXSBTcrOt8AgX64QVTh0mD0w2IPtXQEYL+rJg+tEUlpfYWgvkI6ei
+         3YW896G/5ISi9tH7W4b/SrWRu2wYXkG4F2MUwiNTRD4VKzNXE9HjsRL1Vp+yvKIOwSMS
+         9onEjraeZpl4KO9b64Qm2rhBOL1zye8a22vyG8nYNj6I+OO+lqvJK4iQgz6pu95wzZZN
+         H/6PjA3RIE3fmbRlZXscrOs9hDkf/kRbuv1euhOvtXQPXy/5Soi4tJe+HqwURceEyIWe
+         l6lw==
+X-Forwarded-Encrypted: i=1; AL+hErFg+Tn9aVZ/Vtt+84mb/7tRqbV7qjCSqYVcod5NpI75DnlHxIi0sCdc/Zp3GMu9GolFjyc2Snhdx4M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HqVopRiKJfHnPMFUdGcTpyvHDuE75uoysv+JGZwV7vVP87z+Z
+	SAQK3O/rJWtHuJNuPEgfLlkV5RDqmmhl6EyrH735dSyhwz87kgT/I6gQ
+X-Gm-Gg: AZFdTZf48u5xX1zk/Qz76nOqax7R08gGR29tlF+Ljsx7hpIi4GUBqQlUbCg0SzgjARm
+	wBQO46DKRmXNjcc6v54HK08geHhThHhsNDh4kU+bEyiCwHSJzwLHBuqHOtq1VbfrXuSnNdIw4P7
+	K5p4rjMCWIgtPcs+mp49nhzPdxFz5b+oOKzOIWN+hYCGJEOPLVFOmp0bxDiQTpUQMjPQhQ/jCKc
+	jXvgJo3j7WaQ+n00TKf3+LwFbZspk9D8ZAWYLWxzLQiba/lUnG8Kb8yzsqrkt2Kulj+MwXCYkFD
+	tDQMS9i5VkFrz0h9WG5SNou5mTX30x5wWt+zbLlvmEehhyum2sONNXBIp9SIXKsH7OIhf0kmZIK
+	TtpGqjnpzox8ugU5zdIJA4/GWP69ezozlS+lctw7Qdzxo90UW8uCTwNsik/tIe1m7mTlFnkbVYb
+	a6kgMGLJc5/ldcgQlrzv2bFmcqARL0b8DAFTo640QBDJ5CWEzSTGR4ABFL6/mhttnL414pcL4ar
+	3k6NVSpCAlHdCy9LMPXgjpxGGjfFW3MipRXdR1Rx5apQQBQgYb+oy1Va9CxuMaeH8QdDZd8ZvG8
+	psi7aRbhGmSZFfVBcZqOWGm3s64IWhTrdFHvpZKHF5BXsUh0p9H/cWfB/nLO1G6JCiMBHfsYRbc
+	jav1fHqBvfeTr5XFIwG7CMWLOn1sPHAFhqCQY1994wZ9LlhAyl/tqzfUXWrw5yxTF+/lto8DcCN
+	sagRUCVIskmcSGpJ8wQguuPRJmNk9kY6oGzRvHVu4a
+X-Received: by 2002:a05:690c:2612:b0:8b5:4dbe:283b with SMTP id 00721157ae682-8b748572300mr11198527b3.4.1796905544486;
+        Thu, 10 Dec 2026 04:25:44 -0800 (PST)
+Received: from mando.xantu-atlas.ts.net ([2600:1006:b06e:3429:3008:2ff2:3872:bb61])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ceb7esm23312857b3.33.2026.12.10.04.25.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 04:25:43 -0800 (PST)
+From: Jorge Barnaby <jorge.barnaby@gmail.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>,
+	Daniel Stodden <dns@arista.com>,
+	Krzysztof Wilczynski <kwilczynski@kernel.org>,
+	Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/1] PCI/ASPM: release a bridge's link state when the bridge is removed
+Date: Wed,  9 Dec 2026 23:31:09 -0500
+Message-ID: <20261210122521.17130-1-jorge.barnaby@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -99,222 +103,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Bjorn, Maintainers,
+Hi,
 
-Still no feedback received on this series.
+A pcie_link_state can be left on the global link_list after the bus it
+describes is gone.  pcie_aspm_exit_link_state() releases it only if the
+device being removed matches link->downstream, so a link state that is not
+released by that path survives the destruction of its bridge.  The next
+teardown under the same root calls pcie_update_aspm_capable(), which walks
+every link under the root and dereferences link->pdev->subordinate -- NULL
+by then, because pci_remove_bus_device() clears it before calling
+pci_destroy_dev():
 
-If there is anything blocking please let me know in order to move forward.
+  BUG: kernel NULL pointer dereference, address: 0000000000000028
+  #PF: supervisor read access in kernel mode
+  CPU: 0 PID: 132 Comm: irq/46-pciehp
+  RIP: 0010:pcie_update_aspm_capable+0xae/0x120
+  Call Trace:
+   pcie_aspm_exit_link_state+0xfd/0x150
+   pci_remove_bus_device+0x112/0x170
+   pciehp_unconfigure_device+0x1a7/0x210
+   pciehp_disable_slot+0x66/0x100
+   pciehp_handle_presence_or_link_change+0x73/0x380
+   pciehp_ist+0x1bd/0x1d0
 
-Best regards,
-Hervé
+  mov 0x0(%rbp),%rax     ; link
+  mov 0x18(%rax),%r13    ; link->pdev->subordinate == NULL
+  mov 0x28(%r13),%rbx    ; &subordinate->devices  -> CR2 = 0x28
 
+The patch reaps a bridge's own link state in pci_remove_bus_device(),
+after its children are gone and while the bridge itself is still valid.
+That enforces "no link state outlives its pdev" regardless of *how* the
+link state was left behind, and logs when it has to step in.
 
-On Wed, 25 Nov 2026 09:22:40 +0100
-Herve Codina <herve.codina@bootlin.com> wrote:
+I deliberately did not try to tighten the free rule instead: I cannot yet
+name the path that leaves the link state behind.  Candidates I can see are
+pci_function_0() having returned NULL at allocation when the bus was
+scanned from a slot other than 0 (then no device can ever match
+link->downstream), and a re-scan replacing the pci_dev that
+link->downstream caches (pci_scan_slot() reuses existing devices, so this
+needs a removal first -- it may be circular, but I have not disproven
+it).  If reviewers would rather see that root cause fixed directly, or the
+larger lifetime change (freeing the link state with its pci_dev, as
+suggested in the August 2024 ASPM sysfs UAF thread), I am happy to
+rework this.
 
-> Hi Bjorn, Maintainers,
-> 
-> Just a gentle ping on this series, as it has been three weeks since it was
-> posted and hasn't received any feedback yet.
-> 
-> Please let me know if any changes or clarifications are needed from my side,
-> or if it looks good to be applied.
-> 
-> Best regards,
-> Hervé
-> 
-> 
-> On Tue,  3 Nov 2026 16:55:06 +0100
-> Herve Codina <herve.codina@bootlin.com> wrote:
-> 
-> > Hi,
-> > 
-> > Previously, I sent a big picture series adding support for SFP ports
-> > available on the LAN966x PCI device [0].
-> > 
-> > In this series patches touch several parts and sub-system in the kernel.
-> > Reviews have be done and it makes sense to split the series and send
-> > parts separately.
-> > 
-> > This current series is the extraction of patches related to issues in
-> > the PCI subsystem. It has to be seen as a continuation of the big
-> > picture series but related to this specific core part.
-> > 
-> > Patches 1 to 6 introduce and use fw_devlink_set_device() in already
-> > existing code. No functional change but the introduction of the
-> > fw_devlink_set_device() wrapper.
-> > 
-> > Patch 7 avoids a dangling pointer.
-> > 
-> > Patches 8 and 9 fix fw_devlink issues specific to PCI and the
-> > device-tree nodes created during enumeration.
-> > 
-> > Patch 10 avoids the usage of np->data and adds guards to prevent
-> > incorrect nodes removal.
-> > 
-> > [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> > 
-> > Best regards,
-> > Hervé
-> > 
-> > Changes:
-> > 
-> > v13 -> v14
-> >   v13: https://lore.kernel.org/all/20261012142826.159178-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.4-rc1
-> > 
-> >   - Patches 1, 2, 6, 8, 9
-> >     Add 'Tested-by: Abdurrahman Hussain'
-> > 
-> >   - Patch 10:
-> >     Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Other patches:
-> >     No changes
-> > 
-> > v12 -> v13
-> >   v12: https://lore.kernel.org/all/20261001142815.277550-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 9
-> >     No changes
-> > 
-> >   - Patch 10
-> >     Split a test condition into two distinct checks as suggested by
-> >     Andy. No functional change but readability improvement. Split done
-> >     in both of_pci_remove_node() and of_pci_remove_host_bridge_node().
-> > 
-> > v11 -> v12
-> >   v11: https://lore.kernel.org/all/20260909080114.591938-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 7
-> >     Add 'Reviewed-by: Bartosz Golaszewski'
-> > 
-> >   - Patches 8 and 9
-> >     No changes
-> > 
-> >   - Patch 10
-> >     Add a NULL check for the retrieved OF node in removal functions to
-> >     avoid any NULL pointer dereferences.
-> >     Robustify the guard setting cset to NULL after freeing it.
-> >     Those issues have been reported by Shashiko:
-> >     https://lore.kernel.org/all/20260909081755.444E91F00A3A@smtp.kernel.org/
-> > 
-> > v10 -> v11
-> >   v10: https://lore.kernel.org/all/20260717145147.823749-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.3-rc1
-> > 
-> >   - Patches 1 to 5
-> >     Add 'Reviewed-by: Richard Cheng'
-> > 
-> >   - Patches 6, 7 and 8
-> >     Add 'Reviewed-by: Richard Cheng'
-> >     Add 'Acked-by: Manivannan Sadhasivam'
-> > 
-> >   - Patch 9
-> >     Add 'Reviewed-by: Richard Cheng'
-> > 
-> >   - Patch 10
-> >     Rework removing np->data usage in the PCI devicetree node creation
-> >     and removal.
-> > 
-> > v9 -> v10
-> >   v9: https://lore.kernel.org/all/20260708100302.517792-1-herve.codina@bootlin.com/
-> > 
-> >   - Patches 1 to 6
-> >     No changes
-> > 
-> >   - Patch 7
-> >     Clear fwnode->dev also on error path.
-> > 
-> >   - Patch 8
-> >     Clear fwnode->dev also on error path.
-> > 
-> >   - Patch 9
-> >     No changes
-> > 
-> >   - Patch 10 (New patch in v10)
-> >     Guard against node removal with incorrect np->data.
-> > 
-> > v8 -> v9
-> >   v8: https://lore.kernel.org/all/20260630102804.413563-1-herve.codina@bootlin.com/
-> > 
-> >   - Patch 7 (new patch in v9)
-> >     Clear fwnode->dev during root bridge node removal (avoid a dangling
-> >     pointer).
-> > 
-> >   - Patch 8 (patch 7 in v8)
-> >     Clear fwnode->dev during PCI device node removal.
-> > 
-> > v7 -> v8
-> >   v7: https://lore.kernel.org/all/20260511155930.34604-1-herve.codina@bootlin.com/
-> > 
-> >   Rebase on top of v7.2-rc1
-> > 
-> >   - patches 4 and 5
-> >     Add 'Reviewed-by: Andy Shevchenko'
-> > 
-> >   - Other Patches
-> >     No other changes
-> > 
-> > v6 -> v7
-> > 
-> >   Rebase on top of v7.1-rc1
-> > 
-> >   - Patch 1
-> >      Add Cc stable. Needed for patches 11 and 12
-> > 
-> >   - Patches 2 to 5
-> >     No changes
-> > 
-> >   - Patch 6
-> >      Add Cc stable. Needed for patch 13
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Patch 7
-> >      Fix a typo in commit log
-> >      Add Fixes tag + Cc stable
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > 
-> >   - Patch 8
-> >      Add Fixes tag + Cc stable
-> >      Add 'Acked-by: Bjorn Helgaas'
-> > Older iterations:
-> >   Patches 6 to 13 in the big picture series
-> >   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
-> > 
-> > Herve Codina (10):
-> >   driver core: fw_devlink: Introduce fw_devlink_set_device()
-> >   drivers: core: Use fw_devlink_set_device()
-> >   pinctrl: cs42l43: Use fw_devlink_set_device()
-> >   cxl/test: Use device_set_node()
-> >   cxl/test: Use fw_devlink_set_device()
-> >   PCI: of: Use fw_devlink_set_device()
-> >   PCI: of: Clear fwnode->dev during root bridge node removal and error
-> >     path
-> >   PCI: of: Set fwnode device of newly created PCI device nodes
-> >   PCI: of: Remove fwnode_dev_initialized() call for a PCI root bridge
-> >     node
-> >   PCI: of: Avoid np->data usage for the node changeset
-> > 
-> >  drivers/base/core.c                      |  4 +-
-> >  drivers/pci/of.c                         | 52 ++++++++++++++++--------
-> >  drivers/pinctrl/cirrus/pinctrl-cs42l43.c |  2 +-
-> >  include/linux/fwnode.h                   |  6 +++
-> >  include/linux/pci.h                      | 11 +++++
-> >  tools/testing/cxl/test/cxl.c             |  4 +-
-> >  6 files changed, 58 insertions(+), 21 deletions(-)
-> >   
-> 
-> 
-> 
+Observed on a MacPro6,1 (2013) with an Apple Thunderbolt Display.
+Hibernate (S4) is the only sleep state on that machine, and the display's
+bridge tree is torn down and re-added on every resume.  I have not been
+able to reproduce it on demand, the trace above is the one cleanup that
+was captured in full (kernel 7.2.15, the crash site is unchanged in
+mainline).
+
+The patch compiles with x86_64 defconfig both with and without
+CONFIG_PCIEASPM (drivers/pci/ builds clean) and checkpatch reports no
+errors.  Its one checkpatch warning is the missing Fixes: tag: the leak
+predates the current free rule, so I did not want to name a commit.
+Testing on hardware with an MFD switch upstream port (the PEX8717 case
+from cbf937dcadfd) or another Thunderbolt topology would be very welcome;
+the new "ASPM: freeing leftover link state" message in dmesg reports the
+bridge if it happens.
+
+Regards,
+Jorge
+
+Jorge Barnaby (1):
+  PCI/ASPM: Release a bridge's link state when the bridge is removed
+
+ drivers/pci/pci.h       |  2 ++
+ drivers/pci/pcie/aspm.c | 44 +++++++++++++++++++++++++++++++++++++++++
+ drivers/pci/remove.c    |  1 +
+ 3 files changed, 47 insertions(+)
 
 
-
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
 -- 
-Hervé Codina, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.56.1
+
