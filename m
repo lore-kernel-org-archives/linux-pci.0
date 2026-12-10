@@ -1,98 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914673;
-	b=1HLmfX7k+Qeua9n5tqEHthLwr+82+sbyAVBrAFGLEDsN2XlhKHZKxH2z8uEIvY4nM363
-	 M410QlViuzUehYDfrUhnnkxFK1z0dOjbR1kF60xmxHkveaxEa6v84MIXgJ+jkr254JDSv
-	 yFtKGUs4CjyCofhiFNp6J4K5vPwyOifCLiDlOHcJi4s5B6cjOsSL5ydwyNPJXSVwmOYkm
-	 E6NaxU5MTwtqSqgxfITUMdRUT82kTJ2TKmi6SlTqIpZowFOGCp2bDHniVfKDkPSSmghPQ
-	 S2AFCwVfwt+FxoMFCF/Ay6nWY+Nrxe49CeVN2qiwFpozV6f9rd/6velgKD9QCMPfeJA==
+	t=1796914700;
+	b=cZVFHfMrFnTxUmxYFgHBVBBU+GdS5GCIu4E33NJqYfxNsVBhVrqGkD1Ga25Tq14oraMS
+	 2mklplLTkVoY1cg2I3m230BHFL3NKJH03C+mkHTAaPHxZrfPmH1hvdxf5kX+nh8OXYqn+
+	 4EuXm9Y4MNsV3JkPJg4YN8a0dLccE6eB8bxPqrd8KntcZKe23TMAL3Ns5dtS8B24K3uAk
+	 TDTJA8lPJdlsWb5TNBkfJYMFJWrqO9DXM/yS19t7o3T3hJvkR9ncBpXxcEiq7tYFvuG0u
+	 J5/qfJG9K2m+6fIHcmrLvB22p4EcoXeQymXRrbtOv7G0ARzIyin6IQCVm+CxbNcTNqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914673;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Hu1mmsS/Xzl/iUcZuq+Mx8iUsg9/C/vrg9i5x317FXc=;
-	b=eDIGMIVfCBsxNRFPG9H8ZR7ZWASZA90SV9OtxxxDfPRUoQIkrVm705qNp+7XBRirYpm4
-	 V7itUt/ATg3YWqsO9YayFAxuZTYQNZCaUjTxCFym7UwWlZepjdCrxllpXWzc/K4RM+TWQ
-	 bN7XtgtcZDXEbm+3VM3uJqNSoRVSzH2/2cbB6qdSRcudwfzJVLzGBlbBAri5Mz1sB9ng1
-	 TJDn/cyEMnwz/eDuG9otwS2jPW5dA/ZBpEF/yKU75UhDLK1tKzgNfg+vysptQwILCh2Cu
-	 CFp1xlwy4vcYe+zRB+bBQ2Q+qQ49w0BFyHpZ4Ew95XWgU1fTfhDOsFjKaUzorkCkUrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914700;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wis8kvuML9RgJmq1rMiokRZp38/ILTSGZy9WnVH+aZ4=;
+	b=gz4NwUR/phkuNAqCcPKFuI+9WmogmEhLxrVkQQFXyScBCl5UAuQszPlmlaD5B1dFvkdR
+	 icp2WNIUtJPmxjqXMcv39qcdXJlMZwOPHF8MrfiO7XPdWu0lQD7gwC8SbPhEj12NhYHwO
+	 fSOMj7wL/zq2enY5a7EesTSJNjLTC4fBy4LVtptj8d4FeXkBq7JzZPOmKko2kiNYUe52C
+	 JvQPHq0kK5DFWHJuljqYBivOU0r923DWOtl6AIPC5xOjOh9BJZYDhBpBws0+qGtZe7F0D
+	 AgTBIDf412QMKtDHFFS9eIm/j1lmNFCiYaWBZbGhJQx20XaWVKiyvgNDtycn0LV4zLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rl7yGBjF;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwE+BdYP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93753606A31A
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 14:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93753606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5516F606A686;
+	Thu, 10 Dec 2026 14:58:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rl7yGBjF
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94961d90b79so212952485a.3
-        for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 06:57:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914671; x=1797519471; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hu1mmsS/Xzl/iUcZuq+Mx8iUsg9/C/vrg9i5x317FXc=;
-        b=rl7yGBjFBS778ostbXkr0R7E/Wo7vVEfcmvuiRmHeBw8C1tP6q2wF8xV5jgc1MpIwu
-         0HffUNFCoNwqROiNoFX3GjewhNEqiy+HiTRfhKY/5MJsk9mMTjNpMpFo/+7hk4PiKfYE
-         cfpjfhwUoM9TPdmSWlMnB9pVl4IIeWS8IdInhf02jvGZVyPFZipMjmSsi20UPmE/7JVG
-         vkWq5HwM9S9LbgWflGyN66AZMCWTKjB1o8ImIHOhJEzoiECN0LQzW8O5gDbNZlHM7+xn
-         ik2OXaEtxkaZG6DG2tICky0cV6aXFhwCNpYTYsZgoreSzI7DB8ejTXRUKeDTSmrVkphj
-         L1Eg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914671; x=1797519471;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Hu1mmsS/Xzl/iUcZuq+Mx8iUsg9/C/vrg9i5x317FXc=;
-        b=zX4V9IZ+NMl7x1TocQ2D7xBUmI7PIv/fFCmdQjacNAThIOLXdhpvFt4wX2w9GV0yoX
-         6yQfNKHeiPqX8nkzCS2SpJK9b9qPPkU4yDLPP34wgEEhRFTU8BrzDvUU3Hs9DV/iE7bt
-         9hjq0ZDe5U7OMh+lWf3B4DKaeoxbmP5LyS/r1mnIqWd6Le8j1qvZih4ULv4+QmRxw2je
-         sTbwD1bRjFz69FjMCNJGugPYBNewI4wie9BvGuP5xef0Tqjm40+vfcKW62+PaRXpb4zX
-         veR6AEaSzn+E+XxswyYyedT3dKXyMbUDhhbtf/k21lx8T/xAxaAbTcaJGKhLIMsYG+Er
-         FHYQ==
-X-Forwarded-Encrypted: i=1; AL+hErHxuencJ9qtm1j6g167UL25zJluskTHs7hhP73qQ3D8Fjg2hqeG/4aeXG4eKeW5PNMu1iWIV+eNVxM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rwvCiql5VFuiBmqjYoYhzsBtc6Wi53TLlVp82Yi2dkChoYwEg
-	nF/q4ygGCg2jBLLw3G5o2+85ZbpHamunwTIWZOk5vfxs0ovAX9W6Pxz+
-X-Gm-Gg: AZFdTZfaZRcbTVqEbncKFc/2TDZz8MJX9U7spsIIpqrYbuJwf9TDqC5nKc6hHijooqd
-	oKsHAyHN0fteGeO5zMMYGnY6V5BPwvWNy7BFZoJhoFtlNiaRR3GXJPiwrb8UlRbcHpFkRrRbtk4
-	rFZY9P5S0Ogcrfo3UFoo2YNpgjFJ1Kqk3KXWQ7ZlbFeG77bT80IIRRiqjUSjckQ6hTXvmPlQ6Fe
-	Bfo9o9Ohn/yxW4sNbw+emt69oQvq7Hd5tFMKJh7K5CfPBGSnkiVho3utmEaTQXF7dARKNjpfEbN
-	GC8S50sU83Tby1V96/hiCyZezFHUUT357opFxigy8RB+N6IV9LHDBMY/tzghWDM6rOaCoQIJUXM
-	28GT1U1pIZrKifrBQtyKw6WVXrs3SxJhO5UKRLfGHjNQYzBKnSOyiRelOlRE8Q1vI+46fp2krMe
-	tojLumc/oFpEH4xsJ34lyegQW+60LD6qtfNFDZocGw8RV2neJbWTPurzQJ7Biy7GoVcQdETUhjs
-	ahXx3hFjCzrKHNJxJRRgvob1WjW/dIIAXzUeqG7ezbCnubNarfLPdgVgwoO9X1fHL/lwwdOUSZ8
-	8kHA0+VbRYff9RnS/tyg6wVui2azANOocWgnMWwnZ+BeDXNn3hrsTOwe4CyYjY9d34A8f1RBrKB
-	rPtHzz4QG9INFccyuHzDz5ETErfrpslsCLA0HOBcIXkXfke+9+lmuI66jLNW7Gca3ETkasab9Ad
-	m6wQ4oOA==
-X-Received: by 2002:a05:620a:690d:b0:945:f099:8776 with SMTP id af79cd13be357-94ad3111d64mr519522585a.4.1796914671480;
-        Thu, 10 Dec 2026 06:57:51 -0800 (PST)
-Received: from zeppelin-x.sky.internal (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3189686sm43151876d6.37.2026.12.10.06.57.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:57:50 -0800 (PST)
-From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	kwilczynski@kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rob Herring <robh@kernel.org>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] PCI: dwc: Skip the empty CFG1 window for a two-bus ECAM range
-Date: Thu, 10 Dec 2026 09:57:48 -0500
-Message-ID: <20261210145748.321976-1-felipe.infante.de.castro@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwE+BdYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B7A31F00A20;
+	Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914700;
+	bh=Wis8kvuML9RgJmq1rMiokRZp38/ILTSGZy9WnVH+aZ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OwE+BdYPFHFGuysXQqAk+4j29BZwZMM6Q2soIVxG//1Bl8EI9Y9Cij8aaWLqPpUyr
+	 IyNTpB8HxZz8NxwLXFnf8tPXUb05ECioIxut8e0Lzkbbjzjeq77il3VlBF7E6u7z9p
+	 frVQ8HuynW40zUO2EfN/hOK40XImPhELmVVEIQNfwj3hMx8D9ym29qDL2JAecSkfsy
+	 uXS+jwKff9tY8MBEhPqyYKtt3cG85S2tJ4in5u3X8U3Mr9iyzeLfyVnmIw6F+9aU2x
+	 1YYdWy0qW06G2InuDJVd08TpsuhUGl1emeCowg6iSHjp3EEp3dXsTW2OPV9c9x62rC
+	 xEtIBnqiK+o9A==
+Date: Thu, 10 Dec 2026 15:58:14 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
+ unmasking it
+Message-ID: <axq-Bmjwd61Qsbfw@ryzen>
+References: <20261123121217.1107902-2-cassel@kernel.org>
+ <20261209172221.GA1661827@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -102,65 +68,32 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209172221.GA1661827@bhelgaas>
 
-With the iATU-based ECAM mechanism and a host bus resource of [bus 00-01]
-(bus-range = <0 1> in a device tree), dw_pcie_config_ecam_iatu() programs
-the CFG0 window for bus 1 and then requests a CFG1 window of zero bytes:
+Hello Bjorn,
 
-  atu.size = (SZ_1M * bus_range_max) - SZ_2M;
+On Wed, Dec 09, 2026 at 11:22:21AM -0600, Bjorn Helgaas wrote:
+> On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
 
-dw_pcie_prog_outbound_atu() rejects a zero-size window with -EINVAL, the
-error propagates through dw_pcie_host_init() and the host bridge is never
-registered.
+(snip)
 
-resource_size() counts both ends of the range, so [bus 00-01] holds two
-buses. Bus 0 uses the DBI registers and bus 1 uses the CFG0 window. A
-CFG1 window is needed only from bus 2 on, that is for three buses or
-more. The early return tests "bus_range_max < 2", which lets the two-bus
-case through.
+> Applied to pci/for-linus for v7.4, thank you!
+> 
+> b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
+> much testing of this platform.
 
-Return early for two buses as well.
+The problem was reported:
+https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
 
-Tested by replaying dw_pcie_config_ecam_iatu() and
-dw_pcie_prog_outbound_atu() in user space against memory-backed
-registers, for every bus count from 2 to 256 at two ECAM bases. Without
-the change the two-bus case fails with -EINVAL; with it all 510 cases
-pass and the CFG1 window for three or more buses is unchanged. Not
-tested on hardware with a two-bus range.
+on a Quartz64 Model B, which uses the RK3566 SoC with a PCIe 2.0 x1 PHY.
 
-Fixes: f6fd357f7afb ("PCI: dwc: Prepare the driver for enabling ECAM mechanism using iATU 'CFG Shift Feature'")
-Signed-off-by: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
----
+This is different from e.g. the popular ROCK 5B board which uses the
+RK3588 SoC with a PCIe 3.0 x4 PHY.
 
-Notes:
-    Changes in v3:
-    - Sent inline with git send-email; v1 and v2 went out as attachments
-      (Mani).
-    - Dropped the Assisted-by tags (Mani).
-    - Rebased on next-20261209. No change to the code.
-    
-    Changes in v2:
-    - Resent with an empty mail body. No change to the patch.
+For some reason, the problem was only seen on the Quartz64 Model B.
 
- drivers/pci/controller/dwc/pcie-designware-host.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index 4983cb458..fc407a828 100644
---- a/drivers/pci/controller/dwc/pcie-designware-host.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -462,7 +462,7 @@ static int dw_pcie_config_ecam_iatu(struct dw_pcie_rp *pp)
- 
- 	bus_range_max = resource_size(bus->res);
- 
--	if (bus_range_max < 2)
-+	if (bus_range_max <= 2)
- 		return 0;
- 
- 	/* Configure remaining buses in type 1 iATU configuration */
-
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
--- 
-2.56.1
-
+Kind regards,
+Niklas
