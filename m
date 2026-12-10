@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944994;
-	b=Fv+3LU5iXPlRKR01UfTTZtnd3TsXUkOhePhnZITbAVaB+RAjBq1PQvdpzG041/fhMFEI
-	 33DmkpRQxRwpzm7ub/6i5awq5Fnp3N5RfJfBI/7zfwrWIZSFp8jzAqZC02MCVc+Hj22pr
-	 7EwBAkpGpuMWObfDBEcfLHEawgFAEdoTuj3roiX4tJGRzyWx9qdbHhJ7jEXZFS53cW0oz
-	 6TBe3bLuTHD7O6Ml4Ok0+lufxFMfr78rjfJ6+vnjHZjs+eWk14735xcKAswxFNwuAfC7z
-	 vKI0lXL/gPcqgPr6LtAGgwPEPuLGDD/ahjBDNegPD1nR5+gsjAqHkygnW3T+MJ0ocww==
+	t=1796944990;
+	b=OiY0ePoiRBc8ezYGSEN3kQi0JqEQMJ+T7pmuAqF/A1h9BfbRQYDK2jkM20rcqptB2h/M
+	 IjJ5bIc4zNqXg6GqZ689ATI9/SHKirso4cfCvkJ1Cmnca4sxCd9/37LXpg+MK/G91hjFM
+	 7+kOeiSYGwnaNDaoiPlloRS10DtiwxgriEz2vKZOjHZ/srJHf4WonvM88Av8OAiXgKj+b
+	 DCivHAF8zWjIwoOqMFAZBrfEKYM1iey2xtOYPT7/f4USui+urGQIjf/bu8XF7HuFyqpte
+	 KVwmk6WYCC/tyeMPQuPPltz3U4CMVWMMXjVpPv13hZ9G85j8NCKC8DETp2kmkJvtARw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=v1jhfOHsuJd6fs9UqHpZncdXc96DujAgyPU2DOlCWVQ=;
-	b=n04bTrcSsUICHl+veHCsUlUBXL52hWZ+gSmnngJIfWH5ySTOPY9hLI7tKWF0KD/vW11n
-	 mfO2kip/scl0NynRdCkA3Ou3N/HKbsCCY76YoXJvvqgvTp63z+/kWqsvbw8dSyapDobMG
-	 HnYcPrtEV1k33Q7186esPkm0//E5lCfWrt+Nc03gSt4IRgI2YGRvm7JHTT56JbKKuBH00
-	 WH1X/HSnxs7TgcmuX5pclT9TrURURKSZZrXnGExU/IyqTRx+aAbM3abBxqAdbRVQz22SN
-	 rTWGx1TJDOW2s9bsyH9iXCDu3ZzH/fXHGASl7upAuZeK8ku2NPrAol0Z7CIwveMZR5Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=G0nFuR+qjCHCNorgHyacRjwCDF/HQw4GgLu0up1/hnY=;
+	b=d4dymfqec9gcJ6kzhLxXs3PiS0Bg8sMOe9fheRMDUT0vbDnqBumBwXKntIHbXfj6PQPt
+	 eJTuxxmh+PEJIkCcDuvk21bgv22hC+W1gx6Oco7TUgKlnEfw5i9j5n5D6bYQwBa/yL/Uf
+	 1RJZYMcCDL77kZt+4OEYVLTuE1UQvoskAL/Wr2+RWVKs0PrNGZk7yoxHw4ZsOBFqwIDUe
+	 Gzw6bWgjso1ZSN2oM+qqsLUPD7QJMoAL5Lv4lV/3aisvTqpgqt3XsfcH+JdU64sWISYo3
+	 fSt/DA0CYJpCGpuSeMQ8+CaDer6hFJzxCYR3Ka+km1/M+8dt4myfARADSv7Y1E3TyEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXlJNwb1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5yfpyUw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 600AD606A697;
-	Thu, 10 Dec 2026 23:23:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA66606A31A;
+	Thu, 10 Dec 2026 23:23:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXlJNwb1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B8601F00936;
-	Thu, 10 Dec 2026 23:23:13 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5yfpyUw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B861B1F00936;
+	Thu, 10 Dec 2026 23:23:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944994;
-	bh=v1jhfOHsuJd6fs9UqHpZncdXc96DujAgyPU2DOlCWVQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UXlJNwb1xr2/vnUFDinK6RRntmPJ3yIGmzwgeFjZUg9IZ2UkiNFT+9TEE5UGIinH2
-	 u0N/+Qlu8oHfrYuF4t2bYWUdA0lMaUMPvPvh+HuzjwMBkswYv2q3PbWRs8dBk3IBOe
-	 Wx+w9wImOKM+OMnNl6WhGZup0pSv+bu1bHuDirWcn7PDGIMqGImT671ZCCmOJ0VLp0
-	 eDYqVQDpLlLaNc54KU641TQJPJs8zblRgfummbxPKHxp8tGh9Yr7E6Q0ipBPgcyu30
-	 oGoYF3vt/zkmezK0PePWeYO8U6LcZTGPOiK1bt6U+ICm64B1lepE7S9s6kCOCqSGV/
-	 Z40PA4FNFHnRA==
+	s=k20260515; t=1796944990;
+	bh=G0nFuR+qjCHCNorgHyacRjwCDF/HQw4GgLu0up1/hnY=;
+	h=From:To:Cc:Subject:Date;
+	b=N5yfpyUwoUt2uAuIjZy+su/TnEeqFKbwlIqwUHXa/DTUV+YmPWM50k2tYcX7HXNdc
+	 J1hzeCT1gAuPg6XqVYy5+Zg1L3RP0f/S3PjIy3go7W7MEw9w537JK1VUNK8oRHfvpg
+	 OA/G03YoW/eEMxjp6bvgTd8iMX0BKx1YFU3wBcAr1BfNz/QabkwZvqknFsse9EiWO1
+	 DivM0XlBtmvlx1d6+6f0l7YZkqT/08Ze43hxh3ofNDnF+ell39QUO2ZLNpP4uCA/ZG
+	 3Y07NeQPmOtORSrM4KQTI1EWA++PaOuxDhYyHl/FYrRFUJbaIz0Cc8EKw2/FVLMEL5
+	 gVF51QqTbSSGA==
 From: Bjorn Helgaas <helgaas@kernel.org>
 To: linux-pci@vger.kernel.org
 Cc: Manivannan Sadhasivam <mani@kernel.org>,
@@ -49,12 +49,10 @@ Cc: Manivannan Sadhasivam <mani@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	linux-kernel@vger.kernel.org,
 	Bjorn Helgaas <bhelgaas@google.com>
-Subject: [PATCH v1 3/3] PCI/ASPM: Rename pcie_aspm_sanity_check() to pcie_allow_aspm()
-Date: Thu, 10 Dec 2026 17:22:56 -0600
-Message-ID: <20261210232256.2020426-4-bhelgaas@google.com>
+Subject: [PATCH v1 0/3] PCI: Replace whitelist/blacklist
+Date: Thu, 10 Dec 2026 17:22:53 -0600
+Message-ID: <20261210232256.2020426-1-bhelgaas@google.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210232256.2020426-1-bhelgaas@google.com>
-References: <20261210232256.2020426-1-bhelgaas@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -66,107 +64,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Rename pcie_aspm_sanity_check() to pcie_allow_aspm() for clarity (boolean
-and sense is reversed), and replace "blacklist" with "allow_aspm".
-No functional change intended.
+Rename whitelist -> allowlist, blacklist -> denylist.
 
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
----
- drivers/pci/pcie/aspm.c | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+Bjorn Helgaas (3):
+  PCI/P2PDMA: Rename whitelist -> allowlist, blacklist -> denylist
+  PCI: Rename whitelist -> allowlist, blacklist -> denylist
+  PCI/ASPM: Rename pcie_aspm_sanity_check() to pcie_allow_aspm()
 
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index b039b57f8466..e7988ab30932 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -375,7 +375,7 @@ static void pcie_set_clkpm(struct pcie_link_state *link, int enable)
- 	pcie_set_clkpm_nocheck(link, enable);
- }
- 
--static void pcie_clkpm_cap_init(struct pcie_link_state *link, int blacklist)
-+static void pcie_clkpm_cap_init(struct pcie_link_state *link, bool allow_aspm)
- {
- 	int capable = 1, enabled = 1;
- 	u32 reg32;
-@@ -398,7 +398,7 @@ static void pcie_clkpm_cap_init(struct pcie_link_state *link, int blacklist)
- 	link->clkpm_enabled = enabled;
- 	link->clkpm_default = enabled;
- 	link->clkpm_capable = capable;
--	link->clkpm_disable = blacklist ? 1 : 0;
-+	link->clkpm_disable = allow_aspm ? 0 : 1;
- }
- 
- /*
-@@ -931,14 +931,14 @@ static void pcie_aspm_override_default_link_state(struct pcie_link_state *link)
- 	}
- }
- 
--static void pcie_aspm_cap_init(struct pcie_link_state *link, int blacklist)
-+static void pcie_aspm_cap_init(struct pcie_link_state *link, bool allow_aspm)
- {
- 	struct pci_dev *child = link->downstream, *parent = link->pdev;
- 	struct pci_dev *fn;
- 	u16 parent_lnkctl, child_lnkctl;
- 	struct pci_bus *linkbus = parent->subordinate;
- 
--	if (blacklist) {
-+	if (!allow_aspm) {
- 		/* Set enabled/disable so that we will disable ASPM later */
- 		link->aspm_enabled = PCIE_LINK_STATE_ASPM_ALL;
- 		link->aspm_disable = PCIE_LINK_STATE_ASPM_ALL;
-@@ -1126,7 +1126,7 @@ static void free_link_state(struct pcie_link_state *link)
- 	kfree(link);
- }
- 
--static int pcie_aspm_sanity_check(struct pci_dev *pdev)
-+static bool pcie_allow_aspm(struct pci_dev *pdev)
- {
- 	struct pci_dev *child;
- 	u32 reg32;
-@@ -1137,7 +1137,7 @@ static int pcie_aspm_sanity_check(struct pci_dev *pdev)
- 	 */
- 	list_for_each_entry(child, &pdev->subordinate->devices, bus_list) {
- 		if (!pci_is_pcie(child))
--			return -EINVAL;
-+			return false;
- 
- 		/*
- 		 * If ASPM is disabled then we're not going to change
-@@ -1155,10 +1155,10 @@ static int pcie_aspm_sanity_check(struct pci_dev *pdev)
- 		pcie_capability_read_dword(child, PCI_EXP_DEVCAP, &reg32);
- 		if (!(reg32 & PCI_EXP_DEVCAP_RBER) && !aspm_force) {
- 			pci_info(child, "disabling ASPM on pre-1.1 PCIe device.  You can enable it with 'pcie_aspm=force'\n");
--			return -EINVAL;
-+			return false;
- 		}
- 	}
--	return 0;
-+	return true;
- }
- 
- static struct pcie_link_state *alloc_pcie_link_state(struct pci_dev *pdev)
-@@ -1218,7 +1218,7 @@ static void pcie_aspm_update_sysfs_visibility(struct pci_dev *pdev)
- void pcie_aspm_init_link_state(struct pci_dev *pdev)
- {
- 	struct pcie_link_state *link;
--	int blacklist = !!pcie_aspm_sanity_check(pdev);
-+	bool allow_aspm = pcie_allow_aspm(pdev);
- 
- 	if (!aspm_support_enabled)
- 		return;
-@@ -1252,10 +1252,10 @@ void pcie_aspm_init_link_state(struct pci_dev *pdev)
- 	 * upstream links also because capable state of them can be
- 	 * update through pcie_aspm_cap_init().
- 	 */
--	pcie_aspm_cap_init(link, blacklist);
-+	pcie_aspm_cap_init(link, allow_aspm);
- 
- 	/* Setup initial Clock PM state */
--	pcie_clkpm_cap_init(link, blacklist);
-+	pcie_clkpm_cap_init(link, allow_aspm);
- 
- 	/*
- 	 * At this stage drivers haven't had an opportunity to change the
+ drivers/pci/controller/vmd.c |  2 +-
+ drivers/pci/p2pdma.c         | 50 ++++++++++++++++++------------------
+ drivers/pci/pci-pf-stub.c    | 10 ++++----
+ drivers/pci/pci.c            |  4 +--
+ drivers/pci/pcie/aspm.c      | 22 ++++++++--------
+ drivers/pci/vpd.c            | 30 +++++++++++-----------
+ 6 files changed, 59 insertions(+), 59 deletions(-)
+
+
+base-commit: ddf4e7a4d89b7fcc23fd2dc59131799bc614b4a9
 -- 
 2.53.0
 
