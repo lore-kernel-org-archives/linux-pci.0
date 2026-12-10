@@ -1,32 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892091;
-	b=AdBPOVdPYDuCJsAa6KVo+FeVmdCq8cYrn+3KEJ02/jIn9qQtNMVsV4yLsTZXogS2fHi7
-	 wX4mtaPMNqrLuzxofHXszz9P5hySErzV8o5MQIl5XrR27QtNr3tQeM1lPXAMUMIsxGFyI
-	 0SdAeuEq1g3XCfX/xv/lydfubT2+H7wSjCJzlaFilmaX8YQY3OR+Bx6O0muypC9pEa80w
-	 oGnhtsy2JIG6Q9hAhewBIy1rgYgVkoxaqEGLoOUjpQ2KiMqF6wx+hy/MGtvzmXHmx/SBe
-	 fAFri9m2Rzo9lTDahfriMUY9ZtjnKAad1fAU+HB+F1jgQ1vcFkcwbuRj+LYe/aAwPrw==
+	t=1796893059;
+	b=Z39eJQApNRxQBSMMQhweitQWvUYNJP56DJRQhbg90NnwvP57c7I2PXuEy17qhW2QnqhV
+	 D43omQh0hhPDjXotf9Spzc3u3U+xlZ0c0CFMZKq1UyE/sjt7/koEGqBTSPWiNA0RocgcV
+	 vsCjJQpkA+fZl5va9dP/fJsj/BSCN0VPo+icmLM4bbkmh5hbOGeSrPCihFnH2Eh4pJuzN
+	 s/LzUZrQlxgQbSCQ5xDftlI0LEFdL+Jhz/DWClcu2oGsUtKy4ulGWNRFEhjR3s9QKv1re
+	 aLJ/iHYfHu4dh6ViCUoIFwNgczW1D5y+X5vWmfVrDC/h2fUBC+po20U+mxhWs8JK9UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892091;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=YE7yNd+2sEuzWBn4Qw+NS00HWtVaZlBLQTQvwyrRc4c=;
-	b=xuGAPNk/tAOYLhhTN8pdBEvioqotYzVFqxTnERtYIk+efsH0SUQ+YA58SU40220UWUfa
-	 E9eu1Y+ep4WsXI8GiQdJ43qTMekOCvnezO8XDNX7SZfFyfhyTVVdOBNVt9rBxGD3kwkNR
-	 kLpNgYWB/sw475GxsvbL6fiU1F/Czd73wV8NKNgV4qBaIjIMwybjborZVniZdijXlEqzL
-	 N8CC06+cRrEX61XPdsTNQmAtucZ104gZek14HycEh6de/SFDkNKBMppvGe1dREJ8ktkQN
-	 2IGUXb72GRbsMKYNGUyZVK5y5QVcVrzTmOpHKa4/S7eFJpTaDRYTSRiDETYH0kvuaCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893059;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=Pi7KRFuZzEV+Gz85/mmtAvlAD9FQj0li04DXAdA7p4Q=;
+	b=qnnWpetaPBG748Z3evmH8IW4Qn12TRXhOLjJYiooYMWdmZyzKUlH+cRTgif/gdbQbpwP
+	 LLkkpkW2cZsVxAq1R6POHHz6hnNpSXgXs0nvwknwta/ZNCaHXvgqnNtNAL27FJe8pbex6
+	 5uEmYic/KiuYghC+sLKptms0/Whkby9Ps6yWP1HtXnNhzCykeLNR/GC/oERInmD7bpzJy
+	 RMWeubDG4yCWtYOKCLZ+UCakX+5jMg92DzfzL4jGPNd5M/7Tn0s6rdrbEIgDek3mRrUmC
+	 QDz/2Q+aln8zGOth0C6FFAMi02E0LYyd2yfoqVHhE8CBKBHHOsf4FLNt3NKzPfBi6Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=VYROLSpl;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=kenlId6D;
+	arc=none smtp.remote-ip=23.251.234.2
+Received: from e234-2.smtp-out.ap-northeast-1.amazonses.com (e234-2.smtp-out.ap-northeast-1.amazonses.com [23.251.234.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D09606A31A;
-	Thu, 10 Dec 2026 08:41:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DAD01F00A11;
-	Thu, 10 Dec 2026 08:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC515606A31D
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 08:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC515606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=VYROLSpl;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=kenlId6D
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796893057;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=Pi7KRFuZzEV+Gz85/mmtAvlAD9FQj0li04DXAdA7p4Q=;
+	b=VYROLSplaH1mW0v0Nt6CcD9zZlcN/LlwkQ3pNvdkDilNtwcWieOLEGbtXMvUl/p5
+	byMSAc6dPAJSiCXlD8jlBX6CbelNtWkLinFoS+99DbFUnrRxBy2fV3D9bYuBxEF4+I3
+	EUR39h/e9XyizDaya6M8F0s7yc6uDv5cgPn/05qoJTTDbTVcP/eSJL9KwIVm6BIKuHo
+	ftTpzJo/DWvMdf2HqtLGL1vqO+pQCC1kk4gco/GljsNih8sVDZXQiZ4Rcx+oKnjJnev
+	4bDGJ06kGUEk3zepbogNQMY4t5sxo8Yd2LT5ykDGI/Pu8zbS2U04Ynba1rSy4/QW7Ew
+	XQ+2o9VNDw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796893057;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=Pi7KRFuZzEV+Gz85/mmtAvlAD9FQj0li04DXAdA7p4Q=;
+	b=kenlId6DmMVjArviQcUupGpLlNQIoUeAJg9kSVwmd97eAJuBK0pLzX6x55Sn1+Bm
+	Xtc4qTegjEiyJYVr0GkvnrIUBZFd0ouza9HQo6wYTi5ZLYY+z5TJNljJbbcq5XcRoiH
+	weYurIim7wuJP2WNQFRfPtJ5r5NSr/QuxgwDVwFU=
+From: Customer Care <care@chinamailservice.com>
+To: linux-pci@vger.kernel.org
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8D?=
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -36,74 +65,24 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: dwc: Skip the empty CFG1 window for a two-bus
- ECAM range
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-Cc: mani@kernel.org, jingoohan1@gmail.com, lpieralisi@kernel.org, 
- kwilczynski@kernel.org, bhelgaas@google.com, robh@kernel.org, 
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <CADy1qsYumu=QY34qDxL2dPjQc4teadMaMgFS4rR2iAr3rMiqag@mail.gmail.com>
-References: <CADy1qsYumu=QY34qDxL2dPjQc4teadMaMgFS4rR2iAr3rMiqag@mail.gmail.com>
-Date: Thu, 10 Dec 2026 14:11:24 +0530
-Message-Id: <179689208438.82809.4293595299959570042.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1890;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=rUCspOTacvQ7MFKWOaC5+0D1kJuFDaO8GAx7H0eiHnY=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGmW3YivRbtqLVXDynHQZ4RKMDVc/LnliYel7x
- poqmJThDTWJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxpltwAKCRBVnxHm/pHO
- 9UsTB/4+kphK1thiEwnObYxAVYop+a9f40kv64Kr54cDc8t20NJmg3bJiyvw52VoFRINo8hJ1iE
- m8f4HgcdEt5LrZuImoRyb1Dn/LAgaUsDZkKo10HG7n1sLEepaAMLOVlsOoCwXr6h+RhR3IcFROh
- PquNMuDepINMpBcx+rMGKPZgvlqbLC+pROE2nV0gMR3HsaO8ZJ1+xwYZJGgWJ5KWkPadpX/QR7W
- VHxqJ55bE2ywYxsfvC3w5CP747uNg1a/crhbx373AfGQWAVyU8VxgRFwaJHhKbOZCEzDkP03W3w
- PXWQ17Snuzr8HBzVOyE6KbXocxsXj9duf6f7NAy10eqYuILj
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f2c2286-e41f0af3-975a-40c6-bc54-a7de78c0acd5-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 08:57:37 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.2
 
-On 2026-11-26 14:28 -0500, Felipe Infante de Castro wrote:
-> From 3998bb6c6f965ccc9b5ead4fd7c2e7862fa513d5 Mon Sep 17 00:00:00 2001
-> From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-> Date: Thu, 26 Nov 2026 13:54:01 -0500
-> Subject: [PATCH] PCI: dwc: Skip the empty CFG1 window for a two-bus ECAM range
-> 
-> With the iATU-based ECAM mechanism and a host bus resource of [bus 00-01]
-> (bus-range = <0 1> in a device tree), dw_pcie_config_ecam_iatu() programs
-> the CFG0 window for bus 1 and then requests a CFG1 window of zero bytes:
-> 
->   atu.size = (SZ_1M * bus_range_max) - SZ_2M;
-> 
-> dw_pcie_prog_outbound_atu() rejects a zero-size window with -EINVAL, the
-> error propagates through dw_pcie_host_init() and the host bridge is never
-> registered.
-> 
-> resource_size() counts both ends of the range, so [bus 00-01] holds two
-> buses. Bus 0 uses the DBI registers and bus 1 uses the CFG0 window. A
-> CFG1 window is needed only from bus 2 on, that is for three buses or
-> more. The early return tests "bus_range_max < 2", which lets the two-bus
-> case through.
-> 
-> Return early for two buses as well.
-> 
-> Tested by replaying dw_pcie_config_ecam_iatu() and
-> dw_pcie_prog_outbound_atu() in user space against memory-backed
-> registers, for every bus count from 2 to 256 at two ECAM bases. Without
-> the change the two-bus case fails with -EINVAL; with it all 510 cases
-> pass and the CFG1 window for three or more buses is unchanged. Not
-> tested on hardware with a two-bus range.
-> 
+Hello,
 
-Code change looks good to me. But you really need to send the patch inline, not
-as an attachment.
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-> Fixes: f6fd357f7afb ("PCI: dwc: Prepare the driver for enabling ECAM mechanism using iATU 'CFG Shift Feature'")
-> Assisted-by: OpenAI Codex
-> Assisted-by: Claude Fable 5.2
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
-These Assisted-by tags are no longer relevant, drop them.
+Kind regards,
+Customer Care
 
-- Mani
-
-
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8D=E2=80=8C
