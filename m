@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891175;
-	b=CWeJwiJaa5EdTAtgpg33jolAH4VzqrvkUaDd6/CF59P39h7wXEujOx9iWwvJCq08wKmH
-	 bdjwFnuk2/7Lw8VFhVZUgCK71ZqcXuXC1vH9JQyqUnk/7dhHCYMBTqoDUFU0xHPAUzin0
-	 7PzdfIJUxrUfLFgP6ey+si+B+wpfM92uxkqJyYcd3eygFncgaIdcOxG7kQLRco3AXaIAl
-	 /ZRiY7B47n9S+L3Xc7nF1D8NfD85vJJUqAXss8S5vX0NU/sLVP2D2esjieiqWY5bJ/Vxz
-	 Q8/T6MB/mpgth9lADojb6dtjzkiVefo0QTPqpJ9uAiIYPsZku4stfHCD1DudtM7gXVA==
+	t=1796891176;
+	b=Tjp2VPwOj3V5kU4u6qJsX9JeCOLMid7BrXX7mgq5HR7EekdStNSeRFlipWGTM5/HWaHd
+	 09XWsYJBhZ12OI2rDXin4UnS7eFSt7cVS7P1zquoQMaJ4tlz2csqW60VgDZ5VQp9kAT1x
+	 OCtSLiPECPMgndGjx7E6T+YuUeMvUFp4BBq5ZS/51rtNKy7S83PCstW/t5S/KsZgrQ0Rx
+	 vnK+cwKdZW6AVzaKH83RPjSBzcNQ6amJ7vHBZMgzUtg156yG5YYdh+qLOb+92Hzw+2jWn
+	 vxnBrTd82x17/YAzDMsg1YGM/ngLSR7AD8J1fQFD7Wb0+8qED+n/NNpIFq5I3gZ3DiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891176;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=HTFGrgJNg7EyTIWv4lkTTQoIW8+FvQO1ghboiQ71ss0=;
-	b=FY23vS9w3Cm4c9g9brGf9tTvT80cCJAbaB0BvG7AQ0HprDczj1CjpBXxCJGqMReK8H0i
-	 EJUg02jTR2wu7xFZMNdZ0wLPoimSDw5utVdr8vNY1043tCo7fWhK4oLAuTOBvxA3gu34m
-	 zPkeSHAp7qHNf4ed1/kEN5oXH7JnmSf5wbHN4noW+t9ozMRLH7PruJDRx5w3AYUBsxBvD
-	 wX9XTiEFF6oHdL7HPwf9S2ie1WUHjMSfjZKBqWn8QCC/aJG5BztN8hUDZupPu+CWIV3CX
-	 3dBuJyBkLUPdizG7FysMlVnTiHcgKGjwGXLPhgJUWQb9rETdQftdpnjVwVc1xLg8jNg==
+	bh=2rjONPg2uYAl/i/91dBBskN5SEM4S7afFvU3SFExvTI=;
+	b=1DNejZS9Dotbbmi22IHnBTZ6ez68sMDV4W8GJ7FmC4P69pIKzI9YDWVeORaAd1ewhZne
+	 V1g9igqX0EgtStBzbWdZseDi9w9w+6yOp6ia87V81LOhdVeHjeaDY44zJHvBFfrYb+H3q
+	 TE/ux75gA7TjN8VNpLubv2d6gTbV5a+0L1ZAXDnBCD+ckof1njK97TP8JQFaUu2AUMdid
+	 ijCBil9nxA2/o3adOFu0iZToK7hxQSsUPV+rewaGRG0Z5+6W92usulHnU3zw8zVuIPsKW
+	 VbgX6QeFPUY9nGVSbtLGD/oqMvmenlFjJOIls3GV2VJzfYGHQYsvhbIAOD9kSgZdTJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evaHzb52;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CGdLWvCq;
 	arc=none smtp.remote-ip=198.175.65.19
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A668606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAE8606A339
 	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 08:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A668606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFAE8606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=evaHzb52
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CGdLWvCq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796891176; x=1828427176;
   h=date:from:to:cc:subject:message-id;
-  bh=HTFGrgJNg7EyTIWv4lkTTQoIW8+FvQO1ghboiQ71ss0=;
-  b=evaHzb52NbP7grkkXkUyfEqk0ZBlpp09WcYm5nBP0mqztKiOBL0ZEMsh
-   Rx2hXGsJ49VC90/AQC62AXWYL83vsrVgqXV0mqd0XXQ226neEGUitUJFw
-   c8vjv/+MgccRUDBffO9FJJc46fr1JfAVZFPfkKG0q4Ao9/LixG2Y8l110
-   kU8Mfgi4dW06IBd9A2Nh0QzXImIjtAZayweoNHCJB/qZ4p3P+IP9nJV4J
-   WVVWdtfdbFYQc5HEQxuw0QaMqlPopMTwR7axUkY8ZqlmE3JmWqe2KFBMj
-   FV6LrUqRXhlh0PfLBrUtjohbP8KlpKfDzHza1pB8Xzddsh7dc0BhScf6Q
+  bh=2rjONPg2uYAl/i/91dBBskN5SEM4S7afFvU3SFExvTI=;
+  b=CGdLWvCqbOykRdPR8LrpUp30rnw29jz5xE8WvDUQw+uVaAlFjJ7AJYKZ
+   2aqftxbq4synvdbbgiZRBDIac5d2S4HcKTiKlBPrICWjIF/q/DPw9SwBw
+   2tyr2WGSUWdI940txhuXApBwLXiRutDA2hW7PujAMYCYDKmgNWzWehb5t
+   HMP8Y4ziVJEFvtXyfBWpoQ8qrC4Ol3jA7uoLxT1sjJbqSvFxp+zSxu5IM
+   wBL7lmzp88w/pQPa8wi5BJzj1UJdn0YiDN6Q4mEdtVwhXZEBi5cvUkbXA
+   7GIxuDZj6qwHL3JAy87L9Dk4fTAgwFZrTqZaI+QPKP77gQbIFvBIAfvKU
    Q==;
-X-CSE-ConnectionGUID: MJWGglRYRRqlFp07vRpJ1w==
-X-CSE-MsgGUID: JyPAfW6RRpuUkBL9NY257Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5957604"
+X-CSE-ConnectionGUID: zMPHhNxqRTW9hkKG031ggQ==
+X-CSE-MsgGUID: 3NxyX0yETz2t7xKDmTr2yg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5957605"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5957604"
+   d="scan'208";a="5957605"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 00:26:14 -0800
-X-CSE-ConnectionGUID: 2bye7sK2R8GxWXbywr70ug==
-X-CSE-MsgGUID: ZvY/Fb1wSiOZTqdu3E7pVg==
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 00:26:15 -0800
+X-CSE-ConnectionGUID: KUO+G21QQ9KkQYORb+cq1Q==
+X-CSE-MsgGUID: T0MPk9usRBCbQQUsssVQqg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15330290"
+   d="scan'208";a="15330292"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
   by orviesa004.jf.intel.com with ESMTP; 10 Dec 2026 00:26:12 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbZTe-000000005HX-1ihi;
+	id 1xbZTe-000000005HZ-1ora;
 	Thu, 10 Dec 2026 08:26:10 +0000
-Date: Thu, 10 Dec 2026 16:25:27 +0800
+Date: Thu, 10 Dec 2026 16:25:39 +0800
 From: kernel test robot <lkp@intel.com>
 To: Bjorn Helgaas <helgaas@kernel.org>
 Cc: linux-pci@vger.kernel.org
-Subject: [pci:mps] BUILD SUCCESS
- 0037803ed5889eb5c99ae85f9fb466a8e3044434
-Message-ID: <20261210162527.a1IikfEj-lkp@intel.com>
+Subject: [pci:sysfs] BUILD SUCCESS
+ 898e924c2c1d69fea395b90a4958e1461cfbde7f
+Message-ID: <20261210162539.BTPjLR0l-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -80,13 +80,13 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git mps
-branch HEAD: 0037803ed5889eb5c99ae85f9fb466a8e3044434  PCI: meson: Remove redundant MPS configuration
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git sysfs
+branch HEAD: 898e924c2c1d69fea395b90a4958e1461cfbde7f  PCI/sysfs: Use user config accessors for serial_number
 
 elapsed time: 1110m
 
-configs tested: 537
-configs skipped: 36
+configs tested: 538
+configs skipped: 39
 
 The following configs have been built successfully.
 More configs may be tested in the coming days.
@@ -106,6 +106,7 @@ arc                               allmodconfig    clang-24
 arc                               allmodconfig    gcc-16.2.0
 arc                                allnoconfig    gcc-16.2.0
 arc                               allyesconfig    clang-24
+arc                               allyesconfig    gcc-16.2.0
 arc                           axs101_defconfig    clang-20
 arc                           axs103_defconfig    clang-24
 arc                           axs103_defconfig    gcc-16.2.0
