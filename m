@@ -1,68 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864779;
-	b=0nWhRZ7ovJSS213F4Xq8fr1dRd07WEFHgs5o9vtvrZnOIqbjC8u5mbLT3RZe51/1+kR7
-	 0b20yG5gRlU0SJ75P8BXoc2btCsU6uvEbYekFkuLY993NipJ6XkPKT+urZpsTNgkmqa7P
-	 jvwDf2TseGbJju2TyfZYhppT8rtnHpxMXrC6phF54UQHBnWlLU8GBVP7pV3Dqq3kL2TF9
-	 /U98pThkEMxJ6zt3/4kgBNkL71zS0Uixoq1jWN2VARU4h9lP/xvyiBimR2sxwtinzEsTh
-	 PPqgMxdGUrYlNf9Zf8KDAImCT14mKs4n5nli9IIFuyXeTV3C8jStHzXR3PTpKQi+l3Q==
+	t=1796865258;
+	b=tx0od7E3t9YMl2nBqPfT1Eyfh9pK+GXDhzEC9jWEFq5w6tZEWi13uY8lyHGhEXxgnw5P
+	 MwlHMLq125I6j0xqNjTRT8bJxPidk2SVhRWgoTnCeYODB6tABoLveWrQ3Qpw+tUUCQb6+
+	 c0jZzU0hbEUACnTlNQLD14ph6oYGIHBH4gCLhkk///btCcqiL5az0MFWdT447mxAUrPpy
+	 7/Pf7wpSbrTLtEo7wvchNGTyNsvtLw0imrM4fJLkF5k5y/SutphOydN32gebFjfC7ExPv
+	 Rwpxgyk/2hN7V9FklnCeFc2Wpw/EUy2e54q1JYkQQHuEj12BK9kFvKjypkdYekyXN5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864779;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hfMC7zZjUg+pYn/Zgw3RVO39ma3RLLoPGwlmjLnp+Eg=;
-	b=qKnCaaX83rKZrWpN3LLLtjw1hv5gEzwbnmfqUeETbfYPcLg+N1Nho2l5mSMXPPxDGjV3
-	 BO2giFM9ydu+uIpWAWcyEO+CdRX+EDNfQ70bSaxWN0llUcfS6m0MN5YhENhrriWr7F5k+
-	 TPvFPixb5UizJNwoHV2SHCRrFK2P37lAxtIaOCojhfbGiS9+CtubtX+ZFJAKrmZszdob+
-	 FlnPJJoCcaVRtPFT7g0SRiiY5iokS12DAKrEWWAdqWIF5LbGRJMftOjxS19HVAJ5jNhrl
-	 Rct2ptAdzTus+uv5DJFlrC8lXehkmCu3GE9KVaMz5YqMgKW3vdWIu79faAVh5VLaV4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865258;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=7myx53k8zXO+Cx0qdxje73d3MXG9iYDW33YY9wWuCrA=;
+	b=1G2Wjn6iFRztqxtplGxu5kWl6cSXZlR9QTlXcjBm9gjqM4g3FlC1MQ3mgDQ4Bppp2K1w
+	 jyTLJa6zQGRUdj+mQJv9B/+YYb0eSYOXZWqLcSprWD3Q6ZslTBxbm/ws0n0pR3F644R3A
+	 dp5OOPp7DWfHT1VWF0v7NAH5UjEIf42sL6KHqosb21wA6ub7hzg4P4Euw2vln2E1AZ/8m
+	 YI44UFZbUqE9lj+DvAazzRqmT5yPdLVuQZ+OPoPkld9gVgIhGTql/MGgTNefDPp5fPpoR
+	 YenpdXz4nZH8zFm7DX4IMlNMKZaq0PUdaDVDOjYME2/3/+bAPO+UMOEP7qG4aJMY0mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R8ezL8pW;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MEVJ2WJ8;
+	arc=none smtp.remote-ip=160.236.52.138
+Received: from mail-m16023652138.xmail.ntesmail.com (mail-m16023652138.xmail.ntesmail.com [160.236.52.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7232E606A31A;
-	Thu, 10 Dec 2026 01:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7232E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73744606A323;
+	Thu, 10 Dec 2026 01:14:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73744606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R8ezL8pW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796864779; x=1828400779;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=hfMC7zZjUg+pYn/Zgw3RVO39ma3RLLoPGwlmjLnp+Eg=;
-  b=R8ezL8pWxvN1WXF8qYgMjNosb3x0sLcNsfuvcWdlrKzkdnFX3XLG7vdj
-   13ijYdW0lwfPip1l5ak6oFMwntS93Ihyj5LZA6pCsLK5aQroUiaTFUGLQ
-   UJiIKhxvWCWU69z/pHOuOD4P78E6QjY7pOnslBSEL/fRn9UDJ/za7mVM3
-   F/cE/0021WlF9sG9srIHxc10lKGPDSP7z5bSDRDwLGziWosyx73/iavP6
-   XxSYqVA494+Gm59I6x6B7r/jpCgE+v6aZNEpe/LOlB9wripOFjGf00Pzf
-   j3ILtlw6mZ+VACYetCXqgrV41zfecMSWh7S1kvV7QF1LOwkM1jmuzPESz
-   A==;
-X-CSE-ConnectionGUID: N8fz1/uySlyC0PU++VRRXA==
-X-CSE-MsgGUID: LHpsAyyvTOeQCSkXGGe3Zg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5839208"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5839208"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:06:18 -0800
-X-CSE-ConnectionGUID: dSzKA8ZQRQWH/iNlIeAE6A==
-X-CSE-MsgGUID: RaZWrE0RS3KzXN6FzGmV4g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="17078994"
-Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.169.130]) ([10.246.169.130])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:06:18 -0800
-Message-ID: <2c5da8cc-c468-4728-8de2-e3af03e1f194@linux.intel.com>
-Date: Wed, 9 Dec 2026 17:06:17 -0800
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MEVJ2WJ8
+Received: from [172.16.12.48] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 705e24cbd;
+	Thu, 10 Dec 2026 09:14:05 +0800 (GMT+08:00)
+Message-ID: <9e980b9d-5f94-40d7-96bc-9d7751f958c9@rock-chips.com>
+Date: Thu, 10 Dec 2026 09:14:01 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -73,96 +49,77 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] platform/x86/intel/pmc: Put devices in D3 during
- suspend
-To: Mario Limonciello <mario.limonciello@amd.com>,
- Yogesh Gaur <yogesh.gaur@intel.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Thomas Koch <linrunner@gmx.net>
-Cc: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
- "David E . Box" <david.e.box@linux.intel.com>,
- "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
-References: <20261209053109.981058-1-yogesh.gaur@intel.com>
- <0d1d7925-419b-4c7c-8e07-657085b16e5b@amd.com>
- <ab61d621-8e32-4e31-b18b-6ccbc7c3537d@amd.com>
-Content-Language: en-US
-From: Xi Pardee <xi.pardee@linux.intel.com>
-In-Reply-To: <ab61d621-8e32-4e31-b18b-6ccbc7c3537d@amd.com>
+Cc: shawn.lin@rock-chips.com, Bjorn Helgaas <bhelgaas@google.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
+ imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
+To: Bjorn Helgaas <helgaas@kernel.org>
+References: <20261209235701.GA1694774@bhelgaas>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261209235701.GA1694774@bhelgaas>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25d83c09d03a4kunm7d08732d10db9f
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQ04ZSlYYTU4aTRpOQk
+	pKQ0JWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUJCSU5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MEVJ2WJ8MBGGoSDiI0df5+rUujV2Q85MkPIDtC+fhX6NT/Bw/aQQJDgNR9RLcr2EAYuZJsXax9Ox1dFcotbbvHITne+o2kVoPO7qDZL0BAMkJuBxo6cXq8K3f1h9gVATWtV7r4GEjaqSOOtmr/ObLO2Meco7y2A3Nsk5vra2xJc=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=7myx53k8zXO+Cx0qdxje73d3MXG9iYDW33YY9wWuCrA=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Mario,
-Thanks for trying the PCI core approach. Since that doesn't work out, 
-I'd take this series as is. These drivers already put the driverless 
-devices in D3hot at init and on resume, so doing it on suspend is 
-consistent, and it covers any tool that forces "on" in power/control, 
-not only TLP.
-Yogesh, for v2 please add the reproduction steps to the cover letter, 
-reconsider Cc: stable on patches 3-5, and use the documented Assisted-by 
-format.
+Hi Bjorn,
 
-Reviewed-by: Xi Pardee xi.pardee@linux.intel.com
+在 2026/12/10 星期四 7:57, Bjorn Helgaas 写道:
+> On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
+>> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
+>> callback but ignores its result, so a platform that fails to send
+>> PME_Turn_Off still has the link brought down as if the handshake had
+>> completed.
+>>
+>> Turn the callback into an int returning function and propagate its
+>> error from dw_pcie_suspend_noirq(), matching how the generic
+>> dw_pcie_pme_turn_off() path is already handled.
+> 
+> This tells me what the C code does (propagates errors).  What is it
+> telling me in practical terms?  How will a user notice this change?
+> 
+> If the PME_Turn_Off handshake fails, we previously ignored the failure
+> and brought down the link?  And something bad happened because of
+> that?
+> 
+> And now we don't ignore it, so when the handshake fails we *don't*
+> bring down the link?  And what does that mean to a user?  System still
+> suspends but uses more power while suspended because the link remains
+> up?
+> 
 
-Xi
+"handshake fails" here doesn't mean "the endpoint didn't ack".
+The callback only reports whether the controller managed to *send*
+PME_Turn_Off at all (Rockchip step 1; Layerscape PF_MCR_PTOMR never
+self-clearing).  A missing PME_TO_Ack or L23-ready is separate and still
+non-fatal, just logged, per PCIe r7.0 5.3.3.2.1.
 
-On 12/9/2026 12:33 PM, Mario Limonciello wrote:
->
->
-> On 12/9/26 08:36, Mario Limonciello wrote:
->> ++ linux-pci and Bjorn (PCI) and Thomas Kock (TLP)
->>
->> On 12/8/26 23:31, Yogesh Gaur wrote:
->>> The MTL, ARL, LNL, NVL and WCL PMC drivers put driverless devices
->>> (GNA, IPU, NPU/VPU) in D3hot only at init and on resume. A runtime
->>> resume, for example writing "on" to power/control as TLP does on AC
->>> power, brings them back to D0, and the PCI core does not lower the 
->>> power
->>> state of unbound devices on suspend. The next s2idle cycle then misses
->>> PC10 and S0ix (Ubuntu LP 2173730 on MTL).
->>>
->>> Each patch calls the platform's D3 fixup from the suspend callback too.
->>>
->>> Yogesh Gaur (5):
->>>    platform/x86/intel/pmc/mtl: Put devices in D3 during suspend
->>>    platform/x86/intel/pmc/arl: Put devices in D3 during suspend
->>>    platform/x86/intel/pmc/lnl: Put devices in D3 during suspend
->>>    platform/x86/intel/pmc/nvl: Put the NPU in D3 during suspend
->>>    platform/x86/intel/pmc/wcl: Put the NPU in D3 during suspend
->>>
->>>   drivers/platform/x86/intel/pmc/arl.c | 24 ++++++++++++++++++++++--
->>>   drivers/platform/x86/intel/pmc/lnl.c | 12 +++++++++++-
->>>   drivers/platform/x86/intel/pmc/mtl.c | 12 +++++++++++-
->>>   drivers/platform/x86/intel/pmc/nvl.c | 14 ++++++++++++--
->>>   drivers/platform/x86/intel/pmc/wcl.c | 12 +++++++++++-
->>>   5 files changed, 67 insertions(+), 7 deletions(-)
->>>
->>>
->>> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
->>
->> Isn't this a workaround for userspace making a bad decision?  If 
->> userspace sets sets to D0 that's basically "user intent" of device 
->> being in D0.  I genuinely don't understand why userspace would change 
->> an unbound device to D0 on AC.  It's just going to raise power 
->> consumption of the hardware and furthermore "lead" to problems like 
->> this.
->>
->> ---
->>
->> But ignore that for a moment, why doesn't PCI core clean this up?  I 
->> would think it makese sense even for unbound devices in D0 to go to 
->> D3 during the suspend sequence.
->>
->> I don't think it should be the responsibility of individual drivers 
->> to do it.
->
-> I did go and post a patch [1] that would let PCI core do it, but 
-> Sashiko found some pretty big problems with the design that now that I 
-> think about really are real.
->
-> Link: 
-> https://lore.kernel.org/linux-pci/20261209-pci-suspend-unbound-d3-v1-1-8a868d59765f@amd.com/ 
-> [1]
->
-> So I'd say this is back at either take this series as is or fix 
-> userspace not to put devices into D0 willy-nilly.
+Old behaviour: the result was ignored, so we still did
+dw_pcie_stop_link() and completed the suspend.  The bad part is that we
+then power down the RC/link without ever notifying the endpoints.  On
+these platforms the RC may lose power during suspend, so endpoints that
+never got PME_Turn_Off see an abnormal link-down and may not come back
+correctly on resume.  The user got a "successful" suspend and a broken
+device afterwards.
+
+New behaviour: the error is returned before stop_link/deinit, so the
+controller is left untouched (pci->suspended stays false, and the PM
+core skips resume_noirq since is_noirq_suspended was never set).  Since
+this is .suspend_noirq, the error aborts the whole system suspend: the
+machine stays awake. It does not suspend with the link up and burn
+more power.  The user just sees suspend fail.
+
+This also matches the generic dw_pcie_pme_turn_off() path, which already
+aborts on failure (-ENOSPC/-ENOMEM).  Happy path is unchanged, and
+endpoint timeouts keep the log-and-continue behaviour.
+
+
