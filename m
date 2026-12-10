@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864150;
-	b=re8ZXB996t26bAjCrpoRUGVSBXd/c/64214DQyJBR83aof/yL2lw0SSvQKhjetXAUMjg
-	 3X24TwKgz+Sy+mIaLNF5Mi0UGWfOeRhBNzEQnG9+TneA8hUQaqRXNUUZnVrFkWWoFwDPF
-	 tFH/fiCaH73Jktix83ChfAs46+QlWOby25R7Clax4MjTK3a261jDDwaCDpk3hgpFYo32m
-	 Bwn5Pm1Qd7xlp5NU1aQqfcc5SIP3ylszZg+s1IJ3PsqdtaGpz0RgNOQchVDYm7BDPRb9A
-	 Dhr9sW5cD1tJQw3dh3bRajsxAY23gSXQfUlZmHNU7D9/zPBDxrqv9z0Cxnw4V/LQhag==
+	t=1796864440;
+	b=Q61pGGUQfgfeXBUNQkKxwmtwik7psgbBKVTqXpCf8Il1b92MJVWSYZYKgOkLrzNanUNA
+	 dIh03stTtgLCg+IdQEhgexS3MEQpkMKtIrxvQHZwgTsVHdrk5cJAu22chRVK45n+L9lhQ
+	 +Qv1yfYpsfYTs4CM93KZlIAog9kuSNDmd/J5Fftj716nWCcRZ3ZspXDUSiK+4bgXQ3qwt
+	 tMZtJrT65ZmMoUVGcwkPsgMkwY3efq/nORRiAz29yehO5HGMc8wDj6UGw3C2+5AQLGNc4
+	 gIiycgPurQZ1YO+iVyhgDybK4loLWFxxOCVMpMJkFW/F1vIwPMSR3gihrjC0rUHfNoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864440;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=EJ8I6noW/Lowuzn6kEtmMshkaXRdBT8UVpoa30Pv7H0=;
-	b=IrBGwVl2nYLK39rWIT1Za2ulS9e8jcyo4Xg8TXfFOGNDMypDDHIagGaJoUEMFTWu3bXT
-	 zHuYIydHIf8soOBWCHfxpBcoG4vOz9zcZJUjRwg9QJVQ6XyDyhaNzpIs2GM4aS1pMKG9Q
-	 n5a3u8fYiLLr0+4X8GVBTexehmRFKvnuSnljzRsaD3D0mKHEKN1h0ygOc26TFqer5MGs1
-	 gmi9/HTizUmwsEZMvTQwD97p8WvkHF6LMd7L7836jKVLIg6LQgLWKq88khfhD2zlccseB
-	 wu1UlyA85/D0M6JCvWpE4slUoCZU5FoJVWwzbCtftQIyTiigSi3W6rQ17mfZv73RZgw==
+	bh=Rr8pMY1QHmrpJMRgQTZsnMh2brbipiYXsLAPt0DwBrM=;
+	b=Bn4wmDWqpd82CN3LLUYyrBPQu0Sj6q0rqENKDuS2yv6jfJKeQWFAv1mwalFj04Ayse0u
+	 lUcKh8n9MhRB0u01ew8Gz15Vtbf5XLIF47glDw90983FB/keievrdk8BK9ar+V3hIsUkt
+	 2YK3w1KxqQGAxbrV/29+Lh2hTrVOPkAzVc0CWsvdOy2fNzqUt451cMR1mM83oIENnnM77
+	 LzzjEgx/pEryBq9UATQyRUxmVaPvGG0t0sqiaPSqibdZdlDq97JbGNMSsFZp9VloBtyrZ
+	 tRsvRBpH7jAPPBqK1PBuUZ4F68GFbLoZuOde3aNpU7dxNGY4hpBui3icGMHhVoSy72A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2Wte0Ll;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0zkqHPl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C9E606A339;
-	Thu, 10 Dec 2026 00:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC2C606A31A;
+	Thu, 10 Dec 2026 01:00:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2Wte0Ll
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F116C1F0092B;
-	Thu, 10 Dec 2026 00:55:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0zkqHPl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76A71F0092B;
+	Thu, 10 Dec 2026 01:00:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864150;
-	bh=EJ8I6noW/Lowuzn6kEtmMshkaXRdBT8UVpoa30Pv7H0=;
+	s=k20260515; t=1796864439;
+	bh=Rr8pMY1QHmrpJMRgQTZsnMh2brbipiYXsLAPt0DwBrM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=S2Wte0LlmhM0gJ/2TenmiBUliopu+i6IJrwK6neo35kv8KIbRy3SGXCj8tGyHTkCw
-	 tGqkNznXGAN/EoA778jv3CKOnnFSTAm3nxFlnq1xN4gD8BazhSvqtuFspgEAY+P0ET
-	 +h9Xe2yQanKjUFLJcQ/GnsWhISZ6D++zijYW0QI3Qi0UnGa/DrCI4A8JLzJaNWCEaj
-	 geWz/tHk4BSOoWEkWtxjMiFiWiFAH4vwXCPWgnLAc8ltsI9ChDrqTYZQTvu4+dEeIc
-	 6DGOjO13AHCA8R2T3qnK/s9IpHsrF3/suuzKilUWA8zOSiW39hf4yN6vW1aYPFF1Lh
-	 jT5wM0NzlcIBA==
-Date: Thu, 10 Dec 2026 00:55:36 +0000
+	b=N0zkqHPl5lhjuBaxak5qcrTW8SMViD/C5eyYjAzD4KkYlm9/ObsH1fvOiTOGeXn/9
+	 ZWiXt48IVeusQc5wfGir0ejiUPf6hgqI3e+/GgCmKCgkOfoI4jp5ctMUiF+UHmvZU6
+	 /JyWZ+Tb668WUdLDv0qFD+FAFGuz/Xiiq80XhU1sh1Lag8HWdZoDZvW5e2nRzt0eEN
+	 LXsXvvsA9UcLjbN7Z3hpihSRiQVNLMLgUW2lQsVDGG8SAoKZ+Bmi2rUk2VaE0jOzNk
+	 dpCym+7JaFOBurBU7VoBGO1NdY/Yr51LczTLIjwb7VkycQzrrDmWikQ7kwgp1My3hL
+	 j8pEc7Zdo4lMA==
+Date: Thu, 10 Dec 2026 01:00:26 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ahmed Tiba <ahmed.tiba@arm.com>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
@@ -64,12 +64,12 @@ Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
  David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
  Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
  sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 07/22] ACPI: APEI: GHES: free an estatus cache entry
- when no slot is found
-Message-ID: <20261210005536.5608eb13@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-7-157aac88560b@arm.com>
+Subject: Re: [PATCH v8 09/22] ACPI: APEI: GHES: allow the error status pool
+ to be extended
+Message-ID: <20261210010026.7946f512@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-9-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-7-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-9-157aac88560b@arm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -83,43 +83,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 03 Dec 2026 13:40:12 +0000
+On Thu, 03 Dec 2026 13:40:14 +0000
 Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-> ghes_estatus_cache_add() allocates a new cache entry before looking for a
-> slot. If every populated slot has a zero average period, the selection loop
-> can leave slot at -1. The unpublished entry and its allocation counter are
-> then leaked.
-I'm going to guess in practice that never happens, but the code is easy
-to understand and perhaps easier than reasoning about why it can't happen.
-
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
+> ghes_estatus_pool_init() always creates a new pool, overwriting the global
+> pointer. This is sufficient while GHES is its only caller, but additional
+> firmware-first providers need to contribute capacity to the same pool.
+> Concurrent initialization could also replace a pool that is already in use.
 > 
-> Return the entry to ghes_estatus_pool and balance the allocation counter
-> when no slot is selected.
+> Serialize initialization, create the pool only for the first caller, and
+> add a separately allocated region for every caller. Destroy the pool after
+> an allocation failure only when it has no existing regions.
 > 
 > Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260617141000.8392A1F000E9%40smtp.kernel.org
+> Link: https://sashiko.dev/#/message/20260518123939.A9E15C2BCB7%40smtp.kernel.org
 > Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
-> ---
->  drivers/acpi/apei/ghes.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index d4ddf3c79216..b38806d205ab 100644
-> --- a/drivers/acpi/apei/ghes.c
-> +++ b/drivers/acpi/apei/ghes.c
-> @@ -1233,6 +1233,10 @@ ghes_estatus_cache_add(struct acpi_hest_generic *generic,
->  		if (victim)
->  			call_rcu(&unrcu_pointer(victim)->rcu,
->  				 ghes_estatus_cache_rcu_free);
-> +	} else {
-> +		gen_pool_free(ghes_estatus_pool, (unsigned long)new_cache,
-> +			      GHES_ESTATUS_CACHE_LEN(new_cache->estatus_len));
-> +		atomic_dec(&ghes_estatus_cache_alloced);
->  	}
->  }
->  
-> 
 
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
