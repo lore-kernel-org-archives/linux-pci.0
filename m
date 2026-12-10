@@ -1,83 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.236.127.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796883484;
-	b=kn+Xum1GFHY6oIX9nT5Hm/o6qGqDsNZVRXzYovMemqDCeFnXgybXQsXkNjuYpmzP/wV+
-	 cmYj4WR8cY58JmxXp7B8UufmLMKbc5AsVYC0qV91qVxOyirc85eD9QIL6TBWb1XClVG1J
-	 QqJ78ARQMArkYuPPGXa7cHJCpKCRDvIEmn4QXDRkEBzeSqXLMGzrkrGBov+iAXz+T9MtA
-	 jm9Lp+gLFupHr7/s168PpLkxEmvK15Xlf+ro6crjfXZzNibaR0AeDJA8VnaOO3CQ6cPQB
-	 5BI0vFYBFUDU/NYAuHQcPhqB+iXGFhiVcOgz/ZUSU9+W7U6nuh7EN+sD/GoJTdPA4vg==
+	t=1796884139;
+	b=iLSf0IfKg8rLukaQx7AWUvfnarwt+eaPVE+JxMbqpKUCBxfkRdjF5N8aOkWrJt+VXIct
+	 7EosfyJX2PZUNUNEcCXQsDp5dWT9OS82Y53ECbp02oCSLzxHKaICvYjjt+KmWkgCNF7Dy
+	 d9zA2bpPEatStaO+nMKb/lkcwPT7IUXwky3J+4ryyqlXR6CKjf8kmDYsOTx27VhFmAssx
+	 KiQXa4NBQP4+/YTKCkqP1ozGBSvM+GPhjvZ/l+5vyCsaVUCpes8WSnC0w1BjZr4Zk6x9M
+	 WI38ng1NrCIjdt/Fj5aPTNWIFGnQUjJmDdnYTAVinvXEIFPtd6XaXOjCmwFpdAatwCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796883484;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=x29ZKgxVu6x3t4A7dg04yJmGTjn/9/Mu/nBrMAwjiaM=;
-	b=Qoiu+NDyTXZKqo5AK7WIRFZZDRQsnO9BTfyrCkmxXMXwlZ9xpnMFd/81wCUFMljCmzzu
-	 0yuX0/VX8bIRx94C0tYKvf9PIiG+BH4Lb2sr8U1O3ObzMufLjpvfdGjkJgLaVsp9RJ0sK
-	 RO3bO/bQ+ljpnyL+xjtDFQp67WbDM+BFWa9snnDaq+gk0YV5/eV/62ylDrBD38iTJIO0z
-	 Yfk+X1nULJ8r8jVvkhmjd+tCO9cW1NEphzbbd6cgopC6Th4nvpIdteSIcvEMOdFqrbDlr
-	 oaTchAKliHYubFO2kJhavhrLGFBb4KMTe70OvBcSORwv1L5ZvMtkVkwNFtMU+nBYB2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884139;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=TxzQNZz1bXbi5kkkDmuTTuw8upe3AWbHs46SN4bD17M=;
+	b=zHdzHr3bdN94RlV5udYIi+Kmu2fDSR3QwvfCB0kXGtO8vNot+VqqgcpELiKee6NYD0P0
+	 diKp2RL3UY6R9NNZLhPwtnaWmZrNi2lmUKkbCJxTA2/A5Ik90gG9xnij20Z6bxfDbVZvY
+	 gz26YDSZC38WyazE9FYqAM59Pxw5eC+e9E4g+kHe+Y96qNL/EeTG8nLJ+xPMiAA/U+LMe
+	 L19xgaZ7VDhzo7xG5cU2n5TeCChVOY/pM2lZ1gMzglE1dMo6/MvCelO6gjnzvp0Ihuyq4
+	 42y+8TIjfsK4NaAv/YOvFoW0YzyJVp8gmfV/0HGxGNUeoHu+ItR+8e4ammTPebGHMag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I7dA+6An;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RPGPQCyG;
+	arc=none smtp.remote-ip=115.236.127.70
+Received: from mail-m12770.qiye.163.com (mail-m12770.qiye.163.com [115.236.127.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D95D606A31A;
-	Thu, 10 Dec 2026 06:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D95D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3733606A31A
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 06:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3733606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I7dA+6An
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796883484; x=1828419484;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=x29ZKgxVu6x3t4A7dg04yJmGTjn/9/Mu/nBrMAwjiaM=;
-  b=I7dA+6AnllM8xd4/yRZ0XrHYDIMdTDvDcXmcx4c3ChxCStwZX4d8KNOS
-   qi8zVss8Aa7FKT7c52NQ2FqroLKu4Qgwh7miOI1WtjsXfkXKGwWDxhwCK
-   Y/dSb2aMSA4E0vuDNe6evPhKeFJExw6mnjKMwePGZQCU9ZYmIH3Gjr/n1
-   MoAEbfQ2MRwyJ+xXF3P51ArKPGQjBFw8qkggMr07QyTgCrgvmnnQmwQoH
-   FThLKKTKWcpDpQL8ByIrazYOkJ1gofVnpih8vIg7rxCw4JPia0LBt8Hdk
-   9FhEt12ZKjV3/UpOykfIiwZtEQRqNsnb9eitA+YFwiuTaMfvBJkYLMXDI
-   w==;
-X-CSE-ConnectionGUID: tLMA9pO3SwKuzwSbOmjZgw==
-X-CSE-MsgGUID: Hj0cYfmCTMSv2BQ7KxW9Bg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5885515"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5885515"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 22:18:03 -0800
-X-CSE-ConnectionGUID: CXV56lieT6GP82tLIKBP7g==
-X-CSE-MsgGUID: Z12WzSrASAC8v9ZMkzlCWw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15377053"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa003.jf.intel.com with ESMTP; 09 Dec 2026 22:18:00 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 0632A99; Thu, 10 Dec 2026 07:17:59 +0100 (CET)
-Date: Thu, 10 Dec 2026 07:17:59 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: =?utf-8?B?SsOpcsOpbXk=?= Carrat <jeremy.carrat@icloud.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>, linux-usb@vger.kernel.org,
-	linux-pci@vger.kernel.org, Lukas Wunner <lukas@wunner.de>
-Subject: Re: thunderbolt/pciehp: Apple Thunderbolt Gigabit Ethernet adapter
- often fails to come up on MacBookPro10,1
-Message-ID: <20261210061759.GN210128@black.igk.intel.com>
-References: <179681523443.3740.1614337563862219452@icloud.com>
- <20261209115659.GL210128@black.igk.intel.com>
- <20261209152844.GM210128@black.igk.intel.com>
- <179683674951.4058.16813772953909016975@icloud.com>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RPGPQCyG
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7069375ba;
+	Thu, 10 Dec 2026 14:28:47 +0800 (GMT+08:00)
+Message-ID: <412547ed-2ac6-4aa9-937c-ff2a27c7d654@rock-chips.com>
+Date: Thu, 10 Dec 2026 14:28:46 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -87,59 +48,67 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
+ linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v2 0/2] Manage the PCIe supplies with pwrctrl
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Manivannan Sadhasivam <mani@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+References: <20261029024006.3483210-1-shawn.lin@rock-chips.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261029024006.3483210-1-shawn.lin@rock-chips.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <179683674951.4058.16813772953909016975@icloud.com>
+X-HM-Tid: 0aa25ea3de6d03a4kunme000263f141e20
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGE4eVkJCT0pOGE8eQkIYHlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	9PT0hVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=RPGPQCyGskwBEH6IESiNOOPic66wE1LF6P6VRc4zFYsGk+MgQEfYDElTHY3d+/JLjr7mcurTMM8fi/2ujIp6KH3R3ySeClnDW6CuYggYqYjGBR+ZeqHXpeOiPquBw5VWSR66W2FBcIY6S7n6vZvzPHVCZHjkh/UcRuLu1fpsfnA=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=TxzQNZz1bXbi5kkkDmuTTuw8upe3AWbHs46SN4bD17M=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi,
+在 2026/10/29 星期四 10:40, Shawn Lin 写道:
+> 
+> The Rockchip PCIe host controller describes a single vpcie3v3 supply on
+> the controller node to power whatever is plugged into the slot. That is
+> enough for a board that only ever has one device there, but it cannot
+> express per-device supplies, and it does not fit boards where the slot
+> power is owned by a separate power sequencing or switch device.
+> 
+> This series switches the pcie-dw-rockchip driver to the generic PCI
+> pwrctrl framework, which lets the supplies of the devices below a host
+> controller be described in their own DT nodes and be enabled before the
+> PHY is initialized.
+> 
+> Patch 1 makes the driver create and power on the pwrctrl devices below
+> the controller ahead of the PHY init. The controller level vpcie3v3 supply
+> is kept for backward compatibility, so existing boards keep working unchanged.
+> 
+> Patch 2 moves the supply of the RK3588 EVB1 slot into a child node that
+> describes the slot as a PCI bridge.
+> 
 
-On Wed, Dec 09, 2026 at 06:19:09PM +0100, Jérémy Carrat wrote:
-> On Wed, Dec 09, 2026 at 04:28:44PM +0100, Mika Westerberg wrote:
-> > On Wed, Dec 09, 2026 at 12:56:59PM +0100, Mika Westerberg wrote:
-> > > Can you add thunderbolt.dyndbg=+p in the command line as well and provide
-> > > dmesg?
-> >
-> > To my surprise it booted fine and tried several times the Port Ridge
-> > ethernet dongle (tg3), and I did not see any issues. I'm running a tiny
-> > buildroot so not a real distro but I don't think that matters.
-> 
-> Thanks for trying it. Was that with mainline or with your thunderbolt
-> tree?
+Ping... :)
 
-It was my next branch + something on top (that should not affect PCIe
-tunneling on TB1 HW) ;-)
+> 
+> Changes in v2:
+> - Select PCI_PWRCTRL_GENERIC from PCIE_ROCKCHIP_DW, so that the
+>    built-in controller driver cannot end up with undefined
+>    pci_pwrctrl_* references when the pwrctrl core is a module(sashiko)
+> - Do not destroy the pwrctrl devices on -EPROBE_DEFER, so that the
+>    deferred child devices can still bind and retrigger the
+>    probe(sashiko)
+> 
+> Shawn Lin (2):
+>    PCI: dw-rockchip: Power on devices below the RC using pwrctrl
+>    arm64: dts: rockchip: rk3588-evb1: describe the PCIe3x4 slot supply
+> 
+>   .../boot/dts/rockchip/rk3588-evb1-v10.dts     | 14 +++++++-
+>   drivers/pci/controller/dwc/Kconfig            |  1 +
+>   drivers/pci/controller/dwc/pcie-dw-rockchip.c | 32 ++++++++++++++++---
+>   3 files changed, 42 insertions(+), 5 deletions(-)
+> 
 
-> I caught one failure with dynamic debug enabled (second attachment, at
-> 221.6 s). This was on 7.3.8, which is tainted by the wl Wi-Fi module,
-> the only Wi-Fi driver for this machine; thunderbolt and pciehp dynamic
-> debug were enabled at runtime. The port got stuck in state 1:
-> 
->   thunderbolt 0000:07:00.0: acking hot plug event on 0:3
->   thunderbolt 0000:07:00.0: 0:3: hotplug: scanning
->   thunderbolt 0000:07:00.0: 0:3: is connected, link is not up (state: 1), retrying...
->   [10 times, 100 ms apart]
->   thunderbolt 0000:07:00.0: 0:3: failed to reach state TB_PORT_UP. Ignoring port...
->   thunderbolt 0000:07:00.0: 0:3: hotplug: no switch found
-> 
-> After that nothing happened for the 19 s the adapter stayed plugged in,
-> until the unplug ("got unplug event for disconnected port, ignoring"). I
-> did not touch the adapter after plugging it. 1 of 6 plugs failed this
-> way in that run. This morning the adapter also did not come up at all
-> after a cold boot, without anybody touching it.
-> 
-> The first attachment is 7.4-rc6 booted with thunderbolt.dyndbg=+p. There
-> I could not reproduce it: 15 out of 15 plugs came up, with and without
-> NetworkManager running, and 5 out of 5 with dynamic debug turned off.
-> Earlier today the same kernel without debug failed on 2 of 6 plugs ("No
-> link" below the Port Ridge downstream port). So it is intermittent and I
-> don't know yet what makes the difference.
-> 
-> One thing I found today: the adapter loses contact when I move it
-> slightly, on both ports, so that is on the adapter side. The unplugs at
-> 371 s and 386 s in the first log are that, please ignore them. It does
-> not explain the failures above though, as the adapter was left alone.
-
-Right, it is possible that the connectors have been worn out causing some
-link stability issues. You said you have other TB2 system if you do the 15
-plugs to that one do you see any issues on that side?
