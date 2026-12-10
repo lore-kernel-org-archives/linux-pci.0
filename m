@@ -1,74 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866202;
-	b=QSrco7DgEG7s8PUa4lmWeqz0ZnOFXbK0TD1fNRtk18fMxEXbuOH7HfAgYe7b3IbN8b3v
-	 /KjjKVEOjpR41sMb2O7y3E3/OezN1MG7TzABgv6ZDFB0DEaCx8j/2Bae5tLWJY60FwxzI
-	 p5R49AOM90hcrgi/ycnTzU9U3Cf9Qilba5FFdTDD97f++r+5KT5aVET+Tt51BceOlBOVk
-	 k4FUgLNCYN0NVIghVoztHOhdkecVn/6hdW+ShPKMi++V1EbToEPx10CJszyD0QAb15dRF
-	 RI2V1Rk0uW8SB/0dglQLIlX82YGENSDeHBi6RSHlH7mR1V1lA9VKPoZyFEpGzjjDTKQ==
+	t=1796866246;
+	b=qC2lBhsXd6AZcWbwZPJeSuyCL82xX5ctqk3DMUzK/4V6Azk9OmaN125urbo7PIXZpEAH
+	 WeIJAjScMNSA7HG4S8Ag2hEGeA/tGX0A9b+z6iod8pzhmk7jxdLV3KpkLWOGBubZ9Nbav
+	 oHyUV8qmUV8n5gGKVnSOfxJAiCVqcDpZ0/OXcVQoB9fifxwS4JhekM+E1H8TYbVZBeNde
+	 qYO9wXtXmE0MMs18z4DzNXngg2T9WwuiKm5DDvHawjmM7mIfnlDhKkRYk611vmYGY2JMi
+	 uzsDCb+ZWd5gnygOdSBZmQor53qssAF/ycafnXFF96RBHkVTz98NyKefJaM0sa/g9DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866202;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cN5ojWL42cQwnHCs4Kon7sMRHr39mjEtCClLSMrd6t4=;
-	b=gdEqDHNrU3hiLrYXfoRWVbPVO4jt6EcjYlTu4CZ1RKkgN2oC6/BcWjX1NrqZihvw3TYh
-	 Fh7s7TyPGZ2dAtft2OVclWvcYBMYstzzIZYbAdRkxMRwNlmUfxMdVpd/kf6nv6/NZezcp
-	 qaAZe8EUTni5bYrIQS8KZjsAqjqIn2gjT/UAqvgRWUAt//jYVfTReq8ye+A3KgBKMY32F
-	 7HspbpLWl7qT4dQcvt7d1/Jv81h/A/W6pSDByCAJuvlL2eqf2P2fJgFm5VtcEEhTchUIv
-	 2P5IqT/haqiSAl3S6aEAWoJK8mU4XrIQAsEhRrXGfBhNz6iTEFxPT/j9PutD91q6dCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866246;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=WtSqcQwYRTQsQ2rJqbgtyPG0H3sy3IYTeONOqhsLqxc=;
+	b=eVZFC60MW3mIZLjlzfUMyZBmsheo1s/PRTe5zH45lSFt7+93Y5oIxhaltXfHogxk3vDH
+	 sfM4TEOV8V29jJGDBFTYaa8ImLdDS8KRDUOnG4aTZ7ylxm4GipAZSjcxRLwXhkMida8ut
+	 E3BQfyp1qYEiSOctpxH1Y81f19OCskdcjrCY/Dur6yLxqgEmjRKoN/cckr9SjtNbKBMFJ
+	 wc0QwFcBH7sphvIknb3xVTK2Tiw5oBTf6EQDfGDVn7+7pKrWDkDPfXpqNH15PhrCaWciM
+	 +Rc5Tbu/x1VlQGlQrrMq1QZxVV+Ie5XIa9OdqHWHLID52hEIR9baDi3dcEgQMW+ECxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lOs/XuEx";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GeTvyRmH;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36E0606A31A;
-	Thu, 10 Dec 2026 01:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F815606A31A
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 01:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F815606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOs/XuEx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BB21F0092B;
-	Thu, 10 Dec 2026 01:29:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796866201;
-	bh=cN5ojWL42cQwnHCs4Kon7sMRHr39mjEtCClLSMrd6t4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lOs/XuExVEO3vV/aJsAIYLU9IUQZFRJXasM9PqaAApFmzlvzWEwBcYoUbfZxggNQE
-	 O+iLI2DIwhiCpjMVDhATVjOYOWK8YndNhYbz3s5EkX8r7BSQba3R1XdRsNZ6WqfIwH
-	 9qkuGPlEbCzl8JiF59UfZArM95GtVuN9fYSNAfpbbj0qSVz2LIDmXsOfY8dZUCiTNV
-	 SHxaXO2aVOjmJUehUC6MgXDGoKys/TYrxwGTj4nghY2PEUDOridUXT4Zyg/E08LLSF
-	 +hDbYRCRliPJ0p9HWljIrWd8F/Y4mnl39KgofArRP3DvZi4if5Om8WP0QOq8tSXUYe
-	 V9YtHkjd53CkQ==
-Date: Thu, 10 Dec 2026 01:29:43 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: alexandre.belloni@bootlin.com, andy@kernel.org, asahi@lists.linux.dev,
- bhelgaas@google.com, bp@alien8.de, brgl@kernel.org,
- dave.hansen@linux.intel.com, dlechner@baylibre.com,
- dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com, griffin@kroah.com,
- hansg@kernel.org, hpa@zytor.com, ilpo.jarvinen@linux.intel.com,
- j@jannau.net, jarkko@kernel.org, jmorris@namei.org,
- keyrings@vger.kernel.org, lee@kernel.org, lenb@kernel.org,
- linusw@kernel.org, linux-acpi@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
- linux-security-module@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux@roeck-us.net, mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
- nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
- platform-driver-x86@vger.kernel.org, pv4k@odayny.com, rafael@kernel.org,
- roberto.sassu@huawei.com, serge@hallyn.com, sidemantoine@gmail.com,
- sre@kernel.org, sven@kernel.org, tglx@kernel.org, wim@linux-watchdog.org,
- x86@kernel.org, zohar@linux.ibm.com
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Message-ID: <20261210012943.5fd4abd4@jic23-hlaptop>
-In-Reply-To: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261206225510.5bda292a@jic23-hlaptop>
-	<20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GeTvyRmH
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796866242; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=WtSqcQwYRTQsQ2rJqbgtyPG0H3sy3IYTeONOqhsLqxc=;
+	b=GeTvyRmHdnzn6Jj3GDaToSZ7236pe8SSTqVVSbOYGi0Hd8O8EI5Ey9vfhqso9Ivio7BK7A5wCuCbkSDRgwt1aDHwsCARLmfMD7krQRbrDDq2o5qRxdlbsE1vg/TNCMOp7rvSNDSBUNVbeEasMHeHAtfalFa/ONcTZ5HTOy2LA/k=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R621e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGuxsWw_1796866241;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XGuxsWw_1796866241 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 09:30:41 +0800
+Date: Thu, 10 Dec 2026 09:30:40 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: sashiko-reviews@lists.linux.dev, Bjorn Helgaas <bhelgaas@google.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2] PCI: Quirk devices with broken MRRS function under
+ PCIE_BUS_PERFORMANCE mode
+Message-ID: <axoAwETnjH_Lj9vP@U-2FWC9VHC-2323.local>
+References: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
+ <sashiko-outbox-241520@kernel.org>
+ <aw5lRmuYWe_7Lqvd@U-2FWC9VHC-2323.local>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -78,35 +63,52 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <aw5lRmuYWe_7Lqvd@U-2FWC9VHC-2323.local>
 
-On Tue,  8 Dec 2026 03:55:06 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
-
-> > This turns up quite a bit with devm_ actions added to unregister it again.
-> > Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-> > I would be a little more complex as it would need to allocate storage for
-> > the two pointers needed to unregister but not too hard and there
-> > are a lot of devres examples that do this to copy.
+On Tue, Dec 01, 2026 at 02:12:22PM +0800, Feng Tang wrote:
+[...]
+> > [Severity: Medium]
+> > Does pcie_find_sbmps() leave the Root Port's MPS larger than the
+> > endpoint's effective MPS when a broken_mrrs device sits behind an
+> > intermediate switch or bridge with a smaller pcie_mpss?
 > > 
-> > If that's for some reason not acceptable outside this driver you could
-> > still have a local version.  
+> > pcie_find_sbmps() only checks dev->pcie_mpss on the broken_mrrs endpoint
+> > itself, whereas the subsequent top-down walk in pcie_write_mps() clamps
+> > each device's MPS to min(mps, pcie_get_mps(dev->bus->self)).  If a Root
+> > Port supports 512B, an intermediate switch supports 128B, and the
+> > broken_mrrs endpoint supports 256B, the Root Port is set to 256B while
+> > the switch and endpoint are clamped to 128B, so the Root Port can still
+> > return 256B CplD packets that trigger Malformed TLP errors.
 > 
-> I agree that this should be a devm_ action but IMO it should be a separate patch
-> outside of this patchset, as it does not really make sense for a generic change to
-> be in a driver addition.
+> Thanks for the review, I think its possible, but it's fine. In the case
+> you mentioned, the device with broken MRRS does have the capability to
+> handle 256B CplD packet, and it may not trigger error, as it is capable
+> to handle 256B packet, and it already doesn't follow PCIe MPS/MRRS
+> strictly.
 
-A change like this can be done in two ways.
+I found a real PCIe switch which supports 2048B MPS. Also by searching on
+google, most of the mainstream PCIe switches supports 512B to 2048B or
+more MPS.
 
-1) Changes to existing upstream code as first user.
-2) Changes to make a forthcoming patch simpler.
+But Sashiko is right, that it is still possible that a switch's MPS is
+smaller than MPS of a device with broken MRRS.
 
-In this case we are on number 2.  It will simplify your code hence
-it is appropriate (though not necessary I think) to have it as
-part of this series.  I'd say 2 is the more common of the the cases.
+> During the rework I thought about turning the whole Root Port's hierarchy
+> into SAFE mode once it finds a child with broken MRRS, which will
+> use the smallest mps under it. The shortcoming is if there is one 128B
+> mps device, the whole hierarchy will be set to 128B, causing unnecessary
+> performance decrease. It kinds of turns the pci_bus_config into a per-RP
+> settings. Is SAFE mode a good option here?
 
-Jonathan
+I tried a similar approach to pickup the smallest MPS of a Root Port's
+hierarchy and set it to all devices (including Root Port itself) of
+the hierarchy, and it can also solve the issue.  
 
-> 
+Should I go this way and send a v3?
+
+Thanks,
+Feng
+
 
