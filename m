@@ -1,54 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915612;
-	b=SH+0Gp3m7CTDmd+UrcAfJS+gXUMx2IXXPXiFzBtDz5OzuQvwS8Lql/p7kOXx8ZJg1kST
-	 C5Fj0mpW7GkoCfz6ZI0+Md6cJSXkVmQ/Hgc/OpvgU4D1FLrtAQL5yO2Ixw/Ujdq5w4/gm
-	 G14Vs8uUxuIgq9dT2gH6drSnct6MI49zVV5newyg+A8jMoyvE3rjvy+D7U3AQuv1Trtax
-	 JKuX84ur++jT3vOgoj/bPB25AKgkhCyYlRGnhC1hEHuvtxxAcfvH6gdVmmIStijEChph9
-	 NaWz5w4qtqUtTAd492L821EGbDFYrYm2pzTMXA5HlAf4LNjpWD0BbrL87VuJbo2Vbjw==
+	t=1796916740;
+	b=V7/TvFGcCixVmWrtr/vBttZGMH4puY++RVCRi4JQuVPTrWqXXO5Dmr5wRKkKKSdyVJG9
+	 DVyly2X889IRAXi24/SCJWyoapIcmPBie1N5rM25y3COoC6qVqyBaotFE6XY5BilDUFve
+	 +TlVQdRuEpUzHWyhrZj1njYNaqDpccY+JJUXvRuvSstOjoBnfjzkM739FDcpSlejn1CRK
+	 SpihzkijaDIXG0aZCD+AgquMtteD60mBB3q6ObnaT4/e+PLZ8rc5lGO6XHBcVfjisCOsO
+	 YUJb2oxW3MtjSdzM2SgOE691VN1lJOEvA5mSRmjSt2zlK0IJtA91QdpS3oOqusK4/ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916740;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=agcoptoY/D8vRj6QZ1lQZYufSt7n8/GwqMXnS6Ovgtc=;
-	b=OPvC2ydYiKgghAan6PF5rfWWp7htwax3yEkhDW2sNEs8mS1sagL5AJx00x+bgX0xSuD8
-	 nZXU54Kp4OKr8DtDmTwqWVV4bQ1mncLWDZdOEeSbJBs4NLanpReagTOw4Zk4vSkiv7eB6
-	 aPPNu2SLXLZClFNG6V8S+cprWEE9cMhSJD1NbJ5aT32jnW2QfxXHBHT0Wt1tFYChMwqRk
-	 BAaT5AMYO9Bi6RfaNEtLK95+JtMh8HBsR45/C8EJ7nlTIxnZH/w6pyupuqI+IViuj32iu
-	 4otgXsz5ug9GSlPuBY11wkxbfg29EKa7aM/iaiQRwWcaZrItyTHN5idwU8i3UqGleVg==
+	bh=yqcAD+r5aolo1WUrCMk9fWTBSC7c93EDjBkPgxLSVFY=;
+	b=4nQltRCUWNe1e6hZfzh/oRtGaOq1vPQlkMD5BsCXW6/35L5vLVexbJr3+aCOKJYBMdj8
+	 lF0ucGgbCqdxNX6R9RddF2GHpkPhWJYjtc6SsGb08lVLjtVfEpRVsECBN9GX8XEFpu4Et
+	 jQfqAhpkzb8wXFBnR56DIb0Gull6VJ8DreJOQqa2K6P4wu/iVPrVCjL6a2jBrQdBWuspN
+	 FDeyF5bYo+0StQHUUx5Gf+nykXuydLP2gtbuoyGv/6XgBbZG7ITm46cZAzMCBqTvfoO+F
+	 sCImp9u2pfg6f1gez0ciUuluFNcbmwL0Wftpsw4l1aAO40VdZ2oXqwNG6HSdkjnqKMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/+6Zjxu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyEUvBcy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B71606A330
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 15:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA482606A334;
+	Thu, 10 Dec 2026 15:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/+6Zjxu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4ED1F00936;
-	Thu, 10 Dec 2026 15:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyEUvBcy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358521F0092B;
+	Thu, 10 Dec 2026 15:32:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796915611;
-	bh=agcoptoY/D8vRj6QZ1lQZYufSt7n8/GwqMXnS6Ovgtc=;
+	s=k20260515; t=1796916739;
+	bh=yqcAD+r5aolo1WUrCMk9fWTBSC7c93EDjBkPgxLSVFY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S/+6ZjxurbrHSvpXCiul76qU+a2WmSOgJ/0UQb+Gj6nahJwf3Gc41mIRgym7n879W
-	 j+flB1bvCQ7MXx345xIZFErZt9sv0aTJU3yKdPELhLfL+vgVyLP3T9R5aZoG33jjmI
-	 elTj94V1FeFbZWnHDBnZzKb7DbkNVnoFtOMDbhe4U+e5XqUk2LgzPdj8vE0nIko+6D
-	 IyFoj+vnovUjy7QSb01BC3WAyaq3qCuiesWrMNWGx1AnL1CxWt8Y/gqGvjMZ/dFk+W
-	 3HpZIdFt9Ql67uBVPnuBsyzQO4wY/yYIXWPXp2ydftiaS2nbHbEfTmVa+PyB7wB5go
-	 cDuc/nYj+SSWQ==
-Message-ID: <sashiko-outbox-261414@kernel.org>
+	b=XyEUvBcyYohcA21KZZaCd6lbPVPOLayS/s797jgVOltxSm11nESbq/u6lnYiWt7mJ
+	 beStcpum9yY5h7YLN5koKxi/vi/CwG4Dzo126AnBTXHzmw/OR/0slmWFFvwDJ3GkXm
+	 8UmqybayXX/+wABC2/3S5fouHlexXhWqMB37JifdlyBrq4xdwHjEKCxvqy6wWn51np
+	 /Vy/0a3pgWwC5eQWO8I56e7Ze8LzjoWnqAnts0QmRMmRD8CAglP7shVTthw9RfahZo
+	 awKqK+arbpfUzdQ9y68vPUk3eHRplkw+VQYduw3DEkLX6dGNt/xXxtH9BZfWu/ppQX
+	 PrqiMcsxUqhZg==
+Message-ID: <sashiko-outbox-261461@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] PCI: dwc: Skip the empty CFG1 window for a two-bus
- ECAM range
+Subject: Re: [PATCH v23 2/5] rust: types: Add Ownable/Owned types
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Felipe Infante de Castro" <felipe.infante.de.castro@gmail.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261210145748.321976-1-felipe.infante.de.castro@gmail.com>
-References: <20261210145748.321976-1-felipe.infante.de.castro@gmail.com>
+To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Lyude Paul" <lyude@redhat.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Christian Brauner" <brauner@kernel.org>, "Rafael
+ J. Wysocki" <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
+ Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
+ Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
+ Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
+ Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Pavel
+ Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Ira
+ Weiny" <iweiny@kernel.org>, "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>, "Johan
+ Hovold" <johan@kernel.org>, "Sumit Semwal" <sumit.semwal@linaro.org>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Dave
+ Jiang" <dave.jiang@intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Saeed
+ Mahameed" <saeedm@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Jonathan
+ Cameron" <jic23@kernel.org>, "Markus Probst" <markus.probst@posteo.de>
+Cc: "Philipp Stanner" <phasta@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org, "Asahi
+ Lina" <lina+kernel@asahilina.net>, "Oliver Mangold" <oliver.mangold@pm.me>, media-ci@linuxtv.org
+In-Reply-To: <20261209-unique-ref-v23-2-e0aaf7edc1b5@kernel.org>
+References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+ <20261209-unique-ref-v23-2-e0aaf7edc1b5@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -60,41 +85,57 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:13:31 +0000
+Date: Thu, 10 Dec 2026 15:32:16 +0000
 
-> With the iATU-based ECAM mechanism and a host bus resource of [bus 00-01]
-> (bus-range =3D <0 1> in a device tree), dw_pcie_config_ecam_iatu() progra=
-ms
-> the CFG0 window for bus 1 and then requests a CFG1 window of zero bytes:
->=20
->   atu.size =3D (SZ_1M * bus_range_max) - SZ_2M;
->=20
-> dw_pcie_prog_outbound_atu() rejects a zero-size window with -EINVAL, the
-> error propagates through dw_pcie_host_init() and the host bridge is never
-> registered.
->=20
-> resource_size() counts both ends of the range, so [bus 00-01] holds two
-> buses. Bus 0 uses the DBI registers and bus 1 uses the CFG0 window. A
-> CFG1 window is needed only from bus 2 on, that is for three buses or
-> more. The early return tests "bus_range_max < 2", which lets the two-bus
-> case through.
->=20
-> Return early for two buses as well.
->=20
-> Tested by replaying dw_pcie_config_ecam_iatu() and
-> dw_pcie_prog_outbound_atu() in user space against memory-backed
-> registers, for every bus count from 2 to 256 at two ECAM bases. Without
-> the change the two-bus case fails with -EINVAL; with it all 510 cases
-> pass and the CFG1 window for three or more buses is unchanged. Not
-> tested on hardware with a two-bus range.
->=20
-> Fixes: f6fd357f7afb ("PCI: dwc: Prepare the driver for enabling ECAM mech=
-anism using iATU 'CFG Shift Feature'")
-> Signed-off-by: Felipe Infante de Castro <felipe.infante.de.castro@gmail.c=
-om>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rust: owned: doctest re-initializes static GlobalLock on KUnit
+  re-runs
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 69e9fdd2ba9d238c14b887cbbbd45db077c15a70
+Author: Asahi Lina <lina+kernel@asahilina.net>
+
+rust: types: Add Ownable/Owned types
+
+This commit adds the Ownable trait and Owned<T> smart pointer type for uniq=
+ue
+ownership of objects with custom drop logic, and re-exports them from
+kernel::types.
+
+Link: https://lore.kernel.org/all/20250202-rust-page-v1-1-e3170d7fe55e@asah=
+ilina.net/
+
+> diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
+> new file mode 100644
+> index 0000000000000..51da9bc7e1f4a
+> --- /dev/null
+> +++ b/rust/kernel/owned.rs
+> @@ -0,0 +1,274 @@
+
+[ ... ]
+
+> +/// // Let's count the allocations to see if freeing works.
+> +/// kernel::sync::global_lock! {
+> +///     // SAFETY: we call `init()` right below, before doing anything e=
+lse.
+> +///     unsafe(uninit) static FOO_ALLOC_COUNT: Mutex<usize> =3D 0;
+> +/// }
+> +/// // SAFETY: We call `init()` only once, here.
+> +/// unsafe { FOO_ALLOC_COUNT.init() };
+
+[Severity: Low]
+Can this doctest call FOO_ALLOC_COUNT.init() more than once?
+
+Kernel doctests run as part of the rust_doctests_kernel KUnit suite,
+which can be re-run via /sys/kernel/debug/kunit/rust_doctests_kernel/run.
+Because FOO_ALLOC_COUNT is static, a re-run calls GlobalLock::init() on
+an already-initialized mutex, violating its safety contract.
+
+Using a const-initialized static kernel::sync::atomic::Atomic<usize>
+instead of global_lock! avoids unsafe runtime initialization and stays
+sound across repeated KUnit runs.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210145748.3219=
-76-1-felipe.infante.de.castro@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-unique-ref=
+-v23-0-e0aaf7edc1b5@kernel.org?part=3D2
