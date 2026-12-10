@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868733;
-	b=IRHB9ubR6wQNCFUMI9oDkAhAdUeMLsB1pct2vwTOHM4ZtBYd65OwmwtX04Ob2OzbwOVN
-	 izU9y00z2Fr5omPX4PlTXU+FCydO0Azq5vuzHiwZIAwyIG3yaNBPn/mREeGALDYBtOo+a
-	 WdLmk+12kN0nE+7KMzJDD0M7+noWUenbjYOvhkZuRTGkJodGpenpjnYAk/Crdj9HcAjt9
-	 3ZgEhyEHKutLmJPcF9GG9AlNwMhC+TcFkbmHlUq8Gh5hFIiEfQ6aE4iWKO6tfOtKuE2v/
-	 wbsIuWdRq4tb+/awKvCRVaFCZYdYwWUC7FpNTW5maAWUYU/IMY9SNSKhWgmDMbr38Bw==
+	t=1796868824;
+	b=iHrix0gA4suKd4vb9GurKvveqaW6hZTsWg5VHsr+L0Her+pqyu04ZxCVe5GKU7F+8qGC
+	 7uiIyqgM68iij+W8RvMV5oRT9YH+SQG9soZyJpplVc/9a+MFl5CgrynmZA8jVpzyOE528
+	 XFGB1sztqbXPskF8rw2Wk2Bn+37AxA9o9BCRUcrni4cmmr0OHzH335SmAerT4DQ5Ea5jp
+	 Y4Gl90DMobaN6jaIj41a5jmd6XM+0n7OPLyh+8leev/kB7XUBZt2HAv9JZCUQwE3cnA4+
+	 qiRca+6l/CGN9wgkPWtq4z5ULLUFc4gyxnSCJI7adUGyXQ6wr6El9F+aIqViQyxoK0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868733;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=f1Bz9CAIZDcCc40ewmHeWYoLTc0r4RMWZTuSk0kTctM=;
-	b=wvk0ptk0O71ZUD+ZwcXXizkBEQ8sVyguauRp1EI9r6Vs79B/6GGZ+4LQyvwVyt6ufj2q
-	 rPo+6I/r6rClktvT01ikzqWokukI8blOKfuAVoOmsQV6ZaHiwTat/eXO2DsmN84Taw/Rn
-	 mHRDyw0g5SZ/Me0NxS2BBzb9FCAmQQDrqktUg8K5gkpTOcWDnDVrOn86Gx6Cq+g40p0vO
-	 FKoiAhv/xB1HZAuInZ2caZ+iBbUh7lhhz6F6Vz8Elai3LAY6ylg6zB93ghIvJN9Zk1Pv1
-	 4ODLN60b+IolfBFPxvUZLDSVqitjFMyiTeH7gqj/baPhDGMJ+gh/haq4k2JMgdlFwuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868824;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=L4hT3aujNnZ+yYfDAUQ7niRzoIoj0f/L+HIBUnBQP2Q=;
+	b=mxApQsJrDY2rFeqHBtAvLNS2Ksa9oSyqBWcL4LZK8HqGIuwnElR7v6NL1Wvx+GbH2KFi
+	 zkhYcY1Bbk8bEuQcvororqgFsHjyG1bfs7Q2UYSpfBcdYTw3WPbnluHV/KqSkj3QXkg7E
+	 o+E1y33r/V2s9abaYunoFqu9AkvypBsz7hV7Nl9zYppdUsomhl+uVXHmnkEf7WeYk7Z8/
+	 thFJ6hG9b2yk8PudewE0IOdkbEtcXrXnes7FAa+ajfMty7lTIn71174qEtn0QDSwXSbAR
+	 IPcPOdwISBXubdOPoaUvO1SlXTJc3ht/RaidFjx2cnD/DuwNwKChjUfimRbmDXucdBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAfdGpeB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Fetq+GuA;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B782C606A325;
-	Thu, 10 Dec 2026 02:12:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD180606A31A;
+	Thu, 10 Dec 2026 02:13:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD180606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAfdGpeB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764A41F00936;
-	Thu, 10 Dec 2026 02:12:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868733;
-	bh=f1Bz9CAIZDcCc40ewmHeWYoLTc0r4RMWZTuSk0kTctM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kAfdGpeBvV1W1UQ+miI0AUN2vZUr7Hidb2ODKfj4TgVIY6WKNasmPnTgcT/8x2sA7
-	 7z67wtmxGiRGVENi8j138lUn5sK2nySPkg92PznJ+Hiy+QmkcZVH/+zUWs4mJgM2yG
-	 fUUoN/FkH7CzbvJNdbqlbSf2WVV6wfkwBt1onZJEFDrIDzY0w27f4Acl84xBTuSgD/
-	 A2NMiwkb1DXo2j5ZZVFmIhNuvfnxJqfyY5sSLTJWe4lwl05OxW75spWoaLCDVZbE9S
-	 2GyYeNvq2wDQv68kaVAaDgh/mWeYmNnzQLcd8WeKYO6Vi+0j/1sv4FOO9ktyyxmH0y
-	 J1icodGu/+znQ==
-Date: Thu, 10 Dec 2026 07:42:06 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Alex Elder <elder@riscstar.com>
-Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
-	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
-Message-ID: <axoKN-bLfnp7kWyM@debian>
-References: <20261105212412.591931-1-elder@riscstar.com>
- <axehCAXfsI3j_eNP@debian>
- <82563915-b13d-4846-85b7-34ff42833790@riscstar.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Fetq+GuA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=L4
+	hT3aujNnZ+yYfDAUQ7niRzoIoj0f/L+HIBUnBQP2Q=; b=Fetq+GuA4tZT5PcHGR
+	DzaN0Rh3ksB41dLRqvccs3KGqmQDnJaNxAbMUM8C7MMOVq3sDblKo+SIWE95bxCJ
+	AUl4a3D+xlcHF/R52cYIE4a1Y0PBX2BJivGeMTbR2ais0vrxiwQ68FwbURRNSI0r
+	RAvPzDoMHAJUMG9H49k7MtCC0=
+Received: from Precision-7960.. (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgC3p3uxChprEDsvJw--.41190S3;
+	Thu, 10 Dec 2026 10:13:07 +0800 (CST)
+From: Hans Zhang <18255117159@163.com>
+To: lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	bhelgaas@google.com,
+	mani@kernel.org,
+	yue.wang@Amlogic.com
+Cc: neil.armstrong@linaro.org,
+	robh@kernel.org,
+	jingoohan1@gmail.com,
+	khilman@baylibre.com,
+	jbrunet@baylibre.com,
+	martin.blumenstingl@googlemail.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hans Zhang <18255117159@163.com>
+Subject: [PATCH 1/2] PCI: meson: Remove dangerous MPS configuration
+Date: Thu, 10 Dec 2026 10:12:59 +0800
+Message-ID: <20261210021300.1804221-2-18255117159@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210021300.1804221-1-18255117159@163.com>
+References: <20261210021300.1804221-1-18255117159@163.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,40 +73,86 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <82563915-b13d-4846-85b7-34ff42833790@riscstar.com>
+X-CM-TRANSID:PCgvCgC3p3uxChprEDsvJw--.41190S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxur45Gr1UWw1rGFWxWF15Jwb_yoW5Xr47pF
+	y3XFs5tF4fJF45Gr4qka1rua13Jas3Cw17JFZIg3yfuFnIk3yUXa42kFWrGryxXrW8Xa4F
+	grn8Jw4UZ3WYqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRBWl9UUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6xMQs2saCrNolAAA3v
 
-On Wed, Dec 09, 2026 at 10:25:38AM -0600, Alex Elder wrote:
-> On 12/8/26 12:18 AM, Manivannan Sadhasivam wrote:
-> > On Thu, Nov 05, 2026 at 03:24:10PM -0600, Alex Elder wrote:
-> > > This series fixes a bug in PCI devicetree handling code.
-> > > 
-> > > If a PCI endpoint function is represented in devicetree, and it
-> > > implements a PCI endpoint bus, its ranges property must be created
-> > > dynamically.  This is because the PCI function's BAR addresses are
-> > > assigned during PCI enumeration, and a static ranges property cannot
-> > > assume a particular static BAR address matches what was assigned.
-> > > 
-> > > The solution is to dynamically generate a ranges property for PCI
-> > > functions defined in devicetree that implement a PCI endpoint bus.
-> > 
-> > Irrespective of the binding comment I made, this series looks good to me.
-> > So FWIW,
-> 
-> And irrespective of Rob's comment, I will be updating the
-> binding to remove those double-spaces.  I'm going to send
-> a new version of this shortly.
-> 
-> If we can agree to defer updating "pci-ep-bus.yaml" (and/or
-> another file under Documentation maybe), I hope this series
-> is close to acceptable.
-> 
+meson_pcie_host_init() previously set the Root Port Max_Payload_Size
+to 256, which was an optimization as long as downstream devices had
+Max_Payload_Size Supported of at least 256.
 
-Fine with me.
+But if a downstream device with MPSS=128 issued a MemRd larger than
+128, it could receive a completion larger than it could handle,
+resulting in a Malformed TLP error.
 
-- Mani
+The PCI core now increases the Root Port MPS as long as it remains
+less than or equal to the MPSS of all downstream devices, so the
+dangerous meson optimization is no longer necessary.
 
+Remove meson_set_max_payload() and related code.
+
+Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+Signed-off-by: Hans Zhang <18255117159@163.com>
+Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+---
+ drivers/pci/controller/dwc/pci-meson.c | 19 -------------------
+ 1 file changed, 19 deletions(-)
+
+diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+index fbc3485e070e..2cdbc56fb21e 100644
+--- a/drivers/pci/controller/dwc/pci-meson.c
++++ b/drivers/pci/controller/dwc/pci-meson.c
+@@ -21,7 +21,6 @@
+ 
+ #define to_meson_pcie(x) dev_get_drvdata((x)->dev)
+ 
+-#define PCIE_CAP_MAX_PAYLOAD_SIZE(x)	((x) << 5)
+ #define PCIE_CAP_MAX_READ_REQ_SIZE(x)	((x) << 12)
+ 
+ /* PCIe specific config registers */
+@@ -37,7 +36,6 @@
+ #define PM_CURRENT_STATE(x)		(((x) >> 7) & 0x1)
+ 
+ #define PORT_CLK_RATE			100000000UL
+-#define MAX_PAYLOAD_SIZE		256
+ #define MAX_READ_REQ_SIZE		256
+ #define PCIE_RESET_DELAY		500
+ #define PCIE_SHARED_RESET		1
+@@ -273,22 +271,6 @@ static int meson_size_to_payload(struct meson_pcie *mp, int size)
+ 	return fls(size) - 8;
+ }
+ 
+-static void meson_set_max_payload(struct meson_pcie *mp, int size)
+-{
+-	struct dw_pcie *pci = &mp->pci;
+-	u32 val;
+-	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+-	int max_payload_size = meson_size_to_payload(mp, size);
+-
+-	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+-	val &= ~PCI_EXP_DEVCTL_PAYLOAD;
+-	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+-
+-	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
+-	val |= PCIE_CAP_MAX_PAYLOAD_SIZE(max_payload_size);
+-	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+-}
+-
+ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+ {
+ 	struct dw_pcie *pci = &mp->pci;
+@@ -363,7 +345,6 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+ 
+ 	pp->bridge->ops = &meson_pci_ops;
+ 
+-	meson_set_max_payload(mp, MAX_PAYLOAD_SIZE);
+ 	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
+ 
+ 	return 0;
 -- 
-மணிவண்ணன் சதாசிவம்
+2.43.0
+
