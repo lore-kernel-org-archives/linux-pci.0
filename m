@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889225;
-	b=DY9zRn0icfYm6ucq/A0sG8KefvNAsxM3kdzlz1Ubjd1TGrjLZ7bMOBVBrAGVWJj5Q2vg
-	 alQGkyZHMY7fltWefr0jqvNVc93nJ3VJj208dFFXFxcG8iJfmOGaTBaawOruUjpfvy6E4
-	 RAOIOBSziOQd2YpNjIKyMZBw9UjnFVXWVgFJHLK4I0IFDUNK7XHt7weDoXHbnpqW3QQTO
-	 O+zZrbHW9nOWZsNm8/pUnTp6soKbVvlRwE9AQ60RfrTPGGt4kcqTfSIY8n1peoSQQx+Ml
-	 pTZZIsHxVBzOGiA8hEJWrzM0qmwFM4sVZNjxf0TukSniY4kVLsSzSVJqPXDYTFX6AQQ==
+	t=1796889339;
+	b=0jveGdn2hem21cmuMvdPWlLoepjYavibD7Eve1KLpOYmk50mxHco8PZrd3PpiICF5E1t
+	 TeEbcL/UQD37owzSgdrvcUnBdgWLeSc7u+tfg40Jb+Fh3PHeu2QfiZ3K7i5e33bjcpT29
+	 GcqpGhafQLvIv0I4Q8noQfhTPS6gJfichKQB5bPID55m1qjiujHAcdTiXXdV7ll2yMhOP
+	 bxRdDdhJgsvuKRbB3NNBcqEMa6SEwkH5dJsl8LnrPwoWAzMob6Ks12CNqc6ygX2nTEXEH
+	 WXC9E1sHmM5LnkoOq+LEGzv3BXJ9BwKwjdbRBxXw/A8CWl408koo6qEPvKNbjVk8Jiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889339;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4MDBl1E9bZjhaxzJMMOGOnmf1TGCqbON8Whuy/TC2Yk=;
-	b=EmG6aTmdxCAdOcbj34H5zzHqPSsYMcUXRdRbtIqxNUTLv8j7C+aSA2AW3ZKjloL2toP2
-	 nsPRYYLagBjbCcwvzynXJc4HLJdqQBdYNVGLi9YRdo0iCGqtfdqGuke4D46N1iepfWsXh
-	 hGyOLLXj+Rb+J08u09X9mcFvf+iQ1EIvQGgwaYlClumq31Ny3AFYzoLJNyYnB0fo9NDqd
-	 2spSgeFSr03Icy7rh1sUVBCS9N6/ZUeAxnZUnW5NIRvt90CPsbb5+gra+BQYHxeIFl/mo
-	 ErDZfhuW77J/t7ND7vMIEPwUtl6/YKVeSL8VEs68hEeGUIA0/LBtPsXQChA6Xo+oEzA==
+	bh=RLKzaO7tPIrzBQIZgcms+DP8e34dilvEqVSZU8dOKbY=;
+	b=0X196Rujx2rvKQGhrTImGZUojjtaXJiRbAfMMK2OivXy9S8veI9oGl/Tpo/bK1Mz8lCA
+	 ST/EUE50QeggG14gHuJv3GxIoeIQVMJYWInFalrpWkMx+RTNj39f/OAul0nrRVf6ZCt2l
+	 Ty42Midv0hhxmpEzqyw4Aq9+IZazY/MSy5zqChpVyiKvdVmstbi/tIqu6yz39WuWAnXfg
+	 qUxzsL3Bpfv+LjURat5Bpo4DChbz0o450lz6S8niNpyp8fZ7MG9BMD6xpxAQ6M12f8hKJ
+	 LKCyK8ihxprpzdhWqKPaosPGP/8eOoJN+iZasfn1RTgzhpbfFRbpqa13/cnB2Uv909g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asHcUAyx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kizs6Q72;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F864606A31A;
-	Thu, 10 Dec 2026 07:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811AF606A327;
+	Thu, 10 Dec 2026 07:55:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asHcUAyx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C768F1F00936;
-	Thu, 10 Dec 2026 07:53:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kizs6Q72
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD41F1F0092B;
+	Thu, 10 Dec 2026 07:55:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796889225;
-	bh=4MDBl1E9bZjhaxzJMMOGOnmf1TGCqbON8Whuy/TC2Yk=;
+	s=k20260515; t=1796889339;
+	bh=RLKzaO7tPIrzBQIZgcms+DP8e34dilvEqVSZU8dOKbY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=asHcUAyxRQbCZ5abqM+QsnJO2R4i5DAO2VHO3enqo/4QTNYP+Fv6Btx7CswolmOUw
-	 MLP3AHWYTXvRL06TqqpuBFkcc39oN2z+bPG5nP+C09nRNXr8Kovd+K7MyjNNAZYZVy
-	 hqYoVo8UTZuVJRU5yx5JBbDEzLkNhp7BZCqaffM7cm3fQuVZGIM3FIvqhquIxNwx7b
-	 4lBWOWaGekZ0NJaqH5hJ01Ab4IkpuI23ZO72i4me1nOLDIgH3Z6pQ3Gak1iNsbntJ8
-	 skdGpvfysCxykdnXSXbMrMy343oKP4BSOf9kycG69P8dN2dDUoenUwHqtjgBav150O
-	 QlO75vJK1D0Ww==
-Message-ID: <sashiko-outbox-260446@kernel.org>
+	b=kizs6Q722lufk8lHYLwaKzjSYLIVWLWqASvkiTj6UOGZgTiE5cAIK1EwYjWuhryyS
+	 NVVWjGqm9FZBnR5oEm02/bIr4H3S+Kb4rP4pWa5buesAkark4xDrQqtgASXxGTbwRZ
+	 +1J9PW9IXdbP5+9WKppWcxe7M3bjBvcg5RtDoN2XDWu+jUBuwdmx2rN4YZyo8zjKQK
+	 MSxMDGIue9OtNvBlCNmlzGnD8W34/otnXeZy6ehYC/Vo5oU3q9/txUMhoL99AASKtV
+	 fjMcm88XWVdlnEQo5Pv+qQCBN6eKICooXuCCa3dNTCcl+iRZ3hNFpMa162dOUg7lE1
+	 7ctaoMkHjzRaA==
+Message-ID: <sashiko-outbox-260451@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 12/17] PCI: rcar-gen4: Recover the Root Port on link
- down
+Subject: Re: [PATCH v7 09/17] PCI: rcar-gen4: Add Root Port reset support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Koichiro Den" <den@valinux.co.jp>
 Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261210072951.3662349-13-den@valinux.co.jp>
+In-Reply-To: <20261210072951.3662349-10-den@valinux.co.jp>
 References: <20261210072951.3662349-1-den@valinux.co.jp>
- <20261210072951.3662349-13-den@valinux.co.jp>
+ <20261210072951.3662349-10-den@valinux.co.jp>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,166 +60,288 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:53:44 +0000
+Date: Thu, 10 Dec 2026 07:55:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] PCI: rcar-gen4: pre-reset DBI access in link-down work risks
-  R-Car S4 hang
-- [Medium] PCI: rcar-gen4: reinit_pending can stay stuck true after
-  link-down recovery
-- [Medium] PCI: rcar-gen4: TOCTOU race in
-  rcar_gen4_pcie_link_down_work() causes bus UAF
-- [Low] PCI: rcar-gen4: unconditional lock in
-  rcar_gen4_pcie_handle_link_down()
+- [High] PCI: rcar-gen4: request_firmware() called in
+  rcar_gen4_pcie_reset_root_port()
+- [High] PCI: rcar-gen4: Root Port reset omits core/PHY reset on V4H/V4M
+- [High] PCI: rcar-gen4: unsynchronized DBI access during
+  reset_root_port()
+- [Medium] PCI: rcar-gen4: missing ltssm_control() unwind in
+  rcar_gen4_pcie_start_link()
+- [Medium] PCI: rcar-gen4: phy_powered desyncs on error in
+  rcar_gen5_pcie_ltssm_control()
+- [Medium] PCI: rcar-gen4: uncached request_firmware() during Root Port
+  reset
+- [Medium] PCI: rcar-gen4: uncleared PCIEINTSTS0 latches allow DBI read
+  during reset
+- [Low] PCI: rcar-gen4: rcar_gen4_pcie_host_msi_init() mixes goto and
+  scoped_guard()
 --
 
-commit eda0daa67f72e2c032f821e1f27f21964c60db09
+commit 6c179c8e8f09cdf58bb1fc60a6ba040be35757a7
 Author: Koichiro Den <den@valinux.co.jp>
 
-PCI: rcar-gen4: Recover the Root Port on link down
+PCI: rcar-gen4: Add Root Port reset support
 
-This commit detects latched PCIe link-down reset requests in the R-Car
-Gen4 interrupt handler before DBI is accessed, masks the APP interrupt
-sources, and schedules a freezable work item to recover or reset the
-Root Port.  It also arms and disarms Root Port events around enumeration,
-teardown, and suspend/resume, aborting suspend while recovery is pending.
+This commit implements the host bridge reset_root_port() callback for R-Car
+Gen4 and Gen5 PCIe controllers so PCI error recovery can reset and
+reinitialize the controller without releasing clocks or the Gen5 PHY.  It
+also adds a spinlock and flag to keep APP interrupts masked across a reset
+and tracks Gen5 PHY power state to avoid double phy_power_off() calls.
 
 > diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/co=
 ntroller/dwc/pcie-rcar-gen4.c
-> index 78ad454083d08..c8523664ed697 100644
+> index e910c623549e6..4d204cc74a029 100644
 > --- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
 > +++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
 
 [ ... ]
 
-> @@ -615,6 +651,50 @@ static int rcar_gen4_pcie_host_msi_init(struct dw_pc=
-ie_rp *pp)
->  	return ret;
+> @@ -322,6 +332,21 @@ static void rcar_gen4_pcie_common_deinit(struct rcar=
+_gen4_pcie *rcar)
+>  	clk_bulk_disable_unprepare(DW_PCIE_NUM_CORE_CLKS, dw->core_clks);
 >  }
 > =20
-> +/*
-> + * Consume a latched reset request and start recovery. Returns true if D=
-BI
-> + * must be left alone: a request was just consumed or recovery is pendin=
-g.
-> + */
-> +static bool rcar_gen4_pcie_handle_link_down(struct rcar_gen4_pcie *rcar)
+> +/* Reset and restore registers while clocks and PHY remain initialized. =
+*/
+> +static int rcar_gen4_pcie_common_reinit(struct rcar_gen4_pcie *rcar)
 > +{
-> +	u32 status;
+> +	int ret;
 > +
-> +	guard(raw_spinlock_irqsave)(&rcar->app_lock);
+> +	ret =3D rcar_gen4_pcie_reset(rcar);
+> +	if (ret)
+> +		return ret;
 > +
-> +	status =3D readl(rcar->base + PCIERSTSTS) &
-> +		 readl(rcar->base + PCIERSTSTSEN) & LINK_DOWN_RESET_MASK;
-
-[Severity: Low]
-Can this avoid taking rcar->app_lock and reading PCIERSTSTSEN on the
-steady-state fast path?
-
-When pp->use_imsi_rx is enabled (on DTBs without msi-parent or msi-map),
-rcar_gen4_pcie_msi_irq_handler() calls this on every endpoint MSI
-interrupt.  In steady state, reading PCIERSTSTS and checking
-READ_ONCE(rcar->reinit_pending) before taking app_lock would avoid the
-per-MSI spinlock and second APP MMIO read.
-
-> +	if (status) {
-> +		/* The sources are only enabled while armed with no reinit pending. */
-> +		rcar->reinit_pending =3D true;
-> +		rcar_gen4_pcie_app_irq_sync_locked(rcar);
-> +		writel(status, rcar->base + PCIERSTSTSCLR);
-> +		/* Keep recovery outside device suspend/resume. */
-> +		queue_work(system_freezable_wq, &rcar->link_down_work);
-> +	}
+> +	if (rcar->drvdata->configure)
+> +		rcar->drvdata->configure(rcar);
 > +
-> +	return rcar->reinit_pending;
+> +	return 0;
 > +}
 
 [Severity: High]
-Can scheduling link_down_work immediately still issue DBI reads inside
-the ~300 us post-link-down hazard window on R-Car S4?
+Does omitting DW_PCIE_CORE_RST and APP_HOLD_PHY_RST break Root Port reset on
+R-Car V4H and V4M?
 
-On SMP, the worker can run well within 300 us and enter
-pci_host_handle_link_down() -> pcie_do_recovery().  Before
-reset_subordinates() resets the controller, pcie_do_recovery() runs
-pci_pm_runtime_get_sync() and report_frozen_detected() across the
-hierarchy.
+rcar_gen4_pcie_common_reinit() only toggles DW_PCIE_PWR_RST through
+rcar_gen4_pcie_reset(), leaving DW_PCIE_CORE_RST continuously deasserted.
+As documented in 295657e392df ("PCI: rcar-gen4: Add Application/Local
+register reset control"), reinitializing R-Car V4H without toggling
+DW_PCIE_CORE_RST causes DBI reads to return all zeroes, which lets
+rcar_gen4_pcie_reset_root_port() return 0 with a wedged controller because
+dw_pcie_wait_for_link() errors are ignored.
 
-If the Root Port or a downstream device is runtime-suspended (or an
-error_detected() callback accesses config space), Root Port config
-accesses hit DBI directly, and downstream config accesses call
-rcar_gen4_pcie_link_up() -> dw_pcie_link_up_debug_check() ->
-dw_pcie_readl_dbi(pci, PORT_LINK_DEBUG1) because RDLH_LINK_UP and
-SMLH_LINK_UP stay latched in PCIEINTSTS0.  Issuing those DBI reads
-within ~300 us of link down can hang the R-Car S4 host.
+In addition, rcar_gen4_pcie_ltssm_control(rcar, false) only clears
+APP_LTSSM_ENABLE without re-asserting APP_HOLD_PHY_RST, and BIT(17) in
+phy_base + 0x0f8 from the initial firmware download is never cleared.  When
+dw_pcie_start_link() calls rcar_gen4_pcie_ltssm_control(rcar, true), the
+cold PHY register programming, BIT(18) poll, and firmware reload run against
+a PHY that was never put back into reset.
 
-> +
-> +static void rcar_gen4_pcie_link_down_work(struct work_struct *work)
-> +{
-> +	struct rcar_gen4_pcie *rcar =3D
-> +		container_of(work, struct rcar_gen4_pcie, link_down_work);
-> +	struct pci_host_bridge *bridge =3D rcar->dw.pp.bridge;
-> +	struct pci_dev *port;
-> +
-> +	/* Serialize the absence check and controller reset against rescans. */
-> +	pci_lock_rescan_remove();
-> +	port =3D pci_get_slot(bridge->bus, PCI_DEVFN(0, 0));
-> +	if (!port)
-> +		bridge->reset_root_port(bridge, NULL);
-> +	pci_unlock_rescan_remove();
-> +
-> +	if (port) {
-> +		pci_host_handle_link_down(port);
-> +		pci_dev_put(port);
+[ ... ]
+
+> @@ -563,9 +603,11 @@ static int rcar_gen4_pcie_host_msi_init(struct dw_pc=
+ie_rp *pp)
+>  	writel(0, rcar->base + AXIINTCCONT);
+> =20
+>  	/* Deconfigure MSI interrupt signal */
+> -	val =3D readl(rcar->base + PCIEINTSTS0EN);
+> -	val &=3D ~MSI_CTRL_INT;
+> -	writel(val, rcar->base + PCIEINTSTS0EN);
+> +	scoped_guard(raw_spinlock_irqsave, &rcar->app_lock) {
+> +		val =3D readl(rcar->base + PCIEINTSTS0EN);
+> +		val &=3D ~MSI_CTRL_INT;
+> +		writel(val, rcar->base + PCIEINTSTS0EN);
 > +	}
-> +}
+> =20
+>  	return ret;
+>  }
+
+[Severity: Low]
+This isn't a runtime bug, but rcar_gen4_pcie_host_msi_init() mixes goto err
+with scoped_guard(), which include/linux/cleanup.h advises against.  Either
+use raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() under the err label
+or drop the goto.
+
+[ ... ]
+
+> @@ -661,14 +703,87 @@ static int rcar_gen4_pcie_host_setup(struct dw_pcie=
+_rp *pp)
+
+[ ... ]
+
+> +/*
+> + * R-Car Gen4 SoC PCIe controllers and R-Car Gen5 SoC PCIe4 controller h=
+ave
+> + * a single Root Port per instance, so the 'pci_dev' is ignored and the =
+whole
+> + * controller is reset. The PCI core serializes the callers through its
+> + * device locks.
+> + */
+> +static int rcar_gen4_pcie_reset_root_port(struct pci_host_bridge *bridge,
+> +					  struct pci_dev *pdev)
+> +{
+> +	struct rcar_gen4_pcie *rcar =3D dev_get_drvdata(bridge->dev.parent);
+> +	struct dw_pcie *dw =3D &rcar->dw;
+> +	struct dw_pcie_rp *pp =3D &dw->pp;
+> +	struct device *dev =3D dw->dev;
+> +	int ret;
+> +
+> +	/* A failed resume may have left the controller powered down. */
+> +	if (dw->suspended)
+> +		return -EBUSY;
+> +
+> +	rcar_gen4_pcie_quiesce_irqs(rcar);
+> +
+> +	dw_pcie_stop_link(dw);
+> +
+> +	rcar_gen4_pcie_host_perst_assert(pp, true);
+> +
+> +	ret =3D rcar_gen4_pcie_common_reinit(rcar);
+> +	if (ret)
+> +		goto out;
+
+[Severity: High]
+Can concurrent Root Port config-space reads hit DBI while DW_PCIE_PWR_RST is
+asserted or settling and trigger an arm64 SError?
+
+rcar_gen4_pcie_reset() holds DW_PCIE_PWR_RST asserted for 1 ms and sleeps
+another 1 ms for asynchronous reset settling, during which DBI accesses
+generate an SError on R-Car V4H.  World-readable Root Port sysfs attributes
+such as current_link_speed_show() call pci_bus_read_config_*() without
+taking device_lock() or checking block_cfg_access:
+
+CPU0                                CPU1
+rcar_gen4_pcie_reset_root_port()
+  rcar_gen4_pcie_common_reinit()
+    rcar_gen4_pcie_reset()
+      reset_control_assert(...)
+      fsleep(1000)                  current_link_speed_show()
+                                      pcie_capability_read_word(...)
+                                        dw_pcie_own_conf_map_bus()
+                                          readw(dbi_base + ...) <-- SError
+
+Additionally, pci_try_reset_function() (for example via
+vfio_pci_ioctl_reset()) only locks the child endpoint, leaving
+root_port->block_cfg_access cleared so /sys/bus/pci/devices/<rp>/config also
+reads pci->dbi_base directly during the reset.  DWC debugfs files also read
+DBI without synchronizing against reset_root_port().
 
 [Severity: Medium]
-Can rcar->reinit_pending stay stuck true if pci_host_handle_link_down()
-returns without calling bridge->reset_root_port()?
+Can stale PCIEINTSTS0 link-up latches let a concurrent child config read hit
+DBI during rcar_gen4_pcie_reset()?
 
-Inside pci_host_handle_link_down() -> pci_host_reset_root_port() ->
-pci_bus_error_reset() -> pci_reset_bridge(), bridge->reset_root_port()
-is skipped with -ENOTTY if any downstream device has
-PCI_DEV_FLAGS_NO_BUS_RESET set (failing pci_bus_resettable() in
-pci_bus_reset()), or if concurrent Root Port removal cleared
-port->subordinate.
+dw_pcie_stop_link() disables LTSSM in rcar_gen4_pcie_stop_link() without
+clearing RDLH_LINK_UP | SMLH_LINK_UP in PCIEINTSTS0CLR, so those latches
+remain set until rcar_gen4_pcie_start_link() runs after the reset:
 
-When that happens, rcar->reinit_pending is never cleared, leaving
-MSI_CTRL_INT and LINK_DOWN_RESET_MASK permanently masked and causing
-rcar_gen4_pcie_suspend_noirq() to permanently reject suspend with
--EBUSY.  Checking rcar->reinit_pending after pci_host_handle_link_down()
-and falling back to bridge->reset_root_port() would prevent the
-controller from wedging.
+CPU0                                CPU1
+rcar_gen4_pcie_reset_root_port()
+  dw_pcie_stop_link()
+    /* PCIEINTSTS0 still latched */
+  rcar_gen4_pcie_reset()
+    reset_control_assert(...)
+    fsleep(1000)                    current_link_speed_show()
+                                      dw_pcie_other_conf_map_bus()
+                                        rcar_gen4_pcie_link_up()
+                                          dw_pcie_link_up_debug_check()
+                                            readl(dbi_base...) <-- SError
+
+Clearing RDLH_LINK_UP | SMLH_LINK_UP via PCIEINTSTS0CLR in
+rcar_gen4_pcie_stop_link() would make rcar_gen4_pcie_link_up() return false
+from the APP register without touching DBI.
+
+> +
+> +	ret =3D rcar_gen4_pcie_host_setup(pp);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret =3D dw_pcie_setup_rc(pp);
+> +	if (ret)
+> +		goto out;
+> +
+> +	ret =3D dw_pcie_start_link(dw);
+> +	if (ret)
+> +		goto out;
+
+[Severity: High]
+Can dw_pcie_start_link() deadlock or fail permanently by invoking
+request_firmware() during a runtime Root Port reset on R-Car V4H/V4M?
+
+dw_pcie_start_link() calls rcar_gen4_pcie_ltssm_control(rcar, true) ->
+rcar_gen4_pcie_download_phy_firmware(), which calls request_firmware() while
+PCI bus/rescan locks are held and the link is stopped.  If /lib/firmware is
+on storage behind the resetting Root Port, request_firmware() deadlocks
+waiting for I/O from the frozen controller; if the firmware was only in
+initramfs, the reset fails with -ENOENT and leaves rcar->reinit_pending set
+with APP interrupts permanently masked.
 
 [Severity: Medium]
-Does dropping pci_rescan_remove_lock before pci_host_handle_link_down()
-leave a use-after-free race on port->subordinate?
+Does releasing the PHY firmware buffer after probe force uncached filesystem
+I/O during runtime Root Port reset?
 
-Holding a reference on port keeps struct pci_dev alive, but does not
-prevent a concurrent sysfs removal from freeing port->subordinate while
-pcie_do_recovery() walks the bridge without pci_rescan_remove_lock or
-pci_bus_sem:
+rcar_gen4_pcie_download_phy_firmware() calls release_firmware(fw) after
+probe, and the firmware loader cache is only active across system
+suspend/resume (FW_LOADER_NO_CACHE at runtime), so a runtime reset performs
+a synchronous filesystem read via kernel_read_file_from_path_initns().  When
+error recovery or a bridge reset quiesces an NVMe drive behind the Root Port
+via nvme_dev_disable(), its I/O queues remain frozen until reset_root_port()
+returns, deadlocking a rootfs read for /lib/firmware/rcar_gen4_pcie.bin;
+retaining the firmware image in the driver from probe would avoid filesystem
+I/O during reset.
 
-CPU0 (kworker)                    CPU1 (sysfs remove)
-rcar_gen4_pcie_link_down_work()
-  pci_lock_rescan_remove()
-  port =3D pci_get_slot(...)
-  pci_unlock_rescan_remove()
-                                  pci_stop_and_remove_bus_device_locked()
-                                    pci_remove_bus_device(port)
-                                      pci_remove_bus(port->subordinate)
-                                        ... -> kfree(bus)
-  pci_host_handle_link_down(port)
-    pcie_do_recovery(port, ...)
-      pci_walk_bridge(port, ...)
-        pci_walk_bus(port->subordinate, ...)  <-- use-after-free
-                                      port->subordinate =3D NULL
+[Severity: Medium]
+Does rcar_gen4_pcie_reset_root_port() leave PERST# deasserted and LTSSM
+running when dw_pcie_setup_rc() or dw_pcie_start_link() fails?
 
-If port->subordinate becomes NULL between the pci_pm_runtime_get_sync
-and pci_pm_runtime_put walks in pcie_do_recovery(), the runtime PM
-reference count on the Root Port also becomes unbalanced.
+Jumping directly to out leaves PERST# deasserted, LTSSM enabled, and the
+Gen5 PHY powered on while rcar->reinit_pending keeps APP interrupts masked.
+
+Similarly, in rcar_gen4_pcie_start_link(), if rcar_gen5_pcie_speed_control()
+times out after rcar_gen5_pcie_ltssm_control(rcar, true) has called
+phy_power_on() and set rcar->phy_powered =3D true, it returns without calli=
+ng
+ltssm_control(rcar, false).  Both dw_pcie_host_init() and
+dw_pcie_resume_noirq() bypass err_stop_link on dw_pcie_start_link() failure
+and call phy_exit() with phy->power_count still 1, leaving rcar->phy_powered
+stuck at true so a subsequent resume skips phy_power_on().
+
+[ ... ]
+
+> @@ -944,11 +1061,17 @@ static int rcar_gen5_pcie_ltssm_control(struct rca=
+r_gen4_pcie *rcar, bool enable
+>  	}
+>  	writel(val, rcar->base + PCIERSTCTRL1);
+> =20
+> +	/* A reset retry may find the PHY already powered off. */
+> +	if (enable =3D=3D rcar->phy_powered)
+> +		return 0;
+> +
+>  	if (enable)
+>  		phy_power_on(rcar->phy);
+>  	else
+>  		phy_power_off(rcar->phy);
+> =20
+> +	rcar->phy_powered =3D enable;
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can setting rcar->phy_powered unconditionally desynchronize it from
+phy->power_count when phy_power_on() or phy_power_off() fails?
+
+In drivers/phy/phy-core.c, a failed phy_power_on() rolls back regulator and
+runtime PM references and leaves phy->power_count at 0, so setting
+rcar->phy_powered =3D true causes the next phy_power_off() to underflow
+phy->power_count to -1 with unbalanced runtime PM and regulator puts.
+Conversely, a failed phy_power_off() leaves phy->power_count at 1, so
+setting rcar->phy_powered =3D false skips any retry and leaks PHY power
+references.  Even if the return value is ignored, rcar->phy_powered should
+only be updated when the PHY call returns 0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210072951.3662=
-349-1-den@valinux.co.jp?part=3D12
+349-1-den@valinux.co.jp?part=3D9
