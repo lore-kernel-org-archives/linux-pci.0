@@ -1,59 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866246;
-	b=qC2lBhsXd6AZcWbwZPJeSuyCL82xX5ctqk3DMUzK/4V6Azk9OmaN125urbo7PIXZpEAH
-	 WeIJAjScMNSA7HG4S8Ag2hEGeA/tGX0A9b+z6iod8pzhmk7jxdLV3KpkLWOGBubZ9Nbav
-	 oHyUV8qmUV8n5gGKVnSOfxJAiCVqcDpZ0/OXcVQoB9fifxwS4JhekM+E1H8TYbVZBeNde
-	 qYO9wXtXmE0MMs18z4DzNXngg2T9WwuiKm5DDvHawjmM7mIfnlDhKkRYk611vmYGY2JMi
-	 uzsDCb+ZWd5gnygOdSBZmQor53qssAF/ycafnXFF96RBHkVTz98NyKefJaM0sa/g9DA==
+	t=1796866922;
+	b=EUa91x6qQECK0zwqa0ru3kiaa831LCZ+ll1wze2xrlw40u23wK1rKMv7Bsvfw/BbqAr6
+	 jXfwQ3dt7Bx8mP2gwAauRzFDv3rIH1xNB+KBU5W+GouJN6a99GoMH1q5zfeoPVsDxFI1k
+	 UGbgc01JvCjdSMHZ72iarPKvXZDC9+2cDvs/SZHh2K3OfyQhsEqEFM1oGGWa/V80NOQBh
+	 9K3lq0Hk7esXo/Kcd7X+8/6dfji8hfvu7iEZbR8b6fKYyLjsrLMzRa5HAMs+oujMUNZCJ
+	 kumqtVW2uRIifkMTLrpwU+LUKFDed/lm2iDLlLA74+yTUGYVnZx0CNVGTKTiBY7Jl8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866246;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=WtSqcQwYRTQsQ2rJqbgtyPG0H3sy3IYTeONOqhsLqxc=;
-	b=eVZFC60MW3mIZLjlzfUMyZBmsheo1s/PRTe5zH45lSFt7+93Y5oIxhaltXfHogxk3vDH
-	 sfM4TEOV8V29jJGDBFTYaa8ImLdDS8KRDUOnG4aTZ7ylxm4GipAZSjcxRLwXhkMida8ut
-	 E3BQfyp1qYEiSOctpxH1Y81f19OCskdcjrCY/Dur6yLxqgEmjRKoN/cckr9SjtNbKBMFJ
-	 wc0QwFcBH7sphvIknb3xVTK2Tiw5oBTf6EQDfGDVn7+7pKrWDkDPfXpqNH15PhrCaWciM
-	 +Rc5Tbu/x1VlQGlQrrMq1QZxVV+Ie5XIa9OdqHWHLID52hEIR9baDi3dcEgQMW+ECxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866922;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=ieMplnS5HrY39vxoqK7Zrfrvge0oZSjt4eirxOSm8ds=;
+	b=nOUwbpLwjNX9DPR4DTvufVish7unruJayVxEB0eI/wUduuHX2oFQwkUbZyzFfqmjkcNo
+	 VY125uZ0+uopVfXDhWgbBnkLejFsi0eTEFJM3+8820/tygI7Q8ch7KyYb9TWRU22duroG
+	 9btNauGT9o+qN4T+p9tdtcSwO63SxmxGfICJ0F2yttIXp9rII8C7tMm+pZdeF7yCIkHqg
+	 r5y6hwoBPOkRB5//z/DtTCBQJkBT2W/pDFhvdnSZS7FQ9T2CaTRw22OwqlkmFg850IWwV
+	 1J9juHTXs04sWyDr3AEouuf5HV+zR35QokRYECYVhiqAuAdoGcF+W1sqsiL4ffk/AiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GeTvyRmH;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="keeEy/UH";
+	arc=none smtp.remote-ip=220.197.32.73
+Received: from mail-m3273.qiye.163.com (mail-m3273.qiye.163.com [220.197.32.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F815606A31A
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 01:30:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F815606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA48606A31A;
+	Thu, 10 Dec 2026 01:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA48606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GeTvyRmH
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796866242; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=WtSqcQwYRTQsQ2rJqbgtyPG0H3sy3IYTeONOqhsLqxc=;
-	b=GeTvyRmHdnzn6Jj3GDaToSZ7236pe8SSTqVVSbOYGi0Hd8O8EI5Ey9vfhqso9Ivio7BK7A5wCuCbkSDRgwt1aDHwsCARLmfMD7krQRbrDDq2o5qRxdlbsE1vg/TNCMOp7rvSNDSBUNVbeEasMHeHAtfalFa/ONcTZ5HTOy2LA/k=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R621e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGuxsWw_1796866241;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XGuxsWw_1796866241 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 09:30:41 +0800
-Date: Thu, 10 Dec 2026 09:30:40 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: sashiko-reviews@lists.linux.dev, Bjorn Helgaas <bhelgaas@google.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Niklas Cassel <cassel@kernel.org>
-Cc: linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2] PCI: Quirk devices with broken MRRS function under
- PCIE_BUS_PERFORMANCE mode
-Message-ID: <axoAwETnjH_Lj9vP@U-2FWC9VHC-2323.local>
-References: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
- <sashiko-outbox-241520@kernel.org>
- <aw5lRmuYWe_7Lqvd@U-2FWC9VHC-2323.local>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=keeEy/UH
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 705f39562;
+	Thu, 10 Dec 2026 09:41:51 +0800 (GMT+08:00)
+Message-ID: <88b1fa1d-7ad3-4ad0-9cc1-06ce6b6166d8@rock-chips.com>
+Date: Thu, 10 Dec 2026 09:41:47 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,52 +48,87 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <aw5lRmuYWe_7Lqvd@U-2FWC9VHC-2323.local>
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Damien Le Moal <dlemoal@kernel.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>,
+ Koichiro Den <den@valinux.co.jp>, Heiko Stuebner <heiko@sntech.de>,
+ linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH 5/5] arm64: dts: rockchip: Set refclk-mode in the ROCK 5B
+ PCIe overlays
+To: Niklas Cassel <cassel@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+References: <20261206222606.2922399-7-cassel@kernel.org>
+ <20261206222606.2922399-12-cassel@kernel.org>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261206222606.2922399-12-cassel@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25d9d299003a4kunmf7ef9b2f112a3c
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSx8ZVk8ZT0lDGB4eS0xDSFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=keeEy/UHRDmK21DNQFmMqm0c4JZggmf4WnvOSsg4ocO533c0aFirU9itQ3NBOKSIAVlSeqQ/iH3X5EGpzKPnz9MRTyV74QFxq3hfPvxLrWmBfT6V2Zy8/Y3kU7bTiM3L/u5LvcIGiK/JUTFZJSm7Fvx6GBl/ktA17/TR52Zau0g=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=ieMplnS5HrY39vxoqK7Zrfrvge0oZSjt4eirxOSm8ds=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, Dec 01, 2026 at 02:12:22PM +0800, Feng Tang wrote:
-[...]
-> > [Severity: Medium]
-> > Does pcie_find_sbmps() leave the Root Port's MPS larger than the
-> > endpoint's effective MPS when a broken_mrrs device sits behind an
-> > intermediate switch or bridge with a smaller pcie_mpss?
-> > 
-> > pcie_find_sbmps() only checks dev->pcie_mpss on the broken_mrrs endpoint
-> > itself, whereas the subsequent top-down walk in pcie_write_mps() clamps
-> > each device's MPS to min(mps, pcie_get_mps(dev->bus->self)).  If a Root
-> > Port supports 512B, an intermediate switch supports 128B, and the
-> > broken_mrrs endpoint supports 256B, the Root Port is set to 256B while
-> > the switch and endpoint are clamped to 128B, so the Root Port can still
-> > return 256B CplD packets that trigger Malformed TLP errors.
+Hi Niklas,
+
+在 2026/12/07 星期一 6:26, Niklas Cassel 写道:
+> Both overlays configure the PCIe3_4L controller for SRNS, but only for
+> the PHY, using the vendor specific rockchip,rx-common-refclk-mode
+> property. Also describe the Link with the generic refclk-mode property,
+> so that e.g. the Slot Clock Configuration bit gets cleared.
 > 
-> Thanks for the review, I think its possible, but it's fine. In the case
-> you mentioned, the device with broken MRRS does have the capability to
-> handle 256B CplD packet, and it may not trigger error, as it is capable
-> to handle 256B packet, and it already doesn't follow PCIe MPS/MRRS
-> strictly.
+> Keep rockchip,rx-common-refclk-mode until the PHY driver can derive the
+> receiver mode from refclk-mode.
+> r
 
-I found a real PCIe switch which supports 2048B MPS. Also by searching on
-google, most of the mainstream PCIe switches supports 512B to 2048B or
-more MPS.
+Just another flaw I noticed for pcie30phy in supporting SRNS.
+For this mode, there is two common structures.
 
-But Sashiko is right, that it is still possible that a switch's MPS is
-smaller than MPS of a device with broken MRRS.
+1.  RC<-- 100MHz external OSC,     whatever 100MHz source for EP --> EP
+2.  RC<-- internal 100MHz from PLL,whatever 100MHz source for EP --> EP
 
-> During the rework I thought about turning the whole Root Port's hierarchy
-> into SAFE mode once it finds a child with broken MRRS, which will
-> use the smallest mps under it. The shortcoming is if there is one 128B
-> mps device, the whole hierarchy will be set to 128B, causing unnecessary
-> performance decrease. It kinds of turns the pci_bus_config into a per-RP
-> settings. Is SAFE mode a good option here?
+Currently, rockchip,rx-common-refclk-mode only implies structure 1. For
+structure 2, ref_use_pad(bit 2) of PCIE30PHY_GRF_PHY0_CON6 and
+PCIE30PHY_GRF_PHY1_CON6 should be set to zero.
 
-I tried a similar approach to pickup the smallest MPS of a Root Port's
-hierarchy and set it to all devices (including Root Port itself) of
-the hierarchy, and it can also solve the issue.  
-
-Should I go this way and send a v3?
-
-Thanks,
-Feng
-
+> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+> ---
+>   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso   | 1 +
+>   arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso | 4 ++++
+>   2 files changed, 5 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
+> index f229cb49da68..8e3df994a40c 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-ep.dtso
+> @@ -20,6 +20,7 @@ &pcie3x4 {
+>   };
+>   
+>   &pcie3x4_ep {
+> +	refclk-mode = "srns";
+>   	vpcie3v3-supply = <&vcc3v3_pcie30>;
+>   	status = "okay";
+>   };
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
+> index 1a0f1af65c43..f2a82a323322 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-pcie-srns.dtso
+> @@ -14,3 +14,7 @@
+>   &pcie30phy {
+>   	rockchip,rx-common-refclk-mode = <0 0 0 0>;
+>   };
+> +
+> +&pcie3x4 {
+> +	refclk-mode = "srns";
+> +};
 
