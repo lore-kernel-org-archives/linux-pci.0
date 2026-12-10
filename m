@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860947;
-	b=cZQ7pt1Ho8TwUsrHVxs9AvQidpPV9oJo+gqAumvldUGpPMBTZb+fCX8WvLY3Vf8n/wS2
-	 f/XHLXfGCLawI72FhtLJRnr62u1bb/TFPlGLjjQ+b9cEqYOMjBTizjqWNqE0o3/N624th
-	 sXnZVbEz8JMAvl41pzmQ8xMKvXSUHoycgFytifAFm7Nagzm/jnc1kSq3Si3onR1Ay46ED
-	 m6AsWqqAHFBwSOkcCgtEXrmBFk6gIhB2lndOzUwSEj1F1EA4TxxdkJJVpwDXmp3r8knv2
-	 JOhXLY3UHy1qhmWSJep5KBI9lZua4/t2NNNG/z4a31AwoHhT47EGvEEmj2cGkUplVeA==
+	t=1796861957;
+	b=WHJg5lIldYllKP+Sv5Q+mXvQxG4UX/V+qFa0VN8ClYRxGjrVe9cUjlsKIk0C/CJJB6/U
+	 oEzBxYhYQRjBgorysNVfATgeEvB30AdfQg1S2CHFUvRY7qi3qZQwV2EcdRKIy9n0GPLr9
+	 Y1rzYJXTlITWGtsQ667UO0EPZSflr/2oWr/HjYiecD0Ijy6pP/G9V4MyEgkjV2+a5GGVV
+	 BtPxGOipOcX3tmTap7poE5B+7kXHX6KsZ/H9HvTgfZVnjM5oP676if5eS9yOrhJwr7lqB
+	 o8oqRa5mqUcZ3svDsVwff9cupncw8GyVxl4uD4qfDXfTOtqFcwPGNmq56sCJ4txSp5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860947;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RHNvUrEHvdoep32D7scl0MDY0t2CnanubbS/rBSEqVw=;
-	b=tyA4BNxKwItnJpcb1Ktt5AriGqaGJQxW7ydPEC5PvbACqCjUC4kCo4pFTgx2+Kq+mh1r
-	 cXQvNP3gIwNiN7Lx/N2Yr5MypqL4fLg19avv6i6cqH6cEEeFfS0MXjtLQ2Keh4AzczN5Y
-	 tb4YbmLSUhwcDaP9z8Rt8unAm2tLKizgx5A5VBWRb5YdxmLZRSzVmiZCZ8GbL4G8TFSfR
-	 08Uo9CKgs2iQ6UngK6J281dTO06+CQVhWWMaibkK4Lit/PyF0TeJ2Zz0O2ISzsF5renjo
-	 MIoayo+jUmGSisfOmYzUS4DPp/4kBnOyNympSkJNlomQ49NJ8QMj1sHmxkT3rkKX6qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861957;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=1IodY3AWD50xnbHMTJyZD3FuASd7YwM+hJo7f8IEYKw=;
+	b=EW7rzz7trsBjp9WYYWoMHSOTHUnU7tHAS8m2aLBvBYrXoLlKG0HqzweKgRUg7UrFXMJC
+	 IfnNr0+6u51U7wkSO0zUNm7TZQFioqRxuJlJ5tK/Ta70v05rbVpCp/RfnY2jsjnNvopoi
+	 byyh1KE+m/ono7q1GhiWy2AnzzpLzk+C6B3eezdEFusOVUYAPz4dXCUCCd8GbyCw+Nkcz
+	 FYyaDOsPSdBZYVpilAMlocaYlbsZ9aEDgziy1tUiXirXhiJPHYPbea3EYZbydO6ml2Ahq
+	 pYspugamOX3B4LzDAihbmecb7j5Pm7GemFUsbTxMLC7LPLobTorSNBIXZufkkqyKnAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+WYjniq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CO5tVudU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457C0606A31A
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 00:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E82B606A31A;
+	Thu, 10 Dec 2026 00:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+WYjniq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97F61F0092B;
-	Thu, 10 Dec 2026 00:02:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CO5tVudU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4DE61F0092B;
+	Thu, 10 Dec 2026 00:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796860946;
-	bh=RHNvUrEHvdoep32D7scl0MDY0t2CnanubbS/rBSEqVw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=U+WYjniqylZvjmv9o/IC7wxpTXHOD6LoJSCznQJY/o58nYIKdiw1GBhdgzFnRjMxl
-	 g4c61qHpDniZJZxdqX/n+j+8gr1EJreBNPbIktdDLv47S/2q0oQ6xoaX/w2jMa6BDi
-	 NuD419vlIxVwJiS3tCTKFMr7Cn2gXnV4G9lkSPSWWSY3bCoG5XUvonwYlX5UHZnfAH
-	 uZnRlUd9AcONQMDpwFxXQ3iUur/7V0sRKJvSq1kiHf77yLxDxF/+TF7CEwasFl3uW/
-	 z6irWb69AW0Hu1pxGZISR/RuF4iqp8WpMrrJQ6czhZ93f7X42H7nkqRN5V8InvFlNB
-	 0F+mW4tRoNxYA==
-Message-ID: <sashiko-outbox-259883@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] PCI: Restore resource when firmware address is
- outside bridge windows
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261209235848.2707-1-ilpo.jarvinen@linux.intel.com>
-References: <20261209235848.2707-1-ilpo.jarvinen@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796861956;
+	bh=1IodY3AWD50xnbHMTJyZD3FuASd7YwM+hJo7f8IEYKw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=CO5tVudU9e5RY5UAafmNKilEVIerErFzjLErh3y4GnypTNHHJuzV/3AEmuTmn3Tah
+	 Y3HFGmFPXMNIjtbmfswsGnKstpS7QS8l5nGWadkwz8OlDvMqHgniNhN23+gtDEh9bO
+	 MDjmPUQBjcM6iRQWXNyzcoi1TSWqYyrkHFk7k3MESJd5TGAqJ3q29LAbtQnnIxyq6Q
+	 RcOo9q0RMO/H6ZtEN7sZuz27hSKY45fjkeLHQniXtMz15lA+Tpc2dZNgGqc79OGh8/
+	 R96BJ+h8oPt2VNb0n+KIhKawnroe91ap3njgmN4xJTc5u/mbWTEaCiLSdmDvSgLdM3
+	 00ITHjlBz/bfg==
+Date: Wed, 9 Dec 2026 18:19:15 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: =?utf-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	Yixun Lan <dlan@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Alex Elder <elder@riscstar.com>,
+	Encrow Thorne <encrow.thorne@linux.spacemit.com>,
+	Aurelien Jarno <aurelien@aurel32.net>, linux-pci@vger.kernel.org,
+	spacemit@lists.linux.dev, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Jingoo Han <jingoohan1@gmail.com>
+Subject: Re: [PATCH] PCI: spacemit-k1: Request the Gen2 speed change once the
+ link is up
+Message-ID: <20261210001915.GA1695643@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,23 +66,128 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 00:02:26 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261117085508.83388-1-frederic.mahe@cirad.fr>
 
-> pci_revert_fw_address() moves the resource to the firmware address and
-> clears IORESOURCE_UNSET before looking for a parent resource. When the
-> device is behind a bridge and no bridge window contains the firmware
-> address, it returns -ENXIO and leaves the resource at the firmware
-> address without IORESOURCE_UNSET, although nothing was assigned. Only
-> the conflict path restores the resource.
->=20
-> Restore the original range and IORESOURCE_UNSET on both failure paths.
->=20
-> Fixes: 0e3281839742 ("PCI: Sanitise firmware BAR assignments behind a PCI=
--PCI bridge")
-> Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+[+cc Jingoo, another DWC core maintainer]
 
-Sashiko has reviewed this patch and found no issues.
+On Tue, Nov 17, 2026 at 09:55:06AM +0100, Frédéric Mahé wrote:
+> On a Banana Pi BPI-F3, an NVMe SSD in the M.2 slot (pcie1) always comes
+> up at 2.5 GT/s, although the root port and the drive both support
+> 5 GT/s. The Directed Speed Change that dw_pcie_setup_rc() requests
+> before the LTSSM is enabled has no effect on K1. Setting Retrain Link
+> in the root port's Link Control from userspace brings the link to
+> 5 GT/s, so the link itself is fine.
+> 
+> Once the link is up, request the speed change again, wait for the
+> controller to clear SPEED_CHANGE (as pci-imx6 does), then briefly for
+> Link Status to report the new speed. A port with nothing behind it is
+> skipped after 100 ms.
+> 
+> With an SK hynix BC511, the link now trains at 5 GT/s x2 and fio
+> sequential read goes from 397 to 575-640 MB/s. Data verified with fio
+> crc32c. The empty pcie2 port behaves as before.
+> 
+> This change was developed with the help of Claude (Anthropic); I
+> reviewed and tested it on hardware.
+> 
+> Signed-off-by: Frédéric Mahé <frederic.mahe@cirad.fr>
+> ---
+> The K1 PCIe cover letter says all ports run at 5 GT/s, so maybe this
+> depends on the drive or the firmware; on this board the link always came
+> up at 2.5 GT/s before this patch. Tested on top of v7.4-rc1 with "PCI:
+> spacemit: Ignore PERST# input in RC mode on K1" (applies cleanly without
+> it too).
+> 
+>  drivers/pci/controller/dwc/pcie-spacemit-k1.c | 48 +++++++++++++++++++
+>  1 file changed, 48 insertions(+)
+> 
+> diff --git a/drivers/pci/controller/dwc/pcie-spacemit-k1.c b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> index 92a71ea90..4acc14efa 100644
+> --- a/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> +++ b/drivers/pci/controller/dwc/pcie-spacemit-k1.c
+> @@ -11,6 +11,7 @@
+>  #include <linux/device.h>
+>  #include <linux/err.h>
+>  #include <linux/gfp.h>
+> +#include <linux/iopoll.h>
+>  #include <linux/mfd/syscon.h>
+>  #include <linux/of.h>
+>  #include <linux/phy/phy.h>
+> @@ -209,6 +210,51 @@ static bool k1_pcie_link_up(struct dw_pcie *pci)
+>  	return (val & RDLH_LINK_UP) && (val & SMLH_LINK_UP);
+>  }
+>  
+> +/*
+> + * The Directed Speed Change requested by dw_pcie_setup_rc() before the
+> + * link is started does not take effect on K1, and the link stays at
+> + * 2.5 GT/s.  Request it again once the link is up.
+> + */
+> +static void k1_pcie_speed_change(struct dw_pcie *pci)
+> +{
+> +	u8 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+> +	bool up;
+> +	u16 sta;
+> +	u32 val;
+> +	int ret;
+> +
+> +	if (pci->max_link_speed < 2)
+> +		return;
+> +
+> +	/* Nothing to do if there is no device behind the port */
+> +	ret = read_poll_timeout(k1_pcie_link_up, up, up, 1000,
+> +				100 * USEC_PER_MSEC, false, pci);
+> +	if (ret)
+> +		return;
+> +
+> +	val = dw_pcie_readl_dbi(pci, LINK_WIDTH_SPEED_CTRL);
+> +	dw_pcie_writel_dbi(pci, LINK_WIDTH_SPEED_CTRL, val & ~SPEED_CHANGE);
+> +	dw_pcie_writel_dbi(pci, LINK_WIDTH_SPEED_CTRL, val | SPEED_CHANGE);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209235848.2707=
--1-ilpo.jarvinen@linux.intel.com?part=3D1
+fu740_pcie_start_link(), imx_pcie_start_link(), and
+rcar_gen4_pcie_start_link() have similar code.
+
+It seems sort of weird that the DWC core does this in
+dw_pcie_setup_rc(), which happens before dw_pcie_start_link().
+I don't have any DWC internal knowledge, but I could believe that
+whatever SPEED_CHANGE does, maybe it doesn't work before the link is
+up.
+
+> +	/* The controller clears SPEED_CHANGE when the speed change is done */
+> +	ret = read_poll_timeout(dw_pcie_readl_dbi, val, !(val & SPEED_CHANGE),
+> +				1000, 100 * USEC_PER_MSEC, false,
+> +				pci, LINK_WIDTH_SPEED_CTRL);
+> +	if (ret) {
+> +		dev_warn(pci->dev, "link speed change timed out\n");
+> +		return;
+> +	}
+> +
+> +	/*
+> +	 * LnkSta lags behind SPEED_CHANGE; wait a little for the new speed
+> +	 * (stays at 2.5 GT/s if the device is Gen1 only).
+> +	 */
+> +	read_poll_timeout(dw_pcie_readw_dbi, sta,
+> +			  FIELD_GET(PCI_EXP_LNKSTA_CLS, sta) > 1,
+> +			  1000, 20 * USEC_PER_MSEC, false,
+> +			  pci, offset + PCI_EXP_LNKSTA);
+> +}
+> +
+>  static int k1_pcie_start_link(struct dw_pcie *pci)
+>  {
+>  	struct k1_pcie *k1 = to_k1_pcie(pci);
+> @@ -226,6 +272,8 @@ static int k1_pcie_start_link(struct dw_pcie *pci)
+>  	val |= PCIE_INTERRUPT_EN;
+>  	writel_relaxed(val, k1->link + K1_PHY_AHB_IRQ_EN);
+>  
+> +	k1_pcie_speed_change(pci);
+> +
+>  	return 0;
+>  }
+>  
+> 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> -- 
+> 2.47.3
+> 
