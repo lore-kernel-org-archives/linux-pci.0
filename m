@@ -1,64 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914700;
-	b=cZVFHfMrFnTxUmxYFgHBVBBU+GdS5GCIu4E33NJqYfxNsVBhVrqGkD1Ga25Tq14oraMS
-	 2mklplLTkVoY1cg2I3m230BHFL3NKJH03C+mkHTAaPHxZrfPmH1hvdxf5kX+nh8OXYqn+
-	 4EuXm9Y4MNsV3JkPJg4YN8a0dLccE6eB8bxPqrd8KntcZKe23TMAL3Ns5dtS8B24K3uAk
-	 TDTJA8lPJdlsWb5TNBkfJYMFJWrqO9DXM/yS19t7o3T3hJvkR9ncBpXxcEiq7tYFvuG0u
-	 J5/qfJG9K2m+6fIHcmrLvB22p4EcoXeQymXRrbtOv7G0ARzIyin6IQCVm+CxbNcTNqg==
+	t=1796915152;
+	b=28ewCh8cpDjsvkAvoLgEroz68JaUOgj2oeEi0vheuN7T7JORcpaZ7dzhT+12lDfHlkxu
+	 oDECCMQOl6byu81PXNRVWZ9FRewPaSpj4srgaKsqtW1oXdiL0qCq9U75VU1SrCGnSd8xT
+	 ZF+pyKPOBDqc5MJtO2cC5U/MhFEAdpgSAEIoE5En5BWKpu9tblpld1KiTWNjFHJ1DQ9xS
+	 tqurv3QSoBe6nn6g3MhFfF+1sj/ejr6O/mrqHMZdfDz67G5R9HjIbXrAkHUD3mE2tIwCT
+	 FC4y65gee57BnZc7TgwEKk7Ys44c+vwrHRsTNJiV+E46ppgYHJ0CaLDKKb3pLf0qPWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915152;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wis8kvuML9RgJmq1rMiokRZp38/ILTSGZy9WnVH+aZ4=;
-	b=gz4NwUR/phkuNAqCcPKFuI+9WmogmEhLxrVkQQFXyScBCl5UAuQszPlmlaD5B1dFvkdR
-	 icp2WNIUtJPmxjqXMcv39qcdXJlMZwOPHF8MrfiO7XPdWu0lQD7gwC8SbPhEj12NhYHwO
-	 fSOMj7wL/zq2enY5a7EesTSJNjLTC4fBy4LVtptj8d4FeXkBq7JzZPOmKko2kiNYUe52C
-	 JvQPHq0kK5DFWHJuljqYBivOU0r923DWOtl6AIPC5xOjOh9BJZYDhBpBws0+qGtZe7F0D
-	 AgTBIDf412QMKtDHFFS9eIm/j1lmNFCiYaWBZbGhJQx20XaWVKiyvgNDtycn0LV4zLQ==
+	bh=Io8KWMh60UGxAVCmY4wSeUe2UID/WN/kj37pRZ2v/1o=;
+	b=I73yxjpxWtj4+ScwKjt0206pgJ4MY5OQFtIJup7T6iSe/Q2UI/XsNzRrEWSADhcnbfPh
+	 fm6aHU1inUkFP8yfoz98sCEL8xQkl6PzrbGXClkvQh2fmah3ZBj7AfqDNku15psgBU5Ct
+	 NNW5CfFvsHQXmunSdUi3FAn0AiCeCkj6O3UqkXcaoik8PI72MjhOsn5VR5J6KNbhTfpmf
+	 nZ/s42Io3X2XxrCj97PM6/+GkprLuq0fcefre0ZnipVawZ28TaHqjqnac1/0wbVbTXith
+	 Avx7HvagvXIa1LbGanS7deFp8Uiesu7nWLrzQAdxSiamKaAILoGnEfdeP5t3ggxIVuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwE+BdYP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giiPdkD4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5516F606A686;
-	Thu, 10 Dec 2026 14:58:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E57606A31A;
+	Thu, 10 Dec 2026 15:05:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwE+BdYP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B7A31F00A20;
-	Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giiPdkD4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9721F00936;
+	Thu, 10 Dec 2026 15:05:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914700;
-	bh=Wis8kvuML9RgJmq1rMiokRZp38/ILTSGZy9WnVH+aZ4=;
+	s=k20260515; t=1796915152;
+	bh=Io8KWMh60UGxAVCmY4wSeUe2UID/WN/kj37pRZ2v/1o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OwE+BdYPFHFGuysXQqAk+4j29BZwZMM6Q2soIVxG//1Bl8EI9Y9Cij8aaWLqPpUyr
-	 IyNTpB8HxZz8NxwLXFnf8tPXUb05ECioIxut8e0Lzkbbjzjeq77il3VlBF7E6u7z9p
-	 frVQ8HuynW40zUO2EfN/hOK40XImPhELmVVEIQNfwj3hMx8D9ym29qDL2JAecSkfsy
-	 uXS+jwKff9tY8MBEhPqyYKtt3cG85S2tJ4in5u3X8U3Mr9iyzeLfyVnmIw6F+9aU2x
-	 1YYdWy0qW06G2InuDJVd08TpsuhUGl1emeCowg6iSHjp3EEp3dXsTW2OPV9c9x62rC
-	 xEtIBnqiK+o9A==
-Date: Thu, 10 Dec 2026 15:58:14 +0100
+	b=giiPdkD4VGeS7y6YI5X24KrJKi9aqb7DPLMLwc9vSKTI+nhBiCFjRiOG7phuu1BgX
+	 MJgJefUnIot69xbScqJzoA5Tb+bEXT1O0lH24ZJvbUK0srMMHTnlz59lrJ8RIGPM24
+	 Os3kCECrRLFy95g6Q0AfAMal8lrv5veGNafdptDetXNQq68NfSdV14DaiErBeuLZS5
+	 353ZQt4qLuELW5PqD702AoWYlHbHNUwS/PtTsDh3SuQkcEzvYAaaUJW1iZMtNmT/lB
+	 FpQ5LyuJBf+CryQucPiSZZVKTcr8LN3/1ajrJTIYcR0gi4pP0ahC7LS+Jd+/DQWgDH
+	 l5K19o8Yj39nA==
+Date: Thu, 10 Dec 2026 16:05:49 +0100
 From: Niklas Cassel <cassel@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	James Le Cuirot <chewi@gentoo.org>, stable@vger.kernel.org,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] PCI: dw-rockchip: Clear stale link down interrupt before
- unmasking it
-Message-ID: <axq-Bmjwd61Qsbfw@ryzen>
-References: <20261123121217.1107902-2-cassel@kernel.org>
- <20261209172221.GA1661827@bhelgaas>
+To: Hans Zhang <18255117159@163.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-pci@vger.kernel.org
+Subject: Re: [PATCH 1/2] PCI: meson: Remove dangerous MPS configuration
+Message-ID: <axq_zfAGb2nrKQ-4@ryzen>
+References: <20261210021300.1804221-1-18255117159@163.com>
+ <20261210021300.1804221-2-18255117159@163.com>
+ <sashiko-outbox-259987@kernel.org>
+ <40c2b193-ad93-4a45-952b-7fca8e2cd3c1@163.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -70,29 +60,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209172221.GA1661827@bhelgaas>
+In-Reply-To: <40c2b193-ad93-4a45-952b-7fca8e2cd3c1@163.com>
 
-Hello Bjorn,
+Hello Hans,
 
-On Wed, Dec 09, 2026 at 11:22:21AM -0600, Bjorn Helgaas wrote:
-> On Mon, Nov 23, 2026 at 01:12:17PM +0100, Niklas Cassel wrote:
-
-(snip)
-
-> Applied to pci/for-linus for v7.4, thank you!
+On Thu, Dec 10, 2026 at 10:31:16AM +0800, Hans Zhang wrote:
+> Hi,
 > 
-> b376b3ff9cb0 appeared in v7.3-rc1 on August 30.  I guess there's not
-> much testing of this platform.
+> This is a false positive.  The Root Port MPS increase referenced by the
+> commit message is provided by the prerequisite commit:
+> 
+> 07558df913a0 ("PCI: Configure Root Port MPS after scanning its hierarchy")
+> 
+> That commit (already in pci/mps) adds pcie_bus_configure_default_mps()
+> and calls it from pcie_bus_configure_settings() for PCIE_BUS_DEFAULT.
+> pcie_bus_configure_default_mps() walks the hierarchy with
+> pcie_find_smpss() to find the largest MPS supported by all devices, then
+> pcie_set_hierarchy_mps() raises the Root Port and every device below it
+> to that value.  So removing meson_set_max_payload() does not leave the
+> Root Port at its 128-byte reset default.
+> 
+> pcie_bus_configure_set() returning early for PCIE_BUS_DEFAULT is
+> irrelevant: with the above commit, PCIE_BUS_DEFAULT is handled by
+> pcie_bus_configure_default_mps() before pcie_bus_configure_set() is ever
+> reached.
 
-The problem was reported:
-https://lore.kernel.org/linux-pci/08cc96c5171fc969b074371692e6d95d46eba60b.camel@gentoo.org/
+Just some friendly advice on how you can avoid this in the future.
 
-on a Quartz64 Model B, which uses the RK3566 SoC with a PCIe 2.0 x1 PHY.
+Sashiko will by default apply your series based on the base-commit in your
+cover letter.
 
-This is different from e.g. the popular ROCK 5B board which uses the
-RK3588 SoC with a PCIe 3.0 x4 PHY.
+In your case we can see that:
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
 
-For some reason, the problem was only seen on the Quartz64 Model B.
+This seems to be a recent commit in Linus's tree.
+
+So, if you had simply based your series on the pci/mps branch rather
+than Linus's tree, then I'm quite sure that you would not have seen
+this (false positive) warning from Sashiko.
 
 
 Kind regards,
