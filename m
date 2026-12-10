@@ -1,55 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891631;
-	b=2S4RsYz79ly9mZNIq8tpVKpvZJL+Bha7KUh0pNm+eZl/iITHM6ezWX5b1oWDKSSOewQ8
-	 rlxgMBCK/1TAaen5vok5V8/LxVwPV36wSqllmGJxxxhLTGhSA6gcAmBwfhOuBdrQzySPQ
-	 lT5uySDzlmDTVrvGTaYesnhnmomW4OzDiiKc3/Rcw93GTK6XkP2OR5mJ3dvVihaJa0sF3
-	 bDetsctIGXm9Bq3cD1Ktjk6JdekYw+D157ZcxejOHTuDj37LIAnp8Ni5uXYdx1euwT6Wa
-	 069LtgXoKokf3IY0TG37ZKxJ8mHnfb10L6e7yjj63pfIFroFj+g4yib388P9TwV2uYw==
+	t=1796892091;
+	b=AdBPOVdPYDuCJsAa6KVo+FeVmdCq8cYrn+3KEJ02/jIn9qQtNMVsV4yLsTZXogS2fHi7
+	 wX4mtaPMNqrLuzxofHXszz9P5hySErzV8o5MQIl5XrR27QtNr3tQeM1lPXAMUMIsxGFyI
+	 0SdAeuEq1g3XCfX/xv/lydfubT2+H7wSjCJzlaFilmaX8YQY3OR+Bx6O0muypC9pEa80w
+	 oGnhtsy2JIG6Q9hAhewBIy1rgYgVkoxaqEGLoOUjpQ2KiMqF6wx+hy/MGtvzmXHmx/SBe
+	 fAFri9m2Rzo9lTDahfriMUY9ZtjnKAad1fAU+HB+F1jgQ1vcFkcwbuRj+LYe/aAwPrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891631;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iWIIRRcmHklaoiUa0Ega7wRDqTb0nmBTMVbfoua71lw=;
-	b=2aZeYY+V5aTsps+RL9NGjMml7KBkh17RZT1aEh34LJd26aoVqRc6BxLBKgWLdWZLEIbP
-	 vy7d4eFw29w5b24c7dXz8EAqTv/datb3/aSbpWT1elMwvFjc7w4BAi6/fSG36kUH3M0hA
-	 LWRJ6ji7kobpepEzts9PzRD+pDrWzQuJ3HhOho110JMuDyDhrrXdYLeetkeuskghFGx3Y
-	 qeqes5VZMmH0CZOX/Zp+PNDrPblaJk8HpQZOcFukfM5W+0u1VfqLGuyQ6D6bJX1Kmkwup
-	 3jx1bqRyKpj8aaXeqL5qsHQTM0DT40dBCABOFGL+7DvZjS6579aCkdVzwuc2VG4vZCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892091;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=YE7yNd+2sEuzWBn4Qw+NS00HWtVaZlBLQTQvwyrRc4c=;
+	b=xuGAPNk/tAOYLhhTN8pdBEvioqotYzVFqxTnERtYIk+efsH0SUQ+YA58SU40220UWUfa
+	 E9eu1Y+ep4WsXI8GiQdJ43qTMekOCvnezO8XDNX7SZfFyfhyTVVdOBNVt9rBxGD3kwkNR
+	 kLpNgYWB/sw475GxsvbL6fiU1F/Czd73wV8NKNgV4qBaIjIMwybjborZVniZdijXlEqzL
+	 N8CC06+cRrEX61XPdsTNQmAtucZ104gZek14HycEh6de/SFDkNKBMppvGe1dREJ8ktkQN
+	 2IGUXb72GRbsMKYNGUyZVK5y5QVcVrzTmOpHKa4/S7eFJpTaDRYTSRiDETYH0kvuaCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XLV/jQmn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B68606A31A
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 08:33:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLV/jQmn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47051F00936;
-	Thu, 10 Dec 2026 08:33:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891630;
-	bh=iWIIRRcmHklaoiUa0Ega7wRDqTb0nmBTMVbfoua71lw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XLV/jQmno+h+1wRj7rQCDMZFYvQ+kxgLquHe8MWENUU/xb/kshXXnX5CEKasNT8RE
-	 QJG4SumKC3HGc5L755bN8HZ4+gnKsyvNEPK0zdJlNlgyfj7BxBZYXLOPqh+fNmgMCA
-	 iT0uju1NNUsaNHW1BLVbZp7T89Q6UgW3GV5HL9xlqTU6JwKfYZKPsciNJg4peRkfjm
-	 onK6uOHyFyI7ya/xks9uKmQfmFoQpV+hx/pWmVSl1XLMfPcHDD/gG9kjuaQVLVJYID
-	 4qbgB+bNoEvrHYED3s0W2NjAj0ejaOuUnPH289ji4OUmVqG0261Lfm5WbGOF6CWD4X
-	 XY/7OlqklVhpw==
-Message-ID: <sashiko-outbox-260536@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI: qcom: Mask PARF_INT_ALL_3 events on Nord
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261210082249.828845-1-shengchao.guo@oss.qualcomm.com>
-References: <20261210082249.828845-1-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D09606A31A;
+	Thu, 10 Dec 2026 08:41:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DAD01F00A11;
+	Thu, 10 Dec 2026 08:41:28 +0000 (UTC)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,34 +36,74 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:33:50 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] PCI: dwc: Skip the empty CFG1 window for a two-bus
+ ECAM range
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+Cc: mani@kernel.org, jingoohan1@gmail.com, lpieralisi@kernel.org, 
+ kwilczynski@kernel.org, bhelgaas@google.com, robh@kernel.org, 
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <CADy1qsYumu=QY34qDxL2dPjQc4teadMaMgFS4rR2iAr3rMiqag@mail.gmail.com>
+References: <CADy1qsYumu=QY34qDxL2dPjQc4teadMaMgFS4rR2iAr3rMiqag@mail.gmail.com>
+Date: Thu, 10 Dec 2026 14:11:24 +0530
+Message-Id: <179689208438.82809.4293595299959570042.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1890;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=rUCspOTacvQ7MFKWOaC5+0D1kJuFDaO8GAx7H0eiHnY=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGmW3YivRbtqLVXDynHQZ4RKMDVc/LnliYel7x
+ poqmJThDTWJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxpltwAKCRBVnxHm/pHO
+ 9UsTB/4+kphK1thiEwnObYxAVYop+a9f40kv64Kr54cDc8t20NJmg3bJiyvw52VoFRINo8hJ1iE
+ m8f4HgcdEt5LrZuImoRyb1Dn/LAgaUsDZkKo10HG7n1sLEepaAMLOVlsOoCwXr6h+RhR3IcFROh
+ PquNMuDepINMpBcx+rMGKPZgvlqbLC+pROE2nV0gMR3HsaO8ZJ1+xwYZJGgWJ5KWkPadpX/QR7W
+ VHxqJ55bE2ywYxsfvC3w5CP747uNg1a/crhbx373AfGQWAVyU8VxgRFwaJHhKbOZCEzDkP03W3w
+ PXWQ17Snuzr8HBzVOyE6KbXocxsXj9duf6f7NAy10eqYuILj
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-> On Nord, the PARF_INT_ALL_3 interrupt group is unmasked out of reset
-> (PARF_INT_ALL_3_MASK reads 0x43fff), and its events are routed to the
-> same 'global' IRQ as PARF_INT_ALL. The driver neither handles nor clears
-> any of them, and the global IRQ handler only looks at
-> PARF_INT_ALL_STATUS.
->=20
-> Some endpoints send a Device Readiness Status (DRS) message after link
-> up, e.g. the SK hynix HFS001TFM9X186N NVMe drive (1c5c:1069). This
-> latches DRS_MSG_RECEIVED (bit 12) in PARF_INT_ALL_3_STATUS and keeps
-> the level triggered global IRQ asserted. The threaded handler then runs
-> in a tight loop with PARF_INT_ALL_STATUS reading 0, starving other work
-> and stalling the boot (RCU/SRCU stall warnings).
->=20
-> Mask all PARF_INT_ALL_3 events and clear any latched status on Nord in
-> qcom_pcie_host_init(), after ops->post_init() and before PERST# is
-> deasserted, so the mask is in place before the endpoint can send DRS.
-> PARF_INT_ALL_3_MASK is reset along with the controller core, so doing
-> it in qcom_pcie_host_init() covers every path that resets the core:
-> probe (before the global IRQ is requested), qcom_pcie_reset_root_port(),
-> and system resume through dw_pcie_resume_noirq().
->=20
-> Fixes: f75d2d64fff1 ("PCI: qcom: Add Nord PCIe controller support")
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+On 2026-11-26 14:28 -0500, Felipe Infante de Castro wrote:
+> From 3998bb6c6f965ccc9b5ead4fd7c2e7862fa513d5 Mon Sep 17 00:00:00 2001
+> From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+> Date: Thu, 26 Nov 2026 13:54:01 -0500
+> Subject: [PATCH] PCI: dwc: Skip the empty CFG1 window for a two-bus ECAM range
+> 
+> With the iATU-based ECAM mechanism and a host bus resource of [bus 00-01]
+> (bus-range = <0 1> in a device tree), dw_pcie_config_ecam_iatu() programs
+> the CFG0 window for bus 1 and then requests a CFG1 window of zero bytes:
+> 
+>   atu.size = (SZ_1M * bus_range_max) - SZ_2M;
+> 
+> dw_pcie_prog_outbound_atu() rejects a zero-size window with -EINVAL, the
+> error propagates through dw_pcie_host_init() and the host bridge is never
+> registered.
+> 
+> resource_size() counts both ends of the range, so [bus 00-01] holds two
+> buses. Bus 0 uses the DBI registers and bus 1 uses the CFG0 window. A
+> CFG1 window is needed only from bus 2 on, that is for three buses or
+> more. The early return tests "bus_range_max < 2", which lets the two-bus
+> case through.
+> 
+> Return early for two buses as well.
+> 
+> Tested by replaying dw_pcie_config_ecam_iatu() and
+> dw_pcie_prog_outbound_atu() in user space against memory-backed
+> registers, for every bus count from 2 to 256 at two ECAM bases. Without
+> the change the two-bus case fails with -EINVAL; with it all 510 cases
+> pass and the CFG1 window for three or more buses is unchanged. Not
+> tested on hardware with a two-bus range.
+> 
 
-Sashiko has reviewed this patch and found no issues.
+Code change looks good to me. But you really need to send the patch inline, not
+as an attachment.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210082249.8288=
-45-1-shengchao.guo@oss.qualcomm.com?part=3D1
+> Fixes: f6fd357f7afb ("PCI: dwc: Prepare the driver for enabling ECAM mechanism using iATU 'CFG Shift Feature'")
+> Assisted-by: OpenAI Codex
+> Assisted-by: Claude Fable 5.2
+
+These Assisted-by tags are no longer relevant, drop them.
+
+- Mani
+
+
