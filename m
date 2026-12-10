@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923549;
-	b=nlY7EoULmuR5PBSjmuucywEKgxDOXM/WCVvkYGLdAy5jT9c4hT4yp6ezabuQVRGS6EUa
-	 luG7iifej2dCK/SsZog5f8b4u7oyx/2aywL5OgdfwE697sdWXp84Z/3eg2Dj+w2PfWzwy
-	 wQpiZwwRqxCk1evNPfvGxRHlgTIhBfJ3QnLPZuGZpRDIyeNTfSS7B+soBoMXLkhj8Bg1k
-	 CPK4e01L0DJy6G87RiaRUEWC5PBA7uFDZCmMKZvP0F5C0hnc4DQX9wfliSXy6PSZfrbzv
-	 R1YbJIZPeVpTDjcjntN157ziFQZGjrU2CuPgz29rVDqYylVnqTUxTYnF9PmefiFxtaA==
+	t=1796923550;
+	b=bNUBzkNF9tikvTzvFlkbRJalVsI6uUloLSRFDn9hNSTzcQkjJ5Sh+uGcqyUtnG5+FgM1
+	 3tjx/+KTYg+InaioGU/DtrBIXeA3jihJIZTtuWTk7cLZ6Un6RVN/BS5mRYwEklsG4wAYc
+	 GipJAlh+wbkaLzUMYINYVGWCSAQSdPzaK03YAzIoPY0LzsTEhVjAovTHUmCe8azACY4ah
+	 vgpPwGao4BVWntCRXfbYG8c4mLhfokyOltViwhdXj8T48iT4lbK1IRlP/wRVVslY2Bzu7
+	 XQavf32sadhR/rDma4VRyqJyU9OklBJ2ALr279/QJNegxdDjhftpOeDwfMTz3jXyimQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923550;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=WedJ1RmRPvfk+B1BDNPaWQqig941Mf6N1aOu/vREpZI=;
-	b=w507D7X9dFIpVdDnVtY4/KhrY5eWILVD0ZJkUfolZ/J8MviitSpfY0Pb83zBVtWEaIgS
-	 urPihjkbZhRfzGWOovuCigNNlDHKVijXCPjA8SE1OZgShVtKhVEHr5xujXPV2cYC+yZun
-	 EiYXVdzC3PE4E+Z/XAQxLZhN4guEJgz9cXbiEDxPSptzox1g/qTsE21jctKTUUJvNuTSx
-	 XmUAiJIUaqPFuPKvrUIM1IhMxFXJT75dUMOPpm6T8Jm+b8azbFEIk675TlT1pxrlz4XUs
-	 oY5h6c3LXwmToM0gea0hqTB8V3JLaCqEmxXkl51KJNQBoaPZciSRJWSO2Xh8QdWZ2pA==
+	bh=fD+EBSdsty69DxGyTWYo0MRv03fKXKZfxZoW2u9PpTk=;
+	b=5jpQcSkdZC33/xxxqPWled/J6bwvnCd0A/VD1q1lWMnEQ7Z/lzkCk+RW5HbTs8P/Miod
+	 q4BWD1Cy/SYqFXKZckdo1u27ucbCu/5fXITwkjc8UfVHNEga6BJIjZ8I8PygY1ExOAmmG
+	 bMSEaj0lgcFnfTQ2SpjAlg0UH5pRvlmwEJsXb7oyJN8qUpjmo1bcJFdKQEN7xoF+yXbiP
+	 OdTJQTps4x+MYiK4DaEOw7iT0txTQH4CNdx5ZON37DaY917rYxXJu9CuENO0ohxJuPh7t
+	 v8hcP+gheVKR1On3kf+AT0tGEiV2M1djzf+9/dwKQ0KkdC39n68y3ikWZR/foQbJDWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="lT/Bgg+4";
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=at5YJ8JE;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197B5606A31A
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 17:25:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 197B5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F29606A325
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 17:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8F29606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lT/Bgg+4
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c734afb8deso61174b6e.1
-        for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 09:25:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=at5YJ8JE
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b574438300so3106697a91.3
+        for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 09:25:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796923548; x=1797528348; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796923549; x=1797528349; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WedJ1RmRPvfk+B1BDNPaWQqig941Mf6N1aOu/vREpZI=;
-        b=lT/Bgg+41n0jNtwePrPgMEbgNa/75uSUPpVYO976FWNFq+gdXhMasNguYvsC4wP6kC
-         dr8j0FPYWjDOUQY7pgc7aWpwMTotOVAF9Uk/Ka3GFctYuGZ+rJI1tI0oA35G6TgctiGo
-         61LpMZcItUns704fCoV0nUEnOd44CzsCLE1aX6UCdm2UTIM6IoRzdzrJrd9tre/IC7+B
-         iuJ1FQQ+xtStMt1+7jkZz49f75+wUgrNu0nfJxJZ2dp/XOOGVW9KVZB/ySiWSoQUrj1h
-         1KmEhp1/JEV5vzkqS0hIVKf0XiauWT8FgsjiG7yjpYbqT28Q9ILTUrsh8GnFMQD9+//6
-         mEQw==
+        bh=fD+EBSdsty69DxGyTWYo0MRv03fKXKZfxZoW2u9PpTk=;
+        b=at5YJ8JEJ7XpVQjieqXuGltSL1seNhBojwLB+5SXO9QAg/tk82e96737BUZi55YOkF
+         b/QiXOgichSqra63lEKO3eEL19HbU/yNeNQPDjmfFg8c4W6i/SslP/wQN/QneTPJ550H
+         +Ez9F5er6TSZN19aEJnfRTqi0SV5mjtIanUY6WLW9jwsckFRpfE+Pn7pdhUiOSpvmzhs
+         l4U4cR/WzRP+tu8GTMiyu/jGOPU1SRhZCYC4qj3CaicJ+yVvCXW6qYwlJy1rx+kBo5Xm
+         8v6ARPY7l+sncEj8lH0aHFzL6dPHT7MDiAK/F0yU4tn6GA+J0BurgNPLUgb3yGbXb/gQ
+         4WGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923548; x=1797528348;
+        d=1e100.net; s=20260707; t=1796923549; x=1797528349;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WedJ1RmRPvfk+B1BDNPaWQqig941Mf6N1aOu/vREpZI=;
-        b=vGtppAU8+dxdufQ8yCZo18r+d2tco7NA8pNcvtnKkvk9BbHdH6iNLoNLtZqLby0DfF
-         euG0SUyt7XFH4XBlKLGOQhat7uOadgiMW8fnhm5RNoh8ykkTqu80Z3n8EeIP0QLol3aK
-         0tXdquGaYe+ZWPw1PXXoYxfoyIRexWFGDYPLBjkU2GblS3+MibeqGopp7D0Lo1vp+zVC
-         y6NFNReNOCS8mX6DYhoJf2wXcN1/dj4IpgtNdSY5RCpzVnetA93qoTYyqh/7hVxNDEnk
-         wu+ZywEooHbGA5e4qMTXmYzPctoWTepYDxpdwkB3WWjkrQKggaihedRN1xcS3Ud3tcgv
-         xefQ==
-X-Forwarded-Encrypted: i=1; AL+hErH15SXJpKMMlntux5h8B4q77gW1n3r3ECr03FvK6DuqzqNd6322ZYzxtaGLYYi2djsU2nzXy7gQwsg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qMa359N1283qUMPOD2qbdju536ldNCATVJSqvQEAOFSKINVCY
-	eFzl1qjk7EwfuqlNrlvNpJstgOKOYl/XbDuHvZ5N+v+rktPlTZ1N+tJ4RITEGom7nByHAeOyA/t
-	SH9HReD+AC6F+1aXmoqwWPr/kpyzr215Yyg==
-X-Received: from iobi8-n1.prod.google.com ([2002:a05:6602:c688:10b0:9c3:eac2:1bcf])
+        bh=fD+EBSdsty69DxGyTWYo0MRv03fKXKZfxZoW2u9PpTk=;
+        b=iTFn4rI+pcf5M8Yyin1SRfKrRbG8BymxNmvwNwOf6EFZyBVh3HER4OKIbr48AJ+yAO
+         diPjgkJS7seO26obGNJLiGQa6i9NUtPQ5Wl0hvsRlodP+0JG79IvwNNd4byJR75X4QX/
+         BjeNG0LYHUGSve5+IMFyoYLn+7WDKwclFspcYvd+V5ULpTrwVScoiNla28V8Z7JDK0Wz
+         t5EcVHHf0cGRViVgITaprIL3xoPeWpptFfhgCTCrjdVNWZ4E6CMOW3L8xne+ixlIvdVK
+         y6x/eOulbww7u51s5fS0rA6i2jy3/8E17V6wi0pzEuGk8uKu7+eDg4b0p1QOuXz0bDJI
+         9AeA==
+X-Forwarded-Encrypted: i=1; AL+hErFxm2NgFEt+aoKkRL77F+ZwpQhgTfmLpUZs1BRRYQibDWPWmgH1JTvVvRJPHibAwT2xl3xy9KClRaY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErH/PpVRfKtKq3WYT9GArmWhoYkBkyMJrUxSoclG7fTjzDTxEG
+	bsNu29K7KxlYEvMRcJ8WtjYgzI54E0EdL+26lKzXjeCAwcPvBWCSasEKlMoyW3UmKGANFepxGqP
+	Gbi6eSeM0YQAQYdL+hTa5inpTdDBWEIUyJg==
+X-Received: from pjbsv15.prod.google.com ([2002:a17:90b:538f:b0:3b7:e483:45a7])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:f05:b0:57e:8125:7baf with SMTP id 5614622812f47-57f93eb4064mr5805876b6e.42.1796923547767;
- Thu, 10 Dec 2026 09:25:47 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:25:46 +0000
-In-Reply-To: <20261130014503.165696-1-tianyaxiong@kylinos.cn>
+ 2002:a17:90a:d2c7:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b86f55428dmr6871031a91.57.1796923548675;
+ Thu, 10 Dec 2026 09:25:48 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:25:48 +0000
+In-Reply-To: <20261130014512.165795-1-tianyaxiong@kylinos.cn>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,11 +79,11 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261130014347.164678-1-tianyaxiong@kylinos.cn> <20261130014503.165696-1-tianyaxiong@kylinos.cn>
+References: <20261130014347.164678-1-tianyaxiong@kylinos.cn> <20261130014512.165795-1-tianyaxiong@kylinos.cn>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210172546.3450130-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2 1/4] PCI/ASPM: Only update ASPM and CLKREQ bits in the
- saved LNKCTL
+Message-ID: <20261210172548.3450239-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2 2/4] PCI/ASPM: Update saved LNKCTL for every function
+ of the link
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Yaxiong Tian <tianyaxiong@kylinos.cn>
 Cc: bhelgaas@google.com, mani@kernel.org, krishna.chundru@oss.qualcomm.com, 
@@ -92,45 +92,46 @@ Cc: bhelgaas@google.com, mani@kernel.org, krishna.chundru@oss.qualcomm.com,
 	vidyas@nvidia.com, linux-pci@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-On Mon, 30 Nov 2026 09:45:03 +0800, Yaxiong Tian wrote:
-> The comment above this code says it updates the ASPM and CLKREQ bits of
-> LNKCTL in the snapshot, and explains that CCC cannot change after
-> enumeration.  The code did not do that: it rebuilt the whole word from
-> the value read back from hardware, so every bit of cap[1] was replaced,
-> and the result of pcie_capability_read_word() was ignored.
+On Mon, 30 Nov 2026 09:45:12 +0800, Yaxiong Tian wrote:
+>  	/*
+> -	 * Update latest ASPM configuration in saved context
+> +	 * Update the saved LNKCTL of every function that was programmed
+> +	 * above; otherwise pci_restore_state() from a driver's slot_reset()
+> +	 * would put the other functions back to the stale ASPMC value and
+> +	 * leave the functions of the link disagreeing.
+> +	 */
+> +	pci_update_aspm_saved_state(parent);
+> +	list_for_each_entry(child, &linkbus->devices, bus_list)
+> +		pci_update_aspm_saved_state(child);
+> +
+> +	/* L1 PM Substates are only implemented in function 0 */
+>  	pci_save_aspm_l1ss_state(link->downstream);
+> -	pci_update_aspm_saved_state(link->downstream);
+>  	pci_save_aspm_l1ss_state(parent);
+> -	pci_update_aspm_saved_state(parent);
 
-Checking PCI_POSSIBLE_ERROR(lnkctl) here makes sense per PCIe r7.0,
-sec 7.5.3.7 (LNKCTL Bit 5, Retrain Link, always reads 0b, so 0xffff
-cannot come from a compliant device).
+Refreshing pci_update_aspm_saved_state() across every function in
+linkbus->devices matches what commit 733cd811b3ac ("PCI/ASPM:
+Disable/restore ASPM on every function for multi-function devices")
+and pcie_config_aspm_link() already do in hardware per PCIe r7.0,
+sec 7.5.3.7.
 
-Two observations:
+One small cleanup here: pci_save_aspm_l1ss_state() starts with
 
-1) For an endpoint, CCC won't change after pci_bus_add_device() captures
-   save_state, so preserving cap[1]'s other bits works there.  For a
-   Root Port or Switch Downstream Port (parent), however,
-   pcie_portdrv_probe() and pci_bus_add_device() call pci_save_state()
-   during initial probe.  If the downstream device is later hot-removed
-   (pcie_aspm_exit_link_state() frees parent->link_state) and a new
-   device with a different PCI_EXP_LNKSTA_SLC is hot-added,
-   pcie_aspm_cap_init() -> pcie_aspm_configure_common_clock() updates
-   PCI_EXP_LNKCTL_CCC on parent without updating saved state.
+	if (pcie_downstream_port(pdev) || !parent)
+		return;
 
-   Previously, overwriting all of cap[1] happened to refresh parent's
-   saved CCC.  By masking only ASPMC and CLKREQ_EN, parent's saved CCC
-   would remain stale, so pcie_portdrv_slot_reset() -> pci_restore_state()
-   could revert CCC on parent after a hotplug swap.  Updating saved CCC
-   in pcie_aspm_configure_common_clock() (or including PCI_EXP_LNKCTL_CCC
-   if appropriate) would avoid that.
+and parent (link->pdev) is always a downstream port, so
+pci_save_aspm_l1ss_state(parent) is a no-op (parent's L1SS registers are
+saved inside pci_save_aspm_l1ss_state(link->downstream)).  Removing that
+call makes the code match the new comment.
 
-2) In the D3cold policy-change case mentioned above, pcie_config_aspm_link()
-   also calls pci_save_aspm_l1ss_state(link->downstream) right alongside
-   pci_update_aspm_saved_state().  pci_save_aspm_l1ss_state() still
-   reads PCI_L1SS_CTL1/CTL2 directly into save_state->cap.data without
-   checking the return value or PCI_POSSIBLE_ERROR(), so an unreachable
-   device can overwrite the L1SS save buffer with ~0.  Also, simply
-   returning early here when in D3cold means link->aspm_enabled updates
-   to the new policy while cap[1] keeps the old ASPMC/CLKREQ_EN, which
-   resume will later write back to hardware.
+Also note a pre-existing locking consideration now extended to sibling
+functions: pcie_config_aspm_link() runs under pci_bus_sem and aspm_lock
+without device_lock(), whereas drivers and PM paths call
+pci_save_state()/pci_restore_state() (and pcie_update_saved_devctl()
+touches the same u32 data[0] word) without aspm_lock, so a concurrent
+save/restore on a non-0 function can race with the snapshot update here.
 
 Thanks,
 Priyank
