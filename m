@@ -1,61 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893059;
-	b=Z39eJQApNRxQBSMMQhweitQWvUYNJP56DJRQhbg90NnwvP57c7I2PXuEy17qhW2QnqhV
-	 D43omQh0hhPDjXotf9Spzc3u3U+xlZ0c0CFMZKq1UyE/sjt7/koEGqBTSPWiNA0RocgcV
-	 vsCjJQpkA+fZl5va9dP/fJsj/BSCN0VPo+icmLM4bbkmh5hbOGeSrPCihFnH2Eh4pJuzN
-	 s/LzUZrQlxgQbSCQ5xDftlI0LEFdL+Jhz/DWClcu2oGsUtKy4ulGWNRFEhjR3s9QKv1re
-	 aLJ/iHYfHu4dh6ViCUoIFwNgczW1D5y+X5vWmfVrDC/h2fUBC+po20U+mxhWs8JK9UQ==
+	t=1796894813;
+	b=l9Om37IA7HQCVEmxqKrcRcz0U6HVX7rxLpeQfQ29EgC2OmmPfR79bUFuyeFNjGGukXrb
+	 xrE1Ve+x4sqyKKnNn6ZojPZUEV9VfnpCb835sT04n9O5Rq6IGcJ2VNZi50Y/FBUJIEw6H
+	 +S5lZl1b0Oz/uW4cs4151OGZy3fYfADnZImACeE9gBY5EQOtLtDBoqucSU5b5mnp+8IJc
+	 3diakfGMyC4kTp+usl6ocP8HO/NenqDOBjWEIjU7Rkx0121KITSw5vj1e+IQTHPjoTTz7
+	 TVuMP+Wk3/h4YIrlcrwhLbep/oiIn4VYNJqn8eRr1q7mS3EeE9C1vZJN+faB5OX/Ncg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893059;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=Pi7KRFuZzEV+Gz85/mmtAvlAD9FQj0li04DXAdA7p4Q=;
-	b=qnnWpetaPBG748Z3evmH8IW4Qn12TRXhOLjJYiooYMWdmZyzKUlH+cRTgif/gdbQbpwP
-	 LLkkpkW2cZsVxAq1R6POHHz6hnNpSXgXs0nvwknwta/ZNCaHXvgqnNtNAL27FJe8pbex6
-	 5uEmYic/KiuYghC+sLKptms0/Whkby9Ps6yWP1HtXnNhzCykeLNR/GC/oERInmD7bpzJy
-	 RMWeubDG4yCWtYOKCLZ+UCakX+5jMg92DzfzL4jGPNd5M/7Tn0s6rdrbEIgDek3mRrUmC
-	 QDz/2Q+aln8zGOth0C6FFAMi02E0LYyd2yfoqVHhE8CBKBHHOsf4FLNt3NKzPfBi6Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894813;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=zPntUXOplFZ7AKEhPtLAmt/RuT84BcFy8Va8Tk45Kt0=;
+	b=T8baa6DKl2i5PMMpRhYRLQPqFsDdidH9rZ4Ob6Sd0m8dAWyrolt0n9LohfsxSFPEO0Lp
+	 SnyE/Pbfk7zLfPIpnxcvwyHdK/KUKJ+Bbt0WqJqpE8Xdxm/7CGp9HzUTV2Jkmh6QgRaSE
+	 uCQaMxn8f+X0cx648S1TmFo9bGobtq0eF/1huIMgXkXv76anPF6TCYhw4pAHCWDOxXgzS
+	 IXUx+UbdlSiTFkrqUNG00RaaBxr5nXKgjQS/5WL9woSesRKQHPckZZhR22h94GzshRw0p
+	 2rF9uvnN03lDzWqAc/nVqm1OcE0w/pbVtDcKNicC//pU2Kiw2h7aTTo5TYAjbCTcLDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=VYROLSpl;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=kenlId6D;
-	arc=none smtp.remote-ip=23.251.234.2
-Received: from e234-2.smtp-out.ap-northeast-1.amazonses.com (e234-2.smtp-out.ap-northeast-1.amazonses.com [23.251.234.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CNaNJwnI;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC515606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 08:57:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC515606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C85606A31A;
+	Thu, 10 Dec 2026 09:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C85606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=VYROLSpl;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=kenlId6D
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796893057;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=Pi7KRFuZzEV+Gz85/mmtAvlAD9FQj0li04DXAdA7p4Q=;
-	b=VYROLSplaH1mW0v0Nt6CcD9zZlcN/LlwkQ3pNvdkDilNtwcWieOLEGbtXMvUl/p5
-	byMSAc6dPAJSiCXlD8jlBX6CbelNtWkLinFoS+99DbFUnrRxBy2fV3D9bYuBxEF4+I3
-	EUR39h/e9XyizDaya6M8F0s7yc6uDv5cgPn/05qoJTTDbTVcP/eSJL9KwIVm6BIKuHo
-	ftTpzJo/DWvMdf2HqtLGL1vqO+pQCC1kk4gco/GljsNih8sVDZXQiZ4Rcx+oKnjJnev
-	4bDGJ06kGUEk3zepbogNQMY4t5sxo8Yd2LT5ykDGI/Pu8zbS2U04Ynba1rSy4/QW7Ew
-	XQ+2o9VNDw==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796893057;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=Pi7KRFuZzEV+Gz85/mmtAvlAD9FQj0li04DXAdA7p4Q=;
-	b=kenlId6DmMVjArviQcUupGpLlNQIoUeAJg9kSVwmd97eAJuBK0pLzX6x55Sn1+Bm
-	Xtc4qTegjEiyJYVr0GkvnrIUBZFd0ouza9HQo6wYTi5ZLYY+z5TJNljJbbcq5XcRoiH
-	weYurIim7wuJP2WNQFRfPtJ5r5NSr/QuxgwDVwFU=
-From: Customer Care <care@chinamailservice.com>
-To: linux-pci@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8D?=
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CNaNJwnI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zP
+	ntUXOplFZ7AKEhPtLAmt/RuT84BcFy8Va8Tk45Kt0=; b=CNaNJwnIYUU7AQWs3C
+	qCS5saK++a+9hkhQcDas0BvgGkwihMY6Jwd2I2AgQOZ4r7Tclxri7JIGKcOktK+k
+	C4g72oe2haGp2nkQqdzGfokw+6IuIUVAihxA5yWUVbCRyaq7qhSIoRokiw0cKu0O
+	tsCYLcPX4UH5B9GDGulEs67xU=
+Received: from Precision-7960.. (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnD9Y0cBprJr0lOw--.34121S2;
+	Thu, 10 Dec 2026 17:26:13 +0800 (CST)
+From: Hans Zhang <18255117159@163.com>
+To: bhelgaas@google.com,
+	mani@kernel.org,
+	lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	vigneshr@ti.com
+Cc: a-garg7@ti.com,
+	robh@kernel.org,
+	s-vadapalli@ti.com,
+	linux-pci@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Hans Zhang <18255117159@163.com>,
+	Nianlei Jiang <nl@viewing.cc>
+Subject: [PATCH] PCI: j721e: Fix runtime PM reference imbalance in j721e_pcie_ctrl_init()
+Date: Thu, 10 Dec 2026 17:26:08 +0800
+Message-ID: <20261210092608.1907927-1-18255117159@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -65,24 +69,89 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f2c2286-e41f0af3-975a-40c6-bc54-a7de78c0acd5-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 08:57:37 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.2
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnD9Y0cBprJr0lOw--.34121S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAF4rKr4fCF4xuF4rWFy7Awb_yoW5CrW7pF
+	W2qay7JF1xXFWfXanay3WxXFy3Gr95AFWUJ39ag3WfZr12kF98tryUKFyftFWIkFWkuF1U
+	Jw42ya429F13tF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piJ3ktUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BWKLmsacDUvkwAA3V
 
-Hello,
+j721e_pcie_ctrl_init() powers off the controller with pm_runtime_put_sync()
+before programming the strap settings and powers it back on afterwards
+with pm_runtime_get_sync(). If any of the strap programming steps
+(j721e_pcie_set_mode(), j721e_pcie_set_link_speed(), or
+j721e_pcie_set_lane_count()) fails, the function returns without powering
+the controller back on, leaving the runtime PM usage counter unbalanced
+and the device suspended. The caller's error path then calls
+pm_runtime_put(), underflowing the usage counter.
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+On error, power the controller back on using pm_runtime_resume_and_get(),
+which also replaces the deprecated pm_runtime_get_sync().
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+Fixes: f842d3313ba1 ("PCI: j721e: Fix programming sequence of "strap" settings")
+Co-developed-by: Nianlei Jiang <nl@viewing.cc>
+Signed-off-by: Nianlei Jiang <nl@viewing.cc>
+Signed-off-by: Hans Zhang <18255117159@163.com>
+---
+ drivers/pci/controller/cadence/pci-j721e.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Kind regards,
-Customer Care
+diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
+index ae29ab4194d4..15c50a61db96 100644
+--- a/drivers/pci/controller/cadence/pci-j721e.c
++++ b/drivers/pci/controller/cadence/pci-j721e.c
+@@ -295,9 +295,9 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 	 * To ensure that the "reset-values" are sampled accurately, power
+ 	 * off the PCIe Controller before programming the "strap" settings
+ 	 * and power it on after that. The runtime PM APIs namely
+-	 * pm_runtime_put_sync() and pm_runtime_get_sync() will decrement and
+-	 * increment the usage counter respectively, causing GENPD to power off
+-	 * and power on the PCIe Controller.
++	 * pm_runtime_put_sync() and pm_runtime_resume_and_get() will decrement
++	 * and increment the usage counter respectively, causing GENPD to power
++	 * off and power on the PCIe Controller.
+ 	 */
+ 	ret = pm_runtime_put_sync(dev);
+ 	if (ret < 0) {
+@@ -308,22 +308,22 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 	ret = j721e_pcie_set_mode(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set pci mode\n");
+-		return ret;
++		goto err_power_on;
+ 	}
+ 
+ 	ret = j721e_pcie_set_link_speed(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set link speed\n");
+-		return ret;
++		goto err_power_on;
+ 	}
+ 
+ 	ret = j721e_pcie_set_lane_count(pcie, syscon, offset);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to set num-lanes\n");
+-		return ret;
++		goto err_power_on;
+ 	}
+ 
+-	ret = pm_runtime_get_sync(dev);
++	ret = pm_runtime_resume_and_get(dev);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to power on PCIe Controller\n");
+ 		return ret;
+@@ -336,6 +336,10 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+ 		return 0;
+ 
+ 	return j721e_enable_acspcie_refclk(pcie, syscon);
++
++err_power_on:
++	pm_runtime_resume_and_get(dev);
++	return ret;
+ }
+ 
+ static int cdns_ti_pcie_config_read(struct pci_bus *bus, unsigned int devfn,
+-- 
+2.43.0
 
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8D=E2=80=8C
