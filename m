@@ -1,53 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934735;
-	b=x7ZcQ6SXXy0TWLWtbLrAksHgml2TzAzl05Tpm/M9YArv8pKaoTq/Os4abcUSLY2wvrcm
-	 f7Y/EH7CiujaJkLmfBmlZmUhiFGqYg76BlNL1Bt1xg5A4edDausDYguDKC/P5hFjYv23M
-	 K2Xli00DxtUVE97fSfk+MB3llk57u5aExNXXIJxyruBJuqTxxUU1JXGYUn6FcwYuLYBsR
-	 JOU1Gv79879JCpCEwzoZvDHNGKWjs/N2hWma6SBByUl3aawMSi5uldpyQt7gCb01fzKHV
-	 aebITp3O15TsLvseoAb4dK2dmkhN+P3ygzFR1KFhBx63S6GzrafIhg8IPK8iTA+zpCA==
+	t=1796936032;
+	b=D/HMyEno2mPsOPXOoC2xPzZICJE+ybvDd3xS3tQdUqhjjtHbbtvmSZCgQTKmq3YxrHIy
+	 srYaacqX+UjUAX+ozLXCC3v9/QikkIQxSo2Yg6xwyn+J1C8ghNFcn2dgZkxgP8q4G8uAn
+	 oMf7aqORskxnGIlAK3DrLDKJvRnUR7icnwY0ivkyWrGhcfTCngA92ETAzmRQ7fhPSbkg2
+	 ZEkd6jwJ7Wzo3wKSSfxBslQ+6zPiCiIRT6ynX1XwxsgE0Icfwkvi3LlbswH3dMdLy3Z7Y
+	 fu6UWb60yM9JceP1zT2ONw9cW8jEcbIaHBZulepHJL0KJwN6GUSuOQA26zxyvZcnfkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936032;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TxOfKkAHGV0fQehE9S1jUSpZNnhsWKiTU8vpSoZN3Yw=;
-	b=oxRZTB6uOO6huJ9PEIMpZyGhoYnPoIZVIobtWEP2/cBFkNoiSeaib89VVEinZK7D+Q50
-	 Seisl1wWEBSlXE6oWQo3abfX/cAPJJj4ERBZHVnZQAzWBMGeTi+etVPx45Svol9mBff9P
-	 FItNVpzN7otavh7syTOxErhGocwq2xdpk/Ni4WiLcAU3nKRtN5jJwCGdZWa52CAI6AJiM
-	 M6jvIIfTLkEZHeueszdET/4CJOYVOpwsBTG0KDMdUvkMANE+roov4N13kR5qyfnczmu/i
-	 1QuZKiOrV+HJVut0I5OGGj2Y1Fp9lfUbIpeNvm9GMHcS5RzJkMbaJeWBP8pshmZINcg==
+	bh=KardZDxjbNIhwRYOqN4nbN/kzzzpzVHKOtIsuDavK+w=;
+	b=qo2lWOySXxI2kYTUBNVODT45zp+KqLCGkLeNbrMTn+5puz6uGv3lbhBVm5y2MVTbf6r+
+	 WrFa8C7DIYaNiKq9i7HqDEcsOWa7yt8ckybtdxLO1Eg5LyPU0fRPFxXsW5SFJ5i2e4dRo
+	 0ighjvhIfNhO5XdkQBOJQvWycnFO69ik0DSi6Ezj+08UcuYWuqaiGQz7o9xaYWS15IKu1
+	 j4VwWYgv3oWJMRGvc87PeXBvxO1Nr+rNa0Gdmbck3kgLcVURQfuES8QZ0kFfH3NlWzGP3
+	 LA1aYkatlHwS8pq7NIBNLyxe3lNNBNVL91kTpy8zg7SZrGM2TSB/IZs+OS/OHzboDaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZlw1Jl+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2lu8ra;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB13E606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 20:32:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DA4606A31A;
+	Thu, 10 Dec 2026 20:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZlw1Jl+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 769251F00936;
-	Thu, 10 Dec 2026 20:32:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay2lu8ra
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 294AE1F0092B;
+	Thu, 10 Dec 2026 20:53:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934735;
-	bh=TxOfKkAHGV0fQehE9S1jUSpZNnhsWKiTU8vpSoZN3Yw=;
+	s=k20260515; t=1796936032;
+	bh=KardZDxjbNIhwRYOqN4nbN/kzzzpzVHKOtIsuDavK+w=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=OZlw1Jl+s5Td3A+CjIxyk+QP5OxedSbrHLzQ5K0KKpPNo5K0RODdf2AHi/QIt+wkE
-	 hQqlLTttNvPZb2Z7X/Yinx9LTKZenhCvX+AnbzbanOU5DlzJp3RHQDQIvv3qTS+1ez
-	 BqLvy5ICWBaIG8Ci17yce0q0LMBUfLb/ip0louhOrrEo0MQ69RnJwlFN7oXtTHZ1Eg
-	 qOnVyg4uYxppXmFDWqdhcOQwaqMWFjgkTyCZqm9HXBlfgA7OKN0KlaBseWntDYCut5
-	 DYUVA13fjTGfAgpw/zxHXC7EQVan6vjfxuOZPSxAx6CLUGvwHzZtvMIpmelc3tJsls
-	 t7Z6ZQGdU2sAw==
-Date: Thu, 10 Dec 2026 14:32:14 -0600
+	b=Ay2lu8raHVni3XEBOLj6Y+DAJht76so17v6oT+MqA6BYt6WXSf/w3PiLa5qgNcjHa
+	 xZToUtMAM2eINyY8LiOXeB1joLLdf8zmGqDiNNc2z4awIKtySm1mulmok8HzKxZ6Qw
+	 cCpIDv1FBkpEV7XoxCseRYjXkpNZB/J3AKS7qtb3KXeO83Hrw73N7ssAin8H47e+6v
+	 4x1Sa+F6s4Ko8/xqGhKLpWE+FYLgSjL/5DCZeAzO435DstbM7MIhC00rggdCBQ/Mx8
+	 xVXzVowuhB8lfxjfxgfXMgK+MGfUrf/eaF85jzTJaTePCblGCNN4u6EV/1mdx58z0n
+	 3bsdZx8P1jyQw==
+Date: Thu, 10 Dec 2026 14:53:51 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: srikanth.thokala@intel.com, lpieralisi@kernel.org,
-	kwilczynski@kernel.org, mani@kernel.org, robh@kernel.org,
-	bhelgaas@google.com, linux-pci@vger.kernel.org
-Subject: Re: [PATCH] PCI: keembay: Fix potential stale MSI handler on probe
- failure
-Message-ID: <20261210203214.GA1758998@bhelgaas>
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: linux-pci@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Richard Zhu <hongxing.zhu@nxp.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Sahil Malhotra <sahil.malhotra@nxp.com>
+Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external aborts
+Message-ID: <20261210205351.GA1760965@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,90 +67,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209132110.8016-1-liguangshuo@mail.sdu.edu.cn>
+In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
 
-On Wed, Dec 09, 2026 at 09:21:10PM +0800, Guangshuo Li wrote:
-> If probe fails after installing the chained MSI handler, the parent
-> IRQ retains a pointer to the freed controller data.
+On Tue, Nov 24, 2026 at 03:14:32PM +0200, Stefan Ghetu wrote:
+> From: Richard Zhu <hongxing.zhu@nxp.com>
 > 
-> Keep the IRQ lookup early, but install the handler just before host
-> initialization and clear it if that last step fails.
+> When a user-space process (e.g., memtool) accesses an OP-TEE protected
+> memory region, the SoC raises an external abort (FSR code 8). The
+> imx6q_pcie_abort_handler() registered for this fault code attempts to
+> decode the faulting instruction by directly dereferencing the saved PC:
 > 
-> This issue was found by our static analysis tool under development.
+>     unsigned long instr = *(unsigned long *)pc;
+> 
+> However, for user-mode aborts, the PC points to user-space memory. This
+> unchecked dereference from kernel mode triggers a secondary domain fault,
+> which is not hooked by any handler. The fault then escalates to an
+> "Internal error: Oops" and crashes the kernel:
+> 
+>     Unhandled fault: page domain fault (0x01b) at 0x006e3316
+>     Internal error: : 1b [#1] SMP ARM
+>     CPU: 0 UID: 0 PID: 1415 Comm: memtool
+>     PC is at imx6q_pcie_abort_handler+0x4/0x7c
+>     LR is at do_DataAbort+0x3c/0xb0
+> 
+> The abort handler was designed only for kernel-mode PCIe configuration or
+> I/O space accesses and never hardened for user-mode faults.
+> 
+> Fix this by:
+> 
+> 1. Checking if the abort occurred in user mode and returning early to let
+>    the normal fault path deliver SIGBUS to the faulting task (as already
+>    specified in the hook_fault_code() registration).
+> 
+> 2. Using get_kernel_nofault() to safely read the instruction for
+>    kernel-mode aborts, preventing recursive faults if the kernel PC is
+>    invalid.
+> 
+> This ensures user-mode aborts are handled gracefully without crashing the
+> kernel, while preserving the existing fixup behavior for legitimate
+> kernel-mode PCIe access faults.
 
-Thank you very much for this and similar fixes to other drivers!
+A SIGBUG is definitely better than a kernel crash, so this is good.
 
-When your tool finds more issues, can you make fixes across all the
-PCI controller drivers at once and send them all together as a series?
+I think the SIGBUS is different than the behavior users would see on
+other arches, isn't it?  E.g., on x86, MMIO reads that terminate with
+a PCIe error like Completion Timeout or Unsupported Request typically
+look like reading ~0 data to a user program with no SIGBUS (and that's
+what this function does for kernel reads).
 
-That way we can easily see that all the drivers have been updated with
-a similar subject line, commit log, and hopefully similar style across
-the drivers, and it's easy to review them together.
+This mentions OP-TEE specifically, but I suppose the SIGBUS behavior
+also applies to accesses to a PCIe device that is powered off or
+doesn't respond?
 
-> Fixes: 0c87f90b4c13 ("PCI: keembay: Add support for Intel Keem Bay")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> Fixes: 415b6185c541 ("PCI: imx6: Fix config read timeout handling")
+> Signed-off-by: Sahil Malhotra <sahil.malhotra@nxp.com>
+> Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 > ---
->  drivers/pci/controller/dwc/pcie-keembay.c | 28 ++++++-----------------
->  1 file changed, 7 insertions(+), 21 deletions(-)
+>  drivers/pci/controller/dwc/pci-imx6.c | 20 ++++++++++++++++++--
+>  1 file changed, 18 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/pci/controller/dwc/pcie-keembay.c b/drivers/pci/controller/dwc/pcie-keembay.c
-> index 7cb149803ae2..abe9fc3accf9 100644
-> --- a/drivers/pci/controller/dwc/pcie-keembay.c
-> +++ b/drivers/pci/controller/dwc/pcie-keembay.c
-> @@ -261,23 +261,6 @@ static void keembay_pcie_msi_irq_handler(struct irq_desc *desc)
->  	chained_irq_exit(chip, desc);
->  }
->  
-> -static int keembay_pcie_setup_msi_irq(struct keembay_pcie *pcie)
-> -{
-> -	struct dw_pcie *pci = &pcie->pci;
-> -	struct device *dev = pci->dev;
-> -	struct platform_device *pdev = to_platform_device(dev);
-> -	int irq;
-> -
-> -	irq = platform_get_irq_byname(pdev, "pcie");
-> -	if (irq < 0)
-> -		return irq;
-> -
-> -	irq_set_chained_handler_and_data(irq, keembay_pcie_msi_irq_handler,
-> -					 pcie);
-> -
-> -	return 0;
-> -}
-> -
->  static int keembay_pcie_ep_init(struct dw_pcie_ep *ep)
+> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+> index 0377d72b54ea6..9a9cc35f6559f 100644
+> --- a/drivers/pci/controller/dwc/pci-imx6.c
+> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+> @@ -669,8 +669,24 @@ static int imx6q_pcie_abort_handler(unsigned long addr,
+>  		unsigned int fsr, struct pt_regs *regs)
 >  {
->  	struct dw_pcie *pci = to_dw_pcie_from_ep(ep);
-> @@ -340,14 +323,14 @@ static int keembay_pcie_add_pcie_port(struct keembay_pcie *pcie,
->  	struct dw_pcie_rp *pp = &pci->pp;
->  	struct device *dev = &pdev->dev;
->  	u32 val;
-> -	int ret;
-> +	int irq, ret;
+>  	unsigned long pc = instruction_pointer(regs);
+> -	unsigned long instr = *(unsigned long *)pc;
+> -	int reg = (instr >> 12) & 15;
+> +	unsigned long instr;
+> +	int reg;
+> +
+> +	/*
+> +	 * This handler is only for kernel-mode PCIe config/IO space accesses.
+> +	 * User-mode aborts must be handled by the normal fault path, which will
+> +	 * deliver SIGBUS to the faulting task. Dereferencing a user-mode PC
+> +	 * from kernel context triggers a secondary fault that escalates to an
+> +	 * unhandled kernel oops.
+> +	 */
+> +	if (user_mode(regs))
+> +		return 1;
+> +
+> +	/* Safely read the faulting instruction to prevent recursive faults */
+> +	if (get_kernel_nofault(instr, (unsigned long *)pc))
+> +		return 1;
+> +
+> +	reg = (instr >> 12) & 15;
 >  
->  	pp->ops = &keembay_pcie_host_ops;
->  	pp->msi_irq[0] = -ENODEV;
->  
-> -	ret = keembay_pcie_setup_msi_irq(pcie);
-> -	if (ret)
-> -		return ret;
-> +	irq = platform_get_irq_byname(pdev, "pcie");
-> +	if (irq < 0)
-> +		return irq;
->  
->  	pcie->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
->  	if (IS_ERR(pcie->reset))
-> @@ -371,8 +354,11 @@ static int keembay_pcie_add_pcie_port(struct keembay_pcie *pcie,
->  	writel(val | PCIE_RSTN, pcie->apb_base + PCIE_REGS_PCIE_CFG);
->  	keembay_ep_reset_deassert(pcie);
->  
-> +	irq_set_chained_handler_and_data(irq, keembay_pcie_msi_irq_handler,
-> +					 pcie);
->  	ret = dw_pcie_host_init(pp);
->  	if (ret) {
-> +		irq_set_chained_handler_and_data(irq, NULL, NULL);
->  		keembay_ep_reset_assert(pcie);
->  		dev_err(dev, "Failed to initialize host: %d\n", ret);
->  		return ret;
+>  	/*
+>  	 * If the instruction being executed was a read,
+> -- 
+> 2.53.0
 > 
-> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
