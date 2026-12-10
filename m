@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869307;
-	b=pkxugnlQAx2n25HpdzYXH4V84cABaYUWmPpqWVArzk9G8g0nlMHClBFtwJhZhoaUx360
-	 dkrrcxWjruE/k9OCbZ0rYYnYRb8mlsPvCv+GnvZlqs9XqLzELr017GuvubOHRSvEOIPzJ
-	 CAvVis4CUYKmkySRnVYEL5Gb8NeyggZXoNm7IHE6avtmrZoiXoJasireTmKAkxfUFrceC
-	 iuMzWuKatvxpLJkzPKTuOLH+UoyeWfq+R+I+S//yAIy+1NZ1tSMmFnt0TbhSFQVJgv4gs
-	 zpRfo1K1IPMhSj7POzl+sYGT3a6HVDzNA7eyoqHZs0ThKPoz/fJKIoNqAUdfJAo7URA==
+	t=1796869669;
+	b=g1qCT0Lo7Su2xXh/kTMqk3dbh1oiKc3NyK82TNyskwD2/zY8ZX7gHtkw9cmnEwwCWJpL
+	 ssS+iYfSWfdpXw2f0VMSDIcDLS7sGyXegDajETkcoc6pZPsd4aWPn2L3sUMs9jR+TZ7hB
+	 u88zyykOJnkx1zAEx5z2gO2UH1jK0r5w6TBPCn32T5HUW+1hCvtatD03jEDMDlbc0Y2tH
+	 9nppiQYnWlm/sKuA4W0wZQQCvXKaHDAgyUa3h7R+ZaWxSHv08waBLPjLSLejCEnRUL6lt
+	 uITXh7J7LSq5BTGu7bBqczuKaNlCv4O99+QmLQXkCRf7weTWXKOKH3HhA9wEvjqmYFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869307;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mGCRF/8k55GjXu3A8oBV9CF4AEFbsCcmBpyca0G4G3k=;
-	b=vDyNyEZlblh6pIEdex+eFvcSWfvaVcVdT4ZQQ1R53t6F1J+yYtaAMHZdBRUH/EDf769z
-	 eLzE9jz28ga7wBZFqvqvkKZFFueJa+EAyHDdlUAfJjkkRcv4Z40ucsndx5NhnaRw/+W3v
-	 YSs4FMCQfI+Ab5lcBhlYDj2uoAFhQgclDK/Mme353aCR9/iKE/ifvXRGbvO39CcxwE9zK
-	 Y4k3am9wm3psdTec/yjgGmVtn8VwFucjxBOndur0yqDHOneuxtMfKT3YdDAGXTlNc91ji
-	 KBGeBuu1bFIT3qF8T2A2Ti+E6Kf3QXJjs617kF0Ytj3Oskaj2FMy4ip0dJ6MosWad+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869669;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kJiSP6INRCS/NB7sg7NqhNp1h7hdZb3j4CDo/+fWD8c=;
+	b=ltUccVJSMVFpO8Ouqd+DYEEHCISGYsXPxXPB1NzTRaFmWdXXQRgN2fOlfBxzYtGe/3kk
+	 X5HsOZWftSsElQYyZBiBMh5P3v6tevxDNU5qdXupH5E6+u7VvWDhlPLRSWseewQrTDdxH
+	 lU+LmUtRRR3y09XZOnv26nIzS9SYwIHOrL/eTEBA4gONOd1NKaaaekfhzkjjPFC1sKYIU
+	 JLAjTuMZDvAeL9wmQ8w2B2QD7HMLzzUtIMtnmbXYDhkpLGtSyCUoYhyzVPZ0LQCSkpeXG
+	 HoskbkiMvnztvoZe/y0WP0ipG7ilPR9wlU+Ys4vf8A23VHubF1Y3GhlPqHBFlRqKAiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYZFiUVT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfdO7+JW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F67606A31A
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 02:21:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9643606A33F;
+	Thu, 10 Dec 2026 02:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYZFiUVT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E00C01F0092B;
-	Thu, 10 Dec 2026 02:21:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfdO7+JW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D774F1F00A06;
+	Thu, 10 Dec 2026 02:27:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869307;
-	bh=mGCRF/8k55GjXu3A8oBV9CF4AEFbsCcmBpyca0G4G3k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cYZFiUVTXmc9xBtGi6nZoD8oSbz54nmiXdpaiLogLwn96ss4ANxg/w2DBKI9h6zsq
-	 Ecuoxv9UoK2GzvfeqJy5230xSty3kyhUmjIiRx0230R7MM9Gd3qwSwRXWC+k6I9it8
-	 AXEotmSmV57YAuTaKuYgIGmdcbsZAftM9dNb64NNVr7uE8h3Ckcsma2ElJMQgp1NOE
-	 h8z7b3nxdgOao/sF0+nTSs+Pps/fBtRIEYyTqPVS+JGEuzUqcnVA5ZYncNC+dVCa/P
-	 S2Ll8w4gR9hzKcF8ehvPQLI5TGetTBbVowK5rIhdh6qmmMUBGz+0v1N8KFtXCHap01
-	 qLPhPKDWyzwAA==
-Message-ID: <sashiko-outbox-259988@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] PCI: meson: Remove dangerous MPS configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hans Zhang" <18255117159@163.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261210021300.1804221-1-18255117159@163.com>
-References: <20261210021300.1804221-1-18255117159@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796869669;
+	bh=kJiSP6INRCS/NB7sg7NqhNp1h7hdZb3j4CDo/+fWD8c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LfdO7+JWghHn4R+x7ALfDyz6sMoO70365oMCoFAkk2H0sAzZF6eP/a4tWDHEoz4J9
+	 iZFkgYKmqIY1TtfFmgVXlZ19Yi4ylY+k16lZsipdWTwEYV8aidcXwr8sfdZyUVKaQt
+	 xXYEagyi4LTlw44aR1vbWUK4juDOmvJ0FkRMtsZZq8JxCN6ee5G8fa1pIFXDkA8QTj
+	 EJdN4ZFdJCC3uxsqQlfPSRW7sLg4QXj9bvjei6NMIZtsyUHdhq1ghablWjF8H53IZw
+	 zHi5wBSnWUOHq2nsqVYA30AXYQ10U/f9hp/AH36n/+RWNEF/i5O2sCMS8gbbSS5Ce7
+	 5obOYCjqmpcWg==
+Date: Thu, 10 Dec 2026 07:57:42 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Igor Velkov <iav@iav.lv>
+Cc: Yue Wang <yue.wang@amlogic.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] PCI: meson: Add system suspend/resume support
+Message-ID: <axoK7e9-zaAP_O3J@debian>
+References: <20261114-b4-pci-meson-suspend-v1-0-be3d04a13304@iav.lv>
+ <20261114-b4-pci-meson-suspend-v1-2-be3d04a13304@iav.lv>
+ <179682183969.82809.15287481215543039766.b4-reply@b4>
+ <20261210-re-mani-meson-pd-1@iav.lv>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,16 +65,33 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 02:21:46 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210-re-mani-meson-pd-1@iav.lv>
 
-Sashiko has finished reviewing this 2-patch series:
+On Thu, Dec 10, 2026 at 02:23:41AM +0200, Igor Velkov wrote:
+> On Wed, 09 Dec 2026 18:40:39 +0530, Manivannan Sadhasivam wrote:
+> > This dance is not needed with this patch:
+> > https://lore.kernel.org/linux-pci/20261209130743.619645-1-manivannan.sadhasivam@oss.qualcomm.com/
+> 
+> Agreed, v2 drops the flag and goes on top of your patch.
+> 
+> > Why does the driver need to care if the power-domain is present or not? It can
+> > invoke suspend/resume without it too.
+> 
+> It can, but I can only test SM1 (ODROID-HC4). The other boards with PCIe
+> enabled are all G12B (Khadas VIM3, Banana Pi M2S/CM4, MNT Reform 2); I have
+> none of them, and without the check they would enter L2 and power the PHY
+> off in suspend untested. A device allowed to wake the system from D3cold
+> would then be left without a wake path: the meson binding has no WAKE#
+> line. If someone with such a board can test it, I'll drop the check;
+> otherwise I'd keep the change to what I can run.
 
-- Patch 2: no issues found.
-- Patch 1 ("PCI: meson: Remove dangerous MPS configuration"): 1
-  potential issue (1 Medium)
+If the binding doesn't describe WAKE# signal, then it means WAKE# is not
+supported. So you do not need to worry about breaking an unsupported feature.
 
-A detailed review has been sent as a separate reply to patch 1.
+- Mani
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210021300.1804=
-221-1-18255117159@163.com
+-- 
+மணிவண்ணன் சதாசிவம்
