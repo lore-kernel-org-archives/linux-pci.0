@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868827;
-	b=IrqCEDgEblH5XTenLVNdd2yqMRISUBZR51tJErY0l6mqnEu+4LgHbrABVHbaCL5K+w5m
-	 RveajJ2xiuCeECj/xLIsT0Ah8jXfxySF6Lv1wGx6gPJ2xt1RwZW8EY2YBTHtz0ieHxbUy
-	 +REbzNkqn/7RU9g0GXVMYJbJ/IbsciASGAqokfrXbXYfBinKHgYsm93xzV+892VKLrzJV
-	 s6xlm+cdD0nfWM1ACqcDr48PRXmPxUvmGekuJMzhmLLogRIRTvtVVgkakNuoV3WwAAnJq
-	 uOc3djdD2Tm+xT/vh3zl/BsRW/Zt9Px5cgX4jlIZ8vJ0DsC5G6JOspuqxb8cj/THg6g==
+	t=1796869117;
+	b=blpAYdRFEut/3HvYcO+U2SQb2Z6muGp5TikKh2O1Z8xsh4QgTxrtRd1WG6UEq+ccOQ1z
+	 5m7YHQiAy98kASIzlj2elRIIoN6FpWBaBmoteq1pBYYaXtmOfw0AyFhhEbrlAuYTusW40
+	 1UR4e9tGufGmsnLB+tLlJLjAoqbBQOobmPJAZX3LsNf09CzFzP+ijeJrjrgQw6tLR6TjL
+	 UAQMPsCcDwJz3+ZktRn/VKUsxc04PD/qct7NGVkaH4Mfdk9DKtQTsJNNeXjurDIZciQPU
+	 lYrK+X7JGpUr5vzTstTlKkqIIopPlTSNRdTginRYcQo8ZVNOj4DBseGwij9UlLbcobw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868827;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=KEjO3Zbl+dvMExYdIajdDAJIIFKmehjF5oVAgJsl0pA=;
-	b=2QNOx6Q4mFKeAtnqsaxReDoSLaLI+PsGka4Ghx40iq9EZB4sWgWNVCprMQjNq4Dw7NUa
-	 ubBxxiqqe8tWmQQD15xbCfb8TlJ44rXfp5nRBssz5lxA2EvvrKBMfzNl77usqshqXcoQr
-	 cOxY1JjM7miT/uTGMbe40qSFxOYuMYGzoRoCCGBPRdg33eKSPFOrI4TUgg0L9vSxSDgqK
-	 qf/3ndytmS0/h1e/5ERKQ2r7bvxy987prpMskL7APZ7gvk3Cfnrq7O9C8G+2CExoZhOhU
-	 PNHiZK/KTWK/Qw9+59WYVggqlVj5rBw6FRhu4O5V5z8U9je6Mt3euXF36MZCnED8lAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869117;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=bxBBTUpomEWAJ44yP5+Vo/kklnYDNaxjGTdXsQCA51I=;
+	b=1ZPRjmx5i6FlvS2t5OCqOu1ZOtTNfh2o7L0S8McPotVsInC2YmR2fTT8qROpZnWD9XZr
+	 /lM8+9nHnUs7oOg2FKCd1oG6+6OqS7vqQ/uPd2g8O49rvmOlMasYCIvkQOIL5p53PrXPz
+	 61ZSo3TZPhgsD5Ij9OC969l7mWorLW455lxWkzMkBNzFaZ0z+UCJ2O7wrKGdoYzNTkvvb
+	 Z3T+YBPa0xDB4X1WrhvJKku/J3mkM8f1Xk6rQgBESQK3HBXhghS0Wo8v/QPCBDim189JL
+	 8jOv6sGpUWp7NsNAFD16Wt2LxAgi+ibZ1mmX1bjITfGcfUDjd4poEpCjd6iH2BlaSGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="ilhw/KWE";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AyX8kIfH;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AFD4606A32E;
-	Thu, 10 Dec 2026 02:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AFD4606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05DE606A323
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 02:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A05DE606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ilhw/KWE
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AyX8kIfH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KE
-	jO3Zbl+dvMExYdIajdDAJIIFKmehjF5oVAgJsl0pA=; b=ilhw/KWEFeXqzQ7jk2
-	FoyVZzdy9fDwVZqCVq3pxJ4gV84ZDlamzrw4rm0B+dOhVBBhl5kQ3Aco+xyBdh32
-	q3D1eCcQ82xOaGNfkwCWtmDLT98R5xeJdZyGpyWDPUclfqZxyMFULSpGmTt0eRF7
-	TGsymfml+moqWTVtMqgbIhYe8=
-Received: from Precision-7960.. (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgC3p3uxChprEDsvJw--.41190S4;
-	Thu, 10 Dec 2026 10:13:08 +0800 (CST)
-From: Hans Zhang <18255117159@163.com>
-To: lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	bhelgaas@google.com,
-	mani@kernel.org,
-	yue.wang@Amlogic.com
-Cc: neil.armstrong@linaro.org,
-	robh@kernel.org,
-	jingoohan1@gmail.com,
-	khilman@baylibre.com,
-	jbrunet@baylibre.com,
-	martin.blumenstingl@googlemail.com,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hans Zhang <18255117159@163.com>
-Subject: [PATCH 2/2] PCI: meson: Rename meson_size_to_payload() to meson_size_to_mrrs()
-Date: Thu, 10 Dec 2026 10:13:00 +0800
-Message-ID: <20261210021300.1804221-3-18255117159@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210021300.1804221-1-18255117159@163.com>
-References: <20261210021300.1804221-1-18255117159@163.com>
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=bxBBTUpomEWAJ44yP5+Vo/kklnYDNaxjGTdXsQCA51I=;
+	b=AyX8kIfH2tpKpMp8h28BsEj3GYbXDwfIOxeG1Y/8i+KG/llROK96SfKS1MRykZ
+	vxeHRmG0K3qTstIw55k0bOVNG/SlrnJ3Je+NlViaxlilnnx76SQibFirjenWxvUp
+	MnLTdo8xrI87ITiZswgkgxYP7j7wqj+7j/TLicrw2nU+A=
+Message-ID: <cae33494-0494-466f-b19d-aacfb8d0e8d3@163.com>
+Date: Thu, 10 Dec 2026 10:18:26 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -73,60 +51,155 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgC3p3uxChprEDsvJw--.41190S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar45ZrWDGFW5ur18AFWxtFb_yoW8CrWkpF
-	W5WFs5CF4rAr4Fgw4qka1rCayaq3Z7Ary7J3sxuw1S9F9FkFnrJFyfKFW09ayxWFsrW3WS
-	yFn8try8XFs5AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pROdbbUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BQRtGsaCrRuTAAA3w
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] PCI: cadence: Add ECAM support for HPA controllers
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org
+References: <20261209124140.1766075-1-18255117159@163.com>
+ <20261209124140.1766075-2-18255117159@163.com>
+ <sashiko-outbox-258765@kernel.org>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <sashiko-outbox-258765@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wDX_5PyCxpr4FOHNw--.22725S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW8GF45GFyxuFWUAw4rAFb_yoW7AF13pa
+	ykXF4rCF4xtw4j9FWkAa48X3Z8AFZYqa9rKw1kKr18ZFn5Ar1xCF1Ig3WDGa9xKF9rXws7
+	Xws0kr9rXrs0g37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pNfOFwUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BJgBGsaC-LKBAAA3c
 
-meson_size_to_payload() is now only used to configure the Max Read
-Request Size, so rename it to meson_size_to_mrrs() and update its
-comment and warning message to match.
+Hi,
 
-No functional change intended.
+Will send v2 and fix it.
 
-Signed-off-by: Hans Zhang <18255117159@163.com>
-Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
----
- drivers/pci/controller/dwc/pci-meson.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index 2cdbc56fb21e..77df0cef5e8c 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -254,17 +254,17 @@ static void meson_pcie_ltssm_enable(struct meson_pcie *mp)
- 	meson_cfg_writel(mp, val, PCIE_CFG0);
- }
- 
--static int meson_size_to_payload(struct meson_pcie *mp, int size)
-+static int meson_size_to_mrrs(struct meson_pcie *mp, int size)
- {
- 	struct device *dev = mp->pci.dev;
- 
- 	/*
--	 * dwc supports 2^(val+7) payload size, which val is 0~5 default to 1.
-+	 * dwc supports 2^(val+7) MRRS, which val is 0~5 default to 1.
- 	 * So if input size is not 2^order alignment or less than 2^7 or bigger
- 	 * than 2^12, just set to default size 2^(1+7).
- 	 */
- 	if (!is_power_of_2(size) || size < 128 || size > 4096) {
--		dev_warn(dev, "payload size %d, set to default 256\n", size);
-+		dev_warn(dev, "MRRS %d, set to default 256\n", size);
- 		return 1;
- 	}
- 
-@@ -276,7 +276,7 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
- 	struct dw_pcie *pci = &mp->pci;
- 	u32 val;
- 	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
--	int max_rd_req_size = meson_size_to_payload(mp, size);
-+	int max_rd_req_size = meson_size_to_mrrs(mp, size);
- 
- 	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_DEVCTL);
- 	val &= ~PCI_EXP_DEVCTL_READRQ;
--- 
-2.43.0
+Best regards,
+Hans
+
+On 12/9/26 21:00, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] PCI: cadence: cdns_pcie_hpa_create_region_for_ecam()
+>    miscomputes ATU nbits
+> - [Medium] PCI: cadence: cdns_pcie_hpa_create_region_for_ecam()
+>    mismatches tag config
+> - [Low] PCI: cadence: wrong ECAM comment in
+>    cdns_pcie_hpa_create_region_for_ecam()
+> --
+> 
+> commit 3dc96e087339f88f4c56b38300781bff83777f6a
+> Author: Hans Zhang <18255117159@163.com>
+> 
+> PCI: cadence: Add ECAM support for HPA controllers
+> 
+> This commit adds cdns_pcie_hpa_create_region_for_ecam() to configure
+> SBSA/ECAM mode and outbound ATU region 0 on Cadence HPA host
+> controllers, and invokes it from
+> cdns_pcie_hpa_host_init_address_translation() when rc->ecam_supported is
+> set.
+> 
+>> diff --git a/drivers/pci/controller/cadence/pcie-cadence-host-hpa.c b/drivers/pci/controller/cadence/pcie-cadence-host-hpa.c
+>> index 54d7221f775e7..741af2558ba4f 100644
+>> --- a/drivers/pci/controller/cadence/pcie-cadence-host-hpa.c
+>> +++ b/drivers/pci/controller/cadence/pcie-cadence-host-hpa.c
+>> @@ -187,6 +187,95 @@ static int cdns_pcie_hpa_host_init_root_port(struct cdns_pcie_rc *rc)
+>>   	return 0;
+>>   }
+>>   
+>> +static void cdns_pcie_hpa_create_region_for_ecam(struct cdns_pcie_rc *rc)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	size = resource_size(cfg_res);
+>> +	nbits = fls64(size - 1);
+>> +	if (nbits < 8)
+>> +		nbits = 8;
+>> +
+>> +	rp_bdf = (busnr & 0xff) << 8;
+>> +	rc_bus_nr = ((subbus & 0xff) << 16) | ((secbus & 0xff) << 8) |
+>> +		    (busnr & 0xff);
+>> +
+>> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+>> +			     CDNS_PCIE_HPA_TAG_MANAGEMENT, 0x200000);
+> 
+> [Severity: Medium]
+> Why does the ECAM path write 0x200000 to CDNS_PCIE_HPA_TAG_MANAGEMENT
+> when cdns_pcie_hpa_create_region_for_cfg() writes 0x01000000?
+> 
+> Previously cdns_pcie_hpa_host_init_address_translation() left this
+> register untouched when rc->ecam_supported was set.  Neither
+> pcie-cadence-hpa-regs.h nor the commit message documents this register,
+> and if bits [24:16] set the outbound tag depth (32 vs 256), programming
+> 0x200000 in shared HPA code could cut concurrent outbound non-posted
+> transactions by 8x on controllers capable of 256 tags.
+> 
+> [ ... ]
+> 
+>> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_CPU_ADDR0(0),
+>> +			     (lower_32_bits(cfg_res->start) & GENMASK(31, 20)) |
+>> +			     (nbits - 1));
+> 
+> [Severity: High]
+> Can computing nbits from resource_size(cfg_res) alone leave upper buses
+> outside outbound region 0 when the ECAM window crosses a 2^nbits
+> boundary?
+> 
+> The outbound ATU matches AXI addresses by comparing bits [63:nbits], so
+> the matched window is always naturally aligned to 2^nbits.  On CIX Sky1,
+> pcie_x1_1_rc has cfg [0x23000000, 0x25ffffff] (buses 0x30..0x5f), where
+> nbits = 26 only matches [0x20000000, 0x23ffffff].
+> 
+> Config accesses to buses 0x40..0x5f then miss region 0 and break
+> downstream enumeration.  Computing nbits = fls64(cfg_res->start ^
+> cfg_res->end), as in rockchip_pcie_ep_ob_atu_num_bits(), covers the full
+> ECAM window.
+> 
+> Also, (nbits - 1) open-codes
+> CDNS_PCIE_HPA_AT_OB_REGION_CPU_ADDR0_NBITS(nbits), and clamping nbits to
+> 8 is inconsistent with masking cfg_res->start by GENMASK(31, 20), which
+> would drop bits [19:nbits] for nbits < 20.
+> 
+>> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_CPU_ADDR1(0),
+>> +			     upper_32_bits(cfg_res->start));
+>> +
+>> +	/* Type 1 configuration request to the downstream bus range */
+>> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_DESC0(0),
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_DESC0_TYPE_CONF_TYPE1);
+>> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_DESC1(0),
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_DESC1_BUS(busnr));
+>> +
+>> +	/*
+>> +	 * The PCIe-side address of the region is 0 because the target bus,
+>> +	 * device and function of a configuration access are carried in the
+>> +	 * descriptor.  The region size must still cover the full 256 MiB ECAM
+>> +	 * space (2^28), one MiB per possible bus, so that all 256 buses can
+>> +	 * be addressed.
+>> +	 */
+>> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_PCI_ADDR0(0),
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_PCI_ADDR0_NBITS(28));
+>> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_PCI_ADDR1(0), 0x0);
+>> +	cdns_pcie_hpa_writel(pcie, REG_BANK_AXI_SLAVE,
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_CTRL0(0),
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_CTRL0_SUPPLY_BUS |
+>> +			     CDNS_PCIE_HPA_AT_OB_REGION_CTRL0_SUPPLY_DEV_FN);
+> 
+> [Severity: Low]
+> Is this comment accurate about where the target bus, device, and function
+> come from?
+> 
+> DESC0(0) and DESC1(0) are programmed once here with the Type 1 config TLP
+> type and the root port primary bus number as the requester ID (together
+> with CTRL0_SUPPLY_BUS | CTRL0_SUPPLY_DEV_FN).  In ECAM mode the target
+> bus, device, function, and register offset come from the lower 28 AXI
+> address bits passed through by PCI_ADDR0_NBITS(28), not the descriptor.
+> 
 
