@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869669;
-	b=g1qCT0Lo7Su2xXh/kTMqk3dbh1oiKc3NyK82TNyskwD2/zY8ZX7gHtkw9cmnEwwCWJpL
-	 ssS+iYfSWfdpXw2f0VMSDIcDLS7sGyXegDajETkcoc6pZPsd4aWPn2L3sUMs9jR+TZ7hB
-	 u88zyykOJnkx1zAEx5z2gO2UH1jK0r5w6TBPCn32T5HUW+1hCvtatD03jEDMDlbc0Y2tH
-	 9nppiQYnWlm/sKuA4W0wZQQCvXKaHDAgyUa3h7R+ZaWxSHv08waBLPjLSLejCEnRUL6lt
-	 uITXh7J7LSq5BTGu7bBqczuKaNlCv4O99+QmLQXkCRf7weTWXKOKH3HhA9wEvjqmYFg==
+	t=1796869892;
+	b=YgyuzJNIBiaTxHe8yoafg+5cAjmNorNvohwM8q4pR6guycArUL6KxNMLbYaE+vDiFFiJ
+	 hJx6yGis4TRfW+CUaFyaGehAbjnONYKbUSRYxsGXCds2P1TmqBmkxb10tgqhqQQlq/guV
+	 fSTTYbT5dER2729D6R1z90Iv0pTtAWpsqBbQWg1yoL99kUntBq6UEQEvTI2Iwln2wILaP
+	 mrhd0nynms7mBTEYX9Kj55/HBuYnlil/cve6/uYtn4TbXClaYsLbipfWdMYQHhF4VQ6Na
+	 fJ1fOBzy/I0TmbkrgMrY+GF1nsGud8lDpEsegp1c+INOF8c0xcohzZT293jTHyqrDEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869669;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kJiSP6INRCS/NB7sg7NqhNp1h7hdZb3j4CDo/+fWD8c=;
-	b=ltUccVJSMVFpO8Ouqd+DYEEHCISGYsXPxXPB1NzTRaFmWdXXQRgN2fOlfBxzYtGe/3kk
-	 X5HsOZWftSsElQYyZBiBMh5P3v6tevxDNU5qdXupH5E6+u7VvWDhlPLRSWseewQrTDdxH
-	 lU+LmUtRRR3y09XZOnv26nIzS9SYwIHOrL/eTEBA4gONOd1NKaaaekfhzkjjPFC1sKYIU
-	 JLAjTuMZDvAeL9wmQ8w2B2QD7HMLzzUtIMtnmbXYDhkpLGtSyCUoYhyzVPZ0LQCSkpeXG
-	 HoskbkiMvnztvoZe/y0WP0ipG7ilPR9wlU+Ys4vf8A23VHubF1Y3GhlPqHBFlRqKAiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869892;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=mvs+wiVXAhgvxmv4stKVZ/bI9b/6uSp3q3xK1EiB7w0=;
+	b=gCbGGV28h5SBRlKSWkpXjMB2JUh+xrboxzDdn0pLORWyPGRVErAOqDg3J0ZaEN2OQJRQ
+	 kMxI/kPwWK9eKQN4mATrWSuHeJyTKBazBUmoHiatIFYzHmjpkUxTCdiaOoVBYFfm9lz6u
+	 8Cefz3w9gILlGwWbRmie2jdMDK5W3Zr7NbDOG9HoQMClCYkTwzYW66SeYrh/g7XySbcdm
+	 sYOn5OI/857PiEJlmbEpvYY4IMBmsi+lw1LFrDx4+qaPG74PlJos1G0CvVyoIZR8TxaGk
+	 VkSOPbovWbQGQolvyjy9tr+thtzW4hYpWd/z6eZqzYgnZlfFspfc3aRbWynBy3S/5Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfdO7+JW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pldwXDsg;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9643606A33F;
-	Thu, 10 Dec 2026 02:27:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E31F606A31A
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 02:31:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E31F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfdO7+JW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D774F1F00A06;
-	Thu, 10 Dec 2026 02:27:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869669;
-	bh=kJiSP6INRCS/NB7sg7NqhNp1h7hdZb3j4CDo/+fWD8c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LfdO7+JWghHn4R+x7ALfDyz6sMoO70365oMCoFAkk2H0sAzZF6eP/a4tWDHEoz4J9
-	 iZFkgYKmqIY1TtfFmgVXlZ19Yi4ylY+k16lZsipdWTwEYV8aidcXwr8sfdZyUVKaQt
-	 xXYEagyi4LTlw44aR1vbWUK4juDOmvJ0FkRMtsZZq8JxCN6ee5G8fa1pIFXDkA8QTj
-	 EJdN4ZFdJCC3uxsqQlfPSRW7sLg4QXj9bvjei6NMIZtsyUHdhq1ghablWjF8H53IZw
-	 zHi5wBSnWUOHq2nsqVYA30AXYQ10U/f9hp/AH36n/+RWNEF/i5O2sCMS8gbbSS5Ce7
-	 5obOYCjqmpcWg==
-Date: Thu, 10 Dec 2026 07:57:42 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Igor Velkov <iav@iav.lv>
-Cc: Yue Wang <yue.wang@amlogic.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] PCI: meson: Add system suspend/resume support
-Message-ID: <axoK7e9-zaAP_O3J@debian>
-References: <20261114-b4-pci-meson-suspend-v1-0-be3d04a13304@iav.lv>
- <20261114-b4-pci-meson-suspend-v1-2-be3d04a13304@iav.lv>
- <179682183969.82809.15287481215543039766.b4-reply@b4>
- <20261210-re-mani-meson-pd-1@iav.lv>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pldwXDsg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=mvs+wiVXAhgvxmv4stKVZ/bI9b/6uSp3q3xK1EiB7w0=;
+	b=pldwXDsgSFthkaU1gOAUvl0pEuFWcMPRnn05c2gWreiI220yRipxk/FC6GCKYB
+	N2Jwr1wxjKJ+uKJd4lK/rF1TvQ3PYgeXFPXnsxFoKTUG9YvHuxReBMSysgznAbBl
+	FWIHJFHzdIO4qHNCtWpns0bnxyC85ydRxuVbN6GwCdcow=
+Message-ID: <40c2b193-ad93-4a45-952b-7fca8e2cd3c1@163.com>
+Date: Thu, 10 Dec 2026 10:31:16 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -65,33 +51,85 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210-re-mani-meson-pd-1@iav.lv>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] PCI: meson: Remove dangerous MPS configuration
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org
+References: <20261210021300.1804221-1-18255117159@163.com>
+ <20261210021300.1804221-2-18255117159@163.com>
+ <sashiko-outbox-259987@kernel.org>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <sashiko-outbox-259987@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:PygvCgA3mIX4DhprbWzeKw--.20530S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGryfXFWkJw17CFyUXry5urg_yoW5Gryrpa
+	y3Xw1kJFs3WF15JF4kC3yrWFy5tr95Ar4Sqw43KryUZF4Yk345JrZI9F4fGry8WrZ7ta42
+	qFWkCw17XrnYvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pKYLyiUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BkjxmsaDvmh9gAA3B
 
-On Thu, Dec 10, 2026 at 02:23:41AM +0200, Igor Velkov wrote:
-> On Wed, 09 Dec 2026 18:40:39 +0530, Manivannan Sadhasivam wrote:
-> > This dance is not needed with this patch:
-> > https://lore.kernel.org/linux-pci/20261209130743.619645-1-manivannan.sadhasivam@oss.qualcomm.com/
+Hi,
+
+This is a false positive.  The Root Port MPS increase referenced by the
+commit message is provided by the prerequisite commit:
+
+07558df913a0 ("PCI: Configure Root Port MPS after scanning its hierarchy")
+
+That commit (already in pci/mps) adds pcie_bus_configure_default_mps()
+and calls it from pcie_bus_configure_settings() for PCIE_BUS_DEFAULT.
+pcie_bus_configure_default_mps() walks the hierarchy with
+pcie_find_smpss() to find the largest MPS supported by all devices, then
+pcie_set_hierarchy_mps() raises the Root Port and every device below it
+to that value.  So removing meson_set_max_payload() does not leave the
+Root Port at its 128-byte reset default.
+
+pcie_bus_configure_set() returning early for PCIE_BUS_DEFAULT is
+irrelevant: with the above commit, PCIE_BUS_DEFAULT is handled by
+pcie_bus_configure_default_mps() before pcie_bus_configure_set() is ever
+reached.
+
+Thanks,
+Hans
+
+On 12/10/26 10:21, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] PCI: meson: MPS drops to 128B by default; commit message
+>    contradicts PCI core
+> --
 > 
-> Agreed, v2 drops the flag and goes on top of your patch.
+> commit 6c42a73e99382944de2c35cc8b598b7dbea39070
+> Author: Hans Zhang <18255117159@163.com>
 > 
-> > Why does the driver need to care if the power-domain is present or not? It can
-> > invoke suspend/resume without it too.
+> PCI: meson: Remove dangerous MPS configuration
 > 
-> It can, but I can only test SM1 (ODROID-HC4). The other boards with PCIe
-> enabled are all G12B (Khadas VIM3, Banana Pi M2S/CM4, MNT Reform 2); I have
-> none of them, and without the check they would enter L2 and power the PHY
-> off in suspend untested. A device allowed to wake the system from D3cold
-> would then be left without a wake path: the meson binding has no WAKE#
-> line. If someone with such a board can test it, I'll drop the check;
-> otherwise I'd keep the change to what I can run.
+> This commit removes meson_set_max_payload() and its related macros from
+> the Amlogic Meson PCIe host controller driver, stopping
+> meson_pcie_host_init() from programming the Root Port Max_Payload_Size
+> to 256 bytes.
+> 
+>> The PCI core now increases the Root Port MPS as long as it remains
+>> less than or equal to the MPSS of all downstream devices, so the
+>> dangerous meson optimization is no longer necessary.
+> 
+> [Severity: Medium]
+> Does the PCI core actually increase the Root Port MPS under the default
+> pcie_bus_config (PCIE_BUS_DEFAULT)?
+> 
+> In drivers/pci/pci.c, pcie_bus_config still defaults to PCIE_BUS_DEFAULT.
+> In that mode, pci_configure_mps() skips the Root Port itself and only
+> lowers a Root Port MPS when a child has a smaller MPSS, while
+> pcie_bus_configure_set() returns early without changing MPS.
+> 
+> Without a prerequisite PCI core change or a boot parameter such as
+> pci=pcie_bus_safe or pci=pcie_bus_perf, removing meson_set_max_payload()
+> from meson_pcie_host_init() leaves the Root Port at its 128-byte reset
+> default.
+> 
+> On default boots with downstream devices supporting MPSS >= 256, this
+> drops MPS from 256 to 128 bytes and doubles TLP overhead on the 1-lane
+> link.
+> 
 
-If the binding doesn't describe WAKE# signal, then it means WAKE# is not
-supported. So you do not need to worry about breaking an unsupported feature.
-
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
