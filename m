@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864440;
-	b=Q61pGGUQfgfeXBUNQkKxwmtwik7psgbBKVTqXpCf8Il1b92MJVWSYZYKgOkLrzNanUNA
-	 dIh03stTtgLCg+IdQEhgexS3MEQpkMKtIrxvQHZwgTsVHdrk5cJAu22chRVK45n+L9lhQ
-	 +Qv1yfYpsfYTs4CM93KZlIAog9kuSNDmd/J5Fftj716nWCcRZ3ZspXDUSiK+4bgXQ3qwt
-	 tMZtJrT65ZmMoUVGcwkPsgMkwY3efq/nORRiAz29yehO5HGMc8wDj6UGw3C2+5AQLGNc4
-	 gIiycgPurQZ1YO+iVyhgDybK4loLWFxxOCVMpMJkFW/F1vIwPMSR3gihrjC0rUHfNoQ==
+	t=1796864545;
+	b=iO8JehkOSrN6drH1TXs7iTmz2/H/Q5gSqUhkv0Gh6o5iDkmOp+Ssayj0OQicRIm6t9Iz
+	 6rbKcIVCdlhHqAdxNQpERR2xgGPr5xT15/jh320pT7XADpyVU9SaOu5he4dpWNYpo0Xw8
+	 qLAxU4nm6QJwHi6+POzd3TaQPX5auloqZOAcz+ACHX9VG/zWk/FR+1bzX9cbzU8U33DAO
+	 0PKI/3fMeqXLC2HO1wIo7BGjEjUtX4f5fSi2VNd6z9m41kzunwq3uRiUl/t7hYoCwn+Lf
+	 QlXsONjjcVkGdVzRBsVMib0LoNvf7A+q1tmQdXU4ezlBlDgOluDurAlif4H8JUVvp2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864545;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Rr8pMY1QHmrpJMRgQTZsnMh2brbipiYXsLAPt0DwBrM=;
-	b=Bn4wmDWqpd82CN3LLUYyrBPQu0Sj6q0rqENKDuS2yv6jfJKeQWFAv1mwalFj04Ayse0u
-	 lUcKh8n9MhRB0u01ew8Gz15Vtbf5XLIF47glDw90983FB/keievrdk8BK9ar+V3hIsUkt
-	 2YK3w1KxqQGAxbrV/29+Lh2hTrVOPkAzVc0CWsvdOy2fNzqUt451cMR1mM83oIENnnM77
-	 LzzjEgx/pEryBq9UATQyRUxmVaPvGG0t0sqiaPSqibdZdlDq97JbGNMSsFZp9VloBtyrZ
-	 tRsvRBpH7jAPPBqK1PBuUZ4F68GFbLoZuOde3aNpU7dxNGY4hpBui3icGMHhVoSy72A==
+	bh=qoEWIm/CTkV28tacijiCxT39TwELLdrbo/ztiRdaP/E=;
+	b=Rb6wA1LMciKG11DpT6wx+rVnci487/RidIQRiPSEj/kBbnH21hkDgzSmzSdDhpjZtfGt
+	 4Q7xMt8ibWVsHKCx35HvMo83tB+mlsyIoC6hWqNYSiF/BMzf/ubjrkV7Q3Ig+f+910oM+
+	 tlEfK/XCijGip28KpM+eFgLhbw5mObowopyM300RpSUQaRBoKk9xMSIfb+hy/6uMjJ+uG
+	 Gak0WHX+2cUCZgQXXuPlURNJn52abyEIkWkYslhMXuMwGw3mHLVBN4LV8RTHQc8Ny3SdN
+	 IdbzWEOCeFn9N1fPScc/2NXaVj8QvSjEibo8ygxQnzVFnU9i6sayByrPGCnHSivX0eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0zkqHPl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFbf53Bm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC2C606A31A;
-	Thu, 10 Dec 2026 01:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D01606A31D;
+	Thu, 10 Dec 2026 01:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0zkqHPl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76A71F0092B;
-	Thu, 10 Dec 2026 01:00:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFbf53Bm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56521F0092B;
+	Thu, 10 Dec 2026 01:02:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796864439;
-	bh=Rr8pMY1QHmrpJMRgQTZsnMh2brbipiYXsLAPt0DwBrM=;
+	s=k20260515; t=1796864545;
+	bh=qoEWIm/CTkV28tacijiCxT39TwELLdrbo/ztiRdaP/E=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=N0zkqHPl5lhjuBaxak5qcrTW8SMViD/C5eyYjAzD4KkYlm9/ObsH1fvOiTOGeXn/9
-	 ZWiXt48IVeusQc5wfGir0ejiUPf6hgqI3e+/GgCmKCgkOfoI4jp5ctMUiF+UHmvZU6
-	 /JyWZ+Tb668WUdLDv0qFD+FAFGuz/Xiiq80XhU1sh1Lag8HWdZoDZvW5e2nRzt0eEN
-	 LXsXvvsA9UcLjbN7Z3hpihSRiQVNLMLgUW2lQsVDGG8SAoKZ+Bmi2rUk2VaE0jOzNk
-	 dpCym+7JaFOBurBU7VoBGO1NdY/Yr51LczTLIjwb7VkycQzrrDmWikQ7kwgp1My3hL
-	 j8pEc7Zdo4lMA==
-Date: Thu, 10 Dec 2026 01:00:26 +0000
+	b=dFbf53Bm37CvS4EIY21ElMXiVXaVtVZraVdHMSYp0prgCt3COG2119TOkgCPX4UXu
+	 7iq1rfbtzuOrgr2OUhrcBm4eRo5XUWyNS7g3EubaPD92fDpvS9hiHN3ZHO/fCEmxL3
+	 MMDpoM0V0wAkWI2Hi7Nnf1iNzf4fz3I4opCvGT/CQsYNxSyhrZ8mbApkDf4/3knbTq
+	 eox0C2LxXjZfuU3OVKd+aHZpRQZ0BLzGPeqYNu0Xa+2l+ztS5gyZdvgg8L4TP9EOrc
+	 A/RuCcAwNPBsDA1FSFS3xdSkAqG03rSFDJDwXw5PTn8Kij7yHXgg3qhGMlFD9xKsxT
+	 jM5d22Uh/XD5Q==
+Date: Thu, 10 Dec 2026 01:02:11 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ahmed Tiba <ahmed.tiba@arm.com>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
@@ -64,12 +64,12 @@ Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
  David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
  Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
  sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 09/22] ACPI: APEI: GHES: allow the error status pool
- to be extended
-Message-ID: <20261210010026.7946f512@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-9-157aac88560b@arm.com>
+Subject: Re: [PATCH v8 10/22] ACPI: APEI: GHES: keep task work valid through
+ error reporting
+Message-ID: <20261210010211.192a8272@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-10-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-9-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-10-157aac88560b@arm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -83,20 +83,24 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 03 Dec 2026 13:40:14 +0000
+On Thu, 03 Dec 2026 13:40:15 +0000
 Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-> ghes_estatus_pool_init() always creates a new pool, overwriting the global
-> pointer. This is sufficient while GHES is its only caller, but additional
-> firmware-first providers need to contribute capacity to the same pool.
-> Concurrent initialization could also replace a pool that is already in use.
+> memory_failure_cb() returns its task-work allocation to
+> ghes_estatus_pool before handling the result from memory_failure(). When
+> memory_failure() returns an unhandled error, the diagnostic path reads
+> twcb->pfn after the allocation has been returned to the pool and may have
+> been reused.
 > 
-> Serialize initialization, create the pool only for the first caller, and
-> add a separately allocated region for every caller. Destroy the pool after
-> an allocation failure only when it has no existing regions.
+> Keep the task-work allocation valid until result handling and diagnostic
+> reporting have completed. Return it to the pool through a common cleanup
+> path after its final use.
 > 
+> Fixes: c1f1fda14137 ("ACPI: APEI: handle synchronous exceptions in task work")
 > Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260518123939.A9E15C2BCB7%40smtp.kernel.org
+> Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
 > Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+Fixes at start of series.
 
+Otherwise LGTM
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
