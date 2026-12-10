@@ -1,82 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916744;
-	b=rBJCA9Fl+/SpxE2NENcdhaLmih2iu93gRYGE6+SoGpptr80ZGOjujE+DAWuJAVubhP3p
-	 bypyVn0cWgnASBwfImHlDo+avo/k5nMsWEszuaTb4AUZqKfO/5NvVLqv4JEC5LPn2h9kP
-	 ejRZJWW7JqiGgaKcAEEnPRfILtXTAfXtEDocB2TPUME1Uizn/OwWdHNN1AmjXsnj3oqSZ
-	 hgG/tTBI9fDX36OtXBLjjSU2ok0Dx1fI2SkVSnTIHzunig0AS7Bsf2HX6i8N1QuP/VaFx
-	 XtlU5Nbq6/40IR9dQA3fMsA5PS9i1cIM9GYQnQ17I23KiukROMeBZP8DZ1sJ6BbbbDQ==
+	t=1796917186;
+	b=n4JKBh8FoBGMWhGcI8s4u1nmhyt/PNDGLfAeNYcxG865LhYdhNVulrZeRsGB/gTjgEw0
+	 9aJZghyzVW8fUIxWilse3aQVGctFHkm+SvmrtRnfWeYxJmtaXgbzuHlhqEGUOCyUs4R4t
+	 Ee0tdq0WOeh/8pj3/I8BE+AC2/qmKTc91dpoyHvndy1mGpswn/YtMNqGQvOzuyJQPwTGP
+	 KzSXQx6G3fDItBhf1PnYPMpVkdi7D6V3xo4UIDnaeD8ZKAm6xVuTrVdrszwj2LvBnKZ1U
+	 IndHeMg5tmKLH/cucdIwy5yVTsmDKjdTHLi9Doa0wKMiLhyTvYEs6QhqvQSai9BxtIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916744;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=45Wn9agWvb8YKHDmCDqUFlJLHSDYmIHwQvQb4YJu+ss=;
-	b=yagjqPrxjbVBotW4dZ1U9mNEoDD2LmFPm8u84rWJV4yxbkW3IEf+ISbrYVpGgyh9Oz+e
-	 JDsEEi0GFd/DK8biDnAWockZcfqF0LvtVwIZqchGoVCPyTwf7rhfj4StaRaLSI3k7wrVY
-	 QrFFV8GSZNxuzNWBA4IjgbaPGclykXhMAeWLJDkfRl9shiBNaPfSJh3ALVRS3v9iNp7MP
-	 KRI2PjwbeUv516fVWpXW57gT2hsgag0S4YOZnChafADGiItkYL7I41SKADjuFCa2aebij
-	 smESrqI84QzWKCYhPPzl3enMKvupvhb1O2+nfxbLtDib/V5qkpHleESm7K+wZpceYrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917186;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=r2KanA20CgU8sVXrg1gYNU6ZoocnoEkF/jEUnTqdTEg=;
+	b=ZyYHbpfxU9//UscX4XRGveAEnCleIhprH/KqYwFn/Kdj0Y6av6+RFObRjtQoyR1WIeIL
+	 hAx+CDTVXQXsdgKJ68JPk6SxUqDbF5g9KbAIjR8irGp4bMHg0u3GnVnXnKRR2vrdb2kVL
+	 P9qjFe8tim1v8Ef1BLctTy166QqosbEJkz9NwhMsPS9kEO4bYU9Be+/vHSINBcy50NEF+
+	 Tmb1fRMABG5EeFtYYXbvNEXa0QkpdJgB9c1zoATW6siZQBO9TDfQ304BKIRSCANhkNc0z
+	 xkOgzNpYfJrP4fvNPHQNW67U2C44y2JwsLiivXUi2ljIAHANIHHPgC1yQggIFLi+Erw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9aTlfYI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5d1F6aq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C60606A31D;
-	Thu, 10 Dec 2026 15:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F98606A331;
+	Thu, 10 Dec 2026 15:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9aTlfYI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D29A1F00936;
-	Thu, 10 Dec 2026 15:32:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5d1F6aq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C412F1F00936;
+	Thu, 10 Dec 2026 15:39:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916743;
-	bh=45Wn9agWvb8YKHDmCDqUFlJLHSDYmIHwQvQb4YJu+ss=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D9aTlfYI8zYuxc2m/czH4kLvyp/L0p1u9I1L8gEaYZmTqn5aqH+kkr5iWAeLKUxxa
-	 +eIYv+AuFa5Ph2ImsS1oF6Jxjm66SSw+RHwSE5KlRIHG2f+L6apOUIry7504YXB879
-	 gVT0G3ZAHnaXwhJ1HMwjHrX/Xb68eumok6zij8Vs9fBjhYzE1eSC5UD0PV7BPDc2re
-	 4ZFPUsb8FN8yXWa3QH1bH5KCJ/LD1g/+yIe5CF+5fKBMdMbT8l2NkQE9/kpHLxNdU5
-	 i6j5NtxJAZNzi3lgDFO5jYC4ZyNihDHzP0dW+ASDE8YXagBue+M//1vybrY1UdTZe7
-	 2GkyA/SDyCVnw==
-Message-ID: <sashiko-outbox-261463@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v23 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
- Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Lyude Paul" <lyude@redhat.com>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Christian Brauner" <brauner@kernel.org>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
- Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
- Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
- Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
- Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Pavel
- Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Ira
- Weiny" <iweiny@kernel.org>, "Matthew Brost" <matthew.brost@intel.com>,
- =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>, "Johan
- Hovold" <johan@kernel.org>, "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Dave
- Jiang" <dave.jiang@intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Saeed
- Mahameed" <saeedm@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Jonathan
- Cameron" <jic23@kernel.org>, "Markus Probst" <markus.probst@posteo.de>
-Cc: "Philipp Stanner" <phasta@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org, "Oliver
- Mangold" <oliver.mangold@pm.me>, "Viresh Kumar" <viresh.kumar@linaro.org>,
- =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@kernel.org>, media-ci@linuxtv.org
-In-Reply-To: <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
-References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
- <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796917186;
+	bh=r2KanA20CgU8sVXrg1gYNU6ZoocnoEkF/jEUnTqdTEg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y5d1F6aq+M3P0guqFnK/qCGiNo/arsRJ+SbrLWZiZ8Pu49XDvWE2b03pbq1QOCn4u
+	 HIobmfPx2VRN12HaeU6fFxmhjszpT3kjg4jg8zITzcsguuAdp3st5LRauuBXO6Z2UL
+	 pJN1h1HHX55y6RyqOzPluDBpXOVNmINIKA6FlCyHC1K5b/kiDviFZM5Dj6XGJv597F
+	 Xtn24EqK6dZRy3+5j50DEqjnL6LFxocAOzZ/DnGWAFY8hErYPJEhYYhMqy6TayARTL
+	 dmmi+EdlcM1YsXeRUpVPTNZ0f9GDLnKRAkWvVxZicba19Ckt7DMw6U6+NaTQUf7Op7
+	 jyKTYVCuJ2+rw==
+Date: Thu, 10 Dec 2026 16:39:41 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Marek Vasut <marek.vasut@mailbox.org>, Rob Herring <robh@kernel.org>,
+	linux-pci@vger.kernel.org,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
+ rcar_gen4_pcie_common_init()
+Message-ID: <axrHvYDBp17gAlAj@ryzen>
+References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+ <aw0wuZd7GEyuH6R1@z790sl>
+ <acc0d399-cb0f-4dc0-833f-ec64315266aa@mailbox.org>
+ <aw_hWjIxZp3WoNhw@z790sl>
+ <axGea-ozOExpmTNX@ryzen>
+ <axIRrVqGQm2I_23s@z790sl>
+ <axWLuOpgjLf9doYu@ryzen>
+ <axbMAG2k7YQGx-h3@z790sl>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -86,149 +72,35 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:32:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axbMAG2k7YQGx-h3@z790sl>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rust: aref: safe RefCounted::inc_ref() breaks
-  Ownable/RefCounted soundness
-- [Low] rust: types: undisclosed AlwaysRefCounted and RefCounted
-  re-export
-- [Low] rust: docs: outdated AlwaysRefCounted references after
-  RefCounted split
---
+Hello Koichiro,
 
-commit c1eb026fc5ea84565b165392c0d23813a058c56b
-Author: Oliver Mangold <oliver.mangold@pm.me>
+On Tue, Dec 08, 2026 at 10:52:56AM +0900, Koichiro Den wrote:
+> On Sun, Dec 06, 2026 at 05:22:16PM +0100, Niklas Cassel wrote:
 
-rust: rename `AlwaysRefCounted` to `RefCounted`
+(snip)
 
-This commit splits AlwaysRefCounted into RefCounted (required by ARef<T>)
-and a new AlwaysRefCounted: RefCounted marker trait (required by
-From<&T> for ARef<T>), and updates existing implementers across the kernel
-crate to implement both traits.
+> What I can tell for sure is that Section 104.2.330 of the S4 UM calls
+> app_sris_mode=0 "non-SRIS mode", while Figure 104.5 says to set the bit for both
+> SRIS and SRNS. That's just what I was getting at in (a) above.
+> Even if "SRIS/SRNS" in Figure 104.5 is a typo for "SRIS", I couldn't tell from
+> the UM whether leaving APP_SRIS_MODE clear is enough with two independent,
+> unspread clocks.
 
-[ ... ]
+Looking at the DWC databook 5.96a,
+3.21 Separate Refclk Independent SSC (SRIS)
 
-> diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
-> index 1876e40c76df4..6bc58aae38ed9 100644
-> --- a/rust/kernel/sync/aref.rs
-> +++ b/rust/kernel/sync/aref.rs
+app_sris_mode is an input pin to the DWC core.
 
-[ ... ]
+The databook does use the terms "SRIS" and "non-SRIS modes"
+(controller by app_sris_mode), which makes sense.
 
-> @@ -50,9 +48,8 @@
->  /// at least until matching decrements are performed.
->  ///
->  /// Implementers must also ensure that all instances are reference-count=
-ed. (Otherwise they
-> -/// won't be able to honour the requirement that [`AlwaysRefCounted::inc=
-_ref`] keep the object
-> -/// alive.)
-> -pub unsafe trait AlwaysRefCounted {
-> +/// won't be able to honour the requirement that [`RefCounted::inc_ref`]=
- keep the object alive.)
-> +pub unsafe trait RefCounted {
->      /// Increments the reference count on the object.
->      fn inc_ref(&self);
+But, at least to me, it seems very weird that the S4 UM says that
+app_sris_mode should be set when running in SRNS clocking scheme.
 
-[ ... ]
 
-> +pub unsafe trait AlwaysRefCounted: RefCounted {}
-
-[Severity: Medium]
-Can safe code bypass AlwaysRefCounted by calling RefCounted::inc_ref() on a
-&T dereferenced from Owned<T>?
-
-Owned<T> implements Deref<Target =3D T>, so safe code can call
-RefCounted::inc_ref(&*owned) even when T omits AlwaysRefCounted.  That can
-trigger refcount_inc() on zero if owned instances are not refcounted, or
-bump a refcount of 1 behind Owned<T>'s back, breaking uniqueness and leakin=
-g.
-
-RefCounted's safety comment also still requires all instances to be
-reference-counted, preventing conditionally refcounted types from soundly
-implementing it.  In addition, ARef::from_raw() is broadened to T: RefCount=
-ed
-without requiring that an ARef<T> may coexist with a live Owned<T>.
-
-Generic code over T: RefCounted can therefore call b.inc_ref() and
-ARef::from_raw(NonNull::from(b)) on &*owned while meeting every documented
-precondition, creating an ARef<T> alongside an exclusive Owned<T> and
-causing aliasing undefined behavior or a use-after-free.
-
-Should RefCounted::inc_ref() be made unsafe (or gated on AlwaysRefCounted),
-and should ARef::from_raw() document the Owned<T> coexistence precondition?
-
->  /// An owned reference to an always-reference-counted object.
->  ///
->  /// The object's reference count is automatically decremented when an in=
-stance of [`ARef`] is
-> @@ -80,7 +95,7 @@ pub unsafe trait AlwaysRefCounted {
->  ///
->  /// The pointer stored in `ptr` is non-null and valid for the lifetime o=
-f the [`ARef`] instance. In
->  /// particular, the [`ARef`] instance owns an increment on the underlyin=
-g object's reference count.
-> -pub struct ARef<T: AlwaysRefCounted> {
-> +pub struct ARef<T: RefCounted> {
-
-[Severity: Low]
-Should this doc comment and other stale AlwaysRefCounted references be
-updated to match the new RefCounted bound?
-
-ARef<T> now only requires T: RefCounted, not AlwaysRefCounted.  A few other
-comments have the same mismatch:
-
-- rust/kernel/device.rs (Device and Normal docs) and rust/kernel/drm/device=
-.rs
-  (Normal docs) still restrict only AlwaysRefCounted to Normal, whereas
-  implementing RefCounted alone for a scoped DeviceContext would now allow
-  an ARef<Device<Ctx>> to escape its scope.
-- rust/kernel/drm/gem/mod.rs documents impl_aref_for_gem_obj! as implementi=
-ng
-  only RefCounted, omitting that it also implements AlwaysRefCounted.
-- rust/kernel/pwm.rs (Chip::new()) still says ARef::from_raw() manages the
-  pointer via AlwaysRefCounted.
-
-[ ... ]
-
-> diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
-> index b23e1d60cdd65..f97b8ab6dad55 100644
-> --- a/rust/kernel/types.rs
-> +++ b/rust/kernel/types.rs
-> @@ -18,9 +18,15 @@
->      ForLt, //
->  };
-> =20
-> -pub use crate::owned::{
-> -    Ownable,
-> -    Owned, //
-> +pub use crate::{
-> +    owned::{
-> +        Ownable,
-> +        Owned, //
-> +    },
-> +    sync::aref::{
-> +        AlwaysRefCounted,
-> +        RefCounted, //
-> +    }, //
->  };
-
-[Severity: Low]
-Is this re-export of AlwaysRefCounted and RefCounted in kernel::types
-intentional, or a leftover from a rebase?
-
-Commit 79e25710e722 ("rust: types: remove temporary re-exports of ARef and
-AlwaysRefCounted") removed these re-exports once in-tree users moved to
-crate::sync::aref, and the commit message does not mention re-adding them
-(nor is ARef re-exported).
-
-Because of this re-export, eight modified files (including
-rust/kernel/device.rs and rust/kernel/fs/file.rs) split their imports across
-crate::sync::aref and crate::types, and rust/kernel/owned.rs links to
-crate::types::RefCounted, while the remaining files use crate::sync::aref.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-unique-ref=
--v23-0-e0aaf7edc1b5@kernel.org?part=3D4
+Kind regards,
+Niklas
