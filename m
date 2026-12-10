@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897929;
-	b=aBIsJxLQr7JpCeUKzx4M0/RQ0XFj5G+NBUgnDf8rxzj608xnjiDWiZFqDXOXKjb7nsvx
-	 QvQW95lN9eMbp+wUPcX/yFi+aX5a7/iYHzC+vB+spIjhzpDigIu3u5lg/11OQUoOCK0Av
-	 5YgeJQ3yFP1Wciqq9L5Ft5ZCjkwnbF0GlY00KqI6oDoyU26P1kv/X+9OHOfXbsb2tUSuv
-	 JhlF3lnwjlRT4xErTOvh8Q7iSDWcvB9MO6hrcvLUkWiERM4HTj6IHmrJ0odMZ3Ju2hKrW
-	 lFX75xnpmnBLWBHk8LocK1GKfzCGyf0g+U3rUdBBoflZXlrG1dziXJD9i+8q6seWnNg==
+	t=1796898741;
+	b=Mv7BmK4vxQi+25AKumu1QGpJFcepiyLFZL1ZJ9breB/qG0mZ0ykTOQAYPirJJN7N3XRI
+	 ImU5zkjEq/mRifqnHTuisfyEVlciTtLcYs+KgNCMX3TmmdmEVm87l5OfXHPrsDgiwCjJI
+	 zJfBlmFRY96jP4Q/f2tHISAnpFgeR/FwzaHb/E28AobVSdeUvYT6rhj9ryS/ULb2gOK2A
+	 n+fHyJGAfivikyxNI4Mrlr5fml0zdeLYSgz9/E/KYr8JNZIp2QY2ntBs07KJgxU+9sTrQ
+	 IE5ri5N0idJrQfKxZS5+e5Ktb+APtdD2o99WktJXuJ7YyaEPIdytAnlDbeijYgpu70A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897929;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7FNlsFY7oNS7OvVUWuosBZfBMzAi4/balbRd81hptsE=;
-	b=iG/Cnz0V6ZG5Ufh3FxQm916wFjycfZfU9xwO/z61DIYP5n39C6rbSWpyFCoSGpvxTo4i
-	 R3FGySOSOhlunP1uP2niQNOUm5wE3fmQe8bVHmoPbDyt151tKWHbxMxABEurYX++rK4JN
-	 d0gKrYXTXbLVR6bMV1d0rKN1isH4k1ynFrbwjzEb6Y2Q4Ggrcea/e8F5CPJ/Z/m5N3S6I
-	 YqHgxmRHRoLu+eWZdNCfluHr1bojLwPYgsGMrr/1XW6IqUoSVOMvZtHT4HGBZE9IjlN5J
-	 8EBdk5KFOdfJezneZRd6lTWDQ3qSD6uN/FbTU3GjNofAOwbDOoc+fJl+lBuGBP4SfMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898741;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rwYarMTWaNajIqjA5lANcsn1fbFDQ5KZGfPea8MS28Q=;
+	b=vS9bzzo27/5yQYmGMxRVKJlY7y72xoEVfTpRewfzu6nSaJDCMIsq4FDbwfBSqB1wJVIh
+	 Q/okV4oy0BR/DU5v7+zRSly7N2zzJODQHujE3DeqfWvZV8Jhzm75usCdVAppbkjiCunRp
+	 rQauuZxhlcR84g78DV4dAQmw5Bi8GDXiKBECCTQTFG/45ii0pXYBUH/vyJHI2OeHCrRl8
+	 Wk0d+s3811VORMToD2hSmoIjJ0bsAnfSwWcKOddpoTZszYH80LADi2IwwlKY2fU1etgW7
+	 RrEhcTECnmU9duGkog/2zpqtPAvPMMmUGUYwylfbua1ZrbmUGUMbvuM1YlN6dlwTtug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G2fIe599;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O6Om/qia";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08434606A33B;
-	Thu, 10 Dec 2026 10:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08434606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868D0606A32D
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 10:32:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G2fIe599
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7F
-	NlsFY7oNS7OvVUWuosBZfBMzAi4/balbRd81hptsE=; b=G2fIe599p3u6K2Qqf2
-	xs9SBwrhDOow3a8uj0UA0Mycom798oVYExg/Eeb8egZIHOXecEy5W4dWeVBriPjk
-	1QHHUI7ra6Yf77Uy932VtXjhNFOCMhR1dEnsIhTYyXcC7r6Zs4RMc4vAo289NaIj
-	DhHEWvLgJ8++2zq9bLL/LrnWU=
-Received: from Precision-7960.. (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDXL1BkfBprMLKNLA--.31611S2;
-	Thu, 10 Dec 2026 18:18:13 +0800 (CST)
-From: Hans Zhang <18255117159@163.com>
-To: bhelgaas@google.com,
-	mani@kernel.org,
-	lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	vigneshr@ti.com
-Cc: a-garg7@ti.com,
-	robh@kernel.org,
-	s-vadapalli@ti.com,
-	linux-pci@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Hans Zhang <18255117159@163.com>,
-	Nianlei Jiang <nl@viewing.cc>
-Subject: [PATCH v2] PCI: j721e: Fix runtime PM reference imbalance in j721e_pcie_ctrl_init()
-Date: Thu, 10 Dec 2026 18:18:06 +0800
-Message-ID: <20261210101806.1932694-1-18255117159@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6Om/qia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 364A71F00936;
+	Thu, 10 Dec 2026 10:32:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796898741;
+	bh=rwYarMTWaNajIqjA5lANcsn1fbFDQ5KZGfPea8MS28Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O6Om/qiaKNyn+fv539dMvZK64tuLI4jKbPo8nITWFQXXk3CRMFN3sZWLK52roI8Fe
+	 mmXqt0p7MZxB3WSasJ7b7isqn6vnWVLxH3tZLj1EHMd0EQ/et9g1dWgqdeW+jePdf6
+	 aLZdqMVdOs2MbSuqQu9w5I49PfedeCpVS68OryGppBA7fAdX8LpSVNR2+5wkMGzbHd
+	 L7wch+w1+QEyUwjeSiqu3y6IqhW+orBBLaFaIBitDEqSxs9lJ1U2rrAEYRX59YzX4a
+	 /D+gVXVuXux7rEkK8Yy0/Ez10Qe3ewZ4xToLvae8vQSYkBJdL58a6CnQVxeoaWT6G1
+	 bNwGX5xUYyLGA==
+Message-ID: <sashiko-outbox-260815@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] PCI: j721e: Fix runtime PM reference imbalance in
+ j721e_pcie_ctrl_init()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hans Zhang" <18255117159@163.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261210101806.1932694-1-18255117159@163.com>
+References: <20261210101806.1932694-1-18255117159@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,105 +60,29 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDXL1BkfBprMLKNLA--.31611S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1DKr4UtF4UZFWfCF4UJwb_yoW5KFWUpF
-	Wjqay7AFn7XrWfJFnay3WxZa4agr9xJFWUJ39ag3Z3ZF17C34Utry5KFySqFW7CFWkZ3WU
-	Jw47t3W7CFnxKFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piMGQDUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6wWZPWsafGWGHgAA36
+Date: Thu, 10 Dec 2026 10:32:20 +0000
 
-j721e_pcie_ctrl_init() uses pm_runtime_put_sync() to power the controller
-off before programming the strap settings, and pm_runtime_get_sync() to
-power it back on afterwards. If any of the strap programming steps fails,
-the function returns without re-acquiring the reference dropped by
-pm_runtime_put_sync(), leaving the runtime PM usage counter unbalanced and
-the controller powered off. The caller's error path then calls
-pm_runtime_put() again, underflowing the usage counter.
+> j721e_pcie_ctrl_init() uses pm_runtime_put_sync() to power the controller
+> off before programming the strap settings, and pm_runtime_get_sync() to
+> power it back on afterwards. If any of the strap programming steps fails,
+> the function returns without re-acquiring the reference dropped by
+> pm_runtime_put_sync(), leaving the runtime PM usage counter unbalanced and
+> the controller powered off. The caller's error path then calls
+> pm_runtime_put() again, underflowing the usage counter.
+>=20
+> Restore the dropped reference with pm_runtime_get_noresume() on the error
+> paths, and use pm_runtime_resume_and_get() to power the controller back o=
+n,
+> which also replaces the deprecated pm_runtime_get_sync().
+>=20
+> Fixes: f842d3313ba1 ("PCI: j721e: Fix programming sequence of "strap" set=
+tings")
+> Co-developed-by: Nianlei Jiang <nl@viewing.cc>
+> Signed-off-by: Nianlei Jiang <nl@viewing.cc>
+> Signed-off-by: Hans Zhang <18255117159@163.com>
 
-Restore the dropped reference with pm_runtime_get_noresume() on the error
-paths, and use pm_runtime_resume_and_get() to power the controller back on,
-which also replaces the deprecated pm_runtime_get_sync().
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: f842d3313ba1 ("PCI: j721e: Fix programming sequence of "strap" settings")
-Co-developed-by: Nianlei Jiang <nl@viewing.cc>
-Signed-off-by: Nianlei Jiang <nl@viewing.cc>
-Signed-off-by: Hans Zhang <18255117159@163.com>
----
-Changes in v2:
-- Restore the reference dropped by pm_runtime_put_sync() with
-  pm_runtime_get_noresume() on the error paths instead of
-  pm_runtime_resume_and_get(), which leaves the usage counter unbalanced
-  when the resume fails.
-- Also balance the usage counter on the pm_runtime_put_sync() and
-  pm_runtime_resume_and_get() failure paths.
----
- drivers/pci/controller/cadence/pci-j721e.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
-index ae29ab4194d4..4c3dda31cbab 100644
---- a/drivers/pci/controller/cadence/pci-j721e.c
-+++ b/drivers/pci/controller/cadence/pci-j721e.c
-@@ -295,38 +295,38 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 	 * To ensure that the "reset-values" are sampled accurately, power
- 	 * off the PCIe Controller before programming the "strap" settings
- 	 * and power it on after that. The runtime PM APIs namely
--	 * pm_runtime_put_sync() and pm_runtime_get_sync() will decrement and
--	 * increment the usage counter respectively, causing GENPD to power off
--	 * and power on the PCIe Controller.
-+	 * pm_runtime_put_sync() and pm_runtime_resume_and_get() will decrement
-+	 * and increment the usage counter respectively, causing GENPD to power
-+	 * off and power on the PCIe Controller.
- 	 */
- 	ret = pm_runtime_put_sync(dev);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to power off PCIe Controller\n");
--		return ret;
-+		goto err_balance_usage;
- 	}
- 
- 	ret = j721e_pcie_set_mode(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set pci mode\n");
--		return ret;
-+		goto err_balance_usage;
- 	}
- 
- 	ret = j721e_pcie_set_link_speed(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set link speed\n");
--		return ret;
-+		goto err_balance_usage;
- 	}
- 
- 	ret = j721e_pcie_set_lane_count(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set num-lanes\n");
--		return ret;
-+		goto err_balance_usage;
- 	}
- 
--	ret = pm_runtime_get_sync(dev);
-+	ret = pm_runtime_resume_and_get(dev);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to power on PCIe Controller\n");
--		return ret;
-+		goto err_balance_usage;
- 	}
- 
- 	/* Enable ACSPCIE refclk output if the optional property exists */
-@@ -336,6 +336,10 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 		return 0;
- 
- 	return j721e_enable_acspcie_refclk(pcie, syscon);
-+
-+err_balance_usage:
-+	pm_runtime_get_noresume(dev);
-+	return ret;
- }
- 
- static int cdns_ti_pcie_config_read(struct pci_bus *bus, unsigned int devfn,
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210101806.1932=
+694-1-18255117159@163.com?part=3D1
