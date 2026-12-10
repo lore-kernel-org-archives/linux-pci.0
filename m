@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924810;
-	b=zifHu0dQ0M6Gq3B30VorgG71rCKoTyGG4JXJL8sild9+IwqdOeuE3f8fltKfAUmjzZvb
-	 fvLJzpC4YYC9XpK0qXRzOP+MJrn0PUAGkrwq89pvfKXwvVuJXSOIXjmUWI3YSckdNW2nd
-	 zDK6qMR8JoM/bUzLfh1wXNxDAcNJjd9NmhqktlhPxC8B0sLmJXwyYS6K88TP3UU7/NZEP
-	 BX49zbSPx0nc1nxhZ/AGGOpgqGt/7QEjOIlSQcgCz7qt3NNBqFzfJYnbcKmbznF0D1bpU
-	 6g+86L8wxdl4z9i2Oba4rf49XcgLgm+PtaMtg3fbDCE4K0BdoDqtico6ZSQh1+/ulvg==
+	t=1796924835;
+	b=JkmWfjomb1qfIzN7gapcgfKAfXBN1cqdpqGfOleKD08jgduM59PfcJPW/FWIBvZZSW9N
+	 HJdp/aD6VATHpEp6pXVrXUoPdldAyATeTJY8jkPcdYw1dcE95LmpY90e2c5zHy1SlieVR
+	 yy1DscHiAaUIr8iak4JQNufXp0ofOY0pc6DYnLaN6BRMWhYZz4TlW2pzPFWh1sZsfrQrm
+	 G0+4riB6/il+5nSVJMADBChJlIen3XljDNxjQ+3tUYfmStqwgIYst+91Qw54MOGJdaFwJ
+	 30yYtOk49iyRxFb8VEg8Sskq6TiNpaCDY48zt5UDnWaCuN+trQlv42DzPIqsIFVi65w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924810;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=1wS6MQt3Q1/RmU72IH4aelOQIuifzPEjoXPaaS91kaM=;
-	b=fRwimnPnXvWbaqz/xHNFNAIpQpmKuLugh1k4RMNmG0293ggBFxMjGTOvbTEIUK4814lo
-	 Isvh3/6T8JgEvuf3pcg0EG0KhWT5a6sJxNahCvwkAhuiREB/MHdmmwBFdFyCgTxB2oNRz
-	 ynKOOjtbR3VpasnDTQfTav/tlgoxJZQuWo/HAfQnHA4LQ1H292bXtLvJbLPy9E2ud9i1r
-	 0JEwK9bHpDjgyPUN+l2TkNA3yeKV94CKGRykR5UcDJznU8A5YypkiMatolhVm/bhD3yV6
-	 7PEcl0Ps5LAx1h6hckHoi6fZAVffc7pg4eU5zbSztPAHxm8o1m+MtLcN2OmLArpi0Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924835;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TGaf7pW+zn++x0NKX5QfOlCD4rXZZiQiKSjoO+p5HDA=;
+	b=ukZNewFWmOOS/GDWHbR0bS3baSvBRRG16LrWgUV3RrbeqSWv8RJF0FvU1MTS07fi7qbu
+	 3QlKx5wi9YYFlsUjeR2fCjXkvqL9ElssXAc5THeSzoaO6AWui/QyutW3xObB8R3l+BD8z
+	 hWOvUwXYq/yHYKYOiDQgN2D5BeAxjfrDpftpYJCnFo2Cc9OO8mixIVzBDYWwYvQxGVgv7
+	 0eQ0txz53FA/fLZQRn51s15SBTQAvw6Vv8Ty9XiIyHtd0M+j83Kkd5T3wyE2FGOekrUdn
+	 3Ajw/cnL2IM+4oESa1CWlmAzWN/FKHEexFH4U9YB+2whHmlu5eCZmQnztPALlQYzV6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=F1NB6qJ7;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmWhLNnR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FA9606A327;
-	Thu, 10 Dec 2026 17:46:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FA9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614E2606A31A
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 17:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=F1NB6qJ7
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAUsXS3494981;
-	Thu, 10 Dec 2026 17:46:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=1wS6MQ
-	t3Q1/RmU72IH4aelOQIuifzPEjoXPaaS91kaM=; b=F1NB6qJ7+bbaceaJAWIPVm
-	WbvgvtibuVm0cxUMRHK75HYYZrsSJEYaDEuJw/vxSODzdLFebI572wP0+sujnOnl
-	dqBm4moKB91j7ZgI/fhk8KYfmWDY24Ssnq8z4K21yEFiM7V14/PIcxYjv2megRYr
-	OZBRO9i9zmBaS0Dvkyp1ix7bq1YVKe1l2+J/FaAaR/0PE+2kM2UMMybpeVVrNjnR
-	ZG8f+IDlJra4WtRq4PSMOPfoiIDSfRwfVRbXODhowyGdhXzJAGwTctlnlEn0FTZA
-	teOzE82NoQuy44tyCIxdWPTWKvdv3aaKrWrljhzuT/zSFJ9uGv5Tz27rc6rIv17A
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qq4m4-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 17:46:43 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGNPtD3523618;
-	Thu, 10 Dec 2026 17:46:43 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxuu3qq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 17:46:43 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAHkfQN29098518
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 17:46:41 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E9AB658059;
-	Thu, 10 Dec 2026 17:46:40 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 363E058061;
-	Thu, 10 Dec 2026 17:46:40 +0000 (GMT)
-Received: from [9.61.240.229] (unknown [9.61.240.229])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 17:46:40 +0000 (GMT)
-Message-ID: <ba4cc1f3-99f6-4c13-9e8a-5e4631a092b7@linux.ibm.com>
-Date: Thu, 10 Dec 2026 09:46:38 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmWhLNnR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2421F0092B;
+	Thu, 10 Dec 2026 17:47:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796924835;
+	bh=TGaf7pW+zn++x0NKX5QfOlCD4rXZZiQiKSjoO+p5HDA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=WmWhLNnRU2Jo6vWfeklofsoTg4GOhrVil3XYiWCbvoWS0+SG2xWH54eJgh1NjPHpm
+	 V70yj+L9Hwu4p5AUatQmMYZ51UQSlEjlaD8PwzPlaf4dlXqkNiYMKrjUqaOsTkwFTh
+	 ofgwtxuXuTytFQmbm/AunHRr0tpx66sWyr+xqcClUANE4XOBjOoXJiZkzLcWGZsTr6
+	 WiTQJBPLs04G/GUAXwh5d9zC2EeMrLwv/GRyitOWyiWLvAnQa3BaylCTTrib0VakfK
+	 EOevv1i9m7kJTMi053yv0ZQDrUTVAhI9l6zZstm/s4VtFHR68o4AhLj8KKg5rQiytn
+	 zK+Wm5rjgfKlw==
+Date: Thu, 10 Dec 2026 11:47:13 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Riana Tauro <riana.tauro@intel.com>
+Cc: linux-pci@vger.kernel.org, lukas@wunner.de, dave.jiang@intel.com,
+	anshuman.gupta@intel.com, aravind.iddamsetty@linux.intel.com,
+	mattc@purestorage.com, sathyanarayanan.kuppuswamy@linux.intel.com,
+	yurypm@arista.com, terry.bowman@amd.com,
+	intel-xe@lists.freedesktop.org, raag.jadav@intel.com,
+	badal.nilawar@intel.com, soham.purkait@intel.com
+Subject: Re: [PATCH] PCI/AER: Make pcie_aer_is_native() a static inline helper
+Message-ID: <20261210174713.GA1745673@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -86,178 +59,96 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] PCI: Ignore Immediate Readiness for Samsung a826
- device
-From: Farhan Ali <alifm@linux.ibm.com>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-        bhelgaas@google.com, lukas@wunner.de, mjrosato@linux.ibm.com,
-        gbayer@linux.ibm.com, schnelle@linux.ibm.com,
-        Kanchan Joshi <joshi.k@samsung.com>,
-        Nitesh Shetty <nj.shetty@samsung.com>,
-        Judy Brock <judy.brock@samsung.com>
-References: <20261123225006.GA1117350@bhelgaas>
- <67707a70-ae59-4f49-8087-6ceaf9535db5@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <67707a70-ae59-4f49-8087-6ceaf9535db5@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: O7diFStfD9OmMuhi8-E-_jhV0S50YlII
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2OSBTYWx0ZWRfX9zVFb11h+ols
- P2M4y2zXu4pOwS8wOCtEO2Sg+DHFlUx20iKaPSt1bAo0emhgU18cxdrgj1ON6TJeHnCbsmCjZg0
- JnJl2e6kb9XrlX3p0lMFt8XerjvdIPsvTHztF9HFXISpG7EDy8ABnL+2xGehYxPcd0lyEtWBB1q
- mIq9uD0z6OtKTK04geCl+pUXYSvGGeHT5APJSCHHJB3np6jZaLlaCP4eeiCrUYK802Aq0TqkzQQ
- RapDR+bNRY8jFI5CDMq8jGPzgAS/fde/EZWtFgOF+3JwVihkhBqmGq76xmMyMtg24XSsjhbYHEw
- fn/p3zhsTj27jYPB8U3swEvXvhyu4Ul0Tsv3mJm78DRwwXITYVHgOmSCYFawDUwjqTqGVBlJ3kw
- mY4BtF/h4asWpaselMrOsqg905K5KURFF18oiDmhwBIG2Mju1019T4QpdUlAdxTllkTdfBfw1gJ
- n934hR338L0cf6JCU2g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2OSBTYWx0ZWRfX4q1T5o5+n3nA
- H7ejkeb9ebXVtdVv2ePf13taeiuuIIAMpQy4mYjwS4apJrsmyPtZ7Qf7PR+hcDeVNv++9h6SiMN
- zsOKPwiNQ1d96SJBzWSU9+7Lf76wrok=
-X-Proofpoint-GUID: vsp7-X96SuUFYWFxhElVo-39kqFdAd7k
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1ae584 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
- a=rE6RdX10vJxR5WqGd00A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100069
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207053236.250114-2-riana.tauro@intel.com>
 
+On Mon, Dec 07, 2026 at 11:02:37AM +0530, Riana Tauro wrote:
+> Commit 49f776724e64 ("PCI/AER: Export pcie_aer_is_native()") exported
+> pcie_aer_is_native() to the "CXL" symbol namespace so that the CXL
+> driver could check whether the operating system owns AER.
+> 
+> After the rework in [1], the helper is a trivial wrapper around the
+> native_aer flag of the host bridge. There is now a use case outside of
+> CXL: Xe driver needs to check whether the OS owns AER before programming
+> the AER registers of a device directly [2].  Requiring such drivers to
+> import the CXL symbol namespace for a generic PCI check is not
+> appropriate.
 
-On 11/24/2026 9:59 AM, Farhan Ali wrote:
->
-> On 11/23/2026 2:50 PM, Bjorn Helgaas wrote:
->> [+cc Kanchan, Nitesh, Judy (scraped from lore Samsung NVMe traffic)]
->>
->> On Mon, Nov 23, 2026 at 01:53:08PM -0800, Farhan Ali wrote:
->>> The Samsung NVMe SSD Controller PM174x [144d:a826] advertises Immediate
->>> Readiness, so pcie_flr() doesn't wait after FLR, but the device 
->>> isn't ready
->>> yet and config reads return ~0 after the reset. This happens with
->>> firmware version SNA6SNA6 or older.
->>>
->>> This was seen on s390x with the nvme driver bound, by resetting the 
->>> device
->>> via the sysfs reset attribute:
->>>
->>>    # echo 1 > /sys/bus/pci/devices/200c:00:00.0/reset
->>>
->>>    nvme 200c:00:00.0: Unable to change power state from D3cold to 
->>> D0, device inaccessible
->>>    nvme nvme0: Disabling device after reset failure: -19
->>>
->>> Ignore Immediate Readiness on this device too, so pcie_flr() waits.
->>>
->>> Fixes: 10baa9b4df40 ("PCI: Drop unnecessary retries when restoring 
->>> BARs")
->>> Signed-off-by: Farhan Ali <alifm@linux.ibm.com>
->>> ---
->>>   drivers/pci/quirks.c | 1 +
->>>   1 file changed, 1 insertion(+)
->>>
->>> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
->>> index 4a02fc80755d..11c3b45afe78 100644
->>> --- a/drivers/pci/quirks.c
->>> +++ b/drivers/pci/quirks.c
->>> @@ -5790,6 +5790,7 @@ static void quirk_no_imm_ready(struct pci_dev 
->>> *dev)
->>>   DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_SAMSUNG, 0xa80c, 
->>> quirk_no_imm_ready);
->>>   DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_SAMSUNG, 0xa80d, 
->>> quirk_no_imm_ready);
->>>   DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_SAMSUNG, 0xa80e, 
->>> quirk_no_imm_ready);
->>> +DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_SAMSUNG, 0xa826, 
->>> quirk_no_imm_ready);
->> We already have:
->>
->>    996a59519af2 ("PCI: Ignore Immediate Readiness on Samsung PM9D3a 
->> NVMe")
->>    0f8b5d90d179 ("PCI: Ignore Immediate Readiness on Samsung 990 PRO 
->> and 990 EVO Plus NVMe")
->>
->> I wonder if something like the below might be safer and avoid an
->> ongoing series of quirks.
->>
->> The spec (PCIe r7.0, sec 7.5.1.1.4) says that when Immediate Readiness
->> is set, "the Function is guaranteed to be ready to successfully
->> complete valid Configuration Requests at any time" and "software is
->> exempt from all requirements to *delay configuration accesses*
->> following any type of reset."
->>
->> I thought that meant Completions for config requests would always have
->> Successful Completion status, but I guess one could read it as "device
->> must respond with a Completion to an access immediately after reset,
->> even if the Completion is RRS."
->
-> My interpretation of the spec was also a successful completion of the 
-> config space requests. As Niklas mentioned we see the problem with 
-> devices running an older firmware version. Maybe Samsung folks can say 
-> more about how these devices actually implemented the spec with 
-> regards to Immediate Readiness.
->
->
->> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
->> index 7c6f2aba8144..c9f95852e83d 100644
->> --- a/drivers/pci/pci.c
->> +++ b/drivers/pci/pci.c
->> @@ -4457,15 +4457,13 @@ int pcie_flr(struct pci_dev *dev)
->>         pcie_capability_set_word(dev, PCI_EXP_DEVCTL, 
->> PCI_EXP_DEVCTL_BCR_FLR);
->>   -    if (dev->imm_ready)
->> -        goto done;
->> -
->>       /*
->>        * Per PCIe r4.0, sec 6.6.2, a device must complete an FLR within
->>        * 100ms, but may silently discard requests while the FLR is in
->>        * progress.  Wait 100ms before trying to access the device.
->>        */
->> -    msleep(100);
->> +    if (!dev->imm_ready)
->> +        msleep(100);
->>         ret = pci_dev_wait(dev, "FLR", PCIE_RESET_READY_POLL_MS);
->>   done:
->> @@ -4534,16 +4532,14 @@ static int pci_af_flr(struct pci_dev *dev, 
->> bool probe)
->>         pci_write_config_byte(dev, pos + PCI_AF_CTRL, PCI_AF_CTRL_FLR);
->>   -    if (dev->imm_ready)
->> -        goto done;
->> -
->>       /*
->>        * Per Advanced Capabilities for Conventional PCI ECN, 13 April 
->> 2006,
->>        * updated 27 July 2006; a device must complete an FLR within
->>        * 100ms, but may silently discard requests while the FLR is in
->>        * progress.  Wait 100ms before trying to access the device.
->>        */
->> -    msleep(100);
->> +    if (!dev->imm_ready)
->> +        msleep(100);
->>         ret = pci_dev_wait(dev, "AF_FLR", PCIE_RESET_READY_POLL_MS);
->>   done:
->
-> This change looks correct to me, feel free to add:
->
-> Reviewed-by: Farhan Ali <alifm@linux.ibm.com>
->
->
-Hi Bjorn,
+I'm hesitating here because I think the PCI core should provide
+higher-level interfaces for whatever AER things drivers need, so it's
+not clear to me that drivers should care about this.
 
-Just following up on this, will you be sending out a patch with the 
-changes you suggested? I can send an updated patch with your suggestion 
-if that's preferable?
+This is related to the conversation at
+https://lore.kernel.org/all/36faaa53-159f-4708-94b0-403bd4831898@intel.com/t/#u
 
-Thanks
-
-Farhan
-
+> As suggested by Lukas Wunner in [1], move the helper to <linux/aer.h> as a
+> static inline bool function so that any driver can use it without a
+> namespaced export.
+> 
+> [1] https://lore.kernel.org/r/6a21637111397810d75679d1ca597766f3bf5605.1790531238.git.lukas@wunner.de/
+> [2] https://lore.kernel.org/intel-xe/20261203174452.1398280-5-soham.purkait@intel.com/
+> 
+> Suggested-by: Lukas Wunner <lukas@wunner.de>
+> Signed-off-by: Riana Tauro <riana.tauro@intel.com>
+> ---
+>  drivers/pci/pcie/aer.c |  8 --------
+>  include/linux/aer.h    | 10 ++++++++--
+>  2 files changed, 8 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
+> index 1973b6eba6b3..28c2abc024e9 100644
+> --- a/drivers/pci/pcie/aer.c
+> +++ b/drivers/pci/pcie/aer.c
+> @@ -259,14 +259,6 @@ void pcie_ecrc_get_policy(char *str)
+>  }
+>  #endif	/* CONFIG_PCIE_ECRC */
+>  
+> -int pcie_aer_is_native(struct pci_dev *dev)
+> -{
+> -	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
+> -
+> -	return host->native_aer;
+> -}
+> -EXPORT_SYMBOL_NS_GPL(pcie_aer_is_native, "CXL");
+> -
+>  static int pci_enable_pcie_error_reporting(struct pci_dev *dev)
+>  {
+>  	int rc;
+> diff --git a/include/linux/aer.h b/include/linux/aer.h
+> index 043ee76b6f53..ae9c57706026 100644
+> --- a/include/linux/aer.h
+> +++ b/include/linux/aer.h
+> @@ -9,6 +9,7 @@
+>  #define _AER_H_
+>  
+>  #include <linux/errno.h>
+> +#include <linux/pci.h>
+>  #include <linux/types.h>
+>  
+>  #define AER_NONFATAL			0
+> @@ -62,14 +63,19 @@ struct aer_capability_regs {
+>  
+>  #if defined(CONFIG_PCIEAER)
+>  int pci_aer_clear_nonfatal_status(struct pci_dev *dev);
+> -int pcie_aer_is_native(struct pci_dev *dev);
+> +static inline bool pcie_aer_is_native(struct pci_dev *dev)
+> +{
+> +	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
+> +
+> +	return host->native_aer;
+> +}
+>  void pci_aer_unmask_internal_errors(struct pci_dev *dev);
+>  #else
+>  static inline int pci_aer_clear_nonfatal_status(struct pci_dev *dev)
+>  {
+>  	return -EINVAL;
+>  }
+> -static inline int pcie_aer_is_native(struct pci_dev *dev) { return 0; }
+> +static inline bool pcie_aer_is_native(struct pci_dev *dev) { return false; }
+>  static inline void pci_aer_unmask_internal_errors(struct pci_dev *dev) { }
+>  #endif
+>  
+> -- 
+> 2.47.1
+> 
