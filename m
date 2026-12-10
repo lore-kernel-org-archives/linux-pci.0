@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796863307;
-	b=Z7YgZF2F3qdXAbSukXbMvdC3cpUAH6HQU9Ulm5WL3upyB33Ruc7lZ/V5vobz8l0oyRvu
-	 DltqUB0TkncRPvXzmFR+j0pkfuWNzCpPeDN9r/7iQETad8njjnUs2KaxJbas0EuL5zQe+
-	 +GBHiZTJ4soi9sFZ/JEh4YErzazwKrlqGOwOYHJHzgpVuNVwrKdZMRsFhe5TM39/TO2DW
-	 5TOBHjCq7mzxqE6PCBW/fWS+ak0enGdXviq+c1C9My1Hjv/EkJ4GiKffpIcdV9ddLdxxk
-	 gd0EMDZWe7xtS4XxISAPla13VqReJ3VM+phH6QCdBeiLCblAYWjQHRvi6PFiSWOgVOQ==
+	t=1796863820;
+	b=IdjZUvmcBLsi5CcyujrdWejFiamijKQdtpvf0PnO8JfewYFI2WIgf4IVGHq0ue+XMUED
+	 5UOvjkq1OWCSBRCHvd8qYRLwGhXd/YzquDiIasIheVWcKUSQMP9FPtBHC+ix8bzJYbekp
+	 YEjGLiL6L1zxvXAeaB7pTeCm6nZExzwNPoRQ1zh13tCAaJ1NezN+FGExpdYczL/Ul+gFv
+	 blYSBt5C9+2mKVyiUL5CyOXjAukxnyaiRPQXkDPG2ImjpxCjjNVts486G7J3n8IpaZl6y
+	 yllnJTIUVAwEHGidScpod0aVLH5tao0SvwPsmIrh3sZN/dNJbud8fBJIoLYU5OG883g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863820;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9Kx2fT1Tb0oFPSmCFcIhc3gD+bi95FSb4Hi7xVMbBms=;
-	b=ANT6Nap/qcldJP2k/KC7cGHfkbaEkWwo41A3N0BqCFiz1gtqJTjSMRjUGw3vKWQhadpP
-	 e6ZOnKF+2FKVzcoxHZe2uEKcbOt0uyclxC4NEf+VPoS3DyxvU7GAOhP/xEv2TurRfgX2a
-	 wjIoKz4etds5tBYSGcmEOoPH95x8EIND/hwPFGAe0zD4d0buuF2lCSD8pmhSJGKLwN2Dn
-	 fv3ILRqZf0d2rKUBCDz0WwmXkeXhyRfMTzU85uNFHK2rYYnR3bf3dsoWqIGAdL2OW1xB9
-	 3LDPoTFiWoQWM3VO9t1Z3D2bE68YhkJ4FCJXNaNRqnj6fITUMhdKGHMG+SlUWG48hfQ==
+	bh=Z9lNO6TcwrMExGvFOKu6QYOHsr5NXS78s8mIEqdHTvo=;
+	b=zACU6PaUvRAvnjE8ywrHptChYZrNuFiLOKH3Ffc1tahb1QqHftnnl/VjNUfpAbv4LE4Y
+	 ColvaNs9WyRtb2PtSawPPND9raiyVB+g2euDw8qLg/hY+TeTGwnPHxgg8VTNafWLGM2nr
+	 IDZJkfUB6sa9mk7YqUI1yBTDx7MaGz6Ngxq1rjRM0Q02j21sqskgmuQH8hH+2KhxzVAfr
+	 ZF6jqhe2S6SAlueJKHgvgO9PExBUogn4eLmS8UjYXA+Do9w+V1lPB/waCE8uARt5Vp7FL
+	 +ys5gfkQiNOhmS2V9zVMuTFOvO10azPaptfxg3Y6Q/pcfj3lsHQr84t3Rb8YdO3s6KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoNYVEBe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSDFthXV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8251C606A31A;
-	Thu, 10 Dec 2026 00:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38CD606A697;
+	Thu, 10 Dec 2026 00:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoNYVEBe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE6A1F0092B;
-	Thu, 10 Dec 2026 00:41:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSDFthXV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC60E1F00A10;
+	Thu, 10 Dec 2026 00:50:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796863307;
-	bh=9Kx2fT1Tb0oFPSmCFcIhc3gD+bi95FSb4Hi7xVMbBms=;
+	s=k20260515; t=1796863819;
+	bh=Z9lNO6TcwrMExGvFOKu6QYOHsr5NXS78s8mIEqdHTvo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KoNYVEBeApMsKlK61p8p0vIu7F+LEjkLq3DHlYy0fHeGK0iAQDKyoT+NENJApDtrK
-	 /WP20AvZneUFR1gC2sW1BEDogq8JG4cZBrldkkCnw9dCO4umry2ibDrFGQyZ32wwko
-	 16Gle/ygrJ/3X9nFWYBN8T4PhTi/zJvHcGzOvMUEvEuP7EG0HbyhdCrwOGtoY6IfJx
-	 DP8o70Wx5NieplBVzEFnZo1/lCMVL55M1x5ZpbFdYHoxr4D3dg4oYS2lJhw6kIFzMz
-	 6+9NwuP94dKQ1LDBvj9YCElHv3FjnzIU0A9i1Jncp/mBC/zJdDIBlXYqSPO9/aZ1az
-	 HtaYNKRkRoCNA==
-Date: Thu, 10 Dec 2026 00:41:39 +0000
+	b=ZSDFthXVcfkSlW5eHM5OU8GGRp3WBDLDnx0ozD1nU9mQwgI7FF2hB2euthTvVGa3a
+	 /v4dsiz4XpxLKfKu4n3P5QaESHxpTD17uquYVssaPxBKskmwq+c8zHTICcGk6i0AfG
+	 aqH1rZ4oqTkWAU4UhUSoVoOQR8Bnx5MrHzHpkVij0fD/e289dJeeTyc8TjrxRTyKFU
+	 q1bIbHzRGJnIg+78gKww5uBKAWODfy6pixpb3txr3wAyqUuVZgGirqWjr19WMILd4z
+	 6LbvZPjOU0rVHDBELowDDh4kJhz7hDaFffTeHLHM32+j9DFJy/YNKbZxSsDIo+baBP
+	 PttL9rKHsFSeg==
+Date: Thu, 10 Dec 2026 00:50:08 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ahmed Tiba <ahmed.tiba@arm.com>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
@@ -64,12 +64,12 @@ Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
  David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
  Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
  sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 05/22] ACPI: APEI: GHES: apply read-acknowledge masks
- directly
-Message-ID: <20261210004139.48a9fa7f@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-5-157aac88560b@arm.com>
+Subject: Re: [PATCH v8 06/22] ACPI: APEI: GHES: revalidate the error status
+ length after copying
+Message-ID: <20261210005008.1ffd8f84@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-6-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-5-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-6-157aac88560b@arm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -83,56 +83,58 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 03 Dec 2026 13:40:10 +0000
+On Thu, 03 Dec 2026 13:40:11 +0000
 Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-> apei_read() and apei_write() operate on the value described by the Generic
-> Address Structure and already account for its bit offset.
-
-I agreed with the sashiko review, those calls don't account for bit offset.
-They paper over a few corner cases using a check on it being 0 (along with
-a load of other symptoms of broken firmware) but nothing beyond that.
-
-I suspect that we only don't have a problem here as all firmware is
-setting bit_offset == 0 but if they weren't then fixing this is likely
-to cause regressions.
-
-I'm not sure what we should do here...
-
-Rafael / others:  Any thoughts on how this should be working?
-
-Jonathan
-
-
-
-> Shifting the
-> GHESv2 Read Ack Preserve and Write masks by that offset a second time can
-> modify the wrong bits and fail to acknowledge an error source.
+> GHES first reads an error status header to validate its length and size the
+> destination buffer, then copies the complete status block. Firmware can
+> change the header between those operations. If the second header reports a
+> larger length, cper_estatus_check() can walk beyond the copied buffer.
 > 
-> Apply the firmware-provided masks directly to the value returned by
-> apei_read().
+> Recalculate the length after the full copy and reject records that are
+> shorter than the status header or larger than the supplied buffer.
+
+Similar to earlier, I'm not convinced that defending against malicious firmware
+is really a problem we want to solve.  But if we do I'd check for a precise match
+not a 'did it fit.
+
+
+
+
 > 
+> Fixes: e00a6e3392cb ("ACPI / APEI: Split ghes_read_estatus() to allow a peek at the CPER length")
 > Reported-by: sashiko-bot@kernel.org
 > Link: https://sashiko.dev/#/message/20260617141511.F13231F000E9%40smtp.kernel.org
 > Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 > ---
->  drivers/acpi/apei/ghes.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/acpi/apei/ghes.c | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
 > 
 > diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index dd3a698990e2..6344bfc15a50 100644
+> index 6344bfc15a50..d4ddf3c79216 100644
 > --- a/drivers/acpi/apei/ghes.c
 > +++ b/drivers/acpi/apei/ghes.c
-> @@ -260,8 +260,8 @@ static void ghes_ack_error(struct acpi_hest_generic_v2 *gv2)
->  	if (rc)
->  		return;
->  
-> -	val &= gv2->read_ack_preserve << gv2->read_ack_register.bit_offset;
-> -	val |= gv2->read_ack_write    << gv2->read_ack_register.bit_offset;
-> +	val &= gv2->read_ack_preserve;
-> +	val |= gv2->read_ack_write;
->  
->  	apei_write(val, &gv2->read_ack_register);
->  }
+> @@ -421,7 +421,21 @@ static int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
+>  			       u64 buf_paddr, enum fixed_addresses fixmap_idx,
+>  			       size_t buf_len)
+>  {
+> +	u32 len;
+> +
+>  	ghes_copy_tofrom_phys(estatus, buf_paddr, buf_len, 1, fixmap_idx);
+> +
+> +	len = cper_estatus_len(estatus);
+> +	if (len < sizeof(*estatus)) {
+> +		pr_warn_ratelimited(FW_WARN GHES_PFX "Truncated error status block!\n");
+> +		return -EIO;
+> +	}
+> +
+> +	if (len > buf_len) {
+> +		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid error status block length!\n");
+> +		return -EIO;
+> +	}
+> +
+>  	if (cper_estatus_check(estatus)) {
+>  		pr_warn_ratelimited(FW_WARN GHES_PFX
+>  				    "Failed to read error status block!\n");
 > 
 
