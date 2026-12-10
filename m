@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923551;
-	b=CP16eAEQfRD0PhfM+3MHUR7NuXygYMy0lINxf1hk/LUcoutVeZJfXW+bGO0Wi981e7kw
-	 YPvKtAVNTxSCc8D5UNCRLJnLVY3/aMclV/o+UCvAKIbcwkjfx24SL48t7XT1HSKn5BvBp
-	 ZfhlZpvT3wdNK4qst4SR+eO4pRC5LvsijHnFQ0OD3BWLfQ+S+lrOnIFkTEwHM9hMctGOP
-	 rOgFwzqkWgeQfIVahr/Gdl4Fa4sdoP/beMNlcpHxehiFlWyeUtjt42GJj0t2KaKwvH/Fk
-	 Rq7Li7vq7plUmurAyVw19cbv6hM/2++tMYE2aCYUmMNNoHhGLh4cgCnxnadyYsZjAkw==
+	t=1796923552;
+	b=WJQ0QQrwWQwWTYTaYpXAdMUL++aSDoj36sd3FT5KxeqKb+ZChZ+4R2z7/kEz2VgkJodE
+	 boQsijbKbz2ISjKVWJq16QwEyvgf8OwA6C4EPF8b/+gu3kai3IckOu4gYc//EmfOj0ivH
+	 kG9cWxGo5+T3rcUZ7eBACCGlqPrMJCqwi0t2zuyL7DzkE7iNuxOhVTqxmoCOhDUTsBl53
+	 dhA0Rgrm2VoL3maPLxrkbHDX2SE07Tpyaf6bupb+TVWYtRCv4bRfLogivtUCFk+mNaj+0
+	 6TSqnFi8WIsE5eHeUfU4X14FG9vbIcJ6cjcOqu3zdutNjT7hHyDBusaminp5roGGCzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923552;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=5RsoXjgGh0GDx7MhBCw8ntIE2czR5inHEt5ncvIa4Vc=;
-	b=gZ0rbUdMXfacMmciLi23PJMTjIm9N1/8RlufsBDx2amkvQxhQD5FfI6prZgqqbtFzfAp
-	 er4E5SBAOdJejF8o+fahDYMwW3lVVRGBtS76s6KlGl2E4kvl3Fzg6zRL9bW1elNIRwRbF
-	 BYO1Inc8F8BGx3ElC4uxNpMSJI9LWKclR6cv4b7EOAKuBREunK6ytXMH6tdGOWaegYemv
-	 iJPww0AWk10SluXYyLm/FYEyjjFXK9e1ZhB+scdwKY4sgRnyfaQXDlqKkmolvOkclVU45
-	 ecbKsGYgxYaTPhA4W3O46TpxsnQ/KgZSwuCETzJhE2yXKw6nSjobXZ6LoMVwEkTNQAw==
+	bh=qGjJT6G1ZnuxLZ2n+d5Hbg4kejSXadIYR4/Gz0GR200=;
+	b=JSZTN8uXm+JCSFnRH4gszhFCP9CkV3HVxS+uGpTLaSK9oeLfDZcQXPfP3vg7rf2HnZq5
+	 AknYEPlVKAzdoTyDHN5cNq8+dvbvc58rbLk4bt3ANkOYCl0GgGooWFn08j62LOS/bFpry
+	 wi7ZH1L+jiFFqZl64XaSa65GI8q/lfRBzgh+XkAep9Lf46pDd3yaYYajr06LPzNsVhD2T
+	 GSI6JicKQ1Q+WDteUkz7jeEeGbGy+uSLkiKsTZ91xXmS9yJInimeFO89XmbNmwDtky/hU
+	 5hQAS2VEoK1DZaMY8T8BLRknVcthBo7da341kWW1MJrmuaorwCwKE9N57Wnp7yEGmkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UwBUtAdz;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hZOXLc4y;
 	arc=none smtp.remote-ip=209.85.215.198
 Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE205606A325
-	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 17:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE205606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CDC606A325
+	for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 17:25:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CDC606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UwBUtAdz
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb86c39250so51626a12.2
-        for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 09:25:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hZOXLc4y
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce138b2a7c7so73716a12.2
+        for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 09:25:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796923550; x=1797528350; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796923551; x=1797528351; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5RsoXjgGh0GDx7MhBCw8ntIE2czR5inHEt5ncvIa4Vc=;
-        b=UwBUtAdzheaLS6paQCiBMn8NoTafczX4FD+aT6kihppRhIUVCfI0gp6cHZprByL5J1
-         6fwa3fryJXgwq0h3urF52XaVDsGPJCYQLRjwA7YMulQy1ceL9DBmGSRUoAEX+dFon0bl
-         vXAXNsFnNyEc6SUymi4r3aVXFFpn2+jecjRdZhcgKixpUw9kVl5D1gwbJSsO0bKE/BFq
-         HI8UtZhFHjXrnCOjbI8Q8EFJgwk6jB74gPP+5sSkmMXs1/72Pk0AnaP3uKHBXd7AIPd3
-         J+DgQuh82y4dZpecMhJ3W0s9JvAIygY+U6MyHUyQ1ipXFR4Ua43BTH/doP+8D9WPQO0r
-         0xwQ==
+        bh=qGjJT6G1ZnuxLZ2n+d5Hbg4kejSXadIYR4/Gz0GR200=;
+        b=hZOXLc4yqZ+HAyuCRIu3/LGxrzZyzOWUdQtId/EFwz4QoFjOKm1kAZOxUJy38pzTIL
+         3YFOzLjbEKO/rzD6CiLshKg4YU8SynWXUaf21tKDihKXbol8PFKmXlp+4ri8nuW2jd/u
+         SgRSGfrFQk6XCl0GZMbg0WleH5QOr6xQyQY1qRvNzwSS/SRT/OrjrOVOioU3ePjuiENF
+         fumtxf27Pn9tK1swLjBjc3R1B8Dtqc0H4dEjE7x9eWJEazyvO6xo+86vb/lxwbKBOhGD
+         wPFT/poD2bN7VMhgWVYgZ5Y2S27EzwYfQNcgV73MntD/H0TnuF5/HXh0qVE6C5v93RlA
+         7O9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923550; x=1797528350;
+        d=1e100.net; s=20260707; t=1796923551; x=1797528351;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5RsoXjgGh0GDx7MhBCw8ntIE2czR5inHEt5ncvIa4Vc=;
-        b=J3jQShOn1pbHpa5YIIew5N5KTnq/h3KkuF78Ov9HIBr4W+xCLnUATnnOHdUe0c76ZB
-         qyMoF1EQo35NaIcC6BVkLkP/lp9Gkn59JoD7ftG1/j3x9AkG0T39fFvWs04mUBtogVn3
-         Q7eHanSfl/M05yXAkpmL8FMPNO+97jOqIctDSjrAiysY6dAy7v6ekXaMsI6xdczk0cqc
-         f5uBXO0Thxi/xUxF85qmvwerweRUW0IgA0jDswBhzkl5GV3xSLx8e0kNdgJ1+hny6X8+
-         R2T6/STjS4/8HGuFjDnZ0FFEt6DgrzPtRvQ7k3ll86WrC2oCsOrD/0YcPdXyVGn9dcVY
-         wGdg==
-X-Forwarded-Encrypted: i=1; AL+hErGOqS/vojO1jLe6jWYTZ0i2jFIsUgcRq+GJZK1VSC6F81meOB45MB1XopI12vkooeDYHtOBTUZzpEM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hx4y2Td2eEGb3v5v7pISQ6uJEor+uQZ3tmtoaWe62NFnH/9lc
-	wZjNRrDefvTkKu/PcD1rhecHo3EFIzl9VBDn1Nbx4TrqEG7e5whUWOAA2dLc2HVTxCEgbEl3Jzv
-	8rk7WQqVCHBAY8hjr3eOtdtOD+pdknYdvIQ==
-X-Received: from pgca11-n2.prod.google.com ([2002:a05:6a02:638b:20b0:ce1:754c:5d07])
+        bh=qGjJT6G1ZnuxLZ2n+d5Hbg4kejSXadIYR4/Gz0GR200=;
+        b=0J0k/wjRINnnqmWlHKOVry7GAhcW0XsjbvF8pAqIE65qNQFk279PZgRkXoDbHjwcf9
+         vzUUwurtthcrzTHT7sTpFr44gO/GYSLQVztrLcxCJhS//kptrFBg2E5/fnXpcADBgXUD
+         53COLEe2Zja39JMbR+IuFIzJJWKxO07N1NQZX9coUeQwArn30B2BXIyYOhTkyLA5zHfU
+         VOmdCamirUVRRYbHDCdvw39y1/rGgopOcsmPoeMQY/i/f1a+2fHFJeCk2aW+PgGzTgC6
+         bOqUvofKP2cO1I8QcuoKmSh7amoV+kzy93huzBPqB6YvDNPDdiLGgYUwBkNyiTLzkXF9
+         NAfA==
+X-Forwarded-Encrypted: i=1; AL+hErEvKlsyYqtJgNmxg19iFCbIedRf3VCzQ/e4qsIPHWHzAJK3c0JwuwPutzUGkOv0YKg09ayFQmdLCHE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8s0BV4Gz7MKiRFdyNTCieEZWWg/duqrJuIFJFjcmasMalzlBEj
+	sY8O0mPZNl9/cpE6g2HaqgvweocLx1CdsFw5q7FZpZXN/SL0QbcJTvvOLSE6W/TKzOAzaZEWoaO
+	gYRqrAwL63W63q5CavrgdmcMBO/JA6adCcg==
+X-Received: from pgww2.prod.google.com ([2002:a05:6a02:2c82:b0:ce1:85f5:f510])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:e68e:b0:41c:37c9:d899 with SMTP id adf61e73a8af0-41c5c7b62d0mr7661925637.91.1796923549856;
- Thu, 10 Dec 2026 09:25:49 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:25:49 +0000
-In-Reply-To: <20261130014520.165938-1-tianyaxiong@kylinos.cn>
+ 2002:a05:6a21:9192:b0:3e2:827c:2fe2 with SMTP id adf61e73a8af0-41c56ba9332mr8874090637.1.1796923550977;
+ Thu, 10 Dec 2026 09:25:50 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:25:50 +0000
+In-Reply-To: <20261130014529.166068-1-tianyaxiong@kylinos.cn>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,11 +79,11 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261130014347.164678-1-tianyaxiong@kylinos.cn> <20261130014520.165938-1-tianyaxiong@kylinos.cn>
+References: <20261130014347.164678-1-tianyaxiong@kylinos.cn> <20261130014529.166068-1-tianyaxiong@kylinos.cn>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210172549.3450415-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2 3/4] PCI/ASPM: Disable ASPM left on by firmware after a
- HEADER quirk
+Message-ID: <20261210172550.3450527-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2 4/4] PCI/ASPM: Skip links whose downstream bus has no
+ function 0
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Yaxiong Tian <tianyaxiong@kylinos.cn>
 Cc: bhelgaas@google.com, mani@kernel.org, krishna.chundru@oss.qualcomm.com, 
@@ -92,69 +92,47 @@ Cc: bhelgaas@google.com, mani@kernel.org, krishna.chundru@oss.qualcomm.com,
 	vidyas@nvidia.com, linux-pci@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-On Mon, 30 Nov 2026 09:45:20 +0800, Yaxiong Tian wrote:
-> The link is configured even when aspm_disabled is set: the FINAL quirks
-> went through pci_disable_link_state(), which disables ASPM regardless,
-> and this is meant to restore that behaviour.
->
-> A link whose hardware really lacks ASPM support is not affected in
-> practice: it never advertises ASPM, so clearing ASPMC is harmless.
->
-> The L1 PM Substate enables are intentionally left alone.  They cannot
-> take effect while L1 is disabled.
+On Mon, 30 Nov 2026 09:45:29 +0800, Yaxiong Tian wrote:
+> @@ -1200,6 +1200,15 @@ static struct pcie_link_state *alloc_pcie_link_state(struct pci_dev *pdev)
+>  	INIT_LIST_HEAD(&link->sibling);
+>  	link->pdev = pdev;
+>  	link->downstream = pci_function_0(pdev->subordinate);
+> +	if (!link->downstream) {
+> +		/*
+> +		 * Function 0 is missing, so there is no downstream device to
+> +		 * configure ASPM on and no device that implements the L1 PM
+> +		 * Substates capability.  Leave the link alone.
+> +		 */
+> +		kfree(link);
+> +		return NULL;
+> +	}
 
-Three issues to consider here:
+Guard looks useful for hypervisor_isolated_pci_functions() (checking
+pci_function_0(pdev->subordinate) before kzalloc_obj(*link) would also
+avoid the alloc+free).
 
-1) L1 PM Substates vs. disabling L1 in LNKCTL:
+A couple of related points:
 
-   Clearing LNKCTL.ASPMC prevents ASPM L1 entry, so ASPM L1.1 and
-   ASPM L1.2 cannot take effect (PCIe r7.0, sec 5.5.1).  However,
-   PCI-PM L1.1 and PCI-PM L1.2 (L1 PM Substates Control 1, bits 1:0)
-   are entered from PCI-PM L1.0 when a device transitions to D1, D2, or
-   D3hot via PMCSR (sec 5.3.2, Table 5-2 and sec 5.5.1), independent of
-   LNKCTL.ASPMC.
+1) Note there is another unguarded pci_function_0(link->pdev->subordinate)
+   in pcie_aspm_check_latency():
 
-   Because pcie_config_aspm_link(link, 0) is called here before
-   aspm_l1ss_init(link), link->aspm_capable is still 0, so
-   pcie_config_aspm_link() skips pcie_config_aspm_l1ss() and leaves any
-   firmware-enabled PCI-PM L1.1/L1.2 bits active in PCI_L1SS_CTL1 (and
-   later snapshotted by pci_save_aspm_l1ss_state()).  Commit
-   eacf92a29af9 ("PCI/ASPM: Disable firmware L1SS on aspm-no-l1 /
-   aspm-no-l1ss overrides") hit the same issue in
-   pcie_aspm_override_default_link_state().  Before commit 30579eebba6a,
-   FINAL quirks cleared L1SS via pci_calc_aspm_disable_mask().
+     struct pci_dev *dev = pci_function_0(link->pdev->subordinate);
+     ...
+     pcie_capability_read_dword(dev, PCI_EXP_LNKCAP, &lnkcap_dw);
 
-2) Clearing LNKCTL on unquirked links when aspm_disabled is set:
+   In pci_destroy_dev(), dev is removed from bus->devices under
+   down_write(&pci_bus_sem) and the lock is released before
+   pcie_aspm_exit_link_state(dev) runs.  During that window, link is
+   still on link_list while pci_function_0(link->pdev->subordinate)
+   returns NULL, so a concurrent pcie_aspm_pm_state_change() or
+   pcie_aspm_init_link_state() can dereference NULL in
+   pcie_aspm_check_latency().
 
-   pcie_aspm_init_link_state() still runs when aspm_disabled is true
-   (e.g., ACPI_FADT_NO_ASPM or _OSC denial of ASPM control, which only
-   call pcie_no_aspm()).  Previously pcie_aspm_cap_init() returned
-   without touching LNKCTL when L0s/L1 lacked mutual support.  By
-   marking link->aspm_enabled = L0S | L1 and calling
-   pcie_config_aspm_link(link, 0) unconditionally here, LNKCTL.ASPMC is
-   now written (twice to each child and twice to parent) on every link
-   lacking mutual L0s/L1 support even when no quirk applied and even when
-   ASPMC is already 0, which goes against pcie_no_aspm()'s contract not
-   to modify hardware state on systems without ASPM control.
-
-3) Partial HEADER quirks and switch latency checks:
-
-   - For quirk_disable_aspm_l0s() devices (e.g. Intel 82575/82598,
-     Realtek RTS525A) where both ends still support L1, execution falls
-     through this check.  If firmware left L0s enabled in LNKCTL,
-     pcie_aspm_cap_init() records L0S_* in link->aspm_enabled and
-     link->aspm_default even though it strips L0s before restoring
-     LNKCTL.  Under POLICY_POWERSAVE / POLICY_POWER_SUPERSAVE (where
-     pcie_aspm_init_link_state() skips pcie_config_aspm_path()),
-     link->aspm_enabled temporarily reports L0s as enabled while hardware
-     has it off until pci_enable_device() ->
-     pcie_aspm_powersave_config_link() runs.
-
-   - On a switch topology where a downstream endpoint has
-     quirk_disable_aspm_l0s_l1(), returning early here skips
-     pcie_aspm_check_latency(child), so upstream links are no longer
-     constrained by that endpoint's DEVCAP acceptable L0s/L1 latencies
-     as they were before 30579eebba6a.
+2) Returning NULL here also skips pcie_clkpm_cap_init() and causes
+   pci_disable_link_state() on such an isolated non-zero function to
+   return -EINVAL, which may matter if the isolated function sits behind
+   a physical passthrough link (e.g., Jailhouse) where firmware left
+   ASPM enabled or a driver needs it disabled.
 
 Thanks,
 Priyank
