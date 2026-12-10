@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.135
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796887807;
-	b=dzZolViaBhcTUNMg4+rb+LJac9+aNqiFusyLOILWdG/ZXXt4HLBmjN5SXVxkLu6SEDnR
-	 Ed5GgjJaVQ3vxbDf6XTEsrxAQVgy9faXRzT/HuyXOcytsPTro5FjCx9stjGPkRUj8Xhjg
-	 XMwAs0xppmjO/gBXhOYJMwF7ROviLumH+Dr4zjv5jlVQH8j7wesvv98+56vgkU5uE+rrt
-	 w1qzzgLGXDrAntUrXdFbtkLUgWWn9NH/+WZa9jHPmHRO3dgz01NHtwHxEfNfC6DK36mnu
-	 nt0k1ajdsMtJYbC87GBTs5jKF4nj7aQPuz29vpuWPeTzYGeUqyMJthk6l4BTdWW9zxg==
+	t=1796887808;
+	b=IUvqBK8bKEUJX1oDj4HHO+5JulJSISYTL6GEpDzcw8GQNy2mOabBA3i9RIwmyarbhwNy
+	 ZcdCT01cpme1XDR9NiklTRpJmPmNdm4HqZkzoTtebmhQasM3pVGY2A1pCiewRvSJ9YcvF
+	 DlMiSpFp/4j2xLOnPdd04OrFJ25iEoU3pg9yqxhlJcr4K0Mzj8uNfUqANFpQNsJaL5TNQ
+	 tgL4sw4Ef4iVRPM99d++isoB9UV2SjvjmbByxrTByNBq9Da6oP6dVKlUlka8vKFexG1U+
+	 0mfEptZlEGWM9Thu/iw9DFtw5aX2q1BzmYbF37hybKfB+ggUjPqt6G7szLg8WDIhKRw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796887807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887808;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6Re1Eim0qWII8V8QTYllmYJtHWGigDJvvxhjr6x3QVE=;
-	b=lhewtM0NZ0AFEKPMKMEFM5TjElgzqM7uoUG7CDFTaaKizG47tdX0DiweuB4ustLbsr+1
-	 VHIqgjRkmG6DyUjMrG2695POUK3VUq9VjmPoaNB6TY//96LyYJKHXXJYUi4gHJ8xOLcv/
-	 0emFUx62FnfIAP+Gcqr1LpnpC5ARLuf+YHmJ6xuY9+WL3IpV3szotCM3X+eepeV11SyZb
-	 FW6nBjSDSPi2onqGsIFuYHh1Hl9YwjzDIi+W8hOAKDe5JwzyaJ1v97snxer0+5iUMZMeH
-	 0EmS2GozWpfrE7tKI/VHFZEjxe61QXs7tads7bSe/vchEDomvNTYMVaJ0nHaPmYDjAQ==
+	bh=5zqQK8gNdFY0C7TAO5siwQWOd3ZahVcNSmPXbflcbnQ=;
+	b=B8eEHQeV4YDm8n75pH/EOyXBTBQRttLvfFaaY1kl4BvpWi+TX5b8jQZNVWm05quqAQWX
+	 086A/1kk0R5En1PD0seFFrbjj9aLRqqYTkyLQXR1N6v5zAiBT5rBrihzZSalx9kYrWe0o
+	 gZzp69kvn7o2UVM2E86bvwycTzKg33xqBDZWA8hubB7VL3o18bbmPLsXcPXI/H/BChm2m
+	 LRrYBzMLFzntjxTu+j+mu1ii9ESA8/7fbqejij+5HNqJsRPG4uhPKtwU3LOOwCNE8XEyO
+	 bcDB0NFC/sSQrggqsVQe0EZmAD5mJAoYvCPEreOrR2/gFFGHIg00cMeq05cgYYscNjA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=valinux.co.jp;
 	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=FOd3M17M;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=PTO0Sacv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.135
 Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11021135.outbound.protection.outlook.com [40.107.74.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1501E606A687;
-	Thu, 10 Dec 2026 07:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1501E606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9BF60A2603;
+	Thu, 10 Dec 2026 07:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A9BF60A2603
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=FOd3M17M
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=PTO0Sacv
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nlD6hAyiOnn5dWHHUpjTRylrNOhkA3U4qG1pje0Wn7Ye63ObAy9nTDdssI9HVjNyPH/ODV/TohZZtN9d3Y27hY7q9DH0D6I/b79acJhBeXP82rBTBHnaM1cVDOpguWB3YuL24SgY51idGGhKI1K0kDOewdUr55lCxuW1/iQCRYE9CKOv0ZkqY72rrB1tMtl4sH64LAwegqFenXGmhDr0sJk6qNYMDV75gWVI/yUBorhLPh9JL7lAQ4d0aPl4rRugHre68yETR1JmA2mXg3bJIN+D4BECgm2WuCBCBV20DXBW9SUb3H6zQ4XIsNBhNP3+ZgVRmtU8vRn2vbrKpDI22g==
+ b=E1QmvJldklf6cjLsQO70BQCbWfIP0W6tz4h0eDk0YEi8KSiMEQ3ClwCDdGqglnrxcnzws8bDvS5L9XevF9Pa5a60uJ/iBk97Pr3W0/J0Aj9mGYjAeT58vEXHcpDzZxEVajtPgrUWlmtsnrKe8c6HSoAx4rmfvwM+U9XEfXI3Mwtigf15pv/O6AWI+7MEFJmQKbL0w6xQDh4PLNRY8s18WJwaOjMGFAUWL4RFGTPeDtugzOd6hK+On8S9n/g/fqPXzc5fqp5yXBcBgMGh6Xrxgkw40ktxS9sB618jooQ9jOPAmE3iEWhPP3k3NE/XRcj6vHjhzxnK9AAdsah1lrqHCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6Re1Eim0qWII8V8QTYllmYJtHWGigDJvvxhjr6x3QVE=;
- b=bOKx3sijialLAJOwvWp/2L8czn2yZgp+uuGWtXz3bRIZpVOLLGQl86q6E+LpA2XhpJeywutKSJoc/9/o4rxwnurIiJcPQiKALJtAo610gA8jEYxmpkjqOtnHyP8CqYtYt3zN2JGmzESy4vqbwKaaKgvItMwEkk5bmhEeHz2GxtVPhSs6gyyAMH514gf1/aoPYYp1DDDkPZmle8pJ4nhEu3NOaAaSRs75RJbb2NE2ncaHaFy6o82N6V4K0Mda5mtlAwCrFdoq2Rc1HmBf/l3L2fg7OFIGIQyK+E1v97EvL6NjBvfXJONXoRGCfojOUwXgKnCV6nNdDCaDROTuieEkxg==
+ bh=5zqQK8gNdFY0C7TAO5siwQWOd3ZahVcNSmPXbflcbnQ=;
+ b=kJHW8lKJa0gVOxnnsk6XeZhmU+XMqQUJjgIf3LWNMEYvoSwnn6HHvRcfjNFs/wocw8af4L6KeGbISFM69ie+8apKCSS4IpubECH/WsKqC+2zc/YxUAoyMZgtJb0vca+OWN/w5/xwnJU3Zppfl8Gy8WPey+ueOWOwUBqL/zRxyYyHI9NuMq0v4RYNJeJ8aI7bMoO9xDudPXfMKS+FYHqr+wCnBVPW4tIwDnXn+r+3bzqtgQuyQGBioBebqHFm9KGXD9/ISgRK2kFnaNia62Ox+DuqCV+TAntEzuIPenzjIK+QDtXet3+otM47nGB0aaT25+j3LdNvzIueaTwxVJ1p/w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
  header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6Re1Eim0qWII8V8QTYllmYJtHWGigDJvvxhjr6x3QVE=;
- b=FOd3M17MMomJkSEZuH1+MCM4cM6+uGHYMA8of4g4eMVTOxX7Gmgr9FJNXzAw4DSa2SD9tM06r5yDS1xx04+BXpqE+3hHKgwZ9MU04CQqYtV7S0Vd/n8KD/HXLBQNU0rcEH2sPJyRn+D/OQNPv8tJ05OPIMp28NytStGhxwNM5i4=
+ bh=5zqQK8gNdFY0C7TAO5siwQWOd3ZahVcNSmPXbflcbnQ=;
+ b=PTO0Sacvzm2ncXh83SC4msdxTYNHMZ3irevTMgDQf5FTjvKbZ7MW6xXV5IMOkE10qX/b0xkyH06+HCQx1fHnLo1WzNKHiB1S2zopzD6XR7ujacU40jeCMj7XXVV+sUeKL3jBXUdOlWQUiptadIgjsfWbLaVpRzyjKme1Do2VW/I=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=valinux.co.jp;
 Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
  by TYCP286MB2146.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:158::13) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 07:30:04 +0000
+ 2026 07:30:06 +0000
 Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  ([fe80::cce5:2aa8:53f9:dba9%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 07:30:04 +0000
+ 07:30:06 +0000
 From: Koichiro Den <den@valinux.co.jp>
 To: Manivannan Sadhasivam <mani@kernel.org>,
 	Marek Vasut <marek.vasut+renesas@mailbox.org>,
@@ -96,16 +96,16 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-renesas-soc@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 06/17] PCI: rcar-gen4: Move deinitialization helpers before SoC initialization
-Date: Thu, 10 Dec 2026 16:29:40 +0900
-Message-ID: <20261210072951.3662349-7-den@valinux.co.jp>
+Subject: [PATCH v7 08/17] PCI: rcar-gen4: Separate hardware setup from resource acquisition
+Date: Thu, 10 Dec 2026 16:29:42 +0900
+Message-ID: <20261210072951.3662349-9-den@valinux.co.jp>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210072951.3662349-1-den@valinux.co.jp>
 References: <20261210072951.3662349-1-den@valinux.co.jp>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TY4PR01CA0066.jpnprd01.prod.outlook.com
- (2603:1096:405:370::7) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-ClientProxiedBy: TYCP286CA0298.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:3c8::12) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
  (2603:1096:405:325::11)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -118,65 +118,74 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYCP286MB2146:EE_
-X-MS-Office365-Filtering-Correlation-Id: 85be0fce-9dab-45d8-4383-08df568f687c
+X-MS-Office365-Filtering-Correlation-Id: f238de69-3193-4140-65c6-08df568f69a5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|10070799003|1800799024|7416014|376014|23010399003|6133799003|22082099003|18002099003|921020|10067099003|56012099006|261022105027099003|261026140227099003|261021123027099003|261028144727099003|261009223027099003|261021121427099003|261102123227099003;
+	BCL:0;ARA:13230040|366016|10070799003|1800799024|7416014|376014|23010399003|6133799003|22082099003|18002099003|921020|261022075727099003|10067099003|56012099006|261022105027099003|261026140227099003|261021123027099003|261028144727099003|261009223027099003|261021121427099003|261102123227099003;
 X-Microsoft-Antispam-Message-Info:
-	ctjnsULy3z0AQyuk5WLi+pRoVT2MWFAPCYC/k8RxdoAVW1zFQbexomV5/2owB/AiZftpfZzsluGtov+ZwoA/rnU4VDvOE4E5SlbLRQ+eBKGEX88SapYISTOdXokIsc0l0h6nic2gmo/o3nUS8BQ6vICJ2lL2Y93AytgKMSUdoJJQPmJWFfI0wZfIp7RluLSrPqSEDDB99PPwP/GvpACBbJL5SoPqequgWo7ygKC0ph0qW4B9p906SE6Xmftt0FMi5ja9r470ibG2kD4YKjG7MfZy5wOagVBNx75KkZ1KZ0WUkirkuIkLaK4Lh8O+VaVUja0NrxdueurNA9EkCNECE8vRJsPLCJ6854fo3fSvqMGjhVEOsa6zMruRU6LRyTzmhLRtmFvct3d/FDI80/ac4Bpd+jxTatF1tfKTKVv1viZutPQChB1GJUjaAjhsKxhGKSZhuCRR7NKeBp80FhVp6nUaTlWCltprYDSgHddMeAyI2tJljq9sX3XtCy7eMn3OxXeasUBhcuAPiwmjBSRflvB47lWlXjvEQngEFop7W1FyYkIr1GBRCA4RvTDJafcFcvJl1ivGFFUWPY7+/lhWgfwuq2bL2HZsdElaiBiydMv6nFp/w9qcKmUoVzigpWCtGXUrlmvGn1BunkP2tGI+19999O0P9x+1kFJrbRxYI99SnuVvfnIlQdwVx++Xt0iXhYHYbPkTr/d+lB8oH4X5QQ==
+	Qf+84QHe1VwOEcIiZ3LiHNKVu5P7vG0LTPNDsJhs+mfjAR9Ws5JcBYWIoUD+aq+QW2HrelRf4J9iHbzp8xr3DrblpkdD6+zhvDDT/+yXKFzST+GAm1OVW5ko+5UZ9FicJyta8QqIFWoDhPPb6Yv/Pl/9VZbYZdvviinkwBlC3Gtl3x/V4bqar8qDBVoGSi/oKpKiLmfllt7QUfd9CxNgCSpWYNDkYP+m/nnfYiVvHl20r0w9iKlvkAOQATGX2wLuRrVTgjCXajyy39Bu9wdOJQqhTiqwjGaCftf4lF04EGKUisM0hj1Zjc0x70wwgcA29kOGwtdaV/z4EhjnrDSVEtc+Vn0J6rlqJ6dXkHLI74TOR4j9+KOBzPQEVIUtzPeP9gMAXTsmcl0twMYSYcfy/+T78v88rNm5tItUmHPXeHlBz+4l1+0KDFRpS/Mwnkb9t07tK2I7WmZBhh/PjiMnLJQeSFM04IibwBc0O/lN3Q2MHkrC5ljDuYLuqs+TfFNcEG9cqKrh01A5tn5K6DwonMg5KzZdSH80CJzkQQeSUI6ZuVI3I1KANddnImvjcmIt+2HSIzcM+hbhwFhUCXdUvQwYnSODDd8anqocZqNXG9xJKH5O75yd+5KgfxPcdYACEb5RvfHjR6iYTOdKgQBuVH1CrYpTNC4UII8W6SKm8XrjGcQGmyaPvpNxK2YWqvPs+SFriS8F62OopCzY3bDO8w==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(10070799003)(1800799024)(7416014)(376014)(23010399003)(6133799003)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261021123027099003)(261028144727099003)(261009223027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(10070799003)(1800799024)(7416014)(376014)(23010399003)(6133799003)(22082099003)(18002099003)(921020)(261022075727099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261021123027099003)(261028144727099003)(261009223027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?b7SVOH9LqIyI1PtgpYJQasOCDY+V8khrSWH1pGX2gVbjMJCG/SSRITEKI+R3?=
- =?us-ascii?Q?pw/VXjEG76xunb6eGThYhdh9z+iFplOTQRW7elkO5g8mRf0ANuZhV9NzfEyQ?=
- =?us-ascii?Q?Yvui+v3xuCczF2a3nKXedg9xlnE/GhGJVbdj2JcEZRSvDIoZ9QwKzOwQ8Qsa?=
- =?us-ascii?Q?zJrKjAOpeRW45rGJquPNJiXLCy0MAVYb89Knxz/FjaHK1sV8E2EqneOPEMw2?=
- =?us-ascii?Q?Jr/0lmYg9Fg2tZZKALTL15MngG1lqOSysY1qQGeGQc1Jq0gU6KXRpi6QdyTC?=
- =?us-ascii?Q?sg9pkrtlkHJWrSq74le7N0E0l6g65zQE/G5KAYhiXxsztLHYf5ravPM8Ggpe?=
- =?us-ascii?Q?U0wrDt8trsYwFVKF2+zJws8lOjfjsb+kSbA2CTq9JwZMyT0Py8AYiN7PJLcV?=
- =?us-ascii?Q?8lS7/fZ9v6dHEjjCNZX7j2e9lgRAoa7wuX03FX4BZtTUlg547C2HwiXQSVz3?=
- =?us-ascii?Q?Zbj23P4+Q/pFc31ykZiAuU8+/Anw2R7ueH7j3DWlqWkz7XQGI92zV7ZvYJS0?=
- =?us-ascii?Q?Gkl3wLJnJWPRKj1CEHMz5tcDKW7TgXzjD53JgjxCVQbX44qz3P6NimKouqy0?=
- =?us-ascii?Q?HbjmX0EQPAO/+VN1V3TeGrmE83ZB8EU4FW88oqxZIEb8JXIuyej2ngbFRLeM?=
- =?us-ascii?Q?FXehJI44KOWZuBZNjjQubxbGQU5miBbSn+tSdNgSBFaV05+YElEZtMGutC4L?=
- =?us-ascii?Q?3WSXDVzG2zqrGL8Wu0K9mSIguN3lUq7psCeSJLT7AVpnDZguExOybBKCh/v/?=
- =?us-ascii?Q?8sMVyjTQLXCuStALtYu7Qtr3Og4jdXM50SFL9d5zhX7b7+659drmDEYJufTb?=
- =?us-ascii?Q?FGjTWqY6xQ8QaWpMt0wxfd9u3jF9o5CaKRTlGrSnivnwV2GomqXqqXsPldoA?=
- =?us-ascii?Q?+GXgNIYJ9k3PZePZFshsJrsx05vqqHrQ8F+JNWG4cNg+DkYSFDkxMPa0Ak+S?=
- =?us-ascii?Q?Vpm5k7XbIVypIKTor3MUR92g9vYMxF8eECRGBiLpFFHicT1FdNkcKm/XW1NN?=
- =?us-ascii?Q?3Xzc43JykeO9fX0nhmDeeiDMNt9n3qELoc0n94ODrdmww5FFStdRzD3PDOWB?=
- =?us-ascii?Q?bK5H6SmFUVhRi5Tnlah4pLTAmAK6adbmvh6oIHbn4VIB7o9eo5563PdxmTT2?=
- =?us-ascii?Q?yYn3nu3eMN5VlxM3FWN8wxePQtvFVH+22QIHqUQWwTVSt2pj3Vw+jmL7XZzw?=
- =?us-ascii?Q?SlFm7gi0Rw591qjOcgjw8XXjbEY7jtl/0MKlvTVZ8p67hMlSd+VUR/L0Bxl3?=
- =?us-ascii?Q?ns29fMST0CSU3wTUGWKpMX+Fb+9MI8QrNNc8YQL5rvan2IMaGts8O1aY/Z+B?=
- =?us-ascii?Q?OydN8IkLI0VjSBO5n48IdGtdO7cWi1HyuT+7Cxn7gCy75PSQxNqysDO76vXr?=
- =?us-ascii?Q?P56zWlfTUICuO8uwDev7o+bX4rvSxP7GbVNLdMfSHImG8TGzS4oTUqa9nGHq?=
- =?us-ascii?Q?rpuQFIv9tMT+dmbxMocSHh0uoBXWunC0swmx3Jy8OjKkCrbbEbsTzBBT+9V2?=
- =?us-ascii?Q?2Begg4mV8VDbcQb14mH6ufjCRRSbkvzTgVeRzUo/TMf1xY9VL4HnSC3B3W77?=
- =?us-ascii?Q?l0OmgksHK0lbKaPvCTdMk+KsZIprICpBu/XJOGSQ3cw2nHLo76FdBT4/TXZW?=
- =?us-ascii?Q?G1ZXxJQsvopzgexlaI2LoWUxICG0jKMLgzBNylcps2Snm5qVpiXR2sCtHeLb?=
- =?us-ascii?Q?IhM35M/8D5oylBwIbCRnZFDf6AbgNL3gAZaZwzPxR3JN7tNrLybxx3463th8?=
- =?us-ascii?Q?EKRbbXBvPH5O7DFkUbKm3zyvGdCiuziU3NRaZ01/xGI7uh3kCQ6A?=
+	=?us-ascii?Q?/CY3DsGvvTWVw8RWYRtKgPi0V8LRZZZoZNVm8/luxEU4GlvSeQxAKkkGCiUE?=
+ =?us-ascii?Q?KF0/xonX5G66hBgpSqpPrURFAvLiBoIyc2DHYzFQpmGr6acRq7EQ7/QkgoTu?=
+ =?us-ascii?Q?uo4In0a2DZDqJwOL2ATNwoH8wSmMaYtUveRaLnhEK8Fyt8Nn+1XDthYNH069?=
+ =?us-ascii?Q?tnX4cTHvRlWaJ2YeqW9woUXnEvwUp+ZG6GKf38aZDh8+nHlv1BbZ+hFgEB8W?=
+ =?us-ascii?Q?X7Wn4wlaqnQ+9/wamvsQXse3VkCM6nsA0xxo3DA2//Z2EBc0qicJUTc544rP?=
+ =?us-ascii?Q?mY9QduCV0tTWMnkYuswX+4CDOO1ejrnO5+ryoJs9Qt5C9FjiWlLWdC9VXxGQ?=
+ =?us-ascii?Q?JeWSfqhffTDoabFMUTbO+lpt4+UZajHsHEpy+VNo5S69xRe5MPlLl8Pf0H5c?=
+ =?us-ascii?Q?J6psn0uFMxy8Ih5FAGWT/EUR3NOsy9wD2tfVndlUJ6IjHlWNZ8+15dGezEK0?=
+ =?us-ascii?Q?pVav44YP+YbrrFGeIv4kF3rm0AS9++w3imddwAyBndJeic7H6VaDSCJz9TZh?=
+ =?us-ascii?Q?yQaCco2X4TtmY1xAHSHvCYKSuu2duckkR7yNeULIwqO7U4Ihy2j56nMBUFqF?=
+ =?us-ascii?Q?9JRXxHRh0TbaqMp0RYZVzDMTyl6IZtvJ8/3i56L+kYNURIaAawfapb29+KCA?=
+ =?us-ascii?Q?xCFQ9uhYl/ANWZCH+cVpR7vqMxZOikb5VJ8O1LoRk/3GeQy9lg/yxqe31sHy?=
+ =?us-ascii?Q?qLucY7pblyh+8SqPuIcrn4ijrUXFaRVUxrh7kVFX852QkFne3Y4VqRUMJgs5?=
+ =?us-ascii?Q?ZsNHQGrUUq6Q7L2SFIx74rdPvpC63XaCvw4KKlWlNN+HbvFkS8u2B8U0I5gw?=
+ =?us-ascii?Q?y5UShV5CCGKnuO+aAytLoyrgNMziF0VqUsSx7WVL+1JqF5yNXYUcI+COaoNV?=
+ =?us-ascii?Q?iah9ucJAwBw6tI9ysKsF6Y1gQUNEKg7dvA3KMjUyJYaPwKcQ4iGO2iOJ6nll?=
+ =?us-ascii?Q?yQeFf8ZAg4kfMue3H0mbVWY1HTxCEcga9Y3P2lmw5NuZHZVOgxUhnfv4ZfBX?=
+ =?us-ascii?Q?93qvoaRtWoyExWTLo+pxAOlJzzK3c2JftVfgC661YxqV52AjEcooKTDCg++/?=
+ =?us-ascii?Q?2w62v6G7rLj0LEtWf8uOUeybnYT6oyBBd7XT2rGmZ3unRDCXL+wgZNPoGEVS?=
+ =?us-ascii?Q?TNAaZTlvUu3G9wtsnxir2XI0jvzit/XGREkcM6XDRdte7P6OoX0k2LQKKAuL?=
+ =?us-ascii?Q?DPgI59m40h540+3IOcHnA3E4xnanaWD+9Un8fIj4i57F6Dn8mty/lEhBH+3j?=
+ =?us-ascii?Q?+2xxzB/ml//2U6lzWdkNvmqWcyokyja1YxG5nWMpEWBlfh7l+ozqht8OR1k1?=
+ =?us-ascii?Q?yOrTG3HSGhEG4Gnf5oXMAnwzmawfuTu+3tU/qmETc9aAftBS4vam6zoqYe8u?=
+ =?us-ascii?Q?modYm6gt4oS5nTHGiRErYEhI2vn9TqjVl05669+OBD66yEEu9Pcdj6vGQC4Y?=
+ =?us-ascii?Q?kDcFWgo4jIDP0KwGSpp871gX7+Fh1+t6Uanff5vKY2mB9aTfRwaldfb5Dxko?=
+ =?us-ascii?Q?Zs13xwOBLuhvKJFfCDMYfTJediDJcMe76uimFjrt6rgPtPdZoZZVQ1QfU9pt?=
+ =?us-ascii?Q?+KrerCx3A9LdD4PZZdAwldQNeehePRCyGy61ueN1eQ9FCzRLqUqhYZ7UO6E/?=
+ =?us-ascii?Q?hXfP4gtFcEP9s3QpqG6gq/EjcKYKxc1FrfhnYUPs/l/TlE3af/KIP9wwmcXe?=
+ =?us-ascii?Q?pI5gsXWy9gnMDphC3B4Cl+zATfYCB2EBjSMjFVbDNPMhDuXtvnJ8cBx2aUFj?=
+ =?us-ascii?Q?IGyEeMEtxZuUmWZd1Dk8tJrOBwrd1zu3GtAzmySBm4l/wzAl9huR?=
 X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: 85be0fce-9dab-45d8-4383-08df568f687c
+X-MS-Exchange-CrossTenant-Network-Message-Id: f238de69-3193-4140-65c6-08df568f69a5
 X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 07:30:04.3983
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 07:30:06.4062
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2uW/rT9VvXpYyOa23eVBpOq1MelJfj7m64z4HzhTk8flAe7jVvC1QNksoqwb5mRzZdTL8p967d/1N8l37++ZOQ==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9hkSPFS8ujKVTInma4WHjjzWnjfJQIpdy3PwEQKUYLCVO084c3aXQzAFBp2sUSDAdijy48rfdO4oHEO7Hnio+A==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCP286MB2146
 
-Move common_deinit() next to common_init(), ahead of
-rcar_gen5_pcie_init(), which will call it when PHY initialization fails.
-Place rcar_gen5_pcie_deinit() before rcar_gen5_pcie_init() as well.
+Factor out the hardware setup needed by Root Port recovery into helpers.
+Recovery needs to reset and restore the controller while keeping its
+clocks enabled and the R-Car Gen5 SoC PHY initialized.
 
-Keep these moves separate from the following initialization refactoring
-to make that patch easier to review. The function bodies are unchanged.
+- From rcar_gen4_pcie_common_init(), extract the power reset and mode
+  setup. Leave clock enabling and Application/Local reset control in
+  common_init(), so recovery can keep the APP registers accessible.
+
+- From rcar_gen4_v4h_v4m_pcie_init() and rcar_gen5_pcie_init(), extract
+  the SoC-specific register setup. This allows recovery to restore those
+  settings without taking another clock or PHY initialization reference.
+
+- From rcar_gen4_pcie_host_init(), extract the Root Port register setup
+  and PERST# release. Both paths need this host-specific sequence after
+  the per-SoC initialization or reset.
 
 No functional changes.
 
@@ -186,64 +195,232 @@ Signed-off-by: Koichiro Den <den@valinux.co.jp>
 Changes in v7:
   - None.
 
- drivers/pci/controller/dwc/pcie-rcar-gen4.c | 30 ++++++++++-----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ drivers/pci/controller/dwc/pcie-rcar-gen4.c | 125 ++++++++++++--------
+ 1 file changed, 77 insertions(+), 48 deletions(-)
 
 diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-index 1d37b79fed27..1e3cc9ef08fb 100644
+index 8f3f2b5b47ff..e910c623549e 100644
 --- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
 +++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-@@ -301,6 +301,15 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
- 	return ret;
+@@ -234,20 +234,13 @@ static void rcar_gen4_pcie_stop_link(struct dw_pcie *dw)
+ 		rcar->drvdata->ltssm_control(rcar, false);
  }
  
-+static void rcar_gen4_pcie_common_deinit(struct rcar_gen4_pcie *rcar)
+-static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
++/* Clocks must be enabled and the Application/Local reset deasserted. */
++static int rcar_gen4_pcie_reset(struct rcar_gen4_pcie *rcar)
+ {
+ 	struct dw_pcie *dw = &rcar->dw;
+ 	u32 val;
+ 	int ret;
+ 
+-	ret = clk_bulk_prepare_enable(DW_PCIE_NUM_CORE_CLKS, dw->core_clks);
+-	if (ret) {
+-		dev_err(dw->dev, "Enabling core clocks failed\n");
+-		return ret;
+-	}
+-
+-	reset_control_deassert(dw->core_rsts[DW_PCIE_CORE_RST].rstc);
+-
+ 	if (!reset_control_status(dw->core_rsts[DW_PCIE_PWR_RST].rstc)) {
+ 		reset_control_assert(dw->core_rsts[DW_PCIE_PWR_RST].rstc);
+ 		/*
+@@ -266,8 +259,7 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
+ 	} else if (rcar->drvdata->mode == DW_PCIE_EP_TYPE) {
+ 		val |= DEVICE_TYPE_EP;
+ 	} else {
+-		ret = -EINVAL;
+-		goto err_unprepare;
++		return -EINVAL;
+ 	}
+ 
+ 	if (dw->num_lanes < 4)
+@@ -277,7 +269,7 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
+ 
+ 	ret = reset_control_deassert(dw->core_rsts[DW_PCIE_PWR_RST].rstc);
+ 	if (ret)
+-		goto err_unprepare;
++		return ret;
+ 
+ 	/*
+ 	 * Assure the reset is latched and the core is ready for DBI access.
+@@ -293,6 +285,26 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
+ 	fsleep(1000);
+ 
+ 	return 0;
++}
++
++static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
 +{
 +	struct dw_pcie *dw = &rcar->dw;
++	int ret;
 +
-+	reset_control_assert(dw->core_rsts[DW_PCIE_PWR_RST].rstc);
-+	reset_control_assert(dw->core_rsts[DW_PCIE_CORE_RST].rstc);
-+	clk_bulk_disable_unprepare(DW_PCIE_NUM_CORE_CLKS, dw->core_clks);
-+}
++	ret = clk_bulk_prepare_enable(DW_PCIE_NUM_CORE_CLKS, dw->core_clks);
++	if (ret) {
++		dev_err(dw->dev, "Enabling core clocks failed\n");
++		return ret;
++	}
 +
- static int rcar_gen4_v4h_v4m_pcie_init(struct rcar_gen4_pcie *rcar)
++	reset_control_deassert(dw->core_rsts[DW_PCIE_CORE_RST].rstc);
++
++	ret = rcar_gen4_pcie_reset(rcar);
++	if (ret)
++		goto err_unprepare;
++
++	return 0;
+ 
+ err_unprepare:
+ 	reset_control_assert(dw->core_rsts[DW_PCIE_CORE_RST].rstc);
+@@ -310,16 +322,10 @@ static void rcar_gen4_pcie_common_deinit(struct rcar_gen4_pcie *rcar)
+ 	clk_bulk_disable_unprepare(DW_PCIE_NUM_CORE_CLKS, dw->core_clks);
+ }
+ 
+-static int rcar_gen4_v4h_v4m_pcie_init(struct rcar_gen4_pcie *rcar)
++static void rcar_gen4_v4h_v4m_pcie_configure(struct rcar_gen4_pcie *rcar)
  {
  	struct dw_pcie *dw = &rcar->dw;
-@@ -326,6 +335,12 @@ static int rcar_gen4_v4h_v4m_pcie_init(struct rcar_gen4_pcie *rcar)
+ 	u32 val;
+-	int ret;
+-
+-	/* R-Car Gen4 common initialization. */
+-	ret = rcar_gen4_pcie_common_init(rcar);
+-	if (ret)
+-		return ret;
+ 
+ 	/* R-Car V4H and V4M specific additional initialization. */
+ 	val = dw_pcie_readl_dbi(dw, PORT_LANE_SKEW);
+@@ -331,6 +337,17 @@ static int rcar_gen4_v4h_v4m_pcie_init(struct rcar_gen4_pcie *rcar)
+ 	val = readl(rcar->base + PCIEPWRMNGCTRL);
+ 	val |= APP_CLK_REQ_N | APP_CLK_PM_EN;
+ 	writel(val, rcar->base + PCIEPWRMNGCTRL);
++}
++
++static int rcar_gen4_v4h_v4m_pcie_init(struct rcar_gen4_pcie *rcar)
++{
++	int ret;
++
++	ret = rcar_gen4_pcie_common_init(rcar);
++	if (ret)
++		return ret;
++
++	rcar_gen4_v4h_v4m_pcie_configure(rcar);
+ 
  	return 0;
  }
- 
-+static void rcar_gen5_pcie_deinit(struct rcar_gen4_pcie *rcar)
-+{
-+	phy_exit(rcar->phy);
-+	rcar_gen4_pcie_common_deinit(rcar);
-+}
-+
- static int rcar_gen5_pcie_init(struct rcar_gen4_pcie *rcar)
- {
- 	struct dw_pcie *dw = &rcar->dw;
-@@ -369,21 +384,6 @@ static int rcar_gen5_pcie_init(struct rcar_gen4_pcie *rcar)
- 	return ret;
+@@ -341,22 +358,11 @@ static void rcar_gen5_pcie_deinit(struct rcar_gen4_pcie *rcar)
+ 	rcar_gen4_pcie_common_deinit(rcar);
  }
  
--static void rcar_gen4_pcie_common_deinit(struct rcar_gen4_pcie *rcar)
--{
--	struct dw_pcie *dw = &rcar->dw;
--
--	reset_control_assert(dw->core_rsts[DW_PCIE_PWR_RST].rstc);
--	reset_control_assert(dw->core_rsts[DW_PCIE_CORE_RST].rstc);
--	clk_bulk_disable_unprepare(DW_PCIE_NUM_CORE_CLKS, dw->core_clks);
--}
--
--static void rcar_gen5_pcie_deinit(struct rcar_gen4_pcie *rcar)
--{
--	phy_exit(rcar->phy);
--	rcar_gen4_pcie_common_deinit(rcar);
--}
--
- static int rcar_gen4_pcie_prepare(struct rcar_gen4_pcie *rcar)
+-static int rcar_gen5_pcie_init(struct rcar_gen4_pcie *rcar)
++static void rcar_gen5_pcie_configure(struct rcar_gen4_pcie *rcar)
  {
- 	struct device *dev = rcar->dw.dev;
+ 	struct dw_pcie *dw = &rcar->dw;
+-	int ret;
+ 	u32 val;
+ 
+-	/* R-Car Gen4 and Gen5 common initialization. */
+-	ret = rcar_gen4_pcie_common_init(rcar);
+-	if (ret)
+-		return ret;
+-
+-	/* R-Car Gen5 specific additional initialization. */
+-	ret = phy_init(rcar->phy);
+-	if (ret)
+-		goto err_unprepare;
+-
+ 	dw_pcie_dbi_ro_wr_en(dw);
+ 
+ 	val = dw_pcie_readl_dbi(dw, PORT_LANE_SKEW);
+@@ -375,13 +381,25 @@ static int rcar_gen5_pcie_init(struct rcar_gen4_pcie *rcar)
+ 	val |= APP_CLK_REQ_N | APP_CLK_PM_EN |
+ 	       APP_READY_ENTR_L23 | APP_REQ_ENTR_L1;
+ 	writel(val, rcar->base + PCIEPWRMNGCTRL);
++}
+ 
+-	return 0;
++static int rcar_gen5_pcie_init(struct rcar_gen4_pcie *rcar)
++{
++	int ret;
+ 
+-err_unprepare:
+-	rcar_gen4_pcie_common_deinit(rcar);
++	ret = rcar_gen4_pcie_common_init(rcar);
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	ret = phy_init(rcar->phy);
++	if (ret) {
++		rcar_gen4_pcie_common_deinit(rcar);
++		return ret;
++	}
++
++	rcar_gen5_pcie_configure(rcar);
++
++	return 0;
+ }
+ 
+ static int rcar_gen4_pcie_prepare(struct rcar_gen4_pcie *rcar)
+@@ -619,21 +637,11 @@ static void rcar_gen4_pcie_host_perst_assert(struct dw_pcie_rp *pp, bool assert)
+ }
+ 
+ /* Host mode */
+-static int rcar_gen4_pcie_host_init(struct dw_pcie_rp *pp)
++static int rcar_gen4_pcie_host_setup(struct dw_pcie_rp *pp)
+ {
+ 	struct dw_pcie *dw = to_dw_pcie_from_pp(pp);
+-	struct rcar_gen4_pcie *rcar = to_rcar_gen4_pcie(dw);
+ 	int ret;
+ 
+-	if (pp->bridge)
+-		pp->bridge->enable_device = rcar_gen4_pcie_enable_device;
+-
+-	rcar_gen4_pcie_host_perst_assert(pp, true);
+-
+-	ret = rcar->drvdata->init(rcar);
+-	if (ret)
+-		return ret;
+-
+ 	/*
+ 	 * According to the section 3.5.7.2 "RC Mode" in DWC PCIe Dual Mode
+ 	 * Rev.5.20a and 3.5.6.1 "RC mode" in DWC PCIe RC databook v5.20a, we
+@@ -645,13 +653,34 @@ static int rcar_gen4_pcie_host_init(struct dw_pcie_rp *pp)
+ 
+ 	ret = rcar_gen4_pcie_host_msi_init(pp);
+ 	if (ret)
+-		goto err;
++		return ret;
+ 
+ 	msleep(PCIE_T_PVPERL_MS);	/* pe_rst requires 100msec delay */
+-
+ 	rcar_gen4_pcie_host_perst_assert(pp, false);
+ 
+ 	return 0;
++}
++
++static int rcar_gen4_pcie_host_init(struct dw_pcie_rp *pp)
++{
++	struct dw_pcie *dw = to_dw_pcie_from_pp(pp);
++	struct rcar_gen4_pcie *rcar = to_rcar_gen4_pcie(dw);
++	int ret;
++
++	if (pp->bridge)
++		pp->bridge->enable_device = rcar_gen4_pcie_enable_device;
++
++	rcar_gen4_pcie_host_perst_assert(pp, true);
++
++	ret = rcar->drvdata->init(rcar);
++	if (ret)
++		return ret;
++
++	ret = rcar_gen4_pcie_host_setup(pp);
++	if (ret)
++		goto err;
++
++	return 0;
+ 
+ err:
+ 	rcar->drvdata->deinit(rcar);
 -- 
 2.54.0
 
