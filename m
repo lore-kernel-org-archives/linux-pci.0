@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796953884;
-	b=Z56L6I/xOMldQNs5Fnq+M5WfhoegrFCaCkkyGTO7IMS/yF2xkjXQwhDyfCTm7a4OWqP+
-	 gfdcq4Onb0tGhM2jv6lUrtCT92+HtOl/QkjAUzWDHbQlVs5/W/UhxFM9OzSEls7wJA9bh
-	 3qCeQhcetzg6QqnxGDRF+fU0g8XJCOOmlflLHzzqteVeJh8PI8pSoKlPyIC85SnztXDA7
-	 H0xDLJpOmeX5Zr1kkEnlwC/+mvUObKm5jLIB6GyXDkxRZGvAJcSRBMXDrrBjy+EA5ZO6u
-	 KWGfj3wBfgaXnYsUS6u8I/k7OMDN4VKRVJywRc6yryOEqCwOvSgN02zapUvdRr0OzTQ==
+	t=1796953885;
+	b=25tiSjZTlaP7qeyUBN5CVzEt60cjfnK7j1LrsCsBBMnaGVeYD+9j8mMXSo2edtCrkkp6
+	 p5clsrNEn9zkB7+mcfHy1mtx41Zo/Dj7GZ6Oc10V7slSP7/3NRSqqza0oD1q+UFgTpYrQ
+	 5OlD0h7yQfUPiHFWxDmCY35EDZ7881F7jcR3n0ulW4mhUP4KX4meNnUtsVQRSiNsu2T3I
+	 7UwD0FsOhiQ3VIGE3gij17ixkfKkKQy3yWaE3Q8L0I3k2xlstbLo7qAYfuidenKlFz3Ul
+	 lFLUED7pM6wyQVHbCwdG9MuSgfHWstFas0yZYrekYbXWdwnSHZTQz6v57StuAbmS8HQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953885;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kSEJ9bOq/Cg/gTfkeYlh/BaZgGO6Dqq+kuAsLVk96bc=;
-	b=yAbisB/xmt92Or0IZwBsWrYYPQw+AUUvnaAh6EYy9ULQiElDBpGkjPraAaBpw3AlcpeR
-	 Pso3nZH5LAhG8/H8tbKgQCchMmebUKTG1IM7TzYb13LK1QG8LpQUe5+VGUxlp/ncGOduI
-	 ouNdkKeUyZQwM6zM+uP8U24ON1ow9QUCzfzaWrPkWZgPGFsszUJe0fg/qP0pf1hzCkvIc
-	 Ly50cq8U3byLE40INDzLTAK21twK18LZRdWGnZf8ColrRm9jDXxGfUtdFOfV6jOUJL3Ej
-	 VHnAAwtlXwTtY4kcEPSmwEbpRaHpkhILQuuJXlrJ5UJGzyzTOpyqKOUkpqHYsW7VcqA==
+	bh=R/I45KJRmfJiVcO8b6pPL2yQhTtxf7MBeDId7+BAZqs=;
+	b=TZEKRvM6uDvJJx+Q8EKEHHxC/Hs5cld9L4tDzqbLj5ui35NJqeMKox2CqznJ1ZQh6h1q
+	 FtT6Okfqv746dOSDXuw0Dw58O7RVqpBLInwdiOQ+dH5DncsWtvwk5pafFxLbvIW6qxJGR
+	 U2BFQ9NQ9nXXt+2LdwcdBrM4WXPvT4g3ES/aJ0fibGuAf+9dBoF91aB+XYeN+lsgo801B
+	 XHdnbwiEdzHPoQl6DTTmmE8Cy245jwp4IB+NA6FkKZeu6XtJxM7Am5D2FrJpsuTL4Hi4f
+	 xkUA/yxB7Z6uLLXO/eRjWQV0w0goRALTSqFNG+Js3ASJHBXDVMYsvIqwJmKJYrMV4xQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0wBMBDG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeybtelR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8398660A261B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D1F60A2616;
 	Fri, 11 Dec 2026 01:51:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0wBMBDG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeybtelR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796953884;
-	b=ymLdpcjBhD/M9jcVNF54VuBk3iavBEi5V5pFTKAyrTpMJWiQeixrwpXGCdsyyYddyG1I
-	 4TD9TiBnfJ7D82BTrhxZ/gHwxkWE4L8rAnMzemhkmH/RCJ1KjqhsWZCh6NkkiQCpa36j9
-	 1BSvDhanbuX8F2gP58gufpNoup+owaDijUbbChbmLcqgxAJE7mqvD/njqvtw0RVnGQhTH
-	 PjwUgp0e34vNjg9q722b1q09gjsYKzAKlz65DJzxoFT93iOw7kCtUsInkMZpUXZNG0U0L
-	 AgSC0TRs0n3HBS2IY4TkhWVPtjLOOjQj6vJkOtfcvUsIiWfSBgZrSqkk3LMYon4uceg==
+	b=ePnjZzGN7dL4cxbtnPg34CcLxTRHIku9v9w19DRMSeWIUeMLzj76vHbLxutF7j1Y1vZq
+	 Vsn8lLC1XGGoPkRZuNLm6R9y2Uu/G1xR4pRFUTT7L6Uon+n91am9fZuBkZf7oNitZVOKc
+	 h3poIGqGM2y9vCboFvBkNMyrVwX3rlEwS0/o3jyh16XFF+/mLsRRvTUDMjuMCsKeO60k0
+	 DYGsvM8byqwENJDSVsVGI4Roqv/criK2Q5NleOilp0//nxml17x9siGHWBJFCQz/vvdhv
+	 Wwbr7skIIx/LD2ydUJNu/95P0GvMilps1n23skshSe2XE2yCELBaKOm5+NlRIeoJSiA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796953884;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kSEJ9bOq/Cg/gTfkeYlh/BaZgGO6Dqq+kuAsLVk96bc=;
-	b=f3dGh/exCTnjR11MpQo19gmfO8hs2P5M64zwTIxJJf/sIW4ak8R1rYadjltjfpnrVM68
-	 2Si6tk/hEn/sQ3MiIUvRwdyubSe6El0l2k8PI1tjcG/Rxpqzrk5ekLYvvxVvkyXu/ogAG
-	 lVIctLCdCopVYspjd1T1Oat7bg4sHHQDSXgHCZcFbXHdOfTihyGJJ6kM4W2TfSzugs8ig
-	 Qc2ojHp16AByZfWjQSVHbk02l3JmfsgBf24CtHFer50eRDCOizBj3J/i9Jhc7CwF45fbY
-	 +SFbVa0uRkcWgjOvzamgx6lt3iU3L1hafNkndA/vZyt7zw5UlwSteHEmp2ksh6GoY7g==
+	bh=R/I45KJRmfJiVcO8b6pPL2yQhTtxf7MBeDId7+BAZqs=;
+	b=kakzRCD6QDPriWiGcuMwDAOexjJXecwpp1O3wFTf9r2Z98g+wv8AXLDpQainprGJmYnZ
+	 qQ2BVN34nMBqYezKc0oXWLrLMk7I2/er1MPJw7uDyHmcow6IhuLHh5DSDlypadV+JJziz
+	 hzoV+wmzlsW9yBgvC7gwrp9czniYyebiaXxaDApR7o1LLqrgPs5ry0IKUlHdc7EmDaf9e
+	 GW42OCKMYebtMb6Kt1J8CuB/RgBp/3WQWsiSdeQ9nc6F/YdEFrp4LNeRIYJEAQdwem0Dm
+	 fai8Ti3INF7bKIv+juX3RPuu/Oxu34s3HsgTGqCvR+VKo9Ew0iFvrhaEVWX7HEDew7Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B0E401F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id B48421F00A11;
 	Fri, 11 Dec 2026 01:51:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796953884;
-	bh=kSEJ9bOq/Cg/gTfkeYlh/BaZgGO6Dqq+kuAsLVk96bc=;
+	bh=R/I45KJRmfJiVcO8b6pPL2yQhTtxf7MBeDId7+BAZqs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P0wBMBDGjX+gJEX7wbOFnFJ5K2vHkWeMV6mEYSC/nNF+zkIZrJKxciz/5e0x+QDvE
-	 4ZklmdDc7Hie3wEx2E4OUlZGVbR+8xv9YMxwYFdMJvD7QAqUSkyX21FKryzyJpXyXh
-	 GyJ7e11MkgZ/MI75AOWyAlPfgXL1gwV5IOl3mfC9JU7leJp8LEKase8yExhqKjfkT4
-	 D7mfvSdVf0mHEPYQR0dovLcUlqz8X/7TPnrecEK3Nnu57feUi9+2EolNH4avePwS5z
-	 kIClAc4C2vAG1iz6sHJZeTo2res0iwq8hosaQU6XN4Gu3kpnPFcoItMhKgnEfUxd4P
-	 pQeu/IM/bVauw==
+	b=DeybtelR5ebOgLBDJsOq72WIvZhybCMC8cniuW2cfe52y7FbT6Xcv3QSMaEIijffS
+	 8WABS2k46p9tsOYKkCwounkypDNaTgyjT6o+ag+4ecWqZ3+tmUSeYc8nsj4Oea2d+u
+	 JYSUZ7IsN4YVHHPJ5c02bxt4FwQscl+cmwo3O1b3xRVX9EOIN4iC7ocWVTeqAMwtu5
+	 NdF2a4QyyVSP0SQbAmLndQ9oqKaRWLiW9nFVJuaiaoWXNFNy76mT1+4kp5Q6l9C2D5
+	 5hF4kOKqXVtl8UCXrzpvwO4cQONIb5MSIkw+3SY/kh73lSOK362MQ58tB+UsBdqnS0
+	 1rlAYmHY04z7A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B0B2C5242D;
+	by lkml.kernel.org (Postfix) with ESMTP id DA7C352431;
 	Fri, 11 Dec 2026 01:51:20 +0000 (UTC)
 From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
-Date: Fri, 11 Dec 2026 02:51:16 +0100
-Subject: [PATCH RFC 5/7] bus: mhi: host: pci_generic: keep the flashless
- SDX55M out of runtime M3
+Date: Fri, 11 Dec 2026 02:51:17 +0100
+Subject: [PATCH RFC 6/7] arm64: dts: qcom: sm8250: enable GICv3
+ message-based interrupts
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-work-sdx55m-rfc-b4-v1-5-760486466777@dawidwrobel.com>
+Message-Id: <20261211-work-sdx55m-rfc-b4-v1-6-760486466777@dawidwrobel.com>
 References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
 In-Reply-To: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
 To: Manivannan Sadhasivam <mani@kernel.org>, 
@@ -111,13 +111,13 @@ Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
  linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3284; i=me@dawidwrobel.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1059; i=me@dawidwrobel.com;
  h=from:subject:message-id;
- bh=cNaIMalrZn2tdFf3HQ4eTXwRT14XuR7NS05sO4kK0Kw=;
- b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLh4tZfaydLvxRmDnpjc+abd8azhrLxSYdnvRuY9Ou3
- kLbusy5HaUsDGJcDLJiiix6aUF7rIJffn/34nc4zBxWJpAhDFycAjCRshxGhobAPz0av+NenutQ
- sFSTmOj9a+Orw/fd7ZczXjFPEn/zvo6R4WeZzXFDa0nB9cV7v9+1uM1fe+0ls4bAhszHpQ3qFzb
- NYwMA
+ bh=dDHsvSHvs8xj7IEuuAFqje/H4o9ewK5o5nUZcuTVBE0=;
+ b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLh4vx36p99G7z9hPbD6jWWsVLydz2MnjbyfveS2vxI
+ VEXV9fQjlIWBjEuBlkxRRa9tKA9VsEvv7978TscZg4rE8gQBi5OAZiIejIjw6n9/P8cJ5bnc+qt
+ q848WqFSFia+d+pez1s2KQdc48s+cjH8jzzjW7QzPlxUX3ozs+bOiW68JiqPxNX5c70+bz3yVOo
+ +LwA=
 X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
  fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
 X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
@@ -128,90 +128,33 @@ Content-Transfer-Encoding: 8bit
 
 From: Dawid Wróbel <me@dawidwrobel.com>
 
-In D3hot the flashless SDX55M does not signal a WAKE# edge; it asserts
-WAKE# only from D3cold. No DT host controller supports runtime D3cold
-yet, so runtime suspend can only put the modem in M3 and D3hot with the
-link up, and when an EFS sync happens during runtime M3, it is not
-delivered, and the modem dies with ERRFATAL.
+The SM8250 GIC supports message-based interrupts, and the downstream
+kernel delivers PCIe MSIs on this SoC through them, but the DT does not
+describe the MBI frame, so no PCIe controller can use the GIC as its
+MSI parent.
 
-Add a no_runtime_pm flag that turns runtime PM off for a profile while
-keeping M3 for system suspend, and set it for the flashless SDX55M
-profile only, not affecting other SDX55M.
+Describe the GIC's message-based interrupt frame (SPIs 864-895, with
+the {SET,CLR}SPI alias at 0x17a10000).
 
 Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
 ---
- drivers/bus/mhi/host/pci_generic.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ arch/arm64/boot/dts/qcom/sm8250.dtsi | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index 3ca79bc1f399..5931ca50d9df 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -47,6 +47,7 @@
-  * @sideband_wake: Devices using dedicated sideband GPIO for wakeup instead
-  *		   of inband wake support (such as sdx24)
-  * @no_m3: M3 not supported
-+ * @no_runtime_pm: never runtime suspend, but keep M3 for system suspend
-  * @reset_on_remove: Set true for devices that require SoC during driver removal
-  * @sahara_fw: Sahara firmware mapping
-  */
-@@ -64,6 +65,7 @@ struct mhi_pci_dev_info {
- 	unsigned int mru_default;
- 	bool sideband_wake;
- 	bool no_m3;
-+	bool no_runtime_pm;
- 	bool reset_on_remove;
- };
+diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/qcom/sm8250.dtsi
+index 992284e64d38..833cf1ed39eb 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
+@@ -6140,6 +6140,9 @@ intc: interrupt-controller@17a00000 {
+ 			reg = <0x0 0x17a00000 0x0 0x10000>,     /* GICD */
+ 			      <0x0 0x17a60000 0x0 0x100000>;    /* GICR * 8 */
+ 			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
++			msi-controller;
++			mbi-ranges = <864 32>;
++			mbi-alias = <0x0 0x17a10000>;
+ 		};
  
-@@ -575,6 +577,7 @@ static const struct mhi_pci_dev_info mhi_qcom_sdx55m_info = {
- 	.dma_data_width = 32,
- 	.mru_default = 32768,
- 	.sideband_wake = false,
-+	.no_runtime_pm = true,
- };
- 
- static const struct mhi_pci_dev_info mhi_qcom_sdx35_info = {
-@@ -1275,6 +1278,7 @@ struct mhi_pci_device {
- 	struct timer_list health_check_timer;
- 	unsigned long status;
- 	bool no_m3;
-+	bool no_runtime_pm;
- 	bool reset_on_remove;
- };
- 
-@@ -1605,6 +1609,7 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	mhi_cntrl->sahara_fw = info->sahara_fw;
- 
- 	mhi_pdev->no_m3 = info->no_m3;
-+	mhi_pdev->no_runtime_pm = info->no_runtime_pm;
- 
- 	if (!pdev->is_virtfn)
- 		mhi_pdev->reset_on_remove = info->reset_on_remove;
-@@ -1658,8 +1663,12 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (!pdev->is_virtfn)
- 		mod_timer(&mhi_pdev->health_check_timer, jiffies + HEALTH_CHECK_PERIOD);
- 
--	/* Allow runtime suspend only if both PME from D3Hot and M3 are supported */
--	if (pci_pme_capable(pdev, PCI_D3hot) && !(info->no_m3)) {
-+	/*
-+	 * Allow runtime suspend only if both PME from D3Hot and M3 are supported,
-+	 * and the profile does not opt out of it
-+	 */
-+	if (pci_pme_capable(pdev, PCI_D3hot) && !info->no_m3 &&
-+	    !info->no_runtime_pm) {
- 		pm_runtime_set_autosuspend_delay(&pdev->dev, 2000);
- 		pm_runtime_use_autosuspend(&pdev->dev);
- 		pm_runtime_mark_last_busy(&pdev->dev);
-@@ -1694,7 +1703,8 @@ static void mhi_pci_remove(struct pci_dev *pdev)
- 	}
- 
- 	/* balancing probe put_noidle */
--	if (pci_pme_capable(pdev, PCI_D3hot) && !mhi_pdev->no_m3)
-+	if (pci_pme_capable(pdev, PCI_D3hot) && !mhi_pdev->no_m3 &&
-+	    !mhi_pdev->no_runtime_pm)
- 		pm_runtime_get_noresume(&pdev->dev);
- 
- 	if (mhi_pdev->reset_on_remove)
+ 		watchdog@17c10000 {
 
 -- 
 2.56.1
