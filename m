@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797026542;
-	b=PSNOfKI9ZsOAi7+93mGlhT/ValZmWJrECFBZlPLuXhsutnhjsziHa9mLrnL5P1zowidP
-	 b4CADs3Lvl5Ey/jbp4/bZz/CBOLORck3y73fDhiZUBj+I+3kq6bnOdo0/5GLseMTdecwm
-	 trLg6HKYX0SmkDXEKI0oMUCvCUBkLivMJANyrQFhnsxRRo+Ot01FhjY7XYDSnqHFZfddE
-	 nYql9E0HiHm7wy49ICdRiHvPi2IbPW6QQk8iO8ynVcLlpEEE2sR+oeq22mzGORQfSAi5V
-	 YbJkdN6I+VRBIB51RaxoQPOFi9Tg2oxBhWORyh6zo7GO3qVt/+oNVijt8r69tJ6LcpA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026542;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AJDjArkj1z31Q0xBsF/2rTE39Vwo2u+f+L4S4dItjA8=;
-	b=pyEA/9Kk7o36qIFraAfs97qoq5W/iwnHZKjETr5yl19RFWpvCqCr3PGTRWAA6/AwjSTf
-	 mox6euJCOd8x1eXznHtY5oPF9AynvmehGw20ty5qc2wWIJXcjc2dzir5SWI832bqJgGLg
-	 HkMplcQXhVk5cmamMfBBSNedtP9DdyV0kxVWSF0XoLrPHPETu5MxD3KCNxSf0Miwo7PBs
-	 wYwzZyq6O7Vy0qP6VSVap/4JtfXYYGMca4Cba/iMVTQnbMfqM8UsVQFvUf5W4udZ9EavU
-	 FMiyJN8vq2pNYiTJb53oQSN+aDjLoV2H2noiSMR9RQS2kPJLt12mKBPw+X5u2iaBO4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b="gEro2H/f";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797027593;
+	b=5ByWJq4o8Go7M24FQ8zFAYL5ByIqSw6kDdf6osfF/rwXOGhmSS1quRlsskXaldHwaWsJ
+	 HpP8M9xp3jAmJubrjZ1TCJv5po5E0xSfalIHQmYJZfwu8YKcmY8QzLnkvdKtf0obBBklw
+	 sYol4KOYRtHV5vw6tSC/KAtuhqpxzzCJ41KWJesMMSsENcWE2VoLFcWzY3H1RB1aQFKrc
+	 t8CjYU8++TTz5yEErvRX93OeFY+mHBI/j95fR9mJEmNs7gPsUCc/140gmCKU0qMMoVZDi
+	 1JUTGcRNoffvcjkv/vLon5JUYU9NiUOElsEa2AhEifmOFxLxlWY3UM/xnlsDL158xnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+	b=LQSWIFPxTEBZ7HqDo5t6ZZPwOOX84UW/9EwaPLYfQTSilZlyt+JdTmxBZq2X2qd8uGFZ
+	 yuHZr/qk4SjzEiqwOvPoPPuG9p/TqVIpZGwvavaDN+p6aa11NgCkxNOfpSFrBexSo8XEc
+	 KWAqQXT3wvbB9TkP6yr9Ys/l3C0i/nHXJqNz78lyHU/h+AF50ZnMUH4yI7x9AIJ/acV9I
+	 fD5zo781JMU8PKAc//vusJo0IFGXAnsFMaO+KnyDc+dXKID7FFCaoGaEIVvLy1rgT5Mzk
+	 owEHKxpoLoyIk4sAmKbiRQmNsqVwFxP3xW8dJw5Phzv5D3cJuMcoJVf/gmTqjAe8xgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j9j+bgd3;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8215C606A31A;
-	Fri, 11 Dec 2026 22:02:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8215C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBBF606A31A
+	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 22:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBBF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=gEro2H/f
-ARC-Seal: i=1; a=rsa-sha256; t=1797026522; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=Gi/+p0w4YgP0c+RUMgKgLaJjPJlq2t6iHYEjj7jIIovvqYpVmw37ugnBxxDDum0nZUJsMu4G/jRD4ZW1m9cbm+Zd6lMAQC3eVgURxwE+fqFjPT8EX29pAHsNzJrtoXHMqIxrtCDOhUAxRMfy2HQYT2sTn4zZrUFz2anTmBwInnQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797026522; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=AJDjArkj1z31Q0xBsF/2rTE39Vwo2u+f+L4S4dItjA8=; 
-	b=QQ7EOYyNAiNfaNbpoGrqdd1QbykVBZR0AAnDF6jfLHXxOLtCHB8ie81foO4YLp3GexnWzCOtQYG6A3oHLGMkYxmSghMzhltqgfOAzGAJrX63lEH0Z6xtBCpilldpfJqarEyTvEvgvmWCR4RB01rBIuDeYe7vPaa9LAvJtS2YyZo=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=gEro2H/fUv6gfNCqetszqTicATeTJtVYwGIsQTz2xiVvPFmYJUWPC8D+EAlnWrtHlUBLAbDkXoimkjAJc4dGUZy0LyiUQOZWUnCQG83E4PlJYhaVZQQQREXUBsHAC2synV08ZlbLsEtQVg1fyNHZyTwcjaybqUH9LUA7ImUzh1M=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=AJDjArkj1z31Q0xBsF/2rTE39Vwo2u+f+L4S4dItjA8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797026518010657.0078253553837;
-	Fri, 11 Dec 2026 23:01:58 +0100 (CET)
-Date: Sat, 12 Dec 2026 00:01:56 +0200
-From: Igor Velkov <iav@iav.lv>
-To: sashiko-reviews@lists.linux.dev
-Cc: Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Andrew Murray <amurray@thegoodpenguin.co.uk>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, iav@iav.lv
-Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
-Message-ID: <20261211-re-sashiko-meson-pm-v2@iav.lv>
-In-Reply-To: <sashiko-outbox-264487@kernel.org>
-References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv> <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv> <sashiko-outbox-264487@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j9j+bgd3
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e052d513b9so1049473b3a.2
+        for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 14:19:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797027593; x=1797632393; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+        b=j9j+bgd3QO13jFh0l7fOf0d22Wu7a0nLydy8AuEIsRVAQVUHhbMt79H314iS0s7Kwf
+         pmXxpuWFXMkK0UNbcI93gu2tU6Vj7pzma1UGiZBw1r250LTw9z7XY4Vg29ze7TBrwcTc
+         UBWXNVZsJaHrqcsvYR8kR0j3eQ3AFDy252kuJaN/sqzD819J7t9nVwntpzOKCY8LWHtW
+         ygKoLG4rwLycEStTa1ZpX6yG0x4wKrUeKZsBASQIAvxJb6ami4TRMtn0SBBNQC9rwrJb
+         TuiiSmmqsY3QFAaZFqDFiVQ7Gj3+TaSbrZVJICmMz1rlPFXC6LSW3P38HNhml0bK2RyK
+         zLFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797027593; x=1797632393;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+        b=nYKmTy6XuZsU+t623iOaHerwiA1yqEZKKBCFjoIWda8JXKGOlqz0wIwp9euUvKAJ7o
+         bimTPy/p7U1hxXwVq2rOTZe4W4ECFtl1ZY5ZgOm//QZNatoJyHXFOLiA+8xmqHMzyYRV
+         L8U+fQ+qPrzHFCXsLwT8G1p69/ZoCG+1KFgurnyg9wx3KdiX/7TzQhnACauWfO7EjZW6
+         Jl67O1FSLXAJ1uRDmoBsm6BOgIHZ2J5bXbIlRyVDmWaFAPRKjEzE6kLnlpwlzHTJ4Ml9
+         CrYF8EGwbBLky8ww6ywvaGvl4JJRpzOQqxTVcNEgMYix+KHmPwa8+Rtuvc3Lnq3vp2fK
+         YCjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFVKGwR27Mfzxp71bjukZK+2PJR1eJEFdJoBqB4PUW8gVuf/1k5P6G8jMAN7Esdc+Yjx6VNe9PgBFY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uET1h/g4qzH9JNxWqxo5z8uAR3Rzo0OFItcAKsjzTLGFlSSsSzi
+	6BvOdDbIX45UXAok8py6q8eRcq09o7w9Wsnj4sHTB83W3pgI+BrLAZwrrfvUOE7mwUn5ZpdzRH3
+	9wCPHoxJ0K5evCebxEN9BaDmUYQ6g2avURA==
+X-Received: from pfbhh12.prod.google.com ([2002:a05:6a00:868c:b0:8e0:d2ac:6ed6])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:4307:b0:8e1:8f12:314f with SMTP id d2e1a72fcca58-8e7c69f5c43mr3943155b3a.19.1797027592518;
+ Fri, 11 Dec 2026 14:19:52 -0800 (PST)
+Date: Fri, 11 Dec 2026 22:19:51 +0000
+In-Reply-To: <20261209064657.2127-1-lirongqing@baidu.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,17 +78,40 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261209064657.2127-1-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211221951.435834-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v4] PCI/ACPI: Initialize the handle in acpi_get_rc_resources()
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Li RongQing <lirongqing@baidu.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, linux-acpi@vger.kernel.org, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-Thanks. The broken_l1ss_resume, freeze_noirq with force and the
-readback after the bit 12 pulse are real; fixed in v3, which will also
-use dev->pm_domain.
+On Wed, 9 Dec 2026 14:46:57 +0800, Li RongQing wrote:
+> Initialize handle to NULL so a missing match is rejected by
+> acpi_get_data_full() and cleanly turns into -ENODEV.
+>
+> Found by inspection; a zero handle is rejected by acpi_get_data_full(),
+> so builds with CONFIG_INIT_STACK_ALL_ZERO never hit this.  With the
+> default CONFIG_INIT_STACK_NONE the slot keeps its old value, and with
+> CONFIG_INIT_STACK_ALL_PATTERN the oops is deterministic on affected
+> machines.
+>
+> Fixes: 169de969c018 ("PCI/ACPI: Provide acpi_get_rc_resources() for ARM64 platform")
 
-The shared PHY reset on resume is real for a dual-port AXG (S400). I
-have no AXG board; I'll look at keeping that reset out of the resume
-path.
+Hi RongQing,
 
-The double deinit after a failed resume is in dw_pcie_host_deinit(),
-common to DWC drivers; not addressed in this series.
+Nice catch.  I walked through acpi_ns_walk_namespace() and
+acpi_get_data_full() to double-check both sides: acpi_get_devices()
+leaves *return_value untouched when no matching _HID/_UID is found, and
+acpi_fetch_acpi_dev(NULL) returns NULL right away on AE_BAD_PARAMETER
+before acpi_ns_validate_handle(), so all callers cleanly see -ENODEV
+without any reference imbalance.
+
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+
+Best regards,
+Priyank
