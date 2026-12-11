@@ -1,111 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994213;
-	b=yZeiWvDJUGCoU9q+63sf662Y32mwlgEP7bk5q4wsCaEQoklhcSJTADLAuz/jc+z3laO0
-	 fLmXD/lxZ7wzrmdN7fmwMSiGBiOjWRoOUI913U9kJF/ymbFCAxb9zP3vHQmrwffyRRbrc
-	 G2sDsBQJgwStiX1px0ENxHU560V4TmmF0KgeThbKZHFIZUZ1F45ngHUdcXFSTrRro5k9/
-	 C5adlCIwUw2vRhVmqbq/lH7giwhbFBMsUwTj180NbSmmQXc3q0aD0F4LbATdBlN1YAdSl
-	 80gyfCrIIovId5gvEzSFJu7wXbUo1klYutzz8mt3Iboij6ajw7V9Dn0XLcOl2Opa41g==
+	t=1796994849;
+	b=kAjsuN7b3R6tOV5xQ084d1D+OUsnzttkMrBN9e92h6FR5j8V4omfge8PxvqTxiHQxNii
+	 2PDfXUGiyCcFO5XmxeoUAU4IxZe3vWreuoGTv3OPOAMX8S+0SZX/+XtNf7ZqhNXd9tAzj
+	 L/aMRx6DdaiQW/BIr7aA4rwL1bpgFwOXetS3VKFxRyfc5MJdMspGlbeQXagxfERuz4Xzf
+	 q0wTAxfsY9V5LWji9qW9VNYmaZghpxsmfbo+5JYZ3BITPq7+/sqSRAO5nrAExS8iWXNJJ
+	 uB8osR8b1eBOpY4ZBMt9E+8IXTAYlh1L6WG5LCgUgtYwTplF+OU5iiMTbMgcrHNuR4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994213;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=qxWLCDUbo2MMfWuK2SIi+vzl/q32EnqCUK391jiA+84=;
-	b=pTwxrqSd22G5zd7JwGmP+sW5TLjvWt5xZ25HMVmBNPC0XbqCdST/9H6bQMHVq4c3+FRx
-	 gJx0G+zuxSIjeh42fPipZ8ZX462JFJ6sxTwF/H7HqfSm9J8Oiuyb5ZGRu2xr2ZNNZGJ20
-	 fu2IFiQ7LvixTqozRnqCd8tjYYqxOOx8Rg2xJoemmN+yfkgaUKX9FKEaIxCcwgV+sAZwO
-	 KP0fVPO/5U1HGb4hz4lbUCgQlMwv4Y+yZCOeeq7+jMCJpzf0OLbRuU0qjS5TQ5P6E2tkH
-	 94nGo2wMw9x7qmS1AZXo+C82SSzbfRJ6bLBtXAC6oYAd6sQGcA+A8HCD1NfSnB9XkKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994849;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dcAMMDrmFXP4w8qYh44UnV+K9o42nmGuJSETmSgHs/w=;
+	b=3tHcSsTJSnl9SZOQSdrnlqCgcwZOAgsVro2ndTJTsAyxKoLwQVSSLd6lKEwtdP9FZ/g/
+	 KHMnDSFIxb+Ub3IcuEFIejhUPdRENfUobtd1n6PrTF6LFUsdQG7YADSiKo6NSPaE/mXC+
+	 lSmXgKZ2cIzbKdRF+P/Hqh6186VSF/P6gug1VJ1kO6QRtLhLrc3StWQEmnDURoB7iGDEE
+	 9yGpzJ14ZqL02ruBnKZl1IXHeAJkXthjy+CXnKLI/O0Gq2Ahb/yopMRJIht/DLaOALj6e
+	 iaSPPQ9GpKbu9ZIK0dllcgFn0zgMTwP5YuNhYUiuzskRhWMfLjMgE908R2npNLlKJTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AFaAo0oT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TwiHSZUa;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHtgjieu;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95931606A31A
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 13:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95931606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8599D606A31D;
+	Fri, 11 Dec 2026 13:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8599D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AFaAo0oT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TwiHSZUa
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p8kR1473757
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 13:03:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qxWLCDUbo2MMfWuK2SIi+vzl/q32EnqCUK391jiA+84=; b=AFaAo0oTFDaOgn1e
-	dLe+tC1pGyMH1jAkLvHY9yrs0xfoMf1plfZKDpcfz7Ne8jnkarFx7t7q8yEd7be7
-	IeTa86NtaIPNHEkujkQrNNQdRABOKN7/IroCezT9DHzxTEgHBv1DRJUSMy+0o9Tk
-	KLPQqBTUS0xteCdycos9Yswq7GmubK30+bsVNUL0Dz+PxKBiSu7jimqlV8hMfZHY
-	vdy2RYKlVwCh87oRr+Z3KG4+dMmEoUALZzyEqpGUhaUjRub5qEDCTy+JozGRollg
-	T20kjODih7xiRqF9ERq7uBcVkcUbRuqCtxCvZm/WwQUedkUlCaudfK50gcsKeK5X
-	xDq8QA==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbtf1b64-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 13:03:31 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc450e6e1aso20255137.2
-        for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 05:03:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHtgjieu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796994211; x=1797599011; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qxWLCDUbo2MMfWuK2SIi+vzl/q32EnqCUK391jiA+84=;
-        b=TwiHSZUa8wjJCQq1cVQtm3f01dUOn8EEg7g2i+8S/DA11EV1uPDiHHSIGu+yo0ofgo
-         qAcT+hpbDcq9eB8TMXwsD6cms+QDpW538MfQ0opMzWfgBFmHZPBXqXAk+fHCQD3c/RCk
-         yGCzuNLpjD6BveAk3p2nN/0ggsF8Z/HmiNd9mJ6jzp4kl56g2JmGH7d0bLvfuUJEG1YA
-         b/e8fXs3JksX3tfL5Kli18Ko1Qj6pTgjewmQptvscSAE4g3Vz2WNPtZhS0KVaAPtAprw
-         1TbtKyuGe1FnHFZtxxXRcHMG5cTlprdh3PxeF9enUO7ImsGWcWYu1ILbM5i25k21UG4t
-         rZJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994211; x=1797599011;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qxWLCDUbo2MMfWuK2SIi+vzl/q32EnqCUK391jiA+84=;
-        b=Z5kzTeoJ4EVnGI1b6z/VMXNxRbGZlEM6MnPuKAdPQsBSsEvOiBCsgRYR2r3gVl70Ty
-         ZR9l6Y0QUTPlXLDopnqxDUFlKKWhXjybLU9DKfWx2deyuju6FFQ+Vv41iN5DwkzQAYdZ
-         rBh6P06dFAWDLBehl7JYl9yE4telklfTEIXqkZHaH0KI1ZpToZOAlEtrWFIpp0wOf2+z
-         8eHPc3FW5bV5yGrjXoQD55P3f8We4+tvtXCvvFPRM80q/5DuPe6kMJxccAVpEWyyg4B2
-         gIGdLpXKhEhQ4XPq/MU8pbtwX77CkIdCtnIv1uYOr13TUri+JcffFFuVd7f0oRpD2PxO
-         1yng==
-X-Forwarded-Encrypted: i=1; AL+hErE3QOkNtwqe/22ZolgqfngN884h6oJWIDwnJxYh4LZTiDSELTvWIhYehGbqXLjsEQheptdu9RasWik=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHry7PZyAkSRN99KQmT0J25KhTX0yRToZENGgdH3SLE7l3ZOxT0
-	n41tMgiRgcuTsUn9gbNdlDNVD2IRRFezZP9wmjidvvhS6XM1h46cSe4wzrOMxus9TG7lUpMPwvf
-	d6Z2IdUtkhgI2n7gwky+hwQ5IcoPAbMEZjAuMXmD18Z4Pe3fxmpYFDC7+JTNhwuE=
-X-Gm-Gg: AZFdTZc6aInwibZFAQhwJOmGziKErPpzuk2gdwAncOCMcPZvs39wH2DOXi9AVxY1AIf
-	f/XrNgKrLNeVNL7DWt8Glo7M+T+r2qYiG2BKoxZQX44MZPfZsh2LJoK4ec+EHZBOX5vUY8BX0p2
-	E9tXX0q3BHFF4OPxD8UIBKxJp881+xc2Fje4D9dn4UheSp3ItiTY2ouTLV1CXwrLmMMvJUrmfD/
-	mLJN7FfpvLCxVIZaPjHHq1qx6YnFtoErQ/gUA58OGubjaxjSLR1WJEF8WK5X5wqvxeSKexRnwTD
-	hhXc1epO8fDnfMjAuv4ZL6JW6ojIppWP7WaQ+0v3LH+saR9bUQf33PcH4Ea/TRlPKIBpDMetkow
-	YPfbvituKkO789PS9ePd2Ii1VKqnnvgHOBEo0ouGxuUa451hnGb1EpH3W/ickY0cghS3rvWw=
-X-Received: by 2002:a05:6102:6417:b0:7db:3a85:7ce0 with SMTP id ada2fe7eead31-7db7345caa1mr1229695137.3.1796994210687;
-        Fri, 11 Dec 2026 05:03:30 -0800 (PST)
-X-Received: by 2002:a05:6102:6417:b0:7db:3a85:7ce0 with SMTP id ada2fe7eead31-7db7345caa1mr1229600137.3.1796994209890;
-        Fri, 11 Dec 2026 05:03:29 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c160a381d9sm677849a12.24.2026.12.11.05.03.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 05:03:28 -0800 (PST)
-Message-ID: <30ade22d-d642-4235-921e-5a83c221f765@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 14:03:24 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796994849; x=1828530849;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dcAMMDrmFXP4w8qYh44UnV+K9o42nmGuJSETmSgHs/w=;
+  b=CHtgjieu8UFFxGcHjPEPzQwH0fwCjgp1MdK/bshLECZ3yFj+/F6VwA69
+   fyza643oPxghroNDpPKBuizRO7LkJ7GfCqZfQjFXl8ivr6JTNPIKZSduV
+   pfhFt1gsMCZJRFciShyXEDDjrR/HwuPqpoNUK/Kq0mvVoKa8oCd8d6f4v
+   C7R+FdEaMuscpf6WoXyzWTOeMf5RMnGuEX4KJcCszYSmbn2ZE4V6DXPB2
+   +JVga3NVMFO44tzKLVC46CualvPZnrwWYUvly/q6ZJbWR/fs7CapCRIv7
+   vk1KbPxn5wGPkvK4jt+lJgcbopnkAxjjSfIPKbXreVBm6CE2tzhtOVvuO
+   g==;
+X-CSE-ConnectionGUID: lbLsq86FQsSP3IkLHrvEfg==
+X-CSE-MsgGUID: gX/4DYOtTyy78aMsXE0APQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6030632"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6030632"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 05:13:57 -0800
+X-CSE-ConnectionGUID: nfvkCNEjQ2y1JcxU9g8scA==
+X-CSE-MsgGUID: llf5RWzwTLWdCR5Ly97M0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16270233"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa006.fm.intel.com with ESMTP; 11 Dec 2026 05:13:53 -0800
+Date: Fri, 11 Dec 2026 21:01:41 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Tian, Kevin" <kevin.tian@intel.com>
+Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Yao, Jiewen" <jiewen.yao@intel.com>,
+	"Reshetova, Elena" <elena.reshetova@intel.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"seanjc@google.com" <seanjc@google.com>,
+	"Xu, Yilun" <yilun.xu@intel.com>,
+	"pbonzini@redhat.com" <pbonzini@redhat.com>,
+	"jgg@nvidia.com" <jgg@nvidia.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+	"Fang, Peter" <peter.fang@intel.com>,
+	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+	"Gao, Chao" <chao.gao@intel.com>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"x86@kernel.org" <x86@kernel.org>
+Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
+ guest-host talk
+Message-ID: <axv0NUofjLHxR8Bj@yilunxu-OptiPlex-7050>
+References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
+ <9bcbfbf77489cfc06976decf7abf8d12f592ae57.camel@intel.com>
+ <CO1PR11MB4835CF246F3958A6B5AE7A1E8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -115,109 +97,134 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 7/9] phy: qcom: combo: Keep the PHY GDSC ON during host
- bus suspend
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-        Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-pci@vger.kernel.org, Prashanth K <prashanth.k@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>
-References: <20261208-usb-pcie-gdsc-suspend-v2-0-9d9ef2e48434@oss.qualcomm.com>
- <20261208-usb-pcie-gdsc-suspend-v2-7-9d9ef2e48434@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261208-usb-pcie-gdsc-suspend-v2-7-9d9ef2e48434@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX5oTo3Bmne6WW
- JhS671MJifZWTankbaXo8bjyEw2bYLifaYTKmDyb8BRQ2Dcyxg/1KQHIziEVnzjJHI2GiKMFntt
- yYj/nvMkMARdgqcuIP8282Npd7U6sLU=
-X-Proofpoint-ORIG-GUID: cmYyxA6mTnzc_eTPGZrppr05pe3Jr-0A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfXyVHPL/+OCh34
- D/OkCjLorgmdVb7W6uk9doXooQmihzNkd4f+clpuGCHzh+6YeCcQ1yJZB6frlpSlGZ/bW0FZRAC
- 6SVhx8JHQpiahBGY7sxQPRPJFV952G9S6llLUVYe18ZVinmsGCRTq4F2XViddg3O7pPuupGv0H6
- NTKM7t03SXM81b3L4b9HYOfh9JE5Bz4w+JBDrRODA7absD/Nt8yKBlfWRw7OFsL7/hxL6LMMit4
- R2QkH7TAy/5aiBUczmAE0TpyDDCL86Kv4iWzkjEYqZrOwBJPAge5VNBgcU1+KCtGMhgW++W1Loo
- EEMN76oktR9WBGQkg7xU7VWRIVxC70PgdrnOmhEBIubibImZQwkqaKpQrUjfn0lXqb2HmvhV23Q
- UGNZQrI0r9iOYGrfOmgK6H4XOcYDv4PbERdqHY9O4FGGeFsaxMS2Aue7iHy5v+SyYuFPff/yCDW
- eT29/b4xWwGQVOh2+zg==
-X-Proofpoint-GUID: cmYyxA6mTnzc_eTPGZrppr05pe3Jr-0A
-X-Authority-Analysis: v=2.4 cv=AOscPQt4 c=1 sm=1 tr=0 ts=6b1bf4a3 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=9W9U_xOxHLDOchfZAFIA:9 a=QEXdDO2ut3YA:10
- a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 malwarescore=0 adultscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110051
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CO1PR11MB4835CF246F3958A6B5AE7A1E8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
 
-On 12/8/26 4:45 AM, Jagadeesh Kona wrote:
-> From: Prashanth K <prashanth.k@oss.qualcomm.com>
+On Fri, Dec 11, 2026 at 02:33:33AM +0000, Tian, Kevin wrote:
+> > From: Edgecombe, Rick P <rick.p.edgecombe@intel.com>
+> > Sent: Thursday, December 10, 2026 1:46 AM
+> > 
+> > On Fri, 2026-12-04 at 15:32 +0800, Xu Yilun wrote:
+> > > Hi all,
+> > >
+> > > This is to discuss the use of MMIO-based protocols for generic guest-host
+> > > communication, e.g., getting a TSM report, delivering TDISP requests...
+> > >
+> > > Note this is not formal proposals that have been agreed internally, just
+> > > to start the conversation and gather feedback.
+> > 
+> > We briefly discussed this thread at PUCK. I suggested that we investigated
+> > this
+> > and I was surprised but didn't see an advantage. Sean said he was "resigned".
+> > So
+> > I think we can close this if we all agree on this thread.
+> > 
+> > But one lingering doubt I have is, should we expect the SNP exits to be like we
+> > expect? If there is going to be some SNP userspace exit already we can share,
+> > changing to MMIO may be worse. And given that it is mostly GPA based
+> > already
+> > there is not much left to tweak. But I wonder if we could get some idea from
+> > the
+> > SNP folks what they expect.
+> > 
+> > What do you all think?
 > 
-> Keep the PHY GDSC ON while the PHY is runtime suspended in host mode,
-> so that PHY can resume without losing PHY state.  Allow it to turn off
-> when init_count is zero, or when set_hwmode_dev() isn't supported.
-> This allows PHY to consume lesser power when nothing is connected.
+> [1] says SNP defines two exit reasons in current implementation:
 > 
-> Signed-off-by: Prashanth K <prashanth.k@oss.qualcomm.com>
-> Reviewed-by: Ulf Hansson <ulfh@kernel.org>
-> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-> ---
->  drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
+> "
+> 1) TDI operation: the host executes on the guest behalf:
+> - TDI bind/unbind to/from the SNP VM in the PSP;
+> - TDI start/stop which translates to TDISP interface start/stop.
 > 
-> diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-> index c560accce5ed637594c25e82b52b5541bd68a542..cdba749c0649aff7ba19782dd359eb0b646632b6 100644
-> --- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-> +++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-> @@ -16,6 +16,7 @@
->  #include <linux/of_graph.h>
->  #include <linux/phy/phy.h>
->  #include <linux/platform_device.h>
-> +#include <linux/pm_domain.h>
->  #include <linux/regulator/consumer.h>
->  #include <linux/reset.h>
->  #include <linux/slab.h>
-> @@ -2592,6 +2593,9 @@ struct qmp_phy_cfg {
->  	unsigned int pcs_usb_offset;
->  
->  	bool invert_cc_polarity;
-> +
-> +	/* true, if GDSC must stay enabled while this PHY is in use across suspend */
-> +	bool toggle_gdsc;
->  };
->  
->  struct qmp_combo {
-> @@ -3432,6 +3436,7 @@ static const struct qmp_phy_cfg glymur_usb3dpphy_cfg = {
->  	.num_resets		= ARRAY_SIZE(msm8996_usb3phy_reset_l),
->  	.vreg_list		= qmp_phy_vreg_refgen,
->  	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_refgen),
-> +	.toggle_gdsc		= true,
->  };
+> 2) TIO guest request for an encrypted communication channel between
+> the SNP VM and the PSP, it follows the existing Extended Guest Request
+> pattern to read device evidence:
+> - get TDI status;
+> - validate MMIO ranges (a variant of the PVALIDATE instruction for
+>   MMIO RMPs);
+> - configure sDTE (a secure IOMMU descriptor).
+> "
+> 
+> I'm not sure why the two have to been separated. 1) has exact same match
+> to TDX as it's all about the tdisp state machine. some of 2) e.g. get TDI status
+> is general too.
+> 
+> Not sure whether any specific trick in 2) prevents it from sharing with TDX
+> (plus some vendor extended ops)
+> 
+> [1] https://lore.kernel.org/all/20260916115159.1938195-15-aik@amd.com/
 
-I believe this probably covers all PHYs supported by this driver?
+Previously there are already SVM_VMGEXIT_GUEST_REQUEST &
+SVM_VMGEXIT_EXT_GUEST_REQUEST, but most of the commands of these kinds
+are directly passed to firmware driver, no generic GUEST_REQUEST KVM
+exit ABI.
 
-Konrad
+Only the tsm report request (SNP_MSG_REPORT_REQ) has a dedicated exit
+ABI:
+
+  /* KVM_EXIT_SNP_REQ_CERTS */
+  struct kvm_exit_snp_req_certs {
+	__u64 gpa;
+	__u64 npages;
+	__u64 ret;
+  };
+
+[2] shows SNP TIO is trying to add a new ABI to shuttle vmgexit to
+userspace. Note this is not on recent public mail list yet, may not be
+the finally intent.
+
+TIO_OP_BIND/UNBIND/RUN/STOP implements the TDISP state transition,
+TIO_REQ_XXX_/CERTS/MEAS/REPORT implements the evidence collection.
+These are the common needs for Trusted I/O.
+
+TDISP state transition ABIs have no shared data pages to exchange.
+Evidence collection has data pages.
+
+I think if we want a unified passthrough mechanism same as MMIO, we
+should not have so many exit reasons/op_code/types/flags. We should
+embed all these bifurcations in data pages.
+
+
+struct kvm_user_vmgexit {
+#define KVM_USER_VMGEXIT_TIO_REQ	4
+#define KVM_USER_VMGEXIT_TIO_OP	5
+	__u32 type; /* KVM_USER_VMGEXIT_* type */
+	union {
+		struct {
+			__u32 guest_rid;	/* in */
+			__u16 ret;		/* out */
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_STATE	BIT(0)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_CERTS	BIT(1)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_MEAS	BIT(2)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_REPORT	BIT(3)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_VALIDATE	BIT(4)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_CONFIG	BIT(5)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_SDTE_VALIDATE	BIT(6)
+			__u8  flags;		/* in */
+			__u8  tdi_status;	/* out */
+			__u64 data_gpa;		/* in */
+			__u64 data_npages;	/* in/out */
+			__u64 req_spa;		/* in */
+			__u64 rsp_spa;		/* in */
+			__u64 gpa;		/* MMIO or vTOM */
+			__s32 fw_err;		/* out */
+		} tio_req;
+
+#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_BIND	0
+#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_UNBIND	1
+#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_RUN	2
+#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_STOP	3
+		struct {
+			__u32 guest_rid;	/* in */
+			__u8 op;		/* in: SEV_TIO_OP_ */
+			__u8 reserved[3];
+			__s32 fw_err;		/* out */
+			__s32 reserved2;
+			__u64 fw_tdi_id;	/* out */
+		} tio_op;
+	};
+} __packed;
+
+[2] https://github.com/AMDESE/linux-kvm/commit/07fb82367304fdfa438171aa18fc33bcc1d04d1b
+
