@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962820;
-	b=iFGKKHywKOkIlR4TCfTWnjMvifue/V11kAby10FttbE+ThLq8BTvrbzJPZFQV8L/Frww
-	 YDuZ5R9nQwBiZjyvrKEysMS2O0mYPuxhYxwLesyjunLJeX/gg0rEX11sFOM7mMGjW8QLB
-	 tyzhT4JvXyNf1w75zUh49nfN0Lgn/WSc2JTQDiKJNpf3/6334c7QabpX8DeDq475eRzrD
-	 miKyuvIUOsm9SVE9E96uEF7W9SWUNvdYgXp1juKfMse1flp6mo9YRb1hieim4+9SiTv5u
-	 HR7aViYzWaFXdp9QxxwZ7FFLvObI4lgWUHsV3Jxv0hSRN3djjL0SnydeJTTiXsr3BRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962820;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=gwxH3AfneTSwa+hNXkzrXnxqoPYRy3OZh8BxO5cnyJM=;
-	b=dd5AUtgnxffmlLUHcT48Hhsf7raNq2etbMpVFUXsVQcR5k9+QC8HTPetGfUgdQy8FBSl
-	 dNLkm1+VZlTmZkAR0kneo03dnvXz7GDe4vWZmUxOeqODo1MSQ8T3Em0rfXcpbMuM9jIE5
-	 W9oNPx3/e6FBnmYmNwOfoI/PGbQbTBnQlICybTprmRz/cuW0lcQrm1t1GLTVBqgEpUdb+
-	 c+k0Go5qk8XeCJZILh/wAViGZnQE/WlVgnR8vNyAsmdj6rIM+Zzb5xMQ4p8K3D/oYLSYF
-	 L+l/kF0hBy3LaJpjpy8tsddeB0rTWaqAyhm9jHkm18RQNXveUSRCNNBbLxYNpyswe/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsvFJNWR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796963413;
+	b=D/XEKCed+3oFL+Fy1aSyrMIJ75F4knZcMwFMXirKjsxC6o+4AXlh/CGBIg0JG4+RMUwY
+	 KL3AR0lhb+MYc+wuMqC/s3rjlZp5KnItuTCthYicaZn/GRB3qTY/vkQZ8a6TUS6wffsHb
+	 Xzf6Hn1BYZ5wPIaDiVunl9CTWjS4wQZu9Vq1mwPy8HIphzHcRZPHdVW71ivpLP/KO/Ej1
+	 zRyHNGz43CilZDxGUux90NjjYldaAN3N1EzB/G041SHmPWEkoQ/zah34Xroi1hQuj/+vg
+	 4hrCNDIWSq3s6O9mnqIO3SvmTawUGCY7gsLACyS9kd/C8tWH/kHwvh4HooFVRugR4Pw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796963413;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Y1bdwSjS+UwacwOiYz7ZdnGhN7m90r5nDLkWy9Eci48=;
+	b=Sy2sTIRLOr8gvJtGlVgQMno+Umga9psbKY+/isYM5xcF9hicq6XqWWWsRttF4nL+qrif
+	 cqpGwF4XgG8RUVHhpDbGfmiImTiGs8xJ2mwOrfwyKQL1mLuZW4EKRq2peCfUCywH39rGp
+	 Bt5hLzypREIbOdhsO0odOGScCM5qhSx6eUhjMZb4xi6y64mJKyEHz91ZdZAH7v1w1eDws
+	 HWItbY3/sDOiE09h9HVd8iDzIFwgmrQZa2zxbPvzGUSLPhr0Z4g/M3BjYvZ2eGZKVvLKv
+	 o8XO8+cmUjgAPydb2/kMS6pTdMK6gVKJQbY2r+910xtq9riJAbxCcG4xLS3eE2q4rUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=GVazz3fk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B86606A32F;
-	Fri, 11 Dec 2026 04:20:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E25606A327;
+	Fri, 11 Dec 2026 04:30:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E25606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsvFJNWR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02D71F00A11;
-	Fri, 11 Dec 2026 04:20:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962819;
-	bh=gwxH3AfneTSwa+hNXkzrXnxqoPYRy3OZh8BxO5cnyJM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IsvFJNWR13j1CpoxDnNFH4yIrvzLNvByD6HUZ51oAJ5OlFqgV4neyUnkSy5qaRCtY
-	 e6qW6z5zSgOlElbbeKUPq6azGSZzFp9pk8S8fuyF2PDEWNIas29fKCHJl0xCzen7nA
-	 oP9MwJhanQWD+S+MT6aPnsh7tLNtWzjATr9Yhqi7TOgepZNrTHUsL5fGLjUoKDC8eJ
-	 9NbvNp3ETzLBZlir8ncLLA7iv35KHuLXY8VyCbq2MAeD/43Wqr8DmFa2Bxw0QwgBiG
-	 BpoVvlxgmmHxeJRAEi8zQCQSl1hOQfMsXgTYg7EN712pBjVs2DEv7XTx7yT1uMJLAD
-	 klphE6dyfHGdg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A493803221;
-	Fri, 11 Dec 2026 04:20:19 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=GVazz3fk
+ARC-Seal: i=1; a=rsa-sha256; t=1796963375; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=WFrnUhjDGygQt8Jim4PbwWkEO/2me39+EBIBRpk7gGpS/Sswn8DgANkZZ9nRkA8OKTpCvrfAeu41yOJzgvQico3HFbc/Cwy0C0Y5omAkolX0ANZJTFI2VPBwDMER1k6vU1RPqO0Gnbny6YoFOhEcyW0EfH0tSchoBrtvSVyDfpU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796963375; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Y1bdwSjS+UwacwOiYz7ZdnGhN7m90r5nDLkWy9Eci48=; 
+	b=MC31jatjFbvnuSG8IQEZkunLzNpod/3z77evX4mLLVCDIQ7AxDt9oe1lOE4tWijdIdvMaoQdDztSZSsh4xGurFyNIA4I7W1nuS3jXo+H6u6W0qMj+EUECDioDMr7zI3wvqUT1efTHCvnThS2SmjzPdGRndshlzEDGOPyCiLAXNI=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=GVazz3fkMm/xHn2Z8duY54hGg1/giAykU4Iw/UrpkVOW6FtquLX4PzON3E8VMD/zKS3nWTeWRkW199bDiLoa3tKMWrrvQepqvS/EPJf1CDHSglNpkh6JL9AT9ae3UTRZZjgOfD6VrSXkGy07s19UrLzo97Y3c25sSctwu7LkeUg=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=Y1bdwSjS+UwacwOiYz7ZdnGhN7m90r5nDLkWy9Eci48=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 17969633725641017.2844883964166;
+	Fri, 11 Dec 2026 05:29:32 +0100 (CET)
+Date: Fri, 11 Dec 2026 06:29:30 +0200
+From: Igor Velkov <iav@iav.lv>
+To: sashiko-reviews@lists.linux.dev
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, Manivannan Sadhasivam <mani@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Brian Norris <briannorris@chromium.org>, Anand Moon <linux.amoon@gmail.com>, linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, iav@iav.lv
+Subject: Re: [PATCH v2] PCI: rockchip-host: Fix hibernation with endpoints in D0
+Message-ID: <20261211-re-sashiko-rockchip-hib-v2@iav.lv>
+In-Reply-To: <sashiko-outbox-262559@kernel.org>
+References: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv> <sashiko-outbox-262559@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -53,50 +64,19 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
- on resume
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179696281815.4064330.8910500770022750571.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 04:20:18 +0000
-References: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, bhelgaas@google.com,
- kwilczynski@kernel.org, phasta@kernel.org, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org
 
-Hello:
+1 (other rails on restore): restore leaves vpcie12v/3v3/1v8 alone, as
+resume always did in v1 and in mainline. Cycling them is what Anand's
+diff did on suspend; on Kobol Helios64 that failed 2 of 2 resumes with a
+gen1 training timeout, as the JMB585 got power back while PERST# was
+still asserted. Not changed here.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+2 (unbound endpoint in D0): mainline sends PME_Turn_Off unconditionally
+and fails the same way. Making the L2 timeout non-fatal is a separate
+change.
 
-On Tue, 01 Dec 2026 23:14:13 +0400 you wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> intel_eth_pci_resume() calls pcim_enable_device() although the device
-> is enabled in probe and intel_eth_pci_suspend() does not disable it.
-> Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
-> status bit") each call raises the enable count. Since commit
-> f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
-> a pcim_disable_device() devres action. Both pile up with every
-> suspend and resume until the device is unbound. The call does not
-> touch the hardware, because the enable count is already above zero
-> there.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] net: stmmac: intel: Do not call pcim_enable_device() on resume
-    https://git.kernel.org/netdev/net-next/c/bbf93dd265fb
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+3 (chained INTx during restore): right, the restore teardown opens this
+window. v3 will disable the parent interrupt before the teardown and
+enable it after resume.
