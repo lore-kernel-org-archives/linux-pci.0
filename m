@@ -1,160 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010414;
-	b=cBidALtvu/0oqlND3LM2Ra1oJEU3Z2DjSPUXEGs5e2Ol3cA5QdP5HBDYfqyqzYzAdfYJ
-	 LMmXbPE2Oth8Z/aavcQWmxz3+nDMXS469HKC8dl5VNCynTop/gi9LwNT+vHU54qyWkCX+
-	 ahhXtzK33pAuVLc2Lo2RYwe3MwU5pyIZiLK09FZONeq98G0m0tqlxBU5Hxl/I1iofJVLN
-	 Dkdw2YJpeM15jwm6SaHrBE8Y08eIc09WYbvRKX+2vhXbXJzD8khXbTMBqv0IYAsAcHrUE
-	 Hiy3HvXoF8JQL1/3LRo6xj00gnebJexOQuwTVgsf/w7gvHJM3NA1YxkvrAij71ZGc6Q==
+	t=1797011134;
+	b=FWNTrdl7I/mRcAa0BBwg0FVwpVKCydUGE/V9RaCZOJ9qEv8ZSqqkL+oKjfssOJ2qCTKW
+	 R6kUpN5QxzQ82r5OtIrrPtCC7wRRJYftSX0nMOU7tvO2iUIiafvI8zbHevbY44lHrx0Rg
+	 LOwRyFOPrwsL0YrapNj2Ss3jyQ4Jl25225Oo//JKXzItIwf90BzYD7IUPMYK2mh+KgoE4
+	 SUTUi9RcNKpHsO1i+utJHbjok6lwF0GqxQZHEYipG4NMo4h+HQKl7s4z0jtVVS84Efjg7
+	 blMtNRNB6YJeAcLdvmgvBDKFO75Z2RJepU8W7Vt8FpxHsIrtO6pqLb5jw0vWaKpKu5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010414;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/dcaADzFM0K6kr7IY7xo5KbsbtLP+ldQscpKaETBA5A=;
-	b=prEFcatUmRRliEUVkbrnJ8Z93dA9unjMoctqKK2x+Rfmcmp8oYjtaQt7/Q4ZdcDvuZwW
-	 G4oDPwjvayQtQwU+Qjv1Bi7/VO7hn+Cll0cf4lfmEnoogKlB0JIkoR1q7yd+dsSubn3Y1
-	 m+uqEkAb6po3D//s+NiggXcXq4YzEL2bMTc9kjMzf5iT2ueIYz8xrqdCGnO0rScnCW8D/
-	 QwGMgwP9+1h8CGjsD291s+u/Hukb7C91kOAQJ1q40ZPbH0wbPpq0t9c+Alkw57kb/iuyU
-	 R8MWTGOtymz0WEi17MDa3a8xYYMsaJL2Ol9azYBZEVz3etQ+Pi4RIw2l8zYBT7ySeMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011134;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=XGPbUiW38s/LrkG87jYAYW19aUcq0tWNs8NT/2M0EcA=;
+	b=c5iUyNHu2YNpVa+mLvieljqjxp5UppbA9B7ULe/nqrleAvLIFyCvE9caYDx1TaCmLXEW
+	 MJ+EKGTSZRmWKLfWV1rpIPTqdMxvrIm9igxci20CIRGGimZPvZlsGoiRgDkXfXgh+n+dJ
+	 v8jOss7K/TTPRsHpBJXvzjzpwMD6AUtICah6JiTYubwZ5lRJaQsG4lNucfreRssbQMch7
+	 MrQ1a1gB/DZBXdzolqqyRNG5wh/caLR5I75Map5Fz7/iHQ9/23WEEvVWn2wJZfai7DvOW
+	 CM0HHQyY8mqjk/zb/M6J2mkgcaOp9XAOrlhq7KmGW7BChdhpO3pg0rlGjE7alNuv+yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fqMriXwI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BZpOC3gz;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n1a4DDBd;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFD8606A32D
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 17:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDFD8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FE4606A33A
+	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 17:45:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8FE4606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fqMriXwI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BZpOC3gz
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBGubqi1221676
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 17:33:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/dcaADzFM0K6kr7IY7xo5KbsbtLP+ldQscpKaETBA5A=; b=fqMriXwILKsn5XBH
-	yL06duT2MKdBPpkSsRXaj1oEqm7rb9sFFNuNWbe1VUS1U9th02s5Z0tOwIDu43M8
-	XXpi4EGXwgJs7P4toobz6i0oODpZGA30fM2xbOQePf3zx7CvqdijvB2th3cGHdbn
-	S2rrEQys7WQlbeOW8VhoiJJyArG0x8SS4ip3WfstvpC5MxNz6iEdH64B9C76uw7t
-	mjX8KWnYcZikOrzHZ8GQ8U3BdbftUsNff6aTEP0QalfK33XvrciXCV6iT3smAUEV
-	IC+becVLrzPY98cIPMiFmH3GdBaB8FpeIQCtKKWo/UUp3rVVHLGIdv/K0tsiL2t7
-	RHO8Iw==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8jhbh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 17:33:32 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso1769045eec.1
-        for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 09:33:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n1a4DDBd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797010412; x=1797615212; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/dcaADzFM0K6kr7IY7xo5KbsbtLP+ldQscpKaETBA5A=;
-        b=BZpOC3gzqlLOO3lg9ke3IJWrWD4EDShWgPzetVfmidjoL2dNr9roERbN/5/P2oeuCQ
-         B0l+/r4wyXkSbBieENOH+fb4Th4UVfCM/KAOo6hb5vRoYxc0w7E77+P1SyCnNTb62nCl
-         +x4D8y11uoLiuVwnfMUeWqyXoE3QIeYvdos2yWHxN5CIipzDkZGwaP/qFbgyEoSoCCPO
-         dZ36yNuCPgE+A9Ey11TeP3q3mNqWgE/vMldDc+nzC9l2TheDf2oQ96B6+7PGfRrh45qs
-         m5OolBS1HDDWTOl4/PF93t/BIBWod3+gTGoAGbseOEHrhp7BljarYBGIbPOSfBG1iybF
-         0o/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010412; x=1797615212;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/dcaADzFM0K6kr7IY7xo5KbsbtLP+ldQscpKaETBA5A=;
-        b=zm0xdBTOGXSNwfzg+gxng8aWd9WIEzvKY70yurbKcPMYK7bEU/6uj4BJOIo5iDXjDz
-         vQKw5Z0RFlEpGkpMZeVyRhBBMfyD5XUv5E0Sa9NM6EZsWSdTFxxYuklNTlYw2zEn1PRe
-         9w7Ye0eIQHYN9+O725uj/mjEyrTwohXFccyRExASpCJktgBdrEsk7iGh0KE21L5b7his
-         OCn65a9+Y9Ef42hMPt+XzGMnUtEZV4Ue+I2HZIUqaVQ74KeL4sKJhrwp7nfVcB5NYCIu
-         FN4dGOFZgirf76VQDIyS3BgPwrVlMvYppSPiYuJlr2OqypduFK/5CHRVMvb0TkHxdey6
-         rZ5w==
-X-Forwarded-Encrypted: i=1; AL+hErFnF9luznrfTnBH1oIN1J1/gpKQxdlrr1HpbWo1wFJ03NPfu6SJ9TuTRoTsStRRgsGZnoRWgOeYfzU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Et1oKFXTyZ/SqisegPKKmMwO+njPQfnDI8vZT+XwjfyL2AN5z
-	AH+kxoby2954vsce6utMILJwZYqxy1gB6jqT3nfJm991CpnyhaqburAu+npmNzhnPVsPz1/7SaK
-	eW3ZHUkDqUQUOTZUEimpPqJH221qW2+l4vY8h5YbMYujdUKbj3T32lG/pDGfNFhQ=
-X-Gm-Gg: AZFdTZeDQJDFR/iq5LFwBKQFjnAdO+fJQKcvVkcB0gpBt3/K2WrceOADqDk49mCil7v
-	E2oLJynCbDGJ0N9TEmOh5kUk2Kx1+P8AHPy5jZXuygMCWr1N2T5gUm/0FPhCeqmkD4w2Ijcj8AM
-	OCq7XgDXeeCKFz0Yr7qbg7yBPWckk4EPr9QfvkKDqAMX7TOhK/h6bjMQB+dtyJ6anlHMk87Pypl
-	7dxI9gduheruWSsD0pyewaTvVUWkS6QMK8uTwjY+YGjiceS+twubq0Rkp7mVAo/LbzgweKIjeGJ
-	TAkKCtbd1EIzUV/SJEWZREo6ZFEVpJNk2wZfwlvk3awdxiQ4rzOHZvIFEfnvMh7kk5dyxwA9NNC
-	gvn0bwUc43XTewd0YhmW7u7rMUEDSgUddEhy5gluonO/2DWwSf2G3tfPqKyum4bOFHss4qILBUw
-	==
-X-Received: by 2002:a05:701b:42c4:20b0:1b3:af3a:e78f with SMTP id a92af1059eb24-1b614e010e1mr2737208c88.27.1797010412141;
-        Fri, 11 Dec 2026 09:33:32 -0800 (PST)
-X-Received: by 2002:a05:701b:42c4:20b0:1b3:af3a:e78f with SMTP id a92af1059eb24-1b614e010e1mr2737164c88.27.1797010411565;
-        Fri, 11 Dec 2026 09:33:31 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c391sm6839356c88.14.2026.12.11.09.33.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:33:31 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:33:27 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
-        Alexey
- Kardashevskiy <aik@amd.com>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Catalin
- Marinas <catalin.marinas@arm.com>,
-        Jacob Pan
- <jacob.pan@linux.microsoft.com>,
-        Jason Gunthorpe <jgg@ziepe.ca>, Joerg
- Roedel <joro@8bytes.org>,
-        Jonathan Cameron <jic23@kernel.org>,
-        Jonathan
- Hunter <jonathanh@nvidia.com>,
-        Kevin Tian <kevin.tian@intel.com>, Krishna
- Reddy <vdumpa@nvidia.com>,
-        Lukas Wunner <lukas@wunner.de>, Nicolin Chen
- <nicolinc@nvidia.com>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Samuel Ortiz
- <sameo@rivosinc.com>,
-        Shameer Kolothum
- <shameerali.kolothum.thodi@huawei.com>,
-        Steven Price
- <steven.price@arm.com>,
-        Suravee Suthikulpanit
- <suravee.suthikulpanit@amd.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Thierry Reding <thierry.reding@kernel.org>,
-        Vasant Hegde
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-        Xu Yilun
- <yilun.xu@linux.intel.com>,
-        Ashish Kalra <ashish.kalra@amd.com>,
-        Herbert Xu
- <herbert@gondor.apana.org.au>,
-        Jonathan Cameron
- <jonathan.cameron@huawei.com>,
-        Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
-        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-        patches@lists.linux.dev
-Subject: Re: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
- while in use
-Message-ID: <20261211093327.0000346f@oss.qualcomm.com>
-In-Reply-To: <20261125081121.379481-11-aneesh.kumar@kernel.org>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
-	<20261125081121.379481-11-aneesh.kumar@kernel.org>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797011134; x=1828547134;
+  h=date:from:to:cc:subject:message-id;
+  bh=XGPbUiW38s/LrkG87jYAYW19aUcq0tWNs8NT/2M0EcA=;
+  b=n1a4DDBdrmVHw3j1BqTNowzYpnCiCCZZ//om36zcNw9aGLbOVf7TQaQz
+   xQ9pH5qbZ1w4CzxZm8RE5ykjJ7GBgfIVVMxj2hCWrXERySsrIbLTtyssv
+   uYeegD0a1xnILlEZx+KEOH9Vmx7N3+MZ7/X8yOoOhMhT+jlqXFqDfkiIj
+   CyIq7ghfVM9RLjJAfAQJJzTs5yWmGaLycWdmVbwzUHSxN3+2iITiF+0/q
+   KxTinjbHI2engoWX5j3gif/pkHfA6eKQQ3aWnFbXz3kvJuw2B682QdcKm
+   jp8C8FaDEdb6UCDY+mCHuu3GeYe6RLzMffxPGFsvlafEeLhxoINOPeXsK
+   Q==;
+X-CSE-ConnectionGUID: H6JSyzCIRzqbXkfYTD4aOA==
+X-CSE-MsgGUID: jeQkipHiRnWq5mq3wzUtiQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5963189"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5963189"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:45:33 -0800
+X-CSE-ConnectionGUID: M0Z3jyxnSwGmUWOZiIJ/ng==
+X-CSE-MsgGUID: ZoLpzWVDSlmWnblaR8aInQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16335341"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa006.fm.intel.com with ESMTP; 11 Dec 2026 09:45:32 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xc4gT-00000000AXb-2epD;
+	Fri, 11 Dec 2026 17:45:29 +0000
+Date: Sat, 12 Dec 2026 01:44:57 +0800
+From: kernel test robot <lkp@intel.com>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org
+Subject: [pci:controller:dwc] BUILD SUCCESS
+ 03cd0b63ec9e8b4e9bfe8178a9c8a467b3431c89
+Message-ID: <20261212014457.SBJsmYC3-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -163,91 +79,311 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2OSBTYWx0ZWRfX9mzcQS7cAIW/
- zMyAFTzRCYwKPlIBOzz23+W/LS5jSb1r7m/3EFIIq1vi2jdwUTz8R/ojCrvuKaXEUvQaOiZjFMt
- dRrkpl7U8Tq9BTv2PtN7ktQ38e3exbHZsAmMPoYWNO2HDAJQ8TGP9uVB3GYdeIpziKE430V4byW
- z7Too/jMreO+PL2M5MpdeY8nUi2Him3A1NsXP2SH3dE3vMCO2tYx25+ZHGbalXE6PnemG104i6+
- HTK6dnu0NDoMQjfd6pi2DWluibAqATG1QZO80J73mS0jGtnUiHUoXRMBner16nXDnfy9oXaCQ3o
- E93uGd+nGQ3YPfuRkqMb4TxQ1JSgAMSFfdCjFOqweeZFtmAw+7zsGabN/Z7mXf5F3FAN3KDJMPu
- 9+GBrnJyQlKYLw6AQtIG41O9/Zt+/smdDuhrV/QxZmMXpOegog1y6hHK9drjpNiCW39GC/Akx9Q
- eIycJv2BjOMab8Sisxg==
-X-Proofpoint-ORIG-GUID: NgbTgb3SRdpMZ-IOnXhuFj0X02apO_zJ
-X-Proofpoint-GUID: NgbTgb3SRdpMZ-IOnXhuFj0X02apO_zJ
-X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1c33ec cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=FjBJzdB_s8kSv88HrT0A:9 a=CjuIK1q_8ugA:10 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2OSBTYWx0ZWRfX2X80/83xvENP
- ycEipiZjfsyN5VIzpICiR1wiu9oYS3sXovbUMmcLYpRfG0T7+kE/veEH1ZWomIRC9kLMLMPhALM
- 0bIOhcE4kCqouoKG15WYZKr7Ht0r8Cc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110069
 
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git controller/dwc
+branch HEAD: 03cd0b63ec9e8b4e9bfe8178a9c8a467b3431c89  PCI: dwc: Skip suspend if the 'pci->suspended' flag is set
 
-> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
-> index 1423c64dc9c8..73f16a9a78ef 100644
-> --- a/drivers/pci/tsm.c
-> +++ b/drivers/pci/tsm.c
-> @@ -292,6 +292,51 @@ static int remove_fn(struct pci_dev *pdev, void *data)
->  	return 0;
->  }
->  
-> +/**
-> + * pci_tsm_context_get() - Prevent disconnect of a device's PF0 TSM connection
-> + * @pdev: PCI function whose PF0 TSM connection must remain active
-> + * @tsm_dev: TSM that must manage the device's connection
-> + *
-> + * Verify that @pdev is connected to @tsm_dev and increment the DSM user count.
-> + * Each successful call requires a matching pci_tsm_context_put() for @pdev.
-> + * The caller must prevent removal of @pdev until that put, for example by
-> + * keeping the VFIO device open.
-> + *
-> + * Return: 0 on success, or a negative error code on failure.
-> + */
-> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
-> +{
-> +	struct pci_tsm_pf0 *pf0;
-> +
-> +	guard(rwsem_read)(&pci_tsm_rwsem);
-> +	if (!pdev->tsm || !is_link_tsm(pdev->tsm->tsm_dev))
-> +		return -EOPNOTSUPP;
-> +
-> +	/* The device must be connected to the TSM requested by the caller. */
-> +	if (pdev->tsm->tsm_dev != tsm_dev)
-> +		return -EXDEV;
-> +
-> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
-> +	guard(mutex)(&pf0->lock);
-> +	pf0->dsm_context_users++;
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(pci_tsm_context_get);
-> +
-> +void pci_tsm_context_put(struct pci_dev *pdev)
-> +{
-> +	struct pci_tsm_pf0 *pf0;
-> +
-> +	down_read(&pci_tsm_rwsem);
+elapsed time: 1571m
 
-Trivial: Perhaps use guards in here.  Limited gain but at least
-consistent with the get().
+configs tested: 291
+configs skipped: 8
 
-> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
-> +	mutex_lock(&pf0->lock);
-> +	if (!WARN_ON(!pf0->dsm_context_users))
-> +		pf0->dsm_context_users--;
-> +	mutex_unlock(&pf0->lock);
-> +	up_read(&pci_tsm_rwsem);
-> +}
-> +EXPORT_SYMBOL_GPL(pci_tsm_context_put);
+The following configs have been built successfully.
+More configs may be tested in the coming days.
+
+tested configs:
+alpha                              allnoconfig    gcc-16.2.0
+alpha                                defconfig    gcc-14
+alpha                                defconfig    gcc-16.2.0
+alpha                 randconfig-2000-20261210    gcc-12.5.0
+alpha                 randconfig-2001-20261210    gcc-12.5.0
+alpha                 randconfig-2200-20261210    gcc-16.2.0 smatch
+arc                               allmodconfig    clang-24
+arc                                allnoconfig    gcc-16.2.0
+arc                                  defconfig    gcc-14
+arc                                  defconfig    gcc-16.2.0
+arc                   randconfig-2000-20261210    gcc-16.2.0
+arc                   randconfig-2001-20261210    gcc-16.2.0
+arc                   randconfig-2002-20261210    gcc-16.2.0
+arc                   randconfig-2003-20261210    gcc-16.2.0
+arc                   randconfig-2004-20261210    gcc-16.2.0
+arc                   randconfig-2005-20261210    gcc-16.2.0
+arc                   randconfig-2006-20261210    gcc-16.2.0
+arc                   randconfig-2007-20261210    gcc-16.2.0
+arc                   randconfig-2200-20261210    gcc-12.5.0 smatch
+arm                                allnoconfig    gcc-16.2.0
+arm                               allyesconfig    clang-24
+arm                                  defconfig    gcc-14
+arm                                  defconfig    gcc-16.2.0
+arm                           ep93xx_defconfig    clang-24
+arm                   randconfig-2000-20261210    clang-24
+arm                   randconfig-2001-20261210    clang-24
+arm                   randconfig-2002-20261210    clang-24
+arm                   randconfig-2003-20261210    gcc-16.2.0
+arm                   randconfig-2004-20261210    gcc-16.2.0
+arm                   randconfig-2005-20261210    gcc-16.2.0
+arm                   randconfig-2006-20261210    gcc-16.2.0
+arm                   randconfig-2200-20261210    gcc-14.4.0 smatch
+arm                  randconfig-r2302-20261210    gcc-15.3.0 sparse
+arm64                              allnoconfig    gcc-16.2.0
+arm64                                defconfig    gcc-14
+arm64                                defconfig    gcc-16.2.0
+arm64                 randconfig-2000-20261210    clang-24
+arm64                 randconfig-2001-20261210    clang-24
+arm64                 randconfig-2002-20261210    clang-24
+arm64                 randconfig-2003-20261210    gcc-16.2.0
+arm64                 randconfig-2004-20261210    gcc-16.2.0
+arm64                 randconfig-2005-20261210    gcc-16.2.0
+arm64                 randconfig-2006-20261210    gcc-16.2.0
+arm64                 randconfig-2200-20261210    gcc-8.5.0  smatch
+csky                              allmodconfig    gcc-16.2.0
+csky                               allnoconfig    gcc-16.2.0
+csky                                 defconfig    gcc-14
+csky                                 defconfig    gcc-16.2.0
+csky                  randconfig-2000-20261210    gcc-16.2.0
+csky                  randconfig-2001-20261210    gcc-16.2.0
+csky                  randconfig-2002-20261210    gcc-16.2.0
+csky                  randconfig-2003-20261210    gcc-16.2.0
+csky                  randconfig-2200-20261210    gcc-16.2.0 smatch
+csky                 randconfig-r2100-20261210    gcc-13.5.0 cocci
+hexagon                            allnoconfig    gcc-16.2.0
+hexagon                              defconfig    gcc-14
+hexagon                              defconfig    gcc-16.2.0
+hexagon               randconfig-2000-20261210    gcc-16.2.0
+hexagon               randconfig-2001-20261210    gcc-16.2.0
+hexagon               randconfig-2002-20261210    clang-24
+hexagon               randconfig-2003-20261210    clang-24
+hexagon               randconfig-2200-20261210    clang-17   smatch
+hexagon              randconfig-r2111-20261210    gcc-12.5.0 cocci
+i386                              allmodconfig    clang-22
+i386                               allnoconfig    gcc-16.2.0
+i386                              allyesconfig    clang-22
+i386        buildonly-randconfig-1000-20261211    gcc-14
+i386        buildonly-randconfig-1001-20261211    gcc-14
+i386        buildonly-randconfig-1002-20261211    gcc-14
+i386        buildonly-randconfig-1003-20261211    gcc-14
+i386        buildonly-randconfig-1004-20261211    gcc-14
+i386        buildonly-randconfig-1005-20261211    gcc-14
+i386                                 defconfig    gcc-14
+i386                                 defconfig    gcc-16.2.0
+i386                  randconfig-2000-20261210    gcc-14
+i386                  randconfig-2001-20261210    gcc-14
+i386                  randconfig-2002-20261210    gcc-14
+i386                  randconfig-2003-20261210    gcc-14
+i386                  randconfig-2004-20261210    gcc-14
+i386                  randconfig-2005-20261210    gcc-14
+i386                  randconfig-2006-20261210    gcc-14
+i386                  randconfig-2007-20261210    gcc-14
+i386                  randconfig-2008-20261210    gcc-14
+i386                  randconfig-2009-20261210    gcc-14
+i386                  randconfig-2010-20261210    gcc-14
+i386                  randconfig-2011-20261210    gcc-14
+i386                  randconfig-2012-20261210    gcc-14
+i386                  randconfig-2100-20261210    gcc-14     cocci
+i386                  randconfig-2101-20261210    gcc-14     cocci
+i386                  randconfig-2102-20261210    gcc-14     cocci
+i386                  randconfig-2103-20261210    gcc-14     cocci
+i386                  randconfig-2104-20261210    gcc-14     cocci
+i386                  randconfig-2105-20261210    gcc-14     cocci
+i386                  randconfig-2200-20261210    gcc-12     smatch
+i386                  randconfig-2301-20261210    gcc-14     sparse
+i386                 randconfig-r2107-20261210    gcc-12.5.0 cocci
+loongarch                          allnoconfig    gcc-16.2.0
+loongarch                            defconfig    clang-24
+loongarch             randconfig-2000-20261210    gcc-8.5.0
+loongarch             randconfig-2001-20261210    gcc-8.5.0
+loongarch             randconfig-2002-20261210    clang-24
+loongarch             randconfig-2003-20261210    clang-24
+loongarch             randconfig-2200-20261210    gcc-16.2.0 smatch
+loongarch            randconfig-r2104-20261210    gcc-13.5.0 cocci
+m68k                              allmodconfig    gcc-16.2.0
+m68k                               allnoconfig    gcc-16.2.0
+m68k                              allyesconfig    clang-24
+m68k                                 defconfig    clang-24
+m68k                  randconfig-2000-20261210    gcc-12.5.0
+m68k                  randconfig-2001-20261210    gcc-12.5.0
+m68k                  randconfig-2200-20261210    gcc-13.5.0 smatch
+microblaze                         allnoconfig    gcc-16.2.0
+microblaze                        allyesconfig    gcc-16.2.0
+microblaze                           defconfig    clang-24
+microblaze            randconfig-2000-20261210    gcc-12.5.0
+microblaze            randconfig-2001-20261210    gcc-12.5.0
+microblaze            randconfig-2200-20261210    gcc-8.5.0  smatch
+mips                              allmodconfig    gcc-16.2.0
+mips                               allnoconfig    gcc-16.2.0
+mips                              allyesconfig    gcc-16.2.0
+mips                            ci20_defconfig    clang-24
+mips                  randconfig-2000-20261210    gcc-8.5.0
+mips                  randconfig-2001-20261210    gcc-8.5.0
+mips                  randconfig-2002-20261210    gcc-8.5.0
+mips                  randconfig-2200-20261210    gcc-8.5.0  smatch
+mips                 randconfig-r2303-20261210    gcc-15.3.0 sparse
+mips                 randconfig-r2304-20261210    gcc-15.3.0 sparse
+mips                         vocore2_defconfig    clang-24
+nios2                             allmodconfig    clang-20
+nios2                              allnoconfig    clang-24
+nios2                                defconfig    clang-24
+nios2                 randconfig-2000-20261210    gcc-8.5.0
+nios2                 randconfig-2001-20261210    gcc-8.5.0
+nios2                 randconfig-2002-20261210    clang-24
+nios2                 randconfig-2003-20261210    clang-24
+nios2                 randconfig-2200-20261210    gcc-11.5.0 smatch
+nios2                randconfig-r2110-20261210    gcc-12.5.0 cocci
+openrisc                          allmodconfig    clang-20
+openrisc                           allnoconfig    clang-24
+openrisc                             defconfig    gcc-16.2.0
+openrisc              randconfig-2000-20261210    gcc-8.5.0
+openrisc              randconfig-2001-20261210    gcc-8.5.0
+openrisc              randconfig-2002-20261210    gcc-8.5.0
+openrisc              randconfig-2200-20261210    gcc-16.2.0 smatch
+parisc                            allmodconfig    gcc-16.2.0
+parisc                             allnoconfig    clang-24
+parisc                            allyesconfig    clang-17
+parisc                               defconfig    gcc-16.2.0
+parisc                randconfig-2000-20261210    gcc-8.5.0
+parisc                randconfig-2001-20261210    gcc-8.5.0
+parisc                randconfig-2002-20261210    gcc-15.3.0
+parisc                randconfig-2003-20261210    gcc-15.3.0
+parisc                randconfig-2200-20261210    gcc-8.5.0  smatch
+parisc64                             defconfig    clang-24
+powerpc                           allmodconfig    gcc-16.2.0
+powerpc                            allnoconfig    clang-24
+powerpc               randconfig-2000-20261210    gcc-10.5.0
+powerpc               randconfig-2001-20261210    gcc-10.5.0
+powerpc               randconfig-2002-20261210    gcc-10.5.0
+powerpc               randconfig-2003-20261210    gcc-15.3.0
+powerpc               randconfig-2004-20261210    gcc-15.3.0
+powerpc               randconfig-2200-20261210    clang-17   smatch
+powerpc                   storcenter_defconfig    clang-24
+powerpc64             randconfig-2000-20261210    gcc-10.5.0
+powerpc64             randconfig-2001-20261210    gcc-10.5.0
+powerpc64             randconfig-2002-20261210    gcc-10.5.0
+powerpc64             randconfig-2003-20261210    gcc-15.3.0
+powerpc64             randconfig-2004-20261210    gcc-15.3.0
+powerpc64             randconfig-2200-20261210    gcc-11.5.0 smatch
+powerpc64            randconfig-r2101-20261210    gcc-13.5.0 cocci
+riscv                              allnoconfig    clang-24
+riscv                             allyesconfig    clang-24
+riscv                                defconfig    gcc-16.2.0
+riscv                 randconfig-2000-20261210    gcc-13.5.0
+riscv                 randconfig-2001-20261210    gcc-13.5.0
+riscv                 randconfig-2002-20261210    gcc-13.5.0
+riscv                 randconfig-2003-20261210    gcc-13.5.0
+riscv                 randconfig-2004-20261210    gcc-13.5.0
+riscv                 randconfig-2005-20261210    gcc-13.5.0
+riscv                 randconfig-2006-20261210    clang-24
+riscv                 randconfig-2007-20261210    clang-24
+riscv                 randconfig-2200-20261210    clang-24   smatch
+riscv                randconfig-r2102-20261210    gcc-13.5.0 cocci
+riscv                randconfig-r2106-20261210    gcc-12.5.0 cocci
+s390                              allmodconfig    clang-17
+s390                               allnoconfig    clang-24
+s390                              allyesconfig    gcc-16.2.0
+s390                                 defconfig    gcc-16.2.0
+s390                  randconfig-2000-20261210    gcc-11.5.0
+s390                  randconfig-2001-20261210    gcc-11.5.0
+s390                  randconfig-2002-20261210    gcc-11.5.0
+s390                  randconfig-2003-20261210    gcc-11.5.0
+s390                  randconfig-2004-20261210    gcc-11.5.0
+s390                  randconfig-2005-20261210    gcc-11.5.0
+s390                  randconfig-2006-20261210    clang-24
+s390                  randconfig-2007-20261210    clang-24
+s390                  randconfig-2200-20261210    clang-18   smatch
+s390                 randconfig-r2301-20261210    gcc-15.3.0 sparse
+sh                                 allnoconfig    clang-24
+sh                                allyesconfig    clang-17
+sh                                   defconfig    gcc-14
+sh                    randconfig-2000-20261210    gcc-10.5.0
+sh                    randconfig-2001-20261210    gcc-10.5.0
+sh                    randconfig-2002-20261210    gcc-10.5.0
+sh                    randconfig-2003-20261210    gcc-10.5.0
+sh                    randconfig-2004-20261210    gcc-10.5.0
+sh                    randconfig-2005-20261210    gcc-10.5.0
+sh                    randconfig-2006-20261210    clang-24
+sh                    randconfig-2007-20261210    clang-24
+sh                    randconfig-2200-20261210    gcc-16.2.0 smatch
+sh                   randconfig-r2109-20261210    gcc-12.5.0 cocci
+sh                           rsk7264_defconfig    clang-24
+sh                           sdk7786_defconfig    clang-24
+sh                    sh7724_generic_defconfig    clang-24
+sparc                              allnoconfig    clang-24
+sparc                                defconfig    gcc-16.2.0
+sparc                 randconfig-2000-20261210    gcc-11.5.0
+sparc                 randconfig-2001-20261210    gcc-11.5.0
+sparc                 randconfig-2002-20261210    clang-17
+sparc                 randconfig-2003-20261210    clang-17
+sparc                 randconfig-2200-20261210    gcc-12.5.0 smatch
+sparc                randconfig-r2300-20261210    gcc-15.3.0 sparse
+sparc64                           allmodconfig    clang-20
+sparc64                              defconfig    gcc-14
+sparc64               randconfig-2000-20261210    gcc-11.5.0
+sparc64               randconfig-2001-20261210    gcc-11.5.0
+sparc64               randconfig-2002-20261210    clang-17
+sparc64               randconfig-2003-20261210    clang-17
+sparc64               randconfig-2200-20261210    clang-24   smatch
+um                                allmodconfig    clang-17
+um                                 allnoconfig    clang-24
+um                                   defconfig    gcc-14
+um                              i386_defconfig    gcc-14
+um                    randconfig-2000-20261210    gcc-11.5.0
+um                    randconfig-2001-20261210    gcc-11.5.0
+um                    randconfig-2002-20261210    clang-17
+um                    randconfig-2003-20261210    clang-17
+um                    randconfig-2200-20261210    clang-24   smatch
+um                            x86_64_defconfig    gcc-14
+x86_64                             allnoconfig    clang-24
+x86_64      buildonly-randconfig-1000-20261211    gcc-14
+x86_64      buildonly-randconfig-1001-20261211    gcc-14
+x86_64      buildonly-randconfig-1002-20261211    gcc-14
+x86_64      buildonly-randconfig-1003-20261211    gcc-14
+x86_64      buildonly-randconfig-1004-20261211    gcc-14
+x86_64      buildonly-randconfig-1005-20261211    gcc-14
+x86_64                               defconfig    gcc-14
+x86_64                                   kexec    clang-22
+x86_64                randconfig-2000-20261210    gcc-14
+x86_64                randconfig-2001-20261210    gcc-14
+x86_64                randconfig-2002-20261210    gcc-14
+x86_64                randconfig-2003-20261210    gcc-14
+x86_64                randconfig-2004-20261210    gcc-14
+x86_64                randconfig-2005-20261210    gcc-14
+x86_64                randconfig-2006-20261210    clang-22
+x86_64                randconfig-2007-20261210    clang-22
+x86_64                randconfig-2008-20261210    clang-22
+x86_64                randconfig-2009-20261210    clang-22
+x86_64                randconfig-2010-20261210    clang-22
+x86_64                randconfig-2011-20261210    clang-22
+x86_64                randconfig-2100-20261210    clang-22   cocci
+x86_64                randconfig-2101-20261210    clang-22   cocci
+x86_64                randconfig-2102-20261210    clang-22   cocci
+x86_64                randconfig-2103-20261210    clang-22   cocci
+x86_64                randconfig-2104-20261210    clang-22   cocci
+x86_64                randconfig-2105-20261210    clang-22   cocci
+x86_64                randconfig-2200-20261210    gcc-14     smatch
+x86_64                randconfig-2300-20261210    gcc-14     sparse
+x86_64                randconfig-2301-20261210    gcc-14     sparse
+x86_64                randconfig-2302-20261210    gcc-14     sparse
+x86_64               randconfig-r2103-20261210    gcc-13.5.0 cocci
+x86_64               randconfig-r2105-20261210    gcc-13.5.0 cocci
+x86_64               randconfig-r2108-20261210    gcc-12.5.0 cocci
+x86_64                                rhel-9.4    clang-22
+x86_64                            rhel-9.4-bpf    clang-22
+x86_64                            rhel-9.4-bpf    gcc-14
+x86_64                           rhel-9.4-func    clang-22
+x86_64                     rhel-9.4-kselftests    clang-22
+x86_64                          rhel-9.4-kunit    clang-22
+x86_64                          rhel-9.4-kunit    gcc-14
+x86_64                            rhel-9.4-ltp    clang-22
+x86_64                            rhel-9.4-ltp    gcc-14
+x86_64                           rhel-9.4-rust    clang-22
+x86_64                           rhel-9.4-rust    clang-22
+xtensa                             allnoconfig    clang-24
+xtensa                            allyesconfig    clang-20
+xtensa                randconfig-2000-20261210    gcc-16.2.0
+xtensa                randconfig-2001-20261210    gcc-16.2.0
+xtensa                randconfig-2002-20261210    clang-17
+xtensa                randconfig-2003-20261210    clang-17
+xtensa                randconfig-2200-20261210    gcc-8.5.0  smatch
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
