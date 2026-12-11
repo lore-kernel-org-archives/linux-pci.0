@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970490;
-	b=1mOJAxLjJU4ZImxc9f818cvGZVzucFxAqomN+C3S3XLExafSItfAobhWYJ2heQx2900w
-	 tXwMfBxT6ofSHhVJ+ySzwXp+ONwPgq5vz+qq6kEGI+CrR/DHb6fwebpH8EtOcaI6sddmc
-	 F7ZHmoFEUj9Hd7asIcYVdklv1B447NOa6vsZgFcHbfuvxLzr7TPAHsL2jOI6qtVIBt+MF
-	 Ued67A9wTPRrdHwfIy7oC0CaqKkMkqti5stRVJLM0xGEqkoVuZzIGVzw3aacZVw4vfQoL
-	 42FJ6DwTgxGjQafsfrqTeMyrxlxmPy5VBRZv517XiBbPuNIzJslwahdDedh6qwj0Bjw==
+	t=1796970882;
+	b=L0Qoqp7Be0468QhCnkpT52AzqTrABfGbtMrRYQUwlQGXi7fo4P/tnOzYCEVeVKlgEMV4
+	 iD/d6lNVOvcx2hGSI7348gBQ8e4ml7ilWykCAZBH0MvorkzvNYTXhlfTxLDQtu4iS8w0f
+	 kcJ/DGBmUXl0PMwbYEU6PIVSmpRVW6j4dnAMVUTgYESGJ1DEFn1HcsOHjpqt8xPdUnLk3
+	 i47aH3G5jtNSLuZF9idhXFOJ9EHIjqose9eQq/85SxRrieYESuKTMJ0mq9cZWceqE0B5O
+	 Oe5TQv0msMH5OlxFTIYW/fzxrJiA1L0gjFTwAYZIjXWF67fQzJv12PJDFXueYxekhzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970882;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=nSSMlKIWZz/qdy94ADnqN3LDTdYhG3ZUP0yp3fPI4z8=;
-	b=qnUmY7+T6+p4D+K24qVAHIAeQI+m7KtzwwHeO6Ei5ZgjotL/6wPjnp5nPBqGqyFkT6Mx
-	 f/mJRqLMknsS0Ot7vm+7xvV6XH0mxba+D1P93hcuyTpNX1Zgm1iVa7jjmewAO5HTJ1EmH
-	 v1KSCdvH8fiPeG6NEsFwEmRCQSCKlClXWXBLjDVnoNyMs3dn0RU2/riyZL7MUc0eLEmbp
-	 2cIoVbrf0lFoHmW2xnlbbeSK4wddF/GZ+1GKOgOAdaYZv/oQFnatrI3NIQ0lm25qaQULa
-	 BUq4f86aSjEi/DcXh38GZPvLoWe6KYmwL2D9kenYuVhyjRD9AeYnpl5+RqCIcKgj/0Q==
+	bh=rXOjL6TZAsgXCPb/P37QvtixOUnVda32m+Hb4hKjWFU=;
+	b=FamXfg5RNrJipotFhgmX/n3RBt2dVcwDHMgsHnOUny0Dx1JSQ9LufVhnuD7TP8UFMn7Z
+	 JwE7PKICjd+5xMSzccNnQfgVEP0TFk8A35azddX2Y+cluftA8N0O5Tjj9dOaRqGo1jPz6
+	 ktzoYebyhepuuWJ2wyJRtVsPcaEgvWQSkKUncw3RKTy8wVbJE9OMoeO6BENfKSkhg6eMb
+	 oPkL981/MhEWP4GOJ6l/EOEiwJZoOuembI+3cu/Ag78UPQkVeAC1r4eQn2Za9VqMWzx1S
+	 hCH+62qS39waqDwYp6I+lqyD8gs2MuVGgZf1FTrkTcYrrXLW2Wq62Y9lruXnSs4q6mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbJWnbA7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A2b7/1Ir";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80102606A685
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 06:28:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE18606A325
+	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 06:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbJWnbA7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF771F0093B;
-	Fri, 11 Dec 2026 06:28:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2b7/1Ir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51F31F0092B;
+	Fri, 11 Dec 2026 06:34:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796970490;
-	bh=nSSMlKIWZz/qdy94ADnqN3LDTdYhG3ZUP0yp3fPI4z8=;
+	s=k20260515; t=1796970881;
+	bh=rXOjL6TZAsgXCPb/P37QvtixOUnVda32m+Hb4hKjWFU=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=cbJWnbA7bkyRpzhtEk/tK2eiPpE2aimUE5MSqxmIX14ZXQ5rJN/oDGfUAH1YiPLxn
-	 56hQ153/VDEvvcSl96niU8QAeQuxtxuUGrmQuN15aEcZGA9dF+dXi1etnQhPUPrwAi
-	 9syV4o3LunwUTlgDKGzxCO+fnhmnP1Fcm1v1BXlcwm4DNwZMq2Ptgx0Gx0RjV7OP5+
-	 ncsUJ4XfNNvSL76ol37ih3YOM6uOnMc2N7DaKONnIkrUqLzKxAkMYwWmiI85TstD5V
-	 T+M9wQNQAlAxfM4ZpvG3KQuiCuZCQAJdyN8hQPfxorcPSAkdvks14y+soZSqOGXh1S
-	 An4MYvfRnkcSA==
-Message-ID: <sashiko-outbox-262682@kernel.org>
+	b=A2b7/1IreEE2B+J9iOqsj5UJll2ZAavmccK1yEyJM482bIPvDWQFj75PX7QO0tTGl
+	 nhxtPjuG8ctNwuxPtAXyvTbmq+ZgOcpJu8peJ2NXcI6WbvwU+HkhxjoUkQ03Tq73l+
+	 LJPhXHteFGfvEqN7C6DmdE+YiI2xpBAZ3hA5ELfaPzO8gj8uz/yMmzwqCx8j/83SMQ
+	 tpIVeAf6iBxNR/ftTL+rGZ7rJFGmphV3xgszbl6RZJI4qp0M3JEeFP0W0G1du0sfr0
+	 +pZfvF/4ShSHO627yv+nUn8UCOPkq8Dl7nRq+Wf0OC2PPcJFUYWJLUzyL5ddw2+sZ3
+	 QN6b8v0bfMH0w==
+Message-ID: <sashiko-outbox-262707@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] PCI: armada8k: Add support for MAC reset
+Subject: Re: [PATCH 6/6] PCI: armada8k: Add support to reset Root Port upon
+ link down event
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shailesh Rokade" <srokade@marvell.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261211060925.1324058-5-srokade@marvell.com>
+In-Reply-To: <20261211060925.1324058-7-srokade@marvell.com>
 References: <20261211060925.1324058-1-srokade@marvell.com>
- <20261211060925.1324058-5-srokade@marvell.com>
+ <20261211060925.1324058-7-srokade@marvell.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -59,241 +60,312 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 06:28:09 +0000
+Date: Fri, 11 Dec 2026 06:34:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [Medium] PCI: armada8k: NULL dereference of pcie->phy[0] in
-  armada8k_mac_reset_init()
-- [Medium] PCI: armada8k: 100 ms busy-wait via mdelay() in
+- [High] PCI: armada8k: NULL deref in armada8k_pcie_irq_thread() before
+  bus init
+- [High] PCI: armada8k: armada8k_pcie_reset_root_port() skips reset when
+  link is up
+- [Medium] PCI: armada8k: UAF and unclocked MMIO on
+  armada8k_pcie_probe() error path
+- [Medium] PCI: armada8k: armada8k_pcie_irq_handler() ignores MASK2 on
+  shared IRQ
+- [Medium] PCI: armada8k: armada8k_pcie_host_init() unmasks link-down
+  IRQ too early
+- [Medium] PCI: armada8k: unlocked RMW race between hardirq and thread
+  on DBI regs
+- [Medium] PCI: armada8k: 100 ms mdelay() busy-wait in
   armada8k_pcie_host_init()
-- [Medium] PCI: armada8k: broken optional syscon error handling in
+- [Medium] PCI: armada8k: incomplete reset_gpio error check in
   armada8k_pcie_probe()
-- [Medium] PCI: armada8k: unhandled reset_gpio ERR_PTR in
-  armada8k_pcie_probe()
-- [Medium] PCI: armada8k: IRQ handler enabled before
-  armada8k_pcie_mac_reset()
-- [Medium] PCI: armada8k: missing readback flush in
-  armada8k_pcie_mac_reset()
-- [Low] PCI: armada8k: armada8k_mac_reset_init() reads private PHY DT
-  reg property
+- [Medium] PCI: armada8k: unlocked unpinned bus walk in
+  armada8k_pcie_irq_thread()
+- [Medium] PCI: armada8k: broken pci_rescan_bus() after
+  pci_host_handle_link_down()
 --
 
-commit ebe58372542a3528478715f5bf5c9c2a2bb55a93
+commit 82fde2555b46761140009ffc7b7fd3049f5bed3f
 Author: Shailesh Rokade <srokade@marvell.com>
 
-PCI: armada8k: Add support for MAC reset
+PCI: armada8k: Add support to reset Root Port upon link down event
 
-This commit adds PCIe MAC soft reset support through the system controller
-regmap before link training, deriving the reset bit from the port's comphy,
-and adds a 100 ms delay when no reset GPIO is present.
+This commit adds handling for the PCIe PHY link-down interrupt in the
+Armada 8K driver by disabling LTSSM and masking the interrupt in the
+hardirq handler, then invoking pci_host_handle_link_down() and
+pci_rescan_bus() from a threaded handler.  It also registers a
+reset_root_port callback to reinitialize the host and retrain the link.
 
 > diff --git a/drivers/pci/controller/dwc/pcie-armada8k.c b/drivers/pci/con=
 troller/dwc/pcie-armada8k.c
-> index 280251496113d..49e79fadb2fbf 100644
+> index 49e79fadb2fbf..f1e0a24463a59 100644
 > --- a/drivers/pci/controller/dwc/pcie-armada8k.c
 > +++ b/drivers/pci/controller/dwc/pcie-armada8k.c
 
 [ ... ]
 
-> @@ -168,6 +174,24 @@ static int armada8k_pcie_start_link(struct dw_pcie *=
+> @@ -192,6 +200,36 @@ static void armada8k_pcie_mac_reset(struct dw_pcie *=
 pci)
->  	return 0;
+>  	udelay(1);
 >  }
 > =20
-> +static void armada8k_pcie_mac_reset(struct dw_pcie *pci)
+> +static int armada8k_pcie_reset_root_port(struct pci_host_bridge *bridge,
+> +					 struct pci_dev *pdev)
 > +{
+> +	struct pci_bus *bus =3D pdev->bus;
+> +	struct dw_pcie_rp *pp =3D bus->sysdata;
+> +	struct dw_pcie *pci =3D to_dw_pcie_from_pp(pp);
 > +	struct armada8k_pcie *pcie =3D to_armada8k_pcie(pci);
-> +
-> +	if (!pcie->sysctrl_base || !pcie->mac_reset_bit_mask)
-> +		return;
-> +
-> +	dev_dbg(pci->dev, "resetting mac\n");
-> +
-> +	regmap_write_bits(pcie->sysctrl_base, UNIT_SOFT_RESET_CONFIG_REG,
-> +			  pcie->mac_reset_bit_mask, 0x0);
-> +	udelay(1);
-
-[Severity: Medium]
-Can armada8k_pcie_irq_handler() access DBI registers while the MAC is held
-in soft reset here?
-
-armada8k_add_pcie_port() requests pp->irq with IRQF_SHARED before
-dw_pcie_host_init() runs armada8k_pcie_host_init():
-
-armada8k_pcie_host_init()
-  armada8k_pcie_mac_reset()
-    regmap_write_bits(..., 0x0)
-    udelay(1)
-    <hardirq>
-      armada8k_pcie_irq_handler()
-        dw_pcie_readl_dbi(...)  <-- DBI access while MAC in reset
-
-If a shared interrupt or a bootloader-left-unmasked controller interrupt
-fires during the reset window, the handler performs DBI MMIO reads and
-writes on the resetting PCIe block, risking a bus hang or SError.
-Disabling pp->irq around the MAC reset or requesting the IRQ after
-dw_pcie_host_init() would prevent this.
-
-> +
-> +	regmap_write_bits(pcie->sysctrl_base, UNIT_SOFT_RESET_CONFIG_REG,
-> +			  pcie->mac_reset_bit_mask, pcie->mac_reset_bit_mask);
-> +	udelay(1);
-> +}
-
-[Severity: Medium]
-Should each regmap_write_bits() be followed by a regmap_read() before
-udelay(1)?
-
-pcie->sysctrl_base is mapped with ioremap() (Device-nGnRE on arm64), so
-the writes to UNIT_SOFT_RESET_CONFIG_REG are posted and are not ordered
-before udelay(1) or before the dw_pcie_readl_dbi() access to pci->dbi_base
-right after armada8k_pcie_mac_reset() returns.  Without a readback flush,
-the 1 us reset pulse can be shortened or the subsequent DBI access can
-arrive before reset deassertion takes effect, risking an incomplete reset
-or a bus fault.
-
-[ ... ]
-
-> @@ -194,7 +218,11 @@ static int armada8k_pcie_host_init(struct dw_pcie_rp=
- *pp)
->  			msleep(100);
->  			/* Deassert #PERST */
->  			gpiod_set_value_cansleep(pcie->reset_gpio, 0);
-
-[Severity: Medium]
-Can pcie->reset_gpio hold an ERR_PTR here?
-
-In armada8k_pcie_probe() (added in commit "PCI: armada8k: Add support for
-device reset"), devm_gpiod_get_optional() is only checked for
-ERR_PTR(-EPROBE_DEFER), so any other error such as -EBUSY or -EINVAL is
-stored in pcie->reset_gpio.  The if (pcie->reset_gpio) check then treats
-it as valid, skipping the new else branch and passing an error pointer to
-gpiod_set_value_cansleep(), which triggers invalid GPIO warnings and fails
-to assert PERST#.  Checking IS_ERR(pcie->reset_gpio) in
-armada8k_pcie_probe() and returning PTR_ERR(pcie->reset_gpio) would fix
-this.
-
-> -		}
-> +		} else
-> +			mdelay(100);
-
-[Severity: Medium]
-Should this use msleep(100) inside braces instead of mdelay(100)?
-
-armada8k_pcie_host_init() runs in sleepable context, as the msleep(100)
-right above already assumes.  mdelay(100) busy-spins the CPU for 100 ms on
-every unlinked controller without reset-gpios, stalling boot for hundreds
-of milliseconds on multi-CP boards such as cn9132-clearfog.dts.
-
-[ ... ]
-
-> @@ -283,6 +311,41 @@ static const struct dw_pcie_ops dw_pcie_ops =3D {
->  	.start_link =3D armada8k_pcie_start_link,
->  };
-> =20
-> +static void armada8k_mac_reset_init(struct armada8k_pcie *pcie)
-> +{
-> +	u32 comphy_id;
+> +	struct device *dev =3D pcie->pci->dev;
 > +	int ret;
 > +
-> +	if (!pcie->sysctrl_base || !pcie->phy_count)
-> +		return;
-> +
-> +	ret =3D of_property_read_u32(pcie->phy[0]->dev.of_node,
-> +				   "reg",
-> +				   &comphy_id);
+> +	ret =3D armada8k_pcie_host_init(pp);
+> +	if (ret) {
+> +		dev_err(dev, "failed to initialize host\n");
+> +		return ret;
+> +	}
 
 [Severity: Medium]
-Can pcie->phy[0] be NULL here even when pcie->phy_count is non-zero?
+Should armada8k_pcie_host_init() use msleep(100) instead of mdelay(100)
+when pcie->reset_gpio is NULL?
 
-armada8k_pcie_setup_phys() sets pcie->phy[i] =3D NULL and continues when
-devm_of_phy_get_by_index() returns -ENODEV:
+The mdelay(100) added in commit "PCI: armada8k: Add support for MAC reset"
+is now also executed at runtime on every link-down or secondary bus reset
+via armada8k_pcie_reset_root_port().  The if (pcie->reset_gpio) branch
+right above it already calls msleep(100), so spinning a CPU for 100 ms in
+sleepable context while holding pci_rescan_remove_lock is unnecessary on
+boards without reset-gpios.
 
-drivers/pci/controller/dwc/pcie-armada8k.c:armada8k_pcie_setup_phys() {
-    ...
-	for (i =3D 0; i < ARMADA8K_PCIE_MAX_LANES; i++) {
-		pcie->phy[i] =3D devm_of_phy_get_by_index(dev, node, i);
-		if (IS_ERR(pcie->phy[i])) {
-			if (PTR_ERR(pcie->phy[i]) !=3D -ENODEV)
-				return PTR_ERR(pcie->phy[i]);
+[Severity: Medium]
+Can armada8k_pcie_host_init() pass an error pointer to
+gpiod_set_value_cansleep() when reset GPIO acquisition fails?
 
-			pcie->phy[i] =3D NULL;
-			continue;
-		}
+In armada8k_pcie_probe() (from commit "PCI: armada8k: Add support for
+device reset"), devm_gpiod_get_optional() is only checked against
+ERR_PTR(-EPROBE_DEFER) rather than IS_ERR().  Any other error pointer is
+stored in pcie->reset_gpio, so if (pcie->reset_gpio) in
+armada8k_pcie_host_init() evaluates true during probe and on every runtime
+Root Port reset, triggering gpiolib warnings and skipping #PERST.
 
-		pcie->phy_count++;
-	}
-    ...
-}
-
-If lane 0 returns -ENODEV (for example, a disabled PHY node) while a later
-lane succeeds, dereferencing pcie->phy[0]->dev.of_node causes a NULL
-pointer dereference during probe.  Checking !pcie->phy[0] or finding the
-first non-NULL PHY entry avoids this.
-
-> +	if (ret)
-> +		return;
-> +
-> +	if (pcie->phy_count =3D=3D 1) {
-> +		switch (comphy_id) {
-> +		case 0:
-> +			pcie->mac_reset_bit_mask =3D BIT(13); /* PCIE x4 instance */
-> +			break;
-> +		case 4:
-> +			pcie->mac_reset_bit_mask =3D BIT(11); /* PCIE x1 instance 0 */
-> +			break;
-> +		case 5:
-> +			pcie->mac_reset_bit_mask =3D BIT(12); /* PCIE x1 instance 1 */
-> +			break;
-> +
-> +		default:
-> +			break;
-> +		}
-> +	} else if (pcie->phy_count =3D=3D 2 || pcie->phy_count =3D=3D 4) {
-> +		if (comphy_id =3D=3D 0)
-> +			pcie->mac_reset_bit_mask =3D BIT(13); /* PCIE x4 instance */
+> +	ret =3D dw_pcie_setup_rc(pp);
+> +	if (ret) {
+> +		dev_err(dev, "failed to setup rc\n");
+> +		return ret;
 > +	}
-> +}
+> +
+> +	dw_pcie_start_link(pci);
+> +	dw_pcie_wait_for_link(pci);
 
-[Severity: Low]
-Is reaching into struct phy's dev.of_node to parse the comphy provider's
-private "reg" property the right way to select the MAC reset bit?
+[Severity: High]
+Does armada8k_pcie_reset_root_port() skip the actual reset whenever the
+link is currently up?
 
-Besides reaching into private PHY internals and hardcoding CP110 syscon
-bitmasks, this silently skips MAC reset on valid DTs that omit the
-optional phys property or on pcie0 nodes where comphy lane 0 is not listed
-first.  Describing the reset through the reset controller subsystem or
-passing the reset bit via DT syscon phandle arguments would avoid both
-issues.
+Registering pp->bridge->reset_root_port causes
+pcibios_reset_secondary_bus() to route all Root Port secondary bus resets
+(including sysfs reset, AER recovery, and VFIO device resets) here instead
+of pci_reset_secondary_bus().  Because armada8k_pcie_host_init() guards
+LTSSM disable, #PERST toggling, and armada8k_pcie_mac_reset() under
+if (!dw_pcie_link_up(pci)), calling this on an active link skips the reset,
+reprograms live RC registers in dw_pcie_setup_rc(), and returns 0.
+
+Unconditionally stopping the link and resetting the port (after masking
+PCIE_INT2_PHY_RST_LINK_DOWN so a caller-initiated reset does not trigger
+armada8k_pcie_irq_thread()) would match the expected callback contract.
 
 [ ... ]
 
-> @@ -341,6 +404,15 @@ static int armada8k_pcie_probe(struct platform_devic=
-e *pdev)
->  	if (ret)
->  		goto fail_clkreg;
+> @@ -252,6 +290,13 @@ static int armada8k_pcie_host_init(struct dw_pcie_rp=
+ *pp)
+>  	       PCIE_INT_C_ASSERT_MASK | PCIE_INT_D_ASSERT_MASK;
+>  	dw_pcie_writel_dbi(pci, PCIE_GLOBAL_INT_MASK1_REG, reg);
 > =20
-> +	pcie->sysctrl_base =3D syscon_regmap_lookup_by_phandle(dev->of_node,
-> +							     "marvell,system-controller");
-> +	if (IS_ERR(pcie->sysctrl_base)) {
-> +		dev_warn(dev, "failed to get system controller\n");
-> +		pcie->sysctrl_base =3D NULL;
+> +	/* Also enable link down interrupts */
+> +	reg =3D dw_pcie_readl_dbi(pci, PCIE_GLOBAL_INT_MASK2_REG);
+> +	reg |=3D PCIE_INT2_PHY_RST_LINK_DOWN;
+> +	dw_pcie_writel_dbi(pci, PCIE_GLOBAL_INT_MASK2_REG, reg);
+
+[Severity: Medium]
+Is PCIE_INT2_PHY_RST_LINK_DOWN unmasked too early here?
+
+armada8k_pcie_host_init() enables this interrupt without clearing
+PCIE_GLOBAL_INT_CAUSE2_REG and before dw_pcie_setup_rc(),
+dw_pcie_start_link(), and dw_pcie_wait_for_link() run.  Because the IRQ is
+not IRQF_ONESHOT, and armada8k_pcie_irq_handler() clears CAUSE2 before
+disabling LTSSM and masking the interrupt, any pending cause bit or
+transient bounce during retraining fires the hardirq handler mid-recovery,
+clearing PCIE_APP_LTSSM_EN and queuing another reset cycle.
+
+[ ... ]
+
+> @@ -269,6 +314,56 @@ static irqreturn_t armada8k_pcie_irq_handler(int irq=
+, void *arg)
+>  	val =3D dw_pcie_readl_dbi(pci, PCIE_GLOBAL_INT_CAUSE1_REG);
+>  	dw_pcie_writel_dbi(pci, PCIE_GLOBAL_INT_CAUSE1_REG, val);
+> =20
+> +	/* Now clear the second interrupt cause. */
+> +	val =3D dw_pcie_readl_dbi(pci, PCIE_GLOBAL_INT_CAUSE2_REG);
+> +	dw_pcie_writel_dbi(pci, PCIE_GLOBAL_INT_CAUSE2_REG, val);
+> +
+> +	if (PCIE_INT2_PHY_RST_LINK_DOWN & val) {
+
+[Severity: Medium]
+Should this test mask PCIE_GLOBAL_INT_CAUSE2_REG with
+PCIE_GLOBAL_INT_MASK2_REG?
+
+pp->irq is requested with IRQF_SHARED and is shared with legacy PCI INTx
+interrupts on Armada 8K.  Because hardware latches raw cause bits even when
+masked, a shared interrupt arriving while PCIE_INT2_PHY_RST_LINK_DOWN is
+masked will still enter this branch, disable LTSSM, and wake
+armada8k_pcie_irq_thread().
+
+> +		/*
+> +		 * The link went down. Disable LTSSM immediately to kick
+> +		 * off the flush mode.
+> +		 */
+> +		val =3D dw_pcie_readl_dbi(pci, PCIE_GLOBAL_CONTROL_REG);
+> +		val &=3D ~(PCIE_APP_LTSSM_EN);
+> +		dw_pcie_writel_dbi(pci, PCIE_GLOBAL_CONTROL_REG, val);
+> +
+> +		/*
+> +		 * Mask link down interrupts. They can be re-enabled once
+> +		 * the link is retrained.
+> +		 */
+> +		val =3D dw_pcie_readl_dbi(pci, PCIE_GLOBAL_INT_MASK2_REG);
+> +		val &=3D ~PCIE_INT2_PHY_RST_LINK_DOWN;
+> +		dw_pcie_writel_dbi(pci, PCIE_GLOBAL_INT_MASK2_REG, val);
+
+[Severity: Medium]
+Can these unlocked read-modify-write updates race with
+armada8k_pcie_start_link() and armada8k_pcie_host_init()?
+
+CPU0 (thread)                         CPU1 (<hardirq>)
+armada8k_pcie_start_link()
+  read PCIE_GLOBAL_CONTROL_REG
+                                      armada8k_pcie_irq_handler()
+                                        read PCIE_GLOBAL_CONTROL_REG
+                                        clear PCIE_APP_LTSSM_EN
+                                        write PCIE_GLOBAL_CONTROL_REG
+  set PCIE_APP_LTSSM_EN
+  write PCIE_GLOBAL_CONTROL_REG  <-- clobbers LTSSM disable
+
+The same lost-update race applies to PCIE_GLOBAL_INT_MASK2_REG between
+armada8k_pcie_host_init() and armada8k_pcie_irq_handler().  In addition,
+armada8k_pcie_mac_reset() holds the MAC in soft reset while the shared
+hardirq handler can concurrently perform DBI register accesses.
+
+[ ... ]
+
+> +static irqreturn_t armada8k_pcie_irq_thread(int irq, void *arg)
+> +{
+> +	struct armada8k_pcie *pcie =3D arg;
+> +	struct dw_pcie *pci =3D pcie->pci;
+> +	struct dw_pcie_rp *pp =3D &pci->pp;
+> +	struct device *dev =3D pci->dev;
+> +	struct pci_dev *port;
+> +
+> +	dev_dbg(dev, "hot reset or link-down reset\n");
+> +	for_each_pci_bridge(port, pp->bridge->bus) {
+> +		if (pci_pcie_type(port) =3D=3D PCI_EXP_TYPE_ROOT_PORT)
+> +			pci_host_handle_link_down(port);
 > +	}
 
 [Severity: Medium]
-Does this warn on every boot for DTBs without the optional
-"marvell,system-controller" property while silently ignoring real lookup
-errors?
+Can this unlocked bus walk race with sysfs Root Port removal and cause a
+use-after-free on port?
 
-syscon_regmap_lookup_by_phandle() returns ERR_PTR(-ENODEV) when the
-property is absent, triggering a spurious dev_warn(), and can also return
-ERR_PTR(-EPROBE_DEFER) or ERR_PTR(-ENOMEM), which are cleared to NULL and
-permanently disable MAC reset instead of deferring or failing probe.
-Using syscon_regmap_lookup_by_phandle_optional() and propagating IS_ERR()
-via goto disable_phy (to unwind the already-enabled PHYs) would handle
-both cases properly.
+for_each_pci_bridge() iterates pp->bridge->bus->devices without holding
+pci_bus_sem and passes an unpinned port to sleeping
+pci_host_handle_link_down().
+
+CPU0 (irq thread)                     CPU1 (sysfs remove)
+for_each_pci_bridge(port, ...)
+  pci_host_handle_link_down(port)
+                                      remove_store()
+                                        ... -> pci_destroy_dev(port)
+                                          list_del(&port->bus_list)
+                                          put_device(&port->dev) -> kfree
+    pcie_do_recovery(port, ...)  <-- use-after-free
+  list_next_entry(port, ...)     <-- list-poison dereference
+
+Looking up and pinning the Root Port under down_read(&pci_bus_sem) with
+pci_dev_get() (or pci_get_slot()), dropping the lock before calling
+pci_host_handle_link_down(), and releasing with pci_dev_put() would avoid
+this.
+
+> +	if (armada8k_pcie_link_up(pci)) {
+> +		msleep(PCIE_RESET_CONFIG_WAIT_MS);
+> +		dev_dbg(dev, "Link is recovered. Starting enumeration!\n");
+> +		/* Rescan the bus to enumerate endpoint devices */
+> +		pci_lock_rescan_remove();
+> +		pci_rescan_bus(pp->bridge->bus);
+> +		pci_unlock_rescan_remove();
+> +	}
+
+[Severity: Medium]
+Does calling pci_rescan_bus() after pci_host_handle_link_down() actually
+re-enumerate endpoints as described in the commit message?
+
+pci_host_handle_link_down() performs in-place recovery without removing
+downstream pci_dev instances.  When pci_rescan_bus() runs afterward,
+pci_scan_single_device() finds the existing device via pci_get_slot() and
+returns it immediately, so existing or replaced endpoints are not
+re-enumerated and BARs wiped by #PERST are not restored when AER recovery
+does not run.
+
+Under CONFIG_PCIEAER, pcie_do_recovery() has already resumed the Root Port
+before pci_rescan_bus() touches PCI_BRIDGE_CONTROL and PCI_SEC_STATUS on
+the active bridge.  Even on a previously empty bus, pcieport has already
+enabled the Root Port, so __pci_bus_assign_resources_one() skips
+pci_setup_bridge() and leaves the hardware bridge windows disabled for a
+newly discovered endpoint.
+
+[ ... ]
+
+> @@ -290,8 +385,9 @@ static int armada8k_add_pcie_port(struct armada8k_pci=
+e *pcie,
+>  	if (pp->irq < 0)
+>  		return pp->irq;
+> =20
+> -	ret =3D devm_request_irq(dev, pp->irq, armada8k_pcie_irq_handler,
+> -			       IRQF_SHARED, "armada8k-pcie", pcie);
+> +	ret =3D devm_request_threaded_irq(dev, pp->irq, armada8k_pcie_irq_handl=
+er,
+> +					armada8k_pcie_irq_thread,
+> +					IRQF_SHARED, "armada8k-pcie", pcie);
+>  	if (ret) {
+>  		dev_err(dev, "failed to request irq %d\n", pp->irq);
+>  		return ret;
+
+[Severity: High]
+Can armada8k_pcie_irq_thread() trigger a NULL pointer dereference if a
+link-down interrupt arrives before dw_pcie_host_init() finishes?
+
+The threaded IRQ is registered before dw_pcie_host_init() allocates
+pp->bridge, and armada8k_pcie_host_init() unmasks
+PCIE_INT2_PHY_RST_LINK_DOWN without clearing PCIE_GLOBAL_INT_CAUSE2_REG
+while pp->bridge->bus is still NULL until pci_host_probe() ->
+pci_register_host_bridge() assigns it.  If a link-down cause is already
+latched or fires during initial link training, armada8k_pcie_irq_thread()
+dereferences NULL pp->bridge or pp->bridge->bus in for_each_pci_bridge().
+
+Requesting or unmasking link-down interrupts only after
+dw_pcie_host_init() succeeds would avoid this window.
+
+[Severity: Medium]
+Can probe failure after dw_pcie_host_init() cause unclocked DBI accesses
+and a use-after-free on pp->bridge?
+
+Because devm_request_threaded_irq() is registered before
+dw_pcie_host_init() calls devm_pci_alloc_host_bridge(), a failure in
+dw_pcie_host_init() after armada8k_pcie_host_init() unmasks
+PCIE_INT2_PHY_RST_LINK_DOWN returns to armada8k_pcie_probe() with the IRQ
+still active.  The disable_phy error path powers off the PHYs and disables
+the clocks before probe returns, allowing a triggered or shared IRQ to
+perform unclocked DBI accesses, and LIFO devres teardown then frees
+pp->bridge via devm_pci_alloc_host_bridge_release() before free_irq()
+synchronizes with armada8k_pcie_irq_thread().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211060925.1324=
-058-1-srokade@marvell.com?part=3D4
+058-1-srokade@marvell.com?part=3D6
