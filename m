@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029631;
-	b=xaSohlvOoElH1La0UT57C+EHzJ0Yg102cz0d6R812kt1Fu/B2iFcP/o5COM1cvZqgZm4
-	 RRJtFqPJ7joEGO8dsQs4F7XFQEB+ZR14z+uZbWA77In9A6ib1z5b6KcaIPxhtcF6FOHQe
-	 PgQp62+ssnYq87n1KE0XLBJaaVcC64h0HkHJ1HCbakMkkdmf4LYhq6w5CD+fuOU6/z8EM
-	 FgIYFSIskEFXLFjcUwPWkHucvsOCFhO3zkHu+EZ9BWXh9dC/9v87mDj00NQRngsXmaHOq
-	 3szopkiuxwnGm6RMydBspfpTmVUsB14cXlKhCFceRmQzRdoVbwnv/PYIWF4ai8rw1cg==
+	t=1797029759;
+	b=XWSIX6dm9dI2gGdcvfM1bPuA+C6/p+hCYS2hulwnDWkY9Dh82LqSRGbwH5q+2/v8ue5X
+	 gsoMWJo2zkx3ciV+CLWAHcif4pvEaKB9+VzRHDb4PHf6lXnZS6aef20HWP10uRx4x1+4X
+	 pkCh/MVK7qGfvwid7d6EKtMkiNF58bck4rwVwLkCtHzu/lsUCOVLJhN9ouzWhF1V1M4J5
+	 9pHYn0nrfKi1tFErBRdIDuw2IRvsCLqtx3fZUI5Wud8luPv08qVY1otZzwxcTqcPxjqi3
+	 UJhdmqNixAHaYuCXT26UXbLbwRjVwnV3+oPRUkg8RcM581r5Zipnu/2vrWO1YuTicZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029759;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kYVkSz99KxDnHi+UguFYh6lKIRKwOlcYc3ULK4TwzpE=;
-	b=DZ5tOMS1UZNH6NQ5JNEpqmNMAervicPb9KyWZta1AUwzom5LT1ug140yAJd7DWmqy5tX
-	 gVoewo8wtqcstmkp7CIUZyEywt95OEeM3a2qNlWTHEDN1Z++gexTSkUewJ0JYy7NmxpwH
-	 wOhdIVTO5qA1ik+YJibnQni79YMPQ//w93Uhj6HYioVvm2he0/1MZz/pE4pfUpnPT5RJ5
-	 NsW9eP09/nZweWdi3SS8QIMRUNI6jUlpRYRS6kkidw0tsWokJBHYfEMW5XjCKkFEQZaKp
-	 QLZ8uvl8hE/Z95r7osqBWtrR21dkNk7dbe7kkydV59vW19NV/OIC0I9m09Eq7nDgWfQ==
+	bh=b0KJqKBV446z0zzfFgHkzY5VXCZgdntWU/awX2TmaAw=;
+	b=5mUz+R/KjDW1xeBzN5o2l8vQ2v2niVJNZq+Xt0xHwlmjInLHrKmxPSlZahSOIFrrlB0+
+	 CGLv2/wbIB3MoS74YnQSyDoQdE/VFuMzK8G3Ll+mUfJoLNAo72sIfSzcyZhWB2s3FqQJk
+	 yxShMQ4OVyRhn3VoEDaYkzKL4mXmmsZcv34taeMG937SOOW/IX2e8+hh8Z+CUpFCZj8RB
+	 pzkemHbmiCT+FSsPCEvoAkcy1eSE/d4LuJkMALbNw1ijbKiuAIbc4ZEwKUpffvBpg6HpY
+	 HmB3W7rmm+/J+S1yBLvK0Bif/pfuyZZFvWXyekbSTD54IXqfbw9fBOQCK2reujetZVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIwz5dGW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzunxUqC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1EA606A325;
-	Fri, 11 Dec 2026 22:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011A9606A31A;
+	Fri, 11 Dec 2026 22:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIwz5dGW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995E01F01562;
-	Fri, 11 Dec 2026 22:53:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzunxUqC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B4F1F01562;
+	Fri, 11 Dec 2026 22:55:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029631;
-	bh=kYVkSz99KxDnHi+UguFYh6lKIRKwOlcYc3ULK4TwzpE=;
+	s=k20260515; t=1797029758;
+	bh=b0KJqKBV446z0zzfFgHkzY5VXCZgdntWU/awX2TmaAw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YIwz5dGWJ9ivQQh0XzZwtGOIzyjgrwJ636nXFukp1BoGIP0ghotpYlfZztlaqJYWE
-	 2pqPeaEXdqN3GsD9z5p+wQWWwxRR6rtKPyIp/pVSviRr43Ctc23IKoiELPyCORxFOH
-	 9kIVfPuQC5ZgeiTBiBe82faFjQ1j9lzwmdwxxpsqw3Jt/h+wGBTa8azNloN0KUbNU2
-	 LFaWv31CPOlLrjc5Eqe1MEwGnC55PFgozpOVOsfw9gEyR3zGCw4ZtuoJ7eO3rdksig
-	 T9Wxtp2al6+bPTVfIBEz/ho47U96cWhV9nJiDoAxAOYw63cH7bZawzwv69AIX8W3Mp
-	 Sx3sdnIS0EqtQ==
-Date: Fri, 11 Dec 2026 22:53:35 +0000
+	b=EzunxUqCU3kvl/lkIjCeJb915p9O9pg+jMwy+Uk8ZP6G5jd8fwkPSgEbRF8RMx4Kw
+	 nwkGOwXM5do7fyC7t4Ui7gepCYLD+ch91omCo3BzFFfLzKSFcnWiBS6E8zzLMhjWmk
+	 QbF1KDxLCTE5qIqdNujAMgkDW1zGOz3F0fQU/uCC30Y98nXOHAvoa8Ec+L59Ek44cs
+	 QbO47C6MwR8UpMCc2LFkLzV9yziJM58/eWJZdOK72z99y9PAwW4oJtSWGDfmOOf8Wv
+	 PjmgUBJI5Al3dH9Ux5veaF3RtXBVZLCX/2HznaJw4iZtVWBZSoz+vaVkGgC31k6UGH
+	 EbEqZ0AJ3hIQA==
+Date: Fri, 11 Dec 2026 22:55:44 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ahmed Tiba <ahmed.tiba@arm.com>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
@@ -63,13 +63,12 @@ Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
  pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
  David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
  Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
- sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 12/22] efi/cper: validate the remaining length before
- reading a section
-Message-ID: <20261211225335.75c0a259@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-12-157aac88560b@arm.com>
+ sourabhjain@linux.ibm.com
+Subject: Re: [PATCH v8 17/22] ACPI: APEI: GHES: move vendor record helpers
+Message-ID: <20261211225544.7dafef1d@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-17-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-12-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-17-157aac88560b@arm.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -83,44 +82,13 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 03 Dec 2026 13:40:17 +0000
+On Thu, 03 Dec 2026 13:40:22 +0000
 Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-> cper_estatus_check() enters the section loop whenever any data remains.
-> When a malformed status block leaves fewer than sizeof(*gdata) trailing
-> bytes, acpi_hest_get_size() reads gdata->revision beyond the valid buffer
-> before the existing record-size check can reject it.
-> 
-> Require a complete generic data header before dereferencing the section.
-> 
-> Fixes: c4335fdd3822 ("ACPI: APEI: fix the wrong iteration of generic error status block")
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260708143557.91D601F000E9%40smtp.kernel.org
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+> Shift the vendor record workqueue helpers into ghes_cper.c so both GHES
+> and future DT-based providers can use the same implementation. The change
+> is mechanical and keeps the notifier behavior identical.
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-Might be nice to get a few of these fixes / hardening changes upstream
-even if the rest isn't quite ready yet (or hasn't had enough review).
-
-Jonathan
-
-> ---
->  drivers/firmware/efi/cper.c | 3 +++
->  1 file changed, 3 insertions(+)
 > 
-> diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
-> index 13b3e72c3b62..118953d41cc2 100644
-> --- a/drivers/firmware/efi/cper.c
-> +++ b/drivers/firmware/efi/cper.c
-> @@ -793,6 +793,9 @@ int cper_estatus_check(const struct acpi_hest_generic_status *estatus)
->  	apei_estatus_for_each_section(estatus, gdata) {
->  		int record_size;
->  
-> +		if (data_len < sizeof(*gdata))
-> +			return -EINVAL;
-> +
->  		/*
->  		 * The <acpi/ghes.h> helpers sum these as a signed int, so a
->  		 * huge error_data_length wraps small rather than large and the
-> 
-
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
