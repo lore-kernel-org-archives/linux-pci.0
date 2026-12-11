@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007460;
-	b=mfTAlg30+uUj8kauFU/ca2YG2v3DLaltM7YmhkO7Cp4tT6M+VlkzLNwpZ7GL2ity4ODB
-	 NdozChl5o7zEEyI/dhWA+QtaR+CYhwPzLD3Chm11FkyBL5hm8JQZm4SyTHRtpIL6NtOc1
-	 gT4+r85y+5Q5OTXSqO6iECxR5L8nKVLlrAOGRmuLiUGNXHPgnmgNC8jNUt2HBlAVUHIzb
-	 YdVjaDQL6qenn2le4zkguTzRF7FHPp/rybScOqXeRbEiaN4r96z6G/5SHQ9Mzxwd+fqnW
-	 /O99IoC5NzFqRg76jco4Et4seL8rUbMTfI9iEllif27q/qCVE9WRo0Ww2eILxD7jqYg==
+	t=1797009303;
+	b=ZotuchoHSzxPl9bsz0pKYCku+BsaZdbidMPdsnWzcuj+VdLyazF0UqM2qr7YE2if527r
+	 iAymzQNNhMuXc3K8EC/56PvuT7AxJdIVaahdEG/Ij9fRnLuYzdDfmxCei2zZ/3E13wYQw
+	 ryWG4d5fLYhomrSiiwDhCDSBF/Ql+VJBE66Paynf0brd7AF5VvWagRB7QsjU6RlMr0auv
+	 KjUcc3XHRq8pTS/YnzjyxmsHMSTeHTjnZC75xPN+YMoZ3glz5bZCVBqqQuvKfUY/0w3U5
+	 x17bhd02pAMFrOrPs6T92omJdIDdS4Ywi85bnnRFIt6YUnVu16cbr/iV6C9Ku3jwF3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009303;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=02grEKlzyAMIUVHspVsHpF/UEsNWJyvkELFGq3x+JD4=;
-	b=Gx90RPCnlAA+H/fSA/zGF+io/+qmHuEhubEVCyQpyWT2sSUODHl4AniYZBzHOt11Mwhy
-	 KIG6IJJRJcBWLTlvRXkFhIKp3SgEnx9m4yhtE5OWdbsahpws3qBD/oNVo9YLNKLEHJJ3G
-	 d15N3cVzk8telvf3FjPhybYRx0fwwNWUbEQ8R8uQYF7W1pr5nS7mexnylJUuun2ZVgApr
-	 lQWbnBUT1j/JanbLxOPMiEAkqGfcHG1DnDnlLaKjOiTHuEXzjL79Ruj4+PkVWlvx6XUu5
-	 27oYD5rtf8r4KwO59t4vM9ZzSEGlV+x92L+apAFzwkKHsep04mI+zXnmI7imC6vE+Kg==
+	bh=UdaDcu2/IOxWPprek2Dv4Tb3RTagxDOO6qXygWOP8ok=;
+	b=07IjR14LIJwRbptUwnRTHUY26tRZBfldsV9nedNHnAJGs+Qz/pQi3tPwIJRKoH107YpA
+	 4ImikxNcIA4jtYWLXCH8MRopQXXeBoAiHwIVUqbo9kuKEN1g7v06pvrXmdy4KXwHLG606
+	 YB9iSzxalvmE62rhqM85MVD5iuoCPYqVcqjQNW9WRx+ld4zsWXweVPYkYRhzbOkfEeXcT
+	 pZ76LMGeOoN0PFvJZevbpIBEtGrlsV3OZmiTiW1cREwzz0rw+Bi24Vw4pxwcc3RTglcLv
+	 iD1vHFbwKkcTPXIhVaaJv+nkLzZLGkoyiQvEeUUvT4ccFrc9Az0Q4ElRpPxPkRUgLhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcBp+VBW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dr0NscoK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E19B606A31A;
-	Fri, 11 Dec 2026 16:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659F0606A330
+	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 17:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcBp+VBW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30581F01563;
-	Fri, 11 Dec 2026 16:44:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dr0NscoK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E256E1F01562;
+	Fri, 11 Dec 2026 17:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007459;
-	bh=02grEKlzyAMIUVHspVsHpF/UEsNWJyvkELFGq3x+JD4=;
+	s=k20260515; t=1797009303;
+	bh=UdaDcu2/IOxWPprek2Dv4Tb3RTagxDOO6qXygWOP8ok=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=mcBp+VBWubMKwBv+AI8O0Z8s0zCpK9fgDecQbHjZuNExkjsYTT5BsMmeUC0VLmSdK
-	 0cKuWTRxJjCI0Gm4nZxzEV8fyrA7ZvJmu87XEO/k7VZ56rH/ne+qoTkOM/C+OkZ1DP
-	 1JbZ9ZcGYw5VBASCLfsiPrIiJo6NH4EBPm3qCwXlz1p6lZ343tdPRcZyyHR/wm+lHy
-	 aSsjmHNeeDp+qoOnJxvJtUxHYeQuahwXJWZrh5gaj5p7uVB1OKlMGysh0vaNmqppkf
-	 IAiqE+1TlREXAElbSsvQxDqkRn8jrhJykhYr2G9zYoAqHe+UvrQolLATn/zX2C1qT5
-	 n+PN46Rng+1Hg==
-Message-ID: <sashiko-outbox-264000@kernel.org>
+	b=Dr0NscoKCxkHxTc+vqB8UrKYB543qELUW91p0RcLNm2fnMFi4RYeaKRrRcmgNs++j
+	 PmKDQWNZSvWRxJjKAOqw1TP5nY9Ug+6pxE1McKywfshaZVTeDspNta+CQbnf9M9k3W
+	 Qj2lMtZueVfPjQMMZzcRsRF8EfaqEDrXZkw9xJ3JW3pFuy42tfmjq6M5J+2CzRhlvH
+	 odSlwgVjmIIlZhXi+O+De9RnrxhA7roNEU0zPAKdqiKamPF5SPV673yGfnhJzQeLGF
+	 cG+a3ApNLu0W4p25eKas9oy/pI78bB5I4q/WPOj3mvY2+4sTHJFWW58AhnH2PneiHg
+	 f3ZFIV+WBA7hg==
+Message-ID: <sashiko-outbox-264086@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/12] PCI: endpoint: pci-epf-ntb: Order cmd_handler
- start and stop across both EPC interfaces
+Subject: Re: [PATCH 10/12] PCI: apple: Remove MSI parent IRQ domain on probe
+ failure or removal
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, ntb@lists.linux.dev, linux-pci@vger.kernel.org
-In-Reply-To: <20261211162734.32596-4-lee@kernel.org>
+To: "Lee Jones" <lee@kernel.org>, linux-pci@vger.kernel.org
+In-Reply-To: <20261211162734.32596-11-lee@kernel.org>
 References: <20261211162734.32596-1-lee@kernel.org>
- <20261211162734.32596-4-lee@kernel.org>
+ <20261211162734.32596-11-lee@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -60,66 +60,84 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:44:19 +0000
+Date: Fri, 11 Dec 2026 17:15:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] PCI: endpoint: redundant cancel_delayed_work_sync() and stale
-  kernel-doc
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] PCI: apple: module unload removes active MSI domain without
+  remove callback
+- [Medium] PCI: apple: irq_domain_remove() runs on rmmod before PCI bus
+  teardown
 --
 
-commit c99a07c4ef4405c3ed00d5a8d552a9dda04c5909
+commit 5c64a3a04f746e1e0bcc4f40a3ff2264d6da1ef2
 Author: Lee Jones <lee@kernel.org>
 
-PCI: endpoint: pci-epf-ntb: Order cmd_handler start and stop across both EP=
-C interfaces
+PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
 
-This commit moves cmd_handler queuing out of epf_ntb_epc_init_interface()
-into epf_ntb_epc_init() after both EPC interfaces are initialized, and
-cancels cmd_handler on both interfaces in epf_ntb_epc_cleanup() before
-tearing down either interface.
+This commit saves the struct irq_domain returned by
+msi_create_parent_irq_domain() in apple_msi_init() and registers a
+devm_add_action_or_reset() callback to remove it during devres teardown.
 
-> diff --git a/drivers/pci/endpoint/functions/pci-epf-ntb.c b/drivers/pci/e=
-ndpoint/functions/pci-epf-ntb.c
-> index 39f22c5145c28..d918d050b68c1 100644
-> --- a/drivers/pci/endpoint/functions/pci-epf-ntb.c
-> +++ b/drivers/pci/endpoint/functions/pci-epf-ntb.c
-> @@ -1722,7 +1722,6 @@ static int epf_ntb_epc_init_interface(struct epf_nt=
-b *ntb,
+> diff --git a/drivers/pci/controller/pcie-apple.c b/drivers/pci/controller=
+/pcie-apple.c
+> index bb6f1e58d68fe..043e5b03cbefa 100644
+> --- a/drivers/pci/controller/pcie-apple.c
+> +++ b/drivers/pci/controller/pcie-apple.c
+> @@ -678,8 +678,14 @@ static const struct msi_parent_ops apple_msi_parent_=
+ops =3D {
+>  	.init_dev_msi_info	=3D msi_lib_init_dev_msi_info,
+>  };
+> =20
+> +static void apple_msi_domain_remove(void *data)
+> +{
+> +	irq_domain_remove(data);
+> +}
+
+[Severity: Medium]
+Can apple_msi_domain_remove() run on module unload while child PCI devices
+still hold active MSI mappings?
+
+CONFIG_PCIE_APPLE is tristate and apple_pcie_driver has no .remove callback
+(suppress_bind_attrs only hides sysfs unbind, not rmmod).  On rmmod,
+__device_release_driver() invokes devres_release_all() without stopping or
+removing the PCI root bus first.
+
+Because info.size is set before pcie->nvecs is read, active MSI mappings
+live in domain->revmap_tree.  irq_domain_remove() then hits
+WARN_ON(!radix_tree_empty(&domain->revmap_tree)) and frees the irq_domain
+while child MSI domains and IRQ descriptors still reference it.
+
+[ ... ]
+
+> @@ -713,11 +719,14 @@ static int apple_msi_init(struct apple_pcie *pcie)
+>  		return -ENXIO;
 >  	}
 > =20
->  	INIT_DELAYED_WORK(&ntb->epc[type]->cmd_handler, epf_ntb_cmd_handler);
-> -	queue_work(kpcintb_workqueue, &ntb->epc[type]->cmd_handler.work);
-> =20
->  	return 0;
-> =20
-> @@ -1770,6 +1769,11 @@ static void epf_ntb_epc_cleanup(struct epf_ntb *nt=
-b)
->  {
->  	enum pci_epc_interface_type type;
-> =20
-> +	for (type =3D PRIMARY_INTERFACE; type <=3D SECONDARY_INTERFACE; type++)=
- {
-> +		if (ntb->epc[type])
-> +			cancel_delayed_work_sync(&ntb->epc[type]->cmd_handler);
-> +	}
+> -	if (!msi_create_parent_irq_domain(&info, &apple_msi_parent_ops)) {
+> +	domain =3D msi_create_parent_irq_domain(&info, &apple_msi_parent_ops);
+> +	if (!domain) {
+>  		dev_err(pcie->dev, "failed to create IRQ domain\n");
+>  		return -ENOMEM;
+>  	}
+> -	return 0;
 > +
->  	for (type =3D PRIMARY_INTERFACE; type <=3D SECONDARY_INTERFACE; type++)
->  		epf_ntb_epc_cleanup_interface(ntb, type);
->  }
+> +	return devm_add_action_or_reset(pcie->dev, apple_msi_domain_remove,
+> +					domain);
 
-[Severity: Low]
-Can the cancel_delayed_work_sync(&ntb_epc->cmd_handler) call in
-epf_ntb_epc_cleanup_interface() be removed now?
+[Severity: High]
+Does registering apple_msi_domain_remove() with devm_add_action_or_reset()
+cause a use-after-free of struct irq_domain on rmmod pcie-apple?
 
-Its only callers are epf_ntb_epc_cleanup(), which now cancels cmd_handler
-for both interfaces immediately beforehand, and the err_init_type path in
-epf_ntb_epc_init(), which runs before queue_work() is ever called.
+Without a .remove callback on apple_pcie_driver, unloading the module runs
+devres_release_all() while the PCI root bus is live.  Calling
+irq_domain_remove() with active MSI mappings hits WARN_ON() on revmap_tree
+and frees the irq_domain under live child domains and irq_data entries.
 
-Also, the kernel-doc comment on epf_ntb_epc_init_interface() still states
-that it starts the workqueue to check for commands from the host, which no
-longer matches the implementation.
+Either apple_pcie_driver needs a .remove callback to tear down the PCI root
+bus via pci_host_common_remove() before devres runs, or the driver should
+not be removable as a module.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211162734.3259=
-6-1-lee@kernel.org?part=3D3
+6-1-lee@kernel.org?part=3D10
