@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001097;
-	b=1tDF9dN8ki0QZrIDhXFPlWiTfzLqMUgDdrcR1NLtdg9k6jIhJVGJdgClqqFkWIq+p/a6
-	 ma6dZVei0pdsLM8plOMsR25hFUyNRTpWBKhvNd2TtJ0WxiAjjZhw/8zhMDmTtLSfBdQo9
-	 27hYZLKVl/rl1sOQ9eYts6QSa4DwjETjOKb5ykRrKN1KHyQurt6zyjXYK0tFOCr4yQ6oa
-	 Sd2kNuD3ikbZjibVJH0jX/W/0dcov+GYzqZpWF8DInGRK/jAX8UKMtyyHCuUbSfQ8AErt
-	 IJVSzrpxnpAaWz8nzS49CG1g2CgEdLU9+s776BF1004i9mJk1D8ZzwmtKh52goR9wcQ==
+	t=1797005374;
+	b=WnaUYhN+5EMjhMw95cDiRAxeRsy4wxmcgiKsBYdEHx6z9HR1VIdRYXfLM2VdGR4ExtYb
+	 sBAe3a9IKnr8LgP2TWCrTD70rU4DUKAuRH8FOV6DSOV9/9x/dEs593iF601EFOVGIwB27
+	 Hzz1jh38Hk8pUv0NBZUCxSpq8KU9rzztrK3n2tNwRRhEX2cd+2cJ6XRxduInMXt+z0lls
+	 LbF7fclthuCRP90QoZkVDLLROIlpoqc3IWLjxpPeZJWtRRVV3qvx08hIMEesf6hhvjBai
+	 g6HHL/sGDxFMjTG2D63F+qpLz2eR7I+HvxfMZNQJxIFWIQfOFYlJlbPH+/i69yfIdLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001097;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
-	b=qfx/r997nhbuHN7JHTF3kin/g4SfPXej4kn+Kzsav0GDjWZkcC3wcXZMH6GZCCv05e6r
-	 IPacWd3qfstOJ4EI9mkNUq6R6DK+P3Y+HjKZ5iG07KZSc8PhPmJJ5Q+i0Lbm8tLFWrTAX
-	 0naAlPyZ0qtKbLN7VyOPA72OeDERHbt0NBjHyCBwUweWgNxE48ITKdDbS0lqravKYFH+I
-	 uIiewacavIA/QnhNEYf/lY28COSAVmJD0M1SqZlc9KNLE32tVPEzpKwN8gnA418egMNjA
-	 PKB7a2b8p1y+/tXnjVrbRq93H+RAIL8V341yCcN4bcftUuRy5YMBZSjVLcxwOBMZH6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005374;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=qqPAspL2Hqf5G7pYHXo74w511G3mLAKY4L6M7/PTDAw=;
+	b=wbWYtZ7YARQ+He1pNtm5zHf5ZEfE2lLyanULSVd6iv4UTfkTEzm/MxINlteAzKeLrhLa
+	 5/PKa2Hy8hMKlj14p66r+EOcL0GdoDl2oWPTbwmrpi6DiBTW3hK+RLKc5i0DYyWoQpKEu
+	 TnYlGvtqzgqQGyKD0MdXyTxUlDwTEL3NXJ1gHxZ7PStxxFtt7xtlcEt6QevsBopnwWeQx
+	 BxUNogMUFBHf3z6n+Kfb1zOKI+LcTWNhdREsTtdfwF5wsD01n/9lvrSddJW/2fDG7g+7d
+	 UvF1Z6/wcJoi2m9jKcbnx+XABOPxAURzSP24gttwK/glRIS5HIEvlS5WypbFcULBgVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0JhWw32r;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0679606A681;
-	Fri, 11 Dec 2026 14:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FB6606A32D;
+	Fri, 11 Dec 2026 16:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FB6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E0B81F0156C;
-	Fri, 11 Dec 2026 14:58:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797001096;
-	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ufH4+iJyITivGwSBJfMTQxjc/Ci03xHYdrRFj5oWL7v4G4sxnV6YVhDVwHbSKzNM1
-	 CIIhRh2i4vhsjS2Ke00Vbe+89E3gYC8VJcFfWC1XMB6Tobr7rg26sbCe4oBlm0aI82
-	 YWhIneUS87n58J20G6xk1M2qvpcIYlR+EDLRjMD0=
-Date: Fri, 11 Dec 2026 15:58:13 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Lyude Paul <lyude@redhat.com>,
-	Christian Brauner <brauner@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Dave Ertman <david.m.ertman@intel.com>,
-	Leon Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0JhWw32r
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=qqPAspL2Hqf5G7pYHXo74w511G3mLAKY4L6M7/PTDAw=; b=0JhWw32rjr/H78hNMNhD3rS8J7
+	NwD3AWjB9RYVZpboH9afBiyKhiU58Lz46SW1CXEIT6vooErA9p9+KBVMJrsaPUcWFpgWVzK7lTaKD
+	EuiUj/VvzAGrLmnXbqjd+MOXKakg+8b0eRZUFL1EXZj5isCKnoNjZ1PNhSmGwpGps3sMwBZFGkFaE
+	hiku/7WkyoSQRULsCKMiy5YYqdXK3+oi2xzbE/34xh1BYG0HM4BvR7tKrgYH42OZkTAGX4eoYEqMi
+	5MPb8ypIb72TobiZ5bPVuNMDWgxCeus+XtQyLsSx8troq64WY/q70mPomDiovJ32+/TtG/SSFPC6c
+	6KURtcJQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc3Bb-00000001GeC-3nbu;
+	Fri, 11 Dec 2026 16:09:31 +0000
+Date: Fri, 11 Dec 2026 08:09:31 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Christoph Hellwig <hch@infradead.org>,
+	David Matlack <dmatlack@google.com>, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Alex Williamson <alex@shazbot.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Michal Wilczynski <m.wilczynski@samsung.com>,
-	Ira Weiny <iweiny@kernel.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	driver-core@lists.linux.dev, linux-block@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-	linux-serial@vger.kernel.org, Oliver Mangold <oliver.mangold@pm.me>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
-Subject: Re: [PATCH v23 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-Message-ID: <2026121106-outpour-ominous-af22@gregkh>
-References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
- <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Josh Hilke <jrhilke@google.com>,
+	Lukas Wunner <lukas@wunner.de>, Mike Rapoport <rppt@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Parav Pandit <parav@nvidia.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Pranjal Shrivastava <praan@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>,
+	kexec <kexec-bounces@lists.infradead.org>
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+Message-ID: <axwgO_o0CmKt5Tiu@infradead.org>
+References: <20261202003955.3607156-1-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
+ <aw_GRSQ9qoLhShG4@infradead.org>
+ <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
+ <axEgAvVcYmO606II@infradead.org>
+ <2vxzzeumtyul.fsf@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -102,43 +84,21 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
+In-Reply-To: <2vxzzeumtyul.fsf@kernel.org>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Wed, Dec 09, 2026 at 04:30:00PM +0100, Andreas Hindborg wrote:
-> From: Oliver Mangold <oliver.mangold@pm.me>
+On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
+> >> it, since that's how drivers like vfio-pci are expected to preserve
+> >
+> > The main concert is adding it without a real user, which is a complete
+> > no-go.  But even with a user like vfio-pci (which should have been part
+> > of the series) this looks dangerous enough to not be exported globally.
 > 
-> There are types whose objects may be reference counted in some cases and
-> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
-> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
-> 
-> Therefore, split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
-> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
-> conversion is sound for the type. A type that implements `Ownable` may
-> only implement the marker trait if it allows an `ARef<T>` to exist
-> together with an `Owned<T>`.
-> 
-> - Rename `AlwaysRefCounted` to `RefCounted`.
-> - Add a new unsafe trait `AlwaysRefCounted`.
-> - Implement the new trait `AlwaysRefCounted` for the newly renamed
->   `RefCounted` implementations. This leaves functionality of existing
->   implementers of `AlwaysRefCounted` intact.
-> 
-> Suggested-by: Alice Ryhl <aliceryhl@google.com>
-> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
-> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
->   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
->   safety comments. ]
-> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
-> Acked-by: Danilo Krummrich <dakr@kernel.org>
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Acked-by: Uwe Kleine-König <ukleinek@kernel.org> # for pwm.rs
-> Acked-by: Christian Brauner <brauner@kernel.org> # fs, pid_namespace
-> Acked-by: Markus Probst <markus.probst@posteo.de> # serdev
-> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
-> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> Why do you say it is dangerous? What's so bad with modules being able to
+> register with live update?
 
+That you can now persist arbitrary state for every piece of loadable
+code.  This includes every bit of malware.
 
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
