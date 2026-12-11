@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946303;
-	b=whYox2Vct9Eb3pnKrcZQ4URwtyQ4y0qW8Sz7chqg5TmoqVSriAQ9kBJFdp6rOKhVa9Az
-	 tmFAeSlSExzi7oh1XKtNtcgfavyFnOPgCnHN0Dob/VE3KCZPrWL2N4LJJ9CFAKEw3qM0K
-	 qGIJLHQTPriwdSxJposNPDkyqT3E87zgGACaX6IwOHvs60xA8t5aEJk3kikH2MVbOxvKw
-	 z2rpeu0DyHtRIaa0WI+oEbSW19XekIZIgPf3rMfwTaLd1QbXWMM9biM0bCjIoevoSmXW0
-	 CxmRG3TZbNcIv3szlobVOEsST4EAbPaBRPTl3lSEbUQOJhjmCyPZfZfPmQxnp/eRPYA==
+	t=1796947559;
+	b=baonukGKt6jy7iDMI6d+79LZvJWWdtU9CvIAIFkwI0FNl614ClRmxvTgQ+IIrX3xtdSd
+	 naZ8jO5HyygaKXKzI9S44DaKx1x6Jkri6pcQnYRXOF1wHB2FOcN63L7a+RTKJeIZyvxAJ
+	 yZIfu7EWCfpT1raJ6kRLtahXpHxQ3s0Wl71IG2uC0vBTlI4f5LmaXJSgR446SxJwLWfuM
+	 x2eUNjVJdfvUXEG4ilpRGboYkh/8+b6vbdV1n00Hz8GZb66RWRQ6BblX2GrdB6arEZnlq
+	 x8SA5tzblMQfQ8iroNXSmnjggOW8djWKggMdMXMues0enZ+LzxHBWBvUBYCDooGRPPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946303;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
-	 In-Reply-To;
-	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
-	b=jp95rQOx/OViR9CwTYdkKzXoNEp7nqhBimm0O/L8zP3A5LhglFn8EKfu3ASkjut5iwH7
-	 qK09o5zbyp6wzmgU7o9vKVWdIqngJy3byQG8gBT5eSfx92Rt0tt+sc1UIyZiD/PU9f/LL
-	 KOwKRZh2ZW3+l2tovXbcKX3dVzorqofvrne371sSL3O59BlyIz3JpZ3mBrFWHixyudGUI
-	 76ifXDGvNNQdAr5CjiBECeeYEZabqioyjmiXexB+X5IfpNu0JQiGawmPcl9/Nt5MKoNMr
-	 O9Wv0e7XQIEUjHCGCguA8ZZuVHH1YX5kPdgyGpqyRmolNbg7Ba6yXX72uJC1dzPoDXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947559;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nGahCM9AXRCVCtjWIebKCpZZeCkmywdZDnFd+YpWvPI=;
+	b=QSRgasDRhq4vZ627vi0CjJtXw9zz85BMTuMTquXJc2WFN/EgjGcVqXQBFDbJB4QmF4FK
+	 59zuIbaWBJsyVLkmm1BTXMrTC7VVRQk9CLyrI2s0mPPT7nV4OK6mVLjK4Y3ZHwsxoid/x
+	 WLhoCL/L+MvwbP8Vu+M7iOG8atuClZP92NKD5EPMAABEWJ7J/yEPF9Bcv6QD88C7T8lus
+	 LySf8oDoLXv+O3l/gesRUrf3uYsazzNmUsCE9TNjKgu4EZOl1QSuNk4hB9HYzNEVqP9sH
+	 ilGuxKCvaXJXmzK8PTXwUcc/fvP/HhAJdPWW4RPUF0nsRYCJsLNfgBQS21Fbz9NOfGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7W7Al3p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15847606A31A;
-	Thu, 10 Dec 2026 23:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE87606A31A
+	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 00:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8531F0092B;
-	Thu, 10 Dec 2026 23:44:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7W7Al3p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67A391F0093B;
+	Fri, 11 Dec 2026 00:05:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946302;
-	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=N95gm+5c7er1HmCjbYVcJLFmVrxDV2FOroUPWkU23bnuoqxSMwPsTtJpTM+B32juY
-	 M2fb+MN11Gq5r19I0jlY8QMe0dpy94ZZXh0WhgHBb+3bKB+55UB2TFSE0NctP60j0S
-	 W0jLJ+VVaWB6tLg9yp2cy7uZn52YmNEKerCLTj21Mb7PMpczkWvtcD1Hxoo8/ik1ft
-	 EZZco2kNTlEPWrz1+TCf4k/nQU6EDs1SrMa8UhHEt214uk/uDMINFGbrE95wbvcsHe
-	 bEqgLrHW241RunoYHjGo3G1eF6flgsf2hjJy90guUsi9I9KbpKPn9Fg3kdIWAN0Hw9
-	 eizMtvnQbFrzA==
+	s=k20260515; t=1796947559;
+	bh=nGahCM9AXRCVCtjWIebKCpZZeCkmywdZDnFd+YpWvPI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I7W7Al3pKxjCULdjsrvr+atgbuhNsKceGWjJuVmGSPx2QovZIwI86ZWr+r2Qyl90c
+	 ZUQT9AihyZi3yZwtNmRl2DvOYs2OZQHCbtN1TWtAj436FNxABRCVcZO++I2FUHKijD
+	 0+4Gs18h1BbtI4M13fboodJ0VpWtoxeVUU8tA8rbrS/emKC57IPYAIaQNVH8fRD3Za
+	 q77CGJ7N5+0lXuPMupmuae22tjWlnprvi6gVICClBpDufF3ZTWu9ARlfx0weFJ+J8g
+	 sc65AuXgyt8zfaZDRYH78Tn4Y+GvnK2q1nefDH9UxSk7yaU6+acJzLzFU1XSLAseTW
+	 XnQDxlBtSZWHA==
+Message-ID: <sashiko-outbox-262236@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/3] PCI: Save Root Port state before resetting it
+ with reset_root_port()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261210234128.373447-2-rosenp@gmail.com>
+References: <20261210234128.373447-1-rosenp@gmail.com>
+ <20261210234128.373447-2-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,86 +60,60 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 00:44:53 +0100
-Message-Id: <DNHGAQY4DNC5.3160IK87MIZDJ@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 7/7] rust: vfio: pci: add Operations::bar_len()
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
- <20261210154611.2648364-8-xinmengs@nvidia.com>
-In-Reply-To: <20261210154611.2648364-8-xinmengs@nvidia.com>
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 00:05:58 +0000
 
-On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> +    #[optional]
-> +    fn bar_len<'res>(
-> +        _reg_data: &Self::RegistrationData<'res>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'res>>,
-> +        _bar: u32,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: pcibios_reset_secondary_bus() clobbers saved state on
+  retry after failure
+--
 
-IIUC, this is already guaranteed to be < PCI_STD_NUM_BARS, so it would be n=
-ice
-to capture this invariant with a new type, maybe pci::StandardBarIndex in
-pci/io.rs with a re-export from pci.rs.  It can have both an unsafe constru=
-ctor
-and a fallible safe constructor that checks the range.
+commit 40687ae8d168c5327d70f16fc1b973ceddcbcec7
+Author: Rosen Penev <rosenp@gmail.com>
 
-> +/// Returns the size of BAR `bar` as userspace sees it: the size from [`=
-Operations::bar_len`],
-> +/// capped at the size of the PCI resource, or else the size of the reso=
-urce.
-> +///
-> +/// # Safety
-> +///
-> +/// `vdev` must belong to a registered `Device<T>` whose open data exist=
-s and is not destroyed
-> +/// before return, and `bar` must be the index of a standard BAR.
-> +unsafe fn presented_bar_len<T: Operations>(
-> +    vdev: *mut bindings::vfio_pci_core_device,
-> +    bar: c_int,
-> +) -> bindings::resource_size_t {
+PCI: Save Root Port state before resetting it with reset_root_port()
 
-I think the function can be safe, consider this signature.
+This commit adds a pci_save_state() call in pcibios_reset_secondary_bus()
+before invoking host->reset_root_port() so that the Root Port's current
+configuration space is saved prior to reset.
 
-	impl<T: Operations> Device<T, DataQuery> {
-	    fn presented_bar_len(&self, bar: pci::StandardBarIndex) -> ResourceSiz=
-e {}
-	}
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index e2607cc84ff1c..50e8e248058a8 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -5100,6 +5100,12 @@ void __weak pcibios_reset_secondary_bus(struct pci=
+_dev *dev)
+>  	int ret;
+> =20
+>  	if (pci_is_root_bus(dev->bus) && host->reset_root_port) {
+> +		/*
+> +		 * The state saved when the port was enumerated or probed may
+> +		 * predate changes made since, e.g. memory decoding enabled
+> +		 * once a device below the port was enabled.
+> +		 */
+> +		pci_save_state(dev);
+>  		ret =3D host->reset_root_port(host, dev);
+>  		if (ret)
+>  			pci_err(dev, "Failed to reset Root Port: %d\n", ret);
 
-> +    // SAFETY: `vdev` is a live `vfio_pci_core_device`, whose `pdev` is =
-the device bound to
-> +    // this driver, and `bar` is one of its standard BARs.
-> +    let physical =3D unsafe { bindings::pci_resource_len((*vdev).pdev, b=
-ar) };
+[Severity: Medium]
+Can calling pci_save_state() unconditionally here clobber the Root Port's
+saved config space on a retry after host->reset_root_port() fails?
 
-If we add
+When host->reset_root_port() fails, pci_restore_state() is skipped while
+the saved state is still valid.  In qcom_pcie_reset_root_port(),
+qcom_pcie_host_deinit() wipes config space and dw_pcie_setup_rc() leaves
+bridge windows zeroed before dw_pcie_wait_for_link() can fail with -EIO.
 
-	impl<T: Operations, Ctx: DeviceContext> Device<T, Ctx> {
-	    fn pci_device(&self) -> &pci::Device {}
-	}
+A subsequent reset attempt then saves those wiped defaults over the valid
+saved state, so even if the retry succeeds, pci_restore_state() leaves
+downstream devices unreachable.  If rockchip_pcie_rc_reset_root_port()
+fails with controller clocks disabled, a retry also reads unclocked DBI.
 
-this just becomes
+Skipping pci_save_state() when a prior reset failed and left the port
+unrestored would avoid both clobbering the saved state and unclocked reads.
 
-	vdev.pci_device().resource_len()
-
-Thanks,
-Danilo
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210234128.3734=
+47-1-rosenp@gmail.com?part=3D1
