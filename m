@@ -1,60 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992280;
-	b=NUSjiOA3ZpRYGCtfTBli6gO2nk7QVIzfVmdQ3OgH7S3g+1E4keS8w/OBFvRKKRtSGmlo
-	 DaDMa7uhk0QhliMZxB2eturyewjQAvTdiq1infKcEGv9gLnjMow31dN3ICosB7emWc/c+
-	 2QjGTiV8GgttwSRe0evtrXJ7Dwcv5/Wk26GjHj59F4wEa0MtVIub/2O3MC6diUvLqlf0H
-	 hpcowSIkzospztaKov4aFY1SzRjj4LYCbWrpaKBPV/COpvslkEfbDAACg3/CmDss8dRsU
-	 3oPxhDcOzFClsl7KXJRV6EbNsy9WUaUvFt2Unft5xOxHuFUBSCKixaSSNTvcHgBKOvg==
+	t=1796992550;
+	b=mRLdSsbcgsPZNRHe5sOJcLI8mGJ4kVo/CLHSqvmRVaGbeLEenxuSfb0h+IGrIzYNkquV
+	 DJc8/ucfHyZO9IfFpsfwrTP8A4YbyfK7oP4vy4njhCleWqh9HllnUxRBmzQgZ/X6l69wv
+	 1EOYpRCMMs210I6ifefpczasiS35rUdkdtVGIGiGCqcH2X8dFzq0UIsHnvVldaRw/00vr
+	 iEamyBkyodWI1K4Otjy63ClQD9WxVa8BsS0AiQyrrDVv0dXCJ29+aNanEbe+cFec5MZfa
+	 tmZF0YfQawNmWITxaY1S0oCTPd8ttyXHhlcISLftA0nUD8790wJbJKoMKTyhZqkKemg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992280;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UEIDUONSGidlTrVtjOJ2MqwysANuc/qbmLZusp94L0c=;
-	b=BB3XolYXxpl2MNwpbPaOb7wWmzda5jFXnJHDRoYIxlGlp3RuKyaNlb3aAl9rJ7CV0n6F
-	 COLoHtQjhqiQvAnYE+rO1zV6i5osWFHxduRGUWXrfXZXY0ntTe8FDIcuONzczLP/rPuFg
-	 54m0W++sC/b/5liKk+ksfWjiY7NqnuyjdjmNKCIB9REX6ufTfaCQsvqy2zOEDEaXrqdqk
-	 Ve2P1BA/CskriWOJp4kZYzG2DL9tXFA83HMo6er9MEC58wJhB5h1VMn7MdVXpS2ELVzef
-	 /F78hHQApKP+2ZeDxFtwGDeaWdkuMSCMkJP8HvZ0OF+PlrjBZrZpuln70GvCOtYrJWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992550;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ahi5ge7zGWM8pqXr65VBFZcB3Fu9mGStY8bwqB2wL9c=;
+	b=WMwKv5lkjEfCnofIfQb02Gt1DoV46HRlqZlBeNWsqdYyE2wY8ubMQW6AJhctnFpihNab
+	 dm2UJmyrTSXzL843lxOaQpeDpcTh/5AnFbR6H42W1bTOG96yWZ3swsUiHbE5ADjurmfvs
+	 VEn8jUJpV0A7RgI4Cfs8f9DYitRig9dBel+NlpBgg4Ds53zIZ2CKMJ6/d5DL3eyx3fDq7
+	 Y5oEGbu1ooD+HkbymOgQQuHqnm48HhY1d3t170a/9bFBvOilfWaOO3masDNB6/z3zWjVC
+	 NDNNvGeIQbsaEZFT2Um7lO9np0eS7RozcfRb5UcGM6u8e3eHhgX0/6XBYx44fg0Ml9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dawidwrobel.com;
-	spf=pass smtp.mailfrom=dawidwrobel.com;
-	dkim=pass header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=McqjV6Qu;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9D2606A31A;
-	Fri, 11 Dec 2026 12:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE9D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dawidwrobel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dawidwrobel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dawidwrobel.com header.i=@dawidwrobel.com header.a=rsa-sha256 header.s=protonmail2 header.b=McqjV6Qu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dawidwrobel.com;
-	s=protonmail2; t=1796992277; x=1797251477;
-	bh=UEIDUONSGidlTrVtjOJ2MqwysANuc/qbmLZusp94L0c=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=McqjV6QuYEleI2sYH+SburbWaDambnT77PdnDlQQpipr20fs5cXLlZ7tOKQDBLvCu
-	 RZ8HkuapHQ5kVEjK2r0abOunYBk4A2aUWM7nCd5UxrQR+hTjBM01nJvGwivj7miHGG
-	 foSIAm9LMoody8BLHvdtwoXZbc58Sno98TImqlpG5PCCyb8GiAVa0LrCUmD+xiljYo
-	 ejDucsD+Kvcx9B+OSLNHxawAKvbc8uM8UY614a5Z16sxYhzxqP+TvnVQ8G5oaYEUN9
-	 Cx71m6D0UJAZSu2YTEcLqDy0xrL9BF3KSe+PY549ND7Jp5IDNmN+ulNOz+mVYY/IhJ
-	 xdwD7efTjQ9dg==
-Date: Fri, 11 Dec 2026 12:31:13 +0000
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Manivannan Sadhasivam <mani@kernel.org>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Abel Vesa <abelvesa@kernel.org>
-From: Dawid Wrobel <me@dawidwrobel.com>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Kishore Batta <kishore.batta@oss.qualcomm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>, Chris Lew <christopher.lew@oss.qualcomm.com>, Daniel J Blueman <daniel@quora.org>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC 2/7] bus: mhi: host: pci_generic: add a DT-selected flashless SDX55M profile
-Message-ID: <a21e0028-16c2-4351-be25-4571e2af71dd@dawidwrobel.com>
-In-Reply-To: <47579ba0-0048-4549-822d-688b9a8da106@oss.qualcomm.com>
-References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com> <20261211-work-sdx55m-rfc-b4-v1-2-760486466777@dawidwrobel.com> <47579ba0-0048-4549-822d-688b9a8da106@oss.qualcomm.com>
-Feedback-ID: 173987960:user:proton
-X-Pm-Message-ID: a8d7fbdd3ff2259eb392dadfb372d2537c9f8ddb
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BA2606A6AF;
+	Fri, 11 Dec 2026 12:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75BA2606A6AF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id 12A5F10045D; Fri, 11 Dec 2026 13:35:44 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id EA4DFC1162; Fri, 11 Dec 2026 12:55:41 +0100 (CET)
+Date: Fri, 11 Dec 2026 12:55:41 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v3 14/30] MIPS: SGI-IP27: pick the bridge DMA address
+ form by mask
+Message-ID: <axvkvROyt2m6TW4g@alpha.franken.de>
+References: <cover.1796598827.git.kaloz@kernel.org>
+ <0382ee824325dddf051cdd3b7e413903f3ebd37b.1796598827.git.kaloz@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,32 +52,36 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0382ee824325dddf051cdd3b7e413903f3ebd37b.1796598827.git.kaloz@kernel.org>
 
-On 11.12.2026 13:18, Dawid Wrobel wrote:
-> On 11.12.2026 11:31, Konrad Dybcio wrote:
->=20
->> Can we not discern them by the fact that the flashless one requests
->> more images then? (i.e. runtime detection, no dt flag)
->=20
-> I think we learn about that too late, i.e. it shows its flashless nature
-> after sbl1, when it sends a Sahara HELLO, but for that to happen,
-> pci_generic first needs to set the SAHARA channels, etc.
->=20
+On Mon, Dec 07, 2026 at 12:39:28PM +0100, Imre Kaloz wrote:
+> A device with a 64-bit mask gets the 64-bit direct-mapped DMA form,
+> which on XBridge and PIC needs bit 55; without it DMA buffers keep
+> stale data. Only ip27-xtalk.c flags XBridge and PIC. Outside PCI-X
+> mode, narrower devices behind any bridge use the 2GB 32-bit window,
+> with SWIOTLB bouncing buffers above it and ZONE_DMA32 serving coherent
+> ones.
+> 
+> The 64MB bounce pool comes from node 0 whenever DRAM passes 2GB. A
+> later patch flags PIC.
+> 
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+> ---
+>  arch/mips/Kconfig                          |  3 +
+>  arch/mips/include/asm/pci/bridge.h         |  7 ++
+>  arch/mips/pci/pci-xtalk-bridge.c           | 96 +++++++++++++++++++++-
+>  arch/mips/sgi-ip27/ip27-memory.c           | 18 ++++
+>  arch/mips/sgi-ip27/ip27-xtalk.c            | 15 +++-
+>  include/linux/pci_ids.h                    |  1 +
+>  include/linux/platform_data/xtalk-bridge.h |  2 +
+>  7 files changed, 137 insertions(+), 5 deletions(-)
 
-Well actually, my LLM corrects me here: it should be possible, but it
-involves creating a catch-all/superset profile for all these 0306
-modems, where the host either:
-- pushes sbl1 over BHI, and once in SBL EE, serves its
-  Sahara HELLO and the images, then AMSS,
-- or finds the modem already booted on its own, so it goes
-  straight to AMSS.
+applied to mips-next
 
-This is a larger change, though, and I can't test this on all the modem
-variants it touches.
+Thomas.
 
---=20
-Regards,
-Dawid
-
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
