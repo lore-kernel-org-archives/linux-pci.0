@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958863;
-	b=Pk9q7ya3QWzZQp2ikfPG4yC15lvrYjZhCZHik+ttOARRA/Y9pkvd/AdT1QI0Ah8GuhsE
-	 7atUKwquEko0yEsB0xBuk8hJpOUKfwlCZgIiLZ6trtFnfGHYF1ElMIuh414b8ViPWJnNk
-	 IJ1U06731RChNph58WY/jnq3ZYgz/tBZkgQWHSOJQab7luli+/Y2TGC6cl19io4r+i8I0
-	 phVCvuAx3IkuDbov/7pk0qNO6ruXsT07iaBVvkXt68hoTfOkV6f7hQZMSPeFBoGxv1ZdK
-	 t7rM7ZaKSmkm0oShpDaR+eQgXYjI5KrcgUV9DkgqrozjlF8A625xoWo/zlRBbhzJHEQ==
+	t=1796959378;
+	b=a+gDRhHmP9i8KdhPt9C6DRUgYkK9CXhJO/iT0JYymUwUyB1t1ZHqHIlCYeBcFz4y5BgZ
+	 hY13hrnrhvoUWXNmD6vNS6kVw6kuwKjkLb1YIRyAwDSVFSsw5hGw8UFsmgTA93EmJ7HEN
+	 fcTbAbIz7zjR8DWSYwUhS3pBk9vRApQk3yrX7aL4qpm2E2nwhROdGodhg/8L6wG/wEOLw
+	 oRWFvszTgmHW4tNM7KQ4bH5D8KdcPcVDffv+s8aBn/J32p4jE5bNs/QkcLr0u33GlqjYI
+	 NLCnMyqSnfdbhuUlUUevt7NeYpbZ5nnO7IUXayAhiPpCj1xJ+LNQyIU/Ud0NqGn7WXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958863;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=ASAkOpnjYJ43XGgxvejQtafeL3YJExZBLzwCFEHYUq0=;
-	b=Q1hkSbjOQe0xGMbDa3eT90ueKZ3NQdH5D9dWPq9aq73OH8HOt0u/syZpIQf5v/swOnXN
-	 4E+umg0JeNIJX7dCB2KC9bwZ3r62LVuqI+3r+x2AauMx4esXQKZHoo1hoG+gA51oJoQbs
-	 8t7A/HqrxWzJqs8e9PyzSKksrKvQ+mzAOydQPVYE0RpsZOjwkwzT1x2X9kuthtm4mXep3
-	 nzHHXxggl0Wrc6C+h56laLtbL31bxOSrdGJETtNlyf/Kockbv4pdiweZE/n3thhPPmBUB
-	 J8gL0bLKEvnELpGgRaCoa4epQOu0ft7tvbsf82TZn+s8GLYgY/tw2loEKqiNHH0GYog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959378;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yr+YKho6T9YBmfs8kSe4pJ2IsJyT8b18KnHjXcUZrbc=;
+	b=s5Le7vp3jrE3N6hPYoVpIpJayVChnHLLm+1A4bqLOTqjqx22ePrTnOiwSuutLWkuuX0Z
+	 PNq/z5abHswk1Wj6c+lNk0QUi+ohlH2mPslgNyPRE1QpKUqUYC3y0vjDwDa0lVjpzGkTl
+	 eb1nC6RuJg2ge7GDB+xNpF/3JqTVJiby/05syozwt33LSgwa3flBOErFvbfhxJIUu3QbG
+	 jry+QMW38X9uCncAjFMr9T6PDEJA9ux9pkEEyyJwpGQHcrlLum8mQLg3YK5vzE278pbfQ
+	 0a0RrMly3TbC7rUiNzy0m0Vv45HwQ5FXtrP8TeXp7lf7W7ASKRCWaQ0FL+d3xZrUHGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b="g8/Pbx1m";
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2TIlcm+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80965606A31A
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 03:14:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80965606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5469606A31A
+	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 03:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=g8/Pbx1m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796958854;
-	bh=QJ1CQkgB0ELQffmpH+kGLXqoYJnx0NLVjYZPpzcljuE=;
-	h=From:Date:Subject:To:Cc:From;
-	b=g8/Pbx1m1/DE/8NMFW7s88hJjuK3SQFqNasGSi2krtCay8JY+zudyYNLPW9vwWj+Y
-	 CmdaRB9gvVyFdQYOqhTy6q8QVe/Xj/GokOieuNvYzZsYrAb1kiT/17ILXdFv2ACAy3
-	 Q89rBN0DcteZm+M/v9me9yRf82RbQRaEl54hoa9t6/3BC+lfbfGBCoyZAyHezS03PC
-	 6dDqm9HM9fkSGJSkO0fwH9KCLEJEncR9+PQhjAWIHqOn+zt8UadiLNb0s68dfcKCQX
-	 4PgvarAvKRmQu49CkVW5VBCa+K4x8Ru9+k3CRwUaa8dhErGe3JF7fcy4baZNPW9jgv
-	 Q0qExHmegnurw==
-Received: from dog.kanata.rendec.net (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 0B7C11C01E4;
-	Fri, 11 Dec 2026 05:14:12 +0200 (EET)
-From: Radu Rendec <radu@rendec.net>
-Date: Thu, 10 Dec 2026 22:13:53 -0500
-Subject: [PATCH] PCI: dwc: Fix extraneous '\n' in dev_info() message
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2TIlcm+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 675A01F0092B;
+	Fri, 11 Dec 2026 03:22:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796959377;
+	bh=yr+YKho6T9YBmfs8kSe4pJ2IsJyT8b18KnHjXcUZrbc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d2TIlcm+3Oa1fTWcHecz5VB2iS2+TcAZ0wr3Q0y/hCIVLLxL9DBZIZM6aczJ10glG
+	 qXVInno1vYR1+QCPDZdyREyBbYjB3HYE8pJtGYcMlKGqqt6SylfZOjA0xFQ2cx41i7
+	 Wr+DpqKqKqy/jL96HrhfGVJfKV8mmpRbv/+KtMAtnKUWSZaZz6NfUd8DwXjroPGvNT
+	 h7HJm3QFGmI9z8KmjThJLMzIjlmYOuTDL8ai6Iejv83ZeuQh8IB2i7KsFeemoZmeTb
+	 CNGOkR5Nd271ClnXN5inHDuFZ21XB1ABoxThLKhwnt4IonYSY8efbkdLW9eOg9kGA/
+	 Rd8zgDAXY74Bg==
+Message-ID: <sashiko-outbox-262476@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: dwc: Fix extraneous '\n' in dev_info() message
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Radu Rendec" <radu@rendec.net>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261210-dw_pcie-msg-v1-1-7022489631ad@rendec.net>
+References: <20261210-dw_pcie-msg-v1-1-7022489631ad@rendec.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,50 +59,32 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-dw_pcie-msg-v1-1-7022489631ad@rendec.net>
-X-B4-Tracking: v=1; b=H4sIAHBqG2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MD3ZTy+ILkzFTd3OJ0XZO0VGMLs0TjFEsjSyWgjoKi1LTMCrBp0bG
- 1tQA6s6bcXQAAAA==
-X-Change-ID: 20261210-dw_pcie-msg-4fe386a3d929
-To: Jingoo Han <jingoohan1@gmail.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: linux-pci@vger.kernel.org, Radu Rendec <radu@rendec.net>
-X-Mailer: b4 0.14.2
+Date: Fri, 11 Dec 2026 03:22:56 +0000
 
-One of the dev_info() messages related to fixups has an extraneous '\n'
-in the middle, which makes it look ugly/confusing in the kernel log. It
-is also inconsistent with the other messages in the same code area.
-Remove the extraneous '\n'.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: dwc: missing Fixes trailer for dev_info() newline fix
+--
 
-Signed-off-by: Radu Rendec <radu@rendec.net>
----
- drivers/pci/controller/dwc/pcie-designware.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+commit ed11935bb4af5537243f9a203a881364af2e5ab0
+Author: Radu Rendec <radu@rendec.net>
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
-index 12f102f48d5d5da379abf106b4748edc55b54766..b34ed7c0fcf3889cdd603a547c50c74454e45b68 100644
---- a/drivers/pci/controller/dwc/pcie-designware.c
-+++ b/drivers/pci/controller/dwc/pcie-designware.c
-@@ -1351,7 +1351,7 @@ resource_size_t dw_pcie_parent_bus_offset(struct dw_pcie *pci,
- 		 * Log a note if devicetree didn't describe a translation.
- 		 */
- 		if (reg_addr == cpu_phys_addr)
--			dev_info(dev, "%s reg[%d] %#010llx == cpu %#010llx\n; no fixup was ever needed for this devicetree\n",
-+			dev_info(dev, "%s reg[%d] %#010llx == cpu %#010llx; no fixup was ever needed for this devicetree\n",
- 				 reg_name, index, reg_addr,
- 				 (unsigned long long) cpu_phys_addr);
- 	} else {
+> PCI: dwc: Fix extraneous '\n' in dev_info() message
+>
+> One of the dev_info() messages related to fixups has an extraneous '\n'
+> in the middle, which makes it look ugly/confusing in the kernel log. It
+> is also inconsistent with the other messages in the same code area.
+> Remove the extraneous '\n'.
+>
+> Signed-off-by: Radu Rendec <radu@rendec.net>
 
----
-base-commit: 17e6e84b2d0a9fe8d44fb3bf491cfea0729ebc19
-change-id: 20261210-dw_pcie-msg-4fe386a3d929
+[Severity: Low]
+This fixes the extraneous newline in dw_pcie_parent_bus_offset().  Should
+this include:
 
-Best regards,
--- 
-Radu Rendec <radu@rendec.net>
+  Fixes: 3b69e1d3815f ("PCI: dwc: Add dw_pcie_parent_bus_offset() checking =
+and debug")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-dw_pcie-ms=
+g-v1-1-7022489631ad@rendec.net?part=3D1
