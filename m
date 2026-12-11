@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023881;
-	b=SvfiSYdym3oHUHysGhJ+QQWbxj1SEbpCAGB2TiP7gwEDPhYqEVr5gFbZ+CqjxlzqqXqg
-	 o1CdINQv7j2HSHNQ8U3ew72gaaXM13A33w2drWmdZGSkSchvLqbHI0Zxbi7eFd2ZouDAm
-	 cNkMlK+3gryI6R7vDrrIcsNXEwu5nNpdTzn1/82575jkwLuhTtA0R0ZQO507Nk4q6T5x5
-	 09YQGFSgHkPLZw3/x4fp81TQ91aADpjhmOIOkdDuS4qifhSpWnvKs74yXOjm+egYyyqmB
-	 6j92kusuaDQ46UyR7CjQMKdZeQfMw9uX+nVzuJyJkruqUxREFf6ZyyRqHSsDgUVCGIQ==
+	t=1797024392;
+	b=D35eGHfO9lIbjH2VAyF8TpzxTwQn11S1Trwo3YeeJiWvOQPEYwzHvzY/NvdSIjo4Q31Z
+	 C7inBTXTaYAgI00sx6hSybWG5DYb+8UPwdj3dTIrJW5jXKKdfgCAw+MYpiYsebZT58Piz
+	 1pjmFYB7j1Un5Zi5HxXIi17Bj+WSSWQuNRShXFeIJBAu1CF6XG4Z3b8qx6i7N/XkYElaj
+	 1xv1Jh3mpeZVTVSWUGDzYSbZOpSxnzGPR4cWKzfQc/b09/TttK1HScmMCRiBBnJAfz901
+	 Pmk/cm7cKSGWZxFs4SWs2SnLIzwSkqB+ipGJaSbWhI6xpI7cGMZzc7svaphwrdlHshg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023881;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=DXi4erJdrX6pV/+E97oe9lregRugVl73aJWLijGq16E=;
-	b=d1cjqnsa9Ixg93HazpzNlGD0kVsaOV+AzJbGKltSR7aSvDaw6kFZHDP+aoRK1V8Ixb3c
-	 fCRvq3slQxxsV84LMSZUqsEWQkL1hf2wkChd9CaRoON8ls6VDlNybb85QR0QLXvH25DwM
-	 sP643/4PRNzjDJE731/kEhj4hBM74Zk3WBdmii+ETTMMEOV8E+/OUHtB5CDKV3YULb+/V
-	 DvdEhG8XDnEnsm9hdt9eajzhDdnq5JFt1D7vhKB+i+SIFTnIPl4oUfW0N940zNGNbBxva
-	 g37WNgFq37mwJlV2MdBkW0aPo5uDCHgvj2wZ3buKNvLpW7jQnPcFHtj5A0e1nNffwTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024392;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hg/Ii7/qpR+2D5w4v8S9MYd0XQMHu2zSR+4IVfxR6zE=;
+	b=ht4Bku0Em2y9iGx1gTYiz5zsvNFWIg26gvwKD56XBQUd9O7W8KIKnPkwq/AsE4KuMbSP
+	 6zKIu40CC3Aht2r/32bHPSfoaLXWViWzHMS7AeqCjOIRmDGGNz78plyeh3AjUWPmOZK8q
+	 sp/LqMq5q3imcnxE7YfK55+sY9hgWHuy1+Rde7D5RQXdt6R73cb8j3gj8tkHBMlImcZlD
+	 6wKHFPrSl7gpBWwV1F/ZTygpLfRRkzMsRHBfmAymTtgyjmrEB/2p93jgWswFVJA/Wxk/O
+	 KN602kFox4xflW7sg+4HjuBrZiJjh7zSmWPuXsE9IvHAeGdsDU0DKzNLh/ct1xmuvXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXrbmcXK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EL/T5owZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2679C606A31A;
-	Fri, 11 Dec 2026 21:18:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C63B606A334;
+	Fri, 11 Dec 2026 21:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXrbmcXK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87B201F01562;
-	Fri, 11 Dec 2026 21:18:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EL/T5owZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 288FA1F01564;
+	Fri, 11 Dec 2026 21:26:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023880;
-	bh=DXi4erJdrX6pV/+E97oe9lregRugVl73aJWLijGq16E=;
-	h=Date:From:To:Cc:Subject;
-	b=SXrbmcXKvNUgdaiCgfV/ReK8fjbrP+6uIxraZKqGE597T9eBoBU00v9fDr3V1m7e6
-	 34d7Uc+fRlA6yugFH/Zirtzkk6VQphE7+Pem3oWZ7nWIvuLm3xfBgs0+MMVkmiK28Y
-	 6wWOLPp2fVHYoON+8/yKnfJvTM8A5PSk2BQXItB4gpPWZ3mj71I3zyHZk/T0C5EesI
-	 9S8RK6Ii65+u2tM4st33jk517smSyPvFB4ocwmWi8L5o1ROJ1G/FtIRX6R2CTwURas
-	 cCLTjVGum4SDugs0HgT42UXqvIDz5eOOKETw8+UfAtFUu01J94tB/W5N59Nx3/2T7y
-	 h5YmFgTnqJX8A==
-Date: Fri, 11 Dec 2026 15:17:59 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	James Le Cuirot <chewi@gentoo.org>,
-	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>
-Subject: [GIT PULL] PCI fixes for v7.4
-Message-ID: <20261211211759.GA2069037@bhelgaas>
+	s=k20260515; t=1797024392;
+	bh=hg/Ii7/qpR+2D5w4v8S9MYd0XQMHu2zSR+4IVfxR6zE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EL/T5owZ+ELpsb30MI6CdFXnzUkOMOTr0MKQ7TMsQWLo4kEZeO7a6HnEv8Iegl5bx
+	 Wj+wruk4MgVCpRzjcv7LGr7VDUUCTvsJluEzRBRBTTx07gxADjbfVfxUpKCeOVE/IK
+	 bklvbYOJ1DdPo2AmArVSTCzmD+Itind5ROP6Ga1wuvZnzoNARDAZPkBjMbB+qjIID0
+	 e4xqWd+zDCBd+Gwodtz+sZPU8E4Uvp6dRopITr63MmsCLwiQt3oAbK2nuwGMLnzrlE
+	 DiVNhMgwoQW8kTSJ6LppJ2MiS81f5LVLEe4W1jmH+FwEP8G6HNBMMZ/0b8czwkpSW9
+	 55fTEFDDZDsXg==
+Message-ID: <sashiko-outbox-264623@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] ALSA: hda/intel-dsp-config: Override Apollo Lake PCI
+ class on Gauteng W3S
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?U3RldmVuICdTdGV2ZScgS2VuZGFsbA==?= <skend@chromium.org>
+Cc: linux-sound@vger.kernel.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261211-gauteng-audio-class-set-v4-1-78a9689150c4@chromium.org>
+References: <20261211-gauteng-audio-class-set-v4-1-78a9689150c4@chromium.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,38 +60,114 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 21:26:31 +0000
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ALSA: hda: snd_intel_dsp_driver_probe() breaks disabled-DSP
+  fallback
+- [Medium] ASoC: SOF: Intel: missing ppcap check in
+  hda_dsp_probe_early() for 0x040300
+- [Low] ALSA: hda: snd_intel_dsp_driver_probe() probes NHLT on 0x040300
+  devices
+--
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+commit 49d036621612fb8c4e0771925caffef9cf0c7198
+Author: Steven 'Steve' Kendall <skend@chromium.org>
 
-are available in the Git repository at:
+ALSA: hda/intel-dsp-config: Override Apollo Lake PCI class on Gauteng W3S
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git pci-v7.4-fixes-2
+This commit moves the config_table[] lookup ahead of the PCI class check
+in snd_intel_dsp_driver_probe() so DMI-matched entries bypass the class
+check, and adds a Gauteng W3S Apollo Lake ES8336 entry.  In SOF's
+hda_dsp_probe_early(), it allows PCI class 0x040300 to proceed when
+HDA_DSP_BAR is present.
 
-for you to fetch changes up to b788bedeca21f1566725849096fee77164c8db51:
+> diff --git a/sound/hda/core/intel-dsp-config.c b/sound/hda/core/intel-dsp=
+-config.c
+> index f0a44fd111f3b..de0e76d8c3b39 100644
+> --- a/sound/hda/core/intel-dsp-config.c
+> +++ b/sound/hda/core/intel-dsp-config.c
 
-  PCI/sysfs: Fix pci_write_legacy_io() lockdown checking (2026-12-09 14:52:08 -0600)
+[ ... ]
 
-----------------------------------------------------------------
+> @@ -703,6 +718,11 @@ int snd_intel_dsp_driver_probe(struct pci_dev *pci)
+>  	if (dsp_driver > 0 && dsp_driver <=3D SND_INTEL_DSP_DRIVER_LAST)
+>  		return dsp_driver;
+> =20
+> +	/* find the configuration for the specific device */
+> +	cfg =3D snd_intel_dsp_find_config(pci, config_table, ARRAY_SIZE(config_=
+table));
 
-  - Clear stale dw-rockchip link down interrupt before unmasking it, which
-    fixes an endless loop regression on Quartz64 Model B (RK3566) (Niklas
-    Cassel)
+[Severity: Low]
+Can calling snd_intel_dsp_find_config() before the pci->class =3D=3D 0x0403=
+00
+check trigger unnecessary NHLT lookups and spurious warnings on systems
+with the DSP disabled?
 
-  - Fix sysfs legacy I/O lockdown checking and access mode from
-    mis-applied patch (Krzysztof Wilczyński)
+On a non-DMI system with pci->class =3D=3D 0x040300 whose DSDT exposes an
+unused ES83x6 HID, snd_intel_dsp_find_config() calls intel_nhlt_init()
+and logs "NHLT table not found" warnings on every driver probe, even
+though the match is discarded and legacy HD-Audio is selected.
 
-----------------------------------------------------------------
-Krzysztof Wilczyński (1):
-      PCI/sysfs: Fix pci_write_legacy_io() lockdown checking
+> +	if (cfg && cfg->dmi_table)
+> +		goto found;
 
-Niklas Cassel (1):
-      PCI: dw-rockchip: Clear stale link down interrupt before unmasking it
+[Severity: Medium]
+Does bypassing the PCI class check for all dmi_table entries break
+legacy HD-Audio fallback when the DSP is disabled in BIOS?
 
- drivers/pci/controller/dwc/pcie-dw-rockchip.c | 24 +++++++++++++++++-------
- drivers/pci/pci-sysfs.c                       | 10 +++++-----
- 2 files changed, 22 insertions(+), 12 deletions(-)
+Pre-existing dmi_table entries (such as the vendor-only AAEON entries
+and Google Chromebooks) now jump to found even when pci->class is
+0x040300 with BAR 4 absent, returning SND_INTEL_DSP_DRIVER_SOF or
+SND_INTEL_DSP_DRIVER_SST.
+
+Legacy azx_probe() then aborts with -ENODEV, while SOF's
+hda_dsp_probe_early() also aborts with -ENODEV (and AVS's
+avs_pci_probe() fails with -ENXIO) due to the missing BAR 4, leaving no
+audio driver bound.
+
+Restricting the class 0x040300 bypass to an explicit entry flag and
+checking pci_resource_len(pci, 4) would keep driver selection consistent
+with hda_dsp_probe_early().
+
+[ ... ]
+
+> diff --git a/sound/soc/sof/intel/hda.c b/sound/soc/sof/intel/hda.c
+> index 9fc95806697e1..fc537194f4eb8 100644
+> --- a/sound/soc/sof/intel/hda.c
+> +++ b/sound/soc/sof/intel/hda.c
+> @@ -766,9 +766,11 @@ int hda_dsp_probe_early(struct snd_sof_dev *sdev)
+>  		 *   (and may be required e.g. for DMIC or SSP support)
+>  		 * class=3D04 subclass 03 prog-if 80: either of DSP or legacy mode wor=
+ks
+>  		 */
+> -		if (pci->class =3D=3D 0x040300) {
+> +		if (pci->class =3D=3D 0x040300 && !pci_resource_len(pci, HDA_DSP_BAR))=
+ {
+>  			dev_err(sdev->dev, "the DSP is not enabled on this platform, aborting=
+ probe\n");
+>  			return -ENODEV;
+> +		} else if (pci->class =3D=3D 0x040300) {
+> +			dev_warn(sdev->dev, FW_BUG "DSP BAR present despite PCI class 0x04030=
+0\n");
+
+[Severity: Medium]
+Can allowing pci->class =3D=3D 0x040300 based solely on HDA_DSP_BAR lead to
+a NULL pointer dereference of sdev->bar[HDA_DSP_PP_BAR] in
+hda_dsp_probe()?
+
+If a 0x040300 device has a mappable BAR 4 but lacks SOF_HDA_PP_CAP_ID
+in BAR 0, hda_init() -> hda_dsp_ctrl_get_caps() returns 0 with
+sdev->bar[HDA_DSP_PP_BAR] left NULL.
+
+hda_dsp_probe() then unconditionally calls hda_dsp_ctrl_ppcap_enable()
+when !sdev->dspless_mode_selected, performing MMIO against NULL +
+SOF_HDA_REG_PP_PPCTL and oopsing during probe.
+
+Checking that sdev->bar[HDA_DSP_PP_BAR] is non-NULL after hda_init()
+when !sdev->dspless_mode_selected would prevent this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-gauteng-au=
+dio-class-set-v4-1-78a9689150c4@chromium.org?part=3D1
