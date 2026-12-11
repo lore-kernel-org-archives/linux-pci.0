@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006561;
-	b=eslJkhEQK3bLAOK/pWMQHHjzVqyW01mIP02H+KaxmMjgnzhsE6kfSIOf78W41qzm+p7c
-	 xsxUn/BwDSb6WHiD/4YyV9wl0bIcRIgEnn0Z1MqcCDGHgXCyhi4XwOY5zr2FS4OMR2YEY
-	 CzoTpjBU29jhkIvhMJp3GmoY76vQejjo6i7C8HN6US75o1TFbfAeVc0Jz3w+pVCc3vLI5
-	 CslTSJnkiOZ3UYss7QpnvPznalcFJyptzXNf8654TlBonGCm+xGJ2i7du1wKoe0EWnEOM
-	 hEmDKqNQMRBR+36dcUvNv5QkwOwhyuq4hbpQeYttv/O9vIG978O3zut2at/OX21wXdA==
+	t=1797006569;
+	b=fg7uR9iOFKzjWYKFjGIcGhlDdF3Sv7TF+j4gZkEzQDBLI0HSu04ls74GzWEWie88euVo
+	 RCjyOuCr6/hJCuF6ERhAsFPxdV9ZRMX+CrSUNvhHdjSG1T4F3/cvsyvC+XcPAP8miRz90
+	 lor0TyDRhoqcH2hqSzWWSKCilHpdcDmD4dEIKNNW0xCJbe6914pH7V8hr/6sNuDJXMjec
+	 d07LSeJVa4Y9wTXpsBAdT0cy8K2dGbMAXL5uxEDZCbDq5RG7YUFy5HDLnhzlkg0lHd4Sy
+	 BNlBnxHoClRxvEqjLjOzXBnk5WZGlSpOkSPbIB2khRFCyB5QEhRe0+L7i6M1XkHS+YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006569;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WR4UM7fV3X3CCUylkhf/Wty9Rwv+zJXcts1C2cg0fCY=;
-	b=SSne6vx4sJ/l/dI7mPJv92ZyoKu6rIVcCD+Nu5ULr30L+G8lLkoG5p3LzbFjlKMN6mvb
-	 vKQaOvkxg3/hKKJ/LyGgdqbzzsq9cVauc3Bv5Q6SHxuQH/R7nJjLTJREfahdR9BtDjX7k
-	 oQHEtc6b9m9dLDgsKdpaADg0/nn2d2symlDSDZmMC8cuEYPvymjzjXEUazWTPn9yokO/0
-	 32sXn2cgr76lfb8HyUUwkPFOWBGRYPu2E4mVQGGujV/7hZ2xLLhH5QFsRVetRPIAwn9Zv
-	 nab3eZMa/AHoczU6ufn01PWQwruQ1HVrLGqwB61EgPuctj+aecmki8i26kvI1ugSxvw==
+	bh=2twZYRxERvd9us2c7LFjF1ZvBdB281Ei/c7xhg+kpBg=;
+	b=zseyDnkJ9AH9e8JYenz0yx2LXBNnFgpmfM26xx9ZHGMFb2F/WYXvse0wkGuiKOj0KD5B
+	 xSc0DyioJk/kpH92cQaU0tSE4+PLd2KKdCv5M+YIeK9D9+KFgI7NuoNwH6R11enFU1QmQ
+	 kopDyVfLip1X0mPlw6aOwJP25+HatF0YO/11e25wxtDIf/V1qmKMrxDU256UOWuCvmR1y
+	 OWTaXokbUVQ9Z5BtJCq1oAccz58rwtcJqv7tT3o9m1UA9+EvnAtLSwHTZHl+7wJcDmzRV
+	 iOURj7SHQRgI071NmEiqbLrsSpvyAmKvrGTjfC33bj16kbHTaG5Z3tytSpPvmHAcucQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMk92yAg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHPtT0XA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A12606A6AC;
-	Fri, 11 Dec 2026 16:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41EC606A32F;
+	Fri, 11 Dec 2026 16:29:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMk92yAg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98021F01563;
-	Fri, 11 Dec 2026 16:29:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHPtT0XA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB2E1F0156B;
+	Fri, 11 Dec 2026 16:29:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006561;
-	bh=WR4UM7fV3X3CCUylkhf/Wty9Rwv+zJXcts1C2cg0fCY=;
+	s=k20260515; t=1797006569;
+	bh=2twZYRxERvd9us2c7LFjF1ZvBdB281Ei/c7xhg+kpBg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QMk92yAgN9T1mqWtehouTSvNbeIfy4fGs4BFpNeu6n5cFYMzk+YCNdht2h/VN/LOP
-	 CBCnoUS6pAJfVVVUo5wdVjivCtMQHVFSsuaA9UMeUJEXzCmatLXtl8q0+dAGCDX4X9
-	 8jpn3Z+WBubdO3bN3qEda1xZwgSX0mGUnWfxmr++JkvhZPKEBqxsKA0ScI+9EaZ7D8
-	 8l87+eF16c/4kLnM3DI8ImGnl1wIyF4y+C7NL58bQFTu7/6Oqj6pj4VbZMewT8lVwF
-	 DVqcCVpfm18ANsdSYLW4JCsg0xDt4HHdCxDSl9JlLJyFRjcZxmPDR4xVkq0eBTPXKW
-	 IqH0n6qRkLCcw==
+	b=BHPtT0XA3GXAe0sPIsdU79GTQaB95jASVBgwo+rsXDEw0SspqpdGXRH7mVLg2KZf0
+	 g4HnCDQkXxDR/VhqEcjbK/E3MmGyXfFRmkyZipaCP1lrtmOCz47VKK8K/Cg/dBFboP
+	 KX9Zeelcna06SOOHLAMhUBlat7AqFvB7B4bKj+T2hYa4w6ZhbFZGVl/1eYeEl96i3r
+	 GvmltDcVsKVKz4vYPhS3qZNonOdRY7FVwzG2wZ0RGMMybkSG6dClemRA1fSLi0CEuX
+	 VjomMeFXhboq1a/KjePHw2dUZu7u4ZCicjMs1ZJOGKlpCRSVBwF2cmN4uwK9bm6vqJ
+	 y/Fo1qcboZMzg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Ryder Lee <ryder.lee@mediatek.com>,
+	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	Jonathan Derrick <jonathan.derrick@linux.dev>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Honghui Zhang <honghui.zhang@mediatek.com>,
-	linux-pci@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 11/12] PCI: mediatek: Tear down port IRQs and domains on probe failure
-Date: Fri, 11 Dec 2026 16:26:20 +0000
-Message-ID: <20261211162734.32596-12-lee@kernel.org>
+	Szymon Durawa <szymon.durawa@linux.intel.com>,
+	Jon Derrick <jonathan.derrick@intel.com>,
+	Keith Busch <kbusch@kernel.org>,
+	linux-pci@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 12/12] PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
+Date: Fri, 11 Dec 2026 16:26:21 +0000
+Message-ID: <20261211162734.32596-13-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
 References: <20261211162734.32596-1-lee@kernel.org>
@@ -72,133 +71,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mtk_pcie_setup_irq() creates the INTx and MSI IRQ domains before
-calling platform_get_irq(), leaking those domains if IRQ lookup fails,
-and mtk_pcie_probe() omits mtk_pcie_irq_teardown() on the
-put_resources error path, leaving chained handlers and IRQ domains
-pointing to devm-freed port structures.
+vmd_remove() calls vmd_cleanup_srcu() before devres frees the MSI-X
+interrupt handlers registered with devm_request_irq().  An interrupt
+arriving in this window executes vmd_irq() and calls srcu_read_lock()
+on a destroyed SRCU struct.
 
-Fetch port->irq before creating the IRQ domains, guard port->irq > 0
-with synchronize_rcu() between clearing the chained handler and handler
-data in mtk_pcie_irq_teardown_port(), and invoke
-mtk_pcie_irq_teardown() on the probe error path.
+Track active MSI-X IRQ registrations with irq_enabled and introduce a
+vmd_free_irqs() helper shared by vmd_remove() and vmd_suspend() so
+MSI-X IRQs are freed before vmd_cleanup_srcu() without double-freeing
+after suspend or a partial resume.
 
-Fixes: b099631df160 ("PCI: mediatek: Add controller support for MT2712 and MT7622")
-Closes: https://sashiko.dev/#/bug/linux-883b688b-ee6e-4096-8297-7bb6fe1df17b
+Fixes: 3906b91844d6 ("PCI: vmd: Use SRCU as a local RCU to prevent delaying global RCU")
+Closes: https://sashiko.dev/#/bug/linux-fc67af2e-429b-4075-8d1a-95b31b1b851c
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pci/controller/pcie-mediatek.c | 41 +++++++++++++++++---------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+ drivers/pci/controller/vmd.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pci/controller/pcie-mediatek.c b/drivers/pci/controller/pcie-mediatek.c
-index 788396fe9c43..c205737fe419 100644
---- a/drivers/pci/controller/pcie-mediatek.c
-+++ b/drivers/pci/controller/pcie-mediatek.c
-@@ -542,7 +542,11 @@ static void mtk_pcie_enable_msi(struct mtk_pcie_port *port)
+diff --git a/drivers/pci/controller/vmd.c b/drivers/pci/controller/vmd.c
+index d322697a88c3..77274f426a49 100644
+--- a/drivers/pci/controller/vmd.c
++++ b/drivers/pci/controller/vmd.c
+@@ -207,6 +207,7 @@ static void __iomem *vmd_cfg_addr(struct vmd_dev *vmd, struct pci_bus *bus,
+  * @virq:	The underlying VMD Linux interrupt number
+  * @vmd:	back pointer to the owning VMD device; serializes the MTL016
+  *		flush read against other config space access.
++ * @irq_enabled:	true while the MSI-X vector has an active IRQ handler.
+  */
+ struct vmd_irq_list {
+ 	struct list_head	irq_list;
+@@ -214,6 +215,7 @@ struct vmd_irq_list {
+ 	unsigned int		count;
+ 	unsigned int		virq;
+ 	struct vmd_dev		*vmd;
++	bool			irq_enabled;
+ };
  
- static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
- {
--	irq_set_chained_handler_and_data(port->irq, NULL, NULL);
-+	if (port->irq > 0) {
-+		irq_set_chained_handler(port->irq, NULL);
-+		synchronize_rcu();
-+		irq_set_handler_data(port->irq, NULL);
-+	}
- 
- 	if (port->irq_domain)
- 		irq_domain_remove(port->irq_domain);
-@@ -552,7 +556,8 @@ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
- 			irq_domain_remove(port->inner_domain);
- 	}
- 
--	irq_dispose_mapping(port->irq);
-+	if (port->irq > 0)
-+		irq_dispose_mapping(port->irq);
- }
- 
- static void mtk_pcie_irq_teardown(struct mtk_pcie *pcie)
-@@ -658,12 +663,6 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
- 	struct platform_device *pdev = to_platform_device(dev);
- 	int err;
- 
--	err = mtk_pcie_init_irq_domain(port, node);
--	if (err) {
--		dev_err(dev, "failed to init PCIe IRQ domain\n");
--		return err;
--	}
--
- 	if (of_property_present(dev->of_node, "interrupt-names"))
- 		port->irq = platform_get_irq_byname(pdev, "pcie_irq");
- 	else
-@@ -672,6 +671,12 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
- 	if (port->irq < 0)
- 		return port->irq;
- 
-+	err = mtk_pcie_init_irq_domain(port, node);
-+	if (err) {
-+		dev_err(dev, "failed to init PCIe IRQ domain\n");
-+		return err;
-+	}
-+
- 	irq_set_chained_handler_and_data(port->irq,
- 					 mtk_pcie_intr_handler, port);
- 
-@@ -1262,24 +1267,26 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
- 	if (slot < 0) {
- 		for_each_available_child_of_node_scoped(node, child) {
- 			err = of_pci_get_devfn(child);
--			if (err < 0)
--				return dev_err_probe(dev, err, "failed to get devfn\n");
-+			if (err < 0) {
-+				err = dev_err_probe(dev, err, "failed to get devfn\n");
-+				goto err_irq_teardown;
-+			}
- 
- 			slot = PCI_SLOT(err);
- 
- 			err = mtk_pcie_parse_port(pcie, child, slot);
- 			if (err)
--				return err;
-+				goto err_irq_teardown;
- 		}
- 	} else {
- 		err = mtk_pcie_parse_port(pcie, node, slot);
+ struct vmd_dev {
+@@ -1007,6 +1009,7 @@ static int vmd_alloc_irqs(struct vmd_dev *vmd)
+ 				       vmd->name, &vmd->irqs[i]);
  		if (err)
--			return err;
-+			goto err_irq_teardown;
+ 			return err;
++		vmd->irqs[i].irq_enabled = true;
  	}
  
- 	err = mtk_pcie_subsys_powerup(pcie);
- 	if (err)
--		return err;
-+		goto err_irq_teardown;
- 
- 	/* enable each port, and then check link status */
- 	list_for_each_entry_safe(port, tmp, &pcie->ports, list) {
-@@ -1295,6 +1302,10 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
- 		mtk_pcie_subsys_powerdown(pcie);
- 
  	return 0;
-+
-+err_irq_teardown:
-+	mtk_pcie_irq_teardown(pcie);
-+	return err;
+@@ -1674,6 +1677,17 @@ static void vmd_cleanup_srcu(struct vmd_dev *vmd)
+ 		cleanup_srcu_struct(&vmd->irqs[i].srcu);
  }
  
- static int mtk_pcie_probe(struct platform_device *pdev)
-@@ -1337,8 +1348,10 @@ static int mtk_pcie_probe(struct platform_device *pdev)
- 	return 0;
- 
- put_resources:
--	if (!list_empty(&pcie->ports))
-+	if (!list_empty(&pcie->ports)) {
-+		mtk_pcie_irq_teardown(pcie);
- 		mtk_pcie_put_resources(pcie);
++static void vmd_free_irqs(struct vmd_dev *vmd)
++{
++	for (int i = 0; i < vmd->msix_count; i++) {
++		if (vmd->irqs[i].irq_enabled) {
++			devm_free_irq(&vmd->dev->dev, vmd->irqs[i].virq,
++				      &vmd->irqs[i]);
++			vmd->irqs[i].irq_enabled = false;
++		}
 +	}
++}
++
+ static void vmd_remove(struct pci_dev *dev)
+ {
+ 	struct vmd_dev *vmd = pci_get_drvdata(dev);
+@@ -1689,6 +1703,7 @@ static void vmd_remove(struct pci_dev *dev)
+ 		pci_bus_release_emul_domain_nr(vmd->sysdata[VMD_BUS_1].domain);
+ 	}
  
- 	return err;
++	vmd_free_irqs(vmd);
+ 	vmd_cleanup_srcu(vmd);
+ 	vmd_detach_resources(vmd);
+ 	vmd_remove_irq_domain(vmd);
+@@ -1708,10 +1723,8 @@ static int vmd_suspend(struct device *dev)
+ {
+ 	struct pci_dev *pdev = to_pci_dev(dev);
+ 	struct vmd_dev *vmd = pci_get_drvdata(pdev);
+-	int i;
+ 
+-	for (i = 0; i < vmd->msix_count; i++)
+-		devm_free_irq(dev, vmd->irqs[i].virq, &vmd->irqs[i]);
++	vmd_free_irqs(vmd);
+ 
+ 	return 0;
  }
+@@ -1730,6 +1743,7 @@ static int vmd_resume(struct device *dev)
+ 				       vmd->name, &vmd->irqs[i]);
+ 		if (err)
+ 			return err;
++		vmd->irqs[i].irq_enabled = true;
+ 	}
+ 
+ 	return 0;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
