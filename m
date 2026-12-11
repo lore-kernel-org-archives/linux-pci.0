@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006506;
-	b=kuvXzj/dNu2uHhwvkbIHXwh/R7bZ86cwssDSG+lxu72wYqhfIdKaM+ikzQBy65JqRLSZ
-	 JZwOnBRxQfwGcjnVJzi3MPJ7Cm8bbvfCAFKHi7RRSgjunFv3E+kDHwbI37cY2u+ujQyat
-	 0VQa4OA8jVjwL4oWmZRuZ606U52VhbtuiqxMEV37Db6XOdLCrhfsK2GwaGXBc0sLJavRc
-	 i8DK4M5e6N07rSu042xXkILU9NBBolxoXliHUDqIEZ/GKyclLtKSHa2ovAb9pX9K+RpF5
-	 NiFSlsdf6ReDJinM91Wyel0MQlD5K83VNAdldqHH/63hFgJGgeVdMw2/+C5gjyBYGdA==
+	t=1797006514;
+	b=FvHcJGzLK51M7vCl9zMjJ0ukuGzRfrGuKF6sE0rJF1ZOCnLLSBNp76YBUbQYQb0w6cY2
+	 MMuNUCICbtHmVmZ9Xvlqo1pu1C+vhoYEsfDWpOBmlxtYXuQeoeK6way/eQdfeKLgphtnQ
+	 PQ1rDFNRspkx2wxqAn4PeXYHOFnZMBWtO4Va24Y+1RCcpvYiBV8G+98ucoB6EdfjeG0EB
+	 7QgMeQFI9ACzP5gj33IE4HsCKnyjxE0JL5AQxpSxwRJMObZXRCZEEuAY4GBs89fSx7To4
+	 EwcdCO1qq0i88YZ1ifua/NnXOfb5lpePSN0feP440KPcy2QBZrswBi+iQxwnlIgtILQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006514;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8Mn33PA/ftg92R5YDWnBxB7c9kdJpXSDMPwTIrZuoKQ=;
-	b=bNJKTD3XLbvJHaSbPAaaRNnmx2R3++x0ovSt6k1BNyfKZ7OF0XCTxTTw4yz4m3R6ewxC
-	 v+JRa6UKv+rCi+X/tPKSDA5RQw7yW80v1vwsWGzfCNyT6e8HMwxVY1+/RutQq1CZVENj+
-	 wDcjUs6jhwJa94DCcnGfmqLcXTH91vsizPy2YCRaYuftJmNFTnu8c8ATRm13bh7UhSY5E
-	 Bk+foKkd0qeX3Y2gtSgK0CQs5Hz2LTc376qBXUa6Uix/UUpO4CYFb5F4J7adqskXWdoR/
-	 nfy/p//roFu0OTLNMduz+FkqQAeGoUg9/sz3TuXDwen6ruAw/nUss9Cuf+mb3XBt/MQ==
+	bh=8EDBwn6rJIKqMJgWqcOJ2si0wZ21gL3BRPQMlDXJt1U=;
+	b=TfIX1JSyh1lpkeLWSPwfL4+MCPihvkSooMFrUIIg9smEzGTygggtYRQVkbDMewsq0onJ
+	 5JX6uqV9OMZ/lRtTlpj499pQGACIeO1evu4kExaicpF7yjseRqs2ECEUGkQYMSzMVKUtT
+	 oNfqBBzoZXMrwKlIsK7oc/7hOC1cgJ+bgcSACspWmNyKH5DxkvKJazpfO0p+EWPaj0XFR
+	 DQ+ppIThSChbO+qLf8DCTRxisVR8XWAO5lJrgEQvUiUrNMrLCMkTHZ8KsixsWO8WWOZSG
+	 X4bmaMzZt5SNfJ93G1koIPn9hCww1OfDVvSRPLkBlUGX0iEXX9E8DphFNSKoMbw52Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpphuJkv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3SfWnTf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9AB606A331;
-	Fri, 11 Dec 2026 16:28:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B67606A32F;
+	Fri, 11 Dec 2026 16:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CpphuJkv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058C11F01562;
-	Fri, 11 Dec 2026 16:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3SfWnTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 919D81F01563;
+	Fri, 11 Dec 2026 16:28:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006505;
-	bh=8Mn33PA/ftg92R5YDWnBxB7c9kdJpXSDMPwTIrZuoKQ=;
+	s=k20260515; t=1797006514;
+	bh=8EDBwn6rJIKqMJgWqcOJ2si0wZ21gL3BRPQMlDXJt1U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CpphuJkv/zdJrpWqBzzUKSet1277uOK4dy0EIG3Af4jp3HDtMxdTDfddzorLOQW7J
-	 cREVEKh6vDe/SGcrhNwEZPvRrDRhYhgWw9RSTKUcKkXCtWtjPVFbTqTmDB8FGLaLtW
-	 4tGA/hXbxu0tXrFQKG2ZzWbCmwigLJHtTkkBZtbTUBbYGeNSZRXZpuXQmp0JIT/2QR
-	 CV1eeqHvPeQjoYbLR4t7tkcHDDAAeQFCOC8i0hqrsSKDz2Wo+nKQZqK3d4Ux93p+TR
-	 fZXNHNOHKEBiP9yVU3B7MjjTaT1DYdVYBzNcFa68N1aUn2aBeeRY0UMhrgnYNIUlZp
-	 TuDIyoptxWuFQ==
+	b=A3SfWnTfXMqIJoYd7dkgUjooY9MNqwtdZsJ2p4Ged96JnffJ2oOd+7uTBgAFRwhFs
+	 ba1I/YdVJIoK66PkfYHy+yrewJd/Rkww5lbRU9Ie0pRJnKs2OQ4RmnTnzS0wdnQHaV
+	 XWOsLj5DxN08+RifFKETnrveIKEBTzl+IVy0lSng0VXUzEECTuhlmjc3538cl25duK
+	 zb5VlW1SFRx8xJGYJOmTq9RuD4a338X7b2mMgupRvujgeLp7YDhsQwQNThDW0LZu4Y
+	 i8OfMVUzwYQqs5ZJyIjaEJW+J5aWnpRt2707FyGWGaBrlBMz0+G+1fpVg1fKxzJB7v
+	 9A3jk86PnP8Tw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Jon Mason <jdmason@kudzu.us>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Allen Hubbe <allenbh@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Koichiro Den <den@valinux.co.jp>,
-	Ye Bin <yebin10@huawei.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	ntb@lists.linux.dev,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jake Oshins <jakeo@microsoft.com>,
+	Sunil Muthuswamy <sunilmut@microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Marc Zyngier <maz@kernel.org>,
+	linux-hyperv@vger.kernel.org,
 	linux-pci@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/12] PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or duplicate unbinds
-Date: Fri, 11 Dec 2026 16:26:13 +0000
-Message-ID: <20261211162734.32596-5-lee@kernel.org>
+Subject: [PATCH 05/12] PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on error
+Date: Fri, 11 Dec 2026 16:26:14 +0000
+Message-ID: <20261211162734.32596-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
 References: <20261211162734.32596-1-lee@kernel.org>
@@ -74,78 +74,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-epf_ntb_bind() returns early without creating ntb->epc[] until both
-primary and secondary EPC interfaces are linked, and epf_ntb_unbind()
-is invoked each time either EPC interface is unlinked.  Unbinding when
-only one EPC was linked dereferences NULL ntb->epc[type], and unbinding
-the second EPC double-frees ntb_epc->reg and repeats teardown.
+When hv_pci_vec_irq_gic_domain_alloc() fails on the first vector
+(i == 0), irq_domain_set_hwirq_and_chip() has not yet populated
+d->hwirq, so hv_pci_vec_irq_free() computes a negative bitmap offset
+(0 - HV_PCI_MSI_SPI_START) and writes out of bounds in
+bitmap_release_region().  Additionally, if irq_set_type() fails inside
+hv_pci_vec_irq_gic_domain_alloc(), the parent domain IRQ allocated for
+that vector is leaked.
 
-Track completed bind state with ntb->is_bound, check ntb_epc for NULL
-in the cleanup helpers, and clear ntb_epc->reg after freeing space.
+Pass hwirq explicitly to hv_pci_vec_irq_free(), skip
+irq_domain_free_irqs_parent() when nr_dom_irqs is zero, and free the
+parent IRQ if irq_set_type() fails.
 
-Fixes: 8b821cf76150 ("PCI: endpoint: Add EP function driver to provide NTB functionality")
-Closes: https://sashiko.dev/#/bug/linux-44ad23c0-e3ee-4baf-9d39-899401cc5532
+Fixes: d9932b469156 ("PCI: hv: Add arm64 Hyper-V vPCI support")
+Closes: https://sashiko.dev/#/bug/linux-e7b00021-4b71-4531-869b-f635766fca8a
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pci/endpoint/functions/pci-epf-ntb.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/pci/controller/pci-hyperv.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/pci/endpoint/functions/pci-epf-ntb.c b/drivers/pci/endpoint/functions/pci-epf-ntb.c
-index d918d050b68c..e50629839826 100644
---- a/drivers/pci/endpoint/functions/pci-epf-ntb.c
-+++ b/drivers/pci/endpoint/functions/pci-epf-ntb.c
-@@ -81,6 +81,7 @@ struct epf_ntb {
- 	u64 mws_size[MAX_MW];
- 	struct config_group group;
- 	struct epf_ntb_epc *epc[2];
-+	bool is_bound;
- };
- 
- #define to_epf_ntb(epf_group) container_of((epf_group), struct epf_ntb, group)
-@@ -958,9 +959,13 @@ static void epf_ntb_config_spad_bar_free(struct epf_ntb *ntb)
- 	epf = ntb->epf;
- 	for (type = PRIMARY_INTERFACE; type <= SECONDARY_INTERFACE; type++) {
- 		ntb_epc = ntb->epc[type];
-+		if (!ntb_epc)
-+			continue;
- 		barno = ntb_epc->epf_ntb_bar[BAR_CONFIG];
--		if (ntb_epc->reg)
-+		if (ntb_epc->reg) {
- 			pci_epf_free_space(epf, ntb_epc->reg, barno, type);
-+			ntb_epc->reg = NULL;
-+		}
- 	}
- }
- 
-@@ -1753,6 +1758,8 @@ static void epf_ntb_epc_cleanup_interface(struct epf_ntb *ntb,
- 		return;
- 
- 	ntb_epc = ntb->epc[type];
-+	if (!ntb_epc)
-+		return;
- 	cancel_delayed_work_sync(&ntb_epc->cmd_handler);
- 	epf_ntb_db_mw_bar_cleanup(ntb, type);
- 	epf_ntb_peer_spad_bar_clear(ntb_epc);
-@@ -1863,6 +1870,7 @@ static int epf_ntb_bind(struct pci_epf *epf)
- 	}
- 
- 	epf_set_drvdata(epf, ntb);
-+	ntb->is_bound = true;
- 
- 	return 0;
- 
-@@ -1882,6 +1890,10 @@ static void epf_ntb_unbind(struct pci_epf *epf)
+diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
+index f6e885d97533..8f019e981b3b 100644
+--- a/drivers/pci/controller/pci-hyperv.c
++++ b/drivers/pci/controller/pci-hyperv.c
+@@ -769,12 +769,13 @@ static unsigned int hv_msi_get_int_vector(struct irq_data *irqd)
+  */
+ static void hv_pci_vec_irq_free(struct irq_domain *domain,
+ 				unsigned int virq,
++				irq_hw_number_t hwirq,
+ 				unsigned int nr_bm_irqs,
+ 				unsigned int nr_dom_irqs)
  {
- 	struct epf_ntb *ntb = epf_get_drvdata(epf);
+ 	struct hv_pci_chip_data *chip_data = domain->host_data;
+-	struct irq_data *d = irq_domain_get_irq_data(domain, virq);
+-	int first = d->hwirq - HV_PCI_MSI_SPI_START;
++	int first = hwirq - HV_PCI_MSI_SPI_START;
++	struct irq_data *d;
+ 	int i;
  
-+	if (!ntb->is_bound)
-+		return;
-+
-+	ntb->is_bound = false;
- 	epf_ntb_epc_cleanup(ntb);
- 	epf_ntb_config_spad_bar_free(ntb);
+ 	mutex_lock(&chip_data->map_lock);
+@@ -783,19 +784,21 @@ static void hv_pci_vec_irq_free(struct irq_domain *domain,
+ 			      get_count_order(nr_bm_irqs));
+ 	mutex_unlock(&chip_data->map_lock);
+ 	for (i = 0; i < nr_dom_irqs; i++) {
+-		if (i)
+-			d = irq_domain_get_irq_data(domain, virq + i);
++		d = irq_domain_get_irq_data(domain, virq + i);
+ 		irq_domain_reset_irq_data(d);
+ 	}
+ 
+-	irq_domain_free_irqs_parent(domain, virq, nr_dom_irqs);
++	if (nr_dom_irqs)
++		irq_domain_free_irqs_parent(domain, virq, nr_dom_irqs);
  }
+ 
+ static void hv_pci_vec_irq_domain_free(struct irq_domain *domain,
+ 				       unsigned int virq,
+ 				       unsigned int nr_irqs)
+ {
+-	hv_pci_vec_irq_free(domain, virq, nr_irqs, nr_irqs);
++	struct irq_data *d = irq_domain_get_irq_data(domain, virq);
++
++	hv_pci_vec_irq_free(domain, virq, d->hwirq, nr_irqs, nr_irqs);
+ }
+ 
+ static int hv_pci_vec_alloc_device_irq(struct irq_domain *domain,
+@@ -851,7 +854,11 @@ static int hv_pci_vec_irq_gic_domain_alloc(struct irq_domain *domain,
+ 	 */
+ 	d = irq_domain_get_irq_data(domain->parent, virq);
+ 
+-	return d->chip->irq_set_type(d, IRQ_TYPE_EDGE_RISING);
++	ret = d->chip->irq_set_type(d, IRQ_TYPE_EDGE_RISING);
++	if (ret)
++		irq_domain_free_irqs_parent(domain, virq, 1);
++
++	return ret;
+ }
+ 
+ static int hv_pci_vec_irq_domain_alloc(struct irq_domain *domain,
+@@ -870,7 +877,7 @@ static int hv_pci_vec_irq_domain_alloc(struct irq_domain *domain,
+ 		ret = hv_pci_vec_irq_gic_domain_alloc(domain, virq + i,
+ 						      hwirq + i);
+ 		if (ret) {
+-			hv_pci_vec_irq_free(domain, virq, nr_irqs, i);
++			hv_pci_vec_irq_free(domain, virq, hwirq, nr_irqs, i);
+ 			return ret;
+ 		}
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
