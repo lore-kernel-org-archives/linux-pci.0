@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969901;
-	b=1klglZu28kagB/1pksNDF5DHVISziNNDpBVA22ggXbMknF2s9FkyxHxlFg/5aKPOqttY
-	 PtW28sJING920QzLfI+3KfjmnMn53gj2hWjeH/1yWzUt1RWHJjnDiODipASJRB/PtGqmG
-	 9JH8+hjJ1sdUn1POSZU2+CCYO4AbIpXtsEKX+HSbG2NmJ+Bcn4aFVdHhXH4fuI1zt8T1D
-	 NM8B88sxqZtpdaJu+nnZU8KXvdDwnMUaXHktSlcCBQ4ybRkIz7ERJShIzaLbDnEzoeynT
-	 6iJIwLqxijoq63JoSRjT0m0BnoggLFHVoUhiYtmSw5o+JHu2/UB4blOUsezV8a62hEA==
+	t=1796969947;
+	b=q4BT2DOWJx8rBQbTPFkAK+YK/spqrQ87dYcsSs+wKSHnPSUBmoezfCBsGSRTsYFTKiqX
+	 f4Bhh0usa0JGFDK4QFPKYds5u2jGUJEnvbs2Fj8myhyEXJZSkmlWnHukWic+exHEx9h2B
+	 E6nHzxIurs3LteKyZ54JcJ3qz2AvZ8pAeRrBbHq4Uh4uyxy5PGmSsRde4rmsUnV1ylNoQ
+	 bh9ZJZHTMCD83dH5ciP/HM4gyiPxaVHfrNdSBTwR0zKSMl+RSPof76FBj9hp/qGuHF70r
+	 vM7SrhsbplgoeSkiNGRDXfrSSsoKrdYvwfQZ2TrpkTxO9pPBNVKIHgI/l5acboFUgrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969947;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=c4L6tuVCRWe/PiwGARexhBCU6IIDFXH7ZfTjJj6BAcA=;
-	b=w/9dv5LE2EEAOMbCThwtj/WqjUBT/Q5BQA3e9nrUqdnKB6TVDF0CR9kUFg+81faT8ert
-	 J72ddHgKsxRpV2HgR01Q1mrztY+186Vt2zt/hEBj8yy07V8fGRfdzpFGSK/FhEB3T0KuP
-	 YmiAc4aeQId5AN6imWCMUQL0N101IQ7iKrTfvOYtw9pHc6Rt5zLo5z+0DUzPsw8vfTudU
-	 SmrW3aEOeTyrssyxlUV5bhTszOCJ6EJ9soh8kK5wbz88ySmKCXnyadP6Gmp0btjkqOAFl
-	 MBwTn866l4ljxefcBa5U4uEGDYHvHUHL2yJxhbUGVMgIBcFVJ72ft/ti20WYFhHPfqg==
+	bh=p/ffXBb4KpPLSMGn8ngf73a2epq3eA7WS3FIZVorGik=;
+	b=Oa/xw5OCmYgGr8DEWl4btWK/ubr3I9uqvLqunNDroh8ldw6CO81A5mg2aqadcThnUn2F
+	 Ypzx3CfJHMa9roULlz2Dek7UQInId7HpKUWDgM9ijtre7zYdq0kkVtZhuFYtfhGQJqBFK
+	 apNd/KKkUNP31AMChob1oaqc5ViPICLE4GGHPzlPibfjlSZKJJWw7Ztx/2FfKID5GU5Ib
+	 PS5iUjXe+ehM4gbmFM6G5f050CnVRGndV+f6GeoQToe5JJ8zAG8E1UbFPCXUFVjSAVLMt
+	 RLMgmXMvROArT6i5GDw3TsgerqmmXKcaxJgM7ob9tV9T9nx/dKmYziaoXqtv3EOpjXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHjcYrbE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ho4A7Xve;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4447F606A69B;
-	Fri, 11 Dec 2026 06:18:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA529606A682;
+	Fri, 11 Dec 2026 06:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHjcYrbE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69791F0092B;
-	Fri, 11 Dec 2026 06:18:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ho4A7Xve
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F3E1F00A04;
+	Fri, 11 Dec 2026 06:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969900;
-	bh=c4L6tuVCRWe/PiwGARexhBCU6IIDFXH7ZfTjJj6BAcA=;
+	s=k20260515; t=1796969947;
+	bh=p/ffXBb4KpPLSMGn8ngf73a2epq3eA7WS3FIZVorGik=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lHjcYrbE78JDDav140CiTT/slm5UAZ+0BBfFEoZowh6SxMM4tvBbp6tzhyO+GVUyj
-	 muhhMm14BgzD93HTZ71WVnNlWMUesZcE3qeo94eEpgMyaxT5nkMEGnSB0sCy5fM4wD
-	 nn6IsI45rDqWLl7z2VkimRBtXuS9iRyAcjYDa9Uu+et1kFyyLPZew2Rj5x1E21kp7g
-	 hUlMdfwS45P86GOpoVH57qtC/qRxlhF6CYeCdGQMkvYrvWe1/m2GHgFMiV+HmS+bdT
-	 yKHzM7vIod1H7Yx9oH9i8L4PY18YyutVvY2w5twKEtb9xlhhyf5md6qTdTK6FIUHgz
-	 BEzJv+0JqQ4cg==
-Message-ID: <sashiko-outbox-262657@kernel.org>
+	b=Ho4A7Xve4Gebau+TxNvyQdg/1wG6jKutQFIvsWRWx2iVgGanoLr0wpwcPjsHUujtV
+	 LP089Mw16+JZ6ZXIISCs/c/JRRZgAfzxPa3v4MHF2AjkJCCX/6jz/W9J8VvEDjFLyc
+	 heoFd7JqYpmvL3/rp4FqpKHj/fpcuT/jZ7b9uxkO9a/5WSh4uYJKV7EU4snCFyNadg
+	 P2BTnBaB+D4m/TPvma2Ub/E0BwLjbqVuSoiyfxSSGtT+AE2f1RtrtIdnXkudLTf19B
+	 bCB/33Wy2P8HpkcUXxjvrPlC+2sOvZKQdum28ORKN6MlQL0DLYwphpfv4Q5vvQ6xhZ
+	 OQHlHqicvsUIA==
+Message-ID: <sashiko-outbox-262659@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: PCI: marvell,armada8k-pcie: Add
- marvell,system-controller
+Subject: Re: [PATCH 2/6] arm64: dts: marvell: cn9131-db: Fix PCI reset-gpios
+ property
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shailesh Rokade" <srokade@marvell.com>, linux-pci@vger.kernel.org
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211060925.1324058-2-srokade@marvell.com>
+In-Reply-To: <20261211060925.1324058-3-srokade@marvell.com>
 References: <20261211060925.1324058-1-srokade@marvell.com>
- <20261211060925.1324058-2-srokade@marvell.com>
+ <20261211060925.1324058-3-srokade@marvell.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,55 +61,38 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 06:18:20 +0000
+Date: Fri, 11 Dec 2026 06:19:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dt-bindings: PCI: bare syscon phandle bypasses resets and
-  per-MAC ID
+- [Low] arm64: dts: marvell: missing Fixes trailer for cp1_pcie0
+  reset-gpios fix
 --
 
-commit 01108a29211bd4953e57d00b6222286ee597deaf
+commit 7138a9ae9b4d1cd6c53fd11e97922281f0d295f7
 Author: Shailesh Rokade <srokade@marvell.com>
 
-dt-bindings: PCI: marvell,armada8k-pcie: Add marvell,system-controller
+> arm64: dts: marvell: cn9131-db: Fix PCI reset-gpios property
+>
+> Use the standard PCI 'reset-gpios' property name instead of the
+> vendor-specific 'marvell,reset-gpio'.
+>
+> Since the reset GPIO is used for #PERST, the GPIO flag should
+> be set to GPIO_ACTIVE_LOW.
+>
+> Co-developed-by: Wilson Ding <dingwei@marvell.com>
+> Signed-off-by: Wilson Ding <dingwei@marvell.com>
+> Signed-off-by: Shailesh Rokade <srokade@marvell.com>
 
-This commit documents an optional marvell,system-controller phandle in
-the Armada 7K/8K PCIe binding for resetting the PCIe MAC.
+[Severity: Low]
+This fixes the cp1_pcie0 reset GPIO property originally introduced in
+fe5e610f16a3 ("arm64: dts: marvell: Add support for Marvell CN9131-DB")
+and later moved into cn9131-db.dtsi by 4c43a41e5b8c ("arm64: dts:
+cn913x: add device trees for topology B boards").  Should this include:
 
-> diff --git a/Documentation/devicetree/bindings/pci/marvell,armada8k-pcie.=
-yaml b/Documentation/devicetree/bindings/pci/marvell,armada8k-pcie.yaml
-> index f3ba9230ce2a4..e76e6854101f8 100644
-> --- a/Documentation/devicetree/bindings/pci/marvell,armada8k-pcie.yaml
-> +++ b/Documentation/devicetree/bindings/pci/marvell,armada8k-pcie.yaml
-> @@ -66,6 +66,11 @@ properties:
->      maxItems: 1
->      deprecated: true
-> =20
-> +  marvell,system-controller:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description:
-> +      Phandle to the system controller node, used to reset the PCIe MAC.
-
-[Severity: Medium]
-Should this use the standard resets binding instead of a bare
-marvell,system-controller phandle?
-
-marvell,armada8k-pcie.yaml already inherits resets and reset-names from
-snps,dw-pcie-common.yaml, and syscon0 in armada-cp11x.dtsi is already a
-simple-mfd with child providers for clocks and GPIOs.  Adding a reset
-controller child node keeps syscon register offsets out of consumer drivers.
-
-A bare phandle with no specifier cells also cannot identify which
-soft-reset bit belongs to each controller.  armada-cp11x.dtsi has three
-marvell,armada8k-pcie nodes (pcie0, pcie1, pcie2) sharing syscon0 with no
-index property, and armada-8040-db.dts enables all three.
-
-Passing the same phandle to all three forces the driver to hardcode the
-register offset and infer the reset bit from optional properties such as
-phys, which fails when phys is omitted or mapped differently.  Using
-resets with a reset specifier avoids both problems.
+  Fixes: fe5e610f16a3 ("arm64: dts: marvell: Add support for Marvell CN9131=
+-DB")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211060925.1324=
-058-1-srokade@marvell.com?part=3D1
+058-1-srokade@marvell.com?part=3D2
