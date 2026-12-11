@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006537;
-	b=ZOZyCWeyyPbJdPAFtxRdQX+T5u+2Tpjz2SYrfPfWEH81jM4MUjaAa8ldE5eGbD1VGbIb
-	 JillVsvsWS9jiAWu55HIpxrf8GlKIGxnVMvkaNGMthG8g8a0gf6um0aAc1b6SBz06abml
-	 P5I8qDnO1ss0+4TECf6WUYH4Kkxs9ascfzmqavWj3Wt0OE2pjBsWgOR6EePRIUQy422B7
-	 yihPv4YSV1SVTg6AYjThmT9+4IV0XVmu4wlvXy0CGDW6fm3Ta/YN8F/uStBuEOOsq/hkl
-	 UVTInYwuOdjk4gLY808CdkPrSHLiXqt+vGSTL/78aktQgryH5OXn6JeeSAXx00najjg==
+	t=1797006546;
+	b=HgXyh44yOnHx7xkbsw8Rv3+nJEGnSXdKUuKhGhcyUUOFYS7zHWx7ToFLgHwi1iBQTFM5
+	 H18wMPtGT0CU7pWNOJk0B5z63PYjElsHnKPdzboDjGYNR/D9Y6PGl1NjY37RitSYboO+u
+	 S+yVdgkcBCyGtmWJFCsl+C7yknmMKQwz6OHV7ERRDLgJwRWMrShpaes7bs6E6wRR3F0nO
+	 T1brjlDQ2j2MDOFQsXXipvRnzAYH/7ZzXzgreFVvbwmQNAPVXTMsJ+0uZmNK/w5gGV1hI
+	 TZhDZiYIqRjzeVRab+2/bc0zjTg4F5qQPfFFPNht7oeTNSBols3eg2MeInboZ3lr0tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=10DzD0CICzbD4ytz3OSCmPWM1xk0YVCAKXrr5lgWGGw=;
-	b=P2t2woJKbpOFL2Hzcl3zSamOHqLV+ezvsTG1oI95r/5n3xwbjpNyXUp5dZPji6hs/Zc5
-	 /SdoAVXx6em8VRWPiaANCqclaWBdU8frB49ImwaYLU5s3hZA6k+XYvCBcZJlTMhBBqoB0
-	 WG/123x/8i+vlMNvJAOgtiZzNMpLTQN3wpaCu6zuohT56RJnjOK3ASnTakTaC/auILHHT
-	 B3nnmeRSlg2+VYqmMLiUTftP39dm9gtuuMaq14A/MKq54lAz85sjETRokz2jZUnWvNXcT
-	 IP9jrQcd2GxbJEdHt1PHyOGpvA1wLqK5NaugnLHPrqY4EiEgukIbYe5C7rw8mLj/jLA==
+	bh=Y9hvxXExPdOUWn/b52AWzW+vEHgwuO24aDb17/ifDUY=;
+	b=IdpMpmZXcNEOlixBwl7N488jVnkUDdHEYkT8FQp/qO6Jc58cGpBMoDVp7+g70+buaiBu
+	 XD2e1FK+0fq4BNTieNMYg3yARHO9tQHSueXOx+dng3GFJ8jg9rt2aOB/mPLXnpt+aLshC
+	 dzuWMyR3eh9y9oUcf9+exmOfv0lkbgLIeI/5NXW6HtF4pxxHDGVLSztup0qbZXgqEzLA2
+	 i01yoPG2Ny/3FjntcpRy8lrMpEtWto60gJXdFbGjQAk2i9Prw7HaunLMWHPy9NoQ+Kq6V
+	 eF3Mpw5z4mfAq0Z9v20l2TM98++GF/9g03o6JAveDa+Nyhs0NMG+nlQ+ocUaIBjs7SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pg721Sq9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbiKt4ff;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C329C606A695;
-	Fri, 11 Dec 2026 16:28:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0988F606A699;
+	Fri, 11 Dec 2026 16:29:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pg721Sq9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF78B1F01576;
-	Fri, 11 Dec 2026 16:28:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbiKt4ff
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DBA71F0156E;
+	Fri, 11 Dec 2026 16:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006537;
-	bh=10DzD0CICzbD4ytz3OSCmPWM1xk0YVCAKXrr5lgWGGw=;
+	s=k20260515; t=1797006545;
+	bh=Y9hvxXExPdOUWn/b52AWzW+vEHgwuO24aDb17/ifDUY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pg721Sq9y02oQlWNHXJPPCbLPctksoN9m1OdYQKfOmXh8xKPRkmYifD2AJIxs/d4G
-	 Dhtg4utz8ERwLi1yPUGiHIFeL3Pe0BbqssIr/RLyKRx+j5U/0OSNAOuIPINvHtk6ic
-	 OakjOsRYlsajSlM0FnKa6NcTOSFJJ4pRYjyEZrFeZiusRwmx/I7XdCCFTMyCT5pbvT
-	 E31oWPbwfstBBnJhI0UDoyyE8NXAkw6iojJEqE4brzXROUqU7ZyFpDc4in0V/NuTZ8
-	 q+oFxeV6NpG6ATVkfJv9wNgR/1ZYYIhJiwpzNw+SnKCqLO1SIxDMpxHpA0MZ0r5hW2
-	 MKOnI3MMxtMlw==
+	b=gbiKt4ffsAjt1wqXYkrAPasWQmHFTHwe0rrn+qPUJtyS4hvwzYmYBcXPmEXNB8wmr
+	 HE7VNcdGF8dBtJR2ofKlmKiSBwKrW7yDpWumuDyRSJjQvbkq2ICA24mWN+pLHPL757
+	 0w6LzkLRylhXEsBFPsVh2TM8NzTI/YGdqJiVj/PjrYzbs2Ybqpm6c47iYda3TgW4pR
+	 TS3BInEXAvBgs8lYUYvJ6R83AT1XMM7tgsSa3G+2YrBnATf1+KbzTI9ICLGSpEaBZc
+	 5+fegNegYF24La0cfc94HvKV6eS2F0903Tola6QGQ5252jHjbcec9YPLmwmcy4ZpjU
+	 CAbEJWFuusYTQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Simon Xue <xxm@rock-chips.com>,
+	Peter Geis <pgwipeout@gmail.com>,
 	Marc Zyngier <maz@kernel.org>,
-	Gustavo Pimentel <gustavo.pimentel@synopsys.com>,
-	linux-pci@vger.kernel.org
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 08/12] PCI: dwc: Synchronise in-flight MSI handlers after clearing chained handlers
-Date: Fri, 11 Dec 2026 16:26:17 +0000
-Message-ID: <20261211162734.32596-9-lee@kernel.org>
+Subject: [PATCH 09/12] PCI: rockchip-dwc: Tear down INTx handler and IRQ domain on host init failure
+Date: Fri, 11 Dec 2026 16:26:18 +0000
+Message-ID: <20261211162734.32596-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
 References: <20261211162734.32596-1-lee@kernel.org>
@@ -69,53 +72,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-irq_set_chained_handler_and_data(irq, NULL, NULL) masks the IRQ line
-and clears the handler pointer without waiting for an in-flight chained
-handler running on another CPU.  When dw_pcie_free_msi() subsequently
-removes the MSI IRQ domain or the host controller tears down, an active
-dw_chained_msi_isr() can suffer a use-after-free.
+If dw_pcie_host_init() fails in rockchip_pcie_configure_rc(), the
+chained INTx handler and rockchip->irq_domain remain registered after
+probe fails and devres frees rockchip, allowing a subsequent interrupt
+to use freed memory.
 
-Clear the chained handlers first, wait for any in-flight hardirq
-handlers to finish with synchronize_rcu(), and only then clear the
-handler data.  Calling synchronize_rcu() rather than synchronize_irq()
-avoids polling IRQCHIP_STATE_ACTIVE while handle_bad_irq() is installed.
+Clear the chained handler, wait for any in-flight hardirq handler with
+synchronize_rcu(), clear the handler data, and remove
+rockchip->irq_domain on the dw_pcie_host_init() error path.
 
-Fixes: 7c5925afbc58 ("PCI: dwc: Move MSI IRQs allocation to IRQ domains hierarchical API")
-Closes: https://sashiko.dev/#/bug/linux-a392f803-d749-417f-bb89-17e283cf6476
+Fixes: e8aae154df61 ("PCI: rockchip-dwc: Add legacy interrupt support")
+Closes: https://sashiko.dev/#/bug/linux-ad1fc26b-fb91-4418-9180-13dbf99b5cd9
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pci/controller/dwc/pcie-designware-host.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/pci/controller/dwc/pcie-dw-rockchip.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index 4983cb458520..2e560dda2545 100644
---- a/drivers/pci/controller/dwc/pcie-designware-host.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -238,11 +238,22 @@ EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
-  */
- void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
- {
-+	bool masked = false;
- 	u32 ctrl;
- 
-+	for (ctrl = 0; ctrl < MAX_MSI_CTRLS; ctrl++) {
-+		if (pp->msi_irq[ctrl] > 0) {
-+			irq_set_chained_handler(pp->msi_irq[ctrl], NULL);
-+			masked = true;
-+		}
-+	}
-+
-+	if (masked)
+diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+index a1b0d8b9c34f..2ae9e24cea01 100644
+--- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
++++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+@@ -821,6 +821,10 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
+ 	ret = dw_pcie_host_init(pp);
+ 	if (ret) {
+ 		dev_err(dev, "failed to initialize host\n");
++		irq_set_chained_handler(irq, NULL);
 +		synchronize_rcu();
-+
- 	for (ctrl = 0; ctrl < MAX_MSI_CTRLS; ctrl++) {
- 		if (pp->msi_irq[ctrl] > 0)
--			irq_set_chained_handler_and_data(pp->msi_irq[ctrl], NULL, NULL);
-+			irq_set_handler_data(pp->msi_irq[ctrl], NULL);
++		irq_set_handler_data(irq, NULL);
++		irq_domain_remove(rockchip->irq_domain);
+ 		return ret;
  	}
- }
- EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
