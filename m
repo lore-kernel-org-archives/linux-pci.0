@@ -1,124 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998221;
-	b=X/rqPnXdK+tCW9svxU8vcV1z8DztmhDhxzJtpoyQFMdZbqHIBZvfp/rt5Aa1hHxis9Aw
-	 psTDseFF/PMfYbd+auHOAqJyMXYKHUfKVhrSis2EqmcijDbvcUVfKQV523zGoa+CofWzR
-	 lvtWXdT5eF+KN5nI2Ef2HwRSD26L+J4lVo5vZJskndoMqkJmVNLjwx7DvNsp9P933ZLqS
-	 IkZuBKlgMEN87h1jhG+PxC9ep89O8WsqmcR4/lS09YdZBf/FQZPLOGAcDcIWPJQ0X1PCg
-	 mSgzpfdYktVpTCtbjy8r/b7PHQrph7KQ9h7V/0UlzdyM6YqlJjHgubHtmJXJi5kYegQ==
+	t=1796998331;
+	b=f2jRol9dvPhk71oS7AidFNIooJ20JB58O6O5nuhr7bRZV8rQxGm1XJLoUaMFz0ce/S2l
+	 21PcXuZwFIabNdtDR2g3VrdWoB14s9RqiU3zJsZBPiYzInVb6xdVEJINZyU3aczXPkinZ
+	 FpOTm+ojGCXAPN36cyd1YL2xh0N+JnSYpTRFswEdMjC6ZWGT6tea1ksi4OPVjqfKiZWS1
+	 b1AyUdwfF/sUCKunrm419g6pXhc95LB5znyyCRcC0nA3Vk5p8Gww4C1hafQHnofDgArjk
+	 aeDsXTJiQ2hZbjcQWBVO2bCERAh+iZ1Loeir/6mFXlt2DqhF+IaoTTDM579anBEYgHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
-	b=jZDZPuYvj+tdyjYHVTHBbeHlPCVyVE80qn35mlapI7kmT+61rdzKF0B+bZVGUWewt1wi
-	 cHbkE1nk+QNvBFOyU7hr3i10BvUWGfyIt/6seYV3sStmWERfiroT2c8Ei75amIaahv8wa
-	 H9DVObBsm/ucG6Lq44I6lyEajWoJWhKgCEOqqE3VEdkzLzP1JhCSz0v/q22oIbLM0iof0
-	 7XBu+9dwfAGiLpbVpX/K52A6WFd7QiFAKKN0ss+TEbscoVyTVdOtMB3+/ooMxxAb1cx9S
-	 PpcxOUELIobKog6v1Qv5XrmhA5jOxZYrVFCNrrSytyXkyJm4Pq7gzjl1vyF0ddl16Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998331;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=xAcElnnl1bgnk4bmS/WabBVHmfp2B5LmUXdxMESSK0M=;
+	b=amwyMs6Dwf4jbqYhegvzic8LqJFLWYiyxO62BzQVghmCXANGkLFgE7kUseU50pq7KTJW
+	 H8/Na1bAnQ/nv4cTs0nFzGHSOP2t41MVeMV3IyDK6zO+nVdljXy7YdwOCWcYgwNtaA1zh
+	 QERvcvslPFt1UMnrLIimXHHp5S9tB+KU1iSQLFRin533zoUHvfEB32PJklSDR1BeqxaEH
+	 y0EJRERCWRp5jwBe60v3/1pqKWaO0j0Y3FVg2beJANk2hrNKKn6Uo3dXdSP14MuuhCz0U
+	 GE0f+lUBOau73lAYi7q8ln6430dmKeJJXSGgDrjezVUNlcGt/o/PLDWpMjqb6FEfOlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nzQbdHLA;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q8ida0nC;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73630606A31D
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 14:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73630606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765C1606A32E
+	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 14:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 765C1606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=nzQbdHLA
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93a40a9a01aso79204685a.0
-        for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 06:10:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796998220; x=1797603020; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
-        b=nzQbdHLAwoBGr5J4iO2/O8SiJHFG2O8CriIxJ8d605/vj+crkirz+JeBiCgwtT09eE
-         jgTw8dakjjn4WHf5EReS41QlP5YKdxWQ+CmXlThsahU0LmBGqtX0XQd4gAAW/JTOPFyG
-         5dNkIAd4+6zgOjYMdjPUrgZJ7neevPNxu1p1PwmfeKbW2mLQw7yv1uwXWy8lRBthe6l4
-         u/qnY2EjRx1CJXBIFx6ThPE/R3Gj3ruCglOupDePRDuHBdqwRTDJsxELDFvcyVM8DHHO
-         uDEmehlUnWU46rx8PhPyVVA5X22ei0BpHYcz3o4yk7bHQVN9O8MJX66dUsgJ4qo/z5Uo
-         OgAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998220; x=1797603020;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
-        b=sVOEg/Fz3uxKLxV7CXwItFglOm2LVkCvl6Z+dtsS159FdYIBnMP+4flQSjafvP0ik9
-         Fo4jfMI/ODT62gfhHojQDUzTYVYZw0ROcl50UN1y7gPUTUtd2S8pb26E7b3xQC3KsP8o
-         IVCM2GHMoiz8CXDGTU51liOFyenDudHogQ390MosbPcO7Wauo51zX2xnw+iHrQEJ0IqG
-         NpV+lw7vOtpu4CLvZ8Vsv0MGkUuaeLKBUtmxgWKZKJfXiiWrzu1D0MI4bH5qEo8hPYUl
-         Cogtk0RN2LdendeUr1O0IlFS1YPJuA2U3Vlo8g8WJPQZ0szLxmaY/DuUMFcJ4HEpoWF/
-         l86g==
-X-Forwarded-Encrypted: i=1; AL+hErG/hC9+O1N0OHnG7kWnZVSUgyjW6gyT902QJzr9p97GGN6hWXc+SQE5Dc97SNs+ve+x1SGfCxgGDqw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZYs5HVXZgYiksk2DpBfB6eSIsGZD+sFmRQH+j1B6+zGZVpBT/
-	WmVYdey8rUvyj2N6CTQU7XgNi3FsOKlicD6ofBtmRrQsmG81N49bp/fP8UnXNfFMxhZzmicdLfd
-	Dl8EC
-X-Gm-Gg: AZFdTZczWZ1rMxMjK1n6J4uXaHkJgvRnFUW9jqLMZ23RtHKGfBvso+oIHd+JsOPCws7
-	6vW5MrH34JTnmVaU5PQfbnr19OMScquMus67W3h1qQH5I3WZhdEvh/Hz6TKEx561AShc/0V+rMO
-	eFyooG6hgJLRRWNxM9MvQiBV2gRF8mpMS1ykAilphAbHmHiJdqRSFbJB3wsGyFkYJmNtFwym4pQ
-	TZjDIRo1NBlMxcQj6/KN9Lb3S04k9aRJgXCVGQzuom0kfQUC48ezgtNkmq+avuQ9Q5T9FTEVqMW
-	xHg5K+5LlZ5y7Y/Lniu940vbaxkG3A3+hrnH/GdFXalL+ITX88REg4BjJvVcFXpD7rjaPIr0e0H
-	cshoLk9eduNF7ITVQ4Y2XOWP9dVWYpRygb9xjwIXBPeP9R3cCJns2tTqRu/r4IFZv3h7trf2qfQ
-	ABbwbRSBTzToMrXUjF23ENR8EVSVeVODpblkKpstHmR17y7ILDPL0epvE2ncxMUP6TuJ9NAZ5S0
-	oq8uGjI7enGIHfa+Rf5+5ObJQT/6n4+8NWXIgG+YpXvA3Z6biVYC/5PXyim8U01qlfqg6Mo8gz1
-	TaNmxgMxpC34e2AMN9qp3e5qBdFP4zMWA5qNQ6eMkA/YI3rHLoKAFsjyvP1JIVN1TXNeOLJS4nE
-	pcKeFyu1utH3mPUcGEDthYbha3TG9Jl4=
-X-Received: by 2002:a05:620a:4045:b0:949:698f:8beb with SMTP id af79cd13be357-94aece17608mr247268385a.5.1796998220094;
-        Fri, 11 Dec 2026 06:10:20 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c15f4asm246262885a.25.2026.12.11.06.10.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:10:18 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xc1KD-0000000Cpjr-3DvZ;
-	Fri, 11 Dec 2026 10:10:17 -0400
-Date: Fri, 11 Dec 2026 10:10:17 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-Message-ID: <20261211141017.GC2497031@ziepe.ca>
-References: <yq5ao6bd9tb5.fsf@kernel.org>
- <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
- <20261201133245.GE1856591@ziepe.ca>
- <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
- <20261207135024.GN1074888@ziepe.ca>
- <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
- <20261208133412.GV1074888@ziepe.ca>
- <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
- <20261209130025.GB1074888@ziepe.ca>
- <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q8ida0nC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796998330;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=xAcElnnl1bgnk4bmS/WabBVHmfp2B5LmUXdxMESSK0M=;
+	b=Q8ida0nCg+SDl1Zleu1WnF+Bi1gJIyX//Ckq71pLY3LC6Z21AD+m4iIfSyystx7hRNtY6q
+	dNFLxVKOqbixnoMWDWsedJqKGvY4Xvf2w1bJuh0cQjxu4c2KtgxA4rcegjMpq+cGR1L4o3
+	FfTVhCPn8RyPU1LCiJRO+LjTjKwkuPs=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-292-b3ErIDx8MtuNqtnyV7TWcA-1; Fri,
+ 11 Dec 2026 14:12:04 +0000
+X-MC-Unique: b3ErIDx8MtuNqtnyV7TWcA-1
+X-Mimecast-MFC-AGG-ID: b3ErIDx8MtuNqtnyV7TWcA_1796998322
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C50BC1955F6E;
+	Fri, 11 Dec 2026 14:12:01 +0000 (UTC)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 06B1A1800352;
+	Fri, 11 Dec 2026 14:11:58 +0000 (UTC)
+From: Laurence Oberman <loberman@redhat.com>
+To: baolu.lu@linux.intel.com,
+	dwmw2@infradead.org,
+	joro@8bytes.org,
+	will@kernel.org
+Cc: robin.murphy@arm.com,
+	kevin.tian@intel.com,
+	nirmal.patel@linux.intel.com,
+	jonathan.derrick@linux.dev,
+	iommu@lists.linux.dev,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mlombard@redhat.com,
+	stable@vger.kernel.org
+Subject: [PATCH] iommu/vt-d: Don't unassign cache tags for real DMA subdevices
+Date: Fri, 11 Dec 2026 09:11:32 -0500
+Message-ID: <20261211141132.635286-1-loberman@redhat.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -128,84 +84,87 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Fri, Dec 11, 2026 at 11:24:24AM +1100, Alexey Kardashevskiy wrote:
-> On 10/12/26 00:00, Jason Gunthorpe wrote:
-> > On Wed, Dec 09, 2026 at 11:35:18AM +1100, Alexey Kardashevskiy wrote:
-> > > > It is not multiple devices, nor is it locking "in flight" it is you
-> > > > cannot disturb the VM's context from the host.
-> > > > 
-> > > > The host cannot fetch measurements while a VM is running if that fetch
-> > > > will cause the VM state to be mutated. Very simple statement.
-> > > 
-> > > I get the statement. And the state is "digests". What I miss is how
-> > > the host can mutate the state to corrupt the guest. I am missing
-> > > some assumptions here or I badly misunderstand the specs.
-> > 
-> > Guest triggers a collection
-> > Host triggers a collection
-> 
-> Here Host should stop and wait until it sends the digest to the
-> guest.
+Devices behind Intel VMD are real DMA subdevices: their DMA carries the
+requester ID of the VMD endpoint, so they share the VMD endpoint's
+context entry and domain ID. dmar_domain_attach_device() returns early
+for them, before context and PASID setup. Since commit 041be2717b19
+("iommu/vt-d: Fix missed device TLB cache tag") moved
+cache_tag_assign_domain() after ATS enabling, the assignment also sits
+after that early return, so a subdevice never holds a cache tag
+reference of its own.
 
-It can't, the guest is not required to issue only one digests call, it
-could do more than one and the digests are not allowed to change
-between calls. Right?
+device_block_translation() however calls cache_tag_unassign_domain()
+for every device, subdevices included. IOTLB cache tags are matched on
+domain ID, IOMMU and PASID only, not on the device. When a VMD subdevice
+is detached, for example on hot-remove where the blocking release domain
+is attached, the unassign matches the IOTLB tag taken by the VMD endpoint
+and drops its only reference. The tag is freed, and from then on
+cache_tag_flush_range() finds no tag for the domain: no IOTLB or
+paging-structure cache invalidation is issued for any unmap in the
+domain shared by every device behind the VMD. Re-adding the device does
+not restore the tag, since attach again returns before assigning one.
 
-> Because it is lot more likely that it is not Host but Guest#2 which
-> triggers the second collection.
+The devices behind the VMD then DMA through stale translations. Reads
+silently return wrong data, and DMA writes land in pages that have been
+unmapped and reused, corrupting host memory. When a stale
+paging-structure entry is hit instead, the result is a remapping fault
+and a failed controller probe:
 
-WTF is guest #2? See my email to Elena, it is fully broken if guests
-can cause digests of each other to change.
+  DMAR: [DMA Read NO_PASID] Request device [20:05.5] fault addr 0xee7a6000 [fault reason 0x06] PTE Read access is not set
+  nvme nvme1: I/O tag 28 (001c) QID 0 timeout, disable controller
+  nvme nvme1: Identify Controller failed (-4)
 
-Each and every function gets its own digests storage. That is
-essential!!
+iommu.strict=1 does not help, as there is no tag left to flush.
+iommu=pt avoids the problem.
 
-> > No way, the device is free to change its measurements on every fetch,
-> > you can't guarentee the digests will match like this.
-> > 
-> > You must block host measurements once the guest can view the digests,
-> > or provide an API for the host to do a collection without updating the
-> > digests.
-> 
-> I see digests as 1) a trusted component of the measurements 2) an
-> optimization to know if measurements are still valid. Correct me if
-> there is more.
+Reproduced on an HP Z6 G4 (Xeon Gold 6154, VT-d legacy mode) with four
+NVMe drives behind VMD 0000:20:05.5, using a software remove and rescan
+of one drive. After a single cycle, reads from all four drives returned
+wrong data, including the three that were never removed. With the
+intel_iommu tracepoints enabled, the remove shows:
 
-It is not #2 at all.
+  cache_tag_unassign: dmar1/dmar1 type iotlb did 2 pasid 0 ref 1
 
-The only purpose of the digests are to provide an authenticated
-channel for the TSM data that flows through the host because of how
-DOE was designed.
+with no cache_tag_assign at rescan, and cache_tag_flush_range events for
+did 2 drop from 20005 before the unassign to 0 after it.
 
-> When the measurements change on every fetch, why is the guest happy
-> with an old digest vs fetching the new measurements every time? I
-> struggle imagining such device and if we want to ... reattest it on
-> the go?...
+Skip the unassign for real DMA subdevices, mirroring the attach path.
+With this change the same test passes repeated remove/rescan cycles on
+all four drives, no cache_tag_unassign is traced, and flushes for the
+shared domain continue (44136 over three cycles).
 
-Measurements are really only a point in time thing, you capture them
-and use them. If you capture them again they can be different, but the
-first capture is supposed to constrain what could be in a later
-capture.
+An LLM was used to assist with troubeshooting and patch validation.
 
-> I remember your colleagues asking me if we can read new measurements
-> every time from the device, then the 2) goes away.
+Fixes: 041be2717b19 ("iommu/vt-d: Fix missed device TLB cache tag")
+Cc: stable@vger.kernel.org # v6.10+
+Signed-off-by: Laurence Oberman <loberman@redhat.com>
+---
+ drivers/iommu/intel/iommu.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-You must always read fresh measurements, the guest supplies the nonce,
-the nonce is random every time.
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 2e3b3ab216f8..7b6199cfff8b 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -2753,7 +2753,12 @@ void device_block_translation(struct device *dev)
+ 	if (!info->domain_attached)
+ 		return;
  
-> Anyway, the PSP fix I am thinking of now is modifying the PSP's
-> DEV_MEASUREMENTS to take a TDI context (in addition to the DEV_CTX)
-> and store the digest in there (+special case of TDI_CTX=0 to say "it
-> is the host's digest"), this should do, right?
+-	if (info->domain)
++	/*
++	 * Real DMA subdevices take no cache tag of their own on attach (see
++	 * dmar_domain_attach_device()). Unassigning one here would drop the
++	 * real DMA device's IOTLB tag, which the subdevices share.
++	 */
++	if (info->domain && !dev_is_real_dma_subdevice(dev))
+ 		cache_tag_unassign_domain(info->domain, dev, IOMMU_NO_PASID);
+ 
+ 	if (!dev_is_real_dma_subdevice(dev)) {
 
-That broadly makes sense and matches the API that ARM has so I'm
-confident it will get things much further along.
+base-commit: 734bef548a96e8774d6eef5dfa2026c6edc4e80b
+-- 
+2.56.1
 
-But there is this 'tsm provided nonce' flow we haven't worked out yet
-as well. Hopefully next year I will learn more about this.
-
-Jason
