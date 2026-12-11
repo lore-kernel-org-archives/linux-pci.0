@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962187;
-	b=SsTlGNucpZBUXRyb8RVQT15gviJSXYOLzt6F+Zn8h8Dvh8x09Rm4RuDWOPy1lHqK+J85
-	 nB9HG7aUUf5wmW3DWYarngaiiJrrptNjsuJ6OS8jNkBLOhp/5yVMkyosAXEHqrZG2SZbR
-	 D5wXsq6OwdSTk4YVSyhN3YuM0AJ4lLg+UB/Txljsn70gAriIqNHIToI1BzYe5MULGbrrD
-	 DB4pWbxFB+n6m+5dFDLIYh8kQNt0JJPBYBqUqlR9xkrcYoKfxxwbQ68xAEazetMrbKlZf
-	 tSfqhRirq1OdlP5RDzPogleQaQCfi3NO55JuSEayA9gi04WFmfI5tOXCjJZ3nr16uPg==
+	t=1796962384;
+	b=Yke8CmabK5j29402SB+GlNoUDJ7ZBDPRNJi9Sbw03kGYFne8L5+4tBjLdzjbWoZMUKd3
+	 NjeS0xYbG3sTh5pfo3x415AADlHKsGOcbOqQ1VBwRCtsxWhLSH/JU0XvOJKePly9KzrT0
+	 eUXG62IaZQGJ07H99HW73fkj+bq0yx/JXvl4QMFuxD+ZfilZbIqMCrqbzzFaYCYQznhsL
+	 6e5X6iKM+iFHDJpd97WWX1k0ZYPfD5TmV/8KUuiGVeFQIDRfY7WWfruE6VLqDPrYXsxYm
+	 Of2ZwJJCyaFVqH6/12LwMqRwa1P2vqubxK8tDq+ICjDQcpFdiLmzlql3koUN9kxo0nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962187;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G+15RcpF5fuJcQC66HAg9YYkftvxjRaQOo5958Rgecc=;
-	b=u6l/tkaR3GvNFgkkT6sZYa+e+aXkN5wXXHd/I38WRL4uDbBBTwXUBoQaDTglYW5IIoZ9
-	 fo2dxRggXEBsofNmO5QdSDSrVJ9xE2Iu5TmqwCJ6jMC2X5R0JsVVFMPTgV3E+IGROIuFu
-	 KpGoC3T1J1ZBkmv3nCobCRDiT1Yt7P2sm/anGJx4wzurfeBi9CP7Cw7NR3m5R7ls0lJnu
-	 Q50hFA9vHC4dJ5gSMJmkUBkxajyDKiuuU88QwdIhb5ZCdjyPPYuTBcndK7aIAaSw+izyt
-	 Z0LlFj1XjOSZHlfLzKPJ7pIv5mNGsl5nrCnYV3SasPz9W7IM3XXDWjxgCCewSMVfkHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962384;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=u35tozI6kl2omMjrfYTitArnuFD7WnSCkBKEhlFR4po=;
+	b=i3+IgwNBAY3rP4pPo3N1Z1U9ma3xIGF05VVT3cksbq1p+cMmfZ/4WLEoW2OXdL09AH7E
+	 T3p0ZhBqZJ1/sEwgvxhxnw6MPkcX92KCkH5P/I9G3QY5eBxvqH5M8C6RhYKyNA5MuszmB
+	 L9wV06L76pWepa9ZzBJc8nrzguLGWDXjoErcFURDZ8FL8jApj9JNcGa+KxNOjurFnI4pq
+	 oUdfroMuHwnP2nsqNMb3ofU1IGja/SKJJf5OYGVEVZSJPeUQ/KLB+ndUKeXdiIsbxR4MY
+	 KNT0r+vDFBDd5cs6RcS6EnksgySgF+ykXJw1/EmetCZwjkkPHqcwTLM2TZIc1iVUDfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9UlVGas;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYr7Ruh4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73D3606A32E
-	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 04:09:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D73D3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CBE606A31D
+	for <linux-pci@vger.kernel.org>; Fri, 11 Dec 2026 04:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9UlVGas
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f0440f49f4so5652375ad.0
-        for <linux-pci@vger.kernel.org>; Thu, 10 Dec 2026 20:09:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796962186; x=1797566986; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G+15RcpF5fuJcQC66HAg9YYkftvxjRaQOo5958Rgecc=;
-        b=o9UlVGas9CIxNUy4TzY1NZ+QQie4JFk3kzGg07FPoNJPuBPJ1XW5/i9dzKRPmB0mC8
-         1QTsLyJmMbc51uu12jSadZl5oqJ2EAHfOcEj0KIWSNNXA4UYhgpZQ/e9USSEdnCYTXgN
-         XuawxjdmfaKyn3Lsk4XjPH4ZK4YIVRCjQdWN5mgXTwTYr2GUgJS00+GiMtP5bXo128xt
-         +PpQnmVplCKLkmEETh6ERF6MQy1NFCUvLdrmq5gUP0agrxyOuD3TiSECJ42IbeIg1oxf
-         pQM1BVI3c3pGLP76qWJ/BK8fi70ewjFXRZwdR1t0r/AcGj0NKSi7ANReyb1xB9xOJ4rZ
-         ABWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796962186; x=1797566986;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G+15RcpF5fuJcQC66HAg9YYkftvxjRaQOo5958Rgecc=;
-        b=gRqGr3MlKCrD+DIYNOo8EWb4jmoqU03TuW2WuDci7+imhm1omW49vCqftNF3L1C4Dd
-         F3D0L2GcKE4ZxM4ilVl/90AdFI1AK8lPy5zQaN0+mWj4bDagluVrbK1RqDm4IsOgvvc3
-         dviQS4Wn5ayD7nWMPQgX6NMQTDT0eb7Ei8v5vHrSj2UolgKdpSm7pUumoBi9JBxP8ekP
-         VWJeHcqDtnp9f6oe9nfH3y/XDVTkOSRq0fzG6iQejC4QA5S5VNEo1xM3HlpysAUh0F7N
-         CxciwwqYbYgIX0RVVhfiE+d5P8sfzRL7Y0Z+BcwhOdLPA9uHZoZ0DLXh1rcRfG5mzQyA
-         OhOw==
-X-Forwarded-Encrypted: i=1; AL+hErFK9WbwM2xKP6dHD1dmedmpkYVX/1Pl2T8U9r6PXKk199O0wMJnJPKNVrSSgXhXT8si65F3cjPYuQI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9e5uPUoZIogyybON4eCp6Xc5CcCYkBVtoaGMTHFoSyBscIB4Fm
-	wv/8ekQVJpKTnigqsGsM54h9WyWr0VjXMxcu2UOtV9oXpTRIeZHrgcva
-X-Gm-Gg: AZFdTZfcw9mjs9JW2iCgS583/xtCa4dKraoWwC5cpG6lkRchstT8oMge1VIyByZh3Qn
-	OZ0Ve0qf4kfAITeMwJ5068aCOGSjN54HLa8nOBNNwY9x2Chtk52D6zVmlufxuOE9CliOp9Ke+Ov
-	USXqaA0xdD3GtapfR/5i1W24tfYIH/Ro6O3sOOCNQCm1bYO8RFsiQb7VUR/1HH2bjOaTqHu7f64
-	eMkfBtoAPSXxJWEfhQCJinJATAzRz5hN5fxysXm/mQDGWH62KBA7zjFykR2FfiWl8RcXerLhbHv
-	UpR1AzUYPfq4ky6LDp61Jb2LmSY9GC8dNBU4P5JphHhgq+rIrSHVKwmCQjwjlbQWke+EX49NJ/s
-	mUEWOHHgTQL0DlThqqixDH+0lm+sSt31/Es5eUYnrdPLi3ePRtRu3P6mWg+x1sP8QYzLxU/Um7W
-	2ot8IneMGGZbCVrnr0QOjH3waJh9ei123/yrNRCIgGx1ibnGjnn8Scegs+ROYMO0ybdAy2IMIfu
-	tC3K508sLaPdsBSIWrgE+qEFIJ1jDe8jz5jDjHY4Dk5qA4f0483X5xVlwWwVBQYnJSolKx1JyC4
-	Sdh9vLjCVCdoN5U9RL49tUzBwfUj7/yJNsUe+D7sKgQBj16pFebj7GtXhCY0uRbgnQwi4/Fv8XJ
-	lAoubkrWsZ0H+u4uTgHiqHq4e21G161nEt/RCSOFXZUkP5cdbWAqloxezQFF2O6m1y88xlRQzCl
-	M=
-X-Received: by 2002:a05:6a21:3285:b0:3e2:278c:297a with SMTP id adf61e73a8af0-41f2ea8202fmr1500874637.6.1796962186218;
-        Thu, 10 Dec 2026 20:09:46 -0800 (PST)
-Received: from localhost.localdomain ([2001:d08:c2:ead1:bb8d:b848:d7b6:f391])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195ca7ea6sm545534a12.25.2026.12.10.20.09.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:09:45 -0800 (PST)
-From: Isaac Furqan <isaacfurqan27@gmail.com>
-To: Diogo Sousa <diogogsousa@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Mario Limonciello <superm1@kernel.org>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	David Glushkov <david.glushkov@sntiq.com>,
-	linux-pci@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] PCI: Disable async suspend for AMD rev 0x62 ACP and HD Audio
-Date: Fri, 11 Dec 2026 12:09:35 +0800
-Message-ID: <20261211040935.8840-1-isaacfurqan27@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261016135042.44914-1-diogogsousa@gmail.com>
-References: <20261016135042.44914-1-diogogsousa@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYr7Ruh4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AF51F0093B;
+	Fri, 11 Dec 2026 04:13:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796962383;
+	bh=u35tozI6kl2omMjrfYTitArnuFD7WnSCkBKEhlFR4po=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AYr7Ruh4Ji5RhpADTEUkkyJEcTtZ7w40VXcZDHCmcawfPljPewBV7T71FUoO4akGQ
+	 sHioXjkIWqaGcsC6sxj3AopTUoBPsrLJT/Ivs05vB39shT39VksVRhOz0QOK16SIpN
+	 tBRC4b8A6PWyiFuI42Fhwl/WMJCKPtbtmdEEtC9GygH5ZMIfVyrikUIUGQKUognlLH
+	 Kwnf8ei0qg11CyyfrzZOcpyZ8OMs41sFDe0KYX7Aap9Sl32/y1whXAbhmUkmArK0Sv
+	 ZVfnXVjDBTio3hSzOpKGGIMLEIeJ8g1ZKRRUNVsYBazQ6NVLwlVz2BNWeRxx7hRXYm
+	 OpG8BKCax7e7A==
+Message-ID: <sashiko-outbox-262559@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] PCI: rockchip-host: Fix hibernation with endpoints
+ in D0
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Igor Velkov" <iav@iav.lv>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
+References: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -104,27 +60,146 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 04:13:03 +0000
 
-On Fri, 16 Oct 2026 14:50:35 +0100, Diogo Sousa wrote:
-> Disable async suspend for both functions, so that the PM core never
-> suspends or resumes them at the same time.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] PCI: rockchip-host: rockchip_pcie_restore_noirq() skips
+  vpcie12v/3v3/1v8
+- [Medium] PCI: rockchip-host: rockchip_pcie_suspend_noirq() aborts on
+  unbound D0 EP
+- [Medium] PCI: rockchip-host: unmasked chained INTx IRQ in
+  rockchip_pcie_restore_noirq()
+--
 
-Same failure on an HP OMEN 16-ap0xxx (Ryzen 9 8945HX, board 8E35,
-ACP 1022:15e2 rev 62 at 07:00.5, HDA 1022:15e3 at 07:00.6, Realtek
-ALC245 codec, s2idle only), CachyOS 7.3.8, pm_async=1:
+commit 3ba0cbedf1c98db1cf5fc1ee1b284f6156d89708
+Author: Igor Velkov <iav@iav.lv>
 
-  BIOS F.06, without the patch:  16/16 resumes broke HD Audio
-                                 (CORB reset timeout#2, CORBRP = 65535)
-  BIOS F.06, with the patch:     0/7 resumes broke it (5 manual, 2 idle
-                                 auto-suspends, one of them overnight);
-                                 the quirk message is printed for both
-                                 functions
-  BIOS F.13, without the patch:  3/3 resumes broke it
-  BIOS F.13, with the patch:     0/3 resumes broke it
+PCI: rockchip-host: Fix hibernation with endpoints in D0
 
-On Mario's BIOS question: F.13 (2026-05-22) is the latest BIOS HP offers
-for this model and it doesn't fix it either, so that's a third vendor
-on its latest firmware. The patch fixes it on both BIOS versions.
+This commit gates PME_Turn_Off and port power-down during non-firmware
+sleep on pci_host_common_d3cold_possible(), skips resume when the port
+stayed up, and adds a restore_noirq callback to reinitialize the port on
+hibernation restore.
 
-Tested-by: Isaac Furqan <isaacfurqan27@gmail.com>
+> diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/co=
+ntroller/pcie-rockchip-host.c
+> index 1e1556e436b8e..285429225efd1 100644
+> --- a/drivers/pci/controller/pcie-rockchip-host.c
+> +++ b/drivers/pci/controller/pcie-rockchip-host.c
+
+[ ... ]
+
+> @@ -844,8 +846,15 @@ static int rockchip_pcie_wait_l2(struct rockchip_pci=
+e *rockchip)
+>  static int rockchip_pcie_suspend_noirq(struct device *dev)
+>  {
+>  	struct rockchip_pcie *rockchip =3D dev_get_drvdata(dev);
+> +	struct pci_host_bridge *bridge =3D pci_host_bridge_from_priv(rockchip);
+> +	bool pme_capable;
+>  	int ret;
+> =20
+> +	/* Keep the link up unless firmware suspend or D3cold may cut power */
+> +	if (!pm_suspend_via_firmware() &&
+> +	    !pci_host_common_d3cold_possible(bridge, &pme_capable))
+> +		return 0;
+
+[Severity: Medium]
+Can this still abort s2idle or hibernation poweroff with -ETIMEDOUT when an
+attached endpoint has no bound driver?
+
+__pci_host_common_d3cold_possible() skips unbound, disabled devices without
+clearing PCI_HOST_D3COLD_ALLOWED:
+
+drivers/pci/controller/pci-host-common.c:__pci_host_common_d3cold_possible(=
+) {
+    ...
+	if (!pdev->dev.driver && !pci_is_enabled(pdev))
+		return 0;
+    ...
+}
+
+During s2idle or hibernation poweroff, pci_pm_suspend_noirq() and
+pci_pm_poweroff_noirq() leave an unbound endpoint in D0 without setting
+skip_bus_pm on the Root Port, so the Root Port enters D3hot and
+pci_host_common_d3cold_possible() returns true.
+
+rockchip_pcie_suspend_noirq() then sends PME_Turn_Off, hits the 5-second
+timeout in rockchip_pcie_wait_l2(), and aborts sleep instead of treating
+the L2 timeout as non-fatal like dw_pcie_suspend_noirq() does.
+
+[ ... ]
+
+> @@ -904,6 +920,24 @@ static int rockchip_pcie_resume_noirq(struct device =
+*dev)
+>  	return err;
+>  }
+> =20
+> +static int rockchip_pcie_restore_noirq(struct device *dev)
+> +{
+> +	struct rockchip_pcie *rockchip =3D dev_get_drvdata(dev);
+> +
+> +	/*
+> +	 * The boot kernel may have left the port in any state. Drop the PHY,
+> +	 * clock and 0.9 V references held in the image so resume starts afresh.
+> +	 */
+> +	if (!rockchip->powered_down) {
+> +		rockchip_pcie_deinit_phys(rockchip);
+> +		rockchip_pcie_disable_clocks(rockchip);
+> +		regulator_disable(rockchip->vpcie0v9);
+> +		rockchip->powered_down =3D true;
+> +	}
+
+[Severity: Medium]
+Can rockchip_pcie_intx_handler() race with rockchip_pcie_disable_clocks()
+here and read PCIE_CLIENT_INT_STATUS on an unclocked APB bus?
+
+rockchip_pcie_setup_irq() registers the legacy IRQ as a chained handler,
+which suspend_device_irq() skips.  When the boot kernel quiesces with the
+port left up, the controller stays running with INTx unmasked, and drivers
+without dev_pm_ops (such as uio_pci_generic) are not guaranteed to disable
+INTx during pci_pm_freeze().
+
+During restore, create_image() re-enables local IRQs and secondary CPUs
+before PMSG_RESTORE runs:
+
+CPU0                              CPU1
+create_image()
+  local_irq_enable()
+  pm_sleep_enable_secondary_cpus()
+  dpm_resume_start(PMSG_RESTORE)
+    rockchip_pcie_restore_noirq()
+      rockchip_pcie_disable_clocks()
+                                  <hardirq>
+                                    rockchip_pcie_intx_handler()
+                                      rockchip_pcie_read(...)  <-- unclocked
+
+An unclocked APB read in rockchip_pcie_intx_handler() can trigger an
+external abort, SError, or bus hang.  Disabling and synchronizing the
+chained legacy IRQ at the GIC before tearing down clocks and vpcie0v9, and
+re-enabling it after resume restores clocks, would close this window.
+
+> +
+> +	return rockchip_pcie_resume_noirq(dev);
+> +}
+
+[Severity: High]
+Will vpcie12v, vpcie3v3, and vpcie1v8 stay physically off on hibernation
+restore if the boot kernel did not probe pcie-rockchip-host?
+
+rockchip_pcie_set_vpcie() enables all four rails at probe, so the image
+keeps their enable counts while resume_noirq() only touches vpcie0v9.  On
+boards with non-always-on fixed rails (e.g., rk3399-roc-pc-mezzanine), the
+boot kernel drives their enable GPIOs low if the module is not probed.
+
+Neither regulator_pm_ops nor rockchip_gpio_driver has a restore callback,
+so those rails stay off when rockchip_pcie_host_init_port() runs.  Link
+training then times out with -ETIMEDOUT, leaving downstream PCIe devices
+unusable.
+
+Disabling and re-enabling vpcie12v, vpcie3v3, and vpcie1v8 during
+rockchip_pcie_restore_noirq() would restore their hardware state.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-rockchi=
+p-pcie-hib-v2-1-22ec8411a23b@iav.lv?part=3D1
