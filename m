@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006546;
-	b=HgXyh44yOnHx7xkbsw8Rv3+nJEGnSXdKUuKhGhcyUUOFYS7zHWx7ToFLgHwi1iBQTFM5
-	 H18wMPtGT0CU7pWNOJk0B5z63PYjElsHnKPdzboDjGYNR/D9Y6PGl1NjY37RitSYboO+u
-	 S+yVdgkcBCyGtmWJFCsl+C7yknmMKQwz6OHV7ERRDLgJwRWMrShpaes7bs6E6wRR3F0nO
-	 T1brjlDQ2j2MDOFQsXXipvRnzAYH/7ZzXzgreFVvbwmQNAPVXTMsJ+0uZmNK/w5gGV1hI
-	 TZhDZiYIqRjzeVRab+2/bc0zjTg4F5qQPfFFPNht7oeTNSBols3eg2MeInboZ3lr0tg==
+	t=1797006553;
+	b=NgSW4aVLRCJBEWhjjAd4mDVxXVEjrAa/OihNWit3Svf4W3z1V5z/+GWQiOnhypIrtFBN
+	 YaPbre0MwiEclrP+wMUhoqciRZrm6cuFODY5F3wg6Ld1OZtV+vEVMxK49jv9tOb9XH/j/
+	 Svt2qaTwboX2asYxhQqUCW3F9ftk0S5GYWj8iSp/wb6UotTGL6FIKqs3+dmtWf3Rdx3Lp
+	 cz15VXpHECcLoTREr9MbX6pbLvcd+YTYv1mivWgWy2VgBY0tYpaqBX/kJ6vMo/0wm6GCI
+	 eyNhHTLzek0ylVbxi6GNJGRvVzt2zZgSbWRdfzxWH9NOVSmpm12mJmRrUYXurFC0ccg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006553;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Y9hvxXExPdOUWn/b52AWzW+vEHgwuO24aDb17/ifDUY=;
-	b=IdpMpmZXcNEOlixBwl7N488jVnkUDdHEYkT8FQp/qO6Jc58cGpBMoDVp7+g70+buaiBu
-	 XD2e1FK+0fq4BNTieNMYg3yARHO9tQHSueXOx+dng3GFJ8jg9rt2aOB/mPLXnpt+aLshC
-	 dzuWMyR3eh9y9oUcf9+exmOfv0lkbgLIeI/5NXW6HtF4pxxHDGVLSztup0qbZXgqEzLA2
-	 i01yoPG2Ny/3FjntcpRy8lrMpEtWto60gJXdFbGjQAk2i9Prw7HaunLMWHPy9NoQ+Kq6V
-	 eF3Mpw5z4mfAq0Z9v20l2TM98++GF/9g03o6JAveDa+Nyhs0NMG+nlQ+ocUaIBjs7SQ==
+	bh=fUssgrLUu3zBNkL1d5W8H8jP5HEKBfB1J+EGy2+x3Rk=;
+	b=MS5HfmldMdhJZ3rVl/+VHGmaC0CHh2Ll1yN5N+6nfKyAkviM0LuRDCfp7ln9wOv5VAMu
+	 G2GOZyoGYuFHpj2XqqfzU7vfuMsAEhtrTBJaOHbd+8dU21MMYjuhv/PjFJmxOpbYuMN4J
+	 2W8ZwC6uMBcX4Pg3JTa/h4njrQhCMC/cCri+0GM4gTSIjdr+TtlU0cpa/6UkWC+7s7WGa
+	 p/6lvj+beST8eBl06AU0EFv7GqKTkAvOxEYceqPRky+YNMLDBjHRRUrHcfJYVw+7O2ieC
+	 QP9xdpNhfICBFyvtQd0GrjcnRt2TJhXEv6qYbAthG/mfY2dRunaU9gfPwZQpYgV/Inw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbiKt4ff;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+4LpSUE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0988F606A699;
-	Fri, 11 Dec 2026 16:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF4A606A6AC;
+	Fri, 11 Dec 2026 16:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbiKt4ff
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DBA71F0156E;
-	Fri, 11 Dec 2026 16:29:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+4LpSUE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5411F01566;
+	Fri, 11 Dec 2026 16:29:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006545;
-	bh=Y9hvxXExPdOUWn/b52AWzW+vEHgwuO24aDb17/ifDUY=;
+	s=k20260515; t=1797006553;
+	bh=fUssgrLUu3zBNkL1d5W8H8jP5HEKBfB1J+EGy2+x3Rk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gbiKt4ffsAjt1wqXYkrAPasWQmHFTHwe0rrn+qPUJtyS4hvwzYmYBcXPmEXNB8wmr
-	 HE7VNcdGF8dBtJR2ofKlmKiSBwKrW7yDpWumuDyRSJjQvbkq2ICA24mWN+pLHPL757
-	 0w6LzkLRylhXEsBFPsVh2TM8NzTI/YGdqJiVj/PjrYzbs2Ybqpm6c47iYda3TgW4pR
-	 TS3BInEXAvBgs8lYUYvJ6R83AT1XMM7tgsSa3G+2YrBnATf1+KbzTI9ICLGSpEaBZc
-	 5+fegNegYF24La0cfc94HvKV6eS2F0903Tola6QGQ5252jHjbcec9YPLmwmcy4ZpjU
-	 CAbEJWFuusYTQ==
+	b=a+4LpSUEcJ+WtJ5vom76qT92xgdzgT0S045KFDHH/IlERVc26TYI5vmyh1rnHnlO6
+	 qSwmCIjHid9rtG6sPtGkdrG+SZW+5ALZ9ewviayq7FCT82fmYZKk3PErcx5cJxadC/
+	 hLN4ExowqvsB5eT5XewHVioqGDT8Vj9r2qBM2cnlOJisBI+jLp8NqkLxJZDYNH4s4d
+	 jmSrHj8ny0OSE5Qy+ZSOb/mSd6nQ5K8DpDsSHsGNHyeINxVHVzaP86v2EefS8H1YNf
+	 QxCjxFx1K5BIz71PbYcAEI1zb92Fy1FjzID28UGFGii6y/jJIm3fM3lZAeb3234EDM
+	 Xarr0fcjHxx/w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Marc Zyngier <maz@kernel.org>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Simon Xue <xxm@rock-chips.com>,
-	Peter Geis <pgwipeout@gmail.com>,
-	Marc Zyngier <maz@kernel.org>,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
+	Alyssa Rosenzweig <alyssa@rosenzweig.io>,
+	Mark Kettenis <kettenis@openbsd.org>,
+	linux-pci@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 09/12] PCI: rockchip-dwc: Tear down INTx handler and IRQ domain on host init failure
-Date: Fri, 11 Dec 2026 16:26:18 +0000
-Message-ID: <20261211162734.32596-10-lee@kernel.org>
+Subject: [PATCH 10/12] PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
+Date: Fri, 11 Dec 2026 16:26:19 +0000
+Message-ID: <20261211162734.32596-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
 References: <20261211162734.32596-1-lee@kernel.org>
@@ -72,38 +69,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If dw_pcie_host_init() fails in rockchip_pcie_configure_rc(), the
-chained INTx handler and rockchip->irq_domain remain registered after
-probe fails and devres frees rockchip, allowing a subsequent interrupt
-to use freed memory.
+apple_msi_init() creates a parent MSI IRQ domain with pcie as its
+host_data but discards the returned struct irq_domain pointer.  If
+pci_host_common_init() fails or defers, devres frees pcie while the
+global IRQ domain remains registered with a dangling host_data pointer.
 
-Clear the chained handler, wait for any in-flight hardirq handler with
-synchronize_rcu(), clear the handler data, and remove
-rockchip->irq_domain on the dw_pcie_host_init() error path.
+Register a devm_add_action_or_reset() callback to remove the MSI parent
+IRQ domain on probe unwind or driver removal.
 
-Fixes: e8aae154df61 ("PCI: rockchip-dwc: Add legacy interrupt support")
-Closes: https://sashiko.dev/#/bug/linux-ad1fc26b-fb91-4418-9180-13dbf99b5cd9
+Fixes: 476c41ed4597 ("PCI: apple: Implement MSI support")
+Closes: https://sashiko.dev/#/bug/linux-93248aea-1b69-486f-9e9f-a90f7de2b348
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pci/controller/dwc/pcie-dw-rockchip.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/pci/controller/pcie-apple.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-index a1b0d8b9c34f..2ae9e24cea01 100644
---- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-+++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-@@ -821,6 +821,10 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
- 	ret = dw_pcie_host_init(pp);
- 	if (ret) {
- 		dev_err(dev, "failed to initialize host\n");
-+		irq_set_chained_handler(irq, NULL);
-+		synchronize_rcu();
-+		irq_set_handler_data(irq, NULL);
-+		irq_domain_remove(rockchip->irq_domain);
- 		return ret;
+diff --git a/drivers/pci/controller/pcie-apple.c b/drivers/pci/controller/pcie-apple.c
+index bb6f1e58d68f..043e5b03cbef 100644
+--- a/drivers/pci/controller/pcie-apple.c
++++ b/drivers/pci/controller/pcie-apple.c
+@@ -678,8 +678,14 @@ static const struct msi_parent_ops apple_msi_parent_ops = {
+ 	.init_dev_msi_info	= msi_lib_init_dev_msi_info,
+ };
+ 
++static void apple_msi_domain_remove(void *data)
++{
++	irq_domain_remove(data);
++}
++
+ static int apple_msi_init(struct apple_pcie *pcie)
+ {
++	struct irq_domain *domain;
+ 	struct fwnode_handle *fwnode = dev_fwnode(pcie->dev);
+ 	struct irq_domain_info info = {
+ 		.fwnode		= fwnode,
+@@ -713,11 +719,14 @@ static int apple_msi_init(struct apple_pcie *pcie)
+ 		return -ENXIO;
  	}
  
+-	if (!msi_create_parent_irq_domain(&info, &apple_msi_parent_ops)) {
++	domain = msi_create_parent_irq_domain(&info, &apple_msi_parent_ops);
++	if (!domain) {
+ 		dev_err(pcie->dev, "failed to create IRQ domain\n");
+ 		return -ENOMEM;
+ 	}
+-	return 0;
++
++	return devm_add_action_or_reset(pcie->dev, apple_msi_domain_remove,
++					domain);
+ }
+ 
+ static struct apple_pcie *apple_pcie_lookup(struct device *dev)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
