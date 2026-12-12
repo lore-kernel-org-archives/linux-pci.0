@@ -1,99 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797089762;
-	b=tUUTmTaijuElncx6x2CzN7qN4Sbk/8Ri5+l9NQlkEe0RinBrXQX3Qo9Zv+XBGjQmtF/r
-	 IyBfnhGDOSOw0MHYmD2Km15iQ4fa2fPYAorqPcxWyiPWGFi1jg4FLS0iciJ2BtLXCJhKj
-	 Yu26hgKv2Axz2xBwgw/aX5LbFu0XhVfmok/A3Wwhf5d8xRetqmGQC7bgCzEM+kL8yse6R
-	 M/MffrUj8m6PeIqbwhTdAt9QY5TO9pvRAZtHDh1wviAC+xozQclkKd5r66ucmJP8CgtUi
-	 s12iYXU0NxU7jmiElhkj7Mpq7BrbEQiqPgo6PsJaZBd8oJGSS4ut75vwMRq+/cFTFRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089762;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797089933;
+	b=KBIjNXULUgBV5Grush2WuGTZ5raE0Syhk6XlLZ/EmcuYNJ8/MK50pAHfmCdZ+bG6JLWz
+	 u1AQLOv8lkkpq5HZbB6UwDf9C7AGWiMttLh4AuXbvQFXXfCOFRuqmc8PCfE0+b/UnzFom
+	 3cuLZNCKAUl1bJphwu+8dbAxbd9+fC/zULf4JX5j/6Mf6eB3nBOU5LZxTAc083CGsLaWp
+	 +AQ2cboEHlaQUBDlAp2F0VzizP6Ze0r/N1rTcppGlx3HqT84I2o+uXy1RoW8yFdK3eWbL
+	 7TQ2FYXaSguN0DNBS73qE8f2oacb/dPSJ0TmQVuaF87HeCOX8NvHy2xY11q/vfI6hFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797089933;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=gBsHsZveFAaUytRVVXHpCoe5SuF8lCcczjhNbtSB0XQ=;
-	b=IXX/G4tl7I8EcW6/IKrokhtL+7aLcMIKJosOyGgUglxeuKS4j0MWpHGw9nnumHl1rzGa
-	 bmYNu5oUOP2TkmhozwwTDQ0Z8JUtLsPqUPhIFoD3Y0p2fbH6fuC7cQZfAb36wAhwoMzU2
-	 inNaWlMXXsKFyyLgd0nFTbKpQn4JyENa29yXoSf7oAxbzjkrJHgsO+wVG1TUGvgWBxcko
-	 SOjbpSb0e6GxNVMysToq6ZWwhPMevQzUBShxqIWPOD2YPh9KW79pQHlk54BLPIANiwJ83
-	 vhLsA75TiaI7PVpL5P5nSO7z49sD+gcmLrdMHh+4CAnn9npIUnNX1kfuzPGADRrQdjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=THE7+oufxc3Ki1u9Svt5/B9dk/4E+Pva/QvqVrY3NPg=;
+	b=oTVMpX+X7fPr8w8j5e2u8HsA0+Arh8EL3mqG3TQJ7hAn8rnf90RTOfc0/LeMCk/b57j6
+	 XbCL1YblIR8DOehP5HNe0xoKPviajLjEo1xP1Yr9X1/ffz8GbXSdKibvgT8PGmNpd2oHL
+	 zkOWokjze4SDf7ysRzGukCCF5u1JzEu+xCRG7UBF55H8GCX0FecojvnaaXO6O9Q9t2m2e
+	 2LKp1ORbN8l39Ze7dPMcX9jNB1qI2HXkOTVqOw2WzGqkXwQgZwUgeWM/2/HIuKHmDtP/g
+	 TRJac0VpvV3hKQ+zlqLJZC/8K9/yVfGWtmfIwl6DcIwdGKJ1Bjtg/3Eyx7sfHfPx2iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESC8nJGg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xzyrib8d;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A503606A31A
-	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 15:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A503606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328A3606A31D
+	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 15:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 328A3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESC8nJGg
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b0dba37a7fso15740457b3.0
-        for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 07:36:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797089761; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qpNK8kof1MfSGa9sq8B87ursBNp4mF7/d1atSlge1dhQJgzaAe5Y3xjq7A8jrIGsFi
-         /wxQjW116ixw4VYR/RRAfNx5ISrmFiT5r7SjhWJQVyre+Ux1o/N+t79PB3aedsN84i5e
-         U75Y4H2YMw11ob2GnuFrdCEQZkmVmnhmx0Pz2b6+7gKcnpUi1vXu+u8vSKVjgT27kHhT
-         mRsp5p03ZsjWWcyUGBoNVK7EXc8XBKjmhghl4ufrh+zzTQb1VNTImJ2Dwunrd/lrKXce
-         00qKUC0TqOogJH2+9gzS2ZZzUfREGgnj54Xoe5gO0kLUjA3OXhsHkPivSkbwhQ76281f
-         EyMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=gBsHsZveFAaUytRVVXHpCoe5SuF8lCcczjhNbtSB0XQ=;
-        fh=ErsRmPUlrKFoRUX4AVlAOV3BuJ+INqPXvi4CuDUFuLk=;
-        b=ARCH5YRW/ncEo9+KeHxpZqnAX31VBm/IlrnQATYbJHottX7K1fYLQZOyVnULLgWGq0
-         90dZWyPsgAmmzz8onZmIjapPYY3ER/m+XvgFutmwW0aL5TkRwsxwYs+rjo6Kfq+c87/F
-         oO3niSSWeV5vb+V159Lv1chBOfBespGFyn26wZOAwuwidPVCtaDcNyjotw2TAEqemEy0
-         yN3PCbknkaOHqhCp8zhjHiyzAcmxpSDN+UiKFimHNGI8t86OFLD7QqkK6eXBnkNI1sFy
-         yZAaXRPat6aJpsHQ3qsL6Ms+iv23Ytg+No1ttdXjKEZBUWFlUbiiDK5Cd+y76oo8/3bJ
-         JJtQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xzyrib8d
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso15894065e9.1
+        for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 07:38:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797089761; x=1797694561; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gBsHsZveFAaUytRVVXHpCoe5SuF8lCcczjhNbtSB0XQ=;
-        b=ESC8nJGgeFlYKJMY3VOO994xj/YbmMCFVXHzqQGEYDFsBW4f1KsIoWBitGUglpUZP9
-         IixhOJ4wsyrBzVY+A98qKmjmHTzLiXtu/e+82yk+j4bS/H0dl0qUMzZHFPu65P0t14TL
-         SXcur16JDU+Od5U2UJmtRP8ZcXDKmRNbZgQqosagu3V9cy4BAxwwrOnDkEnodKPUZDbR
-         6F9u+N4aBLc68Mdkcvj/hQm2pfYzCbBK2cKhrMqGVeKtHCBIGfT/KvonllVZPJxA5YS6
-         WPq3JWTE7PJy9LK02TjYjAFRu/Ss/CziGj52jQCVd3bKZPu9XguHK704p50NoHiEA/+y
-         1zdQ==
+        d=gmail.com; s=20260707; t=1797089931; x=1797694731; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=THE7+oufxc3Ki1u9Svt5/B9dk/4E+Pva/QvqVrY3NPg=;
+        b=Xzyrib8d7XwV8DADwR9yAE9T1CdZWDA0KMUj8RNhzdZBUIoycU8mCv+fa5FbK9LI4Z
+         lqeSbdUjvfDiUprEBUN8moeddsxBKUOayaXrfewRMjuclhKhF3JPDZkWEJE3iRGcKMtu
+         9q/Abj+qorxrdg10TZOA23Ka8ld+owMWWa0Sg1CPq82bny91KmOmFPzOgiSywZjyXI7p
+         OUyb/0pQD+BAUwb7E1+6tsPowToOLlSpizNLGZtgUuQWlS86LII624ElbmfAWKzuvZJw
+         x6GAtDMEQf6m/1DOaDk0a5/zuwqrQrtETba65n9tglUIqkk4yUasnf9GQReX4YKoFFn4
+         Peig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797089761; x=1797694561;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gBsHsZveFAaUytRVVXHpCoe5SuF8lCcczjhNbtSB0XQ=;
-        b=TCFpfFGFQcN3rXBTiw0F96rAzcMVMX+LlLbhLwDn8SpUQ7Frr5wrS8x7Pi0Lt5fIQ5
-         vnf4h8u5aD4qfZRddM480acCpLtu3vhwnboODXDe3R3MtgUKygsxxsUlf1CF1vQc2O3T
-         oVVNT/lIMGbRIOYBzrtXzuv8XZs+k+XmORkeGstLu/bTuBK73bAU29ebYoFtCTt3tbnn
-         YsGr0/9X45+ujr39SZIV9TkThQoeNNs7H1O4vy/mm8/XTyKKPXcTDcQmre3DQb8arQ/N
-         WA1XU9/HV+kg9fGEefq8zHGO0p9TPYuZZKT/rmWR78p3VJdfXifqT4TBnmJauDtozEip
-         TIWw==
-X-Gm-Message-State: AB4q+uG/qkvU4Ol9EdeCwaU6ncw8zzmfaT0ortVEJJY1ZPfLj1eNjrCT
-	HGrnQ/dFaD/YBACt+bdXS7r5tIAmLzKnB4oEOnAnbwWmZLm4dWv9gK85rPmX6H56DSY93CMUu5F
-	MyUs4/S3whzrOp8pkuDrBtba51q4+j6w=
-X-Gm-Gg: AZFdTZfeRm9c9rou3JMQfuxaMWn70raw7YlXaOQOoSF+bkexW8OIfHoB4Dv+W+/gBTs
-	iEVRbbHV+Vdvwhduyg8w6WcC9WZvL+rzqXLcdRUck8qKN8KQ+u2voeRk0lN3ZK0SuZ5ZTz0WFPQ
-	8rhO9HpqaQPmSps2wT4zoTiMTtVZzK3yxrSdWQCjsMeL/5zy7FPxjILDu5paPC1xKM7yp+WU6qL
-	vz+j4DIcqXF49e3CTg9DTPjx1rr6JK6ZLOujujw/xz6mjJyQpRylcP8BydGGbndBMKWBp/lyxwL
-	IcBc2/nEy0FJVtbJe4n8uj7H1u2h4Uu+n3YT+CEJcJOd7D3nwgUfloS1IfSGmIBbRu1k+QvqHHv
-	M0aWwsQlvI25oM96v3+gt4ITIoZu6Nd/C3FFAAN1xSEVwQFwOcpt+EB372aSR0IQbfOTGKrbs1B
-	4trkNsRt97KjE=
-X-Received: by 2002:a05:690c:389:b0:8b0:a37a:b1d with SMTP id
- 00721157ae682-8b7726d6a2fmr5832117b3.24.1797089760865; Sat, 12 Dec 2026
- 07:36:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797089931; x=1797694731;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=THE7+oufxc3Ki1u9Svt5/B9dk/4E+Pva/QvqVrY3NPg=;
+        b=qrOgliqnffs1/ZvgnoIOEoOvYmdHpswEleZovJlMUTYeksd0T90YnpKuVaoCJYC9/F
+         tDcmqwNBIkV4IZUTwkKuZMDKq131ysUZVeEU1l2nsnlmBZ7yOlukAwygQh9yO715IZxs
+         fguyn0wb1gMsjO8oPkkr2R8kxG2BhZyqEVeB2/PLevvpX0CaKMtoCReC5N1cd9o50faW
+         j1pxgdnDf8cxwd40Kbfj72LQKxf7VHcGYmx3cUHJNtFQeOg6sGgl9qK3rFDikN9u3MRt
+         mczcyoB045O0vQe1sNnygXhV7giB5FHyxl0gB4i3pa4Uhi/ec+1KtYYegQBQFHRyH8z3
+         6LLw==
+X-Forwarded-Encrypted: i=1; AL+hErHg1TwCUkSAkejfJb1o02JeSdLcrxWAN141eu/NNwr8ZKo/1mUe3ye0W5TPXcerW3KEurEFEYbKuZw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+b3w/+T1SJpdvsCnTP1Wsj7fQAOWCk8ZSlURgrujx6YUAagHTs
+	30KlbQDl0GKcPJwXooUuJY0fM4TE9nUuJVb7fncP5vhfNq/ghwrp3GQ=
+X-Gm-Gg: AZFdTZdCOOKSmlvbz/wM2Vm4TmzKf5RgXnz8HoRQ/KEgah/5a3Nc9zlwZsMv+bYC8AA
+	ZELqPJzj6JNA5Jbk9S3EqLeBdNqWlFdGLpTflwohkVTwUtusyXwILBaVE/3nQc3Luy2+Ht1RXyA
+	E8v7fYcceB0+p53zCf/UfSDnd+pCE+sCTSEzM+Lm2kdxVQwZHhnb4C2LjgFpezHtGXuTtah0xu3
+	07juWQYcnZ9L/Je+YtnUMScVoa6Kh7WjZ21idYFFp2TLPwOgIbjtTZ93K6u2qvXr7AIqOE04i7O
+	/xmsSlUWbdupYVHk9/vf659+4YwoZv74ZBNjvugyI1GWwFmNsyHBgIR/tHkqxQxvMIT6A8ja5k9
+	ybjoRD1SAggbEKl5qhCznjJ0db25/5DHwK2XPmjihmOtkI7Whd1xOj6/qUkRfj0cjIW3fPv+NzE
+	tApfAhIZw5+5yvJRSCBg52wttnh8pkr4Cvgbz/Q1MCTmFgeWQppWisvW6aquOzW3ytwBHy40jxH
+	zD7uzOGVI/ooZXVhzCTL1R1/Hhx+xeLQK3ZdKHXF3+MftOjj8wKcT2xa9ezEMWkAH23c8tFpT3Y
+	aGsUslOJcNrKrnuMTXoj7lrLi6Gy+Sm7e+IeIMR+K9fooMs7tDqsBzZ4BCMz4wMKvhz/J0jV/cu
+	UUWmY
+X-Received: by 2002:a05:600c:3b0e:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bc34d44daemr37075265e9.6.1797089931515;
+        Sat, 12 Dec 2026 07:38:51 -0800 (PST)
+Received: from localhost.localdomain ([31.223.2.198])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d7fdsm97478405e9.10.2026.12.12.07.38.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 07:38:51 -0800 (PST)
+From: "=?UTF-8?q?Habil=20Eren=20T=C3=BCrker?=" <habilerenturker@gmail.com>
+X-Google-Original-From: =?UTF-8?q?Habil=20Eren=20T=C3=BCrker?= <habilerenturker@hotmail.com>
+To: habilerenturker@hotmail.com,
+	bhelgaas@google.com
+Cc: andriy.shevchenko@intel.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	mingo@redhat.com,
+	tglx@kernel.org,
+	x86@kernel.org
+Subject: Re: [PATCH v5 0/4] PCI: Add pci_power_t helper functions
+Date: Sat, 12 Dec 2026 18:38:42 +0300
+Message-ID: <20261212153849.9897-1-habilerenturker@hotmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261128120858.8737-3-habilerenturker@hotmail.com>
+References: <20261128120858.8737-3-habilerenturker@hotmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -103,167 +109,24 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAHhTD-K3_DABnPULRH4dM_EvGRDdgTCpG1BHQeStkpHr3UQOFA@mail.gmail.com>
- <20261211214652.GA2058815@bhelgaas>
-In-Reply-To: <20261211214652.GA2058815@bhelgaas>
-From: Davide Antonica <davide.antonica@gmail.com>
-Date: Sat, 12 Dec 2026 16:35:50 +0100
-X-Gm-Features: Aa3M54pOsQ4Z4_b_QWiFnzLRmDV8kGgZaN9yUTmrHRwh9RX-gfVjpEvJVY0o7cY
-Message-ID: <CAHhTD-K05BDxrRD6OdRY0wyXU3rgTX9-0uQbv1A4hBN0us1GPA@mail.gmail.com>
-Subject: Re: Intel BE200 not enumerated behind AMD 400 series chipset when
- Extended Tags are enabled
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>, linux-wireless@vger.kernel.org, 
-	Mario Limonciello <mario.limonciello@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026, Bjorn Helgaas wrote:
-> Extended Tag Field Enable on the Switch Ports isn't supposed to affect
-> forwarding of TLPs across the bridge.  It does affect Requesters, and
-> the Root Port is the only Requester in this picture, so maybe
-> disabling Extended Tags there would be enough?
+On Sat, Nov 28, 2026 at 12:10:10PM +0000, Habil Eren Türker wrote:
+> This series introduces helper functions for accessing PCI power
+> states in the Power Management Control/Status register and
+> converts existing PMCSR accesses to use these helpers.
 >
-> Maybe you could try the patch below?
+> The helpers provide typed access to the PCI power state field,
+> including extraction, setting, and comparison operations.
+> The series also updates the Apple Airport reset quirk to use
+> the new comparison helper.
 
-Thanks a lot, that works as-is.
+Hi Bjorn,
 
-I applied your patch to v7.2.7, with all of my local workarounds
-disabled, and rebooted. The BE200 is now enumerated behind the
-chipset switch, iwlwifi binds and wlan0 associates and passes traffic:
+A gentle ping on this v5 series. Let me know if any further changes
+or adjustments are needed.
 
-  pci 0000:00:01.1: Disabling Extended Tags to work around erratum
-  pci 0000:00:01.3: Disabling Extended Tags to work around erratum
-  pci 0000:00:03.1: Disabling Extended Tags to work around erratum
-  pci 0000:02:00.2: enabling Extended Tags
-  pci 0000:03:01.0: enabling Extended Tags
-  pci 0000:05:00.0: [8086:272b] type 00 class 0x028000 PCIe Endpoint
-  iwlwifi 0000:05:00.0: Detected Intel(R) Wi-Fi 7 BE200 320MHz
+Regards,
+H. Eren Türker
 
-So Extended Tags stay enabled on the switch ports (02:00.2, 03:01.0)
-and only clearing them on the Root Port is enough, as you expected.
-Without the patch the device is never found on bus 05.
-
-The other devices below the affected Root Ports keep working
-(NVMe on 00:01.1, Radeon RX 9060 XT on 00:03.1, and the SATA, USB,
-Ethernet and ASMedia controllers below the chipset switch on 00:01.3).
-I saw no new errors in dmesg.
-
-Tested-by: Davide Antonica
-
-Thanks,
-Davide
-
-Il giorno ven 11 dic 2026 alle ore 22:46 Bjorn Helgaas
-<helgaas@kernel.org> ha scritto:
->
-> [+cc Mario, AMD Root Port/Intel BE200 issue]
->
-> On Fri, Dec 11, 2026 at 10:56:37AM +0100, Davide Antonica wrote:
-> > Hi,
-> >
-> > On an ASUS PRIME B450-PLUS, Linux never enumerates the Intel BE200 Wi-Fi
-> > function [8086:272b]. Its USB Bluetooth function works, and Wi-Fi works
-> > under Windows on the same machine.
-> >
-> > Keeping Extended Tags disabled on the chipset path fixes it.
-> >
-> > Hardware:
-> >   ASUS PRIME B450-PLUS, BIOS 4645 (01/05/2026), Ryzen 7 5700X3D
-> >
-> > Topology:
-> >   00:01.3 [1022:1483] Root Port
-> >    02:00.2 [1022:43c6] 400 Series switch upstream port
-> >     03:01.0 [1022:43c7] switch downstream port, link up at 5GT/s x1
-> >      05:00.0 BE200 [8086:272b], missing
-> >
-> > Firmware leaves Extended Tags disabled on these three bridges. Linux logs
-> > "enabling Extended Tags" for each of them before scanning bus 05. The
-> > config read of 05:00.0 then returns 0xffffffff, although 03:01.0 reports
-> > DLActive+.
-> >
-> > I tested 7.2.7 plus a local header fixup on 1022:43c6/43c7. It clears the
-> > selected DevCtl bits on the switch ports and their Root Port before the
-> > child buses are scanned. Same kernel binary, one boot per setting, powered
-> > off in between:
-> >
-> >   cleared bits                 DevCtl            05:00.0
-> >   none                         0x2910            not found (0xffffffff)
-> >   Relaxed Ordering, No Snoop   0x2910 -> 0x2100  not found (0xffffffff)
-> >   Extended Tags                0x2910 -> 0x2810  found, Wi-Fi works
-> >   all three                    0x2910 -> 0x2000  found, Wi-Fi works
->
-> Thank you very much for the problem report and the debugging!
->
-> > So this looks different from the NoSnoop/Relaxed Ordering issue addressed
-> > in "PCI: Disable NoSnoop and Relaxed ordering for Intel wireless BE200":
-> > https://lore.kernel.org/all/20260621065451.21650-1-emmanuel.grumbach@intel.com
-> >
-> > A quirk keyed on 8086:272b cannot help here, because the device ID is never
-> > read. quirk_no_ext_tags() on the chipset switch (1022:43c6) might be an
-> > option, but it would disable Extended Tags for the whole host bridge,
-> > including the GPU, and I have not tested it. I also don't know whether the
-> > switch or the BE200 is at fault, or whether clearing the bit on the Root
-> > Port alone would be enough.
->
-> Extended Tag Field Enable on the Switch Ports isn't supposed to affect
-> forwarding of TLPs across the bridge.  It does affect Requesters, and
-> the Root Port is the only Requester in this picture, so maybe
-> disabling Extended Tags there would be enough?
->
-> Maybe you could try the patch below?  If it doesn't work as-is, you
-> could try adding the switch port IDs.
->
-> > What would be the preferred way to handle this? I can test patches and
-> > provide full dmesg and lspci -vv output.
-> >
-> > Disclosure: this was done with the help of Claude (Anthropic's AI assistant).
-> > It did the log analysis and wrote the local test fixup and this report. I ran
-> > the test boots on my own machine.
-> >
-> > Thanks,
-> > Davide Antonica
->
-> diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-> index 795d81c7a4de..a3d5b7d36df4 100644
-> --- a/arch/x86/pci/fixup.c
-> +++ b/arch/x86/pci/fixup.c
-> @@ -334,6 +334,13 @@ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x0db7, pci_xeon_x2_bifurc_quirk);
->  DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x0db8, pci_xeon_x2_bifurc_quirk);
->  DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x0db9, pci_xeon_x2_bifurc_quirk);
->
-> +static void pci_amd_tag_quirk(struct pci_dev *pdev)
-> +{
-> +       pdev->devcap &= ~PCI_EXP_DEVCAP_EXT_TAG;
-> +       pci_info(pdev, "Disabling Extended Tags to work around erratum\n");
-> +}
-> +DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_AMD, 0x1483, pci_amd_tag_quirk);
-> +
->  /*
->   * Fixup to mark boot BIOS video selected by BIOS before it changes
->   *
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 9a178e0e5f7f..4d619ff55539 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -2280,7 +2280,6 @@ static void pci_configure_mps(struct pci_dev *dev)
->  int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
->  {
->         struct pci_host_bridge *host;
-> -       u32 cap;
->         u16 ctl;
->         int ret;
->
-> @@ -2288,11 +2287,7 @@ int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
->         if (!pci_is_pcie(dev) || dev->is_virtfn)
->                 return 0;
->
-> -       ret = pcie_capability_read_dword(dev, PCI_EXP_DEVCAP, &cap);
-> -       if (ret)
-> -               return 0;
-> -
-> -       if (!(cap & PCI_EXP_DEVCAP_EXT_TAG))
-> +       if (!(dev->devcap & PCI_EXP_DEVCAP_EXT_TAG))
->                 return 0;
->
->         ret = pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl);
