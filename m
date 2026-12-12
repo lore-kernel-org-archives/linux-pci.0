@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033177;
-	b=zf59Im8i0iCp79gzZn5EpbuQhL1old0QuxcWZ49n3iNfFxhn4XbXK64lgfoX7bzzo8t2
-	 GlxBHXjW6D/vGV/rUHrT3NA/hWNGyzkTgclvN47+irxxW8DyrRjIjD0xHtfC2OsJongLc
-	 TWZa4wuKyXganBMUSb3CZa/Wyb4Z2v3lW8WHpvvM7cPx1WhUncWuC2h1i69DeaZ6bZwMW
-	 km08BUxiKK8Ajhtn6bFqunmAGslGvgQUJQNvQ8qBkb6TiDq+/hNaYLMmBs8N2o3Oa8kq6
-	 01NKXjbx042QmBXDXsBj5gfBzJ5n8gE+Tng7E7WbnqSOyqt+jqzD+rXzH438rHOr+Og==
+	t=1797033918;
+	b=HOyRNB8X7widETrQkeE5nMIYGsepDujyctOOrPLtlDooPm2T7mEpLmcZjK9HBYJL2KdZ
+	 DwErR+I3SHiUMLvC0kjPpYhgrxpbrpiHlKeiqgJKa23+LFgYkVYdd7zUevfvaKu/TV8/H
+	 8IdfPtufU/VZQEFyIv2mvRxYVSFZJzCXxIJf97kynnOtcegMPRU7zdXNIDMRiHcPA4J/i
+	 6OhBF0EPc0aX4TDgzBLUanZCRz9gbVM3oxLsQBbJfurgawO5HXHl2CqsOksW03mRPxhvd
+	 kClI1m5n5rasmqClsnQJ0ucxzktqZ/jAL1eW7rzVeCym8XTDAgKWa7pWlDbZgeperiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033177;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=u8Phiv6LyoG1358W1g0yQCng+U512O7LhI1rMrjK8/4=;
-	b=OrLKGSK2Q/3xf/sIXHipAYt+z7jf6bEvXPKG7UFHy3FkybFSkAdd8NCvM7cvs9FzFqSX
-	 szCQeazATbLpYVA5HsEOiRu+l1+74kciWF3/4NHPVIyZkaPtcbO4hN8VRPllY001DchUi
-	 0txQRyHIT2uvxc4hJAde0eO7De2Bc3grC7X84lv11Tzq2F+wMDQZTjw0qw5qsK0WgrzlC
-	 0m0/QwtygrTnlok2AeSvEI9IiyO3uqsMPuM28g9o/aawxzGcbqKhowJPdLuuYFKenw65C
-	 /SWbixiMSZkQyujGZITfAMPbQCZ5UwbMeBPyBB5Il6ER5iCIT5I2cpOiL/Dx9avrc/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033918;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=AnPC87H4Y37jif7/iK41GHaapKZvORRy/eGXELHibys=;
+	b=4Hy/6N21IJXltAr0sGuluy4m80C2xYG3b1wXN4HUrfq3RiR8c86yPz5wCGaL7vgj9CFD
+	 3mf87xr0mhLwd1GQmfVm77864yBUrvs/ukMFQeyLuBUVSCSkQJ8/2py5St54ZcMxoUvAs
+	 3zcBS6fCr2+CHBM0EwpSkAWg+1JVBYdQ3DNp3EbcaVTQfcvRNBzYjWnSaAEZRfmXwDpDG
+	 7xOxacaydqbTDH/FpEPa/SGC5E2WUZe8fGfE2eopmkrpJFkTetl4LNHOG1zoSLmpLz/yC
+	 2NfnLgzMEJ7/8O53y54eNsBhdUR2WTGuVBmL7aY2DNdOk7FT/yoBMjXXYceje25QMqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bVhiwAjk;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Abvb11x7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E5B0606A32F;
-	Fri, 11 Dec 2026 23:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E5B0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A336606A31A
+	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 00:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bVhiwAjk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=u8Phiv6LyoG1358W1g0yQCng+U512O7LhI1rMrjK8/4=; b=bVhiwAjk35WTm+eZPgHU5e/NBd
-	mCXPcJWf7umkGdtgrIaRudnoFL52VzeSJUtma60Fv0jLQmtpW5oeyj1st4cWXsTZAzH7iXp11fMU5
-	7cFVmijHKV4UBN8h3cTHh7ggvzmvIfkbSCoOZZXy2T+YM9YuAhW/B628RxvSoVtanOVA=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xcAPz-004hGB-QM; Sat, 12 Dec 2026 00:52:51 +0100
-Date: Sat, 12 Dec 2026 00:52:51 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, torvalds@linux-foundation.org,
-	gregkh@linuxfoundation.org, kuba@kernel.org, bhelgaas@google.com,
-	robin.murphy@arm.com, saeedm@nvidia.com, leonro@nvidia.com,
-	tariqt@nvidia.com, mbloch@nvidia.com
-Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
-Message-ID: <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Abvb11x7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851A61F00936;
+	Sat, 12 Dec 2026 00:05:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797033917;
+	bh=AnPC87H4Y37jif7/iK41GHaapKZvORRy/eGXELHibys=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Abvb11x7/t9ATq9ul8ZQ6PNyO45qOxgojz14fHwmkizWGsmeHduvmSDDSciW7FBqT
+	 VhK+iSW+9MMPESchHXDlwu7P56U3eP9ku6c8KZiF5vfTgkjH4400ZsCoszh/IRgUWB
+	 Nz4ZCXz4hSf3Jtlsdu+WNJThTUqeOjVm9ykEHRgklF5O+dheL+GKRrTIG8I+XDxiie
+	 5wVkhyD1H/4DDTHwb5LUdCztZKQU8jQaDhxVYIT/3hb0yDvlkeOfgLF+yjh9Y0ulCK
+	 XxfAJd1SD4oKPihiItQdkJdcIQgwkKnvzUl47Nv+1fSG1vG4nKtuhKgkt1rkg8LhJv
+	 p4Ehh11qQdtCA==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id D908837223F6; Sat, 12 Dec 2026 00:05:11 +0000 (GMT)
+Date: Sat, 12 Dec 2026 00:05:11 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>, Imre Kaloz <kaloz@kernel.org>,
+	Florian Fainelli <f.fainelli@gmail.com>, linux-pci@vger.kernel.org
+Subject: Re: silent linux-next pci_bus_assign_resources() merge conflict
+Message-ID: <14fb7101-30f7-4791-ad26-4d365e66541f@sirena.org.uk>
+References: <20261211212713.kErTrPVT-lkp@intel.com>
+ <20261211235038.GA2137682@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,35 +61,61 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="/ZbbqFUtuKDGynHX"
+Content-Disposition: inline
+In-Reply-To: <20261211235038.GA2137682@bhelgaas>
+X-Cookie: snafu = Situation Normal All F%$*ed up
+
+
+--/ZbbqFUtuKDGynHX
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
 
-On Mon, Dec 07, 2026 at 08:58:46PM +0000, Alexei Starovoitov wrote:
-> From: Alexei Starovoitov <ast@kernel.org>
-> 
-> The goal is a more secure kernel. Most bugs in a NIC driver should no
-> longer crash the kernel or corrupt its memory.
+On Fri, Dec 11, 2026 at 05:50:38PM -0600, Bjorn Helgaas wrote:
+> On Fri, Dec 11, 2026 at 09:36:17PM +0100, kernel test robot wrote:
+> [see https://lore.kernel.org/all/20261211212713.kErTrPVT-lkp@intel.com]
 
-Do NICs actually crash the kernel or corrupt its memory? You say there
-have been a large number of fixes to drivers, but how many of them are
-memory issues? Driver writers tend to get that right, because it
-generally works, or it fails very quickly in obvious ways. Moving
-frames around is the boring bit which just works.
+> >      820 |         pci_bus_assign_resources(ppb->subordinate);
+> >          |         ^~~~~~~~~~~~~~~~~~~~~~~~
+> >          |         pci_bus_claim_resources
 
-I expect the majority of bugs are in the rest of the code, the bits
-not actually dealing with frames. How do you plan to handle that in
-BPF?
+> This is a silent conflict with the PCI tree that affects both mips and
+> arm.
 
-How do you plan to control the medium? Are you going to add a BPF
-binding to phylink?
+> The PCI tree, which linux-next got via [1], removes
+> pci_bus_assign_resources() after converting all the current callers to
+> use pci_assign_unassigned_bus_resources() instead.
 
-Driver writers always get flow control wrong. The bugs don't cause
-crashes, the hardware just does not work as expected, the wrong
-packets get dropped on overflow conditions. How will BPF help with
-that?
+> But mips added a new pci_bus_assign_resources() use in
+> arch/mips/pci/pci-xtalk-bridge.c via [2].
 
-How do you plan to interface to ethtool?
+> And arm added a new pci_bus_assign_resources() use in
+> arch/arm/mach-orion5x/pci.c via [3].
 
-    Andrew
+> pci_assign_unassigned_bus_resources() already exists upstream:
+> https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/pci/setup-bus.c?id=v7.3#n2481,
+> and I *think* it should be safe to amend all callers like this:
 
+>   -       pci_bus_assign_resources(bus);
+>   +       pci_assign_unassigned_bus_resources(bus);
+
+> If that's not feasible, we can keep pci_bus_assign_resources() around
+> for this cycle and deal with it later.  Opinions?
+
+If you send me a patch I can carry it, Sasha sent me at least one of
+those which I coincidentally picked up today (the MIPS one).  It needs
+to also get to Linus though.
+
+--/ZbbqFUtuKDGynHX
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCaxyPtAAKCRAv73Ows9A4
+iah3AQDI2/L/zkLgBNFuaTYKeD4QclsbZbdFI3cIYREBItz2VQD7Bo3sU1OPM2Pr
+jb+pb52D3yB+J85qsnH713Ovwl+tDAk=
+=/jkc
+-----END PGP SIGNATURE-----
+
+--/ZbbqFUtuKDGynHX--
