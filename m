@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048719;
-	b=BlA3wYp1s8f5HqRGJORnavoIAGDpMNY1WO9bV2AuDHwhrC0md81xnPm+Tw195RL15G6K
-	 c3jjKpJH4sK80HcUiOgMxB0eHaut+eswGxSTkw6/lbjKXtQ2nAmlTOlnMVcNVmfpWHlLv
-	 JDAg1iMIpYugvh4PrEthRr0Zla3Xba83MrGlmn5XffbBjRWkYEBuhwUmgTWtoFf4Jt3DX
-	 324UldSZQStORYYCxWwkUVxNgSaVw7dED/AJcQKz23OYYLfj3jq4bsEaoJk4ee3YE60KS
-	 iWtGJ9xntRsikHKKIYGdvSqTz6FcrxH8hgQ6DNc6v7W7Juwjj0oW2UXa0x9VwVyfJug==
+	t=1797048943;
+	b=eUmZnqtNQgqlKgHfsxZyps9ONfvcRw83LvK4mTdcLWOF6QoZbpG/6uP7bzwoNVPjP6YO
+	 yJWCut7AunDIRVwsRsw14xF+HEiGh31ZJoDO8I4rwjqXG15rv2pZhB96icMkPE8oCDQwG
+	 mZSEjWbthCb6c/auFA4q4gJmQI7HAgr31Jcs273ivFrq4R8ZTpGhT6YPQTVkrrE17MLfK
+	 1Bf1jXc7qHslxgbverSpcdTUgGvovBTmE8Dnx944HU73YzuE6guQYf6ewumRfdi3h4yBc
+	 UUzeB36gscdc0rKDK04gZARZxbqCeh22IRvL7IXp6PFffUxkSzDL2GboGcxVz8r12Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048719;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZZJZBj9bWBfOS0/Nrjcy53tNTyjaFhYzzkEW2GK+9vY=;
-	b=DuzRZUnHZpLMM/cKSPiX+at0vKkEPt1/t5zhbKgVn17lBZ2Oj3ri22bChScECKIzeXAP
-	 Ii2CwlHvyQSJg9qNKnJALwvsP/rkExygPYvseEmvJFUlTObyvMgLuwvredQdEXC4p5b/q
-	 FK9Lf1nQd4XRyIhfCGSxJqdsSgSbJNCmXxb0Nwgn1JAsR4nKMBgevGpT0J2pD/meM+1/2
-	 5rd+YhzQNJPjoGPt8yged4ZUE1a6RCJcSLW4IucqKf/6K1Ing7mnh4xItYhebnRYgYYjX
-	 BJ6f7Ri7Ywa5wOSoN3BZE1DtXRI7nRnyichat2+8gvhZWwxs5dtTJ7eOZTYmY94RONw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048943;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 DKIM-Signature;
+	bh=ge4/EB4xYN6oIti2MEVhb6pZ8lkmifOFuvyuiRG/6bM=;
+	b=odck0SxCOEs2hVUADBJimOT1ygUd5HbsmFqrPqZQ8p3YUxpAiSbE6m1bPDvY/Cd93q5g
+	 KHj+U2kSqKpW/QSWOvSz5fx03FC8Y1fEyd1FMKifPGKfXKUSVI/WPp1zi+wrpBwWXd3Zh
+	 nVsg1LqKQZhxVokEVTrapP4o1tVzUSBDPJRuTPKOSRf9YmELIIBm8dQHKWcmIfPTktQlf
+	 vihGrMJogYPgMie2uvBr1C3gsYcteq2UxpkUgOy3+UBSo/hIboyuFDV0HX/4WPOOo4tCg
+	 rK4ziN17qbftC6PUgAHqjDr1BAE22KOWjDAufhv8wrTk35Dz5hk8ChQy+GYq9u+QVgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opqRYC8V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0604606A31A
-	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 04:11:59 +0000 (UTC)
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=QNhHvtPy;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id D287A606A31A;
+	Sat, 12 Dec 2026 04:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D287A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opqRYC8V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203A11F01562;
-	Sat, 12 Dec 2026 04:11:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797048719;
-	bh=ZZJZBj9bWBfOS0/Nrjcy53tNTyjaFhYzzkEW2GK+9vY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=opqRYC8VHoEJTupgQ+C6gSiEsA8TuKuHkNLJpFu3i/SiniEbkTvDghPcjuKfAOFgc
-	 QZpQSYWnoqz3Z4KC0rbUfDW7UsM9BF3V9fc088GeqRVGjmqeGEh9ZDLd+VK3D9RHFY
-	 PkkOKv0i6jI5vVVlit6wuaI6/KVlEeUaUOnphXj3ffnbO7PDSBJuF63BFeLDakxTAE
-	 +6yYMX8AePOSunplI+cguPGtY8r4PwN4rUh1jyBUsIfEqigJ0OK4Lwhya5QRCU77uE
-	 slpe1hY4moene76C7kUIfFMhXb+4ElE6nF23w1qgVmtIYWzBOhq2LnVEYo4uzkwTfy
-	 O5BX0ToPCruaQ==
-Message-ID: <sashiko-outbox-264988@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI: Skip MPS/MRRS bus walk for PCIE_BUS_TUNE_OFF
- mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Feng Tang" <feng.tang@linux.alibaba.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261212040754.54389-1-feng.tang@linux.alibaba.com>
-References: <20261212040754.54389-1-feng.tang@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=QNhHvtPy
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.3.11
+From: "Li,Rongqing" <lirongqing@baidu.com>
+To: Bjorn Helgaas <helgaas@kernel.org>
+CC: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, "linux-acpi@vger.kernel.org"
+	<linux-acpi@vger.kernel.org>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
+	"ibm-acpi-devel@lists.sourceforge.net" <ibm-acpi-devel@lists.sourceforge.net>
+Subject: =?gb2312?B?tPC4tDogWz8/Pz9dIFJlOiBbUEFUQ0ggdjRdIFBDSS9BQ1BJOiBJbml0aWFs?=
+ =?gb2312?B?aXplIHRoZSBoYW5kbGUgaW4gYWNwaV9nZXRfcmNfcmVzb3VyY2VzKCk=?=
+Thread-Topic: [????] Re: [PATCH v4] PCI/ACPI: Initialize the handle in
+ acpi_get_rc_resources()
+Thread-Index: AQHdh6kcdWZIIuO26kmty4bJv1Zh37dYBxEAgADIAsA=
+Date: Sat, 12 Dec 2026 04:15:20 +0000
+Message-ID: <6eebe14c85a64605957d8dc4ec91d989@baidu.com>
+References: <20261209064657.2127-1-lirongqing@baidu.com>
+ <20261212001802.GA2299406@bhelgaas>
+In-Reply-To: <20261212001802.GA2299406@bhelgaas>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,35 +67,81 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 04:11:58 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1797048932;
+	bh=ge4/EB4xYN6oIti2MEVhb6pZ8lkmifOFuvyuiRG/6bM=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=QNhHvtPyQYkoj/RTA2W8U6C2pD0R+t5yeA43jyEjai8SpfAol8pNLRljqk+OUyPo/
+	 LL8sy1bBuMfmmkq1zw4gvLHyj3nLOMWVP7bab6yWdhI+gYE0oHYfvJz+rlxavMnXoH
+	 rl0zAvjO+vZbz3Lpr+K8rdyRMjIUa/lOJOAkl1It7wcZYpW78lxSZd2zA/cXRU+oDf
+	 nQMY6dC0YaN/+1CSvegKbVvKipAJHWorLXIMt80PwgJSAiMguzSEn7w5t/2Cvdk1Ew
+	 aB0vyo1GSfSsTnGBaqgED9aUrEy/vvDwJzvFXALcjmtqzk2g7Lv9ZNKLxZ9D973LP6
+	 fPDrTIzc9hsJA==
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] PCI: commit message cites stale pre-rebase hash 07558df913a0
---
-
-commit 3851b3a2886ee0f4abb5ffcad7327d7de1e258ec
-Author: Feng Tang <feng.tang@linux.alibaba.com>
-
-PCI: Skip MPS/MRRS bus walk for PCIE_BUS_TUNE_OFF mode
-
-This commit returns early from pcie_bus_configure_settings() when
-pcie_bus_config is PCIE_BUS_TUNE_OFF and removes the redundant
-PCIE_BUS_TUNE_OFF and PCIE_BUS_DEFAULT checks from pcie_bus_configure_set().
-
-> As commit 07558df913a0 ("PCI: Configure Root Port MPS after scanning its
-> hierarchy") handles DEFAULT mode inside pcie_bus_configure_settings()
-> already, remove the check for it too.
-
-[Severity: Low]
-As reported by Priyank Rathod on v1 [1], should this reference commit
-0fda29334ade ("PCI: Configure Root Port MPS after scanning its hierarchy")
-instead?  After the rebase onto pci/enumeration, the cited pre-rebase hash
-is no longer an ancestor in git history.
-
-[1] https://lore.kernel.org/r/20261211224352.638659-1-rathodpriyank@google.=
-com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212040754.5438=
-9-1-feng.tang@linux.alibaba.com?part=3D1
+PiBbK2NjIEhlbnJpcXVlLCBpYm0tYWNwaS1kZXZlbF0NCj4gDQo+IE9uIFdlZCwgRGVjIDA5LCAy
+MDI2IGF0IDAyOjQ2OjU3UE0gKzA4MDAsIGxpcm9uZ3Fpbmcgd3JvdGU6DQo+ID4gRnJvbTogTGkg
+Um9uZ1FpbmcgPGxpcm9uZ3FpbmdAYmFpZHUuY29tPg0KPiA+DQo+ID4gVGhlIEFSTTY0IGhvc3Qg
+YnJpZGdlIGRyaXZlcnMgZm9yIENhdml1bSBQRU0sIEhpU2lsaWNvbiBhbmQgQW5uYXB1cm5hDQo+
+ID4gTGFicyB1c2UgYWNwaV9nZXRfcmNfcmVzb3VyY2VzKCkgdG8gZmluZCB0aGUgQUNQSSBkZXZp
+Y2UgZGVzY3JpYmluZw0KPiA+IHRoZSBob3N0IGJyaWRnZSByZWdpc3RlcnMgdGhhdCBNQ0ZHIGRv
+ZXMgbm90IGNvdmVyLiAgSXQgbWF0Y2hlcyBieQ0KPiA+IHZlbmRvciBfSElEIGFuZCBieSBfVUlE
+ID09IHRoZSBzZWdtZW50IGZyb20gdGhlIGhvc3QgYnJpZGdlIF9TRUcuDQo+ID4NCj4gPiBJZiBm
+aXJtd2FyZSBwcm92aWRlcyBubyBzdWNoIGRldmljZSwgb3Igb25lIHdpdGhvdXQgYSBtYXRjaGlu
+ZyBfVUlELA0KPiA+IGFjcGlfZ2V0X2RldmljZXMoKSBjb21wbGV0ZXMgdGhlIHdhbGsgd2l0aG91
+dCBhIG1hdGNoLCByZXR1cm5zIEFFX09LDQo+ID4gYW5kIGxlYXZlcyBoYW5kbGUgdW50b3VjaGVk
+LiAgYWNwaV9mZXRjaF9hY3BpX2RldigpIHRoZW4gcGFzc2VzIHRoZQ0KPiA+IHVuaW5pdGlhbGl6
+ZWQgaGFuZGxlIHRvIGFjcGlfZ2V0X2RhdGFfZnVsbCgpLCBhbmQgaXQgaXMgZGVyZWZlcmVuY2Vk
+DQo+ID4gaW4NCj4gPiBhY3BpX25zX3ZhbGlkYXRlX2hhbmRsZSgpIHdoaWxlIHRoZSBob3N0IGJy
+aWRnZSBpcyBlbnVtZXJhdGVkLg0KPiA+DQo+ID4gVGhpcyBpcyBhbiBleHBlY3RlZCBmYWlsdXJl
+IHBhdGgsIG5vdCBqdXN0IGEgZmlybXdhcmUgZGVmZWN0OiBDYXZpdW0NCj4gPiBmYWxscyBiYWNr
+IHRvIGNvbXB1dGluZyB0aGUgUEVNIHJlc291cmNlcyBvbiBvbGQgZmlybXdhcmUsIGFuZCB0aGUN
+Cj4gPiBIaVNpbGljb24gYW5kIEFubmFwdXJuYSBkcml2ZXJzIHNob3VsZCBqdXN0IGZhaWwgcHJv
+YmUuICBXaXRoIHRoZQ0KPiA+IHN0YWxlIGhhbmRsZSBhbGwgdGhyZWUgY3Jhc2ggaW5zdGVhZC4N
+Cj4gPg0KPiA+IEluaXRpYWxpemUgaGFuZGxlIHRvIE5VTEwgc28gYSBtaXNzaW5nIG1hdGNoIGlz
+IHJlamVjdGVkIGJ5DQo+ID4gYWNwaV9nZXRfZGF0YV9mdWxsKCkgYW5kIGNsZWFubHkgdHVybnMg
+aW50byAtRU5PREVWLg0KPiA+DQo+ID4gRm91bmQgYnkgaW5zcGVjdGlvbjsgYSB6ZXJvIGhhbmRs
+ZSBpcyByZWplY3RlZCBieQ0KPiA+IGFjcGlfZ2V0X2RhdGFfZnVsbCgpLCBzbyBidWlsZHMgd2l0
+aCBDT05GSUdfSU5JVF9TVEFDS19BTExfWkVSTyBuZXZlcg0KPiA+IGhpdCB0aGlzLiAgV2l0aCB0
+aGUgZGVmYXVsdCBDT05GSUdfSU5JVF9TVEFDS19OT05FIHRoZSBzbG90IGtlZXBzIGl0cw0KPiA+
+IG9sZCB2YWx1ZSwgYW5kIHdpdGggQ09ORklHX0lOSVRfU1RBQ0tfQUxMX1BBVFRFUk4gdGhlIG9v
+cHMgaXMNCj4gPiBkZXRlcm1pbmlzdGljIG9uIGFmZmVjdGVkIG1hY2hpbmVzLg0KPiANCj4gdHBh
+Y3BpX2FjcGlfaGFuZGxlX2xvY2F0ZSgpIGFsc28gcGFzc2VzIGEgcG9pbnRlciB0byBhbiB1bmlu
+aXRpYWxpemVkIGhhbmRsZQ0KPiBhcyB0aGUgInZvaWQgKipyZXR1cm5fdmFsdWUiIHRvIGFjcGlf
+Z2V0X2RldmljZXMoKS4gIE1heWJlIHRoaXMgcGF0aCBuZXZlcg0KPiBkZXJlZmVyZW5jZXMgdW5p
+bml0aWFsaXplZCBkYXRhLCBidXQgaXQgd291bGQgdGFrZSBzb21lIGFuYWx5c2lzIHRvIHByb3Zl
+IGl0LCBzbw0KPiBpdCBtaWdodCBiZSBzbWFydGVyIHRvIGp1c3QgaW5pdGlhbGl6ZSBpdC4NCj4g
+DQpUaGFua3MgZm9yIHRoZSByZXZpZXcuIEluIHRwYWNwaV9hY3BpX2hhbmRsZV9sb2NhdGUoKSB0
+aGUgc2xvdCBwYXNzZWQgdG8gYWNwaV9nZXRfZGV2aWNlcygpIGlzIGFscmVhZHkgaW5pdGlhbGl6
+ZWQ6IGRldmljZV9mb3VuZCBpcyB6ZXJvZWQgYnkgbWVtc2V0KCZkZXZpY2VfZm91bmQsIDAsIHNp
+emVvZihkZXZpY2VfZm91bmQpKSBiZWZvcmUgdGhlIGNhbGwgKGRyaXZlcnMvcGxhdGZvcm0veDg2
+L2xlbm92by90aGlua3BhZF9hY3BpLmM6Nzk5KSwgc28gYW4gdW5tYXRjaGVkIHdhbGsgbGVhdmVz
+ICpoYW5kbGUgPSBOVUxMIHJhdGhlciB0aGFuIHN0YWxlIGRhdGEuIFRoZSBtZW1zZXQgaGFzIGJl
+ZW4gaW4gcGxhY2Ugc2luY2UgY29tbWl0IDQzN2U0NzBjNGNhOCAoMjAxMCkgYW5kIGlzIHN0aWxs
+IHByZXNlbnQgaW4gbWFpbmxpbmUsIHNvIHRoaXMgcGF0aCBuZXZlciBkZXJlZmVyZW5jZXMgdW5p
+bml0aWFsaXplZCBkYXRhLiBGb3IgYWNwaV9nZXRfZGV2aWNlcygpIGl0c2VsZjogaW5pdGlhbGl6
+aW5nICpyZXR1cm5fdmFsdWUgaW50ZXJuYWxseSB3b3VsZCBjaGFuZ2UgdGhlIGRvY3VtZW50ZWQg
+c2VtYW50aWNzIG9mIHRoaXMgZXhwb3J0ZWQgQUNQSUNBIEFQSSAodGhlIHNsb3QgaXMgb25seSB3
+cml0dGVuIGJ5IHRoZSB1c2VyIGZ1bmN0aW9uIG9uIGVhcmx5IHRlcm1pbmF0aW9uKSwgYW5kIHNl
+dmVyYWwgaW4tdHJlZSBjYWxsZXJzIGxlZ2l0aW1hdGVseSBwYXNzIE5VTEwgdGhlcmU7IHRoZSBj
+YWxsZXItc2lkZSBpbml0aWFsaXphdGlvbiB0aGlzIHBhdGNoIGRvZXMgaXMgdGhlIG1pbmltYWwg
+Y29ycmVjdCBmaXguIA0KDQp0aGFua3MNCg0KW0xpLFJvbmdxaW5nXSANCg0KDQo+IE9yIG1heWJl
+IGFjcGlfZ2V0X2RldmljZXMoKSBzaG91bGQgaW5pdGlhbGl6ZSB0aGUgcmV0dXJuX3ZhbHVlIGl0
+c2VsZiwgYnV0IEkNCj4gaGF2ZW4ndCBpbnZlc3RpZ2F0ZWQgdGhhdCB0byBzZWUgaWYgaXQncyBm
+ZWFzaWJsZSBlaXRoZXIuDQo+IA0KPiA+IEZpeGVzOiAxNjlkZTk2OWMwMTggKCJQQ0kvQUNQSTog
+UHJvdmlkZSBhY3BpX2dldF9yY19yZXNvdXJjZXMoKSBmb3INCj4gPiBBUk02NCBwbGF0Zm9ybSIp
+DQo+ID4gU2lnbmVkLW9mZi1ieTogTGkgUm9uZ1FpbmcgPGxpcm9uZ3FpbmdAYmFpZHUuY29tPg0K
+PiA+IEFja2VkLWJ5OiBSYWZhZWwgSi4gV3lzb2NraSAoSW50ZWwpIDxyYWZhZWxAa2VybmVsLm9y
+Zz4NCj4gPiAtLS0NCj4gPiBEaWZmIHdpdGggdjM6IFJlZmluZSB0aGUgY29tbWl0IG1lc3NhZ2U7
+IERpZmYgd2l0aCB2MjogRHJvcCB0aGUNCj4gPiBleHBsaWNpdCAiaWYgKCFoYW5kbGUpIjsgRGlm
+ZiB3aXRoIHYxOiBBZGQgdGhlIEZpeGVzIHRhZy4NCj4gPg0KPiA+ICBkcml2ZXJzL3BjaS9wY2kt
+YWNwaS5jIHwgMiArLQ0KPiA+ICAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVs
+ZXRpb24oLSkNCj4gPg0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BjaS9wY2ktYWNwaS5jIGIv
+ZHJpdmVycy9wY2kvcGNpLWFjcGkuYyBpbmRleA0KPiA+IDExNTBmMmYuLjMxZTIwOTYgMTAwNjQ0
+DQo+ID4gLS0tIGEvZHJpdmVycy9wY2kvcGNpLWFjcGkuYw0KPiA+ICsrKyBiL2RyaXZlcnMvcGNp
+L3BjaS1hY3BpLmMNCj4gPiBAQCAtODIsNyArODIsNyBAQCBpbnQgYWNwaV9nZXRfcmNfcmVzb3Vy
+Y2VzKHN0cnVjdCBkZXZpY2UgKmRldiwgY29uc3QNCj4gPiBjaGFyICpoaWQsIHUxNiBzZWdtZW50
+LCAgew0KPiA+ICAJc3RydWN0IGFjcGlfZGV2aWNlICphZGV2Ow0KPiA+ICAJYWNwaV9zdGF0dXMg
+c3RhdHVzOw0KPiA+IC0JYWNwaV9oYW5kbGUgaGFuZGxlOw0KPiA+ICsJYWNwaV9oYW5kbGUgaGFu
+ZGxlID0gTlVMTDsNCj4gPiAgCWludCByZXQ7DQo+ID4NCj4gPiAgCXN0YXR1cyA9IGFjcGlfZ2V0
+X2RldmljZXMoaGlkLCBhY3BpX21hdGNoX3JjLCAmc2VnbWVudCwgJmhhbmRsZSk7DQo+ID4gLS0N
+Cj4gPiAyLjkuNA0KPiA+DQo=
