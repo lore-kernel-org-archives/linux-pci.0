@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797082880;
-	b=whCt2NZkZ9sh2N1pAO1OfDbHrm2Wrn/RodNpwa8McO0a/fjyyAZaRfPDJz7a1KtFjs6U
-	 IZ60dgwdbD/U0JX/BsOMrbQyiesEjMr06m7Q189g8NJs1UWe0OrFnYwDT8WOnKjCNeWUt
-	 25NroihYUp0/j+xAndDDvTEjSWS66BrqzbSDdnEjjK8KIffYMXxqVDpROiqbqnJ3Lbve8
-	 JGxdLIRz69vt+XhiMITDUOsBpZAlWtBzagjfFuGFWAiJXrOgNveAZdELjJCbolMmdze7f
-	 dWUUhMvDFkhEHKUGR2BfTSVVaU06X/ZU2dxAAavmj4crSHnQj8jIObW049z726QLJ2g==
+	t=1797082879;
+	b=M5CcFAMYCLtM77YPlUgqZEmq2tPT5QMtCjxVazB9Pw/q+s+JU4VDnpomYXyQJ5VY2qng
+	 pzbc8DvcIody9bFsOpjnEu/qxdxaUAxQm8p8TJfuFj+6BbBv56JYzUc07U6ZfZAKR8IcK
+	 iRv3W649LQP8mnBFRMliQoLXWn9hDioZT7Ha34MLOyibelWlB6H1W+haQ6GcccQ+n/ytq
+	 fzlQ1ckajiJsO0hiTRhO7j5uOClgYF1efqBetm0OUK8b+svQNA2zRgM1Gr3ofxof4TfFz
+	 Q1TwY20fJbY4t7/OgEXk/hokzrODD0mBg3ZUx1MbIAlTGcfhq/gLL68WgvV1S30pCzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082880;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=YsMgqlI3+zA9fQLxAu4Ui1DTnBK72UQZK4wgssc7V2c=;
-	b=Vducvg/l9UKQv3mQTKdVXH04EoNUqmxXC9fixEZFQeIycxSdmVMbhxgUY/a1RjyT3YUY
-	 jV25llX/Gi18uDfzGxn5++W5L/AxaasT+dzmyY1BCmwwmTQ4la+a1U/XyMdRZd/4ETpiy
-	 2qQq449IxS0p9G9IEIKmgNiq1qisr+iNLLAzSHtepOlERmZ+2FFlAtWPc9/RK+J2EbGZ0
-	 gSr0wo2X7ZtthdEK/gzDgQ6zlNWy9J/w6e3HnMsdUqi9XEk/j/gJPElZX56o0m71+V67E
-	 2tUXjqGz5kAf5YJTQXKdiLXG1/IeKeIzZtqBFwwMopaECXbQVmjHp38DbkOIUV/L/tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082879;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NYXM3/hYP8BaiyUPwS+EXjWyDSGUd3KuJLhXAd2fibY=;
+	b=ojbw0sJfyMcOWOzgXjtGKY5K63kOEjmeLSQGnyayXIW2N/lV6YOy4elDMrY4bxpQLTQT
+	 5OIyFAmKZqvbEyGH//pxJYXQQTZdHDopM6EWZwKMtbplDQwuEIDoN55WoXXyjdyLHZk4r
+	 uCFhzgb9ZhuGLSInEqLMa3n1k1Y2s6LEejP3yj0wsS84TA1FnLVuAvtpOxoi5JDLZH4Z8
+	 cej/RxkGfCCo63dYXH0PD95brf+c4j0SZYwtAQTfrPfIy76alVTKJDrZ1/f8RFL4PPF80
+	 I54p9HRgUi+Vs4GGT/8iabN5Q2xVR0BEjho8UntdS+EzSNR4CjnbWJg8KO6FCcNSFLA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jd+cd11h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gtb6PeWZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346F0606A32F;
-	Sat, 12 Dec 2026 13:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D15606A31A;
+	Sat, 12 Dec 2026 13:41:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jd+cd11h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gtb6PeWZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797082879;
-	b=VJmYoC6ABAOZ75AhHrMq70l4VfA0lDHuLdWkeFsru4rlpkej+wrZm5BiBVruhoNQnB4b
-	 TAVpzPeIFJyie+Oxf43TAkEoGhhevcyFMDuqWNjwblVIpHyD1SRiOz1mToUnmnjsZxM0k
-	 BbDuhf2hm2D9qkAl4gW4Rv6fUFtvp809uIDBxZwOdck/Pc4wpt2uJPEvBeT7+YN86aTml
-	 nEPtqX/8sMvsDCjIYSdIQIIRE8Q6lzpMNXs4tc4ZUpcsQF/w1/9joqKjL2oVyTicxsuFa
-	 jTLoVbgYrv16reWDejPw82kLBAwijbl8KCgbCWk4PMrW0mSE4+q17ts1NWijrA5u3RA==
+	b=1TudER6YiAh6tbljyE/S4brR9v89/vdqQrZblulO/G25SEoj4cAJyPG6Ba5ENoCx8g7N
+	 6ZGwsKRPEiNc8BOYXWXNoQeRTn8gp963KftYlJLW9gbSvCiCSycAOBpT+jvxMkdq9z36/
+	 I8HUBcDpH3tuJKdQzRYMW/zPl14BJrr8r5y6lkviMDkWhelReNlSeigSPpfY09S31Td4W
+	 YI4bf4bGQhR/Kspyu3/IFAHEi28u3DXc/K5cJxJmGBswZI2lFQRMtuWQZYYBOxad6qbKd
+	 /C0w6FK57qLFsyxC/S9hSolr3gh098on4N0h3XOieGXjsOB1LKTWgd00G44CynUwQwg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797082879;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=YsMgqlI3+zA9fQLxAu4Ui1DTnBK72UQZK4wgssc7V2c=;
-	b=1rWFylplv8/tN5zPUOmNUShqbw+vMPs+W8fVd0b0XvbFFuz9DK+AbJAl3C1ioprECEw/
-	 UtrprHRaOzaeMNR7j5qwHAP8KEIuU/PD08tB/s2jXnFbwRBuALKCuoqUyU55N0OD4rNwY
-	 Te4iaSf3xJlIqzimbkLkEly9qN/qCEX5Ugu4aSMb3xWracj/f0uMRQppRkV+q0BVoFHRp
-	 GKMV62Ok9qRMSur7WvWgNfAWXArS6NsEwoAH1L9Wl1wWh2CVDgQSWnNA1jgQFvYgtZd+2
-	 /PZHKovfXg0dX5sNCpkTEnOQVp72vCOdzTXOf1pe4G+B1DAzKHo1SdxgT17yvqy7EzA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NYXM3/hYP8BaiyUPwS+EXjWyDSGUd3KuJLhXAd2fibY=;
+	b=kLJMrEvyFxBs7B6JenwC5AdRRDhoRuoLT7iyqAlDA0zLP0CxQ0UDoYp+Q6sTkrtjs60M
+	 509D3n7drYh0th7+6OGypbnq1FP6AB0lzQyfKfP1HItI3VYGwtUS4oaiihSXiqjT3thhA
+	 XJU/2Bj81TB3KyeuIt0YMZ8QRngsLlHg7kzHpiZhL/OELqG7j8YdstvIBjXjrO8s6aoJ2
+	 dKARsSv0J1li2voBSElQT3Neuq+2pC+1BTn26fdqdQaXsmrymsahbSbgoXTJUtrMlNMBa
+	 prOaioPlLcgBlOLDMroN6CqKrmn/0DQwF4ak/xUGdLc6JVEg3OAnsLYcTOVWvC6XyZw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E7E461F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id EA7771F01562;
 	Sat, 12 Dec 2026 13:41:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797082879;
-	bh=YsMgqlI3+zA9fQLxAu4Ui1DTnBK72UQZK4wgssc7V2c=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=jd+cd11hWXYM2Uk+6WI5KUS0Rf0q2yLGKSmbKKo9zZ2RRUE0EPY4EbDdthWbIeokW
-	 yOuYWB5+3xu/qakY5ID2Q6ymFNnFhj8zjclnM9ySTicP8svDA8zdu71iFM5y8MrpOB
-	 uNLxUCI2HcymT39E3hkayEIvz/ywqaxp8KhYYoaxAsq+J8ns3PC9ZfW5t0+zowR5oD
-	 wN0YuF25JwFkB2HSy2myT2YvayqbiCtt0e1LxgX91IVILbp66WnDG5jYkayX+v4yVI
-	 9Gu/ReYpyR7uPgwb/v9YBt6WY1J5J0UuxAUTQnTKSiPTaZGTNtwBbWQUcvNBp8PIHM
-	 zAKpv8315lOhA==
+	bh=NYXM3/hYP8BaiyUPwS+EXjWyDSGUd3KuJLhXAd2fibY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Gtb6PeWZbklk+k8aC+kcvYN+I5Cl1sIgpcxZ8vLjUJPUfi1b7CLBpfhGB+wTs5of5
+	 1YzeP+eXpLBq2Q1m3P4w7d6nEJB9UuRzGQWtpKWGUIkjdCLd9pAjqWHQX/sGa07Z8Y
+	 Nr/x5V6eM4Fd/yRDq2mja5hwCrBHrU/J0oHECDWhc/wx7d8VP7qQtX7lz3G9rgd1gH
+	 INn+IfSx08WeVwNdaSXDF7poIgieY7fdF+SwrR+MpqDHh7eAKvXkdlXzvtMovHSGa9
+	 8K7FRQv0cJinJdmJN7VLb1Ehw0qtLqysjfcExM8lRGoQ+W3eAcrneQGwrwI1pmR2zs
+	 0g4eIJodUlG3w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4960D52E9C;
+	by lkml.kernel.org (Postfix) with ESMTP id 7829452E96;
 	Sat, 12 Dec 2026 13:41:18 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Subject: [PATCH v2 0/2] PCI: Disable native PCIe port services on and below
- Sophgo SG2042 root ports
-Date: Sat, 12 Dec 2026 21:40:45 +0800
-Message-Id: <20261212-b4-sg2042-port-services-v2-0-1743d0a56c9a@iscas.ac.cn>
+Date: Sat, 12 Dec 2026 21:40:46 +0800
+Subject: [PATCH v2 1/2] PCI/portdrv: Add per-device flag to disable native
+ PCIe port services
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAN1OHWsC/x3MwQpAUBBG4VfRrE1dQ5RXkQXjx2zQHUnJu7tZn
- sV3HnJEg1ObPRRxmdu+pZA8I12HbQHblJokSF1IITxW7IuESvjY48mJX6ZwDjrWTQnVAaCkj4j
- Z7v/c9e/7ATd3nZlpAAAA
-X-Change-ID: 20261212-b4-sg2042-port-services-0cb673eccaee
+Message-Id: <20261212-b4-sg2042-port-services-v2-1-1743d0a56c9a@iscas.ac.cn>
+References: <20261212-b4-sg2042-port-services-v2-0-1743d0a56c9a@iscas.ac.cn>
+In-Reply-To: <20261212-b4-sg2042-port-services-v2-0-1743d0a56c9a@iscas.ac.cn>
 To: Bjorn Helgaas <bhelgaas@google.com>
 Cc: Lukas Wunner <lukas@wunner.de>, Manivannan Sadhasivam <mani@kernel.org>, 
  =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
@@ -102,84 +99,70 @@ Cc: Lukas Wunner <lukas@wunner.de>, Manivannan Sadhasivam <mani@kernel.org>,
  Jonathan Cameron <jic23@kernel.org>, stable@vger.kernel.org, 
  Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082877; l=3206;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082877; l=1894;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=uVQmZMGqqyrzq0iwMWGwiDO1Ha43FyarAeW9Ex8BKu0=;
- b=vGi5ulRmGHSrnskdUiMRrAcKTWZxzZO6HPDPTw1OpD4moospTqJxG2NZYp9PgOYHn3U/27Z4a
- 9CImPPitPzUB5mw1KAKl4nuXd+zp2PrfF6tfexPZgAQG7cRpi6Ul2xq
+ bh=ueGjFs3cHexgialUWo4ztIUv6+a0bpJR+TlMYwmARNo=;
+ b=PmLJFWE3bWNmQ3lzbbnxrTfi1S4R4XWlz7rM/4LbntuNPc4O9RoiBf+aiA366PPXw+VhhSCb3
+ Mu5D5LvZgI4AdbKj8rcRbT1/iLR2GB6fZu3dKL35df18swmce8ohUH2
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
  auth_id=1262
 X-Original-From: Han Gao <gaohan@iscas.ac.cn>
 Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-This series stops portdrv from binding to Sophgo SG2042 root ports and
-to all PCI-to-PCI bridges below them. Patch 1 adds
-PCI_DEV_FLAGS_NO_PORT_SERVICES. Patch 2 sets it from a quirk. Without
-this series, amdgpu fails with -ENOSPC on Milk-V Pioneer with an RX
-6400, because the switch ports and the endpoints allocate all 16 SG2042
-MSI vectors. Patch 2 describes the vector shortage in detail.
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Tested on Milk-V Pioneer v1.1 (one SG2042, four root ports, on-board
-ASMedia ASM2824 switch, AMD RX 6400), booted from an initramfs that
-counts allocated vectors:
+portdrv allocates one interrupt vector for each port that it binds with
+at least one service. On a platform whose MSI controller has few
+vectors, the ports of a PCIe switch can allocate all vectors before the
+endpoints below them are probed.
 
-  v1 quirk (root ports only):  16 of 16 vectors in use, 9 bwctrl ports,
-                               amdgpu fails with -ENOSPC
-  pcie_ports=compat:           7 of 16 vectors in use before amdgpu,
-                               amdgpu gets past its interrupt setup
-  v2, default command line:    15 bridges flagged, 0 bwctrl ports,
-                               7 of 16 vectors in use before amdgpu,
-                               amdgpu gets past its interrupt setup
+The pci_host_bridge native_* flags cannot prevent this. They do not
+cover bwctrl, which is often the only service on a switch downstream
+port.
 
-Regarding the v1 review:
+Add PCI_DEV_FLAGS_NO_PORT_SERVICES. portdrv does not bind to a port
+that has this flag. The port then gets no AER, PME, DPC, hotplug or
+bwctrl service and allocates no vector.
 
-- no_msi on the root ports (Lukas): the SG2042 root ports have no INTx,
-  so their services would have no interrupt. The switch downstream ports
-  below them would still allocate MSI vectors, so the shortage would
-  remain.
-- Board scope (Lukas): you asked to limit the quirk to products that
-  need it. A user can plug a card with a PCIe switch or bridge into any
-  SG2042 board, and a board-specific match cannot cover that case. So
-  v2 matches every SG2042 root port and all bridges below it.
-- Devicetree (Lukas, Mani): PCI bridge nodes have no binding for an
-  interrupt override. The vector limit is a property of the MSI
-  controller, not of a bridge. v2 does not use DT.
-- Command line parameter (Mani): a parameter does not fix the default
-  boot. On SG2042 the MSI controller design sets the limit: each vector
-  is one doorbell bit, there are 16 vectors, and there is no multiple
-  MSI. So v2 treats the limit as a SoC property.
-
-Changes in v2:
-- Apply the quirk to the SG2042 root ports and all bridges below them.
-  v1 flagged only the root ports, and the switch ports below them still
-  allocated vectors.
-- Describe the vector shortage as the cause. v1 described an MSI
-  delivery failure. Icenowy identified the vector shortage in the v1
-  thread.
-- Use named Sophgo vendor and SG2042 device IDs, defined locally in
-  quirks.c, instead of literal values.
-- Build the quirk only when CONFIG_PCIE_SG2042_HOST is enabled.
-- Check the flag after the declarations in pcie_portdrv_probe().
-
-v1: https://lore.kernel.org/r/20260331175658.1015829-1-gaohan@iscas.ac.cn
-
+Cc: stable@vger.kernel.org
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
-Han Gao (2):
-      PCI/portdrv: Add per-device flag to disable native PCIe port services
-      PCI: Disable native PCIe port services on and below Sophgo SG2042 root ports
+ drivers/pci/pcie/portdrv.c | 3 +++
+ include/linux/pci.h        | 2 ++
+ 2 files changed, 5 insertions(+)
 
- drivers/pci/pcie/portdrv.c |  3 +++
- drivers/pci/quirks.c       | 24 ++++++++++++++++++++++++
- include/linux/pci.h        |  2 ++
- 3 files changed, 29 insertions(+)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-b4-sg2042-port-services-0cb673eccaee
+diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
+index 32fc623dd41087c7f92552117499359fae4c73d8..a9eb711614cffac6fe25f1fb4929b4d0ee6c6e86 100644
+--- a/drivers/pci/pcie/portdrv.c
++++ b/drivers/pci/pcie/portdrv.c
+@@ -688,6 +688,9 @@ static int pcie_portdrv_probe(struct pci_dev *dev,
+ 	int type = pci_pcie_type(dev);
+ 	int status;
+ 
++	if (dev->dev_flags & PCI_DEV_FLAGS_NO_PORT_SERVICES)
++		return -ENODEV;
++
+ 	if (!pci_is_pcie(dev) ||
+ 	    ((type != PCI_EXP_TYPE_ROOT_PORT) &&
+ 	     (type != PCI_EXP_TYPE_UPSTREAM) &&
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557a60762b7095f05d83605200ad7a8a01..922b5f9cc55ca589d4c8b2db82d59304f3906514 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -266,6 +266,8 @@ enum pci_dev_flags {
+ 	 * integrated with the downstream devices and doesn't use real PCI.
+ 	 */
+ 	PCI_DEV_FLAGS_PCI_BRIDGE_NO_ALIAS = (__force pci_dev_flags_t) (1 << 14),
++	/* portdrv does not bind to this port */
++	PCI_DEV_FLAGS_NO_PORT_SERVICES = (__force pci_dev_flags_t) (1 << 15),
+ };
+ 
+ enum pci_irq_reroute_variant {
 
-Best regards,
 -- 
-Han Gao <gaohan@iscas.ac.cn>
+2.47.3
 
 
