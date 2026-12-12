@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797079641;
-	b=eemuiWJ/BtiFEZwnkyX6L4B9w8sY+U3nw6wgR1+IOi4C4wefbFx/WJ3JFAPJ/hPFEtld
-	 YdSAVuWjhJUMRso36TL/CI1/3cJ0224DNfW4qucUlYJWAeD6nmWpZ663zZT50GyYWuqd4
-	 8nlw9rZL4gNPXeFSnmov9HrKR3m523UKB7mFcuhRl4n6uPjUDG4P4ahwis/ey0nTybt8F
-	 qnul5HVf8nv7uo+Rwqr6jzCPMh5LfaQMIoZ+nNSdgElFMBjyAVc1Mj1JnpsK/k/vrmKaw
-	 RN5I1hBRyHKLYh4HUVYKUAE1oQxyR+g1nvsOh3HnDq7PKK++mwxmlr3zow/UUG+s9lw==
+	t=1797079644;
+	b=p6/iP8+0Bv5Ovs68vFyNHtwSPmJHoFuM3cjimdQoG9HLCpSzmcXjrAnx5r7jhTQWZ2h4
+	 FeIDAtfx6JwXd1PktVBBI7NpTQBCqKCItB46ukMsZAmYi5LXEeJXkHmLR5ZDprNhIpNao
+	 BvX3ynE5DDczJCzxrZb4Oou78+XPUhcfV2SdY4Pre1TMgq4rEE8tpfGKn3R5Xw2BKd4Nk
+	 a8xvnc23e6nap6C3WLGNzo3qGNDXdL1wVUhAOvqfHXyuxpUzHFVBwAzwfDS+xNYpV9O2R
+	 CL9NLZklxb/sb4on3T9lfI93LuxydgcpPUFSmFMQn+P+vAxQkyEU504+AvdHmgFU+4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797079641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079644;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=cEVLLyEyxBLvh+tlvPYcjZzbVgMTTSXIur+o2G05A+0=;
-	b=AgeC1GCrzzle5H3Nm7T/2LVg661eNPzfo0nvDZcM7L/ETZNvZ5DYmziv9GedcBTAjMhF
-	 EzAq1ZUSNaCsEvDFTqXFIcG42fNKoZPxp231DaH1pY19zFUUtlBYwN3n8dmbmSutDm44O
-	 Vzwa0K52kBZHHKA55yOHbDBqKPwZcEEVEUNPsWlzg0BdY7czb4GA8EhA5TJzJKn5q5QS8
-	 9v/VEMuyMkxlwfXaaZruV/I1yWXQ/Y+h3URkZIl4AHorg/sdPS6NkuOFQzchIwISE2pCe
-	 /gykVl40WlrTYRjCPKsj8bJdLDEWVSOFqVUGOlgJ5Of00ZhiKWc7wQdzVR4hvvods2g==
+	bh=gW0yS1F1dA+f4OEnvRkDkKe5W8BIebbTQvlStx20Zrg=;
+	b=WRfZuGWdMaXvqR9na1tUM4ItJStn/yybr0Aoa3aym7kVnNUb+A+5NObrWdVaM0sHDNtf
+	 x9glbnH++7hcGhVQnsv4QWRSmy0/hc8/nSwBbdEn8OQ4cJE9Q22OEyU5VLxZqOdILFcfE
+	 KoK4bno9qa0ChC66CO12kELXyq9FFj8F3LIy1nNT6Pblzy5CodNG+8rgGdS+KOSjEM6el
+	 +iTbP37TY2JIP8qJj0aDKcvFzgrff3XGjOdvzaj93vl0DD41fJi9l6YlT1EmgGFptxJSn
+	 zQ+m7UzaJ7zl5Hwof8UQtjEMU7m3JHiorjemR0iQVSb2ZTgCJhUNEIDGqX1Num3wSgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=qPJimXdh;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=gZ7VzWn7;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7200C606A33B;
-	Sat, 12 Dec 2026 12:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7200C606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D014A606A6B1;
+	Sat, 12 Dec 2026 12:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D014A606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=qPJimXdh
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=gZ7VzWn7
 Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 916FB20B7168; Sat, 12 Dec 2026 04:47:16 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 916FB20B7168
+	id 1CD2F20B716B; Sat, 12 Dec 2026 04:47:19 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1CD2F20B716B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797079636;
-	bh=cEVLLyEyxBLvh+tlvPYcjZzbVgMTTSXIur+o2G05A+0=;
+	s=default; t=1797079639;
+	bh=gW0yS1F1dA+f4OEnvRkDkKe5W8BIebbTQvlStx20Zrg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qPJimXdhoH8g5xvT/d54dYQjSu/NZnBdGJqDTcbPjNrfZh1G2qyX4iB0W+Fqds/v7
-	 +kSJRgTShjXPp6wDFAtnWIPBUxhpZ2znz07k5ULjwwGbGkxk4PdQ6PFqkrqocrXWWd
-	 fLeGXgFSvi5SGrqjy93+et/s0pCPErbrZmKfh05M=
+	b=gZ7VzWn7goMPIKft9Jv+mIkysrNxodnbkwJ1mqeldzL8YcKtIrLr+VaSOhDm2VYHE
+	 ATF6m5PUSsEPvYMyTdi44+8ab+1NRTgfBgsxgmSlBONeqlDxEJ4S/oyDdnK7oQ4wRb
+	 /0AqJFS77hgKVynJU+aiCjVPkhSE0CrGd2JVX6A8=
 From: Saurabh Sengar <ssengar@linux.microsoft.com>
 To: Thomas Gleixner <tglx@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>
@@ -74,9 +74,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	will@kernel.org,
 	tatashin@kernel.org,
 	Saurabh Sengar <ssengar@linux.microsoft.com>
-Subject: [RFC PATCH 2/7] x86/PCI: Enable IO ECS on all CPUs in parallel
-Date: Sat, 12 Dec 2026 04:46:10 -0800
-Message-ID: <20261212124607.1623011-11-ssengar@linux.microsoft.com>
+Subject: [RFC PATCH 5/7] x86/cacheinfo: Don't return the AMD L3 attribute group before it is set up
+Date: Sat, 12 Dec 2026 04:46:13 -0800
+Message-ID: <20261212124607.1623011-14-ssengar@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
 References: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
@@ -89,46 +89,45 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1564; h=from:subject; bh=jaVy18dXxh5Pi7n8ok+j/jyRiVDnlZHEWdDpoVUbBic=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLJlncTudL6bsU+93p/11hMfk4AzR1W0Of/9UIh/u77w3Zfd NZtOdZSyMIhxMMiKKbL0rcw601H7vzjo1CxPmDmsTCBDGLg4BWAiBxcx/HcO6Pcpy+2aefnoZs1Uxr Lrx096B+3+fXhDk0xK9TY9KTtGhgOXVBJVyxYLl171zAhJWbNCeH5J5Jz4NWXZHNdb0lKzGAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1442; h=from:subject; bh=aaunSrX05btJ/dYI+QT7/OPWVQIZABfgo0AG9CoNUnQ=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLJlnSSf2Z1uuX7ocGktB8vF9Xt3nVm9vag86rTa2g8Pcre9 Kppxp6OUhUGMg0FWTJGlb2XWmY7a/8VBp2Z5wsxhZQIZwsDFKQATSRZh+CvJ/Ce0znbJmsBduj/yjk 1Rdn784O2pZR9aNKItf91kzzdjZDj2/lCPZ+u6bX53t2ou5fQ35F8YXvisQFthY3fg02xlOy4A
 X-Developer-Key: i=ssengar@linux.microsoft.com; a=openpgp; fpr=3F2932AC0DF7420672238910E09B0C5566708427
 Content-Transfer-Encoding: 8bit
 
-pci_io_ecs_init() sets up a hotplug state whose startup callback enables
-access to the extended config space through IO ports on the CPU it runs
-on. While setting up the state, the callback runs in the hotplug thread
-of each CPU in turn. The callback itself only reads and maybe writes an
-MSR, so most of the time goes into waking up the hotplug threads and
-waiting for them, one CPU after the other. In a VM with 640 vCPUs this
-takes about 40 ms.
+cache_get_priv_group() returns cache_private_group for the L3 caches
+with an AMD northbridge. The attributes of the group are allocated by
+init_amd_l3_attrs() the first time it is called. If that allocation
+fails, the group is still returned, without attributes, and the next
+call tries to allocate them again. When that succeeds, the group
+changes while sysfs may still be reading it for the cache device that
+got it before.
 
-The MSR is NB_CFG, which can be shared by the cores of a node. But the
-callback only ever sets the same bit in it, and nothing else in the
-kernel writes NB_CFG while the callbacks run, so the callback can safely
-run on several CPUs at the same time. Use cpuhp_setup_state_parallel()
-to run it on all CPUs at once. In the same VM, the time drops to less
-than 10 ms.
+That doesn't matter while the cache devices of the CPUs are created one
+after the other, but the next patch changes cacheinfo to create them for
+several CPUs at once.
+
+Return NULL until the attributes are set up, so that the group doesn't
+change once it has been handed out. A cache device which doesn't get
+the group has no files from it either way.
 
 Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
 ---
- arch/x86/pci/amd_bus.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ arch/x86/kernel/cpu/amd_cache_disable.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/x86/pci/amd_bus.c b/arch/x86/pci/amd_bus.c
-index 342371081f60..6ebc334e2c2a 100644
---- a/arch/x86/pci/amd_bus.c
-+++ b/arch/x86/pci/amd_bus.c
-@@ -388,8 +388,9 @@ static int __init pci_io_ecs_init(void)
- 	if (early_pci_allowed())
- 		pci_enable_pci_io_ecs();
+diff --git a/arch/x86/kernel/cpu/amd_cache_disable.c b/arch/x86/kernel/cpu/amd_cache_disable.c
+index 9ab460bc11a2..df4c3689febc 100644
+--- a/arch/x86/kernel/cpu/amd_cache_disable.c
++++ b/arch/x86/kernel/cpu/amd_cache_disable.c
+@@ -280,6 +280,9 @@ const struct attribute_group *cache_get_priv_group(struct cacheinfo *ci)
+ 	if (nb && nb->l3_cache.indices)
+ 		init_amd_l3_attrs();
  
--	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "pci/amd_bus:online",
--				amd_bus_cpu_online, NULL);
-+	ret = cpuhp_setup_state_parallel(CPUHP_AP_ONLINE_DYN,
-+					 "pci/amd_bus:online",
-+					 amd_bus_cpu_online, NULL, 0);
- 	WARN_ON(ret < 0);
++	if (!cache_private_group.attrs)
++		return NULL;
++
+ 	return &cache_private_group;
+ }
  
- 	pci_probe |= PCI_HAS_IO_ECS;
 -- 
 2.43.0
 
