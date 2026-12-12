@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083856;
-	b=ZiaOpoCEfnX8zNMxKTdE4me1dG7idCwl7DE1DMR7QXlybD43yNJqffvKftZBS8ncCkrs
-	 aEbX4iLHX4xcUGn4Za/Lt9XXUsZLjtkZYgnyFeMUX6bj/ENTQfdn1tQHh39dEkSASk2F2
-	 /6EG/tt7nRxdTTg5pySSlWAETVvhWWADVhdLegC4hMxuPInNxvLpxcmMRePtcFde667w1
-	 UCb9DmVuhQVhjK8XtlWkneZOY0ktEkD/e7HFzxShhDa+3hPaWrvG9eZmiDK7iUo71ibrZ
-	 xWYvQi4D67T6P1Tnd2XXUoMwENbkXSmh1ajxl2aysLlQvYlfX7TcStvzkqkc9c1vJIg==
+	t=1797083939;
+	b=iZz8JC9Z9nWPHET8sGO6f8Ub6R1fRCjE/t38nkK60+o5coIqLN+yLb15LijnNwE7sdnr
+	 DmURuVE3t6s4FDP24kbw9H5/YngFKBvZh/LOvPor1ezAWuLbHqBtDowr+BiHpPVMFXUl4
+	 D1mSfK9vgG7JbreswD2PnSFuaQe1vr8TGPQf484EEbTk9+J/yZDJqqrBkwwMix0XdFRzE
+	 bFEoPSBi0ujh1gLaKP54PZN4zfooYLaqCL8sGKBrGA6qV/cGLLOcUxOEbg+Q3fnQ3hSqL
+	 LIOdBk+KBE5xG/BH5RGTRmwnl8+6FjubXF/7U3ujz/OunFvjw4D2ksBnfNhPcEBIvfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083939;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JIzl5q7dJ3bVThMffI8BLRQF6EmVLczg7/V5DGSbebc=;
-	b=cLRsbKDdB9CocgJuM/vxQtuRR5hKlx7u0Kw2WAghNc/VVZ2TE+tcKQJwFEIAghh16fap
-	 oLW4iab8T7eLtDpbTtxGsxTQ928dWUVohf/EnqeOzkN697B+AYIctfHgKCztsfpUM8jip
-	 60JCt2zhtMfB1sAyMROy0xsVBRKHezRbMiLywYfLbONr0wCTLLBwnY7oqpUHqBF0z8Q6F
-	 0yuNo+vsUyGPMHGOdrHbyViRi3j6KuLeIm8V+W4GX1J3gfhRItlpn6Fmx1vLaRUsx2gx4
-	 8ShTKh8A6xNp19mMn4Hs4RV6iYltZKuRkfi9dEt9n01ucOlmghB4LlOWLaUS5DX8ywQ==
+	bh=5GMKZ0Lvsrras0d4UheJoWzonq6GhZuKND/5/9AnZic=;
+	b=nd9kZx2bIMjRVOlcQzA1Dhvz+7/EFsYghgso0m52z/gO5qWm1/2/n+1yTEZXNpXIt9+2
+	 0perw+WG2s6Cy9G0ZLVnjGkhYmgS+ANSZ4tXgkqtQ7tL4UGoiNMBTP93ZFwgF2MxvYGDX
+	 zW3lwIVYB4ZH3FngaftyHPJWl4033xSML4Lcd3fCG6tTpC3gu4u24j08jV13/El7Fvf2c
+	 9daoxCjoOVfPrL3NgkXznS/lUyHRo0fokABe3pltybrcFuDbGXuijigc+YQjbBEF0cw99
+	 niHIpW81Zqe0uv/nAS5kT3k6TexszDmatNkZwGkAMBFW65F3uDUlNK/SG7fGVvq08gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDawEZIR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gb1O0oZ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A92606A31A
-	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 13:57:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 923BD606A31A
+	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 13:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDawEZIR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673A61F00936;
-	Sat, 12 Dec 2026 13:57:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gb1O0oZ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B3B1F00936;
+	Sat, 12 Dec 2026 13:58:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797083855;
-	bh=JIzl5q7dJ3bVThMffI8BLRQF6EmVLczg7/V5DGSbebc=;
+	s=k20260515; t=1797083939;
+	bh=5GMKZ0Lvsrras0d4UheJoWzonq6GhZuKND/5/9AnZic=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VDawEZIRezb0kYUxdy7gHwyliHkRH9Zr2TZ1PobSW8V2g0T2cLEZTGmawERDianrj
-	 3ktk1fBovjYuHeDkMiH2LKLidS/Y6zTcGW7E1hlbRR+C7kfrZVFgTwzJQ7bkXbyyg5
-	 Lbnv70RNj0N8Tgnt+usQ0iDSma0e+/JVxtQ5iEpNSU0KsTWec6KdIxqyoIjfS+aV1r
-	 SEsgEV8ty7M/lJ6mbczNhdwD0Bn+qP2HqHyGsgf2bJiQwC8n0CpujL8pHw5m2qryJ1
-	 wsOvS5QfLbiBqEc47IKy2WDpCpn31Nzx9G8YjuGnBPO5z4NwBDIRjSAvFxW8bJAOVG
-	 4zoIKpJVXaTwA==
-Message-ID: <sashiko-outbox-265615@kernel.org>
+	b=Gb1O0oZ8NVIGE0kuE5v/PhG4It8kTsCjQLDQJTz1ofPzCE4zTVDUDI2JYtyd/wxhl
+	 StSQdfxrDS/xIVAlL/JT94FM+rvQZ6o7XNq9fBtAwmszZXmdVIjBDvKPXtbvjUgZrc
+	 leHrhkWiNfPOVA7u69bICud/c03mkOHYEOTBjWTHOdv07WBLUTyECK4v8/lq7zXFog
+	 vXLIffB1jiLrfg2ILxsendCMIP87oan4SIp6oHatHbWsYj67OJ+S7W8C+t06Y/+8RZ
+	 3QuTIArKCTXyc+idF+nHgLHza3PuLNO67rNkXUx4YiWfIXBqhjJVAd3DVnh88K/ZQA
+	 wVsyx+oTglqdQ==
+Message-ID: <sashiko-outbox-265617@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] PCI/portdrv: Add per-device flag to disable
- native PCIe port services
+Subject: Re: [PATCH v2 2/2] PCI: Disable native PCIe port services on and
+ below Sophgo SG2042 root ports
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Han Gao" <gaohan@iscas.ac.cn>
 Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261212-b4-sg2042-port-services-v2-1-1743d0a56c9a@iscas.ac.cn>
+In-Reply-To: <20261212-b4-sg2042-port-services-v2-2-1743d0a56c9a@iscas.ac.cn>
 References: <20261212-b4-sg2042-port-services-v2-0-1743d0a56c9a@iscas.ac.cn>
- <20261212-b4-sg2042-port-services-v2-1-1743d0a56c9a@iscas.ac.cn>
+ <20261212-b4-sg2042-port-services-v2-2-1743d0a56c9a@iscas.ac.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,90 +61,115 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 13:57:35 +0000
+Date: Sat, 12 Dec 2026 13:58:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] PCI/portdrv: -ENODEV in pcie_portdrv_probe() breaks PM,
-  recovery, and RCEC
-- [Medium] PCI/portdrv: per-device flag desyncs host native_* and drops
-  portdrv PM
+- [Medium] PCI: SG2042 port-service quirk fails without
+  CONFIG_PCI_QUIRKS or DT IDs
+- [Medium] PCI: quirk_sg2042_no_port_services() adds unneeded flag
+  instead of no_msi
+- [Medium] PCI: quirk_sg2042_no_port_services() unconditionally disables
+  port services
 --
 
-commit d5fb7beb3d3471e4dac30f67fea545fe1ec9cb40
+commit 8800904d597fb2b7ded6f37f1fc3d193ca3334c6
 Author: Han Gao <gaohan@iscas.ac.cn>
 
-PCI/portdrv: Add per-device flag to disable native PCIe port services
+PCI: Disable native PCIe port services on and below Sophgo SG2042 root ports
 
-This commit adds PCI_DEV_FLAGS_NO_PORT_SERVICES and returns -ENODEV from
-pcie_portdrv_probe() when it is set, preventing portdrv from binding to the
-port or allocating an interrupt vector for port services.
+This commit adds an early PCI bridge quirk for Sophgo SG2042 root ports
+and their subordinate PCI-to-PCI bridges that sets
+PCI_DEV_FLAGS_NO_PORT_SERVICES to prevent portdrv from consuming the
+controller's 16 MSI vectors.
 
-> diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-> index 32fc623dd4108..a9eb711614cff 100644
-> --- a/drivers/pci/pcie/portdrv.c
-> +++ b/drivers/pci/pcie/portdrv.c
-> @@ -688,6 +688,9 @@ static int pcie_portdrv_probe(struct pci_dev *dev,
->  	int type =3D pci_pcie_type(dev);
->  	int status;
-> =20
-> +	if (dev->dev_flags & PCI_DEV_FLAGS_NO_PORT_SERVICES)
-> +		return -ENODEV;
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index 4a02fc80755da..c0feac1bb402e 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -6596,3 +6596,27 @@ static void pci_mask_replay_timer_timeout(struct p=
+ci_dev *pdev)
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9750, pci_mask_replay_timer=
+_timeout);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9755, pci_mask_replay_timer=
+_timeout);
+>  #endif
 > +
->  	if (!pci_is_pcie(dev) ||
->  	    ((type !=3D PCI_EXP_TYPE_ROOT_PORT) &&
->  	     (type !=3D PCI_EXP_TYPE_UPSTREAM) &&
+> +#if defined(CONFIG_PCIE_SG2042_HOST) || defined(CONFIG_PCIE_SG2042_HOST_=
+MODULE)
+> +#define PCI_VENDOR_ID_SOPHGO		0x1f1c
+> +#define PCI_DEVICE_ID_SOPHGO_SG2042	0x2042
+> +
+> +/*
+> + * The SG2042 MSI controller provides only 16 vectors. The SG2042 PCIe h=
+ost
+> + * has no INTx. Each port that portdrv binds allocates one vector, so ke=
+ep
+> + * portdrv off the SG2042 root ports and all bridges below them.
+> + */
+> +static void quirk_sg2042_no_port_services(struct pci_dev *dev)
+> +{
+> +	struct pci_dev *root =3D pcie_find_root_port(dev);
+> +
+> +	if (!root || root->vendor !=3D PCI_VENDOR_ID_SOPHGO ||
+> +	    root->device !=3D PCI_DEVICE_ID_SOPHGO_SG2042)
+> +		return;
 
 [Severity: Medium]
-Does returning -ENODEV here break bridge power management, AER/DPC recovery,
-and RCEC linking by leaving the port unbound?
+Can quirk_sg2042_no_port_services() be silently skipped when
+CONFIG_PCI_QUIRKS is disabled or when a device tree omits vendor-id or
+device-id?
 
-Leaving dev->driver NULL skips runtime PM setup and causes
-pci_pm_suspend_noirq() to exit early, bypassing pci_prepare_to_sleep() and
-upward skip_bus_pm propagation.  Commit 834171efeeff ("PCI/portdrv: Allow
-probing even without child services") kept portdrv bound to avoid this.
+drivers/pci/Makefile builds quirks.o only under CONFIG_PCI_QUIRKS, which
+CONFIG_PCIE_SG2042_HOST does not select.  In addition, vendor-id and
+device-id are optional in sophgo,sg2042-pcie-host.yaml; when omitted,
+cdns_pcie_host_setup() leaves them unset and portdrv still exhausts MSIs.
 
-Unbound switch ports also have no pcie_portdrv_err_handler, so
-report_slot_reset() skips them after pci_bus_error_reset()
-(PCI_RESET_NO_RESTORE), leaving bridge config space and ACS unrestored.  If
-set on an RCEC, skipping pcie_link_rcec() leaves RCiEPs with dev->rcec NULL.
-
-Returning 0 from get_port_device_capability() instead exits
-pcie_port_device_register() before pcie_init_service_irqs() and
-pcie_device_init(), allocating zero vectors while keeping portdrv bound.
-
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index 4c1b1e557a607..922b5f9cc55ca 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -266,6 +266,8 @@ enum pci_dev_flags {
->  	 * integrated with the downstream devices and doesn't use real PCI.
->  	 */
->  	PCI_DEV_FLAGS_PCI_BRIDGE_NO_ALIAS =3D (__force pci_dev_flags_t) (1 << 1=
-4),
-> +	/* portdrv does not bind to this port */
-> +	PCI_DEV_FLAGS_NO_PORT_SERVICES =3D (__force pci_dev_flags_t) (1 << 15),
->  };
-> =20
->  enum pci_irq_reroute_variant {
+Setting a host-bridge policy in sg2042_pcie_probe() and checking it in
+get_port_device_capability() would avoid both dependencies and keep
+portdrv bridge PM intact.
 
 [Severity: Medium]
-Should this be a struct pci_host_bridge native_* bitfield rather than a
-per-device pci_dev_flags_t bit?
+As reported by Lukas Wunner on v1 [1], should
+quirk_sg2042_no_port_services() disable port services on every SG2042
+board regardless of whether a PCIe switch is present?
 
-When PCI_DEV_FLAGS_NO_PORT_SERVICES is used, host->native_aer and the other
-native_* flags stay 1, so pci_aer_init() still sees pcie_aer_is_native() as
-true and enables AER reporting and ANFE with no AER handler bound.  Other
-callers such as pciehp_is_native() remain out of sync as well.
+Non-switch boards such as arch/riscv/boot/dts/sophgo/sg2042-evb-v1.dts
+only enable three root ports and do not exhaust the 16 MSI vectors, yet
+this SoC-wide match unconditionally drops AER, PME, DPC, hotplug, and
+bwctrl with no pcie_ports=3Dnative override in pcie_portdrv_probe().
 
-This also consumes bit 15, the last bit of unsigned short pci_dev_flags_t,
-and forces host bridge drivers like pcie-sg2042 to add a global PCI-to-PCI
-bridge quirk instead of configuring the pci_host_bridge they allocate.
+Scoping this to switch-equipped products or honoring pcie_ports_native
+would avoid regressing non-switch SG2042 boards.
 
-Adding a native_bwctrl bit to struct pci_host_bridge and checking it in
-get_port_device_capability() would let host drivers clear native_* directly,
-keeping native_* queries consistent and binding portdrv with zero vectors.
+> +
+> +	pci_info(dev, "SG2042: disabling native PCIe port services\n");
+> +	dev->dev_flags |=3D PCI_DEV_FLAGS_NO_PORT_SERVICES;
+> +}
+> +DECLARE_PCI_FIXUP_CLASS_EARLY(PCI_ANY_ID, PCI_ANY_ID, PCI_CLASS_BRIDGE_P=
+CI, 8,
+> +			      quirk_sg2042_no_port_services);
+> +#endif
+
+[Severity: Medium]
+As reported by Lukas Wunner on v1 [2], can this set dev->no_msi =3D 1
+instead of introducing PCI_DEV_FLAGS_NO_PORT_SERVICES?
+
+PCI_DEV_FLAGS_NO_PORT_SERVICES takes the last bit of pci_dev_flags_t and
+makes pcie_portdrv_probe() return -ENODEV before pci_save_state() and
+pci_bridge_d3_possible() runtime PM setup.
+
+With dev->no_msi =3D 1, pci_msi_supported() blocks MSI only on the bridge
+itself, leaving downstream endpoints unaffected.  Without INTx,
+pcie_init_service_irqs() allocates zero vectors, bridge PM still runs,
+and pci_enable_bridge() restores bus mastering for downstream DMA.
+
+Reusing dev->no_msi =3D 1 also makes commit "PCI/portdrv: Add per-device
+flag to disable native PCIe port services" unnecessary.
+
+[1] https://lore.kernel.org/r/afZUxYhkCQ0wG0Uu@wunner.de
+[2] https://lore.kernel.org/r/acwZOxbEJoAJrvGb@wunner.de
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b4-sg2042-=
-port-services-v2-0-1743d0a56c9a@iscas.ac.cn?part=3D1
+port-services-v2-0-1743d0a56c9a@iscas.ac.cn?part=3D2
