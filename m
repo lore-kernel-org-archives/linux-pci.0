@@ -1,55 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034683;
-	b=SjtHhRh7rrotnhROcsJm+vjrLJpPD910pSTONsnfgcYa5b+JW0AndXb1QuRs1xg33zl5
-	 yI0VLuHE2pVM706B+iLWSwK6deazyU3qD/d7LmZsiOVyM/wZAXY0nvF9DyBbcV4fM9jgx
-	 ukoS3apDfruxaQQeanbBpkOhYfaOtanRoCEzmk/eYEANlp6pN5CvXAPTCltF+rOVk03Dt
-	 LJaAC0RELiGl1pM/5Cn2h8U0uv1SrImNl5zxiQFY57Ur/wqTS6tDwJ+RFa1cGssV3VlBe
-	 bkbiMrMojtRfdoNLAmjQbvJx3OEk3ujPhlIse/ORA900yTHtjYkTiU4GPv5WmbSQZog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034683;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WQh6u4jpSkHik0bUpYwyT9Hm/rU3/zRdbkSRirLR5ds=;
-	b=LaVKbQtBQRo1kGcvbmHy8OizClH4LZxvpMaSLcenjlGL+G5qDEPXK92aaKOhSoRPIciu
-	 jo37s+/5wkrbkzOdXRIc/x8cKWtm0GKffqxBXr+1MqiZB4hmvq8NO1p4qkqjHQqCDwBSU
-	 D6qurwNH5ccl3slChUIJyHX5kTUyO2srlhvXl6V7oRet1BoHDefXUDUtLn2uvqrUDI5Nh
-	 x+bS2NXwQtzfqCH9Ksvk2VwFHmF2JzjY7pN7L8u7utBMnyWcP7Q1vtUkcRLBl7axIEpJj
-	 UChG+Jw0wA2haCxTdeKkwrx6fDT3Tt9hLvSz1xfaAblWF+XH/RrjGY5+9iaoGfYvSkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Svpa/h8s";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797034846;
+	b=RTQiTt9GSV3W0pUWP3T8vu6C1ZYtEPXFY/bJjonyxQC+9wvX2YUAP4TCueg/W5oLeZ7Q
+	 KOxUJNJeNs27fDv88HgSXkx+MSsEAl9WN4d1hv3GH8CQC0Q95gkzJc9a8HwHMUtYRGY6Q
+	 Y7qDjkBB1Q+/YHb0WdLOdIB41EsNteifLbrNQVMuncB3HESMr0oUa9gz0iuxrWbpaDrfd
+	 6JfEVHApEWQX6hp6cWxZDQDZTkLz2AxUYGF2RaMU9VEL2g/3+7wR0IzFdaYfCTSAC9Eq4
+	 2p6XSQ86gL/V/EHVo7dCsi15mPf64Dq5M+qFCYWUtKZGN7VGvUmBtrbLrMBiv3XkZkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034846;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pmYKtX4Qisx9U/gueLa0X5SE5EA+wJbSAE/WsVhKCiw=;
+	b=1EO/Irs5rgS2gx1mc6nK/qKiRAHKcXCqqbohV9eaZyHGdKOysmKpreRTvhloehB5lfYp
+	 FuVHOXBkLiM84WU4om49tV0tZjW0ODHT94LJj8CgrsAMI+AHXCV/BQgjV3ZqyOYNYX/Mm
+	 pvA+5pc8cODXVHyRjmQMrCPyVcLS1R3i0e9mAQAGd+ojfIexukdOaW29CoWL8BEDseEaH
+	 8D3icriD+Wvjs8TJXWcpozDqvY1LOBpJuC2T6sl7zDXS43Z0QdPtxNPW17krfj4YBzvS8
+	 l3pqCEJMGlAenBJtAhhqimrceGT7g9ve/Rpntx0wSw54Xudov+mvS5tgXZsTnePQ3jA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=ZwS2ktYL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.32
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azolkn19010032.outbound.protection.outlook.com [52.103.10.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C399B606A31A;
-	Sat, 12 Dec 2026 00:18:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163EF606A31A
+	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 00:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 163EF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Svpa/h8s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F34C1F00936;
-	Sat, 12 Dec 2026 00:18:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797034683;
-	bh=WQh6u4jpSkHik0bUpYwyT9Hm/rU3/zRdbkSRirLR5ds=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Svpa/h8sQfVmCERD27Ie7/DqikRLlFYKbZPKTdNwHkZ/MITIMIG2Hl0y2+LZUoY1g
-	 c+fklbO/NCpGGqGk17FEmwVslUdbnQdyAvDN/lzJFk5wH41SRLOdGNd5llpT8uvTau
-	 sCjhwHNqV5V1X5qtUgOsiLbWMwGSUcSac3hm29Vm/dlMLpFmy37zfTW+O+9PbpQQLJ
-	 u9nE776mwnAMnCaExgvkyAax3wlf+bYdXVGaxYAGa8rK94N6FL/C7gE0cF3vdYwgBk
-	 NCQuJJJkCj5pTgpu/LMVMcvfLfLCrXm6t3ioZfrfbFrBC0rnamt2qayg5i0n8UnrvW
-	 38DuNy6knvoWg==
-Date: Fri, 11 Dec 2026 18:18:02 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: lirongqing <lirongqing@baidu.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, linux-acpi@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
-	ibm-acpi-devel@lists.sourceforge.net
-Subject: Re: [PATCH v4] PCI/ACPI: Initialize the handle in
- acpi_get_rc_resources()
-Message-ID: <20261212001802.GA2299406@bhelgaas>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=ZwS2ktYL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=I9uxsuUkeZ/alg2Tw3Isd123Wz1w2mjZUOGNLNMfA1ZhQQ9b9mLYs4xiMzJ5WpzQEIQtfYiRHVo2uZLYClKPeL+A7EiIhHOZ+62cOzWuxdd8JQylSoFgryaLNRykBTvaxrz+nTrpEZ1lZDnHLWC9PgG5Zf2f5mlwH0DloM26KNd+5D2hXP4QAN16xbh2swziZpNMrsT/tpJ6A45Hsxe/1ONEjUaIVlYvqtyT7DtD7JWRPCbRD8SHr+7xWwR9rFzMyN1kS2bG1S1bfDdzT7FsZ97RBQhJVwnqGEmq9rI4+S5jUyziZ+Beqz3hLcJ5Mq0heXmHrWsFfRi/uAAv6T25HQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pmYKtX4Qisx9U/gueLa0X5SE5EA+wJbSAE/WsVhKCiw=;
+ b=LKRU8tiqcA3fvdht3HBDmx8LIKixwc2G2SydcsFSmyo/17cz6JuPzV3zBgl0Ug4ZlJoqTl7PTV5cA0xQZpNbNKrKTrDyvlBo05KKBd9NiMcjPqLek3q0p46T9AzWcPYKiGTVf/cxW86u2CMD5kqD8laJ3tweRxhdxuYzX7OrSK/YKWSaZSIRRMeXxWlRmXdL3GOZiB1+uxeaaC7rLlgvBMjXDpgboruvz0DmZpEXPQV4J4kX80TwazTBX2pkqv6wbtU2Gmazg2swyAoInSPzbKrlfxozT6dw8yg9tdgd7IuTS4Fs26TPmCrhEz02ZXQUiKvcA5E5DPHz+524DpwodQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pmYKtX4Qisx9U/gueLa0X5SE5EA+wJbSAE/WsVhKCiw=;
+ b=ZwS2ktYL3135HxeBMiNucBcnMGs1S4byGcEI30KuGnZWZmj//sjnWXqQa2Ho2I0y31QBv9cJ5q6+lMNixUkUVJW7ccxnDIb+cmv5oULVjbaKTZjy++NbG1B0hjYrTrAzaI7+ZfaLV6ACyK+28TBqqqpzW0kaXh0189r2J8LYc1Dx8e5mfsRpfbDBJwT1ekVk+VGvZCrIGR67AoHWWwwf/m5OeccHz0IHEWMdk6p7LJbuOlN2Ml+tnZFYjYQkw8vDyBJY38uKDNVbMExmGA2FP9UZZ9I6K59J1B5aZqGjM1o5NLHQQQ8Cn08rI1oCG/G8KioxAttlLw61/L+WN4+Pkw==
+Received: from MW4PR84MB3217.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:303:1e9::6)
+ by CYXPR84MB3742.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:930:da::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Sat, 12 Dec
+ 2026 00:20:43 +0000
+Received: from MW4PR84MB3217.NAMPRD84.PROD.OUTLOOK.COM
+ ([fe80::9bc9:6c22:819f:2990]) by MW4PR84MB3217.NAMPRD84.PROD.OUTLOOK.COM
+ ([fe80::9bc9:6c22:819f:2990%3]) with mapi id 15.21.0709.005; Sat, 12 Dec 2026
+ 00:20:43 +0000
+From: ZHIYANG LI <misakalzy@outlook.com>
+To: "sumanesh.samanta@broadcom.com" <sumanesh.samanta@broadcom.com>
+CC: "shivasharan.srikanteshwara@broadcom.com"
+	<shivasharan.srikanteshwara@broadcom.com>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>
+Subject: PEX89000 write ordering across virtual switches
+Thread-Topic: PEX89000 write ordering across virtual switches
+Thread-Index: AQHdic3WKM/f/pKW2U2bTAeCDTIZ4g==
+Date: Sat, 12 Dec 2026 00:20:43 +0000
+Message-ID:
+ <MW4PR84MB321752CE91645F8A7032FE80AF522@MW4PR84MB3217.NAMPRD84.PROD.OUTLOOK.COM>
+Accept-Language: en-GB, en-US, zh-CN
+Content-Language: en-GB
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MW4PR84MB3217:EE_|CYXPR84MB3742:EE_
+x-ms-office365-filtering-correlation-id: 43ce702d-aef2-4a69-8878-08df57e5c2c4
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|31061999003|51005399006|25010399006|24021099003|8062599012|8060799015|19110799012|25031999004|15080799012|15030799006|40105399003|102099032|3412199025|440099028;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?dLG0qNqHBrVWcHGCYt86+QqsDTnTSBj+ODAeGWzz2EhILYryli4VqVlHj9?=
+ =?iso-8859-1?Q?cxAOOm6INVu/kRHa4f+j1ZrEh5updr16Bg/BiP6/v1A3LBRZ1jj2CFj20A?=
+ =?iso-8859-1?Q?LPQaws37vdwv0Arxyvu4YbM3mQcDFO5noEfqxeQHU69JR/i0rKnLjxMX0w?=
+ =?iso-8859-1?Q?9aBG1vNSCZVrFvLLsomF284gKTiq+20LmYmvgmr2uT9CyCVstbh+f7zXty?=
+ =?iso-8859-1?Q?p8OpAK4tdknGtf33C/iVhXKdfb3lPFzX/FslRtUgLmdaJGVHcSyJbFdcEM?=
+ =?iso-8859-1?Q?gcQkztDjxXbj2ab+hL2gWbEdLcdJMo4gGDx/MExF65HT8ebi8VqQzZ01js?=
+ =?iso-8859-1?Q?Eq2ep7lFyUQ+gMyHNqW8kMqRzU5lu4loSZPJN1P8PkAxNrT8BOY++hdqdt?=
+ =?iso-8859-1?Q?+6zhseSInC5tqQgPdWTIYpYNA8j+teziGLTEL9GIVDMZoIHI0otpRmXAfT?=
+ =?iso-8859-1?Q?qwN4CxwI383IaPSwMQIWN+sGrwY32x06nGh3MECFEFu7dXsIHUtNCLPDPt?=
+ =?iso-8859-1?Q?dxFInmNoaZKGfJgiPK40i6qMPbj4jqKRAfWf3Mmjf+/VIEd6atH7UyT91t?=
+ =?iso-8859-1?Q?6GG9Tw0HXlKGTnFIdPrrh5Sa4L+LWMi9p+WrzKt064kGP1f3zUL50ZlKHY?=
+ =?iso-8859-1?Q?QFn57KskLhoP98hlwdUZuCLEgJ2z93UfTJgpRjnnDGu3upInUKgX4nyWpj?=
+ =?iso-8859-1?Q?HU8yBGIKDT6RI1i7jr45RYrPLqTxjxkMLCOp7y4rkQ8RqCZaAp+RCqWqpv?=
+ =?iso-8859-1?Q?hSXTv5YgFHCmG0dPquRWQYqez4+yHpcAJJ/NaqzW7uZsvFMirO1Ko5Imuo?=
+ =?iso-8859-1?Q?Aivhz+5XaahWhaXadvMym/NP5XPYVab78QFbGxYUuwliuuFR3HQwfloOkL?=
+ =?iso-8859-1?Q?sLFW/DJv26s1lk/Ll7o66P5ytQqPqYHRYR3SJ3W7SyfD6gfqKyvFi9upPe?=
+ =?iso-8859-1?Q?PtVSXnrYlWwMKoLMFz/KU1lyjH15g7JPNDq9HaL700ApGhOppNb/HRcW1x?=
+ =?iso-8859-1?Q?PD/ascCplxWcfspnaKoXTQL9VwwsqBFP9GYGcW?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?wsIejHhDTEAqDa+2UcaoX5sRfjdz85Ucm+HnCLEDzbXEItVbcEkLS+dEum?=
+ =?iso-8859-1?Q?UVoPCTa3pAFQaEKpBcad8VBgbbLfggrA7kB82QDgM0vkeZBNMuuX1sa1dV?=
+ =?iso-8859-1?Q?rsSym0rj9A7OFXuyQh/tucfze3ecTlbPjbyCj9QpMvpqy4XHK+MmcZaUdI?=
+ =?iso-8859-1?Q?WK9w2lcoUsA09kcS8mZmRkWPL9UarvzNp3AcCjw281SuZ/46cvLHAcD1lk?=
+ =?iso-8859-1?Q?x0vPmYkkYuQj7t7tVXKBW5wJDffFvf2kG3NjBE+jWk1Z8KT6R+sZiMFawU?=
+ =?iso-8859-1?Q?7SdPVCHzzmnbhcCX6pALB9alnsrvU1Di5RmyY5M/M+OmHI0ynuT65U157b?=
+ =?iso-8859-1?Q?gDK59p4hVVcttgHVBxqkJGh8y73weYZs1gCmyWteBoVcAzD4WtSr96dhCR?=
+ =?iso-8859-1?Q?OBx3mzcLxcON9Cx5m1uDhgg7YJ2L39qC1TGTv0sABsWpiWx5KnCw6kOaIv?=
+ =?iso-8859-1?Q?pX6B7bevbG1X9apuK3NsnIj0D5iLGB9F7ZdS//8b1kOr6hQS0wCdLU3+7/?=
+ =?iso-8859-1?Q?mTPFu8pb6kdbXQLLQEUC7VKglWhNl0J1jBWkfKZ8W6dqFBaIVeFiio7RHB?=
+ =?iso-8859-1?Q?C7dPrwJkznB+41AJsVP1WvA67uYf2zXQSkdadPqJRLRxuK8clXgltOHmja?=
+ =?iso-8859-1?Q?yEURKJa7clTRCEVv6lUHIWZyGKaGCGR5baZwBWuY2Z5ikjb/jmyizH/Po8?=
+ =?iso-8859-1?Q?Ms/GGcmewYSPocQqsxTwQzxGhKMbjKp7dXDLBynoDBkcmz6aSg83w65asS?=
+ =?iso-8859-1?Q?27Nr97x9yJpSPWK2lRDZGsbuKK4s9+qhZ7iak0KoIiuBO39i6IQMJd8XA0?=
+ =?iso-8859-1?Q?f2SJwSGNkJqLNmvE3eSOF4AbKLo1DyIuyrmoSiEHiQsv2rhi5fmD3Wm9vM?=
+ =?iso-8859-1?Q?EG0NBF3mMGe+32+RQ14jY2E3oaLs7gpQ/COvZcWeLlW+UE5OxrJ+4UdZD6?=
+ =?iso-8859-1?Q?gcASdaN6rUPzdc0+GcKxsAyduP/opQpVapr3vwjoaR+KCUWoI8fBE+CS3J?=
+ =?iso-8859-1?Q?yWt/1CwSByBeoIED9lWC0ludb5iQeLkIWMdTBfwwbnFU322Oqs7PAITZ5z?=
+ =?iso-8859-1?Q?wOcNo/V+9tCQVRVaQ0LAWYcqYbojwvvzvRB9h3CjfuUAmj+8Rl9mhkWIbU?=
+ =?iso-8859-1?Q?PywxTldX8UJ/4Ojs2ImkFLTH9ZHK/E9Lrt2UGrA/jgWWZ1JSI9MKHPNLLG?=
+ =?iso-8859-1?Q?sN1yO1QwWI8IulJ8w9OAFRMoHtUtBqUKpZYTRu0cGQyxQQAyJsI9bhwGFA?=
+ =?iso-8859-1?Q?ozcIo8BKenrB/OfIZZBYBd1dlgGQh2LL2pMzQKsv4uLmp37ql7jsawgAXb?=
+ =?iso-8859-1?Q?k8zkpj8OPUg3IHmL2dcSmlh1oHXVexewVTfF0rAQQWwDWYZBSKY3ZWUUWh?=
+ =?iso-8859-1?Q?nOWnbsqI2lohlmoRXI+FvPMPwhoHseOTtElaH6EiZfQaxw3Mx6AFQ=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,72 +147,34 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209064657.2127-1-lirongqing@baidu.com>
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR84MB3217.NAMPRD84.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 43ce702d-aef2-4a69-8878-08df57e5c2c4
+X-MS-Exchange-CrossTenant-originalarrivaltime: 12 Dec 2026 00:20:43.6631
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYXPR84MB3742
 
-[+cc Henrique, ibm-acpi-devel]
-
-On Wed, Dec 09, 2026 at 02:46:57PM +0800, lirongqing wrote:
-> From: Li RongQing <lirongqing@baidu.com>
-> 
-> The ARM64 host bridge drivers for Cavium PEM, HiSilicon and Annapurna
-> Labs use acpi_get_rc_resources() to find the ACPI device describing the
-> host bridge registers that MCFG does not cover.  It matches by vendor
-> _HID and by _UID == the segment from the host bridge _SEG.
-> 
-> If firmware provides no such device, or one without a matching _UID,
-> acpi_get_devices() completes the walk without a match, returns AE_OK and
-> leaves handle untouched.  acpi_fetch_acpi_dev() then passes the
-> uninitialized handle to acpi_get_data_full(), and it is dereferenced in
-> acpi_ns_validate_handle() while the host bridge is enumerated.
-> 
-> This is an expected failure path, not just a firmware defect: Cavium
-> falls back to computing the PEM resources on old firmware, and the
-> HiSilicon and Annapurna drivers should just fail probe.  With the stale
-> handle all three crash instead.
-> 
-> Initialize handle to NULL so a missing match is rejected by
-> acpi_get_data_full() and cleanly turns into -ENODEV.
-> 
-> Found by inspection; a zero handle is rejected by acpi_get_data_full(),
-> so builds with CONFIG_INIT_STACK_ALL_ZERO never hit this.  With the
-> default CONFIG_INIT_STACK_NONE the slot keeps its old value, and with
-> CONFIG_INIT_STACK_ALL_PATTERN the oops is deterministic on affected
-> machines.
-
-tpacpi_acpi_handle_locate() also passes a pointer to an uninitialized
-handle as the "void **return_value" to acpi_get_devices().  Maybe this
-path never dereferences uninitialized data, but it would take some
-analysis to prove it, so it might be smarter to just initialize it.
-
-Or maybe acpi_get_devices() should initialize the return_value itself,
-but I haven't investigated that to see if it's feasible either.
-
-> Fixes: 169de969c018 ("PCI/ACPI: Provide acpi_get_rc_resources() for ARM64 platform")
-> Signed-off-by: Li RongQing <lirongqing@baidu.com>
-> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
-> ---
-> Diff with v3: Refine the commit message;
-> Diff with v2: Drop the explicit "if (!handle)";
-> Diff with v1: Add the Fixes tag.
-> 
->  drivers/pci/pci-acpi.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/pci-acpi.c b/drivers/pci/pci-acpi.c
-> index 1150f2f..31e2096 100644
-> --- a/drivers/pci/pci-acpi.c
-> +++ b/drivers/pci/pci-acpi.c
-> @@ -82,7 +82,7 @@ int acpi_get_rc_resources(struct device *dev, const char *hid, u16 segment,
->  {
->  	struct acpi_device *adev;
->  	acpi_status status;
-> -	acpi_handle handle;
-> +	acpi_handle handle = NULL;
->  	int ret;
->  
->  	status = acpi_get_devices(hid, acpi_match_rc, &segment, &handle);
-> -- 
-> 2.9.4
-> 
+Hi Sumanesh,=0A=
+=0A=
+I'm trying to understand the ordering guarantees software can rely on when =
+using P2P paths across virtual switches in a PEX89000.=0A=
+=0A=
+Suppose one ingress port receives Memory Writes W1 followed by W2, with the=
+ same Requester ID and Traffic Class, and RO=3D0 and IDO=3D0. Their destina=
+tion egress ports belong to different virtual switches within the same phys=
+ical chip.=0A=
+=0A=
+Is W1-before-W2 forwarding order preserved? If W1 is blocked by backpressur=
+e before reaching its destination egress port, must W2 wait, or may it proc=
+eed to its own egress port?=0A=
+=0A=
+A clarification or a reference to the relevant documentation would be helpf=
+ul.=0A=
+=0A=
+Thanks,=0A=
+Zhiyang Li=
