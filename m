@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797035719;
-	b=INiwRt652ezUE9IJ81bXXatbjIBtoNTxHQ8zEm/6g0lJv1c5XqFNdSIPBiig77WCfWTr
-	 gVwRlBOsnoBfy7BID31kev2zpSEi5jTWLJ3D0tCFXjeRePRLJ+PiXEhxurnk+fVcjvfCe
-	 oP7reaomyyz7hapcw8Lciq7wYn/XD2XcRDi8fTyU8I1oTAdwVJY1sq9LdG7rysDkbrqaH
-	 1RhB6mBlh9DZUoi0/jSLJqS7rwdA4elnlkBEPaMWwXl/7lSdCn+6epnGwmHYDK6t88rca
-	 SjIlGc+r/H9tExN4Nz8QQLfeL2aRbfe1e/Qc6p043RZSLPtPT0BLrTmVypLse9H0I7A==
+	t=1797036159;
+	b=NAATAWXJzZyYFlnLg6Y5h7WLcRoA7AzXVXItJac9LP7bQ4KkKIk0WCwb6UWZvEyN8hsn
+	 7IzVnbUx+o8yclcVlQ/UWxV+sifneUlIe/0HVhFHaAsnMqYeX0nBfBqbbZ90uWGpfRFIu
+	 84NjVjRsT/Rc4F+iPOj1Bkv6rxEH8bCyw4bQQPprk4xzLgf+3eOIywDzbKz6FUP5x6cIE
+	 LgIgF00C/4zzhHDx3l2wd3VKWEROXdPxuQpaoYTAHlDF0dGG0FT5eNhIQ6VZSNO2OYhpn
+	 /qhiUD6tVc2aEWcPJiNG3RMU2yDisSWV+G9giKfe6JIRwZtALuqOsCfe8a/TgWVu2sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797035719;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6ewDkn36+9gX19eXt/9UURrsZ4ACL+92TiINIyZlhec=;
-	b=D0fcuzTCZB4IMToFvqMkwu+Ab3R6shWCxuZ+JvBjXaJK8kMmsOIDkgBmtEBPW6J+lYYX
-	 dQKmuAoLuNb9xsbhn05Tjb4jEegzgubpYRIbbajz5a9bw1BAftZGOzJbtMNaNQOR3BP7Z
-	 AK1JjiAkBrbu20hd2GKo/C1rrZb6HMn5JVGxMIfKpgQo5e7S/9WlTjhz0MtOdZIMrBpOP
-	 hp9nxaHXPTmdEF7wkTJjjjFlFsIB70bcOD4Wnq/4oKQ//uNruZRCEwJ0vosYm5i57rHtt
-	 SoDAP2YSdc6yj9lQyrm57MJKwIbvxDJVG0VhrnvX3dPiI7PrJI5YFeTVFIGFC3rlyDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036159;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aJGaiiFcQmoPGPWkvPO+cu20eWnQ7wzFgtzpvpFJ98A=;
+	b=a9moPfSLCtbhxUL4MUD/kEIWZ1kUIZagmf0x5kd8wjsImQ+dKvSACPVtETDl/Y3lwVa6
+	 e0TnRfVrNKtvLki96m8Q5LZDHFXV89Qmu9CdhlGtHQEYS6KynxqvcS9wX9v8uYWyl1s/S
+	 bZ3PTG/r+Hq945hz3YPSYx/MWy1kcoaIqL5xrmSEzco7bvC6zujqHjrw55RgOrRl85Wgs
+	 VJmanv7DfBYcmNCNQwKaiyMm1d5ttvZ1xTCxEejFisj4V++e03YurcxeWXkXKVc4tEvCv
+	 925zk3BtcnbZYIXIfgBcZpKyOZzZbqo871dQo12cH33n0hRsLXeeelx6I37WiDhYxjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d6nKhA4H;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQkb6L2u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D9A606A31A;
-	Sat, 12 Dec 2026 00:35:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8D9A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97D23606A31A
+	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 00:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d6nKhA4H
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797035715; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=6ewDkn36+9gX19eXt/9UURrsZ4ACL+92TiINIyZlhec=;
-	b=d6nKhA4Hp7r05Am1utiSxJjvR/KmH9RB8+odjhhP/1KZ2mjUJ+hPYnE8/2hNfF+dMfOCElQCadhqJFaucqDYXHajFZy70qbSVaVOfZpXIhUIFWvm6swNABCr9izIGNYey45EWlXGg0BzWXcNflH8mpVu7MzZCfmJbr6+6qhRREE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R861e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XH-jwY-_1797035714;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XH-jwY-_1797035714 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 12 Dec 2026 08:35:15 +0800
-Date: Sat, 12 Dec 2026 08:35:14 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Niklas Cassel <cassel@kernel.org>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] PCI: Skip MPS/MRRS bus walk for PCIE_BUS_TUNE_OFF mode
-Message-ID: <axyWwjkl2LKOZTFS@U-2FWC9VHC-2323.local>
-References: <20261210053419.85778-1-feng.tang@linux.alibaba.com>
- <20261211224352.638659-1-rathodpriyank@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQkb6L2u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298631F01562;
+	Sat, 12 Dec 2026 00:42:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797036159;
+	bh=aJGaiiFcQmoPGPWkvPO+cu20eWnQ7wzFgtzpvpFJ98A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KQkb6L2uqNI0dy93bYcoyNQRLeflaqw3JHc1QmnkcFI2lglxBNHYUPyq32zxR/+s6
+	 1bB5PaFTi8PJ7ydtQNEirHht4XFG1w6soRFwcS+Bju5ssgru4zaD6vob7ecE+c08BN
+	 C97ymPoyQh8vaS6QqKHPe6BZW6HZPOoXTEh5Pl5lOLs+e1GKW8grTfSyy77nCcxTF7
+	 O+0o0ajaDHGPOZNEJ61wWNsjTLJLiAZ5AgXtyO+4HJqROQv9agkVfxLrYF5ZZqydDc
+	 OzVDtqtVdr8wyakVlPWpO/tocV01qkLZNDHiMi1WwkBu/chwDI/WQlSBVi7Ugrgnvx
+	 +4hX50b8sbI+Q==
+Message-ID: <sashiko-outbox-264820@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1] ARM: orion5x: convert to
+ pci_assign_unassigned_bus_resources()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bjorn Helgaas" <helgaas@kernel.org>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261212003227.2324216-1-bhelgaas@google.com>
+References: <14fb7101-30f7-4791-ad26-4d365e66541f@sirena.org.uk>
+ <20261212003227.2324216-1-bhelgaas@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,43 +61,68 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211224352.638659-1-rathodpriyank@google.com>
+Date: Sat, 12 Dec 2026 00:42:38 +0000
 
-On Fri, Dec 11, 2026 at 10:43:52PM +0000, Priyank Rathod wrote:
-> On Thu, 10 Dec 2026 13:34:19 +0800, Feng Tang wrote:
-> > When pcie_bus_config is PCIE_BUS_TUNE_OFF, pcie_bus_configure_settings()
-> > still walks the bus and calls pcie_bus_configure_set() on every device,
-> > but each callback immediately returns 0 without configuring anything.
-> >
-> > As TUNE_OFF doesn't touch MPS at all, and pcie_bus_configure_set() is
-> > only called by pcie_bus_configure_settings(),  make it bail out early
-> > in pcie_bus_configure_settings(), skipping the unnecessary bus walk.
-> >
-> > As commit 07558df913a0 ("PCI:  Configure Root Port MPS after scanning its
-> > hierarchy") handles DEFAULT mode inside pcie_bus_configure_settings()
-> > already, so remove  the check for it too.
-> 
-> Hi Feng,
-> 
-> Skipping the walk for PCIE_BUS_TUNE_OFF looks like a clean improvement.
-> I checked pci/enumeration (and compile-tested drivers/pci/probe.c with
-> W=1 C=2) to confirm pcie_bus_configure_set() has no other callers and
-> pcie_bus_config isn't changed after early_param().
-> 
-> Just a small commit-log cleanup: checkpatch.pl --strict flags an error
-> on the extra space inside ("PCI:  Configure..."), and there are a couple
-> of extra spaces in the paragraph above ("make", "the").  Also, since
-> Bjorn moved the mps branch to pci/enumeration, that commit is now
-> 0fda29334ade ("PCI: Configure Root Port MPS after scanning its hierarchy").
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ARM: orion5x: redundant disjoint bridge sizing in
+  pci_common_init()
+--
 
-Good catch! Will change.
+commit b3a028c4a1dfd485b6bdcc5124a41ef6448ae5a1
+Author: Bjorn Helgaas <helgaas@kernel.org>
 
-> With the commit description tidied up, feel free to add:
-> 
-> Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
- 
-Thank you for the review and detailed explaination!
+ARM: orion5x: convert to pci_assign_unassigned_bus_resources()
 
-- Feng
+This commit replaces pci_bus_assign_resources() with
+pci_assign_unassigned_bus_resources() in Orion5x's pci_common_init() and
+updates the comment above it.
+
+> diff --git a/arch/arm/mach-orion5x/pci.c b/arch/arm/mach-orion5x/pci.c
+> index 2da278b94661f..ab5bdba58f7ba 100644
+> --- a/arch/arm/mach-orion5x/pci.c
+> +++ b/arch/arm/mach-orion5x/pci.c
+> @@ -1005,7 +1005,7 @@ void pci_common_init(struct hw_pci *hw)
+>  		/*
+>  		 * We insert PCI resources into the iomem_resource and
+>  		 * ioport_resource trees in either pci_bus_claim_resources()
+> -		 * or pci_bus_assign_resources().
+> +		 * or pci_assign_unassigned_bus_resources().
+>  		 */
+>  		if (pci_has_flag(PCI_PROBE_ONLY)) {
+>  			pci_bus_claim_resources(bus);
+> @@ -1013,7 +1013,7 @@ void pci_common_init(struct hw_pci *hw)
+>  			struct pci_bus *child;
+> =20
+>  			pci_bus_size_bridges(bus);
+> -			pci_bus_assign_resources(bus);
+> +			pci_assign_unassigned_bus_resources(bus);
+
+[Severity: Medium]
+Should pci_bus_size_bridges() and pci_assign_unassigned_bus_resources() both
+be replaced with pci_bus_size_and_assign_resources(bus)?
+
+Keeping pci_bus_size_bridges(bus) here still drops pci_res_setup_lock(bus)
+and pci_bus_sem between the two calls and runs __pci_bus_size_bridges() twi=
+ce
+on subordinate bridges: first with realloc_head =3D=3D NULL, then with &add=
+_list
+via pci_assign_unassigned_slot_resources().
+
+On the second pass, pbus_size_io() reads the first pass's window size from
+resource_size(b_res) as old_size, locking it into mandatory size0 and adding
+children_add_size on top.  For a PCI-to-PCI bridge hosting a CardBus bridge,
+that doubles a 4K I/O window to 8K out of Orion5x's 64K root I/O aperture.
+
+Dropping pci_bus_size_bridges(bus) alone would skip sizing direct CardBus
+bridges on bus (used with orion5x_pci_cardbus_mode), since
+pci_assign_unassigned_slot_resources() only sizes dev->subordinate.
+
+Commit c72fca32f8d1 ("PCI: Add pci_bus_size_and_assign_resources()") added
+pci_bus_size_and_assign_resources(bus) for this exact pattern to run a sing=
+le
+locked sizing and assignment pass.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212003227.2324=
+216-1-bhelgaas@google.com?part=3D1
