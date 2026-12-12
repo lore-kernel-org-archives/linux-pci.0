@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797042584;
-	b=SruMA9NHg9sNSnlbJm4HCR2Ppjk/kEoVOkcCP4H1LE5FpJmAmh9DH+UQ7sKDQQb01lHm
-	 CEtE0oPwJmWZjMpMIX9bl5CuPrk6q5SeP5ScOFeVYW+0Yro50Zkpv24sJD9C7/qkykfWD
-	 18RZTpWSRqbCcjkBZ76LZ+E1IdH9qyVbEX5fdMAUDGYZa+G9m4wgEM+MxRaq0Y5Vwb/6D
-	 2Aj2X+/1qywtmfUthkNIv/0/ZWigiXLY/deuVyGGbQAz5YvZk13x2jHJOccjZc2iEk9Iv
-	 TBFpbD+rbc9vRrCHTmvPeg190D7QAtTcLY8DebWSnNUZXVR95lFtQb2KQ3XqEQGppEQ==
+	t=1797048486;
+	b=YgKGx47NjHrYtteX+5oGUXTpclL8Qr/NXjM/A6XEMtgBZb0Az4tfjqFuEunD392M//Un
+	 Z8CIvVpC2GlGw9RcVD6uMik08nnmH8Fxl7aIrMJHWGcIlNTwzZsb1IKmeCTKVS874/evm
+	 FeZrq98h5oQFCq92gOkWtWApxD7P/oJ8auB1L0kTV8EbEkF6xOHRyX10VnZ+zJ1kcQysc
+	 C53wpNiQx7/aMQGFnZWMZjmel6liBUnAG9rOlMkAwjl0DYH6AbB/dezGHU02OB8XjGs9R
+	 Z3IOoy6iWpKmTQ0YFtZ2kK5QUhwCM8727wgJ0IosaSTvJNdg5OtZyKBL2mMdaO/mOmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797042584;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=sYngKzMfCYG7jR+bYjAExyE1U2GgIXmnUa6CTN0dcV8=;
-	b=VaODL0lDep9t+aZfJ0VGa9RFfaQL+V2GdMc/yXH2T0C+ERENzRZNT8mnfFoSN01eXiKt
-	 aQJBUOrzCowMO4Zj+vZ5CWDVVZE21IIAMafrtNKcnDQ3unC3qZzZ5u03K9q8txaiO/LSO
-	 dvMXk8UQGMHvMWNtg4BAe9RQR292HPJMLCTQMEwBpa6c5qL9IEQoR/P6QIrumLaFGEMLI
-	 H6QL4GqI9tColL5j3csTVpIIbBPKAkFL+V1EX6r1l/mIn0nq3rdJaIV6Z6ZLMTA9y+TqK
-	 SpocahxEuzpGTsPb9RfZd4xmIDegqI33J3QKM6vRysyVv/OtRHKgZMUSeIz1BkaIEbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048486;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GOjZ3UXg2TvpcTzLEXaWs4XqXoWX2Pz9tQ9OBAWR5So=;
+	b=aGKF5seRgSfTQJ6Cc12K0vbnzSXdon3s6fOya31/8hoXMRXZmbqZenrPUGh1e79L/Kbj
+	 Zl7kiG0qQ654Cr+tNtXN4KMrAgUqEGB96PyWHAf2sQTLGPRVhbMPymAUSYNbm6rkFwqEX
+	 2I6AWWHhJXdxSSMeCFaOy3pYtgmgkohmsj8bXLf3d57fECgfiTp+WRvVebCBBdN+p6dXi
+	 KVyrPEH8QYjoduUORoYpySZS+sMrjs5O2gHpBGlDBhANvHekzYu3lN8LZ+KV+wyJjGXT+
+	 KNnmCY9Jmyzgrwd0Prry4gj4RILlEmCT62Rov7Cal72FGXU9Lnl1EldS3EiDYCB1Qdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEQyu1et;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BwkpGDFw;
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EE1606A31A
-	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 02:29:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2407606A31A;
+	Sat, 12 Dec 2026 04:08:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2407606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEQyu1et
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8582A1F00936;
-	Sat, 12 Dec 2026 02:29:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797042584;
-	bh=sYngKzMfCYG7jR+bYjAExyE1U2GgIXmnUa6CTN0dcV8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UEQyu1et49vs0KyPQujEd2wghK9rEVa0UAbFCjJzRljMdnLxSidRe8cDoERiT4f92
-	 cibGIauPwoJBiH1mXpYElid3OlcjZUfaQxkUSpPdRkBGnR+zXKkv6VvlamTsRqYQEb
-	 t9pIE9qxAUk3/vQAeo1RaV+ZfpbhpPtLl2yjZr7md1ccNhuprzaptd6ECossdAWm5z
-	 eVbCOXVvxpZuPIJ799RB28mm56doCYnWmRS7kWcE8n6x8UfWDqiZxTQWLQdF2CMe0T
-	 58m3qJTujhAMyCeQkwARSInPUKgDCjA8blRe7nFHGSRukv1Pbh+W7DrCUQF6gmBN47
-	 tECe52jWJREBA==
-Date: Sat, 12 Dec 2026 07:59:28 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Christian Bruel <christian.bruel@foss.st.com>
-Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
-	bhelgaas@google.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
-	linux-pci@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, fabrice.gasnier@foss.st.com
-Subject: Re: [PATCH] PCI: stm32: Skip polling L2 acks
-Message-ID: <axywUT07pWd8KyTF@debian>
-References: <20261208165239.962501-1-christian.bruel@foss.st.com>
- <axrT4G2ffQl1v-lW@debian>
- <29424300-1c48-4abb-91e1-795730cac93d@foss.st.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BwkpGDFw
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797048476; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=GOjZ3UXg2TvpcTzLEXaWs4XqXoWX2Pz9tQ9OBAWR5So=;
+	b=BwkpGDFwRonXsLfzsmclrbjEnonm+rczGKTfh0hyI8G9kNZ9TkvOpX3N/32uyJ0ysi+A23AtYsa1F0MKjsEJItGsatn7XdLHAKKpRYHTQK7Ul66tQmm0m/cMKobCCH48IxRWARF4tcXlAI1tAE7PDApmqY3V5tvsSGem+vur+Q0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R941e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XH.DQ-N_1797048474;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XH.DQ-N_1797048474 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 12 Dec 2026 12:07:55 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Priyank Rathod <rathodpriyank@google.com>
+Cc: Niklas Cassel <cassel@kernel.org>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Feng Tang <feng.tang@linux.alibaba.com>
+Subject: [PATCH v2] PCI: Skip MPS/MRRS bus walk for PCIE_BUS_TUNE_OFF mode
+Date: Sat, 12 Dec 2026 12:07:54 +0800
+Message-Id: <20261212040754.54389-1-feng.tang@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,64 +62,62 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <29424300-1c48-4abb-91e1-795730cac93d@foss.st.com>
 
-On Fri, Dec 11, 2026 at 03:26:44PM +0100, Christian Bruel wrote:
-> 
-> 
-> On 12/10/26 17:38, Manivannan Sadhasivam wrote:
-> > On Tue, Dec 08, 2026 at 05:52:39PM +0100, Christian Bruel wrote:
-> > > STM32 PCIe does not support L2/L3 Ready, so the poll is not
-> > > meaningful here. Thus set skip_l23_ready to skip polling the L2/L3 Acks.
-> > > 
-> > 
-> > I applied this patch, but realised very late that the commit message is
-> > misleading or incomplete.
-> > 
-> > What do you mean by 'STM32 PCIe not supporting L2/L3 Ready'? Controller
-> > initiates the L2/L3 state transition by broadcasting PME_Turn_Off TLP to all the
-> > downstream device and the device responds back with PME_To_Ack and then
-> > PM_Enter_L23 DLLP indicating the entry into L2/L3 Ready state.
-> > 
-> > So the statement, 'STM32 PCIe not supporting L2/L3 Ready' is quite misleading as
-> > it is the property of the device, not controller.
-> 
-> You are right. What actually fails is the LTSSM status read through DBI
-> after the PME_Turn_Off broadcast. Their is a timeout occurring during the
-> DEBUG0 read, before checking for the L2_IDLE or DETECT.
-> 
-> The STM32 does not support L2. Sending PME_Turn_Off seems put the controller
-> into an internal idle state but without transitioning to L2_Ready
-> 
-> > 
-> > > Similar issue was addressed on imx6 platform:
-> > > https://patch.msgid.link/20260114083300.3689672-2-hongxing.zhu@nxp.com
-> > > 
-> > 
-> > On i.MX6, controller doesn't support querying the link status post PME_Turn_Off
-> > broadcast and hence this flag is set to skip it. Is STM32 also has that
-> > limitation?
-> 
-> Yes, the LTSSM DBI read becomes inaccessible after PME_Turn_Off is sent
-> 
-> A better commit message could be:
-> 
-> "
-> The LTSSM state cannot be accessed on STM32 PCIe after PME_Turn_Off has been
-> sent. Set skip_l23_wait to bypass the LTSSM state read, similar to what is
-> done on i.MX6.
-> "
-> 
-> What would be the preferred way to fix it? Should I resend the patch with an
-> updated commit log, or would you prefer to amend it locally?
-> 
+When pcie_bus_config is PCIE_BUS_TUNE_OFF, pcie_bus_configure_settings()
+still walks the bus and calls pcie_bus_configure_set() on every device,
+but each callback immediately returns 0 without configuring anything.
 
-I've ammended the commit message, thanks!
+As TUNE_OFF doesn't touch MPS at all, and pcie_bus_configure_set() is
+only called by pcie_bus_configure_settings(), make it bail out early
+in pcie_bus_configure_settings(), skipping the unnecessary bus walk.
 
-- Mani
+As commit 07558df913a0 ("PCI: Configure Root Port MPS after scanning its
+hierarchy") handles DEFAULT mode inside pcie_bus_configure_settings()
+already, remove the check for it too.
 
+No functional change.
+
+Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Changelog:
+
+  since v1:
+  * fix format issue in commit log (Priyank Rothod)
+  * add Reviewed-by tag from Priyank
+  * rebase against pci/enumeration branch
+
+ drivers/pci/probe.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 9c55a0ed904d..02e7880e2f20 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -3116,10 +3116,6 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
+ 	if (!pci_is_pcie(dev))
+ 		return 0;
+ 
+-	if (pcie_bus_config == PCIE_BUS_TUNE_OFF ||
+-	    pcie_bus_config == PCIE_BUS_DEFAULT)
+-		return 0;
+-
+ 	mps = 128 << *(u8 *)data;
+ 	orig_mps = pcie_get_mps(dev);
+ 
+@@ -3262,6 +3258,9 @@ void pcie_bus_configure_settings(struct pci_bus *bus)
+ 		return;
+ 	}
+ 
++	if (pcie_bus_config == PCIE_BUS_TUNE_OFF)
++		return;
++
+ 	/*
+ 	 * FIXME - Peer to peer DMA is possible, though the endpoint would need
+ 	 * to be aware of the MPS of the destination.  To work around this,
+
+base-commit: e5574b95c6b28914064450e95aff7922ca7920d4
 -- 
-மணிவண்ணன் சதாசிவம்
+2.43.5
+
