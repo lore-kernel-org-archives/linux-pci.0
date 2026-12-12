@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033918;
-	b=HOyRNB8X7widETrQkeE5nMIYGsepDujyctOOrPLtlDooPm2T7mEpLmcZjK9HBYJL2KdZ
-	 DwErR+I3SHiUMLvC0kjPpYhgrxpbrpiHlKeiqgJKa23+LFgYkVYdd7zUevfvaKu/TV8/H
-	 8IdfPtufU/VZQEFyIv2mvRxYVSFZJzCXxIJf97kynnOtcegMPRU7zdXNIDMRiHcPA4J/i
-	 6OhBF0EPc0aX4TDgzBLUanZCRz9gbVM3oxLsQBbJfurgawO5HXHl2CqsOksW03mRPxhvd
-	 kClI1m5n5rasmqClsnQJ0ucxzktqZ/jAL1eW7rzVeCym8XTDAgKWa7pWlDbZgeperiw==
+	t=1797034109;
+	b=cg0QIQ1r3hLVHagbHP6hiV1JC3OuqbyrzeCcDqCBVdUZ1amkNzC4Q4bA12U1hnKE02gt
+	 05NPDVh6jKciNcqlVE/DrJlPQyBOB/8P4evPb/1PgEnj0dlodcsU6vBM4S7UfxLVYP96i
+	 R7CplogiPWYrsEcKgyg5Vz5hqs1+OXFtLs8e3UstUlb3BbmrREPruV3QAdAPhMSNXAlpJ
+	 Qsrw7EnOGbU1uGiz8JbWSDvD4cLYiXoIweWsizsMn5pVQiTdSjhNiAF7j0DfNp3BFNtsO
+	 kWZDVHwSKIAB/Sn5GIatGc8MerfXdOCkb8urY2lKb+3TW4jHeP2CHyp4m+fLcGBFO+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033918;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=AnPC87H4Y37jif7/iK41GHaapKZvORRy/eGXELHibys=;
-	b=4Hy/6N21IJXltAr0sGuluy4m80C2xYG3b1wXN4HUrfq3RiR8c86yPz5wCGaL7vgj9CFD
-	 3mf87xr0mhLwd1GQmfVm77864yBUrvs/ukMFQeyLuBUVSCSkQJ8/2py5St54ZcMxoUvAs
-	 3zcBS6fCr2+CHBM0EwpSkAWg+1JVBYdQ3DNp3EbcaVTQfcvRNBzYjWnSaAEZRfmXwDpDG
-	 7xOxacaydqbTDH/FpEPa/SGC5E2WUZe8fGfE2eopmkrpJFkTetl4LNHOG1zoSLmpLz/yC
-	 2NfnLgzMEJ7/8O53y54eNsBhdUR2WTGuVBmL7aY2DNdOk7FT/yoBMjXXYceje25QMqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034109;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=4vlar+lhtAWJZdVm6MvRgA8XHL8Wi3s7fMbTBlvYkTU=;
+	b=NFHTqbWsxeOEsfb9mLVu9oHxLMz240AxVTIAMvYnpnaaMhTztMh3QVwFxH0kZ76Mr/Jg
+	 rPPGXaG9/TsiNbi9I/CU0iitX9C7y8YwO+MyoCSQxTr7V+l02yOKpgbsPIffjHx6Myfse
+	 81OG6vXKyAs9IQ53MSbNPQ5ZE/X5PEEFj+4fNjta0c+lJCyYaH2puLXVYVIzGausjgE13
+	 0rN5iBIoB+4ebxrZW3u8DFzw9hqlePAdVwe8Hc6lOHOBleD6yjgHjUxDEAxzX0TMLndy7
+	 iNWksZiXjol7DmSqv2TeP8/cvGrkUuPnlI2Bde88dGNZy410/mfJpKL0pDx6h43xnuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Abvb11x7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sjyCxIrQ;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A336606A31A
-	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 00:05:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDDF606A31A;
+	Sat, 12 Dec 2026 00:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FDDF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Abvb11x7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851A61F00936;
-	Sat, 12 Dec 2026 00:05:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797033917;
-	bh=AnPC87H4Y37jif7/iK41GHaapKZvORRy/eGXELHibys=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Abvb11x7/t9ATq9ul8ZQ6PNyO45qOxgojz14fHwmkizWGsmeHduvmSDDSciW7FBqT
-	 VhK+iSW+9MMPESchHXDlwu7P56U3eP9ku6c8KZiF5vfTgkjH4400ZsCoszh/IRgUWB
-	 Nz4ZCXz4hSf3Jtlsdu+WNJThTUqeOjVm9ykEHRgklF5O+dheL+GKRrTIG8I+XDxiie
-	 5wVkhyD1H/4DDTHwb5LUdCztZKQU8jQaDhxVYIT/3hb0yDvlkeOfgLF+yjh9Y0ulCK
-	 XxfAJd1SD4oKPihiItQdkJdcIQgwkKnvzUl47Nv+1fSG1vG4nKtuhKgkt1rkg8LhJv
-	 p4Ehh11qQdtCA==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id D908837223F6; Sat, 12 Dec 2026 00:05:11 +0000 (GMT)
-Date: Sat, 12 Dec 2026 00:05:11 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Arnd Bergmann <arnd@arndb.de>, Imre Kaloz <kaloz@kernel.org>,
-	Florian Fainelli <f.fainelli@gmail.com>, linux-pci@vger.kernel.org
-Subject: Re: silent linux-next pci_bus_assign_resources() merge conflict
-Message-ID: <14fb7101-30f7-4791-ad26-4d365e66541f@sirena.org.uk>
-References: <20261211212713.kErTrPVT-lkp@intel.com>
- <20261211235038.GA2137682@bhelgaas>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sjyCxIrQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=4vlar+lhtAWJZdVm6MvRgA8XHL8Wi3s7fMbTBlvYkTU=; b=sjyCxIrQPwPvMm+FScKBXowHEm
+	ldRXmi/qVA8WIXOq5kU0ymR4eLEKCubH/pFumOO6LTq5VdAS3HWrJua7gfOaYzfny9bCH51OXOYne
+	WT2rM6OV6Q3n/NDq1L/5cZoEzjek+3Ej9YODWHzlGh5Z50UunZAvm3yMMveQUfCJjCXI=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xcAf3-004hPq-EK; Sat, 12 Dec 2026 01:08:25 +0100
+Date: Sat, 12 Dec 2026 01:08:25 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Alice Mikityanska <alice.kernel@fastmail.im>, bpf@vger.kernel.org,
+	Tariq Toukan <tariqt@nvidia.com>, Gal Pressman <gal@nvidia.com>,
+	dtatulea@nvidia.com, noren@nvidia.com, netdev@vger.kernel.org,
+	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
+	torvalds@linux-foundation.org, gregkh@linuxfoundation.org,
+	Jakub Kicinski <kuba@kernel.org>, bhelgaas@google.com,
+	robin.murphy@arm.com, Saeed Mahameed <saeedm@nvidia.com>,
+	leonro@nvidia.com, Mark Bloch <mbloch@nvidia.com>
+Subject: Re: [PATCH bpf-next 11/12] net: bpf_nic: mlx5: Add the queues
+Message-ID: <36dd9228-a594-4f16-b5a3-486e84bcedfb@lunn.ch>
+References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com>
+ <20261207205900.4033348-12-alexei.starovoitov@gmail.com>
+ <79f32e58-fcd2-4374-bda0-57f0df14c261@app.fastmail.com>
+ <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,61 +70,39 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="/ZbbqFUtuKDGynHX"
-Content-Disposition: inline
-In-Reply-To: <20261211235038.GA2137682@bhelgaas>
-X-Cookie: snafu = Situation Normal All F%$*ed up
-
-
---/ZbbqFUtuKDGynHX
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <DNFV7JXCPQX2.IE0R6Y7R9XJ8@gmail.com>
 
-On Fri, Dec 11, 2026 at 05:50:38PM -0600, Bjorn Helgaas wrote:
-> On Fri, Dec 11, 2026 at 09:36:17PM +0100, kernel test robot wrote:
-> [see https://lore.kernel.org/all/20261211212713.kErTrPVT-lkp@intel.com]
+On Wed, Dec 09, 2026 at 03:00:39AM +0000, Alexei Starovoitov wrote:
+> On Tue, Dec 08, 2026 at 03:10 AM Alice Mikityanska <alice.kernel@fastmail.im> wrote:
+> > I see that the error handling in this implementation is different from
+> > the mainline driver: instead of tearing down partially open resources
+> > and reverting the "open channels transaction" to the previous set of
+> > channels, this driver just bails out (and then the BPF-NIC
+> > infrastructure resets the NIC?). That's an interesting idea, so...
+> 
+> I made it minimal, so the patch series are readable.
+> It can be anything.
+> 
+> > Ccing more Mellanox folks to open a discussion of pros and cons of each
+> > approach (maybe the simpler one is worth adopting in the classic driver
+> > to reduce the bug surface? maybe the simpler one becomes not viable when
+> > there are more features in the BPF driver?).
+> 
+> networking folks for long time has this philosophy that
+> change that fails to apply should cleanly restore the state and keep
+> things working. I recall few debates from the past where some
+> people argued strongly that it's impossible or very hard to do
 
-> >      820 |         pci_bus_assign_resources(ppb->subordinate);
-> >          |         ^~~~~~~~~~~~~~~~~~~~~~~~
-> >          |         pci_bus_claim_resources
+If it is hard to do, why do most new drivers actually do it correctly?
 
-> This is a silent conflict with the PCI tree that affects both mips and
-> arm.
+What we ask for, is that if you need to allocate new data structures
+in order to change the size of the rings, number of rings etc, is that
+you allocate the new ones first, and only if you success, do you free
+the old ones. That allows you to abort on allocation failure to a
+working system.
 
-> The PCI tree, which linux-next got via [1], removes
-> pci_bus_assign_resources() after converting all the current callers to
-> use pci_assign_unassigned_bus_resources() instead.
+I don't see why a BPF NIC should be any different.
 
-> But mips added a new pci_bus_assign_resources() use in
-> arch/mips/pci/pci-xtalk-bridge.c via [2].
-
-> And arm added a new pci_bus_assign_resources() use in
-> arch/arm/mach-orion5x/pci.c via [3].
-
-> pci_assign_unassigned_bus_resources() already exists upstream:
-> https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/pci/setup-bus.c?id=v7.3#n2481,
-> and I *think* it should be safe to amend all callers like this:
-
->   -       pci_bus_assign_resources(bus);
->   +       pci_assign_unassigned_bus_resources(bus);
-
-> If that's not feasible, we can keep pci_bus_assign_resources() around
-> for this cycle and deal with it later.  Opinions?
-
-If you send me a patch I can carry it, Sasha sent me at least one of
-those which I coincidentally picked up today (the MIPS one).  It needs
-to also get to Linus though.
-
---/ZbbqFUtuKDGynHX
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCaxyPtAAKCRAv73Ows9A4
-iah3AQDI2/L/zkLgBNFuaTYKeD4QclsbZbdFI3cIYREBItz2VQD7Bo3sU1OPM2Pr
-jb+pb52D3yB+J85qsnH713Ovwl+tDAk=
-=/jkc
------END PGP SIGNATURE-----
-
---/ZbbqFUtuKDGynHX--
+	Andrew
