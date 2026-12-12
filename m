@@ -1,106 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797106711;
-	b=YcGVjjxAKLN2VI1WDk1ewfh1LltQcDI/5b9T0EBl42Btha/8Hm6lyexF5jQ2BavtTvJu
-	 9k1FdQxD9BCSCIN7QC2Fv8fOYhdecUoIEd0Xts4sw1qxxqcXanu5w33Fk2wyx5QW4VFfq
-	 ZdKFiPtr7NkgsJkA19F5gsm65hbrJfhCaEtkogUA7L45IplUtCDqd4DLrXKIWZ3wh+BB+
-	 IWtt/kMzD6uBUM5dU7hDqrKq/WNtSNa5Ch1qNewjgfB6bxCs6f8PaSwD9+GQPBfIJx8KI
-	 aDhaFwdWywqL31mXGFsm5x5vQBjjAVpgm4HF00h6FKtZE/2EEKXdVi+u4yMFaviWBvQ==
+	t=1797107148;
+	b=qSWOn/ikL783LVgHn18E5KZhdvdPe0advp8SJYTJSDpKXskaBduKyScq2CrJK4ozVdWD
+	 uXR5fuk40ku/xHGK+HoIk5keASwleV7kqsVdHN5nxBmQ0o6Mp7GrN2UM6YaQxQZ2Amrn2
+	 KNGnXTeCOdeUBiNKEb3+a3ze+xeJPfUVjikv4qIGn47SQUerHLKr8Cuf5U1p8I414Rzu2
+	 krrOthMKHE5N4aIR4irXplI45ASEsbaCKLssUoZbxzl89lB5xnVlMQzmL4ojIuNGcGIlL
+	 36T1xHM/OjSD9M6jyoQ7HYDVSi+PdTWpWm+MAi4JTvOofcWt+cWeDSXb8xjiqzAItJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797106711;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
-	 X-Spam-Level:X-Spam-Score;
-	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
-	b=tCVppQ5GynZRCrG4myvEDh1azRYvFMk0Zo07O3YXW66ZKxoMaGEnAXLkItsyY/NVYY9t
-	 LKMro9maaXA5c249O/QihrYn4Qt3zRNTcQ6kHDte14ikxYhtlBuM74T/jmwlfgzvOMPCW
-	 1AXQZnxNV0C9BSmKYdfrFU5hJZ8lSgkDBYJN7DLPVn+coVozkKHnE6iC+HfK9+jAwqUs0
-	 6PcIxGOw7FnBq/HAq62+x1gzAirZK80OXhaRNstEJ1rWRiG0Ng8aikfsb9WpwCPOZG7kp
-	 0gx2cvE9j82ZGrY2ROgT1Jaddy8rVea1qggd3Z3baLeCGJtdIpYlbNFNUeB6zwAaDqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797107148;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JgTmjUHZyZB0E5ckOrmYV33athpSFvr9xQAxYT1MmhU=;
+	b=PY+yKGjg3Vb6b2P9SKSB0KlBj3DPMqco++rfvOB1e5FUhfJJyP4Q/6DoPo+yX8a/NxL9
+	 4ACWwCAs2Knrb1F06t9CT+Hzu07roqky3mseWfy2aSDzHeOUYkQ5hxXT1JgYFDH7vld7t
+	 Ybhy178LhW5oHN5tXmwyAKjB9FW6kiVCH8eTVTl/uIe68SSTNxOuyfbaEbcLvS5cvTPTm
+	 CCN+TefqMpXBmRBZea5JFBssPRZPNiAD9UqIhjYllWVbxKhtBvkRj9ltuHZmjWwKI9F7s
+	 hDZSQClMX2F61LlJf/VDmInFPbQ/N5MiEIUnY6joif3+dmb67ridOM6mf9XpuwxobFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="hs3Q+/KE";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q6LnxV6V;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="hs3Q+/KE";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q6LnxV6V;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLgumv0C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2215F606A31A;
-	Sat, 12 Dec 2026 20:18:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2215F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9435F606A31A
+	for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 20:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hs3Q+/KE;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q6LnxV6V;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hs3Q+/KE;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q6LnxV6V
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 01FDA224E1;
-	Sat, 12 Dec 2026 20:18:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797106703; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
-	b=hs3Q+/KE0bEWI/YpR62pLy6eNTTVC2EUhlqvctaw0Iag9NJe3WauPbBeajwanoONcXRmKr
-	kJTGQzvb07jXSAYiLi+PT2Xuvd9luEwWHLVff9xVY+W/lac2qhhKupHw5xHei6DGUtF/Qk
-	Q1jo5QHPz65wbMVGpcB3DYHuKmf71i4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797106703;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
-	b=q6LnxV6Vt2TlMpqYmGoBG+ma0cFUxS2/hiOAwixyqevaooCmQVv8hbPXil88D4OEbjTZ4h
-	F8D+RorYGc57uoAQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="hs3Q+/KE";
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=q6LnxV6V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797106703; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
-	b=hs3Q+/KE0bEWI/YpR62pLy6eNTTVC2EUhlqvctaw0Iag9NJe3WauPbBeajwanoONcXRmKr
-	kJTGQzvb07jXSAYiLi+PT2Xuvd9luEwWHLVff9xVY+W/lac2qhhKupHw5xHei6DGUtF/Qk
-	Q1jo5QHPz65wbMVGpcB3DYHuKmf71i4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797106703;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=k4xKdZVYw/GwA5joYbBB0sb8xOSzsfzMfMptcOMbBWA=;
-	b=q6LnxV6Vt2TlMpqYmGoBG+ma0cFUxS2/hiOAwixyqevaooCmQVv8hbPXil88D4OEbjTZ4h
-	F8D+RorYGc57uoAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 98321134B1;
-	Sat, 12 Dec 2026 20:18:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id fTspHQ6sHWssIQAAD6G6ig
-	(envelope-from <tzimmermann@suse.de>); Sat, 12 Dec 2026 20:18:22 +0000
-From: Thomas Zimmermann <tzimmermann@suse.de>
-To: deller@gmx.de,
-	javierm@redhat.com,
-	bhelgaas@google.com,
-	gregkh@linuxfoundation.org
-Cc: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-pci@vger.kernel.org,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Subject: [PATCH] vgacon, PCI/VGA: Remove vgacon with dedicated helper function
-Date: Sat, 12 Dec 2026 21:17:13 +0100
-Message-ID: <20261212201817.35330-1-tzimmermann@suse.de>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLgumv0C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449F41F00936;
+	Sat, 12 Dec 2026 20:25:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797107148;
+	bh=JgTmjUHZyZB0E5ckOrmYV33athpSFvr9xQAxYT1MmhU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SLgumv0CZ7wjWv9HI0+cEtlO7VyGZ/hF71INIMYCO7W60nQgbMYpiWnCyburZ+17h
+	 szhnKFRhCCVE98H2y008q3LIZLx1fG4T6Pvxn749k0r1/9agKN1UqV/MOHOvI1GhOm
+	 MrsVt5vCmed0YtaYOrLJaq23FzgIuYtBrZskQMRupEHf7TQwOmKGox60c1GIkwFFSB
+	 FyIOoVcsROdJGhF3WI8InEZ16Msq5Dw+v995q/8veroe7BIZBNtp6FjZ4l8ZYSlUp2
+	 3aQpfhaqxLG4H5Hmpr4L0cwBr4RkSewBMPnKysFQxd9H/AyBUTdVRhtK9t5Po+n5e2
+	 W555Il2aDDSHA==
+Message-ID: <sashiko-outbox-265987@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] vgacon, PCI/VGA: Remove vgacon with dedicated helper
+ function
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Thomas Zimmermann" <tzimmermann@suse.de>
+Cc: dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261212201817.35330-1-tzimmermann@suse.de>
+References: <20261212201817.35330-1-tzimmermann@suse.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -110,286 +60,42 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 01FDA224E1
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[gmx.de,redhat.com,google.com,linuxfoundation.org];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmx.de]
-X-Spam-Level: 
-X-Spam-Score: -12.01
+Date: Sat, 12 Dec 2026 20:25:47 +0000
 
-Add vgacon_remove() to vgacon. The new helper unbinds vgacon from all
-virtual consoles. Remove identical functionality in vga_remove_vgacon()
-from vgaarb. Managing the VGA console is unrelated to VGA arbitration.
-Adapt vga_remove_vgacon()'s only caller in aperture helpers to the new
-interface.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI/VGA: unused linux/vt.h include left in vgaarb.c
+--
 
-Keep the removal logic as before: if dummycon is available, rebind the
-console to dummycon. Without dummycon, fail the removal. If vgacon has
-been disabled, do nothing and return success.
+commit 3f7d65233f23b04c8faa5230b13ecb6032e272a6
+Author: Thomas Zimmermann <tzimmermann@suse.de>
 
-The old code used to test if the given PCI device is the legacy VGA
-device. Now perform this test in the aperture helpers before removing
-any VGA drivers.
+vgacon, PCI/VGA: Remove vgacon with dedicated helper function
 
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
----
- drivers/pci/vgaarb.c           | 47 ----------------------------------
- drivers/video/aperture.c       | 27 +++++++++----------
- drivers/video/console/vgacon.c | 35 +++++++++++++++++++++++++
- include/linux/console.h        |  6 +++++
- include/linux/vgaarb.h         |  5 ----
- 5 files changed, 55 insertions(+), 65 deletions(-)
+This commit adds vgacon_remove() to vgacon, removes the equivalent
+vga_remove_vgacon() from vgaarb, and updates the aperture helpers to call
+vgacon_remove() after checking whether the PCI device is the default VGA
+device.
 
-diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
-index 3e58b2c05c85..73243f2d0915 100644
---- a/drivers/pci/vgaarb.c
-+++ b/drivers/pci/vgaarb.c
-@@ -28,7 +28,6 @@
- #include <linux/slab.h>
- #include <linux/sysfb.h>
- #include <linux/vt.h>
--#include <linux/console.h>
- #include <linux/acpi.h>
- #include <linux/uaccess.h>
- #include <linux/vgaarb.h>
-@@ -145,52 +144,6 @@ void vga_set_default_device(struct pci_dev *pdev)
- 	vga_default = pci_dev_get(pdev);
- }
- 
--/**
-- * vga_remove_vgacon - deactivate VGA console
-- *
-- * Unbind and unregister vgacon in case pdev is the default VGA device.
-- * Can be called by GPU drivers on initialization to make sure VGA register
-- * access done by vgacon will not disturb the device.
-- *
-- * @pdev: PCI device.
-- */
--#if !defined(CONFIG_VGA_CONSOLE)
--int vga_remove_vgacon(struct pci_dev *pdev)
--{
--	return 0;
--}
--#elif !defined(CONFIG_DUMMY_CONSOLE)
--int vga_remove_vgacon(struct pci_dev *pdev)
--{
--	return -ENODEV;
--}
--#else
--int vga_remove_vgacon(struct pci_dev *pdev)
--{
--	int ret = 0;
--
--	if (pdev != vga_default)
--		return 0;
--	vgaarb_info(&pdev->dev, "deactivate vga console\n");
--
--	console_lock();
--	if (con_is_bound(&vga_con))
--		ret = do_take_over_console(&dummy_con, 0,
--					   MAX_NR_CONSOLES - 1, 1);
--	if (ret == 0) {
--		ret = do_unregister_con_driver(&vga_con);
--
--		/* Ignore "already unregistered". */
--		if (ret == -ENODEV)
--			ret = 0;
--	}
--	console_unlock();
--
--	return ret;
--}
--#endif
--EXPORT_SYMBOL(vga_remove_vgacon);
--
- /*
-  * If we don't ever use VGA arbitration, we should avoid turning off
-  * anything anywhere due to old X servers getting confused about the boot
-diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
-index 4530e22ed7f0..b3b35af2de99 100644
---- a/drivers/video/aperture.c
-+++ b/drivers/video/aperture.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: MIT
- 
- #include <linux/aperture.h>
-+#include <linux/console.h>
- #include <linux/device.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
-@@ -309,7 +310,8 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
-  * framebuffer or a console. This is useful if you have a VGA-compatible
-  * PCI graphics device with framebuffers in non-BAR locations. Drivers
-  * should acquire ownership of those memory areas and afterwards call
-- * this helper to release remaining VGA devices.
-+ * this helper to release remaining VGA devices. If @pdev is NULL, the
-+ * helper releases the VGA resources unconditionally.
-  *
-  * If your hardware has its framebuffers accessible via PCI BARS, use
-  * aperture_remove_conflicting_pci_devices() instead. The function will
-@@ -324,11 +326,19 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
-  */
- int __aperture_remove_legacy_vga_devices(struct pci_dev *pdev)
- {
-+	/*
-+	 * If this is the primary adapter, there could be a VGA device
-+	 * that consumes the VGA framebuffer I/O range. Remove this
-+	 * device as well.
-+	 */
-+	if (pdev && pdev != vga_default_device())
-+		return 0;
-+
- 	/* VGA framebuffer */
- 	aperture_detach_devices(VGA_FB_PHYS_BASE, VGA_FB_PHYS_SIZE);
- 
- 	/* VGA textmode console */
--	return vga_remove_vgacon(pdev);
-+	return vgacon_remove();
- }
- EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
- 
-@@ -347,7 +357,7 @@ EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
- int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *name)
- {
- 	resource_size_t base, size;
--	int bar, ret = 0;
-+	int bar;
- 
- 	sysfb_disable(&pdev->dev);
- 
-@@ -360,15 +370,6 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
- 		aperture_detach_devices(base, size);
- 	}
- 
--	/*
--	 * If this is the primary adapter, there could be a VGA device
--	 * that consumes the VGA framebuffer I/O range. Remove this
--	 * device as well.
--	 */
--	if (pdev == vga_default_device())
--		ret = __aperture_remove_legacy_vga_devices(pdev);
--
--	return ret;
--
-+	return __aperture_remove_legacy_vga_devices(pdev);
- }
- EXPORT_SYMBOL(aperture_remove_conflicting_pci_devices);
-diff --git a/drivers/video/console/vgacon.c b/drivers/video/console/vgacon.c
-index 09f7c376b468..21f766f014b7 100644
---- a/drivers/video/console/vgacon.c
-+++ b/drivers/video/console/vgacon.c
-@@ -1207,5 +1207,40 @@ void vgacon_register_screen(struct screen_info *si)
- 	vga_si = si;
- }
- 
-+/**
-+ * vgacon_remove - deactivate VGA console
-+ *
-+ * Unbind and unregister vgacon. Can be called by GPU drivers
-+ * on initialization to make sure VGA register access done by
-+ * vgacon will not disturb the device.
-+ *
-+ * Returns:
-+ * 0 on success, or a negative errno code otherwise
-+ */
-+int vgacon_remove(void)
-+{
-+#if defined(CONFIG_DUMMY_CONSOLE)
-+	int ret = 0;
-+
-+	scoped_guard(console_lock) {
-+		if (con_is_bound(&vga_con))
-+			ret = do_take_over_console(&dummy_con, 0,
-+						   MAX_NR_CONSOLES - 1, 1);
-+		if (!ret) {
-+			ret = do_unregister_con_driver(&vga_con);
-+
-+			/* Ignore "already unregistered". */
-+			if (ret == -ENODEV)
-+				ret = 0;
-+		}
-+	}
-+
-+	return ret;
-+#else
-+	return -ENODEV;
-+#endif
-+}
-+EXPORT_SYMBOL(vgacon_remove);
-+
- MODULE_DESCRIPTION("VGA based console driver");
- MODULE_LICENSE("GPL");
-diff --git a/include/linux/console.h b/include/linux/console.h
-index cb8be9ea4a76..b5f42844f1a4 100644
---- a/include/linux/console.h
-+++ b/include/linux/console.h
-@@ -132,8 +132,14 @@ extern const struct consw newport_con;	/* SGI Newport console  */
- struct screen_info;
- #ifdef CONFIG_VGA_CONSOLE
- void vgacon_register_screen(struct screen_info *si);
-+int vgacon_remove(void);
- #else
- static inline void vgacon_register_screen(struct screen_info *si) { }
-+
-+static inline int vgacon_remove(void)
-+{
-+	return 0;
-+}
- #endif
- 
- int con_is_bound(const struct consw *csw);
-diff --git a/include/linux/vgaarb.h b/include/linux/vgaarb.h
-index 71a364669eaf..a0181cb1b6c9 100644
---- a/include/linux/vgaarb.h
-+++ b/include/linux/vgaarb.h
-@@ -31,7 +31,6 @@ int vga_get(struct pci_dev *pdev, unsigned int rsrc, int interruptible);
- void vga_put(struct pci_dev *pdev, unsigned int rsrc);
- struct pci_dev *vga_default_device(void);
- void vga_set_default_device(struct pci_dev *pdev);
--int vga_remove_vgacon(struct pci_dev *pdev);
- int vga_client_register(struct pci_dev *pdev,
- 		unsigned int (*set_decode)(void *data, bool state),
- 		void *data);
-@@ -55,10 +54,6 @@ static inline struct pci_dev *vga_default_device(void)
- static inline void vga_set_default_device(struct pci_dev *pdev)
- {
- }
--static inline int vga_remove_vgacon(struct pci_dev *pdev)
--{
--	return 0;
--}
- static inline int vga_client_register(struct pci_dev *pdev,
- 		unsigned int (*set_decode)(void *data, bool state),
- 		void *data)
--- 
-2.56.1
+> diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
+> index 3e58b2c05c854..73243f2d09151 100644
+> --- a/drivers/pci/vgaarb.c
+> +++ b/drivers/pci/vgaarb.c
+> @@ -28,7 +28,6 @@
+>  #include <linux/slab.h>
+>  #include <linux/sysfb.h>
+>  #include <linux/vt.h>
+> -#include <linux/console.h>
+>  #include <linux/acpi.h>
+>  #include <linux/uaccess.h>
+>  #include <linux/vgaarb.h>
 
+[Severity: Low]
+Can linux/vt.h be dropped here alongside linux/console.h?  It was added in
+commit c6b38fbbde91 ("drm: move i915_kick_out_vgacon to vgaarb") for
+MAX_NR_CONSOLES in vga_remove_vgacon(), and nothing else in
+drivers/pci/vgaarb.c uses it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212201817.3533=
+0-1-tzimmermann@suse.de?part=3D1
