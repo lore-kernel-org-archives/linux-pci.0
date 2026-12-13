@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185314;
-	b=HsjTY7zvWtLimZHN7BAVestmM8wfYxBpYIXavBI1iGRyqQlcfF6TyLAslOPxBw017sCc
-	 i9lWHumTFz1tfDnE4n0t9EGeUBx+xiyHLnCk5yX1d6XAseVXv/sPSU5sopSD3AIedrBWa
-	 G14lSIvtPP1fXw+taxRrfHmcahn+xCFTk91HdNEng8jEIOdFj5h9VYwoLA/WBqWhugLHl
-	 jExETQwtXLgwzgYQLyUoiFpGKrieoOV2992wdid8HNS/D3L9WQBZH0lMOuZXg2rLbRaNG
-	 Cvbl37blS66LQUNmj7AS3taIUeHHmybr5/L7RnBM6VJjmUqD1WTTtwAk02HnXJjMhWQ==
+	t=1797185316;
+	b=Zpq/XIF2Zh7lqJyFDQaM6nX3equdFyAwMbxTgAK94oopIeRybiBObG+eZ+YYzPoXnDck
+	 qxC3+LqjowbfXWIswWgvmgaMZPgwYNSGy/yMA2n/OrpEHXnhxo80TR9X9S8Vh89ueSpji
+	 Xh/CQkOROtsJ9COFJsX3HKb5PjQU9HSWuspVzx5PCYiKJ0rbrG00xSqUdcSVPoCsH0c2i
+	 mGBXPDyFLrH5HNA/0ulb7ry95oEl6Ial9xmbbQeB9KJznWQBl4IqjstcoeYey2A0OTXOR
+	 fzyB3/GyU3DRTWLQxxvi5j4rGDDRPT+CD1UoT1WBJrCRMwWYI7fZYT0GP3yeWH0LJig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185316;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nMTqCecb+RQNV6sz9QvBiXuZYb3rqaSE1Hi6BLpDcxc=;
-	b=Dtx2EEjeTxphUFd86E8Xa93DxlSoc9TMmdNzVYhsrDKAowVnaQfRF62THyeq28bkIVC8
-	 1pL6J4pI9DzRwA54Ph2akLFHEU9gXOHoOoMLmAxA9N+OTn0mvDTXT4DlxbEjYbQhIdaFx
-	 lrKkf85NGy3i1PNPe1r7QeX3yQR3a+mCXZSp8V4G4jYFZ9/xaKqFssL+0yzbA+UOG2ohR
-	 J2SfD1s5AXNWUg9MONeH6B0VUZvzaeQB81zbxeZwtSq0+izXe4zOg0dAkeo/k4w20Mwwe
-	 Ry/g19FiinKUgaJHa77eK460MUIfMr5d/SPA3+6YCvNOWAJgUy7uxF0uL4R5S8K+BxA==
+	bh=IrctuER0vACJIU6YC6BXcBVSTp3xRq29VSK457A2PJY=;
+	b=af69Kgt0PD5SOGW0poqmEKj7nDjrRr3Qak8y8hw5u5CQ6PPD2GXysQ048ymSYQbr9NUj
+	 5lQga734sYC+oW2mr9ivJPt4+u/qHsCqJet12Ig/8LXDLvleXTpGC50zl9Cop+8lzanGh
+	 YVpyEIpXlTBKhbu5Mk2WzEeDEC4jxrO13fXRsXc51toUyg5DWwPO6hoXA4ZXXZtPRymWe
+	 UxM6D/EUQE45WaP3iA+r01535rOVGvJYj9WAR2xtAcDCyONCCis4nxiAyJu2DR0OLgMUO
+	 aA+g9HoymiqtwVuaYn/0hzdfV0lOz2lnJ4hj54eYC1l9z7NTQY2yo2NpGFa8ISvfsSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kF83dGUy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hfiuank3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68DA606A32D;
-	Sun, 13 Dec 2026 18:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 808C6606A6A2;
+	Sun, 13 Dec 2026 18:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kF83dGUy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F16EB1F0156D;
-	Sun, 13 Dec 2026 18:08:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hfiuank3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D661F01566;
+	Sun, 13 Dec 2026 18:08:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185314;
-	bh=nMTqCecb+RQNV6sz9QvBiXuZYb3rqaSE1Hi6BLpDcxc=;
+	s=k20260515; t=1797185316;
+	bh=IrctuER0vACJIU6YC6BXcBVSTp3xRq29VSK457A2PJY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=kF83dGUyF0KiUz1mPzr1G/VZ6QIcIJQJ8HTmOvQLitPA+xWw/9ImnMH7KS9uvdd53
-	 Y+EYs1nG7YRTdiWzboSmX+90M/rC7bRsdNyt+cefX+ZblY0o3D2LvwqpWdxP7mVhux
-	 ejjxFui74UFLTv2Nk2VlT0vSyHfACfikgW5PoGB8OWOrvJ05gCsVZ7XDscsXwIoCyP
-	 9pNwWHsVI1EV8A6dYw7QtRAEqmTEB8qQWmFJC/658wjqgRckMMFNSnsu/uFNluAiEq
-	 382+TtHWc3ol07OKRokr6/YBdrjJW75Ll0C9iJzOJ4mH35XHzwY/60MbNkkdmFizee
-	 7b46uODFjSfxQ==
+	b=Hfiuank3MkKmv68fHM7KPeWjAkRmXgeSK/2ERJTls4iprrWAagyRv9bNXoJUKpfNW
+	 SI/wRcnbMqEm9hEB4aN63bHdzW57GH/LonK1hel9LLXBrRV6KdL8333fND5ICPqgx0
+	 HIduCtTIOTt3gt4exCMsb9mJ5d4uZI/AJQIWNmo4Rt/VpLxpbXkusekptjPrYeAeW4
+	 Z02SEDgK0Wgmv+C5qHtESrnUEyofB7GGC0CFTmrq4X217/wvfEYfrKrw+5zDLpNRt5
+	 y86o6wLBkUok2r/guga0K9eiZLZffW8DHbrn4wDhVF29Ocy7Y+z8uRtOI2wYEQB7g9
+	 31oto69neMJrQ==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 15/18] selftests/liveupdate: pci: Test bus numbers with
- pci=assign-busses
+Subject: Re: [PATCH 16/18] selftests/liveupdate: pci: Test bus numbers with
+ pci=hpbussize
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -68,40 +68,39 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-16-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-17-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-16-dmatlack@google.com>
+ <20261202003955.3607156-17-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527493.320979.14005030775738117030.b4-review@b4>
+Message-Id: <179718527494.320979.17783362084712638829.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=706; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=pCwkJijb15D9n3NGT0XDdVlx+80IjGwQAeiYbZHEi6o=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8DSoBAzr0Sqcs8FWzucerhpdpfaBQyZqnKh
- cXhv+O2RbWJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAwAKCRC7dyhM23N6
- 3u5GD/4sH0E/eIFMunyvYC1v9vTeZSG2Jji2TSK2MB1os4vTxvE6B0ZcY2tD1oYPIwFxH6OBqYZ
- tirhtXf+dPVhyNFqBGe7Vb0lj0OuJPl4skhE5h7bsPuGEGlQ54aoPNifrg4Rmg1maz6Yfi7JrY4
- elFlM6q9UDTTcEBJBZAXrtZy19jqUmAJxD2ukMyy8WBcMRZ61Q6GGItBg/0XUI3lbgg3jhY94PK
- nRtNjNDUiP2qhFtWo24g8Lu9OWpcYHkMbxuxpr9LZZyy4zqTJowGQGwkYwkVIVbojV3xRRTysRn
- J+vMDVi6gVOI0vThIb3qFqMaKHrrs/LcbOLXqIZXuuQkfctJOJn/f+EQFwkgpB6Pq8Cj0YWG7Ej
- kMWcyrLD+UGtOlLrYqDYto2Yl7SpGjyyIFtuSlKw0nGAdX5GVZv7g/EZWuygqzh8Pd4+0ZzHsl4
- 3lGVbbwcq4PxjQKSmZ9F/r/sdjoz+n/i6aijW8p9DODCwYrZtBKymVAxRK5+6ZUiuYehTlSSqlm
- OD2bOa+WT215V5Q3sPgwyMJ8jjFOCplYJezIAmTkbHERDiQnrsAEY/4k3d0FFd6VYyJavIlzBIv
- KUxBUqXFb6h340//Mm0DHQo6lGE2zrafJk9NLMasIdwXYpa0VTyZ6V33YEFMwrke/uYL4bkvS5q
- VQkQm72AbMAVqSA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=659; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=lacmuV8RJT5Yitxy/eZpCViIW0ZXR2KYKAt7c7/nIhk=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8EPGjyxjXnOC4Xl0makkm24Au00raMjgQKd
+ Oas9w4U1U6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fBAAKCRC7dyhM23N6
+ 3lDzD/9jUca18jsjFNtL72tRAg46mUhz9cx60HZQhKHzW2LUPFGGj84WBSZxcjZcUNqfrdXnX46
+ 89+ThEMbwsccptys4bf3NAaseuoVcu1p4kCZfLVzW3xaWuYYUDeQLOcZ9qtRazbdgpuc0ZVnuzf
+ kgTgEd55S4G2stUdpch5Fkf8nCRc9vKh8VudDWEDu1T33qD4Fu40wKOfhk4W9toMrDThld05i2L
+ S4m7lgDkWyXPyOTrcG6VFoxvD/2an8binTi3tAfby9GdCtO0ZsJhoyP2p0rzzo9rwOSrvveMZR8
+ nQLsWLGIunltZe6diHeWe2qtyscE+paFp5Pa2J1AW9GIfLdJPEKZWjkPR+oTBRi4XAiY42BJYJp
+ zPj3L+LMyiHNb6p6si+OVTGTKxfvt5NyWbUJd+d5a2m52h7hsQuoeFhE91FRbm9FheJQyn1NdYY
+ 2Jb/6bWDhw8FzwPPCOeOYBpLUPPbwhoawRkgyjP+f5NgusTH3+mIcQfg6XEgDowwqMjELs/UOA1
+ CHDnjv14i+MYy0G+evM66WEv+UhN9JkAxLjAZsVn68d9PxI5a2EPXVkbF5W1Rhgga7iJ1sHFEQv
+ EtMONbAd5Jr0Dgbe5HT7HnCfd6F1NXs4Er+4lD4C8ABiFb/YQcmbhXKF/HwmDTiyzOct+GTgg5m
+ lei2N1g77oYmkDQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Wed, 02 Dec 2026 00:39:52 +0000, David Matlack <dmatlack@google.com> wrote:
+On Wed, 02 Dec 2026 00:39:53 +0000, David Matlack <dmatlack@google.com> wrote:
 > Add a PCI Live Update test that boots the next kernel with
-> pci=assign-busses, which makes x86 assign all bus numbers itself rather
-> than keep the ones it finds. The next kernel must still keep the bus
-> numbers of the bridges above a preserved endpoint, which the test
-> checks with the switch topology.
+> pci=hpbussize=16, which makes it reserve extra bus numbers below
+> hotplug bridges, such as QEMU's PCIe ports.
 > 
-> pci=assign-busses only exists on x86. On arm64 and riscv64, the generic
-> host bridge driver used by QEMU's virt machine reassigns all bus numbers
-> anyway, so every test there already covers this, and the test is
-> skipped.
+> Reassigning bus numbers with the same settings as the first kernel
+> produces the same numbers again, so only the trace check would catch a
+> next kernel that fails to keep them. With hpbussize=16 the reassigned
+> numbers differ, so the checks in the next kernel catch it too. The test
+> uses the switch topology.
 > 
 > [...]
 
