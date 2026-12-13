@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129689;
-	b=HHqdmxZ4pR4weA5oRTHmzaGNaCIc+BPbFJooKTVkOyeIleRzewgikVrJvt41y4ROF1Pk
-	 wV1DldUUeDF0mPYv4HItFcRq0wOdfl8N9m9Fh/UPEY+VPf5nLHhUf4qqFxniVz3ZgrxlF
-	 cb5mUbykxWkgDLCtnBiQqI53uWexkMKTYQpCF2HuAA+nHWzuTAB8L5O7I7c01L9AMDyhc
-	 COHzr8aEKth/R+ebKVpuLSr50/f9GensgoQAOXAKnwIX9r2SNHaFRfmwCxYPkXVb/6nXM
-	 xt8ukVhmpQ+J4B98TNhU9MtZOPTUiE4DOas2SvACcvFaajwifBBc62B3pXt/C6TNq7w==
+	t=1797157587;
+	b=AJ8R8qsoZCMNQ5DZpsM+pmrAvDciFNcO879TPmGrZ05a1DOlXnuEzV6qUZ4CZOVSq9h9
+	 EiucVEupRcYSZeL2l4vcSs//KFstT5rHEw3PYK38F33Dtx7kRJTVGT97+CqV5iRQpTK+O
+	 aAkcMT1rdBBtZ4pVXsaOSqsau015kOwLM6n9tjiHovT/U7QtQHID2lCUN8jO3Qco0+Upp
+	 1dTJEM8s45UyOaqAJ+F+bvzdBDXGFzV4aqCCn5VucX97gYtgjvQ0R2Gi3d8BRMX4272su
+	 cS+i9Ps30yPuaonbp/slOgU35yl6UW1dW+1dfUyN/6/i1KPnqnoJH9izLEKHrQ8iRGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157587;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3jHD/E5UxoShuOvyUK9bmdz0f9qYxl/sj6g2EsAgITU=;
-	b=eUQZbhatvycWyYsMpeM5rq/RS/u0OG4mziRqzEEHZTuAmYy5brO47HWPkZsKaQTPpmeR
-	 OdAYRruRtHr6RezFmMjNsBKDrLuBRh3iDAmlDxk0i6lGUCbpO6EdsEA8DUITh4cJ1pZC6
-	 YrfieveH/LUlXlNrSnwBv1hWMKenu4WCQkug+Uy9uytTKBfMt8D05kB5ixiU5hCAVgwnL
-	 euxOPNwsEERuLXisRyOkjMPuo93c8HB2585mHn2uhMCjEYy3/Ig1qQjBrlYtLxMmhxspv
-	 6vFHEfs9tK8MvWGbrGim0zbPEEZNNc88SKSHch3ryw1FklM28ZOdNTTzd7rFxvJJHPA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1v75OaES4TSnakss5t6vzbSspDIu1n1YPLjw53SkunA=;
+	b=i9tPfJe9EoKDjb3yKpdLTgQIqEuuys2pmE+LF32U40iX9rwfW/ei8Jp2GmyRcMusOC55
+	 RPq9jcuhE5gje5ADLlAhLOippveAIbbJaaBtFvyoMC45l4JTYuF0L3SN/SX8iCVDSbqfU
+	 w1i/p2ZVi6fH+1I9XxJjAbnRTK/wF5Ky2pymYk5yxShbnp3lhg9z5TaELz/PcL+D/yZQk
+	 yC7vKUcDeuBizuGbFk/IW8tTlKGPIkRB4OnAyDPTjKl0LpLcuNQLpz6LynyZP3R0mLICf
+	 ex67a7Rtuf013+JF+jxTffHh6DsUex4HXMRV5BcAHiqzjvttCgjh0eSnzWjfFt5fzeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vin5oGDR;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=fail header.from=mswin.me;
+	spf=none smtp.mailfrom=mswin.me;
+	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JEPsSrui;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CA3606A31D
-	for <linux-pci@vger.kernel.org>; Sun, 13 Dec 2026 02:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68CA3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B14B8606A329
+	for <linux-pci@vger.kernel.org>; Sun, 13 Dec 2026 10:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B14B8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mswin.me
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mswin.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vin5oGDR
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386bd881d39so4667253eec.1
-        for <linux-pci@vger.kernel.org>; Sat, 12 Dec 2026 18:41:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JEPsSrui
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5198302d38so337060166b.0
+        for <linux-pci@vger.kernel.org>; Sun, 13 Dec 2026 02:26:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797129688; x=1797734488; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3jHD/E5UxoShuOvyUK9bmdz0f9qYxl/sj6g2EsAgITU=;
-        b=Vin5oGDRZj5LiLcDk3WiIUyAX14FdcH0M9x26RQHy6OgUmo/ClrxUj3CJ8mIzQG28+
-         HwYUBxOtEvZ0yRV5mcUpx6S/PZhP94oihh4HfReewPP69yhQQD6XcUCnRRmNKnMerX3e
-         NgO4YEuiHTnuox2f28GSYJibetpy+9VN5SctEc55FJ6ZlfLG7ciCOCjIjF3Q0QwSLXEv
-         WFf9ZACdCLHMNu9/W9KbQp8AHel44bJEsLX6isIneC8Q3Htqnl9pc2LSZpKH/Fnba23L
-         a4KVtNcpPTrwpkh8Zn28u/ELQPSPDVVS2uHo8vUgaf6zgaHAzgPCnywmdFJbTMHuhK/x
-         cEdQ==
+        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1797157585; x=1797762385; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1v75OaES4TSnakss5t6vzbSspDIu1n1YPLjw53SkunA=;
+        b=JEPsSruix6k+can8pPgQCFb/22t8u05nLXluWj0XI2/pfgQmA0GNznTt6O+ZxsmMKs
+         pKCcplsykxc8h6WiSKKpsAmefFiKu19acphUsrrUfO9xHq8dMN1+J2TMvf0I/QZ4aQGD
+         2QLWmUXQ/6xrCgzBVH2/779Qehubu3wD5z6nFNmvbV88dCO8770WlwmctQNlKT3iD6rQ
+         r8WKyHaPGjDugQETPeN91HSzPeOx2VAe4S6XdaX+NIg7rcUTz/Ip0vLxHqDmZbwpOsvU
+         evm+dYna2xoWZ/IYFeRmowwg+FeM/l7ttrKrnFsJn03GRP5uHgd9ucCaSMU7B1V4kew2
+         wIJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797129688; x=1797734488;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3jHD/E5UxoShuOvyUK9bmdz0f9qYxl/sj6g2EsAgITU=;
-        b=hRk1FroJh16JApGLjuyPpW5Yz4qROuHZbWx9OHGIFnLKse/XQFjq6QLtugqtlH04oG
-         XdeMN7BLF333OAEES456xSJu88hww9bWcmibjulZklezXC9NrjqcApn6TZ5twj4MwMb+
-         r2h7MVyW6Ja+dezNKyRpKpHQQXdBtKPKWooHZ2HVeMbGcjusQnEeaEG3bzK3qMWZyg8j
-         UCKKJ/TA/UwJd6U1GqzSQypRK18iEBElao/25me4F1cobl9SOIbk9JZo7NloSFbpk3il
-         7SnLQ7/4naKDZbfdIdE3KfajyCcwsvIjlFtq81dc+kGKVacGrZrEImnwomOFhD0Xfh1m
-         fNKw==
-X-Forwarded-Encrypted: i=1; AL+hErH6Gm1e1jhhPd5xTilIW7tAFBHfpCVNU0b5sTKJPKq9qiMmAwRrFU49fjqa3DJqUhLhKMzQp16Dehk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuazrpUac7ah/2pYQArR/8KShQEfMNnymFwC5xvmafn4Cn3waL
-	CV5gmcPGrwLPmTwLsl9RU1/vEgPFjBJbagmYGfPOxUChGpybsdyQJ52V
-X-Gm-Gg: AZFdTZcMwcGbdRm/l9w10IFd+3kaJcUleXgG0cXYSZ75MVs35gaU0dmc6I14MW7CDYu
-	8I2VpwFTSwGCoIsIHxAqzaZ/SyzvBvcPykpoChDqnCTBmfeLukWuERlYt4nlnRDaxVflOMI6TjQ
-	wQaL9OvND2G2euhDUTDcWBnl6spyBg3uhy+L9y4rbBEPJPEg+8Y8g42mMs4Jm/BubVD/4cX8oqf
-	Lgx5nz+F0bc96PTW+zn8M0DPerxmj62n4f+2bou1hbiTqUNVwKStxqdP7ztigpYL6YG9ftZh9zM
-	O2GiRy5XeCqQx2wib5xF/CYv0pQpWVkATVpX4uZViSMdQBm1NyDJ+6R30wm7Jql24JEguv9yNVj
-	eKhxcR2IatAi4q8MwwpeoedoqLHmDSL0rrsaOFFEeSEbpVlpNBDDQ2Vk04Go+lx7O6zyLJByhJ9
-	NI/G8UfT8MWmRXGSZlhr3az0SpdFQXtjPIoWUtxzzIeqfBRaiMNgLZYby0r5MVWDYjcsXEI0VCF
-	3FRLJ0dJvRug3tLxY8cNmYXKnoqeATpenTq7aVBBkG37dIoCaR6tlmOhfE7DOgvlqpHg5+4Jc10
-	K2IEZwe4glxqrUwa0joMqcDAJtF0RM1wrwjf9wzCyJ+bjt/fuOAFor63dqzMT5zrmZDP6RxVo/Z
-	fSDe9u/tthaY7qNbxUDafCyLwyXu3rpSy4qanhtgWcf3M3MalySqIol5COkcIYQ==
-X-Received: by 2002:a05:7301:380b:b0:387:4cfc:7ea0 with SMTP id 5a478bee46e88-389fc803ef9mr2274159eec.2.1797129688493;
-        Sat, 12 Dec 2026 18:41:28 -0800 (PST)
-Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm22174030eec.6.2026.12.12.18.41.26
+        d=1e100.net; s=20260707; t=1797157585; x=1797762385;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1v75OaES4TSnakss5t6vzbSspDIu1n1YPLjw53SkunA=;
+        b=FrB7uiVzKPujLwPKKtxb5Cyq2/Qe9XwekiNIX/dxO0hOCHBJOKIA8Jc17bsVtgPrky
+         5N4kLSgWvTHv/1TzMbOl1gMYv0hgu8e5ZajnB9IO655xCFiy5lmTlO87+/ZmRPEAP5B2
+         iWlDS3iqdGL8JXe6VzTem7/PDW6SGC7NWG+YyDCVEWDyorgzy1OSOB1k/ALLA8Rh7UGR
+         us9jl3h+II38Y8L9Nq8E/TTmdMkd6RsgRufF+RNAsrp/Rta/31nInpoHhKpOx8Di8Izh
+         MoYiKVziBDb17gr65g/7jVNflGPHj62HhPbtm4C7/kEwL2B+OgPlvcEMA9t/fU4yNSi/
+         iVEA==
+X-Forwarded-Encrypted: i=1; AL+hErE3EP3yqumIzRq7l2DcUeyCm3XronyqPHhgg92JOZfo2lASOfa4UWh+gZX7rncOFrHspC1q62k72ts=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEABH13OMyvWK+RYNdKDCvpVvv8vXAMiFz1y6k2wJ9svgTYrAfY
+	U2MwKXymyx6rtwGddaf3ZpEG+ljZAdT3YX0jLHqWdTpfdFHg3zKvM1/lnibFDeT7sA4=
+X-Gm-Gg: AZFdTZf96uKv7JTtdqjbQwr5xjz33M65Niql30b2OJrRdJEVPqyR6dpGYdBBYQIuYEs
+	SHgic0EozWr+2xS1JcQFfxdQm3M4Rz5dhGXpgFg/ceK6ah6oiSi8dmmuc4vLq4lL3ZQr11comPl
+	IRBWFAwWI4AKIi0M8TszMRnUU8ebsN85lDlOQEkEe7NpL+8Te21wJSk0KnLvKGXYOzq6CDg3wGF
+	a23Fv6va9Y7T46ZzAC1FeobWs8FmlJVy1EIreYsPPiSug5MMH1XOR3vDnsGBxVpqBzVxNkjWkhZ
+	mhbN+xacZMr7FqmXZU2ux2HB9pIcNfbSGXAbeGkZKyKocjAFfq3clESwLFbH+W/tjt2zn/4DAm6
+	CVl9/uh7NUFJHeD2E+8Ci80dHopuidh9+N+0TQT1RIb/2iVE3yZ3iSUgeBuFfFjdmsLJiwrjgpq
+	nJoWi3nxvymhtvTFnyGFc3o6+O2X8+YiY7L5M0oXsw7l8j8YzplgKz4lRl2NYw/lAHbp5n/zato
+	uHGBlTF01+bbdvSi0RfbsPuMOJD8k/Ue8/D3G5oDj2/ihKlAFYKZ4lPyw6tONA28doQVVyt1Wcg
+	D5icDA5bg0wtpNmaeK4pmA0v
+X-Received: by 2002:a17:907:3d90:b0:c55:8df1:402d with SMTP id a640c23a62f3a-c55edd661a2mr238508966b.35.1797157585124;
+        Sun, 13 Dec 2026 02:26:25 -0800 (PST)
+Received: from zephyr.int.serkovo.ru ([169.40.129.30])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601817e57sm51981866b.83.2026.12.13.02.26.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 18:41:27 -0800 (PST)
-From: HyeongJun An <sammiee5311@gmail.com>
-To: mani@kernel.org
-Cc: jeff.hugo@oss.qualcomm.com,
-	slark_xiao@163.com,
-	mhi@lists.linux.dev,
+        Sun, 13 Dec 2026 02:26:23 -0800 (PST)
+From: Roman Linev <admin@mswin.me>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
 	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	lumag@kernel.org,
+	vkoul@kernel.org,
+	mani@kernel.org,
+	linux-phy@lists.infradead.org,
 	linux-pci@vger.kernel.org
-Subject: Re: bus: mhi: host: pci_generic: DW5930e does not come back from D3cold on a Latitude 9420
-Date: Sun, 13 Dec 2026 11:41:24 +0900
-Message-ID: <20261213024124.3949740-1-sammiee5311@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axafv71RtE4Yt4Aq@debian>
-References: <20261106141605.2918662-1-sammiee5311@gmail.com> <axafv71RtE4Yt4Aq@debian>
+Subject: [RFC PATCH] arm64: dts: qcom: sc8180x: Use the x1 PHY layout for PCIe0
+Date: Sun, 13 Dec 2026 13:26:20 +0300
+Message-ID: <20261213102620.872440-1-admin@mswin.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -103,42 +107,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Mani,
+The SC8180X QMP PCIe configuration selects the two-lane layout with
+PCS at offset 0xa00. On the Huawei MateBook E Go LTE (gaokun2),
+PCIe0 PHY initialization times out with this configuration.
 
-On Mon, Dec 07, 2026 at 12:07:27PM +0000, Manivannan Sadhasivam wrote:
-> 2f4ddf2bd1ba ACPI: scan: Stop calling acpi_bus_init_power() early
-> 5636eebb7bb1 ACPI: PM: Drop parent state update from acpi_device_get_power()
->
-> Try reverting them separately and see if it helps. If not, then I'd suggest
-> running git bisect to find the real culprit.
+The downstream SA8195P description places the status and power-down
+registers at 0x814 and 0x840 for the PHY at 0x1c06000, but at 0xa14
+and 0xa40 for PCIe1. The first pair matches the v4 x1 layout used by
+qcom,sm8150-qmp-gen3x1-pcie-phy.
 
-Thanks for the pointers. I tried both on v7.4-rc6. Reverting
-2f4ddf2bd1ba (together with its fix b91ad39f29ce, which conflicts
-otherwise) or 5636eebb7bb1 does not change anything. The first resume
-still fails with -22, and the loop repeats about every 58 seconds.
+Select that layout for PCIe0 and describe one lane on the controller.
+Together these changes removed the PHY timeout. With the power
+sequencing module available, the QCA6390 trained at Gen2 x1 and
+ath11k could scan. Leave the other three PCIe instances unchanged.
 
-I then looked for a good kernel to start a bisect from, and found none.
-Mainline 6.1.193, 6.6.164 and 6.12.121 fail too. On these kernels the
-first resume from D3cold after boot works, and the second one fails.
-It starts with the same "Unable to change power state from D3cold to
-D0, device inaccessible", and about 20 seconds later:
+The initial comparison used an out-of-tree board DT on v7.4-rc3.
+A follow-up RAM boot used this patch unchanged on linux-qclaptops
+b46f2b89ca3d without the board overrides for lane count or PHY
+compatible. The PCIe0 controller and PHY nodes matched the patched
+Qualcomm tree byte for byte. The live DT showed one lane and the
+SM8150 x1 compatible. The controller reported a Gen2 x1 link, sysfs
+showed 5.0 GT/s at width x1, and a fresh Wi-Fi scan with ath11k
+returned nine results.
 
-  mhi mhi0: Did not enter M0 state, MHI state: M3, PM state: M3->M0
-  mhi-pci-generic 0000:a5:00.0: failed to resume device: -5
+An OpenAI coding assistant compared the sources, prepared this patch
+and message, and ran the automated follow-up test.
 
-The recovery then brings the modem back, it runtime suspends again,
-and the failure repeats about every 80 seconds.
+Fixes: d20b6c84f56a ("arm64: dts: qcom: sc8180x: Add PCIe instances")
+Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sa8195p-pcie.dtsi#L175-L183
+Signed-off-by: Roman Linev <admin@mswin.me>
+---
+Commit 1db6b0a4246c ("phy: qcom-qmp-pcie: sc8180x PCIe PHY has 2 lanes")
+says all four PHYs have two lanes. The negotiated width alone does not
+establish the PHY layout. Do the PCIe0-specific register offsets and
+observed behavior warrant reusing the SM8150 x1 compatible, or does
+this instance need its own binding and tuning? No Gen3 rate was tested.
 
-The 6.1 kernel runs without DMA remapping and logs no DMAR faults, but
-it fails the same way. So the DMAR faults look like a result of the
-failure, not its cause.
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-So this does not look like a regression. It looks like the modem does
-not fully come back from D3cold on this machine, as you said. I will
-take it to the PCI and ACPI side next, unless you would like me to try
-something on the MHI side first.
+diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+--- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+@@ -1727,7 +1727,7 @@
+ 			device_type = "pci";
+ 			linux,pci-domain = <0>;
+ 			bus-range = <0x00 0xff>;
+-			num-lanes = <2>;
++			num-lanes = <1>;
+ 
+ 			#address-cells = <3>;
+ 			#size-cells = <2>;
+@@ -1806,7 +1806,7 @@
+ 		};
+ 
+ 		pcie0_phy: phy@1c06000 {
+-			compatible = "qcom,sc8180x-qmp-pcie-phy";
++			compatible = "qcom,sm8150-qmp-gen3x1-pcie-phy";
+ 			reg = <0 0x01c06000 0 0x1000>;
+ 			clocks = <&gcc GCC_PCIE_PHY_AUX_CLK>,
+ 				 <&gcc GCC_PCIE_0_CFG_AHB_CLK>,
 
-Tested on the same Latitude 9420, with Claude Code's help.
-
-Best regards,
-HyeongJun An
+base-commit: 90a44fb36062b767370792952417b1bf5ba729dd
