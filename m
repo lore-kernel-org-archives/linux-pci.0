@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185304;
-	b=SXZ5LLlfMzGpTVd/h4OM21Hg6TzyoitX+dREof7K0j28fx9lEY2ILn/nhQr1Ad53jZvd
-	 qjShIZamH6UjwtI2WjObM9qlqHth9584RHpXGVb6Tddsyddn//ZN6U16uXymc0cem2OkL
-	 z9689Tvu/rCBzc8SNInNlm+lVpmEjAs/Mw33kVI0CsHTIexoX1eus+fx4ZQAOGChuYRkm
-	 3RW8fnZUwOjXBIvf3r6E8o1rBxQXHvHmjcWO+CmDCzCzmm62Kv+Fb2+Re72B6gsqLKEzF
-	 W7/P3KTZNqQLrRAp6PkrUhE/+eNWMNWpks7aYsbcg3KyWhvoQIbcKdIikLZkbqBUmpQ==
+	t=1797185311;
+	b=1wbfAT6Y9doKaVlcvwvsufaUeRPvAGeG5RazAfAIktx4GNoZz88LgwqxNNY5/Sd8lKp3
+	 DIHTmtiy3IlW39cEaLO5djfFv/YuGL2KPwqh1w3tw7YRojry8AvNtRM2Teb5PGmJGllzN
+	 GCj5Xg3r39qnBhUI+IPB9Q825gT+WfjPBcUwt+MKMatSag22FsXJJCEcaQptONpITZ8R3
+	 Tmx6WazbKtElV+PhnY3dQqMzrM9pV1SrodW4jLk0HbEDFatvvdpVWVgi0kRN3Fg7S6TA2
+	 PqTZ/rzhof/DWptnqaED+Yh5nNYWSTJAWQ4B1a9wga5FZ947hYCUK6ELyzWx1pOLBvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185311;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tWKhlMcn0WeiGye7kp7xKvVlMihVX2c7Y/BUOx7WEJw=;
-	b=Bjw4TKXPHx8MUrAorB5baF3R8Q+Cq27E4jUpPiAkKOHEG4MI45WselXhxqrrCpjcyrvy
-	 VBBLzoif8YAwqYRra1m8GmmUISOFDs/UINutGGLJ2zIT3FNlmFZ8uULZoeVK4846KFNLu
-	 zc2Y6AYAKoRJUD83NeFkpdcoVXmQnafUVHKvc+hBuNGixC2squx8U9lcFxen9h/YK0SnJ
-	 wKUBj1xfOaeGWyxzAvgKhnOalji2Fhkq6VetPnFGqBG6xU6GsWBxTknTncfTS075pk3nE
-	 qfzJ+A632lomndY9XIEYJfb+zwiVPVCT3zpWhpMBbyz968voSBcAuHniBryKV+JY1mQ==
+	bh=LSsAnW7IoIrpEv425WZRB6UDyrSSn59CE51kubnkiSM=;
+	b=N2maoZ8RnrSu76WV8Lw3juVdgpNAvLwVQZOWlVgorONPCbGcDh//WUtRTB5noC9L9jUw
+	 r89EgPlrtx8DNb3HkKk6HBC8mwQn+SDfILwv3665w4HIH3OX47AmxRpt2la8jVjHQkhB+
+	 izZripWgqxdivtHd7uA7Jo7P2AVbWn//A5y7c0hHF+xEfSkrSAuR2hIXalb5Y7goh03Dr
+	 olp1HOPbNt9Uhfv7rVfOK7Ka8GD9k4AE0dVKAVLjNPTzoyja8HE3+YYFaXIpwVeAQw15e
+	 G+Se+bNUAGlkAPMAz5WVIMoQFjes198+zaaRkHB+h2Xu+pkoeER/6/X6PpMmKxpoGtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc95C4fz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ed5hWi9A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E837606A6AB;
-	Sun, 13 Dec 2026 18:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC18606A6A4;
+	Sun, 13 Dec 2026 18:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc95C4fz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3402A1F00936;
-	Sun, 13 Dec 2026 18:08:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ed5hWi9A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F2BE1F01562;
+	Sun, 13 Dec 2026 18:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185303;
-	bh=tWKhlMcn0WeiGye7kp7xKvVlMihVX2c7Y/BUOx7WEJw=;
+	s=k20260515; t=1797185311;
+	bh=LSsAnW7IoIrpEv425WZRB6UDyrSSn59CE51kubnkiSM=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Mc95C4fz/xJfVoqQxc46q2Nz7uGwWDbArw1osOXSSbue5L1WvcPeEqYleR/iTjTlI
-	 LomLRUFG4jJ+d3zsTqM7luRAVnLnd/mZOccZpl7i/VlKfq2MQkpA9QMELXPhYam9wg
-	 +462NezEIizdk9SUr5MnzYIWSbwtdfEX0d1Cmx3qfQ9pKbSNHnLIaobTqcOb+ppLio
-	 1oFF5RM6ENsNS1tg7IranuCmJbxajRIp7eqwCzsEmwFn2dT0Go3YHOGEABUh22k0jP
-	 KCG7axSN1PZotpAv9zCwa3ma1Vpg8z41OSR44hZSCdqK+4tSM+MZFcRXIM/HCzDoom
-	 sQYiTywreLgCQ==
+	b=ed5hWi9AS8dCyQgEDWew/aMXSA/MtzcznjhL9cKD8yYZB+0c3nD5YwpeqjQKu3kD5
+	 NXIZeK+1yV0G2y/2M9BA8JTi3Jai108Legd0HaMxMhrvBDQ6sWk2u5R9qSUiFeGkGC
+	 nJyCqLawnsXFj9nO0V1+PGZIDrpU97oQI3302D8lgVyfTSiKmXZDrzUSl99t3Xv0vh
+	 Zm5KyYKYFeJwMhkiuYY745oa5FKZ6ZkUpkojC5JM4qEuYMGXPyI/TULWPkSFeYIudm
+	 xwJ2LIT6QfgI9ECjX+pM0SsLDnx6JfoJfezzehtw32HCssIh0Y9EaPa0nz6hpXVsF6
+	 ++h7m40+xcN3g==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 09/18] selftests/liveupdate: Run tests in
- subdirectories from run-vmtests.sh
+Subject: Re: [PATCH 13/18] selftests/liveupdate: pci: Add a test with an
+ endpoint on the root bus
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -68,40 +68,41 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-10-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-14-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-10-dmatlack@google.com>
+ <20261202003955.3607156-14-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527477.320979.5511363096538140929.b4-review@b4>
+Message-Id: <179718527480.320979.9435948084691670651.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=478; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=Ig9ZMnMRlgxkrxDsPEgYQ+TUNey3c+ToYbdYgIzRIb8=;
- b=kA0DAAoBu3coTNtzet4ByyZiAGse3wHIEjxkFwNvRo5sJAJtOXNinkQJUR/LL0Bssw5Xm1PBR
- 4kCMwQAAQoAHRYhBEExqpPstG8a8H82Yrt3KEzbc3reBQJrHt8BAAoJELt3KEzbc3rezmoP/0K/
- RCxUwQ3SFfQQ+Lyaf5n4GYPRLFBIgIG6qA3laAceZPuAYdjlZUACZJy9Ry5P/ZmF0AjIW2pPllI
- rnN7sxtu5Ovljvor8IBaWqtVQbFBX0DEWR1EJBsdg/4vp3HvOA31N6BhqWuiBW8o5NieK/iLpVD
- 0VcrhqWvO5XlOJ9NlemYkYUc7x5J3DqTqaZCnQ5yssj9sBFZ9ssxcebXM0WRGZfCyB1iNfDZMiL
- D+5jQWUWpkXdM8XCIwCNGYdg62TBFpxOI9DYq3xjfrko3QanF/8YYqgGybwWgqz3qvsgAAPLSuU
- z/oc9Wl4EPlR8gSsET/BY7799Q/ZFxl5tpE+fgMzwMyrPEM+Ik2vv3BSOMTBplBoxl+8KOi1nY1
- lExdyJCK6EysHwRym2z1uPFPlRrXw5GGyQVLtVKNwRUzRE9IW25pYvWalyRPPapTRjTj4Q/9HRg
- 7XAcpotW4vapazbn4WT7Ao9Rb79RYfTpD8za1O/Vr4fLNHFgB7ewqqLqCJ2+cEq2/gfoCghChA7
- rFDlJPAELQmh0xVYbLEjShrkT5bvRXYuMAde/7UaubqGauTequonB50tdaUWIEJAFFes9Zh1aUw
- WUY50OToLR/fHa2JTXu9x9St5JJNO/uYYdrxFyYw/kMzkLTzh4YcG2Poga7m4uHDqTM5XVP+uRF
- MxKJr
+X-Developer-Signature: v=1; a=openpgp-sha256; l=527; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=mivpdG8y2cbny0Y7jHMBHP6LgFH1ef8bhvtME4AXRiU=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8Crt7csn789HOpcM1JGQ3MccGPIF2KYcsuy
+ zKAHqglayWJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAgAKCRC7dyhM23N6
+ 3vfiEACAL507Wz5/bVQ5n5+zDXHUnOB5TMucMoXigl0FgA/Q1/SK4zAt2/wXg3xcvXBiVI3HIrI
+ cJUTVDUdNGywYXiEghyxlWAcRKmlWoCqjjADmrB8l+UDNsVxOMo6pmo+j4FfwRLHaIqFqWjyOiI
+ JplBEUsTCnq98JDNTTH9Rcp4xnD9RXhf5+i3Kc7OdyIOIn9l5yjJ4jjnYSok0E8Vz0+AXbXhEJM
+ UG9qK4/xwgLM8UmGnbfvoFrt64aeXH5sH4uFWfLx580HIS05Vk4sPLMwBzifVL4tbDt+2E2lutG
+ Q7VjPmFuBTLeXz8diX7k4lnJVYT9b2BxcVJQMu3aykHjrOrVLYcDfYTZKfabrDGogX/WdsBywGK
+ BModFMsJ6loWc4M60UYsxxsdU2sU+tVr0UnnT89yWGrxA8gD7ckksvSPDmwWdYkgSxAKqcSliKg
+ eg5jW0vHxFcqg7uBQdEN4x80rYyxYLUQG5jwxgq2PyqxjDv40z/CYCeXLkcq4l7TDUxVUki7Frr
+ VmFvRWZzKuSWGfUhOWw0Hq01d5iWaaxupkzgLVzzLl4o2HW0J9hTfXbjQuVYGiP1sU4iMUEmM1U
+ yGrA/1D7vhTQx2AAE8vpVirZwKeOrpBqF8F672XMiHl1Cg/8gkJzU6QE0xtJRTJoW4OFsA9n+vU
+ +E6LnEH6qmhr42w==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Wed, 02 Dec 2026 00:39:46 +0000, David Matlack <dmatlack@google.com> wrote:
-> Make run-vmtests.sh also run every test defined by a
-> <dir>/<test>.vmtest.sh file, so that tests in subdirectories can be
-> added without changing the list of tests in run-vmtests.sh.
+On Wed, 02 Dec 2026 00:39:50 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add a PCI Live Update test that preserves an endpoint on the root bus,
+> i.e. with no bridges above it, next to a control endpoint on the root
+> bus.
 > 
-> Replace slashes in test names with underscores when naming log files,
-> since such test names include the subdirectory.
+> QEMU reserves the routing IDs of IGB's VFs (offset 0x80, stride 2) on
+> the same bus as the IGB itself, so the two endpoints are placed at
+> devices 2 and 4 to keep their VFs' routing IDs from overlapping.
 > 
 > [...]
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Acked-by: Pasha Tatashin <tatashin@kernel.org>
 
 -- 
 Pasha
