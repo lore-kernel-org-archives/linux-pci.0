@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185829;
-	b=Dvdtxfw+BA9PpYMSGqws7W1JI6s/hDVv59HTYPa1QVMLoTcKVXKwheDlfvCl8UFGlM4/
-	 13UPCCKLTkI4KI/aCe1BTjDE1m0MCyNti+2Es0UKcp3AZ61KGeSwfC0Gxw9XK9DbIW4bu
-	 PtSYQC2ZZzHo6bblj9aTu5YS4fFBIsdqRYkE95QxylZv3/C+MPc3eqRcD74Ts/pzNuYZp
-	 lEqqclYSbQ18bz4e44/+ENwUE8yMxa2iMSdm7IrarrBv9U8lzfJSa1fj7vNr3WIhzF3Fz
-	 ZXpKzp6Zg7Cq9t4eZVY9JO7TH7wHZ7uhO0VHnm1L7kBDMRg7+/8cJ0kVOH2cP2Xt0fA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185829;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
-	b=wkadqGCBAXdH0bb+MTLjdJI+gDAWaW799edg2dtP+0TT1X/UOfZpE55U0ebQoT1f5lgs
-	 n9O33TdGl9vc/ugU/rJLwKIVCCr6LTbHdw6iGD6iC6AUVLW07mwWphdeLDyakbEuj8/GG
-	 syW2mZBM0DPNvzlT3lNguJ78Vmt4XFoSpG5dhodncQEiTg28cE2s1jCWi33JgC4AA/bMD
-	 xExswDqMcGXfmDvWYVwuuHMmxSrT9aFFdW00CGKveIDMSSpsUBnIj3idVDo5kuc88udFd
-	 mJdLCr0av9YZvEGRyiJVRb7m0uARLUsOjfK2CkgUO4R0W37E9y9jmaKwiJRpUlezCmA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Adx3otA5;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797192392;
+	b=C1BxvZjQvUPBjexgXf9ifjArIA6ifwk4afT8P4MPaodL4oszlQ4nVtRX4TDk+f4fAt4r
+	 Nm/EoseNu82K1t/jjY+zjTz3cQaC1v8XPa9nVNi0ja++KRSaOR6BJf5AaihAhIl1RXb3F
+	 fQuyrRjCbWTNuxV399WOkDHwOtK0YXeqKMKfjZbWjhax69hnDlSduJMPzY6PTIr44RlBt
+	 BJUq0N+mtuOaLlcq2mbv+3L1DknBj4zoqit3ZcFPa+RRI1E2a9wwbotl38o7WiwetP2yK
+	 pFkXCFMH/H+qEGUKZCsTfJoNIx5eFo2NbMIHLDFm0CMrh42OSsZf/61Z7WLopzyZFag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192392;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/q76H4mMswiykB5Dv7ev4BERd7sIfB3KAgyx9m4bm0s=;
+	b=uIWEY6KOyJaE2Yd6wLNtqEB6I9grWqHSn8lmESVASSW2b3RuUKa99qkyGwDqC5F+Niiz
+	 ngDnTUBLkuyB+27ANzVmmMJiI2prSacOSS/7r38stBx1HWfB/HEp9oNkGnGPLwTuPG6Qb
+	 xmwpNREF1kNDdF9dt/J39qkONlIoEy46dqVHe474Zeko3mnAupaDWqSnReI9gUIRryvTS
+	 7oHtLiyw+JL8ZVD8AFjguds+/gedlO9NU4wrIQBhL7nTZOmqXKUKAgLHvqAdwSfJRWsWC
+	 Fme6Hb27E23SgFkxFuXZjH8+xCH6q3gcPjc2DIYqNQzjsEwviJwfe3ZvE15GJs40xvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVMdmnvC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A42606A327
-	for <linux-pci@vger.kernel.org>; Sun, 13 Dec 2026 18:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A42606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45407606A31D;
+	Sun, 13 Dec 2026 20:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Adx3otA5
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f01f296937so22043975ad.3
-        for <linux-pci@vger.kernel.org>; Sun, 13 Dec 2026 10:17:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797185828; x=1797790628; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
-        b=Adx3otA5wENAW6zRO+4JMk2R5y93qMD689TiD9Xnrdx07LFTZ7MiJvj5S7ew0XEB4I
-         xTVDk3MeXLmy0vSZWzWPFi2++t/wnX3FAFV+A2fyva84TlRPdc/EXJg6BetxXsdEvUxt
-         1iqFH9OnbiODqQyv3ZdeikEqSTNUrAGJqKtEOEMlbDzFGkTJ4kvREmQR2Bphx+dY6S0j
-         KXdvrbW1fcCcc470hi45/AT4J1JY2lgbWOj2Tjblvy8If8AdJh3rRJAm/eNWiJaUDrfr
-         OPE0//s+MBe72a1X+8FsKX7l9cOv7qrgprR6oxm8bbTvVY1OdnqG0IoAfEnbpGr7nIN/
-         GQnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797185828; x=1797790628;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TYqXW1G/Jsu033SsVOWquMj6I8Q77EkatmG2uxBY0SA=;
-        b=MJvexHg2uKVl2GymI7WBSNvpjZzaA+6KgoC3doB9P0MJfxSplbtCSScXGREXifSqg7
-         Qfb0dNfrYfRAM2lmaXVfH7ICE28P+xEQOPEfO5w/2dbD/mx7ax19wkOeI/rEJM+Su2vH
-         BlSttL/Sq+LKseiRjlQGAttybldSjT+Ijkj5Yc8lyglm+Z3aOc3zHV0oySBBvOcKYUiP
-         CPI3mklD5n/iQPV56Q2NQ2hlmGnWFdK1Xt8Z76cP+ceZf7nOvJ9hPj4DKXjg1z+Par5+
-         IVP1BH8lIT0NPWE/H5drpYQvY9xsi5A8QWEJFgZqaAy+jvXxfRxcJcTNBEkBVElzgAjr
-         zbeQ==
-X-Forwarded-Encrypted: i=1; AL+hErFoVtqyfA4GD2nuG0IAiJfbEovgfgjIib7d0DlNtIsefCdUPI0EFokfIUUImfyWJFfDSqPTuJEm1xA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGw4+j9bum559ZB1GVNLN6qVcOrVOnDKS7dndbSwiaYuBkW0zbd
-	uYD6uCqUcp8Cvu1AtwgTTD2WiOPRPn/pn/MM1R8NqNwUlGpq27NfFDSY
-X-Gm-Gg: AZFdTZelCJTY1SIsC4mQuiJUcfbm7KxaF7jDp2qR6b6v9qo85CY9V7Hh6IvOZQ5Wex5
-	8viDrOSH4eH2TMhXtcK/ES3HOhtWjCZ0Ny2CAtcfd883UJq7JksOPLrwPdMkRhoF5z/wjS7PLnq
-	kVWdbWioHTpc5Cl9YzUW4cKr4xezuxtcQ68IBtyUy3OhzMzRmzhKw9LLb33KHb6ujvzr3GJhUyf
-	fyLKZL83YMlcX33lkko8Dx1BDSrz0akav6GdOv7G7e0vY6ekCoUnyu1zfiDjOxrfBve7VDGMQbZ
-	YD7fAJ0EA+c+8n5k3uBNuIGxg5u0mdNOISLPi2Wln5eR4jpsh7fK3qijYqpzhsfODoTx6rw6uzL
-	CFJmWOEUYu49qSgc4tv0vc7Pj+cnqHXQwRe7cAbSzNH4im4jN+Fs2+XoGzywI2EuUghxc0BRBJh
-	/K1n1sDfJQXKdHbhzxq/lTq3UuMSWl7IUUgslV05tuz9wL+/TRbIuK3PVnqiUlqWxf5BwT8QYFH
-	6e7BedoxG18Jh7qRWCUEF8Dmym3OGiusn6jevFh/jlWK3qiH8gmOHDHwcMuNcX10vHaENItZAvM
-	yEzGEbe0C5gD9xtHQFMCIQfoWaXrlG9cnp+DbY0vCOv7p+fjn8HC4yJ2S3Xq7+5+uSOs+NbmrkN
-	TdPlGr9Q1KBo3MWImB9JSqKRrK/ZjeAM+Ua8=
-X-Received: by 2002:a17:90b:1a8a:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b8e029200emr3918671a91.0.1797185828121;
-        Sun, 13 Dec 2026 10:17:08 -0800 (PST)
-Received: from localhost ([153.61.198.249])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b907039a38sm1378083a91.4.2026.12.13.10.17.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 10:17:07 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 18:17:07 +0000
-Message-Id: <DNJT7F7P195Y.2582RPGV96IVG@gmail.com>
-Cc: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <iommu@lists.linux.dev>,
- <torvalds@linux-foundation.org>, <gregkh@linuxfoundation.org>,
- <kuba@kernel.org>, <bhelgaas@google.com>, <robin.murphy@arm.com>,
- <saeedm@nvidia.com>, <leonro@nvidia.com>, <tariqt@nvidia.com>,
- <mbloch@nvidia.com>
-Subject: Re: [PATCH bpf-next 00/12] net: NIC drivers in BPF
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-In-Reply-To: <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
-References: <20261207205900.4033348-1-alexei.starovoitov@gmail.com> <d6678188-1f47-43a2-aedc-ef282b7fc2c5@lunn.ch> <DNIDW0DUUPSM.SKO3FPMDXOGG@gmail.com> <9ada54af-60d8-457b-9fc3-6b4ea1ae671c@lunn.ch> <DNJ8QPPJOSD4.JM1R6AHPUH9W@gmail.com> <cfd8f037-3987-4144-b1a0-fddf14849475@lunn.ch>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVMdmnvC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797192391;
+	b=NPZzi+nAcObnEXkRZN/h/Np1CoqDJo+MxGqQK+1ObexcCI44oWUQJ7TVMfY/FP+kSsIS
+	 blwJhfD5jpPw72nWmHKrnX2LFjQugX6k74NDlQ9oILCvKCcIZx8nDB5CTW0zVNDNB5To0
+	 985Z9mmBlumkz0BgIcGx5cyHSPAFDV0jM6n/+BAKJ/ffz8nbfqr58Xa28QZGDbvtD8yV0
+	 RaWaDCLkn6CzCb6lSqm3YLClba3C7jZRdQHpv4qTWcrP352J/KvxncdK+V0UGSyKo19nb
+	 FEMoNBRZ+rVB15v7+ixE5KYPt6FfbLMq7ph3507NynvK1enA1FcmXYasL6eUL7Qgulw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797192391;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/q76H4mMswiykB5Dv7ev4BERd7sIfB3KAgyx9m4bm0s=;
+	b=uLI5L3wNWhw9GUqs2ynxMSANWNhjXfEUQIwmdiGvm4U3uz3v2QyJ9PCbXdo44iNmr7C9
+	 z/JF8nTsVFl+zOWgYUfTz/4yyznC5CO3o6d9OGNvta0pu/lMH8iHkWhKydrGnlAAvkik/
+	 S6q9VVf15qSODR5f+y5uTpfftmj8kdc/hHCw5dorc0bED8HHdqVsjUsE52rQUMd54jSoH
+	 hd+/J2BJVNQBsdBwnmNWADEMjmdNa7DlH7+myXLsf7bFSUNQWMwZdM8JpQ6EQ4DDYF5Fy
+	 9xHQzoSxTXm1VAOMwNgVxey40NsOOR+JPI0w4ArJbuVC3FHyHx/XQaOizCrxq9y9JsA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 419C01F00936;
+	Sun, 13 Dec 2026 20:06:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797192391;
+	bh=/q76H4mMswiykB5Dv7ev4BERd7sIfB3KAgyx9m4bm0s=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UVMdmnvCgdvZbF1zKfbDVn08KIstCHnS4IXqJqOlapaf3xTvVMBnnoyAos2hDv0eH
+	 7/Biugo71VtnBR5WbdwN1la2LgSnX7poZB6x/i/cW+8qzELXKsxJ81JMteqSo7mBDY
+	 v5ZhEOO6M48B0bkNLoOcQ5OHRCCMp6cyTUqoWaWVgh+f69eIzy7JjFQmcvO4WsWtt5
+	 BJqianWHwrby/gcgLxldIjlcUpGWUKauF2WZsIwL15JtDPM2gDpZcynTzhb14piTQT
+	 UcBe0j5MMmvVRPTv7clgf6YtymPs7xG4dkd5dS7/HSUWSio6IyK6/eXNq+ELo9Jlu7
+	 N9tsNiT6+EepQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0F415367E;
+	Sun, 13 Dec 2026 20:06:30 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Subject: [PATCH 0/2] PCI: sg2042: Disable the Completion Timeout on Sophgo
+ SG2042 Root Ports
+Date: Mon, 14 Dec 2026 04:06:18 +0800
+Message-Id: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -104,52 +84,57 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALr6HmsC/x3MPQqAMAxA4atIZgNtrD/1KuKgNWoWlVZEKL27x
+ fEb3osQ2AsH6IsInh8Jch4ZuizA7dOxMcqSDaSo0aQNzgbDRsoQXk4Y3X1ia5euUk1trO0gh5f
+ nVd5/OowpfalQvOdkAAAA
+X-Change-ID: 20261214-b4-sg2042-pcie-cto-79d830654998
+To: Aksh Garg <a-garg7@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Chen Wang <unicorn_wang@outlook.com>
+Cc: Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Han Gao <rabenda.cn@gmail.com>, linux-pci@vger.kernel.org, 
+ sophgo@lists.linux.dev, stable@vger.kernel.org, 
+ Han Gao <gaohan@iscas.ac.cn>, Jingkun Zheng <zhengjingkun@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797192389; l=966;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=WeeklDyTcvzwER2fEsa3jAYrtwSKZNV8LrNaNjk0t+w=;
+ b=6EuVGFR6LPNUFBoE9xLAHFGpL/1Jhv3i/3ihHIRY4H+7iaGoj9hdpApwkgWEi4LL9pQGF9elG
+ KbKnpKTEOB7BXkSABEKDJ+inYKZIVc0mJcaJWlIofcxzjwymkB8r5mr
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
 
-On Sun, Dec 13, 2026 at 06:40 AM Andrew Lunn <andrew@lunn.ch> wrote:
-> I don't know data centres too well, but i expect those have enterprise
-> grade firewalls protecting them, and a BOFH maintaining those
-> firewalls.
+On Milk-V Pioneer v1.3 with an AMD Radeon RX 6400, the SG2042 Root Port
+records Completion Timeout and Unexpected Completion errors during every
+amdgpu PSP memory training, and some boots hang. Patch 2 has the details.
 
-A firewall doesn't help. Untrusted workloads run behind it, in VMs and
-containers on the same host as the driver.
-9a24799e219b: any user could crash the host through mlx5.
-2156a29aecff: a VF could make octeontx2 write out of bounds on the host.
-No firewall sees either one.
+Patch 1 adds a Cadence host flag to disable the Completion Timeout on
+the Root Port. Patch 2 sets it for SG2042.
 
-> End systems, devices in SOHO, homes etc, are much more at risk, with
-> maybe just NAT protecting them, not much more, from whatever is going
-> on on the Internet.
+Tested on Milk-V Pioneer v1.3 with an AMD Radeon RX 6400.
 
-That's an argument for bpf_nic. Nothing in it is specific to data centers.
-A PCIe NIC behind an IOMMU in a home PC is no different.
+---
+Han Gao (2):
+      PCI: cadence: Add flag to disable the Completion Timeout on Root Ports
+      PCI: sg2042: Disable the Completion Timeout on Sophgo SG2042 Root Ports
 
-> The point is, you need to show the framework is not specific to one
-> class of device. A USB-dongle would show that message passing
-> transports including I2C, SPI, etc are possible. These are seen in
-> automotive networking.
+ drivers/pci/controller/cadence/pcie-cadence-host.c | 8 ++++++++
+ drivers/pci/controller/cadence/pcie-cadence.h      | 2 ++
+ drivers/pci/controller/cadence/pcie-sg2042.c       | 1 +
+ 3 files changed, 11 insertions(+)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261214-b4-sg2042-pcie-cto-79d830654998
 
-No. The framework is generic. The ops are what every NIC driver does:
-probe, open, close, configure, xmit, poll.
-Rings, descriptors and buffers are up to the driver.
-igb is programmed through registers, mlx5 through messages to the
-firmware. Both run on the same ops.
+Best regards,
+-- 
+Han Gao <gaohan@iscas.ac.cn>
 
-This series has shim for PCI. USB or SPI would be similar shim and kfuncs.
-That's just a bit more code, not a differenet design.
 
-XDP landed with one driver, mlx4. stmmac got it almost five years later.
-No USB driver has native XDP to this day.
-
-If you think the design is not generic, it's on you to show why.
-Which part of it cannot work for which device?
-
-> stmmac is probably the most used ethernet
-> driver, since it is used in so many different embedded system, and
-> embedded system outnumber data centre devices.
-
-You asked me to look at where the bugs are. In the last two years mlx5
-had 47 fixes that mention a memory bug, ice 22, idpf 16. stmmac had 6.
-
-stmmac behind an IOMMU fits the same design. Without an IOMMU a wrong
-address in a descriptor corrupts the kernel, whether the driver is in C,
-rust or bpf. That's a limit of the hardware.
