@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179266;
-	b=mknNXB5zWw9M17m2oyu1t1TRw6neVdynxGJN1Zli6ObjMMHxyM2Ja5wU5S2ngrjfeTLe
-	 SPau4Tifmgyyq1nIRw5URrgzQ4IsxBBB31xuA38/m4l5pEcoQN3o2uJ1vAuEiLXbPf+Dh
-	 XaRUOWeceJJdXBIifPF8WnZgP8L8ANE1CB8cIy3uKH6QgAaSMBQa246lfsHnHUaGMeew7
-	 tNgNcch6OdktiLXIQ6xKmoWrm028iYZ7+7UdCJB5crrCITszQ4B+ux0YqD3ULRRyxAc7P
-	 aP/gh0g3nO2G1hqwIcQ8c4Vcji0f6buw/DaB9JYcKBSbDsvT/rBd336Yw4pKuI/d1yw==
+	t=1797179274;
+	b=1yj2czWWRLUSOhX/fH7B/zaS6lpX9R41oL7EcxtywncYBL0OFHXZ9zi2GruimlRl4Abp
+	 t/5ALYJKpDNEDBThFjfj1GjHYPm2fZ74CBumb6+gGWkVQ2zy8JSqLtZuf73qAx3q2Q/gw
+	 tRMVgtKsVxWQwiBJxA862BiTyjWNMIwUOaIHtJngEQFJytwZBMo1RcUaUlVWxehQxLf2V
+	 MFtH+rgkK+GcQ+cs83/TuSifYOLbTsL/j0wWjhLU9BePsz33kQr8P8tSpXlNMgA/x3J6r
+	 ucvcZN0tumUvK8q6xfVb3Mhi8v7I1kXquHngT9ElSIPEb3OFjXGLgUlZcEmKWgkXMQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179274;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=g2YR+TThvlmiriKu3P3SQh/uEHzqOtVbJh2SoR0qUqM=;
-	b=cmzKvB3yhK6Uz7s5bHR3KlbU+MgKr455D4Z6c7zZmhgvUzY1I9w/k/ZEerdOhLBPetfN
-	 VY+dIadY1Mce5H9U+a+w0afwfuBd8wGMtci21L8sRr8+h46RPeT9jJvWVtfuSkwgwzxCP
-	 gtqy+H53NBZuXLTzoWC5mVIdRV4c2xXutrYrCeG2KSIuOtd9LDAP9wOytRusjWJZa6vbw
-	 rfIGEC8nnyXv9l54UkgYH7Cc7Jt4IZIdgdqWXzCVbP4wXMO6sQQ4lEmHgnjYy8d5RXG+n
-	 9GbY0fE/owp1ITZoT4Gw8ByE07ztcymTpTEju75RE7Hd3ABb7DqM7Ytj9YYg6Q+ZHnQ==
+	bh=rCqhC0On5N9sg+LoNRXPLKJn3s9CVlpEnaSDMrO8ksY=;
+	b=BPALDL4Z1nyPcLJ5Lh/baklel6OoicYp9fxqxCE9kKysTrd5hsyzCS5bqZ6xq9ciMHYC
+	 Jpr/kBIBtydUSjmCXXlvuzvmb5yPwUUPmWrCa+tKvxPtPy+X2aI/EFifrAyBvSz07YLqh
+	 3XdN6tdRUKmsYV9J/1yLK+pLP5c3a3AhcOUysuGe2J3nzI9rR3iXRZlKfbljkkuMiZz6r
+	 CfVAmeG8rB5FFUSZhJS/nUGNbOK0dqmoQk1fIg/h1D85TKzbm6OwCeRjSizRB5j+S3tgp
+	 sf5spDMBcPKdjjzMEneiOQK5M/ZujnQ0ai3ecuUAt1JXzIN6iPC4snyaaGYPjv3tVQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBWe4bnF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaoAuR5k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5880D606A31D;
-	Sun, 13 Dec 2026 16:27:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12878606A327;
+	Sun, 13 Dec 2026 16:27:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBWe4bnF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876D91F01565;
-	Sun, 13 Dec 2026 16:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaoAuR5k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7D91F00936;
+	Sun, 13 Dec 2026 16:27:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179266;
-	bh=g2YR+TThvlmiriKu3P3SQh/uEHzqOtVbJh2SoR0qUqM=;
+	s=k20260515; t=1797179273;
+	bh=rCqhC0On5N9sg+LoNRXPLKJn3s9CVlpEnaSDMrO8ksY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iBWe4bnFYFKrfgBYPtu6UBpLx7zFnrcB8fYtyJAPoXkmhjivu9mYBCG1FUVjnlcHx
-	 WodLNv/wkkNZFz+tXzlUswOn4zTRRQzmyRk6x89zR0j7aF9TV9r1sHW9VCymtnjqwp
-	 +TDH2e/05OqvJIo3KXU12RL6K+hueqbLMtgNlUiO9q6BJpJyvSTCwAIfnxGnkPVDAa
-	 KGVdHPWTnJePT+DW8OXWlfCq6NWDUCA/5nMxe5izJ79BKPj5dUBnxzbgHOSALuTo4p
-	 QV1HUwdVaLfySlSbGRf8t/dF/+j7rT8luao/t3/7qmzaA852HKbIBAIVt+NpYKoYxg
-	 k4qD3eLoluFng==
+	b=SaoAuR5kPedRcTUPHiP00INauYT/5m2uKU7dRlfSLIkw0M8Ut+rjNwf5YS4wudJjq
+	 5xO9xPV9b1JaHLzIm0iFMYPEHcun8EGOSqU3xpAoU6pS6VEXngabNAi/Yx0cfwCKUD
+	 Qjy3BUyBpMMGCfQpqrPGNCPWE+HIOYz5DjzrFpucYbZMhRtZAmW65uqPV+dF24rB2C
+	 5bbxOAHWma6Dllc6UXR5wcOE8YlXg8CC78adyVa1dsyPkJTie8ExH0WzlDHQAtNwFO
+	 UjjIUPfZiAo2FpZGUJUQtJHjrBtiTqqIkFAhGPlKKDNzvIt11mtnjZm1sror8EXhE4
+	 YucLk/1RbU2jg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Minghuan Lian <minghuan.Lian@nxp.com>,
-	Mingkai Hu <mingkai.hu@nxp.com>,
-	Roy Zang <roy.zang@nxp.com>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev
+	Marc Zyngier <maz@kernel.org>,
+	Gustavo Pimentel <gustavo.pimentel@synopsys.com>,
+	linux-pci@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 07/11] PCI: layerscape: Read populated phandle argument instead of uninitialised stack slot
-Date: Sun, 13 Dec 2026 16:25:03 +0000
-Message-ID: <20261213162627.3282537-8-lee@kernel.org>
+Subject: [PATCH v2 08/11] PCI: dwc: Synchronise in-flight MSI handlers after clearing chained handlers
+Date: Sun, 13 Dec 2026 16:25:04 +0000
+Message-ID: <20261213162627.3282537-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
 References: <20261213162627.3282537-1-lee@kernel.org>
@@ -74,16 +69,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ls_pcie_probe() passes arg_count == 1 to
-syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-and then assigns pcie->index from the uninitialised stack element
-index[1].
+irq_set_chained_handler_and_data(irq, NULL, NULL) masks the IRQ line
+and clears the handler pointer without waiting for an in-flight chained
+handler running on another CPU.  When dw_pcie_free_msi() subsequently
+removes the MSI IRQ domain or the host controller tears down, an active
+dw_chained_msi_isr() can suffer a use-after-free.
 
-Replace u32 index[2] with a single u32 index and assign pcie->index
-from it.
+Clear the chained handlers first, wait for any in-flight hardirq
+handlers to finish with synchronize_rcu(), and only then clear the
+handler data.  Calling synchronize_rcu() rather than synchronize_irq()
+avoids polling IRQCHIP_STATE_ACTIVE while handle_bad_irq() is installed.
 
-Fixes: 149fc35734e5 ("PCI: layerscape: Use syscon_regmap_lookup_by_phandle_args")
-Closes: https://sashiko.dev/#/bug/linux-8ffdafa5-5a21-45d2-be37-1b51f2bf47a8
+Fixes: 7c5925afbc58 ("PCI: dwc: Move MSI IRQs allocation to IRQ domains hierarchical API")
+Closes: https://sashiko.dev/#/bug/linux-a392f803-d749-417f-bb89-17e283cf6476
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -91,38 +89,37 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/pci/controller/dwc/pci-layerscape.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/pci/controller/dwc/pcie-designware-host.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-index ddc1868b7f0e..8b2e9d819768 100644
---- a/drivers/pci/controller/dwc/pci-layerscape.c
-+++ b/drivers/pci/controller/dwc/pci-layerscape.c
-@@ -325,7 +325,7 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 	struct dw_pcie *pci;
- 	struct ls_pcie *pcie;
- 	struct resource *dbi_base;
--	u32 index[2];
-+	u32 index;
+diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+index 093e1f9b8bd4..321e1edd97d5 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-host.c
++++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+@@ -238,11 +238,22 @@ EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
+  */
+ void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+ {
++	bool masked = false;
+ 	u32 ctrl;
  
- 	pcie = devm_kzalloc_obj(dev, *pcie);
- 	if (!pcie)
-@@ -354,13 +354,13 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 		pcie->scfg =
- 			syscon_regmap_lookup_by_phandle_args(dev->of_node,
- 							     "fsl,pcie-scfg", 1,
--							     index);
-+							     &index);
- 		if (IS_ERR(pcie->scfg)) {
- 			dev_err(dev, "No syscfg phandle specified\n");
- 			return PTR_ERR(pcie->scfg);
- 		}
- 
--		pcie->index = index[1];
-+		pcie->index = index;
++	for (ctrl = 0; ctrl < MAX_MSI_CTRLS; ctrl++) {
++		if (pp->msi_irq[ctrl] > 0) {
++			irq_set_chained_handler(pp->msi_irq[ctrl], NULL);
++			masked = true;
++		}
++	}
++
++	if (masked)
++		synchronize_rcu();
++
+ 	for (ctrl = 0; ctrl < MAX_MSI_CTRLS; ctrl++) {
+ 		if (pp->msi_irq[ctrl] > 0)
+-			irq_set_chained_handler_and_data(pp->msi_irq[ctrl], NULL, NULL);
++			irq_set_handler_data(pp->msi_irq[ctrl], NULL);
  	}
- 
- 	if (!ls_pcie_is_bridge(pcie))
+ }
+ EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
