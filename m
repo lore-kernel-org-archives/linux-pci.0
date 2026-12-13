@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185320;
-	b=w5jmqAszEdTDrNKxFBAeuhVbsX066M/xongpb4IzbQrJj43dSyJPP+yIuNjUGXuFXZts
-	 Cj8gegZO5jGuz0YJ9qjGBpTO4MO1k6hDnHslufenoVM/z+nR+dhW/3hTtUGmBf1070v0+
-	 B66Vs2onEuBU13wu5YvPJICxisyp4vfo3Kz6ItpISiKgMPQNwaAQRNMis2IAX/dEu8MK2
-	 5+j+mKFXpyMx8nkRO6W5s6BXLFWOncsZO5/XVOpQPnuPBBv8qQ1RubBe2NQclWe75F2bN
-	 kZF2w2G28kTrPbD48sSuQnpFlxstHuaLoemVkR14BqzOh/HySnQK+2tc6lNFWG2YLlg==
+	t=1797185318;
+	b=TZcXI0f/z4N3OCM0VcoMAlpO8WlNeEeKA4TLc7wHSOOUlP+i6RVjPa6t3o6AM4qzJa4V
+	 22CBlymw14TllcjMaBc6csyfuK8ddyAg9x2pzZcK7WjUxDu/oJRRP/zWqj5yNzcRQoALf
+	 4nrgimflXiE5CJW8GelA2VHUk4Ch3qnaCgfs1ylC5rzSbhQS8TZAoUW/OoYDsU0QfC+f+
+	 5Y/ScAe2Q0HVloGohFMxQLGW/T86iwhVU55zDVqmP+Na/bTgTNWC/LMvCQs3RlVccSY7U
+	 NsvpyQBd5rqHZ042V1j/Z9+v2q0il1e6G3JrZhZ7iLiq0K6yQchpMWC+AmJPKuIlZEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185318;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wmZKTH/X5blpZfgTAIbNzzhtufPohb52Q+bG7r8TYyQ=;
-	b=r6xC3zi/qKauiO7iamWXP0HVbdJKHw5k4BuR0xLyIdv6K1sb+oj8r+D6Lujvz2sF2Orj
-	 vmUhWvoNfjqCeaoKvPBItKjFAY3cs/6CXJf5nICLM+siPGNt3i8IDd6kd3j0W/jspLsgu
-	 OzEyXGzl33EN6XQvGt3mGI6Tdxm54uwllDLf98daebIHlRKx2Ok64Zro9QzA711+QHkm7
-	 XK2tYUChCkRyVYxuU9OMUlKPQVwUtx44yTfb6z6qx6UeDV0Szbb5lyd0k6zvDXkuYNrRZ
-	 6+r0zCLZAPeS5Gh2pglidhtSdwdTi3jf1yhllnNScM3CfBu1FGdPMDC+XjwshXDFNSw==
+	bh=F6T/jBa6wFXpCXhIKBJboexJkwl1GnrKL7ncNmzggLs=;
+	b=4whJ1bxra8fFXInMb5RictU0zLbkP5oFtFSj5zzyr7XQCyUPjEHVe8iPLURS7e1sm20T
+	 ieqNxn/OUPzLx097nyXStq1qSpoPvA0feAMIc2q/IkDBBW6TIQo5HjwbgHf/0C5VMtKPf
+	 y2zZb3AVJbb394aPpUyT+V9uTNVVLj1kX8ZlOudYnhSoS27kmaDrCF1qBT/rl/RdfgSAP
+	 zAVuNRwNdXqf1xuBd6eiym67QcSLEvgS7NTZ0tulNTB+WYRrqzBX+vBHLNZ5ks3oI6Qbl
+	 9D6Xx63GcxySb4NTVkFMS8u2ohdvyZ2z80AQKMLtsE941gcH3+MlZTxZfDQydMHbcTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7EjNWUd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqwoHe2A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD6A60A2608;
-	Sun, 13 Dec 2026 18:08:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7EjNWUd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649321F00936;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53776606A31D;
 	Sun, 13 Dec 2026 18:08:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqwoHe2A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914141F0156C;
+	Sun, 13 Dec 2026 18:08:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185320;
-	bh=wmZKTH/X5blpZfgTAIbNzzhtufPohb52Q+bG7r8TYyQ=;
+	s=k20260515; t=1797185318;
+	bh=F6T/jBa6wFXpCXhIKBJboexJkwl1GnrKL7ncNmzggLs=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=l7EjNWUdjqR66gG+hF0SAtXfpZOvKfEnxmNvTzt43pI2lx1dnzdqmc3rhMB86PgyV
-	 nct/ITMlPAN0W9u6hQG77CdCO+E546qycPNrPBu7Y5EDGPKCewuoGLw+K4CVN4+CTY
-	 WQQ1AGARNsaZawUrUjjWzyplZ9iycf9DVigwJyyYZI4G3FrRsXuuXRbuvYtoyywR9b
-	 rPwOIrsYkIcj1zsgWT4bgcIfDgsMt/WBiZ+f/oGWOPCHG+qKL5LNh7+iVmuTdOeUyv
-	 1JMeWPbwBi0prAt+SZDGHtVdH+bmoEQMCKPge2+obQuZnLmov/pOPC61CKZZNrxbI6
-	 kEqzAovQLkxGw==
+	b=bqwoHe2A+lKpW7qkvqHdlm0YJ0qWzSAVyBWzeDtX+/1gFusVWVSBoAZQ8u4vYrFrV
+	 j9LAhQRLfJKwHYZ8sYRiB16ZNF11mR/2fnfpBdPvxO/1iSg3PtGtXLAKk/al+L+srI
+	 T4ckJbD3cBQ9hutDIXaJt1FA5/7f4cY+NqVg44s1ZYzijM+2CAIJz+zHrND19ow9HS
+	 TSO2bOAbH8CJ84kGVPNl4dU1VDYa+L10WrV0vhgo+MIeMXe6oujrAcKh/Qk2st2jlc
+	 +aJm1O/bTt1UeXKGIz5+zrXRivLr1Mh2k9r3tczks8i9jF0L4cxnVfN1JbJW6zgVkB
+	 fxx832+hsZRug==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 18/18] selftests/liveupdate: pci: Test ACS with
- pci=config_acs
+Subject: Re: [PATCH 17/18] selftests/liveupdate: pci: Test ARI Forwarding
+ with pci=noari
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -68,36 +68,39 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-19-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-18-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-19-dmatlack@google.com>
+ <20261202003955.3607156-18-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527496.320979.4658498151151318243.b4-review@b4>
+Message-Id: <179718527495.320979.7575670596735500825.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=467; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=EtACP10+EidpGjJfRo1brtZ90tmPw8mCZfLSAgpCtwY=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8EM3ps2GfSAUbw+t6UtzTZkka+Bt8Xmo6Zh
- W4+m5A1kW6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fBAAKCRC7dyhM23N6
- 3v57EADAyi73TI2jAvsBjcGkvbv/1zephn8W/6bUSWWL+xcTRw0fKtcO17XNmqCM7Y/fGEjNR4d
- mBIxR258SGD5xszufBDNjY6MlzVNmYR0cQe8nhNIXw3dOYyJyAoZGlMWD8ZALcABgXNgM6B0csC
- cboJrUzRLoUSLead5hwKp5plmyXSFKSAkI5yu5Zfor/9i2xWJyLfeLSHYt8+kbeOYbqcVpXJ3jh
- vETvXJZagXZh9LRcOJvAabGwUinDHPIde1jcf+kU89UeRGGcKJoxsyIxDnoMA1FcITemDYsFGXn
- Wux1SMm2IaRGCSOy2y7TxSFJ9yHJaECxYm0jLBBJYaGc6GUYKIzix3MuMrbcvvXvRBZTreLtb/E
- /6BrucE60RLEaHw48e7QXxemkvvueGv3GbAfG6RrVe2B54lFJam0Moa4Bp88mm+9e7CVlYNTgEa
- pQekYMYIClOAl6R4clBjUkk/w7ZxIdMnHwSl09BlGiLbBkUOehY4LviAXbS8SN+1ZZ4UBgEJb+t
- taITy4wnzptYlgJkVgNYrsB2OWDJtTwr4oGLbfFtlJk4JkY3PRkjmOmCcuBvTQx5NXFJJOTO2CT
- oLxfUxsPCR1D9+dumSs5nQreAym5W3lXxqLPv1qL9wmvt6kZBZsa/KQMb0SLxyusjMwm8snahKb
- 4trX9xE++LAQ8ag==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=690; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=qxpBpyCu6OFi4odTGoP9XI0LI7rbNZKsAQJRWH4jlHU=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8Efee9lvXzn5ASK42FgmP8wrZGedsPdiiWN
+ qf1Lb0WzVSJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fBAAKCRC7dyhM23N6
+ 3jf1D/9oeMRAzfdpy+lPz2Vq9c4A1dNMoOPNFYtLLxmfjWMw72eZlQSaTixjQs5IjGf8iZaEJ7y
+ wmtFHf0/SQXxf48NplsK8jdpN1U+2K6uPPubHm9Gm1D04hR3n5tvV9VDM/32sjmKH57BjgHRSh9
+ hw4P2xVX4QUVoG/NyW51vtyf7TM4OFzBABHbb4LGn6gTSPTfDiTl0acKiG9buEHr6QB0xOLplhw
+ 6QvBAm107Fd7Cds5yKTtfjXV9xSrJY8A55Bb7PHmwGCvdZ2t4FBPC9UEGN8aZzGtIsSO7QtIk7y
+ QrK4l+5a1fyDn1LhcROJpBvHfLG4r0eSGH7R00RMe571SgY3J7OF76JlDnhbVY/G3Gl2q++976q
+ VuIThAXUtKdvWyXHk2mxdZV6XT+BMHiikzohOxhXG8QT1Tz4d9tHeBQNHqtvASZiAPPayGLQmmC
+ ftbdYeNc4rR3SNRbmJKiUE7d4ZMmgBbjDbqaMRHB54R2Y/P4kox9pdsB2GniB0+j9xK5SKbzcpi
+ inWglUzBIXWaqeosTGNr2530edKgu0Blf2m0bYkFQ8/vjujd63lJB8eYv3S/TIRgow77OapUosI
+ dVRkGPB83nIzH/HQshR3bOBUEPQ7UD8W+0U7P14VskvFatQs/4pi6P+HzKWVgjKJOvcdS9HnyBX
+ ka7zD0IGnTrHiXA==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Wed, 02 Dec 2026 00:39:55 +0000, David Matlack <dmatlack@google.com> wrote:
-> Add a PCI Live Update test that configures different ACS controls in
-> each kernel with pci=config_acs=. The next kernel must keep the ACS
-> controls of the root port above the preserved endpoint, and apply its
-> own to the root port above the control endpoint, which the test checks
-> with -x acs.
+On Wed, 02 Dec 2026 00:39:54 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add a PCI Live Update test that boots the first kernel with pci=noari,
+> so that it leaves ARI Forwarding disabled on the root ports. IGB
+> implements ARI, so the next kernel would normally enable ARI Forwarding
+> on the root ports above the IGB endpoints, but it must leave it alone
+> on the root port above the preserved endpoint.
 > 
+> Add a -x option to the test so that it can also check that the next
+> kernel does enable ARI Forwarding on the root port above the control
+> endpoint, i.e. that pci=noari took effect.
 > 
 > [...]
 
