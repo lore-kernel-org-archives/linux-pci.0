@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185298;
-	b=whVQgvQIuoDe7rYFwjUEXC4O8T6DlAgkENB3imzsjOK5IsttSw6D3cijTlNRisT8H7jr
-	 kvkYYpPZlZ7DxJZiXHEkPYBPemJYeZ4med7I6Cs/5wnAqUj8DrFvoCKVg/A7hi+zvCkYa
-	 SrhdqkyMAsSC12uIGxUaep8zxmA8OOZpWgAKKY0eBRUDBfToNaGRdgIzdgpLoewocZ7Lf
-	 sctlHChDeFeVMtTt6mL9kkRk3XUWX3hQ4MTFIIDMAF2Oj+UCsECe8qrzdbL4QOtNuPTGl
-	 Gl8wXB1lzbJkuDHkcTYN67bjBrAehMCANSxY/xZWdvSeo710WG90GSoObGLNJS5+QYw==
+	t=1797185300;
+	b=SD/I9ciee3PEYqSVFKlowzRMiY5JQ45Lo6Hife3tgkMaf845Qg13i1wZSYcDMHBkiLxp
+	 4r1QANl5OWXnOWsVdu/7MyeUSppbMd+ZNAZOKg8f6YNcUexMmWkQzG1uTJGm8gQbtmYUQ
+	 4L5AoDaQISNnJrmhsfBz7DQtg9OMWFLd3CPUv15XokFpRb3g3iEPIZkgh2IyrsbQEZfOE
+	 FImGVY7AVIVPJW8zDhq2S/nyw99Cm7TIDqnv32NPAOnzlImfbTUIwLBptI3edy3+Sf2Ie
+	 SeFF6XedfHXy/Qa6ZEXRmJVrY83XPvcBA3iln86szCjfJHuf7riBi0asTzDfyFtcjgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185300;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=KhxcvzbMZCVfKXYyI3IK0UREkIoo4hWVwsY1J1NGACc=;
-	b=q3nPeZ/Z4H1iddHY782tTOQNusLiWT8dKAlxY+ihZhjnWIZVQTOOthgKZypmht4EeBG3
-	 ZZiDSgZLPQe6ZXd7ZzLzj9nUVCuUAgCaC6NOv55+pM5MljdKrhTdpeB6hCPrvVGPK6kLd
-	 yCjb/+irUJ42o13kuEhqR7tspEB1v4cA5j+GGwxRx12KdJd7Rgn3vV8fEAJZE1EVz52Qr
-	 Ln+s9zDtCZwLGLrq3AHyYXB6qxFHIBFQxrLBS1R/peSe6SGHVrwgYgUMV53UpHfG/Ryu7
-	 dRDq7hkf+imneleMYAwwR8LF1o2Ioh86L39uMCQdXmiHgGR3Mp+b2A3bSmUuOImbViw==
+	bh=cCIS4lrXTT2QB//Zz283Ho8Xi4t2pboB3B8/PAvjACo=;
+	b=5AhfwKioOOuYR397iOCSRrKt9Nd1d01Lsf0nqCKBTiVPyD1Ew8/KavLprbKaFVZhmGSL
+	 S5fp1TFGzdKA6OwV/bqEvs8ROZYk2r+EQs4Mpy09+7SyhKHXyZD1N+erg4HySG1Rz165G
+	 QalknvZLGzMe6RVj3WZKPJsb+fj9dLRkOLInsSat805lYdJJvNxr2Q+AmZ9W+qXfEdwIi
+	 hTCIaJihVPBB1unq6/jwjbERD4EHQR46SA87dNX4OQfi3fMW+0sJ5S6cLIPrj7SL3zQVo
+	 dRLz+nVfLgFEFgyAylSYVWeBMCY4V9gIP5ts7PEQ8V6CyFrmqhtMlzlJFhIhG2Y2QYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FekEGpVA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti1hzDyT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4407606A32E;
-	Sun, 13 Dec 2026 18:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53310606A6AD;
+	Sun, 13 Dec 2026 18:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FekEGpVA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C68191F01801;
-	Sun, 13 Dec 2026 18:08:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ti1hzDyT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9347D1F00936;
+	Sun, 13 Dec 2026 18:08:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185298;
-	bh=KhxcvzbMZCVfKXYyI3IK0UREkIoo4hWVwsY1J1NGACc=;
+	s=k20260515; t=1797185300;
+	bh=cCIS4lrXTT2QB//Zz283Ho8Xi4t2pboB3B8/PAvjACo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=FekEGpVAKInomOqpuaPqbUGperOWkOnuZZVR7wc2ED4A0aTiA9go+UtIYvX0HhePC
-	 iE2Q9TIG3qjSjR93qqsxddin0qnOrze9d+00iyInVr0jE7d+sVrtXhYntPFOXXlMlT
-	 kvU4CEiKQzk0f/kV2pucghvOa0L3LZWO7JfnNOH0pZDNN+9tIJkBMZ3ACJGz2r5Qzy
-	 A4ttlTRCrR/YjJrtr7qIIJvtjdxxY7qQXM6YusckilUV5RFicemXErtJQbv0Mb2L24
-	 71j7qdrBB5HDkPmxgVdD+S6ZdgntrkKeIhuKRaez0svwj99yzHCJWhA03jNbL4dMzC
-	 D71na2SlC5zVA==
+	b=Ti1hzDyTkr9R2dFW6qSW31Lc4waVs94WCefMM/OoikWCes4nZ1jE1G86GtXplqoRD
+	 hZKqJJ3vNaCg0oHxFw2ab3cqqH5TjVwpfR9iCHq4+noZil7OK88nyB9ngEtlrp9DG/
+	 qCPxTAVmLYYGhGaE8UY13MhJ+Jl7hxiZVJVDEJYvCxaR2amOiB9QFq0lRW3aKpIv9h
+	 3AuFEiid220bgo4nHaXy8C4cvqbPMXgoKnOXYWpvxJ4nZg2CWkw0IgoC7codhxpn1E
+	 +BSijt6ukCNEFXOWCCM81e0UKIPTqhxsQWVhL+0/NRERE2VUctJWzw5jfk3uzV2OeB
+	 53JuNJEaZ5vHg==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 06/18] selftests/liveupdate: Support test definitions
- in vmtest.sh
+Subject: Re: [PATCH 07/18] selftests/liveupdate: Support kernel modules in
+ vmtest.sh
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -68,40 +68,39 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-7-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-8-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-7-dmatlack@google.com>
+ <20261202003955.3607156-8-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527475.320979.10800870345717129838.b4-review@b4>
+Message-Id: <179718527475.320979.7908088563585361013.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=561; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=y9XEap5AEDFkWdw9p510X51nyWjH1Eem0VScvcZYVSQ=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8A9ryYtC2bN+IH2yxFdHq9k8djq3lZp5yh2
- L1Y4LkQ7zOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAAAKCRC7dyhM23N6
- 3sUmD/4jzxzz8XfwMEKhCsWIqFxgPDqap/Tf8pHH2e6lbtrAQNGn3kgS2xf+a7AgH+uu31BPpaT
- ZmnEQEGjkwlNyD3DltuT/g+4KlUraCqH9l18M9KcJDYBa7uYlw3nwq78jaOF1Z6lvoHlR1sVDaX
- BBjFZk7yr7akkTGjJhPLdjKPEh/40WRhEFXr+gWe69ZdgKY8WVeeR8SaZAE1xMnam0XL+J9qdNG
- s6q5Do5BRNBq+amTDWtOAqacl+HGPVR4T+avfOVBE/nhQbzTicrzTXrRy4PVVzHpcqkeO5JxwKV
- 5pcbjQz+mdyOjwNwK3pf8lIoU3VBM+TflkDI0OsGMz67HWj56Tf+kPDbvPPiCtB2PPH34XEenAM
- UP8/GbLGa4fEplWOvLlzT97biMeOpgAUU5xMrPvm9+Rea9wbeoD37m4HQFU2MkarzksXJEbd/pJ
- crueLUcJNTOhnfB2jiSMSxC7ms+yFFYCO8vD4b7SEPmOPsBErD3kGSOLwI9KLE/PjG1xmYpOEsu
- pijKslGjO4ghpcxDD9//+DGiF8nSXQMdgTaWhtSw6mRkZ3sxe3O8KpsR+jN7G5Yf8Ta+xqI+kY/
- sHBh5TJT7nOLz7JNLpl437/0nirAjjqT4QuDNFFanSvCha6A5SMBU+VbpvSQjPUTTUbRwMl4dXY
- DVkQm1Xv7rL20XA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=548; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=ZnYvP3m41uZrZGizc6M1eywXxRrKfbQ0u7aFHgj1LJ4=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8AfkigpKiHBY7fARitnkiYftDCzUU6FzXFe
+ eM4WRLkGO6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAAAKCRC7dyhM23N6
+ 3qYyEACa5MZB4G54WknQfp0GUGYgid7yJJANLSDrilRo0N3RYR9Jw2GuzHPcp7zo4cALF9PcHgs
+ BDmWgZsAQo3heia5zCsnn1sZFKyej2DlES5pK/BMbS77q8oJiWT93b3FaBxaYwT4kZRbR/I9JsP
+ STf2TI7OSBMRqC/M1GKzH+qa58sZyS3fFcBJq2P/Xxv7fm7daxBPEcz2fUnE9yFqhD9c0P2fAvJ
+ cqTGCONIXxF9iyqSHVW0CrHyOv3g/en1CHMoB+Rd0EEqpaH8nwv6WhH0Wt7hudQug6LwUYKrdIH
+ YE5RvmDplpAuQb9voAzKm4cQkrFW0bRaAZ8mGPnM/bCyQr49nsRj7QJqyoQbXWEhFODL1zmbh2U
+ CYsn5Wed302/k8SPKDE7CekFbqsbILwKnAsfV9NZZC7aWUCfq4xV9/1c/ydUsDl1WCRf1rQOefV
+ iVMUGnFngR5pqO3EmyKjRcUSL3OHPEPdXF5rkhI6YQpjAb7muxRvtHqAdTceYWGVbFoyzormRny
+ USh2ozzWOKEWKwTPClgTI+EwmkP+yLD1b0LZNYOtItIzjIvrBcw6xoGz1CasltJitJgDseyKIfd
+ vr82bYWyiySdvqHmXISF/DLn0gx1Rchti/+GOV79qmlWx1Wd8OcdmTKdYM1zTJHZ8FvHynNrIH5
+ 64pGqlOrjsKlmTQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Wed, 02 Dec 2026 00:39:43 +0000, David Matlack <dmatlack@google.com> wrote:
-> Allow a test to be described by a <test>.vmtest.sh file, which
-> vmtest.sh sources. A test definition can set the test binary to run and
-> the arguments to pass to it, extra QEMU arguments, the QEMU timeout, and
-> a host-side check to run after the test passes in the VM. vmtest.sh
-> writes the arguments to /test_args in the initrds, and init passes them
-> to the test binary in both stages.
+> Add TEST_MODULES to vmtest.sh test definitions. vmtest.sh builds the
+> modules in the Makefile's TEST_GEN_MODS_DIR against the test kernel,
+> and places the listed modules at the root of both kernels' initrds,
+> where the test binary can load them.
 > 
-> [...]
+> The modules are built with MO= so that their build output goes into the
+> workspace rather than the source tree. The kernel's own modules are
+> built too, since external modules need Module.symvers.
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Oh, I see why patch 1 is needed, let's just keep it in this series.
 
 -- 
 Pasha
