@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240947;
-	b=MG94NVxoY8cWahI/6vjQHo7AySHEECYDtm5BdEls0VEfp9NNgdZNsBetFQvt8IBb4QJk
-	 bTr9ZwyR0zyvNVq3a0ZYVJU7fO7lOqzEIPEmsYPV29rdRl7nRzSGHka+t8hC0bQMUJSeL
-	 kHvIn8tZGrbVYE5dk3HDNiOzE5EGnsGOqgWxWsWK8npISMiWvGdGuV3PfxtZTaFQ5ah0+
-	 PH4uql54i0LHeRubTY5Q1EkH8kcfjZUYQyT5SoDqg9R0VrQugcNy7d5XaZ6d8fMJ+kxny
-	 l2EVHS0nmNZPF8btab1Yw9EtmDdIlTGAxA/f/1PvQkLSRpZHmrxkhjmvw3rvvbT/TZg==
+	t=1797241947;
+	b=ucv+3sbhsvv/8yYQ0juA8t3+sDq8bVuvGJyC2SqNFPCQx3PnrBjGPLlDKxXdA38G15YC
+	 Lse7ul6kgO45nSeSMm/mMyannBj+kejEPunq2qqia5Vzn/2LJ7G8+z2W1Px/eyH0ptthu
+	 +DiPk5GOEQvPBoRbdHa4WMMFCK9KK9/MQXRvWCyGxxBqJMdQ5/qOgFYv6tvA/2C7PlUSM
+	 yaLUEukJcRjuvHd6g5PPvY3YeONlv4GPnB7Ik/0Ohzf2OwZ4rA4tkApZanhVGLYzPyRgs
+	 Agq6dGuvDb1McxkSGAKf4WMhErVFgzslCaj5vS1D28eSLcxT0ANz9SwAdCIJl+rF5dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240947;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4aIbKh/Sz2+wjkU6vIFvri7jYlOOuWYDKTG2cUHsyJo=;
-	b=UVWYgyYIl6l5TauWrRxxJWew+mKN/rXBaW1fep1xAWPqVYCPUyfojtOBEvLEojat/MEM
-	 5Z3nYLNYoyFjBBUxD8GTa6WTziE3odizFP/9Nayahx7ik4slpMmLJnmJ2w8jE7meVdOML
-	 fntFYdHYjEsEEk5VbYeOG1DtmQSxaMIxIMFLqFXxMezJad9D7CvnqOhzOk81NgABpIB52
-	 ZpNjM7rBvdNsajHfAydRlMrMYERVkaHnvyynHmdzRa180MVq53nH5XmJv2lUkhSOjtcWS
-	 W1X2sti6NuJu4KnpC2K6ZYN4vo7bgnP9nI7U06MP6URyZ7l8muk5v2NIc+drDd+qoaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241947;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=f1n0mtK+ToSSSe5774/ly6gD0b+cBOJlWih9UBJ7yfw=;
+	b=KZETrrfFtX0G0J21YQCwNMHLwfpJ1Qp+g682aSTqg4SCde9EUxdlXW/4mHXkHXULtPK6
+	 gSVmKk/3wl5pQRsAay82NNGjqSJEb0nj3hA45jqx9PRKX5b09nIFPlFP7tgdB8JOIzslO
+	 qJoSyBWr2XHsbKkzyS/7vjU/N4AWnCg5kIOAZnon7MknM+siuUNEB0oonSvEoWFqDXiwC
+	 JQxBDVrWzmcx3+PfroPKXA3AMuKaZp7PV0VGK/GeBLXOHNmnOYDtIMwwKKQoEaFN6R4OC
+	 Yrw1t1qpq6jsBnJ1XccRzYHsZyhv3e0JyVm0Rz2juqvlDpHqGgiSBhvjtAt4ZKjjMkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmgfmhTQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iu929QDl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82252606A31D;
-	Mon, 14 Dec 2026 09:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F08606A31D
+	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 09:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XmgfmhTQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F91F00936;
-	Mon, 14 Dec 2026 09:35:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iu929QDl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 155541F00936;
+	Mon, 14 Dec 2026 09:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240947;
-	bh=4aIbKh/Sz2+wjkU6vIFvri7jYlOOuWYDKTG2cUHsyJo=;
-	h=From:To:Cc:Subject:Date;
-	b=XmgfmhTQSkdIPtVKaJT34penjzG+Pz5dil1cuQnGFoir5ghuD8uTn3MdQJOEcddD/
-	 j75DLiGv04NMrYQXWxRg+ICaJSnqQ95eg7PAjTjsot2QGF532JrImtpOBQLy8XQVW3
-	 q24+WkPVMjPcgdZaHbV3fy6yrgrYSAJ05szthkA5I7VuTk59oJ7kkmmYNsDkaZY9We
-	 6/96hid/tbj8EnnOesXbwUsgv8Cj5sACk7MlxUmf1Bt7+zEzh41+dHZvOY3oFfcxIg
-	 8te1smn2o2b58Qc/O7+Up34rBnInLHo1qHRA2C6pnn6qtGAP5T1c8/LEWg+IWIVI7a
-	 ZBeS6bsQeIrjQ==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org
-Cc: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] PCI: Runtime-resume the bridge while rescanning a bus
-Date: Mon, 14 Dec 2026 10:35:41 +0100
-Message-ID: <20261214093541.2800-1-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1797241947;
+	bh=f1n0mtK+ToSSSe5774/ly6gD0b+cBOJlWih9UBJ7yfw=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Iu929QDl1mi3+DItdTojXKyRysbVRdprv+oXfIF6N34+UOhpnk/DXWlPLNgs+BxiR
+	 1FJxlhK0dxGJEuqvdbSqLomwr7EqQoIUPymfXta1bb5rr5AdtwJUV+tHBo6OGgiqUo
+	 7LXaYYoGuU3ZOgp9zJir20+45atjr51nOkjBmOrzZgPsVoBNQpeKZ2rzt5TZut2jof
+	 ruIcMwF2aVSlw9dcdspzNiKBLWivirkFd9Qfx7N+7ul2dPk8lyZQzxXZGuQ8/P4kZJ
+	 NNzmwgGw9KhCqxMRYl5Y8+UY3TUL6WrOjQnjg7Gyswe3VCR+HOCGC0dsIM3F0QH4PT
+	 E/GNYOC8pPLcA==
+Message-ID: <sashiko-outbox-268227@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: Runtime-resume the bridge while rescanning a bus
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Imre Kaloz" <kaloz@kernel.org>, linux-pci@vger.kernel.org
+In-Reply-To: <20261214093541.2800-1-kaloz@kernel.org>
+References: <20261214093541.2800-1-kaloz@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,59 +58,61 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 09:52:26 +0000
 
-Since commit dc421bb3c0db ("PCI: Enable runtime PM of the host bridge"),
-the host bridge of a pci_host_probe() host runtime-suspends once its last
-child is removed.  A later rescan adds the new devices active from
-pci_pm_init(), which the runtime PM core refuses under a suspended parent:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] pci: pci_rescan_bus() ignores pm_runtime_get_sync() failure
+  before scanning
+--
 
-  pci 0000:00:00.0: runtime PM trying to activate child device 0000:00:00.0 but parent (pci0000:00) is not active
+commit 26f8cd5b2142d7c8f23bb8bf89bacad5b983ee49
+Author: Imre Kaloz <kaloz@kernel.org>
 
-If the new device is a Root Port, the device below it is still added
-active, and enabling runtime PM on the Root Port then warns "Enabling
-runtime PM for inactive device with active children".
+PCI: Runtime-resume the bridge while rescanning a bus
 
-Removing every device on the root bus of a pci-host-generic host through
-sysfs and writing /sys/bus/pci/rescan triggers both.
+This commit takes a runtime PM reference on bus->bridge across
+pci_scan_child_bus(), pci_assign_unassigned_bus_resources(), and
+pci_bus_add_devices() in pci_rescan_bus().
 
-In pci_rescan_bus(), hold a runtime PM reference on the bus bridge across
-the scan and device addition, as acpiphp does around its rescans.  No
-reference is taken for a bus without a bridge device, such as an SR-IOV
-virtual bus.
+> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+> index d46c356871b27..589a4cfec83e2 100644
+> --- a/drivers/pci/probe.c
+> +++ b/drivers/pci/probe.c
+> @@ -3518,9 +3518,18 @@ unsigned int pci_rescan_bus(struct pci_bus *bus)
+>  {
+>  	unsigned int max;
+> =20
+> +	/*
+> +	 * New devices are added active, which needs an active parent, but
+> +	 * the bridge may have runtime-suspended once its last child was
+> +	 * removed.  bus->bridge is NULL on an SR-IOV virtual bus.
+> +	 */
+> +	if (bus->bridge)
+> +		pm_runtime_get_sync(bus->bridge);
+>  	max =3D pci_scan_child_bus(bus);
+>  	pci_assign_unassigned_bus_resources(bus);
+>  	pci_bus_add_devices(bus);
+> +	if (bus->bridge)
+> +		pm_runtime_put(bus->bridge);
+> =20
+>  	return max;
+>  }
 
-Fixes: dc421bb3c0db ("PCI: Enable runtime PM of the host bridge")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- drivers/pci/probe.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+[Severity: Medium]
+Should pci_rescan_bus() check whether resuming bus->bridge succeeded before
+scanning the bus?
 
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index d46c356871b2..589a4cfec83e 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -3518,9 +3518,18 @@ unsigned int pci_rescan_bus(struct pci_bus *bus)
- {
- 	unsigned int max;
- 
-+	/*
-+	 * New devices are added active, which needs an active parent, but
-+	 * the bridge may have runtime-suspended once its last child was
-+	 * removed.  bus->bridge is NULL on an SR-IOV virtual bus.
-+	 */
-+	if (bus->bridge)
-+		pm_runtime_get_sync(bus->bridge);
- 	max = pci_scan_child_bus(bus);
- 	pci_assign_unassigned_bus_resources(bus);
- 	pci_bus_add_devices(bus);
-+	if (bus->bridge)
-+		pm_runtime_put(bus->bridge);
- 
- 	return max;
- }
+If resuming bus->bridge or its parent controller fails (for example, a power
+domain callback returns an error), bus->bridge stays suspended.  Continuing
+then issues config-space reads through a suspended bridge or unpowered
+controller and still hits the inactive-parent failure in pci_pm_init().
 
-base-commit: 96609a399e2d77626bd3c995a6d2dd3287031910
--- 
-2.47.3
+Because pm_runtime_get_sync() returns -EACCES when runtime PM is disabled on
+bus->bridge, pm_runtime_get_active(bus->bridge, RPM_TRANSPARENT) or
+PM_RUNTIME_ACQUIRE() can distinguish disabled runtime PM from resume errors,
+drop the usage count on failure, and return bus->busn_res.start.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093541.2800=
+-1-kaloz@kernel.org?part=3D1
