@@ -1,44 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.155
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217453;
-	b=3CIEFVGDkjgFgZeil9WSZol1Et/8nLaBD8NdKyEoQQQv1w+4ySjrrGQ5zpLfjukfdWgz
-	 1v3bf947FdtjPd5+x1JPHzj2D8UWlcLT8shWstftu8oRsmw/vB74VsPpKKpUD/GEKJ7Jm
-	 AOQ3G4ZHDKIqOs4bq0T8KdVAK1VcrFrBHS1wSEYTeh5h86TyyF76G4rv4Gq/Q1OI8JaEH
-	 eIaupyHzbXS0lpeUo2KizsC8rAgTGJPJJpxNJr/pwhp6/izju+5QQs76uhZNAztdOhz9a
-	 yY0vAN0pvITnP9rcvmzAodIQ3WPqRp3bFpa58f4Vi/VfL5JEcgCe9TrdKAQ1qHAEHZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217453;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=J3RvpNDyOPvlo0u7j47MR0T4StW7iZzUJfAMfHtCgrM=;
-	b=t5zAUdQyjgY5V9Q6mJXQLfYe7oW7HI/kcAHg7pmhI5km48dnkae172KaYBIED/0h4bwr
-	 82j2Q1cWAXJDsJsF+1utegchBMyJH/OngK5HdGJUb+JtGSY42TRc8W6MwqlpvLD2klAof
-	 WwLH2AmYagXdYJjAxxf37m/tZYbELDoEW3r2qDvaXKuxE/F6d08ehI/G5AxusJyyFaGjN
-	 cgAx4LecLJj4KRgYE3cya6eLt+aDxsmy4+ddPEYVnf0NpDdKEx/t1YZBztJVEt8tyGr83
-	 yOASLJEpnRLl6PEvUf76SV6YId09JzGGXnt3cmkCUPkxUO9T1fixi8i5upHFH7G1YMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=H7YngGGQ;
-	arc=none smtp.remote-ip=160.236.53.155
-Received: from mail-m16023653155.xmail.ntesmail.com (mail-m16023653155.xmail.ntesmail.com [160.236.53.155])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797217674;
+	b=OnJbUZKA9T+IqgVKJI45UtbOLlAD6yD3IjYtPNB2j2amVz3eq6SAEGPEcZCmtZCZz4Gt
+	 f1yU9yniSHRGNE2h7QMfipXqvnInrY88b1uEctg9khvNunM7Wm83mGAJSH49yEvthMe+c
+	 jt8H6We7/cwF0eydOympOAwjDDziBGVtDB8iqqJqqQJ/x4gknZu7fv6PICB2j9hAyvgpf
+	 511/zTH0Ur0LPskLPshaBVRNVj2b1grQIr5lqxfdYsn+Uqt3ncHxt3n5QmldzQjKkCkDu
+	 xsFSL/V9V+BQ26/3UogYWV1C3uncbQxq5K2H7+0PHjNsJYu2C9G3eLcSUQHKQzdgIPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217674;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
+	b=YAL62Yad3rI9Y2fok6f2Oy3OIc4q6rlbYNw+aDfWeaSXAr33N6hL5Dh4QKXGRGTJ4gJH
+	 dPyROpvegHfo20KVi4bXdP4V5NgWWRyx5Zq2akdLnlPRlsXSU+GtDL67VWoZG0NgylJXY
+	 0m81u8Me3DQ9PNVJVtCLGZZlB4pA76mwMyy2z3Ey7LbrmXh9FeS79zdWbBQQfo8ZKceI4
+	 t8sVCsYNb+Oe5/m6dswONgOGCYiCerpijKXeCRM2VXeM/bRN6IYoRW8br9UDyCcJSp+31
+	 PlQ7aj3EWllb3HMcNbnEytmikzaONTq/l4i3OBhiTws3tu2y4oSGSFEDHN2mxVl5lug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="g/zRSod7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.1
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013001.outbound.protection.outlook.com [40.93.196.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77480606A31D
-	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 03:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77480606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC9B606A31D;
+	Mon, 14 Dec 2026 03:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC9B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=H7YngGGQ
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70c6e5c61;
-	Mon, 14 Dec 2026 11:03:59 +0800 (GMT+08:00)
-Message-ID: <c053a15c-8da4-417d-a6fd-ff1628f3d781@rock-chips.com>
-Date: Mon, 14 Dec 2026 11:03:58 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=g/zRSod7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Oft5Lk+NOu+HY/R9K8Hm76ORktKHTImlyZ2SUkLa58aYo7Gi0rI+0HdLwDd31jYT9HZFvzXGDRHOEuxkkkcCvbf2d84N0/qgBoi87/W9gwcnbjj259/hD98skhBVegsMDmljzAqj9jLTGxr0bM8wg4OQfh0Kpc6+aErmmLUPACOd1OpjaQzSVkZnrLffc64h/ALFwYlR+BgZoeC9tpj+5YZumIBfUNbgQX46VzxiAk/7SHtoiXMm1GHZtIGZbjeatxS580xJ5hDtyLTfYxOHrEqwaIs9QduifwFZvACUJjMWMWVQay7CODZy/GwbF80BJy9XcpqAfMggnYpFcD8CSw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
+ b=KJswNlPfcG500lN483jxH1wYQxIGb7GNObO/t6G0qa6x8rP7IY8UT/gV7VGKGAmj4xXAIEMHLicSNcL1ycchVABX8l8GlFABYmn8qh1HB+II7PY6k5U6/mQ/2KS0Ijn6VELHmVSD/M0SXb7Os/KOp/lh961+flLgOlageocCGs7wGcAKgLHj7nCQyoN8J48RQK/FTGUIEz69R3/VPugG8kf2oWyNsePy4WYnMHWnfm2cFBdHHSZv4BRn0EWCGt7qh2WUimIV7LISciP6NEP1G0Yl/wm9HVwmSrpbpajO072Y02iaxKV5Lh1Fm7kWXZQGAXPivt+hAlt1izu3sxdU1w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
+ b=g/zRSod7Rwz7iTcWRH3C4VaBXzJmZH9ismPqXSMLk13u1pjYi5OzPA6CYchvCg8zdpjlvdMwzYgykcFItVssdsH+HnCTmaQiRGp9uOH/M4DDiuOeSPyYuYl7RmqaODLL0IKbJe/GOCWs/czEgrKdY7DY++WJt31RvZXNBo4kSU0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CH3PR12MB8910.namprd12.prod.outlook.com
+ (2603:10b6:610:179::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 03:07:49 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 03:07:49 +0000
+Message-ID: <30d712fd-eb67-4559-890d-8942bc621e1b@amd.com>
+Date: Mon, 14 Dec 2026 14:07:39 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 02/18] virt: coco: tsm: Require PCI operations when
+ registering a TSM
+To: Xu Yilun <yilun.xu@linux.intel.com>,
+ "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
+ <herbert@gondor.apana.org.au>, Jonathan Cameron
+ <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+ kvm@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
+ linux-tegra@vger.kernel.org, patches@lists.linux.dev,
+ Lu Baolu <baolu.lu@linux.intel.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-3-aneesh.kumar@kernel.org>
+ <awzhx5VvnK/HZyuv@yilunxu-OptiPlex-7050>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <awzhx5VvnK/HZyuv@yilunxu-OptiPlex-7050>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0194.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:249::20) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,83 +120,89 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
- Qiang Yu <qiang.yu@oss.qualcomm.com>, linux-rockchip@lists.infradead.org,
- Jingoo Han <jingoohan1@gmail.com>
-Subject: Re: [PATCH] PCI: dwc: Fix uninitialized pre_pos in
- dw_pcie_remove_ext_capability()
-To: Ja Mozart <zhangtao.ma@rock-chips.com>,
- Manivannan Sadhasivam <mani@kernel.org>
-References: <20261214025212.1113825-1-zhangtao.ma@rock-chips.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261214025212.1113825-1-zhangtao.ma@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27281cedb03a4kunm3aa6c9603f05b2
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ00fVkkYGklCSUkdQhkfQlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=H7YngGGQqJw5LQYfjJuskkmi47kfKQA3Spv26eE1lgu/kHm82ETjlw1gWToMAvaqA75soeur1GnValdY57JjD8a58e0gHj3KEHb3YJvTHwnr5I+bTCDuDaelkLXOtQeiCiCzCbuLgZcYwgdvBqzLpxJvr3WIBQcORvVOZ4kQ1zI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=J3RvpNDyOPvlo0u7j47MR0T4StW7iZzUJfAMfHtCgrM=;
-	h=date:mime-version:subject:message-id:from;
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH3PR12MB8910:EE_
+X-MS-Office365-Filtering-Correlation-Id: f03cdeb7-a4e0-487a-9a99-08df598f6f38
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261028144727099003|261026140227099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	YwhzGHtqqnkfEF7v1+pKYPFnwgjJ2N9Dx1zVjXorpwpw1qMu3q1d5GEKHdQ0RRxSFKXr7PPymIAnne8AcL8nwbIkKpSrUhc9RSM6Lfl91rGNNqN1c6gXMdjv+kGuT1ggau5xJdFJ8aosg3QFMzpC/E84MnwzG3MZLjJsoQiqsefHTKw0sj3JRxLkmGPaZq17qSHPLBs+Vj9PiaBsmreTOouTxpenqLsmjHJc1UA1uAM/pgOe8r0xOb52oEkOlr0vuJOr5CHWznYnqXGkNIJKUwxsDsloxy5Y7fj+TKIZodc9tzJP2MVTwRJRNJAxzoMwrOx2j0Rrz3Am6T8BJNVvibbLgwdORjF907+Iry5epa5eEknuFvmQTHWduRtxlL5XGZ5+0WTeYkPnr8X7x5IyGqtrJ9Vf6Huiqw8xvMpOBj35HvP9NC7eRZ6oKTVZnO8n879TYrMk4v4rkCXjD0/ecJPAvvyWeEdmP50SEpv5A89aejBbq+BYwslE3UQvHib9o6oEYq2uGYHT3pjttdeocdDU0JpM/cmcZSlwpvqQGeiSrXtPitOCiCa34pZEp87emTWkt6S389ZGKjqy6Kekq3Wa8OPq76vzi7w9fn/nBFDD5eOQULT44zXdwJvsGfk2to1zfJ0rFS7iLZb0fwCPapVeH59KZyQCBbj31RU08uo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OElyQ0dVWEU1VWtGYXFrd1BwaWl1TWkrVXVGMkZuQVcrM0lRWUlPdExiZ3A5?=
+ =?utf-8?B?ZXhqQ2FVU2F5WXhYODQrRUNWSC9ERUNLNmZSb05OVWsvdEF3NDVBanloaUNp?=
+ =?utf-8?B?VXNPb3lEN1F5VjdPV0tLUUJIbmFEQ05VYWFjZzd1N1hZMVh0OFNBWEZBandy?=
+ =?utf-8?B?UEFES3RsY2NEMkxkNXFwQzVtZ3U4NE9hSVYyb2JJeGNCdENFeDdFSGhWYUtF?=
+ =?utf-8?B?STJkeWZsQ2txVnBXbmh2SFR5MkZhSzhjUzJhVTJCRW1HQzk5MU14Rmt6SGNk?=
+ =?utf-8?B?R2kxQnNmVXNQb2psc0FncHVvVlZQZ3RabjBjcXYzdEUvVFZtQkFGVjk3c3k4?=
+ =?utf-8?B?UENUV3ZhRWhzSStGZFVvVytGL3daQmg1MEVnWCtDT2lLQWgxSFhsR1k5aDhT?=
+ =?utf-8?B?eTUxNHNwaG5JWDEwR3p5bnpNQkxwcTZ2SHYzbTlSdTBTNEJpbGwxZ2ZocTdT?=
+ =?utf-8?B?UnlRM2NJS3NBOUNwSmtCc1g5aFNtRS81WWQ3LzlVYkVGWVFZbkRtdHFOQ3dH?=
+ =?utf-8?B?dDhUZm5VbmJVbDVvaVVUU1BPa1dnQkZpbDJLR2JPWEc3a0JzSnAyd1Awb3Qz?=
+ =?utf-8?B?Z0NYc0dWWVdmSy9iUUJ4OEg2aHVnb3Z3bnlER3l1SzlPa3VmZG0rV1ZzSjJN?=
+ =?utf-8?B?YS9SWHJuaFYrdFB4THRjbzY4b1lDdDhvTXI2cnNsVUs5OFloUFZJc2xwNndx?=
+ =?utf-8?B?eHRvNDdMK3JuUFBWTnR5Y3o4VTd6VThUYUphTDFJTGtZNTlRbHVlTlhMNHdk?=
+ =?utf-8?B?d3ZEK3BZSDBXUDZmQThQK0lsNzV0RFZPd0J6aVA2OUVEL0FaTjdmZjc3ZlQv?=
+ =?utf-8?B?LzVKbmUzVEpGallJMitKKzlwOWNlU2hHSFhmMHRxSmczRkcyOVQ1ZmE2Syt3?=
+ =?utf-8?B?bmNHZzBqUjQwRU53bEMvaGxZV29RUHBZM2ltWnJWbXlBV2xiWXFyWVdsVnZy?=
+ =?utf-8?B?Q3JHTFJjSTFyZkdLODl3dm5ldVpnQlFGYmI2TjJINzM4R2Zna3dPNkJwUTRn?=
+ =?utf-8?B?UVFrcXR1U0hqeCtRVmpCRlh0RUhDUUcyY1YvdXVQM3dwUkhmZWx2MmhyeHp0?=
+ =?utf-8?B?TytVZkx4V1ZnQWRXZzRnUmJOSjgvM1RYbHZsTnM5SHJxR3hQMzZJYjZJcFpn?=
+ =?utf-8?B?bU5MZFZZOVFSWFQ0K3dkd0hRT01HNUJMK0p1R3N4NUY4V1ZHdGdNOGVpNXZW?=
+ =?utf-8?B?QW9WT2RDWXNQL1c1K0h3U1o1R0hjbVdtMUZPZjVOQXN3U0tNWlczbmFQcXc0?=
+ =?utf-8?B?em9hRDVwTVh0ei9KcHp0MVRIOG8vUnJ6UngxdXRCMmY3ME5RZlMxc2VCdVhp?=
+ =?utf-8?B?LzIvWjIybmgybVg5Rk5OM3ZiMmRrM1huTVhEb1c2WXE3UDdVTnZlc01Bd1pP?=
+ =?utf-8?B?MFVTWWVkWEFMN21KbnE4bWE0SHNsOUN2VnJSVmNLa0lzYmd6ZG56Y1lOM2p6?=
+ =?utf-8?B?dTVoOVZSKzNIYkpPQmlXWVFXQk1XVStodFJTc0YrNjRYalI1WDFTenFUdkR4?=
+ =?utf-8?B?QU5wMm1NUVdZMlRWVE5WamtwUkxtSGxKcVpOcXB2S015STE1YkFWQ0NUTnNV?=
+ =?utf-8?B?aWtYbnJRcXFENm1HNVVOQi9oNm5UQmVkd0RiTk0yOC9HQnBhQ1dCb3ZrdnZ4?=
+ =?utf-8?B?cGgzaW1aaldwd09MWjJQWDNiZU1vVEYrYm5IVFRjSEhYc2p0dm9yOVl2RkZw?=
+ =?utf-8?B?ZDRBSm0weUNVdTZrbEdkSzVaK0lpSkE5VTRsdWVGa2dOYlVWSXE0LzFPMTlC?=
+ =?utf-8?B?MlZjUjJQVnBNQXNCVWJveU1pc2M5bXJTeDlOQkRJMW1TMStWNEwzODZtR25z?=
+ =?utf-8?B?MERUdjZjQmtaR0Qzc2tKQ3ZZS2tIZ0xrTzM3NWRYNWZjYThhOTZkbkFCS0tE?=
+ =?utf-8?B?bXpoSnNUUnlnVzl1LzZwSytEeEpVcnJBQlJjMUp0L0V5Ymx3NGJiblBNbXZR?=
+ =?utf-8?B?eGt5L1VIRFNXN2g4WlhQQTV2eWk5SGJoRFJ6Nm81NzZkT1BZTldVVmJXKzZK?=
+ =?utf-8?B?M0czbDlTdGk3ZStac2w2SndFRHZBRTlQbzluYUE4U3AyZitKNHcwcU5QbEE1?=
+ =?utf-8?B?UHowTXRJWFIydXFZSlM0U0ZXNmx0N0o4Risvc25ITE1kWGJzRmtMOG1sSjI3?=
+ =?utf-8?B?VEtTYUFoVStrK0xENGtEOW11YTg1L29JUElQNzNpMFBWNGlMcnRDS05QbEFo?=
+ =?utf-8?B?ajFmaXlyczJlaEFkTUhyUExQZnROaFRHMXhOa3dQc1JEYWgwVGtONGxWaFFE?=
+ =?utf-8?B?WDhwN3ZuSUV0dzFXdmFpcGhxcnR6VmJ3Nnc1WCt6VElDQUs2d0JEV2M2UnhZ?=
+ =?utf-8?B?WFlUd1czcHQrMENPb25MV3pPZ2k0VHRiVXFlOXpHc1dSeEF6NXppUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f03cdeb7-a4e0-487a-9a99-08df598f6f38
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 03:07:49.3700
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EYOcGO29qHmAprbRbC5gHhJO8yXiQJHPO3VP1UhDblZLKlilqKAU+nphTDJyOPotckYqO+Y5Z+6e7hE7tylERA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8910
 
-Hi Ja,
+On 30/11/26 13:39, Xu Yilun wrote:
+> On Wed, Nov 25, 2026 at 01:41:05PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> Reject a NULL pci_ops argument in tsm_register(). Every registered TSM
+>> now has PCI operations, so registration no longer needs separate paths
+>> for TSMs without them.
+>>
+>> Registration guarantees pci_ops is set, so call pci_tsm_unregister()
+>> without testing that pointer again.
+>>
+>> Cc: Alexey Kardashevskiy <aik@amd.com>
+>> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+>> Cc: Lukas Wunner <lukas@wunner.de>
+>> Cc: linux-coco@lists.linux.dev
+>> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> 
+> Reviewed-by: Xu Yilun <yilun.xu@intel.com>
 
-在 2026/12/14 星期一 10:52, Ja Mozart 写道:
-> PCI_FIND_NEXT_EXT_CAP() stores the preceding capability position through a
-> u16 pointer:
-> 
-> 	*(u16 *)prev_ptr = __prev_pos;
-> 
-> but dw_pcie_remove_ext_capability() declares pre_pos as int.  Only the low
-> 16 bits get initialized, the upper 16 bits keep whatever was on the stack,
-> and that garbage is later used as a DBI register offset:
-> 
-> 	pre_header = dw_pcie_readl_dbi(pci, pre_pos);
-> 
-> which can read from an unmapped address and crash:
-> 
->    Unable to handle kernel paging request at virtual address ffff80009bd10148
->    ...
->    dw_pcie_read
->    dw_pcie_remove_ext_capability
->    rockchip_pcie_ep_init
->    dw_pcie_ep_init_registers
-> 
-> Declare pre_pos (and cap_pos) as u16 so the whole variable is initialized
-> by the macro, as already done in dw_pcie_remove_capability() for the
-> standard capability path.
-> 
-> Fixes: 0183562f1e82 ("PCI: dwc: Add new APIs to remove standard and extended Capability")
-
-Thanks for the patch! It fixes the reported problem we saw last week.
-
-Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
-Tested-by: Shawn Lin <shawn.lin@rock-chips.com>
-
-> Signed-off-by: Ja Mozart <zhangtao.ma@rock-chips.com>
-> ---
->   drivers/pci/controller/dwc/pcie-designware.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
-> index 44f8125b9251..6099e29cadc0 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware.c
-> +++ b/drivers/pci/controller/dwc/pcie-designware.c
-> @@ -265,7 +265,8 @@ EXPORT_SYMBOL_GPL(dw_pcie_remove_capability);
->   
->   void dw_pcie_remove_ext_capability(struct dw_pcie *pci, u8 cap)
->   {
-> -	int cap_pos, next_pos, pre_pos;
-> +	u16 cap_pos, pre_pos;
-> +	int next_pos;
->   	u32 pre_header, header;
->   
->   	cap_pos = PCI_FIND_NEXT_EXT_CAP(dw_pcie_read_cfg, 0, cap, &pre_pos, pci);
+Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+-- 
+Alexey
 
