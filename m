@@ -1,76 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280407;
-	b=Qdf7YyC6yidtUMScV78mOjVXyE+kejK9MUhzUFPnJvUKUVEAD5S0QROl/0WnxUPNGITX
-	 ILVsQuXzs/Fb0SmXSb6ZAw6VuwjaCoc108WzyY8dXLLAcNfVBVyjmuW8XgWxR6ybkF3EZ
-	 KIxEZ8IxCC1ttnN6ea7JcBOLe7cr1rIw7wJ69VLRnrZBGHSNzLcBSLNJhxuGzaN0KHm3L
-	 Yamrc++Ld/et/gdPKaVClBZCcN/EeuO3/A1ZWbrN1X9B7awalNi7zRBfN8oQMB47m+JFK
-	 18whrGKC2Z+Ri1QVdwDrCaaDT4o4L5q9lVGMRW5TJmMOlrPETmmIegqOaM09HRo7E9g==
+	t=1797280678;
+	b=MpnuryNaZLjhRrB8LrBWXR16z2Glk701LmuB+ez6eo3OPpxq5tJrN/thOPuLq+/4mVxE
+	 z6Tj7XlGIkrq3wYBjIabdZlZwQoy3zRH5Us4ODUit+7nDNxi61/sSa2mIqd9Lgscwrbtz
+	 BLHi1PDzQ16wdl7wpBxE6uc+iq4x70BmPVdsGshhmmvIAbHSrHSw/AXt97xvb0HiPppr8
+	 JO5xrJm5Inw/m41gq91hLO91YjMQTzdoFSecnDBZ922d4lk4npQLXEy7/SOaSGJ4Hsu6y
+	 5f3Okz7no4R8UbkYK2wdK2g2sNZIFk74JupKrk0zb4nNRzkN4SnFCi4wjn+UPghDLXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280407;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=T4hINDiazKGIF+3cOLbi/Hokq+LHEmRh8Anpaeravow=;
-	b=wcfhl/JDS5w8jwpXIiPc8HcX/Bb5d7rvVn1f+1X5FAaP5bWZfc5B1yaAxybE8KtApcor
-	 8RM53gxoRV1/WoBILj5azm+vQW29jWKOc82N2ho9sqW3BgTLO22aOgRW963oo2+Jr/opM
-	 h9NlSnUyo5nmNc4ocQrSRL0sRz75I0iSZQuNXJAN+kYIV/FY2zhPE7i/BaJqCz3NjfX1c
-	 cHxltayy6nJBJ2xLxI06VJ1PgOzAgbfL5wdMHNQCyOFpmBx/MGwrFLNGiXCJ0K97IVN3s
-	 Eh5y6dCiUYCdHbFOsJgn1M2Ome/gICbVBnIG0d+62EAh+MgBX19IzWEZIK1/gm6n2Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280678;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=KQpBbJWRxyDGiXXBZeoQzTC5hdz4dAqb1GorbT4eK9E=;
+	b=YyBRLG0+kSTmPER/5rzn+jNKOtI1Vs+TsoxEZxR0pYk/veT7aUuw5SU+8HRXqeLbeNpR
+	 CuxzqHm6OYVsIzhVNBXUlD7z/FECIUEAQp/8qdTpBZDrMeuSsFjSwqBW2uS6tbAxIfr1H
+	 4+DlLggSCSOloaA3nEOTbmLpkXjDambqJIP7bKqum5L6u7mLPW43WbqY139G4A3Y1pEw9
+	 OyISqNigslAdXuyEu/G0DUVOAAOs+56jhWRLvPGeeT3zBPlZnVTaB3juUyzEZXQXz7VfM
+	 YZYYQbc6kDLWHGkyRKR9lHgS2zFn9cyBiEK+QH74Ois8PEJiw+E9qFVvCcJlXMlfZ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Me8Qks8H;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=iZ6q9JG+;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEDF606A31D
-	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 20:33:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AEDF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B829D606A337;
+	Mon, 14 Dec 2026 20:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B829D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Me8Qks8H
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797280407; x=1828816407;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=T4hINDiazKGIF+3cOLbi/Hokq+LHEmRh8Anpaeravow=;
-  b=Me8Qks8HSXNFakZG/0HYgluv2vNUTWt9/2rHdYS63M9fUQRQal5xy4g3
-   8Fgm3bY25ZgIbFKjjkB1zIVE2OlJwq6Jpr9nD2sLDsy5bVbhOjqQVWcsK
-   Efr3cgFyrERhCO67geJUSm5XtSP+5FkwGUeNV72SZiERgvMNXNwYXPmIA
-   sHJ7jwDyOrd6Z9fkS0T7Dxko62OlyUOGK8lgEItHMdQWzMl6b03vl9yuU
-   2/TOE+QQj4rlz9ZoEPwmJ39WBr1zIiKEl/bLfY38RbVlF0Unv9LuDhKDM
-   WiwbR8rcaaEIoYFMd1ikBS0huTerNapnYhwTdKPh1CM7Qic0e2tFl8bPz
-   w==;
-X-CSE-ConnectionGUID: owqlUVs1T+K4/GUmjIfTKQ==
-X-CSE-MsgGUID: ujbI0p4dQ4Wgh9xMm/vLxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6333922"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6333922"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:33:26 -0800
-X-CSE-ConnectionGUID: TSki/uR4QMKpR99yUa66og==
-X-CSE-MsgGUID: KmcMTv82QYudVnwMO5TEDw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16690538"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:33:23 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 22:33:20 +0200 (EET)
-To: sashiko-reviews@lists.linux.dev
-cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-    amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
-    intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v3 14/16] PCI: Add iterators for devices and resources
- in bus windows
-In-Reply-To: <sashiko-outbox-269383@kernel.org>
-Message-ID: <a664a0a2-ee3f-231d-bedc-b1b42a091852@linux.intel.com>
-References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com> <20261214193310.1954-15-ilpo.jarvinen@linux.intel.com> <sashiko-outbox-269383@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=iZ6q9JG+
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpBnm5hKWzKnCx;
+	Mon, 14 Dec 2026 21:37:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797280668;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=KQpBbJWRxyDGiXXBZeoQzTC5hdz4dAqb1GorbT4eK9E=;
+	b=iZ6q9JG+udUN86mL+1ZQhOl1tyJFDDRDHGtAiaN3bfcBCKqMdh9M6vr1yCmWAASsPlvotd
+	XCiHq+0pV99CfByywYCpq+rK1Jw5ym+LOs8YYFRCOTFOBHf8hjfXErdolR6CkKDT3X1daC
+	3TP2tNRL9H+rQi1yDelnLqRfCJdm53Sq2R76c+EXpMPQi6XX3b27hRFizvew4tWR4htKGg
+	vG0LFO+WXph+JTPoLIdHdX5xfwPo0ZrT3y1brtCLmu2D+ZHr01RPfWNZa6K1ScdVJgOG97
+	IFNdnlEJCX39l0Hrq+CwUe+zFn1FGSQvo5e/7PmIm2Gnyk0u8VSP0tpEweK8NA==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-pci@vger.kernel.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Koichiro Den <den@valinux.co.jp>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v2] PCI: rcar-gen4: Use maximum link width from driver data
+Date: Mon, 14 Dec 2026 21:37:11 +0100
+Message-ID: <20261214203746.321597-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -80,116 +76,120 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1006813236-1797280400=:44090"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: ca8e7ae778e2449c3d8
+X-MBO-RS-META: ag4wha9fk8wjka494zgrepx537gef89p
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Stop hard-coding comparison with a magic number, instead use maximum
+link width from newly introduced .max_link_width driver data field.
+Note that it is not possible to invoke dw_pcie_link_get_max_link_width()
+to read out the maximum link width out of the controller registers,
+because the controller is not yet initialized enough for that to pass
+in rcar_gen4_pcie_common_init(), therefore the driver data approach.
+No functional change.
 
---8323328-1006813236-1797280400=:44090
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Koichiro Den <den@valinux.co.jp>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+Cc: linux-pci@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+---
+DEPENDS: https://lore.kernel.org/linux-pci/20261202030253.135982-1-marek.vasut+renesas@mailbox.org/
+         patch ordering dependency, not functional dependency
+---
+V2: Drop dependency on SRIS patchset, retain patch ordering dependency on bifurcation fix
+---
+ drivers/pci/controller/dwc/pcie-rcar-gen4.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-On Mon, 14 Dec 2026, sashiko-bot@kernel.org wrote:
+diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+index 7e6eeab812bda..26692a8d48c70 100644
+--- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
++++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+@@ -99,6 +99,7 @@ struct rcar_gen4_pcie_drvdata {
+ 	int (*ltssm_control)(struct rcar_gen4_pcie *rcar, bool enable);
+ 	int (*speed_control)(struct rcar_gen4_pcie *rcar);
+ 	enum dw_pcie_device_mode mode;
++	unsigned int max_link_width;
+ 	bool mrrs_256b_limit;
+ 	bool bifurcation_supported;
+ };
+@@ -263,7 +264,7 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
+ 		goto err_unprepare;
+ 	}
+ 
+-	if (rcar->drvdata->bifurcation_supported && dw->num_lanes < 4)
++	if (rcar->drvdata->bifurcation_supported && dw->num_lanes < rcar->drvdata->max_link_width)
+ 		val |= BIFUR_MOD_SET_ON;
+ 
+ 	writel(val, rcar->base + PCIEMSR0);
+@@ -308,7 +309,7 @@ static int rcar_gen4_v4h_v4m_pcie_init(struct rcar_gen4_pcie *rcar)
+ 	/* R-Car V4H and V4M specific additional initialization. */
+ 	val = dw_pcie_readl_dbi(dw, PORT_LANE_SKEW);
+ 	val &= ~PORT_LANE_SKEW_INSERT_MASK;
+-	if (dw->num_lanes < 4)
++	if (dw->num_lanes < rcar->drvdata->max_link_width)
+ 		val |= BIT(6);
+ 	dw_pcie_writel_dbi(dw, PORT_LANE_SKEW, val);
+ 
+@@ -339,7 +340,7 @@ static int rcar_gen5_pcie_init(struct rcar_gen4_pcie *rcar)
+ 
+ 	val = dw_pcie_readl_dbi(dw, PORT_LANE_SKEW);
+ 	val &= ~PORT_LANE_SKEW_INSERT_MASK;
+-	if (dw->num_lanes < 8)
++	if (dw->num_lanes < rcar->drvdata->max_link_width)
+ 		val |= BIT(6);
+ 	dw_pcie_writel_dbi(dw, PORT_LANE_SKEW, val);
+ 
+@@ -1139,6 +1140,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie = {
+ 	.ltssm_control = r8a779f0_pcie_ltssm_control,
+ 	.speed_control = rcar_gen4_pcie_speed_control,
+ 	.mode = DW_PCIE_RC_TYPE,
++	.max_link_width = 4,
+ 	.mrrs_256b_limit = true,
+ 	.bifurcation_supported = true,
+ };
+@@ -1149,6 +1151,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie_ep = {
+ 	.ltssm_control = r8a779f0_pcie_ltssm_control,
+ 	.speed_control = rcar_gen4_pcie_speed_control,
+ 	.mode = DW_PCIE_EP_TYPE,
++	.max_link_width = 4,
+ 	.mrrs_256b_limit = true,
+ 	.bifurcation_supported = true,
+ };
+@@ -1159,6 +1162,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie = {
+ 	.ltssm_control = rcar_gen4_pcie_ltssm_control,
+ 	.speed_control = rcar_gen4_pcie_speed_control,
+ 	.mode = DW_PCIE_RC_TYPE,
++	.max_link_width = 4,
+ 	.mrrs_256b_limit = true,
+ 	.bifurcation_supported = true,
+ };
+@@ -1169,6 +1173,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie_ep = {
+ 	.ltssm_control = rcar_gen4_pcie_ltssm_control,
+ 	.speed_control = rcar_gen4_pcie_speed_control,
+ 	.mode = DW_PCIE_EP_TYPE,
++	.max_link_width = 4,
+ 	.mrrs_256b_limit = true,
+ 	.bifurcation_supported = true,
+ };
+@@ -1179,6 +1184,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen5_pcie = {
+ 	.ltssm_control = rcar_gen5_pcie_ltssm_control,
+ 	.speed_control = rcar_gen5_pcie_speed_control,
+ 	.mode = DW_PCIE_RC_TYPE,
++	.max_link_width = 8,
+ };
+ 
+ static const struct of_device_id rcar_gen4_pcie_of_match[] = {
+-- 
+2.53.0
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: unsynchronized dev->subordinate access in
->   pci_bus_next_window_dev()
-
-Out of scope.
-
-> --
->=20
-> commit 676c737c5347a806836a3daa91f2ce98721be565
-> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->=20
-> PCI: Add iterators for devices and resources in bus windows
->=20
-> This commit adds pci_bus_for_each_window_dev() and
-> pci_bus_for_each_window_resource() to iterate over devices on a bus and
-> behind its transparent bridges, along with their resources in a given bus
-> window.
->=20
-> > diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
-> > index 655ed53436d3e..c44a949ce06b2 100644
-> > --- a/drivers/pci/bus.c
-> > +++ b/drivers/pci/bus.c
->=20
-> [ ... ]
->=20
-> > @@ -490,6 +491,41 @@ void pci_walk_bus_locked(struct pci_bus *top, int =
-(*cb)(struct pci_dev *, void *
-> >  =09__pci_walk_bus(top, cb, userdata);
-> >  }
-> > =20
-> > +/* Return the device after @dev for pci_bus_for_each_window_dev() */
-> > +struct pci_dev *pci_bus_next_window_dev(struct pci_bus *bus,
-> > +=09=09=09=09=09struct pci_dev *dev)
-> > +{
-> > +=09struct pci_dev *child;
-> > +=09struct pci_bus *b;
-> > +
-> > +=09lockdep_assert_held(&pci_bus_sem);
-> > +
-> > +=09if (!dev)
-> > +=09=09return list_first_entry_or_null(&bus->devices, struct pci_dev,
-> > +=09=09=09=09=09=09bus_list);
-> > +
-> > +=09if (dev->transparent && dev->subordinate) {
-> > +=09=09child =3D list_first_entry_or_null(&dev->subordinate->devices,
-> > +=09=09=09=09=09=09 struct pci_dev, bus_list);
-> > +=09=09if (child)
-> > +=09=09=09return child;
-> > +=09}
->=20
-> [Severity: Medium]
-> Can dereferencing dev->subordinate here use-after-free the subordinate
-> struct pci_bus when callers hold only pci_bus_sem?
->=20
-> pci_bus_for_each_window_dev() documents pci_bus_sem alone as sufficient,
-> without pci_rescan_remove_lock.  During concurrent removal of a transpare=
-nt
-> bridge, pci_remove_bus() drops pci_bus_sem before freeing the subordinate
-> bus while dev is still on bus->devices with dev->subordinate set:
->=20
-> CPU0                                CPU1
-> pci_remove_bus_device(dev)
->   pci_remove_bus(sub)
->     down_write(&pci_bus_sem)
->     list_del(&sub->node)
->     up_write(&pci_bus_sem)
->     device_unregister(&sub->dev)
->       release_pcibus_dev()
->         kfree(sub)
->                                     down_read(&pci_bus_sem)
->                                     pci_bus_next_window_dev(bus, dev)
->                                       if (dev->transparent &&
->                                           dev->subordinate)
->                                         list_first_entry_or_null(
->                                           &dev->subordinate->devices, ...=
-)
->                                           <-- use-after-free
->   dev->subordinate =3D NULL
->   pci_destroy_dev(dev)
->=20
-> Separately, dev->subordinate is read twice without caching or READ_ONCE()=
-,
-> so the unlocked dev->subordinate =3D NULL store in pci_remove_bus_device(=
-)
-> between the check and dereference can cause a NULL pointer dereference.
->=20
-> During bus rescan, pci_alloc_child_bus() also stores bridge->subordinate
-> without pci_bus_sem or release ordering after bridge is already on
-> parent->devices, so on weakly-ordered architectures a reader can observe
-> dev->subordinate before child->devices is initialized.
->=20
-> Either dev->subordinate publication and teardown need to be synchronized
-> under down_write(&pci_bus_sem), or the iterator needs to require
-> pci_rescan_remove_lock.
->=20
->=20
-
---=20
- i.
-
---8323328-1006813236-1797280400=:44090--
