@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266941;
-	b=hjPp/YClffk8bZJKlML0CW0ScLVtsODTMRIAwuGZjGN0g3R/d4fFTBNiP2MRjiiOS1Au
-	 70D5+U3Pf5ZalXHd8Ip1dXiRkA7JqmtpsiLCV8lAGBYblrzavEdUgEQfHUviQREqZQLzS
-	 5IQ2lkG+yXYMsFypZP59qOVdPqvSIz7T1JHqJQCAOwyLu5NHUvOkU5WEP0jAhXXiIFAVf
-	 yBcnc43LXLbeF+V6zZG/9T+Id+aV34Lt1OF/F7Ezs5zj+kHu9X9VdHSuOk1q1aOTipTAK
-	 Q1nmnuKeP/FNTDSPF/gy+h4D1/PwEDcaAbrCV47UKK/SfmN/DX3Mw1M7cyuUo3gBRRA==
+	t=1797267159;
+	b=ZJoQzaO1fjCYErY8h0ZsZXOZny+BetY6OugoZBvNc61go5kHq6upCaGj7yUbZM49tOow
+	 71JiByWY4lHlbvfKIs03szXBNWF+uQN6JtUEvcwkV8kNOhCum5Imv+frq6zPKhXffVr2w
+	 c8wDaL8o7KuuwTeRZ25wuXQTZpbXpaGt/QOsfcaQwO9mnEIUgcNnt8FYF4dRsx4avDVQ9
+	 Qqt8LwA/Hik+mq15bFbF3v25hcmEEwZJlFOtuvT8i6E+Tw9o4QbZypPm4gDdfSMNGQB+t
+	 As6Q/wUWJnzEdSBcFgfuR9YDVFKTYLmEtyDKb35hUwUs128GfI0eMi3SR9m6fJ7hLaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267159;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DNppjrHMAx+fOXQn1nh65vVQjMpn2xg9fTvGQH/Bryk=;
-	b=bUFu6gygLHm1ErHs1TtAc9DRjRRXcL+xGH53Skj6uTTcca6I2U92+x5vt0BHOGEiqekB
-	 3O12jXVOD13dSSDDZjmV/RWnQkWIHSsIDHRGSB3FVNmFNh3OqPkd4PNTQxESLCBhmgp7X
-	 tMubw3MJZu7ANls1QJwxUiUjauTbqiTXdArwx0vlEuXBfwTdCNaC49lc/XWoSrAt53OtS
-	 2sbcgN6HOUbOT8/yVCmROoigJNL7nTiPKh0wQ2EFZKR/ypmI+D6FAueSg8+2tp49canSu
-	 +hQkvE+x/MIN1hMSFLOQXXCRSJaj9O5zgUcEbHhlzvU+A0hbBMfkcAE6qPgETDKkpDA==
+	bh=Lx5tKC5RvBZKhySlVqGcadY2AjF/U6AXkFeF+7jsyb0=;
+	b=rOkCo7PG1qgaLZ9FVn8ZnDeU/WpBBo66lWP78VE0d7PsAt6qH+k+Cxppx25NdVOiKz3f
+	 YTDkWCLe97lBaTeyB8nP1rH43H53pHRCqLCakGxlNM5aQRh/HbeMcotKOdnG5bLjPIMuL
+	 EsWvC+ghDP6QC28rrJpkeDshZ/YX8eneMzJaiV1H2i2eMRV7AhhOGG4+TyECs8vtEtTUj
+	 1+DdaALthKB4MvJ065YWTrYBlza8fxtVOyz7a50vDCkmiAjqE+DttaLHXbOgtxSm2kuxa
+	 xMNFAUivHYBbgFM6itfjWObc5mVC4coQsban67mFeGPcpIuKwQPb3pkvQ5Jrdrgig1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0veJsD+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUFrzU1Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0AB606A682
-	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 16:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C79606A32F;
+	Mon, 14 Dec 2026 16:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0veJsD+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353D61F00936;
-	Mon, 14 Dec 2026 16:49:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUFrzU1Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FFCF1F01565;
+	Mon, 14 Dec 2026 16:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266941;
-	bh=DNppjrHMAx+fOXQn1nh65vVQjMpn2xg9fTvGQH/Bryk=;
+	s=k20260515; t=1797267158;
+	bh=Lx5tKC5RvBZKhySlVqGcadY2AjF/U6AXkFeF+7jsyb0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Y0veJsD+4ar9/SIult9+wyXaUyEUD13Mj1ACQE5esrj5dJvz7tfdQlGLEw/uIdm2M
-	 7RTTDyhCrhExwabUH1xAFj7bkPVPtxbwgSwv537wt3rAFBgLxml1QPFgKb+KK9hGVv
-	 Rlthi7czhTIHUDN8WCiL2PowFEK/bBF3xt0BnI3cmKe+eG4ce6Hz+IO/DKyPFK4MRb
-	 ejLGI3PbMMlodAqSYO1Jmd2FHz8PmpVK/OpTlFyg9dtZzm1+1aMX13qKGk+4HAxcMC
-	 xCjyzkYTrWWA7GMb2msD/FWNr0P7x1o9YzTE5d8iLvkZ/51RSoYRmEcKLKZe7pXXcE
-	 x1sU26ls94B8w==
-Date: Mon, 14 Dec 2026 10:49:00 -0600
+	b=eUFrzU1ZmKCwPE9k7pr5WRyEgYRObY+zNa+iIrK58BWt9gdWrqAOLCCNRaUdRT/4n
+	 7LyNWEK1hefvWquOe6sa+lwGyYuAtLVsOi40NAbrZjAUoLgLyxTHvNnrFJgxQeWVHB
+	 fG3kvj7JFm5t7P18DqSjO1exPMzyGM2+fuPgxl5Xx47WIpPM6GemZyvCvVN/OeN1R4
+	 tF3bR50WCVXjQSSSSQangm9O28xW2HWdznDM6jSRP9JvdKiAcJUaGWdBEfbkQNpCbl
+	 OgcTqih8RixQUnMaCozWUSGCRQNILSZt4NK+2BhfD+A2cPoIIi+/T+ME15NCvn7SJX
+	 o7JL1TwvXFdQA==
+Date: Mon, 14 Dec 2026 10:52:37 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Ja Mozart <zhangtao.ma@rock-chips.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	Qiang Yu <qiang.yu@oss.qualcomm.com>,
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH] PCI: dwc: Fix uninitialized pre_pos in
- dw_pcie_remove_ext_capability()
-Message-ID: <20261214164900.GA2461217@bhelgaas>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: deller@gmx.de, javierm@redhat.com, bhelgaas@google.com,
+	gregkh@linuxfoundation.org, linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2] vgacon, PCI/VGA: Remove vgacon with dedicated helper
+ function
+Message-ID: <20261214165237.GA2462189@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,56 +59,260 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214025212.1113825-1-zhangtao.ma@rock-chips.com>
+In-Reply-To: <20261214132504.27275-1-tzimmermann@suse.de>
 
-On Mon, Dec 14, 2026 at 10:52:12AM +0800, Ja Mozart wrote:
-> PCI_FIND_NEXT_EXT_CAP() stores the preceding capability position through a
-> u16 pointer:
+On Mon, Dec 14, 2026 at 02:24:50PM +0100, Thomas Zimmermann wrote:
+> Add vgacon_remove() to vgacon. The new helper unbinds vgacon from all
+> virtual consoles. Remove identical functionality in vga_remove_vgacon()
+> from vgaarb. Managing the VGA console is unrelated to VGA arbitration.
+> Adapt vga_remove_vgacon()'s only caller in aperture helpers to the new
+> interface.
 > 
-> 	*(u16 *)prev_ptr = __prev_pos;
+> Keep the removal logic as before: if dummycon is available, rebind the
+> console to dummycon. Without dummycon, fail the removal. If vgacon has
+> been disabled, do nothing and return success.
 > 
-> but dw_pcie_remove_ext_capability() declares pre_pos as int.  Only the low
-> 16 bits get initialized, the upper 16 bits keep whatever was on the stack,
-> and that garbage is later used as a DBI register offset:
+> The old code used to test if the given PCI device is the legacy VGA
+> device. Now perform this test in the aperture helpers before removing
+> any VGA drivers.
 > 
-> 	pre_header = dw_pcie_readl_dbi(pci, pre_pos);
+> v2:
+> - vgaarb: no longer include <linux/vt.h> (Sashiko)
 > 
-> which can read from an unmapped address and crash:
-> 
->   Unable to handle kernel paging request at virtual address ffff80009bd10148
->   ...
->   dw_pcie_read
->   dw_pcie_remove_ext_capability
->   rockchip_pcie_ep_init
->   dw_pcie_ep_init_registers
-> 
-> Declare pre_pos (and cap_pos) as u16 so the whole variable is initialized
-> by the macro, as already done in dw_pcie_remove_capability() for the
-> standard capability path.
-> 
-> Fixes: 0183562f1e82 ("PCI: dwc: Add new APIs to remove standard and extended Capability")
-> Signed-off-by: Ja Mozart <zhangtao.ma@rock-chips.com>
+> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
 
-Applied to pci/for-linus for v7.4, thank you!
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
 
 > ---
->  drivers/pci/controller/dwc/pcie-designware.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  drivers/pci/vgaarb.c           | 48 ----------------------------------
+>  drivers/video/aperture.c       | 27 ++++++++++---------
+>  drivers/video/console/vgacon.c | 35 +++++++++++++++++++++++++
+>  include/linux/console.h        |  6 +++++
+>  include/linux/vgaarb.h         |  5 ----
+>  5 files changed, 55 insertions(+), 66 deletions(-)
 > 
-> diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
-> index 44f8125b9251..6099e29cadc0 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware.c
-> +++ b/drivers/pci/controller/dwc/pcie-designware.c
-> @@ -265,7 +265,8 @@ EXPORT_SYMBOL_GPL(dw_pcie_remove_capability);
+> diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
+> index 3e58b2c05c85..3e22535a43eb 100644
+> --- a/drivers/pci/vgaarb.c
+> +++ b/drivers/pci/vgaarb.c
+> @@ -27,8 +27,6 @@
+>  #include <linux/miscdevice.h>
+>  #include <linux/slab.h>
+>  #include <linux/sysfb.h>
+> -#include <linux/vt.h>
+> -#include <linux/console.h>
+>  #include <linux/acpi.h>
+>  #include <linux/uaccess.h>
+>  #include <linux/vgaarb.h>
+> @@ -145,52 +143,6 @@ void vga_set_default_device(struct pci_dev *pdev)
+>  	vga_default = pci_dev_get(pdev);
+>  }
 >  
->  void dw_pcie_remove_ext_capability(struct dw_pcie *pci, u8 cap)
+> -/**
+> - * vga_remove_vgacon - deactivate VGA console
+> - *
+> - * Unbind and unregister vgacon in case pdev is the default VGA device.
+> - * Can be called by GPU drivers on initialization to make sure VGA register
+> - * access done by vgacon will not disturb the device.
+> - *
+> - * @pdev: PCI device.
+> - */
+> -#if !defined(CONFIG_VGA_CONSOLE)
+> -int vga_remove_vgacon(struct pci_dev *pdev)
+> -{
+> -	return 0;
+> -}
+> -#elif !defined(CONFIG_DUMMY_CONSOLE)
+> -int vga_remove_vgacon(struct pci_dev *pdev)
+> -{
+> -	return -ENODEV;
+> -}
+> -#else
+> -int vga_remove_vgacon(struct pci_dev *pdev)
+> -{
+> -	int ret = 0;
+> -
+> -	if (pdev != vga_default)
+> -		return 0;
+> -	vgaarb_info(&pdev->dev, "deactivate vga console\n");
+> -
+> -	console_lock();
+> -	if (con_is_bound(&vga_con))
+> -		ret = do_take_over_console(&dummy_con, 0,
+> -					   MAX_NR_CONSOLES - 1, 1);
+> -	if (ret == 0) {
+> -		ret = do_unregister_con_driver(&vga_con);
+> -
+> -		/* Ignore "already unregistered". */
+> -		if (ret == -ENODEV)
+> -			ret = 0;
+> -	}
+> -	console_unlock();
+> -
+> -	return ret;
+> -}
+> -#endif
+> -EXPORT_SYMBOL(vga_remove_vgacon);
+> -
+>  /*
+>   * If we don't ever use VGA arbitration, we should avoid turning off
+>   * anything anywhere due to old X servers getting confused about the boot
+> diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
+> index 4530e22ed7f0..b3b35af2de99 100644
+> --- a/drivers/video/aperture.c
+> +++ b/drivers/video/aperture.c
+> @@ -1,6 +1,7 @@
+>  // SPDX-License-Identifier: MIT
+>  
+>  #include <linux/aperture.h>
+> +#include <linux/console.h>
+>  #include <linux/device.h>
+>  #include <linux/list.h>
+>  #include <linux/mutex.h>
+> @@ -309,7 +310,8 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
+>   * framebuffer or a console. This is useful if you have a VGA-compatible
+>   * PCI graphics device with framebuffers in non-BAR locations. Drivers
+>   * should acquire ownership of those memory areas and afterwards call
+> - * this helper to release remaining VGA devices.
+> + * this helper to release remaining VGA devices. If @pdev is NULL, the
+> + * helper releases the VGA resources unconditionally.
+>   *
+>   * If your hardware has its framebuffers accessible via PCI BARS, use
+>   * aperture_remove_conflicting_pci_devices() instead. The function will
+> @@ -324,11 +326,19 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
+>   */
+>  int __aperture_remove_legacy_vga_devices(struct pci_dev *pdev)
 >  {
-> -	int cap_pos, next_pos, pre_pos;
-> +	u16 cap_pos, pre_pos;
-> +	int next_pos;
->  	u32 pre_header, header;
+> +	/*
+> +	 * If this is the primary adapter, there could be a VGA device
+> +	 * that consumes the VGA framebuffer I/O range. Remove this
+> +	 * device as well.
+> +	 */
+> +	if (pdev && pdev != vga_default_device())
+> +		return 0;
+> +
+>  	/* VGA framebuffer */
+>  	aperture_detach_devices(VGA_FB_PHYS_BASE, VGA_FB_PHYS_SIZE);
 >  
->  	cap_pos = PCI_FIND_NEXT_EXT_CAP(dw_pcie_read_cfg, 0, cap, &pre_pos, pci);
+>  	/* VGA textmode console */
+> -	return vga_remove_vgacon(pdev);
+> +	return vgacon_remove();
+>  }
+>  EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
+>  
+> @@ -347,7 +357,7 @@ EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
+>  int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *name)
+>  {
+>  	resource_size_t base, size;
+> -	int bar, ret = 0;
+> +	int bar;
+>  
+>  	sysfb_disable(&pdev->dev);
+>  
+> @@ -360,15 +370,6 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
+>  		aperture_detach_devices(base, size);
+>  	}
+>  
+> -	/*
+> -	 * If this is the primary adapter, there could be a VGA device
+> -	 * that consumes the VGA framebuffer I/O range. Remove this
+> -	 * device as well.
+> -	 */
+> -	if (pdev == vga_default_device())
+> -		ret = __aperture_remove_legacy_vga_devices(pdev);
+> -
+> -	return ret;
+> -
+> +	return __aperture_remove_legacy_vga_devices(pdev);
+>  }
+>  EXPORT_SYMBOL(aperture_remove_conflicting_pci_devices);
+> diff --git a/drivers/video/console/vgacon.c b/drivers/video/console/vgacon.c
+> index 09f7c376b468..21f766f014b7 100644
+> --- a/drivers/video/console/vgacon.c
+> +++ b/drivers/video/console/vgacon.c
+> @@ -1207,5 +1207,40 @@ void vgacon_register_screen(struct screen_info *si)
+>  	vga_si = si;
+>  }
+>  
+> +/**
+> + * vgacon_remove - deactivate VGA console
+> + *
+> + * Unbind and unregister vgacon. Can be called by GPU drivers
+> + * on initialization to make sure VGA register access done by
+> + * vgacon will not disturb the device.
+> + *
+> + * Returns:
+> + * 0 on success, or a negative errno code otherwise
+> + */
+> +int vgacon_remove(void)
+> +{
+> +#if defined(CONFIG_DUMMY_CONSOLE)
+> +	int ret = 0;
+> +
+> +	scoped_guard(console_lock) {
+> +		if (con_is_bound(&vga_con))
+> +			ret = do_take_over_console(&dummy_con, 0,
+> +						   MAX_NR_CONSOLES - 1, 1);
+> +		if (!ret) {
+> +			ret = do_unregister_con_driver(&vga_con);
+> +
+> +			/* Ignore "already unregistered". */
+> +			if (ret == -ENODEV)
+> +				ret = 0;
+> +		}
+> +	}
+> +
+> +	return ret;
+> +#else
+> +	return -ENODEV;
+> +#endif
+> +}
+> +EXPORT_SYMBOL(vgacon_remove);
+> +
+>  MODULE_DESCRIPTION("VGA based console driver");
+>  MODULE_LICENSE("GPL");
+> diff --git a/include/linux/console.h b/include/linux/console.h
+> index cb8be9ea4a76..b5f42844f1a4 100644
+> --- a/include/linux/console.h
+> +++ b/include/linux/console.h
+> @@ -132,8 +132,14 @@ extern const struct consw newport_con;	/* SGI Newport console  */
+>  struct screen_info;
+>  #ifdef CONFIG_VGA_CONSOLE
+>  void vgacon_register_screen(struct screen_info *si);
+> +int vgacon_remove(void);
+>  #else
+>  static inline void vgacon_register_screen(struct screen_info *si) { }
+> +
+> +static inline int vgacon_remove(void)
+> +{
+> +	return 0;
+> +}
+>  #endif
+>  
+>  int con_is_bound(const struct consw *csw);
+> diff --git a/include/linux/vgaarb.h b/include/linux/vgaarb.h
+> index 71a364669eaf..a0181cb1b6c9 100644
+> --- a/include/linux/vgaarb.h
+> +++ b/include/linux/vgaarb.h
+> @@ -31,7 +31,6 @@ int vga_get(struct pci_dev *pdev, unsigned int rsrc, int interruptible);
+>  void vga_put(struct pci_dev *pdev, unsigned int rsrc);
+>  struct pci_dev *vga_default_device(void);
+>  void vga_set_default_device(struct pci_dev *pdev);
+> -int vga_remove_vgacon(struct pci_dev *pdev);
+>  int vga_client_register(struct pci_dev *pdev,
+>  		unsigned int (*set_decode)(void *data, bool state),
+>  		void *data);
+> @@ -55,10 +54,6 @@ static inline struct pci_dev *vga_default_device(void)
+>  static inline void vga_set_default_device(struct pci_dev *pdev)
+>  {
+>  }
+> -static inline int vga_remove_vgacon(struct pci_dev *pdev)
+> -{
+> -	return 0;
+> -}
+>  static inline int vga_client_register(struct pci_dev *pdev,
+>  		unsigned int (*set_decode)(void *data, bool state),
+>  		void *data)
 > -- 
-> 2.34.1
+> 2.56.1
 > 
