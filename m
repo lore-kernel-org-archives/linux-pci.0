@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276808;
-	b=uQTc6k+mnkjPb2a2oRvXKMSirSisI6AQ6PZRfqBwXHCSMT1aHDEGPuBmDkQ/UWD0c8Gc
-	 CGzS8tk327EjZmSUkmD78tffP9GvzyRbJVruhPW08YRi6oq5kxPOO+tpNPB18MRPbfWUO
-	 AlQTlNydzcBuTQCSQRwMiTS0J0HSJzbNZbowQIfS67kyI12zrqUnQ4xla8tJA0Xgfbwrl
-	 GsU1T9kywD8Q+lod+BhsVFmH7dYoN+zLwdGszCs1bHf3JJpmG8kVfgafpB7OzeswdzA+O
-	 ImTxT4QqPpcDavmFoFOTZ04kVPXi0D80WLReFFnDvwuV25yDdKRiob+lY3/i6kjLu1w==
+	t=1797276822;
+	b=t7D2iNbzuzyKfkVhsvmeDDw5njWIyglUsIrqflEBosYidMO2qikFsofT8llEUJQ3FcYO
+	 EQzSMEbTsHu/o9amIguJwYwkPr2Jkbj64gzvCjoFa5c0RSU9eAu0Uq/49oWgqEY8IrhMq
+	 a4KutdPsYsRrhywrN24m28E4sAhqJgmVDJH6GZPFdiWcAzvBY5AFm+yAoVMfYxAxx7WCe
+	 qd94Cg5J+L7V0R/XbVQP6OhTdrPW8P6q4JTQLvAAF1+z2XQpJAjD/Z4il2c2RDmtSFj6r
+	 Ac1x9GMu0w9HGSQet95vTkSW+mfLx5gR6USToI4SaVov4Uq1I2lEInzA2r71iyIPftg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276822;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=emG/ZNPSo62O/5TxDUX59PVqCmhcEm9yWo1y0RH3Nn0=;
-	b=cJtiTJYKVearWxDJERgaTE1DcGR69mXdAyjbKj2Bws41UT+a1069vG31G8TcVcFMhsyC
-	 nbClmWO7mYszrsn+fmMS6O+ASYhI+OwR/Qh1lNehKdG/8duQECrlQvcfHBh1/YEjEdD+9
-	 nI6I2Hjxm9N8LNPUm+gb+Z6FbiVFiS7GEW6B6E6BIR8nxOuaobRyAVmGdt5HRdPSkRPWz
-	 IvrhZ9QaIqW4/1OHNpcpFtBys7U0eH/2PN6H68kMeNEEjti1f494qXY7q2ionRicJxzy1
-	 kXm+mtUqUw0WXUMWUc3COgCvGhlgFS6FwW7w/hKxH8byewm2PROAacfDnWwd9Lus0ww==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=emEJQmKunBloYU8y39Mx2MgmMnQLUDACwF9wvp7n/bg=;
+	b=wIW5S8eMbB6at0HN/z4gfyW9YGFjnvYhvbLNt8m9nK4r5+XVtVM3hfGmg74HBxdAiV7a
+	 /ao9S4ZGslwkHFyOVcHT0Ar22pNp8NReJ75QZs87wFhlBtx3pQmjguUyEDHY0d0yBALXP
+	 IDWbwNgtMX2KNyvOZrFXnJ0VdDmiZEIaA0Szk0bXFUTHXEj+Emc46Wq7GNkZ6Sn1K4Fss
+	 ay15dDUbETmFNR5BRBYlpAKYPwHLkt3owIATho3LOjFTtonq1pXvWWZJX2HVvqXLLQ8VJ
+	 qP2d9QXh5Fn+Xh6jOSa2r7o8GAdAIy0RbOQYSZebHfXlZbcoEbb3pgtY1z75QOl0TNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IJQujrbl;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZXQpvOGA;
 	arc=none smtp.remote-ip=198.175.65.15
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31818606A31D;
-	Mon, 14 Dec 2026 19:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31818606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DA1606A31D;
+	Mon, 14 Dec 2026 19:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2DA1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IJQujrbl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZXQpvOGA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797276808; x=1828812808;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=emG/ZNPSo62O/5TxDUX59PVqCmhcEm9yWo1y0RH3Nn0=;
-  b=IJQujrblbq9kNqCujodNWnwl+eANBiNfnAqGovK+A+dK5jKp71dFJ1e/
-   DWXANfbMFsuHfM7+JAOPU6cuCvLaQwHF7pd8dcEYKlO8LKo7pLdw7Bre5
-   kOooPEgkRwLTfXP/RqWNGdSdR3nj3NecCJxTxipoWMTNOhhco5c3uMj/4
-   10d3AB3X+fewuJ37ESMcb92ysKL72yW/YYlci71mh04VHcjQ9UFRTNN5y
-   8fTjuZU0SVDGC63siYukfPKTQYnvDnbXH2LFpsS+xFkldMsvZhqq7/5Xn
-   nzGd1Sg/oTyBjkQqOnIeyW8RinpzA/REy902SWjev6aco8ipL4C2IqJ7Y
-   w==;
-X-CSE-ConnectionGUID: CLXOkM/9REuo9xOuSZIzWA==
-X-CSE-MsgGUID: o8TAxeCeQlmadhTZEZOM4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6329707"
+  t=1797276822; x=1828812822;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=emEJQmKunBloYU8y39Mx2MgmMnQLUDACwF9wvp7n/bg=;
+  b=ZXQpvOGAfjWw8iHUliEDioGaUxCQkkp5Y5w+HIkz58VEYdILT9L7QPxL
+   yYsOeTk06yMHjQ5iH0Jdcy4ExMMabEY6/XZhBJOVsnoBL1FFZsAiRH6nG
+   4OwU+vbU3nFHkhv179IIItVAfKk/1aGLgbWU5m1btmqXyw2AnumhX2vRa
+   j0yiijsqi8EOr5LPespPfGrxAYhl/5mIKenH6Ak3kPz0FNhGsSul59fZZ
+   yxeYXpDBz5L64LtXj0xzb1EIsrsqGiEQbM56nU0lDlq8ZxLw96TJnOZh5
+   tLWlgvLRyI0pLhVqhluYmJZ6z5es0g59/RSXQSaBM+7YL5HmST4Y54WU9
+   A==;
+X-CSE-ConnectionGUID: 0HWQ++ElTfidC3LZxLqmBg==
+X-CSE-MsgGUID: WGcKO+B3TbKU9iiRW9iGdg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6329747"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6329707"
+   d="scan'208";a="6329747"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:27 -0800
-X-CSE-ConnectionGUID: 3sU5xrFiQi2w4NdR2hasFA==
-X-CSE-MsgGUID: SO4hPgomSwy5atKDdu2Q5Q==
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:41 -0800
+X-CSE-ConnectionGUID: W0cVcsilTJuGgxfo/IxqNA==
+X-CSE-MsgGUID: nKN5DkwEQ22A5Pon3/V/gg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="18741083"
+   d="scan'208";a="18741125"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:19 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:33 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: linux-pci@vger.kernel.org,
 	Bjorn Helgaas <bhelgaas@google.com>,
@@ -83,13 +83,16 @@ To: linux-pci@vger.kernel.org,
 	amd-gfx@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org,
-	Anthony Pighin <anthony.pighin@nokia.com>
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 00/16] PCI: Resource release fixes and improvements
-Date: Mon, 14 Dec 2026 21:32:43 +0200
-Message-ID: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+	Anthony Pighin <anthony.pighin@nokia.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v3 01/16] PCI: Disable bridge window that cannot be reclaimed on BAR resize rollback
+Date: Mon, 14 Dec 2026 21:32:44 +0200
+Message-ID: <20261214193310.1954-2-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -102,96 +105,40 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+pbus_reassign_bridge_resources() may assign and program a bridge window
+that was unassigned before the BAR resize. If the resize then fails, the
+rollback path restores the window as unassigned and pci_claim_resource()
+fails for it. pci_do_resource_release_and_resize() then skips programming
+the window, so the bridge keeps forwarding the address range that was
+released back to the resource tree.
 
-Releasing a PCI resource does not care what resides underneath it. A
-released bridge window takes its children along, including regions
-requested by drivers, which can corrupt the resource tree once the
-window and its resources are assigned elsewhere.
+Call pci_setup_one_bridge_window() when reclaiming a resource fails to
+disable the window.
 
-This series makes pci_release_resource() refuse resources with children
-and adds pci_release_resource_tree() that releases only PCI resources.
-The check and the release are done under resource_lock, which the
-resource core now exposes. Exposing resource_lock is probably the most
-debatable part; an alternative to this would be to pass check and
-release callbacks to a new resource core function.
+Fixes: 337b1b566db0 ("PCI: Fix restoring BARs on BAR resize rollback path")
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/pci/setup-bus.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-The first 5 patches are related fixes.
-
-The most immediate effect of these changes is for driver initiated BAR
-resizes, which could fail if there are any extra resources underneath
-the one to be resized. My impression is that this is not the case with
-any of the GPU drivers using BAR resize but it would be good still that
-GPU people take a look and test as needed.
-
-The series is a prerequisite for sizing already assigned bridge windows.
-
-
-The resource fitting and assignment algorithm race conditions due to
-insufficient locking are out-of-scope. Besides what's already on
-pci/resource to improve locking, I've unsubmitted series to bring
-pci_assign_resource() and pci_bus_alloc_resource() under res_setup_lock,
-and some PCI host bridge scanning pci_rescan_remove_lock improvements
-in another series.
-
-v3 is largely just fixing corner cases related to IORESOURCE_PCI_FIXED
-handling, which itself is already a corner case.
-
-v3 is based on top of pci/resources (to avoid sashiko from flagging
-already solved locking issues).
-
-v3:
-- Based on top of pci/resource due to locks added there
-- Release PCI_FIXED resources during rollback to allow release succeed
-- Propagate release error better
-- Add error handling to pci_release_resource() call just in case (it
-  shouldn't fail; see the race fixes series note above)
-- Always fail BAR resize on pci_dev_resource alloc failure to ensure
-  rollback can restore resources as they were (drops old patch 3)
-- Ensure window is disabled on rollback claim failures (new patch 1)
-- Two new asserts, one required moving pci_res_setup_lock() into
-  drivers/pci/pci.h
-- Note about break statement and nested loops
-
-v2:
-- Add a patch to prevent destruction of IORESOURCE_PCI_FIXED resources
-- Do not restore old BAR size if it wasn't changed
-- In release_leaf_resource() pass release_child=false instead of true
-  because it's more logical (no functional impact)
-- Tweaks to changelog text + one more Fixes tag
-
-
-Ilpo Järvinen (16):
-  PCI: Disable bridge window that cannot be reclaimed on BAR resize
-    rollback
-  PCI: Release all resources before restoring them in BAR resize
-    rollback
-  PCI: Set new BAR Size only after releasing the BARs for BAR resize
-  PCI: Consistently use Header Type to detect bridge headers
-  resource: Check that the resource is in the tree when releasing it
-  resource, kunit: Add test for releasing a resource not in the tree
-  resource: Add release_leaf_resource()
-  resource, kunit: Add test for release_leaf_resource()
-  PCI: Do not release resources with children in pci_release_resource()
-  resource: Rename next_resource() and for_each_resource()
-  resource: Make resource_lock and resource tree traversal available
-  resource: Add release_resource_locked()
-  PCI: Split pci_resource_post_release() out of pci_release_resource()
-  PCI: Add iterators for devices and resources in bus windows
-  PCI: Keep the range of fixed resources when releasing them
-  PCI: Release only PCI resources when releasing a resource tree
-
- drivers/pci/bus.c       |  36 ++++++++++
- drivers/pci/pci.h       |  34 ++++++++++
- drivers/pci/setup-bus.c | 124 ++++++++++++++++++++++------------
- drivers/pci/setup-res.c | 144 ++++++++++++++++++++++++++++++++++++++--
- include/linux/ioport.h  |  23 +++++++
- kernel/resource.c       |  75 +++++++++++++++------
- kernel/resource_kunit.c |  44 ++++++++++++
- 7 files changed, 411 insertions(+), 69 deletions(-)
-
-
-base-commit: ef77ff91a784e178526a29aabadf4d8518566959
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index 1a2050fe0403..b4891deb359b 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -2508,8 +2508,11 @@ static int __pci_do_resource_release_and_resize(struct pci_dev *pdev,
+ 
+ 		pci_dev_res_restore(dev_res);
+ 
+-		if (pci_claim_resource(dev, i))
++		if (pci_claim_resource(dev, i)) {
++			/* Disable the window left decoding the released range */
++			pci_setup_one_bridge_window(dev, i);
+ 			continue;
++		}
+ 
+ 		if (i < PCI_BRIDGE_RESOURCES) {
+ 			const char *res_name = pci_resource_name(dev, i);
 -- 
 2.47.3
 
