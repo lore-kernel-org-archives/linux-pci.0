@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276904;
-	b=bLeb1r4AsPA01uDbdcooFLylEgER1gJC5bbuIEno8nmE6UxXI9LTnVJuzpSgOSLHjlhW
-	 +hERIcaGU1z8H1VVGIa6VVEU97PER2dWTBkUs+B0uOzF8r109NdNBjyUbND5KHvbPpGw2
-	 oKy+l1IQp10kQfgTYb4UR9zi48cbVq0/PeYVAHf/DS9j1Ip+h0MrASiV9wyalsG8cmmwY
-	 YLfRqqY4Se+/RQ1GVyztCtN1fjkO808abaH+6ap2So4BnKQ8LUziKXSfZJRfHlX67jV3j
-	 r3pg+zpLnxtuGkNjWEp+n7pBhpRIaYNeza9ZxqFvHlYefrs6Q0RnsA7LwIasqco4Duw==
+	t=1797276925;
+	b=2H/7SIpjqQE6XJmZ0XXBakUbGSXV5GkN6IPzssDb920THHepD7zRabI0MsC2VO8L5uS6
+	 ADsNXFkbRb+aAdc0fvlBkm4M8RpJuTxg4/u+/brU5Xgkjwvqgw+id2QzB9Gio7atGExiN
+	 NPldB3R8OsvkIgTncput6uZcS50Nt/6qMUOoRtgszooxizynUp7AHab3RGtBKODjH2pRk
+	 ehjVYgyCz4n+Oq0Ux2v3ONMRIGYqHiZBNtHUm/ir038HhG3T0TK1RjcRA00gZqQ9DQAKI
+	 qVMYVhCHx7Hwc94i5AH6AKb5Z0XcwU0ZYXeAHtezSQflO/duhdycvvVQKjeD6zsORFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276925;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+YzvV1OTz4KlW9rjPFjFQXLTwyVdxpsnhgEcHEs16CE=;
-	b=G6jghbHQv2MdHn8gb08dFURb8bfOYseyg9Oc1FbghAyPXfEeDcuPT8LslEnXrqVDiLYw
-	 hlbNICOAavwVOqoPgQON9KxxKCP5K+FE6lr3q8Z+HWsWE3vHfCDR7k6r1vpEYQ9leyfQe
-	 5khVU6FKxPbiiFhDsTQ3fAv9jzCbl9xE3DnQcdg8BVVA/niak0ln0QBzcciHsyfuWY2Cm
-	 mJ7WtYpJ5Ol3W52fK2TU2vafL4l3nW5T0Qq7nuHx828/P1nRxq5H5j2IgYRQIehEm739c
-	 OdgTWzLgnzd9eKFajTT23JyJPpesVurQ9E1IGkGCXI5hQvya8PmkZDBKw/PVVzaNtNw==
+	bh=f5WRh2kSuN/M/NeTmoG2eHI8MTQwCLoRUTuKNoc2aE0=;
+	b=XwlnmXy+V1ULwUtjXquw8rzKmxUr6VzROl4YcMSwl9M692q7EE2QEFjMwhWfDLWC+1aj
+	 uTmPSqRkMGB6NVEZpHpvh1cjkGtRxHvAvN0IYcoxmg/MQune1cZEbqdMpmfWSseDcy2Wa
+	 TdpTp/T4jltprt9omMEmpp/sdNQjM3hFcR/YuVsVGXyS42JGXjIxeS9cIsQFaUJ2agCQ/
+	 G4giTb2SAX7ybNhuCuy3u7xSWthLn9mjensqz9FJs9ygR0+DJyqXV3d2sG006oJdTrRzq
+	 EwC3+43+UaCDUJlErv8yJkQ5k+Q1SRNVQ4yIXvKzpr14xQfhO8TSYrUlUtgSZ8X75Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f59engmw;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="SM22/9UN";
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 393BE606A31D;
-	Mon, 14 Dec 2026 19:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 393BE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0CE1606A31D;
+	Mon, 14 Dec 2026 19:35:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0CE1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f59engmw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SM22/9UN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797276904; x=1828812904;
+  t=1797276925; x=1828812925;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=+YzvV1OTz4KlW9rjPFjFQXLTwyVdxpsnhgEcHEs16CE=;
-  b=f59engmwy7lmUHNxJlh9ng1jPyyibHsjc4Dmnit8f+5Ibvi3f1mRF8NT
-   lrc/mbZlTG4gU0nT1Ao87WqMrb76eqNIhDDi4jhfWNYzF+FOZZRmQD3P+
-   CrqsDhYc29yShDgMsY1+5nIWcNFh4wckmjZNsCDKR/0G4Fdjyc9QJW1YX
-   +sn2o45PG/Y2K/DrWtLjbA/gBzyremhhWxNYIYccjDbJUsqGsLLCk14yx
-   07dpQs7FhWJTm7xmrCTs7YDBmo6W/+XmU9mEjbI7WA1e/+CgfWsSC4pdJ
-   1inD/dIrd2nuuiLbWHGlQpZkiD9lc178epGit9Ls4pl33U5T5ZUdrkK2b
-   Q==;
-X-CSE-ConnectionGUID: inCWhZYRT8GBLNlDuDW+XQ==
-X-CSE-MsgGUID: qUWcHSlyQh+nk12T14c1og==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6264515"
+  bh=f5WRh2kSuN/M/NeTmoG2eHI8MTQwCLoRUTuKNoc2aE0=;
+  b=SM22/9UN3cN4qCLl/whdjfQ9AIUWCdScqV2plgN32Y+w2MCp5yeu26t9
+   MNdiByHb/6hSbmgJIL3/gGPzt5N1q66Rr7w8T/LsbKZSVzk/Qij8bLiMK
+   JUYUU4LWMdPTEOzrzmI0V9d/xZ8brLpbC77k0JZ38jxSvhAqdGDr6KgLT
+   cIyXmYVpym66ARF6mXEc5Ysp7oryONiG7bQnbxXPCceQ9YQbr6xSHklcJ
+   LNccTdx3MBj3XpCkDS3DtfUov53GuMXApiZzwO46Q93OWaX8KS5LxgA+q
+   XSpB0+eByW/haSmgwiHbSmrnfVvA85cwde6ETzREYg++9CuagwVrHh4ge
+   g==;
+X-CSE-ConnectionGUID: RPpHG2OYSOOz3lSPavHcqA==
+X-CSE-MsgGUID: cHXX07MdR4CMucdnWf4qUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6212712"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6264515"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:35:04 -0800
-X-CSE-ConnectionGUID: Z1z1B7oSReS5GOoeN8GThQ==
-X-CSE-MsgGUID: d8eFjBaJRr+gxXS0LhFieQ==
+   d="scan'208";a="6212712"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:35:20 -0800
+X-CSE-ConnectionGUID: 6Yl1D0/rRxKyi0TrutJlAQ==
+X-CSE-MsgGUID: xDHK+C1QTFW5LUYp45OVJA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16656105"
+   d="scan'208";a="16680735"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:34:56 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:35:09 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: linux-pci@vger.kernel.org,
 	Bjorn Helgaas <bhelgaas@google.com>,
@@ -86,9 +86,9 @@ To: linux-pci@vger.kernel.org,
 	Anthony Pighin <anthony.pighin@nokia.com>,
 	linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 07/16] resource: Add release_leaf_resource()
-Date: Mon, 14 Dec 2026 21:32:50 +0200
-Message-ID: <20261214193310.1954-8-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 08/16] resource, kunit: Add test for release_leaf_resource()
+Date: Mon, 14 Dec 2026 21:32:51 +0200
+Message-ID: <20261214193310.1954-9-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
@@ -104,64 +104,90 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release_resource() releases a resource together with its descendants.
-The descendants remain attached to the released resource and keep their
-addresses, so when the resource is placed elsewhere afterwards, the
-descendants may end up outside of their parent.
+release_leaf_resource() must not release a resource that has children,
+and must leave the resource tree untouched when it refuses to release.
 
-Add release_leaf_resource() that does not release a resource that has
-children. Check for the children under resource_lock so that no child
-can be added in between.
+Add a test that checks the -EBUSY case with a child, the release once the
+child is gone, and the -EINVAL case for a resource that is not in a tree.
+Export release_leaf_resource() for the test when it is built as a module.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- include/linux/ioport.h |  1 +
- kernel/resource.c      | 20 ++++++++++++++++++++
- 2 files changed, 21 insertions(+)
+ kernel/resource.c       |  3 +++
+ kernel/resource_kunit.c | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
-diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index f7930b3dfd0a..f38800fb957d 100644
---- a/include/linux/ioport.h
-+++ b/include/linux/ioport.h
-@@ -244,6 +244,7 @@ extern struct resource soft_reserve_resource;
- extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
- extern int request_resource(struct resource *root, struct resource *new);
- extern int release_resource(struct resource *new);
-+int release_leaf_resource(struct resource *old);
- void release_child_resources(struct resource *new);
- extern void reserve_region_with_split(struct resource *root,
- 			     resource_size_t start, resource_size_t end,
 diff --git a/kernel/resource.c b/kernel/resource.c
-index d0cd5b3d99a2..e6e79a7bc676 100644
+index e6e79a7bc676..ddd89a9f5850 100644
 --- a/kernel/resource.c
 +++ b/kernel/resource.c
-@@ -326,6 +326,26 @@ int release_resource(struct resource *old)
+@@ -10,6 +10,8 @@
  
- EXPORT_SYMBOL(release_resource);
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
  
-+/**
-+ * release_leaf_resource - release a resource that has no children
-+ * @old: resource pointer
-+ *
-+ * Unlike release_resource(), do not release @old if it has children as
-+ * they would remain attached to @old with their addresses.
-+ *
-+ * Return: 0 on success, -EBUSY if @old has children, or -EINVAL if @old is
-+ * not in a resource tree.
-+ */
-+int release_leaf_resource(struct resource *old)
-+{
-+	guard(write_lock)(&resource_lock);
++#include <kunit/visibility.h>
 +
-+	if (old->child)
-+		return -EBUSY;
-+
-+	return __release_resource(old, false);
-+}
-+
+ #include <linux/export.h>
+ #include <linux/errno.h>
+ #include <linux/ioport.h>
+@@ -345,6 +347,7 @@ int release_leaf_resource(struct resource *old)
+ 
+ 	return __release_resource(old, false);
+ }
++EXPORT_SYMBOL_IF_KUNIT(release_leaf_resource);
+ 
  static bool is_type_match(struct resource *p, unsigned long flags, unsigned long desc)
  {
- 	return (p->flags & flags) == flags && (desc == IORES_DESC_NONE || desc == p->desc);
+diff --git a/kernel/resource_kunit.c b/kernel/resource_kunit.c
+index c8e49f757efa..d24d5e83b734 100644
+--- a/kernel/resource_kunit.c
++++ b/kernel/resource_kunit.c
+@@ -307,11 +307,38 @@ static void resource_test_release_not_in_tree(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, release_resource(&res), -EINVAL);
+ }
+ 
++static void resource_test_release_leaf(struct kunit *test)
++{
++	struct resource root = DEFINE_RES_MEM_NAMED(0, SZ_64K, "test root");
++	struct resource res = DEFINE_RES_MEM_NAMED(0x1000, 0x1000, "test res");
++	struct resource child = DEFINE_RES_MEM_NAMED(0x1100, 0x100, "test child");
++
++	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), -EINVAL);
++
++	KUNIT_ASSERT_EQ(test, request_resource(&root, &res), 0);
++	KUNIT_ASSERT_EQ(test, request_resource(&res, &child), 0);
++
++	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), -EBUSY);
++	KUNIT_EXPECT_PTR_EQ(test, root.child, &res);
++	KUNIT_EXPECT_PTR_EQ(test, res.parent, &root);
++	KUNIT_EXPECT_PTR_EQ(test, res.child, &child);
++	KUNIT_EXPECT_PTR_EQ(test, child.parent, &res);
++
++	KUNIT_EXPECT_EQ(test, release_leaf_resource(&child), 0);
++	KUNIT_EXPECT_NULL(test, child.parent);
++	KUNIT_EXPECT_NULL(test, res.child);
++
++	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), 0);
++	KUNIT_EXPECT_NULL(test, res.parent);
++	KUNIT_EXPECT_NULL(test, root.child);
++}
++
+ static struct kunit_case resource_test_cases[] = {
+ 	KUNIT_CASE(resource_test_union),
+ 	KUNIT_CASE(resource_test_intersection),
+ 	KUNIT_CASE(resource_test_region_intersects),
+ 	KUNIT_CASE(resource_test_release_not_in_tree),
++	KUNIT_CASE(resource_test_release_leaf),
+ 	{}
+ };
+ 
+@@ -321,5 +348,6 @@ static struct kunit_suite resource_test_suite = {
+ };
+ kunit_test_suite(resource_test_suite);
+ 
++MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
+ MODULE_DESCRIPTION("I/O Port & Memory Resource manager unit tests");
+ MODULE_LICENSE("GPL");
 -- 
 2.47.3
 
