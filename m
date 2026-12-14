@@ -1,53 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267159;
-	b=ZJoQzaO1fjCYErY8h0ZsZXOZny+BetY6OugoZBvNc61go5kHq6upCaGj7yUbZM49tOow
-	 71JiByWY4lHlbvfKIs03szXBNWF+uQN6JtUEvcwkV8kNOhCum5Imv+frq6zPKhXffVr2w
-	 c8wDaL8o7KuuwTeRZ25wuXQTZpbXpaGt/QOsfcaQwO9mnEIUgcNnt8FYF4dRsx4avDVQ9
-	 Qqt8LwA/Hik+mq15bFbF3v25hcmEEwZJlFOtuvT8i6E+Tw9o4QbZypPm4gDdfSMNGQB+t
-	 As6Q/wUWJnzEdSBcFgfuR9YDVFKTYLmEtyDKb35hUwUs128GfI0eMi3SR9m6fJ7hLaQ==
+	t=1797268924;
+	b=XRAELkrh+XMCLD8WKs0x1oLa7nH06b2YigcCdwDTjn4fpRRCe+ZhMyW5zMn2ZdFaYBHP
+	 anBIHOf8aYd1IHDRXDPTe3t22Qqbb6c9CjkmC++Fo5AIjTCy0MdFvApFNzteVn5HY3baT
+	 e2OE/KRgi6/h7MZnIBEkj4pttQ9y2RwXrjU85baKPm/zMun59JWMNgdDUzZTFKae54NVf
+	 TvRQW7wJ1ICvLNCbZTMgl2JNsLu5D82forEqUT37htuglDml2CaUqC0PpICrUkbeSJ1Od
+	 s+wavy4rlSbEUXUxkVdZkABwk59hZRRnLXZlN2bVIr51Kp6cko2UnisOfJFVWyCNkfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267159;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Lx5tKC5RvBZKhySlVqGcadY2AjF/U6AXkFeF+7jsyb0=;
-	b=rOkCo7PG1qgaLZ9FVn8ZnDeU/WpBBo66lWP78VE0d7PsAt6qH+k+Cxppx25NdVOiKz3f
-	 YTDkWCLe97lBaTeyB8nP1rH43H53pHRCqLCakGxlNM5aQRh/HbeMcotKOdnG5bLjPIMuL
-	 EsWvC+ghDP6QC28rrJpkeDshZ/YX8eneMzJaiV1H2i2eMRV7AhhOGG4+TyECs8vtEtTUj
-	 1+DdaALthKB4MvJ065YWTrYBlza8fxtVOyz7a50vDCkmiAjqE+DttaLHXbOgtxSm2kuxa
-	 xMNFAUivHYBbgFM6itfjWObc5mVC4coQsban67mFeGPcpIuKwQPb3pkvQ5Jrdrgig1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268924;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=4EKitWmUnu+mMQZe535drUA430ZYXy4TtmF+t6yv34o=;
+	b=pozuU1o2tgBQZ7YUywgTAm9XsyEOhX85kXO5UN3fyFtaYkJG5aDyrTRk98OCjwRVjeUz
+	 QcPEhgDfzfWVxCK33KYogIf9t70tMAGrP7pesijiGc3u1bzzZSFeI1wH6ueOaDEVina6f
+	 ALrlMG2zxqINVEZIXhwISb1GEquwGCgw3awPaY3Z4NH5XjEUn05DlK/zhj4F7mt+8ZbYE
+	 CMzGvfLLWQEKnzrlXEUBYFus7oGS8Jri/VeK8fQBGXaI0FvO+ZrHn2vepcnZhXlSBfbtm
+	 uSUgE+ELP+sOd224/VrhqSbkDaDTR87GlfbCA0WuRWxOH9B5ZrPVmxIYWawGDOaKgJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUFrzU1Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dClQRVGY;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C79606A32F;
-	Mon, 14 Dec 2026 16:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B3E606A31D;
+	Mon, 14 Dec 2026 17:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35B3E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUFrzU1Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FFCF1F01565;
-	Mon, 14 Dec 2026 16:52:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267158;
-	bh=Lx5tKC5RvBZKhySlVqGcadY2AjF/U6AXkFeF+7jsyb0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=eUFrzU1ZmKCwPE9k7pr5WRyEgYRObY+zNa+iIrK58BWt9gdWrqAOLCCNRaUdRT/4n
-	 7LyNWEK1hefvWquOe6sa+lwGyYuAtLVsOi40NAbrZjAUoLgLyxTHvNnrFJgxQeWVHB
-	 fG3kvj7JFm5t7P18DqSjO1exPMzyGM2+fuPgxl5Xx47WIpPM6GemZyvCvVN/OeN1R4
-	 tF3bR50WCVXjQSSSSQangm9O28xW2HWdznDM6jSRP9JvdKiAcJUaGWdBEfbkQNpCbl
-	 OgcTqih8RixQUnMaCozWUSGCRQNILSZt4NK+2BhfD+A2cPoIIi+/T+ME15NCvn7SJX
-	 o7JL1TwvXFdQA==
-Date: Mon, 14 Dec 2026 10:52:37 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: deller@gmx.de, javierm@redhat.com, bhelgaas@google.com,
-	gregkh@linuxfoundation.org, linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2] vgacon, PCI/VGA: Remove vgacon with dedicated helper
- function
-Message-ID: <20261214165237.GA2462189@bhelgaas>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dClQRVGY
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jp6Rq3QPDzMlFg;
+	Mon, 14 Dec 2026 18:21:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797268919;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4EKitWmUnu+mMQZe535drUA430ZYXy4TtmF+t6yv34o=;
+	b=dClQRVGYdcHzDof/w4u2Yk/Ba65nOjHHbovb8ucUvv3XGaT50gsR7y7Q4MVqHI2fhNXGfp
+	qCmnvCNOHzZyzVyETveq+Ynic17SCObNliZS82M689li4IeWbll5VrOM8CououiWm4ackN
+	wgmmtTfYUvILT5QHrM7/uXhOVwZVLN4tDEGwSME9knLklE5ps7KQvAiYnXQKaTVTW5GmTh
+	lB6DF98irVEWujzg08nKLr0uGph7pOUBhxjUshRSt59QYgNi3jaZe39G18W/5r41EVmiVp
+	i99bB9JdStBrrp3PjPl2/++d9nxFQiAzfNG9m04Mg1hw8TbMXeNdRycRJCJZEg==
+Message-ID: <ff13bf73-f775-4084-9aaa-e8d2a35b6d2e@mailbox.org>
+Date: Mon, 14 Dec 2026 18:21:56 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,262 +62,79 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214132504.27275-1-tzimmermann@suse.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce
+ IRQ with AER IRQ on R-Car Gen5
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, Rob Herring <robh@kernel.org>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+References: <20261214164511.GA2436152@bhelgaas>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <20261214164511.GA2436152@bhelgaas>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: u3wqfdztsxs4bcb4uqq4yemka8tf3buq
+X-MBO-RS-ID: 8c13bb1b23ac94fa22c
 
-On Mon, Dec 14, 2026 at 02:24:50PM +0100, Thomas Zimmermann wrote:
-> Add vgacon_remove() to vgacon. The new helper unbinds vgacon from all
-> virtual consoles. Remove identical functionality in vga_remove_vgacon()
-> from vgaarb. Managing the VGA console is unrelated to VGA arbitration.
-> Adapt vga_remove_vgacon()'s only caller in aperture helpers to the new
-> interface.
+On 12/14/26 5:45 PM, Bjorn Helgaas wrote:
+> On Sat, Dec 12, 2026 at 07:02:59PM +0100, Marek Vasut wrote:
+>> On 11/5/26 5:38 PM, Marek Vasut wrote:
+>>
+>> Hello one more time,
+>>
+>>>> On Mon, 26 Oct 2026 23:44:18 +0100, Marek Vasut wrote:
+>>>>> dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with
+>>>>> AER IRQ on R-Car Gen5
+>>>>
+>>>> Applied, thanks!
+>>>>
+>>>> [1/1] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with
+>>>> AER IRQ on R-Car Gen5
+>>>>         commit: d0373ae3a85d8bfe3f2e96f2d8acd2774b079660
+>>>
+>>> Can you please make sure this lands in 7.4, so the bindings in 7.4 won't
+>>> be divergent ?
+>>
+>> I am a bit worried this didn't make it into 7.4 . Is there still a chance to
+>> include it in 7.4 ?
 > 
-> Keep the removal logic as before: if dummycon is available, rebind the
-> console to dummycon. Without dummycon, fail the removal. If vgacon has
-> been disabled, do nothing and return success.
-> 
-> The old code used to test if the given PCI device is the legacy VGA
-> device. Now perform this test in the aperture helpers before removing
-> any VGA drivers.
-> 
-> v2:
-> - vgaarb: no longer include <linux/vt.h> (Sashiko)
-> 
-> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+> Yes.  It looks like maybe your request to put it in v7.4 didn't make
+> it to the mailing list?
 
-Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+Hmmmmm, odd, I also don't see it in lore.
 
-> ---
->  drivers/pci/vgaarb.c           | 48 ----------------------------------
->  drivers/video/aperture.c       | 27 ++++++++++---------
->  drivers/video/console/vgacon.c | 35 +++++++++++++++++++++++++
->  include/linux/console.h        |  6 +++++
->  include/linux/vgaarb.h         |  5 ----
->  5 files changed, 55 insertions(+), 66 deletions(-)
+I also cannot find the aforementioned commit 
+d0373ae3a85d8bfe3f2e96f2d8acd2774b079660 in pci.git , but maybe that was 
+some intermediate commit . I do see it in next as commit 2fcb7513361b 
+("dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with AER IRQ 
+on R-Car Gen5") .
+
+> I'd like to tweak the commit log to connect it more directly with
+> 5b555a496160 ("dt-bindings: PCI: rcar-gen4-pci-host: Add R-Car X5H
+> PCIe4 compatible") to help explain to non-R-Car experts why it's
+> important for v7.4.  For example, something like this?
 > 
-> diff --git a/drivers/pci/vgaarb.c b/drivers/pci/vgaarb.c
-> index 3e58b2c05c85..3e22535a43eb 100644
-> --- a/drivers/pci/vgaarb.c
-> +++ b/drivers/pci/vgaarb.c
-> @@ -27,8 +27,6 @@
->  #include <linux/miscdevice.h>
->  #include <linux/slab.h>
->  #include <linux/sysfb.h>
-> -#include <linux/vt.h>
-> -#include <linux/console.h>
->  #include <linux/acpi.h>
->  #include <linux/uaccess.h>
->  #include <linux/vgaarb.h>
-> @@ -145,52 +143,6 @@ void vga_set_default_device(struct pci_dev *pdev)
->  	vga_default = pci_dev_get(pdev);
->  }
->  
-> -/**
-> - * vga_remove_vgacon - deactivate VGA console
-> - *
-> - * Unbind and unregister vgacon in case pdev is the default VGA device.
-> - * Can be called by GPU drivers on initialization to make sure VGA register
-> - * access done by vgacon will not disturb the device.
-> - *
-> - * @pdev: PCI device.
-> - */
-> -#if !defined(CONFIG_VGA_CONSOLE)
-> -int vga_remove_vgacon(struct pci_dev *pdev)
-> -{
-> -	return 0;
-> -}
-> -#elif !defined(CONFIG_DUMMY_CONSOLE)
-> -int vga_remove_vgacon(struct pci_dev *pdev)
-> -{
-> -	return -ENODEV;
-> -}
-> -#else
-> -int vga_remove_vgacon(struct pci_dev *pdev)
-> -{
-> -	int ret = 0;
-> -
-> -	if (pdev != vga_default)
-> -		return 0;
-> -	vgaarb_info(&pdev->dev, "deactivate vga console\n");
-> -
-> -	console_lock();
-> -	if (con_is_bound(&vga_con))
-> -		ret = do_take_over_console(&dummy_con, 0,
-> -					   MAX_NR_CONSOLES - 1, 1);
-> -	if (ret == 0) {
-> -		ret = do_unregister_con_driver(&vga_con);
-> -
-> -		/* Ignore "already unregistered". */
-> -		if (ret == -ENODEV)
-> -			ret = 0;
-> -	}
-> -	console_unlock();
-> -
-> -	return ret;
-> -}
-> -#endif
-> -EXPORT_SYMBOL(vga_remove_vgacon);
-> -
->  /*
->   * If we don't ever use VGA arbitration, we should avoid turning off
->   * anything anywhere due to old X servers getting confused about the boot
-> diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
-> index 4530e22ed7f0..b3b35af2de99 100644
-> --- a/drivers/video/aperture.c
-> +++ b/drivers/video/aperture.c
-> @@ -1,6 +1,7 @@
->  // SPDX-License-Identifier: MIT
->  
->  #include <linux/aperture.h>
-> +#include <linux/console.h>
->  #include <linux/device.h>
->  #include <linux/list.h>
->  #include <linux/mutex.h>
-> @@ -309,7 +310,8 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
->   * framebuffer or a console. This is useful if you have a VGA-compatible
->   * PCI graphics device with framebuffers in non-BAR locations. Drivers
->   * should acquire ownership of those memory areas and afterwards call
-> - * this helper to release remaining VGA devices.
-> + * this helper to release remaining VGA devices. If @pdev is NULL, the
-> + * helper releases the VGA resources unconditionally.
->   *
->   * If your hardware has its framebuffers accessible via PCI BARS, use
->   * aperture_remove_conflicting_pci_devices() instead. The function will
-> @@ -324,11 +326,19 @@ EXPORT_SYMBOL(aperture_remove_conflicting_devices);
->   */
->  int __aperture_remove_legacy_vga_devices(struct pci_dev *pdev)
->  {
-> +	/*
-> +	 * If this is the primary adapter, there could be a VGA device
-> +	 * that consumes the VGA framebuffer I/O range. Remove this
-> +	 * device as well.
-> +	 */
-> +	if (pdev && pdev != vga_default_device())
-> +		return 0;
-> +
->  	/* VGA framebuffer */
->  	aperture_detach_devices(VGA_FB_PHYS_BASE, VGA_FB_PHYS_SIZE);
->  
->  	/* VGA textmode console */
-> -	return vga_remove_vgacon(pdev);
-> +	return vgacon_remove();
->  }
->  EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
->  
-> @@ -347,7 +357,7 @@ EXPORT_SYMBOL(__aperture_remove_legacy_vga_devices);
->  int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *name)
->  {
->  	resource_size_t base, size;
-> -	int bar, ret = 0;
-> +	int bar;
->  
->  	sysfb_disable(&pdev->dev);
->  
-> @@ -360,15 +370,6 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
->  		aperture_detach_devices(base, size);
->  	}
->  
-> -	/*
-> -	 * If this is the primary adapter, there could be a VGA device
-> -	 * that consumes the VGA framebuffer I/O range. Remove this
-> -	 * device as well.
-> -	 */
-> -	if (pdev == vga_default_device())
-> -		ret = __aperture_remove_legacy_vga_devices(pdev);
-> -
-> -	return ret;
-> -
-> +	return __aperture_remove_legacy_vga_devices(pdev);
->  }
->  EXPORT_SYMBOL(aperture_remove_conflicting_pci_devices);
-> diff --git a/drivers/video/console/vgacon.c b/drivers/video/console/vgacon.c
-> index 09f7c376b468..21f766f014b7 100644
-> --- a/drivers/video/console/vgacon.c
-> +++ b/drivers/video/console/vgacon.c
-> @@ -1207,5 +1207,40 @@ void vgacon_register_screen(struct screen_info *si)
->  	vga_si = si;
->  }
->  
-> +/**
-> + * vgacon_remove - deactivate VGA console
-> + *
-> + * Unbind and unregister vgacon. Can be called by GPU drivers
-> + * on initialization to make sure VGA register access done by
-> + * vgacon will not disturb the device.
-> + *
-> + * Returns:
-> + * 0 on success, or a negative errno code otherwise
-> + */
-> +int vgacon_remove(void)
-> +{
-> +#if defined(CONFIG_DUMMY_CONSOLE)
-> +	int ret = 0;
-> +
-> +	scoped_guard(console_lock) {
-> +		if (con_is_bound(&vga_con))
-> +			ret = do_take_over_console(&dummy_con, 0,
-> +						   MAX_NR_CONSOLES - 1, 1);
-> +		if (!ret) {
-> +			ret = do_unregister_con_driver(&vga_con);
-> +
-> +			/* Ignore "already unregistered". */
-> +			if (ret == -ENODEV)
-> +				ret = 0;
-> +		}
-> +	}
-> +
-> +	return ret;
-> +#else
-> +	return -ENODEV;
-> +#endif
-> +}
-> +EXPORT_SYMBOL(vgacon_remove);
-> +
->  MODULE_DESCRIPTION("VGA based console driver");
->  MODULE_LICENSE("GPL");
-> diff --git a/include/linux/console.h b/include/linux/console.h
-> index cb8be9ea4a76..b5f42844f1a4 100644
-> --- a/include/linux/console.h
-> +++ b/include/linux/console.h
-> @@ -132,8 +132,14 @@ extern const struct consw newport_con;	/* SGI Newport console  */
->  struct screen_info;
->  #ifdef CONFIG_VGA_CONSOLE
->  void vgacon_register_screen(struct screen_info *si);
-> +int vgacon_remove(void);
->  #else
->  static inline void vgacon_register_screen(struct screen_info *si) { }
-> +
-> +static inline int vgacon_remove(void)
-> +{
-> +	return 0;
-> +}
->  #endif
->  
->  int con_is_bound(const struct consw *csw);
-> diff --git a/include/linux/vgaarb.h b/include/linux/vgaarb.h
-> index 71a364669eaf..a0181cb1b6c9 100644
-> --- a/include/linux/vgaarb.h
-> +++ b/include/linux/vgaarb.h
-> @@ -31,7 +31,6 @@ int vga_get(struct pci_dev *pdev, unsigned int rsrc, int interruptible);
->  void vga_put(struct pci_dev *pdev, unsigned int rsrc);
->  struct pci_dev *vga_default_device(void);
->  void vga_set_default_device(struct pci_dev *pdev);
-> -int vga_remove_vgacon(struct pci_dev *pdev);
->  int vga_client_register(struct pci_dev *pdev,
->  		unsigned int (*set_decode)(void *data, bool state),
->  		void *data);
-> @@ -55,10 +54,6 @@ static inline struct pci_dev *vga_default_device(void)
->  static inline void vga_set_default_device(struct pci_dev *pdev)
->  {
->  }
-> -static inline int vga_remove_vgacon(struct pci_dev *pdev)
-> -{
-> -	return 0;
-> -}
->  static inline int vga_client_register(struct pci_dev *pdev,
->  		unsigned int (*set_decode)(void *data, bool state),
->  		void *data)
-> -- 
-> 2.56.1
+>    dt-bindings: PCI: rcar-gen4-pci-host: Fix R-Car X5H PCIe4 interrupt-names
 > 
+>    5b555a496160 ("dt-bindings: PCI: rcar-gen4-pci-host: Add R-Car X5H
+>    PCIe4 compatible") added a new renesas,rcar-gen5-pcie4 'compatible'
+>    that inherited the (msi, dma, sft_ce, app) interrupt-names used by
+>    existing PCIe hosts.
+> 
+>    But renesas,rcar-gen5-pcie4 does not have a dedicated sft_ce IRQ and
+>    does have a dedicated AER interrupt.
+> 
+>    Correct this so the (msi, dma, sft_ce, app) interrupt-names apply
+>    only to renesas,rcar-gen4-pcie, and add (msi, dma, app, aer)
+>    interrupt-names to renesas,rcar-gen5-pcie4 (e.g., X5H).
+
+Please do, thank you.
