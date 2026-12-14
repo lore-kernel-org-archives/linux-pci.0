@@ -1,52 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280160;
-	b=bgOSFJKrfHUTr/5TLLJwzp5Zy4HNOjtni1SR4+XeMcgk7traFlpXTnJv0vljl1sxCsiA
-	 gcHsLfdTdF72UeKEZGbo9npfHHzLqS3n7IuAgbeVr2keJgBh+VaqEdHK5tnekfecvcoLC
-	 jkCHGS+tC/U6HV2qTzaKp4SzKYcg/xYpOwTLXQ4HUr4rABVfTdlAjYOtfeyejsDFBMkwP
-	 QeL8aJDGxCQ1yQdPLmsWK8g2QxFA/Q8OG2UO+aSvr54UCpYA/FJNJPNbJVYr0a00/tAU/
-	 B1nSp+50YKyl/y/Ot6SaOMNSBR6/7Sjo7UmmFwBBg2leSXnsBkjKqqS+IFg1Uh9s9bA==
+	t=1797280407;
+	b=Qdf7YyC6yidtUMScV78mOjVXyE+kejK9MUhzUFPnJvUKUVEAD5S0QROl/0WnxUPNGITX
+	 ILVsQuXzs/Fb0SmXSb6ZAw6VuwjaCoc108WzyY8dXLLAcNfVBVyjmuW8XgWxR6ybkF3EZ
+	 KIxEZ8IxCC1ttnN6ea7JcBOLe7cr1rIw7wJ69VLRnrZBGHSNzLcBSLNJhxuGzaN0KHm3L
+	 Yamrc++Ld/et/gdPKaVClBZCcN/EeuO3/A1ZWbrN1X9B7awalNi7zRBfN8oQMB47m+JFK
+	 18whrGKC2Z+Ri1QVdwDrCaaDT4o4L5q9lVGMRW5TJmMOlrPETmmIegqOaM09HRo7E9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280160;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HwfSRv9NbxXeKph5ivS+LbR1bbYdUMni9EkS3Irsxl0=;
-	b=fVZe5aPT0fuEQ8Iw2ACS0ad6uDZLdPoNiWNGhXZ63A0lvA0ZyEmInP08xm1BgssjBeEj
-	 49NIMShZ6LoC5Lc9s0z4dOxYVroroWNIO/ZBmWBXr0AHRK2GBT/OynyA5za5npBdn+Epe
-	 DIPyVHvRRHQEo1jts0G+IqBNbb9QQYlbSGS+EzQsW4/7v0VuKjavDNLuBAsIPvQ4C5Cnl
-	 CvjwMu2U4fA+JJktrKjSAjRt9B2GTMnAnFUi/XvD+KaleynZSLjCClIJ6nsFdxtNTwUbd
-	 Qb7Bl7emwoNk89cdnWT7ddqqKlmwi6EAt0/CiM5oHtozv5CnjF0SdpnWEYX2+S98bDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280407;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=T4hINDiazKGIF+3cOLbi/Hokq+LHEmRh8Anpaeravow=;
+	b=wcfhl/JDS5w8jwpXIiPc8HcX/Bb5d7rvVn1f+1X5FAaP5bWZfc5B1yaAxybE8KtApcor
+	 8RM53gxoRV1/WoBILj5azm+vQW29jWKOc82N2ho9sqW3BgTLO22aOgRW963oo2+Jr/opM
+	 h9NlSnUyo5nmNc4ocQrSRL0sRz75I0iSZQuNXJAN+kYIV/FY2zhPE7i/BaJqCz3NjfX1c
+	 cHxltayy6nJBJ2xLxI06VJ1PgOzAgbfL5wdMHNQCyOFpmBx/MGwrFLNGiXCJ0K97IVN3s
+	 Eh5y6dCiUYCdHbFOsJgn1M2Ome/gICbVBnIG0d+62EAh+MgBX19IzWEZIK1/gm6n2Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kL8j/Ag3";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Me8Qks8H;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA727606A31D;
-	Mon, 14 Dec 2026 20:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEDF606A31D
+	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 20:33:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AEDF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL8j/Ag3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FB11F00936;
-	Mon, 14 Dec 2026 20:29:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280160;
-	bh=HwfSRv9NbxXeKph5ivS+LbR1bbYdUMni9EkS3Irsxl0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=kL8j/Ag3ZXT1VtMA619/mii99t+6x7LHk/sEXxNE2yQyd0Hc8R66Pp9QPEkDpZ5G1
-	 kczW9Cy58Zzx/NPoyW9YY9U+KC6BA2vFXEtdXbNKwbp44TIkdsPXIDJ1cmL+MK+32C
-	 ucpzZbWj+fI7uuvlK2VgqRgl/ijSksJqqkHeNZbHjKl8vboGapREfTf4ekN7TKwv9y
-	 Sio+7d5C64H2MG/mOEOopfiN+ihSN9VoUVIg1meep69BLzdQBBzoxBNnjKFnloktA8
-	 RuQ/BM/Apr+SabLsA5QoroEok/2BIrR8JGKIFfijuDlFx/+xf8aruC5oh1r6t8O8kF
-	 QyUCyZqe4LSCg==
-Date: Mon, 14 Dec 2026 14:29:19 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Stanislav Kobolev <anonaboba@gmail.com>
-Cc: linux-pci@vger.kernel.org, linux-sound@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [BUG] Repeated PCIe AER recovery failures on NVIDIA HDA
- (10de:22eb)
-Message-ID: <20261214202919.GA2493655@bhelgaas>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Me8Qks8H
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797280407; x=1828816407;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=T4hINDiazKGIF+3cOLbi/Hokq+LHEmRh8Anpaeravow=;
+  b=Me8Qks8HSXNFakZG/0HYgluv2vNUTWt9/2rHdYS63M9fUQRQal5xy4g3
+   8Fgm3bY25ZgIbFKjjkB1zIVE2OlJwq6Jpr9nD2sLDsy5bVbhOjqQVWcsK
+   Efr3cgFyrERhCO67geJUSm5XtSP+5FkwGUeNV72SZiERgvMNXNwYXPmIA
+   sHJ7jwDyOrd6Z9fkS0T7Dxko62OlyUOGK8lgEItHMdQWzMl6b03vl9yuU
+   2/TOE+QQj4rlz9ZoEPwmJ39WBr1zIiKEl/bLfY38RbVlF0Unv9LuDhKDM
+   WiwbR8rcaaEIoYFMd1ikBS0huTerNapnYhwTdKPh1CM7Qic0e2tFl8bPz
+   w==;
+X-CSE-ConnectionGUID: owqlUVs1T+K4/GUmjIfTKQ==
+X-CSE-MsgGUID: ujbI0p4dQ4Wgh9xMm/vLxQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6333922"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6333922"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:33:26 -0800
+X-CSE-ConnectionGUID: TSki/uR4QMKpR99yUa66og==
+X-CSE-MsgGUID: KmcMTv82QYudVnwMO5TEDw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16690538"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:33:23 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 22:33:20 +0200 (EET)
+To: sashiko-reviews@lists.linux.dev
+cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+    amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+    intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v3 14/16] PCI: Add iterators for devices and resources
+ in bus windows
+In-Reply-To: <sashiko-outbox-269383@kernel.org>
+Message-ID: <a664a0a2-ee3f-231d-bedc-b1b42a091852@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com> <20261214193310.1954-15-ilpo.jarvinen@linux.intel.com> <sashiko-outbox-269383@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -56,62 +80,116 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAB96pQX2Fg6ApchYBz4q1ePDaafCCjsWdDKZyZL7ApgqDczC0Q@mail.gmail.com>
+Content-Type: multipart/mixed; boundary="8323328-1006813236-1797280400=:44090"
 
-[+cc linux-pm]
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On Sat, Dec 12, 2026 at 07:00:41PM +0200, Stanislav Kobolev wrote:
-> Hi,
-> 
-> I recorded a burst of PCIe AER errors on the NVIDIA display-audio
-> function of an ASUS TUF Gaming F16 FX608JPR. AER reported that recovery
-> failed. I'm reporting the PCIe errors; I haven't confirmed an audio
-> outage or a GPU failure.
-> 
-> System:
-> - Kernel: 7.3.7-3-cachyos-eac
-> - Endpoint: 0000:01:00.1, NVIDIA GB206 HDA [10de:22eb], snd_hda_intel
-> - Upstream PCIe root port: 0000:00:01.0
-> 
-> On 2026-12-08, from 12:03:43 to 12:09:24 (UTC+02:00), the kernel
-> logged 1,323 "AER: can't recover (no error_detected callback)" lines
-> for this endpoint. They were all part of one burst in one boot, not
-> separate incidents. Here is an excerpt from the start of the burst
-> (wrapped for mail):
-> 
-> pcieport 0000:00:01.0: AER: Multiple Uncorrectable (Non-Fatal) Error
->     messages received, first one from 0000:01:00.1
-> snd_hda_intel 0000:01:00.1: PCIe Bus Error: severity=Uncorrectable
->     (Non-Fatal)
-> snd_hda_intel 0000:01:00.1:   device [10de:22eb]
->     error status/mask=00100000/00400000
-> snd_hda_intel 0000:01:00.1: AER: can't recover
->     (no error_detected callback)
-> pcieport 0000:00:01.0: AER: device recovery failed
-> 
-> The uncorrectable status bit indicates Unsupported Request. I don't
-> know what triggered the burst. I did not capture a power-state change
-> at the time, and I haven't reproduced it on a stock Arch kernel.
-> 
-> If it happens again, what PCIe or HDA logs or tracepoints would be most
-> useful to capture before rebooting? I can follow up with those and
-> lspci -nnvv output for both devices.
+--8323328-1006813236-1797280400=:44090
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Gemini says this could be a runtime PM / D3cold mismatch where 01:00.0
-powers down the shared package via RTD3 while snd_hda_intel is still
-issuing MMIO accesses or polling codec state.
+On Mon, 14 Dec 2026, sashiko-bot@kernel.org wrote:
 
-If it happens again, see if you can capture these before rebooting:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] PCI: unsynchronized dev->subordinate access in
+>   pci_bus_next_window_dev()
 
-  sudo lspci -nnvvv -s 00:01.0 -s 01:00.0 -s 01:00.1
-  grep . /sys/bus/pci/devices/0000:{00:01.0,01:00.0,01:00.1}/{power_state,runtime_status,runtime_usage,d3cold_allowed}
-  sudo dmesg -T
-  sudo trace-cmd record -e rpm -e hda -e ras:aer_event
+Out of scope.
 
-If it's reproducible, you could try temporarily disabling D3cold on
-the root port and both functions until the next reboot to see if this
-makes a difference:
+> --
+>=20
+> commit 676c737c5347a806836a3daa91f2ce98721be565
+> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
+> PCI: Add iterators for devices and resources in bus windows
+>=20
+> This commit adds pci_bus_for_each_window_dev() and
+> pci_bus_for_each_window_resource() to iterate over devices on a bus and
+> behind its transparent bridges, along with their resources in a given bus
+> window.
+>=20
+> > diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
+> > index 655ed53436d3e..c44a949ce06b2 100644
+> > --- a/drivers/pci/bus.c
+> > +++ b/drivers/pci/bus.c
+>=20
+> [ ... ]
+>=20
+> > @@ -490,6 +491,41 @@ void pci_walk_bus_locked(struct pci_bus *top, int =
+(*cb)(struct pci_dev *, void *
+> >  =09__pci_walk_bus(top, cb, userdata);
+> >  }
+> > =20
+> > +/* Return the device after @dev for pci_bus_for_each_window_dev() */
+> > +struct pci_dev *pci_bus_next_window_dev(struct pci_bus *bus,
+> > +=09=09=09=09=09struct pci_dev *dev)
+> > +{
+> > +=09struct pci_dev *child;
+> > +=09struct pci_bus *b;
+> > +
+> > +=09lockdep_assert_held(&pci_bus_sem);
+> > +
+> > +=09if (!dev)
+> > +=09=09return list_first_entry_or_null(&bus->devices, struct pci_dev,
+> > +=09=09=09=09=09=09bus_list);
+> > +
+> > +=09if (dev->transparent && dev->subordinate) {
+> > +=09=09child =3D list_first_entry_or_null(&dev->subordinate->devices,
+> > +=09=09=09=09=09=09 struct pci_dev, bus_list);
+> > +=09=09if (child)
+> > +=09=09=09return child;
+> > +=09}
+>=20
+> [Severity: Medium]
+> Can dereferencing dev->subordinate here use-after-free the subordinate
+> struct pci_bus when callers hold only pci_bus_sem?
+>=20
+> pci_bus_for_each_window_dev() documents pci_bus_sem alone as sufficient,
+> without pci_rescan_remove_lock.  During concurrent removal of a transpare=
+nt
+> bridge, pci_remove_bus() drops pci_bus_sem before freeing the subordinate
+> bus while dev is still on bus->devices with dev->subordinate set:
+>=20
+> CPU0                                CPU1
+> pci_remove_bus_device(dev)
+>   pci_remove_bus(sub)
+>     down_write(&pci_bus_sem)
+>     list_del(&sub->node)
+>     up_write(&pci_bus_sem)
+>     device_unregister(&sub->dev)
+>       release_pcibus_dev()
+>         kfree(sub)
+>                                     down_read(&pci_bus_sem)
+>                                     pci_bus_next_window_dev(bus, dev)
+>                                       if (dev->transparent &&
+>                                           dev->subordinate)
+>                                         list_first_entry_or_null(
+>                                           &dev->subordinate->devices, ...=
+)
+>                                           <-- use-after-free
+>   dev->subordinate =3D NULL
+>   pci_destroy_dev(dev)
+>=20
+> Separately, dev->subordinate is read twice without caching or READ_ONCE()=
+,
+> so the unlocked dev->subordinate =3D NULL store in pci_remove_bus_device(=
+)
+> between the check and dereference can cause a NULL pointer dereference.
+>=20
+> During bus rescan, pci_alloc_child_bus() also stores bridge->subordinate
+> without pci_bus_sem or release ordering after bridge is already on
+> parent->devices, so on weakly-ordered architectures a reader can observe
+> dev->subordinate before child->devices is initialized.
+>=20
+> Either dev->subordinate publication and teardown need to be synchronized
+> under down_write(&pci_bus_sem), or the iterator needs to require
+> pci_rescan_remove_lock.
+>=20
+>=20
 
-  echo 0 | sudo tee /sys/bus/pci/devices/0000:{00:01.0,01:00.0,01:00.1}/d3cold_allowed
+--=20
+ i.
+
+--8323328-1006813236-1797280400=:44090--
