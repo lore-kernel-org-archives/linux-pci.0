@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279373;
-	b=kTarIv0htf4Siw089ihW9yQHqi5JZc/mCeQxmBM0lG6H97XZeYo+EP60yvUpb6XI6KlJ
-	 Xu8NhFUeDo5MrwRampkGi8kbBp0FJptErb7E0l9r9MyJ1XV6OsJ0IPVxE5ewdt3ycdpBk
-	 bo6UmmEyhZmwyMvdmiIZEQIsCP3uwpwqQiSZ3QnCHoLXeYN7aA3qkrtDhmLtJ/wmF5xjs
-	 ybHRQUzchOz5+JCCEVqZUJAj946woQZ7dDatAdaRgRNlDD9+mCBu84oOfQPAnxkTvg9z1
-	 SeKwfcX5xRT5Dnyb+ElsmB0HctxlgmHG+zTpUe9RB8SQfvDTWx28dk4mPZAmqWZqtjA==
+	t=1797279583;
+	b=D2WDwYgul0trSV93tE4Qw9os9I84LMlKjl5rvujITFT/fG82eymqlGNebrBFgiN6GZsi
+	 wbcP92eXylIbkrz03lw25rOHAAQctPeWufK/bFAPWImMy40S7V1OKjwBj8qmNPrwlAag5
+	 qqq3BZVxDddQnp3R1YjbjPWiysY7Wx5C7hKxLrVz/pZMK9mgKbarEMBNL/k08ed46gEG/
+	 ysYJUO86C2tC8GEmXC7XhwZd4PAF4+zYlkjyKY3fxqPGIVcwn7cM6Y6dtn2KwQv0rs6oO
+	 OMZk1FrFLHrKre30DT4EOwOSX/uHMyKnwEV0u0Gdss5q6p/Pv/fPnPLcrVktbprmoEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279583;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GXUVGkuOU1M1xfupL0G5eksfm9zoj1u+NpXPQ94kLCE=;
-	b=D8A0Me8WPqLqWNLfls1dSQqxY4atAoeaOoNGD5RKajbjmhBRTZAckMo+tolf3rYIw/+5
-	 aslNrf50fSxk2ZJWTxx+DYdbanZNU2rN+2Yeg/18snqQMSGdzlaAgHnSnKYDwwHrhjRYi
-	 9ecq/UScwfmGicalqU0Nv6Jp8vx4oHBHR6KG1X2l/kdy0k4OoObFxAxsaG6QzpOT2OtG0
-	 wSJkZzYFtqsWj0WebXpaPKwF+ETsJF5urvOkSf3E5PjewBNx/vka7yPgP0YC9UZYaKaiz
-	 uHh6ZsmUktq8wMVJZARnM9XoqnyNffdNDFZ/+YJSRmRzZKf8nHIIt2nS6lQEZxDltkg==
+	bh=Rd/H0uLOt2zEfPubaTOR5Wiicr37e4EU/9pWwt+lwmw=;
+	b=WJlpg1DqyxzmjQ2zNwsLJLI3ihGgkWKUJGE6Ph40m/u+8Hbd8RO8fq5NtaOJ3JnpHw5u
+	 wUHcvtPfcr+/9Pz5pdWMl/0LGsfGmcJ4s+SzuZMD8P5mzIP7S/iNmFYocwbD3Ydkrv1Iu
+	 iYMjDK5ZZuUkzy2XkFCfcSwKXzoXaEgfIgSz7jVzNN9g5nLnVKbahRJ7zfWOirkMtdpaG
+	 coLP5uI4apFc9ZnhcQ6atlxJVMDbvV8jf5ENqKeRwclUKgtHcQGDl0dU1DGvkNpbJTzY9
+	 zX6ti6E0VEavuv7xFbCQRA8SY2q7esx3ZzfstQDssdtgr84/CRcsgdtAMQ7KceTkn1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xm+R1PtS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnKYkjr7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2B2606A31D
-	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 20:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAA0606A31D
+	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 20:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xm+R1PtS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 363931F00936;
-	Mon, 14 Dec 2026 20:16:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnKYkjr7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABBBF1F00936;
+	Mon, 14 Dec 2026 20:19:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279373;
-	bh=GXUVGkuOU1M1xfupL0G5eksfm9zoj1u+NpXPQ94kLCE=;
+	s=k20260515; t=1797279582;
+	bh=Rd/H0uLOt2zEfPubaTOR5Wiicr37e4EU/9pWwt+lwmw=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Xm+R1PtSVgepb3Zho2I3C0MSK0Qiaa7txtJ8QkgY+vfVmpVk2OMabNXcF7wrlunHn
-	 AqgCD67Bxyi1wyafRJ8k9aEHbrE7PyOtmxwTtA+SKHx8TS1IUz/yFiqzVSgHqow2Fe
-	 dx7DHqT48VbDmE7DeDsmivi3oxb78MmW/97QhcZqX+/kh8nOUsSK1HuxWFpjOUxDem
-	 /QJ8Zj53w33eD20rR8x8RgYKvYKufiDIuDSe7sOaBCS0jv9lXBu95/Vqsw3CYVQGXH
-	 RI/jueapdF8iKvnsyxm0UW9wcQ4cdg3/vtwX0a/bwsblOsiG0gBKOH4VCdT27YN8eZ
-	 P4/qCf1hJzJHw==
-Message-ID: <sashiko-outbox-269417@kernel.org>
+	b=QnKYkjr7jtIIA3JyDK9L1KvGduLjLBfg/R55peh3P6RKqJ8DwIeb2sxw1COk+RxW2
+	 bu2r8PWXsA4OJwMu/ij1YFj/W7f7x3XTuEIWa1lq0zeFN3C9XYlSLeO/m1t/ZgHCzK
+	 TLU2rxNXzwjhgrcCo4PBBCRil6eR4gRXN5g/znwKtcYwX8gDd1ampRQgPEmpQCuuSV
+	 tog0vxFTNhIieHq0jyCIWh7097kxlrtMrmhe6GFUCANXLmW8+xMw3Wmtg4K1eWX0GN
+	 +4IGCd406G80+9P/z80/BEmQ6OKe3wCjRi49qN8+GelinJh84t64nqUw9rniEr5xbK
+	 RzSwPSWwQiLWQ==
+Message-ID: <sashiko-outbox-269421@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 17/18] selftests/liveupdate: pci: Test ARI Forwarding
- with pci=noari
+Subject: Re: [PATCH v2 00/18] selftests/liveupdate: Add PCI Live Update
+ selftests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Matlack" <dmatlack@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261214182938.3188494-18-dmatlack@google.com>
+In-Reply-To: <20261214182938.3188494-1-dmatlack@google.com>
 References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-18-dmatlack@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -60,68 +59,33 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 20:16:12 +0000
+Date: Mon, 14 Dec 2026 20:19:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/liveupdate: fail-open -x option handling in
-  luo_pci_test.c
---
+Sashiko has finished reviewing this 18-patch series:
 
-commit f734cd9861d98afdfbd67f8f62986c1bef71388d
-Author: David Matlack <dmatlack@google.com>
+- Patches 2, 5, 8, 9, 13-16, and 18: no issues found.
+- Patch 1 ("liveupdate: Export symbols needed by modules"): 2 potential
+  issues (2 Medium)
+- Patch 3 ("selftests/liveupdate: Build objects in $(OUTPUT)"): 1
+  potential issue (1 Low)
+- Patch 4 ("selftests/liveupdate: Support building the kexec tes..."): 2
+  potential issues (2 Low)
+- Patch 6 ("selftests/liveupdate: Support test definitions in vm..."): 4
+  potential issues (4 Low)
+- Patch 7 ("selftests/liveupdate: Support kernel modules in vmte..."): 2
+  potential issues (2 Low)
+- Patch 10 ("selftests/liveupdate: Add a test driver for PCI Live..."):
+  7 potential issues (6 Medium, 1 Low)
+- Patch 11 ("selftests/liveupdate: pci: Add a test with an endpoi..."):
+  1 potential issue (1 Low)
+- Patch 12 ("selftests/liveupdate: pci: Check PCI config writes w..."):
+  1 potential issue (1 Low)
+- Patch 17 ("selftests/liveupdate: pci: Test ARI Forwarding with..."): 1
+  potential issue (1 Low)
 
-selftests/liveupdate: pci: Test ARI Forwarding with pci=3Dnoari
-
-This commit adds a PCI Live Update selftest that boots the first kernel
-with pci=3Dnoari and adds a -x option to luo_pci_test.c to verify that ARI
-Forwarding changes on the root port above the control endpoint.
-
-> diff --git a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c b/tool=
-s/testing/selftests/liveupdate/pci/luo_pci_test.c
-> index acbc8b3ba8164..56cf7ac228e8d 100644
-> --- a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-> +++ b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-
-[ ... ]
-
-> @@ -112,7 +116,7 @@ static int parse_args(int argc, char *argv[])
->  	int stage =3D 1;
->  	int opt;
-> =20
-> -	while ((opt =3D getopt(argc, argv, "s:p:c:m:")) !=3D -1) {
-> +	while ((opt =3D getopt(argc, argv, "s:p:c:x:m:")) !=3D -1) {
->  		switch (opt) {
->  		case 's':
->  			stage =3D atoi(optarg);
-> @@ -123,6 +127,9 @@ static int parse_args(int argc, char *argv[])
->  		case 'c':
->  			opt_control =3D optarg;
->  			break;
-> +		case 'x':
-> +			opt_control_changes =3D optarg;
-> +			break;
->  		case 'm':
->  			opt_marker =3D optarg;
->  			break;
-
-[Severity: Low]
-Can passing -x more than once or with a bad register name cause the
-positive-control check to silently pass?
-
-pci_vmtest_expect_control_changes() appends a new -x argument on each call,
-so calling it more than once overwrites opt_control_changes and silently
-drops earlier expectations.
-
-Unknown or misspelled register names never match in control_changes() and
-silently skip the assertion.  Similarly, check_devices() only evaluates -x
-on ROLE_CONTROL bridges, so passing -x without -c or without an unshared
-control bridge passes vacuously.
-
-Parsing -x into a bitmask in parse_args() to accumulate repeated flags and
-reject unknown names, and failing if no ROLE_CONTROL bridge was checked,
-would make the option fail closed.
+Detailed reviews have been sent as separate replies to patches 1, 3, 4,
+6, 7, 10-12, and 17.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182938.3188=
-494-1-dmatlack@google.com?part=3D17
+494-1-dmatlack@google.com
