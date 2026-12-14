@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273039;
-	b=dtZE8x5/80h9xqZCtwsI3nGcQnLmHRDgSUJWX2Xxd61UPDQ28S0wkaeMpC4a2j0vuqYQ
-	 ZN2APWt3zB16XzttvbmvJnpmaI4s5nltSyPsC6CFQ9vJgHXTXBwvh2sK93SBFxEaOfIPU
-	 GiQFV9r7ywAplCK0k5WfQHJJJPROD3Jct3QQNo5s6Rf+QSZKeJ2AYTNtjm2+KRq2QHl2G
-	 kGRNtgUdEvcn7Y68ue5nMsBoCIuISV6ejY20nWB8viUTEUsCeiBrdbzM/gyy//M3ob09k
-	 BwmMW9t1rjMoCpzvMg0xDM8mfw2tcIvU+hLJYK/hY3LDr/YvCjXVlosJtwrBpCnbbqg==
+	t=1797273908;
+	b=D5up3/Bh2WZfE1cQiV99blg/JbzWcnEhF1JucdrGiBcvyT7uXmWy24BvKWwffDWFlCFG
+	 pjtS4l5vU+jXSUcpKMAu6cT03d2fuuXm1w6R7wIM/PEMXrFokL6F52ORou71EBFyKLRYr
+	 F59/cXaeHn1lqkSFn0ubddg6XJzGPCHBsG1ZPleRHqjEVBqC40xjZjl63qmGbnfv3FusD
+	 SFYN/LcipfQYwbVdx0bMtQOaKWgMzsTEXtufJrkVpOqToBFAGRdMYqy7l5nhNDdy5AB5b
+	 492cGthcglAqJ3GBhNLyL65T0Bix6t/ejDblRkT2V7ZUYmdpqQFd1fUH001PMEskMaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=GEvNX5t2UvnrX065iqhfBzVNV2zpgk5A+qzGnN2k9Vc=;
-	b=wsqrZHSXJllbxHiqnRi24r1e3aDGhxpJlDZexwGKHONwwpOYPNtYNkQDPddOCKqL6LDG
-	 NedYQ/12fInKD71WmNH4QiLjSnJaiOYSMOOQPmtpGXQMOBjINCdT7zgwCPW3ukNcBlCcB
-	 S5SaG2+yKqQy8qpRyA/ndpJdTAUGGfijKcExzKhbEzUaUkxLHB/SRvx6oyRYqUoEPuyS8
-	 PqzF1GC9bE4oiglQtcWejoPXClTYop30U7k1StmejMtv5MGhUyVZciVYXAQ8CgAHXhvSr
-	 nU3Vv7YloCHsCkPPPIgAv/+FtJ45HqVmGUGWjMtyvRGeH9GaeAE/bWLd7d5sC/2rZmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797273908;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XIxpyqg+esoyMBDudV5WEKA/4yRI6cL4wOPjtj37z/w=;
+	b=N2kv9VhuWWzrYQ8MSpPMKNlzVrI6ROgKavrfDMvvDT+Jw9uxfuUq/Uz6DdezmCFnWuKO
+	 AGFN/COPumHhdAnMtzcihz6Z4FiJjBJcYBV1sZcMoX+JWBdQZRg2+KIEhTlDL4EA+afAH
+	 S/t5gEenJjpTl0NJXaznkAM+m/Ud3ABPLz2+M61LzHxciRSwThc3zc7doUlZ5Nv24ENGn
+	 vosCL1fxsZ8iE/ZJ6ENu3hAme+bZcX9X9Ai9y0Oc0RfJUXo2F8/RAVZ4vG+BEuAsAG61E
+	 xNvOz2AHNHBUd2GzwaW089oNfLe977pG5gYUNW/MiZbVbCgYf+WbXEbuG6VM/nVa7wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lCo9IuNZ;
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cC5jXgAH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F86606EE60
-	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 18:30:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F86606EE60
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3628B606A31D
+	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 18:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lCo9IuNZ
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-451d80641efso3996566fac.2
-        for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 10:30:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797273038; x=1797877838; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GEvNX5t2UvnrX065iqhfBzVNV2zpgk5A+qzGnN2k9Vc=;
-        b=lCo9IuNZgo2KTZ0yjryPdKRCxr9Ki1ctFvZzmWG/tFqKg854criAsO7iWAY6qnnQ3b
-         qEfHOZyD+3Bzr4Hv5QwOi6Ff7qAwRT9ksJtBfdsCgqqmKhPkaFHdrwagTohQoN17lNum
-         hIonALKm+BmZZ309eL4aAFb3QWsZnf0DGZaje4yo92hR5Vmay6mUfg9YrTdSIvA7CsYn
-         SlaBSjQyh9Uj30A6x1G6VrTAXSL1Xf2KElDS0y9fQQgUm860scOHtzmTg4lQknoXQhu2
-         6MG3nxtPxEdjOHm7Cgzq7BnwJYAPkTBXMUfm0JV9bu+pd8sO1NUiA3eUcHwAlO2GvRJ9
-         mJlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797273038; x=1797877838;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GEvNX5t2UvnrX065iqhfBzVNV2zpgk5A+qzGnN2k9Vc=;
-        b=RJ47qXTC3RkdS2mk60iNSPwN6fmDGhJ/EF8T63hgeWQ/S3k6KVgtkRXa/K8CQuutNt
-         pE/QMQeCl6p1qOTMw9usBDKY0OA44HScMZBGjhDlpOR1qFUqx3oev4xOkLBPepru9Afg
-         brVWWTQrm0XqaNTCJOWonNO6PdNamKHHyEIp57MFWvazClp5hl1eLZRZEEKMpuDmO6a9
-         OsDtITgGQ0R/DClsE1z3v/brWyKZ4B3X0zwxg4R2oz8ohkpQO+HmTHiAIx4K4+ENwnC+
-         0UDLAhkwtDiGGDxQE9Hmf3IaWlyP21Qibfy46jvMeH98IaS1TQOGsWwo50/l+HTnxXKs
-         Bq0g==
-X-Forwarded-Encrypted: i=1; AL+hErEsjjZ4D+HplQbfR5FeeQDRhsJOuazdK6x8dSR0IK/3WBpUg2vIWCueo2MT5/Oco3DvQVBNG82J+qw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Z1RT9iRIIedgXOTuJEm5Z3QKMpM8SOuPTliVE4FmP/Y8slzrP
-	J5Khb2gOlICM1BfSXFJ0JFp8s9rkKM8o4EW0kD4bUWiMlvRUXjZ3eokgdYRPenjl6aBYmqHO9vx
-	quKlNRf0xDXFS9g==
-X-Received: from jaox8.prod.google.com ([2002:a05:6638:108:b0:621:cf09:7a23])
- (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:160f:b0:71a:f5b7:e0ce with SMTP id 006d021491bc7-71c5fb50e0bmr7315532eaf.24.1797273038128;
- Mon, 14 Dec 2026 10:30:38 -0800 (PST)
-Date: Mon, 14 Dec 2026 18:29:37 +0000
-In-Reply-To: <20261214182938.3188494-1-dmatlack@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cC5jXgAH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A2A1F00936;
+	Mon, 14 Dec 2026 18:45:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797273908;
+	bh=XIxpyqg+esoyMBDudV5WEKA/4yRI6cL4wOPjtj37z/w=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=cC5jXgAHE1sVVefrbDsiKuf/kED7XKetZdAvR3lZ/JoHtnSBxLDwJ7UKqCCB0qdga
+	 xxESNTOiNBjJC1CBly82szwqBNdb5BfIMsUaVZqYGjjkwbWG7K3F6H2dQcGoFuuHpx
+	 MFXg4nG0IM9nxytZwm8Q5vmOAByypGVapSgYtne6SZ75Sxeo6k/rixnOLDJrFFlXVV
+	 cPY0+K3Oj64Wi13uYQwa1Q34cHstd4D3B11IcOldful4M7jOpA3AVqy27xuuP3IUU4
+	 Mmrzh+XCpQ5yxTfbyxbtSlubqDHeW7re6ch1Dtc4TDnTjOG4cf6WsaTESkCdflLqOI
+	 ff38x1uCRno4Q==
+Message-ID: <sashiko-outbox-269285@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 01/18] liveupdate: Export symbols needed by modules
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Matlack" <dmatlack@google.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261214182938.3188494-2-dmatlack@google.com>
+References: <20261214182938.3188494-1-dmatlack@google.com>
+ <20261214182938.3188494-2-dmatlack@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -78,89 +58,130 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214182938.3188494-1-dmatlack@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214182938.3188494-19-dmatlack@google.com>
-Subject: [PATCH v2 18/18] selftests/liveupdate: pci: Test ACS with pci=config_acs
-From: David Matlack <dmatlack@google.com>
-To: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	liveupdate@lists.linux.dev
-Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	David Matlack <dmatlack@google.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, 
-	Jason Gunthorpe <jgg@nvidia.com>, Jordan Richards <jordanrichards@google.com>, 
-	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, Mike Rapoport <rppt@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Parav Pandit <parav@nvidia.com>, 
-	Pasha Tatashin <tatashin@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-	Pranjal Shrivastava <praan@google.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Vipin Sharma <vipinsh@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 18:45:07 +0000
 
-Add a PCI Live Update test that configures different ACS controls in
-each kernel with pci=config_acs=. The next kernel must keep the ACS
-controls of the root port above the preserved endpoint, and apply its
-own to the root port above the control endpoint, which the test checks
-with pci_vmtest_expect_control_changes acs.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] liveupdate: module UAF and FLB leak on
+  liveupdate_unregister_file_handler()
+- [Medium] liveupdate: FLB refcount underflow race in
+  liveupdate_register_file_handler()
+--
 
-Signed-off-by: David Matlack <dmatlack@google.com>
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
----
- .../testing/selftests/liveupdate/pci/acs.vmtest.sh | 14 ++++++++++++++
- .../selftests/liveupdate/pci/luo_pci_test.c        | 10 ++++++++--
- 2 files changed, 22 insertions(+), 2 deletions(-)
- create mode 100644 tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
+commit 4b810318855040a0295622da06373569d130ba83
+Author: Vipin Sharma <vipinsh@google.com>
 
-diff --git a/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh b/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
-new file mode 100644
-index 000000000000..be11f49e18a1
---- /dev/null
-+++ b/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
-@@ -0,0 +1,14 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Configure different ACS controls in each kernel. The next kernel must adopt
-+# the ACS controls of bridges above a preserved endpoint, and apply its own to
-+# the root port above the control endpoint.
-+
-+source "$test_dir/pci/pci_vmtest_lib.sh"
-+
-+pci_vmtest_preserve_below_root_port
-+
-+# Bits, from most to least significant: DT EC UF CR RR TB SV
-+pci_vmtest_expect_control_changes acs
-+TEST_CMDLINE_STAGE1="pci=config_acs=xx11101@pci:0:0"
-+TEST_CMDLINE_STAGE2="pci=config_acs=xx00000@pci:0:0"
-diff --git a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-index 56cf7ac228e8..2aaccacb54f0 100644
---- a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-+++ b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-@@ -11,8 +11,8 @@
-  *   -c <path>        Optional. Endpoint to bind to the test driver but not
-  *                    preserve.
-  *   -x <reg>[,...]   Optional. Registers that must change across the Live
-- *                    Update on bridges above the control endpoint: "ari" for
-- *                    ARI Forwarding Enable.
-+ *                    Update on bridges above the control endpoint: "acs" for
-+ *                    the ACS controls, "ari" for ARI Forwarding Enable.
-  *   -m <bdf>         Optional. Device whose config space is written to mark
-  *                    the phases of the test in a QEMU trace of config writes.
-  *
-@@ -592,6 +592,12 @@ static void check_devices(const char *when, const struct pci_snapshot *taken)
- 				check(!(now.command & PCI_COMMAND_MASTER),
- 				      "%s: Bus Master still enabled on control device",
- 				      dev->bdf);
-+			if (dev->bridge && control_changes("acs")) {
-+				check(dev->acs, "%s: No ACS capability", dev->bdf);
-+				check(!dev->acs || now.acs_ctrl != dev->acs_ctrl,
-+				      "%s: ACS controls did not change (0x%04x)",
-+				      dev->bdf, now.acs_ctrl);
-+			}
- 			if (dev->bridge && control_changes("ari")) {
- 				check(dev->pcie, "%s: Not a PCIe device", dev->bdf);
- 				check(!dev->pcie ||
--- 
-2.56.1.987.g2ec0ab4260-goog
+liveupdate: Export symbols needed by modules
 
+This commit exports liveupdate_register_file_handler() and
+liveupdate_unregister_file_handler() with EXPORT_SYMBOL_GPL() so that
+loadable modules can register and unregister Live Update file handlers.
+
+> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
+> index 9bda37b0dc4f1..de6c7fe6f4fa0 100644
+> --- a/kernel/liveupdate/luo_file.c
+> +++ b/kernel/liveupdate/luo_file.c
+> @@ -936,6 +936,7 @@ int liveupdate_register_file_handler(struct liveupdat=
+e_file_handler *fh)
+>  	up_write(&luo_register_rwlock);
+>  	return err;
+>  }
+> +EXPORT_SYMBOL_GPL(liveupdate_register_file_handler);
+
+[Severity: Medium]
+Can exporting liveupdate_register_file_handler() to modules cause an FLB
+refcount underflow while a module is attaching its FLBs?
+
+liveupdate_register_file_handler() adds fh to luo_file_handler_list with an
+empty flb_list and drops luo_register_rwlock before liveupdate_test_registe=
+r()
+or the caller's FLB registrations (such as pci_liveupdate_register_flb()) r=
+un.
+Callers cannot register FLBs first because liveupdate_register_flb() requir=
+es
+fh to already be on luo_file_handler_list.
+
+CPU0 (module_init)                 CPU1 (/dev/liveupdate)
+liveupdate_register_file_handler()
+  list_add_tail(&fh->list, ...)
+  up_write(&luo_register_rwlock)
+                                   luo_preserve_file()
+                                     try_module_get(fh->ops->owner)
+                                     luo_flb_file_preserve(fh)
+pci_liveupdate_register_flb(fh)
+  /* adds flb to fh->flb_list */
+                                   luo_flb_file_unpreserve(fh)
+                                     liveupdate_flb_put_outgoing(flb)
+                                       <-- refcount underflow
+
+When luo_preserve_file() runs in that window, luo_flb_file_preserve() sees =
+an
+empty fh->flb_list and does not increment private->outgoing.count.  Once the
+FLB is added, error rollback in luo_preserve_file() or later session teardo=
+wn
+calls luo_flb_file_unpreserve() over the updated list and decrements
+private->outgoing.count on an FLB that was never preserved for this file.
+
+If outgoing.count is 0, refcount_dec_and_test() underflows and saturates the
+counter.  If another preserved file shares the FLB, outgoing.count drops to=
+ 0
+early and invokes flb->ops->unpreserve(), freeing shared FLB state (or
+panicking in pci_check_all_devices_released()).
+
+On the incoming path, luo_file_deserialize_one() can also match fh before i=
+ts
+FLBs are attached, allowing luo_file_finish() to skip
+liveupdate_flb_put_incoming() and leak the incoming FLB reference.
+
+[ ... ]
+
+> @@ -953,6 +954,7 @@ void liveupdate_unregister_file_handler(struct liveup=
+date_file_handler *fh)
+>  	luo_flb_unregister_all(fh);
+>  	list_del(&ACCESS_PRIVATE(fh, list));
+>  }
+> +EXPORT_SYMBOL_GPL(liveupdate_unregister_file_handler);
+
+[Severity: Medium]
+Can calling liveupdate_unregister_file_handler() on a failing module_init()
+path leave dangling luo_file->fh pointers to a freed module?
+
+While mod->init() runs, mod->state is MODULE_STATE_COMING, which
+module_is_live() treats as live, so try_module_get() succeeds in
+luo_file_deserialize_one() and luo_preserve_file().  If a later init step
+(such as pci_liveupdate_register_flb()) fails, the module unregisters fh and
+returns an error, and do_init_module() unconditionally calls free_module()
+without checking for references acquired during MODULE_STATE_COMING.
+
+CPU0 (do_init_module)              CPU1 (/dev/liveupdate)
+mod->init()
+  liveupdate_register_file_handler()
+                                   luo_file_deserialize_one()
+                                     try_module_get(fh->ops->owner)
+                                     luo_file->fh =3D fh
+  /* later init step fails */
+  liveupdate_unregister_file_handler()
+  return err
+free_module(mod)
+                                   luo_retrieve_file()
+                                     luo_file->fh->ops->retrieve(...)
+                                       <-- use-after-free
+
+liveupdate_unregister_file_handler() returns void and does not track or rej=
+ect
+active luo_file instances, so later operations such as luo_retrieve_file() =
+or
+luo_file_unpreserve_files() dereference freed module data, call into freed
+module text, and call module_put() on the freed struct module.
+
+Even if the module stays loaded when liveupdate_unregister_file_handler() r=
+uns
+with active files, luo_flb_unregister_all() empties fh->flb_list and removes
+unused FLBs from luo_flb_global.list, causing luo_flb_serialize() to omit t=
+hem
+and later unpreserve or finish paths to leak their FLB references.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182938.3188=
+494-1-dmatlack@google.com?part=3D1
