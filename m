@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266712;
-	b=01ZXigpjY/geQdhY5jD5PGpWMx9LjGS6FQZyx7YsKTfe2yNJOOR0nNIW7B33a59UGvqs
-	 SxUwqTcDJk0cAlpOHcEHalSl/fgN8XHfsHiN9dKOZJSsayD7lOoiGlXthzcakMGLfCSTZ
-	 QcdN5CR9BT4VsGG1ULphuJpQL8LPh3iIV8vb9SCkV5DUdRG0/6qVs94ModDKATqGJOzUp
-	 3XCavExr3YRpzQHdOvSvtGzxh+KVPEsI9nc8ybCM8gP/ioCFyF3BEqbg76IVCVpz0P9FP
-	 6iwNg18LN+bg968ev4o7rvNwHncUz8hB/GQ98Ov5TdyG/7JK98C53/YvBSiiplPHXIw==
+	t=1797266941;
+	b=hjPp/YClffk8bZJKlML0CW0ScLVtsODTMRIAwuGZjGN0g3R/d4fFTBNiP2MRjiiOS1Au
+	 70D5+U3Pf5ZalXHd8Ip1dXiRkA7JqmtpsiLCV8lAGBYblrzavEdUgEQfHUviQREqZQLzS
+	 5IQ2lkG+yXYMsFypZP59qOVdPqvSIz7T1JHqJQCAOwyLu5NHUvOkU5WEP0jAhXXiIFAVf
+	 yBcnc43LXLbeF+V6zZG/9T+Id+aV34Lt1OF/F7Ezs5zj+kHu9X9VdHSuOk1q1aOTipTAK
+	 Q1nmnuKeP/FNTDSPF/gy+h4D1/PwEDcaAbrCV47UKK/SfmN/DX3Mw1M7cyuUo3gBRRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266941;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=RnLNxZeWo/JgkmFAr2qI2gu1iK1BjnTX1x19l8+g3D4=;
-	b=cQnxbHse3dxrpbu6K/EdyI4uyOnKRcc1cFkdfDiwZDfd1NUJsuTfN6k8+hFhX0tgLpOe
-	 YO1cRoDtAbPLqJ14rTL+Ko/nvEy/fcCKz6tKjTfshlLA6V7w5aQtdV68ThC+KImOjNKoy
-	 N+eocI4QXok2zxrp3RKCB4DV+GWDdWL82AJ6zwAIAD/LqzDDGFztf2zizYcVPxlpohjti
-	 NEmpHAV2T3r+vfTbZVrveg63QkKxQpSFotvO/UjHkKOkohZHV8Y0YHgGX1xozAMIEajWe
-	 8rpVCx/iufS8kypiNp8LkpskpGHecpi3GjfMcMjZRX9MBIAhIKZMemSOoP6+F3FDbBg==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DNppjrHMAx+fOXQn1nh65vVQjMpn2xg9fTvGQH/Bryk=;
+	b=bUFu6gygLHm1ErHs1TtAc9DRjRRXcL+xGH53Skj6uTTcca6I2U92+x5vt0BHOGEiqekB
+	 3O12jXVOD13dSSDDZjmV/RWnQkWIHSsIDHRGSB3FVNmFNh3OqPkd4PNTQxESLCBhmgp7X
+	 tMubw3MJZu7ANls1QJwxUiUjauTbqiTXdArwx0vlEuXBfwTdCNaC49lc/XWoSrAt53OtS
+	 2sbcgN6HOUbOT8/yVCmROoigJNL7nTiPKh0wQ2EFZKR/ypmI+D6FAueSg8+2tp49canSu
+	 +hQkvE+x/MIN1hMSFLOQXXCRSJaj9O5zgUcEbHhlzvU+A0hbBMfkcAE6qPgETDKkpDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kgl/4EMI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0veJsD+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF95606A33A;
-	Mon, 14 Dec 2026 16:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0AB606A682
+	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 16:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kgl/4EMI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8431F00936;
-	Mon, 14 Dec 2026 16:45:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0veJsD+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353D61F00936;
+	Mon, 14 Dec 2026 16:49:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266712;
-	bh=RnLNxZeWo/JgkmFAr2qI2gu1iK1BjnTX1x19l8+g3D4=;
+	s=k20260515; t=1797266941;
+	bh=DNppjrHMAx+fOXQn1nh65vVQjMpn2xg9fTvGQH/Bryk=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Kgl/4EMI491x8z5OExlinn7Ch55iDRoBnbDPTqfMmUyPYqludwDNyWOzEY3UTykWa
-	 omDIrXWvAAwDepgmvib/TZLSKUS4FcHVFqMQnKrgVwkiMcQrddT/8Ky6q1jsUkokeV
-	 Vjc40PehpuPf5rZzSXHTsHYk8dBZaCmCjrUtcCCemq5gScbPWNYXR1i305OivUj5b1
-	 eK5a2AE3g+GnEOrdRu++PCdRXEKIAjhW3a7KMEAL02FQmjn/0yEdtbvjcThqc4YR2B
-	 rIxAIv+ejnd4LkPJtATPripO0gaYE3JRijIIPA0kyFRJTGeIwWRV3mvIL6jAJ2fJPZ
-	 1FizBR9GUQwdg==
-Date: Mon, 14 Dec 2026 10:45:11 -0600
+	b=Y0veJsD+4ar9/SIult9+wyXaUyEUD13Mj1ACQE5esrj5dJvz7tfdQlGLEw/uIdm2M
+	 7RTTDyhCrhExwabUH1xAFj7bkPVPtxbwgSwv537wt3rAFBgLxml1QPFgKb+KK9hGVv
+	 Rlthi7czhTIHUDN8WCiL2PowFEK/bBF3xt0BnI3cmKe+eG4ce6Hz+IO/DKyPFK4MRb
+	 ejLGI3PbMMlodAqSYO1Jmd2FHz8PmpVK/OpTlFyg9dtZzm1+1aMX13qKGk+4HAxcMC
+	 xCjyzkYTrWWA7GMb2msD/FWNr0P7x1o9YzTE5d8iLvkZ/51RSoYRmEcKLKZe7pXXcE
+	 x1sU26ls94B8w==
+Date: Mon, 14 Dec 2026 10:49:00 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Marek Vasut <marek.vasut@mailbox.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Koichiro Den <den@valinux.co.jp>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+To: Ja Mozart <zhangtao.ma@rock-chips.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v2] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce
- IRQ with AER IRQ on R-Car Gen5
-Message-ID: <20261214164511.GA2436152@bhelgaas>
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH] PCI: dwc: Fix uninitialized pre_pos in
+ dw_pcie_remove_ext_capability()
+Message-ID: <20261214164900.GA2461217@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -67,50 +61,58 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <dab257f7-8fb4-4803-b071-3f9749a51ab9@mailbox.org>
+In-Reply-To: <20261214025212.1113825-1-zhangtao.ma@rock-chips.com>
 
-On Sat, Dec 12, 2026 at 07:02:59PM +0100, Marek Vasut wrote:
-> On 11/5/26 5:38 PM, Marek Vasut wrote:
+On Mon, Dec 14, 2026 at 10:52:12AM +0800, Ja Mozart wrote:
+> PCI_FIND_NEXT_EXT_CAP() stores the preceding capability position through a
+> u16 pointer:
 > 
-> Hello one more time,
+> 	*(u16 *)prev_ptr = __prev_pos;
 > 
-> > > On Mon, 26 Oct 2026 23:44:18 +0100, Marek Vasut wrote:
-> > > > dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with
-> > > > AER IRQ on R-Car Gen5
-> > > 
-> > > Applied, thanks!
-> > > 
-> > > [1/1] dt-bindings: PCI: rcar-gen4-pci-host: Replace sft_ce IRQ with
-> > > AER IRQ on R-Car Gen5
-> > >        commit: d0373ae3a85d8bfe3f2e96f2d8acd2774b079660
-> > 
-> > Can you please make sure this lands in 7.4, so the bindings in 7.4 won't
-> > be divergent ?
+> but dw_pcie_remove_ext_capability() declares pre_pos as int.  Only the low
+> 16 bits get initialized, the upper 16 bits keep whatever was on the stack,
+> and that garbage is later used as a DBI register offset:
 > 
-> I am a bit worried this didn't make it into 7.4 . Is there still a chance to
-> include it in 7.4 ?
+> 	pre_header = dw_pcie_readl_dbi(pci, pre_pos);
+> 
+> which can read from an unmapped address and crash:
+> 
+>   Unable to handle kernel paging request at virtual address ffff80009bd10148
+>   ...
+>   dw_pcie_read
+>   dw_pcie_remove_ext_capability
+>   rockchip_pcie_ep_init
+>   dw_pcie_ep_init_registers
+> 
+> Declare pre_pos (and cap_pos) as u16 so the whole variable is initialized
+> by the macro, as already done in dw_pcie_remove_capability() for the
+> standard capability path.
+> 
+> Fixes: 0183562f1e82 ("PCI: dwc: Add new APIs to remove standard and extended Capability")
+> Signed-off-by: Ja Mozart <zhangtao.ma@rock-chips.com>
 
-Yes.  It looks like maybe your request to put it in v7.4 didn't make
-it to the mailing list?
+Applied to pci/for-linus for v7.4, thank you!
 
-I'd like to tweak the commit log to connect it more directly with
-5b555a496160 ("dt-bindings: PCI: rcar-gen4-pci-host: Add R-Car X5H
-PCIe4 compatible") to help explain to non-R-Car experts why it's
-important for v7.4.  For example, something like this?
-
-  dt-bindings: PCI: rcar-gen4-pci-host: Fix R-Car X5H PCIe4 interrupt-names
-
-  5b555a496160 ("dt-bindings: PCI: rcar-gen4-pci-host: Add R-Car X5H
-  PCIe4 compatible") added a new renesas,rcar-gen5-pcie4 'compatible'
-  that inherited the (msi, dma, sft_ce, app) interrupt-names used by
-  existing PCIe hosts.
-
-  But renesas,rcar-gen5-pcie4 does not have a dedicated sft_ce IRQ and
-  does have a dedicated AER interrupt.
-
-  Correct this so the (msi, dma, sft_ce, app) interrupt-names apply
-  only to renesas,rcar-gen4-pcie, and add (msi, dma, app, aer)
-  interrupt-names to renesas,rcar-gen5-pcie4 (e.g., X5H).
+> ---
+>  drivers/pci/controller/dwc/pcie-designware.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
+> index 44f8125b9251..6099e29cadc0 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware.c
+> +++ b/drivers/pci/controller/dwc/pcie-designware.c
+> @@ -265,7 +265,8 @@ EXPORT_SYMBOL_GPL(dw_pcie_remove_capability);
+>  
+>  void dw_pcie_remove_ext_capability(struct dw_pcie *pci, u8 cap)
+>  {
+> -	int cap_pos, next_pos, pre_pos;
+> +	u16 cap_pos, pre_pos;
+> +	int next_pos;
+>  	u32 pre_header, header;
+>  
+>  	cap_pos = PCI_FIND_NEXT_EXT_CAP(dw_pcie_read_cfg, 0, cap, &pre_pos, pci);
+> -- 
+> 2.34.1
+> 
