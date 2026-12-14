@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276079;
-	b=wp+ivlYTn1oMQslfpF7zQ1ZVuC0tHcowAlv6OzGyV2bdJbtHj5vTL75LEEuIBp1onqb3
-	 jAdp7babx1pTYtePKidUim9c5pfftoAL6Cl0oT8FTXIreKS2ZCxBdzvF9+u1XIfNT3gke
-	 YxASmGRoRPrnoXqEBB2lrHdG8tlf3q74YZlAofbWPoI9mGH1oetnsn0tmMyh1PTmJFWG2
-	 jA7PMMIFBjwMcn3WdNrqOFo27M6kSUTgqeByEEoiy7wCY9GZrrV3HpdFap4XCKwxcJW8+
-	 3c/j/VaA988F8AfU24yXnH5iVW5+SDaydHWLtSgi5BKYLPR+3lW5ucfpVecH9yvk6Yg==
+	t=1797276808;
+	b=uQTc6k+mnkjPb2a2oRvXKMSirSisI6AQ6PZRfqBwXHCSMT1aHDEGPuBmDkQ/UWD0c8Gc
+	 CGzS8tk327EjZmSUkmD78tffP9GvzyRbJVruhPW08YRi6oq5kxPOO+tpNPB18MRPbfWUO
+	 AlQTlNydzcBuTQCSQRwMiTS0J0HSJzbNZbowQIfS67kyI12zrqUnQ4xla8tJA0Xgfbwrl
+	 GsU1T9kywD8Q+lod+BhsVFmH7dYoN+zLwdGszCs1bHf3JJpmG8kVfgafpB7OzeswdzA+O
+	 ImTxT4QqPpcDavmFoFOTZ04kVPXi0D80WLReFFnDvwuV25yDdKRiob+lY3/i6kjLu1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276079;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IDYKZMRR9qGuzPS28WcL3YPmI+8mMG+8M6IQKp1NAkU=;
-	b=faGBmKEfgn/k9GOJ7UzgDEf2rUCFHphntP5i8HnWsd55FJ+yAsY8wyEKMGyQdR6ozaja
-	 DElEUep9s2C+bW/itOs86B5Utix8cxeaFvD8cMLiGm0yiq8jUnB2oLiDsvYt9ndCWdKea
-	 FcmywEAlkluuweLl8BQTQzKpHcPO8v7WIpyQSyr4jV56tPR31/Aizl5uyO9++ZgoEvmth
-	 x5R0b5Yodn48uYCFDKShTXwN8MNG0qhiG8enritPBnwttPu4f2RSUu2n8FhFCdVjnVVoR
-	 Y2txzBzP3s2VpuGDkN/wC09d1h2UKIclO7E2llU4DVWniI2mHz0sqXvEJXlDXDSnNTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276808;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=emG/ZNPSo62O/5TxDUX59PVqCmhcEm9yWo1y0RH3Nn0=;
+	b=cJtiTJYKVearWxDJERgaTE1DcGR69mXdAyjbKj2Bws41UT+a1069vG31G8TcVcFMhsyC
+	 nbClmWO7mYszrsn+fmMS6O+ASYhI+OwR/Qh1lNehKdG/8duQECrlQvcfHBh1/YEjEdD+9
+	 nI6I2Hjxm9N8LNPUm+gb+Z6FbiVFiS7GEW6B6E6BIR8nxOuaobRyAVmGdt5HRdPSkRPWz
+	 IvrhZ9QaIqW4/1OHNpcpFtBys7U0eH/2PN6H68kMeNEEjti1f494qXY7q2ionRicJxzy1
+	 kXm+mtUqUw0WXUMWUc3COgCvGhlgFS6FwW7w/hKxH8byewm2PROAacfDnWwd9Lus0ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVZcY1Li;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IJQujrbl;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C96606A31D
-	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 19:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31818606A31D;
+	Mon, 14 Dec 2026 19:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31818606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVZcY1Li
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 754971F00936;
-	Mon, 14 Dec 2026 19:21:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276078;
-	bh=IDYKZMRR9qGuzPS28WcL3YPmI+8mMG+8M6IQKp1NAkU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=jVZcY1LiCDwozBGxw26aKiFOTNHrlAYCM/m3W4cD9bkVqQ/PUDpBIvUeWBCp3/ymc
-	 ech404H8I/G/yvaBsH5OWURtdY7NNjbWGEZ0nVn5iYh9vcSPb2/W7EPv5iBfxOnpuL
-	 42lJnI2C3QhpZ0m0J073X2lOj/f9+SnOgAGRcJkFyy1evaJGeHndR5r4BrhgNQ/+KT
-	 r6MsEppf1SfCsPRMKq6HwALHuIZwfxbnTsp9z+GGCPkxQdBEs54vxFadr0raYOm4rD
-	 dHFEXXcSosUU29U3ZlydugsPg3BxqGXARVLcvw+YJMw35IXMSV5AxuG5kdBbw3v3eC
-	 zugtRR1EEMLJQ==
-Message-ID: <sashiko-outbox-269353@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/18] selftests/liveupdate: Support kernel modules
- in vmtest.sh
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Matlack" <dmatlack@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261214182938.3188494-8-dmatlack@google.com>
-References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-8-dmatlack@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IJQujrbl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797276808; x=1828812808;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=emG/ZNPSo62O/5TxDUX59PVqCmhcEm9yWo1y0RH3Nn0=;
+  b=IJQujrblbq9kNqCujodNWnwl+eANBiNfnAqGovK+A+dK5jKp71dFJ1e/
+   DWXANfbMFsuHfM7+JAOPU6cuCvLaQwHF7pd8dcEYKlO8LKo7pLdw7Bre5
+   kOooPEgkRwLTfXP/RqWNGdSdR3nj3NecCJxTxipoWMTNOhhco5c3uMj/4
+   10d3AB3X+fewuJ37ESMcb92ysKL72yW/YYlci71mh04VHcjQ9UFRTNN5y
+   8fTjuZU0SVDGC63siYukfPKTQYnvDnbXH2LFpsS+xFkldMsvZhqq7/5Xn
+   nzGd1Sg/oTyBjkQqOnIeyW8RinpzA/REy902SWjev6aco8ipL4C2IqJ7Y
+   w==;
+X-CSE-ConnectionGUID: CLXOkM/9REuo9xOuSZIzWA==
+X-CSE-MsgGUID: o8TAxeCeQlmadhTZEZOM4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6329707"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6329707"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:27 -0800
+X-CSE-ConnectionGUID: 3sU5xrFiQi2w4NdR2hasFA==
+X-CSE-MsgGUID: SO4hPgomSwy5atKDdu2Q5Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="18741083"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:33:19 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: linux-pci@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	amd-gfx@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	Anthony Pighin <anthony.pighin@nokia.com>
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 00/16] PCI: Resource release fixes and improvements
+Date: Mon, 14 Dec 2026 21:32:43 +0200
+Message-ID: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,75 +99,99 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 19:21:18 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests/liveupdate: empty TEST_MODULES expansion under set -u
-  in mkinitrd()
-- [Low] selftests/liveupdate: empty array expansions under set -u in
-  vmtest.sh
---
+Hi all,
 
-commit 0a911d51bbbc886e0f329630e2bf09f2170ac407
-Author: David Matlack <dmatlack@google.com>
+Releasing a PCI resource does not care what resides underneath it. A
+released bridge window takes its children along, including regions
+requested by drivers, which can corrupt the resource tree once the
+window and its resources are assigned elsewhere.
 
-selftests/liveupdate: Support kernel modules in vmtest.sh
+This series makes pci_release_resource() refuse resources with children
+and adds pci_release_resource_tree() that releases only PCI resources.
+The check and the release are done under resource_lock, which the
+resource core now exposes. Exposing resource_lock is probably the most
+debatable part; an alternative to this would be to pass check and
+release callbacks to a new resource core function.
 
-This commit adds TEST_MODULES support to vmtest.sh so test definitions can
-build kernel modules from TEST_GEN_MODS_DIR and include them in both
-initrds.
+The first 5 patches are related fixes.
 
-> diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing=
-/selftests/liveupdate/vmtest.sh
-> index 02c16b3ecf38f..3d7be794be6ef 100755
-> --- a/tools/testing/selftests/liveupdate/vmtest.sh
-> +++ b/tools/testing/selftests/liveupdate/vmtest.sh
+The most immediate effect of these changes is for driver initiated BAR
+resizes, which could fail if there are any extra resources underneath
+the one to be resized. My impression is that this is not the case with
+any of the GPU drivers using BAR resize but it would be good still that
+GPU people take a look and test as needed.
 
-[ ... ]
+The series is a prerequisite for sizing already assigned bridge windows.
 
-> @@ -169,6 +179,18 @@ function mkinitrd() {
->  	$make_cmd -C "$test_dir" NOLIBC=3D1 OUTPUT=3D"$output" \
->  		KHDR_INCLUDES=3D"-I$headers_dir/include" "$init" "$test_binary"
-> =20
-> +	# Build the test modules against the test kernel, and place the ones
-> +	# the test needs in both initrds
-> +	: > "$extra_files"
-> +	if [ ${#TEST_MODULES[@]} -gt 0 ]; then
-> +		$make_cmd -C "$test_dir" KDIR=3D"$build_dir" MO=3D"$output/modules" ge=
-n_mods_dir
-> +	fi
-> +	for module in "${TEST_MODULES[@]}"; do
-> +		ko=3D"$output/modules/$module.ko"
-> +		[ -f "$ko" ] || fail "Module $module was not built"
-> +		echo "file /$module.ko $ko 0644 0 0" >> "$extra_files"
-> +	done
 
-[Severity: Low]
-Can expanding "${TEST_MODULES[@]}" here abort the script on Bash 4.2 and 4.=
-3?
+The resource fitting and assignment algorithm race conditions due to
+insufficient locking are out-of-scope. Besides what's already on
+pci/resource to improve locking, I've unsubmitted series to bring
+pci_assign_resource() and pci_bus_alloc_resource() under res_setup_lock,
+and some PCI host bridge scanning pci_rescan_remove_lock improvements
+in another series.
 
-vmtest.sh runs with set -ue, and Bash before 4.4 (4.2 is the minimum in
-Documentation/process/changes.rst) treats an empty array expansion as an
-unbound variable error.  Any test without TEST_MODULES (such as
-luo_kexec_simple) will fail here; moving the loop into the if block avoids =
-it.
+v3 is largely just fixing corner cases related to IORESOURCE_PCI_FIXED
+handling, which itself is already a corner case.
 
-> +
->  	# init passes these to the test binary in both stages
->  	echo "${TEST_ARGS[*]}" > "$workspace_dir/test_args"
+v3 is based on top of pci/resources (to avoid sashiko from flagging
+already solved locking issues).
 
-[Severity: Low]
-Do "${TEST_ARGS[*]}" here and "${TEST_QEMU_ARGS[@]}" in run_qemu() have the
-same unbound variable failure on Bash 4.2 and 4.3?
+v3:
+- Based on top of pci/resource due to locks added there
+- Release PCI_FIXED resources during rollback to allow release succeed
+- Propagate release error better
+- Add error handling to pci_release_resource() call just in case (it
+  shouldn't fail; see the race fixes series note above)
+- Always fail BAR resize on pci_dev_resource alloc failure to ensure
+  rollback can restore resources as they were (drops old patch 3)
+- Ensure window is disabled on rollback claim failures (new patch 1)
+- Two new asserts, one required moving pci_res_setup_lock() into
+  drivers/pci/pci.h
+- Note about break statement and nested loops
 
-Both arrays were added in commit "selftests/liveupdate: Support test
-definitions in vmtest.sh" and default to empty, so tests leaving them unset
-will also abort under set -ue on Bash before 4.4.
+v2:
+- Add a patch to prevent destruction of IORESOURCE_PCI_FIXED resources
+- Do not restore old BAR size if it wasn't changed
+- In release_leaf_resource() pass release_child=false instead of true
+  because it's more logical (no functional impact)
+- Tweaks to changelog text + one more Fixes tag
 
-Guarding them with ${TEST_ARGS[*]+"${TEST_ARGS[*]}"} and
-${TEST_QEMU_ARGS[@]+"${TEST_QEMU_ARGS[@]}"} avoids expanding empty arrays.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182938.3188=
-494-1-dmatlack@google.com?part=3D7
+Ilpo Järvinen (16):
+  PCI: Disable bridge window that cannot be reclaimed on BAR resize
+    rollback
+  PCI: Release all resources before restoring them in BAR resize
+    rollback
+  PCI: Set new BAR Size only after releasing the BARs for BAR resize
+  PCI: Consistently use Header Type to detect bridge headers
+  resource: Check that the resource is in the tree when releasing it
+  resource, kunit: Add test for releasing a resource not in the tree
+  resource: Add release_leaf_resource()
+  resource, kunit: Add test for release_leaf_resource()
+  PCI: Do not release resources with children in pci_release_resource()
+  resource: Rename next_resource() and for_each_resource()
+  resource: Make resource_lock and resource tree traversal available
+  resource: Add release_resource_locked()
+  PCI: Split pci_resource_post_release() out of pci_release_resource()
+  PCI: Add iterators for devices and resources in bus windows
+  PCI: Keep the range of fixed resources when releasing them
+  PCI: Release only PCI resources when releasing a resource tree
+
+ drivers/pci/bus.c       |  36 ++++++++++
+ drivers/pci/pci.h       |  34 ++++++++++
+ drivers/pci/setup-bus.c | 124 ++++++++++++++++++++++------------
+ drivers/pci/setup-res.c | 144 ++++++++++++++++++++++++++++++++++++++--
+ include/linux/ioport.h  |  23 +++++++
+ kernel/resource.c       |  75 +++++++++++++++------
+ kernel/resource_kunit.c |  44 ++++++++++++
+ 7 files changed, 411 insertions(+), 69 deletions(-)
+
+
+base-commit: ef77ff91a784e178526a29aabadf4d8518566959
+-- 
+2.47.3
+
