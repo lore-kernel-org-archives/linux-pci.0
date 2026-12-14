@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278962;
-	b=ysyGaodNkKsMW5FvmdzD/KDGfGrloO5QTJLfMCQDA1seSNDvo2ct/AuGJKHzw2IPrnrU
-	 WeqK21zZN0iOJktNU6OD9/LExVecEfC8NKLr4NeofArujHJZkWh2NqBmLpmqmHaE7ksqd
-	 CsHFIcNWKpHyDXOX0DpuKMU5b9u43E/sEUdbikIlyz28/s6k21+rG71YCQOf9RB0yUXVu
-	 31mqFufkJAxUR9tF6Ipzq8e1uIh/t/x2OXZlqpt854zZVaJXk7tN3wqFb6wX62CPoDqnm
-	 tTVMBwaiR1bcHRAGJj2ckCADnlSwGW/JkiPtuhxSL1XKWzkGB+wmDpRyfcCAUPpeAJg==
+	t=1797279373;
+	b=kTarIv0htf4Siw089ihW9yQHqi5JZc/mCeQxmBM0lG6H97XZeYo+EP60yvUpb6XI6KlJ
+	 Xu8NhFUeDo5MrwRampkGi8kbBp0FJptErb7E0l9r9MyJ1XV6OsJ0IPVxE5ewdt3ycdpBk
+	 bo6UmmEyhZmwyMvdmiIZEQIsCP3uwpwqQiSZ3QnCHoLXeYN7aA3qkrtDhmLtJ/wmF5xjs
+	 ybHRQUzchOz5+JCCEVqZUJAj946woQZ7dDatAdaRgRNlDD9+mCBu84oOfQPAnxkTvg9z1
+	 SeKwfcX5xRT5Dnyb+ElsmB0HctxlgmHG+zTpUe9RB8SQfvDTWx28dk4mPZAmqWZqtjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278962;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mojmle/Gblmq8ALlqe9yOEHg2UUb5bfaCUiS9Xv4I5U=;
-	b=O7pxl5FneEK+jzQU8izgWLar8z4UNqwxmg0pMVCANZYDPKm5UgVkW5vmiqFi/arKwRya
-	 AfVqHPzjuL7OjtpTJgvzIpulIYuBR4NOYkWNpmZXrQGPfimp8cIQljjWHPnXxSqthSe5W
-	 QgqAuAg8Z3JQ7CqAYn9tn74X/5KlU/WqLArYHGHLKsUypfYqA9YPPBIMf2IWeZTFo4fjj
-	 9gNiEbGBEvVfgEwlHedtRqInfzBJ33BuTJwCACic19sWRgV6wR0Hss5/ZBDf+3I0Og74P
-	 Z0WBWCvfQr4hufNll0/RCgOoKJADeiBnR8rK4khhjkCUDqbjgNkhMsgwhjstLGVX5Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279373;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GXUVGkuOU1M1xfupL0G5eksfm9zoj1u+NpXPQ94kLCE=;
+	b=D8A0Me8WPqLqWNLfls1dSQqxY4atAoeaOoNGD5RKajbjmhBRTZAckMo+tolf3rYIw/+5
+	 aslNrf50fSxk2ZJWTxx+DYdbanZNU2rN+2Yeg/18snqQMSGdzlaAgHnSnKYDwwHrhjRYi
+	 9ecq/UScwfmGicalqU0Nv6Jp8vx4oHBHR6KG1X2l/kdy0k4OoObFxAxsaG6QzpOT2OtG0
+	 wSJkZzYFtqsWj0WebXpaPKwF+ETsJF5urvOkSf3E5PjewBNx/vka7yPgP0YC9UZYaKaiz
+	 uHh6ZsmUktq8wMVJZARnM9XoqnyNffdNDFZ/+YJSRmRzZKf8nHIIt2nS6lQEZxDltkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHIkIZvR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xm+R1PtS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D28E6606A32E;
-	Mon, 14 Dec 2026 20:09:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2B2606A31D
+	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 20:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHIkIZvR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3AA71F01564;
-	Mon, 14 Dec 2026 20:09:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xm+R1PtS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 363931F00936;
+	Mon, 14 Dec 2026 20:16:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278962;
-	bh=mojmle/Gblmq8ALlqe9yOEHg2UUb5bfaCUiS9Xv4I5U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dHIkIZvRiDW2AsCn7lK8C3NiMeuz6bHaZ5vNh40b6sPABblGp+cCk7U8Z9ecwUc+G
-	 f9LtpRsu4rtu55BFm/GHNPReHQXSXTk6rBxp5m6SWC+PilnIvwjmsPSn5JqMe9eMbJ
-	 pQ7YnLPHqGDzfu2Vr7zmMEbDnp2+RhIrXmjeyLUwNj4QrBmYl4djpmzNjCLRlWR14Y
-	 TMK46VoHtLXj2pTxvpwu1lIFSJr9Dzl3ZPtjfKjHvaPDN8F4gc1iMapC+RgljfpT8T
-	 fkY7t1NnJSunQ41dG2bmM+AIFKKGi9jsM9vvHd0tnfp7aaXea8mX0WZCRBdfnQBShi
-	 oqgkRIM44Ehvw==
-From: Sasha Levin <sashal@kernel.org>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	"macro@orcam.me.uk" <macro@orcam.me.uk>,
-	"matt.doerr" <matt.doerr@proton.me>,
-	linux-pci@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>
-Subject: Re: Regression due to e9e726107170
-Date: Mon, 14 Dec 2026 15:09:04 -0500
-Message-ID: <2026-12-14-1-daily-reply-0003@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <fspGJefcb1lIGeuOswT1bKIsloYOL0r-wtq3O1oIGggfjtvuhW1J-9EYjkxRWmU12W-BgDRKYNTyGoTZNHpPu0DFb0GaCLuYmaVMaUFey6o=@proton.me>
-References: <fspGJefcb1lIGeuOswT1bKIsloYOL0r-wtq3O1oIGggfjtvuhW1J-9EYjkxRWmU12W-BgDRKYNTyGoTZNHpPu0DFb0GaCLuYmaVMaUFey6o=@proton.me>
+	s=k20260515; t=1797279373;
+	bh=GXUVGkuOU1M1xfupL0G5eksfm9zoj1u+NpXPQ94kLCE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Xm+R1PtSVgepb3Zho2I3C0MSK0Qiaa7txtJ8QkgY+vfVmpVk2OMabNXcF7wrlunHn
+	 AqgCD67Bxyi1wyafRJ8k9aEHbrE7PyOtmxwTtA+SKHx8TS1IUz/yFiqzVSgHqow2Fe
+	 dx7DHqT48VbDmE7DeDsmivi3oxb78MmW/97QhcZqX+/kh8nOUsSK1HuxWFpjOUxDem
+	 /QJ8Zj53w33eD20rR8x8RgYKvYKufiDIuDSe7sOaBCS0jv9lXBu95/Vqsw3CYVQGXH
+	 RI/jueapdF8iKvnsyxm0UW9wcQ4cdg3/vtwX0a/bwsblOsiG0gBKOH4VCdT27YN8eZ
+	 P4/qCf1hJzJHw==
+Message-ID: <sashiko-outbox-269417@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 17/18] selftests/liveupdate: pci: Test ARI Forwarding
+ with pci=noari
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Matlack" <dmatlack@google.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261214182938.3188494-18-dmatlack@google.com>
+References: <20261214182938.3188494-1-dmatlack@google.com>
+ <20261214182938.3188494-18-dmatlack@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,35 +60,68 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 20:16:12 +0000
 
-> I can confirm that linux-image-6.12.95+deb13-amd64 works just fine,
-> while linux-image-6.12.96+deb13-amd64 through at least
-> linux-image-6.12.121+deb13-amd64 fail to boot.
-[...]
-> The issue starts with this patch: e9e726107170
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/liveupdate: fail-open -x option handling in
+  luo_pci_test.c
+--
 
-Thanks for bisecting this. The same change is in mainline as 72780f796468
-("PCI: Always lift 2.5GT/s restriction in PCIe failed link retraining"), and
-v7.4-rc7 still has it. It is already tracked upstream as a regression on a
-similar Intel PCH root port [1], and there is a proposed fix that restores the
-device allowlist [2], which has no maintainer reply yet. I'd rather take the
-upstream fix on every stable tree than revert in 6.12 alone.
+commit f734cd9861d98afdfbd67f8f62986c1bef71388d
+Author: David Matlack <dmatlack@google.com>
 
-Could you check that v7.4-rc7 hangs the same way on these machines, and whether
-[2] fixes it?
+selftests/liveupdate: pci: Test ARI Forwarding with pci=3Dnoari
 
-> I tested v6.12.121 with the same `pcie_capability_write_word()` call
-> commented out, however it fails to boot.
+This commit adds a PCI Live Update selftest that boots the first kernel
+with pci=3Dnoari and adds a -x option to luo_pci_test.c to verify that ARI
+Forwarding changes on the root port above the control endpoint.
 
-That points at a second change between 6.12.96 and 6.12.121. Could you bisect
-that range with the write still commented out?
+> diff --git a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c b/tool=
+s/testing/selftests/liveupdate/pci/luo_pci_test.c
+> index acbc8b3ba8164..56cf7ac228e8d 100644
+> --- a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
+> +++ b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
 
-Adding linux-pci and Bjorn.
+[ ... ]
 
-[1] https://lore.kernel.org/all/CALJR0nehJ5+d7MrPk8rxkNmee_1L5FFsvuF+-swK1nyJ7oJJ8A@mail.gmail.com/
-[2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gmail.com/
+> @@ -112,7 +116,7 @@ static int parse_args(int argc, char *argv[])
+>  	int stage =3D 1;
+>  	int opt;
+> =20
+> -	while ((opt =3D getopt(argc, argv, "s:p:c:m:")) !=3D -1) {
+> +	while ((opt =3D getopt(argc, argv, "s:p:c:x:m:")) !=3D -1) {
+>  		switch (opt) {
+>  		case 's':
+>  			stage =3D atoi(optarg);
+> @@ -123,6 +127,9 @@ static int parse_args(int argc, char *argv[])
+>  		case 'c':
+>  			opt_control =3D optarg;
+>  			break;
+> +		case 'x':
+> +			opt_control_changes =3D optarg;
+> +			break;
+>  		case 'm':
+>  			opt_marker =3D optarg;
+>  			break;
 
--- 
-Thanks,
-Sasha
+[Severity: Low]
+Can passing -x more than once or with a bad register name cause the
+positive-control check to silently pass?
+
+pci_vmtest_expect_control_changes() appends a new -x argument on each call,
+so calling it more than once overwrites opt_control_changes and silently
+drops earlier expectations.
+
+Unknown or misspelled register names never match in control_changes() and
+silently skip the assertion.  Similarly, check_devices() only evaluates -x
+on ROLE_CONTROL bridges, so passing -x without -c or without an unshared
+control bridge passes vacuously.
+
+Parsing -x into a bitmask in parse_args() to accumulate repeated flags and
+reject unknown names, and failing if no ROLE_CONTROL bridge was checked,
+would make the option fail closed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182938.3188=
+494-1-dmatlack@google.com?part=3D17
