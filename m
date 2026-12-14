@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287966;
-	b=RuXII8iGlQs0QuhCzXILM8faylNI7JdAtKJLTsUcMYqNspra6S/6pLZiTHRRbi4VUt3B
-	 37F5uF+sXtgt8x7DiblqmZqb+oM0/J2GM+gj8Y7Jjo5k+9B+zRR1aK2vcqkHMfuRMkVlL
-	 VWKpr26Cs47evwlr42+V0xrj2pQVTRmWYvryCg7U+C7L+qlh5F9NpmSY2LQ7AQGPz7vbZ
-	 BSTzGIU8NwbHuCxATvg4ah+SWNGgYHnwJxOhD8Eos8y19OQZXyRzTvFUTQeGZ0RhU4Dj6
-	 cXYb0gby7BhpPsbyy82oBGvtq5e6EPndQwQKyrx28rVxvdY60s+bcGJPiDr/HB9Tw/A==
+	t=1797289289;
+	b=Eg4KJ14sVYnjBjWiE3vJbE1SPA7BvZPuF6xbxMO2h11zHhWLIgIvPrBXOXfuZHICI8rN
+	 RFdcWFEHOS83MdCHajZa5IGS1KU5qasuopW47pgzlIfTpUK7A2/oQeqLrdu9K1PPF9jvt
+	 r1bjzC/4ObgmDPaFw3I8m32l7oIkkYN/bnOyUjQ+/RPYI+wxc8PrX1Iz6ZXNawjF7uK4x
+	 Y9AprM+3Ty50cXqudww/zVzI0gNa7jL3S3JndQnXUkc7I4Km/TAXEKs09m1NpfO9DTzAs
+	 FjcsB50WJzfI/QWo1hjblk1T2WRhdbbvjto0m+Gzn23G85rGUf29yDh+lk/czH6XLdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287966;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vhg1m1iCbhGsoTSydljWOlr1e4Jk5hU+IbpzolfpZhE=;
-	b=3298xGdQMA5qm9q5807zYmqwOj1vEceTJav6YK5fsNBTS7U3DPBKJCzGgtAVAbVFSX2t
-	 s3sdLcue41BRQgFpgxdAiVYP3toHrjhn/dk12MQlsszFZ9+SSCIS93cO3KgtMMJoLRMMP
-	 Csu9+bFoNW11iJRIvHP5vF/DrjGVGaeiw99xzGcz+khvY0hFvJBZ0OFlaq1AnHYSev/1I
-	 DWKqrzG+ZqBvRNIh5ghc2W2SXWHxYYB65kss/6suhiu4E+gVV7J47kPR4IgpKEEgRg5tK
-	 7GyNbiZ3REud/t7Ue3ohWg4TVBQUUaWYY943HufWCSaTwyZd+1eIxnKCb3Vu4N4lwPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289289;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZT9b+CjGk9A6YOH7JxNmZkSjorQB5gGIQb24FlkV64o=;
+	b=bVk0MiFinGJgDAMKOKmVNeAPQ+lL4/9+6gEo2Q9KOdydZMVJEhLphGV7Nc3FZzqu0i6m
+	 pTQgJadojSRi1nZ0yF/5xazZhuoRwMlqD47vppokfujBRxKhZZkbzbZgHOp8E5IIYN0iY
+	 SmiSbJAz+UDG+FEE2wRKFnYK+zojT+lxA6jUUad2mSfVVZJklDiCBlmEadx/5Ths3+xF6
+	 +fOF4BdZbNU0NGKSLS03Y1278LSAXPmu6tW7Sgf7ZcsAeRd01nBs6CTd6cSPWG1hCNZ+v
+	 Lam1OVnS6/8NSUjEEN+aiK0fWRxLQT6PtYvKgSriYifol5qcGPidyRUixcsMYkH9NWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fjFKDlvT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	arc=none smtp.remote-ip=79.135.106.102
+Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62866606A32C
-	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 22:39:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fjFKDlvT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22C681F01564;
-	Mon, 14 Dec 2026 22:39:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287966;
-	bh=vhg1m1iCbhGsoTSydljWOlr1e4Jk5hU+IbpzolfpZhE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fjFKDlvTEz7UG4CUKMW2ZS+5P6LxqNofveu7io2EfgtYZk8RzHb9ox53yY/2Cm6Ke
-	 sl3lmLtGIawyF+0X9h8ckJkce24b4sOvUeCioVZQFVLuAdPkKmfAzrmdDfc1IW/mYn
-	 /k9DsJVKY5ekHid19h/AGSsw1/mE1Ur+mLU3aSZcI3uw381Q5RfCauRj1l5H9Nnwnf
-	 S9caSTRaofzob6VfTlPgqdSIao6tvxaSN/Y9FIXk7bIQ2ryNZfLiFr8ywRhxRXEmLu
-	 gmZWHH4zzTuMpOb+XPLWXk/+wsf6gCSBR3Pj/XO4UrQhPajA/KL3wfOzZA8hlaaiMH
-	 Yw1WXZtyoJ+yQ==
-Message-ID: <sashiko-outbox-269560@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: j721e: Check IS_ERR() on optional acspcie syscon
- lookup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Elkin Cruz" <elkin@google.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261214222953.2480329-1-elkin@google.com>
-References: <20261214222953.2480329-1-elkin@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31331606A33C
+	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 23:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31331606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=pzl5obnx3be2ngig4z6u6e6djy.protonmail2; t=1797289277;
+	x=1797548477; bh=ZT9b+CjGk9A6YOH7JxNmZkSjorQB5gGIQb24FlkV64o=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=lbfj10Jl1xJ/aZNDakmOJhbMyuJ0gruYSQJ7NgGIHe99oAhLm7ClAn/hzyL5uniju
+	 bipOpTabKDpP2QfRyGDTIlOgzdwhlrjE58xilX1gh25hkPBvcsJqnxAwkM6W5UEdym
+	 KLV64/l5FvSwqwD1f0DOi/ZMOVvEWy7kgI5o0Eq87zH6VedcKd7hfqZdqG6xOL0yok
+	 zWVNh1ZP8Uav3r3VI3M7qyBxEAFGR8w95+cDRMCMXqAJM6X4ABiPNiEb5RAikYNq5P
+	 1vordGtXHcpxCH4JcnT23c1gsNlU+bnJdJHDEE3j0aKH0ECJhJ1UVgqY3woYy7V2IQ
+	 P/T+lUa0sfEnA==
+Date: Mon, 14 Dec 2026 23:01:13 +0000
+To: Sasha Levin <sashal@kernel.org>
+From: "matt.doerr" <matt.doerr@proton.me>
+Cc: "stable@vger.kernel.org" <stable@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "macro@orcam.me.uk" <macro@orcam.me.uk>, linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>
+Subject: Re: Regression due to e9e726107170
+Message-ID: <6ho4QYQPlVCl8-Z4kmYbtExxRMiv-a7UeOQYEtrwc4eoVFlGqZONPsLHww9eJQ7U21O4x2hZ-BENmqNnZkFkSh-1t28YtIcEPDHFIjA6Ndc=@proton.me>
+In-Reply-To: <2026-12-14-1-daily-reply-0003@kernel.org>
+References: <fspGJefcb1lIGeuOswT1bKIsloYOL0r-wtq3O1oIGggfjtvuhW1J-9EYjkxRWmU12W-BgDRKYNTyGoTZNHpPu0DFb0GaCLuYmaVMaUFey6o=@proton.me> <2026-12-14-1-daily-reply-0003@kernel.org>
+Feedback-ID: 241567555:user:proton
+X-Pm-Message-ID: 1317d0bd47770d483a22543677fc46f45944dce5
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,24 +61,64 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 22:39:24 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> syscon_regmap_lookup_by_phandle_optional() returns NULL only when the
-> optional property is absent (-ENODEV), and returns an ERR_PTR on other
-> lookup failures (such as -EPROBE_DEFER, -EINVAL, or -ENOMEM).
-> j721e_pcie_ctrl_init() only checks if (!syscon), passing an ERR_PTR into
-> j721e_enable_acspcie_refclk() and regmap_update_bits().
->=20
-> Check IS_ERR(syscon) and return PTR_ERR(syscon) to avoid passing an
-> error pointer to regmap operations.
->=20
-> Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acs=
-pcie-proxy-ctrl" exists")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
+> Could you check that v7.4-rc7 hangs the same way on these machines, and w=
+hether [2] fixes it?
 
-Sashiko has reviewed this patch and found no issues.
+Yes I can confirm v7.4-rc7 hangs the same way. I applied the patch from [2]=
+ and then v7.4-rc7 does boot correctly.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214222953.2480=
-329-1-elkin@google.com?part=3D1
+> That points at a second change between 6.12.96 and 6.12.121. Could you bi=
+sect that range with the write still commented out?
+
+Yes, I'll start bisecting that range
+
+[2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gmai=
+l.com/
+
+Thanks, Matthew
+
+On Monday, December 14th, 2026 at 3:09 PM, Sasha Levin <sashal@kernel.org> =
+wrote:
+
+> > I can confirm that linux-image-6.12.95+deb13-amd64 works just fine,
+> > while linux-image-6.12.96+deb13-amd64 through at least
+> > linux-image-6.12.121+deb13-amd64 fail to boot.
+> [...]
+> > The issue starts with this patch: e9e726107170
+>
+> Thanks for bisecting this. The same change is in mainline as 72780f796468
+> ("PCI: Always lift 2.5GT/s restriction in PCIe failed link retraining"), =
+and
+> v7.4-rc7 still has it. It is already tracked upstream as a regression on =
+a
+> similar Intel PCH root port [1], and there is a proposed fix that restore=
+s the
+> device allowlist [2], which has no maintainer reply yet. I'd rather take =
+the
+> upstream fix on every stable tree than revert in 6.12 alone.
+>
+> Could you check that v7.4-rc7 hangs the same way on these machines, and w=
+hether
+> [2] fixes it?
+>
+> > I tested v6.12.121 with the same `pcie_capability_write_word()` call
+> > commented out, however it fails to boot.
+>
+> That points at a second change between 6.12.96 and 6.12.121. Could you bi=
+sect
+> that range with the write still commented out?
+>
+> Adding linux-pci and Bjorn.
+>
+> [1] https://lore.kernel.org/all/CALJR0nehJ5+d7MrPk8rxkNmee_1L5FFsvuF+-swK=
+1nyJ7oJJ8A@mail.gmail.com/
+> [2] https://lore.kernel.org/all/179543878283.1348.10115969159184460350@gm=
+ail.com/
+>
+> --
+> Thanks,
+> Sasha
+>
