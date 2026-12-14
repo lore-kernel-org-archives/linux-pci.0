@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239279;
-	b=OlM8tsdJm5LGBR4U2LqnUBcWfKHYaWuem+1UsabWfsV8NF9eaYQD1GficgvlphtMSCnn
-	 FQ7FeXNs9uGV5ISFP7RDH5is6NEO34WSl5O3SXvtFrYoNcUM4KixbzZtAl70F52i7w3uz
-	 Orvd1iIRHyEal4jHhThgvltSQp5D0weGJKsoolJj9sGxCbRr10XXEa/Qu1udiPkIn96oq
-	 D68VpuZgzbKM2juvomHVkZmP4Zpw5VHFeV4HOYtg1lSpFIkph1hEonxnNlallLbL9eE8m
-	 YAH+lBnWamR76qEwi31+HRse8jRjRxQF9U4TecpaCrLJv+r05IWg1Cdnm7GU88KcqnA==
+	t=1797239280;
+	b=AiREdgcRC0ldoSO506gSlYlc839ur2VqgIS+rjFoYg7JsxrXtt9NokxpaxC+/o6RbqYu
+	 nhkSV7cmjcIXod+EJr3AYwhX9hVAMDhPZe9Q0zTjq7xKpD70a9fbYtnxcp0pMnazQk8V7
+	 LnSIk28t0MB6sIPTuz0n1wcBkWkQ1YnJobBeL5DsVGi6+7ZkAc3gO6Yp8EQyiF7sZb15g
+	 WAHN++socNQUUeteENwM6dHCaBDYGY7KZnIqT07rQ84Fxr5c6zaQlUkoTpXVZ3250/1TU
+	 CVlI6Z7fmoEQsu+3v3MzrQYQHNJrgEfE5jAoMPKUMPiWgJnMnqkDa0RUid2HKDQmzgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bz4fj0LCSSbzOBk+yHkBu2T4VE8DjweYT2jjvXcDb5s=;
-	b=5poUzIwrKr5soM2nFKRRODyTQ/neato4bL+nmcORtrjsW1ZTcvbZnwRMpA279B30aXGL
-	 r/4DJVuIBbKRCB8odn3F2Z7rphPAr8+bvhiLU/PPYuq+MPyeqEeFQgroVdRUYOFv0NTqo
-	 M8ZjNInxWTtZ76Yu6cTyyoi+wMgTF324ObRnbLYYHZsj2QP4kealNpoAEPb+APmBc+Oev
-	 NoFtB8iggdY6eyOuHIDnT+ncb4FS1fuEz/UAGu//ZUz1Q+uygltbyafWjL0vYM82kC+9G
-	 w64hnmMnjHwRtaz35p4pQkHEApnJgEnBg+lcn2aRcgbH63mUJ6gyTLea/QzOGsSxbGA==
+	bh=uNXzcbXU4pBHVSh4SX+6Lb3FBfaZpMFxPtPYh3L/qvA=;
+	b=Rvl2zDdLDxhMO/CNI/QaqTjKJNtkBoFpv60Yt6TDwv7XXQ9hgEQ71wbiTFjIG6l/ViCJ
+	 2TGaaeKnoGcNjEeYXguZCBobEZh7Numc2zC2gRCC6AkShP+ZPd3z3NwxR7R55YK9di475
+	 rUW9x+urC9QmQRNmsVFnAy1AoLpLwFCYxa74UTughhntjVykNfkKgFMOdaRjjWk9XKQrI
+	 Ea1dRHK/jEmb9ictsy7wKNw0ffl1DUfREd4ty5QG87fZp1ulxJF8ypG3BJsBh06S41pqv
+	 2tzVU8qKxB/3E67REIpD2KUaUpmwdH4wB30OeCbMghlb4/MJbMsZEAeKGXyEPBbEMZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJYhU125;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EeaTdu/b";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8BE606F0C9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE88B606F0E9;
 	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJYhU125
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96B61F01822;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeaTdu/b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66131F01579;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239279;
-	bh=Bz4fj0LCSSbzOBk+yHkBu2T4VE8DjweYT2jjvXcDb5s=;
+	bh=uNXzcbXU4pBHVSh4SX+6Lb3FBfaZpMFxPtPYh3L/qvA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PJYhU125V56a0/tShzrA+MNmcPxaevqo6/5FfLH1+sU7ur1BCQjj0n7FHn6zh141o
-	 fr8d8DxBVtJw3r8UEDzAkXheA87Roypfq3eKFnt/yKJ6oCkunxEv9ZSjd/undMoKN2
-	 l9gx5debE+tVDtFiu9oRbMhkS6drKrepnHnrtD7fL1r5aAD53erNUkBr5Hx/IPR5VB
-	 2D5WvLcDewgoVQJ52pfDsGnsADM4zfq4QcnJNGo20SUZyl0OjdvHtoc3/s6yw2miZj
-	 cPVWMZ77ul0coeGxdhWOQVOg2WTBGXg36A38olCHp5An2wM0bnrjKiHySv3D12+Yh7
-	 J91U3wWKkTS0g==
+	b=EeaTdu/bI3ZrmLB+kB2JiVxIrCG5jvf/EJ904MlC4v86q9wSUMe785H2f0WO+kTM2
+	 oj1rPYSTq3UoeCxILcm362AjPDUtO6qvKS9gfBCChuEjjRBezUlkdiisDG3PS1EMQT
+	 XAAvxROYgaWkuQT8zIY+vHfyGYjedeDR2zBUvW4Y4H33p0NL0h5xQOpYg7RaIdv9x4
+	 jW5+gWELX4pQ+A9eTAVoc8y5XvvDNSbvEJ8Ah5pusNOhDE9+UJG3XUYRYoHzNFejtt
+	 WMmbKxBHFnUys3mmiblHLoUQ3P0tcX3oUkRm7ie2cBN60W6tFU8QDlbtNaXfkxfah6
+	 jrd+L9HFD9Ptg==
 Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, robh@kernel.org, kishon@kernel.org, 
-	linux-kernel@vger.kernel.org, adouglas@cadence.com, kees+treewide@kernel.org, 
-	lpieralisi@kernel.org, linux-pci@vger.kernel.org, bhelgaas@google.com, a-garg7@ti.com, 
-	mani@kernel.org, 18255117159@163.com, kwilczynski@kernel.org
-Subject: Re: [PATCH] PCI: cadence: Allocate ep->epf before publishing the EPC
- device
-Message-ID: <20261214-laughing-pegasus-of-holiness-d3bd2f@quoll>
+Cc: adouglas@cadence.com, bhelgaas@google.com, 18255117159@163.com, 
+	a-garg7@ti.com, linux-pci@vger.kernel.org, kwilczynski@kernel.org, 
+	mani@kernel.org, linux-kernel@vger.kernel.org, kishon@kernel.org, robh@kernel.org, 
+	stable@vger.kernel.org, kees+treewide@kernel.org, lpieralisi@kernel.org
+Subject: Re: [PATCH v2] PCI: cadence: Allocate ep->epf before publishing the
+ EPC device
+Message-ID: <20261214-straight-affable-lemming-dbb5be@quoll>
 References: <20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b139-v2-v2-1-e2a51222052c@stu.pku.edu.cn>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,10 +62,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212-b139-v2-v2-1-e2a51222052c@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:42:09 +0800, Yuanfu Xie wrote:
+On Sat, 12 Dec 2026 21:53:40 +0800, Yuanfu Xie wrote:
 > cdns_pcie_ep_setup() publishes the EPC device, together with its
 > configfs group, to userspace in devm_pci_epc_create(), and only then
 > reads "max-functions" and allocates ep->epf, the array that the
@@ -98,35 +99,40 @@ On Sat, 12 Dec 2026 15:42:09 +0800, Yuanfu Xie wrote:
 >     RIP: 0010:cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
 > 
 > Move the "max-functions" read and the ep->epf allocation ahead of
-> devm_pci_epc_create() and assign epc->max_functions right after the
-> EPC is created. The allocation depends only on the device node and
-> the element size, and the new -ENOMEM exit happens before any device
-> is added, so devm cleanup is unchanged.
+> devm_pci_epc_create(), and store epc->max_functions together with
+> epc_set_drvdata() under epc->lock. Every epc_ops callback runs under
+> that lock, so a concurrent pci_epc_set_bar() that passes the
+> lockless func_no check in pci_epc_function_is_valid() either blocks
+> until both stores are visible or acquires the lock after them, and
+> never calls into cdns_pcie_ep_set_bar() ahead of epc_set_drvdata().
+> The allocation depends only on the device node and the element size,
+> and the new -ENOMEM exit happens before any device is added, so devm
+> cleanup is unchanged.
 > 
 > Fixes: 3ef5d16f50f8 ("PCI: cadence: Add MSI-X support to Endpoint driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Changes in v2:
+> - Do the epc_set_drvdata() and max_functions stores under epc->lock, so a
+>   pci_epc_set_bar() that passes the lockless function check either blocks
+>   until setup completes or fails validation with -EINVAL.
+> - Add the linux/mutex.h include, now used directly.
 > 
-> Tested on the shared 7.3 forensic kernel (c03c1a14507d, x86_64 QEMU,
-> KASAN + LOCKDEP) with the equivalent 7.3-baseline form of this change
-> (devm_kcalloc). The race window was widened, not hit naturally: a
-> kprobe pre-handler module busy-waits for 3000 ms at the entry of the
-> devm_kmalloc() call that allocates ep->epf inside cdns_pcie_ep_setup()
-> (filtered to calls made from that function). The probe side ran
-> against a stub device: a virtual platform device with named "reg"/
-> "mem" memory resources, passed to the unmodified cdns_pcie_ep_setup()
-> by a harness module, with stub modules supplying the PCI endpoint
-> core symbols this kernel does not build. With the unmodified driver,
-> a trigger module calling pci_epc_set_bar(fn=0, BAR_0, 4K) against the
-> published EPC hit the null-ptr-deref shown above in 3/3 runs; with
-> the fix applied to the driver source and the same modules rebuilt,
-> the same trigger completed set_bar successfully in 2/2 runs with zero
-> BUG/Oops/WARNING lines. On torvalds/master b83b037f934e this ported
-> patch was applied and passes scripts/checkpatch.pl --strict; it was
-> not built there.
->  drivers/pci/controller/cadence/pcie-cadence-ep.c | 16 +++++++++-------
->  1 file changed, 9 insertions(+), 7 deletions(-)
+> Link to v1: https://lore.kernel.org/r/20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn
+> 
+> Testing: v1 was tested on the shared 7.3 forensic kernel (7.3 tree,
+> x86_64 QEMU, KASAN + LOCKDEP) with the 7.3-baseline form of the change,
+> using a 3000 ms kprobe delay at the ep->epf allocation: with the
+> unmodified driver a trigger calling pci_epc_set_bar(fn=0, BAR_0, 4K) on
+> the published EPC hit the null-ptr-deref in 3/3 runs; with the fix the
+> same trigger completed set_bar successfully in 2/2 runs with no
+> BUG/Oops/WARNING. v2 compile-tested with default and W=1; v2 runtime negative control was not rerun.
+> 
+> A reproducer is available privately on request.
+> ---
+>  drivers/pci/controller/cadence/pcie-cadence-ep.c | 19 ++++++++++++-------
+>  1 file changed, 12 insertions(+), 7 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
