@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277025;
-	b=d97YxydDZM5bSm4N8xQJQaNY8j+dY6Lg+OcKbcs2luI8VY7Wd1dAcsT6pw+MMoHDbV4h
-	 49VAQ7kc07JInlyc+xwbNWswlznTXhWroK956MtZnVRqBYOo4R/GOu1dhADN5/TSqbwF9
-	 cJLy399L9E3JIvSqoF/DucL9VKym2kdQAKgyCzU8bs7BazCXEH02T0UflZfzP2FsenZjm
-	 wvKxtBYJS9gKYggAmtXgys3C9CYtj9d/VJNxxG7ksdQpU8HZoajaOdUaor167OUhgfEwu
-	 C9r+N4c2o6N3lz873KHa7TacbA12G0sj4S0LA9kF467d2Yqr0Ewvltw796DK1VGKVGw==
+	t=1797277110;
+	b=eXdPfpFrYBhf0rUReLv2wVdvyQtSkfM9jZULeJscDN9rbGGxTfwIalUx6wmvZApEpz9t
+	 c/05JiSlUhS/Sn/FRvThu146iFCSgY4D/EtX3MqAk5rM7zk5D0bQQGx4dDrmuAx5OwChP
+	 T7UqqnleeibC/hCjGGe8Lp1lL/RmJwhELu/B4G/FJG1ank4SGLLtoYH3FJ8hYwh59qnAN
+	 yVW0g1CISKLqTweBhVbHAHsfxeU0UyveASdq9ORnbH/KpfQTc8CCGNX9l7LknnU8A+j5p
+	 qQcUWwdf/ocmUdW9TbLOI3cQFFOO5t0wddSAtYhA+ptLTXVyirIJSAW3F0oYuCvlhAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277025;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GGzSo+gLiA1kRR5WB9bRhCgg80SkJR5deMImbtugMf8=;
-	b=rjv5xU2WZ+fWychJeSEkeFq/ffysQephqr3amZA58IRs5ZvJ0uYrfI8r4BAQHxcOLqH4
-	 r+4eHjojwQMZrJe8/+Dma4AzII00x6K0cqUc6iFFKsZEVsY7TYDFWa47RjzWc4MIPpjaW
-	 4uM/SQ46VdMPHQFElYOwE9xr38nlw33n2FcZe5xpLIM1CfzDJLKSa23BHFxvK4MW32CH1
-	 0CiMjeXsHGi/JRPGQKQ/tnA0Lx02yz9i8pKZOSUlGyTvhFxgV65KJgMvCx77t1SJ72Qjl
-	 BXL5BUHYgH6IAWQ/hXueE2e73Sen5Egb1RWxCqSNTpSgufey2QCwrU5RaOljnM5tNtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277110;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IwMnOqjIzSza5hg4tPw7aOZkYiLz1BBqFJX+t1gClT8=;
+	b=K5gdycFlU7PnI2+bR4qVEhxx/z9Asr5r0HJkJmIt3r4/HeTEhEIomwaX7n2A0wgXCY88
+	 2dkB/+bHNjtTgYDpqfnt7enJXkm/3yZH/ZjpYWbOCaVYHAF0A+p+b5jINbxXutOQfnt+V
+	 ac3BOz4HE1jbu40E8TEsTf4fz+fVqHjF52Be+FpnrbmLDkQpW/7PUAECtqhquqDCZXkOd
+	 PXQagbWH++zk35NIRzH4vyhV81+lZhYzlf5Zu9WAI9RJZErN82GiuS9dH59vbec3ron7N
+	 arcPbuttbGl15p2VNxed5La5V6MhBSJg4X9pb79SHkvWAqkDvLTJ+IwmyxAc5fRCG2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MrzBWwuS;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oYwYIV/R";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A953E606A33F;
-	Mon, 14 Dec 2026 19:37:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A953E606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2356B606A69B
+	for <linux-pci@vger.kernel.org>; Mon, 14 Dec 2026 19:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MrzBWwuS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797277024; x=1828813024;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=GGzSo+gLiA1kRR5WB9bRhCgg80SkJR5deMImbtugMf8=;
-  b=MrzBWwuSMcwwSCxHTZfNwIKfd3L2bkH4tTCwJSe4EC5uc099I48N2zoI
-   +/w6WLZi98nADHJWW6poifudpmt+PEvFRKaWtpn2kwZpSGlLNczEexasG
-   OzpT7fomz8tBrirqqHlnS3FcKL9oYCo73xc+XM3EU2tVbFrFhcyjR7ZK/
-   OIc7TqSHhPuvDReDa0CCh78lLcJB4bqaldQzknZ4S6u+7gQSHPFzdVG8y
-   Kn7UtX95tG092JLlORNj6+yqgG2lqVo9XEdGbVdQr7rfjLpSHQMdnDZPT
-   7zLlrYpArmBZzfB0VWwjnQ9li/+Y3TRZNEUWb2pUGp/IiQOutwGjxAlbu
-   g==;
-X-CSE-ConnectionGUID: bNQuJfRbTf6UFDDcLWTgVA==
-X-CSE-MsgGUID: Z8K390GtSbGwzrHNF9KECA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6212856"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6212856"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:37:03 -0800
-X-CSE-ConnectionGUID: tdRWP0UES66Duozbk7uXaQ==
-X-CSE-MsgGUID: ELPCXF3QQY6Zy3a6mMiikQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16681252"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:36:54 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: linux-pci@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	Anthony Pighin <anthony.pighin@nokia.com>,
-	Jesse Barnes <jbarnes@virtuousgeek.org>,
-	Yinghai Lu <yinghai@kernel.org>,
-	Alex Chiang <achiang@hp.com>,
-	linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 16/16] PCI: Release only PCI resources when releasing a resource tree
-Date: Mon, 14 Dec 2026 21:32:59 +0200
-Message-ID: <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
-References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYwYIV/R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA45E1F01564;
+	Mon, 14 Dec 2026 19:38:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797277110;
+	bh=IwMnOqjIzSza5hg4tPw7aOZkYiLz1BBqFJX+t1gClT8=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=oYwYIV/RaVsml1zeylYRM3Dhgk+zjc2UX1RObZ5IOE0OQA2+eNNMMFKH2YCTufeZA
+	 c8OX6akRLujIDmCmZ+edgUi8yIu5twYDcWAsHjmU7ObhJ1N8s4upIRjmnUUIPoxR7c
+	 CNVPQv3bCmtyn5a+d4K27lJ02O7i8nUXBLEPGCF0K8CWfF4G2IEBzZfhF2SA6DAOh+
+	 xepBehKYwzfBmM2tGTDJ6lQb+cVHSBRPiby9qC7HSYycOyvk7yFn+mhLh8Vqf3KJAF
+	 wDG2dJXetMwngoG/+YZC3gH1GDr1QtDGFj71MmSACUIpn4EihEI4+b5ry/fDqDyJoP
+	 tbkGDmSFTlL4A==
+Message-ID: <sashiko-outbox-269361@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 10/18] selftests/liveupdate: Add a test driver for
+ PCI Live Update
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Matlack" <dmatlack@google.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261214182938.3188494-11-dmatlack@google.com>
+References: <20261214182938.3188494-1-dmatlack@google.com>
+ <20261214182938.3188494-11-dmatlack@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -104,340 +60,314 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 19:38:28 +0000
 
-pci_bridge_release_resources() and the BAR resize rollback release
-everything underneath a bridge window using release_child_resources().
-Releasing children does not differentiate between PCI resources and
-other resources, such as regions requested by a driver, so resources
-that are in use can be ripped out. Unlike with pci_release_resource(),
-IORESOURCE_UNSET is not set for the released resources, and the resource
-core logs them only as "release child resource %pR", which gives no hint
-of the PCI device they belong to.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] liveupdate: luo_session_release() leaks session when finish
+  fails on close
+- [Medium] selftests/liveupdate: host-kernel KDIR and unconditional
+  TEST_GEN_MODS_DIR
+- [Medium] selftests/liveupdate: lupt_driver allows unbinding preserved
+  PCI devices
+- [Medium] selftests/liveupdate: lupt_preserve() omits device_lock and
+  binding check
+- [Medium] selftests/liveupdate: lupt_can_finish() wedges session on
+  failed retrieve
+- [Medium] selftests/liveupdate: lupt_init() exposes interfaces before
+  PCI register
+- [Low] selftests/liveupdate: lockless pdev->driver read in
+  lupt_get_bound_device()
+--
 
-Add pci_release_resource_tree() that releases a PCI resource and,
-recursively, the resources of the devices on the subordinate bus that
-reside underneath it. The resources of the devices behind a transparent
-bridge may also reside directly in the window above the bridge. Walk the
-PCI hierarchy to find those resources and compare their number with the
-number of children in the resource tree. If anything else resides
-underneath, such as a region requested by a driver or the BARs of
-enabled VFs, fail without releasing anything. Also fail if any of the
-resources is IORESOURCE_PCI_FIXED, as it cannot follow the window should
-the window move. Hold resource_lock across the check and the release so
-that no resource can be requested in between.
+commit 89d7cd0c0c31aec42c151deeacd729f1ba2275c7
+Author: David Matlack <dmatlack@google.com>
 
-Update each released resource with pci_resource_post_release(), which
-also logs the release with the PCI device and the resource name.
+selftests/liveupdate: Add a test driver for PCI Live Update
 
-Move pci_res_setup_lock() to pci.h so that pci_release_resource_tree() can
-assert the lock.
+This commit adds the luo_pci_test_driver kernel module under
+tools/testing/selftests/liveupdate/modules/ along with its userspace
+interface header and build wiring so PCI Live Update selftests can preserve
+and retrieve PCI devices across kexec.
 
-Use pci_release_resource_tree() in pci_bridge_release_resources() and in
-the BAR resize rollback. Return the failure from
-pci_bridge_release_resources() and pci_bus_release_bridge_resources(),
-and do not try to release the windows above a window that could not be
-released, as they cannot be released either. Because nothing remembers
-the earlier failures, the retries in pci_prepare_next_assign_round() may
-log the same pinned window once for each failed resource below it.
+> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/=
+selftests/liveupdate/Makefile
+> index 98982cd236a4a..82e7ea3f9314f 100644
+> --- a/tools/testing/selftests/liveupdate/Makefile
+> +++ b/tools/testing/selftests/liveupdate/Makefile
+> @@ -16,6 +16,8 @@ TEST_GEN_PROGS_EXTENDED +=3D luo_stress_files
+> =20
+>  TEST_FILES +=3D do_kexec.sh
+> =20
+> +TEST_GEN_MODS_DIR :=3D modules
+> +
+>  include ../lib.mk
+>  include lib/libliveupdate.mk
+> =20
+> diff --git a/tools/testing/selftests/liveupdate/modules/Makefile b/tools/=
+testing/selftests/liveupdate/modules/Makefile
+> new file mode 100644
+> index 0000000000000..6efbbd21ecc5d
+> --- /dev/null
+> +++ b/tools/testing/selftests/liveupdate/modules/Makefile
+> @@ -0,0 +1,20 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +#
+> +# Kernel modules used by the Live Update selftests.
+> +
+> +TESTMODS_DIR :=3D $(realpath $(dir $(abspath $(lastword $(MAKEFILE_LIST)=
+))))
+> +KDIR ?=3D /lib/modules/$(shell uname -r)/build
+> +
+> +obj-m +=3D luo_pci_test_driver.o
+> +
+> +# Ensure that KDIR exists, otherwise skip the compilation
+> +modules:
+> +ifneq ("$(wildcard $(KDIR))", "")
+> +	$(Q)$(MAKE) -C $(KDIR) modules M=3D$(TESTMODS_DIR)
+> +endif
 
-The BAR resize rollback has to release fixed resources too, so that the
-windows containing them can be restored. A fixed resource keeps its
-range when released and is claimed again at the same place. The saved
-resources were either released before the BAR resize or not assigned at
-all. A window may still fail to be released in the rollback because
-pdev_assign_fixed_resources() can request a fixed resource from behind a
-bridge directly in it. Skip restoring such a window.
+[Severity: Medium]
+Will this break building the liveupdate selftest on hosts whose running
+kernel predates PCI Live Update or during out-of-tree O=3D builds?
 
-Fixes: 5009b46025ac ("PCI: add pci_bridge_release_resources and pci_bus_release_bridge_resources")
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pighin@nokia.com/
-Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
----
- drivers/pci/pci.h       |   7 +++
- drivers/pci/setup-bus.c |  54 +++++++++++--------
- drivers/pci/setup-res.c | 113 ++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 152 insertions(+), 22 deletions(-)
+TEST_GEN_MODS_DIR is set unconditionally, and modules/Makefile defaults KDIR
+to /lib/modules/$(uname -r)/build while ignoring O=3D passed by
+tools/testing/selftests/Makefile.  During standard make kselftest-all or
+out-of-tree O=3D builds, kbuild either compiles against the host kernel hea=
+ders
+(which lack linux/liveupdate.h and linux/pci_liveupdate.h) or mixes host
+sources with the target O=3D directory, and also fails when kernel modules =
+have
+not been built yet.
 
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 0ea55c069c11..bd832dcdbe68 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -376,6 +376,11 @@ bool pci_hp_spurious_link_change(struct pci_dev *pdev);
- extern struct rw_semaphore pci_bus_sem;
- extern struct mutex pci_slot_mutex;
- 
-+static inline struct mutex *pci_res_setup_lock(const struct pci_bus *bus)
-+{
-+	return &pci_find_host_bridge(bus)->res_setup_lock;
-+}
-+
- extern raw_spinlock_t pci_lock;
- 
- extern unsigned int pci_pm_d3hot_delay;
-@@ -607,6 +612,8 @@ struct resource *pbus_select_window(struct pci_bus *bus,
- 				    const struct resource *res);
- void pci_reassigndev_resource_alignment(struct pci_dev *dev);
- void pci_disable_bridge_window(struct pci_dev *dev);
-+int pci_release_resource_tree(struct pci_dev *dev, int resno,
-+			      bool release_fixed);
- struct pci_bus *pci_bus_get(struct pci_bus *bus);
- void pci_bus_put(struct pci_bus *bus);
- 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index c8f5c06d38b2..7a832d52b710 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -42,11 +42,6 @@
- unsigned int pci_flags;
- EXPORT_SYMBOL_GPL(pci_flags);
- 
--static struct mutex *pci_res_setup_lock(const struct pci_bus *bus)
--{
--	return &pci_find_host_bridge(bus)->res_setup_lock;
--}
--
- struct pci_dev_resource {
- 	struct list_head list;
- 	struct resource *res;
-@@ -1677,25 +1672,24 @@ static void __pci_bridge_assign_resources(struct pci_dev *bridge,
- 		pci_dev_res_free_list(add_list);
- }
- 
--static void pci_bridge_release_resources(struct pci_bus *bus,
--					 struct resource *b_win)
-+static int pci_bridge_release_resources(struct pci_bus *bus,
-+					struct resource *b_win)
- {
- 	struct pci_dev *dev = bus->self;
- 	int idx, ret;
- 
- 	if (!resource_assigned(b_win))
--		return;
-+		return 0;
- 
- 	idx = pci_resource_num(dev, b_win);
- 
--	/* If there are children, release them all */
--	release_child_resources(b_win);
--
--	ret = pci_release_resource(dev, idx);
-+	ret = pci_release_resource_tree(dev, idx, false);
- 	if (ret)
--		return;
-+		return ret;
- 
- 	pci_setup_one_bridge_window(dev, idx);
-+
-+	return 0;
- }
- 
- enum release_type {
-@@ -1707,12 +1701,13 @@ enum release_type {
-  * Try to release PCI bridge resources from leaf bridge, so we can allocate
-  * a larger window later.
-  */
--static void pci_bus_release_bridge_resources(struct pci_bus *bus,
--					     struct resource *b_win,
--					     enum release_type rel_type)
-+static int pci_bus_release_bridge_resources(struct pci_bus *bus,
-+					    struct resource *b_win,
-+					    enum release_type rel_type)
- {
- 	struct pci_dev *dev;
- 	bool is_leaf_bridge = true;
-+	int ret = 0;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
- 		struct pci_bus *b = dev->subordinate;
-@@ -1733,18 +1728,25 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
- 			if (res->parent != b_win)
- 				continue;
- 
--			pci_bus_release_bridge_resources(b, res, rel_type);
-+			if (pci_bus_release_bridge_resources(b, res, rel_type))
-+				ret = -EBUSY;
- 		}
- 	}
- 
-+	/* A window above an unreleased window cannot be released either */
-+	if (ret)
-+		return ret;
-+
- 	if (pci_is_root_bus(bus))
--		return;
-+		return 0;
- 
- 	if (bus->self->hdr_type != PCI_HEADER_TYPE_BRIDGE)
--		return;
-+		return 0;
- 
- 	if ((rel_type == whole_subtree) || is_leaf_bridge)
--		pci_bridge_release_resources(bus, b_win);
-+		return pci_bridge_release_resources(bus, b_win);
-+
-+	return 0;
- }
- 
- static void pci_bus_dump_res(struct pci_bus *bus)
-@@ -2522,8 +2524,8 @@ static int __pci_do_resource_release_and_resize(struct pci_dev *pdev,
- 		if (!resource_assigned(res))
- 			continue;
- 
--		release_child_resources(res);
--		pci_release_resource(dev, i);
-+		/* Fixed resources too, so their windows can be restored */
-+		pci_release_resource_tree(dev, i, true);
- 	}
- 
- 	/* Restore parents before their children */
-@@ -2533,6 +2535,14 @@ static int __pci_do_resource_release_and_resize(struct pci_dev *pdev,
- 
- 		i = pci_resource_num(dev, res);
- 
-+		/*
-+		 * pdev_assign_fixed_resources() may have requested a fixed
-+		 * resource from further below directly in this window, so the
-+		 * window stays in place.
-+		 */
-+		if (resource_assigned(res))
-+			continue;
-+
- 		pci_dev_res_restore(dev_res);
- 
- 		if (pci_claim_resource(dev, i)) {
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index effddf7ca252..b9677a3cdbf9 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -18,6 +18,7 @@
- #include <linux/pci.h>
- #include <linux/errno.h>
- #include <linux/ioport.h>
-+#include <linux/lockdep.h>
- #include <linux/cache.h>
- #include <linux/slab.h>
- #include "pci.h"
-@@ -523,6 +524,118 @@ int pci_release_resource(struct pci_dev *dev, int resno)
- }
- EXPORT_SYMBOL(pci_release_resource);
- 
-+/*
-+ * Check whether @res of @dev can be released together with everything
-+ * underneath it. Directly underneath @res, only resources of the devices
-+ * on the subordinate bus of @dev, or behind transparent bridges on it, are
-+ * allowed, and the same applies to each of them in turn. Anything else,
-+ * such as a region requested by a driver or the BARs of enabled VFs, pins
-+ * @res in place. So does an IORESOURCE_PCI_FIXED resource anywhere in the
-+ * tree, unless @release_fixed is set.
-+ */
-+static bool pci_can_release_resource_tree(struct pci_dev *dev,
-+					  struct resource *res,
-+					  bool release_fixed)
-+{
-+	unsigned int children = 0, pci_children = 0;
-+	struct pci_bus *bus = dev->subordinate;
-+	struct pci_dev *child;
-+	int resno = pci_resource_num(dev, res);
-+	const char *res_name = pci_resource_name(dev, resno);
-+	struct resource *r;
-+
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	if (!release_fixed && (res->flags & IORESOURCE_PCI_FIXED)) {
-+		pci_info(dev, "%s %pR: can't release; fixed resource\n",
-+			 res_name, res);
-+		return false;
-+	}
-+
-+	resource_tree_for_each(res, r, true)
-+		children++;
-+
-+	if (!children)
-+		return true;
-+
-+	if (bus) {
-+		pci_bus_for_each_window_resource(bus, res, child, r) {
-+			pci_children++;
-+			if (!pci_can_release_resource_tree(child, r,
-+							   release_fixed))
-+				return false;
-+		}
-+	}
-+
-+	if (children != pci_children) {
-+		pci_info(dev, "%s %pR: can't release; contains resources in use\n",
-+			 res_name, res);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static void __pci_release_resource_tree(struct pci_dev *dev,
-+					struct resource *res)
-+{
-+	int resno = pci_resource_num(dev, res);
-+	struct pci_bus *bus = dev->subordinate;
-+	struct pci_dev *child;
-+	struct resource *r;
-+
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	if (bus) {
-+		pci_bus_for_each_window_resource(bus, res, child, r)
-+			__pci_release_resource_tree(child, r);
-+	}
-+
-+	if (release_resource_locked(res)) {
-+		const char *res_name = pci_resource_name(dev, resno);
-+
-+		pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-+		return;
-+	}
-+
-+	pci_resource_post_release(dev, resno);
-+}
-+
-+/**
-+ * pci_release_resource_tree - Release a PCI resource and its PCI descendants
-+ * @dev: PCI device
-+ * @resno: Resource number
-+ * @release_fixed: Also release IORESOURCE_PCI_FIXED resources
-+ *
-+ * Release @resno of @dev and, recursively, the resources of the devices
-+ * on the subordinate bus underneath it, including those behind transparent
-+ * bridges. If anything else resides underneath, nothing is released.
-+ *
-+ * Context: The caller must hold the host bridge's res_setup_lock and
-+ * pci_bus_sem. Takes resource_lock for writing.
-+ *
-+ * Return: 0 on success, or -EBUSY if @resno could not be released.
-+ */
-+int pci_release_resource_tree(struct pci_dev *dev, int resno,
-+			      bool release_fixed)
-+{
-+	struct resource *res = pci_resource_n(dev, resno);
-+
-+	lockdep_assert_held(pci_res_setup_lock(dev->bus));
-+
-+	guard(write_lock)(&resource_lock);
-+
-+	if (!resource_assigned(res))
-+		return 0;
-+
-+	if (!pci_can_release_resource_tree(dev, res, release_fixed))
-+		return -EBUSY;
-+
-+	__pci_release_resource_tree(dev, res);
-+
-+	return 0;
-+}
-+
- int pci_enable_resources(struct pci_dev *dev, int mask)
- {
- 	u16 cmd, old_cmd;
--- 
-2.47.3
+Deriving KDIR from O or the kernel source tree and gating TEST_GEN_MODS_DIR
+on $(wildcard $(KDIR)/Module.symvers), as tools/testing/selftests/mm/Makefi=
+le
+does, avoids both problems.
 
+> diff --git a/tools/testing/selftests/liveupdate/modules/luo_pci_test_driv=
+er.c b/tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
+> new file mode 100644
+> index 0000000000000..6a7f578535980
+> --- /dev/null
+> +++ b/tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
+
+[ ... ]
+
+> +/* Returns a reference to a device bound to this driver, or NULL. */
+> +static struct pci_dev *lupt_get_bound_device(u32 domain, u16 bdf)
+> +{
+> +	struct pci_dev *pdev;
+> +
+> +	pdev =3D pci_get_domain_bus_and_slot(domain, PCI_BUS_NUM(bdf),
+> +					   bdf & 0xff);
+> +	if (!pdev)
+> +		return NULL;
+> +
+> +	if (READ_ONCE(pdev->driver) !=3D &lupt_driver) {
+> +		pci_dev_put(pdev);
+> +		return NULL;
+> +	}
+> +
+> +	return pdev;
+> +}
+
+[Severity: Low]
+Can reading pdev->driver without device_lock(&pdev->dev) here race with
+local_pci_probe() and pci_device_remove()?
+
+local_pci_probe() writes pci_dev->driver with a plain store before calling
+lupt_probe() (and clears it on failure), so this causes a KCSAN data race
+and lets lupt_retrieve() or lupt_ctl_ioctl() observe the device as bound
+while probe is still running or about to fail:
+
+CPU0 (bind)                      CPU1 (retrieve + finish)
+local_pci_probe()
+  device_lock(&pdev->dev)
+  pci_dev->driver =3D &lupt_driver
+  lupt_probe()
+    devm_kzalloc() ...
+                                 lupt_retrieve()
+                                   lupt_get_bound_device()
+                                     READ_ONCE(pdev->driver)
+                                 lupt_finish()
+                                   pci_liveupdate_finish(pdev)
+    pci_liveupdate_is_incoming()   <-- incoming already cleared
+
+In that interleaving, lupt_probe() records incoming_at_probe as false for an
+incoming-preserved device.  Taking device_lock(&pdev->dev) around the
+pdev->driver check, as lupt_device_ioctl() does, serializes cleanly with
+probe and remove.
+
+[ ... ]
+
+> +static int lupt_preserve(struct liveupdate_file_op_args *args)
+> +{
+> +	struct pci_dev *pdev =3D args->file->private_data;
+> +	int ret;
+> +
+> +	ret =3D pci_liveupdate_preserve(pdev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	args->serialized_data =3D (u64)pci_domain_nr(pdev->bus) << 16 |
+> +				pci_dev_id(pdev);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can lupt_preserve() preserve a PCI device after it has been unbound from
+lupt_driver, bound to another driver, or removed?
+
+lupt_ctl_ioctl() checks pdev->driver only when creating the device fd, and
+lupt_preserve() calls pci_liveupdate_preserve(pdev) without taking
+device_lock(&pdev->dev) or verifying that pdev is still bound to lupt_driver
+and present.  Because pci_liveupdate_preserve() does not validate driver
+binding or presence, preserving through a stale fd can preserve another
+driver's device or a removed device, triggering pci_WARN() in
+pci_liveupdate_cleanup_device() and panic() in
+pci_check_all_devices_released().
+
+[ ... ]
+
+> +static bool lupt_can_finish(struct liveupdate_file_op_args *args)
+> +{
+> +	return args->retrieve_status > 0;
+> +}
+
+[Severity: Medium]
+Does returning false from lupt_can_finish() expose a session leak in
+luo_session_release() when an incoming session fd is closed?
+
+This is the first in-tree liveupdate_file_ops.can_finish callback that can
+return false.  When userspace retrieves an incoming session and closes the
+fd before all files have been retrieved, __fput() ignores the -EBUSY
+returned by luo_session_release(), leaving session->retrieved set to true:
+
+kernel/liveupdate/luo_session.c:luo_session_release() {
+    ...
+	if (session->retrieved) {
+		int err =3D luo_session_finish_one(session);
+
+		if (err) {
+			pr_warn("Unable to finish session [%s] on release\n",
+				session->name);
+			return err;
+		}
+		sh =3D &luo_session_global.incoming;
+	}
+    ...
+}
+
+Because nothing clears session->retrieved, luo_session_retrieve() rejects
+any later retrieval with -EINVAL, permanently leaking the luo_session, its
+luo_file list, the module reference taken in luo_file_deserialize_one(), and
+the incoming PCI FLB state.
+
+> +static void lupt_finish(struct liveupdate_file_op_args *args)
+> +{
+> +	pci_liveupdate_finish(args->file->private_data);
+> +}
+
+[Severity: Medium]
+Can a single failed lupt_retrieve() permanently wedge the incoming session
+so it can never finish?
+
+If lupt_retrieve() returns -ENODEV because the PCI device is not yet bound,
+luo_retrieve_file() latches luo_file->retrieve_status to that error and
+returns the cached error on all later calls without retrying lupt_retrieve(=
+).
+Since lupt_can_finish() requires args->retrieve_status > 0,
+LIVEUPDATE_SESSION_FINISH and luo_session_release() then fail with -EBUSY
+permanently, blocking all other files in the session from finishing and
+pinning the module refcount.
+
+Because args->serialized_data already encodes the domain and BDF,
+lupt_finish() could fall back to pci_get_domain_bus_and_slot() when
+args->file is NULL instead of blocking finish in lupt_can_finish().
+
+[ ... ]
+
+> +	ret =3D pcim_enable_device(pdev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	pci_set_master(pdev);
+> +	pci_set_drvdata(pdev, ldev);
+> +
+> +	pci_info(pdev, "Bound to %s device\n",
+> +		 ldev->incoming_at_probe ? "incoming-preserved" :
+> +					   "non-preserved");
+> +	return 0;
+> +}
+> +
+> +static struct pci_driver lupt_driver =3D {
+> +	.name =3D LUO_PCI_TEST_DRIVER,
+> +	.probe =3D lupt_probe,
+> +};
+
+[Severity: Medium]
+Should lupt_driver prevent unbinding from outgoing-preserved and
+incoming-preserved PCI devices?
+
+drivers/pci/liveupdate.c requires drivers not to unbind between
+pci_liveupdate_preserve() and pci_liveupdate_unpreserve(), or between
+probe() and pci_liveupdate_finish() in the incoming kernel.  With no .remove
+callback or unbind protection here, a sysfs unbind, rmmod before incoming
+session deserialization, or device removal runs devres pcim_disable_device()
+and clears PCI_COMMAND_MASTER on preserved hardware; removing a preserved
+device also triggers pci_WARN() in pci_liveupdate_cleanup_device() and
+panic() in pci_check_all_devices_released().
+
+> +static int __init lupt_init(void)
+> +{
+> +	int ret;
+> +
+> +	ret =3D liveupdate_register_file_handler(&lupt_fh);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D pci_liveupdate_register_flb(&lupt_fh);
+> +	if (ret)
+> +		goto err_unregister_fh;
+> +
+> +	ret =3D misc_register(&lupt_miscdev);
+> +	if (ret)
+> +		goto err_unregister_flb;
+> +
+> +	ret =3D pci_register_driver(&lupt_driver);
+> +	if (ret)
+> +		goto err_deregister_misc;
+
+[Severity: Medium]
+Can registering lupt_fh and lupt_miscdev before pci_register_driver() cause
+a module use-after-free if a later registration fails?
+
+While lupt_init() runs in MODULE_STATE_COMING, try_module_get(THIS_MODULE)
+succeeds if another task opens /dev/luo_pci_test_driver or deserializes an
+incoming session referencing lupt_fh.  If a later step in lupt_init() fails,
+do_init_module() frees the module without waiting for the module refcount to
+reach zero:
+
+CPU0 (insmod)                    CPU1 (open /dev/luo_pci_test_driver)
+do_init_module()
+  lupt_init()
+    misc_register(&lupt_miscdev)
+                                 misc_open()
+                                   fops_get(&lupt_ctl_fops)
+                                     try_module_get(THIS_MODULE)
+    pci_register_driver() -> err
+    misc_deregister(...)
+  do_init_module() fail path
+    free_module(mod)
+                                 lupt_ctl_ioctl()  <-- use-after-free
+
+Exposing lupt_fh before pci_register_driver() also lets a concurrent
+lupt_retrieve() fail with -ENODEV and latch a negative retrieve_status.
+Registering lupt_driver first and lupt_miscdev last closes the miscdevice
+use-after-free window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214182938.3188=
+494-1-dmatlack@google.com?part=3D10
