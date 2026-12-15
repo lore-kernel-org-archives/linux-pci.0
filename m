@@ -1,53 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374145;
-	b=4iF6cl4QR3RbbzfYXaLwn7b59aqrFgcS8HlIL2K0hKCEc4JrqE+jKoeE9c7deSS3BJJv
-	 Gh88wHg/rlEQQSYjofCegAJ0RDY0vNONwRp5w/A6gXpUNgPU0POU1werwDmJ/hUTp8l75
-	 gPIC1iyjm4iLkw3sHKFWxyXanKDD3uD9yROicJPJPAgAqVqI6Po1jdttc7v2/pRXkpv0G
-	 ggGv5xLX6oZNGp7GQw+rjCFuk2v/t5b6snaWl3nP9xG8fHwOw6OrHMr7KY1BAUUiveFmH
-	 Itx8VtO17jrxXCmK4hcZv44xnFmw2MCRr7Uu1q4KQeqMKTdwgP4wJkPKeZnx3X6LlOw==
+	t=1797374682;
+	b=z64QXXNkh2dlPMJOpdl3kJCoLdAbXjGc6W1350/mXaLW13PBKuEXYcuYls5HekLBxMCq
+	 4CmpezyVVKvC/iGhcgRWOxVCgHgF6Y67Ho6cr0ChupunIJn6iN49tpuR+mzAq03j0Jfy9
+	 HE3f+VsOTLqcuZzNHL+Jsk1wC6yHkXmrxPk3CM7iC1tgFuGvHvooGub2IIJomtWjrvUNx
+	 W/fgPw2LeRuoFqCVnanjCT16mHbCZx0Jit08jWf1u7EqHOUe6VB1UqZcBhFrrTjfmgZXt
+	 WxKgblbZ3xhoXgOfAaE68dlCIhG/lT6wkUAgKcgLsS5cNw7rx/Q2MS/mJ2AhrCXFcJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374682;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2xK6HAQqY15zHOq8XyS5+T4I7qtfo7fqV5dVjosD8+U=;
-	b=J0m7fw+uQrdLoeClDNEZuk14qEddm3adWAQ8NUYovhERY/YxMRSz+/Gt7wDQlKlrjRa/
-	 5HustNkK0xYR2rhbvKm6wxMjunO6fdKEf6gbIEGXHjQikaV/qQPYKGEJFhLTaoEvu5s0L
-	 eoWqnpBLrdUO65PzN+MEdCLCqeo21lWPqKWOt0o2XNzb9cjg6ZM68+p+rCD9oJCcPRz4L
-	 zTmhI6BIfm45T/EoUFO+nfDysOPCe6zmVzIhJwy62i3hAJ1K4Rnl4ig9Y+rW7pIhLstr2
-	 2UMfgy3Wu3vUM2TUrlD/KrQttkWw+6XDmG19tBbPsmWBuwPUnrIQ7vuTQg40TSE/fpg==
+	bh=hQvs4KcMT5ahs6+YfqGpUzTv816rcdp5NkAYmuFgGH4=;
+	b=0GFXEX/lOF8aOyoOdMaCjrKnQde0K+BUaepS/s3kat/t5Rgmr64p9ce5gE0OZB5Hw9Sw
+	 4sRVnhehdlRJhXtkIJrEy8FDYM9mMTpeBiscjMEcax7zTOflV9V3I2K+dqTQQ+COpErAf
+	 wOTG7v2PvYug/7uUrsxiGEoiSglRTDzuIqtO4hNkPwMfotxFuHdWbddOriHinzN5OWACq
+	 ulgW2aoFaalLeFDWKfU4dYUcDxO82iNfSashp7a9xKPaGuvBgz8S65+JMUpNxwDKOgujE
+	 XZOl9V2oBEQjTIpATpcl+lqHFawC1G+CqSzXKxvJ4Jap8HB7+160tyOPho1aHJuMfZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53gHDVS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9rvrUGd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EE4606A31D;
-	Tue, 15 Dec 2026 22:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAEB606A31D;
+	Tue, 15 Dec 2026 22:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53gHDVS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7431F00936;
-	Tue, 15 Dec 2026 22:35:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9rvrUGd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD4C1F00936;
+	Tue, 15 Dec 2026 22:44:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374145;
-	bh=2xK6HAQqY15zHOq8XyS5+T4I7qtfo7fqV5dVjosD8+U=;
+	s=k20260515; t=1797374681;
+	bh=hQvs4KcMT5ahs6+YfqGpUzTv816rcdp5NkAYmuFgGH4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=S53gHDVSBTx3pir+t5/Q1LkFgTwkaYW/c1w4SP8Ff6AwP5VkKy5GdisA+JdfvUzaA
-	 CU/Rql6z8ojHoT7kmmh859oh9Tfpscs0wU6mXDKE5xaGFOEkVk5j7jm76+o7k4lSRR
-	 qpwVqRI/00T4xKJhaEUmqAlpT8NV0A19g7OcRzB8vLPl5uc5XzAhzy5SZ1WqorZ/Q2
-	 Cd/uxBX5kSpnK/ZsBqufYSEOenYYYahYvUSDtiExcATGhZfpz2AHYHk7j7VCuVgl1w
-	 ACuOL0IMK8bGa1QeUWMXlzjPD5JZEwPtar+Ne/LVmgP2kU7ygnIcamBqWtspdT6Nhd
-	 3M+7WHyLpajJw==
-Date: Tue, 15 Dec 2026 16:35:43 -0600
+	b=R9rvrUGdSGPRVOMNtknYXhgMGW2E24tg6nAjcflKeqeH/t3mrV6owT4Yqv6DnTziT
+	 nkc3RkmagNSDNEkpPk+OKzcEi8jy5hKIBlIvZZkm2BVPl9w+zIVX+YMaK5pQvrNG7c
+	 F8UT5+JCDNbEQFvQhpo+rl2eKYoZCEdOGppk0z6zjuzsLaWJjKUukwGb87WqIQM6n7
+	 POBWi9jByGJ7/yqQCoCzuRQL8EJb3o1R5tSAClbUmz9icN5zca5PpFzCGKVJQnrbtp
+	 2A/2Js3teqyxn3uu6XhVslRLPzlrxBFdf4w7jyMShOxZ7IeR24BBUeZIlcqyuHtpGE
+	 qJay9j/X9gAMA==
+Date: Tue, 15 Dec 2026 16:44:40 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Yifan Zhang <yifan1.zhang@amd.com>
-Cc: bhelgaas@google.com, Alexander.Deucher@amd.com,
-	amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
- switch upstream port
-Message-ID: <20261215223543.GA2618647@bhelgaas>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Maximilian Luz <luzmaximilian@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	x86 Platform Driver <platform-driver-x86@vger.kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Linux PCI <linux-pci@vger.kernel.org>,
+	Mika Westerberg <westeri@kernel.org>
+Subject: Re: [PATCH v1 2/2] PCI: acpiphp/ACPI: scan: Add requisite locking to
+ acpiphp_enable_slot()
+Message-ID: <20261215224440.GA2620561@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,96 +66,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+In-Reply-To: <9719582.CDJkKcVGEf@rafael.j.wysocki>
 
-On Mon, Dec 07, 2026 at 04:28:44PM +0800, Yifan Zhang wrote:
-> The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
-> fast enough when the link above the switch upstream port [1002:1478]
-> exits L1.  The link enters L1 whenever that port is in D3hot and exits
-> it for any traffic, so putting the port into D3hot can hang the system.
+On Tue, Dec 15, 2026 at 03:14:22PM +0100, Rafael J. Wysocki wrote:
+> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 > 
-> Do not put the port into D3 at runtime.  It can still runtime suspend:
-> the PCI core then saves its config space and sets up wakeup as usual,
-> but leaves it in D0. System suspend is not affected due to different
-> power sequence and still uses D3.
+> Even though acpi_bus_scan() is required to be called under
+> acpi_scan_lock, acpiphp_enable_slot() calls it without that
+> lock by mistake.
 > 
-> Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
-> Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-
-Applied to pci/pm for v7.5, thanks!
-
+> Add the requisite locking to acpiphp_enable_slot().  To avoid similar
+> mistakes in the future, also add lockdep assertions regarding
+> acpi_scan_lock to both acpi_bus_scan() and acpi_bus_trim().
+> 
+> Fixes: 3757b94802fb ("ACPI / hotplug: Fix concurrency issues and memory leaks")
+> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 > ---
->  drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 57 insertions(+)
+>  drivers/acpi/scan.c                |    4 ++++
+>  drivers/pci/hotplug/acpiphp_glue.c |   15 ++++++++++++---
+>  2 files changed, 16 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-> index b09f27f7846f..b83f8c077544 100644
-> --- a/drivers/pci/quirks.c
-> +++ b/drivers/pci/quirks.c
-> @@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, quirk_ryzen_xhci_d3hot);
->  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, quirk_ryzen_xhci_d3hot);
->  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, quirk_ryzen_xhci_d3hot);
->  
-> +/*
-> + * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast
-> + * enough when the link above the switch upstream port [1002:1478] exits L1.
-> + * The link enters L1 whenever that port is in D3hot and exits it for any
-> + * traffic, so putting the port into D3hot can hang the system.
-> + *
-> + * Do not put the port into D3 at runtime.  It can still runtime suspend: the
-> + * PCI core then saves its config space and sets up wakeup as usual, but
-> + * leaves it in D0.  System suspend is not affected and still uses D3.
-> + *
-> + * The switch has the same device ID on all Navi cards, so the affected ones
-> + * are identified by the major and minor revision of the port, which are the
-> + * upper and lower nibble of the PCI Revision ID.
-> + */
-> +#define AMD_NAVI_SWUS_REV_MAJOR		GENMASK(7, 4)
-> +#define AMD_NAVI_SWUS_REV_MINOR		GENMASK(3, 0)
-> +
-> +static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev)
-> +{
-> +	u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
-> +	u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
-> +
-> +	/* gfx v12 sw.us revision id 2.4 - 2.5 */
-> +	return major == 2 && minor >= 4 && minor <= 5;
-> +}
-> +
-> +/* Only log that the quirk applies, the suspend fixup below handles the flag */
-> +static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
-> +{
-> +	if (!quirk_amd_gfx12_swus_match(pdev))
-> +		return;
-> +
-> +	pci_info(pdev,
-> +		 "Switch upstream port (rev %lu.%lu), disabling runtime D3\n",
-> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
-> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
-> +}
-> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_no_d3);
-> +
-> +/*
-> + * pci_fixup_suspend runs before the PCI core selects the power state, for
-> + * runtime suspend as well as for system suspend.  Keep the port out of D3
-> + * only for the former.
-> + */
-> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
-> +{
-> +	if (!quirk_amd_gfx12_swus_match(pdev))
-> +		return;
-> +
-> +	if (pm_suspend_in_progress())
-> +		pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
-> +	else
-> +		pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
-> +}
-> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
-> +			  quirk_amd_gfx12_swus_suspend);
-> +
->  #ifdef CONFIG_X86_IO_APIC
->  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+> --- a/drivers/acpi/scan.c
+> +++ b/drivers/acpi/scan.c
+> @@ -2797,6 +2797,8 @@ int acpi_bus_scan(acpi_handle handle)
 >  {
-> -- 
-> 2.53.0
+>  	struct acpi_device *device = NULL;
+>  
+> +	lockdep_assert_held(&acpi_scan_lock);
+
+I'd be happy to apply this patch only via the PCI tree, as long as
+adding the lockdep assertions wouldn't break surface3-wmi if this
+patch gets to mainline before the surface3-wmi patch does.  Let me
+know what you prefer.
+
+If you want to take both via ACPI, that's fine too.  Previous
+acpiphp_glue.c commits have used subject lines like this:
+
+  PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
+
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+
+>  	/* Pass 1: Avoid enumerating devices with missing dependencies. */
+>  
+>  	if (ACPI_SUCCESS(acpi_bus_check_add(handle, true, &device)))
+> @@ -2837,6 +2839,8 @@ void acpi_bus_trim(struct acpi_device *a
+>  {
+>  	uintptr_t flags = 0;
+>  
+> +	lockdep_assert_held(&acpi_scan_lock);
+> +
+>  	acpi_scan_check_and_detach(adev, (void *)flags);
+>  }
+>  EXPORT_SYMBOL_GPL(acpi_bus_trim);
+> --- a/drivers/pci/hotplug/acpiphp_glue.c
+> +++ b/drivers/pci/hotplug/acpiphp_glue.c
+> @@ -982,19 +982,28 @@ void acpiphp_remove_slots(struct pci_bus
+>   */
+>  int acpiphp_enable_slot(struct acpiphp_slot *slot)
+>  {
+> +	int ret = 0;
+> +
+> +	/*
+> +	 * Ensure proper synchronization with ACPI device enumeration and
+> +	 * system suspend-resume.
+> +	 */
+> +	acpi_scan_lock_acquire();
+>  	pci_lock_rescan_remove();
+>  
+>  	if (slot->flags & SLOT_IS_GOING_AWAY) {
+> -		pci_unlock_rescan_remove();
+> -		return -ENODEV;
+> +		ret = -ENODEV;
+> +		goto unlock;
+>  	}
+>  
+>  	/* configure all functions */
+>  	if (!(slot->flags & SLOT_ENABLED))
+>  		enable_slot(slot, false);
+>  
+> +unlock:
+>  	pci_unlock_rescan_remove();
+> -	return 0;
+> +	acpi_scan_lock_release();
+> +	return ret;
+>  }
+>  
+>  /**
+> 
+> 
 > 
