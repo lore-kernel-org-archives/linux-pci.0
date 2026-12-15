@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323504;
-	b=j6gTdRElpGINfV2nsqu5GtDMUCUnFOEu6x6UH7/UebKrQxwIXYWND6wYCL9eWbnlyCqr
-	 Lg6AIwGvNGgAO5rClCoAZYqNdllIh3ArXRp1COP1wjuA9VIV3+/OtxI/0+Qqc7E0KS90l
-	 kbvBFNec+UNOmwFgbay2U4+GHRefaODxok4/fWGNTxIRxitMQVCYxV5AqEnJDcXkh3i6e
-	 UAOhQSO63pkdlsuCR0oRGC59rOKeCJseVFEaXF9ZGrn+DlbzANKwUil6UBIizGVKOcoyc
-	 VoAdB6jzYW7tJx5pOPPWkavhy99dx7eSnlqZOE2t6uY3FTbNZwfQw2uDQigo7lLCpHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323504;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/Mp1draI+RQDwcL65oyrE/eLSGoqX0XsUInAs51c4po=;
-	b=N2jkpURUKIIZvLk3GR7ZDncHpEWzwH1+31QTRz6J/ndvx4FLmbRo+9H2bnFB3Nx5RWUn
-	 015U/HfBoeB6yg8abfYE6y7h6A+73wBOl44HIpwX5AIm1mWj6JMAJmUIxczLdx2Azj7vl
-	 T098YOvzgeX4mlWhgEkfue21D7TzzP/IMoa1MHgGmSfYL5qOBnN+miJ3HL+ewS8fWFYzl
-	 qhZR8gVK7noFW6WvhvA0Dnf0UWbl2+SLqawys1zH49XDPaaFwlJTed4rLN342rhWyAzJe
-	 XHn2b2iJ+KPjKVhD1myMetzMAPPN537/xcbPANAfWGqpnVbkpCoFEaTrbwTaI1JOtHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jo6qhziu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dTY8yDEs;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797323532;
+	b=OoE8ozPKyyW8DSKGOFynsRilItUaXSdxHy9YRU1c7BIqTXxxyd6WFNZ7DCrPKZE0ZsXa
+	 mTBkJtyDRkDacBX7TbW27eJsss99QHY+PsKt/k9vNDtEsomVOCKDEqB3tQdmplFNFXKVS
+	 i7ehdIN/K74CMDpCkTGPwCJ4Qe7/XyvksTbmDGdcTEwp1Yy4PwLInF6mrDA1fzKQfMORp
+	 a0PupdboECeC4WYqO3zjVlAUPQue8v5Wai2DXEogQFA0jBX1YwzqYFCX3Z1KslapaZAF4
+	 t79sJvdW+GuK5avYQgygw2ktQqVSj8UfV+QkjG2Su4lxnXqRRqNYED38BJXVjBSBtnQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323532;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NAPJ5F9GlUP1lX8Q3aqshxtGgB73KuQBMBBv2foXq1A=;
+	b=CgNVFjm52Z6e6eXXy/qDY/jKlE1l7A82A+loANmcbMlL9GwYhUy1ts8ubjq2c0ynDXNI
+	 2MERiWfkq8yfysMJGYkqoDgPkiXXlm0vMBx0WCFewpKhaC/mxFvRwZvvAKeBklE1PZji2
+	 p5o9iN/I9N9gVKA0m0sZTcQQxQrAwqwL6Qlz2ugzlfbYzO01TYztFOhAFCW9ODwKex501
+	 3lVkS0xTIoaCCE257fnOARWQHHgL0LODfo7/M6GwqQTOCX1AMvMovlOH9swDsq3h/kPrA
+	 r4xhWgdSWBW1isvo+TET5yhLrJH/PMUapih8wHQaGONRPPmqQqGcjtExXl7IKDrlIig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCPCEEXF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 022DA606A324;
+	Tue, 15 Dec 2026 08:32:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCPCEEXF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797323531;
+	b=xQnVLJMYdi6/Ex5xPF5EeTGYBcIY2QmYj/s9lroSgxFt5KZXuMQuv9wf/ifu9cEOj91d
+	 9DvbisqbINiLLteYVQqoy1Wb95ENNNrNhD6lDvI6pdVNBeAVgOIxi8vTmpOQOMgm3lelj
+	 eJFLMtwEB3Az5naP0AkEeuuLn93JjSLP1PWTeYuOl0vl1F/E95jVWe5fLU8mhIyygB8gG
+	 gI3pjWv8EJ+QK/g4t+Iv/Inw5+TLYPNd1TESmY+3UC3yBzWymPRjONrwQTRvC2wxnb3UB
+	 qwSUi+hvVnIujDqmBuywWnRCJG/2SnC3/2KEDBbT2Aie8Z4hQNvyPj/sHrotsIOC5Lg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797323531;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NAPJ5F9GlUP1lX8Q3aqshxtGgB73KuQBMBBv2foXq1A=;
+	b=EccCKN5YtJiUr4WPm3vwfiCdvxInLmfe+GL54QiIoi8oJddlI+573P4eJEvExdZ7emS+
+	 aBDCWNarlhUF6djW+ocQ1KMx3O15C+YApz3aC7VbDM+1i+zwX8baF7bwM10wVi4q7LAZ7
+	 aRzS9uKkP4uqKOfwTvB32L3GyRXrIx7QNbqO9Ex6XANqFwc3BeVr8RV/Szo7zFwM06MsQ
+	 aZpwS0DQVq648xIglHv02h5Y/Jjk5T8UrwSAifwDcjC/o9p1GzcB5PWu9sL6a+N/ybyu+
+	 eMS1g7ptEtesWxiRHKFs+uiARBFnYR4VXOLCXOusDNHqt8Wm22LG1HR91umhVrWNb0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790F4606A322
-	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 08:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 790F4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jo6qhziu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dTY8yDEs
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF5XtUq4029505
-	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 08:31:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/Mp1draI+RQDwcL65oyrE/eLSGoqX0XsUInAs51c4po=; b=Jo6qhziu79O50YqS
-	ZE9vfqt5Gaf5zvcrZIez31cnXoeA3mCwOWEwjSsBNcNMQ4NdbmethzcySyHkW1EG
-	P6U3qDnCatTNQuKhFUzVD0DJFHHv2OoMmsjRAEpko/mfvW3XF95UQGK1WD0zLnXB
-	uLL4i9A+U0ao0vpYfDsewKSsTY+xlhjF3UR9mmjAiLq7SY/OZtQ4h0Y9K55boBkn
-	dUBF6nFCcbYa4qUkGHwNgMrZB9Rl8LcC8bLsxlYlOXFnzhDQtRihlxF7MS9v0Ill
-	n8K4cSvTbr13fiuQa/eE9fAASWjOZ3fQm//AmTK8RkqJ2NLVqxMHWwl34j9gKZlF
-	er7vnQ==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh08nqc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 08:31:43 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7d2ca26a454so6948137.3
-        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 00:31:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797323503; x=1797928303; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/Mp1draI+RQDwcL65oyrE/eLSGoqX0XsUInAs51c4po=;
-        b=dTY8yDEsgdC6J6l3mlB8PKGNNhPXNE1LHDeiIDB4nm9Q4FzitFl8q3to2Fe36rIkQ7
-         6GrC6WuVi2XYRuGp0cpLMNMTRzfHwf2DfWD1rs86ziR28Xku1kwfxyC2cMPlW93vVAff
-         1kGdSZNm98jSKkl8jxjVwc4d2TJMp00dQnaEoYjVOalTSAxm96qiuC+KVydO4f2lRsHD
-         98xdAyQxO4HhZPKHGSBFSyVJFvEvrlOftLVhKBxU1BFiclFrAhaSSm7Tc961G8yDg8g7
-         5OBwKdxSvuNctBxDUpBR3wQNbLfVbI+6Zxq6pXEehRchAY8wPj446CTxBoqfz0Eg/OJG
-         FIsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797323503; x=1797928303;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/Mp1draI+RQDwcL65oyrE/eLSGoqX0XsUInAs51c4po=;
-        b=vFchM7MbkEukgHR+9WsEzK/Dbzl4HjsOWpwNcrKXc3BRlWRgibbz707kx1bxA4jKa9
-         cj3LbRNtToMWrJ5NH3xLvdM750xPw3S0HIKjwKb0Flf3oC1SHOZ8KT9WsKP1ZFxsUBJ1
-         m16drH6gOC/NiKJXuQqvwHqudKEcsZbsuEKBPMCaPGLkpdeoECUQkOVuxoCGzNgvrA74
-         K1JUBMrWXYssu925/6cwg6Dq8yszPSfnjSYPVnTKPQHnKHPAPuQ2pDuMyEDLwMSxsFzd
-         LFeX3hJXCAoXhOTW65PRQEl8cnqQOx9AjcDE2xMkMk/G+397UR/8bHUZGBXeNgP6CRGg
-         RDnQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPs5QjCGAl8mpz0UZncaRJf0s6Uq1m4Wg9DPoeXeiX2ofL6A395bxSjpy51BGnxyEhcFWVnQVCTWw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE86sLeJTePq4cMQ+92I7aRtu6Wj48rssEAGxX5i7bvrejnM+CV
-	GIy/eVVAEFcL68G7MFe5vS0EUMidFsFzpSmo8PwWolog3IPj82GF9ItO7WPgzF+my4bw+AHzc82
-	7Oknb8Wljl1q/Oeh0lL/0OBE32eNSEdwMJzcpeRLTqdCRga8jQATxvzVdukETYkc=
-X-Gm-Gg: AZFdTZcV9T8IlGV1ZcZUNCKjp6ZLzmcLXWxde8297hKHBtSUa8OgAvWoZy4gtMg81eQ
-	/MxmDy2d8Qpbhwz+QqhUzhgfeaeB73WRk0uDw/V4X8eZJjllEZgF0cxOAboivJVl98fWXgvq+nz
-	ltWPxaPc+P+fzvi8cIRnJmVkmGVbjEesIqKt6F5p+40iQ4XR0FhcfO4bWlFmg6QYHz/EZR9XC0c
-	0xB+SSF9CVV2Fl3yyFEbBnNgWKMz2lmT3BERLWtPaJnrMBhBftCUZjCU5U9Um/Zl0MX+/F0s6k8
-	1Vd5tnX+9m6wBGhZK6sof3l/H6FawZ5Xx63Sb8Cy9XCOgvJKGvxtBZcNzd+d0ipO7Hmehs7S929
-	e5x23OB2MrZ1QVE5zi9ulIzXVQExQrXCyntTCOcJ3ReW7DZrqHAejrvnrtP57mNNz26vKM9I=
-X-Received: by 2002:a05:6102:6389:20b0:7db:228f:226b with SMTP id ada2fe7eead31-7dbbf0dbc2cmr355802137.1.1797323502701;
-        Tue, 15 Dec 2026 00:31:42 -0800 (PST)
-X-Received: by 2002:a05:6102:6389:20b0:7db:228f:226b with SMTP id ada2fe7eead31-7dbbf0dbc2cmr355777137.1.1797323502220;
-        Tue, 15 Dec 2026 00:31:42 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805f0f282sm457590a12.23.2026.12.15.00.31.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 00:31:40 -0800 (PST)
-Message-ID: <35060222-90ce-4c7b-bf48-5b939bd61ad7@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 09:31:35 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id B13091F0156A;
+	Tue, 15 Dec 2026 08:32:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797323531;
+	bh=NAPJ5F9GlUP1lX8Q3aqshxtGgB73KuQBMBBv2foXq1A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KCPCEEXFRYcr5bh48xjd0pW69+Uyh8CJG1rImbBMrbVSdgrO60txBfRtm42RBTnsl
+	 dpMUlB+djE6fg6HkokA/Q54mLR8GJzzxyHZGWV6yuyZmwzVRnR1YWHnBcwTU11kO0G
+	 y5KwwVsDdElvFhXFTBb8fBzzTDTIfBvKY2RsuPw1wOv/FTboVrtYSmCO6RLG8+rQpV
+	 7dvMJa7LftRa8WIqu7TpFQHrj5c/JUnQU4WyL9dIAgFom5N1sWZKq+hX223argAeId
+	 18GF02bQg+9lkBK3Giz9By3egAGlIEBWcc+aIxFccrS5E8agp9mtjzTq3D7+m3ieVj
+	 vkRM+5A/uZfQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3D89C54033;
+	Tue, 15 Dec 2026 08:32:10 +0000 (UTC)
+From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
+Date: Tue, 15 Dec 2026 14:02:03 +0530
+Subject: [PATCH v3 1/5] Bluetooth: hci_qca: Add auxiliary driver for PCIe
+ M.2 modules
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -115,76 +83,364 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 4/4] arm64: dts: qcom: shikra-iqs: add M.2 Wi-Fi and
- Bluetooth overlay
-To: Linghui Wu <linghui.wu@oss.qualcomm.com>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Manivannan Sadhasivam
- <mani@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>,
-        Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
-        Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>,
-        Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
-        Wei Deng <wei.deng@oss.qualcomm.com>, linux-pci@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261112083355.3884737-1-linghui.wu@oss.qualcomm.com>
- <20261112083355.3884737-5-linghui.wu@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261112083355.3884737-5-linghui.wu@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-pci-m2-bt-rework-v3-1-f4b4640f886c@oss.qualcomm.com>
+References: <20261215-pci-m2-bt-rework-v3-0-f4b4640f886c@oss.qualcomm.com>
+In-Reply-To: <20261215-pci-m2-bt-rework-v3-0-f4b4640f886c@oss.qualcomm.com>
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Song Xue <song.xue_1@nxp.com>, 
+ Alex Zhou <alex.zhou@nxp.com>, Amitkumar Karwar <amitkumar.karwar@nxp.com>, 
+ Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Wei Deng <wei.deng@oss.qualcomm.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Rahul Samana <rahul.samana@oss.qualcomm.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11204;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=GbZx+DGxjLOgNCg4WH1IycoSng+47xra9kOQYx+pQM4=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrIPsFBo4TQV31SQWGUuP3oiSjcxa6T0FldCLQF
+ 2bWXaG4Nt6JATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayD7BQAKCRBVnxHm/pHO
+ 9cAKB/4zPdAS0/8nKgwhJaSwL41IEwqv0vtkeXUWBX51axTIT/liC8GczTOPM1cEyZ2H5MctXs7
+ Me2dzW9gY2GnV2YFmdH1Oxt2CfWgC+LCK38zCPryW2bGw9+MJBP/sIxfmiGQNOS2BNxgP/Niz/6
+ 8hpJyTMfzoQTIH+rCMjOmnKK4vwCP3xvrxvJmXaa4CBgSfGPpmCtMGHDkc/kZvwb57QrUt2bHFE
+ 5BF8b7Rr5XY9SMfEVvb82XbCUziSxKfOs0RSC4RDxpPBb00EpxZEtI+9Q41hSg467byvCZ3/orw
+ W+ZyDIYjdMlHL60d3xj5OlGZUW6S1HUipLSFsj5YlC1YvnzB
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Endpoint-Received: by B4 Relay for
+ manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
+X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reply-To: manivannan.sadhasivam@oss.qualcomm.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX4f5oQuPCy+7p
- 80MSNRh2HTiC2w+epGks2zZc7n56WAvLpQGahx5yTX8FZnNAiFmd7ZYbuHmIqRFjWaC2RePt+Ah
- heU8PakqBvKSdnetgckJVoxS07XlbkhFi8AMRisW9lv5axfzgBdhAti3EoQMB+ST6BY8xsnyMXt
- B5wP0U/7mPsmhzb35oNYP5RilKGYkxXn1M3l+jIVKCsHc7B5C7RxNj/oQK1vDNfj3ZtIy4myZ2q
- 4rc4DZCqN/RcWh2J+V545OHMgMl3yhlVL8PEw92DOV6QVt0ckEu9TlU55Ar4Eg1LTbq6WWb3mg6
- b6f7/y1QAPsolvVi27X08BZjV9H7JjsSQDMpgja+B+BpLVBXBtNMgZw1+qJzh1dH1bra0PC9bJG
- YI1I4X0G75rYHL3O25M8CkyODx0ARAUoCXuQxsUv49imfTYNw4PpYm/ia9rJS6+8P55Br6OxgcC
- q897xpfDeuY3qQXi0Jw==
-X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b20faef cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=m0GooqhY6AUxzO5ot4wA:9 a=QEXdDO2ut3YA:10
- a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfXwEEm8GmECOHl
- E0r8HXxj5GXa5BkPOUg5/cwtSWiKOdQEahzIfHLx113Weevhp1cNKyp2OlGspWOKdbF8JBqQMTw
- 3wmo8pLmPUJ8E3mG91JgCrRyGzbJKbk=
-X-Proofpoint-ORIG-GUID: BoS55Avfh1dviU6bujMuar68LdI9wg-U
-X-Proofpoint-GUID: BoS55Avfh1dviU6bujMuar68LdI9wg-U
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 
-On 11/12/26 9:33 AM, Linghui Wu wrote:
-> Add an overlay for M.2 Key-E Wi-Fi and Bluetooth modules on the
-> Qualcomm Shikra IQS EVK.
-> 
-> The Shikra product design supports either the onboard Apache WCN3988
-> path or the M.2 HSP Cologne path at a time. The overlay describes the
-> board after hardware rework selects the M.2 path. Disable the inherited
-> onboard Wi-Fi and Bluetooth nodes when this overlay is selected.
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-You can keep resending patches all you want, but if you keep
-ignoring comments, they simply won't be merged.
+The QCA2066, WCN6855 and WCN7850 combo modules expose Bluetooth over
+UART. Since these modules are attached over PCIe, these are not described
+in firmware like devicetree. So these modules are discovered at runtime
+over PCIe by the power sequencing driver, which allocates the UART serdev
+and creates an auxiliary device carrying that transport and the power
+sequencing target to power up the Bluetooth function.
 
-https://lore.kernel.org/linux-arm-msm/3v7ya2xot7tjklzw2docgzt3vq2d2lwqxnaiux3ehjqg424rne@ealrgump25o6/
+Add an auxiliary driver that binds to this device. It reuses the serdev
+provided by the producer, brings up the controller through the existing
+UART transport with hci_uart_register_device() and drives power through
+the sequencer obtained with devm_pwrseq_get().
 
-Konrad
+Add a shared header describing the auxiliary device so that the power
+sequencing driver and hci_qca agree on its layout.
+
+Give the auxiliary driver the same PM and coredump callbacks the serdev
+driver carries. The auxiliary bus has no bus level PM ops and never
+consults the .suspend and .resume members of struct auxiliary_driver, so
+.driver.pm is the only way to get a suspend callback. Without it the
+in-band sleep handshake in qca_suspend() would not run for an M.2 module,
+which would leave the controller awake with the IBS timers and work still
+running while the host UART suspends. qca_suspend(), qca_resume() and
+hciqca_coredump() only needed the serdev to find the driver data, so they
+now read it with dev_get_drvdata() and work on either bus. Everything
+after that lookup uses hu->serdev, which is valid in both cases.
+
+qca_dmp_hdr() reported the driver name as hu->serdev->dev.driver->name.
+The producer attaches no OF node and no ACPI companion to the serdev, so
+serdev_device_match() binds no driver to it and dev.driver is NULL on this
+path. Use dev_driver_string(), which reads the pointer once and falls back
+to the bus name when nothing is bound.
+
+Check what the registration helpers return in qca_init() and unwind in
+reverse order, so a failure no longer leaves a registered driver or
+protocol behind.
+
+Tested-by: Wei Deng <wei.deng@oss.qualcomm.com> # QCC2072 over UART
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+---
+ MAINTAINERS                       |   1 +
+ drivers/bluetooth/Kconfig         |   1 +
+ drivers/bluetooth/hci_qca.c       | 142 +++++++++++++++++++++++++++++++++++---
+ include/linux/pwrseq/pcie-m2-bt.h |  38 ++++++++++
+ 4 files changed, 173 insertions(+), 9 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 09713dc4c6a7..d670f691b6da 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22219,6 +22219,7 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/connector/pcie-m2-e-connector.yaml
+ F:	Documentation/devicetree/bindings/connector/pcie-m2-m-connector.yaml
+ F:	drivers/power/sequencing/pwrseq-pcie-m2.c
++F:	include/linux/pwrseq/pcie-m2-bt.h
+ 
+ POWER STATE COORDINATION INTERFACE (PSCI)
+ M:	Mark Rutland <mark.rutland@arm.com>
+diff --git a/drivers/bluetooth/Kconfig b/drivers/bluetooth/Kconfig
+index b18482b5677f..c77f526495e5 100644
+--- a/drivers/bluetooth/Kconfig
++++ b/drivers/bluetooth/Kconfig
+@@ -258,6 +258,7 @@ config BT_HCIUART_QCA
+ 	depends on BT_HCIUART_SERDEV
+ 	select BT_HCIUART_H4
+ 	select BT_QCA
++	select AUXILIARY_BUS
+ 	help
+ 	  The Qualcomm Atheros protocol supports HCI In-Band Sleep feature
+ 	  over serial port interface(H4) between controller and host.
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index f695fe3c70e7..8bcc484b8af9 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -16,6 +16,7 @@
+  */
+ 
+ #include <linux/kernel.h>
++#include <linux/auxiliary_bus.h>
+ #include <linux/clk.h>
+ #include <linux/completion.h>
+ #include <linux/debugfs.h>
+@@ -29,6 +30,7 @@
+ #include <linux/acpi.h>
+ #include <linux/platform_device.h>
+ #include <linux/pwrseq/consumer.h>
++#include <linux/pwrseq/pcie-m2-bt.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/serdev.h>
+ #include <linux/string_choices.h>
+@@ -1030,7 +1032,7 @@ static void qca_dmp_hdr(struct hci_dev *hdev, struct sk_buff *skb)
+ 	skb_put_data(skb, buf, strlen(buf));
+ 
+ 	snprintf(buf, sizeof(buf), "Driver: %s\n",
+-		 hu->serdev ? hu->serdev->dev.driver->name : "hci_ldisc_qca");
++		 hu->serdev ? dev_driver_string(&hu->serdev->dev) : "hci_ldisc_qca");
+ 	skb_put_data(skb, buf, strlen(buf));
+ }
+ 
+@@ -2759,8 +2761,7 @@ static void qca_serdev_shutdown(struct serdev_device *serdev)
+ 
+ static int __maybe_unused qca_suspend(struct device *dev)
+ {
+-	struct serdev_device *serdev = to_serdev_device(dev);
+-	struct qca_serdev *qcadev = serdev_device_get_drvdata(serdev);
++	struct qca_serdev *qcadev = dev_get_drvdata(dev);
+ 	struct hci_uart *hu = &qcadev->serdev_hu;
+ 	struct qca_data *qca = hu->priv;
+ 	unsigned long flags;
+@@ -2873,8 +2874,7 @@ static int __maybe_unused qca_suspend(struct device *dev)
+ 
+ static int __maybe_unused qca_resume(struct device *dev)
+ {
+-	struct serdev_device *serdev = to_serdev_device(dev);
+-	struct qca_serdev *qcadev = serdev_device_get_drvdata(serdev);
++	struct qca_serdev *qcadev = dev_get_drvdata(dev);
+ 	struct hci_uart *hu = &qcadev->serdev_hu;
+ 	struct qca_data *qca = hu->priv;
+ 
+@@ -2919,8 +2919,7 @@ MODULE_DEVICE_TABLE(acpi, qca_bluetooth_acpi_match);
+ #ifdef CONFIG_DEV_COREDUMP
+ static void hciqca_coredump(struct device *dev)
+ {
+-	struct serdev_device *serdev = to_serdev_device(dev);
+-	struct qca_serdev *qcadev = serdev_device_get_drvdata(serdev);
++	struct qca_serdev *qcadev = dev_get_drvdata(dev);
+ 	struct hci_uart *hu = &qcadev->serdev_hu;
+ 	struct hci_dev  *hdev = hu->hdev;
+ 
+@@ -2944,15 +2943,140 @@ static struct serdev_device_driver qca_serdev_driver = {
+ 	},
+ };
+ 
++static int qca_bt_aux_probe(struct auxiliary_device *adev,
++			    const struct auxiliary_device_id *id)
++{
++	struct pcie_m2_bt_auxdev *bt_auxdev = to_pcie_m2_bt_auxdev(adev);
++	struct serdev_device *serdev = bt_auxdev->serdev;
++	const struct qca_device_data *data;
++	struct device *dev = &adev->dev;
++	struct qca_serdev *qcadev;
++	struct hci_dev *hdev;
++	bool controllable;
++	int err;
++
++	data = (const struct qca_device_data *)id->driver_data;
++	if (!data)
++		return -ENODATA;
++
++	qcadev = devm_kzalloc_obj(dev, *qcadev);
++	if (!qcadev)
++		return -ENOMEM;
++
++	qcadev->serdev_hu.serdev = serdev;
++	qcadev->btsoc_type = data->soc_type;
++	serdev_device_set_drvdata(serdev, qcadev);
++	auxiliary_set_drvdata(adev, qcadev);
++
++	qcadev->pwrseq = devm_pwrseq_get(dev, bt_auxdev->pwrseq_target);
++	if (IS_ERR(qcadev->pwrseq))
++		return dev_err_probe(dev, PTR_ERR(qcadev->pwrseq),
++				     "failed to acquire power sequencer\n");
++
++	/*
++	 * When the host cannot gate the BT power individually, treat it as
++	 * always-on.
++	 */
++	controllable = pwrseq_is_controllable(qcadev->pwrseq);
++	if (!controllable) {
++		err = pwrseq_enable(qcadev->pwrseq);
++		if (err)
++			return dev_err_probe(dev, err,
++					     "failed to power on BT device\n");
++		qcadev->pwrseq = NULL;
++	}
++
++	err = hci_uart_register_device(&qcadev->serdev_hu, &qca_proto);
++	if (err)
++		return dev_err_probe(dev, err,
++				     "failed to register hci_uart device\n");
++
++	hdev = qcadev->serdev_hu.hdev;
++
++	if (controllable) {
++		hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
++		hdev->shutdown = qca_hci_shutdown;
++	}
++
++	if (data->capabilities & QCA_CAP_WIDEBAND_SPEECH)
++		hci_set_quirk(hdev, HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED);
++
++	if (!(data->capabilities & QCA_CAP_VALID_LE_STATES))
++		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LE_STATES);
++
++	if (data->capabilities & QCA_CAP_HFP_HW_OFFLOAD)
++		qcadev->support_hfp_hw_offload = true;
++
++	return 0;
++}
++
++static void qca_bt_aux_remove(struct auxiliary_device *adev)
++{
++	struct qca_serdev *qcadev = auxiliary_get_drvdata(adev);
++
++	hci_uart_unregister_device(&qcadev->serdev_hu);
++}
++
++static const struct auxiliary_device_id qca_bt_aux_id_table[] = {
++	{
++		.name = "pwrseq_pcie_m2.qca2066-bt",
++		.driver_data = (kernel_ulong_t)&qca_soc_data_qca2066,
++	},
++	{
++		.name = "pwrseq_pcie_m2.wcn6855-bt",
++		.driver_data = (kernel_ulong_t)&qca_soc_data_wcn6855,
++	},
++	{
++		.name = "pwrseq_pcie_m2.wcn7850-bt",
++		.driver_data = (kernel_ulong_t)&qca_soc_data_wcn7850,
++	},
++	{ }
++};
++MODULE_DEVICE_TABLE(auxiliary, qca_bt_aux_id_table);
++
++static struct auxiliary_driver qca_bt_aux_driver = {
++	.name = "qca_bt",
++	.probe = qca_bt_aux_probe,
++	.remove = qca_bt_aux_remove,
++	.id_table = qca_bt_aux_id_table,
++	.driver = {
++		.pm = &qca_pm_ops,
++#ifdef CONFIG_DEV_COREDUMP
++		.coredump = hciqca_coredump,
++#endif
++	},
++};
++
+ int __init qca_init(void)
+ {
+-	serdev_device_driver_register(&qca_serdev_driver);
++	int err;
++
++	err = serdev_device_driver_register(&qca_serdev_driver);
++	if (err)
++		return err;
++
++	err = auxiliary_driver_register(&qca_bt_aux_driver);
++	if (err)
++		goto err_serdev;
+ 
+-	return hci_uart_register_proto(&qca_proto);
++	err = hci_uart_register_proto(&qca_proto);
++	if (err)
++		goto err_aux;
++
++	return 0;
++
++err_aux:
++	auxiliary_driver_unregister(&qca_bt_aux_driver);
++err_serdev:
++	serdev_device_driver_unregister(&qca_serdev_driver);
++
++	return err;
+ }
+ 
+ int __exit qca_deinit(void)
+ {
++	auxiliary_driver_unregister(&qca_bt_aux_driver);
++
+ 	serdev_device_driver_unregister(&qca_serdev_driver);
+ 
+ 	return hci_uart_unregister_proto(&qca_proto);
+diff --git a/include/linux/pwrseq/pcie-m2-bt.h b/include/linux/pwrseq/pcie-m2-bt.h
+new file mode 100644
+index 000000000000..39e7475d7962
+--- /dev/null
++++ b/include/linux/pwrseq/pcie-m2-bt.h
+@@ -0,0 +1,38 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * Author: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
++ */
++
++#ifndef __POWER_SEQUENCING_PCIE_M2_BT_H__
++#define __POWER_SEQUENCING_PCIE_M2_BT_H__
++
++#include <linux/auxiliary_bus.h>
++#include <linux/container_of.h>
++
++struct serdev_device;
++
++/**
++ * struct pcie_m2_bt_auxdev - Auxiliary device for the Bluetooth function of a
++ *                            PCIe M.2 module.
++ * @adev: Auxiliary device.
++ * @serdev: Serdev device representing the UART transport. Allocated and owned
++ *          by the producer (power sequencing driver).
++ * @pwrseq_target: Power sequencing target the consumer requests to power up the
++ *                 Bluetooth function.
++ *
++ * On M.2 modules exposing Bluetooth over UART, the controller is not described
++ * in firmware. The power sequencing driver detects the module over PCIe and
++ * publishes this auxiliary device so that the Bluetooth driver can bind to the
++ * pre-allocated serdev transport and drive power sequencing.
++ */
++struct pcie_m2_bt_auxdev {
++	struct auxiliary_device adev;
++	struct serdev_device *serdev;
++	const char *pwrseq_target;
++};
++
++#define to_pcie_m2_bt_auxdev(_adev) \
++	container_of(_adev, struct pcie_m2_bt_auxdev, adev)
++
++#endif /* __POWER_SEQUENCING_PCIE_M2_BT_H__ */
+
+-- 
+2.53.0
+
+
