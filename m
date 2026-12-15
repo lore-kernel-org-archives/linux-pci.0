@@ -1,62 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325991;
-	b=zNi5F3076eBibyHYyylFn+N25dfTdzHv2MMneDSEgbCnYhUSEWGCXciu2QEMqcFeXUMP
-	 4iDtp8saOHtJpMNLtT2tpdaYfFt0DGMBZDzSRLImIc8GKgwB+3U3BnK/7O0/qiQRM5HkM
-	 bCHws5+2xMr4P/amAsb7x9ZwjXL8gkfW0fKD1Q3pCYBEh+08naPtVE7tuUiPnFXyzFFZu
-	 Aiq2SE4iRWpOWIh+RNyB47/J+emsz7hqlMUqSFc4IYKoek7BtLWFPtdUt5hmdBTfSHkvP
-	 ACFmHFFISLKd1CfIG7ETDSTj0r6s/PNAw1IvOrblnaeNKiOqEeDMim43HLRjCgMafcg==
+	t=1797327950;
+	b=oID13KQn9eggpw970hiZuXfv+w9mA4kzGTHmiOb7tEBTisIJgvpphFOzz9rrK5mkx3Ag
+	 K9iKHybSpRlcHr9WyCpOKZMbbiYLw4GRVX2rLzd3lScmWU7dQk2bbHA59iLNQy/cDz7sf
+	 dtJ6H4rMS/ZKAsvkBKJzymUKoMD9HjNWmtZBXyeTFTyh9lDs4McN9eNtBZ2EdNIcLt6jF
+	 9s4h6lJcChck+M1Evc1YLCaMYLdJ33A5FRUry39vJn47WCmZOyIUpZdVWQNDJdNz8Umb3
+	 oSROur4+Q59e8K1dcBf+RNRqrfbfzIqu4kZJs97seK9h6zfCX4zTBB3m5uODWtoe89Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325991;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=9MoJL+YWgGIppvUjk34mf54idewTy4WFMnoujrkZfTs=;
-	b=OdIcO0RMIxCUi4Rr/n2B9OO8TOH9lOFIIig8dpV2oXHuBIq9QMIx0nN1pKqsG1Jvcl8P
-	 nXlnZPoP4f9Nitn4pPBGFeOTTBYjdXXloOPVDxslFkD3KZTPP/QtC5vVFeX55zrhfJ1RM
-	 Y0E3++bXt6DSi4xRsAU4+0ljY9YEbSWg2yTbwyVF/OQMx3fK9lyiJpMh1jeDzvH80vj7h
-	 Jn/X8xM85cS+72waRKQYH/auOCBKH0yya0zmApWS6v1eDs+AwrDfCIRw94x93KurJRmnV
-	 SArrEUpzErZsFplXndYYCLp5rH+xTka6DRCPYMy6ArX8YGtpDSUwLd6yJoVjM6JxH+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327950;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=guaSoDkraC1u5lmtelu+mSdyjKxy1uXZ7WgUFjaTOSk=;
+	b=j9a0WJocYWRC+Wqde+0Z+i01VQWoiErc0/ZioKf/qLhjSSCF6+ZO9TwvcH4a6pTOx+DO
+	 Y/2JCl+LkdrRI6aSvw0UyJD44iknIoPeFDtOYXb17+uFC0HPMjZNaezB5rch9Ta3mNtpl
+	 +EleSwuUWDdKRIFzQSwnjxFIf3Jq2Xe4dYzd9wwTZ1frE+em2SL2Il1xowuLzGjdG8ctJ
+	 t0BMRgwGSfasnVprnoyVdO+/d43B9uvtCqfDdwPdoZcWkXysEFAEGXYO9wJJQqCE49aBA
+	 p90CEB+4FChZ2RqIMi1d3S8LQJ1jvxhF6CzxhOHYV+PL+Y43zFKj2dT4R+fnKq14WMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYzh1jlE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LT5wfuik;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65167606A31D;
-	Tue, 15 Dec 2026 09:13:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5A75606A31F;
+	Tue, 15 Dec 2026 09:45:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5A75606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYzh1jlE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B911F00936;
-	Tue, 15 Dec 2026 09:13:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797325991;
-	bh=9MoJL+YWgGIppvUjk34mf54idewTy4WFMnoujrkZfTs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JYzh1jlE3wJ7XHLgb98scVX7vuBrPg+vAyW+/v5gZjRdm+GANzPoGyBNzz/Bmbx0l
-	 xQ8Zw60MJhSAv5ff0vfws/OKrTXQK8tzxPU9oTM8h/kwf3Ku5gDN5/GkhRD6B1GWWp
-	 jNb68m4Gk0rOea4OXxFPL/eUyqn69KGx7t7COBIyigbSrODlbXLxT3mFW59rDeqIxk
-	 IoY3cDcOs9GMZhcnk/zdtIb7JWJorko5mwm0CJBCHiTS7UX5cJGCO5WAgO15IABWSh
-	 NtV1vf3Ko3kyCLDqZMaAJIE2jrFKLOimk/VXA3NDkzTnYzNvCFPDBZ4eun5ev/6A+Y
-	 HTIoEHNBbXp2w==
-Date: Tue, 15 Dec 2026 14:43:01 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Song Xue <song.xue_1@nxp.com>, Alex Zhou <alex.zhou@nxp.com>, 
-	Amitkumar Karwar <amitkumar.karwar@nxp.com>, Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
-	Wei Deng <wei.deng@oss.qualcomm.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Rahul Samana <rahul.samana@oss.qualcomm.com>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/5] Bluetooth: hci_qca: Add auxiliary driver for PCIe
- M.2 modules
-Message-ID: <ayEEC7xKoNxLPRdv@debian>
-References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
- <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
- <CABBYNZ+FRuQ8Yw7ZNFZ17nra6h8XNne+xLsmKqkm=CUorqbe8w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LT5wfuik
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797327950; x=1828863950;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=Dr9Njn/WZraFkVZxsM2Z8Y48xbRsD5U9Pk0wownUbx0=;
+  b=LT5wfuikg52qgAaMbXBOqgcHorij6gy6W4PlzuR3Si2X3lVvQWji5Clb
+   h5qZgk3yzvzd5fdmMscE4kg4D8PSsiEjCu0yfNi3BBvft0jCICBuwE7zO
+   bAcEnlV451yExqnSR+W1LQ6nRs36BtwAKydWDSJk6lpDLi8tstMFOfsQn
+   KH8WLFKKkI7n4krV9JIva5bAv0rK6PLeBKNm/166V6GVV9xIdJX0MYq9j
+   rSxdt1rd5hdoj4T8KMlD1BNzSc85Ng/CFr0YEWvrbwvXhneHqUVmRm1Ik
+   UIapj1lt39l+2zExJTrxEWu4hu6hlmuNDdmDoZVBn7bEJmXRcQut87BFT
+   g==;
+X-CSE-ConnectionGUID: 43/0WWhkQuOUxP0O4UvUJA==
+X-CSE-MsgGUID: 47nnclDCSwah50RUaORHLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1135730"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="1135730"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:45:49 -0800
+X-CSE-ConnectionGUID: URIO+v75RjWeiZUkZrczzA==
+X-CSE-MsgGUID: MZu4F63TTbeCD+kDII9b4w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16885291"
+Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:45:45 -0800
+Date: Tue, 15 Dec 2026 17:45:36 +0800
+From: Zhenzhong Duan <zhenzhong.duan@intel.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev
+Subject: Re: [PATCH v1 05/10] PCI/TSM: Add association locking helpers for
+ evidence acceptance
+Message-ID: <ayEMQDdNDVhzx6Tb@gnr-sp-2s-612>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-6-aneesh.kumar@kernel.org>
+ <20261123153507.GH179082@ziepe.ca>
+ <yq5ald6h9r1g.fsf@kernel.org>
+ <20261125143644.GF246011@ziepe.ca>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,25 +100,79 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABBYNZ+FRuQ8Yw7ZNFZ17nra6h8XNne+xLsmKqkm=CUorqbe8w@mail.gmail.com>
+In-Reply-To: <20261125143644.GF246011@ziepe.ca>
 
-On Fri, Dec 04, 2026 at 10:53:17AM -0500, Luiz Augusto von Dentz wrote:
-
-[...]
-
-> Netdev sashiko flagged quite a few problems with these changes:
+On Wed, Nov 25, 2026 at 10:36:44AM -0400, Jason Gunthorpe wrote:
+> On Wed, Nov 25, 2026 at 03:22:27PM +0530, Aneesh Kumar K.V wrote:
 > 
-> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-pci-m2-bt-rework-v2-0-922fcad88987%40oss.qualcomm.com
+> > > That cookie should be held in the attestation driver and when we get
+> > > to acceptance it should be presented to confirm that nothing has been
+> > > tampered with.
+> > 
+> > We already do something like this on lock, we track the cookie as part
+> > of CCA and use that during accept. Sure if every architecture supports
+> > this at firmware level we can abstract that to attestation layer. Yes
+> > and this protect from hostile host.
 > 
-> Please watch over these reviews, I won't merge until it is all green
-> with sashiko.
+> Every arch has some solution, but the critical part is the cookie must
+> be tied to and exposed into userspace.
 > 
+> start returns some cookie ID, and accept only works if that cookie is
+> still the current session.
+> 
+> Since we have a uAPI that allows multiple userspace threads to open
+> attestation this cookie prevents trouble if something else open/closes
+> the session from userspace.
+> 
+> Doing it transparently in the kernel isn't protective enough, IMHO.
+> 
+> > But this patch is about keeping pdev->tsm stable in the guest. We need a
+> > mechanism to associate a TSM with a pci_dev. Currently, the host uses
+> > sysfs 'connect', while the guest uses sysfs 'lock'. It is not clear that
+> > we were proposing to remove that mechanism.
+> 
+> Everything uses connect.
+> 
+> Once connected the attestation FD is created and its internal locking
+> and disassociation scheme will prevent any issues with TSM hot remove.
+> Basically when TSM is hot removed it unregisters attestation FD and it
+> is attestation subsystem's problem to lock that, not TSM.
+> 
+> Once the viommu is created then the ref mechanism you build prevents
+> TSM host remove while the viommu object exists.
+> 
+> Together these mechanisms should encompass the entire uAPI we see
+> right now, so we shouldn't have or need yet another layer of locking.
+> 
+> It is why these sysfs's are looking more and more troubled since they
+> are existing outside the natural object and locking model that is
+> emerging here.
+> 
+> > Are you suggesting that the TSM association remain under sysfs control,
+> > while IDE teardown and TDISP unlock become CTLV operations, and that
+> > sysfs disconnect or unlock be prevented until the above CTLV operations
+> > have completed?
+> 
+> That is roughly what I'm describing above, it should fall out
+> naturally from building attestation subsytems lifecycle model
+> correctly.
 
-I don't think we can make it all green with Sashiko. There will always be false
-positives. I went through the reported issues and fixed 5 of them which seemed
-legitimate. For v3, I will reply to Sashiko's findings for false positives.
+Hi Aneesh,
+ 
+Our current TDX TSM guest series [1] is based on the TSM
+version that Dan posted [2] some time ago. I’m wondering
+whether it is the right time to switch to this series
+(e.g. the newer CTLV-based TDISP flow) for our next posting.
 
-- Mani
+Your series looks like a very promising base for us once Jason's
+comments are addressed, and we would love to align with it.
 
--- 
-மணிவண்ணன் சதாசிவம்
+We are wondering if you have a tentative plan or timeline for
+sending the next version (v2) incorporating Jason's
+suggestions on the SPDM/TSM flow?
+
+[1] https://lore.kernel.org/all/20260924041032.1096569-1-zhenzhong.duan@intel.com/
+[2] https://lore.kernel.org/linux-coco/20260705220819.2472765-1-djbw@kernel.org/
+
+Thanks
+Zhenzhong
