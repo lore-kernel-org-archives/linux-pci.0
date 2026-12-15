@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373596;
-	b=RaSyz9ICkhnGluRvzgnSYhKeqE9YKVPv14gdl0gegxoeCL66CMdPK6NuZFtm0APaa1Bk
-	 Mhkl0QlNOuW6XTAqW4kIhBeb+tbKMV8SFCLDHZHyGHPwqojexfUTmX4ik3ft2PpMLxMQM
-	 //X4Sy6N8V/pkzqcsJ/yhcYxMp3b8iuf4sBXmgGlsY747XFKlR9o/+dButzXVeNKfVWHG
-	 OnrQ6UVjHmcsIe3kNFqUqV1nAGeYHjzu5zUeqd6b/vtY+FdR3XijVpcvdYimlVkYIalgx
-	 znRPmzxttfGJGxoTfLb1iyXZjAAd+Y8DY6KDwr1Xtygax68O4YZjkzQefF2wf0zKUsA==
+	t=1797373872;
+	b=ghC2G+GNB0K8B7zgFecHa6DPk3+kzVYWrtCVzCme4LMTJp6NCmp/taIujijB4RDCnvcw
+	 2CYiItoug5oJxApKYGeToHzeQhRZjizitasjWryiMFHJtwoMIegaxzlC44Hp03m9p8qwv
+	 XRca56CrgkwflULpNq/ToSIb52YT7Gg2DbymmcKrmpDYs3aWIL6JNaDLxnHogmuJzoDtC
+	 v/2oRhAMZkABYb9E6AEgbHkzX/bPSoyv3nBPjG7kwXAru3/1soDD0DbAVlyClK6KEk5Op
+	 4vuOrJqY0s5hx8u/0cKBtBZPpcXhrvPuuBXiCLaF/V4uVWx2NwELWbXrAYjSNl36F2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373872;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4+TCxVQQGoHgItGZ/o2tzOZCSp/31RQPFD2wF3C+9Nw=;
-	b=HrXoJdaMsyk/H3jG0R4G1UGE8xM/rKioW/W0IZv+pZ/98IZQv8hTSpCNJeUO1ZhQRVcP
-	 +ZhTt3g6keDnvidmNix5Rd9TKPpEg3A6shAo6Q4HJNexWW0SuMaflxI5zZIWJZOBuzR9H
-	 Rhpu4ubSk0YVomGsN65G3FEnDZGSVg9xp+RfqSD5B5Zc5bGs4F111jNqknAwoyQqvNMwE
-	 TX5zgkq8GcClRZZI+cSyjnWn3XFAQGuvYxja94u/KiCxYK7OrZlitDEmA+UjZCwHk3vzd
-	 syNAtVxcU67IOtyqhL94kQcFjSBQAe7+qor88x1POOuYCqklRS5EVASKS/B1+81RC+Q==
+	bh=y/i+K/9K978GCZROOkcZBVTFl1BbzbCcD9bmxRAWiIU=;
+	b=jg/vzIYHdUUtZNE4jNahrCq4S7Wy8IRD2rbYimM0HUikTcYzbnO6nZnbdfVWs80r8NSQ
+	 ND5Iin4vxBnNP+3zoJZMz02xj/kSohI/ZPVTXlEUS3rxLxncBwnh1s4DSHPhIYd70+Cjg
+	 oegQ7WgEhGUx0thExpDc7Lmw8xG+c42STrFIfde3pr2xMAfdbueqOXLtiFYuRH5XJZYuh
+	 3GC6iCsV7x6499XXxhsDhmeAJhb16K2LCmAyk59qnN+q0mGUqpWZHMdjs8jOFzmZFscpI
+	 8gRg/gg6N8nhWfqfIpKvXW9afxe/4gx+h9PaHupMFZbqUlULCdQvi6GhhGhZQSozkFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eb7am42k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV+RsM5K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D0E606A31D;
-	Tue, 15 Dec 2026 22:26:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14880606A31D;
+	Tue, 15 Dec 2026 22:31:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eb7am42k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5895C1F01564;
-	Tue, 15 Dec 2026 22:26:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV+RsM5K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1E731F00936;
+	Tue, 15 Dec 2026 22:31:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373595;
-	bh=4+TCxVQQGoHgItGZ/o2tzOZCSp/31RQPFD2wF3C+9Nw=;
+	s=k20260515; t=1797373871;
+	bh=y/i+K/9K978GCZROOkcZBVTFl1BbzbCcD9bmxRAWiIU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Eb7am42ky/7BlsGWceRIEELq6hWekrlJWUnYx3zS327tX1vCkh++2DN430szuUZLc
-	 xzkZM8RZklSv8VuSIPoXuI2BIQC3Xao7yQ+GWQO5TBIkWRiFwvuvRHL+KnPPTaTwG3
-	 w21ZvugAZ14oVZG74oDvmIu0IYmPYLc5V36F2SWkV8Vw5XZOZcIYU33sFPj1M8gZUS
-	 FDTzZI5AcoQPkP1kBXUkCy9fNBxqeGEtHtwEDTeXUCPtd+X6Uxj5bGKBE5WJ26rScl
-	 yzX7phHQvokXfPsBYoMVuCFuJrYhwfrzSsg5N0jNEUwhgBMr1xpKijwnDuqGI1FUR0
-	 jkPLu1FeHVdYA==
-Date: Tue, 15 Dec 2026 16:26:34 -0600
+	b=lV+RsM5Ks7KEcruY5qEU6Fhsww61FW2k6lOWsIwz/6L1BIBy5PhPpfMlhnFp4wMNP
+	 pEPAhx/F9y219sSBRC5ZxS8X96Cs+wjOdac9G4Gh7iWyUnPoFQYpu2RLT6RIJ7WK9U
+	 h70iI+q/xVLbObfcc0XCrG3N3iMpdNUvkVFT0MFAdZglac1nwvUJI0u9lf6u5xh+fw
+	 mb3p5OV4z2ySaEbjdgfZzxp4mmZ3ngV8bukiK9DR6ghXbzPdGIvFP3Ir8CrYt06/LS
+	 TRKCD0gCXh5Sa5ocbh4CZ9msU7SZIqT5oYPM6oVdxqg6n3eagHclFml0NWVOpJ+LIo
+	 pmlvhShLZuUsQ==
+Date: Tue, 15 Dec 2026 16:31:10 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Hans Zhang <18255117159@163.com>
-Cc: bhelgaas@google.com, mani@kernel.org, lpieralisi@kernel.org,
-	kwilczynski@kernel.org, thierry.reding@kernel.org,
-	ryder.lee@mediatek.com, jonathanh@nvidia.com, robh@kernel.org,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, linux-tegra@vger.kernel.org
-Subject: Re: [PATCH v3 0/5] PCI: Encapsulate pcie_link_speed array access
-Message-ID: <20261215222634.GA2615267@bhelgaas>
+To: Kartik Panesar <kartikpanesar@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Logan Odell <loganodell@google.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI: Fix unused variable warning in pci_class() with
+ CONFIG_PCI_IOV=n
+Message-ID: <20261215223110.GA2617130@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,62 +59,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261112022405.1230200-1-18255117159@163.com>
+In-Reply-To: <20261215135626.83592-1-kartikpanesar@gmail.com>
 
-On Thu, Nov 12, 2026 at 10:24:00AM +0800, Hans Zhang wrote:
-> Hi,
+On Tue, Dec 15, 2026 at 07:26:26PM +0530, Kartik Panesar wrote:
+> Commit <ae43799529c4> ("PCI/IOV: Read VF config values that need not
+> match PF") added a 'rev' variable in function scope in pci_class(), but
+> it is only used inside the CONFIG_PCI_IOV block. Witch CONFIG_PCI_IOV
+> disabled, this triggers -Wunused-variable, which fails the build when
+> CONFIG_WERROR=y.
 > 
-> This series finishes encapsulating the pcie_link_speed[] array by
-> converting the remaining direct users to pcie_get_link_speed() and
-> making the array private to probe.c.
+> Move the decleration into the block that uses it.
 > 
-> The pcie_get_link_speed() helper was introduced and accepted in the
-> v10 "PCI: of: Remove max-link-speed generation validation" series, but
-> a few users that were added later still index pcie_link_speed[]
-> directly.
-> 
-> Changes since v2:
-> - In pci.c, extract the PCI_EXP_LNKSTA_CLS field into a local
->   lnksta_cls variable in pcie_link_bandwidth_mbps() and
->   pcie_bandwidth_available() so the pcie_get_link_speed() calls stay
->   readable.  This addresses the readability concern raised by Ilpo.
-> - No changes to the remaining patches.
-> 
-> Changes since v1:
-> - Rebase onto v7.4-rc1.
-> - Use pcie_get_link_speed(), which is already exported and
->   bounds-checked, instead of introducing a new to_pcie_link_speed()
->   helper.
-> - Split the pci.c change from the other core conversions, mirroring the
->   split between v1 patches 1 and 2.
-> - Convert probe.c's max_bus_speed lookup, which v1 missed.
-> - Convert the Tegra264 and MediaTek controller drivers, which were
->   added after the v10 series and would otherwise fail to build once the
->   array is no longer exported.
-> - Split the two controller conversions into separate patches so each
->   driver can be reviewed independently.
-> - Make pcie_link_speed[] static instead of only removing its extern
->   declaration and export.
-> 
-> v2 series:
-> https://patchwork.kernel.org/project/linux-pci/patch/20261108094034.679945-1-18255117159@163.com/
-> 
-> v1 series:
-> https://patchwork.kernel.org/project/linux-pci/patch/20260315160057.127639-1-18255117159@163.com/
-> 
-> Hans Zhang (5):
->   PCI: Use pcie_get_link_speed() in pci.c
->   PCI: Convert remaining core pcie_link_speed[] users
->   PCI: tegra264: Use pcie_get_link_speed()
->   PCI: mediatek: Use pcie_get_link_speed()
->   PCI: Make pcie_link_speed[] private to probe.c
-> 
->  drivers/pci/controller/pcie-mediatek.c |  2 +-
->  drivers/pci/controller/pcie-tegra264.c |  6 +++---
->  drivers/pci/pci-sysfs.c                |  2 +-
->  drivers/pci/pci.c                      | 15 ++++++---------
->  drivers/pci/pci.h                      |  3 +--
->  drivers/pci/probe.c                    |  6 ++----
->  6 files changed, 14 insertions(+), 20 deletions(-)
+> Fixes: ae43799529c4 ("PCI/IOV: Read VF config values that need not match PF")
+> Signed-off-by: Kartik Panesar <kartikpanesar@gmail.com>
 
-Applied to pci/misc for v7.5, thank you!
+I'm confused.  Doesn't ae43799529c4 already include the change you
+propose?
+
+https://git.kernel.org/linus/ae43799529c4
+
+> ---
+>  drivers/pci/probe.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+> index 833ce364f880..ee35d83bba6f 100644
+> --- a/drivers/pci/probe.c
+> +++ b/drivers/pci/probe.c
+> @@ -1899,10 +1899,11 @@ int pci_cfg_space_size(struct pci_dev *dev)
+>  static u32 pci_class(struct pci_dev *dev)
+>  {
+>  	u32 class;
+> -	u8 rev;
+>  
+>  #ifdef CONFIG_PCI_IOV
+>  	if (dev->is_virtfn) {
+> +		u8 rev;
+> +
+>  		if (pci_read_config_byte(dev, PCI_REVISION_ID, &rev))
+>  			rev = 0;
+>  		return (dev->physfn->class << 8) | rev;
+> -- 
+> 2.56.1
+> 
