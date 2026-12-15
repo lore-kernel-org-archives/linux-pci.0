@@ -1,80 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329777;
-	b=rsjeUr6iSGMymz6eK2jopdKQjD33x/wNPMLTkuK753WzR0NmvEzHeNf6I3TgQQBE169l
-	 pP6IHEA7tsC+8JPs4ZqVOz5dJHDnFhCOiEcHsbJNSbxyg350yue8QeOA/2mAOPQDu7fYn
-	 WXwy4uWV8II5YjxN7UK20dSALhUl5bRpVo0FCCF/h67FUQggZyZ2bSq3zMXphQQ9XP6ly
-	 Ya3aqOia1HncKcuqg2ia2IqUou/IP4ytrBQYgEcrHt41yn+d7F6WLTySt3nWZ83L6Dl5d
-	 iG5yTqD0zZxB/NCzAkTEs6gPMsIuPv767q6K/D+JCrl92lXmSH7T7HzKnlcv5JJHuYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329777;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Xfjlb6JJKknEiPzWscZdSdnPgoP96Us2As/ZxURHCRk=;
-	b=ZcoVWZPejt3Eb7M1J9R4sr1zsR2jNVmjJ7ouDECXwbc0f8qb8G3daAeYjwqCsq0Tz1z2
-	 94BB02tIBK15R4efn936879a7OpMXe9OwnEp5Flq49a6qLYi2Gm9GyNhnEIMm6cOGYoL3
-	 MDiaWpPyTnknR0gk5X90ceo/MvSKQw170lnP+jpbRWTuppSkyjTm1VkMWd83RXLNbs/5Y
-	 guT8d5AVsXxRC5by+51rVxQ6sF96T8oCJqFq2z7JE67x3MbK6C7nH7cniKTwTXMCnfKRO
-	 XrMk5cXzN316hN7luK1yqHcPhllndGLKcYKkKEd0gKBYzl9Qs2xhIX6CejTs36ZiILQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=b1K1Bsqk;
-	arc=none smtp.remote-ip=43.163.128.50
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.40
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797333629;
+	b=MdBihrzQ1FIGe/bJluVb8WQeAvzGQ4vQ3YEktkGfqL23pxGvhezMJNfZXO9C9oCbcxR9
+	 WwczLom9XHxtV9zmsseO/AAZF6dL+z4YbkZHY3bCqKrYfWU4Yrw44o9yl4cNKxLSupzU+
+	 NsTnwKduys/IJygSDc69Qxr6ccuWjLBlASeRPGTvi3BldDwr8u81wzPQEQ2d2KUF8w1Oy
+	 Dt1mY4kFFPzTuOfWaofsb5xFkILkW4a0RCSYWqkReVDg8zj27fdsiv0UHOmLy2z7gwoqv
+	 Lx7//bW4wOSazJ9yAP8UUjLXNtDjbsCbpxjygvhh0Vb4ZEnPQsX+5Pf8SFuWiGvX2xA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333629;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Fpvtrddue9XigIDiDVN2JDO7Ku0fuXDGeJzW0K9Yi3I=;
+	b=nPoq+SRy4276jx4PkYEz6qwn+aUC96xViAEFpNMkjsEcVVfW2uuATtbe5f0IiVOvOZBm
+	 46LAgkRCnbxr4Fy1rquh20WTymGcCeaRbYBm6OaSSQZ19bjEbC+zGGBwl1qKs73jNYohe
+	 dNoPfv1mw/LerT/wm7q1Mew5RmRCVqA1DAjMeHWRlaW+rnfdmcRBFkH6KVH+s4JFzP/NT
+	 f0jKfQ8AOMfEiPKWxbyh73qOjm4tKY5BSc8dLVgZeqlezU45uRb/8u5kRgjoVzOysKiLt
+	 oHo7vns4bL1efnrdxh1p1oh0v7J9hN7wOsXd69HN77Wl2yjHTuIETY5AIkP2xxCZvlg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="nykh/bcM";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.40
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011040.outbound.protection.outlook.com [40.107.208.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF6A606A31D;
-	Tue, 15 Dec 2026 10:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF6A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12843606A31D;
+	Tue, 15 Dec 2026 11:20:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12843606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=b1K1Bsqk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797329772;
-	bh=Xfjlb6JJKknEiPzWscZdSdnPgoP96Us2As/ZxURHCRk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b1K1Bsqk3x1qrWNH8GxV+SR6KS5m2qFOU5qCYkzuDDEbCP5Vkhtqr4gNaOSe/LV0i
-	 w2Wy7LCRni1dMBQDOYhm7UZ7e++eYQhrrgDNAQ/xgrjquCrsQ2XFeJlYsC/ZD4UN+P
-	 ul5Z+FcRyw+uXLcMiMdHA+QC1DKAWgyVRngKQaAs=
-Received: from localhost.localdomain ([107.173.101.132])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 40699A49; Tue, 15 Dec 2026 18:16:06 +0800
-X-QQ-mid: xmsmtpt1797329766troiszlm7
-Message-ID: <tencent_DB41EE30E15ECF30D466201682CD5BA3B507@qq.com>
-X-QQ-XMAILINFO: NU8eBzUWfc8FzANAbuJSn/28WhhC8CWOOTpzB2lcKVWYefKInLZ6JCW4j9UxEp
-	 DABnpGoQbZ4djnsuRdqLe/dAnQU3OK08XszOLufQ8/Cq3JBFQ/pvB/OntM05ROwOgza+TXY1LFSp
-	 uD2x8L+QlCskHMbV411mJ6Jn0/xNs6ILcdvJKfRUXC8IDjq7AV39kiFElm2NsnH96XHcQSlYgHLP
-	 Qhd2UpqghzCeES7mgVDC2jmo5MX6eDfOXhJiC6yxZPINF09q6v8vmOSKHOGn3topfZ13b8w0eT2Q
-	 uXVCZIkLW+kDs3itqG7dNwictVGG1djI09kJkIhW2rCmAsNi/iIVF3yzDLko+Yn4Nd/tvNOiQc6v
-	 y2P05FDjtyN5qMqVpl8rbuATnfvFSFozBIzWShDGSkkuFgDxVFcOMs01YuH5713oEj6fGy0qLW31
-	 Z34G36r/GB8FQx7t200yeibHcBKk/7XqQTtkJwmb35sWZ9LZybC2BqXi6OlVbMwfmkJl7u91OqkJ
-	 n/gJFciImDHGzrNqdh6jtxsNoI1+n2D2Nlu2C+/seqIR7l9Hee3gOPrMhH3ZLFjhEKPO429HwqsU
-	 Iyd0qzjO5yDENNo3a4uIWeVORwkD0FGuksBF64wsdq+0PykXvC1/kME6W6BAZzKFEuCEXM6UfRTP
-	 78BMrI9Zcon+MCRTiKn21ynp9d3awBoZcIZp17UIrv5vJVggQylhJRZiN07VwNivsms/xSiOGnKn
-	 7CfHtbe1tYmjc9laXMSIMe8Mp18560DhyDUhLb7Bg22z29NLtQqjeoajTnTF3zES2sup2PqlFFNK
-	 P1fpBL4U98D3EOb8SgDd0+LNz1fBbQOIVf+RNs5rKXBZhswgD4mOJ7Vte8BUZIPjTNkGmUkadep3
-	 0ICti4IZZKL7uiEQT6d43nhgyBtky0pzA1wF/FCWIaqs2n7WL3/rfKgzC67aVrya8dlcp1Qp1Hvs
-	 x5KSltJFtyj5nq9DNNjcRNEBvqeJ8c2u91vPZryBDxZ57MUWjSYnyPN+BMp5NojpZfZX8D3aTZT+
-	 sNBJ74wZEHC2c/wHn8JWVg4rP6tdI=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
-To: lukas@wunner.de
-Cc: bhelgaas@google.com,
-	brett.creeley@amd.com,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	sathyanarayanan.kuppuswamy@linux.intel.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] PCI/DPC: Increase recovery timeout to 60 seconds
-Date: Tue, 15 Dec 2026 18:16:05 +0800
-X-OQ-MSGID: <20261215101605.2546314-1-ziyou.dev@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
-References: <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nykh/bcM
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=awuFMlirSA2LWldEYGUN3Ti3yGxGC5CFtYmLJpeKPC5JoWy1E1m33bp9kvIHnL/m+2fScMWjvXI1JC4WQws6zZzGRVTmxQf4qqS5rMPPeo0PO6lXVwZIEEp05d7NMhmZLOKEjn7BgTxbLCw9J32md1tMageSTFKsuMrC89CJu4V2MMqnoVuAkklBFT3FkxoR3cVwAWXNVnEJIPefND83iWUQFYZ0L7LwBygvBlN9ozcemone0JhPui7ozGsunz4i3yNU00qumFln2SRHcDI95GKbZzqjXWERff9qxtlrcmO4Fj5tNzf0RVRyySWOfgvHg4YvHw/9hMiIcHdxZwcgzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Fpvtrddue9XigIDiDVN2JDO7Ku0fuXDGeJzW0K9Yi3I=;
+ b=aH4KtU4y+q/XMgecea8Q9s6BR8uz42cVCGkSgay1FDOqd/enXsEUygBKvAF8Yx8qNEqrYNwoXu+qF4lKb2k2H3kXGDjAErRTefTuXrlp/VHWI5Kenj5qwoTVVTZy09KMNucJ3mkL2Oa9+rOaeyIQ7sqPpwd0hyvXXcSl/ghUNf9H1ymfhqZFhWKt9B1weNlxyX5aDaDC6D8UXr2GYT4nAGeN+gyPXwQv4Fj/5OWm1TvdHbpthmxvnL0SAJPksEbLiGh+1s5eNogM5DQEhoZn3tl3Nl0OW+k74H4nVsT0kU5Zbt46nFJej6GhatzINIjZRGRoTIG7MjseRa91VpYsOQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Fpvtrddue9XigIDiDVN2JDO7Ku0fuXDGeJzW0K9Yi3I=;
+ b=nykh/bcMTQ8TDg7IPsQJg1mCVCPwt6KB1Zz6wRIM6ed3rzjBr4/56uQrRGP71cu5OQWVfFoA6CmERvQsxbtMcOf4hUBzEm7egQ9elQ4kypl+su5AN1tulx+A1myNwdXBXvK5mFzDmck8MAX+av+nfu2Oxmf8UrDrHGtqK37141Q=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by BL4PR12MB9506.namprd12.prod.outlook.com
+ (2603:10b6:208:590::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 11:20:25 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 11:20:25 +0000
+Message-ID: <c8cfe0e4-7f48-452b-9dd9-9ccbfbf83e93@amd.com>
+Date: Tue, 15 Dec 2026 22:20:15 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "patches@lists.linux.dev" <patches@lists.linux.dev>
+References: <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+ <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
+ <20261208133412.GV1074888@ziepe.ca>
+ <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+ <20261209130025.GB1074888@ziepe.ca>
+ <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
+ <20261211141017.GC2497031@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261211141017.GC2497031@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P300CA0048.AUSP300.PROD.OUTLOOK.COM
+ (2603:10c6:10:1fe::17) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -84,12 +122,167 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|BL4PR12MB9506:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8b8187be-da4b-474b-49c6-08df5a9d6a4e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|56012099006|11063799006|4143699003|6133799003|18002099003|22082099003|261028144727099003|261026121527099003|261102123227099003|261026140227099003|261022115727099003|261021121427099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	4tHRBABtPQJGmoZ4VK8ZKDfUHuWWmU33+qbJyis3bH5sCROavMsncQCGpKW5rT1TGYDeGfIgOC1HBCkL8s09QI0T68PRRx0BKCPFUtFFgenlpsY6E6osDm86XlsfEOnyAypaLg12oW/FiA8B4OTyMmv+AT1aOLy7zthHf7J00hFq0aGGHZFJy6g38ZV0RZm/EeSbxtghIXtfpSATv6L9jUUa/q5BHWwJD/0dztKCSsKcg+5nYVEBFN05/mFATdcpAkBJUkvrX+5NDRyf0ZI1gAnZUhResvI1UsOOx4DC/jL3sFJbsymVhii5QvvM+3GUqo5a+6B4i5tG+LSAV0s1cvYVsosrqOutQTn6bQ/kX6/KQFqTAi84vjW/iU2gqFx6KI2DSutRoBYeNuM7ssCxuOelPytJLWkLyWO2Z4UjQYqHTiidUjlPp34thhodZddDNzXKavjxeKJIldeGkZp0JCs/RrcWM1dUwIJ0fUM/petxHLCNSBLarOb3EpPa7e5DCE2tHjkL4K01tfj4eCT9YtwJ0xI1HqrWzeKWisEbwqv4f0b16ViJaYk3onIxsxQ1zplR8x5Vkgehq9Jn3cV09WLACFQc2lEOsMuTrlBqeXDBzYpz7Nme2CKcepQ4odCZpStn5KwksZlGQsVrmpjCGWSqSZJ38i2FM5l8dkY16TI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003)(261022115727099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?UVUrcURraU80bDlPakhnTmkwRWZ0V0swY3dxQU1udUhDTHFhNDc4Rk5RU3JP?=
+ =?utf-8?B?QjZCU0h3eVdVOExvb0ZvSUg5YlBma0xJSHJTWnlhR2JrVXdtdDFJK1dYZ0Yv?=
+ =?utf-8?B?WU92WkNqKzhFb2VENHNIL1dibVhtQXNUeTVEQzU2OC9UTUJEQS9MVURRV1Iw?=
+ =?utf-8?B?UzA0OUhrc3BjbXRMWGdlSEFaWXRaU2dpcDgvUW9ENGNjUnVQN21mV0x1ZjRy?=
+ =?utf-8?B?cVh1RGE3OEd3R0FINTE0d2JBWDJ0ajVsM2treDF0VU1wbElueHZrRWd4dkZz?=
+ =?utf-8?B?UU9XUW54Sm5ldDIwdjhhQy9zeEhyUDlDL0g3UEVRM1NQdUY5eG5WdXNFUUN0?=
+ =?utf-8?B?VWR1a29pSWY4Z0FCc05va3ZPZVhPcnFUa3ZhSXloOVgxbmlpL2hxcm9XdE40?=
+ =?utf-8?B?NlJoL0FLc0tFOEh1NFlmSjF3L0FXRGxaY3BURlo1QzRHclQzc2YrTjJKZmky?=
+ =?utf-8?B?SHhuWWdJRnY1Z2puQWV1TU4wd3JsSWRIZGhsa0JjRm1Gd3BydzBPVnVwYXhM?=
+ =?utf-8?B?bmRHMjhwSDFQSHJzLzQxTEwwZ3dSTTFGQ0Ixd2VaYkZKZ0hqaDFGVjR0aWZQ?=
+ =?utf-8?B?bUpOeHlkNnl3bVdzc0RTWms2bmF3aE8yc0MrMjFhNXRrK3dZbC9KWDhFQWIw?=
+ =?utf-8?B?Q3p3eWExM0FxazM4OUxwYzNrd3dMMkQ0d1I2THN1eVBIS3BPUzNoQ0VrQjBE?=
+ =?utf-8?B?cHBJODdiNHdFMnM4MlBVN2M1WXJDNXVNTEk0aVo1QkNiVXYvR0pBTjlzb0R1?=
+ =?utf-8?B?dmFUUHJHYWFjNUxmNjRlYWlGcUZSL3VCeVhSS1M4dmJwU3RwUS9DUnJ1aldV?=
+ =?utf-8?B?SlJNcmVzZmk1UnVJLzQ2MXprL0hNdXQ4UVZtVkxRUXBMeVRhSldNTHROaXhW?=
+ =?utf-8?B?TnQ4dmpwM1J0TTA5Zm8wZnQyVnQ5RUsyTThTT1djMFk0YVJPQWxvWUxXQjJr?=
+ =?utf-8?B?amVoeXFHUnlteEc1SE1GalY4MFNqVnBnTnFyV1BnZWROQmdCbmQ0WndxeWFF?=
+ =?utf-8?B?cHVvQ3dETVVBeEFZVkU2YXlpVkNDSUV4RHRRT292YjN3UlpjTXY3cnNqVDEw?=
+ =?utf-8?B?YllFRzRlcXpNM1U2QlFERjdlaVN6UTduUnhrQUhSMnI2Uk9uRTRWOVVxWVpD?=
+ =?utf-8?B?NzBRNUswaHVRYlVrYkx4bXVyUUExMnFlVElxSklqMUNUNnROSGdKWjdPMWpV?=
+ =?utf-8?B?MjhTUTlUUXprMWQvY3hOVE5QZCtYWUNVWjQvanNyZ1FuNXJQUXVJS1duZnk5?=
+ =?utf-8?B?TEVsanZjQUtnTnFjdlhGZUttblZvYVlkMnJIRjFvenJCUlFBWmhUQUh5N2Mr?=
+ =?utf-8?B?WThCYm9mNWNiUnoxTnNNVjZqMG5Sa3lCQ1RiUi9adzduVFhjSFlIVkVlbFYy?=
+ =?utf-8?B?Y2xXekRmelJDOE4xRU01OFhuVHZ4dU0yNGQ0K3lSZytoQ2RldG8vaHBPczJ2?=
+ =?utf-8?B?UFhQZUcyYVpneUk2MUdNSVUrYWRleHhObXhsVDROVk9kalg0NzBaK3J2RzJm?=
+ =?utf-8?B?dTZLck9yM2F3cStxZGtUcWhncCtHemg5ZENhNDZUR0l0V08vN0FlZ3pCdHdy?=
+ =?utf-8?B?ZmJmSXZyYUs5TmhLaHhIRVR6MVdteURDbTNlL05yc2VsTDg0dVRVTzhVTVds?=
+ =?utf-8?B?QisrUitCLzFGS0lBaDRodFdKcjZIalFiUWh4b1pHckgwRjljQy8xL2RicXNQ?=
+ =?utf-8?B?dTNmU3NIdVpwaXE3WmNsTFlhTElWMG1OL1BaMThBUEJGUXN2KzlQN1FDa25G?=
+ =?utf-8?B?QXkwVGNmeUhTOFlGRkJHK2xMM2NSUkxKbFExeCtNV2RYSXRCdFVoNGtSUEhY?=
+ =?utf-8?B?TjdpYWtFanpwcDluUGllemY1WG1tQ3F0M2VVR1cwM2I1ZUQ3bGpKWmdkM1RM?=
+ =?utf-8?B?cWxiNlNMWFlCQVFtZ25aY1JnQ0Q3cHgrMUdvU3d0Qm01QnNicEZtbnpiQ2p5?=
+ =?utf-8?B?NXhLazBZd1drVVJOUHFIdHdBY1piY2l0V2c5L25YR1BJbllCRFZNNmNaUlZk?=
+ =?utf-8?B?OW1OaDhERHJ5NEdBOXlxWVFERWdNRUozRHNiQjU1OEtRenBOSjduaHFYZ0tL?=
+ =?utf-8?B?MGtqbVMwRGYrRkp0VEFoTkF5NERmcVhTcjZjaC9LY3U3dnFPOFZOeFZxNWd0?=
+ =?utf-8?B?ZUVLWjFDN1ZrUjEvSCtFOG03NEZrazFCSXY5Q3AwY0VXdmxMVGRwT1poK2Mz?=
+ =?utf-8?B?K0UvU3BEM01PZmpvMzJHK1ZOM04zb3JvclBLMmZUc3pQSGtiMm9wZERvOXV6?=
+ =?utf-8?B?ZmZkcHAraGhUZlpaNVVlMU83b0lQcjJLSXE5M2lUVnU2VVBuTDhUWE8rZXly?=
+ =?utf-8?B?bDRhbDhMR21sT25OWnRGam94K2FraU8rWGJFMUQ2S2pOZE1pakR3Zz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8b8187be-da4b-474b-49c6-08df5a9d6a4e
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:20:25.2585
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yB+dzBAO5xEmj9PcS199theiJaCdQYw0xcK3g7tTzYWz8ibDWApHZomGo1uxgnYxfecibVQd1Jba9lV6pAZ17Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR12MB9506
 
-Hi Lukas,
+On 12/12/26 01:10, Jason Gunthorpe wrote:
+> On Fri, Dec 11, 2026 at 11:24:24AM +1100, Alexey Kardashevskiy wrote:
+>> On 10/12/26 00:00, Jason Gunthorpe wrote:
+>>> On Wed, Dec 09, 2026 at 11:35:18AM +1100, Alexey Kardashevskiy wrote:
+>>>>> It is not multiple devices, nor is it locking "in flight" it is you
+>>>>> cannot disturb the VM's context from the host.
+>>>>>
+>>>>> The host cannot fetch measurements while a VM is running if that fetch
+>>>>> will cause the VM state to be mutated. Very simple statement.
+>>>>
+>>>> I get the statement. And the state is "digests". What I miss is how
+>>>> the host can mutate the state to corrupt the guest. I am missing
+>>>> some assumptions here or I badly misunderstand the specs.
+>>>
+>>> Guest triggers a collection
+>>> Host triggers a collection
+>>
+>> Here Host should stop and wait until it sends the digest to the
+>> guest.
+> 
+> It can't, the guest is not required to issue only one digests call, it
+> could do more than one and the digests are not allowed to change
+> between calls. Right?
 
-Gentle ping on v3.
+ahh! I have not assumed that :) well, not necessarily, why?
+
+In my case the "get digests" call is unavoidably wrapped into a VMM call anyway so the HV cannot be bypassed and always sees some attributes of the call (such as type) and whatever the guest provided for the HV's use in addition to the encrypted part for the PSP.
+
+And right now, on the guest's type=="get digests" request, I am making the HV call "get measurements" so the guest gets a fresh pair of measurements+digest as I do not see the point of asking for just digests. Do we need to change that?
+
+(I should have sent the GHCB spec draft sooner, sorry)
+
+
+>> Because it is lot more likely that it is not Host but Guest#2 which
+>> triggers the second collection.
+> 
+> WTF is guest #2? See my email to Elena, it is fully broken if guests
+> can cause digests of each other to change.
+> 
+> Each and every function gets its own digests storage. That is
+> essential!!
+Then why bother storing a digest of something if you always want fresh version of that anyway?
+
+>>> No way, the device is free to change its measurements on every fetch,
+>>> you can't guarentee the digests will match like this.
+>>>
+>>> You must block host measurements once the guest can view the digests,
+>>> or provide an API for the host to do a collection without updating the
+>>> digests.
+>>
+>> I see digests as 1) a trusted component of the measurements 2) an
+>> optimization to know if measurements are still valid. Correct me if
+>> there is more.
+> 
+> It is not #2 at all.
+> 
+> The only purpose of the digests are to provide an authenticated
+> channel for the TSM data that flows through the host because of how
+> DOE was designed.
+
+Correct.
+
+>> When the measurements change on every fetch, why is the guest happy
+>> with an old digest vs fetching the new measurements every time? I
+>> struggle imagining such device and if we want to ... reattest it on
+>> the go?...
+> 
+> Measurements are really only a point in time thing, you capture them
+> and use them. If you capture them again they can be different, but the
+> first capture is supposed to constrain what could be in a later
+> capture.
+> 
+>> I remember your colleagues asking me if we can read new measurements
+>> every time from the device, then the 2) goes away.
+> 
+> You must always read fresh measurements, the guest supplies the nonce,
+> the nonce is random every time.
+
+Right, so what is the point in reading just digests again?
+
+And also the TDI report - some want to fetch from the device every time so no point reading just that digest as well, they want the freshest pair of blob+digest.
 
 Thanks,
-Ziyou
+
+
+>> Anyway, the PSP fix I am thinking of now is modifying the PSP's
+>> DEV_MEASUREMENTS to take a TDI context (in addition to the DEV_CTX)
+>> and store the digest in there (+special case of TDI_CTX=0 to say "it
+>> is the host's digest"), this should do, right?
+> 
+> That broadly makes sense and matches the API that ARM has so I'm
+> confident it will get things much further along.
+>> But there is this 'tsm provided nonce' flow we haven't worked out yet
+> as well. Hopefully next year I will learn more about this.
+> 
+> Jason
+
+-- 
+Alexey
 
