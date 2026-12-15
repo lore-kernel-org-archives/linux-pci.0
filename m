@@ -1,155 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351702;
-	b=Y40wrOq+Bb/9kfBl4pWV76UbY6E232JHicA0jrRus9v/bJ8tdrA2PvDXMoyJmiMKw8OS
-	 USf+rObcCXGWhru4QlKjjAYnlQT7AttX/C34LVAr/n2jMhHyYupffm2Z1xiXZlWz/huM/
-	 qkteUVJjDz114AZ4rl+c/ZoJjsDj10WJgf2N6lbQcZLIeHLJsCOMIOw3MLrWrrwzr1jxn
-	 eSrxdsEN9Um85ZteVOKdTVjwXIwDcVDtlWFz0UiP6eiXQ3tlhnqdzTAqoYWQoiPsLCFvE
-	 UaMAIP7FiNMUqunBSm4t+Oi6135Ph8YVHfr8pDr6gmx/xXpXk5xq43KKKkFBHNJ+InQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351702;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:Date:MIME-Version:User-Agent:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iSsuFPQQSxzqwXJNtWSca84teMf3DHe5TjrZOzJnEcE=;
-	b=t1kgY8yOi0JyQGROAS+ctj6A/Mawwzt8n8Yj/Uc9z7gBC7GwmJTyU3gyHoZduFx9OAIv
-	 PkiEy9xcdIO1eUDV+Wtx/JUAxvVMStc0iNC7YLp0qmokTuHKkcQHhWJZIMr2hNM/xT8F9
-	 zak9rZgMT8ymKHojcqnK1iQThpTEOIVlbWMdxZEprOLUUBIElxLXkIEfJfajxEawqj0Mh
-	 mnfBe7oieXoVt6t47AK+gyvhif3fkE5qr9OU2eN/PbsMixs5S3H0Y+IBJb8cxQJ7FmzKI
-	 4IIQRDbnAcR8jqWXRs9TpHzKCXHKexA5UoFiPSxMfvfBk7chHZ2Ga1Ul7D/UbikbCYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O2I8y6bU;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797351975;
+	b=XD4BkHNz+zsmQTJcP2D4BxeVsVxPXjy2ByDQ3LY/3E3R6Ih8JGi8FJI5jM1Z84DJfqEs
+	 w0YDRT82z3lPIr1EURwGKHzp51iecp0t3d+MdXpW7DlhoIV+xkQhQS7Tz1ekaA+e/vz25
+	 eQlctBDcwtYGwZ8xSJDjVWY32JuHm/f6VOucPolL+LGRcraKtBTZG7OZVRLM8d0DjE/Wg
+	 OuVUIk/La+VaIb3xl7Z4n4ofc/rrI7L2tbNzp3xISJxdT+8j8rBqcfgBNhFukR3JJsnSc
+	 G8UWKggrV4G45ECIKY4VNaMiDT0FqyeEXKHvK/6fiAv7bYPpVBqK4rBV3JIiqRLTyvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351975;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Y17aRB6FSV5fN/EeezOK7XS/6UQiwzyVUO4+j4skGcA=;
+	b=l4niZzBsAQPAcOQUldPyILQ45CRSDhezcjQ0R4+16jss00oQfLm/Stc9Q+gF4uiJFht/
+	 8LIAZD8EH+SGLsfdlVsYX7gQ6OFOARjMzCFGEx3ArJii2b+TKroGoeS96+Z8JzuzW+5Ws
+	 4rJ1vo5aiCGz72wHkv+oQTCLVqrCrXUXejZvtvC9NrY1LrHk9MCOIiNya4tvDMB8ySPYF
+	 7qF0Zkl7b59JeLwrLO3ftfDWHi5xAvkBH06Nb1e5eMK6u5iPgBOI9p6zbjonP2cGcPC5x
+	 nqkBpgB4D8Ck5qHVYVJqujs98qCku4E8uc0eNr7bf67E4h+yl2ZaHd0nPfUqlmp9Zmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=OHtkBS49;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.54
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010054.outbound.protection.outlook.com [52.101.84.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272FF606A31D;
-	Tue, 15 Dec 2026 16:21:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 272FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA076606A31F;
+	Tue, 15 Dec 2026 16:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA076606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O2I8y6bU
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0JR03555479;
-	Tue, 15 Dec 2026 16:21:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iSsuFP
-	QQSxzqwXJNtWSca84teMf3DHe5TjrZOzJnEcE=; b=O2I8y6bUKaVuEmPzCUY0to
-	Fur7C/MGhmEdEP2JP2wksJOKcjbbAnRr3rsA07l+Lh5nNAWaLQ0BWc3gv4x310AO
-	xdQduKpQhnB2wK13rD9gXQO2/vOzF+GgU78khdjaH2tdNNs8Lg25RCRi/EjO0gMb
-	w5neRhuuTVMWSBFmFVLauS6lZH89v8zPUttGu7FtktVMhxDYYAlxP0jGXaqBAwyM
-	z+bWK4n3cT8EhzDM1sl4sDCfmdTh8uWT862rz8lyfyKxAkd3z5lfhWVLeSJstJ9r
-	+HFDs+hBpIlMbG96PP6boYvSNHW8Gg01EoGiby2PrXdgjESvONKs8LsdBcj8CI6Q
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfqrs3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 16:21:38 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFE8StA2581777;
-	Tue, 15 Dec 2026 16:21:37 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725rg49-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 16:21:37 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFGLaGm66847114
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 16:21:36 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1C4D958062;
-	Tue, 15 Dec 2026 16:21:36 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11E9E5805C;
-	Tue, 15 Dec 2026 16:21:34 +0000 (GMT)
-Received: from [9.68.2.134] (unknown [9.68.2.134])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 16:21:33 +0000 (GMT)
-Message-ID: <eb8171f0f91f90a0b8b4220b18029bf31950a6c9.camel@linux.ibm.com>
-Subject: Re: [PATCH v6 4/4] PCI: s390: Handle ARI on bus without associated
- struct pci_dev
-From: Niklas Schnelle <schnelle@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org,
-        virtualization@lists.linux.dev, Heiko Carstens <hca@linux.ibm.com>,
-        Vasily
- Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger	 <borntraeger@linux.ibm.com>,
-        "Michael S. Tsirkin"
- <mst@redhat.com>,
-        Eugenio Perez <eperezma@redhat.com>
-In-Reply-To: <sashiko-outbox-250091@kernel.org>
-References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-	 <20261204-ari_no_bus_dev-v6-4-855e75237600@linux.ibm.com>
-	 <sashiko-outbox-250091@kernel.org>
-Autocrypt: addr=schnelle@linux.ibm.com; prefer-encrypt=mutual;
- keydata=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
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 15 Dec 2026 17:20:32 +0100
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=OHtkBS49
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wp4E/kfpO/3zinPMYBeWTPvvJ4aVLbu+vXDDG6m6Dk23m0xYtxL/vhGhCnop5A5GX0eK3ODrON4gwZ7gCx+6VgAopchak+DvaI7+6jHmmc5z2z598NpWwsNHn7Xp+tOmcBRePvRqvwTRygdUyiFrPB94+EUycqPj6zoXOKgKgHifrUBLbfTraE+/bNn6HcvytkuvhAfl4oKROfrlHPNSJW7wpY+ZOyEfLwcTZ0xvPGLwrju1Xq8Fbv/u4E0I79nx/VHuyZ8+4v2GDqf0oWHwEyNq20h4AAcY5hZyfY7xTADLjFDyU2V85r8FLww0/VYCie3x7ArVksLVk0CiNcmTBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Y17aRB6FSV5fN/EeezOK7XS/6UQiwzyVUO4+j4skGcA=;
+ b=LnBzg5hKb8RDGFXrjs8YYqdi7vSkXr+MKc3wga1p9rqFeOFTh05NwgleNwOiHCpGOt/6dJVK4kXJ2Bds4nnJeXJvrYZu63DkxHMGbwUYA0veb7kEqkO3YuT16AQFucaZ6vdUhRm4tkNHyNsCwG92WCmbB30YEsURgt6e71dekUTK8vvqotBtVW7YfDotd2Tdoou7pwS22TI6L2jYdwdqXgK0iOcfznkCMg5EGmJRWHLnziXjp+UytxZYXFb2Txd4CH5jOdOp/RAnOjNPWRsB2TwO9YuIpkfAXCvI10hNN3HK9kOV0hngebznqa2ZG6kkMWqha+UYPzaDOsEheVUnow==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Y17aRB6FSV5fN/EeezOK7XS/6UQiwzyVUO4+j4skGcA=;
+ b=OHtkBS49ibjNBLKtO5ws+OHDQ0nya1lXriAakBWGEEYTZHYaKQpP9ybFah5y22JPdW/obV7F48a0cPxbqq8CtXir6IXk0ccSXKI4DXBdKZDjwo+/g0D2TewLp1Q9JZNPa3ZWSMtSIWPboQS+KPd5ZFSfVK6ilVbi4+5MSoFL1oO1WRTIny9YSqiyNc4M/G1VRrTlwxya4oXgWnoOBEXsIYSsbFNQdWbbMplIsPpsJQG/hOfWDIgwWT5oMJ9buEnmFus8rARNZW7dF4lZ+XtkJpSMkZQWk7BfxUZgs5df9Hqz9BSPMzfaryroPo7RDFGXSukmVbGWrlWBDxGLuFaqmg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM8PR04MB7457.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 16:26:12 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 16:26:11 +0000
+Date: Tue, 15 Dec 2026 11:26:00 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Wei Huang <wei.huang2@amd.com>
+Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
+	shuah@kernel.org, nathan.lynch@amd.com, mario.limonciello@amd.com,
+	Stephen.Bates@amd.com, tycho@kernel.org,
+	suravee.suthikulpanit@amd.com, rientjes@google.com,
+	John.Kariuki@amd.com, jic23@kernel.org, weixugc@google.com,
+	bhelgaas@google.com, Shyam.Iyer@dell.com,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH v1 00/44] dmaengine: sdxi: add userspace control and
+ management support
+Message-ID: <ayFqGOqR_CsUc9dW@lizhi-Precision-Tower-5810>
+References: <20261119202321.1734355-1-wei.huang2@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119202321.1734355-1-wei.huang2@amd.com>
+X-ClientProxiedBy: SJ0PR13CA0148.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c6::33) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -159,197 +100,315 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: 9o_iMNypuEdc_aVCL9ZQTnmicchWj4es
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX0xxY2pXotuUA
- nuZoxk4Bp7qPt1cCNTbPmfTywMszoFgLnDrBiqwW5tiFqyueMq5No1FsI2CoFtQDogaXKBld5PD
- 6+sV38ykjrpi/ftKzoctNYeTGb6GYp8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX2r1J17dJOBOr
- VFk0KdSisVn77HAcN53u8mh9EL8smFgs7D9cD7tIi9Bqb1QhnoTdgqCMxTzr+zoi6oNPZec8Z5O
- 3ln5GZAWnrnHGwD+6yK2wxpBhUND1if3aJx5dyxYrRqIS1UKHYb95PpP6V9klQ62UGEGiTprJTv
- 3c6R3FJbZasdWdZD7W0JJOtvuYDuC6S4KHCdr2gMba9GgtFS51P+6BmJCnzwD+fPyl3D77KTJLD
- CLE8ssIdsvMYBhA7UexZoklleR2of8nXkzZZWf9FO7FOo412DRcaWuFMSdn7+qMaljGrcUZKbam
- Wsph2PeCB9LXz7V3+6NoMkk5HQB7eOna/u7h47oE8mPRhgmYwiPVRd5EDBIGcHo1PzzE573GZJd
- YfcsdhBc7e1VA0Sh2m2pEQsYRUmvqTEnTSd4ghv0jBlHoKy1sqAjD3ikdSZLYX54i8QioAJSImF
- GxQxl29vxLNQJOOPgdQ==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b216912 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=4SVnw2w_rJAND3A-um0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 9o_iMNypuEdc_aVCL9ZQTnmicchWj4es
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150063
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7457:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a9c4dee5-2c4f-4ecf-8bc8-d66292e91170
+request-id: 8b2646de-d34e-438e-b1af-08df5ac82187
+X-MS-Office365-Filtering-Correlation-Id: 8b2646de-d34e-438e-b1af-08df5ac82187
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|7416014|376014|1800799024|23010399003|366016|11063799006|56012099006|261009223027099003|6133799003|3023799007|22082099003|18002099003|261028144727099003|261021121427099003|261102124527099003|261102123227099003|261021123027099003|261022113327099003|261022075727099003|261026140227099003|261026121527099003|10067099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	XhjhmtuNSikfehODvKIAk9PsRUsCHhw33Cy4KxjtEL1tRKnyDi1qM9zYynYaEbXOJA0oEsj7v1YAh3VxU1ZftfAp3j+zR7380bHT2T7p5KaJ/S8+FkQUZplyuE3ugJz5Cmov0rKYRU28aIOjJkQuA9J4n8dkWJ2G3o6Ybb1Va4wk1kpb1zTsHC4lFrlxy4IViVmO9w7v432NIIlwRToDSpytl+cTUzEemTHFXLxgZ1vqkoveUFO8PRutb/9y8IS4gFj6F2dk0WUP9bImZ2vYQLDP17y1/iFq0JoJK7wIkR9VGSJy14LawoRJJHR1qJ/aV6Buhg1kXTxXNZuzO2VeVRgXkMy5uot437fYpg5NVaIxMusOAPIDfGmFIeMHpt/oB5AmCYe46fDDsrXM9pMomonAv6RbvOl2x4I+CP/6HvFIKJ8nEnfERYTRFewGc29luLzZcjDNpUf1ZUKX1EDFBQ9nXZLYFLHn8Z6s8tSO1GjDMbHzCk9uLx9OoNtbsdDPSbYCjDhAXQ5zR/CXK6Lj50nJXacTuoQ5Kk5KTCD0FT9vVkL+BllTke0ES+Q9GZpyuaAvA4tgAmVM+Foll4U1GPTrL7Hwj1G/Vvz6qHAJMu2VZb7VCD9ha7keG2AjXmZb
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(22082099003)(18002099003)(261028144727099003)(261021121427099003)(261102124527099003)(261102123227099003)(261021123027099003)(261022113327099003)(261022075727099003)(261026140227099003)(261026121527099003)(10067099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Qnws+ysEavOe0xKGrWlKoY/DGZskvOu15yoV5sbR8CrZHGc5DS/F9Bg/9hV3?=
+ =?us-ascii?Q?L0hSAPa1HX0jCT5iyIlbvXKKK80/HAsISJUJ0xuD09wykiz3murDtPWqKZS4?=
+ =?us-ascii?Q?NOoiNaEuiBXLft9kI7ZMGvKSque2X3xmZnmTyPIZqb9TpkPBwHBHNjm5WAv9?=
+ =?us-ascii?Q?YVeK56o14Q11Rk1sHG9bH7PnTz5SRUeOpjXHT6Kl9EPZxMuSfCh/MMmE7+Z+?=
+ =?us-ascii?Q?xsU/qu0lmrXPHry4gPguUC7969cnrHYIXvcoBqGHaJfxRfU3K8mNmuRHSfk7?=
+ =?us-ascii?Q?lZTuHNFvY/rZmaePViVAti5Bjm5qwQS6Xt3Ihl51EJ6zH3uz45ORCg95yqqr?=
+ =?us-ascii?Q?t4DQtK8l+E7xF5830sB6bYZPb2BIIEBxujsFWEi7P7h1hEPFsmcQaUd1pjvQ?=
+ =?us-ascii?Q?N6jH76dvRpgKg/g4+KQHhHJBhgf6hbV7WWTP7x9OC0Bvw1A7F4uV/1AF4Bbn?=
+ =?us-ascii?Q?CNmwaAD1wGaPTuP0jwQHWVibqTG0MESG65iP8+ngOBnXA+1Eurw9yMRuTzhc?=
+ =?us-ascii?Q?pXXDlfJG+GeHeOQZwy0aJByntz+CVWLQFrVem8ziJQnCZ6D1qK3JNdPlDQm1?=
+ =?us-ascii?Q?fYpBOSDwyIxBYZZZuL8r5glMoLO1NPboqwPXJll76f11YkYfj1NvpKyFMYlX?=
+ =?us-ascii?Q?MU6PRn6CNgzrHvNg6M5+CGts8vuKldm9+Cr/sybcNubT5Ix5U6dAVJYZalJu?=
+ =?us-ascii?Q?Ro+OLLiHHuQpLvw3h9XiO1S+hJyt4sxZQH31TJ/k1yMHjAfvkhi2ItaS0Af6?=
+ =?us-ascii?Q?ao1DtKJcegBbZozMpNaFtP1yVFUGaaS4S2b5W85Lw77IkICBmI1O/lBY38Aa?=
+ =?us-ascii?Q?cqx4NFqJDy/57xKmz51+VjbDXHMDE0S+APia0vi/XIGh0dGiOT5OvPzvUFtj?=
+ =?us-ascii?Q?I+9f3t5XNFvOQmviNlepBLPRT63uarSJTJaKP9Y2Ug5IjqTlItOpo9MsszGE?=
+ =?us-ascii?Q?s3pW9Om7irEiHZVLRtzyNY/1JjPEWoMySIs/FoD9xuV76VY/6WDXCr8OTVGD?=
+ =?us-ascii?Q?V5HgVRqpZfemyxxoL5dd/wvW/WCccokFHbtOtsYrUUTcoaAsjWDNOPjEPTQk?=
+ =?us-ascii?Q?1/THrh8SjqG95iJnEttHtLJ3HN9lqy0wI2qRoMSrJWhqCdadxUJktkQOgh+w?=
+ =?us-ascii?Q?oNd1WQRqaR+DiNZbIhcvTko0zmmRu2NxO7E0SQN3K1jqHRtmnqxlx3cgyyIA?=
+ =?us-ascii?Q?02B0pcPJam4yJcDknHf4TekQ3xpgQ87kXYmmy9yUjqeUSpAjaIY+Sba5FJ/W?=
+ =?us-ascii?Q?FS/52CtWJ6IOwSg4r8JuXih1ooBHlISzwASc0J3+a1NOU2YoBdklZfwWeMAl?=
+ =?us-ascii?Q?KQi0So4HgTHjgTxR3i4Q20ekQh+HpfsK5JfLOUse0vYB5zBtP0JoIQgP+UVD?=
+ =?us-ascii?Q?KcwCICQUkU3GjGHInb6IeaftpZwilBHCnmiFy102+0E5loZgFq6IKiycJTmK?=
+ =?us-ascii?Q?uCdzd6knBci03zftnyX5ZbW7/S3lUB/r/ccaH4P6YFyiThebB09LfdETXX3+?=
+ =?us-ascii?Q?xjwWNWq1I8HLM/u9uMVChUc80e9bbmokvJwE6Dkghp/aFK74SOUAPNq8XwaF?=
+ =?us-ascii?Q?qD1qeZn8FXof5MTirIUV2MJw6ga62yhSs6DX3Fgn/Ix0bCgi38aZDZIubUzJ?=
+ =?us-ascii?Q?sBvlp7D5oFf066mYtN+/2DHekIYiePvOsNlBPboTfM46guVcmJV5bBvgridE?=
+ =?us-ascii?Q?kogDRkkDE3eMM3tyqorJ0zxQJPAKVgH6L63gzZz6qSpS6iqTHfd0HpEFlQg1?=
+ =?us-ascii?Q?FKotOTx40CKniVwFQVacfmPC2qGhQ6L4VJxz9zEUiJIiGlg/PzYd?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8b2646de-d34e-438e-b1af-08df5ac82187
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:26:11.4943
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XkNnTe4iPJpWr6KoE8feWYuzGiDN6xJxZYnzMmnsKTWJ13r0REDxOPIN2wUS6nGZ6q6NpetGuL4Q01uPQS6nrMLUnNnapguvEEKMTfqsk3C5V/t1J4Yfk+L1MlnTRVEB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7457
 
-On Fri, 2026-12-04 at 15:25 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] PCI: non-atomic bitfield RMW race on struct pci_bus
->   ari_enabled
-> - [Medium] PCI: s390: bitfield race on bus->ari_enabled in
->   zpci_bus_create_pci_bus()
-> - [Low] pci: pci_scan_slot() can overflow devfn on bridge-less ARI
->   virtual buses
+On Thu, Nov 19, 2026 at 02:22:36PM -0600, Wei Huang wrote:
+> This series extends the existing SDXI phase 1 "base" driver with versioned
+> userspace-facing interfaces for the native SDXI software stack: device
+> discovery and management, process-owned execution contexts, and a
+> constrained vendor-extension framework.
+>
+> This series applies on top of Nathan Lynch's phase 1 "base" v4 patchset,
+> ending at commit b8b01d7ab1e5 ("dmaengine: sdxi: Add DMA engine provider").
+> This series is available at:
+>
+>     https://github.com/AMDESE/linux-sdxi/tree/sdxi-phase2-upstream-v1
+>
+> At a high level, this new series adds:
+>
+>   - A versioned ioctl UAPI and character-device interface for discovery
+>     and management.
+>   - Userspace contexts with process-bound context fds, SVA-backed rings,
+>     per-context doorbell mappings, and eventfd interrupt delivery.
+>   - A typed vendor-extension path that accepts structured requests rather
+>     than raw descriptors, plus an AMD QoS implementation.
+>   - Test coverage (KUnit + kselftests) and MAINTAINERS updates.
+>
+> Patch map:
+>
+>   - Patches 1-9: hardware and admin groundwork (feature gating, hardware
+>     layouts, admin operations, context hierarchy, RKey setup, error logs).
+
+This is huge patch set. can you split to some patches sets, each set below
+10 patches.
+
+Let me review 1-9 firstly.
+
+Frank
+
+>   - Patches 10-13: userspace-context foundations (resource separation,
+>     process/SVA and context lifetimes, eventfd delivery, and fatal-error
+>     cleanup).
+>   - Patches 14-27: versioned ioctl UAPI + character device (discovery and
+>     management, context-fd operations, vendor plumbing, tracing,
+>     suspend/resume).
+>   - Patches 28-34: AMD QoS vendor feature (capabilities, configuration,
+>     assignment, telemetry), with KUnit coverage.
+>   - Patches 35-44: kselftests (context creation, dataplane basics, error
+>     paths, ioctls), plus MAINTAINERS updates.
+>
+> The interface is structured to separate management from the dataplane. A
+> device fd represents one SDXI function and is used for discovery and
+> function-wide management. SDXI_CREATE_CXT binds the caller's mm through
+> IOMMU SVA, programs userspace-owned ring state, and returns a process-bound
+> context fd for context-scoped control and mapping only that context's
+> doorbell. Userspace submits native descriptors through the SVA-backed ring
+> and mapped doorbell; context interrupts are delivered through a bound
+> eventfd. The kernel owns and validates context and key tables and issues
+> administrative operations for lifecycle and management requests.
+>
+> Function-wide mutation and RKey management require CAP_SYS_ADMIN. Context
+> ioctls and doorbell mappings are restricted to the creating thread group
+> and mm. AKeys written by non-admin callers are limited to the local
+> function and bound PASID. Vendor handlers authorize typed requests. AMD
+> QoS composes descriptors on the kernel-owned admin context and is PF-only
+> and CAP_SYS_ADMIN-gated.
+>
+> Companion userspace projects are available at:
+>
+>   - libsdxi: userspace library
+>     https://github.com/AMDESE/libsdxi/tree/sdxi-phase2-upstream-v1
+>
+>   - sdxi-cli: command-line tool
+>     https://github.com/AMDESE/sdxi-cli/tree/sdxi-phase2-upstream-v1
+>
+> libsdxi wraps the UAPI and provides device discovery, context lifecycle,
+> key management, event handling, and vendor helpers. Sample programs
+> provide quick tests:
+>
+>   $ ./samples/memcopy --dev /dev/sdxi0
+>   $ ./samples/cxt_intr --dev sdxi1
+>
+> sdxi-cli is an SDXI management tool built on libsdxi. Representative
+> device inspection commands are:
+>
+>   $ sdxi devices
+>   $ sdxi show sdxi0 --verbose
+>   $ sdxi attrs sdxi0
+>
+> SDXI supports vendor-specific extensions. This patchset adds AMD QoS
+> management through a separate vendor handler (sdxi-amd-qos when built as
+> a module). AMD QoS userspace management is provided in sdxi-cli under a
+> vendor namespace:
+>
+>   $ sdxi amd qos cap sdxi0
+>   $ sdxi amd qos status sdxi0
+>   $ sdxi amd qos assign sdxi0 --pool 1 --cxt 1
+>
+> This patchset has been tested on both bare metal and virtual machines with
+> a passed-through VF, with the SDXI core, PCI driver, and KUnit tests built
+> as modules.
+>
+> SDXI (Smart Data Accelerator Interface) is a SNIA standard for a
+> memory-to-memory data mover and acceleration interface, developed by
+> industry contributors including Dell, AMD, VMware, etc. The SDXI
+> specifications and related material are available at:
+>
+>   - SDXI v1.0a and v1.1 specifications: https://www.snia.org/sdxi
+>
+> Thanks,
+> -Wei
+>
+> Wei Huang (44):
+>   dmaengine: sdxi: cache hardware version for feature gating
+>   dmaengine: sdxi: define key and error MMIO registers
+>   dmaengine: sdxi: define SDXI hardware layouts
+>   dmaengine: sdxi: encode admin descriptors
+>   dmaengine: sdxi: support timeout-aware completion waits
+>   dmaengine: sdxi: support the full context table hierarchy
+>   dmaengine: sdxi: implement synchronous admin operations
+>   dmaengine: sdxi: add core RKey table management
+>   dmaengine: sdxi: handle hardware error logs
+>   dmaengine: sdxi: separate context and submission resources
+>   dmaengine: sdxi: support userspace context lifetimes
+>   dmaengine: sdxi: route context interrupts to eventfd
+>   dmaengine: sdxi: kill user contexts on fatal errors
+>   dmaengine: sdxi: define the ioctl UAPI surface
+>   dmaengine: sdxi: add internal ioctl definitions
+>   dmaengine: sdxi: register core character devices
+>   dmaengine: sdxi: implement fixed-size ioctl dispatch
+>   dmaengine: sdxi: implement userspace context file operations
+>   dmaengine: sdxi: validate and copy key ioctl payloads
+>   dmaengine: sdxi: implement RKey management ioctls
+>   dmaengine: sdxi: implement AKey management ioctls
+>   dmaengine: sdxi: expose operation-group discovery
+>   dmaengine: sdxi: implement typed vendor admin transport
+>   dmaengine: sdxi: expose character device attributes
+>   dmaengine: sdxi: add PF and VF device naming
+>   dmaengine: sdxi: add SDXI trace events
+>   dmaengine: sdxi: support suspend and resume
+>   dmaengine: sdxi: amd: define QoS request formats
+>   dmaengine: sdxi: amd: add QoS validation scaffolding
+>   dmaengine: sdxi: amd: build QoS admin descriptors
+>   dmaengine: sdxi: amd: prevalidate QoS operations
+>   dmaengine: sdxi: amd: execute QoS vendor operations
+>   dmaengine: sdxi: amd: register QoS vendor handler
+>   dmaengine: sdxi: amd: test QoS validation with KUnit
+>   selftests: sdxi: add build scaffold
+>   selftests: sdxi: add shared descriptor and context helpers
+>   selftests: sdxi: test context creation
+>   selftests: sdxi: test NOP descriptor submission
+>   selftests: sdxi: test copy submission and ring wrap
+>   selftests: sdxi: exercise dataplane error paths
+>   selftests: sdxi: test device ioctls
+>   selftests: sdxi: test vendor admin ioctls
+>   selftests: sdxi: test RKey ioctls
+>   MAINTAINERS: cover SDXI UAPI, vendor files, and selftests
+>
+>  MAINTAINERS                                   |    3 +
+>  drivers/dma/sdxi/.kunitconfig                 |    1 +
+>  drivers/dma/sdxi/Kconfig                      |   25 +-
+>  drivers/dma/sdxi/Makefile                     |   13 +-
+>  drivers/dma/sdxi/admin.c                      |  290 ++++
+>  drivers/dma/sdxi/admin.h                      |   45 +
+>  drivers/dma/sdxi/amd/Makefile                 |    6 +
+>  drivers/dma/sdxi/amd/qos.c                    | 1135 ++++++++++++++
+>  drivers/dma/sdxi/amd/qos.h                    |   95 ++
+>  drivers/dma/sdxi/amd/qos_kunit.c              |  180 +++
+>  drivers/dma/sdxi/completion.c                 |   37 +-
+>  drivers/dma/sdxi/completion.h                 |    4 +
+>  drivers/dma/sdxi/context.c                    |  980 ++++++++++--
+>  drivers/dma/sdxi/context.h                    |   74 +-
+>  drivers/dma/sdxi/descriptor.c                 |   89 ++
+>  drivers/dma/sdxi/descriptor.h                 |   27 +
+>  drivers/dma/sdxi/descriptor_kunit.c           |  150 ++
+>  drivers/dma/sdxi/device.c                     |  423 +++++-
+>  drivers/dma/sdxi/dma.c                        |   22 +-
+>  drivers/dma/sdxi/error.c                      |  371 +++++
+>  drivers/dma/sdxi/error.h                      |   18 +
+>  drivers/dma/sdxi/hw.h                         |   80 +
+>  drivers/dma/sdxi/intr.c                       |  320 ++++
+>  drivers/dma/sdxi/intr.h                       |   21 +
+>  drivers/dma/sdxi/ioctl.c                      | 1331 +++++++++++++++++
+>  drivers/dma/sdxi/ioctl.h                      |   78 +
+>  drivers/dma/sdxi/keys.c                       |  577 +++++++
+>  drivers/dma/sdxi/keys.h                       |   29 +
+>  drivers/dma/sdxi/mmio.h                       |   27 +-
+>  drivers/dma/sdxi/pci.c                        |   91 +-
+>  drivers/dma/sdxi/process.c                    |  200 +++
+>  drivers/dma/sdxi/process.h                    |   43 +
+>  drivers/dma/sdxi/sdxi.h                       |   96 +-
+>  drivers/dma/sdxi/sysfs.c                      |   70 +
+>  drivers/dma/sdxi/sysfs.h                      |   13 +
+>  drivers/dma/sdxi/trace.c                      |    9 +
+>  drivers/dma/sdxi/trace.h                      |  137 ++
+>  drivers/dma/sdxi/vendor.c                     |  138 ++
+>  drivers/dma/sdxi/vendor.h                     |   42 +
+>  drivers/dma/sdxi/version.h                    |   32 +
+>  include/uapi/linux/sdxi.h                     |  569 +++++++
+>  tools/testing/selftests/Makefile              |    1 +
+>  tools/testing/selftests/sdxi/.gitignore       |    7 +
+>  tools/testing/selftests/sdxi/Makefile         |   35 +
+>  tools/testing/selftests/sdxi/admin_cmd.c      |  104 ++
+>  tools/testing/selftests/sdxi/config           |    2 +
+>  tools/testing/selftests/sdxi/context.c        |  343 +++++
+>  tools/testing/selftests/sdxi/copy.c           |   40 +
+>  tools/testing/selftests/sdxi/device.c         |  245 +++
+>  tools/testing/selftests/sdxi/error.c          |   24 +
+>  tools/testing/selftests/sdxi/lib/context.c    |  195 +++
+>  tools/testing/selftests/sdxi/lib/descriptor.h |   55 +
+>  .../selftests/sdxi/lib/fixture-context.h      |  126 ++
+>  .../selftests/sdxi/lib/fixture-device.h       |   44 +
+>  tools/testing/selftests/sdxi/lib/lib.c        |  206 +++
+>  tools/testing/selftests/sdxi/lib/lib.h        |   61 +
+>  tools/testing/selftests/sdxi/nop.c            |   30 +
+>  tools/testing/selftests/sdxi/rkey.c           |  413 +++++
+>  58 files changed, 9603 insertions(+), 219 deletions(-)
+>  create mode 100644 drivers/dma/sdxi/admin.c
+>  create mode 100644 drivers/dma/sdxi/admin.h
+>  create mode 100644 drivers/dma/sdxi/amd/Makefile
+>  create mode 100644 drivers/dma/sdxi/amd/qos.c
+>  create mode 100644 drivers/dma/sdxi/amd/qos.h
+>  create mode 100644 drivers/dma/sdxi/amd/qos_kunit.c
+>  create mode 100644 drivers/dma/sdxi/error.c
+>  create mode 100644 drivers/dma/sdxi/error.h
+>  create mode 100644 drivers/dma/sdxi/intr.c
+>  create mode 100644 drivers/dma/sdxi/intr.h
+>  create mode 100644 drivers/dma/sdxi/ioctl.c
+>  create mode 100644 drivers/dma/sdxi/ioctl.h
+>  create mode 100644 drivers/dma/sdxi/keys.c
+>  create mode 100644 drivers/dma/sdxi/keys.h
+>  create mode 100644 drivers/dma/sdxi/process.c
+>  create mode 100644 drivers/dma/sdxi/process.h
+>  create mode 100644 drivers/dma/sdxi/sysfs.c
+>  create mode 100644 drivers/dma/sdxi/sysfs.h
+>  create mode 100644 drivers/dma/sdxi/trace.c
+>  create mode 100644 drivers/dma/sdxi/trace.h
+>  create mode 100644 drivers/dma/sdxi/vendor.c
+>  create mode 100644 drivers/dma/sdxi/vendor.h
+>  create mode 100644 drivers/dma/sdxi/version.h
+>  create mode 100644 include/uapi/linux/sdxi.h
+>  create mode 100644 tools/testing/selftests/sdxi/.gitignore
+>  create mode 100644 tools/testing/selftests/sdxi/Makefile
+>  create mode 100644 tools/testing/selftests/sdxi/admin_cmd.c
+>  create mode 100644 tools/testing/selftests/sdxi/config
+>  create mode 100644 tools/testing/selftests/sdxi/context.c
+>  create mode 100644 tools/testing/selftests/sdxi/copy.c
+>  create mode 100644 tools/testing/selftests/sdxi/device.c
+>  create mode 100644 tools/testing/selftests/sdxi/error.c
+>  create mode 100644 tools/testing/selftests/sdxi/lib/context.c
+>  create mode 100644 tools/testing/selftests/sdxi/lib/descriptor.h
+>  create mode 100644 tools/testing/selftests/sdxi/lib/fixture-context.h
+>  create mode 100644 tools/testing/selftests/sdxi/lib/fixture-device.h
+>  create mode 100644 tools/testing/selftests/sdxi/lib/lib.c
+>  create mode 100644 tools/testing/selftests/sdxi/lib/lib.h
+>  create mode 100644 tools/testing/selftests/sdxi/nop.c
+>  create mode 100644 tools/testing/selftests/sdxi/rkey.c
+>
 > --
->=20
-> commit 328c80a2ef503c6710f7c3ee7a2cb73d9659c2ec
-> Author: Niklas Schnelle <schnelle@linux.ibm.com>
->=20
-> PCI: s390: Handle ARI on bus without associated struct pci_dev
->=20
-> This commit moves the ari_enabled flag from struct pci_dev to struct pci_=
-bus
-> so that buses without an associated bridge device can report ARI status. =
- It
-> propagates ari_enabled to bridge-less child buses in pci_alloc_child_bus(=
-)
-> and sets it unconditionally on s390 root buses.
->=20
-> > diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
-> > index 36a4807285fad..df2fa3de3e784 100644
-> > --- a/arch/s390/pci/pci_bus.c
-> > +++ b/arch/s390/pci/pci_bus.c
-> > @@ -192,7 +192,14 @@ static int zpci_bus_create_pci_bus(struct zpci_bus=
- *zbus, struct zpci_dev *fr, s
-> >  	bus =3D pci_create_root_bus(NULL, ZPCI_BUS_NR, ops, zbus, &zbus->reso=
-urces);
-> >  	if (!bus)
-> >  		goto out_remove_msi_domain;
-> > -
-> > +	/*
-> > +	 * On s390 PCI buses are virtualized and the bridge
-> > +	 * devices are invisible to the OS.  Thus the normal
-> > +	 * ARI detection does not work. At the same time firmware
-> > +	 * has always enabled ARI. Reflect the actual state by
-> > +	 * setting ari_enabled unconditionally on the bus.
-> > +	 */
-> > +	bus->ari_enabled =3D 1;
-> >  	zbus->bus =3D bus;
-> >  	dev_set_msi_domain(&zbus->bus->dev, zbus->msi_parent_domain);
->=20
-> [Severity: Medium]
-> Can setting bus->ari_enabled here race with a concurrent sysfs bus rescan=
-?
->=20
-> CPU0                                CPU1
-> zpci_bus_create_pci_bus()
->   pci_create_root_bus()
->     device_register(&bus->dev)
->                                     rescan_store()
->                                       pci_scan_child_bus_extend()
->                                         read bitfield (ari_enabled=3D0)
->   bus->ari_enabled =3D 1
->                                         bus->is_added =3D 1  <-- data rac=
-e
->=20
-> During dynamic zPCI hot-add, zpci_bus_create_pci_bus() holds only
-> zpci_add_remove_lock, while rescan_store() holds only
-> pci_rescan_remove_lock.  Because pci_create_root_bus() publishes bus->dev
-> before returning and ari_enabled shares a 32-bit bitfield word with
-> is_added in struct pci_bus, the non-atomic read-modify-write for
-> bus->is_added =3D 1 can overwrite bus->ari_enabled back to 0.
->=20
-> Since bus->self is NULL on s390, pci_configure_ari() never restores
-> ari_enabled, leaving pci_ari_enabled(bus) false for all subsequent scans
-> and SR-IOV setup on that bus.  Setting ari_enabled before bus publication
-> (for example in pcibios_root_bridge_prepare()) or holding
-> pci_lock_rescan_remove() around root bus setup avoids the race.
-
-For the next version I'm planning to use pcibios_root_bridge_prepare()
-as suggested above to eliminate this race.
-
->=20
-> [ ... ]
->=20
-> > diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> > index 404dce0a4f80f..fca0344957c88 100644
-> > --- a/drivers/pci/probe.c
-> > +++ b/drivers/pci/probe.c
-> > @@ -1240,6 +1240,7 @@ static struct pci_bus *pci_alloc_child_bus(struct=
- pci_bus *parent,
-> > =20
-> >  	if (!bridge) {
-> >  		child->dev.parent =3D parent->bridge;
-> > +		child->ari_enabled =3D parent->ari_enabled;
-> >  		goto add_dev;
-> >  	}
->=20
-> [Severity: Low]
-> Can setting child->ari_enabled here cause pci_scan_slot() to pass a devfn
-> larger than 255 to pci_scan_single_device()?
->=20
-> When virtfn_add_bus() adds a virtual SR-IOV child bus, child->self is NUL=
-L
-> while child->ari_enabled is now 1.  A sysfs rescan via bus_rescan_store()
-> calls pci_scan_slot() for devfn =3D 0x08, 0x10, ..., 0xf8 because
-> only_one_child() returns 0 when bus->self is NULL.
->=20
-> If a non-conforming VF at devfn >=3D 8 exposes PCI_EXT_CAP_ID_ARI with a
-> non-zero Next Function Number, next_ari_fn() returns an absolute 8-bit
-> function number, and pci_scan_slot() passes devfn + fn (up to 503) to
-> pci_scan_single_device().  On controllers that shift devfn into
-> config-space addresses without masking (such as cfg0_map() in
-> drivers/pci/controller/pci-loongson.c), this overflows into the bus numbe=
-r
-> bits and scans another bus.
-
-In the next version this will be taken care of by the a check for
-pci_ari_enabled() to only_one_child() as I mentioned in my response on
-patch 3.
-
->=20
-> > diff --git a/include/linux/pci.h b/include/linux/pci.h
-> > index 5cac6b6d40944..f1e66205d21b4 100644
-> > --- a/include/linux/pci.h
-> > +++ b/include/linux/pci.h
->=20
-> [ ... ]
->=20
-> > @@ -744,6 +743,7 @@ struct pci_bus {
-> >  	unsigned int		is_added:1;
-> >  	unsigned int		unsafe_warn:1;	/* warned about RW1C config write */
-> >  	unsigned int		flit_mode:1;	/* Link in Flit mode */
-> > +	unsigned int		ari_enabled:1;   /* ARI forwarding */
-> >  };
->=20
-> [Severity: Medium]
-> Can packing ari_enabled into the same bitfield word as flit_mode cause a
-> data race between pci_configure_ari() and pcie_bwnotif_irq()?
->=20
-> CPU0                                CPU1
-> pci_configure_ari()
->   pcie_capability_set_word(...)
->                                     pcie_bwnotif_irq()
->                                       __pcie_update_link_speed()
->                                         read bitfield (ari_enabled=3D0)
->   dev->bus->ari_enabled =3D 1
->                                         bus->flit_mode =3D ...  <-- data =
-race
->=20
-> pci_configure_ari() writes dev->bus->ari_enabled in process context with
-> IRQs enabled while holding only pci_rescan_remove_lock.  Concurrently,
-> pcie_bwnotif_irq() updates bus->flit_mode on the same port->subordinate
-> bus in hardirq context with no locks held.
->=20
-> Because these flags share a 32-bit storage unit, a non-atomic
-> read-modify-write can overwrite bus->ari_enabled back to 0 after
-> PCI_EXP_DEVCTL2_ARI is set in hardware, causing sriov_init() to clear
-> PCI_SRIOV_CTRL_ARI and next_fn() to miss ARI functions, or silently lose
-> updates to bus->flit_mode.  Making ari_enabled a separate bool (or
-> synchronizing writes to the shared flags) avoids the bitfield race.
-
-This is the issue I'm currently hung up on. It appears real though the
-race window is quite small. But both solutions I can think of so far
-are somewhat ugly or invasive. Either we could put ari_enabled or
-flit_mode in it's own storage unit or we could replace the struct
-pci_bus bitfields with set_bit()/clear_bit() priv_flags.
-
-Thanks,
-Niklas
+> 2.56.1
