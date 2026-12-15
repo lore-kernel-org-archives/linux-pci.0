@@ -1,145 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797324304;
-	b=FdZ46Bg1j6ZWVbcWfwoKXGJMoi7kpRb1i/cDoXey0JI2qxkdstCIU+nZPYt1MPBHaJAJ
-	 ipE4q3A+fWH1cpXabKLuFPR/ouX3UxElSFJDI9F8WcmbQhjURkalHA25P50BYA5L8XLke
-	 Vxq3Gvi808446kfFFLnfJMfxXG4ELGh2t4lzYlMv12VnWbs3kCbdXE6Ztokb9yWawz3db
-	 dLWJyu5zh/7LjrAZjOs3YH2dYwD6x0BBQ7HQRAhTuLCWH7hkzPpAthJA0tM8gXo7m5TYY
-	 tGg+t86UTTNS1dkgr+p+oPNpnrGyjCFV1LlR6gXxM6p9E+g7PoaRpv1vI9KTL6bB5hg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324304;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9U8Vs7uZYJDVJYxbWrTSCEMASsE0cWXon5uIJsugHdM=;
-	b=JdjPPjKHNjWJQ1pX3QYtFi9MRz0STCFS7T5fJKDD+pmD/uowdgkbfzEn7UeJ2p7KW/SG
-	 uGF4uVPo8HhQMO8nLA7qEggYzxUn8QQcnBUaQ0LvKEUoPwCoa+yU1PrmY+UJcxzy/mcO2
-	 IdPjijBEBBwecOgKKVCCO/7KLfY6aNlMIb1P1W4VG6C7hgeNCZvgGsbyK8kzB3WyYnwTc
-	 4a9pSdGQzki2DdNgknXRP9KI7aktjnsZFSc6gF2AFwSE7apPU2Vhi0T/a0ZizXOCf53AR
-	 smZmpvegHSEhMqpIRjnLounJlU/P9nJU+n1Vjjv2BIQGrrynKVK3YS6PqGDYtH9Qudg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="FFLWQKa/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.58
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011058.outbound.protection.outlook.com [52.101.52.58])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797324377;
+	b=JlLyLAzdUuFJxCHyTFoYuzVIvuSNb5+Jtj+GHBVAQgdiNJAnltD3eI8vM3BSmLQZFvYN
+	 wv8Jtg1MjA9FlIB4nfCGDmw7qCeqfouqU8zWLuLnfpvbTdkHcuQ1KeZR3TdgNLT0g7Jk9
+	 OM5MyS725/PwleWdfuHl/GdzWUqmDU+WaC09m97vU5nntFaWEU3JSVy29Nh9Am8tX01Nl
+	 oNUzfrmUb3+wtDoINvZ9mCK+TpRDpXju/BMK5wzLzRCProIeTesDR/mmJ/UiS+ck2HQd0
+	 NtwHbBDKV/prbg1Ux4bwYMHH+Vi3+ooWiDOyHxYX//jcjiyDegSjCOrxgt77F+GF0xA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324377;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=F/u2Q06FGakMDadKKVGXRvDbbX6ETEo+F05m1GyZhFo=;
+	b=x8LroOMnK9DoKXqkiBDOiAHTN2zM563B74LTt16bXWHotYbLdPRn2C+2AdgnGdX2AOpZ
+	 00awkfYl1O4QWB4vVAscsBGWeWYikWFOHvrBcags9B+Xw51eEVR8weUVEoqvBFVIvlSEJ
+	 K403fO6gTDyH5PJ5OWeGyzMRm+RqUFwEfS8SdsBUSm/ugJC43U3dATqsnoIbrMdLPpRu8
+	 Bul+PKSDIE6OGUorFZ42rE/1TpzNj51rocNpjzewFjpgmXgX7NmkVx5ouFsYgbbLXQrWp
+	 QoEowwSvSe/Mxd6+RvkuRHDHJfUmUk2KjuBNP10xDy1gf2QXyZDwjOMlOlHdBQNf1Aw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQsssQIo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1562F606A322;
-	Tue, 15 Dec 2026 08:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1562F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9407C606A31D
+	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 08:46:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FFLWQKa/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dnhHGWxkv/2ja1eRc3qaf5UmnesBPC/K9mBw70xo0MdbxKlJI8cko69r2EAUBG+QwRPqQmb85WDGb66MsRAlyv36Ne9h3hMS6/ZpSHs4sOZdMozFBJRLc3ZzMVn3V2FMfCZTpqQA/Y65RQiRutZ+w5EDGz0NqzeNj+GyQJ6Gg3YvfigBSWBiTXRmSp4qoo0cjy5InqvQVZ3/l7bUBw7gPX75CGMFRzAcccI4GPGN4u9hPC/eqmqi/JGvDMURSi+cxlDnWBZYjdVFu2F++lOlyZyzNIeGo/rxaQKLUalusEYUoh8GJw4XwPfeBhEvDl8HKgaPM591kK5LU+9XhoDZWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9U8Vs7uZYJDVJYxbWrTSCEMASsE0cWXon5uIJsugHdM=;
- b=la4hBGrFceXsNjXC8pkbXbnnutUG1x9aYda09zdB4Qc7FnUBnRUtEkGrhvMhZBHkeCQPL0BMXxcZY5areqALRxngB9IxdVEVo6p6RhA9OpUBRdEtJ0xjepJaagMj/2EAKSuYTQoRBY9KsUq6BwD+/0AmSLbPE3rFEPUurVNNq+Ir44cb5JKQVni3Ty1l2J+aGvLHyz7lmzDg+MIkS1zoD36CF+71ldGV6ezkOjZhHkylcAKn6+d247VN/YGgi9eJ/nELwwO4k9GdDTF2E6oBtPnn0NrDgvCNnEPml1Q4yN7NatZsHvuWPw7A8onO+H+uq3bb/OlOlS0+ZTgtggQqxg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9U8Vs7uZYJDVJYxbWrTSCEMASsE0cWXon5uIJsugHdM=;
- b=FFLWQKa/IpN7U13+5EWmwRNtmOIIpQA720jwOdrOq8muDBfPa/ngcKSyQQZcJwTOPJDwLCmbS/cRGYsXblCi2acVL4hlFS1tJM85MEsx9lCrr/RTaKzYJeiMXCk3EjrQ4bNbi1MwAMOWLJjDZqx8zweDkkhcVBlwHV1LqamdLdM=
-Received: from PH0SPRMB0091.namprd12.prod.outlook.com (2603:10b6:510:2a3::9)
- by SJ0PR12MB7459.namprd12.prod.outlook.com (2603:10b6:a03:48d::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 08:45:00 +0000
-Received: from PH0SPRMB0091.namprd12.prod.outlook.com
- ([fe80::6a7e:1c1f:2fec:2f46]) by PH0SPRMB0091.namprd12.prod.outlook.com
- ([fe80::6a7e:1c1f:2fec:2f46%6]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
- 08:45:00 +0000
-From: "Zhang, Yifan" <Yifan1.Zhang@amd.com>
-To: "bhelgaas@google.com" <bhelgaas@google.com>, "Deucher, Alexander"
-	<Alexander.Deucher@amd.com>
-CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Deucher,
- Alexander" <Alexander.Deucher@amd.com>
-Subject: RE: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
- switch upstream port
-Thread-Topic: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
- switch upstream port
-Thread-Index: AQHdhiUH3HPcPohr3U6qHZGnO1BNebdd1Fiw
-Date: Tue, 15 Dec 2026 08:45:00 +0000
-Message-ID:
- <PH0SPRMB00912111BB38EBB38B39F05EC15F2@PH0SPRMB0091.namprd12.prod.outlook.com>
-References: <20261207082844.3937459-1-yifan1.zhang@amd.com>
-In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-15T08:43:49.0000000Z;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD
- Public
- v26;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH0SPRMB0091:EE_|SJ0PR12MB7459:EE_
-x-ms-office365-filtering-correlation-id: 2a423287-1de8-45bf-0dd3-08df5a87b474
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|11063799006|56012099006|38070700021|22082099003|18002099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- FHwDPDBYpoV60w7BK+hzHASS2qpfMorzajHyma27t7TWrnES95Jzxh0wcAcEs9LJtr5ADgzyPhhapl9h0WFVtj9sdgubK5M0NC8P3JmQzGjTrawBRLwk0ToTelBXNJIQa1NQHsDy1y4jCVou+UZPA0HiyKVuzOpv8Mfm+cXLD1ToEzywh+HnNxffZvKKGu2f9pysUaK7IqdSalnTAJBtX0g30BtqBmeh9cMuwkgvsrNpgBArZfAedm9pWSsyC2vbHY0oDXMoxv6c32kVIdosnD1dGH5F9qfHbfAbI5h7m6TOGbxLt9OX0NUCl0bQfGQ5C1Q9l+bQkMrjMBLq/nxrjjDylUt/ieoPXrQ1KRITQhYIo/AABcJJ9p30HxjMQbbkMVeIl1SOoK1sFi/AQhV7t7kxjmPpLsW9J4TjwUoiRr0dwvk9JaeT/hEmcXX7udN+KlFHPV4ydvQZSYG35Wg0B1oCUD3UtCr03wLuEEbIDo3cZlXFB6E+rlx72eNdv6ccWcs24ZD/sBm2dhFYcfox3eNLvDGeBe7HtxvDpqkgbSVH25GoP+akOQfQXBh7a5rzeHHTJOYpt2DuQxK7wR9ObA+lsk0U3u42s5S106q6Ja4vBzByeFnybOUBlRxC7vMr+qKIwKao5PYO5DAI4iFFYtfmJJ3m2t3NK38VxsvuHR/pEt0/I/5rZLrH+kTlScF/r4HaJ+hmk3K25B3nwirEmA8ir4qL6Tb29fklwsE52Vk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0SPRMB0091.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(11063799006)(56012099006)(38070700021)(22082099003)(18002099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?n8O0OQ8hn1Q6LpufedyOxtO6KslEtfx3mFuaqrxDwSTRAB533jd/nDHNrZHw?=
- =?us-ascii?Q?8DFVzdIR4YBFOspxtURlg+fwJjcGw+ZHle7kF6e1M+zuQkLSxtD+RCbBy9/L?=
- =?us-ascii?Q?PWIu/CoGTXCQLQKDV/4mvj6DMFUBt8IyAxAbH07MCQdalmh+c4gnWcF7p5wo?=
- =?us-ascii?Q?tpuDGUc7vt42iuT5XxIZSWW5eCPmM04VjpTa0QW37YaEizYP1apfpMpu4SIN?=
- =?us-ascii?Q?1wYP8VQsGoIHZHD0SBx+UbM8b74OfUJlQtGs3oLmeQhFkymimjdH22zcKvWW?=
- =?us-ascii?Q?+1lfUqOpSeoPCJr5pahXjzsnf0fRufo8jClAF01XqrKOQr6MY2NTRXKFUejy?=
- =?us-ascii?Q?XCYrcEvidt7+RtjCte9+r7NMx5b+S1gTbOvX+MsOopI44z5XYLyRPHc8AVPn?=
- =?us-ascii?Q?5yu9o3xcqIXpV7au1Q3h4d5+ZdNb/Q/T9A680eAeZLRJad6D1apM8nj1hRx5?=
- =?us-ascii?Q?NkovXcpAZn3Kn38c3nP5gJhMKo/1C64d0siar+0coL7MQV3TCzbrGjSvvFST?=
- =?us-ascii?Q?206y3kGwrdPNaG0pZc2WrqiO5sQc/2mxOHaYpQuTHI8QThvv9VlEnVlk2Afc?=
- =?us-ascii?Q?0OyL4fYWCoAKr+bnKmnz/8IV93mikNKgoLbknbcPH63OStxZWIquJguMRguS?=
- =?us-ascii?Q?J28EHJXrJxqdRuXC07+G1uQvdPlxu9xIf4SiO7c0I1KnpBk/DmRXi2ztOHT2?=
- =?us-ascii?Q?hj/etqBWWf1vu/CsmTEt3EE7uavROOIG1oH4k9rTDRukEq3NFnifkuKhTIsA?=
- =?us-ascii?Q?ujTIfiA/BU4ip+GP6J25iemdNc6Ap6V7HxOTRGVjHCSPfjazB0IJ9P/55Syw?=
- =?us-ascii?Q?EzhUAcyCP3mIpe91DN7f5iyJEDW8WRchl63tf0GwaG3cL+weG4u2KXT9Sukj?=
- =?us-ascii?Q?ekauBXZ08gZOBeptEahVwr1TVc8N+U2uIG2ixLxLAQwug1hjIrwCv4KkUgIz?=
- =?us-ascii?Q?G4WlUakZp/kX/vbvxlnFS3jYNGcx30rNlYo+4Ciu4wlNVZi/pUv+nrJEbrMe?=
- =?us-ascii?Q?Mi11l/8FirRkqZYFGg/HE0KQD5eMlBp8/kINjAA11OijApt2JZk9I/0eN0xv?=
- =?us-ascii?Q?OFrDQW0EktYPaL//oFTqsoDTcitWfZF0dFpLHjkuD3rbiue1tHcHdw/IEI8D?=
- =?us-ascii?Q?Lq3gtHehBXC1iKp6BOvkFuEi87HhafVXpTlRqD0F+v/FfKo7S8GOVYTZ/VCN?=
- =?us-ascii?Q?+xCrIqozCxfHbD3sZU03w2wMa8ZjiVsyso2lpTtR4XHJGSYJyUVyla18jM01?=
- =?us-ascii?Q?jvYF7nBHO2ygzvKaYub4ujhxSVWjF0cyqTRCscz0G0Oyai2fYdlMpvquz1w9?=
- =?us-ascii?Q?D4/LmgSvaqOHqF8dUPni+Sxzh4B+IWC3F9zQrOFcwWP6cRPSRlRdyCAmX2sg?=
- =?us-ascii?Q?6n2Cqj9nE0YRz5xm8QbLzqyVs09ad4O+1SRtPZMQAkJxx3m4LCtlBStaTTOo?=
- =?us-ascii?Q?6Gx8Jwz7+44bg+DU7p4DdPll49Kl3lJAY+4Rra32dBsvlHDEp7JGU9WcSOMq?=
- =?us-ascii?Q?H4hvIiCJ7nU+hYLzdxxFwgyHuRY0Erq1/vQEcdyUeNZdxf8PAVo4mouPlXpz?=
- =?us-ascii?Q?8uEBnSpgQjx0KLFhgn6Kj8V+mdFlKzHrLWysTrza16NdVbm8eLJjwGEKNGln?=
- =?us-ascii?Q?BWR9eM5fEXRcnjOfEcMv52j5k7GBipzbJrllyj1SCNGgZ04UHhQTgWi6gyCV?=
- =?us-ascii?Q?LvnMJws6fd8S830l8s7NN9ItdeOKB8Pe93Xfj0XhKumk5MkF?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQsssQIo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23D661F01576;
+	Tue, 15 Dec 2026 08:46:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797324377;
+	bh=F/u2Q06FGakMDadKKVGXRvDbbX6ETEo+F05m1GyZhFo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SQsssQIofQcvgWUzCIZ+JYTVouKaH29b1OvnP9E60nNS4Gv1E7b9OJGSxja/1etZd
+	 Ky2xkFqoGXAshyjHXToI7hxfGCt82zVxH2gc6qoFSTIyAUorNwU2cP4CN4e044Bw2J
+	 rEQhsE6vLZDpZIYCbuWg5UNkHKqUBiOdPE/XOfL42KzD8j0PMHkebG7lP0+664dwZv
+	 pfKxYxqdh0Eg3+bKGcyj7HUrF+vvZLRq7Kfil5Kq3WMqQFbKGFaEwPBZ566WDe4Uxn
+	 6iEAqXCeS5KQy4hODtiMmrtnO8LzDAh4EUmV7lu/Wy8GOhxXyVV3aPYINfZ1b5UT5N
+	 8DBij7a6jtmaQ==
+Message-ID: <sashiko-outbox-270235@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/5] power: sequencing: pcie-m2: Create auxiliary
+ device for the M.2 BT interface
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Manivannan Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261215-pci-m2-bt-rework-v3-3-f4b4640f886c@oss.qualcomm.com>
+References: <20261215-pci-m2-bt-rework-v3-0-f4b4640f886c@oss.qualcomm.com>
+ <20261215-pci-m2-bt-rework-v3-3-f4b4640f886c@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -150,121 +61,166 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH0SPRMB0091.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2a423287-1de8-45bf-0dd3-08df5a87b474
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 08:45:00.4449
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: POpJ9WZDrobwcfrJncl+CMj6zSacNvzKlqQytA5GwxFoqGTZ0lxRuIZphHwyIwY2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7459
+Date: Tue, 15 Dec 2026 08:46:16 +0000
 
-Public
-
-Ping
-
------Original Message-----
-From: Zhang, Yifan <Yifan1.Zhang@amd.com>
-Sent: Monday, December 7, 2026 4:29 PM
-To: bhelgaas@google.com; Deucher, Alexander <Alexander.Deucher@amd.com>
-Cc: amd-gfx@lists.freedesktop.org; linux-pci@vger.kernel.org; linux-kernel@=
-vger.kernel.org; Zhang, Yifan <Yifan1.Zhang@amd.com>; Deucher, Alexander <A=
-lexander.Deucher@amd.com>
-Subject: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch=
- upstream port
-
-The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast e=
-nough when the link above the switch upstream port [1002:1478] exits L1.  T=
-he link enters L1 whenever that port is in D3hot and exits it for any traff=
-ic, so putting the port into D3hot can hang the system.
-
-Do not put the port into D3 at runtime.  It can still runtime suspend:
-the PCI core then saves its config space and sets up wakeup as usual, but l=
-eaves it in D0. System suspend is not affected due to different power seque=
-nce and still uses D3.
-
-Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
----
- drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
-
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c index b09f27f7846f=
-..b83f8c077544 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, q=
-uirk_ryzen_xhci_d3hot);  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1,=
- quirk_ryzen_xhci_d3hot);  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x163=
-9, quirk_ryzen_xhci_d3hot);
-
-+/*
-+ * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
-+fast
-+ * enough when the link above the switch upstream port [1002:1478] exits L=
-1.
-+ * The link enters L1 whenever that port is in D3hot and exits it for
-+any
-+ * traffic, so putting the port into D3hot can hang the system.
-+ *
-+ * Do not put the port into D3 at runtime.  It can still runtime
-+suspend: the
-+ * PCI core then saves its config space and sets up wakeup as usual,
-+but
-+ * leaves it in D0.  System suspend is not affected and still uses D3.
-+ *
-+ * The switch has the same device ID on all Navi cards, so the affected
-+ones
-+ * are identified by the major and minor revision of the port, which
-+are the
-+ * upper and lower nibble of the PCI Revision ID.
-+ */
-+#define AMD_NAVI_SWUS_REV_MAJOR                GENMASK(7, 4)
-+#define AMD_NAVI_SWUS_REV_MINOR                GENMASK(3, 0)
-+
-+static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev) {
-+       u8 major =3D FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
-+       u8 minor =3D FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
-+
-+       /* gfx v12 sw.us revision id 2.4 - 2.5 */
-+       return major =3D=3D 2 && minor >=3D 4 && minor <=3D 5; }
-+
-+/* Only log that the quirk applies, the suspend fixup below handles the
-+flag */ static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev) {
-+       if (!quirk_amd_gfx12_swus_match(pdev))
-+               return;
-+
-+       pci_info(pdev,
-+                "Switch upstream port (rev %lu.%lu), disabling runtime D3\=
-n",
-+                FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
-+                FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision)); }
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478,
-+quirk_amd_gfx12_swus_no_d3);
-+
-+/*
-+ * pci_fixup_suspend runs before the PCI core selects the power state,
-+for
-+ * runtime suspend as well as for system suspend.  Keep the port out of
-+D3
-+ * only for the former.
-+ */
-+static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev) {
-+       if (!quirk_amd_gfx12_swus_match(pdev))
-+               return;
-+
-+       if (pm_suspend_in_progress())
-+               pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
-+       else
-+               pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3; }
-+DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
-+                         quirk_amd_gfx12_swus_suspend);
-+
- #ifdef CONFIG_X86_IO_APIC
- static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)  {
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] power: sequencing: pcie-m2: UAF of serdev->ctrl and serdev on
+  UART removal
+- [Medium] power: sequencing: pcie-m2: UAF race before get_device() on
+  serdev add
+- [Medium] power: sequencing: pcie-m2: missing device link breaks BT PM
+  ordering
 --
-2.53.0
 
+commit b383d129e0e9a8f7a61da51f6bc8d51987d9de4c
+Author: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+
+power: sequencing: pcie-m2: Create auxiliary device for the M.2 BT interface
+
+This commit replaces the runtime devicetree changeset used to instantiate
+M.2 Bluetooth devices with an auxiliary device parented to the pwrseq-pcie-=
+m2
+platform device, passing the allocated serdev through the auxiliary device
+and holding a reference on serdev->dev.
+
+> diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/se=
+quencing/pwrseq-pcie-m2.c
+> index 56c5d51293c10..43eab3582d535 100644
+> --- a/drivers/power/sequencing/pwrseq-pcie-m2.c
+> +++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
+
+[ ... ]
+
+> @@ -210,82 +220,100 @@ static int pwrseq_pcie_m2_match(struct pwrseq_devi=
+ce *pwrseq,
+
+[ ... ]
+
+> +static int pwrseq_pcie_m2_create_bt_aux(struct pwrseq_pcie_m2_ctx *ctx,
+>  					struct pwrseq_pci_dev *pci_dev,
+> -					struct device_node *parent,
+>  					struct pci_dev *pdev)
+>  {
+
+[ ... ]
+
+> +	bt->serdev =3D pci_dev->serdev;
+> +	bt->pwrseq_target =3D "uart";
+> +	bt->adev.id =3D ret;
+> +	bt->adev.name =3D (const char *)id->driver_data;
+> +	bt->adev.dev.parent =3D dev;
+> +	bt->adev.dev.release =3D pwrseq_pcie_m2_bt_release;
+
+[Severity: Medium]
+Does parenting the auxiliary device to ctx->dev without a device link break
+system suspend/resume ordering with the UART controller?
+
+Previously, hci_qca and btnxpuart bound directly to serdev->dev, so the
+parent-child hierarchy under the UART controller enforced PM ordering and
+direct_complete propagation via dpm_wait_for_subordinate().
+
+With async suspend/resume (such as on PCI-attached UARTs) or direct_complete
+active, the UART controller can suspend before qca_suspend() or
+nxp_serdev_suspend() finishes its in-band sleep handshake, or resume after
+nxp_serdev_resume(), causing UART I/O failures.
+
+Adding a device link from &bt->adev.dev to &bt->serdev->dev would preserve
+the PM ordering.
+
+[ ... ]
+
+> @@ -333,17 +361,17 @@ static int pwrseq_pcie_m2_create_serdev_one(struct =
+pwrseq_pcie_m2_ctx *ctx,
+>  		goto err_free_pci_dev;
+>  	}
+> =20
+> -	ret =3D pwrseq_pcie_m2_create_bt_node(ctx, pci_dev, serdev_parent, pdev=
+);
+> -	if (ret)
+> -		goto err_free_serdev;
+> -
+>  	ret =3D serdev_device_add(pci_dev->serdev);
+>  	if (ret) {
+>  		dev_err(dev, "Failed to add serdev for PCI device (%s): %d\n",
+>  			pci_name(pdev), ret);
+> -		goto err_free_dt_node;
+> +		goto err_free_serdev;
+>  	}
+> =20
+> +	ret =3D pwrseq_pcie_m2_create_bt_aux(ctx, pci_dev, pdev);
+> +	if (ret)
+> +		goto err_remove_serdev;
+
+[Severity: Medium]
+Can serdev_controller_remove() free pci_dev->serdev before
+pwrseq_pcie_m2_create_bt_aux() takes its extra reference?
+
+serdev_device_add() publishes pci_dev->serdev under &serdev_ctrl->dev with
+refcount 1, and pwrseq_pcie_m2_create_bt_aux() then sleeps in kzalloc_obj()
+and ida_alloc() before calling get_device(&bt->serdev->dev):
+
+CPU0                                CPU1
+pwrseq_pcie_m2_create_serdev_one()
+  serdev_device_add(pci_dev->serdev)
+                                    serdev_controller_remove(ctrl)
+                                      serdev_remove_device()
+                                        serdev_device_remove(serdev)
+                                          device_unregister(&serdev->dev)
+                                            kfree(serdev)
+  pwrseq_pcie_m2_create_bt_aux()
+    kzalloc_obj(*bt)
+    ida_alloc(...)
+    get_device(&bt->serdev->dev)  <-- use-after-free
+
+This causes a use-after-free and 0-to-1 refcount resurrection on
+pci_dev->serdev (or a double unregister at err_remove_serdev if allocation
+fails).  Taking the reference before serdev_device_add() would close the
+window.
+
+[ ... ]
+
+> @@ -374,16 +398,13 @@ static int pwrseq_pcie_m2_create_serdev_one(struct =
+pwrseq_pcie_m2_ctx *ctx,
+>  static void __pwrseq_pcie_m2_remove_serdev(struct pwrseq_pcie_m2_ctx *ct=
+x,
+>  					   struct pwrseq_pci_dev *pci_dev)
+>  {
+> -	if (pci_dev->serdev) {
+> -		device_remove_of_node(&pci_dev->serdev->dev);
+> -		serdev_device_remove(pci_dev->serdev);
+> +	if (pci_dev->bt) {
+> +		auxiliary_device_delete(&pci_dev->bt->adev);
+> +		auxiliary_device_uninit(&pci_dev->bt->adev);
+>  	}
+> =20
+> -	if (pci_dev->ocs) {
+> -		of_changeset_revert(pci_dev->ocs);
+> -		of_changeset_destroy(pci_dev->ocs);
+> -		kfree(pci_dev->ocs);
+> -	}
+> +	if (pci_dev->serdev)
+> +		serdev_device_remove(pci_dev->serdev);
+
+[Severity: High]
+Does independent UART controller removal still trigger a use-after-free on
+both serdev->ctrl and pci_dev->serdev?
+
+get_device(&bt->serdev->dev) pins serdev, not serdev->ctrl, because
+serdev_device_alloc() takes no reference on &ctrl->dev.  On UART removal,
+serdev_tty_port_unregister() unregisters serdev (dropping the parent
+reference on ctrl) and calls serdev_controller_put(ctrl), freeing ctrl.
+
+Because no driver is bound to serdev->dev, the Bluetooth auxiliary driver
+stays bound with a dangling serdev->ctrl.  When auxiliary_device_delete()
+later runs hci_uart_unregister_device(), serdev_device_write_flush() and
+serdev_device_close() dereference freed ctrl and invoke freed ctrl->ops.
+
+Then auxiliary_device_uninit() runs pwrseq_pcie_m2_bt_release() ->
+put_device(&bt->serdev->dev), dropping the last reference and freeing
+pci_dev->serdev.  The serdev_device_remove(pci_dev->serdev) right after
+dereferences freed serdev, double-unregisters it, and writes to freed ctrl.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-pci-m2-bt-=
+rework-v3-0-f4b4640f886c@oss.qualcomm.com?part=3D3
