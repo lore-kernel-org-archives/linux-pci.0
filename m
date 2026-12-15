@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376440;
-	b=e35bxIWoXxB6X/RuOxT7AfxfW7vhXyoT561l2mJbSNwjza7B29Gwc8Famql7ZIlmnXIH
-	 undDjr7Cs10raKRV1rL2ocJ1EbhvOkXnukLUcqsbOJ6sy81cdxIxWIhCGLk4lZxWKw1XS
-	 YInGFcLSIhH8MNldM7a2LF+7WR0LG0JwInAEBl7jVr0ifK81c/C6bJvJcxTr0GFnrtECH
-	 FW8qGAXAWZaj27e7wCKIzabiWH4IbbRwcCNA/RBVxOeF8EYMpic8TP5/B/1R+6T45Vmq/
-	 o3nCK1MfMIenxvQCMRbqGf+ozVIqyIJ36iwBhlBq5I9VbclXZaFJgybNQ6xha2vZBSg==
+	t=1797376580;
+	b=idniKNXOjbvaURZYc0SDFfElbykgtBMxA8r1wavWzsD20Pf5lt1JYsfR4vS6z47LKdK+
+	 b1QYYy7lK1FdW3a7WGIUnJzpfzw9Gze32Pj5i/K1h0I4LSFTCpEAAERApXrfW0jg+rCuH
+	 pXvsqkqoifZfvMAkA4pdIVIqM8QW+PPvDKkZKFwJYxHZs9sLIN6d19mkuiWQaxeUKvCdb
+	 ne6Qh1nKt2nx+zcraJrUySVXFOQ0HWB3gLPhkeUOl5MIymmwBDQk/smP5AUMy1BFOvODC
+	 vJpyq/Hl0wc4CjrMdhdlsH92G9kmbIzxrvjOX07Vgr+jE2eTXj6l81HTZY5zq1LfW1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376440;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1iuLRuoFJKduMXQLOXM0Se+uXWWMNXU9vZUmhy+Yr0Y=;
-	b=f9bnszgJKlyesuwLDzV0g59s6Cy4ooESsx8c25U3AMJiD0vEDlXKctftw1uUaTD5lOtd
-	 leL4R31ttmgEdK8Ug9LOvwisIpgXRU07/fpxX2tgjXfFHWTiIoLNeYznjUk/kSAum3aGM
-	 KGHio8miwirsyf8iNTZBrzxnwGrh7lM3Bg/pLyGb/I1D4OCFo9WeX8jg/GNEt9pGuHvs4
-	 3KRji71rCPM+ieApk1t5iy/oC0Mo6ieZBQbIR36g1ai4NaURw4npAnL8TRhTE/iEsSOQI
-	 o2cZKSBUq3ji0ksEgw/eMJc95sL1L13p0TJ37gsFrx+qgPRaFyWKjO6pHRqFShbufLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376580;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+	b=HTWajaNbvKi88aaZKKyhYb7rkjD+BjPZZhEwPpyc3wBVdlKar4KDSS1N9w4ZoT+HqUmA
+	 Fff+r1xnthz4vGrSHKB2tmFlGnK24++5iqaw4Xx0+GmzeG4lFXWzckQqo/TeGvOezPKcX
+	 c0wstBrvLjcTq5NkBWWFNO0RvbRcXCfCjNsPN+6+mmjCG05pPfkslXR8b1RdN7zE9lW5t
+	 soKnOXDaej24sDEsTbmt6TYzzTpyYsuKdh/MUnPth26SH7FbH5saZEqxBTtQERuicCBoD
+	 9EjSPZDZwiWdS8rnvHC1pskg67GSeo7M1F0DKQuZoyvGYBOV0IAZJWM/VIfogx0x7gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yd90KJNo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NeJ3HOx8;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8916D606A324
-	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 23:14:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9B8606A322
+	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 23:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F9B8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yd90KJNo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5134E1F01564;
-	Tue, 15 Dec 2026 23:14:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797376440;
-	bh=1iuLRuoFJKduMXQLOXM0Se+uXWWMNXU9vZUmhy+Yr0Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yd90KJNohxUTr0xC4K5aBIsW3bSv5mX3Wq6uz0OGWnYLVU1vmB5UJFbsRh5Ued5yi
-	 dtM7Iin/zIsSlZcbsmvGbcjfufHprC1Er4fT7B+SATY+8NQyZf/c43YJoJt3ij7ybp
-	 9C3/1XWewuH0ViMG7MOJXNCgJXHB8KYWnKU9hfwe2aeRu7M653cuoCNXv5YcvPB8Xx
-	 ZCNd/fDY1avJ1HEhm6O6ZyI3MzUctY+oyAKZKbqDVTK3V4FB7yR5Hzf+EYAa8TKgQq
-	 cgdZw9g5k3zVW58YVmFJ64zQc07xQ/rbRJjK/Gns7rJzD2tXXR1MndsdSDeNuR7v7P
-	 UeZd3mWaAKaRg==
-Message-ID: <sashiko-outbox-271575@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/7] PCI: meson: add PCIe support for the Amlogic T7
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lucas Tanure" <tanure@linux.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261215230037.460215-1-tanure@linux.com>
-References: <20261215230037.460215-1-tanure@linux.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NeJ3HOx8
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so1320938a91.0
+        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 15:16:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797376579; x=1797981379; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+        b=NeJ3HOx8E78yerwFGBZXxS3fakBNV3yz/lVJzFbPk26t4QdK74OMyM5DX9NLbxoAfN
+         M/7G5RqgKGdfEYVRGkn7JpFpymE5ERQLOSEZ0VWqFDGv7VmdQWmdccguPd9Obf3JsPVs
+         8tqT9ApTSU01eR1nMZmW8V6OCF2FZp33mNZPqP7Niloyr2Te6DGu9ak+6GxwgT5Jh8jt
+         zXnbCp2ljQQYLI4SUOoI1zwR81umwegEZlhv3l7B49viBrVIp3yYcMdJQ/K3S/4n24iK
+         mgUFLCJHUBzrzvZqvMRguKIeDBKFU2J3CxRq2MxlLxNIByOCVpSkfKw78n8zFkhEja4Q
+         GmQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376579; x=1797981379;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+        b=MrpcG5hk1+a/8kqjFNTd5jVEN4WCUM6rjrEyqLGAqGDSoGjRCeqW4dM3eBAw8HENGB
+         nczOWBCRmYERdAIkeW9LH14K4zcoqgo+KN0GeQN3Vh7iEyAJkl4/KCyN7t7+kpSlRjMm
+         VfTiUme16n44tFlMTjZNcFumEgAnqFzWcDN/y1IRQi6YwzjZkNboxvRxxqwCDnw7+Dma
+         3gsysduUoESDhOAIjlh32xTh4q/KlXvB71f559n5ZP/awcYauMoKy8UFQEDbxxI3W3Ev
+         oJY4W+QZhob3bolFA+5Z6GJeux16oxUKFoogg5v2RaxNsaztKe5z9BYDoh6rciMZUw0y
+         w/Dw==
+X-Forwarded-Encrypted: i=1; AL+hErElq1t8IjO82F9XaoPiDbG0uNt2yDgvGe7wSXI6kd1d9+ypmXIu4V3QcYF9aUCTS3CYnFHf0hRlktY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFc7G0TfVDlBkMrwkGP1rOqU9taFIjnYe73ejWKHG+ZfquaGb+L
+	G+HFB3IH9UdE9sk57et4HwCI3aSoMJLgneR+Jim8yKTAa/7MDBlnxCfRJ8STw1iGa31X7LqcEVS
+	VhMc0RHg3mdW12pCsVz0zeUPE8SNJ7hRJUA==
+X-Received: from pjff13.prod.google.com ([2002:a17:90b:562d:b0:3a8:8d0:61eb])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:4b83:b0:3b9:47d2:ebc5 with SMTP id 98e67ed59e1d1-3b94c958b7bmr127477a91.19.1797376578856;
+ Tue, 15 Dec 2026 15:16:18 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:16:17 +0000
+In-Reply-To: <20261204181556.1418843-1-yazen.ghannam@amd.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,23 +78,32 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:13:59 +0000
+Mime-Version: 1.0
+References: <20261204181556.1418843-1-yazen.ghannam@amd.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261215231617.142360-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3 0/6] PCIe Flit Logging Ext Capability Support
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-edac@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Sashiko has finished reviewing this 7-patch series:
+Hi Yazen,
 
-- Patches 1-3: no issues found.
-- Patch 4 ("dt-bindings: PCI: amlogic,axg-pcie: add T7"): 2 potential
-  issues (2 Low)
-- Patch 5 ("PCI: meson: add T7 support"): 3 potential issues (2 Medium,
-  1 Low)
-- Patch 6 ("arm64: dts: amlogic: t7: add the PCIe A controller"): 3
-  potential issues (1 High, 2 Medium)
-- Patch 7 ("arm64: dts: amlogic: t7: khadas-vim4: enable the M.2..."): 1
-  potential issue (1 Medium)
+Thanks for working on this. I went through v3 and left a few comments on
+patches 3-6, trying not to repeat what Sashiko already flagged.
 
-Detailed reviews have been sent as separate replies to patches 4-7.
+One general suggestion: consider caching pdev->flit_cap unconditionally
+in pci_flit_init() (like pci_aer_init() does for dev->aer_cap) while
+keeping flit_info allocation and counter setup gated on flit_is_native()
+and info->err_cor. Right now skipping pci_find_ext_capability() when
+!flit_is_native() and clearing pdev->flit_cap in pci_flit_exit() leaves
+flit_cap unset on Cap v1h Endpoints and on systems without _OSC bit 11.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215230037.4602=
-15-1-tanure@linux.com
+Minor note: on pci/next, vmd_copy_host_bridge_flags() shifted down in
+drivers/pci/controller/vmd.c, so patch 3 will need a small rebase.
+
+Thanks,
+Priyank
