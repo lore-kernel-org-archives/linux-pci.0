@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363020;
-	b=a3pO1hKblSco2UDCW1jLfPlZyA7u/K90yMw5REpikEi4xNpu1ffaqzF+juwnfSP9ulBa
-	 c6DDp2dIoI9j1gyJmcxqYmLOSvig5n6941OIRdjoyNRq+70E8+eNkTTrhK+vXX3pRcZgv
-	 5jUtO8tlb8pvZZ7sB00yOcvMxRkADTaLoVEjt3PlGKolAow8KBlosiMsMp4oSpbAooMlF
-	 LpOV2y0rkah46/2LdYsJU68mR/Or7hnwDK4xPMkiwwneAryJeCFiMGwLBltfGxR7ARHLX
-	 EdVW05ciZRwc/MI2oVNxPiHk22ifp9qyHzVyBwMGTLNHnJ2Wc4LsW1XRv4dw76XYR4w==
+	t=1797367375;
+	b=xFAhAhtN9k2vVgjsFw3/yQYvcyWa2AtigBd4dEgrAyD1ZC7xOGb3Dk4Iz/h1aujNmgkA
+	 CpzP8KtBkwr4L/XAs8my3TPFZUc4Z51Jida5uAnMyV2uikAGlSq3JGXbX1UZQVtDrrww0
+	 uXbNSDpCOJeSeqHbL/WlUT1Z1p3wGzPXmHy/oZCBohGcmWEuVT8Uy+AMox4iAqh6Uu2le
+	 pTHYrB0Xf2O9K0D7j1aczONpqn88Hxcczh2zl1XTqHUiaeX6k7cGvRKPo/jpIdPuau93g
+	 wH9d7YoPHz+B9JlWLC7RVTLX4dN9TYDZ+m3oyW0GNq3VWnjAKFBtAdX2T7CSfneIWnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367375;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A7uA35qgcX/AlmKnHn1kepZ+WYsIzAN2Jgkexv6kURA=;
-	b=Ln2uwRgVgMZUeW9MOqGGEU0sDA49unW9YcaB16tvqDynfzgRo86DQI8WWz8un3bNgugs
-	 +odXgZu0OAh8agQW4c4BqU0fj5qIXztjD7vZ9F6rzcdArooY0dCKmJh/ua48CEhd2lC3V
-	 6BT+ymD/uNiK2uYrgBC0NVFTUgSn1A1w+bonLfa6ZHKjxyKudN7kWwXXKGayqxflslLcK
-	 4Fo+rwNxjSv9OONSVjKYbpOfjcqqtA/d6rkIaHTlNaRToeIoPBBjSoFxbGBoW7nDtStL6
-	 sRAHFJK8kFwtr8BRbHMMwMVJjirZAe1DtezqpAxjEWQx/uxV5T2wnyZ0yteSS8WGujQ==
+	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=;
+	b=SlCNRz85KjMz1lfTdmF+BAgtWA/gE0t6LLVE1VpTZ1mk5biVdBJMlxo6HZ3mMFaGZOVl
+	 wS2QbvqDFBIlyKLP1pNnDtX7WsPw5cxns3nFeZCYZp9sFYZ3onHav8VlqvPpQwXZ/SIMe
+	 HZAYDGiZPHA35GOKeH8sd8DMQmxvlkqaRmr9dqiv3Frs/Gfzzw1fiyZDsOHXTUGAj+ZxK
+	 c29SD5v7jngYCmWipyGZQTJNU7apDsmxSQ6u5Gc/M0iP1CSsmqBegiefyEXVX9BeGKpmB
+	 i8Samz9rkgTqhtaYC+ODDJgZmRINVm3+SsMBQfyKCvHknDoW7SL7DS9u6NId9M3MGLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n573zPLs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3r9rJq1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFD1606A326;
-	Tue, 15 Dec 2026 19:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE54606A31D;
+	Tue, 15 Dec 2026 20:42:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n573zPLs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DD11F00936;
-	Tue, 15 Dec 2026 19:30:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3r9rJq1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B041F00936;
+	Tue, 15 Dec 2026 20:42:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363020;
-	bh=A7uA35qgcX/AlmKnHn1kepZ+WYsIzAN2Jgkexv6kURA=;
+	s=k20260515; t=1797367375;
+	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=n573zPLsxLd90yOtjup5tT4Q8fgmFwuz19bV08sJvvQMhCSTWDAkbo7ayQF2Ke72g
-	 SAcEdWXsEjEEIhevGho4fJYOVoPEB+iy+b4fr18Q49zfN6E0DVwxWrhjIfL8TmRRe4
-	 Vu4uA0g2WSJx1zAQRW2HAb39S2xrLE2crNKF0w5LDtJLB9PTcgyFmt1o7lTg12Kuv9
-	 EJuCfD3C7d6Y2gWvaY0VCt8ZQQE3ye/AIODy+b3Nj2dNuv1t5l+XR5cB3425JSU5Cl
-	 vL7MS7PQHpw2AI5Lj6jZ8t7nfz9pJGUAixrQzftjoTEUTc4GgS7zl3OFY4yf+FSX4V
-	 CEgDxjP6Ssu6Q==
-Date: Tue, 15 Dec 2026 13:30:18 -0600
+	b=X3r9rJq1AS6ggIt6STl26Ye1UesbbruV385vBvTkA5fHPwggtBAS+i2idT963V2bg
+	 qEXdEfIAdhHCn00E7ZHL05SSc6R4zp+XmQwWUAjBjaWlkb+eROCTbSUg0A120DWxG8
+	 1glT5s0QRffM+xzkKfPax3JVmywEkcm5/ebcEj+Kpnod47fAH58EpwethDISpdFikX
+	 ktVemPOj6GeW9zze5RKN7rwo8iKIj5ZL3QQdBkCSBg2OgOIFnsr42dj2P9WbGHWnBJ
+	 m31WG7/Im8laffufNYUQScz7LKT2lO4jNJ+CkWYiH64GUrPL0l4VohwZkSKThjRZJ+
+	 B8fh2Vp45aZSA==
+Date: Tue, 15 Dec 2026 14:42:53 -0600
 From: Rob Herring <robh@kernel.org>
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Will Deacon <will@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: PCI: host-generic-pci: Drop ats-supported
- definition
-Message-ID: <20261215193018.GA112499-robh@kernel.org>
-References: <20261204-b4-pci-ats-schema-cleanup-v1-1-027430617314@nvidia.com>
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: PCI: Add generic PCI Endpoint Controller
+Message-ID: <20261215204253.GA1340944-robh@kernel.org>
+References: <20261204-pci-ep-generic-v1-0-30c0e44e170f@oss.qualcomm.com>
+ <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,18 +64,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-b4-pci-ats-schema-cleanup-v1-1-027430617314@nvidia.com>
+In-Reply-To: <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
 
-On Fri, Dec 04, 2026 at 12:11:46PM +0900, Mikko Perttunen wrote:
-> The ats-supported property is now defined in pci-host-bridge.yaml in
-> dt-schema. Drop the duplicate definition.
-> 
-> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-> ---
->  Documentation/devicetree/bindings/pci/host-generic-pci.yaml | 6 ------
->  1 file changed, 6 deletions(-)
+On Fri, Dec 04, 2026 at 07:30:47PM +0530, Manivannan Sadhasivam wrote:
+> Add a devicetree binding for PCI Endpoint Controllers that are initialised
+> by firmware or provided by an emulation such as QEMU. These controllers
+> need no clock, regulator or PHY as all resources are supposed to be
+> initialised by the firmware. So the binding only describes the
+> memory-mapped 'ctrl' region used to configure the Functions and the
+> 'outbound' region used to communicate with the Root Complex.
 
-This needs to wait at least for a release. Unfortunately I just tagged a 
-release without it, but I do another one soon.
+I agree with Sashiko here.
+
+If a device for QEMU is what you are after, then just make a QEMU 
+endpoint device.
 
 Rob
