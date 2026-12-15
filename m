@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338275;
-	b=XmFGDFr+Jhm2d5Ma3Z9Zj4QFb4a3caqTMdE5gG7dgegr4Oabbd0O71C6qm+DyYiCUHx1
-	 QKThBz9Ib6wc3l4hjQ3LjkO01gbNLzK0qY088zI/ZLuSsZ1HSWwvh+iFGMN+lJ2pIA+wQ
-	 GGgnV9Pva1UK3CXqUrCdXb5UBIFoJ9164w4vT27IqrYSjSBNWFza7vaqwxSKdiCcP3ec6
-	 0K8fEAyB4Z/mZAYvdVjak6jGN86obCG5VwP5R//6nfyynXSEPvxqQAjG5nTmeo9ks0YnC
-	 1oi0LXbq466Zr6iNGNgt9lHEk+Jp3Hj06e3tTZA//2coXSJoJJbpe/JAGyE4i0/n9ig==
+	t=1797338281;
+	b=YaJSMjqXHRFTQKSZGkQza0XkzJenmhyB/OgVdYt2Gst+f7NYguisDg5K2dGGXDEecw1c
+	 BxzynOqaveMuloguyFmGScr9lleXf2Ua6DwdyCXsrYK5nqgJFWnN0EILPhyGdlaw17ZeO
+	 QaoINju7oK5cHxZsiGU0NjLKWaYvgXK9iJuP/YPPmMA3Q6lqjHh5xILxGfBBzf4DS9YMH
+	 F9U5rG81U0UtdKAhryYjOpxS6uOEg3tQjURe8OVd77oM5GLNqYc5eDIEWihQKFGzcmexM
+	 RVG2+3VoKpE3SpwKiss04eTuWidBlv9Z/wzooBNZBzUPmWwTs4LD/DFIcgdEmyr2ETQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338281;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=36yioKchH6eOFcGcLuy0bE3YD7gYcF7evYdviQLHRbg=;
-	b=wBFXJOI+fpJ3tbxWvgqTmNsqynKfD8jHyG9VSCGwwdUCywZpe6MIDjP6gbSEKlsd0CE8
-	 r2ebjdqdKF2s/CU9pjlPa6pHVD6/YoSKPNVtoWyGFqrhUhxWxS43Gh/NEyxfQJPfcST9d
-	 p3biCUueilBiF7VkwS+Vgq96Fmmu/Mq1ue00VxPL40ii3ywRqwMQnk8OqOapsqXofwSNP
-	 0mKs4fHSAIGwTi2xdLLmKG/xJm93U2dTnV8hjcnME4f4FtB8SWB7vQjzbeEM5Yhk9GkBX
-	 OjP1eLvw1Ov95Csdrp9hRHrY8Vi+YwrYw41OjrmyXLIT/DoeZym1WS2ch4AZ7Lsi5Mg==
+	bh=87F0eROnudJhVaA6jwSXEpTfXanfKIDIA1WgBiId3wY=;
+	b=KpBVYYcC5aoNTFxekRn7DUtSr17hDpNOkXtmB+LRkRVQeYESXQRuNn5qRS+LVeFGm7Gs
+	 uYt2TZsqv0yclXdf4Dm3aK5tCJwVqbvrt3Sceit67mQG9y4DCSSNpxi4SvKfPUJa9lZhD
+	 S3uovhcKd68KTrjIHMX6wDMp1rWKqWrALYsZlWvmA/XfGS+XFrvm79Ppz9W/j/8UkZ1+k
+	 KAmhncwEP+doQLXzU2UntnQi0JuYiSoRPIkiP2OA9JJsd9dGR+R8FM1mNoBCn6O4dcL5M
+	 mcz6NikmFdB9HDRit+SzyoVBRu0g2DHMSt+2BUByw1Bdzj2pY/e1HJ/RnagmFkaD8wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hgb12QJr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+aW7Xz5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1B6606A326;
-	Tue, 15 Dec 2026 12:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C57606A32E;
+	Tue, 15 Dec 2026 12:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hgb12QJr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E2C01F01567;
-	Tue, 15 Dec 2026 12:37:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+aW7Xz5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1B61F0156A;
+	Tue, 15 Dec 2026 12:37:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338274;
-	bh=36yioKchH6eOFcGcLuy0bE3YD7gYcF7evYdviQLHRbg=;
+	s=k20260515; t=1797338281;
+	bh=87F0eROnudJhVaA6jwSXEpTfXanfKIDIA1WgBiId3wY=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Hgb12QJrRBgxXnQaUU1swXQYGaANrxQKGgQsl8+x+oRgc/rYgo0yYkVSAustq0VNQ
-	 SGATnu9KncVeyr2qtBnTx5jyK5oQ6zoafvPZImIQ4UgV9LY8yPHK++/+PPmo1pMmZK
-	 qZnOvQYKA6qnNT/LX15eO516I9d+b2URGCKlOm1ZEDIRgTiZmroOr8UkBW1Nowv5Wd
-	 /RkrtwxeQ5H70fTHXadn8aJpVyxq+yb/OM0YYclydtH1M/JbbSNWj38b4hFxVc1DIw
-	 sFLGoxrrFMW0aJ8ul6ov0vX/pgLgWs/wTJkDVEyUqf0NrMVBn8kptx9eN1DepgubxU
-	 QaIp3w7n0SS+Q==
+	b=J+aW7Xz5YyYi7CEWJK1XapkhuRPGEC7N057kmc65nmkbiiPf3cYtcGc1/SFyzoXdn
+	 aY+t12vmbBWOdrRncaSUywxdhbp9uXu75LAUDW8xxUpPpSzeVwrFkryi8k169b4+ag
+	 WWVjSYsAc4LcZz0aZ/9DxW5Vjaojv7eDnHPVsG0frsxeyDUfF+UlqbnDvBMHXGpDwo
+	 Yj79DG64A9vVsSO4iFJ43KcJSxRNgBncuwytE0zgFIa4oDHl4QpNIuIfodMrss+nr/
+	 3AP1ODvsXhDzY2tf+1c3B2aEyWl1gq3TgpnDQneVSn2lpPJfzJxjrsnwmD3+w9XQ0O
+	 5HhW6A1TzYnsg==
 From: Vinod Koul <vkoul@kernel.org>
-To: linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org, 
- dmaengine@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
- Logan Gunthorpe <logang@deltatee.com>
-Cc: Frank Li <Frank.li@nxp.com>, Kelvin Cao <kelvin.cao@microchip.com>
-In-Reply-To: <20261103170033.471034-1-logang@deltatee.com>
-References: <20261103170033.471034-1-logang@deltatee.com>
-Subject: Re: [PATCH 0/2] More switchtec device IDs
-Message-Id: <179733827188.276377.8279442563344514766.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:07:51 +0530
+To: mani@kernel.org, frank.li@kernel.org, den@valinux.co.jp, 
+ Devendra K Verma <devverma@amd.com>
+Cc: dmaengine@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, michal.simek@amd.com
+In-Reply-To: <20261104082302.3819409-1-devverma@amd.com>
+References: <20261104082302.3819409-1-devverma@amd.com>
+Subject: Re: [PATCH RESEND v3 0/2] Macro Ordering and Typo Correction
+Message-Id: <179733827861.276377.13573508984850962734.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:07:58 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,23 +64,23 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Tue, 03 Nov 2026 11:00:31 -0600, Logan Gunthorpe wrote:
-> These patches add some missing device IDs to the PCI quirk and the
-> dmaengine driver. The same device ID was added to the main PCI driver
-> back in commit 5e6c21c56998 ("PCI: switchtec: Add Gen6 Device IDs").
+On Wed, 04 Nov 2026 13:53:00 +0530, Devendra K Verma wrote:
+> These are minor and cosmetic changes with no functional changes.
 > 
-> As, like last time, these patches touch both the PCI and
-> the dmaengine tree so I'll humbly suggest that they
-> go through the PCI tree again.
+> o If the macros declaring the bit positions of a register
+>   are in order then it provides a good view. Corrected
+>   the ordering for one such bit-fields.
+> o Corrected the typo under the IP related data struct to
+>   have the correct name under respective IP structs.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dmaengine: switchtec-dma: Add Gen6 secure device IDs
-      commit: dc7738e34f33bf2b9388004b2ae86ca87a2e0c6d
-[2/2] PCI: switchtec: Add Gen6 secure switches to NTB DMA alias quirk
-      (no commit info)
+[1/2] dmaengine: dw-edma: Sort Register Field Macros by Bit Position
+      commit: 1c5ec9f9f3fd6d920886f5de1e211f2b713ee5c0
+[2/2] dmaengine: dw-edma: correct IP name in xilinx_cpm6_dma_data comment
+      commit: 88c348f13fb9f7cb57336f2dd5cd4d6670f47baf
 
 Best regards,
 -- 
