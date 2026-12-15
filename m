@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.39
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797351975;
-	b=XD4BkHNz+zsmQTJcP2D4BxeVsVxPXjy2ByDQ3LY/3E3R6Ih8JGi8FJI5jM1Z84DJfqEs
-	 w0YDRT82z3lPIr1EURwGKHzp51iecp0t3d+MdXpW7DlhoIV+xkQhQS7Tz1ekaA+e/vz25
-	 eQlctBDcwtYGwZ8xSJDjVWY32JuHm/f6VOucPolL+LGRcraKtBTZG7OZVRLM8d0DjE/Wg
-	 OuVUIk/La+VaIb3xl7Z4n4ofc/rrI7L2tbNzp3xISJxdT+8j8rBqcfgBNhFukR3JJsnSc
-	 G8UWKggrV4G45ECIKY4VNaMiDT0FqyeEXKHvK/6fiAv7bYPpVBqK4rBV3JIiqRLTyvA==
+	t=1797352107;
+	b=3UqN4FACBECzvF2v/EhUflTxoON2Z71PZTlbwk+a05iYq8C5zjwmZBuiyexJQnzlw+2s
+	 mnYykDf3iI3YB9e3imA/uqvyWMc+oOg4XAh4rylKStdNyR/rTx7BtJKeNB2qVUscYxqtm
+	 Q7KpYtQqpJi1IVtxJIERgXbuNUMwEp2wuIpTtOInC5mQwG0VMGPgcWrh8fHWGIKnRG66u
+	 skLoobGyvQmAzYYcUcx2NHZf1pL73xGwEIIAO9VIFWaOpPKICrKmWtt/fCSyo36bkYtMn
+	 XSG5gBeOFFranlVOWiDp1GFPIH2OHofHqy521z1WgrFufUtRZkUZE39tS/Yhr5TT1Lw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352107;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Y17aRB6FSV5fN/EeezOK7XS/6UQiwzyVUO4+j4skGcA=;
-	b=l4niZzBsAQPAcOQUldPyILQ45CRSDhezcjQ0R4+16jss00oQfLm/Stc9Q+gF4uiJFht/
-	 8LIAZD8EH+SGLsfdlVsYX7gQ6OFOARjMzCFGEx3ArJii2b+TKroGoeS96+Z8JzuzW+5Ws
-	 4rJ1vo5aiCGz72wHkv+oQTCLVqrCrXUXejZvtvC9NrY1LrHk9MCOIiNya4tvDMB8ySPYF
-	 7qF0Zkl7b59JeLwrLO3ftfDWHi5xAvkBH06Nb1e5eMK6u5iPgBOI9p6zbjonP2cGcPC5x
-	 nqkBpgB4D8Ck5qHVYVJqujs98qCku4E8uc0eNr7bf67E4h+yl2ZaHd0nPfUqlmp9Zmw==
+	bh=Z4KnETVBBwL1WXSKFETbrL+vQmmzw46ewVOfhDY1LTo=;
+	b=1z+sMGq8G9UaN0LZmvElN+X/pelK054v67mvLgOFbmahwTuTEGUyvtf4e8smVRsjr1Fy
+	 1IoQyCen+d9UaK7Lex8bFbtjGF5cHuAGM9+Y8+/1Niq2Cmce2nAZP2moGI+K6Yq2Bgf7t
+	 zCuyEMDMyyCZTAT6CK4vet0l5Cw6yV9IWU8C+SqXMpXJht+TNMOvql3wyGrUIGdLc0KWd
+	 x5o1vmLcH0S6Awbtm6Bv323Ii+iKo6BxIBB2zHSV/VAeAIzpIfL5HOhHUtxJbEK0rhl7U
+	 O7Gk/cv4wwJzJEYEnHFbMmTdwLP4XHJ2dEYRxMOwbPZSDs85497AE45IjcX6RREnuQA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=OHtkBS49;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.54
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010054.outbound.protection.outlook.com [52.101.84.54])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aNbPwtSt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.39
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013039.outbound.protection.outlook.com [40.107.159.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA076606A31F;
-	Tue, 15 Dec 2026 16:26:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA076606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED16606A31D;
+	Tue, 15 Dec 2026 16:28:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED16606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=OHtkBS49
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aNbPwtSt
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wp4E/kfpO/3zinPMYBeWTPvvJ4aVLbu+vXDDG6m6Dk23m0xYtxL/vhGhCnop5A5GX0eK3ODrON4gwZ7gCx+6VgAopchak+DvaI7+6jHmmc5z2z598NpWwsNHn7Xp+tOmcBRePvRqvwTRygdUyiFrPB94+EUycqPj6zoXOKgKgHifrUBLbfTraE+/bNn6HcvytkuvhAfl4oKROfrlHPNSJW7wpY+ZOyEfLwcTZ0xvPGLwrju1Xq8Fbv/u4E0I79nx/VHuyZ8+4v2GDqf0oWHwEyNq20h4AAcY5hZyfY7xTADLjFDyU2V85r8FLww0/VYCie3x7ArVksLVk0CiNcmTBQ==
+ b=KTs8Ikh1gIIiNY1nwSwNix6YtAwoTdEdmQa51oUdGGeG3YrZvkUmCtsczcUFdfj3NykJurzuumqkkEzVDoQ4uFk6rQ0+ck6A0tjrVoKodZk5zuAuz6pafoJvW378WBj5UkbIUUvQwg0f7Ome3vgx18P81GawbQUFHKfVbqeYqaDK+YrMqJtq1h9GLElP2qQt+eS24IjkBPQbcuaLuy41wuixe7V+Mimxpo+4K4JsdXhuvr9OqxMGpF/HpyxFprk7JVkR33ru67LZR9FgJrJIjtEQypEgazH3+Tt73oIJgKTvdLGqtL0HU/QcCdve2yrvmF7dgs6vSSBVyrFne8ACjQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Y17aRB6FSV5fN/EeezOK7XS/6UQiwzyVUO4+j4skGcA=;
- b=LnBzg5hKb8RDGFXrjs8YYqdi7vSkXr+MKc3wga1p9rqFeOFTh05NwgleNwOiHCpGOt/6dJVK4kXJ2Bds4nnJeXJvrYZu63DkxHMGbwUYA0veb7kEqkO3YuT16AQFucaZ6vdUhRm4tkNHyNsCwG92WCmbB30YEsURgt6e71dekUTK8vvqotBtVW7YfDotd2Tdoou7pwS22TI6L2jYdwdqXgK0iOcfznkCMg5EGmJRWHLnziXjp+UytxZYXFb2Txd4CH5jOdOp/RAnOjNPWRsB2TwO9YuIpkfAXCvI10hNN3HK9kOV0hngebznqa2ZG6kkMWqha+UYPzaDOsEheVUnow==
+ bh=Z4KnETVBBwL1WXSKFETbrL+vQmmzw46ewVOfhDY1LTo=;
+ b=tUVYJoeVJcskXQynUQ3dRl8TTc7EMH3GAAJ5c0dRgek0iSESutN3v1OrxPcACplu45cSSiCuqyTXSLHU9HOvJ4YnJ9P71FE1BVsi1WZ84LWNd7ekQbWJO5l9TO17b5t1aT6dX8oftzfyUobKqI/LKspJgC+AKbIqoQ6YADznfznNIlQpF4KSEYXJ6MRZX1hEqonGvW643RcTjyLv5lCEYGl1HCHGs779yhJ0anJKn0UOIIel7pkIpCeUDhdyOEPLHtKBKNnlB9nbDBh0eSntpjEpVc996+bAUVWuh9nqDzxBqyTL1cEF2Ml5v57Yaq7vTj5AxD0ZbHEKw+AGhR5YcA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Y17aRB6FSV5fN/EeezOK7XS/6UQiwzyVUO4+j4skGcA=;
- b=OHtkBS49ibjNBLKtO5ws+OHDQ0nya1lXriAakBWGEEYTZHYaKQpP9ybFah5y22JPdW/obV7F48a0cPxbqq8CtXir6IXk0ccSXKI4DXBdKZDjwo+/g0D2TewLp1Q9JZNPa3ZWSMtSIWPboQS+KPd5ZFSfVK6ilVbi4+5MSoFL1oO1WRTIny9YSqiyNc4M/G1VRrTlwxya4oXgWnoOBEXsIYSsbFNQdWbbMplIsPpsJQG/hOfWDIgwWT5oMJ9buEnmFus8rARNZW7dF4lZ+XtkJpSMkZQWk7BfxUZgs5df9Hqz9BSPMzfaryroPo7RDFGXSukmVbGWrlWBDxGLuFaqmg==
+ bh=Z4KnETVBBwL1WXSKFETbrL+vQmmzw46ewVOfhDY1LTo=;
+ b=aNbPwtStoo5l/f5XzUZPzbtf7b/eTufHfaNDbnsUnvG1zi7+Vx3DmwcujU9T4RStMZeGTTLmPwDYKdnJSllQP7rnMu9HZrrpTsBSNQu6ZQhW80drihFhaUDv00U0b6BQXwhUKNrhN0I1H4na5awFfRGkFSWa+W28IT/0+zdigBjb/HLnfGpznqK39o010PD27I9WA8jkdgW7ZVgcyiYwKqGGEPm7TwypqlrHBdyYS8K4UOubDO0yVenWHnJSj1D0odGSXCl1T2Sg35Of1HrggklYKczQLNgSb/t1eD590BrhBMdbm1fxAK70+hWCuq8AiGf+9p/NNjMHtqzcI6yuKA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM8PR04MB7457.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 16:26:12 +0000
+ by DU2PR04MB8709.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 16:28:22 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 16:26:11 +0000
-Date: Tue, 15 Dec 2026 11:26:00 -0500
+ 16:28:22 +0000
+Date: Tue, 15 Dec 2026 11:28:11 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Wei Huang <wei.huang2@amd.com>
 Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
@@ -81,16 +81,16 @@ Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
 	bhelgaas@google.com, Shyam.Iyer@dell.com,
 	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v1 00/44] dmaengine: sdxi: add userspace control and
- management support
-Message-ID: <ayFqGOqR_CsUc9dW@lizhi-Precision-Tower-5810>
+Subject: Re: [PATCH v1 01/44] dmaengine: sdxi: cache hardware version for
+ feature gating
+Message-ID: <ayFqm1uRpZ_v_AYR@lizhi-Precision-Tower-5810>
 References: <20261119202321.1734355-1-wei.huang2@amd.com>
+ <20261119202321.1734355-2-wei.huang2@amd.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119202321.1734355-1-wei.huang2@amd.com>
-X-ClientProxiedBy: SJ0PR13CA0148.namprd13.prod.outlook.com
- (2603:10b6:a03:2c6::33) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+In-Reply-To: <20261119202321.1734355-2-wei.huang2@amd.com>
+X-ClientProxiedBy: BYAPR01CA0043.prod.exchangelabs.com (2603:10b6:a03:94::19)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -100,315 +100,95 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7457:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU2PR04MB8709:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: a9c4dee5-2c4f-4ecf-8bc8-d66292e91170
-request-id: 8b2646de-d34e-438e-b1af-08df5ac82187
-X-MS-Office365-Filtering-Correlation-Id: 8b2646de-d34e-438e-b1af-08df5ac82187
+client-request-id: 6f9cbd0a-d8cf-4453-b057-56968cdd50ab
+request-id: 74c6dd15-d9a4-4048-251b-08df5ac86f91
+X-MS-Office365-Filtering-Correlation-Id: 74c6dd15-d9a4-4048-251b-08df5ac86f91
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|7416014|376014|1800799024|23010399003|366016|11063799006|56012099006|261009223027099003|6133799003|3023799007|22082099003|18002099003|261028144727099003|261021121427099003|261102124527099003|261102123227099003|261021123027099003|261022113327099003|261022075727099003|261026140227099003|261026121527099003|10067099003|261022105027099003;
+	BCL:0;ARA:13230040|23010399003|366016|19092799006|376014|7416014|1800799024|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261021121427099003|261021123027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	XhjhmtuNSikfehODvKIAk9PsRUsCHhw33Cy4KxjtEL1tRKnyDi1qM9zYynYaEbXOJA0oEsj7v1YAh3VxU1ZftfAp3j+zR7380bHT2T7p5KaJ/S8+FkQUZplyuE3ugJz5Cmov0rKYRU28aIOjJkQuA9J4n8dkWJ2G3o6Ybb1Va4wk1kpb1zTsHC4lFrlxy4IViVmO9w7v432NIIlwRToDSpytl+cTUzEemTHFXLxgZ1vqkoveUFO8PRutb/9y8IS4gFj6F2dk0WUP9bImZ2vYQLDP17y1/iFq0JoJK7wIkR9VGSJy14LawoRJJHR1qJ/aV6Buhg1kXTxXNZuzO2VeVRgXkMy5uot437fYpg5NVaIxMusOAPIDfGmFIeMHpt/oB5AmCYe46fDDsrXM9pMomonAv6RbvOl2x4I+CP/6HvFIKJ8nEnfERYTRFewGc29luLzZcjDNpUf1ZUKX1EDFBQ9nXZLYFLHn8Z6s8tSO1GjDMbHzCk9uLx9OoNtbsdDPSbYCjDhAXQ5zR/CXK6Lj50nJXacTuoQ5Kk5KTCD0FT9vVkL+BllTke0ES+Q9GZpyuaAvA4tgAmVM+Foll4U1GPTrL7Hwj1G/Vvz6qHAJMu2VZb7VCD9ha7keG2AjXmZb
+	PT9sSIxGfWkIkssEisriqRZpn7/PllogRH0UUsLM6glaT/rdD60J2FNlhKyzPge2xnzrpOnVL8zA4dheMcsEOKik4JHsgOI2OXgz7m9dBk9PcotK2vN6l4uPvaXft5ARuDf8dVjF+7w3leZCQkbDei/sMrTdqTaoIZMz/xcHnLWesAG/5O+WCz9R2za45HqRlUhQrmPkbOlfsZ71Bv3fo0Py6SAJalbYHXwNsA2DXFZP673Wo/GkCB+Lr4qAwMkgy0NXvELqiRdRbVN1AybD5534szE2u3nAykjhpaZtu7K3cLHIGZNqseewTiVVn+W18GaA3VH/qqXlaik379MHNcnN54IGNnY8dBbEt1U3zB0gmXLQZ4zl7hx+/rCuM6IeqMAEWTC68lhiWg6xnah2m2CWQ17PosWh7E8psiBN0Sj5Adjmc66RarkrNr7NGhKkjxHVXCLbB1iqNAIcQ9wDbNwaYT5BCFMrjHdtv3Dgi9Ml05GyxWDDA5TxKV31eVAZknujBpxyIec5tQUHoXDdDFIflbG4aGwfwglenBSpKtpYAMyS+dDvLXbaqKHUP9NpjSHPmNv3A5XIE13N0tybm6xFPihnM9xNpJG2qJdz4URys1D3/Hx1bzyoGk1ULJx+/WoPpbFdSFyQ/Tk4T+k8ZhPCmr8cCQFFXwg2H7mGzy8=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(22082099003)(18002099003)(261028144727099003)(261021121427099003)(261102124527099003)(261102123227099003)(261021123027099003)(261022113327099003)(261022075727099003)(261026140227099003)(261026121527099003)(10067099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(19092799006)(376014)(7416014)(1800799024)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Qnws+ysEavOe0xKGrWlKoY/DGZskvOu15yoV5sbR8CrZHGc5DS/F9Bg/9hV3?=
- =?us-ascii?Q?L0hSAPa1HX0jCT5iyIlbvXKKK80/HAsISJUJ0xuD09wykiz3murDtPWqKZS4?=
- =?us-ascii?Q?NOoiNaEuiBXLft9kI7ZMGvKSque2X3xmZnmTyPIZqb9TpkPBwHBHNjm5WAv9?=
- =?us-ascii?Q?YVeK56o14Q11Rk1sHG9bH7PnTz5SRUeOpjXHT6Kl9EPZxMuSfCh/MMmE7+Z+?=
- =?us-ascii?Q?xsU/qu0lmrXPHry4gPguUC7969cnrHYIXvcoBqGHaJfxRfU3K8mNmuRHSfk7?=
- =?us-ascii?Q?lZTuHNFvY/rZmaePViVAti5Bjm5qwQS6Xt3Ihl51EJ6zH3uz45ORCg95yqqr?=
- =?us-ascii?Q?t4DQtK8l+E7xF5830sB6bYZPb2BIIEBxujsFWEi7P7h1hEPFsmcQaUd1pjvQ?=
- =?us-ascii?Q?N6jH76dvRpgKg/g4+KQHhHJBhgf6hbV7WWTP7x9OC0Bvw1A7F4uV/1AF4Bbn?=
- =?us-ascii?Q?CNmwaAD1wGaPTuP0jwQHWVibqTG0MESG65iP8+ngOBnXA+1Eurw9yMRuTzhc?=
- =?us-ascii?Q?pXXDlfJG+GeHeOQZwy0aJByntz+CVWLQFrVem8ziJQnCZ6D1qK3JNdPlDQm1?=
- =?us-ascii?Q?fYpBOSDwyIxBYZZZuL8r5glMoLO1NPboqwPXJll76f11YkYfj1NvpKyFMYlX?=
- =?us-ascii?Q?MU6PRn6CNgzrHvNg6M5+CGts8vuKldm9+Cr/sybcNubT5Ix5U6dAVJYZalJu?=
- =?us-ascii?Q?Ro+OLLiHHuQpLvw3h9XiO1S+hJyt4sxZQH31TJ/k1yMHjAfvkhi2ItaS0Af6?=
- =?us-ascii?Q?ao1DtKJcegBbZozMpNaFtP1yVFUGaaS4S2b5W85Lw77IkICBmI1O/lBY38Aa?=
- =?us-ascii?Q?cqx4NFqJDy/57xKmz51+VjbDXHMDE0S+APia0vi/XIGh0dGiOT5OvPzvUFtj?=
- =?us-ascii?Q?I+9f3t5XNFvOQmviNlepBLPRT63uarSJTJaKP9Y2Ug5IjqTlItOpo9MsszGE?=
- =?us-ascii?Q?s3pW9Om7irEiHZVLRtzyNY/1JjPEWoMySIs/FoD9xuV76VY/6WDXCr8OTVGD?=
- =?us-ascii?Q?V5HgVRqpZfemyxxoL5dd/wvW/WCccokFHbtOtsYrUUTcoaAsjWDNOPjEPTQk?=
- =?us-ascii?Q?1/THrh8SjqG95iJnEttHtLJ3HN9lqy0wI2qRoMSrJWhqCdadxUJktkQOgh+w?=
- =?us-ascii?Q?oNd1WQRqaR+DiNZbIhcvTko0zmmRu2NxO7E0SQN3K1jqHRtmnqxlx3cgyyIA?=
- =?us-ascii?Q?02B0pcPJam4yJcDknHf4TekQ3xpgQ87kXYmmy9yUjqeUSpAjaIY+Sba5FJ/W?=
- =?us-ascii?Q?FS/52CtWJ6IOwSg4r8JuXih1ooBHlISzwASc0J3+a1NOU2YoBdklZfwWeMAl?=
- =?us-ascii?Q?KQi0So4HgTHjgTxR3i4Q20ekQh+HpfsK5JfLOUse0vYB5zBtP0JoIQgP+UVD?=
- =?us-ascii?Q?KcwCICQUkU3GjGHInb6IeaftpZwilBHCnmiFy102+0E5loZgFq6IKiycJTmK?=
- =?us-ascii?Q?uCdzd6knBci03zftnyX5ZbW7/S3lUB/r/ccaH4P6YFyiThebB09LfdETXX3+?=
- =?us-ascii?Q?xjwWNWq1I8HLM/u9uMVChUc80e9bbmokvJwE6Dkghp/aFK74SOUAPNq8XwaF?=
- =?us-ascii?Q?qD1qeZn8FXof5MTirIUV2MJw6ga62yhSs6DX3Fgn/Ix0bCgi38aZDZIubUzJ?=
- =?us-ascii?Q?sBvlp7D5oFf066mYtN+/2DHekIYiePvOsNlBPboTfM46guVcmJV5bBvgridE?=
- =?us-ascii?Q?kogDRkkDE3eMM3tyqorJ0zxQJPAKVgH6L63gzZz6qSpS6iqTHfd0HpEFlQg1?=
- =?us-ascii?Q?FKotOTx40CKniVwFQVacfmPC2qGhQ6L4VJxz9zEUiJIiGlg/PzYd?=
+	=?us-ascii?Q?oufa1M+hjEPf2HVRVkkuIzWlCUcsthcTI9d4lIdEu2SZ1iLbcmog0kk4ms6d?=
+ =?us-ascii?Q?FZGGLx5ayZI77UUpBnsggmQORdLgZTbDBfw8dpr5G+Tiqt+Hye+0Ng0OqKup?=
+ =?us-ascii?Q?pEgMok8aliDClb7ET/zqHa7g4shFxs3jTRyjqXJpzKmIM2r/YCjAzoJ1WyoI?=
+ =?us-ascii?Q?mSFqusQljzgFVMPho9vr1CbT0v1Piod9ON/NWvjCtvGFYR84XBwzu3QM8lJq?=
+ =?us-ascii?Q?bOedU/ahWkhQfi707NViCbV0IaCY2GFOlqLUheUNs4kuW73dXTOfMOv4PB73?=
+ =?us-ascii?Q?rZGRbCpF0vssD/OU/Ukq2STnMMa46igf06SdswGDUAJS2iij7ryHd2S2WvET?=
+ =?us-ascii?Q?NtWBvJIh6Npj1CNghSeoK6DQPzZsDAbeUviMiBNt3Lf6eIptDXFOsr9kluQZ?=
+ =?us-ascii?Q?kJUzBBwab2GsWeUVkmHACkSwAmCtm8lqcbGkm8tduKDM09RGu0ac6ie6DnlJ?=
+ =?us-ascii?Q?04EAl4n5FXVjHLRGWLgD/ISAsXLmisYnu2ln1ldkbZDOqMY8wWCLjIS+4g0v?=
+ =?us-ascii?Q?b0ePfDE32lijqdud5aPOAbrEI4niw/KqnH3URxya4ZI0WFK51haHmWqbuF/w?=
+ =?us-ascii?Q?ML/NHbVxLBWrX3ZIlbSczTcS7LNSc2CU0oVLy29+UFBEZYeuMA75h6Hp08oV?=
+ =?us-ascii?Q?i9FYqLw9KlY0C05euTUqpVXOhkzGcehnAvkqvpJRcm1NxcNrGqpqYrM6Fwmh?=
+ =?us-ascii?Q?N54VHwlEdzEjcbsCYY6aXnwZNPhRMOup/yF+x5L5klXpq8GxO+uDDR+X8mxg?=
+ =?us-ascii?Q?pMBStMUJ8Xez569n6l3D0s81Wq9ULbwclATrSIluGeaFLGW+kdVCIHEu33XU?=
+ =?us-ascii?Q?nI9oiCV0dP67SkZqsOS0AiPCHRk8Dv+Z9WzAVQDFhO1HuAoV4P0tlgstg6rv?=
+ =?us-ascii?Q?p32a9fzQ4kXNFzDFVfIpTltWTAnYGLOnnCOKwMy2yTkpyTeDlRtHO/SSGa4W?=
+ =?us-ascii?Q?UgnM7jqiVPoAUjVVBeRt1e31fS0UhO7hY/A8J7NsfBm4ZADJjkXH39apjHvY?=
+ =?us-ascii?Q?Jvaz3vVessLr8BmT1wRQ5o3yukiqFnkAGWSHbafrFLZ0Ve6xofpViUCZjON9?=
+ =?us-ascii?Q?4G/c6pYrE0nCMBjWLXedsVbaqZQAQgf700ZRfo6F1HCuYuyXTYtsL6oKi6CY?=
+ =?us-ascii?Q?omu5n69WpB4+O93Ov1QIce57BM/3rpGqeCNaHZ2ufr1xgB/1fmLAzuZhLvnR?=
+ =?us-ascii?Q?7anZTSFUX3Dpj5m3dpxvAxLUz9qa4F7x5i7S+UTWr4q/bYWoQPR/iCJTZwCA?=
+ =?us-ascii?Q?DiWYUInVMfyHKHI0i3MJZoH1EN0+HR7H5v9iY1uGclZT9Pqu7OpHB4PQPTkM?=
+ =?us-ascii?Q?9TckhEBZE2DlzymsBy87gqFJl4D8UTrluisGFHPGFFuvKyAZ6/yvFc4mVdda?=
+ =?us-ascii?Q?PBPtMCFU/ZAIIWHZ1SmUXRZhxR2xjNbeSMMa1hFM8Y9tumotOODOUj54gVf6?=
+ =?us-ascii?Q?k+MoMZN1X2n/GfEIBLSY+gtEAKX08HMDE3Lev/Lby1pAyXbE8vlxi7B5X0jz?=
+ =?us-ascii?Q?A8plY8amjEWNfecLD4fEkycx6sX7e54+9AmkZZoBz2cD0aetj41QkurVJmwZ?=
+ =?us-ascii?Q?qPh9Rm+TOET7qv1yUhKMUxs93PvHyCXYn126KFRtokzsN6TZZHn5JWOKk07j?=
+ =?us-ascii?Q?jQuBJraRg+ezkSWzCG9Ly0UyCgfufWY79eyj251oJERSdLXEg/WZXF9XXNpl?=
+ =?us-ascii?Q?QpL3WhBO29FkkNscgDlPQK8H/0clZ30ViYu4qNK6Pi3Hy7p71lLY0WKximjg?=
+ =?us-ascii?Q?P9VDd41ipPoBV83fcpPlBXa6slu9QPoMLrSo07nBnx/z5wUWHS0Q?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b2646de-d34e-438e-b1af-08df5ac82187
+X-MS-Exchange-CrossTenant-Network-Message-Id: 74c6dd15-d9a4-4048-251b-08df5ac86f91
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:26:11.4943
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:28:22.2238
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XkNnTe4iPJpWr6KoE8feWYuzGiDN6xJxZYnzMmnsKTWJ13r0REDxOPIN2wUS6nGZ6q6NpetGuL4Q01uPQS6nrMLUnNnapguvEEKMTfqsk3C5V/t1J4Yfk+L1MlnTRVEB
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7457
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8jh9V+5f7lEh32oBTK+1av8LHo3qqpcgoHVI0c+9MyCXQxSLgDjVogc0XzGE24tGN8+DILr83M5Pvkj2hvqeAZ1mylu9rVhkRZKL6T/up4+uYFgpevAKjXDKHomyef5+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8709
 
-On Thu, Nov 19, 2026 at 02:22:36PM -0600, Wei Huang wrote:
-> This series extends the existing SDXI phase 1 "base" driver with versioned
-> userspace-facing interfaces for the native SDXI software stack: device
-> discovery and management, process-owned execution contexts, and a
-> constrained vendor-extension framework.
+On Thu, Nov 19, 2026 at 02:22:37PM -0600, Wei Huang wrote:
+> Cache the SDXI version reported by MMIO_VERSION and add a small
+> comparison helper for later feature gating. This prepares the core
+> for SDXI HW discovery without changing existing behavior.
 >
-> This series applies on top of Nathan Lynch's phase 1 "base" v4 patchset,
-> ending at commit b8b01d7ab1e5 ("dmaengine: sdxi: Add DMA engine provider").
-> This series is available at:
+> Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
+> Signed-off-by: Wei Huang <wei.huang2@amd.com>
+> ---
+>  drivers/dma/sdxi/device.c  |  9 ++++++---
+>  drivers/dma/sdxi/sdxi.h    |  9 +++++++++
+>  drivers/dma/sdxi/version.h | 32 ++++++++++++++++++++++++++++++++
+>  3 files changed, 47 insertions(+), 3 deletions(-)
+>  create mode 100644 drivers/dma/sdxi/version.h
 >
->     https://github.com/AMDESE/linux-sdxi/tree/sdxi-phase2-upstream-v1
+> diff --git a/drivers/dma/sdxi/device.c b/drivers/dma/sdxi/device.c
+> index 265ebea1e350..e3fa39ee9988 100644
+> --- a/drivers/dma/sdxi/device.c
+> +++ b/drivers/dma/sdxi/device.c
+> @@ -326,9 +326,12 @@ static int sdxi_fn_activate(struct sdxi_dev *sdxi)
+>  	int err;
 >
-> At a high level, this new series adds:
->
->   - A versioned ioctl UAPI and character-device interface for discovery
->     and management.
->   - Userspace contexts with process-bound context fds, SVA-backed rings,
->     per-context doorbell mappings, and eventfd interrupt delivery.
->   - A typed vendor-extension path that accepts structured requests rather
->     than raw descriptors, plus an AMD QoS implementation.
->   - Test coverage (KUnit + kselftests) and MAINTAINERS updates.
->
-> Patch map:
->
->   - Patches 1-9: hardware and admin groundwork (feature gating, hardware
->     layouts, admin operations, context hierarchy, RKey setup, error logs).
+>  	version = sdxi_read64(sdxi, SDXI_MMIO_VERSION);
+> -	dev_info(sdxi->dev, "SDXI %llu.%llu device found\n",
+> -		  FIELD_GET(SDXI_MMIO_VERSION_MAJOR, version),
+> -		  FIELD_GET(SDXI_MMIO_VERSION_MINOR, version));
+> +	sdxi->sdxi_version = (struct sdxi_version) {
+> +		.major = FIELD_GET(SDXI_MMIO_VERSION_MAJOR, version),
+> +		.minor = FIELD_GET(SDXI_MMIO_VERSION_MINOR, version),
+> +	};
 
-This is huge patch set. can you split to some patches sets, each set below
-10 patches.
-
-Let me review 1-9 firstly.
+why not direct use u16 as version number. especially have
+sdxi_version_ge()
 
 Frank
-
->   - Patches 10-13: userspace-context foundations (resource separation,
->     process/SVA and context lifetimes, eventfd delivery, and fatal-error
->     cleanup).
->   - Patches 14-27: versioned ioctl UAPI + character device (discovery and
->     management, context-fd operations, vendor plumbing, tracing,
->     suspend/resume).
->   - Patches 28-34: AMD QoS vendor feature (capabilities, configuration,
->     assignment, telemetry), with KUnit coverage.
->   - Patches 35-44: kselftests (context creation, dataplane basics, error
->     paths, ioctls), plus MAINTAINERS updates.
->
-> The interface is structured to separate management from the dataplane. A
-> device fd represents one SDXI function and is used for discovery and
-> function-wide management. SDXI_CREATE_CXT binds the caller's mm through
-> IOMMU SVA, programs userspace-owned ring state, and returns a process-bound
-> context fd for context-scoped control and mapping only that context's
-> doorbell. Userspace submits native descriptors through the SVA-backed ring
-> and mapped doorbell; context interrupts are delivered through a bound
-> eventfd. The kernel owns and validates context and key tables and issues
-> administrative operations for lifecycle and management requests.
->
-> Function-wide mutation and RKey management require CAP_SYS_ADMIN. Context
-> ioctls and doorbell mappings are restricted to the creating thread group
-> and mm. AKeys written by non-admin callers are limited to the local
-> function and bound PASID. Vendor handlers authorize typed requests. AMD
-> QoS composes descriptors on the kernel-owned admin context and is PF-only
-> and CAP_SYS_ADMIN-gated.
->
-> Companion userspace projects are available at:
->
->   - libsdxi: userspace library
->     https://github.com/AMDESE/libsdxi/tree/sdxi-phase2-upstream-v1
->
->   - sdxi-cli: command-line tool
->     https://github.com/AMDESE/sdxi-cli/tree/sdxi-phase2-upstream-v1
->
-> libsdxi wraps the UAPI and provides device discovery, context lifecycle,
-> key management, event handling, and vendor helpers. Sample programs
-> provide quick tests:
->
->   $ ./samples/memcopy --dev /dev/sdxi0
->   $ ./samples/cxt_intr --dev sdxi1
->
-> sdxi-cli is an SDXI management tool built on libsdxi. Representative
-> device inspection commands are:
->
->   $ sdxi devices
->   $ sdxi show sdxi0 --verbose
->   $ sdxi attrs sdxi0
->
-> SDXI supports vendor-specific extensions. This patchset adds AMD QoS
-> management through a separate vendor handler (sdxi-amd-qos when built as
-> a module). AMD QoS userspace management is provided in sdxi-cli under a
-> vendor namespace:
->
->   $ sdxi amd qos cap sdxi0
->   $ sdxi amd qos status sdxi0
->   $ sdxi amd qos assign sdxi0 --pool 1 --cxt 1
->
-> This patchset has been tested on both bare metal and virtual machines with
-> a passed-through VF, with the SDXI core, PCI driver, and KUnit tests built
-> as modules.
->
-> SDXI (Smart Data Accelerator Interface) is a SNIA standard for a
-> memory-to-memory data mover and acceleration interface, developed by
-> industry contributors including Dell, AMD, VMware, etc. The SDXI
-> specifications and related material are available at:
->
->   - SDXI v1.0a and v1.1 specifications: https://www.snia.org/sdxi
->
-> Thanks,
-> -Wei
->
-> Wei Huang (44):
->   dmaengine: sdxi: cache hardware version for feature gating
->   dmaengine: sdxi: define key and error MMIO registers
->   dmaengine: sdxi: define SDXI hardware layouts
->   dmaengine: sdxi: encode admin descriptors
->   dmaengine: sdxi: support timeout-aware completion waits
->   dmaengine: sdxi: support the full context table hierarchy
->   dmaengine: sdxi: implement synchronous admin operations
->   dmaengine: sdxi: add core RKey table management
->   dmaengine: sdxi: handle hardware error logs
->   dmaengine: sdxi: separate context and submission resources
->   dmaengine: sdxi: support userspace context lifetimes
->   dmaengine: sdxi: route context interrupts to eventfd
->   dmaengine: sdxi: kill user contexts on fatal errors
->   dmaengine: sdxi: define the ioctl UAPI surface
->   dmaengine: sdxi: add internal ioctl definitions
->   dmaengine: sdxi: register core character devices
->   dmaengine: sdxi: implement fixed-size ioctl dispatch
->   dmaengine: sdxi: implement userspace context file operations
->   dmaengine: sdxi: validate and copy key ioctl payloads
->   dmaengine: sdxi: implement RKey management ioctls
->   dmaengine: sdxi: implement AKey management ioctls
->   dmaengine: sdxi: expose operation-group discovery
->   dmaengine: sdxi: implement typed vendor admin transport
->   dmaengine: sdxi: expose character device attributes
->   dmaengine: sdxi: add PF and VF device naming
->   dmaengine: sdxi: add SDXI trace events
->   dmaengine: sdxi: support suspend and resume
->   dmaengine: sdxi: amd: define QoS request formats
->   dmaengine: sdxi: amd: add QoS validation scaffolding
->   dmaengine: sdxi: amd: build QoS admin descriptors
->   dmaengine: sdxi: amd: prevalidate QoS operations
->   dmaengine: sdxi: amd: execute QoS vendor operations
->   dmaengine: sdxi: amd: register QoS vendor handler
->   dmaengine: sdxi: amd: test QoS validation with KUnit
->   selftests: sdxi: add build scaffold
->   selftests: sdxi: add shared descriptor and context helpers
->   selftests: sdxi: test context creation
->   selftests: sdxi: test NOP descriptor submission
->   selftests: sdxi: test copy submission and ring wrap
->   selftests: sdxi: exercise dataplane error paths
->   selftests: sdxi: test device ioctls
->   selftests: sdxi: test vendor admin ioctls
->   selftests: sdxi: test RKey ioctls
->   MAINTAINERS: cover SDXI UAPI, vendor files, and selftests
->
->  MAINTAINERS                                   |    3 +
->  drivers/dma/sdxi/.kunitconfig                 |    1 +
->  drivers/dma/sdxi/Kconfig                      |   25 +-
->  drivers/dma/sdxi/Makefile                     |   13 +-
->  drivers/dma/sdxi/admin.c                      |  290 ++++
->  drivers/dma/sdxi/admin.h                      |   45 +
->  drivers/dma/sdxi/amd/Makefile                 |    6 +
->  drivers/dma/sdxi/amd/qos.c                    | 1135 ++++++++++++++
->  drivers/dma/sdxi/amd/qos.h                    |   95 ++
->  drivers/dma/sdxi/amd/qos_kunit.c              |  180 +++
->  drivers/dma/sdxi/completion.c                 |   37 +-
->  drivers/dma/sdxi/completion.h                 |    4 +
->  drivers/dma/sdxi/context.c                    |  980 ++++++++++--
->  drivers/dma/sdxi/context.h                    |   74 +-
->  drivers/dma/sdxi/descriptor.c                 |   89 ++
->  drivers/dma/sdxi/descriptor.h                 |   27 +
->  drivers/dma/sdxi/descriptor_kunit.c           |  150 ++
->  drivers/dma/sdxi/device.c                     |  423 +++++-
->  drivers/dma/sdxi/dma.c                        |   22 +-
->  drivers/dma/sdxi/error.c                      |  371 +++++
->  drivers/dma/sdxi/error.h                      |   18 +
->  drivers/dma/sdxi/hw.h                         |   80 +
->  drivers/dma/sdxi/intr.c                       |  320 ++++
->  drivers/dma/sdxi/intr.h                       |   21 +
->  drivers/dma/sdxi/ioctl.c                      | 1331 +++++++++++++++++
->  drivers/dma/sdxi/ioctl.h                      |   78 +
->  drivers/dma/sdxi/keys.c                       |  577 +++++++
->  drivers/dma/sdxi/keys.h                       |   29 +
->  drivers/dma/sdxi/mmio.h                       |   27 +-
->  drivers/dma/sdxi/pci.c                        |   91 +-
->  drivers/dma/sdxi/process.c                    |  200 +++
->  drivers/dma/sdxi/process.h                    |   43 +
->  drivers/dma/sdxi/sdxi.h                       |   96 +-
->  drivers/dma/sdxi/sysfs.c                      |   70 +
->  drivers/dma/sdxi/sysfs.h                      |   13 +
->  drivers/dma/sdxi/trace.c                      |    9 +
->  drivers/dma/sdxi/trace.h                      |  137 ++
->  drivers/dma/sdxi/vendor.c                     |  138 ++
->  drivers/dma/sdxi/vendor.h                     |   42 +
->  drivers/dma/sdxi/version.h                    |   32 +
->  include/uapi/linux/sdxi.h                     |  569 +++++++
->  tools/testing/selftests/Makefile              |    1 +
->  tools/testing/selftests/sdxi/.gitignore       |    7 +
->  tools/testing/selftests/sdxi/Makefile         |   35 +
->  tools/testing/selftests/sdxi/admin_cmd.c      |  104 ++
->  tools/testing/selftests/sdxi/config           |    2 +
->  tools/testing/selftests/sdxi/context.c        |  343 +++++
->  tools/testing/selftests/sdxi/copy.c           |   40 +
->  tools/testing/selftests/sdxi/device.c         |  245 +++
->  tools/testing/selftests/sdxi/error.c          |   24 +
->  tools/testing/selftests/sdxi/lib/context.c    |  195 +++
->  tools/testing/selftests/sdxi/lib/descriptor.h |   55 +
->  .../selftests/sdxi/lib/fixture-context.h      |  126 ++
->  .../selftests/sdxi/lib/fixture-device.h       |   44 +
->  tools/testing/selftests/sdxi/lib/lib.c        |  206 +++
->  tools/testing/selftests/sdxi/lib/lib.h        |   61 +
->  tools/testing/selftests/sdxi/nop.c            |   30 +
->  tools/testing/selftests/sdxi/rkey.c           |  413 +++++
->  58 files changed, 9603 insertions(+), 219 deletions(-)
->  create mode 100644 drivers/dma/sdxi/admin.c
->  create mode 100644 drivers/dma/sdxi/admin.h
->  create mode 100644 drivers/dma/sdxi/amd/Makefile
->  create mode 100644 drivers/dma/sdxi/amd/qos.c
->  create mode 100644 drivers/dma/sdxi/amd/qos.h
->  create mode 100644 drivers/dma/sdxi/amd/qos_kunit.c
->  create mode 100644 drivers/dma/sdxi/error.c
->  create mode 100644 drivers/dma/sdxi/error.h
->  create mode 100644 drivers/dma/sdxi/intr.c
->  create mode 100644 drivers/dma/sdxi/intr.h
->  create mode 100644 drivers/dma/sdxi/ioctl.c
->  create mode 100644 drivers/dma/sdxi/ioctl.h
->  create mode 100644 drivers/dma/sdxi/keys.c
->  create mode 100644 drivers/dma/sdxi/keys.h
->  create mode 100644 drivers/dma/sdxi/process.c
->  create mode 100644 drivers/dma/sdxi/process.h
->  create mode 100644 drivers/dma/sdxi/sysfs.c
->  create mode 100644 drivers/dma/sdxi/sysfs.h
->  create mode 100644 drivers/dma/sdxi/trace.c
->  create mode 100644 drivers/dma/sdxi/trace.h
->  create mode 100644 drivers/dma/sdxi/vendor.c
->  create mode 100644 drivers/dma/sdxi/vendor.h
->  create mode 100644 drivers/dma/sdxi/version.h
->  create mode 100644 include/uapi/linux/sdxi.h
->  create mode 100644 tools/testing/selftests/sdxi/.gitignore
->  create mode 100644 tools/testing/selftests/sdxi/Makefile
->  create mode 100644 tools/testing/selftests/sdxi/admin_cmd.c
->  create mode 100644 tools/testing/selftests/sdxi/config
->  create mode 100644 tools/testing/selftests/sdxi/context.c
->  create mode 100644 tools/testing/selftests/sdxi/copy.c
->  create mode 100644 tools/testing/selftests/sdxi/device.c
->  create mode 100644 tools/testing/selftests/sdxi/error.c
->  create mode 100644 tools/testing/selftests/sdxi/lib/context.c
->  create mode 100644 tools/testing/selftests/sdxi/lib/descriptor.h
->  create mode 100644 tools/testing/selftests/sdxi/lib/fixture-context.h
->  create mode 100644 tools/testing/selftests/sdxi/lib/fixture-device.h
->  create mode 100644 tools/testing/selftests/sdxi/lib/lib.c
->  create mode 100644 tools/testing/selftests/sdxi/lib/lib.h
->  create mode 100644 tools/testing/selftests/sdxi/nop.c
->  create mode 100644 tools/testing/selftests/sdxi/rkey.c
->
-> --
-> 2.56.1
