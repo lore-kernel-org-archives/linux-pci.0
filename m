@@ -1,114 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.29
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797312012;
-	b=5bVgRABv80V+wv5Egdu3QbJdaWaLwTuHd/+OxJQOJ2hw7NY5lu6sEJ8PDH3bdb2yDQOH
-	 diKv9Gm7i/ZdeSxbb3PhAh+wBxXVZW2WoiAiDkuhWs63GV7u9GCyoyRPQr+YzJrpUZvoc
-	 8wNlhMZQFGxxRxBkQRWs2L+QZrVTfMzenxXDM6Psf2TfLHPqM8xp/5HlDtAD7GiG+B4Ui
-	 NxKNoYp8WcG6Acmy+qa7w+2VyGCW4qc9hgXhjZqV3K6monCfPVnz9kJV6E4jCA9S5wH+p
-	 9gMNPuEu9lBuwiEJd4svgn7/vNn8y9Rza8AMcw6Jq5Udi+yKgcgd10YWmomgyielYgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312012;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=;
-	b=xoVzdVjB5iyC4ubAcEBTFWb9NdtM769KyLmUgWqdm6am+IrhJusv8pGpPNW/OJN/0YYH
-	 VaEPGKmtLU+vleHyVKQ7Qnsvo6y5y3ljY2D7DYkSAg/2apLXLj/HOTEP//ZavBD/6XXES
-	 GXdAmY+QsqpQJBVesf8IzJuqyTWmv467eGk1SI1JQVJ/0NciRCe40J80AZmrfPM8FofWf
-	 qYRAHCwWYGz0Dt1JP1N9g4+TKtZx7zfvCA4CQgUOtfQRr0mXTZoNm22pt1J1SiW19G4/8
-	 1i2H0043KAcqcJPTjmyJju5P0hQ/4ROer5xsVef/+H8f4ug6n/X/GO8jeL0ekiyXHJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RYkEgvLm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.29
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012029.outbound.protection.outlook.com [52.101.43.29])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797323425;
+	b=A/3cgC7iWcFf0lxioCumnk5UgRSpAe9+w2UnTm6Il2Erge1H9a6IyDxseIImHu/weN3K
+	 Y9Vt0zSiq3Wzxbwkus5uQIabcAJt29UGZalTxOUru/1dSVmhyty20qXucuYUyscMnmaum
+	 MDKlpCjqHUm2TowsodMWc2ln8aFBmR/Y1Jy+Pundr8dek1hGolcZJhB2GDbyxW2Lcbc78
+	 DXnbWzT6ydLSNCGNaVkt+mid99yC9Czx6xrIB0FYK1MwLZ+34B+/bB1ThdTnVN/9a2o0e
+	 JVjoQnXQ1TU/k3N+/MsqAVTD4dwgeVKE11Y26Vwjgje4khwIOBWqN9F7oq7VvP6y5lw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323425;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=lG3BlEPgZSmbWh+L3oM9ZzmIPeSYGFuyWMSdk5ZVoGw=;
+	b=ndHBVcoxiIp3xuUlWm0h15ASoYhB/HUYLx2Ajd/scAQ+o4G0pNvp94L6rH/h8oF7Zfn6
+	 BiswhqU9R25gZa/4vVyL5vHLbn7QG5sktB5vBVBoTL0ZRq5zZsKxsr8VV8QmC4HLtMg06
+	 seBz0twCtsB8c3adTTMifufcBmz/L9FdcwefRBwll/U6Si+8h+h3cpNF8l9F4w7mkpqaa
+	 Xf5da29Lxdr6QYlVFHhWgwZ3KDMbAj7LRFezCtKYpStR8M2VnHbNyIziqJ+yJLiHatXdh
+	 bY0I/T5vjhsIFOBYTcYlSiMiEE7RJHtpEsJSxgSeuP+levoj49AFgZ6IKMh6N25t1DA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JMcV+CjV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hIX7FOxI;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E772A606A31D;
-	Tue, 15 Dec 2026 05:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E772A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60CD606A31D
+	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 08:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=RYkEgvLm
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VJg5AwrWdKd4q4QS1apJtPmN4FqYaWp8fhTcjEGVRei9cq9tLqRihZpYzn6wzfuE40b63S3NAMHsaSwcsCPRVsmnfyKaYGMu5E3z9IDb7/iKru3RYjKAvaj92I/7/gwb31zbGW20beHg63l0NEqVT/AEsC6uU4aVU1MGxmHzvWC961duDor+S01UOV6ixnrVjwxTwUTsaGv8O2Jy3E0HBmwyQFyQVdXhKigbIOtctsrqpdwzHuJRX1BUbJbUxB2tME09aLp4Iyv07m0z+KZc7WNPC93hpAN0zUY4R9Q0O6aJkxtue+lXbNmpIQtMPx8oEeuVL0Dnm8+lUA8+I2c/Iw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=;
- b=DeKna4chQPJMF5vPSZiyhAnp5SfLDEbsNVe2nrZa/TWPfS7eduBbuJSBG09635gsFvJlajSChTJUF1OArlagZIrX0OOCGN+rNcbtnV3wfgCpq1biIM3o5usK4Uvx4iukNw6HxU8idwkdjdA5kSWGDg7mHiUAHieG/9Gdhpkn553I8BCIIypJVPChsja4gtG0UMajRb4mq9ezteWyYDQUBuzFGWEc2FN/bw9g4ePDQzWI7l1TeixwoF5QUetwK2OJ2KfHGccUFkeqKnOenY2vfQmyjhv7CwdXXCUbmhxluYvXq8IBELPwengbLXZLg94829mVuCF5+Dky+y8ySuDP+g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Em64/HlhwyecOsI2JwALWuDIgj7O0Q1Lvbscm6RBRYM=;
- b=RYkEgvLmz/yIJWMM+C7030+A5yod5frk7Mtgf5XlEbzGYMQoSmAIutY9qABRaBM4WiGMO35YjSX5eNxaTimMNp7GU2IumexMGWqyeOCGQ7gtpRXBJbRY64mjbfio3y5kqYG5mFZAuVb8SXksRv+AgTmFGq7+1iE7XUumPP9t2Y0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by SA6PPFB5FE90D78.namprd12.prod.outlook.com
- (2603:10b6:80f:fc04::fc7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 05:20:09 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 05:20:09 +0000
-Message-ID: <47abf12a-5aab-4125-a803-91a00e48187a@amd.com>
-Date: Tue, 15 Dec 2026 16:19:57 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 13/18] PCI/TSM: Add helpers to look up and reference a
- device's TSM
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-14-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261125081121.379481-14-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0025.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:202::10) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JMcV+CjV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hIX7FOxI
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF7U2Qr2433795
+	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 08:30:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	lG3BlEPgZSmbWh+L3oM9ZzmIPeSYGFuyWMSdk5ZVoGw=; b=JMcV+CjV0PpikAlA
+	9K49+QaVEE7mF0hTeq8x6EIIWQIEN2aRXhj4nmO5cEuW34tiNzNBgc784k3jD5e/
+	3kCg7mqAklXueCu77ZeqNkeuzaRO2vshcZUTHxg0tTPL6Km4lELQ/JBSySF57QM3
+	tYhI9G8f2Ydv+gpiiAS48lschYIU9DIpy0TQRbcmFvepp9cSE09VJHnFl5iPFBPc
+	AK22TBHatMSb1/lNqvYdp5ZDw8MeiUJgdMazPajbohbvXdEX2c54Er72q7A4U2Bs
+	y2z0XotWmjWxHWPRz8frlgV8BTjz8bzbtWDaWYNHTpswsw8XSTo3M9vU6l3QpixO
+	EW2PBQ==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e07x6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 08:30:24 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55f5dd405cbso1247941cf.0
+        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 00:30:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797323423; x=1797928223; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lG3BlEPgZSmbWh+L3oM9ZzmIPeSYGFuyWMSdk5ZVoGw=;
+        b=hIX7FOxIJPQZQ4W2Fd5S1KbP4cZwjBTU82YHNE7VE+FNAvwJU+eFOPh8K6xXvrnSQs
+         wQU2d80Dd301ye8KoHwGkz/RT6AjxJcwDYuXnaH0EDhzv0j/d+GCSX0/Lr2nWutll0My
+         7b5MDYWNnrc0sLZcO9U9yXzoJZtj53+WXy2YV0zfBoWxegsrpLOlvQGlJY1SLKzRHBRD
+         myZ44cvEFzR6NHm42dmqepym0X+Utf4OuTJwlL/IdiZVp8NXwZLs/5/rIQPM8h6f5HCk
+         +LaIm9ZFUwx27EKN+w/dle9KGvt8bIKxhBBHWr5LFjm/Yt+7Kiu0wxeoqO7lZ6GwE589
+         QZ1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797323423; x=1797928223;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lG3BlEPgZSmbWh+L3oM9ZzmIPeSYGFuyWMSdk5ZVoGw=;
+        b=upQX/5wZpWTMpKzncaqs+qzbmdhOTuOAn7TZbOISJtfbVF+W/IH7ztRhCF5SHuY2t/
+         36u4PsDa0N4hlg5A9Ep0JeP9ZVa/dTbdXhMbjmMcFvdAqYx4cfnvELAa3kkmnK7tqxO+
+         g+HYtCvfqFXBORmJa0OHAttsZ3M6QMwGOfizu0IekE9ts+haFeaXdwPdjcSa+e5Eoibz
+         cqVXrkJKN+L6oaXvrJyvEVh6nB4Ui1s/9CHGn14c8xf+b7LbbK7HkVfaGMvq5Osdsll+
+         aVkAAeRvI51McCbfNcdYY1OljOQxyKRYwDu6kiHlY9dDsCjsQjLpxVT6X4L0PbRyvtkK
+         rVZA==
+X-Forwarded-Encrypted: i=1; AL+hErE/pPC8j8Y7T2zeCeRPZFnbKmLGdlfYfzMjcMUCQrcOMla1wE4JRltlmHz9WaF6/NgLdRRPaB7fOAY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z84SB7VQDcwnTZmIzle3tpwlSFInYQ21Q44Kfflsn8FN4MM9S8h
+	nI8LTln7tJo0lG33wyjjBuKB6d+ocxppZBnHAgjUZuqun7zHGo1HrSfeUa9o3QeGvs9RxBIxqcz
+	WGL46oUwSaeuG3/pKnIxiXVvGc3OYXkmpAYYdXqSGatc8cLjeZwpnnk6rCbMIkUY=
+X-Gm-Gg: AZFdTZdgu4AtnDbdJJt+92Es4Xazw7OW/379QdHqkFXRoQF48W9f0uWLVWwJBl4gyFc
+	NUZD2zAA6a6tkTY4Pxtx25GX9sM8r/2t2Lcg4e5bOaAg1egmSKA77U8xweqFA2KyMCwCNdCV9Iq
+	tznsxHr6n2Pg6NmnFf6GsVq9yIwkdmKU/3w4Cr7wVdTlnFXWHPnM0t4uUCnPJNh47fyrP2/iaUS
+	sTNxhMoDGKtT11yb+WFJjtdYtvgbmNhbC1mFd6XVri8O+MPL/YmpazD2mHtoSBYw8US0fmDR68a
+	/m0cB0O3t2L79EdmKm2U3+PxaOxAO/jv92IqZvA0agYn6e7XLxTKW7WbrDJ/l0jLwWLLXPzok7x
+	QsDO1dJRB/kqQRCWLOs8DMdzA7xPtIdsNRqGY0LjcBRcd1mjKItrs+OjA93v3/IFKA2LtBFY=
+X-Received: by 2002:a05:622a:a7ce:b0:55e:d23e:834f with SMTP id d75a77b69052e-56030290345mr29958251cf.4.1797323422797;
+        Tue, 15 Dec 2026 00:30:22 -0800 (PST)
+X-Received: by 2002:a05:622a:a7ce:b0:55e:d23e:834f with SMTP id d75a77b69052e-56030290345mr29957571cf.4.1797323422097;
+        Tue, 15 Dec 2026 00:30:22 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ee96sm31249266b.33.2026.12.15.00.30.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 00:30:21 -0800 (PST)
+Message-ID: <a5b84b4e-7d75-48a9-806e-b58a101f84f0@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 09:30:18 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -118,274 +115,86 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|SA6PPFB5FE90D78:EE_
-X-MS-Office365-Filtering-Correlation-Id: db926650-d2e5-4d65-7b59-08df5a6b1621
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|18002099003|22082099003|10067099003|261026121527099003|261009223027099003|261102130727099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|261022075727099003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	JIfsi1XHNUtfrTEN61InXV1yT1Bw6Eg7q9+QnfMWnNR8Yx/Qryyw4czp49KkEO+TX359pvY2knIlB13ZfUMtM2TWr+svu19L1JMNh/hEF8X7lbV9Bf7LGL4pL27OSwpTGomx8rzhXO1qVocBebijBgL5yFhiEYEty4Zm3Ioold9PMeZe4BAjFGcxDIM5pdSXU7icSfWUAGb1B9S1CXz9EWCzqXQyg9P1sfy3T+deR+7lDw2c53IaT4SqRJv0WWm/H6WzWJC8eYAoNtIVUSmpLX2Oqf6ial83a7S8X2FaSc5TL6Lfr8oB9T8UEYMwIE9Ez16F2G54GFa/mtbiI7QqZ0PFhIjxesMaDHFw+C2TMjzoQUrY2FYc/4Berr9OFbB0G0dWkhUe+1MvFY+dYYbQAdfjNipx+eq14dQy47aCdrHDIWz26omSOSTwfq1sDZ9krOpUQv1yNukSKBRHOYydz/rgf8qxQaCWBfPOj6DJqoFEuPXdHFGJ71dD2rkHxHfHPjicI0Xsr9oFdq1o07bZrGonB4xb1IveBswAk10fXwFjDLkWUU81ThamVvAgg8rA5MsN/pZvJIt09fGX9Pg/jpp6RJ6CAKTdlIBKd2D80XNxwT/P7Op/PUEDU/XZIt6XWc/YxymvbxQn5k5JODu96QX2YieQt4zZoN0KF8Se3FE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(18002099003)(22082099003)(10067099003)(261026121527099003)(261009223027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(261022075727099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?K0JGbE9ub3EzZStpUHZGSDdXdDV1anpoYTJYaVBKVDNPR1J2bnV0SSt6Z1h1?=
- =?utf-8?B?Ui9kVkc3U3J4dktrWHdMb1c5aU5jY3RqVVNQOGRubkdPTGZtSWRreWxnQTdv?=
- =?utf-8?B?TXcyT2UvYmliY3JqQ0l0UEY2cVFqcTB6MnIrU0dkeldSeUtLTE81MlZ3Z0Uz?=
- =?utf-8?B?aCtOeUxJdDhaVE1TYkdER1lRSU1jYmFTUWpCbEhiWnpkQ0tOTDJ0K0Jla3Jz?=
- =?utf-8?B?QjBjMFFOR281dWUzKzhTTllNamRWU3NMa2RCK0RXcGNCNTJVMWpLa1N1cXR2?=
- =?utf-8?B?NG1WS0JtTmdNb3ZGV2hYc1k2Sk02TlhxQWFreDU5SFYrTWpkWWRXZXNabWhx?=
- =?utf-8?B?cDA2MFQ0S2svMGhGS2F2Y3JER3NNaXU0ZlYvakpIWkMwOUM5LzFLTW9xY2Nv?=
- =?utf-8?B?d2txdC9WMmo1a2tqTWg0dDl6M3N6MkN3bFU3TUNUd2tHZTZKMXhPOHQyK2Q2?=
- =?utf-8?B?d3QxS0pFVEo3ZkVZMnZOSHQ4bFJuQzVMU1dHeG5ZK09KdVRIaHB6dTVXajVr?=
- =?utf-8?B?VnVxYWN4bUtHbVJyc3VIbU8ycmdLanE4OTVxUFltYzI5ZkYzVGpPckhLWDNq?=
- =?utf-8?B?REdKdnNrbDRmWnkzNVh0ZlBrZjdLZGpGMDVsMTNmb09nRXZhMUpjeGs4SHlI?=
- =?utf-8?B?SXVxTGVVbEo4UkE5VXpvZ216c0pnMHYrSFBnWUk1MlJMOG95WFFtUUVGQytV?=
- =?utf-8?B?MEJvVld3MEdyUFJESGx0c2ErOHpnU1d5aWRzUzRLd3o2ckk4cHc3RjBBNGFy?=
- =?utf-8?B?a0xSS3Q4NCtJZ3cyalE4RTI2MEYyK3VsVXdwS3MxYUw3bVNRWGtFMEo2Z3VH?=
- =?utf-8?B?V1Y5Qmpvcys4bGs2R0VxVWY1VkxicVE2NkVSTm9FWE1pbzNhaEhWY2Z2M1Rm?=
- =?utf-8?B?RURsTE1EZkZ1dVg3Z2ZGZStsdy9BcnB5SGtxVHA3UDFSelRQdjJucUx4OHRp?=
- =?utf-8?B?U0t1akN4R1ZUb0RVNTkwanNoMHZrOXViNzZrdEZneW5Fc2Y3YzV2dkNpSmpz?=
- =?utf-8?B?Qlo5REx6SmVrRUk1NnBUbmIwQW1ETUpoamNiMElGSEpNMW5jNHl4bjdPNno2?=
- =?utf-8?B?NGo3Z29BN0lQUTZoV29CRk5iR0l1QUY4Qjlza2EwVjlJdWgxUUxMdVVPN0M1?=
- =?utf-8?B?S2xRWkxPRXBnNUovZnpuRHhFV0lvV1ZzWmZxTjg3YSs0M3NxQVp0Si9sNkh6?=
- =?utf-8?B?YXdMZnJ3ZVVEMUtlRVhFYVZKQ3BudG5LZUNvZ3FHNVlRSTRoS2pWTVMwWDh4?=
- =?utf-8?B?RXFFcFc0ajNuWHdoczBaYXZ4aVFjRnF4UElFZlBzT2ZhYnJFS3hHYVJJVEZE?=
- =?utf-8?B?K2lWa0l2dTU5Y0hyWG1DOGc5akZjMnVBK2dWSGpmMjdVcGFvcGZENlZMSTJR?=
- =?utf-8?B?aGVQSFNPYzB1cXRacHp3R1NJaDZWV2xkeG9ZODJqYk5iWjVIaDlHaEt2MEVD?=
- =?utf-8?B?cFZMcWdhVTRTYWtGUmFaRXY2UnQxNTdSSnEyampZU3ZJRHRIT3hTZDVzaDVy?=
- =?utf-8?B?cEdLYUVPSmVUVGtpWWFVM2ltaWEyTDN2cTU3VE8wM3MxZlVEQnJPbHBOWnlw?=
- =?utf-8?B?ajUvUXRWK2pnZjN1UkxyMkpmb0RSS1FKbys2ZzJHK0pHd00xd2tvcVBFR0o5?=
- =?utf-8?B?aXM1TFNQSkQwalVhTy9vZTRsNjJNVW0vTUYxWndBNnVtRjJ5THV2WVBUemI5?=
- =?utf-8?B?WG1sMVdwU3BSYWVnS2N2R1dXcmZkdEhabGsyOHNMMTYxWXluZkdjaFZvcFcx?=
- =?utf-8?B?bVFYanpJWjF5cUdZVk1oVUZ5NUdBdlVjbHd0cmJWUkNtVHpSVDB3cnlWN1dT?=
- =?utf-8?B?L1pPQlNYSVRyb2JXNG9vZU1OVXMzaVdjZTZqR3dISXg3YWtTSlZXblZKc0xD?=
- =?utf-8?B?SmdiYVl2YzgrZXlMVHRUejhVbERhemlqZWpPQmZ6OG1PQit3Z0ZJWmxTbmYv?=
- =?utf-8?B?UklSNGxiRHpRdjFlSHpqdFNkT1BtNHIwSGJ5aHZVcXYrR1RMUUp0ZnY3QzhN?=
- =?utf-8?B?N1dXRTg4NnlIUjRtSm51d0dhMUt1NGNMMnY0a3YyNjBlVmd6WmZza1V4elFP?=
- =?utf-8?B?eVZ5VUVzTWRrMEZoMTRsZy80bUhFaThnZjJucHpNOUw0ZGFCb042OXh2VTMx?=
- =?utf-8?B?QSt1dTlGMFZDckR3MjViM1lRZGRpdVB0QXRKT3dXZG1XZXBnempkckxmaWlQ?=
- =?utf-8?B?R3hkbWdrYStLU2pXWXlTYVkvNWMwWjVjUjd6STRjTzJ0OHdpSjFwZGY4UmxW?=
- =?utf-8?B?bjB6bk9Zb3pONk51dG56Wkh6eWdyV3pHeFdzY3dVMEo0US9RVWVpd0xESU9j?=
- =?utf-8?B?dTZ5VCtGK3JRaXVGTUg4azJJQ01ldXZYU2RCSkRDWTh6c3MydzV3Zz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: db926650-d2e5-4d65-7b59-08df5a6b1621
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 05:20:09.0801
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YjwqUf0Y7EhTzV45QGYx/6gffEu6Jp6ZTJKZu6Um8l7kVkgEHuFnZC91CNPOoxUV/oJgLmK3vVovjroPf/5YQA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA6PPFB5FE90D78
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 3/4] arm64: dts: qcom: shikra: add PCIe PHY and
+ controller nodes
+To: Linghui Wu <linghui.wu@oss.qualcomm.com>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Manivannan Sadhasivam
+ <mani@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>,
+        Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
+        Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>,
+        Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+        Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
+        Wei Deng <wei.deng@oss.qualcomm.com>, linux-pci@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261112083355.3884737-1-linghui.wu@oss.qualcomm.com>
+ <20261112083355.3884737-4-linghui.wu@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112083355.3884737-4-linghui.wu@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX8+QroZq10k+O
+ pXCu5abYfvvpi73mVPlc6ZhQSKaWKR9Lj8SlGcx0ydU5gqvoK/daDp+wxjRDE6PhAy+cs9BnkIR
+ cuMkXOsaI3vgZwmPG9TlJ5oEzqqGIZw=
+X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b20faa0 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=ZF63a5qkG-hTuJ-ig8cA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-ORIG-GUID: jZe9O0rPHXmPhQejRfO5dIYF7pISxlW_
+X-Proofpoint-GUID: jZe9O0rPHXmPhQejRfO5dIYF7pISxlW_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX6Dsql4jBK1g5
+ pmsIggQeg70V1DAuh5TnV1dQpSNVd11NHMjTq47iLjDFyW/OZwbV2wqWUOFuFWZ0EyuJ0xSj1Zu
+ 3K9XjTK7ULhll2xjJ/Tte3b3cdpIF8XcFcJPa+z9XMmpvbp7a0XzB3oMR5DGy2gdlrZads+9o/S
+ YBeEbkaMTEOANYfPxB6+lBkdlnMQ2o5QI/b7X9vnjdi0bcWa/pnBT6h/90ydYzroxiHV2sAnQFt
+ OOXxDjQ5mDpeNNJsWSuwgQPM0YQ+mbAnab9YmihGMlntEb2mYSogOHDA0dFV6z2F8xf0s/lohkw
+ 3f8Gs3Py9fcbVKrsukdCIiXKqJ+43tKdF4bj7dlgV+vGVHMRKmOAw8rxNxAoyhj19VNVKPuF1rs
+ QrlYFuZJPfAGeAWOWmY6gK2Jbr8gJmkEUta1aN3G9aNAj0MZGnJHXfzsU+rtqTXNWJunx2VLhqr
+ h0/uvZTcVH+eLKQdk+A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
+ adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 
-On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
-> Add tsm_get_device() to find and reference the TSM attached to a device,
-> using pci_tsm_get_device() for PCI devices. Resolve the PCI association
-> under pci_tsm_rwsem and acquire TSM device and backend module
-> references. Return NULL when no TSM is attached and an error if the
-> module cannot be pinned.
+On 11/12/26 9:33 AM, Linghui Wu wrote:
+> From: Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>
 > 
-> Add tsm_put_device() to release the device reference before the module
-> reference, since the final device put may call into the backend module.
+> Shikra supports a single PCIe instance with a 5 GT/s x1 lane. Add the
+> PCIe controller and PHY nodes for this instance.
 > 
-> Set the AMD SEV TSM operations owner to THIS_MODULE so lookup pins the
-> module implementing its callbacks.
-> 
-> Following patch lets IOMMUFD use vIOMMU operations implemented by the
-> selected device's TSM. vIOMMU allocation must look up that TSM to find
-> its operations. The vIOMMU keeps the TSM device and module references
-> until it is destroyed, so the TSM allocation cannot be freed and its
-> callback code cannot be unloaded while the vIOMMU can still call it.
-Out of curiosity - is a real bug seen on ARM or general improvement?
-
-At the moment in my tree as long as IOMMUFD holds KVM - tsm_unregister() won't be called (unless QEMU does KVM-device-add after IOMMUFD-bind-to-VFIO) so in practice this new referencing does not help anything.
-
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> Signed-off-by: Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>
 > ---
->   drivers/crypto/ccp/sev-dev-tsm.c |  1 +
->   drivers/pci/tsm.c                | 19 +++++++++++++++++++
->   drivers/virt/coco/tsm-core.c     | 32 ++++++++++++++++++++++++++++++++
->   include/linux/pci-tsm.h          | 10 ++++++++++
->   include/linux/tsm.h              | 19 +++++++++++++++++++
->   5 files changed, 81 insertions(+)
-> 
-> diff --git a/drivers/crypto/ccp/sev-dev-tsm.c b/drivers/crypto/ccp/sev-dev-tsm.c
-> index 46f2539d2d5a..45f2995c3e4d 100644
-> --- a/drivers/crypto/ccp/sev-dev-tsm.c
-> +++ b/drivers/crypto/ccp/sev-dev-tsm.c
-> @@ -340,6 +340,7 @@ static void dsm_disconnect(struct pci_dev *pdev)
->   }
->   
->   static struct pci_tsm_ops sev_tsm_ops = {
-> +	.owner = THIS_MODULE,
->   	.probe = dsm_probe,
->   	.remove = dsm_remove,
->   	.connect = dsm_connect,
-> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
-> index ddff81554372..88e88fc9aec6 100644
-> --- a/drivers/pci/tsm.c
-> +++ b/drivers/pci/tsm.c
-> @@ -9,6 +9,7 @@
->   #define dev_fmt(fmt) "PCI/TSM: " fmt
->   
->   #include <linux/bitfield.h>
-> +#include <linux/module.h>
->   #include <linux/pci.h>
->   #include <linux/pci-doe.h>
->   #include <linux/pci-tsm.h>
-> @@ -35,6 +36,24 @@ static const struct pci_tsm_ops *to_pci_tsm_ops(struct pci_tsm *tsm)
->   	return tsm->tsm_dev->pci_ops;
->   }
->   
-> +struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev)
-> +{
-> +	const struct pci_tsm_ops *ops;
-> +	struct tsm_dev *tsm_dev;
-> +
-> +	guard(rwsem_read)(&pci_tsm_rwsem);
-> +	if (!pdev->tsm)
-> +		return NULL;
-> +
-> +	tsm_dev = pdev->tsm->tsm_dev;
-> +	ops = tsm_dev->pci_ops;
-> +	if (!try_module_get(ops->owner))
-> +		return ERR_PTR(-ENODEV);
-> +	get_device(&tsm_dev->dev);
 
-18/18 ditches most of it, looks like some of this patch can be just dropped, pretty much? Thanks,
+[...]
 
+> +			ranges = <0x01000000 0x0 0x00000000 0x0 0x60200000 0x0 0x100000>,
+> +				 <0x02000000 0x0 0x60300000 0x0 0x60300000 0x0 0x3d00000>;
 
-> +	return tsm_dev;
-> +}
-> +EXPORT_SYMBOL_GPL(pci_tsm_get_device);
-> +
->   static inline bool is_dsm(struct pci_dev *pdev)
->   {
->   	return pdev->tsm && pdev->tsm->dsm_dev == pdev;
-> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
-> index bf09bb4546de..4f735c628ec3 100644
-> --- a/drivers/virt/coco/tsm-core.c
-> +++ b/drivers/virt/coco/tsm-core.c
-> @@ -16,6 +16,38 @@ static const struct class tsm_class = {
->   };
->   static DEFINE_IDA(tsm_ida);
->   
-> +/**
-> + * tsm_get_device() - Pin the TSM attached to a device
-> + * @dev: device whose TSM is to be pinned
-> + *
-> + * A successful lookup takes a TSM device reference and pins the backend
-> + * module. Release both with tsm_put_device(). The TSM must remain registered
-> + * while the module is pinned.
-> + * Return: NULL if no TSM is attached, an error if the module
-> + * cannot be pinned, or the TSM device associated with the pinned backend.
-> + */
-> +struct tsm_dev *tsm_get_device(struct device *dev)
-> +{
-> +	if (!dev_is_pci(dev))
-> +		return NULL;
-> +
-> +	return pci_tsm_get_device(to_pci_dev(dev));
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_get_device);
-> +
-> +void tsm_put_device(struct tsm_dev *tsm_dev)
-> +{
-> +	struct module *owner;
-> +
-> +	if (!tsm_dev)
-> +		return;
-> +
-> +	owner = tsm_dev->pci_ops->owner;
-> +	put_device(&tsm_dev->dev);
-> +	module_put(owner);
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_put_device);
-> +
->   static int match_id(struct device *dev, const void *data)
->   {
->   	struct tsm_dev *tsm_dev = container_of(dev, struct tsm_dev, dev);
-> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
-> index e6fe099f2cc9..6e31faa2c36c 100644
-> --- a/include/linux/pci-tsm.h
-> +++ b/include/linux/pci-tsm.h
-> @@ -4,6 +4,7 @@
->   #include <linux/mutex.h>
->   #include <linux/pci.h>
->   
-> +struct module;
->   struct pci_tsm;
->   struct tsm_dev;
->   
-> @@ -15,12 +16,15 @@ struct tsm_dev;
->    * @devsec_ops: Lock, unlock, and interrogate the security state of the
->    *		function via the platform TSM (typically virtual function
->    *		operations).
-> + * @owner: Module implementing the PCI TSM operations
->    *
->    * This operations are mutually exclusive either a tsm_dev instance
->    * manages physical link properties or it manages function security
->    * states like TDISP lock/unlock.
->    */
->   struct pci_tsm_ops {
-> +	struct module *owner;
-> +
->   	/*
->   	 * struct pci_tsm_link_ops - Manage physical link and the TSM/DSM session
->   	 * @probe: establish context with the TSM (allocate / wrap 'struct
-> @@ -143,6 +147,7 @@ int pci_tsm_doe_transfer(struct pci_dev *pdev, u8 type, const void *req,
->   			 size_t req_sz, void *resp, size_t resp_sz);
->   int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev);
->   void pci_tsm_context_put(struct pci_dev *pdev);
-> +struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev);
->   #else
->   static inline int pci_tsm_register(struct tsm_dev *tsm_dev)
->   {
-> @@ -152,6 +157,11 @@ static inline void pci_tsm_unregister(struct tsm_dev *tsm_dev)
->   {
->   }
->   
-> +static inline struct tsm_dev *pci_tsm_get_device(struct pci_dev *pdev)
-> +{
-> +	return NULL;
-> +}
-> +
->   static inline int
->   pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
->   {
-> diff --git a/include/linux/tsm.h b/include/linux/tsm.h
-> index 19dedf971f14..dc03b2e38eaf 100644
-> --- a/include/linux/tsm.h
-> +++ b/include/linux/tsm.h
-> @@ -124,4 +124,23 @@ int tsm_report_unregister(const struct tsm_report_ops *ops);
->   struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *ops);
->   void tsm_unregister(struct tsm_dev *tsm_dev);
->   struct tsm_dev *find_tsm_dev(int id);
-> +
-> +#ifdef CONFIG_TSM
-> +struct tsm_dev *tsm_get_device(struct device *dev);
-> +void tsm_put_device(struct tsm_dev *tsm_dev);
-> +#else
-> +static inline struct tsm_dev *tsm_get_device(struct device *dev)
-> +{
-> +	return NULL;
-> +}
-> +
-> +static inline void tsm_put_device(struct tsm_dev *tsm_dev)
-> +{
-> +}
-> +#endif
-> +
-> +DEFINE_FREE(tsm_put_device, struct tsm_dev *,
-> +	if (!IS_ERR_OR_NULL(_T))
-> +		tsm_put_device(_T))
-> +
->   #endif /* __TSM_H */
+There's another qword space in the high address space
 
--- 
-Alexey
+[...]
 
+> +		};
+> +		pcie_phy: phy@45ee000 {
+
+Please keep an \n between nodes, as the file currently does
+everywhere else
+
+Konrad
