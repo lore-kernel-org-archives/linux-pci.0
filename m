@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797354916;
-	b=QVFNOpYmevaWXk7L2KTvXATAgb1+uGSjIl7yI/ZjJd606pciHxIK8cPpiJtMvS2YjBNx
-	 1eGOCc+TjLSbfgMdYO6eiK5bQS99yQupO6Z7PkdZ9NmVu1pJtKEH5aTNoTkIGG9b098Lp
-	 RVNfU5wVQS4HxbjdIqTBCt3ixPjgRtOxiurC7UNKNfsBB/4s4bVFEN3BLqqTdcljey+9P
-	 pTtmuasmgw2sXDGPzXOBaLA4ZNp3D4J3zHZsT7A6++Ekp0F7klf37HshxZ9rU26wphpS5
-	 HG/G6xQpyzlLrntaT/7uTkDEVgY7DBt9HJBPGymNvg+3ZEuKOQdGECrDOolFAORbscg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354916;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797359257;
+	b=FTK6Dl1+ZBClBaGH5rPT2R3/rJcrtLrEvwLdMM5r2FoNhjnFZz+uLRFvIKMvXIkQzoTO
+	 SpNW3D7ebW3XzcGGDWXqcYQ9ykLA8eInogCoTzngar+bsZJ8XXysX2Jmsd3ICWtttYOE8
+	 MTl8LBuKqf+kivdKBVdrIG5TAnvVnCePtLH5Aaoglp3vbf7LRRgysC81rhI5SNTPhkOtG
+	 t54eivxfgZ5lcvdMm57PSC4lZurhn/kS1ssGW8KczEwYj90F6ginDbulvlHY5eSVK7VWO
+	 eEU1BjhAcIsfkag0hSR1rUuzpXj3OzF+7tmO/V5I/5Q2d7fv9Ugnh43/Gvm2kHQvj1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359257;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wr8DFvlST0FbF140ztfGu8RwzLAj/P4mC6FfpdDQItA=;
-	b=yRnGcLLCVrJCZkalH45ML3rwxmY9AuAYoZIrmVvX5v/FuBftHGPEIMbHcn32bDu724Hv
-	 U4fhNaY2w0nmutC2h/RYTo11De/xfdWnPypC8C0DFhXaKoLFKJ3MkeFQZgBnnp37Xtg+W
-	 VskGHbV2nJLOAU2bl7uYGwZkLIJJJLwwEOUZZUVGfICbwivIR+GLvRUNjT2KmAam55gU3
-	 apHP6zdksf1DWfFpCT/MDvTuFE3udeLxQjcQchL5UOIgHv3B7fhYux/H/05vpXhofqP4d
-	 kb3EoAlvcrBySoZZIgIvRSqaXnxA8KTR6NpJi2mTtd8tTM/HmDsr4+rd5B6YFgNUd5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEARuXOI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=mL5d1CvGs9D8Hhv4Yli7RSGsMBx8hN7yWskV+N8kzoE=;
+	b=qS4XPS3D2eOZxrPBw4rUj6Bk//00Qd3hAr4zZvCauEDlCuu3UNm3fNkfYfd4E6kwi0Hf
+	 arTWOVkbI+AJq91vg6FJTFnStJmaqpF/BZWLLTfwQnlbnKiRHCD0dYa87/L4QhyatDDir
+	 c0uLHIszdhnne8fVpG/jmcAYJWAjNw/9O66q/dq+/S6kJ45XFOATgOQPoNNeEiAfl3ZX6
+	 gDMkN6dzB5DpfF9uWwukVzqXbTjHymEZLm+BOer5PUQCd01PA/f0Dz05Cjrf9QYYqAeN2
+	 rF6JU9JbyEg1IO9f6TBeuNJ3tJN2MIhgndrOC+BmilK1BES3zSvgyQfew6Ty1fUAzXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=WyyWptTm;
+	arc=none smtp.remote-ip=209.85.160.51
+Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12777606A321
-	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 17:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12777606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078D0606A31D
+	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 18:27:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 078D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEARuXOI
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b5b4497e3bso8987521fa.1
-        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 09:15:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797354914; cv=none;
-        d=google.com; s=arc-20260327;
-        b=N3/lNc/LkvOyEdSxJspV6A2CYwcK7a+R90Fi+kgzRtCSZhDBXoGLpttFo5htYckAaH
-         vWoaEDHjB/HwJavVNnyC/54Rze3AS8JfVj/NOCbsI8KjJjsXQHrPC9rEg+ypnOblPy0I
-         snDi73eLfpufgojp3EpaZID7x97Hl75PWAJFm8J+wfs823cPhaNyL5b8oLFVLJJj0/xu
-         gzID8Yf4091I4UDzvlaeKhpcUyBkQqmSX26Xlyu0az8h9KDZWCnL8Eg7iFNHuP84ADdh
-         a4oQBTEZ3294kIJHKW++u5GovcOdWskStIblIwzuDMpbHCTUPJkl0nuupgSVkE1f0x/g
-         TRRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:in-reply-to:references:mime-version:dkim-signature;
-        bh=wr8DFvlST0FbF140ztfGu8RwzLAj/P4mC6FfpdDQItA=;
-        fh=YVwQg0QpL4ON+yfLQn53wQAOfKJHILzku2Yykaj8rlo=;
-        b=GM54fAL2hx6pQU3202uV6VkTSaTG3V7s4liEMazmfBVqMvlx5LQHKmmFsABVelL2VZ
-         e9K8/IhPVI+n78vgxjc2+m1qxC7ZFeYbAZ0dO1Mppum+lP/mLYUGFBYwYrIMd7uuHAWx
-         k+NYGwVmKGpBCN6KKT6dqCLOUkifFRb+2m/3NcS8OQQv3wP5BazAtBbuq0IH8oNtDpBb
-         WDvTSCuCWGRtsPqkpUD931x4Y2SQRK5W1Em9P68fq+IjbwQpnGR/Yf2XdDFlmkcOQWT1
-         +ZDjm6LD0A0md4SPBqudYDef4/SaBoZ2/TKJOHGLPIxDaaU4oWntFb8fnLNnDdBK7o2I
-         c47g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=WyyWptTm
+Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-48ed188ee81so553599fac.1
+        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 10:27:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797354914; x=1797959714; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wr8DFvlST0FbF140ztfGu8RwzLAj/P4mC6FfpdDQItA=;
-        b=sEARuXOIX+HPruEdbDIFyO5QQnuK2NKbQS12rXCVlRB5jWAlvE6GKWl3S90reUiF9/
-         Vmrfbmoa9bsTKD1uTSEEmm1SFxEhVEwz1Qo0zRissNXWvllsBx9MIgCaOdM+5PNKo77O
-         rvnKg37Rk14j7nOqv2Zj0NWxNq2KAmorFNy/ntDdaA4gr5LlUywZ24MsRr0vxZ/Och7b
-         4dsX9bc6kCfspJpYJEo0cX6UQ1NYGmbAxc/tPjIIDcKaMzAlfS+YE3O76QlQMg+vVj52
-         llvWClMLFy6JUb0qK0PjeLMGEY2ssnzA2jA0PEVxbF0WwX9CKECjJpv8j0ujWArggqhF
-         3VtQ==
+        d=riscstar.com; s=google; t=1797359256; x=1797964056; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mL5d1CvGs9D8Hhv4Yli7RSGsMBx8hN7yWskV+N8kzoE=;
+        b=WyyWptTm43eiv4ywFwKRxUajQI7G5gEeiHGRLyoNssYC4jNLIojCJFQnbSuagO2aR2
+         MSUoUoKjPM7S4I9NENHak7qk+hxNtd8bGvahRv8xXEiVzAHVsH+RpNqXLAZg0tr/c7E7
+         EnIoLD7NMDpbkiRzFmimnrOQ/PIQYMbtPUPCdOplY1EERUZCfXP8iq5iJP4789h78I5d
+         txdD82diwr8i99tzTjvEAH2ujKuEKqW4yoUqHspvlxmYitqcyi/edRcmdp3S6J//B4wy
+         6sxFfIiDmXKwPbTa8c+yGBjlywaBxo6vZIUIAw0sfzJZKJJ4ARfbpCOjGdD2/XHKMxw6
+         iQjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354914; x=1797959714;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wr8DFvlST0FbF140ztfGu8RwzLAj/P4mC6FfpdDQItA=;
-        b=h/2mJr3zhCNfcBRjeLqZX7Xyxsw8UCJ7cCeMMNnf0KfTDVFi5B6+/nSk3ETEWTH7Dl
-         ZVfQdSglo59YhFOuD7mEFA+GMXu5W2O+lmwZftemjVcZXaWElf2QsdluMMD/8IRmJ6BI
-         EuidEBktb5slsMo5cIFObvWcPgD3JLMnvooP/ErB1sHbJnJMD4LHCHid+9g+RaW9COph
-         HDU8LZqo9kj9Qzs7uMqFwy/0VnjnOpeBC2nwIIrwb9dPrr50ZjiNB7NFLHQxgoGiOtZu
-         6ePIC60ZfOauEdMeaUCmZV1KcUWAyu7vTmzQNRWt+B2S7rIjIx5PDbIkB9Nt9dHl5pln
-         ltyA==
-X-Gm-Message-State: AB4q+uGP+FgXxrPdw1dLDKOgbzG0Ci8767UfEoJOQCJflfT36XYRq7bc
-	5NgQHiZqQxVncbZGbp9r7W00zhWL3BwxgD+xzpkZfg9MuEC63WQBeMUNP0LHn7DxQUgRZgGHYdt
-	GnBux9PbwCDRkHeV+Cl/y3od++te0TdKR0g==
-X-Gm-Gg: AZFdTZePn/FFyQTsm6GvPoyC7lO6tJU8BrWAE5K8QCPx9fGxO11XEn+015thCOkBj4g
-	twCufW71Go1eK9qwmrXpyh2qekKcRie5Tz+7w+u/5tX/estx/trxXB7YYdJOV3ITWMin1K+gAxT
-	y8UqznTka15x+Kn3mJap4qecNrDJfWd9krxUCPrxewU5ARjrSZVU8goy63gQo7fNIzDq4TFsN68
-	Z9VHrnBWG8BGaMeM0E5tCmNqT7xz98YQlyPiKWFRTN/FVPElUCmThpS3Q43HjO4W1+sn7AzhrTh
-	yvuindkLfzd8QogW3IrEyMObhpWHJs16WO4al/GPKm+YXFKB84ez4z9pDBWBLo8+BQotg5E3o+N
-	H13SFE8QLiP9n0m/zXQcy1jBrSkgXOl0WYoczOaaEFT+Rmue/7wzspChChCiOcK+aDrJEozrx5i
-	t+b8BI/vpHwb2sdk/VuchkdIOKuGF8dbQUdenWR7qGJ9FzgIYhoHQIyLPwCUQtWngNMHzFNAMbB
-	R2VAArbxClu5buWWo7yIXs=
-X-Received: by 2002:a05:6512:3355:b0:5c3:3b88:33bb with SMTP id
- 2adb3069b0e04-5c5184850bemr2997218e87.4.1797354913748; Tue, 15 Dec 2026
- 09:15:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797359256; x=1797964056;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mL5d1CvGs9D8Hhv4Yli7RSGsMBx8hN7yWskV+N8kzoE=;
+        b=gyaI0n/BALAmM9hLEQEJ7+I/NPvR9OrocNuPw0viAwKHZMoDGB42uNWDz0OrTjWiz5
+         +snWQiFqlyULxbOUtynhyyk7GJPdnBzrfDHBSsp574Lx49WvjodUEtqKHu3i/dliM9dc
+         cKcDhOKfWuJVnSNZLi+Q0SAeUypWlxPHZLJe7I0UsC/E0yahNMgOvO/qSRF33u/pE+QP
+         mVYIIJCmYMHtcM1hVSp0tqHMpzCUW+6Q2iyV3pyVl//bs0q2FqEZL0oW0q/8xGbmJp5a
+         E0y46WF3rz+MkUvqzsC263XJAXBvFzpfA5MRG1wHf5frxBaXMBkD8shqpxs6uASPK556
+         5JxQ==
+X-Forwarded-Encrypted: i=1; AL+hErGx0vDsiyYyIuEVa/NWWu5KVWyBNwu9tPHXH6lx9HikhXo83XQ1D4lwAJLX+SGzbHyPyjFqQOqUjZo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGL4kPDYFh/iBE8/Mwl5xZXVEFmGjKFVreoZqNFE1HQtlEZCC8
+	4FFj8jkx0VgxCMDOlxtWAth+o2ugJQGGNQ7NyXdZkLeN62ihWPKgEFSTC/wxjR9agAc=
+X-Gm-Gg: AZFdTZdlk/10sWjLltqK2leC40Z2evu+v3486FmST3lC0Mh1HOHBlxpiTyC0On8stmv
+	26GP9ifWyXVb06YxxbQMRtrzrHgIMzEn7tV8oJuF9Crg4wNHkHUZ39onmDVR3mxYDfVN9T/r73o
+	vFFHaNT2x0dQ2UBvdDkP6ImDACwkX3iXSon7XISz0A10ejk0ErNkWAApxPLtoiQ3h5aUK4UbJ20
+	dYhHCH3qeWE0nECKg0SxbGikp336NE5OSaI/1Hw7bPolmRF2c7bcvatNud1IJJVYM1EwAOx5R3T
+	0+vFNS4K3VXMNXi9BcKRcyalGS+INfJZJlmZebihEexngz8MmyVmaQ90vMX9ly5VsVliKHmq5m8
+	fQvk8wKVbgEEy+04lj72vreGGn1nqwzlKfGK7OwODMEBb2vtX5OlmKpOR3BQpxuQOuRrcPyA/to
+	V9GYaSBtM/5R/vpg8QHv/8G6KmPlp+rDqfZDZQjUDfi271u72Qu3Bo3s+3fNf9qKwkrpWLSc2DK
+	IUv+xLB/qxEYYkSHReK52bIKWlGxND3kTdcTv42oQ8zokOoaX0sWEauP/BATWhUMuwWbY1Rb4yp
+	y6gOSsmyP3/sgLdorNIIKmPZRTX1mCbBiJ6MZWpuRcT/z+i76ZjvDNI5LH2tjGyUQnRUt46tcvk
+	=
+X-Received: by 2002:a05:6871:4143:b0:47c:2737:edd0 with SMTP id 586e51a60fabf-508bd783ef2mr479983fac.1.1797359255766;
+        Tue, 15 Dec 2026 10:27:35 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506baa1732csm2159065fac.6.2026.12.15.10.27.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 10:27:35 -0800 (PST)
+Message-ID: <9649e9e3-62e8-4c8f-a9fb-0a9830f7bf6b@riscstar.com>
+Date: Tue, 15 Dec 2026 12:27:34 -0600
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,135 +91,149 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <bug-222432-41252@https.bugzilla.kernel.org/>
-In-Reply-To: <bug-222432-41252@https.bugzilla.kernel.org/>
-Reply-To: bjorn@helgaas.com
-From: Bjorn Helgaas <bjorn.helgaas@gmail.com>
-Date: Tue, 15 Dec 2026 11:15:02 -0600
-X-Gm-Features: Aa3M54oRyp9VDGygQMiy0fgOA3i46YGGRaXg-Qzpf8b10Wezb9VpCeTmgsTRiMw
-Message-ID: <CABhMZUX2Dpk_DXMiSxRNaCgBbYXYb5GOUVheP09L1oTHk=ZnHQ@mail.gmail.com>
-Subject: Fwd: [Bug 222432] New: Lenovo Thunderbolt 5 dock disconnect leaves
- JHL9480 bridges registered in D3cold
-To: Linux PCI <linux-pci@vger.kernel.org>
-Cc: Andreas Noever <andreas.noever@gmail.com>, Mika Westerberg <westeri@kernel.org>, 
-	Yehezkel Bernat <YehezkelShB@gmail.com>, linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/2] PCI: of: update endpoint ranges dynamically
+From: Alex Elder <elder@riscstar.com>
+To: bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209191511.2042230-1-elder@riscstar.com>
+Content-Language: en-US
+In-Reply-To: <20261209191511.2042230-1-elder@riscstar.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-[+cc Thunderbolt folks, submitter in bcc]
-
----------- Forwarded message ---------
-From: <bugzilla-daemon@kernel.org>
-Date: Tue, Dec 15, 2026 at 11:00=E2=80=AFAM
-Subject: [Bug 222432] New: Lenovo Thunderbolt 5 dock disconnect leaves
-JHL9480 bridges registered in D3cold
-To: <bjorn@helgaas.com>
+I'm responding here so it shows up related to *this* series, but
+parts of what's stated below is sort of independent of the code.
+(Some of what follows comes from private conversations I've had
+with Rob Herring.)
 
 
-https://bugzilla.kernel.org/show_bug.cgi?id=3D222432
+What we need for the TC9564 (which uses pci-ep-bus) is to have the
+assigned PCI addresses for function BARs be accounted for, such that
+the address translation specified by devicetree works correctly.
+What I proposed works, but I think Rob isn't convinced it's being
+done in a properly constrained way.
 
-            Bug ID: 222432
-           Summary: Lenovo Thunderbolt 5 dock disconnect leaves JHL9480
-                    bridges registered in D3cold
-           Product: Drivers
-           Version: 2.5
-          Hardware: All
-                OS: Linux
-            Status: NEW
-          Severity: normal
-          Priority: P3
-         Component: PCI
-          Assignee: drivers_pci@kernel-bugs.osdl.org
-          Reporter: nithinkr09@gmail.com
-        Regression: No
 
-Created attachment 311757
-  --> https://bugzilla.kernel.org/attachment.cgi?id=3D311757&action=3Dedit
-dock unplugs and the 25 D3cold errors logs
+My conclusion is (aside from the points Rob makes) that the approach
+used in the current series could work, but it would be modified so
+it replaces the "ranges" property for *all* PCI function nodes
+using pci-ep-bus, without attempting to preserve any existing
+values.  In this case there would be no special handling for an
+empty (or non-existent) "ranges" property.
 
-After the Thunderbolt driver logs that the dock disconnected, five PCI brid=
-ges
-from the dock stay in the PCI tree. They remain in D3cold with runtime PM
-active. The kernel keeps logging that they are inaccessible, including hour=
-s
-later and across later suspends. Bolt shows the dock as disconnected.
 
-This is distinct from bug 220216 and commit 299fad413367 ("PCI/PM: Skip
-resuming to D0 if device is disconnected"). That fix skips the error only a=
-fter
-the device is already marked disconnected, and that bug was closed because =
-the
-bridge had been removed. Here the bridges are never removed, and the D3cold
-error is still printed, so pci_dev_is_disconnected() did not cover this pat=
-h.
+I'm going to review below key points related to this issue
+(in no particular order) to provide context, and I'd welcome
+feedback/suggestions/discussion.
 
-Hardware:
 
-=E2=80=A2 Samsung Galaxy Book2 Pro, product 950XED
-=E2=80=A2 BIOS P11RGF.057.230404.ZQ, 2023-04-04
-=E2=80=A2 Host port: 00:07.0 Intel Alder Lake-P Thunderbolt 4 Root Port [80=
-86:466e]
-=E2=80=A2 Dock: Lenovo ThinkPad Thunderbolt 5 Smart Dock 7500 - 40BA, USB4,=
- vendor
-0x108, device 0x234d
-=E2=80=A2 Stuck bridges, all Intel JHL9480 [8086:5786] (rev 85): 02:00.0, 0=
-3:00.0,
-03:01.0, 03:02.0, 03:03.0
-=E2=80=A2 Each bridge: power state D3cold, runtime status active
+First, for devicetree address translation (for MMIO in particular)
+to work, all buses up to the root must define a "ranges" property
+to define the mapping between child bus address space and parent
+bus address space at each level.
 
-Software:
+If a PCI function has a devicetree node, a pci-ep-bus sub-node
+represents a bus, so therefore both the PCI function node and
+the pci-ep-bus sub-node(s) *must* define "ranges" properties.
 
-=E2=80=A2 Ubuntu 26.04.1 LTS
-=E2=80=A2 Linux 7.0.0-48-generic, SMP PREEMPT_DYNAMIC, built Wed Dec 2 13:1=
-2:37 UTC
-2026
-=E2=80=A2 Command line includes pcie_aspm=3Doff, nvme_core.default_ps_max_l=
-atency_us=3D0,
-mem_sleep_default=3Dshallow
+--> This is contrary to something proposed in this series.
+     From here forward we will not accept a PCI function node
+     having no "ranges" property if it has a pci-ep-bus sub-node.
 
-Steps:
 
-1. Boot with the dock unplugged. The JHL9480 bridges are absent.
-2. Plug in the dock. thunderbolt 0-1 enumerates the Lenovo dock and the fiv=
-e
-bridges appear.
-3. Unplug the dock while the system is running.
-4. Run boltctl list, lspci -nn | grep JHL9480, and journalctl -k | grep -E
-'device disconnected|Unable to change power state'.
+Second, a devicetree node representing a PCI function with a
+pci-ep-bus sub-node has a "ranges" property that has from 1 to
+6 items, each of which consists of 8 cells.  Each item has:
+     <child_base  parent_base  size>
 
-What happened this boot (2026-12-15, IST):
+The child_base field has three cells:
+     <BAR_number  0x0  0x0>
+The parent_base is a 3-cell PCI address:
+     <PCI_flags  0xUpper32  0xLower32>
+And the size is 2 cells, defining the size of the mapping
+     <0xUpper32  0xLower32>
 
-=E2=80=A2 06:32:57 dock connected: thunderbolt 0-1: Lenovo ThinkPad Thunder=
-bolt 5 Smart
-Dock 7500 - 40BA
-=E2=80=A2 09:22:20 thunderbolt 0-1: device disconnected, then pcieport 0000=
-:03:00.0:
-Unable to change power state from D3hot to D0, device inaccessible
-=E2=80=A2 09:50:30 dock connected again
-=E2=80=A2 17:59:26 thunderbolt 0-1: device disconnected, then the same D3ho=
-t error on
-03:00.0
-=E2=80=A2 17:59:48, 17:59:52, and 21:40:03, during later suspend and resume=
-, D3cold
-errors for 02:00.0 and 03:00.0 through 03:03.0
-=E2=80=A2 21:56, 21:59, and 22:04, with the system awake and the dock still=
- unplugged,
-further D3cold errors for 03:00.0
+Both 3-cell addresses consist of an upper cell (BAR number
+or flags) and two lower cells that define a 64-bit base
+address.
 
-No pciehp Link Down or Card not present line was logged for these unplugs. =
-At
-report time boltctl shows the dock disconnected, and all five bridges are s=
-till
-in lspci.
+The parent base address is a PCI function BAR address.  A
+PCI function can have up to 6 BARs, so the "ranges" property
+can have up to 6 items defining how each BAR is mapped.
 
-Expected: unplug removes the dock's PCI bridges.
 
-Workaround: echo 1 | sudo tee /sys/bus/pci/devices/0000:02:00.0/remove drop=
-s
-the leftover dock bridge without a reboot. The host port 00:07.0 must not b=
-e
-removed.
+Third, PCI BAR addresses are assigned at runtime during PCI
+enumeration.  In general, it is impossible to know what address
+will be assigned to a given function's BAR before its bus
+hierarchy has been enumerated.
 
---
-You are receiving this mail because:
-You are watching the assignee of the bug.
+--> This means a DTS file defining a pci-ep-bus node *cannot*
+     in general specify a correct "ranges" property in the node
+     representing the PCI function that contains it.
+
+--> Note that there are static platform configurations in which
+     the BAR addresses could be deduced.
+
+
+Fourth, Rob says it is not strictly necessary to preserve a
+"ranges" property value that is already there.  But if we
+*needed* to preserve an existing value, there's no good way
+to indicate it's required.
+
+--> It shouldn't be necessary to preserve an existing "ranges"
+     property value, unless an existing devicetree defines one
+     using a strange address mapping.
+
+--> I thought it would be best to preserve what's defined
+     already (and known working).  I proposed using an empty
+     property ("ranges;") to signal that one should be created
+     dynamically.  But this differs from the normal meaning of
+     an empty "ranges" property.
+
+
+Fifth, we should not allow devicetree properties to be arbitrarily
+changed without having a policy that explains when and why it's OK
+to do so.  (Rob made this point, and I'm trying to capture it but
+I might be missing or wrong about what he's looking for.)
+
+I suggested that the "ranges" property update could be wrapped in a
+"real" devicetree overlay, which got applied when (after) a PCI
+domain got enumerated.  It could then be un-done and redone if
+the domain needed to be re-enumerated.  (Note that I don't know
+PCI well enough to understand what would trigger such an event.)
+
+Rob says there should be a policy, for example, which indicates
+where in a devicetree an overlay can be applied.  There should
+also be a way to know *when* an overlay should be applied.  And
+the kernel should enforce these restrictions.
+
+
+Rob mentioned three more things.
+
+First, there is an expectation that (most of?) a devicetree
+won't ever change.  The kernel might have already read/used
+something (*anything*) from a devicetree, and if what was
+read *changes*, there is no way to go back and fix things
+up to reflect the change.
+
+Second, he suggested that it might be possible to have a given
+PCI function *require* being assigned specific BAR addresses.
+The DTS file would specify such an address, and the host would
+be required to use it.  This might be similar to Open Firmware
+doing PCI enumeration and programming BARs.
+
+Another suggestion was that a devicetree overlay could be used
+for each BAR (or perhaps each pci-ep-bus?).  Then the BAR
+addresses (and "ranges" property value) could be defined/updated
+at the time the overlay is applied.
+
+
+I'd really like to get this series merged, but not if doing
+so introduces future problems.  Does this issue suggest future
+changes to improve how updates to a devicetree can be supported?
+
+					-Alex
