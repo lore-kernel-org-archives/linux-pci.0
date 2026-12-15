@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.55
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797352593;
-	b=WQIHbNXZobklP74ewM20Nkgg/+7utCKnURGg86HWQZgCy7z9mZC3RGiOfmsLC8la/X2K
-	 3CHaLxrcvN8GoT6hh6ftTeYEbITX0nXIK276WGbLF0S46gMyX73vhNbWf3H+jo/HOhJXQ
-	 /ApqpoJEOo3w3Ye5lSswG/s/d4l/TgNyJJrY22ZLKMbW3/12en1SQ5MnkmG72P+nfZnhf
-	 JF4O+C6ezKk4La1F0SjAgVjJDpzI2ZSDqV2aFXZ86BUcsdq1raGFn3iremDlB9vU1hHDd
-	 XHeoU+9ifsuofUbWX5QAATLF+okca4nzTbQQnJivG2rkU0QOSH0ArOn5jiudzoHNqqg==
+	t=1797352753;
+	b=obqnnZ2Pf+203s5zrfkK+B/gFnjYnGQDxWLlY6bJh+Kvb3TVZbpeN4Z5KlHSL+1cfcUY
+	 hKNQUN7W3D1kbJ0xc+XacH/YQmiV7Nx8nvmz3ccdV5WFA0XzGrQWsA5WzgMHnpT7Gg0QX
+	 b3U6muhdYQBDKWNhhVs84x9O6on3O5ac0fFr5ZavvDfLroXVF1skXEAzwd1aF1LaVCZu1
+	 Zyj3e1twV9qqfoeTuCTCQnn3sPpDf2xGSITuPxnsVyCyHhjRuZ/uEPBBbsz6YV1gw3aMO
+	 6kFfDjql9w4Xt5UQZHF1zvadnx0mJJfZQWOgCY5eXqxzfTiJOO8Uai7N3g5yvRt3LRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352753;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xAZb6BBNkcEJJaZgM/BffunHRYGjEksfcdzvbRc1rQY=;
-	b=OlOMkMPkVmzfIU3BkwTCw34wbgDwotVmKoeT7L/vJ1af9qhGxGTVuqV0qYU4zZbUVi2z
-	 0RYRCvQf1lslypBGy+mNtiI4IQyH+NjcUiZpQK3wp0AVzdwmCjh4Upj9rPiiqzMVFQK5J
-	 8JUvNXuausIxrj85Uiqocbk+qhGRZb8/p3mQL62O+N/2++kgoIu5xzFQVlyfcm74Coef2
-	 9//BMzJkBnv2lmzIMROgxycL9Tb6fgJKxeBrs8I9L9IAjfmFWPOyPp7blSwwWmu9CJ6UQ
-	 nxPTbbKd2IpzS/Rwvk8rRakJ+ZIP+N/iOGOV9ohqxJVgPZqazjJfjmPF+rsEgO3/ATQ==
+	bh=SnMKLbwBBCFcc6c1O+6V4YQcSZVdVDDh/8AEEX+m+ZU=;
+	b=Tx3OMn10fF5NgZC2NJOAR3LppSYEmJoWeatLqN0q8nd+LLYAKV5P7T9DAmqEyVfZiR9d
+	 QImFWnfE8fjiebpmORmEAb+MuIuhj1GrljyP3v8QDlIZxEMynlk/uFf4W6u5FALZaisA4
+	 lz7nJoCHjBnupVsjSNFJmFlWtkNaUTDpVrRVnL3IToGGQS6NWNLDmERbj8GdRz/d2p5pa
+	 9PQN5AgChPtZQ5WyD2c/Wm7zVp5qr7WU0cv1hx/vJ9+EpdBcLdhJCzvKc6f3R3uhvDj/y
+	 A7XTjM3eTdgsXwCw17DiHVCw9as7YmqTSQv6hBGmapFpgxsUl2Q7+0NHnEYglzlfAgQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RbForxB5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.55
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011055.outbound.protection.outlook.com [52.101.70.55])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=jxgRIN48;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.4
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013004.outbound.protection.outlook.com [40.107.162.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0425D606A321;
-	Tue, 15 Dec 2026 16:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0425D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13529606A31D;
+	Tue, 15 Dec 2026 16:39:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13529606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RbForxB5
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=jxgRIN48
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vOo9lcdFQGdceXMZ8N94DKc/OruHIIOHwPwQV6wb/M7X7gIb6nsQWDoO+GH+8OsQ8UGHcT4oWUuhtLNBghle5sS88XdzMeTf90yW0n9c7SjPIZjY5O9UP/f46gKT5ztrAKnaMSuKQ1Nc0KjyP63PGPzuIjXbggxaOWNzEGYnoBSNUwLmuhMphgSQbFGKs971ewV+ImripFVDJOMBE39uOspKpaOw/v6+WVm3g8rLXIJy7S3SD3/aHH/CiWADGl+UkVoYX/8TUYyrBuUv3OPDxoYWlFc/I2jFTlj7AxKo96xQ0EeWprFX7DtBUd7QHyu7r19E5IW2U2VygB/XQiZ0ZA==
+ b=ZjbL34+rH5kleuy3cP6onPrq4L1P3O8ydelcGcVooFKYOywB5afjjgH7ulxEdx1vjtg6opiTB5ReG4FbZx2nQxjKIdNLZIxnmUZtg3F6WnTFVfoP7CL7imGiUIiRtI1lGVG41pnBlefO/puZmyjpPUlo4hCln+xqH1Vz+tyLkMM2Nsr5CKGzpUzXByMj9CG5aeV+1o5QQIDDhCzkVcdLgF+S2uHgAwvo1EbzDlUsdQlF8wdyARqGNy0vzHtruLP/EUK03AV5YTzCtkjSuYfSFw8jcev7L6v4gDbEHcRWIuSrVdB23TKN8nnsW9JYVGH//cgxeFVfh3rX1tDzdl3Gvw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xAZb6BBNkcEJJaZgM/BffunHRYGjEksfcdzvbRc1rQY=;
- b=IHd9+hbhhWPtdkPTF7ULYTeRQe4BnLDF02KDJdSkcZvKVcNHoxMKkFsGjvbikC0KFraJpo2VCfAJfDhTmaJmRLzmoRwhTTpRWg/NdEQWUU08nC0LP1wFERdYsj83XGqNuDaqMq5K4dxGUt/cfxe7kt5Xb9i3EIUK/JJKlx6s7jIMPkGxfrdKL6j7Z79LG9h1RMqoqzJpu9PyStqh3l3NH3gPpCHusPMdqmX1ePW2utRgInlQ8wQmtzKu16l7MTH/rIpcL0X2xl8B8+DhjL/kwwLrw+erXbIkqEj9uxkOm/wX0PnBeN83O/TgjxSaB5S9S7vyUkQtnvKAj5lSSaZNJQ==
+ bh=SnMKLbwBBCFcc6c1O+6V4YQcSZVdVDDh/8AEEX+m+ZU=;
+ b=wFVnQsC49HJbZV7vil+hcA2TcbksJVi2aL9k2ly3wQkVlKI6pCnaxlAy6mLggfKF4erhpcPr3YW+gJzbtjIcVc2cPqzIhk2EpAUhc1q6PSumoGYDiS7C+2zlHFVafczPfqURrY7pLk07ELlyg/SWnYDE52SavMF04EWHvuqnK1tRo1XDt9n+qoc83JCqyk2NuzSaIYP5xETtOgiyxfwlF6bvxo3Pa3JqUmK3kjI5hLs/zGGRMNRAQloR5tpdpZGD6BHpp95BQ5tolp44NtnuVL04aWOSPaupsHu/I6TwPZGpO3KOGB+2pZUJj6/OobZeHnLwzjtF1eWDMCurzuG+dA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xAZb6BBNkcEJJaZgM/BffunHRYGjEksfcdzvbRc1rQY=;
- b=RbForxB5M2EMiwn892BzMrQQlklPCSP1YMs71j/oMK7hur4EyXo+/BLQ3IHJFqdoLjz0zGQWjzTl1SWJlSGbajjKrfNIkcNOYYHpRGnmWAAEn7ngL4L7KlR70UnVkoge07CGRL8G+Z1K+Qj0XIghV+K5eQw1tuSrrUWlgly7IusTUmbl8xSGlHSlEx6qCTgUCGNrU6MeJaWdMRW1CMLbQax8uZ8FBLmmlTlroK7cf05nBTZ9MjiXU60nGrqopVsmaedF9WjGJ+ZqFG1JCfjFRA/tsmcI7ojfNcUtmn22tkkzk6rpcyf1KtXy62iugzHZfHjUUkFXwOpZ0fFLAchKUg==
+ bh=SnMKLbwBBCFcc6c1O+6V4YQcSZVdVDDh/8AEEX+m+ZU=;
+ b=jxgRIN48VhlNiab2q/cX6ybx3KK/b9UfdzKgoAK4chUa8FGSMZxOeEkn0qji6w6KWa3FTIIRrpB3vdMZK0McZdzVYCIXEJ32gS1xXyZC7H2pj4AEVn4oeSqovQlfn2ROjWUKBwt1ATTdn5p8NmYfcgDTSjjy/FMan1wrZd9q5YlGUFyvZd9zdL555b2nex1/7OBiXGx/iew6qZbguquj4EE0n97PiZ13jyr1/4n7hkMGq+wAwVLJ9ieIq8ENdhyu+LnZkzdb6bLF+lHJGkEmO2d8hIU5Jq68vk0bGFdcpmcbMn6csRu+oetkjZb/B4pHYtnXpoVlBKvGPqzVxNDG7w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA2PR04MB10347.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 16:36:28 +0000
+ by ZR6PR04MB534254.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 16:39:08 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 16:36:28 +0000
-Date: Tue, 15 Dec 2026 11:36:21 -0500
+ 16:39:08 +0000
+Date: Tue, 15 Dec 2026 11:38:58 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Wei Huang <wei.huang2@amd.com>
 Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
@@ -81,15 +81,16 @@ Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
 	bhelgaas@google.com, Shyam.Iyer@dell.com,
 	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v1 04/44] dmaengine: sdxi: encode admin descriptors
-Message-ID: <ayFshdqbgBTIMLaZ@lizhi-Precision-Tower-5810>
+Subject: Re: [PATCH v1 05/44] dmaengine: sdxi: support timeout-aware
+ completion waits
+Message-ID: <ayFtIh32NQiwBrdq@lizhi-Precision-Tower-5810>
 References: <20261119202321.1734355-1-wei.huang2@amd.com>
- <20261119202321.1734355-5-wei.huang2@amd.com>
+ <20261119202321.1734355-6-wei.huang2@amd.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119202321.1734355-5-wei.huang2@amd.com>
-X-ClientProxiedBy: CPBP307CA0004.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261119202321.1734355-6-wei.huang2@amd.com>
+X-ClientProxiedBy: PH7P220CA0125.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:327::18) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -100,430 +101,124 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA2PR04MB10347:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|ZR6PR04MB534254:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 259dbd24-8615-4a40-bbb6-567ecd905fdf
-request-id: 206e8121-647d-4f8f-fe91-08df5ac99182
-X-MS-Office365-Filtering-Correlation-Id: 206e8121-647d-4f8f-fe91-08df5ac99182
+client-request-id: bf86c640-065e-468c-8726-5b8eb51d419f
+request-id: 053fd5b0-1740-4db3-bd40-08df5ac9f0ce
+X-MS-Office365-Filtering-Correlation-Id: 053fd5b0-1740-4db3-bd40-08df5ac9f0ce
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|19092799006|7416014|18002099003|22082099003|261102123227099003|10067099003|261021121427099003|261022075727099003|261026121527099003|261009223027099003|261102130727099003|56012099006|11063799006|4143699003;
+	BCL:0;ARA:13230040|7416014|19092799006|1800799024|23010399003|376014|366016|4143699003|11063799006|56012099006|18002099003|22082099003|10067099003|261022075727099003|261022105027099003|261028144727099003|261102124527099003|261021121427099003|261026121527099003|261009223027099003|261026140227099003|261102123227099003|261021123027099003;
 X-Microsoft-Antispam-Message-Info:
-	EffhqPTwnXu60twJC48MmmhWl9ZjK2RJGS9+a73je7bd3EsEITa9StHuMlzohuLvuCv0fxCjEg5iMJ9NY60hBEfCzDlwFmEYUXqBnJK1x0iYBWJ16V8wmaylYiCOeQE12YtoWecD1V/bXmn1aqJqjvTjBNAV2wICdM8d0UlTMCWuv6pL7xLwIc7AXMc36ZKDYhY9PfABWBz/TJUCq7Eq05L9UY3omPdnGFEdGm1Hze8fxOWL/yd80x3L411ejQbtxnygCm06Bgw2osxix8R2NHYhpr+RI3JtDiVt0Gi9eIDVZCOL6LGOifXWxrBTwqqN7tHZLKwFyc4nZp8STCpr7MC24F4Ps/aMRBSVai3fvlaVg2O+UrTcCB6O7uOrVdYzWGsYoQyn1U8SiKDDxq8Ei3SR+GXUxslLf/+tYWhl/nxJ+TI5SuLfZY6pk4CsvsraBYkkOhxVTBx9zCLE7tD+7YvxNa67a9XP0QN20XRBbEsEc5ITu5aHeXeaJeQOlGyf+zd8/ODXh0B+53RPsSRGfFRflHlWxnMc+N+i1RCKs/EnmlvuzqxtVR0iNpUf0ClCGQfF8ZipaYw/GA4oqoPB88GutV6NBlnD6LUjSi6mIROgeLzJshFzHO3L+pS1J9MUTSbTaLCLmH83is8p9XcCXbYq/ftZE9m/w9EMrjRp/ZQ=
+	ODMF10dLBABlPH0CfY5EfRj5NE8a8l5aXcELrQrOdZLAApHRJvpww9GYRwrOprsh1pCIU4BIwU+pNF7yKxKyCf18SzLkzo44U0brE+GJaD5LStMZleYpcfCrPmVo0Xg7Ja6iaQAn3IG4v067zWBdeBqEy3ACh8tc0b0RayaxnGwrm7zfIfBjf4r1Ual/JBqli4la2vq8yKigOHUofBj7TSDRcjNe+pyGm0Wpq5WbV41A5mx3daYd8X2vl+6rwOeuTmtB4gO0BzgQBwtX/MimkOtTuknVEUyzL5yRom+vzlNWa1QCOhC2RYTF/shggjaP8XNQHJ0zgYxRL9X2w3WS7MQpfydZF0m5gYT3DoNBqewDPRxjeWmRBf726Jkb00Li6+cOsSORg0foEQvmYMN4d5p6kU9Ycj27iqEmGVVXkXTFnyr1R8/WX1/1Wlt02s5eGLLvENB1fnkElin6m0sBNxhK34+CxVVvsLveXbFuxPclWv6WObz6Pl9vmaoomK0v0Os3wfFq4b+hwjFXnrH9l9EcDrT4PRH03dj3GGIjaX20V/QuoBnaCAJlCgIzJW4G43TPv6EGRPZm06e/T4fhBLkj3eNlr1MOHYNahvw6L6M8vEulefRt9DQv52tunAR4cIPhArOU50y6bbcmZcrFBO5Mdh9npBqgbrldS/SoE2U=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(19092799006)(7416014)(18002099003)(22082099003)(261102123227099003)(10067099003)(261021121427099003)(261022075727099003)(261026121527099003)(261009223027099003)(261102130727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(19092799006)(1800799024)(23010399003)(376014)(366016)(4143699003)(11063799006)(56012099006)(18002099003)(22082099003)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261102124527099003)(261021121427099003)(261026121527099003)(261009223027099003)(261026140227099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?YnHetat8kbI1J+ELmXFFFPh7143m9O6D/mf3b48i5DumWwDwWy7LnxAVFATB?=
- =?us-ascii?Q?Yz3BW6170/j9Kj5m2PShTBqTRoxrM8kwC3rs/4bNFbukcl3K6kADxv+kwIj8?=
- =?us-ascii?Q?+3xfVUIC51NvbaNkTL1OHSi16k+LPZKOawaqy6IFVViHJEfNdttphgzpCDpR?=
- =?us-ascii?Q?tOVRbWmKbFbJHb2tWRDls3SfDeWpFYdeLepyLMmcCAaB1B3J4m5pJrXKswgF?=
- =?us-ascii?Q?ywteVart5ygOC1WhicVDgJbTNowBfVSR22BlWWRBkxCGCplmTdet9Z37ZHXb?=
- =?us-ascii?Q?4XFxEOz5nzchB3aioqro77phpTXmdsuolJ96B0nQPrFau3hMRiXGQhUbjBo3?=
- =?us-ascii?Q?8sDvz8kyahBGdSTLUNsc1in30mHGtWIUyTlzzGXBC47bbA/ml09Z3zQ4/9F1?=
- =?us-ascii?Q?clreslK+QP3E5BHQgShG8zsZFg4htjiiUwbiOb9gM3DIn3m8JDGLQfil73Gb?=
- =?us-ascii?Q?rItzQU/lrMApcgrUdasnatn5g7yd8Qmr/iDJrXREcSZ86xAZV8pzjw1pFEpX?=
- =?us-ascii?Q?otL/PucmI75bb2yhWSSTd6AfoYKjwK8ulRKLRuFXXL/y3/z2r89QY5j5OvuU?=
- =?us-ascii?Q?H2OCi7YnTSpZs1xmVJXoDmIAaeY5kHbgcHjT+i7dRRwcx46REvidAHjInj/Z?=
- =?us-ascii?Q?R0UhyDV4WYIyHJhis8V5ocu8647EnFihO65C15t4jsyTT9GfbeO0XGN33+3I?=
- =?us-ascii?Q?kHLAVu6j34w5Qr5gD6e4HZ1/k0uyl/gmIbPqHlzRXYPFfK/jy5K07O8OHHQV?=
- =?us-ascii?Q?LvXierB0oM0Z03P40v0jSBTZJkosoc0c08Js4Stq5EU+fFRYlntW8Fki+sJa?=
- =?us-ascii?Q?iCdLNh80V6Z4nvedjawe0ipofJRS/dLIQ1Enj9q2BnZlj3Nkv4wDPQAWy1B4?=
- =?us-ascii?Q?oa1VJSlOn2DLjI1T3V5kAtxQyVd0ueMFf0U1wVykY0Dehs44Qxn9bl+it1Nc?=
- =?us-ascii?Q?0QQKkG5ggqbE1YLlEz4G3ytYjbdzOFFHkCJo/B+18dKjlGPJO3VrUQ+/bH2D?=
- =?us-ascii?Q?R1XqKXqu/E+SdLR97kfx7zCNDhkpLvVPulwxYnUzGkzdOHbmrDsSzafJz0mo?=
- =?us-ascii?Q?5qL1Jqu8b7nZgSA8bAMslSCrc820BANt7/w6x7UXdoW5TI6zPWloB3itbp8h?=
- =?us-ascii?Q?RrEKtrfxNlqJI/rB3aiUIbrXHVntpAV4XemT9ih5eC81b+mfWCctBTQcRUuF?=
- =?us-ascii?Q?38XOB5u2DiGIMmlfPPo9xjDFz+zsLrA/Ojoyn+jlj0NhHBcuzT9RwjqKwnYL?=
- =?us-ascii?Q?gxNjt1XIxhUt+vH+/1Sj8T1+y3aM+IxSDmVy9U01JBLATp+5ggIYEhOyxIgc?=
- =?us-ascii?Q?4d69EmjA16kpu5M8hL7gz/bE6lJkjnJJmvkI2Upf4ptehsueuxGJKKKlI+3W?=
- =?us-ascii?Q?F6m8jdccc2sdvFRf49i+uau3vgv/OMmheAnjpraH07QtPnC5kerjm7dwNPVL?=
- =?us-ascii?Q?CE8IwCUp3tXo62KFPIGCuiMNB/32huuaIJ+il6xhfPeJrhYxatyvQNbGCAZK?=
- =?us-ascii?Q?036qz4BZ4iJ6BLFgUiJ/doARztZix5YL9E/2WltnmZUlj7byiP9GidIcU7Mp?=
- =?us-ascii?Q?FHfa3FbV8kTwyU6E2kg8ToP3pgL/T+1xW5QK6QMwZq/7pU7JZXlCe0TyVbqA?=
- =?us-ascii?Q?n3Q2lt6+nICUR8IRXgJB0ZuOElTwSTdKRlrDwctcZCp3H4WopJkcouBw8RdX?=
- =?us-ascii?Q?9MBdzx2oHdNi8/+dFrLMENW2GkjlHaGstesJARikiw4lqQXo3xuavjAZDiuA?=
- =?us-ascii?Q?3zJPdo7DRmzKpylfEkhobfTWnOuFp9Svh0/yPRh8QN/sKEHHvlCl?=
+	=?us-ascii?Q?uRgZj5ZOxl6Zxyuc6jvQl3lMsFT12+I2kIHmKMynlm2xgwk98/JDCfkJ1tSN?=
+ =?us-ascii?Q?FvtEU/16iIYoYaqFyP+M5NriP7V1i4Xf3mfCRgHxvpXgLHNibTHkfe/j+pR2?=
+ =?us-ascii?Q?7lZuYLrg7CnipCCDWzAOFoEjBmMtNcN7y7NFSktJGTgw7+WR3IKOf7FolR2W?=
+ =?us-ascii?Q?Fn74tlEUDAXUekBG4M5VI4Fv8uPyXqOjBXYb2PcaKi5Y/8W80fUqTthWBC98?=
+ =?us-ascii?Q?RIZ2/hc/OObtGxpZLzoTXjymBmmSQufls7tf/+eQoNAHPk25sFVCau1hLco6?=
+ =?us-ascii?Q?Ldl8DyAkkpI485W9Tj1xPVGU0B4DpZs8oxj+wvQ8PAEJweXMW7zkYY/GLvcE?=
+ =?us-ascii?Q?GQ5xhw3U8oguxmc9ktGOpdMZYQWli3A+xperUTt2szeVxNOt7u1cIxYSYUHY?=
+ =?us-ascii?Q?/WsRHCjpNBFBaeOsv2Ypx/I7LyPswJK2zHPUu8UUIvZTWf/71wq9FojYeFr1?=
+ =?us-ascii?Q?BtH/NvOvtJNlG1/v//9xSGY6rleTAlqSxYfFHrOKuTNk6oLlyElQpLXj4Wko?=
+ =?us-ascii?Q?8aNUBJDsRo7VWOcK3ab4RzTiP2XoFL2GODGFbEUvyp/Ss0csX4OpSI9MNAlw?=
+ =?us-ascii?Q?hS5Nn6DXilk6eFXkbZAdfOQ0ceXnRuBy5kiHNFwozljP61r+YVShoQsm8u7h?=
+ =?us-ascii?Q?NZQ4/eF8ZMiGrX6Npm1S61B8YET4gKMB0JhvW6PvA6Dp6udpF10gZeAmrxzS?=
+ =?us-ascii?Q?Nh8ZcmDIKYRXsfPsyb5SEgeEabbLUDlNLfY9vyPs4l6b7lrQFrbD1MatBN/b?=
+ =?us-ascii?Q?xpA6GsqdizSgmqNEsYDRGroIIDwSdi6OUYswJxYiQTGqW4++NSJX7vFMbn5Z?=
+ =?us-ascii?Q?Eo1uVhbDvSwRZVyCEjTyo082xmgw/jg0TsKBUusb4jNLy0iZImB0AMY88zB+?=
+ =?us-ascii?Q?pY1XyF+m6QXq/yMRrkR50fwMUaikJMCKR2nybkevSQFNamlJbk72bOjj8tir?=
+ =?us-ascii?Q?fhpH/bWl9hMt6CVVrch+N4uJShOM1rMvw6kXrQB7iKV2mHZJXJ6L5GB5XalF?=
+ =?us-ascii?Q?PX730+wahBsnXTQ8cgQDL2ayVvjKU+81/u33/xa+lL64pE0he13cRgU1kyLc?=
+ =?us-ascii?Q?qxgPkJvL7h1OP4cDstq7m5H4YPWgbXZACM7Hq0tjGu/DpJrW3dk8IqnBLrCh?=
+ =?us-ascii?Q?BpfJssTdoibfgb4DHbzpA4OYE/hRh81pueV6hiItzcMds6c9xBk7jms3SM8T?=
+ =?us-ascii?Q?9K6hymEszmFbaCW+b5MINuOx4iisEwj0/VcpDIc7uVlmIxhTXGBQXACl2UzI?=
+ =?us-ascii?Q?168Qd4DPBxDzZmyZJAqZdAWqw0n/FUbz1oEaMkRIhXkX+ZDa3Z55gWZ1U3Pe?=
+ =?us-ascii?Q?tDiwnO3bfqe3Ix0oWYgoHIO1+kIwI15uCYVbvQGOM93VIk+fzeQ5VPsj9e6l?=
+ =?us-ascii?Q?MvFil5u7nTkeNFcAKK4iYNlX9q0uSRDY/ig7aIMiVWY0KFvg5XspSOhRNFoB?=
+ =?us-ascii?Q?Gh3ea3dx+sOZ8gY7ChVlRNIUBa8IviysGvNgnPxAsiQV4J9RHHmnryRnvx0C?=
+ =?us-ascii?Q?/2XjsiLAQOceoC+KF4Jljzni0BsDgA9hORxTfrIKEnfUc/VAXjiyDfN+RZlh?=
+ =?us-ascii?Q?pRHVEBubgAKCpD1mFYnh0D0kLw701OCrNCNTczAKS+y5JQ3wTsX9cLRfO+y9?=
+ =?us-ascii?Q?TuiBN7Ajrl7rlcP66xetCpyMdklbSoTCuH6+zwoivj/1Gdydi7Raiztxoyga?=
+ =?us-ascii?Q?feVYQtHocJGOEzRbcn2jx0Yc9HQefroFk1IgTl8fse/6CeQtuuoGOCgEqedL?=
+ =?us-ascii?Q?5z7KOycQOgV5hrjqXFo/nvc0p5ZwDXiPXuO716VsU/7KE0VAAUhe?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 206e8121-647d-4f8f-fe91-08df5ac99182
+X-MS-Exchange-CrossTenant-Network-Message-Id: 053fd5b0-1740-4db3-bd40-08df5ac9f0ce
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:36:28.7140
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:39:08.5594
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rT273rsLWGl5RSHdv1jOINBBMJ1o6xLq6Lf5b2xOxtMo2KKa+KcTHaCFDXc4C8ytCTAcVsCDYWrysxGKLxcNvEkfmgTiS2T7X2nx0UygP4uxFBk+OpIYs+WqV193ycbF
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR04MB10347
+X-MS-Exchange-CrossTenant-UserPrincipalName: tbnUQTfEm37NV/ZjOqr4sx5R8y6FEYHzVjZNo7yy0AD4tjBGY8vsTwDw50BFIREDfTbrGWpYhY0cnYk2P66+qOD03Cby2gBk8RCmdZUJ34Ghm1QWNb6Hjgpdrq2EAUPa
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR6PR04MB534254
 
-On Thu, Nov 19, 2026 at 02:22:40PM -0600, Wei Huang wrote:
-> Extend the existing descriptor helpers with key-range synchronization,
-> along with new AKey and RKey update operations. Also introduce a
-> descriptor discovery helper based on SDXI 1.1 Spec. For each layout
-> and validation path, add independent packing-based kunit tests.
+On Thu, Nov 19, 2026 at 02:22:41PM -0600, Wei Huang wrote:
+> Extend the completion status block API with interruptible and
+> non-interruptible timeout waits and raw flag access. These extensions
+> will be used by the descriptor submission code added later. In the
+> meanhile, keep existing CQ ownership and simple completion mode
+> unchanged.
 >
 > Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
 > Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 > Signed-off-by: Wei Huang <wei.huang2@amd.com>
 > ---
->  drivers/dma/sdxi/descriptor.c       |  89 +++++++++++++++++
->  drivers/dma/sdxi/descriptor.h       |  27 +++++
->  drivers/dma/sdxi/descriptor_kunit.c | 150 ++++++++++++++++++++++++++++
->  3 files changed, 266 insertions(+)
+>  drivers/dma/sdxi/completion.c | 37 ++++++++++++++++++++++++++++-------
+>  drivers/dma/sdxi/completion.h |  4 ++++
+>  2 files changed, 34 insertions(+), 7 deletions(-)
 >
-> diff --git a/drivers/dma/sdxi/descriptor.c b/drivers/dma/sdxi/descriptor.c
-> index 25b5d2862e79..5aa1752b0222 100644
-> --- a/drivers/dma/sdxi/descriptor.c
-> +++ b/drivers/dma/sdxi/descriptor.c
-> @@ -7,6 +7,7 @@
->
->  #include <kunit/test-bug.h>
+> diff --git a/drivers/dma/sdxi/completion.c b/drivers/dma/sdxi/completion.c
+> index dacd1cac6303..555a24c31341 100644
+> --- a/drivers/dma/sdxi/completion.c
+> +++ b/drivers/dma/sdxi/completion.c
+> @@ -7,8 +7,10 @@
 >  #include <kunit/visibility.h>
-> +#include <linux/align.h>
 >  #include <linux/bitfield.h>
->  #include <linux/bug.h>
->  #include <linux/range.h>
-> @@ -211,6 +212,8 @@ int sdxi_encode_sync(struct sdxi_desc *desc, const struct sdxi_sync *params)
->  			.cflags = cflags,
->  			.cxt_start = cpu_to_le16(params->range.cxt_start),
->  			.cxt_end = cpu_to_le16(params->range.cxt_end),
-> +			.key_start = cpu_to_le16(params->key_start),
-> +			.key_end = cpu_to_le16(params->key_end),
->  			.csb_ptr = cpu_to_le64(csb_ptr),
->  		},
->  	};
-> @@ -218,3 +221,89 @@ int sdxi_encode_sync(struct sdxi_desc *desc, const struct sdxi_sync *params)
->  	return 0;
->  }
->  EXPORT_SYMBOL_IF_KUNIT(sdxi_encode_sync);
+>  #include <linux/bitmap.h>
+> +#include <linux/delay.h>
+>  #include <linux/dma-mapping.h>
+> -#include <linux/iopoll.h>
+> +#include <linux/jiffies.h>
+> +#include <linux/sched/signal.h>
+>  #include <linux/slab.h>
+>  #include <linux/spinlock.h>
+>  #include <linux/wait.h>
+> @@ -176,14 +178,35 @@ enum sdxi_completion_state sdxi_cst_blk_check(const struct sdxi_cst_blk *cst)
+>
+>  int sdxi_cst_blk_poll(const struct sdxi_cst_blk *cst)
+>  {
+> +	return sdxi_cst_blk_wait_timeout(cst, USEC_PER_SEC / USEC_PER_MSEC,
+> +					 false);
+> +}
 > +
-> +int sdxi_encode_disc(struct sdxi_desc *desc, const struct sdxi_disc *params)
+> +int sdxi_cst_blk_wait_timeout(const struct sdxi_cst_blk *cst,
+> +			      unsigned int timeout_ms, bool interruptible)
 > +{
-> +	u64 csb_ptr;
-> +	u32 opcode;
+> +	unsigned long deadline = 0;
+>  	enum sdxi_completion_state state;
+> -	int ret;
+>
+> -	ret = read_poll_timeout(sdxi_cst_blk_check, state,
+> -				state != SDXI_COMPLETION_PENDING,
+> -				10, USEC_PER_SEC, false, cst);
+> -	if (ret)
+> -		return ret;		/* -ETIMEDOUT */
+> +	if (timeout_ms)
+> +		deadline = jiffies + msecs_to_jiffies(timeout_ms);
 > +
-> +	if (params->index_start > params->index_end)
-> +		return -EINVAL;
-> +	if (params->index_end > 2047)
-> +		return -EINVAL;
-> +	if (!IS_ALIGNED(params->addr, 16))
-> +		return -EINVAL;
+> +	for (;;) {
+> +		state = sdxi_cst_blk_check(cst);
+> +		if (state != SDXI_COMPLETION_PENDING)
+> +			break;
+> +		if (interruptible && signal_pending(current))
+> +			return -ERESTARTSYS;
 
-where 2047 and 16 come from?
+why not add signal_pending(current) check in above read_poll_timeout()
 
 Frank
-
-> +
-> +	opcode = FIELD_PREP(SDXI_DSC_SUBTYPE, SDXI_DSC_OP_SUBTYPE_DISC) |
-> +		 FIELD_PREP(SDXI_DSC_TYPE, SDXI_DSC_OP_TYPE_ADMIN);
-> +	csb_ptr = FIELD_PREP(SDXI_DSC_NP, 1);
-> +
-> +	*desc = (typeof(*desc)) {
-> +		.disc = (typeof(desc->disc)) {
-> +			.opcode = cpu_to_le32(opcode),
-> +			.index_start = cpu_to_le16(params->index_start),
-> +			.index_end = cpu_to_le16(params->index_end),
-> +			.addr = cpu_to_le64(params->addr),
-> +			.csb_ptr = cpu_to_le64(csb_ptr),
-> +		},
-> +	};
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_IF_KUNIT(sdxi_encode_disc);
-> +
-> +int sdxi_encode_akey_upd(struct sdxi_desc *desc,
-> +			 const struct sdxi_akey_upd *params)
-> +{
-> +	u64 csb_ptr;
-> +	u32 opcode;
-> +
-> +	if (params->range.cxt_start > params->range.cxt_end)
-> +		return -EINVAL;
-> +	if (params->akey_start > params->akey_end)
-> +		return -EINVAL;
-> +
-> +	opcode = FIELD_PREP(SDXI_DSC_SUBTYPE, SDXI_DSC_OP_SUBTYPE_AKEY_UPD) |
-> +		 FIELD_PREP(SDXI_DSC_TYPE, SDXI_DSC_OP_TYPE_ADMIN);
-> +	csb_ptr = FIELD_PREP(SDXI_DSC_NP, 1);
-> +
-> +	*desc = (typeof(*desc)) {
-> +		.akey_upd = (typeof(desc->akey_upd)) {
-> +			.opcode = cpu_to_le32(opcode),
-> +			.cxt_start = cpu_to_le16(params->range.cxt_start),
-> +			.cxt_end = cpu_to_le16(params->range.cxt_end),
-> +			.akey_start = cpu_to_le16(params->akey_start),
-> +			.akey_end = cpu_to_le16(params->akey_end),
-> +			.csb_ptr = cpu_to_le64(csb_ptr),
-> +		},
-> +	};
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_IF_KUNIT(sdxi_encode_akey_upd);
-> +
-> +int sdxi_encode_rkey_upd(struct sdxi_desc *desc,
-> +			 const struct sdxi_rkey_upd *params)
-> +{
-> +	u64 csb_ptr;
-> +	u32 opcode;
-> +
-> +	if (params->rkey_start > params->rkey_end)
-> +		return -EINVAL;
-> +
-> +	opcode = FIELD_PREP(SDXI_DSC_SUBTYPE, SDXI_DSC_OP_SUBTYPE_RKEY_UPD) |
-> +		 FIELD_PREP(SDXI_DSC_TYPE, SDXI_DSC_OP_TYPE_ADMIN);
-> +	csb_ptr = FIELD_PREP(SDXI_DSC_NP, 1);
-> +
-> +	*desc = (typeof(*desc)) {
-> +		.rkey_upd = (typeof(desc->rkey_upd)) {
-> +			.opcode = cpu_to_le32(opcode),
-> +			.rkey_start = cpu_to_le16(params->rkey_start),
-> +			.rkey_end = cpu_to_le16(params->rkey_end),
-> +			.csb_ptr = cpu_to_le64(csb_ptr),
-> +		},
-> +	};
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_IF_KUNIT(sdxi_encode_rkey_upd);
-> diff --git a/drivers/dma/sdxi/descriptor.h b/drivers/dma/sdxi/descriptor.h
-> index cf071a281941..a1c3b6cf243b 100644
-> --- a/drivers/dma/sdxi/descriptor.h
-> +++ b/drivers/dma/sdxi/descriptor.h
-> @@ -138,8 +138,35 @@ struct sdxi_sync {
->  		SDXI_SYNC_FLT_FN   = 0x4,
->  	} filter;
->  	struct sdxi_cxt_range range;
-> +	u16 key_start;
-> +	u16 key_end;
->  };
->
->  int sdxi_encode_sync(struct sdxi_desc *desc, const struct sdxi_sync *params);
->
-> +struct sdxi_disc {
-> +	u16 index_start;
-> +	u16 index_end;
-> +	dma_addr_t addr;
-> +};
-> +
-> +int sdxi_encode_disc(struct sdxi_desc *desc, const struct sdxi_disc *params);
-> +
-> +struct sdxi_akey_upd {
-> +	struct sdxi_cxt_range range;
-> +	u16 akey_start;
-> +	u16 akey_end;
-> +};
-> +
-> +int sdxi_encode_akey_upd(struct sdxi_desc *desc,
-> +			 const struct sdxi_akey_upd *params);
-> +
-> +struct sdxi_rkey_upd {
-> +	u16 rkey_start;
-> +	u16 rkey_end;
-> +};
-> +
-> +int sdxi_encode_rkey_upd(struct sdxi_desc *desc,
-> +			 const struct sdxi_rkey_upd *params);
-> +
->  #endif /* DMA_SDXI_DESCRIPTOR_H */
-> diff --git a/drivers/dma/sdxi/descriptor_kunit.c b/drivers/dma/sdxi/descriptor_kunit.c
-> index fdca024e3e31..c5f3c9eb6224 100644
-> --- a/drivers/dma/sdxi/descriptor_kunit.c
-> +++ b/drivers/dma/sdxi/descriptor_kunit.c
-> @@ -163,6 +163,54 @@ static const struct packed_field_u16 cxt_upd_subfields[] = {
->  	cxt_upd_field(95, 80, cxt_end),
->  };
->
-> +/* DSC_AKEY_UPD */
-> +struct unpacked__akey_upd {
-> +	u16 cxt_start;
-> +	u16 cxt_end;
-> +	u16 akey_start;
-> +	u16 akey_end;
-> +};
-> +
-> +#define akey_upd_field(_high, _low, _member) \
-> +	desc_field(_high, _low, struct unpacked__akey_upd, _member)
-> +
-> +static const struct packed_field_u16 akey_upd_subfields[] = {
-> +	akey_upd_field(79, 64, cxt_start),
-> +	akey_upd_field(95, 80, cxt_end),
-> +	akey_upd_field(111, 96, akey_start),
-> +	akey_upd_field(127, 112, akey_end),
-> +};
-> +
-> +/* DSC_RKEY_UPD */
-> +struct unpacked__rkey_upd {
-> +	u16 rkey_start;
-> +	u16 rkey_end;
-> +};
-> +
-> +#define rkey_upd_field(_high, _low, _member) \
-> +	desc_field(_high, _low, struct unpacked__rkey_upd, _member)
-> +
-> +static const struct packed_field_u16 rkey_upd_subfields[] = {
-> +	rkey_upd_field(111, 96, rkey_start),
-> +	rkey_upd_field(127, 112, rkey_end),
-> +};
-> +
-> +/* DSC_DISC */
-> +struct unpacked__disc {
-> +	u16 index_start;
-> +	u16 index_end;
-> +	u64 addr;
-> +};
-> +
-> +#define disc_field(_high, _low, _member) \
-> +	desc_field(_high, _low, struct unpacked__disc, _member)
-> +
-> +static const struct packed_field_u16 disc_subfields[] = {
-> +	disc_field(42, 32, index_start),
-> +	disc_field(58, 48, index_end),
-> +	disc_field(191, 132, addr),
-> +};
-> +
->  /* DSC_GENERIC */
->  struct unpacked_desc {
->  	u64 csb_ptr;
-> @@ -182,6 +230,9 @@ struct unpacked_desc {
->  		struct unpacked__cxt_start cxt_start;
->  		struct unpacked__cxt_stop cxt_stop;
->  		struct unpacked__cxt_upd cxt_upd;
-> +		struct unpacked__akey_upd akey_upd;
-> +		struct unpacked__rkey_upd rkey_upd;
-> +		struct unpacked__disc disc;
->  	};
->  };
->
-> @@ -234,6 +285,9 @@ define_unpack_fn(sync)
->  define_unpack_fn(cxt_start)
->  define_unpack_fn(cxt_stop)
->  define_unpack_fn(cxt_upd)
-> +define_unpack_fn(akey_upd)
-> +define_unpack_fn(rkey_upd)
-> +define_unpack_fn(disc)
->
->  static void desc_poison(struct sdxi_desc *d)
->  {
-> @@ -489,6 +543,8 @@ static void sync(struct kunit *t)
->  	struct sdxi_sync sync = {
->  		.filter = SDXI_SYNC_FLT_STOP,
->  		.range = sdxi_cxt_range(1, U16_MAX),
-> +		.key_start = 2,
-> +		.key_end = 3,
->  	};
->  	struct sdxi_desc desc;
->  	struct unpacked_desc unpacked;
-> @@ -503,6 +559,97 @@ static void sync(struct kunit *t)
->  	KUNIT_EXPECT_EQ(t, unpacked.sync.flt, SDXI_SYNC_FLT_STOP);
->  	KUNIT_EXPECT_EQ(t, unpacked.sync.cxt_start, 1);
->  	KUNIT_EXPECT_EQ(t, unpacked.sync.cxt_end, U16_MAX);
-> +	KUNIT_EXPECT_EQ(t, unpacked.sync.key_start, 2);
-> +	KUNIT_EXPECT_EQ(t, unpacked.sync.key_end, 3);
-> +}
-> +
-> +static void akey_upd(struct kunit *t)
-> +{
-> +	struct sdxi_akey_upd update = {
-> +		.range = sdxi_cxt_range(3, 5),
-> +		.akey_start = 7,
-> +		.akey_end = 11,
-> +	};
-> +	struct unpacked_desc unpacked;
-> +	struct sdxi_desc desc;
-> +
-> +	desc_poison(&desc);
-> +	KUNIT_ASSERT_EQ(t, 0, sdxi_encode_akey_upd(&desc, &update));
-> +	unpack_akey_upd(&unpacked, &desc);
-> +
-> +	KUNIT_EXPECT_EQ(t, unpacked.type, SDXI_DSC_OP_TYPE_ADMIN);
-> +	KUNIT_EXPECT_EQ(t, unpacked.subtype, SDXI_DSC_OP_SUBTYPE_AKEY_UPD);
-> +	KUNIT_EXPECT_EQ(t, unpacked.akey_upd.cxt_start, 3);
-> +	KUNIT_EXPECT_EQ(t, unpacked.akey_upd.cxt_end, 5);
-> +	KUNIT_EXPECT_EQ(t, unpacked.akey_upd.akey_start, 7);
-> +	KUNIT_EXPECT_EQ(t, unpacked.akey_upd.akey_end, 11);
-> +
-> +	update.range = (struct sdxi_cxt_range) {
-> +		.cxt_start = 2,
-> +		.cxt_end = 1,
-> +	};
-> +	KUNIT_EXPECT_EQ(t, -EINVAL, sdxi_encode_akey_upd(&desc, &update));
-> +
-> +	update.range = sdxi_cxt_range_single(1);
-> +	update.akey_start = 2;
-> +	update.akey_end = 1;
-> +	KUNIT_EXPECT_EQ(t, -EINVAL, sdxi_encode_akey_upd(&desc, &update));
-> +}
-> +
-> +static void rkey_upd(struct kunit *t)
-> +{
-> +	struct sdxi_rkey_upd update = {
-> +		.rkey_start = 13,
-> +		.rkey_end = 17,
-> +	};
-> +	struct unpacked_desc unpacked;
-> +	struct sdxi_desc desc;
-> +
-> +	desc_poison(&desc);
-> +	KUNIT_ASSERT_EQ(t, 0, sdxi_encode_rkey_upd(&desc, &update));
-> +	unpack_rkey_upd(&unpacked, &desc);
-> +
-> +	KUNIT_EXPECT_EQ(t, unpacked.type, SDXI_DSC_OP_TYPE_ADMIN);
-> +	KUNIT_EXPECT_EQ(t, unpacked.subtype, SDXI_DSC_OP_SUBTYPE_RKEY_UPD);
-> +	KUNIT_EXPECT_EQ(t, unpacked.rkey_upd.rkey_start, 13);
-> +	KUNIT_EXPECT_EQ(t, unpacked.rkey_upd.rkey_end, 17);
-> +
-> +	update.rkey_start = 2;
-> +	update.rkey_end = 1;
-> +	KUNIT_EXPECT_EQ(t, -EINVAL, sdxi_encode_rkey_upd(&desc, &update));
-> +}
-> +
-> +static void disc(struct kunit *t)
-> +{
-> +	struct sdxi_disc discovery = {
-> +		.index_start = 1,
-> +		.index_end = 31,
-> +		.addr = 0x12340,
-> +	};
-> +	struct unpacked_desc unpacked;
-> +	struct sdxi_desc desc;
-> +
-> +	desc_poison(&desc);
-> +	KUNIT_ASSERT_EQ(t, 0, sdxi_encode_disc(&desc, &discovery));
-> +	unpack_disc(&unpacked, &desc);
-> +
-> +	KUNIT_EXPECT_EQ(t, unpacked.type, SDXI_DSC_OP_TYPE_ADMIN);
-> +	KUNIT_EXPECT_EQ(t, unpacked.subtype, SDXI_DSC_OP_SUBTYPE_DISC);
-> +	KUNIT_EXPECT_EQ(t, unpacked.disc.index_start, 1);
-> +	KUNIT_EXPECT_EQ(t, unpacked.disc.index_end, 31);
-> +	KUNIT_EXPECT_EQ(t, unpacked.disc.addr, 0x1234);
-> +
-> +	discovery.index_start = 2;
-> +	discovery.index_end = 1;
-> +	KUNIT_EXPECT_EQ(t, -EINVAL, sdxi_encode_disc(&desc, &discovery));
-> +
-> +	discovery.index_start = 0;
-> +	discovery.index_end = 2048;
-> +	KUNIT_EXPECT_EQ(t, -EINVAL, sdxi_encode_disc(&desc, &discovery));
-> +
-> +	discovery.index_end = 1;
-> +	discovery.addr = 0x12341;
-> +	KUNIT_EXPECT_EQ(t, -EINVAL, sdxi_encode_disc(&desc, &discovery));
->  }
->
->  static struct kunit_case generic_desc_tcs[] = {
-> @@ -513,6 +660,9 @@ static struct kunit_case generic_desc_tcs[] = {
->  	KUNIT_CASE(cxt_stop),
->  	KUNIT_CASE(cxt_upd),
->  	KUNIT_CASE(sync),
-> +	KUNIT_CASE(akey_upd),
-> +	KUNIT_CASE(rkey_upd),
-> +	KUNIT_CASE(disc),
->  	{}
->  };
->
-> --
-> 2.56.1
->
