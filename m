@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374682;
-	b=z64QXXNkh2dlPMJOpdl3kJCoLdAbXjGc6W1350/mXaLW13PBKuEXYcuYls5HekLBxMCq
-	 4CmpezyVVKvC/iGhcgRWOxVCgHgF6Y67Ho6cr0ChupunIJn6iN49tpuR+mzAq03j0Jfy9
-	 HE3f+VsOTLqcuZzNHL+Jsk1wC6yHkXmrxPk3CM7iC1tgFuGvHvooGub2IIJomtWjrvUNx
-	 W/fgPw2LeRuoFqCVnanjCT16mHbCZx0Jit08jWf1u7EqHOUe6VB1UqZcBhFrrTjfmgZXt
-	 WxKgblbZ3xhoXgOfAaE68dlCIhG/lT6wkUAgKcgLsS5cNw7rx/Q2MS/mJ2AhrCXFcJQ==
+	t=1797375491;
+	b=yADCTG/u3UZmR5xc7yDt0e5ROrFKFdmVOsG3Uf5CECad5ea9pVvxMvoRfb1FXnix4EKk
+	 onWP+dusrQcwxSqjkMqFkfxIz62PyAVrWUwiFUozjeoasLmxznGhXM+Y5JakkXqDZiSbo
+	 M6nk4tKFmL26TnTMYInIJnmjdgMqf2+BeH+gYCGHiW+qEukNB6HZPJ/wR0eQ0/Lm9Rtyb
+	 SzlfsIe0vF4q6jb4VCgObb4WInk5CmV6+fbRbpVljs68yMD9EJa007VS9f1bkFrooGn0z
+	 BqKNk+0QdTWy4wdYsbAozt44gD3MwiBuqpT4ImaSpNlLhzlxPG5yE5DRiLSP0NKlbcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374682;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hQvs4KcMT5ahs6+YfqGpUzTv816rcdp5NkAYmuFgGH4=;
-	b=0GFXEX/lOF8aOyoOdMaCjrKnQde0K+BUaepS/s3kat/t5Rgmr64p9ce5gE0OZB5Hw9Sw
-	 4sRVnhehdlRJhXtkIJrEy8FDYM9mMTpeBiscjMEcax7zTOflV9V3I2K+dqTQQ+COpErAf
-	 wOTG7v2PvYug/7uUrsxiGEoiSglRTDzuIqtO4hNkPwMfotxFuHdWbddOriHinzN5OWACq
-	 ulgW2aoFaalLeFDWKfU4dYUcDxO82iNfSashp7a9xKPaGuvBgz8S65+JMUpNxwDKOgujE
-	 XZOl9V2oBEQjTIpATpcl+lqHFawC1G+CqSzXKxvJ4Jap8HB7+160tyOPho1aHJuMfZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375491;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AAdl8bm+hUB69ic0n5r7MA97fz6fotg3gqe635oOCpo=;
+	b=hYcwP2FHKFzAuVqHGYCCrpdrUIWoqg2Il3p7RwIVTHs2TkX+dbSM70jdHaT1azi2uwUt
+	 /fyCtdyszBxX2S9aJjzmJiK0JpgsKPoaAyCkXzOKmcb6UkYfF/XnEVrmKsTK3ReTsTTWf
+	 TVlY3ys/Pq36g3AwFcCIUyDsSMn71qc2mK53vbPStFX/o7SjKgYObJVCfU4/vUhVEL4f7
+	 oKEh3xxlqYq6cPwB6wAKH1jv0fw92aMXKh7d4Pxc1DBjHYlZ8Lc1HdLH4D9uBECVir8xR
+	 cyU1mvRlzbhYGbc584HD9tWHFpD9tN2jrirCWsyJJBQmnkAoQowP3gfRvPooIhOw4LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9rvrUGd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAEB606A31D;
-	Tue, 15 Dec 2026 22:44:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9rvrUGd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD4C1F00936;
-	Tue, 15 Dec 2026 22:44:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374681;
-	bh=hQvs4KcMT5ahs6+YfqGpUzTv816rcdp5NkAYmuFgGH4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=R9rvrUGdSGPRVOMNtknYXhgMGW2E24tg6nAjcflKeqeH/t3mrV6owT4Yqv6DnTziT
-	 nkc3RkmagNSDNEkpPk+OKzcEi8jy5hKIBlIvZZkm2BVPl9w+zIVX+YMaK5pQvrNG7c
-	 F8UT5+JCDNbEQFvQhpo+rl2eKYoZCEdOGppk0z6zjuzsLaWJjKUukwGb87WqIQM6n7
-	 POBWi9jByGJ7/yqQCoCzuRQL8EJb3o1R5tSAClbUmz9icN5zca5PpFzCGKVJQnrbtp
-	 2A/2Js3teqyxn3uu6XhVslRLPzlrxBFdf4w7jyMShOxZ7IeR24BBUeZIlcqyuHtpGE
-	 qJay9j/X9gAMA==
-Date: Tue, 15 Dec 2026 16:44:40 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Maximilian Luz <luzmaximilian@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	x86 Platform Driver <platform-driver-x86@vger.kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C7C606A31F
+	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 22:58:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C7C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so9526515e9.3
+        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 14:58:11 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797375490; x=1797980290;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AAdl8bm+hUB69ic0n5r7MA97fz6fotg3gqe635oOCpo=;
+        b=rr/GwtMl0eeWR0ikDwbcWYQP1Peh1TfcSZM+toL29L9GBph94j4Kisu/F53gW6m0ds
+         W5N+R+QheCLMrhdfsNze0drDXahmv3VdYIl300J0oQhZtfqwZi6vTLvg9kKWIO/8y1jB
+         aigIgx0H2QiLh+GM3KzcbPK5Zl1RMvd1HxBTNf9WmXV9qyA6CWDLtLJXqEw3Y+CNIrij
+         on1MXEUsn5IJK2zYjCaSlKSXjsa7aV5lQtWD8PdeBFCrJWpSLL6QcLiiBv75vb7vZ6Nj
+         mL0WtgNfFyYbgfRL5dzhOWa/5q2I4IPeTz/hjEWl1n457e3k3cQaD99wuWQ9TpdMRzos
+         pDUw==
+X-Forwarded-Encrypted: i=1; AL+hErFSvsoogqGQ7EsLgjXzoAwsbB51PL/PhYJPL0g8O01S4mLuHqrS2YN/39V9q6GxYd6j2bXjKuQSFXE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+c4eeUqJ7UATudj1E6GHg6HHj/lMFL/J3AVozv3PiQ1Z9KBES
+	NrieVrKYwVXMhDRw94k4INsmwZwWuk/yUB0+9E8uniogIvaAmpHqne104uJPeA==
+X-Gm-Gg: AZFdTZejbKENznpG+bByYaGo+oXJo54Jle7U0FDW71o9IH8b3UpWh2vOVeZedmGkCpV
+	x8Ewz2w3ec4bz/ZyJ16uWXJhfs2IbwDDcI5o9PAGu89/TFhEr1VskHeZ4SAY36O5D3H8/L6s8ZQ
+	OezJw2gQ+q8r1PFZlAAOr1Ts0o/pX32r9Wdhh56VlTQPN1gwExzyZ7H/XC1wLmKRLjCHvKhe/xc
+	gQltVf/N68u23s7Su+CY0wEH+8ck2jEVbbNcwFpzc9b7HcHFAaR2QTzjIncyZEqED6zc5PMTGPX
+	L4GCCehoPaQ0IadYW6zngpgnVk/AlLsudRkHXFH8bK6+ZL2zftdPexGBbAQ5w7yux50TCTgj/J2
+	ScveLqPweCPJIq9nO693MY3IG5ShlBWfNokI3XvlyOQPEBZLZ+6lD/jgfedXaOxtfJidY55V2pr
+	kP0HG74VCCXBzaqNSRvV/rv66X/c9rHGIj4e1caMhjs6OmboR2QL5xOaw9hekX/6MbcBHyBP3UU
+	9u/osGUTsk9sHyawLAGXv3VWjTtOWThE8UXa6Lr7Us/iN9OvEdTobbyHigQXXZsjoY8kAMakn5C
+	3Pk0ip0rgrQwBHx554cnhlqGDStKa13OZ0KzX72RxJTHtLoqniq2vosqFVkXcJYB2DeNjnJ7mcm
+	Q8j3EIyD/3uZWd5tckMCCg3M6
+X-Received: by 2002:a05:600c:83c9:b0:4bd:8348:62b2 with SMTP id 5b1f17b1804b1-4bd936c9588mr7355895e9.29.1797375489682;
+        Tue, 15 Dec 2026 14:58:09 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm273577235e9.4.2026.12.15.14.58.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 14:58:08 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Igor Velkov <iav@iav.lv>
+Cc: Yue Wang <yue.wang@Amlogic.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Linux PCI <linux-pci@vger.kernel.org>,
-	Mika Westerberg <westeri@kernel.org>
-Subject: Re: [PATCH v1 2/2] PCI: acpiphp/ACPI: scan: Add requisite locking to
- acpiphp_enable_slot()
-Message-ID: <20261215224440.GA2620561@bhelgaas>
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Andrew Murray <amurray@thegoodpenguin.co.uk>,
+	linux-pci@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
+Date: Tue, 15 Dec 2026 22:58:03 +0000
+Message-ID: <20261215225803.459886-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv>
+References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv> <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,94 +97,30 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9719582.CDJkKcVGEf@rafael.j.wysocki>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 03:14:22PM +0100, Rafael J. Wysocki wrote:
-> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> 
-> Even though acpi_bus_scan() is required to be called under
-> acpi_scan_lock, acpiphp_enable_slot() calls it without that
-> lock by mistake.
-> 
-> Add the requisite locking to acpiphp_enable_slot().  To avoid similar
-> mistakes in the future, also add lockdep assertions regarding
-> acpi_scan_lock to both acpi_bus_scan() and acpi_bus_trim().
-> 
-> Fixes: 3757b94802fb ("ACPI / hotplug: Fix concurrency issues and memory leaks")
-> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> ---
->  drivers/acpi/scan.c                |    4 ++++
->  drivers/pci/hotplug/acpiphp_glue.c |   15 ++++++++++++---
->  2 files changed, 16 insertions(+), 3 deletions(-)
-> 
-> --- a/drivers/acpi/scan.c
-> +++ b/drivers/acpi/scan.c
-> @@ -2797,6 +2797,8 @@ int acpi_bus_scan(acpi_handle handle)
->  {
->  	struct acpi_device *device = NULL;
->  
-> +	lockdep_assert_held(&acpi_scan_lock);
+Hi Igor,
 
-I'd be happy to apply this patch only via the PCI tree, as long as
-adding the lockdep assertions wouldn't break surface3-wmi if this
-patch gets to mainline before the surface3-wmi patch does.  Let me
-know what you prefer.
+I tested v2 on a Khadas VIM4 (Amlogic T7), on next-20261215 with my
+unsent T7 PCIe support on top, and a Samsung NVMe on the M.2 slot.
 
-If you want to take both via ACPI, that's fine too.  Previous
-acpiphp_glue.c commits have used subject lines like this:
+With pm_test=platform, genpd switches the T7 PCIE domain off (its idle
+count goes up by one) and resume works: the link trains again at Gen2 x1,
+the NVMe comes back, and the first 64 MiB of the disk read back with the
+same SHA-1 as before the suspend. No errors in the log.
 
-  PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
+One thing: suspend always prints
 
-Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+  meson-pcie f5000000.pcie: Timeout waiting for L2 entry! LTSSM: 0x14
 
->  	/* Pass 1: Avoid enumerating devices with missing dependencies. */
->  
->  	if (ACPI_SUCCESS(acpi_bus_check_add(handle, true, &device)))
-> @@ -2837,6 +2839,8 @@ void acpi_bus_trim(struct acpi_device *a
->  {
->  	uintptr_t flags = 0;
->  
-> +	lockdep_assert_held(&acpi_scan_lock);
-> +
->  	acpi_scan_check_and_detach(adev, (void *)flags);
->  }
->  EXPORT_SYMBOL_GPL(acpi_bus_trim);
-> --- a/drivers/pci/hotplug/acpiphp_glue.c
-> +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> @@ -982,19 +982,28 @@ void acpiphp_remove_slots(struct pci_bus
->   */
->  int acpiphp_enable_slot(struct acpiphp_slot *slot)
->  {
-> +	int ret = 0;
-> +
-> +	/*
-> +	 * Ensure proper synchronization with ACPI device enumeration and
-> +	 * system suspend-resume.
-> +	 */
-> +	acpi_scan_lock_acquire();
->  	pci_lock_rescan_remove();
->  
->  	if (slot->flags & SLOT_IS_GOING_AWAY) {
-> -		pci_unlock_rescan_remove();
-> -		return -ENODEV;
-> +		ret = -ENODEV;
-> +		goto unlock;
->  	}
->  
->  	/* configure all functions */
->  	if (!(slot->flags & SLOT_ENABLED))
->  		enable_slot(slot, false);
->  
-> +unlock:
->  	pci_unlock_rescan_remove();
-> -	return 0;
-> +	acpi_scan_lock_release();
-> +	return ret;
->  }
->  
->  /**
-> 
-> 
-> 
+0x14 is L1 idle; ASPM L1 is enabled on this link. So the pulse on bit 12
+of PCIE_CFG0 does not take the link to L2 here, and the DWC core goes on
+after the timeout. The T7 datasheet I have does not describe the
+PCIE_CFG registers, so I cannot say whether bit 12 is the same on the
+T7. If you want me to test something for v3, I can.
+
+Tested-by: Lucas Tanure <tanure@linux.com> # T7, Khadas VIM4
+
+Thanks,
+Lucas
