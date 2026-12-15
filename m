@@ -1,72 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370002;
-	b=LffpzNyYJSRv2jwpSLrlplJPKpYp6thirmLIwpyEdFtxRZK6rVTCUu7QbeJStR8WcM2c
-	 RykYn/bkIOM54UypTSlDMbcmAyT5YqkFaQgkf234x3YWAZ2pKYZjzxp7/9OhcJR34ObHc
-	 8NrgqwXwTiDX1bYonyvMWmV6mwFhTHCXhJ6KjP9WOyUWOV3lQROkODfLd9Oer1jkbmqNo
-	 Ls/dzgsH0WKCZ6LCzsptsypq2tgTJvDM3/2OuvmFzKko88EOIgpzg2mNOsljqUJZ4FRYf
-	 3zi6rxFGHZEXhixNmLVS1zfZ2MCC121vsx7IBdoA5mpKVWZelqvyfMrZwuQojBbDzgA==
+	t=1797370145;
+	b=oLYCT24XXvns0rzV/d4iLalMS05W0SQfWFeDcHV0UrwcrDRu0qUBZC1l2vkAMkv9T3AO
+	 w7ELUDM8pVx+jBK3b/XLB46tcvlU5aWQW9Op9MeaZ20TMrsTQLzFsjmOZuW9ZB4i1kB+5
+	 f595fbLjUfYz5nRYrJstCuG6oHBZ61gHYunG1pqEmGt9RRQuFQ8LI0J5IK4wOkFw1gj+h
+	 dC0zaFisyTKLJEJRiBDeBzVxqfs6EMcUiQt5K6cI2EwW8dhRFs0JJ/IbYUm96FRekapLW
+	 xIA7z5NPCOihkJF8BYGVu2KNU5VitinkDtWrxM35IqCuSCoTGSqVBOdEh6aNWfPL0BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Cod/AdKhOa5QZ3EHbZ3g6zjHZlAM8ocpcO3GoWQ3oaI=;
-	b=XfdZqWkk3nNsoKny+4jUErkGk47sA8OeySUVAngLTgORmTfBkuO+JkxKrRl/OaWTtEbV
-	 L17GoiYRvXOeEuc/2iD75savT4yYoGQrqAJW66Ds7MwOzxI7GUFX0GoIFp5BleXGN8/TI
-	 PrkgX9OJ7WpbClY7hoLjwRKMemFTEBKADZt+ULDy4wDjh9ZaJtL2NT2gNTp4ZcRs/D6jX
-	 HgJs6FJoGbg//gJ32S3jZwlEBDvtm9YmFFY2PukJFhIfYcTpbTMae6Lih1d0KqlX297+H
-	 79Hk+3E91RIavB0NdlbIZFKBeyoHzFyI7VelNJEz197LfA9NM3JKoGJPqffrLS15jEw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:Cc:To:X-Mailer:References:In-Reply-To;
+	bh=ZP/7VKMkqZ5L3BvFPM0uE/ZTbI1PmnVBzbpBGZldMw0=;
+	b=Cbj9B3BshlxoZwCKx3aHkHqRnnb/msegT/8aViD2fsgYscJELtxBhFnPKtEMqNaDojiU
+	 n3IL7Ujxfc051o2a6KSsJF6rbBlv+kGbacwMcnyEJeCWbLhEWx5O/jpRUN8nTWDCLYybI
+	 XSIj5fs9nG8agJZR4RzHX/Ov/iAPPRx2lHNk17Tk2CvxC5T+enBjavwfSnWj8S6u1yg1o
+	 m/b9Vv/CbG7PPf2a0sATmbwn09R0yXHznGDvDpkE8Rjxynjyjs2JevpAva+fW9yIF5EOl
+	 IdiEJ2UGsWFwF+3+aouPRUX/vPwrkPsdDYaQESxkNuNBDt09Ogd/4IpouoUL756Agfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qLv+FLlm;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="JI4Lv1T/";
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E648B606A326
-	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 21:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E648B606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CA4606A321
+	for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 21:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CA4606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qLv+FLlm
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57fc242db57so766753b6e.2
-        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 13:26:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JI4Lv1T/
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso584528a12.2
+        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 13:29:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797370001; x=1797974801; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cod/AdKhOa5QZ3EHbZ3g6zjHZlAM8ocpcO3GoWQ3oaI=;
-        b=qLv+FLlmrhN6CTuedebzK0EM5F/LHpWp8mJuzSZFgfb9XZisiFpbPKQ5UJu0imCQQx
-         fjNJdOXr53AU6btv4HxgBGPbvRQLTrWH+r542bzvnj2zJoQwsxTfl2mqjYjgvNiskj55
-         S9+BQnFTpMGQ0m4CXcz2mzAModtb77F+tYNEyF2muNDWzBMuBajtK7NG7j5yVKJovKik
-         quhUa31A5Z2WKvo8LUMucoROuDV6Au6AAQc12VQV4hCqdhGoow7mmy80pPx0vUnqfNJC
-         cCMJskwArkn3rS/78FSsYcx8Zjit9cU2uzPNEudAePDB9U4pwfLNkc6eqFbCB+Oe+12G
-         X8gw==
+        d=google.com; s=20260707; t=1797370144; x=1797974944; darn=vger.kernel.org;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZP/7VKMkqZ5L3BvFPM0uE/ZTbI1PmnVBzbpBGZldMw0=;
+        b=JI4Lv1T/u+ojwHgeHsQAgSYSAJZ5SxR6XX8fXV1zeAown57AVWw62A6G2ZyqYXNAm3
+         eh5ppf7+56u4Y1jMi/RP1kEt+QoVaFsBQ7HqoMex755sOBiwRSeHxDhvFazT2i9b4ACq
+         RZDmVaCEO/KRzzdcqlOP4nwZwv9sPm8t04kYGWUAHQbGsTmTVI1QcZ7JSJoMJ0KTX26I
+         6gYLWvWqcVsZuqM6gMBIU7kMc2rXAKtW7h2t71z9N4d3UB3X9za+5AZKyKsOxALO8Si9
+         ty7GJ4QfuWBMQqInfCbSTh2piLqCOAOsWCoVjKXQ5vAuBlw7v6I9FKFA/1UyMgfH5qBF
+         mmaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797370001; x=1797974801;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1797370144; x=1797974944;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Cod/AdKhOa5QZ3EHbZ3g6zjHZlAM8ocpcO3GoWQ3oaI=;
-        b=hOeV2tLNa2GTdOT/j661++itSY6nUIzkKJRRBq+MRDikcy0c/gjX0y4q7eM0hkKcmC
-         h/Zi00efJOQiHwcND9uRs3JpAHX+6EOufOQl4bt9Bv9p7T2F4pWy/DkuAZ2eeYABNskT
-         I9Zhtms8dCBdK061Zq1BWRT7p5ckJ6LlMoulc8IxACcS8Csy8bmcu6+0wp7xzRKx0nLz
-         1byTcxXhWLgwHczCFbxStuzBrmgqnmZVxf1dSGdddsJB4x8xqeK/M3cBo2iRg9iAEPm5
-         qp841nPRuhCAXB4iesNvQmIrec71M+U6Dg8iveCpdVGTogSmQFSryrUQwIiyAs9Exw8Z
-         WU1g==
-X-Forwarded-Encrypted: i=1; AL+hErFjbW5iK/caES5QlwrOdzMl1JHk4MpEpb6vmU+FPxhG4SrDLBZYzyfpsULGN8wu/3Pve9KsviwQjw8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWOYynSfAsQFPNxIC1xj8b7aVNLD4SrWVaN/gmp3tm3/F0MhjM
-	z4hAaD+AtVM53zwGIr6a2WxWZmtrMUOZxT2kNc4fdlUV7TEM5QnypfQpJnPBtQg3munM/jkm8Y8
-	vJX0BA5HwK/D/9w==
-X-Received: from oigq23-n2.prod.google.com ([2002:a05:6808:8917:20b0:56d:f9ec:4f2a])
- (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:244d:b0:552:2c0b:905f with SMTP id 5614622812f47-581e55fcb67mr934391b6e.10.1797370000507;
- Tue, 15 Dec 2026 13:26:40 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:16:37 +0000
+        bh=ZP/7VKMkqZ5L3BvFPM0uE/ZTbI1PmnVBzbpBGZldMw0=;
+        b=LGaQV4xrVbOzxibBTyCgI2yCe0nuw0SOpMKSwkVHCXgHWE3+u8f/Wa11atbxqbYFnd
+         Cu8n3TbpShn1VwkKPzrYTFQ4cTtUKcGD3M6UCzuvr/+sh55wkr2h7JnQs98tiuaYCGfD
+         sC4gC0h7bAttk5Aa8JelJ1WGhn1AtlqYUerZeKc8/goJLvyt2O1HPjJlIq5irDxFhYKf
+         wT0WXknXpvgga+KFzgRNOcmOy89rH6ehpUGtabbsqrzZOIZH9TtY0IxQtwJxvv61nuRj
+         3sR1Nze8tM8QaoboJsaQMUxs6cJutirzTFu2zx4rU8JQYYhccf4ONZiKxkwwJIC9FI1E
+         oEgw==
+X-Forwarded-Encrypted: i=1; AL+hErHDBzKrIXfE88F4YmWxox7uvs9UrvbE596ExNRBJzhh0pKfNT72sm65EmBu0TO4qv0N2qiyuL63lxY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtaB/fYjP5NO6ktNNRvxfMj8DC8ENfvvM7qnwbjDfuPxIs3dzt
+	W0wtWTm7lOeN02j4XcEt+IPqNm3T4DnWkuzxQ5pkZn3GHXl3/XivUrcwIRtNGlN11eN3ZunJP1T
+	kIieIew==
+X-Gm-Gg: AZFdTZd1MjwFk+9qW0WRwQfr8oZxYYz/Tno/eEkA4HbwtiMGWDlqK5v7mO6JRTpoTQj
+	8B/RMOguzIx4MnAmBq6gHnhT0x9KBCP1gje8haI5rK8DuMaZkz4UEVoDHHuc1GVB4szijD5M2E1
+	fEWN/A/1+Nejwm1E1iLX10F7ploN0cnMf17Cov+z5EwQzEcOpQdZaOd3jCw529za6X4xb8jLOQS
+	wLXc7GmcJSspM5b0xq3I7xP7oR1Eml0WanOsoNOQC6LiRdJ0TZrSAe46SLU5d9Sz+Bx5OKyroE+
+	tDZvG+VqozyD0Kw/nRWzykSbHM9oOkhyVwVThpzQHT7Bx/rGq6HUSZeNbQVzRxF23Qb9/nhUOxV
+	3rbBW8g0jmfArXjz+k1UsLFS7F3q/cVkhAYwqriQue9rAx9vFFAyj3w9h/pcUc/qXnm7CbmAvnx
+	H23p6WSJPBl4Clh4t14KobD/86NA5Avyyji0RhJRFDCLJsarxNlrMPsYBT4BzaU9IQKW3UWV1JX
+	CQ/FwAp30U2p+EgHB40wKBpijJ0NJwakV/rT6uIEJaqLhRP4jr479C7qWSjseJAf/vrOqc/SsRo
+	buBHXNfXEJZgoArwGCO0i/jcMIqlMqiryduE7DZWeR2uM4ars3/CetBy+tGZi9NS0EiV3JCjkWF
+	wHqEoJvOEzw==
+X-Received: by 2002:a05:6a21:3282:b0:3eb:818f:619a with SMTP id adf61e73a8af0-4285fb960e8mr117516637.33.1797370143557;
+        Tue, 15 Dec 2026 13:29:03 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf6aa5csm333563a12.13.2026.12.15.13.29.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 13:29:02 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -76,76 +90,101 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Message-ID: <1797369397.series_3_pci_aspeed.00.elbadrym@google.com>
-Subject: [PATCH] PCI: aspeed: Use fsleep() instead of mdelay() in aspeed_host_reset()
-From: Mo Elbadry <elbadrym@google.com>
-To: Jacky Chou <jacky_chou@aspeedtech.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	=?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: Rob Herring <robh@kernel.org>, Joel Stanley <joel@jms.id.au>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, 
-	Billy Tsai <billy_tsai@aspeedtech.com>, linux-pci@vger.kernel.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 13:29:01 -0800
+Message-Id: <DNLMJG3N00Z0.1M65T61SSGZK@google.com>
+Subject: Re: [PATCH v2 00/18] selftests/liveupdate: Add PCI Live Update
+ selftests
+From: "David Matlack" <dmatlack@google.com>
+Cc: "Pasha Tatashin" <tatashin@kernel.org>, "Mike Rapoport"
+ <rppt@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>,
+ <liveupdate@lists.linux.dev>
+To: <sashiko-reviews@lists.linux.dev>, "David Matlack"
+ <dmatlack@google.com>, <linux-pci@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261214182938.3188494-1-dmatlack@google.com>
+ <sashiko-outbox-269421@kernel.org>
+In-Reply-To: <sashiko-outbox-269421@kernel.org>
 
-aspeed_host_reset() is called exclusively from sleepable platform setup
-paths (aspeed_ast2600_setup() and aspeed_ast2700_setup()) during
-asynchronous driver probe, alongside msleep(PCIE_RESET_CONFIG_WAIT_MS).
+On Mon Dec 14, 2026 at 12:19 PM PST, sashiko-bot wrote:
+> Sashiko has finished reviewing this 18-patch series:
+>
+> - Patches 2, 5, 8, 9, 13-16, and 18: no issues found.
+> - Patch 1 ("liveupdate: Export symbols needed by modules"): 2 potential
+>   issues (2 Medium)
+> - Patch 3 ("selftests/liveupdate: Build objects in $(OUTPUT)"): 1
+>   potential issue (1 Low)
+> - Patch 4 ("selftests/liveupdate: Support building the kexec tes..."): 2
+>   potential issues (2 Low)
+> - Patch 6 ("selftests/liveupdate: Support test definitions in vm..."): 4
+>   potential issues (4 Low)
+> - Patch 7 ("selftests/liveupdate: Support kernel modules in vmte..."): 2
+>   potential issues (2 Low)
+> - Patch 10 ("selftests/liveupdate: Add a test driver for PCI Live..."):
+>   7 potential issues (6 Medium, 1 Low)
+> - Patch 11 ("selftests/liveupdate: pci: Add a test with an endpoi..."):
+>   1 potential issue (1 Low)
+> - Patch 12 ("selftests/liveupdate: pci: Check PCI config writes w..."):
+>   1 potential issue (1 Low)
+> - Patch 17 ("selftests/liveupdate: pci: Test ARI Forwarding with..."): 1
+>   potential issue (1 Low)
+>
+> Detailed reviews have been sent as separate replies to patches 1, 3, 4,
+> 6, 7, 10-12, and 17.
 
-Holding a CPU in a 10 ms busy-wait loop via mdelay(ASPEED_RESET_RC_WAIT_MS)
-wastes boot CPU cycles that could run concurrent asynchronous probes on
-2-4 core Aspeed BMCs. Replace mdelay() with fsleep() so the thread yields
-cleanly during the reset assertion window.
+Here is a summary of how v3 addresses these findings. I'll hold off on
+sending for now to avoid spamming the lists.
 
-Signed-off-by: Mo Elbadry <elbadrym@google.com>
----
-Notes (not for commit message):
-- Base commit: 9e74372f2d5d (torvalds/linux post-v7.4-rc7).
-- Cross-compiled cleanly (W=1 KCFLAGS="-Werror") for both ARM64 and
-  ARM32 (GCC 13.2.0) under both CONFIG_PM=y and CONFIG_PM=n;
-  scripts/checkpatch.pl --strict reports 0 errors, 0 warnings, and
-  0 checks.
-- Audited all callers of aspeed_host_reset() (aspeed_ast2600_setup()
-  and aspeed_ast2700_setup()): both execute strictly in sleepable
-  aspeed_pcie_probe() context with no spinlocks or atomic sections held,
-  alongside msleep(PCIE_RESET_CONFIG_WAIT_MS). Verified fsleep(10000)
-  dispatches to usleep_range(10000, 12500) (25% max slack) or msleep(10)
-  depending on HZ.
-- Not tested on physical AST2600/AST2700 PCIe root-complex hardware
-  (compile-tested and statically audited only; no physical PCIe RC
-  hardware or PCIe RC QEMU model is attached to the build host).
-- Disclosure (per Documentation/process/generated-content.rst):
-  Analysis, initial patch drafting, and changelog drafting were assisted
-  by an AI coding tool; all code, caller audits, build checks, and
-  commit text were reviewed and verified by the submitter.
+Patch 1:
+ - No changes. See my reply to patch 1.
 
- drivers/pci/controller/pcie-aspeed.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Patch 3:
+ - Added the suggested Fixes tag.
 
-diff --git a/drivers/pci/controller/pcie-aspeed.c b/drivers/pci/controller/pcie-aspeed.c
-index b7027e2d44..971f11a4e2 100644
---- a/drivers/pci/controller/pcie-aspeed.c
-+++ b/drivers/pci/controller/pcie-aspeed.c
-@@ -4,6 +4,7 @@
-  */
- #include <linux/bitfield.h>
- #include <linux/clk.h>
-+#include <linux/delay.h>
- #include <linux/interrupt.h>
- #include <linux/irq.h>
- #include <linux/irqdomain.h>
-@@ -786,7 +787,7 @@ static int aspeed_pcie_port_init(struct aspeed_pcie_port *port)
- static void aspeed_host_reset(struct aspeed_pcie *pcie)
- {
- 	reset_control_assert(pcie->h2xrst);
--	mdelay(ASPEED_RESET_RC_WAIT_MS);
-+	fsleep(ASPEED_RESET_RC_WAIT_MS * USEC_PER_MSEC);
- 	reset_control_deassert(pcie->h2xrst);
- }
- 
+Patch 4:
+ - Build init with its own rule, which creates its output directory,
+   and include init.d in the dependency files.
+ - No change for switching NOLIBC in the same OUTPUT without make
+   clean. Like switching CC or ARCH, that needs a clean build, and
+   vmtest.sh builds in its own OUTPUT, which it removes first.
 
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
--- 
-2.56.1.987.g2ec0ab4260-goog
+Patch 6:
+ - Fail rather than truncate test arguments that don't fit in init's
+   buffer.
+ - Avoid expanding empty arrays, which fails with set -u before bash
+   4.4.
+ - No change for TEST_ARGS being split on spaces. Test definitions
+   only pass simple options.
+ - No change for test_check() running on the left of ||. The only
+   test_check() is a single command.
 
+Patch 7:
+ - Avoid expanding an empty TEST_MODULES array.
+
+Patch 10:
+ - Register the misc device last, after the PCI driver.
+ - Check that the device is bound to the driver under the device lock
+   when getting a device file, retrieving, and preserving.
+ - Don't allow unbinding devices through sysfs (suppress_bind_attrs).
+   The tests bind devices with driver_override and drivers_probe,
+   which still works.
+ - No change to KDIR. It defaults to the running kernel like the other
+   selftests modules, and vmtest.sh passes the test kernel's build
+   directory.
+ - No change to ->can_finish(). The test binds the device before
+   retrieving it, and LUO caching a failed retrieve is how LUO works
+   for any file handler.
+ - The session leak in luo_session_release() when finishing fails is
+   in the LUO core, not this series. I've Cc'd the LUO maintainers.
+
+Patch 11:
+ - Treat a PCIe capability older than version 2, or a truncated one,
+   as having no Device Control 2 register.
+
+Patch 12:
+ - Write the marker in little-endian byte order.
+
+Patch 17:
+ - Fail if -x is given more than once, names an unknown register, or
+   there is no bridge above the control endpoint to check.
