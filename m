@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.30
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.23
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797352993;
-	b=JDWnd64aquW9vrGBh2E7gDzmaf6313Wiz/3x1ZD8fJnaqEDxtwY0H2SbG003HCCgNTN3
-	 gZ+DUg1kA6+OzsYZphVy82+oF6Pr1LTnrWgtmOtp44/OGSzP+5NxWBsJX/4y32hj2I3mO
-	 KGaQ7F1p9m2dOiLqGfzHFlMn2S1lXOeH9I1jw37/3a9b2qgoUtw/3Z2LPpEko8dPEFS+W
-	 c/3E4l5rEUwJkR6SSH04bkRX7s3OwdwTjXCyM90cLVxj9L7Hb/W0ad/kuT6imv/DKsB6z
-	 WYsobGOVwewjB2rTOC067B6gCiMnyCyg3j7R/oMZYDdYgR0akua2dZY85HBW7pOiZGQ==
+	t=1797353318;
+	b=ykyN81k86md0FbpBHN5g1IHt5u3WTdtHh8laCbBArtbmDVfJJUUtCanUcT8nXk5g0qKH
+	 i9dsGBcNNkWDNou9XrlOhY2/JL6JWHiPAqXJCHUevYpk4lzilOUSvD/ZDawjFWYD7vb1F
+	 rMUbIO9uZq6v+mulIyo2QaBtKZ0NjdQsWLzmewPEX4lxL1i7rofEsnnIaTBHtiN8ug8XD
+	 xr5nwLfSB7EAgVcfYJvaw2CmgcJUb+PGrDaUkP8cnn6lug4xj00SrOCAmcNjeJabhuxYK
+	 gObgwlBQ99QeCob7fa6LwlIcjMMa3ONtS5Wyu7L6vR1me2KRD/cH+9gVwtLJS/S0Nbw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353318;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4iTsdrPsBAHawkJvWdvENm3KFMQ1BwObbAaNxeAtm/Y=;
-	b=wzfaYeq7I2LDeBfUxjMAsLpDXsIbiRaoF+fCtN+mpAHgR+qDgfFMaML5pHsjmSOTHWL4
-	 H9X3U7jkfx8s8UeCtYwFBnRRQdLLTWp1YiGCCnv7kHEKI4181SjSZPVa6iZFc1ssY3CRn
-	 s0MxRT+NrWIyqJOmYVLqC1wcfOPezR6DLXRgFORlRVDgtSw2AQbQrDRRMybETvk+qM7ps
-	 X52x8Aci3E2HFU3Xk3mtzcyN/kjM6Vh80OWlL290ymPB6cVLCv+Tm3r4SBCj2xApC5WWA
-	 m/NJ03P52w1NNYxeJ0oH9DLI9neVE1VPJklDYumUR0zxeeUKUMaJRIAxquQW/1Kr4CQ==
+	bh=AB7gJTOuHKsmhH8Qxd92sQ6jBIRL4HlJgUbvGSzDbIM=;
+	b=jgPK4LjA3DE86vk9toiSD3Tt3afO3JXGEe2d3fBMJkHWBlDq88lHb/LTRZzR06sbty6T
+	 hj/ivIsECbUmlXTH9O9VLjwBzlt/erePfWIBgjkS0bEmNjSbZE2ctJyCA0Mj89f7m0OvS
+	 BNeSLy/jWD5XXvMgkx6BYKcCTsL3ENLvTXKQ6184qknYMRysrMagBbG3KzhyFc2hJdaSA
+	 I46O8Dt1muRT+73P0x5R8XDB42S1pJnbb72EyiWWk+UuBY1A/CsAV4X6i8+aacvo1Zk4/
+	 23MS4oVVtsQmznU2DnujOrZ0ahz2hEwfhPsA74UhnkMzdSZhUHu9RwxbEbuqIXICg6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=cs8czc0x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.30
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013030.outbound.protection.outlook.com [40.107.159.30])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="C/8SzTte";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.23
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013023.outbound.protection.outlook.com [52.101.83.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70600606A31D;
-	Tue, 15 Dec 2026 16:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70600606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2032D606A31D;
+	Tue, 15 Dec 2026 16:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2032D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=cs8czc0x
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=C/8SzTte
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rIUgbLTod3x+PgRyhpmcfbn0HMM26XBD/SYGk2mnhXVVAzPJd1LgiefooDQRw/C4aSDYtwEtck0k0LMi6y6s7xOd3dwsg+KxvkPfOvzMm+noGjjvjH1VM6kbMsdTEkyszJomrP/8ZL6/X71CtTSXY/Sa/ch0oH7ieLA4U9dcbppoelif6WQAy6cv1zjVVferJdC0gyADkJ9S+UCYSwazUsjw9MxDaqZMigysRd1DS5rDXLIQ+T1lonzrY3OA54JZMfabMh+XgmB6o970IRuC29uw2pIsVYdVeSL8AvuBmEvJsTuiiESfhkTe8VghBJjVd8VyYaytsmfHIWuJqEsfTQ==
+ b=Hr5Ba/ttuuw9BXANzfdKzDm62x9hmREpxWPHpOOlYWHcjiWPDzGIleBIak0zkOe3dMRcNOcT2XK9UY6Gwllpl1sOG4NzJzNS3sGZEltLGqAP3OhrVd2AB8GGdtmuJh9AcDe1x5evxWsQwNcarKkyJ4OamrgjfvNc+L6QsMRcs6Pi9LUN8aJDRNUxCT/ZCqUJq09YrH8vrDC2QXYdw6ZODqP/lwW5R0dsxmK1ZuLGAUG1ypgnZQrbjB8HLnJcmcNQGtI84ypYNOES+CQ2DxhmbsBp166jf6EzubXDHtBvO4YEgpIBOhUKg5Up0/wxjjdlOq6tTM+9jLw2QvR2bkqJTw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4iTsdrPsBAHawkJvWdvENm3KFMQ1BwObbAaNxeAtm/Y=;
- b=b23Ys0Xg2IDwwhsT0XiOhgC9nDo8M6iFKxW2AAZ1IbdEPoPAyN4IU9rOXml6u7cem9yzgHWPmrjUZfeJGidgWy5RmrAOPi8dIg56oKrw4PNRVEYyY+5u9djvooHDXeWhRPoWuSaX/yHNfoLQVTctS65BHOu9C0dHwQlDa1WJkN2trTWiRNTaK1dOAq5gl3MYw/Av5YOQbaM4w2jC3qnu2Mj1UPXlg3uEe6GGjv3JnjiSrH8CAVLAgOJLrObeprozOqzLs8GQ/fVb0IEvk0O6LZiij5T1tFemm5cLo5/bjSpqeHXWa0sosPf8H5bvC52Dj150kbgnos6rkXJ2QDZhKA==
+ bh=AB7gJTOuHKsmhH8Qxd92sQ6jBIRL4HlJgUbvGSzDbIM=;
+ b=VQOeUgPeFzEHx0xNNIiecVFg3vkrqezu3E+mB4I3rXaWnX0CNC7dRA+8vgBHQEeOk9Gqm8c8nXFz+eJ+14DRe0gWCc6xbDzKzqNMQRH5CSDQ7dnonPuPnhD4vjbEu8AT7j0jM0xIa40fwulI1o/JwkAy48gCbRwlrTYhg2SDJd9Z8yM592w/JcvOKBfNKosG5P8BFlnVb1JAdvkEtdltgmAumM/xM1Eix/zod9eBNtCmq87R1tE9nRmxYbdxyP5bfq+v5LkGuZyQNVh7BIv0mcdDFNQsJV4d7egUxcqm5DxEXORE+K/2W6Od1kiWUhWz6M4tPxzl87p7uvHXkogwLg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4iTsdrPsBAHawkJvWdvENm3KFMQ1BwObbAaNxeAtm/Y=;
- b=cs8czc0xdI6BrcPHNHOAPrKiqEgLATN29qjJVa5JlE5cG84krjxvRewHQoyWRyqofAc+HWWBZoTtf5PNd0n9I8p+btvOJVB2sn3lUK7boFUtTengXEcP+QI8SlCWAwWvZzmvTAdhoblru/4dmSvBkC2Gd7qUmOTAR/o35N/rTlv9cdHypuM3PlbMO9oZk3FH23fcRjMktV5sgIegGcBd5r0tdtMy/tRVYme71gRIHh+6e628MCXcx9Is9zHx5Q1gl2qPdf2uV30JjRO8fUn9v5LacXCWcJTFVhU6/QtIguBGwo1KrfqLPKT1SsRkRkLa5oSXxWgkDL61FC6PbfLBPg==
+ bh=AB7gJTOuHKsmhH8Qxd92sQ6jBIRL4HlJgUbvGSzDbIM=;
+ b=C/8SzTtemOU6Smd5bxDS6f5mjsAnYND5crAphbDxhNYOls6B8uAvqCPvvKF/pHmkE7JeLVR2BrfZKeGwLdVFXvgN3a/IRXkKKi52oxRvfwpVSxmKyXIRT/pKvSj0BmJNwUlW2bx5mlDoduvCaShUVegxrvC/hbfF1u3FZnZG28WjwVODX8Aspu3VAzHJIP8CWG5jtA/fotLSz3eQ+K6HNU57cdWSTbSzgZbGHkp5U9jhg7/2JMYumVlXbIMUuhTlfJ9uFfo2b257IL6FQmPpwwpUudhI7HnJPmJ4+VxFqlmf34UQtSo5U0BPj5V1vqeqcnyrshpshl2aWXUx9JNXmA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by BR2PR04MB479963.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 16:43:09 +0000
+ by AM0PR04MB6834.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 16:48:33 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 16:43:09 +0000
-Date: Tue, 15 Dec 2026 11:43:01 -0500
+ 16:48:33 +0000
+Date: Tue, 15 Dec 2026 11:48:23 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Wei Huang <wei.huang2@amd.com>
 Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
@@ -81,16 +81,16 @@ Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
 	bhelgaas@google.com, Shyam.Iyer@dell.com,
 	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v1 06/44] dmaengine: sdxi: support the full context table
- hierarchy
-Message-ID: <ayFuFZ2fHSHx8wdi@lizhi-Precision-Tower-5810>
+Subject: Re: [PATCH v1 07/44] dmaengine: sdxi: implement synchronous admin
+ operations
+Message-ID: <ayFvV_7U_00k8z5F@lizhi-Precision-Tower-5810>
 References: <20261119202321.1734355-1-wei.huang2@amd.com>
- <20261119202321.1734355-7-wei.huang2@amd.com>
+ <20261119202321.1734355-8-wei.huang2@amd.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119202321.1734355-7-wei.huang2@amd.com>
-X-ClientProxiedBy: CPH2EPF0000012C.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::606) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261119202321.1734355-8-wei.huang2@amd.com>
+X-ClientProxiedBy: SJ0P220CA0030.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:41b::6) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -101,326 +101,824 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|BR2PR04MB479963:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB6834:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 987ca295-1fd3-4a9b-9885-b77ff7e15367
-request-id: 4ff81fea-73a8-4c50-1dda-08df5aca8037
-X-MS-Office365-Filtering-Correlation-Id: 4ff81fea-73a8-4c50-1dda-08df5aca8037
+client-request-id: b85751fd-154a-4c60-aa6f-71e204b8b38f
+request-id: 4d4bae44-f37c-42b8-9322-08df5acb415c
+X-MS-Office365-Filtering-Correlation-Id: 4d4bae44-f37c-42b8-9322-08df5acb415c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|19092799006|23010399003|1800799024|366016|7416014|11063799006|4143699003|56012099006|261009223027099003|6133799003|18002099003|22082099003|261026140227099003|261102123227099003|261022105027099003|261026121527099003|261028144727099003|261022075727099003|261021123027099003|261021121427099003|10067099003;
+	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|366016|23010399003|56012099006|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|261102123227099003|261022075727099003|261022105027099003|261028144727099003|261021123027099003|261102130727099003|261021121427099003|261026121527099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	0uHMySx2HMTmXbHxKhKm1VUQG9uSJPdhGinAYLmYN04u+q8T/KuF4fFQAVAp/SB8sfDKT7MCgI6zxGKEMCRInJ/U/xXhNRQ6FiSUyeSxjs0rXM0gIXAlNJ0QpdMfg8Wq7HE9UGoOojiybXtcTf/3D/J0cT0bS7QGx0cTcdNIyaUKSoouW2MwkMo7OuF+ygUelA3jcTj2hIFXzKe4qPfj38yCb3ng8q6mUd8YqwUaE5sW6ejm4xSwMD/cScVd2dbgrzkAwZdEvW9xdzxhASlm+8RyoQgie4LAF3xg4dyq/tWoLUsKtmUMxsn/+EfVJCPZ8BoW+u+eTclc8WNjPuRdQjjHeQl8NyYN9bL8iWg5Fa5Zr+dsn3CZQx8c6RnjAFssUpjJPD4z7E/PodDpRBM3ANSIMs67aRuBijTs07QXIXeM/vuk1YK28YoukugKfpU9ZNNutb0wXUnXxmR4AWnuTLHmkoL7rWdckyrRLqicfrW1//KF8404v3U/FjyX+4q+Gzjvz870MvtPaOsC8XGLNhH1s20JrmFLY2s0Wh5sFWFzJHBMqVNRCTwJzf58Jyu+ToA2tohTb04gCxs39hit3s34aBIf/TnwxaMbQX5OzQkam86aln6/UdR5IMAHWu9T3I3rG2H/USabU6wnbw43D15Um0yfMcBTZlkXBi/QKFU=
+	a9KpMkp/VyWNMruHtR2i0Dj9Mq9OTckVY9L7ZolsFEeuy3Ij2FzZYiVgxwYqUjwRE2xTMry8MS7ibADbmYhZMJVGxqmcGyEhPjhoE742JvtEypg+hlrKa9tsQe+a+umufb1Zx9CVlimkpy9FhfLaHM7BrVnehTU4Yn7ahR/E5KzWYmBBJ+drj+BqsxIb/W3weD+eLt5pST8IGNw/k6DcGvr4UlXO/ytMPrTOVowx9u7RhY3bMffAwCrOEzOs3xm0Vf3b0A0dOmjL1SYK1EDT0gSbPLCnLf5WuOuewBYY0o4brv8HgvBQkCVBN389rTJPUzD7l3EnMGjTnwjDl4pkFv2i6M2Wn1l9ALtAR28wFRqjrjvQsPFeLalSt1Amb8BRxnoD9Sre222iePikYIShXxVPZlsiXP6Sns2wkAugzG3/kp0FMVt1vIv24ucGjkJkH+RiaoQaYxaSbvzvjezcOkWmvJx6/mFqyifn9b4DMBJrWbFNpmkp2vUKW1xO8AkcgNzBHgxjN+GX9Adx2xWof2TxMmgSd8+2sqmY/83ClAe//8aeDOsy91mmzpgQQ59cb0xth1CSiB0d6FB+i7cx9xCOOzeoSjQ6QFvPkeAZVTDS01FR5P1Ox8kXqIsRsyUbUCSw0G/tDLL7/uaIdaMo43U2L7sAf5ffb7Dcxdb5Ybc=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(23010399003)(1800799024)(366016)(7416014)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261026140227099003)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(366016)(23010399003)(56012099006)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021123027099003)(261102130727099003)(261021121427099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?LrCpxCKWSQb09GQaVtVZJEPTD/qlmlQux3MAUhpnsJRCPW4zbhGBdDlFodvu?=
- =?us-ascii?Q?Y84OhMI/jpASFYzcTkO9wSIgHaGaxLkv33wXQl9n1mphzvhNGTdswBvM7HcW?=
- =?us-ascii?Q?gz6PP8AdMRtKTZNDJXR8GPtNsNrT5rlQt8wUjXScrE607Dd1EPtFl6/OumeO?=
- =?us-ascii?Q?fMKxF9rE/W3zbGoxmzL+Rh09r56fOEUdAC443tx3LGVZF/Otf686GP7w+yjJ?=
- =?us-ascii?Q?H6pAqybzLT0SS+qYIwH4dBAkE9Se8u5L6HJOSUcxm8TRwgZKUZYrru6VSdAB?=
- =?us-ascii?Q?3K75kVI1mVu1CKObpmme+IUvAc0HUxYFtxkbxjiL3zF27j9TxRq9kX8BhZgn?=
- =?us-ascii?Q?aOVDIapqNIQmA5eIzR4dLjLlLDXMGNubPpvunaq5C/kObU2Uul6VtcuZLCKb?=
- =?us-ascii?Q?sxCzRRF2dFGp1tss62bhbXuKQnXf2HrOr0XW1KER9vj5CP6+damztKAF8ihP?=
- =?us-ascii?Q?MX4LZkqjNk5Z2RReNydVlvPzGk4K+GXc+KPVyac/Jn4dc+TJXPkUjWl/wZZs?=
- =?us-ascii?Q?/wCuzNhp343A6uTp5DXWlqSVVMmllzwcWv6UAcLKUba15xesgR2HrW3AnC9N?=
- =?us-ascii?Q?ENMadP3+0MNF/j/MBSo+2WkhEPYvqCVY0vQL+2E63cN8+i1siwntmj7PiIRC?=
- =?us-ascii?Q?nbmPQiK4DyYULh8VzOEHCOjncWovox9P+scLCaZCY1313rjGOvoFZHT0Lb+U?=
- =?us-ascii?Q?k2maxdvHwePhCyITDRtR+yoKMeG0HZpTniKodTNLD2Mwjw5uLItDgumBtAeS?=
- =?us-ascii?Q?XLx9k3RTReBBBY3+478jJlhsNBMwJETQGWY0hz0ReBP08rGCyqCRW6ViC+JZ?=
- =?us-ascii?Q?ObDlChMlXgoAjMg4aEcABNu/JTQTV2nNrQXRIzD+uNqowGmwqUH6I/2hYN0R?=
- =?us-ascii?Q?3wswpPqDe0pkarH46FHxmCCxw6c3kiOFec6gjgG31HBRfrv95+PxAdNV8zW4?=
- =?us-ascii?Q?FGNTkw5598k+QkJjTPuqDJNATvUBgkhu+cU5yqpYAK1LUfQT7rFVUD+cItDA?=
- =?us-ascii?Q?+EWr6U0jvwWB/PSlzlQuMhvV+L3mT38K3BoK3m4QwNMBw/ZfEacR5AHtQ3dk?=
- =?us-ascii?Q?+IR4F1luMxpsrH74LDybVHUABclJdSIXVVZX9dhhxrDBLzNEX2/lfjiCmDQ6?=
- =?us-ascii?Q?S2s4Yw9sdjyZ6G0LjqWqwjj/Py5JNgKZlWBJmmvDNTqO+h3FDz0/Ju5SWi4f?=
- =?us-ascii?Q?7w6lnxjcBuPg7BJRjr3Q9+A8v1EdM3+altikQ/7/IFQBlqgAAiVAdSVJAc2F?=
- =?us-ascii?Q?7e3K9FQzCW6xyPkyg+ndRFlnKlQR2gM5uOn47ID/pXMbzzAtGaEqAupEFfS/?=
- =?us-ascii?Q?7AAvbsLziCmtixuXtwQtWIPUUpdcGkgs5cnpTK54f8AQtYfjCUzaQDikjp/S?=
- =?us-ascii?Q?wXx6QHNtFY+xQQ1kJ5vt6Al6qxQd3u1e/MMsCcCdxGzbMIW1HtOs85pnR6t5?=
- =?us-ascii?Q?ttgVgD5+uAvtOZSkYG4xTabtSHLGIbzD+mC5x+LhFH+mUBmUaH31WhwOMJsL?=
- =?us-ascii?Q?DGQah1+nkP+0pBnRHobgGm3ngDDujopg+j1Q8sG8uKCixRw0KvstGLaUvy1E?=
- =?us-ascii?Q?VyvUnRHsCXKi1Y3qBgUVGS4xfd2c5m22296RoAZW7GSlYkEF6qkP7ZW2Z3Pt?=
- =?us-ascii?Q?VlJklU1GwFrKRgjopmAJL+cG/BB2u/tqRdTG1t3LN868D1AUOnjyUlHyq07m?=
- =?us-ascii?Q?pbgyCFdWhHEx7JILE0o+MgTzLfYuJWH6kgcikNg/w0XhnwrJ7usap1GLDZVb?=
- =?us-ascii?Q?0zE/blZkQeTTNN3J+ejLBhFTaJ+jgXhLEeP45JeKA71lXY5Jp/En?=
+	=?us-ascii?Q?KUqROC0Oqnpch7IHSWMvL8Mv6ZxDw14LpU/Yz8mxgpTBrDFLBMu6xzcceZTh?=
+ =?us-ascii?Q?E9Aae4csANrBpAWFBQjfgROfRnyR0094uooFki1bCsFyRXpEyzZzrSp5w4xu?=
+ =?us-ascii?Q?pHzTL5K5NLGbEdbdiVZbZQp8S2zc1FxlZZHhepTlUl9/DAYhSbT/cmW2MXiR?=
+ =?us-ascii?Q?WKzNXuzXIsMSpVbkUUMZkH+u57A+1B/BSZZQV0Jec5rkMk3hhGQcwOSlHrpU?=
+ =?us-ascii?Q?yGnwXssorJRMlaCrMb5qf9z+7/ieB9KXM9trenEPhN1Ns4wCMjTMdEvFoZsB?=
+ =?us-ascii?Q?xG+sXAK8Yori2x9nubfjC+sw96dmzahg1kgIvg3PwHW2yZADWw8UQXuN03jQ?=
+ =?us-ascii?Q?58eyccdyJMjJoqoN+UtH2b7SgQ0s1ruyhbfHtUiMsPtTS9of+L7sn8hBeljq?=
+ =?us-ascii?Q?LCJ+XMduvGaUAFtDsV2xB10OmE0YMvYAeYMUKfw02mZtYBZrLcfPielgbYnN?=
+ =?us-ascii?Q?BdYmoKWemmdycL0emULVzqMWxOVahaKhBX5tvJC6V+h4j/eBQh7kDIrSsQpm?=
+ =?us-ascii?Q?WPNLuOhaMEYXvA+Hf/D2q85arQH1ZDvoaigDUMtYOe7W0b7nEUpepmZ+S3Wu?=
+ =?us-ascii?Q?DZt1ftv2KzohQC4FitEKlbVF+cCbI66VTjQCYooUp6D+SYm9za9V/XxZ86Mo?=
+ =?us-ascii?Q?2B8E8z4vjJhX8EoTMEwBQQDoKpk1giPqZG1Ue/qqDS6jdPoKWdPXYQ+dBbEx?=
+ =?us-ascii?Q?aoD84tXoWSEYIc2ym/IzOqJ4Uq+SIFUrxbA66vExHnPnHwjU+DhkSaA0J8Bn?=
+ =?us-ascii?Q?YNLa6C5BEcK1gduQLp9cezejd+/5bq7TnTz6lKC4lfXUoAIknqWeVda62Bt3?=
+ =?us-ascii?Q?s8LzC2Y+N32Hj7EpgfCgCd4lI+ipL0AIumP9Ls/KWaHqc8DB8Ek5WQRHkc/P?=
+ =?us-ascii?Q?qjQyJuvMDs4w19WbAxD/soJU9vGEYpRHPAqy5cJy7EF6igby1Yf+yE69zhtM?=
+ =?us-ascii?Q?2spgOJuHLtG7JAKQuuzyCxUj9DEmMpJCb4jVa5j8Lm9o8bouCpzKo+CZoexp?=
+ =?us-ascii?Q?YFTsqziEqIXy4NMvO7MfPFBCcwz2uTf81YfQwZapJ5zCH4IO5DYMPo8QeMbo?=
+ =?us-ascii?Q?DWrBMhkC+MA/2GEZ1bD6QGhlLBezyQRvcY5iiIh3xHwKiAsWNQ4YOUBIMAJ7?=
+ =?us-ascii?Q?5kM2gxBwIJZTawvjqDRNfn3EkmF3p5K7mT2tALUHptKkkgmhoRlCOfLob3Es?=
+ =?us-ascii?Q?4h9DbAIl2lUoZwIi6Lt2aDqll9jYebLTxRPBW4PQMJ3bqDyKc/9DgM3yfCkP?=
+ =?us-ascii?Q?qevv6MNo2rHO23xpRm4iSXoZKCX+L9docuY3JkPwCR83De3ydZIJu73yZgzj?=
+ =?us-ascii?Q?aFTn99q7O5fManODoyPr3vDkJ9I157AgQKFIpEL7JSpcfVb/hTXXamL8Zwwd?=
+ =?us-ascii?Q?1hySajQnNoIJik9uwOyA/re3ni+lJy+LrSDoVjZTnhTvqv8t1dO64nxTL6L6?=
+ =?us-ascii?Q?MUIJcPD+gmibQvRRRnmwq4ol3wKuXWx0t5abHO2lP44GlXCWCKJvMA0WdZiO?=
+ =?us-ascii?Q?WV8oxNKOzRxYPJ2sFEJWH8eY9IS1q5tTrQf9EHR+oPm2zYj6vkTfgwzWEFBa?=
+ =?us-ascii?Q?lHoWmUrAkYS8tyzBwHCD5wsBtMgCPgeXda6vSO6snSlzU8y9jEHYWyj7mgjA?=
+ =?us-ascii?Q?2VBKZfhSMc8eADvPJvRLkMhYNIqlXW1vzBY3kzaFgjQtlI0xDr6AAEotxnv0?=
+ =?us-ascii?Q?4xFhdbo36k2F5WMvT1egJwuovf0suR6ydwhvwQu202rxgNIWt6239CjmFgvF?=
+ =?us-ascii?Q?LKnHpeJyEMIDVsRMN+cCOuyllPhwzAlPAI+iV/vXtm0YbQlivrj3?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ff81fea-73a8-4c50-1dda-08df5aca8037
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4d4bae44-f37c-42b8-9322-08df5acb415c
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:43:09.1713
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:48:33.3375
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ats5fjHl9T2nS7w2LQATViF7tplegvgIc45rS/XRJdNUltKDbirAYkwZs0EilsdX7FbvmJ4cUJu6ieLR5KxgPw4OaMOugAeZIvithe1QyODD0VwCuMSNgYyObwTgbluZ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR2PR04MB479963
+X-MS-Exchange-CrossTenant-UserPrincipalName: xC3ZP+HOee/0mojKBpZF2OiM3MszAW0JQBuLvjHRmAI6PakOaK3VFfaO23AchfZAjLEI5PxSRCkmPemL2h3EEj1ycQt0BBLJWjVYezuXNt6ACbIo2muhxUMbRbEgC+3k
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6834
 
-On Thu, Nov 19, 2026 at 02:22:42PM -0600, Wei Huang wrote:
-> Remove the single-L1-table context limit and allocate hardware L1 tables
-> on demand for the full context ID range reported by the function. Keep
-> the existing xarray as the authoritative context registry, and serialize
-> table publication and teardown separately.
+On Thu, Nov 19, 2026 at 02:22:43PM -0600, Wei Huang wrote:
+> Move context start and stop submission out of existing context
+> management code into new admin management files,
+
+Use seperate patch for such movement and use -M -C to create patch
+
+Frank
+
+> and build the final
+> AdminGrp helper layer on the existing submission queue and completion
+> queue. Implement AKey and RKey sync helpers as part of AdminGrp. To
+> support vendor modules that will be introduced later, a discovery
+> operations plus a generic exported descriptor path are also added.
 >
 > Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
 > Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 > Signed-off-by: Wei Huang <wei.huang2@amd.com>
 > ---
->  drivers/dma/sdxi/context.c | 78 +++++++++++++++++++++++++++++++++++---
->  drivers/dma/sdxi/device.c  | 28 ++------------
->  drivers/dma/sdxi/sdxi.h    | 11 ++++--
->  3 files changed, 84 insertions(+), 33 deletions(-)
+>  drivers/dma/sdxi/Makefile  |   1 +
+>  drivers/dma/sdxi/admin.c   | 281 +++++++++++++++++++++++++++++++++++++
+>  drivers/dma/sdxi/admin.h   |  45 ++++++
+>  drivers/dma/sdxi/context.c | 136 +-----------------
+>  drivers/dma/sdxi/context.h |  13 --
+>  drivers/dma/sdxi/device.c  |  33 +++++
+>  drivers/dma/sdxi/dma.c     |  22 ++-
+>  drivers/dma/sdxi/pci.c     |  16 +++
+>  drivers/dma/sdxi/sdxi.h    |   8 ++
+>  9 files changed, 402 insertions(+), 153 deletions(-)
+>  create mode 100644 drivers/dma/sdxi/admin.c
+>  create mode 100644 drivers/dma/sdxi/admin.h
 >
-> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
-> index 0979fa35346b..d75668e89e61 100644
-> --- a/drivers/dma/sdxi/context.c
-> +++ b/drivers/dma/sdxi/context.c
-> @@ -286,13 +286,51 @@ static void invalidate_L1_entry(struct sdxi_cxt_L1_ent *ent)
->  	*ent = (typeof(*ent)) { 0 };
->  }
->
-> +static struct sdxi_cxt_L1_table *
-> +sdxi_get_L1_table(struct sdxi_dev *sdxi, u16 l2_idx)
-> +{
-> +	struct sdxi_cxt_L1_table *table;
-> +	struct sdxi_cxt_L2_ent *L2_ent;
-> +	dma_addr_t dma;
-> +	u64 lv01_ptr;
-> +
-> +	lockdep_assert_held(&sdxi->cxt_lock);
-> +
-> +	table = sdxi->L1_tables[l2_idx];
-> +	if (table)
-> +		return table;
-> +
-> +	table = dmam_alloc_coherent(sdxi->dev, sizeof(*table), &dma, GFP_KERNEL);
-> +	if (!table)
-> +		return NULL;
-> +	memset(table, 0, sizeof(*table));
-> +
-> +	L2_ent = &sdxi->L2_table->entry[l2_idx];
-> +	lv01_ptr = FIELD_PREP(SDXI_CXT_L2_ENT_LV01_PTR,
-> +			      dma >> ilog2(SZ_4K));
-> +	L2_ent->lv01_ptr = cpu_to_le64(lv01_ptr);
-> +	dma_wmb();
-
-Need comments for all memory barrier
-
-> +	FIELD_MODIFY(SDXI_CXT_L2_ENT_VL, &lv01_ptr, 1);
-> +	WRITE_ONCE(L2_ent->lv01_ptr, cpu_to_le64(lv01_ptr));
-> +
-> +	sdxi->L1_tables[l2_idx] = table;
-> +	sdxi->L1_dma[l2_idx] = dma;
-> +
-> +	return table;
-> +}
->
-> -/* Publish the context control block and L1 entry to hardware. */
+> diff --git a/drivers/dma/sdxi/Makefile b/drivers/dma/sdxi/Makefile
+> index 3a1d36997b44..bddd1278096c 100644
+> --- a/drivers/dma/sdxi/Makefile
+> +++ b/drivers/dma/sdxi/Makefile
+> @@ -1,6 +1,7 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  obj-$(CONFIG_SDXI_CORE) += sdxi-core.o
+>  sdxi-core-y := \
+> +	admin.o       \
+>  	completion.o  \
+>  	context.o     \
+>  	descriptor.o  \
+> diff --git a/drivers/dma/sdxi/admin.c b/drivers/dma/sdxi/admin.c
+> new file mode 100644
+> index 000000000000..ed3890de8cc1
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/admin.c
+> @@ -0,0 +1,281 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
 > +/*
-> + * Publish the context control structure hierarchy to the SDXI
-> + * implementation. L1 pages remain allocated until device teardown so a
-> + * cached L2 pointer can never refer to freed memory.
+> + * SDXI administrative command submission.
+> + *
+> + * Copyright Advanced Micro Devices, Inc.
 > + */
->  static int sdxi_publish_cxt(const struct sdxi_cxt *cxt)
->  {
->  	struct sdxi_cxt_ctl_cfg ctl_cfg;
->  	struct sdxi_cxt_L1_cfg L1_cfg;
-> +	struct sdxi_cxt_L1_table *L1_table;
->  	struct sdxi_cxt_L1_ent *ent;
-> +	u16 l2_idx;
->  	u8 l1_idx;
->  	int err;
->
-> @@ -314,9 +352,16 @@ static int sdxi_publish_cxt(const struct sdxi_cxt *cxt)
->  	if (err)
->  		return err;
->
-> +	l2_idx = ID_TO_L2_INDEX(cxt->id);
->  	l1_idx = ID_TO_L1_INDEX(cxt->id);
->
-> -	ent = &cxt->sdxi->L1_table->entry[l1_idx];
-> +	mutex_lock(&cxt->sdxi->cxt_lock);
-> +	L1_table = sdxi_get_L1_table(cxt->sdxi, l2_idx);
-> +	if (!L1_table) {
-> +		err = -ENOMEM;
-> +		goto out_unlock;
-> +	}
-> +	ent = &L1_table->entry[l1_idx];
->
->  	L1_cfg = (typeof(L1_cfg)) {
->  		.ka          = 1,
-> @@ -329,7 +374,15 @@ static int sdxi_publish_cxt(const struct sdxi_cxt *cxt)
->  		.opb_000_enb = cxt->sdxi->op_grp_cap,
->  	};
->
-> -	return configure_L1_entry(ent, &L1_cfg);
-> +	err = configure_L1_entry(ent, &L1_cfg);
-> +	if (!err)
-> +		cxt->sdxi->L1_users[l2_idx]++;
 > +
-> +out_unlock:
-> +	mutex_unlock(&cxt->sdxi->cxt_lock);
+> +#include <linux/export.h>
+> +#include <linux/kernel.h>
+> +#include <linux/types.h>
+> +
+> +#include "admin.h"
+> +#include "completion.h"
+> +#include "descriptor.h"
+> +#include "ring.h"
+> +
+> +#define SDXI_ADMIN_DEFAULT_TIMEOUT_MS	5000U
+> +#define SDXI_ADMIN_DRAIN_TIMEOUT_MS	1000U
+> +
+> +static int sdxi_adm_submit(struct sdxi_cxt *adm,
+> +			   const struct sdxi_desc *descs, size_t nr_descs,
+> +			   unsigned int timeout_ms, u32 *cst_flags,
+> +			   bool interruptible)
+> +{
+> +	struct sdxi_ring_resv resv;
+> +	struct sdxi_completion comp;
+> +	struct sdxi_slot slot;
+> +	bool completed = false;
+> +	int wait_ret;
+> +	size_t i;
+> +	int ret;
+> +
+> +	if (!adm || !sdxi_cxt_is_admin(adm) || !adm->ring_state)
+> +		return -ENODEV;
+> +	if (!nr_descs)
+> +		return -EINVAL;
+> +
+> +	/* Keep reservations from becoming visible before they are populated. */
+> +	mutex_lock(&adm->sdxi->admin_lock);
 
 use guard()
 
-> +	if (err)
-> +		invalidate_cxt_ctl(cxt->cxt_ctl);
-> +	return err;
->  }
->
->  static void free_admin_cxt(void *ptr)
-> @@ -561,7 +614,9 @@ void sdxi_cxt_submit(struct sdxi_cxt *cxt, struct sdxi_slot slot,
->  int sdxi_cxt_exit(struct sdxi_cxt *cxt)
->  {
->  	struct sdxi_dev *sdxi = cxt->sdxi;
-> -	struct sdxi_cxt_L1_ent *ent;
-> +	struct sdxi_cxt_L1_table *L1_table;
-> +	u16 l2_idx = ID_TO_L2_INDEX(cxt->id);
-> +	u8 l1_idx = ID_TO_L1_INDEX(cxt->id);
->  	u8 state;
->  	int err;
->
-> @@ -572,9 +627,15 @@ int sdxi_cxt_exit(struct sdxi_cxt *cxt)
->  	if (state != CXTV_STOP_SW && state != CXTV_STOP_FN && state != CXTV_ERR_FN)
->  		return -EBUSY;
->
-> -	ent = &sdxi->L1_table->entry[ID_TO_L1_INDEX(cxt->id)];
-> -	invalidate_L1_entry(ent);
-> +	mutex_lock(&sdxi->cxt_lock);
-> +	L1_table = sdxi->L1_tables[l2_idx];
-> +	if (WARN_ON_ONCE(!L1_table)) {
-> +		mutex_unlock(&sdxi->cxt_lock);
-> +		return -EIO;
-
-use cleanup guard()
-
+> +	if (adm->sdxi->admin_dead) {
+> +		ret = -EIO;
+> +		goto out_unlock;
 > +	}
-> +	invalidate_L1_entry(&L1_table->entry[l1_idx]);
->  	invalidate_cxt_ctl(cxt->cxt_ctl);
-> +	mutex_unlock(&sdxi->cxt_lock);
->
->  	err = sdxi_cxt_update(cxt);
->  	if (err) {
-> @@ -584,6 +645,11 @@ int sdxi_cxt_exit(struct sdxi_cxt *cxt)
->  		return err;
->  	}
->
-> +	mutex_lock(&sdxi->cxt_lock);
-> +	if (!WARN_ON_ONCE(!sdxi->L1_users[l2_idx]))
-> +		sdxi->L1_users[l2_idx]--;
-> +	mutex_unlock(&sdxi->cxt_lock);
+> +	ret = sdxi_cst_pool_get_wait(adm->cst_pool, &comp);
+> +	if (ret)
+> +		goto out_unlock;
+> +	ret = sdxi_ring_reserve(adm->ring_state, nr_descs, &resv);
+> +	if (ret) {
+> +		sdxi_cst_pool_put(adm->cst_pool, comp.cst_blk);
+> +		goto out_unlock;
+> +	}
 > +
->  	sdxi_free_cxt(cxt);
->  	return 0;
+> +	for (i = 0; i < nr_descs; i++) {
+> +		slot = sdxi_ring_resv_slot(&resv, i);
+> +		*sdxi_slot_desc(slot) = descs[i];
+> +		if (i + 1 == nr_descs)
+> +			sdxi_cxt_submit(adm, slot, &comp, SDXI_CXT_SUBMIT_KICK);
+> +		else
+> +			sdxi_cxt_submit(adm, slot, NULL, 0);
+> +	}
+> +
+> +	ret = sdxi_cst_blk_wait_timeout(comp.cst_blk, timeout_ms, interruptible);
+> +	if (ret == -ETIMEDOUT || ret == -ERESTARTSYS) {
+> +		/*
+> +		 * The descriptor can still access caller-owned DMA memory after
+> +		 * a timed or interrupted wait. Drain it before returning so the
+> +		 * caller can safely release any associated mappings.
+> +		 */
+> +		wait_ret = sdxi_cst_blk_wait_timeout(comp.cst_blk,
+> +						 SDXI_ADMIN_DRAIN_TIMEOUT_MS,
+> +						 false);
+> +		if (wait_ret == 0 || wait_ret == -EIO) {
+> +			completed = true;
+> +			if (cst_flags)
+> +				*cst_flags = sdxi_cst_blk_flags(comp.cst_blk);
+> +		}
+> +		if (wait_ret == -ETIMEDOUT) {
+> +			adm->sdxi->admin_dead = true;
+> +			dev_err(adm->sdxi->dev,
+> +				"admin command did not drain; quiescing function\n");
+> +			sdxi_dev_force_quiesce(adm->sdxi);
+> +		}
+> +	}
+> +	if (!ret || ret == -EIO) {
+> +		completed = true;
+> +		if (cst_flags)
+> +			*cst_flags = sdxi_cst_blk_flags(comp.cst_blk);
+> +	}
+> +	if (completed)
+> +		sdxi_cst_pool_put(adm->cst_pool, comp.cst_blk);
+> +	sdxi_ring_wake_up(adm->ring_state);
+> +
+> +out_unlock:
+> +	mutex_unlock(&adm->sdxi->admin_lock);
+> +	return ret;
+> +}
+> +
+> +int sdxi_adm_update_cxt(struct sdxi_cxt *cxt)
+> +{
+> +	struct sdxi_desc descs[2] = {};
+> +	int ret;
+> +
+> +	if (!cxt || sdxi_cxt_is_admin(cxt))
+> +		return -EINVAL;
+> +
+> +	ret = sdxi_encode_cxt_upd(&descs[0], &(const struct sdxi_cxt_upd) {
+> +			.level = SDXI_CXT_UPD_LVL_L1,
+> +			.range = sdxi_cxt_range_single(cxt->id),
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = sdxi_encode_sync(&descs[1], &(const struct sdxi_sync) {
+> +			.filter = SDXI_SYNC_FLT_CXT,
+> +			.range = sdxi_cxt_range_single(cxt->id),
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	return sdxi_adm_submit(to_admin_cxt(cxt), descs, ARRAY_SIZE(descs),
+> +			       SDXI_ADMIN_DEFAULT_TIMEOUT_MS, NULL, false);
+> +}
+> +
+> +int sdxi_adm_start_cxt_sync(struct sdxi_cxt *cxt, unsigned int timeout_ms,
+> +			    u32 *cst_flags, bool interruptible)
+> +{
+> +	struct sdxi_desc descs[2] = {};
+> +	int ret;
+> +
+> +	if (!cxt || sdxi_cxt_is_admin(cxt))
+> +		return -EINVAL;
+> +
+> +	ret = sdxi_encode_cxt_start(&descs[0], &(const struct sdxi_cxt_start) {
+> +			.range = sdxi_cxt_range_single(cxt->id),
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = sdxi_encode_sync(&descs[1], &(const struct sdxi_sync) {
+> +			.filter = SDXI_SYNC_FLT_CXT,
+> +			.range = sdxi_cxt_range_single(cxt->id),
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	return sdxi_adm_submit(to_admin_cxt(cxt), descs, ARRAY_SIZE(descs),
+> +			       timeout_ms, cst_flags, interruptible);
+> +}
+> +
+> +int sdxi_adm_stop_cxt_sync(struct sdxi_cxt *cxt, unsigned int timeout_ms,
+> +			   u32 *cst_flags, bool interruptible)
+> +{
+> +	struct sdxi_desc descs[2] = {};
+> +	int ret;
+> +
+> +	if (!cxt || sdxi_cxt_is_admin(cxt))
+> +		return -EINVAL;
+> +
+> +	ret = sdxi_encode_cxt_stop(&descs[0], &(const struct sdxi_cxt_stop) {
+> +			.range = sdxi_cxt_range_single(cxt->id),
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = sdxi_encode_sync(&descs[1], &(const struct sdxi_sync) {
+> +			.filter = SDXI_SYNC_FLT_STOP,
+> +			.range = sdxi_cxt_range_single(cxt->id),
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	return sdxi_adm_submit(to_admin_cxt(cxt), descs, ARRAY_SIZE(descs),
+> +			       timeout_ms, cst_flags, interruptible);
+> +}
+> +
+> +int sdxi_adm_rkey_update_sync(struct sdxi_dev *sdxi, u16 rkey_start,
+> +			      u16 rkey_end, unsigned int timeout_ms,
+> +			      u32 *cst_flags)
+> +{
+> +	struct sdxi_desc descs[2] = {};
+> +	int ret;
+> +
+> +	if (!sdxi)
+> +		return -ENODEV;
+> +
+> +	ret = sdxi_encode_rkey_upd(&descs[0], &(const struct sdxi_rkey_upd) {
+> +			.rkey_start = rkey_start,
+> +			.rkey_end = rkey_end,
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = sdxi_encode_sync(&descs[1], &(const struct sdxi_sync) {
+> +			.filter = SDXI_SYNC_FLT_RKEY,
+> +			.key_start = rkey_start,
+> +			.key_end = rkey_end,
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	return sdxi_adm_submit(sdxi->admin_cxt, descs, ARRAY_SIZE(descs),
+> +			       timeout_ms, cst_flags, false);
+> +}
+> +
+> +int sdxi_adm_akey_update_sync(struct sdxi_dev *sdxi, u16 cxt_start,
+> +			      u16 cxt_end, u16 akey_start, u16 akey_end,
+> +			      unsigned int timeout_ms, u32 *cst_flags)
+> +{
+> +	struct sdxi_cxt_range range = {
+> +		.cxt_start = cxt_start,
+> +		.cxt_end = cxt_end,
+> +	};
+> +	struct sdxi_desc descs[2] = {};
+> +	int ret;
+> +
+> +	if (!sdxi)
+> +		return -ENODEV;
+> +
+> +	ret = sdxi_encode_akey_upd(&descs[0], &(const struct sdxi_akey_upd) {
+> +			.range = range,
+> +			.akey_start = akey_start,
+> +			.akey_end = akey_end,
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = sdxi_encode_sync(&descs[1], &(const struct sdxi_sync) {
+> +			.filter = SDXI_SYNC_FLT_AKEY,
+> +			.range = range,
+> +			.key_start = akey_start,
+> +			.key_end = akey_end,
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	return sdxi_adm_submit(sdxi->admin_cxt, descs, ARRAY_SIZE(descs),
+> +			       timeout_ms, cst_flags, false);
+> +}
+> +
+> +int sdxi_adm_disc(struct sdxi_dev *sdxi, u16 index_start, u16 index_end,
+> +		  dma_addr_t addr, unsigned int timeout_ms, u32 *cst_flags)
+> +{
+> +	struct sdxi_desc desc = {};
+> +	int ret;
+> +
+> +	if (!sdxi)
+> +		return -ENODEV;
+> +
+> +	ret = sdxi_encode_disc(&desc, &(const struct sdxi_disc) {
+> +			.index_start = index_start,
+> +			.index_end = index_end,
+> +			.addr = addr,
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	return sdxi_adm_submit(sdxi->admin_cxt, &desc, 1, timeout_ms,
+> +			       cst_flags, false);
+> +}
+> +
+> +int sdxi_adm_submit_desc(struct sdxi_cxt *adm, const struct sdxi_desc *desc,
+> +			 unsigned int timeout_ms, u32 *cst_flags)
+> +{
+> +	if (!desc)
+> +		return -EINVAL;
+> +
+> +	return sdxi_adm_submit(adm, desc, 1, timeout_ms, cst_flags, false);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(sdxi_adm_submit_desc, "SDXI");
+> +
+> +int sdxi_adm_start_cxt(struct sdxi_cxt *cxt)
+> +{
+> +	return sdxi_adm_start_cxt_sync(cxt, SDXI_ADMIN_DEFAULT_TIMEOUT_MS,
+> +				       NULL, false);
+> +}
+> +
+> +int sdxi_adm_stop_cxt(struct sdxi_cxt *cxt)
+> +{
+> +	return sdxi_adm_stop_cxt_sync(cxt, SDXI_ADMIN_DEFAULT_TIMEOUT_MS,
+> +				      NULL, false);
+> +}
+> diff --git a/drivers/dma/sdxi/admin.h b/drivers/dma/sdxi/admin.h
+> new file mode 100644
+> index 000000000000..175f8c28c757
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/admin.h
+> @@ -0,0 +1,45 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * SDXI administrative command helpers.
+> + *
+> + * Copyright Advanced Micro Devices, Inc.
+> + */
+> +
+> +#ifndef DMA_SDXI_ADMIN_H
+> +#define DMA_SDXI_ADMIN_H
+> +
+> +#include <linux/dma-mapping.h>
+> +#include <linux/types.h>
+> +
+> +#include "context.h"
+> +
+> +static inline struct sdxi_cxt *to_admin_cxt(const struct sdxi_cxt *cxt)
+> +{
+> +	return cxt->sdxi->admin_cxt;
+> +}
+> +
+> +static inline bool sdxi_cxt_is_admin(const struct sdxi_cxt *cxt)
+> +{
+> +	return cxt == to_admin_cxt(cxt);
+> +}
+> +
+> +int sdxi_adm_update_cxt(struct sdxi_cxt *cxt);
+> +int sdxi_adm_start_cxt_sync(struct sdxi_cxt *cxt, unsigned int timeout_ms,
+> +			    u32 *cst_flags, bool interruptible);
+> +int sdxi_adm_stop_cxt_sync(struct sdxi_cxt *cxt, unsigned int timeout_ms,
+> +			   u32 *cst_flags, bool interruptible);
+> +int sdxi_adm_rkey_update_sync(struct sdxi_dev *sdxi, u16 rkey_start,
+> +			      u16 rkey_end, unsigned int timeout_ms,
+> +			      u32 *cst_flags);
+> +int sdxi_adm_akey_update_sync(struct sdxi_dev *sdxi, u16 cxt_start,
+> +			      u16 cxt_end, u16 akey_start, u16 akey_end,
+> +			      unsigned int timeout_ms, u32 *cst_flags);
+> +int sdxi_adm_disc(struct sdxi_dev *sdxi, u16 index_start, u16 index_end,
+> +		  dma_addr_t addr, unsigned int timeout_ms, u32 *cst_flags);
+> +int sdxi_adm_submit_desc(struct sdxi_cxt *adm, const struct sdxi_desc *desc,
+> +			 unsigned int timeout_ms, u32 *cst_flags);
+> +
+> +int sdxi_adm_start_cxt(struct sdxi_cxt *cxt);
+> +int sdxi_adm_stop_cxt(struct sdxi_cxt *cxt);
+> +
+> +#endif /* DMA_SDXI_ADMIN_H */
+> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
+> index d75668e89e61..a8d065b57bac 100644
+> --- a/drivers/dma/sdxi/context.c
+> +++ b/drivers/dma/sdxi/context.c
+> @@ -22,6 +22,7 @@
+>  #include <asm/barrier.h>
+>  #include <asm/rwonce.h>
+>
+> +#include "admin.h"
+>  #include "completion.h"
+>  #include "context.h"
+>  #include "descriptor.h"
+> @@ -106,78 +107,6 @@ static struct sdxi_cxt *sdxi_alloc_cxt(struct sdxi_dev *sdxi)
+>  	return_ptr(cxt);
 >  }
+>
+> -/* Claim completion storage before making a ring reservation irrevocable. */
+> -static int sdxi_cxt_reserve(struct sdxi_cxt *cxt, size_t nr,
+> -			    struct sdxi_ring_resv *resv,
+> -			    struct sdxi_completion *comp)
+> -{
+> -	int err;
+> -
+> -	err = sdxi_cst_pool_get_wait(cxt->cst_pool, comp);
+> -	if (err)
+> -		return err;
+> -
+> -	err = sdxi_ring_reserve(cxt->ring_state, nr, resv);
+> -	if (err)
+> -		sdxi_cst_pool_put(cxt->cst_pool, comp->cst_blk);
+> -
+> -	return err;
+> -}
+> -
+> -static int sdxi_cxt_poll_completion(struct sdxi_cxt *cxt,
+> -				    const struct sdxi_completion *comp)
+> -{
+> -	int err = sdxi_cst_blk_poll(comp->cst_blk);
+> -
+> -	/*
+> -	 * A timeout does not end hardware ownership. Keep these administrative
+> -	 * blocks claimed until context teardown, even if they complete later.
+> -	 * Repeated timeouts can exhaust the pool; allocation then times out too.
+> -	 */
+> -	if (err != -ETIMEDOUT)
+> -		sdxi_cst_pool_put(cxt->cst_pool, comp->cst_blk);
+> -	sdxi_ring_wake_up(cxt->ring_state);
+> -
+> -	return err;
+> -}
+> -
+> -/*
+> - * Signal the function that a client context's control structures have
+> - * been modified so it discards any privately cached copies of them.
+> - * DSC_SYNC.CXT is required before the operation can be considered
+> - * complete.
+> - */
+> -static int sdxi_cxt_update(const struct sdxi_cxt *cxt)
+> -{
+> -	struct sdxi_cxt *adm = to_admin_cxt(cxt);
+> -	struct sdxi_slot upd, sync;
+> -	struct sdxi_ring_resv resv;
+> -	struct sdxi_completion comp;
+> -	int err;
+> -
+> -	might_sleep();
+> -
+> -	err = sdxi_cxt_reserve(adm, 2, &resv, &comp);
+> -	if (err)
+> -		return err;
+> -
+> -	upd = sdxi_ring_resv_slot(&resv, 0);
+> -	sync = sdxi_ring_resv_slot(&resv, 1);
+> -
+> -	sdxi_encode_cxt_upd(sdxi_slot_desc(upd), &(const struct sdxi_cxt_upd) {
+> -			.level = SDXI_CXT_UPD_LVL_L1,
+> -			.range = sdxi_cxt_range_single(cxt->id),
+> -		});
+> -	sdxi_encode_sync(sdxi_slot_desc(sync), &(const struct sdxi_sync) {
+> -			.filter = SDXI_SYNC_FLT_CXT,
+> -			.range = sdxi_cxt_range_single(cxt->id),
+> -		});
+> -	sdxi_cxt_submit(adm, upd, NULL, 0);
+> -	sdxi_cxt_submit(adm, sync, &comp, SDXI_CXT_SUBMIT_KICK);
+> -
+> -	return sdxi_cxt_poll_completion(adm, &comp);
+> -}
+> -
+>  struct sdxi_cxt_ctl_cfg {
+>  	dma_addr_t ds_ring_ptr;
+>  	dma_addr_t cxt_sts_ptr;
+> @@ -417,67 +346,6 @@ int sdxi_admin_cxt_init(struct sdxi_dev *sdxi)
+>  	return devm_add_action_or_reset(sdxi->dev, free_admin_cxt, sdxi);
+>  }
+>
+> -int sdxi_start_cxt(struct sdxi_cxt *cxt)
+> -{
+> -	struct sdxi_cxt *adm = to_admin_cxt(cxt);
+> -	struct sdxi_ring_resv resv;
+> -	struct sdxi_completion comp;
+> -	struct sdxi_slot start;
+> -	int err;
+> -
+> -	might_sleep();
+> -
+> -	/* Administrative context activation is controlled by the function state. */
+> -	if (WARN_ON(adm == cxt))
+> -		return -EINVAL;
+> -
+> -	err = sdxi_cxt_reserve(adm, 1, &resv, &comp);
+> -	if (err)
+> -		return err;
+> -
+> -	start = sdxi_ring_resv_slot(&resv, 0);
+> -	sdxi_encode_cxt_start(sdxi_slot_desc(start), &(const struct sdxi_cxt_start) {
+> -			.range = sdxi_cxt_range_single(cxt->id),
+> -		});
+> -	sdxi_cxt_submit(adm, start, &comp, SDXI_CXT_SUBMIT_KICK);
+> -
+> -	return sdxi_cxt_poll_completion(adm, &comp);
+> -}
+> -
+> -void sdxi_stop_cxt(struct sdxi_cxt *cxt)
+> -{
+> -	struct sdxi_cxt *adm = to_admin_cxt(cxt);
+> -	struct sdxi_slot stop, sync;
+> -	struct sdxi_ring_resv resv;
+> -	struct sdxi_completion comp;
+> -	int err;
+> -
+> -	might_sleep();
+> -
+> -	/* Administrative context stopping is controlled by the function state. */
+> -	if (WARN_ON(adm == cxt))
+> -		return;
+> -
+> -	err = sdxi_cxt_reserve(adm, 2, &resv, &comp);
+> -	if (WARN_ON_ONCE(err))
+> -		return;
+> -
+> -	stop = sdxi_ring_resv_slot(&resv, 0);
+> -	sync = sdxi_ring_resv_slot(&resv, 1);
+> -
+> -	sdxi_encode_cxt_stop(sdxi_slot_desc(stop), &(const struct sdxi_cxt_stop) {
+> -			.range = sdxi_cxt_range_single(cxt->id),
+> -		});
+> -	sdxi_encode_sync(sdxi_slot_desc(sync), &(const struct sdxi_sync) {
+> -			.filter = SDXI_SYNC_FLT_STOP,
+> -			.range = sdxi_cxt_range_single(cxt->id),
+> -		});
+> -	sdxi_cxt_submit(adm, stop, NULL, 0);
+> -	sdxi_cxt_submit(adm, sync, &comp, SDXI_CXT_SUBMIT_KICK);
+> -
+> -	WARN_ON(sdxi_cxt_poll_completion(adm, &comp));
+> -}
+> -
+>  /*
+>   * Temporary owner for context id until it can be assigned to a
+>   * context object; enables scope-based cleanup.
+> @@ -637,7 +505,7 @@ int sdxi_cxt_exit(struct sdxi_cxt *cxt)
+>  	invalidate_cxt_ctl(cxt->cxt_ctl);
+>  	mutex_unlock(&sdxi->cxt_lock);
+>
+> -	err = sdxi_cxt_update(cxt);
+> +	err = sdxi_adm_update_cxt(cxt);
+>  	if (err) {
+>  		dev_err(sdxi->dev,
+>  			"context %u release failed (%d), retaining resources until function shutdown\n",
+> diff --git a/drivers/dma/sdxi/context.h b/drivers/dma/sdxi/context.h
+> index acf41709c4de..196207cbca94 100644
+> --- a/drivers/dma/sdxi/context.h
+> +++ b/drivers/dma/sdxi/context.h
+> @@ -60,9 +60,6 @@ struct sdxi_cxt *sdxi_cxt_new(struct sdxi_dev *sdxi);
+>  int sdxi_cxt_exit(struct sdxi_cxt *cxt);
+>  void sdxi_client_cxts_exit(struct sdxi_dev *sdxi);
+>
+> -int sdxi_start_cxt(struct sdxi_cxt *cxt);
+> -void sdxi_stop_cxt(struct sdxi_cxt *cxt);
+> -
+>  enum sdxi_submit_flags {
+>  	SDXI_CXT_SUBMIT_KICK  = BIT(0),
+>  	SDXI_CXT_SUBMIT_FENCE = BIT(1),
+> @@ -73,16 +70,6 @@ void sdxi_cxt_attach_cst(struct sdxi_slot slot,
+>  void sdxi_cxt_submit(struct sdxi_cxt *cxt, struct sdxi_slot slot,
+>  		     const struct sdxi_completion *comp, enum sdxi_submit_flags flags);
+>
+> -static inline struct sdxi_cxt *to_admin_cxt(const struct sdxi_cxt *cxt)
+> -{
+> -	return cxt->sdxi->admin_cxt;
+> -}
+> -
+> -static inline bool sdxi_cxt_is_admin(const struct sdxi_cxt *cxt)
+> -{
+> -	return cxt == to_admin_cxt(cxt);
+> -}
+> -
+>  static inline void sdxi_cxt_kick(struct sdxi_cxt *cxt)
+>  {
+>  	/*
 > diff --git a/drivers/dma/sdxi/device.c b/drivers/dma/sdxi/device.c
-> index e3fa39ee9988..c5b5b39a7fe5 100644
+> index c5b5b39a7fe5..9b6a89e469ad 100644
 > --- a/drivers/dma/sdxi/device.c
 > +++ b/drivers/dma/sdxi/device.c
-> @@ -321,8 +321,7 @@ static int sdxi_fn_prepare(struct sdxi_dev *sdxi)
->   */
->  static int sdxi_fn_activate(struct sdxi_dev *sdxi)
+> @@ -245,6 +245,38 @@ static int sdxi_dev_start(struct sdxi_dev *sdxi)
+>  	return 0;
+>  }
+>
+> +void sdxi_dev_force_quiesce(struct sdxi_dev *sdxi)
+> +{
+> +	enum sdxi_fn_gsv status = sdxi_dev_gsv(sdxi);
+> +	int ret;
+> +
+> +	if (status == SDXI_GSV_STOP)
+> +		return;
+> +
+> +	if (status != SDXI_GSV_ERROR) {
+> +		sdxi_write_fn_gsr(sdxi, SDXI_GSRV_STOP_HD);
+> +		ret = sdxi_dev_gsv_poll(sdxi, status,
+> +					status == SDXI_GSV_STOP ||
+> +					status == SDXI_GSV_ERROR);
+> +		if (!ret && status == SDXI_GSV_STOP)
+> +			return;
+> +	} else {
+> +		ret = 0;
+> +	}
+> +
+> +	if (!ret && status == SDXI_GSV_ERROR) {
+> +		sdxi_write_fn_gsr(sdxi, SDXI_GSRV_RESET);
+> +		ret = sdxi_dev_gsv_poll(sdxi, status,
+> +					status == SDXI_GSV_STOP);
+> +		if (!ret)
+> +			return;
+> +	}
+> +
+> +	dev_err(sdxi->dev, "failed to quiesce function; disabling bus DMA\n");
+> +	if (sdxi->bus_ops->force_quiesce)
+> +		sdxi->bus_ops->force_quiesce(sdxi);
+> +}
+> +
+>  /* Stop the function and discard inherited MMIO configuration. */
+>  static int sdxi_fn_prepare(struct sdxi_dev *sdxi)
 >  {
-> -	u64 version, cap0, cap1, ctl2, cxt_l2, lv01_ptr;
-> -	struct sdxi_cxt_L2_ent *L2_ent;
-> +	u64 version, cap0, cap1, ctl2, cxt_l2;
->  	int err;
->
->  	version = sdxi_read64(sdxi, SDXI_MMIO_VERSION);
-> @@ -344,12 +343,7 @@ static int sdxi_fn_activate(struct sdxi_dev *sdxi)
->  	dma_set_max_seg_size(sdxi->dev,
->  			     min((u64)SZ_2M << sdxi->max_buffer, U32_MAX));
->
-> -	/*
-> -	 * Constrain the number of client contexts supported by the
-> -	 * driver to what fits in a single L1 table.
-> -	 */
-> -	sdxi->max_cxtid = min(SDXI_L1_TABLE_ENTRIES - 1,
-> -			      FIELD_GET(SDXI_MMIO_CAP1_MAX_CXT, cap1));
-> +	sdxi->max_cxtid = FIELD_GET(SDXI_MMIO_CAP1_MAX_CXT, cap1);
->
->  	/* Apply our configuration. */
->  	ctl2 = FIELD_PREP(SDXI_MMIO_CTL2_MAX_CXT, sdxi->max_cxtid);
-> @@ -367,26 +361,11 @@ static int sdxi_fn_activate(struct sdxi_dev *sdxi)
->  					     &sdxi->L2_dma, GFP_KERNEL);
->  	if (!sdxi->L2_table)
->  		return -ENOMEM;
-> +	memset(sdxi->L2_table, 0, sizeof(*sdxi->L2_table));
->
->  	cxt_l2 = FIELD_PREP(SDXI_MMIO_CXT_L2_PTR, sdxi->L2_dma >> ilog2(SZ_4K));
->  	sdxi_write64(sdxi, SDXI_MMIO_CXT_L2, cxt_l2);
->
-> -	/* SDXI 1.0 4.1.8.3 Context Level 1 Table Setup */
-> -	sdxi->L1_table = dmam_alloc_coherent(sdxi->dev,
-> -					     sizeof(*sdxi->L1_table),
-> -					     &sdxi->L1_dma, GFP_KERNEL);
-> -	if (!sdxi->L1_table)
-> -		return -ENOMEM;
-> -	/*
-> -	 * SDXI 1.0 4.1.8.3.c: Initialize the Context level 2 table to
-> -	 * point to the Context Level 1 [table].
-> -	 */
-> -	L2_ent = &sdxi->L2_table->entry[0];
-> -	lv01_ptr = FIELD_PREP(SDXI_CXT_L2_ENT_VL, 1) |
-> -		   FIELD_PREP(SDXI_CXT_L2_ENT_LV01_PTR,
-> -			      sdxi->L1_dma >> ilog2(SZ_4K));
-> -	L2_ent->lv01_ptr = cpu_to_le64(lv01_ptr);
-> -
->  	/*
->  	 * SDXI 1.0 4.1.8.4 Administrative Context
->  	 *
-> @@ -445,6 +424,7 @@ int sdxi_register(struct device *dev, const struct sdxi_bus_ops *ops)
->  	sdxi->bus_ops = ops;
+> @@ -425,6 +457,7 @@ int sdxi_register(struct device *dev, const struct sdxi_bus_ops *ops)
 >  	ida_init(&sdxi->vectors);
 >  	xa_init_flags(&sdxi->client_cxts, XA_FLAGS_ALLOC1);
-> +	mutex_init(&sdxi->cxt_lock);
-
-devm_mutex_init()
-
+>  	mutex_init(&sdxi->cxt_lock);
+> +	mutex_init(&sdxi->admin_lock);
 >  	dev_set_drvdata(dev, sdxi);
 >
 >  	err = sdxi->bus_ops->init(sdxi);
+> diff --git a/drivers/dma/sdxi/dma.c b/drivers/dma/sdxi/dma.c
+> index 512855c83da2..a4b254a3080d 100644
+> --- a/drivers/dma/sdxi/dma.c
+> +++ b/drivers/dma/sdxi/dma.c
+> @@ -20,6 +20,7 @@
+>
+>  #include "../dmaengine.h"
+>  #include "../virt-dma.h"
+> +#include "admin.h"
+>  #include "completion.h"
+>  #include "context.h"
+>  #include "descriptor.h"
+> @@ -416,9 +417,12 @@ static int sdxi_dma_alloc_chan_resources(struct dma_chan *dma_chan)
+>  	if (err)
+>  		goto free_akey;
+>
+> -	err = sdxi_start_cxt(sdchan->cxt);
+> -	if (err)
+> +	err = sdxi_adm_start_cxt(sdchan->cxt);
+> +	if (err) {
+> +		sdxi->admin_dead = true;
+> +		sdxi_dev_force_quiesce(sdxi);
+>  		goto free_irq;
+> +	}
+>
+>  	return 0;
+>  free_irq:
+> @@ -428,25 +432,31 @@ static int sdxi_dma_alloc_chan_resources(struct dma_chan *dma_chan)
+>  free_vector:
+>  	sdxi_free_vector(sdxi, vector);
+>  exit_cxt:
+> -	sdxi_cxt_exit(sdchan->cxt);
+> +	WARN_ON(sdxi_cxt_exit(sdchan->cxt));
+>  	return err;
+>  }
+>
+>  static void sdxi_dma_free_chan_resources(struct dma_chan *dma_chan)
+>  {
+>  	struct sdxi_dma_chan *sdchan = to_sdxi_dma_chan(dma_chan);
+> +	struct sdxi_dev *sdxi = sdchan->cxt->sdxi;
+>  	LIST_HEAD(head);
+> +	int err;
+>
+> -	sdxi_stop_cxt(sdchan->cxt);
+> +	err = sdxi_adm_stop_cxt(sdchan->cxt);
+> +	if (WARN_ON(err)) {
+> +		sdxi->admin_dead = true;
+> +		sdxi_dev_force_quiesce(sdxi);
+> +	}
+>  	free_irq(sdchan->irq, sdchan);
+> -	sdxi_free_vector(sdchan->cxt->sdxi, sdchan->vector);
+> +	sdxi_free_vector(sdxi, sdchan->vector);
+>  	sdxi_free_akey(sdchan->cxt, sdchan->akey);
+>  	/* virt-dma does not know about the driver's pending list. */
+>  	scoped_guard(spinlock_irqsave, &sdchan->vchan.lock)
+>  		list_splice_tail_init(&sdchan->pending, &head);
+>  	vchan_dma_desc_free_list(&sdchan->vchan, &head);
+>  	vchan_free_chan_resources(to_virt_chan(dma_chan));
+> -	sdxi_cxt_exit(sdchan->cxt);
+> +	WARN_ON(sdxi_cxt_exit(sdchan->cxt));
+>  }
+>
+>  int sdxi_dma_register(struct sdxi_dev *sdxi)
+> diff --git a/drivers/dma/sdxi/pci.c b/drivers/dma/sdxi/pci.c
+> index ef978ca22db1..f9f75ff5e179 100644
+> --- a/drivers/dma/sdxi/pci.c
+> +++ b/drivers/dma/sdxi/pci.c
+> @@ -113,10 +113,26 @@ static int sdxi_pci_get_irq(struct sdxi_dev *sdxi, unsigned int nr)
+>  	return pci_irq_vector(sdxi_to_pci_dev(sdxi), nr);
+>  }
+>
+> +static void sdxi_pci_force_quiesce(struct sdxi_dev *sdxi)
+> +{
+> +	struct pci_dev *pdev = sdxi_to_pci_dev(sdxi);
+> +	int ret;
+> +
+> +	pci_clear_master(pdev);
+> +	ret = pci_try_reset_function(pdev);
+> +	if (!ret)
+> +		return;
+> +
+> +	dev_err(&pdev->dev, "function reset failed: %d\n", ret);
+> +	if (!pci_wait_for_pending_transaction(pdev))
+> +		dev_err(&pdev->dev, "pending PCI transactions did not drain\n");
+> +}
+> +
+>  static const struct sdxi_bus_ops sdxi_pci_ops = {
+>  	.init = sdxi_pci_init,
+>  	.reset = sdxi_pci_reset,
+>  	.get_irq = sdxi_pci_get_irq,
+> +	.force_quiesce = sdxi_pci_force_quiesce,
+>  };
+>
+>  static int sdxi_pci_probe(struct pci_dev *pdev,
 > diff --git a/drivers/dma/sdxi/sdxi.h b/drivers/dma/sdxi/sdxi.h
-> index 0bc08fc6ae75..6d2b9ba88182 100644
+> index 6d2b9ba88182..7b3cad785442 100644
 > --- a/drivers/dma/sdxi/sdxi.h
 > +++ b/drivers/dma/sdxi/sdxi.h
-> @@ -13,13 +13,16 @@
->  #include <linux/dev_printk.h>
->  #include <linux/idr.h>
->  #include <linux/io.h>
-> +#include <linux/mutex.h>
->  #include <linux/types.h>
->  #include <linux/xarray.h>
+> @@ -63,6 +63,11 @@ struct sdxi_bus_ops {
+>  	 * @get_irq: Map device interrupt index to Linux IRQ number.
+>  	 */
+>  	int (*get_irq)(struct sdxi_dev *sdxi, unsigned int index);
+> +	/**
+> +	 * @force_quiesce: Permanently prevent further bus-mastering DMA after
+> +	 *                  device recovery fails.
+> +	 */
+> +	void (*force_quiesce)(struct sdxi_dev *sdxi);
+>  };
 >
-> +#include "hw.h"
->  #include "mmio.h"
->  #include "version.h"
+>  struct sdxi_dev {
+> @@ -91,6 +96,8 @@ struct sdxi_dev {
+>  	struct ida vectors;
 >
-> -#define ID_TO_L1_INDEX(id)	((id) & 0x7F)
-> +#define ID_TO_L2_INDEX(id)	(((id) >> 7) & 0x1ff)
-> +#define ID_TO_L1_INDEX(id)	((id) & 0x7f)
-
-FIELD_GET()
-
-Frank
+>  	struct sdxi_cxt *admin_cxt;
+> +	struct mutex admin_lock;		/* admin submission serialization */
+> +	bool admin_dead;
+>  	struct xarray client_cxts; /* context id -> (struct sdxi_cxt *) */
 >
->  #define DESC_RING_BASE_PTR_SHIFT	6
->  #define CXT_STATUS_PTR_SHIFT		4
-> @@ -77,8 +80,10 @@ struct sdxi_dev {
+>  	bool has_mailbox;
+> @@ -138,6 +145,7 @@ static inline int sdxi_vector_to_irq(struct sdxi_dev *sdxi, unsigned int nr)
 >
->  	struct sdxi_cxt_L2_table *L2_table;
->  	dma_addr_t L2_dma;
-> -	struct sdxi_cxt_L1_table *L1_table;
-> -	dma_addr_t L1_dma;
-> +	struct sdxi_cxt_L1_table *L1_tables[SDXI_L2_TABLE_ENTRIES];
-> +	dma_addr_t L1_dma[SDXI_L2_TABLE_ENTRIES];
-> +	u16 L1_users[SDXI_L2_TABLE_ENTRIES];
-> +	struct mutex cxt_lock;		/* context table serialization */
+>  int sdxi_register(struct device *dev, const struct sdxi_bus_ops *ops);
+>  void sdxi_unregister(struct device *dev);
+> +void sdxi_dev_force_quiesce(struct sdxi_dev *sdxi);
 >
->  	struct dma_pool *cxt_ctl_pool;
->
+>  static inline u64 sdxi_read64(const struct sdxi_dev *sdxi, enum sdxi_reg reg)
+>  {
 > --
 > 2.56.1
 >
