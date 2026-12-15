@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373872;
-	b=ghC2G+GNB0K8B7zgFecHa6DPk3+kzVYWrtCVzCme4LMTJp6NCmp/taIujijB4RDCnvcw
-	 2CYiItoug5oJxApKYGeToHzeQhRZjizitasjWryiMFHJtwoMIegaxzlC44Hp03m9p8qwv
-	 XRca56CrgkwflULpNq/ToSIb52YT7Gg2DbymmcKrmpDYs3aWIL6JNaDLxnHogmuJzoDtC
-	 v/2oRhAMZkABYb9E6AEgbHkzX/bPSoyv3nBPjG7kwXAru3/1soDD0DbAVlyClK6KEk5Op
-	 4vuOrJqY0s5hx8u/0cKBtBZPpcXhrvPuuBXiCLaF/V4uVWx2NwELWbXrAYjSNl36F2Q==
+	t=1797374145;
+	b=4iF6cl4QR3RbbzfYXaLwn7b59aqrFgcS8HlIL2K0hKCEc4JrqE+jKoeE9c7deSS3BJJv
+	 Gh88wHg/rlEQQSYjofCegAJ0RDY0vNONwRp5w/A6gXpUNgPU0POU1werwDmJ/hUTp8l75
+	 gPIC1iyjm4iLkw3sHKFWxyXanKDD3uD9yROicJPJPAgAqVqI6Po1jdttc7v2/pRXkpv0G
+	 ggGv5xLX6oZNGp7GQw+rjCFuk2v/t5b6snaWl3nP9xG8fHwOw6OrHMr7KY1BAUUiveFmH
+	 Itx8VtO17jrxXCmK4hcZv44xnFmw2MCRr7Uu1q4KQeqMKTdwgP4wJkPKeZnx3X6LlOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374145;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y/i+K/9K978GCZROOkcZBVTFl1BbzbCcD9bmxRAWiIU=;
-	b=jg/vzIYHdUUtZNE4jNahrCq4S7Wy8IRD2rbYimM0HUikTcYzbnO6nZnbdfVWs80r8NSQ
-	 ND5Iin4vxBnNP+3zoJZMz02xj/kSohI/ZPVTXlEUS3rxLxncBwnh1s4DSHPhIYd70+Cjg
-	 oegQ7WgEhGUx0thExpDc7Lmw8xG+c42STrFIfde3pr2xMAfdbueqOXLtiFYuRH5XJZYuh
-	 3GC6iCsV7x6499XXxhsDhmeAJhb16K2LCmAyk59qnN+q0mGUqpWZHMdjs8jOFzmZFscpI
-	 8gRg/gg6N8nhWfqfIpKvXW9afxe/4gx+h9PaHupMFZbqUlULCdQvi6GhhGhZQSozkFQ==
+	bh=2xK6HAQqY15zHOq8XyS5+T4I7qtfo7fqV5dVjosD8+U=;
+	b=J0m7fw+uQrdLoeClDNEZuk14qEddm3adWAQ8NUYovhERY/YxMRSz+/Gt7wDQlKlrjRa/
+	 5HustNkK0xYR2rhbvKm6wxMjunO6fdKEf6gbIEGXHjQikaV/qQPYKGEJFhLTaoEvu5s0L
+	 eoWqnpBLrdUO65PzN+MEdCLCqeo21lWPqKWOt0o2XNzb9cjg6ZM68+p+rCD9oJCcPRz4L
+	 zTmhI6BIfm45T/EoUFO+nfDysOPCe6zmVzIhJwy62i3hAJ1K4Rnl4ig9Y+rW7pIhLstr2
+	 2UMfgy3Wu3vUM2TUrlD/KrQttkWw+6XDmG19tBbPsmWBuwPUnrIQ7vuTQg40TSE/fpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV+RsM5K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53gHDVS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14880606A31D;
-	Tue, 15 Dec 2026 22:31:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EE4606A31D;
+	Tue, 15 Dec 2026 22:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV+RsM5K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1E731F00936;
-	Tue, 15 Dec 2026 22:31:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53gHDVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7431F00936;
+	Tue, 15 Dec 2026 22:35:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373871;
-	bh=y/i+K/9K978GCZROOkcZBVTFl1BbzbCcD9bmxRAWiIU=;
+	s=k20260515; t=1797374145;
+	bh=2xK6HAQqY15zHOq8XyS5+T4I7qtfo7fqV5dVjosD8+U=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=lV+RsM5Ks7KEcruY5qEU6Fhsww61FW2k6lOWsIwz/6L1BIBy5PhPpfMlhnFp4wMNP
-	 pEPAhx/F9y219sSBRC5ZxS8X96Cs+wjOdac9G4Gh7iWyUnPoFQYpu2RLT6RIJ7WK9U
-	 h70iI+q/xVLbObfcc0XCrG3N3iMpdNUvkVFT0MFAdZglac1nwvUJI0u9lf6u5xh+fw
-	 mb3p5OV4z2ySaEbjdgfZzxp4mmZ3ngV8bukiK9DR6ghXbzPdGIvFP3Ir8CrYt06/LS
-	 TRKCD0gCXh5Sa5ocbh4CZ9msU7SZIqT5oYPM6oVdxqg6n3eagHclFml0NWVOpJ+LIo
-	 pmlvhShLZuUsQ==
-Date: Tue, 15 Dec 2026 16:31:10 -0600
+	b=S53gHDVSBTx3pir+t5/Q1LkFgTwkaYW/c1w4SP8Ff6AwP5VkKy5GdisA+JdfvUzaA
+	 CU/Rql6z8ojHoT7kmmh859oh9Tfpscs0wU6mXDKE5xaGFOEkVk5j7jm76+o7k4lSRR
+	 qpwVqRI/00T4xKJhaEUmqAlpT8NV0A19g7OcRzB8vLPl5uc5XzAhzy5SZ1WqorZ/Q2
+	 Cd/uxBX5kSpnK/ZsBqufYSEOenYYYahYvUSDtiExcATGhZfpz2AHYHk7j7VCuVgl1w
+	 ACuOL0IMK8bGa1QeUWMXlzjPD5JZEwPtar+Ne/LVmgP2kU7ygnIcamBqWtspdT6Nhd
+	 3M+7WHyLpajJw==
+Date: Tue, 15 Dec 2026 16:35:43 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Kartik Panesar <kartikpanesar@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Logan Odell <loganodell@google.com>, linux-pci@vger.kernel.org,
+To: Yifan Zhang <yifan1.zhang@amd.com>
+Cc: bhelgaas@google.com, Alexander.Deucher@amd.com,
+	amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] PCI: Fix unused variable warning in pci_class() with
- CONFIG_PCI_IOV=n
-Message-ID: <20261215223110.GA2617130@bhelgaas>
+Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Message-ID: <20261215223543.GA2618647@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,46 +59,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215135626.83592-1-kartikpanesar@gmail.com>
+In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
 
-On Tue, Dec 15, 2026 at 07:26:26PM +0530, Kartik Panesar wrote:
-> Commit <ae43799529c4> ("PCI/IOV: Read VF config values that need not
-> match PF") added a 'rev' variable in function scope in pci_class(), but
-> it is only used inside the CONFIG_PCI_IOV block. Witch CONFIG_PCI_IOV
-> disabled, this triggers -Wunused-variable, which fails the build when
-> CONFIG_WERROR=y.
+On Mon, Dec 07, 2026 at 04:28:44PM +0800, Yifan Zhang wrote:
+> The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
+> fast enough when the link above the switch upstream port [1002:1478]
+> exits L1.  The link enters L1 whenever that port is in D3hot and exits
+> it for any traffic, so putting the port into D3hot can hang the system.
 > 
-> Move the decleration into the block that uses it.
+> Do not put the port into D3 at runtime.  It can still runtime suspend:
+> the PCI core then saves its config space and sets up wakeup as usual,
+> but leaves it in D0. System suspend is not affected due to different
+> power sequence and still uses D3.
 > 
-> Fixes: ae43799529c4 ("PCI/IOV: Read VF config values that need not match PF")
-> Signed-off-by: Kartik Panesar <kartikpanesar@gmail.com>
+> Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+> Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 
-I'm confused.  Doesn't ae43799529c4 already include the change you
-propose?
-
-https://git.kernel.org/linus/ae43799529c4
+Applied to pci/pm for v7.5, thanks!
 
 > ---
->  drivers/pci/probe.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 57 insertions(+)
 > 
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 833ce364f880..ee35d83bba6f 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -1899,10 +1899,11 @@ int pci_cfg_space_size(struct pci_dev *dev)
->  static u32 pci_class(struct pci_dev *dev)
->  {
->  	u32 class;
-> -	u8 rev;
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index b09f27f7846f..b83f8c077544 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, quirk_ryzen_xhci_d3hot);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, quirk_ryzen_xhci_d3hot);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, quirk_ryzen_xhci_d3hot);
 >  
->  #ifdef CONFIG_PCI_IOV
->  	if (dev->is_virtfn) {
-> +		u8 rev;
+> +/*
+> + * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast
+> + * enough when the link above the switch upstream port [1002:1478] exits L1.
+> + * The link enters L1 whenever that port is in D3hot and exits it for any
+> + * traffic, so putting the port into D3hot can hang the system.
+> + *
+> + * Do not put the port into D3 at runtime.  It can still runtime suspend: the
+> + * PCI core then saves its config space and sets up wakeup as usual, but
+> + * leaves it in D0.  System suspend is not affected and still uses D3.
+> + *
+> + * The switch has the same device ID on all Navi cards, so the affected ones
+> + * are identified by the major and minor revision of the port, which are the
+> + * upper and lower nibble of the PCI Revision ID.
+> + */
+> +#define AMD_NAVI_SWUS_REV_MAJOR		GENMASK(7, 4)
+> +#define AMD_NAVI_SWUS_REV_MINOR		GENMASK(3, 0)
 > +
->  		if (pci_read_config_byte(dev, PCI_REVISION_ID, &rev))
->  			rev = 0;
->  		return (dev->physfn->class << 8) | rev;
+> +static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev)
+> +{
+> +	u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
+> +	u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
+> +
+> +	/* gfx v12 sw.us revision id 2.4 - 2.5 */
+> +	return major == 2 && minor >= 4 && minor <= 5;
+> +}
+> +
+> +/* Only log that the quirk applies, the suspend fixup below handles the flag */
+> +static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
+> +{
+> +	if (!quirk_amd_gfx12_swus_match(pdev))
+> +		return;
+> +
+> +	pci_info(pdev,
+> +		 "Switch upstream port (rev %lu.%lu), disabling runtime D3\n",
+> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
+> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
+> +}
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_no_d3);
+> +
+> +/*
+> + * pci_fixup_suspend runs before the PCI core selects the power state, for
+> + * runtime suspend as well as for system suspend.  Keep the port out of D3
+> + * only for the former.
+> + */
+> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
+> +{
+> +	if (!quirk_amd_gfx12_swus_match(pdev))
+> +		return;
+> +
+> +	if (pm_suspend_in_progress())
+> +		pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
+> +	else
+> +		pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
+> +}
+> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
+> +			  quirk_amd_gfx12_swus_suspend);
+> +
+>  #ifdef CONFIG_X86_IO_APIC
+>  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+>  {
 > -- 
-> 2.56.1
+> 2.53.0
 > 
