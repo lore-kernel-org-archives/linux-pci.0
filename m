@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335359;
-	b=j/gAqRJijyyoaUxdfwwYXl2FpFDykwe99BXCqWDeYVas/371y6pduhxVZUem22XqbVj/
-	 AMugN1X32JaeQ4fMLZtK/hS/vqdQjP4adR3zkFT80Rt8GfL6M0f3gwdLUDvkYUgP6wwVJ
-	 qdnazuEee/FlehvbksZtSSexbeNyXHHIIUF0EC3OKbObc2lon0DYjV4k/grQB8BV9UP7d
-	 +SjnNSP89gmFZCLgOneQxEH4mHuxIx5OMeX+H/fPb3m0wQ5hf6v2nQ9Oc0jzDz8u/RtEG
-	 VEDJHzymWtF8lWbZZR5LRuUAHwlxMkjKAFyUCe3jxjlsDwD18zmDaTLrKjWfs2gar2A==
+	t=1797335386;
+	b=jqUrSduDdhHVPAZXHwfYjnVM3YtA1Lz3w7sHKAVWZ7IL322nTjDY77auONQnIyAS4VFB
+	 UP394KK0EnqFz1UU3+6Md50hJl2c0fbHeLOv3qH2oCeQSd25IMlF/cm6dW05irvEIkQIT
+	 jyozKPrght0pQ09lHSn1bJ/P/9CsDFbrNCuV3K9llcWZTS86a4noBz2XiyKnWBNqJ5b+f
+	 +dPqfkBAV9HmJ7xDNQVLv7wby7U6nI913BmrP1sfE3SidHYDDgfcBWEfT5YMq/meogyP6
+	 U6Ds2dCx5sPcJRsLrAHFKeo+6gvJ2/ONgn+2tl0kvmCAHtz1jGGRgHFN499dWM97sWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335386;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mFZ9e+qEf6OhI197R7hbkxRMOYWT5HgRu1aQ4J2V9bY=;
-	b=w3qHJIaxrNkzlKiwq8GYEa73IShN0MTi1O5VoYvaIyWG/JLVXSDYi0tN/FuEPAnxLE8G
-	 dBD/fqsqo68XzjJNwXGeQfwtSKlGRYRedLKa57x0EquitFRrHiNW+p8HY6OJX6y/jSZ5s
-	 U2na6KcSOpYisQeSRtMxiGEFf/PYnBcYYmLwJvO097Nin0Tzm4+Kw9dwKvc9hEa20LjWp
-	 P3f20yyZj2mJJ7YJ4iaFI/CmaD7mwd4AS3lgwwtCaCIk8Ju7KAaIAPW8EjBDBjGfcl6AU
-	 rXcb3E9WBCoEeNXZhL8ZT8NhZh/+7n0f5jBx0r9X1rjU5vtcufOAAyJfY8xeljw3evw==
+	bh=GoEUrBOSTV/V9Hf+WFjoUargoe9lbuZo40mgJGUfdYw=;
+	b=LnEAxUF81HxLQJOTAig9kOW/Y3+o8tquAEgEMvamgQi1btsOcpIdyUqkJvObGRfXcgSS
+	 GqJFQi38MEHSWadUUJ/xLqfCmPks5rrFVryBICRfsrCjHp/j54x3W/zqj1y+34bHPyTkj
+	 3nhoyqG9ogJSwE1kF9Kwlmj0fBoX/hkFWZ5uZboiupmvZiQRrq+TzEfvkOlY9emt6UwIR
+	 5TfNrBexu51uFUlNAWVxDzk7sYYsUvyqa7GDDcIdPqaMm6wW0fbfJH6xIuktB5S3UcBxD
+	 irHd09R6qWwAOXdbRHbVPnSFsx7th8BNd7SkQ6Pr60osGyg5L/qMKioqwgtMYxwNDgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVQQqjjC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNkQWb6f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE3E606A31D;
-	Tue, 15 Dec 2026 11:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF7A606A322;
+	Tue, 15 Dec 2026 11:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVQQqjjC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00A01F01569;
-	Tue, 15 Dec 2026 11:49:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNkQWb6f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AFCF1F01805;
+	Tue, 15 Dec 2026 11:49:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335358;
-	bh=mFZ9e+qEf6OhI197R7hbkxRMOYWT5HgRu1aQ4J2V9bY=;
+	s=k20260515; t=1797335386;
+	bh=GoEUrBOSTV/V9Hf+WFjoUargoe9lbuZo40mgJGUfdYw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=IVQQqjjC6LpxP5ZhuctbvwJJbLc8MRMf3in4pvBlpNWxlfRTRkUvfaAOAGcQKwmPD
-	 M74RqD3aybpIR1PThBqHsJY8qkjPD+/F/2dXFrMJShHmJqOF3mLhsgLb0jc5xIPl03
-	 1pg1nSadh84I/OnHMj95E5Zn3ct9XnyPK6TUg8eSNjb2lhvRCVLRHYMbSuyhgsZI+f
-	 0zBh5XrT4rueSTkZEK0SnfN8+mup1KSrcApYF+XzStw3xQbxMb5b7G656HOUT8B+W8
-	 rK1HFgZD5H1wrUc2tUivDz2d5eU/e4Fqww7O6JNqCIcg8REWF2fFHCw5cFmt96MHL2
-	 lpdrpw6L+7brg==
+	b=QNkQWb6fc3tVz65dlLcNK/pLLamJzbKlD4xtIGQRj7tvtqEic1VsmL7Qlq75bmiEe
+	 7lKqkiu16VsvR/0Hpyf+IF8Q3ILPi6QGhAfRtiuG80oVswgmPLY+1EZ2gfNPwfs8UJ
+	 Mafz6EZVYbJ359jnaf7q2RIOrkWhpo4cUyH0GYiXU98+pZfe5zme71epRtlaTsTam6
+	 MQ6SgJCtvOiJdjEn7t9FWztqI6sOOyQ3a2ELb1HBSVbJ1c4EwYbXtaRWGbzUBqQTB2
+	 t/fQORnISPmQiy9FJJxWfGnC/uASO8uqGtiXzkI4hCy0a/7+78hN3S6UDLCULQMHnu
+	 kMWgUr8FqEuSA==
 From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Tue, 15 Dec 2026 12:22:07 +0100
-Subject: [PATCH v24 3/5] rust: implement `ForeignOwnable` for `Owned`
+Date: Tue, 15 Dec 2026 12:22:09 +0100
+Subject: [PATCH v24 5/5] rust: add `OwnableIntoShared` and
+ `OwnableTryFromShared`
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-unique-ref-v24-3-ceae387e3f20@kernel.org>
+Message-Id: <20261215-unique-ref-v24-5-ceae387e3f20@kernel.org>
 References: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
 In-Reply-To: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
 To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
@@ -103,106 +104,304 @@ Cc: Philipp Stanner <phasta@kernel.org>,
  linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
  linux-serial@vger.kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3419; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=570AaIkv0xLltdI1eM8w+L74wpkKUZ7NRdM2j5kbvKA=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrISLsWStd/smIld6M7TCMVbNkAagdLK8ma62PC
- i2ynaF7tY2JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayEi7AAKCRD6UCkIqsW9
- 0B0gEAC5rjolI4QVeG5jCXAXRScCrktzG0SgTiFUUj6GiG1Riz52MPfxA2qB8Ng1X2VfUPqTb2R
- ddegIU01dFmHBw+g5lnZq0FsKjIex2TBpvETpLWIeMwvTdptlERZLNr67nGQYDSVqTczy0IgfiE
- LUt3PFTYsz0dkH8Q5QTwAR3mQ+nMXecWwwIY0l2GX6pRZOsagVx63I271pMEg4vH7NFraSOzg75
- CKsgMU9c0bxv8/ii0sIy9IR11ilRDJFgHYAGWq84ndHfj/gLkWmhtxQk+3HajqQEt1FQjour3cO
- MDO+pHM2evuOqbou+QxfNph8d3Mq/xGRvq7eTdp/sio+uL7IsbDuJK7fALKWFnwnoxxb+LOxKIf
- bIDTFafhGk9x4YT5NQgknzK1mDlwKh3Huecf+36iSFWRZVKDtkB5wuUKiSRKVTEb06alj3c3fpm
- E8V1xvwx4NlnUzR1k7Uvsd0x1lHmKvGL05VfQxamLAMnbFJsK2RhZnQGECBCl5oaGyOAYGpYj27
- fbQcds4cCQ/j1+5LyhDlPg/FGJuvIOIEcSSdjLymHaDyhEmt0C3+vvoY5jID8d5eCjuOnpsKFgM
- nPkDQkH6XiZLHSP0po3w2GRy0CFkqHPVximuN9XVFOz5N/1ZGOG3OnNsRkTEP2sJfAzygzmzuGp
- Rdx/YRrQRNwA2YA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12176;
+ i=a.hindborg@kernel.org; h=from:subject:message-id;
+ bh=X/gasBYe5iQIfTZb6mZaJkz7ABmdE2heSP8xllY5zAs=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrISLug4CjiSoRon3AvRZdeA7AG5wxHM1IG15X6
+ 4eMSy7LOYSJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayEi7gAKCRD6UCkIqsW9
+ 0FNFD/sG8+VnCciuTcCuWklBfrEaw2d58GWPgU9m7jiFncdK6Qvh4RHxpI6IM4SZ64HgeL9SbZO
+ YB+s4E65WIIy8QAs8fIWser/06eEiMxnk98NSP2RyFjvfk+Ft0Hcam9IaR0g9yjc0ra+VNSs5LS
+ 2pbq9w0HLjvXLE1QrLeq0XTOtWeP9yYKTmGhof1bZVRt33IngBJGoMLF54lY2EUrWOn7XeM/QMJ
+ gFSSFedGSZuHh9X0IGta5GaqStgve4dtKCpGPL9ctaqJYnoNZWX/lGuPSoJgXloT8vsXPRIvqJH
+ EhPUgYdI+Y6/tDR2YbtgKjyssFEbb02ObqjOs1ecklL7biYrNGTxxRS+43VK2OICIyhXwvhhmeZ
+ nqlgs8RQ1j4lEPJS6FAMBDUEnzT4VyR4zrovQVkV2TWshaxqSVmmxT+0PFBsRYFmRq8VpvPHptB
+ Nn73wfm5p3VgEVGTbBTkzSyeCut5IvRceIUmORIvAOzw5VVzzJe+Gd26bBpiCdrKK4K3Geu6wm7
+ QUC1G4fcqbzUBjCrTTKf1LYXHAO8xwoTjd+9O2vmZzaDqCERAvulRwAj+RQ3lo33ioURGChkEMv
+ Og5y5rk2qpk6zePTYfLpiZ8zuzFF169M7eStmI6Z2zst2/rWgWmFHgC9RBlesKZvuNmChTwYVxA
+ eGiY99SM78WjnFw==
 X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
  fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-Implement `ForeignOwnable` for `Owned<T>`. This allows use of `Owned<T>` in
-places such as the `XArray`.
+From: Oliver Mangold <oliver.mangold@pm.me>
 
-Note that `T` does not need to implement `ForeignOwnable` for `Owned<T>` to
-implement `ForeignOwnable`.
+Types implementing these traits can safely convert between an `ARef<T>`
+and an `Owned<T>`.
 
+`OwnableIntoShared` provides the infallible conversion from `Owned<T>`
+to `ARef<T>`. `OwnableTryFromShared` provides the fallible conversion
+from `ARef<T>` back to `Owned<T>`, which succeeds only when no `Owned<T>`
+exists for the object and the requirements for creating one are
+satisfied. For a type that does not allow other references to exist
+together with an `Owned<T>`, this means that the `ARef<T>` must be the
+only reference to the object.
+
+The two conversions are provided by separate traits because not every
+type can provide both. Some types can never become unique again after
+having been shared, and such types can implement `OwnableIntoShared`
+only.
+
+This is useful for types which generally are accessed through an `ARef`
+but have methods which can only safely be called when the reference is
+unique, such as `block::mq::Request::end_ok()`.
+
+Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+[ Andreas: Fix formatting, update documentation, fix error handling in
+  examples. Split `OwnableRefCounted` into two traits. ]
+Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
 Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
- rust/kernel/owned.rs | 57 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+ rust/kernel/owned.rs     | 169 ++++++++++++++++++++++++++++++++++++++++++++++-
+ rust/kernel/sync/aref.rs |  18 ++++-
+ rust/kernel/types.rs     |   2 +
+ 3 files changed, 185 insertions(+), 4 deletions(-)
 
 diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
-index ce36322ee5d2..f20faeabe22d 100644
+index 6f08515ac2c6..c32e880bb0c6 100644
 --- a/rust/kernel/owned.rs
 +++ b/rust/kernel/owned.rs
-@@ -15,6 +15,8 @@
+@@ -15,7 +15,13 @@
      ptr::NonNull, //
  };
  
-+use kernel::types::ForeignOwnable;
-+
+-use kernel::types::ForeignOwnable;
++use kernel::{
++    sync::aref::{
++        ARef,
++        RefCounted, //
++    },
++    types::ForeignOwnable, //
++};
+ 
  /// Types that specify their own way of performing allocation and destruction. Typically, this trait
  /// is implemented on types from the C side.
+@@ -28,7 +34,9 @@
  ///
-@@ -266,3 +268,58 @@ fn drop(&mut self) {
-         unsafe { T::release(self.ptr) };
+ /// Note: The underlying object is not required to provide internal reference counting, because it
+ /// represents a unique, owned reference. If reference counting (on the Rust side) is required,
+-/// [`RefCounted`](crate::sync::aref::RefCounted) should be implemented.
++/// [`RefCounted`] should be implemented. [`OwnableIntoShared`] should be implemented if conversion
++/// from unique to shared (reference counted) ownership is needed, and [`OwnableTryFromShared`] if
++/// conversion from shared back to unique ownership is needed.
+ ///
+ /// # Access model
+ ///
+@@ -323,3 +331,160 @@ unsafe fn borrow_mut<'a>(ptr: *mut kernel::ffi::c_void) -> Self::BorrowedMut<'a>
+         unsafe { Pin::new_unchecked(inner) }
      }
  }
 +
-+// SAFETY: We derive the pointer to `T` from a valid `T`, so the returned
-+// pointer satisfies the alignment requirements of `T`.
-+unsafe impl<T: Ownable> ForeignOwnable for Owned<T> {
-+    const FOREIGN_ALIGN: usize = core::mem::align_of::<T>();
++/// A trait for types that support converting a unique reference [`Owned<Self>`] into a shared
++/// reference [`ARef<Self>`].
++///
++/// The conversion consumes the [`Owned`], so it cannot fail. Implementing this trait does not make
++/// the opposite conversion available. Types that can become unique again after having been shared
++/// can implement [`OwnableTryFromShared`] in addition.
++///
++/// # Examples
++///
++/// A minimal example implementation of [`OwnableIntoShared`], [`OwnableTryFromShared`],
++/// [`Ownable`] and its usage with [`ARef`] and [`Owned`] looks like this:
++///
++/// ```
++/// # #![expect(clippy::disallowed_names)]
++/// # use core::ptr::NonNull;
++/// # use kernel::alloc::{flags, kbox::KBox};
++/// # use kernel::sync::aref::{ARef, RefCounted};
++/// # use kernel::sync::atomic::Acquire;
++/// # use kernel::sync::Refcount;
++/// # use kernel::types::{Owned, Ownable, OwnableIntoShared, OwnableTryFromShared};
++/// // An internally refcounted struct for demonstration purposes.
++/// //
++/// // # Invariants
++/// //
++/// // - `refcount` counts the live references to the object, so the object is valid while
++/// //   `refcount` is non-zero.
++/// // - `Foo` does not allow other references to exist together with an `Owned<Foo>`: while an
++/// //   `Owned<Foo>` exists, `refcount` is 1 and no `ARef<Foo>` exists.
++/// struct Foo {
++///     refcount: Refcount,
++/// }
++///
++/// impl Foo {
++///     fn new() -> Result<Owned<Self>> {
++///         // We are just using a `KBox` here to handle the actual allocation, as our `Foo` is
++///         // not actually a C-allocated object.
++///         // INVARIANT: We initialize `refcount` to 1, counting the reference held by the
++///         // returned `Owned<Foo>`. No `ARef<Foo>` exists for the new object.
++///         let result = KBox::new(
++///             Foo {
++///                 refcount: Refcount::new(1),
++///             },
++///             flags::GFP_KERNEL,
++///         )?;
++///         let result = KBox::into_non_null(result);
++///         // SAFETY:
++///         //  - We just allocated the `Self`, thus it is valid until the refcount drops to zero.
++///         //  - No other pointer to the allocation exists, so this is the only `Owned<Foo>` and
++///         //    no other reference to the `Foo` exists. Thus access through the `Owned<Foo>` is
++///         //    sound, and it can be used from any thread that `Foo` can be used from.
++///         //  - The `Foo` is not moved until it is freed in `dec_ref`.
++///         Ok(unsafe { Owned::from_raw(result) })
++///     }
++/// }
++///
++/// // SAFETY: We increment and decrement the refcount each time the respective function is
++/// // called, and only free the `Foo` when the refcount reaches zero.
++/// unsafe impl RefCounted for Foo {
++///     unsafe fn inc_ref(&self) {
++///         self.refcount.inc();
++///     }
++///
++///     unsafe fn dec_ref(this: NonNull<Self>) {
++///         // SAFETY: By requirement on calling this function, the refcount is non-zero,
++///         // implying the underlying object is valid.
++///         let refcount = unsafe { &this.as_ref().refcount };
++///         if refcount.dec_and_test() {
++///             // SAFETY: The refcount reached zero, so by requirement on calling this function
++///             // no reference to the object remains and it will no longer be used. We can
++///             // reclaim the allocation by passing ownership back to the [`KBox`], which frees
++///             // the `Foo` when dropped.
++///             drop(unsafe { KBox::from_raw(this.as_ptr()) });
++///         }
++///     }
++/// }
++///
++/// impl OwnableIntoShared for Foo {
++///     fn into_shared(this: Owned<Self>) -> ARef<Self> {
++///         // SAFETY: By the type invariants of `Foo`, an `Owned<Foo>` holds the only reference
++///         // (refcount 1). We consume the `Owned<Foo>` and transfer the reference to the new
++///         // `ARef`.
++///         unsafe { ARef::from_raw(Owned::into_raw(this)) }
++///     }
++/// }
++///
++/// impl OwnableTryFromShared for Foo {
++///     fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>> {
++///         // `this` is a live reference, so the refcount cannot drop below 1, and it can only
++///         // grow through an existing reference. Thus observing 1 means that `this` is the only
++///         // reference to the object. The `Acquire` ordering synchronizes with the release
++///         // decrements of references dropped on other threads.
++///         if this.refcount.as_atomic().load(Acquire) == 1 {
++///             // SAFETY: The `Foo` is valid and `this` holds the only reference to it, so we
++///             // can transfer this last reference to the returned `Owned<Foo>`. No other
++///             // reference to the `Foo` exists, so this is the only `Owned<Foo>` and access
++///             // through it is sound. The `Foo` is not moved until it is freed in `dec_ref`.
++///             // INVARIANT: `refcount` is 1 and we consumed the only `ARef<Foo>`.
++///             Ok(unsafe { Owned::from_raw(ARef::into_raw(this)) })
++///         } else {
++///             Err(this)
++///         }
++///     }
++/// }
++///
++/// impl Ownable for Foo {
++///     unsafe fn release(this: NonNull<Self>) {
++///         // SAFETY: Using `dec_ref()` from [`RefCounted`] to release is okay, as the refcount is
++///         // always 1 for an [`Owned<Foo>`].
++///         unsafe { Foo::dec_ref(this) };
++///     }
++/// }
++///
++/// let foo = Foo::new()?;
++/// let foo = ARef::from(foo);
++/// {
++///     let bar = foo.clone();
++///     assert!(Owned::try_from(bar).is_err());
++/// }
++/// assert!(Owned::try_from(foo).is_ok());
++/// # Ok::<(), Error>(())
++/// ```
++pub trait OwnableIntoShared: RefCounted + Ownable + Sized {
++    /// Converts the [`Owned`] into an [`ARef`].
++    fn into_shared(this: Owned<Self>) -> ARef<Self>;
++}
 +
-+    type Borrowed<'a>
-+        = &'a T
-+    where
-+        Self: 'a;
-+    type BorrowedMut<'a>
-+        = Pin<&'a mut T>
-+    where
-+        Self: 'a;
++/// A trait for types that support converting a shared reference [`ARef<Self>`] back into a unique
++/// reference [`Owned<Self>`].
++///
++/// The conversion can only succeed when no [`Owned`] exists for the object, and when the
++/// requirements for creating one are satisfied, so it is fallible. For a type that does not allow
++/// other references to exist together with an [`Owned`], this means that the [`ARef`] must be the
++/// only reference to the object. See the *Access model* section of [`Ownable`].
++///
++/// Not all types that implement [`OwnableIntoShared`] are able to become unique again after having
++/// been shared, so this capability is provided by a separate trait.
++///
++/// # Examples
++///
++/// See the example for [`OwnableIntoShared`].
++pub trait OwnableTryFromShared: RefCounted + Ownable + Sized {
++    /// Checks if the [`ARef`] can be converted to an [`Owned`] and converts it if that is the case.
++    /// Otherwise it returns an [`ARef`] to the same underlying object.
++    fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>>;
++}
 +
++impl<T: OwnableTryFromShared> TryFrom<ARef<T>> for Owned<T> {
++    type Error = ARef<T>;
++    /// Tries to convert the [`ARef`] to an [`Owned`] by calling
++    /// [`try_from_shared()`](OwnableTryFromShared::try_from_shared). In case the conversion is not
++    /// possible, it returns an [`ARef`] to the same underlying object.
 +    #[inline]
-+    fn into_foreign(self) -> *mut kernel::ffi::c_void {
-+        Owned::into_raw(self).as_ptr().cast()
-+    }
-+
-+    #[inline]
-+    unsafe fn from_foreign(ptr: *mut kernel::ffi::c_void) -> Self {
-+        // SAFETY: By function safety contract, `ptr` came from `into_foreign` and cannot be null.
-+        let ptr = unsafe { NonNull::new_unchecked(ptr.cast()) };
-+
-+        // SAFETY: By the function safety contract, `ptr` was returned by `into_foreign`, which
-+        // consumed an `Owned<T>` without calling `T::release`. The requirements that were upheld
-+        // for that `Owned<T>` are still upheld, as the ownership it represented was only held by
-+        // the foreign pointer in the meantime. We retake that ownership here.
-+        unsafe { Owned::from_raw(ptr) }
-+    }
-+
-+    #[inline]
-+    unsafe fn borrow<'a>(ptr: *mut kernel::ffi::c_void) -> Self::Borrowed<'a> {
-+        // SAFETY: By function safety requirements, `ptr` came from `into_foreign` and the
-+        // `Owned<T>` it was created from is not reconstructed or mutably borrowed during `'a`. By
-+        // the type invariants of that `Owned<T>`, `ptr` points to a valid `T` and it is sound to
-+        // create a shared reference to the `T` for `'a`.
-+        unsafe { &*ptr.cast() }
-+    }
-+
-+    #[inline]
-+    unsafe fn borrow_mut<'a>(ptr: *mut kernel::ffi::c_void) -> Self::BorrowedMut<'a> {
-+        // SAFETY: By function safety requirements, `ptr` came from `into_foreign` and the
-+        // `Owned<T>` it was created from is not reconstructed or otherwise borrowed during `'a`. By
-+        // the type invariants of that `Owned<T>`, `ptr` points to a valid `T` and it is sound to
-+        // create a mutable reference to the `T` for `'a`, given that we only hand it out as a
-+        // `Pin<&mut T>` below.
-+        let inner = unsafe { &mut *ptr.cast() };
-+
-+        // SAFETY: We never move out of inner, and we do not hand out mutable
-+        // references when `T: !Unpin`.
-+        unsafe { Pin::new_unchecked(inner) }
++    fn try_from(b: ARef<T>) -> Result<Owned<T>, Self::Error> {
++        T::try_from_shared(b)
 +    }
 +}
+diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
+index a0b9ec8b89e9..ff62559e66df 100644
+--- a/rust/kernel/sync/aref.rs
++++ b/rust/kernel/sync/aref.rs
+@@ -26,7 +26,11 @@
+ 
+ use crate::{
+     prelude::*,
+-    types::ForeignOwnable, //
++    types::{
++        ForeignOwnable,
++        OwnableIntoShared,
++        Owned, //
++    }, //
+ };
+ 
+ /// Types that are internally reference counted.
+@@ -40,7 +44,10 @@
+ /// Note: Implementing this trait allows types to be wrapped in an [`ARef<Self>`]. It requires an
+ /// internal reference count and provides only shared references. If unique references are
+ /// required, [`Ownable`](crate::types::Ownable) should be implemented, which allows types to be
+-/// wrapped in an [`Owned<Self>`](crate::types::Owned).
++/// wrapped in an [`Owned<Self>`](crate::types::Owned). Implementing the trait
++/// [`OwnableIntoShared`] allows converting a unique reference into a shared one (i.e.
++/// [`Owned<Self>`](crate::types::Owned) into [`ARef<Self>`]), and implementing
++/// [`OwnableTryFromShared`](crate::types::OwnableTryFromShared) allows converting back.
+ ///
+ /// # Safety
+ ///
+@@ -220,6 +227,13 @@ fn from(b: &T) -> Self {
+     }
+ }
+ 
++impl<T: OwnableIntoShared> From<Owned<T>> for ARef<T> {
++    #[inline]
++    fn from(b: Owned<T>) -> Self {
++        T::into_shared(b)
++    }
++}
++
+ impl<T: RefCounted> Drop for ARef<T> {
+     fn drop(&mut self) {
+         // SAFETY: The type invariants guarantee that the `ARef` owns the reference we're about to
+diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
+index b23e1d60cdd6..b27ef9c7cf33 100644
+--- a/rust/kernel/types.rs
++++ b/rust/kernel/types.rs
+@@ -20,6 +20,8 @@
+ 
+ pub use crate::owned::{
+     Ownable,
++    OwnableIntoShared,
++    OwnableTryFromShared,
+     Owned, //
+ };
+ 
 
 -- 
 2.54.0
