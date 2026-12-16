@@ -1,62 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453787;
-	b=ggyH2UlY/kaRaGW2X5qzyR4P9Drp8pYDW/wb8xw4FHWHRxvNpE/z2nILPZkEQ/ETkbuI
-	 2JNaZ1U9MoZdo38gbUNq2m+7HwMWQc/Fh++MVYyukP147NYTIqdqLZdJcj/gmRP6eJI3P
-	 FEqnNahPreI9B5Cs2Of0+MlsjMoy31SSpWcf0IDuxkyFhOLVmglu523wCKbBG9Rs+VTSy
-	 IiUCr2FrcqQCGvAZ2RRCSsXd1n30GQ5YJtOZRaiefmhHZ5yIaKVpBLdz5amfwXJ8WQWt8
-	 F3Ba54ohdsmef+4NGYtFo8A5QJXTNRLqxSweI8CtJrXq1mKapDtLum5p6+VyKDVUxHw==
+	t=1797454095;
+	b=Jx3itDW31M8AWs+GAtVPTV0etzCENKNvJ9YZ28OJwvWeKO7chvN1cRmN3943KtnX5dYp
+	 8wh7CHwmuol4e/H1PC1sf7kWRbjha700DhNHVvigHrhDGoCiO/KULcenTZ0ZRXCoQJ/of
+	 ySQXe88MlhOl9gFHUYfjE9EDTkC6nKslAQR34NjQjTcD1JKAu1SPqF0DRxNqwDch6WUTA
+	 gh2rjKSNJ8GeBojse7Uyqw1YlMCtzGiJCVd8QQVxAbOmSQV7OTWodgh3bASAwRahiJ9OW
+	 2sM1wKuWc5Hpf0xCB3wy5j6prOLJN5CKDSRHxS9u1ToU0t7LbIla+FyxLZEQoQQEVSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453787;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nKXN6fVOZVuXI0RhTVC2m6mMsfQ4oKJgxji0SfnenWw=;
-	b=teRaem6CuJkcUSyVpEYVvuIRzKMwVO1PZ0Zsmk54dq22x1G6yVT2Y11RAX1eQ6naI10z
-	 fmOUt46RssR+e4Bzv1UwVZdNOuvGkKsK3EEiShKIL1q4JHkQ4W//QV/j0rg38TeKAcpp0
-	 yfC1fd3CxhqSxo9MQa15hkGBX3IkJy0N0ThFmuL/mfCAZMAaZBmXXRETqvub7CA5PvFOd
-	 T26eTK54UQIonSv7jjr7PTLtdNFVKuplBjHb0TuRUAWXLryp5Z2aMByC24uyS96pTVACy
-	 +nDW5BjL+CmXfk3bwqQX5lA3MDhpZDZRmQJp0aI39ssVHkjP2UbEyGUXTzJ0DlF1Yrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454095;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=OKos0lgWzS6Gt3Ze8e8cHkoBxqakPuIBURO7emNSe8U=;
+	b=pJYJlsZFK+Gj2/eaZHY6n+W7I1KrVi8AhuHiZ/gwX9t3JJG1AQQINa8ukNoucK/GsiKK
+	 id7mSf5IP2zbCIP89Nn4hB8lZRNrkl87+KNUJf7KWQyi1KWbY7SzQhhFT0J4hFKObtJ6V
+	 pgFKSrNyX2AuWLHb+qw1ZLBbz0eYCd5LP0Dyy3GaykrqQmr71gqNfa24Vjak8iX116z3s
+	 6IEgOcvhmg9PWXx++HvpHXMWXa/OW7xNnQvlr91etkpSImnXGUlRp5rMdxs/IL+ZMmOhE
+	 BR3xlBdkvQ9Ks8i3VaEGN5YWoMrHlwItF8JjTn/jKPVmAK7TiUMKOQyLYO7Q0L2oFTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLCtQXtP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRmKUZzs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A790606A68F
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 20:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC26606A329;
+	Wed, 16 Dec 2026 20:48:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YLCtQXtP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 810C81F00936;
-	Wed, 16 Dec 2026 20:43:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRmKUZzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026341F00936;
+	Wed, 16 Dec 2026 20:48:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453786;
-	bh=nKXN6fVOZVuXI0RhTVC2m6mMsfQ4oKJgxji0SfnenWw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=YLCtQXtPWvHsjJzueCZ883b+uTL3pvwLxxuEucHGlt+xc0ifF9TAvqYEUr2zcWqFu
-	 dSkRDKniO6JAg+9B+kWeMQWblid7QDQPiEtY184BQAEiPKB9/BzQJr3GNYanyquBqf
-	 bsnipX8EpwDlyO49OuGy5JS5kidzrIMAHmsra10cQKRW8CdRgZvtWhob9DCypsddfO
-	 fhpNuMZy1quO7/HrmLUGP//9LMglXp4NhdSQxDy/dZdycP0+mZBH/FV/LaIzt/XVQU
-	 AZCKY3bl6nBVes8TgDZV0jHxQE9DBE5hvz1pirVbK4FEdFQAlI4eiaFTCmqZs8FaAl
-	 T5Kzpiao839tA==
-Date: Wed, 16 Dec 2026 14:43:05 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Lukas Wunner <lukas@wunner.de>
-Cc: Rosen Penev <rosenp@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
-	Rob Herring <robh@kernel.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Niklas Cassel <cassel@kernel.org>,
-	Alex Williamson <alex@shazbot.org>, linux-pci@vger.kernel.org,
-	Paul Cercueil <paul.cercueil@bootlin.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 1/3] PCI: Save Root Port state before resetting it
- with reset_root_port()
-Message-ID: <20261216204305.GA2702812@bhelgaas>
+	s=k20260515; t=1797454095;
+	bh=OKos0lgWzS6Gt3Ze8e8cHkoBxqakPuIBURO7emNSe8U=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=IRmKUZzsBFtFPOMKzOGTi/eyE9qpc8m9sFNQanwT9SlMSPuhrTrZZuM0p2+VqAEJR
+	 TIE5xTNj/9u0XZtUG0LCJxti3G2KmGoxSw2WH8NUrtAKTDmO38vHf2FvdVnzp0utu5
+	 YhYHKWevTaBB8DcGbttxJlLP7Dq0VDEzZZk2hoZJcuO6BRHipF9aeM7JTps0T4KwI7
+	 xiAPc5cCcH8Nm/K0ne3HkaQpW6oSYaJ4rzaFVseIiyiYWpJl9YN6/zMWyU/5urjq2R
+	 De+Pir0QARDJw/eSLrFUmxxF7OyGJHTMHX4EM+V99ipaDjm1ijb6YF7Gal4wvlv1DP
+	 4tKH+8aYr9tRw==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -65,79 +48,146 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayLt3G3jYPnIUBsp@wunner.de>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 21:48:05 +0100
+Message-Id: <DNMGANF4EAH5.17YNEI1ZWS6F5@kernel.org>
+Subject: Re: [PATCH v7 7/8] rust: pci: add StandardBarIndex and
+ Device::from_raw()
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+To: "Simon Song" <xinmengs@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261215012447.2730289-1-xinmengs@nvidia.com>
+ <20261215012447.2730289-8-xinmengs@nvidia.com>
+In-Reply-To: <20261215012447.2730289-8-xinmengs@nvidia.com>
 
-On Wed, Dec 16, 2026 at 09:00:28PM +0100, Lukas Wunner wrote:
-> On Wed, Dec 16, 2026 at 01:27:52PM -0600, Bjorn Helgaas wrote:
-> > On Thu, Dec 10, 2026 at 03:41:20PM -0800, Rosen Penev wrote:
-> > > pcibios_reset_secondary_bus() restores the Root Port's config space after
-> > > host->reset_root_port(),
-> > 
-> > This was added by 3fc686d550f6 ("PCI/ERR: Add support for resetting
-> > the Root Ports in a platform-specific way"), but looking at that
-> > commit again, I don't quite understand it.
-> > 
-> > pcibios_reset_secondary_bus() takes a PCI bridge device "dev" and
-> > resets all the devices *below* "dev", not "dev" itself.
-> > 
-> > But if we pass a Root Port to pcibios_reset_secondary_bus() we instead
-> > reset the Root Port *itself*, not the devices below it, which doesn't
-> > seem right.
-> 
-> My understanding of the commit message of 3fc686d550f6 is that
-> without the platform-specific reset, the Root Port is not in a
-> usable, pristine state and that a Secondary Bus Reset is therefore
-> not sufficient.
-> 
-> Resetting the Root Port results in a Hot Reset being propagated
-> down the hierarchy, so it implies a Secondary Bus Reset.
+On Tue Dec 15, 2026 at 2:24 AM CET, Simon Song wrote:
+> The Rust VFIO PCI abstraction needs a checked type for standard BAR
+> indices in its BAR length callback. It also needs to borrow a
+> pci::Device from the struct pci_dev pointer that the VFIO PCI core
+> keeps, to read the resource length.
+>
+> Add StandardBarIndex for indices below PCI_STD_NUM_BARS and
+> Device::from_raw() to borrow a Device from a struct pci_dev pointer.
+>
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+> ---
+>  rust/kernel/pci.rs    | 16 +++++++++++++++-
+>  rust/kernel/pci/io.rs | 29 +++++++++++++++++++++++++++++
+>  2 files changed, 44 insertions(+), 1 deletion(-)
+>
+> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+> index 706e8d8907477..1cbd61353c7b5 100644
+> --- a/rust/kernel/pci.rs
+> +++ b/rust/kernel/pci.rs
+> @@ -59,7 +59,8 @@
+>      ConfigSpaceSize,
+>      DevresBar,
+>      Extended,
+> -    Normal, //
+> +    Normal,
+> +    StandardBarIndex, //
+>  };
+>  pub use self::iov::{
+>      SriovDisable,
+> @@ -690,6 +691,19 @@ pub struct Device<Ctx: device::DeviceContext =3D dev=
+ice::Normal>(
+>  );
+> =20
+>  impl<Ctx: device::DeviceContext> Device<Ctx> {
+> +    /// Creates a reference to a [`Device`] from a pointer to a `struct =
+pci_dev`.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// `ptr` must point to a valid `struct pci_dev` whose reference cou=
+nt remains nonzero
+> +    /// throughout `'a`. The caller must uphold the guarantees of `Ctx` =
+throughout `'a`.
+> +    #[inline]
+> +    pub unsafe fn from_raw<'a>(ptr: *mut bindings::pci_dev) -> &'a Self =
+{
+> +        // SAFETY: By the safety requirements, `ptr` is valid for `'a`, =
+and `Self` is a
+> +        // transparent wrapper of `struct pci_dev`.
+> +        unsafe { &*ptr.cast() }
+> +    }
 
-Yes.
+This should be a separate patch.
 
-> The AER driver performs an FLR if a Root Port itself reports an
-> Uncorrectable Error.  That would probably be the equivalent of
-> performing a platform-specific reset.  I'm not familiar enough
-> with PCIe host controllers on arm platforms (which are the
-> target audience of 3fc686d550f6) to say more about this.
+I also think it would be nice to avoid having this function. I wonder if we=
+ can
+just do
 
-I don't think either FLR or SBR works on Root Ports, so we need some
-platform-specific method.  I just think pcibios_reset_secondary_bus()
-is the wrong place for it.  Using host->reset_root_port() there makes
-the "bus" method unnecessarily platform-specific: most platforms only
-reset the target via SBR; others reset both the RP and the target.
+      // SAFETY: The `IoContext` guarantees that the PCI device remains
+      // registered and alive for the lifetime of this borrow.
+      let dev =3D unsafe { device::Device::from_raw((*self.as_raw_vfio()).d=
+ev) };
 
-> > I'm not convinced we should be using .reset_root_port() here, but if
-> > we do, this feels like whack-a-mole where we might have to do this in
-> > many places.  What if we updated the save state at the point where we
-> > change the RP configuration, as 581cf67cb6f6 ("PCI: Update saved Max
-> > Payload Size in pcie_set_mps()") does?
-> 
-> Long term I would like to update the saved state whenever config space
-> is written.  For PCIe Extended Capabilities, that can't be done
-> efficiently because we'd have to traverse the list of saved capabilities,
-> check whether the written register needs to be saved and update it if so.
-> 
-> But David Matlack has a series pending which promises to solve the
-> efficiency problem:
-> 
-> https://lore.kernel.org/r/20261215215406.985352-1-dmatlack@google.com/
-> 
-> I've reviewed v2 of that series and I'll also review v3 in the hope of
-> expediting its acceptance.  David's motivation is to address issues in
-> liveupdate, but the series is useful beyond that:  It changes the way
-> Extended Capabilities are saved.  With that series accepted, determining
-> whether a register write requires an update to the saved state becomes
-> a cheap hweight operation.  Many arches have special, high-performance
-> instructions for that.
-> 
-> So I envision that we get rid of all the manual updating of the saved
-> state and we drop almost all pci_save_state() calls.  Instead, we update
-> the saved state when a register is written, so we always have an exact
-> copy of register state that is never stale.
+      // SAFETY: The VFIO device was allocated with the embedded struct
+      // device of a PCI device.
+      unsafe { device::AsBusDevice::from_device(dev) }
 
-That sounds great.
+where usually AsBusDevice is used with a generic type, but vfio::pci::Devic=
+e
+obviously always has a parent pci::Device.
 
-Bjorn
+> +
+>      #[inline]
+>      fn as_raw(&self) -> *mut bindings::pci_dev {
+>          self.0.get()
+> diff --git a/rust/kernel/pci/io.rs b/rust/kernel/pci/io.rs
+> index 953e16735c6ed..e4e6e36a99d24 100644
+> --- a/rust/kernel/pci/io.rs
+> +++ b/rust/kernel/pci/io.rs
+> @@ -158,6 +158,35 @@ fn as_view(self) -> ConfigSpace<'a, T> {
+>      }
+>  }
+> =20
+> +/// The index of one of the standard BARs of a PCI device.
+> +///
+> +/// # Invariants
+> +///
+> +/// The index is less than `PCI_STD_NUM_BARS`.
+> +#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+> +pub struct StandardBarIndex(u32);
+> +
+> +impl StandardBarIndex {
+> +    /// Creates a standard BAR index.
+> +    ///
+> +    /// Returns [`EINVAL`] if `index` is at least `PCI_STD_NUM_BARS`.
+> +    #[inline]
+> +    pub const fn new(index: u32) -> Result<Self> {
+> +        if index >=3D bindings::PCI_STD_NUM_BARS {
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        // INVARIANT: `index` was checked above.
+> +        Ok(Self(index))
+> +    }
+> +
+> +    /// Returns the index as an integer.
+> +    #[inline]
+> +    pub const fn as_u32(self) -> u32 {
+
+I'd rather name this into_raw(). Also, most PCI functions use int instead o=
+f
+unsigned int I think.
