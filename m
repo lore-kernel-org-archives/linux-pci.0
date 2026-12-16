@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797394690;
-	b=jTgr2vN5fnt3XWe2DrlTmBh5KMBO25+FCV48jV6fp5LH/zZ/1JaUC9Tsnc2kayckShEn
-	 gQbJNLYs9MhweOXnAUAxx9Iwe3EZEAAlk/sNPWDmKatiFS2wJ3SA5iKg2KvCnKZBmpi42
-	 aipJKpddUBOni7TCXN+Q2AId6ZjhD9M/yWviIRDx/U7zQ+nZqn2Hl0tS+wpXV3LUd45gI
-	 +/eL2rrwFTQ1CPosP4N2Nw7jqS9Y1nIFjQJES3LTociobjvrWll5m7/b31oHd7QOLB9X5
-	 RQPOerPW6I0m42ozYHX35nnjGmkw0APHlncS5vN1hoV3yUvQLS89TtK9fIXLEcyX90A==
+	t=1797407502;
+	b=aYMtTkWM+wUpzgTFDKLrkxOz8nQrZom1c7MeEFPb/Go7jW/IrfryUezFajnb41VldZBG
+	 PnX9gdlGamZ6srAgfbhc80Kj+CAXfo3HpsOx9tc0CrrG5VeAfWgOTOKdO6hMDFwGbNK8a
+	 Kn73GcWVNxa0VRAL1FmklKKz2CSUPek8G0Rpc7t3qwmiua0hMmkPwQ7Qj5/+Ap5u1+HAW
+	 z5+bnvUml3MRmkNr97Ce2gS0c8HL21sHYJVaAnrazF75OR7L1youro4HXAxWmFe2HCbLJ
+	 l5zZOIVkOMt9+XBduhRhArB53+CQFZh4KDViBnC4Za+xW9CjXQSb3RQnyR2pl9zvGYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797394690;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=g9FOGGmdHBcMSOiPsZp3tjsr38yp6oaO9dtdTWbjT0M=;
-	b=bbENFcOBH9rp8Ge2hdwOINi1Y8G5/02EvnXzF190X8tf1Ks0LRpBXohF4wGdRIwNlGHa
-	 8zOzB1ijBS9i+IrapT0Fz3sbCBximjXTJbYcLTmLUixULcquU/UORktXxVE4BJfLUn/SF
-	 jRSA7nSpGV5N/CuBBbzhUwJbr9xYwsvUwQXnqtA/NR22yExO/Cu/fob3x3bTSQ7Iz4CF/
-	 EQcnp8761G60IAjWZ1MLVTfNu98VLttbpMU+lBf1pm4jCeDoWWrNeTKAmmiyzKMmZgIbX
-	 H1fD/X0PF5kb/2lVHxc73cNZNxJz38KFYzCbdKGwmAzb6PZJrzowQxAjZh207kA/x3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407502;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4YWeJDWEwb+C64zNxGmyICWgCt03ZVdnIVS1W/SblKg=;
+	b=n1CEiD8+a2o/D+yhB9pXfjXrzaDIU6HiLVhJSYeWyJMhq5smXaKfTWHoYqGKyCz59f9F
+	 0c4jL5CwVWZFdulN2MTLh2tKmfzsqzDoEgVSo4L/XTvVJf2fBxP7Hi4nqLKnegB2n+ONF
+	 aSsKTBP0VqGxfbn9/yH9Z21LKn5u4apRlBsv0jdiq2UjwbTP3Q8S8dLhD74nId8RrnvOn
+	 81I5mC0pO9Nfisz10sHgd/QZYtK6qGFo4eo8UeCAQeLRSmxdZQeqmJDAWLhD7xv+mGmtk
+	 KnOxLP7yIw/57KYglcSi6lQVYSzT8q2Qq4V0LGTTrMn/d3Ml7L6hose79t1FDTWixoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPjjyY6n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VSnnDF5v;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEF4606A321
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 04:18:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD3A606A320;
+	Wed, 16 Dec 2026 07:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD3A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPjjyY6n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63A41F0156A;
-	Wed, 16 Dec 2026 04:18:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797394689;
-	bh=g9FOGGmdHBcMSOiPsZp3tjsr38yp6oaO9dtdTWbjT0M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mPjjyY6nWzk0iiRN6CdAt1CVbeo3Iq+GgYvkEsiTHj+vJgeNDLH27RB0Il0KaAOUh
-	 Wa+656Q1WHg4t21nS7zy9wGk5bFrjvkSa5FCmNLWGfs6no7xLWZ5ZIL7mJmfrKt4z2
-	 pENtfuoMDz3bfwmGlpdLiRTEEEeESFsPQqw/UcQewgFzk4G4o4L5rzFr4Vzn9/g2tt
-	 gIUlCw55ExMv642645yHBuMYvCrh5YlNuPpn/VBCZftAEJphPw4yvdib/yuuM9lMA0
-	 ROmPWvoMrOrykDJHTVT5GNwS/xZxJRVEnq8tbjb9opdXH5E5ar1fzO98UcJaL3KvA+
-	 sJHltjhp1UIIA==
-Message-ID: <sashiko-outbox-272059@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/EDR: Don't read integer value of a non-integer _DSM
- result
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Priyank Rathod" <rathodpriyank@google.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261216041542.1073392-2-rathodpriyank@google.com>
-References: <20261216041542.1073392-2-rathodpriyank@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VSnnDF5v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797407502; x=1828943502;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=4YWeJDWEwb+C64zNxGmyICWgCt03ZVdnIVS1W/SblKg=;
+  b=VSnnDF5vmsRbPaKB2zGC60htSrzzOrniaF2KO+bZvRF1cQS8sTBrC+ZX
+   CIBZOgOuoVyS7cPYcS27paVv6l/+O9hBfEIwhRIQGrJtK7y5ugK4jgCGc
+   qSYb9tyRZEwVYvryWWOuTNLjG0/Vh5ZreQQKwpDWMaors71g13KGDq9Gv
+   5piHZoy0xS3kA//3S0uog4IEh2JwGa7QVntLVaAwBKLj59Akj414gqIV/
+   wUaDg13HvC/FiSp4vsi0zX5DwIxg5Ih0WH/5CcsieIkat/8FTnV0gFqBv
+   eFzudDER0CqwhNwebwwKS8LkMJ3h3e8xUlaXj4zFWICNVKUG9YQ8dj5EG
+   w==;
+X-CSE-ConnectionGUID: RqqrbGV9Sba7ZQAfyeEqBA==
+X-CSE-MsgGUID: buFJz4s4TdGZO8TGr06eZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488357"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6488357"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:51:41 -0800
+X-CSE-ConnectionGUID: L9QG0/z4RZGmBoR1aNPHqg==
+X-CSE-MsgGUID: 9cyE/secQzy85lRvwHM+RA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19257971"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:51:37 -0800
+Message-ID: <675a799b-f205-4716-a9ab-b7a4e1f8efbb@linux.intel.com>
+Date: Wed, 16 Dec 2026 15:51:35 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,21 +72,79 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:18:09 +0000
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, robin.murphy@arm.com, kevin.tian@intel.com,
+ nirmal.patel@linux.intel.com, jonathan.derrick@linux.dev,
+ iommu@lists.linux.dev, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mlombard@redhat.com, stable@vger.kernel.org
+Subject: Re: [PATCH] iommu/vt-d: Don't unassign cache tags for real DMA
+ subdevices
+To: Laurence Oberman <loberman@redhat.com>, dwmw2@infradead.org,
+ joro@8bytes.org, will@kernel.org
+References: <20261211141132.635286-1-loberman@redhat.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261211141132.635286-1-loberman@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> acpi_enable_dpc() logs a firmware bug when the Enable DPC _DSM does not
-> return an Integer, but then still reads obj->integer.value.  For other
-> object types that reads an unrelated union member and may log a second,
-> misleading error.
->=20
-> Check the value only if the object is an Integer.
->=20
-> Fixes: ac1c8e35a326 ("PCI/DPC: Add Error Disconnect Recover (EDR) support=
-")
-> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+On 12/11/2026 10:11 PM, Laurence Oberman wrote:
+> Devices behind Intel VMD are real DMA subdevices: their DMA carries the
+> requester ID of the VMD endpoint, so they share the VMD endpoint's
+> context entry and domain ID. dmar_domain_attach_device() returns early
+> for them, before context and PASID setup. Since commit 041be2717b19
+> ("iommu/vt-d: Fix missed device TLB cache tag") moved
+> cache_tag_assign_domain() after ATS enabling, the assignment also sits
+> after that early return, so a subdevice never holds a cache tag
+> reference of its own.
+> 
+> device_block_translation() however calls cache_tag_unassign_domain()
+> for every device, subdevices included. IOTLB cache tags are matched on
+> domain ID, IOMMU and PASID only, not on the device. When a VMD subdevice
+> is detached, for example on hot-remove where the blocking release domain
+> is attached, the unassign matches the IOTLB tag taken by the VMD endpoint
+> and drops its only reference. The tag is freed, and from then on
+> cache_tag_flush_range() finds no tag for the domain: no IOTLB or
+> paging-structure cache invalidation is issued for any unmap in the
+> domain shared by every device behind the VMD. Re-adding the device does
+> not restore the tag, since attach again returns before assigning one.
+> 
+> The devices behind the VMD then DMA through stale translations. Reads
+> silently return wrong data, and DMA writes land in pages that have been
+> unmapped and reused, corrupting host memory. When a stale
+> paging-structure entry is hit instead, the result is a remapping fault
+> and a failed controller probe:
+> 
+>    DMAR: [DMA Read NO_PASID] Request device [20:05.5] fault addr 0xee7a6000 [fault reason 0x06] PTE Read access is not set
+>    nvme nvme1: I/O tag 28 (001c) QID 0 timeout, disable controller
+>    nvme nvme1: Identify Controller failed (-4)
+> 
+> iommu.strict=1 does not help, as there is no tag left to flush.
+> iommu=pt avoids the problem.
+> 
+> Reproduced on an HP Z6 G4 (Xeon Gold 6154, VT-d legacy mode) with four
+> NVMe drives behind VMD 0000:20:05.5, using a software remove and rescan
+> of one drive. After a single cycle, reads from all four drives returned
+> wrong data, including the three that were never removed. With the
+> intel_iommu tracepoints enabled, the remove shows:
+> 
+>    cache_tag_unassign: dmar1/dmar1 type iotlb did 2 pasid 0 ref 1
+> 
+> with no cache_tag_assign at rescan, and cache_tag_flush_range events for
+> did 2 drop from 20005 before the unassign to 0 after it.
+> 
+> Skip the unassign for real DMA subdevices, mirroring the attach path.
+> With this change the same test passes repeated remove/rescan cycles on
+> all four drives, no cache_tag_unassign is traced, and flushes for the
+> shared domain continue (44136 over three cycles).
+> 
+> An LLM was used to assist with troubeshooting and patch validation.
+> 
+> Fixes: 041be2717b19 ("iommu/vt-d: Fix missed device TLB cache tag")
+> Cc:stable@vger.kernel.org # v6.10+
+> Signed-off-by: Laurence Oberman<loberman@redhat.com>
+> ---
+>   drivers/iommu/intel/iommu.c | 7 ++++++-
+>   1 file changed, 6 insertions(+), 1 deletion(-)
 
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216041542.1073=
-392-2-rathodpriyank@google.com?part=3D1
+Queued for iommu/next. Thanks!
