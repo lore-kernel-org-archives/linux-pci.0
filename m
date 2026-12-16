@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444884;
-	b=YyfQ1KNVU4mUq00HaFm7Z1E5k/v6FVHPdopGkjMyYZz2FzTnumhAbDfPhI7VxaV1etl+
-	 MdxMebfJFkpRJbNEcJ/98pjVREU95r0sF5v5Cmvqo8XqNX8H6MWqPlKZQgy95NRJYxg8E
-	 3zPq4sA/0o0T6h9iw5H16bJg0a2R0drAsSyRBG9lpVzLe1/sYjkDyNKVVQFR57X/RDQh8
-	 wI9h2iZlbVvp3xMyB1q7QydC18Z5edx+lD8Nc9AYGg9lMha7Cp8IDXSCCBhzspz169msE
-	 FCxh/2ICxjnLgz8yGMQ8ZnQJMGhIggTBcxlE79eR4tCFCfQp8kv1fPpgN9m7lWm0B3Q==
+	t=1797444945;
+	b=qHIyk+VuY0q1NrA7aKE4DO0oZFKrlEYMa3CnVukkaI4FjImsaB+mvL3hHPeNLPzhtYpm
+	 3UbFSjqVJFsqGXCTkdtBz05JDcPnBlUoKR0uUpmnS//9pJV+ZDgTYEDQEObGO4vC+SQRT
+	 jKxQjnpl2PSpAjl7dEVnVbOGy5eG82TwR353sh25nkDQ3sKHxC/8LSRh6O70ri8W2UiaK
+	 28lipWe9tK8qzxclLRFZ23VozSYiKZ+e66xbUgWF6qryh1zOwvuGjn1n2mZnwvEmTNcwF
+	 Yqd4o0zY9NEEn7fPjd2xo+LlRhoUHJzb1t1ezv9Ro+FPGITZm1oyer1UdPwemuyNWdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444884;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444945;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9a9dw7h3vGcvY0TJ9Or5Iap8vCx6T6hqFe28ojqzLJc=;
-	b=osG1WrlWLHtVrAWXU1o9FVBOy1eXiIoOaFJC25gb7a4py7Dnfx9hE5jdwLfoRzvpjLlZ
-	 Kp6ucQ2/C/CzLIrJOiQtsnSMXm6BvUq897e+kRrmcWjA8LmHTHLYghqwfThlU9HTkQhHT
-	 G3Jgi6z6HWyffL4TkcN4yRkXp2V32hD0fF99722frCNi3RndGnfGR2DR+AD1xmsQ6oZXY
-	 sb98mRll49hND2y32VnY1F3PPOdawcMBHS5JrwHiytkaFIh2NSfX0utz2k8kPP9hUmHj2
-	 X8IMueTfwX2KSlnW+U5lkN50abq5Z8WjgXoueT8jkO9ATUjKbjaFE5TVoh+qXVT/leg==
+	bh=oupT8XOTt8orP9b1rOQciCVCZ4iBTDlwmZIWGy4Ngs4=;
+	b=1nwLIvUF3UrQSXKlcVuGxS8BfcUOxyXL1/HZg4u6La/FgjL1uHvH5GJPpfZmQmDbLRcE
+	 /iQFLLSxa4aWm+9lhcZpmCjXohIlYMFgy6sD0HFCMaQesaVqPYDammvt4/a3d4gPMQqfl
+	 W+tnsA32zv0bIPVbjHYAWH/0bqoQlLB4uN+ZNcg3WYQOIZ+U8aFkuLYykJY4Re4jZbJZ7
+	 LwtMBzSQ0218hUrjHLb2e9BsWUCgo+oY4RfJvyi2jyKQYQ5SIowubtJAAn4zbWxTefW2p
+	 WquXzvyraIxSgasckKnhr19rzzsOpk1BY+TJ2y4c6dEpQPmQ7Bbfn6rhqCgcsMwchkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV5UawPh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74AF606A339;
-	Wed, 16 Dec 2026 18:14:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B74AF606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id C3BCFC1D;
-	Wed, 16 Dec 2026 19:14:35 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 88BA1603E03F; Wed, 16 Dec 2026 19:14:35 +0100 (CET)
-Date: Wed, 16 Dec 2026 19:14:35 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] PCI/DPC: Avoid NULL pointer dereference if Root Port has
- no subordinate bus
-Message-ID: <ayLVC6jv00w-EuxJ@wunner.de>
-References: <20261216040921.1060098-2-rathodpriyank@google.com>
- <ayJtUyhQTkdEKJKw@wunner.de>
- <f7a5807c-a63c-595c-7454-88a11b11253f@linux.intel.com>
- <20261216180703.3046975-1-rathodpriyank@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F0B606A32E;
+	Wed, 16 Dec 2026 18:15:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV5UawPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72BF51F01562;
+	Wed, 16 Dec 2026 18:15:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444945;
+	bh=oupT8XOTt8orP9b1rOQciCVCZ4iBTDlwmZIWGy4Ngs4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EV5UawPhj4buPcJWQucHLgAGYEwLvC8yoJ6CcI7ixuWrDbNZ6mUv7f1JQhv6ABUr6
+	 fdfLaIeU18NMNu8M7wR0+wiMhTPfJvHyXIm7u6o1X4ZUAWn8DK83KcMQ3aqoDVFDt6
+	 P2BiLIjI4tuzI5TAticqXY+io2reqUckvqrmmuMpJ1qikCrBgIQ2tIl9RfQoWCIVW2
+	 HXxW3x7OxGweC6ZHtNQzJSlxHJUU0mHiOLg96PflDMiYhzBkD2pkQaxqiCdLqIbkls
+	 BqOlooh/pNobYyke7lRTuG02Jq9zXa6Da2e43Okgqibcph588dbfitZhSxx1YNUAtj
+	 jI9fFLk5NccRg==
+Date: Wed, 16 Dec 2026 18:15:37 +0000
+From: Conor Dooley <conor@kernel.org>
+To: gaohan@iscas.ac.cn
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org,
+	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>,
+	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH 02/12] dt-bindings: timer: snps,dw-apb-timer: Add the
+ Sophgo SG2042 timer
+Message-ID: <20261216-thong-gentleman-7dc887c3b4d8@spud>
+References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-2-f0466c2bda53@iscas.ac.cn>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,20 +76,27 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lKrdwkU17EpWU+re"
+Content-Disposition: inline
+In-Reply-To: <20261216-sg2042-pisces-v1-2-f0466c2bda53@iscas.ac.cn>
+
+--lKrdwkU17EpWU+re
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216180703.3046975-1-rathodpriyank@google.com>
 
-On Wed, Dec 16, 2026 at 06:07:03PM +0000, Priyank Rathod wrote:
-> For v2, I'll check !pdev->subordinate first, log that the RP PIO TLP
-> Header Log is skipped, and jump to clear_status so RP_PIO_STATUS is still
-> cleared. Does that look good?
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-The user already gets a splat on allocation failure of the pci_bus
-and thus knows that functionality will be degraded.  Hence I don't
-think an extra message is needed that the TLP Header Log is not
-emitted.  I'd just fail silently instead.
+--lKrdwkU17EpWU+re
+Content-Type: application/pgp-signature; name=signature.asc
 
-Thanks,
+-----BEGIN PGP SIGNATURE-----
 
-Lukas
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLVRgAKCRB4tDGHoIJi
+0uK6AQDwiG0arRxVmmg/cUW9nFwoyCjPj9ACp3qT/nAoMSPjlQEAvdjFgvb7fsVB
+dIa9HZCLJV/clnAnFd2a3FaJ2oxpgw0=
+=DppY
+-----END PGP SIGNATURE-----
+
+--lKrdwkU17EpWU+re--
