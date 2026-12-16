@@ -1,87 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427415;
-	b=A96KCbrv5T6TafyRqd2ZHbtR5viAeAanI+UHuKl6AqZGLsM5mASnddnbHXN/fbYOPw0x
-	 xVdWC84P6zduU+Kkt09ecOk0rM3cYcp7TdqtbnYqg6IH7BPToFNrr9li3xC2JFknAvWU6
-	 eN6n5I0kqcdBCS7/uMYwVEwZ2Kk7XibmS80t7XOMSxs9IUXfSXLl+uh23pjFSkUuINMTT
-	 SaIL9DZT7UpFn4xfRvIMu4PhRjO2GnynbsUY18eZyqD542fvYDpVUMLknuNX7n2H6BykC
-	 BvaKBGMYKvavEtnfZG6Dg/5vNjmyHK8+LSG2K1GWB5bNmVhl4M3LvDFU7Ro2lP+u4HQ==
+	t=1797428569;
+	b=srOEANtQd15PI1yqh3djJkOAosKGLJqeLTbIiIE9xv2xgCkiEeiPDLgJUs4Rb6OzCag3
+	 5ypwCwMnjo42cjg458tzCxabyAU5In1NuMEm86OPmaElROj3YXud3exSgCnGcA3ZxamAg
+	 GBNNfhs3zUsQVG3JvTK6StIZ3Ek/dYYu0XTtTittvGli2lnnwMhTYaoysgHgvURnpAkI/
+	 /7dj6OBFWQ8GLvRGZionoUHlWAbvCR0gUA8tX95okxlDCMHrIWOkwQdiGomjp72+ytOrb
+	 KzQJCFy4ND0IR2GpYBL184+dq82wUb6KqLROjM0VIvLCTy0ght3SGVZYAaT2Gf5ox1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KOe3zBzsq+FTm9ft1tIt2EBU4MdtYsPGvCKAG89Pm48=;
-	b=Hvwx1lpo9hiKZLm9OJmge4rSddY8d5gXtqsuPXsrLbhm6Mulj5FxXaheT+vcEp2GaYgK
-	 o97fX/pWSjgC7XUYhwXvphWrYE1G/6H+sGRnNODFN05bj9UxiW1KM8sQRUCBrbT7fPFJl
-	 dvQ2aYWqJDWQqR59Qy3dXQICOJRlSdU8qn9F15qNE0Xc3vsPgKbtdFHvQT6/naxmoxa1v
-	 ptZ0VI5pkYKXxdeNPFRaAbvNIZ2J2iBI3bzJJc87fG3MM72WS/Ca1LYEcjQOiuhO22Dqb
-	 iHne0UOGFxrrcZiUkfE1nU1Fyh6l71j66YDb4BpoxUdL+9n5yr0LJnEstlYv0GxpNjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428569;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mmiXCe11bwUmtc98cNaOKb2axK/4HVaZ0Vu/H/3LfU0=;
+	b=t2eS2q5OW4mCOgy4Pg6liUXZvVoW1oTtCFzj/GQugTZnT2Klo94a64Jef1+g6xiVOVDv
+	 cmXJRRfW3iZPV4Ho/edO/id+7ASRNjBL8qB+Ue3U7vYw7yxvJeKWGbfUypwD6yYrSv8jG
+	 iTI8YTbqbFIiqM6+V/tJ0IsuH75YFExm3faDAJhl2HfoO0cvasPMLKePX2JiuiahsUUpe
+	 v31JUdwdtOwzctJGPzjNQZhbpxoXGNeaSwTzoBYLv/6i+K3fS/ZcI7BFdPTdYNoXGTrLu
+	 LKFougUIf6ANuxMHcWAlP5tbNqjoF92s+nmeoLgIacn18H8t7HXx5ms+Stg6WTtZ5og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGDbjPYD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=br5L74w0;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E527606A324;
-	Wed, 16 Dec 2026 13:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450C4606A320;
+	Wed, 16 Dec 2026 13:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450C4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGDbjPYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654E41F01562;
-	Wed, 16 Dec 2026 13:23:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427414;
-	bh=KOe3zBzsq+FTm9ft1tIt2EBU4MdtYsPGvCKAG89Pm48=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hGDbjPYDOkX/kK1wQWCc9XUWKCj25DD2fD9rDYpsiOSFO3vLWOymgVVdvUUL0oKpK
-	 hvYHMkGMr0Htexg0+rLS0joKqsCsPfsmOzs1C3IhBJKRjoWMqCnwYEboQmDep4pcLH
-	 rOVZ0GLq7releOVDsF25ScnXjN/y8Q/+SCUaWs8pzjlu2fABKLsGS3JD7pd6jy8X8C
-	 fyP3a2RdnIdxBSskRHPDNz0yrQ9j6PKV3QUNSun3l8kPNSD+j4lL1kIDCJg+Ysiwc9
-	 Gn/Zd0KsxE1ksoxr4NFWyZgaZE+31JcD5TUIugZ+YxmQFwMfbPdCzmkcnr/tgycjlU
-	 K7HfR2a2wzCtQ==
-Date: Wed, 16 Dec 2026 13:23:23 +0000
-From: Lee Jones <lee@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=br5L74w0
+Received: from localhost (localhost [127.0.0.1])
+	by inva130.nxp.com (Postfix) with ESMTP id CA52E6000094;
+	Wed, 16 Dec 2026 14:42:41 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id y2cTK123jDAs; Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
+	by inva130.nxp.com (Postfix) with ESMTP id 7595D6000096;
+	Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 7595D6000096
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1797428560;
+	bh=mmiXCe11bwUmtc98cNaOKb2axK/4HVaZ0Vu/H/3LfU0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=br5L74w0+qrFNrK2zRGG+zeykMO66TI1Gc1r4P4gZN86qAnwcMVT5XosQPY1kJsX/
+	 Ef+EOAb+YFwSksaJAyR1Dl26+3CtLKqa3hsIpSwIEXQ17mkzyoLIg8I+DpNrcWsWtV
+	 ODDGVrr5x2yicweVX4IXW+o68dWFnoQvchQsutftncrt8UhimmGZmR0I0/yNUwUfmH
+	 xL1Pc1Xi4unoVUjq54Psbz6TzXh2zAKkbw3LnxULMb1MtmJQANO0fOfHFoRvBYWy5B
+	 2USp0cxu6fJxgTvyMuePA8FxEEVSe8qxX/EWfw20GA7qHU1s73E1EWx9FBEZkaI8c3
+	 bF6I8NhxlzSZw==
+Received: from lsv051416.swis.nl-cdc01.nxp.com (lsv051416.swis.nl-cdc01.nxp.com [10.168.48.122])
+	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id 2F40E20351;
+	Wed, 16 Dec 2026 14:42:40 +0100 (CET)
+Date: Wed, 16 Dec 2026 14:42:40 +0100
+From: Jan Petrous <jan.petrous@oss.nxp.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>,
+	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
+	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>,
+	NXP S32 Linux Team <s32@nxp.com>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev,
-	linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
-Message-ID: <20261216132323.GP87716@kernel.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
- <sashiko-outbox-250013@kernel.org>
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bogdan Hamciuc <bogdan.hamciuc@nxp.com>,
+	Ionut Vicovan <ionut.vicovan@nxp.com>, Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Chester Lin <chester62515@gmail.com>,
+	Matthias Brugger <mbrugger@suse.com>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
+	netdev@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-pci@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH RFC v4 03/15] dt-bindings: PCI: nxp,s32g-pcie: One PHY
+ per lane
+Message-ID: <ayKVUNsYY9ER+U5+@lsv051416.swis.nl-cdc01.nxp.com>
+References: <20261125-s32g_serdes-v4-0-3bfe0589be8d@oss.nxp.com>
+ <20261125-s32g_serdes-v4-3-3bfe0589be8d@oss.nxp.com>
+ <awcKsk6KvpnNTbaj@SMW015318>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -93,46 +111,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250013@kernel.org>
+In-Reply-To: <awcKsk6KvpnNTbaj@SMW015318>
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+Hi Frank,
 
-> Thank you for your contribution! Sashiko AI review found 17 potential
-> issues to consider:
-> - [High] mfd: macsmc: use-after-free in apple_smc_fops_ioctl() after
->   device unbind
-> - [Medium] mfd: macsmc: IOCTL_SMC_WRITE ignores FMODE_WRITE on /dev/smc
->   fd
-> - [Medium] mfd: macsmc: missing APPLE_SMC_WRITABLE check and late
->   allowlist validation
-> - [Medium] mfd: macsmc: raw /dev/smc ioctl UAPI in MFD core with
->   undocumented allowlist
-> - [Medium] mfd: macsmc: commit message mischaracterizes 6-key write
->   allowlist
-> - [Medium] mfd: macsmc: Missing index bounds check in
->   IOCTL_SMC_GET_KEY_INDEX
-> - [Medium] mfd: macsmc: apple_smc_probe() omits OSWD and NATi for
->   macsmc-wdt
-> - [Medium] mfd: macsmc: kernel-only BIT() macro used in UAPI header
-> - [Medium] mfd: macsmc: UAPI ioctl structs have implicit padding and
->   32-byte key cap
-> - [Medium] mfd: macsmc: unconditional /dev/smc registration and
->   unfiltered key reads
-> - [Low] mfd: macsmc: return -ENOTTY for unknown cmd in
->   apple_smc_fops_ioctl()
-> - [Low] mfd: macsmc: implicit padding holes in new UAPI ioctl structs
-> - [Low] mfd: macsmc: commit subject violates MFD prefix and
->   capitalization rules
-> - [Low] mfd: macsmc: invalid SPDX license expression in UAPI header
-> - [Low] mfd: macsmc: apple_smc_fops_ioctl() returns -EINVAL for unknown
->   commands
-> - [Low] mfd: macsmc: ioctl magic 'S' conflicts and lacks
->   ioctl-number.rst entry
-> - [Low] mfd: macsmc: commit message misdescribes IOCTL_SMC_WRITE key
->   allowlist
-> --
+On Wed, Nov 25, 2026 at 10:20:02AM -0600, Frank Li wrote:
+> On Wed, Nov 25, 2026 at 10:33:45AM +0100, Jan Petrous via B4 Relay wrote:
+> > From: "Jan Petrous (OSS)" <jan.petrous@oss.nxp.com>
+> >
+> > The SerDes binding describes a link with one phys entry per lane,
+> > <lane PHY_TYPE_PCIE 0 0>. Allow up to two entries on the root port, and
+> > make the example reference lane 0 that way.
+> >
+> > Signed-off-by: Jan Petrous (OSS) <jan.petrous@oss.nxp.com>
+> > ---
+> >  Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml | 6 ++++--
+> >  1 file changed, 4 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml b/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > index 66a050028278..b90d169f57ed 100644
+> > --- a/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > +++ b/Documentation/devicetree/bindings/pci/nxp,s32g-pcie.yaml
+> > @@ -57,7 +57,9 @@ properties:
+> >          maxItems: 1
+> >
+> >        phys:
+> > -        maxItems: 1
+> > +        minItems: 1
+> > +        maxItems: 2
+> > +        description: One entry per SerDes lane of the link.
+> 
+> Needn't such description, that's native means for phys.
+> 
+Ok, I will drop the description in v5 and keep minItems/maxItems.
 
-Plenty for you to work through here.
+Thanks,
+Jan
 
--- 
-Lee Jones
