@@ -1,63 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451231;
-	b=pmSYhSEBpqLDTTS6lU1o53K+F8fifa7opjkXx5rIZvrIwGN4y5LbGL/kYxzl4lbrV6UN
-	 jX4B14okBPsW20j94e0Xr/9xLRscola541xsCbI4bOIf7RVNrd5+KSyE6UuyFJSHalTUx
-	 Jv5xXDZ/hTIR9KNKcxxZ2L8FhFfUh5uegsKQ+iRfATDJQ3b2Bsilbib0ui2j/6Yc+PY8k
-	 TQ14KheW/6Ze2zFPAPyYG8ix4kVu3uqpy9sb0naTA/7fCfjku0YoyMx6W4vHYmAoMxxJ5
-	 zMMPbCkiGIMAko4fHlpzj5bkvltac50vCDetgMGZL8g4eQb/+k5r0ntJUTmybtYNV3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451231;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=223/qSh8qGYxA3EeZKimMJz6EUHRD0vxRLdJ57ybm5w=;
-	b=eTTjafvZfyIkpgxqVpk1Ez8Vb3HG4zy2w3mfgAp7XLIduEDXiZz8m2wihwbO+nGIY2fH
-	 FPte1OhWrtrnhlEBSuIa+6T0QwZlBLXAavKJ9EI0hVUgupa+zfSX8ZUJzkaXpHzgA5TBq
-	 0+4ZL1O52OlgCGSbSdFkufAdFWREJXhsM/Brag8AbGdgktkvXR2Ddyul4zw/6aP/G0FLM
-	 KDEl67YfjP/cegOIKPaSYhTx0uhMrdCyEUkMAu0Nf9hGR13xsujd5jgfAuzicEmG7dGaH
-	 S+9wT4LFEsyJb29hdrX2/Tp7D+LF2NcKS/KqXOhMB1dNfDnpY9qrof0UKRqwyeM5vwQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.84
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797451720;
+	b=pDosyD7uQ/3g2uEAAFJBcimy+QGnPm8TVXWLChVUvfB5rjm1WCRwk3u2tAwUL0JbgZWC
+	 +qFKXufDEmol3TuG9bSy9uvJvDv19F0vLyToVgqOsTisysPNra5XCFEMrAmPDxvwf5zpO
+	 aL6t+m6nuuEvwsZKvE3tnia5xZoiJF9+zkDdq9UeWxKGR20i4uH/qyWNOBJRDIaOZPM11
+	 vW0gpCkeynLl96PT9c19NhEsqf+YA479Opv9EDy8Fzz0Latx5mBN3w+lSeKJV32P9GPwn
+	 8k9pjwbRPOZQ0Typ5EPfnX/uoo8pvOeWslFm9JrYSWPGmMVsg/P04L1bbfJUcQDuApg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451720;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VJEiQG6qqOmfpvPFAGCoL8NlZDy75FFRbrngj8oT8Tg=;
+	b=AJ/uEQ7X4YhReyhW59RKWxYX5CzoH6FkJOsR4pCLvEEXFRp8DkktwvynLRQ7aYb17TEM
+	 xV2ZMbkUmu2DHW4A2PptGqmAGpcikf37u4sGg7husmb3KsL9rhLN9UmVuFpsphRUQHXc8
+	 fp9MU/3eLWJ0cCfXUMoCer1pzFKjjJWAdrymcHg4Z6JoL8TtkyN46VjfIjLVEZ44BbHzX
+	 NyNxZaRRr+tgpmDEtCf/vCum+XRmg2Z9ERleMgbHWCbqtOz4uys71WFc/10g/6EbN+pS/
+	 PdV8tbY8clBqAuAyhKkG3PsFop6+DEijf2jtBks9McWDT8CiCdrp8XhCoQ8bQFuSnOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b="ixr/Szj9";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.84
+Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022084.outbound.protection.outlook.com [52.101.101.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B67606A31D
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 20:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B67606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 7FE5B10F72;
-	Wed, 16 Dec 2026 21:00:28 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 679BB603E03F; Wed, 16 Dec 2026 21:00:28 +0100 (CET)
-Date: Wed, 16 Dec 2026 21:00:28 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Rosen Penev <rosenp@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Pali =?iso-8859-1?Q?Roh=E1r?= <pali@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
-	Rob Herring <robh@kernel.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Niklas Cassel <cassel@kernel.org>,
-	Alex Williamson <alex@shazbot.org>, linux-pci@vger.kernel.org,
-	Paul Cercueil <paul.cercueil@bootlin.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 1/3] PCI: Save Root Port state before resetting it
- with reset_root_port()
-Message-ID: <ayLt3G3jYPnIUBsp@wunner.de>
-References: <20261210234128.373447-2-rosenp@gmail.com>
- <20261216192752.GA2696141@bhelgaas>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9383606A68D;
+	Wed, 16 Dec 2026 20:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9383606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ixr/Szj9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=S/XegPsh/PxDGh2uU8sHW4BmCMMqlaQRpEOPxW6rOxSXI7KRenECy1mkigXf4tE2epibr6cys8xvU6caEBWQAGr/DH2cpyLe12Fvo0c1qeawTkx2rBohL/D1uipeDiHlud0RCuPCYxdQDRg9vV4lW+iVQlNOj7y9Mw8fIeDnooIwbX49mesXrBQ9D32jhNXsUrU948wHIwgNnhDUh9Er/nzTBJSzIHjvjGhu9hhjybovue9y8cQsfFdZ7T/b9T6coDJ+U7v/t0mctv8NxR0NexRxYcYYj6/zvhMbYqzKsqc+oql5G24S1BAqM0HNKjZkm/VcV6jqojpZ7Xb/X8lcNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VJEiQG6qqOmfpvPFAGCoL8NlZDy75FFRbrngj8oT8Tg=;
+ b=E1hc4xYqp7lSCNhaoBRgpC3oisSx1vGI9lm4zx70rcOnljoYjOQPgFQsok1xXAvHG6gDoAjZrLNpKBW/qqYEdt0OhZlpjwbdb0lf3AWcwGNiCVyEmfD7AFygiK5v9C5yCX3qLQ/Qba05lgxnOPdk6gv876/n+auzTzGBHwyZTc2R2gnZYVKbYHIUfs8NCV/RVVgN/cYdMCLf2mxwMNgwhwpgxuW8v3WJtYPGqWrAdN5/iXTLN0dOhcRlZAUGKGKrhsTYjmuOI/InFdFkTmAUvkRBek++T00nIaRa3WwstLQkFfmSwzmUKostvP3N3DAthp+qUW9u1HoFqa1Pp8VrzQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VJEiQG6qqOmfpvPFAGCoL8NlZDy75FFRbrngj8oT8Tg=;
+ b=ixr/Szj95N64LkrRioRjq17QEkbMjTCYA/kukTx+YGQx6KTKgHMxBUlTxTEB/QkfnU+uQ3u4fhOMz807C3NhRd1+MkMijTuByR+2V+ndf2lwmyds/CNtD+3RKyplQ/Fmytm7hcPcwrxcbr5KOLYJ36WI7wr/k9K+A/BeQMLwf9s=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CWLP265MB3347.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:e4::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 20:08:33 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 20:08:33 +0000
+From: Gary Guo <gary@garyguo.net>
+To: Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	Markus Probst <markus.probst@posteo.de>
+Cc: rust-for-linux@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-pwm@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: [PATCH] rust: doc: fix incorrect rustdoc indentation
+Date: Wed, 16 Dec 2026 20:08:03 +0000
+Message-ID: <20261216200806.1110049-1-gary@garyguo.net>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: LO4P123CA0093.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:191::8) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -67,69 +118,233 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216192752.GA2696141@bhelgaas>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB3347:EE_
+X-MS-Office365-Filtering-Correlation-Id: 003db3f9-2669-42b1-c7fc-08df5bb05c1c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|366016|7416014|376014|56012099006|3023799007|921020|18002099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261102130727099003|261009221227099003|261009223327099003|261102123227099003|261009223027099003|261009221727099003|261009220027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	RWI9M6TG/csGVhIhBIUk2n3NZJWlanI48Zj5lOJo9LwRT1xoTsv0sEuRM7rA8cmxJQyqcVY6C/CdE9cCXhbPYB0dbCFpFWNFqZjrhfLkGNTwGu5Krz80fKkZVZGHjfwBRZGovB3ijyeBflcrZSRIF5XXkTIdpdCMR2C3KtqcsvWxU/reAv44fxE5eVOTLlEfe7P0yxeECW3bHSMZoDEadcGx7565ibiimC2vpmdY0XpeQL8QuQ2y2RfSjWEALPuh7YrwhKMhcTkH57+hoc8JHektU70R8pEmIWDDzTV8gN4QntSXqxN16+HZfsnpnwIEVhIxP1bY7GhlytgvR4TGvx1JDIgeygkP5usJJcyeU/qV7A+xdQaQkhJ/obRYJxZ667Gu3La+bowQNrgyCsmhTEZmmmZ7Jrg2BhfpfhDNOSCDOpEaBHuZkFUPy7mTMFtLEMhBimDFCjxI7aw897OQkBvcYX649ofruHUuCc3pMpC4IDBlGEuQDZxnBD7NBb91MKBFYpZuOlnT/KpKu6DlP+PrRmYGR7kcQ00YDyByt0d0k7n8GbvPSpz+wJNxt/9It8Lg7j6pdXSJdMFJonJ58fbdOPFon+MF9R0+SKDA2qrBh1Ytt50IWaZmMdWNflELk1ZKP/E2KE9AGgiCpsZP2eu6vj5UAA4NHwzPOSirWCmBpnY+YprbyYjjFgXk2F03QwV3rkCkpOotd+e8Dnu82A==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(366016)(7416014)(376014)(56012099006)(3023799007)(921020)(18002099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102130727099003)(261009221227099003)(261009223327099003)(261102123227099003)(261009223027099003)(261009221727099003)(261009220027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?1FDM1wJo2t7hSEIp1HyBvPrnz3ymvppbINT9gSxJuGg7/nRUs5s6prVOUxp/?=
+ =?us-ascii?Q?MF5DwGCUhQd0Z2ewT7MSIbL6cVn5c9uyUOS8aQBg+eZoL83U8zlVFq7lsji3?=
+ =?us-ascii?Q?1WGna7iQwgGcCoJ/EM8b5O56xo8Kzo8XJLOCXNmltspKPBGBSnaWmV322OdY?=
+ =?us-ascii?Q?VmRBlxq6gHoPGD0Hz6Glgnp969LJbQxuusSG5Z3c2ybRx/LiZYAzzavu2Ues?=
+ =?us-ascii?Q?Rw58oSODSup1O0VPJHXBAJaaD/EfNr4P05e0DmJkdbyYGtNW7mI71DJ1KA1O?=
+ =?us-ascii?Q?4P2wcHfu/QzPCxjzfdkZB0p08Ihwmvn61+ZSwYMx3nXQv7LRazU/HCPnE3NE?=
+ =?us-ascii?Q?48+FiJhIggqPNjP/yTtmOVF8zRudZ6h/rOrj+VrM7EcytlS0acRhuSdOq6ql?=
+ =?us-ascii?Q?sZvO+7fS8a4QxqoR6VOI8znIPRe3xqS1vQocp8Z9YiDWq7cVuAU0PbePSmWP?=
+ =?us-ascii?Q?rmtaqDk+vMqK6R+tFPboMzQRWf69KbYiXPWZwzXjuOybhBG6tVtEgKAfJqJm?=
+ =?us-ascii?Q?Ex2k0ZFmqm9WS38kOC+jfC11RZwBDM1kFYyoQZFng9v5TEUoxppCEWZfL1az?=
+ =?us-ascii?Q?n4nacBARlFnRRxetZFwaX2QvNBzTKGHz1mSKs5lCAob1XrJcFT0LlHIzzxIa?=
+ =?us-ascii?Q?+z3fqMgPwNfkiCE3ltIlbznYVJM/ttcILIebF9Q08aG1jhyXvY9EiqwkhmrD?=
+ =?us-ascii?Q?KhUz3B1F0PoUEcTdOeD7I0XTDmWjOARgzw8V0uyuVvp4fN4AfvgN4Eax8Lqb?=
+ =?us-ascii?Q?r41r4GcY+ysTKksX/TFKPmhLeeajeqe2k5kd43BSQ/CHEbSwww0ZNFJDCVSv?=
+ =?us-ascii?Q?KQE5NpbcQfOLrtdmR/P32rZPDAWo//NOWMwchtKAW4no0DsrIQAl2QfZpTMx?=
+ =?us-ascii?Q?6BO5BFuX06bqCCG6JBRC+fM58Ok0C90Xr68MKm7zI2JjRz9gIIjq0gSc54rh?=
+ =?us-ascii?Q?H+EsClDKdnC8/tasdb7u4uiA5I6AWz9Q8H/2P3zM91FEk19nyt+NmZgMkhp8?=
+ =?us-ascii?Q?DiUOSRVuhy+Yxmr7gyTQyXKXyJ73dfwMCLIoKf5B8cWDvprcmPJQ0LS+cVSB?=
+ =?us-ascii?Q?rj/GtUPd1iDgYcTm2cQ7ngoeATgD2oRpwbe5wpD8svue66oMAIryJoJZc+Ro?=
+ =?us-ascii?Q?3fOB+AzxGywiwSSFqwkYMI2p1I9zoI3omdXr10cL+FHsjosldffdOpkKVFWb?=
+ =?us-ascii?Q?wHa8epn2YDOrOFcFqI787TZMOcUfcMr4mdYP3SgoTyqdvJ4zdxK1fRtbLGdo?=
+ =?us-ascii?Q?hfIyOe9Xn9088HsLT3nNDuaAi5BSiADusOmfsZfkPkDP3q/woN2F5oc2CGWZ?=
+ =?us-ascii?Q?0jNnCIbJ6EQfdd2NegXSeQ8q2VgvrGSbNMiKbKbvMSVKva/vTgoyoLJ+cFg9?=
+ =?us-ascii?Q?9PBVEwNv8YImMuU36cOyKRSNRh+GB43r/tzPy/Q3XSOKZWri3MFqDdupppK7?=
+ =?us-ascii?Q?oQF57R5u2I6gPDxglxLUzR3k++j2WjhmwTZaNlQONN3UW1TxzzbpN6iSXRo+?=
+ =?us-ascii?Q?84ZKrrLOMgmovBvsGmVcS6nyStRtl/X9vfgvw20MDKiVEbT4VH638GA5nPRD?=
+ =?us-ascii?Q?WH82Cprpy3/P0SH5OKu1V0Ae2rE9Ab9nSrPXwRhRaTj0k+NoPIjeGyeYJ6a9?=
+ =?us-ascii?Q?h71a1pafkPGgKfYVx1wE+a72QApFwZHD5t3VKeb4aBKKrO+h7MkH6BYqYj6v?=
+ =?us-ascii?Q?kuzLUMAfwv6jBnMbRZSf8+8ggMToluRq5hYM5MSVAqvoc8RO8CJ8i3t7/NTG?=
+ =?us-ascii?Q?rQ2Jim/sag=3D=3D?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 003db3f9-2669-42b1-c7fc-08df5bb05c1c
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:08:32.9892
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ytK2oLNtBarll76OXtoNF8KY9GSPTQiDASbbVOixdMApmVxqGP5m0jiUVNH9/SEiY/xM/x/eCT04DES8hdkKkg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB3347
 
-On Wed, Dec 16, 2026 at 01:27:52PM -0600, Bjorn Helgaas wrote:
-> On Thu, Dec 10, 2026 at 03:41:20PM -0800, Rosen Penev wrote:
-> > pcibios_reset_secondary_bus() restores the Root Port's config space after
-> > host->reset_root_port(),
-> 
-> This was added by 3fc686d550f6 ("PCI/ERR: Add support for resetting
-> the Root Ports in a platform-specific way"), but looking at that
-> commit again, I don't quite understand it.
-> 
-> pcibios_reset_secondary_bus() takes a PCI bridge device "dev" and
-> resets all the devices *below* "dev", not "dev" itself.
-> 
-> But if we pass a Root Port to pcibios_reset_secondary_bus() we instead
-> reset the Root Port *itself*, not the devices below it, which doesn't
-> seem right.
+Rustdoc strips shared common indentation from code blocks. These code
+blocks have a "///```" instead of "/// ```", causing the common indentation
+to be zero and thus the leading space of code block is not stripped. As a
+result, the rendered docs have a spurious leading space. Fix it by adding
+the missing space.
 
-My understanding of the commit message of 3fc686d550f6 is that
-without the platform-specific reset, the Root Port is not in a
-usable, pristine state and that a Secondary Bus Reset is therefore
-not sufficient.
+Signed-off-by: Gary Guo <gary@garyguo.net>
+---
+I leave this as a single commit as they look like copy-pasted from a
+single place, and trivial enough to be taken via rust tree or
+driver-core tree. I can split this up if people prefer.
+---
+ rust/kernel/i2c.rs      | 4 ++--
+ rust/kernel/pci.rs      | 8 ++++----
+ rust/kernel/platform.rs | 4 ++--
+ rust/kernel/pwm.rs      | 4 ++--
+ rust/kernel/serdev.rs   | 4 ++--
+ rust/kernel/usb.rs      | 4 ++--
+ 6 files changed, 14 insertions(+), 14 deletions(-)
 
-Resetting the Root Port results in a Hot Reset being propagated
-down the hierarchy, so it implies a Secondary Bus Reset.
+diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
+index b4ff25c830fc..d2ada16192bc 100644
+--- a/rust/kernel/i2c.rs
++++ b/rust/kernel/i2c.rs
+@@ -252,7 +252,7 @@ macro_rules! module_i2c_driver {
+ ///
+ /// # Example
+ ///
+-///```
++/// ```
+ /// # use kernel::{acpi, bindings, device::Core, i2c, of};
+ ///
+ /// struct MyDriver;
+@@ -301,7 +301,7 @@ macro_rules! module_i2c_driver {
+ ///     ) {
+ ///     }
+ /// }
+-///```
++/// ```
+ pub trait Driver {
+     /// The type holding information about each device id supported by the driver.
+     // TODO: Use `associated_type_defaults` once stabilized:
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 769d01d23429..3ef12e227cdc 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -155,7 +155,7 @@ extern "C" fn remove_callback(pdev: *mut bindings::pci_dev) {
+ ///
+ /// # Examples
+ ///
+-///```ignore
++/// ```ignore
+ /// kernel::module_pci_driver! {
+ ///     type: MyDriver,
+ ///     name: "Module name",
+@@ -163,7 +163,7 @@ extern "C" fn remove_callback(pdev: *mut bindings::pci_dev) {
+ ///     description: "Description",
+ ///     license: "GPL v2",
+ /// }
+-///```
++/// ```
+ #[macro_export]
+ macro_rules! module_pci_driver {
+ ($($f:tt)*) => {
+@@ -265,7 +265,7 @@ macro_rules! pci_device_table {
+ ///
+ /// # Examples
+ ///
+-///```
++/// ```
+ /// # use kernel::{bindings, device::Core, pci};
+ ///
+ /// struct MyDriver;
+@@ -293,7 +293,7 @@ macro_rules! pci_device_table {
+ ///         Err(ENODEV)
+ ///     }
+ /// }
+-///```
++/// ```
+ /// Drivers must implement this trait in order to get a PCI driver registered. Please refer to the
+ /// `Adapter` documentation for an example.
+ pub trait Driver {
+diff --git a/rust/kernel/platform.rs b/rust/kernel/platform.rs
+index ac0a012ae1bb..34da8efc5f5f 100644
+--- a/rust/kernel/platform.rs
++++ b/rust/kernel/platform.rs
+@@ -165,7 +165,7 @@ macro_rules! module_platform_driver {
+ ///
+ /// # Examples
+ ///
+-///```
++/// ```
+ /// # use kernel::{
+ /// #     acpi,
+ /// #     bindings,
+@@ -204,7 +204,7 @@ macro_rules! module_platform_driver {
+ ///         Err(ENODEV)
+ ///     }
+ /// }
+-///```
++/// ```
+ pub trait Driver {
+     /// The type holding driver private data about each device id supported by the driver.
+     // TODO: Use associated_type_defaults once stabilized:
+diff --git a/rust/kernel/pwm.rs b/rust/kernel/pwm.rs
+index 8aa47304bec3..684deb68b33e 100644
+--- a/rust/kernel/pwm.rs
++++ b/rust/kernel/pwm.rs
+@@ -719,7 +719,7 @@ fn drop(&mut self) {
+ ///
+ /// # Examples
+ ///
+-///```ignore
++/// ```ignore
+ /// kernel::module_pwm_platform_driver! {
+ ///     type: MyDriver,
+ ///     name: "Module name",
+@@ -727,7 +727,7 @@ fn drop(&mut self) {
+ ///     description: "Description",
+ ///     license: "GPL v2",
+ /// }
+-///```
++/// ```
+ #[macro_export]
+ macro_rules! module_pwm_platform_driver {
+     ($($user_args:tt)*) => {
+diff --git a/rust/kernel/serdev.rs b/rust/kernel/serdev.rs
+index 17ca504b7f8d..ec7d5cdbe9d7 100644
+--- a/rust/kernel/serdev.rs
++++ b/rust/kernel/serdev.rs
+@@ -307,7 +307,7 @@ macro_rules! module_serdev_device_driver {
+ ///
+ /// # Examples
+ ///
+-///```
++/// ```
+ /// # use kernel::{
+ ///     acpi,
+ ///     bindings,
+@@ -353,7 +353,7 @@ macro_rules! module_serdev_device_driver {
+ ///         Ok(MyDriver)
+ ///     }
+ /// }
+-///```
++/// ```
+ #[vtable]
+ pub trait Driver {
+     /// The type holding driver private data about each device id supported by the driver.
+diff --git a/rust/kernel/usb.rs b/rust/kernel/usb.rs
+index 993760ff332b..6bb1e63bf973 100644
+--- a/rust/kernel/usb.rs
++++ b/rust/kernel/usb.rs
+@@ -251,7 +251,7 @@ macro_rules! usb_device_table {
+ ///
+ /// # Examples
+ ///
+-///```
++/// ```
+ /// # use kernel::{bindings, device::Core, usb};
+ /// use kernel::prelude::*;
+ ///
+@@ -285,7 +285,7 @@ macro_rules! usb_device_table {
+ ///     ) {
+ ///     }
+ /// }
+-///```
++/// ```
+ pub trait Driver {
+     /// The type holding information about each one of the device ids supported by the driver.
+     type IdInfo: 'static;
 
-The AER driver performs an FLR if a Root Port itself reports an
-Uncorrectable Error.  That would probably be the equivalent of
-performing a platform-specific reset.  I'm not familiar enough
-with PCIe host controllers on arm platforms (which are the
-target audience of 3fc686d550f6) to say more about this.
+base-commit: c8346416fe41411b5b119882dffbec155e3ba82a
+-- 
+2.56.1
 
-> I'm not convinced we should be using .reset_root_port() here, but if
-> we do, this feels like whack-a-mole where we might have to do this in
-> many places.  What if we updated the save state at the point where we
-> change the RP configuration, as 581cf67cb6f6 ("PCI: Update saved Max
-> Payload Size in pcie_set_mps()") does?
-
-Long term I would like to update the saved state whenever config space
-is written.  For PCIe Extended Capabilities, that can't be done
-efficiently because we'd have to traverse the list of saved capabilities,
-check whether the written register needs to be saved and update it if so.
-
-But David Matlack has a series pending which promises to solve the
-efficiency problem:
-
-https://lore.kernel.org/r/20261215215406.985352-1-dmatlack@google.com/
-
-I've reviewed v2 of that series and I'll also review v3 in the hope of
-expediting its acceptance.  David's motivation is to address issues in
-liveupdate, but the series is useful beyond that:  It changes the way
-Extended Capabilities are saved.  With that series accepted, determining
-whether a register write requires an update to the saved state becomes
-a cheap hweight operation.  Many arches have special, high-performance
-instructions for that.
-
-So I envision that we get rid of all the manual updating of the saved
-state and we drop almost all pci_save_state() calls.  Instead, we update
-the saved state when a register is written, so we always have an exact
-copy of register state that is never stale.
-
-Thanks,
-
-Lukas
