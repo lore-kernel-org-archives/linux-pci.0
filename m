@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422691;
-	b=cgEvfH2BAxWi1vdF3R4wS63UIXfXGMfcKUewJFc0XwF9MltUa/al7jeij5vX7xaes/Ey
-	 M6VJb9dStaU2VSG+rMMPmqktLN/TYiPej4hwpdKPWFwd4DtOJEkktw5D1f2jQ5lv9lucN
-	 RnvvTi8gmi+3fqxoQj29l65j4Ff2HvNDWo+eJC9+G6QoS5py5FG3DvjswrVM9fSSnrI9p
-	 ZNsoAi0thHCEyl9xVoczPaHOkm8AHefvSTA1ysZUR/BSbk84YS5+RFV0BeZVWpL9MSan0
-	 xdJ/+/uiK0Fd9zSforbDrKsa5z5EdyK8ZIEXgIpL5ZbjIlPfkIXcN3La0uARq0hc8jQ==
+	t=1797423052;
+	b=pGEygF1e4dGdGHw0/TUDq+cdtsKpSE0jXuWWYubtgtEWoxzXodQJ4KdP2f9ucHAPjlXN
+	 BbaUjGEH3Qk/Rh88kDveL1tDPJZtfA4BFX8+GaPx0VIns/Sm58LTqFWcHjgdgpJW0573z
+	 8BLPurA2GWybYrHBo3H58yDb7v7UlQgEy8DeTofh/07eiURZ+3/3/JQehqg9qBbfMZjSo
+	 Hcpp1uxS3Pd1Ts5TdH53tMz1Lr6qR7C3Z9ykYtFycawLdpRITMJ3ciW8KipBJpEhMO9iw
+	 x4jZiWyT+vubecCgPoNUHRO4U6QvHmzX5571Us6rdNQ5MaFUIMA/KA1khfo9WCaV+Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422691;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=WC3025YmPBQztS8lRbYqVqr3exbnqXlXP3yMi9tqwQE=;
-	b=4pk8mrwqGwnZtA6UN3CCWzrAGPirIgc/jR/ZP1HpsE5LbJWD5btjN80mSMOpZO6oaNLd
-	 mYIv8t6y4LDnun1PJFZgBz4fg5Sn6fTbYBMTg2H/AY+BnJO3zkTC55CiUN6r3+neCEIO8
-	 VSQhUcKAYvFNYwP1gUbxPh4R7XyWYpElRRRoKJWTfh/mMRGkUakzlAhUcfhrJVNcNEby9
-	 JgmJQb0cdqs+0H6rGpqGEk2U8AAPEm0S97FeKc9YPQTCCym1saMq2394jW/HqiT3QxDFE
-	 AFS1lUNH8w5XroUd8Uc0UzQuo4mUDKvuDBhd9WqzRdtLIhrlJtQrRJnkjJsQZkOslrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423052;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=S8Xs5t6tczk8fF1gzNIg+/YUWSERd7Qw6wEAfWAhqws=;
+	b=bc/EjHKUuwDMnZthbItLrpcPfu76HrJyFaZ2KNJaEnrXue6TY4+p+FvKTlYLSSJi7tOW
+	 vMe5fnmsG6xwR3b+oVugxCFmxIe6mwnLFD54Obz+hsOO/4rMtuxT7LVrHalEQRiisTGEH
+	 v2pBC1n4BfZ0HsHB2jaeR37DOAVlgZoTARfdpLLN9kxb8iHK0hQ494qqgBofLwwq56ryD
+	 o28FDSrfXtQzpGwOTrYvzKOw2s5CZHekRKHjHhe7gpC0Wq2sPzWS4tfnQb4N30+dUl3SG
+	 Gb5o0HxRCYMhdjzPTHoRzWvR2tkO5WKpl9d67wGi8jYsRzn7FH3Ppgn71/S4B9p2rnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=F7GxgOVL;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZY+ZCsPs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE09606A68F;
-	Wed, 16 Dec 2026 12:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE09606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E40606A324
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 12:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=F7GxgOVL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797422691; x=1828958691;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=WC3025YmPBQztS8lRbYqVqr3exbnqXlXP3yMi9tqwQE=;
-  b=F7GxgOVL+N4hdp6QnGjjzYVpqYP7PJ3SbqPUorzze3o3EEPY3E1i8DXV
-   gKmcnuUjPtfzRoLwZpEWiVnxPR8N+gCgTdao+/fPPGw8+FqSAr0rpdzH/
-   k8ModCCtCa8flwwHa8jQT3dpJX4OoAvruBYKfqXfNVbDRSKAPh1V7/D5C
-   HI1B+Hu38Ep5ZZof4PQgID2nuf+PNyAQ5oq2bHrLliPGjq5jW8py5TTvA
-   h4NSi0mov9HgZtQ4tGkN1/anu7kwsF3qU79cqRgIP6uzc/tJeg5rTScwO
-   fIMG4zeskG54ww4e+wPA1TVT908/mKUilnMWK2wDdprq1dqAhmN+f+Zkw
-   w==;
-X-CSE-ConnectionGUID: //DzoxJ7QumtV+KfojOPIw==
-X-CSE-MsgGUID: sAGHLrVEQRutrIGzAQn14g==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="36660750"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:04:48 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:7306]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id ef218a60-27b5-49cc-9154-5b1ef7f429b4; Wed, 16 Dec 2026 12:04:48 +0000 (UTC)
-X-Farcaster-Flow-ID: ef218a60-27b5-49cc-9154-5b1ef7f429b4
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 12:04:48 +0000
-Received: from dev-dsk-avivb-1a-8cc559d6.eu-west-1.amazon.com (172.19.102.34)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 12:04:46 +0000
-From: Aviv Bakal <avivb@amazon.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-CC: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, "Lukas
- Wunner" <lukas@wunner.de>, Kuppuswamy Sathyanarayanan
-	<sathyanarayanan.kuppuswamy@linux.intel.com>, Bjoern Doebel
-	<doebel@amazon.de>, <linux-pci@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Zeev Zilberman <zeev@amazon.com>,
-	<stable@vger.kernel.org>
-Subject: [PATCH v3 2/3] PCI/PM: Let EARLY fixups mark PME from D3hot/D3cold as broken
-Date: Wed, 16 Dec 2026 14:04:35 +0200
-Message-ID: <20261216120436.3025160-3-avivb@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216120436.3025160-1-avivb@amazon.com>
-References: <20261216120436.3025160-1-avivb@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZY+ZCsPs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D829E1F01562;
+	Wed, 16 Dec 2026 12:10:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797423052;
+	bh=S8Xs5t6tczk8fF1gzNIg+/YUWSERd7Qw6wEAfWAhqws=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZY+ZCsPspogpoUpjg5up+6Et25tfHtApqC/LAw7I7F9L/MajOsQ2l9mx8jihfg8Du
+	 JmkNlN/5XyJrV+MWNGEkaGTAReO8iO+xrPH0HBhCI/tdXi3pgqog5GJfvNj3/eEbYc
+	 2teB1bsJKlZTSUK4lCOuQIdzkIJHJ5ihfdKnJCa3NTL2bVPlKeiy/ElzexpQMc3g7e
+	 goGWESaOaDZEbgDUCt5PzSn9y+s3Smh0yqxyUN/EPm8FldOnW+S0MqKka6y64T/VAm
+	 jkuVXPGTiCO0zOE64Pa1aCmjYVNVnNke9arDBv4px9FyCfd2Px56OjqjoC5LQQrwNd
+	 X72peNoQyAM/A==
+Message-ID: <sashiko-outbox-272978@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] PCI: bwctrl: Fix failed-link retrain leaving link
+ at 2.5 GT/s
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paul Cercueil" <paul.cercueil@bootlin.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261216115906.103709-4-paul.cercueil@bootlin.com>
+References: <20261216115906.103709-1-paul.cercueil@bootlin.com>
+ <20261216115906.103709-4-paul.cercueil@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -88,55 +61,177 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Date: Wed, 16 Dec 2026 12:10:49 +0000
 
-Some devices advertise PME from D3hot or D3cold but do not send it.
-pci_pm_init() reads PME_Support after the EARLY fixups and computes
-bridge_d3 from it, so a FINAL fixup that clears pme_support comes too
-late: bridge_d3 has already been computed from the advertised value.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] PCI: quirks: failed step-2 retrain leaves LNKCTL2_TLS clamped
+  at 2.5 GT/s
+- [Medium] PCI: bwctrl: LNKCTL2_TLS stays clamped at 2.5 GT/s on -EAGAIN
+  in retrain
+- [Medium] PCI: bwctrl: Unlocked LNKCTL2 save/restore race when
+  port->link_bwctrl is NULL
+- [Medium] PCI: bwctrl: restoring LNKCTL2 without retrain desyncs LTSSM
+  and speed state
+- [Low] PCI: bwctrl: Missing Fixes trailer for commit de9a6c8d5dbf
+--
 
-Add a no_pme_d3 bit that an EARLY fixup can set, and have
-pci_pm_init() drop the D3hot and D3cold bits when it reads PME_Support
-for a device that has it set.
+commit de6b3212cc15b15972b593c9cff35e45f051e862
+Author: Paul Cercueil <paul.cercueil@bootlin.com>
 
-Suggested-by: Lukas Wunner <lukas@wunner.de>
-Cc: stable@vger.kernel.org # 7.3.x
-Co-developed-by: Zeev Zilberman <zeev@amazon.com>
-Signed-off-by: Zeev Zilberman <zeev@amazon.com>
-Signed-off-by: Aviv Bakal <avivb@amazon.com>
----
- drivers/pci/pci.c   | 2 ++
- include/linux/pci.h | 1 +
- 2 files changed, 3 insertions(+)
+> PCI: bwctrl: Fix failed-link retrain leaving link at 2.5 GT/s
+>
+> pcie_failed_link_retrain() will retry a failed link at 2.5 GT/s.
+>
+> If the retrain fails, it will leave the LNKCTL2 register configured for
+> 2.5 GT/s while the cached "bus->cur_bus_speed" will still be set to
+> whatever rate was used before the retrain.
+>
+> pcie_failed_link_retrain() tries to address this by re-setting the
+> previous rate using pcie_set_target_speed(). However this function exits
+> early when the requested rate matches "bus->cur_bus_speed", and fails to
+> correct the discrepancy.
+>
+> Address this issue by restoring the previous value of the LNKCTL2
+> register on retrain failure.
+>
+> Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 20eedbce0029..77c5f6da5d9a 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -3268,6 +3268,8 @@ void pci_pm_init(struct pci_dev *dev)
- 	}
- 
- 	pmc &= PCI_PM_CAP_PME_MASK;
-+	if (dev->no_pme_d3)
-+		pmc &= ~(PCI_PM_CAP_PME_D3hot | PCI_PM_CAP_PME_D3cold);
- 	if (pmc) {
- 		pci_info(dev, "PME# supported from%s%s%s%s%s\n",
- 			 (pmc & PCI_PM_CAP_PME_D0) ? " D0" : "",
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index aa3765a20a96..fefc82ef8d0b 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -419,6 +419,7 @@ struct pci_dev {
- 	unsigned int	d2_support:1;	/* Low power state D2 is supported */
- 	unsigned int	no_d1d2:1;	/* D1 and D2 are forbidden */
- 	unsigned int	no_d3cold:1;	/* D3cold is forbidden */
-+	unsigned int	no_pme_d3:1;	/* PME from D3hot/D3cold doesn't work */
- 	unsigned int	bridge_d3:1;	/* Allow D3 for bridge */
- 	unsigned int	d3cold_allowed:1;	/* D3cold is allowed by user */
- 	unsigned int	mmio_always_on:1;	/* Disallow turning off io/mem
--- 
-2.50.1
+[Severity: Low]
+This fixes a regression introduced when pcie_failed_link_retrain() was
+switched to pcie_set_target_speed().  Should this include:
 
+  Fixes: de9a6c8d5dbf ("PCI/bwctrl: Add pcie_set_target_speed() to set PCIe=
+ Link Speed")
+
+> diff --git a/drivers/pci/pcie/bwctrl.c b/drivers/pci/pcie/bwctrl.c
+> index 3b1122461ffd0..2a0126806797a 100644
+> --- a/drivers/pci/pcie/bwctrl.c
+> +++ b/drivers/pci/pcie/bwctrl.c
+> @@ -88,14 +88,26 @@ static u16 pcie_bwctrl_select_speed(struct pci_dev *p=
+ort, enum pci_bus_speed spe
+> =20
+>  static int pcie_bwctrl_change_speed(struct pci_dev *port, u16 target_spe=
+ed, bool use_lt)
+>  {
+> +	u16 old;
+>  	int ret;
+> =20
+> +	ret =3D pcie_capability_read_word(port, PCI_EXP_LNKCTL2, &old);
+> +	if (ret !=3D PCIBIOS_SUCCESSFUL)
+> +		return pcibios_err_to_errno(ret);
+> +
+>  	ret =3D pcie_capability_clear_and_set_word(port, PCI_EXP_LNKCTL2,
+>  						 PCI_EXP_LNKCTL2_TLS, target_speed);
+>  	if (ret !=3D PCIBIOS_SUCCESSFUL)
+>  		return pcibios_err_to_errno(ret);
+> =20
+> -	return pcie_retrain_link(port, use_lt);
+> +	ret =3D pcie_retrain_link(port, use_lt);
+> +	if (ret) {
+> +		pcie_capability_clear_and_set_word(port, PCI_EXP_LNKCTL2,
+> +						   PCI_EXP_LNKCTL2_TLS,
+> +						   old & PCI_EXP_LNKCTL2_TLS);
+> +	}
+> +
+> +	return ret;
+>  }
+
+[Severity: Medium]
+Can concurrent callers race on the LNKCTL2 save/restore when
+port->link_bwctrl is NULL?
+
+pcie_set_target_speed() only holds pcie_bwctrl_setspeed_rwsem for reading
+and skips data->set_speed_mutex whenever port->link_bwctrl is NULL (for
+example on downstream ports without PCI_EXP_LNKCAP_LBNC).  When sibling
+functions of a multi-function device concurrently call pci_dev_wait() ->
+pcie_failed_link_retrain() on the shared upstream bridge:
+
+CPU0                                 CPU1
+pci_dev_wait()                       pci_dev_wait()
+  pcie_failed_link_retrain()           pcie_failed_link_retrain()
+    pcie_set_target_speed(2.5GT)         pcie_set_target_speed(2.5GT)
+      read LNKCTL2 -> old =3D 8.0GT
+      write LNKCTL2 =3D 2.5GT
+      pcie_retrain_link() (sleeps)
+                                           read LNKCTL2 -> old =3D 2.5GT
+                                           write LNKCTL2 =3D 2.5GT
+                                           pcie_retrain_link() (sleeps)
+      retrain fails -> restore 8.0GT
+                                           retrain fails -> restore 2.5GT
+                                             <-- clobbers 8.0GT with 2.5GT
+
+CPU1 captures CPU0's transient 2.5 GT/s setting in old and writes it back
+on failure, leaving PCI_EXP_LNKCTL2_TLS stuck at 2.5 GT/s.
+
+[Severity: Medium]
+What happens if pcie_retrain_link() returns 0, but pcie_set_target_speed()
+subsequently turns that into -EAGAIN?
+
+drivers/pci/pcie/bwctrl.c:pcie_set_target_speed() {
+    ...
+	if (!ret && bus && bus->cur_bus_speed !=3D speed_req &&
+	    !list_empty(&bus->devices))
+		ret =3D -EAGAIN;
+    ...
+}
+
+On an unstable link with enumerated child devices, the link can briefly
+assert DLLLA during step 1 of pcie_failed_link_retrain() so
+pcie_retrain_link() returns 0, then drop before pcie_update_link_speed()
+reads LNKSTA.  pcie_bwctrl_change_speed() does not roll back LNKCTL2_TLS,
+pcie_set_target_speed() returns -EAGAIN, and pcie_failed_link_retrain()
+jumps to err: leaving the port clamped at 2.5 GT/s.
+
+[Severity: Medium]
+Does restoring PCI_EXP_LNKCTL2_TLS without retraining leave link state out
+of sync with hardware and bus->cur_bus_speed?
+
+pcie_retrain_link() still calls pcie_update_link_speed() after a timeout,
+so if the link finishes training to target_speed around the timeout,
+restoring old leaves LNKCTL2_TLS at the higher speed while
+bus->cur_bus_speed reflects target_speed.  Later calls from
+pcie_cooling_set_cur_level() to pcie_set_target_speed() then return 0
+early on bus->cur_bus_speed =3D=3D speed_req without restoring the throttle=
+ in
+LNKCTL2_TLS.
+
+Writing LNKCTL2_TLS immediately after a timeout can also modify link
+control while PCI_EXP_LNKSTA_LT is still asserted, and drops the follow-up
+retrain from commit f68dea13405c ("PCI: Revert to the original speed after
+PCIe failed link retraining") without updating the comment above
+pcie_failed_link_retrain() that still describes it.
+
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index c77c2c62e3593..4fbf02ae892a7 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -131,7 +131,6 @@ int pcie_failed_link_retrain(struct pci_dev *dev)
+>  	return ret;
+>  err:
+>  	pci_info(dev, "retraining failed\n");
+> -	pcie_set_target_speed(dev, PCIE_LNKCTL2_TLS2SPEED(oldlnkctl2), true);
+>  	return ret;
+>  }
+
+[Severity: High]
+Does removing the revert at err: leave PCI_EXP_LNKCTL2_TLS permanently
+clamped at 2.5 GT/s when step 2 of pcie_failed_link_retrain() fails?
+
+After step 1 succeeds, PCI_EXP_LNKCTL2_TLS holds the temporary 2.5 GT/s
+clamp.  When step 2 calls pcie_set_target_speed(dev, speed_cap, false) to
+lift it, pcie_bwctrl_change_speed() saves 2.5 GT/s into old rather than
+oldlnkctl2, so if step 2 fails (for example due to link noise or a
+hot-unplug mid-retrain), it writes 2.5 GT/s back and err: no longer
+restores oldlnkctl2.
+
+This reintroduces the hot-plug clamping regression fixed by commit
+72780f796468 ("PCI: Always lift 2.5GT/s restriction in PCIe failed link
+retraining"): any device hot-plugged into the slot later establishes DLLLA
+at 2.5 GT/s, so pciehp_check_link_status() -> pcie_wait_for_link()
+succeeds without invoking pcie_failed_link_retrain() and leaves the device
+throttled to Gen1 speed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216115906.1037=
+09-1-paul.cercueil@bootlin.com?part=3D3
