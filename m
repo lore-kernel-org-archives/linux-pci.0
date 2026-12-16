@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797425356;
-	b=2zM5V1sk0cLqz2mLfJE/aoGV7ETv61cOHZpb/tLWKfmXZ9XZUMqa1m4ioPKf5NMwNSXA
-	 E8MR/t3pUYG+Ey+V6MxkhIxtIhklHPNDVOvlWmES08As51klskY+VAr3JIfvsyTjKo0ZS
-	 dUB8QumJjrAZ4Y1vdnoPMxaMIyalYHJgEm9MGFDGI0sHZ+7bCbaZQuIQQp01WTLOBwnJ2
-	 PIGoMEaq6A5wQZhz188EXIYlAuzslcxCEcw1tjLp5XEn1952SgQHHscttyfF3azjuPfeT
-	 fwsF5BwqO2bLupB53hLguT8IRp2HyvmEVNYidOQUkRP5wl5p00hxlObvhddcpSbGAMg==
+	b=K9Yvnj+wgPP2bSRsrt5UoGeZ35AJP3j8yG72fmfnDH6RbHClF/CdVAATBo0nJhEBqYl7
+	 8uYTkefMPYzvFktkH/LZ6HFIudeW/69T0MB866JEp1cY7SHQrjEHq/oWiX1gN30ie23KP
+	 OEvzCW7n4UwoijJD2XjXhxgbIatoujXUNDOmGPh2TKkV9KEZGRh8m17uvifFbM25WgVJE
+	 qQ2UeDcivKvn9OraxBtFgIaHvmlthv0bHAISjUlmxeos1qjBrsdd+BftfBlqyRn+ckS0G
+	 ymO0sylSXaoNqqj+KE972Ky8dAT2oo2pz1DHYX5QG2EI46Ys6mAL7DMkoRJxAZ4SyBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797425356;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9UWu9nUjy07ofv5yKo5Eh7V/DGRS7ov8gHQYltJjXg4=;
-	b=ydHuaqzLjjvZPI38Ndisz2CINAu+bay5xpeNSCZ2C5Nnb3qVQUUpAdCWgOUTbflwHEYe
-	 GJAPV2tFcsM3+pz5cFtkzE3I+YOYppSXLq7GXuu72aK+K7/Ug0taMaTVSLvcihpGMjigw
-	 McA9Hge1oT4KQDwZaOtc0i8JKRzWyXlupkLt5CjjIr10aRN2zZSmeS0lg2d0ozC037Vct
-	 DaGMbYfOAeHwCgrcwnRKlojdfjniEJYuyjkUnxPk3U6dwTTWMpTUlBrY4YKvwAlYPo4lf
-	 4dyVxpT/tFEjwfoGBGuHOkC9yQobp7RMbcX1vo1JEwmmjXKP2hzmSFeVDmYbF1/kGjg==
+	bh=UQiVoGsB7PR23u+oPDCJ6CczVifG4X5zMKFrKCYxAQU=;
+	b=dzf+fCsKGUktGVEzIDJN54P5nKRzCU2Xq9b8X7WnS3Pzgo2BIWZwSSrvB46EntiLLjxi
+	 4pHJmFl1Ij0EjbmEB6P1uBg80sVwkOPmSSHfLi754RWJD0LQoESHX5IHd7jgpGTCATbRa
+	 k/jRbnhJOR57yIsen7D0kcWxm/8BFfIXsyDcoCr1sZcfTk0JwZ1mH7/33q6qnTH7RG3nX
+	 1uAY3xHYrWN27X+4CB4Lpwwhg6EAHo/Pb6FR48Uwp4mFZfwaJHJcj3xZDbXbf/8Z7OBfs
+	 fQamgm3bYcafE3UwU7/ZB6vH+SwElA7t0KBJZz3eWSB92LZ2BvnG2NwtYRHPWn7mBqg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLfnyMNO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baZxTy6n;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B63D606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A698F606A686;
 	Wed, 16 Dec 2026 12:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLfnyMNO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baZxTy6n
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797425356;
-	b=2sjrK40zBCpRJXHdEG9R9OPuK/utf7UEPYCx+xhMUaRr9TipSgXXoPfUX2mYQ8qhib2W
-	 Wj/veUq3F5xXLXrac0dV0Vzm/dXLcVqGpUxT7BJDjHMD4hJQvE/bSDALBhSJom4FAJ7rp
-	 JyxjkjMOU7968IttPotuIeTF9ZYaP51qTRrl0Pq4ChPBRZ1d+eMqrdniWVyGynwuwHMw1
-	 xyENca/JbPXAr+eW07GRGKBLVS46F1VE7pXmsF0etTfOj+3SKxFdYglL82michcRWZVld
-	 8Uu6VTRbQL7qh5QQsBhQsi1BbBi4jX/3BKlyCk3qaSRbQkVWS8XMeetD+8AxovKDOww==
+	b=gOwsp+NV4rj+2ZleV6G86j+GaNBLlXYKBgOWF2VPpFeTNOHUAK0k3ipeOeS5UjwVJ3Fa
+	 V9FBLOoiPrKmkJke5uWE8aEjptHSD9uupTi3Cxw+ean+mNLC8RANvW90UxGt1zcCfyzKP
+	 Zt7L0D5JjseAeN/BFEea+tztfYZ3yEFsW650TlkUf3oJf57yTUvpwVkYH6kNJ3OkfBhjC
+	 t3OeE7dvd/5poHQN7K0JvsA8W1y/2/18d0tnOravHWZVRveUe+cKfuKYkLtxavAyYB2TW
+	 ybjUV8q01TDCC2xv7xEMlDLxZMo4QRKcWknIH4OsD4GEApvYhQxptTl6bYba9tZQ3Ww==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797425356;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9UWu9nUjy07ofv5yKo5Eh7V/DGRS7ov8gHQYltJjXg4=;
-	b=YIwzRmcDdEMJ5UZeO9kMhzTVeujgS4h/IwjFXO3u7PT5PIM2/i18tHaQuSUhKY0kOO6Y
-	 46CLj64P2JEVLhruNnI7pihCj2/XPOt+/6yXERc5/+wHmIlhZa7I+axRWqcgxsPCl29AT
-	 54GF7lrkOLGvURhYk4lPslP6QqkVx0XDm265C5UeGhP/G6kR2M+UGOt9BWgllMX3hwOkl
-	 ReKLdF/DBPZbjZzICklPn7ExZjq2oV13N5apf5uqgFsK0FiIJi/WcMnugw+efDHu8xBYN
-	 bODTfvYF3iX3u85YPMNvvhCTw5kbITw/kHMLm+LlhPPyC6xfoIYppzWnLVlBFtscf9g==
+	bh=UQiVoGsB7PR23u+oPDCJ6CczVifG4X5zMKFrKCYxAQU=;
+	b=obqhb98ACWDQaAJIZOjYOtn7USY1/JyKfsBaRGsCx9SslyUqsUCyGrsEl4n9Y3Q5u3Dk
+	 bUDhlDhv9mEjuNoYzeMGvyRpf+UKhjFhudfBhewaDm5tGKs7fJcdDERrA6gNl4zxHP7I3
+	 QqHj1hVLEMzNzSFkheBkUgJcprKduNfEk4q0C/3EgLBWQGbqpbyFzcvuYYPMGMUZR+M4q
+	 nBx4sFqRd+UAhFGfMnl/su0iZKV6jG5GYEO0Hip2nA8AJyP7ZR8wHYDtiIH6NBIjKmkK1
+	 M8zmXlTNEgzDvrzmE1rLxY4ogP4FG6PZjumCYvjcfhAib4GRK4eXB3U++xNWjfFen4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5D97D1F0156C;
-	Wed, 16 Dec 2026 12:49:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 079751F01566;
+	Wed, 16 Dec 2026 12:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425355;
-	bh=9UWu9nUjy07ofv5yKo5Eh7V/DGRS7ov8gHQYltJjXg4=;
+	s=k20260515; t=1797425356;
+	bh=UQiVoGsB7PR23u+oPDCJ6CczVifG4X5zMKFrKCYxAQU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GLfnyMNOkIktKnK63NZi38rJpY60Zd3rn5wW7I5nK5qqZhLUyd8ceKiPzXeZ8O0wq
-	 sk4spw66Iy3i8t8YmmmlcokI1LBsXM28cGPM6Ekqw/AMirAv4xDSSg1DWE1HaYB3oz
-	 X6UIqOURvMX86f+kEopUE5WK88l/iKOonpNbnC4Vi/raDoJ+v1ies6OhXWQUo7rEtJ
-	 NiKj33f0OY7qrcGQADUINvvD8FCPZRUw1eWalZBuWfi7j4W1g/hlUNM2PQywoU2sga
-	 BHe9FBYU/ZBsnSVKcEoeLlYS7Y4xcnCXl1Pc9YGejaLoBApXY7p/r9vukcRhKBYIui
-	 7BamjUVI0U7zg==
+	b=baZxTy6nuT3c++vPOwBAb4XoRGujk6VBnUHslhSFZuzQMnQKut3IRordMp5PqmvoV
+	 +3i81Bn0TU+GJD3wgBpgcCARSVaAEXzxXymH1qLhHESxSavLU/AntnVB+W1i6d8OKg
+	 wJogWiBimfwkzO6faSgzLQ5iGs8Pue5BAv1VJPhgKfyFUc9B2xv8AUGOTxw098mtH8
+	 HkBKOuSGET4AqW5OKwdfSImxds3Pq5I43JE39w5hgWQlJHq4lU7/BHpw25wt2B3fKd
+	 EW9dE+Qr54PkXYTwHgdm2d0nVDF0WO5H+3oAgEeNdsHwAYUGkzb1iHugv6CbslqzzE
+	 OrA7+Co9pgQqg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D8D74546B5;
-	Wed, 16 Dec 2026 12:49:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 85629546BF;
+	Wed, 16 Dec 2026 12:49:14 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Wed, 16 Dec 2026 20:45:37 +0800
-Subject: [PATCH 04/12] clk: sophgo: sg2042: Watch the input divider for
- rate changes
+Date: Wed, 16 Dec 2026 20:45:40 +0800
+Subject: [PATCH 07/12] clk: sophgo: sg2042: Prefix the clock names of the
+ second socket
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-sg2042-pisces-v1-4-f0466c2bda53@iscas.ac.cn>
+Message-Id: <20261216-sg2042-pisces-v1-7-f0466c2bda53@iscas.ac.cn>
 References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
 In-Reply-To: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -107,11 +107,11 @@ Cc: Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org,
  Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, 
  netdev@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797425350; l=5660;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797425350; l=7319;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=aHkKafCddZzvFp8xNy8zmDRda5Llwma8M9qipIEub9A=;
- b=743PRzKWYkrJ8pMh87NftkFXNAiKpHHkIBbQxxvTFzbL+vch44rHxtEBzTJB1whiKdfAzdFNx
- ev35SBYSr9+BMIWF5PKzyMHzVwYCOsxJTT9qIz1RNzzlHeUTOiphhGR
+ bh=PMqH1nv2CYDY4pdAepTzmAbAewMRQ3hZ2UTwpC9DuAQ=;
+ b=HfDEkypTGABxXpE2jXaKgMMiUwHHViFCi1uP6f2fJcOZZTBdSZ/QjRKvK52xi5rXqD88uJ9++
+ qf+gwolJwtlBXCer+PVovwZ9kdKSYoczYwMO52DaY++NzRnlif53+Ur
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
@@ -122,160 +122,200 @@ Content-Transfer-Encoding: 7bit
 
 From: Han Gao <gaohan@iscas.ac.cn>
 
-A rate notifier on the mux also runs when the caller changes its
-parent. Restoring the previous input then undoes the requested switch.
+A dual-socket SG2042 system has a PLL controller, a clock generator and
+an RP gate controller in each socket. Clock names must be unique, so
+the controllers of the second socket cannot register the same names.
 
-Watch the main PLL divider instead. Switch to the fixed input while
-the divider rate changes and restore the input on completion or abort
-only if this notifier switched it. Pass CLK_MUX_READ_ONLY to the mux
-helper for the two read-only muxes.
+An SG2042 system has at most two sockets, and the registers of the
+second socket are in the upper half of the 40-bit physical address
+space. Prefix the clock names of controllers at these addresses with
+"s1-". The clock names of the first socket do not change.
 
-Fixes: 48cf7e01386e ("clk: sophgo: Add SG2042 clock driver")
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- drivers/clk/sophgo/clk-sg2042-clkgen.c | 61 ++++++++++++++++++----------------
- 1 file changed, 32 insertions(+), 29 deletions(-)
+ drivers/clk/sophgo/clk-sg2042-clkgen.c | 12 ++++++++----
+ drivers/clk/sophgo/clk-sg2042-pll.c    |  6 +++++-
+ drivers/clk/sophgo/clk-sg2042-rpgate.c |  7 +++++--
+ drivers/clk/sophgo/clk-sg2042.h        | 26 +++++++++++++++++++++++++-
+ 4 files changed, 43 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
-index 6abc2c973c4907463d4422753e340f4927bf655b..8a381dca24eadcf88c4d933e51967d9e13815249 100644
+index f87294fb2b4245eb64bc7d82ecdba81c2286b2cc..b63afd6236f41ccb742082fb544e9c977c7b3535 100644
 --- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
 +++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
-@@ -136,8 +136,6 @@ struct sg2042_gate_clock {
-  *			**NOTE**: MUX registers are ALL in CLOCK!
-  * @shift:		shift of "Clock Select" in mux selection register
-  * @width:		width of "Clock Select" in mux selection register
-- * @clk_nb:		used for notification
-- * @original_index:	set by notifier callback
-  */
- struct sg2042_mux_clock {
- 	struct clk_hw hw;
-@@ -147,12 +145,13 @@ struct sg2042_mux_clock {
- 	u32 offset_select;
- 	u8 shift;
- 	u8 width;
--
--	struct notifier_block clk_nb;
--	u8 original_index;
- };
+@@ -829,6 +829,7 @@ static int sg2042_clk_register_divs(struct device *dev,
+ 		const struct clk_hw *parent;
  
--#define to_sg2042_mux_nb(_nb) container_of(_nb, struct sg2042_mux_clock, clk_nb)
-+struct sg2042_mux_notifier {
-+	struct notifier_block nb;
-+	struct clk_hw *hw;
-+	bool switched;
-+};
- 
- static unsigned long sg2042_clk_divider_recalc_rate(struct clk_hw *hw,
- 						    unsigned long parent_rate)
-@@ -550,7 +549,7 @@ static const struct clk_hw *clk_mux_ddr23[] = { NULL };
- static const struct clk_hw *clk_mux_rp_cpu_normal[] = { NULL };
- static const struct clk_hw *clk_mux_axi_ddr[] = { NULL };
- 
--static struct sg2042_mux_clock sg2042_mux_clks[] = {
-+static const struct sg2042_mux_clock sg2042_mux_clks[] = {
- 	SG2042_MUX(MUX_CLK_DDR01, "clk_mux_ddr01", clk_mux_ddr01_p,
- 		   CLK_SET_RATE_PARENT | CLK_SET_RATE_NO_REPARENT | CLK_MUX_READ_ONLY,
- 		   R_CLKSELREG0, 2, 1),
-@@ -949,18 +948,13 @@ static int sg2042_mux_notifier_cb(struct notifier_block *nb,
- 				  unsigned long event,
- 				  void *data)
- {
--	struct sg2042_mux_clock *mux = to_sg2042_mux_nb(nb);
-+	struct sg2042_mux_notifier *mux = container_of(nb, struct sg2042_mux_notifier, nb);
- 	const struct clk_ops *ops = &clk_mux_ops;
--	struct clk_notifier_data *ndata = data;
--	struct clk_hw *hw;
-+	struct clk_hw *hw = mux->hw;
- 	int ret = 0;
- 
--	hw = __clk_get_hw(ndata->clk);
--
- 	/* To switch to fpll before changing rate and restore after that */
- 	if (event == PRE_RATE_CHANGE) {
--		mux->original_index = ops->get_parent(hw);
--
- 		/*
- 		 * "1" is the array index of the second parent input source of
- 		 * mux. For SG2042, it's fpll for all mux clocks.
-@@ -968,10 +962,13 @@ static int sg2042_mux_notifier_cb(struct notifier_block *nb,
- 		 * mux, For SG2042, it's mpll.
- 		 * FIXME, any good idea to avoid magic number?
- 		 */
--		if (mux->original_index == 0)
-+		if (!ops->get_parent(hw)) {
- 			ret = ops->set_parent(hw, 1);
--	} else if (event == POST_RATE_CHANGE) {
--		ret = ops->set_parent(hw, mux->original_index);
-+			mux->switched = !ret;
-+		}
-+	} else if (mux->switched && (event == POST_RATE_CHANGE || event == ABORT_RATE_CHANGE)) {
-+		ret = ops->set_parent(hw, 0);
-+		mux->switched = false;
- 	}
- 
- 	return notifier_from_errno(ret);
-@@ -979,15 +976,18 @@ static int sg2042_mux_notifier_cb(struct notifier_block *nb,
- 
- static int sg2042_clk_register_muxs(struct device *dev,
- 				    struct sg2042_clk_data *clk_data,
--				    struct sg2042_mux_clock mux_clks[],
-+				    const struct sg2042_mux_clock mux_clks[],
- 				    int num_mux_clks)
- {
--	struct sg2042_mux_clock *mux;
-+	const struct sg2042_mux_clock *mux;
- 	struct clk_hw *hw;
- 	int i, ret = 0;
- 
- 	for (i = 0; i < num_mux_clks; i++) {
-+		unsigned long flags;
-+
- 		mux = &mux_clks[i];
-+		flags = mux->hw.init->flags;
- 
+ 		div = &divs[i];
++		init.name = sg2042_clk_name(dev, clk_data, init.name);
+ 		if (!init.parent_data) {
+ 			if (init.parent_hws)
+ 				parent = sg2042_div_hw(clk_data, init.parent_hws[0]);
+@@ -888,7 +889,7 @@ static int sg2042_clk_register_gates(struct device *dev,
+ 		hw = __devm_clk_hw_register_gate
+ 			(dev,
+ 			 NULL,
+-			 gate->hw.init->name,
++			 sg2042_clk_name(dev, clk_data, gate->hw.init->name),
+ 			 NULL,
+ 			 parent,
+ 			 NULL,
+@@ -922,7 +923,7 @@ static int sg2042_clk_register_gates_fw(struct device *dev,
+ 		gate = &gate_clks[i];
+ 		hw = devm_clk_hw_register_gate_parent_data
+ 			(dev,
+-			 gate->hw.init->name,
++			 sg2042_clk_name(dev, clk_data, gate->hw.init->name),
+ 			 gate->hw.init->parent_data,
+ 			 gate->hw.init->flags,
+ 			 clk_data->iobase + gate->offset_enable,
+@@ -998,7 +999,7 @@ static int sg2042_clk_register_muxs(struct device *dev,
  		hw = __devm_clk_hw_register_mux
  			(dev,
-@@ -997,11 +997,11 @@ static int sg2042_clk_register_muxs(struct device *dev,
  			 NULL,
- 			 mux->hw.init->parent_hws,
+-			 mux->hw.init->name,
++			 sg2042_clk_name(dev, clk_data, mux->hw.init->name),
+ 			 ARRAY_SIZE(parents),
  			 NULL,
--			 mux->hw.init->flags,
-+			 flags & ~CLK_MUX_READ_ONLY,
- 			 clk_data->iobase + mux->offset_select,
- 			 mux->shift,
- 			 BIT(mux->width) - 1,
--			 0,
-+			 flags & CLK_MUX_READ_ONLY,
- 			 sg2042_mux_table,
- 			 &sg2042_clk_lock);
- 		if (IS_ERR(hw)) {
-@@ -1028,15 +1028,18 @@ static int sg2042_clk_register_muxs(struct device *dev,
- 			break;
- 		}
+ 			 parents,
+@@ -1045,16 +1046,19 @@ static int sg2042_init_clkdata(struct platform_device *pdev,
+ 			       struct sg2042_clk_data **pp_clk_data)
+ {
+ 	struct sg2042_clk_data *clk_data = NULL;
++	struct resource *res;
  
--		/*
--		 * FIXME: Theoretically, we should set parent for the
--		 * mux, but seems hardware has done this for us with
--		 * default value, so we don't set parent again here.
--		 */
-+		if (!(flags & CLK_MUX_READ_ONLY)) {
-+			struct sg2042_mux_notifier *notifier;
+ 	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, onecell_data.hws,
+ 				     num_clks);
+ 	if (!clk_data)
+ 		return -ENOMEM;
+ 
+-	clk_data->iobase = devm_platform_ioremap_resource(pdev, 0);
++	clk_data->iobase = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+ 	if (WARN_ON(IS_ERR(clk_data->iobase)))
+ 		return PTR_ERR(clk_data->iobase);
+ 
++	clk_data->socket1 = res->start & SG2042_SOCKET1_BASE;
 +
-+			notifier = devm_kzalloc(dev, sizeof(*notifier), GFP_KERNEL);
-+			if (!notifier)
-+				return -ENOMEM;
+ 	spin_lock_init(&clk_data->lock);
+ 	clk_data->onecell_data.num = num_clks;
  
--		if (!(mux->hw.init->flags & CLK_MUX_READ_ONLY)) {
--			mux->clk_nb.notifier_call = sg2042_mux_notifier_cb;
--			ret = devm_clk_notifier_register(dev, hw->clk, &mux->clk_nb);
-+			/* Watch the divider so changing the mux parent stays independent. */
-+			notifier->hw = hw;
-+			notifier->nb.notifier_call = sg2042_mux_notifier_cb;
-+			ret = devm_clk_notifier_register(dev, mux->hw.init->parent_hws[0]->clk,
-+							 &notifier->nb);
- 			if (ret) {
- 				pr_err("failed to register clock notifier for %s\n",
- 				       mux->hw.init->name);
+diff --git a/drivers/clk/sophgo/clk-sg2042-pll.c b/drivers/clk/sophgo/clk-sg2042-pll.c
+index 774dda1bbed6bc201d554f596609f8925c1ccf7d..c269dcf68bf7d6238e8ce031a5ef6378f12d86b0 100644
+--- a/drivers/clk/sophgo/clk-sg2042-pll.c
++++ b/drivers/clk/sophgo/clk-sg2042-pll.c
+@@ -475,6 +475,7 @@ static int sg2042_clk_register_plls(struct device *dev,
+ 	for (i = 0; i < num_pll_clks; i++) {
+ 		struct clk_init_data init = *pll_clks[i].hw.init;
+ 
++		init.name = sg2042_clk_name(dev, clk_data, init.name);
+ 		pll = &plls[i];
+ 		pll->hw.init = &init;
+ 		/* assign these for ops usage during registration */
+@@ -499,16 +500,19 @@ static int sg2042_init_clkdata(struct platform_device *pdev,
+ 			       struct sg2042_clk_data **pp_clk_data)
+ {
+ 	struct sg2042_clk_data *clk_data;
++	struct resource *res;
+ 
+ 	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, onecell_data.hws,
+ 				     num_clks);
+ 	if (!clk_data)
+ 		return -ENOMEM;
+ 
+-	clk_data->iobase = devm_platform_ioremap_resource(pdev, 0);
++	clk_data->iobase = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+ 	if (WARN_ON(IS_ERR(clk_data->iobase)))
+ 		return PTR_ERR(clk_data->iobase);
+ 
++	clk_data->socket1 = res->start & SG2042_SOCKET1_BASE;
++
+ 	spin_lock_init(&clk_data->lock);
+ 	clk_data->onecell_data.num = num_clks;
+ 
+diff --git a/drivers/clk/sophgo/clk-sg2042-rpgate.c b/drivers/clk/sophgo/clk-sg2042-rpgate.c
+index fb86f86bd67e27d55922003bdd62ebd10f3464d3..4d08c9b2d63d396aa60b3753534d228065c568a5 100644
+--- a/drivers/clk/sophgo/clk-sg2042-rpgate.c
++++ b/drivers/clk/sophgo/clk-sg2042-rpgate.c
+@@ -200,7 +200,7 @@ static int sg2042_clk_register_rpgates(struct device *dev,
+ 		gate = &gate_clks[i];
+ 		hw = devm_clk_hw_register_gate_parent_data
+ 			(dev,
+-			 gate->hw.init->name,
++			 sg2042_clk_name(dev, clk_data, gate->hw.init->name),
+ 			 gate->hw.init->parent_data,
+ 			 gate->hw.init->flags,
+ 			 clk_data->iobase + gate->offset_enable,
+@@ -224,16 +224,19 @@ static int sg2042_init_clkdata(struct platform_device *pdev,
+ 			       struct sg2042_clk_data **pp_clk_data)
+ {
+ 	struct sg2042_clk_data *clk_data;
++	struct resource *res;
+ 
+ 	clk_data = devm_kzalloc_flex(&pdev->dev, *clk_data, onecell_data.hws,
+ 				     num_clks);
+ 	if (!clk_data)
+ 		return -ENOMEM;
+ 
+-	clk_data->iobase = devm_platform_ioremap_resource(pdev, 0);
++	clk_data->iobase = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+ 	if (WARN_ON(IS_ERR(clk_data->iobase)))
+ 		return PTR_ERR(clk_data->iobase);
+ 
++	clk_data->socket1 = res->start & SG2042_SOCKET1_BASE;
++
+ 	spin_lock_init(&clk_data->lock);
+ 	clk_data->onecell_data.num = num_clks;
+ 
+diff --git a/drivers/clk/sophgo/clk-sg2042.h b/drivers/clk/sophgo/clk-sg2042.h
+index ed06beb6f7b72b1b9303af390ead7015537155fa..b77467a0a7f6c70e063735f7c83bd1be6525a235 100644
+--- a/drivers/clk/sophgo/clk-sg2042.h
++++ b/drivers/clk/sophgo/clk-sg2042.h
+@@ -2,20 +2,44 @@
+ #ifndef _CLK_SOPHGO_SG2042_H_
+ #define _CLK_SOPHGO_SG2042_H_
+ 
++#include <linux/bits.h>
++#include <linux/clk-provider.h>
++#include <linux/device.h>
+ #include <linux/io.h>
+ #include <linux/spinlock.h>
+-#include <linux/clk-provider.h>
++
++/*
++ * An SG2042 system has at most two sockets. The registers of the second
++ * socket are in the upper half of the 40-bit physical address space.
++ */
++#define SG2042_SOCKET1_BASE	BIT_ULL(39)
+ 
+ /**
+  * struct sg2042_clk_data - Common data of clock-controller
+  * @iobase: base address of clock-controller
++ * @socket1: the controller belongs to the second socket
+  * @lock: protects the registers of the controller
+  * @onecell_data: used for adding providers.
+  */
+ struct sg2042_clk_data {
+ 	void __iomem *iobase;
++	bool socket1;
+ 	spinlock_t lock;	/* protects the controller registers */
+ 	struct clk_hw_onecell_data onecell_data;
+ };
+ 
++/*
++ * Clock names must be unique, so prefix the names of the second socket.
++ * If the allocation fails, the NULL name makes the registration fail.
++ */
++static inline const char *sg2042_clk_name(struct device *dev,
++					  const struct sg2042_clk_data *data,
++					  const char *name)
++{
++	if (!data->socket1)
++		return name;
++
++	return devm_kasprintf(dev, GFP_KERNEL, "s1-%s", name);
++}
++
+ #endif /* _CLK_SOPHGO_SG2042_H_ */
 
 -- 
 2.47.3
