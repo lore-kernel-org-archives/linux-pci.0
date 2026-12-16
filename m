@@ -1,32 +1,32 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416169;
-	b=joFh+xzautKfu6KB5uI5wvq7v4IeqBmTEyg5Ap9mMdbCLg3KBQqzRrF+kXUTy10HyH3i
-	 ZTJrGJyXLg9v0w1TwamPZe31zwd7u4CXjGsPZrN76WvksC0fDlkB7A6vcJUKJnwfd2EK/
-	 PFvGBYV8yDogaByY+qgYC2dom6+tjToaXibZdc0vhfnf/7gRqm+aYMLxHNwwMdC8ohItq
-	 6vsd8V4ySCumG6MqI2ycVlQhzQU20xX4/IneilVtS87RbRTAqoTTu6Xh+DtzOPSF8imvd
-	 xZONWQPlF+rgi5qLde7wmTvrVsHy2qAOrs+rps92IClIBNPwewONuvY1qSQgnkrRTyA==
+	t=1797417662;
+	b=qlsc/0Dqu/Cstk65Sijz5nJPi7poL0pNp6H+nZZbjF7w4k4sK1VupPjUvZ8Q8BiaRTcJ
+	 gd8/LJDzwOctLVxFxe5daye64/hv2H9BmSxueLbB9jv+cIaUuPsmWQctTpJgST5sLdNiS
+	 EA5lwhBkLfyuquwUP3NHHCaixbQJZQuRdCR72G3uSfDIwrD/Nzv89l9oLgWKn2nO2E+xG
+	 9cgstfMjB0YVHWKIZ2YMLaQeCsBgTX4pwixeNUNL1oy+CAYix2e2crtpEtaBQPaVxm98a
+	 ZfjvCrsvZr6qud4YcRDLyYE3JVRQFx5gaz1zTpx8x6isDjTjK4RM9oiKYKq97MWi+qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417662;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/I+BQh8oKaZaZVPJX6DGSgJ3GXFvqNToAEFlKTjgqvw=;
-	b=BaLtmz05Wq3KUBPEQ6mj+xg5SdhXnq4YBchxoBBKsuw06fLsiSthqCYFs03jiZOhfZaF
-	 SCR0R808bvp8FiYn3DJ0Um8HxX4C2tkCiIq7UWbP3Hnmj6fg5eWGz2VOcOr2NkK0rM+yA
-	 QWCwERRGxhUOKIuRRnSAYFxRiBe1az1ypFaicxCkwlhvCR8+MpprCmN5aQMjY3SYPgjCr
-	 ScrAIdM4h8Mke73IB+laZmiyJuLcQhyO3cS6u7VtvlFj84+wQLUXKefOtGThOIm96IsId
-	 LIw7OlxjMe9+oOB9G/U+z8S99TV5fDtn4zV7vRbjV32NnOuJK8+tp4ULoiHakNQWb8w==
+	bh=Ie9gqjhyhjXouUUzLouu/ujpBJh42u1SBQ5qAlD3/EI=;
+	b=uaWlLpVqBIQlFGqdO29Ioy8kyoJ5Mw7lxYS+veGlMJetGJqFNbLZp6wZQT5s+SoIiKJK
+	 Hq9Q+B0k+C0QuRvv+OOMsBQnpIWqH6ghyMcMIxGUX1Cl/I8LTbvNjNIZto405Up7yZoHc
+	 Ow6Ev4D3DUZjpjpmUktgxM3TF9/FonNCNwd2PT6wl6V5kAKKbCizqWsoTPGEbHZkp/EFJ
+	 88huAD2IW5o8uCPrD5VVnkFUwVnvfUEdnH9OVUXjAB8x9cPLHCUUTpT/xTACM/QtWE9Pi
+	 s0yKuEL48x/HGf+Dqgxp8eb2L0ph9IKAgb8oJozS75W9JjSYP+zPfS/OgbfKQ4OGM2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=wunner.de;
 	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.95.204
-Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	arc=none smtp.remote-ip=83.223.78.233
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 344BA606A31F
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 10:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344BA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA27606A32D;
+	Wed, 16 Dec 2026 10:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCA27606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
 Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
@@ -34,21 +34,19 @@ Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
 	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
 	 client-signature ECDSA (secp384r1) client-digest SHA384)
 	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id EF68E67A;
-	Wed, 16 Dec 2026 11:15:59 +0100 (CET)
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id CBC9210E4F;
+	Wed, 16 Dec 2026 11:40:59 +0100 (CET)
 Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id DAAE9603E03F; Wed, 16 Dec 2026 11:15:59 +0100 (CET)
-Date: Wed, 16 Dec 2026 11:15:59 +0100
+	id B6E46603E03F; Wed, 16 Dec 2026 11:40:59 +0100 (CET)
+Date: Wed, 16 Dec 2026 11:40:59 +0100
 From: Lukas Wunner <lukas@wunner.de>
-To: Jeremy Collin <jeremy.collin@ovhcloud.com>
-Cc: "bhelgaas@google.co" <bhelgaas@google.co>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	Louis Sautier <louis.sautier@ovhcloud.com>
-Subject: Re: [REGRESSION] PCI/AER: freeze during enumeration after ANFE
- unmask (Broadwell-EP + BCM57414)
-Message-ID: <ayJk37h_N9pr364z@wunner.de>
-References: <d1795e8711024163b79fafbf01278b8b@ovhcloud.com>
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI/EDR: Don't take all-ones DPC Status for a DPC trigger
+Message-ID: <ayJqu5Ig2vGwvASz@wunner.de>
+References: <20261216040920.1059964-2-rathodpriyank@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,35 +58,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d1795e8711024163b79fafbf01278b8b@ovhcloud.com>
+In-Reply-To: <20261216040920.1059964-2-rathodpriyank@google.com>
 
-On Wed, Dec 16, 2026 at 09:53:35AM +0000, Jeremy Collin wrote:
->   Quanta Leopard ORv2-DDR4, BIOS F06_3B17_OVH_2 02/19/2021, UEFI
-[...]
-> so it looks like the platform firmware does not handle this error, but
-> we have no log from that side.
+On Wed, Dec 16, 2026 at 04:09:21AM +0000, Priyank Rathod wrote:
+> edr_handle_event() checks DPC Trigger Status of the Port that firmware
+> located, but a config read returning all ones, e.g. because a Port
+> above is contained or the Port is gone, has that bit set as well.  EDR
+> then runs error recovery for a Port it cannot access: dpc_reset_link()
+> cannot release it, and the devices below are marked permanently failed
+> even if the containment above is released later.
 
-Right, it does sound like platform firmware is misbehaving and likely
-was never validated for ANFE support.  Is there a newer BIOS version
-available than 2021?  A quick web search finds one from 2022:
+PCIe r7.1 sec 7.9.14.4 says that the DPC Trigger Status bit is sticky.
+So after containment above is released later, it seems necessary to
+release the port in question as well.  Which means we'd need to wait
+for the port above to be released before proceeding.  A mere check
+for an "all ones" response would be insufficient.
 
-https://bioshelp.com/thread-quanta-f06a-f06d-f06g-rackgo-x-leopard-cave-bios-ver-3c12.html
-
-You seem to be running an OVH-specific BIOS, so you may have better
-options than I do to locate newer BIOS versions or get the BIOS fixed.
-
-> This is the second device after the Apple T2 Secure Enclave
-> (7209846a169f) where unmasking ANFE takes the machine down. We can test
-> a no_aer_anfe quirk for [14e4:16d7], or for the root port if you think
-> the issue belongs there. We are also asking Broadcom whether newer
-> firmware fixes the ARI Next Function value.
-
-Since this appears to be BIOS-related, a DMI blacklist might be
-the right approach (if it can't be resolved with a BIOS update).
-
-Getting Broadcom to fix the incorrect Next Function Number is also
-a good option, though there's a risk that the issue re-appears when
-something else raises an Advisory Non-Fatal Error.
+Are you actually observing this situation in practice and did this
+patch help (how?) or did you simply notice that it *could* happen
+and felt that checking for "all ones" might be useful?
 
 Thanks,
 
