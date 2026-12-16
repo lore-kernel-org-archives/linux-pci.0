@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422377;
-	b=GxvlWqShax1jwQVStG75MZAewht4qmIdUQySwvVibGckfX3BC6WszpyQCIQLwgH8VKdL
-	 JY5fP8oWpO1wt9ff4YOHMNr43gfijfCeg7SfmvyVPsngAzLgnC1GZQqSld/AISY3NR87s
-	 N3z3kOJ4t4EJQ+EaoY5UXkSrWf3TAXYN8Cbg9ytoWVJ1xHB6EaSRxOGBpRDSdkWSLWb1G
-	 oXhTtUHdRbrTO/bH5YLBupBh6npw7MF21HijxzQFumcnHOxRwLlykAPD6B8K8yqMih7wW
-	 Hy3odpAFTHmsJvSrcHnMhFdS6S6ZPOaG09SceptB4R00kh0MmD9fCuC0QBWBoUIVMGQ==
+	t=1797422382;
+	b=CpKsODQts38o94/lGp3iXlig9v+8/Qdwo/oGz0NmO6CQVe+kxb+tU0ACD2eAPdjPmu/v
+	 jZHW6rSTe07jGZG3M5n9oZuzqqHVmqoa2Qnlsflyy1wHvnUTu/0gp3Mz5I0XorK37ogel
+	 MgsYxnwteJyIkcaT0JYvLJKsbfxunwK0nEOVG7ftzoWY8nwyBfr3f48bE8xYqcpXMrroK
+	 r0vIe3YWZyrQWpwUR5BluMxDgBMdiQwzkWGutqCivZZx5M2DkjC5uA3asmNe9A2v/Rnuw
+	 bQeCGYMvmNgaCix/nLFtF37zY4n0YMZTWTmJwfRlpbF44OPR+l/t8derdT+9I3GQVGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422382;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Aajk4usTw4NvnZqE8dN+fuQcSK1JFxzvfDmg1TouCGM=;
-	b=4rNXESESmyKfWRa8o/8p/2HdfjCBZ54zuL4We92xZKQKMcy2hiOlGarqLBOmD26N8T/x
-	 R2g/AtQdGvDpOqGKcZC1NjxWX1RPbPO0WezuYViP3s6aS1C2p/CIZx+NhFMrcNEjILH5D
-	 MXlYoMcuGvCmYilSjqIrr1XnOZOnteMqlmGh3ZOgyA2NmoKJP9rHJ1UAUfxFnaCsvACHe
-	 xgX9EMHCAJO7qMb4VRKwjJhs0ifs74FunNKUnXIfAjWyc2mM44zqmLP6JI5vWpETlOZid
-	 vvEuH38f1e/VurJr7pK+upn30vvF09AO9jyvNTUX35RmUCNkdK6iYBICzlKF3ufb2WQ==
+	bh=AKgicNIcG+LRzMev0ALk9DHt/oUmch7jQYOIh7fdam4=;
+	b=A+cTJ6btutaaA24kA4f4YcP0OeYI+DUuFEvTXw0UcrA10Zc3DRbmZNLy9Hu3dihDlXzs
+	 6D0mXhK3HQA6cldl/1+6BazOl0q5UingUE1nqDftHumqqk02ezkvpCuaWrk5IpRtmjFNj
+	 mbkcAvFmp4V2ii5RJN7AFPmb8RE10mrJpjxjGF+wL2FnQ+C3aLaGAaK4J8GM3mKOdox3L
+	 LWIPsQIRoFRDc/h7rvmrhyFw7lMWfiGxc918IYVeNG9nigIEr6RwvZLTO2sfDEKrvJ75H
+	 o5AnqRUXPURvwfLeEclbO9cxa5AJSUkws+hLi8SOXn2XYbfleNzZPVVvMpudxE2VjFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dgqqOQSV;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yLqBOnic;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33A3606A320
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 11:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A33A3606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBAC606A31D
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 11:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFBAC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dgqqOQSV
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yLqBOnic
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 97D8DC07290;
-	Wed, 16 Dec 2026 11:59:51 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 898551A1ADD;
+	Wed, 16 Dec 2026 11:59:40 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8327F60887;
-	Wed, 16 Dec 2026 11:59:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6F5B7103C124B;
-	Wed, 16 Dec 2026 12:59:28 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5F32160887;
+	Wed, 16 Dec 2026 11:59:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 541E9103C1BE8;
+	Wed, 16 Dec 2026 12:59:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797422369; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1797422375; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Aajk4usTw4NvnZqE8dN+fuQcSK1JFxzvfDmg1TouCGM=;
-	b=dgqqOQSVPFqIFyLnY61z0XNYX5yoGlpN7VeNSH262hGmcM4VSauwVdoGWhCLvvbujeyPLx
-	IOPWJ/cOyMEiLbpRCrudrv1pDOMvqXNp+EWzquE59nwjeNeuwHe52cgK+7P8kK9O233UAY
-	VpzxtDCs4mBTfEfDWLRbWJZVxYxk15GZ9qbDK1KkOGxP04tUY/IaSN1amBNbwNjJXJb0z1
-	ylzKwVCOkJJiP+9hVkqsqbb9zi1Puk8vGWdHkr7u7YCaisnYDPPyYHHwKSm1dbRc+KaEte
-	FjjDVSDN7T9UEY9lMioUCWRtlNIX8z+n88Nr4F/g3QOZgL6MHBGqjGMqaPCo3w==
+	bh=AKgicNIcG+LRzMev0ALk9DHt/oUmch7jQYOIh7fdam4=;
+	b=yLqBOnicaQfP5szjEmZq78KsiUdI5dSmux9oCKW0uZEq3jkt0oCOI6WKEbMrDwFuZjjrT2
+	kdWi/GPnSTt+zqKhhWh+v1GlKv0AwbCQ+E+rINSbAn6aFpGx9yf+D5XnUNvVk8QWkpPTje
+	bnJtVnd9UU1jWsGYiIK7nKLduJ2CFRc7d/hs1NFVi2wXFWmvdcnoyq4c68IchX7itc7HaE
+	yWlz1RcHjzjgIG//PDci9CXUDFqfk2fYmJHAJJTA9lag6YCN07CgBOwog7cXynTOQMqrbH
+	autgl9siNh+Cz5ejO9w5ogeHS91rKpnssPPTjkmHAWlzTunNt3Fh24eznEoEWw==
 From: Paul Cercueil <paul.cercueil@bootlin.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -59,9 +59,9 @@ Cc: linux-pci@vger.kernel.org,
 	maxime.chevallier@bootlin.com,
 	thomas.richard@bootlin.com,
 	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH 1/4] PCI: pciehp: Handle hotplug ports that are temporarily inaccessible
-Date: Wed, 16 Dec 2026 12:59:02 +0100
-Message-ID: <20261216115906.103709-2-paul.cercueil@bootlin.com>
+Subject: [PATCH 2/4] PCI: pciehp: Re-enable notifications after slot reset
+Date: Wed, 16 Dec 2026 12:59:03 +0100
+Message-ID: <20261216115906.103709-3-paul.cercueil@bootlin.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216115906.103709-1-paul.cercueil@bootlin.com>
 References: <20261216115906.103709-1-paul.cercueil@bootlin.com>
@@ -77,141 +77,38 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-On some controllers, the Root Port's config space becomes inaccessible
-(returning 0xffff) while the controller handles a link-down event and
-resets the port. pciehp_isr() treated this as "no response from device"
-and returned IRQ_NONE, discarding the DLLSC event. The link-down was
-never processed and the removed device stayed enumerated.
+pci_restore_state() after a Root Port reset can restore a stale Slot
+Control value captured while hotplug interrupts were disabled, for
+example during runtime suspend.  Unlike pciehp_resume(), the slot reset
+path did not re-apply the notification enables, so subsequent hotplug
+events such as card insertion were never signaled.
 
-In case this happens, defer the status read to the IRQ thread, mask the
-interrupt, and wait for the port to become accessible again before
-re-reading the slot status.
-
-If the controller reset cleared the event bits in the meantime, re-check
-presence so the presence/link-change path still tears down stale devices
-below the port.
+Re-apply the notification enables after the secondary bus reset, before
+unignoring link changes.
 
 Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 ---
- drivers/pci/hotplug/pciehp.h      |  1 +
- drivers/pci/hotplug/pciehp_core.c |  2 +-
- drivers/pci/hotplug/pciehp_hpc.c  | 51 +++++++++++++++++++++++++++++--
- 3 files changed, 50 insertions(+), 4 deletions(-)
+ drivers/pci/hotplug/pciehp_hpc.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/pci/hotplug/pciehp.h b/drivers/pci/hotplug/pciehp.h
-index debc79b0adfb..f6505bf18425 100644
---- a/drivers/pci/hotplug/pciehp.h
-+++ b/drivers/pci/hotplug/pciehp.h
-@@ -165,6 +165,7 @@ void pciehp_request(struct controller *ctrl, int action);
- void pciehp_handle_button_press(struct controller *ctrl);
- void pciehp_handle_disable_request(struct controller *ctrl);
- void pciehp_handle_presence_or_link_change(struct controller *ctrl, u32 events);
-+void pciehp_check_presence(struct controller *ctrl);
- int pciehp_configure_device(struct controller *ctrl);
- void pciehp_unconfigure_device(struct controller *ctrl, bool presence);
- void pciehp_queue_pushbutton_work(struct work_struct *work);
-diff --git a/drivers/pci/hotplug/pciehp_core.c b/drivers/pci/hotplug/pciehp_core.c
-index a25fbd995424..c7947d8f3b3b 100644
---- a/drivers/pci/hotplug/pciehp_core.c
-+++ b/drivers/pci/hotplug/pciehp_core.c
-@@ -164,7 +164,7 @@ static int get_adapter_status(struct hotplug_slot *hotplug_slot, u8 *value)
-  * interrupt generation is disabled [when] interrupt generation is subsequently
-  * enabled" is optional per PCIe r4.0, sec 6.7.3.4.
-  */
--static void pciehp_check_presence(struct controller *ctrl)
-+void pciehp_check_presence(struct controller *ctrl)
- {
- 	int occupied;
- 
 diff --git a/drivers/pci/hotplug/pciehp_hpc.c b/drivers/pci/hotplug/pciehp_hpc.c
-index 4c62140a3cb4..d804e5bda77e 100644
+index d804e5bda77e..9cab3dd5aa43 100644
 --- a/drivers/pci/hotplug/pciehp_hpc.c
 +++ b/drivers/pci/hotplug/pciehp_hpc.c
-@@ -626,6 +626,7 @@ static irqreturn_t pciehp_isr(int irq, void *dev_id)
- 	struct pci_dev *pdev = ctrl_dev(ctrl);
- 	struct device *parent = pdev->dev.parent;
- 	u16 status, events = 0;
-+	int ret;
+@@ -996,6 +996,13 @@ int pciehp_reset_slot(struct hotplug_slot *hotplug_slot, bool probe)
  
- 	/*
- 	 * Interrupts only occur in D3hot or shallower and only if enabled
-@@ -651,11 +652,23 @@ static irqreturn_t pciehp_isr(int irq, void *dev_id)
- 	}
+ 	rc = pci_bridge_secondary_bus_reset(ctrl->pcie->port);
  
- read_status:
--	pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &status);
--	if (PCI_POSSIBLE_ERROR(status)) {
-+	ret = pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &status);
-+	if (ret || PCI_POSSIBLE_ERROR(status)) {
- 		ctrl_info(ctrl, "%s: no response from device\n", __func__);
- 		if (parent)
- 			pm_runtime_put(parent);
++	/*
++	 * The reset may have restored a stale Slot Control state (e.g. saved
++	 * while hotplug interrupts were disabled during runtime suspend).
++	 * Re-apply the current notification enables, like pciehp_resume().
++	 */
++	pcie_enable_notification(ctrl);
 +
-+		if (in_hardirq()) {
-+			/*
-+			 * The port might be inaccessible; this can happen on
-+			 * link down. Wake up the thread to wait until the
-+			 * controller is back up.
-+			 */
-+			disable_irq_nosync(irq);
-+			atomic_or(RERUN_ISR, &ctrl->pending_events);
-+			return IRQ_WAKE_THREAD;
-+		}
-+
- 		return IRQ_NONE;
- 	}
+ 	pci_hp_unignore_link_change(pdev);
  
-@@ -725,6 +738,23 @@ static irqreturn_t pciehp_isr(int irq, void *dev_id)
- 	return IRQ_WAKE_THREAD;
- }
- 
-+static bool pciehp_wait_for_port_access(struct pci_dev *pdev)
-+{
-+	int timeout_ms = PCIE_LINK_RETRAIN_TIMEOUT_MS;
-+	u16 status;
-+	int ret;
-+
-+	do {
-+		ret = pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &status);
-+		if (!ret && !PCI_POSSIBLE_ERROR(status))
-+			return true;
-+		msleep(20);
-+		timeout_ms -= 20;
-+	} while (timeout_ms > 0);
-+
-+	return false;
-+}
-+
- static irqreturn_t pciehp_ist(int irq, void *dev_id)
- {
- 	struct controller *ctrl = (struct controller *)dev_id;
-@@ -737,10 +767,25 @@ static irqreturn_t pciehp_ist(int irq, void *dev_id)
- 
- 	/* rerun pciehp_isr() if the port was inaccessible on interrupt */
- 	if (atomic_fetch_and(~RERUN_ISR, &ctrl->pending_events) & RERUN_ISR) {
-+		/* The port may be temporarily inaccessible during link down. */
-+		if (!pciehp_wait_for_port_access(pdev)) {
-+			ctrl_info(ctrl, "%s: port inaccessible\n", __func__);
-+			enable_irq(irq);
-+			ret = IRQ_HANDLED;
-+			goto out;
-+		}
-+
- 		ret = pciehp_isr(irq, dev_id);
- 		enable_irq(irq);
--		if (ret != IRQ_WAKE_THREAD)
-+		if (ret != IRQ_WAKE_THREAD) {
-+			/*
-+			 * The controller reset may have cleared the event bits
-+			 * while the port was inaccessible. Check presence to
-+			 * catch any link change that occurred in the meantime.
-+			 */
-+			pciehp_check_presence(ctrl);
- 			goto out;
-+		}
- 	}
- 
- 	synchronize_hardirq(irq);
+ 	up_write(&ctrl->reset_lock);
 -- 
 2.47.3
 
