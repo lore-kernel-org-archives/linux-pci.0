@@ -1,99 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429820;
-	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
-	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
-	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
-	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
-	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
-	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
-	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
-	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
-	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
-	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797430557;
+	b=eMsG15OYEgQnL2XC1YsCOhPfVQlXR+X9pvbz7orZhdDOqk5W9Y9ZhWXl8O+Q1N2Rr8bm
+	 WVLI3tdDJYIRxIYpjcMgFqyKJC1mldfQmDrv/yk0ODFLUtQH/Q+OBK8watEIxzjPFWRd7
+	 ie3+6fhBwqMF6mBtv28C5nnukO8056h/EGbC5LeOVu22oKr4CuPR2eW8wnhssF1CnS01S
+	 zJ+6JQkcKD53N/0x3oxCV5RJMxpc0IvQ8cKHDYKtFsBRyFMzC9s6wCf10udzHgm5LqATu
+	 KZsfR1eCMPjcAl0OTYIp8L8W/t28Ad56AevDCv1Wr3fEs7BdCllPLfTNcRo0W7Fn8GQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430557;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/pSb3XvDQom0rHy2n6neGUABYEgLLZqMybp68yEPc1E=;
+	b=0+in2UXtgweW5Mpv4oAzF/DW5B0NbSF0N2XY+rmPh87ClZQoeNaXbREioFYHPWqXvilY
+	 7zkZ4mxBz6ScKzT339bS9rcjRY1eW5J6YmMUKPBsmPCkpVg5dVd8OIm8kzcI+oZ7A2iBh
+	 PeFkVEJf9l0QyC95FRFjm6emnj7yqCn3pCo2AF7v+Y3A0zYTLG7ETTzL8mWxWP1zf3ARU
+	 7sa2d9kS+WalBR8zHPPAif6dTIO7lC0OaD2GXYgLPY2rA3EvU1s8b8jNsSGhlAWw7RNcz
+	 9gDxsoisMAdCr9fOiAS0Nem8jmkRg7plXs88uvnQ58S3aI4UpXFOZoxqj6LspaVZ1Dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="Z/usellS";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.68
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013068.outbound.protection.outlook.com [40.93.201.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
-	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08527606A31D;
+	Wed, 16 Dec 2026 14:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08527606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
-	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429820;
-	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
-	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
-	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
-	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
-	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
-	 YHjAXUPPNiZig==
-Date: Wed, 16 Dec 2026 16:03:35 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
- owning module
-Message-ID: <20261216140335.GJ32164@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
- <axZqQY8bMV_-exyY@hovoldconsulting.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z/usellS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GLpCUr4AA8/vmRGDZQUB02DEdjR3HY0+osvGtyipDsMoE9/mzT9473GahHaueyxqFk8WinepI0Qp/y2rpqv54RYMRYdn09urHa93lmxXjnbssJc+yKYjqCnUsSDlUf3T/Rzb8LjopISfQEjR3Vopt+y5KNCa406KAYUMSBHR8+jGpkmWdJJwkisUj5vPoBeSdIu+yuxZFmZH9SbwMZhEdff2Z7d+xiUEQqrY9lea7mIPP/6wazA51PJJB/tQG9R9MBtD4ggBSB4RtSqM1+lm2A0EO3FoetDFaJTR0unhbR3xh0s5+2yDf6hVH1wUywwySba5HhBB8wBlB0JRh6stPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/pSb3XvDQom0rHy2n6neGUABYEgLLZqMybp68yEPc1E=;
+ b=pzftB98S7uj6+ls/g9omAIZ5eX87q+5e9ym6+AsLmXSi+SlA63oCKNP8/T770F6/uaAAVwpzuPE6v/QOxw3BTLJ+/e6CWuMflUcRSBc+iZLu6dSXmSnhta+/+itWAD27kDQCECTnzbiYjuJraJa51AEp+WG2SFKJodvB/SIoUZnSVxJC0NmB+tPMnwE2xY85yeg/aVYLjQyQyiwwUPViMl+W2Cjt3Z2dDXuZqh7AnpNeA9iK+kktC0C5ceakh5XyEwElYlC7zk6ahaIY0osl/PlwbdrcWlGYSWWnoQi0HuK6s9vOWAbQXM6AVTKcSIl6BQtLMoCrxkactOzbDEeacA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/pSb3XvDQom0rHy2n6neGUABYEgLLZqMybp68yEPc1E=;
+ b=Z/usellSowVYf4AOJy6Gp5B/1WVg1QtAoeZRZ0erfzsI9HG9co9e9WIGTUwrbQT9AVWq13x3/05Q+s5nI4gyKvfqXUjk42fTTMT0C5Djdl6TOohauPgm73RGx5ePIuSGIcNM4S8ExMMZWKMYxVaURgcZFd4i6aTorwsrOiubBhc=
+Received: from IA1PR12MB6356.namprd12.prod.outlook.com (2603:10b6:208:3e0::5)
+ by SA1PR12MB7271.namprd12.prod.outlook.com (2603:10b6:806:2b8::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 16 Dec
+ 2026 14:15:51 +0000
+Received: from IA1PR12MB6356.namprd12.prod.outlook.com
+ ([fe80::ff6d:9e44:521d:dda3]) by IA1PR12MB6356.namprd12.prod.outlook.com
+ ([fe80::ff6d:9e44:521d:dda3%5]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
+ 14:15:51 +0000
+From: "Zhang, Yifan" <Yifan1.Zhang@amd.com>
+To: Bjorn Helgaas <helgaas@kernel.org>
+CC: "bhelgaas@google.com" <bhelgaas@google.com>, "Deucher, Alexander"
+	<Alexander.Deucher@amd.com>, "amd-gfx@lists.freedesktop.org"
+	<amd-gfx@lists.freedesktop.org>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Thread-Topic: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Thread-Index: AQHdhiUH3HPcPohr3U6qHZGnO1BNebdevPKAgAAYqoCAAOvsMA==
+Date: Wed, 16 Dec 2026 14:15:50 +0000
+Message-ID:
+ <IA1PR12MB6356A5C239050B04EDF193ACC15E2@IA1PR12MB6356.namprd12.prod.outlook.com>
+References: <20261215223543.GA2618647@bhelgaas>
+ <20261216000359.GA2630299@bhelgaas>
+In-Reply-To: <20261216000359.GA2630299@bhelgaas>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-16T14:08:23.0000000Z;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
+ General
+ v26;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA1PR12MB6356:EE_|SA1PR12MB7271:EE_
+x-ms-office365-filtering-correlation-id: d9652a53-d92b-4c06-93d4-08df5b7f168f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|18002099003|38070700021|22082099003|10067099003|261028144727099003|261022105027099003|261009223027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|11063799006|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ A8KV9c+PgEKVrZAfdubSxGpnJWha1rV2rhYpXc0IgsbWlhdNJcRyc7gwmIS1QMZlypdtwDGSAADxzBvc6XJIyWl5VkeaRy3ed8imI1ZChcUdIjrVXxi6fhkFSEzpBMjPnaa4NUZZll7SuBW+l0SMOCP/9oJIdBtDpXK9eH35AFCIqyFq9FJKlqBH9qJkKxAw99W2fr1mepznaYXnD6pCwpSup/qrxzHnk3btrL/8nW3yCMhg+qlwRY+HQ91OqXrmMxJsVOfEjuw6MElNIw5GzE1dNh715iexZ7ain2HDd5YV/QKF3G4QFbY6h8+pYoJvxR6+ERVzbcCnhPCai6bYagKSX2zQ/t1Tjangiuo/QDcHoIkrg/PMIy5Yu+ELXz6AKuQauQqVayPz0PYSgHHu7xSeEJd0VCTwDw3cUHKccyUwi3KDadPWoOxxSJDqTZCiGxYQjsGj+8a9uf5THO2XijeP+Z/0+JF6B7lS/ps0VNjbubZt1jYf5gUcsz82OavxZ1c5WdI8/B4i2TDVLPNjV/H+NUHPNoht3WIEhf1huW1JjXGTGwLaO2+P1vDA6VvWIGaJQ9kz1R3khSx4ad7TWEr09Nz+dNPRd80E84Im3edm4ixz0AST5QPSQ7mGtBeiO5I8sPZ4OlZeFgQ5VV5OdcA9E/OHsT942BBpfGFGHRiYoU/QMDnqlU2lZv47ejvDAR7ny5OIZNYlYEJBbVNATq8tsMc79MEYwXsjft0LoP0=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB6356.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(18002099003)(38070700021)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261009223027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?P3D7oTHQhqi8bDwpjxjV6cPm+QaTTYDVxrbl3ZIZDsPzOx/BDZsDNBGbjXHa?=
+ =?us-ascii?Q?98QsLFystcTrXMSgKum2a7AEtUp6usU0aj4esOJxECErl4L/SQNwWlOSyCc+?=
+ =?us-ascii?Q?0djiU1rJJ+0Aki9JlG2puOY8P2WAzj75Hm2+sgnc7b5k4FiNYKLg/5AQ3Npl?=
+ =?us-ascii?Q?FNbTFc4AJUFUAX+iVc5ZKtvRoGNITIQLu2x6Rj5iY7jE+OAasYQOpVfEqMzi?=
+ =?us-ascii?Q?y3QRVnVgZeI9aDBMNdIbV+1NBw1kSguoDr9SaQIxc7w7e5YsyWrdJVd142Jg?=
+ =?us-ascii?Q?Kg8430aZxJ7ojIlI1rQM6nCUmkZ147l+VRvCGnXxQwWzUPi+Hr98nVTjOSzq?=
+ =?us-ascii?Q?BPIH8LKmCBG3lort/C3mB8nOFsPG39QSUCpdgno2/5C7KwjuzyxvMcoC2Xjy?=
+ =?us-ascii?Q?XLNTOal4yC1iKfNxtitQ/WhaQ/2Cec0EQ1xeVLwu4UXh3tlycBAkujBfKP8m?=
+ =?us-ascii?Q?Fir8EMaJU7dmE7BMFXYhr1qY+z/wF9q2XEgVRDSsKmI53zqF7AZRI+q4XfYg?=
+ =?us-ascii?Q?gJ5p7JFPoJolIIqD7NrGkVo1yQnv0N4D0a/mARY1+wmOWVSFClOAB/bjX+Jr?=
+ =?us-ascii?Q?1lKqk6rtOHuXvlaB5RMmWAeOL9zc2aDTfmvkJ8WaqtSbTSA8/neI0B7bS/Oc?=
+ =?us-ascii?Q?IsXz55zLUr1YF+KPeNxLo0k6prMv2b1lVtIxpwRKQq6WZmyztYkC8z+wMBNS?=
+ =?us-ascii?Q?lO2oUPVkGpCUS3KaIwJr9QWDi/ZQZDv4BcTLzg9+5MJMjyNUmuio7AThiN+X?=
+ =?us-ascii?Q?/3shjgoIV6xkauqGnYakM/vMuMBuC4ZCaff9amQbFEQWNcRZY2qFFlESOhJG?=
+ =?us-ascii?Q?DWpOj93Bq3xr2sy5FbbOEu51UdGDFZ2AOYXsRZja6rMrLmVAhZBaacYeuHZJ?=
+ =?us-ascii?Q?GDXHBIe2hbemgmY8G6uudyX6PEdwp8sFL2aJVXDgbxvQcQ56g8+PaBD2soKl?=
+ =?us-ascii?Q?ahTLAiqkIF28bApHZ9OPW3ayVRpzA6/q81SqkiFJovKevuFrqOWIrFzGhJLY?=
+ =?us-ascii?Q?7VWqt9KKTBYt/f1LovhBq6m4m3ilK2A2N0gRk913c/KGCxCgxxwaZduMm8bb?=
+ =?us-ascii?Q?AzankjJSubhWnjrqUd7qlay7VjxNGtDHx3SP1hLOoROFX2hBzp2qE7KHM712?=
+ =?us-ascii?Q?Xu88isC+zX+QDfNd7JeMdlr/YuMb4uYuZ/Z6AsverxEJdy0x6FE2FVRQyk11?=
+ =?us-ascii?Q?bYdwnSAMQe4jsVKtaIyLj6Sfgp8xjl0uFeVlYuTR6iW+40xkJXtFzyt9iSe5?=
+ =?us-ascii?Q?5dTsQSKwJSQKbsC44mLIUttjcoCD7/Q40bEQh3ejRYyxpCKYoPbfbyMHukVI?=
+ =?us-ascii?Q?MImlV14xPzk7ne1ouyLMPPEOyxO1yMkdtsEkuW7Nm1VZuz+eRN0h+00ONOl5?=
+ =?us-ascii?Q?xIrMlaGYl+ZxkzBSnISj5o/4lqrY+eb8OvHBjrX2JLMUpdKvkZxKkAsBNm68?=
+ =?us-ascii?Q?EnIf6b5Ei5og8vk7dG5N+VdwVeZhFFkkXcYLsFHAldQsw3PRd571Vnx0MvEz?=
+ =?us-ascii?Q?Wuk3yC1ujpv/ZzDtF5iSJQjEm/FUU3nHfT+2IfQ0ftk6kDh12+I0uuEuVEMJ?=
+ =?us-ascii?Q?sWSwaG53qYJkCmrgAZSQn2NM9fik09M17zDeaYMkkYispyRIQPKvaZq/9olI?=
+ =?us-ascii?Q?NnIn6frveMvKw7t4rGCUKnOW3stPLZki9k/GxTSTnxx+/D7kq+Ct0gCbo4Wn?=
+ =?us-ascii?Q?GUQ0O35P6c9W3qaaBIBcsELEWxnf+LipjT2u5IEfcnPbDbb1?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -103,82 +151,141 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB6356.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d9652a53-d92b-4c06-93d4-08df5b7f168f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 14:15:50.6828
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: pYeCQe7PZhh1OusRewPlV2b1Py/w7PJZmm4W+gbqe1M8SSiT7yr0zkg+YT1eTBCE
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7271
 
-On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
-> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > The USB-serial core allocates each USB driver on behalf of its serial
-> > module, which deregisters and frees it during module exit. Registering
-> > through usb_register() instead identifies the USB-serial core as its
-> > owner, so a module reference does not retain the driver's allocation.
-> 
-> The change itself is fine (and restores the original intent) but there's
-> no mention of this patch in the change log and not clear from this
-> commit message why you want to fix it now (e.g. as nothing takes a
-> module reference until later in this series).
+AMD General
 
-The series is structured as follows: it begins with fixes needed to ensure the
-remaining patches are error-free. This is why they are grouped together.
+In rare cases, this issue can cause the system to hang, but in most cases, =
+it only results in a PCI AER error message in the kernel log. Given the pot=
+ential for a system hang, I think this patch is a good candidate for the st=
+able tag. Neither an erratum nor a user report has been made public yet. AF=
+AIK, there is no specification for L1 exit latency.
+.
+-----Original Message-----
+From: Bjorn Helgaas <helgaas@kernel.org>
+Sent: Wednesday, December 16, 2026 8:04 AM
+To: Zhang, Yifan <Yifan1.Zhang@amd.com>
+Cc: bhelgaas@google.com; Deucher, Alexander <Alexander.Deucher@amd.com>; am=
+d-gfx@lists.freedesktop.org; linux-pci@vger.kernel.org; linux-kernel@vger.k=
+ernel.org
+Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe sw=
+itch upstream port
 
-> 
-> Note that this will also affect the async_probe module parameter which
-> will now control both the USB driver and the USB serial driver.
-> 
-> Also it seems most of the findings in this series are LLM-assisted but I
-> couldn't find any mention of how you used LLMs or links to Sashiko
-> reports etc.
+On Tue, Dec 15, 2026 at 04:35:43PM -0600, Bjorn Helgaas wrote:
+> On Mon, Dec 07, 2026 at 04:28:44PM +0800, Yifan Zhang wrote:
+> > The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
+> > fast enough when the link above the switch upstream port [1002:1478]
+> > exits L1.  The link enters L1 whenever that port is in D3hot and
+> > exits it for any traffic, so putting the port into D3hot can hang the s=
+ystem.
+> >
+> > Do not put the port into D3 at runtime.  It can still runtime suspend:
+> > the PCI core then saves its config space and sets up wakeup as
+> > usual, but leaves it in D0. System suspend is not affected due to
+> > different power sequence and still uses D3.
+> >
+> > Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+> > Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+>
+> Applied to pci/pm for v7.5, thanks!
 
-sashiko.dev, which runs gemini AI, is full of these reports.
-v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
-v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
-v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
-v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
+If this can hang the system, it sounds like this might be a candidate for a=
+ stable tag?  Are there user reports of this we can reference?
+Any public erratum for this?
 
-In addition, I used local version of sashiko with two models: sol and opus-1m.
+What is the spec requirement for the time to exit L1?
 
-> 
-> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-> > Keep the module name separate from the USB driver name so built-in drivers
-> > also link to the correct module.
-> > 
-> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 > > ---
-> >  drivers/usb/serial/usb-serial.c | 4 +++-
-> >  include/linux/usb/serial.h      | 4 +++-
-> >  2 files changed, 6 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-> > index 4a19621f08ba..ccbd0875339a 100644
-> > --- a/drivers/usb/serial/usb-serial.c
-> > +++ b/drivers/usb/serial/usb-serial.c
-> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
-> >   * @owner: owning module
-> >   * @name: name of the usb_driver for this set of @serial_drivers
-> > + * @mod_name: name of the module containing the serial drivers
-> >   * @id_table: list of all devices this @serial_drivers set binds to
-> >   *
-> >   * Registers all the drivers in the @serial_drivers array, and dynamically
-> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-> >   */
-> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
-> >  				  struct module *owner, const char *name,
-> > +				  const char *mod_name,
-> 
-> Please keep owner and mod_name together here.
-
-No problem.
-
-Thanks
-
-> 
-> >  				  const struct usb_device_id *id_table)
-> >  {
-> >  	int rc;
-> 
-> Johan
+> >  drivers/pci/quirks.c | 57
+> > ++++++++++++++++++++++++++++++++++++++++++++
+> >  1 file changed, 57 insertions(+)
+> >
+> > diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c index
+> > b09f27f7846f..b83f8c077544 100644
+> > --- a/drivers/pci/quirks.c
+> > +++ b/drivers/pci/quirks.c
+> > @@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD,
+> > 0x15e0, quirk_ryzen_xhci_d3hot);
+> > DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1,
+> > quirk_ryzen_xhci_d3hot);  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD,
+> > 0x1639, quirk_ryzen_xhci_d3hot);
+> >
+> > +/*
+> > + * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot
+> > +lock fast
+> > + * enough when the link above the switch upstream port [1002:1478] exi=
+ts L1.
+> > + * The link enters L1 whenever that port is in D3hot and exits it
+> > +for any
+> > + * traffic, so putting the port into D3hot can hang the system.
+> > + *
+> > + * Do not put the port into D3 at runtime.  It can still runtime
+> > +suspend: the
+> > + * PCI core then saves its config space and sets up wakeup as
+> > +usual, but
+> > + * leaves it in D0.  System suspend is not affected and still uses D3.
+> > + *
+> > + * The switch has the same device ID on all Navi cards, so the
+> > +affected ones
+> > + * are identified by the major and minor revision of the port,
+> > +which are the
+> > + * upper and lower nibble of the PCI Revision ID.
+> > + */
+> > +#define AMD_NAVI_SWUS_REV_MAJOR            GENMASK(7, 4)
+> > +#define AMD_NAVI_SWUS_REV_MINOR            GENMASK(3, 0)
+> > +
+> > +static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev) {
+> > +   u8 major =3D FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
+> > +   u8 minor =3D FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
+> > +
+> > +   /* gfx v12 sw.us revision id 2.4 - 2.5 */
+> > +   return major =3D=3D 2 && minor >=3D 4 && minor <=3D 5; }
+> > +
+> > +/* Only log that the quirk applies, the suspend fixup below handles
+> > +the flag */ static void quirk_amd_gfx12_swus_no_d3(struct pci_dev
+> > +*pdev) {
+> > +   if (!quirk_amd_gfx12_swus_match(pdev))
+> > +           return;
+> > +
+> > +   pci_info(pdev,
+> > +            "Switch upstream port (rev %lu.%lu), disabling runtime D3\=
+n",
+> > +            FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
+> > +            FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision)); }
+> > +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478,
+> > +quirk_amd_gfx12_swus_no_d3);
+> > +
+> > +/*
+> > + * pci_fixup_suspend runs before the PCI core selects the power
+> > +state, for
+> > + * runtime suspend as well as for system suspend.  Keep the port
+> > +out of D3
+> > + * only for the former.
+> > + */
+> > +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev) {
+> > +   if (!quirk_amd_gfx12_swus_match(pdev))
+> > +           return;
+> > +
+> > +   if (pm_suspend_in_progress())
+> > +           pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
+> > +   else
+> > +           pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3; }
+> > +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
+> > +                     quirk_amd_gfx12_swus_suspend);
+> > +
+> >  #ifdef CONFIG_X86_IO_APIC
+> >  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+> > {
+> > --
+> > 2.53.0
+> >
