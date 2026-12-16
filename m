@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797447851;
-	b=5XbDFp4xHs5N6Gu0jc5z1wUQP/oz3qPAMyFHs74Cx09zBq/11+OWN0oVHNxEEQQo9Oko
-	 wAkWac+WwhGa9K0snnssCHJvZs7gU/Me4zpfcGVJ65mxSUQpldEtyEdQqTkbQrPi1wOGO
-	 k+sThwHusHV4K/l4hGGV/N/YjM8lFujrlFGHN9hXzWBkjt/leBTWcNSnHAF/vksWNrC4h
-	 X7jzMare7DE6KIJKnYN8pUlhEHXKKKuh9r15RVIKvN6aTEF46Ii9evM+D3rCaE1bmmksR
-	 LzB7fXFBH0boC4WiaHiXn2/orvEHNGPho6zi7QAXUSjl3WTQlW8iTQG2f67vD+zHdBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447851;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RJl6VRLT8OLNH9QukdiKKYXBw2NDqLhR4MQgJOktlgE=;
-	b=W+xZiAaPqdGhlNXzwGNIP3W/VUb5MHdmVuPsc0duXAVEb+w1usRYHcqzGCib2FFePQ94
-	 sCkRfp2ddIPziQG7IYHDJcnewjOwFjxo/U8wjn9M7YCmQXGC9K2GaeBkGWkRKL24G5dKB
-	 krUxnQx5JojEzZauMweXxdd0ZDab392pH+iC/6moiQMSi1yZbxwncQVx1nEvd5fSvSVJG
-	 j5q8nShGZU7oiZF2xFg/x7Jl9Y6yz2V649y/JEBG9gJVpJC8O85Mf+OLpRiCfcr1nCc//
-	 DH3MRL3KKbik0GqHY00M1epaTXNWZx7KzFTQIytnrqN57MLwAv2DzOr7EY9xcfN/2sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=C0VVpoyn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797448641;
+	b=03gIS5Alme7MFeSZ3mONDHCzsrdEoFp+B81q1pjeh0/SjyNw/PRcosk6JPRAnmj8mib3
+	 V5S7pdltYP8JGNDnw8jiYsKCfCaxYIBvCAUpUSnCK255qXimYb3VQ71BOCChNzEjPLsC/
+	 Cq6pmpftoOFe2HIzw5r1aAAkSv8HagnR+yJyu2ZO5691DXuvRVnmHjOIuAggA+VKj18vN
+	 2u34XpGeDpwVtEKCHxt6e/4ZrUUe0dkjv3jMSfo2r2+GxFeMeQnUr2cbFbPG4kAC6QWkQ
+	 2edymcjK/dHu3lzu8/3pNtyCNsvNR6NVCIDolw9e0HtKQ5vmqPocy+YMqnqCR7NnHhg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448641;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bm6KtNuS/3Z4SLhCUejQGtlYF9Q8S8LqIyuKNK07Acg=;
+	b=JoeQ4eUMU9DoSWmJjbebrg/HWir3ZaBWlmRys4qyRSKns6r8g2kRGktbTlQJUEQ4EvoU
+	 wsYLPaEKVUwvD3sRnXOS02MuNJ0GBvJig59nnSCP6JwzR0Mo3NPhyAB1Qf2xOKKfZOwXC
+	 r7yKwG9lMV+cnt3rBmDrd7YQ0ewuu0qdMhkWpeYOFUyz2PWOwKfCyE4qpSP3gk2FeXFl6
+	 xeJLA1KiijGdNIEMCXBUalTyGx1+EqNpYoEeMRVHZM+yn9NDxLqaxyjrOJzu2gvAqVTtq
+	 ffzWEVKMY+2JQVwhxHU77d2QYuVN7ZhydNfY/G0RjtHZn0/wljKdx3NWh9TOTkerEPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.78.233
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38922606A320;
-	Wed, 16 Dec 2026 19:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38922606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=C0VVpoyn
-ARC-Seal: i=1; a=rsa-sha256; t=1797447821; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=MaMob3mFEWqJB34lcfuzrxc5GqE6nxqO64NFk7aRjsH2hRLfjxqVUnnVja/MjUaexpAWTzuGHV3vsIF/7VbTxu14oleOmiUQKsYYOXTuG5LITQwUHQ+oAFx1ARoD/BaCLM/BNIZzefHa/BwE7r2oecHkdjE8MGiUaacv3yItcFE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797447821; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=RJl6VRLT8OLNH9QukdiKKYXBw2NDqLhR4MQgJOktlgE=; 
-	b=AJu7wDTD+QuNBbiQEqhlAfun4G2yEMN/RxNSHFiDuouDRgpF6TjSGWHSRFwF4zX1qNkU7IeCZGeR8Y37udHHE/MtSz5gcU4YdZJaFz3T56YcLpFtnAx+CRDpQwlMsqVIk9x/0Hbf1ZAsBevaS0y7rVQfHo7uvCP9E+UfrwJt+KE=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=C0VVpoynOUiKc8zSyZLykyCCCjlDgOymqyv7hWelvt9mwXCCgXa8/tMMGWQNyf5hQ/7pu18vTeqIPlC9tPnfCt91ohtn0H/HcYluue5hlICN5o1fbPsvEtShAEfmQWzsj0iVKf96unq8lCja/xlgSiL/7syNiVUP68tjmqJBTTk=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=RJl6VRLT8OLNH9QukdiKKYXBw2NDqLhR4MQgJOktlgE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797447819036462.3069709941617;
-	Wed, 16 Dec 2026 20:03:39 +0100 (CET)
-Date: Wed, 16 Dec 2026 21:03:37 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Andrew Murray <amurray@thegoodpenguin.co.uk>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
-Message-ID: <20261216-205045-re-4fed118c@iav.lv>
-In-Reply-To: <32a9f47d-137e-4054-a849-daef1397014e@oss.qualcomm.com>
-References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv> <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv> <32a9f47d-137e-4054-a849-daef1397014e@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C3AC606A31D
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 19:17:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C3AC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id A442410F68;
+	Wed, 16 Dec 2026 20:17:18 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 8DAF2603E03F; Wed, 16 Dec 2026 20:17:18 +0100 (CET)
+Date: Wed, 16 Dec 2026 20:17:18 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Priyank Rathod <rathodpriyank@google.com>, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2] PCI/DPC: Avoid NULL pointer dereference if Root Port
+ has no subordinate bus
+Message-ID: <ayLjvi9WbHka_9Zp@wunner.de>
+References: <20261216182630.3258667-2-rathodpriyank@google.com>
+ <sashiko-outbox-273650@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,27 +56,34 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-273650@kernel.org>
 
-On Wed, Dec 16, 2026 at 14:28 +0530, Krishna Chaitanya Chundru wrote:
-> On 12/12/2026 1:07 AM, Igor Velkov via B4 Relay wrote:
-> > On SM1 the controller sits in the PCIE power domain, which genpd
-> > switches off in the noirq suspend phase.  The driver has no PM
-> > callbacks, so the controller comes back unprogrammed and the first
-> > config access to the Root Port after resume hangs the CPU.
-> If genpd is powering off then you can use GENPD_FLAG_ALWAYS_ON on that power
-> domain.
+On Wed, Dec 16, 2026 at 06:34:44PM +0000, sashiko-bot@kernel.org wrote:
+> > +++ b/drivers/pci/pcie/dpc.c
+> > @@ -205,7 +205,8 @@ static void dpc_process_rp_pio_error(struct pci_dev *pdev)
+> >  				first_error == i ? " (First)" : "");
+> >  	}
+> >  
+> > -	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG)
+> > +	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
+> > +	    !pdev->subordinate)
+> >  		goto clear_status;
+> >  	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
+> >  			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
+> 
+> [Severity: Low]
+> Does jumping to clear_status here also skip logging
+> PCI_EXP_DPC_RP_PIO_IMPSPEC_LOG when pdev->subordinate is NULL?
+> 
+> When pdev->dpc_rp_log_size >= PCIE_STD_NUM_TLP_HEADERLOG + 1, the ImpSpec
+> log register is read after the TLP log without using pdev->subordinate or
+> flit_mode.  Jumping straight to clear_status drops that diagnostic before
+> PCI_EXP_DPC_RP_PIO_STATUS is cleared.
 
-The flag is per domain. genpd requires an always-on domain to be on at
-init, so meson-ee-pwrc would have to power the PCIE domain at probe on
-every SM1 board, also where PCIe is disabled, and genpd would never
-switch it off. Setting the flag only when the bootloader left the
-domain on, as the driver does for VPU, makes the fix depend on the
-bootloader.
+Looks like a valid observation.
 
-Hibernation would then rely on the boot kernel: the board is powered
-off or reset after the image is written, and on restore the controller
-is as the boot kernel left it. On SM1 these callbacks handle both.
+Thanks,
 
-Igor
+Lukas
