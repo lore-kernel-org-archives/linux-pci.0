@@ -1,52 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448641;
-	b=03gIS5Alme7MFeSZ3mONDHCzsrdEoFp+B81q1pjeh0/SjyNw/PRcosk6JPRAnmj8mib3
-	 V5S7pdltYP8JGNDnw8jiYsKCfCaxYIBvCAUpUSnCK255qXimYb3VQ71BOCChNzEjPLsC/
-	 Cq6pmpftoOFe2HIzw5r1aAAkSv8HagnR+yJyu2ZO5691DXuvRVnmHjOIuAggA+VKj18vN
-	 2u34XpGeDpwVtEKCHxt6e/4ZrUUe0dkjv3jMSfo2r2+GxFeMeQnUr2cbFbPG4kAC6QWkQ
-	 2edymcjK/dHu3lzu8/3pNtyCNsvNR6NVCIDolw9e0HtKQ5vmqPocy+YMqnqCR7NnHhg==
+	t=1797449273;
+	b=jjfPlPJFYyg1m+at8l+DSYoVzTKt0uww7dUN2UjwRNi9IetFwn2N3GzJjIr3R1AXeaJa
+	 vfvl15+qeE8eeOh55aA5JJvaF8MfsATF+G94rFDO8bEeC+T3VH/wOPYzYgJdiEMv/7XhP
+	 AlMVLUMIB63WXZZgMPtrdTfY0uURmfAniXZWXTiEC4PLclirrah5lmgaor6qXbshW81LZ
+	 UvSZNHX7YHwkX39z+SWqAcSkc/i71hfhMVMbrZG6O51wFrpO7gCmZZfD6D4BNgdhXZJd4
+	 hRmywTrz6iTVC2l1qrXMtL3hDoZAFeqKRjKSZvVF+NUKRrRLPMoDWqScnSUmakhmOVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448641;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bm6KtNuS/3Z4SLhCUejQGtlYF9Q8S8LqIyuKNK07Acg=;
-	b=JoeQ4eUMU9DoSWmJjbebrg/HWir3ZaBWlmRys4qyRSKns6r8g2kRGktbTlQJUEQ4EvoU
-	 wsYLPaEKVUwvD3sRnXOS02MuNJ0GBvJig59nnSCP6JwzR0Mo3NPhyAB1Qf2xOKKfZOwXC
-	 r7yKwG9lMV+cnt3rBmDrd7YQ0ewuu0qdMhkWpeYOFUyz2PWOwKfCyE4qpSP3gk2FeXFl6
-	 xeJLA1KiijGdNIEMCXBUalTyGx1+EqNpYoEeMRVHZM+yn9NDxLqaxyjrOJzu2gvAqVTtq
-	 ffzWEVKMY+2JQVwhxHU77d2QYuVN7ZhydNfY/G0RjtHZn0/wljKdx3NWh9TOTkerEPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449273;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rK/mmajcNxuz+dZ8yO3R3/dggIu8sFSFPBlePELwxRc=;
+	b=m1xCaGvELflB21aJXQGVoL+XMeP6BSjlogb4k2fzQDnJEP66XMjbzY2wouM9S6iHoZwP
+	 Kc0rPqbnhaf9M0+0YHdlZmiTb6eayqmFsWza/OcE0/Ugtz7PZlb2OtSo0+cIQdVJ0gppk
+	 anal+BTwCn8Gzt5o1EbBHRgHdRjXaAtEQqO2Sb/g6r+FVr+HqM8m+EOQqKcl8LIZlpG7l
+	 8NPMKlugz9396L1T2wuv7rrA17QDP6ptjBmUgip0rfSJ8Dk3NBVUMA0GuMtawBMSHEepG
+	 N+DJsnkDF9NV2buAnBT8ZfNbTllyxHyQx4SfLorzUka2PGsf63m3nUkbn2Zzv+EtBBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/ZttoI0";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C3AC606A31D
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 19:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C3AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id A442410F68;
-	Wed, 16 Dec 2026 20:17:18 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 8DAF2603E03F; Wed, 16 Dec 2026 20:17:18 +0100 (CET)
-Date: Wed, 16 Dec 2026 20:17:18 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Priyank Rathod <rathodpriyank@google.com>, linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/DPC: Avoid NULL pointer dereference if Root Port
- has no subordinate bus
-Message-ID: <ayLjvi9WbHka_9Zp@wunner.de>
-References: <20261216182630.3258667-2-rathodpriyank@google.com>
- <sashiko-outbox-273650@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931D9606A31D
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 19:27:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/ZttoI0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E9AD1F00936;
+	Wed, 16 Dec 2026 19:27:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797449273;
+	bh=rK/mmajcNxuz+dZ8yO3R3/dggIu8sFSFPBlePELwxRc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=W/ZttoI0Yp91q9krHPkbDXQi2+EE29ZskIykD77wntuvXgc62P2P0nBySb13fL7Tt
+	 yjRMYt6ixEBllohEIDx5mkrQPuBXaeG1RiPms9P4opQier7vnZncn+QLTi9QyBL9VZ
+	 CVeo4/vfb1HfDET+wP7+IKs+VXTSbcW9Q7Ipn7A18OEi0YzJxN0GuxET7Nc3mp/r7X
+	 J6UTFYKuRsIbYcWqszdP/C4wwO8lQKTk2+AKQwh7pflKne+ZFqXBqNTgpAxbCKmdPl
+	 4iacDE0AyH25rjV+JOUpXq5klmK7t1Zo06ThyCO6w8SGq/T6hzX1xF3a9SywcsSCeH
+	 pCnxVOj1FZKNg==
+Date: Wed, 16 Dec 2026 13:27:52 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Rosen Penev <rosenp@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Niklas Cassel <cassel@kernel.org>,
+	Alex Williamson <alex@shazbot.org>, linux-pci@vger.kernel.org,
+	Paul Cercueil <paul.cercueil@bootlin.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 1/3] PCI: Save Root Port state before resetting it
+ with reset_root_port()
+Message-ID: <20261216192752.GA2696141@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,32 +68,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-273650@kernel.org>
+In-Reply-To: <20261210234128.373447-2-rosenp@gmail.com>
 
-On Wed, Dec 16, 2026 at 06:34:44PM +0000, sashiko-bot@kernel.org wrote:
-> > +++ b/drivers/pci/pcie/dpc.c
-> > @@ -205,7 +205,8 @@ static void dpc_process_rp_pio_error(struct pci_dev *pdev)
-> >  				first_error == i ? " (First)" : "");
-> >  	}
-> >  
-> > -	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG)
-> > +	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
-> > +	    !pdev->subordinate)
-> >  		goto clear_status;
-> >  	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
-> >  			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
+[cc->to: Mani, +cc Niklas, Alex, Paul, Lukas]
+
+On Thu, Dec 10, 2026 at 03:41:20PM -0800, Rosen Penev wrote:
+> pcibios_reset_secondary_bus() restores the Root Port's config space after
+> host->reset_root_port(),
+
+This was added by 3fc686d550f6 ("PCI/ERR: Add support for resetting
+the Root Ports in a platform-specific way"), but looking at that
+commit again, I don't quite understand it.
+
+pcibios_reset_secondary_bus() takes a PCI bridge device "dev" and
+resets all the devices *below* "dev", not "dev" itself.
+
+But if we pass a Root Port to pcibios_reset_secondary_bus() we instead
+reset the Root Port *itself*, not the devices below it, which doesn't
+seem right.
+
+> but doesn't save it first, so it restores
+> whatever was saved last. For a Root Port that is the state saved when
+> portdrv probed it, before a device below it was enabled, which turns
+> memory decoding and bus mastering of the port off again:
+
+I can't quite parse this.  I understand that pci_enable_device() will
+turn *on* (not off) bus mastering and memory/IO decoding of every
+bridge upstream from it.
+
+I guess maybe you're saying that the reset turns off bus mastering and
+decoding, and the saved state was collected before the device was
+enabled, so restoring the saved state doesn't re-enable them?
+
+> a function
+> reset of the device through its parent bus (e.g. pci_reset_function()
+> on a device whose only reset method is "bus") leaves the device
+> unreachable.
+
+My machine has a Root Port 00:07.1 that leads to device 08:00.0.  Is
+that similar to the topology you're looking at?  So if we reset
+08:00.0 via "bus":
+
+  pci_reset_bus_function(08:00.0)
+      pci_parent_bus_reset(08:00.0)
+        pci_bridge_secondary_bus_reset(dev->bus->self==00:07.1)
+          pcibios_reset_secondary_bus(dev=00:07.1)
+            if (pci_is_root_bus(00) && host->reset_root_port)
+              host->reset_root_port(host, 00:07.1)
+
+The RP is on the root bus, so it looks like we would use
+host->reset_root_port() to reset the RP, which seems wrong.
+Shouldn't we just set SBR on 00:07.1 like we would on any other
+bridge?
+
+> Save the Root Port's state right before resetting it.
 > 
-> [Severity: Low]
-> Does jumping to clear_status here also skip logging
-> PCI_EXP_DPC_RP_PIO_IMPSPEC_LOG when pdev->subordinate is NULL?
+> Fixes: 3fc686d550f6 ("PCI/ERR: Add support for resetting the Root Ports in a platform-specific way")
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+>  drivers/pci/pci.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
 > 
-> When pdev->dpc_rp_log_size >= PCIE_STD_NUM_TLP_HEADERLOG + 1, the ImpSpec
-> log register is read after the TLP log without using pdev->subordinate or
-> flit_mode.  Jumping straight to clear_status drops that diagnostic before
-> PCI_EXP_DPC_RP_PIO_STATUS is cleared.
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index e2607cc84ff1..50e8e248058a 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -5100,6 +5100,12 @@ void __weak pcibios_reset_secondary_bus(struct pci_dev *dev)
+>  	int ret;
+>  
+>  	if (pci_is_root_bus(dev->bus) && host->reset_root_port) {
+> +		/*
+> +		 * The state saved when the port was enumerated or probed may
+> +		 * predate changes made since, e.g. memory decoding enabled
+> +		 * once a device below the port was enabled.
+> +		 */
+> +		pci_save_state(dev);
 
-Looks like a valid observation.
+I'm not convinced we should be using .reset_root_port() here, but if
+we do, this feels like whack-a-mole where we might have to do this in
+many places.  What if we updated the save state at the point where we
+change the RP configuration, as 581cf67cb6f6 ("PCI: Update saved Max
+Payload Size in pcie_set_mps()") does?
 
-Thanks,
-
-Lukas
+>  		ret = host->reset_root_port(host, dev);
+>  		if (ret)
+>  			pci_err(dev, "Failed to reset Root Port: %d\n", ret);
+> -- 
+> 2.56.1
+> 
