@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422382;
-	b=CpKsODQts38o94/lGp3iXlig9v+8/Qdwo/oGz0NmO6CQVe+kxb+tU0ACD2eAPdjPmu/v
-	 jZHW6rSTe07jGZG3M5n9oZuzqqHVmqoa2Qnlsflyy1wHvnUTu/0gp3Mz5I0XorK37ogel
-	 MgsYxnwteJyIkcaT0JYvLJKsbfxunwK0nEOVG7ftzoWY8nwyBfr3f48bE8xYqcpXMrroK
-	 r0vIe3YWZyrQWpwUR5BluMxDgBMdiQwzkWGutqCivZZx5M2DkjC5uA3asmNe9A2v/Rnuw
-	 bQeCGYMvmNgaCix/nLFtF37zY4n0YMZTWTmJwfRlpbF44OPR+l/t8derdT+9I3GQVGQ==
+	t=1797422388;
+	b=F+tBHJYPp0JznO9CpHfH0mk7lqrme4rB64E7F7CroAA7WDU3PgStKhJRnXBZVREfsKNV
+	 vWwyR+sW/Sv4/X8GKyqPj39GIWh4vS8OokPTtTreXlJj/t7iNc3M0W7akDd/Nu55LF59t
+	 lkvNOpwGiI8shMFudJGze/XSzpF976mjeuoI1M4TV/mjGypAsdPm+nVl7yqCm098obsQg
+	 1Xprc9Eq1CanWCBEZ3BSK079Yts7mSQlzs9us37olIt8/2bnCUh5tzbBD2GEkSFhdApwW
+	 sAj/easPdEZNVFhBocNmJzEMyvrSLM6y/U/N3gAfyzIeO1KIRR0bWgu2m/YdhnontIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422388;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=AKgicNIcG+LRzMev0ALk9DHt/oUmch7jQYOIh7fdam4=;
-	b=A+cTJ6btutaaA24kA4f4YcP0OeYI+DUuFEvTXw0UcrA10Zc3DRbmZNLy9Hu3dihDlXzs
-	 6D0mXhK3HQA6cldl/1+6BazOl0q5UingUE1nqDftHumqqk02ezkvpCuaWrk5IpRtmjFNj
-	 mbkcAvFmp4V2ii5RJN7AFPmb8RE10mrJpjxjGF+wL2FnQ+C3aLaGAaK4J8GM3mKOdox3L
-	 LWIPsQIRoFRDc/h7rvmrhyFw7lMWfiGxc918IYVeNG9nigIEr6RwvZLTO2sfDEKrvJ75H
-	 o5AnqRUXPURvwfLeEclbO9cxa5AJSUkws+hLi8SOXn2XYbfleNzZPVVvMpudxE2VjFQ==
+	bh=09NXzxWnJsUGZE5mQ2/Y3jI8FWH32QkI60n0iBKHUfM=;
+	b=sE7lYjAB5/UZpkTWXP9PyLNsTlyc0MIuSPWIOyOqXjeleaAUKMFsnPSVNwJxyHBA+VZC
+	 zhKnUgPrXsTNqsK98gnJHShSOHvJ7B18A4VKlM86RB0GqAFw2r63J2yeBaqEeP/KAwCOM
+	 nsdaFHUK1SxJtEkwv4oZpJVYzqcNsnlDk/jGBwV+LAmgE8FNE3npfMfL/PSEc6aLbSRgV
+	 Ha0TlDSexZeR47imQotprq49LwWbKw5gTJODapuujkqH645YjBqqdF1wKSI89GFgMKqFr
+	 9JmirQCMh+2hbf2WKiTBKQEpcNxpyVP+9eMfrot41DJSfyxA/8W5k9rCWww9iz+IWxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yLqBOnic;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XwgMlEqE;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBAC606A31D
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 11:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFBAC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CBA606A31D
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 11:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CBA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yLqBOnic
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XwgMlEqE
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 898551A1ADD;
-	Wed, 16 Dec 2026 11:59:40 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2C28D4E419E0
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 11:59:46 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5F32160887;
-	Wed, 16 Dec 2026 11:59:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 541E9103C1BE8;
-	Wed, 16 Dec 2026 12:59:34 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EEB8B60887;
+	Wed, 16 Dec 2026 11:59:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 59C44103C124B;
+	Wed, 16 Dec 2026 12:59:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797422375; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1797422381; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=AKgicNIcG+LRzMev0ALk9DHt/oUmch7jQYOIh7fdam4=;
-	b=yLqBOnicaQfP5szjEmZq78KsiUdI5dSmux9oCKW0uZEq3jkt0oCOI6WKEbMrDwFuZjjrT2
-	kdWi/GPnSTt+zqKhhWh+v1GlKv0AwbCQ+E+rINSbAn6aFpGx9yf+D5XnUNvVk8QWkpPTje
-	bnJtVnd9UU1jWsGYiIK7nKLduJ2CFRc7d/hs1NFVi2wXFWmvdcnoyq4c68IchX7itc7HaE
-	yWlz1RcHjzjgIG//PDci9CXUDFqfk2fYmJHAJJTA9lag6YCN07CgBOwog7cXynTOQMqrbH
-	autgl9siNh+Cz5ejO9w5ogeHS91rKpnssPPTjkmHAWlzTunNt3Fh24eznEoEWw==
+	bh=09NXzxWnJsUGZE5mQ2/Y3jI8FWH32QkI60n0iBKHUfM=;
+	b=XwgMlEqEG2W6iz7+3TgkA3uT5tcwCx1gCITv6NlS0pkZponnkIWK9DWlqc+KVIWHiqV8je
+	D0iuZitKxAB6HMlA945k5ROm+4BPF+yTACkPbfvetQm7C/p4Zfu1q9ZJ41ExE2xKrxnZJB
+	Ir9ZvGCc3lFkGr1ipxCpR6pxHB0NXwinEwlZEA4GcklIzKWyyvpfjdYNqNK4u7fc3J2Gtj
+	qIP4Kyjx/9a1+UK8lkTEEHXTZ6ns/4UnjZZf1GF14T2vc1CCuH8nPssBeMtOkgo2JM9EPP
+	pvUSrb+m8Z86kuV+ZVRrqD6dQfX1FsGfRk7O6CgcWdP7h4DZRb44O2OELf4MBQ==
 From: Paul Cercueil <paul.cercueil@bootlin.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -59,9 +59,9 @@ Cc: linux-pci@vger.kernel.org,
 	maxime.chevallier@bootlin.com,
 	thomas.richard@bootlin.com,
 	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH 2/4] PCI: pciehp: Re-enable notifications after slot reset
-Date: Wed, 16 Dec 2026 12:59:03 +0100
-Message-ID: <20261216115906.103709-3-paul.cercueil@bootlin.com>
+Subject: [PATCH 3/4] PCI: bwctrl: Fix failed-link retrain leaving link at 2.5 GT/s
+Date: Wed, 16 Dec 2026 12:59:04 +0100
+Message-ID: <20261216115906.103709-4-paul.cercueil@bootlin.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216115906.103709-1-paul.cercueil@bootlin.com>
 References: <20261216115906.103709-1-paul.cercueil@bootlin.com>
@@ -77,38 +77,70 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-pci_restore_state() after a Root Port reset can restore a stale Slot
-Control value captured while hotplug interrupts were disabled, for
-example during runtime suspend.  Unlike pciehp_resume(), the slot reset
-path did not re-apply the notification enables, so subsequent hotplug
-events such as card insertion were never signaled.
+pcie_failed_link_retrain() will retry a failed link at 2.5 GT/s.
 
-Re-apply the notification enables after the secondary bus reset, before
-unignoring link changes.
+If the retrain fails, it will leave the LNKCTL2 register configured for
+2.5 GT/s while the cached "bus->cur_bus_speed" will still be set to
+whatever rate was used before the retrain.
+
+pcie_failed_link_retrain() tries to address this by re-setting the
+previous rate using pcie_set_target_speed(). However this function exits
+early when the requested rate matches "bus->cur_bus_speed", and fails to
+correct the discrepancy.
+
+Address this issue by restoring the previous value of the LNKCTL2
+register on retrain failure.
 
 Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 ---
- drivers/pci/hotplug/pciehp_hpc.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/pci/pcie/bwctrl.c | 14 +++++++++++++-
+ drivers/pci/quirks.c      |  1 -
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pci/hotplug/pciehp_hpc.c b/drivers/pci/hotplug/pciehp_hpc.c
-index d804e5bda77e..9cab3dd5aa43 100644
---- a/drivers/pci/hotplug/pciehp_hpc.c
-+++ b/drivers/pci/hotplug/pciehp_hpc.c
-@@ -996,6 +996,13 @@ int pciehp_reset_slot(struct hotplug_slot *hotplug_slot, bool probe)
+diff --git a/drivers/pci/pcie/bwctrl.c b/drivers/pci/pcie/bwctrl.c
+index d48021bfd844..a4746e914e72 100644
+--- a/drivers/pci/pcie/bwctrl.c
++++ b/drivers/pci/pcie/bwctrl.c
+@@ -88,14 +88,26 @@ static u16 pcie_bwctrl_select_speed(struct pci_dev *port, enum pci_bus_speed spe
  
- 	rc = pci_bridge_secondary_bus_reset(ctrl->pcie->port);
+ static int pcie_bwctrl_change_speed(struct pci_dev *port, u16 target_speed, bool use_lt)
+ {
++	u16 old;
+ 	int ret;
  
-+	/*
-+	 * The reset may have restored a stale Slot Control state (e.g. saved
-+	 * while hotplug interrupts were disabled during runtime suspend).
-+	 * Re-apply the current notification enables, like pciehp_resume().
-+	 */
-+	pcie_enable_notification(ctrl);
++	ret = pcie_capability_read_word(port, PCI_EXP_LNKCTL2, &old);
++	if (ret != PCIBIOS_SUCCESSFUL)
++		return pcibios_err_to_errno(ret);
 +
- 	pci_hp_unignore_link_change(pdev);
+ 	ret = pcie_capability_clear_and_set_word(port, PCI_EXP_LNKCTL2,
+ 						 PCI_EXP_LNKCTL2_TLS, target_speed);
+ 	if (ret != PCIBIOS_SUCCESSFUL)
+ 		return pcibios_err_to_errno(ret);
  
- 	up_write(&ctrl->reset_lock);
+-	return pcie_retrain_link(port, use_lt);
++	ret = pcie_retrain_link(port, use_lt);
++	if (ret) {
++		pcie_capability_clear_and_set_word(port, PCI_EXP_LNKCTL2,
++						   PCI_EXP_LNKCTL2_TLS,
++						   old & PCI_EXP_LNKCTL2_TLS);
++	}
++
++	return ret;
+ }
+ 
+ /**
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 2fae23f65691..263329e3776d 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -131,7 +131,6 @@ int pcie_failed_link_retrain(struct pci_dev *dev)
+ 	return ret;
+ err:
+ 	pci_info(dev, "retraining failed\n");
+-	pcie_set_target_speed(dev, PCIE_LNKCTL2_TLS2SPEED(oldlnkctl2), true);
+ 	return ret;
+ }
+ 
 -- 
 2.47.3
 
