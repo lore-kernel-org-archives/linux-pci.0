@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445727;
-	b=Rcc7aNFCTbT/VvPkzIBoupOPSxTSWhg01dwzqIvve2Jcj6OZHLMHxKM0k6OF4X7QtNXJ
-	 iWyQbUDYi2EVNS/tFWtNMAZjTZy+2oWzH19znSprJ+o8hiOoUnWC8cW1uvZ1Awzx0V+qU
-	 Nh3VtpWqXMh4gRhsGsmTNBrjCfYPYLN7yd2pupwkwsKhLh8eMH+YIQC7hCzhYmZ1HS1cY
-	 YN4HmGvnineNXNHlZ922yMxhgS7AHBG/lr66pxH1naG+DMm6Q2HoLRM3FK058VFm1Q+HG
-	 4qtEtZlifaR9mDoQK0nL51na3kySsUROgM2v4xBEe9KiZ/6ZyxXEzBb5HEdCU/T4rWA==
+	t=1797446085;
+	b=wTNazxfmFbUAlENwiYgGGFTy+TAiErnrPDpjOSDcb9wECvjGUkurXG51TKHHzIRAkiFB
+	 bCPsR4n4N8qI3Z+KNTvLTVULk6sYKxPRHlxFmpov8atKKZEGtZWlU0UHqgAbmP+3pYegy
+	 QTxnsV2IKfXQK0mim/9bJ1lp3vhYPu2ZGd2qrFYaAiFiUw/FJSKshOd9wh7rju+3vO+nK
+	 9mjjPQP3MCCfoKOvaJZpcQPJHb9FaZ6zwhbzRHmNrmfDep6xbCiIqSPgnCrpPAn1jfwpc
+	 suC3hOtGjutOBZjgMERrsvbxrZCG7su3XxG3wTUnd+dUxHTeZWSZeESULahzB6uXS9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445727;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oOLAP1jXLyS7XCfS/GBImJvKmW0f11Wyg9VGji22r4E=;
-	b=N03WiSzuVO4Mg+G1czx4kJ13tq3u+e6eFJMrqwynU8hYyZnb0veacwKiLgLcYEFcyXo8
-	 iI5s8wOIaVKWs5Vz9oKiGuM6HMypXCBsVbPI8Uu5Sacp2YkeQwYsTEXSl5RnscC6SfoEg
-	 9oUBsuJwI9X/pxmT+3TTcEOMsEZwFqZowSHa8RfrY8PbdmBg0tw5DGbf1l8yhc6ASeY1x
-	 pqMTvBR+dSVsi69cWx7m3vgtm2I7Kil6gXW721453TZXaan90fd0fLhL/bwohj38GX9NU
-	 ZvYQNVEmrt7TN4L8i3X8bYD/KRyK0eQS8IVQVKsU2I4UB9E4R7YGO/GCnbpX0PJmctw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446085;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=R5FJOkme6o3coIKH54Z6aqbRCvnos1LMAH46d8ZDddA=;
+	b=VZ/JQpC9C764pDSEq4qsndKRK6L2IcnhHmW3Mbg0hhMAUDjyO7G1sI7W//nzX/7BJS9K
+	 /vwwd1Bg50gYCjqEZSwGBS/q5WpGuSg7j/euQOI0Aq45MhuOND4tXcLDwLl3TuPOkxo3g
+	 pRyoCg1elA8y5Zmvdt8CGrI+YM1x0Dn8tMtjiqxOi9lfw9eY1dHBxYzJoA/7a+s4aIFKn
+	 qWIWlarhLEU/K9HjdCWpTULMxqEG7Inm6Bv63r0qpCIso0nVcLvY+zns5ltI9XvMSFPXA
+	 0qRwpLMSWX7SfLvn8rHoM1726n1kUkp9TDspEIE3l9+sAF48itKxcdiAErT42mQ8LSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaGoyIWS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED85606A324;
-	Wed, 16 Dec 2026 18:28:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED85606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 35AF310605;
-	Wed, 16 Dec 2026 19:28:45 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 1E2D0603E03F; Wed, 16 Dec 2026 19:28:45 +0100 (CET)
-Date: Wed, 16 Dec 2026 19:28:45 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Aviv Bakal <avivb@amazon.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Bjoern Doebel <doebel@amazon.de>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Zeev Zilberman <zeev@amazon.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] PCI/PM: Let EARLY fixups mark PME from
- D3hot/D3cold as broken
-Message-ID: <ayLYXZGcceXwQGdg@wunner.de>
-References: <20261216120436.3025160-1-avivb@amazon.com>
- <20261216120436.3025160-3-avivb@amazon.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4EC606A320
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 18:34:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaGoyIWS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C62E1F00936;
+	Wed, 16 Dec 2026 18:34:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797446085;
+	bh=R5FJOkme6o3coIKH54Z6aqbRCvnos1LMAH46d8ZDddA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NaGoyIWS2mdDI1JfM6/+3Z8oJyiJ+kkEAaBI4D9godAqTV9uYq0GcXNzlA4b/OodS
+	 8fTEH+u9G9YjIeD8mdNO8Er3hrRhmLgQm/a8gMgB7h6cm5I+tg+9EpV12ulTO3J+hU
+	 r8WOObdzFref8O4herKXthSq46fQJluuKphlMc/p+G2ZWntxWoTBh6ujmbWJlNYzmr
+	 cM0jDxlUdwgLGcptTmU4OjI0c5DqvHKgUpvWE28bH7g65+oh2rtU/vDxycU4MhISkJ
+	 cxpi+kiEudpKKkHe9YGPDBlmC2PcQB/0iw/0A5L6szq+CNi8q8qbngzZrz4RVgrjX3
+	 MHXpTPrjCqSZg==
+Message-ID: <sashiko-outbox-273650@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] PCI/DPC: Avoid NULL pointer dereference if Root Port
+ has no subordinate bus
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Priyank Rathod" <rathodpriyank@google.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261216182630.3258667-2-rathodpriyank@google.com>
+References: <20261216182630.3258667-2-rathodpriyank@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,29 +60,53 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216120436.3025160-3-avivb@amazon.com>
+Date: Wed, 16 Dec 2026 18:34:44 +0000
 
-On Wed, Dec 16, 2026 at 02:04:35PM +0200, Aviv Bakal wrote:
-> Some devices advertise PME from D3hot or D3cold but do not send it.
-> pci_pm_init() reads PME_Support after the EARLY fixups and computes
-> bridge_d3 from it, so a FINAL fixup that clears pme_support comes too
-> late: bridge_d3 has already been computed from the advertised value.
-> 
-> Add a no_pme_d3 bit that an EARLY fixup can set, and have
-> pci_pm_init() drop the D3hot and D3cold bits when it reads PME_Support
-> for a device that has it set.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI/DPC: skipping RP PIO ImpSpec Log when subordinate bus is
+  NULL
+--
 
-Could you try using a final fixup and recompute bridge_d3 either with
+commit fbe7fdc8a9b52f3f2a8b93b1a66a1d342c7ee0a4
+Author: Priyank Rathod <rathodpriyank@google.com>
 
-	pdev->bridge_d3 = pci_bridge_d3_possible(pdev);
+PCI/DPC: Avoid NULL pointer dereference if Root Port has no subordinate bus
 
-or maybe pci_bridge_d3_update().  (The latter is actually called for
-Endpoints below the bridge.)
+This commit checks for a NULL pdev->subordinate in
+dpc_process_rp_pio_error() and jumps to clear_status before calling
+pcie_read_tlp_log(), avoiding a NULL pointer dereference on
+pdev->subordinate->flit_mode.
 
-That would avoid the need for the no_pme_d3 flag.
+> diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+> index e030811a43c78..6fe4ba6d8ade0 100644
+> --- a/drivers/pci/pcie/dpc.c
+> +++ b/drivers/pci/pcie/dpc.c
+> @@ -205,7 +205,8 @@ static void dpc_process_rp_pio_error(struct pci_dev *=
+pdev)
+>  				first_error =3D=3D i ? " (First)" : "");
+>  	}
+> =20
+> -	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG)
+> +	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
+> +	    !pdev->subordinate)
+>  		goto clear_status;
+>  	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
+>  			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
 
-Thanks,
+[Severity: Low]
+Does jumping to clear_status here also skip logging
+PCI_EXP_DPC_RP_PIO_IMPSPEC_LOG when pdev->subordinate is NULL?
 
-Lukas
+When pdev->dpc_rp_log_size >=3D PCIE_STD_NUM_TLP_HEADERLOG + 1, the ImpSpec
+log register is read after the TLP log without using pdev->subordinate or
+flit_mode.  Jumping straight to clear_status drops that diagnostic before
+PCI_EXP_DPC_RP_PIO_STATUS is cleared.
+
+Guarding only pcie_read_tlp_log() and pcie_print_tlp_log() with
+if (pdev->subordinate) would avoid the NULL pointer dereference while
+preserving the ImpSpec log output.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216182630.3258=
+667-2-rathodpriyank@google.com?part=3D1
