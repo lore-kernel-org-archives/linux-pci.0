@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446085;
-	b=wTNazxfmFbUAlENwiYgGGFTy+TAiErnrPDpjOSDcb9wECvjGUkurXG51TKHHzIRAkiFB
-	 bCPsR4n4N8qI3Z+KNTvLTVULk6sYKxPRHlxFmpov8atKKZEGtZWlU0UHqgAbmP+3pYegy
-	 QTxnsV2IKfXQK0mim/9bJ1lp3vhYPu2ZGd2qrFYaAiFiUw/FJSKshOd9wh7rju+3vO+nK
-	 9mjjPQP3MCCfoKOvaJZpcQPJHb9FaZ6zwhbzRHmNrmfDep6xbCiIqSPgnCrpPAn1jfwpc
-	 suC3hOtGjutOBZjgMERrsvbxrZCG7su3XxG3wTUnd+dUxHTeZWSZeESULahzB6uXS9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446085;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=R5FJOkme6o3coIKH54Z6aqbRCvnos1LMAH46d8ZDddA=;
-	b=VZ/JQpC9C764pDSEq4qsndKRK6L2IcnhHmW3Mbg0hhMAUDjyO7G1sI7W//nzX/7BJS9K
-	 /vwwd1Bg50gYCjqEZSwGBS/q5WpGuSg7j/euQOI0Aq45MhuOND4tXcLDwLl3TuPOkxo3g
-	 pRyoCg1elA8y5Zmvdt8CGrI+YM1x0Dn8tMtjiqxOi9lfw9eY1dHBxYzJoA/7a+s4aIFKn
-	 qWIWlarhLEU/K9HjdCWpTULMxqEG7Inm6Bv63r0qpCIso0nVcLvY+zns5ltI9XvMSFPXA
-	 0qRwpLMSWX7SfLvn8rHoM1726n1kUkp9TDspEIE3l9+sAF48itKxcdiAErT42mQ8LSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaGoyIWS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797447100;
+	b=nCCe8VhtT4I+zvVY/XX61cHsjfuTYkeV71sdP6UJbS9V5h71VASaJfeYpLCg87x33r7h
+	 RzvswdBXTmnDJFY9u/AZHCxYuWd8PJcy4lVsOsPABpFmMYPw/v0hvY2VPTWmpClI6USu2
+	 JntNREV+lbBh6H0ZD8R655H9yxV8iyZ9H2SHFCM2pE3bzHZGlY846rEc9Mu4JELg7rxFi
+	 I0cn3mWV1gZEvgiFWI5+WkYrp3ms4eNgmwxTka0bzY80gELIQNDhjxExGcKSDOql3zN+A
+	 Xj4eW6TyfLXcy+/KLdgeWpCq4WDVnVXIAvydxcRlOtpT8oixm4HeUbF+UVBgtnrBhmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447100;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0ioR/V8O+9D/zcDmsq1Ic8cIYk+YQsTspWoGw5wP0z8=;
+	b=xoAK1NciwxIxDmHoHW4JwhYsf8/NnFgMiQDanXvG5E5V05Hlbn7qrye9lUFq3KdYleZH
+	 dMUmA7h2QAbYXs/ollFIX4hEKg8E5fCQuVxLUlJiXaNQD43KLdNxgzII7kCz0JydmpCoo
+	 TRM6XcVVcUTg5iYleFW7ud+rAQGX3oHopovbW9L2vJC3dYqMPF6EcHrf/EtkZAq2aGorH
+	 4MQxGIBkXRE/oiaVoStiTX5jSbyg31NJoDbH++H8zjpXy7yGjwg2fom1SLe2wJ/qqrv5v
+	 fceTxcXy2hzcb5BB8UEBUut9EC7mgs0rB32B9yrt3zRZ1tuumdIG4HJRQFEmgTZdJDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=SwwQhA5E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.16
+Received: from sender-op-o16.zoho.eu (sender-op-o16.zoho.eu [136.143.169.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4EC606A320
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 18:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2AA606A31D
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 18:51:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F2AA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaGoyIWS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C62E1F00936;
-	Wed, 16 Dec 2026 18:34:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797446085;
-	bh=R5FJOkme6o3coIKH54Z6aqbRCvnos1LMAH46d8ZDddA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NaGoyIWS2mdDI1JfM6/+3Z8oJyiJ+kkEAaBI4D9godAqTV9uYq0GcXNzlA4b/OodS
-	 8fTEH+u9G9YjIeD8mdNO8Er3hrRhmLgQm/a8gMgB7h6cm5I+tg+9EpV12ulTO3J+hU
-	 r8WOObdzFref8O4herKXthSq46fQJluuKphlMc/p+G2ZWntxWoTBh6ujmbWJlNYzmr
-	 cM0jDxlUdwgLGcptTmU4OjI0c5DqvHKgUpvWE28bH7g65+oh2rtU/vDxycU4MhISkJ
-	 cxpi+kiEudpKKkHe9YGPDBlmC2PcQB/0iw/0A5L6szq+CNi8q8qbngzZrz4RVgrjX3
-	 MHXpTPrjCqSZg==
-Message-ID: <sashiko-outbox-273650@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI/DPC: Avoid NULL pointer dereference if Root Port
- has no subordinate bus
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Priyank Rathod" <rathodpriyank@google.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261216182630.3258667-2-rathodpriyank@google.com>
-References: <20261216182630.3258667-2-rathodpriyank@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=SwwQhA5E
+ARC-Seal: i=1; a=rsa-sha256; t=1797447088; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=Oak3DfbLKJOaYRmoTAYM81Gp6/WzYd6Igpn6Y8qOIz5nCNwgo7WD7vLG/gFSj1DWIMtyGdXhlRCSDOj06Ebi94DW+AmIq4c1rztdOLibDfA09cfB+NLEucwFHK8BnQHgRvk58UUeRUoIHHhZQwPv52w8Q90ktZ5+T2hEE4L+VgI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797447088; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=0ioR/V8O+9D/zcDmsq1Ic8cIYk+YQsTspWoGw5wP0z8=; 
+	b=F4nHmZ9Msk/WhWLMs5grfa04RuwbqJsYpFimNNtrLZZFDHjM5ZnY8oL/yLBf6uIWcrEwcxNQUZGj+TDxoRMeA+a8W6u69Pxz/0WV7h+IwOOv52Y1sqzl3evghnVhfdYniZyD7360PTWJ9hDqBJxlxSizSR4UCk9G3wmnsB8KkNQ=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=SwwQhA5EVtWwi/3eKEe4BtxLnU714cW2O3/TJb2XHOZqs+6PIhEMyea/Xd9fogRg2QQWYZOUquRvFbQ8BaV8aNpVxGuH4gSyka2wRuDEA/RoIZxE3qxk6C6HNy9vwx1Ao6RPeAtVsoOXax7SHVyrfAoa20e+orltippsiljXAYs=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=0ioR/V8O+9D/zcDmsq1Ic8cIYk+YQsTspWoGw5wP0z8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797447085452193.11937382639883;
+	Wed, 16 Dec 2026 19:51:25 +0100 (CET)
+Date: Wed, 16 Dec 2026 20:51:24 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org, iav@iav.lv
+Subject: Re: [PATCH v2] PCI: rockchip-host: Fix hibernation with endpoints in D0
+Message-ID: <20261216-203601-re-fb0395c0@iav.lv>
+In-Reply-To: <4da56019-c0c9-4e2c-a365-e4ecabf1ac45@oss.qualcomm.com>
+References: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv> <4da56019-c0c9-4e2c-a365-e4ecabf1ac45@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,53 +64,38 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 18:34:44 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] PCI/DPC: skipping RP PIO ImpSpec Log when subordinate bus is
-  NULL
---
+On Wed, Dec 16, 2026 at 15:02 +0530, Krishna Chaitanya Chundru wrote:
+> In hibernation case why can't we force device in to D3cold even when endpoint
+> is in D0.
 
-commit fbe7fdc8a9b52f3f2a8b93b1a66a1d342c7ee0a4
-Author: Priyank Rathod <rathodpriyank@google.com>
+The PCI core does not put the endpoints into a low-power state on freeze
+(pci_pm_freeze_noirq()), and thaw follows right away to write the image,
+possibly to a disk behind this port; on Kobol Helios64 all SATA ports
+are behind it. With the JMB585 there in D0 the link did not enter L2
+after PME_Turn_Off, so powering the port down at freeze drops the link
+from L0 just before the image is written.
 
-PCI/DPC: Avoid NULL pointer dereference if Root Port has no subordinate bus
+After the image is written the system powers off; on restore,
+restore_noirq powers the port down without checking the endpoint state
+and brings it up as on resume.
 
-This commit checks for a NULL pdev->subordinate in
-dpc_process_rp_pio_error() and jumps to clear_status before calling
-pcie_read_tlp_log(), avoiding a NULL pointer dereference on
-pdev->subordinate->flit_mode.
+> if we left the device in D0 as part of suspend, endpoint may still try to
+> access host and can crash,
 
-> diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-> index e030811a43c78..6fe4ba6d8ade0 100644
-> --- a/drivers/pci/pcie/dpc.c
-> +++ b/drivers/pci/pcie/dpc.c
-> @@ -205,7 +205,8 @@ static void dpc_process_rp_pio_error(struct pci_dev *=
-pdev)
->  				first_error =3D=3D i ? " (First)" : "");
->  	}
-> =20
-> -	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG)
-> +	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
-> +	    !pdev->subordinate)
->  		goto clear_status;
->  	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
->  			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
+suspend_noirq returns before it touches the controller, so while the
+port stays up the controller keeps its power and clocks. Firmware
+suspend powers the port down as before. The restore teardown is the
+exception; v3 keeps the chained INTx interrupt off across it.
 
-[Severity: Low]
-Does jumping to clear_status here also skip logging
-PCI_EXP_DPC_RP_PIO_IMPSPEC_LOG when pdev->subordinate is NULL?
+> and in certain cases link itself might not come in
+> resume.
 
-When pdev->dpc_rp_log_size >=3D PCIE_STD_NUM_TLP_HEADERLOG + 1, the ImpSpec
-log register is read after the TLP log without using pdev->subordinate or
-flit_mode.  Jumping straight to clear_status drops that diagnostic before
-PCI_EXP_DPC_RP_PIO_STATUS is cleared.
+If the port stayed up, resume_noirq returns early and the link is not
+trained again. With the NVMe left in D0 under ASPM L1, 5 of 5
+s2idle cycles resumed without an NVMe reset and the NVMe was readable
+after each.
 
-Guarding only pcie_read_tlp_log() and pcie_print_tlp_log() with
-if (pdev->subordinate) would avoid the NULL pointer dereference while
-preserving the ImpSpec log output.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216182630.3258=
-667-2-rathodpriyank@google.com?part=3D1
+Igor
