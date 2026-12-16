@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380771;
-	b=XHY5ng6+vVmjpYIoUAvsj1+MIDf5RL5xnBRd9xRBJpXjFRmSvA8lpRtfY+Iz4Kgfq7T7
-	 ETP7DUUFcMHr0eA5kd8Vza0UMLagDvxbOphnuP15BRmmu+wohlgXfL/qCc0QFaPG4nwND
-	 FcnfPWoZMSHb8slhvcS+NOB8cz8b9RIIH1QLq6JdwQ4PaPzll0p/MwVatxJ7lPok0a/Jq
-	 M0YtDV9Rj8J262Cl5Hanmgs6EfYZC/PQ+4RfeukYH7yYUsSytWijFYWTKkWVj/sOzbV+M
-	 hbUwiPn3q2yIy3TNSsxsfBDobdZbCyy3NXsXTK7mDSVtW/V1b0739mUrTGxkIDRK1+g==
+	t=1797381319;
+	b=vHBIoMIp70BB83EjP6zhIoPH3CspgKjdlFD19qf0aG15hWJyP3wir88mQjl6nalTTojJ
+	 5bgAS++qYpKz61xI0VJxZTbuGLbWtO4oWY9cIHpvLY9hf4KZaMSKv+FYtEWf8KaVKwnSc
+	 f+qHI0kdR1qLzDNyIGXu6P7mEmC4WZwGfVWDdHnF1ixtnqgbdncxnNGzL3gFxBYL9uqYy
+	 +HDiS6tU6FqtlT8cjZVJ1wzhD5n2e2V+zOxLv/h5uMVFpO0PtPjQ9Rs7npq3nMuStFQ21
+	 AKNR/nKvoEyUvNolBP8oOyxUrdef28RLl5HlqA5/vzpde9eOHMITHfOWt2Iev0eDjGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381319;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pu+5YlLg3TzgHYFPGnAtq/95bvmuRIMM/lMZZjE+6es=;
-	b=wwYvVNfMWn/wuKJfyhrJAXxNAlsBJTElDVuBhewvJmotO1p4gZxOnb+edyLiJzeZwsEK
-	 5VcDGVT/8j1xeUdgDwIzYrn9kscyvZZkyMskI6ImggF/HSYyU+zXHi45IRFsP47lw86MH
-	 CeMpj6IAPrD4cXEyXaIs01P4x8MIKd9vni6r1x+WeP74T63Sz57E6yOjVKJLGbF8BOd4d
-	 91bBrj2jEUjzsuA/CYkGERA47vmphcbxEza7Hr2LBiIV3Zob8mLVOZ1pyPHYQ4SbU8kei
-	 biv7bGZFgzZzJKtjddu/W4uydfFqyIBCxJz/xXI1gIoZfBVA2EPJwMbOMA+4He5P/7g==
+	bh=57gB3Js/Byh3ZLM4UEYi/W4ELLwN1cVYOJc5BR/LRpo=;
+	b=Y+MHKVgw4n7qvzQM69FclBueS+EwFxRdcXLdidb4R4+ANu0mXpfy0t50+6PY4nlsmhnx
+	 TQe2zTGhjDT74I7fCu8EJFJTcetFVtTuXUL9n2JWmOUOQ8eHrMc/nLKudA8eeyMmE6pQa
+	 f8OSV7dpVZoM7RJnYNXVgSYOX4ATunCBtTKcPl6u4hCK92jcNfWkxEinX498HpIiB5Po5
+	 URuXRW4NWPJWdFJYFq5/1B+bRFhonAXrD+Y/LO//GUlVuAgekpEGIEBEwD0FJ24tZPuoB
+	 D+TG79LNNjfx1OJKOEQDWTfzpvbHQTiHN+Eg7Hy9UrO49fk7/keNjv+GT6DV3hzmUaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sq1T82F/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7mF2uo0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C195606A31F;
-	Wed, 16 Dec 2026 00:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F43606A31D;
+	Wed, 16 Dec 2026 00:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq1T82F/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47A261F00936;
-	Wed, 16 Dec 2026 00:26:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7mF2uo0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9372B1F00936;
+	Wed, 16 Dec 2026 00:35:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797380771;
-	bh=pu+5YlLg3TzgHYFPGnAtq/95bvmuRIMM/lMZZjE+6es=;
+	s=k20260515; t=1797381318;
+	bh=57gB3Js/Byh3ZLM4UEYi/W4ELLwN1cVYOJc5BR/LRpo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Sq1T82F/LOEddNV2U3biRNCTRTzo6qgVyPVn/IWI1i8jT2BARR/8xvGSYwsPMnspu
-	 UHbHj+Saty2klNnN1CpbL86PKXlG0v7u4UzwOEkuPC2aPO/lVwu7TiofHWBTW0TMOO
-	 mhvmbxxkZZa6hQzIoo06NPUNy0eH9Yy4bPBPI6EU5Yg3msLFqkgk40HL+2wJytqvCj
-	 wjvNHFQFHsSo2/0c+Ol925AzFaIb7B5QAe2B7/PHxVfZw226t+cf4j3o8TdP1Wle8e
-	 MLpCV9IngtZHTEAflnn7r8dyZ4ZZatBYBmB28+r60qlEjwcWhqGx2/NBmPbGUPFckx
-	 oi3j+D97XW/Iw==
-Date: Tue, 15 Dec 2026 18:26:10 -0600
+	b=j7mF2uo0mLa6Gq8lKgdRAmY6J3DgN7tmNyw4vZXXoqKA2cV8HatbyQ25h7X6fsyw2
+	 BAi+chpQE3rM9fRyuhSzWXWgqe6zR11sqmzslXdvXko6cvVNkt+c7nlUMs4Vbh33ae
+	 NyMmIOjtOyDyqTqJhQiOzHndtny6dvg7/kwyMSmag+ITxcqeZ1a+M3tMMBU/UvOjkW
+	 HZx2tptHm1KTf3nLazpIQ+cfWfktNTFeUuWwThHS/C4BU2At4FAtR9bfJfeH4Q8HhO
+	 vt35908T9YcozghTzYS/BnyI76KmtEFMiF4WdJBX/bsTWSVXNM9WS8nI6c57dS+Fi0
+	 Q3mvpPhtPqhMQ==
+Date: Tue, 15 Dec 2026 18:35:17 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Daniel Walker <daniel@prophecytech.org>
-Cc: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
+To: Sasha Levin <sashal@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>,
 	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [REGRESSION] 7.3: NVIDIA dGPU BAR1 enumerates at 256 MiB instead
- of ReBAR size on Lenovo Legion 5 Pro Gen 7 (Alder Lake PEG 8086:460d); state
- persists across warm reboot
-Message-ID: <20261216002610.GA2633756@bhelgaas>
+	Arnd Bergmann <arnd@arndb.de>, Imre Kaloz <kaloz@kernel.org>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>
+Subject: Re: [PATCH v1] ARM: orion5x: convert to
+ pci_assign_unassigned_bus_resources()
+Message-ID: <20261216003517.GA2634852@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -64,104 +63,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <NDNktz1AKq7HBowBVQKaDglTkShXDUXucz_Kn2owZID07aR_jSiXOP1oDwmM-tZAdTUnrVwO5J_h4ewpdTuMQwBFht1XII2mxMiLBUMNDYc=@prophecytech.org>
+In-Reply-To: <20261212162121.2244507-1-sashal@kernel.org>
 
-On Mon, Dec 14, 2026 at 03:46:25PM +0000, Daniel Walker wrote:
-> Agreed, the GPU isn't behaving well here. My guess is the 2.5 GT/s
-> retrain resets it, so it answers with power-on defaults until its own
-> init finishes. Linux never writes the ReBAR control; it goes from 0x801
-> to 0xc01 by itself.
+On Sat, Dec 12, 2026 at 11:21:21AM -0500, Sasha Levin wrote:
+> On Fri, Dec 11, 2026 at 06:32:27PM -0600, Bjorn Helgaas wrote:
+> > @@ -1013,7 +1013,7 @@ void pci_common_init(struct hw_pci *hw)
+> >  			struct pci_bus *child;
+> >
+> >  			pci_bus_size_bridges(bus);
+> > -			pci_bus_assign_resources(bus);
+> > +			pci_assign_unassigned_bus_resources(bus);
 > 
-> The quirk also reads the device too early, though. PCIe r6.0 sec 6.6.1
-> says to wait 100 ms after link training before config requests below a
-> port faster than 5 GT/s. Here the first read comes ~30 ms after the
-> retrain. Before ff8a969f7dc8, the timeouts on the empty 00:1d.0 port
-> hid that.
-
-Huh, that seems like a good possibility.
-
-> Would you take a 100 ms wait after a successful retrain in
-> pcie_failed_link_retrain()? With that wait, 10 of 10 test boots were
-> good, and I've used it as my daily kernel since Dec 3. Happy to test a
-> patch.
-
-I think there are more paths to link retraining, e.g.,
-pcie_cooling_set_cur_level(), where we might need to be careful about
-this.
-
-I think pcie_retrain_link() itself only touches the upstream
-component, which doesn't need the delay, but it looks like we probably
-need the delay before any caller touches the device below the port.
-
-> On Sunday, December 6th, 2026 at 3:55 PM, Bjorn Helgaas <helgaas@kernel.org> wrote:
+> This is pci_common_init_dev() from bios32.c. 316c5d0daac1 ("ARM: orion5x: fold
+> plat-orion/pcie.c and hw_pci into pci.c") moved it to orion5x, and c72fca32f8d1
+> ("PCI: Add pci_bus_size_and_assign_resources()") had already converted it in
+> bios32.c:
 > 
-> > On Fri, Dec 04, 2026 at 12:49:28AM +0000, Daniel Walker wrote:
-> > > #regzbot introduced: ff8a969f7dc8
-> > > #regzbot title: PCI: Legion 5 Pro Gen 7 dGPU BAR1 sized at 256 MiB since empty-port Target Speed quirk skip removed an incidental 2 s delay
-> > >
-> > > Hi,
-> > >
-> > > Follow-up with a cause and a tested workaround. Two corrections to my
-> > > report first:
-> > >
-> > > - The range "v7.2..v7.3" was wrong. Mainline v7.3 is not affected as
-> > >   far as I can tell; the failing kernels are the stable releases that
-> > >   carry this backport:
-> > >
-> > >     ff8a969f7dc8 ("PCI: Skip Target Speed quirk on clamped ports
-> > >     with no link")
-> > >     linux-7.3.y:  6ef8cc5c3441, first in 7.3.4
-> > >     linux-6.18.y: a3048a0145db, first in 6.18.63
-> > >
-> > > - I said the timing around the GPU port looked the same on good and
-> > >   bad kernels. That came from journald receive timestamps, which
-> > >   compress early boot. The real kernel timestamps differ by ~2 s.
-> > >
-> > > The commit itself looks correct. What it changed on this machine is
-> > > how long the kernel waits before it first reads the GPU. With the
-> > > real timestamps (7.2.15 vs 7.3.4, representative boots):
-> > >
-> > >   7.2.15:
-> > >     0.5518  00:01.0: removing 2.5GT/s downstream link speed restriction
-> > >     0.5788  00:1d.0: removing 2.5GT/s downstream link speed restriction
-> > >     1.5788  00:1d.0: retraining failed
-> > >     2.5828  01:00.0: [10de:25e0] ...
-> > >     2.5828  01:00.0: BAR 1 [mem 0x00000000-0xffffffff 64bit pref]
-> > >
-> > >   7.3.4:
-> > >     0.5341  00:01.0: removing 2.5GT/s downstream link speed restriction
-> > >     0.5641  01:00.0: [10de:25e0] ...
-> > >     0.5642  01:00.0: BAR 1 [mem 0x00000000-0x0fffffff 64bit pref]
-> > >
-> > > 00:1d.0 is an empty PCH root port that happens to be scanned between
-> > > the GPU's root port 00:01.0 and the GPU at 01:00.0. Its two 1 s
-> > > retrain timeouts gave the GPU about 2 s after its own link retrain
-> > > before the first config read. With the commit, the read comes ~30 ms
-> > > after the retrain. Across my journal, every kernel without the commit
-> > > (7.2.9..7.2.15, ~30 boots) was good; 7.3.4 was bad on 5 of 6 boots,
-> > > and 6.18.63 was bad once.
-> > >
-> > > The GPU changes its own ReBAR size during that window. With an
-> > > instrumented 7.3.4 (diagnostic reads only, no writes to the GPU's
-> > > ReBAR control):
-> > >
-> > > - The first readable ReBAR control for BAR 1 after the 2.5 GT/s
-> > >   retrain was 0x00000801 (256 MiB). On a failing boot it was still
-> > >   0x00000801 at BAR sizing, and the sizing mask agreed (low
-> > >   0xf000000c, high 0xffffffff).
-> > > - With only 6ef8cc5c3441 reverted, the first readable value was
-> > >   again 0x00000801, but it read 0x00000c01 (4 GiB) just before
-> > >   sizing, after the 00:1d.0 timeouts. Linux did not write it.
-> > >
-> > > So the endpoint (or its firmware) moves from the 256 MiB default to
-> > > the 4 GiB size some time after the link comes up, and 7.3.4 sizes
-> > > BAR 1 before that happens.
-> > 
+> -			pci_bus_size_bridges(bus);
+> -			pci_bus_assign_resources(bus);
+> +			pci_bus_size_and_assign_resources(bus);
 > 
-> > I don't have any ideas, but this doesn't sound right to me.  I don't
-> > think it's legit for a device to autonomously change its BAR size
-> > after it starts responding to config accesses.
-> > 
+> The function is gone from bios32.c after the move, so the merge drops that hunk
+> and orion5x needs the same change. With pci_bus_size_bridges() left in, the
+> buses below get sized there and then once more in
+> pci_assign_unassigned_bus_resources().
+> 
+> It's the fixup I sent Mark on Tuesday, and next-20261210 had it:
+> 
+> https://lore.kernel.org/all/20261208182013.3354589-1-sashal@kernel.org/
+> 
+> The xtalk-bridge one is here, it isn't in mips-next yet:
+> 
+> https://lore.kernel.org/all/20261208182024.3355014-1-sashal@kernel.org/
 
+pci_assign_unassigned_bus_resources() is a drop-in replacement for
+pci_bus_assign_resources() after the preceding patches queued on
+pci/resource, but I'm not 100% sure that's true *without* those
+patches.
 
+So I'm a little queasy about advising Linus to make that change in
+other merge requests if they happen before the PCI merge request.
 
+I think the safest path would be for me to drop this patch:
+
+  2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()")
+
+from the PCI tree and fix the remaining users in the next cycle.
+Any objections to that?
+
+Bjorn
