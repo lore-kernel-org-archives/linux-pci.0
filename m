@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441462;
-	b=19s5fnZ9nAemV+8cHuDrbb8hdJ00N8atJPm7ej17ToudiyU7Y0gm3/R/DlMFEhBx1yr3
-	 hsTSfYZJ9bgmooYKO3kcTvylt5vNnxIo/zZpRcQL8mn3h5SQaBp2Qxlk7zYczlUGbDOUj
-	 D/VQD1TBq88GZUAzba7uFe/J+leDfpQ9/viNGL2EXseWowV3qQsDHRom4BSiIGAEdKbup
-	 TbWYAdur8YKLGMlyI8iUh878KxSdtiuBgdQ/ljkDVIZ7h5lAtYXvcluJ+ZTLXWWpZGFBD
-	 ikiUchMa3w48T+NlOCZovXg5QP3RUhp9JSna35SmQ4+q0WQYMHmZ0PM6q15gAIVXJUw==
+	t=1797442284;
+	b=eAIZN+ktC385eqhcPUtY3V9vWxGQgaK7c7gcVfXyYcCaQmXHLKErZEdYxrZ6AO86iC/O
+	 7+NXB/M3T/5qbHcAPIOCSG//ERtO185ViGVluAbeiaFT+lq+mcGGPo+/7fmSHpMpbNHyY
+	 0Tdt+z1gJfeJLunII+DrakHZShZPmc+8rEn6fKELJ1D+oPANp4t+qT6Kk2HLoWR+AVvDF
+	 O0De1xu8V1PYf+Hy5eLZcspj2ynHuRZmQa0jFOi7y+mvORQSItTic/auDxg219mGxvzUO
+	 8/WOw223Bm6ljzSYFXjaqU8IH0cLWq30gVEuZmVYBKpWVW2gubsjYxiRByjjpnJRZvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441462;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E83E86UvqVv9C32gPmkr0SuFBaELR9uRCytQjdMEEoM=;
-	b=PWtqYUwADk6wnTVk3rhnKHXJjTRsb8+kVfnepgZRzOiNMbu1rlZh8VORhaDUtiv7DcVC
-	 YoEFKdLvTvEbrVmqrYDjpDhXFCD5jP/L2WGDdbzveJtV1rkH6RZArE19zFgrLfHrDYtHY
-	 Ha5hS1K8Ml2SCkmlEzzVUJWTPvq/OFRB/pu6hacazyBaEefmDhkQaGmIfugzgr8gAgF+w
-	 KdfpRWTPLXPdCpDL12Bwf0iJQalePskf0QYWU33AJhZTpN9czvRAzIQaK41zMj4YUs5pp
-	 jBPVWRVgikZdg9TgmdWHZyCi+GWTpZjvd3IJCuG9Ix7v+w1Kj14NiEqdRULS7qgKasw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442284;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=/sx+Xfcod0dPdA6c/X2btuTUd98hef4x6KKn5Ihy/ws=;
+	b=fGLW2+h5PtwNo9lBvEU/aMNJeNDT5VarapHviAc31WTQtylrIQi8ZbRJczLeBEefVClk
+	 EgMXIrWdkgoTvv7Jtc3xiNs9AX0prpQMo3Zy7ldWw1dakluE6sgzq2v4T9V9bwk/FDnJx
+	 KYeoao7s6BDrLPVstVUCwZjnIGfvOTakBqQE4XAQwMY6CIsfq3B1hAlxtOwMnQnFdTG1c
+	 o0uSPhgTYaOcl79YE2TPBbTbpBQyKDLdQSQl4qFvfZokGmpCi3MasQfq/rnEnmrLr+cQK
+	 j797XvA3eNPNGJmdo48K9342tZLYQeHvCagSLJPArEwOr64aM2yOCuoEZP3NQ9oRS7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QhInxn84;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5586606A33B
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 17:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5586606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 60C6B10605;
-	Wed, 16 Dec 2026 18:17:38 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 490AC603E03F; Wed, 16 Dec 2026 18:17:38 +0100 (CET)
-Date: Wed, 16 Dec 2026 18:17:38 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Paul Cercueil <paul.cercueil@bootlin.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-pci@vger.kernel.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	gregory.clement@bootlin.com, maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799F8606A326
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 17:31:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799F8606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QhInxn84
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id E05171A1ADD;
+	Wed, 16 Dec 2026 17:31:20 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id ADA6860887;
+	Wed, 16 Dec 2026 17:31:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 49DB4103C1FB3;
+	Wed, 16 Dec 2026 18:31:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797442279; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/sx+Xfcod0dPdA6c/X2btuTUd98hef4x6KKn5Ihy/ws=;
+	b=QhInxn84v2R7N+p29rPrjhvR6s478BcGr2mfJiUvEbRTDyXFczfUHrzHCwmocoBDVqXrjA
+	kqr0QY0tHN+7FiOdkauMsDgB0DETpVABekw7sUgHwRb5dLJWb7cEQP/UAZOko0UpdoUUcK
+	TWPp2bykaik80YJ90rL0CKa7mTCCb6PYr4U3dvbwczvrjjjdHxsHbC/iDk2qreFhoFfO2x
+	OD/PF6vlpOtdvYDM81lRyRk1LcKESskm751J3WHy40E/A2JRqe3i3HqpyEgsEtYrv+Gcyc
+	fwuxoOXOEchqhP9RD60nIhfliQKriy6kYS09VP0Ghr2W/phCX8rHztdvCzQu1w==
+Message-ID: <2abeb0e7ecec551ad942318a9b8023266da68849.camel@bootlin.com>
 Subject: Re: [PATCH 1/4] PCI: pciehp: Handle hotplug ports that are
  temporarily inaccessible
-Message-ID: <ayLHsgAhslP9q4-G@wunner.de>
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	
+ <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org, Thomas
+ Petazzoni	 <thomas.petazzoni@bootlin.com>, gregory.clement@bootlin.com, 
+	maxime.chevallier@bootlin.com, thomas.richard@bootlin.com
+Date: Wed, 16 Dec 2026 18:31:12 +0100
+In-Reply-To: <ayLHsgAhslP9q4-G@wunner.de>
 References: <20261216115906.103709-1-paul.cercueil@bootlin.com>
- <20261216115906.103709-2-paul.cercueil@bootlin.com>
+	 <20261216115906.103709-2-paul.cercueil@bootlin.com>
+	 <ayLHsgAhslP9q4-G@wunner.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,23 +77,26 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216115906.103709-2-paul.cercueil@bootlin.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, Dec 16, 2026 at 12:59:02PM +0100, Paul Cercueil wrote:
-> On some controllers, the Root Port's config space becomes inaccessible
-> (returning 0xffff) while the controller handles a link-down event and
-> resets the port. pciehp_isr() treated this as "no response from device"
-> and returned IRQ_NONE, discarding the DLLSC event. The link-down was
-> never processed and the removed device stayed enumerated.
+Hi Lukas,
 
-Just wrap the reset of the Root Port in pci_hp_ignore_link_change()
-and pci_hp_unignore_link_change().
+Le mercredi 16 d=C3=A9cembre 2026 =C3=A0 18:17 +0100, Lukas Wunner a =C3=A9=
+crit=C2=A0:
+> On Wed, Dec 16, 2026 at 12:59:02PM +0100, Paul Cercueil wrote:
+> > On some controllers, the Root Port's config space becomes inaccessible
+> > (returning 0xffff) while the controller handles a link-down event and
+> > resets the port. pciehp_isr() treated this as "no response from device"
+> > and returned IRQ_NONE, discarding the DLLSC event. The link-down was
+> > never processed and the removed device stayed enumerated.
+>=20
+> Just wrap the reset of the Root Port in pci_hp_ignore_link_change()
+> and pci_hp_unignore_link_change().
+>=20
+> That should avoid the need for this patch, which seems to invent
+> an alternative way to do the same thing.
 
-That should avoid the need for this patch, which seems to invent
-an alternative way to do the same thing.
+I'll try that, thanks. Indeed, that looks like it'd be much simpler.
 
-Thanks,
-
-Lukas
+Cheers,
+-Paul
