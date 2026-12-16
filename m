@@ -1,53 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458725;
-	b=broQdTf4qbOtjTI/VJWD29o1dTco0B82Mxa9Oj0VrSwGKa2jshPTkKfbBwrlU466NATd
-	 d9oWsmZxDD8uWRLBWCNLHDORWhCrS1DzSOBCk4ze9qvNnxK8CSRwdTWVkAC1RXE4gfipf
-	 V7AY9DRQxx0L5FQ2Tnq30x96Qoglbb7XPwbWh0zR49xad3fzS8SqBRdacWbzini/6Y+VY
-	 b9prrZ/xbGoG9xw8atXyizHRxl/tBcXm98X6v0MEkvcOoehVhDKjh9okFZ0JUjsxqFTns
-	 /9rmaDceVIc2HkUd0F791+zJMOXIcEti53fpDpb6DFNaHnNINPTSKAOtTVyBfgo88DQ==
+	t=1797461213;
+	b=h/KGq+XAUcMEcU5+wPYApJC0ZwqQ8mMxTZIn0z8vQ4wKeOERhPD5i30ArTHjPaF6kRnz
+	 p+Lxx28vnI1+OZz+Jqjp+5ieEPM8waYMlQLu3K+c6pxj6IT5toialRUOJW6U/Kb573UAN
+	 Ryk7ckhXJ5RsdpkHVwogm2BgVK+xC/yqmUh7ukA44pBhIW1UoQKdi0YeJHne4rf2uT9Vc
+	 KcVoArDn4vyXbodn50o7qxx1iDujBFQXvTUiEj4spCLnLd0VQ+eE0JBmbso/2Ykdn9sU4
+	 vLLTaN1jVZAaDrJB+N55orj+6eOaYsFtw0aPjJiGRN52eTmuZ1AAt1+ipUbPlziRS/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458725;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=00g1Gg94t4LYhUN3JAEes16EuUhnZfWCcPFpJbNHfhM=;
-	b=DDAuevTf/Yyh1jhiASq8nDhm4y9Wi3Wnesh3JPVmNiHhwu48P7PyfqbrYHiQvZvuPDjD
-	 wlzza8CsDqR81jdbOr0mM12fS6XNR6ZRSmIV76vrt5AOZ19GC8PZ6NmxrSeGRG7ibDI1R
-	 58Ttj+iuqROBrEqmVvxw6d6IE4wu5nCtILeJFohjOyNRVeEo4xetvdHM4D0TvgUrav/v7
-	 dg3+mbiaD5l9cEMJ1SvhFevwkRHSWu6slw+LElcbsoy8kF89Upf+TqEY0dy5CKYJw4YOy
-	 cOphImeX80DtUODJKFuA8UtVwaypK9RakjARzIIdxSznWYk4FJvV9WCKbaxJ+iRnK5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461213;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=mZntg9UCwPA0ykOr6g3B2T9YpyKZeXczCqqeKTAjtTk=;
+	b=vqlMTSSD7cIWJSNGlKMycWYHjW9UihzdIOhOVGp/Be26WqW+8j5lKFO3oDpMxr8cPAie
+	 b0nr1CF4suBbei4apw0aosJlypJrtEzcUCEJwoJC1xajCINxUPChysKTfEWZfUz/+6GYG
+	 LehWgN6lrB+c3YYXMlAzXcPpW6m8r6CT7NHV/AqMN6puFQ5hqhFl+5GYtE7qbxv8Nk0hq
+	 oYjAx2OJOX4qx0ny2d+yE2kQoFxR7BOIi/sYygNXn8zm7JxI4m7VjusxJY3rdyZQspstY
+	 DAsVTFH7n/vMMcVL8kiRvUGF45WwCxnnyX9NUT1JB0WmcoSXX4R6LKNCiCpEqSy4KEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKFYlSBC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H2YSPqcu;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDE7606A31D;
-	Wed, 16 Dec 2026 22:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDFF8606A322;
+	Wed, 16 Dec 2026 22:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDFF8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKFYlSBC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A5841F00936;
-	Wed, 16 Dec 2026 22:05:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797458725;
-	bh=00g1Gg94t4LYhUN3JAEes16EuUhnZfWCcPFpJbNHfhM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=TKFYlSBCaYQGupykS7epWB5gmU8ixHQqp2titFWIJ3G0UwxVkOxnPvo98qOucWKv6
-	 2CIfqr/JhwF+PL8GLMLlV0sFTCVxzS8/lscNp+P8FZl8UHJtPfuiUv+cv7+KYNEZF1
-	 g/gAHgCQOg57gaW0YWLHP4s01IGovPzJ7Vlgmd8EfGkR63ShZP9J+Oe8BQHA2/gCO3
-	 awqnviY6MbRxxuL2MarfedFKf5OzMh7rmvPCT5Eq+5oYdMWt7wgqzX8JkiltkphAiQ
-	 4bDJAnJhK0DLgn5h5lCbRxz+DS69s2GjnesgjdnJIpBWQFZmwG+3uk5gsbAet4jJyB
-	 WWdeYH9RfpP4g==
-Date: Wed, 16 Dec 2026 16:05:23 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Shawn Lin <shawn.lin@rock-chips.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
-	imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
-	linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-Message-ID: <20261216220523.GA2712664@bhelgaas>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H2YSPqcu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797461213; x=1828997213;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=mZntg9UCwPA0ykOr6g3B2T9YpyKZeXczCqqeKTAjtTk=;
+  b=H2YSPqcuXS7F++HYNOuiQs+4GlVf7LrWNtnJOsyKrev0hjqEYMFJE4Ug
+   R3RajqBg1nH2TZmbEBJWO+ZutnNCvDXj5am4e8YrODpk6iWPW1xiZfXp0
+   J2YzM1Qlf7bgxeDGWpW9CrR3ZeNYGGBFj/3qmAPI5AVpNBKokpyfithy9
+   L09AWOTB8vKKcoEkEsKyQ9aN8gybNwyH9b1IfOTo+i0sSjjODzTszKBS8
+   Mxo2AhHQ/kwlB95GhIv2RBYWzsitqyZThwo+BPOAeSBTYuqqKTDxRn+Sf
+   A8KFP6+zShU7iIJajt/EegvimWuP+YflVNNsD+jyzp+C85NNcSkx2px6/
+   g==;
+X-CSE-ConnectionGUID: wGPHoAftQv2266WWe46VrQ==
+X-CSE-MsgGUID: vmBbMtxPQ1KYcLFmoDrWxA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6703402"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6703402"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:46:52 -0800
+X-CSE-ConnectionGUID: 2ix041v7S16d1oPunLczgw==
+X-CSE-MsgGUID: R378VxLRSwOyHyeRcb6LOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17356421"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 14:46:48 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Thu, 17 Dec 2026 00:46:45 +0200 (EET)
+To: Bjorn Helgaas <helgaas@kernel.org>
+cc: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>, 
+    Arnd Bergmann <arnd@arndb.de>, Imre Kaloz <kaloz@kernel.org>, 
+    Florian Fainelli <f.fainelli@gmail.com>, 
+    Thomas Bogendoerfer <tsbogend@alpha.franken.de>, linux-pci@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
+Subject: Re: [PATCH v1] ARM: orion5x: convert to
+ pci_assign_unassigned_bus_resources()
+In-Reply-To: <20261216003517.GA2634852@bhelgaas>
+Message-ID: <cd0c1cf0-1852-95e1-68a7-9b4cb317cb55@linux.intel.com>
+References: <20261216003517.GA2634852@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,52 +82,85 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261111041821.2259326-1-shawn.lin@rock-chips.com>
+Content-Type: text/plain; charset=US-ASCII
 
-On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
-> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
-> callback but ignores its result, so a platform that fails to send
-> PME_Turn_Off still has the link brought down as if the handshake had
-> completed.
+On Tue, 15 Dec 2026, Bjorn Helgaas wrote:
+
+> On Sat, Dec 12, 2026 at 11:21:21AM -0500, Sasha Levin wrote:
+> > On Fri, Dec 11, 2026 at 06:32:27PM -0600, Bjorn Helgaas wrote:
+> > > @@ -1013,7 +1013,7 @@ void pci_common_init(struct hw_pci *hw)
+> > >  			struct pci_bus *child;
+> > >
+> > >  			pci_bus_size_bridges(bus);
+> > > -			pci_bus_assign_resources(bus);
+> > > +			pci_assign_unassigned_bus_resources(bus);
+> > 
+> > This is pci_common_init_dev() from bios32.c. 316c5d0daac1 ("ARM: orion5x: fold
+> > plat-orion/pcie.c and hw_pci into pci.c") moved it to orion5x, and c72fca32f8d1
+> > ("PCI: Add pci_bus_size_and_assign_resources()") had already converted it in
+> > bios32.c:
+> > 
+> > -			pci_bus_size_bridges(bus);
+> > -			pci_bus_assign_resources(bus);
+> > +			pci_bus_size_and_assign_resources(bus);
+> > 
+> > The function is gone from bios32.c after the move, so the merge drops that hunk
+> > and orion5x needs the same change. With pci_bus_size_bridges() left in, the
+> > buses below get sized there and then once more in
+> > pci_assign_unassigned_bus_resources().
+> > 
+> > It's the fixup I sent Mark on Tuesday, and next-20261210 had it:
+> > 
+> > https://lore.kernel.org/all/20261208182013.3354589-1-sashal@kernel.org/
+> > 
+> > The xtalk-bridge one is here, it isn't in mips-next yet:
+> > 
+> > https://lore.kernel.org/all/20261208182024.3355014-1-sashal@kernel.org/
 > 
-> Turn the callback into an int returning function and propagate its
-> error from dw_pcie_suspend_noirq(), matching how the generic
-> dw_pcie_pme_turn_off() path is already handled.
-> ...
+> pci_assign_unassigned_bus_resources() is a drop-in replacement for
+> pci_bus_assign_resources() after the preceding patches queued on
+> pci/resource,
 
-I think these can be simplified slightly:
+Yes and no. pci_bus_size_and_assign_resources() is 1:1 replacement for 
+the combination of those two calls.
 
-> +static int ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
-> ...
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
-> +		return ret;
-> +	}
-> +
-> +	return 0;
->  }
+> but I'm not 100% sure that's true *without* those patches.
 
-  if (ret)
-    dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
+These are not the same:
 
-  return ret;
+void pci_assign_unassigned_slot_resources(struct pci_bus *bus, u16 slot)
+	...
+        __pci_bus_assign_resources(bus, &add_list, NULL);
 
-> +static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->  {
-> ...
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(dev, "Failed to get ready to enter L23 message\n");
-> +		ret = 0;
-> +	}
-> +
-> +	return ret;
->  }
+void pci_bus_size_and_assign_resources(struct pci_bus *bus)
+	...
+        __pci_bus_assign_resources(bus, NULL, NULL);
 
-  if (ret)
-    dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
+(Also, pci_bus_size_and_assign_resources() sizes the bus itself.)
 
-  return ret;
+
+That add_list difference is half-dead already though.
+
+Once all its deps have been accepted first (a few more series to send 
+still besides the already inflight ones ;-)), my pending work already has 
+a nice little 35 patch (currently) series that rewrites the fitting and 
+assignment passes (finally making it somewhat tractable for mere mortals).
+
+In that process also the NULL add_list is eliminated entirely.
+
+> So I'm a little queasy about advising Linus to make that change in
+> other merge requests if they happen before the PCI merge request.
+> 
+> I think the safest path would be for me to drop this patch:
+> 
+>   2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()")
+> 
+> from the PCI tree and fix the remaining users in the next cycle.
+> Any objections to that?
+> 
+> Bjorn
+> 
+
+-- 
+ i.
+
