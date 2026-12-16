@@ -1,116 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797380677;
-	b=JY27Ze65I1AvzRF+WP1yUT6FRonYt+y2JOunpOZUg/56tFL0z/7JkllqSodxz8F58yCm
-	 BqfLiXsovfBBcsxMvpOXdD8frsFCBY6mQnqMQjFXzxhpdidZ6c+Uo6bNnyvsRL+3lopcN
-	 RFHQieowE0OpE9x2cz4ZQ3Ux0eI0egEkJlCH1+BRLOdKXr4rtQxkjMc989p4Rnpui5Ti1
-	 gfGvTuS4MFba8Pp1gE4NpuB+d0/EcDzI1+ApjpuNWcIM6oayPpOm1mhy5d9NIFhckvlcA
-	 C6+du8mP/g9uxMOhFIBl0w+b13tB1aFi+WFXnJvn9FAiO4jY07/9jMzFjdSEMLEDBUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380677;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wIWfhelVox+hzFAkhhoj+1lkCvXWWreudO3rMJhRMu4=;
-	b=5h2utA5OvjjO3tfzxxPOZ5Qp3y+fLc07AfbewM9tLSJE7lmPrWHNSRH/Kmv1YBuwMytF
-	 fR/r8Yrl8Y035GoEb/TNryzxhRAh42Nktd0ZYZsE6u8xcCcd2cLrwnXFTjV5QDGbo0uro
-	 OXwoJFXrMWoSUbEpOjVelA10e/5hmxoqsZ/G7vr3WRWZJlztKGrUnzBw1a+mm7vA6Gw5a
-	 bcrFigGYH1/K/WmKNII/JIyKr/Qg/wP4omg6aSjfcSNs/QmJV3Q5WDaYAotxLIhr/r9tF
-	 HNqc21+v3f5orYasXttfksZQ5Mlmspo0l4jz79sS30W+1gej5jQfaf5vTSM+E2lpi7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eIfz7EK8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.36
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010036.outbound.protection.outlook.com [52.101.61.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797380771;
+	b=XHY5ng6+vVmjpYIoUAvsj1+MIDf5RL5xnBRd9xRBJpXjFRmSvA8lpRtfY+Iz4Kgfq7T7
+	 ETP7DUUFcMHr0eA5kd8Vza0UMLagDvxbOphnuP15BRmmu+wohlgXfL/qCc0QFaPG4nwND
+	 FcnfPWoZMSHb8slhvcS+NOB8cz8b9RIIH1QLq6JdwQ4PaPzll0p/MwVatxJ7lPok0a/Jq
+	 M0YtDV9Rj8J262Cl5Hanmgs6EfYZC/PQ+4RfeukYH7yYUsSytWijFYWTKkWVj/sOzbV+M
+	 hbUwiPn3q2yIy3TNSsxsfBDobdZbCyy3NXsXTK7mDSVtW/V1b0739mUrTGxkIDRK1+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380771;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pu+5YlLg3TzgHYFPGnAtq/95bvmuRIMM/lMZZjE+6es=;
+	b=wwYvVNfMWn/wuKJfyhrJAXxNAlsBJTElDVuBhewvJmotO1p4gZxOnb+edyLiJzeZwsEK
+	 5VcDGVT/8j1xeUdgDwIzYrn9kscyvZZkyMskI6ImggF/HSYyU+zXHi45IRFsP47lw86MH
+	 CeMpj6IAPrD4cXEyXaIs01P4x8MIKd9vni6r1x+WeP74T63Sz57E6yOjVKJLGbF8BOd4d
+	 91bBrj2jEUjzsuA/CYkGERA47vmphcbxEza7Hr2LBiIV3Zob8mLVOZ1pyPHYQ4SbU8kei
+	 biv7bGZFgzZzJKtjddu/W4uydfFqyIBCxJz/xXI1gIoZfBVA2EPJwMbOMA+4He5P/7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sq1T82F/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357B4606A31D;
-	Wed, 16 Dec 2026 00:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357B4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C195606A31F;
+	Wed, 16 Dec 2026 00:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=eIfz7EK8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FO0cGMN/My/gYAZsnSdVo9oCVLWB51dWWTYlye7Im+tts3ojHg/zdXSNF1mbQExwd2ZqKluQwaZX1/1MuQcs+XsnXht7aSaLincf1Q50Zz4DhV/j6rFsxpj3vhfMCl/NwZPqzSz13B2A3dflxvgcts7dIW4rPoYkhL+H8uz5kSG7LjdbB2VxauNcZyFNTgQNeeiPKlPLDDuBHcD6lloP6HwsVrK/R+VwM08SfYUz6qXn2R0vC6gVT3Qboy83/2KdOrJs84XCNBJbjuEiWkwwukuisj+Q+r84yrzQB2NZUUuxzpPZoLM6lyyNuo+CqIgCtK9fkuK9Aiad1f1RgvuOXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wIWfhelVox+hzFAkhhoj+1lkCvXWWreudO3rMJhRMu4=;
- b=L8g0yQqwC1v6HXgBvfPGkuoPwGYAPcHVxiGkU5baFaTAeTYBk/T9u+XG584WrN6p+AXoPGrgOq5ecZWKJgAKhmyb0PAuL94tPNUyy2R7xUTckgwRQdZkDJB6DWVx3x0tRxktWDwHlLLzR7b69XIxpJq4cdb5XLnUqT1gw8iAz4XdffgLTLSU2yM7KCB9jq7bNJHyg56gw0PV14gLM+YadxhQrmENUg3c+1D0RbOWrO2Iu9JnYwaJpkL6Rw0//aq3mr9o/giE5tsn7O+64nZ+8OYZlKrMNDhlOGO7iHxYDK++CKyhagmoZe8I4XF85NCBVVkalgnkZi6dz+fRMkCZFg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=8bytes.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wIWfhelVox+hzFAkhhoj+1lkCvXWWreudO3rMJhRMu4=;
- b=eIfz7EK81C8rnvebPzoWfWMA6eJgDhc5cibzxuZnXDBk1l7sbNNsfiXUFXGlkkmzW8WrCZXNkleAuttijG6DG8ACOfMR0VFme6kqLP/k7NCXl1Ee/Koy6G8ijLpe5V00kCSYsF2OG7AlfeyoVzbzb0TWqf+bBfrwDHLVcANmMVh5nQgt7J5OeTke5fOy6zalKXGi4hljuSPtmAr0bAjzRTFnaF+4UX2KIQHPuGF+nzlNKEsKkhxmnk7Shdym5Yw5VgEVBnXyApjP4T2ixecP1yutOGXnmKsex/RjZDaEhc+Azt9cBoB8yCjgpLoK+252VtW4iRNmdrmSDn23TWpWHg==
-Received: from PH7PR10CA0019.namprd10.prod.outlook.com (2603:10b6:510:23d::27)
- by CH3PR12MB8934.namprd12.prod.outlook.com (2603:10b6:610:17a::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Wed, 16 Dec
- 2026 00:24:27 +0000
-Received: from PH7PEPF0000000F.namprd21.prod.outlook.com
- (2603:10b6:510:23d:cafe::4f) by PH7PR10CA0019.outlook.office365.com
- (2603:10b6:510:23d::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 00:24:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- PH7PEPF0000000F.mail.protection.outlook.com (10.167.243.102) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.3 via Frontend Transport; Wed, 16 Dec 2026 00:24:26 +0000
-Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 16:24:05 -0800
-Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail202.nvidia.com
- (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 16:24:04 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Tue, 15 Dec 2026 16:24:03 -0800
-Date: Tue, 15 Dec 2026 16:24:00 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: <joro@8bytes.org>, Joerg Roedel <joerg.roedel@amd.com>,
-	<helgaas@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-CC: Jason Gunthorpe <jgg@nvidia.com>, Will Deacon <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, <rafael@kernel.org>, Len Brown
-	<lenb@kernel.org>, Kevin Tian <kevin.tian@intel.com>, Jonathan Cameron
-	<Jonathan.Cameron@huawei.com>, Dave Jiang <dave.jiang@intel.com>, "Dan
- Williams" <djbw@kernel.org>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <linux-acpi@vger.kernel.org>,
-	<linux-pci@vger.kernel.org>
-Subject: Re: [PATCH v1 0/5] iommu: Keep a device blocked after a failed PCI
- reset
-Message-ID: <ayHaIJYIU077aqUJ@nvidia.com>
-References: <cover.1793729707.git.nicolinc@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq1T82F/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47A261F00936;
+	Wed, 16 Dec 2026 00:26:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797380771;
+	bh=pu+5YlLg3TzgHYFPGnAtq/95bvmuRIMM/lMZZjE+6es=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=Sq1T82F/LOEddNV2U3biRNCTRTzo6qgVyPVn/IWI1i8jT2BARR/8xvGSYwsPMnspu
+	 UHbHj+Saty2klNnN1CpbL86PKXlG0v7u4UzwOEkuPC2aPO/lVwu7TiofHWBTW0TMOO
+	 mhvmbxxkZZa6hQzIoo06NPUNy0eH9Yy4bPBPI6EU5Yg3msLFqkgk40HL+2wJytqvCj
+	 wjvNHFQFHsSo2/0c+Ol925AzFaIb7B5QAe2B7/PHxVfZw226t+cf4j3o8TdP1Wle8e
+	 MLpCV9IngtZHTEAflnn7r8dyZ4ZZatBYBmB28+r60qlEjwcWhqGx2/NBmPbGUPFckx
+	 oi3j+D97XW/Iw==
+Date: Tue, 15 Dec 2026 18:26:10 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Daniel Walker <daniel@prophecytech.org>
+Cc: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [REGRESSION] 7.3: NVIDIA dGPU BAR1 enumerates at 256 MiB instead
+ of ReBAR size on Lenovo Legion 5 Pro Gen 7 (Alder Lake PEG 8086:460d); state
+ persists across warm reboot
+Message-ID: <20261216002610.GA2633756@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -120,52 +62,106 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1793729707.git.nicolinc@nvidia.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PEPF0000000F:EE_|CH3PR12MB8934:EE_
-X-MS-Office365-Filtering-Correlation-Id: c404581d-c9d2-4701-34bf-08df5b0af150
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|82310400026|376014|36860700016|7416014|18002099003|22082099003|10067099003|261028144727099003|261021135927099003|261026140227099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|56012099006|11063799006|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	6cyC57SynERhtvpxMTTRC8c6ZjDJiuiec6eVI06IkKRbiTJ5JmF1uStJCpfTF0s3aafLP/A+uO1ylK1AHAsK80qM+H5iVvarl8u+lwPPKO7atPu9JgvTbLtJGwfazbyRcLaDSZx8YrEfA3RJRTwyi2dFDuba1P/1yL2pHoqmSepcyT00a5tLLbf3ptHM8gx7aDj+xq6VrHt0qNVmaHjXy+lcWgNPPSQt6sTcMhYy9FpIjUKc3E+hcFEd8IawzMRbHE3L9lOhNNxol9U5H+ieRSxFhVkt9FDZIglqE0v5NKnlBb/RrILqdl8/WUUIj3ZJStwFqI2SvEVqlZGLfKiEGniixC65jHXDzArHMo8WBnNwwcX8lz5gI56feKjmX3kgSUOToiQs838QoQAAE1+Odn+DXkcDRUVqvRE9GSNd4ymcle0WMl6ofd9xAvMW5KAw/5n+CUgBCD5R8sEnIYmRGCf5k5lqg3A+DHr8UOsK50n9bH+moPyV8cYfEEXnRr9qjai7bCD64ZrZvz1eb89tGw0rU73VFabAWYLq5S6PIkATdEyDa/csUgsZXUyEVJE+cnBIjLPUlJg72yU7qHqh0ztuKeBfiyy+oaCz97Fo4km0/cL8dwyDedkuagKMJs+zcGZ74i2jPY52+mTtuZpJOyE0uBCwNYclq+EK2GiAejA=
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(82310400026)(376014)(36860700016)(7416014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261021135927099003)(261026140227099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(56012099006)(11063799006)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	HNoUywGvMxNuniNY6rkWmhEHDsMBViEMxxrxm6aUmkB5aQKpz+izBTWSAOk0BLzUW0bYutkxNj495nIKLGpk6KGnATU/harEIF/LhP7TryMCmbJvfczxgx7XkFeLY9vtzkyegm1uh3+jsgCTnbZ9SA1OBCn8+9a9Vw+tid/V2sji/aKWE4SeoNNPOIamasD4VqdbnTBB4V6LymRsEoUq07eZMnXJAx7iuRTx6nP+qyCah4FTYLev6G3wkqA29DI+MMhpb56/MheT0ERuCc6Oi1OgqqmT71BB1md6tI9LqRKQdsPDITgiAD/vMQZkcWL4XQ0mhUAGd2UTa9gSNQaELUBmyo1PIwq11zEVRY1aDcTHr78fi/QRfhZAKDY7e/+9g15HJBBlQt9xKhQ6CvWonkTuHV1h+1CTsClGu9ZlxeXUmnR7bafXnhZpHUOnewR+
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 00:24:26.5238
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c404581d-c9d2-4701-34bf-08df5b0af150
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH7PEPF0000000F.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8934
+In-Reply-To: <NDNktz1AKq7HBowBVQKaDglTkShXDUXucz_Kn2owZID07aR_jSiXOP1oDwmM-tZAdTUnrVwO5J_h4ewpdTuMQwBFht1XII2mxMiLBUMNDYc=@prophecytech.org>
 
-On Tue, Nov 03, 2026 at 10:33:41AM -0800, Nicolin Chen wrote:
-> This is on Github:
-> https://github.com/nicolinc/iommufd/commits/iommu_reset_failure-v1
+On Mon, Dec 14, 2026 at 03:46:25PM +0000, Daniel Walker wrote:
+> Agreed, the GPU isn't behaving well here. My guess is the 2.5 GT/s
+> retrain resets it, so it answers with power-on defaults until its own
+> init finishes. Linux never writes the ReBAR control; it goes from 0x801
+> to 0xc01 by itself.
 > 
-> Changelog
-> v1:
->  * Drop the Assisted-by tags
->  * Split from the SMMUv3 series above
->  * Carry over the Reviewed-by tags from Baolu and Jason
+> The quirk also reads the device too early, though. PCIe r6.0 sec 6.6.1
+> says to wait 100 ms after link training before config requests below a
+> port faster than 5 GT/s. Here the first read comes ~30 ms after the
+> retrain. Before ff8a969f7dc8, the timeouts on the empty 00:1d.0 port
+> hid that.
 
-@Joerg
+Huh, that seems like a good possibility.
 
-It seems that you aren't planning to take this series this cycle?
+> Would you take a 100 ms wait after a successful retrain in
+> pcie_failed_link_retrain()? With that wait, 10 of 10 test boots were
+> good, and I've used it as my daily kernel since Dec 3. Happy to test a
+> patch.
 
-If so, maybe we should ask Bjorn to take the first two PCI fixes?
+I think there are more paths to link retraining, e.g.,
+pcie_cooling_set_cur_level(), where we might need to be careful about
+this.
 
-Thanks
-Nicolin
+I think pcie_retrain_link() itself only touches the upstream
+component, which doesn't need the delay, but it looks like we probably
+need the delay before any caller touches the device below the port.
+
+> On Sunday, December 6th, 2026 at 3:55 PM, Bjorn Helgaas <helgaas@kernel.org> wrote:
+> 
+> > On Fri, Dec 04, 2026 at 12:49:28AM +0000, Daniel Walker wrote:
+> > > #regzbot introduced: ff8a969f7dc8
+> > > #regzbot title: PCI: Legion 5 Pro Gen 7 dGPU BAR1 sized at 256 MiB since empty-port Target Speed quirk skip removed an incidental 2 s delay
+> > >
+> > > Hi,
+> > >
+> > > Follow-up with a cause and a tested workaround. Two corrections to my
+> > > report first:
+> > >
+> > > - The range "v7.2..v7.3" was wrong. Mainline v7.3 is not affected as
+> > >   far as I can tell; the failing kernels are the stable releases that
+> > >   carry this backport:
+> > >
+> > >     ff8a969f7dc8 ("PCI: Skip Target Speed quirk on clamped ports
+> > >     with no link")
+> > >     linux-7.3.y:  6ef8cc5c3441, first in 7.3.4
+> > >     linux-6.18.y: a3048a0145db, first in 6.18.63
+> > >
+> > > - I said the timing around the GPU port looked the same on good and
+> > >   bad kernels. That came from journald receive timestamps, which
+> > >   compress early boot. The real kernel timestamps differ by ~2 s.
+> > >
+> > > The commit itself looks correct. What it changed on this machine is
+> > > how long the kernel waits before it first reads the GPU. With the
+> > > real timestamps (7.2.15 vs 7.3.4, representative boots):
+> > >
+> > >   7.2.15:
+> > >     0.5518  00:01.0: removing 2.5GT/s downstream link speed restriction
+> > >     0.5788  00:1d.0: removing 2.5GT/s downstream link speed restriction
+> > >     1.5788  00:1d.0: retraining failed
+> > >     2.5828  01:00.0: [10de:25e0] ...
+> > >     2.5828  01:00.0: BAR 1 [mem 0x00000000-0xffffffff 64bit pref]
+> > >
+> > >   7.3.4:
+> > >     0.5341  00:01.0: removing 2.5GT/s downstream link speed restriction
+> > >     0.5641  01:00.0: [10de:25e0] ...
+> > >     0.5642  01:00.0: BAR 1 [mem 0x00000000-0x0fffffff 64bit pref]
+> > >
+> > > 00:1d.0 is an empty PCH root port that happens to be scanned between
+> > > the GPU's root port 00:01.0 and the GPU at 01:00.0. Its two 1 s
+> > > retrain timeouts gave the GPU about 2 s after its own link retrain
+> > > before the first config read. With the commit, the read comes ~30 ms
+> > > after the retrain. Across my journal, every kernel without the commit
+> > > (7.2.9..7.2.15, ~30 boots) was good; 7.3.4 was bad on 5 of 6 boots,
+> > > and 6.18.63 was bad once.
+> > >
+> > > The GPU changes its own ReBAR size during that window. With an
+> > > instrumented 7.3.4 (diagnostic reads only, no writes to the GPU's
+> > > ReBAR control):
+> > >
+> > > - The first readable ReBAR control for BAR 1 after the 2.5 GT/s
+> > >   retrain was 0x00000801 (256 MiB). On a failing boot it was still
+> > >   0x00000801 at BAR sizing, and the sizing mask agreed (low
+> > >   0xf000000c, high 0xffffffff).
+> > > - With only 6ef8cc5c3441 reverted, the first readable value was
+> > >   again 0x00000801, but it read 0x00000c01 (4 GiB) just before
+> > >   sizing, after the 00:1d.0 timeouts. Linux did not write it.
+> > >
+> > > So the endpoint (or its firmware) moves from the 256 MiB default to
+> > > the 4 GiB size some time after the link comes up, and 7.3.4 sizes
+> > > BAR 1 before that happens.
+> > 
+> 
+> > I don't have any ideas, but this doesn't sound right to me.  I don't
+> > think it's legit for a device to autonomously change its BAR size
+> > after it starts responding to config accesses.
+> > 
+
+
+
