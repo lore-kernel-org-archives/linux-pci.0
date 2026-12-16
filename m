@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458220;
-	b=rFnLQ4aJh8ul1Lpbou37lGv1Z3hfJiBubKnwxMrJigbJAnDjjC9X7Ej6VtyP/TemFLfq
-	 wsIu2nrdRe4etOpFdNUR0qiNfHfO1O+RaiJyEwi9fVN2tTYLtn24UG29FvIXXV6GoB8iu
-	 tJ2lVgzmO6/wB6dRqu/lwWtsZWWIZILxM4SeAq7OMBUcYne+wGzF24olJ1XfbCBdERwV2
-	 zsKk4CIdL4A04rqTWxqYxt+r01sDleVC/k6R3JOLHwSZMMwzM+Jgv7XIZyycIOxjK5g/2
-	 JTK4CI5L02wFY34vt/kMDmYnf8K3earj7+5haa86BSeTzfzKARBj2BDGnDZeB60fQWA==
+	t=1797458215;
+	b=FRcfDc7ZT0U/WSBxRXkW4+3JBbb47bOzcoYtWB7FFejC9knaTQdTQNkMGwz3Dl+W9jzw
+	 XyAI1ZOqzJtfOf5IZCvbZJmzN/CMda6QFKXqDMRnFAQ1mTAHzkw0t5Feo9BYaiOIq3XGV
+	 /58jNmle/uxLS9/BS61j5Udtg3Tmvnu6981yM8qG7MiZVzavhIcb3e6NQJOWS+yLOGUSd
+	 wqyrP7cE+unx1lS4ApH+3nx9onznn8bAg2aEFNjE0F3+FVPTfizC+d/hokGmFVTkS1ePr
+	 fi+yIIAHnb3KtmAc5GIk+jjzgNqSjz6QZ7rKnqgN5IPdC5KLJxXg2kx6vgpJG81VNKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458215;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MwI8c1E5NEY1ucO/N/P49FUsu8eo8SMdZVpRpW5tr2I=;
-	b=qFQY5UyEMZoMehBQuBXojp2IMu3ZYDrUnyjP/+ThnWrMIzCAcon6BXsZyo7wVFgmvaCf
-	 w0mr52g2RilUfNIXK7Kxusm89SvlcM9Iu7PHYDw4f9Di4Kv3ypKlHvQqhjbM99gqg3kHc
-	 J/lxx+D9gqOlHQOUjRHqlpSquQ/CyqvJ8YiUMF8M08MdLIXfpaEXjhB+OqTOgib7kfIOr
-	 lYQas4s16rXgcNKHTpSxw4Ll88k0GwdTmywS2VtzFeY0Kqtw3/lh7eqCCccLh/Zc2fjcK
-	 gmPQlCT7woNp1KAPd/XdThWX37HPuczYifskJqEi3tNXBw0+zTjgbAQ9hszHv7SKIUw==
+	bh=lSv2kNvuCn/CmOHdytvLYkzkVAP7lsfJOcONt5cl5ek=;
+	b=0i6t8Xx+K+Y8d1RWK+txK5R7Hw1WdjvK3DgS/nXNvobOvhGNsj6upHS6SOTb6p7tkUAj
+	 jbfk3sqUEXg4b4CYSgNd1mIeKzkrpNtvVhfaR0TYm3L6dJTGo5gsWYsdRjWgAdq6pgzIy
+	 JW7I3oNAEgDP6LT8WvR90kW/o2X+0Ky14WtpCR7nNLCxAdX7zQocZ7is+uejSJsTZcZwc
+	 //DNndtuMl0d0h0nz0FLcudbohF9h/W4BRRnnOoIkkBJ6OW6JuGk3cDlqFOEWgVkQk4cz
+	 tAV9whKzzW0vQRCoev5as/ruj6ZctPa8SQdt/AhWmNlPM/SOi5Co4AcokxsPYIiM9pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEgodJ6k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnwDgd4C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652AF606A337;
-	Wed, 16 Dec 2026 21:57:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664C2606A33A;
+	Wed, 16 Dec 2026 21:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEgodJ6k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50971F01565;
-	Wed, 16 Dec 2026 21:56:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnwDgd4C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135E61F00936;
+	Wed, 16 Dec 2026 21:56:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797458220;
-	bh=MwI8c1E5NEY1ucO/N/P49FUsu8eo8SMdZVpRpW5tr2I=;
+	s=k20260515; t=1797458215;
+	bh=lSv2kNvuCn/CmOHdytvLYkzkVAP7lsfJOcONt5cl5ek=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OEgodJ6kjCFw03gbuqM2JoUdaMMcob2f5giSxxE1C6qUoOwHB9Zv/z4rltl6Syeg3
-	 lb+vq//VovfpFLzrUkKHhhPhSCgN2eGKV3WiazAjoa4AuXOfFJtYY+4yUwtoXlS6ak
-	 IosC/V49G+leYK0IegjU3o69r1VTQsQq3G3iNdv4nRnWWEFlRIJAyT3zVDGgrrGihd
-	 0ks6eUSGrLMLX+A14lnAfoWTQQbIi80mSKYAAJuSOs5+j16SaDXRMn4NjoUIeuO0Ok
-	 qORwUtc+FC1X6L8uehq2D59xRRjOONVtfLkb9+8jjcFvI24bRszRkcMxWk9PilMDBy
-	 mx9WboFYZP8sA==
-Message-ID: <sashiko-outbox-274057@kernel.org>
+	b=hnwDgd4CM/40j8X+WrrNY4xxsZ120+iOOjrPo4wx9bQF/OZzm0Ysr0BECQONw9TdO
+	 KDGjuPh3CdwnZ2J5acWV8GAiK5L5nb+Tv97qTzdVMkxef3rnoRIKpuINGcrubk7rws
+	 21G59qJWjeGAldJXo/n5fCzA6JhK1jBYmI2PgVS9MgK4z12NixDQlb8R/iBvcntAmk
+	 dj3c4TfFqzvyT+gWAkXJMqpVFqHOWNvDBlpU7dhTtpiPHfmflrecYRMKbMYkOj2PNA
+	 p1CVAPwGZtZXkhEcuqr/N1JSMv7Irv+nfSF78cmnvGdlsg8aLnIg3Ntqcgjw0aEzEg
+	 qm2OP5GWnFW8w==
+Message-ID: <sashiko-outbox-274053@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 13/20] PCI/TPH: Save TPH state in the saved config
+Subject: Re: [PATCH v3 09/20] PCI/ASPM: Save LTR state in the saved config
  store
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "David Matlack" <dmatlack@google.com>, amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, linux-pci@vger.kernel.org, linux-scsi@vger.kernel.org
@@ -59,9 +59,9 @@ Cc: "Alexander Graf" <graf@amazon.com>, "Alex Deucher" <alexander.deucher@amd.co
  Khawaja" <skhawaja@google.com>, "Shuah Khan" <skhan@linuxfoundation.org>, "Simona
  Vetter" <simona@ffwll.ch>, "Sourabh Jain" <sourabhjain@linux.ibm.com>, "Vipin
  Sharma" <vipinsh@google.com>
-In-Reply-To: <20261215215406.985352-14-dmatlack@google.com>
+In-Reply-To: <20261215215406.985352-10-dmatlack@google.com>
 References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-14-dmatlack@google.com>
+ <20261215215406.985352-10-dmatlack@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -73,112 +73,92 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:56:58 +0000
+Date: Wed, 16 Dec 2026 21:56:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI/TPH: unguarded live ST table size in
-  pci_restore_tph_state()
-- [Low] PCI/TPH: partial reservation of PCI_TPH_CTRL without ST table
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI/ASPM: unguarded device-supplied LTR offset in
+  pci_restore_ltr_state() can WARN
 --
 
-commit df6640898a1d7fdb102ec4bedd75bba2bddc6818
+commit c1868b9b9c98fa6ed372828c4c0bb019a207d4be
 Author: David Matlack <dmatlack@google.com>
 
-PCI/TPH: Save TPH state in the saved config store
+PCI/ASPM: Save LTR state in the saved config store
 
-This commit converts TPH state save and restore to use the per-device
-saved config store instead of a private pci_cap_saved_state buffer.
+This commit migrates LTR capability state saving and restoring from a priva=
+te
+pci_cap_saved_state buffer to the per-device saved config store, reserving =
+the
+latency registers by config space offset during device setup.
 
-> diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
-> index 4d064b86befcc..12b513b3a353a 100644
-> --- a/drivers/pci/tph.c
-> +++ b/drivers/pci/tph.c
+> diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+> index ba096fb4d5a63..02185642b1fc7 100644
+> --- a/drivers/pci/pcie/aspm.c
+> +++ b/drivers/pci/pcie/aspm.c
 
 [ ... ]
 
-> @@ -452,29 +449,19 @@ void pci_restore_tph_state(struct pci_dev *pdev)
->  	if (!pdev->tph_enabled)
+> @@ -40,31 +38,31 @@ void pci_save_ltr_state(struct pci_dev *dev)
+>  	if (!ltr)
 >  		return;
 > =20
-> -	save_state =3D pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_TPH);
-> -	if (!save_state)
-> -		return;
-> -
->  	/* Restore control register and all ST entries */
-> -	cap =3D &save_state->cap.data[0];
-> -	pci_write_config_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL, *cap++);
-> -	st_entry =3D (u16 *)cap;
-> +	pci_saved_config_restore_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL);
->  	offset =3D PCI_TPH_BASE_SIZEOF;
->  	num_entries =3D pcie_tph_get_st_table_size(pdev);
->  	for (i =3D 0; i < num_entries; i++) {
-> -		pci_write_config_word(pdev, pdev->tph_cap + offset,
-> -				      *st_entry++);
-> +		pci_saved_config_restore_word(pdev, pdev->tph_cap + offset);
->  		offset +=3D sizeof(u16);
->  	}
->  }
-
-[Severity: Medium]
-Can pci_restore_tph_state() walk past the reserved ST table if
-pcie_tph_get_st_table_size() returns a larger count than was reserved at
-init time?
-
-pcie_tph_get_st_table_size() reads PCI_TPH_CAP twice, first in
-pcie_tph_get_st_table_loc() and again for the table size.  If the device
-disconnects or errors between the two reads, the second read returns
-0xffffffff and the helper returns 2048 entries with cfg->incomplete false.
-
-That triggers WARN_ONCE(!cfg->incomplete) in pci_saved_config_lookup()
-on the first unreserved offset, and because the loop continues, it
-writes saved 16-bit values to reserved registers of any subsequent
-extended capabilities.
-
-pci_save_tph_state() has the same issue in this commit, though it is
-removed later in the series by commit "PCI: Save reserved capability
-registers in a single pass".
-
-Breaking out of the loop when !pci_saved_config_reserved(pdev,
-pdev->tph_cap + offset), and reading PCI_TPH_CAP once in
-pcie_tph_get_st_table_size(), would prevent both the warning and
-crossing into neighboring capabilities.
-
-[ ... ]
-
-> @@ -508,16 +488,25 @@ void pci_no_tph(void)
->  	pr_info("PCIe TPH is disabled\n");
->  }
-> =20
-> -void pci_tph_init(struct pci_dev *pdev)
-> +static void pci_reserve_tph_state(struct pci_dev *pdev)
->  {
->  	int num_entries;
-> -	u32 save_size;
-> =20
-> +	pci_saved_config_reserve(pdev, pdev->tph_cap + PCI_TPH_CTRL,
-> +				 sizeof(u32));
-> +
-> +	num_entries =3D pcie_tph_get_st_table_size(pdev);
-> +	if (num_entries)
-> +		pci_saved_config_reserve(pdev,
-> +					 pdev->tph_cap + PCI_TPH_BASE_SIZEOF,
-> +					 num_entries * sizeof(u16));
+> -	save_state =3D pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
+> -	if (!save_state) {
+> -		pci_err(dev, "no suspend buffer for LTR; ASPM issues possible after re=
+sume\n");
+> +	/* Some broken devices only support dword access to LTR */
+> +	pci_saved_config_save_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT);
 > +}
+> +
+> +void pci_reserve_ltr_state(struct pci_dev *dev)
+> +{
+> +	int ltr;
+> +
+> +	ltr =3D pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
+> +	if (!ltr)
+>  		return;
+> -	}
+> =20
+> -	/* Some broken devices only support dword access to LTR */
+> -	cap =3D &save_state->cap.data[0];
+> -	pci_read_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, cap);
+> +	pci_saved_config_reserve(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, sizeof(u32));
+>  }
+> =20
+>  void pci_restore_ltr_state(struct pci_dev *dev)
+>  {
+> -	struct pci_cap_saved_state *save_state;
+>  	int ltr;
+> -	u32 *cap;
+> =20
+> -	save_state =3D pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
+>  	ltr =3D pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
+> -	if (!save_state || !ltr)
+> +	if (!ltr)
+>  		return;
+> =20
+>  	/* Some broken devices only support dword access to LTR */
+> -	cap =3D &save_state->cap.data[0];
+> -	pci_write_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, *cap);
+> +	pci_saved_config_restore_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT);
+>  }
 
 [Severity: Low]
-Can splitting this into two pci_saved_config_reserve() calls leave
-PCI_TPH_CTRL reserved when the ST table fails to reserve?
+Can passing a freshly read LTR capability offset to
+pci_saved_config_save_dword() or pci_saved_config_restore_dword() trigger a
+WARN_ONCE()?
 
-If a malformed device reports an ST table extending past dev->cfg_size,
-the first call reserves PCI_TPH_CTRL while the second fails and sets
-cfg->incomplete.  After reset or D3cold, pci_restore_tph_state() then
-re-enables TPH with all ST table entries silently left at reset zeroes.
+If PCI_EXT_CAP_ID_LTR was absent at probe time (for example, before a
+firmware reload exposes it), pci_saved_config_lookup() sees an unreserved
+offset with cfg->incomplete false and emits a WARN_ONCE() splat, whereas
+pci_restore_ltr_state() previously returned silently.
 
-Since PCI_TPH_CTRL and PCI_TPH_BASE_SIZEOF are contiguous, a single
-pci_saved_config_reserve() covering sizeof(u32) + num_entries *
-sizeof(u16) would keep the reservation all-or-nothing.
+Caching the probe-time LTR offset or checking pci_saved_config_reserved()
+avoids the warning.  Commit "PCI: Save reserved capability registers in a
+single pass" later in this series removes the pci_save_ltr_state() call
+site, while pci_restore_ltr_state() remains unguarded.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215215406.9853=
-52-1-dmatlack@google.com?part=3D13
+52-1-dmatlack@google.com?part=3D9
