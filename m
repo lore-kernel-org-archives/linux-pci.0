@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445023;
-	b=oxX/3UjePLqKEaLDNu8qcHse5Q6wVXl0LoU7vx0M9XaK5UCEMSFB0xTOwf4D9zF/zYp1
-	 VoXDi/sjMZrYOxAE+HFpT+6FG8/mAOELgV0XUtRXmpmFo6pXgCj6/qXEJMT3rYgeJPKCS
-	 WPJYRlnaFtD+GDlOlUQxzY8ws+qv2lL58NTavxa4PJaRqsA+/zXfuUahEa+5M6nk+DpMM
-	 4IRcdPLMJijC1ULNkNHU1Xe8DnKSs4VMcBSwazurIBZi67u3ag4bM2u7YIIZowmfRdYEC
-	 rqVqfbFoNg3WGKs8Hq9tbWxNPsnKQW+JOpwcyibNYyUOFiQH98Rt2ceMcaw+Pj84V5w==
+	t=1797445550;
+	b=lSY22cYJ/T7etUfb1KfRysm1cNjUbdHlKy1oj4IZ4E+eElbK4Km5127DzjE8d9Fj7H3U
+	 63mS/d1VJmYkx+dMtgV+bjwhsJnATGa6jWoqRf4SC/w9ULpLODR/qjIq2ePyssmJaA6Kq
+	 4kHg33a5YZap6RODeJdVJe2J8W4/CaxG/TmxuPJMXzbxS0MeL8XpH5i/ZWz86+TWuY72C
+	 wlpmYRXjNlPYcpuY1d8Q1BVPH/WRQswFTy/L/RPV/oKUoVSJFFWKugsGS2ymG8saRB1Y4
+	 jxWXzest0njXe+8OGE2KpQrU82vgFk2Vgv6nI9/J1Co+WTVBHetoil49SqeuRWGCgLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445023;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445550;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c67QXuS2bc4/9JXFm0zkEiMbBFFt3jK13K87wr4KdE4=;
-	b=DemxMPEY1i4ochBD+lBr/Z2p1Yn6oEptmTS366xn0NEjDg5cdEL+VJCReskoXiHo3uKs
-	 COyyHBInqPmXDfGBJFPnazWtSWFkbb7CVgek1DTrAcRqXahKOC405Lnv75iA98dL7y7iZ
-	 ozyxRu6i4rdq0O0cdd9aZOhZcwE//jQ7zckQKp3datn+I9kVtStGsT5ouwMm6D0oBoIk3
-	 uyH9Hxl7rsY0n/NqFFzRVMVxvJYezt0AUeiXl4YJkKM81A1tsuBVqTmubKbP/NwRJepKV
-	 6VCFjDthsv0IaKBDRSChCQTHDcaS/iJNADqw/daUaf9WzEiecU+dnTGsBtV1HkQRu3w==
+	bh=hsqYwmsLE4e10SnLpoZD+hvnCjeGr9uIcKOT5zdj3dU=;
+	b=SUPshr+8dLuaGRlZyRUrf9IVmxwG6oTCgfnVS99WciUKSj/z5I8a9ofnXz09p7o5LBO/
+	 juhV8nD3HM3KXDoUlahASNUBLrJFlGvI/79Tj8OHot6q1oYLwxq4EfUu8p02q2dmjZxe7
+	 fysX5LfBVQO/egrJEDMLq7dYLb3QsrosKwZMI3jcqfXrMtqqdSxPhIoFPbahQ0w3cnzWJ
+	 dDBKl4eFDvVpMxGFDlamgSl6mGHCkHN4InjN+xeIbE9Nifg7rbGNWb0YnGMCC4EYsBBso
+	 SyToeI8w7Qp9TgTnKxH41PcOjzPt+eGWCvgd3UMqXli7WYNQSxodx1eZa2sN+En3LyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th2X5nRh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3D8606A322;
-	Wed, 16 Dec 2026 18:17:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th2X5nRh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604FC1F00936;
-	Wed, 16 Dec 2026 18:16:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445023;
-	bh=c67QXuS2bc4/9JXFm0zkEiMbBFFt3jK13K87wr4KdE4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Th2X5nRhJgBCBs9gtKhZsOS0Ohdqykucp/AkBPCd16RRrFcbo+Da32nlme4tjdY21
-	 BwzvZ94JONHm2UObQZt+OysqhREXn6zXrx769vOSdczlpvLLUXgzaNXCZ5t10iexKw
-	 pLK/W+wBEB+SyfMJYSHiqOsG/i8Pj0hNrP7+agoFhI0y8v7URIYuyPEeQykJrvxQgn
-	 GbL84W37IZoHUFZIuXaX4IYAVnvUORRL6oiHIsl5hkhay9NOyOBZE2j9LVVa/B2efW
-	 vvwefY4CspEnpOzTdLZVJ9Lt/xnxvo6Nz9UBFRbSPq/ICwsnm4wa81OhJhk/V71vgP
-	 Wjp5ujsT2CzsQ==
-Date: Wed, 16 Dec 2026 18:16:55 +0000
-From: Conor Dooley <conor@kernel.org>
-To: gaohan@iscas.ac.cn
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org,
-	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>,
-	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH 01/12] dt-bindings: soc: sophgo: Add the dual-socket
- SG2042 and the Pisces board
-Message-ID: <20261216-skimmer-blanching-56ef0d77319d@spud>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-1-f0466c2bda53@iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533A6606A321;
+	Wed, 16 Dec 2026 18:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 533A6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 13C401819;
+	Wed, 16 Dec 2026 19:25:47 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id F1413603E03F; Wed, 16 Dec 2026 19:25:46 +0100 (CET)
+Date: Wed, 16 Dec 2026 19:25:46 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Aviv Bakal <avivb@amazon.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	Bjoern Doebel <doebel@amazon.de>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Zeev Zilberman <zeev@amazon.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] PCI/PM: Keep hotplug ports out of D3 if they
+ can't signal PME from D3hot
+Message-ID: <ayLXqjD6qCCPVuUr@wunner.de>
+References: <20261216120436.3025160-1-avivb@amazon.com>
+ <20261216120436.3025160-2-avivb@amazon.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -76,65 +61,40 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7xeK2OX5I5CUT2hF"
-Content-Disposition: inline
-In-Reply-To: <20261216-sg2042-pisces-v1-1-f0466c2bda53@iscas.ac.cn>
-
---7xeK2OX5I5CUT2hF
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261216120436.3025160-2-avivb@amazon.com>
 
-On Wed, Dec 16, 2026 at 08:45:34PM +0800, Han Gao via B4 Relay wrote:
-> From: Han Gao <gaohan@iscas.ac.cn>
->=20
-> Add sophgo,sg2042-dual for systems with two SG2042 sockets. Pisces is
-> a dual-socket SG2042 board from Sophgo.
->=20
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> ---
->  Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml | 6 ++++++
->  1 file changed, 6 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml b/D=
-ocumentation/devicetree/bindings/soc/sophgo/sophgo.yaml
-> index 99194d8721efd9753506137812eb51f2aaffc3dd..9c6bc4b1d2f366222fedeeec4=
-fcc367fa1e017d8 100644
-> --- a/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml
-> +++ b/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml
-> @@ -50,6 +50,12 @@ properties:
->                - sophgo,sg2042-evb-v1
->                - sophgo,sg2042-evb-v2
->            - const: sophgo,sg2042
-> +      - description: Boards with two SG2042 sockets
-> +        items:
-> +          - enum:
-> +              - sophgo,sg2042-pisces
+On Wed, Dec 16, 2026 at 02:04:34PM +0200, Aviv Bakal wrote:
+> +++ b/drivers/pci/pci.c
+> @@ -3077,6 +3077,14 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
+>  		if (platform_pci_bridge_d3(bridge))
+>  			return true;
+>  
+> +		/*
+> +		 * pciehp masks the hotplug interrupt on runtime suspend and
+> +		 * relies on PME to resume the port on a slot event. A port
+> +		 * that cannot signal PME from D3hot is not resumed.
+> +		 */
+> +		if (bridge->is_pciehp && !pci_pme_capable(bridge, PCI_D3hot))
+> +			return false;
+> +
 
-> +          - const: sophgo,sg2042-dual
+Is this really pciehp-specific?  If a bridge can't signal PME from
+D3hot, it probably shouldn't be put into that state irrespective
+whether it's hotplug-capable.  It might want to signal wakeup
+for other reasons than a hotplug event.
 
-Does this actually serve a purpose? What will ever consume it?
+> @@ -3279,6 +3286,9 @@ void pci_pm_init(struct pci_dev *dev)
+>  		pci_pme_active(dev, false);
+>  	}
+>  
+> +	/* pci_bridge_d3_possible() looks at pme_support */
+> +	dev->bridge_d3 = pci_bridge_d3_possible(dev);
+> +
 
-> +          - const: sophgo,sg2042
->        - items:
->            - enum:
->                - sophgo,srd3-10
->=20
-> --=20
-> 2.47.3
->=20
->=20
+I'd drop the code comment.
 
---7xeK2OX5I5CUT2hF
-Content-Type: application/pgp-signature; name=signature.asc
+Thanks,
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLVlwAKCRB4tDGHoIJi
-0ngGAQCNst5Aoq4IeNhqt6VvkhaswFPLe2SrAzYhSPqted9ZrAEAm9/RSy8mS9qh
-ntMeVYQgAlw5272QtzX1o9CokcIyBQY=
-=S6H/
------END PGP SIGNATURE-----
-
---7xeK2OX5I5CUT2hF--
+Lukas
