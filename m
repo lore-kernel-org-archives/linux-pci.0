@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407502;
-	b=aYMtTkWM+wUpzgTFDKLrkxOz8nQrZom1c7MeEFPb/Go7jW/IrfryUezFajnb41VldZBG
-	 PnX9gdlGamZ6srAgfbhc80Kj+CAXfo3HpsOx9tc0CrrG5VeAfWgOTOKdO6hMDFwGbNK8a
-	 Kn73GcWVNxa0VRAL1FmklKKz2CSUPek8G0Rpc7t3qwmiua0hMmkPwQ7Qj5/+Ap5u1+HAW
-	 z5+bnvUml3MRmkNr97Ce2gS0c8HL21sHYJVaAnrazF75OR7L1youro4HXAxWmFe2HCbLJ
-	 l5zZOIVkOMt9+XBduhRhArB53+CQFZh4KDViBnC4Za+xW9CjXQSb3RQnyR2pl9zvGYg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407502;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4YWeJDWEwb+C64zNxGmyICWgCt03ZVdnIVS1W/SblKg=;
-	b=n1CEiD8+a2o/D+yhB9pXfjXrzaDIU6HiLVhJSYeWyJMhq5smXaKfTWHoYqGKyCz59f9F
-	 0c4jL5CwVWZFdulN2MTLh2tKmfzsqzDoEgVSo4L/XTvVJf2fBxP7Hi4nqLKnegB2n+ONF
-	 aSsKTBP0VqGxfbn9/yH9Z21LKn5u4apRlBsv0jdiq2UjwbTP3Q8S8dLhD74nId8RrnvOn
-	 81I5mC0pO9Nfisz10sHgd/QZYtK6qGFo4eo8UeCAQeLRSmxdZQeqmJDAWLhD7xv+mGmtk
-	 KnOxLP7yIw/57KYglcSi6lQVYSzT8q2Qq4V0LGTTrMn/d3Ml7L6hose79t1FDTWixoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VSnnDF5v;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797407808;
+	b=HJCNzKAooItBSz7mtLVrW5aBt+FMNma/aEpkdHxmMLLdGklO5I+M1/pV6mPCNJ4kdtbw
+	 E0FhEfWrnF/mhH3G65S01cbbDjIx9fdjVN8Sx2qTcL85MLoj1o++SngZDJa+N+Fj49Jy8
+	 xxOIeJ/CiHLC0d48kSDp49je0ES9d9Pf6ccCHv/kyYXvCyYPIGSwp5NM1VV5JxefNAq+w
+	 P8BvYNz6f9xKjSWwrJ4pED+NALWlV0hr3ri4tGSi9lPzid0LQSL1nKRXeAiczWMohTute
+	 L5fmvWCKor/lYzk+YsEMu5r8RzPyM6Cj9mf+N6oCHpggD2Q8VdDSeKdZIflcl4Sjc0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407808;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
+	b=jOt2aJUXW9lTndJsi2YbteeBhD/XehhuX9+/HMF9cvwh+EiuIrCQvC/gZqg3avhxv/go
+	 358y2iot+DA+MjBIuSAh22KOYcTN0hq2QBjNjOlhoZdOYUfNutPXNdCuMRuvfk3aWYftE
+	 /Ka+MicSPKdBITP9jcf+Tetyk7I7U3sDHjfwXO4ks8Hiig02Z1hTOFZOjR1VENNT/qkgk
+	 lNHtqA1V68gtvk8yyQQLp9XrJTJczCFE3VkfKKGQkVWjyzH9Bt8cK+11hQ8IZpDHW5AoU
+	 J2YEqinb5hAV+dgmtqdiKU88RsxjWsBT7OMbtbdADb3Lrio1Au3gx8RMwk8uRUqVM/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PPQacvzp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD3A606A320;
-	Wed, 16 Dec 2026 07:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD3A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3FDB606A320
+	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 07:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3FDB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VSnnDF5v
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PPQacvzp
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0621eec70so15139155ad.2
+        for <linux-pci@vger.kernel.org>; Tue, 15 Dec 2026 23:56:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797407807; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jZtkAYu063kISTLIvZZv80uyxOc/q2Pl0mx0taZFegCmkTYhKcqPaHSwZBldO36Upt
+         C4mgK7/V15DahQk6K0JsOrDvnpIe6XLpSva5ke7SKkZAT/t7UhmqTz86ICU+mCTfZXFS
+         wieo2Y3cmbiTUQGulROvbYCbdwaOS1tpl1QMGiYGTczq2mxWQKi20kxuhJbS3fcObY3Z
+         P7SDXfHDTgJ+rMfnD1ia4SqZSTBr0dCr5Q0Lnx+jl1VneY29fxf5xwbz9GaUEkp80+fR
+         vrwyZSbNEWdl/fBNXDeU1ZEvbgVERHXSR/8ZC9zoi/LiokOcbvD6UXFxICo8tePvx3EK
+         WGlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
+        fh=eME0xSkMqL3fZJ9kAjU0D/VjJ+gjj0qgWnocxRf0v+M=;
+        b=sZEAQ0Uk/qUMFbBVYDQEoC6TkH/1mhIifIE1g2nl/NLIs959j5omTBtq66xkuNuO9p
+         LjfA9FTPKHO4lY6JZVTX0CLBcKBuumK9um3u7EclXvppN+or2fm9SHlt4d9noDCe67nf
+         NOYPL/OxxfKhpVWHThXpXuWiYXsvdW8BhdkX/PXKyGfN1GYCSn1sAb9fEJxmcFFzWlNy
+         jqL9HJgHL3Of3egcmSTtIy8S7RvB1oUYY23lol4R1CdGaV8Wda0+sI8fJW4RZLIktpkh
+         Av9bZUOQSj5MhOx05BaWNuqlfYwltvnbHVEdkV1DmP6ZXDFA6F3duWqB+3889cUBSe07
+         oniA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797407502; x=1828943502;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=4YWeJDWEwb+C64zNxGmyICWgCt03ZVdnIVS1W/SblKg=;
-  b=VSnnDF5vmsRbPaKB2zGC60htSrzzOrniaF2KO+bZvRF1cQS8sTBrC+ZX
-   CIBZOgOuoVyS7cPYcS27paVv6l/+O9hBfEIwhRIQGrJtK7y5ugK4jgCGc
-   qSYb9tyRZEwVYvryWWOuTNLjG0/Vh5ZreQQKwpDWMaors71g13KGDq9Gv
-   5piHZoy0xS3kA//3S0uog4IEh2JwGa7QVntLVaAwBKLj59Akj414gqIV/
-   wUaDg13HvC/FiSp4vsi0zX5DwIxg5Ih0WH/5CcsieIkat/8FTnV0gFqBv
-   eFzudDER0CqwhNwebwwKS8LkMJ3h3e8xUlaXj4zFWICNVKUG9YQ8dj5EG
-   w==;
-X-CSE-ConnectionGUID: RqqrbGV9Sba7ZQAfyeEqBA==
-X-CSE-MsgGUID: buFJz4s4TdGZO8TGr06eZA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488357"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6488357"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:51:41 -0800
-X-CSE-ConnectionGUID: L9QG0/z4RZGmBoR1aNPHqg==
-X-CSE-MsgGUID: 9cyE/secQzy85lRvwHM+RA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19257971"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:51:37 -0800
-Message-ID: <675a799b-f205-4716-a9ab-b7a4e1f8efbb@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:51:35 +0800
+        d=gmail.com; s=20260707; t=1797407807; x=1798012607; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
+        b=PPQacvzpY3RD3Po5myj5Cyqp7urhxkfLQ/EkjJA4TuSg3QwBHfqUz1DJeE56HRYjDn
+         buNC7Y56uXU63gLBp5JR7oQ6xbYdX/QbtyI5HF4yDks/UaXAJLk/YFxTUB8bQ5+u42Yd
+         fmOFOqIASAZfgiXOlqGhnt9A4BaVR/+jlqIatlkUenuIifT7hv28vGRlnhcXiN9BBwhh
+         U68ShiQpgkgNVFqHOSzzUXxfde29vGNMEXD5I4Afk/vrK/ldsNpoMYPbon51SsSTcqb6
+         zg7YOoUBq+WUaJhbEpv0/eJOp6BAMwNdkjn2SN6ViNjzY4GwZkvpkTHiyBa7siRfyYxZ
+         uNSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797407807; x=1798012607;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
+        b=EQBrYbVx9/aHSuNFlfbauJFq2Z+lss9nQErkpnE9mXJRPyu+4rnrlUXjRVbAGuOld6
+         3Trddc3PKewc8uMIez7EGYvzjIA+xTWetTt/y6ZUtfvETEOvrMmVwL01GTdpfM+6jTNZ
+         uZMV5mWEM0JtQdrvJ3IveEz0Zs15TP7oWLOmWiyj4GbQDzR3nrJSnTbW8w64SNwOUodt
+         UUVkO30C+YuC02laIBsVCDdQb7pXy/JSm88awTpBMMsnhLv99rjmMNq6wufv7dribn1+
+         KNSil/UdXSIGzPNDhOO2My4I9SKYQjpChvTbQUd7cLcN6niNyjSDRi4aGEHT53cvWLPs
+         LqBw==
+X-Forwarded-Encrypted: i=1; AL+hErE7CSxoHT5eHUUVYPf0KxmdX4Qhg4e+pIVjbCHhjvSru2zZVfDfkELVb/25G0tWAu+6KUg+rwKmGE4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUiOO9c1nHX0loilr6q/MohkPLDBy8NUSX7RN0LyLITTo+fS1y
+	J9gDy6D646FLQjT+UrmWXXBxNW/zziska55bOrGuatlpk2L7sfLvcxls/kjTmwo8b23QrZkBIHp
+	mxhzBrneWzKfTHhkMflg/FlplO+s9X+C5eniM
+X-Gm-Gg: AZFdTZcI8iB9QtK1Gluggazn9iG5lXo1ngh728d1chnAGWtNzzA8RC8sg76wCCKTj0L
+	XWKQvnaXHBLlUawgkOteikDF7TWdQTpI/1TgDMhnmZlMreZm/2J0bNFL3jZ1kHH8JrKA2bv+A6H
+	XH8s/cq5Ato59F0eP0Y7EClC3JKuKqURrmkZlo0wpqNPlMIcMXRkfhf5MQMdbbkcBBAuJw7T16M
+	Pa+90iQmLY1J6jwytGbZ5qQRM5gof77cTGFeVUFNCHBccvJXpvYv9hF35cacH+8OZgtwVpfZkeM
+	jnG5iv/4L/BwV14tw6odS4wqcYKE7q/DujMW/7aud1EV6rq3QPSfMmZWedRy84jnS0xzRhnz2zV
+	pNWRvHqQc3CVfgiucqaxFugVVSMqi62nUtcAM2VuP/9xZU+gbmMsTkciarT6fIamCWl8hXy5ONp
+	nnpRTOHbp9qHBqtg==
+X-Received: by 2002:a17:903:94b:b0:2f5:2098:999c with SMTP id
+ d9443c01a7336-2f520989a75mr14180185ad.10.1797407807028; Tue, 15 Dec 2026
+ 23:56:47 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -72,79 +105,76 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, robin.murphy@arm.com, kevin.tian@intel.com,
- nirmal.patel@linux.intel.com, jonathan.derrick@linux.dev,
- iommu@lists.linux.dev, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, mlombard@redhat.com, stable@vger.kernel.org
-Subject: Re: [PATCH] iommu/vt-d: Don't unassign cache tags for real DMA
- subdevices
-To: Laurence Oberman <loberman@redhat.com>, dwmw2@infradead.org,
- joro@8bytes.org, will@kernel.org
-References: <20261211141132.635286-1-loberman@redhat.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261211141132.635286-1-loberman@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261215135626.83592-1-kartikpanesar@gmail.com>
+ <20261215223110.GA2617130@bhelgaas> <CAFgmXy0r=dav7xM+EkrY9p28uUyEQ9V6bzXCU6qNf+u91J=EkA@mail.gmail.com>
+In-Reply-To: <CAFgmXy0r=dav7xM+EkrY9p28uUyEQ9V6bzXCU6qNf+u91J=EkA@mail.gmail.com>
+From: Kartik Panesar <kartikpanesar@gmail.com>
+Date: Wed, 16 Dec 2026 13:26:35 +0530
+X-Gm-Features: Aa3M54q1Ss3Smbm3AG3vZa4d3he6ZxCIZ6gfaHoyW0haI0_UVlBxGzKW_3EYMt0
+Message-ID: <CAFgmXy2tC+nOKWS44zXrP9oYO+=sdvkdHVJ52FYMJsGPvLPjRg@mail.gmail.com>
+Subject: Re: [PATCH] PCI: Fix unused variable warning in pci_class() with CONFIG_PCI_IOV=n
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Logan Odell <loganodell@google.com>, 
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/2026 10:11 PM, Laurence Oberman wrote:
-> Devices behind Intel VMD are real DMA subdevices: their DMA carries the
-> requester ID of the VMD endpoint, so they share the VMD endpoint's
-> context entry and domain ID. dmar_domain_attach_device() returns early
-> for them, before context and PASID setup. Since commit 041be2717b19
-> ("iommu/vt-d: Fix missed device TLB cache tag") moved
-> cache_tag_assign_domain() after ATS enabling, the assignment also sits
-> after that early return, so a subdevice never holds a cache tag
-> reference of its own.
-> 
-> device_block_translation() however calls cache_tag_unassign_domain()
-> for every device, subdevices included. IOTLB cache tags are matched on
-> domain ID, IOMMU and PASID only, not on the device. When a VMD subdevice
-> is detached, for example on hot-remove where the blocking release domain
-> is attached, the unassign matches the IOTLB tag taken by the VMD endpoint
-> and drops its only reference. The tag is freed, and from then on
-> cache_tag_flush_range() finds no tag for the domain: no IOTLB or
-> paging-structure cache invalidation is issued for any unmap in the
-> domain shared by every device behind the VMD. Re-adding the device does
-> not restore the tag, since attach again returns before assigning one.
-> 
-> The devices behind the VMD then DMA through stale translations. Reads
-> silently return wrong data, and DMA writes land in pages that have been
-> unmapped and reused, corrupting host memory. When a stale
-> paging-structure entry is hit instead, the result is a remapping fault
-> and a failed controller probe:
-> 
->    DMAR: [DMA Read NO_PASID] Request device [20:05.5] fault addr 0xee7a6000 [fault reason 0x06] PTE Read access is not set
->    nvme nvme1: I/O tag 28 (001c) QID 0 timeout, disable controller
->    nvme nvme1: Identify Controller failed (-4)
-> 
-> iommu.strict=1 does not help, as there is no tag left to flush.
-> iommu=pt avoids the problem.
-> 
-> Reproduced on an HP Z6 G4 (Xeon Gold 6154, VT-d legacy mode) with four
-> NVMe drives behind VMD 0000:20:05.5, using a software remove and rescan
-> of one drive. After a single cycle, reads from all four drives returned
-> wrong data, including the three that were never removed. With the
-> intel_iommu tracepoints enabled, the remove shows:
-> 
->    cache_tag_unassign: dmar1/dmar1 type iotlb did 2 pasid 0 ref 1
-> 
-> with no cache_tag_assign at rescan, and cache_tag_flush_range events for
-> did 2 drop from 20005 before the unassign to 0 after it.
-> 
-> Skip the unassign for real DMA subdevices, mirroring the attach path.
-> With this change the same test passes repeated remove/rescan cycles on
-> all four drives, no cache_tag_unassign is traced, and flushes for the
-> shared domain continue (44136 over three cycles).
-> 
-> An LLM was used to assist with troubeshooting and patch validation.
-> 
-> Fixes: 041be2717b19 ("iommu/vt-d: Fix missed device TLB cache tag")
-> Cc:stable@vger.kernel.org # v6.10+
-> Signed-off-by: Laurence Oberman<loberman@redhat.com>
-> ---
->   drivers/iommu/intel/iommu.c | 7 ++++++-
->   1 file changed, 6 insertions(+), 1 deletion(-)
+Yes, it does. Sorry for the noise.
 
-Queued for iommu/next. Thanks!
+Thanks,
+Kartik
+
+On Wed, Dec 16, 2026 at 1:17=E2=80=AFPM Kartik Panesar <kartikpanesar@gmail=
+.com> wrote:
+>
+> Yes, it does. Sorry for the noise.
+>
+> Thanks,
+> Kartik
+>
+> On Wed, Dec 16, 2026 at 4:01=E2=80=AFAM Bjorn Helgaas <helgaas@kernel.org=
+> wrote:
+>>
+>> On Tue, Dec 15, 2026 at 07:26:26PM +0530, Kartik Panesar wrote:
+>> > Commit <ae43799529c4> ("PCI/IOV: Read VF config values that need not
+>> > match PF") added a 'rev' variable in function scope in pci_class(), bu=
+t
+>> > it is only used inside the CONFIG_PCI_IOV block. Witch CONFIG_PCI_IOV
+>> > disabled, this triggers -Wunused-variable, which fails the build when
+>> > CONFIG_WERROR=3Dy.
+>> >
+>> > Move the decleration into the block that uses it.
+>> >
+>> > Fixes: ae43799529c4 ("PCI/IOV: Read VF config values that need not mat=
+ch PF")
+>> > Signed-off-by: Kartik Panesar <kartikpanesar@gmail.com>
+>>
+>> I'm confused.  Doesn't ae43799529c4 already include the change you
+>> propose?
+>>
+>> https://git.kernel.org/linus/ae43799529c4
+>>
+>> > ---
+>> >  drivers/pci/probe.c | 3 ++-
+>> >  1 file changed, 2 insertions(+), 1 deletion(-)
+>> >
+>> > diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+>> > index 833ce364f880..ee35d83bba6f 100644
+>> > --- a/drivers/pci/probe.c
+>> > +++ b/drivers/pci/probe.c
+>> > @@ -1899,10 +1899,11 @@ int pci_cfg_space_size(struct pci_dev *dev)
+>> >  static u32 pci_class(struct pci_dev *dev)
+>> >  {
+>> >       u32 class;
+>> > -     u8 rev;
+>> >
+>> >  #ifdef CONFIG_PCI_IOV
+>> >       if (dev->is_virtfn) {
+>> > +             u8 rev;
+>> > +
+>> >               if (pci_read_config_byte(dev, PCI_REVISION_ID, &rev))
+>> >                       rev =3D 0;
+>> >               return (dev->physfn->class << 8) | rev;
+>> > --
+>> > 2.56.1
+>> >
