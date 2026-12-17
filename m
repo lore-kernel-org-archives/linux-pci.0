@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465265;
-	b=j+bsQ9xOChHSiLvVY2v2IBnKfo9riFPeqs2S51bAWr4bXDlMpfrRHPxiRZlYabKYPcZf
-	 jfavTvJ5flAwAarAwpGUnzJeHbzimPUMOleIzbRhJ1ddiX1UKbhrwnycYtR/l68auJxE7
-	 rb5mEhAu1/AIUGDEaWmC0fGgjvwd6PJVHwGXxHOWhf+MsHNbS76bCPKuJj+GCyXFrryow
-	 566kwFFgKlKBeCOl2zd4FURPpw6NFCSg6anAkldrn8hZOQEp8icJ6gA/MZ9ECe0vr1AxJ
-	 fHyYFX/FlmwkOSS3A0nDELR9Pva9wWLe9p8zi1ETteJqWWefPEGsn2JfgcE1cwLLIfA==
+	t=1797465639;
+	b=clXdSX3gl/sGUpFjznLPyV5WPSXHG6Tb154V0L2PZr29l8OeBHnPA1MVSRkAGsrFfoCa
+	 +n/zjOnf79hso69ycCOvBW6cS4UCeLc1us5g5ZuwgFMCwSY7brbX/aKcCoBRLUrr7ErmU
+	 2O962/6kT2WzAn+256Hozkd0EOSsxUeY93JzSsO4h616TnPlVuqcX0FM/6wtre48LvQkT
+	 SYXgbMz4f6uF7JPEL8Fo8NWCzTc0Q9SIxCQtZpPD6JIIE+vhkQaBvS3KyKxNcf7TzGFMm
+	 4BtQFP6bnm0Fy3D4d5fr6n3BfZmYWKYqWDIWssDG1S2hlOrcspXedNV1wXp2TL401gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465265;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tbcBv7c0TxIEeRHEs87ECd5bKd95lIHxW1Z5UkrUANI=;
-	b=BycYzpHUaNEI7n0AyQUpXcMYJ6gqUIvGpTtosYgNJnVKujPNjJF5x+Rva4+ODBakU1QH
-	 AMvYUxR+LWtx/1Jrjnvag1wWS2f0NOLJJ1C4G+xDGDmrvH61DvVqszLEeRwYJa8Kfacx7
-	 MhfkPxYj6nWvhRTNPmlN4pLP+iimmUAWUUWTHPOAnaCr8HhDMbImDxeKpOf3uuNPfWIos
-	 onyna1KXFw/OtJHEqKCVtiT02MPUPcA9rqEqtn6/Oc6/Qf296AskyCNC0klPPfBJjSJ2x
-	 r8oDygJdil3HdzUHgbEeco8QpQd0VcyGeYJna8cCDP8HcuYpjBfDHMyUBAmjNJFeNLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797465639;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=joNlf8ObQvYdg8krs2LWExtp/grR7XUuIqRL/MlPB5c=;
+	b=wtSbBDcrVqRxArEy2KOR9qwcIlY0LH7fprPBp6EgDf9fw8SvJIKqfz0h6ltKDW/+mhwE
+	 FpD2RTd1yMi4G4rOFBl5/TRNlppc8apS77cb6Sa42XSoPjRDEdLvt3b7o2lRIhScKW5di
+	 yPnGWImaJ9+GNZ6/G1cZdcdVEfP2R0G+ksMje3NDE8IVly8YkPMgIBkVpT1BuPUjLWrLY
+	 bLbbKkurdUEx5H0l7+WSRaF1PO2W30RJUAom1Pf5gS5kZ0CGmddPNqW+XVL8bOm+QXMZW
+	 Q7zagiy975V3wplf3iLa4nxAm/tB/vI9+O6JZVRM8GljiQGZPojN9FdfklbOFEjuCKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5Zgv470;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMUnKwzT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2A3606A321
-	for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 23:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C26606A31D
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 00:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5Zgv470
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCC0C1F01562;
-	Wed, 16 Dec 2026 23:54:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMUnKwzT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E3DC1F01564;
+	Thu, 17 Dec 2026 00:00:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797465264;
-	bh=tbcBv7c0TxIEeRHEs87ECd5bKd95lIHxW1Z5UkrUANI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C5Zgv470oiAo0TV/47RmuZ9445FgOMvhnDiIhsc0tsYrJSx1lZAQQ56y+Ztw8Fbx7
-	 uAaKOxK1YLk6NYX8h7oJ0qWHH9PCl6gXnm2HATRSEaWYA8+1ZFimfyqFY30GEtwTeh
-	 vxhyBrlmTfdI9e7C24XdO32x1ZawaS582CH7EWFnWExyy7/2KizDGpu/cACvHVs+VC
-	 iar8sxgw20hbmg7RIsjurZie07E9Y2V6eZkrqMJs8ADwMx3PjPbW2YCKuBRqVWAWvp
-	 2uUy+R4cWdTqZWO11o/XeBkEY0sbg9sfBesQL4Zp2JGvG2H7S6pQ88YZyZtQjd4GUG
-	 ETQAM2pTzaelQ==
-Message-ID: <sashiko-outbox-274201@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1797465638;
+	bh=joNlf8ObQvYdg8krs2LWExtp/grR7XUuIqRL/MlPB5c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZMUnKwzTybbmVi5EOtcGCkxh8jtCOUI+stFhGtV/gdZCGATCgb57oRJE+EMOHiEaw
+	 VIlfunL7nDzAgSU5UYXtsPc9EuMblsvj8ztQtdgssL/rLG7Qh9j8paWPWgT9Qd9ItA
+	 9+8GqTR2ch1tiS4liBkXT9yymwo+gYATRFyQiKM3rCrulgNhCxokw+qX097dLgdKiU
+	 W/1OV+ly3k7ABcko9HQwuiYRsYvL+xo60OYVgzQ3GbF8a8PKPU5APJ+8SMRTXPW/cL
+	 6vwkcBc8ak9ffn0dvaKjXXB8h9xk3hXv7bwZIKQxm9jWESb8xntxqiDRoornB13j88
+	 F5Ut7hE26O6FA==
+Received: by pali.im (Postfix)
+	id 19C9B82F; Thu, 17 Dec 2026 01:00:35 +0100 (CET)
+Date: Thu, 17 Dec 2026 01:00:35 +0100
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
 Subject: Re: [PATCH v4] PCI: mvebu: Assert PERST# during Secondary Bus Reset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261216234135.270591-1-rosenp@gmail.com>
+Message-ID: <20261217000035.fkonayjs2xwurggq@pali>
 References: <20261216234135.270591-1-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,45 +63,65 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 23:54:24 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216234135.270591-1-rosenp@gmail.com>
+User-Agent: NeoMutt/20180716
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] PCI: mvebu: gpiod_set_value() under pci_lock sleeps on
-  open-drain reset GPIOs
-- [Medium] PCI: mvebu: gpiod_set_value() under raw pci_lock can nest
-  spinlock_t
-- [Medium] PCI: mvebu: PERST# deassertion on bus reset ignores DT
-  reset-delay-us
---
-
-commit 5773a425acc50d305613e6056848c40ff10f5f75
-Author: Rosen Penev <rosenp@gmail.com>
-
-PCI: mvebu: Assert PERST# during Secondary Bus Reset
-
-This commit asserts the port's reset GPIO (PERST#) alongside
-PCIE_CTRL_MASTER_HOT_RESET during a Secondary Bus Reset on the emulated
-bridge, provided the GPIO cannot sleep.
-
-> diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/=
-pci-mvebu.c
-> index 4e9544d616226..b08c1aa42b126 100644
+On Wednesday 16 December 2026 15:41:35 Rosen Penev wrote:
+> A Secondary Bus Reset of a Root Port makes the emulated bridge put the
+> link in hot reset (PCIE_CTRL_MASTER_HOT_RESET). Some devices don't reset
+> fully on a hot reset: the Marvell 88W8864 and 88W8964 Wi-Fi chips only
+> return to their boot ROM on PERST# or power-on, so once their firmware
+> has run, the driver can't be bound to them again until the board is
+> rebooted. A "bus" reset is the only reset method these devices have.
+> 
+> When the port has a reset GPIO, also assert PERST# for as long as
+> PCI_BRIDGE_CTL_BUS_RESET is set. pci_reset_secondary_bus() holds the
+> bit for 2 ms, more than the 100 us PERST# minimum (Tperst), and
+> pci_bridge_wait_for_secondary_bus() then waits for the device to come
+> back, as after any bus reset.
+> 
+> Config writes run under pci_lock, a raw spinlock, so do this only when
+> the reset GPIO can't sleep. Ports with a GPIO that can sleep, or with no
+> reset GPIO at all, keep the hot reset alone.
+> 
+> Tested on a Linksys WRT3200ACM (two 88W8964 radios, PERST# on MPP45 and
+> MPP46) by unbinding mwlwifi, resetting the device through sysfs (its only
+> reset method is "bus") and binding mwlwifi again: without this patch the
+> driver times out waiting for the boot ROM every time, with it the
+> firmware loads again every time on either radio.
+> 
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+> Changes in v4:
+> - Drop the core patches ("PCI: Save Root Port state before resetting it
+>   with reset_root_port()" and "PCI: Export pci_reset_secondary_bus()"):
+>   instead of implementing reset_root_port(), drive PERST# from the
+>   emulated bridge's Secondary Bus Reset bit, since PERST# resets the
+>   device below the port rather than the port itself (Bjorn).
+> - Only use reset GPIOs that can't sleep, as config writes hold pci_lock.
+> - v3: https://lore.kernel.org/linux-pci/20261210234128.373447-1-rosenp@gmail.com
+> 
+>  drivers/pci/controller/pci-mvebu.c | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/pci-mvebu.c
+> index 4e9544d61622..b08c1aa42b12 100644
 > --- a/drivers/pci/controller/pci-mvebu.c
 > +++ b/drivers/pci/controller/pci-mvebu.c
-> @@ -775,12 +775,23 @@ mvebu_pci_bridge_emul_base_conf_write(struct pci_br=
-idge_emul *bridge,
-> =20
+> @@ -775,12 +775,23 @@ mvebu_pci_bridge_emul_base_conf_write(struct pci_bridge_emul *bridge,
+>  
 >  	case PCI_INTERRUPT_LINE:
 >  		if (mask & (PCI_BRIDGE_CTL_BUS_RESET << 16)) {
-> +			bool reset =3D new & (PCI_BRIDGE_CTL_BUS_RESET << 16);
->  			u32 ctrl =3D mvebu_readl(port, PCIE_CTRL_OFF);
+> +			bool reset = new & (PCI_BRIDGE_CTL_BUS_RESET << 16);
+>  			u32 ctrl = mvebu_readl(port, PCIE_CTRL_OFF);
 > -			if (new & (PCI_BRIDGE_CTL_BUS_RESET << 16))
 > +
 > +			if (reset)
->  				ctrl |=3D PCIE_CTRL_MASTER_HOT_RESET;
+>  				ctrl |= PCIE_CTRL_MASTER_HOT_RESET;
 >  			else
->  				ctrl &=3D ~PCIE_CTRL_MASTER_HOT_RESET;
+>  				ctrl &= ~PCIE_CTRL_MASTER_HOT_RESET;
 >  			mvebu_writel(port, ctrl, PCIE_CTRL_OFF);
 > +
 > +			/*
@@ -108,44 +132,36 @@ idge_emul *bridge,
 > +			 */
 > +			if (port->reset_gpio && !gpiod_cansleep(port->reset_gpio))
 > +				gpiod_set_value(port->reset_gpio, reset);
+>  		}
+>  		break;
+>  
+> -- 
+> 2.56.1
+> 
 
-[Severity: Medium]
-Can gpiod_set_value() still sleep here if reset-gpios is configured as
-open-drain in DT?
+NAK.
 
-gpiod_cansleep() only checks desc->gdev->can_sleep, which is false for
-gpio-mvebu.  Without .set_config, gpiolib emulates GPIO_OPEN_DRAIN via
-mvebu_gpio_direction_input/output() -> pinctrl_gpio_direction(), which
-acquires sleeping pinctrl mutexes under pci_lock with IRQs disabled.
+This is mixing two completely different type resets.
 
-This also fires on any PCI_BRIDGE_CONTROL write (such as
-pci_scan_bridge_extend() during boot), not just when
-PCI_BRIDGE_CTL_BUS_RESET changes.
+PCI_BRIDGE_CTL_BUS_RESET is triggering the Hot Reset, which is Non-Fundamental Reset.
+PERST# pin is triggering the Warm Reset, which is Fundamental Reset.
 
-[Severity: Medium]
-Is !gpiod_cansleep() enough to call gpiod_set_value() under
-raw_spinlock_t pci_lock?
+The emulated bridge is implementing the PCIe Root Port and so its config
+space should conform to the PCI Bridge. It should not trigger the Warm reset.
 
-gpiod_cansleep() only means the chip does not sleep on non-RT kernels;
-non-sleeping providers like gpio-latch or a default MMIO gpio-regmap
-still take a regular spinlock_t in .set().
+If you have a problem with particular endpoint device, which requires
+the PERST# reset, then it is either an issue with the endpoint device or
+with endpoint driver. Afaik mwlwifi driver is not part of the linux
+kernel and when I saw it in the past it was in bad shape, so I would not
+be surprise if it does not work correctly with different types of
+resets. If there is an (HW) issue with device and the Non-fundamental
+reset is not enough, then the device driver should trigger the
+fundamental reset. And not misusing the controller driver for triggering
+the fundamental reset when non-fundamental was requested.
 
-Nesting a spinlock_t under pci_lock triggers a lockdep invalid wait
-context splat under CONFIG_PROVE_RAW_LOCK_NESTING and sleeps in atomic
-context on PREEMPT_RT.
+When only only controller driver changes what the non-fundamental reset
+will do, then it means that this issue would be present with also all
+other controller drivers.
 
-[Severity: Medium]
-Does deasserting PERST# here ignore the DT reset-delay-us property?
-
-During bring-up, mvebu_pcie_powerup() sleeps for reset-delay-us after
-deasserting port->reset_gpio, which boards like armada-385-atl-x530.dts
-set to 400 ms on a non-sleeping GPIO.
-
-After Secondary Bus Reset, pci_bridge_wait_for_secondary_bus() only
-waits pci_bus_max_d3cold_delay() (100 ms by default), so config reads
-from pci_dev_wait() can hit the device before its settle window
-completes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216234135.2705=
-91-1-rosenp@gmail.com?part=3D1
+This emulated bridge should do the same thing as any other real HW
+bridge which conforms to the PCIe Root spec.
