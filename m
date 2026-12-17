@@ -1,122 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533646;
-	b=BVEz7HVUVzZU/wyRxuA5tbmVub090uUxu0IQQ0/I+JItIOGglzpjjoJOzCNXv3K/Pbkn
-	 lQ2YUwOIuI4o+qBYLkiWaN2QIRi7sFeophc6JpGJ4we7qoPk//kNarPpjnsuo8LiBE/mw
-	 lSrRm5UM8H3cZ+g5dzp7aiv1r8cWjaEJgx3NgcpxWN5SrPjmShTGc8sIq5pmyLY5pd/L0
-	 T1v41frTVTcF5xca47nSTehVZr8QU8oDgB6JLR0hk+d2gfNzkE9MdiOQujAy5pUDm8M36
-	 qr1pSZPs3yMkRHQ02tALeGeprNKSbinFnENzXj4cvUALeLbgM8HTBDnJz3827Bv/3bA==
+	t=1797533814;
+	b=jOi1wzjF22cCE2cqJge+G5f1fOsV6f2gy6q+36mSoFkWSYvu3mZdG9iULmpwyVaOuHQc
+	 2iQUp5XsIe9tK/0nhzFTF+bbl6EKNXLwrpmNoQYKk1dzor1o9+W1qJl0X5W1JyD9mmGD7
+	 d5b/jAVESmXYOQ9EcqngWV1u2tQdbv7ZP524enYK9rWyjfB6X8FJVizd7mPKW5X59I0qE
+	 Ldrc1d9+x1hADxO5VmtJLLYxmSEPyv/TBqRBBSEjcJqWoKQ/zIJHqokIJps2yG/3Jio5Y
+	 xSjmrkDxnN8VHt/vqOCrw/reOB3iNB8zF8eqXhEAQuDDoF3QsQeFG82PKoOka2/anJg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533646;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+mCMksT1HOgcQ67ivGKu83y/bQpCU8YSxAKFf9wOOrI=;
-	b=noXlZWiIXaMf6db7YfIYOMtJ2yP7dT0PFfJpgeMPLzY4yGVU/Q8KHRilq+SPa4460F3f
-	 zvNMS4FyHuPtlBxubY3Yj/PWOc8E1NldSwR6cMAanr4jnBmBmBUgbprq+qMZ2DO196Gdv
-	 zngQL55qJoSyU4Y/nSYoI2sCXQVd3R9/yGEDFr4cLdYSjFN+pdhLVIzIDBE/DAZGtpYXZ
-	 0mEymy++zDl/WArFF6lW+58vhQPL7X1gONE/G4OYZNNZsiKzmjJqu84SgXO24xugbqZlg
-	 +a+l5/rcImzr6ovzBb6gTXFXTRdotI+bN7hEWQMI9k8XsIk5OArcin+wGzbivfv6lZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533814;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q8Cc8SqobGYDE+vX3wsKG+zXHFw2CXIsJQt6KX3UDh0=;
+	b=lwXmReoAwWp6bmvKtw/xt0fgH26/1cQWRO7tFyKDbrU+St7I298cjamnbZU+DOknAhfL
+	 WmrlQ5p5kRE21LPQLgP41P3R1lKANxuSycL4OO5x+5grO+4Ynn9wHstzOtZtLDAzR8Vbm
+	 UM32V1+gR8g4lP/ezYkdWu//TSkxPLH8yrVIwPAny37XMlorIY6sAnoxSmJdPnNGAwY9Z
+	 c3dhzc+xPI8PFh1UE2gZkTU2psJNalCn9saUs6D6gngHzh1slYmGxH6MGITG5vb6p0DVt
+	 fSXfGeYh/u3awG7btb1CCqLt2u4eeDID9b6Ag6mqft0ofel96ueEkO1PIPIkQYAcGHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=R6xseebU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.14
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010014.outbound.protection.outlook.com [52.101.85.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHtQ+7VT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF95606A331;
-	Thu, 17 Dec 2026 18:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF95606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BEB606A329;
+	Thu, 17 Dec 2026 18:56:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=R6xseebU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f4l7IXPK6C2DgPJ1avqcDl04fBLBTtgm/7b18JHmIvqArnFUeKngPCEjpIdi31ILbm4RVKSnkT2z5cNR61/xdx1ZF/0KhltywCE6uLmGDgyToBf8haiOUGwSv+Kwqn6/HrxJUC8fy5ao6FCNPwtISe+ZYZXOQcZo6hi9buNPjwYCzXZrkbD3NzgWFWaY1QvUiJh1slRFeOBvydyRhPTldGARmkLVr9Uz0ZgyXQ7XVnu+x2eDV3rvAb0IGuxasbXHNfklUt5xsESnhqkDe4P3dxQjoMP2hvVVchbDcHP8iuMeCcgO+iQsiJnkyF6QK+J7o6hXTEAjfO9KzjvFZZDl8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+mCMksT1HOgcQ67ivGKu83y/bQpCU8YSxAKFf9wOOrI=;
- b=rx961NY/SxNcO8pNMK/R6OqEJxjshOxIApRP21crWNva2z0j3gsZmaaslmJxBVT4hdw38Yojk5q5dFUaMjKP84LklVRrzNN/YMvOjzS5nUP7rxphMjpK+c0GFqOjBLyre6h5m0S505HBNdsKevPzQdlr5t9GboEW9IKXrqg6+Kd5suAaytI1z0i7Tm8KWF/dDFBJDti6pe4n6AgFwsIrTTL8r4RBNpeWHXJoR13ArtFEBHnnE9xQ2IMYME41BlHCN9IqXL+lbbztlAEvmqdXurNcjiQDlmUdCKtw1EG6KoOQhkDojgJO0YxCJn1VBXnctvpSRCzg7EXjASs3af8xRw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+mCMksT1HOgcQ67ivGKu83y/bQpCU8YSxAKFf9wOOrI=;
- b=R6xseebUt2t7kqLxAS+xb8TsBVc32Lr6Pxb/MNQCvSsP6v5dkbbKwGzzUBgWbSK+MJQKPc9EmOqlH7Dj/LosP37y6I2/5R47EI8NVYu74JqctKk3HgKcx609CVacCLOf5O4xXBDmiUeNp72hB7NqWuycNKIgAe99DWZ3tO8pLVAVOusXDANTttCRXSCAdIS3trAebiidAuETH3WASHCHeoxpZtYD1xmqvPlTPht7ukdYBKMMpcurgPdASc6WkkeM4xZ1L5zuQthM7cvilcZuRcPQI7PoQd+Fq+km1TE3Dmqsu13xPI1G7VEyBLHy9hRvXf7fbdzpJbyGlG+IxyXuDQ==
-Received: from CH0PR03CA0391.namprd03.prod.outlook.com (2603:10b6:610:11b::10)
- by CH9PR12MB388294.namprd12.prod.outlook.com (2603:10b6:610:313::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 18:53:56 +0000
-Received: from CH2PEPF00016D4E.namprd02.prod.outlook.com
- (2603:10b6:610:11b:cafe::30) by CH0PR03CA0391.outlook.office365.com
- (2603:10b6:610:11b::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 18:53:55 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- CH2PEPF00016D4E.mail.protection.outlook.com (10.167.244.123) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:53:55 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 10:53:25 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 10:53:10 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v8 32/32] gpu: nova-core: mm: keep BAR1 self-test page tables alive
-Date: Fri, 18 Dec 2026 00:14:40 +0530
-Message-ID: <dfa13f7b6acc81ec2088c3beded4ee2ea9bd0536.1797530386.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797530386.git.alkumar@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHtQ+7VT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797533814;
+	b=O0RJ+Obj1H+cYAZ8thg2CJPxiJknEXjM+NxMdML9qlZFZKCnEXyHLuzYApAHBjp01f5w
+	 6ovAXB+IBEsUYBT62tlvPm1gtj+UAvK8Ya9x1zy152dM7pEfZciB4skxu1lX2hREefBPG
+	 tVzpK3HA6CHpgdN0aF4P2cfUQ4syiaeqPzTl/UnW6Xx9hmDKD8aszWmTGJZoDzGZmNrWq
+	 se16i2ry9Y6NF2GQtUsrCFMta+UuIesWWjVaJ1PcU5/5hJ9/HnD29MPTs9zfyn46MRAFq
+	 BSOKYQAc5jrgsbBNnVOlaUIdVXAzA957Pxl24A5isiN9w/WpJleDZTCL+RePMBce/Aw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797533814;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=q8Cc8SqobGYDE+vX3wsKG+zXHFw2CXIsJQt6KX3UDh0=;
+	b=Nz8SlRtKkY7qfLfvJ1jEw/ciGzigmCU/o4IoT9zaPLGuFPSPEBWUF7wm/cQqpSCY6LOG
+	 VbuqwPWHAzolobfRV21VqmXzZVrDEIbhSCC4adeRryxgSP5tSNzQsnQVCPIk2ehxm4Ysl
+	 fy0cgA5QJRkbDFQP1fL33lF75xnGk3fJ6NRxHWkyXZ37axcrwKqJBwyWvI6EHwGDQktg6
+	 5Z8aKsOo0qJOyEt9D/Q0IaUIfA9NKkIx8PEFgBYZl++2EBhhVTu1m1r3cHYrB2VRFQkql
+	 gYNkZYELqxhOD0FnXOtj8DP0FvI50Dicw3Ab9gqJsgndGKI5iiNuEPwPa0ahHlg4Ogg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 839181F000DA;
+	Thu, 17 Dec 2026 18:56:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533814;
+	bh=q8Cc8SqobGYDE+vX3wsKG+zXHFw2CXIsJQt6KX3UDh0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MHtQ+7VT3J2TKuJ460j3j9h6+8Dc+6hta68Fiuy8IWr9n4+/RG796ThZgn8CG/1gs
+	 4ujxMmiGQT6pbDk98EqnkuFxf9lU+MiwTJ/J2OOqYLsJnoHgG6igeKaODdFpDXqTcY
+	 G/VEk0Fus/HMKJDSVN1tWZy9Q2LwmKKEYi8kgW+MZ5GSIYHVF/1FFBMQw24craITA5
+	 K1iWL+VSKeU9nVFzWqU1oblHFSsfGHWhyKSez1fWLvrhdsnp9zlaaOiNn/5tAXApGt
+	 N8Mjh5N7ILVkJ4K36i8VonM6lj9GzlZB/kML6f+ZZ4M7cph2qzmL5Llqwl19DKtPKE
+	 NsDhIiLdBXr7g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 14EEE4121C;
+	Thu, 17 Dec 2026 18:56:53 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 18:56:52 +0000
+Subject: [PATCH v2] PCI: dwc: Do not treat all-ones read as enabled iATU
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -126,77 +82,207 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4E:EE_|CH9PR12MB388294:EE_
-X-MS-Office365-Filtering-Correlation-Id: 65ff14a5-9a05-446a-18a2-08df5c6f1a21
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|82310400026|23010399003|1800799024|36860700016|22082099003|18002099003|261021121427099003|10067099003|261102123227099003|261009223027099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021123027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	NzO5jXcBhQXTtxKJHK4YjrLEHYgbnV3B5Z1in9ZH7jIc1Jwz2kTtQ45WOWDOyXa6o5N+CnCuwVaG3AT8sxlrDW+gzQdd2P/3VKGuqxgzZYPvd28EAo0ESddbtri2UDn6+lvfV2qhFKq4bBcmFWU1WrihezsTHJuXZVt6KeR97F2LEOo8cXuvriOPJvBtZmzKYWHligAIhv22xl7AJ1tNqOwQLJD+GQNtE5sn2iuubaNxaDBZ7h42DJLAyZL9YCYf56xsGGfoj0BYQZDEertcs4OX6K/aDqxXHR9NSDbL7WFhO2dE5iw8FrRGD23Rz7fuaE+x4qYjvMV39v8M/zuyBay83+N0dsSpoTwD6F2hiZ+tHt37avhGE4g7uRgO3Lp7T5v8so5QgbgJZU7vT2OjFfvAzSuv1MmQ+uMvvYGAJvr7Ki5tHkEbp99yWPFhwldI074eDk5eXfInRb3rdAXk1GbWxs5QyExm8cOFPGVYjGdBDYOV2WKt1RHsyCGkiq2m2KCO8J9t+Lq0Fq650Sm2UNqcrbZArGSuw/Rh1OBxuSgZjj9XCrY8HDxT9MFcK6Gzk7bhFIRuDQ9xXslb4M8TNBoO3i75kN3efPkF8LTpa5GmVMtxx1p7AaAZD9rnkcYHG8VGjZnEZYM1JDvrcopVMoho5MWS9TlUGUwxm37yb74R69mEhQj2nVjcwwkrEBfVIgy4aP26n6tikEs+L7CmJg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(23010399003)(1800799024)(36860700016)(22082099003)(18002099003)(261021121427099003)(10067099003)(261102123227099003)(261009223027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021123027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	sNhgWVSTFBwrTbKHu/jeMEfxaKrNN+vKOvFqahussw7Axam6XzmRXb3+mSxiKe7EazfZd7lMIMTy6Caf5NzxpYQ4zWtVRLPW+ZJDFVo2zXk6JjAclVvrW+q+lc0IoAVoRlarN2RR6bI0ujjrxtYyAdhSZEgUxbI3qU10GQij47kPkpf4gLdrXjn3rpTsuhT0plsLmmEV4BCWmFrQZ3UVPC+0qf9bhD42yM1Up44X9LtLZcP+ZopmZWFFLogw+Xl0BJXRiUfv6lR0x9KjwVdMZUPzvdt0ixWH6aFfQLJe555cMEwWLJim7Et3PKC0hLAslXe72t5vXTPvs6Le18emNEmxhD6nn9Psal/E9y0kj0HnEWZt89//IoXcIK4NemGCY+FurNdXFVAzgQypMOcMUAlJk/7Y+663/en26EOfWRXILtQl7QAqGLSzzvzrU89d
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:53:55.8320
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 65ff14a5-9a05-446a-18a2-08df5c6f1a21
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF00016D4E.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR12MB388294
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-pci-dwc-iatu-all-ones-v2-1-ad1fc5db1d0d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MPQqAMAxA4atIZgM2Q0WvIg6xjRqQKq1/IN7d4
+ vgN7z2QJKokaIsHopyadA0ZVBbgZg6ToPpsoIqsIVPj5hT95VB5P5CXBdcgCRt2XNvBGxoJcrt
+ FGfX+v13/vh8DwzxCZwAAAA==
+X-Change-ID: 20261217-pci-dwc-iatu-all-ones-9aca76bd12f2
+To: mani@kernel.org, kwilczynski@kernel.org, jingoohan1@gmail.com, 
+ lpieralisi@kernel.org, bhelgaas@google.com
+Cc: linux-kernel@vger.kernel.org, robh@kernel.org, 
+ linux-pci@vger.kernel.org, rathodpriyank@google.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797533811; l=5923;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=YwRIY7+nAQl+UaI7O4lsathj5SZ7LW+sdt8ibTmRwWM=;
+ b=9yPT+WksKKXmPQLYio++W3jBbymkhzMuqBRi6oISDy8KBg4rMMEdP3gpVZO7zsOGVya3Dwm8R
+ qtj6fcjCGVGDblKYSoCfYX4G0m5VrZ+5Skkga+C3mp8yaDt257eLljz
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Zhi Wang <zhiw@nvidia.com>
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Tests 1-3 of the BAR1 self-test create a temporary Vmm on the live BAR1
-page directory. Dropping it releases its page-table pages while parent
-PDEs still point to those pages. Reusing a freed page for another leaf
-table can make disjoint BAR mappings alias: unmapping one vGPU then
-invalidates its sibling's mapping.
+dw_pcie_prog_outbound_atu(), dw_pcie_prog_inbound_atu(), and
+dw_pcie_prog_ep_inbound_atu() all poll ATU_REGION_CTRL2 and return success
+as soon as (val & ATU_ENABLE) is non-zero.
 
-Use the supplied persistent BarUser's Vmm for Tests 1-3 so the installed
-page tables remain owned until GPU teardown. Test 4 already uses the
-supplied BarUser.
+If the DBI or iATU register space is inaccessible (for example when the
+controller clock/power is gated or an aborted read returns 0xffffffff),
+U32_MAX has BIT(31) set, so (val & ATU_ENABLE) evaluates to true and
+callers proceed with accesses through an unconfigured ATU.
 
-Fixes: d669686f8170 ("gpu: nova-core: mm: Add BAR1 memory management self-tests")
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Factor out a shared dw_pcie_wait_atu_enable() helper for the outbound and
+inbound polling loops, detect an all-ones readback, and fail with -EIO
+using ratelimited error logging so callers such as
+dw_pcie_other_conf_map_bus() do not flood the log on repeated config
+cycles.
+
+Fixes: e9be4d78618a ("PCI: dwc: designware: Test PCIE_ATU_ENABLE bit specifically")
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/gpu/nova-core/mm/bar_user.rs | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes in v2:
+- Factor out a shared dw_pcie_wait_atu_enable() helper to cover
+  dw_pcie_prog_inbound_atu() and dw_pcie_prog_ep_inbound_atu() as well.
+- Use dev_err_ratelimited() for the all-ones readback error.
+- Add Fixes: tag.
+- Link to v1: https://lore.kernel.org/r/CANiBRxftkXbQUJaWbf2FA17rcFCAGX46ckiPqp_HKoNh+=wKBg@mail.gmail.com
+---
+ drivers/pci/controller/dwc/pcie-designware.c | 84 ++++++++++++----------------
+ 1 file changed, 35 insertions(+), 49 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
-index f4d857ed5832..ac849442d950 100644
---- a/drivers/gpu/nova-core/mm/bar_user.rs
-+++ b/drivers/gpu/nova-core/mm/bar_user.rs
-@@ -374,8 +374,8 @@ pub(crate) fn run_self_test(
-     let test_vram = VramAddress::from_raw(test_vram_offset);
-     let test_pfn = Pfn::from(test_vram);
+diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
+index 12f102f..5735723 100644
+--- a/drivers/pci/controller/dwc/pcie-designware.c
++++ b/drivers/pci/controller/dwc/pcie-designware.c
+@@ -15,6 +15,7 @@
+ #include <linux/dma/edma.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/ioport.h>
++#include <linux/limits.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/pcie-dwc.h>
+@@ -530,12 +531,41 @@ static inline u32 dw_pcie_enable_ecrc(u32 val)
+ 	return val | ATU_TD;
+ }
  
--    // Create a VMM of size 64K to track virtual memory mappings.
--    let mut vmm = Vmm::new(pdb_addr, chipset.mmu_version(), SZ_64K.into_safe_cast())?;
-+    // Page tables installed in the live BAR1 PDB must keep their owner until GPU teardown.
-+    let mut vmm = bar_user.vmm.lock();
++static int dw_pcie_wait_atu_enable(struct dw_pcie *pci, u32 dir, int index)
++{
++	bool is_ob = dir == ATU_REGION_DIR_OB;
++	u32 retries, val;
++
++	/*
++	 * Make sure ATU enable takes effect before any subsequent config
++	 * and I/O accesses.
++	 */
++	for (retries = 0; retries < LINK_WAIT_MAX_IATU_RETRIES; retries++) {
++		val = dw_pcie_readl_atu(pci, dir, index, ATU_REGION_CTRL2);
++		if (val == U32_MAX) {
++			dev_err_ratelimited(pci->dev,
++					    "Failed to read %s iATU control\n",
++					    is_ob ? "outbound" : "inbound");
++			return -EIO;
++		}
++		if (val & ATU_ENABLE)
++			return 0;
++
++		mdelay(LINK_WAIT_IATU);
++	}
++
++	dev_err(pci->dev, "%s iATU is not being enabled\n",
++		is_ob ? "Outbound" : "Inbound");
++
++	return -ETIMEDOUT;
++}
++
+ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
+ 			      const struct dw_pcie_ob_atu_cfg *atu)
+ {
+ 	u64 parent_bus_addr = atu->parent_bus_addr;
+-	u32 retries, val;
+ 	u64 limit_addr;
++	u32 val;
  
-     // Create a test mapping.
-     let mapped = vmm.map_pages(mm, &[test_pfn], None, true)?;
-@@ -538,7 +538,7 @@ pub(crate) fn run_self_test(
-         test3_passed = false;
-     }
+ 	if (atu->index >= pci->num_ob_windows)
+ 		return -ENOSPC;
+@@ -581,21 +611,7 @@ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
+ 		val |= ATU_DMA_BYPASS;
+ 	dw_pcie_writel_atu_ob(pci, atu->index, ATU_REGION_CTRL2, val);
  
--    // Release Tests 1-3's Vmm before Test 4 uses the GPU's BarUser on the same PDB.
-+    // Release the lock before `BarUser::map()` acquires it again.
-     drop(vmm);
+-	/*
+-	 * Make sure ATU enable takes effect before any subsequent config
+-	 * and I/O accesses.
+-	 */
+-	for (retries = 0; retries < LINK_WAIT_MAX_IATU_RETRIES; retries++) {
+-		val = dw_pcie_readl_atu_ob(pci, atu->index, ATU_REGION_CTRL2);
+-		if (val & ATU_ENABLE)
+-			return 0;
+-
+-		mdelay(LINK_WAIT_IATU);
+-	}
+-
+-	dev_err(pci->dev, "Outbound iATU is not being enabled\n");
+-
+-	return -ETIMEDOUT;
++	return dw_pcie_wait_atu_enable(pci, ATU_REGION_DIR_OB, atu->index);
+ }
  
-     // Test 4: Exercise `BarUser::map()` end-to-end.
+ static inline u32 dw_pcie_readl_atu_ib(struct dw_pcie *pci, u32 index, u32 reg)
+@@ -613,7 +629,7 @@ int dw_pcie_prog_inbound_atu(struct dw_pcie *pci, int index, int type,
+ 			     u64 parent_bus_addr, u64 pci_addr, u64 size)
+ {
+ 	u64 limit_addr = pci_addr + size - 1;
+-	u32 retries, val;
++	u32 val;
+ 
+ 	if (index >= pci->num_ib_windows)
+ 		return -ENOSPC;
+@@ -647,28 +663,12 @@ int dw_pcie_prog_inbound_atu(struct dw_pcie *pci, int index, int type,
+ 	dw_pcie_writel_atu_ib(pci, index, ATU_REGION_CTRL1, val);
+ 	dw_pcie_writel_atu_ib(pci, index, ATU_REGION_CTRL2, ATU_ENABLE);
+ 
+-	/*
+-	 * Make sure ATU enable takes effect before any subsequent config
+-	 * and I/O accesses.
+-	 */
+-	for (retries = 0; retries < LINK_WAIT_MAX_IATU_RETRIES; retries++) {
+-		val = dw_pcie_readl_atu_ib(pci, index, ATU_REGION_CTRL2);
+-		if (val & ATU_ENABLE)
+-			return 0;
+-
+-		mdelay(LINK_WAIT_IATU);
+-	}
+-
+-	dev_err(pci->dev, "Inbound iATU is not being enabled\n");
+-
+-	return -ETIMEDOUT;
++	return dw_pcie_wait_atu_enable(pci, ATU_REGION_DIR_IB, index);
+ }
+ 
+ int dw_pcie_prog_ep_inbound_atu(struct dw_pcie *pci, u8 func_no, int index,
+ 				int type, u64 parent_bus_addr, u8 bar, size_t size)
+ {
+-	u32 retries, val;
+-
+ 	if (!IS_ALIGNED(parent_bus_addr, pci->region_align) ||
+ 	    !IS_ALIGNED(parent_bus_addr, size))
+ 		return -EINVAL;
+@@ -684,21 +684,7 @@ int dw_pcie_prog_ep_inbound_atu(struct dw_pcie *pci, u8 func_no, int index,
+ 			      ATU_ENABLE | ATU_FUNC_NUM_MATCH_EN |
+ 			      ATU_BAR_MODE_ENABLE | (bar << 8));
+ 
+-	/*
+-	 * Make sure ATU enable takes effect before any subsequent config
+-	 * and I/O accesses.
+-	 */
+-	for (retries = 0; retries < LINK_WAIT_MAX_IATU_RETRIES; retries++) {
+-		val = dw_pcie_readl_atu_ib(pci, index, ATU_REGION_CTRL2);
+-		if (val & ATU_ENABLE)
+-			return 0;
+-
+-		mdelay(LINK_WAIT_IATU);
+-	}
+-
+-	dev_err(pci->dev, "Inbound iATU is not being enabled\n");
+-
+-	return -ETIMEDOUT;
++	return dw_pcie_wait_atu_enable(pci, ATU_REGION_DIR_IB, index);
+ }
+ 
+ void dw_pcie_disable_atu(struct dw_pcie *pci, u32 dir, int index)
+
+---
+base-commit: 63d15e87560da6705417879843fda784582891ab
+change-id: 20261217-pci-dwc-iatu-all-ones-9aca76bd12f2
+
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
+
+
