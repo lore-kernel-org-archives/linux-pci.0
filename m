@@ -1,59 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797465639;
-	b=clXdSX3gl/sGUpFjznLPyV5WPSXHG6Tb154V0L2PZr29l8OeBHnPA1MVSRkAGsrFfoCa
-	 +n/zjOnf79hso69ycCOvBW6cS4UCeLc1us5g5ZuwgFMCwSY7brbX/aKcCoBRLUrr7ErmU
-	 2O962/6kT2WzAn+256Hozkd0EOSsxUeY93JzSsO4h616TnPlVuqcX0FM/6wtre48LvQkT
-	 SYXgbMz4f6uF7JPEL8Fo8NWCzTc0Q9SIxCQtZpPD6JIIE+vhkQaBvS3KyKxNcf7TzGFMm
-	 4BtQFP6bnm0Fy3D4d5fr6n3BfZmYWKYqWDIWssDG1S2hlOrcspXedNV1wXp2TL401gg==
+	t=1797466681;
+	b=HXY67XfzDFhOYjs1VPKdx2mgX1/0nOzZcj4P4rg+aJ5Jfyzm0RXHuF8ibw0G6wrJSCpR
+	 Q8iyrGGjIKbHdNMQ/J9IziZIkKhwAKvwnKVrBOlDOBlOWEwPkbJEkkP1SQhGtlukA13bI
+	 xb6evU2vnSNW/QILNyyPckvGjGMYmQVSbhwavn0jPCUozcU7Otc91njzDZ161CI2c9uJG
+	 dyYYr6tkPFvAMOt2qm/OCywS8kMHxO9/3MoHHG3Zd+O2Wpl1EjoX572GHnKUsTcai+MZH
+	 laryo0qsBD7WDQpOaoyhGV3Y60PXxMrEALv4KqtNsweMOSh4P4PPBntQDB6xtD/L/WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797465639;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 User-Agent;
-	bh=joNlf8ObQvYdg8krs2LWExtp/grR7XUuIqRL/MlPB5c=;
-	b=wtSbBDcrVqRxArEy2KOR9qwcIlY0LH7fprPBp6EgDf9fw8SvJIKqfz0h6ltKDW/+mhwE
-	 FpD2RTd1yMi4G4rOFBl5/TRNlppc8apS77cb6Sa42XSoPjRDEdLvt3b7o2lRIhScKW5di
-	 yPnGWImaJ9+GNZ6/G1cZdcdVEfP2R0G+ksMje3NDE8IVly8YkPMgIBkVpT1BuPUjLWrLY
-	 bLbbKkurdUEx5H0l7+WSRaF1PO2W30RJUAom1Pf5gS5kZ0CGmddPNqW+XVL8bOm+QXMZW
-	 Q7zagiy975V3wplf3iLa4nxAm/tB/vI9+O6JZVRM8GljiQGZPojN9FdfklbOFEjuCKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466681;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=Efqhq0xrYwejoHAAeSW57bTSIGT2S3VfcCBRu5I1CKg=;
+	b=jAFJrwGqyp+gNBYOZo6Cs3hv7oS/KT8AgZ31IIuAZ7tfpjSzJCNkdhWxhsGuO7BiimRo
+	 /cIxavoa7/WLqQ9Cmaz4s+eZ5hmdwPbfmGhiWSQ3h0orRWLu+2TBQaO66trzjZtZLHXaK
+	 VkI8hCtDajdt23lQaKKq6j1Rt4RgzMihHnQQa/fAvYZjiVUk4cxsi8V5HTP6mhUm2tFCF
+	 x6Bj5fR7+deFYndES6UdXV03Tv2NvXLfLd3r2gim7RrxOvTZ7ADWrfSZ9fog7Re7qPk1F
+	 t0Pu7saHoQOM6+kYQPk6vJh8tkk4kqks3YGgJE7av/EIKpfVT+j6nHGFYm1qaiwOcMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMUnKwzT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bk9cD9rb;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C26606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 00:00:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B9E606A324
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 00:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B9E606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMUnKwzT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E3DC1F01564;
-	Thu, 17 Dec 2026 00:00:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797465638;
-	bh=joNlf8ObQvYdg8krs2LWExtp/grR7XUuIqRL/MlPB5c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZMUnKwzTybbmVi5EOtcGCkxh8jtCOUI+stFhGtV/gdZCGATCgb57oRJE+EMOHiEaw
-	 VIlfunL7nDzAgSU5UYXtsPc9EuMblsvj8ztQtdgssL/rLG7Qh9j8paWPWgT9Qd9ItA
-	 9+8GqTR2ch1tiS4liBkXT9yymwo+gYATRFyQiKM3rCrulgNhCxokw+qX097dLgdKiU
-	 W/1OV+ly3k7ABcko9HQwuiYRsYvL+xo60OYVgzQ3GbF8a8PKPU5APJ+8SMRTXPW/cL
-	 6vwkcBc8ak9ffn0dvaKjXXB8h9xk3hXv7bwZIKQxm9jWESb8xntxqiDRoornB13j88
-	 F5Ut7hE26O6FA==
-Received: by pali.im (Postfix)
-	id 19C9B82F; Thu, 17 Dec 2026 01:00:35 +0100 (CET)
-Date: Thu, 17 Dec 2026 01:00:35 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4] PCI: mvebu: Assert PERST# during Secondary Bus Reset
-Message-ID: <20261217000035.fkonayjs2xwurggq@pali>
-References: <20261216234135.270591-1-rosenp@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bk9cD9rb
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b958aea9f9so125969a91.1
+        for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 16:18:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797466681; x=1798071481; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Efqhq0xrYwejoHAAeSW57bTSIGT2S3VfcCBRu5I1CKg=;
+        b=bk9cD9rb8RdM9CigFyHnQR6p8D2zSe5BYlDcjV/CSwZ8/yrzhyteFwZ2b4YyTDDFPx
+         +zpVGAVJUJKQl5xJVg7zbiXCkWDPuzM4LWN4HdP+t6Nq0h0ctHehBDX9/kAmzsOv25hp
+         xMnETHhdMSxRtaRxim9qv6P9KfqC0iSn7nGq91mE0f5u5fa5E3LFa0pQGFCt7cwMbgXi
+         fhqjBT0IaicMNSjBBWy6hvTD8jlMkpVQbd2NKMQm2OqJbfSaK5/Zzyp6gveZZd34+BJY
+         js/Zcax/cp9Vy2TTV+a6u3JMBVUf8bhDJcP7xA5QGUEgudagTV9/HbS/8JdOM5kmfy8r
+         Q+0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797466681; x=1798071481;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Efqhq0xrYwejoHAAeSW57bTSIGT2S3VfcCBRu5I1CKg=;
+        b=ThJSZuoSWQ7oUXFNQ4blS45UVCGCoer58LazPSFBy81bkOGFhxQpGbRgrIKLtsYu1n
+         uB0PNvmNSXULyq+bJkRDoZa9NtPXXPisVjU0Uwha+t1Yl5sCCAscRIxXtrWAnlu6Yl47
+         mvA1F0Rp/NUuwEYEcKSATcI1MzlEseod98rYJhmPT+TaFYC+q1/t1FX2I6HpYspYnk+h
+         keJYaMAeV4bJV8sHPi6FhUiI1lYPUcDNBFORzbaqbnQg9ODrzgMFIloRfNQcIAJOBM1C
+         qzIhZNC5btThTdi8DCGPkHCFZyohGTDRzdXeOr0aLYpttCjWhCWxXioLFmmKn6VcFate
+         7cjw==
+X-Gm-Message-State: AB4q+uFpzX6luc5UEM699Oi0QtJOzQ19nO2H1SAXoKT/vEu9lficis3S
+	KbkTVX4bfo4IQOW1ZCacg6q+ES/RZ0kgGtHbp2OfqZW5wsTZhg6P+ebLn9i2RXFG30o2D6rhzvy
+	ENHoLMy5oBiH3ITWepgJwhkKTxuhBLqKmYQ==
+X-Received: from pjvf4.prod.google.com ([2002:a17:90a:da84:b0:3b3:e838:829d])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:5547:b0:3b4:a6ab:b846 with SMTP id 98e67ed59e1d1-3b95e36c078mr1030251a91.17.1797466680615;
+ Wed, 16 Dec 2026 16:18:00 -0800 (PST)
+Date: Thu, 17 Dec 2026 00:18:00 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,106 +74,70 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216234135.270591-1-rosenp@gmail.com>
-User-Agent: NeoMutt/20180716
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217001759.1638165-2-rathodpriyank@google.com>
+Subject: [PATCH v3] PCI/DPC: Avoid NULL pointer dereference if Root Port has
+ no subordinate bus
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, 
+	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+	"Oliver O'Halloran" <oohall@gmail.com>, Lukas Wunner <lukas@wunner.de>
+Cc: linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wednesday 16 December 2026 15:41:35 Rosen Penev wrote:
-> A Secondary Bus Reset of a Root Port makes the emulated bridge put the
-> link in hot reset (PCIE_CTRL_MASTER_HOT_RESET). Some devices don't reset
-> fully on a hot reset: the Marvell 88W8864 and 88W8964 Wi-Fi chips only
-> return to their boot ROM on PERST# or power-on, so once their firmware
-> has run, the driver can't be bound to them again until the board is
-> rebooted. A "bus" reset is the only reset method these devices have.
-> 
-> When the port has a reset GPIO, also assert PERST# for as long as
-> PCI_BRIDGE_CTL_BUS_RESET is set. pci_reset_secondary_bus() holds the
-> bit for 2 ms, more than the 100 us PERST# minimum (Tperst), and
-> pci_bridge_wait_for_secondary_bus() then waits for the device to come
-> back, as after any bus reset.
-> 
-> Config writes run under pci_lock, a raw spinlock, so do this only when
-> the reset GPIO can't sleep. Ports with a GPIO that can sleep, or with no
-> reset GPIO at all, keep the hot reset alone.
-> 
-> Tested on a Linksys WRT3200ACM (two 88W8964 radios, PERST# on MPP45 and
-> MPP46) by unbinding mwlwifi, resetting the device through sysfs (its only
-> reset method is "bus") and binding mwlwifi again: without this patch the
-> driver times out waiting for the boot ROM every time, with it the
-> firmware loads again every time on either radio.
-> 
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> ---
-> Changes in v4:
-> - Drop the core patches ("PCI: Save Root Port state before resetting it
->   with reset_root_port()" and "PCI: Export pci_reset_secondary_bus()"):
->   instead of implementing reset_root_port(), drive PERST# from the
->   emulated bridge's Secondary Bus Reset bit, since PERST# resets the
->   device below the port rather than the port itself (Bjorn).
-> - Only use reset GPIOs that can't sleep, as config writes hold pci_lock.
-> - v3: https://lore.kernel.org/linux-pci/20261210234128.373447-1-rosenp@gmail.com
-> 
->  drivers/pci/controller/pci-mvebu.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/pci-mvebu.c
-> index 4e9544d61622..b08c1aa42b12 100644
-> --- a/drivers/pci/controller/pci-mvebu.c
-> +++ b/drivers/pci/controller/pci-mvebu.c
-> @@ -775,12 +775,23 @@ mvebu_pci_bridge_emul_base_conf_write(struct pci_bridge_emul *bridge,
->  
->  	case PCI_INTERRUPT_LINE:
->  		if (mask & (PCI_BRIDGE_CTL_BUS_RESET << 16)) {
-> +			bool reset = new & (PCI_BRIDGE_CTL_BUS_RESET << 16);
->  			u32 ctrl = mvebu_readl(port, PCIE_CTRL_OFF);
-> -			if (new & (PCI_BRIDGE_CTL_BUS_RESET << 16))
-> +
-> +			if (reset)
->  				ctrl |= PCIE_CTRL_MASTER_HOT_RESET;
->  			else
->  				ctrl &= ~PCIE_CTRL_MASTER_HOT_RESET;
->  			mvebu_writel(port, ctrl, PCIE_CTRL_OFF);
-> +
-> +			/*
-> +			 * Some devices only fully reset on PERST#, so hold it
-> +			 * for as long as the Secondary Bus Reset is set. Config
-> +			 * writes run under pci_lock, so only a reset GPIO that
-> +			 * can't sleep is usable here.
-> +			 */
-> +			if (port->reset_gpio && !gpiod_cansleep(port->reset_gpio))
-> +				gpiod_set_value(port->reset_gpio, reset);
->  		}
->  		break;
->  
-> -- 
-> 2.56.1
-> 
+dpc_process_rp_pio_error() dereferences pdev->subordinate to determine
+whether the TLP log was captured in Flit mode.  A Root Port may have no
+subordinate bus, e.g. when bus number allocation failed during
+enumeration, in which case an RP PIO error dereferences a NULL pointer.
 
-NAK.
+- Skip reading and printing the RP PIO TLP log when pdev->subordinate is
+  NULL, while still logging the RP PIO ImpSpec Log and clearing
+  PCI_EXP_DPC_RP_PIO_STATUS.
 
-This is mixing two completely different type resets.
+Fixes: 7e077e6707b3 ("PCI/ERR: Handle TLP Log in Flit mode")
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Changes in v3:
+- Guard only pcie_read_tlp_log() and pcie_print_tlp_log() with
+  if (pdev->subordinate) so PCI_EXP_DPC_RP_PIO_IMPSPEC_LOG is still
+  logged when present.
+- Link to v2: https://lore.kernel.org/linux-pci/20261216182630.3258667-2-rathodpriyank@google.com/
 
-PCI_BRIDGE_CTL_BUS_RESET is triggering the Hot Reset, which is Non-Fundamental Reset.
-PERST# pin is triggering the Warm Reset, which is Fundamental Reset.
+Changes in v2:
+- Skip reading and printing the RP PIO TLP log silently when
+  pdev->subordinate is NULL instead of assuming non-Flit mode, per
+  Lukas Wunner and Ilpo Jarvinen.
+- Link to v1: https://lore.kernel.org/linux-pci/20261216040921.1060098-2-rathodpriyank@google.com/
 
-The emulated bridge is implementing the PCIe Root Port and so its config
-space should conform to the PCI Bridge. It should not trigger the Warm reset.
+ drivers/pci/pcie/dpc.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-If you have a problem with particular endpoint device, which requires
-the PERST# reset, then it is either an issue with the endpoint device or
-with endpoint driver. Afaik mwlwifi driver is not part of the linux
-kernel and when I saw it in the past it was in bad shape, so I would not
-be surprise if it does not work correctly with different types of
-resets. If there is an (HW) issue with device and the Non-fundamental
-reset is not enough, then the device driver should trigger the
-fundamental reset. And not misusing the controller driver for triggering
-the fundamental reset when non-fundamental was requested.
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index e030811a43c7..999f8f861134 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -207,12 +207,14 @@ static void dpc_process_rp_pio_error(struct pci_dev *pdev)
+ 
+ 	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG)
+ 		goto clear_status;
+-	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
+-			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
+-			  dpc_tlp_log_len(pdev),
+-			  pdev->subordinate->flit_mode,
+-			  &tlp_log);
+-	pcie_print_tlp_log(pdev, &tlp_log, KERN_ERR, dev_fmt(""));
++	if (pdev->subordinate) {
++		pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
++				  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
++				  dpc_tlp_log_len(pdev),
++				  pdev->subordinate->flit_mode,
++				  &tlp_log);
++		pcie_print_tlp_log(pdev, &tlp_log, KERN_ERR, dev_fmt(""));
++	}
+ 
+ 	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG + 1)
+ 		goto clear_status;
 
-When only only controller driver changes what the non-fundamental reset
-will do, then it means that this issue would be present with also all
-other controller drivers.
-
-This emulated bridge should do the same thing as any other real HW
-bridge which conforms to the PCIe Root spec.
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
