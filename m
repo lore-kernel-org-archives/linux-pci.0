@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520166;
-	b=exne4zM86sqXQ7a2Qe8cjUcwIQjheML6DHcoiCzC8bNJb9Q2WYbKjU0671HyjZ/P2nT7
-	 iihBscM9U1SsV4JfHH/ZN9S2aoMX8duwLecG4Td4aTcdEAzyxqNnhdPhHJedhtIqV5sBb
-	 +KB0juP8HRpTEk0gnwC6EgKcxlmvjWzjFBOjiEFf06Rw7Th7PEFA/PzeQ2oqt6KudRlq0
-	 pXTjy8nxYxVrBf0HRvPKzIkivA1cxvCrkCWzZK/VpVcgltrXQrG17R9STsP2CbyCVgvvI
-	 lLQ3LIu4ApAyYRVkXfZo+Gy3blrYYywTNcD5FJf9fLdYxjY4ysNXrvWfjg707yUYzWA==
+	t=1797520181;
+	b=H67lBuQ+wyEjzfILEQbpp2vVaCtKcq7fIPxaKwn4cVK2oXawnTanmNAu+xmL4O6Rwz6t
+	 oPQFXcbRCDWv1UhFC5QZtcxeif9dPs2G9h7/ZSY5hGCyGGbo+5+avnG5G8apivXjgRGw3
+	 2m4v4dARwy4cOxajVMF3YQlsKHrMiwf2Eoskzox/31qS2rR+4x5ssnry2AfoHKEUFNC/p
+	 4nzpgCo3ceMWLiS4Kq6Ra37zxr2dVLtpADfJvsybFq0FODfu1ppn2hJPIIJLjMXxM1UkR
+	 hnFE9AmHJy2hxXlI7NbdPvbMyNfZbVjTl303f8VbOVK55DWwbeNFHgU3AcUigaBxZOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520181;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=PiFZXfPZkRu0+gYNXq3TvvalsKYHsynLO2U8UNIDMc0=;
-	b=qzw0pBvZ5/BCu/tgF8Ir2YbgbnWpd8IV/fzKVfoTGdZ3e7rOXdHvPTwIlZzK6GA1AytY
-	 RjTCDy9MZZZ7FK0BNibAQqPllBpSe95gjG46F9AX6J0aGP1Yy0Ge/Q09zjveutEmlgX5u
-	 u7GL0iV0EULiY2zR8+dLmkaJqObINlRdCwg7fU1Sefq3jmPuhlqL9QrjNNgFNuk+MJ83H
-	 4xWTK/K0nmgX53oW85G8T4BZF4GrCcf4RMtn3hncaqIGcYn3+/SZhK0h50/VX8I/Jo8ko
-	 CejHknY3xPeDmpHzG1wNlFaT6s3ww4QRfmEbZbEEPpJD66UEJAelJD+/87F57x7RcTQ==
+	bh=ocQfJJeW/im+MMS12RE0kS0XOid5h3N9o1gEF9dTd78=;
+	b=aBSywcWsw3n60P1n1IHdvGkMF2430zdgozQf+Fx/qGapk76dWlCF8hjwr1taga/E1GLs
+	 I7moFmjzNKjPetli9PznrJYoD2HLIB6RMGN6NvzcfvvSR01Bi71JlfHa9udB6ng2t4qcL
+	 kMWYkKcRBm9g0GzkhVuPdw/GXNwHavelqa6u0S120vM2Jwqsth/2c5FxDVR+B7R6d18XB
+	 z6N9SjMyKgjzTc78FwvlLViYcHAuzni4t8Dne3H8vUYnvSvkYmnQvCiL6SNN0dYe2kMw3
+	 F286s68PaM6i5KyaZ1nl6xxaEa9KKHqmKFLS6kNFEDmpSqgCthG1U1NlNZJwY95rrOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Boys/NMo";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V1R/h66y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE1F606A33A;
-	Thu, 17 Dec 2026 15:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B077E606A31D;
+	Thu, 17 Dec 2026 15:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Boys/NMo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE32D1F01825;
-	Thu, 17 Dec 2026 15:09:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1R/h66y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239181F000C3;
+	Thu, 17 Dec 2026 15:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520165;
-	bh=PiFZXfPZkRu0+gYNXq3TvvalsKYHsynLO2U8UNIDMc0=;
+	s=k20260515; t=1797520181;
+	bh=ocQfJJeW/im+MMS12RE0kS0XOid5h3N9o1gEF9dTd78=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Boys/NMo2QhntIYPFha0Ngxby52Cb0wjVyYKGbGD0r+gRDpEHd39bBoGz5Jy8QylK
-	 YslsgAiiMDoMVBmjYLBqOrRmMtpR0KpTjOpFmQrAkI6rCjD8t2utn0tGnSTxwiiq7c
-	 dEy6niNq+f655x3CJgDpuBawqixHSBI0BAIzTek4LqrRO2S//McP6EYZWEO6B7iVMV
-	 /hVK59RqYp73A7boA/aBXnDsEM5laRQy3pj9lKv3gl7GsnrKxEWLP8LRWvt7z2m2vS
-	 FwsZjVX+VdLrFSK3tUhep+rW5WkWeIL9qeDsFwKvO3ew1sRHPVNZak+r16XN968i+3
-	 LZx8LpxbwmcHQ==
+	b=V1R/h66yNktKtQKGeOZhI+fvimqYwYfcHw5NfM8kL4hM3mOVhvtYPUHp1OPYpGgbn
+	 7mY2ZjDCvvX7YC/l807mNhr71qTQ1WW7PycC7xLnUH796+oJNjVKqNdgssQ6oIu/qM
+	 lqzKQh7NhVQJtWrq46tSeMErGMoC4YbSjBbDEbxWb0LcuJX/5AqjJdEQn+0eOcUSx3
+	 yy+QjVio3bhJSD6ZTkw+HzLau7Efl2PBVItSzmSFbYtVF9FySl4vUS74riQx3DbYnT
+	 ssFjeRTm7C71kuggBSF9wujmqRcJyDf18rstNNlKtJji52M8lMnx656YaGAcVyoDKv
+	 XVhJtydD/0uNw==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: bhelgaas@google.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
- minghuan.Lian@nxp.com, mingkai.hu@nxp.com, roy.zang@nxp.com, 
- Hans Zhang <18255117159@163.com>
-Cc: robh@kernel.org, linux-pci@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
- Liwen Gan <1006811761@qq.com>
-In-Reply-To: <20261212104130.2574701-1-18255117159@163.com>
-References: <20261212104130.2574701-1-18255117159@163.com>
-Subject: Re: [PATCH] PCI: layerscape-ep: Use threaded IRQ for PME event
- handler
-Message-Id: <179752016131.120983.5651652539958536032.b4-ty@b4>
-Date: Thu, 17 Dec 2026 20:39:21 +0530
+To: Aksh Garg <a-garg7@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Chen Wang <unicorn_wang@outlook.com>, Han Gao <gaohan@iscas.ac.cn>
+Cc: Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Han Gao <rabenda.cn@gmail.com>, linux-pci@vger.kernel.org, 
+ sophgo@lists.linux.dev, stable@vger.kernel.org, 
+ Jingkun Zheng <zhengjingkun@iscas.ac.cn>
+In-Reply-To: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
+References: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
+Subject: Re: [PATCH 0/2] PCI: sg2042: Disable the Completion Timeout on
+ Sophgo SG2042 Root Ports
+Message-Id: <179752017671.121028.17391167131353694696.b4-ty@b4>
+Date: Thu, 17 Dec 2026 20:39:36 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -67,21 +69,22 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Sat, 12 Dec 2026 18:41:30 +0800, Hans Zhang wrote:
-> ls_pcie_ep_event_handler() is registered with devm_request_irq() as a
-> hard IRQ handler and calls dw_pcie_ep_linkup()/dw_pcie_ep_linkdown() on
-> Link Up/Down events. Those call pci_epc_linkup()/pci_epc_linkdown(), which
-> take the epc->list_lock mutex, so they must not run in atomic context.
+On Mon, 14 Dec 2026 04:06:18 +0800, Han Gao wrote:
+> On Milk-V Pioneer v1.3 with an AMD Radeon RX 6400, the SG2042 Root Port
+> records Completion Timeout and Unexpected Completion errors during every
+> amdgpu PSP memory training, and some boots hang. Patch 2 has the details.
 > 
-> Register the handler with devm_request_threaded_irq() so it runs in
-> process context.
+> Patch 1 adds a Cadence host flag to disable the Completion Timeout on
+> the Root Port. Patch 2 sets it for SG2042.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: layerscape-ep: Use threaded IRQ for PME event handler
-      commit: 34bb50ce3411bafda7cd9011ec7867cde91aaeda
+[1/2] PCI: cadence: Add flag to disable the Completion Timeout on Root Ports
+      commit: b3560fd5b1c910f1551cba40b62a3b21b597abfb
+[2/2] PCI: sg2042: Disable the Completion Timeout on Sophgo SG2042 Root Ports
+      commit: 7d04a177981725f0d49023c939a0cf3806596a43
 
 Best regards,
 -- 
