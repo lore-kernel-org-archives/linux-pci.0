@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507011;
-	b=lkkeUAUCy/A7mO3y3Te0GunJo/TzJyeZm2Lu1jql3mhvOV0JVs6pstKXP+fvLnqbDseB
-	 4GTIv16IGaldYI7ahz2Nn8YbBe7+IblKcHZ2yOKTOoiUX2ND+flNasrj4lhcuOvD1ZwaS
-	 u9j1HcPBkNl2Zof2lybJuowHVp1Qsw4FT4TPB3JDajLA8vRdCcHSYn2nbbBxKwAWTOw29
-	 P+NMew1Oe0k8rhyc+f/oflEt1XRdmDk2Hz1oP7F/6q9/R7MeabMGf7NjCzTXynRI5LiT+
-	 ofE1wtOL4XPN1e97s1QoxFtDQ68imnq/RCcziSGNcUdlUiqNdd42gAEBoC71W7kBlaQ==
+	t=1797507265;
+	b=EjsAXsc8txlXnHhzKFbY+taARLq1ejs6lAImGeUxFHzdILH1RSue0F+//NwJfcW/ggKn
+	 kBP+DRaTef3VMJ5nPt03mItjrgr/lbJN5DB67Wy/6q6EOuQcGLe64MH3+EKQI3/c1j0iS
+	 veG4vuTkX53vSmz8KjpF82UNgH9kUB9f3TNu4SRggbFnfMNtwRNQeVnzGLINOk39dy211
+	 y9SOYAbO0PdF4hH6SL3Kf5uWlgUyeRzQ+CMzLV8IVOOB6Pga1j5yV/2hdtZX8wwtsoEhl
+	 MKmMu552kKVylLgmkZwI+UZc6T8wsnfQIpNgNjlecxW5x9PDA4QXHc/kNrUh9oKkMdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507011;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=zLz8dKpmYOrv429lokxYiGEvdr4ejXMTa21lfjZ/kGA=;
-	b=iRJs2cOibtWOu+atGTp5UUGlz27mBAQfnbhub54z9dgefIRmAnCkrgPqaqc8Ks/j3BfN
-	 TkYm3pfSkGmN8XavCvl0CU5zRIhO5860bG8da1elznfnsjvVWWR5mS/l38XTf0LgUuEa7
-	 +XbHSa92wRn66l2FV6886e6HkDLUuLcFjtptUIK3dnowVF/6pGomeuRUoDiISUDf/KKnb
-	 y1SJjZyXriN4pHxTJQirukw9t+gc4s+W9k1GfdlbFf7jpghBcowsftb6KgYNQMr2/Nbla
-	 61zz+eJMIucJotDT0j9ZlA7zWad0WzFBDERdTXqYJkxWs+kWj13uiFo7L+VgkmGpdrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507265;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=3eZTRlPvF1lY16hFDWgU6JxrWwYhubBRDSK+Hnf49VY=;
+	b=rKVRfsWhs7Nten7pS1yNlZ9KoC/bwewS3LYzDZOMN3oo1hEHi8AHue5L1sPvmQk/7L8F
+	 w+60h6PYq7TvcDIrw/32D4wGQ2TcFJISb5PDeD/rCJnsYiCNa1jDGOpq1xO7vawFGQOEM
+	 fbBXopMssqJG9+DCnio0V8DN2oP0CYKUNtRgI3XHQj+TzwNt1lPHgMHKRLqlU1ra0Isak
+	 icyA6B3CPebWf3hnEZiNZkAYrkExw68qGUvMfJI702/i/cUSJqqsr4jzhSw0giQxMZp0t
+	 Ef4toOU7PnBR3tRsCgiAQooIGkGw267Vm/OhrCTb+6BDifPXj16S54LFpIKtgBYkfpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k6tkItqy;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=AeP6pwqJ;
+	arc=none smtp.remote-ip=160.236.52.41
+Received: from mail-m1602365241.xmail.ntesmail.com (mail-m1602365241.xmail.ntesmail.com [160.236.52.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26802606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 11:30:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26802606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926FD606A329
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 11:34:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 926FD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k6tkItqy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797507011; x=1829043011;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zLz8dKpmYOrv429lokxYiGEvdr4ejXMTa21lfjZ/kGA=;
-  b=k6tkItqy2LcvaFFuDwB6v8QgUWb+mp2wk6ZSeeYk2yWWbsTgqQNiGuzH
-   RNq8vYJ9GQUOKhoanL8zYBp/fcK1RVFLfU7s/gR/bYGXC0fftJM9gnyul
-   Unyb5p3acOmxEgm+U0hpeg0NWxeRTXxLeRuuUo4DoX2+WZdMFEqBYsszF
-   hyREtHscPBn1XyQV00Ac83jEUS+phi7GBlDqoDkaEu5cNXDQ7ri2nWuiC
-   Xa0xqogP+8WMrZ2ocxMMsuuuEgXTr1J26bMd/BBh8BgvNImQ9vry9N5wa
-   ziKaBl/bMmxKoX2Fxigx4cYTiFfKkKBCnfg4h8mwUm8V0hofRu6PwQhod
-   w==;
-X-CSE-ConnectionGUID: a2Bp0DL/SZuMAouSfZ7z4w==
-X-CSE-MsgGUID: qi/qz81WQ+OadwXa57Enlw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6634905"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6634905"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 03:30:10 -0800
-X-CSE-ConnectionGUID: tVQCtI+RThu+3bYIQ6QM6g==
-X-CSE-MsgGUID: v7DvT0syRHSw/jhqzaO59w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17396041"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa004.jf.intel.com with ESMTP; 17 Dec 2026 03:30:10 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 96AD199; Thu, 17 Dec 2026 12:30:08 +0100 (CET)
-Date: Thu, 17 Dec 2026 12:30:08 +0100
-From: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>
-To: Bob DeLima <bob.delima@live.com>
-Cc: "helgaas@kernel.org" <helgaas@kernel.org>,
-	"rodrigo.vivi@intel.com" <rodrigo.vivi@intel.com>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>
-Subject: Re: PCI/ASPM: Intel DG2 audio function (8086:4f92) keeps L1 off on
- an Arc A380's upstream link
-Message-ID: <20261217113008.GO210128@black.igk.intel.com>
-References: <QR3PR80MB997958F90BD24347D61D719B99EA5D2@QR3PR80MB997958.lamprd80.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=AeP6pwqJ
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 714dca687;
+	Thu, 17 Dec 2026 19:34:10 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-pci@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Niklas Cassel <cassel@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Ja Mozart <zhangtao.ma@rock-chips.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH v2] PCI: dw-rockchip: Configure RC port BDF from root bus number
+Date: Thu, 17 Dec 2026 19:34:02 +0800
+Message-Id: <20261217113402.2759678-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -82,52 +58,97 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <QR3PR80MB997958F90BD24347D61D719B99EA5D2@QR3PR80MB997958.lamprd80.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa283c7fa8803a4kunm7efdcff8bafdc
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTBgaVk5KGEtPTh9IGkwYGlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=AeP6pwqJTzl+//ekWhHpUhxy4o6EdhovGQdXzMg7Dyn2dQAXSGXEI9+5Tn6oO5YA0beIjtMAhFtS8yDB+dshMotvJS0qyPjYK82JtZJlzZ3mjvnGS5VJcqpf/vJSXdFjGE/KX08SvchxOR2iNqjQR12NMiBNwWrlfU3GzKw0/UU=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=3eZTRlPvF1lY16hFDWgU6JxrWwYhubBRDSK+Hnf49VY=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi,
+According to the Synopsys DWC PCIe databook, section 3.1.1 "Bus and
+Device Number":
 
-On Thu, Dec 17, 2026 at 04:05:36AM +0000, Bob DeLima wrote:
-> Hi,
-> 
-> The "Make Intel DG2 L1 acceptable latency unlimited" quirk covers the
-> graphics function of my Arc A380 (8086:56a5) but not its HDMI audio
-> function (8086:4f92) behind the same on-card switch. On my system that
-> appears to keep ASPM L1 disabled on the link between the CPU root port
-> and the card, and the card idles at about 18 W instead of about 0.6 W.
-> 
-> System: Debian 13, kernel 7.3.4+deb13-amd64, Core i7-9700 on an ASUS ROG
-> Maximus XI Hero, Arc A380, CONFIG_PCIEASPM_DEFAULT=y, pcie_aspm policy
-> set to powersave at runtime.
-> 
-> Topology (L1 exit latency from LnkCap):
-> 00:01.0 Root Port [8086:1901]          L1 <8us   ASPM Disabled
->  01:00.0 Switch Upstream [8086:4fa1]   L1 <64us  ASPM Disabled
->   02:01.0 Switch Downstream [8086:4fa4] -> 03:00.0 DG2 [Arc A380] [8086:56a5]   L1 Enabled
->   02:04.0 Switch Downstream [8086:4fa4] -> 04:00.0 DG2 Audio [8086:4f92]        L1 Enabled
-> 
-> Boot log has the quirk firing for the GPU function only:
->   pci 0000:03:00.0: ASPM: overriding L1 acceptable latency from 0x0 to 0x7
-> 04:00.0 reports DevCap "Latency L0s <4us, L1 <64us". As I read
-> pcie_aspm_check_latency(), the root-port link then needs
-> 64us (01:00.0 exit latency) + 1us (switch hop) > 64us, so L1 is cleared
-> on that link. This is an inference from reading the code; I have not
-> traced it on a debug kernel.
-> 
-> Workaround: setting Link Control ASPM L1 by hand with setpci on 00:01.0
-> and 01:00.0 drops idle power from 18.05 W to 0.57 W (card power sensor,
-> read via qmassa). Under a video encode (video engine ~75% busy) power is
-> about 27 W and returns to about 0.6 W within ~10 s after the job ends.
-> No AER or driver messages, and the AER status on 01:00.0 stayed clear.
-> 
-> Not tested: whether the audio function actually tolerates the longer wake
-> latency (no display is attached, so HDMI audio is unused here).
-> 
-> Would you accept adding the DG2 audio device IDs (4f92 is the one I can
-> see; I have not checked the others) to the same quirk, or is there a
-> better way to handle this? Happy to test patches. I can send full
-> lspci -vvv output if useful.
+  For Downstream Ports, you must configure the bus and device number
+  using the app_bus_num and app_dev_num input signals to set the bus
+  and device number respectively, in the Requester ID.  The
+  PL_APP_BUS_DEV_NUM_STATUS register reflects the value of the bus and
+  device number configured by your application.
 
-I would expect it tolerates that just fine but let's see if the graphics
-folks have any comments.
+The RC port's Requester ID comes from PCIE_CLIENT_PORT_BDF (app_bus_dev
+and app_dev_num), which resets to bus 0 and device 0.  If the root bus
+is assigned a non-zero bus number, the port's Requester ID no longer
+matches the BDF of the root bus.
+
+Program PCIE_CLIENT_PORT_BDF with the root bus number taken from the
+DT bus-range resource before starting the link; the device number
+stays at its reset value 0.  The register's upper 16 bits are per-bit
+write enables, handled by FIELD_PREP_WM16().
+
+Fixes: 0e898eb8df4e ("PCI: rockchip-dwc: Add Rockchip RK356X host controller driver")
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+---
+
+Changes in v2:
+- Only pass bus number as we hardcode the dev number.
+- Add fixes tag (Sashiko)
+
+ drivers/pci/controller/dwc/pcie-dw-rockchip.c | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+index a5364c51a526..06530824945c 100644
+--- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
++++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+@@ -81,6 +81,10 @@
+ #define PCIE_CLIENT_MSG_GEN		0x34
+ #define  PME_TURN_OFF			FIELD_PREP_WM16(BIT(4), 1)
+ 
++/* Port Requester ID (BDF) Register */
++#define PCIE_CLIENT_PORT_BDF		0x280
++#define  PCIE_CLIENT_BDF_BUS_MASK	GENMASK(15, 8)
++
+ /* RASDES TBA information */
+ #define PCIE_CLIENT_CDM_RASDES_TBA_INFO_CMN	0x154
+ #define  PCIE_CLIENT_CDM_RASDES_TBA_L1_1	BIT(4)
+@@ -149,6 +153,13 @@ static void rockchip_pcie_writel_apb(struct rockchip_pcie *rockchip, u32 val,
+ 	writel_relaxed(val, rockchip->apb_base + reg);
+ }
+ 
++static void rockchip_pcie_set_port_bdf(struct rockchip_pcie *rockchip, u8 bus)
++{
++	rockchip_pcie_writel_apb(rockchip,
++				 FIELD_PREP_WM16(PCIE_CLIENT_BDF_BUS_MASK, bus),
++				 PCIE_CLIENT_PORT_BDF);
++}
++
+ static void rockchip_pcie_intx_handler(struct irq_desc *desc)
+ {
+ 	struct irq_chip *chip = irq_desc_get_chip(desc);
+@@ -445,9 +456,19 @@ static void rockchip_pcie_stop_link(struct dw_pcie *pci)
+ static int rockchip_pcie_host_init(struct dw_pcie_rp *pp)
+ {
+ 	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
++	struct rockchip_pcie *rockchip = to_rockchip_pcie(pci);
++	struct resource_entry *bus;
++	u8 bus_num = 0;
+ 
+ 	pci->dbi_base2 = pci->dbi_base + PCIE_TYPE0_HDR_DBI2_OFFSET;
+ 
++	/* Configure the RC port Requester ID from the root bus number */
++	bus = resource_list_first_type(&pp->bridge->windows, IORESOURCE_BUS);
++	if (bus)
++		bus_num = (u8)bus->res->start;
++
++	rockchip_pcie_set_port_bdf(rockchip, bus_num);
++
+ 	rockchip_pcie_configure_l1ss(pci);
+ 	rockchip_pcie_enable_l0s(pci);
+ 	pp->bridge->reset_root_port = rockchip_pcie_rc_reset_root_port;
+-- 
+2.25.1
+
