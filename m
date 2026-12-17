@@ -1,44 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797473363;
-	b=oeVQpE6I3r+zE7482J4XaTcYld7kSN/tYmTEygvrxBS2wPc+W5fkGniOa8mwUfKT88PA
-	 5Fbhiy/A39PFVPvoUEN4j4d5vrFw670Sn1n7EVt26SyY8inET4m2bkjlzpOd4TKObJg0+
-	 Y2SvlomFxW16p9AB8NfW97uHAiGpmJM6BbNxpTME+2Y+8BxZJsLs21uvnjXhjZdAU8XOm
-	 8zbvdzUj5bsxt+bGrbgvBI+/u4eooc+YY+WQQlL4S/iv/pmPuOPCcY06bHQib8hUHcnoQ
-	 ahNIreilvYG+iABX5ZPx8F6wBNhQ9e7rDHzC8vG5Up0bwN7ZCpeeCpNJnYMREULE/ow==
+	t=1797473732;
+	b=y58sWNATNKifZljtgrK0AEG4cVEJ9B0kPSQX6S4vaGYyQIGcZPLV5vX025ZGC3J1b2uC
+	 e92gHKkIzvXXA20zipfPvnaaTLNdHjYcPX4HDBuBfMc4sfmD/zZrn6xd/ZzdTItSAIZVA
+	 J1uvQ5x+vsTQ78QRQajG1G3VFxaeYQA1zXPy9uypAFB6ORw4k+2xFyLphdReWeAfhsnah
+	 t87U0PY2XaBRrEERl0Q+y/73iBXafpdIneF/YjAuTkp91WCsJ2K6t6TfFL4/e9HmIfJEB
+	 tunaKJ9XQciKamaYQBL6s84KQDtNTCez+igpTJxbLBossjSQQiCWXepJQfNwroV+r2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797473363;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=NSQkhB48PGtpGPLSDrdE6PkY9Gos+jMezcJ2kiYFm6A=;
-	b=yN1yLHbcbXSuLpYgz0irTH7yVVNdWm1YN5+QHIqTH2yR47SxRKJ9UF5HnmMAT39MGMc6
-	 ULyZ+pglgBt9+qWyC+Vb0nZ53Z5HEG+FLkHI6Et/lg/SGUCfzjQlcJaCKJCUs2s/7YODx
-	 mFFuUNGz94xUcgP7VBU3M3nDTr3nW2h+x7Q4b+bk8ay/wSpKshgocRnp84vQFmX258JU3
-	 9haZIKPCP4qg6NFX8xzEKn3QEONGvunhfgTb+MJ6gNEG9Y7OZHMcr5DzoOAqaYqVSXEk2
-	 hBCYDYYVLuv8mbZ/3GzqUL3SfdXC+ueXoehMEPH7F27uvsjm2bTyCh66QylwGgGnDKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797473732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Ewb9MB6NiUt1G5JIupfpA6yFoUSp6ReL7Gt7igFX8G4=;
+	b=Cd8sB4E1Q5OrsPxrWQaRPPbXGmZYuR3Px2N75kAQiaKiV/yhrLgyTG6QVzpnkHZIt19T
+	 MVTbEbiaTLFf/y+OIfvFCubVIHFCI24kTpzdxChU67voowx5X2e33l1OHGqRccGhs1Hxy
+	 OmVfWQcjqjCcuS+CZ18TtRaBolybQtSWmYZ0xgEofbXmjQtbdPZtCTW6FAtzVjEYYe77J
+	 zb84IL9XmHG8eqtqnOapVe+UjPUrGrILRoeb7mHdABgUpCpDjp5/IahVbXgWbQx01dZMc
+	 97VLJ81CHjaeRFcWbxokO2wALJL2i6PZXDxEWXFklad7J3XeVJILChD2idWgGmuUKIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw;
-	arc=none smtp.remote-ip=210.79.60.121
-Received: from mail-m60121.netease.com (mail-m60121.netease.com [210.79.60.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="oYC9B8c/";
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17731606A31D;
-	Thu, 17 Dec 2026 02:09:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17731606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86930606A31D
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 02:15:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86930606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=RihKh2Fw
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 713962ff6;
-	Thu, 17 Dec 2026 10:09:10 +0800 (GMT+08:00)
-Message-ID: <a1886f88-1cba-48c2-923e-8576f7f9df6e@rock-chips.com>
-Date: Thu, 17 Dec 2026 10:09:09 +0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oYC9B8c/
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0a5868265so2451795ad.1
+        for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 18:15:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797473731; x=1798078531; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ewb9MB6NiUt1G5JIupfpA6yFoUSp6ReL7Gt7igFX8G4=;
+        b=oYC9B8c/g2lkIerNjCoRI9o+19w+eVD7AYzQO+kd0QIJKCsv5N3Kf4khPwbEU3pzVK
+         sJ5HG385vA5+8DaLcJvXi7tQvYgXeXIBKRx/Tl9l+3hi7VN2N9iGAHDEy+L3wzw7qa/Z
+         REOGHaGChR/44zHauD8UDJD8cORFDncmyRRT3LrldRjmK6hQc25tjaMG8YdksctnS9sn
+         y8NlWdm6/yfShqom/Iz4Db3L30msIQ1P9chubW1ylVWxscDugPG8RitYKupp99l2XCsi
+         XRYHc4MOblZPw1rSLk0Q/zif1Y74SufpvXEdY98U5L6yoNQCWw6pUatYZhMCH1wOvNga
+         2PYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797473731; x=1798078531;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ewb9MB6NiUt1G5JIupfpA6yFoUSp6ReL7Gt7igFX8G4=;
+        b=GRRHXLpfjVtjtIWMKy6Vv8uZVsRageitFYk/NmEG5FW9Eoy3tUfBmp+2sJ1MRKCRDE
+         zKY9zDkJ+ZHZdM+KLFroscQhnubP0xkkYG9AD3VN1bQMr0kaXuG5y+5ofjZvVhsBPwNC
+         EU0DTHdFHynT4QrQpmg6CPDtNkVYNvegIXnxDHQex7oEu3VbSnaMnHYqnMWthgQnjJc5
+         Egg11AueV2S8RPmqZt/M9TAEcegF5xTGag5/m5kBOPyf6ts6OkxeqecXnGTeeraj3Izk
+         oX/P00D4t2jkOo7zG1dePIyvXbyhTrLJ/e3049sPrCZ4n2f5urtOjI2YC3bJr2RVrNih
+         uh0w==
+X-Forwarded-Encrypted: i=1; AL+hErGLueocmw7wV4OaeCcm8lhhSXYcipxvd+eWPlJsuM+jY3wsOl1C5NCErisNOHPvoj948wOWK5KUrKw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVKtieu7d2APoMKFYAf/q4uT88s41Ymn45vTUCgBQ/00Zt2/N1
+	lEHDbSNwLnuUEXbWO/MCbr3NChpo2zByi7ZhSD5ad9dV+f6MKZeZoDyZZAlc46q3+LbWT2Bzb+9
+	+q8ihqA9xD3Im8Q6scrSdVZr6u4TkoSHlUg==
+X-Received: from ploq3.prod.google.com ([2002:a17:903:1aa3:b0:2f4:9e50:37f4])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:d551:b0:2e9:7dda:bfc7 with SMTP id d9443c01a7336-2f548cad6abmr2983975ad.66.1797473730734;
+ Wed, 16 Dec 2026 18:15:30 -0800 (PST)
+Date: Thu, 17 Dec 2026 02:15:30 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -47,82 +75,91 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, Bjorn Helgaas <bhelgaas@google.com>,
- Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org,
- imx@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
- linux-rockchip@lists.infradead.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] PCI: dwc: Check the pme_turn_off callback return value
-To: Bjorn Helgaas <helgaas@kernel.org>
-References: <20261216220523.GA2712664@bhelgaas>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261216220523.GA2712664@bhelgaas>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa281c2b19a03a4kunm9f13638d5c9d6
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQk1IVhhCHk5NGUJKT0JKGlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=RihKh2FwJ3Dwkjg73nfDoaD1/SU3SXzUbMx/UYVSjWyoTT/GBvLkRdfh+2l17+SMs2xfCI+2tmjWAWXdmw9i1VuidzjP5XDOE4JkdrcGtv5zoF5K882mg0mtmuL9M3TnHXGifwgcgWHGqeYkWrlb7jvSx6YgNz53xKJtkzDxDAI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=NSQkhB48PGtpGPLSDrdE6PkY9Gos+jMezcJ2kiYFm6A=;
-	h=date:mime-version:subject:message-id:from;
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217021529.2588799-2-rathodpriyank@google.com>
+Subject: [PATCH] PCI/DPC: Don't inherit firmware ERR_COR signaling settings
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Mahesh J Salgaonkar <mahesh@linux.ibm.com>, "Oliver O'Halloran" <oohall@gmail.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Bjorn
+dpc_enable() preserves all DPC Control bits other than DPC Trigger
+Enable and DPC Interrupt Enable, so ERR_COR signaling configured by
+firmware stays in effect after the OS takes control of DPC:
 
-在 2026/12/17 星期四 6:05, Bjorn Helgaas 写道:
-> On Wed, Nov 11, 2026 at 12:18:21PM +0800, Shawn Lin wrote:
->> dw_pcie_suspend_noirq() invokes the optional host ->pme_turn_off()
->> callback but ignores its result, so a platform that fails to send
->> PME_Turn_Off still has the link brought down as if the handshake had
->> completed.
->>
->> Turn the callback into an int returning function and propagate its
->> error from dw_pcie_suspend_noirq(), matching how the generic
->> dw_pcie_pme_turn_off() path is already handled.
->> ...
-> 
-> I think these can be simplified slightly:
-> 
+- If DPC ERR_COR Enable is Set, and either Correctable Error Reporting
+  Enable in Device Control or DPC SIG_SFW Enable is Set, the port sends
+  an ERR_COR Message each time DPC is triggered (PCIe r7.0 sec
+  6.2.11.2).  DPC SIG_SFW Enable alone sends nothing; it is an
+  alternative to Correctable Error Reporting Enable for gating DPC and
+  DL_Active ERR_COR signaling (sec 7.9.14.3, Table 7-281).
+- If DL_Active ERR_COR Enable is Set, and either Correctable Error
+  Reporting Enable or DPC SIG_SFW Enable is Set, the port sends an
+  ERR_COR Message each time the Link transitions to DL_Active (sec
+  6.2.11.5).
 
-Sure, will improve it later on top based on your suggestion.
+The kernel uses DPC interrupts (and Data Link Layer State Changed
+interrupts) and doesn't use these Messages.  DPC and DL_Active ERR_COR
+signaling do not Set Correctable Error Detected, so AER logs them
+without any associated error status.  The spec recommends that operating
+systems use interrupts and describes ERR_COR signaling as primarily
+intended for firmware.
 
-Thanks.
+Define the three DPC Control register bits used for ERR_COR signaling
+(PCI_EXP_DPC_CTL_ERR_COR, PCI_EXP_DPC_CTL_DL_ACTIVE, and
+PCI_EXP_DPC_CTL_SIG_SFW; PCIe r7.0 sec 7.9.14.3, Table 7-281) and clear
+them in dpc_enable().  Clearing these bits is safe even when the
+corresponding optional capabilities are not implemented, as their
+default value is 0b.  This is a policy change: DPC Completion Control
+and Poisoned TLP Egress Blocking Enable are left unchanged, and firmware
+that handles DPC itself via EDR is unaffected because dpc_enable() is
+only used when the OS controls DPC natively.
 
->> +static int ls_pcie_send_turnoff_msg(struct dw_pcie_rp *pp)
->> ...
->> -	if (ret)
->> +	if (ret) {
->>   		dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
->> +		return ret;
->> +	}
->> +
->> +	return 0;
->>   }
-> 
->    if (ret)
->      dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
-> 
->    return ret;
-> 
->> +static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
->>   {
->> ...
->> -	if (ret)
->> +	if (ret) {
->>   		dev_err(dev, "Failed to get ready to enter L23 message\n");
->> +		ret = 0;
->> +	}
->> +
->> +	return ret;
->>   }
-> 
->    if (ret)
->      dev_err(pcie->pci->dev, "PME_Turn_off timeout\n");
-> 
->    return ret;
-> 
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
 
+I've seen firmware leave DPC ERR_COR Enable set on a Switch Downstream
+Port, so AER logged a correctable error on every DPC trigger with no
+matching status.
+
+ drivers/pci/pcie/dpc.c        | 8 +++++++-
+ include/uapi/linux/pci_regs.h | 3 +++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index e030811a43c7..3d936615d007 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -461,7 +461,13 @@ static void dpc_enable(struct pcie_device *dev)
+ 			      PCI_EXP_DPC_STATUS_INTERRUPT);
+ 
+ 	pci_read_config_word(pdev, dpc + PCI_EXP_DPC_CTL, &ctl);
+-	ctl &= ~PCI_EXP_DPC_CTL_EN_MASK;
++	/*
++	 * DPC events are signaled with DPC interrupts.  Disable ERR_COR
++	 * signaling of DPC and DL_Active events, which firmware may have
++	 * enabled but the kernel doesn't use.
++	 */
++	ctl &= ~(PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_ERR_COR |
++		 PCI_EXP_DPC_CTL_DL_ACTIVE | PCI_EXP_DPC_CTL_SIG_SFW);
+ 	ctl |= PCI_EXP_DPC_CTL_EN_FATAL | PCI_EXP_DPC_CTL_INT_EN;
+ 	pci_write_config_word(pdev, dpc + PCI_EXP_DPC_CTL, ctl);
+ }
+diff --git a/include/uapi/linux/pci_regs.h b/include/uapi/linux/pci_regs.h
+index facaa324bd86..e9bf7f4d7594 100644
+--- a/include/uapi/linux/pci_regs.h
++++ b/include/uapi/linux/pci_regs.h
+@@ -1092,6 +1092,9 @@
+ #define  PCI_EXP_DPC_CTL_EN_FATAL	0x0001	/* Enable trigger on ERR_FATAL message */
+ #define  PCI_EXP_DPC_CTL_EN_NONFATAL	0x0002	/* Enable trigger on ERR_NONFATAL message */
+ #define  PCI_EXP_DPC_CTL_INT_EN		0x0008	/* DPC Interrupt Enable */
++#define  PCI_EXP_DPC_CTL_ERR_COR	0x0010	/* DPC ERR_COR Enable */
++#define  PCI_EXP_DPC_CTL_DL_ACTIVE	0x0080	/* DL_Active ERR_COR Enable */
++#define  PCI_EXP_DPC_CTL_SIG_SFW	0x0100	/* DPC SIG_SFW Enable */
+ 
+ #define PCI_EXP_DPC_STATUS		0x08	/* DPC Status */
+ #define  PCI_EXP_DPC_STATUS_TRIGGER	    0x0001 /* Trigger Status */
+
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
