@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523693;
-	b=4Qbkb4vWXpHMX7jk9XSLUdJueXWaRxL1p1nduudngwMjbfsSh0eM5h7pIbAVimZc/khx
-	 lgWTS/udAWAXA+vSsSYxhs/Xc8JGnwz54322i76yiDhk5uK/1CNV1vg/VWEstKeOAIeaM
-	 +aGYVI5BZHXXDIblCcPPl5hZQXut0Oj5lK+HACgdSFh1pFsk/dnzpmcsg8DQ/IbWZhJqV
-	 Jo8deBX1y1RxkpMjoYlDRqvffouI+mY92X65vI+fdIyX0GvOM1HrAkWEIcft082p8y7GO
-	 NJ1/xg4Hme4nJPbB3ZExjqjDwJJbnU4U9b3jRrN4QZ1WfUtTLgWr1aBHJv5QufFRe4Q==
+	t=1797523913;
+	b=LBoMPXlrSeE0ozPBLc3L7iri9uvg9mMPykhQhvEVyEfFVvy6xcm89YOLTGJU0ckTbC7x
+	 ITqNFUFLlSOWBJQbpdjgguTCwYkeI78Dvfl2yhqxYZrV5GLp5p8CsYhPzPxi/6mOO6zpa
+	 fGxaD7kusELKAVEPkfTTCheIjNT8ZXNj0ZPrhZJ+zoy7f5hYaEKpoE6XmihDJjSPRhaFV
+	 wd/BhGIXoHrV7YR7Q22lLRvFCQ3d9DFABJYi9hoU8Tr5Bg8+o8qpH2IeVY4IdL5AoJgt8
+	 gMVFDRL/NC4PXQX3tjD+i6LsRdNi1eUGjB5iBYrXXBvneo9XL9NvPj/FEcj03Y7Ymlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523913;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rS7SS5cX6ymUZVS+F+8BxWbfEqK7Lx5ydS3tcEHG/VI=;
-	b=MQCw/LGOQzLEntU36DO/B6MhgT2rNtybgQsiSgPwtxvX1uGB6TJEUCT/50ORwh8TB6Iu
-	 B/uh3Z6F2UvHBIQq7YhNHBy/Kn1oCvc0i62HNjOBhS/XUJGpaiZQ6uuv56vB32QVLcxjT
-	 HRZreivMVftqVE28ae3RqnrFqkDY7/gY6Y7c0gT9vY7cOfkx/cP3QsWpsvn/5Y8qYC/Rn
-	 URKyzuVMZZEh3pOmyPWVd8AnvwO6kgkFS2q1DewOETNMWkPh94LhZSQ3HmkVuhzL4Dp3g
-	 evOzXEUZkAu8bCHIVIaBc4dBqUSCSwB9cNOc/w9nCBpNSeSyD1sErccJ4Q2lPGJc8HA==
+	bh=gUizLZSgvMDTjEw26BTOfG/C+Dk8sYTnM4htkOiTIS0=;
+	b=xTKqAo9sb+NnGMSiN+OzLELePR6rcYXUeL17kM3tIO9kxwMmE0KtkR7GkPGVNs7CbSdW
+	 pcna04WJURZ/1A2vuxsUnDtV+JrslnOZ1yLfbOS1xovMD2HHIciFvGKCepWF25FIxn51C
+	 kVqBeSBy/ZydOvo1N/qtjxoMwfKjCDTpcli5cTBL7yWC3EAypfJQ3M3U85e2TWXfTh3VF
+	 Rut7bWdDQP0UlQ54Ud1ofb7FkL4kc/71ozqVhE3e4S/CAqIcHvOLf9gj6Gku31lXR6OQu
+	 NCBtdkkdHpmDKgvS3mTgj4ZIEE+5IXoUeHv2as8F5IhCfzziyI5gk78i1BuzFF3PVKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2Avrdg2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5mNlvwh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 630F5606A31D;
-	Thu, 17 Dec 2026 16:08:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60528606A31D;
+	Thu, 17 Dec 2026 16:11:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2Avrdg2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE341F1F3D3;
-	Thu, 17 Dec 2026 16:08:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5mNlvwh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749741F0181D;
+	Thu, 17 Dec 2026 16:11:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523693;
-	bh=rS7SS5cX6ymUZVS+F+8BxWbfEqK7Lx5ydS3tcEHG/VI=;
+	s=k20260515; t=1797523913;
+	bh=gUizLZSgvMDTjEw26BTOfG/C+Dk8sYTnM4htkOiTIS0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=P2Avrdg21bD3RPvegP6tMlIPwEyCOHIKZMAVbyWNtZmbmRym4jbaF8xwqYv4U6Dyo
-	 fvmgMk6AbrL6OExCM4ehw3Y7Lq92gJ0MwgKlCX+SQqHTnn2Ozy5voGI9ExS/MRs5Ua
-	 W5xu+bRh4KTuRUNZScUXtf+6T03JVwiVLlKMWNOm6+bEGt/C2k1xoZNWqb99G72aRJ
-	 0BWlyC4isxq3SCWW5nK086Lu1tOqROcV1Y4w3c1Nxhxg4481bSeQemvA/SgoOBdwf0
-	 lQr2ycL8HhsMf8WHAhy0Al1LY4rK5Wy1PO6RLecqFkVS9JoWpx6UTbXlcLnuyqcc/+
-	 j5G6M8CJKo4ug==
-Date: Thu, 17 Dec 2026 16:08:00 +0000
+	b=l5mNlvwhFBl+YP3htLBQ0NAuEauZ+b808xG7FAcw/T3wwMs4KT5bErTjK2cPY8zxk
+	 GeFhMSx4QRsre431fQm67KYeTLo6t7AVolXskM+vTywXvQMBxW8BEvIPvCG9Q0SHtg
+	 FjKcJaSn5cVg6fF9bM47LFI1cY3YCc9P3EWN421+/STXdgk3/6Y3ygzGnkSExImMvP
+	 kU9P9obz8otz+Y/socoXXtl+c+eHrKQ0i8R04E25CpKsw/zA6qE/8zL66MFGahLWOF
+	 TR3H59hyuQaOWdQHCbcx0bu5YqvPdD59V8wR+qkEoApQ/KGe/ppRDwJV4igTW0wGLB
+	 KdP50gWEuRKtA==
+Date: Thu, 17 Dec 2026 16:11:41 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
 Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
@@ -52,12 +52,12 @@ Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
  Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
  dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 04/25] dmaengine: sdxi: Prepare function and sanitize
- MMIO state
-Message-ID: <20261217160800.25b1e94c@jic23-hlaptop>
-In-Reply-To: <20261103-sdxi-base-v4-4-3668ccc7aab8@amd.com>
+Subject: Re: [PATCH v4 05/25] dmaengine: sdxi: Feature discovery and initial
+ configuration
+Message-ID: <20261217161141.0e020f40@jic23-hlaptop>
+In-Reply-To: <20261103-sdxi-base-v4-5-3668ccc7aab8@amd.com>
 References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
-	<20261103-sdxi-base-v4-4-3668ccc7aab8@amd.com>
+	<20261103-sdxi-base-v4-5-3668ccc7aab8@amd.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -71,131 +71,118 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 03 Nov 2026 20:49:45 -0600
+On Tue, 03 Nov 2026 20:49:46 -0600
 Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
 
 > From: Nathan Lynch <nathan.lynch@amd.com>
 > 
-> Recover an inherited function state using bounded native stop/reset
-> transitions and a PCI function reset that saves and restores PCI
-> configuration. Use the locked reset API because probe and removal hold
-> the device lock. If reset fails, disable bus mastering and wait
-> for pending transactions as a best-effort fallback.
+> Discover the stopped function's version, doorbell stride, supported
+> operation groups, and context and buffer limits. Apply the driver
+> configuration to MMIO_CTL2 after function preparation has removed
+> inherited state.
 > 
-> Disable inherited error logging before stop commands can provoke errors.
-> After stopping, sanitize writable configuration in Chapter 9 order:
-> preserve the function group ID, clear PASID and interrupt enables,
-> restore CTL2 reset limits with operation groups disabled, discard stale
-> context and supported RKey tables, and clear error-log state. Disable
-> mailbox interrupts only on functions with SR-IOV mailbox support.
-> 
-> Keep mailbox commands and peer-owned payloads untouched. Status cleanup
-> uses the specified write-one-to-clear semantics. Invoke preparation
-> before feature configuration or publishing new DMA control structures.
+> Add capability fields and device bookkeeping. Report the SDXI version implemented by the function.
 > 
 > Co-developed-by: Wei Huang <wei.huang2@amd.com>
 > Signed-off-by: Wei Huang <wei.huang2@amd.com>
 > Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
-
-Just some minor comments on ways to minimise code churn on the series.
+One superficial thing.
 
 > ---
->  drivers/dma/sdxi/device.c | 271 +++++++++++++++++++++++++++++++++++++++++++++-
->  drivers/dma/sdxi/mmio.h   |  49 ++++++++-
->  drivers/dma/sdxi/pci.c    |  24 ++++
->  drivers/dma/sdxi/sdxi.h   |  20 ++++
->  4 files changed, 362 insertions(+), 2 deletions(-)
+>  drivers/dma/sdxi/device.c | 47 ++++++++++++++++++++++++++++++++++++++++++++++-
+>  drivers/dma/sdxi/mmio.h   | 13 +++++++++++++
+>  drivers/dma/sdxi/sdxi.h   |  6 ++++++
+>  3 files changed, 65 insertions(+), 1 deletion(-)
 > 
 > diff --git a/drivers/dma/sdxi/device.c b/drivers/dma/sdxi/device.c
-> index 0974a83bb45c..23a75beb6912 100644
+> index 23a75beb6912..c03af5833414 100644
 > --- a/drivers/dma/sdxi/device.c
 > +++ b/drivers/dma/sdxi/device.c
 
-
-> +
-> +/* Stop the function and discard inherited MMIO configuration. */
-> +static int sdxi_fn_prepare(struct sdxi_dev *sdxi)
+> +/*
+> + * See SDXI 1.0 4.1.8 Activation of the SDXI Function by Software.
+> + */
+> +static int sdxi_fn_activate(struct sdxi_dev *sdxi)
 > +{
-> +	u64 cap1, ctl0, ctl2, err_cfg, rkey;
-> +	int err;
+> +	u64 version, cap0, cap1, ctl2;
 > +
-> +	/* Disable inherited error logging before stop can provoke an error. */
-> +	err_cfg = sdxi_read64(sdxi, SDXI_MMIO_ERR_CFG);
-> +	FIELD_MODIFY(SDXI_MMIO_ERR_CFG_EN, &err_cfg, 0);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CFG, err_cfg);
-> +	err_cfg = sdxi_read64(sdxi, SDXI_MMIO_ERR_CFG);
-> +	if (FIELD_GET(SDXI_MMIO_ERR_CFG_EN, err_cfg)) {
-> +		dev_err(sdxi->dev, "failed to disable error logging\n");
-> +		return -EIO;
-I haven't checked full series, but if this is only ever going to be called
-from probe it is fine to use
-
-		return dev_err_probe(sdxi->dev, -EIO, "failed to disable error logging\n");
-
-
-> +	}
-
->  int sdxi_register(struct device *dev, const struct sdxi_bus_ops *ops)
->  {
->  	struct sdxi_dev *sdxi;
-> +	int err;
->  
->  	sdxi = devm_kzalloc(dev, sizeof(*sdxi), GFP_KERNEL);
->  	if (!sdxi)
-> @@ -23,7 +288,11 @@ int sdxi_register(struct device *dev, const struct sdxi_bus_ops *ops)
->  	sdxi->bus_ops = ops;
->  	dev_set_drvdata(dev, sdxi);
->  
-> -	return sdxi->bus_ops->init(sdxi);
-> +	err = sdxi->bus_ops->init(sdxi);
-> +	if (err)
-> +		return err;
+> +	version = sdxi_read64(sdxi, SDXI_MMIO_VERSION);
+> +	dev_info(sdxi->dev, "SDXI %llu.%llu device found\n",
+> +		  FIELD_GET(SDXI_MMIO_VERSION_MAJOR, version),
+> +		  FIELD_GET(SDXI_MMIO_VERSION_MINOR, version));
 > +
-> +	return sdxi_fn_prepare(sdxi);
-It's fine to write patches so as to minimise churn.  Given this function
-keeps getting extended, end it with
-
-	if (err)
-		return err;
-
-	return 0;
-
-Until the final patch in the series. That way you reduce the churn of
-adding a line only to replace it in the next patch each time.
-
->  }
->  EXPORT_SYMBOL_NS_GPL(sdxi_register, "SDXI");
-
->  
-> +/* SDXI 1.0 Table 9-2: MMIO_CTL0 */
-> +#define SDXI_MMIO_CTL0_FN_GSR         GENMASK_ULL(1, 0)
-> +#define SDXI_MMIO_CTL0_FN_PASID_VL    BIT_ULL(2)
-> +#define SDXI_MMIO_CTL0_FN_ERR_INTR_EN BIT_ULL(4)
-> +#define SDXI_MMIO_CTL0_FN_PASID       GENMASK_ULL(27, 8)
+> +	/* Read capabilities and features. */
+> +	cap0 = sdxi_read64(sdxi, SDXI_MMIO_CAP0);
+> +	sdxi->db_stride = SZ_4K;
+> +	sdxi->db_stride *= 1U << FIELD_GET(SDXI_MMIO_CAP0_DB_STRIDE, cap0);
 > +
-> +/* SDXI 1.0 Table 9-4: MMIO_CTL2 */
-> +#define SDXI_MMIO_CTL2_MAX_BUFFER  GENMASK_ULL(3, 0)
-> +#define SDXI_MMIO_CTL2_MAX_AKEY_SZ GENMASK_ULL(15, 12)
-> +#define SDXI_MMIO_CTL2_MAX_CXT     GENMASK_ULL(31, 16)
-> +#define SDXI_MMIO_CTL2_OPB_000_AVL GENMASK_ULL(63, 32)
+> +	cap1 = sdxi_read64(sdxi, SDXI_MMIO_CAP1);
+> +	sdxi->op_grp_cap = FIELD_GET(SDXI_MMIO_CAP1_OPB_000_CAP, cap1);
+> +	sdxi->max_buffer = FIELD_GET(SDXI_MMIO_CAP1_MAX_BUFFER, cap1);
+> +	dma_set_max_seg_size(sdxi->dev,
+> +			     min((u64)SZ_2M << sdxi->max_buffer, U32_MAX));
+> +	sdxi->max_cxtid = FIELD_GET(SDXI_MMIO_CAP1_MAX_CXT, cap1);
 > +
-> +/* SDXI 1.0 Table 9-5: MMIO_STS0 */
-> +#define SDXI_MMIO_STS0_FN_GSV GENMASK_ULL(2, 0)
+> +	/* Apply our configuration. */
+> +	ctl2 = FIELD_PREP(SDXI_MMIO_CTL2_MAX_CXT, sdxi->max_cxtid);
+> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_MAX_BUFFER,
+> +			   sdxi->max_buffer);
+Easily fits on one line. If this is churn reduction for some future
+patch then this fine, otherwise check series one more time for places you
+can avoid unnecessary wrapping. I'm not sure if dmaengine subsystem folk are
+happy with greater than 80 for occasional readability reasons. If they
+are then there are lots of places that may be useful.
+
+Jonathan
+
+
+> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_MAX_AKEY_SZ,
+> +			   FIELD_GET(SDXI_MMIO_CAP1_MAX_AKEY_SZ, cap1));
+> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_OPB_000_AVL,
+> +			   FIELD_GET(SDXI_MMIO_CAP1_OPB_000_CAP, cap1));
+> +	sdxi_write64(sdxi, SDXI_MMIO_CTL2, ctl2);
 > +
->  /* SDXI 1.0 Table 9-7: MMIO_CAP1 */
-> -#define SDXI_MMIO_CAP1_MMIO64 BIT_ULL(6)
+> +	return 0;
+> +}
+> +
 
-Trivial, but always check (or ask an LLM to check) for this sort of patch
-churn.  Just add the whites space in the earlier patch.
 
-The indent forcing is a bit random though. Maybe standardize all these
-different blocks rather doing it block by block based on one space
-after longest name.
 
-> +#define SDXI_MMIO_CAP1_MAX_BUFFER  GENMASK_ULL(3, 0)
-> +#define SDXI_MMIO_CAP1_RKEY_CAP    BIT_ULL(4)
-> +#define SDXI_MMIO_CAP1_MMIO64      BIT_ULL(6)
-> +#define SDXI_MMIO_CAP1_MAX_AKEY_SZ GENMASK_ULL(15, 12)
-> +#define SDXI_MMIO_CAP1_MAX_CXT     GENMASK_ULL(31, 16)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
