@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797524697;
-	b=KEU4R07dFCPJQzjOESnl48rZpJlrfC8cBzhApHWQK7+DOhZ/yAubXr28Ln3it+vBQe8V
-	 +hWZGjyS+mjh6VrkUnb3xDIxR/R4zzh26sLNeU7RMGL3J7eO5QswqZEqCJw+p/uOB8wdS
-	 sw+qYgOigF9I7gid2EZU2Ple4jTUSUfPkbKoQu6FO1l8XrZhYxJgJCe87rnc7D2Xlugr0
-	 kMnvNnWxKL9JdcisCoFIzdITawEHCZX4hDX0MsMcv+089LMbagbBTlgA1p66oZFf/Tu1L
-	 XUjXWWD9aPAG64+1nn+vpZT7H2qkxbm850av7Pdch4u3qh3Mocn4YFn+VU8icBSNu5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524697;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=V0BdSgL9Us/XplUs3zBtIH/kwBbEKfXnAD5qmymR3Yg=;
-	b=jO1FIIyOIll3VsqF/5Ik8uawYxVIPVK5kHkwVUFsOyZEJrkH42O2Fu4t5pFST9I3aysL
-	 FFko6vOBJTCcyCx7Qm9QGh7MAeh0HVJBZEk83nEDmAYvMUqvzGVSq1Y9YXGZM4X48NjUB
-	 QSaBamdcDGfp0oKBPxhWNjTYiyQytYtudy1lo4TiGOVZyVMn+HbdQds94MUohK+ntnWPE
-	 wK89UpYSH2irdPI4c+g5A+J2Es9k4qgkqMT0dIJ/wq9r+DhRwCY2H56MNZU/sjOi2iOy3
-	 kmCHLZLFNwfYVPE1joaFybw/d6JcEK/oKnFXtFFYWLzvBA5plMaHC/VQnZzEbAkOGWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUEshpA5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.66
-Received: from mail-ed1-f66.google.com (mail-ed1-f66.google.com [209.85.208.66])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797524864;
+	b=kiPaT+fsNTAKL8Y/ZaGLEXrMkGnHks03E09pMZGmZKAcUXqHCJEkPQ18i5jW2VLuW6mi
+	 SlM5Mf3+PVh7KkU9Y7a6aMzg3YCZeEjopsggMik75VBXc2OSjnYIeT2wYvpWweoJjks9w
+	 stZBT9oasW8/GoDNdLvNeOlWVoCMr7cd/o8Lo3nKp+7XqgTd8LuLCDvc17X4DF4nI0yUR
+	 nm6lBnwg6Ae9X6XzJs5Y4hU2869nDEu7kxC1aL7L2fxrXMPD6QeBFJuz/N4MX7ndGey35
+	 2roM1etqH/KuM97E5VT+BvgkZ++nCSxmpXY9gWVA23Sbg7jdRWI5GD2BHQIacrnyTSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524864;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6UAtOsEzwsJIgkHVOErvqSUBmTYmZ63uKA/eV63pfcA=;
+	b=wAS0ewufcjsen8fSAfx2a1WQUFtBtPcE3ZD0gvhA6BT7xp6YqIvuLBgAUGX4b1CzF/OY
+	 AFPBcq2c6HpDvhw5XnJmEXz2mi19I5QbQZTqR/c0JNV/f+yYoEcJqpMnSLvtJtb8D7VTr
+	 bE+6ETynP4hnolZ7Z4ay7IlKb5NXNd3N3Z1KRfG4u/UyzTcH/xYpppjzodGTXLQpbPHap
+	 Krxgb58nWmKFT7NrjrDhVRlX0PvKCV/wyy9cejeedXJyRbLgp8BmcY3sEgdWs05SVC9XT
+	 BoPtph6HcgQN3oqox2B63NLZQhBbLVG3gv6vnLuGx6ctgn5lL5AcFLGIf+qsUuCSOVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpkXpelt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91982606A338
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 16:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91982606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F77D606A32C;
+	Thu, 17 Dec 2026 16:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUEshpA5
-Received: by mail-ed1-f66.google.com with SMTP id 4fb4d7f45d1cf-6c93c3accdaso1167424a12.0
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 08:24:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797524695; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I7FK97yX0xUaYSgcPf2WwKLBw3x1vVcaG196W1Ffvf4ABlYZ+sMQaHcxPbeSeqRBgp
-         R5sk21v0yqQ57iBAaER2fwqhG/jNik47kUHjUkODFuNIw4rbh8mkSf6Kc9kMtw57/u4/
-         P4rFLUiU9S30srTlXRZpXwOt8tRdUQmKhEJoEMz+jKUm59VIeBBIUSJiHh1TUK8gza+/
-         DOiaYVnwrK1IrNtxnhdKx7EKszgVumQsbVrmU5H6CYmmX34XUB+36T5KtxZT1d4WURVT
-         so81F4NqqNoGPUvZ045/qvG0DIeovwo1FDW/4SHqirwgatTFI3UuwQnE4UwTM/+hNpjk
-         Da/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=V0BdSgL9Us/XplUs3zBtIH/kwBbEKfXnAD5qmymR3Yg=;
-        fh=bVW1UDM9qXCk7JIUeXyhJteg2WGa44CKBmcwY17jIVE=;
-        b=q2jIFOQldp+j5V1KUScB/kQlE5FosKg+XPPxz8fVuf1CGq6sQHbeL1zy5lVOd0lNxM
-         EPjTjK+rsQjASJzsyuvJNbWG1v8rhVHmjxrS2tGuf7HNrq/bwC89A/S18XsNGJym+ihV
-         CK57pioGaN+vMAaOdRLuNf/g8gQdLBddDVwDtAbjfz2idDnUh3O57uvo9PJO3nqjKZeg
-         EfKxuhFPO+oP5dpH+82iSNM7mwxXlw+9Z7gFoNAVWFBclgrVa++Tdjb9tRrdzYUnnxsq
-         DJmleVMNS1e1JHbbscoEmLsVJA9cw72f5esALNSnl1N/j7S3k1oxdTde4ozfBbSajy5T
-         KeJA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797524695; x=1798129495; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V0BdSgL9Us/XplUs3zBtIH/kwBbEKfXnAD5qmymR3Yg=;
-        b=VUEshpA5t+3qR0zFEvAoTUkS2FVpvEBH9RwGg1sqK4S6yAaw9Zwx7alUP+e+EtZgaC
-         BEQi+1F7nYKbAgly0umVnjdeOg7kgMZsCCRLbgRA5AHjao+PyfSWQ8O1sqmcb0kkiLg4
-         a/nGzlvVWxNI8GOlUQGGI/STXMWm1FlU67LBrEMoqODu1ht1Z/D85b4c7o5ql8O+NG48
-         yjsmh7rHmau9UTq0psJ4J8enbQNZVCodnVLdNvCsK0hgWPUtddfC/TsjoF3yj+bvJSws
-         4iZNkuLCsyv6K1XM/m2p9tPjcLmLmxhAgnhynbqsFBFTlpViZAgSb1WpTIPCz8rf6Ige
-         P1Zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524695; x=1798129495;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=V0BdSgL9Us/XplUs3zBtIH/kwBbEKfXnAD5qmymR3Yg=;
-        b=PhnYoNBB2kP/QGsgAoxcG6jeHM/oCEi/yp8gMjLv4Sxu+ovM/bR9pWvTgQha3HEVGl
-         t98Ah3XrjQrP5YKINXcmHorJZLb9JNs9txJ8dcfr2Z9zOoCWWfHd0XQgf3XXKASrJs5e
-         +uFJgcmza/+c3oFn/x7zY0m+qWMoJQ+U+rEixJfEgXIAky4W0e2AaTFkvlojdgqgOaPg
-         B2aWwxNfYCZUJIoGfoVcdTKkKKGX77u9BIpnOHrYECUc1CYhpvhkLLK387FQk/0FiEw/
-         b+vrfW5weDQd4JePX3JiagKaQNEzKMtV2GqIWQC2wA9PVhjol5kgZcg8OpUyz2tMz20p
-         9AyA==
-X-Forwarded-Encrypted: i=1; AL+hErEXpevosp6guMVVHF8VGtrdqZuxxD1bK79LjmsECxiJe+RMqT/denAFzXqZCs++Nkz3sjypY5SP49Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIPRBB32AihjOxnX7RLVz1gte3G5tFXF1s5jSI7GKNc4R0RuMm
-	l2mimZmnNIfVzjwEJVNVAAeNseSYCWCdxipzJizbfOvIrDHERlb1HZT6yM/LCvU1OuUPSnzsiQ2
-	Bii3fQtFruHgYHgMFow5cmSoMDKv0m7I=
-X-Gm-Gg: AZFdTZdLt8RVPdimdzzmL/RoE94k74VjrvkxeMa+tNPHU7oICWrl+SvmKaO8jAoxhCO
-	o+U21wovF/8LuLOzPNJXqH3ooLcwbZUhB2+luoyfaELT7poDzzHgb1UGAmeT+pFFr8l3n9zPWG4
-	pD/9oXo0VqzoMy2mRk+azOT6GALaMtnBC/LOALLquql4RFN0We2Gl3AS83/gRh3plP+J8zRPAmp
-	sUf+0kZ7+loJtUVqyYpj0f4LYwyMC1jU0vCBCUha3NCNWlLfwxFWe0R8O5NjPuNQyoduPRTuZ6S
-	862GCsh+pssQJBQaStUlUsS0xWP9ak1N+Ayw68zyt8Vjsfm9gJKCyninzjBSgKxv31hF8pk2jjp
-	tZ6s3Et64XDgWcGX7b05lVft3oJ3219HM9C1fO/8kgSkbOVFmbjVY8DfmMg==
-X-Received: by 2002:a05:6402:1ec4:b0:6b7:8b02:726e with SMTP id
- 4fb4d7f45d1cf-6ca959cbe55mr2426591a12.18.1797524693651; Thu, 17 Dec 2026
- 08:24:53 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 11:24:53 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpkXpelt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7464B1F000DC;
+	Thu, 17 Dec 2026 16:27:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524863;
+	bh=6UAtOsEzwsJIgkHVOErvqSUBmTYmZ63uKA/eV63pfcA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=TpkXpeltDRkC5EA+iZDoTXzYVDcxordRKYHQV5CbQXP2PILLa7KdF3c80xhXG6gSe
+	 AUWGwHILWdzUK8XaafU7xcYJq10zRX16IHLYK4E7ief/oul9Ur2I5BKKu729F0+WDb
+	 MmZtkLGvovlP0QXRIZS80izW80ywdyd74djQleSptzJ9VD80qaVpg2WceZHYkKi+M9
+	 iUX2lS5Xl8WdCvN5WyNdcaOj7bvIaKohs1nMAOs+iRj4y9eiZA+2dAMsTXCMx21b6D
+	 UOrfS6BLgbdVFXcdhz53JNAkKmrsZR8WlTq3d2U/ryxSkrWcbtbJOLpKt3GqnzmAQy
+	 UA4s1a8mcWiFQ==
+Date: Thu, 17 Dec 2026 16:27:33 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
+Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
+ <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rientjes
+ <rientjes@google.com>, John.Kariuki@amd.com, Kinsey Ho
+ <kinseyho@google.com>, Mario Limonciello <mario.limonciello@amd.com>,
+ PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
+ Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
+ Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 08/25] dmaengine: sdxi: Introduce submission queue
+Message-ID: <20261217162733.748dc111@jic23-hlaptop>
+In-Reply-To: <20261103-sdxi-base-v4-8-3668ccc7aab8@amd.com>
+References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
+	<20261103-sdxi-base-v4-8-3668ccc7aab8@amd.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -103,48 +67,122 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Thu, 17 Dec 2026 11:24:53 -0500
-X-Gm-Features: Aa3M54rkJ6y1-HocY8V_G95XdGjOtCPGNHypI798swrrjY5FS8vjELVZo4PjA7M
-Message-ID: <CANiBRxftkXbQUJaWbf2FA17rcFCAGX46ckiPqp_HKoNh+=wKBg@mail.gmail.com>
-Subject: [PATCH] PCI: dwc: do not treat all-ones read as enabled outbound iATU
-To: jingoohan1@gmail.com, mani@kernel.org, lpieralisi@kernel.org, 
-	kwilczynski@kernel.org, bhelgaas@google.com
-Cc: robh@kernel.org, linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-dw_pcie_prog_outbound_atu() polls ATU_REGION_CTRL2 and returns success as
-soon as (val & ATU_ENABLE) is non-zero.
+On Tue, 03 Nov 2026 20:49:49 -0600
+Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
 
-If the DBI or iATU register space is inaccessible (for example when the
-controller clock/power is gated or an aborted read returns 0xffffffff),
-U32_MAX has BIT(31) set, so (val & ATU_ENABLE) evaluates to true.
-dw_pcie_prog_outbound_atu() then returns 0 immediately, and callers
-proceed with downstream accesses through an unconfigured ATU.
+> From: Nathan Lynch <nathan.lynch@amd.com>
+> 
+> Add the sdxi_sq (submission queue) type and APIs that act on it. The
+> sq contains three control structures shared with hardware: descriptor
+> ring, write index, and context status block (which contains the read
+> index). Define the hardware context-status and generic descriptor
+> layouts, including assertions for their sizes.
+> 
+> The descriptor ring requires only 64-byte alignment, so it's practical
+> to implement it as a flexible array member. The write index and context
+> status are small enough to place in the struct as well, so we have a
+> single DMA coherent allocation to manage.
+> 
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 
-Detect an all-ones readback and fail with -EIO instead of reporting
-success.
+Hi Nathan,
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/pci/controller/dwc/pcie-designware.c | 4 ++++
- 1 file changed, 4 insertions(+)
+I'm either misreading this (if I am I blame jet lag) or some host side
+stuff is getting exposed to the device that it shouldn't be able to see.
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware.c
-b/drivers/pci/controller/dwc/pcie-designware.c
-index 12f102f..fb2ded6 100644
---- a/drivers/pci/controller/dwc/pcie-designware.c
-+++ b/drivers/pci/controller/dwc/pcie-designware.c
-@@ -587,6 +587,10 @@ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
- 	 */
- 	for (retries = 0; retries < LINK_WAIT_MAX_IATU_RETRIES; retries++) {
- 		val = dw_pcie_readl_atu_ob(pci, atu->index, ATU_REGION_CTRL2);
-+		if (val == U32_MAX) {
-+			dev_err(pci->dev, "Failed to read outbound iATU control\n");
-+			return -EIO;
-+		}
- 		if (val & ATU_ENABLE)
- 			return 0;
+Jonathan
 
--- 
-2.56.1
+> +
+>  #endif /* DMA_SDXI_HW_H */
+> diff --git a/drivers/dma/sdxi/submission.h b/drivers/dma/sdxi/submission.h
+> new file mode 100644
+> index 000000000000..d60897a373c9
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/submission.h
+> @@ -0,0 +1,66 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/* Copyright Advanced Micro Devices, Inc. */
+> +#ifndef DMA_SDXI_SUBMISSION_H
+> +#define DMA_SDXI_SUBMISSION_H
+> +
+> +#include <linux/cache.h>
+> +#include <linux/compiler_attributes.h>
+> +#include <linux/dma-mapping.h>
+> +#include <linux/overflow.h>
+> +#include <linux/types.h>
+> +
+> +#include "hw.h"
+> +#include "sdxi.h"
+> +
+> +/*
+> + * Submission queue: one DMA-coherent allocation holding the
+> + * descriptor ring, write index, and context status (which includes
+> + * the read index). cxt_sts gets its own cache line to avoid sharing
+> + * with write_index.
+
+I'm a little confused by this.  Are that first set actually things we want
+to expose to the device?   Superficially means we are trusting the device
+a lot more than we need to.
+
+> + */
+> +struct sdxi_sq {
+> +	dma_addr_t handle;
+> +	void __iomem *doorbell;
+> +	__le64 write_index;
+
+This you call out as visible to device.
+
+> +	u32 count;
+> +	struct sdxi_cxt_sts cxt_sts ____cacheline_aligned;
+
+and this
+
+> +	struct sdxi_desc ring[] __counted_by(count);
+
+and this, so what about the rest? handle in particular bothers me give
+it is used to find the various DMA buffers.
+
+> +};
+> +
+> +static inline struct sdxi_sq *sdxi_sq_alloc(struct sdxi_dev *sdxi, unsigned int count)
+> +{
+> +	dma_addr_t handle;
+> +	struct sdxi_sq *sq;
+> +	size_t sz = struct_size(sq, ring, count);
+> +
+> +	sq = dma_alloc_coherent(sdxi->dev, sz, &handle, GFP_KERNEL);
+> +	if (!sq)
+> +		return NULL;
+> +
+> +	sq->count = count;
+> +	sq->handle = handle;
+> +	return sq;
+> +}
+> +
+> +static inline void sdxi_sq_free(struct sdxi_dev *sdxi, struct sdxi_sq *sq)
+> +{
+> +	dma_free_coherent(sdxi->dev, struct_size(sq, ring, sq->count), sq,
+> +			  sq->handle);
+> +}
+> +
+> +static inline dma_addr_t sdxi_sq_ring_dma(const struct sdxi_sq *sq)
+> +{
+> +	return sq->handle + struct_offset(sq, ring);
+> +}
+> +
+> +static inline dma_addr_t sdxi_sq_write_index_dma(const struct sdxi_sq *sq)
+> +{
+> +	return sq->handle + struct_offset(sq, write_index);
+> +}
+> +
+> +static inline dma_addr_t sdxi_sq_cxt_sts_dma(const struct sdxi_sq *sq)
+> +{
+> +	return sq->handle + struct_offset(sq, cxt_sts);
+> +}
+> +
+> +#endif /* DMA_SDXI_SUBMISSION_H */
+> 
+
