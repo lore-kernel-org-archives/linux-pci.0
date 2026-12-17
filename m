@@ -1,74 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515485;
-	b=H5yTCzOphLtShU2uGJVZ4no4ilemuXHm/TIjxUOk4NMwIY/hE8WO7usOkNyY08dwUl0Z
-	 v+0em5qtAsinIFZt5MA1D/eagwR5Pt8jZrigr5/wlz6ZARmW1k+rIvViHKjjphywz0Yqw
-	 roAektl3gW8wRaKpHwHS6BWTGHj/Wf30yIQTAHu6P44ONCD8Pv7XmSlcVexupp/X8gNv3
-	 beyEaq46nX9IeaftAbK2O+1aOdiEg4fxn+j9LuvlbjtFRptkx73M/+guWQnDou67IoDp9
-	 ot7Gf7P0run4zCTQvlJwELU8Sg9jDhVXVQhyrWCgjTfvbyhRjX6V9FGF17BYDWpjSWg==
+	t=1797515851;
+	b=Szjd7LIIJ0LLZ9P8XlAaLmQrpEYaVl2wqT2og7+ukKJTPtjmfE7aiWVKF0AeiZvwoygs
+	 ivFCANh4EfKZ+gwVuUghgzuYPMSh9ZcN6lOEZI/c30HqM1/5Z6kHYvSSwdnwcJhR4ehzO
+	 jAJgB5oq/v8EFwrID30W10tUSR4I1NNpygMcpjgubolDAtP40T3JVYw2BtCL+4B3wWTvP
+	 vOrTiFyTwNU4EkFF37vyiE+7hhnwb+3A68oKikb62ljO0uSE+HHjYMmfyatRarZLBT6F1
+	 Ain+HAZKksGYN5RmhucB5OAJdFUivUN//S/OokakdGkn/Pn9/A+vdMOPVIXHjcc6WiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515485;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=NLzEdfCc1AWK2injpe1hQYAtJAnkBvb73tAWs1Si9Ig=;
-	b=S16DgSKfmlUoYBMg6uXziHRJjL0YBAnUPqzPlGBwGvLLwX7igvfM3/Q5MRcynw3NH7pD
-	 E9WL9ModmtBGzLV28UO97FXAZYXKLvYy6nmi9Nnd/l8voI7P4KOf6+s3VGg9PU33q2LSL
-	 CluBhx6yvgdcggXOSLQv2uoUrXCOXJKIkHJU/8CdJLsrYi3DBsH8NxdKLs9Xc1l+CbWGp
-	 WhBA3Jw5W7/lxtDih9ah2S/OjLDu9vWQiqk/3bCkvjk3IQcOGqPka5T5SzP8qSNbilmbr
-	 /fGlRSlFYiMPh2r/3WQJ4s4LYTI3zKFFQlSx1wXBKoJgXY263jg76tyga4s5J808G3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515851;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=lHywGmtqMcK68L92f3iXBWnJp9JtsJoKUUJrCZXquOY=;
+	b=3zjb1lldjV7NeK8G3KgY0queo11TB76p9gUowjTvrjM4Lvo57bD6Hv+919atGoCn1MdG
+	 TUtTzfNDAPMuisdZnRC/pVb7aCMq3bKU6N66kB/p8TdvusGsXH0yPM9u5TZGPQMATn88v
+	 nUJsF9eXJNc2FaConuloK/SsMVr6MdWLiX5KWErzbWezm7nJRJQyq95FcL+fPyA0Zhfxq
+	 nx/JU9gNu1ZGliNhR7fLx85p3Xdt3usQio3VCMxAfoOl8iwKLyAaJhHeIyytUnCa0+tvQ
+	 /UEGQKOVzOyB/SKTd8HNH7aCkr24djE9tZRRXx8LLtb+dL1sjjt7YzpMY0pYiNsE2Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ca1XRGQp;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s65TyBsi;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIizCSAq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EB8606A32E
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 13:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12EB8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A37F606A32E;
+	Thu, 17 Dec 2026 13:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ca1XRGQp;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s65TyBsi
-Date: Thu, 17 Dec 2026 14:51:21 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797515483;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NLzEdfCc1AWK2injpe1hQYAtJAnkBvb73tAWs1Si9Ig=;
-	b=ca1XRGQpo8jhaoikse70qV/B+LAjwwueoB8dgg6g2zBKkCsR0S2zfQxnMCZ5NrWPzlK+d5
-	buAqFUKOQ4w3uM4i2YR+hdIeg9kDRn3naxei9xgIjbF6z90dmXxyMT1+rnD4VEAOory70Z
-	4Si/2XGOVR5GNy385zMEIMSEiqHes2UEn/WEK84OkjF8XE8PIJdeFwSPYtGWKBxzwy7tSl
-	I/H8rhpsSNW239HWgIsiLN+HDYgbeoZuKUCTAVbFbjXIcUhKQ3JacY3zhcg6sSqtDsHWyP
-	e9EpOUsTD7gFrHbYV6TGWBYXLo0hB56D3K10IWtWCjoOQ97maYDeprCnXXAoLQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797515483;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NLzEdfCc1AWK2injpe1hQYAtJAnkBvb73tAWs1Si9Ig=;
-	b=s65TyBsiCtanVvlBEFZiP7zOWX/ikTiRSuRok9MUvZygxKwq7+NNqB0K8MCOZ9OLg8/6gz
-	kO7Kpkgd7Mc0DNBg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
-	xen-devel@lists.xenproject.org, linux-pci@vger.kernel.org
-Subject: Re: [PATCH] xen/pcifront: make sh_info_lock a raw spinlock
-Message-ID: <20261217135121.L6qYbsAa@linutronix.de>
-References: <20261217130440.2742547-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIizCSAq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723D11F01564;
+	Thu, 17 Dec 2026 13:57:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515850;
+	bh=lHywGmtqMcK68L92f3iXBWnJp9JtsJoKUUJrCZXquOY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ZIizCSAqZK2pFNDWCU9OS5GHPe9vri6bt6GlcoWrJdsrOCBaU9IwxZZHwjb/37FW3
+	 h9YZsY9W3FPounri/wwYk5fgggtI6bYxPsBUNG9GOKd3aw5MIZXbMtiJJMoNuUxkcy
+	 wBvhjZ3bNzA74hUBQtcYBT52+kKeSi8qdZVCq7Fa2gwCE+/q/CksGUB+8ByCd2rFLH
+	 l/MxM3kcpWMPLBzocG70CpKNcywC0WhQg0yUUkaloi2YPsMVLiS7tU9CwI0+NJdA06
+	 SlKqYgk1SJUS+bOMj3wfLYFrWDhwHrq948dtPtlgDkS9WTN9BEQzMZfNs+Q4xmbh1V
+	 fiTk7ECvPdH8g==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Yanghan Ye <yyh94306@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, linux-pci@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ stable@vger.kernel.org
+In-Reply-To: <20261211014906.2957119-1-yyh94306@gmail.com>
+References: <20261211014906.2957119-1-yyh94306@gmail.com>
+Subject: Re: [PATCH] PCI: mediatek-gen3: Fix inverted max-link-speed
+ comparison
+Message-Id: <179751584707.107641.11410340834812407985.b4-ty@b4>
+Date: Thu, 17 Dec 2026 19:27:27 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -78,35 +64,31 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261217130440.2742547-1-sashal@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On 2026-12-17 08:04:39 [-0500], Sasha Levin wrote:
-> Reading or writing the config space of a passed-through device in a Xen
-> PV guest through sysfs (lspci, or any user reading
-> /sys/bus/pci/devices/*/config, which is world readable) goes through
-> pci_user_read_config_*() or pci_user_write_config_*(). Those hold the
-> raw pci_lock with interrupts disabled and call pcifront_bus_read() or
-> pcifront_bus_write(), which take sh_info_lock in do_pci_op(). That is a
-> spinlock_t, so on PREEMPT_RT it is a sleeping lock taken in atomic
-> context, and it can really block, because do_pci_op() is also called
-> without pci_lock from the lockless config accessors and the MSI paths.
-> On other kernels lockdep reports an invalid wait context on the first
-> such access when PROVE_RAW_LOCK_NESTING is enabled, which is the default
-> on x86 with PROVE_LOCKING.
-> 
-> Make sh_info_lock a raw_spinlock_t. The section it protects copies the
-> request to the shared page, notifies the backend and polls the event
-> channel with hypercalls, may print and may queue the AER work. None of
-> that sleeps. Without PREEMPT_RT the section already runs with interrupts
-> disabled, and under pci_lock it does so on PREEMPT_RT as well.
-> 
-> Found with slockdep.
-> 
-> Fixes: 956a9202cd12 ("xen-pcifront: Xen PCI frontend driver.")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+On Thu, 10 Dec 2026 17:49:06 -0800, Yanghan Ye wrote:
+> In mtk_pcie_setup(), the controller capability check tests
+> `max_speed <= err` instead of `err <= max_speed`. As a result, a valid
+> max-link-speed limit lower than the controller maximum (such as Gen2 on
+> a Gen3 controller) is silently ignored, while a speed higher than the
+> controller maximum is accepted and programmed into pcie->max_link_speed.
+> 
+> Invert the comparison to `err <= max_speed` so pcie->max_link_speed is
+> only overridden when the requested link speed is within the controller's
+> supported capability.
+> 
+> [...]
 
-Sebastian
+Applied, thanks!
+
+[1/1] PCI: mediatek-gen3: Fix inverted max-link-speed comparison
+      commit: 78b62050105a27f8a7cef9834334b6ba0f2d2f0e
+
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
+
+
