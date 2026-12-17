@@ -1,77 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537018;
-	b=LX6MgcJQprfVBm0E/xHm/jjXo3W4vRriNVHF9UwYx6v4xOeMDrxVKGuqry0mBKRF3zyl
-	 51UKDpwyDdVOj35u4hpk3njXgxvg4GWGK2bh9hwhrfy3ZqtQN80wRM5oukm6qn8LO1lXh
-	 aYDQnX4MJN/ea5U8lukQLUMiZ0ATHGtFBM3b5MSwZSUV4U6mS/K4f1AXoY1XCma85vRaD
-	 ay2bJJqm88o8bBuThBKlFm4Nm25Kfahu47PGliquhWgzpYOlpoWypb1trhdoyu6IRJy8G
-	 N/akeFeWHtjVrNz52eb1yKBHXux/3gOCTAZAMqAPUMrBMoHH0LpTepngdTJBYKxoXYQ==
+	t=1797537066;
+	b=bsRQQvaM7MwVFsBaCxd49MmPDb4MvrlT2ZHEcwt45IGn8NeTK9nb/4mUt9aIlNkt1V3K
+	 lMHGfP1dEhWPtGB7IUiP4OXq6QqBl0ZvJaY+HbVPM5QX/DtWq10QjOhkD+dZ9iEYvtNhB
+	 tv4HxwazZzIoNhFt2TsxBl8sQ89QqKrEf0ADKCUTL+ARF8FNYvLNDWIX3TV91ok78P3Ap
+	 krwZVZClRxrH81DkO6pR+rc10R9r1FLqeSkW7CXr+s5zqL74sF/KkKEXcJm7ppe7MVN5L
+	 NNHoKEL4t/5tT+Kox+weKOkfEeM+9YrOmUnRmN/OGJLJ64ZXBy4DRCY1c6o6s59zkvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537018;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MM68ccKsykPoKDrYuRTg6oj6cJ8mdqJMsfQThGrvM2U=;
-	b=YDC6UNqHZ6cdJwfMW1qAKE59ehu+sWiRD5RKZLY708VqI6Q5A4SmF/EzHhoI1aColxve
-	 XlKe2ClLhpjmlI3KMBmznjXdNUk2GQXfcvip7Za0RHbwWCUmVeajtCdM6ORjHEtm3Ybwu
-	 uVENwXi+pfSPB+nA7LZIxk/KhRZKTPSKrdCOJay1rL1QqDai/9N6l/0sPOouc6ZpHHc/5
-	 lPi2XtIbzbYaBFxy6V89ajChABOW31t5ImX3bquWp7X1aOSbNmzn5roB26anlBv/LKWRU
-	 Yl9vLhsk0QSexGIZk4eSXhcU1GRe7Mg7NuIkqu2seytVJkizkpfPknGGkCt7s6UwMGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537066;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=7qkFP7JlaN7bnNJ7WYfN7IMnZaKW9Es7hmGwuDRMKSI=;
+	b=Uk2zpB4IEv+tQTI1tQB/bwMCVZScu6olfdbQJlAtdijK5IaQw1vWvHhk2Nz4ZM9vWub4
+	 bUjUJGgTNQ9+Nd2hfJd2EfdGebzClh8v0UmnPM8rxhX0MrWgcCfMVPQ5p9q7GRhXRQnyD
+	 38zGR1IBSUwZM4bYPUsgt+Avdv47mESnGD+K/HA1vI88ePxs6H0jkungW9/p9AV2WdTGD
+	 pKWGpCNEUZHhF6r4tfGp3170nGPpgAuEggJBemMmmZc659RD0bo4Gk6MQ5wQ9zNstsIbh
+	 cTuhB0cqtEu7RDS/5GffQWMfX3LG7OCw8Vq0bQ+0g9cZ5RKpUM7weR7YSAoIkHydbaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ciQTnXf5;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+P9VZct;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5554B606A31D;
-	Thu, 17 Dec 2026 19:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5554B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2072606A31D;
+	Thu, 17 Dec 2026 19:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ciQTnXf5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797537017; x=1829073017;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=MM68ccKsykPoKDrYuRTg6oj6cJ8mdqJMsfQThGrvM2U=;
-  b=ciQTnXf5lcPTn+pAR5nm10ZdxzPWKhjaUewe2ShjVd24j6iBGUfR8bQm
-   VvdT/oqpblDGcxXCTT4Ku9NjqPQtrDicj0zj+GHZh5psoXZ9+W/LgFan7
-   72TR1ZL4OSdIA8Q/lZF/QElSehQ7KubKkPDJBpX13gGhbTb2cHntEbtz6
-   sC6Hp2yZ2yYIIlXoO56BKNqOvGGotf2e9eGxWeI5z94+rpImkEUDSsH1I
-   LK092iG1V9fg/yuU5R0tNTKvyiyeaD+fcBtrPOqLDzo1ENQxhGIalTzxF
-   mCo57AL4Xpz27xKClJvzh8adYU6ahpjpbd57ZEpGGqtiiZsM2o0ZZR1EH
-   w==;
-X-CSE-ConnectionGUID: BDItcbq+RPaSv5eTu13aBw==
-X-CSE-MsgGUID: 2qzzYjx6TduLWeOVZsiN5g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6814066"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6814066"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:50:13 -0800
-X-CSE-ConnectionGUID: cD0Q9QBNRj2avi0uW4wJIg==
-X-CSE-MsgGUID: Up1Tj3FSQDmsgY40r8Csmg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17537577"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.245])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:50:11 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: "Claude:claude-opus-5-5" <noreply@anthropic.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/1] PCI: Fix too low head alignment due to remainder leftover
-Date: Thu, 17 Dec 2026 21:50:03 +0200
-Message-ID: <20261217195004.1541-1-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+P9VZct
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C0D1F000D9;
+	Thu, 17 Dec 2026 19:51:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797537066;
+	bh=7qkFP7JlaN7bnNJ7WYfN7IMnZaKW9Es7hmGwuDRMKSI=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=K+P9VZctXMC6X/7w9cZ95ztzj0tiW4KoW0RRo19kFZD+nq2hW+MlBqiIfH+psmDQ6
+	 OCRiCo/OGivGuN9oOCFBnhaogKoNBMICySeyyKFgYKZfNJyClsM6vEXQYq1/O2SvzM
+	 t9HGx6eWa3iS6Df5WBGgDvEETgvL72DEzXDTzITrzKRZ8JAfmo3A8HUhiIsLrlobXF
+	 woqPJ8SHLisLtVY4bXqVtWOS8dVWatfW+E3eegAMQjhPtw7ZX1D5FtGuSznrIOu2Nq
+	 DgS9ZKOsJcXwPs/uAKu96F1vyrv7/sDWfCSJNlBqgLvA67E+D8+vrAg2oZ+1TSXQ0A
+	 pXlm0y7y9R1gA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32C1E380823D;
+	Thu, 17 Dec 2026 19:51:06 +0000 (UTC)
+Subject: Re: [GIT PULL] PCI fixes for v7.4
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261217192458.GA2769090@bhelgaas>
+References: <20261217192458.GA2769090@bhelgaas>
+X-PR-Tracked-List-Id: <linux-pci.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261217192458.GA2769090@bhelgaas>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git tags/pci-v7.4-fixes-3
+X-PR-Tracked-Commit-Id: a51a9aa8c9a7a1305daec97bbb62604de4f7cbdf
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 426c963dc35117b206c5e74993efa201c8e8db85
+Message-Id: <179753706463.669018.8677905161831807924.pr-tracker-bot@kernel.org>
+Date: Thu, 17 Dec 2026 19:51:04 +0000
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Jiri Slaby <jirislaby@kernel.org>, Marek Vasut <marek.vasut+renesas@mailbox.org>, Ja Mozart <zhangtao.ma@rock-chips.com>, Hans Zhang <18255117159@163.com>, Wenbin Yao <wenbin.yao@oss.qualcomm.com>, Qiang Yu <qiang.yu@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -80,53 +67,16 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-calculate_head_align() may return 1M alignment when any aligns[] order
-smaller than max_order has more resources than its natural size. The
-head fill loop first lowers head_align down to the current order's
-alignment. If the remainder is not consumed completely, any remainder
-leftover at that point is at least the current order's natural size
-(the resources in aligns[] are always power-of-two sized). The
-subsequent iterations then always find enough remainder to reduce
-head_align one step further while leaving enough remainder for the
-next step to do the same. This results in returning the lowest possible
-alignment, 1M.
+The pull request you sent on Thu, 17 Dec 2026 13:24:58 -0600:
 
-The remainder cannot be used to fill gaps smaller than its own
-alignment. Therefore, zero the leftover when head_align has reached the
-alignment of the current order.
+> git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git tags/pci-v7.4-fixes-3
 
-Fixes: bc75c8e50711 ("PCI: Rewrite bridge window head alignment function")
-Reported-by: Claude:claude-opus-5-5 <noreply@anthropic.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
----
- drivers/pci/setup-bus.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/426c963dc35117b206c5e74993efa201c8e8db85
 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index ed16ef7c26fa..b3daad8954a4 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -1202,6 +1202,13 @@ static resource_size_t calculate_head_align(resource_size_t *aligns,
- 			head_align /= 2;
- 			remainder -= head_align;
- 		}
-+
-+		/*
-+		 * The leftover remainder consists of resources aligned to
-+		 * at least align1 so it cannot fill gaps smaller than that.
-+		 */
-+		if (head_align == align1)
-+			remainder = 0;
- 	}
- 
- 	return head_align;
+Thank you!
 
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
-2.47.3
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
