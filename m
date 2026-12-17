@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547085;
-	b=QK3qDgpCIHlFfTzxy3+CjH6ArnCYDTjcCh13W0LqiUR0Z5CJ9MDLyb5uuniGSzyo6pC8
-	 eEmSDmocXvCC8tR0dslZF5rmIx5URLriOCv+bEVavE2S2UYVKloERuf68VoDQa5NksT35
-	 ROe3PaJ06+r6VGS7cSOgDtimrSjX4Bp5W2cJwrrc1bpOWO00Vkp0jQrkqz7nhcP9l3pwv
-	 L6BB8KOHj41pfJdHR0EwqlmTivH4G47NtJ7JOn/QjPWWfoddygwUhyVHheWCitZ00C6qq
-	 wIkl/UxJC/1L/G+J9FemHSaTVCnc3q+WZarSQH5RPxe69Dk+5PAF9ufwgsAYXLoKL2Q==
+	t=1797547265;
+	b=KlB4NkFSZYr1C6q3fUF0O2qppSy3JCTNOsJjbtpNi7MBxxSpYnQrpfplNdi3FDJAuiD1
+	 NAwtpLzRAOYZ/yIqLau5mVntOH31ACwcZwldFfi4+D1p/WqvYDtqEgm+wjlJ771tB2OYM
+	 GfzuZ1/mpLaueL8XHCmOUEnndK1v4bt3J4kIPma+skyiOhSdATvUak8QF3moehk9KQWGy
+	 6xaqF9tE/jjnZldwwqm88ornA4plH7+3o0QK3M9Vs7bTwwasq2ZBw0HtJSunFHjKcZ7qg
+	 ta+GxJHFNfa3+6dn+bdalf8IeW98Vx9dFwGgzraPZmryDMNUMJ4eUCaP//vaCKq6++Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547085;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=iyy3d471Qot9DVPj0ioReQaoskR9/OBloeZnGe0q+n4=;
-	b=z7tY4hQ/sKl2BKE5f2HTeiHsvZQDv12oq5trx6rHQBGo/gc5jsIf73dTykT9fWkwsNFm
-	 6lis6BRygPxDHtuyeX4pmPJThdoPp14WKRFG8iZvUSd8M7p3PEMGWDAC66TqFdHBCyRWY
-	 r4J7PGXvzj+cBJ9Rc2TUHe/Nfd6eR1f0YmX0TCTeoTf7cNqIEz0bCHzZvpmSxnRonDFjQ
-	 rd2/U9hGF8Da5wuG2zYwxTxTqOV4OpmffB8E4Qhz1y9NTdm7Nf1emRZzH1wK3/Paq5H5M
-	 6MenjhTKZgTDhEOcMeULNPBvKWLYGXj5hw2wna3FYUHalmyAmMroMXvY91sPNX+aHeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547265;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tEanl2MnxrBK4/y6jAU4TRQaJ3JdkL9E9dvJJq1eGgc=;
+	b=VaqpU9hwmRf5ztdMYtwpW8bdckgbPw2G7X20Vu9fPGxcSEGjM89L6EMfKgZ1QBzw2rMc
+	 k9Eq7xTNkOKm4D7sp/EGfmt81yMWMXCiSuL76uUaxIHImGfzk3Z81UHiYr6ndkb99CTe9
+	 vAKhMV8GAClanIDetI9FXWLDA9h1nCz1JTW8MTXibOhSMFGsnXloRB6HrdxF0NOTZO2pZ
+	 EzHu7ROOtwTuh7oupZ69Bd2mYH5uC22AuQ6neGLPB9uQG+ao45Bl4cLeQnFZnJhadLl8W
+	 ZbCWDi4mWo7wnqVpoYvERRI1PSemdeeRe+Yb0/P2ANZS3L2gim18kFInUoUB94xi+lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsW6CkHp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jr9gP2i6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881E6606A331;
-	Thu, 17 Dec 2026 22:38:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A585A606A31D;
+	Thu, 17 Dec 2026 22:41:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsW6CkHp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8128F1F000E8;
-	Thu, 17 Dec 2026 22:38:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jr9gP2i6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 184711F000D9;
+	Thu, 17 Dec 2026 22:41:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797547085;
-	bh=iyy3d471Qot9DVPj0ioReQaoskR9/OBloeZnGe0q+n4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TsW6CkHp4KEw2HbOBRl6noPMJ7JidTJ2XcIYb3jbGIH1AHHI9162kj6NNikbyOasd
-	 /4pX9IluPQ+gZwYewgDd+YO421smBU8hfAOuLPL7eBkoKzj/abxDKX6UEN6NyHEWJ9
-	 Fa9a+rv9hyFuzFnlzPrm3guoG+FWcftq0QrUDryKXO/VwuQrXvzZXkViVnMGzl9COJ
-	 CwntwEC89L9L8sFA11id7Hrpt+qYyT2lQxnQoYei7jnwZUQx0zcjLSeH2GyBX2XSRf
-	 QopwLS5Hoehvxqd+fva30gIWi7PKFStBGHf0Qmm1AKDDc6995aGv71pFDNMA+t0/B0
-	 LxeGM5Rgx1x6A==
-Message-ID: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org>
-Date: Thu, 17 Dec 2026 16:38:03 -0600
+	s=k20260515; t=1797547265;
+	bh=tEanl2MnxrBK4/y6jAU4TRQaJ3JdkL9E9dvJJq1eGgc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=jr9gP2i6IWFkG5wg153c1ytvYmmPzFICoYOyfN/bbSKvS/i9njw9+Px4pVUOzigtn
+	 4IQrqi8afyGThAOdZVClO/TFxayKQUwEJFmjvZFfp6CmCL2JwJJxyMImDtgT3K4Pna
+	 xAj4wYdZXCt0l234jN56vNcpeGrlqfimWBEimdfJN3kFlr309w90UQKqk9LPHbz1zL
+	 nhYUcKkilnUA4BScWNlgjk5TEP8IcUcTdArzs0bL98+dp784HYLrQrl1N5swbQkl06
+	 zkmKcTyBZp+HktnPfmXNLbB9yIcSRYFLg/yqEcnBNoFYWN4e3BJYXK3gDHGMdQjPXe
+	 nQ5FEPBaHVHvA==
+Date: Thu, 17 Dec 2026 16:41:03 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Ryder Lee <ryder.lee@mediatek.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	linux-pci@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] PCI: mediatek-gen3: Fix inverted max-link-speed
+ comparison
+Message-ID: <20261217224103.GA2783223@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,79 +62,71 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Content-Language: en-US
-To: Philipp Plocke <philipp.plocke@delta4.net>,
- Michal Pecio <michal.pecio@gmail.com>
-Cc: "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
- "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
- <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
- <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
- <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
- <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
- <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
- <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
- <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
- <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
- <20261217122801.636af6bb.michal.pecio@gmail.com>
- <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
- <62c4fc91-c104-4e30-9342-18ae4f9b916e@delta4.net>
- <20261217181101.62faeb4e.michal.pecio@gmail.com>
- <f117610d-b06b-4973-884e-2d63798a3470@delta4.net>
- <fe4aee42-9251-4c74-9687-c215f38fe10b@kernel.org>
- <19e4468b-2a54-42f4-be26-b32d0120d6ab@delta4.net>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <19e4468b-2a54-42f4-be26-b32d0120d6ab@delta4.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211014906.2957119-1-yyh94306@gmail.com>
 
-On 12/17/26 14:41, Philipp Plocke wrote:
-> Hi Mario,
+On Thu, Dec 10, 2026 at 05:49:06PM -0800, Yanghan Ye wrote:
+> In mtk_pcie_setup(), the controller capability check tests
+> `max_speed <= err` instead of `err <= max_speed`. As a result, a valid
+> max-link-speed limit lower than the controller maximum (such as Gen2 on
+> a Gen3 controller) is silently ignored, while a speed higher than the
+> controller maximum is accepted and programmed into pcie->max_link_speed.
 > 
->  > Does this work?
+> Invert the comparison to `err <= max_speed` so pcie->max_link_speed is
+> only overridden when the requested link speed is within the controller's
+> supported capability.
 > 
-> No, 2 of 2 warm reboots on top of v7.4-rc6, back after about 30 s,
-> same as without it.
+> Fixes: ade7da14954a ("PCI: mediatek-gen3: Add support for setting max-link-speed limit")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+> ---
+>  drivers/pci/controller/pcie-mediatek-gen3.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> As far as I can see the call can't take effect at that point:
-> device_shutdown() does pm_runtime_get_noresume(dev) ("Don't allow any
-> more runtime suspends") before it calls the bus shutdown callback, so
-> pm_runtime_suspend() returns -EAGAIN. I added a print after the call,
-> the output was the same in both runs:
-> 
-> xhci_hcd 0000:06:00.4: pm_runtime_suspend() = -11, usage_count 1, D0
-> xhci_hcd 0000:06:00.3: pm_runtime_suspend() = -11, usage_count 1, D0
-> ccp 0000:06:00.2: pm_runtime_suspend() = -11, usage_count 2, D0
-> amdgpu 0000:06:00.0: pm_runtime_suspend() = -11, usage_count 2, D0
-> 
-> The line for 01:00.0 didn't reach netconsole, as in the earlier
-> tests.
-> 
-> One earlier result that may matter here: xhci_hcd.quirks=0x40000
-> (XHCI_SPURIOUS_WAKEUP), which makes xhci_pci_shutdown() end with
-> pci_set_power_state(pdev, PCI_D3hot), also gave 2 of 2 warm reboots
-> on v7.4-rc6.
-> 
-> If you want to try a version that drops the usage count first, I can
-> test that.
-> 
-> Thanks,
-> Philipp
+> diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
+> index e2fb6e372..970efdcf1 100644
+> --- a/drivers/pci/controller/pcie-mediatek-gen3.c
+> +++ b/drivers/pci/controller/pcie-mediatek-gen3.c
+> @@ -1205,7 +1205,7 @@ static int mtk_pcie_setup(struct mtk_gen3_pcie *pcie)
 
-OK so we still have a refcounting problem then.  But this is basically 
-the direction I think we need to be looking to take this patch back in.
+More context:
 
-We need devices in D3 at shutdown *somehow*.
+        err = of_pci_get_max_link_speed(pcie->dev->of_node);
+        if (pcie_get_link_speed(err) != PCI_SPEED_UNKNOWN) {
+                /* Get the maximum speed supported by the controller */
 
-I think the revert is correct for now as this is not the squeeze in last 
-minute type of solution.
+>  		max_speed = mtk_pcie_get_controller_max_link_speed(pcie);
+>  
+>  		/* Set max_link_speed only if the controller supports it */
+> -		if (max_speed >= 0 && max_speed <= err) {
+> +		if (max_speed >= 0 && err <= max_speed) {
+>  			pcie->max_link_speed = err;
+
+I think this is still somewhat broken.
+
+"err" is an unfortunate naming choice for the DT 'max-link-speed'
+value, especially since we don't explicitly check whether
+of_pci_get_max_link_speed() returned an error.
+
+of_pci_get_max_link_speed() returns "int".  Documented as "Return:
+Maximum link speed value on success, errno on failure."  In fact, it
+returns a *negative* errno on failures.
+
+We implicitly check it because pcie_get_link_speed() takes "unsigned
+int", and passing a negative error value is interpreted as being >=
+ARRAY_SIZE(pcie_link_speed), so it returns PCI_SPEED_UNKNOWN.
+
+I think this is the only place this driver sets pcie->max_link_speed,
+so I guess it's zero unless DT has a valid 'max-link-speed'?  And
+pci_host_common_link_train_delay() gets a speed that might or might
+not be accurate?
+
+I guess this is an improvement on what we had before.  But this all
+seems pretty ugly.
+
+>  			dev_info(pcie->dev,
+>  				 "maximum controller link speed Gen%d, overriding to Gen%u",
+> -- 
+> 2.43.0
+> 
