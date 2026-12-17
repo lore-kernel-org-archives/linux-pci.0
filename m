@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520181;
-	b=H67lBuQ+wyEjzfILEQbpp2vVaCtKcq7fIPxaKwn4cVK2oXawnTanmNAu+xmL4O6Rwz6t
-	 oPQFXcbRCDWv1UhFC5QZtcxeif9dPs2G9h7/ZSY5hGCyGGbo+5+avnG5G8apivXjgRGw3
-	 2m4v4dARwy4cOxajVMF3YQlsKHrMiwf2Eoskzox/31qS2rR+4x5ssnry2AfoHKEUFNC/p
-	 4nzpgCo3ceMWLiS4Kq6Ra37zxr2dVLtpADfJvsybFq0FODfu1ppn2hJPIIJLjMXxM1UkR
-	 hnFE9AmHJy2hxXlI7NbdPvbMyNfZbVjTl303f8VbOVK55DWwbeNFHgU3AcUigaBxZOQ==
+	t=1797520200;
+	b=1695okQFL3ByByxwKVqiqMpYyDN73ZiytPUddBOUqHkufOd2k+6viVLnlFxOW2Ej0Ca3
+	 KtEMFyuVB09KwGGuAo6fzjjMDIlnpMehf9K3PsJa0alhPndmSg2IPBPIFyYtOoD4RC7G2
+	 +3olrgFFdA/1zQmn/Yhmio2Qi2X8vVpcVw4SBrHasPiswgLL+XHp1WUwcEtFe8SDHP8EZ
+	 je23BAHpkA8WecwgkJfvkMBbR4GQCPCbHhFVm9QP3s8IYBaVBSmmUVNghDMzeGXPrXmeL
+	 j7ubay/FFIx8LVEzr5sopbEvysHv0yWpYJYZa7AzKaCcNaev0NdgnNHAmZ9hDa20u2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520181;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520200;
+	h=Received:DKIM-Signature:From:To:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=ocQfJJeW/im+MMS12RE0kS0XOid5h3N9o1gEF9dTd78=;
-	b=aBSywcWsw3n60P1n1IHdvGkMF2430zdgozQf+Fx/qGapk76dWlCF8hjwr1taga/E1GLs
-	 I7moFmjzNKjPetli9PznrJYoD2HLIB6RMGN6NvzcfvvSR01Bi71JlfHa9udB6ng2t4qcL
-	 kMWYkKcRBm9g0GzkhVuPdw/GXNwHavelqa6u0S120vM2Jwqsth/2c5FxDVR+B7R6d18XB
-	 z6N9SjMyKgjzTc78FwvlLViYcHAuzni4t8Dne3H8vUYnvSvkYmnQvCiL6SNN0dYe2kMw3
-	 F286s68PaM6i5KyaZ1nl6xxaEa9KKHqmKFLS6kNFEDmpSqgCthG1U1NlNZJwY95rrOg==
+	bh=VvfQJMZDd7uLjQUzFC9cPiVOC1cIRzH5IUFSiHddDZ8=;
+	b=eiIIoWvKWb0yv6rws9UVeyT1N5Lqb7LQMb7OHUkxz3ow6u/FRozVXNQ8gDYaWTHZLXSF
+	 f8FqRKrrWFxHd0vLXR4qdoo2a4fuShPoDFMFJDpmZH8JLG9vDA/ErgUxmuCzOnl7c9Goj
+	 fMjSKw43P7gvJx+qvM8zZDkkkGGBW3rfG6/zpUC+9bKmBe1XVXW7q9+pNSP/0+7KiNkgM
+	 DlPPHLf9D1HPv8wf6KG1cZ8W1V4drcQrDgpf6ymlso0ENXuky3OxPf/rUk12DGeSEet+v
+	 Xr+JAHCXPW96hyOL6vgM2p1OdoUAXHH75kn9j8+s8okGBcyIFSFeoE1Gn5OuaNWC8rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V1R/h66y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPOoiXRz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B077E606A31D;
-	Thu, 17 Dec 2026 15:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A6D606A31D;
+	Thu, 17 Dec 2026 15:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1R/h66y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239181F000C3;
-	Thu, 17 Dec 2026 15:09:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPOoiXRz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF081F000DB;
+	Thu, 17 Dec 2026 15:09:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520181;
-	bh=ocQfJJeW/im+MMS12RE0kS0XOid5h3N9o1gEF9dTd78=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=V1R/h66yNktKtQKGeOZhI+fvimqYwYfcHw5NfM8kL4hM3mOVhvtYPUHp1OPYpGgbn
-	 7mY2ZjDCvvX7YC/l807mNhr71qTQ1WW7PycC7xLnUH796+oJNjVKqNdgssQ6oIu/qM
-	 lqzKQh7NhVQJtWrq46tSeMErGMoC4YbSjBbDEbxWb0LcuJX/5AqjJdEQn+0eOcUSx3
-	 yy+QjVio3bhJSD6ZTkw+HzLau7Efl2PBVItSzmSFbYtVF9FySl4vUS74riQx3DbYnT
-	 ssFjeRTm7C71kuggBSF9wujmqRcJyDf18rstNNlKtJji52M8lMnx656YaGAcVyoDKv
-	 XVhJtydD/0uNw==
+	s=k20260515; t=1797520199;
+	bh=VvfQJMZDd7uLjQUzFC9cPiVOC1cIRzH5IUFSiHddDZ8=;
+	h=From:To:In-Reply-To:References:Subject:Date;
+	b=SPOoiXRzBj/y2oO0MW32iCqjHWMxlJYafXjW60a+iH2B+xC2+6s27azth/Y/fsExI
+	 v2DSj377hVAwkf8aECwe94jQ0Byz2i+xxI9/oi2CzcrJsN89IZ3oZ7KsXhqXJfod4A
+	 TmsvhqoFreLLuabLkbTwL3G7nZUxEaLhELqeI747rzqaVkE06aNyoBmcRZo/doYahn
+	 1xiBELdAYSvf9PjukZb86jFVqSccgmO2Im5lTrr1saPiNOOpVIxv8mTjSRT8wFKuLt
+	 vMo5SMKN+JfSKv/68eh5oGzd4ZqJ2oKJrUEf/GksFsw065nbRoXRZ25PSCNrHAEwh6
+	 m1P3v4dAE7p4w==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Aksh Garg <a-garg7@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+To: Vignesh Raghavendra <vigneshr@ti.com>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Chen Wang <unicorn_wang@outlook.com>, Han Gao <gaohan@iscas.ac.cn>
-Cc: Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
- Han Gao <rabenda.cn@gmail.com>, linux-pci@vger.kernel.org, 
- sophgo@lists.linux.dev, stable@vger.kernel.org, 
- Jingkun Zheng <zhengjingkun@iscas.ac.cn>
-In-Reply-To: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
-References: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
-Subject: Re: [PATCH 0/2] PCI: sg2042: Disable the Completion Timeout on
- Sophgo SG2042 Root Ports
-Message-Id: <179752017671.121028.17391167131353694696.b4-ty@b4>
-Date: Thu, 17 Dec 2026 20:39:36 +0530
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>, 
+ Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
+ linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Anton Protopopov <a.s.protopopov@gmail.com>
+In-Reply-To: <20261214093849.3877-1-a.s.protopopov@gmail.com>
+References: <20261214093849.3877-1-a.s.protopopov@gmail.com>
+Subject: Re: [PATCH v3] PCI: j721e: Check the error of the ACSPCIE syscon
+ lookup
+Message-Id: <179752019534.121076.10543546267206027686.b4-ty@b4>
+Date: Thu, 17 Dec 2026 20:39:55 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,22 +69,24 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Mon, 14 Dec 2026 04:06:18 +0800, Han Gao wrote:
-> On Milk-V Pioneer v1.3 with an AMD Radeon RX 6400, the SG2042 Root Port
-> records Completion Timeout and Unexpected Completion errors during every
-> amdgpu PSP memory training, and some boots hang. Patch 2 has the details.
+On Mon, 14 Dec 2026 09:38:46 +0000, Anton Protopopov wrote:
+> The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+> only when the property is missing (-ENODEV). On other errors it
+> returns an error pointer. The j721e_pcie_ctrl_init() function checks
+> only for NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
+> which uses it as a regmap. This leads to an oops.
 > 
-> Patch 1 adds a Cadence host flag to disable the Completion Timeout on
-> the Root Port. Patch 2 sets it for SG2042.
+> The lookup may fail with a correct device tree too: it returns
+> -EPROBE_DEFER when the hwspinlock of the syscon or the driver which
+> registers its regmap is not probed yet. Propagate the error, so that
+> the probe is retried.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] PCI: cadence: Add flag to disable the Completion Timeout on Root Ports
-      commit: b3560fd5b1c910f1551cba40b62a3b21b597abfb
-[2/2] PCI: sg2042: Disable the Completion Timeout on Sophgo SG2042 Root Ports
-      commit: 7d04a177981725f0d49023c939a0cf3806596a43
+[1/1] PCI: j721e: Check the error of the ACSPCIE syscon lookup
+      commit: 625c0ea03e95be8f61c5fe7a84cdc542b27f5308
 
 Best regards,
 -- 
