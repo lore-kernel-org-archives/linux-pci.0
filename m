@@ -1,56 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488994;
-	b=1Oc12wyF0jLz8sRH+kLhSzUGdxbZqFrVE3cdWepZWKsTIm51sA/iPPxTTU1fTP8Dxj6T
-	 4DKvW1XaQxcXtQNJ5pZ71mO+gm+2ml8oHLRw/MpTgFFwCoJ3sMUH3UaukPqd49a96uETr
-	 eeO/ocZCn3sV4ej5oBqCHFV+Rk0aW92EZtW/+fsA53/JcUOvu7rGsGTO3QHhkw6gD5pOI
-	 LuHcqF9CoUHt0vMqTrCWHgdr0gkyMi6ZMEOBWfIKK7neW7f2qkR/jfJ7/Ia0cSZep59lx
-	 r817LBhA+HDPFtWzHV/lXD/HqmvGNT4hKN+gS9WrV9Y6u5y1aFqD6ek6MVg6CSdAErw==
+	t=1797489172;
+	b=MyBxpqVFWw8Y06RRiCVyK+ZTzBVMOZ/dWPioL1hAKihOXRFBWlK2kNJz5okt6bQWZOTg
+	 5PADCjJ6BF7d/HUFd7cEX0S7dgg44tRxXs/Q3TXdJIXnvpy2+zu5sKwgD+fpbtfMMYQ1R
+	 PFxg0HgWykCEI2qXK4ZDCfATIpPM3TW6W1w3jXh94qf5HXZltumT18PXWqXVIWXmuurSO
+	 PLa2lwC3LD9Y59I+N42wrIo0cEtgIZA72jITwMM8gYX5PmGYTygb5utvAWDknsZCtSjqm
+	 1Fm77t7I7qysjiFXPi6sw8NsB04NuQNr/G2fwP+asumixX+QrUq688kjmc3Z2Xy7QXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488994;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=INIvflJrsekzdpILezzA7DuWuC5Rx4KnVUJHKUP2DsY=;
-	b=mZlfcN/3iH5yRhfBThl6bZgybB+Pfx+SXFe8UeQIqEe6Poqj36VY8tvnwO/EftRVUrQD
-	 Y9AWXiglFSrVPrE/Wu1LWRStMd14QYhNxaKjmSxzQ/NI8ELBOwdWe5JN4Y2eYPbD5e/ac
-	 x0kpKuxzhe7zUGtQGX2wL0aRSBrjLakmTjXUE8gfWvSe9JuyvsMtvDi2HbYM7POZH8zq9
-	 90VCmFsiL4l6jRxmUBqX8yhYugjZjd5f2TJxuZOaIrzOUrhneqkB4eaU4S/qQI0oNrIlh
-	 TgztKd8lsE0mmAhol+43bxWYe3CMwWMcHDV9NYJmdhuXOlDtuv+LKzBaJASNT+C+BRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489172;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=/NiYOqX/g87yJz5xZ+dL/R+574p640SHieyO2aVYpvQ=;
+	b=zjJascTtGmiJgh3vBFyXbCsiu9gpPfn89IiJEh3jL1BsBZeuhBhjIXpESpKWNsfof1o7
+	 ynHIu/p3a0aQbtfSZThHPKhjk9Q0bhXCEBBdla8gXrfZxx3HYqMY3Y3JIAenCbw4qT9UX
+	 ukkdTbECNfxZGsa/b1TyB7Lqe78sJOOTmJUWYsMYFlzAGLrUfdQUFGkc9ihap/ciWKjYn
+	 OMu1nyvLucrgtl0EgEFaXXCcCPTyL3NhUvGu614aIYETp0rf4eeXXNibOaUqAIFUbJXlw
+	 wUYZcfwP9CjF2RJqM033Ize/uQ1cUtwvpW28FcsZr6e4XRQHjae5RHp0s/2AdHgJHxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzWi74V6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="ZBPunm0/";
+	arc=none smtp.remote-ip=160.236.53.162
+Received: from mail-m16023653162.xmail.ntesmail.com (mail-m16023653162.xmail.ntesmail.com [160.236.53.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39864606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 06:29:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB87606A31D
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 06:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB87606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzWi74V6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31221F00936;
-	Thu, 17 Dec 2026 06:29:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797488993;
-	bh=INIvflJrsekzdpILezzA7DuWuC5Rx4KnVUJHKUP2DsY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FzWi74V6PJv8Rk1fwNogeHFxZCzNiHfI5cPBqFwew9+7hTorEATVDSJN6rOtRy4dy
-	 AADNGv32Wsl+t4nZ/oGVyvb0fCg2k0dURN0uTg9izYf5sfB7kvgOZYO5/55QkCRPGB
-	 Uo50HZ9LqIVrW5viihewQf2RNdGxXy5dVU3DkEsvivOV+j4ILZNrlbv8KAUqSINGWi
-	 6NvyMDVIYx5KjRnTAnRP0ivafSQKSo4fkBjB2C3BUnarz6uMChZ6/MkkrFEShAE8j7
-	 HBgSTM5eXeyfdmPLPrlqBTkc81EMDPRJzUijZIorZ+NhO6yLPbjZvbmqI7H++FQQs2
-	 DrJ/iPBu3CDCw==
-Message-ID: <sashiko-outbox-274606@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
- resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ryan Brue" <ryanbrue.dev@gmail.com>
-Cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ZBPunm0/
+Received: from [172.16.12.48] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 714267c5b;
+	Thu, 17 Dec 2026 14:32:37 +0800 (GMT+08:00)
+Message-ID: <dde20ed0-4851-4a79-ac8b-3e845b1363e0@rock-chips.com>
+Date: Thu, 17 Dec 2026 14:32:36 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,117 +48,122 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:29:53 +0000
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, Niklas Cassel <cassel@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Ja Mozart <zhangtao.ma@rock-chips.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Manivannan Sadhasivam <mani@kernel.org>
+Subject: Re: [PATCH] PCI: dw-rockchip: Configure RC port BDF from root bus
+ number
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+References: <20261217040639.1249723-1-shawn.lin@rock-chips.com>
+ <b12e8475-026c-46ec-a26b-9f36d75ead07@oss.qualcomm.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <b12e8475-026c-46ec-a26b-9f36d75ead07@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa282b3e64103a4kunma11d72cd88425
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGU9OTVZIGRhCT0lISE
+	hMTR5WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUJCSU5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=ZBPunm0/c/ignJl8yGEgstYlZEml620PWqYnKeM0Tyoo8UYU0JEvOhx9Ur3nVuOQXiMLNmGVQwWOYRk+wt1IbSxqo+/KxfT36AYoZXvJUqQaxaB7ANgpMvVn+/XEkFT7ZLQXxUxT/A4nC6OoG2wpW7wBEhmfCJwS8uvq08SjRtA=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=/NiYOqX/g87yJz5xZ+dL/R+574p640SHieyO2aVYpvQ=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI/PME: async work in pcie_pme_runtime_resume() races with
-  suspend
-- [Medium] PCI/PME: pcie_pme_runtime_resume() clears port->pme_poll
-  without IRQ
---
+在 2026/12/17 星期四 12:57, Krishna Chaitanya Chundru 写道:
+> 
+> 
+> On 12/17/2026 9:36 AM, Shawn Lin wrote:
+>> According to the Synopsys DWC PCIe databook, section 3.1.1 "Bus and
+>> Device Number":
+>>
+>>    For Downstream Ports, you must configure the bus and device number
+>>    using the app_bus_num and app_dev_num input signals to set the bus
+>>    and device number respectively, in the Requester ID.  The
+>>    PL_APP_BUS_DEV_NUM_STATUS register reflects the value of the bus and
+>>    device number configured by your application.
+>>
+>> The RC port's Requester ID comes from PCIE_CLIENT_PORT_BDF (app_bus_dev
+>> and app_dev_num), which resets to bus 0 and device 0.  If the root bus
+>> is assigned a non-zero bus number, the port's Requester ID no longer
+>> matches the BDF of the root bus.
+>>
+>> Program PCIE_CLIENT_PORT_BDF with the root bus number taken from the
+>> DT bus-range resource and device number 0 before starting the link.
+>> The register's upper 16 bits are per-bit write enables, handled by
+>> FIELD_PREP_WM16().
+>>
+>> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+>> ---
+>>
+>>   drivers/pci/controller/dwc/pcie-dw-rockchip.c | 26 +++++++++++++++++++
+>>   1 file changed, 26 insertions(+)
+>>
+>> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+>> index a5364c51a526..03501a70750a 100644
+>> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+>> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+>> @@ -81,6 +81,11 @@
+>>   #define PCIE_CLIENT_MSG_GEN		0x34
+>>   #define  PME_TURN_OFF			FIELD_PREP_WM16(BIT(4), 1)
+>>   
+>> +/* Port Requester ID (BDF) Register */
+>> +#define PCIE_CLIENT_PORT_BDF		0x0280
+>> +#define  PCIE_CLIENT_BDF_BUS_MASK	GENMASK(15, 8)
+>> +#define  PCIE_CLIENT_BDF_DEV_MASK	GENMASK(7, 3)
+>> +
+>>   /* RASDES TBA information */
+>>   #define PCIE_CLIENT_CDM_RASDES_TBA_INFO_CMN	0x154
+>>   #define  PCIE_CLIENT_CDM_RASDES_TBA_L1_1	BIT(4)
+>> @@ -149,6 +154,17 @@ static void rockchip_pcie_writel_apb(struct rockchip_pcie *rockchip, u32 val,
+>>   	writel_relaxed(val, rockchip->apb_base + reg);
+>>   }
+>>   
+>> +static void rockchip_pcie_set_port_bdf(struct rockchip_pcie *rockchip,
+>> +				       u8 bus, u8 dev)
+>> +{
+>> +	u32 val;
+>> +
+>> +	val = FIELD_PREP_WM16(PCIE_CLIENT_BDF_BUS_MASK, bus) |
+>> +	      FIELD_PREP_WM16(PCIE_CLIENT_BDF_DEV_MASK, dev);
+> As you are hard cording dev to 0x0 always no need to have FIELD_PREP here.
+> 
 
-commit 08278818cbe884695c667d235e43dc0d931af2a3
-Author: Ryan Brue <ryanbrue.dev@gmail.com>
+It makes sense, will remove dev argument together.
 
-PCI/PME: Handle PMEs without an interrupt on runtime resume
+Thanks.
 
-This commit adds a runtime_resume callback to the PCIe PME port service
-driver to schedule its existing PME work item when PCI_EXP_RTSTA_PME is set
-for the root port itself, and downgrades the spurious PME log message to
-debug level.
+> - Krishna Chaitanya.
+>> +
+>> +	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_PORT_BDF);
+>> +}
+>> +
+>>   static void rockchip_pcie_intx_handler(struct irq_desc *desc)
+>>   {
+>>   	struct irq_chip *chip = irq_desc_get_chip(desc);
+>> @@ -445,9 +461,19 @@ static void rockchip_pcie_stop_link(struct dw_pcie *pci)
+>>   static int rockchip_pcie_host_init(struct dw_pcie_rp *pp)
+>>   {
+>>   	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
+>> +	struct rockchip_pcie *rockchip = to_rockchip_pcie(pci);
+>> +	struct resource_entry *bus;
+>> +	u8 bus_num = 0;
+>>   
+>>   	pci->dbi_base2 = pci->dbi_base + PCIE_TYPE0_HDR_DBI2_OFFSET;
+>>   
+>> +	/* Configure the RC port Requester ID from the root bus number */
+>> +	bus = resource_list_first_type(&pp->bridge->windows, IORESOURCE_BUS);
+>> +	if (bus)
+>> +		bus_num = (u8)bus->res->start;
+>> +
+>> +	rockchip_pcie_set_port_bdf(rockchip, bus_num, 0);
+>> +
+>>   	rockchip_pcie_configure_l1ss(pci);
+>>   	rockchip_pcie_enable_l0s(pci);
+>>   	pp->bridge->reset_root_port = rockchip_pcie_rc_reset_root_port;
+> 
+> 
 
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
-
-> diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
-> index 4996cc4789f33..b6a26b692b52e 100644
-> --- a/drivers/pci/pcie/pme.c
-> +++ b/drivers/pci/pcie/pme.c
-
-[ ... ]
-
-> @@ -439,6 +439,31 @@ static int pcie_pme_resume(struct pcie_device *srv)
->  	return 0;
->  }
-> =20
-> +/**
-> + * pcie_pme_runtime_resume - Runtime resume PCIe PME service device.
-> + * @srv: PCIe service device to resume.
-> + *
-> + * Some root ports report a PME from themselves when powered up from D3c=
-old,
-> + * without raising an interrupt.  Handle it, or it wakes the port again =
-on the
-> + * next runtime suspend.
-> + */
-> +static int pcie_pme_runtime_resume(struct pcie_device *srv)
-> +{
-> +	struct pcie_pme_service_data *data =3D get_service_data(srv);
-> +	u32 rtsta;
-> +
-> +	/* The service is being removed. */
-> +	if (!data)
-> +		return 0;
-> +
-> +	pcie_capability_read_dword(srv->port, PCI_EXP_RTSTA, &rtsta);
-> +	if (!PCI_POSSIBLE_ERROR(rtsta) && (rtsta & PCI_EXP_RTSTA_PME) &&
-> +	    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) =3D=3D pci_dev_id(srv->po=
-rt))
-> +		schedule_work(&data->work);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can scheduling data->work asynchronously here race with system or runtime
-suspend?
-
-During system suspend, pci_pm_suspend() calls pm_runtime_resume() right
-before pcie_pme_suspend().  When wakeup is enabled and enable_irq_wake()
-succeeds, pcie_pme_suspend() returns early without setting data->noirq or
-flushing data->work.
-
-CPU0                                kworker
-pci_pm_suspend()
-  pm_runtime_resume()
-    pcie_pme_runtime_resume()
-      schedule_work(&data->work)
-  pcie_pme_suspend()
-    enable_irq_wake() -> return 0
-pci_pm_suspend_noirq()
-  /* port enters D3cold */
-                                    pcie_pme_work_fn()
-                                      read PCI_EXP_RTSTA -> 0xffffffff
-                                      pcie_pme_interrupt_enable(port, true)
-                                        <-- writes 0xffff to PCI_EXP_RTCTL
-
-Because PCI_EXP_RTSTA_PME is still set on suspend, the port can wake
-immediately.  Even after PCI_POSSIBLE_ERROR(rtsta) breaks out of the loop,
-pcie_pme_interrupt_enable() does an unchecked read-modify-write on
-PCI_EXP_RTCTL, writing 0xffff and racing with pci_restore_pcie_state().
-
-The same race applies to runtime suspend since data->work holds no runtime
-PM reference on &srv->port->dev: if the port enters D3cold mid-work,
-pci_check_pme_status() reads 0xffff, writes 0xfeff, and calls
-pm_request_resume(&port->dev).
-
-Handling and clearing the pending PME synchronously in
-pcie_pme_runtime_resume() (or holding a runtime PM reference across
-data->work and flushing it in pcie_pme_suspend()) would avoid these races.
-
-[Severity: Medium]
-Should this path clear port->pme_poll when no PME interrupt occurred?
-
-pcie_pme_work_fn() calls pcie_pme_handle_request(port, pci_dev_id(port)),
-which unconditionally sets port->pme_poll =3D false.  That assumes a native
-PME interrupt proved interrupts work, whereas pci_acpi_wake_dev() only
-clears pme_poll after an ACPI wakeup notification actually fires.
-
-Here data->work is scheduled on a software-initiated runtime resume where
-no interrupt was raised.  Clearing port->pme_poll permanently disables the
-pci_pme_list_scan() D3hot polling fallback for a root port whose native PME
-interrupts may not work.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-clear-root=
--pme-d3cold-v1-1-c3f824b84340@gmail.com?part=3D1
