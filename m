@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541383;
-	b=1ztsvQqbSRc966kSdSGP2eXap3WmuZ/95zGgPk6oL8NN9wHTKwvYE++KHcLoptF9QcHl
-	 6etgswcBaWFrB5Vx+XadnI8mt/nIAkRWcduu9J5P+ByAzgmN+2SL5ewYh/sTbyPoOvCLw
-	 2eWfSAvOplkdjtcxhOOMx45M6Y9j+SFaKE793iEWXsmc8ppbgZEaJEM0MHxM64cEtduJ8
-	 waQmZvsd38n9QB+bZrttKD9Xxrglm6bktyarbaFfd6FrKU/tU0mn++C0Z37Wyp8Rd9MDq
-	 NEUZeS71nES0hVVi+/Mv1gy9GBhX25wKw+8WflzRyb52/XpAF3D8D2Ty2ruAtnY8oAA==
+	t=1797543243;
+	b=tnJX1g/Dr+o5uvZBvNjntX5Lu96ZLqFr7Qgq+ZXU+t874Cm4wxHv9/KajGZl7Z3+jrgu
+	 GL9rmNabWP/keSoZu5TstV68XD+Ut7r23qbsEmpzvjSEM1+4DdqgcjfB0iq3YVjmui8RK
+	 yt1SFwkKWx4gk9xWI6hF0XQJSD+QIOsN2W4YXNJCqQi/duxfjcvKJVKnZRMfmWS6WEwYY
+	 iHPnnZ8h3/8lpsS+ShA4JJWDr7jBphJm//Vk2qKrZ+Lo3lig9NxcRA+WzrF5GEk8rQRXU
+	 W+qQ7jlR6jrfnerx1Ry+JCYubtn8N/bHRAD8+JIvVZRLmb1K0QBzAmLEQ1v2JW5FmJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543243;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=73KnX3hsfY4m1pwFWa9dJgGHfVW3VsWdbahyR0XJA2o=;
-	b=ysrjunmVuOwEA3euMEgLTiT7lXitKja6f/4bZ91yz5ng7yJ7A5CmHFq5i+P0fv/BTfbi
-	 aSB0uOjbCfXj81vlh9bo7xrXNaS/WMiRxYntVBVfK4YQxfLE0n5j/Ya2R/KzBnVQoM6jK
-	 OlbHUTgkBSxC8kwce8xDix41G2VQXdvdz9dICiM4V+SArLvYQQwTFv2BNjXeRVMAGpzfR
-	 1nICxRRTbmqJld1Pxc3bFj7ujtDJ0hFsdEF3Acvpn+DneZE698HmF2ClUh1g8kmiZB/sh
-	 GQUSZCFyUiPTLm1zRwuDAqaLmnMzKTBZfYmPvaWJPjzL/OlKkgFm46uiOzOpq0ueDGg==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oQr0B9XxeVc7zBIaN/aoeQHjuTwT2Oq8e7UCSBhQ418=;
+	b=manDW+3blkZXcIFc3gyP74lr3nrhqYtlSpn5a2DeOwljNk32TC0O4dniIcJhBoqLeZ7B
+	 wGJacP+u9SI3jpWBfF8RMFmD9SNSNSdyMkDx5ceMWr3GMiEn/vdUKCg+B5Xeoo2EN2rIL
+	 qD1FOsp4ipnERIcTr0JJXuYbQwJxCu1bbU4JqLMEwi0p8jBVPONnPlicxvnJkZ9PPOIrN
+	 et8IMMhCkJvrK2Xg7p8httjDX0wkBXEDWZzD1nU7Ekl9l8w9EyQMHmObIPxCMvij/6NX/
+	 pZP7TYcGiJ8EjKp/YhkiSqgUepTiPEDQQcJZCM2Ecl4c23WM5YKGJNaDZvZRvhtjo/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcuiFd5L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f93u2tkp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9704606A31D;
-	Thu, 17 Dec 2026 21:03:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66760606A31D;
+	Thu, 17 Dec 2026 21:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcuiFd5L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F941F000DA;
-	Thu, 17 Dec 2026 21:03:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f93u2tkp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108C11F000DC;
+	Thu, 17 Dec 2026 21:34:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797541383;
-	bh=73KnX3hsfY4m1pwFWa9dJgGHfVW3VsWdbahyR0XJA2o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BcuiFd5LXNVQKrjnmck/WNDB3SRYc0FUeCCJTdJDMeUB+Ff/Q0P2ZQ0BTG3rH+Fzw
-	 9xPTU/E+cAJg7lKqDqBS0R+UkHPopxc1XwF9TUxN0um2c4TsZGAEmX6ijt9oAoRHkG
-	 n50QRPvmgeAAa9c+ew0e5nDB8SgZ44dTU4rT9n2BnIaznwSzrVj1nXussxJFdo0VbA
-	 QyIalrTyk7Cg305bO15hLNpTbYTbM3ATfZrSQ2t3EpZU7Ou8R9rYPF2wG8jfX0GfZx
-	 +2BziS5/loEJhgCgl4Jq8C1xWfJVRNnmCODtBBYnC55IK4AaXKzO+Zw2F0OvsVLibL
-	 0V2TShgGWBb4g==
-Date: Thu, 17 Dec 2026 23:02:58 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Bjorn Helgaas <helgaas@kernel.org>,
-	Stuart Summers <stuart.summers@intel.com>,
-	intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-block@vger.kernel.org,
-	linux-mm@kvack.org, thomas.hellstrom@linux.intel.com,
-	rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com,
-	fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com,
-	matthew.d.roper@intel.com, matthew.brost@intel.com,
-	Logan Gunthorpe <logang@deltatee.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>,
-	Marek Szyprowski <m.szyprowski@samsung.com>
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Message-ID: <20261217210258.GE32164@unreal>
-References: <20261217184021.GA2764435@bhelgaas>
- <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
+	s=k20260515; t=1797543243;
+	bh=oQr0B9XxeVc7zBIaN/aoeQHjuTwT2Oq8e7UCSBhQ418=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=f93u2tkpVedrFMjVryU2CcVPYeLSL6+/cJ2NJ3mqkLs7jaW9sALSW2J/VscKicRlu
+	 CXxSINXE6rUxP02fDeUuNjBP4qexrnQ9S/WBLfh3NajasvEgjdz3asjLpiiZ+VYDlA
+	 DKSHz6jlWfKXRtc2zIhrecI70GSbrm4iW6Wcn5PxRR4i5Nk3DSqEEboJzCZFar0Lfs
+	 EohVSzgmT/QI71xjSOR7+WYnt+BhXXKQyP8YGaz+ovPKDuGmzPmWh5Jd7joQqty2nw
+	 LO99nclHANb9PafeGFIwX4K0qdvPUFq051I3zGRnfGUwU69PziyzNRz/DUzargrAn4
+	 9DT3segm+h7gA==
+Date: Thu, 17 Dec 2026 15:34:01 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Han Gao <gaohan@iscas.ac.cn>
+Cc: Aksh Garg <a-garg7@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Chen Wang <unicorn_wang@outlook.com>,
+	Chen Wang <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>, Han Gao <rabenda.cn@gmail.com>,
+	linux-pci@vger.kernel.org, sophgo@lists.linux.dev,
+	Jingkun Zheng <zhengjingkun@iscas.ac.cn>, stable@vger.kernel.org,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Subject: Re: [PATCH 2/2] PCI: sg2042: Disable the Completion Timeout on
+ Sophgo SG2042 Root Ports
+Message-ID: <20261217213401.GA2780983@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,77 +67,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
+In-Reply-To: <20261214-b4-sg2042-pcie-cto-v1-2-2135fb251015@iscas.ac.cn>
 
-On Thu, Dec 17, 2026 at 08:33:41PM +0000, Robin Murphy wrote:
-> On 2026-12-17 6:40 pm, Bjorn Helgaas wrote:
-> > [+cc other P2PDMA and DMA mapping folks]
-> 
-> Thanks Bjorn.
-> 
-> > On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
-> > > PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
-> > > with no IOVA allocation or dma_capable() check. A client with a DMA mask
-> > > narrower than the provider's BAR bus address is handed an address it cannot
-> > > reach, and silently truncates it.
-> > > 
-> > > Return DMA_MAPPING_ERROR if the client can't support the address width
-> > > requested.
-> 
-> The general principle seems sound, however I'm not sure what the current
-> expectations are WRT whether devices with significant DMA limitations are
-> expected to be supported for P2P at all...
-> 
-> [...]
-> > > diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
-> > > index 873de20a2247..942674d9c058 100644
-> > > --- a/include/linux/pci-p2pdma.h
-> > > +++ b/include/linux/pci-p2pdma.h
-> > > @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state *state, struct device *dev,
-> > >    * pci_p2pdma_bus_addr_map - Translate a physical address to a bus address
-> > >    *			     for a PCI_P2PDMA_MAP_BUS_ADDR transfer.
-> > >    * @provider:	P2P provider structure
-> > > + * @dev:	client device performing the DMA
-> > >    * @paddr:	physical address to map
-> > > + * @size:	length of the range
-> > >    *
-> > >    * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
-> > > + *
-> > > + * Such a transfer bypasses IOVA allocation and DMA address translation, so
-> > > + * nothing else ensures that the provider's bus address fits within the
-> > > + * client's DMA mask.
-> > > + *
-> > > + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot reach it.
-> > >    */
-> > >   static inline dma_addr_t
-> > > -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, phys_addr_t paddr)
-> > > +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct device *dev,
-> > > +			phys_addr_t paddr, size_t size)
-> > >   {
-> > > -	return paddr + provider->bus_offset;
-> > > +	dma_addr_t addr = paddr + provider->bus_offset;
-> > > +
-> > > +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
-> > > +					   dev->bus_dma_limit))
-> 
-> For PCI, bus_dma_limit almost always represents a constraint of how the host
-> bridge is wired to the upstream system interconnect beyond; I don't believe
-> PCI bridges are allowed to truncate addresses *within* a hierarchy so I
-> wouldn't think it applies here.
+[+cc amdgpu folks]
 
-I got the same impression from the spec: only the requester's DMA width
-limitations matter. Bridge doesn't mangle addresses and transfers TLPs
-as is.
-
-Thanks
-
+On Mon, Dec 14, 2026 at 04:06:20AM +0800, Han Gao wrote:
+> On Milk-V Pioneer v1.3 with an AMD Radeon RX 6400, the Root Port records
+> Completion Timeout and Unexpected Completion errors during every amdgpu
+> PSP memory training. Some boots hang during the training.
 > 
-> Thanks,
-> Robin.
+> During the training, a single register read can take more than 400 ms.
+> The SG2042 Root Ports support only Completion Timeout range B, which
+> ends at 210 ms, so no supported timeout value is long enough.
+
+Why is this only a problem on SG2042?  It seems like at least partly
+a Radeon RX 6400 issue if a read takes 400 ms.  The PCIe spec default
+Completion Timeout is 50 us to 50 ms.
+
+> Disable the Completion Timeout on the SG2042 Root Ports, as pcie-qcom
+> does for some Qualcomm controllers. With this change, the Root Port
+> recorded neither error in 40 consecutive cold boots, and amdgpu
+> initialization completed in all of them.
 > 
-> > > +		return DMA_MAPPING_ERROR;
-> > > +
-> > > +	return addr;
-> > >   }
-> > >   #endif /* _LINUX_PCI_P2P_H */
+> Reported-by: Jingkun Zheng <zhengjingkun@iscas.ac.cn>
+> Fixes: 1c72774df028 ("PCI: sg2042: Add Sophgo SG2042 PCIe driver")
+> Cc: stable@vger.kernel.org # 7.1.x
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> ---
+>  drivers/pci/controller/cadence/pcie-sg2042.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/pci/controller/cadence/pcie-sg2042.c b/drivers/pci/controller/cadence/pcie-sg2042.c
+> index 265246aa18fdee98c09ccc28671138e04a77d31f..d226afdd303ac695e08122a8eb3607d7a154e046 100644
+> --- a/drivers/pci/controller/cadence/pcie-sg2042.c
+> +++ b/drivers/pci/controller/cadence/pcie-sg2042.c
+> @@ -49,6 +49,7 @@ static int sg2042_pcie_probe(struct platform_device *pdev)
+>  	rc = pci_host_bridge_priv(bridge);
+>  	rc->quirk_broken_aspm_l0s = 1;
+>  	rc->quirk_broken_aspm_l1 = 1;
+> +	rc->quirk_disable_cpl_timeout = 1;
+>  	pcie = &rc->pcie;
+>  	pcie->dev = dev;
+>  
+> 
+> -- 
+> 2.47.3
 > 
