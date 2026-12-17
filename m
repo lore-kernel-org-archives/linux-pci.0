@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527017;
-	b=YEJ+UbNIFB29cx1fTH7UgSVFl0kyu8xSLBGesa3+sq2FTWkVcLH1nm3nxmYFEZwg98Ib
-	 BMt3rDpIGpcEbh8iVhgWUwZnkus5g9GIbV5CvnSUiGW6H/Y4DdKl/GAQAlwKgAnxWL5ig
-	 kOncNS1rXAwEmLk1HobMjWbAHy4HmXPay/OjgHyU4SPe0oGJkBANQcAUkanGoZiURtpsB
-	 CN6WA+E1t6Z7y8lEbZXvr6Dk5ZLrP3ZltnpCge9DYF0M06lO4OEO6cD8BMrKZW22OdXjE
-	 ucPYmdSc1kILQSnQ6KDaRyRqTKsctUVStizk85/oKfo2p7qEupSJHvsBvZkh+jvP+7A==
+	t=1797527049;
+	b=zvnDVFeCfu8903jz65f1b7/+zKiTCYQjzSob49O/w6XH2JDVMfvpSJD4XIMM1RMbqbBz
+	 if17VzvzKE+kauU3umTgkP1LfllUbgwNiEI/pZ+DzSejN7g/a9wMZukdvEj4+m27O+fDl
+	 CWdsNgP0+9qFLHPwl0lDgKMjQpTdpRo2XRORXvYU5Xv76Ni6kFrylSK1u250dhA01Keej
+	 5tgV9ubj8wLeU27+Mk3V/6eeAjTktxtDZpi/aoZSaYtLVrmHYyc2erUbDtP/dnL+iEChn
+	 dqX6b/mg9sc8/CcGHmJykbOt4fefteBUYZD0l3tvtZm2gXr14/10ZkSSko9gTcKVnIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527017;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SgYXq7f4nT/n2WoH8QJm6wUGQczyKVXv+X06rBzRK4Y=;
-	b=WRVmING+UtqaSjW5X1D7hZiH2q+ELUTMtETkTL6njd+cpQT4N/lXweDWCYgdvq90/UIv
-	 ZsdislNKPVfbfNPEDovWy7cXWHC8WM1dL1VltLVEmnDWjb9ruVB9gBMBBb6tOjQler0lQ
-	 yWJxN+yctrUvWjofh0jR6Di7wRAPlko01sJk527eZP1ivRHexEttWT6VIuePr9TzKhEob
-	 MqXd279q73KIsfqriBaZeasa9Reo8BIZxCOaCq86hj9qgoHm59Md1zHweN5ZGUQaE4F/T
-	 Pm5UsBf7WZS3YeNp+qJKEr4/fVxMBm9EibRdwUoKCStOKzX2bHu/pFeUxE/2Ip/YkNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527049;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6a/qhkFXFXr473h9p2nflw5gl9oxNDxy5BlkH4YsLBY=;
+	b=DDtA2ot6xVdyesc8XK2V/cpBqt4MtI3l1ItD+bq5aSZiPZD2MXQj7TD9a/p1D3z2gCrH
+	 d2qDrGO0MszEOtGQHxNPFQHXbRYv431Rg6Zyw5C3xwTdXbCiZ4eRRhAW54KiFtBG0ZeXW
+	 M3f9b92/vMy3bR+iJ1Q5fohqdgKyR+nnBUk12++FiquFkR+m40EMtfb4Xex61N+CEAkpF
+	 2gWOLV4KzjwJy/zl3EeSEqqX4k5ndby8qByresw317c+i+fsC930orl50mMNK4Lvw1hJk
+	 B/Xl5XlX6IFSxbXKk2yXSOnqJ76rsUi2KSYagrIcF3B9sMZQsNwBnL1mcTqKQ2eSS1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYfG4hV9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E61606A877;
-	Thu, 17 Dec 2026 17:03:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E61606A877
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id 0FCE6C17;
-	Thu, 17 Dec 2026 18:03:32 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id D7DC66011B0F; Thu, 17 Dec 2026 18:03:31 +0100 (CET)
-Date: Thu, 17 Dec 2026 18:03:31 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Aviv Bakal <avivb@amazon.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Bjoern Doebel <doebel@amazon.de>, Zeev Zilberman <zeev@amazon.com>,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] PCI/PM: Let EARLY fixups mark PME from
- D3hot/D3cold as broken
-Message-ID: <ayQV49uCJgU0KOXb@wunner.de>
-References: <20261216120436.3025160-1-avivb@amazon.com>
- <20261216120436.3025160-3-avivb@amazon.com>
- <ayLYXZGcceXwQGdg@wunner.de>
- <20261217162008.4060010-1-avivb@amazon.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDA6606A336;
+	Thu, 17 Dec 2026 17:04:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYfG4hV9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C6C1F000DC;
+	Thu, 17 Dec 2026 17:04:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797527048;
+	bh=6a/qhkFXFXr473h9p2nflw5gl9oxNDxy5BlkH4YsLBY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=fYfG4hV9rIav9w1Wv8tfD4pyRl6CYaAvOqv60WCkx/sig2yJmjzZ7FKh36KtshYlc
+	 CdCPwUAUzyxIF8nk9ofAsKBXWL+AvjSDM+WJP3B4XBynu6b3M8yceGMwUtAzPqlLOq
+	 NQGi5aBAtHf6YZ5rs50UIxS8zG6pEPz1/oeIG5CnSw7HrpP3fhgVZ4aW6HMMzymWTL
+	 WR9w+21Y2dxC1A8F+sJIsPU1OOzP/E/71F7NORs3jQ6wmwlDapvGwQOFV4Lh38RJdc
+	 J/PnpFfxPtTZQXZ3VQtMgOC+3G8z4b8iWk32axEkzYE4ipZKfuBVzxzu/bgeOOKKdn
+	 YC94CJVh+loRg==
+Date: Thu, 17 Dec 2026 17:03:55 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
+Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
+ <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rientjes
+ <rientjes@google.com>, John.Kariuki@amd.com, Kinsey Ho
+ <kinseyho@google.com>, Mario Limonciello <mario.limonciello@amd.com>,
+ PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
+ Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
+ Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 09/25] dmaengine: sdxi: Allocate administrative
+ context
+Message-ID: <20261217170355.3f3e5cc7@jic23-hlaptop>
+In-Reply-To: <20261103-sdxi-base-v4-9-3668ccc7aab8@amd.com>
+References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
+	<20261103-sdxi-base-v4-9-3668ccc7aab8@amd.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,33 +68,90 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217162008.4060010-1-avivb@amazon.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 06:20:08PM +0200, Aviv Bakal wrote:
-> On Wed, Dec 16, 2026 at 07:28:45PM +0100, Lukas Wunner wrote:
-> > Could you try using a final fixup and recompute bridge_d3 either with
-> >
-> > 	pdev->bridge_d3 = pci_bridge_d3_possible(pdev);
-> >
-> > or maybe pci_bridge_d3_update().  (The latter is actually called for
-> > Endpoints below the bridge.)
-> >
-> > That would avoid the need for the no_pme_d3 flag.
-> 
-> That would work in practice, since nothing else calls
-> pci_bridge_d3_possible() between pci_pm_init() and the final fixup.
-> But its return value would still change after pci_pm_init() has
-> called it, which contradicts its kernel-doc ("constant across the
-> entire lifetime of the bridge"). Marking the device in an early fixup
-> keeps it constant from the first call, so I'd prefer to keep that, at
-> the cost of one bit in struct pci_dev.
-> 
-> If you still prefer the final fixup, I'll switch to it in v4.
+On Tue, 03 Nov 2026 20:49:50 -0600
+Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
 
-I'd prefer the final fixup.
+> From: Nathan Lynch <nathan.lynch@amd.com>
+>=20
+> Allocate the administrative context=E2=80=99s control structures and regi=
+ster
+> device-managed cleanup.
+>=20
+> Co-developed-by: Wei Huang <wei.huang2@amd.com>
+> Signed-off-by: Wei Huang <wei.huang2@amd.com>
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 
-Thanks,
+Some minor stuff inline.
 
-Lukas
+> ---
+>  drivers/dma/sdxi/Makefile  |   4 +-
+>  drivers/dma/sdxi/context.c | 101 +++++++++++++++++++++++++++++++++++++++=
+++++++
+>  drivers/dma/sdxi/context.h |  36 ++++++++++++++++
+>  drivers/dma/sdxi/device.c  |  12 ++++++
+>  drivers/dma/sdxi/hw.h      |  27 ++++++++++++
+>  drivers/dma/sdxi/sdxi.h    |   2 +
+>  6 files changed, 181 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/dma/sdxi/Makefile b/drivers/dma/sdxi/Makefile
+> index 0006edf74d86..cdf8a455077b 100644
+> --- a/drivers/dma/sdxi/Makefile
+> +++ b/drivers/dma/sdxi/Makefile
+> @@ -1,6 +1,8 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  obj-$(CONFIG_SDXI_CORE) +=3D sdxi-core.o
+> -sdxi-core-y :=3D device.o
+> +sdxi-core-y :=3D \
+> +	context.o     \
+> +	device.o
+
+Another trivial place to avoid churn.
+
+> =20
+>  obj-$(CONFIG_SDXI_PCI) +=3D sdxi-pci.o
+>  sdxi-pci-y :=3D pci.o
+> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
+> new file mode 100644
+> index 000000000000..4132618ae17a
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/context.c
+
+> +
+> +DEFINE_FREE(sdxi_cxt, struct sdxi_cxt *, if (_T) sdxi_free_cxt(_T))
+> +
+> +/* Allocate a context and its control structure hierarchy in memory. */
+> +static struct sdxi_cxt *sdxi_alloc_cxt(struct sdxi_dev *sdxi)
+> +{
+> +	struct device *dev =3D sdxi->dev;
+> +	struct sdxi_cxt *cxt __free(sdxi_cxt) =3D kzalloc(sizeof(*cxt), GFP_KER=
+NEL);
+
+kzalloc_obj()
+
+> +
+> +	if (!cxt)
+> +		return NULL;
+> +
+> +	cxt->sdxi =3D sdxi;
+> +
+> +	cxt->sq =3D sdxi_sq_alloc(sdxi, DEFAULT_DESC_RING_ENTRIES);
+> +	if (!cxt->sq)
+> +		return NULL;
+> +
+> +	cxt->akey_table =3D dma_alloc_coherent(dev, sizeof(*cxt->akey_table),
+> +					     &cxt->akey_table_dma, GFP_KERNEL);
+> +	if (!cxt->akey_table)
+> +		return NULL;
+> +
+> +	cxt->cxt_ctl =3D dma_pool_zalloc(sdxi->cxt_ctl_pool, GFP_KERNEL,
+> +				       &cxt->cxt_ctl_dma);
+> +	if (!cxt->cxt_ctl)
+> +		return NULL;
+> +
+> +	return_ptr(cxt);
+> +}
+
+
