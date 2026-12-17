@@ -1,64 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523913;
-	b=LBoMPXlrSeE0ozPBLc3L7iri9uvg9mMPykhQhvEVyEfFVvy6xcm89YOLTGJU0ckTbC7x
-	 ITqNFUFLlSOWBJQbpdjgguTCwYkeI78Dvfl2yhqxYZrV5GLp5p8CsYhPzPxi/6mOO6zpa
-	 fGxaD7kusELKAVEPkfTTCheIjNT8ZXNj0ZPrhZJ+zoy7f5hYaEKpoE6XmihDJjSPRhaFV
-	 wd/BhGIXoHrV7YR7Q22lLRvFCQ3d9DFABJYi9hoU8Tr5Bg8+o8qpH2IeVY4IdL5AoJgt8
-	 gMVFDRL/NC4PXQX3tjD+i6LsRdNi1eUGjB5iBYrXXBvneo9XL9NvPj/FEcj03Y7Ymlw==
+	t=1797524409;
+	b=t1jpH9u3ZHNf3cV80KB0V/m3qOefLaf2EHOU4g3nkK9USo4WUnpbc13/akXZ5zKdn/2e
+	 HbQkf6aHSeVsc5mTLKnRENSyUHMKV4LN/MB9frR6PwW1UkHJiY+JblOPcpqgOeWoR1Vfd
+	 1hsHl/ICA06Nd42EZ0yUaqwrQ6pdn+hdgFpUCZ7FJ2iHdgWjbek917NxnxGM+YhGFSsj5
+	 SDHOeMojwTU9hR3JE4/9xxJmUJ9jk1oeYfr9sIIZC/AD8xLnY49j8i23hTLtLvFTBHW1K
+	 wjcaw6iJfLfK/SB28ziQi0JnXnynsIo2t24Kz3RRnqKi/ODgoTEhhNfKX48Ysx9a0OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523913;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gUizLZSgvMDTjEw26BTOfG/C+Dk8sYTnM4htkOiTIS0=;
-	b=xTKqAo9sb+NnGMSiN+OzLELePR6rcYXUeL17kM3tIO9kxwMmE0KtkR7GkPGVNs7CbSdW
-	 pcna04WJURZ/1A2vuxsUnDtV+JrslnOZ1yLfbOS1xovMD2HHIciFvGKCepWF25FIxn51C
-	 kVqBeSBy/ZydOvo1N/qtjxoMwfKjCDTpcli5cTBL7yWC3EAypfJQ3M3U85e2TWXfTh3VF
-	 Rut7bWdDQP0UlQ54Ud1ofb7FkL4kc/71ozqVhE3e4S/CAqIcHvOLf9gj6Gku31lXR6OQu
-	 NCBtdkkdHpmDKgvS3mTgj4ZIEE+5IXoUeHv2as8F5IhCfzziyI5gk78i1BuzFF3PVKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524409;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=xFv3l8oNcVxtHg2tm87QyrY/42pwyzlclTHiLjquC+o=;
+	b=CLPhWPWWN6aN/rB8L68FP7z0YOQL51ks06MDPjIHBWo7FE76EdGuOZ4s9mWQurKaZYQf
+	 cXiHyp4+qWqunE8SOPaFArt+0s4R4ctLB4y8YSi2/jlv2YtIhV6iIv490pdnkhbhHeEsz
+	 2UXcuJ+g2iQe+Kt3ufIAqjii/p76nVof1qU9D/fbBmyX7hghmBJa48Z8uHRk77NQ8LgNj
+	 ANv7ThbfYK63ugY6eUaYM4vmRYGWOmpm22mjcaxnmD4GKPWwV0thEmCvy6rhTfEbISo/A
+	 bN89Cvc+ZSzhxzvA26IeTFapSPr1eHXjhei/UWTmr5bdq5RZRUjRK3soXZWWRrNV4Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5mNlvwh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Ci4vfFvp;
+	arc=none smtp.remote-ip=52.34.181.151
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60528606A31D;
-	Thu, 17 Dec 2026 16:11:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A79B606A689;
+	Thu, 17 Dec 2026 16:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A79B606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5mNlvwh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749741F0181D;
-	Thu, 17 Dec 2026 16:11:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523913;
-	bh=gUizLZSgvMDTjEw26BTOfG/C+Dk8sYTnM4htkOiTIS0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=l5mNlvwhFBl+YP3htLBQ0NAuEauZ+b808xG7FAcw/T3wwMs4KT5bErTjK2cPY8zxk
-	 GeFhMSx4QRsre431fQm67KYeTLo6t7AVolXskM+vTywXvQMBxW8BEvIPvCG9Q0SHtg
-	 FjKcJaSn5cVg6fF9bM47LFI1cY3YCc9P3EWN421+/STXdgk3/6Y3ygzGnkSExImMvP
-	 kU9P9obz8otz+Y/socoXXtl+c+eHrKQ0i8R04E25CpKsw/zA6qE/8zL66MFGahLWOF
-	 TR3H59hyuQaOWdQHCbcx0bu5YqvPdD59V8wR+qkEoApQ/KGe/ppRDwJV4igTW0wGLB
-	 KdP50gWEuRKtA==
-Date: Thu, 17 Dec 2026 16:11:41 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
-Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
- <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rientjes
- <rientjes@google.com>, John.Kariuki@amd.com, Kinsey Ho
- <kinseyho@google.com>, Mario Limonciello <mario.limonciello@amd.com>,
- PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
- Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
- Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
- dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 05/25] dmaengine: sdxi: Feature discovery and initial
- configuration
-Message-ID: <20261217161141.0e020f40@jic23-hlaptop>
-In-Reply-To: <20261103-sdxi-base-v4-5-3668ccc7aab8@amd.com>
-References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
-	<20261103-sdxi-base-v4-5-3668ccc7aab8@amd.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Ci4vfFvp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797524409; x=1829060409;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=xFv3l8oNcVxtHg2tm87QyrY/42pwyzlclTHiLjquC+o=;
+  b=Ci4vfFvpn9fw28w8JBlWhAzH0caZLNakVKijdHLtT+fruGDed1CShd0z
+   99S1EnFPZn3C74eYz4EHwMu6CSNZ9IHlhTdTQQmP87I3LHYM6gg9wk98I
+   N77Yftz08VZJ4/YfhKmP82EL3eMnSbx/ZhnJqZmhqMpS5mbcJ+oOp43fn
+   692qcXgS8kjL567ttxrrmzRD4b0OgqGD4Lh2ORLz8GGfKK4wPXs2v64wA
+   MXUO6WOx6F/HQZS8fYSSxJ07SZjeRxmsge3UA9Wf3HpP9D+49hVRrAvzu
+   zRRF4+rjAZGokZfy7Jk6fY91OEDtrEOUcudrVnNqkVHZj1ty/d53cOchR
+   Q==;
+X-CSE-ConnectionGUID: fiEH0ZcbSW2e6GAgZNQANg==
+X-CSE-MsgGUID: FY18EjbCS1aSWDENDozjfw==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37286771"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:20:07 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:21885]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.51.75:2525] with esmtp (Farcaster)
+ id e88b1dd4-0fce-40c7-92a2-edd3943aeb68; Thu, 17 Dec 2026 16:20:06 +0000 (UTC)
+X-Farcaster-Flow-ID: e88b1dd4-0fce-40c7-92a2-edd3943aeb68
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:20:06 +0000
+Received: from dev-dsk-avivb-1a-8cc559d6.eu-west-1.amazon.com (172.19.102.34)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:20:04 +0000
+From: Aviv Bakal <avivb@amazon.com>
+To: Lukas Wunner <lukas@wunner.de>
+CC: Bjorn Helgaas <bhelgaas@google.com>, Manivannan Sadhasivam
+	<manivannan.sadhasivam@oss.qualcomm.com>, Kuppuswamy Sathyanarayanan
+	<sathyanarayanan.kuppuswamy@linux.intel.com>, Bjoern Doebel
+	<doebel@amazon.de>, Zeev Zilberman <zeev@amazon.com>,
+	<linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH v3 1/3] PCI/PM: Keep hotplug ports out of D3 if they can't signal PME from D3hot
+Date: Thu, 17 Dec 2026 18:19:58 +0200
+Message-ID: <20261217161958.4059815-1-avivb@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <ayLXqjD6qCCPVuUr@wunner.de>
+References: <20261216120436.3025160-1-avivb@amazon.com> <20261216120436.3025160-2-avivb@amazon.com> <ayLXqjD6qCCPVuUr@wunner.de>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -68,121 +88,28 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Tue, 03 Nov 2026 20:49:46 -0600
-Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
+On Wed, Dec 16, 2026 at 07:25:46PM +0100, Lukas Wunner wrote:
+> Is this really pciehp-specific?  If a bridge can't signal PME from
+> D3hot, it probably shouldn't be put into that state irrespective
+> whether it's hotplug-capable.  It might want to signal wakeup
+> for other reasons than a hotplug event.
 
-> From: Nathan Lynch <nathan.lynch@amd.com>
-> 
-> Discover the stopped function's version, doorbell stride, supported
-> operation groups, and context and buffer limits. Apply the driver
-> configuration to MMIO_CTL2 after function preparation has removed
-> inherited state.
-> 
-> Add capability fields and device bookkeeping. Report the SDXI version implemented by the function.
-> 
-> Co-developed-by: Wei Huang <wei.huang2@amd.com>
-> Signed-off-by: Wei Huang <wei.huang2@amd.com>
-> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
-One superficial thing.
+You're right that such a port may also fail to forward PME Messages
+from devices below it. But dropping is_pciehp would also keep
+non-hotplug ports without PME from D3hot in D0, and change behavior
+on systems where nobody reported a problem. For hotplug ports the
+failure is concrete: pciehp relies on PME to resume the port on a
+slot event. So I'd prefer to keep this patch limited to hotplug
+ports.
 
-> ---
->  drivers/dma/sdxi/device.c | 47 ++++++++++++++++++++++++++++++++++++++++++++++-
->  drivers/dma/sdxi/mmio.h   | 13 +++++++++++++
->  drivers/dma/sdxi/sdxi.h   |  6 ++++++
->  3 files changed, 65 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/dma/sdxi/device.c b/drivers/dma/sdxi/device.c
-> index 23a75beb6912..c03af5833414 100644
-> --- a/drivers/dma/sdxi/device.c
-> +++ b/drivers/dma/sdxi/device.c
+> I'd drop the code comment.
 
-> +/*
-> + * See SDXI 1.0 4.1.8 Activation of the SDXI Function by Software.
-> + */
-> +static int sdxi_fn_activate(struct sdxi_dev *sdxi)
-> +{
-> +	u64 version, cap0, cap1, ctl2;
-> +
-> +	version = sdxi_read64(sdxi, SDXI_MMIO_VERSION);
-> +	dev_info(sdxi->dev, "SDXI %llu.%llu device found\n",
-> +		  FIELD_GET(SDXI_MMIO_VERSION_MAJOR, version),
-> +		  FIELD_GET(SDXI_MMIO_VERSION_MINOR, version));
-> +
-> +	/* Read capabilities and features. */
-> +	cap0 = sdxi_read64(sdxi, SDXI_MMIO_CAP0);
-> +	sdxi->db_stride = SZ_4K;
-> +	sdxi->db_stride *= 1U << FIELD_GET(SDXI_MMIO_CAP0_DB_STRIDE, cap0);
-> +
-> +	cap1 = sdxi_read64(sdxi, SDXI_MMIO_CAP1);
-> +	sdxi->op_grp_cap = FIELD_GET(SDXI_MMIO_CAP1_OPB_000_CAP, cap1);
-> +	sdxi->max_buffer = FIELD_GET(SDXI_MMIO_CAP1_MAX_BUFFER, cap1);
-> +	dma_set_max_seg_size(sdxi->dev,
-> +			     min((u64)SZ_2M << sdxi->max_buffer, U32_MAX));
-> +	sdxi->max_cxtid = FIELD_GET(SDXI_MMIO_CAP1_MAX_CXT, cap1);
-> +
-> +	/* Apply our configuration. */
-> +	ctl2 = FIELD_PREP(SDXI_MMIO_CTL2_MAX_CXT, sdxi->max_cxtid);
-> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_MAX_BUFFER,
-> +			   sdxi->max_buffer);
-Easily fits on one line. If this is churn reduction for some future
-patch then this fine, otherwise check series one more time for places you
-can avoid unnecessary wrapping. I'm not sure if dmaengine subsystem folk are
-happy with greater than 80 for occasional readability reasons. If they
-are then there are lots of places that may be useful.
+Will do.
 
-Jonathan
-
-
-> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_MAX_AKEY_SZ,
-> +			   FIELD_GET(SDXI_MMIO_CAP1_MAX_AKEY_SZ, cap1));
-> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_OPB_000_AVL,
-> +			   FIELD_GET(SDXI_MMIO_CAP1_OPB_000_CAP, cap1));
-> +	sdxi_write64(sdxi, SDXI_MMIO_CTL2, ctl2);
-> +
-> +	return 0;
-> +}
-> +
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Thanks,
+Aviv
