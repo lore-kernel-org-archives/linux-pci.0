@@ -1,51 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540092;
-	b=34i+1NDGCSzJMkIz3wuVdbGJchmX/kGKXAkUYdU15DIgzBVIj2rywwPCadWdLisi0ASx
-	 B3Opk1+FYAHp4z9EMO78qOLp0CyJbr0tYp3pAGmxLXatbcAZkDvExQkAneigdU4hGX6om
-	 q/aLEXeSluqQw9RvvQw7cVK/tFTAGLj/C6n0EegknS/8oUUvE8hdJ21n1ZhZe5hwYC1Jm
-	 6SX2KU+moihnO3Z2y8SlEPtRgDHEyC+gefLJyyw0PiJpGGKlPnV22ZstjohadYiUNLCpN
-	 H/Lfn87/9BNFbnlPmrul20snbqzWwb9pMjNfrbMQfQve9uLm6YEzAvIEo9EMCkwHkQg==
+	t=1797540355;
+	b=OmtAI2dr8IMpz7aX5EUD278jKrXViG46Baugt7yHH3c7nd0Kwx87Zyxai/iUqDK8KOrL
+	 r5IezWfltNECvrV7RcEA25U7NhkTZqS4n/RjuM09wrZ5Spl7mdJRPOYhOg6/jgJzlIauL
+	 fM+67xxHYbcB3p9O5e8O+VbE5rS1ROd1aMQf4+QVZJ7gn21dN8tCCSYJu7j/vf7LxnK0T
+	 VdTrIhmzylqzxbGxy3AKgI2OhiNJ7IRnEm4WHeYXjrsx+xq8ENI0gP5aiA5AIS66MXVHM
+	 bP7SqNfbz0AiwndB6WXjDJAfwvykprO6WenSsR5vrcMmVLaYFo6W8ODNUoQKeD8fGxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540092;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=NgBT1u9aUlhLGUPUPR6Zl/ZE2AX3YrYw1ZEBNGBEOfo=;
-	b=n+SAGeikYLVZnwlXO4qDXICJM/Z3dwHF4lzWJV00CVz6JDWAZcnyO28zhUUPOMZC4j3g
-	 59EUd+9dETmSS/FQKd6vOmMzLTu0nXNSDboDqSelkK4dVeH16mLi/F/rV6ppF6/Q/ptQg
-	 0Ku0q7hB2/kSFqDyQGCWFucxh9Tn5/zCz+0knCRIoZj5ZJYthU1OEBA3Dzdtsl4DKAUy3
-	 LbWvWaO/93NKgG7iFBJVOEbGTWs39EV8y/w817lY6lkxVvF8Ju2C3WS3o5Md4/ri0cUrJ
-	 +EkfJehQCsMC8b97gckE7EH+OV4171RMhw2AqWrf6MDTYO6fyLHL4Q9V2rQEClwJQVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540355;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qobEsKClCSbbAbobTCyYIgfXBLkdE2F38MaPzmshDOM=;
+	b=YEiIY7rKkU6hd+/veAZCGj45ZtPZuk8kHZh2qTEMtmpoENVibtwKizCJZKnenYoN3fq0
+	 UvUC11nj8ExM2ufas9FzM3LYaqatEQSWGNPLDSb89dqwmc+9MpokuFcGbokIPW3BHM1yx
+	 f7iWQyREr58j2b0m2J94lsl8dvuHLHin77RCNDsUzOfv6x687c07PpB2/kARdW1TpZPmX
+	 sVd7MGUXywpPAcKaM5W43RBn04vaVvi47cIN4GdUMJi4nw/AUVJVp8SBlCJQzqVy0hLQW
+	 Z/gGCCWEBL5LE6G+6P/TUjUBCMpIOxENbSnzsrfcyuCFemYJrZbkvdU1SE05ydmTHbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=delta4.net;
-	spf=pass smtp.mailfrom=delta4.net;
-	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=SXmou2ux;
-	arc=none smtp.remote-ip=193.26.158.167
-Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F484606A31D;
-	Thu, 17 Dec 2026 20:41:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F484606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cpYVqo9U;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45F87606A323;
+	Thu, 17 Dec 2026 20:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F87606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=SXmou2ux
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A0EB960E1F;
-	Thu, 17 Dec 2026 21:41:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
-	t=1797540083; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=NgBT1u9aUlhLGUPUPR6Zl/ZE2AX3YrYw1ZEBNGBEOfo=;
-	b=SXmou2uxVdtD5kdKP7JzliwtqSFRg2YGl/H29DaVqbNdmptZlrO/KPb26SJdn7lkwbASvQ
-	Epfhyo7JE6on9/uj9hczUGHk0Sb3LlRacqtENgaxoeL85Mm9bLdZjJFCAZ73e0yzZpsGrn
-	kX/7JM0fdMYvxc92pCEt4cRreDjkQrpK9bl5Xu59roGdx4Pj2xXcyPbWMhS1fowVpZG7IP
-	UZvOOrVaCDuFtIuNIe9Sn1CNMl5QFtm+q6txZ/0cx4iss9Tdt1rejKJ783qtvANM/XiWCn
-	DSSlXhKCKPouN9ON7f/8BAAP/xmBywOor2mZYMomlQoPkSxXK2WQ5g1hIUy4aA==
-Message-ID: <19e4468b-2a54-42f4-be26-b32d0120d6ab@delta4.net>
-Date: Thu, 17 Dec 2026 21:41:19 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cpYVqo9U
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A6BC0143D;
+	Thu, 17 Dec 2026 12:45:50 -0800 (PST)
+Received: from [10.57.33.50] (unknown [10.57.33.50])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8A2163F628;
+	Thu, 17 Dec 2026 12:45:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797540353; bh=BmUN406mXjehgXrzwyqPN8EvTsSQSKG2WAzhuHfBM+Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=cpYVqo9UBCQ5fwhK84M7AVgu/UUdFvJtE685/9RA1+Y9kDDPUEiT/7nfMc+J0ttro
+	 LWXk47BYKSt8NkoXrUF4JzkZIYGmot5eb/Jrt72bEhvMe2E0HH6lq5NPqFO6RBMtDZ
+	 f0rh6/+bASUJv3xZxqxpGdr0Jk2tdiuO6iat15+w=
+Message-ID: <e358830e-9d52-4caf-8d76-468a7501e05f@arm.com>
+Date: Thu, 17 Dec 2026 20:45:48 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -56,70 +54,67 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-To: Mario Limonciello <superm1@kernel.org>,
- Michal Pecio <michal.pecio@gmail.com>
-Cc: "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
- "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
-References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
- <20261211194613.1558106-1-acaringi@redhat.com>
- <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
- <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
- <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
- <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
- <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
- <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
- <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
- <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
- <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
- <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
- <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
- <20261217122801.636af6bb.michal.pecio@gmail.com>
- <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
- <62c4fc91-c104-4e30-9342-18ae4f9b916e@delta4.net>
- <20261217181101.62faeb4e.michal.pecio@gmail.com>
- <f117610d-b06b-4973-884e-2d63798a3470@delta4.net>
- <fe4aee42-9251-4c74-9687-c215f38fe10b@kernel.org>
-Content-Language: en-US
-From: Philipp Plocke <philipp.plocke@delta4.net>
-In-Reply-To: <fe4aee42-9251-4c74-9687-c215f38fe10b@kernel.org>
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+To: Logan Gunthorpe <logang@deltatee.com>, Bjorn Helgaas
+ <helgaas@kernel.org>, Stuart Summers <stuart.summers@intel.com>
+Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org,
+ iommu@lists.linux.dev, linux-block@vger.kernel.org, linux-mm@kvack.org,
+ thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
+ alan.previn.teres.alexis@intel.com, fei.yang@intel.com,
+ anoop.c.vijay@intel.com, riana.tauro@intel.com, matthew.d.roper@intel.com,
+ matthew.brost@intel.com, Leon Romanovsky <leonro@nvidia.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>,
+ Marek Szyprowski <m.szyprowski@samsung.com>
+References: <20261217184021.GA2764435@bhelgaas>
+ <12032760-a91e-43b9-a3b2-079a65897ea3@deltatee.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <12032760-a91e-43b9-a3b2-079a65897ea3@deltatee.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Mario,
+On 2026-12-17 8:27 pm, Logan Gunthorpe wrote:
+> 
+> 
+> On 2026-12-17 12:40 p.m., Bjorn Helgaas wrote:
+>> [+cc other P2PDMA and DMA mapping folks]
+>>
+>> On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+>>> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
+>>> with no IOVA allocation or dma_capable() check. A client with a DMA mask
+>>> narrower than the provider's BAR bus address is handed an address it cannot
+>>> reach, and silently truncates it.
+>>>
+>>> Return DMA_MAPPING_ERROR if the client can't support the address width
+>>> requested.
+>>>
+>>> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+> 
+> I think the changes make sense to me. I have one minor nit below:
+> 
+>>> +		case PCI_P2PDMA_MAP_BUS_ADDR: {
+>>> +			dma_addr_t bus_addr;
+>>> +
+>>> +			bus_addr = pci_p2pdma_bus_addr_map(p2pdma_state.mem,
+>>> +							   dev, sg_phys(s),
+>>> +							   s->length);
+>>> +			if (bus_addr == DMA_MAPPING_ERROR) {
+>>> +				ret = -EREMOTEIO;
+>>> +				goto out_restore_sg;
+>>> +			}
+>>> +
+> 
+> I'd personally prefer if bus_addr was declared above the switch instead
+> of inside the case. Really, I try to avoid declarations inside
+> functions, to help reduce complexity, but this function has a lot of
+> variables declared all over the place already so maybe others disagree
+> with me on that. Still, not adding to the problem here may be worth it.
 
- > Does this work?
-
-No, 2 of 2 warm reboots on top of v7.4-rc6, back after about 30 s,
-same as without it.
-
-As far as I can see the call can't take effect at that point:
-device_shutdown() does pm_runtime_get_noresume(dev) ("Don't allow any
-more runtime suspends") before it calls the bus shutdown callback, so
-pm_runtime_suspend() returns -EAGAIN. I added a print after the call,
-the output was the same in both runs:
-
-xhci_hcd 0000:06:00.4: pm_runtime_suspend() = -11, usage_count 1, D0
-xhci_hcd 0000:06:00.3: pm_runtime_suspend() = -11, usage_count 1, D0
-ccp 0000:06:00.2: pm_runtime_suspend() = -11, usage_count 2, D0
-amdgpu 0000:06:00.0: pm_runtime_suspend() = -11, usage_count 2, D0
-
-The line for 01:00.0 didn't reach netconsole, as in the earlier
-tests.
-
-One earlier result that may matter here: xhci_hcd.quirks=0x40000
-(XHCI_SPURIOUS_WAKEUP), which makes xhci_pci_shutdown() end with
-pci_set_power_state(pdev, PCI_D3hot), also gave 2 of 2 warm reboots
-on v7.4-rc6.
-
-If you want to try a version that drops the usage count first, I can
-test that.
+Yeah, I don't think the extra variable is needed - as long as we add the 
+check after the sg_dma_mark_bus_address(), then it's fine if s->address 
+== DMA_MAPPING_ERROR, since the error path will do nothing with a "bus 
+address" other than overwrite it with DMA_MAPPING_ERROR anyway.
 
 Thanks,
-Philipp
+Robin.
