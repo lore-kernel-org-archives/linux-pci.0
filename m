@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511793;
-	b=M3USgVPlRfie0xlVOrhpD5mIWECMrOvq0Sayp/efoltw0DmL7d4rvxtkDZFEb2hh1RAf
-	 rHFc6BrXQ9tOjz+Bun3Et8rT3NBqtZ1w1DSCsjAwFjHgWyksh7z+RM1b/Y+I4Asa+JSJY
-	 N9Bs6SaYjZTm7zsfRB7CrCFu78/xPRy2yYwrdWAkvQ6DoXKAYEOT/fqFaJqu5nhNEaXNR
-	 i8JnvVrD4OxQ+045zAmaJ+W2AyArwANwxjM3aTqDweb25+3MD+0ttXdfxzbwyH79A5LU9
-	 sv3CMwj5Zgm5QwC1H2K94gjOww9VbXLbolPVseu3ZyjeIjx2C02dwsjwLpr4awgEXIQ==
+	t=1797511794;
+	b=3ioP78pj67qZgqdmxCHdvPsOAwojeVBrRGvAwnl8vPua4yCfhlCjsGyu/Djv2JSKosBW
+	 JGWwKzqR/PQCZLhLtqCn2mxs7JK5MRA8JSDp0i9zIolWwIKQHQOr+07AdinemyMChM8JE
+	 C9EtS10TKj2locZF/jBXMvzOP4bxMd0i8sl/ViCnq2+9unge/lSQmd48WwCCgzzXLAOow
+	 5QS5UJZIhfmeSKlJ9JIIN2NpSeROZIndKoV+pQvXwlvEMRdeBZ47wCiILibCNJVwEefdT
+	 zaH4RPz4JWfOvsHJRETDfycfCAqkB+0MRT06vhz/fzfY9bbbYDOT886FMxTP14Yjnsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511793;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z7d23dWyCYU/QEGVe572ZvMlS0D0/qc2zZWCRsQDIhs=;
-	b=nGLUnBdq/AtIprPjKIj/nVQ0chvblA+G5v9MqKXKnOzNFPw4s5Yjg+JxxDPKR2/Nx2Ci
-	 1UdggJjqFe2qMpTB4KgW6VnJoqst5ITSUir5r97+0gVrpSOHUraK4EY5ocE3Mpuh4KM+0
-	 9DA3zXIHEla1+HfYN7ZPTKMLZgIG4W62PfgV5pD8lQiT2+1w2F8Gz4+Hf8XOfhs6xhFm5
-	 l1Qri6Y0Iz3dshfSzRcBrKqJoeF7N9t/HelZgWFVjQ4R2QZ2KC26goSMph10e+9UJP3fs
-	 /BbSRhfX4hANtE+gYxUEj/ESn1+q5OBEKEgepjc126RcBg8Scb1fGuCFTFIs87wsGAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511794;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+m4R8WpkAoAetWxzX+1m4AnmMMU4yLgjykD2wYfm/Xk=;
+	b=oxSuSlSwDvEBr0ju7KIgksLcpjd9WTgJlJN0g9TXGfIH64uik9Yznv3Z73ZJ75491uWm
+	 R5pt/km2OOMzFD/gPPyhV7QmBricQKJF+BQ11QrarrtwUujXAl89UOz9/2aFg0tux5sSH
+	 ByeHQb/N5dFV95qX4UeYyjvRngqLeknl4sBmvafsCEQQ0HRGKvGFvhA+nTVcOjaXd/5TV
+	 ojsm/5cL27P8lHcNDo+g/ZJw1XwNS+RU650EQ0ZGrlJD8yu66vrAG1tlfl/CSyydnfnwS
+	 av+NNKO8YtCHbtwzC8zWrvrOefvfUHNQt7i67b1CK02Glpcpp1KY/ZMUwIzhkIEU/pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoHe1TcH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvMJ25X4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9549606A329;
-	Thu, 17 Dec 2026 12:49:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15287606A336;
+	Thu, 17 Dec 2026 12:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VoHe1TcH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA6481F01564;
-	Thu, 17 Dec 2026 12:49:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvMJ25X4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A16731F01565;
+	Thu, 17 Dec 2026 12:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797511793;
-	bh=Z7d23dWyCYU/QEGVe572ZvMlS0D0/qc2zZWCRsQDIhs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VoHe1TcHU3gWrAIuqutRJ+SjWd/TlEaI33RSR3AFE5O2vMP0GLkYEc+2YwTPzpUrZ
-	 lllNnkSzL+2Y/wM8sElcC7nOBMkQcf3IhyiP8Dzk7fMpr4c5RrDHGbvVYFjqEX1gnY
-	 tHzY5MhiubUYcqUmPHt/6qb5s23wBmVqi2NZvyAFX7C8/P973S0zPznR+MQzJ6UL+A
-	 JVITgi2h9DNPrZHwt3nve2gyzN4liId9qEjPR6Bqlxj4KMo+JGVFL4/JEy+QRhBEHg
-	 6fpLkVSaW7j2FVqLsfsLWYw+EIFRMX1NvZaemKhJlQkZ51fjyhQfjiZ+EpD2PmjfgT
-	 ZVz8K4zawv2Dw==
-Date: Thu, 17 Dec 2026 14:49:49 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Emily Deng <Emily.Deng@amd.com>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	HaiJun Chang <hachang@amd.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] PCI/IOV: export pci_vf_drivers_autoprobe()
-Message-ID: <20261217124949.GV32164@unreal>
-References: <20261211085901.1051266-1-Emily.Deng@amd.com>
+	bh=+m4R8WpkAoAetWxzX+1m4AnmMMU4yLgjykD2wYfm/Xk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IvMJ25X43VtU1/jn9Q4M9lEo+fu3W4Js2TbUXhjHaEpUX7VT4dM6P/8Ydo3LM4zDr
+	 kI/MpoBigjKCnuU/1//O8F5IXs26h++doqkhe/H6mUhDXFAuBfsoemEGo7Gwf0ewgO
+	 /3NqXQ6HstF8XnmmZFPnp8lCcwM6EVo8Jr27L4boVfLTn+/6FbuCUTLKaEDICF5mKt
+	 z/jQNYwHAJ/PoSOGq7B8P9t/a615rwaI+6WUuL6KVXfPzT3mPsgXX4S+ANnXt/hOnx
+	 1bDV3pY+pZ3Thk8eBpHFFUslEcbwwca5TjbUNvnNve9c/La7L2l+lpRZBmY4kfbQ0M
+	 QXDUV56NG86lQ==
+Message-ID: <sashiko-outbox-275258@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 04/12] clk: sophgo: sg2042: Watch the input divider for
+ rate changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Han Gao" <gaohan@iscas.ac.cn>
+Cc: devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-sg2042-pisces-v1-4-f0466c2bda53@iscas.ac.cn>
+References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-4-f0466c2bda53@iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,19 +61,82 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211085901.1051266-1-Emily.Deng@amd.com>
+Date: Thu, 17 Dec 2026 12:49:53 +0000
 
-On Fri, Dec 11, 2026 at 04:59:01PM +0800, Emily Deng wrote:
-> Modular PF drivers that call pci_enable_sriov() need to clear the
-> per-PF VF drivers_autoprobe flag first so newly created VFs are not
-> bound by the host driver. 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] clk: sophgo: flag-space collision on BIT(3) in
+  sg2042_clk_register_muxs()
+--
 
-This is a strange claim. Users control drivers_autoprobe through sysfs, so it is
-certainly not the driver's business to override their decision.
+commit e7e82a0be6da0d7c6fd854197692ca7224e3d62f
+Author: Han Gao <gaohan@iscas.ac.cn>
 
-We already discussed something similar here,
-https://lore.kernel.org/linux-pci/20260513184749.GI15586@unreal/
+clk: sophgo: sg2042: Watch the input divider for rate changes
 
-Thanks
+This commit moves the SG2042 mux rate-change notifier from the mux clock
+itself to its primary input divider, restores the parent only if the
+notifier switched it, and passes CLK_MUX_READ_ONLY to the mux helper for
+read-only muxes.
+
+> diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/=
+clk-sg2042-clkgen.c
+> index 6abc2c973c490..8a381dca24ead 100644
+> --- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> +++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+
+[ ... ]
+
+> @@ -979,15 +976,18 @@ static int sg2042_mux_notifier_cb(struct notifier_b=
+lock *nb,
+> =20
+>  static int sg2042_clk_register_muxs(struct device *dev,
+>  				    struct sg2042_clk_data *clk_data,
+> -				    struct sg2042_mux_clock mux_clks[],
+> +				    const struct sg2042_mux_clock mux_clks[],
+>  				    int num_mux_clks)
+>  {
+> -	struct sg2042_mux_clock *mux;
+> +	const struct sg2042_mux_clock *mux;
+>  	struct clk_hw *hw;
+>  	int i, ret =3D 0;
+> =20
+>  	for (i =3D 0; i < num_mux_clks; i++) {
+> +		unsigned long flags;
+> +
+>  		mux =3D &mux_clks[i];
+> +		flags =3D mux->hw.init->flags;
+> =20
+>  		hw =3D __devm_clk_hw_register_mux
+>  			(dev,
+> @@ -997,11 +997,11 @@ static int sg2042_clk_register_muxs(struct device *=
+dev,
+>  			 NULL,
+>  			 mux->hw.init->parent_hws,
+>  			 NULL,
+> -			 mux->hw.init->flags,
+> +			 flags & ~CLK_MUX_READ_ONLY,
+>  			 clk_data->iobase + mux->offset_select,
+>  			 mux->shift,
+>  			 BIT(mux->width) - 1,
+> -			 0,
+> +			 flags & CLK_MUX_READ_ONLY,
+>  			 sg2042_mux_table,
+>  			 &sg2042_clk_lock);
+
+[Severity: Low]
+Does splitting CLK_MUX_READ_ONLY out of mux->hw.init->flags collide with
+CLK_IGNORE_UNUSED?
+
+Both CLK_IGNORE_UNUSED (a core clk flag) and CLK_MUX_READ_ONLY (a
+clk_mux_flags bit) are defined as BIT(3) in include/linux/clk-provider.h.
+If CLK_IGNORE_UNUSED is set on an SG2042 mux entry, this masking will
+silently drop it, register the mux read-only, and skip its notifier.
+
+Keeping mux flags in a separate u8 mux_flags field in struct
+sg2042_mux_clock, matching div_flags in struct sg2042_divider_clock,
+would avoid mixing the two flag spaces.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sg2042-pis=
+ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D4
