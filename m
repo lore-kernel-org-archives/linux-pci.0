@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531522;
-	b=Cn/4Y0zFeGIaXkt4LGNDFlI05wPLhd/kxMxClAVmGCtTyrih2dqiYhikHSpzRbW+M0i0
-	 Zgm7LnHhSI5zm3+37M69Im3Qoe8GgFMdYomKXgQJOZIlGse8Ue9ayI+O1ZoizupEuZIWb
-	 KyQLNCowF8uk6+NDmiqP6ltBbpHAnnMiaDO7/myIMn60F66KojPRk7evh2ts4rP/+dD8V
-	 ht3VJew0BfcyQhiw5PBjXeC5QiQoSzFUpW7UnlKILBMn3IMxdlqQ/n0/aCWWh3w8LuKdc
-	 16VBIV8WmnTJBY4GGxm7dTF6q7CA4axK2nddSi5hYvsYsKOz3uPivZgKlLOBGYf7cmw==
+	t=1797532204;
+	b=vsIO8oIbTI4slhNh4+BZtcEJ8bNk5dTFtZvBmIgMlH0XpmUsLZbMLDjr4M2Z0CZFIDZx
+	 oiB4NilVjjxiexDhmAidKQdqxd5RelQSo3DKoIrpBcDyFP0EhQPKzcGVdN9Z9Bvnog1in
+	 biW5lZXTAiUi/BCrhnRs2N1SsTvMl0okqadMgcbpTi8KeTUVJf4XUzk91W2/2hfPVANOM
+	 wX6dMU7OUiDgpytRctJEny9QuftJ0fMJUjedTpV/cGISLLtTqFUi7oQcYHZ6L4bEgdOHB
+	 Hvb3s0f1nbE3rBylE3G592W3wro9Tarz22mneIo+5uPJ3QtXT6hJA1u5vmW+o6WvGpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RvSjC6joZyeVMaCK3Jjm92fWjuT1HDhkMm94EmSsU3k=;
-	b=owNS3q1FEoSth0YlFH8qyK+V1L0ZWPew/+9ZKRfTjN/OZHP4CG3hR8r0YjPeaRCGPOh6
-	 n9gQ8HSJzxgvNo/0gbUsmWh61IiIvC/SOo9HglKQjuBOnQP/bdyxFrEx8WGcTCDAl2RL5
-	 rVu5JX3XpvRC3FEX6mttFg87IXsYNfAS/S8o4Pmp4JdRrYc7Mm15Hpc8R9Gtf2HcS3jal
-	 SB7woOWjfiQoPBpCXHC40GFMnZSy0Vvzbz7THcIcP5ibPTD+OW0abCYGXFgTL48/a2UQh
-	 hxjQmZaPDAbCcQtB5ltmzgverXDtFqUVZ2POY2Q9aEsqo+V7M0a/0AqDRTHf6B2ucyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532204;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VoxO8ZtEFuY8BraZATz1rRrbwzdVLc4diyBJI/3oXf0=;
+	b=pPZBhnC2X2M6c4pvj/rH7cjo3/yj8s4DS12lZ0eCPEXGxCdoj3SnpsrNkLHsA9HUBFtV
+	 bnFbscx6DIUUSuyI/lYcpQAJUbi1Tb5cm/CegMzffau0Qwrtmb1BArSZhrGZUL54uXYhW
+	 2DXAQwZp1KYArNPOmz4wdTaFBwCQhEcjrhggzt+mgT1E/h4lbz0gRc3/2b5Tsf0fimJqW
+	 8EI945lrhyEdOqYsfqSuqz50HB+PKRN68SqEsvYUNArlThC4/wsaxcx/rkCxYiRO8v55f
+	 798wwzGGXOtUQ+aG/1ZU3Z/Hi/DBtDioyq86MBqZyQR21oLQ4pW5U1p7I+h3S9CfLJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jeDwd8IF;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnQvCNJT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493B1606A32E
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 18:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 493B1606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FB6606A31D;
+	Thu, 17 Dec 2026 18:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jeDwd8IF
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso991198a91.1
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 10:18:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797531521; x=1798136321; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RvSjC6joZyeVMaCK3Jjm92fWjuT1HDhkMm94EmSsU3k=;
-        b=jeDwd8IFLnTystonm/BBY9lPskgpcrwhUK6LJGr+wmuy3MQ8nFdcHpF2B1MUj9AgO/
-         SmSGovmEz943/i/N9LMs4mtSc93DY/S4Z8cGo/+Prv5zA1jOMLShsWhOCuqwSkVACdB9
-         Jw5DOdT1XpRfjTOwwrkaxbFrejyW3Bc3F+qs8lmH36STOoC9TyNvavqhm2Sj7N4ypOU/
-         pF9QbcnuxHpIDRKgbHLfkjpbE6qZ6KAZ9tWTVIUlt4ZF2IC7e9mVUvOx3y6aeeOleGKI
-         JId9r3zVJHTLVm744G4udJiZu8qSpIIHqZ0KNhzTDe0DZK8CMnntCq7HPwWrFnxKXb6+
-         UQPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531521; x=1798136321;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RvSjC6joZyeVMaCK3Jjm92fWjuT1HDhkMm94EmSsU3k=;
-        b=sYD6++mqnVJY4mMypmb7oHdfNpCkKt6jQM9qb1Rwo+kP1Jt0L6LCfhsyW9SUfpD8LX
-         0q2a6vzr8KhrATuj0KLPsAsE10JIU0UUEezfQyT5UVPplNnIqfqN5jmKSMhu/S6FXcih
-         SF33nKWz6/0M62UgON+YCNIGNq4TSGSKncL1PFNOQodYOa0tKxkwfm3Js0rFtO1j/2+B
-         jMttCCUunk+/trRcMSJ/0kyBIqQLJYhjNiU8FM2er6Edn7q09r82a0r5cDlY1N61nR8w
-         8Iv9nt+8Rhg92r2tGqsX7gr+TN3NdDSKEmesCwYkXrFJbSTm9B7kMohQKMhXevD8B1KL
-         t/FA==
-X-Forwarded-Encrypted: i=1; AL+hErFdcNU27LtPAxuY4WUC0fr42e5NKZfwgTdFyoA0F6eRHpGXMF2ZDWsBuwTupisjy3C1ZNMe3fV3Cf4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGijMmMkStxe7wUdb7LO2gLyAuEJhY9eaL73EYHBcxAT/xMdUJx
-	DZ4bFzbIIV3lcJ9oiK3wqdR40XsceklAiTaAHlctTQ2ZoinnHCiVnI5jT4GhlwMJNmAgE+UzaOp
-	vaGVVUYYfC3NRV9hJiKfxUWZev6mweOipnA==
-X-Received: from pjzg21.prod.google.com ([2002:a17:90a:e595:b0:3b4:51c7:396f])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90a:ec83:b0:3b5:175:5aa8 with SMTP id 98e67ed59e1d1-3b9701fa1dbmr2194796a91.11.1797531521344;
- Thu, 17 Dec 2026 10:18:41 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:18:40 +0000
-In-Reply-To: <20261217-portdrv-keep-bus-master-v1-1-e0976e2cd391@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnQvCNJT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBDDA1F000D9;
+	Thu, 17 Dec 2026 18:30:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797532204;
+	bh=VoxO8ZtEFuY8BraZATz1rRrbwzdVLc4diyBJI/3oXf0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=lnQvCNJTfS5nFsoc9vvFvscDuppn6xcjfRGCgtioNlB9EYNOk8eDhD2ThFj8CXrH3
+	 Hf9jqM0ISKd+0UA3C/d01Qb6HjUazuTz1Ogb86i27ZoZrcF4BLHnAYT0SnIk1Qbuo9
+	 UHSicHtMl7d/DvbmBaoWJ2u17LdKSsEQrNRxhcVDjFUQ9ohaf6nzmaO2P32qkcYyAp
+	 HrAgt8lDLXnhHeAJqE/RTLSSj911hygiutpgLDYItFFNNd/f46kCh/RM4P4m7z/hOF
+	 kr8Uxa3XCwaA5LPLRJ90YP6fwo4eCnfGyJAqFpia2qLWe5yj3Ofo+/d4OVH6YfAZkw
+	 DlMmQLPHKS9rA==
+Date: Thu, 17 Dec 2026 12:30:02 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	xen-devel@lists.xenproject.org, linux-pci@vger.kernel.org
+Subject: Re: [PATCH] xen/pcifront: make sh_info_lock a raw spinlock
+Message-ID: <20261217183002.GA2764120@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,37 +62,84 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-portdrv-keep-bus-master-v1-1-e0976e2cd391@oss.qualcomm.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217181840.1216631-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/portdrv: Don't clear bus mastering enabled before probe
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Lokanadha M R <lokanadha.r@oss.qualcomm.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Brian Norris <briannorris@chromium.org>, Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org, 
-	venkata.kakani@oss.qualcomm.com, ganapatrao.kulkarni@oss.qualcomm.com, 
-	trilok.soni@oss.qualcomm.com, jonathan.cameron@oss.qualcomm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217130440.2742547-1-sashal@kernel.org>
 
-Hey Lokanadha,
+On Thu, Dec 17, 2026 at 08:04:39AM -0500, Sasha Levin wrote:
+> Reading or writing the config space of a passed-through device in a Xen
+> PV guest through sysfs (lspci, or any user reading
+> /sys/bus/pci/devices/*/config, which is world readable) goes through
+> pci_user_read_config_*() or pci_user_write_config_*(). Those hold the
+> raw pci_lock with interrupts disabled and call pcifront_bus_read() or
+> pcifront_bus_write(), which take sh_info_lock in do_pci_op(). That is a
+> spinlock_t, so on PREEMPT_RT it is a sleeping lock taken in atomic
+> context, and it can really block, because do_pci_op() is also called
+> without pci_lock from the lockless config accessors and the MSI paths.
+> On other kernels lockdep reports an invalid wait context on the first
+> such access when PROVE_RAW_LOCK_NESTING is enabled, which is the default
+> on x86 with PROVE_LOCKING.
+> 
+> Make sh_info_lock a raw_spinlock_t. The section it protects copies the
+> request to the shared page, notifies the backend and polls the event
+> channel with hypercalls, may print and may queue the AER work. None of
+> that sleeps. Without PREEMPT_RT the section already runs with interrupts
+> disabled, and under pci_lock it does so on PREEMPT_RT as well.
+> 
+> Found with slockdep.
+> 
+> Fixes: 956a9202cd12 ("xen-pcifront: Xen PCI frontend driver.")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-On Thu, 17 Dec 2026 13:04:56 +0530, Lokanadha M R wrote:
-> Since commit 834171efeeff ("PCI/portdrv: Allow probing even without
-> child services"), pcie_port_device_register() calls pci_clear_master()
-> when a port ends up with no services.
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
 
-Fixing portdrv clearing Bus Master on IRQ failure makes sense, though
-snapshotting dev->is_busmaster before pci_set_master() still leaves a
-TOCTOU race with a concurrent downstream pci_enable_bridge() (e.g.,
-async probe) and misses bridges where hardware PCI_COMMAND_MASTER was
-already set before probe.
+I assume Juergen will pick this up.
 
-Deferring pci_set_master() until after pcie_init_service_irqs()
-succeeds =E2=80=94 or skipping pci_clear_master() on Type 1 bridges altoget=
-her
-=E2=80=94 would avoid the race cleanly.
-
-Thanks,
-Priyank
+> ---
+>  drivers/pci/xen-pcifront.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/pci/xen-pcifront.c b/drivers/pci/xen-pcifront.c
+> index b8f2921cc253f..62ed0f7760802 100644
+> --- a/drivers/pci/xen-pcifront.c
+> +++ b/drivers/pci/xen-pcifront.c
+> @@ -46,7 +46,7 @@ struct pcifront_device {
+>  	int irq;
+>  
+>  	/* Lock this when doing any operations in sh_info */
+> -	spinlock_t sh_info_lock;
+> +	raw_spinlock_t sh_info_lock;
+>  	struct xen_pci_sharedinfo *sh_info;
+>  	struct work_struct op_work;
+>  	unsigned long flags;
+> @@ -117,7 +117,7 @@ static int do_pci_op(struct pcifront_device *pdev, struct xen_pci_op *op)
+>  	unsigned int irq = pdev->irq;
+>  	s64 ns, ns_timeout;
+>  
+> -	spin_lock_irqsave(&pdev->sh_info_lock, irq_flags);
+> +	raw_spin_lock_irqsave(&pdev->sh_info_lock, irq_flags);
+>  
+>  	memcpy(active_op, op, sizeof(struct xen_pci_op));
+>  
+> @@ -167,7 +167,7 @@ static int do_pci_op(struct pcifront_device *pdev, struct xen_pci_op *op)
+>  
+>  	err = op->err;
+>  out:
+> -	spin_unlock_irqrestore(&pdev->sh_info_lock, irq_flags);
+> +	raw_spin_unlock_irqrestore(&pdev->sh_info_lock, irq_flags);
+>  	return err;
+>  }
+>  
+> @@ -711,7 +711,7 @@ static struct pcifront_device *alloc_pdev(struct xenbus_device *xdev)
+>  
+>  	INIT_LIST_HEAD(&pdev->root_buses);
+>  
+> -	spin_lock_init(&pdev->sh_info_lock);
+> +	raw_spin_lock_init(&pdev->sh_info_lock);
+>  
+>  	pdev->evtchn = INVALID_EVTCHN;
+>  	pdev->irq = -1;
+> -- 
+> 2.53.0
+> 
