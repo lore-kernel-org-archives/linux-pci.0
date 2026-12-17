@@ -1,113 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519592;
-	b=p/MivzL+tWH4WnM7qkXNwTdy8CdNZoEnXZ5aKsL65dGZOUlPD4d4vNqxegN5FMUxalIO
-	 ef0LuE00iBT4ZrV7t8pf50/Apjryq7/g1ubMFlYh28ZNX2kYmjrUi11rIIg+5h9XGV4gG
-	 HMg07CmlOWJ0sHrHettTM38psHonrrDPMtK7E4MdD0fpOHZA+8aCdk1TMsNX3XWp39f1L
-	 ZFE4SUbZ/QrJHvlZNNLx7bK5ncUXU/ioads/7QKHQWZWNEZB/QZeWsD48v0qqON7nte4R
-	 QHMnBxHKYDWuDiHkwp6JFcRowqzWR2l5akImQIe3UJxOQTDOrr7GSutg9cXP72RC8Gg==
+	t=1797519721;
+	b=OoCUQqu1FjKjBdJkVrEc7dZtMBeiVrkXPI5TQXtpRb+1QYdzjZ2Vb+kpGvskyfQY8OIK
+	 RFmQOENU3t76vwE96iV+9OYby+9mU3YS5/fKyKR9vxYEGVEIK/R35b5PpJXBlfA7f04VR
+	 P3bihtTmBiYfSbpk+SG0CT1/Arc5V7X+iKsHFrJVVkiVT9fOLJMMrejqRyVmj2XC/ECjG
+	 /34awkeIAJY5hxZ/vJvANvTInOnInoFP3lMajK3MWvKksyx1UHVQmOyscKs3j9c7inhHe
+	 w9yf7WzL+3+40I+CG2TXS/qGV6APElggfB6GcKfm7DNE5XF/8jlJw3bOvTDawvZWuLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519592;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-	b=Edho/fNNNfTrhXNobaXphjfWayTGOw/5ZMtPntEdz2Z7YM28gxffP/wx6nQeLowFrbDq
-	 W24c2qMfUNOx8wbacGSKMJPtWFq2+bL2a2Nk1CgPUrW+KD3+YtyAWekyvNrRxSBrqR0D/
-	 b1c19odZrcnqrdB5nONDSdAwkWg+OEel51Uzl8NMR0s5ybVbjHJB1OvTgZXiT/ATG04Km
-	 VidG85q+r1A7qo57ddBttfByHHi5nhA90YdQa7RUy8AHxDPd1fSeZAuDfYK9kzvrthN3O
-	 xc7wer4HbC4XwlKcafSw2+CPDyWDIOB1OdR4U7vbOX8Wp/ZPABcjvA7aTYZ+nme7MtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZEKbvDL297CdR480/mRWw4VW5wWfVeK3XKj5jIfbPJI=;
+	b=vgjJwvtw3PMPbI90GveMW24IX8Z5S1iseyGYbrmuHLP70nQIc1++aklFRoqtE8+v/6LE
+	 3VrVsnQTzSe/liPMD9rOjMtTKwMFXvlk2ZP0W8xm1TUbNvnO95RvL9kYdy1rjgLziLVU8
+	 r6L6PB/pphkIpCI1/usKa7ADR20jyxGwfggZbPVPmgx7q51s+/3ZZdkSqjcxINhuUS3EG
+	 /gNYsdIdxZSNq2kg9GABXVI0STeweJTLkVAOOiMV6ttMPO3YBPkRMs6EBnyVCFtuTGOci
+	 W2s8ODL/1RcG9mti/UoKwuhlXAYLNBnbycwUzheF7fcAM4wf65iYTu43h94Uq+n8ZxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHSK5gOU;
+	arc=none smtp.remote-ip=74.125.231.132
+Received: from mail-oo2-f4.google.com (mail-oo2-f4.google.com [74.125.231.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7683606A331
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 14:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7683606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E30A1606A323
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 15:01:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E30A1606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797519590;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-	b=htDdlsNga8RuJIsH4bJ29SoZU4nosuhAZSFIGjs9g8A8upbh/jjrKunQAHU8XA1QhQZWY1
-	yDIRHCwyhX7Ct2hewv8pR2qY/rJZn9gY8iPRxUijQe0jIXOzlTfcL3B2VpL4icHazx/vH6
-	VUeVN83P48R61obkVba1tyhodvQok/8=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-608-S6bH-YnTM4eP-rxqwSbXtA-1; Thu, 17 Dec 2026 14:59:48 +0000
-X-MC-Unique: S6bH-YnTM4eP-rxqwSbXtA-1
-X-Mimecast-MFC-AGG-ID: S6bH-YnTM4eP-rxqwSbXtA_1797519587
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc0743d26bso7766785e9.3
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 06:59:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QHSK5gOU
+Received: by mail-oo2-f4.google.com with SMTP id 006d021491bc7-70399d7f076so334113eaf.1
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 07:01:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797519587; x=1798124387; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797519719; x=1798124519; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-        b=Vd9n2ernASK/I4zQMxYNWC4R800jP+9tRnVkgsYTYUnGbOKLfx0Udiuc/QHFy9oWAe
-         p9WI1SfxpprF5Xnv2l5uU5v6mcBPhHPpvIxs03ZFllhGuVd/iiF0VIsPA+9e2SpWt/Qp
-         r53EYXcYkkLFvH7D/SaVbRmOlk+V9Qq7TXJmCYET3fUxPSh2N0X43jCWz40hyj6r9Xb7
-         HRRm+dZ2m7lX7IhVM3CNs7fMidmJ3e5+LdQUSdNkZxfr6bhTDxZjtRKRVJzmjg/Btn3D
-         gcFfENrIAlM65wX2q/A7cnpoxo8AoEHaMknK+CrDl/QYS2wqSJgaOWcRCLXavbyd7j8i
-         RtQg==
+        bh=ZEKbvDL297CdR480/mRWw4VW5wWfVeK3XKj5jIfbPJI=;
+        b=QHSK5gOUnfZOc90KS03agwtl7w79W7G1WKfuSlw4I/wujBAJrNBmZFC8iRVgrRHvLP
+         t77ESiFHIKmdb6dCDSSaZv9ARqc7+GzfsWBeYT98pw4IIE9VrbdKZnlukz6/rkpqF24S
+         DAVawH/QbTwMDaofx1BzfyHyRWQ+336ersWjP7hn5d7kF/iYsW6njh7NcMViIeu+Hfj7
+         WQYkB7m29aPhHDih6UIAvLn3SdN7EtQUGKNwAQT6RkILu+KlzUMEqx5kT0x+u1qmr6D3
+         ckqeWHkg/pHzzD8pyY2trq6Nc/bdZIGIqWbG9pSGijK82c6KOeGs7T2KVB4aEPr3Ziio
+         FNDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519587; x=1798124387;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797519719; x=1798124519;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-        b=IsX0pNlw08bVDN8S56NryWj2UpKwWVZvPsXcW6HAcDMpWCWaa6Y/a2SULHjdyX1KkH
-         HRh9Ky3d20wlm/24chFUYtXg3kMwrqxTU8BRcqsrZ6Zd9s5kSxpEhPxQyBp53HluIFNO
-         JV0yVl4lu7CAaxTd8yAgdYLGMsiTuraGPfsSzBWRyToszPMTlFoCx8OK1lBjosjXnUoI
-         9uF7poZ4eOGaOd49XOhb3rMjNWikuoG9IQZw6DMJLPlAgoReNYsap6omSvm0yl/7J6Hw
-         zHR5EzwLyzrK/Rez3u14sFU/VTmZPjwcRSVuIJU4/3NfYLmSske4rXRc49I6kgTPy56I
-         AN+g==
-X-Forwarded-Encrypted: i=1; AL+hErHYgQv+NXYH7hR0mrjhkHTrHoTK+w+GdYi0+6OPeLiHvR6SIKGzEbp7Ir5e+wIA4dxQTQAQjePhjeA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEO/3mF0b6OP1V+UC45Q3zLU+hEzuiNNZ2ljZGzGv2bMixcBJ+
-	FruD5CnnFXBB/q3h5pzn85y3l99CEjWZ5d9d8r0wVyry0VPD1tiGg5uyvRP45wWcnpy94xgohsA
-	28AfTKWUn5/IZpbjPyk32+FMXTrbCBlLrT+O04OrjUjWbz/tD1tmYHOLFyUdXDRb7hFmptw==
-X-Gm-Gg: AZFdTZcxlIAZ1CeD5xMyv8F/UimzNSpb57E0tgPnUskKgYB2CazYmR8+fRaIy5EC405
-	D70W8JEf8peSY7y8ENwnbGgpIxKC9IaEmcy4skweHAR3UzZ2bWXH1hoMtKd6qxiHOrJb9gpf69d
-	ouyRutKn8exkBZ+2MeYIgE2H/D1014DqcRb6gK5Da+t/6zjwNu1eWlnQwfHjXxVlF0hfF9fcULg
-	PzCv7BlWfL76GVC8+IqJb1Ovlo62sjySYkybxBbzAAjndp2jFb+/hbiIs8zT+2nYuRlkNLBh4lt
-	EoUkrcbbS71LB4B9GHZDBo3QtKcr9nCIBUEGFSLFNBi03cr4zBlGgl7mBNEzGo+W664XK+T4SxY
-	NYbQENs6BSeZhMS+9s+xx04akSydR/y2fOTFVupx/khLHts/f7tLWeujrAA86k2M4ITeMXL2zur
-	azdrQWT4ixDFp6UA==
-X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582255e9.28.1797519586672;
-        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
-X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582035e9.28.1797519586265;
-        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm14587258f8f.36.2026.12.17.06.59.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:59:45 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:59:43 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-rt-users@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Cc: Tommaso Cucinotta <tommaso.cucinotta@santannapisa.it>,
-	Paolo Valente <paolo.valente@unimore.it>,
-	Andrea Righi <arighi@nvidia.com>, Phil Auld <pauld@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>
-Subject: [ANNOUNCE] Power Management and Scheduling in the Linux Kernel IX
- edition (OSPM-summit 2027) - save the date
-Message-ID: <ayP434R9t1GiSUGS@jlelli-thinkpadt14gen4.remote.csb>
+        bh=ZEKbvDL297CdR480/mRWw4VW5wWfVeK3XKj5jIfbPJI=;
+        b=NVIj1B2KuqOsBeUhreYMGZkXhTycD8lQEFMDey+6Eo7Ghfrputc99vf1tXfyqOk9T1
+         F1r9MCDJP60LdLz826KRgLRPBVLYInXAhQ58hh6gUIAazCq+Jdmk+Wy0eh9VYiOIm+18
+         68k1O4003bmbEts3+HMucs5iAvf7u7SZFzjU3yHr/LE3sMgPKzfZvbig9TeejAtJwGfg
+         ztCVysNRH6q74jX6bsUn1Dx4l/gyO3jB0BT5ZlTfV0bJpTWRIz3Qusvure9NIZZ888QX
+         Ylh5oIDoK5Ar+FfJEj5pWkxQeSET7pSc6mbgbNa3E8lJvvPVcoMUUeHXtCRdLcGvSs8n
+         ku+Q==
+X-Gm-Message-State: AB4q+uEL4DngJOuI47oi9XYBgXksiDhQ+BvzsHlcS5eJi+DOAKJcWqcq
+	QTnMGUPVhWkqniQ2miJs6nHxZe/iu8aJkytsr+eRMBUr7pDpRcU7J6tO
+X-Gm-Gg: AZFdTZcc8mvvHbldO3SneG31tV2/R0AiGV6KL8dJwSwAV+eAohxt+B8/61qFqpBWNbC
+	dSLrJlIC9piqHOII65L6v3ZvDfJcJRseL+H9KuDWxAu2AJUQqSJv4OtPrEDha5EqB2KqaZ8BikR
+	meoDT5ehPC3eR+DuV5/51fUVGVUDHbjufy0A/5dLj6M91TWQzpZDyfyqf+jVVU+gpKhzAyZ2sNs
+	TMoa0B2FpWxfSRzY0r54lDOg9oBJJESE8ovdcSzCeNKJOUHo92oW0mqMZyXwBBXlLs0GNyNlrYc
+	Qc9Esl5ncUuMsN7UXJw567+6geW/HeGsg8INTwXxei2nhHWgQ7dY2qDv00UzK82qUQD/UcmdH8t
+	QsBPLTrlClX2x2FQlBjq+ujGdgwWEzMvtqSur91Xm92/PZNS77lr0Okew0yipcB3vOiDdTRi99K
+	/WTGS8jkcpKWdK2lGHn7FsAQgSoDtK137xUSw5ReLTKXuRDH+mGzfG+vn5nhIflan7aA/0/ISUH
+	fGwtoIZaMy78nxvLfrwvKK1oW32DWd8fn1yS6pk1yvh5ipwVD2/RMbTOTqHEBfVUR+lf9PQEWNN
+	/7b7SP5xwk53iD3S8OaMSkd94CFTsgE2+whyh+twkHrdQsjdt9Xmko0+OHPBwVfsg4w=
+X-Received: by 2002:a05:6820:151c:b0:728:b3fe:18e8 with SMTP id 006d021491bc7-728b3fe1af6mr219238eaf.69.1797519718682;
+        Thu, 17 Dec 2026 07:01:58 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71e01122e7bsm7223450eaf.7.2026.12.17.07.01.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 07:01:56 -0800 (PST)
+Message-ID: <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+Date: Thu, 17 Dec 2026 09:01:55 -0600
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -117,87 +90,24 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
+ resume
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <sashiko-outbox-274606@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Power Management and Scheduling in the Linux Kernel (OSPM-summit) IX
-edition - save the date
+Both are valid, thanks. v2 will hold a runtime PM reference until the 
+work item has run, flush it in pcie_pme_suspend(), and only clear 
+port->pme_poll if the port’s own PME Status was set.
 
-May 3-5, 2027 - UNIMORE, Modena (Italy)
 
-.:: SAVE THE DATE
+Best Regards,
+Ryan Brue
 
-OSPM is coming back to Italy!
-
-Please note that this is a "save the date" announcement only. The call
-for topics and registrations will open in early 2027. More details will
-follow. Stay tuned!
-
-.:: FOCUS
-
-The IX edition of the Power Management and Scheduling in the Linux
-Kernel (OSPM) summit aims at fostering discussions on power management
-and (real-time) scheduling techniques. The summit will be held at the
-University of Modena and Reggio Emilia (UNIMORE), in Modena (Italy), on
-May 3-5, 2027.
-
-We welcome anybody interested in having discussions on the broad scope
-of scheduler techniques for reducing energy consumption while meeting
-performance and latency requirements, real-time systems, real-time and
-non-real-time scheduling, tooling, debugging and tracing.
-
-Feel free to take a look at the reports from last year's edition:
-
-https://lwn.net/Articles/1078697/
-
-.:: FORMAT
-
-The summit is organized to cover three days of discussions and talks.
-
-The list of topics of interest includes (but it is not limited to):
-
-- Power management techniques
-- Scheduling techniques (real-time and non-real-time)
-- Energy consumption and CPU capacity aware scheduling
-- Real-time virtualization
-- Mobile/Server power management real-world use cases (successes and
-  failures)
-- Power management and scheduling tooling (configuration, integration,
-  testing, etc.)
-- Tracing
-- Recap/lightning talks
-
-Presentations (50 min) can cover recently developed technologies,
-ongoing work and new ideas. Please understand that this workshop is not
-intended for presenting sales and marketing pitches.
-
-.:: SUBMIT A TOPIC/PRESENTATION
-
-Important dates and instructions on how to submit topics will be
-announced with the call for topics in early 2027.
-
-.:: ATTENDING
-
-Registration to the event is mandatory and is scheduled to open in early
-2027. As in previous editions, we aim to keep attendance free of charge.
-However, a small registration fee might be necessary to help cover the
-costs of organizing the event. Further details will be provided when
-registrations open.
-
-.:: VENUE
-
-OSPM27 is hosted by the University of Modena and Reggio Emilia (UNIMORE)
-in Modena, Italy. We appreciate UNIMORE's generous support in providing
-the venue. Further details about the venue and logistics will be
-provided in subsequent announcements.
-
-The summit is organized by and for the open-source community, and
-everyone is welcome to take part in an open, collaborative environment.
-
-.:: ORGANIZERS
-
-Juri Lelli (Red Hat)
-Tommaso Cucinotta (SSSA)
-Paolo Valente (UNIMORE)
-Andrea Righi (NVIDIA)
-Phil Auld (Red Hat)
