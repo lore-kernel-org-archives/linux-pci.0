@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513857;
-	b=nLpKjdcL9depfu7Mp5m5px1rOnyYhtUtoD0tToSo7KCpsu7d7hYs3bHl2KApXLKeOeJA
-	 Fj+oAY28j3cq+TFgXHdxS/Uini9Y8VwT8aRbikw6bC2KFMravNnrEWHnSp+MfLjwCnJ7Y
-	 WBSopRb0Sk2qnxZM1Z/78PLljiW+h0tL0ylKsCZPiLfkszCxvNySCPRCe+fF6vgZqkklw
-	 b5r7fdvxpP3ayUAz9iBOBL6hZG+IlJ28IB2pa4yE6HK/VDIIZYfjZZcWq+g+fq+SD7ud3
-	 5KnOBdrIV0nypMcj6+I3uAPdbh569j5WpEXju+i4E8bngRmPb9wdSlkX0j9lEgoXfaA==
+	t=1797513965;
+	b=yDdJK59YDgnGXha5Io/I3pp9HzTeP5fOw9jkyPrL7woNM+GZp/iEwh1ARhN7sTO7bXW0
+	 dOX12G3EYnoQdgEa7WoyPanG9cvYDEb0uTZZmq6p3OBF+NQxULLkydean0HTDvPBSJJ5A
+	 8txc3s/8WTHMC8+L0Xp/UZbidulMg9Ngu9XNF+kXJiAFbiFkkg7u5AyTe1RKfU1aOh9W9
+	 uV/61/ga9l9dOs4xN03QPuSJSN62sOTVbSfXpB8pBd0UNZtx97rGHECvhpkDgcssCnKMg
+	 5FyX96+dxuG6C9Tvpe6rNEnRLDuWt4pk7KWSR0mzMcnnH2qmgN3q7+5Wv7W46oGw41A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513857;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3B10yIUIqOGpwt7AnQrYQALygW4uI22PQ8XwDhuVKKI=;
-	b=HgHxSR2tWUzexVgI1AbQcNyiIxwzzSBNVqtdqYW/MJgUX2285wk8oo5vazzMrGUhFg3W
-	 rJ326PGCNj3P8uNO/7vJBH9Xu8uiZSvIgYo2ShPxGzV5CPXRQPh+ltPePFOhxX3y/9xkp
-	 JGR1wxoyFb4zdCDReQ1WLIWfudXhFAowJS+VsPbUyKPMdzIi1oD0vask7T0LR/0LW7lk2
-	 qDCTa1i3O1ztPhCCq4aP76sDvOdLYKW8Jmsrrjlh+zyvZSuagRljdjDjDzq80LEAh0vw1
-	 e5P0VVLrr5DzsdQOPO8c0CqsuAoDCWwsCvz5A5lzWlhS60bhi41yF4KArTmTDWjUx0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513965;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DcU7E8VBZ+yZE+c/dAcJHf4lHzamNyqSmm8yQ5hwIEo=;
+	b=sKj8gLaA/+UHaVveUF+hv8M3vRKHkvUOngho84Qkyo8WZcY2H09gvP3zFo5t37IY9Bau
+	 KMj68ZuER4T4QVVCTETeyhVBLgnUWonYXUHeiWc9MEmfF8rORuToqxtuJGBRcsrZ1O1qE
+	 FZxaRVVxqRG+chc6+GfHZed4zafocQpDa1EVERn4T3cij0gsBL0edmBzdnijfzmZJPjKU
+	 FDGW/tr8xkzRc7hPLcfFN57hy2/BPSQAgRooAT39d9boJRHMLi9PsZ35u6n94Vfh6QUH0
+	 836t/nB8cV1a6ZLax2YvAuK6Lo6zh6y5UxYEsue6RVuDj8Wzd7ZqroObFcG5gGogzYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWOwhFzt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Bc9ilhG2;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F222A606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 13:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E2B606A31D;
+	Thu, 17 Dec 2026 13:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E2B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWOwhFzt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75DA11F00936;
-	Thu, 17 Dec 2026 13:24:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513856;
-	bh=3B10yIUIqOGpwt7AnQrYQALygW4uI22PQ8XwDhuVKKI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jWOwhFztP3tJhXkUVxQmpHXb7f6DWIgifJ2PMyB2UpT77Q7Npx1aRCvla6/ir8Gwl
-	 lUuH93/v2vXvMsvWLxtBnVc8gP1ktlHLrTn/bupHSELHX0NntoJF07oBPdH7UkPjzC
-	 w9CwVboPYyBN1ihMef7GPC7lT36DKrYKkfmb38QPFSa2SDD5MFuD0zkAq2zPZyfNIv
-	 CSzR2hM9q0RapQMF7JHaQ4vJLRZEXpncqk9qq8FvoFwAuKVR4WpougVmv/jh7lPmLj
-	 Bo2eWqLe066VUcS24/REyXWBARfL6pRaakpCLfpapmS1mglsL98cdXe+LD9VNJzYOC
-	 w4AwFMkLeV9gA==
-Message-ID: <sashiko-outbox-275349@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: pciehp: Power on an occupied slot whose power
- control reads off
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fernand Sieber" <sieberf@amazon.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261217131140.84093-1-sieberf@amazon.com>
-References: <20261217131140.84093-1-sieberf@amazon.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Bc9ilhG2
+Received: from localhost (localhost [127.0.0.1])
+	by inva130.nxp.com (Postfix) with ESMTP id 49AAE6000F1F;
+	Thu, 17 Dec 2026 14:26:03 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id V7yonvI-r8AE; Thu, 17 Dec 2026 14:26:02 +0100 (CET)
+Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
+	by inva130.nxp.com (Postfix) with ESMTP id 032896000F1B;
+	Thu, 17 Dec 2026 14:26:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 032896000F1B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1797513962;
+	bh=DcU7E8VBZ+yZE+c/dAcJHf4lHzamNyqSmm8yQ5hwIEo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Bc9ilhG2h79Mh3GbFQH2z3Vc0FvIlFxF+etcaX3Hi9RZ1Yhd1vp/ZVPTBmqahFkRc
+	 PhguONtELhlfyB6MWreY5NUVParJ3h509XfHo80qKtdVy4V0X61yoCLv/4cBYm73fq
+	 7fRrt5p8Nxd8JWFjFvmleOvvQednh4zweemCMY6lpZWyFVF78pkKYUUcckXXWIyiL0
+	 c5fwxsBz9d7ZQfWj+QCS/1sIamhrlBEuAMW7lvkZo48qyQ8Obo8jazpOEo3JdXlVvx
+	 eDsCGVOFqvLui0BWF+L3X95xwHgY6RV8ujcTB4Dh6K5+poEZuSB0gum9TSFoUHRyEN
+	 KgtLXRalhxH0w==
+Received: from lsv15141.swis.ro-buh01.nxp.com (lsv15141.swis.ro-buh01.nxp.com [10.162.246.138])
+	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id C54BB20316;
+	Thu, 17 Dec 2026 14:26:00 +0100 (CET)
+From: Claudiu Manoil <claudiu.manoil@nxp.com>
+To: linux-pci@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: bhelgaas@google.com,
+	vladimir.oltean@nxp.com,
+	wei.fang@nxp.com,
+	xiaoning.wang@nxp.com,
+	imx@lists.linux.dev,
+	s32@nxp.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Subject: [PATCH net-next v2 2/2] net: enetc: Reset ENETC v4 VFs through the PCI core at probe
+Date: Thu, 17 Dec 2026 15:25:58 +0200
+Message-Id: <20261217132558.2526772-3-claudiu.manoil@nxp.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
+References: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,90 +87,58 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:24:16 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI: pciehp: pcie_init() powers on empty, open-MRL, or
-  disconnected slots
-- [Medium] PCI: pciehp: pcie_init() leaves Slot Status bits set after
-  PWR_ON write
---
+enetc_pci_probe() issues a function level reset with pcie_flr() before
+enabling the device. pcie_flr() bypasses the device specific reset
+methods, so the work around for erratum ERR053454 is not applied: on
+ENETC v4 devices with a hardware coherent interconnect, a VSI FLR loads
+SIBCAR and SICCAR with the register map reset values instead of the
+IERB values, and the VF does not work.
 
-commit 7600ca039e376c3181e14fcd62cb6c00a9722d26
-Author: Fernand Sieber <sieberf@amazon.com>
+Reset ENETC v4 VFs with pci_reset_function_locked() instead, so that the
+PCI core uses the reset quirk for these devices, which saves SIBCAR and
+SICCAR before the FLR and restores them afterwards. The device lock is
+already held during probe, as required by this helper, and the helper
+also saves and restores the PCI state around the reset.
 
-PCI: pciehp: Power on an occupied slot whose power control reads off
+Fail the probe if the reset fails, so that a VF is never used with the
+wrong cache attributes. All other ENETC devices keep using pcie_flr().
 
-This commit updates pcie_init() to turn on slot power and the power
-indicator when a slot starts in ON_STATE with Power Controller Control
-reading off.
+Depends on "PCI: Add reset quirk for NXP ENETC v4 VFs (erratum
+ERR053454)".
 
-> diff --git a/drivers/pci/hotplug/pciehp_hpc.c b/drivers/pci/hotplug/pcieh=
-p_hpc.c
-> index 4c62140a3cb44..256c2d5578a07 100644
-> --- a/drivers/pci/hotplug/pciehp_hpc.c
-> +++ b/drivers/pci/hotplug/pciehp_hpc.c
+Fixes: 24579bb24660 ("net: enetc: Enable probing of version 4.4 devices")
+Signed-off-by: Claudiu Manoil <claudiu.manoil@nxp.com>
+---
+ drivers/net/ethernet/freescale/enetc/enetc.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-[ ... ]
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
+index d72e7dcbe606..a8a946254857 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc.c
++++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+@@ -3784,7 +3784,19 @@ int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof_priv)
+ 	size_t alloc_size;
+ 	int err, len;
+ 
+-	pcie_flr(pdev);
++	if (pdev->revision == ENETC_REV4 &&
++	    pdev->device == NXP_ENETC_VF_DEV_ID) {
++		/* Reset through the PCI core, so that the device specific
++		 * reset method applies the ERR053454 workaround.
++		 */
++		err = pci_reset_function_locked(pdev);
++		if (err)
++			return dev_err_probe(&pdev->dev, err,
++					     "VF reset failed\n");
++	} else {
++		pcie_flr(pdev);
++	}
++
+ 	err = pci_enable_device_mem(pdev);
+ 	if (err)
+ 		return dev_err_probe(&pdev->dev, err, "device enable failed\n");
+-- 
+2.34.1
 
-> @@ -1082,6 +1085,17 @@ struct controller *pcie_init(struct pcie_device *d=
-ev)
->  		if (!pciehp_card_present_or_link_active(ctrl) && poweron) {
->  			pcie_disable_notification(ctrl);
->  			pciehp_power_off_slot(ctrl);
-> +		} else if (ctrl->state =3D=3D ON_STATE && !poweron) {
-
-[Severity: Medium]
-Can this energize an empty, open-MRL, or disconnected slot?
-
-ctrl->state is ON_STATE whenever subordinate->devices is non-empty from
-earlier enumeration.  When poweron is 0, this else-if runs without checking
-pciehp_card_present_or_link_active(ctrl) > 0 or MRL_SENS(ctrl) as
-__pciehp_enable_slot() does.
-
-If the card was removed or the MRL is open before probe, this powers on an
-empty or unlatched slot and triggers a spurious power-off cycle in
-remove_board().
-
-On a surprise-removed port, pciehp_get_power_status() reads 0xffff from
-PCI_EXP_SLTCTL, which matches PCI_EXP_SLTCTL_PWR_OFF (poweron =3D 0), so
-this also logs and issues writes to a dead port.
-
-Guarding this branch alone still strands stale devices when power stays
-off, because __pciehp_disable_slot() skips remove_board() while
-pciehp_disable_slot() sets ctrl->state to OFF_STATE.  Checking presence and
-MRL here and fixing __pciehp_disable_slot() would cover both cases.
-
-> +			u16 cmd =3D PCI_EXP_SLTCTL_PWR_ON, mask =3D PCI_EXP_SLTCTL_PCC;
-> +
-> +			if (PWR_LED(ctrl)) {
-> +				cmd |=3D PCI_EXP_SLTCTL_PWR_IND_ON;
-> +				mask |=3D PCI_EXP_SLTCTL_PIC;
-> +			}
-> +			ctrl_info(ctrl, "Slot #%d: Device present but power off, turning powe=
-r on\n",
-> +				  PSN(ctrl));
-> +			pcie_disable_notification(ctrl);
-> +			pcie_write_cmd(ctrl, cmd, mask);
-
-[Severity: Medium]
-Can this PWR_ON write leave stale event bits set in PCI_EXP_SLTSTA?
-
-pcie_init() clears PCI_EXP_SLTSTA earlier, before this POWER_CTRL(ctrl)
-block, and pcie_init_notification() does not clear it again.  If toggling
-PCC from off to on latches DLLSC or PDC (or CC when NO_CMD_CMPL(ctrl) is
-set), those bits remain set when notifications are enabled.
-
-Because ctrl->state is ON_STATE, pciehp_handle_presence_or_link_change()
-treats a latched DLLSC or PDC as a surprise removal and tears down the live
-device at boot.  In MSI mode, a left-set status bit can also block
-subsequent edge-triggered hotplug interrupts.
-
-Clearing PCI_EXP_SLTSTA after the POWER_CTRL(ctrl) block, similar to
-pcie_clear_hotplug_events(ctrl) in pciehp_resume_noirq(), would prevent
-probe-time power writes from leaking spurious events.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217131140.8409=
-3-1-sieberf@amazon.com?part=3D1
