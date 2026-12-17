@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797511799;
-	b=g/UgFAHp7Pjg07cyR5xOU4PQmfm7FhTPcPEwNzgRyPI7OEEwrV6vhoj1DmGmm9joYPcm
-	 kfmcIeAJNrh0QlgGZmnD+Qy3rNA611cyCFr2k/Zd8AZKposVJeRr/PWdUTPj3pqI8GIcs
-	 oOOZLUXqmqQ8ZFx8noZ6k2mXuDbQP914w0/eNJy96ZbDSgJ7oQPfP4tVTCPDjyJDjrJ7J
-	 kiZJYw9qApxp0rux1byNxQhcxlnVudOUEvjvqpc95FGFjzV3zmmTDbZ8Y4ypi8Cz1TFCc
-	 Xu+hPMKtblDZfk4Ls4v7bwwu3RAVIbTBd6o1fXlrmUYG+07AjXikH8gUEg7TOwC2A3Q==
+	b=IFFuOzNmZRTU0WE5g3d4+aN7U8J9Nk95F0BMcPOakJI6LT4uCuf1ESWOHsvCX7ta+FIp
+	 ShmERkZqSB7i/BX4VWPRrI/5R7ul5FoIVaee4wK7qjtqM6MdVOgUmp1t8hFeMEz3PV+3B
+	 bqYDsUevT+wj4/RBzpHwphhWMWb9bjigd7oeuURRBDr+vFtXyPAg0bCmEfpsqOiYZqZYy
+	 WCBdLqpqkYhuhHtLjLVH4TgGbb5ZqfOmp4iGB+S9VtSmZZsj3sdo/37Noc0MXhf70ehsA
+	 nv7h7qqTcmt1kUR9N9diC7BcaGeomktb1bV2p71q6yQ6yy1ajg0xL+J/qpZcsRjfvLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797511799;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=I3BDjJ6OZgnlSu+S6x7Tp78kBfiRzxGirbPoH310lkw=;
-	b=nj9sRy42vr7Fd9eBw606I9AkZWIgMs6t2J/IWJjkAp4jRQ6QVTntmA9LW5u0eQ4hjtod
-	 wmqSyZP8pEcHW+77p7PHtpbcWVzC3YVUYW0/j/y7s7o63t388GNALE1+v1dytq/K4unfV
-	 AUj1ftl+e/ENIA/q+dGx1RBpa4TV46T0+l4TIZebwqAQ+KEZmSygzpvcsMjt86Rq1fUK1
-	 ayJE2y5EOlvOjTIJLXt5UqFGC8fOUv96s4mPFhN5f5uizkyMb6IeytByqUEAoD/+Yhhjb
-	 WMnUD8UkE2vIquN6JHfHwR+wuFX0hB2H6Uf6FvUQXDOcqNDouivuuja1T0kQ023WXUg==
+	bh=Hu3DzUxBM8DdEw0xGZ/XdBgbrzzUD1hYuyaFgimV2cc=;
+	b=kReMbEpqF3HmpzYlehenaG/cgHv+McTHbdWvi1mVkw13rkBx0LDEErgVF/G7+K7Fjfig
+	 AQmdEiiVyjluvGm9O9ukJaLaD4i+WgHSMUmrSmgb3XF/a2bG8RaFHigJyeCU6P2B1XO5h
+	 AO8JhOKtVn/rIVYWlGkrgwEOTuYOwWKZ0x6gnRXjF2Ga05MdQUE9BHRUo+t0FCPRxIa7e
+	 zDdjbVfLrwxlA7d3c3yaymkWiDnZ9RJnkEi5c3Hc7Qv/Ax5D9arCo/1ywZ9JZ0UjHvOwJ
+	 au9jB0WuOA97Slb68G+MhPFSZ+vLBLZPWrq6LyhZb8xy61hkuQdpV5kDKKOpxflKfXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIh1Cpcn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iyY0Mq67;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172BD606A32D;
-	Thu, 17 Dec 2026 12:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FFF606A688
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 12:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIh1Cpcn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D821F0156D;
-	Thu, 17 Dec 2026 12:49:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iyY0Mq67
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68BD31F0156D;
+	Thu, 17 Dec 2026 12:49:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511798;
-	bh=I3BDjJ6OZgnlSu+S6x7Tp78kBfiRzxGirbPoH310lkw=;
+	s=k20260515; t=1797511799;
+	bh=Hu3DzUxBM8DdEw0xGZ/XdBgbrzzUD1hYuyaFgimV2cc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HIh1CpcnKN5VQDDI635QgN8bwV91P/Ijc1gvn15XA/uA589/mJ9qi4m7KdgGpKsOa
-	 BLGG0ZvVdEk0thoCn89l0h9FrQtD9kkU1veJO1fS8F1+jBpaEm/IFnlzH71DMQIc//
-	 JFWXlxBLQFrokiKOtkPLe64arZp5C+xOMlYuyD3ZboU1XjRMV2EuhhQgb2vVjAZhFQ
-	 HO5y4kFm8Ip7gYMxiNxzCjOwxc9Nf1Z+wjJ8E8APFs16pjK4GY9VrtvnlC78d0L/+7
-	 Czlmcnh4lG4BO5DgwIVaK+rjUZhxlaGddMZzCk38Gw+OngYiD/xTCEsmM+ZLjc3+lY
-	 oBuIy4DV4XMRw==
-Message-ID: <sashiko-outbox-275265@kernel.org>
+	b=iyY0Mq67ORYZj0IWYZSBJt7/fZhr2NBi8BH4mgX6v/EofhuCfMOQTNf+MPjaYZOq1
+	 uQpNQB2oyL1JX2wiFJ20d1y1ov3LQK3L2rhZbRHKuKsLU2Cx2RWHDV4fGYU+iTg+tv
+	 5/QJiLSKxmpgBoTK1fkYGPCfNo0n2VbIfnjNB8ntwbIjGJTirVvk6fzikItPqjFwr3
+	 6pWpPMg37vd6VilH/dL9psw2DY+Yqrford0YG4bAwkTPVxes74bXAAFRnf0l9wghHN
+	 y98r1wVYMKOibowIGWR2rSHMtOhW3l1cPiWMBS0c7k0Y3N6x/Ye+xbmK8hX2367vn/
+	 BDD/OJYc0hmBw==
+Message-ID: <sashiko-outbox-275266@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/12] riscv: dts: sophgo: Add the Sophgo SG2042 Pisces
- board
+Subject: Re: [PATCH 00/12] riscv: sophgo: Add the dual-socket SG2042 and the
+ Pisces board
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-sg2042-pisces-v1-11-f0466c2bda53@iscas.ac.cn>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
 References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-11-f0466c2bda53@iscas.ac.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,62 +60,30 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:49:57 +0000
+Date: Thu, 17 Dec 2026 12:49:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] riscv: dts: sophgo: pisces: sd and sd1 omit wp-inverted or
-  disable-wp
---
+Sashiko has finished reviewing this 12-patch series:
 
-commit d6bb0532a892954449cd38dd0487443aac66a6cd
-Author: Han Gao <gaohan@iscas.ac.cn>
+- Patches 1, 2, 6, and 8: no issues found.
+- Patch 3 ("clocksource/drivers/sg2042: Add the SG2042 shared ti..."): 4
+  potential issues (2 High, 2 Medium)
+- Patch 4 ("clk: sophgo: sg2042: Watch the input divider for rat..."): 1
+  potential issue (1 Low)
+- Patch 5 ("clk: sophgo: sg2042: Keep registered clocks local to..."): 1
+  potential issue (1 Low)
+- Patch 7 ("clk: sophgo: sg2042: Prefix the clock names of the s..."): 1
+  potential issue (1 Low)
+- Patch 9 ("dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id"): 1
+  potential issue (1 Low)
+- Patch 10 ("riscv: dts: sophgo: Add the dual-socket SG2042"): 1
+  potential issue (1 High)
+- Patch 11 ("riscv: dts: sophgo: Add the Sophgo SG2042 Pisces board"): 1
+  potential issue (1 Medium)
+- Patch 12: skipped (not reviewed).
 
-riscv: dts: sophgo: Add the Sophgo SG2042 Pisces board
-
-This commit adds the device tree for the dual-socket Sophgo SG2042 Pisces
-board, enabling the eMMC, SD, PCIe root ports, SPI NOR flash, UART, and
-GPIO power/restart controls across both sockets.
-
-> diff --git a/arch/riscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts b/arch/r=
-iscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts
-> new file mode 100644
-> index 0000000000000..2b61526849568
-> --- /dev/null
-> +++ b/arch/riscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts
-
-[ ... ]
-
-> +&sd {
-> +	pinctrl-0 =3D <&sd_cfg>;
-> +	pinctrl-names =3D "default";
-> +	bus-width =3D <4>;
-> +	no-sdio;
-> +	no-mmc;
-> +	status =3D "okay";
-> +};
-> +
-> +&sd1 {
-> +	pinctrl-0 =3D <&sd1_cfg>;
-> +	pinctrl-names =3D "default";
-> +	bus-width =3D <4>;
-> +	no-sdio;
-> +	no-mmc;
-> +	status =3D "okay";
-> +};
-
-[Severity: Medium]
-Should &sd and &sd1 specify wp-inverted or disable-wp?
-
-Both nodes enable PIN_SDIO_WP with bias-pull-up via sd_cfg and sd1_cfg,
-matching the other SG2042 boards (sg2042-milkv-pioneer.dts,
-sg2042-evb-v1.dts, and sg2042-evb-v2.dts), all of which set wp-inverted.
-
-Because sdhci_dwcmshc_sg2042_pdata does not set
-SDHCI_QUIRK_INVERTED_WRITE_PROTECT, sdhci_get_ro() reads the write-protect
-state without inversion unless wp-inverted is present in DT.  If Pisces
-shares that polarity, SD cards on both sockets will appear read-only.
+Detailed reviews have been sent as separate replies to patches 3-5, 7,
+and 9-11.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sg2042-pis=
-ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D11
+ces-v1-0-f0466c2bda53@iscas.ac.cn
