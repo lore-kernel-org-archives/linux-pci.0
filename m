@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797511795;
-	b=V8pXXDw1KYiw2da12CBAqoPKwrCc+XtjryKPQVvi5ewPZW2I2EzUDYgwfE9PqpYj0Tx0
-	 3peEqEIrDW6nmDNqGCKZTzw2Sfwe11fSt9PR81UDI12+gG6aFu2bYx4Ef89bh6CzugEPG
-	 nYTD7lk6GtZ9qz5GRda8MUZebvwY0oaiKgIC/BmG4pCl5OOzGdIOmTxG9w/LjDau7zLwj
-	 T0EoHnkVlx7OX9kn03bdtQy/ye+dm3p2m15ngpe4qwFkNM0lawQhMDLD8TmZ07H0WAk55
-	 MI8ahA3hkHjvVrjPquSs+e1OkNLuYR5xdoEb0Mi+OFyQFZULNztIiYDLD9v/jt218KA==
+	b=fihF7LS7usAA3fgJVXOa5Z1DwrPOe8Qrd+Ip2WL2mhAuvRWuhCM2FHnImaGnTzv/j3Jw
+	 ezBvNV311y0XQMb/7YY7a3Jo6MDhO8TIfirgeXD49pHJm388PcGJ1q62F1NbBZMjTGwl1
+	 D84ibkQHbLxhpQJ858MhEiufX9y+Qj4B1c4WvOQZdTXlAlv1h+WsPOlpQ4fFAT86lbw/n
+	 OKSe8waVjnmdE3/tlXDFLsalaQKmsQ9boUqn1MkvSuZhKYSlv6QjLsu68s9Z64n6/nS0Q
+	 mQNBr6TYfpm3vEI8XwsBuP2KP+pmjb4bLblI5kg6vaO2TcGs5JorCHUOdqHBytsPm1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797511795;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VxA4e5p+qaGzsZ0hURNx6FPnu6IidSc6vPZsIrtgGsc=;
-	b=GKC/BBsrGXkHudz8ynZufVt7nTQFr3/IOqKDGgx/3AOCgIZXlC11Hh32mWpUZz0ls92C
-	 bUpJAttnQTIeEAFjBa+9TIZMEvXVrVFASX/0+MtFLG5YVXkdk6NG2vghjOWVAKqpJ2/GN
-	 BqwVtuiOeuo9EYPuicN/HgyUOEoXzT08JiOcK+oIGrvakq+Z7OcfPu4JRXfpHqkYSna00
-	 qOwyWWbSQcnSqd1SvQ0JxIu4LsY3eIIeN03yEBZXRvJOwxkutkKMJaqeYpFScCgtTE09r
-	 gGS1JOJdvqGbR+eHkEV8vS9XfL7tkA6FtWBrJd7ab9qfL0qi0fS1uwxrP9ScmbiUFYQ==
+	bh=svqmD2h/of1qk0ACPMgrOhaGMMIZuAGjzAd1KRvsXUE=;
+	b=MsL75mbwuWuX+IiMAasVmpZxW4ZA3a+JJYM//qvLr4+GfWOmPQFSqZrzqWWQMa+ZxsV1
+	 NNpxMEk6+dZkQY2+tzq0sq5JRFamBgCvxBxYEVao3gDSWF3jIEpM8zLxKCuRVq24rp+0e
+	 /MMXDWU7lp3aNoSVGaBJg019COyp4ehhMzsEgfCmQW5NKJjhXGMb+wMgZ2rB4mjqp81MK
+	 8lWY2SAQ5BeTo3PabnQkRRxzttAYA+KXLEji7jWPX/AOab6sNcxsThDmdzvfou5CeI+t1
+	 7ztAM/C5cvh3ceQVFnfBt9Fy6l8fF9Mx4DxFSG/o9NUELd9j7XnyWv2/RBFhrg/1weQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2VjUUOP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asR7vfdV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C2F606A323;
-	Thu, 17 Dec 2026 12:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE861606A338;
+	Thu, 17 Dec 2026 12:49:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2VjUUOP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BCC71F00936;
-	Thu, 17 Dec 2026 12:49:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asR7vfdV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E991F01564;
+	Thu, 17 Dec 2026 12:49:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511794;
-	bh=VxA4e5p+qaGzsZ0hURNx6FPnu6IidSc6vPZsIrtgGsc=;
+	s=k20260515; t=1797511795;
+	bh=svqmD2h/of1qk0ACPMgrOhaGMMIZuAGjzAd1KRvsXUE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c2VjUUOP2YHH1rzH9eKeDyFQJ52YpReaOWRd6DqxMxntSppkcW/gYxtCZzXqUsH+E
-	 1T4KJUgUBv0YhiwRWR7IY33U4uctaHA8jQV3i8zOEEV/unwJwlpzVVNHhb2ny0D48o
-	 Gb/HKv6HgvHYSJSbvMMbSzlaAvuC5U/IMgtMdSZAz7uzbTXxraxbVfTfAY42/ycsu0
-	 UfSSdwAZ2vAdRgJ/He29LoxPUea3aTVqI0b55N5NoB5YCaNY+AEz3kAKtS23AboBOa
-	 V8Blr9+1lcaBqqe9UEaJhsFm7HI0F9ZCpEz+/IQXyK4d7A4I3oVCBMFQ0IgQTZlNgb
-	 Ai47cPXZ47vtA==
-Message-ID: <sashiko-outbox-275259@kernel.org>
+	b=asR7vfdVeOSZXDl7lU9VTa8UDDy4h9DWMIxECLv+2fiQO8J/kqtDes/AWSShfzR2S
+	 ANsMC2Fli5l0xJrowTeoGRDLIH7O/oDVMY8iOy6qnAPvSeN0vk0AHtZf7BGkraA3+G
+	 D3qC3TJU74KuH4myoRWbWZ8/J1hYQathihLDBedT7NjLZYjmBwwq/4ttL0vLh80Gh9
+	 I6n3ui12S9Dmaunt9kjhXJAU2U7/NsOJRGFr+nT8fMt9Vds3Xb/PdXxaFSWigETVLD
+	 Mj9aC3x/jXMJo4ZuGQRLTMn4i6a0KKKMcKj6Lq9xgH7o6R6KvNjqP6dOpuon/wPila
+	 qA/mhiKLpYgDA==
+Message-ID: <sashiko-outbox-275261@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/12] clk: sophgo: sg2042: Keep registered clocks local
- to each controller
+Subject: Re: [PATCH 07/12] clk: sophgo: sg2042: Prefix the clock names of
+ the second socket
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Han Gao" <gaohan@iscas.ac.cn>
 Cc: devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-sg2042-pisces-v1-5-f0466c2bda53@iscas.ac.cn>
+In-Reply-To: <20261216-sg2042-pisces-v1-7-f0466c2bda53@iscas.ac.cn>
 References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-5-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-7-f0466c2bda53@iscas.ac.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -65,32 +65,57 @@ Date: Thu, 17 Dec 2026 12:49:54 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] clk: sophgo: sg2042: missing Fixes trailer for hw->init NULL
-  deref fixes
+- [Low] clk: sophgo: permanent retention of unused devm_kasprintf()
+  clock names
 --
 
-commit 746b1c45fd9a894a955325707f1559bf41f054a1
+commit a1db69b3cf30f818f765a8dc7547948c8178337f
 Author: Han Gao <gaohan@iscas.ac.cn>
 
-> clk: sophgo: sg2042: Keep registered clocks local to each controller
->
-> The clock core clears hw->init at registration. Registering the static
-> PLL and divider clocks a second time therefore exposes a NULL init
-> pointer. Copy the templates for each device.
->
-> Resolve local parents in the provider's onecell array. This also
-> removes the shared parent pointers updated by probe. Keep firmware
-> inputs and the existing clock tables unchanged.
->
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+clk: sophgo: sg2042: Prefix the clock names of the second socket
+
+This commit detects second-socket SG2042 clock controllers from their
+register base address and prefixes their clock names with "s1-" so that
+clock names remain unique on dual-socket systems.
+
+> diff --git a/drivers/clk/sophgo/clk-sg2042.h b/drivers/clk/sophgo/clk-sg2=
+042.h
+> index ed06beb6f7b72..b77467a0a7f6c 100644
+> --- a/drivers/clk/sophgo/clk-sg2042.h
+> +++ b/drivers/clk/sophgo/clk-sg2042.h
+
+[ ... ]
+
+> +/*
+> + * Clock names must be unique, so prefix the names of the second socket.
+> + * If the allocation fails, the NULL name makes the registration fail.
+> + */
+> +static inline const char *sg2042_clk_name(struct device *dev,
+> +					  const struct sg2042_clk_data *data,
+> +					  const char *name)
+> +{
+> +	if (!data->socket1)
+> +		return name;
+> +
+> +	return devm_kasprintf(dev, GFP_KERNEL, "s1-%s", name);
+> +}
 
 [Severity: Low]
-This fixes NULL pointer dereferences on hw->init after clock registration
-(in sg2042_pll_enable(), sg2042_clk_pll_set_rate(), on registration failure,
-and when re-probing the static templates).  Should this include:
+Does devm_kasprintf() keep these temporary clock name buffers pinned for
+the lifetime of the system?
 
-  Fixes: 48cf7e01386e ("clk: sophgo: Add SG2042 clock driver")
+__clk_register() copies init->name via kstrdup_const() (which duplicates
+heap strings with kstrdup()) and clears hw->init, so the devm_kasprintf()
+buffer is unused once registration returns.
+
+Because all three SG2042 clock drivers set .suppress_bind_attrs =3D true and
+have no remove callback, these devres allocations remain pinned for
+system uptime on dual-socket machines.
+
+Formatting into a small stack buffer or freeing a kasprintf() buffer right
+after registration (for example with __free(kfree)) would avoid retaining
+the unused allocations after probe.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sg2042-pis=
-ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D5
+ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D7
