@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530852;
-	b=3WhZJy0wT/GTBA/LGDH2+ynTNL8AvmTAs0bU/kjD1CWB2LmqROimjUx5o7PTQnY3JDRs
-	 IvHNNwDARC+fgeKO6cy3bykiJDdIHdip8wjQTJBHbzRQAH4ZbQJpQOO9jVTJ+AobsWMdG
-	 iUcvYuxbBFr9DoJDEgsSfraHwc4KzhRSMH0o2edaH9b6OmfB2MY+dEuj4t/C0nGBoOic3
-	 nk+E+tJu3dNS6x1yh5/XkBWHOOeCHcN9tpal1DXPlX1SlQFdZqawNyBJ3jm4iaqDC+PT2
-	 COlA6wnze1/dYZB4T2Ynr0BEjcKjXHTAzeZdT3osid1n3KqOE8Ib9RVCJqjzhCMCFLg==
+	t=1797531522;
+	b=Cn/4Y0zFeGIaXkt4LGNDFlI05wPLhd/kxMxClAVmGCtTyrih2dqiYhikHSpzRbW+M0i0
+	 Zgm7LnHhSI5zm3+37M69Im3Qoe8GgFMdYomKXgQJOZIlGse8Ue9ayI+O1ZoizupEuZIWb
+	 KyQLNCowF8uk6+NDmiqP6ltBbpHAnnMiaDO7/myIMn60F66KojPRk7evh2ts4rP/+dD8V
+	 ht3VJew0BfcyQhiw5PBjXeC5QiQoSzFUpW7UnlKILBMn3IMxdlqQ/n0/aCWWh3w8LuKdc
+	 16VBIV8WmnTJBY4GGxm7dTF6q7CA4axK2nddSi5hYvsYsKOz3uPivZgKlLOBGYf7cmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530852;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=koRbFGkB1zjE0Vh3BvK4xjrsnK4jsMH265DthS2xuy0=;
-	b=oYIdk7sF1cAA+jaFF7s+TDDyu6gfjmky4agLCz9XiGZ7xHN8chrNtrMxJR1a0EjGtACO
-	 DAAB2a9GxO95rMxhNF+VOKMtYROvELOv9kaqVR9gSInazMWWhqxMzfI+w0Xm2OGRrDMkM
-	 jsBj0R769Pr7qMBE8MnWJhdT2W9052Mpj6R/1u6fDNp3M9iQiNLL6Gsq7rRRTBbApf+CY
-	 AoRWFIhVzftmiFruD0T57t7/T1MRXqygQoOQ7wZrR+ZXOl3vOEgNIgBpklh1x5fCSdBlB
-	 F4Y8KspOfwONVkXqeYK60VSxMHHpYkBbp32noKss2v+6CT5pShiHQCW7LURy7KZA2iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RvSjC6joZyeVMaCK3Jjm92fWjuT1HDhkMm94EmSsU3k=;
+	b=owNS3q1FEoSth0YlFH8qyK+V1L0ZWPew/+9ZKRfTjN/OZHP4CG3hR8r0YjPeaRCGPOh6
+	 n9gQ8HSJzxgvNo/0gbUsmWh61IiIvC/SOo9HglKQjuBOnQP/bdyxFrEx8WGcTCDAl2RL5
+	 rVu5JX3XpvRC3FEX6mttFg87IXsYNfAS/S8o4Pmp4JdRrYc7Mm15Hpc8R9Gtf2HcS3jal
+	 SB7woOWjfiQoPBpCXHC40GFMnZSy0Vvzbz7THcIcP5ibPTD+OW0abCYGXFgTL48/a2UQh
+	 hxjQmZaPDAbCcQtB5ltmzgverXDtFqUVZ2POY2Q9aEsqo+V7M0a/0AqDRTHf6B2ucyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0OrI4JW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jeDwd8IF;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44046606A31D;
-	Thu, 17 Dec 2026 18:07:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493B1606A32E
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 18:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 493B1606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0OrI4JW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDE91F000D9;
-	Thu, 17 Dec 2026 18:07:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530851;
-	bh=koRbFGkB1zjE0Vh3BvK4xjrsnK4jsMH265DthS2xuy0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=g0OrI4JWTb8P7ECMHhwPiIXf873IUrPxicf4BRQQHLJa43DawhGTe+kfQJPdhvBKo
-	 9wAwqoJF8lyW0jQ38GSW1s9mxlXW+OIzfximR5raPdXPMpFaoAmkUcpoec0ABswza2
-	 5CzwyGFAbhSxWjkHJzgMph2EEAj3l6MstlhGgO4L8npqbEvGG9sEEMd9XEXpMACdfJ
-	 +E+VvH2M9CdNoCsO2f5G0FFy/Yz21rq23tjFk/WXLQAwlCkaGBWf//DXyHj2ja7cRR
-	 AeWfyAlGLK4e8V8RhGDER1o/ICso9IB4SLgL/F+sfgYmRIAMEBr6jSWSBv6Gx4jkhk
-	 pxHpVAfqxWMgg==
-Date: Thu, 17 Dec 2026 12:07:30 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: linux-pci@vger.kernel.org
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Leon Romanovsky <leonro@nvidia.com>,
-	Hans Zhang <18255117159@163.com>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>
-Subject: Re: [PATCH v1 0/3] PCI: Replace whitelist/blacklist
-Message-ID: <20261217180730.GA2761905@bhelgaas>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jeDwd8IF
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso991198a91.1
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 10:18:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797531521; x=1798136321; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RvSjC6joZyeVMaCK3Jjm92fWjuT1HDhkMm94EmSsU3k=;
+        b=jeDwd8IFLnTystonm/BBY9lPskgpcrwhUK6LJGr+wmuy3MQ8nFdcHpF2B1MUj9AgO/
+         SmSGovmEz943/i/N9LMs4mtSc93DY/S4Z8cGo/+Prv5zA1jOMLShsWhOCuqwSkVACdB9
+         Jw5DOdT1XpRfjTOwwrkaxbFrejyW3Bc3F+qs8lmH36STOoC9TyNvavqhm2Sj7N4ypOU/
+         pF9QbcnuxHpIDRKgbHLfkjpbE6qZ6KAZ9tWTVIUlt4ZF2IC7e9mVUvOx3y6aeeOleGKI
+         JId9r3zVJHTLVm744G4udJiZu8qSpIIHqZ0KNhzTDe0DZK8CMnntCq7HPwWrFnxKXb6+
+         UQPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531521; x=1798136321;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RvSjC6joZyeVMaCK3Jjm92fWjuT1HDhkMm94EmSsU3k=;
+        b=sYD6++mqnVJY4mMypmb7oHdfNpCkKt6jQM9qb1Rwo+kP1Jt0L6LCfhsyW9SUfpD8LX
+         0q2a6vzr8KhrATuj0KLPsAsE10JIU0UUEezfQyT5UVPplNnIqfqN5jmKSMhu/S6FXcih
+         SF33nKWz6/0M62UgON+YCNIGNq4TSGSKncL1PFNOQodYOa0tKxkwfm3Js0rFtO1j/2+B
+         jMttCCUunk+/trRcMSJ/0kyBIqQLJYhjNiU8FM2er6Edn7q09r82a0r5cDlY1N61nR8w
+         8Iv9nt+8Rhg92r2tGqsX7gr+TN3NdDSKEmesCwYkXrFJbSTm9B7kMohQKMhXevD8B1KL
+         t/FA==
+X-Forwarded-Encrypted: i=1; AL+hErFdcNU27LtPAxuY4WUC0fr42e5NKZfwgTdFyoA0F6eRHpGXMF2ZDWsBuwTupisjy3C1ZNMe3fV3Cf4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGijMmMkStxe7wUdb7LO2gLyAuEJhY9eaL73EYHBcxAT/xMdUJx
+	DZ4bFzbIIV3lcJ9oiK3wqdR40XsceklAiTaAHlctTQ2ZoinnHCiVnI5jT4GhlwMJNmAgE+UzaOp
+	vaGVVUYYfC3NRV9hJiKfxUWZev6mweOipnA==
+X-Received: from pjzg21.prod.google.com ([2002:a17:90a:e595:b0:3b4:51c7:396f])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90a:ec83:b0:3b5:175:5aa8 with SMTP id 98e67ed59e1d1-3b9701fa1dbmr2194796a91.11.1797531521344;
+ Thu, 17 Dec 2026 10:18:41 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:18:40 +0000
+In-Reply-To: <20261217-portdrv-keep-bus-master-v1-1-e0976e2cd391@oss.qualcomm.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,26 +79,37 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210232256.2020426-1-bhelgaas@google.com>
+Mime-Version: 1.0
+References: <20261217-portdrv-keep-bus-master-v1-1-e0976e2cd391@oss.qualcomm.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217181840.1216631-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/portdrv: Don't clear bus mastering enabled before probe
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Lokanadha M R <lokanadha.r@oss.qualcomm.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
+	Brian Norris <briannorris@chromium.org>, Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org, 
+	venkata.kakani@oss.qualcomm.com, ganapatrao.kulkarni@oss.qualcomm.com, 
+	trilok.soni@oss.qualcomm.com, jonathan.cameron@oss.qualcomm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 05:22:53PM -0600, Bjorn Helgaas wrote:
-> Rename whitelist -> allowlist, blacklist -> denylist.
-> 
-> Bjorn Helgaas (3):
->   PCI/P2PDMA: Rename whitelist -> allowlist, blacklist -> denylist
->   PCI: Rename whitelist -> allowlist, blacklist -> denylist
->   PCI/ASPM: Rename pcie_aspm_sanity_check() to pcie_allow_aspm()
-> 
->  drivers/pci/controller/vmd.c |  2 +-
->  drivers/pci/p2pdma.c         | 50 ++++++++++++++++++------------------
->  drivers/pci/pci-pf-stub.c    | 10 ++++----
->  drivers/pci/pci.c            |  4 +--
->  drivers/pci/pcie/aspm.c      | 22 ++++++++--------
->  drivers/pci/vpd.c            | 30 +++++++++++-----------
->  6 files changed, 59 insertions(+), 59 deletions(-)
+Hey Lokanadha,
 
-I squashed the first two and applied on pci/p2pdma to avoid conflicts,
-and applied the last on pci/aspm, all for v7.5.
+On Thu, 17 Dec 2026 13:04:56 +0530, Lokanadha M R wrote:
+> Since commit 834171efeeff ("PCI/portdrv: Allow probing even without
+> child services"), pcie_port_device_register() calls pci_clear_master()
+> when a port ends up with no services.
+
+Fixing portdrv clearing Bus Master on IRQ failure makes sense, though
+snapshotting dev->is_busmaster before pci_set_master() still leaves a
+TOCTOU race with a concurrent downstream pci_enable_bridge() (e.g.,
+async probe) and misses bridges where hardware PCI_COMMAND_MASTER was
+already set before probe.
+
+Deferring pci_set_master() until after pcie_init_service_irqs()
+succeeds =E2=80=94 or skipping pci_clear_master() on Type 1 bridges altoget=
+her
+=E2=80=94 would avoid the race cleanly.
+
+Thanks,
+Priyank
