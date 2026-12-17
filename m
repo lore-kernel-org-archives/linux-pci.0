@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485488;
-	b=ZzaFn6P/uCCSL4Ik5RESSf0c825er+ljs1/X1oZSxFyUKGRPEh7jG3P4CsX4Px0DT62I
-	 nJ/Me8eGoIwhPPjfRfmTfuV9vFEw2RXQ638d30WvwzXyYj93xYECPVwh+9RVbgXETZMaA
-	 DN9nKELz0xDcuiAIJoJSoRjqB4Mrw9wBZl5T264MZkW8i3s0G8dPNUM/DhbzUgfElP5y0
-	 3e8iv71xcShJVKp3Zquzz8HlE/bjeQ4tzqwLIco4tx/k1gi2O+RNUbBYm0MJ7ltrjL56H
-	 I32y+SmwBkkKUgnAW1RO1TlHF8SXhSt/EzSIUjcrJVF1mvixnzcxyEvqetHBEAwFczQ==
+	t=1797485516;
+	b=IwXad0HCAxTFKIO7OadXgnLbVsgKQEqPVYSsieV4sP/rgq6aj3nlJ3P97TgDvw+tdcC4
+	 61V4TKlowQbmXSeI0MKe38HKYAci5LhmZ5aiMIXZg7oDaNxA+3diDmqk4HRfumDb7BCs8
+	 UUGviqxs5KaB8rrDdrREVchVE3C5bN27op9oVTGeKFfSvpx07jj4YYh6eo5DAxbxYwKXs
+	 rDCqx92WkVUdSdUR8KnDnl7qTZEa7s+l6skpzAidx6vszuieXaiqD+6GBC88io+Dr180N
+	 XFZ58q4v4fEqeGzBeCdawZVa8UnMvu8PN22kes3JA/bdugqihpJyIqdN3oaeH6FETqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485516;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2Juctfe3RBpsn9J+tLGRo/Wk+FNRa67vkFyRbEY9sB4=;
-	b=TssClt4HPjaTOf2QTgkX0xC6dNXOQ7c0yJM60vJhWVDzCZ34KiUEB1EryLmwDrG4n2Sj
-	 /NZ16wyXrTp0v+XX/XEVUwu+vvUdqquAwl3ai2fAI9VTL2J3GiN8NX8dVOTQImAoj24K2
-	 XwsoUh2DyeZeIELJqpJHHXuXEth0xVkDcdhsI8/E5nyGx5fty1+m+FUAI+iB4Zd0Z2eRu
-	 pvrJE5LFlALm5vEvfR+nPQZTw2K7SdA2oKGOWqztd9Sava3YzToTBKr6p1Orlf8UlqPie
-	 MfSi98SSMFhQmv545acDi6Y2gra9N/D4tN4VlDJrpK5rp/I873BdBt4tvU6Ig59pd2A==
+	bh=ihD/bpDcf+j9Xw+q1lU7vJ3yhOpHkRr7pbfq8WyRQPA=;
+	b=DHso6sWqu3S9lO4QNYaTzTKXo2R+8/PL0lGt0SDPY4Dd83ogZOJKzTjWg8H+mf0KpiNb
+	 6L+OIEfHQziWpQgnwqDiTYhGCONgelgbGBPL/2Q2RdPeMetVJw38eOMAmd+b5WqtHDOhk
+	 NFbKmVLC8jp3r4ozwz+JFaN5rFySMw6VZisbo1xBmCwcxfWNmVv+ZK3DgNwt6CirfzIEA
+	 qICSMUvRsJLful57a202xxPisdulti99kRBIpT7wZNWNX8jL35lHzZAJy2GQY6XH2Sj96
+	 sPIAiytQIiHRDiyXyMDph8GAnoAairfZthswlQ7nKql151+oiQyb+2dilj0VNQhpwdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsZGa7sG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IlKMOsf3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C57F5606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 05:31:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE8E606A31D
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 05:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsZGa7sG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA861F01568;
-	Thu, 17 Dec 2026 05:31:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IlKMOsf3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008C01F00936;
+	Thu, 17 Dec 2026 05:31:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797485488;
-	bh=2Juctfe3RBpsn9J+tLGRo/Wk+FNRa67vkFyRbEY9sB4=;
+	s=k20260515; t=1797485516;
+	bh=ihD/bpDcf+j9Xw+q1lU7vJ3yhOpHkRr7pbfq8WyRQPA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hsZGa7sGwwhp1pDlNg/E1meNH+fNzi6gzil8AHT7K1F2d7x0yU1KRMPpI9GoMKlVr
-	 Jy9WO7QeCG5Akp2CB+VHl4/Yj1BeiEQK5pxCS7tSraPtUfd0p7hO13qcjKuVhUL4GR
-	 c2Uwp2AeQeZFVuGaEHrXUiruwQMLHGCTnc/t2ANNCBvKadK58wpkIU018SlYqKctt8
-	 Fj/Pe7Uzl0IMkH1o0juT90HphRy6zdRd18OOiAugxOgwIM4tEyK8e8aYEE7Klk8dcO
-	 e0SfvCbkAnPt/pmB91BtRiOJqBTZVMBMqiC1kNlAJCmSl09N6G3nHq5zWhfAWxhYzK
-	 yxjdOVUa3rJRw==
-Message-ID: <sashiko-outbox-274509@kernel.org>
+	b=IlKMOsf3k4xsXnGjIHL2pF8ucz51vM01jwrdCH6daEmkzDvf7eTPtVRmoGTTuLbfA
+	 A4xMgONVliFL8UpOQfdkbtqmzndh10gYp156qR9dB8GJzkw2P6zyMiSsFmR+5uooju
+	 2MD5ZAbHZ3X5dHeoQwTvxAzHQI3j4Pm67/4LInz0ZDj1Ls/od2+QDNq165Z5F7fdhs
+	 QgrbaT3fsr1zmnPFlzguTkEYssWdKdEppe4IA/v9KYz8smNtIM1CvZs7hxMBIOGf9g
+	 aSsu5gTkxiJK59smg19ZEKI/NScxE7I0EanduDKgORqyWnzp7tTDHHqb92Hkd/NC1p
+	 j8y3t7UFe6zGg==
+Message-ID: <sashiko-outbox-274511@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/DPC: Leave port in DPC if link does not go down
+Subject: Re: [PATCH] PCI/DPC: Don't act on all-ones register reads when
+ handling DPC events
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Priyank Rathod" <rathodpriyank@google.com>
 Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261217052347.3310313-2-rathodpriyank@google.com>
-References: <20261217052347.3310313-2-rathodpriyank@google.com>
+In-Reply-To: <20261217052303.3309095-2-rathodpriyank@google.com>
+References: <20261217052303.3309095-2-rathodpriyank@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -59,37 +60,34 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:31:27 +0000
+Date: Thu, 17 Dec 2026 05:31:55 +0000
 
-> PCIe r7.0 sec 6.2.11 requires software to leave a Downstream Port in
-> DPC until the Data Link Layer Link Active bit reads 0b; otherwise, the
-> result is undefined.
+> If a DPC-capable port becomes inaccessible, e.g. because the switch it
+> belongs to was removed, config reads return ~0.  dpc_irq() filters out
+> an all-ones DPC Status, but other paths act on such values:
 >=20
-> dpc_reset_link() only logs a message if the link is still active after
-> 1000 msec and then clears DPC Trigger Status anyway, releasing the port
-> from DPC in violation of the spec.
+> - dpc_process_error() decodes ~0 as a containment event with a reserved
+>   Trigger Reason Extension (DPC Trigger Reason is also only valid while
+>   DPC Trigger Status is Set; PCIe r7.0 sec 7.9.14.4).  Because it
+>   returns void, both dpc_handler() and edr_handle_event() still fall
+>   through to pcie_do_recovery() -> dpc_reset_link() on an inaccessible
+>   port.
 >=20
-> - Fail recovery with PCI_ERS_RESULT_DISCONNECT and leave DPC Trigger
->   Status set if the link does not go down, as is already done if the
->   Root Port stays busy and in dpc_handle_surprise_removal().
-> - Log the timeout at KERN_ERR since recovery fails.
->=20
-> Ports that don't support Data Link Layer Link Active reporting are
-> unaffected, since pcie_wait_for_link() always succeeds for them.
->=20
-> As with any failed reset in pcie_do_recovery(), recovery aborts via
-> report_perm_failure_detected(), notifying drivers with
-> pci_channel_io_perm_failure and emitting PCI_ERS_RESULT_DISCONNECT
-> uevents without calling slot_reset() or resume().  The kernel does not
-> clear DPC Trigger Status later on, so the Port remains in DPC until
-> reboot or until DPC Trigger Status is cleared manually, e.g. by writing
-> 1b to it with setpci once Data Link Layer Link Active reads 0b.
->=20
-> Fixes: 26e515713342 ("PCI: Add Downstream Port Containment driver")
+> - dpc_wait_rp_inactive() treats ~0 as DPC RP Busy and polls for 1000
+>   msec.  dpc_reset_link() does not abort on an inaccessible port:
+>   pcie_wait_for_link() does not abort on ~0, so
+>   pci_bridge_wait_for_secondary_bus() either treats ~0 as link active
+> [ ... ]
+> Fixes: ac1c8e35a326 ("PCI/DPC: Add Error Disconnect Recover (EDR) support=
+")
+> Fixes: a97396c6eb13 ("PCI: pciehp: Ignore Link Down/Up caused by DPC")
+> Fixes: 2ae8fbbe1cd4 ("PCI/DPC: Ignore Surprise Down error on hot removal")
+> Fixes: 641beba41043 ("PCI/DPC: Avoid access to non-existent AER capabilit=
+y")
 > Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217052347.3310=
-313-2-rathodpriyank@google.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217052303.3309=
+095-2-rathodpriyank@google.com?part=3D1
