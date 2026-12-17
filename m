@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530378;
-	b=Aw0J5tonB8GQyP/aHNm2cnSg1T4yEef4TwwJmr57BNFQaAIx7jpU+sc3bXnB/G0KuXLi
-	 bnOKx7zsPKWyfPCqjG7oIQwB9m0XThtzJEPJ6MyVuypLPo77uH4a3JUdl0KCs94baZ8au
-	 dXyrD2NyatckGlqHwwDir0IN9KCxEPI+0N//3hcnl8OQjpV3ZondzaKpuIJQi62cfyuJA
-	 WRSHKL9CS9fxGVAjudQPp/XK94sthQltGyw4UbDDeQz8SnMkhiEhB9otM4LPrKircrvdE
-	 2g0hFigwqNICHjj9uL/Z0o1AiRggPLTr6cMCbopQ3ujXMmGRvuZ3u61Owc39WRVfFRA==
+	t=1797530773;
+	b=s+T79koi6LAk9XcL9Iqp0rk4MexSQUk4iUM+2pgtMSUZoCsISAFATH/LWzWCWIyzc2PJ
+	 APAHS/BVbXqADJNz3uQQxXXZXoAqdJIf97tUk8mO/0tTiYJYqGAC4Ho7S5iEjJl05E5iR
+	 ToL5mqVbTagItaZWEeA5KGlKGIsnbuDiqFiKZJIWeVnEEH5vEWERN2Ua4Y3cP48iYs/To
+	 8SLiFpjqsq8uIVyQOR1668VUe2XsQ+wcMTGselRhybS6qjMsE6gI+qF91ym/w+UnLtrVd
+	 P6tt65jYnVyW4OPvr8Q7pdqqUwySLMKrvnyX+1NNmr+Po9ZSyPVrItCqXu5YQSoEWqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530378;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=78tFVioPr5EBoVa8zVaA5rOoDPa2tEX44LYcZ9bNxcQ=;
-	b=2qbWZBoZyvkjeWW3p2zGgpGWv0SooeiPVW3qshgGQTV26a48Jz9rdMoF7bOC9dGyL0dr
-	 GgKHNej/R+fcMToIXs3Q95nNUuIr3YzZMRgLugD0xpi5fO+Ex/Hfu1/ICSiOQjT/SzRIY
-	 vy1g1atZ0gsjgiwn7EZ0fZTKbP9XtocT23HHXe5Wo9SNJoh/pLP+UHwaZIozw72vpdeE+
-	 9lBbReKR5tPmjQpyeLxy9ks4lwH9AV076uRoMIpVL9t+KDhBTdl2X2PQM+hR4QICSrqQU
-	 NghJD11GagJfSM+bkui66i3wcvQ66PLrpdh/jw6o8l4R3f3ZDktSDwRnU1NuijW03uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530773;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+	b=xBQgNcpYuobzonBO1zgz+oUqEGg7p22N6hG6wb6dZWceCS8KUeP8J20p2qC3EsUs5v+u
+	 AftA5fjw0622QlWPLXsSrLKde97OwesA9KveJxFsV7nBLBECMAeQkjyVh0nlk/eqEqnIF
+	 7YgqD5IhSO5ch/2UhHAQwqsjOqRirwCCurApTiZT36cG3biRDONqJlhZkJpEugmus/nVL
+	 vt8Wm92ZR/1uyPeoX0C8xnInFAD78PpNz/CMGzimh5tHwRfcJJ7Ddt38Vnzck1YJ8EtAN
+	 Pez68iKlYwE1i+5XlCBkZKldias7OYZqnbdQnS+w6r7GxvV7klZ1lasG6RwEH42I/1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojBj9yao;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E17606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 17:59:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183B5606A32E
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 18:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 183B5606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojBj9yao
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C341B1F000D9;
-	Thu, 17 Dec 2026 17:59:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530377;
-	bh=78tFVioPr5EBoVa8zVaA5rOoDPa2tEX44LYcZ9bNxcQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ojBj9yaoQGfOW0GKEgvrSo8x3dTDibNA7c32bJjvA9FSmutFfxHr1UHmsMgeCLAwK
-	 XRPyC7S+vG7kzAO/6gcwvQJWdSsyT9oqnFoO5/IK7E6SNo+lu61yznzKUnIdjXpY5a
-	 iA/Kq6wSRXDu1oT7VaIV9O7o2BQhkmnQRUZ3CHbdyFl6UtsTaGg4ZURBXAZSPi3saL
-	 zeqc2y5LxMvkUDl914zUl25dMUQl2V80c1A/UKTTDSU4gg7oTnne/R6VfabLvRzsP1
-	 vNdPbLDE3NWAhyXZ7aLYFlrOFKpLS7xYYwDY/DmG6eqrTRZJ4gna3Z8kbNqghXO3Oc
-	 DJi726HRa+n3g==
-Message-ID: <sashiko-outbox-275847@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: Disconnect SR-IOV VFs on virtual buses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Priyank Rathod" <rathodpriyank@google.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261217174338.1012986-1-rathodpriyank@google.com>
-References: <20261217174338.1012986-1-rathodpriyank@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce138f05715so1066725a12.0
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 10:06:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797530772; x=1798135572; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+        b=OOMaMBZOPSxngmLPFHumfBSpSli+wfNwBv11AlRygJoCtfQMZyAARWeqK++72VrBwH
+         mX5ysuyrHirD/2zOhWGo7UEJFKvd6UuvZClZRLedhZEt2aXANMo2KJOoGtN/q6IKwGpk
+         NM7Vy39jHG9QPXwrYUd6S8QvYb2FEIjkNpklw+GqTrLWsRw0km2xxVhEI8meTmoKCcxg
+         xTcVCHycAjC7fLLvCtPyfrLoHpxu0h2qXy0n0PTdAgDSJ44mov1H6oalBRqy/GnlYaaW
+         CEy2duoYaGOjANejmzZ/sK5qYgZAHKkmIFG6f1klAbtcRkOExGse9YI6QszkI6FJsbDq
+         gRcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797530772; x=1798135572;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+        b=V46/26bF7SyHSLDrKsOwAbZPerWzO3GILsooMc5Hcr/UTxoBrjR4niBnrhLzagI7D3
+         A5ZrdqlaLR1gDu6O6BRMOhiIIsgAdpOKnd2xWAo3ebYFZkdPsnkM9deoyXPSsRC6m7ym
+         fxdLTikL4TjEHgDzqypkWzRE+kwfigzWzJeAbVOmvttJVZ3KWm5/K/Iou17bjOXpw7l1
+         83KZ5qTp2kSW3SPEaj57VJP2Pe7ZDaYm1F0cPaYSq/yFWMVQpZaSdHKFZ0fh1Fz+NtBG
+         7fhIuzUexHoDhckHuHnkOHCz6Iuj0W06fiARHNPZYl8j4DSvtgnYSWCOhozSk9jkjWV2
+         +0IQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+YbTABNoDjf+hKz3m5K8FFter7gfkJIGDvgdYTxBEe6OpjkD1Shrsu7KLGIq1eXrAq0bClf/EfwY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLZXMlWZ5OLOS3/XCf+b5SmOob0734Qp5wWWxPhiTdfchtqPp4
+	bWDXrbkJ2OhRYsiK9ST1WdkgsYPHUAneLw6EaBDANOxVRFh8MhBEFK9aAiSUhKh/C2WUoNt00nj
+	I5bMg1lLlr+Mhtq+eVy4NRr4pAJ82+bjCag==
+X-Received: from pgcle14-n1.prod.google.com ([2002:a05:6a02:8b8e:10b0:ce1:47f7:7b69])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:10d1:b0:42a:1e17:e659 with SMTP id adf61e73a8af0-42a1e17e71amr2814917637.44.1797530772229;
+ Thu, 17 Dec 2026 10:06:12 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:06:11 +0000
+In-Reply-To: <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,36 +79,44 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:59:37 +0000
+Mime-Version: 1.0
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org> <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217180611.1137866-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime resume
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> Callers that mark a disconnected subtree via pci_dev_set_disconnected()
-> (pciehp_resume_noirq(), pciehp_unconfigure_device(),
-> trim_stale_devices(), and pci_pm_bridge_power_up_actions()) walk the
-> hierarchy with pci_walk_bus(), which only descends through
-> dev->subordinate.  SR-IOV VFs whose bus number differs from their PF's
-> reside on bridgeless virtual buses created by virtfn_add_bus(); these
-> have a NULL bus->self and are only linked on the parent bus's ->children
-> list.
->=20
-> As a result, surprise hot-unplug, device replacement across system
-> sleep, ACPI stale-device trimming, and failed downstream link resume
-> leave virtual-bus VFs in pci_channel_io_normal with active DOE tasks.
-> Driver unbind, removal, and concurrent callers then continue issuing
-> config accesses and waiting on DOE mailboxes for VFs that are already
-> gone.
-> [ ... ]
-> Fixes: 89ee9f768003 ("PCI: Add device disconnected state")
-> Fixes: 8f004f4a34fd ("ACPI / hotplug / PCI: Mark stale PCI devices discon=
-nected")
-> Fixes: c82458101d54 ("PCI/PM: Mark devices disconnected if upstream PCIe =
-link is down on resume")
-> Fixes: 9d573d19547b ("PCI: pciehp: Detect device replacement during syste=
-m sleep")
-> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+Hey Ryan,
 
-Sashiko has reviewed this patch and found no issues.
+On Thu, 17 Dec 2026 09:01:55 -0600, Ryan Brue wrote:
+> Both are valid, thanks. v2 will hold a runtime PM reference until the=20
+> work item has run, flush it in pcie_pme_suspend(), and only clear=20
+> port->pme_poll if the port=E2=80=99s own PME Status was set.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217174338.1012=
-986-1-rathodpriyank@google.com?part=3D1
+Instead of scheduling data->work and downgrading the spurious-interrupt
+pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
+pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
+be cleaner.
+
+pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
+and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
+pcie_pme_handle_request() ends up walking an active bus for nothing and
+still shouldn't clear port->pme_poll when no IRQ fired. Clearing
+RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
+pme_poll intact, and lets hardware raise any PME Pending event via a
+normal IRQ.
+
+Thanks,
+Priyank
