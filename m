@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513965;
-	b=yDdJK59YDgnGXha5Io/I3pp9HzTeP5fOw9jkyPrL7woNM+GZp/iEwh1ARhN7sTO7bXW0
-	 dOX12G3EYnoQdgEa7WoyPanG9cvYDEb0uTZZmq6p3OBF+NQxULLkydean0HTDvPBSJJ5A
-	 8txc3s/8WTHMC8+L0Xp/UZbidulMg9Ngu9XNF+kXJiAFbiFkkg7u5AyTe1RKfU1aOh9W9
-	 uV/61/ga9l9dOs4xN03QPuSJSN62sOTVbSfXpB8pBd0UNZtx97rGHECvhpkDgcssCnKMg
-	 5FyX96+dxuG6C9Tvpe6rNEnRLDuWt4pk7KWSR0mzMcnnH2qmgN3q7+5Wv7W46oGw41A==
+	t=1797513966;
+	b=0ZGBT84v5+USBm7xQWZZUdL8VJQyonAyhDYL+SfQWW8sySWOccQWTvDf0He8BUWJduT7
+	 YpEzLQ71ViLum5s/FYkb1E9DAwagUVJx2ycVdIcg9jVGb0QvSq84bH69MpwkRh9E2BOan
+	 S9uOezBH0ADTBAXgkVzshnvOLx9eOFaA9dQZLIxktpXJu9o2ZAsDKd3z6Wt/dVaMRr744
+	 oK+SJ5lZmBq88ksJhmVt0sBgf35eM0AHE2lYkoS7siKNTwfya+tw07wr06gVuMoQBnl+d
+	 5TjNVLacPpyO2Q6hImrd+PoJcTNyzkGWdrwXD+i7GfeIeKZf4twceo7ftnBoqF33gZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513966;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DcU7E8VBZ+yZE+c/dAcJHf4lHzamNyqSmm8yQ5hwIEo=;
-	b=sKj8gLaA/+UHaVveUF+hv8M3vRKHkvUOngho84Qkyo8WZcY2H09gvP3zFo5t37IY9Bau
-	 KMj68ZuER4T4QVVCTETeyhVBLgnUWonYXUHeiWc9MEmfF8rORuToqxtuJGBRcsrZ1O1qE
-	 FZxaRVVxqRG+chc6+GfHZed4zafocQpDa1EVERn4T3cij0gsBL0edmBzdnijfzmZJPjKU
-	 FDGW/tr8xkzRc7hPLcfFN57hy2/BPSQAgRooAT39d9boJRHMLi9PsZ35u6n94Vfh6QUH0
-	 836t/nB8cV1a6ZLax2YvAuK6Lo6zh6y5UxYEsue6RVuDj8Wzd7ZqroObFcG5gGogzYw==
+	bh=2MVi7dRKHBThF0H1srlCGj4odpyk52W9dVrbwmeHqsI=;
+	b=Su1Tt7CdBYQmTK2xrLdUJZB6MgPJiC2bGkWmNbCDT6u6hv2QbtiDy5c/8H9qZmv/ZHiY
+	 xFKSSBwiJJ9nR6ggijjJ2uRFNxQPqxoDPwARsm3pccJn9R0AFCz4PNtOrGYehozxVYT/E
+	 tq9ZimkUtdYUmXcwnD38LhTzpRmFbBSTH1EpRCFXIXIcaSOIS9DMi0rw4RFdlfrQLx+wM
+	 9R2Czq3BDAy6qlf8W0+p+ckOVC9WCn+IuJrvoAFjsg16bZdxqwcfP5NE/x9ZEexYXQgYi
+	 Bed66qqpjrPNgjGHCBYhZZUG4oVBJfUFZoYlppm8FqliSsXRDCz7Wjo4dSopbezfR+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Bc9ilhG2;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=T1+h3sWl;
 	arc=none smtp.remote-ip=92.121.32.55
 Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E2B606A31D;
-	Thu, 17 Dec 2026 13:26:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E2B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BF0606A332;
+	Thu, 17 Dec 2026 13:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BF0606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=Bc9ilhG2
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=T1+h3sWl
 Received: from localhost (localhost [127.0.0.1])
-	by inva130.nxp.com (Postfix) with ESMTP id 49AAE6000F1F;
-	Thu, 17 Dec 2026 14:26:03 +0100 (CET)
+	by inva130.nxp.com (Postfix) with ESMTP id 705676000F1B;
+	Thu, 17 Dec 2026 14:26:04 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva130.nxp.com ([127.0.0.1])
  by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V7yonvI-r8AE; Thu, 17 Dec 2026 14:26:02 +0100 (CET)
+ id 4ggz_btaa4P7; Thu, 17 Dec 2026 14:26:01 +0100 (CET)
 Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
-	by inva130.nxp.com (Postfix) with ESMTP id 032896000F1B;
-	Thu, 17 Dec 2026 14:26:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 032896000F1B
+	by inva130.nxp.com (Postfix) with ESMTP id 087D86000F29;
+	Thu, 17 Dec 2026 14:26:01 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com 087D86000F29
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1797513962;
-	bh=DcU7E8VBZ+yZE+c/dAcJHf4lHzamNyqSmm8yQ5hwIEo=;
+	s=nselector2; t=1797513961;
+	bh=2MVi7dRKHBThF0H1srlCGj4odpyk52W9dVrbwmeHqsI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Bc9ilhG2h79Mh3GbFQH2z3Vc0FvIlFxF+etcaX3Hi9RZ1Yhd1vp/ZVPTBmqahFkRc
-	 PhguONtELhlfyB6MWreY5NUVParJ3h509XfHo80qKtdVy4V0X61yoCLv/4cBYm73fq
-	 7fRrt5p8Nxd8JWFjFvmleOvvQednh4zweemCMY6lpZWyFVF78pkKYUUcckXXWIyiL0
-	 c5fwxsBz9d7ZQfWj+QCS/1sIamhrlBEuAMW7lvkZo48qyQ8Obo8jazpOEo3JdXlVvx
-	 eDsCGVOFqvLui0BWF+L3X95xwHgY6RV8ujcTB4Dh6K5+poEZuSB0gum9TSFoUHRyEN
-	 KgtLXRalhxH0w==
+	b=T1+h3sWlYZ6L55jK2BUO63A1qgbs2bbfIkyTjGh3Z2QFJxaA30yuxV9+vJgcpeuNJ
+	 xhAnOyReIRPntVKGn2PrBVRHG/WmGDtXaOTswWHPxVJKlZHe8KkyPXwOFdT4WlbEAP
+	 4Bi/D8FxxKt8nJxY5xqwDHaed3oIrY0L0dqGSGYwzbndITGxGvcZBE9YqnQT5TEXhg
+	 Ck1eZGZhIJ7lY+YrQhSVtMzJzvxGKLaQ79+gfM4ZJCLyKPy6ND/JUVy3LH/iXkFSnY
+	 GoBw8dfJf5o02mqFiDgn+bxLvLYoz3QF7edGGEKXLX2nyyTDvqqN5gcj88EfbfUYnk
+	 Ehw/+O62NJBFA==
 Received: from lsv15141.swis.ro-buh01.nxp.com (lsv15141.swis.ro-buh01.nxp.com [10.162.246.138])
-	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id C54BB20316;
+	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id 194CA20316;
 	Thu, 17 Dec 2026 14:26:00 +0100 (CET)
 From: Claudiu Manoil <claudiu.manoil@nxp.com>
 To: linux-pci@vger.kernel.org,
@@ -65,16 +65,10 @@ Cc: bhelgaas@google.com,
 	wei.fang@nxp.com,
 	xiaoning.wang@nxp.com,
 	imx@lists.linux.dev,
-	s32@nxp.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Subject: [PATCH net-next v2 2/2] net: enetc: Reset ENETC v4 VFs through the PCI core at probe
-Date: Thu, 17 Dec 2026 15:25:58 +0200
-Message-Id: <20261217132558.2526772-3-claudiu.manoil@nxp.com>
+	s32@nxp.com
+Subject: [PATCH net-next v2 1/2] PCI: Add reset quirk for NXP ENETC v4 VFs (erratum ERR053454)
+Date: Thu, 17 Dec 2026 15:25:57 +0200
+Message-Id: <20261217132558.2526772-2-claudiu.manoil@nxp.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
 References: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
@@ -89,56 +83,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-enetc_pci_probe() issues a function level reset with pcie_flr() before
-enabling the device. pcie_flr() bypasses the device specific reset
-methods, so the work around for erratum ERR053454 is not applied: on
-ENETC v4 devices with a hardware coherent interconnect, a VSI FLR loads
-SIBCAR and SICCAR with the register map reset values instead of the
-IERB values, and the VF does not work.
+On NXP ENETC v4 devices with a hardware coherent interconnect (currently
+only S32N7), a VSI FLR loads the Station Interface Buffer Cache
+Attribute Register (SIBCAR, offset 0x40) and the Station Interface
+Command Cache Attribute Register (SICCAR, offset 0x48) with the reset
+values from the register map, instead of the values programmed in the
+corresponding IERB registers. With the wrong cache attributes the DMA
+accesses of the VF do not match the coherency setup of the interconnect
+and the VF does not work.
 
-Reset ENETC v4 VFs with pci_reset_function_locked() instead, so that the
-PCI core uses the reset quirk for these devices, which saves SIBCAR and
-SICCAR before the FLR and restores them afterwards. The device lock is
-already held during probe, as required by this helper, and the helper
-also saves and restores the PCI state around the reset.
+This is erratum ERR053454. The workaround is to read SIBCAR and SICCAR
+before the FLR and write the values back after it. The registers are
+not applicable on devices with a non-coherent interconnect, so restoring
+them there has no effect.
 
-Fail the probe if the reset fails, so that a VF is never used with the
-wrong cache attributes. All other ENETC devices keep using pcie_flr().
+Implement the workaround as a device-specific reset method, so that it
+applies to every VF reset that goes through the PCI core, including VFIO
+device assignment and the sysfs "reset" attribute, where the host has no
+ENETC driver bound to the VF.
 
-Depends on "PCI: Add reset quirk for NXP ENETC v4 VFs (erratum
-ERR053454)".
+The quirk matches the ENETC VF device ID and revision 4 only. PFs are
+not affected, because a PSI FLR loads the IERB values.
 
-Fixes: 24579bb24660 ("net: enetc: Enable probing of version 4.4 devices")
 Signed-off-by: Claudiu Manoil <claudiu.manoil@nxp.com>
 ---
- drivers/net/ethernet/freescale/enetc/enetc.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/pci/quirks.c | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
 
-diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
-index d72e7dcbe606..a8a946254857 100644
---- a/drivers/net/ethernet/freescale/enetc/enetc.c
-+++ b/drivers/net/ethernet/freescale/enetc/enetc.c
-@@ -3784,7 +3784,19 @@ int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof_priv)
- 	size_t alloc_size;
- 	int err, len;
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 6ecc38b4b3c7..eab66a1fb4c9 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -4380,6 +4380,47 @@ static int reset_qualcomm_modem(struct pci_dev *pdev, bool probe)
+ 	return 0;
+ }
  
--	pcie_flr(pdev);
-+	if (pdev->revision == ENETC_REV4 &&
-+	    pdev->device == NXP_ENETC_VF_DEV_ID) {
-+		/* Reset through the PCI core, so that the device specific
-+		 * reset method applies the ERR053454 workaround.
-+		 */
-+		err = pci_reset_function_locked(pdev);
-+		if (err)
-+			return dev_err_probe(&pdev->dev, err,
-+					     "VF reset failed\n");
-+	} else {
-+		pcie_flr(pdev);
++#define PCI_DEVICE_ID_NXP_ENETC_VF	0xef00
++#define NXP_ENETC_REV4			0x4
++#define NXP_ENETC_SIBCAR		0x40
++#define NXP_ENETC_SICCAR		0x48
++
++/*
++ * NXP ENETC v4 VFs (erratum ERR053454): a VSI FLR loads SIBCAR and SICCAR,
++ * the VSI buffer and command BD ring cache attribute registers, with the
++ * register map reset values instead of the values programmed in the IERB.
++ * Save both registers before the FLR and restore them afterwards.
++ */
++static int reset_nxp_enetc4_vf(struct pci_dev *pdev, bool probe)
++{
++	u32 sibcar, siccar;
++	void __iomem *bar;
++	int ret;
++
++	if (pdev->revision != NXP_ENETC_REV4)
++		return -ENOTTY;
++
++	if (probe)
++		return pcie_reset_flr(pdev, PCI_RESET_PROBE);
++
++	bar = pci_iomap(pdev, 0, NXP_ENETC_SICCAR + sizeof(u32));
++	if (!bar)
++		return -ENOMEM;
++
++	sibcar = ioread32(bar + NXP_ENETC_SIBCAR);
++	siccar = ioread32(bar + NXP_ENETC_SICCAR);
++
++	ret = pcie_reset_flr(pdev, PCI_RESET_DO_RESET);
++	if (!ret) {
++		iowrite32(sibcar, bar + NXP_ENETC_SIBCAR);
++		iowrite32(siccar, bar + NXP_ENETC_SICCAR);
 +	}
 +
- 	err = pci_enable_device_mem(pdev);
- 	if (err)
- 		return dev_err_probe(&pdev->dev, err, "device enable failed\n");
++	pci_iounmap(pdev, bar);
++
++	return ret;
++}
++
+ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
+ 	{ PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_82599_SFP_VF,
+ 		 reset_intel_82599_sfp_virtfn },
+@@ -4398,6 +4439,8 @@ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
+ 	{ PCI_VENDOR_ID_QCOM, 0x0308, reset_qualcomm_modem }, /* SDX62/SDX65 modems */
+ 	{ PCI_VENDOR_ID_QCOM, 0x1103, reset_qualcomm_wlan },  /* WCN6855 WLAN */
+ 	{ PCI_VENDOR_ID_QCOM, 0x1107, reset_qualcomm_wlan },  /* WCN7850 WLAN */
++	{ PCI_VENDOR_ID_PHILIPS, PCI_DEVICE_ID_NXP_ENETC_VF,
++		reset_nxp_enetc4_vf },
+ 	{ 0 }
+ };
+ 
 -- 
 2.34.1
 
