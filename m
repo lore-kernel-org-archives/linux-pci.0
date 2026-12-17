@@ -1,55 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.26.158.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527992;
-	b=05Q/xgt2buzM+qcgIW9ItLSPLdQH/zoolqd0UuuS2M8dFUarVryJkzIYePL2XAEv4/2W
-	 Nft2nMYCtpjCw1nRS626R3pePyxEHoQ0xsvafF7tSkPjkg3jOpiknfLfwgsdlelC3p5+x
-	 VsVj/drw9PArepFqdkHt3B4PCwKkjC6LB91Gt0I+Vk51AOz77bq/djmQI6TkkX7UyvVWE
-	 waI5R3d0blx5tNjxz7iePNmsKnjGyXJbp58xpw6uOnxXhKfKvW4WMAXj/qMQGCdY142eD
-	 TCmZUyOaMiutbq2Xoys+H/qYC80fg26OaguPoneafakaDlcUUSIB4obn2k8kqXDdNJw==
+	t=1797528190;
+	b=xnWt73NGM1yqnGgAgqDaM79lYwiqyYPZkIhYrLP4eVWlpFafRSFWulXkXOV9u4Q4GKfF
+	 IxsgMYZwbQJCpxZaGAJirQ8oh+qBllLB9mLBdq7mRggGQ4PW6XFowa1+dtx/okI0toLzm
+	 T3ySQsPwwc8taVzmdRNOX8vYuofX8rlZjxWoPZgN2blnMNCiKqMNyT5VFuSdlZZp49NI/
+	 OtA+unOgvF8CGdbWYTI/N17Uecvtxt0huSV2h7mfZLb3WU2phMgKtDiAxGfXC9yGoSJ3G
+	 eyPYAcvE1FUhMC4NuNF89cK0D867SOnDBfT3KVRUyLp9YbqqDsPJgFOnATfWoG1aplA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527992;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2y50nyJCumsWFMTewOrNPdkUgYovI9zNpqdvGQFYVK4=;
-	b=EoeV1C0fx+HLCuFCDBPSwey9IlNJRBuj7Y9x/L3IvRorkS4MdB2VhMYw9fFOtG127IQD
-	 FRF7GxmS7MoBFZBvkcuIKZQFzbtmqsBfuAtghOvaX2eej//5l/AvFUoMox8d76V17BM1C
-	 laHhXnuWF2b8E35Ldrqcy7seYYpbVrTC4KAIWRT0+Gr+iwBOOAYmleA1VhCe9CgvKT588
-	 Ewm/p7yrORd5NGtD4+9LKH5ufbALNYzpzhJ6h/Q1M6/g3L0J08LYFuKT+j2EkypYo1oKo
-	 MJpLkNxXI+eWh38XvoGQ58L7UrqW3xX7vDXtJwxt3RdOapQIRlwooPMzAg19LpzR35g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528190;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=9h20mix06ISMRRCD3Ok65p8VLc/ibOWEpzmzuqFE2i0=;
+	b=wmZfTid8oqs8+eL7Eo5aaBfk0iGrPduOrywW2EDAD88anpOP8uAn1t8MAFk3TyefKzwn
+	 VbS5OJtB76CV6pbABA2Heb3P0UKmHJ4m+SR2uZBVSJJatMqrClmltagSruMkG9Z1Pr13v
+	 tHG90wgnKcRgpT4lStc7RrMiUvplNMWOUmn9ashdfX6qCeQLGL0uZazO8zP7C8pibMB/a
+	 7iTByNOeWf+YGypDaua4ndu8epOyNOFebdMJiDAs7J8yo4tqI6TdKwryXTDa8M0X5XyQI
+	 qXZ/liuGoqIJdqNEdXe4EGgpg97uUajZ37+7PbfJwvU4av8TBLCgj/McaOWvSb3pE8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n93dZ9j7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=delta4.net;
+	spf=pass smtp.mailfrom=delta4.net;
+	dkim=pass header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=O0skHgp8;
+	arc=none smtp.remote-ip=193.26.158.167
+Received: from mail.delta4.net (mail.delta4.net [193.26.158.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3F7606A32F
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 17:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83967606A339;
+	Thu, 17 Dec 2026 17:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83967606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=delta4.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=delta4.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n93dZ9j7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001951F000DE;
-	Thu, 17 Dec 2026 17:19:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527992;
-	bh=2y50nyJCumsWFMTewOrNPdkUgYovI9zNpqdvGQFYVK4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n93dZ9j7llhvOep9whqcZiasF/HwJBrP8k2irJJQt9TZhPuaAnRPKx5doO/NnmjFe
-	 VsNl6J5VEd7DtpmIt5QWvcG9Zyoy/iMV0WiLiZbP7OVOGZZa0q9zpf6EumtIyhNrah
-	 0jIdKv8SKt/G+YsWNW0CLRqcReI0X3+g+PqB7ahuA45ifoefyrqd5xq3UiuTq8Y31Y
-	 l+tVrHoOUVRUsAwYPi66ljE6fEGxVPtzqQ+Xua/g0D52nkfhgFM8fYl8imwR3+r4Pe
-	 UGAcaDQfv2aEMMo74YduiPqzwDU/UodObpmPxIa7kVqjpP+y32bUzLnhB5muI6aDDi
-	 So34KLZ3lBe9Q==
-Message-ID: <sashiko-outbox-275753@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/IOV: Add error handlers to pci-pf-stub
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Priyank Rathod" <rathodpriyank@google.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261217170427.754875-2-rathodpriyank@google.com>
-References: <20261217170427.754875-2-rathodpriyank@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=delta4.net header.i=@delta4.net header.a=rsa-sha256 header.s=dkim header.b=O0skHgp8
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BDC34608E7;
+	Thu, 17 Dec 2026 18:23:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delta4.net; s=dkim;
+	t=1797528186; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references:autocrypt;
+	bh=9h20mix06ISMRRCD3Ok65p8VLc/ibOWEpzmzuqFE2i0=;
+	b=O0skHgp8qMu73P8ABpI7ux+nZ9sKe2q9W+LVV9sXppqbcjjXMdYCcLY2f3m8kSLJ1hXzHZ
+	vA/8kqq1WF1ertqQzkacVPA+kAImK+jwvvKIdxH865aRPi5N39uVzFOwsKInyx+JyCTYbL
+	uXSsL/r+xwb4mL2cCJjqkoC1zIzpbuprZ2IsQEBDcOWvGRuYW51yEK4yt3LTMd1Rq7SNL1
+	Z/wO3ep41A5KffdVppu3haTCTIxRCqdN5wOYtJQH5n64fBoCl37P6KoDoAzp4jjADIVjH+
+	yOZV9jjkRnQDjFyO/cgv2Hie+kUc6vop8a1yzhvVDQG6hM3q4oZq0K58HmPCEg==
+Message-ID: <f117610d-b06b-4973-884e-2d63798a3470@delta4.net>
+Date: Thu, 17 Dec 2026 18:23:03 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,54 +56,124 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:19:51 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+To: Michal Pecio <michal.pecio@gmail.com>
+Cc: Mario Limonciello <superm1@kernel.org>,
+ "Neronin, Niklas" <niklas.neronin@linux.intel.com>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Mathias Nyman <mathias.nyman@linux.intel.com>,
+ Augusto Caringi <acaringi@redhat.com>, linux-usb@vger.kernel.org,
+ rishabh.jain1198@gmail.com, gregkh@linuxfoundation.org,
+ "open list:PCI SUBSYSTEM" <linux-pci@vger.kernel.org>
+References: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+ <20261211194613.1558106-1-acaringi@redhat.com>
+ <e40869c6-cc42-4175-983e-79527f888f82@kernel.org>
+ <4e8058ec-8e92-416a-a253-22b1835f79ae@delta4.net>
+ <01d8b575-51d8-4783-b5bb-27a5e40422c8@kernel.org>
+ <32b7eebd-df52-42d3-9edd-c01ced6ad5ea@delta4.net>
+ <45971b55-6e2f-4f9c-9abd-d3911777fa76@kernel.org>
+ <b423eeb5-c8c4-4c48-806f-29b5a2a5a76d@delta4.net>
+ <83d130ff-0bdb-4961-821d-5c70cf126282@linux.intel.com>
+ <c915206b-8c5d-4059-9191-5e4dfc9f4c5d@delta4.net>
+ <5163ddbe-9578-410f-b187-a2a4e8ee8ff2@linux.intel.com>
+ <eabf6d9b-4c77-4562-909a-86bba1cc41a3@delta4.net>
+ <cb2bc04d-0536-4569-86d9-7b985e87c64b@linux.intel.com>
+ <20261217122801.636af6bb.michal.pecio@gmail.com>
+ <600c561f-74e9-45b6-a085-4a5e372b8fb0@kernel.org>
+ <62c4fc91-c104-4e30-9342-18ae4f9b916e@delta4.net>
+ <20261217181101.62faeb4e.michal.pecio@gmail.com>
+Content-Language: en-US
+From: Philipp Plocke <philipp.plocke@delta4.net>
+Autocrypt: addr=philipp.plocke@delta4.net; keydata=
+ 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
+ u3N7n07B
+In-Reply-To: <20261217181101.62faeb4e.michal.pecio@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI/IOV: pci_pf_stub_slot_reset() aborts recovery on
-  Configuration RRS
---
+Hi Michal, Mario,
 
-commit 1910a9c3b86abd5c73c25c67ecee288ab1e55107
-Author: Priyank Rathod <rathodpriyank@google.com>
+ > What's the runtime PM state of this controller when bound and
+ > unbound?
 
-PCI/IOV: Add error handlers to pci-pf-stub
+On Debian 6.12.122 (OS owned commit included):
 
-This commit adds PCI error recovery handlers to pci-pf-stub and saves the
-PF's PCI state during probe so AER, DPC, and EEH recovery can restore the
-PF and its SR-IOV configuration.
+   bound:    control=auto runtime_status=suspended power_state=D3hot
+   unbound:  control=auto runtime_status=suspended power_state=D0
+   rebound:  control=auto runtime_status=suspended power_state=D3hot
 
-> diff --git a/drivers/pci/pci-pf-stub.c b/drivers/pci/pci-pf-stub.c
-> index da4db4928907e..a60ae8169178b 100644
-> --- a/drivers/pci/pci-pf-stub.c
-> +++ b/drivers/pci/pci-pf-stub.c
-> @@ -27,15 +27,56 @@ MODULE_DEVICE_TABLE(pci, pci_pf_stub_whitelist);
+So with the driver unbound the controller is in D0, and unbinding it
+before poweroff avoids the warm reboot. In an earlier test, keeping
+it bound with power/control=on did not.
 
-[ ... ]
+ > In such case we could try setting the bit on suspend and clearing
+ > it on resume
 
-> +static pci_ers_result_t pci_pf_stub_slot_reset(struct pci_dev *dev)
-> +{
-> +	if (!pci_device_is_present(dev))
-> +		return PCI_ERS_RESULT_DISCONNECT;
+This machine is a KVM host, so I can't easily run suspend cycles on
+it. I'll leave that one to someone else.
 
-[Severity: Medium]
-Can pci_device_is_present() falsely report a resetting PF as absent if the
-device responds with Configuration Request Retry Status (RRS)?
+Mario, your series fixes it here. Both patches applied cleanly on
+top of v7.4-rc6 with the OS owned commit still in place,
+CONFIG_HIBERNATE_CALLBACKS=y, and my local workaround (unbinding
+xhci_hcd from a shutdown hook) disabled. Same kernel image for all
+runs:
 
-After a port reset, pci_bridge_wait_for_secondary_bus() only waits for the
-first device on the secondary bus, such as function 0 of a multi-function
-endpoint.  A non-function-0 PF is not waited on, so it returns RRS if it
-is still initializing when pci_pf_stub_slot_reset() runs.
+- default (hibernation callbacks): 2 of 2 clean power-offs, the
+   machine stayed off until woken via WOL. Reboot is normal.
+- shutdown=legacy: 2 of 2 warm reboots, back after about 30 s.
 
-Because pci_device_is_present() calls pci_bus_read_dev_vendor_id() with a
-zero timeout, pci_bus_wait_rrs() immediately returns false on RRS.
-Returning PCI_ERS_RESULT_DISCONNECT then makes pcie_do_recovery() abort
-recovery for the PF, its VFs, and all sibling devices below the port.
+Since the fallback path behaves like shutdown=legacy, the clean runs
+did use the hibernation callbacks.
 
-Calling pci_bus_read_dev_vendor_id() with a non-zero RRS timeout or
-checking pci_dev_is_disconnected() instead avoids disconnecting a PF that
-is still initializing.
+I didn't combine it with Niklas' patch: with your series
+device_shutdown() is skipped, so xhci_pci_shutdown() and the code
+Niklas added there never run.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217170427.7548=
-75-2-rathodpriyank@google.com?part=3D1
+Tested-by: Philipp Plocke <philipp.plocke@delta4.net>
+
+Thanks,
+Philipp
