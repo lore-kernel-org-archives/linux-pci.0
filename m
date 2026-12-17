@@ -1,110 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797483443;
-	b=JujJE3cWWFIWa5Kef/egxWi0yTBk/Yq3RYZ2FoIk2Q1AvA4/2agudj1Nl0nO0G37FL27
-	 HLX/Xj8orIbDmoB7T/Hcx+AUCRmaOYT0yv6F1GXH2vav6PXvWAcA5wql+BkBT0eEKlxZo
-	 VFHW+CuXpBbn3ghRFE68/aIwzFry/wShobq+wfx2c9zRxirPBBbxT99lMSoev1nrvAEtg
-	 imTtbV85lZ2varq+ZW2yt1EetWqiX3bdS6AJ4gsFjb5jG+h7C9HQhOv0wduXONA8OJYCA
-	 qJSxo1ucRgOv/3Ed9Zdk1oJHyu3xn183EiEzcxq2v/DStDTRqeJETjptxHejtCz1toQ==
+	t=1797484252;
+	b=l5U4USBNK1rCGObNTUKSdb1SE7d+/xeZ7uCfnUhArX/hPQU2hm4y6NIsd/WBn6rdmesM
+	 e1lBVrJit9rbdIt9HLmcdUnvBd11qzJ+YJaMwL5AQ5o63LyvO+y/tr/kvETIAjeSqTJf+
+	 rEAuWI8cBn+7/tBQLVFnmNaX4thP8aOFHyxASrYXebMzwGs/A20n9DdJMY2Dr0Wc2P0Jc
+	 UdxWz0kiqsl9yq0DtlWkg6sTg8YqWbBFsXuXsMmlIDQ8VU7Gi/owir143Ddhz6p2vs3X8
+	 dq/3urogkCUxoOIJctNuVSpaQwI4gW3ez71sGrz5plihG+gain7PoSL84Pmpk1ZIRrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797483443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484252;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=WgXT93svF5OPoA7czI1HgJtKfaIRc+lm9m0Be9pLRk4=;
-	b=WR3yHQGq4ZSHrfO7HlcD8rLzpbK/UYaC7Dy7FTwsZA9Z9Z3sw6z0TFxNzNq76caBHyHB
-	 2xwu47SbHoczgp/jDqo23zwBOO4V9hiKKpMcsQ1b4mADoe+/DAyzsjBJUyVcn7dMLkVZU
-	 PEN2SPoE1FeM/jMKbNU7wjwuje6LgrNxtA2hxCdfch0nbfCGUw7YOy3R+4Q2CTjjl7DSe
-	 /WZfEaSsGwhAVY0n5HJ3q6KM9XEZrymtUZdQ4uEeSZDZiYhXG8SZ1JjIwJ2rze0PyFy/o
-	 UioQ2jL6+3Sxmf+F2pSJv74ZY7EnRZLr9zyEk+HkWBvQ1gc4mpkqNvtlPMygoryM0pw==
+	bh=//xmFSL3wY/CVpZ9vKOJoQugkDmuPNER+uyZnMiBAa0=;
+	b=ddPROjJaKhtZ0Ai3xwlxz71jdBu+y7BAROlS1viZQmVIYb3bFkvitgJTw4x/jm1kcXil
+	 Uiy7C6qA7jGTJOG4Xuqkf5PP6KZHeI2Jw3r8vlbQuhxBHzioFlETo1Gm/iPTzK47cqRwl
+	 o+bdxQXvAEY01z2pj59+UZOOFLOzrkWsYJeQT7FiwPEATEWll25eUE/clFxqh9srtGGCz
+	 7+b0HyTBQBt5q5OkhFW1SHWkETkiQmm6gEqXUPxZV2Cem0yCfMhNmFBj+SOZqEl9V5MOx
+	 h34iJndw56jbiUiTiuqjGLZxJvzaVrLqc+gIOgjRS1+ncGXqVUJE23iIa3+XUJqn7Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gJRCOD0r;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aHKA38Cb;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dLsbvnkP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="VJ2/iE+4";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEC8606A31D
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 04:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEC8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3352A606A320
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 05:10:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3352A606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gJRCOD0r;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aHKA38Cb
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3bN5q1452030
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 04:57:22 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dLsbvnkP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VJ2/iE+4
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3bOgC3584592
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 05:10:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	WgXT93svF5OPoA7czI1HgJtKfaIRc+lm9m0Be9pLRk4=; b=gJRCOD0rbWivvPOO
-	k9UQ70BTXhw9opCzKO7C5aqjP/DFGWZUqtrBynzHxrysMZvo/jxDGMnrFGUqcsqS
-	ACUh1HHn96be+lL4VhkvG/XXTNKFzMrZ5mrENb8Rie3iBrs1UdMX/VfLtdRVokPk
-	6eCyD60Ic8Cm+zDzfR5zxA4ELdWsk1d1kr8dLNwJ1zxWRPOA79tR92PgwzVuibqG
-	zL3nsL5hZIG5dQc6vGN9u8p/jMUj0qFeawk7hMew+ujufUkHjOiRjs2xeytp6kfX
-	o9O5w2hXu/uGLBBQpC4b8+jmwyu0mvZExHecWXmpaVWFGnsDPEuTzaai0zyWKCn3
-	2OAi5Q==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxrbjh05-1
+	//xmFSL3wY/CVpZ9vKOJoQugkDmuPNER+uyZnMiBAa0=; b=dLsbvnkPCC2RSwkG
+	IFAr/o/GvXyO/HkEJ7xmjDRj/UtqTneOHI8GNeVKncZYUKHsJVtBNvmZopHz2ZOa
+	ioTTKwf8QS10E27qjeYtEg2ch2b7VjNLKzaMxAWRQYUvaskFJK2RkVAEeet51zpo
+	upSBn1RvIiLX0IiNqgrH/p0ogA3raORCm4UyPJ18fsfASwH7AiSM7R9oDOt1jQmj
+	hMvSStiJTZ1tQW4Fp1iYhO2JcfR1/6T/DUvmTP9xW315kfGlHI3LtRdUdAxi3mum
+	q3tmuVrJkRNpoBq+eIKybEh+PUhqqal1Jvpq7ksKyGaPfTQrYt4sBUWsZatt5dZJ
+	vlsMSw==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkse741qx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 04:57:21 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b60de2726bso440372a91.3
-        for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 20:57:21 -0800 (PST)
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 05:10:49 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso385537a91.1
+        for <linux-pci@vger.kernel.org>; Wed, 16 Dec 2026 21:10:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797483441; x=1798088241; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797484249; x=1798089049; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WgXT93svF5OPoA7czI1HgJtKfaIRc+lm9m0Be9pLRk4=;
-        b=aHKA38CbpMWqCDMrq4rP+U5fLw4i0Nrw1Op0oeAYV8/NRT12vNhdYCzKBfh0v9WvIj
-         YrQYrKTr7bvYhVGGedaRDcUsYe4dTpggFxsfHJnFl0W8pS+ceLFRxK6ux9VKbFWgG+Zj
-         DfdYVqenMgse4H0EOKV9XBH6n74X2jT8tNILYmHEAGiEPpUnZD/u2fE3to+WZT3W+Cal
-         ea9S2+nW6s4DpjDkIHZpjJyLmZBUI4QN0OyfF8fr0Yv4Q6k+57n1uEzWhmArPQZRYnOK
-         CGSn6rTMFuNrijJPPerr9EmEw3VfR8nM5GAK1zq2OEYqMAE6zenhIb2djw882W6y7ecv
-         agdQ==
+        bh=//xmFSL3wY/CVpZ9vKOJoQugkDmuPNER+uyZnMiBAa0=;
+        b=VJ2/iE+4Z5APDtk3jUMvuH5+wQzoyaODDg6CNiGdlfAD4ixfh2+gl9soZe6YVEJQ6I
+         T5GT0C5KsCLb5l3v7Y/UV4bmI36btI9WYIHznk6KA6vYvQdjn3n+gCgc112jUTOxd8/a
+         JMjsasOTMlop6Hue8esjdwPzBFPQDmSlbrzMhjJvHQsz2fsN9nx8zYsZRX0NvO/yyujA
+         fkYEGbx8fJ2t2JvUcKQEo7A4uIWPERdmYY9gfur6hMfUC9Jj2HaU1LiUVaI/vG2pLNPW
+         +KFdOmSwb0LBXuTTNUcjMyQrd/F5gjwctwTq5Qn9xLdji4Rc9veLhUR8ORZOUpRiyRqB
+         loFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797483441; x=1798088241;
+        d=1e100.net; s=20260707; t=1797484249; x=1798089049;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WgXT93svF5OPoA7czI1HgJtKfaIRc+lm9m0Be9pLRk4=;
-        b=IZpQMFsnbFu04mMRVoCvGFVHfxxiGSNr7A5jmP49UzMFaWVL5/HldGaLS6jmWN9LJq
-         GtFJ6valoyEOx/UrvTXQr/O8ielO8UzosLgTZ2OtZybtYG8bML7OQNQ96xVv5aQIWw+9
-         qrkV3y4oa3grR16ugZOuSfpXxTbRceMUZF+0KNVphZrAQ4vqKxoQ1DmIKUW2gbF3UWjo
-         o8dA41dDdp9kRu2Ore4KROgap+JkNJgSCq5h035tOKs7kiuA2hws0sQ9XU9FvaX9+A2y
-         jlEonhJYmqrwmDBF4bcnMd1GqTaf6xwJdlITfykvIfluC4j2PuN8A4t7o/v7qVEDcJeh
-         gvAw==
-X-Gm-Message-State: AB4q+uFp6UMEepGRt8BKRlBtwCf59epwyCeFHzanJZglHmmQfholmBtX
-	jn0EutKvGloiDc2qQkn4SjccHeCPeLs5RYM8bIOJ+NWWhSjPmQUjyeohNPVXyOg7yUH6YB+VI9a
-	mV7d3GQgiiQFKmPLLHwY5ZscScEupGH1p04yzU8FqOehTC2+dhT2jJTeJnNMcK4HyIS++7XQ=
-X-Gm-Gg: AZFdTZeyWXQGRGCEqVgbnM7D+1xqi9oyTw8UMxnkrNrlzyMum8ya8PhPJGb79OLrNH5
-	y2Zu812N+JvKQSh2zMxb+6/XAZiJuI+txzQJ3xEE9mL9UI9yjoKxRw+nqWykdUsCAbaCee8gnRM
-	D2uVDb/gFx1quBqcNMEFZFV8pEARGwjd9BhFLMODrK2EXbMWjnx5ireZvqPna1oLzy4bOB/8SLd
-	CIuSv5rcoET+TX03d+5BrqblgwxQBX7D0UVp65mneQr/WqwJJvTVgr09tTZMLptF1S8YkMomIrY
-	bd/mxkRO3AYFQMNL43zOWhAiXTUydKk1pZPuCrLz7xjOrnHO9vAv6V3q6PX0rJVZhKxURemfywq
-	cgGVrJdOTeQXatgzLeEIoJq8kurtRo4p7oT6c0jyLFP/0/cbQFrXL9MpqNUuFh4xmarTVWLrGyG
-	gZIsh43GV0+om9Hv7Rrw==
-X-Received: by 2002:a17:90b:530b:b0:3ac:97bc:4c7b with SMTP id 98e67ed59e1d1-3b9701cd59fmr524803a91.14.1797483440863;
-        Wed, 16 Dec 2026 20:57:20 -0800 (PST)
-X-Received: by 2002:a17:90b:530b:b0:3ac:97bc:4c7b with SMTP id 98e67ed59e1d1-3b9701cd59fmr524780a91.14.1797483440243;
-        Wed, 16 Dec 2026 20:57:20 -0800 (PST)
+        bh=//xmFSL3wY/CVpZ9vKOJoQugkDmuPNER+uyZnMiBAa0=;
+        b=XUzi3hR2WOLdzqtPzDmAzCbEh92xpCGRpssDYNJmQDkqDmlmgaiYdfo6/3+AlUFPnP
+         DMj1Wg2i8N00jiMppdPoUUUESvP/kyPqr/7aTQNM9383kAOPda5vAHd7FgjdF1c1Kxub
+         hRu3MneiuIEVgvl/eDhyiNHnp8hGzChutOL4z9P1Hozk/fEkaNtbLr4J+NhXLVfQYTpC
+         fB5WXjzJYdrQhJha+hTrOrAOW4FSTaeg0a5fDVxV/BpZ/upSC2B4M5JJZOtk/Qs7Q7Hw
+         sQgUHhlxgwqJ31B6fEgLqB4z+mIdeCBe1dwZWUE5nadlyRyY1IY1m6uWRG1veJBcp2+3
+         eqoA==
+X-Forwarded-Encrypted: i=1; AL+hErHWmOs2m69FmtI6047XBcSnygDzaFrRl4xsCrqyECivVIgICRaTRz36H7eUMOgrTwqRGve565bg+vw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHc7XJH1CHiI6M/2xpyzCzmputs6noKPayVDqHYbtibBzK3rZv7
+	PDgjQpQL8UlwKt0d8ohV+5T2iapXvrrBn8PoR6yexZhWG/tw7wjVGbVnLr5LguJCYlZHSjlr2jz
+	cvE3VxgHUN3XORZebxUSA4JPoCxtmjdXydMkjBtU4YZjDMqbUD2z0xb1DGnBpefc0riwvCkU=
+X-Gm-Gg: AZFdTZfEgxTuCf3J0LAlOxrA+yrn9Te6xuQ+21qFyz7oq1t85zTz9ttR3Ub4G8LTV6H
+	8eyp6ZwI00uL06i3BqkOOEgPHM8hZ1oX/pVkhGxhSpx+ZIbQkHnCBCMcHlZluYeD9JL5rD4DkE3
+	xB11xOpZu6mm0R0D5ymI304h66ATd0OeB8n7uLpN0Rf5he2tGYhLGxGNMkTlYXagoD4MGx3kiiZ
+	zNlTgeA4mIIGqX8Ghvr6XY9wYGQB6xDWkxnNHhpffO/oAeyiRqk2zFdozN5JIouhCD17A+QDMJ5
+	LdEh/M6Ku+IxxeprFlOYCzqvfvyjxcVn5mtMyPBXIlszotLmpyJ4vDCaE4RIklVgditrWZHM+7S
+	8gHF6YcT6qjKl1PqCQoAqdMB6/X6VQyeCquwcngl/kskPVKcPKOE6fhnVUIE+eknJSGbpLZ596Y
+	5szhFee20VIghCRT/0
+X-Received: by 2002:a17:90b:3841:b0:3b9:60ff:efdb with SMTP id 98e67ed59e1d1-3b96f52ddc3mr588879a91.0.1797484248868;
+        Wed, 16 Dec 2026 21:10:48 -0800 (PST)
+X-Received: by 2002:a17:90b:3841:b0:3b9:60ff:efdb with SMTP id 98e67ed59e1d1-3b96f52ddc3mr588841a91.0.1797484248306;
+        Wed, 16 Dec 2026 21:10:48 -0800 (PST)
 Received: from [10.218.42.145] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703697sm7222540b3a.13.2026.12.16.20.57.17
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79aed4dfsm6783951b3a.26.2026.12.16.21.10.45
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 20:57:19 -0800 (PST)
-Message-ID: <b12e8475-026c-46ec-a26b-9f36d75ead07@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 10:27:16 +0530
+        Wed, 16 Dec 2026 21:10:47 -0800 (PST)
+Message-ID: <f8d06873-0144-41ab-a283-831c936a2157@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:40:43 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -115,132 +117,116 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI: dw-rockchip: Configure RC port BDF from root bus
- number
-To: Shawn Lin <shawn.lin@rock-chips.com>, Bjorn Helgaas
- <bhelgaas@google.com>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org,
-        Niklas Cassel <cassel@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        Ja Mozart <zhangtao.ma@rock-chips.com>
-References: <20261217040639.1249723-1-shawn.lin@rock-chips.com>
+Subject: Re: [PATCH] PCI: qcom: Skip ASPM enablement walk on resume
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+        linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261216232153.GA2723569@bhelgaas>
 Content-Language: en-US
 From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-In-Reply-To: <20261217040639.1249723-1-shawn.lin@rock-chips.com>
+In-Reply-To: <20261216232153.GA2723569@bhelgaas>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: hrLukAyam5iEnrYKs_ADH77hSIqwsr7t
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAxOSBTYWx0ZWRfX6C8Oi4caILS2
- L6nSa5qMLGGge0pjMgjZxuM8APSREpWtcUOoq+BpvNkS+4kYaKikRRW1CE8TRtFzAENpQVnMQPE
- S/EsfEOx1ojD0/yItNllCXRIs+FI+uM=
-X-Authority-Analysis: v=2.4 cv=BLgmP1QG c=1 sm=1 tr=0 ts=6b236bb1 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyMCBTYWx0ZWRfX7QZ3RAvKhueR
+ oAEdLJca3t7NX8It0ImiXi/0zs4YB3okKquAVIK2XhRqPn1PJ2mTB/nUVXktoLLNWmrTJRSIJb9
+ 70uHeU3T7D27YfpLL6+3vMkaSh7Sv9g=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyMCBTYWx0ZWRfX4QEhbDSN7K/y
+ Y2/4fjCfo8ZVk2yWFD6no4uRCqENB7V1x3Phh+3hz/XFT1DdLQxHgilyQFQqwDelBTVozEhTDYu
+ hnMiJvWwVq6eaMVyHThSosNFyjOZAYGf+0o9TuxTyPmo1V0zgwAGmqnca2KNCI5M2oSSlAkdC2p
+ OE1MbXE8zRayIhnB4WqUUU6kcgLjlFvAFms9xhQBMarkQlIbOTFQ11Lxvf32Qj3gTpXRdIiwAKR
+ O+cpqhCMyd/siytpEAoM1bpkNbT+y1HTHQ8KISZBo3+0rxY+CbRlnUoFJ9WafaKxirRvp3Tnx+b
+ NVW3Ah6R2l+P4DWPfOOf7pG60tLqtbOE98mIZyoyPrvL2iJXhZfAGFr0uNIBqaswCTynk1FicbB
+ OpKXlJ8lmphkIw0rkfoJXvYZ7dvEqUy6uJBhZ1SUvq2CSGvdcqazDRlWpaqmLQS+1dIQU9vxWFH
+ jCHX9ZCWA65loHcYOPQ==
+X-Authority-Analysis: v=2.4 cv=aognmiZV c=1 sm=1 tr=0 ts=6b236ed9 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=s8YR1HE3AAAA:8 a=KvFZ-hQxJ7E35-X7OrcA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22 a=jGH_LyMDp9YhSvY-UuyI:22
-X-Proofpoint-ORIG-GUID: hrLukAyam5iEnrYKs_ADH77hSIqwsr7t
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAxOSBTYWx0ZWRfX6YDuXE4TqhXB
- kBJKmuDKBS3turQWtzSMtCJdG/QTnpOIT4AizicreZaeLWg/8Og0KexqJtBWjZpFd6twmGNLiwl
- rg5spBnfiLf2FLV4nIDPKZT2smgppf59ntPWfo3vUVDLBMRzg35S1zUCrYDMxs2uzHfB/1FPyIr
- SYpWCRpMjypGkuelc1giSqTmpujy2YepCf1vPCgKUC3/lU2K531kmtSuEb2443BA+GslaT75k73
- g8k3PGRcWE8ysdOtGXikr8wrk/ypOsTLj/BF45NAR40UwY35xJ/ZFUjXDCdHMcWskSpu9u2cVam
- nFeb39fzOSAC3EQT9dDBCJb1Cmf41eEj5TMW4u9kFcwCYNyvtMRUzluQmQfjx9bd1v2Odf81EGF
- Alh0RwhCCzR/vwgCRIS32l2hQXj9pOIcnpBFUqEYDWWo8B8GAwNDKJa0D8C8oYctvB8Yj9H+zqO
- LRwKVmRiA8JTZp0LRAQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=zn68OQBuKaFsmQ9XGhUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-ORIG-GUID: PJG1aAsAWTus3IYnPIk-_ta83SDczWIH
+X-Proofpoint-GUID: PJG1aAsAWTus3IYnPIk-_ta83SDczWIH
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 lowpriorityscore=0 adultscore=0
- impostorscore=0 bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170019
+ spamscore=0 lowpriorityscore=0 phishscore=0 adultscore=0 priorityscore=1501
+ clxscore=1015 impostorscore=0 malwarescore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170020
 
 
 
-On 12/17/2026 9:36 AM, Shawn Lin wrote:
-> According to the Synopsys DWC PCIe databook, section 3.1.1 "Bus and
-> Device Number":
->
->   For Downstream Ports, you must configure the bus and device number
->   using the app_bus_num and app_dev_num input signals to set the bus
->   and device number respectively, in the Requester ID.  The
->   PL_APP_BUS_DEV_NUM_STATUS register reflects the value of the bus and
->   device number configured by your application.
->
-> The RC port's Requester ID comes from PCIE_CLIENT_PORT_BDF (app_bus_dev
-> and app_dev_num), which resets to bus 0 and device 0.  If the root bus
-> is assigned a non-zero bus number, the port's Requester ID no longer
-> matches the BDF of the root bus.
->
-> Program PCIE_CLIENT_PORT_BDF with the root bus number taken from the
-> DT bus-range resource and device number 0 before starting the link.
-> The register's upper 16 bits are per-bit write enables, handled by
-> FIELD_PREP_WM16().
->
-> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> ---
->
->  drivers/pci/controller/dwc/pcie-dw-rockchip.c | 26 +++++++++++++++++++
->  1 file changed, 26 insertions(+)
->
-> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> index a5364c51a526..03501a70750a 100644
-> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-> @@ -81,6 +81,11 @@
->  #define PCIE_CLIENT_MSG_GEN		0x34
->  #define  PME_TURN_OFF			FIELD_PREP_WM16(BIT(4), 1)
->  
-> +/* Port Requester ID (BDF) Register */
-> +#define PCIE_CLIENT_PORT_BDF		0x0280
-> +#define  PCIE_CLIENT_BDF_BUS_MASK	GENMASK(15, 8)
-> +#define  PCIE_CLIENT_BDF_DEV_MASK	GENMASK(7, 3)
-> +
->  /* RASDES TBA information */
->  #define PCIE_CLIENT_CDM_RASDES_TBA_INFO_CMN	0x154
->  #define  PCIE_CLIENT_CDM_RASDES_TBA_L1_1	BIT(4)
-> @@ -149,6 +154,17 @@ static void rockchip_pcie_writel_apb(struct rockchip_pcie *rockchip, u32 val,
->  	writel_relaxed(val, rockchip->apb_base + reg);
->  }
->  
-> +static void rockchip_pcie_set_port_bdf(struct rockchip_pcie *rockchip,
-> +				       u8 bus, u8 dev)
-> +{
-> +	u32 val;
-> +
-> +	val = FIELD_PREP_WM16(PCIE_CLIENT_BDF_BUS_MASK, bus) |
-> +	      FIELD_PREP_WM16(PCIE_CLIENT_BDF_DEV_MASK, dev);
-As you are hard cording dev to 0x0 always no need to have FIELD_PREP here.
+On 12/17/2026 4:51 AM, Bjorn Helgaas wrote:
+> On Thu, Nov 26, 2026 at 11:14:34AM +0530, Krishna Chaitanya Chundru wrote:
+>> qcom_pcie_host_post_init_2_7_0() walks the bus and calls
+>> pci_set_power_state(D0) and pci_enable_link_state() on every downstream
+>> device. It runs from pp->ops->post_init(), which dw_pcie_resume_noirq()
+>> invokes on the resume path in addition to the initial host init.
+>>
+>> On resume, the PCI core has not yet restored the downstream devices
+>> saved config space, so the config accesses performed by the walk fail.
+>> With a PCIe switch in the topology this is easily hit, producing errors
+>> such as:
+> "The PCI core hasn't done config writes yet, so our config accesses
+> fail."  This doesn't make sense to me.  Are there particular writes
+> done by the PCI core that make a difference?  Can you clarify?  Is
+> this really a timing issue, e.g., the accesses done by this walk
+> happen before the devices are ready?
+As part of system suspend pci core will save the config space and when device
+goes to d3cold and comes back to D0, all its config space contents will be
+reset,  so in case of switch when we want to access particular endpoint config
+space, the DSP's, & USP's config space should be updated with subordinate bus
+number etc, with out that config request will not reach the endpoint. Since in
+this case restoring of config space is not yet done, we are seeing this issue.
+
+In case of direct attach, this bus numbers logic might not any impact since it
+always TYPE0 request and it will be terminated at the endpoint itself no
+routing is required there.
 
 - Krishna Chaitanya.
-> +
-> +	rockchip_pcie_writel_apb(rockchip, val, PCIE_CLIENT_PORT_BDF);
-> +}
-> +
->  static void rockchip_pcie_intx_handler(struct irq_desc *desc)
->  {
->  	struct irq_chip *chip = irq_desc_get_chip(desc);
-> @@ -445,9 +461,19 @@ static void rockchip_pcie_stop_link(struct dw_pcie *pci)
->  static int rockchip_pcie_host_init(struct dw_pcie_rp *pp)
->  {
->  	struct dw_pcie *pci = to_dw_pcie_from_pp(pp);
-> +	struct rockchip_pcie *rockchip = to_rockchip_pcie(pci);
-> +	struct resource_entry *bus;
-> +	u8 bus_num = 0;
->  
->  	pci->dbi_base2 = pci->dbi_base + PCIE_TYPE0_HDR_DBI2_OFFSET;
->  
-> +	/* Configure the RC port Requester ID from the root bus number */
-> +	bus = resource_list_first_type(&pp->bridge->windows, IORESOURCE_BUS);
-> +	if (bus)
-> +		bus_num = (u8)bus->res->start;
-> +
-> +	rockchip_pcie_set_port_bdf(rockchip, bus_num, 0);
-> +
->  	rockchip_pcie_configure_l1ss(pci);
->  	rockchip_pcie_enable_l0s(pci);
->  	pp->bridge->reset_root_port = rockchip_pcie_rc_reset_root_port;
+> Why does having a switch in the topology make a difference?
+>
+>> pcieport 0000:02:01.0: Unable to change power state from D3hot to D0, device inaccessible
+>> ath12k_wifi7_pci 0000:03:00.0: Unable to change power state from D3hot to D0, device inaccessible
+>> pcieport 0000:02:02.0: Unable to change power state from D3hot to D0, device inaccessible
+>> pci 0000:05:00.0: Unable to change power state from unknown to D0, device inaccessible
+>>
+>> The walk is also redundant on resume: the ASPM link state is restored by
+>> the PCI core as part of the config space save/restore. Skip the walk when
+>> the controller is resuming, which is the case while pci->suspended is
+>> still set at post_init() time.
+>>
+>> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+>> ---
+>>  drivers/pci/controller/dwc/pcie-qcom.c | 3 +++
+>>  1 file changed, 3 insertions(+)
+>>
+>> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+>> index a6a0e3ecd921..bd1ffbf5c21a 100644
+>> --- a/drivers/pci/controller/dwc/pcie-qcom.c
+>> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
+>> @@ -1174,6 +1174,9 @@ static void qcom_pcie_host_post_init_2_7_0(struct qcom_pcie *pcie)
+>>  {
+>>  	struct dw_pcie_rp *pp = &pcie->pci->pp;
+>>  
+>> +	if (pcie->pci->suspended)
+>> +		return;
+>> +
+>>  	pci_walk_bus(pp->bridge->bus, qcom_pcie_enable_aspm, NULL);
+>>  }
+>>  
+>>
+>> ---
+>> base-commit: 647e1e846730c6aad27e9b858df292f5d4377f63
+>> change-id: 20261126-qcom-aspm-resume-881010149a0a
+>>
+>> Best regards,
+>> --  
+>> Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+>>
 
