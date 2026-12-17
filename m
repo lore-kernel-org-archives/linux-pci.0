@@ -1,110 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536316;
-	b=ElQK4E+w/FARJReboNvC3AxJXl765e2l6KlwICyx7hDl4VA1Oh+WcyWjXp8Lo5+kAiAq
-	 7tKvtCwb77K2tp81+rVuykxVLHpzNRtlYyZNTnz1Ghs/y69WzdRmZDl/mmEBRQaUublmn
-	 z1/VkPGiNYfHI/qFbSBCyDUdmceDZDWiPplIY4Zj2PMiS12h9t0B4WqyiKlhoVXN1KcEL
-	 alkqxtFeZO+0wU2R0eajcKqPOTtPr8a4FBLbSe3CD2zs3Gf0Q/fWK11M3P6UyAP6wNZUV
-	 vZxardSiM+csuerH7Bt4RyDZbvQZEXdHqAy4D+UqllaaEXvG+jo/nUlNPsL2q7cCBDA==
+	t=1797537018;
+	b=LX6MgcJQprfVBm0E/xHm/jjXo3W4vRriNVHF9UwYx6v4xOeMDrxVKGuqry0mBKRF3zyl
+	 51UKDpwyDdVOj35u4hpk3njXgxvg4GWGK2bh9hwhrfy3ZqtQN80wRM5oukm6qn8LO1lXh
+	 aYDQnX4MJN/ea5U8lukQLUMiZ0ATHGtFBM3b5MSwZSUV4U6mS/K4f1AXoY1XCma85vRaD
+	 ay2bJJqm88o8bBuThBKlFm4Nm25Kfahu47PGliquhWgzpYOlpoWypb1trhdoyu6IRJy8G
+	 N/akeFeWHtjVrNz52eb1yKBHXux/3gOCTAZAMqAPUMrBMoHH0LpTepngdTJBYKxoXYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536316;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=cJ3/bNrWmSqLNODLjFAgPvNFtRycVk8TyxJkf3z/43k=;
-	b=dEZ8gFAwRlz8CqtmYM/7K1ty1PNsIm4M5pCEem0hXCXUKBlfQog2RKD2nzNR1fM2pKtv
-	 6AzLKTYqjUr9NUA4UydGq5tvgfEN2VBKWACNXmp0VNUvaDOXfl/8Y6nJb5nzYUkkDAMAw
-	 PjBoQxJWs1D+I20DryA3gd7Iduwg99pGBI9rIigm+kjqbjEQPOUqwvbS8AOpt1y4JYvvy
-	 nSFNNt/YKop+f8ck8s6gAWgDR4kJ7ZK81IlRW7ZeYNZnWYZzL6Fli8jkp4/C3HF+htIdV
-	 BEdJvsDDKpodvRc6DTBWFAkUQoLkvDkZIY36YSk50Za8yuo0NuxLMVVegpzb5yoP4tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537018;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MM68ccKsykPoKDrYuRTg6oj6cJ8mdqJMsfQThGrvM2U=;
+	b=YDC6UNqHZ6cdJwfMW1qAKE59ehu+sWiRD5RKZLY708VqI6Q5A4SmF/EzHhoI1aColxve
+	 XlKe2ClLhpjmlI3KMBmznjXdNUk2GQXfcvip7Za0RHbwWCUmVeajtCdM6ORjHEtm3Ybwu
+	 uVENwXi+pfSPB+nA7LZIxk/KhRZKTPSKrdCOJay1rL1QqDai/9N6l/0sPOouc6ZpHHc/5
+	 lPi2XtIbzbYaBFxy6V89ajChABOW31t5ImX3bquWp7X1aOSbNmzn5roB26anlBv/LKWRU
+	 Yl9vLhsk0QSexGIZk4eSXhcU1GRe7Mg7NuIkqu2seytVJkizkpfPknGGkCt7s6UwMGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O39A9e3u;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ciQTnXf5;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48E6606A33B
-	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 19:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E48E6606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5554B606A31D;
+	Thu, 17 Dec 2026 19:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5554B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O39A9e3u
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so7095ad.1
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 11:38:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ciQTnXf5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797536315; x=1798141115; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cJ3/bNrWmSqLNODLjFAgPvNFtRycVk8TyxJkf3z/43k=;
-        b=O39A9e3ucR5ELqV12s9NzqTWLX1QimCDOAncqPaElKaRK1YBzKc130qLbhydyvbe/v
-         DsIu6jonGj9XnX/SPgWsTYcJenNBNSbqxkWaAEQa8Ksmjnw17SrpR54G7FEUFKuM9hG3
-         9EZO+b5k55/2TzddXGPrp/Wjj693Rr8iG8he6PTcEdTOrCsnyh2NBQswCExpvUekwYy3
-         Oc+gV954K4MIU1P7JZANeVSOS11ZJWrTd+qjqe1Yfaco/lbBal68qryed806AeSowN+U
-         RoiTvLYxjGUxaFhGyatVYUligRf8U0cM8j3u+So/1OtXAflRbxo09hgErqCtrDc/Vu5S
-         0CHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797536315; x=1798141115;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cJ3/bNrWmSqLNODLjFAgPvNFtRycVk8TyxJkf3z/43k=;
-        b=0QOcUvul+XetVwhJ9hyJnNQhN4VzQfeGoFHvLmdqDxAFSvMXI9ZdEaBIr8n8IND7XQ
-         tz3N/hjbtUL879Tm8npq+WIPry9APLG++qMGn9g1ntQxUwQxhP55XXcjFSg2apV1L5x/
-         DMHt40fiD0JW7lzXCcAIeat+M9DUHdeaYI/QQJLzNHb/MqGLpEpkK1P/mLrknBU/5T94
-         +olDKZfy2u2EfjdczmuDvdFeX3JHRqh+DIWN4mEy9CTdUahLLDomAjRLLfcLMwmUU/ct
-         +8VEDct2Xe6QlkvK7tmu8aFnoBb5+bfX9O5bIfQdNCIj/69RYNlPZiIUyhlUlQNqK+Ad
-         C6Qg==
-X-Forwarded-Encrypted: i=1; AL+hErFjKOdbd2wGF6k/npA59ZDjAthAB0eiV/ZO6N+MBer6z6IWYmNwp0oaGod3/hvIojj3EBIqRgyMnkw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLQUN2Tjt1ETHV3t8OjCsIxwLUGvUNNBOH8z+LDn0aTYbINJ8G
-	+wuke2jA4tABOfBZZVJ7XrWX7WHHuZ0WYq65389718GKlztheV6xu2C+THOEOs0yNw==
-X-Gm-Gg: AZFdTZeDdjsaQuAR6GitJhCMOjb9l7S9Cj/FX4XY5ALWRjd7z19jWc69e8QywvFLZyt
-	OcBpullhcx8RAVQeuHrblVvbLmx+fLoPADJrayg1BD2ZDqGY/mfui4b3rYZqU9scFmYB//ZG9OY
-	F0CsUZpLAjtRJr9ho9JCdz1u2voMQ3CZrLLEW0oue70k1+XAnPWbWuHPLZhDXCfz5OYrhIANume
-	/QQZbxLY4ZKBuQbYe0vpv53hnVT/t6oQdS2jnx7qlORonpgsWlUhiLqia10pe0L2DuMuA2cM6ca
-	fFgd5GnIulB57LRud4aJT+JobiZLx54R3iX/D8FFf44NP5+SORR++5OPEISoTLgKtWqBLCG3NtK
-	Mq9s0qs8tSTGNOlUQNtI84OICEvGouHYDojG2quUeyN1l8OETUIKPO0DWJ9l8EGTzsca9lejPEU
-	37Vn6uz1CBmDtpNPHHs6kER01NliQKBCfQ739ZF5jYU+KvjOLT4O0shJKIDeVGAB/Tee+SIdL7T
-	Ynh6jgLKnRbiLrakAd+uUaxIOimm58E1eXis2gmSizFKPUhuYDk7qZZmiObjaZm6aTrUeufUqAZ
-	cJoOJuV6xG6gaY2+7836X0kO1Pe85hVXGJnxpvzqHQelfwXIp5Avt3y2gEj4speeQjPV1rwpsWR
-	to+JadbO2WazJ
-X-Received: by 2002:a17:903:2281:b0:2e6:d25:d874 with SMTP id d9443c01a7336-2f568b62de5mr280985ad.10.1797536314335;
-        Thu, 17 Dec 2026 11:38:34 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm9173964b3a.22.2026.12.17.11.38.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:38:33 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:38:25 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
-	liveupdate@lists.linux.dev, Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jordan Richards <jordanrichards@google.com>,
-	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Parav Pandit <parav@nvidia.com>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 04/18] selftests/liveupdate: Support building the
- kexec tests against nolibc
-Message-ID: <ayQ6Mf7kDU0aYPCF@google.com>
-References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-5-dmatlack@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797537017; x=1829073017;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=MM68ccKsykPoKDrYuRTg6oj6cJ8mdqJMsfQThGrvM2U=;
+  b=ciQTnXf5lcPTn+pAR5nm10ZdxzPWKhjaUewe2ShjVd24j6iBGUfR8bQm
+   VvdT/oqpblDGcxXCTT4Ku9NjqPQtrDicj0zj+GHZh5psoXZ9+W/LgFan7
+   72TR1ZL4OSdIA8Q/lZF/QElSehQ7KubKkPDJBpX13gGhbTb2cHntEbtz6
+   sC6Hp2yZ2yYIIlXoO56BKNqOvGGotf2e9eGxWeI5z94+rpImkEUDSsH1I
+   LK092iG1V9fg/yuU5R0tNTKvyiyeaD+fcBtrPOqLDzo1ENQxhGIalTzxF
+   mCo57AL4Xpz27xKClJvzh8adYU6ahpjpbd57ZEpGGqtiiZsM2o0ZZR1EH
+   w==;
+X-CSE-ConnectionGUID: BDItcbq+RPaSv5eTu13aBw==
+X-CSE-MsgGUID: 2qzzYjx6TduLWeOVZsiN5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6814066"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6814066"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:50:13 -0800
+X-CSE-ConnectionGUID: cD0Q9QBNRj2avi0uW4wJIg==
+X-CSE-MsgGUID: Up1Tj3FSQDmsgY40r8Csmg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17537577"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.245])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:50:11 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: "Claude:claude-opus-5-5" <noreply@anthropic.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/1] PCI: Fix too low head alignment due to remainder leftover
+Date: Thu, 17 Dec 2026 21:50:03 +0200
+Message-ID: <20261217195004.1541-1-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -114,83 +81,52 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214182938.3188494-5-dmatlack@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 06:29:23PM +0000, David Matlack wrote:
-> Add a NOLIBC=1 mode to the liveupdate selftests Makefile, which builds
-> the tests that run across kexec, and the init process that runs them in
-> vmtest.sh's VMs, as static binaries against nolibc.
-> 
-> vmtest.sh builds these binaries with its own compiler invocations
-> today, and this mode will let it use the Makefile instead. The
-> liveupdate test is not built in this mode since it uses the kselftest
-> harness, which requires libc. make clean removes the binaries of both
-> modes.
-> 
-> Build with -fno-stack-protector in this mode, since nolibc does not set
-> up the thread pointer that the stack protector reads its canary from.
-> With compilers that enable the stack protector by default, e.g. on
-> Ubuntu, the binaries would otherwise crash.
-> 
-> Fix two warnings in init.c that show up now that it is built with -Wall:
-> an unused variable, and status possibly being used uninitialized if
-> waitpid() fails.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  tools/testing/selftests/liveupdate/Makefile | 16 ++++++++++++++++
->  tools/testing/selftests/liveupdate/init.c   |  4 ++--
->  2 files changed, 18 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
-> index 31517a07f531..98982cd236a4 100644
-> --- a/tools/testing/selftests/liveupdate/Makefile
-> +++ b/tools/testing/selftests/liveupdate/Makefile
-> @@ -1,6 +1,13 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  
-> +# With NOLIBC=1, build the tests that run across kexec, and the init process
-> +# that runs them, as static binaries against nolibc. vmtest.sh uses this to
-> +# build the initrds for its VMs.
-> +ifeq ($(NOLIBC),)
->  TEST_GEN_PROGS += liveupdate
-> +else
-> +TEST_GEN_FILES += init
-> +endif
->  
->  TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
->  TEST_GEN_PROGS_EXTENDED += luo_multi_session
-> @@ -12,6 +19,12 @@ TEST_FILES += do_kexec.sh
->  include ../lib.mk
->  include lib/libliveupdate.mk
->  
-> +ifneq ($(NOLIBC),)
-> +CFLAGS += -static -nostdlib -nostdinc -I$(top_srcdir)/tools/include/nolibc
-> +# nolibc does not set up the thread pointer that the stack protector
-> +# reads its canary from.
-> +CFLAGS += -fno-stack-protector
-> +endif
+calculate_head_align() may return 1M alignment when any aligns[] order
+smaller than max_order has more resources than its natural size. The
+head fill loop first lowers head_align down to the current order's
+alignment. If the remainder is not consumed completely, any remainder
+leftover at that point is at least the current order's natural size
+(the resources in aligns[] are always power-of-two sized). The
+subsequent iterations then always find enough remainder to reduce
+head_align one step further while leaving enough remainder for the
+next step to do the same. This results in returning the lowest possible
+alignment, 1M.
 
-With LLVM=1, building $(OUTPUT)/init fails to link because clang optimizes
-fprintf(stderr, "INIT: ...\n") calls into external calls to fwrite(),
-which nolibc defines as static:
+The remainder cannot be used to fill gaps smaller than its own
+alignment. Therefore, zero the leftover when head_align has reached the
+alignment of the current order.
 
-  init.c:(.text+0x640): undefined reference to `fwrite'
-  make: *** [../lib.mk:230: .../init] Error 1
+Fixes: bc75c8e50711 ("PCI: Rewrite bridge window head alignment function")
+Reported-by: Claude:claude-opus-5-5 <noreply@anthropic.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/pci/setup-bus.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Since patch 5 switches vmtest.sh from calling "$CROSS_COMPILE"gcc directly
-to calling make, this breaks running vmtest.sh / run-vmtests.sh with
-LLVM=1 in the environment.
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index ed16ef7c26fa..b3daad8954a4 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -1202,6 +1202,13 @@ static resource_size_t calculate_head_align(resource_size_t *aligns,
+ 			head_align /= 2;
+ 			remainder -= head_align;
+ 		}
++
++		/*
++		 * The leftover remainder consists of resources aligned to
++		 * at least align1 so it cannot fill gaps smaller than that.
++		 */
++		if (head_align == align1)
++			remainder = 0;
+ 	}
+ 
+ 	return head_align;
 
-IIUC, adding -ffreestanding to the NOLIBC CFLAGS (similar to 
-tools/testing/selftests/vDSO/Makefile) fixes it on x86_64, arm64 &
-riscv64, while keeping GCC builds clean.
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.47.3
 
-With that fixed (and the init rule / init.d changes already planned for v3):
-
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
-
-Thanks,
-Praan
