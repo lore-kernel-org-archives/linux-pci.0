@@ -1,75 +1,32 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513969;
-	b=jY/htWHhqheYr+N1W/rrSxJynD/v0exMWsOjoppCw6Pn8D8qxgejM7FJJko5unRM4duh
-	 +ddjf4qtVBxfx2Ccnr7I+Qnq++eFwpi2cP7dto58GJZWVVRud7wPkgKPmtFeGLpnB/q42
-	 FILhw7VCyg0it4Bg4MK8Pjkrna3s8oI3gFNDWWtcWeynTV+PLsUvls4UPMekaghcfv39d
-	 h6S/LYTErGN07EQBgXZWP+ULAUvLQxYQyeJAp59MAIXHMLAN6X/D0Y+LeKzMPVTFj3a+X
-	 ohFXM0U1S2v0+ysHQXSh69WpRZvL5wXTz8PTDsil/ET2E6Mu7ZmzG1sEC3KfsZU6/tA==
+	t=1797514153;
+	b=FOfbSC4iDi5XIcDanfqNNjPUQMnUjJ+h3vK+VMlMQxuCU08iupkSLgOugdwZrHgFBIXc
+	 eGD12w9JWSDz0Lh9RDHUSM/xzAoxF8E+XP+e6vcFonKv+7zWP335TIO6QR3ulQxrOGgur
+	 17w7XqJEnDEpP6Eau/HI15gnsiv2JX6Lfhkcr3nfPj20GA3C3x9LWqjy6GOAArIiCqSFg
+	 nJZDPyosAWQ9XL8VBD2hPR3TEg/CDZvsgZ7BInG5Yry3RGyDepG7U5ylbErH+37002MMk
+	 BT5z1v/1SSgE1bWt+siYCALDwzWJ7xN1xrYf6Qsz2kDKm67VqwAViSAltHVms5DWqHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513969;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cn+PZrJ6SLv/mYsvTh/L+64XHyisvTugSWLnoMUjS1s=;
-	b=InthA+IbRShbVBUpUo4/xSR4iymAgEyFpwxheq9lsrpyKS9tV/VxqTMb962MIf6VM6Gl
-	 wflUYGPhhdKj1bZhrhqqGaV8OYbZRPPEI8iFr2MO0Pt6MxXO3aUClymZvDfI4uDpYHB8B
-	 cStvu392dRBCADjCMU1st5oJI79zjgTbZih2olFFzrv/BLAo6HzAD9xLR/XuR9MD7j++a
-	 IJjeUBPh7wIco7cHyec+mrBoc94tqFIMA29BUjTfekAOSYupix02TDRnBNwoLYiwRWbfG
-	 VNBlvwP8vABktiIOO+doWmu3GrSi9BQFXyRCBIrJOQh3RvtR3WTr3P4KAH+BnFC5vRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514153;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=rLoG3OG891b9OxdHFAAzovAI41IVvGFkg8XUk9Sqn+Q=;
+	b=T/LEWwA+EhfMCqp8SflWR+o/UY/gPbfQjeC/4WswQV+IDrXUylNlPnJGhOL0edBAyWOS
+	 4TJoC5BuseKPujV9f4SlYu0ux0FnGpKfXHCdl5OLyJCx7I72qltemGy8nxAWQ6RbTBNjM
+	 2C8rHS1m3QKtZqZGa+DEy7ZEiD6nFV7zwqucRA4peL0Gdt7jLHWZMwJFQn2mp6M+vbZc1
+	 I5Z/NkSgirDJRTp72AYewyMQGQ2BSLeHomKs/Ox9U28w2NaoTlze2We4num2ubYUiW4+Y
+	 f50s4envciWR7RAfA3CzuOSMC2LkjLtYzQ8W7QiWFQF7AL+89CUljV36ZThXrmRevhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b="AAT/+9HR";
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35652606A31D;
-	Thu, 17 Dec 2026 13:26:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35652606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=AAT/+9HR
-Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id EBAD560000B8;
-	Thu, 17 Dec 2026 14:26:01 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id c2MMKAlx4Yjk; Thu, 17 Dec 2026 14:26:00 +0100 (CET)
-Received: from inva024.eu-rdc02.nxp.com (inva024.eu-rdc02.nxp.com [134.27.226.22])
-	by inva129.nxp.com (Postfix) with ESMTP id 4E8BC600008F;
-	Thu, 17 Dec 2026 14:26:00 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 4E8BC600008F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1797513960;
-	bh=cn+PZrJ6SLv/mYsvTh/L+64XHyisvTugSWLnoMUjS1s=;
-	h=From:To:Cc:Subject:Date:From;
-	b=AAT/+9HRqSI8LBkRE9Ttqvc1eqjh2FGzz3LKp1UpPiitawWlPJljzeSb5atjz/QiU
-	 rI+xmf7999GoYVMmpGWw0ZBJgusGeF20E1OsuyEGAWBMLA+cwMV6xdtw3TGzBV9yme
-	 FEqw5j4bX2CZrQI911o9/MSW5Oc3oRBZHmNlashZPmwCBXPM9RlJ6+ZUFCErcp1nFX
-	 lSjFFB10Or3Q01OGqrXOCoMG8lJ5HIEy39/eUBfwbiCo7dNXPEln1RFVtOncSkdT3T
-	 c3my+Ebvzh/yT7QTqX2fypLa+uAaiK9uuLW0h/xi+5CG0XiNJ2MVjLJCbym/x6etny
-	 s+aGxYc6bvsPw==
-Received: from lsv15141.swis.ro-buh01.nxp.com (lsv15141.swis.ro-buh01.nxp.com [10.162.246.138])
-	by inva024.eu-rdc02.nxp.com (Postfix) with ESMTP id 58D4C20316;
-	Thu, 17 Dec 2026 14:25:59 +0100 (CET)
-From: Claudiu Manoil <claudiu.manoil@nxp.com>
-To: linux-pci@vger.kernel.org,
-	netdev@vger.kernel.org
-Cc: bhelgaas@google.com,
-	vladimir.oltean@nxp.com,
-	wei.fang@nxp.com,
-	xiaoning.wang@nxp.com,
-	imx@lists.linux.dev,
-	s32@nxp.com
-Subject: [PATCH net-next v2 0/2] Fix ENETC v4 VF reset for erratum ERR053454
-Date: Thu, 17 Dec 2026 15:25:56 +0200
-Message-Id: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F53606A31D
+	for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 13:29:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7E31F0156E;
+	Thu, 17 Dec 2026 13:29:07 +0000 (UTC)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,49 +36,143 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/3] PCI: Save Root Port state before resetting it
+ with reset_root_port()
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Lukas Wunner <lukas@wunner.de>, Rosen Penev <rosenp@gmail.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>, 
+ Rob Herring <robh@kernel.org>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Niklas Cassel <cassel@kernel.org>, Alex Williamson <alex@shazbot.org>, 
+ linux-pci@vger.kernel.org, Paul Cercueil <paul.cercueil@bootlin.com>, 
+ linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261216204305.GA2702812@bhelgaas>
+References: <20261216204305.GA2702812@bhelgaas>
+Date: Thu, 17 Dec 2026 18:59:04 +0530
+Message-Id: <179751414415.62896.7327595130903129577.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4835;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=Aowp0DeNvue7QrFnZhF2mLeHZP/16n0Bn6/yi2XO0Ys=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrI+OjJDJklaZqfGoLGPw7MjZgFRP67oeNazxBi
+ t7iEeLUtlCJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayPjowAKCRBVnxHm/pHO
+ 9XBJB/sFG/5GoJdX4cTlRDe55fljd/M9yKztnelhHO4R+6q3Qywvy6rjjdQOimTVTFJgjkw8ZGW
+ fB2jRo7OoX14TDM05BFqKRjyK2dZpQfgTgq1vlsem8QvJPq9V7e3z1QWOsuJPFPjI1voP1mFscb
+ Zvqzv2/E9PX0lE8haCtqyvPHtHe5TynjqwuVDR93MP8+mooeckmVMPfDRahfDatQvcberDUQ3y4
+ ReqS2dJ1HNnZmcxHaokX24jM9wVt4Qj3FH11p4g0jjUIQ/p+Hz+wq3wmPKRSICmx+a/x08jlAV2
+ sMcuW+VRtbiA2U+vadZftK0Qyb6mYNxtrYD4wDLboJ3XLc5v
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On ENETC v4 devices with a hardware coherent interconnect (currently only
-S32N7), a VSI FLR loads SIBCAR and SICCAR with the register map reset
-values instead of the values programmed in the IERB. The DMA accesses of
-the VF then do not match the coherency setup of the interconnect and the
-VF does not work (erratum ERR053454). The workaround is to save both
-registers before the FLR and restore them afterwards.
+On 2026-12-16 14:43 -0600, Bjorn Helgaas wrote:
+> On Wed, Dec 16, 2026 at 09:00:28PM +0100, Lukas Wunner wrote:
+> > On Wed, Dec 16, 2026 at 01:27:52PM -0600, Bjorn Helgaas wrote:
+> > > On Thu, Dec 10, 2026 at 03:41:20PM -0800, Rosen Penev wrote:
+> > > > pcibios_reset_secondary_bus() restores the Root Port's config space after
+> > > > host->reset_root_port(),
+> > > 
+> > > This was added by 3fc686d550f6 ("PCI/ERR: Add support for resetting
+> > > the Root Ports in a platform-specific way"), but looking at that
+> > > commit again, I don't quite understand it.
+> > > 
+> > > pcibios_reset_secondary_bus() takes a PCI bridge device "dev" and
+> > > resets all the devices *below* "dev", not "dev" itself.
+> > > 
+> > > But if we pass a Root Port to pcibios_reset_secondary_bus() we instead
+> > > reset the Root Port *itself*, not the devices below it, which doesn't
+> > > seem right.
+> > 
+> > My understanding of the commit message of 3fc686d550f6 is that
+> > without the platform-specific reset, the Root Port is not in a
+> > usable, pristine state and that a Secondary Bus Reset is therefore
+> > not sufficient.
+> > 
 
-v1 implemented the workaround in the enetc driver, in enetc_pci_probe().
-That missed the cases where the VF is reset outside of the ENETC driver,
-such as VFIO device assignment (vfio-pci) or the sysfs "reset" attribute,
-where the host has no ENETC driver bound to the VF.
+reset_root_port() is in this function for two reasons:
 
-v2 therefore moves the workaround to the PCI core, as a device-specific
-reset method (patch 1), so that every VF reset that goes through the PCI
-core applies it, including the vfio-pci case. Patch 2 makes
-enetc_pci_probe() reset ENETC v4 VFs through the PCI core as well, so the
-driver uses the quirk too.
+1. When the link is down (LDn), then both the Root Port and Host Bridge (and
+PHY) goes to a dormant state and needs to be reset to become operational again.
 
-Patch 2 depends on patch 1. Bjorn, an Acked-by on patch 1 would let the
-whole series go through net-next, if you agree.
+2. When the link is intact and a driver/user triggers SBR, then we've seen
+issues in some platforms in getting the link back to operational state. The
+link sometimes goes to LDn state and never recovers back without a reset of the
+Root Port/Host Bridge. So to be on the conservative side, we are resettting the
+whole Root Port/Host Bridge in the case of SBR.
 
-Note for reviewers: patch 2 is sent via net-next because the erratum
-currently affects only the S32N7 chip, whose support (ENETC v4.4) was
-added in this development cycle and is, for now, available in net-next
-only.
+> > Resetting the Root Port results in a Hot Reset being propagated
+> > down the hierarchy, so it implies a Secondary Bus Reset.
+> 
+> Yes.
+> 
+> > The AER driver performs an FLR if a Root Port itself reports an
+> > Uncorrectable Error.  That would probably be the equivalent of
+> > performing a platform-specific reset.  I'm not familiar enough
+> > with PCIe host controllers on arm platforms (which are the
+> > target audience of 3fc686d550f6) to say more about this.
+> 
+> I don't think either FLR or SBR works on Root Ports, so we need some
+> platform-specific method.
 
-Changes in v2:
-- Move the workaround from the enetc driver to a PCI reset quirk, so
-  that the vfio-pci and sysfs reset cases, missed in v1, are covered.
-- Split the change into a PCI patch and an enetc patch.
+True.
 
-v1: https://patchwork.kernel.org/project/netdevbpf/patch/20261208153150.2635334-1-claudiu.manoil@nxp.com/
+>  I just think pcibios_reset_secondary_bus()
+> is the wrong place for it.  Using host->reset_root_port() there makes
+> the "bus" method unnecessarily platform-specific: most platforms only
+> reset the target via SBR; others reset both the RP and the target.
+> 
 
-Claudiu Manoil (2):
-  PCI: Add reset quirk for NXP ENETC v4 VFs (erratum ERR053454)
-  net: enetc: Reset ENETC v4 VFs through the PCI core at probe
+I have a different opinion. The 'pcibios' prefix indicates that this function
+should invoke platform specific methods to trigger SBR. Since Qcom (maybe other
+vendor SoCs defining 'reset_root_port()' callback) doesn't realiably support
+triggering SBR through Bridge Control Register, this callback resets the whole
+hierarchy through platform specific means.
 
- drivers/net/ethernet/freescale/enetc/enetc.c | 14 ++++++-
- drivers/pci/quirks.c                         | 43 ++++++++++++++++++++
- 2 files changed, 56 insertions(+), 1 deletion(-)
+Only gap here is that, this reset mechanism wouldn't propagate Hot Reset down
+the hierarchy, but it does assert PERST# during the flow. So effectively both
+results in Conventional Reset getting triggered.
 
--- 
-2.34.1
+> > > I'm not convinced we should be using .reset_root_port() here, but if
+> > > we do, this feels like whack-a-mole where we might have to do this in
+> > > many places.  What if we updated the save state at the point where we
+> > > change the RP configuration, as 581cf67cb6f6 ("PCI: Update saved Max
+> > > Payload Size in pcie_set_mps()") does?
+> > 
+> > Long term I would like to update the saved state whenever config space
+> > is written.  For PCIe Extended Capabilities, that can't be done
+> > efficiently because we'd have to traverse the list of saved capabilities,
+> > check whether the written register needs to be saved and update it if so.
+> > 
+> > But David Matlack has a series pending which promises to solve the
+> > efficiency problem:
+> > 
+> > https://lore.kernel.org/r/20261215215406.985352-1-dmatlack@google.com/
+> > 
+> > I've reviewed v2 of that series and I'll also review v3 in the hope of
+> > expediting its acceptance.  David's motivation is to address issues in
+> > liveupdate, but the series is useful beyond that:  It changes the way
+> > Extended Capabilities are saved.  With that series accepted, determining
+> > whether a register write requires an update to the saved state becomes
+> > a cheap hweight operation.  Many arches have special, high-performance
+> > instructions for that.
+> > 
+> > So I envision that we get rid of all the manual updating of the saved
+> > state and we drop almost all pci_save_state() calls.  Instead, we update
+> > the saved state when a register is written, so we always have an exact
+> > copy of register state that is never stale.
+> 
+> That sounds great.
+> 
+
+Indeed.
+
+- Mani
+
 
