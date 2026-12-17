@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511796;
-	b=hyxu83xi9opwnDyk4BRqqA16vQtCHKpCIGZJ+sMW3LU+C0RU7Qy4Byr/cAU0obqH3yMD
-	 pTxM8j6VuePOhrnieFOiXce1Ec5+vxAv74C6qvjRLcvxviIRpJmDyGLKvQcS5pwTKUJrR
-	 8PdmiwwvvgVdQYpnWsS9qvPsMZIPEl5+yeJUnIZtgCYs2PvmcIdW4qHXR9Sd9c8nhN04b
-	 vcWDpkFUDH+9NR3x39DBw/qMwevBWrjtRHP3DIMqCduJd3o3xwF+jgUFyW+ePwkccrI0X
-	 zMwQjo4RqKwUEnfHCzw+KAH/piFz/MWiY+3B8tUIKRD2VzsqFwqQvhVCUwyhQIm7joA==
+	t=1797511797;
+	b=WcMsczG3E5N680dYY5bMOZXrNRMcTccV4Y8PsxFq9EoGb+rKH0/+kFSnZxlcwaB8picM
+	 Rdo7aZcqm6B9gCGmJDwtIqMDHs+tiT4lKyTB0FYqDnxQ6gFfrjJzK6Nsxf+gQiuXAtf3S
+	 labCp6IoalqWsm9RpvDwcKhjUBMbibGhCQ5ZFDOYTq+XNiDHssOoGQp6EMPaU22/qRKln
+	 2Pp6+e8WzjEKt3slpTQrBzw4tzYwgxhmq1Xmf61iflK9k+YzU7s9oRJZlx3lMyEkRXUgq
+	 OptD+LIMKpH5CeiIukCuCce2BALeVciT5Bj0sjy2Vp2xu216iBde/J4qyAaE7fQbBog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511797;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kn+G7MYs/d9ksf1PI7M+u+DmcvdWufgMcpEqnLFgrFo=;
-	b=FRYgFn5UvTthF4jZga5RSIZGtgOCVFQ1+WEIeT/E7cBxxKwSIuh/74c+QKkv+bK9nH7E
-	 lAEFN17Uh3++NOz4GZH8lpMN4LnLCDA2XWPnTf88PGMrGQ6sQvlduFtWHiSAvo7ujK2Wy
-	 6GmB5/i6Bex7r5sGOM7bA7OxIZdIc7yxLRUyJCp9S3pNUjwlqQpdXX/CuoIvnXRgoH6a4
-	 /+6hz15DK5f3MIDMTdEyTXG3J8X/iMxLBCWf2qqqwPVlPVFx7iG6ToQDilX39zZzXYsW3
-	 R0bEuICH1jIJM9KdYC2oZdxq1c75fTQ7jkfzI/yd0WcJISRt1oPDZO2A5S5uZcmT5+g==
+	bh=p1bf2QKjJsopNOdyi7ZP42TZjemZKMMrb8ZDGgJe5g4=;
+	b=f4Lk2ZP3fJEuLDrgnchGWMzXXbQHjvX3r/PaArMlvFZTKsjbEHHLAaYf5LYaiVudperX
+	 dY6uG4Gjs0UN/vFdm3XmWp6XXDEmrnbvf9e71gmE0dhE+WQin6i2CVzpT1ic+0E0NEujW
+	 JMGjDsGaDBwb+k9azJgRbjQ30ud1mkRYep74iArXJ+FTff3sezsV/5Ke2gcAHdJ5r1U4R
+	 vbzGmfJNyGMmFmaSYJk6fRcCFZkGrhhbtc3cU0crb1DUqNzrZTAF3lJTOU4uAwLZpj557
+	 xFgntiyj4ViI6KOrc+MMg947R/BL2RVfBJnbuZP5Ta/wLE6YP4MpVNIPYo+4Jv3tpiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7vw1X8V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqmBlO+K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E704606A336;
-	Thu, 17 Dec 2026 12:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13691606A331;
+	Thu, 17 Dec 2026 12:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7vw1X8V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7BA11F01577;
-	Thu, 17 Dec 2026 12:49:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqmBlO+K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A14691F0156D;
+	Thu, 17 Dec 2026 12:49:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797511796;
-	bh=kn+G7MYs/d9ksf1PI7M+u+DmcvdWufgMcpEqnLFgrFo=;
+	bh=p1bf2QKjJsopNOdyi7ZP42TZjemZKMMrb8ZDGgJe5g4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z7vw1X8VDqzE6EZya6aUNr7Gefpqy+fBNsP+d0hd7RcxCNZT7gajha/0XSZOyudzL
-	 Q140WGyCXBOHxLjefS/Ye0TN8LsSu4KAaRMyzviwBOqc00ZQitf4G1kA2Fiu6cdf6i
-	 HZBdTv8VpXqv3UGYkYLpKd+cgIKOhq7cpe1mTiLvRMAQauJ5XFpUVbstotQeP0TYRg
-	 yyW4g/gfNJAM9GGQrEnE/t2MXVJoS3442axyI0jCjHLbQGXAcpsRghbfw0iYsTEZkJ
-	 FyWYhpM2Nit1cRBKIEG6xYFyKHYTaF3G3igDTwYmXJeK+kmBVQZ31MqBLPFlEgJMrj
-	 64nB7Vicivjzg==
-Message-ID: <sashiko-outbox-275263@kernel.org>
+	b=WqmBlO+K2YAJrB7FF8VPG2dURVLyMF3huiMAXC+yFRrcb8Suzi8voIHQTtQB2w6Ta
+	 XFOcexQiX6MuFNOLam1qLhmmzsvv4QwlvU38hvDxhkco2Nq11ssqDAwL3F/01w2At+
+	 +f+2TC9Y2VlmYU6qlBatWXZgobVMh/4No3ROIKAtEMGgXjmMiI3DA9TtPnrEIBr9HG
+	 NjUxc8wfDaS3EAEiOEfmoTUXS/mi+yxUCoTnRhAaMZ58YNh8l0JRwCEBnmnDqRqMJU
+	 PPtpx1sOiVPgfj7XkAP1CSNm0U1c39Z03vvOZToR0djgbGfNSa9Te/nHphD8U+whYA
+	 IMUSCNvuO488g==
+Message-ID: <sashiko-outbox-275264@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow
- numa-node-id
+Subject: Re: [PATCH 10/12] riscv: dts: sophgo: Add the dual-socket SG2042
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-pci@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-sg2042-pisces-v1-10-f0466c2bda53@iscas.ac.cn>
 References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-10-f0466c2bda53@iscas.ac.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,56 +60,52 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:49:55 +0000
+Date: Thu, 17 Dec 2026 12:49:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: pci: local numa-node-id type definition in SG2042
-  leaf schema
+- [High] riscv: dts: sophgo: missing ziccrse disables qspinlock in
+  sg2042-dual-cpus
 --
 
-commit f6af2a68f7c34b2651eb2a251106ee534c5e217c
+commit bcccd22cc697f4d72a8b5f5b546f2a51b697c01d
 Author: Han Gao <gaohan@iscas.ac.cn>
 
-dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
+riscv: dts: sophgo: Add the dual-socket SG2042
 
-This commit adds the numa-node-id property to the Sophgo SG2042 PCIe host
-controller binding schema so each controller can specify its local NUMA
-node.
+This commit adds the devicetree files for the dual-socket SG2042,
+describing its 128 harts, interrupt controllers, NUMA topology, and
+peripherals across both sockets.
 
-> diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-hos=
-t.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> index ab482488b0475..8259d46e836eb 100644
-> --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> @@ -34,6 +34,10 @@ properties:
-> =20
->    msi-parent: true
-> =20
-> +  numa-node-id:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    description: NUMA node local to the PCIe host controller.
-> +
->  allOf:
->    - $ref: cdns-pcie-host.yaml#
+> diff --git a/arch/riscv/boot/dts/sophgo/sg2042-dual-cpus.dtsi b/arch/risc=
+v/boot/dts/sophgo/sg2042-dual-cpus.dtsi
+> new file mode 100644
+> index 0000000000000..a38ef8156b676
+> --- /dev/null
+> +++ b/arch/riscv/boot/dts/sophgo/sg2042-dual-cpus.dtsi
+> @@ -0,0 +1,4836 @@
 
-[Severity: Low]
-Should numa-node-id be defined with a local $ref and description in this
-single-SoC binding rather than in a common schema?
+[ ... ]
 
-numa-node-id is a generic OF property parsed by of_node_to_nid() for any
-device node.  Per Documentation/devicetree/bindings/writing-schema.rst,
-common properties belong in common schemas, while type $refs and custom
-descriptions in leaf bindings are for vendor-specific properties.
+> +		cpu0: cpu@0 {
+> +			compatible =3D "thead,c920", "riscv";
+> +			device_type =3D "cpu";
+> +			riscv,isa =3D "rv64imafdc";
+> +			riscv,isa-base =3D "rv64i";
+> +			riscv,isa-extensions =3D "i", "m", "a", "f", "d", "c",
+> +					       "zicntr", "zicsr", "zifencei",
+> +					       "zihpm", "zfh", "xtheadvector";
 
-Defining it here forces other NUMA-capable PCIe host bindings to
-duplicate the definition and risks conflicting type checks once upstream
-dtschema adds it globally or to /schemas/pci/pci-host-bridge.yaml#
-(inherited via cdns-pcie-host.yaml#).
+[Severity: High]
+Should "ziccrse" be included in riscv,isa-extensions for cpu0 through
+cpu127, matching the single-socket SG2042 in sg2042-cpus.dtsi (added in
+commit 6ebff712f4b4 ("riscv: dts: sophgo: add ziccrse for sg2042"))?
 
-Once defined in the common schema, this binding can just list
-"numa-node-id: true" like dma-coherent and msi-parent if needed.
+Without ziccrse, riscv_spinlock_init() disables qspinlock_key under
+CONFIG_RISCV_COMBO_SPINLOCKS and falls back to ticket spinlocks across
+all 128 cores, making contended locks bounce a shared cacheline across
+sockets instead of spinning locally on per-CPU MCS nodes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sg2042-pis=
-ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D9
+ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D10
