@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511793;
-	b=x4wKaHz1FQQv8//+pQ5IetK/Y9xxiwQ798Wdbm3HUve3U1fF5tqwrCGOi0M14WaOBIy0
-	 HWTUaqTgvejRB0dKm3bCAL48j4OGt0n4vVdvRAVf1Lo0bsmyUssaSwb+rW5BC7s9E/jI1
-	 oqqa02kG+3B5l+vfJBc8/shDJ5mDRiaWdtRaCBeAx0WC3pr1Kp+ieGd1Ke5m+NIBKjd5y
-	 vvHolkcK8REdqV7ko1VB/xxOZy/nedPAtH8BXSV2vnQoEOYngC/u1TM62UYrjPLPUZKbz
-	 Si2KIIC6pVBk1hqQ99q5bqKUgF4ifVlmj9InmUqeVerzzGtbUEzKTlvjw0QlU1wZveQ==
+	t=1797512682;
+	b=BDQS8N2oC/5bUK0N1r9LEUthpyF+GK8CtIGJh+GgaoRB6KUWsVRUIHNPGlPM8/B41/8S
+	 5MaxJI2zJAfiT0i9zs0xk9LFF02YbrXkUoSuCWoKimPsQRuOpMRNAZPQTIWJMjZ1j9Jul
+	 vVaOxVHlKxWQ806xVbI4tofLH3DzcDTOomNIuHJtskt04OttzS+0OGBqPiT2onMcWvyUa
+	 B0P7zTN0eCcXFuocJ4zke3RdM7Te2ZPP9PsjneXlMDmngeZBeRYmVnW7r9c6Q53lNLPhe
+	 A0uh1rFHdu51Q2Np8rHu4UZ+wNRRwY6cThKmiXgmTo7J8oKIMYeMYZ6kEzoT8NjSl6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511793;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QPSHwN5Et1hXg5WPgjjTvCixC7SAyy9cVjmBSuVPWfs=;
-	b=gQstmVqMLiKFfl5/F9e+mt+mA8P2T553u3XIMC2aVNHByoeqZDT3cPDOf448ohk6Tx56
-	 Qa+2c2TItjguMDQs4ZbUYHtrR5mKW51oyX9Wmb5Yk+wcWBmYUj2Hmf1+d9x0QzJOMSbxj
-	 nJRWF0PIy0oU6yeKPluydBwhQ6ZE62EXIl8OTe70BaWOB56zqvMuufZs+Gbs2CyreEhSh
-	 bcjyXNzQCUiQ5dUEoiA9grP8h7uwrCoDYp96dcsn4WTzUfDtVO5BS++RMcaphDWu9M76r
-	 On/7MbvHkODh7pP8sJKUjBSCvEJhLXD12EuRP7Uvo93bJ134/CVDzBuSDyjnDBK0Vpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512682;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YERRwo46tvd6AKkeipoe2OOgGkXK7GF0v85i5oyzpIY=;
+	b=Mf1heJitsfYhgZ9nscIropPvo4Cd8sM0Y4r4+S7hp+WMCOCXHRHPN4hOdAfReyEIwEZL
+	 lmAddJYekcWrdCytFk9s75s04mPU+BHdtfEFneu33Gyd7wpJJROUuAcEhFV9GZDA6KMoW
+	 jJXmuUVnBCbXpAISzwBzJv98a+o5+vJ8tyCT8mKxnKAwjvOZUyQsZB3z4DgnQeCcnSRl6
+	 8aXZw7RomNkAmY7CIQleIBH5C6sdQhZBA0PYe1OJ4o5yA2qdWjZ4yCbTGHqkemf5KHFUA
+	 43P/d8pAh+husMH86Y8db+nnfS3KQDLRRqlAFxp9ZINb9pnkeBlGQOedG8ETz8nCP0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RmkHOQ/1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cm3bUrxT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9565606A32C;
-	Thu, 17 Dec 2026 12:49:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D26F606A31D;
+	Thu, 17 Dec 2026 13:04:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmkHOQ/1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24081F01568;
-	Thu, 17 Dec 2026 12:49:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cm3bUrxT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDE11F01565;
+	Thu, 17 Dec 2026 13:04:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511793;
-	bh=QPSHwN5Et1hXg5WPgjjTvCixC7SAyy9cVjmBSuVPWfs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RmkHOQ/1Wnikx9cZ6nbg5DxgDjrjiRiwEM+FOl2Fxv0KDQmZuLX81qYC3mZ+RT3UY
-	 m2Dbg/+yGlAmBsFjF3Gzv4j05X0pRNQCOB3pkubud4RgP2KlJNPuyWcK09HXPwGF4N
-	 iXujXnhOevxIiAPZ+xKP/HB6NP79NXzAUpIrKVu45yw/FmaUnjRSwSNm/3NJoS51FF
-	 Y8VTUIc1OduuZUdnDGpRXEh9+IjlZ7Yhnke10X2XRwFCOjiZd/yDni2hKZPi0ZyUTY
-	 DfzbfcXHzR0fzRy2JOHvBVHlF1t4iEXuOdS0VtMisr6s6LNCDs3lRTZNp7I7LsRTpy
-	 RrhNICMZybYeA==
-Message-ID: <sashiko-outbox-275257@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
- timer driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797512682;
+	bh=YERRwo46tvd6AKkeipoe2OOgGkXK7GF0v85i5oyzpIY=;
+	h=From:To:Cc:Subject:Date;
+	b=Cm3bUrxTFZawpm+Ukg3q41XLKsqD+V5Ieg+xCuTPHa8E7Pj39uFYh6/Je7YwrH9wP
+	 LWwGb7jNnQoVOGFAtX+tYzWtA+RhPKDdC5w0Zi08dj7CImTz5J+rAuvPKfb2CBQYYV
+	 B0KFtIKotiYhgiUC1VzSX1Job4mPKRO6wLGt950duYwi1g3UIkMfs60nsidP5zGIkL
+	 /rpv6Zv7vuL3ByLmzd3Eddg0UzrBVPzic98D0ybxz/B5NZ0C6re+ZGPV157oHV/0C1
+	 hbNeeYrAyTb9JGSsJQ2HX8YnqtA37EalbRIqdSc4pSYsTVQZ4YgzsMn3ZRKUj89Bzy
+	 72JLILtxE3awg==
+From: Sasha Levin <sashal@kernel.org>
+To: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	xen-devel@lists.xenproject.org,
+	linux-pci@vger.kernel.org
+Subject: [PATCH] xen/pcifront: make sh_info_lock a raw spinlock
+Date: Thu, 17 Dec 2026 08:04:39 -0500
+Message-ID: <20261217130440.2742547-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,147 +64,75 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:49:52 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] clocksource/sg2042: post-SMP sched_clock_register() can corrupt
-  epoch_ns
-- [High] clocksource/sg2042: sleep-in-atomic via sched_clock_register()
-  in probe
-- [Medium] clocksource/sg2042: missing single-instance guard on
-  sg2042_timer_base
-- [Medium] clocksource/sg2042: post-SMP sched_clock_register() races
-  with poll timer
---
+Reading or writing the config space of a passed-through device in a Xen
+PV guest through sysfs (lspci, or any user reading
+/sys/bus/pci/devices/*/config, which is world readable) goes through
+pci_user_read_config_*() or pci_user_write_config_*(). Those hold the
+raw pci_lock with interrupts disabled and call pcifront_bus_read() or
+pcifront_bus_write(), which take sh_info_lock in do_pci_op(). That is a
+spinlock_t, so on PREEMPT_RT it is a sleeping lock taken in atomic
+context, and it can really block, because do_pci_op() is also called
+without pci_lock from the lockless config accessors and the MSI paths.
+On other kernels lockdep reports an invalid wait context on the first
+such access when PROVE_RAW_LOCK_NESTING is enabled, which is the default
+on x86 with PROVE_LOCKING.
 
-commit ee2f465270d780b3dbc3af48df246fb4b5c6ff5a
-Author: Han Gao <gaohan@iscas.ac.cn>
+Make sh_info_lock a raw_spinlock_t. The section it protects copies the
+request to the shared page, notifies the backend and polls the event
+channel with hypercalls, may print and may queue the AER work. None of
+that sleeps. Without PREEMPT_RT the section already runs with interrupts
+disabled, and under pci_lock it does so on PREEMPT_RT as well.
 
-clocksource/drivers/sg2042: Add the SG2042 shared timer driver
+Found with slockdep.
 
-This commit adds a platform driver for the Sophgo SG2042 DesignWare APB
-timer, registering it as a high-rating clocksource and sched_clock so both
-sockets share a single timekeeping counter.
+Fixes: 956a9202cd12 ("xen-pcifront: Xen PCI frontend driver.")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/pci/xen-pcifront.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> diff --git a/drivers/clocksource/timer-sg2042.c b/drivers/clocksource/tim=
-er-sg2042.c
-> new file mode 100644
-> index 0000000000000..8a3324916761f
-> --- /dev/null
-> +++ b/drivers/clocksource/timer-sg2042.c
-> @@ -0,0 +1,93 @@
+diff --git a/drivers/pci/xen-pcifront.c b/drivers/pci/xen-pcifront.c
+index b8f2921cc253f..62ed0f7760802 100644
+--- a/drivers/pci/xen-pcifront.c
++++ b/drivers/pci/xen-pcifront.c
+@@ -46,7 +46,7 @@ struct pcifront_device {
+ 	int irq;
+ 
+ 	/* Lock this when doing any operations in sh_info */
+-	spinlock_t sh_info_lock;
++	raw_spinlock_t sh_info_lock;
+ 	struct xen_pci_sharedinfo *sh_info;
+ 	struct work_struct op_work;
+ 	unsigned long flags;
+@@ -117,7 +117,7 @@ static int do_pci_op(struct pcifront_device *pdev, struct xen_pci_op *op)
+ 	unsigned int irq = pdev->irq;
+ 	s64 ns, ns_timeout;
+ 
+-	spin_lock_irqsave(&pdev->sh_info_lock, irq_flags);
++	raw_spin_lock_irqsave(&pdev->sh_info_lock, irq_flags);
+ 
+ 	memcpy(active_op, op, sizeof(struct xen_pci_op));
+ 
+@@ -167,7 +167,7 @@ static int do_pci_op(struct pcifront_device *pdev, struct xen_pci_op *op)
+ 
+ 	err = op->err;
+ out:
+-	spin_unlock_irqrestore(&pdev->sh_info_lock, irq_flags);
++	raw_spin_unlock_irqrestore(&pdev->sh_info_lock, irq_flags);
+ 	return err;
+ }
+ 
+@@ -711,7 +711,7 @@ static struct pcifront_device *alloc_pdev(struct xenbus_device *xdev)
+ 
+ 	INIT_LIST_HEAD(&pdev->root_buses);
+ 
+-	spin_lock_init(&pdev->sh_info_lock);
++	raw_spin_lock_init(&pdev->sh_info_lock);
+ 
+ 	pdev->evtchn = INVALID_EVTCHN;
+ 	pdev->irq = -1;
+-- 
+2.53.0
 
-[ ... ]
-
-> +static void __iomem *sg2042_timer_base;
-> +
-> +/* The counter counts down. */
-> +static u64 notrace sg2042_timer_sched_clock(void)
-> +{
-> +	return ~readl_relaxed(sg2042_timer_base + SG2042_TIMER_CURRENT_VALUE);
-> +}
-
-[ ... ]
-
-> +	cs =3D dw_apb_clocksource_init(SG2042_TIMER_RATING, "sg2042-timer", bas=
-e, rate);
-> +	if (!cs)
-> +		return -ENOMEM;
-> +
-> +	dw_apb_clocksource_start(cs);
-> +
-> +	ret =3D clocksource_register_hz(&cs->cs, rate);
-> +	if (ret) {
-> +		kfree(cs);
-> +		return ret;
-> +	}
-> +
-> +	sg2042_timer_base =3D base;
-
-[Severity: Medium]
-Can a second enabled sophgo,sg2042-timer node overwrite sg2042_timer_base
-while sg2042_timer_sched_clock() is reading it on other CPUs?
-
-sg2042-dual.dtsi already defines two sophgo,sg2042-timer nodes, and
-sg2042_timer_probe() has no single-instance guard.  If a second node is
-enabled, probe registers a duplicate sg2042-timer clocksource and overwrites
-sg2042_timer_base before sched_clock_register() runs.
-
-That races with lockless readers and makes sched_clock_register() read the
-newly reset second counter against the first timer's epoch_cyc, corrupting
-rd.epoch_ns (or leaving the new base with the first timer's scaling if
-cd.rate > rate).  Guarding probe to a single instance would prevent this.
-
-> +	sched_clock_register(sg2042_timer_sched_clock, 32, rate);
-
-[Severity: High]
-Does calling sched_clock_register() from sg2042_timer_probe() sleep with
-interrupts disabled?
-
-Because sg2042_timer_driver probes after system_state reaches
-SYSTEM_SCHEDULING, and SG2042 runs the timer at 50 MHz, sched_clock_registe=
-r()
-runs this path under local_irq_save() when CONFIG_IRQ_TIME_ACCOUNTING is
-enabled:
-
-  sched_clock_register()
-    local_irq_save()
-    enable_sched_clock_irqtime()
-      static_branch_enable(&sched_clock_irqtime)
-        static_key_enable()
-          cpus_read_lock() -> percpu_down_read_internal() -> might_sleep()
-
-This triggers a sleeping-in-invalid-context bug under
-CONFIG_DEBUG_ATOMIC_SLEEP and can schedule in atomic context if
-cpu_hotplug_lock is contended.  enable_sched_clock_irqtime() would need to
-run after local_irq_restore() in sched_clock_register().
-
-[Severity: Medium]
-Can calling sched_clock_register() after SMP bringup race with
-sched_clock_poll() on another CPU?
-
-generic_sched_clock_init() starts sched_clock_timer before smp_init(), and
-deferred probing on the tristate clk-sg2042-clkgen driver can push probe in=
-to
-runtime.  sched_clock_register() only disables local IRQs without cancelling
-sched_clock_timer or serializing writers:
-
-CPU0                              CPU1
-sg2042_timer_probe()              <hardirq> sched_clock_poll()
-  sched_clock_register()            update_sched_clock()
-    local_irq_save()                  rd =3D cd.read_data[0]
-    cd.actual_read_sched_clock =3D
-      sg2042_timer_sched_clock
-    update_clock_read_data(&rd)       cyc =3D cd.actual_read_sched_clock()
-      raw_write_seqcount_latch()      update_clock_read_data(&rd)
-                                        raw_write_seqcount_latch()
-                                          <-- unsynchronized sequence++
-
-raw_write_seqcount_latch() performs a non-atomic sequence++ and requires
-external writer serialization.  Concurrent updates can leave cd.seq odd or
-overwrite the new 32-bit sched_clock data with stale 64-bit riscv_sched_clo=
-ck
-parameters and a corrupted epoch_ns.
-
-[ ... ]
-
-> +builtin_platform_driver(sg2042_timer_driver);
-
-[Severity: High]
-Can probing this driver via builtin_platform_driver() corrupt rd.epoch_ns on
-dual-socket systems?
-
-builtin_platform_driver() runs at device_initcall time after smp_init() and
-sched_init_smp() have brought up socket 1, leaving both sockets on
-unsynchronized ACLINT MTIMERs during boot (and until module load if the
-tristate SG2042 clock drivers are modules).
-
-If sg2042_timer_probe() runs unpinned on socket 1, sched_clock_register()
-reads socket 1's MTIMER and subtracts socket 0's rd.epoch_cyc with a 64-bit
-mask and no backward-jump clamp.  When socket 1's MTIMER is behind, that
-underflows and overflows cyc_to_ns(), permanently corrupting rd.epoch_ns.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sg2042-pis=
-ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D3
