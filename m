@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610089;
-	b=3y61yQfpQlu7oFmVBjATxvO3qyzNsvUeXpk7kVNycpwZwmgckUWF5jRb1tyjkorcppU7
-	 CvovsVtYdsH5oHRaTtsFaRKoa64x1n3aN24djwwEPgj4ANjGFbuK3owPTtOmwvm/c1J3m
-	 UizxU++IBbDLI3al+osmB3gAnKEP13V5uA5e+5XQG9Z9tuynPrnmGukUV3vXf7MA3LXNV
-	 M5L4N+VJLQexz2uEL5j21qeD0ZZZIF+/ZLpV/MWagX7ko4k7xmki8uLXIOJVunhvNXKcX
-	 hmjYrjEKscHmalVw23l1Csd1vZWbktpsx0a8L/A5RcERhintvdJYQoanawTwyZ+DYAg==
+	t=1797610254;
+	b=4NvPIRLsRGCkgigK7rorvVh7nz2brdReNMJy+KL2lGe1qQ2T/RERJPvqOHloo/jVugbw
+	 77zQsE8r1mKMzIHZ0HlZuR9Ia1cuM5T8CAdVZFfYi7yL1dh+KHFDh57f7neojd5FDIkzU
+	 etxte7vwnqIrWBuq/yqRXaKv8OtEe9VSQ3RTVv+2IA3hxcWZIOXiUBq1N3S9bA0rFQV4w
+	 rfNLabZxqlwJEzlYjH9LBjZbLDs3b/u1q5qHdVfebrlvipcTffDGpoExPgKXzr4nB2dkw
+	 vDQ52qFfdnEImpZZRH0bh/XIwcLxE2kRGIxPjwaSKq9QkJp2QPO0p2d1uQw6KR7iPlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610089;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Nh28P0QfLyRiTvzQznlukE2nx9tkvE47aaETwieXrjg=;
-	b=toPFypUwpSCd7V2WdMcLolkgoFlJBpM/82131G+gXSANcDRwLMPldG6tqkfh/2LRWiq4
-	 CpvAaCV0se1xs0sA/IP9ToX5wWkafzPleU8Gq6JlOZ4wKOD4zSoXUiH4VK3JERokMamhv
-	 DtCe7zZR1Iz6T7EDq1avg/Jxwzopt3whpNWp4YtoJbNVJhNqCQI+XsIcubXjqe1A1mBo2
-	 M0jv3E/GR2QMkRT3kIFuF8ET3vg10aJENqv2ZAo8/LHvDnpLxb/7DzobomdwGjkAiWBmw
-	 mZn6kL0BH3axlYprefanouJSQ0qPNpVyQb/o5mYEVd5dw04+IqJAH6XbqAbLxYEzUbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610254;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=G8fV8OU2z41QDeD6S4kh86E0QHarACtW9mmYkOcbsaA=;
+	b=JAbk140mXM3O16mwQNcQyjFRU7FVzahTyUs/NaVa0M+Mn9DvSSbKHHIfuPM9BQW6XseJ
+	 Kalcx+EoYhp/qraXWgvkT+E0xifdQQKoh0MqOl23Y/zaQWVHBNZqPSi/qvyfkqP+fBKMK
+	 XGeMC6iWlHH4CRt6YMLu6/B/7DDU/T+/ZDI+F7gbwhRo+jBYpMkHaNji8ghFBgq8wcrdw
+	 qV9nZJJgd4487K3foDugw2/p4hOP5j4JpcewmAhNmhjNoOkODw7LkPqebuVVu1k7vwTGU
+	 B1tjSXRn9WSOkEHPaUTIRvIcF4tmHB/HU4sPdKrMOpQhdYHOSZrM/SWVOrZJ6ullJcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tof/P3F/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k6QxX0Ud;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08D1606A683;
-	Fri, 18 Dec 2026 16:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366B1606A32D
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 16:10:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 366B1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tof/P3F/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81C1C1F008B5;
-	Fri, 18 Dec 2026 16:08:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610089;
-	bh=Nh28P0QfLyRiTvzQznlukE2nx9tkvE47aaETwieXrjg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Tof/P3F/qLSQJ3Fc2iO7zGuOW+F4vA9+KJO2HLOvR80V60aSSrg8KhTkwmLF81Wli
-	 9FNWOwFg1x/RU6zNCGbX0iMn/kTQzuBQ4/ugrYdJL6yHKDNMLQCD1Ltw4zpK61o2cL
-	 mhD+rxBDxYomyRdO8WpUBLcLTFXha9EaaH5wFO+xpBzGaUixMkWuDgFE2UJ4VjwCPA
-	 RG04Bs3sKCOyUVCpyd33dckDIooWx0bPz9Q9gpGIqebQnmX71BmXuBt0e6k0df+eKe
-	 KBsKC5PLmIrd5uxPHbhKJF2ZMmWHwEG+zUskUiAfF4545SZGhA/ua+SV8FedyJG8/o
-	 SdmEwqn4ocm8A==
-Date: Fri, 18 Dec 2026 16:07:58 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
-Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
- <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rientjes
- <rientjes@google.com>, John.Kariuki@amd.com, Kinsey Ho
- <kinseyho@google.com>, Mario Limonciello <mario.limonciello@amd.com>,
- PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
- Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
- Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
- dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 12/25] dmaengine: sdxi: Add client context allocation
- API
-Message-ID: <20261218160758.5456b52a@jic23-hlaptop>
-In-Reply-To: <20261103-sdxi-base-v4-12-3668ccc7aab8@amd.com>
-References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
-	<20261103-sdxi-base-v4-12-3668ccc7aab8@amd.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k6QxX0Ud
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=G8
+	fV8OU2z41QDeD6S4kh86E0QHarACtW9mmYkOcbsaA=; b=k6QxX0UdnWcyxKz3y4
+	AcJkIxKbiEQ8Da2VICA/mFGtJsaAA0ggXQbVJr25wOZeEeChJHicuboMqoGjRoPs
+	e15PXi5mMnt3CVsLndf2XnIlvYkY4/Ti7YtV9FU0AvvqDvKBtf0l7c1UwKvgnJfs
+	0SkL3wYDLrc2bmYO10MLfbxcM=
+Received: from zhb.. (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3f1UAWyVrUoa7Qg--.3375S2;
+	Sat, 19 Dec 2026 00:10:41 +0800 (CST)
+From: Hans Zhang <18255117159@163.com>
+To: bhelgaas@google.com
+Cc: linux-pci@vger.kernel.org,
+	Hans Zhang <18255117159@163.com>
+Subject: [PATCH v2] PCI: of_property: Remove dead IORESOURCE_MEM_64 check
+Date: Sat, 19 Dec 2026 00:10:31 +0800
+Message-Id: <20261218161031.32648-1-18255117159@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -68,152 +59,51 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f1UAWyVrUoa7Qg--.3375S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zry8ZrWruF18ArW7Gw13XFb_yoW8WrW7pF
+	ZxKayDJr1ktrW5Xa1DCr18ZF10y3sFvrWFk3ySkwnIv3ZxZryUtFsI9a4Y9rn8Ca12vrWa
+	ka45JF1jq3WqyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUqNt7UUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6wL6nmslWwIbswAA3y
 
-On Tue, 03 Nov 2026 20:49:53 -0600
-Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
+resource_type() returns res->flags & IORESOURCE_TYPE_BITS (0x1f00),
+which cannot contain IORESOURCE_MEM_64 (0x00100000), so
+resource_type(res) & IORESOURCE_MEM_64 is always false.  Its negation,
+the second operand of the &&, is therefore always true and never
+filters out a resource, making it dead code.
 
-> From: Nathan Lynch <nathan.lynch@amd.com>
-> 
-> Allocate and publish client contexts, track their IDs in a per-device
-> xarray, and release them during device teardown.
-> 
-> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
+IORESOURCE_MEM_64 is a modifier flag set together with IORESOURCE_MEM,
+so a 64-bit memory resource already matches the IORESOURCE_MEM check.
+The first condition alone selects every memory range, so removing the
+dead condition does not change behavior.
 
-For me the lifetime handling in here is a bit too clever and falls on the
-side of complexity that outweighs the advantages.
+Signed-off-by: Hans Zhang <18255117159@163.com>
+---
+Changes in v2:
+  - Fix the commit message wording: the removed negated condition
+    (!(resource_type(res) & IORESOURCE_MEM_64)) is always true, not
+    false.  No code change.
 
-> ---
->  drivers/dma/sdxi/context.c | 95 ++++++++++++++++++++++++++++++++++++++++++++++
->  drivers/dma/sdxi/context.h | 12 ++++++
->  drivers/dma/sdxi/device.c  |  4 ++
->  drivers/dma/sdxi/sdxi.h    |  2 +
->  4 files changed, 113 insertions(+)
-> 
-> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
-> index ebce30dc462a..f52479ecf96a 100644
-> --- a/drivers/dma/sdxi/context.c
-> +++ b/drivers/dma/sdxi/context.c
-> @@ -44,6 +44,10 @@ static void sdxi_free_cxt(struct sdxi_cxt *cxt)
->  {
->  	struct sdxi_dev *sdxi = cxt->sdxi;
->  
-> +	/* Release the id if this is a client context. */
-> +	if (cxt->id)
-> +		WARN_ON(xa_erase(&sdxi->client_cxts, cxt->id) != cxt);
-> +
->  	if (cxt->cxt_ctl)
->  		dma_pool_free(sdxi->cxt_ctl_pool, cxt->cxt_ctl,
->  			      cxt->cxt_ctl_dma);
-> @@ -248,3 +252,94 @@ int sdxi_admin_cxt_init(struct sdxi_dev *sdxi)
->  
->  	return devm_add_action_or_reset(sdxi->dev, free_admin_cxt, sdxi);
->  }
-> +
-> +/*
-> + * Temporary owner for context id until it can be assigned to a
-> + * context object; enables scope-based cleanup.
-> + */
-> +struct sdxi_cxt_id {
-> +	struct sdxi_dev *sdxi;
-> +	u16 index;
-> +};
-> +
-> +static void sdxi_cxt_id_dtor(const struct sdxi_cxt_id *cxt_id)
-> +{
-> +	if (cxt_id->index == 0)
-> +		return;
-> +	WARN_ON(xa_erase(&cxt_id->sdxi->client_cxts, cxt_id->index) != NULL);
-> +}
-> +
-> +static struct sdxi_cxt_id sdxi_cxt_id_ctor(struct sdxi_dev *sdxi)
-> +{
-> +	struct xa_limit limit = XA_LIMIT(1, sdxi->max_cxtid);
-> +	u32 index;
-> +
-> +	return (struct sdxi_cxt_id) {
-> +		.sdxi = sdxi,
-> +		.index = xa_alloc(&sdxi->client_cxts, &index, NULL,
-> +				  limit, GFP_KERNEL) ? 0 : (u16)index,
-> +	};
-> +}
-> +
-> +DEFINE_CLASS(sdxi_cxt_id, struct sdxi_cxt_id, sdxi_cxt_id_dtor(&_T),
-> +	     sdxi_cxt_id_ctor(sdxi), struct sdxi_dev *sdxi)
-> +
-> +static bool sdxi_cxt_id_valid(const struct sdxi_cxt_id *cxt_id)
-> +{
-> +	return cxt_id->index > 0;
-> +}
-> +
-> +/*
-> + * Transfer the reserved ID to the context and store its pointer in client_cxts.
-> + * sdxi_free_cxt() releases the ID.
-> + */
-> +static void sdxi_cxt_id_assign(struct sdxi_cxt *cxt, struct sdxi_cxt_id *cxt_id)
-> +{
-> +	/* We reserved the space in the constructor so this should not fail. */
-> +	WARN_ON(xa_store(&cxt_id->sdxi->client_cxts,
-> +			 cxt_id->index, cxt, GFP_KERNEL));
-> +	cxt->id = cxt_id->index;
-> +	cxt_id->index = 0;
-> +}
-> +
-> +/*
-> + * Allocate a context for in-kernel use. Starting the context is the
-> + * caller's responsibility.
-> + */
-> +struct sdxi_cxt *sdxi_cxt_new(struct sdxi_dev *sdxi)
-> +{
-> +	/*
-> +	 * Ensure an ID is available before allocating memory for the
-> +	 * context and its control structures.
-> +	 */
-> +	CLASS(sdxi_cxt_id, id)(sdxi);
-> +	if (!sdxi_cxt_id_valid(&id))
-> +		return NULL;
-> +
-> +	struct sdxi_cxt *cxt __free(sdxi_cxt) = sdxi_alloc_cxt(sdxi);
-> +	if (!cxt)
-> +		return NULL;
-> +
-> +	sdxi_cxt_id_assign(cxt, &id);
-The use of cleanup.h in here is fairly nice, but here is where ownership
-of id shifts, yet...
-> +
-> +	cxt->sq->doorbell = sdxi->dbs + cxt->id * sdxi->db_stride;
-> +
-> +	if (sdxi_publish_cxt(cxt))
+v1: https://patchwork.kernel.org/project/linux-pci/patch/20261218154842.29811-1-18255117159@163.com/
+---
+ drivers/pci/of_property.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-here you are relying on the class that is still open to tidy it up.
-That seems somewhat messy from an ownership point of view.
-You then rely on effectively marking the class structure as dead
-by setting cxt->index = 0.  Not buggy but also somewhat confusing.
+diff --git a/drivers/pci/of_property.c b/drivers/pci/of_property.c
+index 5dc36bdcdac3..3b6aae86d373 100644
+--- a/drivers/pci/of_property.c
++++ b/drivers/pci/of_property.c
+@@ -412,8 +412,7 @@ int of_pci_add_properties(struct pci_dev *pdev, struct of_changeset *ocs,
+ 
+ static bool of_pci_is_range_resource(const struct resource *res, u32 *flags)
+ {
+-	if (!(resource_type(res) & IORESOURCE_MEM) &&
+-	    !(resource_type(res) & IORESOURCE_MEM_64))
++	if (!(resource_type(res) & IORESOURCE_MEM))
+ 		return false;
+ 
+ 	if (of_pci_get_addr_flags(res, flags))
+-- 
+2.34.1
 
-I'd either stop using CLASS() and hence manually free in the one
-error path or swap allocation and id allocation. That is move the
-sdxi_alloc_cxt() above the CLASS. Will do a bit of pointless allocation
-and freeing in the corner case of no ids left so not ideal.
-
-
-> +		return NULL;
-> +
-> +	return_ptr(cxt);
-> +}
-> +
-> +/*
-> + * Release all tracked client contexts during device teardown. Hardware access
-> + * to client resources must have ceased before release.
-> + */
-> +void sdxi_client_cxts_exit(struct sdxi_dev *sdxi)
-> +{
-> +	struct sdxi_cxt *cxt;
-> +	unsigned long index;
-> +
-> +	xa_for_each(&sdxi->client_cxts, index, cxt)
-> +		sdxi_free_cxt(cxt);
-> +	xa_destroy(&sdxi->client_cxts);
-> +}
-
->
