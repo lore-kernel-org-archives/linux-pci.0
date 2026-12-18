@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627798;
-	b=0IccErF/MZsoC6/TWfnftamTAtqyCrt20Lt+KX2B8jLtPcI+4P7qaZWD6XoDCBVksuB4
-	 GCTUbiwlVN/0phZsFPa20jTr1eScANcDXRcLy8wsL51X9+WOGaPQjjzs3NxooXQ1cjUL/
-	 TdSUv2HRLO5rzyyvyFRsAG6Ok+Ub23pWWY+6aq2XGWKl5XgbrBS6Cxqvy/UD1Hebot1cS
-	 6Afa10hT5ioLi490J99Yo6GoDa0Jliir6xRdjmnyQQuwCHSfWMwuoRB0PzaU21mRuESSM
-	 LT/slZUx/rTDTKAIU2xr0QmOWrjzSp18rWyA6xNSvphpkXCg/lzDh5XY7sJ0u/OR3/w==
+	t=1797627924;
+	b=TJlXiK/g159SSDJ34wxI1CGUjqzxP2wKDj1wHalxWB9wWWLxqcVzqgAaqH4UfuRSrdml
+	 /o1Do8hGGAQBn58LAN5YEYJKejtbu/rTK+ITWedts/k9jl+5d3DsRw5M6sJDksz8P7v6l
+	 m8VpkbZZQOIdgCiQj/xeHOUmbEiSBaejxfXCVScYnE5QIw1GLYdK6s7O4Lz6I6zrnom5D
+	 eT4tX8DZAbKiqRHyPOBN/mRz9u9WIjn8ic1wI+ZlFcNsLAOAFjksTXvlSkT2Zk4W0GJ5n
+	 FBvuQEm0/C/X+FFUJzwzn6JDz4F+oqRNxWCPxkw86mCrqXrqU31gx9hErFSGb9GtfLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627924;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mBUnJW4W0H/ex2UCi6O+qBx9wUN5fJak+6B1DMGgAX8=;
-	b=wcPKQTIB/frZT3mUyJiZRyOohhmzfF8N0A2HPUi5R5XebXrVuqoN/DnKSd4yKovfC5uR
-	 1O7PfltAo0V5kAKJgqu0uDC68zDoXhzo7n46hC1hIAYQltshNmAx+YJQ/P4m2m4bFlKsB
-	 xrC9jlkC0afnY5oIFA0KpgUGM1dZ6YMtpjTIksGMJH7EGTUc0WSfgfvLcKuSUhLu6hccn
-	 axqJqBSG6CismbVvoqe+aBO9BipkmIKmmTD0SjwIOvp2O8vcrXT+InotZBwJgA0VKt7jl
-	 f//WRHKfziT4bAc3TTUFThgze7f8d3sG5kKwsb8SkH90Uc9pemyS4W3eN7DAwvBIUyg==
+	bh=MUx92Zf/54Q00XnnIrhC6JFMluHXzdPsgREZf6/ALLA=;
+	b=eGDtOqgfJV3scxxM+QojT0gqFf3UgSgR6S+BKYX9c2uRUGz5/t8lsoM96OY+zxG3Nlkn
+	 hE40BDJCjy9M8axS1lLD0+/+IMD+xUZQBUAMa64QrY3VAMeoNyEHMrcdG8gvM0/Mx9n7O
+	 mZGL+nJIzVbsKViQQoRn/S5k+UJFXEXVAL2CONW7OQeUAcNMNvnflAB6hXo73t5hG+MJt
+	 VvrO5ymTMV1YYWScu+YDYszAQFaoXHKqauOhOr5nlFODYCKblQqwi8oUjW4+w3KPl2Jq7
+	 nKYC8IL72P9EXjxxpcSue79aPYRP57osBomedtrr4ZcCkJd3qb7GZnCvSWKSg4EUhCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYL4S2F8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/QOVq1u";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317DC606A32D
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 21:03:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D893606A6A7
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 21:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYL4S2F8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E4F81F000DA;
-	Fri, 18 Dec 2026 21:03:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/QOVq1u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 369E91F000DC;
+	Fri, 18 Dec 2026 21:05:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627797;
-	bh=mBUnJW4W0H/ex2UCi6O+qBx9wUN5fJak+6B1DMGgAX8=;
+	s=k20260515; t=1797627924;
+	bh=MUx92Zf/54Q00XnnIrhC6JFMluHXzdPsgREZf6/ALLA=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=LYL4S2F8GbL1B21VHo5zDtpNETRHQUfsQwHyq1yCLO0mN7a3uFA6sbGRYgmZNU8Pr
-	 sqwUIontbdJrp8IcGAszAdV9uL8ex4nC/3eE/t2KLN+x8sYOOrg0rul3ENrcKzY0wG
-	 /rNfHe5telg/45/Cok+pg1K2WyVn08h3DTxsy98GGiAdzEwaMDT41T+ckgQSsxfnhT
-	 uR6CZ4bZj/z7EhjpqhmmHUrAGqWGF/njmrElLQWpOmaOhgoBR54O1xzNxrYgx2i0ux
-	 +sQnnD/USVkJWQ4uJQm3FRwiy9m9HAO5KrlunfHcWxuNWxS45lFygfHES+uzUDB6VV
-	 EwqxMcR46FBIw==
-Message-ID: <sashiko-outbox-278670@kernel.org>
+	b=F/QOVq1upV6ADJy/5C34eaD3JKqi37y+oxkzJQIhHM5WJLfCtluvn7eq4N025k+v5
+	 Ay6NaUMCkuUkE4J1bgB4MbqYF+Q30sCqupkfIaUslJGtJu21J+YAMdJBFSYLaacMOm
+	 WZ+a4ADJ3TYNgamQl360IxkLPEa4X5fjdcB3vXOp584WEp6yZxGpnRceHJ/52uGsX1
+	 jbKAS4AEvpwF+VQgi5VkHCOuXtnbMjAQFZgGz+WA2B0zAgrsUzi8ip3jzE47l7VWk7
+	 ZQIRbFmePTrWb1K6J7qeUw48uli4IVpZHboAJGgeb+YCz/hT5YE2/sF1GYPUWhSS8g
+	 HVcxQppeilrmQ==
+Message-ID: <sashiko-outbox-278672@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI/ERR: Don't report recovery of devices
- disconnected before resume
+Subject: Re: [PATCH v2] PCI/DPC: Handle containment triggered before port
+ enumeration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Priyank Rathod" <rathodpriyank@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261218204845.2828767-1-rathodpriyank@google.com>
-References: <20261218204845.2828767-1-rathodpriyank@google.com>
+In-Reply-To: <20261218204843.2828619-1-rathodpriyank@google.com>
+References: <20261218204843.2828619-1-rathodpriyank@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -59,76 +59,32 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 21:03:17 +0000
+Date: Fri, 18 Dec 2026 21:05:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] PCI/ERR: OOM fallback in report_perm_failure_detected()
-  mishandles devices
---
+> While DPC Trigger Status is Set, a Downstream Port holds its LTSSM in
+> the Disabled state (PCIe r7.0 sec 7.9.14.4).  DPC interrupts are only
+> generated when DPC is triggered while DPC Interrupt Enable is Set, and
+> dpc_enable() clears DPC Interrupt Status.  If a port is already in DPC
+> when Linux enumerates it, e.g. because firmware triggered DPC before
+> handing control to the OS or because a previous failed dpc_reset_link()
+> left the port in DPC before the port was removed and its parent bus
+> rescanned, nothing ever logs or clears DPC Trigger Status, leaving the
+> Link below the port disabled until reboot.
+>=20
+> Handle pre-existing containment synchronously during device capability
+> initialization, before scanning behind the bridge or binding port
+> services:
+>=20
+> - In pci_dpc_init(), when the OS owns DPC on a Root Port or Switch
+> [ ... ]
+> subsequent bridge scan, and avoids re-running pcie_do_recovery() on
+> pcieport rebind after subordinate devices have already received
+> pci_channel_io_perm_failure.
+>=20
+> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 
-commit 2db6747b264d3874ed975ad2ac471d38179223bc
-Author: Priyank Rathod <rathodpriyank@google.com>
-
-PCI/ERR: Don't report recovery of devices disconnected before resume
-
-This commit tracks devices that enter PCIe error recovery in
-report_error_detected() and skips untracked, stopped, or removed devices
-during later recovery phases so disconnected or removed hierarchies are
-not reported as recovered.
-
-> diff --git a/drivers/pci/pcie/err.c b/drivers/pci/pcie/err.c
-> index a450146fb285c..d2825d49fc36e 100644
-> --- a/drivers/pci/pcie/err.c
-> +++ b/drivers/pci/pcie/err.c
-
-[ ... ]
-
-> @@ -114,10 +259,19 @@ static int report_normal_detected(struct pci_dev *d=
-ev, void *data)
-> =20
->  static int report_perm_failure_detected(struct pci_dev *dev, void *data)
->  {
-> +	const struct pci_ers_detect_data *detect =3D data;
->  	struct pci_driver *pdrv;
->  	const struct pci_error_handlers *err_handler;
-> =20
-> +	if (!detect->oom && !pci_ers_detect_contains(detect, dev))
-> +		return 0;
-> +
->  	device_lock(&dev->dev);
-> +	if (pci_ers_dev_removed(dev))
-> +		goto unlock;
-> +	if (detect->oom && pci_dev_is_disconnected(dev) &&
-> +	    !pci_ers_detect_contains(detect, dev))
-> +		goto unlock;
->  	pdrv =3D dev->driver;
->  	if (!pdrv || !pdrv->err_handler || !pdrv->err_handler->error_detected)
->  		goto out;
-> @@ -126,16 +280,21 @@ static int report_perm_failure_detected(struct pci_=
-dev *dev, void *data)
->  	err_handler->error_detected(dev, pci_channel_io_perm_failure);
->  out:
->  	pci_uevent_ers(dev, PCI_ERS_RESULT_DISCONNECT);
-> +unlock:
->  	device_unlock(&dev->dev);
->  	return 0;
->  }
-
-[Severity: Low]
-Can the detect->oom fallback in report_perm_failure_detected() both miss
-devices that entered recovery and notify newly hot-added devices?
-
-When pci_ers_detect_add() fails past PCI_ERS_INLINE_DEVS,
-report_error_detected() still notifies remaining devices without recording
-them.  If such a device disconnects before failed:,
-pci_dev_is_disconnected() skips its permanent failure callback and uevent.
-
-Conversely, a healthy device hot-added below the bridge after
-report_error_detected() is neither removed nor disconnected, so with
-detect->oom set it bypasses pci_ers_detect_contains() and receives an
-unpaired permanent failure callback and PCI_ERS_RESULT_DISCONNECT uevent.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218204845.2828=
-767-1-rathodpriyank@google.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218204843.2828=
+619-1-rathodpriyank@google.com?part=3D1
