@@ -1,61 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614566;
-	b=0I3vhu0wwqzamLvY0X7dUc3O21Ilv6IJLxa5pcL+xO2kjplMbOAOtrlbTCbBCOoVKoky
-	 /7lTJ3Fuli72sUHUi/mo+e7cs+5jXxTGtPLRJBGuW+yWrz1vetyz+NJFCwfajA7GnfmYr
-	 OzrQGPnaHH/P+tToPPOSL773Dl8KNsZ009/beMmtXMWV/dGRPXIXoZv8OXOyqgQnPG1vd
-	 OO9j+KCw4wfYbS0EMc3w4chk1m5mDxdqccFDcTIrYMbqvRVMbe7jFldxiv6c2K+hUBRa2
-	 PqwX9VNYIY+FTZbQ2YdMNWA1zRyLeL+lW4cFkcyCsFH4EncP5EhIDAO6CIFtLhSQHFQ==
+	t=1797615476;
+	b=yQ7skZ1vtQJycBuQaO6/goY62dtVqz9HlGEVo2C2j7VYTlEvyyq547LjeavurR6Bnc1x
+	 SBOW0X/kvdU8CDdnTJyyHopWw0AFdYUC23m50XhJWFpDYSWpmIAnEO36PEE6+aK+060os
+	 o6I4QBqCc2PRRdr9F9Ds94iy+U6PvnKE3tyTeTaWgZ8yx5JIjsLzf/2EsrcAlHgZcBnKd
+	 S+HpRXKAKUD8X2rwwD4L+j5vX5FyCHfkTBFanLCmdbHfiYapgBdCAZdXm5c2E9dBAP3GE
+	 dXzis8ucA889zGIZQwPMh4EPrFTggwVaq3eq6DgT58wYbAtwpFOZvawphTXfANydHCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614566;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7lnOGguq9EgialwageUXjlAct8Uwt8IGYCIU6/C2Ay4=;
-	b=le7KK0VU8lrYjjNgIeA72fYHXeqoV8KOdbOAo+dTVF565yaQOkgjOC5Xkx6QEwyXtbM6
-	 HtgmmK/sBUG03ITPQEigTfRj+Dd3WDM+ETp898lA8R8WlknF/tt/4Yb1xAwp8ayCffhm9
-	 pxcXlefiourtr2acVnzhm8wyfZKADi2U4SbJ8Ovafh+GqWtA2dNzcT4n1NHdRaX0leTO2
-	 nlRmjql65BmRdM9hR5bMRhBHF+5f64hncWmsHc0mQzewDVr4Gz23iHyn3c53yRKTz5NND
-	 ZtHDyNqcR2dC/YJmiEiogpYWjBmSD416p5L9hvsTgvAFJqTFljdFue4b4lOSKT1S3xw==
+	bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
+	b=y7SUva5VOEIFIa3+X3OX9W4wITAE0GEMBZzz6eaMyMQlGU8PmGxIvDNzO0AIT1LF4RuT
+	 UGLbmcWyQ6toL8qWVJata13hK/yfuUDFzxYuMry3q4vkZv7eELxj04QOjE0m5NliuTkRf
+	 OzdpAhBYKduvxfPj0BiU8twOtbNS7TRNeCHP1anxayIMYacBGOIWX10Ws/vNA0WE+TZx9
+	 IJOiiFWYZiW4wr3kPmMljwN/BOFaCta72nPQG3ZuxARr6pnoE9Ez/haq7l/7i7BgJ5dk6
+	 f6SPImBlI26O7LVmvxU0kBEwvHsP2SVvFnzEBZKvvHnYyzEgaROEQjMycfd44nfT89w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="orfr/vqb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmJZmUaA;
+	arc=none smtp.remote-ip=74.125.231.137
+Received: from mail-oo2-f9.google.com (mail-oo2-f9.google.com [74.125.231.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B1E606A32D;
-	Fri, 18 Dec 2026 17:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD86606A332
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 17:37:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD86606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orfr/vqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9CC1F000DB;
-	Fri, 18 Dec 2026 17:22:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614566;
-	bh=7lnOGguq9EgialwageUXjlAct8Uwt8IGYCIU6/C2Ay4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=orfr/vqbZ9g3Nrli2ugoNB9SrvL6tJvnEN4Ud3VNdiMg6ohrCYk1Hd60eqoIJKuPB
-	 FXGYpfTjHbWfv64XlXhPNvWqjstqQxFM05BuECifkNtkQE5rEyB1Vcw7OtbCpy7mDe
-	 jeIQAT0n+dP0FDPQomDxuFqtyUw4n3cQ5yMKSS6FOL+FWLyuUcNF5lv7mqapu7SqLk
-	 xHVGbyGLS+oJlDrcgmeOfeHa9hbPvPFu3k6IBp21ZK/4/zzjYFNxPDFQobH2WgsF3x
-	 vY83KKvSAjxX8MLWkZhT4wZzNEk9PEE4Kg5d7G/bz/Svplsr77CBfyejU9ZVtMhbSz
-	 plZapF3/mMVeg==
-Date: Fri, 18 Dec 2026 17:22:34 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Wei Huang <wei.huang2@amd.com>
-Cc: <dmaengine@vger.kernel.org>, <vkoul@kernel.org>, <Frank.Li@kernel.org>,
- <shuah@kernel.org>, <nathan.lynch@amd.com>, <mario.limonciello@amd.com>,
- <Stephen.Bates@amd.com>, <tycho@kernel.org>,
- <suravee.suthikulpanit@amd.com>, <rientjes@google.com>,
- <John.Kariuki@amd.com>, <weixugc@google.com>, <bhelgaas@google.com>,
- <Shyam.Iyer@dell.com>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: Re: [PATCH v1 09/44] dmaengine: sdxi: handle hardware error logs
-Message-ID: <20261218172234.1bf7fabe@jic23-hlaptop>
-In-Reply-To: <20261119202321.1734355-10-wei.huang2@amd.com>
-References: <20261119202321.1734355-1-wei.huang2@amd.com>
-	<20261119202321.1734355-10-wei.huang2@amd.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmJZmUaA
+Received: by mail-oo2-f9.google.com with SMTP id 006d021491bc7-71bc47a6759so707907eaf.0
+        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 09:37:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797615475; x=1798220275; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
+        b=QmJZmUaAsZHV+zz/LAx5y/fa4shL0ynNd6J2d/jjQsNM4A7MRh97P+X0kK5QQzcRyU
+         3a6a74EKh13iDuuRKkv6jRTZLjie4nzLvLAPw60rUPWEhAzVaNhvRxi6Oiwnig+x0qVX
+         blByUknMi85wNXzoBwZXpSruAlFLRKkmbBOoOoYdk57Rxq7g0R3Zfw3vAJxEQ4CiP3zh
+         HdKj+sWrHld3RYZ3df6GK5soqCE3dEptbu4wxHUoPt/p5uWhc7ZNBshBz0ncu7WIpy/b
+         LVflpnk8xCn5IpmZ/bOS7KgF3N7iGMTs/aeoaccnWatlRzJzhioghFJf8mmXh9gjX6Th
+         zd0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797615475; x=1798220275;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
+        b=dBTt9c1IwCSliHuG8BYxaQ2CtW70DvM/VO5+oO+BrlBbDBKIpTEVAKXD7VmokVaOS6
+         BOpshRu57YgjB3dKnV2aH8tzc9j3PWbw2eFqEQJ8Y+I54zLiUQD9duyGlbf0t8rcm/Vk
+         cQ7lGZaJ96aCejwD3B0k4q05DLrsRK1xgWEb2vI7rdVPUT1T+wXanhijT8GMxwpZ3l4B
+         /HSuydU8hqGAMyyzTfxv62CTejHnTEe6E7e9NF+oKbYRqi7HPAO1x7lXuLimmHw97xLu
+         vsBnfv9yMeq9W0f4RxaV76uUXA8sXBsceklYoXrQGGMgyRDtP7FY17G4O9D0CHC3f8X0
+         IVWQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNmQYvwU0+wKnkhTBGwZZmQtZBVJb/tZWAlYI+tohmJu1o1b3jROnCafUvJSrg8IXijMavrZg7H7E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvHJQadJnya5dIq/7Y5yhhw5q+LxW7suQqvHtNKD+2Y+nM8gjT
+	n1mIZOsZEusIUnIZcaF+ZlqEllbcjBEX7Nc216djHWnateKlAYczI6rG
+X-Gm-Gg: AZFdTZcz2RBYxTEmMZlI60HkJp0GVww3u5O8TQta43HHRN39H8dovl+qHH7pyUA5wrU
+	SFS7CnseYyvorkf7xn523pX+jehQgqHwW2lx7763Nc76y63zNPzjHDpipGSrRwp2Y8dL9iiFwXk
+	RK5ND6tsWJxeZ72bGSusuzJdmc7timl8Zfum0YL5EC63AyCQ58MKyEFgtO4b2DFK9V51PGM1Rfr
+	LisIUhLa8KABk93IuIsdMaw2sRo+fT9kM2eSMZMAgRpyBrIlGgvN5dtYLeGn1r2Yo4RjYmLChst
+	90Cj7dgOi/LahFB9QMSSrPZIx11+EQZa5rAmgbNYPJsOXzIughoJGdxgDblOktFWQnOLYwWoc7z
+	gZQyVbEVoi1MhE4h9JeJy6CQvuWp4K33t0UapRAtHwxIzsk5WmHRfyagzD1bX4+/76X0jJYavUS
+	pLdmg8CIweaFrE4py47F/mzKVnK4B+u8WBFY9rVZnuDWx1ita+v2Cym85+XYNKJGtNk8gdeTme/
+	M9PFW5vn94035WDPS6L4i5oM99lPjR8593nsKp5Zukfighb09McL1mCvHgOuLvvB+lIdBVBlPZK
+	3+g1DkqR+POvn8A+O2aGrWe/wBswmRGCiG+1VITuNIOsDc9e+BGFR2+XmBiz6loQKb8=
+X-Received: by 2002:a05:6820:150a:b0:700:52ae:7e4a with SMTP id 006d021491bc7-725da69df0amr4084215eaf.71.1797615474709;
+        Fri, 18 Dec 2026 09:37:54 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa147cfdsm11226863eaf.2.2026.12.18.09.37.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 09:37:54 -0800 (PST)
+Message-ID: <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
+Date: Fri, 18 Dec 2026 11:37:52 -0600
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -65,106 +92,65 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
+To: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Priyank Rathod <rathodpriyank@google.com>,
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Priyank Rathod <rathodpriyank@google.com>, Lukas Wunner
+ <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Thu, 19 Nov 2026 14:22:45 -0600
-Wei Huang <wei.huang2@amd.com> wrote:
+Hi Krishna and Priyank,
 
-> Configure the architected error log on vector zero, decode entries
-> with the packing API, and report hardware failures from a threaded
-> interrupt.
-> 
-> Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
-> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
-> Signed-off-by: Wei Huang <wei.huang2@amd.com>
+Thank you both for the reviews. Since you're suggesting different 
+directions, I'm not sure which one to take. I'd like to hear the 
+maintainers' preference before sending a v3.
 
-A comment inline on the devm_ handling of the irq. Doesn't look like
-an appropriate use of that infrastructure.
+I tried Krishna's suggestion, and added a DECLARE_PCI_FIXUP_RESUME quirk 
+for the AMD Phoenix GPP Bridge [1022:14ed]. It clears PMEs that have the 
+port's Requester ID, and waits while PME Pending is set (bounded), and 
+leaves any other PME to the PME driver. On my 16APH8 this does fix the 
+problem, the dGPU stays in D3cold, including across s2idle. When the 
+fixup runs, Root Status already reads 00030009 (the stale PME plus 
+another one pending), and it clears both.
 
-> diff --git a/drivers/dma/sdxi/error.c b/drivers/dma/sdxi/error.c
-> new file mode 100644
-> index 000000000000..561e88d81f41
-> --- /dev/null
-> +++ b/drivers/dma/sdxi/error.c
+Priyank's concerns about the quirk are fair. It would apply to every 
+system with that Root Port, and it doesn't synchronize with data->lock. 
+The port only uses its own Requester ID for its own PMEs, and it's 
+resuming anyway. So on other systems, clearing one costs at most that 
+wakeup's accounting. The race would have to have a real PME queued 
+behind a stale one at the moment of resume, and that PME would only be 
+delayed until the device sends it again.
 
+The alternative is to fix it in the PME driver under data->lock and give 
+anything other than the stale PME to the work item, as Priyank 
+suggested. That's close to what v1 did, and covering the suspend 
+interactions there (a runtime PM reference, flushing on system suspend) 
+made it noticeably more complex.
 
-> +int sdxi_error_init(struct sdxi_dev *sdxi)
-> +{
-> +	unsigned int size_order;
-> +	u64 reg;
-> +	int ret;
-> +
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CFG, 0);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_STS,
-> +		     SDXI_MMIO_ERR_STS_STS_BIT |
-> +		     SDXI_MMIO_ERR_STS_OVF_BIT |
-> +		     SDXI_MMIO_ERR_STS_ERR_BIT);
-> +
-> +	sdxi->err_log = dmam_alloc_coherent(sdxi->dev, SDXI_ERRLOG_SIZE,
-> +					    &sdxi->err_log_dma, GFP_KERNEL);
-> +	if (!sdxi->err_log)
-> +		return -ENOMEM;
-> +	memset(sdxi->err_log, 0, SDXI_ERRLOG_SIZE);
+The alternative is to fix it in the PME driver under data->lock
 
-Similar to previous.  Shouldn't need zeroing again on remotely modern kernel.
+I'd like Bjorn and Rafael's input if possible. Would you prefer the 
+quirk or a fix in the PME driver?
 
-> +
-> +	sdxi->error_irq = sdxi->bus_ops->get_irq(sdxi, SDXI_ERROR_VECTOR);
-> +	if (sdxi->error_irq < 0)
-> +		return sdxi->error_irq;
-> +
-> +	ret = devm_request_threaded_irq(sdxi->dev, sdxi->error_irq, NULL,
-> +					sdxi_error_irq_thread,
-> +					IRQF_TRIGGER_NONE, "sdxi-error", sdxi);
+On the pme_poll: as Priyank said, it polls the PMCSR of the devices 
+below the port, so it wouldn't clear Root Status.
 
-See below. If you are going to do manual cleanup, then devm is inappropriate.
+Thanks for the probe() note Priyank, I'll fix it if the fix ends up in 
+the PME driver.
 
-> +	if (ret)
-> +		return ret;
-> +
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_WRT, 0);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_RD, 0);
-> +
-> +	reg = sdxi_read64(sdxi, SDXI_MMIO_ERR_CTL);
-> +	FIELD_MODIFY(SDXI_MMIO_ERR_CTL_EN, &reg, 1);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CTL, reg);
-> +
-> +	size_order = ilog2(SDXI_ERRLOG_SIZE) - ilog2(SZ_4K);
-> +	reg = FIELD_PREP(SDXI_MMIO_ERR_CFG_PTR,
-> +			 sdxi->err_log_dma >> ilog2(SZ_4K)) |
-> +	      FIELD_PREP(SDXI_MMIO_ERR_CFG_SZ, size_order) |
-> +	      SDXI_MMIO_ERR_CFG_EN;
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CFG, reg);
-> +
-> +	return 0;
-> +}
-> +
-> +void sdxi_error_exit(struct sdxi_dev *sdxi)
-> +{
-> +	u64 reg;
-> +
-> +	if (!sdxi->err_log)
-> +		return;
-> +
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CFG, 0);
-> +
-> +	reg = sdxi_read64(sdxi, SDXI_MMIO_ERR_CTL);
-> +	FIELD_MODIFY(SDXI_MMIO_ERR_CTL_EN, &reg, 0);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CTL, reg);
-> +
-> +	if (sdxi->error_irq >= 0)
-> +		devm_free_irq(sdxi->dev, sdxi->error_irq, sdxi);
-
-Manual devm_free_irq() calls almost always indicate devm should not
-have been used in the first place.  Or a nasty ordering problem
-that needs fixing.  So why this one?
-
-The only time I'd expect to see this is when we fail to probe
-some feature that is optional and succeed the probe anyway.
-
-> +
-> +	sdxi->error_irq = -1;
-> +	sdxi->err_log = NULL;
-> +	sdxi->err_log_dma = 0;
-> +}
+Best Regards,
+Ryan Brue
