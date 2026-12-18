@@ -1,81 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608190;
-	b=jDk2ReItTE9IxyfXTPEjH5sZ1cpK19ssn5uwQGMR3PjqFv6Q05Q9q+CnCUnKzOjxNmSq
-	 wA300UlQIbFlytt64uxTT24rQ1rmKPHowhcwVzxxT0b1/Blj0XhU3l3HyBAHjShkzxnep
-	 T7m9lrhWWAxdmSNk6qIlVx14VcdWz2tt+gDS8hZeYgYBpLBLdhvobuiKGIJiex7xrjPul
-	 hpCDYbn1o3i0srJhry8jK3sfSJw+xWLdyMMjadYGRqF9WewufLYmnQB320q/Hr+OmUVSy
-	 0gsBq/ZVuTeo8t7Kn3U8VzttyOa8LH06e6KhUysCpGVGGXrJanBSufnjTgOrBBwacdg==
+	t=1797608187;
+	b=LdTOs9DFt/oVx8QCxB0DczRzquWnL55mwCKdz50XK8rEJ2g92x7v4M+nws/gmitk+6BD
+	 cfrGcHAsEFRBen3iHJ2fJ3inYSAT2aKw7W+Rfm4n1eKJbGInAUASfo6wUys/2W9aqI2yF
+	 HJEQ/ZM9MviOtV3UpPG2WSNuywrLgZrgUggx5WLi6Oz0uhC9nza1s9OAhTiPQyaEnQXxJ
+	 Fqvp9apUnNZ6McsGPyIgL0AtM6Tns5MYa5kNM7N9rMY4KCtWBS9llTMcOFdWv/cAiR6BF
+	 VlQvkvvcOhOjBjcnbl+hvtbhdlbW1gnySpNgZuy39BimMNKWZhzo4o/1mo8uPIkSJew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608190;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Reply-To:To:Cc:Subject:Date:
-	 X-OQ-MSGID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HKCU/0ciZbxUeUITXNZNwEME7d2PcBhaT4VBPOwA/40=;
-	b=Qu8QpBl5Nz2NFjG2G5MyA8QY7bLOItJe5pbkqfK0FIcYBD6BeioK8ogHik+485xMcxWe
-	 eO+nUOhAM6GFSEBdQluaVpIEnCY1T8pG58WB5nHKf/lFI0qTYV7R0OHE/hAygstADsuyL
-	 1JYVfSI9XfBntwHyxbsPZ5+VqNlV5F5e6jGFT0eKcP679zHkfvwDQ9e4f06cAAWctI7EU
-	 4n44BWjKzIZY4xztdpVMVTZ79z2B6293DYIUOtN7QwfGUTzz8I+Gz7HQM3nNiSinbRBoz
-	 MlmHrvQsnewiNqMtFR5zl7dljOpUn0Is0v62i3RzP/lckxx5g6Tq5HTecaNPf187uxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608187;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
+	b=hFIkE6Ye+nm7IpilqOxX+H2mXDrN9Prqntq4N+tGew05bYvkaXyuhHFG4908q7eYhWml
+	 +ZUdr99bRkzjvqJWe2ScDdMbhZJkQWXrtIPjnCmvIfE7wsSPiwYENcfm9Vm6GhCnxCOjM
+	 Dv/dDH5HYm6SWpmvOlVD5UJZIx1am/IvOd2YwGpNTPf+ku88ksrhQCEg3W4ZFpSGrEBta
+	 sZVKTc9w6t+6TwUPzpscJr5Kcv4+p4K7vvnStznMgm6zNkaZZerpoLs2A6js/gVdN+URj
+	 GkQ4Wf0vA6BAjyHx5CJNj9Pprd2tEJGEEGX1OdAyc8NRp8OeVTIdiO4zQ+4LTMOe9EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hO0ztA+u;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Mwa/P90n";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C52606A32D
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 15:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C52606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52381606A337;
+	Fri, 18 Dec 2026 15:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52381606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hO0ztA+u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797608179; bh=HKCU/0ciZbxUeUITXNZNwEME7d2PcBhaT4VBPOwA/40=;
-	h=From:Reply-To:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hO0ztA+ufgIIQM89rsjeoQDmylluFe9rnL2SCoFEwTbV9LC0qwyf/TQJaNjStZEMn
-	 gt9flsJIuj12/IxWGLpQxxvKHTjlpPQ2aRBYMda/XkMst4avg25KLzr+2ulZZgUuim
-	 5i16yQydUZe3nCZDEoJVz1JZyvjsHdicXqzT86UA=
-Received: from [127.0.1.1] ([2409:8a7c:2450:7891:dd0e:cd09:6aa2:2dcb])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 9102BCA9; Fri, 18 Dec 2026 23:36:16 +0800
-X-QQ-mid: xmsmtpt1797608176tbfpos34f
-Message-ID: <tencent_515DAEB8ADD55DC97B68F39F77D06824E106@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5EvF8Jms1MI9LSUXKjpW08g44RJR1wLL0n/HeXtwNCRXbhilxLV
-	 GlZrjgkON91O3hIBSA869gsLPHPlM9ChAx7SzAK9zSXWa/PiOsTcXL22ujH7wx1we0CLzrqlNi8T
-	 /4KP4tjld4TEnynZIY4Q/nLEgSXDrgvZNK9TXEckj5k8cdBhOTkPajHBHqKog79nDmBVrf8gZNPB
-	 xd5h/a8r2Vt+hGxRwnqUizJMJW1yDT+x1k3+Ec8yo9TgNMhnwG8oM/HA0+PGQj8gL/EKEvwtavsQ
-	 kG1W9AZZtBPbiNgemCzLMCygq/lbXWfHBYBEJJsjrIwUSFZGWQ/SEnja9vxKzqQ6WnE68qnVPR+J
-	 vTlNBDm865gCPQq71Zez3oILIsqT3D9M66mYmppdt1DVPcWgWI+1r70WMenZyElRx9PqR0U+XbQL
-	 7EnQo98bHnE4myzEVb9KDUYKV73gR8keVk6jv//6meG+qC6gi2YKRDMOTRfG5hESQUmikoYDWmFU
-	 UTuSx9p8X0VMcxx6HhXQjN10EZ0CFVeI+U166EaXDenXxOXkPGhfm/uHZIfI0SI7eWnxWx4w2+iB
-	 1jTLdJjdIS1BUKFFV5J+6eG2Z9kjtrdN9NOi25n2QAxciPsH2Bq0XlOvDyBAICnNwylm24kzKTHL
-	 ZE45WVjHYfDiiPHG6sGAbWRyCCJ0DOCn7J44XvmRdnI1BxdXf68X9ShUCLM/IQGHu9tqRm3Ax6Re
-	 7BWjYCt362umFLGuYtruulheYKhcGlB8ewcobBVUTfhbfnK22WO8TdpajyUVnmXm8leS01RWUAt1
-	 NrUotIsSyhDhNtcXY+XdSFLr6uDP3Tk2qQC2JXwcJn40gQsIJOqxAihZKUE92vymETvR1MhCRbLT
-	 4jXCFVE/qf1ECkY2HRQFcIO/mgMsukV0EdGpTNjHcNHMQgvlvE2iuo0MUWgxgQLziKJ1da8dWwgz
-	 YzqHAM4scsG1jgnYl95gBMnDlkT0q4ueToGVK4V0zFvJzFcksztzuGU4X16OC/9G8uw6iaHjw98z
-	 BNxC00Fbv3bRbIk/w//koeXFj/0U7S2pZAvml2ky+DOPndfeZdCZspC9aMBU2A9IuT3bgRigI7wz
-	 kBi8KJ
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Jiang Tianyou <jiangtianyou189@qq.com>
-Reply-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-To: krishna.chundru@oss.qualcomm.com, jingoohan1@gmail.com,
- lpieralisi@kernel.org, kwilczynski@kernel.org, bhelgaas@google.com,
- mani@kernel.org
-Cc: jiangtianyou189@gmail.com, robh@kernel.org, rathodpriyank@google.com,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] PCI: dwc: Do not treat all-ones read as enabled iATU
-Date: Fri, 18 Dec 2026 15:36:15 -0000
-X-OQ-MSGID: <179760817584.183253.3543096344907715787@qq.com>
-In-Reply-To: <84a7c06c-843b-4912-9ca7-71d1b47553c2@oss.qualcomm.com>
-References: <20261218-pci-dwc-iatu-all-ones-v3-1-25fb839144da@gmail.com>
- <84a7c06c-843b-4912-9ca7-71d1b47553c2@oss.qualcomm.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mwa/P90n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797608186; x=1829144186;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
+  b=Mwa/P90nMuNjB2ME/m74J/fs/YAQeEDAJ56Mz/IUDLDoweF1ETJj1vp7
+   B2LN2pSBaHd2dY1fvNahJFy0iQPYp+j5EZ3RIXLb2EXYJNPw6+mny9jIN
+   E/KOKFBNUt33boJ9JutSK670ooBKJmKmauwoksgyJN9W5r6umteCzhhNp
+   S/HEu9v0ELuBxnKBUOL+KJKFNJubNyDoGtza7GokdMHZEsRxqY5KSoN83
+   fcfb0kMvttfdA1dTfDc/8dYfpsiK0n9SGBsVxfBsbsWc7+I+KGw+88JFk
+   34u81IHX/OvDXbOIX2gFcQmJJRXozFqcaOrJltVGipCneROTQQgRYL6RK
+   w==;
+X-CSE-ConnectionGUID: zwQlfICjTKuhEQj2r5+qCA==
+X-CSE-MsgGUID: 6m0N0PdyR7WxgITKD24yaA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6654807"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6654807"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 07:36:08 -0800
+X-CSE-ConnectionGUID: DF6tt19fSwKgMT41v22b1w==
+X-CSE-MsgGUID: c5DVpK+LQQ6KadPJZjOAfQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="20002046"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 07:36:03 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xea00-000000004dt-1QHO;
+	Fri, 18 Dec 2026 15:36:00 +0000
+Date: Fri, 18 Dec 2026 16:35:27 +0100
+From: kernel test robot <lkp@intel.com>
+To: David Matlack <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
+Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <helgaas@kernel.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	David Matlack <dmatlack@google.com>,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
+	Josh Hilke <jrhilke@google.com>,
+	Kenneth Feng <kenneth.feng@amd.com>, Lukas Wunner <lukas@wunner.de>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: Re: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct
+ pci_saved_state
+Message-ID: <20261218163314.WGNCRBMm-lkp@intel.com>
+References: <20261215215406.985352-21-dmatlack@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -85,36 +104,44 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215215406.985352-21-dmatlack@google.com>
 
-On 12/18/2026 7:03 PM, Krishna Chaitanya Chundru wrote:
-> Still there is no explanation why you will log floods, you might see atmost
-> one or two logs only, lets for current config access you will see all F's, =
-but
-> for next transaction you will see link not up and atu setup itself will not=
- be
-> called.
->
-> dw_pcie_link_up() is indeed racy that is why we are having this patch to
-> address it, but I don't see why we will see flood of logs.
->
-> Let me know if I miss something here.
+Hi David,
 
-Hi Krishna,
+kernel test robot noticed the following build warnings:
 
-What I observed on Exynos 7420 is not just a one-off race during link
-down: after a sudden link-down/retrain, the ELBI LTSSM register returns
-to L0 so dw_pcie_link_up() continues to return true on all subsequent
-transactions, while the DWC DBI/iATU slave interface remains stuck
-returning 0xffffffff until the controller is hard-reset.
+[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
 
-In that state, every subsequent downstream config access (for example
-during driver error handling or config space reads) passes the link-up
-check and hits dw_pcie_prog_outbound_atu() repeatedly, which floods the
-kernel log without ratelimiting.
+url:    https://github.com/intel-lab-lkp/linux/commits/David-Matlack/scsi-stex-Don-t-use-pci_dev-saved_config_space-as-a-scratch-buffer/20261215-215347
+base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+patch link:    https://lore.kernel.org/r/20261215215406.985352-21-dmatlack%40google.com
+patch subject: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct pci_saved_state
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218163314.WGNCRBMm-lkp@intel.com/reproduce)
 
-On platforms where it only happens once or twice, dev_err_ratelimited()
-behaves identically to dev_err().
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218163314.WGNCRBMm-lkp@intel.com/
 
-Best regards,
-Jiang Tianyou
+All warnings (new ones prefixed by >>):
 
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Using alabaster theme
+>> Documentation/PCI/liveupdate:31: ./include/linux/kho/abi/pci.h:118: WARNING: Inline strong start-string without end-string. [docutils]
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
