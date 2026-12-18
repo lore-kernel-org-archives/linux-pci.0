@@ -1,107 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613659;
-	b=BAUkXIYquGig2XWKf32yXL5TVotQ6BNsJtwW3+1w90Rmj4eYhmADIDXUswaHQhcRupZA
-	 FfFbgvHBxsaR7M4D7YFNLix08lEyTUrRAiJIXTNDlBSCRis2mM0HUYJ1dOL+JBN4I3zi/
-	 ISUjimPZUB30ZuPd4qPdu4DR1Ec5BUF5G9K5efcvanrsoQHnHR9PrGr6iDnsPbYjSLIgE
-	 XaCj4hhk36q0wIy3kFS1j3wdf6osADvOKC+9pbdolwFFi9PDFlF8odw09evawbZnAHGbf
-	 I+9AM+GjmrCNjKLUCUunBFruCWPn+2R2sHv8okuJU2IJ/CTXP9pNxKuSwoH3sck1BBA==
+	t=1797613819;
+	b=kgnOsw2hxrQJJh8zP/uxKDBw8T0q27HFY2fPVGXM+N6/tAX4BCIocuDYuv1S4w95VX18
+	 HKtFYy5yJK50zmhfaCcnhoHffW1GktwtkIYwVA05Fm+DEoG2Tffv9w5aA3YV0S9yrDt6G
+	 aKcS0Z/0lxSthtzC/l0A1pqy1cHSAoi05+jRbzZ5DzL/Xx/it3BY35nzuVxdQB66pR0og
+	 PQDWu9UZOxiajYp6L0FHfAUnyPqys2EIeOZqqKC7KoOI+bCsDlPjq8Q4Ebj64BpgMo1+V
+	 nw+g7di1lBjCdefA1Q8bCpYy5OPlGYLuZhG+d/hy9j3CaxnI0eJK2Kz+2NUaKpe1lJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613659;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-	b=y81sJGptetgktQxfL+sJnG7wzG2qOjdoly7G4yLBQLpQFbE5jRPcMRcHxyyx9yf1UE7D
-	 rg/QeCO5DvQPl/Dx9sHm8kofpVjuIkQQi4zn61yVdvRDihToWECpvRywePqciJxp6aWOs
-	 vlvxSu72TSQP14WiZU4hULl5R3SZ87RhildhY66dNfNA5JWMcQZGrJbLZtY/7H3EOlNvG
-	 XkWbDnNeojab7Cm6WQOyGslNyPJfTrbtTgfoWmCQaABk8mqOeek1i1PAlRpY/+hBXgQZR
-	 3zXU3Zd8y9IVcMng6J5AZaGgbr5j+Jvf+3Lnq2Awaux4RBcj7g9WLnMEfip2EJl5G5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613819;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4HiDRsUM1a709fbc0ocm/Z9MdCMB+RSrVnu0RjDS1Ug=;
+	b=XHCWRvuG2zcrbYRaKqsZGtLEVKHmyfCx/AQ8cddC9etZWW9r3GFQ0cU2ZV/xLaB7x5AU
+	 WVgq44Kd9LrPDtBGXIb8dwuT5roSECh+d05AaF2K8UbIz6msjqp4zA1h8w7u7P8O8XjBk
+	 dowz4b9+nUInshb+y2uw4mlKKAyXg/FDUvSwALKaIw+we2YlWD0EneMBBCCcKlK/4xjEf
+	 fwqYBIBqCxEPUNGvqTH08rko5+PZRmjQCrItarue10/wiZz0/wzh8X+TB6aWxPsV4Amk4
+	 Rgrl64yPb1GOFWb2Iy3jxgDXkpB1x+OJdrvf+Ps1XrlmCte0rpjR0khLo3DYM2HxpbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RYkNLLj7;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1wfpVO2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF11606A332
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 17:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF11606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D01606A33D;
+	Fri, 18 Dec 2026 17:10:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RYkNLLj7
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c56c8410f28so146549766b.0
-        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 09:07:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797613657; x=1798218457; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-        b=RYkNLLj7/ewL6yu0wI0LYrUDjUBNVr6C/KHIWb7vfUa3yqlQeae20gMKiGF/aCRyQ/
-         U+yuW4LS5kmtcMnbDtMhCLq454edSlDmXQcFtK7kxxGjPWHa35lt1ojDZNJrXhkxLxmN
-         ew6J8JSp4VBCzpFWL5Q28f6XFv9/4msJjReBKThyfU3Ulktbl7HVsoXiFnAfC0N8PJcz
-         0kUHAHP/ZASePHTw3x8rJWzeK0bgqMgNIJCjrz04BQyIKKNvbu6nxb3Z9qEuSDDGnV3Y
-         VMWhOddFEMR/XJpyNGYcPKC+VBhQ02UHLtteCc+hGKIeIcMTigW0AFMishirt0j5uCyY
-         57lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613657; x=1798218457;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-        b=qUh4C03WYpUdrNn4NcPTOV4v3yoYnrhNzxyWiusd2fZaMFT05Q8L5d/z0I2AY8Cvn9
-         E8kqtfAYOCOGrJNuuD8N2ZAMAEyOpTFoSfNbQC9F1ujyPyJ8PlvLfUkGZWujJ0wez015
-         Lumx5oT8P8Vu6zyxdI3bsXsz2Eth9c1yIJ6q/KyoBsZjnwET7KhkR8qPDyq0cJ71s9eS
-         IX1Zr3Xvta7ycIGtLPAZixIgGtW/WB+IzrvJMXenf2jYKLLVbroATcriBYb5IsbVo64y
-         HzqlYu2kjoRYgPd6FF+nIsP+IwHmR3druBAsBMK4eLv1Z593tMRk3MyDaHHolRSG3eo7
-         DJgg==
-X-Forwarded-Encrypted: i=1; AL+hErGNfqZXKPbxIsPZkPiouzXIfT4AxCo19BfAosr9SiYDHYGOt2TCG78MW41/BmnRTXoFOWn8lmmWA5U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvSAlSmgfqFpEYrSFeDS06ew2mAMA2LzRqWgeljdnGtGpmGVdG
-	ukjKn0kQjHNLyUL36QRaqi1u4VXzTcE9gA5ugq3UJk6JxRptvm2wbGUIMjjvR1SAkbc=
-X-Gm-Gg: AZFdTZcPVrwed9RnfBN3uO1DEPIdaVGkudLDnVCp+JnL7V/kYAoreF9CsKn1MrmAAWa
-	LWQSrxb4Ingv4MS0ZNcgNuxBoVcZ+o1C/JKQEnQQ56xjPVmSRIyXkBXODfCxVpz574zqbN7vG4h
-	Y3G1M1FnVBYezq4+L0MxJl4rl3ZxioChBEiPStDeTIP/VQ36LtulkIrtIvGiNEXx8xE+AmIw17A
-	rAHL4O3L37ZOkk7meQniznFHq9XUOOjaDMeP9W7sgvqlHAfMp8iAPzpQeCib4BLqL+zjVmOc5GO
-	O5HX7zWuE7VPyELCU+C0mQwPpGqIXm/EXWdC+CxHuL4QzaOvWw/E8u76z+k/zuqlOKvAxtV9IWH
-	oFfY/PFagMXTWAimy9xcgkVcrc9JGPAq6eBJw+yow0g58TmknmLvnR+3uSrYS1GpSz1UfAukK/Z
-	QWD58gsB5a5GXNZf8grf2H4Bm71ws+Gg6rLLyL/8eLXeQOT+E5oML0H0bLCPHz9uEQlfnmjj3u1
-	eFM07S+F9dyTFlCw4ckqClN92uaNcxszl25YTi93zsf5Ldcf5gsHDL1AADEX0Nnay+QcKwMIqfy
-	+H9Lpfvq6CTPcY1qrvFp4MC/B6hscbs5qWdkSYS5bzL0Zl2KwOJ6+LvwaUwxP8HS5u/Daj8TLKi
-	jjlN2Ujoljcu1qQWwcD+C62ksdMbGwupRk40GIA==
-X-Received: by 2002:a17:907:b411:b0:c57:4fd0:69d4 with SMTP id a640c23a62f3a-c5991481757mr37633366b.18.1797613656661;
-        Fri, 18 Dec 2026 09:07:36 -0800 (PST)
-Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm22683388f8f.4.2026.12.18.09.07.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:07:35 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:07:33 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Han Gao <gaohan@iscas.ac.cn>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
-	Chao Wei <chao.wei@sophgo.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Richard Cochran <richardcochran@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>, 
-	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
- timer driver
-Message-ID: <ayVnvmKMc9WG-sTw@monoceros>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1wfpVO2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A17351F000DB;
+	Fri, 18 Dec 2026 17:10:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797613819;
+	bh=4HiDRsUM1a709fbc0ocm/Z9MdCMB+RSrVnu0RjDS1Ug=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=b1wfpVO2EAcF0ShNB/u/BLW7nLvY8872Zm9De5myvRwfI6MQREuYzxrcpK+kOJa0s
+	 EVHVhYB/bHPncWzinrTFvJF+qBOB7NG3fhc4TIpsDHOqD4KNDSNCpbbUt+/exnynUO
+	 p5kxQJaHtOdcTQVzDiEdioq/fvCA1MufBiK+m0hBgiO6ilV8+E1NzRX7EdE3OmbOSe
+	 9uJdvYC+go4NUZoDthB3xh7WHM9FWxnOXC3+MGqtza4NhlfFNZUcV35yxqXCKYDPLF
+	 x5hG7FzBKnKfmu7Z8qmkFb8/zu1VwKamSqMdNhKle0ptV2gD1mxXFm1HeBEXEGF5Ya
+	 4/mAQS3S874bA==
+Date: Fri, 18 Dec 2026 17:10:07 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Wei Huang <wei.huang2@amd.com>
+Cc: <dmaengine@vger.kernel.org>, <vkoul@kernel.org>, <Frank.Li@kernel.org>,
+ <shuah@kernel.org>, <nathan.lynch@amd.com>, <mario.limonciello@amd.com>,
+ <Stephen.Bates@amd.com>, <tycho@kernel.org>,
+ <suravee.suthikulpanit@amd.com>, <rientjes@google.com>,
+ <John.Kariuki@amd.com>, <weixugc@google.com>, <bhelgaas@google.com>,
+ <Shyam.Iyer@dell.com>, <linux-kernel@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-pci@vger.kernel.org>
+Subject: Re: [PATCH v1 07/44] dmaengine: sdxi: implement synchronous admin
+ operations
+Message-ID: <20261218171007.7056a631@jic23-hlaptop>
+In-Reply-To: <20261119202321.1734355-8-wei.huang2@amd.com>
+References: <20261119202321.1734355-1-wei.huang2@amd.com>
+	<20261119202321.1734355-8-wei.huang2@amd.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -111,61 +66,207 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cfu7qlys4bwye75e"
-Content-Disposition: inline
-In-Reply-To: <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+
+On Thu, 19 Nov 2026 14:22:43 -0600
+Wei Huang <wei.huang2@amd.com> wrote:
+
+> Move context start and stop submission out of existing context
+> management code into new admin management files, and build the final
+> AdminGrp helper layer on the existing submission queue and completion
+> queue. Implement AKey and RKey sync helpers as part of AdminGrp. To
+> support vendor modules that will be introduced later, a discovery
+> operations plus a generic exported descriptor path are also added.
+> 
+> Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
+> Signed-off-by: Wei Huang <wei.huang2@amd.com>
+
+Feels like the code reorg could be trivially rolled into the precursor
+set without effecting tags given (as it is just a move) then reducing what
+we have here somewhat. 
+
+If not, move in one patch, new stuff and refactors in another.
+This is complex to unwind as a reviewer.  Maybe worth pushing some
+of the rework back into that earlier series.  I appreciate however
+that you want to land that.  Assuming it missed this cycle though you
+have plenty of time to tidy up the two series.
+
+> ---
+>  drivers/dma/sdxi/Makefile  |   1 +
+>  drivers/dma/sdxi/admin.c   | 281 +++++++++++++++++++++++++++++++++++++
+>  drivers/dma/sdxi/admin.h   |  45 ++++++
+>  drivers/dma/sdxi/context.c | 136 +-----------------
+>  drivers/dma/sdxi/context.h |  13 --
+>  drivers/dma/sdxi/device.c  |  33 +++++
+>  drivers/dma/sdxi/dma.c     |  22 ++-
+>  drivers/dma/sdxi/pci.c     |  16 +++
+>  drivers/dma/sdxi/sdxi.h    |   8 ++
+>  9 files changed, 402 insertions(+), 153 deletions(-)
+>  create mode 100644 drivers/dma/sdxi/admin.c
+>  create mode 100644 drivers/dma/sdxi/admin.h
+> 
+> diff --git a/drivers/dma/sdxi/Makefile b/drivers/dma/sdxi/Makefile
+> index 3a1d36997b44..bddd1278096c 100644
+> --- a/drivers/dma/sdxi/Makefile
+> +++ b/drivers/dma/sdxi/Makefile
+> @@ -1,6 +1,7 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  obj-$(CONFIG_SDXI_CORE) += sdxi-core.o
+>  sdxi-core-y := \
+> +	admin.o       \
+>  	completion.o  \
+>  	context.o     \
+>  	descriptor.o  \
+> diff --git a/drivers/dma/sdxi/admin.c b/drivers/dma/sdxi/admin.c
+> new file mode 100644
+> index 000000000000..ed3890de8cc1
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/admin.c
+> @@ -0,0 +1,281 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * SDXI administrative command submission.
+> + *
+> + * Copyright Advanced Micro Devices, Inc.
+> + */
+> +
+> +#include <linux/export.h>
+> +#include <linux/kernel.h>
+> +#include <linux/types.h>
+> +
+> +#include "admin.h"
+> +#include "completion.h"
+> +#include "descriptor.h"
+> +#include "ring.h"
+> +
+> +#define SDXI_ADMIN_DEFAULT_TIMEOUT_MS	5000U
+> +#define SDXI_ADMIN_DRAIN_TIMEOUT_MS	1000U
+> +
+> +static int sdxi_adm_submit(struct sdxi_cxt *adm,
+> +			   const struct sdxi_desc *descs, size_t nr_descs,
+> +			   unsigned int timeout_ms, u32 *cst_flags,
+> +			   bool interruptible)
+> +{
+> +	struct sdxi_ring_resv resv;
+> +	struct sdxi_completion comp;
+> +	struct sdxi_slot slot;
+> +	bool completed = false;
+> +	int wait_ret;
+> +	size_t i;
+> +	int ret;
+> +
+> +	if (!adm || !sdxi_cxt_is_admin(adm) || !adm->ring_state)
+> +		return -ENODEV;
+> +	if (!nr_descs)
+> +		return -EINVAL;
+> +
+> +	/* Keep reservations from becoming visible before they are populated. */
+> +	mutex_lock(&adm->sdxi->admin_lock);
+
+Near perfect place to use guard(). I guess maybe some later
+patch makes that harder though as I haven't read on yet.
 
 
---cfu7qlys4bwye75e
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
- timer driver
-MIME-Version: 1.0
+> +	if (adm->sdxi->admin_dead) {
+> +		ret = -EIO;
+> +		goto out_unlock;
+> +	}
+> +	ret = sdxi_cst_pool_get_wait(adm->cst_pool, &comp);
+> +	if (ret)
+> +		goto out_unlock;
+> +	ret = sdxi_ring_reserve(adm->ring_state, nr_descs, &resv);
+> +	if (ret) {
+> +		sdxi_cst_pool_put(adm->cst_pool, comp.cst_blk);
+> +		goto out_unlock;
+> +	}
+> +
+> +	for (i = 0; i < nr_descs; i++) {
 
-Hello,
+	for (size_t i = 0;
 
-On Wed, Dec 16, 2026 at 08:45:36PM +0800, Han Gao wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/platform_device.h>
+> +		slot = sdxi_ring_resv_slot(&resv, i);
+> +		*sdxi_slot_desc(slot) = descs[i];
+> +		if (i + 1 == nr_descs)
+> +			sdxi_cxt_submit(adm, slot, &comp, SDXI_CXT_SUBMIT_KICK);
+> +		else
+> +			sdxi_cxt_submit(adm, slot, NULL, 0);
+> +	}
+> +
+> +	ret = sdxi_cst_blk_wait_timeout(comp.cst_blk, timeout_ms, interruptible);
+> +	if (ret == -ETIMEDOUT || ret == -ERESTARTSYS) {
+> +		/*
+> +		 * The descriptor can still access caller-owned DMA memory after
+> +		 * a timed or interrupted wait. Drain it before returning so the
+> +		 * caller can safely release any associated mappings.
+> +		 */
+> +		wait_ret = sdxi_cst_blk_wait_timeout(comp.cst_blk,
+> +						 SDXI_ADMIN_DRAIN_TIMEOUT_MS,
+> +						 false);
+> +		if (wait_ret == 0 || wait_ret == -EIO) {
+> +			completed = true;
+> +			if (cst_flags)
+> +				*cst_flags = sdxi_cst_blk_flags(comp.cst_blk);
+> +		}
+> +		if (wait_ret == -ETIMEDOUT) {
+> +			adm->sdxi->admin_dead = true;
+> +			dev_err(adm->sdxi->dev,
+> +				"admin command did not drain; quiescing function\n");
+> +			sdxi_dev_force_quiesce(adm->sdxi);
+> +		}
+> +	}
+> +	if (!ret || ret == -EIO) {
+> +		completed = true;
+> +		if (cst_flags)
+> +			*cst_flags = sdxi_cst_blk_flags(comp.cst_blk);
+> +	}
+> +	if (completed)
+> +		sdxi_cst_pool_put(adm->cst_pool, comp.cst_blk);
+> +	sdxi_ring_wake_up(adm->ring_state);
+> +
+> +out_unlock:
+> +	mutex_unlock(&adm->sdxi->admin_lock);
+> +	return ret;
+> +}
 
-<linux/platform_device.h> provides of_device_id.
-<linux/mod_devicetable.h> provides many more *_device_id that you don't
-need in this driver and thus introduces unneeded and unwanted build
-dependencies. Please drop <linux/mod_devicetable.h>.
 
-> [...]
-> +static struct platform_driver sg2042_timer_driver = {
-> +	.probe = sg2042_timer_probe,
-> +	.driver = {
-> +		.name = "sg2042-timer",
-> +		.of_match_table = sg2042_timer_of_match,
-> +		.suppress_bind_attrs = true,
+> +
+> +int sdxi_adm_rkey_update_sync(struct sdxi_dev *sdxi, u16 rkey_start,
+> +			      u16 rkey_end, unsigned int timeout_ms,
+> +			      u32 *cst_flags)
+> +{
+> +	struct sdxi_desc descs[2] = {};
+> +	int ret;
+> +
+> +	if (!sdxi)
+> +		return -ENODEV;
+> +
+> +	ret = sdxi_encode_rkey_upd(&descs[0], &(const struct sdxi_rkey_upd) {
+> +			.rkey_start = rkey_start,
+> +			.rkey_end = rkey_end,
+> +		});
+> +	if (ret)
+> +		return ret;
 
-Is it usual for timer drivers to have .suppress_bind_attrs = true? If
-not, a comment why this is needed would be awesome.
+This got called out by Tycho of the precursor. A load of these functions can't
+fail.  I guess that will fall out naturally when they get updated to return
+void.
 
-> +	},
-> +};
-> +builtin_platform_driver(sg2042_timer_driver);
+That will make this look more like the original code.
 
-Best regards
-Uwe
 
---cfu7qlys4bwye75e
-Content-Type: application/pgp-signature; name="signature.asc"
+> +
+> +	ret = sdxi_encode_sync(&descs[1], &(const struct sdxi_sync) {
+> +			.filter = SDXI_SYNC_FLT_RKEY,
+> +			.key_start = rkey_start,
+> +			.key_end = rkey_end,
+> +		});
+> +	if (ret)
+> +		return ret;
+> +
+> +	return sdxi_adm_submit(sdxi->admin_cxt, descs, ARRAY_SIZE(descs),
+> +			       timeout_ms, cst_flags, false);
+> +}
 
------BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslaFEACgkQj4D7WH0S
-/k7XGgf/dNfLN8YnRSmzFlm3nooyNkIa8qrieG4SmX+jpjl0Ho/Wkmc/eo9sF9BL
-rM2bsdmUgU33fT0B976RLXq5nolDf3TNuUKQ5mnuzrN/KrUWe2rR6bG7K8yATFzq
-nYfwmUCqpgnbrIrTFwbby8EaeNH2EcgWF4z1OZ4aYLCGkfds5UayVCLSdqvVV+Vs
-81l8+Ub6iqVpcAiNQYzrWp/2HBdVaxIEcyxPEv1Q7Jl9oWFAE+OCL05rTWn7j+fF
-dFY7QIvXGMJAjJCh9qO+fPftE3rs99xlTJkdLyfvlmdtuBtjX6r8aFPjLk/xsi4n
-aZgXueXN0oN6r5X7qx7ijiPk5/iEtg==
-=bQit
------END PGP SIGNATURE-----
-
---cfu7qlys4bwye75e--
