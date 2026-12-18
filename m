@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616579;
-	b=yMd4e+41mzJMnBua/rbGsz44EmGtJ6tmwYL1BJpg84essPes673YnzsYXHi3dC/NwEDn
-	 lNEw/INfbuDWIA3qcFZK2SYjITS8wiRLgBjiVd3cF7z6wKchij6jrPa+OiEWY5LG8AMmo
-	 ObtCJHl5VYuXhGdoj0c5EyxJPVmjLjKXPv7oHbHoYTtUgrSxcKi9fWPdOMWV+wm8L+Cfy
-	 mDbX/6YqAEgveT/frhmpg+MrUQI13LO+S7WypWn/ylH7zGgnRDh4Ohuff7Nxn0wQx3pTw
-	 hJPmwzC84VQZylj8uB2fnOcIR2lyynWsn75v8r6aP89KiBMpWs7wynnPRFDnnnVPlCA==
+	t=1797616578;
+	b=JE6gL5v/lSncRuWcKB00wBn7cS2QfzDcWxITdQe7mzx6X7VU4amJdrwIBDwOWz9U1vpp
+	 2plch6t7S1BSpGPUn/j9U2C7O0E8KHrSTugoELTMm48XRFhwRm28Z5yUwIdH6qu7+pZwf
+	 P6w2xJzjvoC/KAii/dVMSExwVGauiUNGt9RCUl7j30SlNCzDg6yiDo7mHK7hDDuLR0cG3
+	 TBgjP+OEtXAI/XaBf4XpfyyaXNq9IcEiHSCZc+6mrAEUc1NIjjXFEdSOONG4pIyJ0umB6
+	 v2ueG8UpIrIE5d+6kI4XhbYsXFrNqiLPhVI9Wtkk01/me0fuBLj4kp0fQ3cHDwCdoxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616578;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qyK8FHHY/tDcFVFsyLek0urxw5EbOsdiU/sHOXj9kgY=;
-	b=jLa0EBZW4l+lhhyLAIcdClPCJIpkNlBrZ2bizLmIgb3tq+CqNI154td3Fuvm4S2ZUjhs
-	 X2g4aYLKrYrvuo0ZpqI9da16YsLC8wBAOnJSnc1sG5fsSjmP6/lGbKKWnE/te7ZDOR3V4
-	 ZIFzWHCq3SmBOcrW46uNG9MDyc16DwXJdwpI5e/AslbQ2zaD3PwyVVT0tSQnyoGPVPaLx
-	 NLr7RTmITOm7Fj08z926ebkwKN0BINO4WoxgrHuIvlZDU/aaYr0WQxbyvgDRXs5icRkLA
-	 j/2HAvgxd6Zlwy2bbhslw6HGAeQVpyNBG3l2bL/hmCAfDCTwutdDE8IaWmHqJU/8TWg==
+	bh=CW+kpdxq35/iEjZnk8NAjoHa1qOJZQq4BS0ogpNc0jo=;
+	b=20INFz0vc3vEyCb5w3NHulm0TBcz5cBOhP8oVD5vLwHrwylvMNHyjo+SaYUt7PjYGG6o
+	 tCsnGQA0cvIJu7KdqZwuBWgx2moXtS5NckUv+1D+FbFcOqlTySfhqo2iHXyoqkT9E6IX3
+	 uZ996eTvmSTsLaMBTIttivtQgvaACU5jy4XqVGdlDRJKYCiw57Yyyx1wzeb2GBIL7d6Wd
+	 XSygfQx5wiHMaAiKvxkrh00dXQPJB2fg//hpi1CGKMliPWiDY6i9wavge6s66RoRQ0s76
+	 Re97uSAV2e1iJmF3QS4BGG2GF5a5ZvFWspSz38Czq2oby91s2+oVyKZgdbhGwW4muCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fnL1zv10;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="egya/hID";
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D1E606A32E
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 17:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D1E606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A9FD606A32D
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 17:56:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A9FD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fnL1zv10
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b60de2726bso2790711a91.3
-        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 09:56:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=egya/hID
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f23cefc9deso286072b3a.0
+        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 09:56:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797616579; x=1798221379; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797616577; x=1798221377; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=qyK8FHHY/tDcFVFsyLek0urxw5EbOsdiU/sHOXj9kgY=;
-        b=fnL1zv10duwYNtYHRBzSdCeV1WVATCuD0m66NgOAk2qiZRpeTM1nn7J81DazF8GVgF
-         jlwm7DE0Tx9+NPkupV5uE4DbxE2AC86aTwk0Z5pKKrHPClU+/FF1BPQnOaqONq33tE+O
-         wc2bMXa3FvSkIb1i6di8NNKfLXYef0mNMLsLd8K4aB1HOkMhKqY8pdFCEb4sT08/jWQw
-         vawLC9s9sdwigWDiIs9V0/7pARydQHD7UlS3eS6JSVCDvqOcutDKntyUtCQJVMfR74/K
-         u8mcIZNvc5cYlyJk1w258X0gcVbv77+Uh5dS67/HCO4ntvG9x7iEh1oR4G7YMYNjV+ea
-         HSGg==
+        bh=CW+kpdxq35/iEjZnk8NAjoHa1qOJZQq4BS0ogpNc0jo=;
+        b=egya/hIDo8Oz6urf6li3KL0Gh1z21HOcG/kM64MQIk5m3/dtQASKQzYRhvMmHKxY7R
+         DqYjPJsmQC2Q9yJYBg7Ns0KB/NOO/bDRILrDhzYvLB4FpARPDWxtHQdUzCsCgtHsgQu0
+         6A47GtvfrB+Un1p469JiwYICfRJRcoJyJwzpF+ocmSfEjB9przR5Wv5HpAmNILxUS30E
+         +gQi25pTxOUBIfJMYetGsu6LViMGCfvd1tVIrLHggoK2OWbxUb35v9vSwfMcqyniJAKs
+         hEX/w4NHHGf71vWSw6fhCc7M+VXJ1xNeNxMUXYC29G2fOStdiYdoRgJPmzik2DQe7w0H
+         /t3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616579; x=1798221379;
+        d=1e100.net; s=20260707; t=1797616577; x=1798221377;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qyK8FHHY/tDcFVFsyLek0urxw5EbOsdiU/sHOXj9kgY=;
-        b=do8bYpK8kwHCaf7AMUcxwc4Nstbxx9vi9qGZnVE55fWK+I2p2FY6X+UDwRHK8nGeL1
-         byh9Qckv0v1YqhicPWKxCTwU6UlDqP+S01jrRpwv3TRsCWpEwk2/RNBbx3e8AIVk++lR
-         9fFI4Cp8qoRnz6k6RVtBQzcSer+HoTQIMv9y0X44lb40ldHdexkVC5/ZTB4XBDSXaBtE
-         Sl77nUe3aiEQEwS08NWRmOHX8vBmJL9f4elwOSPoQdus+F+R8JKG8byDyvdbKjs2bRDs
-         04ovz2mfOpUYx0FlRhDwichcJUgAeUDWF02EezhgRGB0qz4oIf9mH8nBDH6GTK4J0RKb
-         BhRQ==
-X-Forwarded-Encrypted: i=1; AL+hErHmsy7qx92DirtKNj39+pJOW6EuSGUtOa0skY/NKeVmBYEvo2vEfnvq7bD19ERvv3bYZdK3eFF0gx8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+HU9iMvalqTiuCm5YRZU5y+2O7bgnEsHskevoyViNPtkN8vnF
-	T0smyhlLbFkLRphhMBA20yG0tdkw5bZhVXA8Kg1YfsvA06bcQ5w4pq1omCYzgnCqRncyV7hkz1l
-	f0+r7CdOMXKiieRfhc6k7wzRsbTEWbKW7YA==
-X-Received: from pjbgc6.prod.google.com ([2002:a17:90b:3106:b0:3b9:3d5c:857e])
+        bh=CW+kpdxq35/iEjZnk8NAjoHa1qOJZQq4BS0ogpNc0jo=;
+        b=ZFOnZtME+5itje06ceVt4wzX7iJwse7RTIT6NZ8jbsnCYRP29IdQujm1RVG8Fp/6l2
+         zkyIM99twCUSAnSQKM0GTkwuTiXkS90kiws/N50V9h8Cx8mcAxXWYWPtpELsY63Wr/Ut
+         o/Ouraf3pda3TknEDKi+tytvaA1YFwJD0zmVnkpEwMZSIEZWasG0LqEU9vGDMeJbzgZN
+         IDrLDGWTxalsHpP//idwQLzN8kMm7CnOl+KUmOEQFLmmkTy9cmZH8HPJAc1cr72kXwkD
+         B1LcI8noJDJCHSMh7quG/GggtVhyTuamvR6P1fQXTD03mTt9FKqLSKKjq86aFgfGM5CJ
+         N3DA==
+X-Forwarded-Encrypted: i=1; AL+hErFv8sH7yO2HVbJpck0+1PpTzuw/B1JEM7dVLGI7XPsxQFkYI+kpDwnD1Dit214mbtJ6mWJIypbmXAA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDKw/fP6Xvc9hQu/q6jOVlu91jHpktD9xHSGNG8qJJDsbudtPC
+	IymzVb7/ijfy7FeqIYisscbs6zKWzimr17PiFxEGpuaNwBVMCE530CRp5fiMB74YSBZWs8gbRRH
+	G4kcDRemOi+Z9EIiFMp5SE/u33pyHAbCqRA==
+X-Received: from pfnu22.prod.google.com ([2002:aa7:8496:0:b0:8e0:9cce:d05d])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2e49:b0:3b0:9e2c:9b57 with SMTP id 98e67ed59e1d1-3b96fe685c8mr5499972a91.4.1797616578522;
- Fri, 18 Dec 2026 09:56:18 -0800 (PST)
-Date: Fri, 18 Dec 2026 17:56:17 +0000
-In-Reply-To: <20261218161031.32648-1-18255117159@163.com>
+ 2002:a05:6a00:a29:b0:8e1:9416:8b2e with SMTP id d2e1a72fcca58-8f2406fa63bmr479663b3a.5.1797616577376;
+ Fri, 18 Dec 2026 09:56:17 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:56:16 +0000
+In-Reply-To: <20261217195004.1541-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -80,25 +80,28 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261218161031.32648-1-18255117159@163.com>
+References: <20261217195004.1541-1-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218175617.1885927-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2] PCI: of_property: Remove dead IORESOURCE_MEM_64 check
+Message-ID: <20261218175616.1885810-1-rathodpriyank@google.com>
+Subject: Re: [PATCH 1/1] PCI: Fix too low head alignment due to remainder leftover
 From: Priyank Rathod <rathodpriyank@google.com>
-To: Hans Zhang <18255117159@163.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+To: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hey Hans,
+Hey Ilpo,
 
-On Sat, 19 Dec 2026 00:10:31 +0800, Hans Zhang wrote:
-> resource_type() returns res->flags & IORESOURCE_TYPE_BITS (0x1f00),
-> which cannot contain IORESOURCE_MEM_64 (0x00100000), so
-> resource_type(res) & IORESOURCE_MEM_64 is always false.
+On Thu, 17 Dec 2026 21:50:03 +0200, Ilpo J=C3=A4rvinen wrote:
+> The remainder cannot be used to fill gaps smaller than its own
+> alignment. Therefore, zero the leftover when head_align has reached the
+> alignment of the current order.
 
-Looks good to me =E2=80=94 clean dead-code removal with no behavior change
-since resource_type() masks to IORESOURCE_TYPE_BITS.
+Looks good to me. Zeroing remainder once head_align reaches align1 stops
+leftover >=3D align1 resources from incorrectly pulling head_align down to
+1M in later iterations, while keeping valid leftovers when head_align >
+align1.
 
 Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
