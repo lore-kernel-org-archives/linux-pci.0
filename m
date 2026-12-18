@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563930;
-	b=wiSp2el74RYESwbfQN7nW9HBlfm9p34zi3fhe7fHyEIfuQjFh8N1QoFqlQzXPwg0SVDD
-	 kw5HykVzXzB3jKwg8jWlF326DOa9JPDh4pwhsDppSw+O6aPeLTI0mjXO241fSWfALxHNs
-	 BKuZxIVAYwaHjiIi2B5M77LHlKvJCtafVHaQYqbJWuqZ/iZCoOQe8jR5Upvxsix7LDdM2
-	 SeMj9mAxlBnwUl5w0Q+9bjXHoBPCSBtlVB8NMiijJ/Kuv+zIhrCLxiMoYk11kx9E2xU3W
-	 7ASZtwdnCg1hSb5p+rf4G+C5TVr6k5vigGByptyvZ7VsZBoAsTLfjRSBR41lMb/gQsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563930;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797564111;
+	b=tq2vPGmhKaxbAR3NnC+xXKMvgA9Fjd34MSNq3z9wJwdR7K5FbdVI7tZuDpM+hifYI2tH
+	 UYDgelmRE86hr/wNlIyLEVs+OaTQI0vyIDa698aYj2nFyYZQtHUQyPuR1gVcjYcQ1DXd5
+	 C5ysiay6LpRbBibmNal39vWzIQUgOpamJp7nEyUdDlpLLH+5H149oH/Kuaae42i8MQ5DZ
+	 5VYVJokw5D55C2vGru7a/A1isyQ7II0IzAkk57IFWuO8sVcFUctkZ7fkHs5TQPQmDQ6og
+	 WkunjXNApqCPq1lfSzP6gtGIZX8M7sLXf6QIQovMsyT1RYoP2ZmWOlhCLXkJh25Ff9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sFnjvOphHpoeK2u8s3VapMOpA0LR1Lz8H8jbTkUMU8E=;
-	b=vd+zP7uyAeG/HdxWBe723/NFG4BTyu6jCiBa+jaV51wyMCybBfCrQiB2BW8nq7z+S2d4
-	 FnHOxKcDEuxtKUEDjQz6pSLzP5JZWHuY4ssdgUAbJqFoVO0JGXKmaluYgtD/4Rtiz2TRa
-	 pdr6oIgbc1bv98e4DUfaiK+6+E9OUzNpo6AvvniIAa1xh30R/G3OmidJXr3KTxeJlMuPw
-	 YlXkRMn5ELq+Si8ZtdppaRvz3n+bwBmYdgnoS0HSSQYdfcKOtDbRnFR/yjrkba1TKu26C
-	 m7yV/2VtihGZnOdARDKmo/Z+wLc56ZckSBwuSVSgz8dlkjwu6iBSjzsKy3e3o8/1RNQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
+	b=iqgeqbvmYKBy+9NeFKX/oW9nMGbfdQOuul3+703FNLsUb1Dk8xmmJmW564HBeT5WIXQt
+	 mBWqr5mX2mtKriWWHlDlcIzXbMdgl4WTvd/34hlUQTBzetMzBRj2U0fKeJKKLXuWnRcEc
+	 9db0wkTk7AmLFPXM0RsarPzEn6Md/D6xYxOFECfQ4pZSYXHuohZ/xUH4VeX1zgYgnN2uh
+	 WEQxrLtLihH0GOMHnuZsp8IQrYsF2bg0G5URHeYiXQ9T02eL0Ufk3O4XMunUdAAqT632c
+	 WzgeReEWqBW7ydyTBmfv5TgXeiQF40fs5LanZ12c6CaHqdrigVbuyFayGHZCEp62vWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjI1l8O;
-	arc=none smtp.remote-ip=74.125.82.179
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NDNgda5R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
 Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BE5606A31D
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 03:18:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27BE5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29189606A339
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 03:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29189606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhjI1l8O
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a43c0b706so2231063eec.0
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 19:18:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NDNgda5R
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a18d15c4cso2308766eec.1
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 19:21:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797564110; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TCavjnipgHGl6jD/I/L51mwkQSSnzgEu0fPugLfAZOmfcjxspBol63E9ktH0t8BcUp
+         hSOR0mVj3wHcUIn7CcQfDYCuLCLp4rCNsQ6F8oCcHXFaqa/WaSYW9ph2/rG5Ghi5pjdx
+         hIoT9FpMn4VAgsO8/6mt0oNiG4WYZOH+NN+kGHhaTMkM4vbfKUQEMGFSIiXt7UAb7JZH
+         tI/6ZhNBc1Xplk4IeVfr50ij0WFLCoF3qfNMVt5g8jqzGyg4j1tjOAorVVimZGNkq+W0
+         L1QPRc2WV6xNx2gm4FOAoneiQoFH+DONntSuWyKjmAMM99IG3rXdnW/H3IKfmP5LNXFW
+         PwhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
+        fh=9vCIjW82xVyAFQYW3OYv/bTppum5IaGh3B4aGy3LA+A=;
+        b=F8EsbdE1QDgEdshfzUEKgenC0frb7qM8baIDc2VtDKd78VGxLDhWRShIZJh0icAD40
+         SNZdNtQDtYhPfVvUHub0y4gNLaad2ulki/uoU9Plg420tZyf0ArkRU+1PSFp00AD1Gb8
+         Ky+KbRIAeR/2mYMGh50beDUI2SyheoLeEeUVGLigu7roM74A9EPRYGDlatzmdSJsGoqB
+         UHL8xWY/vlqy/zZ/H5op3LIN4m8eO6OLKAtSblc2RVxArsqeEcOsWlWeabTzqv/UCtsQ
+         fu74UTRk9qZVZ6v771m6P+g+pBRW+IpZa0HjHpXnzlgY6wdvtPrIt6DHqHgpnx7BP68B
+         lDPA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797563929; x=1798168729; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sFnjvOphHpoeK2u8s3VapMOpA0LR1Lz8H8jbTkUMU8E=;
-        b=NhjI1l8OH/nqoQVwPeULiCoBUPfFgMteMqLYotBn/xNzZq//qkWZMII4MxW0/GeNJg
-         ZtWZTZbh70+MPVgZtApb8lpJF87WPiuuBkE7AoEHZiadQZvDW6PDnGaD62IXkU6tv5rJ
-         6hx4O21ac1oSe1WJLiOW9wPORddEoeGDSZFNoioHvLYY4WQy2LQsejKDLoNTw/akItWa
-         ArYz2tYoDv9BUzTtWEinlUGWZX/mpvYVnFABeXKGFpApcMkP6jQ7bxbDF6UFI53lXVZd
-         MJgkwbq/uwQ5mtJ+IH/DdbiRx+hDz+X/VxfEWRP/T7iHKxMtsadX71rqgH8o/ctpUepL
-         hJeQ==
+        d=gmail.com; s=20260707; t=1797564110; x=1798168910; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
+        b=NDNgda5RIfH9/IzWFXNjpYK+w+mRgePifaJoHysEzMxjsWPTgDgAPobVl5Uo+X6OZg
+         1gh6hTmPrU++YXC1D5nrGU4p3jW+OzuOUooJz080VnVlNDbo68GHjsk6yPtb/H8tshCY
+         7LBynqxfRQ/Vh9dUUHMhcGTyVKxQFgxh84CQeHdosoevkhfi3ZSVj5NH9i1CfBuxQTMj
+         LChdW4Q2+AzeY1LQ5ctrMFM5ShIIENalqrcaG30oM4lpJj7f6p0r/fhgHqn20ONMM6E6
+         NzOQpot7FvnkxD44Apfj5t79Tk3O/y2CnFG1qKIt/LNHloWk97CKlbO6PtGPoLTd0DX+
+         1ppw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797563929; x=1798168729;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sFnjvOphHpoeK2u8s3VapMOpA0LR1Lz8H8jbTkUMU8E=;
-        b=uTb+1H7oE3wQTa16AmcM0Lw50gBJb74syD43tQUhIRSRyi0iR1MrjcsS/pI5Gy3ndc
-         1Rq2VofGhidr/sVPyeH2Xj6SaOhMV2IWy9JZICjrX+JjnHFYYiU8lIsB4OYvOFBb0MJe
-         Kh96aKh933CcKG/1+VT2uJjUqDOnrbVzZP2xDuPIzFqhvnM//kksO1KLPm2lDFbmk4+3
-         P93dVtelTwSTliiP/hWzbGNh+nea3XTHxZRkoBG54H2/SenUugcXejQngfwIH3DnIE0o
-         NNaesIMFeZSp+vtjpWt5O2/eI+766L3GkeCrhpLUrzDneqXyh7RGs06/mau4VLRORRIN
-         TcJw==
-X-Forwarded-Encrypted: i=1; AL+hErHJy1gbVl5rPjSSLrPO5gijU5pOIH4CK0uLfxBSeBijXRtrkraPUPZzGibDIhzvnFK/4WXWUb4rdXQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXNJYq3wb94+UdsoQsH7BVYBNEKGXTwo4oMwAclPnmGwzVbeic
-	ny8SHwDGXBslV0X1cHVXn7MTJYOu/mcNWRNv281lPGCwIa7P/CBFndOptHnvug==
-X-Gm-Gg: AZFdTZcbUytmuLf+CeSiaSE+M3NOmAw/VHGLkoDklRWfoyAfNP8xhbNwIjxC5NHXFGt
-	TnSN1MfqFzBTepr20AMJbCjQ5lgsmCTiPuVKj5RvSgQU4OufEUuHZhLcSWQxcbMSOeaJ0De/hZw
-	QQu5vD/DCqlYfefAncARsBbdldrFI/GGTqXrGcdXgxtkeg2IRMmk0sa3fEScYi5MGchvV/caSDm
-	IhGR9d41ttcsjzes0C8XXTyjR81HpYuTrEpQQmYVv3PSPZItWaXrpTh5FXXaDqyMv02W6bMaQ1b
-	9CHYQnv6H2FHP7AEtkMiZhBg4tUEjishNirfh4+65Mof4qlPtf00GB7kAIyWfLYFAWInDwksBZH
-	x9SVA0q5e5y4Dk88Zmr9SdE6gmNrdPj74xcXwq2ZOvxiPlNucKknITX7whylPZU+w6i974Qbus+
-	H2GuFnEYc1nSOz0ykgWa6Poz22efysvvCb13fp3tA3WuAbjBT4KH6ierL1dmtwl1eELmBl6MLx3
-	DvNXcvTm7umuPfWO/0nXCh3as5wvfIUSxezPfZDi7uFPJtw+LlktmBKBqnLf+LqurO9eGWhTHBc
-	ptnQ01LpHSh0g+ghU7OdrzFElgTaAOigzcXX2lkPByI3I4Oe0lFrwio=
-X-Received: by 2002:a05:7300:cb85:b0:384:3123:a0cb with SMTP id 5a478bee46e88-38a7263ac51mr5260997eec.27.1797563929192;
-        Thu, 17 Dec 2026 19:18:49 -0800 (PST)
-Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a58a6dfcesm18099640eec.18.2026.12.17.19.18.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:18:48 -0800 (PST)
-From: Yanghan Ye <yyh94306@gmail.com>
-To: Ryder Lee <ryder.lee@mediatek.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Rob Herring <robh@kernel.org>,
-	linux-pci@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	Hans Zhang <18255117159@163.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yanghan Ye <yyh94306@gmail.com>
-Subject: [PATCH 2/2] PCI: mediatek-gen3: Clarify DT max-link-speed handling
-Date: Thu, 17 Dec 2026 19:18:34 -0800
-Message-ID: <20261218031834.2719139-3-yyh94306@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218031834.2719139-1-yyh94306@gmail.com>
-References: <20261218031834.2719139-1-yyh94306@gmail.com>
+        d=1e100.net; s=20260707; t=1797564110; x=1798168910;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
+        b=AOtJjzvLmtZexSeNR5jL7y0N4yOyT81zDozTS57kmB8ek0sy0baDCEPcihRAoBpH+k
+         65EFn3Wo9gJ0dHycJb8aj2xFrHuVrW42zw4cCEwU/eUwIfQnv0h+7ElqwQSRUc4GS/R7
+         7qMwHbLtyE8ZC/CGdagE8vz+/2mX9sISy5yJXhrEa91MR+EILzTSBcBZHW5+0d4n2G4S
+         ehJEppYZ6gvdcYR3kCz9QDa6TEjBtd7IMSMWsFDBjGGDLwmi/vJu7CxbGE9Bh1poteBk
+         1BHT9uYhVzIsZi4wh+wlz0cqtwvr043nvVtXYoqfaD4l8j3j0tWF82rUJFIMyyZ9CIr6
+         1y6Q==
+X-Forwarded-Encrypted: i=1; AL+hErEmJ/PdeKgysK4/iEVz1AACG497FWSToRc5uTF+40oXN7tCvif6hHkXloKAOAvlOk+UaQcNr6uJ4qs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2jcE5+OJEGPyOUf9JiHx9N1X8A5Cb/4S+PTpFFSBDGXMKCjWk
+	MJmULSJ41LjBe77BmTsTjUGf1iv2gCnIBvw6gmtEU6CFZAi/k9/fDo6riFLngqgcTDSb8lJF/aQ
+	urSsU2YsY5zoCkAjJCQ5y8XKVJMGAXtw=
+X-Gm-Gg: AZFdTZc2Vuq1Nsty5FtEgA7uRhkbmtKLEm4IgRZCazjb8cXD98lvx+kW6BLbTjoVcLQ
+	kFuJkFr9TDIPSz8da5n29pURbDuzfrHTaFYp0u23IbihO/AYVmRW3yULKsxHI46PHs3zJmVS/mR
+	9DNplofZUXPpAaObdwbDPppz2okLaMFzAJU3N79qFNGqLnGHVCnW0x5j6+25jKPgi0Jfmwc9vsJ
+	+HL+3lDhKhs6X6POyobMfGbl02wSbAk6uj2IvhAOlgdSwtTtcZZ6r21zxkhnnD3/Kc44SZDNHIG
+	cIS8kNQk4yB6SBilp8rNNvvr4WSn/tSQhD2BrQzkkm+P/LpLPiyofkfoE5yXHMlAs2QkbVQ7kjx
+	5I+VEUFdUOYxtSM0eUflmqRKucaOrEtq3/YipCaBNqIgGEBFn7+EUW4zqtGgKO+KhwdPu//Y+OM
+	pZ
+X-Received: by 2002:a05:7301:e22:b0:387:43db:4d6 with SMTP id
+ 5a478bee46e88-38a84d4023bmr994843eec.5.1797564110060; Thu, 17 Dec 2026
+ 19:21:50 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,70 +105,47 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261208153708.130491-1-tiala@microsoft.com> <179748894334.62896.6855413115132089696.b4-reply@b4>
+In-Reply-To: <179748894334.62896.6855413115132089696.b4-reply@b4>
+From: Tianyu Lan <ltykernel@gmail.com>
+Date: Fri, 18 Dec 2026 11:21:34 +0800
+X-Gm-Features: Aa3M54rFGRTx0C7Pmq9cBAaeqEP5G5XKZRSp1NdN7WwTwIGER78E3ufFklIwEgM
+Message-ID: <CAMvTesC2mWkyf9oJCrgF8ogvDi85HVt-P0xxc095TqO1NTSgKQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 1/1] PCI: hv: Keep MSIX table decrypted in the CoCo VM
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: bhelgaas@google.com, haiyangz@microsoft.com, wei.liu@kernel.org, 
+	decui@microsoft.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
+	mani@kernel.org, robh@kernel.org, Tianyu Lan <tiala@microsoft.com>, 
+	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pci@vger.kernel.org, mhklinux@outlook.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In mtk_pcie_setup(), the return value of of_pci_get_max_link_speed()
-was stored in `err` and passed directly to pcie_get_link_speed(), which
-relied implicitly on negative error codes wrapping to large unsigned
-values >= ARRAY_SIZE(pcie_link_speed).
+On Thu, Dec 17, 2026 at 2:29=E2=80=AFPM Manivannan Sadhasivam
+<manivannan.sadhasivam@oss.qualcomm.com> wrote:
+>
+> On 2026-12-08 23:37 +0800, Tianyu Lan wrote:
+> > MSIX table should be decrypted in the CoCo and hypervisor
+> > may get guest interrupt information to emulate
+> > interrupt deliver.
+> >
+> > MSIX table locates in the PCI Bar and these MMIOs are mapped
+> > as decrypted now in the CoCo VM. PCI device with T-Disp support
+> > in CoCo VM may support decrypted MMIO and so the MSIX also may
+> > be mapped as decrypted in the MSI core code.
+> >
+> > To keep MSIX table to be mapped as decrypted in T-Disp case, remap
+> > the table in PCI Hyper-V driver and T-Disp capability check will be
+> > added in the future.
+>
+> No sob? Please read Documentation/process/submitting-patches.rst
+>
+> - Mani
 
-Use a descriptive `dt_speed` variable, check `dt_speed > 0` explicitly
-before calling pcie_get_link_speed(), tighten `max_speed >= 0` to
-`max_speed > 0`, add the missing trailing newline to the dev_info()
-message (reworded so equal DT and controller speeds do not log
-"overriding"), and document that pcie->max_link_speed holds the DT
-speed limit (or 0 for hardware defaults).
+Hi Manivannan:
+     Thanks for your review. Will add in the next version.
 
-Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
----
- drivers/pci/controller/pcie-mediatek-gen3.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
-index 82199be284..2ac2a45a23 100644
---- a/drivers/pci/controller/pcie-mediatek-gen3.c
-+++ b/drivers/pci/controller/pcie-mediatek-gen3.c
-@@ -197,7 +197,7 @@ struct mtk_msi_set {
-  * @phy: PHY controller block
-  * @clks: PCIe clocks
-  * @num_clks: PCIe clocks count for this port
-- * @max_link_speed: Maximum link speed (PCIe Gen) for this port
-+ * @max_link_speed: DT link speed limit (PCIe Gen), or 0 for hardware defaults
-  * @num_lanes: Number of PCIe lanes for this port
-  * @irq: PCIe controller interrupt number
-  * @saved_irq_state: IRQ enable state saved at suspend time
-@@ -1185,7 +1185,7 @@ static void mtk_pcie_power_down(struct mtk_gen3_pcie *pcie)
- 
- static int mtk_pcie_setup(struct mtk_gen3_pcie *pcie)
- {
--	int err, max_speed;
-+	int dt_speed, max_speed, err;
- 
- 	err = mtk_pcie_parse_port(pcie);
- 	if (err)
-@@ -1203,16 +1203,17 @@ static int mtk_pcie_setup(struct mtk_gen3_pcie *pcie)
- 	if (err)
- 		return err;
- 
--	err = of_pci_get_max_link_speed(pcie->dev->of_node);
--	if (pcie_get_link_speed(err) != PCI_SPEED_UNKNOWN) {
-+	dt_speed = of_pci_get_max_link_speed(pcie->dev->of_node);
-+	if (dt_speed > 0 &&
-+	    pcie_get_link_speed(dt_speed) != PCI_SPEED_UNKNOWN) {
- 		/* Get the maximum speed supported by the controller */
- 		max_speed = mtk_pcie_get_controller_max_link_speed(pcie);
- 
- 		/* Set max_link_speed only if the controller supports it */
--		if (max_speed >= 0 && err <= max_speed) {
--			pcie->max_link_speed = err;
-+		if (max_speed > 0 && dt_speed <= max_speed) {
-+			pcie->max_link_speed = dt_speed;
- 			dev_info(pcie->dev,
--				 "maximum controller link speed Gen%d, overriding to Gen%u",
-+				 "controller supports Gen%d, setting link speed limit to Gen%u\n",
- 				 max_speed, pcie->max_link_speed);
- 		}
- 	}
--- 
-2.43.0
-
+--=20
+Thanks
+Tianyu Lan
