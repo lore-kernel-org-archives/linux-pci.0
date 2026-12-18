@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626959;
-	b=4lHwrmSNSg3Sq7aqrG15Wz9xRoIud2JvTbFxuNZZgwyycPXqpRTR43hQCjy1eBa6yZTv
-	 229XMyMiXOs/aeg468jgAoS9K6n9HVUITM9fv/Cq1UBSA2zZDguvOQBx63Nww4UTweoUC
-	 Cdl85iSjzsUGHt5dOx9kvrFS7YTYosSLCIj3wIkXSJZ8trlmbscR5HRbojbt9TDIFq6iw
-	 nQ5NoD3z9RjD7JWXrvoTWZiaLkdGfDJurXUjtese/AxBHvslv6bCB+dzsqcLwkoLZ4ayg
-	 JcoQlVFwIJYAB59jSIqCKTyGg5HGfemGaXHQGXvmrTbIGQtoT+SRdpCgNIwLHWJMuOQ==
+	t=1797626960;
+	b=cqAu0wtTZjh7LkqpxYinxLT7UN+A7p8NRb6/6rVX2HDb2mr6vPYlN+zLMj/ytJKniG8+
+	 4Tm/Dry24llK5AjJFc5PKqATsNNHM+DHDGjjwQNMXtKJdRKO98Bf3WKbsKIPb2w2fDUG3
+	 E5Mj+6GYON4wHFazsQW0GAFe3IWrP6X7rfKzDMcUv8nOZu4TY1ZuUxMpdgLGxK6M0U7Qh
+	 /DtiIIXQBCJgwaiVhtPDUtXPV1lxFYQzCC1lHh/5CqUyJ6uI9c/JCIxIXxdx7+Jy+czRJ
+	 JRKrz4AI2mE7aPSQNvlWIvX8wY4YEKTS7zuF5Uc7Uhv/nfw9/bFRmBwqbzsowOI5TkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626960;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=9P4nADDYfcAlApSC/pVbSrLkq7iZnV1jkRD3lyOJaPc=;
-	b=kjpFxYCACtRZer54pCzRGiS29+HYbq9IS8XX8dZksgoBANSvO+ZQqRSmLrMsuO2x4Yiv
-	 LfTX0XRTlpj217+OA3OESNAJqo0PxHS+cuEJSeVUf/vYNH7nvoEIl6g2GmF+vGSGc6ajC
-	 nHmdE+gQNyCzskI5oELn2xuLmzwgu89+USedAvNQsxihLQDkbQz/H08zTKBj51QPUsozS
-	 xgqQlD1I/jLf0np2Hs5TCWeH45CThMrqdli4vK9BCUvY0E5UEmaOVNKYkY/fvKn7+ft/O
-	 WvstH6ndZjoVhbZhEy92A8YI/oOrtiZr8BGJ4KNUR+QbQYJenUZ4R0EPr1b0NquiEhw==
+	bh=BMnscNRGcZuKm/kHfZsPmESmOiHiEZA9PUP+DOVls0c=;
+	b=QkSWPmcMCQD5YvuUVfQCgoCq7agqu8R/yv8uTDPa7DY7qo/b6pflUhUbe8QcvV2wOhlh
+	 oMMOlonAKVPx/LVG1rTh4PJeND1QUVnLU9BPHj919cKlHTe6NmpOaOfE3cvg3bmgtUSYH
+	 zgJruhe/TeGhjLkdQYfTK8E36K2cIGaCWKSkZShYXVtXqCTSrqANwklZoomrbH7Q2ptdP
+	 SsgsylxwyPnjwgSSjfprLhLs5jmgZawX73JqZTfJ0joDw+Dd7iluRSFFuGVUMT5/KR4A8
+	 KJ/hbFWJDhByhaloOSgtsH4i44TMzqwtiFtcdmGZDyLBPUhf+KjbwttkrQLEv8E2Svw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WPMyRjIS;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c1l3+W17;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95ED606A332
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 20:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B95ED606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D36606A339
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 20:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D36606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WPMyRjIS
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17334f36fso21349275ad.3
-        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 12:49:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c1l3+W17
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b95f6de924so2506896a91.0
+        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 12:49:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797626958; x=1798231758; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797626959; x=1798231759; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9P4nADDYfcAlApSC/pVbSrLkq7iZnV1jkRD3lyOJaPc=;
-        b=WPMyRjIScOrgTdcRpIRAeQDMHKQPxeuD4xsWGxuZg9l/29wqYooJcbhkBQMF9KM1sP
-         w4W0xqzybZz8ZTZEuaZZdn3fZ15+9dJGl7dBlKiMKff1JX4wBvi8TVc1hMAZkqyevULV
-         N2Sws3/r0xAYwx8v0w6w7rcVZqRa9TlIF00qc9A6DG68BMerIhAXeqvX7LkvIHsNFGSK
-         I9XJijup+E+IMdR/qx1uBezfhDKXUHC1KJPmpxJeIa+qeNsLoNzeWWMf3uSogfoCTjdT
-         HcsCtVzzSwHyklU+mYNxMUNttcHOEVXczkNv4hFR6rFxQiuUtH0hLJ523mjLGcf7YqZp
-         GmrQ==
+        bh=BMnscNRGcZuKm/kHfZsPmESmOiHiEZA9PUP+DOVls0c=;
+        b=c1l3+W171nVcxssyhgqDc9gDZVBxFCzciUR3Hl9xVRrjeT5AG4Nt57c9omWpjW7/6H
+         Bl+MrYvryUIKzXRTz7xcNGnxJpF9pMnVO6hAyJF9jUDQmWwZuPvVFiFejKh2m9w1q38G
+         QLUkjaWMT3CVjje82NB+sVXu9fEQOgvYyo3UUv2uhDdFO7OokOz9Gj5lgx13MC10NiMb
+         8bAoYkE2DtUazrgCKs6N53BG03C4D4N6CBwolxAcL5tQZqkPi30AVVmEHgEbkmbdnRad
+         ifco6iq1TFrQTFY99rqtx652fE0YrgqkPP37rEPYTKRRB9gkCAbpuWcVyndv6ttepJEq
+         anVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797626958; x=1798231758;
+        d=1e100.net; s=20260707; t=1797626959; x=1798231759;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9P4nADDYfcAlApSC/pVbSrLkq7iZnV1jkRD3lyOJaPc=;
-        b=f5iMsJWPJNwybvU9la0bBYPEgZ6MNxN4PiglzinlzhrLR4u+YhGvFmZgzhrXAEm6k2
-         NZdKppA82FFkXtJM64iUbJYCtvFcMo/qmyW6jTf6H/GwsfI3INn8dSMc+Ffb281FK0GO
-         ObtenEnXDrcjxjVywVWWXbhXLuKn5Od9PkS9w6kSRm4mqwKQDEpiOFj/hSPjIb/aQOQJ
-         tuF2kTa08PLM3YpU+5jUPX5y20YbcXLW/GvPftiXsm2wNK4SbndPrRu35eMsMbGdmmLJ
-         W/uJn/mgBkb27qYygm/gxz5ZKuRnnadzs2BxoRyCd/iKTjs5jWtUqkNw8gH0+EPHXC9k
-         vpPw==
-X-Gm-Message-State: AB4q+uF7SZY7aLV0UYCW9t3HnyhO9GsGqrB6wWd2cPD/n0e0h4CzmGW2
-	j/aNSET+v8iOx82VcV5i9X3Bt/l2eRzR/w9LxWDmKMdi5Ij5Y+v+ouuMMuaD4X0RxUsXvzgbLhU
-	+40TqAw6PVR9/Ph0pxZgTp3pi7akx/pqTjw==
-X-Received: from plbmz11.prod.google.com ([2002:a17:903:350b:b0:2e8:4252:d40c])
+        bh=BMnscNRGcZuKm/kHfZsPmESmOiHiEZA9PUP+DOVls0c=;
+        b=cac0ikUXmNVjTKin6BHW4CSxbK3Oy/ZzaR0jcFFYIz1KZkjCsG+q/qFx4GGwXRaNJc
+         9juF4jj0H3RgPVrCFDeU63tSq0ntzjBJONN/2J0nOx3odhDrLnNtotL586btez/jBoD0
+         7F2lCqGshOofO28fMWyODgIrCLeZQ04AmgSlDmdkA4L7ADKTSCdjpPbQIaqSgDix96CA
+         XdFSi7UDVSz5O/sWYhuRiKuTD6+rWGimPCdfs1IjHSYgXtJ8+cYTW4es7lvSaaqmjd/m
+         LNw+LY7oDhuKlkDzyOq5wTfvSd9VzgPqGq9o7ZlRECb1HkdLtpxGarlmfmgKr4LYepdZ
+         ZhuA==
+X-Gm-Message-State: AB4q+uGJNUexES06juuaQYlnedtZg0w98g5TzEKeiwcRaSb9C7DrXLCj
+	ksT6IXafcfnJdlQbxAOfXJb7KBN7+tDVMcufVuxZaYYtTqfY6krORyD62JGACUqGoFRbM0c79Ci
+	5WYaFplG7n65t13ayz14e7pOKh98SLRUyJg==
+X-Received: from pjhu60.prod.google.com ([2002:a17:90a:51c2:b0:3b8:cf9:88fd])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:f64f:b0:2e9:6788:9381 with SMTP id d9443c01a7336-2f56b44dd9cmr30030065ad.7.1797626957968;
- Fri, 18 Dec 2026 12:49:17 -0800 (PST)
-Date: Fri, 18 Dec 2026 20:49:17 +0000
-In-Reply-To: <sashiko-outbox-278179@kernel.org>
+ 2002:a17:90b:2dcd:b0:3b9:5cca:745b with SMTP id 98e67ed59e1d1-3b98f6bf3dfmr2940141a91.53.1797626958839;
+ Fri, 18 Dec 2026 12:49:18 -0800 (PST)
+Date: Fri, 18 Dec 2026 20:49:18 +0000
+In-Reply-To: <sashiko-outbox-278180@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,18 +77,21 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261218161848.1123809-1-rathodpriyank@google.com> <sashiko-outbox-278179@kernel.org>
+References: <20261218161849.1123932-1-rathodpriyank@google.com> <sashiko-outbox-278180@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218204917.2829574-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/DPC: Handle containment triggered before port enumeration
+Message-ID: <20261218204918.2829742-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/ERR: Don't report recovery of devices disconnected
+ before resume
 From: Priyank Rathod <rathodpriyank@google.com>
 To: sashiko-bot@kernel.org
 Cc: linux-pci@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Good catches, thanks. I just sent v2 removing the dead t=0 LNKSTA read
-under IBPD_DISABLE (fast-pathing PDS=1 and falling through to the
-bounded poll on PDS=0) and clearing residual PCI_EXP_DPC_RP_PIO_STATUS
-after dpc_wait_rp_inactive() when RP Extensions are present:
+Good catches, thanks. I just sent v2 tracking devices that entered
+recovery in a per-invocation sorted array so later callbacks skip
+pre-disconnected siblings and hot-added devices, adding PCI_DEV_STOPPED
+in pci_stop_dev() to close the safe-removal window before
+pci_destroy_dev(), and preserving PCI_ERR_UNC_SURPDN when clearing fatal
+AER status if native DPC is concurrently triggered on a hot-plug port:
 
-https://lore.kernel.org/linux-pci/20261218204843.2828619-1-rathodpriyank@google.com/
+https://lore.kernel.org/linux-pci/20261218204845.2828767-1-rathodpriyank@google.com/
