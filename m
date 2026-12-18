@@ -1,56 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627960;
-	b=hVtrvb5QU39RytU7y8akUh9I8xwNi3dU6occqKSBsgtVDTwmArHHK2e9j8yueUPyhLx+
-	 he+6mgqn4vG/2kCHK3HDGJNZ0dGLeUgYjh2BJ34y2A2Sht+FhIel4gZZRG+4lRC1aHy3Z
-	 36e/HXRCub29/FRCMa9M+Vxnlsp+clXffkpXbo8kjJh4O4l5LSxwZdm7fO5U3CGGDiukc
-	 ruOs6BHTXA8m2tPkkv17SnQBOGe765opsBjgUD7hrNQiZwp9YMINlGeVhPH+CUQiCZe5G
-	 uEpd3wKv+tX5qLS4m7vEe5yJ2qQEjLKpgtHohECBqsGnubc03FFL7OPgGboWMuPuNjw==
+	t=1797627980;
+	b=PMNGctIE8xh4xEtgkOvYC39oQozC0492kygiux3HxR5Nf5YlOWux+SabTFyHqRMdd+0W
+	 mHZIrW0JLgJov/WN13W0AFfuTGzMiEfXj2XAO+UzzhWxESrNcE54//urp14MXCU3Gtqza
+	 E+9O419o0b5tMrN89kgqMEYpQGGGfot0ifDILgGVdP22Vr3i+Jr/I7GbRxTeqXb2a2LQR
+	 h79qzW9a7iPdvIaZ6ewEWU3l2bviZfqdekn9DS+x0mo5WQTdiWawgQ+i3RT77XKsMukjz
+	 ccD+hPgdl8CDZ98WrdlOUvxTOYmIq5tJq6DkP1dD+J/NFehv8YaTZdoMwBt7LY6JOlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627960;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=N4cqeqTtgq0XrPzJbvgGV6FMB6tnD33G94n41ROLEoU=;
-	b=rHOSHIJ5VqvMJII7tkX4RrI3qEda1neUZB3vuV2VKKuieEUAU50zP1D/Z961c4WiJEaB
-	 1V6HkFn2b7gRy847diaw5k96X1eURNeKAdejmIBE7T6bLadfzutdJOcZP9A5WLqD666FD
-	 D0TaEoPvPguHunF9Ax/Q1vXhBhoJO5vqGQn7XfGs+278IQDpY6mEh7PPUMTndBXl123hB
-	 JXl8quLO9S4JYA1u+d7t9UqDp2c4ivsDs+5SaNUkjbhWHGoiSUargnvQoE+1qBD7QYq3e
-	 QNWIb9qX9q6qtwXHAn/f8J8wrS74hRxJweijTZCTSmYOXfQHWs+iGS6KJ7oGdaskEZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627980;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=i7gfTvL+hJM/zhb/isejFvmyon8CQvFu8S0m3YRv5nA=;
+	b=2YMXxWY8e8ksIpvHo2rPpZoWdbYvHShDlqpdqHYbQ47nTpQgSeJtJJobD3Tk5enoqMn8
+	 UJqmlPMNg4++B0pUqNTnQvQdkUrOVwDPJ2lF+xlbreoS87mNDv0YzbHApZSviZpQfqSni
+	 oHHwyaWAARb6CJEFdCAIuDRIooaCBxCnNQUhNehaAmO4pALTxRHSmE14W0Lbj1To/xQRA
+	 KJz2wvVH3g+cv1r67c3lXBCpmEIMpLhuLFGg6Dq8EJQ9/yEZDdk+Z/JzIFw9WCFYVkmv/
+	 rc0sIJfNZE1vlXV+4bre5j8SiWn3HGJ17glEq4EDSnUp1PP3UFohDK4pZsETrjPSlhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vw0L78sg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE6xLVXr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968B6606A32D
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 21:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8F6606A32D;
+	Fri, 18 Dec 2026 21:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vw0L78sg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10F31F000D9;
-	Fri, 18 Dec 2026 21:05:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE6xLVXr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25DDA1F000DA;
+	Fri, 18 Dec 2026 21:06:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627959;
-	bh=N4cqeqTtgq0XrPzJbvgGV6FMB6tnD33G94n41ROLEoU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Vw0L78sgi+SbMz7mDOFRLvWKzA2BzFKXsuvQrg3QLUz5T7zuqai7lPBT2GPCZzaNm
-	 1YjANU7/4lgFFYlw38Wla3iakR2Osm6LmQBKDf0kTg8DS8ohjhSdLHEJ7JcDxvhxjd
-	 YM0xwLek1iDpK2EeLVCCcv/PMMLWmLJyGa5i4RpR6k52mDh9kSa5uxua+KxcCp18Kf
-	 McyVvCrJ2iUsXYOPdPz9uAFBpYj/2G8rkQ5fZxeBf1pjUp2APrdd1uykTSj9eUtnSJ
-	 RGTjus8idy0M582C8zdJgCTF4DjmKIm2wyyrqwyHZDT39SRchYocAZkt/TVdc2W6iP
-	 BXaiWifXI6ztQ==
-Message-ID: <sashiko-outbox-278673@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] PCI/AER: Expose AER configuration registers
- through sysfs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Priyank Rathod" <rathodpriyank@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261218204840.2828292-2-rathodpriyank@google.com>
-References: <20261218204840.2828292-1-rathodpriyank@google.com>
- <20261218204840.2828292-2-rathodpriyank@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797627980;
+	bh=i7gfTvL+hJM/zhb/isejFvmyon8CQvFu8S0m3YRv5nA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QE6xLVXrweUyGg4L54O/ZDI2K4yTrrPmbISxebtVTRT292APCIlD+7rW7mdwO27rB
+	 9mm+3Ff+F3VCekVyIj9ctkAUn/TZpP8drZ9gsCewhcwOCC8QT8988XZQbTznIhmNRu
+	 5plUARUO5VQoDEaB2kOjH1yQbRZ/Ejzr+wE+EPvKio45l6yAQTFQfv95vIO59NRrrd
+	 j/FlBAm0NTaJMvCHo4iVrZQNCeRqsnAXcvO2XLnBAoIOEKnI8BDfEtucomi2uHCADG
+	 k2xZicFcOOP7PEpQluNJ6hbjxl6ImM2QqJamMsfaNqWWOlQty8ufzTgt5OCd6yVxQ6
+	 2pKZUtw5t8rFA==
+Date: Fri, 18 Dec 2026 23:06:16 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: "Summers, Stuart" <stuart.summers@intel.com>
+Cc: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
+	"Yang, Fei" <fei.yang@intel.com>,
+	"Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
+	"linux-mm@kvack.org" <linux-mm@kvack.org>,
+	"Roper, Matthew D" <matthew.d.roper@intel.com>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
+	"Tauro, Riana" <riana.tauro@intel.com>,
+	"Vijay, Anoop C" <anoop.c.vijay@intel.com>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"Brost, Matthew" <matthew.brost@intel.com>,
+	"Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
+	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+Message-ID: <20261218210616.GK32164@unreal>
+References: <20261216215837.89235-5-stuart.summers@intel.com>
+ <20261216215837.89235-8-stuart.summers@intel.com>
+ <20261218070437.GF32164@unreal>
+ <e48544e397b5cf891cc54b044e46d3cfea68a9b4.camel@intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,102 +72,112 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 21:05:59 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <e48544e397b5cf891cc54b044e46d3cfea68a9b4.camel@intel.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI/AER: race in aer_pm_runtime_get_active() misclassifies
-  RPM_RESUMING
---
+On Fri, Dec 18, 2026 at 06:31:25PM +0000, Summers, Stuart wrote:
+> On Fri, 2026-12-18 at 09:04 +0200, Leon Romanovsky wrote:
+> > On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+> > > PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address
+> > > directly,
+> > > with no IOVA allocation or dma_capable() check. A client with a DMA
+> > > mask
+> > > narrower than the provider's BAR bus address is handed an address
+> > > it cannot
+> > > reach, and silently truncates it.
+> > > 
+> > > Return DMA_MAPPING_ERROR if the client can't support the address
+> > > width
+> > > requested.
+> > > 
+> > > Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+> > > ---
+> > >  block/blk-mq-dma.c                | 16 +++++++++++-----
+> > >  drivers/dma-buf/dma-buf-mapping.c |  9 +++++++--
+> > >  drivers/iommu/dma-iommu.c         | 16 +++++++++++++---
+> > >  include/linux/pci-p2pdma.h        | 19 +++++++++++++++++--
+> > >  kernel/dma/direct.c               |  6 +++++-
+> > >  mm/hmm.c                          |  6 +++++-
+> > >  6 files changed, 58 insertions(+), 14 deletions(-)
+> > 
+> > <...>
+> > 
+> > > index 873de20a2247..942674d9c058 100644
+> > > --- a/include/linux/pci-p2pdma.h
+> > > +++ b/include/linux/pci-p2pdma.h
+> > > @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state
+> > > *state, struct device *dev,
+> > >   * pci_p2pdma_bus_addr_map - Translate a physical address to a bus
+> > > address
+> > >   *                          for a PCI_P2PDMA_MAP_BUS_ADDR
+> > > transfer.
+> > >   * @provider:  P2P provider structure
+> > > + * @dev:       client device performing the DMA
+> > >   * @paddr:     physical address to map
+> > > + * @size:      length of the range
+> > >   *
+> > >   * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR transfer.
+> > > + *
+> > > + * Such a transfer bypasses IOVA allocation and DMA address
+> > > translation, so
+> > > + * nothing else ensures that the provider's bus address fits
+> > > within the
+> > > + * client's DMA mask.
+> > > + *
+> > > + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev cannot
+> > > reach it.
+> > >   */
+> > >  static inline dma_addr_t
+> > > -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider,
+> > > phys_addr_t paddr)
+> > > +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct
+> > > device *dev,
+> > > +                       phys_addr_t paddr, size_t size)
+> > >  {
+> > > -       return paddr + provider->bus_offset;
+> > > +       dma_addr_t addr = paddr + provider->bus_offset;
+> > > +
+> > > +       if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
+> > > +                                          dev->bus_dma_limit))
+> > > +               return DMA_MAPPING_ERROR;
+> > 
+> > Like everyone else, I agree with the idea. However, I have a feeling
+> > that
+> > this check is in the wrong place. It would be nicer to ensure that
+> > the supplied
+> > paddr is valid/reachable from the start.
+> > 
+> > This is especially problematic because pci_p2pdma_bus_addr_map() is
+> > usually
+> > called in a loop and may fail on the final iterations, leaving no
+> > opportunity
+> > to fall back to the CPU path.
+> 
+> Yeah I did originally have this in the caller layer, but the code is a
+> little heavier (more subsystems impacted) and I was trying to keep this
+> concise so we at least had a concensus on the problem statement here.
+> 
+> If you'd rather I expand that back to the caller, I can do that in the
+> next rev.
 
-commit 2c83c1b59175593e2e6ab14650e23fdc7685e50f
-Author: Priyank Rathod <rathodpriyank@google.com>
+Maybe we can refactor that part of the caller into a generic DMA helper.
+Your device is the first to expose a limitation on P2P bus addresses, so
+I hope we won't need to use this helper too often.
 
-PCI/AER: Expose AER configuration registers through sysfs
+Thanks
 
-This commit adds CAP_SYS_ADMIN sysfs attributes under
-/sys/bus/pci/devices/<dev>/aer/ to read and write per-device AER
-configuration registers (masks, severity, ECRC controls, and Root Error
-Command) while keeping saved capability state and IRQ handling in sync.
-
-> diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-> index 1973b6eba6b38..17adfba91f108 100644
-> --- a/drivers/pci/pcie/aer.c
-> +++ b/drivers/pci/pcie/aer.c
-
-[ ... ]
-
-> @@ -781,11 +1220,567 @@ const struct attribute_group aer_stats_attr_group=
- =3D {
-
-[ ... ]
-
-> +static int aer_pm_runtime_get_active(struct pci_dev *pdev)
-> +{
-> +	struct device *dev =3D &pdev->dev;
-> +	int ret;
-> +
-> +	ret =3D pm_runtime_resume_and_get(dev);
-> +	if (ret !=3D -EACCES)
-> +		return ret;
-> +
-> +	ret =3D pm_runtime_get_active(dev, RPM_TRANSPARENT);
-> +	if (ret)
-> +		return ret;
-> +
-> +	pm_runtime_barrier(dev);
-> +	ret =3D pm_runtime_resume(dev);
-> +	if (ret >=3D 0)
-> +		return 0;
-> +	if (ret !=3D -EACCES) {
-> +		pm_runtime_put(dev);
-> +		return ret;
-> +	}
-> +
-> +	if (pm_runtime_status_suspended(dev)) {
-> +		pm_runtime_put(dev);
-> +		return -EACCES;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can aer_pm_runtime_get_active() return 0 while dev is still in RPM_RESUMING?
-
-After pm_runtime_resume() drops dev->power.lock and returns -EACCES,
-pm_runtime_status_suspended(dev) reads dev->power.runtime_status unlocked
-and only checks for equality with RPM_SUSPENDED.  If a device starts out
-runtime-suspended with runtime PM disabled (for example, an AMD GPU display
-audio function suspended by amdgpu_device_suspend_display_audio()), another
-CPU can re-enable and start resuming it in this window:
-
-CPU0                                CPU1
-aer_config_rmw_dword()
-  aer_pm_runtime_get_active()
-    pm_runtime_resume_and_get()
-      -> -EACCES
-    pm_runtime_get_active(...)
-    pm_runtime_resume() -> -EACCES
-                                    amdgpu_device_resume_display_audio()
-                                      pm_runtime_enable()
-                                      pm_runtime_resume()
-                                        runtime_status =3D RPM_RESUMING
-                                        pci_pm_runtime_resume()
-    pm_runtime_status_suspended()
-      -> false (RPM_RESUMING)  <-- misclassified as active
-  aer_config_rmw_reg_locked()         pci_power_up() / pci_restore_state()
-
-Because pci_pm_runtime_resume() does not hold pci_cfg_access_lock(),
-aer_config_rmw_dword() can read and write AER config registers mid-power-up
-or perform an RMW against post-reset defaults before pci_restore_aer_state()
-runs, overwriting aer_save_state with clobbered bits.
-
-Checking dev->power.disable_depth and dev->power.runtime_status =3D=3D
-RPM_ACTIVE under dev->power.lock (and retrying pm_runtime_resume() if
-runtime PM was concurrently enabled) would avoid treating RPM_RESUMING as
-active.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218204840.2828=
-292-1-rathodpriyank@google.com?part=3D1
+> 
+> Thanks,
+> Stuart
+> 
+> > 
+> > Thanks
+> > 
+> > > +
+> > > +       return addr;
+> > >  }
+> > 
+> > Thanks
+> 
