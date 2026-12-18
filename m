@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611671;
-	b=CHst0NUrRfJ0dOkPCf/Vd3zPWVta8buIaDb5EFK8erGXb6QaYBl6NE/bD8OEs30VOQG9
-	 BhkaJpLg+76WbON+zDsBn2DFJ1yUTjH6bOpogtdg95qvO5lyoWX2n1fdh123N+ge0WiZO
-	 FAslRA7zzBR8u8ILwmNIyRQfIe6mKK5pnvXTSMMWri79SRQKWwvH/L8R2XlyxbTKgZuWC
-	 BImcQYgr9efXMKZmGuanJ69WvYBG4fygbW9WJkamhgxKrbviTcJR/y8yvnu5LQ+asnLB4
-	 IvRv5e9m5fdlVivGkTGktsp97iNXU+hPiU1Ip9ZoAezAovZ+vvAdcXhsWqPVl6r9O8Q==
+	t=1797611947;
+	b=RhtxgHNqUU6p+Ky2zBy6s9IbWJWbSH6UNm7c6TOIjNXO7PjzpauYrnWVtPiD2aDpKjFX
+	 LPW7J5nMsE2di95ca5Tu7Ff4Ar7W7hGEaIT4KkL2UfgeBNY0CHhPCazu7nILJVgVjBnQC
+	 13WCWBEivdwFCBv1ebPTumrgu+WE8yr2mLucy2PL4TBghF6RDuZ2NuD/rGqAB4nIEUch1
+	 NcwgzdmJLPq+A+ofGkoNuOlGICDL82jYsO/RhJu7bNIQGIYbu/geFLoZNkUGn2XUNDa55
+	 eK6z+6Eq/yJKqlEPU3TRLiX78M0orJZz2KI4Gn68LSRzmOx6IlyXff4WaWOnm/rJt2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611671;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HQjWLF5Sp10tScLRgXebF7BoeE9oTXex2C1FTxoiHhw=;
-	b=dV9KBPdIy5UnWUi4rFSe8BPm/9oATynlm74XsCLzmCyL5DRmYT5DqjJ2dAH/zSmapPvK
-	 3R/4IuzlsExcjBDzTfWkLu6gqXeMtmKdQF6LbEVsmAIqllHXj8hcpqt0VUUJA3WpTf0qp
-	 IMNLF4OLzDfLklqqTxhcaTKd1L4Wi+ONmJK/H2CEEWVwKe7KQxsLsEvG29rbx53TcjApX
-	 IgFSyzfzTDLc2KFgw1ItCbWpwx6fNUgmd2wSJXqMqJ3PNjY2zJlNwBdwnRssDONNk3v2U
-	 ec/Vfj0sjE6XanA4uwBJJIQRdKqbOMVZjya7WblRJ1QdXp1xDTylXVtQD7vt/z9bacg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611947;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=waaDgAlBmlB2qTyCi0aI2/Xc+RZ9oQjH/RmB28y84m8=;
+	b=cZTgjAam98VoXmxDW0Ddh47OiBS463JDbfB2TguaXOHC7acc08sW6rZIdf2enTzfDqds
+	 1HjQ4bxZwokiUy1IylTMYFM9d9Igz+CvVnrzqlMYc4svLTkdgvIjGMD9T46pQmr2OaRX5
+	 cpwOidtNkYvYkrJKLcu8r21PbfW+VtTRw8DN+dtD4BfauPbZgBOreKbVKKVsiQ0VYMvrG
+	 uIFUzgwwaPuX9bivnpxwllSiHSrCRF53UXY9Mhv5eiHlkkQSKI51QNSTxZ2kT3e8+joWo
+	 1o1dFY2r3qiQG6hzbFwGgLz8L1h1i5cL+1ygwYB692VAjtxq4o6+rlabG7rUBI4PG6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyXnttzx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJYsBIs3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6E0606A33A
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 16:34:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211BA606A32D;
+	Fri, 18 Dec 2026 16:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyXnttzx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C511F000DE;
-	Fri, 18 Dec 2026 16:34:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJYsBIs3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C631F000DD;
+	Fri, 18 Dec 2026 16:39:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797611671;
-	bh=HQjWLF5Sp10tScLRgXebF7BoeE9oTXex2C1FTxoiHhw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=TyXnttzxjKLsdqqa1haXFk04nAuQe9mrXNnl7AJQNpMXHOefZcnb8qh0yLANr1olh
-	 Dn4V7x+w278uSOOewYIHTjOXrdstxZ+dqe67OdszWC37iJHa7+tAqa2WyZvlZXaaz1
-	 5qCEuetar30EB4rmS8F+25gLJIl2qKONWTCBTVclQME3S5C9ExRLsai4tyuj0CegZI
-	 Hvod9tPhYt9JHFZNQz84zWpfIWNNiphB8nwlUC/whDzYru5AxljIhXvrlt6WPZ7LAq
-	 e2ST7uyHEbmecG+kB5S9MpGPcim5u5OMlBPB4Eh9hZIxoUW89KGFWGkTc+ydZZe9jC
-	 lDS1yq0CqQOxA==
-Message-ID: <sashiko-outbox-278180@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/ERR: Don't report recovery of devices disconnected
- before resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Priyank Rathod" <rathodpriyank@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261218161849.1123932-1-rathodpriyank@google.com>
-References: <20261218161849.1123932-1-rathodpriyank@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797611946;
+	bh=waaDgAlBmlB2qTyCi0aI2/Xc+RZ9oQjH/RmB28y84m8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=EJYsBIs35H1ehJOhFROueyynuxcHh5zIPPhuq5vl+0rdlrmnvsfYogi1ZwJGgVlz/
+	 WcXfFY6wLZXF/I0p8CDv1Wb+e8w6qmC8r+tFIE16/h2GXYR7K76jpTgz1difbf8irj
+	 vLrkiYvrYIDeEGJqMNqfOndpwNdPS+5HD5fiOosYPxgZVL+B0KxTSL+AwR8ri+xFcq
+	 WAEtM3tLNeJu3X6TY/p4kK8kIN+mzORBef3b4EpRoZMIvHBozWwAm0OCHZHsHWGLz5
+	 C9dDyZVVgZ0YH1Ck8cQmiNZpFag8p+QBntJ1Byfi+nQu0f/dd1onvDbguYZ4ZKlLVh
+	 xBFmIfGGgNZuw==
+Date: Fri, 18 Dec 2026 16:38:53 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
+Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
+ <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rientjes
+ <rientjes@google.com>, John.Kariuki@amd.com, Kinsey Ho
+ <kinseyho@google.com>, Mario Limonciello <mario.limonciello@amd.com>,
+ PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
+ Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
+ Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 25/25] dmaengine: sdxi: Add DMA engine provider
+Message-ID: <20261218163853.37f4f219@jic23-hlaptop>
+In-Reply-To: <20261103-sdxi-base-v4-25-3668ccc7aab8@amd.com>
+References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
+	<20261103-sdxi-base-v4-25-3668ccc7aab8@amd.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,131 +67,131 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:34:30 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI/ERR: duplicate perm_failure callback and uevent in
-  report_resume()
-- [Medium] PCI/ERR: safe removal race before PCI_DEV_REMOVED in
-  report_resume()
---
+On Tue, 03 Nov 2026 20:50:06 -0600
+Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
 
-commit 82e3bcccde1d45080615fafc3cf3fd0bb0c7d79b
-Author: Priyank Rathod <rathodpriyank@google.com>
+> From: Nathan Lynch <nathan.lynch@amd.com>
+> 
+> Register a virt-dma memcpy provider with a configurable number of channels
+> per function. Publish transactions in cookie order, batching copies behind
+> fenced completion interrupts. Keep transactions pending when ring slots or
+> completion blocks are unavailable.
+> 
+> Published descriptors cannot be withdrawn. Termination frees submitted and
+> pending transactions and retains published transactions for reaping without
+> completing cookies or invoking callbacks.
+> 
+> Synchronize by polling and reaping transactions under the channel lock,
+> then flushing virt-dma callbacks. The wait is uninterruptible and bounded
+> to ten seconds. On timeout, suppress remaining callbacks and retain unreaped
+> status blocks until context teardown; this timeout path does not establish
+> hardware quiescence for client buffers.
+> 
+> Co-developed-by: Wei Huang <wei.huang2@amd.com>
+> Signed-off-by: Wei Huang <wei.huang2@amd.com>
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 
-PCI/ERR: Don't report recovery of devices disconnected before resume
+Two minor things inline.
 
-This commit tracks devices visited during error_detected() and resumed or
-disconnected in report_resume() so pcie_do_recovery() reports failure
-instead of success when devices are disconnected or removed before resume.
-It also delivers error_detected(pci_channel_io_perm_failure) and a
-disconnect uevent in report_resume() for devices disconnected mid-recovery.
+On the whole the series looks to be in a good state to me.
 
-> diff --git a/drivers/pci/pcie/err.c b/drivers/pci/pcie/err.c
-> index a450146fb285c..3b5897bcb3f89 100644
-> --- a/drivers/pci/pcie/err.c
-> +++ b/drivers/pci/pcie/err.c
+Jonathan
 
-[ ... ]
+>  
+> diff --git a/drivers/dma/sdxi/dma.c b/drivers/dma/sdxi/dma.c
+> new file mode 100644
+> index 000000000000..512855c83da2
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/dma.c
 
-> @@ -169,21 +175,45 @@ static int report_slot_reset(struct pci_dev *dev, v=
-oid *data)
->  	return 0;
->  }
-> =20
-> +struct pci_ers_resume_data {
-> +	unsigned int resumed;
-> +	unsigned int disconnected;
-> +};
+
 > +
->  static int report_resume(struct pci_dev *dev, void *data)
->  {
-> +	struct pci_ers_resume_data *resume =3D data;
->  	struct pci_driver *pdrv;
->  	const struct pci_error_handlers *err_handler;
-> =20
->  	device_lock(&dev->dev);
->  	pdrv =3D dev->driver;
-> -	if (!pci_dev_set_io_state(dev, pci_channel_io_normal) ||
-> -	    !pdrv || !pdrv->err_handler || !pdrv->err_handler->resume)
-> +	if (test_bit(PCI_DEV_REMOVED, &dev->priv_flags))
-> +		goto unlock;
+> +static int sdxi_dma_alloc_chan_resources(struct dma_chan *dma_chan)
+> +{
+> +	struct sdxi_dev *sdxi = dev_get_drvdata(dma_chan->device->dev);
+> +	struct sdxi_dma_chan *sdchan = to_sdxi_dma_chan(dma_chan);
+> +	int vector, irq, err;
+> +
+> +	sdchan->cxt = sdxi_cxt_new(sdxi);
+> +	if (!sdchan->cxt)
+> +		return -ENOMEM;
+> +	err = vector = sdxi_alloc_vector(sdxi);
+> +	if (vector < 0)
 
-[Severity: Medium]
-Does checking PCI_DEV_REMOVED miss devices that are already stopped and
-unbound during a concurrent safe removal?
+I'd prefer err set in here to the double assignment.
 
-During pci_stop_and_remove_bus_device(), pci_stop_bus_device() runs
-pci_stop_dev() across the entire subtree before pci_remove_bus_device()
-calls pci_destroy_dev() on any device.  pci_stop_dev() clears
-PCI_DEV_ADDED and unbinds the driver via device_release_driver() without
-marking the device disconnected or setting PCI_DEV_REMOVED:
+There is a note about not doing this in the kernel coding style.
 
-CPU0                                  CPU1
-pci_stop_and_remove_bus_device()
-  pci_stop_dev(dev)
-    pci_dev_test_and_clear_added(dev)
-    device_release_driver(&dev->dev)
-                                      report_resume(dev)
-                                        device_lock(&dev->dev)
-                                        test_bit(PCI_DEV_REMOVED, ...)
-                                          -> false
-                                        resume->resumed++
-                                        pci_uevent_ers(..., RECOVERED)
-                                          <-- spurious RECOVERED uevent
-  pci_destroy_dev(dev)
-    pci_dev_test_and_set_removed(dev)
 
-In addition, pci_destroy_dev() sets PCI_DEV_REMOVED without holding
-device_lock(&dev->dev), so this check is not serialized with it.
-
-The same window affects test_bit(PCI_DEV_REMOVED, &bridge->priv_flags) in
-pcie_do_recovery(), because pci_destroy_dev(bridge) runs last.  When
-stopped children increment resume.resumed, pcie_do_recovery() returns
-PCI_ERS_RESULT_RECOVERED and edr_handle_event() reports EDR_OST_SUCCESS.
-
-Checking !pci_dev_is_added(dev) under device_lock(&dev->dev) or
-serializing with pci_rescan_remove_lock would close this window.
-
-> +	if (!pci_dev_set_io_state(dev, pci_channel_io_normal)) {
-> +		/*
-> +		 * The device has been disconnected, e.g. by a concurrent
-> +		 * surprise removal.  It will not get ->resume(), so tell
-> +		 * its driver instead of leaving it in the frozen state.
-> +		 */
-> +		if (pdrv && pdrv->err_handler &&
-> +		    pdrv->err_handler->error_detected)
-> +			pdrv->err_handler->error_detected(dev,
-> +						pci_channel_io_perm_failure);
-> +		pci_uevent_ers(dev, PCI_ERS_RESULT_DISCONNECT);
-> +		resume->disconnected++;
-> +		goto unlock;
+> +		goto exit_cxt;
+> +
+> +	sdchan->vector = vector;
+> +
+> +	err = irq = sdxi_vector_to_irq(sdxi, vector);
+> +	if (irq < 0)
+> +		goto free_vector;
+> +
+> +	sdchan->irq = irq;
+> +
+> +	/*
+> +	 * Note this akey entry is used for both the completion
+> +	 * interrupt and source and destination access for copies.
+> +	 */
+> +	sdchan->akey = sdxi_alloc_akey(sdchan->cxt);
+> +	if (!sdchan->akey) {
+> +		err = -ENOMEM;
+> +		goto free_vector;
 > +	}
+> +
+> +	*sdchan->akey = (typeof(*sdchan->akey)) {
+> +		.intr_num = cpu_to_le16(FIELD_PREP(SDXI_AKEY_ENT_VL, 1) |
+> +					FIELD_PREP(SDXI_AKEY_ENT_IV, 1) |
+> +					FIELD_PREP(SDXI_AKEY_ENT_INTR_NUM,
+> +						   vector)),
+> +	};
+> +
+> +	err = request_irq(sdchan->irq, sdxi_dma_cxt_irq,
+> +			  IRQF_TRIGGER_NONE, "SDXI DMAengine", sdchan);
+> +	if (err)
+> +		goto free_akey;
+> +
+> +	err = sdxi_start_cxt(sdchan->cxt);
+> +	if (err)
+> +		goto free_irq;
+> +
+> +	return 0;
+> +free_irq:
+> +	free_irq(sdchan->irq, sdchan);
+> +free_akey:
+> +	sdxi_free_akey(sdchan->cxt, sdchan->akey);
+> +free_vector:
+> +	sdxi_free_vector(sdxi, vector);
+> +exit_cxt:
+> +	sdxi_cxt_exit(sdchan->cxt);
+> +	return err;
+> +}
+> +
+> +static void sdxi_dma_free_chan_resources(struct dma_chan *dma_chan)
+> +{
+> +	struct sdxi_dma_chan *sdchan = to_sdxi_dma_chan(dma_chan);
+> +	LIST_HEAD(head);
+> +
+> +	sdxi_stop_cxt(sdchan->cxt);
+> +	free_irq(sdchan->irq, sdchan);
+> +	sdxi_free_vector(sdchan->cxt->sdxi, sdchan->vector);
+> +	sdxi_free_akey(sdchan->cxt, sdchan->akey);
 
-[Severity: Medium]
-Can this invoke error_detected(pci_channel_io_perm_failure) and emit a
-PCI_ERS_RESULT_DISCONNECT uevent repeatedly for a sibling that was
-already disconnected before pcie_do_recovery() started?
+Why are these not in the same order as in the error paths of the alloc?
 
-If sibling B is already in pci_channel_io_perm_failure while still bound
-under the same bridge, report_error_detected() sees
-pci_dev_is_disconnected(B), votes PCI_ERS_RESULT_DISCONNECT, and emits a
-disconnect uevent.
+> +	/* virt-dma does not know about the driver's pending list. */
+> +	scoped_guard(spinlock_irqsave, &sdchan->vchan.lock)
+> +		list_splice_tail_init(&sdchan->pending, &head);
+> +	vchan_dma_desc_free_list(&sdchan->vchan, &head);
+> +	vchan_free_chan_resources(to_virt_chan(dma_chan));
+> +	sdxi_cxt_exit(sdchan->cxt);
+> +}
 
-When a healthy sibling A votes PCI_ERS_RESULT_NEED_RESET, merge_result()
-upgrades the combined status to PCI_ERS_RESULT_NEED_RESET, so recovery
-proceeds to report_resume().
 
-Because report_resume() cannot distinguish B from a device disconnected
-after being frozen in this recovery, it invokes error_detected() with
-pci_channel_io_perm_failure again, emits a duplicate disconnect uevent,
-and increments resume->disconnected on every later error on A.
-
-Drivers whose perm_failure handler is not idempotent, such as
-sym2_io_error_detected() calling sym2_remove(), can suffer double
-teardown or corrupted state from repeated callbacks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218161849.1123=
-932-1-rathodpriyank@google.com?part=3D1
