@@ -1,104 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623795;
-	b=YiFY1h0I2nAYX84adQLukbtbTcL1rtxIZNGzn6oo4Hy0IRVeSMt3z6AWOg0IuaSkZE23
-	 aX7feoGFNeDrAN29A9VlQa8lnryR/XdYVfz4oiQExotooK8kYV2E6+2iQCQYwP2iLTMR1
-	 hQUzJgn7tw+d5BAAE92rjEA+IaMJNqvOQvsmkJIywVfmipPD8aofBF/P/xqzct+TSXGPw
-	 bQ4Fvo+Bx0b3GHP/ha88V+HaJMDa50/kulFaYpIPByYcFoAqKUcQxrnIEDjQiqrSaDrpo
-	 MuQQNHIHINRY9GQiOtaNWUwC9Koo9h6EBmNpWZCJOAkE0Auw5GHG5754sQQt3pDUT5Q==
+	t=1797624085;
+	b=zXum/mPsFbGQYjxXS7+1XLdLuBRgfYDvHZw+/zSnIU/5p/lwjn8V56gkidgq/qDaTQd9
+	 YQTkf/o2k+CTQspz4Xo7OeE0D6MAuIuxV2uW4gUemJYvyIiDm39qhDmU7da2Ue4y5UPZs
+	 TApPJXbkQXrtiVccOo47GZ0TAQtjm8PxAdx+gZgzny40SmUkfXhuvT7jmOW+FbKX1DW5i
+	 smGZENOGOEsMwdE1cHRUMA/TXt2e7wSdCbAhhR95rxC4521zxATCc3QFkD0wFcrQoENRK
+	 R2Y2FR0rUqAxlVW8tkyy+qSr3Ww9fJXVAB5hA/YsYwekVM3Tcuvxhn0/6SNsUbvpCcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
-	b=vqCT1qdT3v4nXvgNClFgZSnbA+bchoS11Z1al0+3wXEDTNQcqAzAb8yf1BSIA4TFo/jb
-	 okt1VyUxvs9PDw54vGYRk5kcaWhHlNJVeJ+ptscsuoa8hMXRRSDLUAjWoj7ZpFo91gLYu
-	 QRJ62ebVCIrSUIBSk4OvX5g6OBfZ2eAgR41grfs96vsnDiNL9sihYzumzfzLqWFFoO5KV
-	 JjB5XTHDdAdvct53uXUoZ/REr50b5ma1B39CYpZnZO4kESmxs+OHJT8fx9YTCSc79nGM9
-	 6hHuJ0NYdZvc4MtYmCPEJoz9vuPZb2Yo7IDeTOCVP2tnsNY5n1I3tn7mqpzkSaarNsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624085;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dNuHj+MLAgjKs/62BjkkutGmXR0PyFtnXZErmwBVMOY=;
+	b=xIN7Pgxi+IjR5cR7gayP0V4250+WobH0gbz5/eSihs+/D2himW9OZqHsnEiASMaNUGSL
+	 XnLCn5gBOjrbhwLUEMwcg8+9D/dV6cJxHN+zhnE6yjmSQSsHU0xL9e47CyD6vH2lUU6gi
+	 2XqJb60YH+zruEQtn80AO/X2cM33sVNNgL6epypSDt/LDEl6m6x6gTFyNV0TFZnbbrVaV
+	 gLZTTsIixNude5S+EUxYENRrllU5rlVMu8/vi5vhb0z60VHICDzzgJ4WnwPPPLFl7FvL+
+	 s0Cr/oJcj+tzyH+k7WsdudYmJsKh6QujnQ4XmyrWTNzSTtN7sTzL+khGkweUyz+HiPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0WyLczX;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56703606A331
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 19:56:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56703606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZdxhqDbP;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D18D606A32E;
+	Fri, 18 Dec 2026 20:01:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D18D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0WyLczX
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso3195993eec.0
-        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 11:56:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797623794; x=1798228594; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
-        b=h0WyLczXtXdAMgjG/9c3rtFuPdlr1aQiOqX78olsipCmyRNLvCbiL9BLDzvcbAb1DE
-         W67XrWjTtEwouJUqMue7mhOUe45da4pib+fauw9xnMazT84IITLVASu/eluoeJK0uVub
-         aIZrRvtIJ+qStd5XMX3zknCZcDEhf3ZeMdQNrFJoWIxD1ZeGT2+zj1i3RNrV//xOYONA
-         IMrhhswt37NC7RCGQJ6JGkbHHBmExKSfg9UMX3FeuUfrKm73bx9H0OVtwmRXHZj54f9q
-         lcb6uNr03MpJe/rp5o1fbnT5S8K35qcILzGJmt3w1BtUpRAZTar+hM28uIyJrq5ubWB4
-         c+wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623794; x=1798228594;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
-        b=T6nllqVAbdvSAtLsJSOsi/Cc93inKOhIiR1zIbtbXTEDzkDAl+tuxakdUEmj7tw7S7
-         ZsW9gA26UgMRmR+dGcm/oULDjxJieXBG3DHMzhJJrkFHNO7yd/3DDGSOWgs/8CVR4+fz
-         a4MbtnhJCT/eidmUIS30SkDL67rs0NmZBMdTQ1291MztsYcP8m0g48HHzuqbbpqdn2tJ
-         CwY+3nOLZ52JpxlSP/MyPRiIsBO0CWniG8DkBm/7Sdo47z2rB0DX5IaBr39M8iDaKZ1p
-         Gr5TyhHyclTmuPgfKih8FPP6lFJmLVyfZP6jIt6It3QVwjT0P6WyADxumNTGWgaxirVI
-         RQKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHIBYNNk2KC5/8N2u5piciZNgiRu3WlInKnU1kX5JgvFIi67pnqK4dvZnNo7V5RHA4OgOfrfziRj/o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFP2ey9FEB0WIeipHrruyY3PjCyxnzirvh8vAzGwpYSGN9XI4oR
-	hn57Gpnw6anDWfD2PQd4G09eCUXG96ojVuz4MV8RHeaOjRss74JFFi/0
-X-Gm-Gg: AZFdTZdhLaDG4nh+MLcb/SSCuQLUhBeyiC4QmYMDLUBVE39XnHigVRoSy0FG8GyQ4ts
-	/bxgJu7IzKyvIuJn34oPtnYcn2fRoUSTVaxZPbftdVccCBXf2oEpLnSvxnFii+PIT86Nxra/IvP
-	0S06HYMGMh3l+Hc6xYgap8vtl7g34vZPfqIwAID9AN3PJy8356hPGD9S3QTeX4SxEiZmIhKyrS2
-	M4te9pCs/ots2kTRtN/WD6GQEbdaDJWg/rGK7kZ96d+Nks3XDC8msC7UzrNs02qOns+zUr9NZzB
-	7nIiPtWjcgoLdj+o5+aBHXo+ulRsZ+julCX1aHBNvowndtBpF54fbUyEsIW3OCNzc9v9n3nmltZ
-	t6jrr5dxPuXy6BcChDJStdNSZtQzjnkp5A7jE2CI6oeRKpkD42QkVxhMwiqxKxR9xuBgQs/RDAd
-	o0JILOtHIvJx8aKpPNQYrNSwOWnJbkYkT0hxwCdzxD/BShRUjC2ckSjxkMXzVm2P9hZAaIlOhKM
-	nBcJfq0DilFC/xfRpNebfzpxuSTLeA6wNVj4AT43XYeHiUmqxnlz2u8fctzqwKN1aYt53+uTcaH
-	6d7aG/udHy7gMFdT1r6MIFzpAc8F8Orr6VEUsZbpfIlTsw2YTvLnlSbhosgLgOcBSrSf6X3imGA
-	SIiy3XJqPZ1UX8v2+3TH7Bw==
-X-Received: by 2002:a05:7301:4181:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38a7222313amr9489118eec.3.1797623794017;
-        Fri, 18 Dec 2026 11:56:34 -0800 (PST)
-Received: from glass.grouse-hue.ts.net (c-24-6-210-195.hsd1.ca.comcast.net. [24.6.210.195])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm29655788c88.11.2026.12.18.11.56.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:56:33 -0800 (PST)
-From: Colin Miller <jearil@gmail.com>
-To: michal.pecio@gmail.com
-Cc: superm1@kernel.org,
-	philipp.plocke@delta4.net,
-	acaringi@redhat.com,
-	bhelgaas@google.com,
-	gregkh@linuxfoundation.org,
-	linux-pci@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	mathias.nyman@linux.intel.com,
-	niklas.neronin@linux.intel.com,
-	rishabh.jain1198@gmail.com,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne since "usb: pci-quirks: always assert xHCI OS ownership"
-Date: Fri, 18 Dec 2026 11:56:29 -0800
-Message-ID: <20261218195629.18104-1-jearil@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218193937.0d289b7b.michal.pecio@gmail.com>
-References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org> <20261218014519.33726-1-jearil@gmail.com> <20261218153922.7c9ce73c.michal.pecio@gmail.com> <20261218193937.0d289b7b.michal.pecio@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZdxhqDbP
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD0E31476;
+	Fri, 18 Dec 2026 12:01:19 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C6D073F86F;
+	Fri, 18 Dec 2026 12:01:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797624082; bh=PlwHBR61pPchykL3uyi4nC1x7TGp+arF4KCdbfjGgsM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ZdxhqDbPlVWre0ekbN4NRmJF3lFVopMPDcp2buX/SWELAngTaMSm4QRIk22XtB52k
+	 BWw4rjcNfFFjfLmfoDVWLsEyzgcohkSI71soUtbWvcW8H90IqRYHy9kxNmvxpr10Bi
+	 nLc8Yyaut3Q2G3RjvK9/H7DQ89l+6/dwYuZosrMQ=
+Message-ID: <40aa2e2e-10a3-4a61-b77c-555f8ec1c5ac@arm.com>
+Date: Fri, 18 Dec 2026 20:01:16 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -108,133 +53,157 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+To: "Summers, Stuart" <stuart.summers@intel.com>,
+ "leon@kernel.org" <leon@kernel.org>
+Cc: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ "thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
+ "Brost, Matthew" <matthew.brost@intel.com>,
+ "helgaas@kernel.org" <helgaas@kernel.org>,
+ "Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
+ "Roper, Matthew D" <matthew.d.roper@intel.com>,
+ "linux-mm@kvack.org" <linux-mm@kvack.org>, "Yang, Fei" <fei.yang@intel.com>,
+ "Tauro, Riana" <riana.tauro@intel.com>,
+ "m.szyprowski@samsung.com" <m.szyprowski@samsung.com>,
+ "Vivi, Rodrigo" <rodrigo.vivi@intel.com>, "lukas@wunner.de"
+ <lukas@wunner.de>, "linux-block@vger.kernel.org"
+ <linux-block@vger.kernel.org>, "Vijay, Anoop C" <anoop.c.vijay@intel.com>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "jgg@ziepe.ca" <jgg@ziepe.ca>, "logang@deltatee.com" <logang@deltatee.com>
+References: <20261217184021.GA2764435@bhelgaas>
+ <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
+ <20261217210258.GE32164@unreal>
+ <e4388e09c3e088f070f2abb99eb4dc49e235cd6d.camel@intel.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <e4388e09c3e088f070f2abb99eb4dc49e235cd6d.camel@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 19:39:37 +0100, Michal Pecio wrote:
-> [    1.323657] pci 0000:02:00.0: USBLEGSUP 00000801
-> [    1.323659] pci 0000:02:00.0: USBLEGCTLSTS c0000000
-[...]
-> I have utterly no idea why 800 chipsets don't display this symptom,
-> until OS-owned is set and then they do.
+On 18/12/2026 6:29 pm, Summers, Stuart wrote:
+> On Thu, 2026-12-17 at 23:02 +0200, Leon Romanovsky wrote:
+>> On Thu, Dec 17, 2026 at 08:33:41PM +0000, Robin Murphy wrote:
+>>> On 2026-12-17 6:40 pm, Bjorn Helgaas wrote:
+>>>> [+cc other P2PDMA and DMA mapping folks]
+>>>
+>>> Thanks Bjorn.
+>>>
+>>>> On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
+>>>>> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address
+>>>>> directly,
+>>>>> with no IOVA allocation or dma_capable() check. A client with a
+>>>>> DMA mask
+>>>>> narrower than the provider's BAR bus address is handed an
+>>>>> address it cannot
+>>>>> reach, and silently truncates it.
+>>>>>
+>>>>> Return DMA_MAPPING_ERROR if the client can't support the
+>>>>> address width
+>>>>> requested.
+>>>
+>>> The general principle seems sound, however I'm not sure what the
+>>> current
+>>> expectations are WRT whether devices with significant DMA
+>>> limitations are
+>>> expected to be supported for P2P at all...
+>>>
+>>> [...]
+>>>>> diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-
+>>>>> p2pdma.h
+>>>>> index 873de20a2247..942674d9c058 100644
+>>>>> --- a/include/linux/pci-p2pdma.h
+>>>>> +++ b/include/linux/pci-p2pdma.h
+>>>>> @@ -202,14 +202,29 @@ pci_p2pdma_state(struct
+>>>>> pci_p2pdma_map_state *state, struct device *dev,
+>>>>>     * pci_p2pdma_bus_addr_map - Translate a physical address to
+>>>>> a bus address
+>>>>>     *                         for a PCI_P2PDMA_MAP_BUS_ADDR
+>>>>> transfer.
+>>>>>     * @provider: P2P provider structure
+>>>>> + * @dev:       client device performing the DMA
+>>>>>     * @paddr:    physical address to map
+>>>>> + * @size:      length of the range
+>>>>>     *
+>>>>>     * Map a physically contiguous PCI_P2PDMA_MAP_BUS_ADDR
+>>>>> transfer.
+>>>>> + *
+>>>>> + * Such a transfer bypasses IOVA allocation and DMA address
+>>>>> translation, so
+>>>>> + * nothing else ensures that the provider's bus address fits
+>>>>> within the
+>>>>> + * client's DMA mask.
+>>>>> + *
+>>>>> + * Return: the bus address, or %DMA_MAPPING_ERROR if @dev
+>>>>> cannot reach it.
+>>>>>     */
+>>>>>    static inline dma_addr_t
+>>>>> -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider,
+>>>>> phys_addr_t paddr)
+>>>>> +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider,
+>>>>> struct device *dev,
+>>>>> +                       phys_addr_t paddr, size_t size)
+>>>>>    {
+>>>>> -       return paddr + provider->bus_offset;
+>>>>> +       dma_addr_t addr = paddr + provider->bus_offset;
+>>>>> +
+>>>>> +       if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
+>>>>> +                                          dev->bus_dma_limit))
+>>>
+>>> For PCI, bus_dma_limit almost always represents a constraint of how
+>>> the host
+>>> bridge is wired to the upstream system interconnect beyond; I don't
+>>> believe
+>>> PCI bridges are allowed to truncate addresses *within* a hierarchy
+>>> so I
+>>> wouldn't think it applies here.
+>>
+>> I got the same impression from the spec: only the requester's DMA
+>> width
+>> limitations matter. Bridge doesn't mangle addresses and transfers
+>> TLPs
+>> as is.
+> 
+> I had replied in the earlier comment separately, but are you saying we
+> should expect the device (and device driver) itself to handle this and
+> make sure to vet incoming addresses that don't fit? That's what I'm
+> doing in the prior patch in the series here, but I had intended that
+> just as a stop gap to get the hardware working while we discuss this
+> one.
 
-My 800 chipset controllers read exactly the same values as your
-ASMedia chips. I tested your set-on-suspend/clear-on-resume patch,
-and it looks like the bit does not have to stay set. Having it set
-across one S3 cycle is enough, and clearing it on resume does not
-undo the damage. Details below.
+What I mean is I think we only need to consider dma_get_mask(dev) here 
+and can ignore bus_dma_limit. If we take one of those systems with only 
+32 bits wired up between the root complex and RAM, and plug in a 
+P2P-capable switch with two fully-64-bit devices behind it, nothing on 
+the PCIe side should prevent them from still sending full 64-bit 
+addresses to each other. Even if one device can only do 48 bits, that's 
+still likely a lot more useful than both being over-constrained to 32.
 
-Setup: 7.3.9 (Fedora config) + revert of 2d181665cb + your patch from
-<20261217181101.62faeb4e.michal.pecio@gmail.com>, which applied with
-small offsets. I also added two dev_info() lines in
-quirk_usb_handoff_xhci(): one right after the first USBLEGSUP read,
-and one after the SMI-disable write.
+Certainly bus_dma_limit _can_ be assumed to apply to the 
+PCI_P2PDMA_MAP_THRU_HOST_BRIDGE case, but we already treat that as 
+regular DMA so it should be fine. It's also true that there may be root 
+complexes out there that can't actually do internal P2P and would rely 
+on bouncing transactions off the system interconnect back through their 
+own outbound windows, but realistically the only times that seems to 
+come up is when discussing interconnect errata wherein doing so would 
+risk some kind of deadlock, and if we did want to support it then 
+strictly it should probably be somehow detected and treated as 
+THRU_HOST_BRIDGE anyway.
 
-Handoff at boot, same on every boot:
+>  From a spec perspective.. I'm looking in the 7.0 spec. I don't see
+> anything like that either. There's an implementation note (generation
+> of 64-bit addresses) that says "device drivers" must ensure this. We
+> could argue that means the previous patch does that. But also.. it
+> seems more robust to me to do that in the common layer so it applies to
+> any device that does what we're doing here.
 
-  pci 0000:0e:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
-  pci 0000:0e:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
-  pci 0000:10:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
-  pci 0000:10:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
-  pci 0000:78:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
-  pci 0000:78:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
-  pci 0000:7a:00.3: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
-  pci 0000:7a:00.3: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
-  pci 0000:7a:00.4: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
-  pci 0000:7a:00.4: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
-  pci 0000:7b:00.0: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
-  pci 0000:7b:00.0: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
+Right, in general there's not a great deal we can do to "ensure" that 
+any given BAR is P2Pable, when the PCI layer assigns them long before 
+individual drivers are able to publish their DMA masks, but at least 
+cleanly failing any attempt to give an unreachable address to a 
+requester is the next-best thing.
 
-0e/10 are the 800 chipset [1022:43fd], 78 is an ASM4242, and
-7a.3/7a.4/7b are the CPU's xHCIs. HC BIOS Owned and HC OS Owned are
-both clear, and none of the SMI enable bits are set, so the BIOS has
-not enabled any SMIs here either.
-
-With your patch, both cameras stream normally after a fresh boot,
-with no "not part of TD" errors.
-
-S3 cycles, each from a cold power-off, with the same ffmpeg command
-as before (5 s of 1080p30 MJPEG, two captures per camera after
-resume). "OK" means both captures delivered frames for the full 5 s
-with no xHCI errors.
-
-                              Kiyo Pro (0e)       BRIO (10)
-  your patch, run 1           OK                  0 frames, flood
-  your patch, run 2           0 frames, flood     0 frames, flood
-  revert only, no bit writes  OK                  OK
-
-Before run 2 and the revert-only run, both cameras streamed normally
-on the same boot. Before run 1 I didn't capture on that boot, only on
-the previous boot of the same kernel. In the revert-only run, 0e:00.0
-had died once (see below) and been PCI removed/rescanned, and the Kiyo
-Pro replugged, before the pre-suspend captures.
-
-"Flood" means the original symptom: "Event dma ... for ep 2 status
-13 not part of TD" (299 lines on 10:00.0 in run 1; 434 on 0e:00.0 and
-306 on 10:00.0 in run 2), and ffmpeg blocked until it was killed.
-
-Your patch's prints show the bit set during suspend and clear again
-after resume, so the bit was clear while the cameras were failing
-(run 2):
-
-  xhci_hcd 0000:0e:00.0: suspend USBLEGSUP 00000801
-  xhci_hcd 0000:0e:00.0: suspend USBLEGSUP 01000801
-  xhci_hcd 0000:10:00.0: suspend USBLEGSUP 00000801
-  xhci_hcd 0000:10:00.0: suspend USBLEGSUP 01000801
-  ACPI: PM: Preparing to enter system sleep state S3
-  ACPI: PM: Waking up from system sleep state S3
-  xhci_hcd 0000:10:00.0: resume USBLEGSUP 01000801
-  xhci_hcd 0000:10:00.0: resume USBLEGSUP 00000801
-  xhci_hcd 0000:0e:00.0: resume USBLEGSUP 01000801
-  xhci_hcd 0000:0e:00.0: resume USBLEGSUP 00000801
-
-So on these controllers, setting OS Owned seems to latch something
-that clearing the bit does not undo. I haven't tested whether a PCI
-remove/rescan of the controller clears it again. I can try that if it
-would help.
-
-A side note on the patch: xhci_suspend() also runs for runtime
-suspend. The CPU xHCIs here have power/control=auto, so they set and
-clear the bit every time they idle, including during boot. The
-chipset controllers have power/control=on, so only system suspend
-reaches them.
-
-Your other questions:
-
-> Are these controllers functioning normally except for USB 3.0
-> cameras?
-
-Yes. Keyboards, hubs, USB audio, storage, Bluetooth and a printer on
-both controllers show no xHCI errors on the bad kernels. The flood is
-only ever on the cameras' isochronous endpoint (ep 2).
-
-> Did you see logs about quirk_usb_early_handoff taking long time?
-
-No, not on any boot.
-
-> ASMedia controllers are flakey like that, probably unrelated. But if
-> you still have a log of that glitch, please post it.
-
-It happened again today, on the revert-only kernel after a cold
-power-off. It was the first Kiyo Pro capture after boot again, and
-again about 55 s between the probe timeout and the controller dying:
-
-  [  155.254023] uvcvideo 2-5:1.1: Failed to set UVC probe control : -110 (exp. 26).
-  [  209.880709] xhci_hcd 0000:0e:00.0: Abort failed to stop command ring: -110
-  [  209.881277] xhci_hcd 0000:0e:00.0: xHCI host controller not responding, assume dead
-  [  209.881581] xhci_hcd 0000:0e:00.0: HC died; cleaning up
-  [  209.881745] xhci_hcd 0000:0e:00.0: Timeout while waiting for setup device command
-
-The first time (yesterday) it was 167.5 s -> 199.7 s, with the same
-messages. Both times the controller came back after a PCI
-remove/rescan, but the Kiyo Pro had to be replugged. It has happened
-twice in two cold boots on the revert-only kernel. It did not happen
-in two cold boots with your patch, where the first Kiyo capture was
-either slow (9 frames in 14 s) or fine. That may just be chance. I
-have full logs of both if you want them.
-
-I used an AI assistant (Claude) to help analyse the logs and draft
-this mail. I ran every test above on my own machine, and the numbers
-and log lines come from those runs.
-
-Thanks,
-~Colin
+Cheers,
+Robin.
