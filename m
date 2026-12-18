@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578951;
-	b=OzowQh7hssKVkjzJQvUx5jKRmjW4e78wVtD1JXbN6cLLjNaLpCxIry724Jeimqadx571
-	 HxnhT1nu5kRag3uXIk7Ijs0wIPQNKrKA6Zmoqo/XsH/dPLAKutMy7eYXE3+vnCx6uyEal
-	 6E6ydCEMUbBdypLqntoYRBj9Li3BgYud/kuWGFNO75pIF9Lj72j1Mkas/k4gaW49w+LSn
-	 MbjH143660BTF4IeGrTaOQDWC8kbw7/s7b1KRL//LDXfR8j1FGDlnrduQdM7juHmhBWv3
-	 +JiTrzPbu4kKCwFhhaNt++zNWviJVrk0Po+ofvGjIU6g3XGSVYJ4cN2I+S7JbS+UPaA==
+	t=1797578954;
+	b=1B1HxVIYmqRpYaSubyFq2naahYLi1JvaBcYNfBMDn937CF2Pm4jotfa5vZeaNDgWsPN4
+	 A7JS34Muq5Fy8R+6KuKopciFvOD5Lr0RYi2TVjGHfZZn8WmrpYwuWVYSmP1i39NxC7o0N
+	 L7LeTQQDvp1s8O/UXezGMOVWaN05Gd/CWyV+Dlt3P1UUFAvass3yXWxzwZRBk/1EJCZY1
+	 6vD7ByRPo7Ap/qPV/uvL+PzZjLGgEtI4h/aIc/6Ka5TX78z/7cPlArM18Pvl+uEfZ5K0i
+	 DeVpgijumryCmtaosvyqHBGP/SKn4JIBOiLsbVhgfwCHc0F/yFHsRMo6NwMV2cbXO5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578954;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=fVwstlX4TqV4t08aM7huvenxx2mf4JH8qCSkGi+4og0=;
-	b=mXnTyR56sHLDfaBAn7wDRLzx/OHD2jockGqbSjFohnMmnmdHsCkhpfCrnZoJS+D25Ez+
-	 cspmAcgs6hqDhF0BI0VQH9FKB1PuIqWkywFw59cDGc59sU3crOMr+veaefROnmIq5CQ33
-	 VlFjhOCQIPfJD4QQFxdhjYHSu5YoKIEX88wCN0/MhVsherGMXgbLbpLuAh4Y+iP0CapUO
-	 IP2OiXanxPJMANBV0PeSqI6w6x2V6FUsjmxazeyuUosAEN3OyYmOMEMpMXQ9Tre9K4fvp
-	 FhDispRNk7PBVnWQiV1S6byn4VVmU/q+z4WW1aaRjXM3fthhv4C8iOiY5jq5yynPZaA==
+	bh=fSpdFjc7VvWagL/3i8kelJ7GlamXJ1UkHyzH3TgYzsU=;
+	b=Bc5qvPy1VwXOkANZW9+f75+Ji22559q6q3Bf0t3GuzYAdXTYV9B8cigZYnhHkTyVZoEC
+	 A7bKOcFVsji4O1clIGSRBETGWYS70U0OidmhQb8Ggn8taswmU3PbRIyJ42G1QpXWq0E9L
+	 BXkDKkwTJwVSdIASfxtAprP/qdr7OUUUJp+IPt54BZOXZnGOHaHDqE6EzFBgehdhA/D2r
+	 jdxnGUPD7ybL0ridZszhYB/t1KmP/zyteSPOcqgTaTh3c6tCQOXbgdL6G4GEiyj1Bf+Gd
+	 wEPb78q6zVDU1Kt4djOhLAo2D4K3u4uXqPss5sDwzlOrMkS1smx0LvtYN6pxqK5pISQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i3QYmTVP;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZimJP2+L;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF39606A6B9
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 07:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF39606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FEE606A6AE
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 07:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FEE606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i3QYmTVP
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cc73895c7d5so2016472a12.1
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 23:29:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZimJP2+L
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e6cea06b1fso1401380b3a.1
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 23:29:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797578950; x=1798183750; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797578953; x=1798183753; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fVwstlX4TqV4t08aM7huvenxx2mf4JH8qCSkGi+4og0=;
-        b=i3QYmTVPcxMGIjc2qMr7YSh0K/3UO9l4BC+SCIh3h+8mvOQLnSPWGilhzVZLvtgqAk
-         yH1A5AVZwBYmCDQ84wxdRbQhsHv1lJQWpJX8ChtfA0EqTDN3w+yMPH67FBkVEucyU65m
-         k7+53pdIkVpIQXioBLMvBJCxamqGr3RG/iOa0jZie+abj6fxedtjJxXKjNmSgcxpjFNe
-         XJ5PIwct4d87TjF5ok/ChfOeQ8OUQtP4N946tCxbi74mWHHuirJeDG4s4IOpsbBnufJt
-         kJPpsIuSEB8dDQ49B+IXl2ZvlALIqk3auQYbbd9LqYEgjspsnYSm4IHFqBpuoIuFxzMZ
-         3S4Q==
+        bh=fSpdFjc7VvWagL/3i8kelJ7GlamXJ1UkHyzH3TgYzsU=;
+        b=ZimJP2+LVAkHPCdrjUJbrd2KHTqX81Bf34/Ws8CzCpmROpT+Tyy6AdevPTKgCwSi90
+         MGprCwXiFM9r43UCuJMieJjwmlfD8Vlf50G3zuFiEXP09/URb0wTemqUsnmvVZjJZY6E
+         /3S2NGYhFC2L8U/YYzoE8OIg6dySOuPdyGzqobFuWZ2lJ+9pRGE5DqazhkjexMhclqvO
+         I05jXWTR8i4psFOVWLCXkjXhNosXpJlpnsAefoRAHRy825l1gw237qNz/cJLGQWVIikM
+         1RXTm9PRwXOtqaikcbHAsJlYKVdTkVO1zsKJtGzUEE0VygIQllzpwC3pWtiCQjj8T0lL
+         vmGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578950; x=1798183750;
+        d=1e100.net; s=20260707; t=1797578953; x=1798183753;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fVwstlX4TqV4t08aM7huvenxx2mf4JH8qCSkGi+4og0=;
-        b=NBTKm2ntKwu3HZZleid7XMPv//kQiBFZJcym1dWfhnF3uEFdZbrN6HBkzDxzfSv2lt
-         zh1kCbn7W2xb1nTuGPWJ+AvZVYlUGSjDUe2nFcusvgeET/qtvcit2AUfoqJp6PExq5VJ
-         FMwRV5RFrhaB+bmRegCJqYoIPgz3O9v70BTPeb8tqHB4SSE/LXI1/q8L+LC5kh6NC2Tq
-         BmmqL0eOH/2VIK5cqUY/CTE53AqXr8ae+ItSUzk34ZU3yvp+IUYBfve+McYpO8KmKj3g
-         y/WRAbcYW5Vdk8N5U59j0mmwV7zOnfCJX7ka7qjwQCNp20xmmmefJr+i3dPYuFvVhqnH
-         t1DA==
-X-Forwarded-Encrypted: i=1; AL+hErHNVy7Q6Cx7IoCS8O8egDW0Jr/Hy5sddqZ7mPldZ8PDRgDi+OtNaTLShfpTA7pB7K1vSORTroXke2k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtYj4kOyTxmXSb6zEQaj2PDBt3zHfsZv5GA20ADhlmx/zvmJvr
-	7/ITolBUhtzTneFab6IGKmBiVeWLKS+i8+TIDcdgWMJfQvwdoOo0JfycZRm3hCEaxNirVv6HOEZ
-	kMWVhsYeH3/J3Ii1Yw7QOqw==
-X-Received: from pgcle14-n1.prod.google.com ([2002:a05:6a02:8b8e:10b0:ce1:47f7:7b69])
+        bh=fSpdFjc7VvWagL/3i8kelJ7GlamXJ1UkHyzH3TgYzsU=;
+        b=TbISys6byWkmgEdlKMgrfDuBK+qv3jYTRKNZlcksTFnf6L216pW59bWe6h5DnpFKaN
+         Ze+CDfla++jD1W9AdPuQBzfXNXKPar2c9jECoKDq2TaEqXuhnZ1xi4rySG50dD+27rKJ
+         avs5vCC0IqcgtYAfabyeyQs3BdzO4dc5BVmWxBop0UKoYtpkjCPOrtqDGft+dbNQT0lr
+         rP2lXnORlL8LtFTaoYs5nellgEQSxYYTNXdO9OdPlb7AC42p1gnf9+25sHDo14wgZeDe
+         UlIIiKrzzyI9S0nqYaiaOPYIVTCGNWUgLdCPwcl+9FKehuNCGt3azrdqbEv0Ah2MeWVB
+         864A==
+X-Forwarded-Encrypted: i=1; AL+hErHy1a66V9jQWgAxfpDwrXLglqUAulyX61TlO0zwm6jO//7EmxZsQwN8rFKshKa/ObKUMMy42JF8j2k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZLF8ls8c3LHKlrHfCgHNaR6OSm/AjN3V3ChbLdVIUIB/JKPBM
+	HNxykG+jhzy6jjx5R8rgxjn902DqCDIhlICCBCamwZXnBTn2x4R1nqMtv9XVahIOLSHro7WtPIw
+	kBI3izUBWLu0CBOSUXay1gg==
+X-Received: from pfbmy26-n2.prod.google.com ([2002:a05:6a00:6d5a:20b0:8e1:650:7daf])
  (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:ed12:b0:41d:30b8:7261 with SMTP id adf61e73a8af0-429e9faba95mr5133675637.48.1797578950139;
- Thu, 17 Dec 2026 23:29:10 -0800 (PST)
-Date: Fri, 18 Dec 2026 07:28:34 +0000
+ 2002:a05:6a00:929e:b0:8ef:2a3a:cfaf with SMTP id d2e1a72fcca58-8f22c5d3bb0mr1060595b3a.44.1797578953152;
+ Thu, 17 Dec 2026 23:29:13 -0800 (PST)
+Date: Fri, 18 Dec 2026 07:28:35 +0000
 In-Reply-To: <20261218072840.122022-1-cchihchien@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261218072840.122022-1-cchihchien@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218072840.122022-8-cchihchien@google.com>
-Subject: [PATCH 7/9] PCI/IOV: Enable 10-Bit Tag support for PCIe VFs
+Message-ID: <20261218072840.122022-9-cchihchien@google.com>
+Subject: [PATCH 8/9] PCI: Protect Device Control 2 Register with RMW locking
 From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
@@ -94,121 +94,49 @@ Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>,
 	linux-doc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-When "pci=pcie_tag_bits=10" is set, enable VF 10-Bit Tag Requester in the
-same PCI_SRIOV_CTRL write as VFE/MSE (PCIe r7.0, sec 9.3.3.2) when the PF
-is a PCIe Endpoint advertising PCI_SRIOV_CAP_VF_10BIT_TAG_REQ below a
-10-Bit Tag Completer Root Port and a host bridge without no_ext_tags.
+PCI_EXP_DEVCTL2 holds independent controls on a Root Port, including
+PCI_EXP_DEVCTL2_LTR_EN and PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN, that can be
+updated concurrently via read-modify-write accessors.  For example,
+clearing PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN on a Root Port during hot-remove
+below a Switch Downstream Port can race with pci_bridge_reconfigure_ltr()
+setting PCI_EXP_DEVCTL2_LTR_EN on the same Root Port during a sibling
+function reset (which does not hold pci_rescan_remove_lock).
 
-Re-read PCI_SRIOV_CTRL after writing when 10-bit Tags were requested so
-iov->ctrl stays in sync with hardware (keeping pcie_req_tag_enabled() and
-sriov_restore_state() accurate). Clear PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN
-on err_pcibios and sriov_disable(). Per-VF tag widths are logged uniformly
-by pci_configure_tags() during sriov_add_vfs().
+Add PCI_EXP_DEVCTL2 to the locked cases in
+pcie_capability_clear_and_set_word() so RMW updates to Device Control 2
+are serialized under dev->pcie_cap_lock, matching commit 04af8a399fa4
+("PCI: Protect Link Control 2 Register with RMW locking").
 
-Measured benefit on an ARM64 host with an Intel IPU E2000-class NIC VF
-performing cross-Root-Port P2PDMA reads of accelerator memory: throughput
-increased from 337.5 to 372.4 Gbps (+10.3%) with zero PCIe AER errors.
-
-Based-on-patch-by: Dongdong Liu <liudongdong3@huawei.com>
-Based-on: https://lore.kernel.org/linux-pci/20211030135348.61364-9-liudongdong3@huawei.com/
 Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
 ---
- .../admin-guide/kernel-parameters.txt         | 13 ++++----
- drivers/pci/iov.c                             | 30 +++++++++++++++++--
- 2 files changed, 35 insertions(+), 8 deletions(-)
+ Documentation/PCI/pciebus-howto.rst | 1 +
+ include/linux/pci.h                 | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 7b8b01510ef5..0120840e1266 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -5186,12 +5186,13 @@ Kernel parameters
- 		pcie_tag_bits=N	Tag size the kernel sets on PCIe
- 				Requesters (8 or 10; default 8).  Explicitly
- 				setting 8 clears 10-Bit Tag Requester Enable
--				on all devices, so peer-to-peer DMA works
--				between any pair of devices.  10 sets it on
--				Endpoints that support it, below a Root Port
--				that supports 10-Bit Tag Completer.  Without
--				this option, the kernel does not enable 10-Bit
--				Tags and leaves firmware settings as they are.
-+				on all devices and VFs, so peer-to-peer DMA
-+				works between any pair of devices.  10 sets it
-+				on Endpoints and VFs that support it, below a
-+				Root Port that supports 10-Bit Tag Completer.
-+				Without this option, the kernel does not enable
-+				10-Bit Tags and leaves firmware settings as
-+				they are.
- 		cbiosize=nn[KMG]	The fixed amount of bus space which is
- 				reserved for the CardBus bridge's IO window.
- 				The default value is 256 bytes.
-diff --git a/drivers/pci/iov.c b/drivers/pci/iov.c
-index 9185934a900f..2c506b55c8df 100644
---- a/drivers/pci/iov.c
-+++ b/drivers/pci/iov.c
-@@ -628,7 +628,9 @@ static int sriov_enable(struct pci_dev *dev, int nr_virtfn)
- 	int nres;
- 	u16 initial;
- 	struct resource *res;
-+	struct pci_host_bridge *host;
- 	struct pci_dev *pdev;
-+	struct pci_dev *rp;
- 	struct pci_sriov *iov = dev->sriov;
- 	int bars = 0;
- 	int bus;
-@@ -706,11 +708,33 @@ static int sriov_enable(struct pci_dev *dev, int nr_virtfn)
+diff --git a/Documentation/PCI/pciebus-howto.rst b/Documentation/PCI/pciebus-howto.rst
+index 9cc133ccdeec..a25fae05623f 100644
+--- a/Documentation/PCI/pciebus-howto.rst
++++ b/Documentation/PCI/pciebus-howto.rst
+@@ -219,6 +219,7 @@ RMW Capability accessors (pcie_capability_clear_and_set_word(),
+ pcie_capability_set_word(), and pcie_capability_clear_word()) protect
+ a selected set of PCI Express Capability Registers:
  
- 	pci_iov_set_numvfs(dev, nr_virtfn);
- 	iov->ctrl |= PCI_SRIOV_CTRL_VFE | PCI_SRIOV_CTRL_MSE;
-+	iov->ctrl &= ~PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN;
-+
-+	host = pci_find_host_bridge(dev->bus);
-+	if (host && !host->no_ext_tags &&
-+	    pcie_tag_bits == 10 &&
-+	    pci_pcie_type(dev) == PCI_EXP_TYPE_ENDPOINT &&
-+	    (iov->cap & PCI_SRIOV_CAP_VF_10BIT_TAG_REQ)) {
-+		rp = pcie_find_root_port(dev);
-+		if (rp && pcie_cmpl_tag_cap(rp) >= 10)
-+			iov->ctrl |= PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN;
-+	}
-+
- 	pci_cfg_access_lock(dev);
- 	pci_write_config_word(dev, iov->pos + PCI_SRIOV_CTRL, iov->ctrl);
- 	msleep(100);
- 	pci_cfg_access_unlock(dev);
- 
-+	if (iov->ctrl & PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN) {
-+		u16 ctrl;
-+
-+		if (pci_read_config_word(dev, iov->pos + PCI_SRIOV_CTRL,
-+					 &ctrl) ||
-+		    PCI_POSSIBLE_ERROR(ctrl) ||
-+		    !(ctrl & PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN))
-+			iov->ctrl &= ~PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN;
-+	}
-+
- 	rc = sriov_add_vfs(dev, initial);
- 	if (rc)
- 		goto err_pcibios;
-@@ -721,7 +745,8 @@ static int sriov_enable(struct pci_dev *dev, int nr_virtfn)
- 	return 0;
- 
- err_pcibios:
--	iov->ctrl &= ~(PCI_SRIOV_CTRL_VFE | PCI_SRIOV_CTRL_MSE);
-+	iov->ctrl &= ~(PCI_SRIOV_CTRL_VFE | PCI_SRIOV_CTRL_MSE |
-+		       PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN);
- 	pci_cfg_access_lock(dev);
- 	pci_write_config_word(dev, iov->pos + PCI_SRIOV_CTRL, iov->ctrl);
- 	ssleep(1);
-@@ -753,7 +778,8 @@ static void sriov_disable(struct pci_dev *dev)
- 		return;
- 
- 	sriov_del_vfs(dev);
--	iov->ctrl &= ~(PCI_SRIOV_CTRL_VFE | PCI_SRIOV_CTRL_MSE);
-+	iov->ctrl &= ~(PCI_SRIOV_CTRL_VFE | PCI_SRIOV_CTRL_MSE |
-+		       PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN);
- 	pci_cfg_access_lock(dev);
- 	pci_write_config_word(dev, iov->pos + PCI_SRIOV_CTRL, iov->ctrl);
- 	ssleep(1);
++* Device Control 2 Register
+ * Link Control Register
+ * Root Control Register
+ * Link Control 2 Register
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 8b0c6d0d7efc..353221062493 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -1413,6 +1413,7 @@ static inline int pcie_capability_clear_and_set_word(struct pci_dev *dev,
+ 						     u16 clear, u16 set)
+ {
+ 	switch (pos) {
++	case PCI_EXP_DEVCTL2:
+ 	case PCI_EXP_LNKCTL:
+ 	case PCI_EXP_LNKCTL2:
+ 	case PCI_EXP_RTCTL:
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
