@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626927;
-	b=H6PEOFWltlIH+FO95YCa7+bPqJo3klBrs8TkYNM4Lbx791RpS5pmkRhFJBWUSxrs443u
-	 liuhYRnTAC18GxaDLWl3eyyoWMuydOqRnDUXriWxtu7ae+0XFhc9LG+G+gH76xoj7U005
-	 z2BqSayrp/wx5x7/TPIjqbRwaWdeEXPJYJowLkshuejA0JkOIdppDSY7FkHQUupcxhryN
-	 v9/cDWO+i+sqwWDs1hE5fNlpO2xvcAxaED319WZ62lDglAdJ5gtuyXOy5uI/EcMptTdUM
-	 JptMWtUKffQ9egvp2Z5MmluVjBekHuw48zcPvq+iA/9J8IAbs9VjqtOvwLnlHF4Glvw==
+	t=1797626928;
+	b=4aql5WJuN7EXk/qj89pLyC4O32nKcSW7C3n6j0K0ab+j+sydA9uR/xkMZQ2VtoPjvvAn
+	 1Y55MLweLz1nNNrhP4ZlOYWv+DZkvdI3reyQcGR9AT5UnYWsCl4ig3bH6ywQGm+qFz+WQ
+	 WQfb4CK/GOLXIC1fThCZXmGuoUQE/LdtYFhoK+E3tryEnIX3ahLMZGlRFaSTlVqYjWVdv
+	 Evw65zNx2dmcP6NHH/nCjAab3Km/kNy9vRr/qHr6/wMAmJu99X8v/2DIixkv3aaxUsXJI
+	 DzszL6EFrl1x2Kc3JKuWtHOgUbGUZH6FGB4XX/bMxgrQDs7gHxxkfU4e1Qwo9lBQerg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626928;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=OVKCBqLca8CcctBGsV+9Q4JT9qLkrxqtZiprFcTmbmY=;
-	b=HZyBKzozrT12KXkLKCdsNBOjcCeQHVDBezFer+wW7oFAZE4ltvl6mQxPbGCJPozueaxz
-	 tnQ5VwaPXyVRacICR7Gt1pkJNy16YnlspWeoPaAgE9zJ2CRQ77C4mvhUT2hILfCftcnZo
-	 OTdoJ44pFWzMiKBWM2JEYaOd2r2YgrW3lBS2OXQPB4YZ4NI+yWpnIMGkXc+zFZUb9LZTY
-	 W+q52Jxx3EQzCeih30HOJJIiJhBAint4HzTj74MiNQimxK5CWweeG+tpVwMeD4X9O7wlV
-	 +H6CSzIzNfScnlXSNn8S2JPygp3ZYeWF97XPeRb2kWztl9qIAoDS4HIGiNcFNG4umoQ==
+	bh=shCxMpQnWhzeHOFiOYNpD/SIteO2ZeLbTPyfAEFYJD0=;
+	b=z0KdBxxfuvys8kQIPeQ7Ddlkz/bnXZUHJEICMaEg6FKF0TLrPDLl8BZ0Syd4ttuhN0Nx
+	 PwpZGNfGmhTfzYp5S1Sgf6FJ2HgsFIQMl0eFVfNOrRVFmNNpmTkXgEJzNLMaXPHTfYd8k
+	 JHRnqfDKlEVzAAYIvNtGm3S2oFO9/PCi44jvUeR/kWrAoE4LV0Br9YYLGgp7EmrUs2JAW
+	 bINrvs1HogkS7wyhtMJjzbNkzhMxQQBV2cqSfXoSrbkGHP4BtUfwRmUzle+FpHV3e3QIX
+	 qDM8UZDZT1RMrxLTo7hQ6zdUULO+yrPRdQpLsltYTLq0cJQZBPbe1aD39aMj6bllzHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hPKQXAem;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7D8MeJn;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52244606A692
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 20:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52244606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E19606A6A7
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 20:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E19606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hPKQXAem
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce13c91257dso1625502a12.1
-        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 12:48:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7D8MeJn
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f400b34631so31349125ad.2
+        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 12:48:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797626925; x=1798231725; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797626927; x=1798231727; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OVKCBqLca8CcctBGsV+9Q4JT9qLkrxqtZiprFcTmbmY=;
-        b=hPKQXAemEvT+UzbUWCe6udEWqclO83HLO8+EF9GSvx734A6VP35C31cTPvzZIGlNQS
-         WqS8Oyzi3reIpB5THJ/dFzb8i3rx0GJql+3P2SoiLjYO0nKIoPFsLyTY6BP2YJ58QKtT
-         8XaVoggaztFQS1pWwmUSxLTSWi0RHSg9vCMRQ0wyBA1HvhwVgnLd8k2w9K8W+9r/E/dk
-         zSprc8D5jG8P/0zT0nR+qRmmPW/WG2n/LvSiKUTDJetsggpRDVaMLLT2CYJUYpUtWoKn
-         WhULgshU2fF6vbypuDLIjEnK9GxwODQxtJObw5lGB0kszXOTGkznhkT/d0HxcWH1D5fP
-         o38g==
+        bh=shCxMpQnWhzeHOFiOYNpD/SIteO2ZeLbTPyfAEFYJD0=;
+        b=Y7D8MeJnh7V6a3t3etrrIpAr2WcUXKFy9s+2KXoh2duO7d+Wi0hQvge3jNP3GuhKR+
+         P8ExTk+8/GxW5mggYD+PWstcwWo3c5L7+mFvesmcSA9yxrdri0HoMTUZembY4Ez4fLtp
+         c74QMV3cO5nkrJVauiHLHLKpGjuzcULatIACKT90Bc2TtMicX0vNPt8I57gBjQP9nlp4
+         W8EdmCwzWVbjat5FUFySXZ7haem+w+UhbqPiY+2rB5CbbprIS9QNpcPgSLAJh1LAc3it
+         Yj+Hlg13w7lrRTjnUHQ0IkQXhb6b7pS+luHhI5N/VWIRfkHXBfGgxwjtEkb+3o4QFp+K
+         sd8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797626925; x=1798231725;
+        d=1e100.net; s=20260707; t=1797626927; x=1798231727;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OVKCBqLca8CcctBGsV+9Q4JT9qLkrxqtZiprFcTmbmY=;
-        b=QNmT1F5t6/9K5IrTY6WhLse8bIQtVmLazK61prH3CM8K8Gu35wnKG01tzYgd2oia1G
-         GEaax8TTxMrCtISNDVdQZweUpUn8UlTf1FwvtHRgh8KhGZF0pdbh13ayib/Zap1sJqw5
-         EqCtjvEQN2UlcywmB8sxlv3yBN9vrA+1tn+1qFnfm0vxFSvt10wV7lrJyG1rz3lE4okC
-         lmHbJgcC9v8JmdOtzkyUkFZSvZUW7KGQ5V1lQQxvNLp4nCKQZvUnUyHxbr6gIk3nhifp
-         dnft67MF+VXBIb+DM+oghRwmrEYXxiq3HVEkApTmjR1InkE5hutlJMLsfXIHQUNurPuR
-         34PA==
-X-Forwarded-Encrypted: i=1; AL+hErEnVT9Ksr9+JtU4UqflmfPFpUGOLki9PIhuzU/QtHOIUgVbvrpYoAa0diWh6h1P9wxwW8wKkuWI3ak=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTN0OSGVvcPmgYf+a+Gi2rRwtS+UmNRPO1Ut6X4so9ZWabG3D9
-	8s8O+xxQnY8gdvVSjHP0/jLKBCqbBjS3LWJH2kU0vmyYfHC06Qq3Mg/sEbR8+UH2K3fKJgVwbhQ
-	d050d5xhJQkkhWj5F1VAOAx2H9n+hepIWqw==
-X-Received: from pjnh20.prod.google.com ([2002:a17:90a:8314:b0:3b0:9fec:fbb4])
+        bh=shCxMpQnWhzeHOFiOYNpD/SIteO2ZeLbTPyfAEFYJD0=;
+        b=knlykiW0GQV3TA927OYPsYVcLSgDzH50MeakU8j9zlXyojaV9RicKOgvajkjiiZp6v
+         Y9yCabWeRWLQs+D273JTNgJ2Ocy9cE5rnGy9Bl7LiHA+ngs/BLoiIEREUzmFxNhyOnCx
+         iZ7EGv3lx10JrrxQDNEtloHvZxvsG3k00TZggJ7S4iHd3O50hZzCwQ8indCvG+16GfJX
+         w9BS1lfQigSrTsIrGqBo3MZ3qzuBPGm990TbQUYVW7dnWRIKKc8PLi7PrdFMrL1iwiYd
+         fH2K3VjELw+lVMH7f/h8fIyXpdR2PbQzsdjFFNcilNlznfVdcse2GqNaU9NNhoftqCAc
+         aLRw==
+X-Forwarded-Encrypted: i=1; AL+hErEPScDhQGe0Vup1oe8UiE1/rfSSGzGdZQIdxZqbFuoTO221rH1B3Q0dMnaGF/0tU3DRMGd13eptSs4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH61XxMg4ukJqqyUbV5FcQ7FSF5S294gVqPTYgWKHZov9iV7x0S
+	/Dcew55kNs0wKijpFHeGLlOpyQYCwPb8z5oTFD6GkyB51WXerjNaNHbLc9IBDgutQiZdN+08YDa
+	jtBSiHP/BXPlcz2/2XoHe4Xc2QlDtpcHEcA==
+X-Received: from plgo14.prod.google.com ([2002:a17:902:d4ce:b0:2f5:25b0:2512])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:4f8f:b0:3b4:192c:a4d8 with SMTP id 98e67ed59e1d1-3b96ff8d486mr5661461a91.32.1797626925439;
- Fri, 18 Dec 2026 12:48:45 -0800 (PST)
-Date: Fri, 18 Dec 2026 20:48:43 +0000
+ 2002:a17:903:22ce:b0:2ed:8bce:aa38 with SMTP id d9443c01a7336-2f548899459mr61350725ad.3.1797626926671;
+ Fri, 18 Dec 2026 12:48:46 -0800 (PST)
+Date: Fri, 18 Dec 2026 20:48:45 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,522 +77,699 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218204843.2828619-1-rathodpriyank@google.com>
-Subject: [PATCH v2] PCI/DPC: Handle containment triggered before port enumeration
+Message-ID: <20261218204845.2828767-1-rathodpriyank@google.com>
+Subject: [PATCH v2] PCI/ERR: Don't report recovery of devices disconnected
+ before resume
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
-Cc: "Oliver O'Halloran" <oohall@gmail.com>, linux-kernel@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org
+Cc: "Oliver O'Halloran" <oohall@gmail.com>, Sinan Kaya <okaya@kernel.org>, Keith Busch <kbusch@kernel.org>, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
 Content-Type: text/plain; charset="UTF-8"
 
-While DPC Trigger Status is Set, a Downstream Port holds its LTSSM in
-the Disabled state (PCIe r7.0 sec 7.9.14.4).  DPC interrupts are only
-generated when DPC is triggered while DPC Interrupt Enable is Set, and
-dpc_enable() clears DPC Interrupt Status.  If a port is already in DPC
-when Linux enumerates it, e.g. because firmware triggered DPC before
-handing control to the OS or because a previous failed dpc_reset_link()
-left the port in DPC before the port was removed and its parent bus
-rescanned, nothing ever logs or clears DPC Trigger Status, leaving the
-Link below the port disabled until reboot.
+If a device is disconnected (error_state pci_channel_io_perm_failure),
+stopped, or removed from the bus after error_detected() was broadcast,
+e.g. because of a concurrent surprise or safe removal, report_resume()
+either cannot move it back to pci_channel_io_normal or never sees it at
+all.  In the disconnected case, report_resume() silently skips ->resume()
+while still emitting a PCI_ERS_RESULT_RECOVERED uevent and leaving the
+driver in the frozen state it entered in error_detected(); in the removal
+cases, pcie_do_recovery() still logs and returns success, causing
+edr_handle_event() to report EDR_OST_SUCCESS to firmware even though the
+hierarchy was disconnected or removed.
 
-Handle pre-existing containment synchronously during device capability
-initialization, before scanning behind the bridge or binding port
-services:
+- Track the devices that entered error recovery in report_error_detected()
+  (excluding devices already disconnected or whose pci_dev_set_io_state()
+  fails due to a concurrent disconnect, which vote
+  PCI_ERS_RESULT_DISCONNECT) in a per-invocation array backed by an inline
+  buffer with GFP_NOIO fallback.  Hold a pci_dev reference on each entry
+  until pcie_do_recovery() returns and sort once outside pci_bus_sem.  If
+  growth fails past the inline buffer, continue notifying the remaining
+  devices in report_error_detected() and set status to
+  PCI_ERS_RESULT_DISCONNECT so reset_subordinates() still runs on fatal
+  recovery (clearing DPC containment) before jumping to failed:.
+- Skip untracked devices (via binary search) in report_mmio_enabled(),
+  report_slot_reset(), report_resume(), and report_perm_failure_detected()
+  (which also skips stopped or removed devices, and on OOM still notifies
+  untracked non-disconnected devices past the inline buffer).  This
+  prevents siblings already in pci_channel_io_perm_failure from receiving
+  duplicate perm_failure callbacks or DISCONNECT uevents, prevents devices
+  hot-added after report_error_detected() from receiving unpaired callbacks
+  or masking failure, and avoids shared state races across concurrent
+  pcie_do_recovery() invocations.
+- Mark devices with PCI_DEV_STOPPED in pci_stop_dev() before
+  device_release_driver() so error recovery observes a concurrent safe
+  removal before pci_destroy_dev() sets PCI_DEV_REMOVED, without
+  misclassifying newly probing devices before pci_dev_assign_added() runs.
+- In pci_walk_bridge(), only fall back to invoking the callback on bridge
+  itself when !pci_is_bridge(bridge) (RCEC or RCiEP).  Otherwise a
+  concurrent safe removal that clears bridge->subordinate causes
+  pci_walk_bridge() to invoke report_resume() on the removed bridge,
+  incrementing the resumed count and emitting a spurious RECOVERED uevent.
+- In report_resume(), skip devices marked PCI_DEV_STOPPED or
+  PCI_DEV_REMOVED.  When pci_dev_set_io_state() fails because a tracked
+  device disconnected mid-recovery, invoke
+  error_detected(pci_channel_io_perm_failure), emit
+  PCI_ERS_RESULT_DISCONNECT, and increment resume->disconnected.
+- Treat recovery as failed if bridge itself is disconnected, stopped, or
+  removed (even if report_resume() raced ahead of removal and visited a
+  child first), or if no devices were resumed even though devices were
+  visited in error_detected() or disconnected before resume or the error
+  source is a subordinate device (dev != bridge).  Empty active ports keep
+  their existing behavior.  When recovery fails, log and return
+  PCI_ERS_RESULT_DISCONNECT so edr_handle_event() reports EDR_OST_FAILED
+  to firmware.
+- On fatal failure (both at failed: and when recovery fails after
+  report_resume() with state == pci_channel_io_frozen), clear sticky fatal
+  AER status bits under host->native_aer so subsequent AER interrupts are
+  not stalled, while preserving PCI_ERR_UNC_SURPDN if DPC has concurrently
+  triggered on a hotplug port so a queued dpc_handler() still recognizes
+  surprise removal.
+- If bridge remains active and surviving siblings were resumed while
+  others disconnected, keep returning PCI_ERS_RESULT_RECOVERED (logging
+  the disconnected count) so edr_handle_event() still clears
+  PCI_EXP_DEVSTA on the active Port and reports EDR_OST_SUCCESS rather
+  than telling firmware recovery failed while surviving downstream devices
+  are running live I/O.
 
-- In pci_dpc_init(), when the OS owns DPC on a Root Port or Switch
-  Downstream Port (host->native_dpc && !pcie_ports_disabled), disable
-  DPC triggering and interrupts until dpc_probe() binds so containment
-  cannot trigger without a handler installed.  If DPC Trigger Status is
-  Set, log the containment event (or handle Surprise Down on hot-plug
-  ports), wait until Data Link Layer Link Active and DPC RP Busy read
-  0b (leaving the port in DPC on timeout per PCIe r7.0 sec 6.2.11),
-  clear stale AER, Device Status, and any residual RP PIO Status (which
-  may latch while RP Busy drains or during non-RP-PIO triggers), clear
-  DPC Trigger Status, and wait for the Link to retrain and satisfy reset
-  timing (PCIe r7.0 sec 6.6.1 and 7.9.14.4) unless the Link is disabled
-  or slot power is off.
-- For Surprise Down on a hot-plug port, avoid both stalling ~2 s in
-  pcie_wait_for_link() + pcie_failed_link_retrain() on empty slots and
-  missing present/reinserted cards (or racing pciehp_probe() ->
-  pcie_init() slot power-off) when returning immediately: when
-  PCI_EXP_SLTCTL_IBPD_DISABLE is Set, return immediately if out-of-band
-  PCI_EXP_SLTSTA_PDS is already Set; otherwise wait 20 ms for the LTSSM
-  to leave Disabled (where in-band presence reads 1b regardless of
-  occupancy, PCIe r7.0 Table 4-61) into Detect and run a bounded 100 ms
-  poll for PDS, Link Training, or DLLLA before calling
-  pcie_wait_for_link().
-- In pcie_failed_link_retrain(), bail out when pci_dpc_pending() is
-  true so pci_device_add() does not attempt doomed link retraining or
-  clear LBMS while DPC still holds the Link disabled before
-  pci_dpc_init() runs (if training genuinely fails after DPC clears,
-  pcie_wait_for_link() invokes pcie_failed_link_retrain()).
-- In pci_aer_init(), defer clearing AER and Device Status when
-  pci_dpc_pending() indicates that pci_dpc_init() will handle a
-  pre-existing containment event, so AER error details and Surprise Down
-  status are preserved for logging and surprise-removal detection and
-  cleared afterward (including on wait timeout).
-- Guard dpc_process_rp_pio_error() against a NULL pdev->subordinate
-  (since pci_dpc_init() runs before the subordinate bus is allocated),
-  and check both config read errors and PCI_POSSIBLE_ERROR() across
-  dpc_wait_rp_inactive() and the new pre-existing containment helpers.
-
-Releasing pre-existing containment during pci_dpc_init() rather than
-asynchronously in dpc_probe() avoids waking a threaded IRQ handler under
-forced IRQ threading, avoids racing with port runtime autosuspend or
-pciehp enumeration, allows both hot-plug (including power-controlled)
-and non-hot-plug ports to enumerate their downstream devices during the
-subsequent bridge scan, and avoids re-running pcie_do_recovery() on
-pcieport rebind after subordinate devices have already received
-pci_channel_io_perm_failure.
-
+Fixes: a6bd101b8f84 ("PCI: Unify device inaccessible")
 Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
 Changes in v2:
-- dpc_wait_for_presence(): remove the dead t=0 LNKSTA read when
-  PCI_EXP_SLTCTL_IBPD_DISABLE is Set.  Fast-path return true if
-  out-of-band PCI_EXP_SLTSTA_PDS is already Set; otherwise fall through
-  to the 20 ms Detect settle + bounded 100 ms poll for PDS, Link
-  Training, or DLLLA.
-- Add dpc_clear_rp_pio_status() and call it after dpc_wait_rp_inactive()
-  on the non-Surprise-Down path when pdev->dpc_rp_extensions is set, so
-  residual RP PIO Status bits latched while RP Busy drains (or during
-  non-RP-PIO triggers) do not freeze future RP PIO Header Log / First
-  Error Pointer capture.
-- Avoid unnecessary capability rescans and only gate on
-  pci_dpc_pending() where needed: cache non-zero pdev->dpc_cap in
-  pci_dpc_pending(), check pci_dpc_pending() in pci_aer_init() at
-  enable: after pci_add_ext_cap_save_buffer(), and check it in
-  pcie_failed_link_retrain() only on the pcie_lbms_seen() branch.
+- Track the devices that actually entered recovery in
+  report_error_detected() in a per-invocation array (32-entry inline
+  buffer with GFP_NOIO kvmalloc_array() growth, pci_dev_get() pinning,
+  sort() outside pci_bus_sem, and binary search in
+  pci_ers_detect_contains()).  Skip untracked devices in
+  report_mmio_enabled(), report_slot_reset(), report_resume(), and
+  report_perm_failure_detected() so pre-disconnected siblings do not get
+  duplicate error_detected(pci_channel_io_perm_failure) callbacks or
+  DISCONNECT uevents and devices hot-added mid-recovery do not receive
+  unpaired callbacks or mask failure.  If growth fails with OOM past the
+  inline buffer, continue report_error_detected() across remaining
+  devices, force status to PCI_ERS_RESULT_DISCONNECT (so
+  reset_subordinates() still runs for pci_channel_io_frozen to release
+  DPC containment before jumping to failed:), and let
+  report_perm_failure_detected() still notify untracked non-removed,
+  non-disconnected devices past the inline buffer.
+- In report_error_detected(), treat !pci_dev_set_io_state(dev, state)
+  the same as pci_dev_is_disconnected(dev) (voting
+  PCI_ERS_RESULT_DISCONNECT instead of PCI_ERS_RESULT_NONE), since for
+  frozen/normal states pci_dev_set_io_state() returns false only when
+  the device concurrently transitioned to pci_channel_io_perm_failure;
+  this avoids emitting an unpaired BEGIN_RECOVERY uevent.
+- Add monotonic PCI_DEV_STOPPED in drivers/pci/pci.h, set in
+  pci_stop_dev() before device_release_driver(), and check both
+  PCI_DEV_STOPPED and PCI_DEV_REMOVED via pci_ers_dev_removed() in
+  report_resume(), report_perm_failure_detected(), and
+  pcie_do_recovery().  This closes the safe-removal window between
+  pci_stop_dev() and pci_destroy_dev() without misclassifying newly
+  probing devices before pci_dev_assign_added().
+- Add pci_ers_clear_fatal_status() (used on both post-report_resume()
+  fatal failure and failed:) to clear stale fatal AER bits on an active
+  port while preserving PCI_ERR_UNC_SURPDN when a concurrent surprise
+  removal has re-triggered native DPC on a hot-plug port, reading
+  PCI_ERR_UNCOR_STATUS before PCI_EXP_DPC_STATUS so a surprise removal
+  arriving after the read cannot be cleared by the RW1CS write.
 
 Testing:
 I verified this patch on both bare-metal hardware and QEMU q35:
 
 1. Bare-metal x86_64 server with an isolated PCIe Root Port (supporting
-   RP Extensions, Software Trigger, AER, and Data Link Layer Link Active
-   Reporting) connected to a PCIe SATA AHCI endpoint (tested on v1;
-   the v2 delta preserves the exact clearing sequence and adds
-   post-drain RP PIO Status clearing and IBPD_DISABLE fallback polling):
-   - Pre-existing DPC containment: after unbinding and removing the
-     endpoint and unbinding the AER and DPC port service drivers, I
-     latched DPC containment via DPC Software Trigger (DPC Trigger
-     Status=1, DLLLA=0), armed DPC Trigger and Interrupt Enable, removed
-     the Root Port via sysfs, and triggered a PCI bus rescan. Without
-     this patch, the Root Port remains stuck in containment with the
-     link down, disables its memory bridge window as unused, and fails
-     to enumerate the downstream endpoint even after dpc_probe() binds.
-     With this patch, pci_dpc_init() logs the pre-existing containment
-     event, clears DPC Trigger Status, retrains the link (DLLLA=1),
-     reassigns the memory bridge window, and allows the downstream
-     endpoint to enumerate and bind ahci cleanly (0 warnings or MCEs).
-   - Pre-armed DPC Control without trigger: verified via
-     /sys/bus/pci_express/drivers_autoprobe=0 that pci_dpc_init() clears
-     pre-armed DPC Trigger and Interrupt Enable bits before dpc_probe()
-     binds.
+   DPC Software Trigger, RP Extensions, and native AER) connected to an
+   NVMe SSD bound to the nvme driver, capturing kernel uevents via
+   udevadm monitor and recovery traces via ftrace function_graph
+   (tested on v1; exact v2 fixes verified on QEMU q35 below):
+   - Control (normal recovery): succeeds unchanged on both base and
+     patched kernels (nvme resets and resumes,
+     ERROR_EVENT=SUCCESSFUL_RECOVERY is emitted, and I/O continues).
+   - Pure userspace removal of the NVMe endpoint via sysfs during
+     dpc_reset_link() (after report_error_detected() visited the
+     endpoint, leaving 0 devices for report_resume()): without this
+     patch, pcie_do_recovery() falsely logs "device recovery successful"
+     and returns PCI_ERS_RESULT_RECOVERED; with this patch, it clears
+     fatal AER status on the Root Port, logs "device recovery failed",
+     and returns PCI_ERS_RESULT_DISCONNECT.
+   - Marking the NVMe endpoint disconnected (pci_channel_io_perm_failure)
+     right after dpc_reset_link() returns and before report_resume()
+     runs (via a kretprobe test module): without this patch,
+     report_resume() skips ->resume() without notifying nvme of
+     permanent failure, still emits ERROR_EVENT=SUCCESSFUL_RECOVERY
+     (DEVICE_ONLINE=1), skips clearing fatal AER status, and returns
+     PCI_ERS_RESULT_RECOVERED; with this patch, report_resume() invokes
+     nvme's error_detected(pci_channel_io_perm_failure), emits
+     ERROR_EVENT=FAILED_RECOVERY (DEVICE_ONLINE=0), clears fatal AER
+     status on the Root Port, logs "device recovery failed", and returns
+     PCI_ERS_RESULT_DISCONNECT (0 warnings or MCEs).
 
-2. QEMU q35 (exact v2 commit, CONFIG_PROVE_LOCKING=y,
-   CONFIG_DEBUG_ATOMIC_SLEEP=y) with an occupied Root Port (e1000e) and
-   an empty hot-plug Root Port using a pci_ops proxy emulating DPC with
-   RP Extensions and RP PIO Log Size 4 (11/11 tests passed, 0 splats):
-   - Pre-existing AER DLP and RP PIO + RP Busy drain (NULL subordinate),
-     RP Busy / DLLLA timeouts leaving DPC Trigger Status Set while
-     clearing AER/Device Status, and normal enumeration clearing stale
-     Interrupt Status + pre-armed DPC Control.
-   - IBPD_DISABLE=1 with PDS=1 fast-path (0 ms wait), IBPD_DISABLE=1
-     with PDS=0 and delayed LT/DLLLA (35 ms) on an occupied slot
-     (succeeds instead of false-bailing at t=0), and IBPD_DISABLE=1 with
-     PDS=0 on an empty slot (bounded ~120 ms exit).
-   - RP_PIO_STATUS re-latched during RP_BUSY drain on both RP PIO and
-     non-RP-PIO triggers: cleared cleanly after dpc_wait_rp_inactive()
-     before releasing DPC Trigger Status.
+2. QEMU q35 (exact v2 commit, pcie_ports=native, CONFIG_PROVE_LOCKING=y,
+   CONFIG_DEBUG_ATOMIC_SLEEP=y) with fatal AER (MALF_TLP / SDN)
+   injection (10/10 tests passed, 0 lockdep/WARN/atomic-sleep splats):
+   - Baseline matrix: normal recovery on stock e1000e, single endpoint
+     disconnected before report_resume() (verifying MALF_TLP cleared to
+     0x0), bridge safe-removed (bridge->subordinate == NULL,
+     PCI_DEV_REMOVED set), endpoint marked PCI_DEV_REMOVED, and partial
+     1-of-2 sibling disconnect ("device recovery successful (1
+     disconnected)").
+   - v1-FAIL -> v2-PASS regressions:
+     * Pre-disconnected sibling B stays skipped on both normal recovery
+       and failed: recovery of sibling A (0 duplicate perm_failure
+       callbacks or DISCONNECT uevents).
+     * Safe-removal window after pci_stop_dev() and before
+       pci_destroy_dev(): PCI_DEV_STOPPED prevents spurious RECOVERED
+       uevent and reports "device recovery failed".
+     * Device hot-added mid-recovery (e1000e): v1 triggered an unpaired
+       ->resume() WARNING in __pci_enable_msix_range() (msi.c:816); v2
+       skips the hot-added device cleanly with 0 splats and reports
+       "device recovery failed".
+     * Concurrent fatal MALF_TLP + SURPDN (0x00040020) on a hot-plug
+       port with DPC Trigger Status Set: v1 wiped both to 0x0; v2 clears
+       MALF_TLP and preserves SURPDN (0x00000020) for queued
+       dpc_handler().
 
- drivers/pci/pci.h      |   2 +
- drivers/pci/pcie/aer.c |  11 +-
- drivers/pci/pcie/dpc.c | 284 +++++++++++++++++++++++++++++++++++++----
- drivers/pci/quirks.c   |   2 +
- 4 files changed, 270 insertions(+), 29 deletions(-)
+Note on overlap: this patch touches drivers/pci/pcie/err.c alongside my
+separate 4-patch PCI/ERR recovery series ("PCI/ERR: Release pci_bus_sem
+around error recovery callbacks", etc.); I am happy to rebase it on top
+of that series if preferred.
+
+ drivers/pci/pci.h      |   1 +
+ drivers/pci/pcie/err.c | 321 +++++++++++++++++++++++++++++++++++------
+ drivers/pci/remove.c   |   2 +
+ 3 files changed, 280 insertions(+), 44 deletions(-)
 
 diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 063fd30c93f4..0d287b9807ff 100644
+index 063fd30c93f4..f59d6ab047a1 100644
 --- a/drivers/pci/pci.h
 +++ b/drivers/pci/pci.h
-@@ -964,6 +964,7 @@ struct rcec_ea {
- void pci_save_dpc_state(struct pci_dev *dev);
- void pci_restore_dpc_state(struct pci_dev *dev);
- void pci_dpc_init(struct pci_dev *pdev);
-+bool pci_dpc_pending(struct pci_dev *pdev);
- void dpc_process_error(struct pci_dev *pdev);
- pci_ers_result_t dpc_reset_link(struct pci_dev *pdev);
- bool pci_dpc_recovered(struct pci_dev *pdev);
-@@ -972,6 +973,7 @@ unsigned int dpc_tlp_log_len(struct pci_dev *dev);
- static inline void pci_save_dpc_state(struct pci_dev *dev) { }
- static inline void pci_restore_dpc_state(struct pci_dev *dev) { }
- static inline void pci_dpc_init(struct pci_dev *pdev) { }
-+static inline bool pci_dpc_pending(struct pci_dev *pdev) { return false; }
- static inline bool pci_dpc_recovered(struct pci_dev *pdev) { return false; }
- #endif
+@@ -846,6 +846,7 @@ static inline int pci_dev_set_disconnected(struct pci_dev *dev, void *unused)
+ #define PCI_LINK_CHANGING 5
+ #define PCI_LINK_LBMS_SEEN	6
+ #define PCI_DEV_ALLOW_BINDING 7
++#define PCI_DEV_STOPPED 8
  
-diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index 1973b6eba6b3..1b2863a461d5 100644
---- a/drivers/pci/pcie/aer.c
-+++ b/drivers/pci/pcie/aer.c
-@@ -438,10 +438,17 @@ void pci_aer_init(struct pci_dev *dev)
- 					       dev->aer_cap + PCI_ERR_COR_MASK,
- 					       PCI_ERR_COR_ADV_NFAT, 0);
+ static inline void pci_dev_assign_added(struct pci_dev *dev)
+ {
+diff --git a/drivers/pci/pcie/err.c b/drivers/pci/pcie/err.c
+index a450146fb285..d2825d49fc36 100644
+--- a/drivers/pci/pcie/err.c
++++ b/drivers/pci/pcie/err.c
+@@ -18,6 +18,8 @@
+ #include <linux/kernel.h>
+ #include <linux/errno.h>
+ #include <linux/aer.h>
++#include <linux/slab.h>
++#include <linux/sort.h>
+ #include "portdrv.h"
+ #include "../pci.h"
  
--	pci_aer_clear_status(dev);
- enable:
--	if (pcie_aer_is_native(dev))
-+	/*
-+	 * If OS-owned DPC is already triggered on this port, preserve AER
-+	 * and Device Status registers so pci_dpc_init() can inspect and
-+	 * clear them when releasing containment.
-+	 */
-+	if (pcie_aer_is_native(dev) && !pci_dpc_pending(dev)) {
-+		if (dev->aer_cap)
-+			pci_aer_clear_status(dev);
- 		pcie_clear_device_status(dev);
-+	}
- 
- 	if (pci_aer_available())
- 		pci_enable_pcie_error_reporting(dev);
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index e030811a43c7..505d371d9882 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -123,11 +123,14 @@ static int dpc_wait_rp_inactive(struct pci_dev *pdev)
- 	u16 cap = pdev->dpc_cap, status;
- 
- 	pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status);
--	while (status & PCI_EXP_DPC_RP_BUSY &&
--					!time_after(jiffies, timeout)) {
-+	while (!PCI_POSSIBLE_ERROR(status) &&
-+	       (status & PCI_EXP_DPC_RP_BUSY) &&
-+	       !time_after(jiffies, timeout)) {
- 		msleep(10);
- 		pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status);
- 	}
-+	if (PCI_POSSIBLE_ERROR(status))
-+		return -ENODEV;
- 	if (status & PCI_EXP_DPC_RP_BUSY) {
- 		pci_warn(pdev, "root port still busy\n");
- 		return -EBUSY;
-@@ -210,7 +213,7 @@ static void dpc_process_rp_pio_error(struct pci_dev *pdev)
- 	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
- 			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
- 			  dpc_tlp_log_len(pdev),
--			  pdev->subordinate->flit_mode,
-+			  pdev->subordinate && pdev->subordinate->flit_mode,
- 			  &tlp_log);
- 	pcie_print_tlp_log(pdev, &tlp_log, KERN_ERR, dev_fmt(""));
- 
-@@ -409,44 +412,271 @@ static irqreturn_t dpc_irq(int irq, void *context)
- 	return IRQ_HANDLED;
+@@ -50,9 +52,151 @@ static pci_ers_result_t merge_result(enum pci_ers_result orig,
+ 	return orig;
  }
  
--void pci_dpc_init(struct pci_dev *pdev)
-+static bool pci_dpc_is_native(struct pci_dev *pdev)
- {
--	u16 cap;
-+	struct pci_host_bridge *host = pci_find_host_bridge(pdev->bus);
-+	int type = pci_pcie_type(pdev);
- 
--	pdev->dpc_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_DPC);
--	if (!pdev->dpc_cap)
-+	return (type == PCI_EXP_TYPE_ROOT_PORT ||
-+		type == PCI_EXP_TYPE_DOWNSTREAM) &&
-+	       host->native_dpc && !pcie_ports_disabled;
++static bool pci_ers_dev_removed(const struct pci_dev *dev)
++{
++	return test_bit(PCI_DEV_STOPPED, &dev->priv_flags) ||
++	       test_bit(PCI_DEV_REMOVED, &dev->priv_flags);
 +}
 +
-+/**
-+ * pci_dpc_pending - whether native DPC will handle a pre-existing trigger
-+ * @pdev: PCI device
-+ *
-+ * Return: true if @pdev is a Downstream Port with OS-owned DPC whose DPC
-+ * Trigger Status is Set.  Used during enumeration so pcie_failed_link_retrain()
-+ * skips doomed retraining while DPC holds the Link disabled and pci_aer_init()
-+ * preserves AER and Device Status registers until pci_dpc_init() logs and
-+ * clears the containment event.
-+ */
-+bool pci_dpc_pending(struct pci_dev *pdev)
++#ifdef CONFIG_PCIE_DPC
++static bool pci_ers_dpc_triggered(struct pci_dev *dev)
 +{
-+	u16 dpc = pdev->dpc_cap;
++	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
 +	u16 status;
 +
-+	if (!pci_dpc_is_native(pdev))
++	if (!dev->is_hotplug_bridge || !dev->dpc_cap || !host->native_dpc)
 +		return false;
 +
-+	if (!dpc) {
-+		dpc = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_DPC);
-+		if (!dpc)
-+			return false;
-+		pdev->dpc_cap = dpc;
-+	}
-+
-+	if (pci_read_config_word(pdev, dpc + PCI_EXP_DPC_STATUS, &status) ||
-+	    PCI_POSSIBLE_ERROR(status))
++	if (pci_read_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_STATUS,
++				 &status) || PCI_POSSIBLE_ERROR(status))
 +		return false;
 +
 +	return status & PCI_EXP_DPC_STATUS_TRIGGER;
 +}
-+
-+static bool dpc_wait_for_presence(struct pci_dev *pdev)
++#else
++static bool pci_ers_dpc_triggered(struct pci_dev *dev)
 +{
-+	unsigned long timeout;
-+	u16 sltctl, sltsta, lnksta;
-+
-+	if (pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &sltctl) ||
-+	    PCI_POSSIBLE_ERROR(sltctl))
-+		return false;
-+
-+	/*
-+	 * When In-Band PD Disable is Set, Presence Detect State reflects
-+	 * out-of-band PRSNT# immediately (PCIe r7.0 sec 7.5.3.10, 7.5.3.11).
-+	 * Return immediately if a card is already detected; otherwise fall
-+	 * through to poll PDS, Link Training, and DLLLA in case PRSNT# is
-+	 * unwired or still mating once the LTSSM leaves Disabled.
-+	 */
-+	if (sltctl & PCI_EXP_SLTCTL_IBPD_DISABLE) {
-+		if (pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &sltsta) ||
-+		    PCI_POSSIBLE_ERROR(sltsta))
-+			return false;
-+		if (sltsta & PCI_EXP_SLTSTA_PDS)
-+			return true;
-+	}
-+
-+	/*
-+	 * While DPC holds the LTSSM in Disabled, in-band presence detect
-+	 * reads 1b regardless of slot occupancy, then drops to 0b in Detect
-+	 * until Receiver Detection moves an occupied slot into Polling
-+	 * (PCIe r7.0 Table 4-61).  Give the Port time to enter Detect so an
-+	 * empty slot clears PDS, then poll long enough for Detect.Quiet
-+	 * (12 ms +50%) and Detect.Active (up to 12 ms +50%) to detect a
-+	 * present or reinserted device (PCIe r7.0 sec 4.2.7.1, 6.6.1).
-+	 */
-+	msleep(20);
-+	timeout = jiffies + msecs_to_jiffies(100);
-+
-+	for (;;) {
-+		if (pcie_capability_read_word(pdev, PCI_EXP_SLTSTA, &sltsta) ||
-+		    PCI_POSSIBLE_ERROR(sltsta) ||
-+		    pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta) ||
-+		    PCI_POSSIBLE_ERROR(lnksta))
-+			return false;
-+
-+		if ((sltsta & PCI_EXP_SLTSTA_PDS) ||
-+		    (lnksta & (PCI_EXP_LNKSTA_DLLLA | PCI_EXP_LNKSTA_LT)))
-+			return true;
-+
-+		if (time_after(jiffies, timeout))
-+			return false;
-+
-+		msleep(20);
-+	}
++	return false;
 +}
++#endif
 +
-+static void dpc_clear_rp_pio_status(struct pci_dev *pdev)
++static void pci_ers_clear_fatal_status(struct pci_dev *dev)
 +{
-+	u16 cap = pdev->dpc_cap;
-+	u32 status;
++	int aer = dev->aer_cap;
++	u32 status, sev;
 +
-+	if (pci_read_config_dword(pdev, cap + PCI_EXP_DPC_RP_PIO_STATUS,
-+				  &status) ||
++	if (!aer || !pcie_aer_is_native(dev))
++		return;
++
++	/* Clear status bits for ERR_FATAL errors only */
++	if (pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS, &status) ||
 +	    PCI_POSSIBLE_ERROR(status))
- 		return;
- 
--	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
--	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
++		return;
++	if (pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, &sev) ||
++	    PCI_POSSIBLE_ERROR(sev))
++		return;
++
++	status &= sev;
++
++	/*
++	 * Preserve PCI_ERR_UNC_SURPDN when a concurrent surprise removal
++	 * has triggered DPC, so a queued dpc_handler() still recognizes it
++	 * in dpc_is_surprise_removal().  Read UNCOR_STATUS above before
++	 * checking DPC trigger so a surprise removal arriving after the
++	 * read cannot have its newly latched SURPDN cleared here.
++	 */
++	if ((status & PCI_ERR_UNC_SURPDN) && pci_ers_dpc_triggered(dev))
++		status &= ~PCI_ERR_UNC_SURPDN;
++
 +	if (status)
-+		pci_write_config_dword(pdev, cap + PCI_EXP_DPC_RP_PIO_STATUS,
-+				       status);
++		pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_STATUS, status);
 +}
 +
-+static void dpc_clear_pre_existing_containment(struct pci_dev *pdev)
++#define PCI_ERS_INLINE_DEVS 32
++
++struct pci_ers_detect_data {
++	pci_ers_result_t status;
++	unsigned int visited;
++	struct pci_dev *inline_devs[PCI_ERS_INLINE_DEVS];
++	struct pci_dev **devs;
++	unsigned int nr_devs;
++	unsigned int cap;
++	bool oom;
++};
++
++static void pci_ers_detect_add(struct pci_ers_detect_data *detect,
++			       struct pci_dev *dev)
 +{
-+	u16 cap = pdev->dpc_cap, status, ctl, lnkctl, sltctl;
-+	bool surpdn;
-+	u32 sltcap;
++	struct pci_dev **new_devs;
++	unsigned int new_cap;
 +
-+	if (!pci_dpc_is_native(pdev))
++	if (detect->oom)
 +		return;
 +
-+	/*
-+	 * Disable DPC triggering and interrupts until dpc_probe() binds so
-+	 * containment cannot trigger while no DPC handler is installed.
-+	 */
-+	if (pci_read_config_word(pdev, cap + PCI_EXP_DPC_CTL, &ctl) ||
-+	    PCI_POSSIBLE_ERROR(ctl))
-+		return;
-+	if (ctl & (PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_INT_EN)) {
-+		ctl &= ~(PCI_EXP_DPC_CTL_EN_MASK | PCI_EXP_DPC_CTL_INT_EN);
-+		pci_write_config_word(pdev, cap + PCI_EXP_DPC_CTL, ctl);
-+	}
-+
-+	if (pci_read_config_word(pdev, cap + PCI_EXP_DPC_STATUS, &status) ||
-+	    PCI_POSSIBLE_ERROR(status))
-+		return;
-+
-+	if (!(status & PCI_EXP_DPC_STATUS_TRIGGER)) {
-+		if (status & PCI_EXP_DPC_STATUS_INTERRUPT)
-+			pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
-+					      PCI_EXP_DPC_STATUS_INTERRUPT);
-+		return;
-+	}
-+
-+	pci_info(pdev, "port already in DPC, status:%#06x\n", status);
-+
-+	surpdn = dpc_is_surprise_removal(pdev);
-+	if (!surpdn)
-+		dpc_process_error(pdev);
-+
-+	if (status & PCI_EXP_DPC_STATUS_INTERRUPT)
-+		pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
-+				      PCI_EXP_DPC_STATUS_INTERRUPT);
-+
-+	/*
-+	 * PCIe r7.0 sec 6.2.11 requires leaving the port in DPC until
-+	 * Data Link Layer Link Active and DPC RP Busy read 0b.
-+	 */
-+	if (!pcie_wait_for_link(pdev, false)) {
-+		pci_err(pdev, "Data Link Layer Link Active not cleared in 1000 msec\n");
-+		goto err_clear_aer;
-+	}
-+
-+	if (pdev->dpc_rp_extensions && dpc_wait_rp_inactive(pdev))
-+		goto err_clear_aer;
-+
-+	if (surpdn) {
-+		/*
-+		 * Clear AER status unconditionally, matching
-+		 * dpc_handle_surprise_removal(), because
-+		 * dpc_is_surprise_removal() checks PCI_ERR_UNC_SURPDN
-+		 * regardless of native AER ownership.
-+		 */
-+		pci_aer_raw_clear_status(pdev);
-+		pci_clear_surpdn_errors(pdev);
-+		if (pcie_aer_is_native(pdev))
-+			pcie_clear_device_status(pdev);
-+	} else {
-+		if (pdev->dpc_rp_extensions)
-+			dpc_clear_rp_pio_status(pdev);
-+		if (pcie_aer_is_native(pdev)) {
-+			pci_aer_clear_status(pdev);
-+			pcie_clear_device_status(pdev);
-+		}
-+	}
-+
-+	pci_write_config_word(pdev, cap + PCI_EXP_DPC_STATUS,
-+			      PCI_EXP_DPC_STATUS_TRIGGER);
-+
-+	/*
-+	 * Wait for the Link to retrain and honor PCIe r7.0 sec 6.6.1 and
-+	 * 7.9.14.4 reset timing before scanning the downstream bus, unless
-+	 * the Link is disabled, slot power is off, or a hot-plug Surprise
-+	 * Down left the slot empty.
-+	 */
-+	if (pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &lnkctl) ||
-+	    PCI_POSSIBLE_ERROR(lnkctl) || (lnkctl & PCI_EXP_LNKCTL_LD))
-+		return;
-+
-+	if (pcie_capability_read_dword(pdev, PCI_EXP_SLTCAP, &sltcap) ||
-+	    PCI_POSSIBLE_ERROR(sltcap))
-+		return;
-+
-+	if (sltcap & PCI_EXP_SLTCAP_PCP) {
-+		if (pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &sltctl) ||
-+		    PCI_POSSIBLE_ERROR(sltctl) ||
-+		    (sltctl & PCI_EXP_SLTCTL_PCC))
++	if (detect->nr_devs == detect->cap) {
++		if (detect->cap > UINT_MAX / 2) {
++			detect->oom = true;
 +			return;
++		}
++		new_cap = detect->cap * 2;
++		new_devs = kvmalloc_array(new_cap, sizeof(*new_devs), GFP_NOIO);
++		if (!new_devs) {
++			detect->oom = true;
++			return;
++		}
++		memcpy(new_devs, detect->devs,
++		       detect->nr_devs * sizeof(*new_devs));
++		if (detect->devs != detect->inline_devs)
++			kvfree(detect->devs);
++		detect->devs = new_devs;
++		detect->cap = new_cap;
 +	}
 +
-+	if (surpdn && !dpc_wait_for_presence(pdev))
-+		return;
-+
-+	pcie_wait_for_link(pdev, true);
-+	return;
-+
-+err_clear_aer:
-+	if (pcie_aer_is_native(pdev)) {
-+		pci_aer_clear_status(pdev);
-+		pcie_clear_device_status(pdev);
-+	}
++	detect->devs[detect->nr_devs++] = pci_dev_get(dev);
 +}
 +
-+static void dpc_init_rp_extensions(struct pci_dev *pdev)
++static int pci_ers_cmp_dev_ptr(const void *a, const void *b)
 +{
-+	u16 cap, flags;
++	unsigned long pa = (unsigned long)*(const struct pci_dev * const *)a;
++	unsigned long pb = (unsigned long)*(const struct pci_dev * const *)b;
 +
-+	if (pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap) ||
-+	    PCI_POSSIBLE_ERROR(cap) || !(cap & PCI_EXP_DPC_CAP_RP_EXT))
- 		return;
- 
- 	pdev->dpc_rp_extensions = true;
- 
- 	/* Quirks may set dpc_rp_log_size if device or firmware is buggy */
--	if (!pdev->dpc_rp_log_size) {
--		u16 flags;
--		int ret;
-+	if (pdev->dpc_rp_log_size)
-+		return;
- 
--		ret = pcie_capability_read_word(pdev, PCI_EXP_FLAGS, &flags);
--		if (ret)
--			return;
-+	if (pcie_capability_read_word(pdev, PCI_EXP_FLAGS, &flags) ||
-+	    PCI_POSSIBLE_ERROR(flags))
-+		return;
- 
--		pdev->dpc_rp_log_size =
--				FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE, cap);
--		if (FIELD_GET(PCI_EXP_FLAGS_FLIT, flags))
--			pdev->dpc_rp_log_size += FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE4,
--							   cap) << 4;
--
--		if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
--		    pdev->dpc_rp_log_size > PCIE_STD_MAX_TLP_HEADERLOG + 1) {
--			pci_err(pdev, "RP PIO log size %u is invalid\n",
--				pdev->dpc_rp_log_size);
--			pdev->dpc_rp_log_size = 0;
--		}
-+	pdev->dpc_rp_log_size = FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE, cap);
-+	if (FIELD_GET(PCI_EXP_FLAGS_FLIT, flags))
-+		pdev->dpc_rp_log_size += FIELD_GET(PCI_EXP_DPC_RP_PIO_LOG_SIZE4,
-+						   cap) << 4;
++	return cmp_int(pa, pb);
++}
 +
-+	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
-+	    pdev->dpc_rp_log_size > PCIE_STD_MAX_TLP_HEADERLOG + 1) {
-+		pci_err(pdev, "RP PIO log size %u is invalid\n",
-+			pdev->dpc_rp_log_size);
-+		pdev->dpc_rp_log_size = 0;
++static bool pci_ers_detect_contains(const struct pci_ers_detect_data *detect,
++				    const struct pci_dev *dev)
++{
++	unsigned long target = (unsigned long)dev;
++	unsigned int lo = 0, hi = detect->nr_devs;
++
++	while (lo < hi) {
++		unsigned int mid = lo + (hi - lo) / 2;
++		unsigned long cur = (unsigned long)detect->devs[mid];
++
++		if (cur == target)
++			return true;
++		if (cur < target)
++			lo = mid + 1;
++		else
++			hi = mid;
++	}
++
++	return false;
++}
++
++static void pci_ers_detect_cleanup(struct pci_ers_detect_data *detect)
++{
++	unsigned int i;
++
++	for (i = 0; i < detect->nr_devs; i++)
++		pci_dev_put(detect->devs[i]);
++	if (detect->devs != detect->inline_devs)
++		kvfree(detect->devs);
++}
++
+ static int report_error_detected(struct pci_dev *dev,
+ 				 pci_channel_state_t state,
+-				 enum pci_ers_result *result)
++				 struct pci_ers_detect_data *detect)
+ {
+ 	struct pci_driver *pdrv;
+ 	pci_ers_result_t vote;
+@@ -60,32 +204,33 @@ static int report_error_detected(struct pci_dev *dev,
+ 
+ 	device_lock(&dev->dev);
+ 	pdrv = dev->driver;
+-	if (pci_dev_is_disconnected(dev)) {
++	if (pci_dev_is_disconnected(dev) || !pci_dev_set_io_state(dev, state)) {
+ 		vote = PCI_ERS_RESULT_DISCONNECT;
+-	} else if (!pci_dev_set_io_state(dev, state)) {
+-		pci_info(dev, "can't recover (state transition %u -> %u invalid)\n",
+-			dev->error_state, state);
+-		vote = PCI_ERS_RESULT_NONE;
+-	} else if (!pdrv || !pdrv->err_handler ||
+-		   !pdrv->err_handler->error_detected) {
+-		/*
+-		 * If any device in the subtree does not have an error_detected
+-		 * callback, PCI_ERS_RESULT_NO_AER_DRIVER prevents subsequent
+-		 * error callbacks of "any" device in the subtree, and will
+-		 * exit in the disconnected error state.
+-		 */
+-		if (dev->hdr_type != PCI_HEADER_TYPE_BRIDGE) {
+-			vote = PCI_ERS_RESULT_NO_AER_DRIVER;
+-			pci_info(dev, "can't recover (no error_detected callback)\n");
++	} else {
++		pci_ers_detect_add(detect, dev);
++		if (!pdrv || !pdrv->err_handler ||
++		    !pdrv->err_handler->error_detected) {
++			/*
++			 * If any device in the subtree does not have an
++			 * error_detected callback, PCI_ERS_RESULT_NO_AER_DRIVER
++			 * prevents subsequent error callbacks of "any" device
++			 * in the subtree, and will exit in the disconnected
++			 * error state.
++			 */
++			if (dev->hdr_type != PCI_HEADER_TYPE_BRIDGE) {
++				vote = PCI_ERS_RESULT_NO_AER_DRIVER;
++				pci_info(dev, "can't recover (no error_detected callback)\n");
++			} else {
++				vote = PCI_ERS_RESULT_NONE;
++			}
+ 		} else {
+-			vote = PCI_ERS_RESULT_NONE;
++			err_handler = pdrv->err_handler;
++			vote = err_handler->error_detected(dev, state);
+ 		}
+-	} else {
+-		err_handler = pdrv->err_handler;
+-		vote = err_handler->error_detected(dev, state);
  	}
+ 	pci_uevent_ers(dev, vote);
+-	*result = merge_result(*result, vote);
++	detect->status = merge_result(detect->status, vote);
++	detect->visited++;
+ 	device_unlock(&dev->dev);
+ 	return 0;
+ }
+@@ -114,10 +259,19 @@ static int report_normal_detected(struct pci_dev *dev, void *data)
+ 
+ static int report_perm_failure_detected(struct pci_dev *dev, void *data)
+ {
++	const struct pci_ers_detect_data *detect = data;
+ 	struct pci_driver *pdrv;
+ 	const struct pci_error_handlers *err_handler;
+ 
++	if (!detect->oom && !pci_ers_detect_contains(detect, dev))
++		return 0;
++
+ 	device_lock(&dev->dev);
++	if (pci_ers_dev_removed(dev))
++		goto unlock;
++	if (detect->oom && pci_dev_is_disconnected(dev) &&
++	    !pci_ers_detect_contains(detect, dev))
++		goto unlock;
+ 	pdrv = dev->driver;
+ 	if (!pdrv || !pdrv->err_handler || !pdrv->err_handler->error_detected)
+ 		goto out;
+@@ -126,16 +280,21 @@ static int report_perm_failure_detected(struct pci_dev *dev, void *data)
+ 	err_handler->error_detected(dev, pci_channel_io_perm_failure);
+ out:
+ 	pci_uevent_ers(dev, PCI_ERS_RESULT_DISCONNECT);
++unlock:
+ 	device_unlock(&dev->dev);
+ 	return 0;
  }
  
-+void pci_dpc_init(struct pci_dev *pdev)
-+{
-+	if (!pdev->dpc_cap)
-+		pdev->dpc_cap = pci_find_ext_capability(pdev,
-+							PCI_EXT_CAP_ID_DPC);
-+	if (!pdev->dpc_cap)
-+		return;
-+
-+	dpc_init_rp_extensions(pdev);
-+	dpc_clear_pre_existing_containment(pdev);
-+}
-+
- static void dpc_enable(struct pcie_device *dev)
+ static int report_mmio_enabled(struct pci_dev *dev, void *data)
  {
- 	struct pci_dev *pdev = dev->port;
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index d48c86b0ea34..c312acd920cf 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -114,6 +114,8 @@ int pcie_failed_link_retrain(struct pci_dev *dev)
- 	} else if (PCIE_LNKCTL2_TLS2SPEED(oldlnkctl2) == PCIE_SPEED_2_5GT) {
- 		return ret;
- 	} else if (pcie_lbms_seen(dev, lnksta)) {
-+		if (pci_dpc_pending(dev))
-+			return ret;
- 		pci_info(dev, "broken device, retraining non-functional downstream link at 2.5GT/s\n");
- 		ret = pcie_set_target_speed(dev, PCIE_SPEED_2_5GT, false);
- 		if (ret)
++	struct pci_ers_detect_data *detect = data;
+ 	struct pci_driver *pdrv;
+-	pci_ers_result_t vote, *result = data;
++	pci_ers_result_t vote;
+ 	const struct pci_error_handlers *err_handler;
+ 
++	if (!pci_ers_detect_contains(detect, dev))
++		return 0;
++
+ 	device_lock(&dev->dev);
+ 	pdrv = dev->driver;
+ 	if (!pdrv || !pdrv->err_handler || !pdrv->err_handler->mmio_enabled)
+@@ -143,7 +302,7 @@ static int report_mmio_enabled(struct pci_dev *dev, void *data)
+ 
+ 	err_handler = pdrv->err_handler;
+ 	vote = err_handler->mmio_enabled(dev);
+-	*result = merge_result(*result, vote);
++	detect->status = merge_result(detect->status, vote);
+ out:
+ 	device_unlock(&dev->dev);
+ 	return 0;
+@@ -151,10 +310,14 @@ static int report_mmio_enabled(struct pci_dev *dev, void *data)
+ 
+ static int report_slot_reset(struct pci_dev *dev, void *data)
+ {
++	struct pci_ers_detect_data *detect = data;
+ 	struct pci_driver *pdrv;
+-	pci_ers_result_t vote, *result = data;
++	pci_ers_result_t vote;
+ 	const struct pci_error_handlers *err_handler;
+ 
++	if (!pci_ers_detect_contains(detect, dev))
++		return 0;
++
+ 	device_lock(&dev->dev);
+ 	pdrv = dev->driver;
+ 	if (!pci_dev_set_io_state(dev, pci_channel_io_normal) ||
+@@ -163,27 +326,55 @@ static int report_slot_reset(struct pci_dev *dev, void *data)
+ 
+ 	err_handler = pdrv->err_handler;
+ 	vote = err_handler->slot_reset(dev);
+-	*result = merge_result(*result, vote);
++	detect->status = merge_result(detect->status, vote);
+ out:
+ 	device_unlock(&dev->dev);
+ 	return 0;
+ }
+ 
++struct pci_ers_resume_data {
++	const struct pci_ers_detect_data *detect;
++	unsigned int resumed;
++	unsigned int disconnected;
++};
++
+ static int report_resume(struct pci_dev *dev, void *data)
+ {
++	struct pci_ers_resume_data *resume = data;
+ 	struct pci_driver *pdrv;
+ 	const struct pci_error_handlers *err_handler;
+ 
++	if (!pci_ers_detect_contains(resume->detect, dev))
++		return 0;
++
+ 	device_lock(&dev->dev);
+ 	pdrv = dev->driver;
+-	if (!pci_dev_set_io_state(dev, pci_channel_io_normal) ||
+-	    !pdrv || !pdrv->err_handler || !pdrv->err_handler->resume)
++	if (pci_ers_dev_removed(dev))
++		goto unlock;
++	if (!pci_dev_set_io_state(dev, pci_channel_io_normal)) {
++		/*
++		 * The device has been disconnected, e.g. by a concurrent
++		 * surprise removal.  It will not get ->resume(), so tell
++		 * its driver instead of leaving it in the frozen state.
++		 */
++		if (pdrv && pdrv->err_handler &&
++		    pdrv->err_handler->error_detected)
++			pdrv->err_handler->error_detected(dev,
++					pci_channel_io_perm_failure);
++		pci_uevent_ers(dev, PCI_ERS_RESULT_DISCONNECT);
++		resume->disconnected++;
++		goto unlock;
++	}
++
++	resume->resumed++;
++	if (!pdrv || !pdrv->err_handler || !pdrv->err_handler->resume)
+ 		goto out;
+ 
+ 	err_handler = pdrv->err_handler;
+ 	err_handler->resume(dev);
+ out:
+ 	pci_uevent_ers(dev, PCI_ERS_RESULT_RECOVERED);
++unlock:
+ 	device_unlock(&dev->dev);
+ 	return 0;
+ }
+@@ -198,17 +389,19 @@ static int report_resume(struct pci_dev *dev, void *data)
+  * any bridged devices on buses under this bus.  Call the provided callback
+  * on each device found.
+  *
+- * If the device provided has no subordinate bus, e.g., an RCEC or RCiEP,
+- * call the callback on the device itself.
++ * If the device provided is not a bridge, e.g., an RCEC or RCiEP, call
++ * the callback on the device itself.
+  */
+ static void pci_walk_bridge(struct pci_dev *bridge,
+ 			    int (*cb)(struct pci_dev *, void *),
+ 			    void *userdata)
+ {
+-	if (bridge->subordinate)
+-		pci_walk_bus(bridge->subordinate, cb, userdata);
+-	else
++	if (pci_is_bridge(bridge)) {
++		if (bridge->subordinate)
++			pci_walk_bus(bridge->subordinate, cb, userdata);
++	} else {
+ 		cb(bridge, userdata);
++	}
+ }
+ 
+ pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
+@@ -217,8 +410,18 @@ pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
+ {
+ 	int type = pci_pcie_type(dev);
+ 	struct pci_dev *bridge;
+-	pci_ers_result_t status = PCI_ERS_RESULT_CAN_RECOVER;
++	pci_ers_result_t status;
+ 	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
++	struct pci_ers_detect_data detect = {
++		.status = PCI_ERS_RESULT_CAN_RECOVER,
++	};
++	struct pci_ers_resume_data resume = {
++		.detect = &detect,
++	};
++	bool failed;
++
++	detect.devs = detect.inline_devs;
++	detect.cap = ARRAY_SIZE(detect.inline_devs);
+ 
+ 	/*
+ 	 * If the error was detected by a Root Port, Downstream Port, RCEC,
+@@ -241,14 +444,19 @@ pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
+ 
+ 	pci_dbg(bridge, "broadcast error_detected message\n");
+ 	if (state == pci_channel_io_frozen)
+-		pci_walk_bridge(bridge, report_frozen_detected, &status);
++		pci_walk_bridge(bridge, report_frozen_detected, &detect);
+ 	else
+-		pci_walk_bridge(bridge, report_normal_detected, &status);
++		pci_walk_bridge(bridge, report_normal_detected, &detect);
++	if (detect.nr_devs > 1)
++		sort(detect.devs, detect.nr_devs, sizeof(*detect.devs),
++		     pci_ers_cmp_dev_ptr, NULL);
++	status = detect.oom ? PCI_ERS_RESULT_DISCONNECT : detect.status;
+ 
+ 	if (status == PCI_ERS_RESULT_CAN_RECOVER) {
+-		status = PCI_ERS_RESULT_RECOVERED;
++		detect.status = PCI_ERS_RESULT_RECOVERED;
+ 		pci_dbg(bridge, "broadcast mmio_enabled message\n");
+-		pci_walk_bridge(bridge, report_mmio_enabled, &status);
++		pci_walk_bridge(bridge, report_mmio_enabled, &detect);
++		status = detect.status;
+ 	}
+ 
+ 	if (status == PCI_ERS_RESULT_NEED_RESET ||
+@@ -260,16 +468,27 @@ pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
+ 	}
+ 
+ 	if (status == PCI_ERS_RESULT_NEED_RESET) {
+-		status = PCI_ERS_RESULT_RECOVERED;
++		detect.status = PCI_ERS_RESULT_RECOVERED;
+ 		pci_dbg(bridge, "broadcast slot_reset message\n");
+-		pci_walk_bridge(bridge, report_slot_reset, &status);
++		pci_walk_bridge(bridge, report_slot_reset, &detect);
++		status = detect.status;
+ 	}
+ 
+ 	if (status != PCI_ERS_RESULT_RECOVERED)
+ 		goto failed;
+ 
+ 	pci_dbg(bridge, "broadcast resume message\n");
+-	pci_walk_bridge(bridge, report_resume, &status);
++	pci_walk_bridge(bridge, report_resume, &resume);
++
++	/*
++	 * Recovery failed if the bridge itself is disconnected, stopped, or
++	 * removed, or if no devices were resumed even though devices were
++	 * present when recovery started (or were disconnected before resume).
++	 */
++	failed = pci_dev_is_disconnected(bridge) ||
++		 pci_ers_dev_removed(bridge) ||
++		 (!resume.resumed &&
++		  (resume.disconnected || detect.visited || dev != bridge));
+ 
+ 	/*
+ 	 * If we have native control of AER, clear error status in the device
+@@ -281,11 +500,23 @@ pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
+ 		pcie_capability_write_word(dev, PCI_EXP_DEVSTA,
+ 					   PCI_EXP_DEVSTA_UNC_MASK);
+ 		pci_aer_clear_nonfatal_status(dev);
++		if (failed && state == pci_channel_io_frozen)
++			pci_ers_clear_fatal_status(dev);
+ 	}
+ 
+ 	pci_walk_bridge(bridge, pci_pm_runtime_put, NULL);
++	pci_ers_detect_cleanup(&detect);
+ 
+-	pci_info(bridge, "device recovery successful\n");
++	if (failed) {
++		pci_info(bridge, "device recovery failed\n");
++		return PCI_ERS_RESULT_DISCONNECT;
++	}
++
++	if (resume.disconnected)
++		pci_info(bridge, "device recovery successful (%u disconnected)\n",
++			 resume.disconnected);
++	else
++		pci_info(bridge, "device recovery successful\n");
+ 	return status;
+ 
+ failed:
+@@ -293,12 +524,14 @@ pci_ers_result_t pcie_do_recovery(struct pci_dev *dev,
+ 		pcie_capability_write_word(dev, PCI_EXP_DEVSTA,
+ 					   PCI_EXP_DEVSTA_UNC_MASK);
+ 		pci_aer_clear_nonfatal_status(dev);
+-		pci_aer_clear_fatal_status(dev);
++		pci_ers_clear_fatal_status(dev);
+ 	}
+ 
+ 	pci_walk_bridge(bridge, pci_pm_runtime_put, NULL);
+ 
+-	pci_walk_bridge(bridge, report_perm_failure_detected, NULL);
++	pci_walk_bridge(bridge, report_perm_failure_detected, &detect);
++
++	pci_ers_detect_cleanup(&detect);
+ 
+ 	pci_info(bridge, "device recovery failed\n");
+ 
+diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
+index e711ac1d4e38..40032d3bc03b 100644
+--- a/drivers/pci/remove.c
++++ b/drivers/pci/remove.c
+@@ -21,6 +21,8 @@ static void pci_stop_dev(struct pci_dev *dev)
+ {
+ 	pci_pme_active(dev, false);
+ 
++	set_bit(PCI_DEV_STOPPED, &dev->priv_flags);
++
+ 	if (!pci_dev_test_and_clear_added(dev))
+ 		return;
+ 
 
 base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
