@@ -1,44 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562202;
-	b=4Q+qDeBXkDTHB9jF4WEJGMiQmiIqlafcO/aLA4Ba7j8IdmO1NA+/7xe2iSg29V/tXQmR
-	 N2UemrdiGkLbmUX7DaU7mXlIFfO+7tceSscqRbzjNmDiXbe8AEUZBAUPg0FDrD99+eW5v
-	 StMjDx19vr7vzaPKzWDDOgekUOYt4JNBcTUFBx3p8ec+5yGE08TqKL3A9j9NAuepIRkcU
-	 6pxErSKLh2PkQr50JlEOZ3dRwxitHpYTJ9FpOvaEH7o/kUiksF3+6LlqQjP326/HxRnKU
-	 sHINwezpTv0d7gSCMOikbRBQv/eF6rhTMH2Pz/RJj//pD+BurgWIRM9LBXVeJ0RxygA==
+	t=1797563915;
+	b=LXwd0GqkFlOpvJSCcAgsYGKyI34UmelCrLFe6S5X6v8TFSTH6Lb7T/1xucRptsPT+1GM
+	 kkT9EVeYcm6nsBAKG8M1CpSw9pNq4TxouSq4KD/bSyBkt/bE32Q16eCzY73xJrqdOlsnS
+	 csFGtA5+diLiWAVqQuJrFnqPEYMmYzZPQbfrIKbB6CUCpckFpEaeyB8kw7EkOVYxPOGT9
+	 F5kThrIf68SrGOyM8Ydsylhtsr3lUgOY71usBIQzN2V3owv93qZMW0BfT5B84jEWxse7d
+	 7lAYPDhxZdtB/bLsynavJ5V4bmjpbKgtqjyHMIyrDxwB/nP/CE2bZVIXDEeWSnkM1rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562202;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=D2gQ94SOB2GPThcnwvi/NUzdpMl6k5MsuL8mRE1Tses=;
-	b=lDB5G7Uy22l0RwvGva/bbHAjzVAQiJ0Rah4as1qohs45vzbFvwivtXkCUNrbZ1BdgTyc
-	 gOLktR9zFNRHuTFxsofODxVmwagdGyscFMPeDS+dwbioqKzuphgaTrrW6lBvCBSbozUQd
-	 OSIN+CtMpSHw8GHsci3rEmpByELUCBRSzydhGWP5AHwyrO2JjPT6aCQJfa8P2dRyYrfbO
-	 OSNI5IdxEPQZoeuu22b1w0rdmpUpDiBknfXCWZxiKoo0dxZhQMtSIVLmk3ZBWT5VWzO2w
-	 CrChF7nGQ+x5WCBInDcF2DdBuXUxTtx046sjm67rNbuHeEhl6wAT+NVQDsg7vOgYwJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563915;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=326OtX6Ayua0/PqAnixbwGcS0Ie+fWbfsi7zcf7Xz9U=;
+	b=rNnRK2Y8QSRQQUuEDsK8aLC9bGspdw0JdUx4AaNezGX38HTe/I7coNWlpTh66tsHiiCk
+	 bpHBiEKQpZWw/fDWkyaZDXBp9j6uj2YPmrhpHAISWKBa7dEXu894r/6X6dlCp4jYRhhRh
+	 f8Z8z3E+iLGsBsCDsRp0a3E/Yg53KXW/bUelGdPv3etDsA5YePkWHgzXskRRu1D9pDXR7
+	 xvHPXwdG64v8nptptg9i1G+RvJTnWzzBd1SmwjOTVCx+N6AaFeA7M4KKddLHpbJA3bfBp
+	 XvQ2/ZtFUhfI9r4dp8lZQcjS3bjrunR8rJppC/iR7N9S8HyQDgwar8A0UwJ2DpvjUCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VFp49HN5;
-	arc=none smtp.remote-ip=210.79.60.209
-Received: from mail-m60209.netease.com (mail-m60209.netease.com [210.79.60.209])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HE7yL1Kl;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0354606A31D
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 02:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0354606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CC8606A31D
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 03:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18CC8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VFp49HN5
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 715f87e11;
-	Fri, 18 Dec 2026 10:49:50 +0800 (GMT+08:00)
-Message-ID: <990d8e0a-3892-4dc3-9c3c-e316b3b1bb42@rock-chips.com>
-Date: Fri, 18 Dec 2026 10:49:46 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HE7yL1Kl
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3740705eec.0
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 19:18:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797563914; x=1798168714; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=326OtX6Ayua0/PqAnixbwGcS0Ie+fWbfsi7zcf7Xz9U=;
+        b=HE7yL1Kl4bXb4k0tajgnKWKpDN55qpF/k9yYdA1zkrLtP2IuL/TuswNGHHBng1CI4G
+         3UGAYjuLXW5VaXrX0LcKTLcx5UGd2aXvMIaw1Mqv4SDL+R106lNZBP9YcBNO85HosbQG
+         hOXYQRruB/WvkGpGuT1uCpQ26C3qgaDAIADTCA0MueymNTiGebpkLvc/FEaK7J5W0xXc
+         Li7lQD6K90O7330RE6XnUmA1LZzDqJweaOoj1jIcBHI1upnI62bVprGE5e1uNn7+3dYA
+         OmZAu5s5gxXyEpx+Kl0qDsQIrisIsswkZ6JG5BflLZz3dwEI594f8k69dJdYYQmZTBb6
+         Lstw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797563914; x=1798168714;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=326OtX6Ayua0/PqAnixbwGcS0Ie+fWbfsi7zcf7Xz9U=;
+        b=0VIkLqtOun6umpVLrI0AJ/e8h+Z5m4otSN8O2iCRL0OVvCbHNR713bh3CeN+K4+yRw
+         Nz1iaYwQR3Fv7pNQjNUdBLhVcflp0q5vQO6bNqGMH+WfHPc44r7ATSIF0k9u5DRr66Dd
+         /5v7IHVRQi77FfXg9YWo9DgiYAf0b3qYXTrs4DeB3pdRmfGTyQhNNamevL31gdTxnJyB
+         13fyALzAf5qGbhsDwYEFC8p9NLhBm1ZrxRo9CqmPgmx6gutrc1kKQVI7k3fRRiqAJC9X
+         9KWFzLR1h3flLWrvkIqbktrfmFvMY7vaDeTULP6I2twyOhkUZ+8pnLCBx7z75xqHsbHv
+         jFZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRsDDiohXs84cx5WzyxcsrWyFqYmTWkM2kw7qzgxLIN2TEW/q09vz0otFzfCxpBfjJHpLi+aCHaIQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFd86HZrO3cJi+mpPvYKMalADb5hjXBu5El5X9a3IJ0Pv19qTx
+	EwbpzYA1SCCxGYL3HWfyWh4pkYPdG97pWwboc6clHXuGaeY3bm0JfJM0
+X-Gm-Gg: AZFdTZfXn7pE42ZH0vrynbLwss5xZ8rI2qaKyDR8hcPFev6eCF4Z6LuWttKoUeo3Aep
+	02ouqgE1KR8CqCvlehZc7xOPNOsX6NvQ1vyxKDXMJgQ/8B87gyOyZYDZG5ViFBB+E+etewyHJEc
+	c3xOXHvObZPNHv2X5hG8TPAbp5RGPMRQxWwGBWBXKXUjR60Zung5IJ8G69+vgLrdw2lTEBTb+qB
+	/86A+EN7/BJMSLzKTP+m4mSDk5YXsOh3neeB8+v9Yku4sH2bZ7UGtYze59QBotdYJzLpcytHmDR
+	1YvdT3Te384fqHiI8f4u2DXl1dP+2Ek+0f63fnlF4LdMT23U1W15zIQWuMV1fBE/ZrtuiOps1ZA
+	2XEMmqO5kY+lh5vUGrUHp5nJypGX/J+k0cYQVcPsxASg28quusrJBcrC8ymXJlyaIllzX09K0Fx
+	StbRKZ8SDgtJdpSeZ3KM4X2BgrC7U1HgHJNpZ+Onjj0nj9guWHzvkfzsggn/4//1t4WAJYqwz4y
+	rV/mWZhmvcGmj07PYFL1rLNCWSf5qnfN2OOWmaFV6F8RL53ERdAwqGgcQt3ZAiITIknqq/j82hX
+	NNRdmB/IkK4AjwYiLQY7jmi8ArGnGlRvL2n7HSn0OMg9mcG5XQeNT2nm7hpGARaGGYO7xnTYYC5
+	V
+X-Received: by 2002:a05:7300:510:b0:385:c28b:a4d5 with SMTP id 5a478bee46e88-38a725e319fmr5611229eec.17.1797563913995;
+        Thu, 17 Dec 2026 19:18:33 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm27510098eec.13.2026.12.17.19.18.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 19:18:33 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Ryder Lee <ryder.lee@mediatek.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Rob Herring <robh@kernel.org>,
+	linux-pci@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yanghan Ye <yyh94306@gmail.com>
+Subject: Re: [PATCH] PCI: mediatek-gen3: Fix inverted max-link-speed comparison
+Date: Thu, 17 Dec 2026 19:18:28 -0800
+Message-ID: <20261218031828.2719129-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217224103.GA2783223@bhelgaas>
+References: <20261217224103.GA2783223@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,60 +106,6 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, westeri@kernel.org, mani@kernel.org,
- linux-pci@vger.kernel.org, Yunlong Li <lyl_131215@163.com>,
- bhelgaas@google.com
-Subject: Re: [PATCH] PCI/PTM: Fix context update write buffer size
-To: Hans Zhang <18255117159@163.com>
-References: <20261218015102.3331856-1-18255117159@163.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261218015102.3331856-1-18255117159@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2870e49ed03a4kunmaed0d09a53521
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaH0JDVkIdHU0eHkkYSEkeT1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=VFp49HN5KLmMwgvo1w8mjpfekyt5IWHMYwbX0zUOkdR+FQBUBsEqKSC21wU48o3GsDsHS7gXn1SdrAoytN5dbmlfkHqsYN1nmZG0l2spoLbJouVFCmXEmq98bEU/WU5+QvNtiYjHAdDydjfHBkvO88CXoRp7DAOg7K3eUFuTHuw=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=D2gQ94SOB2GPThcnwvi/NUzdpMl6k5MsuL8mRE1Tses=;
-	h=date:mime-version:subject:message-id:from;
 
-在 2026/12/18 星期五 9:51, Hans Zhang 写道:
-> context_update_write() uses a 7-byte buffer to read the PTM context
-> update mode.  Writing "manual\n" via "echo manual > context_update" is
-> 7 bytes including the newline, so count >= sizeof(buf) (7 >= 7) rejects
-> it.  The "auto" mode ("auto\n", 5 bytes) is accepted, and the read path
-> prints "manual\n", so manual mode is inconsistent.
-> 
-> Increase the buffer to 8 bytes so the 7-byte "manual\n" input fits with
-> room for the terminating NUL written by buf[count] = '\0'.
-> 
-
-Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
-
-> Fixes: 132833405e61 ("PCI: Add debugfs support for exposing PTM context")
-> Co-developed-by: Yunlong Li <lyl_131215@163.com>
-> Signed-off-by: Yunlong Li <lyl_131215@163.com>
-> Signed-off-by: Hans Zhang <18255117159@163.com>
-> ---
->   drivers/pci/pcie/ptm.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/pcie/ptm.c b/drivers/pci/pcie/ptm.c
-> index bd3bd39f6372..18dd36c43f22 100644
-> --- a/drivers/pci/pcie/ptm.c
-> +++ b/drivers/pci/pcie/ptm.c
-> @@ -286,7 +286,7 @@ static ssize_t context_update_write(struct file *file, const char __user *ubuf,
->   			     size_t count, loff_t *ppos)
->   {
->   	struct pci_ptm_debugfs *ptm_debugfs = file->private_data;
-> -	char buf[7];
-> +	char buf[8];
->   	int ret;
->   	u8 mode;
->   
-
+Thanks. I'll send a follow-up series to address these issues.
