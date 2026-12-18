@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564994;
-	b=gQiu8fxIjG1HABAShfkE+prmCPdcXNYpe9TwnfVreCYksn6GQ2tSNqDJ+kdpJpeg/6hc
-	 +Ip6ixu5MQaQahHlm38nS7XwA/bnB+s26vCpnCBnjVkSW1UQoFsLOCxZEXI3XqXKlqqBx
-	 14sjT3gEuWZCtEXRW5pDl9kzOICZM9ldJQNs31FvEpC1yPW0rTzPsuwWfcMHv11ut6TDq
-	 JMjHHl5UeksgfbDg5pIacY+Dys4jk1Ek3ER2CBvDHyD2AszJ12ItTmQ3+ywmHYYrUk1Go
-	 kHsqutwlXV+pGwQnvV8TiQGr4rVcw44TQbPIzNPqtl2ch949s/SG/nvnTm7v+pySX0A==
+	t=1797564990;
+	b=5LsoTNnabOp274Pd1xAIh5IC/B1Oejdf4noCKWOgtybaCvcpdCjfTiDsc5c95ulyITb9
+	 s/QqIY6KSt/VfF851uFarse9K8FaMaUcOA//PzGwf8PhtXBDwGxrUYGDdkLKUzg7vTrtQ
+	 K/hLFQdoqXlpyvWvVQyn7uMoOiSlpgPXvOHXNoCk5h6jH4HB6aZUzIfUT3hj5UDJ3GBbC
+	 DcVDhu5/ei75KcfOomYvvTqvihaOFVBjXu1PVd/pdYKTGJ6fdgkacBy9Kj9RGNJDMM/uJ
+	 bp864pv/hXwp5Q/k4G2pLjkzgqG7kdRTtrAPK2L11Jfi7acTK2M7Gpx8Xor83e6DwbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564990;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ojMij6hTkseNTZ9n/oiczrPuVXxzi+qllZxC8QYFf3k=;
-	b=swKKLpXEdfoVf8aLP86YN2Tyh9fevvoWBDpTv/j09e6li6q+m3pNRYb55xQt7L8ljUae
-	 9h67Q2TKYy0GJupiV2zYH5yyX7XbwL2Fr5vHNbG9M+AjmPRtAxH9qmClFbptWMxNGGFr/
-	 WJYCBdTqahj/ziY23yNjERyX2onmDTFDKsz4SmkHiNjdeK+DCFKzqWB1Tkm+2t7F5vbLq
-	 brmLOc8OQRyTFXjyMgnDn/jixCBVIvrt2Yv0paSB4lYDxA/+W8Tp/v+eQZ5Wer/0YBw4s
-	 +euh+uzpcKlFXB4nKXCZxBt8Hm4vR+tnU+iuRu9EkOxPY05WQKB3VoX4YBtHz4VLhkw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=7r1s/ubybaeuFPIy2ppkcw160c0CGJNGxtWfngStHsU=;
+	b=I/7q+Z59sZVYz8NWG69BsWkvvHuKKGIik6BfYCxZB53gOZz7/+WVslVOq1Ek/ii/UtnE
+	 RzUVQ0cofFTtq9TfeOObLnEsz8WbanqyUjfK77AhH1RRg4VGmFWaIZdLDYPJLbuh9ubXT
+	 sinwwQ0/boW07WGRzMStIpt8nLuR35EAjXD4mnZr8vnNtyutQsGBrjFA2UPFrS+EPzm6P
+	 NDppjolXYU6Yvo9Tksa+YmAqW55ej5fpJximPOAAiflpXtg6iM4I0hRmqYmTo/C5+zlo5
+	 IMGbAWT/J1SoUxL1TL99dzZ3pQo5P/lRu/HjwZMTCl4Ktq/PrfxLJg6dNf91zdnFUbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kAaV74lZ;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hcLPWjaU;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42716606A6AA
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 03:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42716606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5473E606A334
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 03:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5473E606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kAaV74lZ
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so2055131a91.2
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 19:36:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hcLPWjaU
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f04053e460so14124285ad.2
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 19:36:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797564994; x=1798169794; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ojMij6hTkseNTZ9n/oiczrPuVXxzi+qllZxC8QYFf3k=;
-        b=kAaV74lZP69myTJrraGXMvza59IvujHjbz1o8SLZePqdpBX0XFkzvb29W7pzPX1ofg
-         sIGgVTYdUlY8+LkK7NN8rfzYC865cXZGMWbsVpQO5pWPySgC/gaG/0u6a5/m3R2YDkB3
-         T0HqfMZyqqRQu/paF2vRmNQvVXD55k/rVgZw8wlaD0NkRD/y4PxR0we4k55C3UpbwsR6
-         Wjw6xczuvTOlIpgoFNbqCPTFgzCQt4mZl+igwn8+G9n4KvmmzUp9cQVVkdIdlsXwQu22
-         IZvyBxVabz95bswmeDJCHr7LeoeKkX0sdoPr/8DgYcYzReEiLkDgiZA/mW3Gh30xXEv/
-         OrJQ==
+        d=google.com; s=20260707; t=1797564990; x=1798169790; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7r1s/ubybaeuFPIy2ppkcw160c0CGJNGxtWfngStHsU=;
+        b=hcLPWjaUi1l3MsnqUNHk+k2hDVdZeECE15pG7gDa0bLUvAwtYbyIuDOvwNs+Pg9bGX
+         pO97GiUNMHjjPKRqEUzHnUkgVxbzHWkxTBB/Udj7SViI7Yq4lVRgx50CLnG/u2rhwv0j
+         pr3VYk3iZLd7s3ty3KF6Zj2C5s1x5AoVRAHFhoplmirP+66X0qZw5pzJEWMNFgg/rSub
+         m6pe2IAYtv+LczH9njnKm/4DsGwlrIhYcDs/M0dk3RIhyGFm2RKyJ4c9DWBqc5Ey3DQc
+         l9v2tIh4M7A1ZcCC007u62pep+UMxNE5L6c4iix/ccpgkmhecW22rrVZhAFdz+JhWOvy
+         aPgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564994; x=1798169794;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ojMij6hTkseNTZ9n/oiczrPuVXxzi+qllZxC8QYFf3k=;
-        b=RSPATrW00ivEbEvURINoo7RdqmgKQSTP2XOCLS1RKt29zinBuz4uNIkf7R7aw7aeQ0
-         NBIhMctYvCNXP5woVOps1f+XYfWi7DyNksN5KNbF78nOX6XiOg301D7u2lomhH41ZmWN
-         tHy+ffqn4ZVgqSKnC2WCVV1WPrtwouyQuOEMfXlIYRbqXI79tVYTPUvlQuTTPKnaW2on
-         /nk3s6CMhxCwVZLicMoaT+0pnHJQPMdZSrdDLmmC5T93VYQD+MtBSNi+9nhL2GIm30Kq
-         k8jYOVNREafXLFovC83h0r+j6HVu9Eu9QoFOv+5p3M2AaPjh6GWvhFLn2SsLxwQYg3Ps
-         Mj9w==
-X-Forwarded-Encrypted: i=1; AL+hErHEyTu1WY1Lml/UVwHVxPIPk916VEwse4V1z10eEXiuyG7ry7iqrpx4g7lHeHWEtm7/ZEXXX5bUAS4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF59uWrxiOs8W2bym6bem4QxPDidQZtpaV6Rk1khqY0DI8/C6s9
-	arDLrTEBaA89Fk2PVvXbtHCRxZJF6onz7x8b55S8er9shGfIPA8xm4epco+srAwkxvwteS7Mqia
-	O+YTe5C1VW/aEaH6BWs2ZSFnaagJoCBruOg==
-X-Received: from pjbmg6.prod.google.com ([2002:a17:90b:3706:b0:3b9:70f1:b1e1])
+        d=1e100.net; s=20260707; t=1797564990; x=1798169790;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7r1s/ubybaeuFPIy2ppkcw160c0CGJNGxtWfngStHsU=;
+        b=o7TRfzmaqvIvnQQNa39KzWzYI131Rg8RpULJQ+Y+9Db6+KgZxYoPo8AvSK2tSjcw7z
+         wX4oke/5+4WvpumfjmP+7alKuvV3tadiHM6lIB2GOiyqK5rLzGAaayWkCl12SDLbKZUZ
+         9anxf2z7LMS1mJiDZMM2ughMhqVdZyV3CgElVvALph+hjNbZYG1d17NsdglV75zIZq4X
+         e5geXmSgaATMjFtIUPHafNuMmShH3mp0R0V6KvEoJ8kweIovZdlJKznD0K7JIXRb/UYt
+         jDW/Dvnd0VaIobBZgIW95tw9FFHrK/GEvHt/WUrlFJ67vzYlJxa3hUt0xORJBOWLQxMz
+         fO7g==
+X-Forwarded-Encrypted: i=1; AL+hErHUQc8AzdE4kP+GJ2I6ifAQMreNpkYqemvYx9JmhFSn1HDadMRJJd+f+hXr5iBQkxdJGvfPfD1RzLY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9MD2ZK2yCUyBVctTiiGxIrBn9e1a1iVGwbv1KW5a3lcKFv78c
+	5oluccPnZd43VGl4VjzW99ThQ+GQ4MtLWc47KADnreugwIIEUARixijE4TOnJVarpujowM/bnLQ
+	04dif1frCSA/I9pAbw0b8/H+rzEprrWiDVQ==
+X-Received: from plbms5.prod.google.com ([2002:a17:903:ac5:b0:2ed:e740:3702])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:4c89:b0:3b5:728d:2d18 with SMTP id 98e67ed59e1d1-3b96f55add6mr3192303a91.2.1797564993235;
- Thu, 17 Dec 2026 19:36:33 -0800 (PST)
-Date: Fri, 18 Dec 2026 03:36:28 +0000
-In-Reply-To: <20261218033629.3472820-1-rathodpriyank@google.com>
+ 2002:a17:902:ea12:b0:2f4:9ef2:b431 with SMTP id d9443c01a7336-2f548b6a7e7mr37808865ad.9.1797564989563;
+ Thu, 17 Dec 2026 19:36:29 -0800 (PST)
+Date: Fri, 18 Dec 2026 03:36:25 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,10 +76,10 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261218033629.3472820-1-rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218033629.3472820-4-rathodpriyank@google.com>
-Subject: [PATCH 3/4] PCI/AER: Tell unsupported from failed resets in aer_root_reset()
+Message-ID: <20261218033629.3472820-1-rathodpriyank@google.com>
+Subject: [PATCH 0/4] PCI/ERR: Release pci_bus_sem across recovery callbacks
+ and disconnect on failed reset
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>
 Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Tony Nguyen <anthony.l.nguyen@intel.com>, 
@@ -94,91 +91,82 @@ Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Tony Ngu
 	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-aer_root_reset() returns PCI_ERS_RESULT_DISCONNECT whenever the reset
-returns an error, both when no reset was attempted and when a reset was
-performed but failed.  Error recovery needs to tell the two apart in
-order to decide whether the affected devices are still accessible.
+This 4-patch series fixes two PCIe error recovery problems hit on
+multi-function SR-IOV devices and switches:
 
-- For an RCEC or RCiEP, probe for FLR support first.  If it is not
-  supported, return PCI_ERS_RESULT_NONE.  Otherwise issue
-  pcie_reset_flr(dev, PCI_RESET_DO_RESET): pcie_flr() returns -ENOTTY
-  if the device's config space is inaccessible or if pci_dev_wait()
-  fails after issuing FLR, in which case log FLR failure and return
-  PCI_ERS_RESULT_DISCONNECT.  Any other non-zero error comes from
-  pci_dev_reset_iommu_prepare() before FLR is issued, leaving the device
-  accessible, so log that prepare failed and return PCI_ERS_RESULT_NONE.
-- For a Port, return PCI_ERS_RESULT_NONE if pci_bus_error_reset() found
-  no slot or bus reset method (-ENOTTY) and PCI_ERS_RESULT_DISCONNECT for
-  any other error.
+1. pcie_do_recovery() holds pci_bus_sem across driver pci_error_handlers
+   callbacks, causing a circular locking deadlock if a PF driver calls
+   pci_disable_sriov() from .error_detected() (pci_bus_sem ->
+   pci_rescan_remove_lock -> pci_bus_sem).  Patch 1 snapshots the
+   affected devices before releasing pci_bus_sem, validates
+   dev->subordinate in all recursive bus walkers, converts the remaining
+   slot_reset() callers off pci_disable_link_state_locked(), and drops
+   that now-unused export.
+2. When a subordinate bus reset fails, pci_bus_error_reset() collapses
+   link-wait timeouts into -ENOTTY, aer_root_reset() maps all non-zero
+   returns to PCI_ERS_RESULT_DISCONNECT, and pcie_do_recovery() leaves
+   failed devices in pci_channel_io_frozen or pci_channel_io_normal so
+   driver teardown and sysfs remove keep issuing MMIO/config accesses to
+   dead hardware.  Patches 2-4 distinguish reset timeouts (-ETIMEDOUT)
+   from unsupported resets (-ENOTTY -> PCI_ERS_RESULT_NONE), and mark
+   snapshot devices and their SR-IOV VFs (including VFs on bridgeless
+   virtual buses) disconnected before error-status clearing and
+   perm_failure notifications.
 
-pcie_do_recovery() treats every result other than
-PCI_ERS_RESULT_RECOVERED as a failed reset, so this does not change
-behavior on its own.
+Note on prerequisite:
+This series builds on top of the standalone patch "PCI: Disconnect SR-IOV
+VFs on virtual buses" (https://lore.kernel.org/linux-pci/20261217174338.1012986-1-rathodpriyank@google.com/).
 
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
- drivers/pci/pcie/aer.c | 34 +++++++++++++++++++++++++++++-----
- 1 file changed, 29 insertions(+), 5 deletions(-)
+Testing:
+I verified these exact commits on QEMU q35 (x86_64, CONFIG_PROVE_LOCKING=y,
+CONFIG_DEBUG_LIST=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_PCI_IOV=y,
+CONFIG_PCI_PF_STUB=y, CONFIG_PCIEAER=y, CONFIG_PCIEAER_INJECT=y,
+CONFIG_PCIE_DPC=y, CONFIG_PCI_DOE=y, CONFIG_HOTPLUG_PCI_PCIE=y) with an
+igb SR-IOV PF + two igbvf VFs on a bridgeless virtual bus (bus->self ==
+NULL) and an e1000e NIC on a second Root Port:
+- Patch 1 (drop pci_bus_sem across recovery callbacks): a PF driver
+  calling pci_disable_sriov() from .error_detected() on fatal AER hits a
+  lockdep circular-locking warning and deadlocks in pci_destroy_dev() ->
+  down_write(&pci_bus_sem) without this patch, and completes recovery
+  cleanly with 0 lockdep warnings after; fatal AER recovery on e1000e
+  (e1000_io_slot_reset() -> e1000e_disable_aspm()) recovers cleanly with
+  0 lockdep or atomic-sleep warnings.
+- Patches 2-4 (-ETIMEDOUT, aer_root_reset() distinction, failed-reset
+  disconnect):
+  - With PCI_DEV_FLAGS_NO_BUS_RESET on the Root Port,
+    pci_bus_error_reset() returns -ENOTTY and aer_root_reset() now
+    returns PCI_ERS_RESULT_NONE (was DISCONNECT), leaving devices
+    unmarked.
+  - On simulated post-SBR link failure, pci_bus_error_reset() returns
+    -ETIMEDOUT (was -ENOTTY), aer_root_reset() returns
+    PCI_ERS_RESULT_DISCONNECT, the PF and both virtual-bus VFs are marked
+    disconnected and receive perm_failure callbacks and DISCONNECT
+    uevents while the Root Port stays normal, and subsequent sysfs remove
+    issues 0 config reads/writes (was 4 PF + 6 VF reads, 3 PF + 6 VF
+    writes).
+  - Successful fatal recovery, non-fatal NO_AER_DRIVER failure, and fatal
+    NO_AER_DRIVER failure after a successful reset all leave live devices
+    unmarked.
 
-diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index 1973b6eba6b3..da557adf5890 100644
---- a/drivers/pci/pcie/aer.c
-+++ b/drivers/pci/pcie/aer.c
-@@ -1912,6 +1912,7 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
- 	struct pci_dev *root;
- 	int aer;
- 	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
-+	bool reset_failed = false;
- 	u32 reg32;
- 	int rc;
- 
-@@ -1936,13 +1937,29 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
- 		aer_disable_irq(root);
- 
- 	if (type == PCI_EXP_TYPE_RC_EC || type == PCI_EXP_TYPE_RC_END) {
--		rc = pcie_reset_flr(dev, PCI_RESET_DO_RESET);
--		if (!rc)
--			pci_info(dev, "has been reset\n");
--		else
-+		rc = pcie_reset_flr(dev, PCI_RESET_PROBE);
-+		if (rc) {
- 			pci_info(dev, "not reset (no FLR support: %d)\n", rc);
-+		} else {
-+			rc = pcie_reset_flr(dev, PCI_RESET_DO_RESET);
-+			/*
-+			 * pcie_flr() returns -ENOTTY if config space is
-+			 * inaccessible or pci_dev_wait() fails after FLR is
-+			 * issued; any other error comes from
-+			 * pci_dev_reset_iommu_prepare() before FLR is issued.
-+			 */
-+			reset_failed = rc == -ENOTTY;
-+			if (reset_failed)
-+				pci_info(dev, "FLR failed (%d)\n", rc);
-+			else if (rc)
-+				pci_info(dev, "not reset (FLR prepare failed: %d)\n",
-+					 rc);
-+			else
-+				pci_info(dev, "has been reset\n");
-+		}
- 	} else {
- 		rc = pci_bus_error_reset(dev);
-+		reset_failed = rc && rc != -ENOTTY;
- 		pci_info(dev, "%s Port link has been reset (%d)\n",
- 			pci_is_root_bus(dev->bus) ? "Root" : "Downstream", rc);
- 	}
-@@ -1955,7 +1972,14 @@ static pci_ers_result_t aer_root_reset(struct pci_dev *dev)
- 		aer_enable_irq(root);
- 	}
- 
--	return rc ? PCI_ERS_RESULT_DISCONNECT : PCI_ERS_RESULT_RECOVERED;
-+	if (!rc)
-+		return PCI_ERS_RESULT_RECOVERED;
-+
-+	/*
-+	 * Only report devices as disconnected if they are inaccessible or a
-+	 * reset was performed and failed, not if no reset was attempted.
-+	 */
-+	return reset_failed ? PCI_ERS_RESULT_DISCONNECT : PCI_ERS_RESULT_NONE;
- }
- 
- static struct pcie_port_service_driver aerdriver = {
+Priyank Rathod (4):
+  PCI/ERR: Don't hold pci_bus_sem across recovery callbacks
+  PCI: Return -ETIMEDOUT from pci_bus_error_reset() on failed reset
+  PCI/AER: Tell unsupported from failed resets in aer_root_reset()
+  PCI/ERR: Mark devices disconnected if reset fails
+
+ drivers/net/ethernet/intel/e1000e/netdev.c |   40 +-
+ drivers/net/ethernet/intel/igc/igc_main.c  |    2 +-
+ drivers/pci/bus.c                          |   77 +-
+ drivers/pci/pci.c                          |   31 +-
+ drivers/pci/pci.h                          |    3 +
+ drivers/pci/pcie/aer.c                     |   34 +-
+ drivers/pci/pcie/aspm.c                    |   39 +-
+ drivers/pci/pcie/err.c                     | 1006 ++++++++++++++++++--
+ drivers/pci/probe.c                        |    2 +-
+ drivers/pci/remove.c                       |    2 +-
+ include/linux/pci.h                        |    3 -
+ 11 files changed, 1090 insertions(+), 149 deletions(-)
+
+
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+prerequisite-patch-id: a38b0ec1ce413b00e14bb284fdda0c4a090d2d01
