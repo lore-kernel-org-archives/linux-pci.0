@@ -1,66 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630427;
-	b=BATWsis+5yCHnOH+AC/xjKMrAzdj1htKaIOaQhkJS93q9uqTrzZaVab4x985qaRAg+OL
-	 d/OqkylFiGEeGbApkfXNp5rGgQsFo0Tno50xTyMlqdyKsP2h1Prxl0nbMHuvEmleZ78sN
-	 nVU4N0+AIKLw5cs4TziCdTUC0GICfBPqmjD4n2If6WwWsY52FTIe5Kn4H03KAA18wiY4H
-	 ZqUW349bk7BLUAHl/L1X9n6KXXL7kIO1g0cog3P7K+yrkNo10phXk6d8ZXt396kLrMiHK
-	 VNTfoCjz/PwwpI1WwQQwvqHucWKmyF04bcwRFPEbHyLbb4aoF18+EDZHWIncsFaRtPA==
+	t=1797630425;
+	b=wIDEaqOOc/0WrZ3hFt+qpVuu+d3v3AkyoaM6fH1sWAVDJPDo5N0X6FKUNh51Mp9ubAnj
+	 +jcbY2BsVtaJ8lk/NpUlaTGcsg7mReYwwUHp2ErUY3Smvvschv7YCh5iWCzOOJKwiaO1K
+	 z7Hpusnkn+DZMopcFpsLcK4rggsmmZaGBsUiwHL0qNYrFNbRFxi1UDN8faQWQax8x0go0
+	 P4xAN2UOZbEBYvxJps+qvHyONjJ1/krfhqycm7rleyt2bkYKgQYxraDx/xgbzsouZvwEX
+	 3+CCkJlNFpbu0XExhXnbSTA1cDpj+e+Z025cry/tGRKWAguXKXOUL+KmA8OFM4MOtOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630425;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XNFIBjFCTCXGnDN09Vi6zHVvUuiywuLmYJl2jyAOAjg=;
-	b=TuCVrkD+BxLv46WRWPR+X/QRGmGQZ0mI7JzMLEGtKKI/WvxNDNyAeV8vW0JBePtnl/2v
-	 Xfn3K9DWxbv3d1wM0UJcIj8H0gvwB9aSlv49XTE1OLfTPmwsMO65cN46Ky/Lc+RxQdF21
-	 F4Mu8j49cwlrGtRcWT4uUrb8jJuxCr+7+XPYMGrNV/DOfyD7b9nHcGDCPHE9udZH0041M
-	 ONl7+F4pH5fsv0suxlif+HzVdiQqXadsUxpnFGSf/ymdGa8zDAs7wIoSkFAu/qCPl6QZD
-	 DYwCJdLd3OJFfE6BN+ZpzW44acnGTLyODZJeQ58mfQD2TXWSSSbQNwrBs/A5pP58PWg==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=uYyXNLhg19m8cOLEATy5zt+A7of5KOQxjw29q9UeIY8=;
+	b=lh60vmMTo/DDCJP8s34JgT4krc+ZZ0mwhj0KyzVOpbBhKkwFhS8vN39sYzMQ53OJ7wJ3
+	 vrsNc3yB5TQg+0oST3Ujy3b7H2LwSLB884FLWyP01skp+SmjUISKDUapRhLRq2saTvSO5
+	 b9qTpun9XHVcD5cWqjX+eP+CSfPJUVZbNT6hQEa5iyFhMSS+FIjQmve/8w0pZQCxE4fTY
+	 g1Nkk+w9E532Jf5HPShAC+7ZPPvtPzdqLqQc8zK6imJ/9WlFTS/3YgYtYI2rr0MDjbVsZ
+	 vynLqn396U3L7Sdxm4UHFS+bJmtfdY5NBMuN7bY3MVmfClCXJi+BtBvgeivMoxhOsdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dLXZ6Q79;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cnm3qJjc;
 	arc=none smtp.remote-ip=192.198.163.9
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D83606A688;
-	Fri, 18 Dec 2026 21:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78D83606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C802F606A32D;
+	Fri, 18 Dec 2026 21:47:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C802F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dLXZ6Q79
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cnm3qJjc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797630426; x=1829166426;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=XNFIBjFCTCXGnDN09Vi6zHVvUuiywuLmYJl2jyAOAjg=;
-  b=dLXZ6Q79gsnkI92LPsuh7bNubW95FOPBmwLtg/rlHO/7kuBSBrVwbT6m
-   +47X/41w/cmkUBa6Md1K5RM6VypFZ6VFGef/0QMlxUk0ZfBqephfCz2pR
-   Qt74DTWhA+6hyuVeoNthMiMRjbzFVtQd8WU7rytg73Vb0ME/J45VAp5K5
-   xesWPURF9ub76fkYX8IaQXfKGDA3XcABPNTjfajRB81CQf/sg8IqVNLFM
-   xzczcGbZAupstkGp2q4CB0LQfFbOkQfFCS+m39JJTA6wvaYco1aEMaUz0
-   yjlQIGcj4lt2ZtxTpcAONoee8ObbYLbOMvtalDIDSxSlWjLPWZnNPjE2h
-   A==;
-X-CSE-ConnectionGUID: qC7Yv2ByTTaNv1xauj73iw==
-X-CSE-MsgGUID: /5+FWVHnT42cPo3eb89clg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6670402"
+  t=1797630425; x=1829166425;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=uYyXNLhg19m8cOLEATy5zt+A7of5KOQxjw29q9UeIY8=;
+  b=Cnm3qJjccbsiTb+mAGa/9cy3vnxQvOJFGpy3m50IZdWYP6IM4fAOFdx5
+   zYbScJlwf+oCsFphneW7HZYq04shjZxmIdbXrMMs39anBa1vF9+CIKNo3
+   eGiwP7v8edcYTCbf6KNRSsdD0neuU5ImsL5z2yQ/JIq2fVNrTgFBfynGQ
+   NCcjfAMPCGGFZFC1nuVNrD2KGJtWLWc0+OyxF2OXSEvJ2Qnxub/x41Azs
+   wjwZP9MVyyjgmBvhp17RkpE3GzTYndk8MLXjirAsVctWyDeNc3SzuhFFe
+   nRf6+xr+RFEo7CMlhOJ4hMaMKZXATB8No4ekDeBegL4UsRbdIeV2LjnMe
+   g==;
+X-CSE-ConnectionGUID: NzxJdOzRRS+Hcr2+FCD2BA==
+X-CSE-MsgGUID: ho4gKUVrTE66lEnA0QYrsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6670352"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6670402"
+   d="scan'208";a="6670352"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:47:05 -0800
-X-CSE-ConnectionGUID: 4MLAPnJXQ8e1eU6+vMtx3g==
-X-CSE-MsgGUID: ZVXdtb2jQbqPJ4Pghn2k1A==
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:47:03 -0800
+X-CSE-ConnectionGUID: ibQnEVlVTZSVc6pw9ukY7w==
+X-CSE-MsgGUID: JXBg2VT4Rhyv773Oo3ToAg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18029612"
+   d="scan'208";a="18029596"
 Received: from unknown (HELO DUT4463ARLHx.fm.intel.com) ([10.105.10.112])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:47:05 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:47:04 -0800
 From: Stuart Summers <stuart.summers@intel.com>
 To: 
 Cc: intel-xe@lists.freedesktop.org,
@@ -83,12 +82,10 @@ Cc: intel-xe@lists.freedesktop.org,
 	m.szyprowski@samsung.com,
 	robin.murphy@arm.com,
 	Stuart Summers <stuart.summers@intel.com>
-Subject: [PATCH 4/4] PCI/P2PDMA: Reject bus addresses beyond the client DMA mask
-Date: Fri, 18 Dec 2026 21:47:05 +0000
-Message-ID: <20261218214701.316110-10-stuart.summers@intel.com>
+Subject: [PATCH 0/4] Work around 52-bit limitation in CRI media
+Date: Fri, 18 Dec 2026 21:47:01 +0000
+Message-ID: <20261218214701.316110-6-stuart.summers@intel.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218214701.316110-6-stuart.summers@intel.com>
-References: <20261218214701.316110-6-stuart.summers@intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -100,71 +97,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
-with no IOVA allocation or dma_capable() check. A client with a DMA mask
-narrower than the provider's BAR bus address is handed an address it cannot
-reach, and silently truncates it.
+Casting a bit of a wide net on the review here since this workaround
+is now touching a few things in the IOMMU subsystem. More details
+on the overall series below. Let me know if there are any questions
+or concerns here.
 
-Return PCI_P2PDMA_MAP_NOT_SUPPORTED if the client can't support the address width
-requested.
+Previous revision is here: https://patchwork.freedesktop.org/series/181705/
 
-Signed-off-by: Stuart Summers <stuart.summers@intel.com>
----
-v2:
- - Move the calculation up to pci_p2pdma_map_type() to prevent clients
-   from attempting to map.
- - Drop bus_dma_limit check.
----
- drivers/pci/p2pdma.c       | 11 ++++++++++-
- include/linux/pci-p2pdma.h |  2 ++
- 2 files changed, 12 insertions(+), 1 deletion(-)
+Individual commits have the detail of the workaround. Essentially
+we are now disabling media by default on CRI devices to give a more
+consistent user experience given that media can only be used in
+specific configurations. To enable, there is certain criteria
+that must be met, but essentially this means host addresses above
+46 bits must be translated down to within 46 bits before being
+sent into the media IP. Compute GT address width is kept at 52 bits
+where possible. If the KMD cannot guarantee this, media is disabled.
 
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index 9e6e22542a92..a6558bbaef73 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -286,6 +286,8 @@ int pcim_p2pdma_init(struct pci_dev *pdev)
- 		p2p->mem[i].owner = &pdev->dev;
- 		p2p->mem[i].bus_offset =
- 			pci_bus_address(pdev, i) - pci_resource_start(pdev, i);
-+		p2p->mem[i].bus_end =
-+			pci_resource_end(pdev, i) + p2p->mem[i].bus_offset;
- 	}
- 
- 	ret = devm_add_action_or_reset(&pdev->dev, pci_p2pdma_release, pdev);
-@@ -1149,7 +1151,14 @@ enum pci_p2pdma_map_type pci_p2pdma_map_type(struct p2pdma_provider *provider,
- 	rcu_read_unlock();
- 
- 	if (type == PCI_P2PDMA_MAP_UNKNOWN)
--		return calc_map_type_and_dist(pdev, client, &dist, true);
-+		type = calc_map_type_and_dist(pdev, client, &dist, true);
-+
-+	if (type == PCI_P2PDMA_MAP_BUS_ADDR &&
-+	    provider->bus_end > dma_get_mask(dev)) {
-+		pci_dbg(client, "cannot reach P2PDMA bus address %#llx of %s within its DMA mask\n",
-+			provider->bus_end, pci_name(pdev));
-+		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+	}
- 
- 	return type;
- }
-diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
-index 873de20a2247..58f2d1ce936e 100644
---- a/include/linux/pci-p2pdma.h
-+++ b/include/linux/pci-p2pdma.h
-@@ -22,10 +22,12 @@ struct scatterlist;
-  * A p2pdma provider is a range of MMIO address space available to the CPU.
-  * @owner: Device to which this provider belongs.
-  * @bus_offset: Bus offset for p2p communication.
-+ * @bus_end: Last bus address of the BAR backing this provider.
-  */
- struct p2pdma_provider {
- 	struct device *owner;
- 	u64 bus_offset;
-+	u64 bus_end;
- };
- 
- enum pci_p2pdma_map_type {
+Where the IOMMU comes in to play here, we are relying on the IOMMU
+to translate down to 46 bits for us and determining this with
+use_dma_iommu(). Sashiko correctly called out that we can
+hit a p2p case where a device with higher than 46 bits can be
+added to the same PCI switch and the p2pdma sg list imported
+in a device driver can forward an address that is essentially
+invalid for the peer device.
+
+I'm doing two things to solve this here - the first is in the
+xe driver, in our sg buffer object allocation, I'm walking the
+list and ensuring everything requested fits. This will at least
+allow the device to work here. Then in a separate patch I'm adding
+similar functionality to the p2pdma driver itself to prevent
+forwarding these addresses (top patch in the series). This is
+where I'm hoping to get feedback.
+
+I'm hoping we can merge these first two patches early if there is
+concern about the approach in p2pdma and I'll follow up with the
+core subsystem separately. This also will allow us to more easily
+add these changes to the various backport kernels supported for
+CRI.
+
+I tested this on a Xeon based CRI that was seeing the original
+issue and confirmed this is no longer present with the workaround
+and the appropriate changes in the IFWI.
+
+The series overall was codeveloped with claude opus 5.5.
+
+v2: Addressed the review feedback from Rodrigo and Sashiko.
+    I decided to go with an upleveled macro for the architecture
+    physical limit.
+    Using the GMD ID instead of the media_gt structure to
+    determine media presence now.
+    Moved a few of the logs from xe_info to xe_dbg. I had
+    them mistakenly as info for debugging, but no need to
+    spam here.
+    I didn't remove the module parameter for now. I know
+    there is still some ongoing discussion there. I'd like
+    to conclude on that before making any changes.
+    Retested all the basic cases here on a 52-bit system
+    that was previously hitting the issue and it isn't
+    reproducible.
+v3: Address more review feedback from Rodrigo and Sashiko.
+    For the max physical address, I'm using iomem_resource.end
+    and checking for the encryption bits now as recommended
+    by Sashiko. This should ensure we are covered here over
+    the previous macro.
+    Handle the invalid parameter flag from the gfsp response
+    message.
+    Still keeping the module parameter while that discussion
+    concludes on the first series revision...
+v4: More sashiko feedback addressed.
+    Dropped the modparam patch after some internal discussion.
+    This required moving the configfs for the gt_types_allowed
+    around a bit to support the CRI defaults.
+v5: Address more sashiko review feedback:
+    - Send ATS disable on teardown to re-enable media so it
+      doesn't get stuck behind an SBR.
+    - Reorder some of the error logging so it shows up consistently
+      on VF and PF.
+    - Send media disable on every resume now just to simplify the
+      code without the need for extra documentation on the expected
+      FW/HW behavior.
+v6: More sashiko feedback... The most interesting change here is
+    a move to use the use_dma_iommu() function over the previous
+    "device uses the IOMMU" check. The main reason I was avoiding
+    this previously is because of a worry about using an inline
+    function from the iommu driver, even though it is available
+    from the header. I don't think the corner cases Sashiko was
+    bringing up were really valid for CRI, but just to avoid
+    those cases in the potential future we do need them, going
+    with this approach for now.
+v7: Use the correct WA number and split the change for MEDIA_VER == 0
+    from the engine fuse check into it's own patch.
+    Also now send the media ATS disable system controller message
+    on teardown for a best effort to re-enable media for the next
+    driver load.
+v8: Cover case where a device on the same PCI switch has a higher
+    address width than 46 bits.
+v9: One more sashiko feedback addressed around protecting the xe_tt->sg
+    list...
+    Reworked the patch in the iommu driver to do the check a little
+    earlier during initial mapping.
+
+Stuart Summers (4):
+  drm/xe: Only set up media interrupts on the primary GT when media
+    exists
+  drm/xe: Clear xe_tt->sg when unmapping a dma-buf in
+    xe_bo_move_dmabuf()
+  drm/xe: Work around media 52-bit limitation on CRI
+  PCI/P2PDMA: Reject bus addresses beyond the client DMA mask
+
+ drivers/gpu/drm/xe/xe_bo.c                    |  38 +++
+ drivers/gpu/drm/xe/xe_configfs.c              |  59 +++-
+ drivers/gpu/drm/xe/xe_configfs.h              |   4 +-
+ drivers/gpu/drm/xe/xe_device.c                |  26 ++
+ drivers/gpu/drm/xe/xe_device.h                |   1 +
+ drivers/gpu/drm/xe/xe_device_types.h          |   2 +
+ drivers/gpu/drm/xe/xe_device_wa_oob.rules     |   1 +
+ drivers/gpu/drm/xe/xe_irq.c                   |  26 +-
+ drivers/gpu/drm/xe/xe_pci.c                   | 100 ++++++-
+ drivers/gpu/drm/xe/xe_pm.c                    |  17 +-
+ drivers/gpu/drm/xe/xe_sysctrl.c               | 251 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_sysctrl.h               |   3 +
+ drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h |  35 +++
+ drivers/gpu/drm/xe/xe_sysctrl_types.h         |   6 +
+ drivers/pci/p2pdma.c                          |  11 +-
+ include/linux/pci-p2pdma.h                    |   2 +
+ 16 files changed, 544 insertions(+), 38 deletions(-)
+
 -- 
 2.43.0
 
