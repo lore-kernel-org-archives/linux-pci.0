@@ -1,43 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.187.169.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586537;
-	b=ndkHoV8lhLbZyRzrYnjMKjow1D26571+hdTIWG6gYOWuk593VzsPKHd8ogtutlngGqCW
-	 cnBa7hBZZP4iG0/D9o7w5FtpV+OwmEad3JFfudUzkHg2/zIK5RllL5I2741D5snJdfJ0/
-	 g3bBb4hjx76RExLgLZqPrH9fddSApBT07TQXGX9zyr2YxvCbl9J71IDndU2TK1IfdHA7M
-	 RNZyGtaBpraPTkBPN2Ww+DAfTt6Nxo/FLowauSxvGle2n442bwv4ydmcOT44Kci3x0/WX
-	 Qk80JZ+QZwcLYdW4fV3p83LTquoPG5mU5oDu9Mw39ZvddQDfcx6ddWLNi8ffyj0FJtw==
+	t=1797587268;
+	b=Ac8Y/xuMb+7EsUK5suFdwVg7oVYQRx7c5X+8BJ07q1xPU9tLSPMGHsWWiihmgcFzd0r4
+	 y1moxZ816WhzqdoKj34qkZaOMljcPUOUqmhJFIAR9h/tpKtbispvox2lahVRkyCSKDjXb
+	 KsnK3wEkNAR/5ZmLgCrHymWtoGLnPNblky7pg7w6bKRw4yhUrRCgJZ3ZP3w6YeIpuIrko
+	 c7hYYF9JfHUqEXOzXuvyI5yMgAMFakRaFficIe8meAohndaQc3ow65rTC5O2LmeDKXmth
+	 y6tOPwmtUo9y0BKxERQWkEwl1cxeVQtQGRgqGat1pldt6OlKLmo569419qqR74xNJPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586537;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:Cc:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8Ny/CRyxr7hO9GC8pAwfhriwLcWiR2AFVvan8E1CNkI=;
-	b=p0K0C44ph4Asx5Vnd8X32g65ZlH9MJDve6i9WyYMoZROXFOv7/ixtMoE5msZqMXTCxP2
-	 SW68Vy6fgQ9u89jJ/w+wTrH03J2lsk0Ld/7R3u8mYMAtkBog0FztB7xMB5ANQ+V7PAWpA
-	 096+yw5Uz/4SAc9jv/ZuRoj35negl8dzJ6B37+uo9di23gQQZiuShnVDdUCcm0+pCo+kf
-	 FOFsplV+kWQ1hKlSoPPzJZVOH/teX/PaDKcWeVVU3duOa7e6y5NaRot6qikK+Y87WcpjR
-	 qzLpfl3HNqc+r73csf1RXfUqA1KCeSroIIi69QYuVZ1XRIk8tsF7ixdrIdHMkTI1lfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587268;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=AkqssByAA4DhhM6I9Kqr4sFv/lvJUqhQHL80gpD2jJ0=;
+	b=T2xSaR678IwgMkg7AYkvgantOclYQ2BNkdTy50G03J0o560WCTADaZ9O9sFVd8Ca4J6U
+	 ijlseNyy6ue+RzvQKq21LZb21trfnBid9GoS7UGEq4lIQqEU8kxn6M0qiOM1EINoA+Kx7
+	 /6oa5X/vclPMfrOK9zgS+Eoy3qmbCnkZwPanaxueyDdUA9ArndpQXwUL19ze1kiqehy/q
+	 K8iYWdmoqhU+zjCVR7HuS5QCdr3HxtuvzcnbnXblTkRwbN8y9cjoJX6+kTKac7bbFakpm
+	 uGSrTQxtlav5A/5MGYG+ESqgztqchYRkYFmMGlb3BVVTtuzMokgC7Jsixk/fBP0rLBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hogyros.de;
-	spf=pass smtp.mailfrom=hogyros.de;
-	arc=none smtp.remote-ip=185.187.169.70
-Received: from psionic.psi5.com (psionic.psi5.com [185.187.169.70])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dgjnRp2a;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DB8606A32E;
-	Fri, 18 Dec 2026 09:35:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19DB8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hogyros.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hogyros.de
-Received: from [10.70.30.207] (222-230-65-153.east.xps.vectant.ne.jp [222.230.65.153])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(Client did not present a certificate)
-	by psionic.psi5.com (Postfix) with ESMTPSA id CD14F3F123;
-	Fri, 18 Dec 2026 10:35:23 +0100 (CET)
-Message-ID: <5f9b0e20-7e36-4b85-971c-14fd7cc41bb1@hogyros.de>
-Date: Fri, 18 Dec 2026 18:35:19 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03353606A32D
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 09:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03353606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dgjnRp2a
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 989A21A1B07;
+	Fri, 18 Dec 2026 09:47:46 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6C0906054E;
+	Fri, 18 Dec 2026 09:47:46 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0F9E3103C1CE2;
+	Fri, 18 Dec 2026 10:47:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797587265; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=AkqssByAA4DhhM6I9Kqr4sFv/lvJUqhQHL80gpD2jJ0=;
+	b=dgjnRp2aewQqkDNMC/IZlbuHMhjTiy6fO+X3kVUm7CSRwu/7NHofJ2cqJQ51U/1T8xkgTb
+	098i6XCbfyb3OuJRWls6PdU8P7h794m2fGHaHrpfO0Pn5/PXvpQcTaAMRpU5Yxwyd9PO+Y
+	HoCG5Tto2ejQdSFtYpEMqgcPKOhfexG72g6D6sS9IvWlqaJJFmx3U8qsZh5R/RkiKx765n
+	8jPX+E2KN0HTCwAbbpzK6mtLRM9pfcYOFhgxUGT5sLb6q48HB1FB4HGmJ3QSn14v09gII0
+	IRW1hiZbhNPZW1qwNc2VQQOqVWh6ewA1YkSUDEZGisj02xU81aSR31aV0Ia9lQ==
+Message-ID: <53d0ae9980cd6b7fb070d542532cb0ea7915354c.camel@bootlin.com>
+Subject: Re: [PATCH 1/4] PCI: pciehp: Handle hotplug ports that are
+ temporarily inaccessible
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	
+ <ilpo.jarvinen@linux.intel.com>, linux-pci@vger.kernel.org, Thomas
+ Petazzoni	 <thomas.petazzoni@bootlin.com>, gregory.clement@bootlin.com, 
+	maxime.chevallier@bootlin.com, thomas.richard@bootlin.com
+Date: Fri, 18 Dec 2026 10:47:39 +0100
+In-Reply-To: <ayLHsgAhslP9q4-G@wunner.de>
+References: <20261216115906.103709-1-paul.cercueil@bootlin.com>
+	 <20261216115906.103709-2-paul.cercueil@bootlin.com>
+	 <ayLHsgAhslP9q4-G@wunner.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -47,106 +77,44 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-To: Stuart Summers <stuart.summers@intel.com>
-References: <20261216215837.89235-5-stuart.summers@intel.com>
- <20261216215837.89235-8-stuart.summers@intel.com>
-Content-Language: en-US
-From: Simon Richter <Simon.Richter@hogyros.de>
-Cc: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
- linux-pci@vger.kernel.org, iommu@lists.linux.dev,
- linux-block@vger.kernel.org, linux-mm@kvack.org,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Alan Previn <alan.previn.teres.alexis@intel.com>, fei.yang@intel.com,
- anoop.c.vijay@intel.com, riana.tauro@intel.com,
- Matt Roper <matthew.d.roper@intel.com>,
- Matthew Brost <matthew.brost@intel.com>
-In-Reply-To: <20261216215837.89235-8-stuart.summers@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
+Hi Lukas,
 
+Le mercredi 16 d=C3=A9cembre 2026 =C3=A0 18:17 +0100, Lukas Wunner a =C3=A9=
+crit=C2=A0:
+> On Wed, Dec 16, 2026 at 12:59:02PM +0100, Paul Cercueil wrote:
+> > On some controllers, the Root Port's config space becomes inaccessible
+> > (returning 0xffff) while the controller handles a link-down event and
+> > resets the port. pciehp_isr() treated this as "no response from device"
+> > and returned IRQ_NONE, discarding the DLLSC event. The link-down was
+> > never processed and the removed device stayed enumerated.
+>=20
+> Just wrap the reset of the Root Port in pci_hp_ignore_link_change()
+> and pci_hp_unignore_link_change().
+>=20
+> That should avoid the need for this patch, which seems to invent
+> an alternative way to do the same thing.
 
-On 12/17/26 6:58 AM, Stuart Summers wrote:
+I don't think that works.
 
-> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
-> with no IOVA allocation or dma_capable() check. A client with a DMA mask
-> narrower than the provider's BAR bus address is handed an address it cannot
-> reach, and silently truncates it.
+pciehp_reset_slot() already wraps the call to the .reset_root_port callback=
+ with
+pci_hp_{un}ignore_link_change(), so doing it again inside the callback is n=
+ot
+needed.
 
-So, I have a weird example that is largely hypothetical (and definitely 
-not a blocker) because I don't really have a 32 bit P2PDMA client in the 
-same domain, but maybe still worth looking at in this context:
+Which also means that I wrote this patch to address the issue I was facing,=
+ with
+those calls already in place, so they don't prevent it from happening.
 
-My machine has an address translation for CPU->PCIe like
+Looking at pci_hp_ignore_link_change() it just sets one bit in a mask, whic=
+h is
+then checked by pciehp_ist(). I guess it works if a spurious pciehp IRQ com=
+es
+while the root port is in reset, but it does not prevent the case where the=
+ root
+port is reset while pciehp is active.
 
-     /
-       #address-cells    2
-       #size-cells       2
-     /pciex@620c3c0000000/
-       #address-cells    3
-       #size-cells       2
-       ranges            02000000 00000000 80000000
-                         000620c0 00000000
-                         00000000 7fff0000
-     /pciex@620c3c0000000/pci@0/
-       #address-cells    3
-       #size-cells       2
-       ranges            02000000 00000000 00000000
-                         02000000 00000000 00000000
-                         f0000000 00000000
-     ...
-     /pciex@620c3c0000000/pci@0/pci@0/pci@1/vga@0/
-       reg               00030000 00000000 00000000
-                         00000000 00000000
-
-The "ranges" property is a list of (child-addr parent-addr size) tuples, 
-and PCI uses an extra 32 bits to encode the BAR type and device address, 
-that should explain the format.
-
-So if I interpret this correctly, that PCIe root complex decodes the 
-range from 0x620c000000000 to 0x620c07fff0000, and generates 32-bit 
-(3DW) addresses on the PCI side, from 0x80000000 to 0xffff0000. The 
-"pci@0" device below that then provides a 15 Exabyte identity mapping, 
-and so do the other PCI bridges below, which I've omitted.
-
-The "reg" property on the actual device appears to be somewhat garbage, 
-it has the correct bus number (3), but no address or size. Presumably, 
-the firmware leaves it uninitialized, and after Linux takes over, the 
-device tree is not updated.
-
-BAR0 on the VGA card is 04 00 00 80 00 00 00 00 (0x80000004), so a 
-non-prefetchable 64-bit BAR at 0x80000000. My expectation would be that 
-a card that supports 32-bit addressing only would be able to address 
-this BAR, provided it is inside the same PCI domain.
-
-BAR2 on the VGA card is 0c 00 00 00 04 20 06 00 (0x6200400000000c), 
-which is a CPU physical address, so apparently there is also an identity 
-mapping inside the root complex that is created after Linux boots.
-
-lspci shows the expected CPU visible addresses:
-         Memory at 620c000000000 (64-bit, non-prefetchable) [size=16M]
-         Memory at 6200400000000 (64-bit, prefetchable) [size=16G]
-
-> -	return paddr + provider->bus_offset;
-> +	dma_addr_t addr = paddr + provider->bus_offset;
-> +
-> +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
-> +					   dev->bus_dma_limit))
-> +		return DMA_MAPPING_ERROR;
-So in my case, "paddr + provider->bus_offset" would need to evaluate to 
-0x80000000 for BAR0, and 6200400000000 for BAR2 for this test to work 
-correctly, and accept BAR0 and reject BAR2.
-
-Presumably, paddr is a CPU-side DMA address, which would be 
-620c000000000 for BAR0, so provider->bus_offset would have to be 
-0xfff9df4000000000. This accidentally works for BAR2, because the result 
-is 0xffffff4400000000, which does not fit into 32 bits, but it still 
-gives me an uneasy feeling.
-
-Am I reading any of this wrong, or is there a horrible deep rabbithole here?
-
-    Simon
+Cheers,
+-Paul
