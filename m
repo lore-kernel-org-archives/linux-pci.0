@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627924;
-	b=TJlXiK/g159SSDJ34wxI1CGUjqzxP2wKDj1wHalxWB9wWWLxqcVzqgAaqH4UfuRSrdml
-	 /o1Do8hGGAQBn58LAN5YEYJKejtbu/rTK+ITWedts/k9jl+5d3DsRw5M6sJDksz8P7v6l
-	 m8VpkbZZQOIdgCiQj/xeHOUmbEiSBaejxfXCVScYnE5QIw1GLYdK6s7O4Lz6I6zrnom5D
-	 eT4tX8DZAbKiqRHyPOBN/mRz9u9WIjn8ic1wI+ZlFcNsLAOAFjksTXvlSkT2Zk4W0GJ5n
-	 FBvuQEm0/C/X+FFUJzwzn6JDz4F+oqRNxWCPxkw86mCrqXrqU31gx9hErFSGb9GtfLQ==
+	t=1797627960;
+	b=QEPHacHB06+7X28lRjM4lwsGTRX9CRtI/I/KtwaxVjpHUwKQdmXo1KVO3bpa+OqJ3S6I
+	 1uTJPwIXztd1Yz88x9Mkv7eQ+ORoQewCYPPj3BVXyVB1KyDOFHnR9U8KWuK1AbNT8eKyU
+	 ATbWh6uB3uPHOBPN/Ggf/B41gFhs2PyCV1Y1emM03UI1Jjrf96rpV6vDt0lyICZ8Si56s
+	 23eQlJBxnPIfFiRuggHNIbgozWGLGVDER2hBXHVMFPGxoPdEOW7pd1iPr9VSDp4Fw48uz
+	 wRFEQBe4oxwTJMD51lqqNKI8zzJKxCK0+uQxDgli4rqR6SFBkJZJkjChYN0L2APJKEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627960;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MUx92Zf/54Q00XnnIrhC6JFMluHXzdPsgREZf6/ALLA=;
-	b=eGDtOqgfJV3scxxM+QojT0gqFf3UgSgR6S+BKYX9c2uRUGz5/t8lsoM96OY+zxG3Nlkn
-	 hE40BDJCjy9M8axS1lLD0+/+IMD+xUZQBUAMa64QrY3VAMeoNyEHMrcdG8gvM0/Mx9n7O
-	 mZGL+nJIzVbsKViQQoRn/S5k+UJFXEXVAL2CONW7OQeUAcNMNvnflAB6hXo73t5hG+MJt
-	 VvrO5ymTMV1YYWScu+YDYszAQFaoXHKqauOhOr5nlFODYCKblQqwi8oUjW4+w3KPl2Jq7
-	 nKYC8IL72P9EXjxxpcSue79aPYRP57osBomedtrr4ZcCkJd3qb7GZnCvSWKSg4EUhCw==
+	bh=/7EwNqEuTpJP7dDrWU5u4tSVRqGv1OqapoqY5pIibaM=;
+	b=UI955PrfhCSjlLMh6K/qBNRSqLdIOYzCEf51mSzH4QpGAdlFzlmgwXDx6NOxq78leDIS
+	 WdeDw3R3+QcqylCjJHHo5o+6n8D9aq7ty1yolFn1redsfH3CUyuu8qSDxopeY+WEUJzkM
+	 7X4+9nxVxzJjo9KXH2JXPs5M9mm4pDPZLWWL3CLhNffjlPkJTS1Bv5vU0U1COlQQHpYpf
+	 6yRF9KdJlzqnu+doHUWEFfFiKnQ2PSNFs8t86ZnIige8a4KhMCGXQzzaGn3CxDnC8orzi
+	 bh/3GM1OBZ5kiCei/JXiWQOOcxdv8slPfQizBCYYdVHSJ2ph/6CPp0atytc3cMTWl1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/QOVq1u";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1jzmqkH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D893606A6A7
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 21:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96952606A32E
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 21:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/QOVq1u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 369E91F000DC;
-	Fri, 18 Dec 2026 21:05:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1jzmqkH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E96F1F000DA;
+	Fri, 18 Dec 2026 21:06:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627924;
-	bh=MUx92Zf/54Q00XnnIrhC6JFMluHXzdPsgREZf6/ALLA=;
+	s=k20260515; t=1797627960;
+	bh=/7EwNqEuTpJP7dDrWU5u4tSVRqGv1OqapoqY5pIibaM=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=F/QOVq1upV6ADJy/5C34eaD3JKqi37y+oxkzJQIhHM5WJLfCtluvn7eq4N025k+v5
-	 Ay6NaUMCkuUkE4J1bgB4MbqYF+Q30sCqupkfIaUslJGtJu21J+YAMdJBFSYLaacMOm
-	 WZ+a4ADJ3TYNgamQl360IxkLPEa4X5fjdcB3vXOp584WEp6yZxGpnRceHJ/52uGsX1
-	 jbKAS4AEvpwF+VQgi5VkHCOuXtnbMjAQFZgGz+WA2B0zAgrsUzi8ip3jzE47l7VWk7
-	 ZQIRbFmePTrWb1K6J7qeUw48uli4IVpZHboAJGgeb+YCz/hT5YE2/sF1GYPUWhSS8g
-	 HVcxQppeilrmQ==
-Message-ID: <sashiko-outbox-278672@kernel.org>
+	b=E1jzmqkHv5Ll7/y5PpHK6skqC9H6RJJZkftAFzAJeyWHJhHFYgi+dz8g3WRfsNTn4
+	 EtZQWusIaIi5JNi3MtwD8zivzKU/FwSIqE2o7hxnjHeG1chz0awQyjywHSnLotRSim
+	 AUkW5XVdcpvU4yiZ8VKFaJQCu87mv1edVKGPykx7gfD2WbOuXbCG6JpmHgcsT+yZrx
+	 jBrEnTMY3ZDEYcQwmduLMcHbVTjpcF/G5BEGCsNICaXlC6TeFEbhB7YldshOLVDpRv
+	 miePvEC2Fr29byKR4ZUoHoaQ6fGYNUQa9npOmzEY0kp7/orLFdoG6Sj2OaJkg1F+vv
+	 gTWN9ABVq6/wA==
+Message-ID: <sashiko-outbox-278674@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI/DPC: Handle containment triggered before port
- enumeration
+Subject: Re: [PATCH v2 0/2] PCI/AER: Expose AER configuration registers
+ through sysfs and add KUnit tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Priyank Rathod" <rathodpriyank@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261218204843.2828619-1-rathodpriyank@google.com>
-References: <20261218204843.2828619-1-rathodpriyank@google.com>
+In-Reply-To: <20261218204840.2828292-1-rathodpriyank@google.com>
+References: <20261218204840.2828292-1-rathodpriyank@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -59,32 +59,16 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 21:05:23 +0000
+Date: Fri, 18 Dec 2026 21:05:59 +0000
 
-> While DPC Trigger Status is Set, a Downstream Port holds its LTSSM in
-> the Disabled state (PCIe r7.0 sec 7.9.14.4).  DPC interrupts are only
-> generated when DPC is triggered while DPC Interrupt Enable is Set, and
-> dpc_enable() clears DPC Interrupt Status.  If a port is already in DPC
-> when Linux enumerates it, e.g. because firmware triggered DPC before
-> handing control to the OS or because a previous failed dpc_reset_link()
-> left the port in DPC before the port was removed and its parent bus
-> rescanned, nothing ever logs or clears DPC Trigger Status, leaving the
-> Link below the port disabled until reboot.
->=20
-> Handle pre-existing containment synchronously during device capability
-> initialization, before scanning behind the bridge or binding port
-> services:
->=20
-> - In pci_dpc_init(), when the OS owns DPC on a Root Port or Switch
-> [ ... ]
-> subsequent bridge scan, and avoids re-running pcie_do_recovery() on
-> pcieport rebind after subordinate devices have already received
-> pci_channel_io_perm_failure.
->=20
-> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+Sashiko has finished reviewing this 2-patch series:
 
-Sashiko has reviewed this patch and found no issues.
+- Patch 2: no issues found.
+- Patch 1 ("PCI/AER: Expose AER configuration registers through..."): 1
+  potential issue (1 Medium)
+
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218204843.2828=
-619-1-rathodpriyank@google.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218204840.2828=
+292-1-rathodpriyank@google.com
