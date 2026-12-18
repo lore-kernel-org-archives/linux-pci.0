@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579388;
-	b=u3GLcyXPFVmuf1EAT7O5ypYtexOIggqlxzLtX1G4jqgmR5kl2q8JX4Z7HO2MbPuGfJ5l
-	 pjHIZIW5ZyTwnuhQfT4TKrCIvKAczWgh8SauzJ5Rdeb7mRnOBvqGnU7Er4GVeiqqQkpzh
-	 3NcoCtg4d14NaOFsuAG3JTQmqCwLH++pNZLfJerB39PPXva+Q8L0MZhhfD3C0QRAy7OOR
-	 le3Y/hqeaEsKAx8duYfrtqqc2hS0UgDHa8NelpcscpregNu2JrbaTEfw7MmS7S7awM2Br
-	 DG10iiKQRZjpf5LTdVSK2NJ9/weaOfDy2dDwiq2no2xyQdrmDfFwNbwsJRVIoHgEDYA==
+	t=1797586057;
+	b=5RxR+TxdcHltbedotMXLTaZgqFDt9pnVxEmDpRWBLXBQo8+RMiY5/cNhD2EFQDpIkvIr
+	 qGNZJSPspp/Lg8t6Qph4e8HTIspablX6nZY1wD9fR/QvlP/ivgP++1SA+Y4m26g0gHBIu
+	 /8HoGJxl2seJs/9bvchagyINYNW0D2wk/8mKzTBfzzQ79hT/UMmuQr0oindtF2/sg3AxS
+	 SMSqgg36cF8O3mGCN+wvyK1pN3ILoBqPmrTZ1j1YpS0ppWodH2zrxeX+hDnLp424MmNDQ
+	 1chp3cLyYXTfYk51Whx7e5Whm44HQ0Vo42e1AhQ3hSFxGwiyXdLJCew8xBVmnDPH/vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586057;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fp1biLPfRiru7UYOXHJz4vDZQGqEva+Aa6UOGtlPeBs=;
-	b=2tWodEv1niU9oBG568jTWohMZUCV6hK1UlEi8eGnHrxpIFeta1/Xtt7vyPEYJDyEEqNg
-	 jFvbT78R2IfTOEYPsQBKPSWH8oNGjiJN7RcTusCvQ2LiFd6pa7XmUpIeYxgJgRKzrFRfv
-	 XSSFBBPQru2AlSe5FHMKjKtzQ10bP3eaILVFMke88JfaiTOuIpNUPrvlmhCIBoODDoNJf
-	 4Ycm4Neee05asUf1JRHonENnKhYtXFSeLwHilWEb1O3msl+KKrtRpUQ4MuAYpEsMTBXNd
-	 3mt3ZJwVLbWZTmjh1WT65FDsJoRgwAbim2yyu05jefFdaej/L4Tq9+HplNmakhcGkbw==
+	bh=IEE5oFR1/g4IrBr6ga43Y1fT5l3/6AbmB6XCDrky3cs=;
+	b=U8FjAuBvVCiOQeHFuj+TQVmPL1clOTQDyrNz0KZXtU3uW/VO9P0F+RpgMhitg7zei+rY
+	 O7+7S9fW5SfNMwcGm8upysJc40bClQDURujWdjcJDpTve95wO1HSNuu+hcVv5C+9zyW0e
+	 qfnaWKTpS4j34IYV7i5jjd1+e08FR/dV0mJ3mVklpG9CSEpNkApgmUwWXs/DJR23FacB9
+	 3Uun56/RAbJllRIgsPVa2Jct3dBi84aD/fbo5oMj4XVSikkvywxEw4O+DDPYVcwmp2gOg
+	 NKcwXtf6cCU6azoFug1uKuASauansHrgcKMji84itvRwFKrTQhQhfXN2GVC0l4MAoOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI2nJQ+l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRHoNqPt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4917B606A334;
-	Fri, 18 Dec 2026 07:36:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8545A606A32D;
+	Fri, 18 Dec 2026 09:27:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI2nJQ+l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB2A1F000D9;
-	Fri, 18 Dec 2026 07:36:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRHoNqPt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57771F000D9;
+	Fri, 18 Dec 2026 09:27:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579388;
-	bh=fp1biLPfRiru7UYOXHJz4vDZQGqEva+Aa6UOGtlPeBs=;
+	s=k20260515; t=1797586057;
+	bh=IEE5oFR1/g4IrBr6ga43Y1fT5l3/6AbmB6XCDrky3cs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MI2nJQ+lqQGbBeWn5CD/pkzrYU7boMg9QOfeydTQmiVEnTEJNWLEsPNsipA/+oiQK
-	 cqvgPlImR5sJP+Tw6+/WXaUzrqRisXYrvFHh8TnnG8B6+/tIg8X1zPVznirjJnjCCt
-	 ozGfWzJyI0eq3Wxmw2WoWIARrRIIpthv2AeV9q8K08yc/foTVpSqQCz+WCL45l7lAa
-	 63BdljLd535EXx3C07wyXQZ8Igj2JbAJpf1jNMlIlXXmYFpAezNGzoiAzeHl1CB7Qn
-	 XR/IXVp8+cyp9S/hCw0SGiFY6+iOYFHX70puZCfBMXutlHbCoBwNFDUuMtuz798UoN
-	 +NmSMsbVdJOhQ==
-Message-ID: <sashiko-outbox-276925@kernel.org>
+	b=dRHoNqPtJsHRMh/H/QUqREVOeFI4Lz4jE6WMW8/NoPvgWEQVXC93sCp6VWaatglJ1
+	 f0fLFX41ivuSOgBoH23Y/mF2n2dinxzUWP94GyuWSZkDcT9F8JId/migC+kyb0t6oA
+	 5flC3NKnCGxsR0SUzR/3nuw4ASgoBPlLAGCrti173fnCeLpcK4vYRtJ17CLckZ2QJ5
+	 6dxOT5I5+KpfQM/w/sSrwJ3wtPp0n20hRLBv6LsDEtgJApnfzNzTQuS6z+/fNYZIZC
+	 eCztg3lj+sRzEWtBRZ9Wx5vbFCPAYN7ZIpRO8Q7ATC2I/fkcAwj4sN7MTE3tY11Pnh
+	 Qyn9gh6g9p4Rg==
+Message-ID: <sashiko-outbox-277168@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/1] gpu: nova-core: add fwctl driver for firmware
- control interface
+Subject: Re: [PATCH v4 1/7] PCI: Report inaccessible devices during state
+ restoration
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <e5be492ba0eb44feeda12066ff5d10017fdb94e3.1797576992.git.alkumar@nvidia.com>
-References: <cover.1797576992.git.alkumar@nvidia.com>
- <e5be492ba0eb44feeda12066ff5d10017fdb94e3.1797576992.git.alkumar@nvidia.com>
+To: "Richard Cheng" <icheng@nvidia.com>, bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com, alison.schofield@intel.com, vishal.l.verma@intel.com, djbw@kernel.org, karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org, yangxingui@huawei.com, James.Bottomley@HansenPartnership.com, mkp@kernel.org, jeff.hugo@oss.qualcomm.com
+Cc: iweiny@kernel.org, ming.li@zohomail.com, carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org, linux-cxl@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-crypto@vger.kernel.org, qat-linux@intel.com, dmaengine@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org, kvm@vger.kernel.org, virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org, newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com, kobak@nvidia.com, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261217091617.24097-2-icheng@nvidia.com>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+ <20261217091617.24097-2-icheng@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,89 +62,63 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:36:25 +0000
+Date: Fri, 18 Dec 2026 09:27:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpu: nova-core: unconditional FWCTL=3Dy drops NOVA_CORE in
-  allmodconfig
-- [Low] fwctl: non-sequential FWCTL_DEVICE_TYPE_NOVA_CORE value 8 leaves
-  UAPI gap
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: Spurious pci_warn() in pci_restore_state() for disconnected
+  devices
 --
 
-commit 7ab44bc07fdbfd3f6a6d05623f2c1b23763aa636
-Author: Zhi Wang <zhiw@nvidia.com>
+commit eb6181175f4663e78ed58298aacdb51192284a93
+Author: Richard Cheng <icheng@nvidia.com>
 
-gpu: nova-core: add fwctl driver for firmware control interface
+PCI: Report inaccessible devices during state restoration
 
-This commit adds a fwctl driver to nova-core that forwards seven vGPU
-management GMC API commands to the GSP in the configuration scope, along
-with the new FWCTL_DEVICE_TYPE_NOVA_CORE device type and header.
+This commit changes pci_restore_state() to check whether config space is
+accessible before and after restoring state, returning -EIO if either
+check fails.
 
-> diff --git a/drivers/gpu/drm/nova/Kconfig b/drivers/gpu/drm/nova/Kconfig
-> index ba16c74401f8f..0214c5662678c 100644
-> --- a/drivers/gpu/drm/nova/Kconfig
-> +++ b/drivers/gpu/drm/nova/Kconfig
-> @@ -5,6 +5,7 @@ config DRM_NOVA
->  	depends on PCI
->  	depends on RUST
->  	depends on !CPU_BIG_ENDIAN
-> +	depends on FWCTL=3Dy
->  	select AUXILIARY_BUS
->  	select NOVA_CORE
->  	default n
-> diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfig
-> index 2e11e46c99c76..3431cac7f3ba1 100644
-> --- a/drivers/gpu/nova-core/Kconfig
-> +++ b/drivers/gpu/nova-core/Kconfig
-> @@ -4,8 +4,10 @@ config NOVA_CORE
->  	depends on PCI
->  	depends on RUST
->  	depends on !CPU_BIG_ENDIAN
-> +	depends on FWCTL=3Dy
->  	select AUXILIARY_BUS
->  	select GPU_BUDDY
-> +	select RUST_FWCTL_ABSTRACTIONS
->  	select RUST_FW_LOADER_ABSTRACTIONS
->  	default n
->  	help
-
-[Severity: Medium]
-Does adding an unconditional depends on FWCTL=3Dy drop NOVA_CORE from
-allmodconfig builds?
-
-FWCTL is an optional tristate (default n), so make allmodconfig sets it to
-m, failing depends on FWCTL=3Dy and silently disabling NOVA_CORE.  Configs
-with FWCTL disabled or modular can also no longer build nova-core or
-nova-drm, even though fwctl only exposes seven vGPU management commands.
-
-Should fwctl support in nova-core be gated behind an optional Kconfig
-option or a separate auxiliary driver instead?
-
-[ ... ]
-
-> diff --git a/include/uapi/fwctl/fwctl.h b/include/uapi/fwctl/fwctl.h
-> index 2d6d4049c205c..0e336cbbeb6bd 100644
-> --- a/include/uapi/fwctl/fwctl.h
-> +++ b/include/uapi/fwctl/fwctl.h
-> @@ -46,6 +46,7 @@ enum fwctl_device_type {
->  	FWCTL_DEVICE_TYPE_CXL =3D 2,
->  	FWCTL_DEVICE_TYPE_BNXT =3D 3,
->  	FWCTL_DEVICE_TYPE_PDS =3D 4,
-> +	FWCTL_DEVICE_TYPE_NOVA_CORE =3D 8,
->  };
-> =20
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index 7c6f2aba81443..ef274cd4e48c5 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -1880,9 +1880,19 @@ static void pci_restore_config_space(struct pci_de=
+v *pdev)
 >  /**
+>   * pci_restore_state - Restore the saved state of a PCI device
+>   * @dev: PCI device that we're dealing with
+> + *
+> + * Return: -EIO if config space appears inaccessible before or after
+> + * restoration, or 0 otherwise.
+>   */
+> -void pci_restore_state(struct pci_dev *dev)
+> +int pci_restore_state(struct pci_dev *dev)
+>  {
+> +	int ret =3D 0;
+> +
+> +	if (!pci_dev_config_accessible(dev, "restore state")) {
+> +		ret =3D -EIO;
+> +		goto out;
+> +	}
 
 [Severity: Low]
-Why does FWCTL_DEVICE_TYPE_NOVA_CORE skip values 5, 6, and 7 after
-FWCTL_DEVICE_TYPE_PDS =3D 4?
+Will this log spurious pci_warn() messages for devices that are already
+known to be disconnected?
 
-All existing entries in enum fwctl_device_type are sequential, and 5
-through 7 are neither reserved nor documented.  Because this enum becomes
-permanent userspace ABI once merged, an unexplained gap risks confusion or
-collisions with future fwctl drivers; should this be 5 instead?
+During surprise removal, pciehp_unconfigure_device() marks downstream
+devices disconnected.  Unbinding a runtime-suspended device calls
+pci_pm_default_resume_early() via pm_runtime_get_sync(), which invokes
+pci_restore_state() even after pci_power_up() returns -EIO.
+
+Since pci_read_config_dword() synthesizes ~0 for disconnected devices,
+pci_dev_config_accessible() logs a warning on every expected unplug,
+regressing commit 299fad413367 ("PCI/PM: Skip resuming to D0 if device
+is disconnected").
+
+Checking pci_dev_is_disconnected(dev) before pci_dev_config_accessible()
+would return -EIO silently for already-disconnected devices.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797576992.gi=
-t.alkumar@nvidia.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217091617.2409=
+7-1-icheng@nvidia.com?part=3D1
