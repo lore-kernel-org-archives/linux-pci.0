@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797556115;
-	b=AlOwR0W1dbVZyRiV4JxKCRiU7jb0eM+OYZf8LpUnlNMOMVGNwWDM+H5ZmdEncUvder00
-	 +g/qkFSCWizd+uO5ZcAz51RQI0s1HynG5vC0NrJsc3gWFu/rlVnftfA4pw4NXcmsh4ghG
-	 8imfqKphFUgOpX4VpeQkhJSHRV4fz0p6Hf5plg5u5Poh+W1n26yZ9bmZhHqvkJWjfPIrv
-	 kIm4sMK/YXCn6YJcsgHy6Q/CiojCbgWgS7fWPHmhpnhyv9aYcbOQrhKie/e8GKzazKWbc
-	 5xedCUui+R2NzoB/Xj6ErCdG4uZMiyPrtXNWDxMh/Vk5mxMSCCGF2/bvVUNG4iix1GA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556115;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HoMrzAGjz8lnH7TYuYbXYhWK65llpnAVHoiouqtt3Ic=;
-	b=fNjA07xxeMOd16xhh5BZQ7hzO1nssQTnxUCUGL0bhTekZH/jfXpIAFYSdBmSrco7ZbQu
-	 hrqzmdFfmWm4jypb3+163kJyJsLTAFXNqPWLoIJBFQVajp0YYB4fLOXXeE/JzLoyGvPek
-	 sbM4J+XH/m+lxgfLop9liI+DD6+KreDxEp7bK9Cj0eFtnWvDJa3scME1WLUjaey8YG/nL
-	 V6NxvGZvWtT0vNNRgYhDeWVfXd/VzmI7R9O7J5sTv4sioGD3ax/x6df0nm5TlnJlYDyS/
-	 cryQ3w+peH2ftz+rsLwmV87KODFG9gyABQo/xDCZsFhVPXc5TcC+hPrU0bhU2BB8yrA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hOE/kBQy";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797557333;
+	b=pK4q4KvRSaFbm7fyZaiIgdKt/p1czdS1mmXq63e/csXyggvTjqJGpYVMwPPtSYBTRkyR
+	 2PbTVODYt4xA28v+29sUmKQTR20dERsrfQm9Ssy2N5Zq2yIe0rzeqRER9pdEtQA/fzJT/
+	 HOducCL6y2+RRkc/7O4ZP/dMZTxk85tdyMw1HXn3EDAZEp8zcEMYCuUNWDyOQ9jCtP+MJ
+	 spSEwILF2gsCyc9ERRd9xt3rMezvYMWzAuUusHRCb2Zv51dBI/lzCgs+lhSBhUSAhb0tL
+	 ZDvGcxYzLKWsgO8fWlFhuOj837GIakjz9dtwcOU16GuK7RBbKcB/d0jrd04gE+uHQPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797557333;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ibqB8Yiy5UNjZt8PHSfLoY202UWdNlaMouScz3qePGY=;
+	b=p3m1tQpGTjGKCljMc9IS4Jfl3u0xWW9wY82XRR0WawdyxmpTFttyMpFs7epwpHnu/v1d
+	 uj4lyf1RaSKZ1w5y41BCy2ZKjCmtbwE5wVxHatm1NsEgawU8GaR8kb9/ngf1YZGdM0t0G
+	 jWiyeO0E5z8Sj6jGkr6aEbcDvZ/++yHVE7hZgeli8r7mVpycwSdJRkWNdFVf40bdPp9iT
+	 kYvf2kC20zuPsVVHoboWM/xlRx/+DS2NTWe3bXHzXNE41MQRS2irx756hTF4ERmMJPNhy
+	 Bsxbs2+8Ni8drRhivIUV+wMX+HdeEg+CcRyBYYDz90aPbjrwk9lmr4MGMurslYseJaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1RRt6aw;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0015560A3816;
-	Fri, 18 Dec 2026 01:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 575E3606A31D
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 01:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOE/kBQy
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797556114;
-	b=bFZRtvH9LBP98aMS+q75BlrO3O4J0+QNC+zuqrbeUNCCoG3Oq3NHyC6e5rw8vWhLV5+N
-	 neMVFBlYPThhmFj/urOLadv7Vn/Je3Ne4lthwOkk45+Q4ANaK5YLQup1CYwtchNlAOSYG
-	 JxiOrXGzMiuP/vwWs9f5ME/mdR+WQHjVRhUCe5lCylfwxS/v6EcdS8Zy+bFm05XbDzbb4
-	 ovl8W/lJEbnylwoqZuYLuXtQdvmXxwARR5/3yunGlamJwFTZca2fo+dGFQr9AOQWhNmKi
-	 rno+h49b0ondgtmVxNeHXqvOzyNJ4mDewOp57BCd/6fOQtEUagEK0bxgrx906adyn0g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797556114;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HoMrzAGjz8lnH7TYuYbXYhWK65llpnAVHoiouqtt3Ic=;
-	b=Xu/IVL51OkDJfvhmEhvbHT9/OGVRGEbGogkxznatSsvaSe9x3fHTINlqH8bTVqxjiqNc
-	 ZcV54QyNAX5FcjEt2AFVrDpO4JHO/26Cj4FQ6KlHNEWj38b/cfTeZpHPoDlGx8l4OlA4N
-	 jc1/NKDnnjeXY3FpxVhl1WcVr7NDqel38xfyZPc5mk/hLy7ggzSKQKlJEmlJg3hy10PYC
-	 U3PlR9oMNJTsLEiiZgmvyhS55x414me5VPWBoLTQlsYK6vdRYLrbf1h89BLFEAHe4iYVd
-	 A5d5H0RUuU3iuNmEiqhiUHXBGk9Lsylm4KYBLTf/kHBw9rznrmEAJXlgKXRSkqrGNlA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 82F6A1F000DB;
-	Fri, 18 Dec 2026 01:08:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K1RRt6aw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53A91F000D9;
+	Fri, 18 Dec 2026 01:28:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797556114;
-	bh=HoMrzAGjz8lnH7TYuYbXYhWK65llpnAVHoiouqtt3Ic=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hOE/kBQy7T0P35lC0V1lYEJhFeEfxcjOGRhX0uOjyTtl1YN9Hhq5qHxfos0MI7vp0
-	 VR+k4djW5T3OLRm3g3oUkGh5zvMB+viambKw2lQG7Wz1GMekrKyiMSsm5gI25xX1Sn
-	 OHbXGmyPqxQD79J3+2GPGGYSN7ICuaVZ/HstjAZ0dGlvTKVdO/vx0NH22fzJCe541P
-	 qev84udwgDAALV2brc4roRjz3lqWLW8okghtpHS2o8vW/9O0/ays+tP/ptiFTpUaG6
-	 zytlG3w1ZeHaFhXMUbnKMIUaLu+Zi19S3aIjNLShyVqlrlUBVEz6eqrj8qrsUD8gXz
-	 GSdvecF2t4b0g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0176F42251;
-	Fri, 18 Dec 2026 01:08:33 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Fri, 18 Dec 2026 01:08:27 +0000
-Subject: [PATCH v3 2/2] PCI: rockchip-host: Power the port down even if the
- link does not enter L2
+	s=k20260515; t=1797557332;
+	bh=ibqB8Yiy5UNjZt8PHSfLoY202UWdNlaMouScz3qePGY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=K1RRt6awb2qb/kBiTc4uGfP0EFjlIjIFObvnwx6/ppQ2dW86L+oxsEnFcoIoGd8tq
+	 A6YJwJLlyObTb0pzqko8X7SNqHmUxio0BE/z3y02qQdtSyPPDTalKRJf+rztdy4yI6
+	 exFTQmJtZ8J1GOI1p4CHOchQSHl11mCNmJKtWMp7kdwJ5j2w+N2k4LyJzjiIG9PPQS
+	 vO+vnsOCCr/8qz7DL3LALu/2wfFxbM988LPCKMoh91vbZs9W/zXFu779eQfL0/tNH/
+	 uisv2QRZguqWBuCFvmAU2edrXeoSnxdWmAsgiUv4/sxgbCM3kD9i8F9nyADFNzvwQY
+	 iABOBp8HBTknQ==
+Message-ID: <sashiko-outbox-276518@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] PCI: rockchip-host: Fix hibernation with
+ endpoints in D0
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Igor Velkov" <iav@iav.lv>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261218-b4-rockchip-pcie-hib-v3-1-07d30efb6636@iav.lv>
+References: <20261218-b4-rockchip-pcie-hib-v3-0-07d30efb6636@iav.lv>
+ <20261218-b4-rockchip-pcie-hib-v3-1-07d30efb6636@iav.lv>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -83,102 +61,109 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-rockchip-pcie-hib-v3-2-07d30efb6636@iav.lv>
-References: <20261218-b4-rockchip-pcie-hib-v3-0-07d30efb6636@iav.lv>
-In-Reply-To: <20261218-b4-rockchip-pcie-hib-v3-0-07d30efb6636@iav.lv>
-To: Shawn Lin <shawn.lin@rock-chips.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>
-Cc: Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Brian Norris <briannorris@chromium.org>, Anand Moon <linux.amoon@gmail.com>, 
- linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2340; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=CII433FdCcK0RgSUH0Ha61XFR3eGKsa5Q7lM9FPmq+c=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkq7X07ZNRW7k04yBqapWE1pztPYOP860dZQh7pmW+0j
- V+x8ltkRykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZjI/fMM/ysFr/p9sPgQcfso
- h7yf3ubAFs1/ipo3fhc+nsbinBTNGcLI8NCJTTH6KQdr//Opj9yYrKv/pLMVb7gZepn70Ub3A02
- sTAA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 01:28:52 +0000
 
-From: Igor Velkov <iav@iav.lv>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] PCI: rockchip-host: rockchip_pcie_restore_noirq() skips
+  vpcie12v/3v3/1v8
+- [High] PCI: rockchip-host: rockchip_pcie_restore_noirq() leaves PERST#
+  as input
+- [Medium] PCI: rockchip-host: restore_noirq() leaves GICv3 legacy IRQ
+  unmasked
+--
 
-rockchip_pcie_suspend_noirq() aborts the sleep if the link does not
-enter L2 within 5 s of PME_Turn_Off. PCIe r7.0, sec 5.3.3.2.1 recommends
-going on with the power-down even if a device does not answer, and
-dw_pcie_suspend_noirq() does so.
+commit 7eca6446e3430c8fc76228beccb83ef1fc447f44
+Author: Igor Velkov <iav@iav.lv>
 
-Warn and power the port down anyway.
+PCI: rockchip-host: Fix hibernation with endpoints in D0
 
-Fixes: 013dd3d5e183 ("PCI: rockchip: Add system PM support")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/pci/controller/pcie-rockchip-host.c | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+This commit skips powering down the Rockchip PCIe host controller on
+non-firmware suspend when pci_host_common_d3cold_possible() disallows
+D3cold, masks the chained legacy INTx parent IRQ while powered down, and
+adds a restore_noirq callback to reinitialize the port after hibernation.
 
-diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
-index bc55c50dc381..fe757b102778 100644
---- a/drivers/pci/controller/pcie-rockchip-host.c
-+++ b/drivers/pci/controller/pcie-rockchip-host.c
-@@ -826,7 +826,7 @@ static int rockchip_pcie_cfg_atu(struct rockchip_pcie *rockchip)
- 	return err;
- }
- 
--static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
-+static void rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
- {
- 	u32 value;
- 	int err;
-@@ -838,12 +838,9 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
- 	err = readl_poll_timeout(rockchip->apb_base + PCIE_CLIENT_DEBUG_OUT_0,
- 				 value, PCIE_LINK_IS_L2(value), 20,
- 				 jiffies_to_usecs(5 * HZ));
--	if (err) {
--		dev_err(rockchip->dev, "PCIe link enter L2 timeout!\n");
--		return err;
--	}
--
--	return 0;
-+	/* PCIe r7.0, sec 5.3.3.2.1: power down even without PME_TO_Ack */
-+	if (err)
-+		dev_warn(rockchip->dev, "PCIe link enter L2 timeout!\n");
- }
- 
- static void rockchip_pcie_power_down(struct rockchip_pcie *rockchip)
-@@ -868,7 +865,6 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
- 	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
- 	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(rockchip);
- 	bool pme_capable = false;
--	int ret;
- 
- 	if (rockchip->powered_down)
- 		return 0;
-@@ -888,11 +884,7 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
- 			    PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
- 	rockchip_pcie_write(rockchip, (u32)PCIE_CORE_INT, PCIE_CORE_INT_MASK);
- 
--	ret = rockchip_pcie_wait_l2(rockchip);
--	if (ret) {
--		rockchip_pcie_enable_interrupts(rockchip);
--		return ret;
--	}
-+	rockchip_pcie_wait_l2(rockchip);
- 
- 	rockchip_pcie_power_down(rockchip);
- 
+> diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/co=
+ntroller/pcie-rockchip-host.c
+> index 1e1556e436b8e..bc55c50dc3819 100644
+> --- a/drivers/pci/controller/pcie-rockchip-host.c
+> +++ b/drivers/pci/controller/pcie-rockchip-host.c
 
--- 
-2.53.0
+[ ... ]
 
+> @@ -904,6 +943,20 @@ static int rockchip_pcie_resume_noirq(struct device =
+*dev)
+>  	return err;
+>  }
+> =20
+> +static int rockchip_pcie_restore_noirq(struct device *dev)
+> +{
+> +	struct rockchip_pcie *rockchip =3D dev_get_drvdata(dev);
+> +
+> +	/*
+> +	 * The port may be in any state. Drop the PHY, clock and 0.9 V
+> +	 * references the driver holds so that resume starts afresh.
+> +	 */
+> +	if (!rockchip->powered_down)
+> +		rockchip_pcie_power_down(rockchip);
+> +
+> +	return rockchip_pcie_resume_noirq(dev);
+> +}
+> +
+>  static int rockchip_pcie_probe(struct platform_device *pdev)
 
+[Severity: High]
+Does rockchip_pcie_restore_noirq() leave vpcie12v, vpcie3v3, and vpcie1v8
+physically off after hibernation?
+
+rockchip_pcie_set_vpcie() enables all four supplies at probe, so the
+restored image keeps their software enable counts non-zero.  On boards
+like rk3399-roc-pc-mezzanine.dts, a boot kernel that does not probe
+pcie-rockchip-host drives the GPIO-gated vpcie3v3 supply low.
+
+Neither regulator_pm_ops nor rockchip_gpio_driver restores supply state on
+hibernation restore, and rockchip_pcie_restore_noirq() only cycles
+vpcie0v9.  The other rails remain off when rockchip_pcie_host_init_port()
+runs, causing Gen1 link training to time out with -ETIMEDOUT.
+
+[Severity: High]
+Will rockchip_pcie_restore_noirq() leave perst_gpio configured as an input
+in hardware?
+
+rockchip_pcie_parse_dt() configures perst_gpio as an output once at probe
+via GPIOD_OUT_LOW.  Across hibernation power-off, RK3399 GPIO banks lose
+power and port_ddr resets to input, and rockchip_gpio_driver has no PM
+restore callback to reprogram it.
+
+If the boot kernel does not probe pcie-rockchip-host,
+rockchip_pcie_host_init_port() only calls gpiod_set_value_cansleep(),
+which sees GPIOD_FLAG_IS_OUT set in the restored descriptor and writes
+only port_dr in rockchip_gpio_set().
+
+PERST# is then never driven as an output, leaving endpoints stuck in reset
+so link training times out with -ETIMEDOUT.  Calling
+gpiod_direction_output() when reinitializing the port would restore the
+direction.
+
+[Severity: Medium]
+Can legacy_irq remain unmasked in GICv3 during restore when
+rockchip->powered_down is already true in the hibernation image?
+
+If all endpoints were in D3hot during freeze_noirq, the image saves
+powered_down =3D true and IRQD_IRQ_MASKED on legacy_irq.  In the boot
+kernel, probing the driver unmasks legacy_irq in GICD_ISENABLER, and
+PMSG_QUIESCE leaves it unmasked if an endpoint is in D0.
+
+Because irq-gic-v3 does not restore GICD_ISENABLER across
+swsusp_arch_resume(), legacy_irq stays unmasked in hardware when
+rockchip_pcie_restore_noirq() runs.  It skips rockchip_pcie_power_down(),
+and mask_irq() would no-op anyway because irqd_irq_masked() is set.
+
+rockchip_pcie_host_init_port() then asserts pm_rsts and core_rsts, or
+disables clocks and vpcie0v9 on failure, while an INTx can still enter
+rockchip_pcie_intx_handler() and read PCIE_CLIENT_INT_STATUS on a reset
+or unclocked APB bus.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-rockchi=
+p-pcie-hib-v3-0-07d30efb6636@iav.lv?part=3D1
