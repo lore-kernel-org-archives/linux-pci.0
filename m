@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578932;
-	b=1J0p50B9oiI8G203AXXjnepFIzio+Eqf9lK99FbZLCo2ct70QEOfGVRUcAWwpgoXG0Rz
-	 bxL/XyqXhGLYqTtUII+Gkl7vgDcHewB0hHjxlkI7+s0Y0l2CCYPwoHnqR7BjfPvbLizCX
-	 SYLne2noE/FjlRxhAUATbFLUy8lDdbRHIdT/0jx2fJJ1+0VV7z+cOrJLLIcqnnSyg9LD3
-	 OZy1dA5X8eEwHbRLlTwh4hAewRK3p9AF9K5IrmWwxndIvWZMvPJ+I9RwL7txUialtgkp2
-	 9TOGF6MenROwz89ERMaVLXqwoaWs4rJhqjhKpkRVIkQunDcTCBxprfrNb5hV62vqxWg==
+	t=1797578936;
+	b=zZhABc9+kWy+31YD/oByu1Ic5Zm48Hj4y72F0KziOZ2ccCkg/4MS4xN8EPNiiaONnHHK
+	 IVJx1rgWW3IN6cNXokouZm4KQz/Zp35tN3XBvqTGsvwR4xh0F69WmwP27EFPLpoUurNLg
+	 No+xk79CFvgTR8H5TxWE07r9Vpy6PJGdhvS6C0jUnjv0CNTmPVwhO2HZoS2L4gM6BNj3e
+	 AS75Hk0NgqnTkU0vvNwdiMGAH/ms9WoB4/Pta1zKvlaD/gnOlj0nuXgCfDNYFEfqGEyng
+	 PB5qA+Ei9NuZeCE5j4Mj3GArzo+ClbAj8FiRijTvBYtTqQqEDPlhB3KwG7L5Ybh+tzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578936;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=y/2lmMwfxV8mAoxW0fx6fgGNkWPiIFNXT/ujroj9XG0=;
-	b=j4DioC+aFHJHtH5bKPJExDS44Hu9OqIZzGunB1xAy9St3x6BvL6Ud/T/iEaM24YmkV8D
-	 V6l+irPbQl19F2kg7rXz5VLxpeRK64ikKZHu9o4wzV2vSYMjy7/zTv8I+7H7bNukKNiuj
-	 UirS8tAsLB2ufBFHy/b6mY5ldygSmRWhyQ18UYmkRpGLHr4/zaQgWC4yAlh779c9hmedk
-	 rOl/QRVP965SHX+fsJeYwa+5eS/sv4Td9M+l9XnTg0YCgEER4FheZDyCUrK+jbPUC8X/O
-	 MdGGN7piNhQPLTzJNpoIzMO0xQ1hUzhr2+bCxO+kBFtVNLfUL/HQszU//9zkFP5Hl1g==
+	bh=o8tYxuQ4tYrjcYtWl7woo+UH6Hig8Bgp6im/FYG7zy8=;
+	b=QJltZxUFhi/1uEU1RwH3Zt4dVUwFjmwWjib9idq3ZAgOhv8OQpd4Kv7K5axNtqBiAswl
+	 6xC3Bdu25kOjNKuteTAINqBZD8OZnn35dUKWpjwZy6x86RDF3JT87uSW/rLFW6AQli+hi
+	 vgRwTamGNgAwNkpTI0fX+uhnDX5O0BubJM1es3OHMIC9lCUGJJdNZhdBU/qLxQ1taE6TV
+	 8+2EUusJWVM428zhyfQ7qHKfftaQWwogCkLAxxNY8ngxQm6vFrf/BS2PfYJ5yESV+tuBB
+	 FppHHYfl6VISjUf+T3R2LL/ym79l+Ele4rotiXWFAUFP810rUs7CFpINRP43JNfC9eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HvATUYgm;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PhmuKsV1;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A488606A689
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 07:28:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A488606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE170606A687
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 07:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE170606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HvATUYgm
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd652c0385bso1226580a12.2
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 23:28:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PhmuKsV1
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8eab13d75efso1000888b3a.3
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 23:28:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797578931; x=1798183731; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797578935; x=1798183735; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y/2lmMwfxV8mAoxW0fx6fgGNkWPiIFNXT/ujroj9XG0=;
-        b=HvATUYgm5gzFtDD/3g6AbgLaa/d9Veydfu9NHLewDHhxFMW2wnTOuEhffrdFmVyRe8
-         qgMGBwqVqtlABLJ3fbH1BVWndD1Th585prRT/W6Vc/puFKggmED7Djw03tRuCn/fxLjk
-         NlhCI61FJjdwn5P+IAQ/adviF/rybEXv2AxlD8AMeiy1ZYLb8caXT5BklUf7RTYaJW6a
-         TnHxOilGyxxcQdlRZwQbDxl2deu0crbOPi3XTy/6flCxVhzrDoKrQ+lrbogRb2BxxnZA
-         NGbPPUbS25Jsbm9O3vGiSjlb5dXChTJnuFO+/edDKoBTWJsv9Z+u/ZlMUVI/HrIXpJY4
-         uUgw==
+        bh=o8tYxuQ4tYrjcYtWl7woo+UH6Hig8Bgp6im/FYG7zy8=;
+        b=PhmuKsV1Y/mAn5fl0ArcwKj117OLnCFgmYQDPffrBYoqrr0n5UB6Y+NZiPWgl/JhFU
+         7u9eQvsE+WcKZ8CdBeuIq4aIaI7RqWL6b7+4dsMnUC+cLDXYmQ2sZOlRBCz0xuvVSDw+
+         IHNfMh4KxQvjGde0m8M/YhkFj5ZPkkJQAjZNn8ecofmgad6GQFUo0eybJoGjtTwDhIpd
+         2xF0KQd/kPgnfsjsUWQXuvtuGQLMukA+JbMB81/Vop+pbgE8gNhpcJsyShdpn9MKCXhW
+         BZ3LAgDOUjNa2s3Qcx13lEJ8DAq/FdmedPTKqFqq+ODakWwM++a8sehNqLQ4yarzaJAs
+         DVuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578931; x=1798183731;
+        d=1e100.net; s=20260707; t=1797578935; x=1798183735;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y/2lmMwfxV8mAoxW0fx6fgGNkWPiIFNXT/ujroj9XG0=;
-        b=N/D2qFEsnH5L8i0j5Q91qq1caqNHylghUfq1oZAtLlc1kcGvs0YQl3KMS/RHhWdsrG
-         vVgVLZ7ZdepyIttXrMy3MA6h0AZgxXWRe2Dmmp76XyELTSou6hsoNxTs6lRUBJYSlaNZ
-         sjt70poOs9r3vrNBmSObMHz+XrsYdbPx2zRUAKdUZUFdRepjulBHZDfmsOgDZfiOltfC
-         0n0TZXeEmTsyQwfKAb7I6nLeSpSsmYW4ia7uBstkRiwZUBO6XCmdCo5U1+q+ZalP4BEW
-         rM8woMvdIzzaNbas1EvUvpTsSKIw7Jko65MNK/eELctnIEzTk65uhgIzavucmbYvYtwn
-         UcFA==
-X-Forwarded-Encrypted: i=1; AL+hErHqOg1HqV6YkZmUpzDqbROsDK9LR6SXmBe8tfcCtDGvMKrWHfxAw0mQDghxf9L3eAv4W9gvWo2dIkg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdXOpJ7i5ej2pxQCSQz1csxRRVDCB7hUmvS/LNlrvWaTda4IT5
-	SW7Y4lT+sGucJSq8VndwtsmNE5b9lOikVmgWzoA3gJAVQh1Tk97dn6OglfPNXIIrM1geeB7a675
-	DpqSvGrPYRuSHcXwYiFWeHA==
-X-Received: from pgbbc8.prod.google.com ([2002:a65:6d88:0:b0:ce1:67de:bde1])
+        bh=o8tYxuQ4tYrjcYtWl7woo+UH6Hig8Bgp6im/FYG7zy8=;
+        b=XC541N+g8taFGZhPPu3fv7sYs5C4hLyGd3oMqisRr3LXAe0UBqj4E5V2+O3SLfKZo1
+         E0ji7yUBxMzCkWDsGnpZMNnM4MVXLgkrlclFCbE0I6f+eHf4UG4xQ0fkJujKnFwQ6HaG
+         2kv2dm+vhut0XnUFnrRSTP+dg6xvai7Qz/XY8XezVsDwc8/G0XM28kqkCa8t8NkRO3A7
+         Vx+1PaWpPDWadRb08+I4j8jSCjZdL6HypHU8/HwUDPlL39l0ejDCju+lIbIDt+Assiea
+         WZJhTW6weHknYyB7s3z6EoJRyV0tAMim/6jWAvuyHMD0Iy9wBilux82v+rsAUxbcCQxG
+         +dtg==
+X-Forwarded-Encrypted: i=1; AL+hErEgcO/0lsQE00+GFXQkKA5etdHxjNsFR0Q/W0Bto3O7ZNM/4GLevm6ir4in+dtnCv+yi+1aJiBV4D0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFBcDXkvhOhBKBD0No5xpnUqbPyxwqjb+Jh7u0n/mS2hJHyQZV
+	+cz1qM0FfKUjLcpl2Eb4qYVJrh1gjcJxPgtGRn2qskkFj8Mzr/Rs4/nF2QPdw05RYWe0Z18dJN4
+	f6uQbfJQz+i2SXCGUT+aRFg==
+X-Received: from pfbdu24.prod.google.com ([2002:a05:6a00:2b58:b0:8ef:412c:37ca])
  (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:7d99:b0:423:16f:7548 with SMTP id adf61e73a8af0-429e89a713fmr4220560637.53.1797578931217;
- Thu, 17 Dec 2026 23:28:51 -0800 (PST)
-Date: Fri, 18 Dec 2026 07:28:28 +0000
+ 2002:a05:6a00:14c4:b0:8e3:ce80:8f2b with SMTP id d2e1a72fcca58-8f211ecda2fmr3575544b3a.40.1797578934938;
+ Thu, 17 Dec 2026 23:28:54 -0800 (PST)
+Date: Fri, 18 Dec 2026 07:28:29 +0000
 In-Reply-To: <20261218072840.122022-1-cchihchien@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -81,123 +81,226 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261218072840.122022-1-cchihchien@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218072840.122022-2-cchihchien@google.com>
-Subject: [PATCH 1/9] PCI: Use cached devcap in more places
+Message-ID: <20261218072840.122022-3-cchihchien@google.com>
+Subject: [PATCH 2/9] PCI: Cache Device Capabilities 2 Register
 From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
 	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
 	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
 	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, "Chih-Chien(CC) Chien" <cchihchien@google.com>, 
-	Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org
+	"Chih-Chien(CC) Chien" <cchihchien@google.com>, Potnuri Bharat Teja <bharat@chelsio.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 From: Dongdong Liu <liudongdong3@huawei.com>
 
-Since commit 691392448065 ("PCI: Cache PCIe Device Capabilities register")
-has already added a new member called devcap in struct pci_dev for
-caching the PCIe Device Capabilities register to avoid reading
-PCI_EXP_DEVCAP multiple times, use devcap in more places.
+Add a new member called devcap2 in struct pci_dev for caching the PCIe
+Device Capabilities 2 register to avoid reading PCI_EXP_DEVCAP2 multiple
+times.
 
-Also populate pdev->devcap in quirk_intel_qat_vf_cap() so callers using
-the cached devcap do not read 0 on Intel 8086:0443 QAT VFs where
-set_pcie_port_type() did not find the PCIe capability.
+Use pcie_capability_read_dword() when populating devcap2 so pre-v2 PCIe
+devices cleanly cache 0, and also populate pdev->devcap2 in
+quirk_intel_qat_vf_cap() for Intel 8086:0443 QAT VFs. Convert existing
+PCI_EXP_DEVCAP2 readers in drivers/pci/ (including pci_configure_ltr(),
+pci_enable_atomic_ops_to_root(), pci_configure_eetlp_prefix(),
+pci_configure_ari(), and get_rp_completer_type()) and cxgb4 to use the
+cached value.
 
-Acked-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Dongdong Liu <liudongdong3@huawei.com>
-[cchihchien: dropped pcie_aspm_cap_init() hunk already upstream, populated
- pdev->devcap in quirk_intel_qat_vf_cap(), dropped v11 Reviewed-by due to
- the quirk hunk]
+[cchihchien: rebased onto pci/next, used pcie_capability_read_dword()
+ for v1 safety, populated devcap2 in quirk_intel_qat_vf_cap(), converted
+ additional callers (eetlp_prefix, ari, tph), dropped v11 Reviewed-by]
 Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
 ---
- drivers/media/pci/cobalt/cobalt-driver.c | 4 ++--
- drivers/pci/pcie/aspm.c                  | 4 +---
- drivers/pci/probe.c                      | 7 +------
- drivers/pci/quirks.c                     | 5 +++--
- 4 files changed, 7 insertions(+), 13 deletions(-)
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c |  4 +---
+ drivers/pci/pci.c                               | 13 ++++---------
+ drivers/pci/pcie/aspm.c                         |  5 ++---
+ drivers/pci/probe.c                             |  7 +++----
+ drivers/pci/quirks.c                            |  1 +
+ drivers/pci/tph.c                               |  8 +-------
+ include/linux/pci.h                             |  1 +
+ 7 files changed, 13 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/media/pci/cobalt/cobalt-driver.c b/drivers/media/pci/cobalt/cobalt-driver.c
-index ca96cbe4f194..96021b6407e2 100644
---- a/drivers/media/pci/cobalt/cobalt-driver.c
-+++ b/drivers/media/pci/cobalt/cobalt-driver.c
-@@ -193,11 +193,11 @@ void cobalt_pcie_status_show(struct cobalt *cobalt)
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+index 1ced6df6eac8..a267e83393fc 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+@@ -6287,7 +6287,6 @@ static int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs)
+ 		struct pci_dev *pbridge;
+ 		struct port_info *pi;
+ 		char name[IFNAMSIZ];
+-		u32 devcap2;
+ 		u16 flags;
+ 
+ 		/* If we want to instantiate Virtual Functions, then our
+@@ -6297,10 +6296,9 @@ static int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs)
+ 		 */
+ 		pbridge = pdev->bus->self;
+ 		pcie_capability_read_word(pbridge, PCI_EXP_FLAGS, &flags);
+-		pcie_capability_read_dword(pbridge, PCI_EXP_DEVCAP2, &devcap2);
+ 
+ 		if ((flags & PCI_EXP_FLAGS_VERS) < 2 ||
+-		    !(devcap2 & PCI_EXP_DEVCAP2_ARI)) {
++		    !(pbridge->devcap2 & PCI_EXP_DEVCAP2_ARI)) {
+ 			/* Our parent bridge does not support ARI so issue a
+ 			 * warning and skip instantiating the VFs.  They
+ 			 * won't be reachable.
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index d12a793ea856..14bd26a2827a 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -3567,7 +3567,6 @@ void pci_free_cap_save_buffers(struct pci_dev *dev)
+  */
+ void pci_configure_ari(struct pci_dev *dev)
+ {
+-	u32 cap;
+ 	struct pci_dev *bridge;
+ 
+ 	if (pcie_ari_disabled || !pci_is_pcie(dev) || dev->devfn)
+@@ -3577,8 +3576,7 @@ void pci_configure_ari(struct pci_dev *dev)
+ 	if (!bridge)
  		return;
  
- 	/* Device */
--	pcie_capability_read_dword(pci_dev, PCI_EXP_DEVCAP, &capa);
- 	pcie_capability_read_word(pci_dev, PCI_EXP_DEVCTL, &ctrl);
- 	pcie_capability_read_word(pci_dev, PCI_EXP_DEVSTA, &stat);
- 	cobalt_info("PCIe device capability 0x%08x: Max payload %d\n",
--		    capa, get_payload_size(capa & PCI_EXP_DEVCAP_PAYLOAD));
-+		    pci_dev->devcap,
-+		    get_payload_size(pci_dev->devcap & PCI_EXP_DEVCAP_PAYLOAD));
- 	cobalt_info("PCIe device control 0x%04x: Max payload %d. Max read request %d\n",
- 		    ctrl,
- 		    get_payload_size((ctrl & PCI_EXP_DEVCTL_PAYLOAD) >> 5),
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index e7988ab30932..0f7fb1f22771 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -1129,7 +1129,6 @@ static void free_link_state(struct pcie_link_state *link)
- static bool pcie_allow_aspm(struct pci_dev *pdev)
+-	pcie_capability_read_dword(bridge, PCI_EXP_DEVCAP2, &cap);
+-	if (!(cap & PCI_EXP_DEVCAP2_ARI))
++	if (!(bridge->devcap2 & PCI_EXP_DEVCAP2_ARI))
+ 		return;
+ 
+ 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ARI)) {
+@@ -3758,7 +3756,7 @@ void pci_acs_init(struct pci_dev *dev)
+ int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
  {
- 	struct pci_dev *child;
--	u32 reg32;
+ 	struct pci_dev *root, *bridge;
+-	u32 cap, ctl2;
++	u32 ctl2;
  
  	/*
- 	 * Some functions in a slot might not all be PCIe functions,
-@@ -1152,8 +1151,7 @@ static bool pcie_allow_aspm(struct pci_dev *pdev)
- 		 * Disable ASPM for pre-1.1 PCIe device, we follow MS to use
- 		 * RBER bit to determine if a function is 1.1 version device
- 		 */
--		pcie_capability_read_dword(child, PCI_EXP_DEVCAP, &reg32);
--		if (!(reg32 & PCI_EXP_DEVCAP_RBER) && !aspm_force) {
-+		if (!(child->devcap & PCI_EXP_DEVCAP_RBER) && !aspm_force) {
- 			pci_info(child, "disabling ASPM on pre-1.1 PCIe device.  You can enable it with 'pcie_aspm=force'\n");
- 			return false;
+ 	 * Per PCIe r7.0, sec 7.5.3.16, the AtomicOp Requester Enable bit
+@@ -3803,8 +3801,7 @@ int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
+ 		return -EINVAL;
+ 	}
+ 
+-	pcie_capability_read_dword(root, PCI_EXP_DEVCAP2, &cap);
+-	if ((cap & cap_mask) != cap_mask)
++	if ((root->devcap2 & cap_mask) != cap_mask)
+ 		return -EINVAL;
+ 
+ 	bridge = pci_upstream_bridge(dev);
+@@ -3820,9 +3817,7 @@ int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
+ 
+ 		/* All switch ports need to route AtomicOps */
+ 		case PCI_EXP_TYPE_DOWNSTREAM:
+-			pcie_capability_read_dword(bridge, PCI_EXP_DEVCAP2,
+-						   &cap);
+-			if (!(cap & PCI_EXP_DEVCAP2_ATOMIC_ROUTE))
++			if (!(bridge->devcap2 & PCI_EXP_DEVCAP2_ATOMIC_ROUTE))
+ 				return -EINVAL;
+ 			break;
  		}
+diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+index 0f7fb1f22771..f9896c0d4ec2 100644
+--- a/drivers/pci/pcie/aspm.c
++++ b/drivers/pci/pcie/aspm.c
+@@ -1297,13 +1297,12 @@ void pci_configure_ltr(struct pci_dev *pdev)
+ {
+ 	struct pci_host_bridge *host = pci_find_host_bridge(pdev->bus);
+ 	struct pci_dev *bridge;
+-	u32 cap, ctl;
++	u32 ctl;
+ 
+ 	if (!pci_is_pcie(pdev))
+ 		return;
+ 
+-	pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &cap);
+-	if (!(cap & PCI_EXP_DEVCAP2_LTR))
++	if (!(pdev->devcap2 & PCI_EXP_DEVCAP2_LTR))
+ 		return;
+ 
+ 	pcie_capability_read_dword(pdev, PCI_EXP_DEVCTL2, &ctl);
 diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 8133c67b8632..dfe89479d7d3 100644
+index dfe89479d7d3..42d6a2bc7009 100644
 --- a/drivers/pci/probe.c
 +++ b/drivers/pci/probe.c
-@@ -2383,7 +2383,6 @@ static void pci_configure_mrrs(struct pci_dev *dev)
- int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
- {
- 	struct pci_host_bridge *host;
+@@ -1639,6 +1639,7 @@ void set_pcie_port_type(struct pci_dev *pdev)
+ 
+ 	pci_read_config_dword(pdev, pos + PCI_EXP_DEVCAP, &pdev->devcap);
+ 	pdev->pcie_mpss = FIELD_GET(PCI_EXP_DEVCAP_PAYLOAD, pdev->devcap);
++	pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &pdev->devcap2);
+ 
+ 	pcie_capability_read_dword(pdev, PCI_EXP_LNKCAP, &reg32);
+ 	if (reg32 & PCI_EXP_LNKCAP_DLLLARC)
+@@ -2480,18 +2481,16 @@ static void pci_configure_eetlp_prefix(struct pci_dev *dev)
+ 	struct pci_dev *bridge;
+ 	unsigned int eetlp_max;
+ 	int pcie_type;
 -	u32 cap;
- 	u16 ctl;
- 	int ret;
  
-@@ -2391,11 +2390,7 @@ int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
- 	if (!pci_is_pcie(dev) || dev->is_virtfn)
- 		return 0;
+ 	if (!pci_is_pcie(dev))
+ 		return;
  
--	ret = pcie_capability_read_dword(dev, PCI_EXP_DEVCAP, &cap);
--	if (ret)
--		return 0;
--
--	if (!(cap & PCI_EXP_DEVCAP_EXT_TAG))
-+	if (!(dev->devcap & PCI_EXP_DEVCAP_EXT_TAG))
- 		return 0;
+-	pcie_capability_read_dword(dev, PCI_EXP_DEVCAP2, &cap);
+-	if (!(cap & PCI_EXP_DEVCAP2_EE_PREFIX))
++	if (!(dev->devcap2 & PCI_EXP_DEVCAP2_EE_PREFIX))
+ 		return;
  
- 	ret = pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl);
+ 	pcie_type = pci_pcie_type(dev);
+ 
+-	eetlp_max = FIELD_GET(PCI_EXP_DEVCAP2_EE_PREFIX_MAX, cap);
++	eetlp_max = FIELD_GET(PCI_EXP_DEVCAP2_EE_PREFIX_MAX, dev->devcap2);
+ 	/* 00b means 4 */
+ 	eetlp_max = eetlp_max ?: 4;
+ 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 2fae23f65691..39d42fdca4f2 100644
+index 39d42fdca4f2..71e4215c8345 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -5743,8 +5743,9 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
- 		pdev->pcie_cap = pos;
- 		pci_read_config_word(pdev, pos + PCI_EXP_FLAGS, &reg16);
- 		pdev->pcie_flags_reg = reg16;
--		pci_read_config_word(pdev, pos + PCI_EXP_DEVCAP, &reg16);
--		pdev->pcie_mpss = reg16 & PCI_EXP_DEVCAP_PAYLOAD;
-+		/* Set pdev->devcap here since set_pcie_port_type() failed to find it */
-+		pci_read_config_dword(pdev, pos + PCI_EXP_DEVCAP, &pdev->devcap);
-+		pdev->pcie_mpss = pdev->devcap & PCI_EXP_DEVCAP_PAYLOAD;
+@@ -5746,6 +5746,7 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
+ 		/* Set pdev->devcap here since set_pcie_port_type() failed to find it */
+ 		pci_read_config_dword(pdev, pos + PCI_EXP_DEVCAP, &pdev->devcap);
+ 		pdev->pcie_mpss = pdev->devcap & PCI_EXP_DEVCAP_PAYLOAD;
++		pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &pdev->devcap2);
  
  		pdev->cfg_size = PCI_CFG_SPACE_EXP_SIZE;
  		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
+diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
+index 4d064b86befc..8c5dec99f856 100644
+--- a/drivers/pci/tph.c
++++ b/drivers/pci/tph.c
+@@ -202,18 +202,12 @@ EXPORT_SYMBOL(pcie_tph_get_st_table_size);
+ static u8 get_rp_completer_type(struct pci_dev *pdev)
+ {
+ 	struct pci_dev *rp;
+-	u32 reg;
+-	int ret;
+ 
+ 	rp = pcie_find_root_port(pdev);
+ 	if (!rp)
+ 		return 0;
+ 
+-	ret = pcie_capability_read_dword(rp, PCI_EXP_DEVCAP2, &reg);
+-	if (ret)
+-		return 0;
+-
+-	return FIELD_GET(PCI_EXP_DEVCAP2_TPH_COMP_MASK, reg);
++	return FIELD_GET(PCI_EXP_DEVCAP2_TPH_COMP_MASK, rp->devcap2);
+ }
+ 
+ /* Write tag to ST table - Return 0 if OK, otherwise -errno */
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 84056ae02885..c6a5fa85b40a 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -382,6 +382,7 @@ struct pci_dev {
+ 	struct pci_dev  *rcec;          /* Associated RCEC device */
+ #endif
+ 	u32		devcap;		/* PCIe Device Capabilities */
++	u32		devcap2;	/* PCIe Device Capabilities 2 */
+ 	u16		rebar_cap;	/* Resizable BAR capability offset */
+ 	u8		pcie_cap;	/* PCIe capability offset */
+ 	u8		msi_cap;	/* MSI capability offset */
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
