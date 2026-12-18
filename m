@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620500;
-	b=j94iNdxqGYThnt/0NBj+vqZYJ+SteOoeoXMhOTtcDEW8xulkX1rJ0K+GzunJJv3Q4CvT
-	 UXIvMZ9j8+igDfeYGMyIkAP4e6gU6w24g6k8Ir3xcZPcRIq3EoZhC0s7rqoAl6fAPfdxO
-	 6g3bXxO+y3/P3caqOne5gvkQEuHIzIWz+k1XKlq+sodD9cDa9KP6VHD42XBTxJtk8k8Wq
-	 fANwX+1W6+/xAKhmR3wrHrClR6Q/usOep6l2HUp4GQqq75Ac4zCwQAHL+AThgT318CJgV
-	 8nGGR0S2mXIlCEKs1EhRbWj5ov5JYPIhwQ/yigW3fqya7UxRYOx97v7Ha4sB2CME14g==
+	t=1797620501;
+	b=ehL3JBripvgs7FcxQCQcURe1R0QVA7Ax9C6I6SiVnAL5Gs8Q0X4/nb1D4h8H5lmxfzLu
+	 s5C23UIyJ4TqQQfxTj8NVwIteHJGW12tgDFDU6hftNKMSAui+N/1Q0V3rpDdATlnTFdBg
+	 MXmwG1eny1ElbCeQkkXWIKFJNbqyE9tojTQQsP7xouKw5/WyTjhlm7ymtyyXKrs7jCFCE
+	 P5Iik7xdQ4tbmEj8Mq3+SjqLvL5tstIY5Q/1ROtYHhlylQTmEBcBFoKk04N+3/Hj5YIxC
+	 ERz7CY5qEof1lDL2PHqD6tim2NzpIO2f99cueGlybHJT440DEAeGRTEd9YG2swCEZng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620501;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=H51zlddhgQH1xhxU/yaCclvUNGPgohXn2Jd0ruQcm7U=;
-	b=k5w/4EgEvhtT9lMwZKXyG5zhhaK6q57PwwHXgZTt6xS92+ednHE1X/y5uEeR5/MO2GHz
-	 It3PMSSF5S2s4Rf4Zg+mhdx9ftOJtwKby6NERPd/z+4aQRkRDlV6fW6FDjduBhzhCIEyy
-	 sklJYBGLiV0IWF/OvydDtf11XGL7aph0HcAzzYjEE0rt+c8O6Y6PIlbIgE7yasiTBAS+R
-	 oGivte1czqFNdCzMu3wFwtWC6WDKe3hTasTBdowbiGlTYFC3QuIETUvGEkgiOggrH0Rx8
-	 9Vyu1nPElTqm5egYIgx1zoI+KBSsX0mz4saRYkuIG4/3GA+mwQist5GtOk75tWgz4iw==
+	bh=ulk8LLZVGTwq662xGvoeiEr0xA+8ETen7gJLgiyw9Xg=;
+	b=oig5j5Lzl3fu/w0/aIsg1ISjUKSxwc74qz3c9iSWyxEgFmo0sUNGLWTgqPgPglagpObk
+	 +hMEqCew9i9pdlZYAsAoGFzHdTyqrKZPubIMoKXPDko3jhd+/HjtE2NnbelnwqPjAplHu
+	 fh7DOsWGFRZBgss38UtDzfZpwCOcGi8/5ReXSGOgElEuISm3AvNf2m+wVlUUVn8KD5OQi
+	 12GYVKiBxiIhBau+Sgrqvnek4NqNrzgHo62T6R3KPLzJ7FRZvEpPV3MBBaGOAR31Xqfe1
+	 Dyaa8FUxXuhpkPy6564IMMji6UJKngChQN7F/05yYAYNCXjmXm1G/tG0fUhGIps6Apw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cAqMOIXf;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AZn+7rVf;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330F8606A32D
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 19:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330F8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82AC606A32F
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 19:01:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C82AC606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cAqMOIXf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AZn+7rVf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797620500; x=1829156500;
+  t=1797620501; x=1829156501;
   h=date:from:to:cc:subject:message-id;
-  bh=H51zlddhgQH1xhxU/yaCclvUNGPgohXn2Jd0ruQcm7U=;
-  b=cAqMOIXftrFtWgR+yGg42uGdsK/mRSu4fS585Xq7DRnM1WWJOfrK+4lK
-   hRaCSyERxfdYj2gPEuDFHFU+L1pRL0R/8CQJKp5isg8TTUeqKydXwSSiZ
-   UvAH4DlUKtjeaXKYagOmS/Jypa/tY631cb6DXWKf5m2XkOUitq7DqHVa9
-   OBal1kueXKWWwtlFmo3LJS1w7oHx8z7yS8EJjv/N0umgmeif0uyLVHSvr
-   G3Y0Dic/fNLzDCPdWTUH44cIbbg2L/foGAy8ybHWqJUZnVSymXILaM4IK
-   T2g9WTb2oQCewtOwV9ay2T+xOXcN5J52Xl7u8kTCJGFe4rcLzTWisFkkw
-   w==;
-X-CSE-ConnectionGUID: 5MB8X68dSLmf5Gab/Ay/ag==
-X-CSE-MsgGUID: 5ulcWSt5TheAoWEMx7L9IA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6751711"
+  bh=ulk8LLZVGTwq662xGvoeiEr0xA+8ETen7gJLgiyw9Xg=;
+  b=AZn+7rVf4AAjFP++9cOToQrbyjo40QKoLmumk4/1OZFM0srqU1hr8/Hk
+   43N6aeajGodIf0muJvPVynxuMu4pUprrEIp5MpyvM8RRHvCWMG1wcdgi/
+   UbgR9KOprwzVc49QAAhT8a3WqbTf04VknIe9ZnD12+5XXkr7XCfdaMlAh
+   uWRdhx3ee8/Y490Yr8GjWNk1nizl6ooulNmtuQGwqAruISj/RL8dBenes
+   tDHzIcmIr1YHpdgopzYuwGsn5gaZyWOJPw2/DzZ8BaWQ9jqqg9E6GuS2o
+   V8Sx/n+qRfXKKXMEIWxhyECgubza9myFWrtAgv3P6D6AZNVrYx79+a4tM
+   Q==;
+X-CSE-ConnectionGUID: axTL5XOfRku8aRgPQF/QnQ==
+X-CSE-MsgGUID: Nw4A3b7/QdC2TH68UcU4+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6751713"
 X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="6751711"
+   d="scan'208";a="6751713"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
   by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 11:01:39 -0800
-X-CSE-ConnectionGUID: hKcPT92rQCi37zKK+TylLw==
-X-CSE-MsgGUID: YL/z5w5gS3CZAuFrdYeqrQ==
+X-CSE-ConnectionGUID: szlg0+J+Q5aYH+ZxOJUCGg==
+X-CSE-MsgGUID: sQU90CXETwyaQ6ttPfshZw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="19800942"
+   d="scan'208";a="19800944"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
   by fmviesa011.fm.intel.com with ESMTP; 18 Dec 2026 11:01:37 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xedCw-00000000RgA-3vBw;
+	id 1xedCw-00000000RgC-3z7t;
 	Fri, 18 Dec 2026 19:01:34 +0000
-Date: Sat, 19 Dec 2026 03:00:38 +0800
+Date: Sat, 19 Dec 2026 03:00:58 +0800
 From: kernel test robot <lkp@intel.com>
 To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Cc: linux-pci@vger.kernel.org
-Subject: [pci:controller:apple] BUILD SUCCESS
- 0ca5dc515c77d71b17c8e02cca8c4744e96ec444
-Message-ID: <20261219030038.vrdXQFxk-lkp@intel.com>
+Subject: [pci:controller:hv] BUILD SUCCESS
+ e6d1f3449423ecf9d2e86f909754ff8bd35b1334
+Message-ID: <20261219030058.xKVbJ3WA-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -80,8 +80,8 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git controller/apple
-branch HEAD: 0ca5dc515c77d71b17c8e02cca8c4744e96ec444  PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git controller/hv
+branch HEAD: e6d1f3449423ecf9d2e86f909754ff8bd35b1334  PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on error
 
 elapsed time: 1677m
 
