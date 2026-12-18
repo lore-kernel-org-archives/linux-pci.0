@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601551;
-	b=ozAqFsSTRpFqIZX5q4Fc3I6FraHHjc1xvTdMgsDNpmV03s1jj/kcdnuepc0tRBH3SGzv
-	 hTiCt4f6foHTvQrasEn5I+xSUn3WHxaMwAqcAH2pHhgTws7HHNAEqNhA//UXKVLRkQY0Z
-	 V9jZHDPRjGZYJPFl7eMYG88azw8RlXMQj8iAAnI4pbyzT20qdF/L/FPQGXbgkx3wnbTAV
-	 yxA9sxuCXpBSVqrEA3kF1PcWZurO2aA6cdIjIuhtSJNKkRDXeX3sshyDh65++vhkpeJIn
-	 WdEn1SYe0rsd41FPB9HmcbhxqRGdK9jGGMbgrp94vN7lBUBWtnSx7n4X7y++DlDLm2w==
+	t=1797602317;
+	b=VCjOsRQYmnYcXq5tzolSJXfCGoUgxsObVCpgQitNpWocvbHz18TDgBYqXVqkWV0OviPt
+	 siefV1tdjz1wmpCoFZ+4Qmys3BAaAbYfKXsEsKU5tfWntrXXQ591l4H00vdbLTUamveNn
+	 NYkYTQZkuViW0dz6YRBzCdhRsbVphSZLxXSA98FNcKPrbOvGtrSwrazBPzOMJXVAc/zlh
+	 8+nhwB0m/LWjQY3qjMbXxwxma4oVHQYEJwclXUrk5AEnKx+Y+lJwQf1TKxG21HjLyqD6K
+	 s9+fVpaAi//319DhD1cFVHRlz9EiwRYRVJNdaEFRBq4MewJNCMMXIDLlxJvyD2m0p/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601551;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=35E48EyAgYdnWyz7NtGaS5EM+Rdm4+OKDB39w9oqaqk=;
-	b=wTM/xy5QFsw1qYLt7cN7Dv7sFdpHxUh2ItewTYak3XFSKuikU8kDyWp0AtiyxKcc83g6
-	 KT1z1vBcRmkNRdmCrqcYNQq4uWufdDQ2DG4YmzTvvddQz7HooZIDLRPyw+43jLDSEtMVv
-	 6cGDU1EvLPMHvU/77AuxIGjOlosN/lHN4jEwcjC1BOUvCEhwoTBXr4MmAH9CjvOthn9wa
-	 eCC/3uUTN92INQzXMRe+uDfctOrc6iz2KYdCAwJjEO3jbGHAsOitf0dYvjFkk58ijechT
-	 D+Li9KCtP4TjjIz2pVPWNFfOzOcRT02EbgOHxBb/4e95sFQD/ZxXNkJ3w4P6OtXIygw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602317;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nzQv5Yo4vo6jYqQcx232XT7jP85DufhKq/SLOa/WcWo=;
+	b=IIM6X6cQuJjayh8jReHIyXAqTeIOqHwr6vhx8KA8awr2U6/ogJrgDoTTzQrOqJrrauEf
+	 GoV94n3tPnGu3hM+eKfNw8+DHghcUEk+/sqS5vu+0wEO8UbeTGebGe+eAEHy/6A01DQ3P
+	 ycDYnzCJ24tSYUtF8UIYPwNlf2JNKWRVgnn7ulEpAh1Hmln147YFA3a3j2+WT1C6WUGIW
+	 CawaNHQb/n5DbfiBQtTv6yh7xDPnsloME7BS4k7a+llBe877kkNJKWL9zjnw4tifSfTVx
+	 MTEaxjJrc0bfc4pTxOqhbjBXERMjXjui93awdLE112SppHThq+NeqODmHzUQXVxLEyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ltCqisZ+;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E29oRjqf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBFF606A32D;
-	Fri, 18 Dec 2026 13:45:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBFF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5192D606A32D
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 13:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ltCqisZ+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797601551; x=1829137551;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=35E48EyAgYdnWyz7NtGaS5EM+Rdm4+OKDB39w9oqaqk=;
-  b=ltCqisZ+Yol/tHgjdpTLOPlIcTJ52aGxRkk8KzVgfdGg2roFIzWR2uLB
-   10naMnHJ/x2O/dUJC/OFgJh+MqzvxoULTrEmz7hUF670WRwAjA0yN36m1
-   Qq5I8m0Mw2i+1pigvByTbrz8LgZSF7ca2i3BhFbV1K2Tuv+gxgJ6bA9EB
-   i4+428e+b9rvpFE2TFPCO6/yBNLyqedhzmFkPtWDlYdh+BWrwzdIOAjGy
-   tc9hK1ReAAYiYAL5E3yPIwMY/EqVEeE4k5fRbIram6v2OZvRBwLrRIbpT
-   /bMEkht6BeTtAn8PGhNCxvJreB4zgWYfcBQONTA+rYtgclbdUo1hI1IsR
-   g==;
-X-CSE-ConnectionGUID: 7wtU5S/iTxSgXmUMKkM2Sg==
-X-CSE-MsgGUID: m1Mf1mT4TJmWYagsW66i+g==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="36887594"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:45:48 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:17531]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.51.75:2525] with esmtp (Farcaster)
- id 64931a0f-5a8a-407e-b75e-a1c5fb6dab11; Fri, 18 Dec 2026 13:45:48 +0000 (UTC)
-X-Farcaster-Flow-ID: 64931a0f-5a8a-407e-b75e-a1c5fb6dab11
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 18 Dec 2026 13:45:48 +0000
-Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
- (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 18 Dec 2026
- 13:45:46 +0000
-From: Fernand Sieber <sieberf@amazon.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-CC: Lukas Wunner <lukas@wunner.de>, =?UTF-8?q?Ilpo=20J=C3=A4rvinen?=
-	<ilpo.jarvinen@linux.intel.com>, Shuai Xue <xueshuai@linux.alibaba.com>,
-	Priyank Rathod <rathodpriyank@google.com>, <linux-pci@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, "Hendrik
- Borghorst" <hborghor@amazon.de>, Fernand Sieber <sieberf@amazon.com>
-Subject: [PATCH v2 2/2] PCI: pciehp: Remove devices below a slot whose power control reads off
-Date: Fri, 18 Dec 2026 15:45:01 +0200
-Message-ID: <20261218134501.3198-3-sieberf@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218134501.3198-1-sieberf@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E29oRjqf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3A81F000DB;
+	Fri, 18 Dec 2026 13:58:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797602316;
+	bh=nzQv5Yo4vo6jYqQcx232XT7jP85DufhKq/SLOa/WcWo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E29oRjqfnO1NPV15tXkX/O8QQ2nX+AeALNlZu03pbBUniYjXYMQi7GnC+xjvNvYFj
+	 dFt/wc3eXCnJLT5ve4hx2s2twC5/7BTNLIWza9LrVcdv04InftlrjEm571WLjEtXY2
+	 7l4kluZw/b8RKS9vetzQcJiQIsNmLVYQXwdutK5TClJSfEqSNXZZr3ZDhMfWVUkjcu
+	 ETfPiqzjVlqPXAFkmD7V/URcX77nse6NZcRSQmK8p/Z0LD4SSNeGnQBtk4b9PgTy3T
+	 ODklFD8KGCHtNSoKtG52oGGJRI/omgB3ZkRoshOtthT0xSUMzaIy96muCfGVTsuny1
+	 32F+jbPax7hIA==
+Message-ID: <sashiko-outbox-277827@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] PCI: pciehp: Remove devices below a slot whose
+ power control reads off
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fernand Sieber" <sieberf@amazon.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261218134501.3198-3-sieberf@amazon.com>
 References: <20261218134501.3198-1-sieberf@amazon.com>
+ <20261218134501.3198-3-sieberf@amazon.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -88,73 +61,99 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 13:58:36 +0000
 
-__pciehp_disable_slot() returns early when Power Controller Control
-reads off, on the assumption that nothing is enumerated below a slot
-without power.  Power Controller Control only reflects the last value
-written, so the assumption fails when the platform hands over a
-populated slot with it set to off.  A removal request, whether from the
-Attention Button, sysfs or a presence or link change, then logs
-"Already disabled" and leaves the devices bound, and
-pciehp_disable_slot() still moves the slot to OFF_STATE.  The driver
-keeps a device that may be gone, and I/O to it doesn't complete.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] PCI: pciehp: AB-BA deadlock on unresponsive downstream port
+  disable
+--
 
-Skip the early return while devices are enumerated below the slot, and
-remove them as for a slot that reads powered on.  The same applies to a
-port that no longer responds, whose Slot Control reads all ones, which
-decodes as power off.
+commit 2aaa8e1c8afe9b478dd97e0cbfdcf2cd41161b03
+Author: Fernand Sieber <sieberf@amazon.com>
+
+PCI: pciehp: Remove devices below a slot whose power control reads off
+
+This commit changes __pciehp_disable_slot() so that when Power Controller
+Control reads off, it checks whether devices are still present on the
+subordinate bus before returning -EINVAL, allowing remove_board() to
+unconfigure them.
 
 Link: https://lore.kernel.org/all/20261217131140.84093-1-sieberf@amazon.com/
-Signed-off-by: Fernand Sieber <sieberf@amazon.com>
----
- drivers/pci/hotplug/pciehp_ctrl.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pci/hotplug/pciehp_ctrl.c b/drivers/pci/hotplug/pciehp_ctrl.c
-index 7805f697a02ce..566759f220476 100644
---- a/drivers/pci/hotplug/pciehp_ctrl.c
-+++ b/drivers/pci/hotplug/pciehp_ctrl.c
-@@ -360,14 +360,26 @@ static int pciehp_enable_slot(struct controller *ctrl)
- 
- static int __pciehp_disable_slot(struct controller *ctrl, bool safe_removal)
- {
-+	struct pci_bus *parent = ctrl->pcie->port->subordinate;
- 	u8 getstatus = 0;
-+	bool empty;
- 
- 	if (POWER_CTRL(ctrl)) {
- 		pciehp_get_power_status(ctrl, &getstatus);
- 		if (!getstatus) {
--			ctrl_info(ctrl, "Slot(%s): Already disabled\n",
--				  slot_name(ctrl));
--			return -EINVAL;
-+			/*
-+			 * Power Controller Control only reflects the last
-+			 * write, so devices may still be enumerated below a
-+			 * slot that reads off.  Remove them nonetheless.
-+			 */
-+			down_read(&pci_bus_sem);
-+			empty = list_empty(&parent->devices);
-+			up_read(&pci_bus_sem);
-+			if (empty) {
-+				ctrl_info(ctrl, "Slot(%s): Already disabled\n",
-+					  slot_name(ctrl));
-+				return -EINVAL;
-+			}
- 		}
- 	}
- 
--- 
-2.47.3
+> diff --git a/drivers/pci/hotplug/pciehp_ctrl.c b/drivers/pci/hotplug/pcie=
+hp_ctrl.c
+> index 7805f697a02ce..566759f220476 100644
+> --- a/drivers/pci/hotplug/pciehp_ctrl.c
+> +++ b/drivers/pci/hotplug/pciehp_ctrl.c
+> @@ -360,14 +360,26 @@ static int pciehp_enable_slot(struct controller *ct=
+rl)
+> =20
+>  static int __pciehp_disable_slot(struct controller *ctrl, bool safe_remo=
+val)
+>  {
+> +	struct pci_bus *parent =3D ctrl->pcie->port->subordinate;
+>  	u8 getstatus =3D 0;
+> +	bool empty;
+> =20
+>  	if (POWER_CTRL(ctrl)) {
+>  		pciehp_get_power_status(ctrl, &getstatus);
+>  		if (!getstatus) {
+> -			ctrl_info(ctrl, "Slot(%s): Already disabled\n",
+> -				  slot_name(ctrl));
+> -			return -EINVAL;
+> +			/*
+> +			 * Power Controller Control only reflects the last
+> +			 * write, so devices may still be enumerated below a
+> +			 * slot that reads off.  Remove them nonetheless.
+> +			 */
+> +			down_read(&pci_bus_sem);
+> +			empty =3D list_empty(&parent->devices);
+> +			up_read(&pci_bus_sem);
+> +			if (empty) {
+> +				ctrl_info(ctrl, "Slot(%s): Already disabled\n",
+> +					  slot_name(ctrl));
+> +				return -EINVAL;
+> +			}
+>  		}
+>  	}
 
+[Severity: Medium]
+Can letting an unresponsive downstream port (reading 0xffff) proceed into
+remove_board() trigger an ABBA deadlock on pci_rescan_remove_lock during
+nested hotplug removal?
 
+In a nested hierarchy (upstream bridge U -> downstream hotplug port D with
+POWER_CTRL -> child E), U's removal can race with D's pciehp_ist handling a
+disable event while config reads to D return 0xffff before
+pci_dev_set_disconnected(D) runs.
 
+pciehp_get_power_status() decodes 0xffff as power off, which previously
+returned -EINVAL so pciehp_ist exited cleanly.  Because E stays on
+bus->devices until pci_destroy_dev() runs after pci_stop_bus_device(D), emp=
+ty
+is now false and pciehp_ist enters remove_board() while U holds the lock:
 
-Amazon Development Centre (South Africa) (Proprietary) Limited
-29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
-Registration Number: 2004 / 034463 / 07
+CPU0 (upstream removal)         CPU1 (downstream pciehp_ist)
+-----------------------         ----------------------------
+pci_lock_rescan_remove()
+  pci_stop_bus_device(D)
+    pci_stop_dev(D)
+      pciehp_remove(D)
+                                __pciehp_disable_slot(ctrl_D)
+                                  pciehp_get_power_status() /* 0xffff -> 0 =
+*/
+                                  list_empty(&parent->devices) /* false */
+                                  remove_board()
+                                    pciehp_unconfigure_device()
+                                      pci_lock_rescan_remove()  <-- blocks
+        pcie_shutdown_notification()
+          free_irq()  <-- waits for CPU1
 
+Both threads wedge permanently with pci_rescan_remove_lock held, blocking a=
+ll
+subsequent PCI hotplug, rescan, and removal operations system-wide.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218134501.3198=
+-1-sieberf@amazon.com?part=3D2
