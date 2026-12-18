@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609430;
-	b=hGTbmB8xpzc7aqyYTF0viAHW0SJ+KgN+WMHRhxEc5x2MXMzugms8rtqh7InERyM9l13i
-	 Ho43V/Ad7P4lBkJIH+C6N8yrvAc+cJYQO+nGoEcD3QfRa2d0CsvkHnNqGpvnxS4uL1Pke
-	 upy+OufWQaxEgmSz9VoDFCBea+eidWQq/FVWSkTDlUyUTsWhth5ZxysupnHXgtcG1PuC6
-	 zhwVgGodF/zzzR5bMPigjbPne0tiYqCsZ4Q0NlEL/sDEcUV2Bbg54QZFQBTfNGk9vcPAP
-	 n1rmDU67xgTZF+JPFa+o+Cp4iV6K4WN2tQfk5zfsoGyk6SlSDtmz/v+yh653B6+iV0w==
+	t=1797609967;
+	b=ynN0YnLdhn01bmOEPTa0kj+rD0UuJ2EfYEtcUissV1ceISIkNXIgMsa2VErwOfYbXKBb
+	 DEuyjKfW20M66ZRMIxJsPu1WpXORieSgsOorQ60dul5mZQQC5eplLJjNY8REsAIduq44k
+	 pjvHp5+YYPuPlrie4Fgca43vSLPhSGJoPegp7olCfKVb7A1/7mvgqR9YBVcCYf9TK2KIS
+	 oEghGP++z6OJqf05Rm400q+KSszvHykwScYWZSrRve6jdGB2NiYkbzY+iP4YrQ93b5lgz
+	 h8PmhzHDYn/dv8S4VBl9VlggP9sCxFWBW4KFKvm00GgaOOYXdQ4L3YR59/2GFc9k3NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609967;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eUQJaVElcUseI3mcDa/6oqqJrwhdLfnx3JJ+7LKAPLk=;
-	b=OFVZSYhVQxvM801LgsIh+hq9XRcEJwalsK14GS8kmpZYJbSI5nNDfg50Si5CCUhRrYfs
-	 N4qmU0XfgDXAeenpyQLxXm9cOjxwJxush8HkA+VaIThW7cv1MuGxuKZskUae2ApsrpAE1
-	 eZog7jqsF3PcQ8rdfgNq1386ORWYkZPJCi2eWE5ANjeOktbgGV3ri5vg94vJnjvLYUyHM
-	 9A4GxsKS8Mvy9W8K7sLs0wQYMm3Btos8n1nAa9KbEKwwttlM5LvImPJUJTdT4sffb/Z2U
-	 gxYH6oIfMeqqJvaMXvWF3EPOAttNrfAst414MSkszQaqfLkLTEtatj8cM5ZZLLZSg7w==
+	bh=W6YASdjy8wener7PQGT+aMy88c0exJaaT3n2LJ8WZRA=;
+	b=A/Fa6dq/g24Z3czb4IWBhYWHzGqhZvBElKUHsHjfFHYY0sVZQjXVUXpKbonu3MMMniN7
+	 p9x+MAfdNBNjfPgQqFc5iTsul+qklKK59AjgE8ocSv/xmZQQj3qjCFabntK83UnP0rTEY
+	 T6JaPDs6JDnmsk31cxn5GrUTqfWPLfYhW/EuPJuS68yFizsCcGQ9nJDzbwCjayquzLA2y
+	 sLNvU5sPVyavGestKq3UeJPGNhaIrGnJWrsYBZJe+dP+KepC27k7kcSD5z5s9h1T/0BV/
+	 L/A/BnZamz6rLPPfnU5+BqFuOvBnzMZWX1GuKhUejvsBG1dotxtkQeAU3/ZuFuoiuwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aamQEoPi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRQDhiR1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD4E606A32D
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 15:57:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AC0606A331;
+	Fri, 18 Dec 2026 16:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aamQEoPi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2186E1F000DB;
-	Fri, 18 Dec 2026 15:57:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRQDhiR1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0558B1F000DB;
+	Fri, 18 Dec 2026 16:06:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609430;
-	bh=eUQJaVElcUseI3mcDa/6oqqJrwhdLfnx3JJ+7LKAPLk=;
+	s=k20260515; t=1797609967;
+	bh=W6YASdjy8wener7PQGT+aMy88c0exJaaT3n2LJ8WZRA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aamQEoPid/1CXY0ZLAZju655/iiPWiDDKtVWCjoTnSWGjaFsFjS0mIn1NJquh8s4Q
-	 828xIJY1wXBPZvy1v2u2itM9bkpI5rSq8kGTs9gjnM0PySaMWM4ucLK1sm6h67s7o3
-	 4sX+Jx0tEUEgI6KxhpYjnDqHYzON+Rhqk1ujumLgEm8RFkUfsMTbTuJc97gFoV+u+I
-	 cXP6T+UMrNYn8F/ifDoe1khDaKHKMNOjBTWEJp8ZumdxusWoCHOTyUd4RQHPstCAkQ
-	 P8Ha5vikDHxYbNwTTHKP9xltXxTFlL/PNGI9iZnFS5Pf9vwDCtolk5UkjVmSL0G8aE
-	 EH64oSu4krBCw==
-Message-ID: <sashiko-outbox-278114@kernel.org>
+	b=oRQDhiR1HRE76UrIxgJWs1tt9EWtn/+brUsOr2Y9neqsjKZjBjzss9c0xN9DWoE3G
+	 Njz9lYUYXxG/snpf0n/nEYuu3USsgrzZ9oByZvcL42Y7iLwJSi+5Mdbp+TKUPHqWEd
+	 TMQkQ72Hqum7fL7DdCjTHvV4kXw9yd/kdFz85rROmZu+ocPp2ntWN2XYHi/Q3AhxOX
+	 jov5RBPxODjuYseHFqCx1RryJg/sfAjLziUqp8P3gnh/wrIMdJ83+SZQrSoK3Dh9Y2
+	 vZ4Py/BDEZqQKEJ8BHe3PMZrLK+l+LBdhMbPeZJVVA8x4L7NhIykWY7L8uvyQ0py02
+	 uCEMRgOvrtE3A==
+Message-ID: <sashiko-outbox-278138@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: of_property: Remove dead IORESOURCE_MEM_64 check
+Subject: Re: [PATCH v5 3/3] arm64: dts: qcom: nord: Enable PCIe controllers
+ for GearVM variant
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hans Zhang" <18255117159@163.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261218154842.29811-1-18255117159@163.com>
-References: <20261218154842.29811-1-18255117159@163.com>
+To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-nord-pcie-fw-dt-v5-3-972d331ef5c5@oss.qualcomm.com>
+References: <20261218-nord-pcie-fw-dt-v5-0-972d331ef5c5@oss.qualcomm.com>
+ <20261218-nord-pcie-fw-dt-v5-3-972d331ef5c5@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -59,34 +61,82 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:57:09 +0000
+Date: Fri, 18 Dec 2026 16:06:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] PCI: commit message inverts truth value of removed condition
+- [Low] arm64: dts: qcom: mismatched unit addresses on nord-gearvm PCIe
+  nodes
 --
 
-commit e400a24db987e5d449c1d6fbd203885082314044
-Author: Hans Zhang <18255117159@163.com>
+commit 3058abbe35c0ce483a77dcf08f41565a6c75d1e9
+Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
 
-PCI: of_property: Remove dead IORESOURCE_MEM_64 check
+arm64: dts: qcom: nord: Enable PCIe controllers for GearVM variant
 
-This commit removes the IORESOURCE_MEM_64 check from
-of_pci_is_range_resource().
+This commit adds GearVM overrides and SCMI power domains for the Nord
+PCIe controllers, adds 64-bit prefetchable memory windows to the PCIe
+ranges in nord.dtsi, and enables pcie0 and pcie1 on Nord RIDE.
 
-> resource_type() returns res->flags & IORESOURCE_TYPE_BITS (0x1f00),
-> which cannot contain IORESOURCE_MEM_64 (0x00100000).  The second
-> condition is therefore always false, making it dead code.
+> diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/=
+dts/qcom/nord-gearvm.dtsi
+> index 5514f9a6f49f5..c528c7e07d648 100644
+> --- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
+> @@ -2098,6 +2098,42 @@ &i2c20 {
+>  			     "perf";
+>  };
+> =20
+> +&pcie0 {
+> +	/delete-property/ num-lanes;
+> +	/delete-property/ reg-names;
+> +
+> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
+> +	reg =3D <0x50 0x00000000 0x0 0x10000000>;
+> +	power-domains =3D <&scmi5_pd 0>;
+> +};
+> +
+> +&pcie1 {
+> +	/delete-property/ num-lanes;
+> +	/delete-property/ reg-names;
+> +
+> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
+> +	reg =3D <0x48 0x00000000 0x0 0x10000000>;
+> +	power-domains =3D <&scmi6_pd 0>;
+> +};
+> +
+> +&pcie2 {
+> +	/delete-property/ num-lanes;
+> +	/delete-property/ reg-names;
+> +
+> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
+> +	reg =3D <0x40 0x00000000 0x0 0x10000000>;
+> +	power-domains =3D <&scmi32_pd 0>;
+> +};
+> +
+> +&pcie3 {
+> +	/delete-property/ num-lanes;
+> +	/delete-property/ reg-names;
+> +
+> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
+> +	reg =3D <0x4 0x00000000 0x0 0x10000000>;
+> +	power-domains =3D <&scmi33_pd 0>;
+> +};
 
 [Severity: Low]
-Should this say the second condition is always true rather than always
-false?
+Can the four W=3D1 dtc simple_bus_reg warnings on pcie0 through pcie3 be
+avoided instead of overriding reg in place?
 
-Because the removed check in of_pci_is_range_resource() is negated
-(!(resource_type(res) & IORESOURCE_MEM_64)), it evaluates to !0 (always
-true).  If it were always false in the && expression, the if body would
-never run and removing it would change behavior.
+Because nord.dtsi defines these nodes under soc@0 as pci@1b80000,
+pci@1b88000, pci@1b90000, and pci@1b98000, replacing reg with the 64-bit
+ECAM base addresses leaves their unit addresses mismatched and triggers
+four simple_bus_reg warnings on W=3D1 DTB builds and dtbs_check.
+
+Moving the embedded controller nodes to nord-embedded.dtsi and defining
+pcie0 through pcie3 with their ECAM unit addresses under &soc in
+nord-gearvm.dtsi would keep the phandles working without introducing new
+W=3D1 warnings.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218154842.2981=
-1-1-18255117159@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-nord-pcie-=
+fw-dt-v5-0-972d331ef5c5@oss.qualcomm.com?part=3D3
