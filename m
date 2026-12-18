@@ -1,103 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578039;
-	b=ykTTb7nbuLbRbWxVFzmI9Kv4v/YJ04IRlJpWHWdwTRkwv99q9CqDnu9K8/1b2wt1Ed8v
-	 KfjsaHerB4HdtHf7scQByzOtEgyEiwSWjo13/rSectAM/X2cwcYcLpYHizWe5ZD0Ro1pO
-	 UVjUeFIozlF93E2BariHefcOye5iv+npUdmVsVUGS/hn3efvrRTKTWPlk2xuzOfJ9bF/U
-	 XbCA8KUDf5fxTp+eDmPIkkaC3WTfaRRLCz7NjHB/HHKHQpdyR9MRO9Wpp+65I+VVpGf3A
-	 i8KffJBarFbgVHyWilCLNTDPa8JURCKKjRL0i0JaVB6nG8vVlbtPqf3cCbGqGg7SY/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:Thread-Index:Content-Language:
-	 Disposition-Notification-To;
-	bh=OtdgR17naKrDLBMYVptd6gpuJVvd1MPCAwTTYtZTkMo=;
-	b=tbiFWzoBmBD7LjWuqobr2lfwpCfbwUuhA54nE+2+cb6oSziIgu9W5SNtk1GIzSp1S6Y+
-	 JJ+tQVtx8sXPshF6A3OztBcsiIpQaEISaNMsJPBJJ7EcUFxF5gAcD/kPArTD3/3gWYmGp
-	 5BTILWqD2IsS+/E4jF6TrDk8UYskYPzgDHVuDkUIIqASUhCFaNuS3X7wjbHONohtjP3x4
-	 cgrhAIkOT09zaak28aqxSsuh5Kl6Wm8pUeW6Ugxv0jpmfySV7d2wOb8iybJKYF+khgECJ
-	 PTZ2enWgDP9zjr57EgkWsQ/M6OkNbF82HFuxMNfj+CtdnD+RjONQedJTsg0JPWbijNQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eQ3z1/Zs";
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.31
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797578663;
+	b=d/iUbhosI8Cj2ck7zy+6Gx/FnUTUB2no61zWjvwx1bi5WosEoQTl9+C8iUJvH7tt0HVV
+	 c6OXyz2tVgYl+Fzz3HqAQhasOtlI+3Vcl8v7KUU1vEj6BBbT6dGAb8H7tIlik+x+QGhA0
+	 sqandSnxe2Rlz83eg85fgNdP2S/VSujfvQ9gxk7tkp4OvfMcst9iE4l9X4otVJclHw8Nl
+	 WVS5jQLSg7gVLgNLs9StUT8erqCEiSWLxsW5PUdxqYuCMrDS6M1jLhXYDHAwxCOYAXGhD
+	 Xm593yHVNwOdG1xb+Mk47qaE0zUD3mHZtihfBhxd2k+sSpWCbp1Yp13eIDen9SA3iwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578663;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZvcYQPwP+LAyzRgwDl/qfJkfmTyHhpOp4+wJ6mr6VvQ=;
+	b=i7nxQMZd4KM8rJlJPCThQKpXPCBTVEzlnYRmn+x8Vh0GmfvPDN2hNH8CU3N19xlUgJVB
+	 pYy6Kgd5a+qL67NMPTBLBQAB1Qj3TE6FdDYi9yEPyfUrKtve4uCFljHSps+xlv7Fa7diJ
+	 zZQZ4hycuFkYKVFz8xlnC0EhkFCw51L6a3p+cCgijJ95b5b1BV/c/i/Sae+XJdws0ekv9
+	 Je/C78WAH5gdfzhOkLW6SRo4RVUqxkUYLzssl4bXMV4VB0PAaIHBydEzI9/+yjQE/WIZM
+	 MacG98cT0owtUuqXg1goRXGaG5CD/ZAhjxKt4Qlac9jCV/pxM7x8ExY/FrBvj9PVQ8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BejWV0YE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.31
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013031.outbound.protection.outlook.com [40.93.196.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DE0606A32E
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 07:13:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5DE0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46835606A32D;
+	Fri, 18 Dec 2026 07:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46835606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQ3z1/Zs
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94b098d8ce5so105097485a.3
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 23:13:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797578038; x=1798182838; darn=vger.kernel.org;
-        h=disposition-notification-to:content-language:thread-index
-         :content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OtdgR17naKrDLBMYVptd6gpuJVvd1MPCAwTTYtZTkMo=;
-        b=eQ3z1/Zs5r+wsZZXPeT+kvSSFgOEvm3YRf+Q+4PJwwd9Xt4XuakzO33YbxzguZbbHz
-         /Wf9AampomT3dBxNei69GSqiWlXyf+Nm/Z4NIPmRvgi/9CcsrT1rN0bWNfVxXroChsfM
-         XpoNdF5RE91umlIzanSx+sytIDlGbc6/tMuHs9sYOg05JvQ0KblkLEIkP2BOcuvHtBrU
-         vVhWIeR/SvIAbJUEKtTwbxetxZa35DyOpsZy/Heka3ex57Y1P+tqdtITFrSm1pS3xXjP
-         KhOd6jhgwS66Z+1b14bxfs6wfi+FzNzIoh0MbuJdOv/gyTpZ6bVCe+ug4Gzzs0JesYLT
-         koCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578038; x=1798182838;
-        h=disposition-notification-to:content-language:thread-index
-         :content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OtdgR17naKrDLBMYVptd6gpuJVvd1MPCAwTTYtZTkMo=;
-        b=OeRIU9KY8g99SBmWQtqQ0x2jv+RDLBMO02uNv+IMYWw3CAtDxZLnEcJwhODmAk5inb
-         zTlnWx0dEtiCmPwallJi/Uygumm4x1gfWz1U/7hhiytc3Yddux9X+TuAICAWva8bHY6R
-         bFrZAUHp34xuAhyFUDlRwk8KUyVrr4Cslnc4tmouFh476n1xhQpEr4eE/SD7qfOBYHxm
-         OwNzm44KmAWhc3php1AiCuPssCEgehC4HZP41hON9ZHXejXUL5fzfmMPriDYQfCFpxCa
-         T0eCVCXkdVf2GeHv0JIqkVWw9AsVLBrMfHTTizig7xBvgibVqB6ZqreK0L4F8XBWXPkp
-         Hk2w==
-X-Forwarded-Encrypted: i=1; AL+hErGPxPsqrwdyfY+PDRwr9J3hm/C/H3oNe84iQQL3DnYb+b4PlRrHV/XjtjKjvL6SsFNF7XP4qrZtjcs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEITSelvS9SX0oo1B8FS25ojSnFcShWxhnpZuZzYJGsGYOO/RQU
-	SgCp8WNPml2h1TYeZ/NECb/e3BM1fQ3CGqNAKNMLFbeAJkuTQ8u5JEis
-X-Gm-Gg: AZFdTZdW3IDtNf2hG8vSoz8VfhyrsV2IAk0XOx/UdyNOOTqeP3GGHjtloWt/ii0/jqq
-	g/6CBkdoIA2vYDeet7WXyEt/dIci6jE0um9eU0KOQM3IV6rlnQ0qz2uQlBtAPn66/F3IEDMF6d3
-	bvTGxEoTgILZODR+rY6ClYvUbGm7VPs/8/5IE3ALIoeKikej9QQ0JU9PHSbFynr6fwQ163rrgDW
-	KFNemc9qsdvDxBCtyUF/q+vj/bR2OcOmTNHsHWYU03a0tGZSmUDF6N8DdTGqQK/xZmxwm/w2wxF
-	llxqjfdgeFc4MNuZv2M0zc+TuZNrCC0tNWsz/MtNVsjXoUXtBmJzXnhu7l+iAZQNkNgjk7HznpD
-	A657iM3fgL8V5f2egAUWQoJT0nt4H61WJBaWwBN3VopPmi6rQV7/Txt3PN+36+PIgj8xJe3H2p4
-	1dHIdmgfoU1oQ/I3suc9Yar+luRJPgRXKrDB4PQB9108JsfRcWS2joE3bYVKbdkJcN6+HBBJpwh
-	N1wbTDR/dnCwZQwGgaUJbJv/pPVunOLI1dOdOzCZsuIYZukY0tFHKsdq8BtfWnvk9g6ia7wqUyX
-	3d0kgUDm2ksD3XwF41vDk0uOGQXxFLAWIlPGkSzhjUCYJ7mymByCYEZzYIjpFd4iMc3ey2dG8Cx
-	pekcdtJV07W+BhOlulv1wDbKKqQ==
-X-Received: by 2002:a05:620a:284c:b0:94c:901c:85c3 with SMTP id af79cd13be357-94f11efeeffmr809838785a.51.1797578037579;
-        Thu, 17 Dec 2026 23:13:57 -0800 (PST)
-Received: from HEXAGON (pool-99-250-26-42.cpe.net.cable.rogers.com. [99.250.26.42])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f07df7asm598627685a.34.2026.12.17.23.13.56
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 17 Dec 2026 23:13:57 -0800 (PST)
-From: "Joe Curzone" <jcurzone@gmail.com>
-To: <marcomsousa@gmail.com>
-Cc: <Alexander.Kovacs@amd.com>,
-	<Shyam-sundar.S-k@amd.com>,
-	<bhelgaas@google.com>,
-	<linux-pci@vger.kernel.org>,
-	<linux-pm@vger.kernel.org>,
-	<linux-usb@vger.kernel.org>,
-	<lukas@wunner.de>,
-	<mika.westerberg@linux.intel.com>,
-	<rafael@kernel.org>,
-	<superm1@kernel.org>,
-	<westeri@kernel.org>
-Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add causes D3cold->D0 failure and hard hang
-Date: Fri, 18 Dec 2026 02:13:55 -0500
-Message-ID: <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAACGgAs7uHMuQoPHVVNZl55KAQAAAAA=@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BejWV0YE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Zehvxw4+OOcgraUVAMlzCK0v++yj3FREbFRUEg8IUvzPUnHiizR3g/nZ0Ha3GsYcCyRqCgGSwT1hRMIKMvtNUPzrZdgKAw+mwfwYySJddPGVfgPLKQimZz5pKa1B2oQ1A8v4U0kRS0SnPrNo9Ol/wI5SZdtarbtwoCsHt7V8wEzImF992862Vitei4U1BN9EJ+fQTHTP16+n772P9h+xqhEGNRTl8h01Y0WQl0FuHsua92H+Ybd0VkuyOzbBc4wJbrdgxLkgpAcyg1V2RsN+9kwumYtP7cr8rn/4yMHuxpegKM1gYDFIDnQi647WEqf0dFZGLJRCxPGc+VrCyCDQmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZvcYQPwP+LAyzRgwDl/qfJkfmTyHhpOp4+wJ6mr6VvQ=;
+ b=dYB+Uq349E+7kRnA9oz7vGAAbLOgz++6qP+OTvm31N6GzGSvKOFrD8T4iJLj3LNJ9CBpEOj5RM7WBDwKpDQ17lMtv+VYgbJYsranVs4IDessKGHMLNNJUQQY2CAJqmxzm0pULL8YRvapXcfxR3kzh0CG/OCFFoo7bls6JvT6HLcDq6k4FeqXbNcIT7czENnCBZUDwu+JQBFo8uXS/kBPeNDoRGbkmMtOg2lUullBJpB2xQ4w3BUFj5gsuWHHYYMtexG56XHVkge8B3BJ63sAazbDOxiXHA4fH8kLre5l0XeOnN/Jc8mh4nFySZlkufXWHcWcbep9HoHnXXXcndO/Ng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZvcYQPwP+LAyzRgwDl/qfJkfmTyHhpOp4+wJ6mr6VvQ=;
+ b=BejWV0YEkaS90w9OUx46G+TFTuVRJ102GubAFWSH0CHphCKshyg3OmTcnJEJRYRJ1XDm5zKUnTCSx9so2mRzvIQThePEmM6jqakt8qwGDVO6XJN76dehop7+ZU5oarPrYsWzCXwtrAc8vbsNd/TYH3vzwHY6lYTPY+B/vqtXtQEYr4vHK9KI/TnG9tXvuh//kqKlu1xd1ZQ2gc41o1XLxj0n4L5+kbhD0agRbyUZAJa8ig8RriZ+UeIV5FJUcL9SgsMt6ZuJzf68uGuRYh+4OEluOltlxHFm9tj9lovtDTDZtgnT24EjP71T6Tdd+0vicL8k0cchSegcKa+0v9sxew==
+Received: from CH3P221CA0002.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:1e7::25)
+ by BL4PR12MB9533.namprd12.prod.outlook.com (2603:10b6:208:58f::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 07:24:18 +0000
+Received: from CH01EPF000BE947.namprd02.prod.outlook.com
+ (2603:10b6:610:1e7:cafe::7a) by CH3P221CA0002.outlook.office365.com
+ (2603:10b6:610:1e7::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 07:24:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CH01EPF000BE947.mail.protection.outlook.com (10.167.244.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 07:24:17 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 23:24:01 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 23:23:46 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v5 0/1] gpu: nova-core: add fwctl driver for firmware control interface
+Date: Fri, 18 Dec 2026 12:53:31 +0530
+Message-ID: <cover.1797576992.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -107,78 +124,120 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: Ad2OvllOvxJJ9opgQyCOLhKbIKUjTw==
-Content-Language: en-ca
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE947:EE_|BL4PR12MB9533:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5ac6617e-73c9-4612-25d7-08df5cd7ed6a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|6133799003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	Hw7y4eAREeyrt3PoX2wrJPFLc/Y5IHj4e7difidUcJ6EjvT6zRF0F5ogy6Udgxz5Uws0JgVxOhC4vb/fO7nQy6gpsjitzGXhcGZ6mziNwU4FC8l97XsmlxDikLObafibiMEa/LVj6iXYkAy+sWUlLicftt+AyRBIgXYvhv40aZC4h7dzCtj8k63fjFrtuxKfTqXhxPCsIn0jkJggMSb+FfNsSB0nISmkj8PHhxKi2rBnrb+1J0M9d447QkXP+yyTysRMFE3RGFygHv/v5e+onyhhEb/b2HJcQ34pxWQahbvvM2WjCo2536Tl3RO4hpOMA59uasvPlVojHP91bjqABrli7Dy/ccwz8TBigXPNqSjJf4cQNhg5a3Zz04Ig7SiZ9BnFfAuhBkM/FY6MI1k6R2jpCHezSJjEyyKd7VtvMnaR4w2KMRTHNUvRtqcbnyjodFzcwJU7AO4IGm2qcDsc/xvdlfxLFYbNmz5M2x61Z/3O6L/pz8YgEN2W8VCWV0FLEXoq6KVwHQ0ibAC7nUnnnrRxBtHO+p1CwncNZk/tWlSAZ8m8z5wWVCPbqLWyNXELrwEabRMwGJWBiD51KRpo5llFn0MD8cCVZuS0+zm0tQvN2vtOjWCb8Mxfk7se/AjUe3uPn1elsIArNBgopcW/flZopDq/lxzSYJeAhCNsEb0kbF9bwAWY3ylCqRI2e+ik47uc7zBmdPTuM1HlpTm0wQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	3G1uKPD/tKnanJ1fAlH6dXMXDi6O2rmd3GDq/kuUF0+VUWyZ3VvzAqJWvTF7X/s4uPlYJK1dT8kW/W8737Y8MiANG9Q3cZjdWSi1grrKc/A5CnqI2tZAJKzxCklOvRIP3jd9dksF2pRLGou+VsdQ9LMFkDp26SL4rvpF/WJ+4rgcdwyiTl8buWGkXFTWYD4ZXAejrePq1Lym9QSGfHsUKE7cG+0L+mqZOSKIIOb35WMIC685T8jH602FOcF6nYJ0X7POqq7DnH+oW6rpVC5ZWcOVfV8nCiH9nNjG1AvlJXHnLqV1H5YM8mlBzbD/ZwFJX7KrwEE/ekbkYOEsyUa2FbKsJyI1OV7LXcqqs/RJj/DR2PRBhTa1R8Zj+LkTLWhiBzAFTLUi+sqrLsR6XyEFm0r5PPwfxsGra9b83PJD+PwJbbHiRL4+MR4d0XKOIkA6
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:24:17.9676
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5ac6617e-73c9-4612-25d7-08df5cd7ed6a
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH01EPF000BE947.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR12MB9533
 
-Hi Marco,
+Add a fwctl endpoint to nova-core for the GSP GMC API commands used to
+manage vGPU types on a physical GPU.
 
-I can reproduce a similar USB4 hotplug failure on Strix Halo
-with a standalone Ethernet adapter. The laptop remained awake
-throughout. I have not tested the s2idle hang.
+The request path is:
 
-Hardware and software
+  userspace
+      |
+      | FWCTL_RPC (FWCTL_RPC_CONFIGURATION)
+      v
+  nova-core command allowlist
+      |
+      | typed GMC request
+      v
+  GSP command queue -> GSP-RM
 
-ASUS ProArt PX13, Ryzen AI Max+ 395
-BIOS HN7306EAC.314
-Debian 13.8, kernel 7.3.4+deb13-amd64
-AMD USB4 PCIe root port 0000:00:01.1 [1022:150a] rev 02
-Wavlink USB4 10G Ethernet Adapter (0x25f, 0x342)
-Marvell 0000:03:00.0 [1d6a:04c0], atlantic
+Userspace supplies the native GMC command ID and command-specific
+payload. nova-core constructs the transport headers and permits only the
+seven vGPU management commands for adding, querying, assigning and
+deassigning vGPU types. Other commands and scopes are rejected.
 
-Controlled reproduction
+The eight-byte request header contains a native-endian command_id and a
+status field that must be zero on input. The response echoes command_id
+and returns the firmware NV_STATUS in status. A successful firmware
+response includes the command-specific payload, if present. A nonzero
+firmware status returns the header alone through a successful ioctl.
+Linux errno reports request validation or transport failures.
 
-I disconnected the USB-C end of the working adapter, leaving
-Ethernet connected, and reconnected it to the same USB-C port
-approximately 40 seconds later.
+Changes since v4 [2]
 
-The same USB4 router returned with authorized=1. The PCIe root
-port remained in D3cold and the Marvell endpoint was absent
-from PCI sysfs.
+  - Read command_id as the native-endian UAPI field.
+  - Return the GSP NV_STATUS to userspace in the response header.
+  - Copy replies up to 16 KiB into a single KVVec with room for the
+    FWCTL header and firmware payload.
+  - Require FWCTL=y for DRM_NOVA as well as NOVA_CORE so the DRM Kconfig
+    selection respects the Nova Core dependency.
 
-After 15.2 seconds with no enumeration, an unprivileged process
-performed a single four-byte read at offset zero of:
+This series is based on: [PATCH v8 00/32] Introduce NVIDIA vGPU manager [1]
 
-/sys/bus/pci/devices/0000:00:01.1/config
+The integration tree, including the r000 prerequisites and companion
+VFIO driver, is at:
 
-The read returned 22 10 0a 15.
+https://github.com/alokk-nvidia/nova-core/tree/nova-vgpu-wip-20261218
 
-The root port immediately reported D0. The Marvell endpoint
-was first observed 0.22 seconds after the read began, with
-a 200 ms polling interval. Ethernet carrier and the assigned
-IPv4 address were restored within 8.3 seconds.
+Userspace tools
 
-No PCI rescan, reset, authorization change or power management
-configuration change was performed.
+https://github.com/alokk-nvidia/vgpu-tools/tree/m1-nvkv/fwctl
 
-On an earlier occurrence, more than four minutes elapsed
-between USB4 rediscovery and PCI enumeration. Running
+Previous versions
 
-lspci -Dnnvv -s 0000:00:01
+v4 posting: [2]
+v3 posting: [3]
+v2 posting: [4]
+v1 posting: [5]
 
-immediately preceded the pciehp Card present and Link Up
-messages. Consequently, collecting diagnostic information
-with lspci may itself mask the problem.
-
-This failure has practical consequences for unattended systems
-that depend on USB4 Ethernet connectivity. A routine cable
-reconnection can leave the machine without wired access.
-
-Could you please include Strix Halo in the investigation and
-consider the awake hotplug failure independently of the
-suspend issue?
-
-Is there a proposed patch to test or a specific diagnostic
-trace that would help establish where the wake is lost?
-
-Please keep me on Cc, as I am not subscribed to the lists.
-
-Thanks,
-
---
-JC
+[1]
+https://lore.kernel.org/nova-gpu/cover.1797530386.git.alkumar@nvidia.com/
+[2]
+https://lore.kernel.org/nova-gpu/cover.1796197508.git.alkumar@nvidia.com/
+[3]
+https://lore.kernel.org/nova-gpu/20261124144204.19072-1-alkumar@nvidia.com/
+[4]
+https://lore.kernel.org/nova-gpu/cover.1793906674.git.alkumar@nvidia.com/
+[5]
+https://lore.kernel.org/rust-for-linux/20260305190936.398590-1-zhiw@nvidia.com/
 
 
+Zhi Wang (1):
+  gpu: nova-core: add fwctl driver for firmware control interface
+
+ MAINTAINERS                        |   1 +
+ drivers/gpu/drm/nova/Kconfig       |   1 +
+ drivers/gpu/nova-core/Kconfig      |   2 +
+ drivers/gpu/nova-core/driver.rs    |  23 ++++
+ drivers/gpu/nova-core/fwctl.rs     | 181 +++++++++++++++++++++++++++++
+ drivers/gpu/nova-core/gsp/fw.rs    |   5 +
+ drivers/gpu/nova-core/nova_core.rs |   2 +
+ include/uapi/fwctl/fwctl.h         |   1 +
+ include/uapi/fwctl/nova-core.h     |  36 ++++++
+ rust/kernel/fwctl.rs               |   2 +
+ rust/uapi/uapi_helper.h            |   2 +
+ 11 files changed, 256 insertions(+)
+ create mode 100644 drivers/gpu/nova-core/fwctl.rs
+ create mode 100644 include/uapi/fwctl/nova-core.h
+
+
+base-commit: dfa13f7b6acc81ec2088c3beded4ee2ea9bd0536
