@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578957;
-	b=0pqJ2HIlXLO2fhDgjYB2YltSN+f4EQoROE3SzVqLOZcWGcTsd5VzNH2x31R7mzGV4OiB
-	 zDbrdU6UvWiCjlpGGhoMUCMV2VRnZ5OOa1jhe5Lmbdx8gRyyTyAHLzgAQsTodKhjBO7Pj
-	 xoUDDGAAZXS4mwCKa2CtjjlCa8uZofEs7mNnKvxQUhZ0jT8/Hv95HuqZ02EULsApwNdOT
-	 iWy6Z1d+9UGpir/T4+gaipBMf/OOQZWnQa0npAHtbuIBEwezHNkn+UcOQdbhfHUVJFKML
-	 5OhVIi+OX5/nsY8pBhBkzO7yxU2+5HFXqwrTGgUNLorx6e22tjgY6QZzbdB6QULbZrw==
+	t=1797579388;
+	b=u3GLcyXPFVmuf1EAT7O5ypYtexOIggqlxzLtX1G4jqgmR5kl2q8JX4Z7HO2MbPuGfJ5l
+	 pjHIZIW5ZyTwnuhQfT4TKrCIvKAczWgh8SauzJ5Rdeb7mRnOBvqGnU7Er4GVeiqqQkpzh
+	 3NcoCtg4d14NaOFsuAG3JTQmqCwLH++pNZLfJerB39PPXva+Q8L0MZhhfD3C0QRAy7OOR
+	 le3Y/hqeaEsKAx8duYfrtqqc2hS0UgDHa8NelpcscpregNu2JrbaTEfw7MmS7S7awM2Br
+	 DG10iiKQRZjpf5LTdVSK2NJ9/weaOfDy2dDwiq2no2xyQdrmDfFwNbwsJRVIoHgEDYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=z2V1gDcpcYSDaqWLTm2yHnVg1UGH9IBItr0LZavf08k=;
-	b=l9MWbPsM0zoY/5LBd/H79EaaALDBN1zXWe/XMmQ9Em4s3VD/aI2HJsFFO/Jd3k8OYSpu
-	 LCQPSR6T5QxzvKpRRzm7OCwszDXnlf5E8Lh1ctIxfIi3h5HLs8x5+Jq9mudVLvuAtgVwG
-	 Jysow1EZwr0wWa/oclpftYiHLBpbN+ZuNcL2FY2XFEKnaQcMVrcmn4qdOi6eVbl/7dieT
-	 OqgXnmBuRTdLuxeVhpGOSV1qNUq4PVKMQJu6J3CMNwj6KPjYES+FlYRYdIUjvrRZOYPav
-	 Zh6snnETLHKD8wp0I0HfdT24P72tyyLBBwg3HddGfj9mPy/Ww9c00R6Ge8iYgPgZKhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579388;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fp1biLPfRiru7UYOXHJz4vDZQGqEva+Aa6UOGtlPeBs=;
+	b=2tWodEv1niU9oBG568jTWohMZUCV6hK1UlEi8eGnHrxpIFeta1/Xtt7vyPEYJDyEEqNg
+	 jFvbT78R2IfTOEYPsQBKPSWH8oNGjiJN7RcTusCvQ2LiFd6pa7XmUpIeYxgJgRKzrFRfv
+	 XSSFBBPQru2AlSe5FHMKjKtzQ10bP3eaILVFMke88JfaiTOuIpNUPrvlmhCIBoODDoNJf
+	 4Ycm4Neee05asUf1JRHonENnKhYtXFSeLwHilWEb1O3msl+KKrtRpUQ4MuAYpEsMTBXNd
+	 3mt3ZJwVLbWZTmjh1WT65FDsJoRgwAbim2yyu05jefFdaej/L4Tq9+HplNmakhcGkbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Tmc/Kvqp";
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI2nJQ+l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D34D4606A69C
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 07:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D34D4606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4917B606A334;
+	Fri, 18 Dec 2026 07:36:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Tmc/Kvqp
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f04053e460so16218675ad.2
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 23:29:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797578956; x=1798183756; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z2V1gDcpcYSDaqWLTm2yHnVg1UGH9IBItr0LZavf08k=;
-        b=Tmc/KvqpHDGkxY6brOEiE8RbnfLQuUXh22Vz7foUvvnqtx9MmcEUvxSYjhhwLwf+Do
-         WknE9RUdLNrNx17OExdY0sEIpzyosYthO1ZoDAmDO3K26d1j7gcT3bLvPFpqUnrWlGU8
-         UVB07quLytRALN8BoW10P+oVxPieUHWlcPwtPOhpYIbNTS6cYzq/OlOkC6tipcA18iaa
-         z/pFlUKFGdFTDSPcHiQV85+DC+Xh/L70CsCMRjo5UsE7+21AjlX5FII1y0Tq5R7Dt3BK
-         0/pb8Gy9SnY3iAd9uI8qZf6lYszty+T7oivnGEVypqWjgQPSyDPSFmWRzT/77rM7WYD9
-         Ad5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578956; x=1798183756;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z2V1gDcpcYSDaqWLTm2yHnVg1UGH9IBItr0LZavf08k=;
-        b=u1spNV9D7DAk5KqCmOzCecU20j55XtGoBkXBD/39Ib6Lkn0PBzvgICX7XhDYIES7KT
-         4DqYweZGgSv7hcEh7/MSLP2w8y5SZ5wYzkQ/falK8FZ+FM53VN89SQM+P0Wee/3m9k2X
-         WAL/qoF7JmVOEh1R0iqLyL4oCcaRMJVpWtmmaMPv7YcP9291so4bC9r2+uataMJRSv1P
-         A+7WdxAGTauQGfC8d3FJu26S4boqJjMzycIyw8ITzSQMEDz1emiE44iaHs81st79Wnmt
-         0Z6M9SAFWkrwjxlZ4IICMc0ZQS0J3eECZlYGNHX80t4rNcku9FsAgwyoEXE+LWwbVabw
-         0fLg==
-X-Forwarded-Encrypted: i=1; AL+hErHorEUSWDFvvdpuG98hSF5rVkRZ94OyuC2AB+zbCPJ7Jhir15XWpWwukAwTKFIpEg90fKnWIB29ZQs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgiBX5UaOn5n3lOwOVZGJU3Lj7CVAIyCWunc2ppMjnghRsNwpN
-	zrdbS5mCGNaeA/ZBkpTOcsn6U7xuFgdnhjokfbVudfNa1tqVxXOb0HHjSSsVcy6Ug4DC4agaTkq
-	K2B1Or65m5U5b4giaJogADQ==
-X-Received: from pjua14.prod.google.com ([2002:a17:90a:cb8e:b0:3b9:8687:ae8b])
- (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:580f:b0:3b5:32db:117 with SMTP id 98e67ed59e1d1-3b9702dcb20mr3453074a91.53.1797578956044;
- Thu, 17 Dec 2026 23:29:16 -0800 (PST)
-Date: Fri, 18 Dec 2026 07:28:36 +0000
-In-Reply-To: <20261218072840.122022-1-cchihchien@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI2nJQ+l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB2A1F000D9;
+	Fri, 18 Dec 2026 07:36:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579388;
+	bh=fp1biLPfRiru7UYOXHJz4vDZQGqEva+Aa6UOGtlPeBs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MI2nJQ+lqQGbBeWn5CD/pkzrYU7boMg9QOfeydTQmiVEnTEJNWLEsPNsipA/+oiQK
+	 cqvgPlImR5sJP+Tw6+/WXaUzrqRisXYrvFHh8TnnG8B6+/tIg8X1zPVznirjJnjCCt
+	 ozGfWzJyI0eq3Wxmw2WoWIARrRIIpthv2AeV9q8K08yc/foTVpSqQCz+WCL45l7lAa
+	 63BdljLd535EXx3C07wyXQZ8Igj2JbAJpf1jNMlIlXXmYFpAezNGzoiAzeHl1CB7Qn
+	 XR/IXVp8+cyp9S/hCw0SGiFY6+iOYFHX70puZCfBMXutlHbCoBwNFDUuMtuz798UoN
+	 +NmSMsbVdJOhQ==
+Message-ID: <sashiko-outbox-276925@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/1] gpu: nova-core: add fwctl driver for firmware
+ control interface
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <e5be492ba0eb44feeda12066ff5d10017fdb94e3.1797576992.git.alkumar@nvidia.com>
+References: <cover.1797576992.git.alkumar@nvidia.com>
+ <e5be492ba0eb44feeda12066ff5d10017fdb94e3.1797576992.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -78,179 +60,90 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261218072840.122022-1-cchihchien@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218072840.122022-10-cchihchien@google.com>
-Subject: [PATCH 9/9] PCI: pciehp: Clear 10-Bit Tag Requester Enable on removal
-From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
-	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
-	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
-	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
-	"Chih-Chien(CC) Chien" <cchihchien@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Fri, 18 Dec 2026 07:36:25 +0000
 
-If platform firmware enabled 10-Bit Tag Requester on a Root Port for a
-hot-pluggable device that is later removed and replaced by a device
-supporting only 8-bit Completer Tags, the Root Port can issue 10-bit-tagged
-Config Requests during enumeration of the new device, causing Completion
-Timeouts or Malformed TLP errors.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: unconditional FWCTL=3Dy drops NOVA_CORE in
+  allmodconfig
+- [Low] fwctl: non-sequential FWCTL_DEVICE_TYPE_NOVA_CORE value 8 leaves
+  UAPI gap
+--
 
-Add pcie_clear_devctl2_and_saved() to atomically clear
-PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN in both hardware and the Root Port's
-saved PCIe capability state under dev->pcie_cap_lock (and serialize the
-PCI_EXP_DEVCTL2 save/restore accesses in pci_save_pcie_state() and
-pci_restore_pcie_state() under the same lock).  Call it from
-pciehp_unconfigure_device() so neither a concurrent Root Port reset
-(host->reset_root_port -> pci_restore_state()) nor a concurrent sibling
-reset (pci_bridge_reconfigure_ltr()) can re-enable 10-Bit Tag Requester.
+commit 7ab44bc07fdbfd3f6a6d05623f2c1b23763aa636
+Author: Zhi Wang <zhiw@nvidia.com>
 
-Clearing 10-Bit Tag Requester Enable stops new requests from using 10-bit
-Tags without disrupting in-flight completions to sibling devices below the
-Root Port (PCIe r7.0, sec 7.5.3.16).
+gpu: nova-core: add fwctl driver for firmware control interface
 
-Note: verified via lockdep-enabled KUnit and live QEMU pciehp hot-remove
-(no physical PCIe hotplug hardware with 10-Bit Tag support available).
+This commit adds a fwctl driver to nova-core that forwards seven vGPU
+management GMC API commands to the GSP in the configuration scope, along
+with the new FWCTL_DEVICE_TYPE_NOVA_CORE device type and header.
 
-Suggested-by: Lukas Wunner <lukas@wunner.de>
-Link: https://lore.kernel.org/linux-pci/aoAUGPdr9nKj7OZm@wunner.de/
-Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
----
- drivers/pci/hotplug/pciehp_pci.c | 18 +++++++++++++-
- drivers/pci/pci.c                | 40 ++++++++++++++++++++++++++++++++
- drivers/pci/pci.h                |  1 +
- 3 files changed, 58 insertions(+), 1 deletion(-)
+> diff --git a/drivers/gpu/drm/nova/Kconfig b/drivers/gpu/drm/nova/Kconfig
+> index ba16c74401f8f..0214c5662678c 100644
+> --- a/drivers/gpu/drm/nova/Kconfig
+> +++ b/drivers/gpu/drm/nova/Kconfig
+> @@ -5,6 +5,7 @@ config DRM_NOVA
+>  	depends on PCI
+>  	depends on RUST
+>  	depends on !CPU_BIG_ENDIAN
+> +	depends on FWCTL=3Dy
+>  	select AUXILIARY_BUS
+>  	select NOVA_CORE
+>  	default n
+> diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfig
+> index 2e11e46c99c76..3431cac7f3ba1 100644
+> --- a/drivers/gpu/nova-core/Kconfig
+> +++ b/drivers/gpu/nova-core/Kconfig
+> @@ -4,8 +4,10 @@ config NOVA_CORE
+>  	depends on PCI
+>  	depends on RUST
+>  	depends on !CPU_BIG_ENDIAN
+> +	depends on FWCTL=3Dy
+>  	select AUXILIARY_BUS
+>  	select GPU_BUDDY
+> +	select RUST_FWCTL_ABSTRACTIONS
+>  	select RUST_FW_LOADER_ABSTRACTIONS
+>  	default n
+>  	help
 
-diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pciehp_pci.c
-index 65e50bee1a8c..b95b88415dca 100644
---- a/drivers/pci/hotplug/pciehp_pci.c
-+++ b/drivers/pci/hotplug/pciehp_pci.c
-@@ -94,7 +94,7 @@ int pciehp_configure_device(struct controller *ctrl)
-  */
- void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
- {
--	struct pci_dev *dev, *temp;
-+	struct pci_dev *dev, *temp, *rp;
- 	struct pci_bus *parent = ctrl->pcie->port->subordinate;
- 	u16 command;
- 
-@@ -137,5 +137,21 @@ void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
- 		pci_dev_put(dev);
- 	}
- 
-+	/*
-+	 * Firmware may have enabled 10-Bit Tag Requester on the Root Port for
-+	 * the removed device.  Clear it in hardware and in saved state so a
-+	 * subsequently hot-added device that only supports 8-bit Completer
-+	 * Tags will not receive 10-bit-tagged Config Requests during
-+	 * enumeration, even after a Root Port reset and pci_restore_state().
-+	 */
-+	rp = pcie_find_root_port(ctrl->pcie->port);
-+	if (rp && (rp->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ)) {
-+		if (pcie_clear_devctl2_and_saved(rp,
-+						 PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN))
-+			pci_info(rp, "disabling 10-Bit Tag Requester on hot-remove\n");
-+		if (READ_ONCE(rp->req_tag_bits) > 8)
-+			WRITE_ONCE(rp->req_tag_bits, 8);
-+	}
-+
- 	pci_unlock_rescan_remove();
- }
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index b70b90f75ef8..56182e0a288c 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -1664,6 +1664,7 @@ static int pci_save_pcie_state(struct pci_dev *dev)
- {
- 	int i = 0;
- 	struct pci_cap_saved_state *save_state;
-+	unsigned long flags;
- 	u16 *cap;
- 
- 	if (!pci_is_pcie(dev))
-@@ -1680,7 +1681,9 @@ static int pci_save_pcie_state(struct pci_dev *dev)
- 	pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &cap[i++]);
- 	pcie_capability_read_word(dev, PCI_EXP_SLTCTL, &cap[i++]);
- 	pcie_capability_read_word(dev, PCI_EXP_RTCTL,  &cap[i++]);
-+	spin_lock_irqsave(&dev->pcie_cap_lock, flags);
- 	pcie_capability_read_word(dev, PCI_EXP_DEVCTL2, &cap[i++]);
-+	spin_unlock_irqrestore(&dev->pcie_cap_lock, flags);
- 	pcie_capability_read_word(dev, PCI_EXP_LNKCTL2, &cap[i++]);
- 	pcie_capability_read_word(dev, PCI_EXP_SLTCTL2, &cap[i++]);
- 
-@@ -1694,6 +1697,7 @@ static void pci_restore_pcie_state(struct pci_dev *dev)
- {
- 	int i = 0;
- 	struct pci_cap_saved_state *save_state;
-+	unsigned long flags;
- 	u16 *cap;
- 
- 	/*
-@@ -1719,7 +1723,9 @@ static void pci_restore_pcie_state(struct pci_dev *dev)
- 	pcie_capability_write_word(dev, PCI_EXP_LNKCTL, cap[i++]);
- 	pcie_capability_write_word(dev, PCI_EXP_SLTCTL, cap[i++]);
- 	pcie_capability_write_word(dev, PCI_EXP_RTCTL, cap[i++]);
-+	spin_lock_irqsave(&dev->pcie_cap_lock, flags);
- 	pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, cap[i++]);
-+	spin_unlock_irqrestore(&dev->pcie_cap_lock, flags);
- 	pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, cap[i++]);
- 	pcie_capability_write_word(dev, PCI_EXP_SLTCTL2, cap[i++]);
- }
-@@ -1742,6 +1748,40 @@ static void pcie_update_saved_devctl(struct pci_dev *dev, u16 clear, u16 set)
- 	*devctl = (*devctl & ~clear) | set;
- }
- 
-+/*
-+ * Clear bits in PCI_EXP_DEVCTL2 in both hardware and the saved PCIe
-+ * capability state under dev->pcie_cap_lock, serializing against
-+ * pci_save_pcie_state(), pci_restore_pcie_state(), and concurrent RMW
-+ * writers.  Device Control 2 is the fifth register saved by
-+ * pci_save_pcie_state().
-+ *
-+ * Returns true if any bit in @clear was set in hardware and cleared.
-+ */
-+bool pcie_clear_devctl2_and_saved(struct pci_dev *dev, u16 clear)
-+{
-+	struct pci_cap_saved_state *save_state;
-+	unsigned long flags;
-+	bool cleared = false;
-+	u16 ctl2;
-+
-+	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
-+
-+	spin_lock_irqsave(&dev->pcie_cap_lock, flags);
-+	if (save_state && save_state->cap.size >= 5 * sizeof(u16)) {
-+		u16 *cap = (u16 *)&save_state->cap.data[0];
-+
-+		cap[4] &= ~clear;
-+	}
-+	if (!pcie_capability_read_word(dev, PCI_EXP_DEVCTL2, &ctl2) &&
-+	    !PCI_POSSIBLE_ERROR(ctl2) && (ctl2 & clear)) {
-+		pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, ctl2 & ~clear);
-+		cleared = true;
-+	}
-+	spin_unlock_irqrestore(&dev->pcie_cap_lock, flags);
-+
-+	return cleared;
-+}
-+
- static int pci_save_pcix_state(struct pci_dev *dev)
- {
- 	int pos;
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index a4221f0981e0..dca6e9d3bd5c 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -270,6 +270,7 @@ int pci_add_ext_cap_save_buffer(struct pci_dev *dev,
- struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
- struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
- 						   u16 cap);
-+bool pcie_clear_devctl2_and_saved(struct pci_dev *dev, u16 clear);
- 
- /*
-  * Tag size for PCIe Requesters from "pci=pcie_tag_bits=": 8 or 10.
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
+[Severity: Medium]
+Does adding an unconditional depends on FWCTL=3Dy drop NOVA_CORE from
+allmodconfig builds?
 
+FWCTL is an optional tristate (default n), so make allmodconfig sets it to
+m, failing depends on FWCTL=3Dy and silently disabling NOVA_CORE.  Configs
+with FWCTL disabled or modular can also no longer build nova-core or
+nova-drm, even though fwctl only exposes seven vGPU management commands.
+
+Should fwctl support in nova-core be gated behind an optional Kconfig
+option or a separate auxiliary driver instead?
+
+[ ... ]
+
+> diff --git a/include/uapi/fwctl/fwctl.h b/include/uapi/fwctl/fwctl.h
+> index 2d6d4049c205c..0e336cbbeb6bd 100644
+> --- a/include/uapi/fwctl/fwctl.h
+> +++ b/include/uapi/fwctl/fwctl.h
+> @@ -46,6 +46,7 @@ enum fwctl_device_type {
+>  	FWCTL_DEVICE_TYPE_CXL =3D 2,
+>  	FWCTL_DEVICE_TYPE_BNXT =3D 3,
+>  	FWCTL_DEVICE_TYPE_PDS =3D 4,
+> +	FWCTL_DEVICE_TYPE_NOVA_CORE =3D 8,
+>  };
+> =20
+>  /**
+
+[Severity: Low]
+Why does FWCTL_DEVICE_TYPE_NOVA_CORE skip values 5, 6, and 7 after
+FWCTL_DEVICE_TYPE_PDS =3D 4?
+
+All existing entries in enum fwctl_device_type are sequential, and 5
+through 7 are neither reserved nor documented.  Because this enum becomes
+permanent userspace ABI once merged, an unexplained gap risks confusion or
+collisions with future fwctl drivers; should this be 5 instead?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797576992.gi=
+t.alkumar@nvidia.com?part=3D1
