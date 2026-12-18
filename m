@@ -1,58 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620808;
-	b=02FThjzexYMgpSwMv6VvHndfDeyAv4zSBrYrNpBRBmIcTsdLkDCgBBWp/X7oT8mFIcdv
-	 GmpULY7CkvoVObs9Uj95b0Ssffd1q+Q9VyTKmOYIAhaaZYD5pY1n0WIzQp32faDhsloIX
-	 q6ignMk9SW1M1CgbvXKsGEINYu5TIYsURygKWKrgfmORoenYZaFfCg4EkFx/e/Jfkklp8
-	 uQDaRtWOsl0MUudCvmJuh/rnAlFA9dt1ok8wUFdtF8cDR2h3o3FOrek+3YdWtvexcUeDM
-	 gsIZqWAKlVhud5ZWXCO2M5aWs4zglo1j7VJmgIeXUrBIDuAWnxRLg+nPf0XTb2Tsu8w==
+	t=1797623795;
+	b=YiFY1h0I2nAYX84adQLukbtbTcL1rtxIZNGzn6oo4Hy0IRVeSMt3z6AWOg0IuaSkZE23
+	 aX7feoGFNeDrAN29A9VlQa8lnryR/XdYVfz4oiQExotooK8kYV2E6+2iQCQYwP2iLTMR1
+	 hQUzJgn7tw+d5BAAE92rjEA+IaMJNqvOQvsmkJIywVfmipPD8aofBF/P/xqzct+TSXGPw
+	 bQ4Fvo+Bx0b3GHP/ha88V+HaJMDa50/kulFaYpIPByYcFoAqKUcQxrnIEDjQiqrSaDrpo
+	 MuQQNHIHINRY9GQiOtaNWUwC9Koo9h6EBmNpWZCJOAkE0Auw5GHG5754sQQt3pDUT5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620808;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Xd439gTwzb+ynX55merT5lTW1E6mTrTHTulJVaF8nL8=;
-	b=In80dOWIC+MZakKFwfsEr+rVBHuFDz3mapiPtAQabGLyvDfanRuONkfcELRlZLXTEvDI
-	 VZpS8lrBwFWYLaE0yx0BxN7gZQC+fb0DbU1iqEm0sUOSYaszhnA2BcekcARROpk4sg9TN
-	 gR2wQMAIdgCXnBa2D/LHqRUgwDcHZFjaHDj1SiY/hoBAgwrk0h5Sg/BUEKnHT22xRHiob
-	 WGVQ+aNd831Q1UQ1nFcg29UvK6ZN5PSJuTxIuWfZrO6fp221tDkloFIMGJ93GSpENcmBY
-	 8XR8VjtyE4L5I3PkgOV/nDLgrGj297MxPTtm5wSzfAMq2yx6ehT7TZNMuKY1sbrWquw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623795;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
+	b=vqCT1qdT3v4nXvgNClFgZSnbA+bchoS11Z1al0+3wXEDTNQcqAzAb8yf1BSIA4TFo/jb
+	 okt1VyUxvs9PDw54vGYRk5kcaWhHlNJVeJ+ptscsuoa8hMXRRSDLUAjWoj7ZpFo91gLYu
+	 QRJ62ebVCIrSUIBSk4OvX5g6OBfZ2eAgR41grfs96vsnDiNL9sihYzumzfzLqWFFoO5KV
+	 JjB5XTHDdAdvct53uXUoZ/REr50b5ma1B39CYpZnZO4kESmxs+OHJT8fx9YTCSc79nGM9
+	 6hHuJ0NYdZvc4MtYmCPEJoz9vuPZb2Yo7IDeTOCVP2tnsNY5n1I3tn7mqpzkSaarNsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVOO1o+t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0WyLczX;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52341606A32D;
-	Fri, 18 Dec 2026 19:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56703606A331
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 19:56:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56703606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVOO1o+t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FEDA1F000DA;
-	Fri, 18 Dec 2026 19:06:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620807;
-	bh=Xd439gTwzb+ynX55merT5lTW1E6mTrTHTulJVaF8nL8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=fVOO1o+tJVN+OKtHcNbHT2XEZGuRNQDdo23a9FlgzYFHZDOBbHsDGIeBhRWD4OZX3
-	 FjrhuSzhoW7joLIpVjLVhozJVlXLMV5nsf7EC4bgGuAL4IWUglqN8m+IgL9BX5MWTT
-	 n5Tu5mxdVLqsCQ0++IF7HvSaSWzLu15TjqgyzJHmlpBna9Nq4lRyQ563Vzl4XXGckE
-	 OUd5Y/h3k6yuMUnAyjSuc5TqpG1r5fAC8sBaMaUnwFjUbB7/q3xfx66t0OSEkfcF9c
-	 YDq0gvtX3qXNhrT0g3cpxjhl88lQ3fa3A4eZC+DjqyclymI1rRwcoKb946b+iGbJXJ
-	 Xse51hXcRWutA==
-Date: Fri, 18 Dec 2026 13:06:46 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] PCI: qcom: Mask PARF_INT_ALL_3 events on Nord
-Message-ID: <20261218190646.GA3027310@bhelgaas>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0WyLczX
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso3195993eec.0
+        for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 11:56:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797623794; x=1798228594; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
+        b=h0WyLczXtXdAMgjG/9c3rtFuPdlr1aQiOqX78olsipCmyRNLvCbiL9BLDzvcbAb1DE
+         W67XrWjTtEwouJUqMue7mhOUe45da4pib+fauw9xnMazT84IITLVASu/eluoeJK0uVub
+         aIZrRvtIJ+qStd5XMX3zknCZcDEhf3ZeMdQNrFJoWIxD1ZeGT2+zj1i3RNrV//xOYONA
+         IMrhhswt37NC7RCGQJ6JGkbHHBmExKSfg9UMX3FeuUfrKm73bx9H0OVtwmRXHZj54f9q
+         lcb6uNr03MpJe/rp5o1fbnT5S8K35qcILzGJmt3w1BtUpRAZTar+hM28uIyJrq5ubWB4
+         c+wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797623794; x=1798228594;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
+        b=T6nllqVAbdvSAtLsJSOsi/Cc93inKOhIiR1zIbtbXTEDzkDAl+tuxakdUEmj7tw7S7
+         ZsW9gA26UgMRmR+dGcm/oULDjxJieXBG3DHMzhJJrkFHNO7yd/3DDGSOWgs/8CVR4+fz
+         a4MbtnhJCT/eidmUIS30SkDL67rs0NmZBMdTQ1291MztsYcP8m0g48HHzuqbbpqdn2tJ
+         CwY+3nOLZ52JpxlSP/MyPRiIsBO0CWniG8DkBm/7Sdo47z2rB0DX5IaBr39M8iDaKZ1p
+         Gr5TyhHyclTmuPgfKih8FPP6lFJmLVyfZP6jIt6It3QVwjT0P6WyADxumNTGWgaxirVI
+         RQKQ==
+X-Forwarded-Encrypted: i=1; AL+hErHIBYNNk2KC5/8N2u5piciZNgiRu3WlInKnU1kX5JgvFIi67pnqK4dvZnNo7V5RHA4OgOfrfziRj/o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFP2ey9FEB0WIeipHrruyY3PjCyxnzirvh8vAzGwpYSGN9XI4oR
+	hn57Gpnw6anDWfD2PQd4G09eCUXG96ojVuz4MV8RHeaOjRss74JFFi/0
+X-Gm-Gg: AZFdTZdhLaDG4nh+MLcb/SSCuQLUhBeyiC4QmYMDLUBVE39XnHigVRoSy0FG8GyQ4ts
+	/bxgJu7IzKyvIuJn34oPtnYcn2fRoUSTVaxZPbftdVccCBXf2oEpLnSvxnFii+PIT86Nxra/IvP
+	0S06HYMGMh3l+Hc6xYgap8vtl7g34vZPfqIwAID9AN3PJy8356hPGD9S3QTeX4SxEiZmIhKyrS2
+	M4te9pCs/ots2kTRtN/WD6GQEbdaDJWg/rGK7kZ96d+Nks3XDC8msC7UzrNs02qOns+zUr9NZzB
+	7nIiPtWjcgoLdj+o5+aBHXo+ulRsZ+julCX1aHBNvowndtBpF54fbUyEsIW3OCNzc9v9n3nmltZ
+	t6jrr5dxPuXy6BcChDJStdNSZtQzjnkp5A7jE2CI6oeRKpkD42QkVxhMwiqxKxR9xuBgQs/RDAd
+	o0JILOtHIvJx8aKpPNQYrNSwOWnJbkYkT0hxwCdzxD/BShRUjC2ckSjxkMXzVm2P9hZAaIlOhKM
+	nBcJfq0DilFC/xfRpNebfzpxuSTLeA6wNVj4AT43XYeHiUmqxnlz2u8fctzqwKN1aYt53+uTcaH
+	6d7aG/udHy7gMFdT1r6MIFzpAc8F8Orr6VEUsZbpfIlTsw2YTvLnlSbhosgLgOcBSrSf6X3imGA
+	SIiy3XJqPZ1UX8v2+3TH7Bw==
+X-Received: by 2002:a05:7301:4181:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38a7222313amr9489118eec.3.1797623794017;
+        Fri, 18 Dec 2026 11:56:34 -0800 (PST)
+Received: from glass.grouse-hue.ts.net (c-24-6-210-195.hsd1.ca.comcast.net. [24.6.210.195])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm29655788c88.11.2026.12.18.11.56.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:56:33 -0800 (PST)
+From: Colin Miller <jearil@gmail.com>
+To: michal.pecio@gmail.com
+Cc: superm1@kernel.org,
+	philipp.plocke@delta4.net,
+	acaringi@redhat.com,
+	bhelgaas@google.com,
+	gregkh@linuxfoundation.org,
+	linux-pci@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	mathias.nyman@linux.intel.com,
+	niklas.neronin@linux.intel.com,
+	rishabh.jain1198@gmail.com,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne since "usb: pci-quirks: always assert xHCI OS ownership"
+Date: Fri, 18 Dec 2026 11:56:29 -0800
+Message-ID: <20261218195629.18104-1-jearil@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218193937.0d289b7b.michal.pecio@gmail.com>
+References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org> <20261218014519.33726-1-jearil@gmail.com> <20261218153922.7c9ce73c.michal.pecio@gmail.com> <20261218193937.0d289b7b.michal.pecio@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,105 +108,133 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210082249.828845-1-shengchao.guo@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 04:22:49PM +0800, Shawn Guo wrote:
-> On Nord, the PARF_INT_ALL_3 interrupt group is unmasked out of reset
-> (PARF_INT_ALL_3_MASK reads 0x43fff), and its events are routed to the
-> same 'global' IRQ as PARF_INT_ALL. The driver neither handles nor clears
-> any of them, and the global IRQ handler only looks at
-> PARF_INT_ALL_STATUS.
-> 
-> Some endpoints send a Device Readiness Status (DRS) message after link
-> up, e.g. the SK hynix HFS001TFM9X186N NVMe drive (1c5c:1069). This
-> latches DRS_MSG_RECEIVED (bit 12) in PARF_INT_ALL_3_STATUS and keeps
-> the level triggered global IRQ asserted. The threaded handler then runs
-> in a tight loop with PARF_INT_ALL_STATUS reading 0, starving other work
-> and stalling the boot (RCU/SRCU stall warnings).
-> 
-> Mask all PARF_INT_ALL_3 events and clear any latched status on Nord in
-> qcom_pcie_host_init(), after ops->post_init() and before PERST# is
-> deasserted, so the mask is in place before the endpoint can send DRS.
-> PARF_INT_ALL_3_MASK is reset along with the controller core, so doing
-> it in qcom_pcie_host_init() covers every path that resets the core:
-> probe (before the global IRQ is requested), qcom_pcie_reset_root_port(),
-> and system resume through dw_pcie_resume_noirq().
-> 
-> Fixes: f75d2d64fff1 ("PCI: qcom: Add Nord PCIe controller support")
+On Fri, 18 Dec 2026 19:39:37 +0100, Michal Pecio wrote:
+> [    1.323657] pci 0000:02:00.0: USBLEGSUP 00000801
+> [    1.323659] pci 0000:02:00.0: USBLEGCTLSTS c0000000
+[...]
+> I have utterly no idea why 800 chipsets don't display this symptom,
+> until OS-owned is set and then they do.
 
-Since f75d2d64fff1 is still queued and hasn't been merged upstream
-yet, would you object to squashing this fix into that commit, so
-there's no bisection hole, nobody will trip over this tight loop, and
-it's one less thing to backport?
+My 800 chipset controllers read exactly the same values as your
+ASMedia chips. I tested your set-on-suspend/clear-on-resume patch,
+and it looks like the bit does not have to stay set. Having it set
+across one S3 cycle is enough, and clearing it on resume does not
+undo the damage. Details below.
 
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Mask and clear PARF_INT_ALL_3 in qcom_pcie_host_init() rather than in
->   probe and qcom_pcie_reset_root_port(), so that system resume is covered
->   too (PARF_INT_ALL_3_MASK reads back 0x43fff after s2idle on Nord RRD)
-> - Drop the qcom_pcie_enable_global_irq_events() helper and keep both
->   PARF_INT_ALL_MASK writes where they were, so the global IRQ events are
->   not unmasked before the handler is registered (Mani)
-> - Drop the code comment and reword the @mask_int_all_3 kernel-doc (Mani)
-> - Add Fixes tag (Mani)
-> - Link to v1: https://lore.kernel.org/all/20261114084700.907031-1-shengchao.guo@oss.qualcomm.com/
-> 
->  drivers/pci/controller/dwc/pcie-qcom.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
-> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-> index a890acd3ddb1..37a279c9f12d 100644
-> --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-> @@ -73,6 +73,8 @@
->  #define PARF_DEVICE_TYPE			0x1000
->  #define PARF_BDF_TO_SID_TABLE_N			0x2000
->  #define PARF_BDF_TO_SID_CFG			0x2c00
-> +#define PARF_INT_ALL_3_MASK			0x2d8c
-> +#define PARF_INT_ALL_3_CLEAR			0x2d90
->  
->  /*
->   * Outbound blocker range registers. The blocked range has a write pair
-> @@ -294,6 +296,8 @@ struct qcom_pcie_ops {
->    * @override_no_snoop: Override NO_SNOOP attribute in TLP to enable cache
->    * snooping
->    * @firmware_managed: Set if the Root Complex is firmware managed
-> +  * @mask_int_all_3: Mask PARF_INT_ALL_3 events, which are unmasked by default
-> +  * and are not handled by the driver
->    */
->  struct qcom_pcie_cfg {
->  	const struct qcom_pcie_ops *ops;
-> @@ -301,6 +305,7 @@ struct qcom_pcie_cfg {
->  	bool firmware_managed;
->  	bool no_l0s;
->  	bool disable_cgc;
-> +	bool mask_int_all_3;
->  };
->  
->  struct qcom_pcie_perst {
-> @@ -1522,6 +1527,11 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
->  			goto err_pwrctrl_power_off;
->  	}
->  
-> +	if (pcie->cfg->mask_int_all_3) {
-> +		writel_relaxed(0, pcie->parf + PARF_INT_ALL_3_MASK);
-> +		writel_relaxed(~0U, pcie->parf + PARF_INT_ALL_3_CLEAR);
-> +	}
-> +
->  	qcom_pcie_clear_aspm_l0s(pcie->pci);
->  	dw_pcie_remove_capability(pcie->pci, PCI_CAP_ID_MSIX);
->  	dw_pcie_remove_ext_capability(pcie->pci, PCI_EXT_CAP_ID_DPC);
-> @@ -1741,6 +1751,7 @@ static const struct qcom_pcie_cfg cfg_nord = {
->  	.override_no_snoop = true,
->  	.no_l0s = true,
->  	.disable_cgc = true,
-> +	.mask_int_all_3 = true,
->  };
->  
->  static const struct qcom_pcie_cfg cfg_sc8280xp = {
-> -- 
-> 2.43.0
-> 
+Setup: 7.3.9 (Fedora config) + revert of 2d181665cb + your patch from
+<20261217181101.62faeb4e.michal.pecio@gmail.com>, which applied with
+small offsets. I also added two dev_info() lines in
+quirk_usb_handoff_xhci(): one right after the first USBLEGSUP read,
+and one after the SMI-disable write.
+
+Handoff at boot, same on every boot:
+
+  pci 0000:0e:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
+  pci 0000:0e:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
+  pci 0000:10:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
+  pci 0000:10:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
+  pci 0000:78:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
+  pci 0000:78:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
+  pci 0000:7a:00.3: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
+  pci 0000:7a:00.3: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
+  pci 0000:7a:00.4: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
+  pci 0000:7a:00.4: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
+  pci 0000:7b:00.0: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
+  pci 0000:7b:00.0: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
+
+0e/10 are the 800 chipset [1022:43fd], 78 is an ASM4242, and
+7a.3/7a.4/7b are the CPU's xHCIs. HC BIOS Owned and HC OS Owned are
+both clear, and none of the SMI enable bits are set, so the BIOS has
+not enabled any SMIs here either.
+
+With your patch, both cameras stream normally after a fresh boot,
+with no "not part of TD" errors.
+
+S3 cycles, each from a cold power-off, with the same ffmpeg command
+as before (5 s of 1080p30 MJPEG, two captures per camera after
+resume). "OK" means both captures delivered frames for the full 5 s
+with no xHCI errors.
+
+                              Kiyo Pro (0e)       BRIO (10)
+  your patch, run 1           OK                  0 frames, flood
+  your patch, run 2           0 frames, flood     0 frames, flood
+  revert only, no bit writes  OK                  OK
+
+Before run 2 and the revert-only run, both cameras streamed normally
+on the same boot. Before run 1 I didn't capture on that boot, only on
+the previous boot of the same kernel. In the revert-only run, 0e:00.0
+had died once (see below) and been PCI removed/rescanned, and the Kiyo
+Pro replugged, before the pre-suspend captures.
+
+"Flood" means the original symptom: "Event dma ... for ep 2 status
+13 not part of TD" (299 lines on 10:00.0 in run 1; 434 on 0e:00.0 and
+306 on 10:00.0 in run 2), and ffmpeg blocked until it was killed.
+
+Your patch's prints show the bit set during suspend and clear again
+after resume, so the bit was clear while the cameras were failing
+(run 2):
+
+  xhci_hcd 0000:0e:00.0: suspend USBLEGSUP 00000801
+  xhci_hcd 0000:0e:00.0: suspend USBLEGSUP 01000801
+  xhci_hcd 0000:10:00.0: suspend USBLEGSUP 00000801
+  xhci_hcd 0000:10:00.0: suspend USBLEGSUP 01000801
+  ACPI: PM: Preparing to enter system sleep state S3
+  ACPI: PM: Waking up from system sleep state S3
+  xhci_hcd 0000:10:00.0: resume USBLEGSUP 01000801
+  xhci_hcd 0000:10:00.0: resume USBLEGSUP 00000801
+  xhci_hcd 0000:0e:00.0: resume USBLEGSUP 01000801
+  xhci_hcd 0000:0e:00.0: resume USBLEGSUP 00000801
+
+So on these controllers, setting OS Owned seems to latch something
+that clearing the bit does not undo. I haven't tested whether a PCI
+remove/rescan of the controller clears it again. I can try that if it
+would help.
+
+A side note on the patch: xhci_suspend() also runs for runtime
+suspend. The CPU xHCIs here have power/control=auto, so they set and
+clear the bit every time they idle, including during boot. The
+chipset controllers have power/control=on, so only system suspend
+reaches them.
+
+Your other questions:
+
+> Are these controllers functioning normally except for USB 3.0
+> cameras?
+
+Yes. Keyboards, hubs, USB audio, storage, Bluetooth and a printer on
+both controllers show no xHCI errors on the bad kernels. The flood is
+only ever on the cameras' isochronous endpoint (ep 2).
+
+> Did you see logs about quirk_usb_early_handoff taking long time?
+
+No, not on any boot.
+
+> ASMedia controllers are flakey like that, probably unrelated. But if
+> you still have a log of that glitch, please post it.
+
+It happened again today, on the revert-only kernel after a cold
+power-off. It was the first Kiyo Pro capture after boot again, and
+again about 55 s between the probe timeout and the controller dying:
+
+  [  155.254023] uvcvideo 2-5:1.1: Failed to set UVC probe control : -110 (exp. 26).
+  [  209.880709] xhci_hcd 0000:0e:00.0: Abort failed to stop command ring: -110
+  [  209.881277] xhci_hcd 0000:0e:00.0: xHCI host controller not responding, assume dead
+  [  209.881581] xhci_hcd 0000:0e:00.0: HC died; cleaning up
+  [  209.881745] xhci_hcd 0000:0e:00.0: Timeout while waiting for setup device command
+
+The first time (yesterday) it was 167.5 s -> 199.7 s, with the same
+messages. Both times the controller came back after a PCI
+remove/rescan, but the Kiyo Pro had to be replugged. It has happened
+twice in two cold boots on the revert-only kernel. It did not happen
+in two cold boots with your patch, where the first Kiyo capture was
+either slow (9 frames in 14 s) or fine. That may just be chance. I
+have full logs of both if you want them.
+
+I used an AI assistant (Claude) to help analyse the logs and draft
+this mail. I ran every test above on my own machine, and the numbers
+and log lines come from those runs.
+
+Thanks,
+~Colin
