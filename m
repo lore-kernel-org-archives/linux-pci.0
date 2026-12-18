@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578944;
-	b=ZhXSf+TJZP0Gw1HUkENvhLYF1KN+KYGyfjsR+AjMu+zJSkYlE0/jaGc1trD1gT/PpEZl
-	 2N2gDBeEEOtUTc5b/RDaqMazq1qa6+3dolteonPkB3eD22gcHdnUM6vVjKmLoNbIAW40d
-	 d6fMmcKcQwcIZwCKwKJhABBLtoRiN/PExRSoe574whqWnDnMk7zkfsuNMUiJ3djOVbVkQ
-	 dG+371+ygiRgMXq+xXRrvY9oP0Si5EDI63mYrJMw5IO0ciae8IWhk3hfyvv9D+zYP4oTO
-	 L6/a2Jd9ulGOjdcekhMUecHmsVV7/Sz9SRm5h4/kcA4Kb/4uD+XJrnAKIgqDKqEMfew==
+	t=1797578948;
+	b=4m/CfktrruqidgIEYUH+4nHFMOilWdeqUOHwnAI1s3fXIWpjp6JhlJ6VcePQ3Xo/aZlH
+	 ZtHCtpbqOKE1+tDFZl90Q6SDq5yfbLh6hHoPhb5Nab6XfP53x0JejFC1s1ScwSXyRe3SC
+	 XWXOTtQtYbu0zCvbzmc5zWWb7BhVfedW5MoAoa/05e9GANW0pKh6c3nOBiMuKBWXN8+QT
+	 6jpCihGpIebkd9DSOBN9QLPvtzA6zEze2FZPo4LL5G8Iwb8suc0GP7IObtr5rjzvjWmNw
+	 cXMivj3/OrxWrnEEjKMz+UmEihPD1GznUsZJUzd6LP23GzB2u0jPW2IV/dXBFfUfYMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578948;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=qQuIoEy9ScGj1Oh2ISRLOkML76an+F/kLjMykYgrKDQ=;
-	b=prlx3RzcRMNDPOCHzTxoJEj8b7GD4P1T5CqPlzqsL/wYr0SLAqHr5j+PAE1GINfO5IDo
-	 EHXr8MOxc+QQLmGjeSILuAyzQppwUlggNwsuiFAWboxSRAzGCpy2wSqK9jWkWUdGe52Vr
-	 jxYFsUq1tFYSHFoplYNKuBYEllCDaqdOS8yqW7P5pgS5qlfK7NpxWDHegHLbO8w5NN1Ob
-	 zK0XFMrbTiiP8pxVbzng5BwsJ8XuGG8UtE5dZPp9JRUpAroE0x682DXgyK4uasfwqxEJG
-	 TbCC14Hgchg5GNajZloBZ/TdMxzq4nNP8n7IQBTMAPTN1fgBxDyQv09KS0apy2CnSKw==
+	bh=XHnGd2/bADi7aLQmgztFlJBjlQV4RVgVaGUguWJZW+8=;
+	b=caMyYQCCJmqL9o6t3YZPEJhC5INn37V+j3cS2FmR8kgrkRGPuU5qTAP1L/l9A/Z4o9cI
+	 9wxb3kCD1vXKWl5MxAu8WsXOODqyqmAmAKRRSfy8A/cDJbvFDHZURJ678zfjez90gTOqV
+	 0bsfHpJN4zVNfsCZNdtocGE95s9pdd7iKWfi9b2v3ff6oVpsEMW3V59i2w8OZPOnh3G1c
+	 z8PoLCYEKoG9rckridMAcJlY6WRfz1a/zigsKRklY4Wx2EQKHS+K+/pPZYIEM+R7Wqz9O
+	 POpo/BlmRTnFiJaex5iQawbRxWHtZ8r0PlCR57BOcpcp8VqY2jinWd9Vpv41BQtTUfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PU3IyJZf;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jaNWdg5Z;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B752606A697
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 07:29:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B752606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55EA606A337
+	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 07:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E55EA606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PU3IyJZf
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8b930598cf0so2249690b3a.1
-        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 23:29:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jaNWdg5Z
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce1a8a7930cso1128413a12.2
+        for <linux-pci@vger.kernel.org>; Thu, 17 Dec 2026 23:29:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797578944; x=1798183744; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797578947; x=1798183747; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qQuIoEy9ScGj1Oh2ISRLOkML76an+F/kLjMykYgrKDQ=;
-        b=PU3IyJZfiHwypcCA+PkybQ0y0A3cZNIsDiZBV0bAzRdm/rZri8tKZMw3C/EtEox+3k
-         D1MqBoQiAlI2lxQWXyHpk7OqoLbKcaeu2T5gpNLdSfgLOwjiQa5lPrLkxl5Hhg5NSzDL
-         9Rqd0MvOw3Ldfeq+22nfe8YJbgJac6ZNT7y7jJftsqcIlMrXBGTATZu0CUWplm7KsRrY
-         vC2tP7JyU5nUpSok98A53zbbgxz418Vn7lt5cOqyx7Q4FuwKvrOKwTepfDG1ycX2fv+t
-         fjvWHvW6Wn8rVM9EVXZi+WIIF8t8q4uG3MRCC3WvREESlfPzGAYA9S08ySHDweBQowAv
-         Q+tQ==
+        bh=XHnGd2/bADi7aLQmgztFlJBjlQV4RVgVaGUguWJZW+8=;
+        b=jaNWdg5ZRQkejcdBxJdxYOiO8whi2fkYEjvvyjX3jR5y5LjR2oatsGhG0KIy0F53wK
+         SAiI6jOEq+PhklSvMY1iNaL/qwVTl0Ipk7j3AUgw5S7HKcT0MT15W3VWl3Rrp9+8N4gS
+         bUBsi43NE6Au7MiAeZX9Yz5wiPHhTNzJx8EtLU10EhMTK1f5cDjFlocXD9qwcjUJLvs2
+         5lcxrYfMA+6mmFDuvd1SHTVrUaE4/SLSfEAX8TXmPTLAjGxqBB5z45TfymkwWT1v3j4Y
+         5TgxDL6a4lftB5hmd7JQZqh6Ntd88xI9diuxrYIhZOnswnrG1gQazZmMqMQM3Sz5VgRV
+         CloQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578944; x=1798183744;
+        d=1e100.net; s=20260707; t=1797578947; x=1798183747;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qQuIoEy9ScGj1Oh2ISRLOkML76an+F/kLjMykYgrKDQ=;
-        b=HaQ781kXHLmdmiFWGsIR99kYgRd85NUhNyRp6fWrOfU6JvCUdPCmqe/xOEV99Y3Y87
-         YBHiE3+nNzm9oMKJuUlOgY4MblRFgQYod0TRqXTAXu59r+5gEuhVAspEAH8AZxTIcMvI
-         RIJtsbgkqZqnHx+XckB/usrO20c+XQS4wTUjkv3QChLcPBre1MHlXIaukCpBUodHYzUT
-         RR5Lx5tLE1jmudqlRlJfuVVWWrvB7Y527TQDBh/Zk1CgbBkB8zP6yQG4IYIdVYAFAtM4
-         Bo39JvK4rEQIuL2wEN9kOkbB4bHM+1JpjBwRQTCeFWdrJybqziN8Y++Uy5Xs9/0evPmz
-         DPtQ==
-X-Forwarded-Encrypted: i=1; AL+hErEsmxuY5Uc2PdjXi6tI03+gSt1ZXmvgmBQFobY+9KS7ZwRkv9wngzmk6H6eJXEncJtHlnWxtTqIKO0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3IdCcEDjCvoF3LOe3OI3EfvTATjcvbHtdGmCcd9gCu5Jyi/bE
-	NOYll7tMnvoqD6cZktQFjdLTYOVsEmBNlV7PNwovUu4nyaPw/LDHyF3wF3UwM/h6A8Rjo/AQ7CX
-	PR5FrVOp9bt8Y1rKnr7TobA==
-X-Received: from pfbfn5.prod.google.com ([2002:a05:6a00:2fc5:b0:8e0:9043:9702])
+        bh=XHnGd2/bADi7aLQmgztFlJBjlQV4RVgVaGUguWJZW+8=;
+        b=bLbV3R3vuFBc2XtzpRbDJ0vQFMVxRZ1IpK57nQ2HBu9DEilKTr4j2NKFOzJfFTNQeK
+         sw+eEgG7HMk9jSw2kWCkRIJwLb0r5kpmSm7/nsyQK3uq4bEhIy0TZp2UUj/Da1B6G8Rr
+         rNKkotpK0tSm750dUGmNfIeRKORBQHPrbuWaWbln3mxBqNOWvqiXfvhsx0AN49o2U7Gd
+         +gBc7iNguHunp0aNu9J6eDHZM4CqGtNZKjt1jvN3VLLyPNo4zIEje6661Y5jL9ZoUTa4
+         lS4R5IoqdJ2qi1WKP9Pl6t4uro+KaRawHEIb+NUggNSNnVrXY1xVxXMktox0ethuxdbp
+         kkHA==
+X-Forwarded-Encrypted: i=1; AL+hErE2ataaDMg0/U9EueK1yYQbKTbM87QpY15pzvjwh2b3ttFDUFCFLpaXDfG9umCLmcIVLAJlrExtpR8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdOqPFzQL9SGivhQBPy7dbrBWdlRf7joaNeLcMCQ1VMLWIDN4x
+	QMT0+9eAvSRuNhgSPVo79r7E+JXSpAtxapDZc13rtQqjTtW0lHiChTH2AI69AmcrMmhEat9l3yo
+	haR4uqAH/g9n0Jz7lP5h6ow==
+X-Received: from pfbgq2.prod.google.com ([2002:a05:6a00:3bc2:b0:8b6:944b:1ec8])
  (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:a257:b0:8e0:5374:19a7 with SMTP id d2e1a72fcca58-8f210f22944mr3693379b3a.13.1797578943449;
- Thu, 17 Dec 2026 23:29:03 -0800 (PST)
-Date: Fri, 18 Dec 2026 07:28:32 +0000
+ 2002:a05:6a00:c4ce:b0:8f2:2b71:6da2 with SMTP id d2e1a72fcca58-8f22b719054mr952066b3a.10.1797578947117;
+ Thu, 17 Dec 2026 23:29:07 -0800 (PST)
+Date: Fri, 18 Dec 2026 07:28:33 +0000
 In-Reply-To: <20261218072840.122022-1-cchihchien@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -81,436 +81,320 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261218072840.122022-1-cchihchien@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218072840.122022-6-cchihchien@google.com>
-Subject: [PATCH 5/9] PCI/P2PDMA: Check PCIe Tag compatibility
+Message-ID: <20261218072840.122022-7-cchihchien@google.com>
+Subject: [PATCH 6/9] PCI: Enable 10-Bit Tag support for PCIe Endpoints
 From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
 	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
 	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
 	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
-	"Chih-Chien(CC) Chien" <cchihchien@google.com>
+	"Chih-Chien(CC) Chien" <cchihchien@google.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Refuse P2PDMA mappings when the client (Requester) is configured for a
-larger PCIe Tag width than the provider (Completer) supports, or than the
-Root Complex preserves on PCI_P2PDMA_MAP_THRU_HOST_BRIDGE paths:
+Add kernel-managed PCIe 10-Bit Tag configuration for PCIe Endpoints via
+the "pci=pcie_tag_bits=N" boot parameter (8 or 10; default 8 without
+override):
 
-- Compare cached pcie_req_tag_enabled(client) against
-  pcie_cmpl_tag_cap(provider) in calc_map_type_and_dist() across all TLP
-  classes (no runtime PCI config reads, safe regardless of peer power
-  state), failing closed with dev_warn_ratelimited() when Tag
-  configuration is unknown.
-- Augment struct pci_p2pdma_allowlist_entry with max_tag_bits (0 defaults
-  to 8-bit) so cross-RP / ACS-redirected PCI_P2PDMA_MAP_THRU_HOST_BRIDGE
-  mappings with >8-bit Tags require host bridge(s) explicitly validated to
-  preserve the Tag width through the RC fabric. Keep existing unannotated
-  host bridge entries fail-closed at 8-bit until verified; same-switch
-  PCI_P2PDMA_MAP_BUS_ADDR classes remain unaffected when the completer
-  supports the client's Tag width.
-- Apply the same host-bridge Tag width guard when whole-device ATS
-  withholds PCI_P2PDMA_MAP_BUS_ADDR and routes through the host bridge
-  instead. Cache the whole-device ATS host-bridge fallback result in
-  p2pdma->map_types alongside the TLP classes so per-I/O lookups in
-  pci_p2pdma_map_type_tlp() avoid config space reads and allowlist scans,
-  and report the exact failure reason (unallowlisted host bridge, Tag
-  width mismatch, or unknown Tag configuration) from
-  pci_p2pdma_distance_many().
+- Without "pci=pcie_tag_bits=", the kernel leaves firmware 10-Bit Tag
+  settings untouched while continuing to enable 8-bit Extended Tags where
+  supported. Leaving 10-Bit Tags opt-in by default avoids exposing
+  firmware or hardware compatibility issues on existing platforms.
+- With "pci=pcie_tag_bits=10", enable 10-Bit Tag Requester on capable
+  Endpoints below a 10-Bit Tag Completer Root Port.
+- With "pci=pcie_tag_bits=8", clear 10-Bit Tag Requester Enable on all
+  non-VF PCIe devices so peer-to-peer DMA can operate with 8-bit Tags.
+  Below host bridges quirked as no_ext_tags, clear both 10-Bit and
+  Extended Tag enables.
+- Rename pci_configure_extended_tags() to pci_configure_tags(), add
+  pcie_req_tag_cap() and pcie_req_tag_enable(), re-read hardware state
+  via pcie_read_req_tag_bits() after writing to refresh the cached tag
+  width, and log one uniform "%d-bit tags" line per >5-bit-capable device
+  (including VFs).
 
 Based-on-patch-by: Dongdong Liu <liudongdong3@huawei.com>
-Based-on: https://lore.kernel.org/linux-pci/20211030135348.61364-7-liudongdong3@huawei.com/
+Based-on: https://lore.kernel.org/linux-pci/20211030135348.61364-8-liudongdong3@huawei.com/
 Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
 ---
- drivers/pci/p2pdma.c | 250 +++++++++++++++++++++++++++++++++++++------
- 1 file changed, 216 insertions(+), 34 deletions(-)
+ .../admin-guide/kernel-parameters.txt         |   9 ++
+ drivers/pci/pci.c                             |  14 ++
+ drivers/pci/pci.h                             |  10 +-
+ drivers/pci/probe.c                           | 133 +++++++++++++-----
+ drivers/pci/quirks.c                          |   2 +-
+ 5 files changed, 133 insertions(+), 35 deletions(-)
 
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index 00b9644626da..38927aa68017 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -1061,6 +1061,7 @@ static const struct pci_p2pdma_allowlist_entry {
- 	enum {
- 		REQ_SAME_HOST_BRIDGE	= 1 << 0,
- 	} flags;
-+	u8 max_tag_bits;	/* 0 defaults to 8-bit */
- } pci_p2pdma_allowlist[] = {
- 	/* Intel Xeon E5/Core i7 */
- 	{PCI_VENDOR_ID_INTEL,	0x3c00, REQ_SAME_HOST_BRIDGE},
-@@ -1143,15 +1144,16 @@ static struct pci_dev *pci_host_bridge_dev(struct pci_host_bridge *host)
- 	return NULL;
- }
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index f7e116703ffc..7b8b01510ef5 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -5183,6 +5183,15 @@ Kernel parameters
+ 				any pair of devices, possibly at the cost of
+ 				reduced performance.  This also guarantees
+ 				that hot-added devices will work.
++		pcie_tag_bits=N	Tag size the kernel sets on PCIe
++				Requesters (8 or 10; default 8).  Explicitly
++				setting 8 clears 10-Bit Tag Requester Enable
++				on all devices, so peer-to-peer DMA works
++				between any pair of devices.  10 sets it on
++				Endpoints that support it, below a Root Port
++				that supports 10-Bit Tag Completer.  Without
++				this option, the kernel does not enable 10-Bit
++				Tags and leaves firmware settings as they are.
+ 		cbiosize=nn[KMG]	The fixed amount of bus space which is
+ 				reserved for the CardBus bridge's IO window.
+ 				The default value is 256 bytes.
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 14bd26a2827a..b70b90f75ef8 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -124,6 +124,9 @@ unsigned long pci_hotplug_bus_size = DEFAULT_HOTPLUG_BUS_SIZE;
+ /* PCIe MPS/MRRS strategy; can be overridden by kernel command-line param */
+ enum pcie_bus_config_types pcie_bus_config = PCIE_BUS_DEFAULT;
  
--static bool __host_bridge_allowlist(struct pci_host_bridge *host,
--				    bool same_host_bridge, bool warn)
-+static const struct pci_p2pdma_allowlist_entry *
-+__host_bridge_allowlist_entry(struct pci_host_bridge *host,
-+			      bool same_host_bridge, bool warn)
- {
- 	struct pci_dev *root = pci_host_bridge_dev(host);
- 	const struct pci_p2pdma_allowlist_entry *entry;
- 	unsigned short vendor, device;
- 
- 	if (!root)
--		return false;
-+		return NULL;
- 
- 	vendor = root->vendor;
- 	device = root->device;
-@@ -1164,16 +1166,16 @@ static bool __host_bridge_allowlist(struct pci_host_bridge *host,
- 			continue;
- 
- 		if (entry->flags & REQ_SAME_HOST_BRIDGE && !same_host_bridge)
--			return false;
-+			return NULL;
- 
--		return true;
-+		return entry;
- 	}
- 
- 	if (warn)
- 		pci_warn(root, "Host bridge not in P2PDMA allowlist: %04x:%04x\n",
- 			 vendor, device);
- 
--	return false;
-+	return NULL;
- }
- 
++int pcie_tag_bits = 8;
++bool pcie_tag_bits_override;
++
  /*
-@@ -1187,15 +1189,86 @@ static bool host_bridge_allowlist(struct pci_dev *a, struct pci_dev *b,
- 	struct pci_host_bridge *host_b = pci_find_host_bridge(b->bus);
+  * The default CLS is used if arch didn't set CLS explicitly and not
+  * all pci devices agree on the same value.  Arch can override either
+@@ -6990,6 +6993,17 @@ static int __init pci_setup(char *str)
+ 				disable_acs_redir_param = str + 18;
+ 			} else if (!strncmp(str, "config_acs=", 11)) {
+ 				config_acs_param = str + 11;
++			} else if (!strncmp(str, "pcie_tag_bits=", 14)) {
++				int bits;
++
++				if (!kstrtoint(str + 14, 0, &bits) &&
++				    (bits == 8 || bits == 10)) {
++					pcie_tag_bits = bits;
++					pcie_tag_bits_override = true;
++				} else {
++					pr_err("PCI: Unsupported pcie_tag_bits value `%s'\n",
++					       str + 14);
++				}
+ 			} else {
+ 				pr_err("PCI: Unknown option `%s'\n", str);
+ 			}
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 5e31549577bf..a4221f0981e0 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -271,6 +271,14 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
+ struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
+ 						   u16 cap);
  
- 	if (host_a == host_b)
--		return __host_bridge_allowlist(host_a, true, warn);
-+		return !!__host_bridge_allowlist_entry(host_a, true, warn);
++/*
++ * Tag size for PCIe Requesters from "pci=pcie_tag_bits=": 8 or 10.
++ * Defaults to 8; when pcie_tag_bits_override is false, the kernel leaves
++ * 10-Bit Tag Requester Enable as platform firmware set it.
++ */
++extern int pcie_tag_bits;
++extern bool pcie_tag_bits_override;
++
+ #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
+ #define PCI_PM_D3HOT_WAIT       10	/* msec */
+ #define PCI_PM_D3COLD_WAIT      100	/* msec */
+@@ -537,7 +545,7 @@ int pci_do_resource_release_and_resize(struct pci_dev *dev, int resno, int size,
+ unsigned int pci_rescan_bus_bridge_resize(struct pci_dev *bridge);
+ int __must_check pci_reassign_resource(struct pci_dev *dev, int i, resource_size_t add_size, resource_size_t align);
  
--	if (__host_bridge_allowlist(host_a, false, warn) &&
--	    __host_bridge_allowlist(host_b, false, warn))
-+	if (__host_bridge_allowlist_entry(host_a, false, warn) &&
-+	    __host_bridge_allowlist_entry(host_b, false, warn))
- 		return true;
- 
- 	return false;
+-int pci_configure_extended_tags(struct pci_dev *dev, void *ign);
++int pci_configure_tags(struct pci_dev *dev, void *ign);
+ int pcie_cmpl_tag_cap(struct pci_dev *dev);
+ int pcie_req_tag_enabled(struct pci_dev *dev);
+ bool pci_bus_read_dev_vendor_id(struct pci_bus *bus, int devfn, u32 *pl,
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 4b09de442289..251cef1bf74a 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -2464,63 +2464,131 @@ int pcie_req_tag_enabled(struct pci_dev *dev)
+ 	return bits ? bits : 5;
  }
  
-+static int host_bridge_p2p_tag_cap(struct pci_dev *a, struct pci_dev *b)
-+{
-+	struct pci_host_bridge *host_a = pci_find_host_bridge(a->bus);
-+	struct pci_host_bridge *host_b = pci_find_host_bridge(b->bus);
-+	const struct pci_p2pdma_allowlist_entry *entry_a, *entry_b;
-+	int cap_a, cap_b;
-+
-+	if (host_a == host_b) {
-+		entry_a = __host_bridge_allowlist_entry(host_a, true, false);
-+		return (entry_a && entry_a->max_tag_bits) ?
-+			entry_a->max_tag_bits : 8;
+-static void pci_cache_tag_bits(struct pci_dev *dev)
++static int pcie_req_tag_cap(struct pci_dev *dev)
+ {
++	if (dev->is_virtfn) {
++		dev = pci_physfn(dev);
++#ifdef CONFIG_PCI_IOV
++		if (dev->is_physfn &&
++		    (dev->sriov->cap & PCI_SRIOV_CAP_VF_10BIT_TAG_REQ))
++			return 10;
++#endif
++	} else if (dev->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ) {
++		return 10;
 +	}
 +
-+	entry_a = __host_bridge_allowlist_entry(host_a, false, false);
-+	entry_b = __host_bridge_allowlist_entry(host_b, false, false);
-+	cap_a = (entry_a && entry_a->max_tag_bits) ? entry_a->max_tag_bits : 8;
-+	cap_b = (entry_b && entry_b->max_tag_bits) ? entry_b->max_tag_bits : 8;
++	if (dev->devcap & PCI_EXP_DEVCAP_EXT_TAG)
++		return 8;
 +
-+	return min(cap_a, cap_b);
++	return 5;
 +}
 +
-+static void pcie_p2pdma_filter_tags(struct pci_dev *req_dev,
-+				    struct pci_dev *cmpl_dev,
-+				    enum pci_p2pdma_map_type *map_type,
-+				    unsigned int tlp_flags, int req,
-+				    bool verbose)
++static int pcie_req_tag_enable(struct pci_dev *dev, int bits)
 +{
-+	int cmpl, rc_cap;
-+	unsigned int flags;
-+	bool has_host = false;
++	if (!pci_is_pcie(dev) || dev->is_virtfn)
++		return -EINVAL;
 +
-+	cmpl = pcie_cmpl_tag_cap(cmpl_dev);
-+	if (cmpl < req) {
-+		if (verbose &&
-+		    map_type[tlp_flags] != PCI_P2PDMA_MAP_NOT_SUPPORTED)
-+			pci_warn(req_dev, "%d-bit Tags enabled for requests but %s supports only %d-bit Tags as completer\n",
-+				 req, pci_name(cmpl_dev), cmpl);
-+		for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
-+			map_type[flags] = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+		return;
++	if (bits > pcie_req_tag_cap(dev))
++		return -EINVAL;
++
++	switch (bits) {
++	case 5:
++		if (dev->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ)
++			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL2,
++						   PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
++		pcie_capability_clear_word(dev, PCI_EXP_DEVCTL,
++					   PCI_EXP_DEVCTL_EXT_TAG);
++		return 0;
++	case 8:
++		if (dev->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ)
++			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL2,
++						   PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
++		pcie_capability_set_word(dev, PCI_EXP_DEVCTL,
++					 PCI_EXP_DEVCTL_EXT_TAG);
++		return 0;
++	case 10:
++		pcie_capability_set_word(dev, PCI_EXP_DEVCTL,
++					 PCI_EXP_DEVCTL_EXT_TAG);
++		pcie_capability_set_word(dev, PCI_EXP_DEVCTL2,
++					 PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
++		return 0;
++	default:
++		return -EINVAL;
 +	}
++}
 +
-+	if (req <= 8)
-+		return;
-+
-+	for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++) {
-+		if (map_type[flags] == PCI_P2PDMA_MAP_THRU_HOST_BRIDGE) {
-+			has_host = true;
-+			break;
-+		}
++int pci_configure_tags(struct pci_dev *dev, void *ign)
++{
++	struct pci_host_bridge *host;
+ 	struct pci_dev *pf = pci_physfn(dev);
+-	int req;
++	struct pci_dev *rp;
++	int cur, bits;
+ 
+ 	if (!pci_is_pcie(pf)) {
+ 		WRITE_ONCE(dev->cmpl_tag_bits, 8);
+ 		WRITE_ONCE(dev->req_tag_bits, 5);
+-		return;
++		return 0;
+ 	}
+ 
+ 	WRITE_ONCE(dev->cmpl_tag_bits,
+ 		   (pf->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_COMP) ? 10 : 8);
+-	req = pcie_read_req_tag_bits(dev);
+-	WRITE_ONCE(dev->req_tag_bits, req > 0 ? req : -EIO);
+-}
+-
+-int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
+-{
+-	struct pci_host_bridge *host;
+-	u16 ctl;
+-	int ret;
+ 
+-	/* PCI_EXP_DEVCTL_EXT_TAG is RsvdP in VFs */
+-	if (!pci_is_pcie(dev) || dev->is_virtfn)
++	if (pcie_req_tag_cap(dev) <= 5) {
++		WRITE_ONCE(dev->req_tag_bits, 5);
+ 		return 0;
 +	}
-+	if (!has_host)
-+		return;
-+
+ 
+-	if (!(dev->devcap & PCI_EXP_DEVCAP_EXT_TAG))
++	cur = pcie_read_req_tag_bits(dev);
++	if (cur < 0) {
++		WRITE_ONCE(dev->req_tag_bits, -EIO);
+ 		return 0;
++	}
++	WRITE_ONCE(dev->req_tag_bits, cur);
+ 
+-	ret = pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl);
+-	if (ret)
 +	/*
-+	 * Cross-RP routing inside a Root Complex is not architected by PCIe,
-+	 * so endpoint config space alone does not guarantee that the RC
-+	 * preserves >8-bit Tags on PCI_P2PDMA_MAP_THRU_HOST_BRIDGE paths.
++	 * VF Requester tag usage is completely determined by the PF:
++	 *   PF DevCtl Extended Tag Enable applies to all VFs
++	 *   PF SR-IOV Ctl VF 10-Bit Tag Requester Enable applies to all VFs
 +	 */
-+	rc_cap = host_bridge_p2p_tag_cap(cmpl_dev, req_dev);
-+	if (rc_cap < req) {
-+		if (verbose &&
-+		    map_type[tlp_flags] == PCI_P2PDMA_MAP_THRU_HOST_BRIDGE)
-+			pci_warn(req_dev, "%d-bit Tags enabled for requests but host bridge routing to %s supports only %d-bit Tags\n",
-+				 req, pci_name(cmpl_dev), rc_cap);
-+		for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
-+			if (map_type[flags] == PCI_P2PDMA_MAP_THRU_HOST_BRIDGE)
-+				map_type[flags] = PCI_P2PDMA_MAP_NOT_SUPPORTED;
++	if (dev->is_virtfn) {
++		pci_info(dev, "%d-bit tags\n", cur);
+ 		return 0;
 +	}
-+}
-+
- static unsigned long map_types_idx(struct pci_dev *client)
- {
- 	return (pci_domain_nr(client->bus) << 16) | pci_dev_id(client);
-@@ -1205,8 +1278,15 @@ static unsigned long map_types_idx(struct pci_dev *client)
-  * One cache entry holds the routing of every TLP class, four bits each,
-  * indexed by the &enum pci_p2pdma_tlp_flags combination that selects it. An
-  * absent entry reads back as PCI_P2PDMA_MAP_UNKNOWN in every class.
-+ *
-+ * Four additional bits above the TLP classes cache the host-bridge fallback
-+ * result used when whole-device ATS withholds PCI_P2PDMA_MAP_BUS_ADDR, so
-+ * the per-I/O lookup avoids config reads and allowlist scans.
-  */
-+#define PCI_P2PDMA_MAP_ATS_HOST_SHIFT	(PCI_P2PDMA_TLP_CLASSES * 4)
-+
- static_assert(PCI_P2PDMA_MAP_THRU_HOST_BRIDGE < 16);
-+static_assert(PCI_P2PDMA_MAP_ATS_HOST_SHIFT + 4 <= BITS_PER_LONG - 1);
  
- VISIBLE_IF_KUNIT unsigned long
- pci_p2pdma_map_types_pack(const enum pci_p2pdma_map_type *type)
-@@ -1276,11 +1356,13 @@ EXPORT_SYMBOL_IF_KUNIT(pci_p2pdma_map_types_unpack);
-  * ports per above. If the device is not in the allowlist, return
-  * PCI_P2PDMA_MAP_NOT_SUPPORTED.
-  */
--VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
--calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
--		int *dist, unsigned int tlp_flags, bool verbose)
-+static enum pci_p2pdma_map_type
-+__calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
-+			 int *dist, unsigned int tlp_flags, bool verbose,
-+			 enum pci_p2pdma_map_type *ats_host_out)
- {
- 	enum pci_p2pdma_map_type map_type[PCI_P2PDMA_TLP_CLASSES];
-+	enum pci_p2pdma_map_type ats_host = PCI_P2PDMA_MAP_UNKNOWN;
- 	struct pci_dev *a = provider, *b = client, *bb;
- 	struct pci_dev *a_child = NULL, *b_child = NULL;
- 	struct pci_host_bridge *provider_host, *client_host;
-@@ -1289,9 +1371,11 @@ calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
- 	bool cpu_p2pdma, host_allowlisted = false;
- 	bool cache_store = false;
- 	bool host_fallback = false;
-+	unsigned long packed;
- 	unsigned int flags;
- 	int dist_a = 0;
- 	int dist_b = 0;
-+	int req = 0;
- 	void *old;
+ 	host = pci_find_host_bridge(dev->bus);
+ 	if (!host)
+ 		return 0;
  
- 	if (verbose)
-@@ -1461,15 +1545,60 @@ calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
- 				map_type[flags] = PCI_P2PDMA_MAP_NOT_SUPPORTED;
+-	/*
+-	 * If some device in the hierarchy doesn't handle Extended Tags
+-	 * correctly, make sure they're disabled.
+-	 */
+ 	if (host->no_ext_tags) {
+-		if (ctl & PCI_EXP_DEVCTL_EXT_TAG) {
+-			pci_info(dev, "disabling Extended Tags\n");
+-			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL,
+-						   PCI_EXP_DEVCTL_EXT_TAG);
++		bits = 5;
++	} else if (pcie_tag_bits_override && pcie_tag_bits == 8) {
++		bits = 8;
++	} else {
++		/*
++		 * PCIe r7.0, sec 2.2.6.2 says Receivers/Completers must
++		 * handle 8-bit Tag values correctly regardless of their
++		 * Extended Tag Field Enable bit (sec 7.5.3.4), so it is
++		 * safe to enable 8-bit Tags.  Preserve firmware 10-bit
++		 * settings unless overridden.
++		 */
++		bits = max(cur, 8);
++		if (pcie_tag_bits == 10 &&
++		    pci_pcie_type(dev) == PCI_EXP_TYPE_ENDPOINT &&
++		    pcie_req_tag_cap(dev) >= 10) {
++			rp = pcie_find_root_port(dev);
++			if (rp && pcie_cmpl_tag_cap(rp) >= 10)
++				bits = 10;
+ 		}
+-		pci_cache_tag_bits(dev);
+-		return 0;
  	}
- done:
-+	if (provider != client) {
-+		bool any_supported = false;
-+
-+		for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++) {
-+			if (map_type[flags] != PCI_P2PDMA_MAP_NOT_SUPPORTED) {
-+				any_supported = true;
-+				break;
-+			}
-+		}
-+
-+		if (any_supported) {
-+			req = pcie_req_tag_enabled(client);
-+			if (req < 0) {
-+				if (verbose &&
-+				    map_type[tlp_flags] != PCI_P2PDMA_MAP_NOT_SUPPORTED)
-+					dev_warn_ratelimited(&client->dev,
-+							     "unable to determine Tag configuration (%d)\n",
-+							     req);
-+				for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
-+					map_type[flags] = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+			} else {
-+				pcie_p2pdma_filter_tags(client, provider, map_type,
-+							tlp_flags, req, verbose);
-+			}
-+		}
-+	}
-+
-+	if (map_type[PCI_P2PDMA_TLP_TRANSLATED] == PCI_P2PDMA_MAP_BUS_ADDR ||
-+	    map_type[PCI_P2PDMA_TLP_TRANSLATED | PCI_P2PDMA_TLP_RELAXED_CPL] ==
-+	    PCI_P2PDMA_MAP_BUS_ADDR) {
-+		if (cpu_supports_p2pdma() ||
-+		    host_bridge_allowlist(provider, client, false)) {
-+			if (provider != client && req > 8 &&
-+			    host_bridge_p2p_tag_cap(provider, client) < req)
-+				ats_host = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+			else
-+				ats_host = PCI_P2PDMA_MAP_THRU_HOST_BRIDGE;
-+		} else {
-+			ats_host = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+		}
-+	}
-+
-+	packed = pci_p2pdma_map_types_pack(map_type) |
-+		 ((unsigned long)ats_host << PCI_P2PDMA_MAP_ATS_HOST_SHIFT);
- 	rcu_read_lock();
- 	p2pdma = rcu_dereference(provider->p2pdma);
- 	if (p2pdma) {
- 		old = xa_store(&p2pdma->map_types, map_types_idx(client),
--			       xa_mk_value(pci_p2pdma_map_types_pack(map_type)),
--			       GFP_ATOMIC);
-+			       xa_mk_value(packed), GFP_ATOMIC);
- 		cache_store = !xa_is_err(old);
+ 
+-	if (!(ctl & PCI_EXP_DEVCTL_EXT_TAG)) {
+-		pci_info(dev, "enabling Extended Tags\n");
+-		pcie_capability_set_word(dev, PCI_EXP_DEVCTL,
+-					 PCI_EXP_DEVCTL_EXT_TAG);
++	if (bits != cur) {
++		pcie_req_tag_enable(dev, bits);
++		bits = pcie_read_req_tag_bits(dev);
++		WRITE_ONCE(dev->req_tag_bits, bits > 0 ? bits : -EIO);
  	}
- 	rcu_read_unlock();
-+	if (ats_host_out)
-+		*ats_host_out = ats_host;
- 	if (verbose) {
- 		pci_dbg(client,
- 			"P2PDMA ACS: final provider=%s result=%s(%d) tlp-flags=%#x distance=%d unreadable=%s cache-store=%u index=%#lx\n",
-@@ -1491,6 +1620,14 @@ calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
- 	}
- 	return map_type[tlp_flags];
- }
++	if (bits > 0)
++		pci_info(dev, "%d-bit tags\n", bits);
 +
-+VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
-+calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
-+		       int *dist, unsigned int tlp_flags, bool verbose)
-+{
-+	return __calc_map_type_and_dist(provider, client, dist, tlp_flags,
-+					verbose, NULL);
-+}
- EXPORT_SYMBOL_IF_KUNIT(calc_map_type_and_dist);
- 
- VISIBLE_IF_KUNIT unsigned int
-@@ -1513,10 +1650,10 @@ EXPORT_SYMBOL_IF_KUNIT(pci_p2pdma_client_tlp_flags);
-  * Take the Address Type from @tlp_flags rather than reading the ATS Enable
-  * bit again, so the policy and the class it applies to always agree.
-  */
--VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
--pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
--			   bool per_mapping, unsigned int tlp_flags,
--			   enum pci_p2pdma_map_type type)
-+static enum pci_p2pdma_map_type
-+__pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
-+			     bool per_mapping, unsigned int tlp_flags,
-+			     enum pci_p2pdma_map_type type, bool verbose)
- {
- 	if (per_mapping || !(tlp_flags & PCI_P2PDMA_TLP_TRANSLATED) ||
- 	    type != PCI_P2PDMA_MAP_BUS_ADDR)
-@@ -1526,11 +1663,47 @@ pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
- 		"P2PDMA ACS: provider=%s bus address withheld; ATS is enabled for the whole client\n",
- 		 pci_name(provider));
- 
--	if (cpu_supports_p2pdma() ||
--	    host_bridge_allowlist(provider, client, false))
--		return PCI_P2PDMA_MAP_THRU_HOST_BRIDGE;
-+	if (!cpu_supports_p2pdma() &&
-+	    !host_bridge_allowlist(provider, client, false)) {
-+		if (verbose)
-+			pci_warn(client,
-+				 "cannot be used for peer-to-peer DMA with %s: ATS is enabled for the whole device and the host bridge is not allowlisted\n",
-+				 pci_name(provider));
-+		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+	}
- 
--	return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+	if (provider != client) {
-+		int req = pcie_req_tag_enabled(client);
-+
-+		if (req < 0) {
-+			if (verbose)
-+				dev_warn_ratelimited(&client->dev,
-+						     "unable to determine Tag configuration (%d)\n",
-+						     req);
-+			return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+		}
-+		if (req > 8) {
-+			int rc_cap = host_bridge_p2p_tag_cap(provider, client);
-+
-+			if (req > rc_cap) {
-+				if (verbose)
-+					pci_warn(client, "%d-bit Tags enabled for requests but host bridge routing to %s supports only %d-bit Tags\n",
-+						 req, pci_name(provider), rc_cap);
-+				return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+			}
-+		}
-+	}
-+
-+	return PCI_P2PDMA_MAP_THRU_HOST_BRIDGE;
-+}
-+
-+VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
-+pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
-+			   bool per_mapping, unsigned int tlp_flags,
-+			   enum pci_p2pdma_map_type type)
-+{
-+	return __pci_p2pdma_client_map_type(provider, client, per_mapping,
-+					    tlp_flags, type, false);
- }
- EXPORT_SYMBOL_IF_KUNIT(pci_p2pdma_client_map_type);
- 
-@@ -1595,13 +1768,9 @@ int pci_p2pdma_distance_many(struct pci_dev *provider, struct device **clients,
- 			    pci_p2pdma_client_tlp_flags(pci_client, 0);
- 		type = calc_map_type_and_dist(provider, pci_client, &distance,
- 					      tlp_flags, verbose);
--		map = pci_p2pdma_client_map_type(provider, pci_client,
--						 per_mapping, tlp_flags, type);
--		if (verbose && map != type &&
--		    map == PCI_P2PDMA_MAP_NOT_SUPPORTED)
--			pci_warn(pci_client,
--				 "cannot be used for peer-to-peer DMA with %s: ATS is enabled for the whole device and the host bridge is not allowlisted\n",
--				 pci_name(provider));
-+		map = __pci_p2pdma_client_map_type(provider, pci_client,
-+						   per_mapping, tlp_flags,
-+						   type, verbose);
- 
- 		pci_dev_put(pci_client);
- 
-@@ -1920,7 +2089,7 @@ pci_p2pdma_map_type_tlp(struct p2pdma_provider *provider, struct device *dev,
- {
- 	struct pci_dev *pdev = to_pci_dev(provider->owner);
- 	unsigned long cache_index, cached = 0;
--	enum pci_p2pdma_map_type type;
-+	enum pci_p2pdma_map_type type, ats_host = PCI_P2PDMA_MAP_UNKNOWN;
- 	struct pci_p2pdma *p2pdma;
- 	struct pci_dev *client;
- 	bool provider_state;
-@@ -1961,11 +2130,24 @@ pci_p2pdma_map_type_tlp(struct p2pdma_provider *provider, struct device *dev,
- 		 pci_p2pdma_map_type_name(type), type, provider_state);
- 
- 	if (type == PCI_P2PDMA_MAP_UNKNOWN)
--		type = calc_map_type_and_dist(pdev, client, &dist, tlp_flags,
--					      true);
-+		type = __calc_map_type_and_dist(pdev, client, &dist, tlp_flags,
-+						true, &ats_host);
-+	else
-+		ats_host = (cached >> PCI_P2PDMA_MAP_ATS_HOST_SHIFT) & 0xf;
-+
-+	if (!per_mapping && (tlp_flags & PCI_P2PDMA_TLP_TRANSLATED) &&
-+	    type == PCI_P2PDMA_MAP_BUS_ADDR) {
-+		if (ats_host != PCI_P2PDMA_MAP_UNKNOWN) {
-+			pci_dbg(client,
-+				"P2PDMA ACS: provider=%s bus address withheld; ATS is enabled for the whole client\n",
-+				 pci_name(pdev));
-+			return ats_host;
-+		}
-+		return pci_p2pdma_client_map_type(pdev, client, per_mapping,
-+						  tlp_flags, type);
-+	}
- 
--	return pci_p2pdma_client_map_type(pdev, client, per_mapping, tlp_flags,
--					  type);
-+	return type;
+ 	return 0;
  }
  
- /**
+@@ -2658,8 +2726,7 @@ static void pci_configure_device(struct pci_dev *dev)
+ {
+ 	pci_configure_mps(dev);
+ 	pci_configure_mrrs(dev);
+-	pci_configure_extended_tags(dev, NULL);
+-	pci_cache_tag_bits(dev);
++	pci_configure_tags(dev, NULL);
+ 	pci_configure_relaxed_ordering(dev);
+ 	pci_configure_ltr(dev);
+ 	pci_configure_aspm_l1ss(dev);
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 71e4215c8345..b0f4698fe162 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -5836,7 +5836,7 @@ static void quirk_no_ext_tags(struct pci_dev *pdev)
+ 	bridge->no_ext_tags = 1;
+ 	pci_info(pdev, "disabling Extended Tags (this device can't handle them)\n");
+ 
+-	pci_walk_bus(bridge->bus, pci_configure_extended_tags, NULL);
++	pci_walk_bus(bridge->bus, pci_configure_tags, NULL);
+ }
+ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_3WARE, 0x1004, quirk_no_ext_tags);
+ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_3WARE, 0x1005, quirk_no_ext_tags);
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
