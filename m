@@ -1,56 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602317;
-	b=dnXgb0RnZNUxcg5JnrrgzKso8Dk97VfEbjc+mIUIdYYVNdrGIAy3xsTLyN5EvpItUeRN
-	 Y0kvsUDAunPypHrNIZ9Z0JCHUHtiGoSdkzIgD8Z6hQa7HQy9aEWJP62/N4gURS+LLR7mx
-	 kMdEiQ+DieaI2j2fMH40p6JbYlJTsOZ/Ya+WxpK4ic1Etvm+sQjJypcRVLfAjWvV6ggnf
-	 geCE4ngdcHgWffXOq8GCbFLVeS7Nq23lc9UTomJWOxqDOwppGu/K9mJg0059IoaaN7PyH
-	 yKmDOaO3givlJICmWxO6iVZB0iWX5FnvFFhBzG+pye1l9EbvA3Kx1G29wttQEqciGNg==
+	t=1797602959;
+	b=30F+x23TfS6qaEJ5rS49rVb3bnO3hayqVa6RmlalnGolP0QmOiE66XtXSTeB+HAhf5+q
+	 90ofnf37TkLhROi7b/GkA8XLBqHRujVDiNDanbxREKJb6ZFjLkDHiYcyPWtSagf1seVry
+	 u94bMueFf+tIVlD0wUpvgQDFNBLPeGyxVN2bm/0irxBj53HvfDq77D3NJTkXclJK1UuKN
+	 kH7bIg33CZmRawc71H8hZzKgD1g7ezkTiHuHW0ngiFhVCJ4qEXWVZT9vehEovPFgLLe2j
+	 m3tMfTPFSN0yeppJLxMvYamfNlc4glRfoBNU38dg6p2Iu3hU0/AFBn7Wwnn0gi4LUvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602317;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oKwZ/pQShVb5me6AXnW7DDOtNz8h6awzBXRoiaKA8Us=;
-	b=P5CoWaFav/baSNJ6jRYVD4Cxw0g2XwmTNnHqqkK3/93sDNYnh3AnJQZdkPwi8uL33Bgj
-	 DceZX2zY7T0Zz/B2TIqJrMRjLGvTA7afxvSQMDMYQZpzwWebOannNRjbZrl4EhvLTc2Av
-	 JUdqjmTMQlmeot4EfZ+Vt/s8V9eSUoaTOm3Lce5RDol3rxPyI22LQdvtyzl0RSt+A694m
-	 5uppZk0uX09/SpRwo35dR8T4nbk80QsjPPXvyNsJxoPXL5HopPF2mUXVM/oMGtZJbKrOM
-	 TmObDz+rXPd+g74ODGZS2VKoin/pzLNHUl9ajpobvjpjkhDZgZlWLhC4nPWsfgIW8hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602959;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hrAjccMQgz+6d4uNzXRJRfeTrL1qKusGQPJLQaQ6uW8=;
+	b=gcVHRSGkSEPzZieA4i8zgiemZLcUExzLteuJy4riLcXWDsJ6WwUepOQoW5wxeyB/lxCX
+	 9IZxS0YX2US46SvSBuK0eWo1TQV5JxHSdSqKc2LoyPrIxXKVhF+dtpycDabnsDXX1CSnJ
+	 fnE4aMhF95KUY8h47BxxBP87r2scM2ztk+xOceE7pkiSO39CqIWcWASVSDD9+0hRunsxc
+	 rcnmR76/2uiBPoNJOxFrnaUbDyuYtloopMhnVndBCx480LX14Nkikk0jR1aiTIaaGo62P
+	 hcSKxWDJzk9683M90u1hMJ+LO+K346NrDvDBJVC1nPiX7WioCkyXstbbrR7iu+V6bxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWAXN4vj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=M0AeHNYm;
+	arc=none smtp.remote-ip=44.246.77.92
+Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D781606A32F
-	for <linux-pci@vger.kernel.org>; Fri, 18 Dec 2026 13:58:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C85606A32D;
+	Fri, 18 Dec 2026 14:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C85606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWAXN4vj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 588F91F000DE;
-	Fri, 18 Dec 2026 13:58:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797602317;
-	bh=oKwZ/pQShVb5me6AXnW7DDOtNz8h6awzBXRoiaKA8Us=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DWAXN4vjHsDWmVeqRMxmZxCJ18WbXFYBaZnyNUklW/1vgCV8xWBoStv+/g7iv23O2
-	 UbQqcfwBL1/qcb6CBCmY6hBYh+t640WciIXmS1ZhOfFadjXUtGuwVCA6mfvKwevKk9
-	 j2uJq4jEU1k2TvcDHcXJVr3lAv2h8voKbm6cH3tNb+KODwwjjRAqjqWrCAwMUUtxZm
-	 5vvzoRvFYbxMyvrV5y6jJLRxYoZdbSt7PEZViHGdmh4qyErplblRVBkOSoGRGv1QLY
-	 mE8rjiVT275rwUutS7YS4W4eIfZBVqDhLLhkm9MYVZk4mbae7csrMf/wY22f9FHlww
-	 mWQZ7JMBRoqlQ==
-Message-ID: <sashiko-outbox-277828@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] PCI: pciehp: Handle a populated slot whose power
- control reads off
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fernand Sieber" <sieberf@amazon.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261218134501.3198-1-sieberf@amazon.com>
-References: <20261218134501.3198-1-sieberf@amazon.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=M0AeHNYm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797602958; x=1829138958;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=hrAjccMQgz+6d4uNzXRJRfeTrL1qKusGQPJLQaQ6uW8=;
+  b=M0AeHNYmJOLTP2m7zJvRhUANBbMbMuvL/Cm90U34UCFa7u2Z/TsRBycM
+   AUJUN3hvGKhI9RUxAQLJXRaxu/4QuJPQoZHkugrm4Z7e86FPsc3BK+iwi
+   kDc46JvebIJGpeEw/0VpcPUKMKOUrDwLdMEBx36Ri6NMe8pe0/K77Er3M
+   oGkjdz9OGVR8ovJNonYkRJWenVwojsnMTyNhT2+XLdFe+BvW9MjlYD9rv
+   GVLT0TQObVcBUgYQ95n9aaJqsg5C4tkPrZ/EP5zJy3kYpA/gFPXfdegEx
+   NJHY5hFDwjX9Z5pKHZgWcyF/8zCVqsr8F5URxfFF13DZTVCw8iigDJ7vp
+   g==;
+X-CSE-ConnectionGUID: yYcJ3WqSTR+LMohKKb2qcQ==
+X-CSE-MsgGUID: N2erXtLhRG6XVxOw0DQEcA==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37335175"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:09:16 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:25187]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
+ id 2e16db14-8a8a-4022-a6a7-cc7764a6c99f; Fri, 18 Dec 2026 14:09:16 +0000 (UTC)
+X-Farcaster-Flow-ID: 2e16db14-8a8a-4022-a6a7-cc7764a6c99f
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Fri, 18 Dec 2026 14:09:15 +0000
+Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
+ (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Fri, 18 Dec 2026
+ 14:09:14 +0000
+From: Fernand Sieber <sieberf@amazon.com>
+To: Priyank Rathod <rathodpriyank@google.com>
+CC: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Shuai Xue
+	<xueshuai@linux.alibaba.com>, <linux-pci@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, "Hendrik
+ Borghorst" <hborghor@amazon.de>
+Subject: Re: [PATCH] PCI: pciehp: Power on an occupied slot whose power control reads off
+Date: Fri, 18 Dec 2026 16:09:12 +0200
+Message-ID: <20261218140912.1903-1-sieberf@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217185701.1397594-1-rathodpriyank@google.com>
+References: <20261217185701.1397594-1-rathodpriyank@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,16 +88,21 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 13:58:37 +0000
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Sashiko has finished reviewing this 2-patch series:
+Hi Priyank,
 
-- Patch 1: no issues found.
-- Patch 2 ("PCI: pciehp: Remove devices below a slot whose power..."): 1
-  potential issue (1 Medium)
+Thanks, all three points are addressed in v2:
+https://lore.kernel.org/all/20261218134501.3198-1-sieberf@amazon.com/
 
-A detailed review has been sent as a separate reply to patch 2.
+Fernand
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218134501.3198=
--1-sieberf@amazon.com
+
+
+Amazon Development Centre (South Africa) (Proprietary) Limited
+29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
+Registration Number: 2004 / 034463 / 07
+
