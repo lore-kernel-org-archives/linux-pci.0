@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612575;
-	b=iNiuDhROODaUq8Z7GHUomTdORq3e2c1VSCM31daFu27E6CD7+XTXAAEffmVV2ZoxUJO4
-	 /fNOm0HLKgmpT6J7oSE6CAY/k/FCE7NzworoNkhZHxYvukgsruwrPgtEbt94u2sB67ywJ
-	 ZcJ2BKi/uDCl5k8Dynbj2ARpLrtL3TUViQQvRSiHE7cHprUq1kVXOHEEhptQRlvi6FrwW
-	 2B6elHGbQ0B7ieZKtI4lzhGB8u0TwwEVtfzuPSsepoZkazvBHnyXy0Y/jxwd6roh1HPBB
-	 KTJZNZ8c63XxY8fno5l+7nZwlcAQXmmv6LXit1JYb5ND+uvAHEvkQf4BEmUG95KX1Zw==
+	t=1797612913;
+	b=n3rZx4SJO5Taxk1cmf+7FRboeOjk84C8K4dNou2WvUEsKoC9ZvQZGq05WnBCH4OFbu+2
+	 mFnWkSYXoHKfLq0KIQBDAh/Aw1IH49k80P7n+fdW8LkRoyFlxzB9xQ5zScRyWhugfW1iG
+	 slhlTZa3HJBv+kK7hTHpcLoiDs3UTCGhqBgw1YpcxfkeA51eS6T9XvoSv+pQVgi08Y6tm
+	 i9RKFL21jaDWd826nsEwbvg2oW1n1WJOp0lsKXRcI4/JNa0LIKO5QAzN2gfNdsSNm/u/A
+	 C51ySZgwhMRxdD2Q9R2VbG8FAvAcbwoelQSujMPRFiTZ0g9Lykk8N5WMuL5ej5d6pyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612913;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8YS6Y0QRiYyd1Hulqetk2Ds/3V/NN0/4CAL9vVl408w=;
-	b=IQVudGMrGpsP50EsAyC6YmwlgWWy+GhLBuUoMi7Fchc3qyf5S1VfziWcu4vYDWxZT5g5
-	 AB7h3Bs8Xp7KGgT16lZIFEEvF4KBsGjVDX4+Da+qRQsZZmIMyD1kBVeCwgnda/RBzJy/P
-	 4pcVNX2A88mHbpNwIyJYUU2G6QbGlLWhXJGMpLu63MIym5q91nz3V8C30sHHgdCnrHCIV
-	 9iJtn3XsM7pZoT7JUKGObR3/8sAdejDGE1u2A5lVxI594NXQUBvm8Z35oICaRNnTKmQn8
-	 fqnZ6uyTFLHQ1FAAU0FNUWt0HsmohzmWrHSW3zrbqduL3S9JasU6BGPxVyCuPez5CLw==
+	bh=9BUYgtzpKxNDqvSkU23KRG9j8js13TSbxs/53Gb28og=;
+	b=m3jjSgWOLNqE5iba8LsKtvoGSC7+6hlFffTI14shi9AedE6w4lsshikrwcpKmmslg+hw
+	 m2EzHT/RroHDrZlZzf4AfgIjaWkY2FXrTvlQqCwx0vpZFz8d+2ClOqZXw/O8fpmrsg4mg
+	 2HGf9sboQeKvxJf9KZxz+fnbBUr2Bk3toEcmnhKDOCvbLej6pepQAtJBDJrIwxYYWtOjx
+	 zc70Me149VduBivdbkVSAVPvqdzeMNQCuE4igLxrd2SU+QQQkXSbLEx3yf5XMoetlK9Ih
+	 39xTbi5kCS3+rEoIpfyvWZ81kW/DD1LZ8HBUq1uu99BkTJKTepTah67bYjmUk3DP2gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=or9CiJ1m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zcvwu1s1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A786606A32D;
-	Fri, 18 Dec 2026 16:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BA8606A333;
+	Fri, 18 Dec 2026 16:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=or9CiJ1m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DE6C1F000DB;
-	Fri, 18 Dec 2026 16:49:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zcvwu1s1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6C241F000DB;
+	Fri, 18 Dec 2026 16:55:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612575;
-	bh=8YS6Y0QRiYyd1Hulqetk2Ds/3V/NN0/4CAL9vVl408w=;
+	s=k20260515; t=1797612913;
+	bh=9BUYgtzpKxNDqvSkU23KRG9j8js13TSbxs/53Gb28og=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=or9CiJ1muw68py6WsqCgguJxOOeiEeBOZqG7PjaxYfInf9O6am7v9/V9SnMq1z8sU
-	 ytXjSnS+O991FdLJ8cANvWrq9ZS6vrOzsVXTsmXWMZniUcs/ZycOFRWjfhPIIAPuEo
-	 CmHqwd+mgZwdKH4CkFNZ6/ky/NU0hLZefj+1J5/di3JE3qGbP/arpNUkFSc9Wqb+5T
-	 25uNggsFMF42D17HKPqDLiKCp3YgtRLENO05NuSmDOXrVvXPz6ugO+iRM2i3MEZFgJ
-	 cFf3R/5FUGWOif6b8MTB5SRGBGGE6XfIE5WF6YIGwnM6MYrO++DrExb7LOWfXIPPR8
-	 YWELS1K21S+8A==
-Date: Fri, 18 Dec 2026 16:49:24 +0000
+	b=Zcvwu1s1LXXexCLv9giamJX+INir+nNP5pmhJpeHkILmv/Q/bp52kyUMgpgZ5RQTt
+	 976vnExiyXj0WKTLRNZeHm4kyorOW007YXWsfLI+rTJR4Zf81RK4z+tfBmFX6Nsjco
+	 lg5XsoXzTgHG1SNzjoqAonePxZa3WBR7sG+ksQLeo71rFRMk8nP3MsIysJxo8Hf3A2
+	 QGZ4+jf990Nqtm0QSOsA+0Q1g8+krP/siuTuXuct4BmvDeNHngUxhfGgegu7fEgWCL
+	 7FjW+2AKgd42q4Gp0IzzNKxIBUG7J0YyHaTrSdEE+NX3dIY9PdR0AIvO4ABMiSP/ie
+	 yWqorxPg+2axw==
+Date: Fri, 18 Dec 2026 16:55:01 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Wei Huang <wei.huang2@amd.com>
 Cc: <dmaengine@vger.kernel.org>, <vkoul@kernel.org>, <Frank.Li@kernel.org>,
@@ -50,12 +50,12 @@ Cc: <dmaengine@vger.kernel.org>, <vkoul@kernel.org>, <Frank.Li@kernel.org>,
  <John.Kariuki@amd.com>, <weixugc@google.com>, <bhelgaas@google.com>,
  <Shyam.Iyer@dell.com>, <linux-kernel@vger.kernel.org>,
  <linux-kselftest@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: Re: [PATCH v1 05/44] dmaengine: sdxi: support timeout-aware
- completion waits
-Message-ID: <20261218164924.65b8da79@jic23-hlaptop>
-In-Reply-To: <20261119202321.1734355-6-wei.huang2@amd.com>
+Subject: Re: [PATCH v1 06/44] dmaengine: sdxi: support the full context
+ table hierarchy
+Message-ID: <20261218165501.15c1aaa8@jic23-hlaptop>
+In-Reply-To: <20261119202321.1734355-7-wei.huang2@amd.com>
 References: <20261119202321.1734355-1-wei.huang2@amd.com>
-	<20261119202321.1734355-6-wei.huang2@amd.com>
+	<20261119202321.1734355-7-wei.huang2@amd.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -69,102 +69,139 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 19 Nov 2026 14:22:41 -0600
+On Thu, 19 Nov 2026 14:22:42 -0600
 Wei Huang <wei.huang2@amd.com> wrote:
 
-> Extend the completion status block API with interruptible and
-> non-interruptible timeout waits and raw flag access. These extensions
-> will be used by the descriptor submission code added later. In the
-> meanhile, keep existing CQ ownership and simple completion mode
-> unchanged.
+> Remove the single-L1-table context limit and allocate hardware L1 tables
+> on demand for the full context ID range reported by the function. Keep
+> the existing xarray as the authoritative context registry, and serialize
+> table publication and teardown separately.
 > 
 > Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
 > Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 > Signed-off-by: Wei Huang <wei.huang2@amd.com>
 > ---
->  drivers/dma/sdxi/completion.c | 37 ++++++++++++++++++++++++++++-------
->  drivers/dma/sdxi/completion.h |  4 ++++
->  2 files changed, 34 insertions(+), 7 deletions(-)
+>  drivers/dma/sdxi/context.c | 78 +++++++++++++++++++++++++++++++++++---
+>  drivers/dma/sdxi/device.c  | 28 ++------------
+>  drivers/dma/sdxi/sdxi.h    | 11 ++++--
+>  3 files changed, 84 insertions(+), 33 deletions(-)
 > 
-> diff --git a/drivers/dma/sdxi/completion.c b/drivers/dma/sdxi/completion.c
-> index dacd1cac6303..555a24c31341 100644
-> --- a/drivers/dma/sdxi/completion.c
-> +++ b/drivers/dma/sdxi/completion.c
-> @@ -7,8 +7,10 @@
->  #include <kunit/visibility.h>
->  #include <linux/bitfield.h>
->  #include <linux/bitmap.h>
-> +#include <linux/delay.h>
->  #include <linux/dma-mapping.h>
-> -#include <linux/iopoll.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/sched/signal.h>
->  #include <linux/slab.h>
->  #include <linux/spinlock.h>
->  #include <linux/wait.h>
-> @@ -176,14 +178,35 @@ enum sdxi_completion_state sdxi_cst_blk_check(const struct sdxi_cst_blk *cst)
+> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
+> index 0979fa35346b..d75668e89e61 100644
+> --- a/drivers/dma/sdxi/context.c
+> +++ b/drivers/dma/sdxi/context.c
+
+...
+
 >  
->  int sdxi_cst_blk_poll(const struct sdxi_cst_blk *cst)
+>  static void free_admin_cxt(void *ptr)
+> @@ -561,7 +614,9 @@ void sdxi_cxt_submit(struct sdxi_cxt *cxt, struct sdxi_slot slot,
+>  int sdxi_cxt_exit(struct sdxi_cxt *cxt)
 >  {
-> +	return sdxi_cst_blk_wait_timeout(cst, USEC_PER_SEC / USEC_PER_MSEC,
-> +					 false);
-> +}
-
-I'd flip the order of these two as not good to have the first function calling
-the one defined after it and there seems be little necessity for that.
-
-
-> +
-> +int sdxi_cst_blk_wait_timeout(const struct sdxi_cst_blk *cst,
-> +			      unsigned int timeout_ms, bool interruptible)
-> +{
-> +	unsigned long deadline = 0;
->  	enum sdxi_completion_state state;
-> -	int ret;
+>  	struct sdxi_dev *sdxi = cxt->sdxi;
+> -	struct sdxi_cxt_L1_ent *ent;
+> +	struct sdxi_cxt_L1_table *L1_table;
+> +	u16 l2_idx = ID_TO_L2_INDEX(cxt->id);
+> +	u8 l1_idx = ID_TO_L1_INDEX(cxt->id);
+>  	u8 state;
+>  	int err;
 >  
-> -	ret = read_poll_timeout(sdxi_cst_blk_check, state,
-> -				state != SDXI_COMPLETION_PENDING,
-> -				10, USEC_PER_SEC, false, cst);
-> -	if (ret)
-> -		return ret;		/* -ETIMEDOUT */
-> +	if (timeout_ms)
-> +		deadline = jiffies + msecs_to_jiffies(timeout_ms);
-> +
-> +	for (;;) {
-> +		state = sdxi_cst_blk_check(cst);
-> +		if (state != SDXI_COMPLETION_PENDING)
-> +			break;
-> +		if (interruptible && signal_pending(current))
-> +			return -ERESTARTSYS;
-> +		if (timeout_ms && time_after(jiffies, deadline))
-> +			return -ETIMEDOUT;
-> +		usleep_range(50, 200);
+> @@ -572,9 +627,15 @@ int sdxi_cxt_exit(struct sdxi_cxt *cxt)
+>  	if (state != CXTV_STOP_SW && state != CXTV_STOP_FN && state != CXTV_ERR_FN)
+>  		return -EBUSY;
+>  
+> -	ent = &sdxi->L1_table->entry[ID_TO_L1_INDEX(cxt->id)];
+> -	invalidate_L1_entry(ent);
+> +	mutex_lock(&sdxi->cxt_lock);
 
-I'd use fsleep() as then don't need to worry about slack given.
+Maybe a good usecase for scoped_guard().
 
+> +	L1_table = sdxi->L1_tables[l2_idx];
+> +	if (WARN_ON_ONCE(!L1_table)) {
+> +		mutex_unlock(&sdxi->cxt_lock);
+> +		return -EIO;
 > +	}
+> +	invalidate_L1_entry(&L1_table->entry[l1_idx]);
+>  	invalidate_cxt_ctl(cxt->cxt_ctl);
+> +	mutex_unlock(&sdxi->cxt_lock);
 >  
->  	return state == SDXI_COMPLETION_ERROR ? -EIO : 0;
->  }
+>  	err = sdxi_cxt_update(cxt);
+>  	if (err) {
+> @@ -584,6 +645,11 @@ int sdxi_cxt_exit(struct sdxi_cxt *cxt)
+>  		return err;
+>  	}
+>  
+> +	mutex_lock(&sdxi->cxt_lock);
+> +	if (!WARN_ON_ONCE(!sdxi->L1_users[l2_idx]))
+> +		sdxi->L1_users[l2_idx]--;
+> +	mutex_unlock(&sdxi->cxt_lock);
 > +
-> +u32 sdxi_cst_blk_flags(const struct sdxi_cst_blk *cst)
-> +{
-> +	dma_rmb();
-> +	return le32_to_cpu(READ_ONCE(cst->flags));
-> +}
-> diff --git a/drivers/dma/sdxi/completion.h b/drivers/dma/sdxi/completion.h
-> index 18c89701d1d6..9a7a0838bb3d 100644
-> --- a/drivers/dma/sdxi/completion.h
-> +++ b/drivers/dma/sdxi/completion.h
-> @@ -47,6 +47,10 @@ static inline void sdxi_cst_blk_init(struct sdxi_cst_blk *cst)
+>  	sdxi_free_cxt(cxt);
+>  	return 0;
 >  }
+> diff --git a/drivers/dma/sdxi/device.c b/drivers/dma/sdxi/device.c
+> index e3fa39ee9988..c5b5b39a7fe5 100644
+> --- a/drivers/dma/sdxi/device.c
+> +++ b/drivers/dma/sdxi/device.c
+> @@ -321,8 +321,7 @@ static int sdxi_fn_prepare(struct sdxi_dev *sdxi)
+>   */
+>  static int sdxi_fn_activate(struct sdxi_dev *sdxi)
+>  {
+
+> @@ -445,6 +424,7 @@ int sdxi_register(struct device *dev, const struct sdxi_bus_ops *ops)
+>  	sdxi->bus_ops = ops;
+>  	ida_init(&sdxi->vectors);
+>  	xa_init_flags(&sdxi->client_cxts, XA_FLAGS_ALLOC1);
+> +	mutex_init(&sdxi->cxt_lock);
+
+Maybe 
+	err = devm_mutex_init();
+Small advantage but then it's cheap to add.
+
+>  	dev_set_drvdata(dev, sdxi);
 >  
->  int __must_check sdxi_cst_blk_poll(const struct sdxi_cst_blk *cst);
-> +int __must_check sdxi_cst_blk_wait_timeout(const struct sdxi_cst_blk *cst,
-> +					   unsigned int timeout_ms,
-> +					   bool interruptible);
->  enum sdxi_completion_state sdxi_cst_blk_check(const struct sdxi_cst_blk *cst);
-> +u32 sdxi_cst_blk_flags(const struct sdxi_cst_blk *cst);
+>  	err = sdxi->bus_ops->init(sdxi);
+> diff --git a/drivers/dma/sdxi/sdxi.h b/drivers/dma/sdxi/sdxi.h
+> index 0bc08fc6ae75..6d2b9ba88182 100644
+> --- a/drivers/dma/sdxi/sdxi.h
+> +++ b/drivers/dma/sdxi/sdxi.h
+> @@ -13,13 +13,16 @@
+>  #include <linux/dev_printk.h>
+>  #include <linux/idr.h>
+>  #include <linux/io.h>
+> +#include <linux/mutex.h>
+>  #include <linux/types.h>
+>  #include <linux/xarray.h>
 >  
->  #endif /* DMA_SDXI_COMPLETION_H */
+> +#include "hw.h"
+>  #include "mmio.h"
+>  #include "version.h"
+>  
+> -#define ID_TO_L1_INDEX(id)	((id) & 0x7F)
+> +#define ID_TO_L2_INDEX(id)	(((id) >> 7) & 0x1ff)
+
+Feels like perhaps a mask and FIELD_GET() might be clearer?
+Not that important though.
+
+> +#define ID_TO_L1_INDEX(id)	((id) & 0x7f)
+
+If you want to use lowercase, fix this is in the earlier patch set.
+If not, leave it alone here.
+
+>  
+>  #define DESC_RING_BASE_PTR_SHIFT	6
+>  #define CXT_STATUS_PTR_SHIFT		4
+> @@ -77,8 +80,10 @@ struct sdxi_dev {
+>  
+>  	struct sdxi_cxt_L2_table *L2_table;
+>  	dma_addr_t L2_dma;
+> -	struct sdxi_cxt_L1_table *L1_table;
+> -	dma_addr_t L1_dma;
+> +	struct sdxi_cxt_L1_table *L1_tables[SDXI_L2_TABLE_ENTRIES];
+> +	dma_addr_t L1_dma[SDXI_L2_TABLE_ENTRIES];
+> +	u16 L1_users[SDXI_L2_TABLE_ENTRIES];
+> +	struct mutex cxt_lock;		/* context table serialization */
+>  
+>  	struct dma_pool *cxt_ctl_pool;
+>  
 
