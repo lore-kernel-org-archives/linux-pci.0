@@ -1,198 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797629128;
-	b=Qzm1aIfIAbWZQoxoKtrTn0Mw8saqGju35QHuF3B7GbBG8xVvgc8VkYx7m0qwZkqnrgT4
-	 viTf9o5R8x/zj4X6HbwW35Jm73RxZAf+3q9IMvkObNI42FWABt9ezRiHb9xsY+KGJECWD
-	 +6rxuu9KR2G4wx4E59gOXLNNEa9wVSlDjxPYYlrCfDGXewnadhzyGapR4ZjcO5IPWZDZG
-	 H5S9Rspryp7muwBassXEQs1TrFHpxW3YKywtckyLJ+B2W6ZTv3yLlT6T0QdGaUYu4fa6y
-	 WMQ5AfkGGQkecKEaRnLPPWKjuHxyPXhcC0/ULJ19bKRDgcQtChCOcA7DFigELarZIPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629128;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:user-agent:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=PhCxw3qGAdB5ci255JESmFBiy8BRnqv7vf+sBMXxXqU=;
-	b=oEwzrNV5YPca4uqPu9X5cr6V4VFTI5FiKbSR5s9R/RodxIJKlbEoOpsyZGKBkGJMwBlg
-	 8x5peVCNTab+mlJOEKerDdJVudjZDWR7lN2rqaiJMPuVo3xCmg/tMt6YP+JdmAb513pFq
-	 SsMa87zvZ2fr6//Sh37peBr7Qmxn4uDQEcJhC6AAE57k54wPEvfTU2CkBk4Aa0V0X2NBg
-	 NRi5Ic2eZLJfzO+Z1Nsh5jEBcdRdl5YSw3mf8fujjmh6DgSIou9J7tXbG4yLsfDaVvjYC
-	 RYs5V+ntauMrlr/oPpAiXphI2FtsPwjwv1NR5AiN95ChOYnJL8066sYEpX2ZiE6PtTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dLGhSJUc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797630219;
+	b=1WkSdqPMhOeQakweJNMWnTM5W13LZL337e/1Dfvyt0vn0+p+p1Czy748Bn8wCCArvIMH
+	 EpqwMinlhbqGrfhLkJK9auJXrvkYKh7q61IzlnocQlDy8IkMqoUQuDaeeTbZQDSRmzV6z
+	 MbeJWI/oyi6KIu9ByZP2gEKWDIcAk7qvdcEOrf/Lt6Gt4Z9SZQ8NHl5m6uKS/sIWf+AnJ
+	 RNoBzV91AlicV4t+eheVWN5UsjFdoNdWIxAH5s6vA0hNyCMyMYDM8KNEk4UwOlsSH9KQF
+	 wRxB1NKo4+++jioyYC9hsfybQ0SdXNuQ0hUwMIUg5npbQ0ARfVjtEqhLIBjB+PJJOXw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630219;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FiHOi2ReQZrGUcPZ6LoGPF2At/OCrC5HEuTjWrrWZLo=;
+	b=rl7AWdll6mfr0oAp2GYNOOHdHEANowQdyc/KBZtz6KatHafU8pbCaJvzVS56HWvXuHdw
+	 zcXV8ccErposBNBGAqBlm5hFyGYTUa80UU/i57KO3bUk4C6zp80AW3N72dIiA72OPJjgb
+	 0cV7gky51GZc87n6W/AajpovgGHk0aLftxD0fCrAdGZN80W8VLNH9JmGxqLHRb46N0kuu
+	 D4kF0A7etcYpvfOn3WZwFsq2WTWza3vhgKd5YQwOEa+JPovHn2/SLpPKOBv6c66wJP6qm
+	 HM1iow1vN51P5GYXvgAQ0lpGPxPLjg3uJmihg6gCVmioTsSK0wEvSdUISFwB7p4tPKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A67606A33B;
-	Fri, 18 Dec 2026 21:25:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A67606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4225C606A32D;
+	Fri, 18 Dec 2026 21:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dLGhSJUc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797629126; x=1829165126;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-id:content-transfer-encoding:
-   mime-version;
-  bh=PhCxw3qGAdB5ci255JESmFBiy8BRnqv7vf+sBMXxXqU=;
-  b=dLGhSJUcAVYoGkOj0F8Yts/x1R0xWUFDfOFAVVrGMQxbvU4T2Jk/N0la
-   fgtkfWnIg2OlPBwUMbqfd1pX9xx6JGJlLccoFahnd+cyhyI2BQ08eZc7Y
-   MDI6EUDbIqNn4wkLAXElXVKU4G7HgdW2q3uzKv7NRhjt+8qwnSToiCjb8
-   S7N12TRVxowTi/s1r3nZ/gZb9Xwz22ryfF7e+g8xs1T3qAMsPA880Zmm0
-   cY18GLUiX+GeepIN6HJM1WV+1Gl8rVtzzMrVOAlrayznqS4PrZW97kZ0b
-   I5/NIsBjhWbi1n5ZvwyBdXxyAEyaspa0VZnv1yW2UNpaIz/Dj28RxZc+1
-   A==;
-X-CSE-ConnectionGUID: 7XvSQtzKQ56rJkJf/c/NlQ==
-X-CSE-MsgGUID: b97Rgc3eSDqzVuAfuch69Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6843836"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6843836"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:25:25 -0800
-X-CSE-ConnectionGUID: IonRT7YXSByO/q1eFK1BSA==
-X-CSE-MsgGUID: +0Tgp6JmS5eEGyGz23mJiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18262627"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:25:25 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 13:25:25 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 13:25:25 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.48)
- by edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 13:25:24 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NsbTFNpEFc7eulrxAaBXQGkpow98TXOdKpPWMEFj5YXnzXBZDnyyz/wk4wW6aNNnnEmv4biOv0qpxtJXQJT1c92jnT/Wikhd6kEJI25sq9+kMhG3l8osBfT/klhjsogKhgNiibv3KN1MX68XQXStZE86/gPCX/Tg2mkKLzfSqOosG9yozF5FvNLgc8wyXmo5k3KEyY6A9rVgT+b375BBRo85QKgMmQxeqTv+paZVfwWk+ChMoz7LLUporFoGp0AYe4XUuf6cFeonlIE95XnJrwOAzP8cJfZMO/4lDJNqUJPwNHs/x67n3Xe9vsgpU2TZvnsBLnzMGVEJDaS1WH56Dg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PhCxw3qGAdB5ci255JESmFBiy8BRnqv7vf+sBMXxXqU=;
- b=eX7zBX0thMIcVDR5p9UFlqkK/E7wQUstB9GOajGv1k49RArg+BQBKMcCWMuhS2e2pwG9xUJ2Zm9otIs3hyBShMnP7bZnp6WljQnXh6FmlxgwgzY36+tKxXlU6WDoCU17+ZEbPwBbUfZJNTdigz9AWPJqxdBv94VTueualpRitml29Fh6Z4Gmd1bwrQ93w0+G4IaklqbbYh/UlOIMjEE0twjyCeyDe6AKx8B3xQkapyZTIOZFJDj1Y5MGs2Jwgi39lYwCQw57joxMyLWQ6vtsSFYIipRqp8kc86Yt1pYuIGnHWZSYIhpcRUPpTVvrkUtyATUfsH8tsYf+D2hkwBw/tA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from AT6PR11MB072844.namprd11.prod.outlook.com
- (2603:10b6:170:10a::16) by IA1PR11MB6441.namprd11.prod.outlook.com
- (2603:10b6:208:3aa::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 21:25:16 +0000
-Received: from AT6PR11MB072844.namprd11.prod.outlook.com
- ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
- ([fe80::520a:561:ace1:e64b%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 21:25:16 +0000
-From: "Summers, Stuart" <stuart.summers@intel.com>
-To: "leon@kernel.org" <leon@kernel.org>
-CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, "Yang,
- Fei" <fei.yang@intel.com>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>, "Roper, Matthew D"
-	<matthew.d.roper@intel.com>, "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Tauro, Riana" <riana.tauro@intel.com>, "thomas.hellstrom@linux.intel.com"
-	<thomas.hellstrom@linux.intel.com>, "Vijay, Anoop C"
-	<anoop.c.vijay@intel.com>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "Brost, Matthew" <matthew.brost@intel.com>,
-	"Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
-	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Thread-Topic: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Thread-Index: AQHdjailFFarsGLNlESD9BGe72qxELdiYMSAgAC/4oCAACtGAIAABU2A
-Date: Fri, 18 Dec 2026 21:25:16 +0000
-Message-ID: <49938e8c71776b8a6fd1a7bf3136461cdf546605.camel@intel.com>
-References: <20261216215837.89235-5-stuart.summers@intel.com>
-	 <20261216215837.89235-8-stuart.summers@intel.com>
-	 <20261218070437.GF32164@unreal>
-	 <e48544e397b5cf891cc54b044e46d3cfea68a9b4.camel@intel.com>
-	 <20261218210616.GK32164@unreal>
-In-Reply-To: <20261218210616.GK32164@unreal>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.44.4-0ubuntu2 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|IA1PR11MB6441:EE_
-x-ms-office365-filtering-correlation-id: 2d1bb580-3900-4ea5-a85d-08df5d4d68e8
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|5023799004|56012099006|4143699003|11063799006|6133799003|38070700021|18002099003|22082099003|261021135927099003|261026140227099003|261021123027099003|261022075727099003|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261009223027099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info: bVg9BdLH/DTXNVhF69I0HyTnTvOuHwP+pYOCG7WftomV9Arz9pYVSZIPISuW4wlgxEc2BF6kbQP0xv67UuxPKGxDirTJj1m83lvsck14/YUq9gGLWT4lc7dJxWmYcQ+h16Nw3pdVhzcy7Gao4CLwje81oVhHkcBf4lRp8twgNEwGZKuTkgPV1bAA3PxYgWs0wAWXFynF4z+IsqrFD9GNjR73ci1v8+7DXRK2c2tXtNYPxO2TSsMYwe+vPOSw95LgEIVgsuJP5SarFwB8Fj66xJ4ZxdGALe7xRK8TYt53hY78U5OKg6iZTiOXIxh1NRetsg9Xnwq5yx0Zt6XotH17Rwv7hZr2HBWdn+90XDxXk2IZbkD7LxG4KLfH7Lbj3on48zCzQYjamZK0n1HbVY11S8wRh2Nvt4U6Vh9IuklqnFUpCwKZwhUK5keP4g8fvqshaGl4oADpPQWHauQwy7D1ULsaMmQ2T39jKNokXIEqEXMXjnN1h7bwut+3JBbsCwCEGV90O26p25Y/tw/Bjt6PdB/90ZlKGcGdyhyTiQbwjWYBZQiIpnGt8XKpbBYTlls+l+1QRe/1pZ5eDSY1AaJ3vDy85sEHNM8vj5yLh5uWUchkHvkrROiLDyrGeCre6XEzWNTP1ubKWGHSG5gVbBk5ZPPEnfeTW9azcbfqnRlvRdEwhHnzZF8p6kgIiOTW8fWyGn19mwkUzUOjAvMMpCGJ0hqRWZ9iPtbZtW5kizQzAPw=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AT6PR11MB072844.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(5023799004)(56012099006)(4143699003)(11063799006)(6133799003)(38070700021)(18002099003)(22082099003)(261021135927099003)(261026140227099003)(261021123027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?ZFAyU2h4MXZvNmhyTHR1NzExdDhDejVpUDVDT1p4NS9rMWoyVjJpYjU3SkE2?=
- =?utf-8?B?NFhhRFFxYlMxNzQ2Wng5ZWU0TjNWdFpITWUzSWcyVENqK3A1bFVHRlN2U3hK?=
- =?utf-8?B?cDV0SGJSYzBISWUzQ2QySm0rNmVaeHVlanI3dmx0c0ErN0pmOUZ4RzNsWGRU?=
- =?utf-8?B?NXRZdXJBVVN2Y29RSVR0N2MxV2Vma0tGV1FoVFZNZ2FvN2ZWQXhHa3pybWth?=
- =?utf-8?B?cW9xeWxSbzl2ajY3S3VvcmhTVElSODR3WlBPZk9Ld3k2K2xhSXVqQTFLTldQ?=
- =?utf-8?B?WVJLMnBlTk1aN29tZGhNTVk1a3QzaGc2K2Ivd2I3WjZ2Zk95NlBRZ1gwaWdQ?=
- =?utf-8?B?RXZ0Ry9RcmJEWnVUalV4VUFNc1d2QnRVQ09SbHhKcTg2cERRQmxDa3JiRUdL?=
- =?utf-8?B?cnpJVDRKZDQ4N25PdnFaWGltV0FNZGdvL1lKeHNpbUxuSkZtTFRtWFJPcUJW?=
- =?utf-8?B?UnNWQlhKQmJ4RXA3djFmS1N2NzZKeklqV1oxbndvNVFkc0V2ZHJ2bGRaWGNV?=
- =?utf-8?B?ZnBFd0lXb3h3UkUrSzkvMGI2YkhqWDVGQ0hiUXpaR2dyaWNwSnlzZSt3UGxV?=
- =?utf-8?B?WnpoRU03bXhDV3NkbGZTV0dhdXBXeEErT2gvV3N3and2NUlxa1Y3REFNRU9k?=
- =?utf-8?B?UG9qdnNBQ2g1djFhNnFSbEhGSit3cDlpMWZkZjRjeDY3K2w3VUx6MVZhU01E?=
- =?utf-8?B?YlFRVjFPaXc4aHh5RFZlS0NpQUpkYTY2bTNXYy9kcTIxcHJRd3pIZzNGekVJ?=
- =?utf-8?B?UE1hUVFnaHZKMnIvSzczRFhPMDJ1dFdPd0hRZERWcjlTaU14ZHpFckYybzdq?=
- =?utf-8?B?dngwR2hOUkEvMFp5TDdHdjFkOGZWMVFaRkRUR2t5L2NwQkJDdEJlZEFEUDZ3?=
- =?utf-8?B?UllyeWs3Ynh3WkNiTG9NNGFmaVBkVHd3a28yUGcvTkpFK0RXZ3VtSkxBbkZ1?=
- =?utf-8?B?aU9ycnpWWDludHV0RDZUK1B1OCt6K0l3NUVzK0NWMzhwUDZZN0VvSUliK2cz?=
- =?utf-8?B?TXF2djV6VkdvQTNRT1hPSzltRzI3VWl0aGNRYkUvYi9yak1yOFZZYTUyS2Vo?=
- =?utf-8?B?cWVidlRkaHdUVVVJNnphRFpsYWwxcnpIMWkrZEcxdkZkSThOVG9SNXJPTU9C?=
- =?utf-8?B?Zkdoam9CcjRGWSt5MG5xTWdhcTZZajRxR2k1b0tQalJHYWU4S1d1bGpIcS9E?=
- =?utf-8?B?dDB5VTlKK2tzWFhTeFBxMGtVb3FyNDdIK1BGZFpEczFaTUdOc3Z5ZVZaLzhL?=
- =?utf-8?B?VzJIellCRDNoN3pzb1pRSGQ5dFdhSUpNVUZ1TVp0R05pNktCMG8vNEdSd2NB?=
- =?utf-8?B?OXBUcWJDeDVEeFFNdXhNVmxtVEsvN0tFN0FpVnFOS3F5MlNnQVoyUDEwV0RU?=
- =?utf-8?B?NlpjSlNEUTcyNWkrYUI3UWpaSXlMMjFmMGUveXVRNEdkK1FNeG43dzY5SkVX?=
- =?utf-8?B?K1U5ZGg0aW1kdG1tK1R4eG1vN040eVUvOFAzdEh4NjB5S2x2cFRqT3V4aHA2?=
- =?utf-8?B?MDI3TjJsc00zYmFucmtpck9teEV3K1doNnlEQzE0cFNpTklGeEpBN0xPSnZX?=
- =?utf-8?B?Y21JWElMZ2ljNXd3TEJZUi9MSDY5dzFzL3FwOXdBV0NyMUhLRk1CSjBZTFJ0?=
- =?utf-8?B?TEJkMXZSWThNaGg5MURkOHBzOHpiaU5kdlFXMUxxa01mZVRiMm1raWZleHQ4?=
- =?utf-8?B?TzFvMjJNbmZsVDIzL2xaYjN1ZGdDdjZ6ZmNvQ1B0ejZEb25OY0NHeGJ3MENR?=
- =?utf-8?B?MStWMlpLdzgyWHNxR1p1MkpPakl3YU5JWU5zZDdWVEdzaitwR1UxcGZYNnhM?=
- =?utf-8?B?MUtCalF0enBiSGFpTnRpdTRrWUxEMHV5bElhWSt3eElXQzliOElIT0RlTDJK?=
- =?utf-8?B?WHRUOVhidEJXTEh0ZndPclNUck1WYTlvN0xSU2hDMTAwVWhUWk1ZTzNWQm1h?=
- =?utf-8?B?T3F0LzgzR0h5OEp4MHF6bkZRM0lCaVVrbWpvR0RPY29aOTczQTd5VUc0c0U4?=
- =?utf-8?B?K1F6cGdjZ0RaSU1ndEcyd1pjam5ielBFQitiUTYydGg4N0JVaGJYYUJZTGhP?=
- =?utf-8?B?VFhJdE5GVSs0Rk9QbzJES3ZzOHNhekZmWSsxQk9tK3FhbWtmWWhTV1pIZ3NJ?=
- =?utf-8?B?RVRZaGUrL0pRdHY5K3o3eWVZU25hbWowN25TcENBV1FUc3VQMHgraFNmY3ox?=
- =?utf-8?B?TUFiczhNd3p6RDBEYUVrbExnUTdFWnIreDg3SEtqSG5mUDJEQTlrd201VnFW?=
- =?utf-8?B?dWkzU25HUzgvbnJTenNWTGdjOGdUZ2I4SDh3bVN3Tkk1SnBCcFF3RkVPS0tC?=
- =?utf-8?B?elRQRjdXOWlvdE5LQTRvS2RsVXJ2QkkzdWUwMWJGQWxEVWE0MUNlcVRMQTBw?=
- =?utf-8?Q?mdNJteN6E+OdKKlY=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <93FD393D0694624484210D4702137112@namprd11.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261D1F000D9;
+	Fri, 18 Dec 2026 21:43:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797630218;
+	bh=FiHOi2ReQZrGUcPZ6LoGPF2At/OCrC5HEuTjWrrWZLo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=V0v6qJZ2EB0fECiMkTH2eFA0Hk9gayewEfe2t/6zwjecIVec3wQmXlz6ENTjpdlE1
+	 s8QYOnWfCziUEpYilIvxutS88SMaYSaqIAZzL45mPu0AGTzkZ/8OUY0HK1ZuNKfro9
+	 00M59jovcM4WnlS388no5Mj1zXfUxhEHoXFCcnR2SRYTnnUrHUlsyWqf53fc8PZpCV
+	 bn3jCAHvrBd7ATqF1vLMIcFF6Zu7bL074pHYPoIFebqqOlLBGsEOP0ytwM7HRglUp4
+	 Sn2xAejlEbgtAweHZLe2oaMwIQ3hot13VmLy4T0j/5+6QbUfABGZiPWXKcZB7C4sfl
+	 /Lbi6vP95m+wA==
+Date: Fri, 18 Dec 2026 15:43:37 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Oliver O'Halloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] PCI/AER: Expose AER configuration registers
+ through sysfs
+Message-ID: <20261218214337.GA3072684@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -202,98 +58,106 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: D0+u9K7UBadxCTeBGnTe9cPrqkwUdbxybvizyUwhgaAWugdnf3NHqEvabFse7q76kjcprUzpoOSuvQ2vOUhUpdOKByyvAgGLfnFMmL5FnkkKXroF/npiX4ZzEO3C8j9zn/Mi0J75gYhN5JGVS6NoLupjd5goj/WOFke4NTA5eMVI6PVuyH+UtMUkf+65O11rPgf1tMY9U6MNEni5Tu2QFxV2qvWkxS5Bz2HX89uvmf9IaOs/Cu+VqLUWniuNfGQOBn6T++93AM+ATXf5N/jfjnB5q9w91PBOuHVeHAke0iW5yitkq/oo4DMcy8rXQadeFo/i7IhHW6wlYrKQedAOCA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2d1bb580-3900-4ea5-a85d-08df5d4d68e8
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 21:25:16.3465
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: yNkOcvZZopZholFK97b9oVypu6KuJCY9ZTpswmszWKNGWvHnVGX3rcResLimzhsr4YSPEAN7buXlVtNZLBKnIIuQVJggyrNPOrzOpzW9QB8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB6441
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218204840.2828292-2-rathodpriyank@google.com>
 
-T24gRnJpLCAyMDI2LTEyLTE4IGF0IDIzOjA2ICswMjAwLCBMZW9uIFJvbWFub3Zza3kgd3JvdGU6
-DQo+IE9uIEZyaSwgRGVjIDE4LCAyMDI2IGF0IDA2OjMxOjI1UE0gKzAwMDAsIFN1bW1lcnMsIFN0
-dWFydCB3cm90ZToNCj4gPiBPbiBGcmksIDIwMjYtMTItMTggYXQgMDk6MDQgKzAyMDAsIExlb24g
-Um9tYW5vdnNreSB3cm90ZToNCj4gPiA+IE9uIFdlZCwgRGVjIDE2LCAyMDI2IGF0IDA5OjU4OjQw
-UE0gKzAwMDAsIFN0dWFydCBTdW1tZXJzIHdyb3RlOg0KPiA+ID4gPiBQQ0lfUDJQRE1BX01BUF9C
-VVNfQUREUiBtYXBwaW5ncyB1c2UgdGhlIHByb3ZpZGVyJ3MgYnVzIGFkZHJlc3MNCj4gPiA+ID4g
-ZGlyZWN0bHksDQo+ID4gPiA+IHdpdGggbm8gSU9WQSBhbGxvY2F0aW9uIG9yIGRtYV9jYXBhYmxl
-KCkgY2hlY2suIEEgY2xpZW50IHdpdGggYQ0KPiA+ID4gPiBETUENCj4gPiA+ID4gbWFzaw0KPiA+
-ID4gPiBuYXJyb3dlciB0aGFuIHRoZSBwcm92aWRlcidzIEJBUiBidXMgYWRkcmVzcyBpcyBoYW5k
-ZWQgYW4NCj4gPiA+ID4gYWRkcmVzcw0KPiA+ID4gPiBpdCBjYW5ub3QNCj4gPiA+ID4gcmVhY2gs
-IGFuZCBzaWxlbnRseSB0cnVuY2F0ZXMgaXQuDQo+ID4gPiA+IA0KPiA+ID4gPiBSZXR1cm4gRE1B
-X01BUFBJTkdfRVJST1IgaWYgdGhlIGNsaWVudCBjYW4ndCBzdXBwb3J0IHRoZQ0KPiA+ID4gPiBh
-ZGRyZXNzDQo+ID4gPiA+IHdpZHRoDQo+ID4gPiA+IHJlcXVlc3RlZC4NCj4gPiA+ID4gDQo+ID4g
-PiA+IFNpZ25lZC1vZmYtYnk6IFN0dWFydCBTdW1tZXJzIDxzdHVhcnQuc3VtbWVyc0BpbnRlbC5j
-b20+DQo+ID4gPiA+IC0tLQ0KPiA+ID4gPiDCoGJsb2NrL2Jsay1tcS1kbWEuY8KgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoCB8IDE2ICsrKysrKysrKysrLS0tLS0NCj4gPiA+ID4gwqBkcml2
-ZXJzL2RtYS1idWYvZG1hLWJ1Zi1tYXBwaW5nLmMgfMKgIDkgKysrKysrKy0tDQo+ID4gPiA+IMKg
-ZHJpdmVycy9pb21tdS9kbWEtaW9tbXUuY8KgwqDCoMKgwqDCoMKgwqAgfCAxNiArKysrKysrKysr
-KysrLS0tDQo+ID4gPiA+IMKgaW5jbHVkZS9saW51eC9wY2ktcDJwZG1hLmjCoMKgwqDCoMKgwqDC
-oCB8IDE5ICsrKysrKysrKysrKysrKysrLS0NCj4gPiA+ID4gwqBrZXJuZWwvZG1hL2RpcmVjdC5j
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCB8wqAgNiArKysrKy0NCj4gPiA+ID4gwqBtbS9o
-bW0uY8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHzC
-oCA2ICsrKysrLQ0KPiA+ID4gPiDCoDYgZmlsZXMgY2hhbmdlZCwgNTggaW5zZXJ0aW9ucygrKSwg
-MTQgZGVsZXRpb25zKC0pDQo+ID4gPiANCj4gPiA+IDwuLi4+DQo+ID4gPiANCj4gPiA+ID4gaW5k
-ZXggODczZGUyMGEyMjQ3Li45NDI2NzRkOWMwNTggMTAwNjQ0DQo+ID4gPiA+IC0tLSBhL2luY2x1
-ZGUvbGludXgvcGNpLXAycGRtYS5oDQo+ID4gPiA+ICsrKyBiL2luY2x1ZGUvbGludXgvcGNpLXAy
-cGRtYS5oDQo+ID4gPiA+IEBAIC0yMDIsMTQgKzIwMiwyOSBAQCBwY2lfcDJwZG1hX3N0YXRlKHN0
-cnVjdA0KPiA+ID4gPiBwY2lfcDJwZG1hX21hcF9zdGF0ZQ0KPiA+ID4gPiAqc3RhdGUsIHN0cnVj
-dCBkZXZpY2UgKmRldiwNCj4gPiA+ID4gwqAgKiBwY2lfcDJwZG1hX2J1c19hZGRyX21hcCAtIFRy
-YW5zbGF0ZSBhIHBoeXNpY2FsIGFkZHJlc3MgdG8gYQ0KPiA+ID4gPiBidXMNCj4gPiA+ID4gYWRk
-cmVzcw0KPiA+ID4gPiDCoCAqwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqAgZm9yIGEgUENJX1AyUERNQV9NQVBfQlVTX0FERFINCj4gPiA+ID4gdHJhbnNm
-ZXIuDQo+ID4gPiA+IMKgICogQHByb3ZpZGVyOsKgwqBQMlAgcHJvdmlkZXIgc3RydWN0dXJlDQo+
-ID4gPiA+ICsgKiBAZGV2OsKgwqDCoMKgwqDCoMKgY2xpZW50IGRldmljZSBwZXJmb3JtaW5nIHRo
-ZSBETUENCj4gPiA+ID4gwqAgKiBAcGFkZHI6wqDCoMKgwqDCoHBoeXNpY2FsIGFkZHJlc3MgdG8g
-bWFwDQo+ID4gPiA+ICsgKiBAc2l6ZTrCoMKgwqDCoMKgwqBsZW5ndGggb2YgdGhlIHJhbmdlDQo+
-ID4gPiA+IMKgICoNCj4gPiA+ID4gwqAgKiBNYXAgYSBwaHlzaWNhbGx5IGNvbnRpZ3VvdXMgUENJ
-X1AyUERNQV9NQVBfQlVTX0FERFINCj4gPiA+ID4gdHJhbnNmZXIuDQo+ID4gPiA+ICsgKg0KPiA+
-ID4gPiArICogU3VjaCBhIHRyYW5zZmVyIGJ5cGFzc2VzIElPVkEgYWxsb2NhdGlvbiBhbmQgRE1B
-IGFkZHJlc3MNCj4gPiA+ID4gdHJhbnNsYXRpb24sIHNvDQo+ID4gPiA+ICsgKiBub3RoaW5nIGVs
-c2UgZW5zdXJlcyB0aGF0IHRoZSBwcm92aWRlcidzIGJ1cyBhZGRyZXNzIGZpdHMNCj4gPiA+ID4g
-d2l0aGluIHRoZQ0KPiA+ID4gPiArICogY2xpZW50J3MgRE1BIG1hc2suDQo+ID4gPiA+ICsgKg0K
-PiA+ID4gPiArICogUmV0dXJuOiB0aGUgYnVzIGFkZHJlc3MsIG9yICVETUFfTUFQUElOR19FUlJP
-UiBpZiBAZGV2DQo+ID4gPiA+IGNhbm5vdA0KPiA+ID4gPiByZWFjaCBpdC4NCj4gPiA+ID4gwqAg
-Ki8NCj4gPiA+ID4gwqBzdGF0aWMgaW5saW5lIGRtYV9hZGRyX3QNCj4gPiA+ID4gLXBjaV9wMnBk
-bWFfYnVzX2FkZHJfbWFwKHN0cnVjdCBwMnBkbWFfcHJvdmlkZXIgKnByb3ZpZGVyLA0KPiA+ID4g
-PiBwaHlzX2FkZHJfdCBwYWRkcikNCj4gPiA+ID4gK3BjaV9wMnBkbWFfYnVzX2FkZHJfbWFwKHN0
-cnVjdCBwMnBkbWFfcHJvdmlkZXIgKnByb3ZpZGVyLA0KPiA+ID4gPiBzdHJ1Y3QNCj4gPiA+ID4g
-ZGV2aWNlICpkZXYsDQo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgcGh5c19hZGRyX3QgcGFkZHIsIHNpemVfdCBzaXplKQ0KPiA+ID4gPiDCoHsN
-Cj4gPiA+ID4gLcKgwqDCoMKgwqDCoMKgcmV0dXJuIHBhZGRyICsgcHJvdmlkZXItPmJ1c19vZmZz
-ZXQ7DQo+ID4gPiA+ICvCoMKgwqDCoMKgwqDCoGRtYV9hZGRyX3QgYWRkciA9IHBhZGRyICsgcHJv
-dmlkZXItPmJ1c19vZmZzZXQ7DQo+ID4gPiA+ICsNCj4gPiA+ID4gK8KgwqDCoMKgwqDCoMKgaWYg
-KGFkZHIgKyBzaXplIC0gMSA+IG1pbl9ub3RfemVybyhkbWFfZ2V0X21hc2soZGV2KSwNCj4gPiA+
-ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgZGV2LT5idXNfZG1hX2xpbWl0KSkNCj4gPiA+
-ID4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoHJldHVybiBETUFfTUFQUElOR19FUlJP
-UjsNCj4gPiA+IA0KPiA+ID4gTGlrZSBldmVyeW9uZSBlbHNlLCBJIGFncmVlIHdpdGggdGhlIGlk
-ZWEuIEhvd2V2ZXIsIEkgaGF2ZSBhDQo+ID4gPiBmZWVsaW5nDQo+ID4gPiB0aGF0DQo+ID4gPiB0
-aGlzIGNoZWNrIGlzIGluIHRoZSB3cm9uZyBwbGFjZS4gSXQgd291bGQgYmUgbmljZXIgdG8gZW5z
-dXJlDQo+ID4gPiB0aGF0DQo+ID4gPiB0aGUgc3VwcGxpZWQNCj4gPiA+IHBhZGRyIGlzIHZhbGlk
-L3JlYWNoYWJsZSBmcm9tIHRoZSBzdGFydC4NCj4gPiA+IA0KPiA+ID4gVGhpcyBpcyBlc3BlY2lh
-bGx5IHByb2JsZW1hdGljIGJlY2F1c2UgcGNpX3AycGRtYV9idXNfYWRkcl9tYXAoKQ0KPiA+ID4g
-aXMNCj4gPiA+IHVzdWFsbHkNCj4gPiA+IGNhbGxlZCBpbiBhIGxvb3AgYW5kIG1heSBmYWlsIG9u
-IHRoZSBmaW5hbCBpdGVyYXRpb25zLCBsZWF2aW5nIG5vDQo+ID4gPiBvcHBvcnR1bml0eQ0KPiA+
-ID4gdG8gZmFsbCBiYWNrIHRvIHRoZSBDUFUgcGF0aC4NCj4gPiANCj4gPiBZZWFoIEkgZGlkIG9y
-aWdpbmFsbHkgaGF2ZSB0aGlzIGluIHRoZSBjYWxsZXIgbGF5ZXIsIGJ1dCB0aGUgY29kZQ0KPiA+
-IGlzIGENCj4gPiBsaXR0bGUgaGVhdmllciAobW9yZSBzdWJzeXN0ZW1zIGltcGFjdGVkKSBhbmQg
-SSB3YXMgdHJ5aW5nIHRvIGtlZXANCj4gPiB0aGlzDQo+ID4gY29uY2lzZSBzbyB3ZSBhdCBsZWFz
-dCBoYWQgYSBjb25jZW5zdXMgb24gdGhlIHByb2JsZW0gc3RhdGVtZW50DQo+ID4gaGVyZS4NCj4g
-PiANCj4gPiBJZiB5b3UnZCByYXRoZXIgSSBleHBhbmQgdGhhdCBiYWNrIHRvIHRoZSBjYWxsZXIs
-IEkgY2FuIGRvIHRoYXQgaW4NCj4gPiB0aGUNCj4gPiBuZXh0IHJldi4NCj4gDQo+IE1heWJlIHdl
-IGNhbiByZWZhY3RvciB0aGF0IHBhcnQgb2YgdGhlIGNhbGxlciBpbnRvIGEgZ2VuZXJpYyBETUEN
-Cj4gaGVscGVyLg0KPiBZb3VyIGRldmljZSBpcyB0aGUgZmlyc3QgdG8gZXhwb3NlIGEgbGltaXRh
-dGlvbiBvbiBQMlAgYnVzIGFkZHJlc3NlcywNCj4gc28NCj4gSSBob3BlIHdlIHdvbid0IG5lZWQg
-dG8gdXNlIHRoaXMgaGVscGVyIHRvbyBvZnRlbi4NCg0KWWVhaCBJIGFncmVlIDopDQoNCk9rIGxl
-dCBtZSByZXdvcmsgdGhpcyBhIGJpdCBhbmQgc2VlIGlmIEkgY2FuIGNvbWUgdXAgd2l0aCBhIG1v
-cmUNCmlzb2xhdGVkIHdheSB0byBhZGRyZXNzIHRoaXMgZWFybGllci4uLg0KDQpUaGFua3MsDQpT
-dHVhcnQNCg0KPiANCj4gVGhhbmtzDQo+IA0KPiA+IA0KPiA+IFRoYW5rcywNCj4gPiBTdHVhcnQN
-Cj4gPiANCj4gPiA+IA0KPiA+ID4gVGhhbmtzDQo+ID4gPiANCj4gPiA+ID4gKw0KPiA+ID4gPiAr
-wqDCoMKgwqDCoMKgwqByZXR1cm4gYWRkcjsNCj4gPiA+ID4gwqB9DQo+ID4gPiANCj4gPiA+IFRo
-YW5rcw0KPiA+IA0KDQo=
+On Fri, Dec 18, 2026 at 08:48:39PM +0000, Priyank Rathod wrote:
+> Expose per-device AER configuration attributes under
+> /sys/bus/pci/devices/<dev>/aer/ for AER-capable PCIe devices:
+> 
+> - uncorrectable_mask, uncorrectable_severity, and correctable_mask
+>   (base-16 hex, preserving existing RsvdP bits, rejecting new RsvdP
+>   bits, and forcing Undefined bit 0 to 1b in Uncorrectable Error Mask
+>   per PCIe r7.0 Table 7-149)
+> - ecrc_gen_enable and ecrc_check_enable (non-VF, gated on capability
+>   bits)
+> - root_error_command bits [2:0] (Root Ports and RCECs only, requiring
+>   an active AER port driver binding, deferring writes while IRQ is
+>   disabled, reading PCI_ERR_ROOT_STATUS first and W1C-clearing only
+>   currently set stale latches for newly enabled classes per PCIe r7.0
+>   sec 6.2.4.1.2 & sec 7.8.4.10 Table 7-156 when enabling a class whose
+>   shared status bits are not already live so already-enabled classes,
+>   still-disabled sibling classes, and SFW bits [10:9] are preserved and
+>   aer_inject XOR emulation cannot toggle unset bits, preserving bits
+>   [31:3] including r7.0 RC ECS SFW bits, filtering aer_irq() status
+>   consumption and W1C acknowledgment against the enabled classes in
+>   [2:0] without disturbing disabled classes or SFW bits [10:9],
+>   invalidating stale (UNCOR_RCV == 0) or half-enabled wrong-class
+>   (FIRST_FATAL mismatch) ERR_SRC IDs and setting MULTI_UNCOR_RCV when
+>   both classes or lingering latches are active, filtering
+>   PCI_ERR_UNCOR_SEVER in is_error_source() /
+>   aer_get_device_error_info() while preserving masked bits in
+>   info->status when only one uncorrectable class is enabled or when
+>   draining a lingering single-class latch with UNCOR_RCV == 0, and
+>   preserving disabled error-class and SFW status bits in
+>   pci_aer_raw_clear_status(), aer_enable_rootport(),
+>   aer_disable_rootport(), aer_root_reset(), and pcie_do_recovery())
+> 
+> Restrict access to CAP_SYS_ADMIN (0600, or 0400 read-only when AER is
+> disabled, non-native, or on VFs), enforce kernel lockdown, and bail out
+> early on disconnected devices before runtime PM.  Use
+> pci_config_pm_runtime_get() for read-only sysfs attributes so D3hot
+> devices are not woken on reads, and a shared aer_pm_runtime_get_active()
+> helper for sysfs writes and pci_aer_mask_cor_error() so D3hot/D3cold
+> devices are resumed to D0 and pinned active when runtime PM is enabled,
+> writes still succeed during the enumeration window between
+> pci_device_add() (sysfs published, KOBJ_ADD emitted) and
+> pci_bus_add_device() (pm_runtime_enable()) where pci_pm_init() has
+> already powered the device to D0 and marked it RPM_ACTIVE while
+> last_status == RPM_INVALID (via RPM_TRANSPARENT fallback), and
+> runtime-suspended disabled devices or D3cold devices are rejected with
+> -EACCES after settling any in-flight transition via pm_runtime_barrier().
+> 
+> Split serialization into two regular spinlock_t locks (avoiding
+> raw_spinlock_t across PCI config ops that may take non-raw spinlocks on
+> CONFIG_PCI_LOCKLESS_CONFIG architectures): aer_info->lock (acquired with
+> spin_lock_irqsave() because pci_restore_state() ->
+> pci_restore_aer_state() can be invoked from timer softirqs) for AER
+> config RMWs and saved capability state updates (including
+> pci_save_aer_state(), pci_restore_aer_state(),
+> pci_store_saved_state(), pci_load_saved_state(),
+> pci_aer_unmask_internal_errors(), and pci_mask_replay_timer_timeout()
+> via pci_aer_mask_cor_error()), and cacheline-aligned aer_info->irq_lock
+> grouped with root_err_cmd, fast_cmd, aer_irq_bound, and aer_irq_enabled
+> for Root Port / RCEC aer_irq() status consumption,
+> pci_aer_raw_clear_status() Root Error Status clears,
+> __pci_restore_aer_state() Root Error Command restores,
+> root_error_command updates, and AER IRQ enable/disable/bind transitions.
+> Keep fast_cmd as a superset of hardware-enabled classes across enable,
+> restore, and update transitions, flush posted ECAM writes to
+> PCI_ERR_ROOT_COMMAND with a config readback and mb() before narrowing
+> fast_cmd, and re-read PCI_ERR_ROOT_STATUS under irq_lock in __aer_irq()
+> so aer_irq() returns IRQ_NONE locklessly without config reads when
+> disabled, skips irq_lock even when disabled-class status bits remain
+> latched, and never acknowledges stale pre-clear status.  In
+> aer_root_reset() and aer_enable_rootport(), clear enabled Root Error
+> Status bits and re-enable Root Error Command under a single
+> pci_cfg_access_lock, aer_info->lock, and aer_info->irq_lock critical
+> section (and atomically disable interrupts and clear enabled Root Error
+> Status in aer_disable_rootport()) so concurrent root_error_command
+> updates cannot leave stale latches for newly enabled classes.  Disable
+> firmware- or kexec-enabled Root Error Command bits via aer_disable_irq()
+> before devm_request_threaded_irq() in aer_probe() so pending
+> level-triggered INTx lines cannot storm before aer_enable_rootport(),
+> keep root_err_cmd and IRQ binding/enabled state authoritative for
+> PCI_ERR_ROOT_COMMAND[2:0] on native AER restores, and guard
+> __aer_enable_irq() against re-enabling interrupts after aer_remove().
+> 
+> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+> ---
+>  .../ABI/testing/sysfs-bus-pci-devices-aer     |   95 +
+>  drivers/pci/pci.c                             |   12 +-
+>  drivers/pci/pci.h                             |   33 +-
+>  drivers/pci/pcie/aer.c                        | 1572 ++++++++++++++++-
+
+This is a very large patch for something that merely claims to "Expose
+AER configuration registers through sysfs".  Break it up into
+digestible pieces if you can.  And you can slow down the cadence,
+especially with the merge window coming up.  Once a week or so is
+plenty for now.  Gemini/claude/etc does a really decent job of
+distilling concise commit logs.
+
+>  drivers/pci/pcie/err.c                        |   56 +-
+>  drivers/pci/quirks.c                          |    5 +-
+>  6 files changed, 1663 insertions(+), 110 deletions(-)
