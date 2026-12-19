@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797716856;
-	b=F6RmWUS0dOhylakIc653n4U2I7psTU3JmS/t/XVdL1VF5RO0O5yNGEZG0jnC6l08BY95
-	 kZcvCrQNRR2+pMb/c6JrJ8tutQJKNC1QDFN9B2FCae9jVSttDELyJTngS9dZzvN7l0yNh
-	 18v2ZLQzTRqWse1uwL5Hze2DXubUc2f1yIbSkKTQz2dH7GGSmJr256Zb/Eoon29t0Ew+k
-	 godwOXcGFgN3wZEGWmN4zG4dFsML24ug6zhcOoEyu4SIzZiURZzn3tox05pGGtKqROl+1
-	 ZXaZx7Rr1+qfcDP2ozFQsqDEdF+JDKrUN7QKas9w4x6E12WabyjtyV+39W1EEQAvQ6A==
+	t=1797725465;
+	b=3hipUCTCmXCmjXb4/ADtJnwJPzzqm1VDxK9Ox5o8CLlTV2uF9gZH/RrMiSxblxnV4WLf
+	 GuRaTpz0a4h1wnDjDkHp/vwKNbX+Qp8VvNhNZQMV31AQCGstudWZRquAfMb7mPKbbzyJc
+	 wieFN5Q+Xuwa/RN8wpLfzvEaDW7eIHpEsLMLtX2jTbIB6+ZYC4Q4OGtihipYahLNdZ/vr
+	 b5j6xilvb/xRXJDQZi2sj/nMhvwon9XK9IFkXeH5DdroDtdoSbZqOiv7eZd5z1odZwOIr
+	 H8eXA/YbJrd370upA8HhlWSNlJBV9CfkPzyDQSHFqnUpi4NyfvdABJqadKTiw29zVsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797716856;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jKNH4Kj/xxBo3hCr+3Yvl7fj2ZsG/toCd9WeQAAHZ78=;
-	b=a0fHF0WtJVVhF+nunRxr5t9G2tw+bGlBw19tk8Cx8yx3JTH2gA8UEZazE645DhGsU3ly
-	 DkBn8//tXwupiZCC1CU8bEDbay5aUM5PzQrLqD/Tdb57oIDGEy0eHaUYVW0nu9lqMsupm
-	 Seo1Uu8FvZtSRnq1HEghCwODY/sFGiHO3+UJFnmf2x/b51Uym5nu404n2Y0CS4Ig+AC/f
-	 TrrcGqF9rxwHF3jgZ4llhpp8Lrs1eGQW6NiRs7Z2TRaikQwAr+31Qk/dBmSw1kDZW6a+a
-	 yxgQ7pNpvEz6KTEliEtDtPGgyuWHU1WlIE9yzZXhEzLoFDhmCg7WzpazkAx/BuBSbuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797725465;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=1dVVxial/vIj07JjXJnD0J/x4csjrONYctR2+0rJv1s=;
+	b=bXnwAeT3f7aeSpMmLbhID6m3fplFrxllZwx9v4CMeRfqBMqoyLxzJYtBlFUkr1+hMh/d
+	 hab46q71gnDrs1DiNF154wO+dEjrItlPupZEMd2BVeIzln83vVcdWzI3ExO/iv3XYAhZ6
+	 TGhv6Uz2eTdGAeUZjP8TkZcBJLE3lX9VVsQ6JZSSNP+k40/sFiCanl45lyarevr/jAGCt
+	 Vp3E0wBI8iUvAVQ7ICawRWTQdiEKd0GNKnKH9rIuRw4pjKXvgAZSWREi0zbx+84UO3k7Y
+	 WlsOl5LJKVEd7N6+IfD3UebTbQebMrV0uKHl2bSqn2yysEAXH6EbNQAD64sFHENu7kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJOEaSqk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=l6gipwRe;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57482606A337
-	for <linux-pci@vger.kernel.org>; Sat, 19 Dec 2026 21:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BDE606A332;
+	Sun, 20 Dec 2026 00:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BDE606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJOEaSqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F79D1F000D9;
-	Sat, 19 Dec 2026 21:47:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797716856;
-	bh=jKNH4Kj/xxBo3hCr+3Yvl7fj2ZsG/toCd9WeQAAHZ78=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YJOEaSqk9EmjDDTGj7v2f8FzEpygTdtdlu8VAbygGvtB0/WiGGNJGO3Oqfsdpzxgd
-	 HdJvZie/+zWAWcqYUQtKsU+jJKguRmrQBjp2gfvqAPL3WC333+XJZK+6JmTCH6ldF4
-	 ZBZQxlCj4tAWKlX2czcFwtBdJJcojo+mH5wKpeDi5jp2RAdklsuC32OHEyOp90j9bN
-	 WIN02W8z1wBSF7zKLkP1vdTkd1OBuvQwT7eHbdHwbBPDKJy6GjC42DhsvsjVjOnU1o
-	 wZQnLfDYpxIFsPbbkXmpFBiAfySgoqHtW0Vno17KNY3R/hzJfbgtMdS7zUJrRw/9J8
-	 XkpEO0u4/TIzQ==
-Message-ID: <sashiko-outbox-279843@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/4] Work around 52-bit limitation in CRI media
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stuart Summers" <stuart.summers@intel.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261218214701.316110-6-stuart.summers@intel.com>
-References: <20261218214701.316110-6-stuart.summers@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=l6gipwRe
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jsMHN0TvvzMlGq;
+	Sun, 20 Dec 2026 01:10:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797725456;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1dVVxial/vIj07JjXJnD0J/x4csjrONYctR2+0rJv1s=;
+	b=l6gipwRe+zA1zh8TIMRSGR4NMEwDtuQYy1TxE8fh5YEac0cdla2/nhCMLUtljY/MHtxjQ3
+	Mq0girhSpY7hKWwUmLaxR7ei4RCXxzmtkQBM5hi1vd4LTU65MVvOw/J5nw9T8bnx0BUF7L
+	j6BG5fOduvSeafvDQIMRYjmwAIQJnXYPfwio0nxBrx1Mw2xOELEL9eER7zPFtLprxcPRMx
+	sT1AOaJvwJeOK/gZrhdZKewgKSR5IS2EYqXQIhiB76Goxd7HHMh4H9f0a0m4q+uwz2uKm0
+	EQ6br12lflmTJRFNdNRUa8202uBitatPC67yS4s4ZO7+ECQpNo+fQwATQ1BMjw==
+Message-ID: <12cbc1bb-43d1-4df2-ad2a-f21e212916ab@mailbox.org>
+Date: Sat, 19 Dec 2026 16:16:04 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,18 +62,34 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 21:47:35 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI: rcar-gen4: Clear common clock bit on R-Car Gen5 SoC
+ controller
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>
+Cc: linux-pci@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Koichiro Den <den@valinux.co.jp>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Magnus Damm <magnus.damm@gmail.com>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ linux-renesas-soc@vger.kernel.org
+References: <20261129154046.277849-1-marek.vasut+renesas@mailbox.org>
+ <179683699395.82809.7530941161975621627.b4-reply@b4>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <179683699395.82809.7530941161975621627.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 5b07617ba09f08cf6f6
+X-MBO-RS-META: fbhgyonqdah7wwjedmoc1nai598r9b7e
 
-Sashiko has finished reviewing this 4-patch series:
-
-- Patches 1 and 2: no issues found.
-- Patch 3 ("drm/xe: Work around media 52-bit limitation on CRI"): 3
-  potential issues (1 Medium, 2 Low)
-- Patch 4 ("PCI/P2PDMA: Reject bus addresses beyond the client D..."): 3
-  potential issues (2 Medium, 1 Low)
-
-Detailed reviews have been sent as separate replies to patches 3 and 4.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218214701.3161=
-10-6-stuart.summers@intel.com
+On 12/9/26 6:23 PM, Manivannan Sadhasivam wrote:
+> On 2026-11-29 16:40 +0100, Marek Vasut wrote:
+>> The R-Car Gen5 SoC uses the controller in SRIS mode, without common
+>> clock. Clear the common clock bit from link control register.
+>>
+> 
+> This patch also needs the new DT property that Niklas has proposed, isn't it?
+Yes, that is correct. Please postpone it for now.
