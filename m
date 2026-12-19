@@ -1,65 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689262;
-	b=c7avy7I8KH2LPqsV7p6ljwaXJQhC8u1jcfuZuQCkUlSI/iuyOPlf75u0VY4Ut6ufNi/N
-	 GUwt5/hYTYbXtf3jjt85dflClVt9nZhEAJMKsHnVwSz3qRs1RCU5FODBG4wFkYowqFEUj
-	 JUoWmH7VODtdguTorxljvJjRNGEuUo4+criBRzu/JcC4VZqIyJigmD11Y06V2ciNPLc6y
-	 cjtf5IF8a37FNSPiPbXryyGKriXQoKY6uZizNtZDhpuOdhGvmVYyuKEbDRtlWIcTTo6R5
-	 SseD9fDTJQqXZFObczp+idl3BBCTKsHxg6K6G6pzJv59YkjKI6tDR0cbDqS7wnBa8dg==
+	t=1797689952;
+	b=nYHleWpRVoMf+ScojeCm4bvbZ3mAZPDlQxtiVcpv4mhbilRTLAf+/w/Bjxol43U5oYbl
+	 8cTvb/74ArWFFZK4mxaSYoCMdGzG+8ksEVOOX5tyW2mTg7T4jd0szoaqc0p9XadLpgxqC
+	 JQKbgA8X22crhz9DQ2ikaRLzMQBTSrKs4+naKQsFuTs2Gq3fjCywRGGLvg5LZ0QVJuXsf
+	 htYI3pgKXBFRo/T1kuQH2W9A1vgPakNjbdZCj3fgbu7O5K8SQ0EIWloPh2whGIDhT6k6d
+	 Iu/Y1D67k3YY9nYI+oAZIcKuBfMI0/7ctahi1C8gXgwcxLaUPtaxeCDpG6/rSb+nHUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689262;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Message-ID:Subject:To:Cc:
-	 Date:MIME-Version:Content-Type:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=W4Bk/zdnxZMgtoxOiGienLVKW7FJbobpHiOXRMufP1c=;
-	b=R74ch49jnCvmmcXT1XbyXsVavS9fq2Lyo5Jw+HHzR/4X16SVDGSwwNk7qdi/NVoBW1i+
-	 qJ2XJ2qORBYun1gM2vyCzumOAb1xUIGM12IMpcoqIi3AgxY8yx0Zs6jn2OWNcY+w5MORQ
-	 /3TyXBP9ARCsBXODWbALXWtnwzwoncLwI7++dct/nvPsMfXEPgN2XS0bzwdOoAe49B2Ph
-	 QLP6BcjT4lLaha2rskN0T9x5f+rKf1qvnvILCo7eCKyHKWI8E+qCSw8L8Zk6UBgo4DiRO
-	 Z2sqNmmkELX0MWpsA85zGc3h9OvcsO3U90w3aFkRi4l0WKkOoDLx1gXH6xNzlfEO7Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689952;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k28YD1jKtyQtKoS5u6RjNm7qZMsicjPr9QAa+fKL/hg=;
+	b=Zutf5IhW/KcdwUVn1ZsWRypVDMxgttJN5vps0+53CozqIQbAqNzJo21Cn1U8R5jtHYDw
+	 BfW5QraXvIXfJyMGPNKUQbDE8zLJcYYUFqqyrKef77J2DZNFNlUTkzmpUW23rNZPG4l6E
+	 cCwvdoXyz0M2hZvP8MvNRullb+eUvjVw7sJHr+K7QQDGvxOIp8RtVv3mXL2H8KL7o1nfd
+	 5/0ue+1anZNlvrQCYlpYxXQ6OUWVuYbG0GjNp/EQUs94GXGyOQoh7eYnZ5mkVEnTb898S
+	 QHTZbDD5feqL+1hzfpw3VKPsGI/GoW4XgxfN90SdLg9xY/EmupBGTbUJbbN7nDmF6Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YlB7NLW8;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+	dmarc=none header.from=alpha.franken.de;
+	spf=pass smtp.mailfrom=alpha.franken.de;
+	arc=none smtp.remote-ip=193.175.24.41
+Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D093606A32F;
-	Sat, 19 Dec 2026 14:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D093606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YlB7NLW8
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4js5vG6Q9NzMlhc;
-	Sat, 19 Dec 2026 15:07:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797689258;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=W4Bk/zdnxZMgtoxOiGienLVKW7FJbobpHiOXRMufP1c=;
-	b=YlB7NLW8DFIOLA5mVZ9gpZR8grTc3fQlZpDeALmzwT+/lcr95BAm6XuBi86rz53+2RjfCe
-	SJ86Dub4JpNbmvwsjIRQhUelY2pNQCil3pU6pDzTz1y5ZvOayQWupHpehl7sp02L8/Mr7o
-	zXQY9apKD1/Qbj+FP0F33LOCecqcKKbaXCmGlgzn524flIEhGsJpBv/8sJdI3mWnWXjiU2
-	dnbWTJGYaV0T1erw90lMY3LmGzIE9cMx29Edcf3SegAIGBMy+NoB/lC6qa62m6mgFvWUE4
-	0luCLOjcIHz3E3+E81rdd4Rv/yz9kiWn+N7nR7Qj+PFdx/R8iG8Caw5RIA2iBg==
-From: "Occam" <occam@mailbox.org>
-Message-ID: <db829221-b918-4186-9600-d4198c637891@mailbox.org>
-Subject: =?us-ascii?Q?Re:_[PATCH_v4]_thunderbolt:_Call_SXFP()_on_Apple_s?=
-	=?us-ascii?Q?ystems_with_Alpine_Ridge_when_suspending?=
-To: <fbeltranmillalen@gmail.com>
-Cc: <mika.westerberg@linux.intel.com>, <andreas.noever@gmail.com>, 
-	<westeri@kernel.org>, <YehezkelShB@gmail.com>, 
-	<linux-usb@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<helgaas@kernel.org>, <bhelgaas@google.com>, 
-	<linux-pci@vger.kernel.org>, <lukas@wunner.de>, 
-	<d@rrell.co>
-Date: Sat, 19 Dec 2026 14:07:36 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514C5606A68E;
+	Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514C5606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
+Received: by elvis.franken.de (Postfix, from userid 10)
+	id 7061A10045A; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
+Received: by alpha.franken.de (Postfix, from userid 1000)
+	id 369F4C0EA2; Sat, 19 Dec 2026 15:12:49 +0100 (CET)
+Date: Sat, 19 Dec 2026 15:12:49 +0100
+From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Imre Kaloz <kaloz@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Mark Brown <broonie@kernel.org>, linux-mips@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-next@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] MIPS: PCI: xtalk-bridge: use
+ pci_assign_unassigned_bus_resources()
+Message-ID: <ayaQ4fzGSj83y7L-@alpha.franken.de>
+References: <20261208182024.3355014-1-sashal@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,53 +55,56 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="f34df5f6-4192-4b2c-ba63-9545c784cfcd"
-X-MBO-RS-ID: bd6e9103c2c0087415c
-X-MBO-RS-META: 7ecx91ec84ribq43bjoomsdiwwf5ny5q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208182024.3355014-1-sashal@kernel.org>
 
---f34df5f6-4192-4b2c-ba63-9545c784cfcd
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+On Tue, Dec 08, 2026 at 01:20:24PM -0500, Sasha Levin wrote:
+> Commit 2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()") in the
+> pci tree removes pci_bus_assign_resources(), after converting the
+> callers that tree has. Commit 258a9415889d ("MIPS: PCI: xtalk-bridge:
+> assign slots the PROM leaves unconfigured") added a new caller in the
+> mips tree, so the driver no longer builds once the two trees are merged,
+> as in linux-next:
+> 
+>   arch/mips/pci/pci-xtalk-bridge.c:701:2: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+> 
+> Call pci_assign_unassigned_bus_resources() instead, as the pci tree did
+> for ftpci100 and Dino. It also sizes the windows of any bridges on that
+> bus first, which does nothing when there are none.
+> 
+> Fixes: 258a9415889d ("MIPS: PCI: xtalk-bridge: assign slots the PROM leaves unconfigured")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+> Build tested only (ip27_defconfig and ip30_defconfig, clang), I have no
+> SGI hardware to boot it on. pci_assign_unassigned_bus_resources() is
+> already in mainline, so this can go in through the mips tree by itself.
+> 
+>  arch/mips/pci/pci-xtalk-bridge.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
+> index 8270073444933..1c5d7b10ff9db 100644
+> --- a/arch/mips/pci/pci-xtalk-bridge.c
+> +++ b/arch/mips/pci/pci-xtalk-bridge.c
+> @@ -698,7 +698,7 @@ static void bridge_setup_ppb(struct pci_dev *ppb,
+>  	pci_write_config_dword(ppb, PCI_PREF_BASE_UPPER32, 0);
+>  	pci_write_config_dword(ppb, PCI_PREF_LIMIT_UPPER32, 0);
+>  
+> -	pci_bus_assign_resources(ppb->subordinate);
+> +	pci_assign_unassigned_bus_resources(ppb->subordinate);
+>  }
+>  
+>  /* Map devio window @win, at its own address, in memory or I/O space. */
+> 
+> base-commit: da9099470a6f50142bdeecec6cd8922e58286fa3
+> -- 
+> 2.53.0
 
-Hi Francisco,
+applied to mips-next
 
-Thanks for SXFP v4. I tested a port to Fedora 45's
-7.3.9-300.fc45.x86_64 on a MacBookPro14,3. The Fedora port
-uses its Apple platform header, retains the older NHI ops API,
-and omits the newer add_links callback. It keeps the v4
-pre_suspend_noirq ordering and the CS_20 update before SXFP(0).
+Thomas.
 
-Both Alpine Ridge domains were affected. In the Fedora control,
-two external xHCI controllers reached the 65,535 ms timeout and
-disappeared. With the port, both controllers stayed available.
-The ACPI wake marker to PM: suspend exit fell from 101.652 s to
-2.361 s, and dpm_resume_noirq from 100.342 s to 1.027 s.
-These are kernel source timestamps. Both PEG links reached
-0xc74=0x1e3 after resume.
-
-Across the runs, I verified USB data transfer at all four USB-C
-ports. On the paired run, I read 16 MiB at SuperSpeed from the
-same device before and after suspend, with an identical checksum
-and no disconnect in between.
-
-The left controller still logged USBSTS 0x401, Reinit, and
-remained functional. The relative save-state ordering varied.
-In the paired trace, the right NHI began SXFP(0) about 312 us
-before the right xHCI's PCI save callback. The saved header was
-still valid. This demonstrates that the callbacks can overlap;
-it leaves the save-state race open.
-
-Thanks for the fix and for describing the ordering issue.
-
---f34df5f6-4192-4b2c-ba63-9545c784cfcd
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS7Iq0kiPIWsgkyLJJeVVR0Hme20gUCayaPqAAKCRBeVVR0Hme2
-0v5RAP9I5tEl57jnHnC1XkekJlGcBYOHtXoZQVCbYtq7HojfAQEApdpqTFEJcCMc
-bOfFvKdHmV/Clct/xi/BKZXfXPBKhAQ=
-=DQhB
------END PGP SIGNATURE-----
-
---f34df5f6-4192-4b2c-ba63-9545c784cfcd--
+-- 
+Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
+good idea.                                                [ RFC1925, 2.3 ]
