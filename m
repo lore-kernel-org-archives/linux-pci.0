@@ -1,51 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689952;
-	b=nYHleWpRVoMf+ScojeCm4bvbZ3mAZPDlQxtiVcpv4mhbilRTLAf+/w/Bjxol43U5oYbl
-	 8cTvb/74ArWFFZK4mxaSYoCMdGzG+8ksEVOOX5tyW2mTg7T4jd0szoaqc0p9XadLpgxqC
-	 JQKbgA8X22crhz9DQ2ikaRLzMQBTSrKs4+naKQsFuTs2Gq3fjCywRGGLvg5LZ0QVJuXsf
-	 htYI3pgKXBFRo/T1kuQH2W9A1vgPakNjbdZCj3fgbu7O5K8SQ0EIWloPh2whGIDhT6k6d
-	 Iu/Y1D67k3YY9nYI+oAZIcKuBfMI0/7ctahi1C8gXgwcxLaUPtaxeCDpG6/rSb+nHUw==
+	t=1797691309;
+	b=mxFyG0dUKLxZxzIpje4flK08Wh3n3CCv2ZyNjCy0PlVrxBqfaj/gT+UgWIb1u0GjWgx/
+	 KtkiOdn3+TCdfTa15t1ktHT9b5ICr7A9vgGYZDV3/QWaeC/l6ldgTP7Zvnsfj/7Bp+TTT
+	 xsuuI1tK82AysJ6FNoo1IGVKuWT9n+mQNMswhu8h0CZLnVgullVr3KWpeK9JCkTlH433S
+	 nmLp0LD59LqOdPcXnOfrArn9C5LvVRrD6fpQ7JOxf15o2/C7sU1l9G8AIf6xhYDwa75yL
+	 22voVM9WGsf79yTAmHke8AjgTFt81OFANY2IMQWMI6vB4ealaqoPuPBw7iCLbREZRtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689952;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797691309;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k28YD1jKtyQtKoS5u6RjNm7qZMsicjPr9QAa+fKL/hg=;
-	b=Zutf5IhW/KcdwUVn1ZsWRypVDMxgttJN5vps0+53CozqIQbAqNzJo21Cn1U8R5jtHYDw
-	 BfW5QraXvIXfJyMGPNKUQbDE8zLJcYYUFqqyrKef77J2DZNFNlUTkzmpUW23rNZPG4l6E
-	 cCwvdoXyz0M2hZvP8MvNRullb+eUvjVw7sJHr+K7QQDGvxOIp8RtVv3mXL2H8KL7o1nfd
-	 5/0ue+1anZNlvrQCYlpYxXQ6OUWVuYbG0GjNp/EQUs94GXGyOQoh7eYnZ5mkVEnTb898S
-	 QHTZbDD5feqL+1hzfpw3VKPsGI/GoW4XgxfN90SdLg9xY/EmupBGTbUJbbN7nDmF6Ng==
+	bh=gRlQoMluu/EBSw1tE2T1+vFpB8qlnZ6PZguCcLoA6WM=;
+	b=i/5766qeeIfrRrz2gENnMxek3GlKF4HGbJ4J9CEXWUVnr2OfXpud4Ux+5tZfQJBIm3qm
+	 LinXsFZhQ5ICOuWObSJ02GhCUzomgrmlWSCZBFAk0wplPiMczaTS71UzNiDE64ZYYKmb0
+	 yoaOgW7VV4bKlfTSm/cmxGEoLED0xY/sNH6IUxP8pb1a/7qwwyKEwe5JAwX/LtFA8AK59
+	 m/D0wtcEcag04/F18lZofkHlNeCUkmreRBvpGmHtYW62D4KnCV0hqzROiNufIVjU/jpg3
+	 JbIVBv5JK44MnEgSsvr4d2JJJ4iwR5CzNcMk8X9+L+907HMO/un9rSbDlhTtt6IntJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIJzbsM1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514C5606A68E;
-	Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514C5606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id 7061A10045A; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 369F4C0EA2; Sat, 19 Dec 2026 15:12:49 +0100 (CET)
-Date: Sat, 19 Dec 2026 15:12:49 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Imre Kaloz <kaloz@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Mark Brown <broonie@kernel.org>, linux-mips@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-next@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MIPS: PCI: xtalk-bridge: use
- pci_assign_unassigned_bus_resources()
-Message-ID: <ayaQ4fzGSj83y7L-@alpha.franken.de>
-References: <20261208182024.3355014-1-sashal@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE7B606A332;
+	Sat, 19 Dec 2026 14:41:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIJzbsM1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB1D61F000D9;
+	Sat, 19 Dec 2026 14:41:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797691309;
+	bh=gRlQoMluu/EBSw1tE2T1+vFpB8qlnZ6PZguCcLoA6WM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WIJzbsM1mlrbO1KB1PAKSridTD69rR70WGqlXLz1hLs0oXwn3aHyS32zCNUeS4qaZ
+	 W59nbX9h0+bv4BM5uxA68A4sU6HhxiSJ1xykBBrCOLGWleBWaBqv8WyFTg33Zr6SEG
+	 2hhBmIelXML/Cc+PxO0MAMiGLgdwcQYnjuU313Vofn7SMZwp669X0eAUnFdMVibSep
+	 oBp929Wz//9kSM47jQpuERLhEuU6oOrtp2gtNzfmwirNH31BJqQMfZb9JRHK3LC806
+	 iV13ME4m7FVo7RETUXV9I8zUfG3LVnWGJgTGOcxNMTKH+DzG1N/QN6ClUtTQ3dXlFp
+	 iGSYdObwm30tg==
+Date: Sat, 19 Dec 2026 16:41:44 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Jiahao Luo <luojiahao.fs@bytedance.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	Logan Gunthorpe <logang@deltatee.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Ankit Agrawal <ankita@nvidia.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] PCI/P2PDMA: Reject allocations from pool-less providers
+Message-ID: <20261219144144.GL32164@unreal>
+References: <20261219132230.1787146-1-luojiahao.fs@bytedance.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,54 +60,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208182024.3355014-1-sashal@kernel.org>
+In-Reply-To: <20261219132230.1787146-1-luojiahao.fs@bytedance.com>
 
-On Tue, Dec 08, 2026 at 01:20:24PM -0500, Sasha Levin wrote:
-> Commit 2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()") in the
-> pci tree removes pci_bus_assign_resources(), after converting the
-> callers that tree has. Commit 258a9415889d ("MIPS: PCI: xtalk-bridge:
-> assign slots the PROM leaves unconfigured") added a new caller in the
-> mips tree, so the driver no longer builds once the two trees are merged,
-> as in linux-next:
+On Sat, Dec 19, 2026 at 09:22:30PM +0800, Jiahao Luo wrote:
+> pcim_p2pdma_init() sets pdev->p2pdma without creating a gen_pool; only
+> pci_p2pdma_add_resource() creates the pool.  pci_alloc_p2pmem() and
+> pci_p2pmem_virt_to_bus() only test pdev->p2pdma for NULL before they
+> dereference p2pdma->pool, so a pool-less provider causes a NULL pointer
+> dereference.  
+
+Yes, it is by design. These functions are for pool-capable provider
+only.
+
+> For example, pci_alloc_p2pmem() calls
+> gen_pool_alloc_owner(p2pdma->pool, ...), which evaluates pool->algo and
+> pool->data on the NULL pool.
 > 
->   arch/mips/pci/pci-xtalk-bridge.c:701:2: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+> Drivers that only need P2P mapping call pcim_p2pdma_init() and leave
+> the provider without a pool: vfio-pci and mlx5_ib.  A caller can hold a
+> reference to a device that was a pool-backed provider earlier and is
+> later rebound to one of these drivers.
+
+It is unclear what your AI wanted to say here. The "rebound" as you call
+should be done after full unbound/release/bound/init scheme.
+
 > 
-> Call pci_assign_unassigned_bus_resources() instead, as the pci tree did
-> for ftpci100 and Dino. It also sizes the windows of any bridges on that
-> bus first, which does nothing when there are none.
+> This is reachable through the NVMe target over the RDMA transport:
+> nvmet_rdma sets req->p2p_client, so nvmet_p2pmem_ns_add_p2p() stores
+> a struct pci_dev reference in ctrl->p2p_ns_map, and nothing drops it
+> when the provider device is unbound.
+
+"If" that is correct, the fix is in nvmet, but I'm not sure that it is
+right.
+
+> If that device is then rebound to
+> vfio-pci, the next I/O on the namespace runs
+> nvmet_req_alloc_p2pmem_sgls() -> pci_p2pmem_alloc_sgl() ->
+> pci_alloc_p2pmem() on the pool-less provider.
 > 
-> Fixes: 258a9415889d ("MIPS: PCI: xtalk-bridge: assign slots the PROM leaves unconfigured")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> pci_has_p2pmem() already requires a pool for the same reason, 
+
+No, the reason is completely different, it is there because
+pci_p2pmem_find_many() iterates over ALL devices in the system.
+
+> so that pci_p2pmem_find_many() never returns a pool-less provider.  Apply the
+> same test to the allocation path so both helpers fail gracefully.
+> 
+> Fixes: 372d6d1b8ae3 ("PCI/P2PDMA: Refactor to separate core P2P functionality from memory allocation")
+> Cc: stable@vger.kernel.org
+
+AI slop targeted for the stable@ :(.
+
+> Signed-off-by: Jiahao Luo <luojiahao.fs@bytedance.com>
 > ---
-> Build tested only (ip27_defconfig and ip30_defconfig, clang), I have no
-> SGI hardware to boot it on. pci_assign_unassigned_bus_resources() is
-> already in mainline, so this can go in through the mips tree by itself.
+>  drivers/pci/p2pdma.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 > 
->  arch/mips/pci/pci-xtalk-bridge.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
-> index 8270073444933..1c5d7b10ff9db 100644
-> --- a/arch/mips/pci/pci-xtalk-bridge.c
-> +++ b/arch/mips/pci/pci-xtalk-bridge.c
-> @@ -698,7 +698,7 @@ static void bridge_setup_ppb(struct pci_dev *ppb,
->  	pci_write_config_dword(ppb, PCI_PREF_BASE_UPPER32, 0);
->  	pci_write_config_dword(ppb, PCI_PREF_LIMIT_UPPER32, 0);
+> diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+> index 00b9644626da..0257c8f39583 100644
+> --- a/drivers/pci/p2pdma.c
+> +++ b/drivers/pci/p2pdma.c
+> @@ -1724,11 +1724,12 @@ void *pci_alloc_p2pmem(struct pci_dev *pdev, size_t size)
+>  	/*
+>  	 * Pairs with synchronize_rcu() in pci_p2pdma_release() to
+>  	 * ensure pdev->p2pdma is non-NULL for the duration of the
+> -	 * read-lock.
+> +	 * read-lock.  A provider registered with pcim_p2pdma_init()
+> +	 * has no pool to allocate from.
+>  	 */
+>  	rcu_read_lock();
+>  	p2pdma = rcu_dereference(pdev->p2pdma);
+> -	if (unlikely(!p2pdma))
+> +	if (unlikely(!p2pdma || !p2pdma->pool))
+>  		goto out;
 >  
-> -	pci_bus_assign_resources(ppb->subordinate);
-> +	pci_assign_unassigned_bus_resources(ppb->subordinate);
->  }
+>  	ret = (void *)gen_pool_alloc_owner(p2pdma->pool, size, (void **) &ref);
+> @@ -1776,7 +1777,7 @@ pci_bus_addr_t pci_p2pmem_virt_to_bus(struct pci_dev *pdev, void *addr)
+>  		return 0;
 >  
->  /* Map devio window @win, at its own address, in memory or I/O space. */
-> 
-> base-commit: da9099470a6f50142bdeecec6cd8922e58286fa3
+>  	p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
+> -	if (!p2pdma)
+> +	if (!p2pdma || !p2pdma->pool)
+>  		return 0;
+>  
+>  	/*
 > -- 
-> 2.53.0
-
-applied to mips-next
-
-Thomas.
-
--- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+> 2.20.1
