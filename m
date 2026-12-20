@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775885;
-	b=KGxmUaQ3Jq/4DlEC2lVR/BdSAefoad5JM1wgH0fbMnSD6B2XNEqU0DPQfIIX/K0Cv0WB
-	 rKyuq/0a7EN+GHUcz+0sXCntMDz5ToR+NTBP7mX4/7yO+1FkqpZo/WchylTxla/u6XYq4
-	 3Rvk8kP2AmvOYqmRAcKmTZ0qcEZUfEmRnDQ0krQzTDx760rr9+gqmZYmQAm9wwOoRK7RV
-	 cfmCT/lyxBsKzp/BRyojYCEyNCrNwqhmtVqmcZdY0XEgF2hdEZyiQSuAXUXCk1qEtLF2I
-	 Pgjxet+77orv9qGLwnqb1ZOTzEctrHUo84zC9N2BIQIGFRw/+l3u8OmGnDh9a0hLK8w==
+	t=1797776300;
+	b=OYufFQcNT6rQuPmT4hHJHPR8Iol64Bnq5/Rh2/PQfh00i4UBAtZNJqV8ggWLabCoQ/zd
+	 9jkzysJ6h1CV1KSH13Gopw1c8pN+IzH1ZZG5x97QRaaSvuns19GcMQVWKt2f0y8HGM+Dw
+	 2b3E/ni9lcJiv/Ri7RNcoXbFZuQ8C0XcmAqoMMm1l+dytaK2/eob55O+rgQRPtAGrOFWD
+	 6QBDp/Eb9pUOnekGYc8+cLX5HMKMQ4+Pkajcvl4/Facb4xSr66cqv+jDeibSpkZaTZ4C0
+	 bCTSuV2fsBwq0+wXA16vgC8ZXudEXzrEamSP28xPJSPvlFUdpMve+aWhtd8mRdPyFlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775885;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=GF76AAv42xu4uh7pPP7qbjjcjjCRL9FUYBKMcKyeaAo=;
-	b=5Nv5EYownlvlrU7C/AdHynah87z2nluQA4uzk0AumpO0PYSQztoxlpSQx0ukMv8Xs55N
-	 nZDqdTyKAPOT5rVMvYgtsbdRSyAVBkpbhmcdJ3lvUzrjKAnMUPDqp5aryECwC10TQGwj6
-	 /9LkDgaA1jjfJ4u/4RZVWkNuGq31Zj6+GUwVtYhQz6DVssjPlX2n2eyUOTWhI96GYEqs+
-	 C6iUinLEDqX9RDVaIkQnInmICUT5ioHz3eKCXHP+V68qovP8qkqlx6G/1IZobohf3NysD
-	 cjXMKfHh1LCTW1y5jRwUqWe+zw8gFlV/kA8mZYCMpptHPQrYf0x6JlQmXbZbUn1LeRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776300;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cXgvTiuk1GcMKgzhDN0EiDR0ch34D456AXHJ4sLwACc=;
+	b=j+2O9A0PwxUMuUYCQdEalpuSHUYOoAF7hZRCgHyMEZ7RyxuRxCJF93FhX1otuNBmQuen
+	 8k3XPMiWq2EWTOL792oHbAW+V/p9Bcoe4G2i0vt9avqt99ErRhdu1oa1JD4M2moTlB+pO
+	 xO2GkVDHdsqJHciNO3aiLpPwvwVYWC1gR1FYdzDnBmsJyNOwn6yhwd+1NeSK6f9iz11gQ
+	 jacUQvBOHmJFNaBo0eEp6ajtStiIGUP8VEzIBisXCoXklK9tRdjQCCHLZ8yzwpNl4LbQg
+	 JxfG79xpZg7fPZixxT8J44CT+7C7HWJO4dXORC3YDDxspqleWB7jWwlRlxRjVkjyGBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Tv19cRb9;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=schinagl.nl;
+	spf=pass smtp.mailfrom=schinagl.nl;
+	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=kbHosSkW;
+	arc=none smtp.remote-ip=185.238.129.13
+Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D50606A31A;
-	Sun, 20 Dec 2026 14:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D50606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484D9606A31A;
+	Sun, 20 Dec 2026 14:18:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Tv19cRb9
-Received: from PC-202605011814.localdomain (unknown [58.241.16.34])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7192946e0;
-	Sun, 20 Dec 2026 22:11:16 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=kbHosSkW
+Received: from localhost (7of9.are-b.org [127.0.0.1])
+	by 7of9.schinagl.nl (Postfix) with ESMTP id 0D60522D552D;
+	Sun, 20 Dec 2026 15:18:17 +0100 (CET)
+X-Virus-Scanned: amavisd-new at schinagl.nl
+Received: from 7of9.schinagl.nl ([127.0.0.1])
+	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
+	with LMTP id JquY4LQnjAB2; Sun, 20 Dec 2026 15:18:16 +0100 (CET)
+Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
+	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 37D1722D552A;
+	Sun, 20 Dec 2026 15:18:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
+	t=1797776295;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=ezWstaqDpwbkX8KLNP/3pblzLJ9Me8LDuHLpZEwDKhQ=;
+	b=kbHosSkWjkNNJ2bMu8Z/9NulJ/PGvQttJHSdCCrKivQv5HnW6IcfGnproX4YhqBI7QJrsl
+	cqg64tWHsf5oWzi9OJRS6eBXiEatHOFCWNtTDVGQi2fZylQ5VWmorf8hG+mx2eGt5nfbKQ
+	bS3tHypXg1GHLekyJoLHwgpBfJwWQL/jblb1tFTokPBsyncUll2ALo7M8LS9DK6C92z0C1
+	BopjyhPZwvSYpNG6DMSHa764sk8vch0TGd6zfKZmFHTd3DA7QtTgpQ+2wtXkInEPXDf99H
+	lZCvkuFTlFLA19ncOxQdFlZOukgq9MCVOVsIcYhi9DiO4Qn+izrURpEXNr7ASg==
+From: Oliver Schinagl <oliver+list@schinagl.nl>
 To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Priyank Rathod <rathodpriyank@google.com>,
+Cc: Oliver Schinagl <oliver@schinagl.nl>,
 	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	Ziwen Wang <ziwenwang@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] PCI: shpchp: Fix poll timer teardown and cleanup ordering
-Date: Sun, 20 Dec 2026 23:11:15 +0900
-Message-Id: <20261220141115.4186657-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] PCI/PM: Restore bridge bus numbers before platform power-up
+Date: Sun, 20 Dec 2026 15:18:06 +0100
+Message-ID: <20261220141807.22462-1-oliver+list@schinagl.nl>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,274 +73,79 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293cae0b103a1kunm35f1c9a1b6167
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZThlMVh0fSB4fSkxNT0NMGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJT0pVSk1VSE9ZV1kWGg8SFR0UWUFZT0tIVUpLSEpPSE
-	xVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=Tv19cRb9aCoaW3ooqYmd2sAiVit2DokvfUh4vVPNF13gsqCXsiMxcldlkUMPphYSlD4mfFuAXq0rYPzx/1G7/HeNk1XqOFIHMMlM78V4gB+cmVI3MbQ3EOPAeO4yH3JUI1QsGoSoZHTlaQVIfXevD3oUXvLJJtSMQ6V9qCVAZr4=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=GF76AAv42xu4uh7pPP7qbjjcjjCRL9FUYBKMcKyeaAo=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: quoted-printable
 
-When shpchp is loaded with shpchp_poll_mode=1, int_poll_timeout()
-calls shpc_isr(0, ctrl) and unconditionally rearms ctrl->poll_timer via
-start_int_poll_timer() -> add_timer(). However, shpchp_release_ctlr()
-cancels the timer with asynchronous timer_delete(), which neither waits
-for an in-flight callback on another CPU nor prevents rearming before
-iounmap(ctrl->creg) and kfree(ctrl) in shpc_remove() and shpc_probe()
-error paths.
+From: Oliver Schinagl <oliver@schinagl.nl>
 
-In addition, teardown has several ordering races:
-- shpchp_release_ctlr() calls cleanup_slots(ctrl) before stopping the
-  poll timer or quiescing slot event dispatch (and shpc_probe() also
-  calls cleanup_slots(ctrl) before shpchp_release_ctlr() on the sysfs
-  creation error path), allowing shpc_isr() to traverse ctrl->slot_list
-  and access freed slots or destroyed workqueues. Meanwhile, freeing the
-  IRQ before cleanup_slots(ctrl) in default interrupt mode would break
-  CMD_INTR_PENDING wakeups for shpc_wait_cmd() while draining in-flight
-  SHPC commands.
-- cleanup_slots() deletes each slot from ctrl->slot_list before
-  deregistering sysfs and draining slot->wq, so a draining remove_board()
-  calling shpchp_find_slot() can hit NULL or traverse a removed node. It
-  also uses non-sync cancel_delayed_work() before draining slot->wq,
-  allowing an already-queued INT_BUTTON_PRESS item to re-arm the 5 s
-  slot->work timer right before slot->wq and slot are freed.
-- Masking SLOT_REG(i) or SERR_INTR_ENABLE while shpc_isr() can still run
-  races with shpc_isr()'s read-modify-write updates to those registers.
-- shpchp_poll_mode is a 0644 writable module parameter; changing it
-  between shpc_init() and shpchp_release_ctlr() causes teardown to skip
-  poll_timer deletion or run it on an uninitialized timer while leaking
-  or falsely freeing the IRQ.
+After S3 the bus number register of a PCI bridge is back at its reset
+value of 0 until pci_restore_state() writes the saved copy. On resume,
+pci_pm_default_resume_early() calls into the platform first, through
+pci_power_up() and platform_pci_set_power_state(), and restores the
+saved state only afterwards.
 
-Snapshot ctrl->poll_mode in shpc_init(). In shpchp_release_ctlr(), set
-ctrl->releasing and call timer_shutdown_sync() (in poll mode) or
-synchronize_irq() (in interrupt mode) before cleanup_slots(ctrl),
-skipping slot event dispatch in shpc_isr() while ctrl->releasing is set
-so CMD_INTR_PENDING wakeups and RW1C slot status clears continue working
-during drain. In cleanup_slots(), run a first pass over ctrl->slot_list
-to deregister sysfs, flush slot->wq (draining any queued
-INT_BUTTON_PRESS items), synchronously cancel slot->work with
-cancel_delayed_work_sync(), and destroy slot->wq before unlinking and
-freeing slots in a second pass. After cleanup_slots() finishes, free the
-IRQ so shpc_isr() can no longer run, mask all slot and controller
-interrupts/SERRs, and then disable MSI. Also drop the premature
-err_cleanup_slots step in shpc_probe().
+Firmware may need those bus numbers in the power-up method. On
+Broadwell-era MacBooks (tested on a MacBookPro12,1) the _PS0 method of
+the root port that holds the AHCI SSD (RP06) polls the class code of
+the SSD behind it, until the link is up and the class reads as mass
+storage, for at most one second. AML locates the device below the
+bridge through its secondary bus number, so with that still 0 the class
+never matches, and every resume waits the full second:
 
-An LLM assisted with this patch.
+  pcieport 0000:00:1c.5: PM: pci_pm_resume_noirq returned 0 after 1074549=
+ usecs
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org # v6.2+
-Link: https://lore.kernel.org/r/c7d31a4.1b587.1a18b257651.Coremail.xuhx@hust.edu.cn
-Co-developed-by: Ziwen Wang <ziwenwang@seu.edu.cn>
-Signed-off-by: Ziwen Wang <ziwenwang@seu.edu.cn>
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Write the saved bus number register back before powering up a bridge.
+pci_restore_state() then finds it already in place. With this, the root
+port above resumes in about 70 ms, the fixed delay in _PS0.
+
+Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
 ---
-Changes in v3 (addressing review feedback from Priyank Rathod):
-- Reorder cleanup_slots() into two passes: deregister sysfs,
-  flush_workqueue(slot->wq), cancel_delayed_work_sync(&slot->work), and
-  destroy_workqueue(slot->wq) while ctrl->slot_list stays intact (so
-  draining remove_board() calls to shpchp_find_slot() cannot hit NULL or
-  a removed list node and queued INT_BUTTON_PRESS items cannot re-arm
-  slot->work after cancel), then unlink and free all slots.
-- Move SLOT_REG(i) and SERR_INTR_ENABLE masking after
-  timer_shutdown_sync()/free_irq() (and before pci_disable_msi()) so
-  register read-modify-write updates cannot race with shpc_isr().
-- Drop non-standard Assisted-by trailer (kept disclosure in prose).
-- Link to v2: https://lore.kernel.org/all/20261217082106.2056676-1-runyu.xiao@seu.edu.cn/
+I've been using this for a while and it's shaving a good second of my
+suspend/resume time. I'm not sure how this affects others of course,
+according to my AI Assistant, who helped me figure this out and solve
+it, stated that this was a _PS0 bug that should be solved, and not a
+macbook 'guard'.
 
-Changes in v2:
-- Keep CMD_INTR_PENDING wakeups and IRQ registration active during
-  cleanup_slots() in interrupt mode so in-flight workqueue items and
-  sysfs callers issuing shpc_write_cmd() do not stall for the 1000 ms
-  timeout.
-- Add ctrl->releasing and synchronize_irq() before cleanup_slots() to
-  stop slot event dispatch while still clearing RW1C slot status bits.
-- Link to v1: https://lore.kernel.org/all/20261214055035.643728-1-runyu.xiao@seu.edu.cn/
+As I don't follow the list, please be so kind to include me in the CC.
 
- drivers/pci/hotplug/shpchp.h      |  2 ++
- drivers/pci/hotplug/shpchp_core.c | 14 ++++----
- drivers/pci/hotplug/shpchp_hpc.c  | 55 +++++++++++++++++--------------
- 3 files changed, 41 insertions(+), 30 deletions(-)
+ drivers/pci/pci-driver.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/drivers/pci/hotplug/shpchp.h b/drivers/pci/hotplug/shpchp.h
-index a425530e09393..9813231d45c4a 100644
---- a/drivers/pci/hotplug/shpchp.h
-+++ b/drivers/pci/hotplug/shpchp.h
-@@ -86,6 +86,8 @@ struct controller {
- 	unsigned long mmio_size;
- 	void __iomem *creg;
- 	struct timer_list poll_timer;
-+	bool poll_mode;
-+	bool releasing;
- };
- 
- /* Define AMD SHPC ID  */
-diff --git a/drivers/pci/hotplug/shpchp_core.c b/drivers/pci/hotplug/shpchp_core.c
-index 8d6f8eea599d5..57697807a0c15 100644
---- a/drivers/pci/hotplug/shpchp_core.c
-+++ b/drivers/pci/hotplug/shpchp_core.c
-@@ -127,11 +127,15 @@ void cleanup_slots(struct controller *ctrl)
- {
- 	struct slot *slot, *next;
- 
-+	list_for_each_entry(slot, &ctrl->slot_list, slot_list) {
-+		pci_hp_deregister(&slot->hotplug_slot);
-+		flush_workqueue(slot->wq);
-+		cancel_delayed_work_sync(&slot->work);
-+		destroy_workqueue(slot->wq);
-+	}
-+
- 	list_for_each_entry_safe(slot, next, &ctrl->slot_list, slot_list) {
- 		list_del(&slot->slot_list);
--		cancel_delayed_work(&slot->work);
--		destroy_workqueue(slot->wq);
--		pci_hp_deregister(&slot->hotplug_slot);
- 		kfree(slot);
- 	}
+diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+index 7efe808..e589b1b 100644
+--- a/drivers/pci/pci-driver.c
++++ b/drivers/pci/pci-driver.c
+@@ -609,8 +609,26 @@ static void pci_pm_default_resume(struct pci_dev *pc=
+i_dev)
+ 	pci_enable_wake(pci_dev, PCI_D0, false);
  }
-@@ -282,13 +286,11 @@ static int shpc_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 
- 	rc = shpchp_create_ctrl_files(ctrl);
- 	if (rc)
--		goto err_cleanup_slots;
-+		goto err_out_release_ctlr;
- 
- 	pdev->shpc_managed = 1;
- 	return 0;
- 
--err_cleanup_slots:
--	cleanup_slots(ctrl);
- err_out_release_ctlr:
- 	shpchp_release_ctlr(ctrl);
- err_out_free_ctrl:
-diff --git a/drivers/pci/hotplug/shpchp_hpc.c b/drivers/pci/hotplug/shpchp_hpc.c
-index 183bf43510a10..b4d1bf6e2187c 100644
---- a/drivers/pci/hotplug/shpchp_hpc.c
-+++ b/drivers/pci/hotplug/shpchp_hpc.c
-@@ -268,7 +268,7 @@ static inline int shpc_wait_cmd(struct controller *ctrl)
- 	unsigned long timeout = msecs_to_jiffies(1000);
- 	int rc;
- 
--	if (shpchp_poll_mode)
-+	if (ctrl->poll_mode)
- 		rc = shpc_poll_ctrl_busy(ctrl);
- 	else
- 		rc = wait_event_interruptible_timeout(ctrl->queue,
-@@ -539,8 +539,20 @@ void shpchp_release_ctlr(struct controller *ctrl)
- 	int i;
- 	u32 slot_reg, serr_int;
- 
-+	WRITE_ONCE(ctrl->releasing, true);
-+	if (ctrl->poll_mode)
-+		timer_shutdown_sync(&ctrl->poll_timer);
-+	else
-+		synchronize_irq(ctrl->pci_dev->irq);
+
++/*
++ * Firmware power-up methods may access devices below a bridge, which th=
+ey
++ * find through its bus numbers, so put those back before powering it up=
+.
++ */
++static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
++{
++	u32 saved, val;
 +
-+	cleanup_slots(ctrl);
++	if (pci_dev->hdr_type !=3D PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_sa=
+ved)
++		return;
 +
-+	if (!ctrl->poll_mode)
-+		free_irq(ctrl->pci_dev->irq, ctrl);
++	saved =3D pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
++	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
++	if (val !=3D saved && !PCI_POSSIBLE_ERROR(val))
++		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
++}
 +
- 	/*
--	 * Mask event interrupts and SERRs of all slots
-+	 * Mask event interrupts and SERRs of all slots and controller after
-+	 * shpc_isr() can no longer run and race on register read-modify-write.
- 	 */
- 	for (i = 0; i < ctrl->num_slots; i++) {
- 		slot_reg = shpc_readl(ctrl, SLOT_REG(i));
-@@ -552,23 +564,14 @@ void shpchp_release_ctlr(struct controller *ctrl)
- 		shpc_writel(ctrl, SLOT_REG(i), slot_reg);
- 	}
- 
--	cleanup_slots(ctrl);
--
--	/*
--	 * Mask SERR and System Interrupt generation
--	 */
- 	serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
- 	serr_int |= (GLOBAL_INTR_MASK  | GLOBAL_SERR_MASK |
- 		     COMMAND_INTR_MASK | ARBITER_SERR_MASK);
- 	serr_int &= ~SERR_INTR_RSVDZ_MASK;
- 	shpc_writel(ctrl, SERR_INTR_ENABLE, serr_int);
- 
--	if (shpchp_poll_mode)
--		timer_delete(&ctrl->poll_timer);
--	else {
--		free_irq(ctrl->pci_dev->irq, ctrl);
-+	if (!ctrl->poll_mode)
- 		pci_disable_msi(ctrl->pci_dev);
--	}
- 
- 	iounmap(ctrl->creg);
- 	release_mem_region(ctrl->mmio_base, ctrl->mmio_size);
-@@ -759,7 +762,7 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
- 
- 	ctrl_dbg(ctrl, "%s: intr_loc = %x\n", __func__, intr_loc);
- 
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/*
- 		 * Mask Global Interrupt Mask - see implementation
- 		 * note on p. 139 of SHPC spec rev 1.0
-@@ -798,24 +801,26 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
- 		ctrl_dbg(ctrl, "Slot %x with intr, slot register = %x\n",
- 			 hp_slot, slot_reg);
- 
--		if (slot_reg & MRL_CHANGE_DETECTED)
--			shpchp_handle_switch_change(hp_slot, ctrl);
-+		if (!READ_ONCE(ctrl->releasing)) {
-+			if (slot_reg & MRL_CHANGE_DETECTED)
-+				shpchp_handle_switch_change(hp_slot, ctrl);
- 
--		if (slot_reg & BUTTON_PRESS_DETECTED)
--			shpchp_handle_attention_button(hp_slot, ctrl);
-+			if (slot_reg & BUTTON_PRESS_DETECTED)
-+				shpchp_handle_attention_button(hp_slot, ctrl);
- 
--		if (slot_reg & PRSNT_CHANGE_DETECTED)
--			shpchp_handle_presence_change(hp_slot, ctrl);
-+			if (slot_reg & PRSNT_CHANGE_DETECTED)
-+				shpchp_handle_presence_change(hp_slot, ctrl);
- 
--		if (slot_reg & (ISO_PFAULT_DETECTED | CON_PFAULT_DETECTED))
--			shpchp_handle_power_fault(hp_slot, ctrl);
-+			if (slot_reg & (ISO_PFAULT_DETECTED | CON_PFAULT_DETECTED))
-+				shpchp_handle_power_fault(hp_slot, ctrl);
-+		}
- 
- 		/* Clear all slot events */
- 		slot_reg &= ~SLOT_REG_RSVDZ_MASK;
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
-  out:
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/* Unmask Global Interrupt Mask */
- 		serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
- 		serr_int &= ~(GLOBAL_INTR_MASK | SERR_INTR_RSVDZ_MASK);
-@@ -987,7 +992,9 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
- 
--	if (shpchp_poll_mode) {
-+	ctrl->poll_mode = READ_ONCE(shpchp_poll_mode);
-+
-+	if (ctrl->poll_mode) {
- 		/* Install interrupt polling timer. Start with 10 sec delay */
- 		timer_setup(&ctrl->poll_timer, int_poll_timeout, 0);
- 		start_int_poll_timer(ctrl, 10);
-@@ -1028,7 +1035,7 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
- 			      CON_PFAULT_INTR_MASK | SLOT_REG_RSVDZ_MASK);
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/* Unmask all general input interrupts and SERR */
- 		tempdword = shpc_readl(ctrl, SERR_INTR_ENABLE);
- 		tempdword &= ~(GLOBAL_INTR_MASK | COMMAND_INTR_MASK |
--- 
-2.34.1
+ static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
+ {
++	pci_pm_restore_busnrs(pci_dev);
+ 	pci_pm_power_up_and_verify_state(pci_dev);
+ 	pci_restore_state(pci_dev);
+ 	pci_pme_restore(pci_dev);
+--
+2.56.1
 
