@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776521;
-	b=ejv8qr2DGRHtAgKaWPR4tgDoGiqFfTIKRLAYI7Hgc/6TYlqiqF9IpsrOZXF+vUHQzvwM
-	 /stM4qOJtmYtPX79Dy2JSckpvc/AemzGuOIZqQ/6Aq1Xo37Cub7Pnn0+1PDR2OngGZAN1
-	 yV0VUDHn0Ea5I6CK9G9BWjnx1FUX8xn+mY2AHm09wY6qAPoFHLCbGO3Zo9hCSGQpUF3w/
-	 3HUZhbzfvr4l1cPg1Bb9cjFowQhmp2bxkhuX3M3q6ldbIlNf+YK0wOwYbNqSwCfEx6xPW
-	 RzP54xmqH8ZGqoS49jI8or1MGuu3f7+1FK2edHikiPiEwjReeE+pXtbPc/s70+z5jyA==
+	t=1797776899;
+	b=012T++bcVeWcNgIKlYtji27CUBsM4ncxvajhUr3xjfMe89khSAON+psMvmDyUauBfQ2s
+	 P+zodWpXqTqy3YCLEnwUbakWeuYOObwICEDKeAgodo1rRTRNIykHkSKCc7rZTzyVBKzTV
+	 o4g38ZzToj3A4XhxlCtp3JEtBnbV3BmifTqx0rNCpXAVHzq1lp1VBjg+2HbNDLeUH2ZgO
+	 Mjob5q7n7vetIieTmW5p+EMvdBJc/rQCWY8xOl3JhiIlJxg2fI4FjiMqD0ojZNeEvNwsw
+	 CTK+hMVopU1GdMsZ8Ev1u3dBAfGF+4a6JJnxtqm4Ptfsmz1d3YxiW+kMQOb+VXMLoAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776899;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=n5/j3fBImRdcwEuHUw5K9w9+DAipTtk19tOnDdeJWLI=;
-	b=iD+ZWIZpgOX7Lta43nlmeie569d7pmle08zzfJ/rg98XyE1RgN3bZB4nLgimzQoQ3jvE
-	 ecn3d97RQ1Q/7Y6U5wnlK2i8xCGRD9IsMNcZv138P+A9v0dQDV+rNCG6smScx2a0055+r
-	 PAC6wozUUZQql5ZHLLQTaZlcLJFYfp/Id9slyM0WW8LS7tB0cKQcAP/PST/A0+klo0/gX
-	 KvT5KDQzHp6SvPhJPT/tQyG20Mk0BFBLc28llKicSbzjOoGi7D09Ew+Uwb/eqEtybegC7
-	 IGJW2PXBCGHObuXCjjnoDFCBwONK/1w1I9sh1IzUN2YpKHuckfT1yWeewpMu9lSArbg==
+	bh=GdoCBEHca1FdBWpOG/stfJdOp2UCOvhYtY7JVrHhnaw=;
+	b=PclOyp0eztn7bkSQEfgkmZZhtcqbnVFomU8fK01Zszab7wR1vdea0rw+dQhxU3SJKWQt
+	 VmnV3Wdmxl4U9pSl+apqGsTUoqXIwwqNd5y7Skdg1IQPQUPD+GUorr7dtjd+tz00SRQv8
+	 a9OLtm54gHxQO2csQC3XCvkVZoSdsLGPGW2IvGyvP8couD0ntB0egIrzZUR8ktQPD1W4K
+	 lhTy4R17LxXfqJrv3uT2HRD/6b7sDMwKXjcalkkqKiiXDhTABUxs1iMdqrzHbOZA77SYY
+	 0RCcRm16sO/Ss7athBsV2RpFY2JuMlBJGZ8pcwBLkWwz28ipMvkIRt53FD3bwFC1mGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OR8W9tjZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlA6YfXA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91857606A31A
-	for <linux-pci@vger.kernel.org>; Sun, 20 Dec 2026 14:22:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B54606A31A
+	for <linux-pci@vger.kernel.org>; Sun, 20 Dec 2026 14:28:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OR8W9tjZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5653A1F000D9;
-	Sun, 20 Dec 2026 14:22:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlA6YfXA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49BEB1F000D9;
+	Sun, 20 Dec 2026 14:28:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797776520;
-	bh=n5/j3fBImRdcwEuHUw5K9w9+DAipTtk19tOnDdeJWLI=;
+	s=k20260515; t=1797776899;
+	bh=GdoCBEHca1FdBWpOG/stfJdOp2UCOvhYtY7JVrHhnaw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OR8W9tjZB4/9Q1GIfewXg71Om22VsCtDx+9W1kPSSGplWqfBNqdAQl6NHhuKhF0af
-	 43hLjeMNMQnAdmCaVKkp5yb/4+z09eSE8hhrA7DvIHLF2qZfkVQyfoeQ7F1DH7Eqqq
-	 vbbl1Rv23sWQk6Lsqr0LyhJyePgPKigoKgsPkypgYuz+xQkZIFbqb65msp3ZUbVRHy
-	 lIXnc5k1DH922XsKc3bF6h+uM8+S9wdU4jkorPoODw6u7cLugXx2rNVzxcjvQ1fEL6
-	 eHt6ulnosL0UPdxvSQ7+dVu6v+3ZjOctG6TltTrXlc3SPgsOvUyI9exAu4Vt8jzAPZ
-	 dHz1UEYbOajRg==
-Message-ID: <sashiko-outbox-280421@kernel.org>
+	b=BlA6YfXA/nhn/eG8/P7/IYbrLZXtpc0slsM3jRqeb+Gh/JTKUBj0Hx5t3dpRIthy5
+	 xleCusvkd/cSBv7ToDxfkwKn36lXT8ICBPpD0y+ssDHqVYwZSlAlGj91O9ztjcT7GA
+	 1GzDLK8TnD1CYhcJBxbjwAy5A+u1uQQkDXZPXH/G6HsTdKRSAR0oUglXfj+L0csTZI
+	 5MZH4slgDM9bWUSR93tquEj8IOhs0a5w2lcaqHzxjaJWNXSMNM5XJQZM8Vl2yB206G
+	 pofZ/8MT8rULCaFOccLN33ebnPWJdzcEdRw+rvhUJ0Cs19ORqOHtnY5SiztxshYGgE
+	 2eUWWQL4/Sg+w==
+Message-ID: <sashiko-outbox-280425@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] PCI: shpchp: Fix poll timer teardown and cleanup
- ordering
+Subject: Re: [PATCH] PCI/PM: Restore bridge bus numbers before platform
+ power-up
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Runyu Xiao" <runyu.xiao@seu.edu.cn>
+To: "Oliver Schinagl" <oliver+list@schinagl.nl>
 Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261220141115.4186657-1-runyu.xiao@seu.edu.cn>
-References: <20261220141115.4186657-1-runyu.xiao@seu.edu.cn>
+In-Reply-To: <20261220141807.22462-1-oliver+list@schinagl.nl>
+References: <20261220141807.22462-1-oliver+list@schinagl.nl>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -60,146 +60,79 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 14:21:59 +0000
+Date: Sun, 20 Dec 2026 14:28:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] PCI: shpchp: pci_hp_deregister() before draining slot->wq in
-  cleanup_slots()
-- [Medium] PCI: shpchp: free_irq() before masking interrupts in
-  shpchp_release_ctlr()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] PCI/PM: pci_pm_restore_busnrs() accesses config space of D3cold
+  bridges
 --
 
-commit ef672fedd2799cad85f091c392a002f2b49c5e32
-Author: Runyu Xiao <runyu.xiao@seu.edu.cn>
+commit 5255bf46b1f01ad5acc0227f6c36c14876299f18
+Author: Oliver Schinagl <oliver@schinagl.nl>
 
-PCI: shpchp: Fix poll timer teardown and cleanup ordering
+PCI/PM: Restore bridge bus numbers before platform power-up
 
-This commit snapshots shpchp_poll_mode into ctrl->poll_mode, shuts down the
-poll timer or synchronizes the IRQ before slot cleanup, and reorders slot
-workqueue teardown, IRQ deregistration, and interrupt masking during
-controller release.
+This commit adds pci_pm_restore_busnrs() and calls it from
+pci_pm_default_resume_early() to restore a PCI bridge's saved bus number
+register before powering the bridge up.
 
-Link: https://lore.kernel.org/r/c7d31a4.1b587.1a18b257651.Coremail.xuhx@hus=
-t.edu.cn
-
-> diff --git a/drivers/pci/hotplug/shpchp_core.c b/drivers/pci/hotplug/shpc=
-hp_core.c
-> index 8d6f8eea599d5..57697807a0c15 100644
-> --- a/drivers/pci/hotplug/shpchp_core.c
-> +++ b/drivers/pci/hotplug/shpchp_core.c
-> @@ -127,11 +127,15 @@ void cleanup_slots(struct controller *ctrl)
->  {
->  	struct slot *slot, *next;
-> =20
-> +	list_for_each_entry(slot, &ctrl->slot_list, slot_list) {
-> +		pci_hp_deregister(&slot->hotplug_slot);
-> +		flush_workqueue(slot->wq);
-> +		cancel_delayed_work_sync(&slot->work);
-> +		destroy_workqueue(slot->wq);
-> +	}
-> +
->  	list_for_each_entry_safe(slot, next, &ctrl->slot_list, slot_list) {
->  		list_del(&slot->slot_list);
-> -		cancel_delayed_work(&slot->work);
-> -		destroy_workqueue(slot->wq);
-> -		pci_hp_deregister(&slot->hotplug_slot);
->  		kfree(slot);
->  	}
+> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+> index 2748ca22e9cf2..c5eeb3c911313 100644
+> --- a/drivers/pci/pci-driver.c
+> +++ b/drivers/pci/pci-driver.c
+> @@ -614,8 +614,26 @@ static void pci_pm_default_resume(struct pci_dev *pc=
+i_dev)
+>  	pci_enable_wake(pci_dev, PCI_D0, false);
 >  }
+> =20
+> +/*
+> + * Firmware power-up methods may access devices below a bridge, which th=
+ey
+> + * find through its bus numbers, so put those back before powering it up.
+> + */
+> +static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
+> +{
+> +	u32 saved, val;
+> +
+> +	if (pci_dev->hdr_type !=3D PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_sa=
+ved)
+> +		return;
+> +
+> +	saved =3D pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
+> +	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
+> +	if (val !=3D saved && !PCI_POSSIBLE_ERROR(val))
+> +		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
+> +}
+> +
+>  static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
+>  {
+> +	pci_pm_restore_busnrs(pci_dev);
+>  	pci_pm_power_up_and_verify_state(pci_dev);
+>  	pci_restore_state(pci_dev);
+>  	pci_pme_restore(pci_dev);
 
 [Severity: High]
-Can calling pci_hp_deregister() before draining slot->wq cause a NULL point=
-er
-dereference or use-after-free in workqueue handlers?
+Can pci_pm_restore_busnrs() access config space of a bridge that is still
+in PCI_D3cold?
 
-pci_hp_deregister() calls both pci_hp_del() and pci_hp_destroy(), and
-pci_hp_destroy() sets slot->pci_slot to NULL before destroying the pci_slot.
-Any work item running concurrently or draining on slot->wq, such as
-handle_button_press_event() or shpchp_pushbutton_thread(), calls slot_name()
--> hotplug_slot_name() -> pci_slot_name(slot->pci_slot), which dereferences
-slot->pci_slot unconditionally.
+pci_pm_default_resume_early() also runs on pci_pm_runtime_resume(), where
+bridges with state_saved set are routinely in PCI_D3cold.  Main power and
+reset delays are only established by platform_pci_set_power_state() inside
+pci_pm_power_up_and_verify_state().
 
-Calling pci_hp_del() before flushing and destroying slot->wq and deferring
-pci_hp_destroy() until after destroy_workqueue() would unpublish sysfs while
-keeping slot_name() valid during drain.
+Reading PCI_PRIMARY_BUS before then can trigger PCIe Unsupported Request
+or Completion Timeout AER errors, or synchronous external aborts on host
+controllers that trap failed config cycles.
 
-[ ... ]
+For bridges that exit D3cold via ACPI _PR0 power resources together with
+_PS0, acpi_device_set_power() enables _PR0 and immediately evaluates _PS0,
+so a pre-power-up read still sees an unpowered bridge and skips the write.
 
-> diff --git a/drivers/pci/hotplug/shpchp_hpc.c b/drivers/pci/hotplug/shpch=
-p_hpc.c
-> index 183bf43510a10..b4d1bf6e2187c 100644
-> --- a/drivers/pci/hotplug/shpchp_hpc.c
-> +++ b/drivers/pci/hotplug/shpchp_hpc.c
-
-[ ... ]
-
-> @@ -539,8 +539,20 @@ void shpchp_release_ctlr(struct controller *ctrl)
->  	int i;
->  	u32 slot_reg, serr_int;
-> =20
-> +	WRITE_ONCE(ctrl->releasing, true);
-> +	if (ctrl->poll_mode)
-> +		timer_shutdown_sync(&ctrl->poll_timer);
-> +	else
-> +		synchronize_irq(ctrl->pci_dev->irq);
-> +
-> +	cleanup_slots(ctrl);
-> +
-> +	if (!ctrl->poll_mode)
-> +		free_irq(ctrl->pci_dev->irq, ctrl);
-> +
->  	/*
-> -	 * Mask event interrupts and SERRs of all slots
-> +	 * Mask event interrupts and SERRs of all slots and controller after
-> +	 * shpc_isr() can no longer run and race on register read-modify-write.
->  	 */
->  	for (i =3D 0; i < ctrl->num_slots; i++) {
->  		slot_reg =3D shpc_readl(ctrl, SLOT_REG(i));
-> @@ -552,23 +564,14 @@ void shpchp_release_ctlr(struct controller *ctrl)
->  		shpc_writel(ctrl, SLOT_REG(i), slot_reg);
->  	}
-> =20
-> -	cleanup_slots(ctrl);
-> -
-> -	/*
-> -	 * Mask SERR and System Interrupt generation
-> -	 */
->  	serr_int =3D shpc_readl(ctrl, SERR_INTR_ENABLE);
->  	serr_int |=3D (GLOBAL_INTR_MASK  | GLOBAL_SERR_MASK |
->  		     COMMAND_INTR_MASK | ARBITER_SERR_MASK);
->  	serr_int &=3D ~SERR_INTR_RSVDZ_MASK;
->  	shpc_writel(ctrl, SERR_INTR_ENABLE, serr_int);
-> =20
-> -	if (shpchp_poll_mode)
-> -		timer_delete(&ctrl->poll_timer);
-> -	else {
-> -		free_irq(ctrl->pci_dev->irq, ctrl);
-> +	if (!ctrl->poll_mode)
->  		pci_disable_msi(ctrl->pci_dev);
-> -	}
-> =20
->  	iounmap(ctrl->creg);
->  	release_mem_region(ctrl->mmio_base, ctrl->mmio_size);
-
-[Severity: Medium]
-Can calling free_irq() while SHPC interrupts are still unmasked trigger an
-unhandled interrupt storm on a shared INTx line?
-
-shpc_init() registers shpc_isr() with IRQF_SHARED and falls back to shared
-level-triggered INTx when pci_enable_msi() fails, while shpc_isr() clears
-GLOBAL_INTR_MASK on exit.  Because __free_irq() leaves a shared IRQ enabled
-at the interrupt controller when another device still has a handler, an SHPC
-event asserting between free_irq() and the SERR_INTR_ENABLE write has no
-handler left to clear the RW1C status bits, which can cause the IRQ core to
-disable the shared line for sibling devices (or deliver a stray MSI before
-pci_disable_msi() when per-vector masking is absent).
-
-Masking the slot and controller interrupts in synchronization with shpc_isr=
-()
-(and synchronizing the IRQ) before calling free_irq() and pci_disable_msi()
-would keep the hardware quiet before removing the handler.
+Should pci_pm_restore_busnrs() check that the bridge is not in PCI_D3cold
+(via pci_dev->current_state and platform_pci_get_power_state()) before
+touching config space?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220141115.4186=
-657-1-runyu.xiao@seu.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220141807.2246=
+2-1-oliver+list@schinagl.nl?part=3D1
