@@ -1,76 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797794197;
-	b=f6y8Rbx3uP0Xxyzw0m+lxbaavqGH2A9vuNz1FFnb6UsHogCzakfOmDpO4dQgFm/8kOtr
-	 63H9aZvSdNfcVZ9semWMFvHlVBI44EpCqxJChyHCMCfWsIoJdWwCN3qoUJisWasEpCEKp
-	 wyotPGud0HjnIo4reOYPZ3IbpRXBLaldwF0mj6RNNUpYoXyfQdZArgsE04HmVlHjio/p6
-	 fBVvYm0M1yPo3QM7KEPGSe/DCyxswgvWz8abcqfHrq1smAJIy6oGYX2bwYEKEWOAVd9ng
-	 4x18c58EyBXvSvAyoLFHHMk/C0aOWtqmR1DTxScRhCG4bluUrfQ4reCEh9zi61adypw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797794197;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=p2NPMydog3J+SRJ9Hf0MnPHsos1KarDjOjukGczVa9w=;
-	b=ga6edy4ukoLHaNp1EhYgBE+4lo8eDTGy7Bfj5EYqpVkkCH5eEAwWCs4Yp8xIj6+3BxnU
-	 eQQ5B/4WxgwH1GgGsUtWCZzrEs0A8H1iKgtxFAHJip+sElYq/A2clU3TU3+H7DPLfPp98
-	 fJsmcddlh6CbECVHBSfXOUsfYYewL3N/6A8CQbip0gITfveKERD+U0hYV6jV8rzDC6R9b
-	 XTgstPzKpEhNloxN9KrHhwXIG0ShJL7Baxsbn6LOF5gEzgWW/LR5UpQwk+U6ot+ke4OSW
-	 tXcolRMoYb9zj5b5ME1xsYcgGdntvqRPhSf2CnANBCjvjOF+A2QpReyXt6C3YJE4dHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="KWVi/knY";
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797795622;
+	b=CkWtlmkcJlwiqMG0gpW/DQtvij/l+ZY5sm8OBkiaW2rxYRPtq1Urvq4iMi+WNHs8d5rJ
+	 IYqwNzY02j2Ds3/T7eOcrS2tSCywx5q70pNH0ff/78JQNca0z1MpMUSYAF2I9Zf8d92yz
+	 TLEGbXYWYYPsc6I+PluTS1hi/l/n/cHSdFAorZTsaOkLAYnOZaj+ChxfsaLE85oSAN6MN
+	 r4AfYu00G9S6hTgEPwy9a31OUPuyR+RvojEJUUo7CNEja2Zw5r4GmAcVNNAdae/vG7afX
+	 EpJPvc2WVI2OxJNnC0MBhq/QnbrL+N2xdfJWxIYjnaS/wuryuaRsIdS0UFCdSeuqe8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795622;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=j8Q7h+5NL6xGnUErvdiGBZuKAg5eH2hjVdPDt4+A1Lk=;
+	b=kSpHrrHh9DQqmAd1AD9lHoP8y/dl+o+8RH7mAqY3kjW2N93omLmhdyevjf1vSY8I1lR8
+	 C/zXflf4Y85XUWoVT6Ye3DuMn5WmHGtfkOu3faHqwJqp5eidYJCfAmk95v5g0sOZr1Hhe
+	 TPO7GtfTKARENaAplchYI/MMIoN1Ca0Us9LQpuWiRoNXzYp0YIwL9A0Uqkjk9NrqhlM3A
+	 VStMlJj2hmczj0+y4X03R1CWCTEHFUj2Xm/3rvvnv3vQ5CazHYC5K1XLki0DhR/QMFgWO
+	 DuZZp0cT1XdvPOcfH3OQ82pk3k11xv0tkLbfR+4s6od5C5yKThHveXIQF9/HdN3shig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uUsEzkxA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.26
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012026.outbound.protection.outlook.com [52.101.48.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF11606A31A
-	for <linux-pci@vger.kernel.org>; Sun, 20 Dec 2026 19:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF11606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71ED1606A31A;
+	Sun, 20 Dec 2026 19:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71ED1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KWVi/knY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797794195; x=1829330195;
-  h=date:from:to:cc:subject:message-id;
-  bh=p2NPMydog3J+SRJ9Hf0MnPHsos1KarDjOjukGczVa9w=;
-  b=KWVi/knYAuxroo5hyOv3b1lMcZeZ6k02y4puf/VKTpNnzN4iOSy4Vqm9
-   2uPspcuX5r2KUv8nuo9PBQzkNAOtcR7KEPS56pCDfconC/NbtLH8xiTaL
-   RSvJMmR9LQhz2WC1nHQyH5mvxUnIjvhlLplOnbaXvUmyBORCEl1saanpx
-   hDoXSkwj83u0PJiTzpm4cuUSKLMyvCmeYrEOA3/1X9sJaT4yr7qC6Tn5K
-   +qxjHKdqD8HlosYJ60H0E84sS7MWLzph51BkRS+9Mz9EjGbi3b5L+lq3z
-   QIl7JpWrk/+IglYyZKuhriglQ9KvK6+GUYG86cD2ZFLaloHALkPSaK4zD
-   w==;
-X-CSE-ConnectionGUID: EUX6FlueSLGetnshaxK+tg==
-X-CSE-MsgGUID: SEJbIfl8RKao6r0l5y6WKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="7019090"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="7019090"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 11:16:34 -0800
-X-CSE-ConnectionGUID: PENF2enUS6OlQBFvA6WAAw==
-X-CSE-MsgGUID: /9trv63ST6GrKDa/6Li0XQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="20496296"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by fmviesa013.fm.intel.com with ESMTP; 20 Dec 2026 11:16:33 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfMOV-000000000rH-03yO;
-	Sun, 20 Dec 2026 19:16:31 +0000
-Date: Mon, 21 Dec 2026 03:16:09 +0800
-From: kernel test robot <lkp@intel.com>
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: linux-pci@vger.kernel.org
-Subject: [pci:p2pdma] BUILD SUCCESS
- 993b7f3275fcdf98dd836fe7b9f1726b7129384f
-Message-ID: <20261221031609.lJEMDwjS-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uUsEzkxA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=To/8ewWUZpvjDx3+z5GwC0oh7NgNFimieKbSsHN0g3toIvjhxazE9erZOhCWErG9TXSewJ9gNTwGNkARcrlWV7DTeJV6QwVT822KdNNppKSsYrtdOeUKyWAKmHDCNsT4m+XI3ZmbzlNmVsCGW32Wa3GpYaL2ksZCCBF4FAwyQ9ltxGfKhhzfnxQQyVqQt/zWR5B5thQ4kL65YAKIT0m3w8HsW8czTDTF9vlx4NMuGqhSRg8jRFjJ4d/i4Psk/fBVmvNy531v282VF3sLoOal0IreP0rdpQtKEfZNni4sGWNFyrXclooZ1HwyR9PEwUiLEN/waMHsUINzQSf4EoAtQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=j8Q7h+5NL6xGnUErvdiGBZuKAg5eH2hjVdPDt4+A1Lk=;
+ b=EyMo4FUe1xA5h+n+x7P7r4ZtEX/8bsQmvuedaCJiVWvZAHcdh0vNnTavJJX3H8QMZfYzAOfhmH4YWLRNwsoeRX0JU5Utl6v5KASipD2X20iiF+dFGg1aMHv9nuzvYTO9dAia+430Et7RIsrC7zVR4X/KjVpxt1IsmFh0NvkLiU+y7+pFLhYz05h0FnvEmX6sYcUuy9ixsNsmB8PKqtCXncXdwRRBsSTgkz56tgqNwXX+Hnn7MV1mhNPxEktZIcDeCYG7HnN1KT1AbHhMsVUTC9wkGrQwePCsXhpYlSOcLQN6i13nEHB5F8deLYv0aLn+rThawEODRmsvpqdNkz0+Hg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=intel.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=j8Q7h+5NL6xGnUErvdiGBZuKAg5eH2hjVdPDt4+A1Lk=;
+ b=uUsEzkxAv0Ji515tCJEjJAdGEMta68xzIOck4UKaBDMXASa4UVyU3yWvJuGHdbsN9/wxh4SeR7sHbUkTu1CyDbMf5vEd8RQxS9Sn+aYXmiBMMqITzQEakfDTo7kqHqrsBomz7v+upVhet3RDR3YNRPFAEUzrsywUf0u+9HxY34h+r99K3YrnGfRRhqLI4j5TmrHqttF2hVsr8FP/1ZV5K4wzE9cVNEwWpbvs6jqEb4+cvLQYTI9K41snYelBu0T3oha+WKsIAtW/M4YQfdmKaKrORzL/QJHzW0qHJ8w+hjhioA+fCO4wfMibPghO2+Ip+ihElkqtkQyiIcVnSvWS5Q==
+Received: from BN9PR03CA0140.namprd03.prod.outlook.com (2603:10b6:408:fe::25)
+ by CH3PR12MB8259.namprd12.prod.outlook.com (2603:10b6:610:124::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Sun, 20 Dec
+ 2026 19:40:15 +0000
+Received: from BN3PEPF00022BCC.namprd03.prod.outlook.com
+ (2603:10b6:408:fe:cafe::56) by BN9PR03CA0140.outlook.office365.com
+ (2603:10b6:408:fe::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Sun,
+ 20 Dec 2026 19:40:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ BN3PEPF00022BCC.mail.protection.outlook.com (10.167.248.164) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sun, 20 Dec 2026 19:40:15 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
+ 2026 11:40:06 -0800
+Received: from localhost (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 20 Dec
+ 2026 11:40:05 -0800
+Date: Sun, 20 Dec 2026 21:40:02 +0200
+From: Leon Romanovsky <leonro@nvidia.com>
+To: Stuart Summers <stuart.summers@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <linux-pci@vger.kernel.org>,
+	<iommu@lists.linux.dev>, <linux-block@vger.kernel.org>, <linux-mm@kvack.org>,
+	<thomas.hellstrom@linux.intel.com>, <rodrigo.vivi@intel.com>,
+	<alan.previn.teres.alexis@intel.com>, <fei.yang@intel.com>,
+	<anoop.c.vijay@intel.com>, <riana.tauro@intel.com>,
+	<matthew.d.roper@intel.com>, <matthew.brost@intel.com>,
+	<logang@deltatee.com>, <jgg@ziepe.ca>, <lukas@wunner.de>,
+	<m.szyprowski@samsung.com>, <robin.murphy@arm.com>
+Subject: Re: [PATCH 4/4] PCI/P2PDMA: Reject bus addresses beyond the client
+ DMA mask
+Message-ID: <20261220194002.GJ21659@unreal>
+References: <20261218214701.316110-6-stuart.summers@intel.com>
+ <20261218214701.316110-10-stuart.summers@intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,181 +116,119 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261218214701.316110-10-stuart.summers@intel.com>
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BCC:EE_|CH3PR12MB8259:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9a1e64eb-d845-415f-7eaa-08df5ed1122a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|376014|7416014|82310400026|36860700016|18002099003|22082099003|10067099003|261009223027099003|261021121427099003|261021123027099003|261021135927099003|261022075727099003|261022105027099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|56012099006|4143699003|11063799006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	koIoXB2xRAv6eiZp2oLCD/fMIiRgQIMGeLtxzgU9rnbzS2IUSmpAsowhwDuHfPvxsv1dMBJ6Knf4JF1eSsp80ZLVJo2coenLjJVLG3802oerWqlX/kFiglk++Fvi/lwUXTEOuuK9qPhpSDaQ2gExT/ObBc98JIeXBF1JQn+Kgli+8C0bJcf7oIsRxD40r0D2Qt0P8xLuB/WzBvwMmdF4ZSd2pwjE+GeqYrjAio5HSKk4R016OOIU8zEKrlQ8ytTqjilLBPet1BWGrwFLujsuxjDA8aNdGd4Yni2TNhDb424U6OiRRD/pmqzJhH5UQI07r9oNdq94d1t3eA/cINznadOIXJ8NO8YgO0tOEUu4NBcv0nKvS8qpHriZXzkV7r0BFFZ77LKCai/XW3zTknkxe1Ioih5VV0Z377ZrJG9OUSv80nigv88GRJ+/lR5Im4jJKQ7ipOrrGAN+P9HR3PqBxGJ0IlUavcrili41cyfrk2bIB9c8nH92vf7hbFSaVKf0mqXiG4DEv+2CwiSLMPtqV8Oig+0yCtpXFnrYk6hCgUzzNOz7PYvIYF9sS0wO1UEOrlXxv+gOV88gnatJO0t1+rBt9SvC56+jb7Jut4BWey9NVY88+lQtx/FY58KDd6tc1XuU3klR96cc/rdi63XkW65ELqoToX9Bs/rvkxWmxm/NbysKHS+RB3VHsNEVP1e1kG7ZtRO2Fy9w/pFdmsvLJw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(7416014)(82310400026)(36860700016)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021121427099003)(261021123027099003)(261021135927099003)(261022075727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(4143699003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	vj2qs3TMz3Tupfl3HXZSbp8lu38YCzYH9s6DGhNoy1V4EVgbOJ0bjMWwDu9PdQgjwB7O6XTtEfxfWwtM5FgHzA9h9jfPKyyUjGWusiPwcIYp82rf/QMTQYeI3Q0Zu9Cdp6wppW4zKN1a7JPSt+vN7ChzIOUVBCKx2tDkBufk4ZqcPjvJmx4AdG2lOjLGHJPtGl2ljtTozmAAfBUGs6WbuJeZbKZ17N7dJbTgPFfOGCpWal2iz5RAdW9LHlCN9G7Ic3TsniWE2f6lPGrqPGDtqnTciF32IEovTt4EjUu56b4gWcUnGze1V+pZHKUyNX9CxflBzDjpMVgNDUdD4t2BCjgl31C9gyvjf67TRjfJmKfF8ARhfws1qenCwbDuHN2WqLIanHKSTi/3r2JYX2Ot8HL0hZmWS4WBh8ABiqt3S4AFiDRUusSxtVZm7RIyLsYw
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 19:40:15.4097
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9a1e64eb-d845-415f-7eaa-08df5ed1122a
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BCC.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8259
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git p2pdma
-branch HEAD: 993b7f3275fcdf98dd836fe7b9f1726b7129384f  PCI: Rename whitelist -> allowlist, blacklist -> denylist
+On Fri, Dec 18, 2026 at 09:47:05PM +0000, Stuart Summers wrote:
+> PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address directly,
+> with no IOVA allocation or dma_capable() check. A client with a DMA mask
+> narrower than the provider's BAR bus address is handed an address it cannot
+> reach, and silently truncates it.
+> 
+> Return PCI_P2PDMA_MAP_NOT_SUPPORTED if the client can't support the address width
+> requested.
+> 
+> Signed-off-by: Stuart Summers <stuart.summers@intel.com>
+> ---
+> v2:
+>  - Move the calculation up to pci_p2pdma_map_type() to prevent clients
+>    from attempting to map.
+>  - Drop bus_dma_limit check.
+> ---
+>  drivers/pci/p2pdma.c       | 11 ++++++++++-
+>  include/linux/pci-p2pdma.h |  2 ++
+>  2 files changed, 12 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+> index 9e6e22542a92..a6558bbaef73 100644
+> --- a/drivers/pci/p2pdma.c
+> +++ b/drivers/pci/p2pdma.c
+> @@ -286,6 +286,8 @@ int pcim_p2pdma_init(struct pci_dev *pdev)
+>  		p2p->mem[i].owner = &pdev->dev;
+>  		p2p->mem[i].bus_offset =
+>  			pci_bus_address(pdev, i) - pci_resource_start(pdev, i);
+> +		p2p->mem[i].bus_end =
+> +			pci_resource_end(pdev, i) + p2p->mem[i].bus_offset;
 
-elapsed time: 4370m
+Doesn't pci_resource_end() return the end of the bus address range?
 
-configs tested: 161
-configs skipped: 2
+>  	}
+>  
+>  	ret = devm_add_action_or_reset(&pdev->dev, pci_p2pdma_release, pdev);
+> @@ -1149,7 +1151,14 @@ enum pci_p2pdma_map_type pci_p2pdma_map_type(struct p2pdma_provider *provider,
+>  	rcu_read_unlock();
+>  
+>  	if (type == PCI_P2PDMA_MAP_UNKNOWN)
+> -		return calc_map_type_and_dist(pdev, client, &dist, true);
+> +		type = calc_map_type_and_dist(pdev, client, &dist, true);
+> +
+> +	if (type == PCI_P2PDMA_MAP_BUS_ADDR &&
+> +	    provider->bus_end > dma_get_mask(dev)) {
+> +		pci_dbg(client, "cannot reach P2PDMA bus address %#llx of %s within its DMA mask\n",
+> +			provider->bus_end, pci_name(pdev));
+> +		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+Why don't we return PCI_P2PDMA_MAP_THRU_HOST_BRIDGE here?
 
-tested configs:
-alpha                       defconfig    gcc-16.2.0
-alpha        randconfig-2200-20261218    gcc-12.5.0 smatch
-arc                         defconfig    gcc-16.2.0
-arc          randconfig-2000-20261218    gcc-10.5.0
-arc          randconfig-2001-20261218    gcc-8.5.0
-arc          randconfig-2002-20261218    gcc-10.5.0
-arc          randconfig-2003-20261218    gcc-12.5.0
-arc          randconfig-2004-20261218    gcc-10.5.0
-arc          randconfig-2005-20261218    gcc-8.5.0
-arc          randconfig-2006-20261218    gcc-8.5.0
-arc          randconfig-2007-20261218    gcc-8.5.0
-arc          randconfig-2200-20261218    gcc-12.5.0 smatch
-arc         randconfig-r2104-20261218    gcc-9.5.0  cocci
-arm                         defconfig    clang-20
-arm           milbeaut_m10v_defconfig    clang-17
-arm                 orion5x_defconfig    clang-24
-arm          randconfig-2000-20261218    clang-17
-arm          randconfig-2001-20261218    gcc-8.5.0
-arm          randconfig-2002-20261218    clang-19
-arm          randconfig-2003-20261218    gcc-14.4.0
-arm          randconfig-2004-20261218    clang-23
-arm          randconfig-2005-20261218    clang-24
-arm          randconfig-2006-20261218    clang-24
-arm         randconfig-r2108-20261218    clang-24   cocci
-arm               spear13xx_defconfig    gcc-16.2.0
-arm64                       defconfig    gcc-16.2.0
-arm64        randconfig-2000-20261218    clang-24
-arm64        randconfig-2001-20261218    clang-18
-arm64        randconfig-2002-20261218    gcc-13.5.0
-arm64        randconfig-2003-20261218    gcc-8.5.0
-arm64        randconfig-2004-20261218    gcc-13.5.0
-arm64        randconfig-2005-20261218    gcc-8.5.0
-arm64        randconfig-2006-20261218    gcc-13.5.0
-arm64        randconfig-2200-20261218    gcc-11.5.0 smatch
-arm64       randconfig-r2110-20261218    clang-24   cocci
-csky                        defconfig    gcc-16.2.0
-csky         randconfig-2000-20261218    gcc-16.2.0
-csky         randconfig-2001-20261218    gcc-12.5.0
-csky         randconfig-2002-20261218    gcc-14.4.0
-csky         randconfig-2003-20261218    gcc-16.2.0
-csky         randconfig-2200-20261218    gcc-16.2.0 smatch
-csky        randconfig-r2103-20261218    gcc-16.2.0 cocci
-hexagon                     defconfig    clang-22
-hexagon      randconfig-2000-20261218    clang-24
-hexagon      randconfig-2001-20261218    clang-20
-hexagon      randconfig-2002-20261218    clang-24
-hexagon      randconfig-2003-20261218    clang-17
-i386                        defconfig    clang-23
-i386         randconfig-2000-20261218    clang-23
-i386         randconfig-2001-20261218    gcc-14
-i386         randconfig-2002-20261218    gcc-14
-i386         randconfig-2003-20261218    clang-23
-i386         randconfig-2004-20261218    gcc-14
-i386         randconfig-2005-20261218    clang-23
-i386         randconfig-2006-20261218    gcc-14
-i386         randconfig-2007-20261218    gcc-14
-i386         randconfig-2008-20261218    clang-23
-i386         randconfig-2009-20261218    gcc-14
-i386         randconfig-2010-20261218    gcc-14
-i386         randconfig-2011-20261218    clang-23
-i386         randconfig-2012-20261218    gcc-14
-i386         randconfig-2200-20261218    gcc-14     smatch
-loongarch                   defconfig    clang-22
-loongarch    randconfig-2000-20261218    gcc-16.2.0
-loongarch    randconfig-2001-20261218    gcc-16.2.0
-loongarch    randconfig-2002-20261218    clang-20
-loongarch    randconfig-2003-20261218    clang-24
-loongarch    randconfig-2200-20261218    gcc-16.2.0 smatch
-m68k                        defconfig    gcc-16.2.0
-m68k               m5249evb_defconfig    gcc-16.2.0
-m68k         randconfig-2200-20261218    gcc-13.5.0 smatch
-microblaze                  defconfig    gcc-16.2.0
-microblaze   randconfig-2200-20261219    gcc-9.5.0  smatch
-mips                qi_lb60_defconfig    clang-22
-mips         randconfig-2000-20261218    clang-23
-mips         randconfig-2001-20261218    clang-24
-mips         randconfig-2002-20261218    clang-24
-mips         randconfig-2200-20261218    clang-21   smatch
-mips                 rt305x_defconfig    clang-24
-nios2                       defconfig    gcc-11.5.0
-nios2        randconfig-2000-20261218    gcc-10.5.0
-nios2        randconfig-2001-20261218    gcc-11.5.0
-nios2        randconfig-2002-20261218    gcc-10.5.0
-nios2        randconfig-2003-20261218    gcc-11.5.0
-nios2        randconfig-2200-20261218    gcc-8.5.0  smatch
-nios2       randconfig-r2100-20261218    gcc-11.5.0 cocci
-openrisc                    defconfig    gcc-16.2.0
-openrisc     randconfig-2000-20261218    gcc-14.4.0
-openrisc     randconfig-2001-20261218    gcc-16.2.0
-openrisc     randconfig-2002-20261218    gcc-10.5.0
-openrisc     randconfig-2200-20261218    gcc-12.5.0 smatch
-parisc                      defconfig    gcc-16.2.0
-parisc       randconfig-2000-20261218    gcc-12.5.0
-parisc       randconfig-2001-20261218    gcc-14.4.0
-parisc       randconfig-2200-20261218    gcc-8.5.0  smatch
-parisc64                    defconfig    gcc-16.2.0
-powerpc      randconfig-2000-20261218    gcc-15.3.0
-powerpc      randconfig-2001-20261218    clang-24
-powerpc      randconfig-2002-20261218    gcc-8.5.0
-powerpc      randconfig-2200-20261218    clang-24   smatch
-powerpc             taishan_defconfig    clang-24
-powerpc64    randconfig-2000-20261218    clang-17
-powerpc64    randconfig-2001-20261218    gcc-15.3.0
-powerpc64    randconfig-2002-20261218    gcc-8.5.0
-powerpc64    randconfig-2200-20261218    gcc-8.5.0  smatch
-riscv                       defconfig    clang-19
-riscv        randconfig-2000-20261218    clang-24
-riscv        randconfig-2001-20261218    clang-20
-riscv        randconfig-2002-20261218    gcc-11.5.0
-riscv        randconfig-2003-20261218    clang-17
-riscv        randconfig-2004-20261218    gcc-11.5.0
-riscv        randconfig-2005-20261218    clang-24
-riscv        randconfig-2006-20261218    gcc-8.5.0
-riscv        randconfig-2007-20261218    gcc-9.5.0
-riscv        randconfig-2200-20261218    clang-17   smatch
-riscv       randconfig-r2111-20261218    clang-24   cocci
-s390                        defconfig    clang-23
-s390         randconfig-2006-20261218    clang-17
-s390         randconfig-2007-20261218    clang-24
-s390         randconfig-2200-20261218    clang-17   smatch
-s390        randconfig-r2101-20261218    clang-17   cocci
-s390        randconfig-r2107-20261218    clang-20   cocci
-sh                          defconfig    gcc-16.2.0
-sh                 ecovec24_defconfig    gcc-16.2.0
-sh           randconfig-2000-20261218    gcc-10.5.0
-sh           randconfig-2001-20261218    gcc-12.5.0
-sh           randconfig-2002-20261218    gcc-14.4.0
-sh           randconfig-2003-20261218    gcc-12.5.0
-sh           randconfig-2004-20261218    gcc-10.5.0
-sh           randconfig-2005-20261218    gcc-16.2.0
-sh           randconfig-2006-20261218    gcc-16.2.0
-sh           randconfig-2007-20261218    gcc-16.2.0
-sh           randconfig-2200-20261218    gcc-16.2.0 smatch
-sh          randconfig-r2102-20261218    gcc-14.4.0 cocci
-sparc                       defconfig    gcc-16.2.0
-sparc        randconfig-2000-20261218    gcc-14.4.0
-sparc        randconfig-2001-20261218    gcc-16.2.0
-sparc        randconfig-2002-20261218    gcc-16.2.0
-sparc        randconfig-2003-20261218    gcc-8.5.0
-sparc        randconfig-2200-20261218    gcc-8.5.0  smatch
-sparc       randconfig-r2105-20261218    gcc-16.2.0 cocci
-sparc64                     defconfig    clang-24
-sparc64      randconfig-2000-20261218    clang-22
-sparc64      randconfig-2001-20261218    gcc-13.5.0
-sparc64      randconfig-2002-20261218    gcc-15.3.0
-sparc64      randconfig-2003-20261218    clang-24
-sparc64      randconfig-2200-20261218    gcc-8.5.0  smatch
-um                          defconfig    clang-24
-um                     i386_defconfig    gcc-14
-um           randconfig-2000-20261218    clang-24
-um           randconfig-2001-20261218    clang-24
-um           randconfig-2002-20261218    gcc-13
-um           randconfig-2003-20261218    clang-17
-um          randconfig-r2106-20261218    gcc-14     cocci
-um          randconfig-r2109-20261218    clang-24   cocci
-um                   x86_64_defconfig    clang-24
-x86_64                      defconfig    gcc-14
-xtensa       randconfig-2000-20261218    gcc-12.5.0
-xtensa       randconfig-2001-20261218    gcc-8.5.0
-xtensa       randconfig-2002-20261218    gcc-12.5.0
-xtensa       randconfig-2003-20261218    gcc-10.5.0
+Additionally, this rejects the entire connection regardless of the actual
+addresses in use. This applies even to the simplest case, where both peers
+want to connect to the visible physical address, which is reachable from both
+devices.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks
+
+> +	}
+>  
+>  	return type;
+>  }
+> diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
+> index 873de20a2247..58f2d1ce936e 100644
+> --- a/include/linux/pci-p2pdma.h
+> +++ b/include/linux/pci-p2pdma.h
+> @@ -22,10 +22,12 @@ struct scatterlist;
+>   * A p2pdma provider is a range of MMIO address space available to the CPU.
+>   * @owner: Device to which this provider belongs.
+>   * @bus_offset: Bus offset for p2p communication.
+> + * @bus_end: Last bus address of the BAR backing this provider.
+>   */
+>  struct p2pdma_provider {
+>  	struct device *owner;
+>  	u64 bus_offset;
+> +	u64 bus_end;
+>  };
+>  
+>  enum pci_p2pdma_map_type {
+> -- 
+> 2.43.0
+> 
+> 
