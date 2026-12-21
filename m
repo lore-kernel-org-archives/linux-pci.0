@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879649;
-	b=FvDNyVbKYAYPgX2vudTfl+wr5+tCfW6534A3tjD3gdXwp8Ho6mHj6xsbVECf/mWPIg3m
-	 HseofbhrTAs/SwT7n45dNjdLtClPouT+9fmLz/wPoz70mfam7s2sm7DXeJicIxlHTFUDS
-	 qcudh9zeQkdhgZp6UXM+dPcPCSPSyszva3QJaAyOX7PCSpl9w6qmquZKbFtGn1JqKSIWl
-	 +Ln6FmvRAtrN3/3koonBkiAuGiwVJ5bXK4VgLBV9GvCWD7EirZc50uTQ+7lVnyvQonSIa
-	 BYa7F04XVJ+/8P1a/yszk0GfH8tOvSn6fPllSGFK1CHV54Zl7NEfBacwVPqBn2IbQCw==
+	t=1797879653;
+	b=sE2aRcS7RXK8GIlPXn3su35LEKA4qF6JdrzRJMK4sIft3ZCMTZYUekTIe8CCM9B+ZUmm
+	 nK0HjqY33PtyihbTNaS5yXPZfHwPP1e7eoipNa23Mdz4R28oaFAY0iIdmTTpHcAmLloKT
+	 FvMW8z3Ky0QArP70POejxcGsetE0LANqe/fe0JPAMWe0Gn1KE9/SxudjvqXD+qJ1jvGVQ
+	 zi07vj7WHYoxLkUu82rsZC+0F/jt6xMGsb+4osXcw9x73Y8szo6tx08TWeTTaYlMkhSpc
+	 CwXUaSkTnjtLCL45HJImCWBm/STqmhLUhhSkUq2+dQV4dqG9m33Jbri1cWQj1HIvV3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879653;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0Dx1zzohUyv05ZvmtlyFTwyDdaMRTawLnu0L7OQT4oY=;
-	b=s7GP26il1+YBr5K2vx8N3OJZRvvJjPJSYnemLAou171IWtvyPROglqzughlPq/9Na4t4
-	 3caHZyERIF0Nwlw6sFfZHuNqgc7GXOvFNoEQfl2ZEHWaVlz0qCvp/ab6qRwC84prmshPa
-	 5xPwUVTDzWkKXz5E4dS93TOTczHOXJntaOHfnLN5Mq6pD4FWr/M/eH8K9uXIvtDclbyNb
-	 XmGOmnzB0KliYngLCSz1LvV3718oeu33U81PXUQHep+WiP3tZhbgabqhTXr1KvrrqlBlM
-	 6vk2xlmlBAhafi1OMqnzaF8dA95q7XrMVVmN53I9Ve0IAgDFXMnfVNgP4v2Okmtr4HA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9WK05X7bK3QdaDOy8z0jBXoHjNEXLVyARnBjCoq+zQE=;
+	b=ZWHa1pUvqS6CqfV4JTU1aU2G4Avj/3TxCX1/kq5Lpz6XFVU9KRSvnGHqJrSdqOKRsFG7
+	 XlH82hRASByz+S9FouAU0/7My9i3cwU18+gCD7T7eBQ/bhcZ6P9W211y5FARlqwGHt+zT
+	 rL7mKH7ek6o2fsHh+DVWZKeiS81VHK3E4/VZqkAg4XI8sG/VQ28oq5GhMgtKdGlUvDV8m
+	 myWhe8kYXovMcspYvlhVVzmnL+1iRE5n0Pa2MowEtfvMngL0m7/u26lX8Fz5EN1xZ0lvd
+	 GsrCcn/694oDoMlAOGYxIfLh06ovfsSm2LQot/39RjYj0TqHsQx/oK2sr/Ju4PCztRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kockBJ9t;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=URNRsZWT;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yqy65yrQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZlZ8TgD2;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02CED6074F9D
-	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 19:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02CED6074F9D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1258608A22C
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 19:00:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1258608A22C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kockBJ9t;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=URNRsZWT
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQJtv1817441
-	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 19:00:48 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yqy65yrQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZlZ8TgD2
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQWbm876735
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 19:00:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=0Dx1zzohUyv05ZvmtlyFTw
-	yDdaMRTawLnu0L7OQT4oY=; b=kockBJ9tsqtsYYI7FNlhh6uj1dgdZvGZhJ1G0B
-	Ujjtjt4InEurAwusxSVz7B7m4CQ7dUBg2rsjUQO0Op8ikOcBa7mgK6SvynDglJXc
-	88LpQRczgQtzKauSYVyJJ9sbE3Gy4H8hX3mC7OYbcPgqOZuwM6oL5gb3/ArLZCAw
-	bGTBCDX4UnSePRxKZ2E5S1giFJkE/pVOGSc+w0bSch6+ZcQ03QqjdCe/SqMFkVMb
-	2lPMSc2X6aXrCJRl6FUD0tGSty75SYTI5pWF5mIQZoOpTjh7HdNpdidzVrW0AtG1
-	CNYajt58KOPHCL4QNs0zoLLaBY4fugCUsftUrql31Ybf3SYw==
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9WK05X7bK3QdaDOy8z0jBXoHjNEXLVyARnBjCoq+zQE=; b=Yqy65yrQpJZLI5t3
+	6jsb1g5a+p58gzqNjv83b3RA+teDYZVZR5+uUGDtfZTNSDU84ZUkn00KtonLZncV
+	lBK03ogqht95NHZJmVrgQndoADmlPVdjPMdpXDYTcekjrU97veMnMP1wr/gKQa77
+	bzyH+0yJ5ZKMMHmybGLM2UC37j/4hi0KgPvjlRyS6P5Bs7d1hZrxOaFh6hBNDTCW
+	zqcm09FqSitKKdeAOvEdLl63TIa0oJBrmNwmiHy6F9yPb0aBxBpxld2FeuZWVKcG
+	J0pM5jBhG20yitLZQiBKJdAbkYzh4SgojUPORKMJ/KMVYHtkTcmJu4tbH0QaN+4e
+	actPuA==
 Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq63ph1g6-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2nu1rrr-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 19:00:48 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0578f1d51so1244105ad.3
-        for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 11:00:48 -0800 (PST)
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 19:00:52 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f76b869f9aso981745ad.1
+        for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 11:00:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797879647; x=1798484447; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0Dx1zzohUyv05ZvmtlyFTwyDdaMRTawLnu0L7OQT4oY=;
-        b=URNRsZWTyKGAtsLUgfX79Pl496KKAyBLKADvU0uG/6uZAEWpDvP2mvppvYY86u6QDJ
-         Fj9TIlQI/qRQNdRMKB7y92LBBPebNut3MWQZPA7fvThl4TEXwxAMnc3OK/kDw4raJ5RD
-         ybxj0loljojb1WvmjhbgbU8Vx229JfqHP3FSqI0NUZyMlvRl3DFoJQGA4KP5hi/gGkZF
-         w0BJREsMQ6wXYDEZzdct7u9QqFB6fAgzn2nejh0qe8n4GOx8Wla3/+yxzrnD5bjYp5in
-         e1Q+5dx3/8ak1jDUa3jONIESzaETgaXtPMs+0DmJ1096nyvqlEShfM2maKuSzS8YL0HX
-         Vtqg==
+        d=oss.qualcomm.com; s=google; t=1797879651; x=1798484451; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9WK05X7bK3QdaDOy8z0jBXoHjNEXLVyARnBjCoq+zQE=;
+        b=ZlZ8TgD2JvyS5gPSMFFGCfl0LuEW0tXy9LpTdUGRAj8Lv2Mpg9SBvW0paQTCUtZ/8b
+         z4xDfLIGFomMceDPX1i/7WP0igIlx2JGZZrbePjHJF1ZQaSMZWqFn555ARi6JMu0IzVE
+         HHNTya2wDxyejv5ZwTjrrPzjDYRl6kU0X8KoJ3vbd14FIOHKs0EWIuGQReODnQwvjSM/
+         4vFC6iguq91/mPIN/PZplGslNN9/BzZPPlkHlqqKDj6UAEAbyfcB3Jra34FMCbncLy7q
+         frahBUgmSrTOdRuD5vE14ZGWGaVFhbOhY628cD1lGyVGcpBCupUyMVN9amieHShfSfaQ
+         lyMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797879647; x=1798484447;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0Dx1zzohUyv05ZvmtlyFTwyDdaMRTawLnu0L7OQT4oY=;
-        b=DBLyeW/SeuQByyNl8BYRzW3/S8/J4T0PGOPLqEIgadW2a7SFjAkLTbeM+cm52gHrwx
-         jJQnpedkfyVjBYBQiEPSQYk1mWDQmQQeXmvmHq74SEhPqFkjJmy8twZs57vynrdqcvgV
-         zWE+nRBcvjI3wqwOJ85OlRnXjx3005z2WI0Rj2WeNFWglLovQDdTKXvxOrUS8Q7GJINh
-         xPbU++dBwzxE3sQB+GJj2d5vUbbEGTcfvtL2saoulafERTkNVVuMyiA63EEdziIwyoAj
-         YbSJdgQVlGyKQm/lbIvSFABmmQp38TmX/K1R/drDoPQGC8SiVaQAS1YutagJ3KvZLws4
-         /p9w==
-X-Forwarded-Encrypted: i=1; AL+hErGEr0OZW3jXxtfLbmV2Ij9ol4RiDjLMuMufwGOWubTT96rCCorTtCfHjwrmPwbyFwe2bRpzk2/4Qco=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/W0fvR7M5RN9GvobdXL2EBaoijs+3JFWi6q9WZ7k0WHPtLiKl
-	As9axIfi3lKKAn0Vt83UddoS6dYvERS+rGdEHLAplxfvJg2nLW8TiAcNf9YzuBUPEzSKSeiaGc1
-	T0wtDzYUdbfhtXui4lSFeM2bcG7jNkWiS0Fhe5lTGgCd7FXL1wgOnLOfTEZpW3MU=
-X-Gm-Gg: AZFdTZdG+7TppEzSYvtxNhP5Rb6xi1DMBn8Tvb3KLxUtz3gdh2xJcsoi4LwJXoNuVDi
-	4aZ001OfUGkv4RvrUfXsynxR+L7Qa1nA5z8D7lzMCY9u0IkHE+Va68DNdETTtN6PCKuEIx7OeB0
-	wOlzgRkRiyMK4KtGOQ9xRoPGYfKqYz1DByJhT895+xiXdynpRnJk41C2fu2bdCPXCKUXCn0ltdR
-	WfyNUP+YoyJr/651hgv8F1g3EEtr2EgCa29USOC5FpasFKIcPv2tcxZlx5sPkXExttKrsk4vKEe
-	SQBOUPGcjqG4g59vY6hxeGcmOOtesn65QVWWaPuAGJK6UnphCnQHXILhnehLLFihvkWVjK7A1uY
-	1D1vtRI/q70M/P896vw7m92jbNtu7L7eqbYJ1HrYKNAO51Np8EHMe360o+uL3mtRMZR7ZxLQlKi
-	uCDtDtcdqCkJA5iUeqvA==
-X-Received: by 2002:a17:902:e84b:b0:2f7:2723:668d with SMTP id d9443c01a7336-2f727236e35mr38503525ad.32.1797879647322;
-        Mon, 21 Dec 2026 11:00:47 -0800 (PST)
-X-Received: by 2002:a17:902:e84b:b0:2f7:2723:668d with SMTP id d9443c01a7336-2f727236e35mr38503285ad.32.1797879646843;
-        Mon, 21 Dec 2026 11:00:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797879651; x=1798484451;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9WK05X7bK3QdaDOy8z0jBXoHjNEXLVyARnBjCoq+zQE=;
+        b=lOD39fE/2H+oPoQaBoZhWjeToWlbgJkVHGqwuRoK3aVl0i+uN5lNpYytKbIvaD94MA
+         DvHgk78gORsbANkiKdJ5xAISXl+HoxOw/YVRYoe8L4cafOF5n0Fyswac1gKALhSPj3P3
+         jcY9ug1o18QmkOB1Rt4dsFstcGGE2ACXBRMj2G4SitDfRMldd2jZl8elaVwFpjYFhij9
+         guXO9iN5niMt44KAhIQnx6KbPrPDSv+o0Cr6TFxQgi5g8rTFHJUwzwxj7l7pLPop6YNy
+         JSNlNR4glDl3XowiSWpBz2NHG5yL3//SFfrYe9RNjeVDxUWwOcnWyN6/dqLful4lPXny
+         nSNw==
+X-Forwarded-Encrypted: i=1; AL+hErGAgHvuHHclQhh8U+wJOYyyu27FoGX+anYH81QohMELm6B6H1QMQiGr1WkXGfTGHVzDKr27pcGGg/o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3dk2Stq47AzeDvjPm550ku4M/vVe4xL3+B9fse86MgChNVy2O
+	V1c8dDhZD3dXlvCuWNdY9QRpME+Ikkww6AVED41IyTLcnQW6rgZXr+0amuncq6nHoLM1aluH2bZ
+	ly4J3z7KVgfXbEfFgI/XPKQgeP4ynlVf6itvkQwARakwIyks6n9OCXwZOocjj+dY=
+X-Gm-Gg: AZFdTZeAxYmRS1yGvJKqnwb+lAI+4kjYlO+AfmLQaOLvUBBfjZu145s9VrMheEesC7u
+	CQBYKuQxPMi+xvByvTE9Gb4z6aL/6VMJZQ5HWOGP482mSCVMIevHA9P2brScgVckE+XezXhIrAt
+	IdCijzzSp8n9pLZqEAYGYKlzuATEQiMHwbyTPh/3rsl73LatEtwhalqIrc15FNMF++5R72mt28e
+	+7qbzTgvcaPoW9IUx9ALCvBiMyiHcJZ66ity4/eLAjH9wgGTowZr7EScb5S52alp0wwuf5ODzQF
+	h0n2tNtNAOvNx2S9djnBnV7hItmYEyjmBexmyfx0EhUKJLqxxJ2oo4j+ix8qGMTqCeFLi6UBTtF
+	n3r327EXmy3+uqDwIExaT2skB6mjHlsrfE/R4euZOlP2ET5kMcjb8i/+QQMHN22FKJQoYT5rieN
+	zgfC4qsOJetRDABbLksQ==
+X-Received: by 2002:a17:902:da85:b0:2f7:51e0:7c78 with SMTP id d9443c01a7336-2f751e08145mr22720835ad.33.1797879651363;
+        Mon, 21 Dec 2026 11:00:51 -0800 (PST)
+X-Received: by 2002:a17:902:da85:b0:2f7:51e0:7c78 with SMTP id d9443c01a7336-2f751e08145mr22720565ad.33.1797879650870;
+        Mon, 21 Dec 2026 11:00:50 -0800 (PST)
 Received: from hu-msarkar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm41978945ad.28.2026.12.21.11.00.43
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm41978945ad.28.2026.12.21.11.00.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:00:46 -0800 (PST)
+        Mon, 21 Dec 2026 11:00:50 -0800 (PST)
 From: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Subject: [PATCH v4 0/3] PCI: qcom: Add support for firmware-managed PCIe
- controller recovery
-Date: Tue, 22 Dec 2026 00:30:40 +0530
-Message-Id: <20261222-pcie-controller-reset-v4-0-e95dc45e9ea2@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 00:30:41 +0530
+Subject: [PATCH v4 1/3] PCI: dwc: Add dw_pcie_unmask_msi() to restore
+ chained MSI handlers
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -118,11 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFh3KWsC/4WNTQ6CMBCFr0Jm7ZBSfiqsvIdhgWWUGqDYKURDu
- LsFD+DmJV/y3vtWYHKGGKpoBUeLYWPHANkpAt0144PQtIFBClkkUiictCHUdvTO9j05dMTkUbb
- NuSx0XhakIGwnR3fzPn6v9Y95vj1J+/1sb3SGvXWfQ7yke++fY0lRYKJLmSiV5aTExTLHr7npt
- R2GOATU27Z9AazI6wjTAAAA
-X-Change-ID: 20261207-pcie-controller-reset-2da896c596e7
+Message-Id: <20261222-pcie-controller-reset-v4-1-e95dc45e9ea2@oss.qualcomm.com>
+References: <20261222-pcie-controller-reset-v4-0-e95dc45e9ea2@oss.qualcomm.com>
+In-Reply-To: <20261222-pcie-controller-reset-v4-0-e95dc45e9ea2@oss.qualcomm.com>
 To: Manivannan Sadhasivam <mani@kernel.org>,
         Lorenzo Pieralisi <lpieralisi@kernel.org>,
         =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
@@ -135,96 +134,113 @@ Cc: linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
         Shazad Hussain <shazad.hussain@oss.qualcomm.com>,
         Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797879643; l=2469;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797879643; l=2827;
  i=mrinmay.sarkar@oss.qualcomm.com; s=20250423; h=from:subject:message-id;
- bh=4heZZQwLzWq1qISSUptE3GCCUj1e3kHMHPPt87k9+3k=;
- b=6Gw87Z6n4HG2Z8FpJ+2ljMpwuHF9sAkaItd9CJS6aBBOucZaC/yRvhB3xCuMMH8NS76U6ALLQ
- ELls15gL6w6BpTAeN1hbBPA6eBT5NFgUAgu3D5X1IBU8o5ecMHcUH8H
+ bh=J910wPsqVuI25ncHBX2wPTr186E0AiSeTjpjVNq6ORQ=;
+ b=kMvVmNnY0sNd902iWLGl4HKRXHLlluWbMJmXJsdkX/6HwTu7tc+UQgBDZ8LSfYDMbv8HebdXp
+ FBNCURw2fgLCRbCa36fwHILCj1q3f+R5i2uqH0cpNwP80AJtIbh+HIV
 X-Developer-Key: i=mrinmay.sarkar@oss.qualcomm.com; a=ed25519;
  pk=5D8s0BEkJAotPyAnJ6/qmJBFhCjti/zUi2OMYoferv4=
-X-Authority-Analysis: v=2.4 cv=Su0Fe/O0 c=1 sm=1 tr=0 ts=6b297760 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX5QXGcNMIlFcR
+ mTofMPhAi0hxd1LvtK7so4ixL6jvM64Ei76YTS39Yo7v8wv3UQckHkeLUo+CpcUGYwihKZAEBq4
+ HUZuYpnxCGm5G7FaOzyHN5mMaw7AyJgU/6WJqS4Gdv4XbbX4gpEpZjiX0HBOao5M+fajvAUsSab
+ VocKWcnhOFswzck0ZK2U7zACCoL38KAsRLw+sPnvGgCKvv7twpMuu8+b5jIeis7c2mtEGoopGlx
+ XQGRNkvXX29lByq5+xuCNut3dCQ7z0BwmNBcwuh2aK1oCRk0HjzTe8AU4tAgcRERVYWrGcf9hix
+ u9Et90i5hX4AJ1sJLFVSQZWH3VxCKdg1WUVt7OViRDAs913K6YlMqhv6cL8o1sr6sJ3N7jjSM7C
+ M6AxApP8+58PKd0RMpAoTF5CvXQLXKXreHOIxWnvwbB1o/QRJJ5sU+0a7gFCKrno9oD4jlstHP5
+ UHQDKHC9HYAQUtDZlkw==
+X-Proofpoint-ORIG-GUID: r2tbZ2UGzQNJBW7pQS3cXlWs5JxArx6B
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX/yz3ebrZcOBc
+ L4CBGSGM+zWtvkSVZFtHfLR2EzCKSommi4pUZnSjqxSpT40BtM9HKXU8jnV2qBg+JLKK429jvzZ
+ Ry+SSKb8IB/Xhv96p+rSmJvMYJAAGHk=
+X-Authority-Analysis: v=2.4 cv=XaccX455 c=1 sm=1 tr=0 ts=6b297764 cx=c_pps
  a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=bO3nxO6J_sSa8RsG3WgA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22 a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX0+J0c1/DNdzM
- Zq/0rqIIRtX/OvkLXBiIm175M3nmHF8gQDGgkVlnu/9Ywm2dIQQCCvnGnww9RpsWS1csS0M905l
- JytnTro1eZ+plZTK7/aeNPcZiWrigWM=
-X-Proofpoint-GUID: 4rXswHZY2Nx-rqWxBzFv1GmQAymt9dBD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MyBTYWx0ZWRfX+FG10BPbI+VH
- yKpvXLMuUthoOVdc7fzanm/teGwt0hKvAKqRA6jojIyP00nZ7niwLs+cQN9A+URgj7AEkjjXmYC
- IhtyaSUVi5UbpFcFeaO8y99TWnkpWyYDiKbyUtxepWmspydgO4lnj11j7ENIYC0YuTpBn2jMSNc
- rPtBX3EMe4vwRZ0qoFJisosgFyTdA5SJPy2PlbEXecn5jlWjHNBv62uXWkMogrVyBZ5BYloBc6l
- 6jFJHGG8/hnn6VWdQYO0Y6EOgVDxdQMyjoK0zslOW8YizCR8d9yakRRO7RyRs8ESvUO9J4spylY
- aCWTI6dx9zEALAfYUmpf6BdS1MoH+vsUDFSpWU7KmRTVMNLN48fcrOiZTwgRA9p3ayjTcpR5Rbb
- QThFtgqOzmls1EGNiKH/wNrONyAdKqP3BUrsMI5X2Kgvpm05FzLUb1H/If4CXI4xwrfGByD7MsA
- RDZScGd2X4ID+7u3nmA==
-X-Proofpoint-ORIG-GUID: 4rXswHZY2Nx-rqWxBzFv1GmQAymt9dBD
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=h6GEKqN0g4UVZIIjWj8A:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: r2tbZ2UGzQNJBW7pQS3cXlWs5JxArx6B
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 impostorscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210043
+ adultscore=0 priorityscore=1501 spamscore=0 phishscore=0 suspectscore=0
+ malwarescore=0 lowpriorityscore=0 bulkscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210043
 
-This series adds recovery support for firmware-managed Qualcomm PCIe
-controllers.
+dw_pcie_mask_msi() detaches the chained MSI handler(s) from the parent
+interrupt line(s), leaving the MSI IRQ domain and downstream mappings
+intact. However, there is no counterpart to restore the handlers after
+a temporary controller shutdown.
 
-For these controllers, firmware manages resources such as PHY, clocks,
-resets and LTSSM through the power-domain framework.
+During a controller power cycle, the chained MSI handlers must be
+detached to prevent accesses to DBI registers while the controller is
+powered off. Once the controller is powered back on, the handlers need
+to be restored to resume MSI delivery.
 
-Patch 1 adds dw_pcie_unmask_msi(), the counterpart of
-dw_pcie_mask_msi(), to restore the chained MSI handler(s) after a
-controller power cycle.
-
-Patch 2 adds Root Port reset support by power-cycling the controller
-through Runtime PM, allowing firmware to reset and reinitialize the
-hardware. The chained MSI handler(s) are masked across the power cycle
-to avoid DBI accesses while the controller is off.
-
-Patch 3 restores the DesignWare MSI configuration after resume, as MSI
-register contents are lost across the controller power cycle.
+Add dw_pcie_unmask_msi() to restore the chained MSI handlers using
+irq_set_chained_handler_and_data().
 
 Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
 ---
-Changes in v4:
-- Add dw_pcie_unmask_msi() as a counterpart of dw_pcie_mask_msi() (new
-  patch 1).
-- Mask the chained MSI handler(s) before the power cycle in
-  .reset_root_port() and restore them after resume, so that DBI isn't
-  accessed while the controller is powered off.
-- Link to v3: https://patch.msgid.link/20261207-pcie-controller-reset-v3-0-1c9217745e70@oss.qualcomm.com
+ drivers/pci/controller/dwc/pcie-designware-host.c | 19 +++++++++++++++++++
+ drivers/pci/controller/dwc/pcie-designware.h      |  4 ++++
+ 2 files changed, 23 insertions(+)
 
-Changes in v3:
-- Rebase patch 1 on top of latest commit.
-- Use struct qcom_pcie driver data in resume instead of overwriting it
-  with cfg in probe, which broke qcom_pcie_shutdown() in patch 2.
-- Link to v2: https://patch.msgid.link/20261127-pcie-controller-reset-v2-0-17467b64f5f5@oss.qualcomm.com
+diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+index 4983cb458520..da13fb3da02e 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-host.c
++++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+@@ -247,6 +247,25 @@ void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+ }
+ EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
+ 
++/**
++ * dw_pcie_unmask_msi - Restore the chained MSI parent interrupt handler(s)
++ * @pp: DWC PCIe RP private data
++ *
++ * Counterpart of dw_pcie_mask_msi(). Re-attach the chained MSI handler(s)
++ * to the parent IRQ line(s).
++ */
++void dw_pcie_unmask_msi(struct dw_pcie_rp *pp)
++{
++	u32 ctrl;
++
++	for (ctrl = 0; ctrl < MAX_MSI_CTRLS; ctrl++) {
++		if (pp->msi_irq[ctrl] > 0)
++			irq_set_chained_handler_and_data(pp->msi_irq[ctrl],
++							 dw_chained_msi_isr, pp);
++	}
++}
++EXPORT_SYMBOL_GPL(dw_pcie_unmask_msi);
++
+ void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+ {
+ 	dw_pcie_mask_msi(pp);
+diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+index 677e5423c5e4..da5083ac18f5 100644
+--- a/drivers/pci/controller/dwc/pcie-designware.h
++++ b/drivers/pci/controller/dwc/pcie-designware.h
+@@ -909,6 +909,7 @@ void dw_pcie_msi_init(struct dw_pcie_rp *pp);
+ int dw_pcie_msi_host_init(struct dw_pcie_rp *pp);
+ void dw_pcie_free_msi(struct dw_pcie_rp *pp);
+ void dw_pcie_mask_msi(struct dw_pcie_rp *pp);
++void dw_pcie_unmask_msi(struct dw_pcie_rp *pp);
+ int dw_pcie_setup_rc(struct dw_pcie_rp *pp);
+ int dw_pcie_host_init(struct dw_pcie_rp *pp);
+ void dw_pcie_host_deinit(struct dw_pcie_rp *pp);
+@@ -942,6 +943,9 @@ static inline void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+ static inline void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+ { }
+ 
++static inline void dw_pcie_unmask_msi(struct dw_pcie_rp *pp)
++{ }
++
+ static inline int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
+ {
+ 	return 0;
 
-Changes in v2:
-- Guard reset_root_port() registration with CONFIG_PM_SLEEP and mention
-  the same in commit text too.
-- Link to v1: https://patch.msgid.link/20261016-pcie-controller-reset-v1-0-51779736cf12@oss.qualcomm.com
-
----
-Mrinmay Sarkar (3):
-      PCI: dwc: Add dw_pcie_unmask_msi() to restore chained MSI handlers
-      PCI: qcom: Implement .reset_root_port() for firmware-managed controllers
-      PCI: qcom: Reinitialize MSI on resume for firmware-managed controllers
-
- drivers/pci/controller/dwc/pcie-designware-host.c | 19 +++++++++
- drivers/pci/controller/dwc/pcie-designware.h      |  4 ++
- drivers/pci/controller/dwc/pcie-qcom.c            | 49 +++++++++++++++++++++--
- 3 files changed, 69 insertions(+), 3 deletions(-)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261207-pcie-controller-reset-2da896c596e7
-
-Best regards,
---  
-Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+-- 
+2.43.0
 
