@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873463;
-	b=AtHdBd9jCRCqC5lEuCO/YyjkXMb3yI5hSoBzrRqSzX/5GTz3Na7XzRUuUb5Qfnr+Rgxy
-	 Kr+44dQ7kxqcbLLB/S+FNImm3exNAlhtJPXl6axqnc99/W6TROGHfBUzdAupPnmwzSSxP
-	 CzA0q/uaOGo+M8hucExM4EOC/xpZFpOOCyLiH49xAWtL2ntCWY3e/WCnMJDOewYdCxQiD
-	 r2NdS9+aBQ5NQ24RTfc8vq4EPwvGB56r+g+J2t5gnTGhTDhkz6KeDyGHUMahnwCtYNR3K
-	 y286b3TMsLNfZ8tq1P4VjjaT1N2Js81Pk2XVG1a+/+KTsUcagsXpODDm0q7zrThZt3Q==
+	t=1797873592;
+	b=g6k0vhOBHxlYAVIEMAyVtTQiSzBL8DM45LO7Oi4lmfTnrRgw/hLdruGosSU0b2q06T2s
+	 vTIFJ3YKzh+fZ36ro4/NEK0NgCPLEOGqeM/69vZXMAN6IHPA+K4xilPi5Uvc1YsihHCrz
+	 plcVJOvhio54xvYvBL7rqDIdiZr+o4WaTTsdmz32LTp86dT/2M0inAQv+oJSpDsE/CVG3
+	 d6THphAgdSu//GxkcBsqDN+aiTNsWX3bHVdwETc2ccPQMG3Pwg84tDm5jKCAvEBtcrIo+
+	 WCwKY1pgc9IjIGp6VRA9tD3vMy+bI/nMFkSkLb26QHSqNviABEclocTsEYUo0ni+Fhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873592;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=O4D8c1gc0TxmWenBWwn7+uVf1r02acv3iSz9GEUtopA=;
-	b=B0jLtpbLvbzENGHnfPxL07exawGQ6r5L6YWeLKxPVjuHL7i6XO38apMa34J+lWe8Uq6/
-	 db3KOS3NSgsk8buDtyguMQCOsPhNKqrqWvOBNlMc1JQnKCnlbfr2JTwvqjc+iqv5ysc6p
-	 CWXoVFCuZXMK3vm6FqvfMq0DGUkAOLpRR9E8nCf4ugK1fYYVKkKf7S8eTWVFFUm3IoUM3
-	 De2rgOOgpKTzo05HukhtHw7Gi5zAAAu5ew2zEPIJE4ZlLyfdQQxcU582EqFZ4B50YnR4c
-	 PXZNSkbK/VlBjao+locq51ygC/BHtSmPqIMSZdM5vhnBpMSxl2eWzRG+XprfLbiX/Mw==
+	bh=yRTUCyUDen8dk8WYu71XR3vmIBeEl66yjjIRIdGFy4Y=;
+	b=ivM1L4g91D7K9TpkYbLYfxceHFvlTQrYLGkUHM2DBmgp6k64ZPPyYmZD2HIKhwMeC8aH
+	 o4a9VZc3G/vMFv+cQjO3SaVMaqRoG2q8t+npGpaxJbFazViQq6VxvFII9ONFAq6eoZk7m
+	 k2D3wSjwlJ6c4qxKvcWYjQuEAQvrihtF/ujj+Z03AIByG0RlLoy4YxCWTly2OOTLOWeyY
+	 UInigqc7Agw7mCNgBfnkVy/zreA81jk3GgfldhEZydVjZWw86gXc3upeCOXmpNCVpMhM7
+	 Y2G0RIcUShnAa1ebloFoSGoOJgi2kfIqkk2V4G3jbm9bEhKgyzWwD5TlyXo1aLEbAUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPYAFNv2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+ICSJ3l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0886606F9EF;
-	Mon, 21 Dec 2026 17:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A225606DA66;
+	Mon, 21 Dec 2026 17:19:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPYAFNv2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF8D1F000DE;
-	Mon, 21 Dec 2026 17:17:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+ICSJ3l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA8351F000D9;
+	Mon, 21 Dec 2026 17:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873462;
-	bh=O4D8c1gc0TxmWenBWwn7+uVf1r02acv3iSz9GEUtopA=;
+	s=k20260515; t=1797873591;
+	bh=yRTUCyUDen8dk8WYu71XR3vmIBeEl66yjjIRIdGFy4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MPYAFNv27PSB2sy7lOOBtmZxRaRrguTdoSD/GmmPubK/MAviVkEFldtTKNr1/L/dG
-	 kULjogp3GPqUPIXCrwY4r8rZLaX86S6y3nuHG7/ZY6nQhnN2Hv3olDoRysqcKw05km
-	 OJtsIpc7EQZ26yJxk26zhIA+ksCqzDEq07Kv/VbZsVmoGVlddPxYOTGVkJPZtWRWYZ
-	 FMKJs++I4X9P0GDlR5acCxVjwe4E1Q/4ZvHK2vc8NafaibWTo7/r6o7vPtVoeb/OD9
-	 dZ2aeFNnMs7Wcty99nFBdO7uaFbIEujotaAv9YfNXdC+iiqMzyb3aHakr6MmMcvQkS
-	 u//Aijlf0uBWQ==
+	b=T+ICSJ3lEXL4l/fOtn9uKD3ayu5H6N34NJmsUccnvVTDu2V8c31BcVcyi4bO8zplb
+	 rJrmfnQanPJ/ZXChkmMG5YDVJU1Chg11pHAdxk0DFLP1tS/FsjP2XoLoNmgmqvSLAL
+	 1Ga+p9d5E35aF+03YjZC3FGdXszjIFtuwwSpMsrIxrtKish/Lp1L1DIRvHhCQalfG7
+	 kx5koBUeB/V4FKMKhpouk1ceHEO+ihmcZjkVhkCX7kShX9cxPG750GnUlu/ha4DXCd
+	 G6kfzqKDuRSyg3/yg2VIK0eMGOe3fpaPGnORUgauINzVpRk7H+7n1OXLVEGebA0WUi
+	 JYwtzdT6veXag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
+Cc: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
 	Manivannan Sadhasivam <mani@kernel.org>,
+	Alex Williamson <alex@shazbot.org>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] PCI: Add ACS quirk for Pericom PI7C9X2G304 switches [12d8:b304]
-Date: Mon, 21 Dec 2026 11:50:57 -0500
-Message-ID: <20261221171316.1184659-142-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI: Add device-specific reset for Qualcomm SDX62/SDX65 modems
+Date: Mon, 21 Dec 2026 11:52:07 -0500
+Message-ID: <20261221171316.1184659-212-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,301 +71,409 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hans de Goede <johannes.goede@oss.qualcomm.com>
+From: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
 
-[ Upstream commit 7bff67d3d686be285b31b8b3d2b3739a5d4402b4 ]
+[ Upstream commit 39e0f013dbe2a3267fda037cd84f8ae344282803 ]
 
-According to the existing quirk the Pericom E5 errata for ACS P2P applies
-to PI7C9X2G404, PI7C9X2G304 and PI7C9X2G303 models.
+Qualcomm SDX62/SDX65 5G modems (17cb:0308) lack working reset methods for
+VFIO passthrough scenarios. These devices have no FLR capability, advertise
+NoSoftRst+ (blocking PM reset), and have broken bus reset.
 
-The Arduino Ventuno Q board has a PI7C9X2G304 switch (verified from chip
-markings) with a product-id of 0xb304. Add 12d8:b304 to the existing list
-of quirks for this erratum.
+Standard reset methods were already disabled for these devices by commit
+6a4f64c3a3ad ("PCI: Avoid SBR for Qualcomm WCN6855/WCN7850 WiFi,
+SDX62/SDX65 modems") because they were not working (quirk_no_bus_reset).
 
-Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+VFIO attempts to reset devices on every reassignment. Without a proper
+reset capability, these devices never successfully initialize even on first
+VM assignment.
+
+Add a device-specific reset method using BAR-space hardware reset registers
+that exist in these devices.
+
+SDX62/SDX65 modem devices use MHI SoC reset via BAR0 (sequence from MHI
+driver: mhi_soc_reset(), mhi_pci_reset_prepare()):
+
+  - Write reset request to offset 0xb0
+  - Wait 2 seconds for reset completion
+
+These are true hardware reset mechanisms (not power management or firmware
+error recovery), providing proper device reset for VFIO scenarios, allowing
+to enforce isolation between successive passthrough users.
+
+Testing shows stable operation over 109 VM crash/reset cycles. Device-
+specific reset is position #1 in the reset hierarchy, so these Qualcomm
+devices will use hardware reset as their primary reset method.
+
+Signed-off-by: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-Link: https://patch.msgid.link/20260820082041.13470-1-johannes.goede@oss.qualcomm.com
+Acked-by: Alex Williamson <alex@shazbot.org>
+Link: https://patch.msgid.link/20261005105436.83962-2-jtornosm@redhat.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7bff67d3d686` to the checked-out v7.3.6 tree.** This tree
-already has the workaround for Pericom erratum E5, but its PCI fixup
-table misses `12d8:b304`. Arduino identifies the switch on the Ventuno Q
-as a PI7C9X2G304EV, and the chip manufacturer lists `12d8:b304` as its
-default PCI ID. The four-line patch applies cleanly. I compiled the
-patched PCI object and verified that both the enable and resume entries
-point to the existing workaround. [Local quirk table](/home/sasha/linux-
-cve/drivers/pci/quirks.c:6301) · [Arduino board diagram](https://docs.ar
-duino.cc/static/f1df6fa7ce6f84bf6db015137f9597e2/ABX00181-block-
-diagram.pdf) · [Diodes datasheet,
-§6.1.4](https://www.diodes.com/datasheet/download/PI7C9X2G304EV.pdf)
-
-## Verification
+Backport `39e0f013dbe2` to the checked-out **v7.3.6** tree. This tree
+disables the broken secondary bus reset for Qualcomm `17cb:0308` and has
+no device-specific replacement. The author reports that the modem fails
+to initialize even on first VM assignment and that the hardware reset
+worked across **109 VM crash/reset cycles**. Both patch hunks apply
+without edits, and I compiled the patched PCI quirks object against this
+checkout. [Modem patch and test report](https://lore.kernel.org/all/2026
+1005105436.83962-2-jtornosm@redhat.com/)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | A path-limited history search located the upstream
-commit. `git show` confirmed the subsystem is PCI, the action is “Add,”
-and the requested change extends the ACS quirk to one switch ID. |
-| 1.2 Tags | `Signed-off-by` Hans de Goede
-`<johannes.goede@oss.qualcomm.com>` and Bjorn Helgaas
-`<bhelgaas@google.com>`. `Reviewed-by` Loic Poulain
-`<loic.poulain@oss.qualcomm.com>` and Manivannan Sadhasivam
-`<mani@kernel.org>`. One `Link` points to the August submission. The
-commit has no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
-`Cc` trailer. [Commit’s Link trailer](https://patch.msgid.link/202608200
-82041.13470-1-johannes.goede@oss.qualcomm.com) |
-| 1.3 Body | Hans identified the Ventuno Q switch from its chip markings
-and reported device ID `0xb304`. The body identifies the missing match
-and names the applicable erratum. It gives no affected kernel version,
-crash trace, or board-specific I/O failure. |
-| 1.4 Hidden fix | The subject describes an addition, but the functional
-defect is a missed hardware match. The local E5 comment explicitly names
-the PI7C9X2G304. [E5 description](/home/sasha/linux-
-cve/drivers/pci/quirks.c:6260) |
+- **1.1 Record:** Subsystem `PCI`, action `Add`. The claimed intent is
+  to restore working reset for SDX62/SDX65 modems used with VFIO
+  passthrough.
+- **1.2 Record:** `Signed-off-by: Jose Ignacio Tornos Martinez
+  <jtornosm@redhat.com>`, `Signed-off-by: Bjorn Helgaas
+  <bhelgaas@google.com>`, `Reviewed-by: Manivannan Sadhasivam
+  <mani@kernel.org>`, `Acked-by: Alex Williamson <alex@shazbot.org>`,
+  and the `Link` below. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, or stable `Cc` trailers. The test result appears in the body.
+  [Commit’s Link trailer](https://patch.msgid.link/20261005105436.83962-
+  2-jtornosm@redhat.com)
+- **1.3 Record:** The author identifies three hardware constraints. The
+  modem lacks PCIe Function Level Reset (FLR), advertises `NoSoftRst+`,
+  and fails secondary bus reset (SBR). The reported symptom is failed
+  **guest modem initialization**. The message names the earlier SBR
+  quirk, gives no first affected kernel version, and reports no host
+  crash or stack trace.
+- **1.4 Record:** Despite the verb “Add,” this fixes an observed failure
+  on supported hardware. The host gains a way to reset the modem without
+  a bound MHI driver. [Author’s explanation of the first-assignment fail
+  ure](https://lore.kernel.org/all/20260917065918.13357-1-
+  jtornosm@redhat.com/)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat --patch` found one hunk in
-`drivers/pci/quirks.c`, four insertions and zero deletions. It adds two
-file-scope registrations. No function body changes. |
-| 2.2 Before and after | Previously, neither the enable nor the resume
-table matched `12d8:b304` for this callback. The hunk registers
-`pci_fixup_pericom_acs_store_forward()` for both passes, following the
-adjacent `0x2304` and `0xb404` entries. |
-| 2.3 Mechanism | In cut-through mode, with ACS P2P Request Redirect
-enabled and upstream/downstream bandwidth imbalanced, E5 can leave
-packets queued instead of delivering them upstream. The existing
-callback selects store-and-forward mode through the switch’s upstream
-port. [Original quirk submission](https://lore.kernel.org/linux-
-pci/20210910025823.196508-1-nathan@nathanrossi.com/) |
-| 2.4 Quality | The match specifies both vendor and device. The callback
-checks for a downstream port, ACS capability, enabled Request Redirect,
-and an upstream bridge. It reads register `0x74` and sets bit 0 only if
-clear, preserving the other bits. This bounds the behavioral change to
-the intended hardware and configuration. [Callback](/home/sasha/linux-
-cve/drivers/pci/quirks.c:6270) |
+- **2.1 Record:** `drivers/pci/quirks.c` is the sole file, with **40
+  insertions and zero deletions**. The first hunk adds two constants and
+  `reset_qualcomm_modem()`. The second adds one reset-table entry.
+  `reset_hinic_vf_dev()` appears only as surrounding context.
+- **2.2 Record:** In the first hunk, a capability probe returns success
+  without touching the modem. An actual reset requires D0, saves
+  `PCI_COMMAND`, enables memory decoding, and maps BAR0. Mapping failure
+  restores the command word and returns `-ENODEV`. Success writes bit 0
+  at offset `0xb0`, reads the register to flush the posted write, waits
+  two seconds, unmaps BAR0, and restores the command word. The second
+  hunk routes only `17cb:0308` to this callback.
+- **2.3 Record:** This is a hardware reset quirk. It makes the modem’s
+  existing MHI SoC reset available through the PCI reset framework. The
+  local MHI code corroborates the register, bit, readback, and delay.
+  [MHI register definitions](/home/sasha/linux-
+  cve/drivers/bus/mhi/host/internal.h:15) · [MHI reset
+  implementation](/home/sasha/linux-cve/drivers/bus/mhi/host/main.c:171)
+  · [MHI reset preparation](/home/sasha/linux-
+  cve/drivers/bus/mhi/host/pci_generic.c:1518)
+- **2.4 Record:** The change is contained and balances the mapping and
+  command-register changes. Its main limitation is that the readback
+  flushes the write and the delay allows completion, but the callback
+  does not independently verify completion. An actual reset adds a two-
+  second wait for the matching device.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame -L 6259,6320` traced the callback, E5
-description, and original three IDs to `acd61ffb2f167`. Ancestry checks
-place it outside v5.15 and inside v5.16-rc1 and local `HEAD`. The
-original table covered `0x2304` and omitted `0xb304`. This dates the
-coverage gap, not the hardware defect. |
-| 3.2 Introducing commit | There is no `Fixes` target. I inspected
-`acd61ffb2f167` directly. It records poor downstream performance and
-dropped device-generated data or interrupts, and carries Alex
-Williamson’s `Tested-by` for the original workaround. |
-| 3.3 Related history | The file history and blame identify
-`5907a90551e9f` for `0xb404` and `062fb7f816439` for `0x2608`. Both are
-ancestors of local `HEAD` and use the same paired registrations. The
-`0xb404` commit also records a network card failing under load. |
-| 3.4 Author | A path-limited author search found earlier PCI work by
-Hans, including the RocketRAID DMA-alias quirk `1903be8222b7c`. The
-upstream PCI author search covering June through October found only this
-candidate. `MAINTAINERS` identifies its committer, Bjorn Helgaas, as PCI
-maintainer. [PCI maintainership](/home/sasha/linux-
-cve/MAINTAINERS:21116) |
-| 3.5 Prerequisites | The callback, vendor constant, and both
-registration macros exist locally. The commit references no prerequisite
-patch. The local compile and object inspection in Phase 6 verify that it
-stands alone. |
+- **3.1 Record:** Blame attributes the local `0x0308` SBR prohibition to
+  `6a4f64c3a3ad`, first present in v7.2-rc1. That commit documented an
+  existing hardware failure. The modem’s MHI ID goes back to
+  `49d38ebb6faa`, first present in v5.13-rc1. Neither date establishes
+  the first failed VFIO assignment. [Local SBR quirk](/home/sasha/linux-
+  cve/drivers/pci/quirks.c:3820)
+- **3.2 Record:** There is no `Fixes` target. I followed the body’s
+  reference instead. `6a4f64c3a3ad` is an ancestor of local `HEAD`; its
+  entire modem change was to disable SBR. The intervening local file
+  history contains no replacement modem reset.
+- **3.3 Record:** The companion commit `2973773a8c01` adds a separate
+  WLAN reset and has the modem commit as its parent. Recent local quirks
+  changes concern other devices, including an NVMe MMIO fix. The modem
+  patch stands alone.
+- **3.4 Record:** Jose Ignacio Tornos Martinez also authored the
+  Qualcomm SBR quirk and the MediaTek MT7925 FLR quirk. Local
+  `MAINTAINERS` identifies Bjorn Helgaas as PCI maintainer, Manivannan
+  Sadhasivam as MHI maintainer, and Alex Williamson as VFIO maintainer.
+  [PCI](/home/sasha/linux-cve/MAINTAINERS:21116) ·
+  [MHI](/home/sasha/linux-cve/MAINTAINERS:17644) ·
+  [VFIO](/home/sasha/linux-cve/MAINTAINERS:28654)
+- **3.5 Record:** The reset table, callback signature, IOMMU
+  prepare/done wrapper, and MMIO helpers exist locally. The candidate
+  calls no MHI driver symbol and needs neither the WLAN patch nor the
+  general D3cold infrastructure proposed in earlier revisions. [Local
+  reset dispatcher](/home/sasha/linux-cve/drivers/pci/quirks.c:4286)
 
-### Phase 4 — Mailing lists and hardware evidence
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig -c` found the August 20
-submission. `b4 dig -a` found the June 18 original. I retrieved both
-threads and compared their `git patch-id --stable` results with the
-commit. All three matched `8a34a7ea5284`. Hans called August a resend.
-The threads contain no NAK, requested code change, or reviewer stable
-nomination. [June original](https://lore.kernel.org/linux-
-pci/20260618193030.69528-1-johannes.goede@oss.qualcomm.com/) · [August
-resend](https://lore.kernel.org/linux-
-pci/20260820082041.13470-1-johannes.goede@oss.qualcomm.com/) |
-| 4.2 Review | `b4 dig -w` and the message headers confirmed that Bjorn,
-Loic, Manivannan, and `linux-pci` received the patch. Loic checked the
-schematics and documentation. Manivannan also reviewed it. Bjorn
-acknowledged applying it upstream. [Loic’s hardware
-confirmation](https://lore.kernel.org/linux-
-pci/CAFEp6-2va6uTntquAaWjzVEeedAEbL0Dz43o5e-p526ZBU1sGQ@mail.gmail.com/)
-|
-| 4.3 Bug evidence | The Ventuno Q archive search returned the two
-submission threads, with no separate board failure report. Historical
-Bugzilla 177471 concerns `0x2404`. On that hardware, Alex observed NIC
-timeouts and delayed DHCP before the workaround, then normal operation
-on both ports afterward. The original author explicitly identified the
-304 as covered by the erratum but unvalidated in that test. The number
-of affected Ventuno Q users is unknown. [Bugzilla
-record](https://bugzilla.kernel.org/rest/bug/177471) · [Hardware test
-report](https://lore.kernel.org/linux-
-pci/20210909115618.53a4da68.alex.williamson@redhat.com/) |
-| 4.4 Series | Both submissions were standalone patches. The August
-resend carried forward the two reviews. Arduino’s block diagram
-identifies U34 as the PI7C9X2G304EV, and the Diodes datasheet
-independently confirms its PCI ID. [Board diagram](https://docs.arduino.
-cc/static/f1df6fa7ce6f84bf6db015137f9597e2/ABX00181-block-diagram.pdf) ·
-[Chip
-datasheet](https://www.diodes.com/datasheet/download/PI7C9X2G304EV.pdf)
-|
-| 4.5 Stable discussion | An exact `lei` stable-list subject search for
-`PI7C9X2G304` or `b304` returned no matches. A broader Pericom search
-found sibling-ID patches. I found no candidate-specific stable objection
-or nomination. |
-
-Direct web requests to lore and Bugzilla hit access controls, and some
-`b4` requests returned HTTP 503. `b4` mbox retrieval, `lei`, and
-Bugzilla’s REST endpoint supplied the records above. The web fetcher
-also exceeded its size limit on the full Arduino schematic. I verified
-the part number against Arduino’s block diagram.
+- **4.1 Record:** `b4 dig` matched v15 patch 1/2 by patch ID. `b4 dig
+  -a` found v5–v9, v11–v13, and v15. Direct archive research located the
+  earlier proposals, v10, and v14. V14 split modem and WLAN support. V15
+  clarified the earlier SBR quirk and isolation rationale. The v14 and
+  v15 modem diffs have identical patch IDs. V15 was the latest revision
+  found. No final NAK appeared in the reviewed thread. [V14 cover](https
+  ://lore.kernel.org/all/20260917071651.14174-1-jtornosm@redhat.com/) ·
+  [V15 cover](https://lore.kernel.org/all/20261005105436.83962-1-
+  jtornosm@redhat.com/)
+- **4.2 Record:** `b4 dig -w` confirmed the PCI, MHI, and VFIO
+  maintainers were included, alongside the PCI, MHI, wireless, ath11k,
+  ath12k, and kernel lists. Williamson acknowledged the patch and
+  distinguished the demonstrated repeatability from the hardware
+  assurance needed for isolation. An automated reviewer questioned
+  whether restoring `PCI_COMMAND` could enable decoding with cleared
+  BARs. The author explained that this internal reset preserves PCI
+  configuration, and the MHI maintainer confirmed that the PCIe link
+  remains available during SoC reset. [VFIO review](https://lore.kernel.
+  org/all/20261002170949.59c3d47a@shazbot.org/) · [Author’s BAR response
+  ](https://lore.kernel.org/all/20261005120059.111630-1-
+  jtornosm@redhat.com/) · [MHI maintainer’s explanation](https://lore.ke
+  rnel.org/all/d35ftvppjovbyb3va5ok3yy2l5ng2jliqidqa4szp7hrgalrf4@rbhj2e
+  hrff3l/)
+- **4.3 Record:** The linked submission and earlier author reply
+  document the first-assignment failure. The author reports 109
+  successful cycles with the fix. I found no independent reporter,
+  affected-user count, or separate modem-specific test log. [Failure rep
+  ort](https://lore.kernel.org/all/20260917065918.13357-1-
+  jtornosm@redhat.com/) · [Test report](https://lore.kernel.org/all/2026
+  1005105436.83962-2-jtornosm@redhat.com/)
+- **4.4 Record:** Patch 2/2 covers WLAN IDs `17cb:1103` and `17cb:1107`
+  with a different register sequence. It supplies no prerequisite for
+  the modem. [Companion patch](https://lore.kernel.org/all/2026100510543
+  6.83962-3-jtornosm@redhat.com/)
+- **4.5 Record:** The stable archive returned discussion of the earlier
+  SBR quirk. Searches for the modem-reset subject and for `17cb:0308`
+  with VFIO found no separate stable nomination or objection for this
+  candidate. [Earlier SBR quirk on the stable list](https://lore.kernel.
+  org/stable/20260930152438.805769021@linuxfoundation.org/)
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The only callback referenced by the diff is
-`pci_fixup_pericom_acs_store_forward()`. The change adds two ways for
-the PCI dispatcher to select it. |
-| 5.2 Callers | On enable, `do_pci_enable_device()` invokes the enable
-fixup pass. On resume, `pci_pm_default_resume()` and
-`pci_legacy_resume()` invoke the resume pass. `pci_fixup_device()`
-selects the table, and `pci_do_fixups()` checks vendor and device before
-calling the hook. [Enable](/home/sasha/linux-cve/drivers/pci/pci.c:2059)
-· [Default resume](/home/sasha/linux-cve/drivers/pci/pci-driver.c:606) ·
-[Legacy resume](/home/sasha/linux-cve/drivers/pci/pci-driver.c:724) ·
-[Dispatcher](/home/sasha/linux-cve/drivers/pci/quirks.c:159) |
-| 5.3 Callees | The helper uses `pci_pcie_type()`,
-`pci_read_config_word()`, `pci_upstream_bridge()`, `pci_info()`, and
-`pci_write_config_word()`. Its sole hardware write selects the
-forwarding mode. [Helper body](/home/sasha/linux-
-cve/drivers/pci/quirks.c:6270) |
-| 5.4 Reachability | The normal probe path runs from
-`pcie_portdrv_probe()` through `pcie_port_device_register()`,
-`pci_enable_device()`, and `pci_enable_device_flags()` to the enable
-fixup. System and runtime resume also reach the dispatcher. The explicit
-sysfs enable path requires `CAP_SYS_ADMIN` and an unbound device. [Port
-probe](/home/sasha/linux-cve/drivers/pci/pcie/portdrv.c:685) · [Enable
-path](/home/sasha/linux-cve/drivers/pci/pci.c:2118) · [Sysfs permission
-check](/home/sasha/linux-cve/drivers/pci/pci-sysfs.c:322) |
-| 5.5 Similar patterns | The local table registers enable and resume for
-`0x2404`, `0x2304`, `0x2303`, `0xb404`, and `0x2608`. Every pair uses
-this same callback. [Sibling registrations](/home/sasha/linux-
-cve/drivers/pci/quirks.c:6301) |
+- **5.1 Record:** `reset_qualcomm_modem()` is the only new function. The
+  other change registers it in `pci_dev_reset_methods[]`.
+- **5.2 Record:** During enumeration, `pci_init_reset_methods()` probes
+  the available methods. `device_specific` is first in the default
+  order. Actual function resets use `__pci_reset_function_locked()`,
+  which asserts the device lock and permits sleeping.
+  `pci_dev_specific_reset()` matches the vendor/device pair, then its
+  wrapper invokes the callback. [Reset ordering and
+  execution](/home/sasha/linux-cve/drivers/pci/pci.c:5190) ·
+  [Enumeration](/home/sasha/linux-cve/drivers/pci/probe.c:2684)
+- **5.3 Record:** The callback uses PCI config reads/writes,
+  `pci_iomap()`, `iowrite32()`, `ioread32()`, `msleep()`, and
+  `pci_iounmap()`. Only the actual reset performs MMIO or sleeps. The
+  existing PCI wrapper handles IOMMU preparation and completion.
+- **5.4 Record:** VFIO device open reaches `vfio_pci_core_enable()` and
+  `pci_try_reset_function()`. An unsupported reset leaves `reset_works`
+  false and open can continue, explaining why guest initialization is
+  the relevant symptom. `VFIO_DEVICE_RESET` checks `reset_works`; close
+  also attempts function reset when supported and locking succeeds. PCI
+  sysfs `reset` is another caller. [VFIO open](/home/sasha/linux-
+  cve/drivers/vfio/pci/vfio_pci_core.c:598) · [VFIO reset
+  ioctl](/home/sasha/linux-cve/drivers/vfio/pci/vfio_pci_core.c:1301) ·
+  [VFIO close](/home/sasha/linux-
+  cve/drivers/vfio/pci/vfio_pci_core.c:778) · [PCI
+  sysfs](/home/sasha/linux-cve/drivers/pci/pci-sysfs.c:1556)
+- **5.5 Record:** The native MHI reset is the closest analogue. The NVMe
+  quirk also temporarily enables memory decoding, and the HiNIC quirk
+  maps BAR0. One consequence outside VFIO is visible in the call chain:
+  with the native MHI driver bound, a PCI reset that invokes its
+  `reset_prepare` callback can run the MHI reset and delay there, then
+  again in the new quirk. That is additional reset latency on this
+  device. [PCI reset preparation](/home/sasha/linux-
+  cve/drivers/pci/pci.c:5134) · [MHI callback
+  registration](/home/sasha/linux-
+  cve/drivers/bus/mhi/host/pci_generic.c:1623)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6** at
-`1a0388846138`. The Makefile and generated kernel release agreed.
-Searching local PCI code and `pci_ids.h` confirmed the Pericom vendor ID
-is `0x12d8` and found no `0xb304` match. |
-| 6.2 Apply and build | `git apply --check --index --verbose` succeeded
-at a 47-line offset with no conflict. I applied the exact diff to a
-temporary copy of the `HEAD` file and compiled `quirks.o` against the
-checkout’s x86-64 configuration with `CONFIG_PCI_QUIRKS=y`. `objdump`
-found one `12d8:b304` entry in each fixup section. Both relocations
-resolved to the callback address reported by `nm`. A temporary `/tmp`
-space failure cleared on retry. The final source diff against `HEAD` was
-empty. |
-| 6.3 Equivalent fix | The path-limited Pericom history search found the
-original quirk and the two sibling-ID extensions. Inspection of the
-actual dispatch table confirmed that none covers `0xb304`. No backport
-adjustment is needed. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
+  `1a0388846138`. The Makefile agrees. This checkout contains the modem
+  ID and SBR prohibition, and its device-specific reset table has no
+  Qualcomm modem entry. Its PCI code rejects FLR without the capability
+  and rejects PM reset when `PCI_PM_CTRL_NO_SOFT_RESET` is set. [Local
+  reset table](/home/sasha/linux-cve/drivers/pci/quirks.c:4268) · [FLR
+  check](/home/sasha/linux-cve/drivers/pci/pci.c:4484) · [PM
+  check](/home/sasha/linux-cve/drivers/pci/pci.c:4569)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  a 35-line offset and no edits. I applied the diff to a temporary copy
+  of the exact `HEAD` file and compiled it against the checkout’s
+  configured x86-64 headers. `nm` confirmed `reset_qualcomm_modem` in
+  the object.
+- **6.3 Record:** The local table, matching-ID search, and path-limited
+  history show no equivalent PCI reset. The native MHI helper requires
+  an MHI controller and does not register a PCI reset method for VFIO.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, hardware-specific.** PCI core
-dispatches the quirk, but the new entry selects one vendor/device pair.
-`drivers/pci/Makefile` builds `quirks.o` under `CONFIG_PCI_QUIRKS`,
-which defaults on. [Kconfig](/home/sasha/linux-
-cve/drivers/pci/Kconfig:62) · [Makefile](/home/sasha/linux-
-cve/drivers/pci/Makefile:22) |
-| 7.2 Activity | The latest 20 local `drivers/pci/` commits include
-power-control, endpoint, sysfs, and quirk fixes. The file history shows
-recent fixes elsewhere in `quirks.c`, while blame dates this callback
-body to the original implementation. |
+- **7.1 Record:** **IMPORTANT** for affected users. The code lives in
+  PCI core quirks, but the callback matches one vendor/device pair.
+  `CONFIG_PCI_QUIRKS` builds it and defaults on. [PCI
+  Kconfig](/home/sasha/linux-cve/drivers/pci/Kconfig:62) · [PCI
+  Makefile](/home/sasha/linux-cve/drivers/pci/Makefile:22)
+- **7.2 Record:** PCI is actively maintained. The latest 20 local PCI
+  commits include controller, endpoint, sysfs, power-control, and
+  device-quirk fixes. The device-specific dispatch table itself dates to
+  2009.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems with a `12d8:b304` switch and PCI quirks
-enabled can benefit. The Ventuno Q is a verified example. The match does
-not extend to unrelated PCI IDs. |
-| 8.2 Trigger | E5 requires cut-through forwarding, enabled ACS P2P
-Request Redirect, and a bandwidth imbalance. The quirk runs at enable or
-resume so it can select the safe mode before affected traffic flows.
-Trigger frequency on the Ventuno Q and direct unprivileged control of
-the failure are unverified. |
-| 8.3 Severity | **HIGH for affected device I/O.** The original quirk
-records lost data or interrupts and severe slowdown. The historical NIC
-test demonstrates a user-visible timeout and recovery. A Ventuno Q
-crash, storage corruption, or security exploit is unverified and carries
-no weight in this verdict. |
-| 8.4 Trade-off | **High benefit on affected hardware, low regression
-risk.** The change addresses a documented packet-delivery failure using
-a tested callback. The remaining uncertainty is runtime behavior on this
-exact ID. Exact-ID matching, independent chip identification, and
-verification of both compiled registrations limit the backport risk. |
+- **8.1 Record:** The demonstrated impact is on VFIO passthrough users
+  of SDX62/SDX65 modems with ID `17cb:0308`. Other callers of PCI
+  function reset on that same ID also gain the method.
+- **8.2 Record:** First assignment is sufficient in the author’s tests.
+  A VM crash and a timing race are unnecessary. An unprivileged process
+  can reach the VFIO path when granted access to the relevant group or
+  device. [VFIO access model](/home/sasha/linux-
+  cve/Documentation/driver-api/vfio.rst:159)
+- **8.3 Record:** **HIGH** for affected users: the guest cannot
+  initialize its assigned modem. A working host-initiated reset also
+  matters for reuse between guests. Cross-guest disclosure, host
+  corruption, and host panic were not demonstrated and do not drive the
+  verdict.
+- **8.4 Record:** **High benefit, low regression risk.** The fix
+  restores an otherwise unusable passthrough configuration with a
+  narrowly matched, hardware-tested sequence. The concrete costs are
+  reset latency and reliance on a fixed delay. The 109-cycle report
+  supports repeatability; it does not independently establish complete
+  erasure of device state.
 
-### Phase 9 — Stable-rule decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
+- **9.1 Record:** Evidence for backporting includes the first-assignment
+  failure, the local reset gap, the matching native MHI sequence, the
+  hardware test report, maintainer review, clean application, and
+  successful object compilation. The main reservations are the fixed
+  delay and possible duplicate reset with native MHI bound. Independent
+  hardware testing, affected-user count, and complete isolation remain
+  unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local rules explicitly recognize hardware quirks. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matches the existing MHI
+sequence. Author reports 109 cycles. Patched object compiles locally. |
+| Fixes a real user-visible bug | PASS | The modem fails to initialize
+on first VM assignment. |
+| Important issue | PASS | Complete loss of modem functionality in the
+affected passthrough configuration. |
+| Small and contained | PASS | One file, 40 added lines, one device ID.
+Standard diff is 58 lines including headers and context. |
+| No new feature or API | PASS | Supplies a hardware quirk through the
+existing PCI reset interface. |
+| Applies to this tree | PASS | Both hunks apply without edits to
+v7.3.6. |
+
+- **9.3 Record:** The applicable exception is a **device-specific
+  hardware workaround**.
+- **9.4 Record:** The demonstrated functional failure and tested,
+  standalone fix justify backporting to this checkout.
+
+### Verification
+
+| Phase | Actions and results |
 |---|---|
-| 9.1 Evidence balance | **For:** documented E5 coverage, independently
-verified hardware identity, a demonstrated workaround on sibling
-hardware, two reviews, clean application, and verified compiled entries.
-**Against:** no published before-and-after test on `12d8:b304` was
-found. Board-specific incidence remains unknown. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** The device ID and
-compiled registrations were verified, and the existing workaround has a
-published hardware test. **2. Real bug — PASS.** Local dispatch misses
-an affected model. **3. Important issue — PASS.** Failed packet delivery
-can disrupt downstream I/O. **4. Small and contained — PASS.** Four
-added lines in one file. **5. No new feature or API — PASS.** Two
-registrations reuse an existing callback. **6. Applies locally — PASS.**
-Clean apply and successful targeted build. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exception | Qualifies as both a device-ID addition and a hardware-
-erratum workaround under the local stable rules. |
-| 9.4 Decision | Backport the upstream commit as written to v7.3.6. |
+| 1 | Used `git describe HEAD`, `git rev-parse`, and the Makefile to
+establish the target. Located the non-merge candidate by exact subject
+and file path, then checked its body, author, and every trailer against
+the supplied message. |
+| 2 | Inspected the full patch, zero-context hunks, and `--numstat`.
+Verified both error exits, register restoration, MMIO sequence, table
+match, and line count. |
+| 3 | Blamed the SBR entry and reset table. Traced the MHI ID through
+its table reorder and file move to its original addition. Used `git
+show`, release-tag ancestry tests, path-limited file and author
+histories, and the WLAN commit’s parent to verify provenance and
+dependencies. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The web fetcher could not
+open the thread and HTML archive searches returned HTTP 403. Direct lore
+mboxes and public-inbox searches succeeded. `b4 -m` matched v14; direct
+comparison confirmed v14 and v15 share patch ID `645719810def`. Read the
+author, reviewer, and maintainer replies. Exact stable-list searches
+returned no match; the broader search found the SBR quirk. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace enumeration, VFIO open/ioctl/close, sysfs reset, PCI
+dispatch, the native MHI callbacks, and analogous quirks. |
+| 6 | Checked local file history, candidate ancestry, the unmodified
+target file, both apply-check offsets, and compilation of the temporary
+patched source. Verified the callback symbol with `nm` and confirmed the
+checkout’s `quirks.c` still matches `HEAD`. |
+| 7 | Checked `MAINTAINERS`, PCI Kconfig and Makefile, reset-table
+blame, and the latest 20 path-limited PCI commits. |
+| 8 | Checked the VFIO permission documentation and actual reset/error
+paths against the author’s hardware report. The local host exposed no
+matching modem, and the local build configuration has VFIO disabled.
+Runtime behavior and isolation were therefore not independently tested
+here. |
+| 9 | Read the checkout’s stable rules, counted the diff with context,
+and verified the candidate is in mainline history. The recommendation
+rests on the functional failure and local applicability. |
 
 **YES**
 
- drivers/pci/quirks.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/pci/quirks.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 96552a5c9d7bb..3affed5caa370 100644
+index 3affed5caa370..740ae8f6ca3bb 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -6311,6 +6311,10 @@ DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0x2303,
- 			 pci_fixup_pericom_acs_store_forward);
- DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0x2303,
- 			 pci_fixup_pericom_acs_store_forward);
-+DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0xb304,
-+			 pci_fixup_pericom_acs_store_forward);
-+DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0xb304,
-+			 pci_fixup_pericom_acs_store_forward);
- DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0xb404,
- 			 pci_fixup_pericom_acs_store_forward);
- DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0xb404,
+@@ -4265,6 +4265,45 @@ static int reset_hinic_vf_dev(struct pci_dev *pdev, bool probe)
+ 	return 0;
+ }
+ 
++#define MHI_SOC_RESET_REQ_OFFSET		0xb0
++#define MHI_SOC_RESET_REQ			BIT(0)
++
++/*
++ * Qualcomm modem device-specific reset using MHI SoC reset via BAR0
++ * register.
++ */
++static int reset_qualcomm_modem(struct pci_dev *pdev, bool probe)
++{
++	void __iomem *bar;
++	u16 cmd;
++
++	if (probe)
++		return 0;
++
++	if (pdev->current_state != PCI_D0)
++		return -EINVAL;
++
++	pci_read_config_word(pdev, PCI_COMMAND, &cmd);
++	pci_write_config_word(pdev, PCI_COMMAND, cmd | PCI_COMMAND_MEMORY);
++
++	bar = pci_iomap(pdev, 0, 0);
++	if (!bar) {
++		pci_write_config_word(pdev, PCI_COMMAND, cmd);
++		return -ENODEV;
++	}
++
++	iowrite32(MHI_SOC_RESET_REQ, bar + MHI_SOC_RESET_REQ_OFFSET);
++	ioread32(bar + MHI_SOC_RESET_REQ_OFFSET);
++
++	/* Be sure device reset has been executed */
++	msleep(2000);
++
++	pci_iounmap(pdev, bar);
++	pci_write_config_word(pdev, PCI_COMMAND, cmd);
++
++	return 0;
++}
++
+ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
+ 	{ PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_82599_SFP_VF,
+ 		 reset_intel_82599_sfp_virtfn },
+@@ -4280,6 +4319,7 @@ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
+ 		reset_chelsio_generic_dev },
+ 	{ PCI_VENDOR_ID_HUAWEI, PCI_DEVICE_ID_HINIC_VF,
+ 		reset_hinic_vf_dev },
++	{ PCI_VENDOR_ID_QCOM, 0x0308, reset_qualcomm_modem }, /* SDX62/SDX65 modems */
+ 	{ 0 }
+ };
+ 
 -- 
 2.53.0
 
