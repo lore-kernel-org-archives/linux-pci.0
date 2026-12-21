@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868986;
-	b=NqBtKHm47t1ty4WZ/laQXiqaRBtbjE7KjXUcT1L6lJ4qFI1ExfdPwkrju06tGV3aam4L
-	 yZD6D/rTVw0XNheCGVAqQtNhnB4TEy+JZtrRYj74J4yExdNFwqMtVW4KYQzw3d2Wg6e37
-	 hbwFBSZDdDJ99xOzIDTCkyTefMDjUQ+5Z1XrNgDipRpEfRNLG1XAzRjOchVDEbw7xDX8W
-	 4gBG5+rw9o7V+nnK4KS7yFbTgY5gCksqNdG+wCF6BrtOYt+sDbba6YRu0U0LDq6c24XL9
-	 qqMj0SC0xWdKj2MkMk+cijD7dfNKB4vYPeXjLXIvhLBymtKT5Ku2hqX1geALAzx8Rog==
+	t=1797869064;
+	b=cfUVPSb15elPomt7BaH6Mda3Qf5890rCkxx2BKqxUjSD/XHfXxy5bE4ix1KBiB3ary/U
+	 1d7xSSSihHyVS69iAisJHhR6snvPYVau9kwt7QP46lyiB2EDWOogMoBaO/RfpQfTEmByA
+	 w2KmDaBJzLDtr4vBP8XpINePBPu5vcGwHWU53wAtA1Mzb4STfuTxNPOcDGIwNHNSkqFJR
+	 ydbRbvTkd4oqMtzbBLw5zlqSdA7UxlhNnlwCcHEeNlOhpXwBnGwu2IqJBAMd9DxZAs2o/
+	 cQAAPoH0R5JtWbSLI8Pm6fmRuoL0d/Ow7p4unmuWrVxScEY93uTDVamb8/lsyNEiHFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868986;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2oeW52k2mYTA9W7QFmQ7cR2KzMMiHzxiQWhDfXb7+ws=;
-	b=vXN2+zYyPPQndNXLYB55Fm7ixOuFF9+PQ9Lw6oR/tOJgRkvLfDIKC9BtDRr48yVy8LjY
-	 1DCC07UuWkSjpdObnOG0ncJmGKWAPn3qt6BKYaDaNGQn0Ic5LoXejwNnFYxLb8vf/lX0d
-	 k3y6bB2gsRm4Ti0Tk/79+jyKCVVcsiZqfC2I/UozVSHLc7HsIEoUZ5zxwd0ypeJSAB80e
-	 KRGS22K4dP7lNXP19o22DZHbxsOYuTVZpKpcdSMgtzM9tpqQ7Ue4HAWRVr15fAVks3kbB
-	 ROJUKADENd0vWF4gJnRw+Mgze2VKavvohhNsnhFzi/WSuHkyFJYyxB8Z55a8GBdvhqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869064;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7GHxS9XgpeEGwTzgo2N/mepnr4GH/WmBSw05qX9+uPw=;
+	b=yBgmOk5ynrwuAlPy7OWwtNi3bH67zHb4/vOGt6a0cGlfYuaNSQiLJhZrQRi4NU28lq3O
+	 Watv37v7NVm7Jnsw3JZV4+wKQ6c3TxtudQWuWdm/WEExBqDsUZ8AhCDsD/dRqopcLtVtr
+	 Ca1lePcmkjhG8+mC41y1EjqYl1zLwlwa79r4aiYRTDdcc5aAYqGtVKh8Ez8YE7PW/IwLZ
+	 2MnKVH/EBqbGDnp883rvuGTxAdgZZBEBzYd5CiFOVLEKY4SfEEleR6vpHCtFzgye2w/EI
+	 k2qIBevqSe8bg7TSS1+2hy3fyJXCLNZI63rRzhkv+93P0sVIRsDMVGrn2ZvoVDB7ZyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=NPavYfxn;
-	arc=none smtp.remote-ip=52.42.203.116
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkqUpXxK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589F7606A333;
-	Mon, 21 Dec 2026 16:03:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589F7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D246606A333
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 16:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=NPavYfxn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797868986; x=1829404986;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=2oeW52k2mYTA9W7QFmQ7cR2KzMMiHzxiQWhDfXb7+ws=;
-  b=NPavYfxnuwRjACLG3z4GcuxpO4B66NhF86RXr3Il5toEOa03H/gGRHOb
-   0/nyBBVQC+J/tiQbRE9ymDH5R9Cj4GfkEs7wHWl4fwrubTOUuj4rACK4E
-   NE4ISwkNSRMvb1AmmUiUUZMLyDwQEliMUdOosxYRTL1YKyP7z3L7GrNvm
-   dKos3mrr4WXriS8EyBsKF0CJzs/hCfREaI+3fQ9ktGIvzihVbGvTc3YHQ
-   +UT0QpaaUVr+PP8gclepWrgv80WBieZEiwQGpEhh3qPG+CToTVndtRD98
-   ZVn1gfrRJJMxAf7CSJ4+ATZeJUUyQQ0+4JGdkjybw9XMueQDl3ywPzzOC
-   Q==;
-X-CSE-ConnectionGUID: S37wLUgUSTus6mxHGJ2Enw==
-X-CSE-MsgGUID: cpdjpQ7BT0eeUOoeXwftBQ==
-X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37632070"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 16:03:06 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:12972]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
- id 9f354b88-21fd-4459-8c75-737f20b7efeb; Mon, 21 Dec 2026 16:03:05 +0000 (UTC)
-X-Farcaster-Flow-ID: 9f354b88-21fd-4459-8c75-737f20b7efeb
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 16:03:05 +0000
-Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
- (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 21 Dec 2026
- 16:03:03 +0000
-From: Fernand Sieber <sieberf@amazon.com>
-To: Priyank Rathod <rathodpriyank@google.com>
-CC: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Shuai Xue
-	<xueshuai@linux.alibaba.com>, <linux-pci@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, "Hendrik
- Borghorst" <hborghor@amazon.de>
-Subject: Re: [PATCH v2 2/2] PCI: pciehp: Remove devices below a slot whose power control reads off
-Date: Mon, 21 Dec 2026 18:03:01 +0200
-Message-ID: <20261221160301.23546-1-sieberf@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218170035.1261019-1-rathodpriyank@google.com>
-References: <20261218170035.1261019-1-rathodpriyank@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkqUpXxK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310741F000DA;
+	Mon, 21 Dec 2026 16:04:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869064;
+	bh=7GHxS9XgpeEGwTzgo2N/mepnr4GH/WmBSw05qX9+uPw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bkqUpXxKlo/FDr2RZRXJjOAArRmRwt835PZ4XiQoCDw9wiuFNMKaIXf4ZS0u3E2qg
+	 9eo9F6pvQ1JhIvvp3gI45QtssC8pN65Fp6fhSCctQ26lBp5JHZDIFIqb644TtHHbOd
+	 kGcBJGgV7G6dzQVhuEzh6ggtAFfMlpWk0QOSsjGeajfSMwHJ4TW3hotZshTrb0OGY+
+	 nXEI6pFrKqSkJ5qAFinrdUmm6mILSZBNSr/gz6c9qbZJ5AHTRa7qLVCM+7gaMBgOl8
+	 cFoO/WzWSs0FUezgB/s8UNLNPA5O9/uIz9eSyChdcV4qev/VeM+h1x1ZT22ql51Mfn
+	 fVuc5vba2L7mg==
+Message-ID: <sashiko-outbox-281912@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/3] PCI: pciehp: Return -ENODEV if Power Controller
+ Control can't be read
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fernand Sieber" <sieberf@amazon.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261221155332.92609-3-sieberf@amazon.com>
+References: <20261221155332.92609-1-sieberf@amazon.com>
+ <20261221155332.92609-3-sieberf@amazon.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -88,29 +61,104 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 16:04:23 +0000
 
-On Fri, 18 Dec 2026 17:00:35 +0000, Priyank Rathod wrote:
-> Sashiko's deadlock report on this patch looks real to me.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] PCI: pciehp: pciehp_disable_slot() sets OFF_STATE after
+  -ENODEV skips removal
+- [Medium] PCI: pciehp: pciehp_get_power_status() misses
+  non-DEVICE_NOT_FOUND read errors
+--
 
-Agreed, thanks.  v3 adds your suggested -ENODEV check in front of this
-patch, so a port that reads all ones no longer reaches remove_board():
-https://lore.kernel.org/all/20261221155332.92609-1-sieberf@amazon.com/
+commit c7bdf4bd953ba33b776cbe4905755323712a493a
+Author: Fernand Sieber <sieberf@amazon.com>
 
-On the TOCTOU: I kept the check under pci_bus_sem.  If the last child
-goes away after it, remove_board() runs on an empty bus, which is
-harmless and already happens today for a powered slot with nothing
-below it.  Taking pci_rescan_remove_lock instead would self-deadlock,
-since pciehp_unconfigure_device() takes it too.
+PCI: pciehp: Return -ENODEV if Power Controller Control can't be read
 
-Fernand
+This commit changes pciehp_get_power_status() to return -ENODEV when
+reading Slot Control fails or returns all ones, and updates callers to
+check and propagate the error.
 
+Link: https://lore.kernel.org/all/20261218170035.1261019-1-rathodpriyank@go=
+ogle.com/
 
+[ ... ]
 
-Amazon Development Centre (South Africa) (Proprietary) Limited
-29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
-Registration Number: 2004 / 034463 / 07
+> diff --git a/drivers/pci/hotplug/pciehp_ctrl.c b/drivers/pci/hotplug/pcie=
+hp_ctrl.c
+> index 7805f697a02ce..780dd864e557b 100644
+> --- a/drivers/pci/hotplug/pciehp_ctrl.c
+> +++ b/drivers/pci/hotplug/pciehp_ctrl.c
 
+[ ... ]
+
+> @@ -361,9 +364,12 @@ static int pciehp_enable_slot(struct controller *ctr=
+l)
+>  static int __pciehp_disable_slot(struct controller *ctrl, bool safe_remo=
+val)
+>  {
+>  	u8 getstatus =3D 0;
+> +	int ret;
+> =20
+>  	if (POWER_CTRL(ctrl)) {
+> -		pciehp_get_power_status(ctrl, &getstatus);
+> +		ret =3D pciehp_get_power_status(ctrl, &getstatus);
+> +		if (ret)
+> +			return ret;
+>  		if (!getstatus) {
+>  			ctrl_info(ctrl, "Slot(%s): Already disabled\n",
+>  				  slot_name(ctrl));
+
+[Severity: Medium]
+Should pciehp_disable_slot() still force ctrl->state to OFF_STATE when
+__pciehp_disable_slot() bails out with -ENODEV?
+
+Returning early skips remove_board(), leaving subordinate devices
+configured, while pciehp_disable_slot() unconditionally sets ctrl->state
+to OFF_STATE.  On a transient read failure (such as an upstream AER/DPC
+reset), later sysfs disable calls and surprise removals will skip teardown.
+
+Restoring ON_STATE on -ENODEV in pciehp_disable_slot(), similar to how
+pciehp_enable_slot() restores OFF_STATE on error, would keep ctrl->state
+consistent with the configured devices.
+
+> diff --git a/drivers/pci/hotplug/pciehp_hpc.c b/drivers/pci/hotplug/pcieh=
+p_hpc.c
+> index 3bb4d882f5164..3a63c44c565fe 100644
+> --- a/drivers/pci/hotplug/pciehp_hpc.c
+> +++ b/drivers/pci/hotplug/pciehp_hpc.c
+
+[ ... ]
+
+> +int pciehp_get_power_status(struct controller *ctrl, u8 *status)
+>  {
+>  	struct pci_dev *pdev =3D ctrl_dev(ctrl);
+>  	u16 slot_ctrl;
+> +	int ret;
+> =20
+> -	pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &slot_ctrl);
+> +	ret =3D pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &slot_ctrl);
+>  	ctrl_dbg(ctrl, "%s: SLOTCTRL %x value read %x\n", __func__,
+>  		 pci_pcie_cap(ctrl->pcie->port) + PCI_EXP_SLTCTL, slot_ctrl);
+> +	if (ret =3D=3D PCIBIOS_DEVICE_NOT_FOUND || PCI_POSSIBLE_ERROR(slot_ctrl=
+))
+> +		return -ENODEV;
+
+[Severity: Medium]
+Can pcie_capability_read_word() fail with an error other than
+PCIBIOS_DEVICE_NOT_FOUND and still report power on?
+
+Host controller drivers such as dw_pcie_rd_other_conf() and
+advk_pcie_rd_conf() return PCIBIOS_SET_FAILED on downstream config read
+errors or timeouts.  pcie_capability_read_word() resets slot_ctrl to 0 on
+any non-zero return, bypassing PCI_POSSIBLE_ERROR(slot_ctrl).
+
+Because PCI_EXP_SLTCTL_PWR_ON is 0, pciehp_get_power_status() then returns
+0 with *status =3D 1 instead of -ENODEV.  Since pcie_capability_read_word()
+returns 0 for all valid reads, checking ret || PCI_POSSIBLE_ERROR(slot_ctrl)
+would catch all config read failures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221155332.9260=
+9-1-sieberf@amazon.com?part=3D2
