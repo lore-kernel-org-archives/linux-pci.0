@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874397;
-	b=tXqteYtXS8LfcCzIgM+guSR2tfu4l96S8H8C0yfOuDG08pV+Dx/vFW8VC5VCVP6cxx6e
-	 jeGvp4qmWkbrk7OOXhgTR7wF4ADfAUTr8OZOTxvC0Mm6Ui+fL+4U2lCvrrqS0n34qKeQK
-	 IeV2KUXuGVBWIf9UwUp2h+PIUnuXra7bE/3mfpaK42PTCfRTZBKul044t1G0kGNTBMFBq
-	 002AZLnHi7YFHb4qbSKkP4kzhDg7R/0JFYbQ3mncm/ZobTqDdS+E48K3dJfKmdsKUf4zc
-	 Q/uuQGOO9Nzcv1/4JZzLH7wLjxHHbUmpFZyKcgOishK9hpxTKg0LH8vOdjzGMnOECfQ==
+	t=1797874532;
+	b=lC3PJpKzxFhpbnrmaAlMuvfYZRQzM37TpYaUGI0TibBEulJ8G13XFdnu6vSZ8l+l/t7V
+	 EHmrULGEFoipG5Q9hRiAdqfRfPlYrk0h8LKdchRapzflkp+VDGchfgrDHIv1vHz35Qk/+
+	 FB4RsR0md5/fr0txOAIqOSKkmOiRuvUj3j8BAe8NGqEC9WUCKv2MVFtthAswmW9vuZ4J5
+	 vNAipHlYc1DaFiEkLJW9ulqrkqvPojwP/5MfoomRarX79JcT5KY3WlAqBmUj5fUuXn8hm
+	 fWwboKMD8bqPmUDuq6vWCveoaMaIN+NUN08ZjPQ3uNBODW1PUg33sk3w6/11Nfa1qfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874532;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BG7NzjjJTIjBu6+Tp7ssEuf7PHCAsx3PD1ExCLD6NMY=;
-	b=S3giZ8zYhTikDF2eBu894qKIEuia6VeJeLLsXvk0O1FrlfSFq2pGENIoSd91YetvZ1fM
-	 cMSj21hupRHFCuAwUN0QQRW910qjsgtltxgvBPkpsoYV5NJjyweiMAMTjtePpcQXZ/A9V
-	 nh+Snm6bASAnYZJXP2xlL7/ZOX8mNiklwEN3t7xScW8rqUcfDOsqjrMaAiXuZkDHOU4+c
-	 WlYVeustKov+sJXfpHar3xt/UbE00iI/NbnebAPnfdklHAlKX3yEPabnbr7gL9HUn3MS1
-	 cxn0qCU+7PQA5enFT9Yf0WldB8WpD7POT5QZJKrANapOs21AFhFdLLmHRAAdxnNuoYg==
+	bh=CtJgDMYhRmns3CLqmnkvstvBaqbTuiJomvkx27v0pHc=;
+	b=GxwqPqVOftEK3/aeTzc7Yx8/fk90EIjj12EcQMB4M1lo4hitILLGKF6cVEsmvezIXRRN
+	 hBk6mMBcQ1rZ6j93SJlxsH58YszI75PH1zH4s+RNXh8coyNDp/iI8ZvnUCKKBzhBKc5mC
+	 ShMQhl86SH3mqHZiBTLdYymP5bYqXtNera3kt7i0arHXm5Ei5V1cvuBPs/dMvRTJXw3Sp
+	 SK7oBTA8Dau41B07ZXi2FZnbItn+kVqsqIVK79M6m9fezFrqfslRDBhbXXamLVu8ee5MT
+	 SSICap0hFs9yWb5zuooh6AkOHMvPrs+8qkfpMEQLMXgKwcijmzK1o+Y58FObJDHrxrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7fTM+Fn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V6jwi/j/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D68F607B8F7;
-	Mon, 21 Dec 2026 17:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B844260AB5F7;
+	Mon, 21 Dec 2026 17:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7fTM+Fn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0661F000DD;
-	Mon, 21 Dec 2026 17:33:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6jwi/j/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F651F00ACA;
+	Mon, 21 Dec 2026 17:35:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874397;
-	bh=BG7NzjjJTIjBu6+Tp7ssEuf7PHCAsx3PD1ExCLD6NMY=;
+	s=k20260515; t=1797874532;
+	bh=CtJgDMYhRmns3CLqmnkvstvBaqbTuiJomvkx27v0pHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T7fTM+Fn3qcuu+hxdxyaA6/k5u7SuA3dfQIbUP5pYHXJSxKbTx8BjVremgFDrO6IG
-	 B92HSD3bkrVscqd53eGyHCGEYRlrDg6/x1alohLcVm274ESmcKR6zG+OtQoU61SRup
-	 HK93u7qo0GuBfOyRqaN5NjW1Fxihb6xfceq4PPjI2Q2iJv9lF8R8r1RQqn+5xY9X7/
-	 oWAUC2i1gG3ycG9Jt5DtI/07Sr/K2eO/rsvI/9zN2IXUQ9ByvO+OFGpeh0itqkRG8T
-	 IipPOCr5fjUOqAe9aEVH5GdmNnIDyJNuykka3R15AuP80M4dz5CqmlvzJ0dvYCs09J
-	 pLk7gpd99UP6w==
+	b=V6jwi/j/Fuy9Y/hpATNO11p8h8ZHjQrB/xYh7aR2NaB8eZx6ccZU4uQyEHRkAIASW
+	 xC4fXuXqRtJmvtpBpgw4hHgMRybzsUqWfkVV+BNF3cxoPCgtbfw5681Vcupl+2FH3X
+	 s0i1pPQu14H5nE8YRUkuhz+LL+y9N1OPnQrzJueioEA83Ra4Gx58jvkphqQrGWsKz7
+	 RbT4ebSsFza6Bkbz1kCNKXMYdludafL+TxUexxK+MFqCKNrlch1Ovto7hfOg8F7y+L
+	 KkWNj5lkRTLKTndgL2IMX7k/8Ym43oJwUa/AJJ7y4+IWoFX7vruyhEUqTPkfu8xSM0
+	 JlKTQ9mM20RkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Richard Zhu <hongxing.zhu@nxp.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+Cc: LeoLiu-oc <leoliu-oc@zhaoxin.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Frank Li <Frank.Li@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
-	l.stach@pengutronix.de,
-	lpieralisi@kernel.org,
-	shawnguo@kernel.org,
+	logang@deltatee.com,
 	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] PCI: imx6: Update MPLLB bandwidth to improve i.MX95 Gen3 PCIe stability
-Date: Mon, 21 Dec 2026 11:59:14 -0500
-Message-ID: <20261221171316.1184659-639-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] PCI/P2PDMA: Add Zhaoxin host bridges to allowlist
+Date: Mon, 21 Dec 2026 12:00:36 -0500
+Message-ID: <20261221171316.1184659-721-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,395 +70,358 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Richard Zhu <hongxing.zhu@nxp.com>
+From: LeoLiu-oc <leoliu-oc@zhaoxin.com>
 
-[ Upstream commit 5a642c81b31bbd426edceb071ba50839c225220a ]
+[ Upstream commit f7c2204047009dd488ef05288c8cc9a8d70c058a ]
 
-Poor bandwidth margins are observed during i.MX95 Gen3 PCIe tests with the
-default MPLLB_BANDWIDTH value (120). The margins worsened across voltage
-and temperature (VT) variations and different test matrices, potentially
-causing link stability issues.
+Zhaoxin host bridges support peer-to-peer DMA. Add their device IDs
+(0x1003, 0x1005-0x1008) to the allowlist so p2pdma works on these
+platforms.
 
-Testing with MPLLB_BANDWIDTH value of 140 (0x8c) shows significant
-improvement in bandwidth margins across all VT conditions and test
-scenarios.
+The entries cover the KX-6000, KH-40000, KX-6000G, KX-7000 and KH-50000
+families.
 
-Implement PHY register write helper function and configure:
+Mark the KX-6000/KH-40000/KX-6000G/KX-7000 entries REQ_SAME_HOST_BRIDGE
+because P2P requests are only supported between devices below the same host
+bridge.  KH-50000 doesn't have this restriction.
 
-  - MPLLB_BW_OVRD_IN = 140 (0x8c) for improved bandwidth margin
-
-  - MPLLB_BW_OVRD_EN to enable the override
-
-This ensures robust PCIe Gen3 performance across all operating conditions.
-
-Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
-[mani: added regmap_read() to flush IMX95_PCIE_PHY_CR_PARA_SEL update]
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: LeoLiu-oc <leoliu-oc@zhaoxin.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com
+Link: https://patch.msgid.link/20260901083653.48890-1-leoliu-oc@zhaoxin.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5a642c81b31b` to the checked-out v7.3.6 tree.** This tree
-uses the affected i.MX95 PHY initialization path for both root-port and
-endpoint operation. NXP measured poor Gen3 bandwidth margin at the
-hardware default of 120 and improved margin at 140 across the voltage
-and temperature conditions tested. The patch applies cleanly, and the
-patched arm64 driver compiles with both modes enabled. The evidence
-establishes a hardware margin problem. Field link-drop frequency remains
-unknown. [Upstream commit](https://git.kernel.org/linus/5a642c81b31bbd42
-6edceb071ba50839c225220a) · [Author’s test report](https://patch.msgid.l
-ink/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
+The Zhaoxin P2PDMA allowlist entries belong in this tree. v7.3.6 already
+has the P2PDMA host-bridge allowlist, `PCI_VENDOR_ID_ZHAOXIN`, and
+`REQ_SAME_HOST_BRIDGE`, and it still rejects these bridges.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `PCI: imx6:`, action `Update`. The stated
-  intent is to improve i.MX95 Gen3 PCIe link stability by changing the
-  PHY’s MPLLB bandwidth setting.
-- **1.2 Record:** `Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>`,
-  `Signed-off-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, `Signed-off-by: Bjorn
-  Helgaas <bhelgaas@google.com>`, and `Reviewed-by: Frank Li
-  <Frank.Li@nxp.com>`. The maintainer annotation credits Sadhasivam with
-  adding the register readback. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailers. The sole `Link`
-  points to the [v5 submission](https://patch.msgid.link/20260803034319.
-  992323-1-hongxing.zhu@oss.nxp.com).
-- **1.3 Record:** Gen3 testing exposed poor margin at 120, worsening
-  with voltage and temperature variation. Zhu reported improvement at
-  140 across all tested conditions and confirmed that the IC designers
-  recommended that value. The message identifies possible link
-  instability without reporting a particular outage, crash, or affected
-  kernel release. [Author’s explanation](https://lore.kernel.org/r/GV2PR
-  04MB12019E9D17DCA17033C81373E8CC92@GV2PR04MB12019.eurprd04.prod.outloo
-  k.com)
-- **1.4 Record:** “Improve” describes a hardware workaround. The
-  measured quantity was PHY bandwidth margin. The submission makes no
-  throughput claim.
+**Step 1.1:** Record: [PCI/P2PDMA] [Add] Zhaoxin host-bridge device IDs
+`0x1003` and `0x1005`–`0x1008` to `pci_p2pdma_whitelist[]` so peer-to-
+peer DMA is allowed on KX-6000, KH-40000, KX-6000G, KX-7000, and
+KH-50000.
 
-### Phase 2 — Diff
+**Step 1.2:** Upstream commit `f7c2204047009`. Tags present:
 
-- **2.1 Record:** One file, `drivers/pci/controller/dwc/pci-imx6.c`,
-  **38 insertions, zero deletions**. The patch adds register definitions
-  and the private helper `imx95_pcie_phy_write()`, then modifies
-  `imx95_pcie_init_phy()`. [Committed diff](https://git.kernel.org/linus
-  /5a642c81b31bbd426edceb071ba50839c225220a)
-- **2.2 Record:** The definitions identify the indirect address and data
-  registers and the two MPLLB registers. The helper enables indirect
-  access, sets the 16-bit address, and writes the data. Previously, the
-  initializer selected the parallel PHY interface and returned. It now
-  reads the selector register back, waits 200 µs once, writes `0x008c`
-  to PHY register `0x2005`, then writes `BIT(10)` to `0x2004` to enable
-  the override.
-- **2.3 Record:** Hardware configuration workaround. The existing driver
-  leaves MPLLB at the silicon default. The fix programs the tested value
-  before enabling it. Zhu explained that the delay after interface
-  selection is required for PHY writes to take effect. [Timing discussio
-  n](https://lore.kernel.org/r/GV2PR04MB120191536F2B3F4B093719D418CC92@G
-  V2PR04MB12019.eurprd04.prod.outlook.com)
-- **2.4 Record:** The implementation matches that sequence and is
-  confined to i.MX95 initialization. Its concrete costs are a 200 µs
-  busy-wait per initialization and additional MMIO accesses. The helper
-  does not propagate register-access errors. An automated reviewer
-  questioned the separate enable and address updates. Zhu explicitly
-  confirmed that the hardware access procedure requires those two steps.
-  [Author’s response](https://lore.kernel.org/r/GV2PR04MB12019A317C069FC
-  97540B6F758CFF2@GV2PR04MB12019.eurprd04.prod.outlook.com)
+- Signed-off-by: LeoLiu-oc \<leoliu-oc@zhaoxin.com\> (author, Zhaoxin)
+- Signed-off-by: Bjorn Helgaas \<bhelgaas@google.com\> (PCI maintainer,
+  committer)
+- Link: https://patch.msgid.link/20260901083653.48890-1-leoliu-
+  oc@zhaoxin.com
 
-### Phase 3 — Git history
+No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+stable. Absence of Fixes: and Cc: stable is expected for this review and
+is not a negative signal. No Sasha Levin sign-off on the upstream
+commit.
 
-- **3.1 Record:** Blame traces the parallel-interface selection and
-  root-port callback to `f5c04da3a12b0`. Commit `b7d67c6130ee0` wired
-  the same initializer into endpoint mode. Both first appeared in the
-  v6.9 development cycle and are ancestors of local `HEAD`. This dates
-  the driver path that leaves the default in use.
-- **3.2 Record:** There is no `Fixes` target. Inspection of
-  `f5c04da3a12b0` independently confirms that the original i.MX95
-  initializer selected the interface without programming MPLLB.
-- **3.3 Record:** Recent local changes include i.MX95 runtime PM
-  (`c2b9620359b75`), reference-clock sequencing (`0c26b1c34d12d`,
-  `9dda3f83ba677`), and a change to the position of clock enable
-  (`c9dc7d730319a`). The nearby probe resource and NULL-clock-name fixes
-  do not implement the override.
-- **3.4 Record:** `MAINTAINERS` names Richard Zhu as an i.MX PCIe driver
-  maintainer. His path-limited history includes the i.MX95 reference-
-  clock and runtime-PM changes above. Frank Li, who reviewed this fix,
-  authored the original root-port and endpoint support. [Driver
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:20887)
-- **3.5 Record:** I found no missing prerequisite. The callback, MMIO
-  regmap and interface selector exist locally. The candidate supplies
-  its own private helper and register definitions. Clean application and
-  compilation confirm source-level independence.
+**Step 1.3:** Record: Zhaoxin host bridges can do peer-to-peer DMA, but
+they are not on the allowlist, so P2PDMA through those bridges stays
+disabled. KX-6000, KH-40000, KX-6000G, and KX-7000 only support P2P
+between devices under the same host bridge (`REQ_SAME_HOST_BRIDGE`).
+KH-50000 (`0x1008`) does not have that restriction. No stack trace,
+oops, or version range in the message. The patch was applied to
+`pci/p2pdma` for v7.4 on 3 Sep 2026; this tree is v7.3.6 (v7.3 released
+18 Oct 2026). `git merge-base --is-ancestor f7c2204047009 HEAD` is
+false.
 
-### Phase 4 — Mailing-list research
+**Step 1.4:** Record: This is not a disguised cleanup. It is a device-ID
+addition to an existing allowlist.
 
-- **4.1 Record:** `b4 dig` matched v5. The archive contains v1 through
-  v5. Review refined register naming, kept interface selection in the
-  initializer, moved the delay out of the write helper, and clarified
-  the old and new values. Sadhasivam added the readback before the delay
-  when applying v5. I found no human NAK or later revision in the
-  retrieved discussion. [v1
-  submission](https://lists.openwall.net/linux-kernel/2026/07/06/433) ·
-  [v5 and maintainer follow-up](https://lkml.iu.edu/2609.1/08188.html)
-- **4.2 Record:** `b4 dig -w` returned v4, so I checked the actual v5
-  headers. Recipients included Frank Li, Lucas Stach, Lorenzo Pieralisi,
-  Krzysztof Wilczyński, Manivannan Sadhasivam, Rob Herring and Bjorn
-  Helgaas, plus the PCI, ARM, i.MX and kernel lists. Li supplied the
-  formal review. [v5 headers](https://lists.openwall.net/linux-
-  kernel/2026/08/03/221)
-- **4.3 Record:** The linked message is the author’s hardware test
-  report. I found no separate field incident, affected-user count,
-  numerical margin measurements, or independent hardware `Tested-by`.
-  The observed result is the margin improvement. [Test report](https://p
-  atch.msgid.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
-- **4.4 Record:** The final submission is a single patch. `b4` also
-  surfaced runtime-PM and i.MX6Q/DL boot-hang messages from earlier
-  mailings. The final diff and local build establish that those patches
-  need not accompany this backport. [Final submission](https://patch.msg
-  id.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
-- **4.5 Record:** I found no stable nomination or technical objection to
-  backporting in the retrieved review. Direct stable-archive queries
-  returned HTTP 403, and stable-filtered `b4` queries returned server
-  errors. A separate stable-list discussion therefore remains
-  unverified.
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics
+**Step 2.1:** Record: `drivers/pci/p2pdma.c` only, +6/−0. No function
+body changes. The only edit is five entries in `pci_p2pdma_whitelist[]`.
+Single-file, surgical.
 
-- **5.1 Record:** The affected functions are `imx95_pcie_init_phy()` and
-  the new `imx95_pcie_phy_write()`.
-- **5.2 Record:** Only the `IMX95` and `IMX95_EP` driver-data entries
-  select this initializer. `imx_pcie_host_init()` invokes the callback.
-  The new helper has exactly two call sites, both in that initializer.
-  [Callback dispatch](/home/sasha/linux-
-  cve/drivers/pci/controller/dwc/pci-imx6.c:1435) · [Root-port
-  entry](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-  imx6.c:2172) · [Endpoint entry](/home/sasha/linux-
-  cve/drivers/pci/controller/dwc/pci-imx6.c:2230)
-- **5.3 Record:** The helper calls `regmap_update_bits()` twice and
-  `regmap_write()` once. The initializer adds `regmap_read()` and
-  `udelay()`. The i.MX95 `app` resource uses an MMIO regmap with no
-  register cache configured, so the selector readback reaches the
-  device. [Regmap setup](/home/sasha/linux-
-  cve/drivers/pci/controller/dwc/pci-imx6.c:1915)
-- **5.4 Record:** Root-port probe reaches the initializer through
-  `dw_pcie_host_init()` and its host `.init` callback. Endpoint probe
-  reaches it through `imx_add_pcie_ep()` directly calling
-  `imx_pcie_host_init()`. Root-port system resume also repeats
-  initialization when `dw_pcie_resume_noirq()` finds the controller
-  suspended. These are device-lifecycle paths. I found no direct
-  unprivileged syscall trigger. [Probe branches](/home/sasha/linux-
-  cve/drivers/pci/controller/dwc/pci-imx6.c:1996) · [Endpoint
-  setup](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-  imx6.c:1665) · [Resume dispatch](/home/sasha/linux-
-  cve/drivers/pci/controller/dwc/pcie-designware-host.c:1297)
-- **5.5 Record:** `imx95_pcie_core_reset()` already uses register
-  readback before a microsecond delay. The older `pcie_phy_write()` uses
-  a different DBI/acknowledgment protocol. I found no equivalent i.MX95
-  MPLLB override in the local PCI or Freescale PHY drivers. [Reset
-  sequence](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-  imx6.c:942) · [Older PHY helper](/home/sasha/linux-
-  cve/drivers/pci/controller/dwc/pci-imx6.c:396)
+**Step 2.2:** Record: Before, the table ends at the Nvidia Vera Rubin
+IDs (`0x2f95`–`0x2f98`) and `{}`. After, these rows are inserted before
+the terminator:
 
-### Phase 6 — Local applicability
+- `{PCI_VENDOR_ID_ZHAOXIN, 0x1003, REQ_SAME_HOST_BRIDGE}`
+- `{PCI_VENDOR_ID_ZHAOXIN, 0x1005, REQ_SAME_HOST_BRIDGE}`
+- `{PCI_VENDOR_ID_ZHAOXIN, 0x1006, REQ_SAME_HOST_BRIDGE}`
+- `{PCI_VENDOR_ID_ZHAOXIN, 0x1007, REQ_SAME_HOST_BRIDGE}`
+- `{PCI_VENDOR_ID_ZHAOXIN, 0x1008, 0}`
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The local initializer selects
-  `IMX95_PCIE_PHY_CR_PARA_SEL` and returns without programming MPLLB.
-  The i.MX95 device tree sets a Gen3 maximum, and the 19×19 EVK enables
-  both root ports. [Local initializer](/home/sasha/linux-
-  cve/drivers/pci/controller/dwc/pci-imx6.c:277) · [Gen3
-  setting](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/freescale/imx95.dtsi:1991) · [EVK
-  configuration](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts:586)
-- **6.2 Record:** `git apply --check --index` passed without
-  adjustments. I applied the exact patch to a temporary copy of the
-  local source and cross-compiled `pci-imx6.o` for arm64 with
-  `CONFIG_PCI_IMX6_HOST=y` and `CONFIG_PCI_IMX6_EP=y`. I also checked
-  the clock-order difference: local `HEAD` runs `.init_phy` before
-  `imx_pcie_clk_enable()`, and current mainline contains the fix with
-  that same ordering. Hardware operation under this ordering was not
-  independently retested here.
-- **6.3 Record:** Path-limited message and diff-history searches found
-  no earlier or alternate MPLLB fix in this checkout. The separate
-  `ERR051624` workaround in the same function sets auxiliary-power
-  detection and leaves MPLLB untouched.
+The affected path is `calc_map_type_and_dist()` when two peers do not
+share an upstream bridge (or ACS redirect forces the path through the
+host bridge). Matching is vendor and device ID. `REQ_SAME_HOST_BRIDGE`
+still returns false when the two devices sit under different host
+bridges.
 
-### Phase 7 — Subsystem context
+**Step 2.3:** Record: Hardware device-ID / allowlist enablement. Not a
+leak, race, refcount, or memory-safety fix. On these platforms,
+`cpu_supports_p2pdma()` is false (it returns true only for AMD family ≥
+Zen, `x86 >= 0x17`), so the allowlist is the only way through. Without
+the entries, `host_bridge_whitelist()` fails and the map type becomes
+`PCI_P2PDMA_MAP_NOT_SUPPORTED`.
 
-- **7.1 Record:** **PERIPHERAL** by reach. This is the NXP i.MX95
-  DesignWare PCIe controller driver. Its affected hardware serves both
-  root-port and endpoint roles.
-- **7.2 Record:** The subsystem is actively maintained. The last 20
-  local DesignWare changes include controller fixes, and the i.MX driver
-  history includes recent work on clocks, power management, and probe
-  error paths.
+**Step 2.4:** Record: Obviously correct for the mechanism that already
+exists. No new API, lock, or control flow. Regression risk is limited to
+the listed `1d17:` devices: a wrong “known good” entry can allow a host-
+bridge P2P path the hardware mishandles. Four of the five IDs keep
+`REQ_SAME_HOST_BRIDGE`, the same conservative flag used for older Intel
+bridges. Other vendors are unchanged.
 
-### Phase 8 — Impact and risk
+## Phase 3: Git history
 
-- **8.1 Record:** The affected population is i.MX95 systems using this
-  PCIe driver. The workaround executes in both controller roles
-  regardless of negotiated speed. The reported test benefit concerns
-  Gen3.
-- **8.2 Record:** The observed condition was Gen3 operation across
-  voltage and temperature variations. Programming occurs during normal
-  controller initialization and qualifying root-port resume. The
-  likelihood of a field failure at a given operating point is unknown.
-- **8.3 Record:** **MEDIUM** severity on the available evidence.
-  Inadequate margin was measured and matters to link reliability. The
-  record does not establish a crash, data loss, or observed field
-  disconnect.
-- **8.4 Record:** **Favorable benefit-to-risk ratio.** The affected
-  hardware gains a measured margin improvement using the silicon team’s
-  recommended setting. Regression exposure is limited to i.MX95
-  initialization. Residual risk comes from unconditional programming
-  across link speeds, the full write to the override register, and the
-  absence of an independent local hardware run.
+**Step 3.1:** Record: The allowlist array was introduced by
+`494d63b0d5d0` (Logan Gunthorpe, 2019). `REQ_SAME_HOST_BRIDGE` is from
+that commit. `PCI_VENDOR_ID_ZHAOXIN` (`0x1d17`) is already in
+`include/linux/pci_ids.h`. The Nvidia rows the patch context matches
+were added by `894a78088fc3d` (Jul 2026) and are in this tree. The
+Zhaoxin rows are not.
 
-### Phase 9 — Stable decision
+**Step 3.2:** Record: No Fixes: tag. Nothing to follow. The “bug” is the
+missing IDs, not a regression from a specific commit.
 
-- **9.1 Record:** Evidence for inclusion is the measured hardware
-  defect, designer-recommended correction, maintainer and reviewer
-  scrutiny, affected local code, clean application, and successful arm64
-  build. Limitations are the lack of published quantitative margins,
-  field failure rate, and independent testing of the final readback-
-  inclusive patch on this checkout.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+**Step 3.3:** Record: Recent allowlist additions already in this tree:
+Google SoCs (`70cf146a674c4`), Intel QAT/DSA/IAA (`0ba76b19fd4c7`, which
+carries `Cc: stable@vger.kernel.org`), Nvidia Vera Rubin
+(`894a78088fc3d`). On `origin/master`, later unrelated additions (Intel
+Haswell, Xeon E3/E5/E7 v4, Alibaba Yitian 710) are separate entries, not
+prerequisites. This patch is standalone, not “patch X/Y”.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Vendor hardware testing
-  supports 140. The committed sequence implements that setting and
-  builds locally. |
-  | Real bug affecting users | PASS | The driver leaves supported Gen3
-  hardware at a setting with measured poor margin. |
-  | Important issue | PASS | PCIe link reliability is a hardware-
-  correctness issue of medium demonstrated severity. |
-  | Small and contained | PASS | 38 added lines in one controller
-  driver. |
-  | No new feature or public API | PASS | Private register programming
-  within an existing callback. |
-  | Applies to this tree | PASS | Exact patch applied and the patched
-  driver cross-compiled. |
+**Step 3.4:** Record: LeoLiu-oc already has Zhaoxin PCI work in this
+tree (`e367e3c765f54`, ACS quirk for more Zhaoxin Root Ports). Bjorn
+Helgaas committed the allowlist patch. Logan Gunthorpe (P2PDMA) was on
+the original To: list but did not Ack this thread.
 
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  workaround** for an existing supported device.
-- **9.4 Record:** The measured margin improvement and narrow
-  implementation justify backporting the upstream patch unchanged to
-  v7.3.6.
+**Step 3.5:** Record: No prerequisite commit. `PCI_VENDOR_ID_ZHAOXIN`
+and `REQ_SAME_HOST_BRIDGE` both exist here. The hunk context (Nvidia
+`0x2f95`–`0x2f98`, then `{}`) matches `drivers/pci/p2pdma.c` in this
+checkout line for line. It applies on its own.
 
-### Verification
+## Phase 4: Mailing list
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `git describe HEAD`, `HEAD` SHA and
-Makefile version. A search of the local `master` branch missed the
-candidate. A file-scoped, non-merge search of upstream history found
-`5a642c81b31b`. `git show` confirmed the subject, author, body and
-trailers. |
-| 2 | Compared the supplied blob IDs and inspected the committed diff
-and numstat. Both show the register definitions, private writer,
-selector readback, one delay and two writes, totaling `+38/−0`. |
-| 3 | Ran line-limited blame on the initializer and both callback
-entries. Inspected the original support commits, checked their ancestry
-against `HEAD` and release tags, and reviewed file- and author-scoped
-logs plus `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in normal, `-a`, `-w`, and `-m` modes. Some lookups
-failed or matched v4. Cross-checked the exact message IDs, retrieved
-revision mail, v5 headers, reviewer replies and archive mirrors. The
-author explicitly confirmed the two-step address procedure. Direct
-stable-archive access remained blocked on retry. |
-| 5 | Used `git grep`, `rg` and source inspection to trace both
-callbacks through probe and resume. Checked the regmap configuration,
-sibling write protocol and reset readback sequence. |
-| 6 | Compared candidate-parent, local and current upstream driver code.
-Ran scoped searches for the register values and margin fix. Ran the
-indexed apply check and built the patched driver in a temporary tree.
-Verified the configuration and resulting AArch64 ELF object. The tracked
-checkout remained clean. |
-| 7 | Read the i.MX PCIe and PCI maintainer entries, driver Kconfig and
-Makefile, and the last 20 DesignWare commits. |
-| 8 | Cross-checked the scope and trigger against the author’s test
-report, driver-data tables, initialization paths, SoC device tree and
-enabled EVK root ports. Independent hardware results, quantitative
-margins and field incidence remain **unverified**. |
-| 9 | Compared those findings against the checked-out stable rules,
-including their explicit allowance for hardware quirks. |
+**Step 4.1:** Record: `b4 dig -c f7c2204047009` matched one series. v1
+only: https://patch.msgid.link/20260901083653.48890-1-leoliu-
+oc@zhaoxin.com (1 Sep 2026). Thread has three messages. Bjorn Helgaas
+replied on 3 Sep 2026: “Applied to pci/p2pdma for v7.4, thank you!” No
+NAK, no requested changes, no later revision. A sashiko-bot mail said it
+found no issues; that is not a maintainer review. No reviewer asked for
+Cc: stable.
+
+**Step 4.2:** Record: Original recipients were Bjorn Helgaas, Logan
+Gunthorpe, linux-pci, linux-kernel, and Zhaoxin colleagues (Eros Zhang,
+Cobe Chen, Tony W. Wang). The PCI maintainer applied it. The P2PDMA
+author was addressed and did not reply in this thread.
+
+**Step 4.3:** Record: No Reported-by and no bugzilla or syzbot link. The
+report is the vendor stating that these bridges support P2P and how the
+restriction differs on KH-50000. No separate user crash report.
+
+**Step 4.4:** Record: Single patch, not a series. No companion patch is
+required for the entries to work.
+
+**Step 4.5:** Record: The pci thread contains no stable discussion. A
+direct lore.kernel.org HTML fetch was blocked by the site’s bot check,
+so a separate stable-list search was not retrieved. Nothing in the
+thread says the patch was rejected for stable.
+
+## Phase 5: Code semantics
+
+**Step 5.1:** Record: No function added or edited. Data change only, in
+`pci_p2pdma_whitelist[]`, consumed by `__host_bridge_whitelist()`.
+
+**Step 5.2:** Record: `__host_bridge_whitelist()` is called only from
+`host_bridge_whitelist()`, which is called from
+`calc_map_type_and_dist()`. That feeds `pci_p2pdma_distance_many()`
+(exported) and `pci_p2pdma_map_type()`. In this tree the distance helper
+is used by amdgpu, xe, habanalabs, and nvmet. `pci_p2pdma_map_type()` is
+used by nvme and dma-buf mapping. Those paths run when a driver asks
+whether two PCI devices can DMA to each other. Not an interrupt handler
+and not a boot-time init bug.
+
+**Step 5.3:** Record: The matcher compares `root->vendor` /
+`root->device` from `pci_host_bridge_dev()` (first device on the root
+bus if it is devfn 00.0 or a PCIe Root Port). On a hit with
+`REQ_SAME_HOST_BRIDGE`, it still requires `same_host_bridge`. Callees on
+the failure path are `pci_warn()` and a return of not-supported. No
+allocation.
+
+**Step 5.4:** Record: Reachable when `CONFIG_PCI_P2PDMA` is on (Kconfig
+default is off: “If unsure, say N”) and a driver evaluates a P2P map
+that would traverse the host bridge. Userspace can reach it indirectly
+through NVMe and GPU dma-buf. Today the result on these CPUs is a
+warning and `PCI_P2PDMA_MAP_NOT_SUPPORTED`, not an oops.
+
+**Step 5.5:** Record: The same table is how Intel, Google, and Nvidia
+bridges are enabled. Zhaoxin is not covered by the AMD-only
+`cpu_supports_p2pdma()` shortcut. KX-6000 already appears in this tree
+as HDA codec IDs `0x1d179f8a`–`0x1d179f8d` in
+`sound/hda/codecs/hdmi/hdmi.c`, so the product family is real hardware
+this kernel already knows. The host-bridge device IDs themselves are not
+referenced anywhere else in the tree; that is normal for a new allowlist
+row.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `drivers/pci/p2pdma.c` and the whitelist
+exist. The five Zhaoxin rows do not. `f7c2204047009` is not an ancestor
+of `HEAD` or of `v7.3`. The allowlist mechanism dates to 2019, so the
+missing-ID behavior is present in this tree.
+
+**Step 6.2:** Record: Clean apply. The local file still ends the array
+at the Nvidia IDs the hunk context uses. No conflicting Zhaoxin rows and
+no structural change to the entry format (`vendor`, `int device`,
+`flags`).
+
+**Step 6.3:** Record: `git log -S PCI_VENDOR_ID_ZHAOXIN --
+drivers/pci/p2pdma.c` is empty. No earlier or alternative fix for these
+IDs is in this tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: PCI core, `drivers/pci/p2pdma.c`. Important for
+machines that use peer DMA (NVMe CMB, GPU P2P), not universal. Platform-
+specific once the IDs are added: only Zhaoxin host bridges `1d17:1003`
+and `1d17:1005`–`1d17:1008`.
+
+**Step 7.2:** Record: The file is active. This tree already took Google,
+Intel accelerator, and Nvidia allowlist updates in 2026, plus several
+P2PDMA correctness fixes. Adding a vendor’s host bridges is the
+established maintenance pattern, not a new subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Platform-specific and config-specific. Only
+Zhaoxin KX-6000 / KH-40000 / KX-6000G / KX-7000 / KH-50000 hosts, and
+only when `CONFIG_PCI_P2PDMA=y`.
+
+**Step 8.2:** Record: Trigger is a P2P mapping whose path goes through
+the host bridge (devices behind different root ports, or ACS redirect).
+It is not every boot. An unprivileged user does not get a new syscall; a
+workload that already tries P2P (GPU peer access, NVMe P2P) hits the
+rejection.
+
+**Step 8.3:** Record: Failure mode without the patch is functional
+refusal plus `pci_warn`, not a panic, deadlock, or silent corruption.
+Severity for affected machines is the loss of a supported DMA path.
+Severity of a mistaken allowlist entry would be bad P2P traffic on that
+bridge only. MEDIUM as a crash-class bug, and the case stable rules
+explicitly allow as a device ID.
+
+**Step 8.4:** Record: Benefit is that existing P2PDMA starts working on
+shipping Zhaoxin CPUs the vendor says support it, with the same-bridge
+limit on the four older families. Risk is six lines of table data, no
+behavior change on any other vendor, and a maintainer-applied patch.
+Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: device IDs on an existing driver; the local stable
+rules say a patch may “just add a device ID”; the same file’s Intel
+QAT/DSA/IAA allowlist update was sent to stable; prerequisites and hunk
+context are already in v7.3.6; PCI maintainer applied it;
+`REQ_SAME_HOST_BRIDGE` keeps the older families conservative; Zhaoxin is
+not covered by the AMD CPU bypass.
+
+Against: no Tested-by and no Ack from the P2PDMA author; the failure is
+“P2P refused,” not an oops; `CONFIG_PCI_P2PDMA` is off by default; a
+wrong KH-50000 flag (no same-bridge restriction) would allow cross-
+bridge P2P on that one device ID. Those are the usual bounds of a vendor
+allowlist entry, not a reason to keep the IDs out.
+
+Unresolved: no independent public test log in the thread; stable-list
+archive beyond this thread was not retrieved.
+
+**Step 9.2:**
+
+1. Obviously correct and tested? PASS. The change is five rows in an
+   existing table, applied by the PCI maintainer. Explicit Tested-by is
+   absent; the vendor authored it for their own bridges and the code
+   path is the same one already used for Intel, Google, and Nvidia.
+2. Fixes a real bug that affects users? PASS. On these host bridges,
+   P2PDMA through the root complex is refused even though the hardware
+   supports it. Stable rules also accept a device ID on its own.
+3. Important issue? PASS as a device-ID / hardware-enablement exception.
+   Not a crash or CVE. Affected users cannot use host-bridge P2P until
+   the IDs are listed.
+4. Small and contained? PASS. +6 lines, one file, no function changes.
+5. No new features or APIs? PASS. No new symbol, parameter, or userspace
+   ABI. Existing P2PDMA is permitted on additional device IDs.
+6. Applies to this tree? PASS. Context matches v7.3.6;
+   `PCI_VENDOR_ID_ZHAOXIN` and `REQ_SAME_HOST_BRIDGE` are already
+   defined.
+
+**Step 9.3:** Record: Device ID addition to an existing driver (PCI
+host-bridge allowlist). That exception is listed in
+`Documentation/process/stable-kernel-rules.rst` in this tree.
+
+**Step 9.4:** Backport to v7.3.6. The P2PDMA code is already here, these
+Zhaoxin bridges are not recognized, and the patch is the usual small
+allowlist update.
+
+Verification:
+- [Phase 1] `git show -s --format=fuller f7c2204047009`: subject, body,
+  two Sign-offs, Link; no Fixes/Reported-by/Tested-by/Cc: stable
+- [Phase 1] Commit message describes IDs `0x1003`, `0x1005`–`0x1008` and
+  `REQ_SAME_HOST_BRIDGE` on all but KH-50000
+- [Phase 2] Diff is +6 in `drivers/pci/p2pdma.c` only; local whitelist
+  read at lines 536–574 matches the hunk context and has no Zhaoxin rows
+- [Phase 2] `cpu_supports_p2pdma()` returns true only for AMD `x86 >=
+  0x17`; Zhaoxin is `X86_VENDOR_ZHAOXIN` (10) in
+  `arch/x86/include/asm/processor.h`
+- [Phase 2] `__host_bridge_whitelist()` skips an entry when
+  `REQ_SAME_HOST_BRIDGE` is set and `same_host_bridge` is false (line
+  632)
+- [Phase 3] `git blame -L 530,580 drivers/pci/p2pdma.c`: array from
+  `494d63b0d5d0` (2019); Nvidia lines from `894a78088fc3d`
+- [Phase 3] `git log -S PCI_VENDOR_ID_ZHAOXIN -- drivers/pci/p2pdma.c`:
+  empty
+- [Phase 3] `0ba76b19fd4c7` (Intel QAT/DSA/IAA allowlist, already in
+  this tree) contains `Cc: stable@vger.kernel.org`
+- [Phase 3] `git log origin/master --oneline --author=LeoLiu-oc --
+  drivers/pci/`: this patch and `e367e3c765f54` (Zhaoxin ACS quirk,
+  already in this tree)
+- [Phase 4] `b4 dig -c f7c2204047009` and `b4 mbox`: one v1, three
+  messages; Bjorn Helgaas applied it for v7.4; no NAK
+- [Phase 4] `b4 dig -w`: Bjorn Helgaas and Logan Gunthorpe were on the
+  original recipients; only Bjorn replied
+- [Phase 4] lore HTML fetch returned 403 / bot check; stable-list search
+  beyond this thread is UNVERIFIED
+- [Phase 5] `git grep pci_p2pdma_distance`: amdgpu, xe, habanalabs,
+  nvmet; `pci_p2pdma_map_type` used by nvme and dma-buf
+- [Phase 5] KX-6000 HDMI IDs `0x1d179f8a`–`0x1d179f8d` in
+  `sound/hda/codecs/hdmi/hdmi.c`
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`
+- [Phase 6] `git merge-base --is-ancestor f7c2204047009 HEAD` exit 1;
+  same for `v7.3`
+- [Phase 6] `PCI_VENDOR_ID_ZHAOXIN` is `0x1d17` in
+  `include/linux/pci_ids.h`
+- [Phase 7] `drivers/pci/Kconfig`: `PCI_P2PDMA` bool, no `default y`
+- [Phase 8] Failure path in `calc_map_type_and_dist()` sets
+  `PCI_P2PDMA_MAP_NOT_SUPPORTED` and warns; no BUG/oops on this path
+- UNVERIFIED: no public test log that these five device IDs were
+  measured on hardware; the vendor statement and maintainer apply are
+  the evidence
 
 **YES**
 
- drivers/pci/controller/dwc/pci-imx6.c | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ drivers/pci/p2pdma.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-index 9c8f39420b362..6dae9a97afeea 100644
---- a/drivers/pci/controller/dwc/pci-imx6.c
-+++ b/drivers/pci/controller/dwc/pci-imx6.c
-@@ -80,6 +80,18 @@
- #define IMX95_SID_MASK				GENMASK(5, 0)
- #define IMX95_MAX_LUT				32
- 
-+#define IMX95_PCIE_PHY_REG_ADDR			0x3008
-+#define IMX95_PCIE_PHY_REG_EN			BIT(31)
-+#define IMX95_PCIE_PHY_REG_ADDR_MASK		GENMASK(15, 0)
-+
-+#define IMX95_PCIE_PHY_REG_DATA			0x300c
-+
-+#define IMX95_PCIE_PHY_MPLLB_OVRD_IN		0x2004
-+#define IMX95_PCIE_PHY_MPLLB_OVRD_BW_EN		BIT(10)
-+
-+#define IMX95_PCIE_PHY_MPLLB_BW_IN		0x2005
-+#define IMX95_PCIE_PHY_MPLLB_BW_VAL		0x8c
-+
- #define IMX95_PCIE_RST_CTRL			0x3010
- #define IMX95_PCIE_COLD_RST			BIT(0)
- 
-@@ -274,8 +286,19 @@ static int imx95_pcie_select_ref_clk_src(struct imx_pcie *imx_pcie)
- 	return 0;
- }
- 
-+static void imx95_pcie_phy_write(struct imx_pcie *imx_pcie, int addr, u16 data)
-+{
-+	regmap_update_bits(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_ADDR,
-+			   IMX95_PCIE_PHY_REG_EN, IMX95_PCIE_PHY_REG_EN);
-+	regmap_update_bits(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_ADDR,
-+			   IMX95_PCIE_PHY_REG_ADDR_MASK, addr);
-+	regmap_write(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_DATA, data);
-+}
-+
- static int imx95_pcie_init_phy(struct imx_pcie *imx_pcie)
- {
-+	u32 val;
-+
- 	/*
- 	 * ERR051624: The Controller Without Vaux Cannot Exit L23 Ready
- 	 * Through Beacon or PERST# De-assertion
-@@ -294,6 +317,21 @@ static int imx95_pcie_init_phy(struct imx_pcie *imx_pcie)
- 			IMX95_PCIE_PHY_CR_PARA_SEL,
- 			IMX95_PCIE_PHY_CR_PARA_SEL);
- 
-+	/* Flush the IMX95_PCIE_PHY_CR_PARA_SEL update */
-+	regmap_read(imx_pcie->iomuxc_gpr, IMX95_PCIE_SS_RW_REG_0, &val);
-+
-+	/*
-+	 * A delay is required between the assertion of
-+	 * IMX95_PCIE_PHY_CR_PARA_SEL and subsequent PHY register write
-+	 * operation to ensure values are successfully written.
-+	 */
-+	udelay(200);
-+
-+	imx95_pcie_phy_write(imx_pcie, IMX95_PCIE_PHY_MPLLB_BW_IN,
-+			     IMX95_PCIE_PHY_MPLLB_BW_VAL);
-+	imx95_pcie_phy_write(imx_pcie, IMX95_PCIE_PHY_MPLLB_OVRD_IN,
-+			     IMX95_PCIE_PHY_MPLLB_OVRD_BW_EN);
-+
- 	return 0;
- }
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+index 82d37704536b8..f7e1e90d015af 100644
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -570,6 +570,12 @@ static const struct pci_p2pdma_whitelist_entry {
+ 	{PCI_VENDOR_ID_NVIDIA, 0x2f96, 0},
+ 	{PCI_VENDOR_ID_NVIDIA, 0x2f97, 0},
+ 	{PCI_VENDOR_ID_NVIDIA, 0x2f98, 0},
++	/* Zhaoxin KX-6000/KH-40000/KX-6000G/KX-7000/KH-50000 */
++	{PCI_VENDOR_ID_ZHAOXIN, 0x1003, REQ_SAME_HOST_BRIDGE},
++	{PCI_VENDOR_ID_ZHAOXIN, 0x1005, REQ_SAME_HOST_BRIDGE},
++	{PCI_VENDOR_ID_ZHAOXIN, 0x1006, REQ_SAME_HOST_BRIDGE},
++	{PCI_VENDOR_ID_ZHAOXIN, 0x1007, REQ_SAME_HOST_BRIDGE},
++	{PCI_VENDOR_ID_ZHAOXIN, 0x1008, 0},
+ 	{}
+ };
  
 -- 
 2.53.0
