@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874888;
-	b=zbd9/EeQwOTHj8fEDWzu1spu+M396Vvbluh2GTYzUS2+RLZ9jr9p5cz6MiPKIa1Z36um
-	 bQUz93vRPN2Rs28VmF1uLosbW3TemG1+SmprX3k7bzU9ZfOADlbgEBGGSryaadarCWCCr
-	 7uRoeJG2cKV1olxfCLjDQhXowErPfMlahvwsY9U5AfrDzRnjpfNMM4sfNM4U/B9spd/La
-	 vHUwH1IbveRz+cBjPnf7vYrXBdSPLT1BIjtObQqocxhL+CBaOf3DQKmVfhYGViUwgpgM6
-	 +zkyWvrxUD+2uGJvLR97KeJVdrAvJPqyaNwTt41jfJPHiAXFM50VnyS1cd//cbqiWXg==
+	t=1797875185;
+	b=pH6jcv/l0xRN05RbeIt/ki7Hyshw0MBc3s6BT48BbAaZqBvC2nlBNjgr38Xcke8HRhRa
+	 3jiOuGHK4pbwoOGLPP8XrRCs8oYdGu38gmtplJj/CNbtbao2p/hSakee+IvgeynPZJj3i
+	 x4O9F/echZphKWS59uwSnNyAlLHoOR610hL9yXebOKNXg/salCd/FcypyR+J/hc9PGxL5
+	 3y8ZS5tOUOy6JgjJ6nh4NUehSFW3eaq5dZZvzuzPo3jnzYIgx9+nbV80VMgDQ/mNvxXBR
+	 /mIo1TvPzF+azHs12YZF8NFmxQHOv3WxifC2c05AqoL0GYSs10AKK2qVjzOJ3n2HB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875185;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ahKNnQ0kiIXBQzuPaG87a4qdo1bZtDo93matYa3IOdc=;
-	b=wpS2hHFG2dP+EvpFCw1LEfHuiEJhMnS1p4lBYNoq0FcJUNroXN1oEewq3R3odbBv3DYy
-	 8ZqV3p9/Wru/BRyb9ZbZcnQhd/OOI53zUpCK/U7M06pWBQqcKwlrQmBX71e70z4b4thjb
-	 tu32oozDXIxXXUsuFOwNlndyQsd7g8RxFOiAosmW0jDLjzdrnCO/zwgGJPxIhQkpF3FNh
-	 846PcTWrzEMq2AkCNdKdeaqJSmFaEzK6Yprn/WVJuvVXM6snSM8NB0v2wxFMYD/PcwNUK
-	 z742AHxrm7Bl0qFR9FEpx6Auy3s6KGKd9pxMLjQZASo+ScmPUC8IAEmjzC4/ST2z7dA==
+	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
+	b=TP4uAKil+koiE8R+93K07Dj1Ymh9Uh7Au2K8KAFnVE0x9+KZkUTCaVqVBmn5s0BSHyRP
+	 dSA4We9rSiC88dJFBJlfp9e+OXbiUjDE8fOMZgULYKRed8qEnfy9jCm8WisTEA5HzFZnW
+	 3jwvI7KKJ+fTN4j0A+gCuB8xh5vNy5Kynim8LwNBkW2rx4HJIpn3Dkvx82ZNl4B+Yxq3S
+	 dlF/JhGC18oTmFH51Iv+Q+PaRBlDEzfXsQDIpXqrgIMOYYMsI0XtXD1m2fzIfaQkZIlJs
+	 fhbuNbyBIeB6gqlfS9bmlBz549Zc5gJSPitHXH2eST4dAj+OattdRPm9s4ii8qddU6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGHcacHY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067E860C0449;
-	Mon, 21 Dec 2026 17:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7558618929E;
+	Mon, 21 Dec 2026 17:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGHcacHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78E01F000DA;
-	Mon, 21 Dec 2026 17:41:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9F651F000D9;
+	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874887;
-	bh=ahKNnQ0kiIXBQzuPaG87a4qdo1bZtDo93matYa3IOdc=;
+	s=k20260515; t=1797875184;
+	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BGHcacHYwBPkztcjTYNPNH0CcJzX6tdgSdKM+kanvugC13S5VnCLQg00+OkjOkDnk
-	 ubBhZOHgwLAUxliYfCoZH6Uhs/8KONo4whWYGj9eKlVp+rWi696YObkITaT3TDNDV/
-	 uvAUJ/oIlLEg07BkNuY5PBT/GFUYwvtwQlcbc8G8aQM0UnZnIH+w8s9sZ6n1XX+Bsh
-	 OQg/RjrKDyOXp7WV+DgdGFqEZhYgBGV6vhYcBP57OMVV6UvkfDcmBsRy2E07kaBEvD
-	 8ww/IQ62apuk4F701/vadSjj0yNkfSpkHK+b5bAdM3gnSJOionQdg6cZ+myvoqCcuj
-	 PwBoQKSHfs5yw==
+	b=h0T6jZJJyYCN2AXN2lApVO0qfG7pyQEEAsabwBrQqXu2o266j9qI5GEZBPhtsWuQE
+	 Ot0Nhyn/6Vug2eFxmVsk15P98LQEAtlV8TWmUMBbX41y++4OpCHpi2rYl0h1IFeWVB
+	 SWBxcw7y19H7huYRJ3LMvhKIcvJ8sXK4SXuH4YjvzlqLns444A1RPWQa0wujwxX/0H
+	 k6mlgV5Zs4s5aGxzuvkIbu+9SnQXbwWLDLF6BxBW/v+WX0+/OgvIF1zN72E0zRLNQu
+	 OPYcuinkbS/DUwAZAba3vJAATq3//iEPlBa/jhi5rB7ryk32tZXXhjgzUn5HTOyR3g
+	 R6F46ibUgqg/w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>,
+Cc: kai zhang <zhangkai.cool@gmail.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Aksh Garg <a-garg7@ti.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lpieralisi@kernel.org,
+	logang@deltatee.com,
 	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] PCI: keystone: Remove device links to PHY
-Date: Mon, 21 Dec 2026 12:03:54 -0500
-Message-ID: <20261221171316.1184659-919-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI/P2PDMA: Add Intel Xeon E3 v4/E5 v4/E7 v4 host bridge to allowlist
+Date: Mon, 21 Dec 2026 12:06:43 -0500
+Message-ID: <20261221171316.1184659-1088-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,394 +70,284 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
+From: kai zhang <zhangkai.cool@gmail.com>
 
-[ Upstream commit 0e279797d044f1afc962bff4a76a02711525c3bc ]
+[ Upstream commit e7b44579a6b4495c03720da49f2eeaf13a94ba69 ]
 
-This is a partial revert of the device link pieces from commit
-49229238ab47 ("PCI: keystone: Cleanup PHY handling").
+For P2P paths routed through a host bridge, the P2PDMA core consults an
+allowlist of known-good hardware. Add Intel 8086:6f00 with
+REQ_SAME_HOST_BRIDGE so the entry permits peers only below the same host
+bridge.
 
-The trouble with this is that a PHY consumer driver dereferences fields
-from struct phy, which will become no longer possible.
+The bridge was tested on a single-socket Intel Xeon E5-2697A v4 system
+with two PCIe GPUs below different Root Ports of the same host bridge.
+Without the allowlist entry, peer access was rejected before a transfer
+was issued. With the entry, 64 MiB peer transfers completed in both
+directions with data integrity verified while the IOMMU used translated
+mode.
 
-Since commit 987351e1ea77 ("phy: core: Add consumer device link support")
-from 2019, the PHY core also adds a device link to order PHY provider and
-consumer suspend/resume operations. The reverted functionality is from
-2018 and is redundant with the PHY core now.
-
-Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+Assisted-by: LLM
+Signed-off-by: kai zhang <zhangkai.cool@gmail.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Reviewed-by: Aksh Garg <a-garg7@ti.com>
-Link: https://patch.msgid.link/20260912161440.1032188-4-vladimir.oltean@nxp.com
+Link: https://patch.msgid.link/20261007141558.59852-1-zhangkai.cool@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0e279797d044` to the checked-out `v7.3.6` tree.** Keystone
-accepts a lane with no optional PHY, leaves its device-link pointer
-`NULL`, and later passes that pointer to `device_link_del()` during
-removal. The local implementation dereferences it. The AM654 endpoint
-binding even gives an example with no PHY property. The patch eliminates
-that teardown fault and a separate link-reference leak on probe failure.
-It applies without adjustment and cross-compiles for arm64. [Keystone
-removal](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-keystone.c:1348) · [Device-link deletion](/home/sasha/linux-
-cve/drivers/base/core.c:1019) · [AM654 endpoint
-example](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/pci/ti,am65-pci-ep.yaml:64)
+Backport `e7b44579a6b4` to the checked-out **Linux v7.3.6** tree. It
+adds the exact PCI ID `8086:6f00` to an existing allowlist. The author
+demonstrated that the current rejection blocks working GPU peer
+transfers. The patch applies cleanly, and the existing
+`REQ_SAME_HOST_BRIDGE` check confines the change to peers below one host
+bridge. [Hardware test report](https://lists.openwall.net/linux-
+kernel/2026/10/07/1245) · [Local matching code](/home/sasha/linux-
+cve/drivers/pci/p2pdma.c:612)
 
 ### Phase 1 — Commit message
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 1.1 Record: | `PCI: keystone` · `Remove` · Drop the controller’s
-private references to PHY device links. |
-| 1.2 Record: | `Signed-off-by: Vladimir Oltean
-<vladimir.oltean@nxp.com>` and `Signed-off-by: Bjorn Helgaas
-<bhelgaas@google.com>`. `Reviewed-by: Aksh Garg <a-garg7@ti.com>`. The
-`Link:` trailer points to the [original submission](https://patch.msgid.
-link/20260912161440.1032188-4-vladimir.oltean@nxp.com). There are no
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-trailers. |
-| 1.3 Record: | The author explains that Keystone has accessed `struct
-phy` directly since `49229238ab47` and that `987351e1ea77` gave the PHY
-core responsibility for suspend/resume ordering. The stated motivation
-is a future change to `struct phy`. The message gives no crash trace,
-affected release, or field report. |
-| 1.4 Record: | There is a hidden fix. Probe explicitly accepts an
-absent PHY. Removal assumes every lane acquired a link. The probe-error
-loop makes a different incorrect assumption, stopping at the first empty
-slot even when earlier slots hold references. |
+| 1.1 | **PCI/P2PDMA**, verb **Add**. Recognize an Intel Xeon host
+bridge for peer DMA across Root Ports. |
+| 1.2 | All trailers are `Assisted-by: LLM`, `Signed-off-by: kai zhang
+<zhangkai.cool@gmail.com>`, `Signed-off-by: Bjorn Helgaas
+<bhelgaas@google.com>`, and `Link: https://patch.msgid.link/202610071415
+58.59852-1-zhangkai.cool@gmail.com`. There are no `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 | On a single-socket Xeon E5-2697A v4, two GPUs sat below
+different Root Ports of the same host bridge. The author reported
+rejection before a transfer was issued. With the entry, 64 MiB transfers
+completed in both directions with data integrity verified and the IOMMU
+in translated mode. The report gives no test kernel version. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
+| 1.4 | The subject describes the change accurately. Its practical
+effect is to correct a hardware-compatibility false negative with a
+documented user-visible symptom. |
 
 ### Phase 2 — Diff
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 2.1 Record: | One file, `drivers/pci/controller/dwc/pci-keystone.c`,
-with **4 insertions and 27 deletions**. The changes affect `struct
-keystone_pcie`, `ks_pcie_probe()`, and `ks_pcie_remove()`. |
-| 2.2 Record: | The six hunks remove the structure member, remove the
-probe-local pointer, remove allocation and per-lane link acquisition,
-redirect the reset-GPIO error, redirect the PHY-enable error, and remove
-manual deletion from both probe unwind and removal. PHY lookup errors
-still propagate. |
-| 2.3 Record: | **NULL dereference on removal.** `devm_kcalloc()` zeroes
-the array and probe skips link creation for an absent PHY. Removal
-deletes every slot. **Reference leak on probe failure.** With a
-populated lower lane and an empty higher lane, the reverse cleanup loop
-stops before dropping the lower lane’s private reference. The PHY core
-drops only its own reference. [Probe loop](/home/sasha/linux-
-cve/drivers/pci/controller/dwc/pci-keystone.c:1205) · [Error
-unwind](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-keystone.c:1341) · [Link reference increment](/home/sasha/linux-
-cve/drivers/base/core.c:886) |
-| 2.4 Record: | The patch removes the faulty bookkeeping at its source.
-One behavior change matters for risk assessment. `phy_get()` logs a
-debug message and returns the PHY if link creation fails. Keystone
-previously made a second attempt and failed probe if that attempt
-failed. The patched driver therefore can continue without the ordering
-link in that failure case. [PHY core behavior](/home/sasha/linux-
-cve/drivers/phy/phy-core.c:820) |
+| 2.1 | One hunk in `drivers/pci/p2pdma.c`, **+2/−0**. It adds a model
+comment and one initializer in `pci_p2pdma_whitelist[]`. No function
+changes. |
+| 2.2 | On the normal host-routed mapping path, the missing Intel ID
+yields `PCI_P2PDMA_MAP_NOT_SUPPORTED`. With the entry and matching host
+bridges, the result is `PCI_P2PDMA_MAP_THRU_HOST_BRIDGE`. A request
+spanning distinct host bridges still fails the flag check. [Mapping
+decision](/home/sasha/linux-cve/drivers/pci/p2pdma.c:783) |
+| 2.3 | Hardware identification is the entire mechanism. The new entry
+uses an exact vendor/device pair and the same restriction as the
+neighboring Xeon entries. |
+| 2.4 | The change is surgical. The remaining hardware risk is that the
+ID may occur in configurations beyond the one tested. The exact match
+and host-bridge identity check limit that exposure. |
 
 ### Phase 3 — Git history
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 3.1 Record: | Blame identifies `49229238ab47` as the origin of
-optional lookup, skipped link slots, and both cleanup loops. Release-tag
-ancestry places it first in v4.20. `ffdd27d36265` later changed the
-allocator to `devm_kcalloc()` and preserved zero initialization. |
-| 3.2 Record: | There is no `Fixes:` trailer. I inspected both commits
-cited in the body and verified both are ancestors of local `HEAD`. Core
-link management from `987351e1ea77` first appears in v5.6.
-`1d7cb11e1090` subsequently made core link-creation failure nonfatal. |
-| 3.3 Record: | Recent Keystone history includes module support, probe
-error handling, and an OF-node reference fix. The private link loops
-survive those changes. The candidate was submitted as patch 3/3 and
-changes only Keystone. |
-| 3.4 Record: | Oltean is listed as a Lynx SerDes PHY maintainer. His
-path-limited PCI history includes the matching DRA7xx change and PHY-
-header work. Helgaas is the listed PCI subsystem maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:21116) |
-| 3.5 Record: | The functional prerequisite is PHY-core consumer-link
-management. It exists locally. Neither sibling PCI patch nor the future
-PHY-header change is required to apply or build this one. |
+| 3.1 | `52916982af48d` introduced P2PDMA’s conservative cross-Root-Port
+rejection in v4.20. `0f97da8310261` introduced the allowlist in v5.2.
+Blame attributes the neighboring Intel entries and
+`REQ_SAME_HOST_BRIDGE` to `494d63b0d5d0a`, first present in v5.4. All
+three are ancestors of local `HEAD`. This is a longstanding omission. |
+| 3.2 | No `Fixes` target to follow. The originating Intel allowlist
+commit explicitly anticipated adding further devices after hardware
+testing. |
+| 3.3 | Recent local file history includes other hardware IDs and
+`a77870df1b59b`, which gates the warning on verbosity. Upstream’s nearby
+Haswell ID addition, `0b9df403ddfa6`, affects a distinct entry. Neither
+is a prerequisite for this row. |
+| 3.4 | The author-email search under `drivers/pci/` found only this
+candidate on `origin/master` and no commits on local `HEAD`. The listed
+P2PDMA maintainers are Bjorn Helgaas and Logan Gunthorpe.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:21094) |
+| 3.5 | The local table, vendor constant, flag, and comparison logic
+supply every dependency. The patch stands alone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 4.1 Record: | `b4 dig` matched the exact patch ID. `-a` found v1 of
-the controller-split series. Its cover letter identifies an earlier
-combined v9 submission. Helgaas requested the split to resolve DRA7xx
-conflicts. Garg reviewed the split series. An automated review raised
-pre-existing PM, IRQ, and DWC teardown concerns. I found no objection to
-removing the Keystone PHY links and no later Keystone revision in the
-matched discussion. [Cover letter](https://lists.openwall.net/linux-
-kernel/2026/09/12/660) · [Review thread](https://kernelthread.org/t/2026
-0912161440.1032188-1-vladimir.oltean%40nxp.com) |
-| 4.2 Record: | `b4 dig -w` confirmed that Helgaas, Manivannan
-Sadhasivam, Garg, TI contributors, and the PCI, ARM, OMAP, and kernel
-lists received the submission. Garg supplied the review trailer. |
-| 4.3 Record: | The linked message is a patch submission. The retrieved
-discussions and bug-report search yielded no Keystone hardware crash
-report, sanitizer trace, or affected-user count. |
-| 4.4 Record: | Patches 1/3 and 2/3 cover Cadence and DRA7xx. The link-
-leak reports cited in the earlier discussion concern DRA7xx. The
-evidence for the Keystone defects comes from the local Keystone code.
-[Earlier series](https://kernelthread.org/t/20260810124315.433448-1-
-vladimir.oltean%40nxp.com) |
-| 4.5 Record: | Searches of the stable archive by exact Keystone subject
-and by device-link terms returned no matches. I found no stable-specific
-nomination or objection in the retrieved material. |
+| 4.1 | `b4 dig` recovered the submission by message ID after its search
+endpoint returned errors. `-a` identified one v1, and the PCI archive
+search found the same submission. The posted patch has the identical
+functional initializer. The committed version adds the model comment.
+[Submission and replies](https://lore-kernel.gnuweeb.org/linux-
+pci/20261007215936.GA847773@bhelgaas/T/) |
+| 4.2 | `b4 dig -w` identified both P2PDMA maintainers as recipients,
+with `linux-pci` and `linux-kernel` copied. Helgaas replied that he
+applied it upstream. Sashiko reported no issues in an automated review.
+The three-message thread contains no objection or stable nomination.
+[Review thread](https://lore-kernel.gnuweeb.org/linux-
+pci/20261007215936.GA847773@bhelgaas/T/) |
+| 4.3 | The linked submission is the first-hand hardware report. It
+documents one system. The author/topology searches found no separate bug
+report or additional affected user. [Author’s
+report](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
+| 4.4 | The submission is a single, unnumbered patch. The retrieved
+thread and author search identified no companion patch or later
+revision. |
+| 4.5 | The stable archive mirror returned no results for `P2PDMA` and
+`6f00`. Direct lore queries were inaccessible, and additional mirror
+queries encountered an anti-bot page. No stable-specific endorsement or
+objection was verified. [Stable archive query](https://lore-
+kernel.gnuweeb.org/stable/?q=%22P2PDMA%22+%226f00%22) |
 
 ### Phase 5 — Code semantics
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 5.1 Record: | The modified functions are `ks_pcie_probe()` and
-`ks_pcie_remove()`. No function is added. |
-| 5.2 Record: | `ks_pcie_driver` registers both callbacks. The platform
-bus invokes them during driver binding and removal. Both host and
-endpoint configurations use these callbacks. [Callback
-registration](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-keystone.c:1362) · [Platform dispatch](/home/sasha/linux-
-cve/drivers/base/platform.c:1481) |
-| 5.3 Record: | `devm_phy_optional_get()` maps `-ENODEV` to `NULL`. For
-a present PHY, `phy_get()` attempts the stateless link and devres later
-calls `phy_put()`, which removes the core reference. The PHY power and
-exit helpers accept `NULL`. In contrast, `device_link_del()` reaches
-`device_link_test()`, which reads `link->flags`. [Optional
-lookup](/home/sasha/linux-cve/drivers/phy/phy-core.c:874) · [Core
-release](/home/sasha/linux-cve/drivers/phy/phy-core.c:727) · [Flags
-access](/home/sasha/linux-cve/include/linux/device.h:1394) |
-| 5.4 Record: | Administrative driver detach reaches the removal
-callback through the driver core and platform bus. The sysfs unbind
-attribute has mode `0200`. `CONFIG_DEBUG_TEST_DRIVER_REMOVE` can also
-exercise removal after successful probe. I verified no unprivileged
-trigger. [Unbind permissions](/home/sasha/linux-
-cve/drivers/base/bus.c:235) · [Debug removal path](/home/sasha/linux-
-cve/drivers/base/dd.c:741) |
-| 5.5 Record: | The DRA7xx sibling already uses core-managed links in
-this checkout. Its PHY lookup is mandatory. Keystone’s optional lookup
-is what makes empty slots part of its normal input. [DRA7xx
-lookup](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
-dra7xx.c:736) |
+| 5.1 | Only the static table changes. Its direct reader is
+`__host_bridge_whitelist()`. |
+| 5.2 | `host_bridge_whitelist()` calls that reader from
+`calc_map_type_and_dist()`. The calculation serves
+`pci_p2pdma_distance_many()` and, on a mapping-cache miss,
+`pci_p2pdma_map_type()`. These are device compatibility and DMA mapping
+paths. [Call sites](/home/sasha/linux-cve/drivers/pci/p2pdma.c:818) |
+| 5.3 | `pci_find_host_bridge()` identifies each endpoint’s host bridge.
+The outer helper compares their pointers. The inner helper obtains the
+root device through `pci_host_bridge_dev()`, checks vendor/device, and
+rejects a flagged entry when the pointers differ. [Host-bridge
+comparison](/home/sasha/linux-cve/drivers/pci/p2pdma.c:649) |
+| 5.4 | One verified userspace path is a DRM PRIME import between Xe
+devices. `xe_gem_prime_import()` attaches the DMA buffer, and
+`xe_dma_buf_attach()` checks P2P distance. A negative distance clears
+peer access. A second path is NVMe target namespace enable through
+configfs, where an incompatible explicitly selected provider produces
+`-EINVAL`. These are in-tree examples. The report does not identify the
+GPU driver used in the test. [Xe attachment](/home/sasha/linux-
+cve/drivers/gpu/drm/xe/xe_dma_buf.c:25) · [NVMe target
+check](/home/sasha/linux-cve/drivers/nvme/target/core.c:492) |
+| 5.5 | Local Intel IDs `3c00`, `3c01`, `2f00`, and `2f01` use the same
+flag. The table has no Intel wildcard that already covers `6f00`. [Local
+allowlist](/home/sasha/linux-cve/drivers/pci/p2pdma.c:542) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 6.1 Record: | `git describe HEAD` returned **`v7.3.6`**, at
-`1a0388846138`. The checked-in Keystone source contains both faulty
-loops. Its blob matches the upstream patch’s preimage exactly. |
-| 6.2 Record: | `git apply --check` passed. Applying the patch to a
-temporary copy produced the exact upstream postimage, `bd736a1624bc`.
-The patched driver cross-compiled for arm64 with Keystone host,
-endpoint, and generic PHY support enabled. |
-| 6.3 Record: | The local source and file history show no equivalent
-Keystone fix. The related DRA7xx commit changes a different driver. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
+Makefile agrees. The checked-out file contains the rejecting code and
+lacks the candidate ID. |
+| 6.2 | `git apply --check --verbose` succeeded at line 543 with a one-
+line offset. The actual upstream diff also applied to a temporary copy
+of the file from `HEAD`. No backport edits are needed. |
+| 6.3 | Path-limited ID and commit-message searches found no equivalent
+local change. Inspection of the numeric constants behind the named Intel
+entries also ruled out an existing alias for `6f00`. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 7.1 Record: | **PERIPHERAL** in the requested classification. The code
-is specific to TI Keystone/AM654 DesignWare PCIe controllers. [Driver
-configuration](/home/sasha/linux-
-cve/drivers/pci/controller/dwc/Kconfig:525) |
-| 7.2 Record: | The path-limited 20-commit history shows active
-DesignWare controller maintenance, including recent probe-error, PM, and
-reference-leak fixes. Blame establishes that these particular Keystone
-loops are longstanding. |
+| 7.1 | **IMPORTANT** — shared PCI peer-DMA infrastructure used by GPU
+and storage drivers. This change affects a specific host bridge and
+routing topology. |
+| 7.2 | The latest 20 commits under `drivers/pci/` show active
+maintenance, including four P2PDMA fixes. Blame shows that the same-host
+restriction itself dates to 2019. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 8.1 Record: | Affected users need a bound Keystone-family PCIe
-controller with an absent optional per-lane PHY. The AM654 endpoint
-binding supplies a concrete configuration example. |
-| 8.2 Record: | The removal fault follows deterministically when the
-callback visits an empty slot. The separate leak requires probe failure
-with a populated slot below an empty one. Neither depends on race
-timing. Field frequency is unknown. |
-| 8.3 Record: | **CRITICAL** under the requested oops classification.
-The source establishes a kernel NULL dereference during removal. A
-hardware oops, system-wide panic, and exploitability were not verified.
-|
-| 8.4 Record: | **High benefit on affected configurations, low
-regression risk.** The patch removes the invalid deletion and unbalanced
-link reference. Normal link creation and release stay with the PHY core.
-The residual risk is the nonfatal core link-creation failure described
-in step 2.4. |
+| 8.1 | Affected users need `CONFIG_PCI_P2PDMA`, a matching `8086:6f00`
+bridge, and a workload requesting host-routed peer DMA. [Build
+configuration](/home/sasha/linux-cve/drivers/pci/Kconfig:206) |
+| 8.2 | The rejection is deterministic for the reported topology. A user
+with render-node access and a suitable DMA-buffer file descriptor can
+reach the Xe compatibility check through `DRM_IOCTL_PRIME_FD_TO_HANDLE`,
+which permits render clients. Deployment prevalence and the test
+author’s privileges are unverified. [DRM ioctl
+permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:681) |
+| 8.3 | **MEDIUM** — the requested hardware operation is unavailable.
+The report documents denial before DMA and gives no evidence of a crash,
+corruption, or security failure. |
+| 8.4 | **High benefit for affected workloads, low regression risk.** An
+isolated before/after test of the local matching functions exercised
+393,216 cases using stand-in host bridges. The sole changed result was
+acceptance of same-host Intel `6f00`. Pairing it with a distinct,
+allowlisted Intel `2030` bridge still yielded rejection. |
 
-### Phase 9 — Stable rules and synthesis
+### Phase 9 — Stable decision
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 9.1 Record: | **For inclusion:** a documented optional-PHY
-configuration, a source-verified removal fault and error-path leak, an
-existing core implementation, independent review, a clean apply, and a
-successful build. **Against:** narrow hardware scope and the change in
-behavior if core link creation fails. **Unresolved:** field incidence
-and physical-board removal and suspend/resume testing. |
-| 9.2 Record: | **1. Correct and tested — PASS.** The arm64 object
-built, and an isolated test of the patched removal and PHY-disable
-callbacks passed all six one- and two-lane presence combinations using
-stubbed PM and PHY operations. **2. Real bug — PASS.** Optional lookup
-can leave a slot empty. **3. Important issue — PASS.** Removal
-dereferences that empty slot. **4. Small and contained — PASS.** One
-driver, +4/−27. **5. No new feature or API — PASS.** Only private
-bookkeeping is removed. **6. Applies locally — PASS.** Exact preimage
-and postimage verified. |
-| 9.3 Record: | No exception category is needed. This qualifies as a
-runtime correctness fix. |
-| 9.4 Record: | The removal fault gives this commit standalone stable
-value on `v7.3.6`, independent of upstream’s planned PHY API change. |
+| 9.1 | **For:** demonstrated hardware function, verified rejection in
+local code, exact ID, existing topology restriction, clean application,
+and an explicit stable-rule exception. **Against:** hardware coverage is
+limited to one reported configuration. **Unverified:** behavior on other
+systems sharing the ID, independent hardware replication, and the exact
+kernel used in the report. |
+| 9.2 | **1. Correct and tested — PASS.** Author’s bidirectional
+hardware test and local matcher comparison. **2. Real user impact —
+PASS.** Peer access was refused. **3. Serious failure — FAIL** under the
+crash/security/corruption/deadlock criterion. The demonstrated severity
+is functional. **4. Small and contained — PASS.** Two added lines in one
+table. **5. No new feature or API — PASS.** The existing mapping policy
+gains one device ID. **6. Local applicability — PASS.** The upstream
+diff applies cleanly. |
+| 9.3 | **Device-ID addition.** The checked-out stable rules explicitly
+admit a patch that adds a device ID as an independent ground for
+inclusion. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 | Recommend inclusion in **v7.3.6** on the device-ID exception,
+supported by the hardware result and the verified scope of the local
+behavior change. |
 
 ### Verification
 
-- **Phase 1.** Read the local Makefile, identified the release tag, and
-  located the exact non-merge commit by a path-limited subject search.
-  Compared its full message and trailers with the supplied text. The
-  matching project directory had no `memory/` index.
-- **Phase 2.** Checked `git show --numstat` and every diff hunk against
-  the complete local probe and removal functions. Read the zeroing
-  allocator, optional-PHY lookup, link reference increment, and deletion
-  implementation.
-- **Phase 3.** Ran line-limited blame, inspected the two cited commits
-  and the later PHY-core error-handling change, checked ancestry against
-  `HEAD` and release tags, and searched file and author history with
-  path limits.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read the 10-message split thread and the 14-message earlier
-  thread. Direct web fetches of lore failed, but `b4` recovered the
-  correspondence. The archive’s mbox search returned no matching stable
-  discussion and returned known messages for control queries.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function bodies to trace platform callbacks, unbind permissions,
-  devres cleanup, PHY calls, and the device-link dereference. Checked
-  the sibling driver and DT bindings.
-- **Phase 6.** Verified the local source hash, clean application, and
-  patched hash. The first isolated build attempts lacked supporting
-  kernel headers, a syscall table, and vDSO sources. After adding those
-  files from the same `HEAD`, the build produced an AArch64 object. Its
-  undefined symbols include the expected PHY helpers and no private
-  device-link calls.
-- **Phases 7–8.** Checked Kconfig, the OF match table, the endpoint
-  binding example, the DesignWare directory history, and both cleanup
-  loops. Ran the six-layout callback test against the patched functions.
-  Physical-board behavior and affected-user counts remain unverified.
-- **Phase 9.** Checked the findings against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8). The checkout’s driver source was unchanged by
-  verification.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`, read the commit body
+and every trailer, and confirmed mainline ancestry. |
+| 2 | Examined `git show --numstat --patch`, the complete local table,
+and the mapping decision. Confirmed one initializer and one comment. |
+| 3 | Ran line-limited blame, inspected the originating commits, checked
+release boundaries and local ancestry with `git merge-base --is-
+ancestor`, and searched path-limited file, function, and author history.
+Checked maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three recovered messages, cross-checked public thread mirrors, and
+searched PCI and stable archives. Direct lore access and some search
+variants failed as recorded above. |
+| 5 | Traced readers, callers, and callees in PCI, DRM PRIME, Xe, DMA-
+BUF, and NVMe target code. Checked the neighboring IDs, flag handling,
+render permission, and configfs entry point. |
+| 6 | Checked the tag, Makefile, `HEAD` file, named PCI ID constants,
+and path-limited history. Compared upstream context, dry-ran the diff,
+and applied it to a temporary copy. |
+| 7 | Read the PCI/P2PDMA maintainer entry and the latest 20 local PCI
+commits. |
+| 8 | Checked Kconfig, object selection, and caller error handling.
+Compiled the original and patched matching functions and compared every
+16-bit device ID for Intel, Google, and NVIDIA in same-host and
+distinct-host cases. This exercised software policy only. I did not run
+a kernel build or repeat the physical DMA test. |
+| 9 | Compared the findings with the checked-out stable rules, including
+the separate device-ID provision. |
 
 **YES**
 
- drivers/pci/controller/dwc/pci-keystone.c | 31 +++--------------------
- 1 file changed, 4 insertions(+), 27 deletions(-)
+ drivers/pci/p2pdma.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/controller/dwc/pci-keystone.c
-index 602516239a573..bd736a1624bc7 100644
---- a/drivers/pci/controller/dwc/pci-keystone.c
-+++ b/drivers/pci/controller/dwc/pci-keystone.c
-@@ -129,7 +129,6 @@ struct keystone_pcie {
- 	int			num_lanes;
- 	u32			num_viewport;
- 	struct phy		**phy;
--	struct device_link	**link;
- 	struct			device_node *msi_intc_np;
- 	struct irq_domain	*intx_irq_domain;
- 	struct device_node	*np;
-@@ -1131,7 +1130,6 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 	enum dw_pcie_device_mode mode;
- 	struct dw_pcie *pci;
- 	struct keystone_pcie *ks_pcie;
--	struct device_link **link;
- 	struct gpio_desc *gpiod;
- 	struct resource *res;
- 	void __iomem *base;
-@@ -1202,31 +1200,17 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 	if (!phy)
- 		return -ENOMEM;
- 
--	link = devm_kcalloc(dev, num_lanes, sizeof(*link), GFP_KERNEL);
--	if (!link)
--		return -ENOMEM;
--
- 	for (i = 0; i < num_lanes; i++) {
- 		snprintf(name, sizeof(name), "pcie-phy%d", i);
- 		phy[i] = devm_phy_optional_get(dev, name);
- 		if (IS_ERR(phy[i])) {
- 			ret = PTR_ERR(phy[i]);
--			goto err_link;
--		}
--
--		if (!phy[i])
--			continue;
--
--		link[i] = device_link_add(dev, &phy[i]->dev, DL_FLAG_STATELESS);
--		if (!link[i]) {
--			ret = -EINVAL;
--			goto err_link;
-+			goto err;
- 		}
- 	}
- 
- 	ks_pcie->np = np;
- 	ks_pcie->pci = pci;
--	ks_pcie->link = link;
- 	ks_pcie->num_lanes = num_lanes;
- 	ks_pcie->phy = phy;
- 
-@@ -1236,7 +1220,7 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 		ret = PTR_ERR(gpiod);
- 		if (ret != -EPROBE_DEFER)
- 			dev_err(dev, "Failed to get reset GPIO\n");
--		goto err_link;
-+		goto err;
- 	}
- 
- 	/* Obtain references to the PHYs */
-@@ -1251,7 +1235,7 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 
- 	if (ret) {
- 		dev_err(dev, "failed to enable phy\n");
--		goto err_link;
-+		goto err;
- 	}
- 
- 	platform_set_drvdata(pdev, ks_pcie);
-@@ -1338,25 +1322,18 @@ static int ks_pcie_probe(struct platform_device *pdev)
- 	pm_runtime_disable(dev);
- 	ks_pcie_disable_phy(ks_pcie);
- 
--err_link:
--	while (--i >= 0 && link[i])
--		device_link_del(link[i]);
--
-+err:
- 	return ret;
- }
- 
- static void ks_pcie_remove(struct platform_device *pdev)
- {
- 	struct keystone_pcie *ks_pcie = platform_get_drvdata(pdev);
--	struct device_link **link = ks_pcie->link;
--	int num_lanes = ks_pcie->num_lanes;
- 	struct device *dev = &pdev->dev;
- 
- 	pm_runtime_put(dev);
- 	pm_runtime_disable(dev);
- 	ks_pcie_disable_phy(ks_pcie);
--	while (num_lanes--)
--		device_link_del(link[num_lanes]);
- }
- 
- static struct platform_driver ks_pcie_driver = {
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+index 19dbc98c4cb9d..3efb334b08e9c 100644
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -543,6 +543,8 @@ static const struct pci_p2pdma_whitelist_entry {
+ 	/* Intel Xeon E5/Core i7 */
+ 	{PCI_VENDOR_ID_INTEL,	0x3c00, REQ_SAME_HOST_BRIDGE},
+ 	{PCI_VENDOR_ID_INTEL,	0x3c01, REQ_SAME_HOST_BRIDGE},
++	/* Intel Xeon E7 v4/Xeon E5 v4/Xeon E3 v4/Xeon D */
++	{PCI_VENDOR_ID_INTEL,	0x6f00, REQ_SAME_HOST_BRIDGE},
+ 	/* Intel Xeon E7 v3/Xeon E5 v3/Core i7 */
+ 	{PCI_VENDOR_ID_INTEL,	0x2f00, REQ_SAME_HOST_BRIDGE},
+ 	{PCI_VENDOR_ID_INTEL,	0x2f01, REQ_SAME_HOST_BRIDGE},
 -- 
 2.53.0
 
