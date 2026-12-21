@@ -1,44 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.252
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900051;
-	b=sdjCqnV7CCN4gFbwH7LGezwx5TqHP33ydkC8Hx4B6ViMx/qp0ufA9uopHna+mILX99p/
-	 0ORxPRjiNFjei1gFdSh8eii43guUvhgI4B5vI5mjquWg1hAtkxUYgRufIELpCu8VIlV7T
-	 2S/3x0+lzXyr40ZvGI1i8BkTzcolLqhu1FKSWtz1sQ4HDVHR61rD/exz394pmffNnqvPh
-	 BkVCgqYFxHMdILNMk/CRqFsaktvvyCXPlD5Mi3DBjI/nH8/oghgyY0e9YJUuEsQxEui5Z
-	 kDvbbEQvQf4FdnMDDtIwHEpjlcyXXMCEIYNwXNeBa/Nv3APBpTzqwkMU7DVsTpz2tVg==
+	t=1797902570;
+	b=2wi8n03U1/JzWVvkH2gp1aArshljt+Mhxidw1xn6kyG3o7ztSeqwcn55NnwHiERzAEJy
+	 76hJ11H08ZSbDTFewF0F2Katfqu2vXfBTCMquRrLSna2eIfG3ceh19lZqT4pxdtwVlQ14
+	 jnqPBj0lJ+RRlJTbvT80ERJ0KHUmUj2pHNWE7R/WNEWYQ5m2xWJgg3EXe3/+v6bUaUpC3
+	 t7JQGUQdkpI4ihJcOtcfVOWSMSgZYxmOYFLK3M1GNnSOAYc2wjWfJRMcgYRtIXQl64WfR
+	 zE8VuXbOEFzOy4Q/OUu8PGj22BQzV4xURewgHmTIBtBzEPIP0QvB5tCXT+mL3lkUxgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900051;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=vbm/4URHi/sv4RMCpLg8ZBjRMD/QpfhuMtyme0Qn8ys=;
-	b=SikQq6r8Xy4EhrcGFnuKE7WZM7hrzDD2YaJYekK5zELazx8WY4K4uDqrF2rzzWdCy9tq
-	 MZ+ZQktUHDKM3qVd1WlmYVLbVc1Nx9il1vIeB86da+VlTc3h6TwEQAH6RtqUz4ZUEnqIQ
-	 tdheRSN5AD26yqZhV8svVhrGCwhFGiHq8y/z0AZHIH3AWd0WNZTYQNLKTyg50sAZXJaP7
-	 f1j5fVfBxAs4x5cmQkI+AeHTZykJfh1aB12CAcIS2jq1Immk5KFH7r/YBzf0INSGXb9Sp
-	 4UGUUq1y8lApBGETfjhPFg0LgTS+26f5wyLxhtN7x3woNp/syWvM69cbFVDnvDapNow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797902570;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:
+	 X-CMS-RootMailID:References;
+	bh=xVVbpKgfG0HNOQQ5hdLqN/mavnLvJALChfgdiwv8bNw=;
+	b=BBx3lINgUDphfHrtLje6yVYHHjiHvxS+4ppUNSynbnLv4kWn7r9ZCE5ISUUstVGIpuUB
+	 NCLFJsGRmH/mg+/tccg1oUrbEY9gK/4KuFIeqfkOU0qtxXJB/vXf8UUDO3zgGjD9GxVbi
+	 YwdBgm7+mC8z1rVQmSQerrFAK58vNf2s0yl/515FTZuXwL5dRYSLTKZIqSViWM4NHSjMv
+	 wEMORuigJt8p1eztO1IpHso3bXBNA5CdiKhgwayb8flaPq2r9VkU2SQzSrgMFrfF20+zz
+	 SUO7E+ui0bLXeqo1/FHg5LsJ6yAGrn9TQjm/J+o0t8b52W5Q+gthrYmytPbIk7h44KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="F2RQ/7jj";
-	arc=none smtp.remote-ip=103.209.128.252
-Received: from mail-m128252.netease.com (mail-m128252.netease.com [103.209.128.252])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uKqZTU5K;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D167606A31A;
-	Tue, 22 Dec 2026 00:40:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D167606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7E9606A31A
+	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 01:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC7E9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=F2RQ/7jj
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71bfa2665;
-	Tue, 22 Dec 2026 08:40:38 +0800 (GMT+08:00)
-Message-ID: <c34af693-a5ed-4ebe-8291-da33b00db59a@rock-chips.com>
-Date: Tue, 22 Dec 2026 08:40:35 +0800
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uKqZTU5K
+Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261222012242epoutp01a89cc0d1d126eb4c2899036ad1be3585~zbtrQNUBR0508205082epoutp01a
+	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 01:22:42 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261222012242epoutp01a89cc0d1d126eb4c2899036ad1be3585~zbtrQNUBR0508205082epoutp01a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797902562;
+	bh=xVVbpKgfG0HNOQQ5hdLqN/mavnLvJALChfgdiwv8bNw=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=uKqZTU5K352WX8pjtik6Qpk1CPKW5z92JRO48nlJWu1r/lH6Pdmccp9HOnsVQ3OXA
+	 LCe6CM9XURG8aZmpIGVVK4XdP2YIa2c5aIONN+ylCg3n5pjD5IRt+6hciVDHDPzlHd
+	 E8WNJpfFR/BPG+UMb5bhgslcbQLrQ0eLDhr5GgoE=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
+	20261222012241epcas5p3281d006b01f4fe62debe662d3cceccbb~zbtqN4IHn0158401584epcas5p34;
+	Tue, 22 Dec 2026 01:22:41 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.92]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jtcnD2kZxz3hhT9; Tue, 22 Dec
+	2026 01:22:40 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d~zQSKM3Bge1071810718epcas5p2x;
+	Mon, 21 Dec 2026 11:24:52 +0000 (GMT)
+Received: from ubuntu-server (unknown [109.105.118.39]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261221112451epsmtip154e7647ef31ca46abee17518f6126fff~zQSI9Qg7C2211022110epsmtip1t;
+	Mon, 21 Dec 2026 11:24:51 +0000 (GMT)
+From: Xue He <xue01.he@samsung.com>
+To: bhelgaas@google.com, logang@deltatee.com, brauner@kernel.org,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Cc: Xue He <xue01.he@samsung.com>
+Subject: [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
+Date: Mon, 21 Dec 2026 19:24:49 +0800
+Message-ID: <20261221112449.1079529-1-xue01.he@samsung.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,213 +78,280 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Lucas Tanure <tanure@linux.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- linux-rockchip@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] PCI: meson: Raise N_FTS and advertise the matching L0s
- exit latency
-To: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>
-References: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29b31723e03a4kunmd987071a2f72fb
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkNIVhgdTRgeThpDSk8fHlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=F2RQ/7jj16xtww6MZhAeaZPcLEGy6aqP4VU5vPOUytCX2OhNrtpHcWOmUnKHaDJwI0Ci8/OmmcZHmRAb8CvDzo9PO1opwrVlgqw3r174tdp/cMWBSVgP4B5YWojzJ/4fJ/kIsZMrhE/H6COjwTI00JQLUPXp4Wfz7oB2HC9fV3k=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=vbm/4URHi/sv4RMCpLg8ZBjRMD/QpfhuMtyme0Qn8ys=;
-	h=date:mime-version:subject:message-id:from;
+X-CMS-MailID: 20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-505,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d
+References: <CGME20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d@epcas5p2.samsung.com>
 
-Hi Igor
+When an application performs an O_DIRECT read of a sparse file hole
+into a buffer backed by PCI peer-to-peer memory, iomap_dio_hole_iter()
+calls iov_iter_zero(), so the host CPU writes zeros across the PCIe
+bus into the peer device's memory.  For hole-heavy workloads this
+consumes both PCIe bandwidth and CPU time in the read path.
 
-在 2026/12/22 星期二 3:42, Igor Velkov via B4 Relay 写道:
-> From: Igor Velkov <iav@iav.lv>
-> 
-> The driver leaves N_FTS, the number of Fast Training Sequences the Root
-> Port needs to get out of L0s, at the hardware default of 44.  On
-> ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-> drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-> SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
-> until PERST#.
-> Since v6.18 the ASPM core turns both states on by default on devicetree
-> platforms if both ends of the link support them.
-> 
-> More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-> round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-> maximum, as pcie-dw-rockchip does.
-> 
-> 255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
-> exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
-> ASPM core leaves L0s towards the Root Port off for any endpoint that sets
-> a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
-> only.
-> 
-> Keep both values in match data, so that a controller that needs other
-> ones can have them.
-> 
-> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-> Cc: stable@vger.kernel.org # 6.18.x
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
-> This is the N_FTS change that the cover letter of the meson PCIe suspend
-> series v3 mentions; it does not depend on that series.
-> 
-> The 1700 rounds with 255 were run with L0s on and the old latency.  With
-> v2, L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
-> suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
-> no loss and no error in AER.
-> 
-> On SM1 the common clock N_FTS field of PORT_AFAC (bits 23:16) still
-> reads 44 after the write; the other two N_FTS fields read 255.
-> 
-> The 6.18 backport needs dw_pcie_find_capability() instead of
-> dw_pcie_get_pcie_cap(); I will send it.
-> 
-> With L0s on, the Root Port logged a Replay Timer Timeout in every round I
-> checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
-> number rollover too; with L1 alone there was none.  I do not know which
-> end of the link is at fault.
-> 
-> Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
-> G12B or AXG board to try it on.  If you have one and see a device drop
-> off the link with ASPM on, please try this patch.
-> 
-> Yue, which N_FTS does Amlogic recommend for this controller?
-> ---
-> Changes in v2:
-> - Keep N_FTS and the L0s exit latency in match data (Krishna)
-> - Advertise an L0s exit latency of more than 4 us instead of 2 us to
->    4 us: 255 FTS take 4.08 us at 2.5 GT/s (Sashiko)
-> - Link to v1: https://lore.kernel.org/r/20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv
-> ---
->   drivers/pci/controller/dwc/pci-meson.c | 38 ++++++++++++++++++++++++++++++++++
->   1 file changed, 38 insertions(+)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-> index fcfdd032d925..a1c2ffcb7db3 100644
-> --- a/drivers/pci/controller/dwc/pci-meson.c
-> +++ b/drivers/pci/controller/dwc/pci-meson.c
-> @@ -9,6 +9,7 @@
->   #include <linux/clk.h>
->   #include <linux/delay.h>
->   #include <linux/gpio/consumer.h>
-> +#include <linux/of.h>
->   #include <linux/pci.h>
->   #include <linux/platform_device.h>
->   #include <linux/reset.h>
-> @@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
->   	struct reset_control *apb;
->   };
->   
-> +struct meson_pcie_of_data {
-> +	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
-> +	u8 l0s_exit_latency;	/* PCI_EXP_LNKCAP_L0SEL value that covers n_fts */
-> +};
-> +
->   struct meson_pcie {
->   	struct dw_pcie pci;
->   	void __iomem *cfg_base;
-> @@ -66,6 +72,7 @@ struct meson_pcie {
->   	struct meson_pcie_rc_reset mrst;
->   	struct gpio_desc *reset_gpio;
->   	struct phy *phy;
-> +	const struct meson_pcie_of_data *data;
->   };
->   
->   static struct reset_control *meson_pcie_get_reset(struct meson_pcie *mp,
-> @@ -287,6 +294,21 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
->   	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
->   }
->   
-> +static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
-> +{
-> +	struct dw_pcie *pci = &mp->pci;
-> +	u8 offset = dw_pcie_get_pcie_cap(pci);
-> +	u32 val;
-> +
-> +	dw_pcie_dbi_ro_wr_en(pci);
-> +
-> +	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
-> +	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, mp->data->l0s_exit_latency);
-> +	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
-> +
-> +	dw_pcie_dbi_ro_wr_dis(pci);
-> +}
-> +
+Add an optional per-device ->fill_memory() callback that lets the
+device which owns the p2pdma memory zero it locally.
 
-Given that N_FTS is configured in the DWC core, which benefits all
-variant drivers, could you move l0s_exit_latency there in
-dw_pcie_setup() as well, for potential reuse in the future?
+Signed-off-by: Xue He <xue01.he@samsung.com>
+---
+ drivers/pci/p2pdma.c       | 122 +++++++++++++++++++++++++++++++++++++
+ fs/iomap/direct-io.c       |  38 +++++++++++-
+ include/linux/pci-p2pdma.h |  24 ++++++++
+ 3 files changed, 183 insertions(+), 1 deletion(-)
 
->   static int meson_pcie_start_link(struct dw_pcie *pci)
->   {
->   	struct meson_pcie *mp = to_meson_pcie(pci);
-> @@ -346,6 +368,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
->   	pp->bridge->ops = &meson_pci_ops;
->   
->   	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
-> +	meson_set_l0s_exit_latency(mp);
->   
->   	return 0;
->   }
-> @@ -370,9 +393,15 @@ static int meson_pcie_probe(struct platform_device *pdev)
->   	if (!mp)
->   		return -ENOMEM;
->   
-> +	mp->data = of_device_get_match_data(dev);
-> +	if (!mp->data)
-> +		return -EINVAL;
-> +
->   	pci = &mp->pci;
->   	pci->dev = dev;
->   	pci->ops = &dw_pcie_ops;
-> +	pci->n_fts[0] = mp->data->n_fts; /* Gen1 */
-> +	pci->n_fts[1] = mp->data->n_fts; /* Gen2 */
->   	pci->pp.ops = &meson_pcie_host_ops;
->   	pci->num_lanes = 1;
->   
-> @@ -441,12 +470,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
->   	meson_pcie_power_off(mp);
->   }
->   
-> +/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-> +static const struct meson_pcie_of_data meson_pcie_data = {
-> +	.n_fts = 255,
-> +	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
-> +	.l0s_exit_latency = 0x7,
-> +};
-> +
->   static const struct of_device_id meson_pcie_of_match[] = {
->   	{
->   		.compatible = "amlogic,axg-pcie",
-> +		.data = &meson_pcie_data,
->   	},
->   	{
->   		.compatible = "amlogic,g12a-pcie",
-> +		.data = &meson_pcie_data,
->   	},
->   	{},
->   };
-> 
-> ---
-> base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
-> change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
-> 
-> Best regards,
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+index 45260423dfb0..8b603a816275 100644
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -26,6 +26,8 @@ struct pci_p2pdma {
+ 	bool p2pmem_published;
+ 	struct xarray map_types;
+ 	struct p2pdma_provider mem[PCI_STD_NUM_BARS];
++	/* device-side memory fill operation callback */
++	const struct p2pdma_ops *ops;
+ };
+ 
+ struct pci_p2pdma_pagemap {
+@@ -38,6 +40,126 @@ static struct pci_p2pdma_pagemap *to_p2p_pgmap(struct dev_pagemap *pgmap)
+ 	return container_of(pgmap, struct pci_p2pdma_pagemap, pgmap);
+ }
+ 
++int pci_p2pdma_set_ops(struct pci_dev *pdev, const struct p2pdma_ops *ops)
++{
++	struct pci_p2pdma *p2pdma;
++
++	p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
++	if (!p2pdma)
++		return -ENODEV;
++	p2pdma->ops = ops;
++	return 0;
++}
++EXPORT_SYMBOL_GPL(pci_p2pdma_set_ops);
++
++int p2pdma_fill_memory(struct page *page, unsigned long offset,
++			size_t len, u8 value)
++{
++	struct dev_pagemap *pgmap;
++	struct pci_p2pdma_pagemap *p2p_pgmap;
++	struct pci_p2pdma *p2pdma;
++	struct p2pdma_provider *provider;
++	struct pci_dev *pdev;
++	const struct p2pdma_ops *ops;
++	int ret;
++
++	if (!IS_ENABLED(CONFIG_PCI_P2PDMA))
++		return -EOPNOTSUPP;
++
++	if (len == 0)
++		return 0;
++
++	/* Get dev_pagemap and the owning device */
++	pgmap = page_pgmap(page);
++	p2p_pgmap = to_p2p_pgmap(pgmap);
++	provider = p2p_pgmap->mem;
++	pdev = to_pci_dev(provider->owner);
++	p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
++	ops = p2pdma->ops;
++
++	ret = ops->fill_memory(provider->owner, page, offset, len, value);
++
++	return ret;
++}
++
++static bool device_could_do_p2pdma(struct page *page)
++{
++	struct dev_pagemap *pgmap;
++	struct pci_p2pdma_pagemap *p2p_pgmap;
++	struct pci_dev *pdev;
++
++	pgmap = page_pgmap(page);
++	p2p_pgmap = to_p2p_pgmap(pgmap);
++	pdev = to_pci_dev(p2p_pgmap->mem->owner);
++
++	if (!pdev->p2pdma->ops || !pdev->p2pdma->ops->fill_memory) {
++		WARN_ONCE(1, "p2pdma: dev %s doesn't support zero-filling, ops=NULL\n",
++					dev_name(&pdev->dev));
++		return false;
++	}
++	return true;
++}
++
++loff_t do_p2pdma_hole_iter(struct iov_iter *iter, loff_t length)
++{
++	bool will_pin = iov_iter_extract_will_pin(iter);
++	size_t offset0, remaining = length;
++	ssize_t extract_ret;
++	loff_t total = 0;
++	int i;
++
++	while (remaining > 0) {
++		struct page **pages = NULL;
++		size_t cumulative = 0;
++
++		extract_ret = iov_iter_extract_pages(iter, &pages, remaining,
++					UIO_MAXIOV, ITER_ALLOW_P2PDMA, &offset0);
++
++		if (extract_ret <= 0) {
++			kfree(pages);
++			break;
++		}
++
++		/* Calculate page count for this batch */
++		int nr_pages = DIV_ROUND_UP(extract_ret + offset0, PAGE_SIZE);
++
++		if (!device_could_do_p2pdma(pages[0])) {
++			if (will_pin)
++				unpin_user_pages(pages, nr_pages);
++			iov_iter_revert(iter, extract_ret);
++			kfree(pages);
++			break;
++		}
++
++		/* Call device fill for each page in the batch */
++		for (i = 0; i < nr_pages; i++) {
++			size_t full_len = (i == 0 && offset0 != 0) ? PAGE_SIZE - offset0 : PAGE_SIZE;
++			size_t this_len = min(full_len, (size_t)extract_ret - cumulative);
++			unsigned long page_off = (i == 0) ? offset0 : 0;
++
++			/* Call P2PDMA device fill API */
++			int rc = p2pdma_fill_memory(pages[i], page_off, this_len, 0);
++
++			if (rc < 0) {
++				if (will_pin)
++					unpin_user_pages(pages, nr_pages);
++				iov_iter_revert(iter, extract_ret);
++				kfree(pages);
++				return total;
++			}
++			cumulative += this_len;
++			remaining -= this_len;
++			total += this_len;
++		}
++		if (will_pin)
++			unpin_user_pages(pages, nr_pages);
++		kfree(pages);
++	}
++
++	return total;
++}
++EXPORT_SYMBOL_GPL(do_p2pdma_hole_iter);
++
+ static ssize_t size_show(struct device *dev, struct device_attribute *attr,
+ 			 char *buf)
+ {
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index ad041ac3252a..387b4bb6a81c 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -9,6 +9,7 @@
+ #include <linux/pagemap.h>
+ #include <linux/iomap.h>
+ #include <linux/task_io_accounting_ops.h>
++#include <linux/pci-p2pdma.h>
+ #include <linux/fserror.h>
+ #include <linux/init.h>
+ #include "internal.h"
+@@ -587,9 +588,44 @@ static int iomap_dio_bio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
+ 	return ret;
+ }
+ 
++static bool iomap_dio_hole_is_p2pdma(struct iomap_dio *dio, loff_t length)
++{
++	struct iov_iter *iter = dio->submit.iter;
++	struct iov_iter tmp_iter = *iter;
++	struct page **pages = NULL;
++	ssize_t ret;
++	size_t offset0;
++	bool is_p2p = false;
++
++	/* Extract pages, allowing P2PDMA pages */
++	ret = iov_iter_extract_pages(&tmp_iter, &pages, length, 1, ITER_ALLOW_P2PDMA, &offset0);
++	if (ret <= 0)
++		goto out_free_pages;
++
++	if (!is_pci_p2pdma_page(pages[0]))
++		goto out_free_pages;
++
++	is_p2p = true;
++
++out_free_pages:
++	if (pages) {
++		unpin_user_page(pages[0]);
++		kfree(pages);
++	}
++	return is_p2p;
++}
++
+ static int iomap_dio_hole_iter(struct iomap_iter *iter, struct iomap_dio *dio)
+ {
+-	loff_t copied = iov_iter_zero(iomap_length(iter), dio->submit.iter);
++	loff_t length = iomap_length(iter);
++	loff_t copied = 0;
++
++	/* Check if the destination buffer is P2PDMA memory */
++	if (iomap_dio_hole_is_p2pdma(dio, length))
++		/* Use device engine for zero-fill */
++		copied = do_p2pdma_hole_iter(dio->submit.iter, length);
++	if (!copied)
++		copied = iov_iter_zero(length, dio->submit.iter);
+ 
+ 	if (dio->flags & IOMAP_DIO_FSBLOCK_ALIGNED) {
+ 		loff_t aligned_copied = round_down(copied,
+diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
+index 873de20a2247..f3d6e9fc97cb 100644
+--- a/include/linux/pci-p2pdma.h
++++ b/include/linux/pci-p2pdma.h
+@@ -28,6 +28,11 @@ struct p2pdma_provider {
+ 	u64 bus_offset;
+ };
+ 
++struct p2pdma_ops {
++	int (*fill_memory)(struct device *dev, struct page *page,
++				unsigned long offset, size_t len, u8 value);
++};
++
+ enum pci_p2pdma_map_type {
+ 	/*
+ 	 * PCI_P2PDMA_MAP_UNKNOWN: Used internally as an initial state before
+@@ -88,6 +93,11 @@ ssize_t pci_p2pdma_enable_show(char *page, struct pci_dev *p2p_dev,
+ 			       bool use_p2pdma);
+ enum pci_p2pdma_map_type pci_p2pdma_map_type(struct p2pdma_provider *provider,
+ 					     struct device *dev);
++loff_t do_p2pdma_hole_iter(struct iov_iter *iter, loff_t length);
++int p2pdma_fill_memory(struct page *page, unsigned long offset,
++			size_t len, u8 value);
++int pci_p2pdma_set_ops(struct pci_dev *pdev, const struct p2pdma_ops *ops);
++
+ #else /* CONFIG_PCI_P2PDMA */
+ static inline int pcim_p2pdma_init(struct pci_dev *pdev)
+ {
+@@ -154,6 +164,20 @@ pci_p2pdma_map_type(struct p2pdma_provider *provider, struct device *dev)
+ {
+ 	return PCI_P2PDMA_MAP_NOT_SUPPORTED;
+ }
++static inline loff_t do_p2pdma_hole_iter(struct iov_iter *iter, loff_t length)
++{
++	return 0;
++}
++static inline int p2pdma_fill_memory(struct page *page, unsigned long offset,
++		size_t len, u8 value)
++{
++	return -EOPNOTSUPP;
++}
++static inline int pci_p2pdma_set_ops(struct pci_dev *pdev,
++		const struct p2pdma_ops *ops)
++{
++	return -EOPNOTSUPP;
++}
+ #endif /* CONFIG_PCI_P2PDMA */
+ 
+ 
+-- 
+2.53.0
 
