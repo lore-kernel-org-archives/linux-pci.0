@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872312;
-	b=3oOfQzJM4XNzQYpfGMUdDMAt3uFOJ9MgeOLhth2caXOe+POk7HOTcLnwohLL5BqxzuKj
-	 SXIM9KhhmbKYHigspJ4Q0j5273+ahQ9DtcyscUPUBbfU5IUhrUOmItebu5Y4rPcu+M4Qd
-	 NxIr0OL+k57z9eW6kqyAEc5e05clbt8I5sPtqaNFtiTvP4bxCCCERzuzUdJpcHTvTQvRr
-	 E4Jx3kkYrn5VIOwjyJ7YEJS4Oa9XczE7Ngyv7ckApbANlPaFZu+SVIqVyfzlDDWh9QYwA
-	 V/uHmS4DnR3I4u4KCX/NtQ2WDUcvys3hBV8Y/sI0tfl81zWMeQcMZm6B9MmwHZLKvQA==
+	t=1797872363;
+	b=lTPX0IjBmfQsCNk+LXXuvZuFO8zdmAsIV/GgK7mqJqsGbn7Dy8nwWZjIwCEVtNfFtepF
+	 W7gLhOHbz0yUVEG2Ane2pzhZcicBS3Dy0mhD+4lgODaw/yAS24Xp1JcxSyEV6tKDHy4Y6
+	 13C2ZnzpSxm/gb626Ehwz3CduPWJk54rThckf/fgG/IZfH4UivEawjgD2soGRsY3xVkFt
+	 jqzEMCZtkCmMvS9NTlOCc0Z/i3+PQ9SxHmPXbjE/8nRCGwFTNZ/5csuHOCD76txmoueAW
+	 0/DOkTTZ+s9+5qgtJqH8TNTt8qFaW577V8ncVuaFMnWS6Lw570tVJtuARXZa/xM0h2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872363;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SibL1/x8mA8oLXP/5n9icJOdkHmQqNF3/PYIb+T2y34=;
-	b=lSvr4p4nbnzjDaBQLW7jkQZjans84v2ep6uThBF+lZ0ySC1Qcd+OZEKDHSUqAxNaqGev
-	 NYssb1z30uS6RrwM0wDPk015xJRMZwOPvgHZo5g99qlk3Vgl5eUb9dG1bAkJ7FnobDUaa
-	 KqTTZKfZPyW5QEQgjwdDX/E/7oLeC5uMbUAod/18Ro22BDzAyAP7nwBcYG9+T2u+kzYq5
-	 4eohSCq1E29PoT7ejeMLkaLN6gfvaL1nejIGMZT8/6O3XlZQmmT6SgSmzbfgq8duqR2Hl
-	 89xiV923N/eLWGQzHgf9E82RyBZ0vvLXznCmVPvYkmjStCiYy5ysd6IJOQP0bITCBnA==
+	bh=ppmSLeBaz21egTRmSjJodJ+PxvgMdIJviDpCMW1eT4g=;
+	b=2x94+o0Uus1O0NTeE1blV5BDs3ZsVL0cgLZnXvxEuJsP2H929RrmP/2IPaMKJ4lWWAiS
+	 Ld6t6lS/zr00bOdifmojFGJxKMDTGwX3hGzme7wWeCkVYOc9NMGvt+rNMvunVXy7rBOnr
+	 H4l+Fvcf4j7zQZheT/p0PCUh9bc4LHN1G6ESDjuVfpvLAkdAW4/OUZgMEIequSEhNpOEc
+	 MmjjMeL7z/yu4BS0qVrPC+HRvuupuCqCW8Avx9rFags8sJqC05QOA1BAuoiwr0MwZazUi
+	 flMd7WEkacUIuutug5UG1Yl5Fq44ZhvcMSeWJvGXkXG2Iq88e9ie6cVRI7rsYZDA1qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrK+h4JO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XizZ9BbD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E804606A31A;
-	Mon, 21 Dec 2026 16:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D79CD606A31A;
+	Mon, 21 Dec 2026 16:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrK+h4JO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDDC21F000E4;
-	Mon, 21 Dec 2026 16:58:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XizZ9BbD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CAF71F000D9;
+	Mon, 21 Dec 2026 16:59:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872312;
-	bh=SibL1/x8mA8oLXP/5n9icJOdkHmQqNF3/PYIb+T2y34=;
+	s=k20260515; t=1797872363;
+	bh=ppmSLeBaz21egTRmSjJodJ+PxvgMdIJviDpCMW1eT4g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GrK+h4JOQKj6pO5+j/aFzyBknnp6Suhd/UTxnML4TchFKnp+JO9Nv0+1sH/9bFVnM
-	 IZipH0zU/MCnflELcaCu+FHRb8zyn+NBPmSiYuP1sytKkVh2QufR7/nW6zagaC3Lgf
-	 Z9WATjLWBZhxYD3Cw+Sm7NTo9WMy7NTRdpnrUggNQmtJeO/2pJwdkZLh6BNeOhiXVK
-	 NBes6sQFPUNgUFuW9kzyV/MOSyf9uxllzzLuD9Jctp8255USmrx5OgHThEZwHz75RK
-	 E50dUxDnAqC2M219t8JEZqOEqoFcSW+MC2JGVGvokobBQmJrqwncreARKzz1VZQhuy
-	 GtwljdFHUmRPg==
-Message-ID: <sashiko-outbox-281983@kernel.org>
+	b=XizZ9BbDVcmhG26PFIbLCY4vAXZtWVsOxRyiw28ib+juXJSH5vi5pxuX788QWZBjj
+	 29u0E8702wXJTr9GGz8be0+4O/SlcXlugU/60eq93uWPS/DcIkqn5L+GaxNunRYf+L
+	 RsmIcBfmGzZGmAC1+OdDBB0XuTbL6iET2Hbrd2D2+Tb7LftyaoqtJdhFXpMyCxKjOf
+	 ELUcWUTtONdemK8uizqxhr+sxPkZhCE9+Cr6o7e/a08hvDRwQxn/sgxksbzZCmZnnX
+	 dwXhQVCm63BCeeMoYcUrsxkK8+Hfp3AQ8q1jXMNLcKkqlFndLOraGiAp9cbWPeV+ZC
+	 RRCCPZzwTEkXQ==
+Message-ID: <sashiko-outbox-281986@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/3] arm64: dts: qcom: nord: Enable PCIe controllers
- for GearVM variant
+Subject: Re: [PATCH v6 1/3] dt-bindings: PCI: qcom,pcie-sa8255p: Add
+ optional global interrupt
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
 Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221-nord-pcie-fw-dt-v6-3-373b2dc73f48@oss.qualcomm.com>
+In-Reply-To: <20261221-nord-pcie-fw-dt-v6-1-373b2dc73f48@oss.qualcomm.com>
 References: <20261221-nord-pcie-fw-dt-v6-0-373b2dc73f48@oss.qualcomm.com>
- <20261221-nord-pcie-fw-dt-v6-3-373b2dc73f48@oss.qualcomm.com>
+ <20261221-nord-pcie-fw-dt-v6-1-373b2dc73f48@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,81 +61,65 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 16:58:31 +0000
+Date: Mon, 21 Dec 2026 16:59:22 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: mismatched unit addresses on nord-gearvm PCIe
-  nodes
+- [Medium] dt-bindings: PCI: global IRQ added to qcom,pcie-sa8255p
+  without PARF reg
 --
 
-commit 4dc67ca379a32bba8cacf6ee62fb138021fc9441
+commit 4807df782f86125ef8ab1a296474fa81fbc1dfdc
 Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
 
-arm64: dts: qcom: nord: Enable PCIe controllers for GearVM variant
+dt-bindings: PCI: qcom,pcie-sa8255p: Add optional global interrupt
 
-This commit adds GearVM overrides for the four Nord PCIe controllers,
-adds 64-bit prefetchable memory windows to the shared PCIe ranges in
-nord.dtsi, and enables PCIe0 and PCIe1 on the Nord RIDE board.
+This commit extends the qcom,pcie-sa8255p PCIe root complex binding to
+allow an optional ninth interrupt named "global" in addition to the
+eight MSI interrupts.
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/=
-dts/qcom/nord-gearvm.dtsi
-> index 5514f9a6f49f5..c528c7e07d648 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
-> @@ -2098,6 +2098,42 @@ &i2c20 {
->  			     "perf";
->  };
+> diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml=
+ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+> index 1f2d098b86384..fb99741a1e88c 100644
+> --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+> +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+> @@ -36,9 +36,10 @@ properties:
 > =20
-> +&pcie0 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
-> +	reg =3D <0x50 0x00000000 0x0 0x10000000>;
-> +	power-domains =3D <&scmi5_pd 0>;
-> +};
-> +
-> +&pcie1 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
-> +	reg =3D <0x48 0x00000000 0x0 0x10000000>;
-> +	power-domains =3D <&scmi6_pd 0>;
-> +};
-> +
-> +&pcie2 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
-> +	reg =3D <0x40 0x00000000 0x0 0x10000000>;
-> +	power-domains =3D <&scmi32_pd 0>;
-> +};
-> +
-> +&pcie3 {
-> +	/delete-property/ num-lanes;
-> +	/delete-property/ reg-names;
-> +
-> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
-> +	reg =3D <0x4 0x00000000 0x0 0x10000000>;
-> +	power-domains =3D <&scmi33_pd 0>;
-> +};
+>    interrupts:
+>      minItems: 8
+> -    maxItems: 8
+> +    maxItems: 9
+> =20
+>    interrupt-names:
+> +    minItems: 8
+>      items:
+>        - const: msi0
+>        - const: msi1
+> @@ -48,6 +49,7 @@ properties:
+>        - const: msi5
+>        - const: msi6
+>        - const: msi7
+> +      - const: global
 
-[Severity: Low]
-Can these in-place overrides on &pcie0 through &pcie3 avoid introducing
-new W=3D1 dtc simple_bus_reg warnings?
+[Severity: Medium]
+Can a driver service the global interrupt without access to the parf
+register space?
 
-Replacing reg on the shared nodes from nord.dtsi leaves their unit
-addresses at the PARF bases (1b80000, 1b88000, 1b90000, 1b98000) under
-the simple-bus soc@0 node, which fails check_simple_bus_reg() against the
-new ECAM bases on every W=3D1 build or dtbs_check run for nord-ride.dtb.
+This schema restricts reg to a single PCI ECAM configuration space entry
+with no parf region (unlike qcom,sa8255p-pcie-ep.yaml).  In
+pcie-qcom.c, qcom_pcie_global_irq_thread() needs parf MMIO registers
+(PARF_INT_ALL_STATUS and PARF_INT_ALL_CLEAR) to inspect and clear it.
 
-Moving the PARF-addressed controller nodes into nord-embedded.dtsi would
-let nord-gearvm.dtsi define pcie0 through pcie3 under &soc with matching
-ECAM unit addresses while preserving the board phandle references.
+Without parf or another status/ack interface, a driver implementing this
+binding cannot mask, inspect, or acknowledge the level-triggered global
+interrupt, risking an interrupt storm if it asserts.  Today
+qcom_pcie_probe() returns early in firmware_managed mode and ignores it.
+
+If the OS is meant to handle controller events via this interrupt, reg
+would also need to expose parf; if firmware exclusively owns parf and
+link state in firmware-managed ECAM mode, should the global interrupt be
+omitted from this binding instead?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-nord-pcie-=
-fw-dt-v6-0-373b2dc73f48@oss.qualcomm.com?part=3D3
+fw-dt-v6-0-373b2dc73f48@oss.qualcomm.com?part=3D1
