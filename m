@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884267;
-	b=XfMBrqdqJUffVWr14gbH5XtdEeJnYS0uE7YzcDpSjR49O+HDFmvLTcas9WhjIgFnPOKM
-	 5IwHz/x8K/CxEiAdLchY38pXULxICBlVF2ESDN+aVqpqdN94jieK++DRyYAFkvK6nurNZ
-	 bSpSGwkFVdPrt1InpPbpbNcAMqQQJgbEHvkgqSXwUcDopI88t7cOPFsGj7ucYwHfB6d4z
-	 JeDFaYDYuiY2Sl4p3P5wAv8ysZD2Og8FB+cLegeVGyoWhCfmaVSLZ6xgoHzdk1jBwYlxW
-	 U4ql/8ec89Qj16VBpLtpsGzVDVLIgraAhCEtjdDzXWVZWHRJeZgdD5XCJvTBoLt+JwQ==
+	t=1797884401;
+	b=lNw67o/oewCoTejsnxiwFtixo+90Flfq9G7jJHDAWz849fHJtSCywi7B0AMcsziXjxS4
+	 VPtB5MHIb3vaftjYKM50X7X19LmBEvgfoin2/Z4WDjZlf1Sjm0Gd8iqyFhNSxSWoaLvNh
+	 Sdp8+EanNeJhZtq9bU9lZPtu8FwrBgJHWVkFeUfnDSM6/cVcD3GnIZpTJlAwobW9u0FFR
+	 15JzcLjrtbOcRaO7EwkMhUvzkKuQoGqVZxrd8mtuNR9foECh88vFZ0nZNjCSwVzR5PJKb
+	 YwW90IWxGg8cLCUib/JmeQKFlhvhVHJ/3XJ/i8QDEMq2ITQb4CDxqfE35yeJU4zqWNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884401;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=knYTb+AQUyOaaozXm3rG5c2T/7j/nYasC4F4xJqUvWM=;
-	b=Y5LJDhq5GM2UEzAMAHj7p83rn9HXDsr+fFOtWopHB0OJk9ep6OH51G/eliWYdW07Pkd9
-	 +9kIH/1DKtJZXM4HbXw40SatjUgoKnYYndSSaVAnn+gZix0cuSJrAircIdomP91EyIVnC
-	 Hg3MChWVOxKy1IJKWl/PIyzTzATcvo/DpAgXM3Cav3uVkEQZ1I/vbTT5FBQy6+foTzR4H
-	 /7h+uFaVBytESu2deQ/cuk0DdTjAqTy/Xg/UZ4jFCRlNHCXp7b1wfVAsVFjR1X+Va1G2s
-	 hwkrgc0PdMrF1sbgeo5uls9HDQuUvSvl3q0KjxgnXdRbIGrDL6Mt++P6ucIN+nMmn1Q==
+	bh=Ad3Jb1qqltGlLcW0c2+yqdeVxTl10Idjk9vr/X1/z+w=;
+	b=EaI1ggKShOFgfrCCirtIya7ZS7byQF1cRftryNkZBlx/prnUxXe+GoRltehvWf0uOCBg
+	 CZJAemS6caV1DEnTaBiXBwtp8GKSmrBW181UQZ08fR4VArLE/puTpLeZcmNOokLf3SF8i
+	 VCAWONSKlH/TcfVFqrHwqxpxUa1mcUxETYKvIh3+FA0Wdch7bQV0mq1uim4oEXMrvYZkh
+	 CmvwAcfR1N4UDeHHGa1/XCuCdoUtJjApWuahVn/gsnndUnEuOGHCXEybqspl6hFmdeJx3
+	 QcvQ1AEhEPni14n5zlElfGxdICvcwBbxlCItqlLkhE2apVXK2zaedSzxDeRVMZ3hLbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWAf3iOn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3ibvYZ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48D2606A31A
-	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 20:17:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99AE606A31A
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 20:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWAf3iOn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613081F000D9;
-	Mon, 21 Dec 2026 20:17:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3ibvYZ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C3BE1F000D9;
+	Mon, 21 Dec 2026 20:20:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797884267;
-	bh=knYTb+AQUyOaaozXm3rG5c2T/7j/nYasC4F4xJqUvWM=;
+	s=k20260515; t=1797884400;
+	bh=Ad3Jb1qqltGlLcW0c2+yqdeVxTl10Idjk9vr/X1/z+w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bWAf3iOn5oYEcw33q69JFQEPoNpI01/W53l7gGGwQAhR/QvDOwp4UhVbX+OdtEqP/
-	 4Dr3/20Lv3EFu1zIx+g1PjXewH7yXHCIUuyG0TR3pScI5NX29aRpthi0CRsHllPy1X
-	 QzMt+b65awRcnBbugwaE9+bVHr2NKbfOr7HqijvI7bD7L0TF6RCp/9N3ttoKhcVlrW
-	 mItZruyqlNDCOwlDfe4aCujkTA6aljOu4ethNqYWv+1NFbbBiMMzT/ZDWAEyDGNq2m
-	 r3dEJzmEhDxD98uIs2WSSTRBTw4iz07/PZ3q7zw1qQKmWFG2X6HyvxDE6AtTwMf+vu
-	 RtlwBSSBA73MA==
-Message-ID: <sashiko-outbox-283218@kernel.org>
+	b=F3ibvYZ8kFvTM0h4oMwnljq8a1xhHpruRuU2HxWjpu5FER/vl9Vu8ecRhC38o8wFU
+	 CFmJvC2tak79hX4m9GqaKYcIkYTAm6QAPp3k8dw4tn7JXxsxOtGq9OKOmTLKDBlrVQ
+	 MoSyNJswn3Hk8u30R7DBKfpHJjON7RuJvuCMc2NJwZqnDhw28SW+xLoVr1+BxCL/du
+	 GO1M370bJztxsgUTXdYb451IGZ25NW3FrLb7mr0oTbQczp3rBj4jkPvYJ1/N0j2Q3Q
+	 T8CzZBi+ccHwwlt2E9sq8FBz3F4ze/oQajKEpv/G+mbQ+N5FwnlT272sI1O6nSWiFx
+	 +6+Rc7gyfgXVw==
+Message-ID: <sashiko-outbox-283228@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI: meson: Raise N_FTS and advertise the matching
- L0s exit latency
+Subject: Re: [PATCH v4 1/3] PCI: dwc: Add dw_pcie_unmask_msi() to restore
+ chained MSI handlers
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Igor Velkov" <iav@iav.lv>
+To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
 Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
-References: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
+In-Reply-To: <20261222-pcie-controller-reset-v4-1-e95dc45e9ea2@oss.qualcomm.com>
+References: <20261222-pcie-controller-reset-v4-0-e95dc45e9ea2@oss.qualcomm.com>
+ <20261222-pcie-controller-reset-v4-1-e95dc45e9ea2@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -60,39 +61,94 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:17:47 +0000
+Date: Mon, 21 Dec 2026 20:20:00 +0000
 
-> From: Igor Velkov <iav@iav.lv>
->=20
-> The driver leaves N_FTS, the number of Fast Training Sequences the Root
-> Port needs to get out of L0s, at the hardware default of 44.  On
-> ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-> drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-> SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
-> until PERST#.
-> Since v6.18 the ASPM core turns both states on by default on devicetree
-> platforms if both ends of the link support them.
->=20
-> More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-> round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-> maximum, as pcie-dw-rockchip does.
->=20
-> 255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
-> exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
-> ASPM core leaves L0s towards the Root Port off for any endpoint that sets
-> a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
-> only.
->=20
-> Keep both values in match data, so that a controller that needs other
-> ones can have them.
->=20
-> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller=
- driver")
-> Cc: stable@vger.kernel.org # 6.18.x
-> Signed-off-by: Igor Velkov <iav@iav.lv>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] PCI: dwc: dw_pcie_unmask_msi() loops MAX_MSI_CTRLS instead of
+  num_ctrls
+- [Low] PCI: dwc: missing mask state tracking risks unbalanced
+  irq_chip_pm_get()/put()
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 75f0b418843e89f0f87e15780564590a6902daa0
+Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+
+PCI: dwc: Add dw_pcie_unmask_msi() to restore chained MSI handlers
+
+This commit adds dw_pcie_unmask_msi() as the counterpart to
+dw_pcie_mask_msi(), re-attaching dw_chained_msi_isr() to the parent MSI
+interrupt lines via irq_set_chained_handler_and_data().
+
+> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/=
+pci/controller/dwc/pcie-designware-host.c
+> index 4983cb4585207..da13fb3da02ed 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
+> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+> @@ -247,6 +247,25 @@ void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+>  }
+>  EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
+> =20
+> +/**
+> + * dw_pcie_unmask_msi - Restore the chained MSI parent interrupt handler=
+(s)
+> + * @pp: DWC PCIe RP private data
+> + *
+> + * Counterpart of dw_pcie_mask_msi(). Re-attach the chained MSI handler(=
+s)
+> + * to the parent IRQ line(s).
+> + */
+> +void dw_pcie_unmask_msi(struct dw_pcie_rp *pp)
+> +{
+> +	u32 ctrl;
+> +
+> +	for (ctrl =3D 0; ctrl < MAX_MSI_CTRLS; ctrl++) {
+> +		if (pp->msi_irq[ctrl] > 0)
+> +			irq_set_chained_handler_and_data(pp->msi_irq[ctrl],
+> +							 dw_chained_msi_isr, pp);
+> +	}
+> +}
+
+[Severity: Medium]
+Can this loop attach dw_chained_msi_isr() to unused split MSI parent IRQs?
+
+dw_pcie_parse_split_msi_irq() populates pp->msi_irq[] for every split
+msiX interrupt in DT even when a driver pre-sets a smaller
+pp->num_vectors, as qcom_pcie_ecam_host_init() does on qcom,pcie-sa8255p
+(32 vectors, so num_ctrls is 1, while msi0..msi7 are all populated).
+
+dw_pcie_msi_host_init(), dw_pcie_msi_init(), and dw_handle_msi_irq() all
+bound their loops by num_ctrls =3D pp->num_vectors / MAX_MSI_IRQS_PER_CTRL.
+Looping to MAX_MSI_CTRLS here unmasks parent lines whose status registers
+dw_handle_msi_irq() never clears, risking an unhandled interrupt storm.
+
+Bounding this loop by num_ctrls would also let dw_pcie_msi_host_init()
+call dw_pcie_unmask_msi() instead of duplicating the handler attachment
+loop, matching how dw_pcie_free_msi() reuses dw_pcie_mask_msi().
+
+> +EXPORT_SYMBOL_GPL(dw_pcie_unmask_msi);
+> +
+>  void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>  {
+>  	dw_pcie_mask_msi(pp);
+
+[Severity: Low]
+Does pairing dw_pcie_mask_msi() and dw_pcie_unmask_msi() without tracking
+the masked state risk unbalanced irq_chip_pm_get()/irq_chip_pm_put()
+calls?
+
+In __irq_do_set_handler(), chained handler install and uninstall
+unconditionally call irq_chip_pm_get() and irq_chip_pm_put() without
+checking whether desc->action is already set or cleared.
+
+If a caller masks MSI during a controller power cycle, hits a resume
+error, and skips dw_pcie_unmask_msi(), a later dw_pcie_free_msi() or
+shutdown call runs dw_pcie_mask_msi() again and underflows runtime PM
+usage_count on parent irqchips with domain->pm_dev set.
+
+Tracking the chained MSI state in struct dw_pcie_rp would make both
+helpers idempotent and keep the PM reference count balanced.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-pci-mes=
-on-n-fts-v2-1-55d95465c3c9@iav.lv?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-pcie-contr=
+oller-reset-v4-0-e95dc45e9ea2@oss.qualcomm.com?part=3D1
