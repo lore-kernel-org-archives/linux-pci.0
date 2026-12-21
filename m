@@ -1,56 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832670;
-	b=qGIeQ7vjcSaPCovKWVWzdbPirGUoXRccp2bH9PApRaKnebTo271HWFJgCrUq2RTORefa
-	 GpHzEsmVLizN+Krv93tEYi0Dz3BZJIYi5EMj1SV2X4Wh7RhDJR4tXcz/TR6ceYv1Qoi4B
-	 zg7FNDcPNKVkC8VpALApFwFb420ELGvx+9Cl+7OXJQi80QOvrcti7Q4TZ+uBFQnqGDv0x
-	 8nrNhNkzGM2QZxfBKLFkLDt1AAA/PHQXfQGfE49oMR7ZcIXaDyf1j0zSnfcwSY9GeR35o
-	 M576wxSgdjKCRWljSQD4A+glWlevALCdW9KMwCRLba6riiGNMKoS0g0+80Oah+8Z17Q==
+	t=1797833243;
+	b=FjaIU9a/Pl79/ESPcJ9FMzRJpohcGlTpI6LAvGPfTleqOXT4Fm5rqHsFhP/mFJPeFyG+
+	 yJMrNVD5QSfZmPvYXG2IK+3akCuxUsOto/Uri0qTPFt7nRvbS56CAt6Em2gz6PmIzNSSq
+	 Oe8M9Xdw+r1/qUpkEe4+otlWCuj+HFObCJ4W8sexIbimLutuKHmeCZV08i9dn8oahglRu
+	 iSssCLU54OYQZARJbBP/93fBRpGk7YH+q2LDo3jYs6E8EcL8kh+tmlmitoprdAywHjDtM
+	 KJqqLeIObdla4U9FV1mw6wqOXVGcE9bqVSILCTB+MNL3FqyM+Bfl0mz5ry7OW19RYqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832670;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DXdLYciqth8LXKl3eYxeKa8RWl+2eZhudFQcA3EDxm8=;
-	b=YKtFW0E1xy24gpnl5f/3aPAVBYMiAn15Jc7s1nAGct2BYCCB/NdVJspGvU2I1S6yjuo+
-	 eLSc3BcNFl836TVL9/UwmegigwUuTD0UL5VBb7jhlg8Opb6EXUqaA4HN9Swj8tDK5/jmw
-	 zet0aamQjs8UceFAT9jiINGPwWsUKlXmq33cJy2GxS5rq47g3tsFdZfpLiTGka3ySZcna
-	 GjBeifebBc9JD34woBIpe8vbDlbhcEHJjOWOESONxNgiLXiDjZOfwGtYhk0Lp3COnQIzl
-	 AdyQt/N1jA17/Xuwo0+6a0Pm+BVO3+g+FkXbm+ECY4QYTJB1z6P216VaPZwGlWB6RuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797833243;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=fdSJcf0hsFNF0yw9jcAtOCpA8yNGbzPlqDgiurC+k0c=;
+	b=UWhU6m50jegMO9pOImi+PzdWFqLWxTidd6bjuFK9ARlHFM9l8/5GpDuviwQsuGmZ4gKo
+	 NwAIaVPH5/RJQpFsSe4rKw5CJOV+rN7QbIASpSqiZ7mUZGSj8qIsTa03sGjTqN+Jdmi/E
+	 qLAKMdua7qz7rvl1MBOq/fAQtscnv/gujcVOYRH63LQEO2vwsXlp8lKTsFUB7FDQzuDm4
+	 8a5Ot1cb3lxcTdbYI86p6wy6IBGjHMqMbKPaK06H8gg6xeZtJwXyIexVPkxDsh1z7jTas
+	 B9FJ/i3i+yMFxAk3Qxz0A8rzjmTV8slsiSWrc1STXvdgG2lb3ltYmsr6eNGTXnKZfpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTJKRgid;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJL7hy3e;
+	arc=none smtp.remote-ip=74.125.231.135
+Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com [74.125.231.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6291D606A31A
-	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 05:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F018606A333
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 06:07:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F018606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTJKRgid
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFF971F000D9;
-	Mon, 21 Dec 2026 05:57:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797832670;
-	bh=DXdLYciqth8LXKl3eYxeKa8RWl+2eZhudFQcA3EDxm8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fTJKRgidkTHyvnUuxYWoLGt81KN1+CzKRUC8j/AGVTV49KsTILhQK1bW8jG2wvDs3
-	 SzCTBN0VHiWYXoxMxBkSoc/uQ4c1FBGFX5pff0YXAthI9wCzDeZpm4CAU7QPUVuhDH
-	 kbrWy4DZeUB9gyYd4qpLMWwM+FFV3meeioPczVdx+2XNH4az8qQrwNyPpXL2Y8X8Xb
-	 kPOx30xmMjIToDhlTsgauqpggm8uIECbWJKxSVrWI0oRNytt+h0dmlz4zpS4xs2ovf
-	 wDmUVKQkGB1roljb5tqp4zavbp1guwJ2N0K/M4pu0qUZH32CgKTvpRp//S+raacXYJ
-	 ldhLCiMmbiRsA==
-Message-ID: <sashiko-outbox-280994@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] PCI: Clear stale PME Status on AMD Phoenix Root
- Ports on resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ryan Brue" <ryanbrue.dev@gmail.com>
-Cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
-References: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJL7hy3e
+Received: by mail-oo2-f7.google.com with SMTP id 006d021491bc7-71df0a40c97so541639eaf.1
+        for <linux-pci@vger.kernel.org>; Sun, 20 Dec 2026 22:07:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797833242; x=1798438042; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fdSJcf0hsFNF0yw9jcAtOCpA8yNGbzPlqDgiurC+k0c=;
+        b=kJL7hy3eiquiUY2W+q4ZKutCdQLSMXbf6Gs8lYWKZkzjJOkMQbQ5/XuaiIw3bj3i0K
+         Y+gOechQ3g0igAe0kC9Z6mBBUYMZZAFL4qgqCDGy4a9PmG0ybe0Mm1112wCr4PNCtU0S
+         5OcZ/Bx5lgPQ+/n2f/ONMdB8x6SKeLwak/BqXsAtUGfC8lO2lh6G7JdxWP590xOXAJzw
+         pnekB2dr2K6kJqLLXTCMXdCxs1AKH3COXdPQ/sWQUVtV556Kv62twg+7wojh7vHz4xVp
+         MytwgZ0UZD93RoGWw4+93FSB975kFBQhvo9/STUDY4bcg3Vzr916TBOWdjshJQx0x2Wt
+         6XsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797833242; x=1798438042;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fdSJcf0hsFNF0yw9jcAtOCpA8yNGbzPlqDgiurC+k0c=;
+        b=B8UqrkwDjGZeitzli9uotqBiULNYssX7D+duGHtbAhZRIp92QgnVmPIHCzyQDYbVaz
+         Pp4yczDaFUjHZrdL72/Qp03PunimTGyPp7SXhHM+mik3jb6Oui7EaKYLYI2DKkJ4d7ql
+         20IuFJZKe/FPs08Izy+7PQa53SQQnONtwvgHkNUNU4mUu0ZR4N79ynT9VQ3L8o5BCRrt
+         Lrh0U9xaBw1gE2xmyP9Vpn4ZHnMfeNTFIhGcrr3VYQMLj3M/KKpWDl5mjzojzOGyzCn0
+         0LLfZQ5E5k37MTo/+ZItFXMYTa52uXTYcLyGURAEVe1yCqmt21ylq0HZ3RjRHLk8YsVf
+         G/rA==
+X-Gm-Message-State: AB4q+uF6GLKdBoxbWWpWOC/RG4x0slgyMR8xsnymxByrmi47wyCd39xS
+	aiueZEshpgLvz/AHg4gE44wLD06N/O2Y5Jw+x7lwx4Ed5B4225L/Kcqp
+X-Gm-Gg: AZFdTZeQAZ/4s/iL9KnpHmf2iaZNao8wgiP+PLZb/HQ2o2UGxbNAIavjxGLJBAssglR
+	QaftHQpvXpQlDYwBP7nWQKqK+6YWL8Uv5KrmBaYXW62moBIxs42dMkV4saYl0WwP+B9PftfArYZ
+	5mq1SIHiqPZzxCS60fh17LEzYRepvr2E/UsusQJxWFind5VwyWZLz0u90chMqMKzoNOjnmOk2p4
+	HfnpRskIoi303EoIN15vUskARyN/zU+IKMgT4cMbFNiLTdD55hFQzPBVcktFWINYCcqzIyE9t3a
+	8oogAo6kFoAaI0yIJ0NrXR1H3Ey10AlZxJWalPdUUuxsagRU+Skv0lg0HwPHNHwNHbPj4KyTX9j
+	oPxWlPd5DxDLoP97ZWmAltNHT6isqosKRaH4gikCfHU0PKaUvFYwT4dqdrviuRrHP6Svf2LgIe0
+	LWa4oeCfWgnS5BTje8b7PuLYnh+V2BmqEzgNxgBIgk1UEp3FhIkb59/mAWTtCrQG31LmX8wjGI6
+	V2dm29g0b6yZaqJO1QBA+X3y6liyKMhuZ+Pe6zILK7Z6MtjP9VirJ0BT82iQVBT1cKhmnDFVwBr
+	JdncV9hv7ItN/XKAs3dWYlnWsuae00LrpPEFpBCZ+iH/LC4b/cB61h26pQ==
+X-Received: by 2002:a05:6820:c746:b0:71b:87e7:4f61 with SMTP id 006d021491bc7-72ec7f9d0f4mr3655639eaf.44.1797833242468;
+        Sun, 20 Dec 2026 22:07:22 -0800 (PST)
+Received: from [192.168.0.118] ([50.26.120.197])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm2301395eaf.8.2026.12.20.22.07.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 22:07:22 -0800 (PST)
+Message-ID: <58dc189a-b26c-4963-b6e8-3870c093f5f4@gmail.com>
+Date: Mon, 21 Dec 2026 00:07:20 -0600
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,124 +90,51 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:57:49 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] PCI: Clear stale PME Status on AMD Phoenix Root Ports
+ on resume
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org
+References: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
+ <sashiko-outbox-280994@kernel.org>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <sashiko-outbox-280994@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] PCI: pci_fixup_stale_root_pme() drops downstream non-PCIe
-  device PMEs
-- [Medium] PCI: pci_fixup_stale_root_pme() races with pcie_pme on
-  PCI_EXP_RTSTA
-- [Medium] PCI: pci_fixup_stale_root_pme() abandons promoted or
-  post-limit PMEs
---
+These are the trade-offs from the cover letter.
 
-commit a4891ec47ae2c072d85863666a438204293a0b7b
-Author: Ryan Brue <ryanbrue.dev@gmail.com>
+ > [Severity: Medium]
+ > As reported by Priyank Rathod on v2 [1], does returning here on a 
+non-port
+ > Requester ID or breaking out after STALE_ROOT_PME_TRIES leave
+ > PCI_EXP_RTSTA_PME stuck asserted?
 
-PCI: Clear stale PME Status on AMD Phoenix Root Ports on resume
+Without this patch, a PME behind the stale one isn't serviced either, so 
+this isn't a regression. In testing the promoted PME always had the 
+port's Requester ID, and the retry limit was never hit. Handing other 
+PMEs to the PME driver would need data->lock, i.e. a PME driver change.
 
-This commit adds a PCI resume quirk for AMD Phoenix Root Ports
-(1022:14ed) to clear stale self-generated PME Status bits left set after
-powering up from D3cold.
+ > [Severity: Medium]
+ > Can clearing PCI_EXP_RTSTA_PME when the Requester ID matches the Root 
+Port
+ > silently drop wakeups from downstream conventional PCI devices?
 
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+00:01.1 only has a PCIe link to the GPU, so there are no conventional 
+PCI devices directly below it, and the quirk only applies to [1022:14ed].
 
-> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-> index 4a02fc80755da..909570597f744 100644
-> --- a/drivers/pci/quirks.c
-> +++ b/drivers/pci/quirks.c
-> @@ -6370,6 +6370,46 @@ static void pci_fixup_no_msi_no_pme(struct pci_dev=
- *dev)
+ > [Severity: Medium]
+ > As reported by Priyank Rathod on v2 [1], can pcie_clear_root_pme_status()
+ > here race with pcie_pme_work_fn() and wipe out a newly promoted 
+downstream
+ > PME?
 
-[ ... ]
+This needs a real PME to arrive during the port's resume while a stale 
+one is queued; at worst it's delayed until the device resends it.
 
-> +static void pci_fixup_stale_root_pme(struct pci_dev *dev)
-> +{
-> +	u32 rtsta;
-> +	int i;
-> +
-> +	if (pci_pcie_type(dev) !=3D PCI_EXP_TYPE_ROOT_PORT)
-> +		return;
-> +
-> +	for (i =3D 0; ; i++) {
-> +		pcie_capability_read_dword(dev, PCI_EXP_RTSTA, &rtsta);
-> +		if (PCI_POSSIBLE_ERROR(rtsta) ||
-> +		    !(rtsta & (PCI_EXP_RTSTA_PME | PCI_EXP_RTSTA_PENDING)))
-> +			return;
-> +
-> +		if ((rtsta & PCI_EXP_RTSTA_PME) &&
-> +		    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) !=3D pci_dev_id(dev))
-> +			return;
-> +
-> +		if (i =3D=3D STALE_ROOT_PME_TRIES)
-> +			break;
+Let me know if I'm wrong about any of this. Feels like I can't ever 
+fully satisfy Sashiko ;D
 
-[Severity: Medium]
-As reported by Priyank Rathod on v2 [1], does returning here on a non-port
-Requester ID or breaking out after STALE_ROOT_PME_TRIES leave
-PCI_EXP_RTSTA_PME stuck asserted?
-
-When clearing a stale self-PME promotes a queued downstream PME from
-PCI_EXP_RTSTA_PENDING, hardware sets PCI_EXP_RTSTA_PME again without
-raising an interrupt.  The same happens if a non-port PME latched before
-pci_restore_state() restored MSI/MSI-X, or if the loop hits its retry
-limit.
-
-Because pcie_pme_driver has no runtime_resume callback and
-pcie_pme_resume() never inspects PCI_EXP_RTSTA or schedules data->work,
-nothing services that PME.  The downstream wakeup is dropped, further
-edge-triggered MSI PME interrupts on the port are blocked, and the stuck
-bit immediately wakes the port on the next runtime suspend.
-
-> +
-> +		if (rtsta & PCI_EXP_RTSTA_PME)
-> +			pcie_clear_root_pme_status(dev);
-
-[Severity: Medium]
-Can clearing PCI_EXP_RTSTA_PME when the Requester ID matches the Root Port
-silently drop wakeups from downstream conventional PCI devices?
-
-Under PCIe Base Specification Section 6.1.9, a Root Port can report a PME
-for a downstream non-PCIe device using its own Requester ID, which is why
-pcie_pme_handle_request() walks port->subordinate via
-pcie_pme_walk_bus() when pci_check_pme_status(port) is false.
-
-Because this quirk uses DECLARE_PCI_FIXUP_RESUME, it runs on D3hot runtime
-resumes too, where pci_pm_bridge_power_up_actions() does not resume
-subordinate devices.  Clearing PCI_EXP_RTSTA_PME without checking
-dev->subordinate drops the downstream device's wakeup before pcie_pme runs.
-
-[Severity: Medium]
-As reported by Priyank Rathod on v2 [1], can pcie_clear_root_pme_status()
-here race with pcie_pme_work_fn() and wipe out a newly promoted downstream
-PME?
-
-In drivers/pci/pcie/pme.c, PCI_EXP_RTSTA accesses are serialized by
-data->lock.  On runtime resume, pci_pm_default_resume_early() restores
-PCI_EXP_RTCTL and MSI/MSI-X before this quirk runs while pcie_pme IRQs
-remain active, so pcie_pme_work_fn() can run concurrently:
-
-CPU0                                 CPU1
-pci_fixup_stale_root_pme()
-  read PCI_EXP_RTSTA (self, PENDING)
-                                     pcie_pme_work_fn()
-                                       spin_lock_irq(&data->lock)
-                                       read PCI_EXP_RTSTA (self)
-                                       pcie_clear_root_pme_status()
-                                         /* hw promotes dev_X PME */
-                                       spin_unlock_irq(&data->lock)
-  pcie_clear_root_pme_status()       <-- clears dev_X PME
-                                       pcie_pme_handle_request(port)
-                                       spin_lock_irq(&data->lock)
-                                       read PCI_EXP_RTSTA (PME=3D0)
-
-CPU0 clears dev_X's promoted PME using its stale rtsta snapshot, and CPU1
-exits its loop without servicing dev_X, delaying or dropping its wakeup.
-
-[1] https://lore.kernel.org/r/20261218170036.1261217-1-rathodpriyank@google=
-.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-clear-root=
--pme-d3cold-v3-1-33c1e56f44af@gmail.com?part=3D1
+Best Regards,
+Ryan Brue
