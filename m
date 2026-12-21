@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797888511;
-	b=pO1kbp9+I9HyIj34eX9HVfTxCMpwu67bJYi+Zpmz6Glx0N8waeHJZ+DJqfZGQFhWcgrt
-	 4m6IjNtzJYsOkC7qgywp5BC/QpTaR6rBP9lBMeZXX4KqND/vJYaBIuY5aHQgKtVGYm5Dz
-	 1zKKG0ayCqGrQYxLmBMMotQgI9FBfwy8D52XeMZfUmNs3iwjUtn6wXicMER8K01RwoDFy
-	 jVP3GEL9rFxetbkE/M8NN1L2B/JOTb9vmAFJwHdprgZefxXUtxpBUGYtS1zJSxTH4wAfV
-	 k9RRhgCU2sPsT2BgwQnV/gO8zTujZwt7fS39k68HJnkhr4yV2vCYZsqK3hk+O0olc0Q==
+	t=1797891340;
+	b=QNnu39Kp2CgzJqNS062aDykkGLlD2ubCTF5tGiB2FbhPrTCXVr83iFHHSgZ+dNUN/5uf
+	 Nm4KNmLFGUHBmT3ua5bFzg5/Qwyie1zq+iMYmm9KxM5g2Zd2HwZfonyKbDIaJdv2HfFL6
+	 R3Zq5l/bugVHveoqW4e1BPPEwA/9XvFfhu07rfNaxC8s04dULFO+ZmedQ5XzgTGHllA5G
+	 Zu/uDh6LXQwoSer9MVKz0+K0T6sc8dHfE8O0xxplsL+gFlrj7dhBnniauHC6seCcfaULv
+	 h7GeDlAUsHlfLTaCZR2NOwyl2SIWW0N+Y/uhZvDqWHneP5MfPBqGqfK+JeUlVp0w25g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797888511;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Rv+jAwc87thr2p1KJQcOd5a7PYiuCyvt0Rkuoe3gkdg=;
-	b=jBH2VQZmbEpnIcc9x/f7eNDjT4kxSEVMIMxdOQv/O51q12uGCnNysru5bSILAnnQG8kM
-	 GsUlqOlCyL9iNi/pksLcqzeMRqS7CblV+U/ba6/TYQp5k7P/Ig1LBqNaFKBnAWxyq4lUO
-	 zVpSVzsAxks3cA3wLllU71JN+acY0ybue9X2HKVTe7m/h6rDgV4cX+xzNrjhcPOl6+hjK
-	 0LCVyIwXu7SiYEc8pLKlFa9AYTfz52REPfZjRobW+cuMN7Mj5/G79+wa4o+erJ1F6so1W
-	 48rsviSF85b1X9Gr/2kjMtvGmedyi5rJUms3PibQ8rVTh3onKAehD1PwSEudJBvqf2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891340;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
+	b=psPf1RvCo02bYKHcgmhgetHjLyTJt9fJorxsfpDUEU+i7rbkb+ND/coCOwoTDbfJkXeg
+	 cQDtgOGCxXYRgrmhsoi9LgTQX/pt2pp/QYyckOjCJ3ckl6zfb52w6SqPZdnuffhj5/Cok
+	 upEWpHwmMTValYFYNGQ7nidTntwSEcw5Qwg1he35tm55QTqcyoqecVI3nVCi7gN+uzsGN
+	 IAU57qDdc5febxa5YFWVN0Mtg2Y5XPM4kw0zcfY7fTcj1xHmOqu+gIjCiUCiZxWkfgq1A
+	 v1TfDEblBcdwWzBVvrJ0QFi+xsfVWvku/kIFspw8CX0gMNZuESmsoiEcYJEhAs9K+Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkf8Se6W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qm8N1Ruq;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B23606A31A;
-	Mon, 21 Dec 2026 21:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8D0606A330
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 22:15:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C8D0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkf8Se6W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448CD1F000D9;
-	Mon, 21 Dec 2026 21:28:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797888510;
-	bh=Rv+jAwc87thr2p1KJQcOd5a7PYiuCyvt0Rkuoe3gkdg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=kkf8Se6WYKhlcE1bWAHcS6hi4elJki3v4DoqntBbCtj/8LayPsBbJlp7j3il7mTLF
-	 BXvH43mlPvRBI2ElwJT5BPLaJmvP7qPv0g3/ohVSqf5X5yBhtiGzq9sA5OPwFxMRf/
-	 956X+npo9n1TazFO2u8sjRmxlZxeDL8c/D9h4e7cKoaha+iamI/1mrywCzAfbT+uEp
-	 oMsajiKghzkHtzhB1C8hRjWSs4rSLD+s67r1B5lVbTYD1hPgArKnZ0T/xac550Uqyc
-	 sInQchpxeD/PBLybBga4LOfUyj/1V9Quesx4QZfvHJVHI9OVpG+MoIkLBU3tnjVReB
-	 i16cbrStKWMoA==
-Date: Mon, 21 Dec 2026 15:28:29 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Nirmal Patel <nirmal.patel@linux.intel.com>,
-	Jonathan Derrick <jonathan.derrick@linux.dev>,
-	konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v10 3/4] PCI: dwc: Add dw_pcie_mask_msi() to mask chained
- MSI without freeing domain
-Message-ID: <20261221212829.GA3235269@bhelgaas>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qm8N1Ruq
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-7324cbf4783so161026eaf.2
+        for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 14:15:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797891338; x=1798496138; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
+        b=qm8N1Ruq38zFa/7F+ku2n6nESnUAMYRJaHFzbCbcjKTRRRD2LYfATW6ZXlPDdOMdWa
+         M9X9cQNnUk8jNUm5/34s5sXeDZwX3ndVABTRtKdxC+K6FhlrVWoQHBBb9SELpAkwSjmM
+         iFKGWfdbKWXg30F0Uog/7eIQqdhXAeczGN7xKjsmfWDE8yIYq9SnvhUvaqlVwdMG2f5W
+         fow8yfoqmOnBR0p3R95vFXNhd2P/21rAbs8RHbNuE/UmGbC96pf2lZ14hH0fXW1efkX1
+         Te9NplfGr9vYxhTdJhyZMMo3yIFvpmqTQwc1nSQBl547694eCi0Ywvz58nOK73O8E2p/
+         gPBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797891338; x=1798496138;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
+        b=1EARAN+/AboKMjHvNofZMI6kSw0gdtHmtHCdzqPLkV5K/okKo+29jTTs6dvdl+DJ6/
+         UGinKQdOavH0cp+4rpYN518yvSFmy5dWX2SQebo5SJ/6urs65tYV19j2lQ4y3B5CBdri
+         F41rQNO3Xfmy5hb8VyGMKxfEvKkCiPpjI2mFUn9mNj0JPoysDZnx3zdOXHNKPkEVrB3L
+         HLIMBKPFdEmeRYbXB9UvEhz1akmIJ6b782Vu2JXklramsIM2uBbqk/4p05cyOllUsarh
+         TCmgk0SHj6bQTCwdpX7wmU3fhGMcIO6ErgIlF105R3g5qlGwXm9EAjocrnj7UDQazHLo
+         ezwg==
+X-Forwarded-Encrypted: i=1; AL+hErG31M9O5fu89pNwHRckPCDox5TT7yVlIYDsprqVd9w5NbvmZokxkv8seE1MnceCm3eCRc4GzubtAkQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZUflMQscj5nFLzppbMhUEYFYzqeJuRrQ05FtENNrQVaIbifB6
+	uOEKot7xjM1UrjHzXV1CFJZD0TyJFBe/QZoHJRBjkY3rP7+Uvl5dOBDS
+X-Gm-Gg: AZFdTZdx3OTTvC37ecMTVoNFT8EZx2ueEsrTb0TiR4bjBQMgDS/GRdwbe1KX/EommMh
+	2X4t64hLdhr5XpSCWRw467pZswP/x1nNNFQHrPPROrcMvjBAWccPWpCzQp997jXePulSFKTzHc4
+	9OkGtWzPfSaGx2rAmNCSgc+SDn3BVYpw2x3UWVleSv4PlUak1FKgSBYwVurygwezXZSEz/d4xCP
+	55tL0bawzuHW9OEVe/LD9HV3FEc2eLwsuT6tM0CcfE2oPu5IEuj8pq++BWIU3VTluN4KPrBkJWz
+	VuZ5Ji/ej6me1OcPSp9PEdJUUnDZoUR2a4RhUzjdFzTq43PUH5VoY+K3d+7zgKxUPQ2gsuKovGG
+	9m0v7dU35UkdV8VVPDWbrNT9qdr0yMqvck2nBbNHl+SXOiky/9XVFv97HEzsHkDPO+t1lxKKiff
+	gqxySKulCNMM3bo4AjctKe9pFZOFxn6ms+wsHQQ6dkOkEO/M0bQSQV2QCguhcN6ZY4Y0+XvRm0x
+	f6RfJi1ptCxTHPqV8QNPt/ngYh79SQiG+c9IMAnXTervUX91PzKnkwztJp7eQODh/eibhaefXLz
+	HIoKoj1okyjrpjfNxTkOpEvu2afDqR831FivlpiiNtFvuoHDSvbHeHlLJ7Gz1aW799styad6vW+
+	Y0Ze1YByvxrQ+h4xh8hsF9RdMbnDqR+sWbfStzt9Da7qJPdA3yQGjylGwG5g=
+X-Received: by 2002:a05:6820:c8d:b0:725:ffb1:facf with SMTP id 006d021491bc7-73ac93ba91dmr64830eaf.90.1797891338294;
+        Mon, 21 Dec 2026 14:15:38 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a4bff4esm6161629eaf.10.2026.12.21.14.15.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 14:15:37 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] PCI: Keep the size found in a bridge memory window as optional size
+Date: Mon, 21 Dec 2026 14:15:34 -0800
+Message-Id: <20261221221534.54405-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,109 +98,88 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-shutdown-v10-3-fed60d9687f2@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-[+cc Nirmal, Jonathan]
+Until commit f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window
+sizing"), pbus_size_mem() did not size an unassigned bridge window
+smaller than the size its resource had. Now a bridge with nothing behind
+it loses its memory windows when they are sized again, for example after
+the bridge was removed and rescanned: they are disabled as unused.
 
-On Thu, Nov 26, 2026 at 10:47:01AM +0530, Krishna Chaitanya Chundru wrote:
-> dw_pcie_free_msi() detaches the chained MSI handler(s) and then removes
-> the MSI IRQ domain via irq_domain_remove(). That is correct for the
-> dw_pcie_host_deinit() teardown path, where PCI devices have already been
-> removed and no MSI mappings remain.
-> 
-> It is not safe to call from the shutdown()/reboot path. device_shutdown()
-> does not remove PCI devices or tear down their per-device child MSI
-> domains, so endpoint drivers that do not free their MSI vectors in a
-> shutdown callback leave live MSI descriptors parented to the domain.
-> Removing the domain there orphans those descriptors and leaves dangling
-> references to freed memory: during a subsequent kexec CPU teardown, IRQ
-> migration walks irq_data->parent_data and can dereference the freed
-> msi_irq_domain.
+Such a bridge can have hotplug slots. For a conventional PCI bridge that
+was found at boot or by a rescan and whose slots are handled by acpiphp,
+is_hotplug_bridge is not set and no reserve is added, so the windows that
+firmware had set up were the only room for a card added later. That card
+now gets no memory:
 
-This sounds like a fairly generic issue, not anything qcom- or even
-DWC-specific.  There are several other drivers that implement
-.shutdown(); did you audit them for similar issues?
+  pci 0000:04:01.0: BAR 0 [mem size 0x00020000]: can't assign; no space
+  pci 0000:04:01.0: BAR 0 [mem size 0x00020000]: failed to assign
+  e1000 0000:04:01.0: probe with driver e1000 failed with error -5
 
-vmd_shutdown() does call irq_domain_remove().
+Request the size found in the window as its optional size, which is
+given up when it does not fit. Do this only for a window that still holds
+the range read from the bridge. A window that was released, as in the BAR
+resize that the commit fixed, or that could not be claimed or assigned
+starts at 0 or has IORESOURCE_UNSET, and a window that was sized as
+unused before has IORESOURCE_DISABLED. A bridge that gets a hotplug
+reserve asks for that reserve only, as before.
 
-> Add dw_pcie_mask_msi(), which clears the chained handler on the MSI
-> parent interrupt line(s) via irq_set_chained_handler_and_data(). That
-> masks the line(s) at the irqchip under desc->lock while leaving the IRQ
-> domain and the downstream MSI mappings intact. disable_irq() is not used
-> here: the parent lines are chained handlers, so the standard flow-handler
-> disabled-check never runs, and on irqchips without .irq_disable (e.g.
-> GIC) a lazy disable would leave the line unmasked and a late MSI could
-> still reach dw_handle_msi_irq() and touch unclocked DBI registers.
-> 
-> dw_pcie_free_msi() now reuses the helper, so it is exactly the shutdown
-> masking plus irq_domain_remove().
-> 
-> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-> ---
->  drivers/pci/controller/dwc/pcie-designware-host.c | 17 ++++++++++++++++-
->  drivers/pci/controller/dwc/pcie-designware.h      |  4 ++++
->  2 files changed, 20 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-> index 0837bb9e67e0..c81424e2f95c 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
-> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-> @@ -227,7 +227,16 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp)
->  }
->  EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
->  
-> -void dw_pcie_free_msi(struct dw_pcie_rp *pp)
-> +/**
-> + * dw_pcie_mask_msi - Detach and mask the chained MSI parent interrupt(s)
-> + * @pp: DWC PCIe RP private data
-> + *
-> + * Detach the chained MSI handler(s), which masks the parent IRQ line(s),
-> + * while leaving the MSI domain and downstream mappings intact (unlike
-> + * dw_pcie_free_msi()). Safe for the shutdown() path, where PCI devices
-> + * and their MSI descriptors are not removed.
-> + */
-> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
->  {
->  	u32 ctrl;
->  
-> @@ -235,6 +244,12 @@ void dw_pcie_free_msi(struct dw_pcie_rp *pp)
->  		if (pp->msi_irq[ctrl] > 0)
->  			irq_set_chained_handler_and_data(pp->msi_irq[ctrl], NULL, NULL);
->  	}
-> +}
-> +EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
-> +
-> +void dw_pcie_free_msi(struct dw_pcie_rp *pp)
-> +{
-> +	dw_pcie_mask_msi(pp);
->  
->  	irq_domain_remove(pp->msi_irq_domain);
->  }
-> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-> index f774fc6d2a24..677e5423c5e4 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware.h
-> +++ b/drivers/pci/controller/dwc/pcie-designware.h
-> @@ -908,6 +908,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp);
->  void dw_pcie_msi_init(struct dw_pcie_rp *pp);
->  int dw_pcie_msi_host_init(struct dw_pcie_rp *pp);
->  void dw_pcie_free_msi(struct dw_pcie_rp *pp);
-> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp);
->  int dw_pcie_setup_rc(struct dw_pcie_rp *pp);
->  int dw_pcie_host_init(struct dw_pcie_rp *pp);
->  void dw_pcie_host_deinit(struct dw_pcie_rp *pp);
-> @@ -938,6 +939,9 @@ static inline int dw_pcie_msi_host_init(struct dw_pcie_rp *pp)
->  static inline void dw_pcie_free_msi(struct dw_pcie_rp *pp)
->  { }
->  
-> +static inline void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
-> +{ }
-> +
->  static inline int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
->  {
->  	return 0;
-> 
-> -- 
-> 2.34.1
-> 
+Fixes: f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window sizing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+---
+Tested in QEMU (x86-64, i440fx and q35, SeaBIOS) on pci/next: eight
+topologies, six "pci=" settings, 22 steps each (rescan, remove and
+rescan of devices and of bridges, SR-IOV, hot-add through acpiphp and
+pciehp, resource_alignment); every device, resource and driver
+compared with the unpatched kernel after each step. Without the patch
+the card added below the rescanned bridge fails as above; with it the
+card works, as on 6.1 and on the parent of f909e3ee3ed1. With
+pci=hpmemsize=0,hpiosize=0 the unpatched kernel fails the same way for
+PCIe root ports whose slots acpiphp handles (QEMU q35), and the patch
+fixes that too.
+
+One step is worse with the patch: a 512 MiB BAR found by a later
+rescan below that bridge is not assigned, because the kept window is
+not sized again. The parent of f909e3ee3ed1 and 6.1 do the same, and
+so does the unpatched kernel when the bridge was never removed.
+
+The old size is part of the window's one optional request: when it
+does not fit, the optional sizes of the devices below (ROM, VF BARs)
+are not added either, as with a hotplug reserve. Before the commit the
+old size was required.
+
+Not changed: a bridge with a hotplug reserve gets only that reserve
+after a rescan, also where firmware had given it more (QEMU
+pcie-root-port pref64-reserve=).
+
+Not tested: a BAR resize (no such device in QEMU 7.2) and other
+architectures. By reading: where pci_read_bridge_bases() is not called
+(arm64, riscv), the window resource starts at 0 and the patch does
+nothing.
+
+Found with the help of an AI coding assistant.
+
+ drivers/pci/setup-bus.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index e9b6fe8ee52d..9ce277dc8ab7 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -1304,6 +1304,10 @@ static void pbus_size_mem(struct pci_bus *bus, struct resource *b_res,
+ 	if (resource_assigned(b_res))
+ 		return;
+ 
++	if (realloc_head && !add_size && b_res->start &&
++	    !(b_res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED)))
++		add_size = resource_size(b_res);
++
+ 	max_order = 0;
+ 	size = 0;
+ 
+
+base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+-- 
+2.39.3 (Apple Git-146)
+
