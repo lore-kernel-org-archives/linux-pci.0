@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874227;
-	b=cfBEoW5HoCLR+uvzRKivsSEsirvPrvnS9qSfpPPwpD5GTfKcNK17f909z30o/I3cinpk
-	 EEas3F651oAaSLErPzzXqb2VxGjmVhnFIM/2OPnLJQ0jFAHVO/7YKMiw2jdn5+zbI6LqW
-	 MEPKXOce1r4ENE488OEFPn3OBIBlohxvInZjhtKJm9gpFwZzJwYZtPnsZ9ntPm7DEjNZ1
-	 OyZ/xV9WCS/WEpr5ZtUHLjO1+plKcOF7TiqSxeSFTPk0Di8ewJqMRp5p2hOVyBpt87kCg
-	 kHHu5p1ASXcmfoslVVx//K4153XDFzKq2x0C4z4bpeqjURq3SgkHjp1iTg2huZrFEGA==
+	t=1797874397;
+	b=tXqteYtXS8LfcCzIgM+guSR2tfu4l96S8H8C0yfOuDG08pV+Dx/vFW8VC5VCVP6cxx6e
+	 jeGvp4qmWkbrk7OOXhgTR7wF4ADfAUTr8OZOTxvC0Mm6Ui+fL+4U2lCvrrqS0n34qKeQK
+	 IeV2KUXuGVBWIf9UwUp2h+PIUnuXra7bE/3mfpaK42PTCfRTZBKul044t1G0kGNTBMFBq
+	 002AZLnHi7YFHb4qbSKkP4kzhDg7R/0JFYbQ3mncm/ZobTqDdS+E48K3dJfKmdsKUf4zc
+	 Q/uuQGOO9Nzcv1/4JZzLH7wLjxHHbUmpFZyKcgOishK9hpxTKg0LH8vOdjzGMnOECfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0IXsqFgwZ3SvY0pURVpT4/JeGnwGsWBLxR1dc0wasAc=;
-	b=eoiQrn9WVQVNM3d9mPuJv4XyY6X9wPvouUATGjE3WoBUpn16pXpj3S+U+GMfmR1fkWZk
-	 aXonUm8IxI5h/TiQpBuL3w6KAtVm41ErmGQjqHmSe76UviGr7JrhBXgnC+puFPsy+aZLz
-	 v7JBAZASkOYBWQP8rXOs7QtXCXmfrONNGv6JeMq9NmLkaSqNZuZItaHwzThGuIW6XNshQ
-	 E3DaKPrs4ES0ofVEsUGwWxQB70Qa4Zm5rHUXuDWjYHrb/vWBJmRue82ZIJv/XyLlfGCIb
-	 t4GQ8Gk5ctMQYHbss8ggb1P8fxqd6F0ksb2xu2kz0A1DMK/CqkJV8i6/L9S/AJhYBcw==
+	bh=BG7NzjjJTIjBu6+Tp7ssEuf7PHCAsx3PD1ExCLD6NMY=;
+	b=S3giZ8zYhTikDF2eBu894qKIEuia6VeJeLLsXvk0O1FrlfSFq2pGENIoSd91YetvZ1fM
+	 cMSj21hupRHFCuAwUN0QQRW910qjsgtltxgvBPkpsoYV5NJjyweiMAMTjtePpcQXZ/A9V
+	 nh+Snm6bASAnYZJXP2xlL7/ZOX8mNiklwEN3t7xScW8rqUcfDOsqjrMaAiXuZkDHOU4+c
+	 WlYVeustKov+sJXfpHar3xt/UbE00iI/NbnebAPnfdklHAlKX3yEPabnbr7gL9HUn3MS1
+	 cxn0qCU+7PQA5enFT9Yf0WldB8WpD7POT5QZJKrANapOs21AFhFdLLmHRAAdxnNuoYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHA0sqAj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7fTM+Fn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D775960F90EE;
-	Mon, 21 Dec 2026 17:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D68F607B8F7;
+	Mon, 21 Dec 2026 17:33:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHA0sqAj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10631F00AE7;
-	Mon, 21 Dec 2026 17:30:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7fTM+Fn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0661F000DD;
+	Mon, 21 Dec 2026 17:33:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874227;
-	bh=0IXsqFgwZ3SvY0pURVpT4/JeGnwGsWBLxR1dc0wasAc=;
+	s=k20260515; t=1797874397;
+	bh=BG7NzjjJTIjBu6+Tp7ssEuf7PHCAsx3PD1ExCLD6NMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JHA0sqAjpj+QLu82EkTdQGQGNH5kBYMPfIaNuq8+4V8AvdM/S6oAfkb8RhYOJItGI
-	 D3514MaXjYn3vtrQ41HiYgdzp5FbxRSz6aUHQGoE/x6cK5B9rei1+iXDiol6bZ7ZFI
-	 G3gl5Y7JAi1UdFqJmesL3gYj3tOO7MdRFP7TTMmMkF9De1oleXtZgoNYGRETH+9YDH
-	 kJM7Ls9SmFVHWDBoZZ6Ux7xOh5yXa4Q4hBzQCkQMC0xQkdJemtdYqeMtRqQ70BdpX9
-	 3L0z2Q1huO0Q9rosEjay/cTlwlxOsEEMNZziO1v7JVGBDM0KK7R8QlgKs83c0/L90w
-	 4Iudv+mlZfCyQ==
+	b=T7fTM+Fn3qcuu+hxdxyaA6/k5u7SuA3dfQIbUP5pYHXJSxKbTx8BjVremgFDrO6IG
+	 B92HSD3bkrVscqd53eGyHCGEYRlrDg6/x1alohLcVm274ESmcKR6zG+OtQoU61SRup
+	 HK93u7qo0GuBfOyRqaN5NjW1Fxihb6xfceq4PPjI2Q2iJv9lF8R8r1RQqn+5xY9X7/
+	 oWAUC2i1gG3ycG9Jt5DtI/07Sr/K2eO/rsvI/9zN2IXUQ9ByvO+OFGpeh0itqkRG8T
+	 IipPOCr5fjUOqAe9aEVH5GdmNnIDyJNuykka3R15AuP80M4dz5CqmlvzJ0dvYCs09J
+	 pLk7gpd99UP6w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>,
+Cc: Richard Zhu <hongxing.zhu@nxp.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Alex Williamson <alex@shazbot.org>,
+	Frank Li <Frank.Li@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
+	l.stach@pengutronix.de,
+	lpieralisi@kernel.org,
+	shawnguo@kernel.org,
 	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] PCI: Add device-specific reset for Qualcomm WCN6855/WCN7850 WLAN
-Date: Mon, 21 Dec 2026 11:57:45 -0500
-Message-ID: <20261221171316.1184659-550-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] PCI: imx6: Update MPLLB bandwidth to improve i.MX95 Gen3 PCIe stability
+Date: Mon, 21 Dec 2026 11:59:14 -0500
+Message-ID: <20261221171316.1184659-639-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,468 +75,395 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
+From: Richard Zhu <hongxing.zhu@nxp.com>
 
-[ Upstream commit 2973773a8c011d06addebfad5f18f1288fb0fb56 ]
+[ Upstream commit 5a642c81b31bbd426edceb071ba50839c225220a ]
 
-Qualcomm WCN6855 (17cb:1103) and WCN7850 (17cb:1107) WLAN devices lack
-working reset methods for VFIO passthrough scenarios. These devices have no
-FLR capability, advertise NoSoftRst+ (blocking PM reset), and have broken
-bus reset.
+Poor bandwidth margins are observed during i.MX95 Gen3 PCIe tests with the
+default MPLLB_BANDWIDTH value (120). The margins worsened across voltage
+and temperature (VT) variations and different test matrices, potentially
+causing link stability issues.
 
-Standard reset methods were already disabled for these devices by commit
-6a4f64c3a3ad ("PCI: Avoid SBR for Qualcomm WCN6855/WCN7850 WiFi,
-SDX62/SDX65 modems") because they were not working (quirk_no_bus_reset).
+Testing with MPLLB_BANDWIDTH value of 140 (0x8c) shows significant
+improvement in bandwidth margins across all VT conditions and test
+scenarios.
 
-Resets of this device always failed prior to this commit, so VFIO on
-the host could not enforce isolation between successive passthrough
-users.
+Implement PHY register write helper function and configure:
 
-If a guest driver deinitialized the device, it may have been functional
-if passed through to a subsequent guest, despite the lack of isolation.
-Otherwise the device may have been left in an undefined state (e.g., DMA
-and interrupts active) and unusable.
+  - MPLLB_BW_OVRD_IN = 140 (0x8c) for improved bandwidth margin
 
-Add a device-specific reset method using BAR-space hardware reset
-registers that exist in these devices.
+  - MPLLB_BW_OVRD_EN to enable the override
 
-WCN6855/WCN7850 WLAN devices use SoC global reset via BAR0 (sequence from
-ath11k/ath12k driver: ath11k_pci_soc_global_reset(), ath11k_pci_sw_reset(),
-ath11k_mhi_set_mhictrl_reset()):
+This ensures robust PCIe Gen3 performance across all operating conditions.
 
-  - Write/clear reset bit at offset 0x3008
-  - Wait for PCIe link recovery (up to 5 seconds)
-  - Clear MHI controller SYSERR status at offset 0x38
-
-These are true hardware reset mechanisms (not power management or firmware
-error recovery), providing proper device reset for VFIO scenarios.
-
-Testing shows stable operation over 100+ VM crash/reset cycles, compared
-to previous approaches that failed after ~30 cycles. Device-specific reset
-is position #1 in the reset hierarchy, so these Qualcomm devices will use
-hardware reset as their primary reset method.
-
-Signed-off-by: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
+Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
+[mani: added regmap_read() to flush IMX95_PCIE_PHY_CR_PARA_SEL update]
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-Acked-by: Alex Williamson <alex@shazbot.org>
-Link: https://patch.msgid.link/20261005105436.83962-3-jtornosm@redhat.com
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2973773a8c01` to the checked-out Linux v7.3.6 tree.** Both
-WLAN devices already have secondary bus reset disabled, and neither has
-a device-specific replacement. The author documented a failed
-reassignment that required a host power cycle to recover. I verified
-that the WLAN fix applies with a context adjustment and compiles against
-this checkout. The companion modem patch is unnecessary. [Hardware
-failure report](https://lore.kernel.org/all/20260618063309.9536-1-
-jtornosm@redhat.com/) · [Verified v7.3.6 backport patch](/tmp/wcn-pci-
-review.54ibVip9/wlan.patch)
+**Backport `5a642c81b31b` to the checked-out v7.3.6 tree.** This tree
+uses the affected i.MX95 PHY initialization path for both root-port and
+endpoint operation. NXP measured poor Gen3 bandwidth margin at the
+hardware default of 120 and improved margin at 140 across the voltage
+and temperature conditions tested. The patch applies cleanly, and the
+patched arm64 driver compiles with both modes enabled. The evidence
+establishes a hardware margin problem. Field link-drop frequency remains
+unknown. [Upstream commit](https://git.kernel.org/linus/5a642c81b31bbd42
+6edceb071ba50839c225220a) · [Author’s test report](https://patch.msgid.l
+ink/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `PCI`. Action `Add`. The commit supplies a
-  hardware reset for Qualcomm WCN6855 (`17cb:1103`) and WCN7850
-  (`17cb:1107`) WLAN devices.
-- **1.2 Record:** `Signed-off-by: Jose Ignacio Tornos Martinez
-  <jtornosm@redhat.com>` and `Signed-off-by: Bjorn Helgaas
-  <bhelgaas@google.com>`. `Reviewed-by: Manivannan Sadhasivam
-  <mani@kernel.org>`. `Acked-by: Alex Williamson <alex@shazbot.org>`.
-  The sole `Link:` points to the v15 WLAN submission. There are no
-  `Fixes:`, `Reported-by:`, `Tested-by:`, or stable `Cc:` trailers.
-  [Linked submission](https://patch.msgid.link/20261005105436.83962-3-
-  jtornosm@redhat.com)
-- **1.3 Record:** The author reports that the devices lack FLR,
-  advertise `NoSoftRst+`, and fail secondary bus reset. A clean guest
-  shutdown can leave the card reusable. After an unclean shutdown, the
-  host lacks a working reset to recover it or establish fresh device
-  state for the next owner. The body names `6a4f64c3a3ad`, gives no
-  affected release range or stack trace, and reports over 100 successful
-  VM crash/reset cycles versus failure after roughly 30 with earlier
-  approaches. [WLAN submission](https://lore.kernel.org/all/202610051054
-  36.83962-3-jtornosm@redhat.com/)
-- **1.4 Record:** This is a hardware bug fix despite the verb “Add.” The
-  concrete symptom is a card that cannot be reassigned even after driver
-  rebinding. The author reported that a full host power cycle recovered
-  it. [Failure report](https://lore.kernel.org/all/20260618063309.9536-
-  1-jtornosm@redhat.com/)
+- **1.1 Record:** Subsystem `PCI: imx6:`, action `Update`. The stated
+  intent is to improve i.MX95 Gen3 PCIe link stability by changing the
+  PHY’s MPLLB bandwidth setting.
+- **1.2 Record:** `Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>`,
+  `Signed-off-by: Manivannan Sadhasivam
+  <manivannan.sadhasivam@oss.qualcomm.com>`, `Signed-off-by: Bjorn
+  Helgaas <bhelgaas@google.com>`, and `Reviewed-by: Frank Li
+  <Frank.Li@nxp.com>`. The maintainer annotation credits Sadhasivam with
+  adding the register readback. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailers. The sole `Link`
+  points to the [v5 submission](https://patch.msgid.link/20260803034319.
+  992323-1-hongxing.zhu@oss.nxp.com).
+- **1.3 Record:** Gen3 testing exposed poor margin at 120, worsening
+  with voltage and temperature variation. Zhu reported improvement at
+  140 across all tested conditions and confirmed that the IC designers
+  recommended that value. The message identifies possible link
+  instability without reporting a particular outage, crash, or affected
+  kernel release. [Author’s explanation](https://lore.kernel.org/r/GV2PR
+  04MB12019E9D17DCA17033C81373E8CC92@GV2PR04MB12019.eurprd04.prod.outloo
+  k.com)
+- **1.4 Record:** “Improve” describes a hardware workaround. The
+  measured quantity was PHY bandwidth margin. The submission makes no
+  throughput claim.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `drivers/pci/quirks.c` gains 75 lines and removes
-  none. Three hunks add one header, four register definitions and
-  `reset_qualcomm_wlan()`, and two entries in `pci_dev_reset_methods[]`.
-  No existing reset function body changes.
-- **2.2 Record:** The first hunk makes `read_poll_timeout()` available.
-  The second adds a callback whose probe returns success without
-  touching device registers. Execution requires D0, saves `PCI_COMMAND`,
-  enables memory decoding, maps BAR0, and checks the first read. It
-  asserts and clears the SoC reset bit at `0x3008`, with readbacks and
-  delays, then polls for a valid read with a five-second timeout. On
-  recovery it issues MHI reset at `0x38`. The third hunk selects this
-  callback for precisely the two WLAN IDs.
-- **2.3 Record:** The defect is a missing hardware workaround in the PCI
-  reset path. The callback provides the host with the reset sequence
-  even when VFIO owns the card and the native wireless driver cannot
-  perform it. The existing secondary-bus-reset prohibition stays
-  effective.
-- **2.4 Record:** Mapping failure restores `PCI_COMMAND`. Initial read
-  failure and timeout both unmap BAR0, restore the command word, and
-  return an error. The poll establishes that MMIO responds again. The
-  final MHI write gets a readback and delay, with no separate completion
-  check. The callback also assumes the fixed BAR layout for these IDs, a
-  point raised and answered during review. [BAR review and author respon
-  se](https://lore.kernel.org/all/20261005115958.111415-1-
-  jtornosm@redhat.com/)
+- **2.1 Record:** One file, `drivers/pci/controller/dwc/pci-imx6.c`,
+  **38 insertions, zero deletions**. The patch adds register definitions
+  and the private helper `imx95_pcie_phy_write()`, then modifies
+  `imx95_pcie_init_phy()`. [Committed diff](https://git.kernel.org/linus
+  /5a642c81b31bbd426edceb071ba50839c225220a)
+- **2.2 Record:** The definitions identify the indirect address and data
+  registers and the two MPLLB registers. The helper enables indirect
+  access, sets the 16-bit address, and writes the data. Previously, the
+  initializer selected the parallel PHY interface and returned. It now
+  reads the selector register back, waits 200 µs once, writes `0x008c`
+  to PHY register `0x2005`, then writes `BIT(10)` to `0x2004` to enable
+  the override.
+- **2.3 Record:** Hardware configuration workaround. The existing driver
+  leaves MPLLB at the silicon default. The fix programs the tested value
+  before enabling it. Zhu explained that the delay after interface
+  selection is required for PHY writes to take effect. [Timing discussio
+  n](https://lore.kernel.org/r/GV2PR04MB120191536F2B3F4B093719D418CC92@G
+  V2PR04MB12019.eurprd04.prod.outlook.com)
+- **2.4 Record:** The implementation matches that sequence and is
+  confined to i.MX95 initialization. Its concrete costs are a 200 µs
+  busy-wait per initialization and additional MMIO accesses. The helper
+  does not propagate register-access errors. An automated reviewer
+  questioned the separate enable and address updates. Zhu explicitly
+  confirmed that the hardware access procedure requires those two steps.
+  [Author’s response](https://lore.kernel.org/r/GV2PR04MB12019A317C069FC
+  97540B6F758CFF2@GV2PR04MB12019.eurprd04.prod.outlook.com)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both local no-bus-reset entries to
-  `6a4f64c3a3ad`. Ancestry places that change in v7.2-rc1 and v7.2,
-  after v7.1. It records a pre-existing hardware failure. The first
-  affected kernel release for the hardware limitation is unverified.
-  [Local quirk entries](/home/sasha/linux-cve/drivers/pci/quirks.c:3818)
-- **3.2 Record:** There is no `Fixes:` target. I inspected the body’s
-  cited commit instead. It documents Qualcomm bus-reset failures on the
-  same adapters where a comparison card reset successfully. It is an
-  ancestor of local `HEAD`.
-- **3.3 Record:** The immediate upstream parent, `39e0f013dbe2`, adds a
-  separate reset for SDX62/SDX65 modems. Recent local quirk history
-  includes NVMe, PLX, and MSI fixes. The local Qualcomm change is the
-  earlier bus-reset prohibition.
-- **3.4 Record:** Tornos Martinez authored the original Qualcomm
-  prohibition, the modem and WLAN reset patches, and `9f22b92259bb`, a
-  MediaTek FLR quirk. `MAINTAINERS` identifies Helgaas for PCI,
-  Sadhasivam for MHI, and Williamson for VFIO. [PCI
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:21116) · [MHI
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:17644) · [VFIO
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:28654)
-- **3.5 Record:** The WLAN callback uses no modem symbol. The modem
-  commit supplies adjacent text in two upstream hunks. Relocating those
-  insertions preserves every added line and produces a standalone WLAN
-  object in this tree.
+- **3.1 Record:** Blame traces the parallel-interface selection and
+  root-port callback to `f5c04da3a12b0`. Commit `b7d67c6130ee0` wired
+  the same initializer into endpoint mode. Both first appeared in the
+  v6.9 development cycle and are ancestors of local `HEAD`. This dates
+  the driver path that leaves the default in use.
+- **3.2 Record:** There is no `Fixes` target. Inspection of
+  `f5c04da3a12b0` independently confirms that the original i.MX95
+  initializer selected the interface without programming MPLLB.
+- **3.3 Record:** Recent local changes include i.MX95 runtime PM
+  (`c2b9620359b75`), reference-clock sequencing (`0c26b1c34d12d`,
+  `9dda3f83ba677`), and a change to the position of clock enable
+  (`c9dc7d730319a`). The nearby probe resource and NULL-clock-name fixes
+  do not implement the override.
+- **3.4 Record:** `MAINTAINERS` names Richard Zhu as an i.MX PCIe driver
+  maintainer. His path-limited history includes the i.MX95 reference-
+  clock and runtime-PM changes above. Frank Li, who reviewed this fix,
+  authored the original root-port and endpoint support. [Driver
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:20887)
+- **3.5 Record:** I found no missing prerequisite. The callback, MMIO
+  regmap and interface selector exist locally. The candidate supplies
+  its own private helper and register definitions. Clean application and
+  compilation confirm source-level independence.
 
 ### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` located **v15 2/2**. The archive traces the
-  proposal from an early D3cold approach through a device-specific
-  hardware reset. V13 checked the first MMIO read and adopted bounded
-  polling. V14 split WLAN and modem. V15 clarified the commit message at
-  Helgaas’s request. I found no later WLAN revision or maintainer NAK in
-  the retrieved discussion. An automated reviewer questioned BAR length.
-  The author replied that both matched devices have a fixed BAR0 large
-  enough for the registers. [V13](https://lore.kernel.org/all/2026072108
-  1301.205374-1-jtornosm@redhat.com/) · [V15 cover letter](https://lore.
-  kernel.org/all/20261005105436.83962-1-jtornosm@redhat.com/) · [BAR res
-  ponse](https://lore.kernel.org/all/20261005115958.111415-1-
-  jtornosm@redhat.com/)
-- **4.2 Record:** `b4 dig -w` returned v14 recipients. I checked the v15
-  headers directly. Helgaas, Williamson, and Sadhasivam were addressed.
-  Jeff Johnson and the PCI, wireless, ath11k, ath12k, MHI, and kernel
-  lists were copied. Williamson endorsed the reset and distinguished the
-  demonstrated reuse failure from uncertainty about exactly what state
-  the card retains. [VFIO maintainer’s assessment](https://lore.kernel.o
-  rg/all/20261002170949.59c3d47a@shazbot.org/)
-- **4.3 Record:** The author reported the same reassignment failure on
-  both WLAN models, supplied a failed PCI configuration readout, and
-  separately reported over 100 x86 VFIO crash/reset cycles with the fix.
-  An independent affected-user count and independent hardware test are
-  unverified. [Failure report](https://lore.kernel.org/all/2026061806330
-  9.9536-1-jtornosm@redhat.com/) · [Test report](https://lore.kernel.org
-  /all/20260722112813.33153-1-jtornosm@redhat.com/)
-- **4.4 Record:** V15 patch 1/2 serves modem ID `17cb:0308` through a
-  different register and callback. Patch 2/2 serves WLAN. The author
-  also identified guest MSI handling as a separate passthrough issue.
-  This backport fixes host reset and device reuse. [Series cover](https:
-  //lore.kernel.org/all/20261005105436.83962-1-jtornosm@redhat.com/) ·
-  [Separate MSI discussion](https://lore.kernel.org/all/20261029163713.1
-  366077-1-jtornosm@redhat.com/)
-- **4.5 Record:** The stable-archive search returned discussion of the
-  earlier SBR prohibition. I found no WLAN-reset-specific nomination,
-  objection, or reason to withhold it in the results or v14/v15 threads
-  inspected. [Stable-list discussion of the SBR quirk](https://lore.kern
-  el.org/stable/20260917151546.666873639@linuxfoundation.org/)
+- **4.1 Record:** `b4 dig` matched v5. The archive contains v1 through
+  v5. Review refined register naming, kept interface selection in the
+  initializer, moved the delay out of the write helper, and clarified
+  the old and new values. Sadhasivam added the readback before the delay
+  when applying v5. I found no human NAK or later revision in the
+  retrieved discussion. [v1
+  submission](https://lists.openwall.net/linux-kernel/2026/07/06/433) ·
+  [v5 and maintainer follow-up](https://lkml.iu.edu/2609.1/08188.html)
+- **4.2 Record:** `b4 dig -w` returned v4, so I checked the actual v5
+  headers. Recipients included Frank Li, Lucas Stach, Lorenzo Pieralisi,
+  Krzysztof Wilczyński, Manivannan Sadhasivam, Rob Herring and Bjorn
+  Helgaas, plus the PCI, ARM, i.MX and kernel lists. Li supplied the
+  formal review. [v5 headers](https://lists.openwall.net/linux-
+  kernel/2026/08/03/221)
+- **4.3 Record:** The linked message is the author’s hardware test
+  report. I found no separate field incident, affected-user count,
+  numerical margin measurements, or independent hardware `Tested-by`.
+  The observed result is the margin improvement. [Test report](https://p
+  atch.msgid.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
+- **4.4 Record:** The final submission is a single patch. `b4` also
+  surfaced runtime-PM and i.MX6Q/DL boot-hang messages from earlier
+  mailings. The final diff and local build establish that those patches
+  need not accompany this backport. [Final submission](https://patch.msg
+  id.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
+- **4.5 Record:** I found no stable nomination or technical objection to
+  backporting in the retrieved review. Direct stable-archive queries
+  returned HTTP 403, and stable-filtered `b4` queries returned server
+  errors. A separate stable-list discussion therefore remains
+  unverified.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `reset_qualcomm_wlan()` is the sole new function.
-  `pci_dev_reset_methods[]` supplies its two references.
-- **5.2 Record:** During PCI enumeration, `pci_init_capabilities()`
-  calls `pci_init_reset_methods()` to probe supported methods. For an
-  actual reset, `__pci_reset_function_locked()` calls the selected
-  method with the device lock held in sleepable context.
-  `pci_dev_specific_reset()` matches the IDs and dispatches through
-  `__pci_dev_specific_reset()`. Device-specific reset is first in the
-  default order. [Enumeration](/home/sasha/linux-
-  cve/drivers/pci/probe.c:2684) · [Method order and
-  execution](/home/sasha/linux-cve/drivers/pci/pci.c:5190) · [ID
-  dispatch](/home/sasha/linux-cve/drivers/pci/quirks.c:4286)
-- **5.3 Record:** The callback uses PCI config-word access,
-  `pci_iomap()` and `pci_iounmap()`, MMIO reads and writes, `msleep()`,
-  and `read_poll_timeout()`. The existing dispatch wrapper handles IOMMU
-  reset preparation and completion. [Dispatch
-  wrapper](/home/sasha/linux-cve/drivers/pci/quirks.c:4286) · [Polling
-  semantics](/home/sasha/linux-cve/include/linux/iopoll.h:139)
-- **5.4 Record:** VFIO open calls `vfio_pci_core_enable()`, which tries
-  a function reset and records `reset_works`. A missing method can leave
-  the device open with that flag clear. The existing reset ioctl checks
-  the flag, and close attempts a function reset when supported and locks
-  are available. The PCI sysfs `reset` attribute also reaches this path.
-  [VFIO open](/home/sasha/linux-
-  cve/drivers/vfio/pci/vfio_pci_core.c:598) · [Close](/home/sasha/linux-
-  cve/drivers/vfio/pci/vfio_pci_core.c:778) · [Reset
-  ioctl](/home/sasha/linux-cve/drivers/vfio/pci/vfio_pci_core.c:1301) ·
-  [Sysfs](/home/sasha/linux-cve/drivers/pci/pci-sysfs.c:1556)
-- **5.5 Record:** Local ath11k and ath12k both toggle the same SoC reset
-  bit, flush posted writes, and follow SoC reset with MHI reset. Their
-  independently present reset paths corroborate the register choices and
-  sequencing. [ath11k reset sequence](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/pci.c:380) · [ath12k reset
-  sequence](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath12k/pci.c:302)
+- **5.1 Record:** The affected functions are `imx95_pcie_init_phy()` and
+  the new `imx95_pcie_phy_write()`.
+- **5.2 Record:** Only the `IMX95` and `IMX95_EP` driver-data entries
+  select this initializer. `imx_pcie_host_init()` invokes the callback.
+  The new helper has exactly two call sites, both in that initializer.
+  [Callback dispatch](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:1435) · [Root-port
+  entry](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
+  imx6.c:2172) · [Endpoint entry](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:2230)
+- **5.3 Record:** The helper calls `regmap_update_bits()` twice and
+  `regmap_write()` once. The initializer adds `regmap_read()` and
+  `udelay()`. The i.MX95 `app` resource uses an MMIO regmap with no
+  register cache configured, so the selector readback reaches the
+  device. [Regmap setup](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:1915)
+- **5.4 Record:** Root-port probe reaches the initializer through
+  `dw_pcie_host_init()` and its host `.init` callback. Endpoint probe
+  reaches it through `imx_add_pcie_ep()` directly calling
+  `imx_pcie_host_init()`. Root-port system resume also repeats
+  initialization when `dw_pcie_resume_noirq()` finds the controller
+  suspended. These are device-lifecycle paths. I found no direct
+  unprivileged syscall trigger. [Probe branches](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:1996) · [Endpoint
+  setup](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
+  imx6.c:1665) · [Resume dispatch](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pcie-designware-host.c:1297)
+- **5.5 Record:** `imx95_pcie_core_reset()` already uses register
+  readback before a microsecond delay. The older `pcie_phy_write()` uses
+  a different DBI/acknowledgment protocol. I found no equivalent i.MX95
+  MPLLB override in the local PCI or Freescale PHY drivers. [Reset
+  sequence](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
+  imx6.c:942) · [Older PHY helper](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:396)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. Both WLAN IDs carry
-  `quirk_no_bus_reset`, and the local device-specific table has no
-  Qualcomm WLAN entry. Local FLR and PM code reject the capability
-  conditions reported for these cards. [Local table](/home/sasha/linux-
-  cve/drivers/pci/quirks.c:4268) · [FLR check](/home/sasha/linux-
-  cve/drivers/pci/pci.c:4484) · [PM check](/home/sasha/linux-
-  cve/drivers/pci/pci.c:4569)
-- **6.2 Record:** **Minor context adjustment, verified.** The upstream
-  patch fails `git apply --check`, and a file-level three-way merge
-  reports two conflicts. I placed the WLAN callback immediately before
-  the local reset table and the two ID entries before its sentinel. All
-  75 added lines match upstream in order. The adjusted patch passes `git
-  apply --check`, and the resulting `quirks.o` compiles with the
-  checkout’s x86-64 configuration. `nm` confirms it contains
-  `reset_qualcomm_wlan`. [Verified backport patch](/tmp/wcn-pci-
-  review.54ibVip9/wlan.patch)
-- **6.3 Record:** The local table, scoped history, and ancestry checks
-  show the SBR prohibition and no equivalent PCI WLAN reset. The native
-  wireless-driver implementations do not register a PCI reset method for
-  VFIO. [Local reset table and lookup](/home/sasha/linux-
-  cve/drivers/pci/quirks.c:4268)
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The local initializer selects
+  `IMX95_PCIE_PHY_CR_PARA_SEL` and returns without programming MPLLB.
+  The i.MX95 device tree sets a Gen3 maximum, and the 19×19 EVK enables
+  both root ports. [Local initializer](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:277) · [Gen3
+  setting](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx95.dtsi:1991) · [EVK
+  configuration](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts:586)
+- **6.2 Record:** `git apply --check --index` passed without
+  adjustments. I applied the exact patch to a temporary copy of the
+  local source and cross-compiled `pci-imx6.o` for arm64 with
+  `CONFIG_PCI_IMX6_HOST=y` and `CONFIG_PCI_IMX6_EP=y`. I also checked
+  the clock-order difference: local `HEAD` runs `.init_phy` before
+  `imx_pcie_clk_enable()`, and current mainline contains the fix with
+  that same ordering. Hardware operation under this ordering was not
+  independently retested here.
+- **6.3 Record:** Path-limited message and diff-history searches found
+  no earlier or alternate MPLLB fix in this checkout. The separate
+  `ERR051624` workaround in the same function sets auxiliary-power
+  detection and leaves MPLLB untouched.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **CORE** PCI reset infrastructure, with hardware-
-  specific reach limited by two exact vendor/device matches.
-  `CONFIG_PCI_QUIRKS` controls compilation of `quirks.o`. [PCI build
-  rule](/home/sasha/linux-cve/drivers/pci/Makefile:22)
-- **7.2 Record:** The last 20 local `drivers/pci/` changes include
-  controller, power-control, P2PDMA, sysfs, and reset-quirk fixes. The
-  subsystem is active. Inspection of the local reset dispatcher and the
-  object build establish compatibility here.
+- **7.1 Record:** **PERIPHERAL** by reach. This is the NXP i.MX95
+  DesignWare PCIe controller driver. Its affected hardware serves both
+  root-port and endpoint roles.
+- **7.2 Record:** The subsystem is actively maintained. The last 20
+  local DesignWare changes include controller fixes, and the i.MX driver
+  history includes recent work on clocks, power management, and probe
+  error paths.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of these two WLAN
-  devices on hosts that need PCI function reset, particularly VFIO
-  passthrough hosts. The quirk is independent of whether ath11k or
-  ath12k is bound on the host.
-- **8.2 Record:** The documented trigger is reuse following unclean
-  guest termination. Ordinary clean shutdown can mask the problem.
-  VFIO’s reset path is reachable by an unprivileged process granted
-  access to the relevant VFIO group. The field frequency is unverified.
-  [VFIO access model](/home/sasha/linux-cve/Documentation/driver-
-  api/vfio.rst:157) · [Observed trigger](https://lore.kernel.org/all/202
-  60618063309.9536-1-jtornosm@redhat.com/)
-- **8.3 Record:** **HIGH** severity for affected deployments. Losing a
-  passed-through card until a host power cycle is a demonstrated
-  availability failure. The host also lacks reset-based assurance of
-  fresh device state between owners. No cross-guest disclosure, host
-  corruption, or host crash was demonstrated in the evidence reviewed.
-  [Failure report](https://lore.kernel.org/all/20260618063309.9536-1-
-  jtornosm@redhat.com/) · [VFIO review](https://lore.kernel.org/all/2026
-  1002170949.59c3d47a@shazbot.org/)
-- **8.4 Record:** **High benefit, low regression risk.** The benefit is
-  repeatable recovery of affected hardware. The costs are reset latency,
-  a recovery timeout of up to five seconds, and reliance on the device-
-  specific register layout. Exact ID matching, a bounded wait, existing
-  driver precedent, and reported hardware cycling support the backport.
+- **8.1 Record:** The affected population is i.MX95 systems using this
+  PCIe driver. The workaround executes in both controller roles
+  regardless of negotiated speed. The reported test benefit concerns
+  Gen3.
+- **8.2 Record:** The observed condition was Gen3 operation across
+  voltage and temperature variations. Programming occurs during normal
+  controller initialization and qualifying root-port resume. The
+  likelihood of a field failure at a given operating point is unknown.
+- **8.3 Record:** **MEDIUM** severity on the available evidence.
+  Inadequate margin was measured and matters to link reliability. The
+  record does not establish a crash, data loss, or observed field
+  disconnect.
+- **8.4 Record:** **Favorable benefit-to-risk ratio.** The affected
+  hardware gains a measured margin improvement using the silicon team’s
+  recommended setting. Regression exposure is limited to i.MX95
+  initialization. Residual risk comes from unconditional programming
+  across link speeds, the full write to the override register, and the
+  absence of an independent local hardware run.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The case for inclusion rests on a documented recovery
-  failure, affected code in this tree, hardware testing, maintainer
-  review, and a compiled standalone backport. The reservations are the
-  fixed BAR assumption, limited independent hardware evidence, and two
-  textual conflicts. The conflicts are resolved in the verified
-  backport. The exact state retained between guests remains unverified.
+- **9.1 Record:** Evidence for inclusion is the measured hardware
+  defect, designer-recommended correction, maintainer and reviewer
+  scrutiny, affected local code, clean application, and successful arm64
+  build. Limitations are the lack of published quantitative margins,
+  field failure rate, and independent testing of the final readback-
+  inclusive patch on this checkout.
 - **9.2 Record:** The six requested criteria evaluate as follows. [Local
   stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+  kernel-rules.rst:8)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Native drivers corroborate the
-  sequence, the author reports over 100 cycles, and the adapted object
-  compiles. |
-  | Real user-affecting bug | PASS | Failed WLAN reuse required a host
-  power cycle in the reported case. |
-  | Important issue | PASS | High availability impact and loss of reset-
-  based isolation assurance. |
-  | Small and contained | PASS | One file, 75 additions, 93 source lines
-  including standard diff context, two IDs. |
-  | No new feature or public API | PASS | Uses the existing PCI reset
-  method, VFIO ioctl, and sysfs interface. |
-  | Applies to this local tree | PASS | Context-adjusted patch checked
-  and compiled with all upstream additions preserved. |
+  | Obviously correct and tested | PASS | Vendor hardware testing
+  supports 140. The committed sequence implements that setting and
+  builds locally. |
+  | Real bug affecting users | PASS | The driver leaves supported Gen3
+  hardware at a setting with measured poor margin. |
+  | Important issue | PASS | PCIe link reliability is a hardware-
+  correctness issue of medium demonstrated severity. |
+  | Small and contained | PASS | 38 added lines in one controller
+  driver. |
+  | No new feature or public API | PASS | Private register programming
+  within an existing callback. |
+  | Applies to this tree | PASS | Exact patch applied and the patched
+  driver cross-compiled. |
 
-- **9.3 Record:** The applicable stable exception is a **device-specific
-  hardware workaround**.
-- **9.4 Record:** The WLAN-only backport addresses the verified reset
-  failure in v7.3.6. Its technical merit is independent of the modem
-  patch.
+- **9.3 Record:** The applicable exception is a **hardware-specific
+  workaround** for an existing supported device.
+- **9.4 Record:** The measured margin improvement and narrow
+  implementation justify backporting the upstream patch unchanged to
+  v7.3.6.
 
 ### Verification
 
-| Phase | Verification performed and result |
+| Phase | Actions and results |
 |---|---|
-| 1 | Matched the exact non-merge subject, read `git show` for
-`2973773a8c01`, and checked its body, trailers, and link against the
-submission. |
-| 2 | Inspected all three diff hunks, counted additions and context, and
-traced success, mapping failure, initial-read failure, and timeout
-through cleanup. |
-| 3 | Ran bounded blame, file and author histories, inspected
-`6a4f64c3a3ad` and the candidate’s parent, tested tag and `HEAD`
-ancestry, and checked maintainer roles. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
-Exact patch-ID lookup errored, while author/subject lookup found the
-submission. Some browser and narrow archive queries failed. Direct lore
-mboxes supplied the review, test reports, revision history, and v15
-headers. A broader stable-list query succeeded. Compared v15 with the
-commit and found only wrapping and comment formatting differences in the
-additions. |
-| 5 | Semcode was unavailable. Traced PCI enumeration, method selection,
-VFIO open/close/ioctl, and sysfs in local source. Checked the polling
-helper, BAR mapping implementation, and both wireless drivers. |
-| 6 | Checked `HEAD`, Makefile version, quirk table, scoped history, and
-ancestry. Tested direct and three-way application. Verified identical
-added lines, checked the adjusted patch, compiled the object, inspected
-its symbols, and confirmed the tracked source stayed unchanged. |
-| 7 | Checked PCI Kconfig, Makefile, maintainer entries, and the latest
-20 path-limited subsystem commits. |
-| 8 | Cross-checked the reported failure and test scope against the VFIO
-access model and the maintainer’s assessment. **Unverified locally:**
-hardware behavior, field incidence, and retained cross-guest state. The
-local build configuration has PCI quirks enabled and VFIO disabled, so
-the local result is a compile check. |
-| 9 | Compared the verified scope, impact, upstream status, and tested
-backport against the checkout’s stable rules. The demonstrated recovery
-failure is sufficient for inclusion. |
+| 1 | Checked the repository root, `git describe HEAD`, `HEAD` SHA and
+Makefile version. A search of the local `master` branch missed the
+candidate. A file-scoped, non-merge search of upstream history found
+`5a642c81b31b`. `git show` confirmed the subject, author, body and
+trailers. |
+| 2 | Compared the supplied blob IDs and inspected the committed diff
+and numstat. Both show the register definitions, private writer,
+selector readback, one delay and two writes, totaling `+38/−0`. |
+| 3 | Ran line-limited blame on the initializer and both callback
+entries. Inspected the original support commits, checked their ancestry
+against `HEAD` and release tags, and reviewed file- and author-scoped
+logs plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in normal, `-a`, `-w`, and `-m` modes. Some lookups
+failed or matched v4. Cross-checked the exact message IDs, retrieved
+revision mail, v5 headers, reviewer replies and archive mirrors. The
+author explicitly confirmed the two-step address procedure. Direct
+stable-archive access remained blocked on retry. |
+| 5 | Used `git grep`, `rg` and source inspection to trace both
+callbacks through probe and resume. Checked the regmap configuration,
+sibling write protocol and reset readback sequence. |
+| 6 | Compared candidate-parent, local and current upstream driver code.
+Ran scoped searches for the register values and margin fix. Ran the
+indexed apply check and built the patched driver in a temporary tree.
+Verified the configuration and resulting AArch64 ELF object. The tracked
+checkout remained clean. |
+| 7 | Read the i.MX PCIe and PCI maintainer entries, driver Kconfig and
+Makefile, and the last 20 DesignWare commits. |
+| 8 | Cross-checked the scope and trigger against the author’s test
+report, driver-data tables, initialization paths, SoC device tree and
+enabled EVK root ports. Independent hardware results, quantitative
+margins and field incidence remain **unverified**. |
+| 9 | Compared those findings against the checked-out stable rules,
+including their explicit allowance for hardware quirks. |
 
 **YES**
 
- drivers/pci/quirks.c | 75 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
+ drivers/pci/controller/dwc/pci-imx6.c | 38 +++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 740ae8f6ca3bb..e4debf9b436eb 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -22,6 +22,7 @@
- #include <linux/isa-dma.h> /* isa_dma_bridge_buggy */
- #include <linux/init.h>
- #include <linux/iommu.h>
-+#include <linux/iopoll.h>
- #include <linux/delay.h>
- #include <linux/acpi.h>
- #include <linux/dmi.h>
-@@ -4265,6 +4266,78 @@ static int reset_hinic_vf_dev(struct pci_dev *pdev, bool probe)
+diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+index 9c8f39420b362..6dae9a97afeea 100644
+--- a/drivers/pci/controller/dwc/pci-imx6.c
++++ b/drivers/pci/controller/dwc/pci-imx6.c
+@@ -80,6 +80,18 @@
+ #define IMX95_SID_MASK				GENMASK(5, 0)
+ #define IMX95_MAX_LUT				32
+ 
++#define IMX95_PCIE_PHY_REG_ADDR			0x3008
++#define IMX95_PCIE_PHY_REG_EN			BIT(31)
++#define IMX95_PCIE_PHY_REG_ADDR_MASK		GENMASK(15, 0)
++
++#define IMX95_PCIE_PHY_REG_DATA			0x300c
++
++#define IMX95_PCIE_PHY_MPLLB_OVRD_IN		0x2004
++#define IMX95_PCIE_PHY_MPLLB_OVRD_BW_EN		BIT(10)
++
++#define IMX95_PCIE_PHY_MPLLB_BW_IN		0x2005
++#define IMX95_PCIE_PHY_MPLLB_BW_VAL		0x8c
++
+ #define IMX95_PCIE_RST_CTRL			0x3010
+ #define IMX95_PCIE_COLD_RST			BIT(0)
+ 
+@@ -274,8 +286,19 @@ static int imx95_pcie_select_ref_clk_src(struct imx_pcie *imx_pcie)
  	return 0;
  }
  
-+#define QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET	0x3008
-+#define QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET_V	BIT(0)
-+#define QUALCOMM_WLAN_MHICTRL			0x38
-+#define QUALCOMM_WLAN_MHICTRL_RESET_MASK	0x2
-+
-+/*
-+ * Qualcomm WLAN device-specific reset using SoC global reset via BAR0
-+ * registers.
-+ */
-+static int reset_qualcomm_wlan(struct pci_dev *pdev, bool probe)
++static void imx95_pcie_phy_write(struct imx_pcie *imx_pcie, int addr, u16 data)
 +{
-+	void __iomem *bar;
-+	u32 val;
-+	u16 cmd;
-+	int ret;
-+
-+	if (probe)
-+		return 0;
-+
-+	if (pdev->current_state != PCI_D0)
-+		return -EINVAL;
-+
-+	pci_read_config_word(pdev, PCI_COMMAND, &cmd);
-+	pci_write_config_word(pdev, PCI_COMMAND, cmd | PCI_COMMAND_MEMORY);
-+
-+	bar = pci_iomap(pdev, 0, 0);
-+	if (!bar) {
-+		pci_write_config_word(pdev, PCI_COMMAND, cmd);
-+		return -ENODEV;
-+	}
-+
-+	val = ioread32(bar + QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET);
-+	if (PCI_POSSIBLE_ERROR(val)) {
-+		ret = -ENODEV;
-+		goto out_restore;
-+	}
-+	val |= QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET_V;
-+	iowrite32(val, bar + QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET);
-+	ioread32(bar + QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET);
-+
-+	msleep(10);
-+
-+	val &= ~QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET_V;
-+	iowrite32(val, bar + QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET);
-+	ioread32(bar + QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET);
-+
-+	msleep(10);
-+
-+	ret = read_poll_timeout(ioread32, val, !PCI_POSSIBLE_ERROR(val),
-+				20 * USEC_PER_MSEC, 5 * USEC_PER_SEC, false,
-+				bar + QUALCOMM_WLAN_PCIE_SOC_GLOBAL_RESET);
-+	if (ret) {
-+		pci_err(pdev, "PCIe link failed to recover after reset\n");
-+		goto out_restore;
-+	}
-+
-+	/*
-+	 * After SOC_GLOBAL_RESET, MHISTATUS may still have SYSERR bit set
-+	 * and thus need to set MHICTRL_RESET to clear SYSERR.
-+	 */
-+	iowrite32(QUALCOMM_WLAN_MHICTRL_RESET_MASK, bar + QUALCOMM_WLAN_MHICTRL);
-+	ioread32(bar + QUALCOMM_WLAN_MHICTRL);
-+
-+	msleep(10);
-+
-+out_restore:
-+	pci_iounmap(pdev, bar);
-+	pci_write_config_word(pdev, PCI_COMMAND, cmd);
-+
-+	return ret;
++	regmap_update_bits(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_ADDR,
++			   IMX95_PCIE_PHY_REG_EN, IMX95_PCIE_PHY_REG_EN);
++	regmap_update_bits(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_ADDR,
++			   IMX95_PCIE_PHY_REG_ADDR_MASK, addr);
++	regmap_write(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_DATA, data);
 +}
 +
- #define MHI_SOC_RESET_REQ_OFFSET		0xb0
- #define MHI_SOC_RESET_REQ			BIT(0)
+ static int imx95_pcie_init_phy(struct imx_pcie *imx_pcie)
+ {
++	u32 val;
++
+ 	/*
+ 	 * ERR051624: The Controller Without Vaux Cannot Exit L23 Ready
+ 	 * Through Beacon or PERST# De-assertion
+@@ -294,6 +317,21 @@ static int imx95_pcie_init_phy(struct imx_pcie *imx_pcie)
+ 			IMX95_PCIE_PHY_CR_PARA_SEL,
+ 			IMX95_PCIE_PHY_CR_PARA_SEL);
  
-@@ -4320,6 +4393,8 @@ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
- 	{ PCI_VENDOR_ID_HUAWEI, PCI_DEVICE_ID_HINIC_VF,
- 		reset_hinic_vf_dev },
- 	{ PCI_VENDOR_ID_QCOM, 0x0308, reset_qualcomm_modem }, /* SDX62/SDX65 modems */
-+	{ PCI_VENDOR_ID_QCOM, 0x1103, reset_qualcomm_wlan },  /* WCN6855 WLAN */
-+	{ PCI_VENDOR_ID_QCOM, 0x1107, reset_qualcomm_wlan },  /* WCN7850 WLAN */
- 	{ 0 }
- };
++	/* Flush the IMX95_PCIE_PHY_CR_PARA_SEL update */
++	regmap_read(imx_pcie->iomuxc_gpr, IMX95_PCIE_SS_RW_REG_0, &val);
++
++	/*
++	 * A delay is required between the assertion of
++	 * IMX95_PCIE_PHY_CR_PARA_SEL and subsequent PHY register write
++	 * operation to ensure values are successfully written.
++	 */
++	udelay(200);
++
++	imx95_pcie_phy_write(imx_pcie, IMX95_PCIE_PHY_MPLLB_BW_IN,
++			     IMX95_PCIE_PHY_MPLLB_BW_VAL);
++	imx95_pcie_phy_write(imx_pcie, IMX95_PCIE_PHY_MPLLB_OVRD_IN,
++			     IMX95_PCIE_PHY_MPLLB_OVRD_BW_EN);
++
+ 	return 0;
+ }
  
 -- 
 2.53.0
