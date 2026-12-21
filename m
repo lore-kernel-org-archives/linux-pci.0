@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879778;
-	b=2FrX+V45pVqw8RcBQjNGq2Hk0Wy3ltKSuvGRsOx+bqiUt9s0+DERTCoM/LHSj71rcU4I
-	 Y4punXIBF+1QkSxbIL7YJs1Cn4mxpr9SdNTzdcwYz3k2JhARK9J1N/I3Q+7f+6P5Tvf7D
-	 g7TlmGv6GrkSvzrqz/88weKQrNifwDBX7JfPMiWlWrURlB3hqpPyoTbtschDNg+3xzf3M
-	 N5h6a+X8+96ab1H4VT7LDRQeJU8YX2FinT8VRiIxnYNdgnqH725ziMABrwYLFN7Mx3vdl
-	 lGUXKb8Y92XIq3gjwksz8PwxLvL5+5XD/Dmtstb5cq4B21eS7pQtQ/Je0Pcm0Sl5shA==
+	t=1797879814;
+	b=OWeE8BgN6B3Exzn1sT1znTGY5UBDcwmSxT/X7duigQ3KGVMJY3IpPY9yNIz3+YMbkb81
+	 LFza1cwVAPaL6ty5lG2wiGE6WtTZ50vSPRQMFK2Qn2dzlx2791o7Hn1Ece+6iQ5K8Cy7R
+	 Bmu8comoVWlZeRuKK4KtFwjIHpu+utCsxYjoPjPTv+GVaReQ/P7KN8gV60N8Io0xU9KT3
+	 xWb2t5X3581udqjfAFNSlZGw5ESmYPOidof9/e7A+dVqnNd9pSgrxJlzWzrnWanS+nSEM
+	 k8yEb55PYxXUpfrNMkVp4nNBFCZ4ndadXFIy8WWS6W/AbzEhRhAF7yQQH03j9DDwHCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879814;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JR1m4bjf3LBKEg7IDKY92AGYoVotOTQ1oRa+CYDYt1s=;
-	b=oUFPNkXbxd2SpPbpubaNQoKQcsAUcyigvvemYed+90kOkrPrdF7F5t1n3ewDC6d6NHpd
-	 tYeRD+0NyBj780XVdfImnJW+oRq4R/lPjaHVIfFbuV/T4Mm0yBPJ1jSrmDiZGCSFfGy53
-	 Vo4JmNjS8QDaalEuYkgsvHyidjEjMuYfogchTdcCZplO//Sgb3h48gz9quisk9rjzcm5B
-	 eVyoZtQ5QjePWlxmvSTgxqOawoLg/hYrnUvdd5XPlTgq637Juu1MBLIuXAISi8gLLtIdc
-	 46QGK9efQ8TNryY4N4E3xITF2lnbwe5CYk5oS6eXFgrg+P/HPPXkNCh5BCe/Z3bL6nQ==
+	bh=NVRholL3t+GttC7T7FC/UyyGMjohKTGtpH7uWnr4LbU=;
+	b=BrCNFtlJCdrPfywYOItELDfYX2mMlh3943QJBc+qXs6PTx1Essodeju67rifWxyEHT/v
+	 ax5ziG4RvNDit0IbVpLdCH8Eor2CS/QvnCAODoTMhjTqYxdVr/JHrqhbbR+NHUPxoZZSg
+	 CotsA0Im9yIxKBm9mC8jTQTWfMh7hh2U0zGhWzBJcc6s4mvlQVH6fOKrXzpPotcRtOVGo
+	 J8k7NS7mYTJWc6AmAWkFEYosVCyHgbGrLIUdmBhJ/NABSL2hy+IRJcUsvLBepeT2g0Sl8
+	 Zu7v3iPKIoIog5NCMzMlv7YXkxLvBqXoQtx4aWtOjQDVtGH/CLZpF1VPVhNv4e0lEGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAX3wOcr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKmsRaiZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFA5606BA5B
-	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 19:02:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E94606AB39
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 19:03:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAX3wOcr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043051F000D9;
-	Mon, 21 Dec 2026 19:02:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKmsRaiZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DBF71F000DA;
+	Mon, 21 Dec 2026 19:03:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879778;
-	bh=JR1m4bjf3LBKEg7IDKY92AGYoVotOTQ1oRa+CYDYt1s=;
+	s=k20260515; t=1797879814;
+	bh=NVRholL3t+GttC7T7FC/UyyGMjohKTGtpH7uWnr4LbU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cAX3wOcrwt/2hePV7ail+NTk2pVIQm7UrqgqRA5dxXL3yhHyNA6WZ6aEg9cSKuSmh
-	 PDZAdLYuIWy5NaPvb/7etZrThYy4HnyKaFeP99JA9LALLks5RloJvgd1lvLzXbd833
-	 7/HxwBpJdZ0miXg/B81W6R1laElnOsQoHVOy+8WhZa1WqbqHWQ9wIzg0iXl1ybgOW3
-	 G3a0Mzv1R6DTcZ3u2BHlIWVn1Vp+NV6goNHh4A1O6zRwZOFyIojphjNqhA9vxNgaBH
-	 wm1VWYhdNXO+ZLk7OuMVmnKCcfQRVxXc8sYcTIeRH9ZeFzBJoW4O61riBzv2aWwDJh
-	 6dTJSZ1BWTY/g==
-Message-ID: <sashiko-outbox-282683@kernel.org>
+	b=dKmsRaiZKi5cNqYGtcLGR6Grg2hUqO/XWyp8B6ESXXdyN3HjmH7SQ+aMiBxDkP2O3
+	 fM1GBcX+F1fqkXchwrm9K4Jpanc/GpprcO+4esOHvfjOVeOfPbTmYGs4JzSW9QXLB7
+	 q27PJOTHH65lNn2kAbJbtcGtaCHBaevW8GK8tVUCDOgxQlHYHoIa+CbKl97LyWJ/ti
+	 +pJDjFfsSDFYlgaikaC3JB6HB828BacJkdpGbnLPUjclgcf5xwQ2GYNF/uebApxIEr
+	 9CT135Fvg0IHF6q1lvisPUBqahOaEAmja06C4Xo3M7JYuchBqduejfTt6KU7FGoWwv
+	 /Jw0oyn4OMhsA==
+Message-ID: <sashiko-outbox-282686@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] PCI: imx6: Update MPLLB bandwidth to
- improve i.MX95 Gen3 PCIe stability
+Subject: Re: [PATCH AUTOSEL 7.3] PCI/P2PDMA: Add Zhaoxin host bridges to
+ allowlist
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-639-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-721-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-639-sashal@kernel.org>
+ <20261221171316.1184659-721-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,41 +61,32 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 19:02:57 +0000
+Date: Mon, 21 Dec 2026 19:03:33 +0000
 
-> From: Richard Zhu <hongxing.zhu@nxp.com>
+> From: LeoLiu-oc <leoliu-oc@zhaoxin.com>
 >=20
-> [ Upstream commit 5a642c81b31bbd426edceb071ba50839c225220a ]
+> [ Upstream commit f7c2204047009dd488ef05288c8cc9a8d70c058a ]
 >=20
-> Poor bandwidth margins are observed during i.MX95 Gen3 PCIe tests with the
-> default MPLLB_BANDWIDTH value (120). The margins worsened across voltage
-> and temperature (VT) variations and different test matrices, potentially
-> causing link stability issues.
+> Zhaoxin host bridges support peer-to-peer DMA. Add their device IDs
+> (0x1003, 0x1005-0x1008) to the allowlist so p2pdma works on these
+> platforms.
 >=20
-> Testing with MPLLB_BANDWIDTH value of 140 (0x8c) shows significant
-> improvement in bandwidth margins across all VT conditions and test
-> scenarios.
+> The entries cover the KX-6000, KH-40000, KX-6000G, KX-7000 and KH-50000
+> families.
 >=20
-> Implement PHY register write helper function and configure:
+> Mark the KX-6000/KH-40000/KX-6000G/KX-7000 entries REQ_SAME_HOST_BRIDGE
+> because P2P requests are only supported between devices below the same ho=
+st
+> bridge.  KH-50000 doesn't have this restriction.
 >=20
->   - MPLLB_BW_OVRD_IN =3D 140 (0x8c) for improved bandwidth margin
->=20
->   - MPLLB_BW_OVRD_EN to enable the override
->=20
-> This ensures robust PCIe Gen3 performance across all operating conditions.
->=20
-> Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
-> [mani: added regmap_read() to flush IMX95_PCIE_PHY_CR_PARA_SEL update]
-> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
-com>
+> Signed-off-by: LeoLiu-oc <leoliu-oc@zhaoxin.com>
 > Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Link: https://patch.msgid.link/20260803034319.992323-1-hongxing.zhu@oss.n=
-xp.com
+> Link: https://patch.msgid.link/20260901083653.48890-1-leoliu-oc@zhaoxin.c=
+om
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-639-sashal@kernel.org?part=3D1
+659-721-sashal@kernel.org?part=3D1
