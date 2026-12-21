@@ -1,55 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797815963;
-	b=H+wP12n6M+58VeqWIso5S58gpjPcUCUlMEeTTUYQqoK1wXW9wguMMK8cNL+aysBEHWBk
-	 0YgGT+jgPmzsre4jRpXtB7m9JY/AFVUwwuBEPcWbtTi9U/fC6h6ICyuFBdiEGGoTd2JMb
-	 Vic2PYR6cKWd0+X+KJMsDvqexsJQY60TS1Fvc+fn7uYGqGUpa4AUKBS8gT5fte/JXln4u
-	 DejQRmqgfIUQsrAZ3LYBXtyx+TpRE8AZHPqC7c01NQBACbiIox8QLrKJLCbWco0Sp/1xF
-	 Z8/57VKj0nuqnCJntA7ccqzWirAmdya46gbOf6tkQlliys5bHtREbAL62lbgVGF62bg==
+	t=1797823412;
+	b=OydKoChUlY21cCEtsz00rNJQhwGeBsDXQgTJlud4gnctO6/f8Y1WS3x2d8nLtchfH5lS
+	 0N7GdluWfeQme2oocYWbecd1mM9mCgNnsD05P/KpXqNhAXd9XUS+hNq2cpjHFRlScu69A
+	 xdGa0TPY4QT2XUSOGEFzgBp1aG0yJApKWWL3ySIHsF5MgrjMRxwdWpbvAEuEa6p8jMCzw
+	 CgfopubL31p+qIDps//gVOtVvpOkuAjOkObcig8ohV7vHvpx0Y4ouKeEwFCabwxpPM4VR
+	 r4KxQipRCz6ezHJb+X2n40CSur3tnBraVNFLp1mGnkDb40A9BlQEj4Hqi0VZYYgL6gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815963;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MbnZvK6M5+POFjjlp5fM60TuRzeQwDO5wODcJwhPD8o=;
-	b=z1McvEtsRdokkCbhjhHXS7J7eGS+JeUVl1DnhZuhFKaHWQQO64YiK1DLT/Kej4z2q874
-	 7hfwnJYeqpCZhRgMhpzOGxHb46L8mP20zitY88M2OlZzIxv0BBR1+lWwJ7222GmpINwuD
-	 RGEHXKyUVPFhjJiaVfbFrqmPSTJ23Gu98RaeRohxdu3wdkD+3iVVBqxq03oqgnZBiALwC
-	 gRAUa+WWXhbJtqfsaLUtXXTP/o2V0EjHPKDzNm8P+eWzjv7/LG/BY6q4O4dEFg8W/lVD1
-	 beb+iRs0TE06sYVLrhxHSgDGunRdBcPZ23IlTpW8IsW32MyIucFwEZl1WzwkDjQCS/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823412;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=bF78wvkTkzZY1oJPrVpLtGAwq5zjLqlHgRwxWf4NV/M=;
+	b=q55pKri8NGbNqccHvBy1bd0dRxLeCkH0eK2n+Je+YKSelff+J4gBq6gKPX3o662vbGPa
+	 pkvhL/cfFYzcJeLmqbjj75iF9W+j100HsbxT9qAPm/zTLYJUUNu++haL+adgjapZ1wVF6
+	 RjguEO2EBvOUAeNl7FhX24I3b1g6wq08W185gP33o5XOf43+xfv9XckY24aijfu02zGE9
+	 fSBrWXYPb8r7cCX8A2k1dcrAEWETbiZ8rQQjja6B7ke6VB5MPndhto66GFsbkFaFk0xBe
+	 T0cy2nIx941ATHSZwiVrx0m5cipoOpmS0YnxUQw1rb2rtQp95n2aTxHA7VIprTJfDlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfygemrM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hz1oBeDx;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X7mOZgSf;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C48606A31A
-	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 01:19:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81318606A31A
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 03:23:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81318606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfygemrM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34CD61F000D9;
-	Mon, 21 Dec 2026 01:19:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797815963;
-	bh=MbnZvK6M5+POFjjlp5fM60TuRzeQwDO5wODcJwhPD8o=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ZfygemrMDja+Yb/eyU0oWjspY5ZdMsuizyZslVSNARH3LD449EhXfOeFCM0rDgk4d
-	 Z4zHAB4Ie+F4cQ0F3VYZHcHecwa8xJ6mrUK0sRN2XkHMjTZG/WYIERzAAiVJmkXx2W
-	 0J7OuI4KfBNbDneD3C29WoNpCyZRKVP1nRWqz5KxD+xV8I0dIPmMcBxrIEr7yKbufQ
-	 v/mKQnRFySiP2qugnJwHirZ7ViLywWY1NvBUPr8SGOfQwnb8a5wix/NhGDRcEjmHD8
-	 OJJjT7dYs//C0jztiBKuJyTfXKlcrc4SZzw42tP9QZy5Qct6mWMF5IpJHGJkdpjdZS
-	 TNDiuY8qPxnOQ==
-Message-ID: <sashiko-outbox-280799@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] PCI: Block IOMMU activity during slot and bus
- resets
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261221010351.2458971-1-jiangtianfeng@linux.alibaba.com>
-References: <20261221010351.2458971-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hz1oBeDx;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X7mOZgSf
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0v2DD937194
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 03:23:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	bF78wvkTkzZY1oJPrVpLtGAwq5zjLqlHgRwxWf4NV/M=; b=hz1oBeDxSKo4Dtj4
+	8E9DFTDOcdLs58CaPN1NVOGyq4RPv5+lxykuDpbXPe7v9H3HUEfpn9YJrVE4RlzF
+	wy2eNG+di0OiU+L2qUIiYMvnExRgsRb6G9guJLOfPyPB54neApXqXIBtPCTh1Kgp
+	AECtj2PaXgHra5zrVAhFy8B/cjXKBmDkOYZMbybPyhXI+xo04yHehPDxXSgqo4Om
+	h9N6hgRCpuM9S4VHxK9YBld3xnCBD3mjdF5PE10mXv2GDeBFXss1g9lhoGVPZQAj
+	ilE3YKf7MF/6mWcFBWqQo9B1KDur0W0iBB6ejjhGkGyCU/5CtW1yFYiQcoqS5WR3
+	K8s9ug==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnj544gdd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 03:23:31 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso3598550a91.1
+        for <linux-pci@vger.kernel.org>; Sun, 20 Dec 2026 19:23:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797823411; x=1798428211; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bF78wvkTkzZY1oJPrVpLtGAwq5zjLqlHgRwxWf4NV/M=;
+        b=X7mOZgSfRmw1TBg3wBA6u1/d59FyoeCrE1kArewwkTREDMka0K5fvpPiwAgbXoudiS
+         /f/iswMYyaYw3yoYTPnBDdGpQ73/oL+gkf5VZu9FxSfc4Zyq31Qqm7DYyQ9LtSFmHDcr
+         WY1e8qTN9j4H/eoJUNtXCTCi83lfUYQBEpc7H91Qs4Cif2B8xvushfrfODRzVWriE2hA
+         epGw7p7i8ScqgOKvDvNMEfYk0gCwodHsQBhrdeXlaX6VSA+hsfFKg/t+z5PEl2YuORjM
+         QrDC5GVXeq/xjvRo7ZEDVr5XsX/dx2KfJYLEy+uP6dLbeafwI0RSQA9DcJZRBO6ZrOqq
+         kH4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797823411; x=1798428211;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bF78wvkTkzZY1oJPrVpLtGAwq5zjLqlHgRwxWf4NV/M=;
+        b=NYFQfnuVZ4oq5rDU5JsX413enXpg6GjMMnNANfYItK+PyPXtKVRHewkmiRFhRPksJO
+         XwnZdTE8NUJVPnLBxnDIi8emICsD0xHBpfocEEwWjc/Xox1hw65pDVoEYPaoAd3xlGWG
+         r728ccW4JU7fOZJGzocSVFj/ltJgvp5RU4CAeQE/GoGxjk2l7llSb4mPbJhVlrd17yC6
+         c70/Vcn6Xt/bPgT9Ka0ULCQih3F9FnAaXr5mw+aO3TSqxqts6/IziDFBzymhSVOqhO2f
+         VrufLggioxxDm8S5QiUuhAj1ISI1tPDOTAAgZNQoaRyf2u1hxJ2pYD6NqT1mroY9WrQx
+         pf6g==
+X-Forwarded-Encrypted: i=1; AL+hErGGANYwKQTgZHth2eVKunM6VIMHCBm9J8k5KBA6BxvEDZbdGmkLc+MA39L2k+4hWBbcamslnum3z6k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uED3xXySxZynab+z/aoSaFFLPqfJGk9VG9Mfiti1IBEBG0W0/H+
+	JzJgwGq7b01kCS108hpp7GliKTwfanWzba9Of1MmE9y63doKuSNzjOh9S9uJdJroimlIO5VLBRl
+	Q0RoRbHbwYtM6zk0Sqj4/OQa9hK7MeY2N7Ht/ntViOEjrmTdrFQFox8hu62qGKWI=
+X-Gm-Gg: AZFdTZeLLObgmWuEvsqu6f83/XUe6INnKM73aIL5sqQWWKp0WigB9ChTfMDmUXZOatF
+	cXW6WcXQoXnwkZV6i7Zrz3h0EvBPTCjEU+9jf0+oKiO6L+Gw0KIF39VLqCbTg2ENi9IhYv4DqQE
+	XvKQAzGksuCCmZWKikYM4TutdEmltBuIbvml3lDT1k4WLXfXoLDuEbHIdaO0gYD3dwXfcDo0WBD
+	bi5Cy9j/xGQ7yrNP3eA+BQAV7akbRP9YsPUaXH9uy5ltSVZkED9QeJ/cEM6oh3a8uOxn5oJ35GO
+	q7XIJQYCZZzfF37xQExpZ5qkMe5uGYDSQOuJUwRTAj/2Sac2PyFVnI0v3dGvVKKHepRSaO68ZN7
+	mu6WLGgQEfz6N703EjfOwO1FFMFRbEDahPIol38NBvXX5c53C5ZYzXPPWDo5yo27/15TMn1LVLW
+	AnRUlHXbhRejAe4jFB
+X-Received: by 2002:a17:90a:c093:b0:3bb:82b8:4225 with SMTP id 98e67ed59e1d1-3bb82b84613mr1099782a91.50.1797823410641;
+        Sun, 20 Dec 2026 19:23:30 -0800 (PST)
+X-Received: by 2002:a17:90a:c093:b0:3bb:82b8:4225 with SMTP id 98e67ed59e1d1-3bb82b84613mr1099768a91.50.1797823410143;
+        Sun, 20 Dec 2026 19:23:30 -0800 (PST)
+Received: from [10.218.42.145] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fba4sm4117589b3a.55.2026.12.20.19.23.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 19:23:29 -0800 (PST)
+Message-ID: <171d0bbd-eabf-4d37-8549-748cd0fedc3a@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 08:53:24 +0530
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,207 +116,83 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:19:22 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] PCI: dwc: Do not treat all-ones read as enabled iATU
+To: Jiang Tianyou <jiangtianyou189@gmail.com>, jingoohan1@gmail.com,
+        lpieralisi@kernel.org, kwilczynski@kernel.org, bhelgaas@google.com,
+        mani@kernel.org
+Cc: robh@kernel.org, rathodpriyank@google.com, linux-pci@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261218-pci-dwc-iatu-all-ones-v3-1-25fb839144da@gmail.com>
+ <84a7c06c-843b-4912-9ca7-71d1b47553c2@oss.qualcomm.com>
+ <tencent_515DAEB8ADD55DC97B68F39F77D06824E106@qq.com>
+Content-Language: en-US
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+In-Reply-To: <tencent_515DAEB8ADD55DC97B68F39F77D06824E106@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAwOSBTYWx0ZWRfX392P/RO4FJVL
+ AxdP7vL7f42e9LOeCb5JlUn/n3GzGodkCEkfiSVrFnUm4U+TXILOmBocEplWtKcOtvCDqKJga+9
+ v+/xPjAVPbjfr+5KWYNRh5Yy5H9DUvPuQTJB+RBDdvJCckUIYIgDkWJEurVh/xadWDdW3GOFW+Z
+ z9VAGrNk02FeJLe+L9aW841HJYAcDKQULF2KXmxqcDZK46TOrGFdIewizZlgaOnI9x5LVO+Yhg3
+ 1HnnqPTponMyYqDktb0xiduHsDc4oBEyM7qr8YTObQuAyZFHriH1iVaFDrAWlnrYGp9xSgK3gLn
+ 8wFbpeJbUMGAvYqIc4uXmuinDirvgB+xA0IEkSQC2eqvz28GLX/ncNQwAjkcBpge1w5rVTAp0dw
+ 7Bnh01Q+RC6CWU9vpKcu+vx+u1cRewEVnMyScee98mz/fXZ8uexVYH1KZ8R8ek/LK5/cWAFTlc3
+ 03zkZAC13YWP7qbYyWA==
+X-Proofpoint-ORIG-GUID: t_eHE_4yDtzoZyVbzUE88qjWhq-NYGLj
+X-Proofpoint-GUID: t_eHE_4yDtzoZyVbzUE88qjWhq-NYGLj
+X-Authority-Analysis: v=2.4 cv=SNXXx+vH c=1 sm=1 tr=0 ts=6b289bb3 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=9SsJS8zlPaK1VH-MyUcA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAwOSBTYWx0ZWRfX32bbo7iDvA5N
+ Vgt7eOoDsZYUVClvs2txD9i7fZVPXxygbT4n24b3L1IsVBW+CyuNZTKhGGM4S7H0ooHuF9sH4QR
+ j7b5xTOL7iqXKj235AALtXcjsdr2KrY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 clxscore=1015 spamscore=0 priorityscore=1501
+ phishscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210009
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] pci: pci_bus_reset_iommu_done() called before restoring bridges
-  and VFs
-- [High] pci: unlocked bus reset IOMMU hooks race with device
-  removal/add
-- [Medium] pci: reverse-order IOMMU done breaks SR-IOV PF-before-VF
-  restore
-- [Medium] pci: bus/slot IOMMU reset skips SR-IOV virtual child buses
---
 
-commit 1deaae67fe0e1575487b84f921d4d11876362563
-Author: Jiangtian Feng <fengjiangtian.fjt@alibaba-inc.com>
 
-PCI: Block IOMMU activity during slot and bus resets
+On 12/18/2026 9:06 PM, Jiang Tianyou wrote:
+> On 12/18/2026 7:03 PM, Krishna Chaitanya Chundru wrote:
+>> Still there is no explanation why you will log floods, you might see atmost
+>> one or two logs only, lets for current config access you will see all F's, but
+>> for next transaction you will see link not up and atu setup itself will not be
+>> called.
+>>
+>> dw_pcie_link_up() is indeed racy that is why we are having this patch to
+>> address it, but I don't see why we will see flood of logs.
+>>
+>> Let me know if I miss something here.
+> Hi Krishna,
+>
+> What I observed on Exynos 7420 is not just a one-off race during link
+> down: after a sudden link-down/retrain, the ELBI LTSSM register returns
+> to L0 so dw_pcie_link_up() continues to return true on all subsequent
+> transactions, while the DWC DBI/iATU slave interface remains stuck
+> returning 0xffffffff until the controller is hard-reset.
+>
+> In that state, every subsequent downstream config access (for example
+> during driver error handling or config space reads) passes the link-up
+> check and hits dw_pcie_prog_outbound_atu() repeatedly, which floods the
+> kernel log without ratelimiting.
+Then I would suggest to use dev_err_once.
+> On platforms where it only happens once or twice, dev_err_ratelimited()
+> behaves identically to dev_err().
+My concern is that dev_err_ratelimited()is still overkill for this use case,
+as the message doesn't provide any additional diagnostic information, such as
+AER details.
 
-This commit adds recursive helpers to call pci_dev_reset_iommu_prepare()
-and pci_dev_reset_iommu_done() for all devices affected by
-pci_try_reset_slot() and pci_try_reset_bus().
+- Krishna Chaitanya.
+>
+> Best regards,
+> Jiang Tianyou
+>
 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index 7c6f2aba81443..f533623e98ad3 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -5615,6 +5615,60 @@ static void pci_slot_restore_locked(struct pci_slo=
-t *slot)
->  	}
->  }
-> =20
-> +static void pci_bus_reset_iommu_done(struct pci_bus *bus,
-> +				     struct pci_slot *slot);
-> +
-> +static int pci_bus_reset_iommu_prepare(struct pci_bus *bus,
-> +				       struct pci_slot *slot)
-> +{
-> +	struct pci_dev *dev;
-> +	int rc;
-> +
-> +	list_for_each_entry(dev, &bus->devices, bus_list) {
-> +		if (slot && dev->slot !=3D slot)
-> +			continue;
-> +
-> +		rc =3D pci_dev_reset_iommu_prepare(dev);
-> +		if (rc)
-> +			goto err;
-
-[Severity: High]
-Can this race with concurrent device removal and cause a use-after-free on
-dev->iommu_group?
-
-pci_try_reset_slot() and pci_try_reset_bus() walk bus->devices without
-holding pci_rescan_remove_lock or pci_bus_sem.  pci_slot_trylock() and
-pci_bus_trylock() only take device_lock, which device_del() drops before
-BUS_NOTIFY_REMOVED_DEVICE calls iommu_release_device() and before
-pci_destroy_dev() unlinks dev->bus_list.
-
-CPU0                                 CPU1
-reset_subordinate_store()            pci_stop_and_remove_bus_device_locked()
-  pci_try_reset_bus()                  pci_destroy_dev()
-    pci_bus_reset_iommu_prepare()        device_del(&dev->dev)
-      pci_dev_reset_iommu_prepare()        bus_notify(...REMOVED_DEVICE)
-        group =3D dev->iommu_group             __iommu_group_remove_device()
-                                               iommu_deinit_device(dev)
-                                               iommu_group_put(group)
-        guard(mutex)(&group->mutex)  <-- use-after-free
-
-The unlocked walk also races with list_del(&dev->bus_list).  If a child is
-removed while the reset sleeps between prepare and done,
-group->recovery_cnt leaks permanently and causes future domain or PASID
-attaches on sibling devices to fail with -EBUSY.  A concurrent hot-add
-between prepare and done hits WARN_ON(gdev->reset_depth =3D=3D 0) in
-pci_dev_reset_iommu_done().
-
-Note that callers such as vmd_enable_domain() invoke pci_reset_bus() during
-enumeration where pci_rescan_remove_lock may already be held, so adding
-synchronization here needs care to avoid self-deadlock.
-
-> +
-> +		if (dev->subordinate) {
-> +			rc =3D pci_bus_reset_iommu_prepare(dev->subordinate, NULL);
-> +			if (rc) {
-> +				pci_dev_reset_iommu_done(dev);
-> +				goto err;
-> +			}
-> +		}
-> +	}
-
-[Severity: Medium]
-Does this miss SR-IOV virtual functions placed on virtual child buses?
-
-When VFs span onto another bus number, virtfn_add_bus() allocates a virtual
-child bus via pci_add_new_bus(bus, NULL, busnr).  That bus is linked only
-in bus->children with child->self =3D=3D NULL, so recursing solely through
-dev->subordinate skips it in both pci_bus_reset_iommu_prepare() and
-pci_bus_reset_iommu_done().
-
-ATS-capable VFs on virtual child buses are left unblocked in the IOMMU
-during the slot or bus reset, allowing ATS invalidation timeouts and racy
-attaches.
-
-> +
-> +	return 0;
-> +
-> +err:
-> +	list_for_each_entry_continue_reverse(dev, &bus->devices, bus_list) {
-> +		if (slot && dev->slot !=3D slot)
-> +			continue;
-> +
-> +		if (dev->subordinate)
-> +			pci_bus_reset_iommu_done(dev->subordinate, NULL);
-> +		pci_dev_reset_iommu_done(dev);
-> +	}
-> +	return rc;
-> +}
-> +
-> +static void pci_bus_reset_iommu_done(struct pci_bus *bus, struct pci_slo=
-t *slot)
-> +{
-> +	struct pci_dev *dev;
-> +
-> +	list_for_each_entry_reverse(dev, &bus->devices, bus_list) {
-> +		if (slot && dev->slot !=3D slot)
-> +			continue;
-> +
-> +		if (dev->subordinate)
-> +			pci_bus_reset_iommu_done(dev->subordinate, NULL);
-> +		pci_dev_reset_iommu_done(dev);
-> +	}
-> +}
-
-[Severity: Medium]
-Will walking bus->devices in reverse break SR-IOV PASID and PRI
-re-enablement on VFs?
-
-pci_iov_add_virtfn() appends VFs after their PF on bus->devices, so reverse
-traversal in pci_bus_reset_iommu_done() and the err unwind restores VFs
-before their PF.  On AMD-Vi, pci_dev_reset_iommu_prepare() clears
-pf->pasid_enabled and pf->pri_enabled; re-attaching a VF first causes
-pdev_enable_caps() -> pci_enable_pasid() and pci_enable_pri() to return
--EINVAL because the PF flags are still cleared, leaving PASID and PRI
-permanently disabled on the VFs.
-
-Enabling VF ATS before the PF also violates the hardware PF-before-VF
-bringup order for the shared STU programmed in the PF PCI_ATS_CTRL
-register.
-
-[ ... ]
-
-> @@ -5672,8 +5726,13 @@ static int pci_try_reset_slot(struct pci_slot *slo=
-t)
-> =20
->  	if (pci_slot_trylock(slot)) {
->  		pci_slot_save_and_disable_locked(slot);
-> -		might_sleep();
-> -		rc =3D pci_reset_hotplug_slot(slot->hotplug, PCI_RESET_DO_RESET);
-> +		rc =3D pci_bus_reset_iommu_prepare(slot->bus, slot);
-> +		if (!rc) {
-> +			might_sleep();
-> +			rc =3D pci_reset_hotplug_slot(slot->hotplug,
-> +						    PCI_RESET_DO_RESET);
-> +			pci_bus_reset_iommu_done(slot->bus, slot);
-> +		}
->  		pci_slot_restore_locked(slot);
->  		pci_slot_unlock(slot);
->  	} else
-> @@ -5719,8 +5778,12 @@ static int pci_try_reset_bus(struct pci_bus *bus)
-> =20
->  	if (pci_bus_trylock(bus)) {
->  		pci_bus_save_and_disable_locked(bus);
-> -		might_sleep();
-> -		rc =3D pci_bridge_secondary_bus_reset(bus->self);
-> +		rc =3D pci_bus_reset_iommu_prepare(bus, NULL);
-> +		if (!rc) {
-> +			might_sleep();
-> +			rc =3D pci_bridge_secondary_bus_reset(bus->self);
-> +			pci_bus_reset_iommu_done(bus, NULL);
-> +		}
->  		pci_bus_restore_locked(bus);
->  		pci_bus_unlock(bus);
->  	} else
-
-[Severity: High]
-Should pci_bus_reset_iommu_done() run after pci_slot_restore_locked() and
-pci_bus_restore_locked() instead of before?
-
-Right after the reset, downstream bridges have their bus numbers and
-PCI_ACS_CTRL cleared, and SR-IOV PFs have PCI_SRIOV_CTRL_VFE cleared so VFs
-do not exist in hardware until pci_restore_state() -> sriov_restore_state()
-re-enables VFE and sleeps 100ms, and pci_bus_restore_locked() waits for
-subordinate buses.
-
-Calling pci_bus_reset_iommu_done() beforehand triggers immediate config
-accesses and ATC invalidations on unreachable subordinate devices or
-non-existent VFs (such as ATC invalidation timeouts in
-arm_smmu_enable_ats(), corrupted dev_data->ats_qdep and -EINVAL from
-pci_enable_pasid() on AMD-Vi).  Unblocking the IOMMU before the 100ms+
-bridge and SR-IOV restore waits also re-opens the ATS invalidation timeout
-window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221010351.2458=
-971-1-jiangtianfeng@linux.alibaba.com?part=3D1
