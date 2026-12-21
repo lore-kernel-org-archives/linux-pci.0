@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872363;
-	b=lTPX0IjBmfQsCNk+LXXuvZuFO8zdmAsIV/GgK7mqJqsGbn7Dy8nwWZjIwCEVtNfFtepF
-	 W7gLhOHbz0yUVEG2Ane2pzhZcicBS3Dy0mhD+4lgODaw/yAS24Xp1JcxSyEV6tKDHy4Y6
-	 13C2ZnzpSxm/gb626Ehwz3CduPWJk54rThckf/fgG/IZfH4UivEawjgD2soGRsY3xVkFt
-	 jqzEMCZtkCmMvS9NTlOCc0Z/i3+PQ9SxHmPXbjE/8nRCGwFTNZ/5csuHOCD76txmoueAW
-	 0/DOkTTZ+s9+5qgtJqH8TNTt8qFaW577V8ncVuaFMnWS6Lw570tVJtuARXZa/xM0h2g==
+	t=1797872369;
+	b=Dim2UAVjPs+RohwwOhIKzDeY8awosQ6N8YkVW+fp7Z2jfW+UZlUxzF8SEvI9U6o0woQS
+	 ownuWBg5TFqU43dRXVItTOcNShM16xh7GqUedCpDUeIn97GhHZt6Jqy8P/NxIS3v3GbAM
+	 4magc3yGN27BQd1v9c2XHtCjZmS8w7POvckzErsQeECRzztqoIrOxq8i2xXMnVvFfLUaF
+	 klSqc8Avjx+iCs/rFf1cYV+Jg9/6NZl3ZKevnMiaGfQMUnbH2/mjqx25IgpAVcbCsqeFx
+	 9zBmNFB/WUCDMzqUZPzxlxYh+mNJQLdLvDVKbUC9rTszKi0MFmJz+iXzLw5Pm0ud99g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872369;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ppmSLeBaz21egTRmSjJodJ+PxvgMdIJviDpCMW1eT4g=;
-	b=2x94+o0Uus1O0NTeE1blV5BDs3ZsVL0cgLZnXvxEuJsP2H929RrmP/2IPaMKJ4lWWAiS
-	 Ld6t6lS/zr00bOdifmojFGJxKMDTGwX3hGzme7wWeCkVYOc9NMGvt+rNMvunVXy7rBOnr
-	 H4l+Fvcf4j7zQZheT/p0PCUh9bc4LHN1G6ESDjuVfpvLAkdAW4/OUZgMEIequSEhNpOEc
-	 MmjjMeL7z/yu4BS0qVrPC+HRvuupuCqCW8Avx9rFags8sJqC05QOA1BAuoiwr0MwZazUi
-	 flMd7WEkacUIuutug5UG1Yl5Fq44ZhvcMSeWJvGXkXG2Iq88e9ie6cVRI7rsYZDA1qA==
+	bh=UKOaraLSBgTsH2LHIg5cHz3MFKkvDAmYnr90+zWaLg8=;
+	b=Aq1V5MHn3YSBzFLXD/1Ne+Hjhny4QQqAFNEjWMJlhSFqwIe2cpSl8S80UpPJbn0BhMtK
+	 lzriziMlU4S3oNCWHSsl7cuh5iQsA5I0k7s9IIrVVY092woBfAOMw9JKCr8UGSwiA8Yjh
+	 rSlrZYRBoR+d/570MkpT96bEDVAaPQ2KINlXG+kPJnMW/WmEgctSogeabXRWNrNJbvKaW
+	 DztlMHzT/bkkT28SN87WOXPEp0kOlb5s+268u3AFo1+MzNEdW0UYWmhJezJVc15HXFxJ6
+	 u2Sfp5YMrdDKE+EkdZxSX4e/QgcUJdyF7HqqHLeP18kykVrjTo5zNJbdZHpg/4SAOzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XizZ9BbD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElukARTc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D79CD606A31A;
-	Mon, 21 Dec 2026 16:59:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D240606A330
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 16:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XizZ9BbD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CAF71F000D9;
-	Mon, 21 Dec 2026 16:59:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElukARTc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22D61F000D9;
+	Mon, 21 Dec 2026 16:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872363;
-	bh=ppmSLeBaz21egTRmSjJodJ+PxvgMdIJviDpCMW1eT4g=;
+	s=k20260515; t=1797872369;
+	bh=UKOaraLSBgTsH2LHIg5cHz3MFKkvDAmYnr90+zWaLg8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XizZ9BbDVcmhG26PFIbLCY4vAXZtWVsOxRyiw28ib+juXJSH5vi5pxuX788QWZBjj
-	 29u0E8702wXJTr9GGz8be0+4O/SlcXlugU/60eq93uWPS/DcIkqn5L+GaxNunRYf+L
-	 RsmIcBfmGzZGmAC1+OdDBB0XuTbL6iET2Hbrd2D2+Tb7LftyaoqtJdhFXpMyCxKjOf
-	 ELUcWUTtONdemK8uizqxhr+sxPkZhCE9+Cr6o7e/a08hvDRwQxn/sgxksbzZCmZnnX
-	 dwXhQVCm63BCeeMoYcUrsxkK8+Hfp3AQ8q1jXMNLcKkqlFndLOraGiAp9cbWPeV+ZC
-	 RRCCPZzwTEkXQ==
-Message-ID: <sashiko-outbox-281986@kernel.org>
+	b=ElukARTcM/izcrqlcLyPPPxiahY3gcEOmILSFMCPL9naGtE8GQjLy4I3cO5ea+yj+
+	 2rJ+oSh8vXSS5uudYfNurk8zmpirom4uGKwOk8pja9oUBXr8idrVfKXY6YFSNYsp7I
+	 YR0Phtl/9Kemq4ZlJzr/zrMcK19Qra1rzpaiJWW9xG0jDmzVdqP6NE7e7qpsjlIGJI
+	 CBhpfhsKSs735RnZWV7ebdjQHccL+v4KxQnc6lfxHWv3uvlTuPy+i8V2EIrRKZ4CmQ
+	 3/KIc3KyVDyyFmwVKJLVBvWUo6OXRbGUrwyWJRrzWE6bxM7xS4rSvxjTcIq4OAYz2I
+	 U2FocoIWtEHqA==
+Message-ID: <sashiko-outbox-281987@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/3] dt-bindings: PCI: qcom,pcie-sa8255p: Add
- optional global interrupt
+Subject: Re: [PATCH v6 0/3] arm64: dts: qcom: Add PCIe support for Nord
+ GearVM platforms
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221-nord-pcie-fw-dt-v6-1-373b2dc73f48@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261221-nord-pcie-fw-dt-v6-0-373b2dc73f48@oss.qualcomm.com>
 References: <20261221-nord-pcie-fw-dt-v6-0-373b2dc73f48@oss.qualcomm.com>
- <20261221-nord-pcie-fw-dt-v6-1-373b2dc73f48@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,65 +60,18 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 16:59:22 +0000
+Date: Mon, 21 Dec 2026 16:59:28 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: PCI: global IRQ added to qcom,pcie-sa8255p
-  without PARF reg
---
+Sashiko has finished reviewing this 3-patch series:
 
-commit 4807df782f86125ef8ab1a296474fa81fbc1dfdc
-Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+- Patch 2: no issues found.
+- Patch 1 ("dt-bindings: PCI: qcom,pcie-sa8255p: Add optional gl..."): 1
+  potential issue (1 Medium)
+- Patch 3 ("arm64: dts: qcom: nord: Enable PCIe controllers for..."): 1
+  potential issue (1 Low)
 
-dt-bindings: PCI: qcom,pcie-sa8255p: Add optional global interrupt
-
-This commit extends the qcom,pcie-sa8255p PCIe root complex binding to
-allow an optional ninth interrupt named "global" in addition to the
-eight MSI interrupts.
-
-> diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml=
- b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> index 1f2d098b86384..fb99741a1e88c 100644
-> --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
-> @@ -36,9 +36,10 @@ properties:
-> =20
->    interrupts:
->      minItems: 8
-> -    maxItems: 8
-> +    maxItems: 9
-> =20
->    interrupt-names:
-> +    minItems: 8
->      items:
->        - const: msi0
->        - const: msi1
-> @@ -48,6 +49,7 @@ properties:
->        - const: msi5
->        - const: msi6
->        - const: msi7
-> +      - const: global
-
-[Severity: Medium]
-Can a driver service the global interrupt without access to the parf
-register space?
-
-This schema restricts reg to a single PCI ECAM configuration space entry
-with no parf region (unlike qcom,sa8255p-pcie-ep.yaml).  In
-pcie-qcom.c, qcom_pcie_global_irq_thread() needs parf MMIO registers
-(PARF_INT_ALL_STATUS and PARF_INT_ALL_CLEAR) to inspect and clear it.
-
-Without parf or another status/ack interface, a driver implementing this
-binding cannot mask, inspect, or acknowledge the level-triggered global
-interrupt, risking an interrupt storm if it asserts.  Today
-qcom_pcie_probe() returns early in firmware_managed mode and ignores it.
-
-If the OS is meant to handle controller events via this interrupt, reg
-would also need to expose parf; if firmware exclusively owns parf and
-link state in firmware-managed ECAM mode, should the global interrupt be
-omitted from this binding instead?
+Detailed reviews have been sent as separate replies to patches 1 and 3.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-nord-pcie-=
-fw-dt-v6-0-373b2dc73f48@oss.qualcomm.com?part=3D1
+fw-dt-v6-0-373b2dc73f48@oss.qualcomm.com
