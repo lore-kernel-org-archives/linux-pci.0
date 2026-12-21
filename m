@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797815043;
-	b=usVJByEojy0P+wxTKow9Z2LI8cS/P2T/5gZT1kvWbHbr1d5C2i2h7jUBmzgmIPs5Be5d
-	 +/PQd9QV/5t/tES6/5wrfy8XAc7zUfxk3nVF9cGntcThXxk6LKph8/WMaLwkw3/6LYCEX
-	 tK06fnxopfo/vSYtD6gfalUomrTOeRp6SlELbdR28W2BSV1e5qeqJSDdbirRZ5b+WNrus
-	 nKLRM9vKmGkaJYeFJGeetOqntKa8idbwAAgh8gSrkf1oO9TDCoUpxX5wGOQAUD5cjWp5g
-	 IR+ah81FwRl4d7HZIG6hp6uO61wbA57pJofdh8fOGI/oL8nx9J2jRSjC39yxXj3ZTyw==
+	t=1797815499;
+	b=uXeL3ISJaoHo3R2A2StjGK9mBxyv+NzbOGEU7XNhxbUSuXVRjRvKDuPmzUQFiUQmsMr1
+	 EAZ5Sou+Wh3lhWwVij6REFEBp3/+B6PutyjKyYxCDo1S0YP/wfG1Yu4nYfqWaeD7k2ltz
+	 fZygZOwFV8QNgXUe5YQZVrGCWQ+DA9fxatwPtqdtQt3DWPV56hAuNl231vp5Gwf8fyDrQ
+	 XA6FZgfrEktJBmXFdjRNsSbg21xAsE4INDdPinMcZhOQ/0ThGAiKoZy/Smpf+x3gAqZe/
+	 5oIEEOUooDfcsY0+hEjEBNfr5LNAnP0lIQHj4B8VDSoDqOboI4/h404rk+mqb4dyioQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815043;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1/BH28fc7dTHMzT4Xb4oLftjym/9fxf7RbQP5Q+FHn0=;
-	b=NZQFcjebqktAwqeCSaUXipyr60UcLVVDui5P1m74/I9cfFDOu5gEGeWZznaUlDvK2r+B
-	 UxMw2ny6zt7Qgz4rFi36mq1U/1MembaY6J1u6SQNWHju///6l45N/D7Lg84pcuiioIBJI
-	 IVWFyG8l9ADLitiVAVSPA8ZNjiSqvPcpwycQOnX6RwsyyW7AcCDNEcJ07Bn9BuOT7Wx3L
-	 pd1xBm5MlxpScESVaYbDDbeNr221q+M+ITbqE/0DZxTS5C92zPAsDzeqa3ybZ1ibH388d
-	 8Q8L7bbgrOY0FFN4svk6gofTjMt6gBjGBp2TEXuHqeMMmUoTUWszjKjAq3aQ93wNtlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815499;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fuaFmzQZkg93HB0u6tejLW15r9w5DsyJHn+hZaMW2mo=;
+	b=fDsUi9yILAJ0IDpjeZ7R/gc48AdVpJVYwdR8UTzT9FYnSpu4CGdAyj2k63sp8W0pzWeg
+	 eMWTwdbiT2PXe2fVyLlIVTYXAfCNrRvw2LKUWZz04rwTvP0cKLc+Tc2Gcd2jVm7/EF00v
+	 eQYV/3gbtuVpmwJbTYFkiRvarII2/u2I4knibXkNhN3SDsqoQFjzeoqVrZCm9ld3OIOgR
+	 5eQqD5CjLcZ42ueXMomYeqaRCwb59HAu2qmUwqmkwyLXcEcU9i/FvgKfQyZKOYrNkT4yx
+	 Yn+IJpIAX/5mei9A25w5Wqj5hjzCQnlIXij1eUK1jkX7z8Ay168Q4lnsmK1/b6DVAsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=deFrKeI6;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH5z3HMw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C904606A333;
-	Mon, 21 Dec 2026 01:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C904606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D75606A31A
+	for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 01:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=deFrKeI6
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797815040; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=1/BH28fc7dTHMzT4Xb4oLftjym/9fxf7RbQP5Q+FHn0=;
-	b=deFrKeI6T4V1yKnnvs6tNawc/ZVw/H51Dd6TbrEx3G2fDtbN+Hnt6YVPEidm0AENGPkaowbWbHuXt6qS7pOHjFqYjRabNqLjc3y6q0tmyTKh5Sp6rAWFqJvA21GetQpwjTmlWITBP1NnYGPq9g+Mu63A3CISxJPgND/861rjAn4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R601e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHjsppF_1797815036;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHjsppF_1797815036 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 09:03:59 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Cc: bhelgaas@google.com,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	nicolinc@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <fengjiangtian.fjt@alibaba-inc.com>
-Subject: [PATCH 2/2] PCI: Add KUnit tests for slot and bus reset IOMMU handling
-Date: Mon, 21 Dec 2026 09:03:50 +0800
-Message-ID: <20261221010351.2458971-2-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221010351.2458971-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH5z3HMw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33DD21F000D9;
+	Mon, 21 Dec 2026 01:11:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797815499;
+	bh=fuaFmzQZkg93HB0u6tejLW15r9w5DsyJHn+hZaMW2mo=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=IH5z3HMw+0rDErvfhFO2RVHm0ngMPgeekiGDvQmSFZOTggGC47a/ohPoJpmC33pcA
+	 pMStkqJvMbISYm1ndOw9r8etxNEzMqJ4jkX09162ugLhuxagZ92gTHw4Obb2c0S/C7
+	 +bXSNH84PQuoTIjVKAMhrk6FEnIampV7WXv0kcWuTCvOD6xvYr+jBYAj2M9DtYGLW0
+	 BQYwaJdFDleFIW8WPpRGr7aqMlLkLCw4o8Peh63YOJLDJYwpjeMSQNBwfp+rduuYEZ
+	 EhgJTmLfPFDW/opa4gnD3rScnDvCGr+mHsbfvMjLuD0NvZAW5han7r/VCLTwT+XPJe
+	 AU+hiuG8EHACw==
+Message-ID: <sashiko-outbox-280798@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] PCI: Add KUnit tests for slot and bus reset IOMMU
+ handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
+In-Reply-To: <20261221010351.2458971-2-jiangtianfeng@linux.alibaba.com>
 References: <20261221010351.2458971-1-jiangtianfeng@linux.alibaba.com>
+ <20261221010351.2458971-2-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -67,297 +60,44 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 01:11:38 +0000
 
-From: Jiangtian Feng <fengjiangtian.fjt@alibaba-inc.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: PCI_KUNIT_TEST missing if !KUNIT_ALL_TESTS prompt condition
+--
 
-Add tests for the recursive IOMMU prepare/done helpers used by slot and
-bus resets. The tests run without PCI hardware and verify the order of
-operations, slot filtering, subordinate buses, and rollback when prepare
-fails on the first device, in a subordinate tree, or after an entire
-subtree has been prepared.
+commit 57af74c7f3555f6dabfc15bf1fe080b5cdbb80f3
+Author: Jiangtian Feng <fengjiangtian.fjt@alibaba-inc.com>
 
-Use the KUnit static-stub interface for the IOMMU prepare/done hooks so
-that each call can be recorded and failures can be injected without
-changing the production helper interfaces.
+PCI: Add KUnit tests for slot and bus reset IOMMU handling
 
-Qoder assisted with development of the test implementation.
+This commit adds KUnit tests for the recursive IOMMU prepare and done
+helpers used during PCI slot and bus resets, using KUnit static stubs to
+record call order and inject failures.
 
-Signed-off-by: Jiangtian Feng <fengjiangtian.fjt@alibaba-inc.com>
----
- drivers/iommu/iommu.c        |   5 +
- drivers/pci/Kconfig          |  10 ++
- drivers/pci/pci.c            |   4 +
- drivers/pci/pci_kunit_test.c | 197 +++++++++++++++++++++++++++++++++++
- 4 files changed, 216 insertions(+)
- create mode 100644 drivers/pci/pci_kunit_test.c
+> diff --git a/drivers/pci/Kconfig b/drivers/pci/Kconfig
+> index 0c7408509ba24..fe019a646a68e 100644
+> --- a/drivers/pci/Kconfig
+> +++ b/drivers/pci/Kconfig
+> @@ -271,6 +271,16 @@ config VGA_ARB_MAX_GPUS
+>  	  Reserves space in the kernel to maintain resource locking for
+>  	  multiple GPUS.  The overhead for each GPU is very small.
+> =20
+> +config PCI_KUNIT_TEST
+> +	bool "PCI core KUnit tests"
+> +	depends on KUNIT=3Dy && IOMMU_API
+> +	default KUNIT_ALL_TESTS
 
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index b486b8bbd1fc..f542a57adb0f 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -35,6 +35,7 @@
- #include <linux/msi.h>
- #include <uapi/linux/iommufd.h>
- #include <linux/generic_pt/iommu.h>
-+#include <kunit/static_stub.h>
- 
- #include "dma-iommu.h"
- #include "iommu-priv.h"
-@@ -4039,6 +4040,8 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
- 	void *entry;
- 	int ret;
- 
-+	KUNIT_STATIC_STUB_REDIRECT(pci_dev_reset_iommu_prepare, pdev);
-+
- 	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
- 		return 0;
- 
-@@ -4150,6 +4153,8 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
- 	unsigned long pasid;
- 	void *entry;
- 
-+	KUNIT_STATIC_STUB_REDIRECT(pci_dev_reset_iommu_done, pdev);
-+
- 	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
- 		return;
- 
-diff --git a/drivers/pci/Kconfig b/drivers/pci/Kconfig
-index 0c7408509ba2..fe019a646a68 100644
---- a/drivers/pci/Kconfig
-+++ b/drivers/pci/Kconfig
-@@ -271,6 +271,16 @@ config VGA_ARB_MAX_GPUS
- 	  Reserves space in the kernel to maintain resource locking for
- 	  multiple GPUS.  The overhead for each GPU is very small.
- 
-+config PCI_KUNIT_TEST
-+	bool "PCI core KUnit tests"
-+	depends on KUNIT=y && IOMMU_API
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Build unit tests for PCI core reset handling. The tests cover IOMMU
-+	  preparation and cleanup for slot and bus resets, including error
-+	  unwinding and subordinate buses. The tests run during boot when enabled.
-+	  Say N unless developing the PCI core.
-+
- source "drivers/pci/hotplug/Kconfig"
- source "drivers/pci/controller/Kconfig"
- source "drivers/pci/endpoint/Kconfig"
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index f533623e98ad..afe854e9160d 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -7009,3 +7009,7 @@ static int __init pci_realloc_setup_params(void)
- 	return 0;
- }
- pure_initcall(pci_realloc_setup_params);
-+
-+#ifdef CONFIG_PCI_KUNIT_TEST
-+#include "pci_kunit_test.c"
-+#endif
-diff --git a/drivers/pci/pci_kunit_test.c b/drivers/pci/pci_kunit_test.c
-new file mode 100644
-index 000000000000..2dbcd5f5db96
---- /dev/null
-+++ b/drivers/pci/pci_kunit_test.c
-@@ -0,0 +1,197 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <kunit/test.h>
-+#include <kunit/static_stub.h>
-+
-+#define RESET_EVENT(op, id) (((op) << 8) | (id))
-+
-+struct reset_test_fixture {
-+	struct pci_bus bus[2];
-+	struct pci_dev dev[6];
-+	struct pci_slot slot[2];
-+	u16 events[32];
-+	unsigned int nr_events;
-+	int fail_id;
-+};
-+
-+static int reset_test_prepare(struct pci_dev *pdev)
-+{
-+	struct kunit *test = kunit_get_current_test();
-+	struct reset_test_fixture *fx = test->priv;
-+	unsigned int id = pdev->devfn;
-+
-+	if (fx->nr_events < ARRAY_SIZE(fx->events))
-+		fx->events[fx->nr_events++] = RESET_EVENT('P', id);
-+	return id == fx->fail_id ? -EIO : 0;
-+}
-+
-+static void reset_test_done(struct pci_dev *pdev)
-+{
-+	struct kunit *test = kunit_get_current_test();
-+	struct reset_test_fixture *fx = test->priv;
-+	unsigned int id = pdev->devfn;
-+
-+	if (fx->nr_events < ARRAY_SIZE(fx->events))
-+		fx->events[fx->nr_events++] = RESET_EVENT('D', id);
-+}
-+
-+static int reset_test_init(struct kunit *test)
-+{
-+	struct reset_test_fixture *fx;
-+	int i;
-+
-+	fx = kunit_kzalloc(test, sizeof(*fx), GFP_KERNEL);
-+	if (!fx)
-+		return -ENOMEM;
-+
-+	INIT_LIST_HEAD(&fx->bus[0].devices);
-+	INIT_LIST_HEAD(&fx->bus[1].devices);
-+	for (i = 0; i < ARRAY_SIZE(fx->dev); i++) {
-+		struct pci_bus *bus = i < 4 ? &fx->bus[0] : &fx->bus[1];
-+
-+		fx->dev[i].devfn = i;
-+		fx->dev[i].bus = bus;
-+		list_add_tail(&fx->dev[i].bus_list, &bus->devices);
-+	}
-+	fx->dev[0].slot = &fx->slot[0];
-+	fx->dev[1].slot = &fx->slot[1];
-+	fx->dev[2].slot = &fx->slot[0];
-+	fx->dev[3].slot = &fx->slot[0];
-+	fx->dev[2].subordinate = &fx->bus[1];
-+	fx->dev[4].slot = &fx->slot[1];
-+	fx->dev[5].slot = &fx->slot[1];
-+	fx->fail_id = -1;
-+	test->priv = fx;
-+	return 0;
-+}
-+
-+static void reset_test_activate_stubs(struct kunit *test)
-+{
-+	kunit_activate_static_stub(test, pci_dev_reset_iommu_prepare,
-+				   reset_test_prepare);
-+	kunit_activate_static_stub(test, pci_dev_reset_iommu_done,
-+				   reset_test_done);
-+}
-+
-+static void reset_test_deactivate_stubs(struct kunit *test)
-+{
-+	kunit_deactivate_static_stub(test, pci_dev_reset_iommu_prepare);
-+	kunit_deactivate_static_stub(test, pci_dev_reset_iommu_done);
-+}
-+
-+static void reset_test_expect_events(struct kunit *test, const u16 *expected,
-+				     unsigned int count)
-+{
-+	struct reset_test_fixture *fx = test->priv;
-+	unsigned int i;
-+
-+	KUNIT_EXPECT_EQ(test, fx->nr_events, count);
-+	for (i = 0; i < min(fx->nr_events, count); i++)
-+		KUNIT_EXPECT_EQ(test, fx->events[i], expected[i]);
-+}
-+
-+static void reset_test_slot_prepare_done(struct kunit *test)
-+{
-+	static const u16 prepare[] = {
-+		RESET_EVENT('P', 0), RESET_EVENT('P', 2), RESET_EVENT('P', 4),
-+		RESET_EVENT('P', 5), RESET_EVENT('P', 3),
-+	};
-+	static const u16 done[] = {
-+		RESET_EVENT('D', 3), RESET_EVENT('D', 5), RESET_EVENT('D', 4),
-+		RESET_EVENT('D', 2), RESET_EVENT('D', 0),
-+	};
-+	struct reset_test_fixture *fx = test->priv;
-+	int rc;
-+
-+	reset_test_activate_stubs(test);
-+	rc = pci_bus_reset_iommu_prepare(&fx->bus[0], &fx->slot[0]);
-+	KUNIT_ASSERT_EQ(test, rc, 0);
-+	reset_test_expect_events(test, prepare, ARRAY_SIZE(prepare));
-+	fx->nr_events = 0;
-+	pci_bus_reset_iommu_done(&fx->bus[0], &fx->slot[0]);
-+	reset_test_expect_events(test, done, ARRAY_SIZE(done));
-+	reset_test_deactivate_stubs(test);
-+}
-+
-+static void reset_test_bus_prepare_done(struct kunit *test)
-+{
-+	static const u16 prepare[] = {
-+		RESET_EVENT('P', 0), RESET_EVENT('P', 1), RESET_EVENT('P', 2),
-+		RESET_EVENT('P', 4), RESET_EVENT('P', 5), RESET_EVENT('P', 3),
-+	};
-+	static const u16 done[] = {
-+		RESET_EVENT('D', 3), RESET_EVENT('D', 5), RESET_EVENT('D', 4),
-+		RESET_EVENT('D', 2), RESET_EVENT('D', 1), RESET_EVENT('D', 0),
-+	};
-+	struct reset_test_fixture *fx = test->priv;
-+
-+	reset_test_activate_stubs(test);
-+	KUNIT_ASSERT_EQ(test, pci_bus_reset_iommu_prepare(&fx->bus[0], NULL), 0);
-+	reset_test_expect_events(test, prepare, ARRAY_SIZE(prepare));
-+	fx->nr_events = 0;
-+	pci_bus_reset_iommu_done(&fx->bus[0], NULL);
-+	reset_test_expect_events(test, done, ARRAY_SIZE(done));
-+	reset_test_deactivate_stubs(test);
-+}
-+
-+static void reset_test_slot_prepare_failures(struct kunit *test)
-+{
-+	static const struct {
-+		int fail_id;
-+		u16 events[10];
-+		unsigned int count;
-+	} cases[] = {
-+		{ 0, { RESET_EVENT('P', 0) }, 1 },
-+		{ 4, { RESET_EVENT('P', 0), RESET_EVENT('P', 2),
-+		       RESET_EVENT('P', 4), RESET_EVENT('D', 2),
-+		       RESET_EVENT('D', 0) }, 5 },
-+		{ 3, { RESET_EVENT('P', 0), RESET_EVENT('P', 2),
-+		       RESET_EVENT('P', 4), RESET_EVENT('P', 5),
-+		       RESET_EVENT('P', 3), RESET_EVENT('D', 5),
-+		       RESET_EVENT('D', 4), RESET_EVENT('D', 2),
-+		       RESET_EVENT('D', 0) }, 9 },
-+	};
-+	struct reset_test_fixture *fx = test->priv;
-+	int i, rc;
-+
-+	reset_test_activate_stubs(test);
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		fx->nr_events = 0;
-+		fx->fail_id = cases[i].fail_id;
-+		rc = pci_bus_reset_iommu_prepare(&fx->bus[0], &fx->slot[0]);
-+		KUNIT_EXPECT_EQ(test, rc, -EIO);
-+		reset_test_expect_events(test, cases[i].events, cases[i].count);
-+	}
-+	reset_test_deactivate_stubs(test);
-+}
-+
-+static void reset_test_bus_prepare_failure(struct kunit *test)
-+{
-+	static const u16 events[] = {
-+		RESET_EVENT('P', 0), RESET_EVENT('P', 1), RESET_EVENT('P', 2),
-+		RESET_EVENT('D', 1), RESET_EVENT('D', 0),
-+	};
-+	struct reset_test_fixture *fx = test->priv;
-+
-+	reset_test_activate_stubs(test);
-+	fx->fail_id = 2;
-+	KUNIT_EXPECT_EQ(test, pci_bus_reset_iommu_prepare(&fx->bus[0], NULL),
-+			-EIO);
-+	reset_test_expect_events(test, events, ARRAY_SIZE(events));
-+	reset_test_deactivate_stubs(test);
-+}
-+
-+static struct kunit_case reset_test_cases[] = {
-+	KUNIT_CASE(reset_test_slot_prepare_done),
-+	KUNIT_CASE(reset_test_bus_prepare_done),
-+	KUNIT_CASE(reset_test_slot_prepare_failures),
-+	KUNIT_CASE(reset_test_bus_prepare_failure),
-+	{}
-+};
-+
-+static struct kunit_suite reset_test_suite = {
-+	.name = "pci_reset_iommu",
-+	.init = reset_test_init,
-+	.test_cases = reset_test_cases,
-+};
-+
-+kunit_test_suite(reset_test_suite);
--- 
-2.47.3
+[Severity: Low]
+Should this prompt be conditional on !KUNIT_ALL_TESTS?
 
+Because the symbol stays visible when CONFIG_KUNIT_ALL_TESTS is enabled,
+an existing .config that already has CONFIG_PCI_KUNIT_TEST unset will
+keep that user value and ignore default KUNIT_ALL_TESTS.  Per
+Documentation/dev-tools/kunit/style.rst, KUnit options that default to
+KUNIT_ALL_TESTS should use "if !KUNIT_ALL_TESTS" on the prompt.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221010351.2458=
+971-1-jiangtianfeng@linux.alibaba.com?part=3D2
