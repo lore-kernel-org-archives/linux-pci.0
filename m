@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963877;
-	b=4DEMZ4fAbjypdgWcF3xhPHPSgjxfMFCqtFlO5bJPJZy8559ebjaULZ4oVgZJ7cf5aqeL
-	 +KuFzaC8n2IFZmsozEx3NrWFb6h+kwPTvLgRBW/FkSEcrUYQkssgytb3Dh25l5Cill4cK
-	 NOG258NkebmmQgoNneW+mXX+Oz/OOGXSytzbuv1Y2C8OcY4N/mJuBx6IM4BIQVALhGemG
-	 qJqCFKxd3k7FGgMNs1TFPQBUe10jt7cvgwJoFK6JKQsfHt3vTpXl1YS/fpwvh+oA1t01H
-	 QDEnf0XkuNCNA5dd9B5utFEqeVEH5ji5CCh5R2tefYp2sVIPo02FrBIA0ZZsag2Elag==
+	t=1797965932;
+	b=WOvb6Gky8wdO9VdxYVdTdXLsCk1hMqlRMqUGXQ46gPIyf6phUIDp6BHfQZSvMWTgOV8Q
+	 S2bUcSNQYH406DokYLOek1BpIIU8MoNw2MX/BfgbfZ56+j/KmyYww8AZ90dz3WcBsM9EX
+	 KtStjvXi/ezWPrMfOEprdGK5A7EBwE8S6XcDxfxuGm5jB3f1fx3xmF0QSptQmLg3SfWM6
+	 ZTnsoqy9qjdRSjuFndqy5f4acXvR0Ugo9NZ+kSvwr7E8m06TaJuVsODRtbrzGzJfkQo3r
+	 vW9cvxftETCCUJRn7p93oVf/JvWL5BeHGpBlWg51/iOTo13SYh2gDe47m6aEDFIX/PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965932;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=xw3YFUu9mBiJ12kV6R8N71K1oeQm0jBhuPwHrzFP3j0=;
-	b=3XGa6V/fLR9xjqj78JcRjGeaGNE+UrkXwUdYyxeh8oHezAJW6rPxKNX8a8bZb48CiSHM
-	 bQRe85RoI+MTGDdmGkkrenPHJZ9K7cSFxTD1VyPvx9pdEVYbFXIumShNCaEUxU0EjbGej
-	 1o31V7uCeJbFMNYbO+F2mkFoa8o4c8jRgzXMP5AS6mJLw8yzgh6leIx2wd8PH7Bgxj6Kj
-	 EH8U1vrii76D2lZ+s1w2zC3zC/UwrxcjDZyFAKFWh73Z0xqeg1IFw4Dy3JsnSM9CtC4qN
-	 pfCiCRzaUqGFt45uPho/4xyN75lYUb4KDShNO8dg318POjqQdJA6T8MB+Al6gR+G5jQ==
+	bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
+	b=VZllQVZAybq69k8882FBavJ5DHe/Tnsl+JU6dkpO2CZhxvmMy8HH9oxjjU7H1eRArYTU
+	 ZHaKMRBP/zpGd0KkHzRXjA5a8ILOphGvpkNrH0wKGSmvjuNcsefyNOiq9nCCWayEo1SGG
+	 QUp00niEuS023ZII8ixPI+dQKAYie0Tmb+1TLh0KelsWrS3M3cXcdY2ljkLxUnCHrJ7IR
+	 hByNsrTmiIJ05qkdRLcAPAkeN+ImExdA4b7XfgV51FvUzddjoznvK8UbNzXsFZD6jIrUR
+	 9kjYQCCFpw9ZctO98Q9rskBm5ljJ4Dfw+BuPs/AR9g6IGirUityNKAkD9PHfW9+yMOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BnIG5EjI;
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o1QTfFaA;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F5B606A685
-	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 18:24:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F5B606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B48A606A33A
+	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 18:58:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B48A606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BnIG5EjI
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e28c8219d9so881646b3a.2
-        for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 10:24:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o1QTfFaA
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f400b34631so17421055ad.2
+        for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 10:58:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797963877; x=1798568677; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797965931; x=1798570731; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xw3YFUu9mBiJ12kV6R8N71K1oeQm0jBhuPwHrzFP3j0=;
-        b=BnIG5EjIoGd52ApwpR2CH39H5IWZTkThWYLLzWxRQHXCXX1bDju2Eegj/7FywFhxTs
-         8lU00usfe5RHVoAnl4XBrBGMzXN6z+BNCW5OJo9CD40FdfXHOO3fUop+dirpQMIkeLuC
-         bIdF1CqZy5/G4/3kHXCNj16zCpZJWeNppDetDt4u1dGtRThEtePzSNARLyMJjjXqW7zU
-         vA3Gx7kEiW+i0uzFEQB9BZN3Vue7gU0C/Fp1QsWJbkhap/0zhy5jnyRCJkEgzgn/CgMG
-         6FdunShE7bTPnJOgpYjm6t6nAISTBmb2MLe8GxGoE16CLbaYKKFcbznD3pyuI6K2WJ1h
-         ZT2g==
+        bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
+        b=o1QTfFaACUypejR5wT51C+ogxNGcY8IVSSWDje1+aXUh4OCrj7ea8OPGeUc26dFl8D
+         QtUbcA5Igaj72dix+yspR5iT7GW2jamSFdnTuomGyhOO/h6P1/yMjepZYMQ2eF9SGlG4
+         4lXqQ470/ec/3ZXeMvnouCjSgRJsve77V4UZ7g7slVBrTlY77hj8aKSr6pey/TL410FA
+         na8N9tCWtYStXNAH2HJKxny9A9fDxBYdUNG2GOB4su5PwxyBYJziypbiyL5bHwPYc2KS
+         JxIkpFAlc9acu+l0SrGtyTNtlnyn5XAZKMXDN63fdmNmg3nm9O/+xh/hui16txqSDwuH
+         pvHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797963877; x=1798568677;
+        d=1e100.net; s=20260707; t=1797965931; x=1798570731;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xw3YFUu9mBiJ12kV6R8N71K1oeQm0jBhuPwHrzFP3j0=;
-        b=M3oSj2AOVriW83IREq7HgCme+ZE5/Il+OzmjHfbhmxk5E8SfpCPRPtQhmVSXSTjm2d
-         g9Oo9+ISp2k2Z+ZFfcWiNS37KpuP1FGkHLuVWhmpoCPCgx+UHaGbXZs7NqNUpO63fMT9
-         lU5eWzTGvm4MXh4Znz55TGRekNxf4eQEOnCVKKqxNOSVblYEj2/E7gy8IEB3l99W4tza
-         I0tjR7PgLjZvf0ZMNiqdqCQw4Wp0dmAWtuPcSlTmAZhkbBLvV88DgSu0s79yGtOx781T
-         RcH6GAXM+TowbdDmUiF4OEVnvnMs+RaWY/7jAHtHsC55GTW+LKE8l3OxJ+oQ+vSUryEA
-         qsbw==
-X-Forwarded-Encrypted: i=1; AL+hErGsUyqcQM0lDviNpGKo/MpKLtuXMM9SxgNg3TIheBPRrR7yQCDeSsvm9TivRSDzOKI6m+dBLRtWS0o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQkrMGhgltO6BmEwchxJVgOspolBIChOdF4QHjk7MC6+M/DdXc
-	LYijM4afu5WdaRPS+pWfU7lwOUwb5Ftf4c1V1+mwqZr6pzAnCwIEyKnXLmaMuJpNwgxbmX39W2S
-	yTdukjUiGced4C9FQ7+2hGHtgPrlCeJGsJQ==
-X-Received: from pjzd15.prod.google.com ([2002:a17:90a:e28f:b0:3b9:3d8d:72c1])
+        bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
+        b=22Qoci2xzgmfN14YslvcjThiGKzXyVrIh9DUP8Csz9L8hkm0dEPnUWzFaHlEPxzlUt
+         riMvhLpE/7NEEuA5yGh6VXNIpkE7I09/yAR731yCbekJIqaSn+maPP2Szux9IDfXFey/
+         BjEVltejS3nsvP3q+1ZsxpDMtisHNfDkUCQnd0YO92LaWSAB8GOQc10pThjGNIU8iwcz
+         yY80XMHY3eVleI7h3abMWlss9PqNRgAJ1eK7ngm9KTwTDNNMgD/xzCI1CHzUaCgCo9oX
+         eKNNeX8ipSIrHSpmqdouwS3r514m4DOwaZdGe9+uTPmBYu8UVD1VUQzqSF9uE3vG2+Cj
+         3Ziw==
+X-Forwarded-Encrypted: i=1; AL+hErHYfUnoEEB+yBVkK9OQj4FsGB7fcj8cIpsS0IeQPpWB6LbFwYjyf273P86gSBn3Z/rjtQnkMc+gLhU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4IqbPXyIHDlB9dz+OMcoqwJY05zuAIiot28LEIifjIkVTThWp
+	vZuCfid/I+awHjPXceOiNEKmr/9y3XllvzuLPeE1NrzPl7z8YB2um12MDg07fsQMjx5n3is+kJc
+	h2qsx0n4QtJMIZ6RfqmM39padEHCoIJJMpQ==
+X-Received: from pfbkt22.prod.google.com ([2002:a05:6a00:4bb6:b0:896:c545:14b])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1d51:b0:3a8:c0cd:57f3 with SMTP id 98e67ed59e1d1-3bbbb0e7ce3mr2313998a91.18.1797963876583;
- Tue, 22 Dec 2026 10:24:36 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:24:36 +0000
-In-Reply-To: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
+ 2002:a17:90b:2784:b0:3b3:cde6:d8c8 with SMTP id 98e67ed59e1d1-3bbbb7daaa1mr2796248a91.46.1797965931350;
+ Tue, 22 Dec 2026 10:58:51 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:58:47 +0000
+In-Reply-To: <20261222111803.35010-1-loy.christoph@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,30 +79,26 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
+References: <20261222111803.35010-1-loy.christoph@gmail.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222182436.236534-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/sysfs: Hold device reference across
- device_remove_file_self() in remove_store()
+Message-ID: <20261222185847.321391-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI: hotplug: Assign bridge windows when rescanning
+ non-hotplug bridges
 From: Priyank Rathod <rathodpriyank@google.com>
-To: Gaobin Huang <huanggaobin23@semi.ac.cn>
+To: Christoph Loy <loy.christoph@gmail.com>
 Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
-	Tejun Heo <tj@kernel.org>, Lukas Wunner <lukas@wunner.de>, linux-kernel@vger.kernel.org
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hey Gaobin,
+Hey Christoph,
 
-On Mon, 21 Dec 2026 18:23:06 +0800, Gaobin Huang wrote:
-> Unlike device_schedule_callback(), which took an explicit kobject
-> reference before running asynchronously, device_remove_file_self()
-> breaks the kernfs active protection on the remove attribute without
-> holding a reference on @dev.
++1 on all of Sashiko's findings.
 
-The reference and PCI_DEV_REMOVED guard look solid against both ancestor
-removal and concurrent writes to remove, and keeping pci_dev_put() outside
-pci_rescan_remove_lock avoids any lock-order or release issues.
-
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+Note this also conflicts on pci/next after commit c72fca32f8d1 ("PCI:
+Add pci_bus_size_and_assign_resources()") updated
+acpiphp_native_scan_bridge(), and acpiphp_sanitize_bus(bus) in
+enable_slot() only walks &bus->devices rather than dev->subordinate if
+child BARs end up reset.
 
 Thanks,
 Priyank
