@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797939103;
-	b=p2uXptCZsBEOmMD2Qe5N0EO5ED/2d6g81IsK/7H3+PvXmqUEg6jcwrRWcEJNtPlTmDBq
-	 UQ8CcsxW3zjfl794qW/hE7E7cpVYS0LVdnZapxE3TASbMEvxTGDlHhykWy5FKMrNcDM3w
-	 9Jut+Tv8t6IG39IcaOPDmJmch4rCTupS25BRfAPlUys5CseUwjhZFmTAC0KBAyQDksIgP
-	 IHkKAwi4U55+/+Vw5kBPPDpDzWgTgbKPsbhtY+NG2npZWy4ba7meVb4SEVic9oTHuARDX
-	 io5ksGaPcqe6hvngsgbLqHY4/s11jJeGM+CwhpZY+p+EwnlayL7ikxdfhFXNuUuTeZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=oPH6AeOqeeWKcKWKMvKLz2kcmkw7XvG9HeUWq3EYjLo=;
-	b=Xp3shUlDa6aJ79YJAV4WQvL0VtyNBzPo/V8KPNufu2ybpu2OrNdkxcFTVWCTunFq0iTh
-	 lLv1BPqSF9Q27RdfIePG6cSuXNEDmPLWSEAQNasjLnc8L1FdslQVdIk+FjwZBy2n8EbrQ
-	 ZrBRvNwhQWllrU6AVRSJzIf2B+OaEpdLH7mOSr5OQdTEz4UG7I3bL1o7igFguEfY8InPW
-	 sD3XBANGLE7M4O+J+J5Ee4LKmAFs2at8/hIceQwe37g0UswYL4N9cVLwP0UdBBBSEx//J
-	 gxlZ0+CaSZ0fyWzYHjYzUZor0cY1TTZMy+yYWoxpW4IdBFyvbPVkX1rSLdkjo4lSmug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cUj3Q5Zu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797939252;
+	b=VlffZOxkHAm/g0kvsSho7gad1FQeawn+kDPluk668AGoKThvT5rtenXLM4ehahxyPOs6
+	 f5KvjMviemLhiajvHfMxc+ndmSkuihVcfoxZMSCyGm94fmfzt2eCtncqZcVdtIHw72MwL
+	 IFxjBmt3NKlVLqIt4ubWfDOG/cB5VYiu8zfxjxdgQT3cLlTELbXyQc0n5ctiIQa8OcNvw
+	 wK0a44gGiUkytYp/wB0vBiBJSYLFJxxHtNf1V/fLGONlKyatm7uyJ3/5aJTU87Nf9Uxf6
+	 aXwNIOLF7jy5p/a/jq8NZ0P6/E/GIr0jed9HC3KQduhHLStWa5eS2nnH6JO+4WDzxGw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939252;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BMTpHLb+cM6sqhwtR4548LP/JdQ9eKFtwr2Whut0trs=;
+	b=b4ZKtlE6n51hJY2ijXFwiArIuU/HseiuaPTnQxB7b749e+FYYnfYewA+TChj0sCRtXto
+	 rhHERzKGoeh/bncPWP5UnGnXDHfaxCPlfkEWTpp2TCgiZKPWVq2b2YuPQ5T0GSeqo3wID
+	 i8smHR1TiiXxtEwCGEVmhlitacl3LJKhgzIhk/nqqY4UZ+TebKoAUPgOIGyt30r2/A75f
+	 ML89XHq5tbWmeW/be6FLC2ocOK128nkra+AUNL+979PQYGAEF7NRE4mHrPtg2qZXqPA59
+	 1BVpqGTG14jUiZkfKoS8S5gYDZA18F8gDGSktVZEIeVnImJgtAhN44UvpK2KSXhwQqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g47H2qDt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F349606A31A
-	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 11:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F349606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADAD606A333
+	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 11:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cUj3Q5Zu
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcc8so869422a12.2
-        for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 03:31:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797939102; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NsTl7S2413AYeI0kXLSklblD3XAELlMEaG/rXgPkYyUSHqUKGym5fN9FoEiEDVp5uO
-         jaqDYJm2ohx6QDL0ZXM/DaaCwrQhbswglsc0mOeYXsIAQid9SnwY0mpGP5B5+utExFdD
-         kjROYKg2nOwyxlY4YzjGEXcYh5/6vvauwbRI+7ZTGZc5JwIwMTGgkjbJpfwk5JTGXLxo
-         6nO5kVhlt6IYshO6LA8rNQc8t9EWFgq/E7IdeHwFO8Xfdfrby5GRfP6GhQDzjv+TrPFl
-         wycKAfclzEooNcvRYO2jHq9bauuVt532laa/uJT6t9HHNdwiKjjGBXqIrF1C6jZsQ1dG
-         wOrw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
-         :from:dkim-signature;
-        bh=oPH6AeOqeeWKcKWKMvKLz2kcmkw7XvG9HeUWq3EYjLo=;
-        fh=dWz/7e2o+kJENxZYRukAWvGVb/ON+RpNt9zsQcx3MkA=;
-        b=a/excn+tCeYwlhJwPlFQwFCazL7NVR3l4s4bhaV/yHC1ZlY8wgYUACZTkWb1LQNcF/
-         xyB0RU18sGtv9zck4NZpUcooWMse/q99dFklTMIdjZb4Uv1NWsnByT1nNk6cfnPquFzn
-         hGhi53fP4cyTROOJdIMOio8qTk2Pj02gigJM/AZtzPkiJWml77RAVngo6cyFdf2HnMJY
-         ir6BWFajWCxzMS4fl/xyB2yeOKus5SLTPefvHhUR67bmUhUrITUEBYgoMKws+GNynvmh
-         9k+futwN+qnokB8bmBydDQjgzK9xtqaIDU3a3wmMOYIHbGM+qd6sxgripOKDvGwhopDB
-         DDNg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797939102; x=1798543902; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oPH6AeOqeeWKcKWKMvKLz2kcmkw7XvG9HeUWq3EYjLo=;
-        b=cUj3Q5ZuMB3xmMfpxHtIaOBDfOyXk6WJ/5BVepOaIo817K6JPMeXRDHyvNeh3k/twi
-         tlqbwDARH18ueFfplskE9c/wG2FtaX7r2URMPVAp1tvWFSy/2Ej+zsSGxsj3nwlaf7Zj
-         NTeSVxJnzem8+xwIBqjjeEHAjDR6kKnkG0JZGWZbulQl1ZQd2Vvr0TYtNw7diBCM76LU
-         c0dpJ99eAt9WDSi88ZFIXfRgkqFm9rS0A2/aBzhSsno3X7paE6RA4L9mp11YVkSNA/OH
-         UUEe4WWs4JVnNEpjnbuhsjBto9EVx7EW+sfM2vJh+SJotyY3luwRD8ZALtkXAtDO1NqY
-         E+YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797939102; x=1798543902;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oPH6AeOqeeWKcKWKMvKLz2kcmkw7XvG9HeUWq3EYjLo=;
-        b=h3RQiJjeeVw9cHGaRkOJZ1rEWnnXtogWHc0kLQrN2R2mKOgXdQqvHF3+NaG7IASRUn
-         kAqtJvCvTyFp1oTTJhJFMJjlon7ZXrMuW942m1OnbGxSvNnHJeZNxfkRM/eQ7hssRZb8
-         Jf4jKKAqdDEKAllvaXA8cdB6LNTj3f2XGDlO5eft7OiQXUf/iwQX5O2OXhA/GWgRVXbr
-         aWZxDf9UKeeQ93b1wDh63ODIm2YlTEkVSdMWCkQFJCTyxt2rPCPr0Tor7Vny0mrGTgVb
-         VqoIe7CMXPnCVXXIbcANbEJVQ9BnLQiIzndv0Jo8PMglw6CkJdOn9Ad0T8MHgVvum0TB
-         qenw==
-X-Forwarded-Encrypted: i=1; AL+hErGYCReZe6e2YWyWeG2pAkr4Gp7t+zaPQTIbcdiRiyUw8XJv9NmYKl21816XJmwoE/UAk5z7nzFHl/k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjjtFpfn3IrN3RSh6HYNEXEw9oCkSlhr2s4W85wimjg3IQQeHW
-	cluKf4AdZO2J4MWG1xEZ4tK8n0GUK3sbYbU/fAcke4dxk1SQzPHOioOXnvqo5n5lJfLGHNUlvoK
-	78FHFCCUdPdzWRBbcg01JIDSPhmGrtDk=
-X-Gm-Gg: AZFdTZev1gwtUVZi6VORSBRb3MUobb6gCAolvNz31Z5bPTcIcrUmJx77iV4evrmOtGh
-	TVogal1ZVCr2CKVTvMWc7GUuVRS2K6C1A2VYENWETTi2fqnp5TpGI29TP+XEjU9ofvZigzKCmZe
-	TkR4+0aWxSwOfbZKLRqkTH8Ds48wWqDTuVqG15hpSdA3HVGiI2tBJcQZP/xyP8Bwkuc5Rrd6OU1
-	RzF/lNNz15slLbxkXXAdCeC1mjDfRoZyadmdDYKZ70rNi2GNaSDGMQEAm1Aj8Pa65hNb6OfEKL+
-	BF8YDJjIPYFEcP8QUEO3OR3m2szgafXF55KFIxnbCBczQ0Sy78Q/5/2pzZm8pBI/QWWlFOFQtC8
-	WcpQ+AHWEoz5ZvrC2grztO5mBU2GEhuLn7NS2hLdbelugnQoYZ0LhvO4mf20y65aFiflvfYoy8h
-	Z+/qRMxQZl16swUd8ee+y5/lzA4lZgeNDodBvhtMVcGvqmjR0=
-X-Received: by 2002:a05:6402:2b85:b0:6d2:303d:6dad with SMTP id
- 4fb4d7f45d1cf-6d2ff301feemr1169478a12.21.1797939101420; Tue, 22 Dec 2026
- 03:31:41 -0800 (PST)
-Received: from 844359873254 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 03:31:40 -0800
-From: Marco Sousa <marcomsousa@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g47H2qDt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3E561F000D9;
+	Tue, 22 Dec 2026 11:34:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797939252;
+	bh=BMTpHLb+cM6sqhwtR4548LP/JdQ9eKFtwr2Whut0trs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g47H2qDtt7oHWH/JZ3uIKazOemZGgpd+kGKUWLAoQNsKxAz+Fln6xW5erRaXoLmM6
+	 B5h/S107XnUH3sveGO6LbFmH4HWUzuLo6jjGO7ldopxob6+x+OrYikGFU8BeBce7jb
+	 cDvAdWtEmQ24iigWBUrQKBt0ugXi+XuB/HPybnPGNghhOew4G2I8IQnEbVtS9xyg+0
+	 XoBmLDlBgp2NzrNvwOUU2L1iaRjbZrot01uGhZX/7aStnttaDNNs8FXRFyiTSrykld
+	 WozMBg+w5Go11fHY8SovW8285+51NMCueKUCFlY0TeWWss7q+8F3nMyYVZQIyOUE1E
+	 UsxaP0hFH/j4A==
+Message-ID: <sashiko-outbox-284203@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: hotplug: Assign bridge windows when rescanning
+ non-hotplug bridges
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christoph Loy" <loy.christoph@gmail.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261222111803.35010-1-loy.christoph@gmail.com>
+References: <20261222111803.35010-1-loy.christoph@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -107,122 +60,153 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAACGgAs7uHMuQoPHVVNZl55KAQAAAAA=@gmail.com>
-References: <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAACGgAs7uHMuQoPHVVNZl55KAQAAAAA=@gmail.com>
-Date: Tue, 22 Dec 2026 03:31:40 -0800
-X-Gm-Features: Aa3M54pkZtw8bpfa1hdjH2OlxXtuMBnIo3euOAHZyBMsAILV3XU5AUn0rnq2QqE
-Message-ID: <CAHRsBfaCZtrPNnDrofBX2gHLiY0q2_f++_cwji5ZCTCja-7Y3w@mail.gmail.com>
-Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add
- causes D3cold->D0 failure and hard hang
-To: jcurzone@gmail.com
-Cc: superm1@kernel.org, Alexander.Kovacs@amd.com, lukas@wunner.de, 
-	westeri@kernel.org, mika.westerberg@linux.intel.com, bhelgaas@google.com, 
-	rafael@kernel.org, Shyam-sundar.S-k@amd.com, linux-usb@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 22 Dec 2026 11:34:12 +0000
 
-Hi Joe,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] PCI: acpiphp: bridge window failure tears down parent and
+  sibling windows
+- [Medium] PCI: acpiphp: unconditional bridge reprogramming disrupts
+  active bridges
+- [Medium] PCI: acpiphp: child BAR failure tears down active bridge and
+  leaks regions
+- [Medium] PCI: acpiphp: missing runtime PM ref races bridge setup with
+  runtime suspend
+- [Low] PCI: acpiphp: per-bridge window assignment fragments sibling
+  bridge alignment
+--
 
-On Fri, Dec 18, 2026 at 02:13:55AM -0500, Joe Curzone wrote:
-> I can reproduce a similar USB4 hotplug failure on Strix Halo
-> with a standalone Ethernet adapter. The laptop remained awake
-> throughout. I have not tested the s2idle hang.
->
-> Hardware and software
->
-> ASUS ProArt PX13, Ryzen AI Max+ 395
-> BIOS HN7306EAC.314
-> Debian 13.8, kernel 7.3.4+deb13-amd64
-> AMD USB4 PCIe root port 0000:00:01.1 [1022:150a] rev 02
-> Wavlink USB4 10G Ethernet Adapter (0x25f, 0x342)
-> Marvell 0000:03:00.0 [1d6a:04c0], atlantic
-...
-> Could you please include Strix Halo in the investigation and
-> consider the awake hotplug failure independently of the
-> suspend issue?
->
-> Is there a proposed patch to test or a specific diagnostic
-> trace that would help establish where the wake is lost?
->
-> Please keep me on Cc, as I am not subscribed to the lists.
+commit aa4b4f49c2b3f6032976346ae0373cbc00ae96db
+Author: Christoph Loy <loy.christoph@gmail.com>
 
-Thank you for this very clean reproduction on Strix Halo. This is a
-great data point: it confirms that the stuck-in-D3cold root port issue
-affects both Strix Point and Strix Halo ([1022:150a]), with standalone
-USB4 PCIe endpoints (not just Thunderbolt docks), and breaks normal
-awake hotplug independently of s2idle (the mid-s2idle pciehp hard hang
-I hit is a downstream consequence of the same missed wake).
+PCI: hotplug: Assign bridge windows when rescanning non-hotplug bridges
 
-Quick recap of where the investigation stands (also tracked at
-https://bugzilla.kernel.org/show_bug.cgi?id=222327):
+This patch replaces pci_bus_size_bridges() and pci_bus_assign_resources()
+on dev->subordinate in acpiphp_native_scan_bridge() with
+pci_assign_unassigned_bridge_resources(dev) so that a previously empty
+non-hotplug bridge also gets its own bridge windows allocated and
+programmed.
 
-- On my Strix Point system (ASUS UM5606WA, BIOS 321), FADT bit 14
-  (PCIEXP_WAK) is 0 (Mario confirmed his Zen 5 machine also omits it),
-  and testing Mario's PCIEXP_WAKE_STS patch (even with the FADT bit-14
-  gate bypassed) showed PM1_STS[PCIEXP_WAKE_STS] never fired.
-- In a D3hot vs D3cold test (setting d3cold_allowed=0 on 0000:00:01.1),
-  the port DID wake automatically after USB4 PCIe tunnel activation and
-  enumerated the downstream devices, BUT:
-  - Its native PCIe PME MSI IRQ count stayed 0,
-  - ACPI GPE 0x1A stayed 0,
-  - wakeup_active_count incremented (woken only by Linux's 1000 ms
-    pci_pme_list_scan() software poller reading PMCSR.PME_Status),
-  - lspci -vvnn -s 00:01.1 immediately afterward showed:
-      RootCtl: ... PMEIntEna+ ...
-      RootSta: PME ReqID 0009, PMEStatus+ PMEPending+
-  So hardware IS asserting PME internally on 0000:00:01.1, but no wake
-  interrupt (MSI, GPE 0x1A, or PCIEXP_WAKE_STS) ever fires while the
-  root port is in D3; in default D3cold, pci_pme_list_scan() skips
-  PCI_D3cold, leaving it stuck forever until something touches config
-  space (like your 4-byte config read or lspci).
+> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acp=
+iphp_glue.c
+> index 78e3effbb32d2..1f55690fad743 100644
+> --- a/drivers/pci/hotplug/acpiphp_glue.c
+> +++ b/drivers/pci/hotplug/acpiphp_glue.c
+> @@ -465,8 +465,17 @@ static void acpiphp_native_scan_bridge(struct pci_de=
+v *bridge)
+>  		max =3D pci_scan_bridge(bus, dev, max, 1);
+>  		if (dev->subordinate) {
+>  			pcibios_resource_survey_bus(dev->subordinate);
+> -			pci_bus_size_bridges(dev->subordinate);
+> -			pci_bus_assign_resources(dev->subordinate);
+> +
+> +			/*
+> +			 * The non-hotplug bridge may have been empty during an
+> +			 * earlier scan, in which case its bridge windows are
+> +			 * not assigned yet (e.g. the Thunderbolt NHI appearing
+> +			 * after the root port was already hot-added).  Assign
+> +			 * resources for the bridge itself and everything below
+> +			 * it so the bridge windows are allocated and programmed
+> +			 * as well, not just the devices behind them.
+> +			 */
+> +			pci_assign_unassigned_bridge_resources(dev);
 
-In the meantime, as a temporary workaround for unattended systems, a
-small udev rule triggered on SUBSYSTEM=="thunderbolt",
-ACTION=="add|change" that wakes 0000:00:01.1 (e.g. toggling
-power/control on->auto or reading config once the USB4 router is
-authorized) reliably brings up the PCIe endpoint on hotplug and also
-avoids the s2idle hang.
+[Severity: High]
+What happens if dev's own bridge window fails to fit in the parent
+bridge's window?
 
-Two quick diagnostics on your Strix Halo (BIOS HN7306EAC.314) would be
-very helpful to confirm it behaves identically to Strix Point:
+On Thunderbolt switches, pci_bus_distribute_available_resources() often
+gives all remaining parent window space to hotplug sibling ports on initial
+scan.  If allocating dev's window then fails on round 1, fail_res->dev is
+dev itself and fail_res->dev->bus is the non-root bus bridge->subordinate.
 
-1. Check whether FADT PCIEXP_WAK (bit 14) is also 0 on Strix Halo, and
-   which GPE/wakeup entry GPP0 uses:
+pci_prepare_next_assign_round(..., whole_subtree) then runs
+pci_bus_release_bridge_resources() on bridge->subordinate, hardware-disabli=
+ng
+bridge and every sibling bridge behind it, and detaching bound drivers'
+request_mem_region() resources so __release_region() leaks them on unbind.
 
-     sudo cp /sys/firmware/acpi/tables/FACP /tmp/facp.dat
-     iasl -d /tmp/facp.dat
-     grep -iE 'Flags|PCIEXP' /tmp/facp.dsl
-     grep -E 'Device|GPP0|NHI0' /proc/acpi/wakeup
+Round 2 only reassigns dev->subordinate and dev, never bridge or its
+siblings, leaving the parent switch port and all active sibling subtrees
+permanently disabled.
 
-2. Run the same D3hot hotplug check (no reboot needed; avoid running
-   lspci until the final step):
+[Severity: Medium]
+Does calling pci_assign_unassigned_bridge_resources(dev) unconditionally
+disrupt already-active non-hotplug bridges on the bus?
 
-     echo 0 | sudo tee /sys/bus/pci/devices/0000:00:01.1/d3cold_allowed
-     # Unplug the USB4 Ethernet adapter, wait ~30-40 s, then capture:
-     cat /sys/bus/pci/devices/0000:00:01.1/power_state   # expect D3hot
-     cat /sys/bus/pci/devices/0000:00:01.1/power/wakeup_active_count
-     grep '0000:00:01.1' /proc/interrupts
-     grep -v '^ *0 ' /sys/firmware/acpi/interrupts/gpe*
-     cat /sys/firmware/acpi/interrupts/gpe1A
-     # Replug the adapter, wait ~10 s, re-read the 5 lines above, THEN:
-     LC_ALL=C sudo lspci -vvnn -s 00:01.1 | grep -A3 -E 'Power
-Management|RootCtl|MSI:'
-     # Restore default:
-     echo 1 | sudo tee /sys/bus/pci/devices/0000:00:01.1/d3cold_allowed
+Unlike pciehp and shpchp, which only call it when an empty slot gains a
+new device, acpiphp_native_scan_bridge() runs it for every non-hotplug
+bridge on every ACPI Notify rescan (contrary to the commit message's claim
+that only the bridge that gained a child is assigned).
 
-   (Note: if gpe1A already fired earlier in the boot for an unrelated
-   device like XHC3, pci_acpi_wake_dev() may have already cleared
-   0000:00:01.1->pme_poll = false, so reporting the gpe1A count before
-   and after is very useful.)
+__pci_bridge_assign_resources() unconditionally calls pci_setup_bridge(),
+which writes 0 to PCI_PREF_LIMIT_UPPER32 in pci_setup_bridge_mmio_pref()
+and 0x0000ffff to PCI_IO_BASE_UPPER16 in pci_setup_bridge_io(), briefly
+closing live >4 GB prefetchable MMIO and 32-bit I/O windows in hardware.
 
-Mario, Alexander, Lukas, Mika: gentle ping now that we have an
-independent confirmation on Strix Halo (1022:150a rev 02) breaking
-awake USB4 hotplug as well. Any update from AMD's side on 1022:150a D3
-PME wake routing (or Alexander's test)? If there is a v2 patch or a
-PCI quirk to test (e.g., preventing D3/D3cold on 1022:150a when FADT
-PCIEXP_WAK is clear, plus guarding pciehp_runtime_resume() during
-pci_pm_suspend()), both Strix Point and Strix Halo hardware are ready
-to test it.
+__pci_setup_bridge() also overwrites PCI_BRIDGE_CONTROL with stale
+bus->bridge_ctl, clobbering runtime changes such as PCI_BRIDGE_CTL_VGA
+from pci_set_vga_state().  Finally, pci_reenable_device() and
+pci_set_master() enable bus mastering even on still-empty bridges.
 
-Thanks,
-Marco
+[Severity: Medium]
+Can a failed child BAR allocation behind an already-active non-hotplug
+bridge tear down its live window?
+
+Previously, pci_bus_assign_resources(dev->subordinate) passed fail_head as
+NULL and left existing windows alone.  Now, any unassigned child resource
+that fails on round 1 (such as an optional ROM or SR-IOV BAR) is added to
+fail_head by __assign_resources_sorted().
+
+pci_prepare_next_assign_round(..., whole_subtree) then calls
+pci_bridge_release_resources() on dev, disabling its active window in
+hardware and detaching live sibling BARs and bound drivers'
+request_mem_region() resources so __release_region() leaks them on unbind.
+
+Round 2 then either relocates active BARs out from under bound drivers'
+ioremap() mappings, or zeroes them via reset_resource() and leaves the
+bridge window disabled if round 2 also fails.  This is why
+pci_rescan_bus_bridge_resize() requires child devices to be removed first.
+
+[Severity: Medium]
+Is dev protected against runtime suspend while
+pci_assign_unassigned_bridge_resources(dev) is running?
+
+acpiphp_check_bridge() only holds pm_runtime_get_sync() on the root port,
+and pci_scan_bridge_extend() drops pm_runtime_put(&dev->dev) before
+returning without marking last_busy.  For a pcieport bridge with bridge_d3
+enabled and child_count =3D=3D 0, pm_wq can run pci_pm_runtime_suspend():
+
+CPU0                                  CPU1 (pm_wq)
+pci_scan_bridge()
+  pm_runtime_put(&dev->dev)
+pci_assign_unassigned_bridge_resources()
+  pci_setup_bridge()
+    write PCI_PREF_LIMIT_UPPER32 =3D 0
+                                      pci_pm_runtime_suspend()
+                                        pci_save_state()  <-- torn window
+                                        pci_finish_runtime_suspend()
+  pci_reenable_device()
+    pci_set_power_state(PCI_D0)       <-- D0 while RPM_SUSPENDED
+
+pci_pm_runtime_suspend() runs without pci_lock_rescan_remove(), so it can
+snapshot torn windows into saved_config_space[] or drop config writes in
+D3cold.  Holding pm_runtime_get_sync(&dev->dev) across the call, as
+pciehp_enable_slot() does, would prevent this.
+
+[Severity: Low]
+Could assigning each non-hotplug bridge's windows immediately inside the
+for_each_pci_bridge() loop fragment alignment for later siblings?
+
+If two previously empty non-hotplug bridges gain children in one rescan
+and a smaller-alignment bridge precedes a larger-alignment one in a tight
+aligned hole, assigning in bus-list order can misalign the remaining space
+and fail the second bridge's window allocation.
+
+Standard two-phase assignment (as in pci_assign_unassigned_bus_resources())
+sizes all subordinate bridges first and then assigns windows in descending
+alignment order.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222111803.3501=
+0-1-loy.christoph@gmail.com?part=3D1
