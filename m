@@ -1,74 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797902570;
-	b=2wi8n03U1/JzWVvkH2gp1aArshljt+Mhxidw1xn6kyG3o7ztSeqwcn55NnwHiERzAEJy
-	 76hJ11H08ZSbDTFewF0F2Katfqu2vXfBTCMquRrLSna2eIfG3ceh19lZqT4pxdtwVlQ14
-	 jnqPBj0lJ+RRlJTbvT80ERJ0KHUmUj2pHNWE7R/WNEWYQ5m2xWJgg3EXe3/+v6bUaUpC3
-	 t7JQGUQdkpI4ihJcOtcfVOWSMSgZYxmOYFLK3M1GNnSOAYc2wjWfJRMcgYRtIXQl64WfR
-	 zE8VuXbOEFzOy4Q/OUu8PGj22BQzV4xURewgHmTIBtBzEPIP0QvB5tCXT+mL3lkUxgA==
+	t=1797902622;
+	b=vIeYFl7iEMxVLHq+xcdZP11FKBpXndXfM39gtxCK6ss2vCR/xKdME3iUFC3ECWC/hAL6
+	 MFP1H2yBJHlTsg+pc77aRhG6t+lBY5uCUj3gZUK0+MMVrqEJYULxRYc7dKY7fnCqGHmwt
+	 VVOVRivH+vOOcu+nvzxLAHGlf5FDeN7a5+5YYTTCzE6N4JAYhxIWzQfaU97WxnHMwWYsM
+	 Yfo7Wb6VMcdJK7UAYi+jzWQfTpye6Hg2N17MdsvN3BmgZ3rqNpvWdWLYtI1wnRFwgh3Ur
+	 x9omuvHk/dA5N7r0H4O05A0g4B6yLBzT0KJlKVMcI1sAMW6TWhtLmc2Q/CiWFBBakbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797902570;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
-	 Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:
-	 X-CMS-RootMailID:References;
-	bh=xVVbpKgfG0HNOQQ5hdLqN/mavnLvJALChfgdiwv8bNw=;
-	b=BBx3lINgUDphfHrtLje6yVYHHjiHvxS+4ppUNSynbnLv4kWn7r9ZCE5ISUUstVGIpuUB
-	 NCLFJsGRmH/mg+/tccg1oUrbEY9gK/4KuFIeqfkOU0qtxXJB/vXf8UUDO3zgGjD9GxVbi
-	 YwdBgm7+mC8z1rVQmSQerrFAK58vNf2s0yl/515FTZuXwL5dRYSLTKZIqSViWM4NHSjMv
-	 wEMORuigJt8p1eztO1IpHso3bXBNA5CdiKhgwayb8flaPq2r9VkU2SQzSrgMFrfF20+zz
-	 SUO7E+ui0bLXeqo1/FHg5LsJ6yAGrn9TQjm/J+o0t8b52W5Q+gthrYmytPbIk7h44KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797902622;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ttWeNkWu/LRs6ElyOwn2P8ayqJUcCjYsAVS/9hbVkeI=;
+	b=Kc1L9Y/YX+lTwJCnRu3/q0/graJt9He0DP8LGvO2nZGgQ9Q9a55iIQFHrhKWNHimCM9C
+	 yMhpdDyl/3/hXYtFkAqOkuMGMLtmXq6219mD2E8QwJbnLD7NW9X3/7aLcY4EoMpWSj8MU
+	 DTHS7/0wd/kTNQZIUvgwsPl8VXjQxwtjUIyNPGJ4K0kyjk1r+uju3B4QGqjorp8NINJn0
+	 RSIw45KBjAym423JM1i6uK96+6zzo/KLgTyqYU6XIeTfJD0GtSSTIggKYdoFkNOzAwTTp
+	 so+8jPOuCeL9kAAhTVaqaqgPZf0niGs+yiN+7aHPlwOQm0Go3llVRuE5xkqMyqVCbVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uKqZTU5K;
-	arc=none smtp.remote-ip=203.254.224.24
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0yQOz29q;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7E9606A31A
-	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 01:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC7E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1EC606A31A
+	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 01:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF1EC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uKqZTU5K
-Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261222012242epoutp01a89cc0d1d126eb4c2899036ad1be3585~zbtrQNUBR0508205082epoutp01a
-	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 01:22:42 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261222012242epoutp01a89cc0d1d126eb4c2899036ad1be3585~zbtrQNUBR0508205082epoutp01a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797902562;
-	bh=xVVbpKgfG0HNOQQ5hdLqN/mavnLvJALChfgdiwv8bNw=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=uKqZTU5K352WX8pjtik6Qpk1CPKW5z92JRO48nlJWu1r/lH6Pdmccp9HOnsVQ3OXA
-	 LCe6CM9XURG8aZmpIGVVK4XdP2YIa2c5aIONN+ylCg3n5pjD5IRt+6hciVDHDPzlHd
-	 E8WNJpfFR/BPG+UMb5bhgslcbQLrQ0eLDhr5GgoE=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261222012241epcas5p3281d006b01f4fe62debe662d3cceccbb~zbtqN4IHn0158401584epcas5p34;
-	Tue, 22 Dec 2026 01:22:41 +0000 (GMT)
-Received: from epcas5p1.samsung.com (unknown [182.195.38.92]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jtcnD2kZxz3hhT9; Tue, 22 Dec
-	2026 01:22:40 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d~zQSKM3Bge1071810718epcas5p2x;
-	Mon, 21 Dec 2026 11:24:52 +0000 (GMT)
-Received: from ubuntu-server (unknown [109.105.118.39]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261221112451epsmtip154e7647ef31ca46abee17518f6126fff~zQSI9Qg7C2211022110epsmtip1t;
-	Mon, 21 Dec 2026 11:24:51 +0000 (GMT)
-From: Xue He <xue01.he@samsung.com>
-To: bhelgaas@google.com, logang@deltatee.com, brauner@kernel.org,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Cc: Xue He <xue01.he@samsung.com>
-Subject: [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
-Date: Mon, 21 Dec 2026 19:24:49 +0800
-Message-ID: <20261221112449.1079529-1-xue01.he@samsung.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0yQOz29q
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-722d0f567c5so224169eaf.3
+        for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 17:23:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797902621; x=1798507421; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ttWeNkWu/LRs6ElyOwn2P8ayqJUcCjYsAVS/9hbVkeI=;
+        b=0yQOz29qa9+ULav4EUC7StLWxlb+4697s8nJDJZVXpualZ+ASV4udDIyVB2Or+LyJT
+         t1uD4RykZL2y36DrjB5ThT+puM9tX8v857/3ZgTPfgGZ9TfFLD5qZ6fhq/7H6ioKOAUs
+         hMfVjvqRmSGsicsxpKXNCLT5YT8ft7mGfNEJgT1S1JF5r3d4Etbyf212xVIzf+0Y/k/d
+         rWrU3DVp+uI3Rs0roROqjeJnd0srhAtm4InYa5WTXqfFv6ZnOI39dSO9Loq/fYSHa5t9
+         b8JF+XRL78rlh4/cUfektGkWPAVyopAfHY94YnmPdTkrx7HOydO4cayw2X5mBDVd/5Cz
+         j4hA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797902621; x=1798507421;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ttWeNkWu/LRs6ElyOwn2P8ayqJUcCjYsAVS/9hbVkeI=;
+        b=JAvsgjMZy5mpARMXfsC6z9T9IwwdCOkFSPh/IghHndUkJPK3duPzpIKp3FeJOWiuv2
+         Gvb2qOMkbfdwHGlWz7/n4e3KSZkTj+0MmfKZmtX2AM1Ld3aQskmDE9i50UuAb6xy0bDa
+         nOh6AkTqeWz8XYZWSQAnm7URezBY9tbB1QScPoEbmMNxryoiHiycaMhf/zhicdJLXQyo
+         mBL4iRZ7MVK5v5pyYt55oZHbsffRSzbU9BxnXWTxIOPRjFixDSjwag8pyNW+yz1v1/El
+         pKBNYb4EtjJF1XhVu7Ucg0iirHzgAkOfIeSxrkjcSgMZoBkq4aa2PELl1AA65B3znbZ/
+         WI9g==
+X-Forwarded-Encrypted: i=1; AL+hErEoy/PUhRkO7BuN07w8MHcaQDxQK2+C34edEXOP0qfHRx1i71HPYlANmAOC3xL4ncFeAyoBzM2R5uk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIqb8m6SKDP1HxYBE+FGxB7AicdKgZh9VsIdfu5ufsLR7yHQ2F
+	OiffzQU8nOYlEOHCSrbfWPRBG1gbvdUd4e0/ZoYDyohDbhLjbAcJOJ7LB7aQOg==
+X-Gm-Gg: AZFdTZeZ0dVPbO2hg3DxAAgaBucRAfgI7Ur6/qf7HQlZPlYZATYmLAfrZk6lLcvUWUo
+	tRy9rvyU+2Cz3BfM0NK0BMPS7j0pT9vUIdmX+JIB8bIuWeX7uTCcSQVubdjEP1n3lE+Tz6AXIiU
+	C2fuiBPx1dfNhkp8WFJuaz8qVzAaJ6GpvZBH5lZCzAWT/k+p700zU2k2SnWuaus2rXbdibVDjlS
+	kLIF94l2g1cQGcPzTzP4hIb7gcBxqmcLEyTSgqDWq5dj36twk44PwuY0+soGzTh/FlgIdG2y//3
+	HmPCf8dy76HG4ruziH7So/9ekFFemg312rT+d9mLFi5bBumfLEGzaaEea2LgOhj+rCGTG4xzxmE
+	TCwEXH/cQLJnV8hLsSTz4OKvHHyA3qMyIusQH4f2JJLDQ4wGXws/CiVQPob7TeBCjHdeIN5oG+O
+	fKpfzgmgHO5RIwxRsHtgsmtP45a0UZJLSgeqZHn2gPXMDIIO85K3oXzErVgrKanlUFLJv4UsXfI
+	1SljdbqMTwHZRXQeAe/yUlR0pxmWEEYe3dFNQ84mkOEjT9zregGs/O6CESR6dmKBOYlIrb6pWt6
+	EEXuONvaweLsVzl8+nMnsLh3hM6MSmiNeHMvxZDFJtpxj7uTiZGm/jrzWCd0SjeXoq0H55un6+b
+	hDcMz5zJ3GGRU7L0krV4wgZQL8wE6bJuYDwYCEHLh6M908g90Ck1z5H9AwmTMzcuH85G2e1injd
+	Pqm2tFNaL6miYr
+X-Received: by 2002:a05:6820:1354:b0:6f7:b0e0:63c3 with SMTP id 006d021491bc7-73ac863efa1mr476996eaf.86.1797902620690;
+        Mon, 21 Dec 2026 17:23:40 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665745946fsm7717130a34.14.2026.12.21.17.23.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 17:23:40 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	xen-devel@lists.xenproject.org,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] xen/pcifront: Cancel the AER work after unbinding the event channel
+Date: Tue, 22 Dec 2026 01:23:33 +0000
+Message-ID: <20261222012334.1125418-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,279 +102,48 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-505,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d
-References: <CGME20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d@epcas5p2.samsung.com>
 
-When an application performs an O_DIRECT read of a sparse file hole
-into a buffer backed by PCI peer-to-peer memory, iomap_dio_hole_iter()
-calls iov_iter_zero(), so the host CPU writes zeros across the PCIe
-bus into the peer device's memory.  For hole-heavy workloads this
-consumes both PCIe bandwidth and CPU time in the read path.
+free_pdev() cancels op_work before it unbinds the event channel. A
+backend event that arrives in between makes pcifront_handler_aer()
+queue the work again, and the work then runs after pdev and the shared
+info page have been freed.
 
-Add an optional per-device ->fill_memory() callback that lets the
-device which owns the p2pdma memory zero it locally.
+Cancel the work after unbind_from_irqhandler(), when nothing can queue
+it any more.
 
-Signed-off-by: Xue He <xue01.he@samsung.com>
+Fixes: 956a9202cd12 ("xen-pcifront: Xen PCI frontend driver.")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- drivers/pci/p2pdma.c       | 122 +++++++++++++++++++++++++++++++++++++
- fs/iomap/direct-io.c       |  38 +++++++++++-
- include/linux/pci-p2pdma.h |  24 ++++++++
- 3 files changed, 183 insertions(+), 1 deletion(-)
+There is no reproduction test.
+xen-pcifront runs only in a Xen PV guest with a pciback backend, which
+I could not set up here (QEMU's Xen emulation runs HVM guests only).
 
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index 45260423dfb0..8b603a816275 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -26,6 +26,8 @@ struct pci_p2pdma {
- 	bool p2pmem_published;
- 	struct xarray map_types;
- 	struct p2pdma_provider mem[PCI_STD_NUM_BARS];
-+	/* device-side memory fill operation callback */
-+	const struct p2pdma_ops *ops;
- };
+Compile-tested only: make W=1 drivers/pci/xen-pcifront.o on mainline
+f0457033b41d (x86_64), no new warnings.
+
+ drivers/pci/xen-pcifront.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pci/xen-pcifront.c b/drivers/pci/xen-pcifront.c
+index b8f2921cc253..4f2e519945e5 100644
+--- a/drivers/pci/xen-pcifront.c
++++ b/drivers/pci/xen-pcifront.c
+@@ -730,11 +730,11 @@ static void free_pdev(struct pcifront_device *pdev)
  
- struct pci_p2pdma_pagemap {
-@@ -38,6 +40,126 @@ static struct pci_p2pdma_pagemap *to_p2p_pgmap(struct dev_pagemap *pgmap)
- 	return container_of(pgmap, struct pci_p2pdma_pagemap, pgmap);
- }
+ 	pcifront_free_roots(pdev);
  
-+int pci_p2pdma_set_ops(struct pci_dev *pdev, const struct p2pdma_ops *ops)
-+{
-+	struct pci_p2pdma *p2pdma;
-+
-+	p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
-+	if (!p2pdma)
-+		return -ENODEV;
-+	p2pdma->ops = ops;
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(pci_p2pdma_set_ops);
-+
-+int p2pdma_fill_memory(struct page *page, unsigned long offset,
-+			size_t len, u8 value)
-+{
-+	struct dev_pagemap *pgmap;
-+	struct pci_p2pdma_pagemap *p2p_pgmap;
-+	struct pci_p2pdma *p2pdma;
-+	struct p2pdma_provider *provider;
-+	struct pci_dev *pdev;
-+	const struct p2pdma_ops *ops;
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_PCI_P2PDMA))
-+		return -EOPNOTSUPP;
-+
-+	if (len == 0)
-+		return 0;
-+
-+	/* Get dev_pagemap and the owning device */
-+	pgmap = page_pgmap(page);
-+	p2p_pgmap = to_p2p_pgmap(pgmap);
-+	provider = p2p_pgmap->mem;
-+	pdev = to_pci_dev(provider->owner);
-+	p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
-+	ops = p2pdma->ops;
-+
-+	ret = ops->fill_memory(provider->owner, page, offset, len, value);
-+
-+	return ret;
-+}
-+
-+static bool device_could_do_p2pdma(struct page *page)
-+{
-+	struct dev_pagemap *pgmap;
-+	struct pci_p2pdma_pagemap *p2p_pgmap;
-+	struct pci_dev *pdev;
-+
-+	pgmap = page_pgmap(page);
-+	p2p_pgmap = to_p2p_pgmap(pgmap);
-+	pdev = to_pci_dev(p2p_pgmap->mem->owner);
-+
-+	if (!pdev->p2pdma->ops || !pdev->p2pdma->ops->fill_memory) {
-+		WARN_ONCE(1, "p2pdma: dev %s doesn't support zero-filling, ops=NULL\n",
-+					dev_name(&pdev->dev));
-+		return false;
-+	}
-+	return true;
-+}
-+
-+loff_t do_p2pdma_hole_iter(struct iov_iter *iter, loff_t length)
-+{
-+	bool will_pin = iov_iter_extract_will_pin(iter);
-+	size_t offset0, remaining = length;
-+	ssize_t extract_ret;
-+	loff_t total = 0;
-+	int i;
-+
-+	while (remaining > 0) {
-+		struct page **pages = NULL;
-+		size_t cumulative = 0;
-+
-+		extract_ret = iov_iter_extract_pages(iter, &pages, remaining,
-+					UIO_MAXIOV, ITER_ALLOW_P2PDMA, &offset0);
-+
-+		if (extract_ret <= 0) {
-+			kfree(pages);
-+			break;
-+		}
-+
-+		/* Calculate page count for this batch */
-+		int nr_pages = DIV_ROUND_UP(extract_ret + offset0, PAGE_SIZE);
-+
-+		if (!device_could_do_p2pdma(pages[0])) {
-+			if (will_pin)
-+				unpin_user_pages(pages, nr_pages);
-+			iov_iter_revert(iter, extract_ret);
-+			kfree(pages);
-+			break;
-+		}
-+
-+		/* Call device fill for each page in the batch */
-+		for (i = 0; i < nr_pages; i++) {
-+			size_t full_len = (i == 0 && offset0 != 0) ? PAGE_SIZE - offset0 : PAGE_SIZE;
-+			size_t this_len = min(full_len, (size_t)extract_ret - cumulative);
-+			unsigned long page_off = (i == 0) ? offset0 : 0;
-+
-+			/* Call P2PDMA device fill API */
-+			int rc = p2pdma_fill_memory(pages[i], page_off, this_len, 0);
-+
-+			if (rc < 0) {
-+				if (will_pin)
-+					unpin_user_pages(pages, nr_pages);
-+				iov_iter_revert(iter, extract_ret);
-+				kfree(pages);
-+				return total;
-+			}
-+			cumulative += this_len;
-+			remaining -= this_len;
-+			total += this_len;
-+		}
-+		if (will_pin)
-+			unpin_user_pages(pages, nr_pages);
-+		kfree(pages);
-+	}
-+
-+	return total;
-+}
-+EXPORT_SYMBOL_GPL(do_p2pdma_hole_iter);
-+
- static ssize_t size_show(struct device *dev, struct device_attribute *attr,
- 			 char *buf)
- {
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index ad041ac3252a..387b4bb6a81c 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -9,6 +9,7 @@
- #include <linux/pagemap.h>
- #include <linux/iomap.h>
- #include <linux/task_io_accounting_ops.h>
-+#include <linux/pci-p2pdma.h>
- #include <linux/fserror.h>
- #include <linux/init.h>
- #include "internal.h"
-@@ -587,9 +588,44 @@ static int iomap_dio_bio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
- 	return ret;
- }
+-	cancel_work_sync(&pdev->op_work);
+-
+ 	if (pdev->irq >= 0)
+ 		unbind_from_irqhandler(pdev->irq, pdev);
  
-+static bool iomap_dio_hole_is_p2pdma(struct iomap_dio *dio, loff_t length)
-+{
-+	struct iov_iter *iter = dio->submit.iter;
-+	struct iov_iter tmp_iter = *iter;
-+	struct page **pages = NULL;
-+	ssize_t ret;
-+	size_t offset0;
-+	bool is_p2p = false;
++	cancel_work_sync(&pdev->op_work);
 +
-+	/* Extract pages, allowing P2PDMA pages */
-+	ret = iov_iter_extract_pages(&tmp_iter, &pages, length, 1, ITER_ALLOW_P2PDMA, &offset0);
-+	if (ret <= 0)
-+		goto out_free_pages;
-+
-+	if (!is_pci_p2pdma_page(pages[0]))
-+		goto out_free_pages;
-+
-+	is_p2p = true;
-+
-+out_free_pages:
-+	if (pages) {
-+		unpin_user_page(pages[0]);
-+		kfree(pages);
-+	}
-+	return is_p2p;
-+}
-+
- static int iomap_dio_hole_iter(struct iomap_iter *iter, struct iomap_dio *dio)
- {
--	loff_t copied = iov_iter_zero(iomap_length(iter), dio->submit.iter);
-+	loff_t length = iomap_length(iter);
-+	loff_t copied = 0;
-+
-+	/* Check if the destination buffer is P2PDMA memory */
-+	if (iomap_dio_hole_is_p2pdma(dio, length))
-+		/* Use device engine for zero-fill */
-+		copied = do_p2pdma_hole_iter(dio->submit.iter, length);
-+	if (!copied)
-+		copied = iov_iter_zero(length, dio->submit.iter);
+ 	if (pdev->evtchn != INVALID_EVTCHN)
+ 		xenbus_free_evtchn(pdev->xdev, pdev->evtchn);
  
- 	if (dio->flags & IOMAP_DIO_FSBLOCK_ALIGNED) {
- 		loff_t aligned_copied = round_down(copied,
-diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
-index 873de20a2247..f3d6e9fc97cb 100644
---- a/include/linux/pci-p2pdma.h
-+++ b/include/linux/pci-p2pdma.h
-@@ -28,6 +28,11 @@ struct p2pdma_provider {
- 	u64 bus_offset;
- };
- 
-+struct p2pdma_ops {
-+	int (*fill_memory)(struct device *dev, struct page *page,
-+				unsigned long offset, size_t len, u8 value);
-+};
-+
- enum pci_p2pdma_map_type {
- 	/*
- 	 * PCI_P2PDMA_MAP_UNKNOWN: Used internally as an initial state before
-@@ -88,6 +93,11 @@ ssize_t pci_p2pdma_enable_show(char *page, struct pci_dev *p2p_dev,
- 			       bool use_p2pdma);
- enum pci_p2pdma_map_type pci_p2pdma_map_type(struct p2pdma_provider *provider,
- 					     struct device *dev);
-+loff_t do_p2pdma_hole_iter(struct iov_iter *iter, loff_t length);
-+int p2pdma_fill_memory(struct page *page, unsigned long offset,
-+			size_t len, u8 value);
-+int pci_p2pdma_set_ops(struct pci_dev *pdev, const struct p2pdma_ops *ops);
-+
- #else /* CONFIG_PCI_P2PDMA */
- static inline int pcim_p2pdma_init(struct pci_dev *pdev)
- {
-@@ -154,6 +164,20 @@ pci_p2pdma_map_type(struct p2pdma_provider *provider, struct device *dev)
- {
- 	return PCI_P2PDMA_MAP_NOT_SUPPORTED;
- }
-+static inline loff_t do_p2pdma_hole_iter(struct iov_iter *iter, loff_t length)
-+{
-+	return 0;
-+}
-+static inline int p2pdma_fill_memory(struct page *page, unsigned long offset,
-+		size_t len, u8 value)
-+{
-+	return -EOPNOTSUPP;
-+}
-+static inline int pci_p2pdma_set_ops(struct pci_dev *pdev,
-+		const struct p2pdma_ops *ops)
-+{
-+	return -EOPNOTSUPP;
-+}
- #endif /* CONFIG_PCI_P2PDMA */
- 
- 
+
+base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
 -- 
-2.53.0
+2.56.1
 
