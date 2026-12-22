@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921628;
-	b=fv/Jrq3SIU5vVOKsNLCfevWIYJDEMW1NBUXBKvyyOC9fDykj5sj/kdbjshqEFJo5q/o9
-	 AXqXdnwbSptpkZDQC94CtAQ1vYbMsSe5ctk2Wsf8vNAdk68nypUcv8DQNNfNOKCOCehex
-	 nosI3GERI1fQpXahhpayXhaPEmy1B9ncr5kDOGoQ1w+txDLUCSljyYVEcQ1fglWhxzwSI
-	 a9BlrpvQOsxzNAE79+LWMdpPRsMX42EdjGZPYdLSoFXBRsjQaxZa3LS6Tr5xQz9OgvODG
-	 UFATnsx1vsPWKOPx0jzxiQ13vYNSRkTn5k+bWWHh9qjkGdkiGP3b6XxW2dQ4r/FXhlg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921628;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AXM+W/wWVg9YKB8jBcN8nRZTAlOArCIEbPs3Eg0uGp0=;
-	b=IG0rKdbuJUP/FnE7arKD7Po3E6qQRPDx9nhylTXjEUbOslR2JpNgFhyDAIBjtjq2DRb2
-	 ht6RC6LvfUTqtGyFX5WccjggNeh75k1taBAo+TUmLwXjEKQHBX3Roay57H4NaY0wM4pUF
-	 dAuvL6vrcLokhPcEajaImfBSx6vr2Z8byOdhTdLMWzZKHR0zp+Z9nZ2sNFrxtX5mkmkJU
-	 W2hA3yZzH82Bx6/MfT8hF1/hCDziqOi+Ue7pWHYsn8m3Q2wO0jB8OzIt4adyQ+GabcmSZ
-	 ZXNCiSbtqntD98AlvLTJN53MrvpgCOF8uqMuXs9rzfoxsHnAasIl+ODZjjrkybNN75g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLvmzFfM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797927143;
+	b=F8DAuZIsxuHypKtyqrZ4QGPUL9TctwcCPubmIHqBIkTeYlYwzrWkUjo/jwndSx/Woj+i
+	 ck1xgk2XTVLAoJiuUUp5/lVWiWNXht+tTzzLBc6Xasmt9FQ/A+X5g+VhempxOQnRtvz7Q
+	 rum//013bvNWzHtIW7ihJuE0muzHtqfT3hw70oGXK8p7BR9nkf2/7IMsf7x5xuOwE5XSV
+	 hMWU83mDW0bBQx//cxG1nOdSyX4Wua70ooU4Ib4A2I4GlSRJZnfSI3KVhBbDXZJEcvtx0
+	 6U7wrVRO+UXZFfzYZxg+nGKoweyrY3W8pL1UulYHH/yyBGVHBje/+Tx5QnEjMs82MPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927143;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=J5Qx8L2fZaBHsq7zmcLJFie7DKPx1Z/nhwf1XfoLngM=;
+	b=XYYkYe2C7vSlnUO/Y+qYkXvgcjD4J/q9Z6w4083GGHTnFqGqJ/JPFA1Hg/3G/i/EpMn8
+	 2EaSrJzBJ9h6qGQD80/3NiOlV4I0QT6Kxmz4n/Ewjrz/TCWQXWdh1RVY9hXuBtab45LL0
+	 th52jpSM5xHHBznXPLW8UcC6+tbZZxkYwThJZ/NeC4RXYPO3XTlPCG/FVNfSE4cZltdzn
+	 pDmHvLMNNI9vyvJjttDDiUlTRchGUhl15ztgFMyBdMw9ERKAvUpgJd4Pjt5vc4Irgf/Pa
+	 uF+4FWDlYhAoPSkiYKYPs4tMASBg9ezsvKddGK0LVpOQe8kcvuplr1gBITIDMrJGKhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p3HUuxSj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.26
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010026.outbound.protection.outlook.com [52.101.56.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DB9606A31A
-	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 06:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE26606A31A;
+	Tue, 22 Dec 2026 08:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE26606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLvmzFfM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4D4C1F000D9;
-	Tue, 22 Dec 2026 06:40:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797921627;
-	bh=AXM+W/wWVg9YKB8jBcN8nRZTAlOArCIEbPs3Eg0uGp0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RLvmzFfMOmvOg/Vn/TWupI/ZneUeDU3WxiKUcnWkqDDxE5POmbj22KStvmFIQ5wp9
-	 I2JF0xPrZYu1coqrIGKtDaonOBWNosU2mWAZVKAYBTxRaH5TO6FxlnuFypPK8MopNI
-	 Vq9QhDf9z6zasXIHPCLol4DdMzQm7TpjEheN2ZnY6CXJRKaSscBohd0R555UG3VWUg
-	 pgZWpdJ1Px2gVXjcEYUyoBbjw3b1+37JUtDQ/5L0lj6Lyw4YEBXtzBmyFHYWALP8Uf
-	 u9TB3K8UP/PTSZzpEQReim0QM8Qypb01cFSGNuEjNmuUhdKD9Kahb5h8rA+GvY5Wmd
-	 FbVKGrxksSouQ==
-Message-ID: <sashiko-outbox-283865@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI/pwrctrl: tc9563: Add device link between PCIe host
- and I2C adapter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Krishna Chaitanya Chundru" <krishna.chundru@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261222-tc9563_i2c_fix-v1-1-0db4dfd8bd1f@oss.qualcomm.com>
-References: <20261222-tc9563_i2c_fix-v1-1-0db4dfd8bd1f@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p3HUuxSj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TNJaUqqr3a5zpEPDCLieJ/XI+0l/Ych5fuskNQrQtzK0rL4IrI5xZ+nYMxCPEVjLLp1bfCGc3OE+vBk3i7KAWiONn2Hue46Pb9ixuAcWRVQhZ/OL03gGuhCMC/Zj67l6HwZpdZpdfSRNmi5ziVju9JKNXMNUgoYnqdU6O1r9IrHcwrlK0TmNfCfrIlT5AqUUsJvRGvoWoVxHYSTven90wwTSwMfAInXZ3Rzd3JgKZoF7dAYjTem8f0BDRtlR8m8OHwSRxnxYmeFVOtbjhOsAjYy3K3jJPjhaWHqbh3a5dxmRAeitpbrYSuvR8m92vZ2BWi5SeH0dikgm2JasJpewNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=J5Qx8L2fZaBHsq7zmcLJFie7DKPx1Z/nhwf1XfoLngM=;
+ b=J+wbTq67+MjiprGLZtfNmqYFZ2CLmvU/CbWD8xBq1BGeiLEzaQX92HFVGYrVlCACv3Yq6T9mqfNSMMkcDzLYJSWJj14n+SmESVd30CkoJDJQseCdy9eHcHRvOcn/BxuN6hsyzeF/sxH0F3AAhQtjkyuIhWY6SMbwaj2Hi1+3hlSuA0iu1Gm0qWI/dYZ1x03hzKLhOya+tRFa+WxaX2L77P10bGkuRUMbKqXSRQRJ/BJAEsLL+CloSwqvx9EteVyaMjf+9KS8EoU0qIDFAnsvfuLIB99OkVFkTUSLOM7yyvDAVvhGDkHR2EiM0HL80tTXP/gbnAtLlY2+lpOsqqgyQg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=J5Qx8L2fZaBHsq7zmcLJFie7DKPx1Z/nhwf1XfoLngM=;
+ b=p3HUuxSjhlW/hFm3aQ0MNra5GN8Pf86BxulDfqn+Hcr6LgXlbfOxOTxVUrNs1Wc5Y3OK5s7i4mwzW8WyacjbBEDgHiCKYtkTh8Pwd5v1s1VwwE50ttMD932S7srRmyJPUX6TVi/3L3MPsMqc0JZyGvlSukGwoTQ4zkP8L7YDf1nfpABLgoBDYpDkntDWC/Od4sHAK6Z74JcXNLLVkz2atlu/NfPtc2wElJytvWhsKVnI9EbwMjSLOukjdRuO5qSaG96U2AZS4e8xndxUZXohJ34w8Eaj6HdAaFu+UXkROSoV/vHdXoMtTyb4/ikIRtU1VVhj1P/lroB0JtYdQNlpWQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by IA1PR12MB6017.namprd12.prod.outlook.com (2603:10b6:208:3d7::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 08:12:18 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 08:12:18 +0000
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 17:12:15 +0900
+Message-Id: <DNR3Z7MDDWNK.1CJVIWCIN6LAI@nvidia.com>
+To: "Georgios Androutsopoulos" <georgeandrout13@gmail.com>
+Cc: <dakr@kernel.org>, <ojeda@kernel.org>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <boqun@kernel.org>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <andrewjballance@gmail.com>, <linux-pci@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH] rust: pci: reject non-MMIO BAR mappings
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+References: <20261222032316.2324296-1-georgeandrout13@gmail.com>
+In-Reply-To: <20261222032316.2324296-1-georgeandrout13@gmail.com>
+X-ClientProxiedBy: TYCP286CA0103.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:2b4::16) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,131 +101,122 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:40:27 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|IA1PR12MB6017:EE_
+X-MS-Office365-Filtering-Correlation-Id: dc438e9d-5b29-45a9-400d-08df60034bd9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10070799003|56012099006|11063799006|18002099003|22082099003|261102123227099003|261021121427099003|261026140227099003|261009223027099003|261022105027099003|261028144727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	rMxXatksyliXj9S8NQmtoHUVe8SyyJlaKVs2q2MRFjLCL9wXyopLDHqKH8ArhuwFLgGGB661hkR5RQiHNpvXwr3bJVokCUuRcTd9gjSG6bsthQMCW/vhPMoOfSL4cGSZa1a3ilpDOclageckt1P+ql3tK1FgztFkyGe0J08AusdSoammZ/GfB0HxnU6JeN0dilfqtJGAnQfV21hflgSLEUdJziI5Z37aVBLAc+2XmnU71P0ZsTgwtAtsR7/ll7tI0ll/6V4N76ogaSwpheTAJ1Xdq+hZO6plhiV4vsXmzfV+olSdHUiZexciSpqiJG3WKX5qPYZFnEC0CMcY99gql3c2TvbJQLojZ5KqAO/imy1bSnO4aidjxvi6H8RYf0sMMdJGGWGVi4w+PeGdPsCpQ/1JY0lhpO3ypksMwCJ68XZopT8hpOtsAaD4xzhsiEDHl/YE8yYSqiLy0JM/ki7j5kfd0xsI3RwTQpLmxDq1h9+Jsr9bcaQAPpI5Xi9zrasUuDzGn98sKYNG0Hq4XRKlKVRNf/PUCOJh/EenSc61GN/YOWH9D63/keJR8IywJuXIJU7xCMHiedmBKvpK+cDv2SCWJXdmHJb1V4IPpWzDHwn7Lpvyx9pWRVt8IA3mxLURBHfdubf60yqbYkU70LxJvnQ5iTNfzUiGYHTHwXKhkXA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10070799003)(56012099006)(11063799006)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261026140227099003)(261009223027099003)(261022105027099003)(261028144727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RmVzMzlydjJJZ1ZoY2VVRlpSV0IrT0lVUHQrT2hiQ0VGamMzd1dXRjk5eFpC?=
+ =?utf-8?B?RkVvc3B6SWRWVDMyY3drL3Q5YUVFSitPanI0bjN6L0xzODBJMWRWVDQxeFdo?=
+ =?utf-8?B?enlDNmJwK2Y3REkwL3hMQ2prUjFIWm9iQVFqOEkrS3BSajJ6WlBlNzkzTElB?=
+ =?utf-8?B?UldQbjVZVlY4clZ1RnMvanlvYnRzcEhhVWxDajc5SmFBcWR0ZndRSEtkQ1Av?=
+ =?utf-8?B?Tk5VZDFacnlxVnlyK3BsYmhDUGloR2NsdU95eUdxWmtUaUlKblQ1MG5kNW5C?=
+ =?utf-8?B?cE9oSkI2WG1Gd2RLbzRFRmtvbzFzR2VuTVcwVUtYV0ZoMk0yOEZQVG43N3dS?=
+ =?utf-8?B?UFNETFRFZFBzMVNIZHJaYXAzSDF5U0s1Q2Nqc013RHhTSkl4ZzIzU0kwRUFW?=
+ =?utf-8?B?M2ZPa0k1THdXblZLdjF4blBRK1c3VHVVRG81alY3RzAvbmx4c1FiRHd0RDVE?=
+ =?utf-8?B?UGJPd3FlZk9oZUQ5cnZLWjFRaDA1NXo4WStTSzdVazcrOXZjMG55QXRnTjZQ?=
+ =?utf-8?B?L2xxc0k3QTZYZ0xUSzVPTGhWTnJ1cW5oMlYxWmo5SFpHU3NVb1Z1MEIreExO?=
+ =?utf-8?B?dUthZVNPNktUUXRGb2MzSGs4SGs5d3hNZWo2enZzNm5rSXZ4U3VkS1JDZU9E?=
+ =?utf-8?B?TGVHVjlObExyZ0dIWTVMd3VCaFQvNXl6bWdGc3QvRWQ2dEpEMGFjUkhmZEdu?=
+ =?utf-8?B?azVzUHVkN0hneWxMVm5Wa1Y4aFdnZjNoWUdBb1pIYXhjM3ZzWi9meHF0V3Fq?=
+ =?utf-8?B?dnR4d1NQQThXNW8zVVZCc1J4aGVYNDNkUUZqRlY2YjY3Ym5zWVFiUzdOcUM5?=
+ =?utf-8?B?WU1tdHBKWVF3ZS82UDg4TFFmbkcwVm9takdyUDVyTUowc3ptRks5ZG1UaEpr?=
+ =?utf-8?B?dFl2NnhLVHE1c0ZiMHpkZ0JzRkVYemtwTkV6WWpTbkVSeEF5TFpZQjMwK09m?=
+ =?utf-8?B?ZWRrWkRJemxEbXdRQXdkdTRMYmwyV2VHVVJZSXhCNDVqRlM5QklUWndsK1VQ?=
+ =?utf-8?B?dGMwbStOQTY5emNlSlV2bUVQc0hyRUdHQ21Cb3NnZzM5ZXN5V3RlSVZpU1Fz?=
+ =?utf-8?B?QmZpS0oxUllNNjkvaksxZlM4eklJTVNDazV5ZFBJUFd4b2grVFkxWldSWWxG?=
+ =?utf-8?B?Q05oVy9DZWExZFE0dGRoeVZRY2VzZUNuOSt2MkgreGRYNFYwRlBkbWd2bmt0?=
+ =?utf-8?B?QkY5WnpIcGY3aWVYVytQT2pSM2VocDlrUXlZcEpINWtHekxRdGg5VVJYaSt3?=
+ =?utf-8?B?dThJS0N6UXF5Nlo4Y2QxRXpweERqRy9FK1BKdHhjNTMvTzZXSEdDR042TnRX?=
+ =?utf-8?B?QzBYVHd0OUI1NnNrU2laZk5wMDFNM0lTMTQveHpDWmZLRDJ0RjhCTHFOSG1i?=
+ =?utf-8?B?dTZIZGVLdjRTQ1dXTUFhdFhFSmVmNnBLaWdKYzJOVzRJWGU2UnluRE5rR3J5?=
+ =?utf-8?B?YnBTSnJ0VTFHT0tmak1QWnVScDRuY3FMRUNVTmxQa01LcXBINk5XMDNVOUJF?=
+ =?utf-8?B?OVRxUkNPdGxUZHdQaTgyMDVRWkpnVUdYYUJHeGFlN3JUYVVqVkR6Z2JIOCta?=
+ =?utf-8?B?SWZZeDFYSmNFdmdaOXRmOFZDNmRrR29lTExhZjNSeDdQNlBlSWdjREhzZGM0?=
+ =?utf-8?B?VUo4ekthQWNVcnhhTEkwZVc0TjA5ZTFJalNYcGZXZEYrTVBJQmhaNHBMVHAw?=
+ =?utf-8?B?YTFoUjlEY3UycVVHUWtxSnZJRUxrYU9Kc20wMTUzcU1hVEdaaE9obzZ3OXFp?=
+ =?utf-8?B?QlhSZUVZcHp3RCtpRjJPTzlCWldaNXpiYmlzNUtheTFpRkV0SDJkYTVBcFNM?=
+ =?utf-8?B?c25LTGt3R2k2Sy9laExKWEFQSEgzRHR0NFZ0UEhjdlVqQml0QTZkLzk0OHpt?=
+ =?utf-8?B?VGdCNFZ6M3NnYUlaaG5tRm10L0xGL2VDUjRQSmdpdndmMkhFdW54d251OWdl?=
+ =?utf-8?B?SStqeURZVEtTT1B6eCtIOXFsV3ZTbmJzcENhREU4NWdDVk0vNGduNW1KblBI?=
+ =?utf-8?B?MDlNQ25SSEdGR1FTaXB3VzdjQVVlQ2dLTmJDODNRM0J3dzJsMG1Jc1R5RHZ5?=
+ =?utf-8?B?NHVYQlVlbXhrenJZWVFEWVRKOUJZTDFEMitxbURXd0tRenlTWm9FL1JSS2xT?=
+ =?utf-8?B?ODBnbVo0RTMxbUsrYlNrVFVPM0J1VElvLzFNeDQ5bDRMOHhGTWlYZzIwUDRM?=
+ =?utf-8?B?NThPb3VoMDhZNmRKQXdkMy9Yai9GUXp0V3lvaVJFUml2TEJQZDZHNHZENVlN?=
+ =?utf-8?B?ZjZGZkIrNzlMZ0djTWo1RGhRaGVESWZZMDM3UldIL3NWaFFYVzdBemx2bmhr?=
+ =?utf-8?B?S04wR1dZYjRldGJJU1BBT0VDcDlVTjAwZUVXLzBIRDdXd2wvTFhpV1g5eVBZ?=
+ =?utf-8?Q?5mNe75nUgsEOEsd+VS7FpcWX8kdanx/KaHii+7XR7sHsi?=
+X-MS-Exchange-AntiSpam-MessageData-1: HyMqhdVdz8gC6w==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dc438e9d-5b29-45a9-400d-08df60034bd9
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:12:18.6723
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6c69LRoT6UthFxKgEZBs2Gzwi8wCR4k1crfsC5bMu2h2UVPFysmmUF3sY00iOx7piddF7RvicVPs3npWeHlxoQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6017
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] PCI/pwrctrl: missing DL_FLAG_RPM_ACTIVE breaks tc9563
-  resume_noirq I2C
-- [High] PCI/pwrctrl: resume_noirq link cannot unblock suspended I2C
-  controller IRQs
-- [Medium] PCI/pwrctrl: DL_FLAG_PM_RUNTIME defeats I2C controller
-  autosuspend
-- [Low] PCI/pwrctrl: tc9563: commit message contradicts fw_devlink
-  i2c-parent tracking
---
+On Tue Dec 22, 2026 at 12:23 PM JST, Georgios Androutsopoulos wrote:
+> pci_iomap() can return a port I/O cookie rather than a memory-mapped
+> I/O address. Bar::new() unconditionally wraps the returned value in
+> MmioRaw, violating its invariant for port I/O BARs.
+>
+> This issue was previously identified in the proposed port I/O support
+> series and remains unresolved. On x86, accessing such a BAR through
+> safe Rust can cause a kernel page fault in rust_helper_readl().
+>
+> Reject non-MMIO BARs before requesting and mapping them.
+>
+> Verified using QEMU's pci-testdev on 7.4 (c912c0c963de). With this
+> change, MMIO accesses continue to succeed while mapping a port I/O
+> BAR returns EINVAL.
+>
+> Fixes: bf9651f84b4e ("rust: pci: implement I/O mappable `pci::Bar`")
+> Reported-by: Andrew Ballance <andrewjballance@gmail.com>
+> Link: https://lore.kernel.org/rust-for-linux/20250509031524.2604087-1-and=
+rewjballance@gmail.com/
+> Signed-off-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
 
-commit 811c98e1e5b127faefc8d3af4a0bc000c7db766e
-Author: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
 
-PCI/pwrctrl: tc9563: Add device link between PCIe host and I2C adapter
+Nit below.
 
-This commit adds a stateless device link with DL_FLAG_PM_RUNTIME between the
-PCIe host controller and the I2C adapter in tc9563_pwrctrl_probe(), and
-removes it in tc9563_pwrctrl_remove().
-
-> The PM core has no knowledge of this dependency: "i2c-parent" is not
-> tracked by fw_devlink, and the PCI core device links to pwrctrl devices
-> were removed by the same commit.
-
-[Severity: Low]
-Is this explanation of why fw_devlink and commit b921aa3f8dec
-("PCI/pwrctrl: Switch to pwrctrl create, power on/off, destroy APIs")
-leave the dependency untracked accurate?
-
-drivers/of/property.c already tracks "i2c-parent" via parse_i2c_parent(),
-including explicit handling for TC9563 ("pci1179,0623").  fw_devlink does
-not enforce suspend/resume ordering on dev->parent because "i2c-parent" is
-on the child TC9563 DT node, so fw_devlink_create_devlink() only creates a
-FW_DEVLINK_FLAGS_PERMISSIVE (DL_FLAG_SYNC_STATE_ONLY) proxy link on the
-ancestor PCIe host.
-
-Also, the device link removed by b921aa3f8dec in drivers/pci/bus.c linked
-the downstream struct pci_dev to the pwrctrl platform device, not the PCIe
-host controller to the pwrctrl device or I2C adapter.
-
-> diff --git a/drivers/pci/pwrctrl/pci-pwrctrl-tc9563.c b/drivers/pci/pwrct=
-rl/pci-pwrctrl-tc9563.c
-> index 4091a2f30aa72..9f43ca0bb4aca 100644
-> --- a/drivers/pci/pwrctrl/pci-pwrctrl-tc9563.c
-> +++ b/drivers/pci/pwrctrl/pci-pwrctrl-tc9563.c
-> @@ -731,13 +731,31 @@ static int tc9563_pwrctrl_probe(struct platform_dev=
-ice *pdev)
->  	if (ret)
->  		goto remove_i2c;
+<...>
+> @@ -294,8 +299,9 @@ fn as_view(self) -> Mmio<'a, Self::Target> {
+>  }
 > =20
-> +	/*
-> +	 * The PCIe host powers on TC9563 from its resume_noirq callback and
-> +	 * the switch is configured over I2C, so the I2C adapter must resume
-> +	 * before and suspend after the PCIe host. DL_FLAG_PM_RUNTIME extends
-> +	 * this to runtime PM, for when the host supports runtime suspend.
+>  impl Device<device::Bound> {
+> -    /// Maps an entire PCI BAR after performing a region-request on it. =
+I/O operation bound checks
+> -    /// can be performed on compile time for offsets (plus the requested=
+ type size) < SIZE.
+> +    /// Maps an entire memory-mapped PCI BAR after performing a region-r=
+equest on it.
+> +    /// I/O operation bound checks can be performed at compile time for =
+offsets
+> +    /// (plus the requested type size) < SIZE.
+>      pub fn iomap_region_sized<'a, const SIZE: usize>(
+>          &'a self,
+>          bar: u32,
+> @@ -304,7 +310,7 @@ pub fn iomap_region_sized<'a, const SIZE: usize>(
+>          Bar::new(self, bar, name)
+>      }
+> =20
+> -    /// Maps an entire PCI BAR after performing a region-request on it.
+> +    /// Maps an entire memory-mapped PCI BAR after performing a region-r=
+equest on it.
 
-[Severity: High]
-Can ordering resume_noirq callbacks actually allow TC9563 I2C transfers to
-succeed when the I2C controller relies on suspended interrupts?
-
-dpm_resume_noirq() runs dpm_noirq_resume_devices() to completion before
-calling resume_device_irqs(), so any IRQ without IRQF_NO_SUSPEND remains
-disabled with IRQS_SUSPENDED throughout qcom_pcie_resume_noirq().  Most
-in-tree Qualcomm TC9563 boards use i2c-qcom-geni, which has no polling or
-.xfer_atomic path and waits for completion on an IRQ (gi2c->irq or GPI DMA
-gpii->irq) that does not set IRQF_NO_SUSPEND.
-
-Even if the I2C adapter resumes before the PCIe host, geni_i2c_xfer() in
-tc9563_pwrctrl_power_on() will time out waiting for a suspended IRQ and
-leave the switch unconfigured.
-
-[ ... ]
-
-> +	if (!device_link_add(dev->parent, &tc9563->adapter->dev,
-> +			     DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME)) {
-> +		ret =3D dev_err_probe(dev, -EINVAL,
-> +				    "Failed to link PCIe host to I2C adapter\n");
-> +		goto remove_i2c;
-> +	}
-
-[Severity: High]
-Does omitting DL_FLAG_RPM_ACTIVE still leave the I2C controller suspended
-during qcom_pcie_resume_noirq(), causing geni_i2c_xfer() to fail with
--EACCES?
-
-qcom_pcie_probe() calls pm_runtime_enable() and pm_runtime_get_sync()
-before creating pwrctrl devices, so dev->parent is already RPM_ACTIVE here.
-Without DL_FLAG_RPM_ACTIVE, a stateless DL_FLAG_PM_RUNTIME link neither
-resumes the supplier nor increments link->rpm_active, so i2c-qcom-geni
-autosuspends to RPM_SUSPENDED.
-
-During system suspend, pm_runtime_force_suspend() then skips setting
-needs_force_resume, so pm_runtime_force_resume() leaves the I2C controller
-suspended with disable_depth =3D=3D 1 during dpm_noirq_resume_devices().  W=
-hen
-qcom_pcie_resume_noirq() -> tc9563_pwrctrl_power_on() calls
-geni_i2c_xfer() -> pm_runtime_resume_and_get(), rpm_resume() returns
--EACCES and aborts switch power-on.
-
-Conversely, if qcom_pcie_probe() defers and retries after the link exists,
-pm_runtime_get_sync() calls rpm_get_suppliers() and keeps the I2C
-controller RPM_ACTIVE, so runtime PM state diverges depending on probe
-order.
-
-[Severity: Medium]
-Won't DL_FLAG_PM_RUNTIME block I2C controller runtime autosuspend for the
-entire active lifetime of the PCIe host?
-
-Whenever dev->parent transitions to RPM_ACTIVE (such as on a deferred
-qcom_pcie_probe() retry, on a runtime-PM-capable host, or if
-DL_FLAG_RPM_ACTIVE is added), rpm_get_suppliers() calls
-pm_runtime_get_sync(&tc9563->adapter->dev).  Because I2C controller
-drivers do not set pm_suspend_ignore_children() on adap->dev.parent, this
-keeps adap->dev.parent->power.child_count non-zero and makes
-rpm_check_suspend_allowed() return -EBUSY.
-
-That permanently defeats autosuspend on i2c-qcom-geni and pins its clocks,
-interconnect bandwidth votes, pinctrl state, and IRQ active.  I2C
-transfers already runtime-resume the controller on demand and
-i2c_mark_adapter_suspended() is only called in system sleep or shutdown
-paths, so dropping DL_FLAG_PM_RUNTIME avoids this regression.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-tc9563_i2c=
-_fix-v1-1-0db4dfd8bd1f@oss.qualcomm.com?part=3D1
+I don't think there is much value in updating these comments 100 lines
+away from the fix. If we can map, then it goes without saying that this
+is a memory-mapped BAR.
