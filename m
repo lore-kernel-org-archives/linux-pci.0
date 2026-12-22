@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913360;
-	b=r0Y/ikFsBgfiMQCWfB5GplLmZYfwh4RQJQyld5gIoV26w7DZn1PJHtdNEC+VdJ+vMLxE
-	 Blk9bJ+wdzo5Q/x4pTfeaO5iNl3m0MJ/rtFvVLmQKg22CzhW46lwHJfT3R2k65MDF9/DZ
-	 xkl5MJPaTROkTH6Xb4lxo0xVga1SZuD/3JWUt+vGIsu2X8juV1zAM4LZwnFwHpGUqf7sN
-	 o3qbsJzsAjQ1mTZ2n9rC/syEVhxLbD0kLenccK7LLEBpuWBIvRf1G9Jwgt/8i1w7RnvfV
-	 cw6YDMfD86IneO2ETtjb5cBin1ExrpFSMdcYdhSFwI/DkQTn/Kxe5sdpemXO+Kf7YyA==
+	t=1797913367;
+	b=DkbGEN6pHNGi0W07546uauBh/Tm9cb7udOe6Lr540bcq0B81ISM6KEf6UxAS7mhJuIR9
+	 eFcwtLZ2epKhQvJzsNoNaMEI1Z6YzdYa5qVVJOASJnbWBEUm6VAMYpxrGxSbiT+aLpTaf
+	 1FIl+ytB34FjpRKEkPhu5YT94hczF2DTk6vWD9qpDQeJdNHG8Ksfl6a/6OqAcsK1wBT81
+	 4duwz8GR6n73TYJBoQE1p1AZmaCWGkTx/V3XwpkFawsrqks9SuQDQFBZRH5cD3o/F73Ev
+	 2NSMcxBgvd+zHNB8e/v3uCeKSd5/svdciZOz9FgjBymgyKddD2fPivd8ZjCPOre0DHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913367;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=M1nKmQxgSyYzjxK56D5xoYY0AaAB8g5L980ObFLVgTw=;
-	b=079Y+sWAf/5VRnrYNn4WK3xp0Cj1DKYApbqiezEgfqPWy8tKZ+Kst7OJ3yfvXLeOeSVA
-	 74zL9OGB+Zd/gMploxgZDNJFsZ21n7Olisaf+bI8OTMkDHTvEFfzphC6UBOfzXJzlfYHW
-	 dbNNuvekIq2RVBEOehgVx1+wFB5OWTUZFcINynRaRVtOCCTsuvxAjP5rLVaPf8CUJO57n
-	 PBAv6vqY6qHFnNMyuhWv6h00EbpJBB6GyOJEFZyentAfo1zxwSGyXzp85WMHopyxIgG5p
-	 ibVtoefyKxx/XFiC2IOHKrbDwyQFts81bnM2TQDBpI/AJHhVSLhV1iFn7i1E3KHpavw==
+	bh=DbuuOoS6LrRKTc40LJYNmsnvfGn+86ERrXwoAby9VOo=;
+	b=4pAkhwyvrGjdCIV9vabrbt61ji9mN2jlV8Fry3VMk0W1CaMAYcrd/VxOxCx0RfJbkoRm
+	 HIgdhi+4j3R8eoAlvH5BeDSFeTIlGq1xKHZtFQ29raKLwE48TR/FH0btiOetIle8+ZG1J
+	 t1GWzqL2cjxcIpPF3cxowmPTapCkYBw+y9uEqTz6yi/KX8qQx1fH/5sp3bnTHlAIN/3Ft
+	 oMNeevvMrw1vpUQBqCyDMN1VqAnai9f2MECUbj8bG15QP1Bx5KERuYXqKMM3aY1F29c75
+	 hoICRsRweCy19aTDidurMuxMNZJGDzc/NWllcTMPQV1U/gnL5QE9YbcIzuwGuwX0zwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Er3cJG/2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjrj1rNt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA02D606A334;
-	Tue, 22 Dec 2026 04:22:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845A1606A68A;
+	Tue, 22 Dec 2026 04:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Er3cJG/2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802041F000DA;
-	Tue, 22 Dec 2026 04:22:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yjrj1rNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D95E1F000DA;
+	Tue, 22 Dec 2026 04:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913360;
-	bh=M1nKmQxgSyYzjxK56D5xoYY0AaAB8g5L980ObFLVgTw=;
+	s=k20260515; t=1797913367;
+	bh=DbuuOoS6LrRKTc40LJYNmsnvfGn+86ERrXwoAby9VOo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Er3cJG/25zmjV7tHWuoEGpUXrAFpOZKbSe1R2E0jy7Ju53BiVrXSHFv5nzSDrTbtV
-	 mMoNNka+EH00nSk8IPAu5a06alS+G9KU8ezUg+Mle5ia07dxq2beRnws+yrTfwR+Rx
-	 q58dLHzEUPlDBgC2++sbrin4FZISePY1pW6FPwCLV1jkjJ709QAOEKDcKw1kVk0V61
-	 jcwPbvSmiW1gs6XPGH61DPKCIqJb/RyVkpTFHrM3K6PpW5EypmYPRZVgKFTYUQ92a8
-	 j6hOk6vFVa735QMLwN4N/o8hPRDHWcypOHduwFLONEIu5N/R2cXbSC5H7FMgLA3p28
-	 Av7SFd5qLBwiA==
+	b=Yjrj1rNt6eU4Ou8PuIJYakbmIsMnba0PfolZg+9W4hk4oZ15go2lOycaiWLGI8cdG
+	 Xm2CKY7beCYF3zYphLEVk4yzTDyE6FOE+Ko616nGKtR9Vxj6MSSxnpEWEosg0qnym3
+	 mhTOmspoboMzUlAy/Tt930nsTyyuIehutdKse7qeuLS/Ob5XF3S6L7Qu3/UdqvIKn3
+	 0lzweJeAfYoeylAdNRrNprGlX1Ss2y8Z9tiEMe0Hp8WX43EwfDPyE8x76EJDZqP/PZ
+	 E0BkOYR0+isMnmny8TiOrqKink7w/0cEToQWsAMPm85Fr+lOn0fIAy13ZRHv/erCrJ
+	 V99+u7osvmtCw==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,7 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 02/27] vfio: Export various helpers from VFIO
+Subject: Re: [PATCH v6 04/27] vfio/pci: Register a file handler with Live
+ Update Orchestrator
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Vipin Sharma <vipinsh@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -71,37 +72,37 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  skhawaja@google.com, vivek.kasireddy@intel.com, witu@nvidia.com, 
  yanjun.zhu@linux.dev, yi.l.liu@intel.com, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261102153656.1431701-3-vipinsh@google.com>
+In-Reply-To: <20261102153656.1431701-5-vipinsh@google.com>
 References: <20261102153656.1431701-1-vipinsh@google.com>
- <20261102153656.1431701-3-vipinsh@google.com>
+ <20261102153656.1431701-5-vipinsh@google.com>
 Date: Mon, 21 Dec 2026 23:22:25 -0500
-Message-Id: <179791334513.2593083.6833484114579500474.b4-review@b4>
+Message-Id: <179791334515.2593083.15374896852186317914.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=577; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=Y+jXxlTDWvBONe3hOUCAHauI2pkIaLP20+Gi180gXaU=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsH7nSffwUcpRU4X+vQTyu0NAxMr9Rd+69CA
- W+m2uacwUOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7BwAKCRC7dyhM23N6
- 3qyMD/41y6IAPah208zMdUJ6Kq97MXLGKsHId3kp2FAOi/V/59Bi0gtwgJT442CcH41IeZpOwK5
- 1CVXetfI4XXG5ycl8SxVtzu4Gcm5yMgmMCRROJ6bueRe0+n3wJpnt/0T3Bjg94G3zVoc7hu7GlM
- fL4XYzJ7GSlSmSw32/FgpbW+F7OnTG5HwS3IlXNWrSB+PnN6ukzWTDMzKSFOYJhiJulX7hqkzk/
- h4yYMm6snT0HFlmUDQ9vbWFhc2GU9xunFa7LQXk1K53Mp3aWoCb1dfu4dCLu67qx49NKotq36e+
- nqdNlt4h0wsKr9Dz2i7gPBKepiC0xKSGCODC+YlLnzptVFhGRbMDNGwJMFNJeqCCNrgCtJ2sNuO
- fmw4Qf5aP3JB0Tlubo8Wiv4FuqamaLPg4BUIK0FmFPNERnBZ0W9XdAgaNZbNu82KogH3K1eRsGQ
- mTHMmUWWza2vcegAPzO+Wh2SWRjUGQZW6cJZhgJinBAXJRcGPbcL1PeRoN47zJk59MI6gLXKhv7
- mHW3ZSEgqmwuF5++2gGjMt5PVqek4g31jJ4t1Y5JXBWhmXGJbaIJszdBh6Fl2gS/jcLpUk8K/yw
- QyAssP4jup5geaSTsrdxTYT55rfBjWQRI2COGp1wT57FBrMTBSQh8ogny1BjFsGcEYxG952KQf0
- I/LYvxDw/5LlKJg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=568; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=2ATXtzZjv7Foc9D3a56W2DNA/xEpdtraDntsNanptlg=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKfsI6pqH7FQ2PchTUewBhx0ykMlrb8EvQJSdL
+ EPquV3FpqqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayn7CAAKCRC7dyhM23N6
+ 3vs8D/9b2C4mQIlm7f+svzjmNZuBdw0O0to2AlegvHgZp59MzrmLqCPbTNAXNec6KNyrO7PuFGm
+ KAN9zpQ15h1c90nX6DhBahU6WDxoOzrjVBMSZOq+ar+3XnhoYZ8kgQ2fT1XYHyWdzb8EVX6nkLj
+ 64pNZP0OWT/7XVZdQTnX28tlhiZGVNWyN1MNrfK0HHj1KqTJaZJ/D1+cNuEouP+tcZQYU1hZqsL
+ DsOK5Bbk/FSJPLSqizv6QH7CVfm/Wyjs0EqBr9myMpLiRs+dHkGuwVSiZOV0UVQOxpV8Jcm6r7O
+ dNmESmYRAROVKaL9/BL8UFHMFvdsZ8mStg/tko1gkpfdohfgqZbHB5MN4QWHHiFBJu+JihFhBwJ
+ 8ClpRf6ZjMVyaKYuK/r6qeqowseIwpW22TGHgJul1QnpzqipmrTOlwsbQJBS4C0e+xdzbB0XWsS
+ i/wyWTGCQpfbq8z4c4KCaRHcEP4MV+bO4zlQ4HaREzSZtH0SLFIGlpIIw4dgGBvJu8ICgKW2lBf
+ 9W739fowvbNh8kGx3u7shK6WWaMgh4PT1NLqA3a0kLo2TjPKEz2NDb9dkT8z78xhYHGxNZqJS3n
+ kLnTtrK6RLHTYM8EcAh3clkZjMDqto9cW72ho16Tub0Qms0I8H3BSgwK1zpZwD+iUkHriVhCobX
+ ZDslYLbU3e5iSBQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Mon, 02 Nov 2026 07:36:31 -0800, Vipin Sharma <vipinsh@google.com> wrote:
-> The upcoming VFIO live update feature needs to access various helper
-> functions for its logic which are not exported by default.
+On Mon, 02 Nov 2026 07:36:33 -0800, Vipin Sharma <vipinsh@google.com> wrote:
+> Register a live update file handler for vfio-pci device files. Add stub
+> implementations of all required callbacks so that registration does not
+> fail. Register it with both live update framework and PCI subsystem.
 > 
-> Export vfio_device_from_file() for other modules to use it, and make
-> vfio_pci_ops non-static so it can be accessed within the vfio-pci
-> module. Remove static from their declarations and add them in
-> include/linux/vfio.h and drivers/vfio/pci/vfio_pci_priv.h header files.
+> This file handler will be extended in subsequent commits to enable a
+> device bound to vfio-pci to run without interruption while the host is
+> going through a kexec Live Update.
 > 
 > [...]
 
