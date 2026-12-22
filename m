@@ -1,117 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897795;
-	b=GE0LWmDt3vTgDnRUf5j8pWeQxp3Ij83HNk9QWVwS9HuwLMlWV46VsXgHGh4yKAzI1lKP
-	 h0qhuW4qSQ9WlNV9spGbb04/7rKztgj56LFqnIPGcBjgYUJqO2XIUeXFnRCPnGWA5D7rL
-	 kERzS7pMLb2UUxuWBb3V4bsmrC1MtjXV0Gxgo2h5c3ZQJtI6UfzsGYw9yhHH9vQYIVuWy
-	 uGbGNxYRadJ1iyRmoeq+p682vVEjZbEd+wUx/9sTfOHs+llD4TrV2rzIB7LAgWZStLa2c
-	 2XGsEtNg+5vaguwkKtcblfAOckh07V/IDD+rxLpDOvzId8axq4xTkNZOQ7LQ71eKS+A==
+	t=1797900051;
+	b=sdjCqnV7CCN4gFbwH7LGezwx5TqHP33ydkC8Hx4B6ViMx/qp0ufA9uopHna+mILX99p/
+	 0ORxPRjiNFjei1gFdSh8eii43guUvhgI4B5vI5mjquWg1hAtkxUYgRufIELpCu8VIlV7T
+	 2S/3x0+lzXyr40ZvGI1i8BkTzcolLqhu1FKSWtz1sQ4HDVHR61rD/exz394pmffNnqvPh
+	 BkVCgqYFxHMdILNMk/CRqFsaktvvyCXPlD5Mi3DBjI/nH8/oghgyY0e9YJUuEsQxEui5Z
+	 kDvbbEQvQf4FdnMDDtIwHEpjlcyXXMCEIYNwXNeBa/Nv3APBpTzqwkMU7DVsTpz2tVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-	b=BmR0HWaeByQ5H3S63C0MdhQ0N8ipRcnX06lRjtJeL6LDxf915jVZ8asWcvIQhhnPTiuS
-	 0AngrhYPSOFH2pkwcaG64Lk+lc3cPvFPzfhfvKSy9Nbr6+oPDbsJv2GiA2+FFFb3Dblat
-	 NbRxOpz71qF3oxgfQ9AtbjSVxa6HSh+Hgx+ZO5gax9Log2o3zXB5xi6xDpfnoLV0w+TLD
-	 jgSG+XftgbLawcD/BQ9EbXKaot98yET0ANY02fI5kJ4Em9YbzaKLaIQyn3oAjdsVrE2s1
-	 PNuQWH6ZekxbknjtTf7gQir8drJEnBOp3bWGiIfoHrtWPa051/5opWF/5CrFOGbZXKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900051;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=vbm/4URHi/sv4RMCpLg8ZBjRMD/QpfhuMtyme0Qn8ys=;
+	b=SikQq6r8Xy4EhrcGFnuKE7WZM7hrzDD2YaJYekK5zELazx8WY4K4uDqrF2rzzWdCy9tq
+	 MZ+ZQktUHDKM3qVd1WlmYVLbVc1Nx9il1vIeB86da+VlTc3h6TwEQAH6RtqUz4ZUEnqIQ
+	 tdheRSN5AD26yqZhV8svVhrGCwhFGiHq8y/z0AZHIH3AWd0WNZTYQNLKTyg50sAZXJaP7
+	 f1j5fVfBxAs4x5cmQkI+AeHTZykJfh1aB12CAcIS2jq1Immk5KFH7r/YBzf0INSGXb9Sp
+	 4UGUUq1y8lApBGETfjhPFg0LgTS+26f5wyLxhtN7x3woNp/syWvM69cbFVDnvDapNow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=YnHpQe+B;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="F2RQ/7jj";
+	arc=none smtp.remote-ip=103.209.128.252
+Received: from mail-m128252.netease.com (mail-m128252.netease.com [103.209.128.252])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F42606A333
-	for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 00:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F42606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D167606A31A;
+	Tue, 22 Dec 2026 00:40:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D167606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=YnHpQe+B
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-9528b562a48so17168885a.1
-        for <linux-pci@vger.kernel.org>; Mon, 21 Dec 2026 16:03:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797897794; x=1798502594; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-        b=YnHpQe+BlDa16qDU728XeP8wDFuu4h26EPfJsLCelcdb8HUPkirxFfSt9/LOaWEbgQ
-         mmDlCcmCa1Q7KHyRAOPJegisddzEG9WLTN7TNYxylHe95Sj1IKaPK+bIlONx+T5ZyBFj
-         eRm1aGabxE8Ym6yDGyzMPR95qMFX0qG7RMCpxBsWt0BBZu3N/bwYbGH0xlSsQzdktpUO
-         qv5pOdTCPE3dhZnI/N1+OllPrtlZgx3bYweFAjvgedz0yQrvIJN8n8B1fQC0f6vV4lcu
-         Ll69c0QfWlJOyF8S6C21n+hKnh7+2XfwasiC8udXSL3ZTjgGrl2WdJaFEQ2AqINxkLgs
-         b+rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797897794; x=1798502594;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r7JJqKH1Jv04b6j8HPlozQuXJkzMab7hTLKBLti+3TQ=;
-        b=g8IZBKUoOH6OyX2ZNAiDW+lmkW9yGY4XQbtyuTatsJig/i9BEUE3EpP2uLl0ddntzY
-         ptlgrsdYi/F16qV5ppiqQC6FSPF0698mSui71XX1+qINoIEnPAZcJ0DzEKalPDQZmyUA
-         QcAzHqW4Z7nM/Lk9k5ybcO6wfjvbn55p7KUvl6Ul8HEGMfwx7+0BfwpLIXUYN0ZaLv0A
-         JhX7K0PJ8A1Z1FK+6bWZZY/hBXE2NcwxlPeI8O2bDHoLmDD4U+GeSZYHa0X0YX6rQaN5
-         HZJoqCfJ4+5Ij35nVyAdVfP6PtxQcSGeH9QcyUjFi0jZaGyzftoeUIXAVBfkEcNudKFb
-         Mhyw==
-X-Forwarded-Encrypted: i=1; AL+hErHDeoSI/Kg9WHR0WoSTmpKG2QbqC+v3IhRMCLCw+feQ3LrrVmH0zXif2BVoazDHv7i0FUFmxL0YKa8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGDYMYTSHeEtuIjuiPBzk2xtq1JMu+nQpZQVtJ8ZvwXF9VbbIt
-	Ob7pRD7EtWtJ7p4rdJpn2VeMSzUXCnWkjHnlX1pqshuW9nOKvLxaPdJaB+mdx3nVAh8=
-X-Gm-Gg: AZFdTZeASMh3pK075moYU91DDJ6IWeNfkYSLFcjKbYsBC3LS7T7snZZwaMybsTX+Wkt
-	CJOWRy+hstESRPfqeaORPycOxGutjNH0sbj2Uzthtsbfo/p5I1RJWd8LB1YtMFmm7Wo/CJP88W9
-	AftKHBMVAyoiD+8yy9r9eUw3DUeJ77xGnYBldwnIZ8dod5XRy+y2IHbA/j8KL8md5kS5z81thRB
-	B5CnlEiN5b7YKmv51x/9NmfnqT6D514zoQCUAqjNladZCYl12+hemU3U8upGHLNICdj5UuA5djc
-	DPaILp5TBDdzmS8j2uftRWPqaOenCrq38q9ES2JBZYQegRMiIkF6k0hmJZ20zzbCmR+TB2k8Gvt
-	ObsWHXxF0umaNRndJuxeQ4ZUUc6DiOz+E/yW0BT97mvW0doOwj+E2IHb66t895nJAk8CYlKS/cJ
-	UR8Ik7z/Q1EDeCJu9VSmFFbmWXcIzYEjYLhOSufiSKKzVyJufC/mXPwslhzd66S/4t2E9APbCGp
-	ierTOvxRgvrJg3+wHvCDsGpgYIdnXEXWddL/yrYj/+ZKJJSzmV7yzouWSYIpS4VRIpgVANrwv6m
-	qPVEqDNu9KmXz2gUXumkHZOBecOFCldJleTe3MaDvdcn0FP5RVWQZ0Uax4Iv4wuxhsB1hTKIdQn
-	UOToGaORJ2su7R88yyhFtKwzoaUcclz7KJ8fBjFcQUyxK1kaFg3sufA==
-X-Received: by 2002:a05:620a:31a2:b0:949:68b6:db42 with SMTP id af79cd13be357-9562b3666d1mr34304385a.23.1797897793548;
-        Mon, 21 Dec 2026 16:03:13 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm666795285a.25.2026.12.21.16.03.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:03:12 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xfnLT-00000001i2e-3hyK;
-	Mon, 21 Dec 2026 20:03:11 -0400
-Date: Mon, 21 Dec 2026 20:03:11 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Summers, Stuart" <stuart.summers@intel.com>
-Cc: "robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"helgaas@kernel.org" <helgaas@kernel.org>,
-	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Roper, Matthew D" <matthew.d.roper@intel.com>,
-	"Brost, Matthew" <matthew.brost@intel.com>,
-	"thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>,
-	"leonro@nvidia.com" <leonro@nvidia.com>,
-	"Tauro, Riana" <riana.tauro@intel.com>,
-	"Yang, Fei" <fei.yang@intel.com>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"m.szyprowski@samsung.com" <m.szyprowski@samsung.com>,
-	"Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
-	"lukas@wunner.de" <lukas@wunner.de>,
-	"linux-block@vger.kernel.org" <linux-block@vger.kernel.org>,
-	"Teres Alexis, Alan Previn" <alan.previn.teres.alexis@intel.com>,
-	"Vijay, Anoop C" <anoop.c.vijay@intel.com>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"logang@deltatee.com" <logang@deltatee.com>
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Message-ID: <20261222000311.GJ134039@ziepe.ca>
-References: <20261217184021.GA2764435@bhelgaas>
- <779b828d-c590-41ec-a78a-54ffede87d05@arm.com>
- <75074c08e81176873d183c39aab3a3b014ecca58.camel@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=F2RQ/7jj
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71bfa2665;
+	Tue, 22 Dec 2026 08:40:38 +0800 (GMT+08:00)
+Message-ID: <c34af693-a5ed-4ebe-8291-da33b00db59a@rock-chips.com>
+Date: Tue, 22 Dec 2026 08:40:35 +0800
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -121,48 +48,213 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <75074c08e81176873d183c39aab3a3b014ecca58.camel@intel.com>
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-pci@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Lucas Tanure <tanure@linux.com>,
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+ linux-rockchip@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] PCI: meson: Raise N_FTS and advertise the matching L0s
+ exit latency
+To: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>
+References: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261221-b4-pci-meson-n-fts-v2-1-55d95465c3c9@iav.lv>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29b31723e03a4kunmd987071a2f72fb
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQkNIVhgdTRgeThpDSk8fHlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=F2RQ/7jj16xtww6MZhAeaZPcLEGy6aqP4VU5vPOUytCX2OhNrtpHcWOmUnKHaDJwI0Ci8/OmmcZHmRAb8CvDzo9PO1opwrVlgqw3r174tdp/cMWBSVgP4B5YWojzJ/4fJ/kIsZMrhE/H6COjwTI00JQLUPXp4Wfz7oB2HC9fV3k=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=vbm/4URHi/sv4RMCpLg8ZBjRMD/QpfhuMtyme0Qn8ys=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 18, 2026 at 06:11:48PM +0000, Summers, Stuart wrote:
-> On Thu, 2026-12-17 at 20:33 +0000, Robin Murphy wrote:
-> > On 2026-12-17 6:40 pm, Bjorn Helgaas wrote:
-> > > [+cc other P2PDMA and DMA mapping folks]
-> > 
-> > Thanks Bjorn.
-> > 
-> > > On Wed, Dec 16, 2026 at 09:58:40PM +0000, Stuart Summers wrote:
-> > > > PCI_P2PDMA_MAP_BUS_ADDR mappings use the provider's bus address
-> > > > directly,
-> > > > with no IOVA allocation or dma_capable() check. A client with a
-> > > > DMA mask
-> > > > narrower than the provider's BAR bus address is handed an address
-> > > > it cannot
-> > > > reach, and silently truncates it.
-> > > > 
-> > > > Return DMA_MAPPING_ERROR if the client can't support the address
-> > > > width
-> > > > requested.
-> > 
-> > The general principle seems sound, however I'm not sure what the
-> > current 
-> > expectations are WRT whether devices with significant DMA limitations
-> > are expected to be supported for P2P at all...
+Hi Igor
+
+在 2026/12/22 星期二 3:42, Igor Velkov via B4 Relay 写道:
+> From: Igor Velkov <iav@iav.lv>
 > 
-> Yeah I think generally this should be true. Our device is a bit
-> unorthodox in that we have half of the device that supports 52-bit PA
-> and the other half that supports only 46-bit PA. We have deployments
-> planned to take advantage of both of these and we want to make sure
-> larger addresses aren't going to the 46-bit capable half.
+> The driver leaves N_FTS, the number of Fast Training Sequences the Root
+> Port needs to get out of L0s, at the hardware default of 44.  On
+> ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
+> drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
+> SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
+> until PERST#.
+> Since v6.18 the ASPM core turns both states on by default on devicetree
+> platforms if both ends of the link support them.
+> 
+> More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
+> round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
+> maximum, as pcie-dw-rockchip does.
+> 
+> 255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
+> exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
+> ASPM core leaves L0s towards the Root Port off for any endpoint that sets
+> a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
+> only.
+> 
+> Keep both values in match data, so that a controller that needs other
+> ones can have them.
+> 
+> Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+> Cc: stable@vger.kernel.org # 6.18.x
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+> This is the N_FTS change that the cover letter of the meson PCIe suspend
+> series v3 mentions; it does not depend on that series.
+> 
+> The 1700 rounds with 255 were run with L0s on and the old latency.  With
+> v2, L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
+> suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
+> no loss and no error in AER.
+> 
+> On SM1 the common clock N_FTS field of PORT_AFAC (bits 23:16) still
+> reads 44 after the write; the other two N_FTS fields read 255.
+> 
+> The 6.18 backport needs dw_pcie_find_capability() instead of
+> dw_pcie_get_pcie_cap(); I will send it.
+> 
+> With L0s on, the Root Port logged a Replay Timer Timeout in every round I
+> checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
+> number rollover too; with L1 alone there was none.  I do not know which
+> end of the link is at fault.
+> 
+> Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
+> G12B or AXG board to try it on.  If you have one and see a device drop
+> off the link with ASPM on, please try this patch.
+> 
+> Yue, which N_FTS does Amlogic recommend for this controller?
+> ---
+> Changes in v2:
+> - Keep N_FTS and the L0s exit latency in match data (Krishna)
+> - Advertise an L0s exit latency of more than 4 us instead of 2 us to
+>    4 us: 255 FTS take 4.08 us at 2.5 GT/s (Sashiko)
+> - Link to v1: https://lore.kernel.org/r/20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv
+> ---
+>   drivers/pci/controller/dwc/pci-meson.c | 38 ++++++++++++++++++++++++++++++++++
+>   1 file changed, 38 insertions(+)
+> 
+> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+> index fcfdd032d925..a1c2ffcb7db3 100644
+> --- a/drivers/pci/controller/dwc/pci-meson.c
+> +++ b/drivers/pci/controller/dwc/pci-meson.c
+> @@ -9,6 +9,7 @@
+>   #include <linux/clk.h>
+>   #include <linux/delay.h>
+>   #include <linux/gpio/consumer.h>
+> +#include <linux/of.h>
+>   #include <linux/pci.h>
+>   #include <linux/platform_device.h>
+>   #include <linux/reset.h>
+> @@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
+>   	struct reset_control *apb;
+>   };
+>   
+> +struct meson_pcie_of_data {
+> +	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
+> +	u8 l0s_exit_latency;	/* PCI_EXP_LNKCAP_L0SEL value that covers n_fts */
+> +};
+> +
+>   struct meson_pcie {
+>   	struct dw_pcie pci;
+>   	void __iomem *cfg_base;
+> @@ -66,6 +72,7 @@ struct meson_pcie {
+>   	struct meson_pcie_rc_reset mrst;
+>   	struct gpio_desc *reset_gpio;
+>   	struct phy *phy;
+> +	const struct meson_pcie_of_data *data;
+>   };
+>   
+>   static struct reset_control *meson_pcie_get_reset(struct meson_pcie *mp,
+> @@ -287,6 +294,21 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+>   	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
+>   }
+>   
+> +static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
+> +{
+> +	struct dw_pcie *pci = &mp->pci;
+> +	u8 offset = dw_pcie_get_pcie_cap(pci);
+> +	u32 val;
+> +
+> +	dw_pcie_dbi_ro_wr_en(pci);
+> +
+> +	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
+> +	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, mp->data->l0s_exit_latency);
+> +	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
+> +
+> +	dw_pcie_dbi_ro_wr_dis(pci);
+> +}
+> +
 
-It is sad that people are still making narrow width PCI devices, but I
-also think erroring out in the P2P subsystem makes sense vs passing an
-unusable dma_addr_t back.
+Given that N_FTS is configured in the DWC core, which benefits all
+variant drivers, could you move l0s_exit_latency there in
+dw_pcie_setup() as well, for potential reuse in the future?
 
-Also agree that PCI spec compliant switches have to forward the full
-address without limitation, and spec compliant devices have to support
-a full 64 bit address decode on their BARs. So it is only the
-initiator that needs to be checked.
+>   static int meson_pcie_start_link(struct dw_pcie *pci)
+>   {
+>   	struct meson_pcie *mp = to_meson_pcie(pci);
+> @@ -346,6 +368,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+>   	pp->bridge->ops = &meson_pci_ops;
+>   
+>   	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
+> +	meson_set_l0s_exit_latency(mp);
+>   
+>   	return 0;
+>   }
+> @@ -370,9 +393,15 @@ static int meson_pcie_probe(struct platform_device *pdev)
+>   	if (!mp)
+>   		return -ENOMEM;
+>   
+> +	mp->data = of_device_get_match_data(dev);
+> +	if (!mp->data)
+> +		return -EINVAL;
+> +
+>   	pci = &mp->pci;
+>   	pci->dev = dev;
+>   	pci->ops = &dw_pcie_ops;
+> +	pci->n_fts[0] = mp->data->n_fts; /* Gen1 */
+> +	pci->n_fts[1] = mp->data->n_fts; /* Gen2 */
+>   	pci->pp.ops = &meson_pcie_host_ops;
+>   	pci->num_lanes = 1;
+>   
+> @@ -441,12 +470,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
+>   	meson_pcie_power_off(mp);
+>   }
+>   
+> +/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
+> +static const struct meson_pcie_of_data meson_pcie_data = {
+> +	.n_fts = 255,
+> +	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
+> +	.l0s_exit_latency = 0x7,
+> +};
+> +
+>   static const struct of_device_id meson_pcie_of_match[] = {
+>   	{
+>   		.compatible = "amlogic,axg-pcie",
+> +		.data = &meson_pcie_data,
+>   	},
+>   	{
+>   		.compatible = "amlogic,g12a-pcie",
+> +		.data = &meson_pcie_data,
+>   	},
+>   	{},
+>   };
+> 
+> ---
+> base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+> change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
+> 
+> Best regards,
 
-Jason
