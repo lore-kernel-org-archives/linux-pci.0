@@ -1,20 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.69
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797927196;
-	b=sD8Nj1pQQjNPy/6oP6Nednj/B1WCXqirL2YENAaVIegKcQW6xSoib893pqeQI9elq+Nh
-	 5H/GpCOPY5Nhn8ouibfZ8g5AKX7XnFXriiqHcgqaQGZSw1MoL4UL9F2/X6xujy/MVYFdq
-	 j2Z7vkXfGWv6Swr/u5sIw/ODtoyZCVIGj7YUY0tIKwpKEcNXefi3bY5WialZ490ZlekI7
-	 EMRtsEY8riw/ynhyUl9pb0NhcOH2OXRrpS+n2BrSETTUbjWhi8Fc0uYf3PFTnAGo3emBt
-	 j9rzObwRsvdLsD7La9FmhUkgRl3k6d6qx6zwIJfleU52Mo8qOxmNvwIa3OGXrqZ+MCQ==
+	t=1797927198;
+	b=eTi5E6+zzsnFpVnr1gpI0NpLa9waHs7kv7LO7BtIkjjpG9W80AueZEcC3Z033rLkM37V
+	 RbZ73p21M3J1rBpMA2lGEq3lw3rS+2RpYJjp8KkK0Me2XpbV221WOzjdu+5jJFa1j1xQZ
+	 efHr+IHbx+Ngo8PKjB4VyYe4JRsqklncI0C84lOpLBrkVc3hdC1IbQ3yi6BmfL0/j4am8
+	 e8AbyRuqDGIUNsRF6g9RO0IafIveWl2EfipTy0SRG7hR6GCrR7MR9aEL50aTJhi5H6Jnm
+	 gAKu4GAb75ri8EAUWPqgeF67b/9zWyKrOb3hlj0BG+ZEkzn/Zrt1aHvGjYa0OCs8ulA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927198;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PJpOe3Vej5ZVlH/u0aTIb3kEdpQnUgFVpNh01gSQYUY=;
-	b=UBwkiqyhF4Sud/VlRz7nQQ1jKPdgr0CmP4SoghHWmgzNO+I+xb13DL6xAm2qd7l597LV
-	 GJfDbapibUk3HBa6UE+wh5ySuUQ0zlKTe5cU0mqaxpAp9B9BTqbcDF633Tzs22GVHpKZk
-	 xrIdJw2iqgHQ55P1FSiB9qmE50UW1HzNzqv2ZSwAX4tCKrlzna7UTECg6/qkRe5tt/DUs
-	 wR6PJZN7S7Sv3LOGw4taQ7TcFdV3bEwWZeyYpjLF2mIIdjOrL8bu7M/hO8qpaayksZX1E
-	 4Y2Udr56erRsbzQOzqHtDkWWozqdHwB9bK23Qeadzz5/Sa9v0eapUe3jS9eBxdrhQ0w==
+	bh=Mf2QZhbcHzxxP8mR2aAXt2nURpkm3pN54dlZedaKruw=;
+	b=qTs2YMItWz8tuGJMdAaiIhctDvD0EvCfK0648WEkiqnTqFYC80LvnoB5h1TQw1UbI8B/
+	 xmX8/PcniQz5ZWo9+ump0vaOaKPD3iJe+EZU1aRUiw6Ob6IuYGHHFSN8KpXQlzaSnXkUh
+	 ynuZ9Qxmz10oNgoFhGrxzJSDRpa5V6li/VvEiFc2TlUkW1A6+Lhhl3AbUmellCQBJfW6h
+	 RAwSa3y/IUIi+S2VGmfaj4QbNiB7qyFpX/ntH8gjIdCje5sDAjjtZ7FR9zsFKSIXhHzw4
+	 TxYQb9zajWqSCrDamLSdilLHco3hTWQnnYv0VOwxpl+BeUkS1yCuK6OPmgO2V0cnGLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=E3eYoZHJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.39
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010039.outbound.protection.outlook.com [52.101.61.39])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=szdouYHw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.69
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010069.outbound.protection.outlook.com [52.101.61.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C25E606A31A;
-	Tue, 22 Dec 2026 08:13:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C25E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51EA606A338;
+	Tue, 22 Dec 2026 08:13:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E51EA606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=E3eYoZHJ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=szdouYHw
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XV2cdgPW/V4MwUIkj2XeHJqk8spYWlSCAq1wAp4B37EF1PjBV5cEBb9rnvcXjPsLSXxYPp6HuXGWAsFGj5sMkX3Yp0TiscZd0PJc1DUZM0fW5EbdA+9sejCCJHhS7rB7VqJgwP5tFY5NWqF2jGVqih1qPjs5U1JVew8bLJ9+FZ1JVucABbsdT/4P+FGWCpiV151dJ9zLlV0LMgHTF1sRnT84QUiO9uuy2Eej6RZ9u7ty5LahUucbeTnlvbACCARoI/WF92msIndS1iislH5MiBibK0CY8l10fI918C1glwJYePs4f9T7IBm7+Ak7ShXd9riKJ9CgSQou2OB/l6AWAA==
+ b=Vthr4pOlmSsyqbknuZKdnFL35YLSlOhqZEjqLk2FdDVvpA4LSZugZv5Tqn1ejp/ICFae4falNlU5GirKXDVrq/JdfIXTHxZN3XxAhcPx/S5/krVM2J5YN/b4iS1e3bDMHqSwvN0pBKyAl9ymrICAR750fpzCONPbw3k9kdynBXg6F2yVpDPgneai8C70/ExIZZW8wo4RA7MT4t8qpDKNtI4rx2cOJiRgJKVUpwZPlD64dlgvqm69ApLy7jR5okFz+WbtTKWOVi4+/+9R1a1FxhsL3wSOoEqEVImtgYU/tKLkSD+ZRB8nTOv/EBnHpU0VOalBnlhB6NVmDzg0NFAI0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PJpOe3Vej5ZVlH/u0aTIb3kEdpQnUgFVpNh01gSQYUY=;
- b=ZmiVIRlYIcnSmkAY2MG1fWtGKRwFasVPdGQRacWjvykVBv0emexw0PxcaEfRyYeribG0i1mR04N+huReVFJ3zKtgOK2ubd7YxfNpjHCju5w3au9CqMAucujaYHeoClCwq/3JOC5G44b0zVnIV1OK+Na8bnywsny/S35YoA85l28E5z6bu5cfun4vreRIdbiqs9b+XyVmhSNdc3o6tpxKg6XB1m3kIZnafclj6/ynPXEABO6kqSAdNQ4jnd0SgkbMxPprxvx1C+CJ+bNUaqM+x2yrDrC2h+AcDiXOqshcp9zYMTn2x3H5UD2fxMRPKJg77R3X6JpoCT2HCdMcrGLIOA==
+ bh=Mf2QZhbcHzxxP8mR2aAXt2nURpkm3pN54dlZedaKruw=;
+ b=ea7JFfxxC9Y5dHwNtEj2LyXLr2yiXFAithtX4heKVUppmrmMWH2DwPlTJwgRlnq6KUP4mRtDh4tmMddRfodeg/uqGD3qcSmh3tzNU0tdimfudm3Mk9Ty4EEBR/0WwVO65NjypzylzJhwN0ZSaJnYfpeD/kxmdkqSjmhKXbk36XmT4LjSTRbkQshHIVJ1v7BlhBpn383cxDS/NEAA8eX4wlHYgmpZ0F9XhndAxJ7FEc/mQJQ7Esu5W8UoW2Mm/AW07IeMUaouuHrEhG65LXJVL/Hkd8ABpCdHaItw43wPmSOdO0Jd8C9Vmjbn5zMjufwMN9rviLi1DxwLFDExPWRoQw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PJpOe3Vej5ZVlH/u0aTIb3kEdpQnUgFVpNh01gSQYUY=;
- b=E3eYoZHJl6tLVX0yKgwxxTLCGfdJ4GJgpWWUswy40dYRPbLibcEfozqMB2PGQinjqJikhCyHe+jwwvBMKhqgnWGyONTSvZtxGvj0adixCUzsO8hJoaF6rj0jszwHMqh80eBbNBXQkjChBycZZorI1YnqGPJ5qpubonFHW28fBODBujhEgYrZYb3SC04Pbba9C3SZTK+GHu++bWBp//iFggve/ucaEKQvPpkyPTlPGBvLczFlfHOinWiyNYJ7OQYA5xqkpGtkcgpVbApghaq9ZawrzQdJCkSMVYcl3QWe55+OhERHgdk4wRHJVrr5Q9tH//cckxJa1IpkvFGkp6fBAg==
+ bh=Mf2QZhbcHzxxP8mR2aAXt2nURpkm3pN54dlZedaKruw=;
+ b=szdouYHw62xCBX91ZDAfJ03qQYpaVpCfrw6EJ26vGnGmSazP91BftRBVmos6awLfZyymA3J1ORDUW5cx0aS44TWeAhmQY8hnxJF6w2fH0bbt2JBO8apI8MiNzJ7NYkOm3WV60pakw8PKAeRbV6laP1PO8K4THAnFe3huRF36zL3Rjtc3ngp7c9QF7fn2uCVHxmRsjOEW6JlITJKwOTvgFFyGiTY7+YAauX3JA4+KvaJ0wbUnfvnYb75uQfo+AzpEh1BZqLdBcjBJ1NcITChl4Q4Tce7Tf5OEnDKAZxDiNYb8n9PT4GwVbhzVI0EehjXQohiwEDk8sHn1MTWAO9Uz1w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from CHAPR12MB999224.namprd12.prod.outlook.com
  (2603:10b6:610:302::6) by SJ1PR12MB6244.namprd12.prod.outlook.com
  (2603:10b6:a03:455::18) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Tue, 22 Dec
- 2026 08:13:07 +0000
+ 2026 08:13:13 +0000
 Received: from CHAPR12MB999224.namprd12.prod.outlook.com
  ([fe80::e6c2:bda3:91c7:9d17]) by CHAPR12MB999224.namprd12.prod.outlook.com
  ([fe80::e6c2:bda3:91c7:9d17%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 08:13:07 +0000
+ 08:13:13 +0000
 From: Kai-Heng Feng <kaihengf@nvidia.com>
 To: Jonathan Corbet <corbet@lwn.net>,
 	Bjorn Helgaas <bhelgaas@google.com>,
@@ -99,15 +99,18 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	linux-kernel@vger.kernel.org,
 	linux-renesas-soc@vger.kernel.org,
 	mochs@nvidia.com,
-	Kai-Heng Feng <kaihengf@nvidia.com>
-Subject: [PATCH v2 1/4] PCI: Honor hardware MRRS limits during performance tuning
-Date: Tue, 22 Dec 2026 16:12:51 +0800
-Message-ID: <20261222081254.35582-1-kaihengf@nvidia.com>
+	Kai-Heng Feng <kaihengf@nvidia.com>,
+	stable+noautosel@kernel.org
+Subject: [PATCH v2 2/4] PCI: Verify MRRS programming and retry smaller values
+Date: Tue, 22 Dec 2026 16:12:52 +0800
+Message-ID: <20261222081254.35582-2-kaihengf@nvidia.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261222081254.35582-1-kaihengf@nvidia.com>
+References: <20261222081254.35582-1-kaihengf@nvidia.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SI3PR01CA0008.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::7) To CHAPR12MB999224.namprd12.prod.outlook.com
+X-ClientProxiedBy: SI2P153CA0024.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:190::13) To CHAPR12MB999224.namprd12.prod.outlook.com
  (2603:10b6:610:302::6)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -120,300 +123,321 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CHAPR12MB999224:EE_|SJ1PR12MB6244:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2eafbaf0-252c-4328-748a-08df600368e3
+X-MS-Office365-Filtering-Correlation-Id: cd08af4e-6917-4ba2-8696-08df60036c85
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|18002099003|921020|261028144727099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261022075727099003|261102130727099003|261026121527099003|261026140227099003|261102123227099003|56012099006|11063799006;
+	BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|22082099003|18002099003|921020|261028144727099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261022105027099003|261022075727099003|261102130727099003|261026121527099003|261026140227099003|261102123227099003|6133799003|56012099006|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	5y3uwcuU7d8OLUNYCBJ8iiJRMdlddmRmf/2BirTOt2cQd+uyrVU717xyHhf+PvfdzYofn637j52p96LBUmEfHoV+IzJVqhwyBxIa8ezM6aj7NPBYpvqhixJtoijTolplhocLKlP6mErkN4f9h3qKa543uxjGvqKEeB4G4Mr3vZgubKuAwMg8kKHwwu6EPBx0+aKmvyg4PJaaqRZGmd/pKApq3Nu7SMVssbRAGWvOqLQUneEaN2K3Hsp2ln4A7jwClMvrzR6cZE16+7QDTbQPgMsuYNaciSACnzpvWKHsFZ7IRqkkFREHBDed6M7Ip8fVxVRX6eqZtYOQTnJG6PKKBeLxYh/7avtaDGsYS1zgClcSHUK0V9nhCQlNFNfkymS+n41gFuWM9YZQFQjWXiudPaRBymOHq3YfUrqWQJ1la/vhs4JPTlwbURNR1+Nm1B4eGTv8dzkEj0uj9t6yIP4n2sas9e4fv+nJ68o8v0ImDqawCth/neqYhJ+cSvL6v/KepSIWO9H0twDd3qmzbKBS87pJgmXYgQGPUEd5EEFCelYvVGHzjEv0o8OXRXkNzTWUVoXLmUt28MGsE9FjF0idn2ytse5lOudolKU7Tv92rvv2qux7ewBnELwBRM3gFnqqUPivCuYPMHy4i4QJQnjStCcrGcg0SCI1lvIeyScOPrkypmniffNRM3QM5zi6DWtYS3pNSG3gBrUv0cfeKLJAlw==
+	xj/MFiq78irZ/gKSo53qOTCOdPp3XIQzpCWK5cBjeIJyMua7a6uMP1PXCmezcp5KdeJNRbkuAHXxZJ76gkOjvW9v86VlWpSxiO2a+k/bwNWLabdhF1LiSOQe5Jg+uneZWJURWS1Uiv/35H+NEyhIO5iSk0b3NiGRMbR4KJV4VhqXD9ZFRmGimt0IfWmWIolPKUGE4R6lJvt5oIRI8oORwJeCy35cBivE633Y0xdN2sJKLkBU/ykfJo0fyOvDoObtyKX5zUKMtkRMUOzi1AXdQrH+ZbhkndHNzvGLV/s0tEpIdlMdb+pgmdLKIU7nyfvRFenoyJr1INAPgQc4j15JRXp8S/Vcvoj/4/Dn2LNTJjsP9CFS2FmbLA7kllir2raEqsOK7DTR8nD89iXvPwsoqnf++75n7ybzDUPmtFc/maz9I7rXYsVX6eytZV9H0PskLrYNUUKwgKN9wv1yuNINNkLJKvulWZ2lL8avYePg/TdUsW3Yniu8wYHHvph58mpql3dLsVhcWE+KQCyeUdFsJ9JkCdnH4lINS4/8KgqndWaGdpYCiZrvhB3h2FGqKRuf87xfsY/uyhhW07nFxZa7EMACAyRLQaXEYZJUIc1gPIx5OieD0/M+6wmfFwFU1JyOOeacTC9gr8O+25FJCmVSZngx752elCiDxv2FDNsHYIZff1EpT9/JmIRsC2jnFQTPZafznIJacnq7hE4kxs6JNw==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999224.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(18002099003)(921020)(261028144727099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261022075727099003)(261102130727099003)(261026121527099003)(261026140227099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999224.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(22082099003)(18002099003)(921020)(261028144727099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022105027099003)(261022075727099003)(261102130727099003)(261026121527099003)(261026140227099003)(261102123227099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?5jwAYITFiUHLlx0qN52cGv2NfBCQ+pLT9mlTsksJb01task2RkEOmVeVKoNE?=
- =?us-ascii?Q?8XouMotqnBWGfmMtZQUwiUlCmulr4MJpfjyicwxg09/hO6yi3d8hEyC82M8i?=
- =?us-ascii?Q?KcR5P8FLqw/RTdlmsZX2Tv65je8QPg5xzEkyhLmxvWC5SEwk6rrc0JRAtEtW?=
- =?us-ascii?Q?ViIlUvWNHM6tViqL+Qt87n1nuxjS/uIYj1xQs7Lzzh9yLijHQHS+yaDzs9bl?=
- =?us-ascii?Q?9ZIT3SPq8FCw6uY6vUd5O2hpUzOGSDmo6FwCHC5LCKVIP2xWkhLUT+3QqsQU?=
- =?us-ascii?Q?J1//iw/aYP5Zi0FDlZStPho9tBUnIFgjICgUQaz7KahOtFSNM/aY0UMmOWuK?=
- =?us-ascii?Q?9dFntRLKhx+B35xKAa8z0j6uEilAUdAxnSvmFg0Sx0o5pwzGVQjdiQpWzOAS?=
- =?us-ascii?Q?iSgM+s+YLSjvLtIWg815uR8ASexrRCyIqE12Q4vPGNns9fb7RQ+Q195TPSLQ?=
- =?us-ascii?Q?gltdC2zdaufpxf1kUgYdPFDA8UWU9pCTEWE+5zqu2JxgxlFqEzmCogyThd0H?=
- =?us-ascii?Q?92in0nNwqHJr+aHyKc4iSb4Fi+4hqR0lJuuWafHZKl0BbGnDh50A1thrJ+qF?=
- =?us-ascii?Q?aslf74l3Y1fxpRSmexofeLCoOdzOdA3oLgfTBB1SZLAkjuj42I+rRwJtuqcQ?=
- =?us-ascii?Q?JkyD0KM4gGOhezinq+93IqSpPC1dD2gILwgNAnWcOC8VUoLRKaDL5FEH+P3h?=
- =?us-ascii?Q?fA/jHQAY9brXUtyR1orMl7WtflFSKWr+3+sjZLRhAPncyEWhso8xlAD4qsOT?=
- =?us-ascii?Q?mojvAaeyPnX+Hugblqcn5NulYsuUFel3CBSrv6HsiGgSyMGsorPStPIrNoa8?=
- =?us-ascii?Q?4wtSetoPJOXwvzNPxOTj6ze8UKJeKdUNnLnlUMRFT9MOYdK/67LtR95qaOnp?=
- =?us-ascii?Q?QNpjoqZxNypIqtcVwDfmHxALFYOQ+sgRVeCin82oPSDUzmqUnMtaTsM4uo8D?=
- =?us-ascii?Q?pM9upjUqGPWRp5Mx7jc3qx2BEG0X5pjIBHEN+biJPl5gwPQ1pjUsPED1mjGh?=
- =?us-ascii?Q?EPY9GKo6heP0sc06rGnadH6RoNeLmrplDzOLubjfA7iKmwanieX4cGcnXW1W?=
- =?us-ascii?Q?jeadbaeb/+dZFKbQWShK5qynXm6QYKeOLAshV1CSWe84c1s2zl84pWbLgFe+?=
- =?us-ascii?Q?B0L0p3OgTceeexsA56ykEH9INSY107VZdP0VbCi//ZDCh1vjU/DBCahQxwZE?=
- =?us-ascii?Q?ONfZDTVqNcOyLpsMDIokdNDM7N8sImzdVrdeyCD6mSDCNaX00+YdyF7u9fVB?=
- =?us-ascii?Q?z/awm41muUHAYI+S4HIj3PCPu7RlcWuZwervjfWYU4zqma5OtPH4nyTePZSw?=
- =?us-ascii?Q?MO6+AsCp9ikbjCfJqUIOFMA+5u+MyouRbvq+4kNCDPj4VJVHfxXgs+LhedGk?=
- =?us-ascii?Q?WiXA1zoXTQQUMoGJ/ll5RVpNS3lE7VJFXwSontn+fUyWPd99NIUnTK/bpih/?=
- =?us-ascii?Q?URpql5jGD5EDcUrD/th54Uw/E6g8bNsrdDBqnSC13tLPpEMOXjhiKQBNEIPs?=
- =?us-ascii?Q?Sq/EaIAbO7NIKO+yYWWukIOoRSeLw4gOLUrrXh7UHtG7cyKlQg0Mv9SHYhyA?=
- =?us-ascii?Q?+nEBh0Cw92EW7ldXHRt9ktucbnqF9FitQSsSEXptkWREvYR6f4I3ieZJzb0B?=
- =?us-ascii?Q?v3ozEEPBb6upJJgc/b6UT82CwmcYUBCyA5WzMijL8n3eFUsuk+15uzXEqnRg?=
- =?us-ascii?Q?os0TJGY/tWg9d5RCpUugZ6zx0fxL9ngaqQkTxCcCYSdYvt4oP7KIulEs9v9e?=
- =?us-ascii?Q?uiHzQ1IVHA=3D=3D?=
+	=?us-ascii?Q?oeG8DAMDRZW52pySeaKpp6HlwTo2HHqzYrRWJ/sh0CwZHfJZ0cH0B308p6VS?=
+ =?us-ascii?Q?qDQncXODV0v1jcmnv92G1CLstmxCQcPRTFwHSwVJpff+RlaxO9BtrU3mANxp?=
+ =?us-ascii?Q?BBB30mOKFWGk2S/6jCAG/IyBaQb4iNtc1HMxpQHIxbjsFpNVm3o2ZMKm/t+U?=
+ =?us-ascii?Q?zwKa9wm4mzgZ5b3xVhYLnJo9ZwoemD235P1jLA8F8KqePPZcKq0BzfznQnH1?=
+ =?us-ascii?Q?hBcvOqD/3Q9oJeMKbWWWWtnTxJ6ftuwQizW9YQ9RlxuTTbGAA+OJ3eHGPEli?=
+ =?us-ascii?Q?tip5O7gUNRNzmArEh4Df4XWhR8iwzyjrJDcmIJQ1zs38Ton6/4f4x4A+o3Ih?=
+ =?us-ascii?Q?gW/dXj530Mx9lgyZtxj9rG6XFWhrxWj1hXGnKlMS9mc7M1BLOYxaQY5tLQFt?=
+ =?us-ascii?Q?UsR35rpeYH6zPEpI4Bi3GczFsoesuurKng3V9pKPa5QvJshZpPKKxHr3zsPe?=
+ =?us-ascii?Q?rzbn3qZhfCyONZSekcaWi7duxp1g2BzTe97hp+4ZMKXp+lVWeF7D9j6tvyBW?=
+ =?us-ascii?Q?wrRTWwkpmH7Z4LbQe/9WShKCzVzQr4aI6KeWurRN10Kd9y6wiRr0npadR/yo?=
+ =?us-ascii?Q?vvpM368rbD1QJn2qObwgd0/uvVn0c1HH8ro2NdMKLE5TVy9L/Tixtzs9Zsb7?=
+ =?us-ascii?Q?M6WQdj3NEzCgWyhy3RNn+OUaqkCqax8PHKJZxlSPDmieDGC8v0zmDR6Yx1Ge?=
+ =?us-ascii?Q?tKNyrXU3MteDvO8qQxF85FePZ/okpg6ZmWF5lqyYlSMBgxR9pOXM7Cn46zEu?=
+ =?us-ascii?Q?hM9xjk7f4MkejHpXf3uqpwcbgQpoZ/8O2voSYlvuFBmMkpEGAeqDrzVW7+Ly?=
+ =?us-ascii?Q?A7foequXurP/s3ZCxCFkdNnxTnuA2foiXGGssEiFkQN95hJ1287siLUhqhJ8?=
+ =?us-ascii?Q?lVOUMaEEdLhEqsg+nwrWpW0reSdTBve507AbTwgTM2amBZNx02uIFWFifY/A?=
+ =?us-ascii?Q?7X1g7qIlWoxZBftRpPPHo5o/lJZMIN6Z3rX8awJjc+vVhg1CdwJ89SeR1pFd?=
+ =?us-ascii?Q?Y+IMkOO8Hleue6cL6bp4yX0k/osXSwiN5RqxQkFx1fVbaPQuXCCpiukfM+bT?=
+ =?us-ascii?Q?Qgo+afafP7ssjFXJMk5K6aEEjr9CrAx7eodSRdHf09VMHjX9oHf2eR2d8qxg?=
+ =?us-ascii?Q?+5y0tqIQGnssYwodpPj6MOBBfXEeCvmlsx6IOPq6bSajE/7OvojrWZpag/Vy?=
+ =?us-ascii?Q?ryJ4dIdT4U5ayjfkUjRceWz+tvMvV2NXhuTkyYUIDMjHN5tWmaqwPK235W88?=
+ =?us-ascii?Q?yVl+54KWXgTa5wEbr4U8vRqnNosILF9Ns60oUrfZQvTZr+Do+mwEkR4T1Cfa?=
+ =?us-ascii?Q?1etySviMOfBKrAL4VMENvHGXbAMUkd3qjReWrh9bem8M6Wox8ZW/cVBIfJ5c?=
+ =?us-ascii?Q?XtIx3wTl3f0tlnPwGUXeOBiJ4hgJAW9kObw4+bL/G3fjG5yRK8Mkz/1exguR?=
+ =?us-ascii?Q?S4DSc68L4PDe/tK082jmD6rks+iMY9PF3STTl9W9gGH7NuEjsHF/vBHCGumL?=
+ =?us-ascii?Q?VW5yINR4CKDdYY/9cG8fEB6XiUosw58VQo0Z8+/nSyOSONxDih5sIpf2aKYB?=
+ =?us-ascii?Q?E8vrEqDRA2JPlhL+MZNcA65j7qU49AO1vI7nbXUMh8Rj+ytH0Xb/opxSEKTa?=
+ =?us-ascii?Q?npcgF5XVTh9zq6OAoSksu73N1LEvOM1jm41CW3xqCl80u2QlGyRFvIlik+Av?=
+ =?us-ascii?Q?3uHHrstYPgSKZ5gb+X6fD0MlEjVEBe/mEQNQWnT+CxmytYSfgFajzQgA6Z33?=
+ =?us-ascii?Q?pVZXrCxe+Q=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2eafbaf0-252c-4328-748a-08df600368e3
+X-MS-Exchange-CrossTenant-Network-Message-Id: cd08af4e-6917-4ba2-8696-08df60036c85
 X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999224.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:13:07.3636
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:13:13.4438
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SZRNVwrM+tjgnFrekumVmg+z9K5q4qqc0vQfWFexOspWER4lwhQ2o/dKApYVseksmzfGc1LkK2NPqZ9oTj1xcw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: q5+UYbX05+8gycuBslWLomP8BA4GbXn3XkvdQFLiNsZtFi3OTlb96ney3peOWGmiMp0DhA+pCBihkKf3C/PDUA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6244
 
-With pci=pcie_bus_perf, enumeration can program an MRRS above a
-controller limit before the enable fixup runs. A subsequent driver
-call to pcie_set_readrq() can also undo the fixup.
+pcie_write_mrrs() stops as soon as a configuration write returns
+success. A device can silently ignore that write, leaving the old
+MRRS in effect. In particular, the previous value can still exceed
+the limit selected during enumeration. In a synthetic test a device
+starting at 1024 bytes ignored a write of 256 bytes but accepted
+128. The old loop left MRRS at 1024.
 
-Record the existing Keystone, AM654 PG1, R-Car Gen4 and Xeon x2
-limits on the host bridge. Apply them to performance-mode requests
-during enumeration and from drivers. Compute the limit before
-comparing MRRS to the current setting so the kernel tries to lower
-an excessive firmware value even when MRRS already equals MPS.
+Read back Device Control and retry smaller MRRS settings when a
+write fails or the result cannot be verified. Reject reserved
+encodings and report an error if no safe setting can be verified.
+Keep the existing MPS ceiling, hardware limits and restrictions on
+hosts that prohibit increases.
 
-For the BCM5719, check the ASIC revision when a request exceeds
-2048 bytes. Keep the cap if the revision read fails and check again
-on the next request. Leave the enable fixup specific to A0.
+Check for PCIe before decoding either size. For a conventional PCI
+device the capability accessor can return success with a zero value,
+which would otherwise look like a valid 128-byte setting.
 
-Retain the existing enable hooks and keep the MPS ceiling in place.
-A later change will retry smaller values after an ignored write.
-Those attempts also need to stay within the hardware limits.
+Skip VFs during performance tuning. Their MPS and MRRS fields are
+reserved. Retrying ignored writes to these fields can generate
+spurious errors.
 
-Fixes: b03e7495a862 ("PCI: Set PCI-E Max Payload Size on fabric")
+Separate the low-level Device Control write from driver policy so
+enumeration can try each already bounded value directly. Preserve
+the error returned to a driver requesting a prohibited increase.
+
+Fixes: 62f392ea5b5f ("PCI: enable MPS "performance" setting to properly handle bridge MPS")
+Cc: <stable+noautosel@kernel.org> # Retries require the preceding hardware caps
 Signed-off-by: Kai-Heng Feng <kaihengf@nvidia.com>
 ---
- arch/x86/pci/fixup.c                        |  1 +
- drivers/pci/controller/dwc/pci-keystone.c   | 18 ++++++++----
- drivers/pci/controller/dwc/pcie-rcar-gen4.c |  4 ++-
- drivers/pci/pci.c                           | 13 +++++++--
- drivers/pci/pci.h                           |  8 ++++++
- drivers/pci/probe.c                         |  2 +-
- drivers/pci/quirks.c                        | 32 ++++++++++++++++-----
- include/linux/pci.h                         |  2 ++
- 8 files changed, 64 insertions(+), 16 deletions(-)
+ drivers/pci/pci.c   | 123 +++++++++++++++++++++++++++++++++-----------
+ drivers/pci/pci.h   |   2 +
+ drivers/pci/probe.c |  41 ++++-----------
+ 3 files changed, 106 insertions(+), 60 deletions(-)
 
-diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-index 795d81c7a4de..ba0b1accf303 100644
---- a/arch/x86/pci/fixup.c
-+++ b/arch/x86/pci/fixup.c
-@@ -321,6 +321,7 @@ static void pci_xeon_x2_bifurc_quirk(struct pci_dev *pdev)
- 		return;
- 
- 	bridge->no_ext_tags = 1;
-+	bridge->mrrs_limit = 128;
- 	bridge->enable_device = limit_mrrs_to_128;
- 	pci_info(pdev, "Disabling Extended Tags and limiting MRRS to 128B (performance reasons due to x2 PCIe link)\n");
- }
-diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/controller/dwc/pci-keystone.c
-index ebf341b45cd6..529b415168a3 100644
---- a/drivers/pci/controller/dwc/pci-keystone.c
-+++ b/drivers/pci/controller/dwc/pci-keystone.c
-@@ -524,13 +524,19 @@ static int ks_pcie_start_link(struct dw_pcie *pci)
- 	return 0;
- }
- 
-+static bool ks_pcie_is_am6_pg1(struct keystone_pcie *ks_pcie)
-+{
-+	u32 val = ks_pcie_app_readl(ks_pcie, PID);
-+
-+	return ((val & RTL) >> RTL_SHIFT) == AM6_PCI_PG1_RTL_VER;
-+}
-+
- static void ks_pcie_quirk(struct pci_dev *dev)
- {
- 	struct pci_bus *bus = dev->bus;
- 	struct keystone_pcie *ks_pcie;
- 	struct device *bridge_dev;
- 	struct pci_dev *bridge;
--	u32 val;
- 
- 	static const struct pci_device_id rc_pci_devids[] = {
- 		{ PCI_DEVICE(PCI_VENDOR_ID_TI, PCIE_RC_K2HK),
-@@ -588,10 +594,7 @@ static void ks_pcie_quirk(struct pci_dev *dev)
- 		if (!ks_pcie)
- 			return;
- 
--		val = ks_pcie_app_readl(ks_pcie, PID);
--		val &= RTL;
--		val >>= RTL_SHIFT;
--		if (val != AM6_PCI_PG1_RTL_VER)
-+		if (!ks_pcie_is_am6_pg1(ks_pcie))
- 			return;
- 
- 		if (pcie_get_readrq(dev) > 128) {
-@@ -840,6 +843,11 @@ static int ks_pcie_host_init(struct dw_pcie_rp *pp)
- 	if (ret < 0)
- 		return ret;
- 
-+	if (!ks_pcie->is_am6)
-+		pp->bridge->mrrs_limit = 256;
-+	else if (ks_pcie_is_am6_pg1(ks_pcie))
-+		pp->bridge->mrrs_limit = 128;
-+
- 	return 0;
- }
- 
-diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-index 05556a3dc725..37107ac27c5c 100644
---- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-+++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-@@ -616,8 +616,10 @@ static int rcar_gen4_pcie_host_init(struct dw_pcie_rp *pp)
- 	struct rcar_gen4_pcie *rcar = to_rcar_gen4_pcie(dw);
- 	int ret;
- 
--	if (pp->bridge)
-+	if (pp->bridge) {
-+		pp->bridge->mrrs_limit = 256;
- 		pp->bridge->enable_device = rcar_gen4_pcie_enable_device;
-+	}
- 
- 	rcar_gen4_pcie_host_perst_assert(pp, true);
- 
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..b5f42727ed0f 100644
+index b5f42727ed0f..1f02fc1000dc 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -5926,6 +5926,16 @@ int pcie_get_readrq(struct pci_dev *dev)
+@@ -5936,53 +5936,116 @@ int pcie_mrrs_hw_limit(struct pci_dev *dev, int rq)
+ 	return pci_quirk_mrrs_limit(dev, rq);
  }
- EXPORT_SYMBOL(pcie_get_readrq);
  
-+int pcie_mrrs_hw_limit(struct pci_dev *dev, int rq)
++/* The caller has validated the value and applied any topology limit. */
++static int __pcie_set_readrq(struct pci_dev *dev, int rq)
++{
++	struct pci_host_bridge *bridge = pci_find_host_bridge(dev->bus);
++	u16 v = FIELD_PREP(PCI_EXP_DEVCTL_READRQ, ilog2(rq) - 7);
++	int ret;
++
++	if (bridge->no_inc_mrrs) {
++		int max_mrrs = pcie_get_readrq(dev);
++
++		if (rq > max_mrrs) {
++			pci_info(dev, "can't set Max_Read_Request_Size to %d; max is %d\n",
++				 rq, max_mrrs);
++			return -EINVAL;
++		}
++	}
++
++	ret = pcie_capability_clear_and_set_word(dev, PCI_EXP_DEVCTL,
++						 PCI_EXP_DEVCTL_READRQ, v);
++
++	return pcibios_err_to_errno(ret);
++}
++
++static int pcie_supported_mps(const struct pci_dev *dev)
++{
++	return dev->pcie_mpss <= 5 ? 128 << dev->pcie_mpss : 0;
++}
++
++/* Return zero if no valid configured MPS can be read. */
++int pcie_read_mps(struct pci_dev *dev)
++{
++	u16 ctl;
++	int mps;
++
++	if (!pci_is_pcie(dev) ||
++	    pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl))
++		return 0;
++
++	mps = 128 << FIELD_GET(PCI_EXP_DEVCTL_PAYLOAD, ctl);
++	return mps <= pcie_supported_mps(dev) ? mps : 0;
++}
++
++/* An unsuccessful read or a reserved encoding supplies no current limit. */
++static int pcie_read_mrrs(struct pci_dev *dev)
++{
++	u16 ctl;
++	int ret, mrrs;
++
++	if (!pci_is_pcie(dev))
++		return -EINVAL;
++
++	ret = pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl);
++	if (ret)
++		return pcibios_err_to_errno(ret);
++
++	mrrs = 128 << FIELD_GET(PCI_EXP_DEVCTL_READRQ, ctl);
++	return mrrs <= 4096 ? mrrs : -EIO;
++}
++
++/* Try the largest setting first and verify that the result is safe. */
++int pcie_program_mrrs(struct pci_dev *dev, int limit)
 +{
 +	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
++	int mrrs, ret = -EIO;
 +
-+	if (host->mrrs_limit)
-+		rq = min(rq, host->mrrs_limit);
++	if (host->no_inc_mrrs)
++		limit = min(limit, max(128, pcie_read_mrrs(dev)));
 +
-+	return pci_quirk_mrrs_limit(dev, rq);
++	for (mrrs = limit; mrrs >= 128; mrrs /= 2) {
++		int readback = pcie_read_mrrs(dev);
++
++		if (readback >= mrrs && readback <= limit)
++			return 0;
++
++		ret = __pcie_set_readrq(dev, mrrs);
++		if (ret)
++			continue;
++
++		ret = pcie_read_mrrs(dev);
++		if (ret >= mrrs && ret <= limit)
++			return 0;
++		if (ret >= 0)
++			ret = -EIO;
++	}
++
++	return ret;
 +}
 +
  /**
   * pcie_set_readrq - set PCI Express maximum memory read request
   * @dev: PCI device to query
-@@ -5952,8 +5962,7 @@ int pcie_set_readrq(struct pci_dev *dev, int rq)
- 	if (pcie_bus_config == PCIE_BUS_PERFORMANCE) {
- 		int mps = pcie_get_mps(dev);
+  * @rq: maximum memory read count in bytes
+  *    valid values are 128, 256, 512, 1024, 2048, 4096
+  *
+- * If possible sets maximum memory read request in bytes
++ * If possible sets maximum memory read request in bytes.
+  */
+ int pcie_set_readrq(struct pci_dev *dev, int rq)
+ {
+-	u16 v;
+-	int ret;
+-	unsigned int firstbit;
+-	struct pci_host_bridge *bridge = pci_find_host_bridge(dev->bus);
++	int mps;
  
--		if (mps < rq)
--			rq = mps;
-+		rq = pcie_mrrs_hw_limit(dev, min(rq, mps));
+ 	if (rq < 128 || rq > 4096 || !is_power_of_2(rq))
+ 		return -EINVAL;
+ 
+-	/*
+-	 * If using the "performance" PCIe config, we clamp the read rq
+-	 * size to the max packet size to keep the host bridge from
+-	 * generating requests larger than we can cope with.
+-	 */
++	/* Retain the MPS cap for performance mode. */
+ 	if (pcie_bus_config == PCIE_BUS_PERFORMANCE) {
+-		int mps = pcie_get_mps(dev);
+-
++		mps = pcie_get_mps(dev);
+ 		rq = pcie_mrrs_hw_limit(dev, min(rq, mps));
  	}
  
- 	firstbit = ffs(rq);
+-	firstbit = ffs(rq);
+-	if (firstbit < 8)
+-		return -EINVAL;
+-	v = FIELD_PREP(PCI_EXP_DEVCTL_READRQ, firstbit - 8);
+-
+-	if (bridge->no_inc_mrrs) {
+-		int max_mrrs = pcie_get_readrq(dev);
+-
+-		if (rq > max_mrrs) {
+-			pci_info(dev, "can't set Max_Read_Request_Size to %d; max is %d\n", rq, max_mrrs);
+-			return -EINVAL;
+-		}
+-	}
+-
+-	ret = pcie_capability_clear_and_set_word(dev, PCI_EXP_DEVCTL,
+-						  PCI_EXP_DEVCTL_READRQ, v);
+-
+-	return pcibios_err_to_errno(ret);
++	return __pcie_set_readrq(dev, rq);
+ }
+ EXPORT_SYMBOL(pcie_set_readrq);
+ 
 diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 77efa4c5c960..f4761942d3ff 100644
+index f4761942d3ff..68d7292d51ea 100644
 --- a/drivers/pci/pci.h
 +++ b/drivers/pci/pci.h
-@@ -129,6 +129,8 @@ bool pcie_cap_has_lnkctl(const struct pci_dev *dev);
+@@ -129,7 +129,9 @@ bool pcie_cap_has_lnkctl(const struct pci_dev *dev);
  bool pcie_cap_has_lnkctl2(const struct pci_dev *dev);
  bool pcie_cap_has_rtctl(const struct pci_dev *dev);
  
-+int pcie_mrrs_hw_limit(struct pci_dev *dev, int rq);
-+
++int pcie_read_mps(struct pci_dev *dev);
+ int pcie_mrrs_hw_limit(struct pci_dev *dev, int rq);
++int pcie_program_mrrs(struct pci_dev *dev, int limit);
+ 
  /* Standard Capability finder */
  /**
-  * PCI_FIND_NEXT_CAP - Find a PCI standard capability
-@@ -1192,8 +1194,14 @@ struct pci_reset_fn_method {
- extern const struct pci_reset_fn_method pci_reset_fn_methods[];
- 
- #ifdef CONFIG_PCI_QUIRKS
-+int pci_quirk_mrrs_limit(struct pci_dev *dev, int limit);
- int pci_dev_specific_reset(struct pci_dev *dev, bool probe);
- #else
-+static inline int pci_quirk_mrrs_limit(struct pci_dev *dev, int limit)
-+{
-+	return limit;
-+}
-+
- static inline int pci_dev_specific_reset(struct pci_dev *dev, bool probe)
- {
- 	return -ENOTTY;
 diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 89a7c52ac3e5..b21f578ffa4d 100644
+index b21f578ffa4d..6e7f683b6e16 100644
 --- a/drivers/pci/probe.c
 +++ b/drivers/pci/probe.c
-@@ -2988,7 +2988,7 @@ static void pcie_write_mrrs(struct pci_dev *dev)
- 	 * device or the bus can support.  This should already be properly
- 	 * configured by a prior call to pcie_write_mps().
- 	 */
--	mrrs = pcie_get_mps(dev);
-+	mrrs = pcie_mrrs_hw_limit(dev, pcie_get_mps(dev));
+@@ -2973,40 +2973,17 @@ static void pcie_write_mps(struct pci_dev *dev, int mps)
  
- 	/*
- 	 * MRRS is a R/W register.  Invalid values can be written, but a
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 4a02fc80755d..01375476a744 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -2683,18 +2683,36 @@ static void quirk_via_cx700_pci_parking_caching(struct pci_dev *dev)
- }
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_VIA, 0x324e, quirk_via_cx700_pci_parking_caching);
- 
--static void quirk_brcm_5719_limit_mrrs(struct pci_dev *dev)
-+static u32 brcm_5719_chip_rev(struct pci_dev *dev)
+ static void pcie_write_mrrs(struct pci_dev *dev)
  {
- 	u32 rev;
+-	int rc, mrrs;
++	int limit, ret;
  
- 	pci_read_config_dword(dev, 0xf4, &rev);
-+	return rev;
-+}
+-	/*
+-	 * In the "safe" case, do not configure the MRRS.  There appear to be
+-	 * issues with setting MRRS to 0 on a number of devices.
+-	 */
+ 	if (pcie_bus_config != PCIE_BUS_PERFORMANCE)
+ 		return;
  
--	/* Only CAP the MRRS if the device is a 5719 A0 */
--	if (rev == 0x05719000) {
--		int readrq = pcie_get_readrq(dev);
--		if (readrq > 2048)
--			pcie_set_readrq(dev, 2048);
+-	/*
+-	 * For max performance, the MRRS must be set to the largest supported
+-	 * value.  However, it cannot be configured larger than the MPS the
+-	 * device or the bus can support.  This should already be properly
+-	 * configured by a prior call to pcie_write_mps().
+-	 */
+-	mrrs = pcie_mrrs_hw_limit(dev, pcie_get_mps(dev));
+-
+-	/*
+-	 * MRRS is a R/W register.  Invalid values can be written, but a
+-	 * subsequent read will verify if the value is acceptable or not.
+-	 * If the MRRS value provided is not acceptable (e.g., too large),
+-	 * shrink the value until it is acceptable to the HW.
+-	 */
+-	while (mrrs != pcie_get_readrq(dev) && mrrs >= 128) {
+-		rc = pcie_set_readrq(dev, mrrs);
+-		if (!rc)
+-			break;
+-
+-		pci_warn(dev, "Failed attempting to set the MRRS\n");
+-		mrrs /= 2;
 -	}
-+int pci_quirk_mrrs_limit(struct pci_dev *dev, int limit)
-+{
-+	u32 rev;
-+
-+	if (limit <= 2048 || dev->vendor != PCI_VENDOR_ID_BROADCOM ||
-+	    dev->device != PCI_DEVICE_ID_TIGON3_5719)
-+		return limit;
-+
-+	/* Keep the cap if the ASIC revision cannot be read. */
-+	rev = brcm_5719_chip_rev(dev);
-+	if (PCI_POSSIBLE_ERROR(rev) || rev == 0x05719000)
-+		return 2048;
-+
-+	return limit;
-+}
-+
-+static void quirk_brcm_5719_limit_mrrs(struct pci_dev *dev)
-+{
-+	/* The enable fixup applies only to the 5719 A0. */
-+	if (brcm_5719_chip_rev(dev) == 0x05719000 &&
-+	    pcie_get_readrq(dev) > 2048)
-+		pcie_set_readrq(dev, 2048);
+-
+-	if (mrrs < 128)
+-		pci_err(dev, "MRRS was unable to be configured with a safe value.  If problems are experienced, try running with pci=pcie_bus_safe\n");
++	/* Use the requester MPS configured by pcie_write_mps(). */
++	limit = pcie_mrrs_hw_limit(dev, max(128, pcie_read_mps(dev)));
++	ret = pcie_program_mrrs(dev, limit);
++	if (ret)
++		pci_err(dev, "Failed to configure MRRS up to %d bytes: %pe\n",
++			limit, ERR_PTR(ret));
  }
- DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_BROADCOM,
- 			 PCI_DEVICE_ID_TIGON3_5719,
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 4c1b1e557a60..9fc03a5e6504 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -660,6 +660,8 @@ struct pci_host_bridge {
- 	void (*disable_device)(struct pci_host_bridge *bridge, struct pci_dev *dev);
- 	int (*reset_root_port)(struct pci_host_bridge *bridge, struct pci_dev *dev);
- 	void		*release_data;
-+	/* pcie_bus_perf MRRS cap in bytes (power of 2, 128-4096), or 0 */
-+	u16		mrrs_limit;
- 	unsigned int	ignore_reset_delay:1;	/* For entire hierarchy */
- 	unsigned int	no_ext_tags:1;		/* No Extended Tags */
- 	unsigned int	no_inc_mrrs:1;		/* No Increase MRRS */
+ 
+ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
+@@ -3020,6 +2997,10 @@ static int pcie_bus_configure_set(struct pci_dev *dev, void *data)
+ 	    pcie_bus_config == PCIE_BUS_DEFAULT)
+ 		return 0;
+ 
++	/* MPS and MRRS are reserved for VFs. */
++	if (pcie_bus_config == PCIE_BUS_PERFORMANCE && dev->is_virtfn)
++		return 0;
++
+ 	mps = 128 << *(u8 *)data;
+ 	orig_mps = pcie_get_mps(dev);
+ 
 -- 
 2.54.0 (Apple Git-157)
 
