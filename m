@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797915857;
-	b=yKpWUbKcX4ffZwWVhB2qe/HlLndSxyjRfG/jF9nLh9Pb3gaWAfPMnk48cNLLqrmbKQKh
-	 L94gNRWdaFjXV3jlP7ai34c5lXNRPBrt4i1B260vPacDgmMQibf0VQmE1YEBy6L80JxGa
-	 n2ZOrwwj0ztMu9UXIK342DVGmt11O7SW5agcQONGviLo/uIezwgvsJ9+8OCGq9pRati3U
-	 xoAtnoqSt5E42jh7hKbMnpEHPavCDK55rBJ0AsRYhxjirmdOFoRo+LDH1mT9P06la6GIz
-	 gnNI6Dd4+xaCxAnx3QY8I/NpXgr30ihK/IyTWOpDrNSJxGPdFYDGbvCE8uKopCRtNIQ==
+	b=kzTFx5yReiZdT7MoWOHBch9UlppvcWVapLliMFPOxNuthDdpxHDYZi91BO5BGw8GSc2s
+	 Z8RxmlnbkygWuO6pT97NQ1DzfOHMHJZ6HDDuq4E/B/dZ2PzEzRmC/qU/AdVKTHbuJwM+m
+	 1v0enElxemGCtV39X97LAesZoeU4a//gvY9cvkqjREwuIoxVIlLgclYQta3l16XmFpRsR
+	 LZI9F4/rAXclC+o5mhRZ1tYrPkd0SABcdkqElCKRDc62AR8Gt38Zs4WqDDcD+q/1PkgBr
+	 bchOMFribWkLIRlmmpN4/JwO0kFUh47P9sLAAr700GzwFI33pV2SMzKMM/f+dBN91vw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797915857;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	b=WdYpxKwdjrmH9WXP0EJxtNEqIji3L+RVgOWrXgivKlIGS8zsOqieYSux53ghe8QeJp36
-	 DwLXoyntP3KcxYk0RgnG0hn5TzcNXbbheqOlU6LoGtK2iOlNRk5/8dcWI82biLzAkSHnB
-	 LiAd2hnm1W9Yw/f33577MI+/ICg+zS50V3Rkcbfyd0v201RciqQvhqPEZPSlOXZARCmui
-	 3XQjNbKZfFAztB58EUtSuY/aST3TwWMAq72h8WdugOuwX03/Q63HaEQQzTycaWVrdIJGr
-	 +fS4Qb8T6p0REquqVeeZ9modhawmSpW4dRC0ESncizShLO1uwE8X2t7zPk/Vz0IXI+g==
+	bh=kxOZM3AM2wdbCtf2tTxExVUMUpL2+P8BHXFmmdhDcgU=;
+	b=ejGyw5oNPGS1hIRqVYNlUcAHr3R/XUoHNvhsuH9Zvht6g39AuI6GdKWwE227sr8QYiSR
+	 eeE0KML/bH2HbwyD0OXOhJglV10J8gVCbFB3zAuFzqWUxUdzLSUy5XYYiJ6vha0BYNlMr
+	 4hZ2Mzr2TfQF4WYprKKmqzQxn4YNBk+vVFOm+ny9HZ2k/nMO+2Qi4No5EovYeqDtSmHgO
+	 HXNTZ8eBVqzbhyXwkZzhgAb4NCRszZ6kBBIxzHip4P7gwnmkhevKVhPnxUPqGP+iIpl8a
+	 KDBiSyS2rWKwKJoIKCcsJ/BviFMs2C5qn/5oYKMuiiEj5rJcB1pYpfPnRSe/m20RlkQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+K5y2cD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTFTV8iw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435C1606A338;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3595D606A333;
 	Tue, 22 Dec 2026 05:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+K5y2cD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTFTV8iw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797915857;
-	b=yhwy14c7byEBEmSH8V3PWjH6tkse/saYV7jSD9Mq8zaJaooRMbvFoKPsvuVloy30JkWx
-	 4VND19Q4whe/desUJIxncdacHs9lWxagdaZp3NMkbSp2AwQ7qxLpuUzeLlT0qoisx9/+w
-	 a7gKQvjFSK9YskFkaIfjGkD5T94nyUOxKUohCW9y/E5Sic4RXuerpP6hyAlmkPBC64GdB
-	 xL/Qjb2092Jd+0whP8qU/wWsxYmtkPG7xXCUvRp+buihOZ0GDzChdMXB/sRZgl87pS1dY
-	 qHtB2KYWfMfZ+nV0irhgKTi8/MoKT07K9wTHyYGsKos3VFCy3+xuWAbaEn92Fbq4ziA==
+	t=1797915856;
+	b=G47u+NXDQd8g2WM3klII2obiAfbb1RCIIqbWcMT7+95hZT2qJ56xfC4C/T/jE9VA5Quh
+	 00vARNQRGxhj/5+HnUReBFUPzTtMDnOwgDkimdWEr0PKYZhzPaTTOtGFzj8DFth3ST1dA
+	 I5ahS4O81h08cRSBglF/F8+MsSTHMcpDydchWwnoM7JqEBa/gStNm33XM/hXjaXCYyzqH
+	 k9n3wDVcViGlGgLeeN8o0aeWWHJxHhhhdqyfsM5xqZr2n0aPloBTDZBtpu/0uVG9orI3i
+	 +4VONiIcmx0ahWu6VOZ7V9K6eiSKd9u61AOdctrJHfzRPylTk8b/7swchLLotKrRh+w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797915857;
+	c=relaxed/relaxed; t=1797915856;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	b=Hdb7fpBl/jOMBb0LTObldfblTuQ43UDefhKvzm8eUepRvT+U3tatNB7fOSJIOco3aRt9
-	 SAzkqVZMSZNYD4lnsel6C/Na4u6jcGaJNsSYJ3rmDEZ8dk0BQ0t924/AZu8ZvWTVYLRpL
-	 JbSuVmiX0YI/hXJcx/ln7A70y5HaudUrvadUxL6bl4OTT+TaL2/tfvT0JxrpE3obxgc3I
-	 sIgQOo4G7Ls0hCv5CsFksYTcvqsLOt1dxeS1+JjHzK9rMmFsMU6s1b3f81X+EkXxCGk1S
-	 eu63loDduzdR9AOJIgDQHhxciBQPQtmgP7sMZNvGhlxz98URgjDUQwPB9JXmjV+6B0w==
+	bh=kxOZM3AM2wdbCtf2tTxExVUMUpL2+P8BHXFmmdhDcgU=;
+	b=JxD1WaLYt+hp9upQxHH0xoGPqSettjzcUWVpn47ckiAw5mQworJjR63t3x3ASg1KDfKR
+	 sa01iR4VPkTCk1cpZRM6aOMLVZw+r76GZmALdvBGMbubcbed6FRf1CNQgfC4RIdJi8vOf
+	 EKhvKZURNzDQydjzeq7lNeqzW/NHE5UyA+MjbMRBxkgqPtvx/H3JSGZGQm4eQT0TvKX7k
+	 GLZV5udCEgOeJPDrZHfwl/X3bcieNspuJGTpCOVdXbInJlBwBfbVjvAtnhwJoeWFbonPg
+	 TxQkBYYJV/0grOXUTbPkhxCiI5WL0n+MdLrMocMcSXhw1eq6CNRWoGOpQbNuyMM9zzg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7E6211F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4744C1F000DA;
 	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797915857;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
+	s=k20260515; t=1797915856;
+	bh=kxOZM3AM2wdbCtf2tTxExVUMUpL2+P8BHXFmmdhDcgU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P+K5y2cDTjqBysT64aap6TZ54YLXtUAPQ+UzP4H9gaNVVRnEjf+CVvwAG/0S+iyLh
-	 j7vhOPgFFRX4+Dt1o3GdAKRb8pg8jUWjTsbmNMtIYCQGwEyvXSfDWeZ85o4eD/arso
-	 3fcNfsiOOvXJ2Plo8iK5dQ+cxXr8edbX/UTQVuFQbTCoinx/1qzMJwNHZ58Z/Q7Ka0
-	 4f2D823NAps3MH35rdO9CNheUNL3xBh8u21Z8X/rluRPlu4RFEryxFfLiXYCvgaedg
-	 qz5fllATN1c0opSiqQ2FK45cyPhUYNvR0ri5zWWH5Eec5PuOrUGJrl4K0VnCbwst+9
-	 BF53OYupj1+FA==
+	b=oTFTV8iwRQqEvIVMTZRdUJy958Jb4TSRLMwmv5PXbt3yH7tv5n3lBrYZcG9RZ8CAN
+	 AXUZY6HkwM2x8K5AVCFwwGh4X+qfHOSbjAPwZ9ABTiEe9F0H4HPfAaCy9EVFE6EVr5
+	 WZqikWv4GDgsZLXWs9/F4Vdcam7OF9QvRMsnxMSqwddcxbUZPSIrzFTneVolibL4JY
+	 Pv0sSgeis2pCPcOUTbxWw7OzbzlEFxr7OjtKqbJ4iPNpM8H7G2POje+Cc/wMiWsSsY
+	 Iw7tC1ir7eQ+PM068R07b4lpU1axLvbDNgtT8G+i8kd6IohMYBgfpqFegUGhyvuXU3
+	 XYUvIL5arVoiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F97D56626;
-	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CD4B3565F3;
+	Tue, 22 Dec 2026 05:04:15 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Tue, 22 Dec 2026 05:04:10 +0000
-Subject: [PATCH v3 2/2] PCI: meson: Raise N_FTS and advertise the matching
- L0s exit latency
+Date: Tue, 22 Dec 2026 05:04:09 +0000
+Subject: [PATCH v3 1/2] PCI: dwc: Let drivers set the advertised L0s exit
+ latency
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-pci-meson-n-fts-v3-2-5f84858b41d5@iav.lv>
+Message-Id: <20261222-b4-pci-meson-n-fts-v3-1-5f84858b41d5@iav.lv>
 References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
 In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
 To: Yue Wang <yue.wang@Amlogic.com>, 
@@ -104,13 +104,13 @@ Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org,
  Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org, 
  stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3497; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2311; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=tSHGwHpFPgbDoh/UKMinpTWc8kGwBkG2M848fGaEmzo=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlaLOd+hy6u9JuV9mKnn7i/A9u/wq/vdYNszGKXXww7E
- FtwOrOyo5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAEzkfxHD/5wZ+6t2l4kccI7d
- J6n0Pmh1tHkF84OguSf2PVszv06kQIrhf0Ht/9VLs85obHiZ0rxcePIb7aqI6qAPn7Rvc3/j6Fb
- /xwoA
+ bh=CezJvCnTs4EPYKzdYibYcT4gv2YKZRPvvY3SRMcHOWc=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlaLGc5ToesnGuiWnYw+s3FXt35WRU61cK7UqPXH1owN
+ eV3clx6RykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZhI5F6GPzybVCd8FLxw8XN7
+ Fc8KoZhaG2/vaSfkZJ89UO97rmvdd4aR4c/mBSedff+ukTtbHlXCkylSF2Eyi9Hk8eyrS0J3vHw
+ YwAQA
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -120,108 +120,62 @@ Content-Transfer-Encoding: 7bit
 
 From: Igor Velkov <iav@iav.lv>
 
-The driver leaves N_FTS, the number of Fast Training Sequences the Root
-Port needs to get out of L0s, at the hardware default of 44.  On
-ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
-until PERST#.
-Since v6.18 the ASPM core turns both states on by default on devicetree
-platforms if both ends of the link support them.
+A driver can raise N_FTS through struct dw_pcie, but the L0s Exit Latency
+in Link Capabilities stays at the hardware default.  A larger N_FTS makes
+the exit from L0s longer, so the advertised latency can end up too low,
+and the ASPM core relies on it to decide whether to enable L0s.
 
-More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-maximum, as pcie-dw-rockchip does.
+Add l0s_exit_latency next to n_fts and program it in dw_pcie_setup().
+Zero keeps the hardware default, so nothing changes for the drivers that
+do not set it.
 
-255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
-exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
-ASPM core leaves L0s towards the Root Port off for any endpoint that sets
-a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
-only.
-
-Keep both values in match data, so that a controller that needs other
-ones can have them.
-
-Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+Suggested-by: Shawn Lin <shawn.lin@rock-chips.com>
 Cc: stable@vger.kernel.org # 6.18.x
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- drivers/pci/controller/dwc/pci-meson.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ drivers/pci/controller/dwc/pcie-designware.c | 9 +++++++++
+ drivers/pci/controller/dwc/pcie-designware.h | 1 +
+ 2 files changed, 10 insertions(+)
 
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index fcfdd032d925..a7c9bc31a0e5 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -9,6 +9,7 @@
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/of.h>
- #include <linux/pci.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
-@@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
- 	struct reset_control *apb;
- };
+diff --git a/drivers/pci/controller/dwc/pcie-designware.c b/drivers/pci/controller/dwc/pcie-designware.c
+index f7d22a7a1f4f..f6df5ba454ae 100644
+--- a/drivers/pci/controller/dwc/pcie-designware.c
++++ b/drivers/pci/controller/dwc/pcie-designware.c
+@@ -1270,6 +1270,7 @@ void dw_pcie_program_t_power_on(struct dw_pcie *pci, u32 t_power_on)
  
-+struct meson_pcie_of_data {
-+	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
-+	u8 l0s_exit_latency;	/* LNKCAP L0SEL that covers n_fts */
-+};
-+
- struct meson_pcie {
- 	struct dw_pcie pci;
- 	void __iomem *cfg_base;
-@@ -361,11 +367,16 @@ static const struct dw_pcie_ops dw_pcie_ops = {
- 
- static int meson_pcie_probe(struct platform_device *pdev)
+ void dw_pcie_setup(struct dw_pcie *pci)
  {
-+	const struct meson_pcie_of_data *data;
- 	struct device *dev = &pdev->dev;
- 	struct dw_pcie *pci;
- 	struct meson_pcie *mp;
- 	int ret;
++	u8 offset;
+ 	u32 val;
  
-+	data = of_device_get_match_data(dev);
-+	if (!data)
-+		return -EINVAL;
+ 	dw_pcie_link_set_max_speed(pci);
+@@ -1291,6 +1292,14 @@ void dw_pcie_setup(struct dw_pcie *pci)
+ 		dw_pcie_writel_dbi(pci, LINK_WIDTH_SPEED_CTRL, val);
+ 	}
+ 
++	/* Configure the advertised L0s Exit Latency */
++	if (pci->l0s_exit_latency) {
++		offset = dw_pcie_get_pcie_cap(pci);
++		val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
++		FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, pci->l0s_exit_latency);
++		dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
++	}
 +
- 	mp = devm_kzalloc(dev, sizeof(*mp), GFP_KERNEL);
- 	if (!mp)
- 		return -ENOMEM;
-@@ -373,6 +384,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
- 	pci = &mp->pci;
- 	pci->dev = dev;
- 	pci->ops = &dw_pcie_ops;
-+	pci->n_fts[0] = data->n_fts; /* Gen1 */
-+	pci->n_fts[1] = data->n_fts; /* Gen2 */
-+	pci->l0s_exit_latency = data->l0s_exit_latency;
- 	pci->pp.ops = &meson_pcie_host_ops;
- 	pci->num_lanes = 1;
- 
-@@ -441,12 +455,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
- 	meson_pcie_power_off(mp);
- }
- 
-+/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-+static const struct meson_pcie_of_data meson_pcie_data = {
-+	.n_fts = 255,
-+	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
-+	.l0s_exit_latency = 0x7,
-+};
-+
- static const struct of_device_id meson_pcie_of_match[] = {
- 	{
- 		.compatible = "amlogic,axg-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{
- 		.compatible = "amlogic,g12a-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{},
- };
+ 	if (dw_pcie_cap_is(pci, CDM_CHECK)) {
+ 		val = dw_pcie_readl_dbi(pci, PCIE_PL_CHK_REG_CONTROL_STATUS);
+ 		val |= PCIE_PL_CHK_REG_CHK_REG_CONTINUOUS |
+diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+index f5ed1c16256e..90b45fde14cf 100644
+--- a/drivers/pci/controller/dwc/pcie-designware.h
++++ b/drivers/pci/controller/dwc/pcie-designware.h
+@@ -570,6 +570,7 @@ struct dw_pcie {
+ 	int			num_lanes;
+ 	int			max_link_speed;
+ 	u8			n_fts[2];
++	u8			l0s_exit_latency;	/* L0SEL, 0: default */
+ 	struct dw_edma_chip	edma;
+ 	phys_addr_t		edma_reg_phys;
+ 	resource_size_t		edma_reg_size;
 
 -- 
 2.53.0
