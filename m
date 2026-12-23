@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798033998;
-	b=APVeUjqh6XaaRCf3KLf+C4clbrMBqAEMMrfkyRWR5qz69j5o0FgPOqHCK22SFXsOty7U
-	 iO699TLnnLEp5EtVi5wz5cPHz1hVXDK76LTSgWTERIAvmL6ImR2dBam8KkcWWsTlqLoo9
-	 QQrHhN2deHBRdOHAca8pM2FUfE9FcYUz/VbiCVPownsIDzk0WNZrhguBYFSrPpRkIrAyn
-	 sgN78/45lfpGH+QKzGcMg8XTWEq4G2gHNkqVXolgCh77x5dFN5N84zcvwF6hbgntVbElb
-	 mv7eJIvViqCyvzELAvz2WXXlw4z54b3D2uQjXro2fLhQUy8fE/t3omba73uSjWdynmQ==
+	t=1798034000;
+	b=vcal6ln2UPpE3S/696u/hqP/EtuH2nguo8ndMt7HwQi/fGG/EBSzSj1fEvnDXxlsPq0B
+	 388dZYIRKKAem3R5uQCMYgwpaZiXhlSSvc167XWlqHXQEPTPVAXLCUyTcpF1yU9niEW+Q
+	 40vSkLotRmsT/qpb1rJJeNZMENUpsVfBc/AimxdJ6Pdex0jFEOZLlkKAEvTuw9pskQEfs
+	 CegAXWIgZsGLCcyFKyaRAd6L5DEL7aFpxopET4qGVXJ1TSP1/vHtKdYyIoQB6aHRYhSVx
+	 8Ee3moqdSsJW4MmOXg8opbbMpMh7A97l6y9DTRxtTSB9OywQ0Pxeag6Bm4N3/7Mk9xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798033998;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=WoxHdhDkVzXBWNEFg/iF7AlncMIwoPt1QO5HaXShZrs=;
-	b=BDSyzzpaPyhzDum7T7x8+gipF5/k4E8koFkpLdUFHxDtzinNHv4SIawz7IDlhjUndKzA
-	 Buc7MHIwbgZtBlTMhqYHIa12poGPjOMlKgtTHPmQDnwgL3fgui8K3drQ43CJuP7F1s7Dk
-	 TC0FXyPiJ1ydC7E18tg6T11AUx4JQHHSYrTzaCX918OAkZfWu5R8EGCP/jU3kos611RKm
-	 h87xZuZQ/yN1O1rDR0/VknYHogPeYgUPBQBopYAARM9hU1gZ0TgDf5u8R4C/xkD8XpUlX
-	 i5M/G6ASRpVBQQhzrNKXKCrYLd7/ZLEZnLOWSnztgyklWwT2oPzUvFdaHshx2/oqirg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034000;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=3vG3+SkySvBTvhqAllaxbfGMfMKp9m2cyFSLMouBSaw=;
+	b=TNhdt7sP4IFEwMEChV8pv5SIfbYJDoo5H6rwrXGtz6IDpD2R42gYE4nUsZohVcDJqk7v
+	 JRoAg3eTC61rlQjCpIW/RmqAJ22jj/2gwTApav9dhaygjXKuIsvxCQaCbEyxb9qdDKbTz
+	 4K9JkQJnsfTJWwYNJFa8F0TBmtRnkDjUXmJUJ3QvkZh496Pm/FnbhmkyDzt4SA5+OXEIT
+	 z2vGQ1ayjV4B01bjPPuXTkN+/VcnNqvTSKckBkMgwJL6c3kTITu5LO+3oyuq2LOhOfj4G
+	 mfQy3p7AMVl5c+ySk/v+6Olly5IO8TJw9jUZ5SXX6t5rEG1tgISn/PcTLAqASuKmNyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMXkGoXG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jj6tC5Ib;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89C5D606A31A;
-	Wed, 23 Dec 2026 13:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99D8606A689;
+	Wed, 23 Dec 2026 13:53:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMXkGoXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72981F000D9;
-	Wed, 23 Dec 2026 13:53:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jj6tC5Ib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EDE31F000DA;
+	Wed, 23 Dec 2026 13:53:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798033998;
-	bh=WoxHdhDkVzXBWNEFg/iF7AlncMIwoPt1QO5HaXShZrs=;
-	h=From:Subject:Date:To:Cc;
-	b=nMXkGoXGNM7exhohw3vu6lC5NIxPpiMj75WCpDfocWks7DDzrVrX8iKCsp1aKrn1A
-	 y8Is99GOav4QTQLKRLjsUyYeXKFJ2NPA8lWumFHzAS1LVjLBYnnDlvKtPeRUAIuVQX
-	 rKa+1HpiypSGpvR5/XCe0kZDFQVV2ZsjnMZH6NDb/xBvSslxtLsPb9r5A+8yz6Xm/n
-	 xFX/AqnFzQUE41IoBplTw1T4YsCO1tF/f7pIsALW6gy4ExSwIL3Bxzg/fMN05EmYnC
-	 R/KKysWtfnFf4jhRwpXSuUBHqP5c+pRyXczg8KXz5QWkNLXOBPFg+RKS1xb9IlgEg8
-	 5kETjEVELO2bw==
+	s=k20260515; t=1798033999;
+	bh=3vG3+SkySvBTvhqAllaxbfGMfMKp9m2cyFSLMouBSaw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=jj6tC5IbTvENn4vO4nGAqxpTruQn5pJMx4evarJMkpMR9j2cgzUwSZ/0aaWkomtAd
+	 W9ko6+YR4MvcT5q2AO4Y3Ay4kWGF4pMQLRqTStBD3kfUol3YX2olT/RlOuEh4ylEt1
+	 uojsxHMqjOdAUi/o3ujBSSa0q+ScihSUHUv5jVnsFH+ZVacdju2jPc9FIuts+M+OkT
+	 zZOfAQyeXn3cfIGLXpJJzVi0/RI4LLFNl9Y2V9sprHIqcB2nTWnlUzEH6f1Eoi/LD9
+	 JeeIx77klzWzWjZWmXeic/gkjSUOlCPsZizeYYpNwE1rgytJAws50DcXX1Z/fyEoip
+	 wNyVlagGbxOKg==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Subject: [PATCH 0/2] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root
- Ports
-Date: Wed, 23 Dec 2026 07:53:02 -0600
-Message-Id: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
+Date: Wed, 23 Dec 2026 07:53:03 -0600
+Subject: [PATCH 1/2] PCI/PME: Allow quirks to disable PME interrupts while
+ suspended
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -56,10 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqEMAxA4atI1gba+AN6FXFhNWoEqzTjIIh3n
- zouv8V7FygHYYU6uSDwV1Q2H2HTBPq58xOjDNFAhkpLRNitAx7qcgw7+g1XFayszZ3hImNTQQz
- 3wKOc/2nTvtbDLdx/nhPc9w8a23+CdgAAAA==
-X-Change-ID: 20261222-amd-usb4-rp-no-msi-9114b0e53e09
+Message-Id: <20261223-amd-usb4-rp-no-msi-v1-1-edf94f443358@kernel.org>
+References: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
+In-Reply-To: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
 To: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org
 Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
  Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
@@ -70,53 +68,120 @@ Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
  "Mario Limonciello (AMD)" <superm1@kernel.org>
 X-Mailer: b4 0.16.0
 
-On some AMD platforms, a runtime-suspended Root Port used for USB4 PCIe
-tunneling cannot deliver its own PME as an MSI: the platform returns
-Unsupported Request for the MSI write while the Root Port is in D3hot.  The
-UR triggers DPC, which disables the tunneled link, so a device hot-plugged
-in this state never enumerates.
+Add a per-device no_d3_pme_irq flag to struct pci_dev and runtime PM
+callbacks to pcie_pme_driver so PCI quirks can keep native PCIe PME
+enabled while a Root Port is in D0 (preserving in-band PM_PME handling
+from downstream devices) while disabling PMEIE and clearing
+PCI_EXP_RTSTA_PME across runtime suspend and system suspend.
 
-The firmware also signals the same wake as an ACPI GPE that does
-Notify(Device Wake) on the Root Port, and that path works.  These Root
-Ports have no INTx pin, so MSI can't be turned off without breaking
-pciehp, and disabling native PCIe PME permanently would drop in-band
-PM_PME from downstream tunneled devices while the Root Port stays in D0.
+On runtime resume and system resume, PCI_EXP_RTSTA_PME is cleared and
+PMEIE is re-enabled, keeping ACPI runtime wakeup working cleanly.
 
-Instead, keep native PCIe PME enabled in D0 and disable PME Interrupt
-Enable (and clear PCI_EXP_RTSTA_PME) while the Root Port is suspended in
-D3, re-enabling it on resume.  Also clear pme_poll on these Root Ports to
-avoid 1s polling in D3hot before the first ACPI wake.
-
-Patch 1 adds a per-device no_d3_pme_irq flag and runtime PM callbacks to
-pcie_pme so a quirk can disable PME interrupts while suspended while
-keeping native PME active in D0.  Patch 2 sets no_d3_pme_irq and clears
-pme_poll for AMD Root Ports with a "usb4-host-interface" property.
-
-Changes in v2:
-- Drop the patch moving PCI_CLASS_SERIAL_USB_USB4 to pci_ids.h; trust the
-  "usb4-host-interface" ACPI property on AMD Root Ports directly.
-- Keep PCIE_PORT_SERVICE_PME enabled in D0 so in-band PM_PME from
-  downstream tunneled devices still works; disable PMEIE only while
-  suspended (runtime suspend and system suspend) instead of permanently.
-- Clear PCI_EXP_RTSTA_PME on suspend and resume (including runtime PM) so
-  ACPI runtime wakeup is not blocked by stale Root PME Status.
-- Clear pme_poll on matched AMD USB4 tunneled Root Ports to avoid 1s
-  polling in D3hot before the first ACPI wake.
-
+Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
 ---
-Mario Limonciello (AMD) (2):
-      PCI/PME: Allow quirks to disable PME interrupts while suspended
-      x86/PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root Ports
-
- arch/x86/pci/fixup.c   | 27 +++++++++++++++++++++++++++
  drivers/pci/pcie/pme.c | 49 ++++++++++++++++++++++++++++++++++++++++++++++---
  include/linux/pci.h    |  1 +
- 3 files changed, 74 insertions(+), 3 deletions(-)
----
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
-change-id: 20261222-amd-usb4-rp-no-msi-9114b0e53e09
+ 2 files changed, 47 insertions(+), 3 deletions(-)
 
-Best regards,
---  
-Mario Limonciello <superm1@kernel.org>
+diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
+index 4996cc4789f33..210824b387f57 100644
+--- a/drivers/pci/pcie/pme.c
++++ b/drivers/pci/pcie/pme.c
+@@ -375,14 +375,19 @@ static bool pcie_pme_check_wakeup(struct pci_bus *bus)
+ 	return false;
+ }
+ 
+-static void pcie_pme_disable_interrupt(struct pci_dev *port,
++static bool pcie_pme_disable_interrupt(struct pci_dev *port,
+ 				       struct pcie_pme_service_data *data)
+ {
+-	spin_lock_irq(&data->lock);
++	guard(spinlock_irq)(&data->lock);
++
++	if (data->noirq)
++		return false;
++
+ 	pcie_pme_interrupt_enable(port, false);
+ 	pcie_clear_root_pme_status(port);
+ 	data->noirq = true;
+-	spin_unlock_irq(&data->lock);
++
++	return true;
+ }
+ 
+ /**
+@@ -396,6 +401,12 @@ static int pcie_pme_suspend(struct pcie_device *srv)
+ 	bool wakeup;
+ 	int ret;
+ 
++	if (port->no_d3_pme_irq) {
++		if (pcie_pme_disable_interrupt(port, data))
++			synchronize_irq(srv->irq);
++		return 0;
++	}
++
+ 	if (device_may_wakeup(&port->dev)) {
+ 		wakeup = true;
+ 	} else {
+@@ -439,6 +450,36 @@ static int pcie_pme_resume(struct pcie_device *srv)
+ 	return 0;
+ }
+ 
++static int pcie_pme_runtime_suspend(struct pcie_device *srv)
++{
++	struct pcie_pme_service_data *data = get_service_data(srv);
++	struct pci_dev *port = srv->port;
++
++	if (!port->no_d3_pme_irq)
++		return 0;
++
++	if (pcie_pme_disable_interrupt(port, data))
++		synchronize_irq(srv->irq);
++
++	return 0;
++}
++
++static int pcie_pme_runtime_resume(struct pcie_device *srv)
++{
++	struct pcie_pme_service_data *data = get_service_data(srv);
++	struct pci_dev *port = srv->port;
++
++	guard(spinlock_irq)(&data->lock);
++
++	if (data->noirq) {
++		pcie_clear_root_pme_status(port);
++		pcie_pme_interrupt_enable(port, true);
++		data->noirq = false;
++	}
++
++	return 0;
++}
++
+ /**
+  * pcie_pme_remove - Prepare PCIe PME service device for removal.
+  * @srv: PCIe service device to remove.
+@@ -461,6 +502,8 @@ static struct pcie_port_service_driver pcie_pme_driver = {
+ 	.probe		= pcie_pme_probe,
+ 	.suspend	= pcie_pme_suspend,
+ 	.resume		= pcie_pme_resume,
++	.runtime_suspend = pcie_pme_runtime_suspend,
++	.runtime_resume	= pcie_pme_runtime_resume,
+ 	.remove		= pcie_pme_remove,
+ };
+ 
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 4c1b1e557a607..1af212b73724f 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -434,6 +434,7 @@ struct pci_dev {
+ 	unsigned int	clear_retrain_link:1;	/* Need to clear Retrain Link
+ 						   bit manually */
+ 	unsigned int	no_bw_notif:1;	/* BW notifications may cause issues */
++	unsigned int	no_d3_pme_irq:1; /* Disable PME interrupt while in D3 */
+ 	unsigned int	d3hot_delay;	/* D3hot->D0 transition time in ms */
+ 	unsigned int	d3cold_delay;	/* D3cold->D0 transition time in ms */
+ 
+
+-- 
+2.55.0
 
