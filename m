@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015821;
-	b=pgINp85RYscMbnr8JWW6V1D8ExuAieaU6UspqsmkepIFwmIiHPHSuBYJ/eT3roxj5hf/
-	 RFOZYh1qUyXBkkG/wYlkZOVviEjbrVuhQg9jfhx+ACCPPcwDsLkhRnTFFrA4utbSVTWvQ
-	 mB6f93VGbkWygJL9SEwzujA0ytjzKb5OFb7BpIahsU7RJBsyIh+TQvGZojooWzIRKujY2
-	 kvx1LE5FAG1uoIVPXOqI4tQ8J8IMndpKG8dFUXTbKfWYJb3x9e6S/JCfUzsxE7Avu9xHo
-	 cLMNM6EeA8Dphwneqbm50t3PRvhCcR0CqFFr+ZAFMrEuGa6x07fpA9pKNbJb/XCGAHQ==
+	t=1798015990;
+	b=ulko0oBGljwK7NI1ChtwC+UiQcwXCDUaelA7fDOMmb5Hl8Aw6DMH4HQawHJYnUUqfDj5
+	 W1xAxkB81NwWTab/h7bOwdfUAx0852LOF3svDUhyhMr7YTm3UgLKyYUxwqCzxJgJfu7Sm
+	 f3opKZii6je5j1f42uIMy6u3vdr0ktVO2Pvra79EcL/eekVb6lL7qH2PyyLktE+sINYdN
+	 LEkpddRyjAwKnX6ySBv1fceObVPxp0jKSbPP5HbfWWogeAWu/8fg8ddk/T3TaEILCB4Io
+	 E2cAXXne8FGCjdA8LAOKeRw01/HZMyQL6j84BexnErLpxn/Y+I02PLUnL0WxakGWt9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798015990;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qE1TqjdUoDuhWozTWfa2SkapmmjH2+rQL3JBzwS5leM=;
-	b=cIsuP2wNHnAdSQ8uVa7VAvuAzuJ2mGUdOg69OpM9nI62NyndvLiHUxAW3Hmte0I0ltIp
-	 fcx20EJYR+7QSoFCXzSq0MBF1E/yiIhoeI6wSXMoHYH+eF37WP8sQYNYnu/2RHGTGNdOo
-	 bjk9VRJMa4pUxDgRnd5HOeEpEhP8Fx/SwHIcXNVGsVxMfnjZygHfGCL7tWDZfGq6JVgxO
-	 sHwyFqbZlMkLlf6/BhxtPKxRZ0eiEvzbPnz3bz+H5lK8OckwB65Xi6vln1b1ouVolEoKw
-	 MH4fMVP1+ZV0demcMlPFAvElItKJmkpXpX5qJKkU/J7MDL7UemCTQ1Q0TygH4urjCpw==
+	bh=LCY+wFmfHEiydo6wUlVZLRrtaKyCzJDwLoSwA7GyI6A=;
+	b=q3JwRE9q7OainzKH16tRK/IWPfUNSm5yjS+eDEES7I03IKIt90QbWkj2YHwH92ciEYb8
+	 1WmiKV9sjWjaX4PxnuBxCZMzWgdDJ62qWcpaT6Mrq316pUWxKmF4i7KWTFWUh3aNTjZ9Y
+	 Qpjpuu5Bun8SiEq1//0QN9WCdufy0p6tXesDF8qNsdtFiVTBNkJIEVe3kNWq8Zo4qjXkf
+	 eI7w+X5jVVOD03P85TSpeaWJrekVSw4R6TNsLWH1VzZy7nEMwVGTx5hyxZJ5XRCWNjFbz
+	 UA51PymAiTHf5p10+3TBldzaVzybyyvCop832TpxB224Uo8DSIsjz1gBa7U+LEnExXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtzCl9mG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgU7dbkJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7923606A33D;
-	Wed, 23 Dec 2026 08:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FD3606A31A;
+	Wed, 23 Dec 2026 08:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtzCl9mG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7D21F000DB;
-	Wed, 23 Dec 2026 08:50:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgU7dbkJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06CB1F000D9;
+	Wed, 23 Dec 2026 08:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798015820;
-	bh=qE1TqjdUoDuhWozTWfa2SkapmmjH2+rQL3JBzwS5leM=;
+	s=k20260515; t=1798015990;
+	bh=LCY+wFmfHEiydo6wUlVZLRrtaKyCzJDwLoSwA7GyI6A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EtzCl9mGztulEcunjoyT5zehyuIXIAz4E8WeivqpiyHhMaYnp5P4D68Ohr1ML2pE4
-	 FLSCa7W9FzTtPIgtvIea4+1vL1BIwCKqhqyacMlr4VdxDjiSguN1w64n3w6QD06OA0
-	 1uxflXEDiVOVd6/Q8a0vMv2RLV8ghzHPCSmGYq6pzohQuuFzJiNpu6Zh3q6CS4HBgJ
-	 uATjz0y3N1ZXKe3PAIdHIdPqEtBVNjqq44zuEC+giBHqta+YtZhQNAyAWHYc13a8kN
-	 74h/qzV5tycDRn5Ro3wfVxr2rqvtk3TMJyQMmwMpQECRIAIF5BcumSiDh+CBaHzcS3
-	 hyv4H5/Pwuung==
-Message-ID: <sashiko-outbox-285827@kernel.org>
+	b=hgU7dbkJE52gjCVZCEv7iTWTSxhTN7vxmFwhO4u5atHRlwGFJZBPDqLrjINNPQ+UO
+	 qoQwDBXhWQ4tJsdvSALD27niARqq2h12zYa8iFpFtXs/AIt9AMYzctKz28aqo2Npvn
+	 omAap2sFMrIK58ZMBDalZfiV/rddmOVHddIR2Nf5VW4r8pU/WiGZLAYbSvOpFJ8Pw1
+	 2vdR6czGZjprrS7rnmN7y3m/tTyMimt+8YrzACOF9UUJeMQotmRbsWUtidO4NmQoXu
+	 wi9aCUGHmpxvZVlcyWlAMmGYjUMIl1axqhmEJBmOIR2WZ7KdxcXK+1cPY7Ui0lHwMF
+	 Wr0Iu2+Hb5mCw==
+Message-ID: <sashiko-outbox-285831@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] power: sequencing: pcie-m2: Add QCC2072 BT PCI
- device ID
+Subject: Re: [PATCH v2 3/3] Bluetooth: hci_qca: Add QCC2072 to the PCIe M.2
+ auxiliary driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wei Deng" <wei.deng@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261223-b4-qcc2072-aux-v2-2-477c63dbf9fc@oss.qualcomm.com>
+In-Reply-To: <20261223-b4-qcc2072-aux-v2-3-477c63dbf9fc@oss.qualcomm.com>
 References: <20261223-b4-qcc2072-aux-v2-0-477c63dbf9fc@oss.qualcomm.com>
- <20261223-b4-qcc2072-aux-v2-2-477c63dbf9fc@oss.qualcomm.com>
+ <20261223-b4-qcc2072-aux-v2-3-477c63dbf9fc@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,60 +61,53 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:50:19 +0000
+Date: Wed, 23 Dec 2026 08:53:09 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] pwrseq: pcie-m2: wildcard PCI ID 0x1112 matches USB-BT
-  QCC2072 cards
+- [Medium] Bluetooth: btqca: QCA_QCC2072 missing in
+  qca_disable_soc_logging() switch
 --
 
-commit 7ac6123593654aedaf9fff4deb4d9933aaae0470
-Author: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+commit f5870201ee08e8388423e45b2eac1627d11d7d43
+Author: Wei Deng <wei.deng@oss.qualcomm.com>
 
-power: sequencing: pcie-m2: Add QCC2072 BT PCI device ID
+Bluetooth: hci_qca: Add QCC2072 to the PCIe M.2 auxiliary driver
 
-This commit adds the Qualcomm QCC2072 PCI device ID (0x1112) to
-pwrseq_m2_pci_ids so the M.2 power sequencer creates a "qcc2072-bt"
-auxiliary device for its Bluetooth interface on enumeration.
+This commit adds the "pwrseq_pcie_m2.qcc2072-bt" entry to
+qca_bt_aux_id_table[] so the PCIe M.2 auxiliary driver binds to QCC2072
+Bluetooth devices using qca_soc_data_qcc2072.
 
-Link: https://lore.kernel.org/all/9cc5af16-d95e-4f10-8b4a-5e29c136079c@kern=
-el.org/
-
-> diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/se=
-quencing/pwrseq-pcie-m2.c
-> index 43eab3582d535..8f036eb492d2f 100644
-> --- a/drivers/power/sequencing/pwrseq-pcie-m2.c
-> +++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
-> @@ -242,6 +242,8 @@ static const struct pci_device_id pwrseq_m2_pci_ids[]=
- =3D {
->  	  .driver_data =3D (kernel_ulong_t)"wcn7850-bt" },
->  	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1107, PCI_VENDOR_ID_FOXCONN, 0xe=
-0ee),
->  	  .driver_data =3D (kernel_ulong_t)"wcn7850-bt" },
-> +	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x1112),
-> +	  .driver_data =3D (kernel_ulong_t)"qcc2072-bt" },
->  	{ } /* Sentinel */
->  };
+> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+> index c0361dc0d9607..24d166a4579c2 100644
+> --- a/drivers/bluetooth/hci_qca.c
+> +++ b/drivers/bluetooth/hci_qca.c
+> @@ -2986,6 +2986,10 @@ static const struct auxiliary_device_id qca_bt_aux=
+_id_table[] =3D {
+>  		.name =3D "pwrseq_pcie_m2.qca2066-bt",
+>  		.driver_data =3D (kernel_ulong_t)&qca_soc_data_qca2066,
+>  	},
+> +	{
+> +		.name =3D "pwrseq_pcie_m2.qcc2072-bt",
+> +		.driver_data =3D (kernel_ulong_t)&qca_soc_data_qcc2072,
+> +	},
 
 [Severity: Medium]
-Can this bare PCI_DEVICE() entry match USB-BT QCC2072 M.2 cards as well
-as UART-BT ones?
+Should QCA_QCC2072 also be added to the qca_disable_soc_logging() switch
+in qca_uart_setup()?
 
-QCC2072 also ships in a USB Bluetooth variant (drivers/bluetooth/btusb_main=
-.c,
-USB ID 0x0cf3:0xea00).  Commit a39ac4651e3b ("power: sequencing: pcie-m2:
-Match WCN6855 and WCN7851 UART BT variants by subdevice ID") converted the
-other Qualcomm entries in this table to PCI_DEVICE_SUB() for this reason.
+With this binding, qca_setup() -> qca_uart_setup() runs with QCA_QCC2072,
+but the switch in drivers/bluetooth/btqca.c omits it while including
+QCA_QCA2066, QCA_WCN6855, and QCA_WCN7850.
 
-On an M.2 Key E slot with UART wired, a USB-BT QCC2072 card will cause
-pwrseq_pcie_m2_create_serdev_one() to attach a spurious serdev and
-qcc2072-bt auxiliary device.  Its uart power sequencer drives the shared
-W_DISABLE2# GPIO, so disabling it can turn off the active USB BT radio.
+Skipping qca_disable_soc_logging() leaves firmware diagnostic logging
+enabled over UART after NVM download, causing unnecessary UART traffic
+and host wakeups.
 
-Restricting this entry with PCI_DEVICE_SUB() to the UART-BT subsystem IDs
-would avoid matching USB-BT cards.
+In drivers/bluetooth/btusb_qcom.c, btqcom_post_setup() sends the same
+0xFC17 / 0x14 command via qbt_config_fw_logging() with fw_logging
+defaulting to 0, confirming QCC2072 supports disabling it.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-b4-qcc2072=
--aux-v2-0-477c63dbf9fc@oss.qualcomm.com?part=3D2
+-aux-v2-0-477c63dbf9fc@oss.qualcomm.com?part=3D3
