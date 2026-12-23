@@ -1,75 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029520;
-	b=f4keMyTkgGA7M4UwXJJfff1Syxi+eEQzPESUIPbYq4z/tGoqsFKBnlblmXnCB5ZZcZ3p
-	 syW821QBAKb38eLZYkR/CW3lVUPPQ/P1x+Ls3jULnqT3XjVxJ5w2XRJ/Q3emGiX1XjzeS
-	 mYuJ5lTD2XFvqVhnz+NNtw+HP/mvzSojfFr8OS4xm1wjWkOcE+J1AsvRjFXOAF8/TJVJK
-	 aj30C1SnoS59x4OUZnHAfst/xvLTQdLQzHekMMoAIAzqwIyWv1JL+75jyLfjdhDeKWzgy
-	 iA37Sic/yyXeSk3zfl6brMV4Dsh3eLWv/+PCReSyzlrHgZvYUQsVUuNeyloodr+xS4g==
+	t=1798030783;
+	b=YFpxYRtVptR91jAKH9pnjzqHlcaqAt9rLH6MVYBNnFivuFOPrTwmpcXlU+QCVmr8OPbJ
+	 3Ks1omSNQJnqLf8hIQoVr4hBnBZH2JGV5srHPSf9pxB0Ivxxvb4OkDyKqnrCbqsZuP0nm
+	 yqt5W3+MaujDGV4RzZ5TOmOkGxVMm+KeZLU2i7O2N9AvIFKGpGx56vaARNhyfV00KW+cT
+	 e2Tn+jDocu6+Mbg7zb/zOZENLTE2UNLCi7dBB5o4MwETyQEpG4LnYvPJJdDZ4Fw7o8O38
+	 yJkTIdYVrrB+WGpzy7IsJIK/mPRzTBD9wW0fqsL3RbcownUloa9foUyrq9U2A50RpIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029520;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=hGxz17Ogn2/cOltunbTH2D8fsDGMZin8XF2qL6+akvY=;
-	b=c4LLwpLzZ4b3fM5OV97TkyTNPMZVcDWU4PpotqSef1kVZDmLOHp0tSxuZkUIOvKKLQx+
-	 zI6wCXyd1yhiHQfHTQZKEeEuoA0yC1O7P/Vdl/6JGEk3zGStkMg5wewp6zXVVQ6EFXCAZ
-	 7WwPIxegDbtskh2cxqXmrVk4oB8C66E5NSEULJI/LeX0/Rm39SNnjC319tAdAJAOANotJ
-	 cWVqzUbeVjdb2oaJRkBob7VXJXK6JDsWmz31MAa2k5XcFkIRu3DyiCJnQxd3sr49pmOuv
-	 X2Zal7E5berHi0b8F2ISMcVFQ5s6kUMnUvqhShp0TY5+54stXKkFpdYBS0Kovqh5vFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030783;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
+	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=e95VYTPT5tQDddQZ4Wam6Up+T0vvBRITfOJA6qq7DZ4=;
+	b=BtjLKxH36izaYZjqlTEZuxYiTLU/P9LUwm8VCMbrXkSAIXA7fz7LHiWUEP5QqoGd8oGl
+	 1TE0hxuxOGnozI2YO8PxJaRSkNLvxRT/P+O2Ps/2uZkPbXm6jJV7DU/t0NcrNMZJqMyze
+	 wU8tIB5+oHixbFoB0p/6VC7jSJUSVNComSYHujZn2E4vUkXOAo8WcehgK7SF/WNR+G3Yx
+	 YKdS1tW24teBrrhwEQq3iwVlzSvhdy1uxPCACMcxp+Tr4FdTHAQl68koln8DRUM2phUm1
+	 LH24vcfB78Kxqovk8SS+OWOxlILQEMBneW4We2Db9IFkH2egUHzCNnZ/f3MzuVfjC1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZMlWsKBu;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dmarc=pass header.from=schinagl.nl;
+	spf=pass smtp.mailfrom=schinagl.nl;
+	dkim=pass header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=RSF9Uuuz;
+	arc=none smtp.remote-ip=185.238.129.13
+Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 940B8606A31F;
-	Wed, 23 Dec 2026 12:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 940B8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8EF606A337;
+	Wed, 23 Dec 2026 12:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8EF606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZMlWsKBu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798029520; x=1829565520;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=hGxz17Ogn2/cOltunbTH2D8fsDGMZin8XF2qL6+akvY=;
-  b=ZMlWsKBuNrysg4bn3CRvVZtW+FsYzWDoK4H1/Ixl3yfLW/uau3EFHe12
-   7q0autyzzg+kROu9OIjMt6w3p2o30+hOvt/VVH0bCaTDKw0SMC/VPPhkC
-   1+HAb0W0xn0U5i1C2K7HPtyCUMvCn+A7KbqjHfS6e4P+HDhZTWMnCNBC/
-   6Og3oqYdO60djUbMQSX71/5fBKz0wbx9RUy6Czl952423Ptj5ab7XpN7J
-   UNMMD4MWYJJIUOOghAS9x+T9zRvpjUQ/S9gClB7jEqxxTWV4FuW1XqZVN
-   BQaw80/5/dTR5WpTpTjuSlZQFt2nZzdyEWTTu1RDtGATh0zV1GFBu743y
-   Q==;
-X-CSE-ConnectionGUID: o3cdXMVmQcK2p6KZgdK2eQ==
-X-CSE-MsgGUID: 5WuAsHNlQ2y0QOPuz+4Fig==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7283069"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7283069"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:38:39 -0800
-X-CSE-ConnectionGUID: JVF8TpNpRKyXIn+YLa0D/A==
-X-CSE-MsgGUID: HYlrCeflQLmk72OTA7oPbQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19587384"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.194])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 04:38:36 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 23 Dec 2026 14:38:31 +0200 (EET)
-To: Greg KH <gregkh@linuxfoundation.org>
-cc: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>, bhelgaas@google.com, 
-    skhan@linuxfoundation.org, jkoolstra@xs4all.nl, linux-pci@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] PCI: Fix use-after-free race in pci_find_bus()
-In-Reply-To: <2026081203-tradition-coeditor-2048@gregkh>
-Message-ID: <f935c2f1-02be-e9f6-0e12-65376567f740@linux.intel.com>
-References: <20260812024713.4958-1-raizudeen.kerneldev@gmail.com> <2026081227-sandy-imaginary-fa49@gregkh> <anwgQ4MtqfEOWQCu@kernel> <2026081203-tradition-coeditor-2048@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=RSF9Uuuz
+Received: from localhost (7of9.are-b.org [127.0.0.1])
+	by 7of9.schinagl.nl (Postfix) with ESMTP id 38BD622D8AD9;
+	Wed, 23 Dec 2026 13:59:34 +0100 (CET)
+X-Virus-Scanned: amavisd-new at schinagl.nl
+Received: from 7of9.schinagl.nl ([127.0.0.1])
+	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
+	with LMTP id Mf_nHUUyTow6; Wed, 23 Dec 2026 13:59:33 +0100 (CET)
+Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
+	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 8D83A22D8AD4;
+	Wed, 23 Dec 2026 13:59:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
+	t=1798030772;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=e95VYTPT5tQDddQZ4Wam6Up+T0vvBRITfOJA6qq7DZ4=;
+	b=RSF9UuuzJJzlZ5qJ+y1XFcgYVeyonM8yw6eCKr+Gfqnh2JPdw4cTBVd4dg93UgUQagqS0X
+	aB/hVa2Ns1F1YK06BNg9VEBabxMs61RzKJ7Fmhe5IfYcfvAJdYfSJD/AFpzp1xeMAZ8qTe
+	Ik2DWc7dB6Dv+gpTRaOrfzjsbARtATqTYielhyYkpP8JFIniQhTw9duwXethrVxbLGspsY
+	g/5B8B8wVh4XkoMgZPOUChZMa3CWXGHZWbHv40YBn71oBjPBZzRigHA9YXo2se0EHnsQcW
+	zVZ89068xEmwwfCQZFKiCcVFqSLCn87AE/BlL0g3GsD7arzplI+TD7Pj+8rUew==
+Message-ID: <e8636bf8-fa7d-4ca0-8fee-dcbe036212a2@schinagl.nl>
+Date: Wed, 23 Dec 2026 13:59:31 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -79,127 +68,115 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/PM: Restore bridge bus numbers before platform
+ power-up
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+ Bjorn Helgaas <bhelgaas@google.com>
+Cc: Oliver Schinagl <oliver@schinagl.nl>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261220141807.22462-1-oliver+list@schinagl.nl>
+ <79bbf352-98d6-4856-b264-982cff8d9b6a@oss.qualcomm.com>
+Content-Language: nl
+From: Olliver Schinagl <oliver+list@schinagl.nl>
+In-Reply-To: <79bbf352-98d6-4856-b264-982cff8d9b6a@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 12 Aug 2026, Greg KH wrote:
+Hey Krishna,
 
-> On Wed, Aug 12, 2026 at 12:56:59PM +0530, Mohamad Raizudeen wrote:
-> > On Wed, Aug 12, 2026 at 12:00:33PM +0900, Greg KH wrote:
-> > > On Wed, Aug 12, 2026 at 08:17:13AM +0530, Mohamad Raizudeen wrote:
-> > > > pci_find_bus() iterates over the list of PCI root buses using
-> > > > pci_find_next_bus(). This helper acquires pci_bus_sem, retrieves the
-> > > > next bus and drops the lock before returning the pointer to the caller.
-> > > > 
-> > > > pci_find_bus() then uses this pointer to check the domain and traverses
-> > > > the child buses via pci_do_find_bus() without holding the pci_bus_sem
-> > > > lock.
-> > > > 
-> > > > If a PCI bus is concurrently removed for example via hotplug between
-> > > > loop iterations, the from pointer passed back into pci_find_next_bus()
-> > > > becomes stale, leading to a user-after-free when dereferencing
-> > > > from->node.next. Additionally, traversing the bus tree without holding
-> > > > the lock is a race condition.
-> > > 
-> > > Did you find this actually happens?  How did you find this at all?
-> > 
-> > I found this purely through by reading and reviewing the code, while
-> > analyzing the locking patterns in the PCI subsystem. I have not seen it
-> > crash in production, but the race condition is statically clear from
-> > reading the code.
-> > >
-> > > > 
-> > > > Fix this by iterating pci_root_buses list directly using
-> > > > list_for_each_entry() inside pci_find_bus() while holding the
-> > > > pci_bus_sem read lock for the entire duration of the search. This
-> > > > ensures the list and tree structures cannot change while being
-> > > > traversed, eliminating the use-after-free.
-> > > 
-> > > Why do two changes here, and not just make a patch series?
-> > I did both in one patch because they are connected. Since
-> > pci_find_next_bus() drops the lock early, I couldn't use it to hold the
-> > lock for the whole search. I had to change the loop to fix the locking.
-> > > 
-> > > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > > > Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-> > > > ---
-> > > >  drivers/pci/search.c | 20 +++++++++++---------
-> > > >  1 file changed, 11 insertions(+), 9 deletions(-)
-> > > > 
-> > > > diff --git a/drivers/pci/search.c b/drivers/pci/search.c
-> > > > index e3d3177fce54..f50e83061b76 100644
-> > > > --- a/drivers/pci/search.c
-> > > > +++ b/drivers/pci/search.c
-> > > > @@ -142,17 +142,19 @@ static struct pci_bus *pci_do_find_bus(struct pci_bus *bus, unsigned char busnr)
-> > > >   */
-> > > >  struct pci_bus *pci_find_bus(int domain, int busnr)
-> > > >  {
-> > > > -	struct pci_bus *bus = NULL;
-> > > > -	struct pci_bus *tmp_bus;
-> > > > +	struct pci_bus *bus;
-> > > > +	struct pci_bus *tmp_bus = NULL;
-> > > >  
-> > > > -	while ((bus = pci_find_next_bus(bus)) != NULL)  {
-> > > > -		if (pci_domain_nr(bus) != domain)
-> > > > -			continue;
-> > > > -		tmp_bus = pci_do_find_bus(bus, busnr);
-> > > > -		if (tmp_bus)
-> > > > -			return tmp_bus;
-> > > > +	down_read(&pci_bus_sem);
-> > > > +	list_for_each_entry(bus, &pci_root_buses, node) {
-> > > > +		if (pci_domain_nr(bus) == domain) {
-> > > > +			tmp_bus = pci_do_find_bus(bus, busnr);
-> > > > +			if (tmp_bus)
-> > > > +				break;
-> > > > +		}
-> > > 
-> > > Are you sure this logic is the same as the original?
-> > Yes, I used list_for_each_entry() that does the exact same thing as the
-> > old while loop, but it let me keep the lock saefely for the whole
-> > search.
-> > 
-> > > pci_find_next_bus() does grab the needed lock here, so why do you think
-> > > this is racy?
-> > You are right, it grabs the lock. But it drops the lock before returning
-> > the bus pointer. So the caller then uses that pointer without a lock and
-> > passes it back for the next loop. If a bus is removed in that moment,
-> > the next call reads freed memory.
-> > > 
-> > > And pci_bus_sem is just for root busses, not the individual busses,
-> > > right?
-> > It protects the root bus list, but it also protects the child buses.
-> > Since pci_do_find_bus() walks through the child buses, needed to hold
-> > the lock to make that safe too.
-> > > 
-> > > How was this tested?
-> > I compiled ir and booted it in x86_64 qemu vm. It booted fine without
-> > any PCI crashes. I will run the same test on v2 patch before sending it.
+On 12/21/26 04:56, Krishna Chaitanya Chundru wrote:
 > 
-> Booting in a vm is very simple as a vm does not have many PCI devices.
-> Try it on a real system with a big topology as well as a pci hotplug
-> system please.
 > 
-> Also note that this function should only be called when pci devices are
-> being added to the system, so odds are it can't race with a device being
-> removed due to the pci bus lock in the first place, right?
+> On 12/20/2026 7:48 PM, Oliver Schinagl wrote:
+>> From: Oliver Schinagl <oliver@schinagl.nl>
+>>
+>> After S3 the bus number register of a PCI bridge is back at its reset
+>> value of 0 until pci_restore_state() writes the saved copy. On resume,
+>> pci_pm_default_resume_early() calls into the platform first, through
+>> pci_power_up() and platform_pci_set_power_state(), and restores the
+>> saved state only afterwards.
+>>
+>> Firmware may need those bus numbers in the power-up method. On
+>> Broadwell-era MacBooks (tested on a MacBookPro12,1) the _PS0 method of
+>> the root port that holds the AHCI SSD (RP06) polls the class code of
+>> the SSD behind it, until the link is up and the class reads as mass
+>> storage, for at most one second. AML locates the device below the
+>> bridge through its secondary bus number, so with that still 0 the class
+>> never matches, and every resume waits the full second:
+> Like sashiko pointed with this logic on some platforms we may end up in
+> accessing the config when the link is in D3cold.
 
-Hi,
+Thanks, I didn't spot its reply, So i'll investigate what shashinko found.
 
-I don't know why you assumed this function is only called when adding 
-devices?? There are unlocked callers that are unrelated to add (e.g. 
-pcie_pme_handle_request()) but the race window is somewhat small.
+> 
+> And it looks like the issue happening because you are trying to poll class
+> code of the SSD after resume, do we need that poll logic in first place, why
+> can't we have the logic to wait for link up only and rest let the PCIe
+> framework take care.
 
-The port itself is well protected in PME's case but not nested buses 
-underneath it (beyond the direct subordinate bus) nor its siblings.
+I have no idea. I only told AI if it could remove that 1 second of delay 
+that was found. I'm not familiar at all with PCIe or D3cold states, so I 
+have to rely on you experts to steer me better here.
 
-Another caveat: once this function drops pci_bus_sem, something should 
-keep the bus alive which in PME's case is also lacking. Thus, this should 
-also take reference before returning the bus (and the callers need to 
-adapt to that changes). (Needs a patch series to do those conversions.)
+Olliver Schinagl
 
-
-The change should use guard() though so it becomes a two-liner instead of 
-all that goto/label play.
-
--- 
- i.
+> 
+> - Krishna Chaitanya.
+>>
+>>    pcieport 0000:00:1c.5: PM: pci_pm_resume_noirq returned 0 after 1074549 usecs
+>>
+>> Write the saved bus number register back before powering up a bridge.
+>> pci_restore_state() then finds it already in place. With this, the root
+>> port above resumes in about 70 ms, the fixed delay in _PS0.
+>>
+>> Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
+>> ---
+>> I've been using this for a while and it's shaving a good second of my
+>> suspend/resume time. I'm not sure how this affects others of course,
+>> according to my AI Assistant, who helped me figure this out and solve
+>> it, stated that this was a _PS0 bug that should be solved, and not a
+>> macbook 'guard'.
+>>
+>> As I don't follow the list, please be so kind to include me in the CC.
+>>
+>>   drivers/pci/pci-driver.c | 18 ++++++++++++++++++
+>>   1 file changed, 18 insertions(+)
+>>
+>> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+>> index 7efe808..e589b1b 100644
+>> --- a/drivers/pci/pci-driver.c
+>> +++ b/drivers/pci/pci-driver.c
+>> @@ -609,8 +609,26 @@ static void pci_pm_default_resume(struct pci_dev *pci_dev)
+>>   	pci_enable_wake(pci_dev, PCI_D0, false);
+>>   }
+>>
+>> +/*
+>> + * Firmware power-up methods may access devices below a bridge, which they
+>> + * find through its bus numbers, so put those back before powering it up.
+>> + */
+>> +static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
+>> +{
+>> +	u32 saved, val;
+>> +
+>> +	if (pci_dev->hdr_type != PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_saved)
+>> +		return;
+>> +
+>> +	saved = pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
+>> +	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
+>> +	if (val != saved && !PCI_POSSIBLE_ERROR(val))
+>> +		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
+>> +}
+>> +
+>>   static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
+>>   {
+>> +	pci_pm_restore_busnrs(pci_dev);
+>>   	pci_pm_power_up_and_verify_state(pci_dev);
+>>   	pci_restore_state(pci_dev);
+>>   	pci_pme_restore(pci_dev);
+>> --
+>> 2.56.1
+>>
+>>
+> 
 
