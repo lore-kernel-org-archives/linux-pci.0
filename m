@@ -1,53 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064818;
-	b=A/vbeDvWA5CpFrFDFgAmgYGtgeSjJwKODoEiZBhCeaVZMIpdOOPxZGPo3rpvdqaFAVlw
-	 rmDvXuURPK4o7UDU8uONCyvZeuGP06CFJJXLOSSAKS7iR7TUuqAmeNrKD3JlYe9KkeDJ7
-	 h5XptZgmXcSW342odsrqbTJfMs4XjEm2hoskXt42lINyJshGBgqf0sI6z96Y0J8uvKwIs
-	 3TeFS30xkUJN7nXxrJwWLNv3BiIxnP91WlMfcT+j03IUzH8vBuz8WFyOo2vY50EWVx7ET
-	 OdodxLfmIXYCIOqYulFDvr3t0s352r8CnCE7kPujyzGiVX05O6GntSr3Lu9XUAICs7w==
+	t=1798066539;
+	b=SR0bib/U1QmgO7aYvinmg6Gy02VCagGwxCxkmpFBNk/pyPriX5R8SQqSQA/+y6BGJ1o+
+	 GPxfOduM6zS0zBspx0sM2VbWp0+HQXjf6OopEXb/19hrBmMi5UNX7kTkSduIuNd0mZyZx
+	 7iBGGsmuzXGoPJJt9fEYBpcki2XOH/sEZLjZyU8aa96qFXwASPvmeieY3iIMgDxo0hMSZ
+	 ouj+RJfuCrOMrLCghh/Tyf3ll1lzjfcXeuTtrcIvyBF33IDr5ZNJ1CVr7OW0MTIHtRRn5
+	 gjDeghO4u6JBXtq8yxXfLVDnxZDyXyGGJbdmZrv1H1WZBOCHqvaPyXwIiwJ7GclgmSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064818;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=svlYF/jY5b4akA1pRs650WN0BRrfWL95vgUNqhnUkng=;
-	b=bBH7zTyxlDHEcHc9Al0wJadrqobvIx20TBdZDR2dlt6KvZfxnhl4ZCECK2m0nJBb0+rO
-	 dplBT2FlJcWoZRoJONT1UKVU5VaUxE8D2g78Z4PDJqQuJGl/rWAI+tbC0LV9b1GUGUY79
-	 MJPslm976HBdRE4zNuEkTTcqnb7RCL4evHZZSiAUc6Sq9QTjeqkJoC3sJFjidHZMOhqcz
-	 GUh4QZ+ERY3A3FLZ6vJs3U7ETxodXu751hedaoxCJ2GWpohVGqk3y5sf6aeLR32S0QM/k
-	 Db7tofDS1SS86iLceGenggZaafO1fq6RXrVUlacIc1qhGdyKdBDcba4L6DlmZIzdKIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066539;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type;
+	bh=Hr0S52kM1wbsk9NIi5zd8DbAG8DSLaahZmLybBl1fLE=;
+	b=Pi05mwHpM4oJfVqcZq3GAKJXcmh8AnHm8aAKRQhB8HhqJySxCQ81RV3cBaWccdlkow4S
+	 xuYizPugEEQWEuDxQJzMhzgeuYIWo3OLX+en9BqKBKX/e7MhWixYo5M64QYcrc85pKcW/
+	 Y93mBEMLWKzlkis94leNDBHTkLKI9/oM7XvX1a174jYp8DCA55hiI+0kmFZ9073p4yFAj
+	 XlQ1Ldswo7qXcCqSdJyrOo2zEWvOqRrKLnAdP0/0/u0YTK9ph+wQOp2CIDxlLHomSyTaN
+	 Snth1REGt/Q0E1XLkV6JcJSiTGsXLpAAAL52IuCH/m1xqVwriAjKjKTiBYRmTxEogWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7qHDot2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vgpu.io;
+	spf=pass smtp.mailfrom=vgpu.io;
+	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=AARdxOYD;
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E93F606A31A;
-	Wed, 23 Dec 2026 22:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7A1606A31A;
+	Wed, 23 Dec 2026 22:55:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7qHDot2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3373F1F000DA;
-	Wed, 23 Dec 2026 22:26:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798064818;
-	bh=svlYF/jY5b4akA1pRs650WN0BRrfWL95vgUNqhnUkng=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=I7qHDot29fn3RUoaUidQ3Hzsq/PYOzPYwlmM/VD1Emi2n0I9KAS9KHgHIPtIRsHsF
-	 I9PoroNhNsFk3x/GsCLCkigZAnlZzoP2+6d70NkS+ELyFvNEv8fch3QVZDWAmdEeDt
-	 w1FvnG5o38dfWfgHBpGj2h2u0uoY8pc272Co63arbPPvWU4pMUTLdnN6ciMVINdeeM
-	 sg0FeBQFAg3uwB1l86wSTg+Oa3k6BHHYahu6AV2MJeN2uDx+fGXIHvsvxqNGXte/V8
-	 Aby2W3JfLKjwP0WlGr1wrd+CoKINjVWL1f3zMpZsl4hjKMqquzUzclFdTxMDRBe11N
-	 vSAXlNxttUN2A==
-Date: Wed, 23 Dec 2026 16:26:57 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: kernel test robot <lkp@intel.com>, Huacai Chen <chenhuacai@kernel.org>
-Cc: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	oe-kbuild-all@lists.linux.dev, linux-pci@vger.kernel.org
-Subject: Re: [pci:resource 1/32] WARNING: modpost: vmlinux: section mismatch
- in reference: ti_eqep_probe+0x1f4 (section: .text) -> streebog_mod_fini
- (section: .exit.text)
-Message-ID: <20261223222657.GA4095683@bhelgaas>
+	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=AARdxOYD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
+	s=protonmail2; t=1798066536; x=1798325736;
+	bh=Hr0S52kM1wbsk9NIi5zd8DbAG8DSLaahZmLybBl1fLE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=AARdxOYDAE+USq8u1zqEibNSbdWa5nZpJWd5ClpujHdP89ZLUadn/nps5DZzBHR5m
+	 VHSk/YzP3Qhia+JnXbSU0/yEwhFp8jUb/JKjpRmb4sUGZZS+WsML5wq8HAm2+jGx3b
+	 9+0xM92qlfTOzPPDGnUIeQ1L1fiPfkF8LYHmwsvlRYXcQQlR+Ph2aT24O0APegQ6H0
+	 F24qQqUH2a1mt3EZ9Ae4eM2RM050DJzNBKSgErzioHaGG0I8ad+FkIEqM1gg6/+RCS
+	 CsX25dLCPgMUXew7zIN1Og01bBEtGQ7b4GCalDSA0040cyDBnDgPHDymSgbx5FHDPf
+	 oAcuO1IufRvag==
+Date: Wed, 23 Dec 2026 22:55:31 +0000
+To: =?utf-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>
+From: Arthur Rasmusson <arthur@vgpu.io>
+Cc: Danilo Krummrich <dakr@kernel.org>, "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>, "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "zhiw@nvidia.com" <zhiw@nvidia.com>
+Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
+Message-ID: <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io>
+In-Reply-To: <1725902202.211188.1798014227305@webmail.strato.de>
+References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io> <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org> <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io> <1725902202.211188.1798014227305@webmail.strato.de>
+Feedback-ID: 83849675:user:proton
+X-Pm-Message-ID: 45d857e476c1bcbf64815dff0a5983561d5b4bb1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,230 +64,151 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223231012.JYDwqpNH-lkp@intel.com>
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f"; charset=utf-8
 
-[+to Huacai; I think this is a Loongarch issue, not a PCI issue.  It's
-getting to be a fair bit of noise]
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f
+Content-Type: multipart/mixed;boundary=---------------------efcd4e89542132451677f573907bf294
 
-On Wed, Dec 23, 2026 at 11:19:28PM +0100, kernel test robot wrote:
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git resource
-> head:   ad6a20c6f7bd9da057de570423887ea4431376a6
-> commit: e0f7b3e1657a33638e1ef4fcb035708edd00b214 [1/32] PCI/sysfs: Remove resource assignment after BAR resize
-> config: loongarch-randconfig-2003-20261223 (https://download.01.org/0day-ci/archive/20261223/20261223231012.JYDwqpNH-lkp@intel.com/config)
-> compiler: loongarch64-linux-gcc (GCC) 16.2.0
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223231012.JYDwqpNH-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261223231012.JYDwqpNH-lkp@intel.com/
-> 
-> All warnings (new ones prefixed by >>, old ones prefixed by <<):
-> 
-> WARNING: modpost: vmlinux: section mismatch in reference: gb_debugfs_get+0xc (section: .text) -> .Lpcadd_hi305 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: gb_debugfs_cleanup+0x14 (section: .text) -> .Lpcadd_hi304 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: gb_debugfs_cleanup+0x18 (section: .text) -> .Lpcadd_hi306 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dt3k_ai_cmdtest+0x28 (section: .text) -> .LVL31 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dt3k_ai_cmdtest+0x158 (section: .text) -> .LVL28 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dt3000_pci_probe+0xc (section: .text) -> .LVL32 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dt3000_auto_attach+0x184 (section: .text) -> .LVL29 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dt3000_auto_attach+0x1d0 (section: .text) -> .LBB9 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dt3000_auto_attach+0x1f8 (section: .text) -> .LBB11 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ai_rinsn+0x194 (section: .text) -> dio_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_msgmgr_queue_startup+0x94 (section: .text) -> exit_v2_quota_format (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_msgmgr_queue_startup+0x98 (section: .text) -> exit_v2_quota_format (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_msgmgr_queue_startup+0xac (section: .text) -> configfs_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_msgmgr_queue_startup+0xdc (section: .text) -> init_v2_quota_format (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_msgmgr_queue_startup+0xf0 (section: .text) -> proc_init_kmemcache (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_msgmgr_queue_startup+0x120 (section: .text) -> .LVL75 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: mtk_vcp_mbox_send_data+0x80 (section: .text) -> .Lpcadd_hi38 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: mtk_vcp_mbox_probe+0x64 (section: .text) -> .Lpcadd_hi39 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: mtk_vcp_mbox_probe+0x74 (section: .text) -> .Lpcadd_hi40 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: mtk_vcp_mbox_probe+0xe4 (section: .text) -> .Lpcadd_hi41 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rproc_virtio_get+0x84 (section: .text) -> proc_devices_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rproc_virtio_reset+0x38 (section: .text) -> L0 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rproc_virtio_set_status+0x38 (section: .text) -> proc_loadavg_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rproc_add_virtio_dev+0x44 (section: .text) -> proc_loadavg_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rproc_add_virtio_dev+0x8c (section: .text) -> .Lpcadd_hi1 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rproc_add_virtio_dev+0xbc (section: .text) -> proc_loadavg_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: keystone_rproc_probe+0x2a0 (section: .text) -> proc_version_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: keystone_rproc_probe+0x2f0 (section: .text) -> proc_version_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: keystone_rproc_probe+0x30c (section: .text) -> .Lpcadd_hi1 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: keystone_rproc_probe+0x33c (section: .text) -> proc_version_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: k3_rproc_request_mbox+0x98 (section: .text) -> proc_sys_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: k3_reserved_mem_init+0x40 (section: .text) -> .LVL963 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: k3_reserved_mem_init+0x64 (section: .text) -> proc_kcore_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: k3_r5_core_of_init+0x48 (section: .text) -> pkcs8_key_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: adxl355_core_probe+0x190 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: adxl372_buffer_setup+0x88 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: adxl372_buffer_setup+0xd8 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: bma220_common_probe+0x25c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: bma400_probe+0x158 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: bmc150_accel_core_probe+0x45c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: kx022a_probe_internal+0x314 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: kxcjk1013_probe+0x1e8 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: kxcjk1013_probe+0x284 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: mma7455_i2c_probe+0x8c (section: .text) -> pkcs8_key_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: stk8312_probe+0x15c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: stk8ba50_probe+0x180 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ad7606_probe+0x300 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dln2_adc_probe+0x2ac (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: mxs_lradc_adc_probe+0x210 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: pm8xxx_calibrate_device+0xe8 (section: .text) -> exit_nls_cp949 (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: pm8xxx_calibrate_device+0xec (section: .text) -> exit_nls_cp950 (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: pm8xxx_calibrate_device+0x128 (section: .text) -> init_nls_cp949 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: pm8xxx_calibrate_device+0x160 (section: .text) -> init_nls_cp950 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: iadc_poll_wait_eoc+0x124 (section: .text) -> exit_nls_iso8859_6 (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: iadc_poll_wait_eoc+0x128 (section: .text) -> exit_nls_iso8859_7 (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: iadc_do_conversion+0x15c (section: .text) -> init_nls_iso8859_6 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: iadc_do_conversion+0x160 (section: .text) -> init_nls_iso8859_7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ads1119_probe+0x22c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: atlas_probe+0xd8 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ccs811_probe+0x328 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: st_sensors_allocate_trigger+0x48 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: fxas21002c_trigger_probe+0xa0 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: hts221_allocate_trigger+0xf4 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: bmi160_probe_trigger+0x58 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: bmi270_trigger_probe+0x1ac (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: bmi323_trigger_probe+0x1dc (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: inv_mpu6050_probe_trigger+0x50 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: kmx61_trigger_setup+0x50 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: smi330_core_probe+0x300 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: acpi_als_probe+0xd8 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: gp2ap020a00f_probe+0x204 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: opt4060_setup_trigger+0x54 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rpr0521_probe+0x1d0 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: si1145_probe+0x1e0 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: st_uvis25_probe+0x2e8 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vcnl4000_probe+0x27c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: veml6031x00_probe+0x42c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vl6180_probe+0x120 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: bmc150_magn_probe+0x14c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rm3100_common_probe+0x1a4 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: lmp91000_probe+0x124 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: bm1390_probe+0x34c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: mpl3115_trigger_probe+0x14c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: zpa2326_probe+0x1a0 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: irsd200_probe+0x42c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sx_common_probe+0x36c (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sx9500_probe+0x438 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vl53l0x_probe+0x258 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vl53l1x_probe+0x3b0 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tmp006_probe+0x1b0 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: stm32_lptim_trigger_probe+0xe0 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: stm32_timer_trigger_probe+0x294 (section: .text) -> .LVL7 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_attr_create+0x190 (section: .text) -> crypto_md5_mod_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_attr_create+0x214 (section: .text) -> crypto_md5_mod_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_attr_create+0x254 (section: .text) -> crypto_md5_mod_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_u32_store+0xf4 (section: .text) -> crypto_sha256_mod_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_comp_array_u32_store+0x98 (section: .text) -> rmd160_mod_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_events_queue_size_write+0xa4 (section: .text) -> rmd160_mod_fini (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_sysfs_attr_add+0x128 (section: .text) -> crypto_ecb_module_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_sysfs_attr_add+0x180 (section: .text) -> rmd160_mod_init (section: .init.text)
-> >> WARNING: modpost: vmlinux: section mismatch in reference: ti_eqep_probe+0x1f4 (section: .text) -> streebog_mod_fini (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_eqep_probe+0x228 (section: .text) -> crypto_ecb_module_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tegra_hte_probe+0x2f0 (section: .text) -> adiantum_module_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tegra_hte_probe+0x2f4 (section: .text) -> crypto_gcm_module_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tegra_hte_probe+0x344 (section: .text) -> adiantum_module_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tegra_hte_probe+0x348 (section: .text) -> crypto_gcm_module_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: event_clk_disable_complete+0xc (section: .data) -> .Lpcadd_hi3 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: event_regmap_reg_read_cache+0xc (section: .data) -> __setup_ca_keys_setup (section: .init.setup)
-> WARNING: modpost: vmlinux: section mismatch in reference: event_xhci_urb_dequeue+0xc (section: .data) -> .LBI105 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: __SCK__tp_func_xhci_dbg_quirks+0x0 (section: .data) -> ca_keys_setup (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tmp401_driver+0x4 (section: .data) -> .LVL133 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tmp401_driver+0x68 (section: .data) -> mount_root_generic (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tmp401_driver+0x6c (section: .data) -> .LVL119 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tmp421_driver+0x18 (section: .data) -> .LVL4 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vt1211_sysfs_in+0x64 (section: .data) -> init_cpu_fullname (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vt1211_sysfs_in+0x78 (section: .data) -> fdt_cpu_clk_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vt1211_sysfs_in+0xa0 (section: .data) -> boardinfo_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vt1211_sysfs_in+0x190 (section: .data) -> init_cpu_fullname (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vt1211_sysfs_in+0x1a4 (section: .data) -> .Lpcadd_hi1 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: vt1211_sysfs_in+0x1cc (section: .data) -> .Lpcadd_hi2 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ucd9200_driver+0x4 (section: .data) -> .LVL3800 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ucd9200_driver+0x18 (section: .data) -> .LVL3894 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ucd9200_driver+0x30 (section: .data) -> .LVL3813 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ucd9200_driver+0x68 (section: .data) -> .LVL3812 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: rcar_thermal_driver+0x2c (section: .data) -> migration_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: fintek_wdt_driver+0x14 (section: .data) -> .LVL485 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: wafwdt_notifier+0x0 (section: .data) -> .Lpcadd_hi868 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: scmi_cpufreq_drv+0x0 (section: .data) -> .Lpcadd_hi443 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sdio_dev_groups+0x0 (section: .data) -> .Lpcadd_hi30 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sdio_dev_attrs+0x0 (section: .data) -> .Lpcadd_hi32 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sdio_dev_attrs+0x4 (section: .data) -> .Lpcadd_hi33 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sdio_dev_attrs+0x8 (section: .data) -> .Lpcadd_hi34 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sdio_dev_attrs+0x10 (section: .data) -> init_trace_stack_sysctls (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sdio_dev_attrs+0x18 (section: .data) -> init_trace_stack_sysctls (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: sdio_dev_attrs+0x1c (section: .data) -> .Lpcadd_hi47 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: uniphier_sd_driver+0x14 (section: .data) -> .LBB256 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_exception_event+0x1c (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_upiu+0x1c (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_uic_command+0x1c (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_command+0x38 (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_template+0x54 (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_profiling_template+0x1c (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_profiling_template+0x38 (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_auto_bkops_state+0x1c (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_auto_bkops_state+0x38 (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_clk_scaling+0x1c (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_clk_scaling+0x38 (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_clk_scaling+0x54 (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: trace_event_fields_ufshcd_clk_gating+0x1c (section: .data) -> init_lru_gen (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x4 (section: .data) -> .LBB1082 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x18 (section: .data) -> .LBI1079 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x1c (section: .data) -> .LBI1075 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x28 (section: .data) -> .LBI1073 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_groups+0x30 (section: .data) -> .LBB1072 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_lun_attributes+0x0 (section: .data) -> .LBB1087 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x0 (section: .data) -> .LVL337 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x4 (section: .data) -> .LVL333 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x8 (section: .data) -> bdi_class_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0xc (section: .data) -> .LVL343 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x10 (section: .data) -> .LVL344 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x14 (section: .data) -> .LVL345 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x18 (section: .data) -> .LVL346 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x1c (section: .data) -> .LVL348 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ufs_sysfs_unit_descriptor+0x38 (section: .data) -> .LVL341 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_active_icc_levels_vccq0+0x8 (section: .data) -> init_mm_internals (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_active_icc_levels_vcc15+0x8 (section: .data) -> .LVL218 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_active_icc_levels_vcc14+0x8 (section: .data) -> .LVL215 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: dev_attr_active_icc_levels_vcc10+0x8 (section: .data) -> extfrag_debug_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: fw_cfg_sysfs_driver+0x2c (section: .data) -> page_address_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: imx_scu_driver+0x0 (section: .data) -> .Lpcadd_hi728 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: imx_scu_driver+0x2c (section: .data) -> .Lpcadd_hi861 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: tegra186_wdt_driver+0x2c (section: .data) -> .LBB2338 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: __compound_literal+0x1a0 (section: .data) -> fscrypt_init_keyring (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ines_gpib_cs_driver+0x0 (section: .data) -> init_misc_binfmt (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: mtk_vcp_mbox_driver+0x14 (section: .data) -> .Lpcadd_hi42 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: iio_const_attr_in_proximity_scale_available+0x0 (section: .data) -> .LVL55 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: iio_const_attr_in_proximity_scale_available+0x4 (section: .data) -> .LVL78 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: iio_const_attr_in_illuminance_scale_available+0x0 (section: .data) -> .LVL55 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: iio_const_attr_in_illuminance_scale_available+0x4 (section: .data) -> .LVL76 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qnm_video_eva+0x0 (section: .data) -> rsa_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qnm_video_cv_cpu+0x0 (section: .data) -> rsa_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qnm_vapss_hcp+0x0 (section: .data) -> ecdsa_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qnm_mdss_dcp+0x0 (section: .data) -> ecdsa_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qnm_camnoc_rt_cdm_sf+0x0 (section: .data) -> rsa_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qnm_lpiaon_noc+0x0 (section: .data) -> .L130 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qns_pcie_gemnoc+0x0 (section: .data) -> .LDL3 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qns_nsp_gemnoc+0x0 (section: .data) -> .LVL165 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qns_mem_noc_sf+0x0 (section: .data) -> .LVL168 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qns_mem_noc_hf+0x0 (section: .data) -> .LVL171 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qns_lpass_ag_noc_gemnoc+0x0 (section: .data) -> .LVL174 (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: qnm_wlan_q6+0x0 (section: .data) -> ecdsa_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: counter_num_counts_comp+0x4 (section: .data) -> rmd160_mod_fini (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: quad8_signals+0x4 (section: .data) -> crypto_sha256_mod_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: quad8_signals+0x14 (section: .data) -> crypto_sha512_mod_exit (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: quad8_signals+0x34 (section: .data) -> crypto_sha256_mod_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: quad8_signals+0x44 (section: .data) -> crypto_sha512_mod_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_eqep_driver+0x14 (section: .data) -> streebog_mod_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ti_eqep_counts+0x4 (section: .data) -> crypto_ecb_module_init (section: .init.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ines_init_module+0xbc (section: .init.text) -> L0 (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ines_init_module+0x140 (section: .init.text) -> exit_script_binfmt (section: .exit.text)
-> WARNING: modpost: vmlinux: section mismatch in reference: ines_init_module+0x234 (section: .init.text) -> exit_script_binfmt (section: .exit.text)
-> 
-> -- 
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
+-----------------------efcd4e89542132451677f573907bf294
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
+
+On Wed, 23 Dec 2026 09:23:47 +0100, Silas Mueller wrote:
+> The approach to emulate the GSP for a full guest without driver
+> modification is also the right path in my opinion. But I am not sure if
+> such a thing should happen in kernelspace.
+
+Hi Silas, Danilo, and all,
+
+Thank you both for taking the time to review the RFC and give candid
+feedback. We want to be constructive long-term contributors here and
+align our work cleanly with nova-core, DRM, and VFIO from the start.
+
+First, on Danilo's feedback: we fully accept nova-core as the single
+upstream PCI and GSP owner, and we are not asking to merge our
+out-of-tree C driver as-is or duplicate PCI/GSP boot code in linux-next.
+One correction on our earlier nova-core auxbus prototype (PR #12): it
+passed raw GSP command-queue RPCs across the 2nd-level boundary, which
+conflicts with Documentation/gpu/nova/core/guidelines.rst (no firmware
+version leakage through the driver API). Any upstream vgsp driver should
+sit strictly behind typed, firmware-independent nova-core interfaces,
+built incrementally in Rust per Documentation/gpu/nova/guidelines.rst
+(using the planned nova-core C wrapper only where VFIO/mdev glue needs
+it) as the base primitives in Documentation/gpu/nova/core/todo.rst
+mature.
+
+To ground the architectural discussion, our project goals are published
+at [1]:
+
+  1) Unmodified guest compatibility: run stock Linux
+     (open-gpu-kernel-modules, and nova-drm once guest-ready), Windows
+     WHQL, and open-source drivers (nvdriver-windows) over PCIe/GSP-RM,
+     with no driver patches or license servers.
+  2) Real hardware execution: native GPU virtual addresses on physical
+     channels at near bare-metal performance, not API remoting.
+  3) Strict multi-tenant isolation: disjoint VRAM slices, validated GMMU
+     tables, teardown zero-scrub, and per-channel fault containment.
+  4) Broad hardware and version portability: consumer GeForce,
+     workstation, embedded, and datacenter GPUs across generations and
+     driver releases.
+  5) Predictable operations and durable user freedom: clean host PCI
+     rebind and a long-term GPLv2 in-kernel virtualization stack.
+
+Within those goals, we believe keeping mediated vGPU in-kernel under
+GPLv2 on top of nova-core is the best path for both users and long-term
+kernel maintainability, rather than splitting GSP-RM mediation into a
+userspace daemon. Here is the five-point framework we use to evaluate
+that tradeoff:
+
+  1) Security and isolation boundary: VRAM slice bounds, mandatory Copy
+     Engine teardown zero-scrub, PTE kind/comptag sanitization, VER2/
+     VER3 GMMU validation, BAR1 aperture translation, and per-channel
+     fault containment (TSG preempt + single-tenant reset) cannot be
+     trusted to userspace.
+  2) Avoiding a permanent custom uAPI burden: exposing raw GPU page
+     tables, channel/TSG lifecycles, and fault handling to a userspace
+     mediator forces the kernel to freeze a large custom uAPI before
+     nova-core and nova-drm have finalized their internal abstractions.
+     Keeping vgsp as an in-kernel 2nd-level nova-core auxiliary driver
+     exposes only standard VFIO/mdev to QEMU, while every GPU primitive
+     stays kernel-internal and freely refactorable alongside nova-drm.
+  3) Shared infrastructure and bounded churn: the low-level primitives
+     vgsp needs (VRAM buddy allocator, BAR2/instmem, GMMU/PT, FIFO/GR/
+     CE, VFN IRQ, and vGPU manager API) are already on nova-core's
+     todo.rst. On the guest-facing side, a single 570.144 physical GSP
+     release (in linux-firmware.git for tu102/ga102, plus matching
+     570.144 on Blackwell) already mediates unmodified guests from R570
+     through R621 (Linux 570.144..620.85.02, Windows WHQL 572.83..
+     621.47, and nvdriver-windows) across Turing, Ampere, Ada, and
+     Blackwell. Guest branch deltas have been narrow framing shims that
+     map well onto nova-core's planned versioned trait model.
+  4) Hot-path performance: physical channel submission, USERD/doorbells,
+     and non-stall IRQ delivery (eventfd/irqfd) belong directly on the
+     in-kernel path without userspace round-trips.
+  5) Durable GPLv2 user freedom (avoiding VGX/GRID lock-in): NVIDIA's
+     VGX/GRID stack placed vGPU mediation in userspace (nvidia-vgpud,
+     nvidia-vgpu-mgr, libnvidia-vgpu.so) over a thin kernel stub. That
+     split enabled license servers, SKU allowlists, and locking GeForce
+     and embedded GPUs out of hardware virtualization. On CPUs, keeping
+     core virtualization in the GPLv2 kernel (kvm.ko, Xen) gave users
+     durable hypervisor support across generations; repeating a
+     userspace split for GPUs risks bringing those same limits back.
+
+Just as with KVM and QEMU, we see userspace owning hypervisor policy and
+orchestration: VM lifecycle, PCI topology, sysfs mdev profile selection
+and sizing, and display frontends (SPICE, Looking Glass, etc.), while
+device access, isolation, hardware execution, and virtual GSP-RM
+mediation stay together in-kernel on nova-core (overview at [2]).
+
+We would love to start contributing usefully right away. We have live
+test hardware across Turing (TU104), Ampere (GA102), Ada (AD102), and
+Blackwell (GB202, GB10) running multi-VM VFIO workloads, and we are
+happy to help with review, hardware testing, and multi-VM VFIO test
+coverage (aligned with the CI pipeline task in todo.rst) as nova-core
+brings up VRAM allocation, MMU/PT, FIFO/GR/CE, VFN IRQ, and the vGPU
+manager API.
+
+To make sure our work aligns cleanly with your roadmap:
+
+1) As nova-core designs the base API and vGPU manager API in todo.rst,
+   what typed, firmware-independent traits should we align on so an
+   in-kernel 2nd-level mediated vGPU driver (for non-SR-IOV GeForce,
+   workstation, and embedded GPUs) and SR-IOV vfio/nova-vgpu share one
+   clean foundation?
+
+2) Internally within an in-kernel vgsp driver, what module boundary
+   between the nova-core-backed isolation/execution core and the
+   versioned guest GSP-RM mediation layer would make upstream review
+   and long-term maintenance cleanest for DRM and VFIO maintainers?
+
+3) Where can our testing, hardware validation, or incremental patches
+   add the most value to nova-core right now without adding review load
+   or slowing down nova-core and nova-drm?
+
+[1] https://open-iov.org/index.php/Project_Goals
+[2] https://open-iov.org/index.php/System_Overview
+
+Best regards,
+Arthur
+
+-----------------------efcd4e89542132451677f573907bf294--
+
+--------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0FgmssUVQJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmfnNml0tKmx6pI5Dmd7/7FXP8WjQBwlP7Fsh2j9
+XNGtVhYhBJ78HALm50On/E8sR5ZwgIvQZNQcAABAMwD/f4/7HsAOJFmbHUCR
+sqAGqWzxNoXdhpHb09Nm8O5XosUBAKCeIrKNZTtuTG9bx39DWkVcp1KiVkna
+2b1a1z1q/sYB
+=ctW4
+-----END PGP SIGNATURE-----
+
+
+--------9161364bffadefae01415b4916f6c970f5695181cd67b2e6c52888a4717d991f--
+
