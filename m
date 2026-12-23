@@ -1,64 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030783;
-	b=YFpxYRtVptR91jAKH9pnjzqHlcaqAt9rLH6MVYBNnFivuFOPrTwmpcXlU+QCVmr8OPbJ
-	 3Ks1omSNQJnqLf8hIQoVr4hBnBZH2JGV5srHPSf9pxB0Ivxxvb4OkDyKqnrCbqsZuP0nm
-	 yqt5W3+MaujDGV4RzZ5TOmOkGxVMm+KeZLU2i7O2N9AvIFKGpGx56vaARNhyfV00KW+cT
-	 e2Tn+jDocu6+Mbg7zb/zOZENLTE2UNLCi7dBB5o4MwETyQEpG4LnYvPJJdDZ4Fw7o8O38
-	 yJkTIdYVrrB+WGpzy7IsJIK/mPRzTBD9wW0fqsL3RbcownUloa9foUyrq9U2A50RpIw==
+	t=1798031004;
+	b=idvMHtrAlfLMEB+oERJEVeV6otC6AEZAyyHK3yrgJMGhhUPU2sMhRM4B6TqOXBlKepwb
+	 QXG27ZSF2N4371e270WbFL97Jr++jB4r/EgRhjJRaoDHDVxjJ9pJo7lKh8CVDpuVRpP/O
+	 xz72Iua3bWt1LgT2JFMoMzUQaSu6edgjpUJRAH/CMGAdErY3hHbNnIoSGKVZ6Lqjrp9a+
+	 hhpD2VFCu3WNaplceFC7w/hnl/yIjNNHEl2CoVaf8gNhXNXrTD/uf8bSdGnVYwqsCV0bM
+	 /9ob/+eFYAriqMMDSyxp/So/eVbrAawBdV32vqKFTZsTX88PcC1P/kpIOpJ5j+Xev7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030783;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
-	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=e95VYTPT5tQDddQZ4Wam6Up+T0vvBRITfOJA6qq7DZ4=;
-	b=BtjLKxH36izaYZjqlTEZuxYiTLU/P9LUwm8VCMbrXkSAIXA7fz7LHiWUEP5QqoGd8oGl
-	 1TE0hxuxOGnozI2YO8PxJaRSkNLvxRT/P+O2Ps/2uZkPbXm6jJV7DU/t0NcrNMZJqMyze
-	 wU8tIB5+oHixbFoB0p/6VC7jSJUSVNComSYHujZn2E4vUkXOAo8WcehgK7SF/WNR+G3Yx
-	 YKdS1tW24teBrrhwEQq3iwVlzSvhdy1uxPCACMcxp+Tr4FdTHAQl68koln8DRUM2phUm1
-	 LH24vcfB78Kxqovk8SS+OWOxlILQEMBneW4We2Db9IFkH2egUHzCNnZ/f3MzuVfjC1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031004;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=A1eYGdebZAGBLdViQuABdjvhDqcEkvg47Cu3ugdzpAY=;
+	b=BNdaUx5BKFyadE4CSIgQfUS3EDchk8UmbLdFn/EI8duML0lWh78vRk7Nt4I009V8REZI
+	 AKOQUr007S7XKm6bx9QRuhB0hXtKHKCBZt/ddjj2mOyS+hzCngljhTflmdnqbTbk52uf7
+	 50yg2ViaimcQG/2VW9IXLeAzM7avxukp+MpTLv0dv+8/IZUqa51O5oeeJILPu08IfhAXw
+	 EDV+3ij/LwblJ/ye4agES638oCglBg/VRIUY4Jr10/sHP9pt4FdlqLUsYieX9s3XUDmqF
+	 Bt9I5MQbXMZzDYKLECea0Voeu/HgvOXtXqCPYSHDzanGIVkfKzg6T7D+Q8rqHZeA+rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schinagl.nl;
-	spf=pass smtp.mailfrom=schinagl.nl;
-	dkim=pass header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=RSF9Uuuz;
-	arc=none smtp.remote-ip=185.238.129.13
-Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJPyrN0r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8EF606A337;
-	Wed, 23 Dec 2026 12:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8EF606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B53606A31A;
+	Wed, 23 Dec 2026 13:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=RSF9Uuuz
-Received: from localhost (7of9.are-b.org [127.0.0.1])
-	by 7of9.schinagl.nl (Postfix) with ESMTP id 38BD622D8AD9;
-	Wed, 23 Dec 2026 13:59:34 +0100 (CET)
-X-Virus-Scanned: amavisd-new at schinagl.nl
-Received: from 7of9.schinagl.nl ([127.0.0.1])
-	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
-	with LMTP id Mf_nHUUyTow6; Wed, 23 Dec 2026 13:59:33 +0100 (CET)
-Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
-	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 8D83A22D8AD4;
-	Wed, 23 Dec 2026 13:59:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
-	t=1798030772;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=e95VYTPT5tQDddQZ4Wam6Up+T0vvBRITfOJA6qq7DZ4=;
-	b=RSF9UuuzJJzlZ5qJ+y1XFcgYVeyonM8yw6eCKr+Gfqnh2JPdw4cTBVd4dg93UgUQagqS0X
-	aB/hVa2Ns1F1YK06BNg9VEBabxMs61RzKJ7Fmhe5IfYcfvAJdYfSJD/AFpzp1xeMAZ8qTe
-	Ik2DWc7dB6Dv+gpTRaOrfzjsbARtATqTYielhyYkpP8JFIniQhTw9duwXethrVxbLGspsY
-	g/5B8B8wVh4XkoMgZPOUChZMa3CWXGHZWbHv40YBn71oBjPBZzRigHA9YXo2se0EHnsQcW
-	zVZ89068xEmwwfCQZFKiCcVFqSLCn87AE/BlL0g3GsD7arzplI+TD7Pj+8rUew==
-Message-ID: <e8636bf8-fa7d-4ca0-8fee-dcbe036212a2@schinagl.nl>
-Date: Wed, 23 Dec 2026 13:59:31 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJPyrN0r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353EC1F000D9;
+	Wed, 23 Dec 2026 13:03:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798031003;
+	bh=A1eYGdebZAGBLdViQuABdjvhDqcEkvg47Cu3ugdzpAY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=MJPyrN0rq5ojy+JaXszzPWSHZrWZw69FL0khU3AzLEEJzxt57++A95IQg4svT58vn
+	 +yZhTqfcWXzotm36HLzHhO3Y2e2FkW6257AZEsHBtONf6cIvwd+NDkWselCQ1OM4zV
+	 FWgGBkoIAcpvxhikvlMGfOApoaRp7MDhBavb4sU6adLvKBIcOD0krdEZhv1OBKo/YN
+	 LbxXPME5JM+wIBkckd8eoEXWrePCBUpl0dBq/OgyabVLKqrmOnRRVLaYnP0AmztrOP
+	 N9ox2U71xMVcmtnf+P0YSnNbgjkswXwXfOd/3gbQt+LcD2SXpZ8MDpWL0V0A/V6tUg
+	 UOMDds0txDYwA==
+Message-ID: <fac7e19c-8e59-43a3-9104-6ba8dffad17a@kernel.org>
+Date: Wed, 23 Dec 2026 07:03:21 -0600
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -69,114 +52,51 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI/PM: Restore bridge bus numbers before platform
- power-up
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- Bjorn Helgaas <bhelgaas@google.com>
-Cc: Oliver Schinagl <oliver@schinagl.nl>, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261220141807.22462-1-oliver+list@schinagl.nl>
- <79bbf352-98d6-4856-b264-982cff8d9b6a@oss.qualcomm.com>
-Content-Language: nl
-From: Olliver Schinagl <oliver+list@schinagl.nl>
-In-Reply-To: <79bbf352-98d6-4856-b264-982cff8d9b6a@oss.qualcomm.com>
+Subject: Re: [PATCH 3/3] x86/PCI: Disable native PME on AMD USB4 tunneled Root
+ Ports
+To: Lukas Wunner <lukas@wunner.de>,
+ Mario Limonciello <mario.limonciello@amd.com>
+Cc: Mika Westerberg <westeri@kernel.org>, Bjorn Helgaas
+ <bhelgaas@google.com>, Andreas Noever <andreas.noever@gmail.com>,
+ Yehezkel Bernat <YehezkelShB@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, linux-usb@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "S, Sanath" <Sanath.S@amd.com>,
+ "Natikar, Basavaraj" <Basavaraj.Natikar@amd.com>,
+ Freeman Z <SHD-ISAC@outlook.com>
+References: <20261222-amd-usb4-rp-no-msi-v1-0-2edac94e0a1d@amd.com>
+ <20261222-amd-usb4-rp-no-msi-v1-3-2edac94e0a1d@amd.com>
+ <ayuoTvkr_eaYyPqg@wunner.de>
+Content-Language: en-US
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <ayuoTvkr_eaYyPqg@wunner.de>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hey Krishna,
 
-On 12/21/26 04:56, Krishna Chaitanya Chundru wrote:
-> 
-> 
-> On 12/20/2026 7:48 PM, Oliver Schinagl wrote:
->> From: Oliver Schinagl <oliver@schinagl.nl>
->>
->> After S3 the bus number register of a PCI bridge is back at its reset
->> value of 0 until pci_restore_state() writes the saved copy. On resume,
->> pci_pm_default_resume_early() calls into the platform first, through
->> pci_power_up() and platform_pci_set_power_state(), and restores the
->> saved state only afterwards.
->>
->> Firmware may need those bus numbers in the power-up method. On
->> Broadwell-era MacBooks (tested on a MacBookPro12,1) the _PS0 method of
->> the root port that holds the AHCI SSD (RP06) polls the class code of
->> the SSD behind it, until the link is up and the class reads as mass
->> storage, for at most one second. AML locates the device below the
->> bridge through its secondary bus number, so with that still 0 the class
->> never matches, and every resume waits the full second:
-> Like sashiko pointed with this logic on some platforms we may end up in
-> accessing the config when the link is in D3cold.
 
-Thanks, I didn't spot its reply, So i'll investigate what shashinko found.
-
-> 
-> And it looks like the issue happening because you are trying to poll class
-> code of the SSD after resume, do we need that poll logic in first place, why
-> can't we have the logic to wait for link up only and rest let the PCIe
-> framework take care.
-
-I have no idea. I only told AI if it could remove that 1 second of delay 
-that was found. I'm not familiar at all with PCIe or D3cold states, so I 
-have to rely on you experts to steer me better here.
-
-Olliver Schinagl
-
-> 
-> - Krishna Chaitanya.
->>
->>    pcieport 0000:00:1c.5: PM: pci_pm_resume_noirq returned 0 after 1074549 usecs
->>
->> Write the saved bus number register back before powering up a bridge.
->> pci_restore_state() then finds it already in place. With this, the root
->> port above resumes in about 70 ms, the fixed delay in _PS0.
->>
->> Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
->> ---
->> I've been using this for a while and it's shaving a good second of my
->> suspend/resume time. I'm not sure how this affects others of course,
->> according to my AI Assistant, who helped me figure this out and solve
->> it, stated that this was a _PS0 bug that should be solved, and not a
->> macbook 'guard'.
->>
->> As I don't follow the list, please be so kind to include me in the CC.
->>
->>   drivers/pci/pci-driver.c | 18 ++++++++++++++++++
->>   1 file changed, 18 insertions(+)
->>
->> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
->> index 7efe808..e589b1b 100644
->> --- a/drivers/pci/pci-driver.c
->> +++ b/drivers/pci/pci-driver.c
->> @@ -609,8 +609,26 @@ static void pci_pm_default_resume(struct pci_dev *pci_dev)
->>   	pci_enable_wake(pci_dev, PCI_D0, false);
->>   }
->>
->> +/*
->> + * Firmware power-up methods may access devices below a bridge, which they
->> + * find through its bus numbers, so put those back before powering it up.
->> + */
->> +static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
->> +{
->> +	u32 saved, val;
->> +
->> +	if (pci_dev->hdr_type != PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_saved)
+On 12/23/26 4:54 AM, Lukas Wunner wrote:
+> On Tue, Dec 22, 2026 at 11:06:47AM -0600, Mario Limonciello wrote:
+>> +	nhi = to_pci_dev(nhi_dev);
+>> +	if (nhi->vendor != PCI_VENDOR_ID_AMD ||
+>> +	    nhi->class != PCI_CLASS_SERIAL_USB_USB4)
 >> +		return;
 >> +
->> +	saved = pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
->> +	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
->> +	if (val != saved && !PCI_POSSIBLE_ERROR(val))
->> +		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
+>> +	pdev->no_native_pme = 1;
+>> +	pci_info(pdev, "Disabling native PME for AMD USB4 tunneled root port\n");
 >> +}
->> +
->>   static void pci_pm_default_resume_early(struct pci_dev *pci_dev)
->>   {
->> +	pci_pm_restore_busnrs(pci_dev);
->>   	pci_pm_power_up_and_verify_state(pci_dev);
->>   	pci_restore_state(pci_dev);
->>   	pci_pme_restore(pci_dev);
->> --
->> 2.56.1
->>
->>
+>> +DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_AMD, PCI_ANY_ID,
+>> +			      PCI_CLASS_BRIDGE_PCI, 8,
+>> +			      quirk_amd_usb4_rp_no_native_pme);
 > 
+> Instead of applying the quirk to any bridge, why not apply it to the NHI?
+> Also, can this be #ifdef'ed to CONFIG_ACPI?
+> 
+> Thanks,
+> 
+> Lukas
 
+The issue isn't with the NHI; it's specifically with the PCIe root port 
+used for tunneling.
