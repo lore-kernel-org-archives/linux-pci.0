@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011851;
-	b=wwIHlgUQ2KkfjlmX5eGTpmmW0AQLIK7t05w0w4OYoUIhBjP9mYq235VEknSDEN9lulYg
-	 ch2dUm/kxs8YNdJgU+WRx5Zt+yWk8+Lzp4wXfgINuNNDR3TadOcSKwQ+7CXeleAr84rA1
-	 jJJpcWwdOeYfggYP7F1hlV0lWX9u2QZR6M5zxCDIeMKHqDVY7+3Uy5WDjKBK3OeCNsGXY
-	 Hv2/+mgvIre7f4nVAoP9vFu6ibPvUZ2GbvsuMJFaSHREUFGL4eThpxT7trONL5u+LcqHV
-	 oB51xaKPn3j8O8d9CPLbsAUwEVxVW6nBWxHznRDeDXu9KJpiUPEsTMkgMxKrKwNv97g==
+	t=1798012676;
+	b=jM4q8NUBI/7+VCSgc0LjbLSBGbAWSApM0tSZnYiqvhv9RhsbGk0o4xhbZCcaHSbGZcYM
+	 B2yzXehEMCY6NUlaO0Z/BMZvt8xC0W2m1QzYZjkLvbl4xwq556OFpCZXB9Gb5kjxGBw/P
+	 IoznvNCawLDZcGg9kg7Ku8VkuO06MAwsU1ZLJrAxxaH+4YWHjWNcImbSWx5I6SDausxno
+	 zePOMTMEd+npKOr4VL+WPdkCyZKlhq7UzokHyogii7/MumFqbWiewcAUSQoHSB3APIwP2
+	 2qiOdgAjurSTOM5aBf786nJoxdH1GTAViZgNJV+OTly5s9m+l3cqDyMPyF+Zp/lXE3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011851;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3TD2sXKrpXM0Jkw1qZd9yVDVy0vI7y0rFqWTgmdeILs=;
-	b=b2oSV75vmsISECxwyg8vp/D/6fwffIsSl/SQQ2Racyf/3I7avxvjaionw9WsR+Z8REKy
-	 qLFOMWgvIBGlqGTnPZ1kQ7nsW8dfUX69TqpZtMILiIfahiKRez5ino1C4B10ShyQ3TcVn
-	 lZ1sHToCXcqWOghC547VIqbbWbgV5gTKufNPPZSo4OKw1jdg/T4NiiDrU4C7sM/mzXrRl
-	 id1H2C6TXiXCdJYScIOWHQzv7/ld7TNW5P9bp7q0Obxug6uB5qHXpI8z44/EwBKUwQqFZ
-	 yioRXEof7S50ptV8WA6yOo8GMys+OF6Tt8fD/kZL32T1bI6YGzgbqHIbQUQNjDFYRnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012676;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+tERfOpT5h6MvTZp1Ebvm+fC2buorcGSexx4BhPmn7U=;
+	b=ic2TkdMDnjgHKsESGulw7YHA/O+t/fHH6xeul18VfgEtvppndL/EtHBI4PnMpup06bKb
+	 psG3m11ZElbs6zrahOWCDY8OUxWTBDZINQFZN94yaABN2JvO021kl1GfU+tJFi/zcyiCz
+	 Orb+RRbhWA0v7tw2WVub7m+VDf7QFiDMZ8keQNDxEHyLO5/THFzfo+VUSOlBUWkWCrfhX
+	 pfFMs34/ZhhbwvNL0WR+0JQvexh2vAseegKKd9KfxTaqfrhjSdaCLC+VjQKJmobuySlnY
+	 92aHLe4+t1yRLuaYV0zgCgTGJju9wtnRSuV8JKiGF9eQyaCp5w+ZKolVa5h8Qz1QQjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UkYfJQlm;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWRkbgTw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E62D606A699;
-	Wed, 23 Dec 2026 07:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E62D606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCE3606A31A;
+	Wed, 23 Dec 2026 07:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UkYfJQlm
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798011847; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=3TD2sXKrpXM0Jkw1qZd9yVDVy0vI7y0rFqWTgmdeILs=;
-	b=UkYfJQlm9zrKxOC7jeUfXsKAN63JxN3nUQ67OmglDGbUMTHoBt9phlJLRxEUYp6DSel1gKj/SCHLsyWr+gGw3ujBDzlHXDE3A5WQovbxLvORR5Ge6m29iXSNWaL3G7OWWsfoAnB1Bjyhk7aruatelmqi9nALauVzwJd3XBKS//Q=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0ne_1798011843;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0ne_1798011843 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:44:04 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: linux-pci@vger.kernel.org
-Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
-	"Oliver O'Halloran" <oohall@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Gerd Bayer <gbayer@linux.ibm.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	Manish Honap <mhonap@nvidia.com>,
-	Matt Evans <mattev@meta.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 7/9] PCI: Block IOMMU activity during slot and bus resets
-Date: Wed, 23 Dec 2026 15:43:33 +0800
-Message-ID: <20261223074336.1022834-8-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWRkbgTw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF4F1F000E4;
+	Wed, 23 Dec 2026 07:57:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798012676;
+	bh=+tERfOpT5h6MvTZp1Ebvm+fC2buorcGSexx4BhPmn7U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AWRkbgTwpY2VwrihAYDJsbeQY9mVZwPOC+vPQKOSGqY2gVdACk++CMgdbtNt2vIMI
+	 nOzhQ++how3aGcjZa3SMaIUePiR3a33HZvPJW3l1Yll/Q1fySsB4eW50zcUKwKtOVZ
+	 zi2POn+r5idSMhNfM493LxYHLcsGOtjFZwbhYcrYyqv4lopKkgjlE3YeIGmfb0ivj2
+	 upbBfyek6rbf4/FXVfpd4sRkZgkcYH74asDOPEJ8TEzwhecb3TKako7nSzd/kGIveU
+	 ExYHt4hgYBd2sc9BhAnHKV5hFb4bco9otlqnRuJJGKDTSQFxD4/JeD56V43siNnsEd
+	 xDI0RqKdnAA+w==
+Message-ID: <sashiko-outbox-285748@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 6/9] PCI: Serialize public bridge resets with
+ rescan/remove
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, kvm@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261223074336.1022834-7-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+ <20261223074336.1022834-7-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -95,784 +63,231 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 07:57:55 +0000
 
-Slot and bus resets can affect several functions and all devices behind
-a bridge. Capture a referenced reset scope, lock and recheck the
-topology, and prepare IOMMU blocking in forward order before the
-physical reset.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] pci: AB-BA deadlock between pci_rescan_remove_lock and pciehp
+  reset_lock
+- [High] pci: AB-BA deadlock between sysfs reset_subordinate and
+  pci_rescan_remove_lock
+- [High] pci: deadlock between aer_isr() and Root Port removal in
+  pci_bus_error_reset()
+- [High] pci: AB-BA deadlock between pci_rescan_remove_lock and
+  device_lock on reset
+- [High] pci: AB-BA deadlock between pci_rescan_remove_lock and pciehp
+  ctrl->reset_lock
+- [High] pci: holding pci_rescan_remove_lock across 60s reset polling
+  stalls all PCI
+- [Low] pci: missing locking documentation on exported
+  pci_bus_error_reset_locked()
+--
 
-Restore each device with IOMMU done followed by config restoration, then
-invoke driver reset_done only after the entire scope is recovered. Keep
-non-ATS and non-IOMMU SR-IOV paths working, handle placeholder slots as
-the full bus, and reject unsafe DMA-alias topologies.
+commit 696effb237c9ae393652aa177ca92506faa40bd5
+Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-Share the same applicability checks between probing and execution while
-preserving the native -ENOTTY priority and ordinary function reset
-semantics.
+PCI: Serialize public bridge resets with rescan/remove
 
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/pci/pci.c | 492 ++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 433 insertions(+), 59 deletions(-)
+This patch requires callers of pci_reset_bridge() to hold
+pci_rescan_remove_lock and acquires it in pci_bus_error_reset() and
+pci_try_reset_bridge().
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index a1119444239d..a32623b2f78a 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -1883,6 +1883,7 @@ static void pci_restore_config_space(struct pci_dev *pdev)
-  */
- void pci_restore_state(struct pci_dev *dev)
- {
-+
- 	pci_restore_pcie_state(dev);
- 	pci_restore_pasid_state(dev);
- 	pci_restore_pri_state(dev);
-@@ -4811,6 +4812,7 @@ static int __pci_bridge_wait_for_secondary_bus(struct pci_dev *dev,
- 	struct pci_dev *child __free(pci_dev_put) = NULL;
- 	int delay;
- 
-+
- 	if (pci_dev_is_disconnected(dev))
- 		return 0;
- 
-@@ -4967,6 +4969,7 @@ void __weak pcibios_reset_secondary_bus(struct pci_dev *dev)
-  */
- int pci_bridge_secondary_bus_reset(struct pci_dev *dev)
- {
-+
- 	if (!dev->block_cfg_access)
- 		pci_warn_once(dev, "unlocked secondary bus reset via: %pS\n",
- 			      __builtin_return_address(0));
-@@ -5208,7 +5211,7 @@ void pci_dev_unlock(struct pci_dev *dev)
- }
- EXPORT_SYMBOL_GPL(pci_dev_unlock);
- 
--static void pci_dev_save_and_disable(struct pci_dev *dev)
-+static void pci_dev_reset_prepare(struct pci_dev *dev)
- {
- 	const struct pci_error_handlers *err_handler =
- 			dev->driver ? dev->driver->err_handler : NULL;
-@@ -5223,6 +5226,12 @@ static void pci_dev_save_and_disable(struct pci_dev *dev)
- 		err_handler->reset_prepare(dev);
- 	else if (dev->driver)
- 		pci_warn(dev, "resetting");
-+}
-+
-+static void pci_dev_save_and_disable_config(struct pci_dev *dev)
-+{
-+
-+	device_lock_assert(&dev->dev);
- 
- 	/*
- 	 * Wake-up device prior to save.  PM registers default to D0 after
-@@ -5245,12 +5254,24 @@ static void pci_dev_save_and_disable(struct pci_dev *dev)
- 	pci_write_config_word(dev, PCI_COMMAND, PCI_COMMAND_INTX_DISABLE);
- }
- 
--static void pci_dev_restore(struct pci_dev *dev)
-+static void pci_dev_save_and_disable(struct pci_dev *dev)
- {
--	const struct pci_error_handlers *err_handler =
--			dev->driver ? dev->driver->err_handler : NULL;
- 
-+	pci_dev_reset_prepare(dev);
-+	pci_dev_save_and_disable_config(dev);
-+}
-+
-+static void pci_dev_restore(struct pci_dev *dev, bool do_iommu)
-+{
-+	if (do_iommu)
-+		pci_dev_reset_iommu_done(dev);
- 	pci_restore_state(dev);
-+}
-+
-+static void pci_dev_reset_done(struct pci_dev *dev)
-+{
-+	const struct pci_error_handlers *err_handler =
-+			dev->driver ? dev->driver->err_handler : NULL;
- 
- 	/*
- 	 * dev->driver->err_handler->reset_done() is protected against
-@@ -5402,7 +5423,8 @@ int pci_reset_function(struct pci_dev *dev)
- 
- 	rc = __pci_reset_function_locked(dev);
- 
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
-+	pci_dev_reset_done(dev);
- 	pci_dev_unlock(dev);
- 
- 	if (bridge)
-@@ -5444,7 +5466,8 @@ int pci_reset_function_locked(struct pci_dev *dev)
- 
- 	rc = __pci_reset_function_locked(dev);
- 
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
-+	pci_dev_reset_done(dev);
- 
- 	return rc;
- }
-@@ -5468,7 +5491,8 @@ int pci_try_reset_function(struct pci_dev *dev)
- 
- 	pci_dev_save_and_disable(dev);
- 	rc = __pci_reset_function_locked(dev);
--	pci_dev_restore(dev);
-+	pci_dev_restore(dev, false);
-+	pci_dev_reset_done(dev);
- 	pci_dev_unlock(dev);
- 
- 	return rc;
-@@ -5497,21 +5521,33 @@ static void pci_bus_lock(struct pci_bus *bus);
- static void pci_bus_unlock(struct pci_bus *bus);
- static int pci_bus_trylock(struct pci_bus *bus);
- 
-+static bool pci_dev_in_reset_slot(const struct pci_dev *dev,
-+				  const struct pci_slot *slot)
-+{
-+	if (!slot || slot->number == PCI_SLOT_PLACEHOLDER)
-+		return true;
-+	return dev->slot && dev->slot == slot;
-+}
-+
- /* Lock devices from the top of the tree down */
- static void __pci_bus_lock(struct pci_bus *bus, struct pci_slot *slot)
- {
- 	struct pci_dev *dev, *bridge = bus->self;
- 
--	if (bridge)
-+	if (bridge) {
- 		pci_dev_lock(bridge);
-+		pci_dev_get(bridge);
-+	}
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		if (slot && (!dev->slot || dev->slot != slot))
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->subordinate)
- 			pci_bus_lock(dev->subordinate);
--		else
-+		else {
- 			pci_dev_lock(dev);
-+			pci_dev_get(dev);
-+		}
- 	}
- }
- 
-@@ -5521,16 +5557,20 @@ static void __pci_bus_unlock(struct pci_bus *bus, struct pci_slot *slot)
- 	struct pci_dev *dev, *bridge = bus->self;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		if (slot && (!dev->slot || dev->slot != slot))
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->subordinate)
- 			pci_bus_unlock(dev->subordinate);
--		else
-+		else {
- 			pci_dev_unlock(dev);
-+			pci_dev_put(dev);
-+		}
- 	}
- 
--	if (bridge)
-+	if (bridge) {
- 		pci_dev_unlock(bridge);
-+		pci_dev_put(bridge);
-+	}
- }
- 
- /* Return 1 on successful lock, 0 on contention */
-@@ -5540,30 +5580,38 @@ static int __pci_bus_trylock(struct pci_bus *bus, struct pci_slot *slot)
- 
- 	if (bridge && !pci_dev_trylock(bridge))
- 		return 0;
-+	if (bridge)
-+		pci_dev_get(bridge);
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		if (slot && (!dev->slot || dev->slot != slot))
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->subordinate) {
- 			if (!pci_bus_trylock(dev->subordinate))
- 				goto unlock;
- 		} else if (!pci_dev_trylock(dev))
- 			goto unlock;
-+		else
-+			pci_dev_get(dev);
- 	}
- 	return 1;
- 
- unlock:
- 	list_for_each_entry_continue_reverse(dev, &bus->devices, bus_list) {
--		if (slot && (!dev->slot || dev->slot != slot))
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->subordinate)
- 			pci_bus_unlock(dev->subordinate);
--		else
-+		else {
- 			pci_dev_unlock(dev);
-+			pci_dev_put(dev);
-+		}
- 	}
- 
--	if (bridge)
-+	if (bridge) {
- 		pci_dev_unlock(bridge);
-+		pci_dev_put(bridge);
-+	}
- 	return 0;
- }
- 
-@@ -5594,7 +5642,7 @@ static bool pci_slot_resettable(struct pci_slot *slot)
- 		return false;
- 
- 	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
--		if (!dev->slot || dev->slot != slot)
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
- 		if (dev->dev_flags & PCI_DEV_FLAGS_NO_BUS_RESET ||
- 		    (dev->subordinate && !pci_bus_resettable(dev->subordinate)))
-@@ -5631,7 +5679,7 @@ static void pci_bus_save_and_disable_locked(struct pci_bus *bus)
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		pci_dev_save_and_disable(dev);
-+		pci_dev_save_and_disable_config(dev);
- 		if (dev->subordinate)
- 			pci_bus_save_and_disable_locked(dev->subordinate);
- 	}
-@@ -5642,19 +5690,23 @@ static void pci_bus_save_and_disable_locked(struct pci_bus *bus)
-  * for the entire tree.  Parent bridges need to be restored before we can
-  * get to subordinate devices.
-  */
--static void pci_bus_restore_locked(struct pci_bus *bus)
-+static void pci_bus_restore_locked(struct pci_bus *bus, struct pci_dev *last,
-+				   bool *do_iommu)
- {
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &bus->devices, bus_list) {
--		pci_dev_restore(dev);
-+		pci_dev_restore(dev, *do_iommu);
-+		if (dev == last)
-+			*do_iommu = false;
- 		if (dev->subordinate) {
--			pci_bridge_wait_for_secondary_bus(dev, "bus reset");
--			pci_bus_restore_locked(dev->subordinate);
-+			pci_bridge_wait_for_secondary_bus_locked(dev, "bus reset");
-+			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
- 		}
- 	}
- }
- 
-+
- /*
-  * Save and disable devices from the top of the tree down while holding
-  * the @dev mutex lock for the entire tree.
-@@ -5664,9 +5716,9 @@ static void pci_slot_save_and_disable_locked(struct pci_slot *slot)
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
--		if (!dev->slot || dev->slot != slot)
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
--		pci_dev_save_and_disable(dev);
-+		pci_dev_save_and_disable_config(dev);
- 		if (dev->subordinate)
- 			pci_bus_save_and_disable_locked(dev->subordinate);
- 	}
-@@ -5677,21 +5729,85 @@ static void pci_slot_save_and_disable_locked(struct pci_slot *slot)
-  * for the entire tree.  Parent bridges need to be restored before we can
-  * get to subordinate devices.
-  */
--static void pci_slot_restore_locked(struct pci_slot *slot)
-+static void pci_slot_restore_locked(struct pci_slot *slot,
-+				    struct pci_dev *last, bool *do_iommu)
- {
- 	struct pci_dev *dev;
- 
- 	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
--		if (!dev->slot || dev->slot != slot)
-+		if (!pci_dev_in_reset_slot(dev, slot))
- 			continue;
--		pci_dev_restore(dev);
-+		pci_dev_restore(dev, *do_iommu);
-+		if (dev == last)
-+			*do_iommu = false;
- 		if (dev->subordinate) {
--			pci_bridge_wait_for_secondary_bus(dev, "slot reset");
--			pci_bus_restore_locked(dev->subordinate);
-+			pci_bridge_wait_for_secondary_bus_locked(dev, "slot reset");
-+			pci_bus_restore_locked(dev->subordinate, last, do_iommu);
- 		}
- 	}
- }
- 
-+
-+static bool pci_bus_reset_iommu_supported(struct pci_bus *bus,
-+					  struct pci_slot *slot)
-+{
-+	struct pci_bus *child;
-+	struct pci_dev *dev;
-+
-+	lockdep_assert_held(&pci_bus_sem);
-+	list_for_each_entry(child, &bus->children, node) {
-+		if (child->self)
-+			continue;
-+		list_for_each_entry(dev, &child->devices, bus_list) {
-+			if (!pci_dev_in_reset_slot(pci_physfn(dev), slot))
-+				continue;
-+			pci_dev_get(dev);
-+			if (pci_dev_reset_iommu_required(dev)) {
-+				pci_dev_put(dev);
-+				return false;
-+			}
-+			pci_dev_put(dev);
-+		}
-+	}
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (!pci_dev_in_reset_slot(dev, slot))
-+			continue;
-+		if (pci_dev_reset_iommu_required(dev) &&
-+		    (dev->is_virtfn || pci_num_vf(dev) ||
-+		     pci_dev_reset_iommu_alias_unsupported(dev)))
-+			return false;
-+		if (dev->subordinate &&
-+		    !pci_bus_reset_iommu_supported(dev->subordinate, NULL))
-+			return false;
-+	}
-+	return true;
-+}
-+
-+static int pci_bus_reset_iommu_prepare(struct pci_bus *bus,
-+				       struct pci_slot *slot,
-+				       struct pci_dev **last)
-+{
-+	struct pci_dev *dev;
-+	int rc;
-+
-+	lockdep_assert_held(&pci_bus_sem);
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (!pci_dev_in_reset_slot(dev, slot))
-+			continue;
-+		rc = pci_dev_reset_iommu_prepare(dev);
-+		if (rc)
-+			return rc;
-+		*last = dev;
-+		if (dev->subordinate) {
-+			rc = pci_bus_reset_iommu_prepare(dev->subordinate,
-+							 NULL, last);
-+			if (rc)
-+				return rc;
-+		}
-+	}
-+	return 0;
-+}
-+
- static int pci_slot_reset(struct pci_slot *slot, bool probe)
- {
- 	struct hotplug_slot *hotplug;
-@@ -5738,6 +5854,12 @@ int pci_probe_reset_slot(struct pci_slot *slot)
- 		kobject_get(&slot->kobj);
- 	mutex_unlock(&pci_slot_mutex);
- 	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
-+	if (!rc) {
-+		down_read(&pci_bus_sem);
-+		if (!pci_bus_reset_iommu_supported(slot->bus, slot))
-+			rc = -EOPNOTSUPP;
-+		up_read(&pci_bus_sem);
-+	}
- 	if (slot) {
- 		mutex_lock(&pci_slot_mutex);
- 		kobject_put(&slot->kobj);
-@@ -5747,7 +5869,6 @@ int pci_probe_reset_slot(struct pci_slot *slot)
- }
- EXPORT_SYMBOL_GPL(pci_probe_reset_slot);
- 
--
- int pci_probe_reset_dev(struct pci_dev *pdev)
- {
- 	struct pci_slot *slot;
-@@ -5768,7 +5889,6 @@ int pci_probe_reset_dev(struct pci_dev *pdev)
- }
- EXPORT_SYMBOL_GPL(pci_probe_reset_dev);
- 
--
- int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slotp)
- {
- 	struct pci_slot *slot;
-@@ -5792,7 +5912,212 @@ int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slotp)
- 	*slotp = slot;
- 	return 0;
- }
--EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);/**
-+EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);
-+
-+struct pci_reset_scope {
-+	struct pci_dev **devices;
-+	struct pci_bus **buses;
-+	struct pci_bus *root;
-+	unsigned int nr_devices;
-+	unsigned int nr_buses;
-+};
-+
-+static unsigned int pci_reset_scope_count(struct pci_bus *bus,
-+					  struct pci_slot *slot)
-+{
-+	struct pci_dev *dev;
-+	unsigned int count = 1;
-+
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (pci_dev_in_reset_slot(dev, slot))
-+			count++;
-+		if (pci_dev_in_reset_slot(dev, slot) && dev->subordinate)
-+			count += pci_reset_scope_count(dev->subordinate, NULL);
-+	}
-+	return count;
-+}
-+
-+static void pci_reset_scope_fill(struct pci_reset_scope *scope,
-+				 struct pci_bus *bus, struct pci_slot *slot)
-+{
-+	struct pci_dev *dev;
-+
-+	scope->buses[scope->nr_buses++] = pci_bus_get(bus);
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (pci_dev_in_reset_slot(dev, slot))
-+			scope->devices[scope->nr_devices++] = dev;
-+		if (pci_dev_in_reset_slot(dev, slot) && dev->subordinate)
-+			pci_reset_scope_fill(scope, dev->subordinate, NULL);
-+	}
-+}
-+
-+static int pci_reset_scope_capture(struct pci_reset_scope *scope,
-+				   struct pci_bus *bus, struct pci_slot *slot)
-+{
-+	unsigned int count = pci_reset_scope_count(bus, slot);
-+
-+	scope->root = bus;
-+	scope->devices = kcalloc(count, sizeof(*scope->devices), GFP_KERNEL);
-+	scope->buses = kcalloc(count, sizeof(*scope->buses), GFP_KERNEL);
-+	if (!scope->devices || !scope->buses)
-+		return -ENOMEM;
-+	pci_reset_scope_fill(scope, bus, slot);
-+	return 0;
-+}
-+
-+static bool pci_reset_scope_matches(const struct pci_reset_scope *scope,
-+				    const struct pci_bus *bus,
-+				    const struct pci_slot *slot,
-+				    unsigned int *bus_idx, unsigned int *dev_idx)
-+{
-+	const struct pci_dev *dev;
-+
-+	if (*bus_idx >= scope->nr_buses ||
-+	    scope->buses[(*bus_idx)++] != bus)
-+		return false;
-+	list_for_each_entry(dev, &bus->devices, bus_list) {
-+		if (pci_dev_in_reset_slot(dev, slot)) {
-+			if (*dev_idx >= scope->nr_devices ||
-+			    scope->devices[(*dev_idx)++] != dev)
-+				return false;
-+		}
-+		if (pci_dev_in_reset_slot(dev, slot) && dev->subordinate &&
-+		    !pci_reset_scope_matches(scope, dev->subordinate, NULL,
-+					     bus_idx, dev_idx))
-+			return false;
-+	}
-+	return true;
-+}
-+
-+static bool pci_reset_scope_matches_top(const struct pci_reset_scope *scope,
-+					const struct pci_bus *bus,
-+					const struct pci_slot *slot)
-+{
-+	unsigned int bus_idx = 0, dev_idx = 0;
-+
-+	return pci_reset_scope_matches(scope, bus, slot, &bus_idx, &dev_idx) &&
-+	       bus_idx == scope->nr_buses && dev_idx == scope->nr_devices;
-+}
-+
-+static void pci_reset_scope_driver_prepare(const struct pci_reset_scope *scope)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < scope->nr_devices; i++)
-+		pci_dev_reset_prepare(scope->devices[i]);
-+}
-+
-+static void pci_reset_scope_done(const struct pci_reset_scope *scope)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < scope->nr_devices; i++)
-+		pci_dev_reset_done(scope->devices[i]);
-+}
-+
-+static void pci_reset_scope_unlock(const struct pci_reset_scope *scope)
-+{
-+	unsigned int i = scope->nr_devices;
-+
-+	while (i--) {
-+		pci_dev_unlock(scope->devices[i]);
-+		pci_dev_put(scope->devices[i]);
-+	}
-+	if (scope->root->self) {
-+		pci_dev_unlock(scope->root->self);
-+		pci_dev_put(scope->root->self);
-+	}
-+}
-+
-+static void pci_reset_scope_free(struct pci_reset_scope *scope)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < scope->nr_buses; i++)
-+		pci_bus_put(scope->buses[i]);
-+	kfree(scope->devices);
-+	kfree(scope->buses);
-+	memset(scope, 0, sizeof(*scope));
-+}
-+
-+static int pci_try_reset_slot_locked(struct pci_slot *slot)
-+{
-+	struct pci_reset_scope scope = {};
-+	struct hotplug_slot *hotplug;
-+	struct pci_dev *last = NULL;
-+	bool do_iommu;
-+	int rc;
-+
-+	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
-+	if (rc)
-+		return rc;
-+
-+	down_read(&pci_bus_sem);
-+	if (!pci_slot_trylock(slot)) {
-+		up_read(&pci_bus_sem);
-+		return -EAGAIN;
-+	}
-+	if (!pci_bus_reset_iommu_supported(slot->bus, slot)) {
-+		pci_slot_unlock(slot);
-+		up_read(&pci_bus_sem);
-+		return -EOPNOTSUPP;
-+	}
-+	rc = pci_reset_scope_capture(&scope, slot->bus, slot);
-+	if (rc) {
-+		pci_slot_unlock(slot);
-+		up_read(&pci_bus_sem);
-+		pci_reset_scope_free(&scope);
-+		return rc;
-+	}
-+	up_read(&pci_bus_sem);
-+
-+	pci_reset_scope_driver_prepare(&scope);
-+
-+	hotplug = pci_hotplug_reset_acquire(slot);
-+	if (!hotplug) {
-+		rc = -ENOTTY;
-+		goto out_recheck;
-+	}
-+	rc = -EAGAIN;
-+	if (!down_read_trylock(&pci_bus_sem))
-+		goto out_release;
-+	if (!pci_bus_reset_iommu_supported(slot->bus, slot)) {
-+		up_read(&pci_bus_sem);
-+		rc = -EOPNOTSUPP;
-+		goto out_release;
-+	}
-+	if (!pci_reset_scope_matches_top(&scope, slot->bus, slot)) {
-+		up_read(&pci_bus_sem);
-+		rc = -EAGAIN;
-+		goto out_release;
-+	}
-+
-+	pci_slot_save_and_disable_locked(slot);
-+	rc = pci_bus_reset_iommu_prepare(slot->bus, slot, &last);
-+	do_iommu = last;
-+	if (!rc) {
-+		might_sleep();
-+		rc = pci_reset_hotplug_slot_locked(hotplug, PCI_RESET_DO_RESET,
-+						   true);
-+	}
-+	pci_slot_restore_locked(slot, last, &do_iommu);
-+	up_read(&pci_bus_sem);
-+	pci_hotplug_reset_release(hotplug);
-+	pci_reset_scope_done(&scope);
-+	pci_reset_scope_unlock(&scope);
-+	pci_reset_scope_free(&scope);
-+	return rc;
-+
-+out_release:
-+	pci_hotplug_reset_release(hotplug);
-+out_recheck:
-+	pci_reset_scope_done(&scope);
-+	pci_reset_scope_unlock(&scope);
-+	pci_reset_scope_free(&scope);
-+	return rc;
-+}
-+
-+/**
-  * pci_try_reset_slot - Try to reset a PCI slot
-  * @slot: PCI slot to reset
-  *
-@@ -5809,22 +6134,7 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);/**
-  */
- static int pci_try_reset_slot(struct pci_slot *slot)
- {
--	int rc;
--
--	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
--	if (rc)
--		return rc;
--
--	if (pci_slot_trylock(slot)) {
--		pci_slot_save_and_disable_locked(slot);
--		might_sleep();
--		rc = pci_reset_hotplug_slot(slot, PCI_RESET_DO_RESET, false);
--		pci_slot_restore_locked(slot);
--		pci_slot_unlock(slot);
--	} else
--		rc = -EAGAIN;
--
--	return rc;
-+	return pci_try_reset_slot_locked(slot);
- }
- 
- static int pci_slot_reset_ref(struct pci_slot *slot, bool probe, bool try_reset)
-@@ -5851,11 +6161,18 @@ static int pci_bus_reset(struct pci_bus *bus, bool probe)
- {
- 	int ret;
- 
--	if (!bus->self || !pci_bus_resettable(bus))
-+	if (probe)
-+		down_read(&pci_bus_sem);
-+	if (!bus->self || !pci_bus_resettable(bus)) {
-+		if (probe)
-+			up_read(&pci_bus_sem);
- 		return -ENOTTY;
-+	}
- 
--	if (probe)
-+	if (probe) {
-+		up_read(&pci_bus_sem);
- 		return 0;
-+	}
- 
- 	pci_bus_lock(bus);
- 
-@@ -5876,21 +6193,68 @@ static int pci_bus_reset(struct pci_bus *bus, bool probe)
-  */
- static int pci_try_reset_bus(struct pci_bus *bus)
- {
-+	struct pci_reset_scope scope = {};
-+	struct pci_dev *last = NULL;
-+	bool do_iommu;
- 	int rc;
- 
- 	rc = pci_bus_reset(bus, PCI_RESET_PROBE);
- 	if (rc)
- 		return rc;
- 
--	if (pci_bus_trylock(bus)) {
--		pci_bus_save_and_disable_locked(bus);
--		might_sleep();
--		rc = pci_bridge_secondary_bus_reset(bus->self);
--		pci_bus_restore_locked(bus);
-+	down_read(&pci_bus_sem);
-+	if (!pci_bus_trylock(bus)) {
-+		up_read(&pci_bus_sem);
-+		return -EAGAIN;
-+	}
-+	if (!pci_bus_reset_iommu_supported(bus, NULL)) {
- 		pci_bus_unlock(bus);
--	} else
-+		up_read(&pci_bus_sem);
-+		return -EOPNOTSUPP;
-+	}
-+	rc = pci_reset_scope_capture(&scope, bus, NULL);
-+	if (rc) {
-+		pci_bus_unlock(bus);
-+		up_read(&pci_bus_sem);
-+		pci_reset_scope_free(&scope);
-+		return rc;
-+	}
-+	up_read(&pci_bus_sem);
-+
-+	pci_reset_scope_driver_prepare(&scope);
-+
-+	rc = -EAGAIN;
-+	if (!down_read_trylock(&pci_bus_sem))
-+		goto out_recheck;
-+	if (!pci_bus_reset_iommu_supported(bus, NULL)) {
-+		up_read(&pci_bus_sem);
-+		rc = -EOPNOTSUPP;
-+		goto out_recheck;
-+	}
-+	if (!pci_reset_scope_matches_top(&scope, bus, NULL)) {
-+		up_read(&pci_bus_sem);
- 		rc = -EAGAIN;
-+		goto out_recheck;
-+	}
-+
-+	pci_bus_save_and_disable_locked(bus);
-+	rc = pci_bus_reset_iommu_prepare(bus, NULL, &last);
-+	do_iommu = last;
-+	if (!rc) {
-+		might_sleep();
-+		rc = pci_bridge_secondary_bus_reset_locked(bus->self);
-+	}
-+	pci_bus_restore_locked(bus, last, &do_iommu);
-+	up_read(&pci_bus_sem);
-+	pci_reset_scope_done(&scope);
-+	pci_reset_scope_unlock(&scope);
-+	pci_reset_scope_free(&scope);
-+	return rc;
- 
-+out_recheck:
-+	pci_reset_scope_done(&scope);
-+	pci_reset_scope_unlock(&scope);
-+	pci_reset_scope_free(&scope);
- 	return rc;
- }
- 
-@@ -5995,12 +6359,12 @@ int pci_bus_error_reset(struct pci_dev *bridge)
- }
- EXPORT_SYMBOL_GPL(pci_bus_error_reset);
- 
--
- int pci_bus_error_reset_locked(struct pci_dev *bridge)
- {
- 	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
- }
- EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
-+
- int pci_try_reset_bridge(struct pci_dev *bridge)
- {
- 	int rc;
-@@ -6019,7 +6383,17 @@ int pci_try_reset_bridge(struct pci_dev *bridge)
-  */
- int pci_probe_reset_bus(struct pci_bus *bus)
- {
--	return pci_bus_reset(bus, PCI_RESET_PROBE);
-+	int rc;
-+
-+	rc = pci_bus_reset(bus, PCI_RESET_PROBE);
-+	if (rc)
-+		return rc;
-+
-+	down_read(&pci_bus_sem);
-+	if (!pci_bus_reset_iommu_supported(bus, NULL))
-+		rc = -EOPNOTSUPP;
-+	up_read(&pci_bus_sem);
-+	return rc;
- }
- EXPORT_SYMBOL_GPL(pci_probe_reset_bus);
- 
--- 
-2.47.3
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index ce385c9b0478c..a1119444239d7 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -5905,6 +5905,8 @@ static int pci_try_reset_bus(struct pci_bus *bus)
+>   * This function will first try to reset the slots on this bus if the me=
+thod is
+>   * available. If slot reset is not available, this will fall back to a
+>   * secondary bus reset.
+> + *
+> + * Context: The caller must hold pci_rescan_remove_lock.
+>   */
+>  static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
+>  {
+> @@ -5914,6 +5916,7 @@ static int pci_reset_bridge(struct pci_dev *bridge,=
+ bool restore)
+>  	unsigned int nr_slots =3D 0, i;
+>  	int ret =3D 0;
+> =20
+> +	lockdep_assert_held(&pci_rescan_remove_lock);
+>  	bus =3D pci_bus_get(bridge->subordinate);
+>  	if (!bus)
+>  		return -ENOTTY;
 
+[Severity: High]
+Can requiring pci_rescan_remove_lock across pci_reset_bridge() cause an ABBA
+deadlock with pciehp's ctrl->reset_lock?
+
+CPU0                              CPU1
+----                              ----
+down_read(&ctrl->reset_lock)
+                                  lock(&pci_rescan_remove_lock)
+lock(&pci_rescan_remove_lock)
+                                  down_write(&ctrl->reset_lock)
+
+ *** DEADLOCK ***
+
+CPU0: pciehp_ist() -> pciehp_handle_presence_or_link_change() ->
+      pciehp_enable_slot() -> board_added() -> pciehp_configure_device()
+CPU1: aer_root_reset() -> pci_bus_error_reset() -> pci_reset_bridge() ->
+      pci_slot_reset_ref() -> ... -> pciehp_reset_slot()
+
+When a fatal AER error or bridge reset coincides with a pciehp hotplug even=
+t,
+this permanently wedges both the hotplug interrupt thread and the global
+pci_rescan_remove_lock, blocking all subsequent PCI hotplug, rescan, remova=
+l,
+and error recovery system-wide.
+
+> @@ -5983,7 +5986,12 @@ static int pci_reset_bridge(struct pci_dev *bridge=
+, bool restore)
+>   */
+>  int pci_bus_error_reset(struct pci_dev *bridge)
+>  {
+> -	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
+> +	int rc;
+> +
+> +	pci_lock_rescan_remove();
+> +	rc =3D pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
+> +	pci_unlock_rescan_remove();
+> +	return rc;
+>  }
+>  EXPORT_SYMBOL_GPL(pci_bus_error_reset);
+
+[Severity: High]
+Can acquiring pci_rescan_remove_lock in pci_bus_error_reset() deadlock
+aer_isr() against Root Port removal?
+
+CPU0                              CPU1
+----                              ----
+pci_stop_and_remove_bus_device_locked()
+  pci_lock_rescan_remove()
+                                  aer_isr()
+                                    ... -> aer_root_reset()
+                                      pci_bus_error_reset()
+                                        pci_lock_rescan_remove()
+                                          <-- waits for CPU0
+  pcie_portdrv_remove()
+    pcie_port_device_remove()
+      device_unregister() (AER)
+        devm_irq_release()
+          free_irq()
+            kthread_stop_put()    <-- waits for aer_isr() on CPU1
+
+aer_probe() registers aer_isr() with devm_request_threaded_irq(), so
+unbinding the AER port service device during Root Port or ancestor bridge
+removal waits synchronously for aer_isr() to exit while holding
+pci_rescan_remove_lock.  An uncorrectable AER error racing with removal
+wedges both threads and holds pci_rescan_remove_lock forever.
+
+[Severity: High]
+Can pci_bus_error_reset() also ABBA deadlock with sriov_numvfs_store() on
+device_lock?
+
+CPU0                              CPU1
+----                              ----
+lock(&pdev->dev.mutex)
+                                  lock(&pci_rescan_remove_lock)
+lock(&pci_rescan_remove_lock)
+                                  lock(&pdev->dev.mutex)
+
+ *** DEADLOCK ***
+
+CPU0: sriov_numvfs_store() -> device_lock(&pdev->dev) ->
+      pci_lock_rescan_remove()
+CPU1: aer_root_reset() -> pci_bus_error_reset() -> pci_reset_bridge() ->
+      ... -> __pci_bus_lock() -> pci_dev_lock()
+
+With PCI_RESET_NO_RESTORE, pci_reset_bridge() uses blocking pci_slot_lock()
+or pci_bus_lock(), which takes device_lock(&dev->dev) on subordinate devices
+while holding pci_rescan_remove_lock.  Concurrent SR-IOV VF configuration on
+a subordinate PF wedges both tasks and pci_rescan_remove_lock, and lockdep
+will not report it because dev->mutex uses lockdep_set_novalidate_class().
+
+[Severity: High]
+Does the pci_rescan_remove_lock / ctrl->reset_lock inversion in
+pci_bus_error_reset() expose a guest-to-host denial of service on
+VFIO-assigned devices?
+
+A guest with a VFIO-assigned PCIe device under a hotplug-capable port can
+trigger AER recovery into pci_bus_error_reset() -> pci_reset_bridge() ->
+pciehp_reset_slot(), taking down_write_nested(&ctrl->reset_lock, ctrl->dept=
+h)
+while holding pci_rescan_remove_lock.  Racing with pciehp_ist() in
+pciehp_configure_device() or pciehp_unconfigure_device() permanently wedges
+PCIe hotplug and host-wide PCI topology operations.
+
+[Severity: High]
+Does holding pci_rescan_remove_lock across the entire reset in
+pci_bus_error_reset() and pci_try_reset_bridge() stall all PCI topology
+operations during hardware reset waits?
+
+Inside pci_reset_bridge(), bridge->subordinate is already captured with
+pci_bus_get() and bus->slots is snapshotted with kobject_get() under
+pci_slot_mutex, yet pci_rescan_remove_lock stays held across
+__pci_bridge_wait_for_secondary_bus() and pci_dev_wait(), which can poll for
+up to PCIE_RESET_READY_POLL_MS (60 seconds) per unresponsive device.
+
+On PowerNV, an unprivileged VFIO user can invoke ioctl(VFIO_EEH_PE_OP) with
+VFIO_EEH_PE_RESET_HOT -> eeh_pe_reset() -> pnv_eeh_reset() ->
+pci_bus_error_reset(), letting a guest repeatedly stall unrelated hotplug,
+SR-IOV, rescan/remove, and error recovery host-wide.  Concurrent sysfs
+reset_subordinate writes across multiple bridges also serialize behind this
+global lock.
+
+> @@ -5995,7 +6003,12 @@ int pci_bus_error_reset_locked(struct pci_dev *bri=
+dge)
+>  EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
+
+[Severity: Low]
+Now that pci_reset_bridge() asserts pci_rescan_remove_lock is held, should
+the exported pci_bus_error_reset_locked() have a kernel-doc comment stating
+that callers must hold pci_rescan_remove_lock?
+
+Sibling _locked() helpers in drivers/pci/ use different locking contracts
+(for example, pci_reset_function_locked() expects device_lock while
+pci_stop_and_remove_bus_device_locked() acquires pci_rescan_remove_lock
+internally), so documenting the precondition on pci_bus_error_reset_locked()
+helps prevent caller misuse.
+
+>  int pci_try_reset_bridge(struct pci_dev *bridge)
+>  {
+> -	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
+> +	int rc;
+> +
+> +	pci_lock_rescan_remove();
+> +	rc =3D pci_reset_bridge(bridge, PCI_RESET_RESTORE);
+> +	pci_unlock_rescan_remove();
+> +	return rc;
+>  }
+
+[Severity: High]
+Can acquiring pci_rescan_remove_lock in pci_try_reset_bridge() ABBA deadlock
+sysfs reset_subordinate writes with device removal?
+
+CPU0                              CPU1
+----                              ----
+kn->active (reset_subordinate)
+                                  lock(&pci_rescan_remove_lock)
+lock(&pci_rescan_remove_lock)
+                                  kernfs_drain(reset_subordinate)
+
+ *** DEADLOCK ***
+
+CPU0: reset_subordinate_store() -> pci_try_reset_bridge() ->
+      pci_lock_rescan_remove()
+CPU1: pci_stop_and_remove_bus_device_locked() -> pci_destroy_dev() ->
+      device_del() -> device_remove_groups() -> kernfs_remove()
+
+reset_subordinate_store() invokes pci_try_reset_bridge() while kernfs holds
+kn->active for dev_attr_reset_subordinate (without
+sysfs_break_active_protection()), whereas removing the bridge or an ancestor
+holds pci_rescan_remove_lock across device_del() and blocks in
+kernfs_drain().  Blocking unconditionally on pci_rescan_remove_lock also
+undermines the non-blocking try-reset semantics of pci_try_reset_bridge().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223074336.1022=
+834-1-jiangtianfeng@linux.alibaba.com?part=3D6
