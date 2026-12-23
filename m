@@ -1,54 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798024309;
-	b=t+ZlAlw1xKvQBLUQ70xrUNjJ4fEXsvSVFjnIMOvQaJQ2TxX+4boOlrH6Wd7P14ofC1SQ
-	 tG40zTtpNhxFwFicQmm6Ee/M98bQMg7YsngRkXQkLLlGe/g+2GaQvqR+ShqvRCag4mcz9
-	 5MIsZde4wVKjCc0dAq1KdlzsWFZ41+I66u7Rce54DYOpynlKWDmsDmYuHEfo4aRmFvPjJ
-	 13ujXq5DhLLUrtaxMJGhl8mtEQ4rDKogSwvOHqweFlO6+PpeolhQXc3R5avNbAtwN97X8
-	 rg9oRiEWL/QsI7UXzJPfN7TfhXaDLJl4JMeH2oa45BgbDbe6yTUIgbvKn1ovyzBGgIQ==
+	t=1798027866;
+	b=G46bpW+lrbnQdKtMg3ylNFUwryiwOPrYhOiDuwKmCDE4esl+hOcHsCd3w51ftsc/nmL0
+	 r4Wwu2xl6BOhsbW7j9I3ejB3z03nxoTqG2Xp09T9LAPyIHrW4km7t/dL+mii776EKy1NO
+	 mUplBAP9gdT5BaMqCQmcTtILVaA0Ey+HoXm1rBORFQ9xdS4XQc2nZzWY2zHwwsPNgPSVu
+	 niGYPaIwg/MX9+/6pnX7EouFcVtl5Q/NoMYBAj1x+atE/oIIZzTZyWygTj9jhJWLShG1K
+	 g4D893XTOq0P836F7agcgzcU7s4eTwdPVammV0u3Lbcjqb6sHFNjii3QrSH32UsMI4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024309;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dXI9HLnZ2L80iSX5Wf1l58jwSFnHSQzQJMLkkRBjjl0=;
-	b=xZ+DPoRQgD6WWbzQiNfpugeoakmSzDXuDdwF+dJaVKI0f8tINNZvsSzQ85DgPtbt8mxn
-	 9hn0p/QZWpqrrArrDYTJFVA0IN00TAZ7BHX+OEze9+7P//tJwBG6CWjaeDNjoc+tt5BT/
-	 AL0v0YQsHUKX8B5LbdWZZYfVcql6VJ83aP8IgTnwQcah4A8FWm+g+R8I2/nlgXG/oR9j0
-	 elWRdYkbbw17jSZu3a1GgAD5wO5GUkpNx9jps6wj84JPygbV3v7dPzyxxPTSN1Wf2Ya8t
-	 MYCTnMrOWj3sk3uMS8nI5gN0uKqsfEwEIIualV2mu3z/CFb9ADsHI7D2lf4kGZ/LkVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027866;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cK4BELJjYDp8r/2HWGt91jhbosnsLbzAOySGIZ3Dq2E=;
+	b=qNoZExJqMzINeqtUoCeAU1Oe4eHw6sDfuOFveqPEBSruC0kEnBq5zWTR1nRCr8PY16QH
+	 liFBRHi+K41uTE282r4q0GAHUnfw0tlaFZRx1EBjsBOAG4ntwuoJogsyyHMqfn2ubrW3A
+	 0Jqdz8o0ypGVZMeFXE2/VRrhj02zoA/b5TSKfIhnTXYPikmzcZt0LgX44gnWiAq2pJhfj
+	 yZgL3cz74L1kBUfXynAB24Ag0+sP+NU3mdhCFOZ5+7UAkQXYYDCIUAtqeifSmAFk4GB07
+	 8cDF2ntlBM3SjT16Jw9v5fpQw0o9/U/AyfMzUvZiFvl6cHk2VONTdjbjTwZhbhrL+KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R2nxtp/h";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fg/Oq0J0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D19606A31A;
-	Wed, 23 Dec 2026 11:11:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECDD606A31A;
+	Wed, 23 Dec 2026 12:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2nxtp/h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BFE21F000D9;
-	Wed, 23 Dec 2026 11:11:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg/Oq0J0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571631F000DA;
+	Wed, 23 Dec 2026 12:11:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798024309;
-	bh=dXI9HLnZ2L80iSX5Wf1l58jwSFnHSQzQJMLkkRBjjl0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R2nxtp/hlY1E25QLSEWISR34nDLLT9FuhsXRalSlW6hbERg6TqF2SLruGuYauMx47
-	 b6kwvha7EM8hRro79BcE9aQ0TJWqOl/cor9MsWzd22gzfXgE7VnJgsZCLV88shv0V7
-	 K6Rvaeftqnx1UueZ3NeChl0CjMXyzkHxjkFOJP7BHFnC/oLxyDzpn/JT2pO8DACASB
-	 RXGEWt2cPm38vaDtqhW7ZoRjXjEx1fNG+G1p5m0nk+5r09H5FVtU/6iAm86SkRBK8B
-	 J9k70+P8dcRII8m4+8vzjcnPNOmfzWVkhZk3K2L2F6CT4hlQDdZm08f/mB/tFJc4Le
-	 ReAmOqAvXksow==
-Date: Wed, 23 Dec 2026 13:11:45 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Xue He <xue01.he@samsung.com>
-Cc: bhelgaas@google.com, logang@deltatee.com, brauner@kernel.org,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
-Message-ID: <20261223111145.GD119829@unreal>
-References: <CGME20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d@epcas5p2.samsung.com>
- <20261221112449.1079529-1-xue01.he@samsung.com>
+	s=k20260515; t=1798027865;
+	bh=cK4BELJjYDp8r/2HWGt91jhbosnsLbzAOySGIZ3Dq2E=;
+	h=From:To:Cc:Subject:Date;
+	b=Fg/Oq0J0zm978G0g3sCvhM7xbP6aYeCVtL+Qg0QRZuBygdWB7ip46dcTfVcsMqqEj
+	 CDpms+6xVOQ2nOHhavkVYKKXLZ/6brYs6LmZr9BDMVuJl7zA4PC84ty+ru58uFEtgu
+	 t+Wu+mHfOKhT6fznPQaPFqLIMaHgpxV5SuwmTEYxTARG9x4aUKuQVJ7sLi2tZgSLPH
+	 OiewXoTKWy3JJx8ryoO/V0nKNbY/Or3J4Yoe9cjgEA5Ir+oE0/VkH+HEaYmsNvfyz4
+	 qcKmEVYmVKtoRvAVnuv3n+wrn6KH3wR/L05asbBbXGn1Jvl4PoZ04KhQmZNRggvjiJ
+	 4280SkCOKJVSA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Ajit Khaparde <ajit.khaparde@broadcom.com>,
+	Allen Hubbe <allenbh@gmail.com>,
+	Andy Gospodarek <andrew.gospodarek@broadcom.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	imx@lists.linux.dev,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Jon Mason <jdmason@kudzu.us>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Koichiro Den <den@valinux.co.jp>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-pci@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Minghuan Lian <minghuan.Lian@nxp.com>,
+	Mingkai Hu <mingkai.hu@nxp.com>,
+	ntb@lists.linux.dev,
+	Rob Herring <robh@kernel.org>,
+	Roy Zang <roy.zang@nxp.com>,
+	Somnath Kotur <somnath.kotur@broadcom.com>,
+	Van Tassell <Eric.VanTassell@amd.com>,
+	Wei Huang <wei.huang2@amd.com>,
+	Ye Bin <yebin10@huawei.com>
+Subject: [PATCH v3 0/4] PCI: Fix endpoint lifecycle, scratchpad bounds, TPH, and layerscape bugs
+Date: Wed, 23 Dec 2026 12:10:15 +0000
+Message-ID: <20261223121058.1406652-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,62 +85,82 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221112449.1079529-1-xue01.he@samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 07:24:49PM +0800, Xue He wrote:
-> When an application performs an O_DIRECT read of a sparse file hole
-> into a buffer backed by PCI peer-to-peer memory, iomap_dio_hole_iter()
-> calls iov_iter_zero(), so the host CPU writes zeros across the PCIe
-> bus into the peer device's memory.  For hole-heavy workloads this
-> consumes both PCIe bandwidth and CPU time in the read path.
-> 
-> Add an optional per-device ->fill_memory() callback that lets the
-> device which owns the p2pdma memory zero it locally.
-> 
-> Signed-off-by: Xue He <xue01.he@samsung.com>
-> ---
->  drivers/pci/p2pdma.c       | 122 +++++++++++++++++++++++++++++++++++++
->  fs/iomap/direct-io.c       |  38 +++++++++++-
->  include/linux/pci-p2pdma.h |  24 ++++++++
->  3 files changed, 183 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-> index 45260423dfb0..8b603a816275 100644
-> --- a/drivers/pci/p2pdma.c
-> +++ b/drivers/pci/p2pdma.c
-> @@ -26,6 +26,8 @@ struct pci_p2pdma {
->  	bool p2pmem_published;
->  	struct xarray map_types;
->  	struct p2pdma_provider mem[PCI_STD_NUM_BARS];
-> +	/* device-side memory fill operation callback */
-> +	const struct p2pdma_ops *ops;
->  };
->  
->  struct pci_p2pdma_pagemap {
-> @@ -38,6 +40,126 @@ static struct pci_p2pdma_pagemap *to_p2p_pgmap(struct dev_pagemap *pgmap)
->  	return container_of(pgmap, struct pci_p2pdma_pagemap, pgmap);
->  }
->  
-> +int pci_p2pdma_set_ops(struct pci_dev *pdev, const struct p2pdma_ops *ops)
-> +{
-> +	struct pci_p2pdma *p2pdma;
-> +
-> +	p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
-> +	if (!p2pdma)
-> +		return -ENODEV;
-> +	p2pdma->ops = ops;
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(pci_p2pdma_set_ops);
+These issues were reported by Sashiko.
 
-Please post this patch as part of the series that adds the new
-EXPORT_SYMBOL_GPL() call.
+This series resolves the four remaining issues across PCI endpoint NTB
+drivers, PCI/TPH, and PCI/layerscape after the other seven patches from
+v2 were applied.
 
-The idea is understandable, you are providing a device-specific
-version of memset(). However, you do not explain what the device is
-expected to do if it can only zero memory but is given a value it cannot
-support.
+v2 => v3:
+ - Rebase onto latest linux-next
+ - Drop the seven patches already applied from v2 (pci-epf-vntb
+   pci_epf_alloc_space(), pci-epf-ntb memory window overflow, PCI: hv,
+   PCI: armada8k, PCI: apple, PCI: mobiveil, and PCI: brcmstb)
+ - pci-epf-vntb (patch 1): also cache immutable reg_spad_count in
+   struct epf_ntb alongside spad_offset to avoid racing with concurrent
+   configfs writes to ntb->spad_count
+ - PCI: layerscape (patch 4): collect Reviewed-by tag from Frank Li
 
-Thanks
+v1 => v2:
+ - Rebase onto latest linux-next
+ - Drop pcie-dw-rockchip patch (already fixed upstream in commit
+   cc744aa829fa ("PCI: rockchip-dw: Fix potential stale INTx handler on
+   probe failure"))
+ - pci-epf-ntb (patch 3): remove redundant cancel_delayed_work_sync() in
+   epf_ntb_epc_cleanup_interface() and update stale kernel-doc on
+   epf_ntb_epc_init_interface()
+ - PCI: hv (patch 5): fold Reviewed-by and Tested-by from Michael Kelley
+ - pcie-apple (patch 9): store msi_domain in struct apple_pcie and call
+   irq_domain_remove() explicitly only on pci_host_common_init() failure
+   rather than via devm, keeping older Stable trees safe from unload UAF
+
+Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
+Cc: Ajit Khaparde <ajit.khaparde@broadcom.com>
+Cc: Allen Hubbe <allenbh@gmail.com>
+Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Dave Jiang <dave.jiang@intel.com>
+Cc: Frank Li <Frank.Li@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Ioana Ciornei <ioana.ciornei@nxp.com>
+Cc: Jon Mason <jdmason@kudzu.us>
+Cc: Kishon Vijay Abraham I <kishon@kernel.org>
+Cc: Koichiro Den <den@valinux.co.jp>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-pci@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Minghuan Lian <minghuan.Lian@nxp.com>
+Cc: Mingkai Hu <mingkai.hu@nxp.com>
+Cc: ntb@lists.linux.dev
+Cc: Rob Herring <robh@kernel.org>
+Cc: Roy Zang <roy.zang@nxp.com>
+Cc: Somnath Kotur <somnath.kotur@broadcom.com>
+Cc: Van Tassell <Eric.VanTassell@amd.com>
+Cc: Wei Huang <wei.huang2@amd.com>
+Cc: Ye Bin <yebin10@huawei.com>
+
+Lee Jones (4):
+  PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and
+    bounds-check scratchpad index
+  PCI: endpoint: pci-epf-ntb: Order cmd_handler start and stop across
+    both EPC interfaces
+  PCI/TPH: Use unsigned index in write_tag_to_st_table()
+  PCI: layerscape: Read populated phandle argument instead of
+    uninitialised stack slot
+
+ drivers/pci/controller/dwc/pci-layerscape.c   |  6 +--
+ drivers/pci/endpoint/functions/pci-epf-ntb.c  | 15 ++++---
+ drivers/pci/endpoint/functions/pci-epf-vntb.c | 39 ++++++++++++-------
+ drivers/pci/tph.c                             |  5 ++-
+ 4 files changed, 42 insertions(+), 23 deletions(-)
+
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
