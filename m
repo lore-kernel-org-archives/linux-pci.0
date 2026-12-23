@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798004537;
-	b=ftfZAus0dxZ/jV03fENeNO/gs/udQl4ojHkgRvag0nZBBLZdC08mRqovV+Sq+GM8PkRD
-	 tRJNqS8+rnU9SkSD4kmL55V9AYcM7qMMlvfrApH3Zeb5VXX/fcsNMP9RioFqPz6xv185t
-	 IpNCUgoXf3rOZv0bCSoC8i6GWQ2zjy1/k2mHFO/zIHQY3K5wv1ZHvR4k3cWccm2UutWBf
-	 J3NyhiK8ufDjKczSkJeOQTIkg9PwjqSYD5pz/tRLN4okzdY+RPWlpPT0d1h9FCaXvt9FF
-	 ODkAYUPy4XS7qaoHLAqrGDfkJdKcOHRwk29kezYLDs59GOCsxW5twid317SO2doMAYw==
+	t=1798006293;
+	b=Y5gn17VnWYyBtn1veUcAIilSIxOPn6TSojx+ynzpBT3lvEX0Kf1IqoCyjLtCDhFO6X03
+	 fDuWmLZtKqBxcULgCCSfQqnZKCP8YWX54MIGRdl2RRw5lrjpGjonaFWhwvLJwYrvO39fy
+	 CV5gPZbnwrI00BC8sdbTIqnY4aQAwj2ZByT99gjkj/GU4JWQw8R6ROPAB8kL71Maopx9X
+	 XVg6VOSpVEbKvaxxUgINPofL4DUAZvhhUBZg26X/lmdPXheYVUd17o9egVArg+6uPzYu/
+	 Q6CoQdwWpqmvgDVEvplcIm6R1+XY3iifqtwj+Y084TKdtsRWHJ2p2abjrekB1e+hZpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798004537;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nBUaBbUb8Iz/y98jqflOvkJZ5GjVjw06T8+8t9ExFgI=;
-	b=Fn+N75I3dukbPxUM2gFZiJKm4jvl2hYpcH5S30AwuWuNG4ao6FMFYGmELBA+ReDqLzFi
-	 RoCw+KviaOJGDWUvMqCu++9TmBvS5esMozrXfR8Lrf84yl8YKKTLn0xB16fLegbRJa9bk
-	 ZnDcIIFgyXgSg2z6BH1669TxqWv0yESK9SQrv/pgu4Ij8nmC1U8Pb1MWkzubqFXCiAMCy
-	 LhP7pjowBK7bZa3gvMOdTMv69eemFj8MIGls0Xj3GohrQjydUg0j9763LbgoHYQroNUyY
-	 ADi+TNfeDldelG5+1kIZ0q7e1RufLIzX0Iq3dTB9LSGxPdCPzlGIwN7S5ptcwc3zclA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006293;
+	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nNv+HvsIyLqbj1Sve53u7KFqdMkVWwxTP2o09AcaLOU=;
+	b=bsE5BeRNMtGwJIpK0Qbm/i/noPFBWPYxf50TGJI0Gy2yx1AwToj36yrA1bg/zGaxSADD
+	 lGdULWSj7h5jw2yxHeibRyRkABIA8ZX38BrFHUHo63fm45LgETQJB3lmZsVI6bMHogFT6
+	 j6bDW8bIpRJJGh62HlU+j8BBNJJxBIJTImlBi+dDVRZ8BzcCqfnBZkdYhrqfMJ9gb3yWE
+	 rxBHGIqFoVHX9vzHcZm46pfTssOb+VjNH2IKYcrv7Ztp3fsU4N1HmxbbBdJoMauCCYxre
+	 qHcC4yyxB2jW9JlYGV0Nrnl2lzk8ea71ACtInHKdD1WBMCabP8/aq2xZbdoJZJrdssg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mYpLqZ/q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D08606A31A
-	for <linux-pci@vger.kernel.org>; Wed, 23 Dec 2026 05:42:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYpLqZ/q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56E661F000D9;
-	Wed, 23 Dec 2026 05:42:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798004537;
-	bh=nBUaBbUb8Iz/y98jqflOvkJZ5GjVjw06T8+8t9ExFgI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mYpLqZ/qmMWfU6R8znRVcLpxLXMdaeSNsaoCtBit2bVl6V6WUdlC3cgtbWlLAeqWF
-	 v2MoLSCrTVqTc/KvFDt2LufyLnixuI4n//TrNoCfiWn91NDrV8KiE0EwdWFFXS0I9i
-	 OMRvbjN/Zt2WEFFl/3CxqIgu4BcT++igTtvj/vt1U2PmasiMfgRf9rPVbKfW9dFaZy
-	 9zaL5kN+nSJoUQc2Gaofm5zOwC+d1wULzQ0iUtgzUyg/uwbYOme4cF8bMN1QU3qXKw
-	 /L8pjdeP7JDSPEEEkEM5ilQLzaYNCu81DIWz4dx1SNj42ISBXjuz80UWKKGcruewSs
-	 LwU84aBOkF8pQ==
-Date: Wed, 23 Dec 2026 11:12:08 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Lokanadha M R <lokanadha.r@oss.qualcomm.com>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Brian Norris <briannorris@chromium.org>, linux-pci@vger.kernel.org, venkata.kakani@oss.qualcomm.com, 
-	ganapatrao.kulkarni@oss.qualcomm.com, trilok.soni@oss.qualcomm.com, jonathan.cameron@oss.qualcomm.com
-Subject: Re: [PATCH] PCI/portdrv: Don't clear bus mastering enabled before
- probe
-Message-ID: <aytddutBOkuY3koz@debian>
-References: <20261217-portdrv-keep-bus-master-v1-1-e0976e2cd391@oss.qualcomm.com>
- <20261217181840.1216631-1-rathodpriyank@google.com>
- <aykx_aivwtDUmmo9@debian>
- <20261221181556.503462-1-rathodpriyank@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29755606A31A;
+	Wed, 23 Dec 2026 06:11:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026D41F000D9;
+	Wed, 23 Dec 2026 06:11:28 +0000 (UTC)
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Nirmal Patel <nirmal.patel@linux.intel.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: Jonathan Derrick <jonathan.derrick@linux.dev>,
+	Rob Herring <robh@kernel.org>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Subject: [PATCH] PCI: vmd: Do not remove IRQ domains during shutdown
+Date: Wed, 23 Dec 2026 11:41:00 +0530
+Message-ID: <20261223061100.13255-1-manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -63,47 +51,43 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261221181556.503462-1-rathodpriyank@google.com>
 
-On Mon, Dec 21, 2026 at 06:15:56PM +0000, Priyank Rathod wrote:
-> Hey Mani,
-> 
-> On Mon, 21 Dec 2026 19:36:56 +0530, Manivannan Sadhasivam wrote:
-> > This is what Sashiko already reported. I presume that you are also posting the
-> > LLM generated review. There is no problem with that, but please do not repost
-> > what Sashiko already reported, as it adds no value.
-> 
-> Fair point -- while an LLM helps, human review isn't skipped in this or
-> any patch. I was mainly echoing Sashiko's finding to stress that the
-> bug also needs a fix (alongside deferring pci_set_master() until after
-> pcie_init_service_irqs()), which I can skip repeating going forward.
-> 
+Commit b61cf04c49c3 ("PCI: vmd: Reset VMD config register between soft
+reboots") intended to just enable MSI remapping during shutdown to
+workaround remapping issues with some BIOS versions. But it accidentally
+removed the IRQ domains, leading to orphaning the MSI descriptors used by
+the PCI client drivers.
 
-We don't need anyone to 'echo' what Sashiko already reported. There is a whole
-lot of debate on how Sashiko's comments should be shared with the
-author/maintainer/community. Maintainers may point out to Sashiko's review
-comments where needed. But what you are doing is sharing the summary of the
-LLM's review which is same as Sashiko (I guess that's because both Sashiko and
-you are using the same Gemini models) and that's what I'm objecting.
+So during shutdown, just enable MSI remapping and not remove IRQ domains.
 
-> That said, if LLM-assisted review itself isn't needed or should be kept
-> minimal, it raises the question of what the point is of having Sashiko
-> here at all
+Cc: stable@vger.kernel.org
+Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
+Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
+Fixes: b61cf04c49c3 ("PCI: vmd: Reset VMD config register between soft reboots")
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+---
+ drivers/pci/controller/vmd.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Where did I mention that LLM assisted review isn't needed? I clearly mentioned
-that there is a value in LLM reviews, but my point is that you are just
-duplicating it.
-
-> -- though I understand not wanting duplicate replies to what
-> it already flagged.
-> 
-
-Precisely.
-
-- Mani
-
+diff --git a/drivers/pci/controller/vmd.c b/drivers/pci/controller/vmd.c
+index 9d97a832785e..8ed90c81e502 100644
+--- a/drivers/pci/controller/vmd.c
++++ b/drivers/pci/controller/vmd.c
+@@ -1244,7 +1244,12 @@ static void vmd_shutdown(struct pci_dev *dev)
+ {
+ 	struct vmd_dev *vmd = pci_get_drvdata(dev);
+ 
+-	vmd_remove_irq_domain(vmd);
++	/*
++	 * Some production BIOS won't enable remapping between soft reboots.
++	 * Ensure remapping is restored during shutdown/reboot.
++	 */
++	if (!vmd->msix_count)
++		vmd_set_msi_remapping(vmd, true);
+ }
+ 
+ #ifdef CONFIG_PM_SLEEP
 -- 
-மணிவண்ணன் சதாசிவம்
+2.53.0
+
