@@ -1,95 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012788;
-	b=FUj6lxgTLRp9WMSCjmqGKDKrPUZvW/9mRL94qeg85LPFMH2ueMqkiMfSYslLJNWU/Lqt
-	 jDVFvPCrNiUZVkyQunkqqRt1bdcX5+7Vi438e7iI6h7KaD/UrUFPlHD46UZyIHkZ/mNjl
-	 bfW9Zb+RIdpqCZrYDEpn4Aq1WJvHdHxmlUkFfmHeT93FoTtZVkbK0vLoreHd5dsZ22JD/
-	 JPznh6wvdVP+hoYiBd5zH1N62dvonZHOeIpKnzXHxbBRIn63mV1/9zj861ylhhoXiIjCO
-	 hU3nD4XYuPHuT3Dad5TsqA/KcAeIc4Qe2Zt310434a7JMYu+bGdwn1VMjVseMFGdqHA==
+	t=1798012815;
+	b=HFvsRYOwzsmG42x60vltw8jez0JqiYaPYAKohdGbHz4mJffUDRtv7yk/69fhvmF6YJpK
+	 t4kFhbvx1vzIoAd/RqxPTkWAoRi6r1mBLvxjEJKOjHhiMBHOEskUbLOOfHzvgnCw+3L9u
+	 N1pSGPa81ec2Jvc7naQtOHdI4WGgOkwIWTg7KWF2KiSvPQE93AsynhP4RJuXcwyzVyI9j
+	 lvyHNlFkrxJQLMQuQ95guBKKTdlLBhEjA8zYO+Q/dHMMg3k2SI6oZxRNJMiYe/Bk5BPPE
+	 e6ZlFPO18eZuG5cdGBVqF8VbSvBcyT0oR5ulZWm+Z3LapcMN6jvCboHzjzI0UB09QIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012788;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=pk6G9oSPvLa7M/7vmGK9w6UXCAHXhQO2X9L3xBUjiH4=;
-	b=RaLa/3m40safaQf/82+05EkI7RMGiS+J124DRWgIDY+FU1eMRvuGqIXlDoc/rfVUgOWe
-	 fwiLWXHR1lmFcQwll7GPMKXItTSe2rZTT6jZW/4siDpwfXU1SR5p4QDbKPHgk6aPRDY0x
-	 WwJHR83XbT2peVXjZ2UL9ZJzy9RxVCnVJNG29odBdRoNmZCzebP4GXiyn9KtY5xyM8YRh
-	 +6jcGAz93foo4hP+y9Y1IOu0lEL2NQXyKoff+3rbSx9qAVdkyI6dAa38AkzhMxfumZzsF
-	 pq343X1WiNEMqV5IkYXXN2QyCiUBKR7/pCKGSK+MuhBf1jeif/PYXOKmEpzZ8QM000Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012815;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mnf7S7XC/KbtqrG63NiMMxHn7zNRtXT+6Oi5qQaXzRg=;
+	b=eMWvyn8yYndaLyVfXO3Lylc499fyba7K/3POwr2QwZz0RX2RGmD4DnITKUR1Mgqr1NgV
+	 zyYtfhxCNZ+7wO2VpFf78dAwyyZ49EqvXxoU36/CJcXAOYZnsc/TDuiJ+ctDiA5DalyVk
+	 h5KnSXGkrR9wopxcpobKHY06A14d5a0sdiJJUBim4NIiAHeHS/b4b5isEXXSAw5FIMDRt
+	 oJgv4kjUstrORcyvEF79OI0K9i/9/hW9fRX4luPpIizb8vCpoODMstJuEZeINA5bH55hT
+	 LJROzp7TAyzk31GP9vVzme0biIKFw8/hsUGOX8UjtdQawiM3Tgrq5z/2SWHJ362SPhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nDV5fKTj;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrzDn90n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D964D606A333;
-	Wed, 23 Dec 2026 07:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D964D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B0F606A31A;
+	Wed, 23 Dec 2026 08:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nDV5fKTj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798012787; x=1829548787;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=pk6G9oSPvLa7M/7vmGK9w6UXCAHXhQO2X9L3xBUjiH4=;
-  b=nDV5fKTjuUMSUr7Vh5zpvZ+KPHiremhPLZggrPs6cbOU16xLMr2kkeJw
-   IXkURa6VEXFIG1aRVAG3+wcR4QA9L8+50zKlf7tP/Tr1wpgNwkDTgt9dP
-   xE+EG3J5jsJF5xk6of08GWr8xzqBsc9CeidtQmYCSEobS8DGCVbVu/ZGr
-   +L10oxqJnELzGU5l7/d6imAbTPCfVOtcLxMaw2TGN6tEPy2gnn9PhozgJ
-   urTYm31WSjVtwYUuSZSkLCNwkgUKu0eE5qliLjx3XOs0XwuNnLfk86jB9
-   71Nt6wo4XkK/lyw6WdZv2Pc6EAiiJdlAgf4ijrwNdao4xah7RmJLpjswW
-   w==;
-X-CSE-ConnectionGUID: RYb6tHbfTteVTQdP2bQ/Cw==
-X-CSE-MsgGUID: mJ1cySvXRcuP412MP3+8dQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7053300"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7053300"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 23:59:46 -0800
-X-CSE-ConnectionGUID: zHHJsK8US2q5q9tMqFWWEg==
-X-CSE-MsgGUID: OTj4BcwRRPaQmiY2Ss65hw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="15893645"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 22 Dec 2026 23:59:40 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgHG6-000000001FD-3L3H;
-	Wed, 23 Dec 2026 07:59:38 +0000
-Date: Wed, 23 Dec 2026 08:58:55 +0100
-From: kernel test robot <lkp@intel.com>
-To: Kai-Heng Feng <kaihengf@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"H. Peter Anvin" <hpa@zytor.com>, Rob Herring <robh@kernel.org>,
-	Jon Mason <mason@myri.com>, Jesse Barnes <jbarnes@virtuousgeek.org>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	mochs@nvidia.com, Kai-Heng Feng <kaihengf@nvidia.com>
-Subject: Re: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
-Message-ID: <20261223084339.sW0bRioU-lkp@intel.com>
-References: <20261222081254.35582-4-kaihengf@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrzDn90n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A841F000DA;
+	Wed, 23 Dec 2026 08:00:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798012815;
+	bh=mnf7S7XC/KbtqrG63NiMMxHn7zNRtXT+6Oi5qQaXzRg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UrzDn90nsH2ci7YOmzcq4f3mbw/8Xqa6zLDiTkRjC37XirST935L1DBZ3QvtyDAQi
+	 WvD1FvYdD1sxo9A/mf2RWdcKGNofIkZvpQMPGqymLT5nG043kEDLOc0DyDeGSOGckT
+	 /d8uzWc/4IJls4KuXAFiMNxJJKY+SPWPrXp7kFyFXIG8RWRC5ARmJJGD2uwQ0LZrZw
+	 y0qXvGmgqmkZRlNc3BkKNiAB6V9kNnXISc8mB4Ud62FaDXvM1JgWmbzmFCd4j0BULA
+	 l0vUJzM79oOyUI4cfanIN8d3RnrZg3h4smqirq7mWQA4QkNIGJq1VMkUtrYW4/kBy7
+	 TfgZa1w5GtO5w==
+Message-ID: <sashiko-outbox-285754@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/9] PCI: Retain slot and bus references during
+ resets
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, kvm@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261223074336.1022834-3-jiangtianfeng@linux.alibaba.com>
+References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
+ <20261223074336.1022834-3-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -99,58 +63,279 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222081254.35582-4-kaihengf@nvidia.com>
+Date: Wed, 23 Dec 2026 08:00:14 +0000
 
-Hi Kai-Heng,
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] pci: pci_reset_bridge() skips hotplug slot resets on
+  multi-slot buses
+- [Medium] pci: dropping pci_slot_mutex in pci_reset_bridge() can leak
+  device_lock
+- [Low] pci: unconditional kobject_get() on pci_slot fails under
+  DEBUG_KOBJECT_RELEASE
+- [Low] pci: redundant slot refcount churn and duplicate cleanup in
+  pci_reset_bridge()
+- [Low] pci: missing put helper and kernel-doc for
+  pci_probe_reset_dev_slot()
+- [Low] pci: duplicated slot put code and redundant refcount wrappers in
+  pci.c
+--
 
-kernel test robot noticed the following build warnings:
+commit ffb05f7c18599a37f12e7f4cb70d7c064cda4a42
+Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 
-[auto build test WARNING on pci/for-linus]
-[also build test WARNING on v7.4]
-[cannot apply to pci/next linus/master next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+PCI: Retain slot and bus references during resets
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Kai-Heng-Feng/PCI-Verify-MRRS-programming-and-retry-smaller-values/20261222-161252
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git for-linus
-patch link:    https://lore.kernel.org/r/20261222081254.35582-4-kaihengf%40nvidia.com
-patch subject: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
-config: csky-randconfig-2200-20261222 (https://download.01.org/0day-ci/archive/20261223/20261223084339.sW0bRioU-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 12.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223084339.sW0bRioU-lkp@intel.com/reproduce)
+This commit holds slot kobject references across reset probing and
+execution, snapshots bridge slot lists while holding a reference to the
+subordinate bus, and adds device-based slot reset probing helpers.  It
+also falls back to a whole-bus reset when restoring a bridge with more
+than one slot.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261223084339.sW0bRioU-lkp@intel.com/
+> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+> index 7c6f2aba81443..4771a863a5507 100644
+> --- a/drivers/pci/pci.c
+> +++ b/drivers/pci/pci.c
+> @@ -5643,11 +5643,68 @@ static int pci_slot_reset(struct pci_slot *slot, =
+bool probe)
 
-All warnings (new ones prefixed by >>):
+[ ... ]
 
-   In file included from drivers/pci/of.c:20:
->> drivers/pci/pci.h:135:31: warning: 'enum pcie_bus_config_types' declared inside parameter list will not be visible outside of this definition or declaration
-     135 |                          enum pcie_bus_config_types mode);
-         |                               ^~~~~~~~~~~~~~~~~~~~~
-   drivers/pci/pci.h:137:44: warning: 'enum pcie_bus_config_types' declared inside parameter list will not be visible outside of this definition or declaration
-     137 |                                       enum pcie_bus_config_types mode);
-         |                                            ^~~~~~~~~~~~~~~~~~~~~
+> +int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slo=
+tp)
+> +{
+> +	struct pci_slot *slot;
+> +	int rc;
+> +
+> +	*slotp =3D NULL;
+> +	mutex_lock(&pci_slot_mutex);
+> +	slot =3D pdev->slot;
+> +	if (slot)
+> +		kobject_get(&slot->kobj);
+> +	mutex_unlock(&pci_slot_mutex);
 
+[Severity: Low]
+Can kobject_get(&slot->kobj) here, and at the other new kobject_get()
+sites in this patch, operate on a zero-refcount slot under
+CONFIG_DEBUG_KOBJECT_RELEASE?
 
-vim +135 drivers/pci/pci.h
+When CONFIG_DEBUG_KOBJECT_RELEASE is enabled, pci_destroy_slot() drops
+the last reference under pci_slot_mutex and schedules
+kobject_delayed_cleanup() via delayed work, then unlocks before
+pci_slot_release() runs.
 
-   131	
-   132	int pcie_read_mps(struct pci_dev *dev);
-   133	int pcie_mrrs_limit(struct pci_dev *dev, int rq, bool bus_locked);
-   134	int pcie_set_readrq_mode(struct pci_dev *dev, int rq,
- > 135				 enum pcie_bus_config_types mode);
-   136	void pcie_bus_configure_settings_mode(struct pci_bus *bus,
-   137					      enum pcie_bus_config_types mode);
-   138	int pcie_program_mrrs(struct pci_dev *dev, int limit);
-   139	
+CPU0                              CPU1
+pci_destroy_slot(slot)
+  mutex_lock(&pci_slot_mutex)
+  kobject_put(&slot->kobj)
+    schedule_delayed_work(...)
+  mutex_unlock(&pci_slot_mutex)
+                                  pci_probe_reset_dev_slot(pdev, ...)
+                                    mutex_lock(&pci_slot_mutex)
+                                    slot =3D pdev->slot
+                                    kobject_get(&slot->kobj)
+                                      <-- refcount add-on-zero
+  <delayed work>
+  pci_slot_release()
+    kfree(slot)                   ...  <-- use-after-free
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Using kobject_get_unless_zero(&slot->kobj) avoids reviving a dying slot.
+
+[ ... ]
+
+> @@ -5682,6 +5739,26 @@ static int pci_try_reset_slot(struct pci_slot *slo=
+t)
+>  	return rc;
+>  }
+> =20
+> +static int pci_slot_reset_ref(struct pci_slot *slot, bool probe, bool tr=
+y_reset)
+> +{
+> +	int rc;
+> +
+> +	mutex_lock(&pci_slot_mutex);
+> +	if (slot)
+> +		kobject_get(&slot->kobj);
+> +	mutex_unlock(&pci_slot_mutex);
+> +	if (try_reset)
+> +		rc =3D pci_try_reset_slot(slot);
+> +	else
+> +		rc =3D pci_slot_reset(slot, probe);
+> +	if (slot) {
+> +		mutex_lock(&pci_slot_mutex);
+> +		kobject_put(&slot->kobj);
+> +		mutex_unlock(&pci_slot_mutex);
+> +	}
+> +	return rc;
+> +}
+
+[Severity: Low]
+Is pci_slot_reset_ref() needed when both of its callers,
+pci_reset_bridge() and pci_reset_bus(), already hold a kobject reference
+on slot?
+
+Its probe parameter is also ignored whenever try_reset is true.  The
+same nested refcount pattern appears in pci_probe_reset_dev() and
+pci_probe_reset_dev_slot(), which take a reference and then call
+pci_probe_reset_slot(), and the locked kobject_put(&slot->kobj) sequence
+is open-coded seven times across this file instead of using a helper.
+
+[ ... ]
+
+> @@ -5743,39 +5820,73 @@ static int pci_try_reset_bus(struct pci_bus *bus)
+>   */
+>  static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
+>  {
+
+[ ... ]
+
+>  	mutex_lock(&pci_slot_mutex);
+> -	if (list_empty(&bus->slots))
+> -		goto bus_reset;
+> -
+>  	list_for_each_entry(slot, &bus->slots, list)
+> -		if (pci_probe_reset_slot(slot))
+> -			goto bus_reset;
+> -
+> +		nr_slots++;
+> +	if (!nr_slots || (restore && nr_slots > 1)) {
+> +		mutex_unlock(&pci_slot_mutex);
+> +		goto bus_reset;
+> +	}
+
+[Severity: Medium]
+Does skipping slot resets when restore is true and nr_slots > 1 regress
+hotplug-safe resets on multi-slot bridges?
+
+When a user triggers sysfs reset_subordinate on a bridge whose
+subordinate bus has multiple reset_slot-capable slots, this jumps
+directly to pci_try_reset_bus() and issues a raw secondary bus reset
+without invoking hotplug->ops->reset_slot().  Callbacks such as
+pnv_php_reset_slot() mask hotplug interrupts and clear link-change
+status around the reset, so bypassing them can trigger spurious link-down
+and device-removal events.
+
+This also contradicts the pci_reset_bridge() kernel-doc and diverges from
+the restore =3D=3D false path in pci_bus_error_reset(), which still resets
+each slot individually.
+
+[ ... ]
+
+> +	mutex_unlock(&pci_slot_mutex);
+> +
+> +	for (i =3D 0; i < nr_slots; i++) {
+> +		ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_PROBE, false);
+> +		if (ret)
+> +			goto out_fallback;
+> +	}
+> +	for (i =3D 0; i < nr_slots; i++) {
+>  		if (restore)
+> -			ret =3D pci_try_reset_slot(slot);
+> +			ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
+> +						 true);
+>  		else
+> -			ret =3D pci_slot_reset(slot, PCI_RESET_DO_RESET);
+> +			ret =3D pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
+> +						 false);
+>  		if (ret)
+>  			break;
+>  	}
+
+[Severity: Medium]
+Can releasing pci_slot_mutex before running the slot resets leak
+device_lock(&dev->dev) permanently?
+
+Previously, pci_reset_bridge() held pci_slot_mutex across
+pci_slot_reset() and pci_try_reset_slot(), preventing concurrent
+pci_create_slot() or pci_slot_release() calls from changing dev->slot
+while the slot was locked.  On a bus with overlapping slots (for example
+a PCI_SLOT_ALL_DEVICES slot and a per-device slot), pci_create_slot()
+overwrites dev->slot and pci_slot_release() clears dev->slot to NULL
+holding only pci_slot_mutex and a shared down_read(&pci_bus_sem).
+
+CPU0                              CPU1
+pci_reset_bridge()
+  mutex_unlock(&pci_slot_mutex)
+  pci_slot_reset(slot1, false)
+    pci_slot_lock(slot1)
+      __pci_bus_lock(..., slot1)
+        pci_dev_lock(dev)
+                                  pci_create_slot(bus, ...)
+                                    mutex_lock(&pci_slot_mutex)
+                                    dev->slot =3D slot2
+                                    mutex_unlock(&pci_slot_mutex)
+    pci_slot_unlock(slot1)
+      __pci_bus_unlock(..., slot1)
+        dev->slot !=3D slot1
+        /* skips pci_dev_unlock(dev) */  <-- device_lock leaked
+
+Because __pci_bus_unlock() filters devices by dev->slot =3D=3D slot, dev is
+skipped on unlock and its device_lock remains permanently held,
+deadlocking any later driver, power management, sysfs, or reset
+operation on that device.
+
+[ ... ]
+
+> +	mutex_lock(&pci_slot_mutex);
+> +	for (i =3D 0; i < nr_slots; i++)
+> +		kobject_put(&slots[i]->kobj);
+>  	mutex_unlock(&pci_slot_mutex);
+> -	return ret;
+> -bus_reset:
+> -	mutex_unlock(&pci_slot_mutex);
+> +	kfree(slots);
+> +	goto out_bus;
+> =20
+> +out_fallback:
+> +	mutex_lock(&pci_slot_mutex);
+> +	for (i =3D 0; i < nr_slots; i++)
+> +		kobject_put(&slots[i]->kobj);
+> +	mutex_unlock(&pci_slot_mutex);
+> +	kfree(slots);
+
+[Severity: Low]
+Can the slot-array teardown here be consolidated instead of duplicating
+the exact same kobject_put() loop and kfree(slots) block at out_fallback?
+
+In addition, pci_reset_bridge() already holds a kobject reference on each
+entry in slots[], so calling pci_slot_reset_ref() in both loops re-takes
+and drops a redundant reference under pci_slot_mutex up to twice per
+slot.
+
+[ ... ]
+
+> diff --git a/include/linux/pci.h b/include/linux/pci.h
+> index 4c1b1e557a607..59b399d67a059 100644
+> --- a/include/linux/pci.h
+> +++ b/include/linux/pci.h
+> @@ -1491,7 +1491,10 @@ int __pci_reset_function_locked(struct pci_dev *de=
+v);
+>  int pci_reset_function(struct pci_dev *dev);
+>  int pci_reset_function_locked(struct pci_dev *dev);
+>  int pci_try_reset_function(struct pci_dev *dev);
+> +extern struct mutex pci_slot_mutex;
+>  int pci_probe_reset_slot(struct pci_slot *slot);
+> +int pci_probe_reset_dev(struct pci_dev *pdev);
+> +int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slo=
+tp);
+
+[Severity: Low]
+Should pci_probe_reset_dev_slot() have a paired release helper such as
+pci_slot_put() instead of exposing pci_slot_mutex in include/linux/pci.h?
+
+pci_probe_reset_dev_slot() returns a kobject-referenced slot via *slotp,
+and dropping it requires holding pci_slot_mutex because
+pci_slot_release() unlinks slot->list without taking the mutex itself.
+Exposing pci_slot_mutex in the public header (duplicating
+drivers/pci/pci.h) forces callers to reach into slot->kobj and lock the
+internal mutex directly; a caller that uses a bare kobject_put() will
+race list_del(&slot->list) against concurrent bus->slots walks.
+
+Neither pci_probe_reset_dev() nor pci_probe_reset_dev_slot() has a
+kernel-doc comment documenting its locking or reference-release
+contract, even though drivers/pci/pci.c exports are pulled into
+Documentation/driver-api/pci/pci.rst.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223074336.1022=
+834-1-jiangtianfeng@linux.alibaba.com?part=3D2
