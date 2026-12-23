@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031004;
-	b=idvMHtrAlfLMEB+oERJEVeV6otC6AEZAyyHK3yrgJMGhhUPU2sMhRM4B6TqOXBlKepwb
-	 QXG27ZSF2N4371e270WbFL97Jr++jB4r/EgRhjJRaoDHDVxjJ9pJo7lKh8CVDpuVRpP/O
-	 xz72Iua3bWt1LgT2JFMoMzUQaSu6edgjpUJRAH/CMGAdErY3hHbNnIoSGKVZ6Lqjrp9a+
-	 hhpD2VFCu3WNaplceFC7w/hnl/yIjNNHEl2CoVaf8gNhXNXrTD/uf8bSdGnVYwqsCV0bM
-	 /9ob/+eFYAriqMMDSyxp/So/eVbrAawBdV32vqKFTZsTX88PcC1P/kpIOpJ5j+Xev7A==
+	t=1798031056;
+	b=2lm580GD53YqGzwKTL44zpbHZrQuuwZROjxXSE3ffGoHAKX3HyOtfWUH+u23SYNbZrdh
+	 Q2BYjwN/YThReJXZkhL7GfIbmHq+IDuUgd/XB7nux8wlsiDRqPJRmplECcVUZ9gyyIbi5
+	 F9g+iiIrQhbKYFlTuJ5i1R0cG2nf7s+8/ZaQJlDrN1jHPvbEcepTVmJNbdblroDh6sT/+
+	 xusM8I7ZsIEPSTjupNfp7afdgMWGA3eUnfrwiBDe5pbd9Y6zvCOUE1ebeEZBoJo5CINs7
+	 tqy1wEEKrIX6HuutqiW+f+9CQnYthwmxLwYShdbpCjKG6fowz/fUZ4wcKy1aT6HQb5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031056;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=A1eYGdebZAGBLdViQuABdjvhDqcEkvg47Cu3ugdzpAY=;
-	b=BNdaUx5BKFyadE4CSIgQfUS3EDchk8UmbLdFn/EI8duML0lWh78vRk7Nt4I009V8REZI
-	 AKOQUr007S7XKm6bx9QRuhB0hXtKHKCBZt/ddjj2mOyS+hzCngljhTflmdnqbTbk52uf7
-	 50yg2ViaimcQG/2VW9IXLeAzM7avxukp+MpTLv0dv+8/IZUqa51O5oeeJILPu08IfhAXw
-	 EDV+3ij/LwblJ/ye4agES638oCglBg/VRIUY4Jr10/sHP9pt4FdlqLUsYieX9s3XUDmqF
-	 Bt9I5MQbXMZzDYKLECea0Voeu/HgvOXtXqCPYSHDzanGIVkfKzg6T7D+Q8rqHZeA+rQ==
+	bh=z/ixRK0c1Xi8GHFEQhk+YSjBdSf8IMxjsUi9ITACeso=;
+	b=bB2iSRKMBgiKIr0CuQquI10vZolXVC97gg0YF/8NnY+pUl6VQMSJTn5qV+o5Tjz8H0Jy
+	 U880TBVrY8N8BamynZ/DErbafU6ds08jmKmj6YhGsfzk3L2ll2BRXaUDaTbiNbQ8+udcf
+	 svbOcGuPa0PtWlFIx1c/T5yp+YKQr7KuarNzlzmOT41X951TUazFaEGk9DLGdtLzbQkUc
+	 CPanHkEmy4uxletjY4RHveSSnbKMWlgn/eSeULKogEY8sSsgvYu7tiERViRtwBk4MD9xL
+	 StQj0yAo88DvIvKTXHmh7RrDAk8gXXTKkPmUeYR23V3BQUoF0QuiUH5sDPaz+7UyiwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJPyrN0r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DETNjAuj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B53606A31A;
-	Wed, 23 Dec 2026 13:03:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17EB606A31A;
+	Wed, 23 Dec 2026 13:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJPyrN0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353EC1F000D9;
-	Wed, 23 Dec 2026 13:03:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DETNjAuj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2D01F000D9;
+	Wed, 23 Dec 2026 13:04:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031003;
-	bh=A1eYGdebZAGBLdViQuABdjvhDqcEkvg47Cu3ugdzpAY=;
+	s=k20260515; t=1798031055;
+	bh=z/ixRK0c1Xi8GHFEQhk+YSjBdSf8IMxjsUi9ITACeso=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MJPyrN0rq5ojy+JaXszzPWSHZrWZw69FL0khU3AzLEEJzxt57++A95IQg4svT58vn
-	 +yZhTqfcWXzotm36HLzHhO3Y2e2FkW6257AZEsHBtONf6cIvwd+NDkWselCQ1OM4zV
-	 FWgGBkoIAcpvxhikvlMGfOApoaRp7MDhBavb4sU6adLvKBIcOD0krdEZhv1OBKo/YN
-	 LbxXPME5JM+wIBkckd8eoEXWrePCBUpl0dBq/OgyabVLKqrmOnRRVLaYnP0AmztrOP
-	 N9ox2U71xMVcmtnf+P0YSnNbgjkswXwXfOd/3gbQt+LcD2SXpZ8MDpWL0V0A/V6tUg
-	 UOMDds0txDYwA==
-Message-ID: <fac7e19c-8e59-43a3-9104-6ba8dffad17a@kernel.org>
-Date: Wed, 23 Dec 2026 07:03:21 -0600
+	b=DETNjAujtP2Mh7GDZn2zEBvK6RCV6DQBaC8i6eJ40fx9VF5OK7pYyqnv1ZbJ4Z++S
+	 DJAjxfV7gEoKSU1xUN4Kw2CY2Nrxk/FWBPtkQAbR07mMllZFrZ6UNuP0GBf0UBpRGJ
+	 Wr7Z4f5bzuhK+8KeT6P2XrFBaJMrnNQKxRJzy9XXTdeGCQ96HugLP/1vOyncWrNCeS
+	 TeCQsUe9Mg9jgOJXbZRE8IUzl70XPkgi1SFl2ZU+pWzXPE968J7+WRUmVD4+YbT/eL
+	 EAXLz+nTr1ldhLDSR23o5r8STQ1ZFUPmBgrbHMy6hrhzXi0xmJ9nghTtq+19oMGK6Y
+	 fH1dR9LQDhRxw==
+Message-ID: <0e44c958-3a49-44eb-84aa-f64901bc7d1d@kernel.org>
+Date: Wed, 23 Dec 2026 07:04:13 -0600
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] x86/PCI: Disable native PME on AMD USB4 tunneled Root
- Ports
+Subject: Re: [PATCH 2/3] PCI/portdrv: Allow quirks to disable native PME per
+ device
 To: Lukas Wunner <lukas@wunner.de>,
  Mario Limonciello <mario.limonciello@amd.com>
 Cc: Mika Westerberg <westeri@kernel.org>, Bjorn Helgaas
@@ -64,39 +64,37 @@ Cc: Mika Westerberg <westeri@kernel.org>, Bjorn Helgaas
  "H. Peter Anvin" <hpa@zytor.com>, linux-usb@vger.kernel.org,
  linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
  "S, Sanath" <Sanath.S@amd.com>,
- "Natikar, Basavaraj" <Basavaraj.Natikar@amd.com>,
- Freeman Z <SHD-ISAC@outlook.com>
+ "Natikar, Basavaraj" <Basavaraj.Natikar@amd.com>
 References: <20261222-amd-usb4-rp-no-msi-v1-0-2edac94e0a1d@amd.com>
- <20261222-amd-usb4-rp-no-msi-v1-3-2edac94e0a1d@amd.com>
- <ayuoTvkr_eaYyPqg@wunner.de>
+ <20261222-amd-usb4-rp-no-msi-v1-2-2edac94e0a1d@amd.com>
+ <ayun4pfhXMcZKZ7c@wunner.de>
 Content-Language: en-US
 From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <ayuoTvkr_eaYyPqg@wunner.de>
+In-Reply-To: <ayun4pfhXMcZKZ7c@wunner.de>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 
 
-On 12/23/26 4:54 AM, Lukas Wunner wrote:
-> On Tue, Dec 22, 2026 at 11:06:47AM -0600, Mario Limonciello wrote:
->> +	nhi = to_pci_dev(nhi_dev);
->> +	if (nhi->vendor != PCI_VENDOR_ID_AMD ||
->> +	    nhi->class != PCI_CLASS_SERIAL_USB_USB4)
->> +		return;
->> +
->> +	pdev->no_native_pme = 1;
->> +	pci_info(pdev, "Disabling native PME for AMD USB4 tunneled root port\n");
->> +}
->> +DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_AMD, PCI_ANY_ID,
->> +			      PCI_CLASS_BRIDGE_PCI, 8,
->> +			      quirk_amd_usb4_rp_no_native_pme);
+On 12/23/26 4:52 AM, Lukas Wunner wrote:
+> On Tue, Dec 22, 2026 at 11:06:46AM -0600, Mario Limonciello wrote:
+>> Add pci_dev.no_native_pme so a quirk can keep portdrv from binding the PME
+>> service to a Root Port or RCEC even though the platform granted native PME
+>> control.
 > 
-> Instead of applying the quirk to any bridge, why not apply it to the NHI?
-> Also, can this be #ifdef'ed to CONFIG_ACPI?
+> Could this be solved by just clearing the D3hot/D3cold bits in
+> struct pci_dev's pme_support field from a final fixup?
+> 
+> There's some precedent for that, see pci_fixup_amd_ehci_pme(),
+> amd_rp_pme_suspend() / amd_rp_pme_resume().
+> 
+> It would avoid the need for yet another flag in struct pci_dev.
 > 
 > Thanks,
 > 
 > Lukas
 
-The issue isn't with the NHI; it's specifically with the PCIe root port 
-used for tunneling.
+Clearing D3hot/D3cold from rp->pme_support won't work here — unlike 
+pci_fixup_amd_ehci_pme() and amd_rp_pme_suspend() (whose goal is to keep 
+the device out of D3), we want these Root Ports to enter D3hot/D3cold 
+and wake via ACPI GPE.
