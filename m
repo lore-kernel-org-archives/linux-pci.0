@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023255;
-	b=y5VMjcYkT3TJWcrc9t2LxOnZIToaAxEUA9HZgD4iiE0OIutCauD94eWNNW7JuScnrAjE
-	 PqvZ2qEDbm++Pj1ii45jTARf+FO6ip3gCt6OTu4PWuQd2JfY0St5+uPDzO576LRzXrLH0
-	 SCeKHfXJ0MgKPRwpRW+d5eHLRBPReUc0Bs5P2AFYDgn8N0KInpx1dCCHmix5UUve19Ijx
-	 h1R3qwCpQlWVWQOtT8h68eGEolgdwN9tcFpCsY5c3qkbaWzxGaxe2Q9AlpfbL13wgy+K5
-	 r5jpQLu8H9V6jOE3kMkU/Wli1ZCp2Xfr4w9E7eQ7eaPgjv3MlTBCV862KDacjhsLbWQ==
+	t=1798024309;
+	b=t+ZlAlw1xKvQBLUQ70xrUNjJ4fEXsvSVFjnIMOvQaJQ2TxX+4boOlrH6Wd7P14ofC1SQ
+	 tG40zTtpNhxFwFicQmm6Ee/M98bQMg7YsngRkXQkLLlGe/g+2GaQvqR+ShqvRCag4mcz9
+	 5MIsZde4wVKjCc0dAq1KdlzsWFZ41+I66u7Rce54DYOpynlKWDmsDmYuHEfo4aRmFvPjJ
+	 13ujXq5DhLLUrtaxMJGhl8mtEQ4rDKogSwvOHqweFlO6+PpeolhQXc3R5avNbAtwN97X8
+	 rg9oRiEWL/QsI7UXzJPfN7TfhXaDLJl4JMeH2oa45BgbDbe6yTUIgbvKn1ovyzBGgIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023255;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798024309;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rN4w20NG5vC2n/zaD8/MajNBPbIVve6eHUENPVX3DnE=;
-	b=hqY2SMwV15b8oPIF+S3eS3crIbKhTT+cGr9SI5Qzkkb2BX7d/dewjhSmYrUuk3G0Wulg
-	 /v7oQdX00KSkvZ6YzA5Ap2aDWuHSpJHeM7moYMEwwRsHUcfEUrLqScMzYJeqGQqyCEil3
-	 Ond/YIRS7CkBb8/B0CNrxY7YmXCtKmNnRki7K8mUr3SEPbdrsbDIXp/je++kvaosTygYD
-	 cmRQnIvjblhhU9/u9E1EIb90+bfxbN10EUHNsBbPQEwwku8GdrFCDM+1fIBvZQ97SWB6p
-	 u/wGxCdjQqKXo7nx0JPJNsFcQ/sOeLWY4TKPkcB3q43eeP8y/a63vKhOD0oZcjhHR+w==
+	bh=dXI9HLnZ2L80iSX5Wf1l58jwSFnHSQzQJMLkkRBjjl0=;
+	b=xZ+DPoRQgD6WWbzQiNfpugeoakmSzDXuDdwF+dJaVKI0f8tINNZvsSzQ85DgPtbt8mxn
+	 9hn0p/QZWpqrrArrDYTJFVA0IN00TAZ7BHX+OEze9+7P//tJwBG6CWjaeDNjoc+tt5BT/
+	 AL0v0YQsHUKX8B5LbdWZZYfVcql6VJ83aP8IgTnwQcah4A8FWm+g+R8I2/nlgXG/oR9j0
+	 elWRdYkbbw17jSZu3a1GgAD5wO5GUkpNx9jps6wj84JPygbV3v7dPzyxxPTSN1Wf2Ya8t
+	 MYCTnMrOWj3sk3uMS8nI5gN0uKqsfEwEIIualV2mu3z/CFb9ADsHI7D2lf4kGZ/LkVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R2nxtp/h";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668D7606A31A;
-	Wed, 23 Dec 2026 10:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 44BD910EE8;
-	Wed, 23 Dec 2026 11:54:06 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 33A0F600B00C; Wed, 23 Dec 2026 11:54:06 +0100 (CET)
-Date: Wed, 23 Dec 2026 11:54:06 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-usb@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D19606A31A;
+	Wed, 23 Dec 2026 11:11:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2nxtp/h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BFE21F000D9;
+	Wed, 23 Dec 2026 11:11:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798024309;
+	bh=dXI9HLnZ2L80iSX5Wf1l58jwSFnHSQzQJMLkkRBjjl0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R2nxtp/hlY1E25QLSEWISR34nDLLT9FuhsXRalSlW6hbERg6TqF2SLruGuYauMx47
+	 b6kwvha7EM8hRro79BcE9aQ0TJWqOl/cor9MsWzd22gzfXgE7VnJgsZCLV88shv0V7
+	 K6Rvaeftqnx1UueZ3NeChl0CjMXyzkHxjkFOJP7BHFnC/oLxyDzpn/JT2pO8DACASB
+	 RXGEWt2cPm38vaDtqhW7ZoRjXjEx1fNG+G1p5m0nk+5r09H5FVtU/6iAm86SkRBK8B
+	 J9k70+P8dcRII8m4+8vzjcnPNOmfzWVkhZk3K2L2F6CT4hlQDdZm08f/mB/tFJc4Le
+	 ReAmOqAvXksow==
+Date: Wed, 23 Dec 2026 13:11:45 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Xue He <xue01.he@samsung.com>
+Cc: bhelgaas@google.com, logang@deltatee.com, brauner@kernel.org,
 	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	"S, Sanath" <Sanath.S@amd.com>,
-	"Natikar, Basavaraj" <Basavaraj.Natikar@amd.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Freeman Z <SHD-ISAC@outlook.com>
-Subject: Re: [PATCH 3/3] x86/PCI: Disable native PME on AMD USB4 tunneled
- Root Ports
-Message-ID: <ayuoTvkr_eaYyPqg@wunner.de>
-References: <20261222-amd-usb4-rp-no-msi-v1-0-2edac94e0a1d@amd.com>
- <20261222-amd-usb4-rp-no-msi-v1-3-2edac94e0a1d@amd.com>
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
+Message-ID: <20261223111145.GD119829@unreal>
+References: <CGME20261221112452epcas5p2bf2fcc4fed341b24aa28512fb0e2248d@epcas5p2.samsung.com>
+ <20261221112449.1079529-1-xue01.he@samsung.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -70,24 +60,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222-amd-usb4-rp-no-msi-v1-3-2edac94e0a1d@amd.com>
+In-Reply-To: <20261221112449.1079529-1-xue01.he@samsung.com>
 
-On Tue, Dec 22, 2026 at 11:06:47AM -0600, Mario Limonciello wrote:
-> +	nhi = to_pci_dev(nhi_dev);
-> +	if (nhi->vendor != PCI_VENDOR_ID_AMD ||
-> +	    nhi->class != PCI_CLASS_SERIAL_USB_USB4)
-> +		return;
+On Mon, Dec 21, 2026 at 07:24:49PM +0800, Xue He wrote:
+> When an application performs an O_DIRECT read of a sparse file hole
+> into a buffer backed by PCI peer-to-peer memory, iomap_dio_hole_iter()
+> calls iov_iter_zero(), so the host CPU writes zeros across the PCIe
+> bus into the peer device's memory.  For hole-heavy workloads this
+> consumes both PCIe bandwidth and CPU time in the read path.
+> 
+> Add an optional per-device ->fill_memory() callback that lets the
+> device which owns the p2pdma memory zero it locally.
+> 
+> Signed-off-by: Xue He <xue01.he@samsung.com>
+> ---
+>  drivers/pci/p2pdma.c       | 122 +++++++++++++++++++++++++++++++++++++
+>  fs/iomap/direct-io.c       |  38 +++++++++++-
+>  include/linux/pci-p2pdma.h |  24 ++++++++
+>  3 files changed, 183 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+> index 45260423dfb0..8b603a816275 100644
+> --- a/drivers/pci/p2pdma.c
+> +++ b/drivers/pci/p2pdma.c
+> @@ -26,6 +26,8 @@ struct pci_p2pdma {
+>  	bool p2pmem_published;
+>  	struct xarray map_types;
+>  	struct p2pdma_provider mem[PCI_STD_NUM_BARS];
+> +	/* device-side memory fill operation callback */
+> +	const struct p2pdma_ops *ops;
+>  };
+>  
+>  struct pci_p2pdma_pagemap {
+> @@ -38,6 +40,126 @@ static struct pci_p2pdma_pagemap *to_p2p_pgmap(struct dev_pagemap *pgmap)
+>  	return container_of(pgmap, struct pci_p2pdma_pagemap, pgmap);
+>  }
+>  
+> +int pci_p2pdma_set_ops(struct pci_dev *pdev, const struct p2pdma_ops *ops)
+> +{
+> +	struct pci_p2pdma *p2pdma;
 > +
-> +	pdev->no_native_pme = 1;
-> +	pci_info(pdev, "Disabling native PME for AMD USB4 tunneled root port\n");
+> +	p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);
+> +	if (!p2pdma)
+> +		return -ENODEV;
+> +	p2pdma->ops = ops;
+> +	return 0;
 > +}
-> +DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_AMD, PCI_ANY_ID,
-> +			      PCI_CLASS_BRIDGE_PCI, 8,
-> +			      quirk_amd_usb4_rp_no_native_pme);
+> +EXPORT_SYMBOL_GPL(pci_p2pdma_set_ops);
 
-Instead of applying the quirk to any bridge, why not apply it to the NHI?
-Also, can this be #ifdef'ed to CONFIG_ACPI?
+Please post this patch as part of the series that adds the new
+EXPORT_SYMBOL_GPL() call.
 
-Thanks,
+The idea is understandable, you are providing a device-specific
+version of memset(). However, you do not explain what the device is
+expected to do if it can only zero memory but is given a value it cannot
+support.
 
-Lukas
+Thanks
