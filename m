@@ -1,76 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037099;
-	b=DZRHTUOWsZXKR41DJ9AUwBXZO+qcaDUhzFVOqPDpvgo6fu8MDRSJBYIAqa0ZXey2HRes
-	 BFvWfp3Dg+12Fw467sSQ6HXfgwQ56vM3KJuaEWccbzwl1zH12LG2gBTOwko7gJPD2zAmA
-	 IzExy6RXh36VXY7nVJSsxl7Q/nqVx2eiNLtFE0+1KLZ98k3sX9LiuyrcjUCZ6j3fhu7jy
-	 nZD+wIR8iKkHaA5Lcw4njLOhKumGKdQz4vqv+6TqvEvO7uO5qFFlnhtbxVSxxNSza+USn
-	 vzl2WyWAp94QOq8Vcvro71Ji9O2PKPALLDmtEpO+kbpwG9I9Tc9A4ehWFTxjTjwPBug==
+	t=1798038228;
+	b=EqmoHOyCYT/oL89wgGBWTC/cJm/gGWZhEXgx5zB1EZOnmP4a0IeeLfWoZjgMA1v46jBo
+	 QTtpcA6pGIk8i64MRn+Ft0M0oKpqwVVeJqHjPCus/QRPeUzhedpmrPND+mLZy09bO9ury
+	 hVWQfftnMisFZjkss3LJmouaeznfrDvEHooK/FBjX4pGM9kl1sbfrj0wDConNN2YvfYhV
+	 5L0jEnre7c9t5Aal7yRJCs90LGYBVkVBPXEcf5Fyg0RajiZHEMuNUoiUaMqbvsQCGvqf0
+	 gtrktB6itDWPcRXkSb3py/Wo6Oef1SpCNVwXJI7+K/7cZ0g9H0q6EtKkUVJln4PIf6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038228;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=dqWjDuBjMYL07uQDREZRoCspop389TRSqQst/NYm8no=;
-	b=x1oZLP3LsEVFk+ycQ424oRKiYW+EGwze6MyirmAPqM9GwdoGXCTaULdGZn8JBXT1R4y3
-	 3y/GOugEZELNHGFxS+RPP7XCi4LqV0n4UdKvKlDBEWYYt6JeNyDUXU2LXSGY6jGq0tDpa
-	 2UXEGGC5ge2RNTcCOhlkpu/zYRe6L7o8LH0Z10I3gImv5dpdA1Rtmui4+EKuTpTk0Nl4u
-	 mEmR7urm0YuINRLwjKM1bBb6IQKbCQBbAl3XPUYUrK/UU+S7z/ihaStb5+YCsMHmmYPrM
-	 IBc4XxDTW6TyL3Nlo1RcGGcbYhBAdEo7TEhIVwKEOXk2HWGF+jzoAtUU964Zw/nVv7A==
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Originating-IP:X-ClientProxiedBy:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EY5GOgqmEfzsKlD6PWLgwhkwCoFSmtJhPSJBvIQPGdw=;
+	b=m8zFZC1qYPGdfmW0CWG0K2vNSF9uEXgxQy4JEnd/vWItNzH7llY+vVSfapg2PJa2OZE9
+	 AtGkUo4yBTJtd/sW3NfNBZZ/OwmpWSxPgoLKT3WKiQR9YahJpd+wPi/G3w9VP2SY97Xn/
+	 VzHRzEX2fUPcYE/kbRWljcYAXReaup8ruWUttfGAl5rscGahsLgz2ut3pmRdtl05cISwO
+	 P67HZkf8tIh44Swa9tcOvFSw/7rFnmISuuxjIgCb4UHB+SLrp7PUWapUPKNosCrH1kcS1
+	 qGJFN5miEytYYbNGMfkiXhGkzq6ZFib1FBnu/R+0E/i7GzTg269toYeA4MFeUEJ+C/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ti8sSK4g;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UDbSayy7;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A44606A31A;
-	Wed, 23 Dec 2026 14:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A44606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE422606A31F;
+	Wed, 23 Dec 2026 15:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE422606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ti8sSK4g
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UDbSayy7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798037098; x=1829573098;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=dqWjDuBjMYL07uQDREZRoCspop389TRSqQst/NYm8no=;
-  b=Ti8sSK4gcXlr5rNDSO5rRG5T4RcDlwIHcD9uhLCVPUVSkKtYWLb8unrG
-   a75yDbmWRa9p5K3QxRuazLg4vRE5m1aRICmz/OpvjagPihEjvvRBHtLED
-   V4TzJe246sJuuCoG9tJqdYSER2+w2zcgFOV3fRcg+c2jTTBON+d+Mt55U
-   TzbI1T3fhM/kPOuH1jiBOuQJ/6PwEG2Pi/x1pRZAxKEZOe0H2YdwgKls8
-   qe4PEb4GZD8LsizTSbZFrNuv2h79ju185naCkaBR6WaNLhQPcU7sgKLZZ
-   +oMtMsSvkmt7oEcAzrei9acBX80LQW7NEj4EUHgYfCCcnmm9lXtEoMLlT
-   A==;
-X-CSE-ConnectionGUID: MrlXFqZBRyO/ce2cxUEwXA==
-X-CSE-MsgGUID: sCbKyhSESQmIHp4sWNSGfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7115548"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7115548"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:44:57 -0800
-X-CSE-ConnectionGUID: +uA5BKOnTU6iBYizsFPtXw==
-X-CSE-MsgGUID: 2/2LnutiR1+ypS4SnTzSTg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19322858"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.194])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:44:53 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 23 Dec 2026 16:44:49 +0200 (EET)
-To: Gaobin Huang <huanggaobin23@semi.ac.cn>
-cc: bhelgaas@google.com, linux-pci@vger.kernel.org, tj@kernel.org, 
-    Lukas Wunner <lukas@wunner.de>, LKML <linux-kernel@vger.kernel.org>, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH] PCI/sysfs: Hold device reference across device_remove_file_self()
- in remove_store()
-In-Reply-To: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
-Message-ID: <fc4134d6-df6a-ec26-b2a2-4c6f5f49e3b9@linux.intel.com>
-References: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798038227; x=1829574227;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=EY5GOgqmEfzsKlD6PWLgwhkwCoFSmtJhPSJBvIQPGdw=;
+  b=UDbSayy7OLPr3+ZGRDO7lQaCXS12dsPzdnyOCOEh3+dAVcIh/7k3EM8U
+   3aiL3i8Zj7IQqZ6XJEkB30n8+qYAVtK1VuHOmF1mP+tYEaza1vQ3aEUro
+   m19DORITe9usUsmHnch+Xj1NiKNYEnMMFUvbHaHnVNRIp9L/bsr+V1eVN
+   /3es9/hzuQf+OKR3XRfOtAmF+KZfcStE4PK/X8hgwhLIBY1po3oyuGfs2
+   w6dS+Q85gzK9b7+iy01eg4YIaoss90OUurZNc7qC83uLqshiphAkVu1zb
+   Y0P7D1SOURgkpQgjJLpY38xLB1LnXglpjo48yf/Ofr+KfjeuN+Za6/AUo
+   w==;
+X-CSE-ConnectionGUID: wMJ5PMa3SK2D0i8bu9lDYA==
+X-CSE-MsgGUID: /GRc8XF8R5yQYiCSgMhNUA==
+X-IronPort-AV: E=Sophos;i="6.29,122,1794873600"; 
+   d="scan'208";a="37589774"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:03:45 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:29253]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.65:2525] with esmtp (Farcaster)
+ id aaa2bcf8-b5c8-49cf-bbf0-421422e1c2e4; Wed, 23 Dec 2026 15:03:45 +0000 (UTC)
+X-Farcaster-Flow-ID: aaa2bcf8-b5c8-49cf-bbf0-421422e1c2e4
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 23 Dec 2026 15:03:45 +0000
+Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
+ (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Wed, 23 Dec 2026
+ 15:03:43 +0000
+From: Fernand Sieber <sieberf@amazon.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+CC: Lukas Wunner <lukas@wunner.de>, =?UTF-8?q?Ilpo=20J=C3=A4rvinen?=
+	<ilpo.jarvinen@linux.intel.com>, Shuai Xue <xueshuai@linux.alibaba.com>,
+	Priyank Rathod <rathodpriyank@google.com>, <linux-pci@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, "Hendrik
+ Borghorst" <hborghor@amazon.de>, Fernand Sieber <sieberf@amazon.com>
+Subject: [PATCH v4 0/3] PCI: pciehp: Handle a populated slot whose power control reads off
+Date: Wed, 23 Dec 2026 17:03:34 +0200
+Message-ID: <20261223150337.65562-1-sieberf@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -80,116 +86,86 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026, Gaobin Huang wrote:
+pciehp derives the slot state at probe from enumeration and trusts
+Power Controller Control afterwards.  That bit only reflects the last
+value written and has no defined default, so a platform can hand over a
+populated slot with it set to off.  A removal request then logs
+"Already disabled" and leaves the devices bound to hardware that may be
+gone.
 
-> Commit bc6caf02ccce ("pci: use device_remove_file_self() instead of
-> device_schedule_callback()") replaced device_schedule_callback() with
-> device_remove_file_self() in remove_store():
-> 
-> 	if (val && device_remove_file_self(dev, attr))
-> 		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
+Patch 1 turns power on at probe for such a slot, so Power Controller
+Control and the power indicator agree with the driver's state.  Patch 2
+makes pciehp_get_power_status() report a failed read instead of
+decoding it as a power state.  Patch 3 makes __pciehp_disable_slot()
+remove enumerated devices even when power control reads off, which
+covers any other way of getting there.
 
-Hi,
+Changes in v4:
+- Patch 2: treat any failed Slot Control read as -ENODEV, not only
+  PCIBIOS_DEVICE_NOT_FOUND, since a failed read zeroes the value and
+  that decodes as power on (Sashiko review, Priyank Rathod)
+- Patch 2: keep the slot in ON_STATE when the disable path bails out
+  with -ENODEV, since the devices stay enumerated (Sashiko review,
+  Priyank Rathod)
+  https://sashiko.dev/#/patchset/20261221155332.92609-1-sieberf@amazon.com?part=2
+- Patch 3 unchanged, with Priyank Rathod's Reviewed-by
 
-It isn't necessary to quote what can be seen from the diff.
+Changes in v3:
+- New patch 2: pciehp_get_power_status() returns -ENODEV when the Slot
+  Control read fails or reads all ones, and __pciehp_enable_slot(),
+  __pciehp_disable_slot() and the sysfs power attribute propagate it.
+  Without it, patch 3 would let a port that reads all ones reach
+  remove_board(), which deadlocks against an upstream removal holding
+  pci_rescan_remove_lock across free_irq() (Sashiko review, confirmed
+  by Priyank Rathod)
+  https://sashiko.dev/#/patchset/20261218134501.3198-1-sieberf@amazon.com?part=2
+- Patch 3 no longer claims to cover a port that no longer responds:
+  patch 2 now bails out before it
+- Patch 1 unchanged, with Priyank Rathod's Reviewed-by
 
-> Unlike device_schedule_callback(), which took an explicit kobject
-> reference before running asynchronously, device_remove_file_self()
-> breaks the kernfs active protection on the remove attribute without
-> holding a reference on @dev.
-> 
-> When remove_store() on a child PCI device races with concurrent
-> removal of an ancestor PCI bridge (e.g., concurrent writes to a parent
-> bridge's and child endpoint's sysfs remove attributes, or hot-unplug):
-> 
->   1. The child remove_store() calls device_remove_file_self(),
->      allowing device_del() on the child to proceed without waiting,
->      and then blocks on pci_lock_rescan_remove().
->   2. The ancestor removal holds pci_rescan_remove_lock, recursively
->      runs pci_remove_bus_device() -> pci_destroy_dev() on the child,
->      and drops the last reference via put_device(), freeing the child
->      struct pci_dev synchronously.
->   3. The child remove_store() acquires pci_rescan_remove_lock and
->      passes the freed struct pci_dev to pci_stop_and_remove_bus_device():
-> 
-> 	BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x1c/0xd0
-> 	Read of size 8 at addr ffff88810530e018
-> 	Call Trace:
-> 	 pci_stop_bus_device+0x1c/0xd0
-> 	 pci_stop_and_remove_bus_device+0x35/0x70
-> 	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
-> 	 remove_store+0xf9/0x110
-> 	Freed by task 117:
-> 	 kfree+0x179/0x530
-> 	 device_release+0x81/0x140
-> 	 put_device+0x24/0x30
-> 	 pci_remove_bus_device+0x1c1/0x1e0
-> 	 pci_remove_bus_device+0x64/0x1e0
-> 	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
-> 	 remove_store+0xf9/0x110
-> 
-> Take a pci_dev reference with pci_dev_get() before calling
-> device_remove_file_self() and release it with pci_dev_put() after
+Changes in v2:
+- Power on at probe only if the slot is occupied and its MRL is closed,
+  which also leaves a port that reads all ones alone (Sashiko review,
+  Priyank Rathod)
+- Clear the presence and link changes latched by the power-on write
+  before notifications are enabled (Sashiko review, Priyank Rathod)
+- New patch, removing devices below a slot that reads powered off
+  (Sashiko review, Priyank Rathod)
+- Cite PCIe r5.0 sec 7.5.3.10 for the missing default of Power
+  Controller Control
 
-Drop both "with pci_dev_xx()". 
+v1: https://lore.kernel.org/all/20261217131140.84093-1-sieberf@amazon.com/
+v2: https://lore.kernel.org/all/20261218134501.3198-1-sieberf@amazon.com/
+v3: https://lore.kernel.org/all/20261221155332.92609-1-sieberf@amazon.com/
 
-> pci_stop_and_remove_bus_device_locked() returns, keeping the struct
-> pci_dev (and its pci_bus reference) alive until removal finishes.
-> 
-> Also return early in pci_stop_and_remove_bus_device() if
-> PCI_DEV_REMOVED is already set so a racing caller that loses the
-> pci_rescan_remove_lock does not issue spurious config-space accesses
-> in pci_stop_dev() -> pci_pme_active() against an already-removed
-> device.
-> 
-> Fixes: bc6caf02ccce ("pci: use device_remove_file_self() instead of device_schedule_callback()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
-> ---
-> Tooling note:
-> Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
-> assistant helped draft the initial analysis, patch, and changelog;
-> I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-> in KVM.
-> 
->  drivers/pci/pci-sysfs.c | 9 +++++++--
->  drivers/pci/pci.h       | 5 +++++
->  drivers/pci/remove.c    | 2 ++
->  3 files changed, 14 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
-> index 1f21856aa..a8323be85 100644
-> --- a/drivers/pci/pci-sysfs.c
-> +++ b/drivers/pci/pci-sysfs.c
-> @@ -515,13 +515,18 @@ static struct device_attribute dev_attr_dev_rescan = __ATTR(rescan, 0200, NULL,
->  static ssize_t remove_store(struct device *dev, struct device_attribute *attr,
->  			    const char *buf, size_t count)
->  {
-> +	struct pci_dev *pdev = to_pci_dev(dev);
->  	unsigned long val;
->  
->  	if (kstrtoul(buf, 0, &val) < 0)
->  		return -EINVAL;
->  
-> -	if (val && device_remove_file_self(dev, attr))
-> -		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
-> +	if (val) {
-> +		pci_dev_get(pdev);
+This series was prepared with the help of an AI coding assistant.
+I have reviewed and tested all of it.
 
-I suggest declaring the variable only here and use __free() so its 
-the variable's lifetime doesn't exceed the validity of the reference.
+Fernand Sieber (3):
+  PCI: pciehp: Power on an occupied slot whose power control reads off
+  PCI: pciehp: Return -ENODEV if Power Controller Control can't be read
+  PCI: pciehp: Remove devices below a slot whose power control reads off
 
-> +		if (device_remove_file_self(dev, attr))
-> +			pci_stop_and_remove_bus_device_locked(pdev);
-> +		pci_dev_put(pdev);
-> +	}
->  	return count;
->  }
->  static DEVICE_ATTR_IGNORE_LOCKDEP(remove, 0220, NULL,
+ drivers/pci/hotplug/pciehp.h      |  2 +-
+ drivers/pci/hotplug/pciehp_core.c |  5 +--
+ drivers/pci/hotplug/pciehp_ctrl.c | 31 +++++++++++++----
+ drivers/pci/hotplug/pciehp_hpc.c  | 57 +++++++++++++++++++++++++++----
+ 4 files changed, 79 insertions(+), 16 deletions(-)
 
 
+base-commit: c4a46bcc9cc566d36ea60384fd66187a6f24708c
 -- 
- i.
+2.47.3
+
+
+
+
+Amazon Development Centre (South Africa) (Proprietary) Limited
+29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
+Registration Number: 2004 / 034463 / 07
 
