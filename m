@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798003593;
-	b=iObdMejqgZaLwwUpuPggJcMcuRR5ircV0G8VlrXGYpL2H1hOs7q80GE93kJH4U2RV9EE
-	 0oAH0UG097+y6l64LL1jSwZXsjF2H1KV0JQrSB0DAPJzaGbPe820eI9J8OBItRqohyTO5
-	 fGrPSQYuaYN+C0X1xeFnaf1cnmsldOF53wc7KW2NW8q94W5kZWdxP1bAthKVrZfikr2I0
-	 Mrd5q3/NfdNEzqvek2udHYqqIsxucrihnDxavrjv4+jdhgwbzz6Q+fQw4AFjxFS8kzEnM
-	 6g+XpP/ifUGbJPbWQ9NFI7kxJk/Mlb/FOT4rFCn0k3F7/x/cHsPI+x8wH/nzSpueTdQ==
+	t=1798003594;
+	b=taOWZSfZKkonG8le+isVEl+zm6P38w4wrWgVz9ScM3dsaK3LeBQk+rOMWPs7wiekJiAM
+	 udyS09MCiJClhCCLb0x2d1kcMYKYRjs3yIS5bb98iQN7RjF97ou53sPTgidEQlAHMBta2
+	 fp9EyRmKEkrsD5Nl90/FyLTZ/GmyA0taNsncdrc2465rbmamzYzXe4uEZCBZUteXFne1q
+	 cPbikhvjrQRm4F4RN1hVO0LAnp0oGOxaKL42cicJ9/CDWmpXssSj+cU6yzqfbqiI5gDsE
+	 xAGiii4c9xeiuRoIea556L4qJB9PJtJdB3jrpeAweI1/qGrkUzJY47+co6fYY/Ocs8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798003593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798003594;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=1AKtPihnCMHGpr6FNx3jrAxC88GxlJdZpeT7WycF9RE=;
-	b=1AwNTvVqgX9nxiymC/l6FHjFmDV/AP5xmM3NaPObar3o0i0ZjQBFDXGL7KiVNmNZhcDZ
-	 S8BOGmBDgwwKZjSAf9B+f3YmzgTmmmgQU1DnsJDcSYDgW5+qC9DXc3navj3R7LtfKRFOV
-	 6tMwr0QZW0xAPI4L5xKFnd0UDM9y4FgAPRoX+R2KCgMWUB+KjAoVb8/i11bvXoybuktV7
-	 r2sMgKw/4Z1U5xr5CQvUkN+/idjnMeHdQnpiyljzgiT1ThHIjoLklLJmeRVgNUyD8SktY
-	 XQAfj0lXlXJ6Vxqe8omHpYDY0hHvQ0KMFbk1O+0TGVYw+UDXoOgBI6SoQmMaF1FGQTg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Kjiv5Tsne4K5HouEGWLBjkw20ErRpC3aNG2IMgBPY9g=;
+	b=pREr83tZPoGTjFKfgzAsyRhWEWdp8KR+WXm6qjiFcRqmB1xnXC9ppdD4bQMyTXLKkQKf
+	 UUHde+ULFy+uIxLuzeLJ+CdNSSHMWGTgauLSnqicuFEutwC+MsKrPV6LXls+Ig5qxvUdL
+	 5czzGEbgvBGl0oMEPRZid/6YUhklrYmuMvQ6mGvVi7FQ6m/TfjPE/uQPUr6qYGT/jp8i9
+	 Ch5GJIMuwbAvRuytd0il3ntPRDgnvq3tEyehhY+QTmtu/PLTZp3wWKWPYZB+bQEEgC9F7
+	 m/Jsy1X0OH6JuzIxcv4TlNPvlJFT3RKTd0IKfkhSxQ3oeI3Zph8TOAmSbghE8fT+/9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T5hVGWK5;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ikwx+ro0;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A179606A31A
-	for <linux-pci@vger.kernel.org>; Wed, 23 Dec 2026 05:26:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A179606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9F5606A338
+	for <linux-pci@vger.kernel.org>; Wed, 23 Dec 2026 05:26:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B9F5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T5hVGWK5
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce13c91257dso1176336a12.1
-        for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 21:26:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ikwx+ro0
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f24a1c6694so1400182b3a.3
+        for <linux-pci@vger.kernel.org>; Tue, 22 Dec 2026 21:26:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1798003593; x=1798608393; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1AKtPihnCMHGpr6FNx3jrAxC88GxlJdZpeT7WycF9RE=;
-        b=T5hVGWK59WmgfZuqPy7u+Tgv8PlGBNCsDxXyLPei6wfDi5eUC1kXhGIQeaUiVspnKm
-         4FLMwl6aM3YZEYv9tGcB03+o4eWS0q+pshSUY597TCtbZ/SPNfdy8zFlkgrYPgzfvs9z
-         C/rpIbFb5TSYsaVPyQbb8a26Lc+MhmO8O/7o55KesO5JqHUbwArYXiuxRhARGGMY2eNe
-         LbvnLWNzPrn8mNSI7MTNm9Nu9/aUl6eNjPJjWkCQYnmmkE//2JjrYCIGzjRmYCvzvA08
-         Z44wdRRAB0DrnLTbG1bKe+K9VDg3ZIWovFFIXeJu7/ynP+rK+zreJEjO/ejrLyHRBqxx
-         lRug==
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Kjiv5Tsne4K5HouEGWLBjkw20ErRpC3aNG2IMgBPY9g=;
+        b=Ikwx+ro06FSwagMeksy+9Fg0H9iPWmLkbh4vmiXVAZEOtcOHNWUZnhYy1Y+tbnH8Na
+         2qk0j5a2FxThuii6zmrzs62D6oYOQDnGKLr/+iX6xcT1amCIod7up9cdwMgHPw8NhUW2
+         X4OTPsKQLTeNXDFDlmH4PsFy4gpdL/M62Po9qA/ZYyNu+ACRPElxp2fdv43ZAs2LERaQ
+         bg3QYvEfoxEJUwfUaG5i9wVX231vm/YgxziUbkS1+uCovoL3NAJV/UDQ2E2eL8zlBtVI
+         E8CmNxTNKc/9wSgA8wYQnDoYNlGdby7s2vuJH4TS6LS626GMSoEPXjreVSl6n6HAtFEd
+         ZfSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798003593; x=1798608393;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1AKtPihnCMHGpr6FNx3jrAxC88GxlJdZpeT7WycF9RE=;
-        b=RUcj1puSOJyRIeV8vUrXbSS060Rp4woe1WvIYYrhSA7cPkTaitz94Bz1dl9co2VbQ3
-         wJoEvc6EilkF3402TRIRW+nozEFO0Gm3mFyVM2ivOkRZpmUBzuUwerLGQI7ADrM7aDI8
-         Mb45pvjCxs1zr7AdfdJ06e937tQY9KA6iedvgE1uP3Vsid/ivyBq2nIis46EuTc445dA
-         UOyBFpW2maCcAzQ8AmtrCPtWOkx+MvWDO3NJUwc+Aj4srFS5HWsriTI5RpR7KOBQRHmb
-         X7zTb3bCT42qSZNSJAspJA7F8E0i8dO+8uSxQ2+fOsyzcMIhlPpkn8FzdpBthk9ZoxKu
-         paXA==
-X-Forwarded-Encrypted: i=1; AL+hErFzwmGZp9R0XqShXREkjrVs/dSTlurpgqwgfz54iraw7crPU2jf3W0FyRFpZc5CMFtWKTvKckCLUQc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUjpe0uXeQrUX0DwW+cD/eiK4vA1S4CgRwwMBu6763roRqvyWf
-	Nu3SIWuiD0Qd2RlQONFoIfTnCLMx7UYZNYSJLzOdx4Ey2JtEtAGarMSQFVtr83K/x9ynSNK2YNl
-	H3La6Q4+bmpSnKqqiL3b36XvolfWveU2Reg==
-X-Received: from pgbfq27.prod.google.com ([2002:a05:6a02:299b:b0:cda:d173:c131])
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Kjiv5Tsne4K5HouEGWLBjkw20ErRpC3aNG2IMgBPY9g=;
+        b=Eosunetdrxu2U6RmPx8PmlYLAfr5xYkCX+8nkLHz68mIFnjNW9Q84PBnr4gXPNrvdr
+         v8/lxFae/0QXDHJDhnQAR3ByT+3MOAp2yhus7u4lEBvFX5dJc46A5yRvKYTt3+K6TB8v
+         fEIQYetv4Mq2QSjLAKGofMo1qj0VS4/kvaZ/dtmeVUX1uKy0v0uZ3vQsswfPgrsw/D4J
+         Qj0IMTg9GGZIJexa8sL0Y2OduRZvZVp+B01WsO/EE+mngwZ6TAh68Y4qZcbjakQ9naeS
+         Z3MoIoDtjF0VQCk1S32Q6w8jCT3F+y/3bMt9o/oAEuYrX1GQzwNuNkd3mUpYGFIf1vQO
+         lUDA==
+X-Forwarded-Encrypted: i=1; AL+hErHEW1Hbb5I1j6iEKHhYJ4lSkD4CE63sPER7e6zNiFcBN3sw4exy11OCPJ8rtwltfMmXknm1e960VoQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRbHuKgDv7Hfmtk9kCtjRwCgAjA2ogEyv0UCcBAkvNxj5n+Tjt
+	Bl88MJc1Q2YK7LN3cXWWoXlJDEG0saSMWu8G/rufv9GJ8Uo2a9sEKJX7QxHhkv1mkBUXux9cXlF
+	qmWrARABDGgndfKFQS+C/+wTjX15hF3RPjQ==
+X-Received: from pfbfn23.prod.google.com ([2002:a05:6a00:2fd7:b0:8a0:70d8:a2ef])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:4eb2:b0:414:1abc:6eb8 with SMTP id adf61e73a8af0-430de00290bmr4196059637.53.1798003592510;
- Tue, 22 Dec 2026 21:26:32 -0800 (PST)
-Date: Wed, 23 Dec 2026 05:26:28 +0000
+ 2002:a05:6a00:801a:b0:8e0:b496:640e with SMTP id d2e1a72fcca58-8f274da37d3mr3827560b3a.15.1798003593335;
+ Tue, 22 Dec 2026 21:26:33 -0800 (PST)
+Date: Wed, 23 Dec 2026 05:26:29 +0000
+In-Reply-To: <cover.1798003391.git.rathodpriyank@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -76,10 +79,10 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <cover.1798003391.git.rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <cover.1798003391.git.rathodpriyank@google.com>
-Subject: [PATCH v2 0/7] PCI: Avoid accessing unresponsive devices during
- capability search and resume
+Message-ID: <2a6b98fae91758d2166071076eda8975b45a4f0d.1798003391.git.rathodpriyank@google.com>
+Subject: [PATCH v2 1/7] PCI: Stop extended capability scan on error response
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -87,72 +90,34 @@ Cc: Mario Limonciello <mario.limonciello@amd.com>, Lukas Wunner <lukas@wunner.de
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-When a PCIe device becomes unresponsive (surprise removal, dead link,
-CRS wedge, or stuck in D3hot), config reads stall until Completion
-Timeout or return 0xffffffff. Today, capability searches, link waits,
-and PM resume paths keep issuing config reads to these devices, which
-can cascade into soft lockups and RCU stalls.
+When a PCIe device is inaccessible and returns 0xffffffff with
+PCIBIOS_SUCCESSFUL, PCI_FIND_NEXT_EXT_CAP() extracts next-offset 0xffc
+and re-reads it for all 480 iterations of __ttl. If each read stalls
+until Completion Timeout, this causes soft lockups and RCU stalls
+(holding pci_lock with interrupts disabled per access when
+!CONFIG_PCI_LOCKLESS_CONFIG).
 
-This series fixes seven gaps:
+Break out of PCI_FIND_NEXT_EXT_CAP() on PCI_POSSIBLE_ERROR(__header),
+matching PCI_FIND_NEXT_CAP() and pci_cfg_space_size_ext().
 
-- Stop PCI_FIND_NEXT_EXT_CAP() on 0xffffffff instead of re-reading
-  0xffc 480 times (patch 1).
-- Skip LTR and VC extended capability walks when no saved state exists
-  (patches 2-3).
-- Check pci_dev_is_disconnected() before the !pm_cap fallback in
-  pci_power_up() while keeping platform D0 power-up first (patch 4).
-- Check bridge accessibility and PCI_POSSIBLE_ERROR() when waiting for
-  link status or secondary bus readiness so inaccessible ports fail
-  immediately instead of stalling (patch 5).
-- Skip pci_restore_state() and pci_pme_restore() when power-up leaves
-  the device out of D0 in resume_early and thaw_noirq (patch 6).
-- Bail out of pci_restore_state() for disconnected devices (patch 7).
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+---
+ drivers/pci/pci.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Changes in v2:
-- Patch 3: Added Fixes tag for Virtual Channel save/restore support.
-- Patch 4: Kept platform_pci_set_power_state(dev, PCI_D0) before the
-  disconnect check so persistent ACPI companions of surprise-removed
-  pciehp devices are still returned to D0 for subsequent hot-add.
-- Patch 5: Added upfront pci_device_is_present() check in
-  pci_bridge_wait_for_secondary_bus() and config-error /
-  PCI_POSSIBLE_ERROR() checks in pcie_wait_for_link_status() so
-  inaccessible D3cold bridges fail pci_pm_bridge_power_up_actions()
-  immediately instead of stalling up to 60s in pci_dev_wait().
-- Patch 6: Checked current_state != PCI_D0 (logging a ratelimited
-  refusal message) and returned bool from
-  pci_pm_power_up_and_verify_state() so devices stuck in D1/D2/D3hot do
-  not run pci_restore_state() and MSI-X MMIO writes while MMIO decoding
-  is disabled. Kept pci_pm_default_resume_early() void and did not
-  return errors from pci_pm_runtime_resume() or the noirq callbacks so
-  pci_device_remove() teardown, wakeup symmetry, and PM-core resume
-  sequencing remain intact.
-
-Link: https://lore.kernel.org/linux-pci/cover.1797914708.git.rathodpriyank@google.com/
-
-Tested on QEMU q35 with e1000e endpoints behind PCIe Root Ports using
-a pci_bus_set_ops() test module to inject 0xffffffff / PMCSR 0xffff /
-stuck non-D0 responses and disconnected states, verifying that the
-unnecessary config accesses and link-wait stalls are avoided and normal
-e1000e resume still works.
-
-Priyank Rathod (7):
-  PCI: Stop extended capability scan on error response
-  PCI/ASPM: Check for saved LTR state before searching capability
-  PCI/VC: Check for saved VC state before searching capability
-  PCI/PM: Check for disconnect before !pm_cap fallback in pci_power_up()
-  PCI: Stop waiting for link status on inaccessible ports
-  PCI/PM: Skip restoring config state after failed power-up
-  PCI: Skip restoring saved state of disconnected devices
-
- drivers/pci/pci-driver.c | 12 ++++++--
- drivers/pci/pci.c        | 65 ++++++++++++++++++++++++++++------------
- drivers/pci/pci.h        |  4 +--
- drivers/pci/pcie/aspm.c  |  5 +++-
- drivers/pci/vc.c         |  7 +++--
- 5 files changed, 66 insertions(+), 27 deletions(-)
-
-
-base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 063fd30c93f4..9336730dee91 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -215,7 +215,7 @@ int pcie_capability_user_read_dword(struct pci_dev *dev, int pos, u32 *val);
+ 		if (__ret != PCIBIOS_SUCCESSFUL)			\
+ 			break;						\
+ 									\
+-		if (__header == 0)					\
++		if (__header == 0 || PCI_POSSIBLE_ERROR(__header))	\
+ 			break;						\
+ 									\
+ 		if (PCI_EXT_CAP_ID(__header) == (cap) && __pos != start) {\
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
