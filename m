@@ -1,107 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798100465;
-	b=ZhwvnZaF1yWsXl7bcejbOK5nKeKc+HRyK/QhiFAk4eaoQtY/W/ll2B4HjF90h1dawADQ
-	 X7lxC7IckqAQzwqlobs09Oc6ziq57qBtxuotlLbEK3mIl4ujHrxRJ031H9qacjrfKYqEy
-	 EAVCnREdQLWmB0N/adRCaOhEh6mFKcWrw0En8VvMn7hF+q1Q+V84CNV83E696Z+8/60Ws
-	 4UfoPBIcHo4YjqGtCRWQO6PvUbtJKCZ0w77U9dbYon6bL9+0WIgGAMa/3aZgDK/Ki1Aro
-	 6gIhU2xrVMW2lLV2qwn1uerSy+MB4qA4e6Xz1o/LGqfW0MP6ie8Y8MH6b0AUJ7kK9cQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100465;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=EZXLrB955e51Ix81TSW3GgzQgDaAqenw5V6VSOB1aMg=;
-	b=rM/wKPC4xyPwvJr1hoGAxgd4V41hz4asX+a8gPv+NhVDYz/oLC8pni+5JXWTQQgabfWQ
-	 PJt8O6qcYCwCVOYOmKRg6GKt4X8tNETIDKtoFSPqG4VwodFnZ2jYciiIhgihYSnpAdB+j
-	 bIvMROFqW9WQA1O+PUZLVJFCkqjWEkOL/XIEQGIducjtDmZfmlgiHp2lVHsuCZWN5Flfx
-	 pmIkUGQ/UTCn1trz8LZKyzv5IUFcsDoS28RardokEJfded5ag7uloEvYIVlrgBSrINCyD
-	 gv6q/LXKqtD2hI+8Rwehx++7LBemtWD5uLxqYsQwCDjztga+dfunxMoRnLLtvqznhGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yscj5Pir;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.38
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011038.outbound.protection.outlook.com [40.93.194.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798104273;
+	b=ENkXKs6a9WR+0EgoJLOy8xOMX3pJ7sV1KEoarRIELTtqaJyrU1nn2HlvTBXSpD0FBK8J
+	 uNIGlZitau6J0fdemBcOuWWsssvCwL5yyA1VaUYWiZEa1LYwzDTHSag9oixURAPvhYazB
+	 qiJzXSPib6UBioQfqPpnvglmka8lSCeqpijN0lrJVvToZHrnkiiFW3fuYVwi8A7PesYzu
+	 sasrStIwmOc/7Tc5kWHqefN+LzqlIUmfuD7sZEvVbwZtXj37Iu5P/572zeOdPiV8GLeaK
+	 SSNc9v02AcAxg9hqaktXg88vhOxPIUl4HJhk4gWX9vw7Er5k1KV4TFMQCS0cyf6qEtg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104273;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:References:In-Reply-To:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 Thread-Index:Content-Language:Disposition-Notification-To;
+	bh=MEE0351ec/3fX2Qtra9P4phRCFFA9SvYpEvhQ03ZTu4=;
+	b=twBMb7YEJXRzsKCCuXCs4CKZBv44iSGvLR5nzSxJyWwqOdvmDntJx/eHMmmEZBGxrYQM
+	 x3KSRU6q0CVdOQaHfBf/50lT5Bl6MB68xPuI8oE/9oD522RaK89iZ8e0ueeLUzXxJe5u4
+	 xOdhZK3SrbcK5LPKSqE3fuxr1/pxzzOIjwdeP3ETUSP7e1sPT8jI6hsRBPWfnFBmx+v6j
+	 t1zSC7zO1AqHdwtQcVRIsqhWnK2pZhCwVvJFHnbjJvUmIEGt9VKH2jG5HnvuljKrGy4uN
+	 nNTU60SzOIbVLO9FHwSjBf70HkXv6p0xopA0jtv453e9w62btHRy8GPtsKla9sHe/8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4G+U0u0;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1AB606A31A;
-	Thu, 24 Dec 2026 08:21:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B1AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83CD606A320
+	for <linux-pci@vger.kernel.org>; Thu, 24 Dec 2026 09:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83CD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yscj5Pir
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Wf+Vq5RIvEvHyvu90dVbmJpvk4YjuT4YgS6Vxux/4Kw80jCrp+RRhxaRhJ5V7AsTHCAfrFsEreEIc/DSj+7UYYyFPO5/qcjKZ5+5IR7a8eymxLQ33sIktp/FKVYJVg3nKx6um9UiEmFUqkT4uI94Q2n6NWi3uf5a21j+BojYh8IoMScSFY8f/LFoszAak1IOKUyVBHaNOAlQdgXhabhmhncXY7jZrSw/uAPUtoFby2WNX0eFYQsY624hh+vZjwzNklwEREvkur9aLjgxKRT8BHQOHknVfxmIXLIlwDf/9rpRrt7ClFEVlTrhCg2+jXOXS8P7ffHRUOA7ygWFRKbU5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EZXLrB955e51Ix81TSW3GgzQgDaAqenw5V6VSOB1aMg=;
- b=pTQw1tOnnwvKZHdPkzDRDSly5m3OdS7CrAUufjjNHGlwYFnwPIdnHZ3OQZcPyD5DtadPrzSb8RmgJNcJsZ+f3+OVMELqQPdc9JhqeyocJv7QGYwzLwb4Z1cjYLcaACdSyOoH+bEDunlq8p1eT+ayzEAaQLzmE75enuBCs/xfnOZGCJ5yP8BAofYi3Y9e9jxNZMXsTQ64Ey+eoDZrEWzsSDyi6eGNZkO0r6ZZQ1hFb3IL2mBdju3fpElKByb2N2V6G3KB4e6C+m2UUZ3+QbU5uULn+0HBfu/HJCnx7tHwpzNmDkNZzGAZKDKFaLiRTRjvKRiIRYTBUT2MlNkkVWo1jQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EZXLrB955e51Ix81TSW3GgzQgDaAqenw5V6VSOB1aMg=;
- b=yscj5PirYBaMuKRw4Iq7imptK5hgbWBEKcFCANm0k/WNo11RQ2raU5wgZ+SZEGS78BM5sv8iF7+EJAg6hZAJZb+ZNxSya01tpi12KTFW87cTunGniFXsLM7FQeSyKdjhAUIri3SWU+J7Kr6rV4Ur6EyLzSwd2BvUal17lhiPADU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by SN7PR12MB7417.namprd12.prod.outlook.com
- (2603:10b6:806:2a4::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Thu, 24 Dec
- 2026 08:21:01 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 08:21:01 +0000
-Message-ID: <cb42aae9-86e5-4b51-9e3f-1dd65dc94f1a@amd.com>
-Date: Thu, 24 Dec 2026 19:20:52 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Jason Gunthorpe <jgg@ziepe.ca>
-Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
- Leon Romanovsky <leon@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
- <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
- Tom Lendacky <thomas.lendacky@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>, driver-core@lists.linux.dev,
- linux-pci@vger.kernel.org, kvm@vger.kernel.org, patches@lists.linux.dev,
- Jiri Pirko <jiri@nvidia.com>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca>
- <7994ee73-84b6-49b2-9ec1-9693dff84dfc@amd.com> <yq5amrpv437f.fsf@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <yq5amrpv437f.fsf@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY6PR01CA0086.ausprd01.prod.outlook.com
- (2603:10c6:10:110::19) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4G+U0u0
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-56074c14164so27503971cf.0
+        for <linux-pci@vger.kernel.org>; Thu, 24 Dec 2026 01:24:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798104271; x=1798709071; darn=vger.kernel.org;
+        h=disposition-notification-to:content-language:thread-index
+         :content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:in-reply-to:references:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MEE0351ec/3fX2Qtra9P4phRCFFA9SvYpEvhQ03ZTu4=;
+        b=g4G+U0u0bcd0ZwL9WjZ9URZRIjltfCYXzqPHSjwMx/BEjEUt7unjP5+3K6YzNvqcR0
+         oeWJZ/wRR4xu1Zr2ZyB4wdqsk3uws2/DMz0SM1b0tY/FMakdx2q50OVOaMqTYbpx/u5P
+         +uWLkU3Y4j/F/gew08Ba11xJQ8DWvf63DZEsi9DKjDdiFHVQQWN1CWJzn8xiqnB+LH5+
+         xCOe0gmliRTL/qFVuAAbELEn4oI2KY8Lq3Y/VFNzee4zuoXjmvFJGYd1DQ2OGXlQqddI
+         Dxo4+zrZM/euoLDOEee1WYDOwCmhpOi7rUBYVRWux2hjULSEcb4QDlyY9q/O2HUCZ+6d
+         fOcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798104271; x=1798709071;
+        h=disposition-notification-to:content-language:thread-index
+         :content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:in-reply-to:references:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MEE0351ec/3fX2Qtra9P4phRCFFA9SvYpEvhQ03ZTu4=;
+        b=GrSTpdUcLzZhPpLX5evdlqSeyl6FIKqspg4DRLwZJWG9AeL1aFi1fk/f2tbbDAIJiD
+         owleY3bLES9mARxaan+j+cHuW4kNv+cxdheA0UXGpDGQKgQX7gikv+7/2c44Sz2CYN8n
+         GHjsO7S99hwINJs/5mM/HveGF7w/Vu5Kz58caexVUmHvkauI/Jf5Umead3U596Lr3Fs/
+         J4XLN66xxP7rRvGZsvpPqfLYcFMZrKQXfVrkd+axPhH6g/gXlitdL7WqQsrsvsBkrovA
+         cQsyzqeceEANCICHNZPO7Dqm8R8w0jwdD5YW6lFIYgzmsQ7Sx4taUNVE5kk5kVzKvZn6
+         qHMw==
+X-Forwarded-Encrypted: i=1; AL+hErFX10Hf3sd7qh4kq18FZp9cahULL/PIfsa9BZZ9n+uG+J5+U+2oNQNDnvit53sbpkDcQjccgNHM/hQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+IK3f738SfQsqTbXZXcW8i6iBb+flgPgGBKAYo11Y1GBp0mXw
+	6GTtIqTAna//qeL47cvIscWdYkPj4GurokblthPyU6vC5q/v4LxryfIW
+X-Gm-Gg: AZFdTZelFkwXBR7tGVNqWS3+RztseDRENvDruWyiTokXC5MgyPZpkhBqwhK205xJdVZ
+	VgPMEi1FsJZDxszUdiI6mTrFv9bKgGSJVxaxMll1ANG+dazZtlWx1q86e3hCOddiRrC+vBGHUxI
+	z82VAcDQbW0zkhvZd4DTHJhOSZDmK+yfdlvzVenGxh/VFnbx8Op7dquQt9dNfSqbVyfGWGqkSu8
+	WtwUt2R2eo5BTuEZ/bHrMNdZ5/m1LfcNWPAFvJDhTJOG/cnlSyWfaaJWqfp77HMcyIKBH+VJwOk
+	qmm8DdGCdswX8vrzvfKZgGJiQYnqtISo3RFq3cZPQOnSNKDLgQehaYIWixQE1kuVdSYBT74F2+a
+	zCfDMslwxokUwVY2Q94JZQjKYL4yOP/n0QByIfFRbc9wL7k/biI8Cj6BtOltDIavBSNjUzQzel9
+	OTbAcAq1pIIUnqjHWvdr24uVhB2EjCaT09Oaxx/BlypPzBx78DMi9JlLRnuyi1/ACyHFtcNmhgI
+	i1gNz8+BwXBJwM4UfYX1lZ9YRHcSpi/sh3+CwT/x7ZHXKeMzr8wakEs3xQ+DAgABk25aEFr5A1/
+	z1BXjHB/MXpcZ4l3y7nwN5rli77kxJAouDKSNE7pHlbNMqtq8uexOZKm/tA9tw4rSgRTGNZ2UE8
+	m7fjDLXE4PJPUTJyNpjEy6/PH9g==
+X-Received: by 2002:a05:622a:1a83:b0:55d:3669:e04e with SMTP id d75a77b69052e-5608f45de6emr132511831cf.22.1798104271607;
+        Thu, 24 Dec 2026 01:24:31 -0800 (PST)
+Received: from HEXAGON (pool-99-250-26-42.cpe.net.cable.rogers.com. [99.250.26.42])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606e99ffffsm131854181cf.13.2026.12.24.01.24.29
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 24 Dec 2026 01:24:31 -0800 (PST)
+From: "Joe Curzone" <jcurzone@gmail.com>
+To: "'Marco Sousa'" <marcomsousa@gmail.com>
+Cc: <superm1@kernel.org>,
+	<Alexander.Kovacs@amd.com>,
+	<lukas@wunner.de>,
+	<westeri@kernel.org>,
+	<mika.westerberg@linux.intel.com>,
+	<bhelgaas@google.com>,
+	<rafael@kernel.org>,
+	<Shyam-sundar.S-k@amd.com>,
+	<linux-usb@vger.kernel.org>,
+	<linux-pci@vger.kernel.org>,
+	<linux-pm@vger.kernel.org>
+References: <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAACGgAs7uHMuQoPHVVNZl55KAQAAAAA=@gmail.com> <CAHRsBfaCZtrPNnDrofBX2gHLiY0q2_f++_cwji5ZCTCja-7Y3w@mail.gmail.com>
+In-Reply-To: <CAHRsBfaCZtrPNnDrofBX2gHLiY0q2_f++_cwji5ZCTCja-7Y3w@mail.gmail.com>
+Subject: RE: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add causes D3cold->D0 failure and hard hang
+Date: Thu, 24 Dec 2026 04:24:27 -0500
+Message-ID: <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAABlhsIB2+iFT6fIP+LruJG+AQAAAAA=@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -111,106 +110,195 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|SN7PR12MB7417:EE_
-X-MS-Office365-Filtering-Correlation-Id: f9696f54-5732-4bb4-502f-08df6196d859
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|1800799024|376014|7416014|23010399003|366016|22082099003|18002099003|10067099003|3023799007|261102123227099003|261022105027099003|261028144727099003|261021121427099003|261026140227099003|261026121527099003|56012099006|4143699003|11063799006|6133799003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	wzN2K7md4gUJBqv8CJeYAebylOY6NyHNnrXDfoBD4gcDwoavqjMgq4Cc8v3oBDOxOis4uqpFl9/OyU8iwOsUEdt0TS1PYbCnIyeYmWv9Z/b7DfRU4+SkDsr9i/Obr7J/G5vEJkJ+8Djwf6tXc4SWxr6IV3+CIBtKwiWR8iv8MdsKPB61Ibmx/CNdSEI9cq2i5rDMLSVsV3dEagI+PFDCGP3xNrFS/HHRJATXgPrXc4gswusokaKOf0daa3fplLZXjcmCYr0T0AXHkt1+jllCOY67jvAPSNPWwyuHJ3rHK2Zw4ys9gZjQcQOodaNW+sAj0z4LJ/lFCWGzRbcPY/822MBVFL7jW2Fc93l6lVL6kftC9cbKxWDXrlj1PpLBKHp3JIwhGjUGZr/RRoEEHALm/YcaMgqi0+vY/+8ClfbavAZ8LWUzDzHhHH49CaQMFL9tTLQH9lTXExF1kL+TfgE3Zo9OXjbQR5ljX046Kk1TpsYVKHeykEbue7OnHuuQzapS1dVFsfix3qf7DrNthVZ3AUJegsgabLnqgJiGycquThg6dMP0I+n76PrYmbfoz94U+70EK7sOOSA/4MA0ad0TiA99pXMBC/gYXmwCflRkdKqNPrrY20M0W/f4z6GpTEqFSkInpXSWXkgzQp+rlSg8vJ2eH3v065OQocOFV66FpiE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(376014)(7416014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(3023799007)(261102123227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026140227099003)(261026121527099003)(56012099006)(4143699003)(11063799006)(6133799003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bWhhYjZXNmhzdUNEOUFZUDBNMG1QVTg1RlVTWi9FU1h4SVRMQjlIUzhhKzZQ?=
- =?utf-8?B?NGN1UU5tRitsRFczc0Z4SERPSzFXZW04bU8zelhCL21PNlVFL0tWUEtlMjBv?=
- =?utf-8?B?amZZV1pSLzJneitvRUswUmtvOXAzdHo1aEZtMStHR25DeTBUbHZDSnlaS01R?=
- =?utf-8?B?cVdlTStmVDJCc1kzTC84b0tvNi92M1dBT2xkcHZzUityNmsxSVRDQ0NxeFli?=
- =?utf-8?B?QWxzNXNBM29HOVAxcEgvVW1MS0xRNzE3eFg1YStqY1g3QzJLc1B1dUN4U1k5?=
- =?utf-8?B?M1NQblQ4S2pGZ0ZTaytieHFaZGh3eEE5eWZIT2hseTJ5MytKZnhEcWFwYlpi?=
- =?utf-8?B?TitDUWVhdkd1NzgyTVA3dzlKYVBtc3JKNndhVzVRNVg0T0Nlb2dLUzl2dVlG?=
- =?utf-8?B?empLUXJXRGZYNWNWWllOWDFyZ0djcTQwRU5XSmNBV1owN29lYVkzWG4zaG1E?=
- =?utf-8?B?dFhYU015SVdWRWhTUncrQzQvbnFsNkdVUm5uQ3o0aGp6SnRYdFdldGJsZHRY?=
- =?utf-8?B?dXlBWkRXdUMreFd0cmJHTE10NmFVNWRJYVRJSGVKN3VGSStPNWg5RElJbW1G?=
- =?utf-8?B?cVV3enhoTDIxdUtlTC9GSi9hOTA3SGFiODJ6N2hPSFVJUUcvTndwL3Z2dHJh?=
- =?utf-8?B?dklQN080RGl1UWtUNWw2blFqNjliUmhXYldOeVBtQjdSdE10eVEzRlpUUkEz?=
- =?utf-8?B?bEFYVEtqNzlyOUlxMUF3MnZzVXJtZEoxYlJmeXp4TEg3N05BTmhJR1NOQTMz?=
- =?utf-8?B?UklpM0FQVEVtM2U0ZnkyYXFFMlMvU2NiZklsMGpqVUVsVS9TTHF1YURjWDRx?=
- =?utf-8?B?bm1BK2kxUThoZmZUNzh1NUc5eitiOHo3ZzdhdTRmNk40dThuVlF1SkgxanBx?=
- =?utf-8?B?NmR4R1dET1hCSU5NeERpSk1ZZktnMDRwMzEwWVVaaGMvb2YxbW84czM0YnlB?=
- =?utf-8?B?aFk2S0NUYVN1ckp1TUhFOXp5anMxTThWNkJ5ZGxBNnZqKys1S0NXeTFkUVFN?=
- =?utf-8?B?bHhzN01qWkpuTFR3ajZwTmlUUmhXZnB1UWJYeHlQN01vR2N6VzVFWVZhT3ow?=
- =?utf-8?B?U2VKNnNIYnhuUVcvZmxMdWZuVlFZNnR0ZlJDWkN6MzRlZjJFcG5NZTRGY3lT?=
- =?utf-8?B?TjAxWSt6cHNNbE5pSzlmRmFLL0ljNnFiQ0FBdWNtNGw3Skx4WTFCWWZvTFZR?=
- =?utf-8?B?TFJqUXRyRFAxVnhkMVp4SjVNUkZ4bkZtZnRwTk5aS0hlcVF5TzRTbmsrdGRL?=
- =?utf-8?B?ZnRrZUd2VlJyN0lzRmNSRXFNN2hPemN4b0QyRkR0ZVc4NityZTBuallzcytR?=
- =?utf-8?B?WFFPbUJleVBEZU9USXZwMTVzQzVuVlIwM2Y1N0prdWo1czlyZk9GLzF6SW8x?=
- =?utf-8?B?U1FKeWhFTGg3YjE0RkxyZkR0bk9zWEZ2Sm03T1k0N3JZd21KbUEvWElKcDZX?=
- =?utf-8?B?cnZPVy9BMGsvUVdkc0diU0FwU1pWZ1FCNjhsYUFLSjlJSmxVNFFXWnVCUG1i?=
- =?utf-8?B?U3NaSTlmOWYrN0dtWVp4NnZyTmp6VUtTbkI4YkxOVWRKUUJmL0dPT1Z2R2RO?=
- =?utf-8?B?UmhTVXpqYVZ6eEViWFYzRk13ckxZUmgvT3VvZFgyU0FpOTM2U2NYc3BYb3NV?=
- =?utf-8?B?TDZQOTdjaUlrLzFSa3ExK0hzSm94anpXRVRZeHlvaFE2cUhWZHN4d2Zzdi8z?=
- =?utf-8?B?V2xUbGNBNXMrLzRTSitWN1Fyc1RmTmJIY1FPZjNKbmk1OEFNRXpkTGliL2hU?=
- =?utf-8?B?RG90T0NPZFJFMXYyK3ZKWk9XMHFNV0RtU094SFQzUEd6Z0Z0WU9Bcks2amxw?=
- =?utf-8?B?dnprclkxaWYyT3ZEYkRRRnJGRERUL2dQdndmWFVDMTJFOVB4OE8rYmJFbnVl?=
- =?utf-8?B?S1pUbk9qMHI1R0NvYnJyN0s0MnAwUkNRVDhLWXc4RjA3QUQrK0UxNG9RVnps?=
- =?utf-8?B?dEVaWEJ5UVg1ZHdsZEpSd1VLTUpzS1FDYmdZNjhDQ3UwUWVrTk9VbXcyOURJ?=
- =?utf-8?B?NWM1ZWFGSUNyYVIyZkVEb1EzRGhpSWVIZmZqYitTNGNhL1ZxbDNLdmwrcUo3?=
- =?utf-8?B?OWRFSWdjL3RVNFA3cmRYSk8wNVhCWTZtOFB2Uk1GQTJ5MVNndmxXdnM0Mm1u?=
- =?utf-8?B?K012ZGtVMjdRd1M2MTlqenNSR0w3QU1sdUlEdVg5dUFCU0NySnVSS0xBUHRh?=
- =?utf-8?B?ZHg1VzdFK1p0UGZyN0dMNWdGR09ETkdkQU90QWZtSHBYZWtJWloweEsyeElD?=
- =?utf-8?B?QWEvdlJnSmRXa1FzZUdJYU0ycFBOdHQ4bnArd2dJSENEZHJBTnVIelMxaFYr?=
- =?utf-8?B?MndPck1zNGJkczE0dEdHT2RNcVV6ZnFpZGErSWxSNzZYbGovS2hMQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f9696f54-5732-4bb4-502f-08df6196d859
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 08:21:01.5282
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Ca9UQUtzv8w0sEohqT1VJkkSxJKYiXIBUO/1dOjdd3FgoPk1RCvClH6r4W75t1vJnCixjGfSbpsEa4gEBvN0Tg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7417
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQHrgog6JCGorIXmzzfVROCV0xRJYgLi409qtzj0qvA=
+Content-Language: en-ca
 
-On 24/12/26 17:12, Aneesh Kumar K.V wrote:
-> Alexey Kardashevskiy <aik@amd.com> writes:
-> 
->> On 24/11/26 02:27, Jason Gunthorpe wrote:
->>> On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
->>>> A confidential guest needs to lock a PCI device before collecting and
->>>> verifying evidence about it. Userspace also needs a way to unlock the
->>>> device after use or when verification fails.
->>>>
->>>> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
->>>> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
->>>> lock callback. Unlock calls the matching driver's unlock callback
->>>
->>> I thought we agreed not to do this in sysfs as we worked through the
->>> SPDM stuff?
->>
->> About this one. I am looking for a place to report the current TDI state, in both host and guest.
->>
->> sysfs? We are moving away from that.
->>
->> ctlv? What would the ctlv call look like? Unlike evidence-get, I want
->> that to trigger a request to the device to know the actual status.
->>
-> 
-> 
-> Below is the SPDM state changes with my series on the host and guest.
-> After each operation, I query the state using:
+Thanks for the suggested checks. With D3cold disabled on Strix Halo,
+GPE 0x1A and the root port's wake count each increased by one. The
+port stayed in D3hot with no PCI child for 60 s after I first saw
+the router authorized. The shared PME/pciehp IRQ count did not move.
 
-> 
-> ./ctlvctl/ctlvctl --spec-dir=./ctlvctl/specs --output-json exec attestation/attestation0 spdm-get
-> 
+ASUS ProArt PX13, Ryzen AI Max+ 395, BIOS HN7306EAC.314
+Debian 13.8, kernel 7.3.4+deb13-amd64, system fully awake throughout
+0000:00:01.1 [1022:150a] rev 02, standalone WAVLINK 10 GbE adapter
+This run covered one port. I did not apply the proposed patches.
 
+FADT bit 14 (PCI_EXP_WAK) is 0 (checksum verified).
+/proc/acpi/wakeup showed
+  GPP0  S4  *enabled  pci:0000:00:01.1
+  NHI0  S0  *enabled  pci:0000:c6:00.5
 
-It is not the live device state from GET_DEVICE_INTERFACE_STATE, it is what ctlv managed to do but a malicious HV could tell the PSP to bind/unbind/whatever, bypassing ctlv. Say, how to make spdm-get notice the device is in the ERROR state right now? Thanks,
+A static check of SSDT20 (checksum verified) shows GPP0._PRW
+ending in Return (Package () { 0x1A, 0x04 }), consistent with
+GPE 0x1A and S4. I did not invoke the method.
 
+I set d3cold_allowed=3D0 with power/control=3Dauto and unplugged the
+adapter. The baseline was 35 s after removal. Time zero is when I
+first observed the same router authorized after reconnecting.
 
--- 
-Alexey
+  Sample          State   wakeup_active_count  IRQ 31  gpe1A  gpe0A
+  Detached        D3hot            7              3       7   6623
+   +0.001 s       D3hot            8              3       8   6629
+  +10.047 s       D3hot            8              3       8   6633
+  +30.028 s       D3hot            8              3       8   6633
+  +60.085 s       D3hot            8              3       8   6633
+
+All samples showed runtime suspended. GPE 0x1A was enabled and
+unmasked. The last detached counter sample at -30.783 s matched the
+baseline. I cannot tell which device triggered 0x1A or whether PME
+polling was active.
+
+My D3cold wake helper skipped its config read at +15.303 s. I took
+the requested 10 s sample and waited until 60 s before reading
+config space to allow for a late resume. At +60.106 to +60.115 s
+I ran
+
+  lspci -A linux-sysfs -D -vvnn -s 0000:00:01.1
+
+  Power Management version 3
+  Flags: PMEClk- DSI- D1- D2- AuxCurrent=3D0mA =
+PME(D0+,D1-,D2-,D3hot+,D3cold+)
+  Status: D3 NoSoftRst- PME-Enable+ DSel=3D0 DScale=3D0 PME+
+  RootCap: CRSVisible+
+  RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna+ =
+CRSVisible+
+  RootSta: PME ReqID 0009, PMEStatus+ PMEPending-
+  MSI: Enable+ Count=3D1/1 Maskable- 64bit+
+  Address: 00000000fee00000 Data: 0000
+
+At +65.174 s the port was still suspended in D3hot with no child.
+The d3cold_allowed=3D1 write ran from +65.174513 to +65.618577 s.
+The first sample after the write showed D0/active with no child.
+At +65.821 s both the PCI bridge and the Marvell NIC [1d6a:04c0]
+were present. Wired connectivity recovered. IRQ 31 stayed at 3.
+
+I am excluding recovery after the write from the native hotplug
+result because d3cold_allowed_store() calls pm_runtime_resume().
+In my earlier D3cold test, enumeration followed a four-byte config
+read. Here the port remained in D3hot for 5 s after lspci.
+
+--
+JC
+
+-----Original Message-----
+From: Marco Sousa <marcomsousa@gmail.com>=20
+Sent: December 22, 2026 6:32 AM
+To: jcurzone@gmail.com
+Cc: superm1@kernel.org; Alexander.Kovacs@amd.com; lukas@wunner.de; =
+westeri@kernel.org; mika.westerberg@linux.intel.com; =
+bhelgaas@google.com; rafael@kernel.org; Shyam-sundar.S-k@amd.com; =
+linux-usb@vger.kernel.org; linux-pci@vger.kernel.org; =
+linux-pm@vger.kernel.org
+Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp =
+hot-add causes D3cold->D0 failure and hard hang
+
+Hi Joe,
+
+On Fri, Dec 18, 2026 at 02:13:55AM -0500, Joe Curzone wrote:
+> I can reproduce a similar USB4 hotplug failure on Strix Halo with a=20
+> standalone Ethernet adapter. The laptop remained awake throughout. I=20
+> have not tested the s2idle hang.
+>
+> Hardware and software
+>
+> ASUS ProArt PX13, Ryzen AI Max+ 395
+> BIOS HN7306EAC.314
+> Debian 13.8, kernel 7.3.4+deb13-amd64
+> AMD USB4 PCIe root port 0000:00:01.1 [1022:150a] rev 02 Wavlink USB4=20
+> 10G Ethernet Adapter (0x25f, 0x342) Marvell 0000:03:00.0 [1d6a:04c0],=20
+> atlantic
+...
+> Could you please include Strix Halo in the investigation and consider=20
+> the awake hotplug failure independently of the suspend issue?
+>
+> Is there a proposed patch to test or a specific diagnostic trace that=20
+> would help establish where the wake is lost?
+>
+> Please keep me on Cc, as I am not subscribed to the lists.
+
+Thank you for this very clean reproduction on Strix Halo. This is a =
+great data point: it confirms that the stuck-in-D3cold root port issue =
+affects both Strix Point and Strix Halo ([1022:150a]), with standalone
+USB4 PCIe endpoints (not just Thunderbolt docks), and breaks normal =
+awake hotplug independently of s2idle (the mid-s2idle pciehp hard hang I =
+hit is a downstream consequence of the same missed wake).
+
+Quick recap of where the investigation stands (also tracked at
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222327):
+
+- On my Strix Point system (ASUS UM5606WA, BIOS 321), FADT bit 14
+  (PCIEXP_WAK) is 0 (Mario confirmed his Zen 5 machine also omits it),
+  and testing Mario's PCIEXP_WAKE_STS patch (even with the FADT bit-14
+  gate bypassed) showed PM1_STS[PCIEXP_WAKE_STS] never fired.
+- In a D3hot vs D3cold test (setting d3cold_allowed=3D0 on =
+0000:00:01.1),
+  the port DID wake automatically after USB4 PCIe tunnel activation and
+  enumerated the downstream devices, BUT:
+  - Its native PCIe PME MSI IRQ count stayed 0,
+  - ACPI GPE 0x1A stayed 0,
+  - wakeup_active_count incremented (woken only by Linux's 1000 ms
+    pci_pme_list_scan() software poller reading PMCSR.PME_Status),
+  - lspci -vvnn -s 00:01.1 immediately afterward showed:
+      RootCtl: ... PMEIntEna+ ...
+      RootSta: PME ReqID 0009, PMEStatus+ PMEPending+
+  So hardware IS asserting PME internally on 0000:00:01.1, but no wake
+  interrupt (MSI, GPE 0x1A, or PCIEXP_WAKE_STS) ever fires while the
+  root port is in D3; in default D3cold, pci_pme_list_scan() skips
+  PCI_D3cold, leaving it stuck forever until something touches config
+  space (like your 4-byte config read or lspci).
+
+In the meantime, as a temporary workaround for unattended systems, a =
+small udev rule triggered on SUBSYSTEM=3D=3D"thunderbolt", =
+ACTION=3D=3D"add|change" that wakes 0000:00:01.1 (e.g. toggling =
+power/control on->auto or reading config once the USB4 router is
+authorized) reliably brings up the PCIe endpoint on hotplug and also =
+avoids the s2idle hang.
+
+Two quick diagnostics on your Strix Halo (BIOS HN7306EAC.314) would be =
+very helpful to confirm it behaves identically to Strix Point:
+
+1. Check whether FADT PCIEXP_WAK (bit 14) is also 0 on Strix Halo, and
+   which GPE/wakeup entry GPP0 uses:
+
+     sudo cp /sys/firmware/acpi/tables/FACP /tmp/facp.dat
+     iasl -d /tmp/facp.dat
+     grep -iE 'Flags|PCIEXP' /tmp/facp.dsl
+     grep -E 'Device|GPP0|NHI0' /proc/acpi/wakeup
+
+2. Run the same D3hot hotplug check (no reboot needed; avoid running
+   lspci until the final step):
+
+     echo 0 | sudo tee /sys/bus/pci/devices/0000:00:01.1/d3cold_allowed
+     # Unplug the USB4 Ethernet adapter, wait ~30-40 s, then capture:
+     cat /sys/bus/pci/devices/0000:00:01.1/power_state   # expect D3hot
+     cat /sys/bus/pci/devices/0000:00:01.1/power/wakeup_active_count
+     grep '0000:00:01.1' /proc/interrupts
+     grep -v '^ *0 ' /sys/firmware/acpi/interrupts/gpe*
+     cat /sys/firmware/acpi/interrupts/gpe1A
+     # Replug the adapter, wait ~10 s, re-read the 5 lines above, THEN:
+     LC_ALL=3DC sudo lspci -vvnn -s 00:01.1 | grep -A3 -E 'Power
+Management|RootCtl|MSI:'
+     # Restore default:
+     echo 1 | sudo tee /sys/bus/pci/devices/0000:00:01.1/d3cold_allowed
+
+   (Note: if gpe1A already fired earlier in the boot for an unrelated
+   device like XHC3, pci_acpi_wake_dev() may have already cleared
+   0000:00:01.1->pme_poll =3D false, so reporting the gpe1A count before
+   and after is very useful.)
+
+Mario, Alexander, Lukas, Mika: gentle ping now that we have an =
+independent confirmation on Strix Halo (1022:150a rev 02) breaking awake =
+USB4 hotplug as well. Any update from AMD's side on 1022:150a D3 PME =
+wake routing (or Alexander's test)? If there is a v2 patch or a PCI =
+quirk to test (e.g., preventing D3/D3cold on 1022:150a when FADT =
+PCIEXP_WAK is clear, plus guarding pciehp_runtime_resume() during =
+pci_pm_suspend()), both Strix Point and Strix Halo hardware are ready to =
+test it.
+
+Thanks,
+Marco
 
