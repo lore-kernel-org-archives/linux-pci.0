@@ -1,64 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798069450;
-	b=4LYsCuWYiPsryZC1f/vwgJjuuXnYO+QWqmv7KZidldcNKpDCfXN1B2Gk7PuwHfexcJX3
-	 vWQRjt0GYfm5V+Jg0siWFpLah/wb3S+NtAQLiQlPRsug6oZekZ2fx24gGEtM26PLpYrif
-	 1nFf5xx6yjazEf10gjcCd3VS76JOSdp36SN5epDOEXZ1q2PAZGYkGDEvSNLp6E9Sl1xxF
-	 Li5yhU55spLK+6Mpa2m1nF2YxbnPqjm2DDS4P2uzhOtnh34t2cyIGHMiorik4z/nL+6/2
-	 3D4EDNwQuEsOZRzWleJ4fTdKE4Acu45g99Y0Hgy9lNjP6SNa+OC61o1YRIDmWtxDltA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798069450;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=3EjJ7XUDmojpNWxSNTI49A1tLrqWxKVj+BzZ8OECnF4=;
-	b=sbxndWbg4idfCnAldhOVYl39HSL5gMjlv6+reqMyTm1lt5sjqJAkxbrxCnUZdOZuEuue
-	 ImQh0ZhJbth+7QnJ5IEumjCdfu4sE/9h3uR7RcqDzWMtB3CqXsUqgUHqLMJqSWoSLBzg5
-	 AGsC8I8r6i15H4qrvwxrYZB4ROW31oTLIQ6E1ZKcMGufNuMkrtvy4Is5NK8XdmVeZ2EIl
-	 IvE87dGTTU1ASOjkKo0JowwqZBHT03PGQEtDqVE3bOS+n5F7v7CkzWsdTtQPntmOYyFsX
-	 swfADWW4ERKJlycny8nUZBqHGfpTnVbynNGDhTelcQUgtYew0UX8v4BzHkJWbxpf1HQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaE7oNqI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798071314;
+	b=Twew1/Y8C3SHSdVovFDPD1Fb92tjOHAyuhTNuSWx8K2BYY/QQSDuDS+8H8avpa5fWJ5H
+	 zeeT3bFNDNqOV5ZZf613CbjnGx/5bfjUbIoAlIif4HNPlZo9pDFuEX85ltq1i58/XK90N
+	 ClN+ahr7Ng+oo640IyEDfia8z613S3iogw7rnUet3Dvcg+qFvDMK9i/YLpHeVilpll8ZB
+	 SeRoU5KmXlLWB+GelooQzKjWfAgvAXc51pW2zd+oMPTpdfif2j4akNw7HNkuqbH8uudL7
+	 OX5ROXxz8MAXIsjj0l15JN7csM+X42SiazqtfBl6oU8Lr2LIrcw7dMlvNCld02Y8GlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798071314;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=m8IRPwzGWvrCpZCpsVP92Xr2cx20Vpbe5jttDh2puNk=;
+	b=yCPL3JZDC7VqADh9kNWn7Z+NX0ngIqdTurkPEz0lXX50MpJWeXhcnhOat4wDsVEV0Gwl
+	 VsS14x8KGDe4CaASoYGDBj8KNSaBVJ4NwGUCj14lUxDENKXMOQr+iSh0Rm98b1M+O9+wF
+	 Z+n/ih74agBp7zjcS5h6PJXstXzfB2ox9h7dqFvcb7HxaxQeVBNsEEOUKPmRzNSAS8A7i
+	 CyNJ5iJ2soQla2ejXWzDTg4aacMxCWc17ZLwOpBMcYvVDsk/RE/PFGRYxQxX4CJknONtP
+	 EMbbdrU7wcErw6laeLXn8B5E8wSVpL27Y8c9GSM3+uFoa2RolAP0C09FxWGkXQt9dNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NOdX37Sg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.15
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011015.outbound.protection.outlook.com [40.107.208.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67763606A31A;
-	Wed, 23 Dec 2026 23:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A06C606A333;
+	Thu, 24 Dec 2026 00:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A06C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaE7oNqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D8B81F000D9;
-	Wed, 23 Dec 2026 23:44:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798069450;
-	bh=3EjJ7XUDmojpNWxSNTI49A1tLrqWxKVj+BzZ8OECnF4=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=FaE7oNqIJZoIeS4zYz/C9bEg2alH/NgFKfTHURc8ISb1Ru13M3sIdV4I9/8a8MVBE
-	 ld4ZG+T1MMmF0B5NcI6z31nOpP+vO6sfGvytrhPg/0bpLSBssNbMzb5hvk1GrMqxN5
-	 slFXNMoEbi5orqOb9RzbDZc+Ey1usAWCwJ2fqyH9Wn2iGaC8eMWwNptqCAiaABon4N
-	 cJFYNxTpnHIQtwDd1PGBKpEla2tijNASmVkZVE0Vh2aaCF1Po+s/JvGlF9hJcscOEA
-	 bsnRt7Tt0vqtldlARWfN267YC/BaiDAeLjn9qWrFfPlLxlCUYFMTg69atA6Bdq5c/x
-	 02VEwDqT6ArFg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 330523808236;
-	Wed, 23 Dec 2026 23:44:10 +0000 (UTC)
-Subject: Re: [GIT PULL] PCI changes for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261223210358.GA4064065@bhelgaas>
-References: <20261223210358.GA4064065@bhelgaas>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261223210358.GA4064065@bhelgaas>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git tags/pci-v7.5-changes
-X-PR-Tracked-Commit-Id: 071015ee3d5a98e7b89bbce76b6c5fc854d38f43
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
-Message-Id: <179806944862.2043122.16794645128262576500.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 23:44:08 +0000
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Manivannan Sadhasivam <mani@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Arnd Bergmann <arnd@arndb.de>, Niklas Cassel <cassel@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NOdX37Sg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=coGLXT+zvHhD9203pEf1bGAxYjgF8gCwxNAwPHdy/7Ilyts+KKVtOoficE+P8dSyaLpaZQ+ieaiPjxtSeY/4DqPyYSTysDeDAZfw9BEHqiKcy6xxfhSsIt19t2mpt/4ufRuSIKgsgq6YmjbkLBoD57oSOhxCj8M7UthahAQOsbNuQi/K4OXyWqkBMs6ns9Umrja8DROgGNeTGMSbBgJxH9L6jjbl8Zbhl1oVbq5XbHe2msNvVxhmqHuJ9kuTuWW5QNvDfiNf+QZtPuGazPko6e4Wc+EWcIEr2UbBkf16aW1vdDmIzt39RX7DNAUZScLRXoYldhIMCrIB0i8nkJwecQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=m8IRPwzGWvrCpZCpsVP92Xr2cx20Vpbe5jttDh2puNk=;
+ b=aiGQAAaFWz8781HycWzqrtjAhoGDF7XqaEXVWtDxpn/1O8NyQBvrDRCAv+9WfiRxGZcEsW7ZnrHv6vNnhnHIkJmajIQ8TDPMyIR3o0A72RlScS9ol8TQdgmhYD61YwnoBitdp6Ig+3hcpyKZnmCvfkuyrSFN6AtFv9TTmCN62Z6+Fc2eNloNs9/nDFbn2NSw9vi0T6vfEu8lk21+QlEJSfgZSrA0tKm9heq3CQTnUnwI1GdA+wmjDCnu9XoNRVC0KqMNhunUwSfFZQv9GqLCRsSHJqM7/JsN665rtm5nrXRuWO9X2TkxyNyj/PzcJn99uvOFmHiZ5nqLwJ3vHRZtDQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=m8IRPwzGWvrCpZCpsVP92Xr2cx20Vpbe5jttDh2puNk=;
+ b=NOdX37SgMkYjedIBm+wL6tyJHLLUWeU8bz3q5Ek1qbFGb/xCeUQ3vxiJmJyJB9ZxMt08T6SG9zy3CuzVLHjB0sdngNsh9Xsvn71vOiA03zBQ5vNgLeBFYUwL54/43i4CNMkmmH/IL7D23nWc7hHu33ThheMPVHQc7vGENIvt0bE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CHBPR12MB697279.namprd12.prod.outlook.com
+ (2603:10b6:610:36b::24) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 24 Dec
+ 2026 00:15:11 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 00:15:11 +0000
+Message-ID: <7994ee73-84b6-49b2-9ec1-9693dff84dfc@amd.com>
+Date: Thu, 24 Dec 2026 11:15:02 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+ "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+ Leon Romanovsky <leon@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, driver-core@lists.linux.dev,
+ linux-pci@vger.kernel.org, kvm@vger.kernel.org, patches@lists.linux.dev,
+ Jiri Pirko <jiri@nvidia.com>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261123152738.GF179082@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0172.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:24a::19) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -67,16 +109,109 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CHBPR12MB697279:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9345af51-7228-4c8f-224a-08df6152f95c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|7416014|366016|1800799024|10067099003|261021121427099003|261021135927099003|261102123227099003|56012099006|261022105027099003|261028144727099003|261026121527099003|11063799006|4143699003|261026140227099003|22082099003|6133799003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	tIwWDKLbIIoqwvVTEjEH0rg0I7hRoyGRtBTT/Dnq4GJJmDzM+Aw2o5QvwDdvTWFZ0IQ3z7r8t5Kjr98uZY4Vls30ToI8ZSOMDbzHz/cA1Cjx5ySpktdRAMNJ04T6RzEsbJqFL6l3v1Dxk/MT0qjMDYjcFXhDZfSbybAAVQPloCyXt9nSJzwV+MzK5iHNNly8GfAUgnuhMhpvaAh4zSiCu/OjU1xiu4319tgWf6Ai9lcTTZQD3PCzpD8941GqYZqqnuW+Y+tCp7UHsLm9RF9QZyLbaMVXIWRZR8M3/4UUvTYt7EwRTluRUA0a82AmiC2o8hR5oJVcqlEWySGHA7W0ygwc8iz1iSkhplXRwo2dPBI4dFqx5yrWOwkjKxFR4YnXOPyaYDKOV3Fqy/n8tvQrbZmfjVgT6aeQxVUhP0nD0zZ82L69uDcgMxivR3IErQ2XfcjooHDi7OmIOtVzlY1za1a7ZTtS8Dd2tK4rFUuQuhXMq2C5reC4M1C+dA4XrQ5CIGvWXrieyfuBiUXl4izTw+YJCp0T5Y8/5QA3O2p0ZmvERYrHJ6563c1dCmw10pvT5Z16Gd0/IuSSFbVYOGCl/rIpN+9c3YjlqBMRqbeaE1Z4q0ySPlnhRU/7vFZDp2MhcTxdmTYIit2B+fonigQ4A/nGfb8925FPuvQAbnPIGUA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(366016)(1800799024)(10067099003)(261021121427099003)(261021135927099003)(261102123227099003)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(11063799006)(4143699003)(261026140227099003)(22082099003)(6133799003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Vmo1SkU5eGR2Ym1sUmxBQy80c0I4YXQvMjRiMnJnWEQ2ZTRoMzFzUGJVWXM0?=
+ =?utf-8?B?NFVvYXRPQTlsYUNrUXdHK0JLNHVmY1NOM3FtekR0aG1zb25pNEkzWW9laHFw?=
+ =?utf-8?B?ekN1TUJGVm5FVk5wQ3hJOXhOMEwybWllM1k0cGVOTDFTRDA3YnRpdy9kNEc5?=
+ =?utf-8?B?eWpzL1NyaTBZUklYUHVDeWVtUlBna0c3MDhOKzF3cTJtRmNzTjBaMEI5RUdN?=
+ =?utf-8?B?RnRxUDJHT1hNUWk5eW1nN01IRnovMlo0MTJreHhLZWRVZnlqRldSZWZ2ZjI5?=
+ =?utf-8?B?MGVENGtZOWZlNEhLUkRXWG4rZ1pwYWdBQ3JHdDVmcXNkTFJHRVhkbkRRZjZu?=
+ =?utf-8?B?R0Z6Vm9wZ21YTmFpS1VuZFZOQkZadXRyQTJrbi9yNUdjTFRhWDdMVFpaT2ha?=
+ =?utf-8?B?NUhoanVTcGtqRTF6WllwR2lXMU5JamhpcEhtM2FaYjNoYlA2eHAzMEJyV1U2?=
+ =?utf-8?B?VmQvUTF3SXVJendDNTFGR1lDSzdUUTRmQlpyaGFFcnhTejB1MWFwdEE4UlVw?=
+ =?utf-8?B?ODNhUFcxMFIvOWZaMlQ4bWlISldnZURyZjVnK3ZIWmp2bEVwN052cHBRWGQx?=
+ =?utf-8?B?RElHeDVnV2VFUm9LN0FITGdpWmtJMXhmWVVoVmlDWjFzTCtqUWVuMXg4aXBs?=
+ =?utf-8?B?N0lmZkI3d3ZUVUo0TUkwWUM3U29yZlhnRExodGRIUGhYeCtzRnhZN2dpOXhz?=
+ =?utf-8?B?eTQyU3JSeG9ad2VaZThVNmU1bXc2YktYdDhZZm9CZ294L3ZDSFBtS3FjOW1Y?=
+ =?utf-8?B?T0dGSWVRc2lsanc5TWp3UDhMbFlWL2hld2VpRWZFV0l0TTYxSjNpYm5ibWJ1?=
+ =?utf-8?B?OUZaeUtUTEVHMGhQdnFZQ2syV1p0QzE5QmNYWFdYVXBPU1pROGpIWjdnT01M?=
+ =?utf-8?B?WVZya0Q1R1F4M1pLYXI4VGJkM1VOT1JUREV1bGw0QWxYbFdXVHlVWkxFeFJD?=
+ =?utf-8?B?RjBaNVN0aTRrMm5DbUsvQUVtL29CSE9YUWMxTWhSTzRHWkJjSHRiMU50cUtF?=
+ =?utf-8?B?Q2xMcnplc0xMSEZ3OHFKQmJPcjBlNjkwQUx0MWtVV3hQa3J4cW5LQ21jK3hy?=
+ =?utf-8?B?VWVhNU03cWZidTcrZW1yeGowQjRKazF4aVlZV2pNUzJyN3R2dDJlcEpLVzln?=
+ =?utf-8?B?OUZVL1ZDZ1hTSW1aazZXSVNwazBTcnlSUHphZjdhN3dNVndqMkRjZGRaTW5m?=
+ =?utf-8?B?aUtDTzhpM2RxS2NkUmZQN1R6TndjWisyMTkyNmdaM1lIYVRSR25nMldGc0Y3?=
+ =?utf-8?B?akNwT3ZUR3FQaXJrdTFIVjdhR0xRRnlLOXhaYktQa0Q4K0JXem9NeitHVTJG?=
+ =?utf-8?B?aW5MWlhMdFFQSWk3Rkg3Y1Y0RFNoQkRST1kzd3BIYWZ4VVk0UFlibmVHQm5T?=
+ =?utf-8?B?UjhlZ1pZNnlEZTBtaitkKzU0L0t4aUF5V3F3V0I4NmRRc2dSZzdOZldmSXhx?=
+ =?utf-8?B?YVl5cUJVNmxwM1orYmY2Qnd3cFpxT3dUR0pxdDdHV2hQeVh2aERYMkhxK1Qw?=
+ =?utf-8?B?dStOeVNmUXRKY1FWNkhrTzgrSE9JNEtKTkhHOGdDT1lCc25RRmw0bndYbnRV?=
+ =?utf-8?B?SDdWZmxuUS9vL002aCtHQXF0OEt4MzkycmZHMkdhZVVGa1AvWEpPZEhLd1Qz?=
+ =?utf-8?B?K1FENEdLemU5aU42KzllWnFmWGpwV0lRaFZqeGRaOVRjLzFrREtlbk1wSFd0?=
+ =?utf-8?B?ZXlUM1VyblpHYXpFaEJGMUx1b2FMNk84dEY0SVZkNkszcjVnTW4wTkZydmNE?=
+ =?utf-8?B?Nkt1OG9qL3hzSGt3bWRrc0RzSmRXYllvY1hGMVFEQzZ2bmZ1UWNiRzN3bVhC?=
+ =?utf-8?B?bnFCellwcUx6V09JM1ZKdmhMb1VFeU01Yi9xcGVKZi84R0o3UGVSQ1dGQVBL?=
+ =?utf-8?B?OHpHUlJIcHFOcEE1QUpCOTdmRXhXSjVOa3lqT3ZVSkNPRnA2T2xlQ0wwWDJL?=
+ =?utf-8?B?WmNKWHlLUzd0bXp4SmFwemJQV2dJVGNjb3FZZzJWUWtNRnlVR1NIMEYwNDdn?=
+ =?utf-8?B?WlExbndaZ2YrOVc5OVdQRjl6aXF2Z0YxN3dVUGtkYkg1Mit2bWZFVHRpUGxO?=
+ =?utf-8?B?VmNvYlhPT1pSd2NlTnZPdFEzZjEyUGZQeE1TRTltRjJUSFlERE9ldW1LT2Mx?=
+ =?utf-8?B?amJ0aC9JQmNTTVNrVldaNTF2T09oYlNNZDQvWkJFRGl2Y3BGcDE4VDVSSENN?=
+ =?utf-8?B?S202UHB3NWpaOUlLQytGV2lhZmg2bVppMXkzbXBIVXk2NlpwUmFKM3J1Zi9Y?=
+ =?utf-8?B?VlFqTWZhVnFIVXN3V2E0MTcrTmNDOHU2bS9JMXR4Q1oxRFRxZ0FoNGdFa0lq?=
+ =?utf-8?Q?MrKHV+LMepmTYtu2rD?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9345af51-7228-4c8f-224a-08df6152f95c
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 00:15:11.1258
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: O3HmBE0Dq1ycYLT6RDBQYuiwo71wpD1LkaWl+xwFREoeLGHquQ3w4Rjn/eRlx4ZqnPlCIVe6HaNVq5oClMPYWg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR12MB697279
 
-The pull request you sent on Wed, 23 Dec 2026 15:03:58 -0600:
+On 24/11/26 02:27, Jason Gunthorpe wrote:
+> On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> A confidential guest needs to lock a PCI device before collecting and
+>> verifying evidence about it. Userspace also needs a way to unlock the
+>> device after use or when verification fails.
+>>
+>> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
+>> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
+>> lock callback. Unlock calls the matching driver's unlock callback
+> 
+> I thought we agreed not to do this in sysfs as we worked through the
+> SPDM stuff?
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git tags/pci-v7.5-changes
+About this one. I am looking for a place to report the current TDI state, in both host and guest.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/82b2a2eebcde98efd5791b269cb9b037b57da4f9
+sysfs? We are moving away from that.
 
-Thank you!
+ctlv? What would the ctlv call look like? Unlike evidence-get, I want that to trigger a request to the device to know the actual status.
+
+debugfs? Then, I wonder how would QEMU communicate it to the guest - on SEV it is not a part of TDI INFO, it is a VMM call which then calls the PSP and QEMU accessing debugfs is just weird.
+
+Some may say it is debug aid but it may be useful for recovery in the guest.
+
+Another thing would be the IOMMU fence status for a device, and optional clear(), from host/guest. Right now I keep both (TDI status and fence) in debugfs on the host only.
+
+Suggestions? thanks,
+
+
+
+> 
+> LOCKED should be the 'start SPDM' action in the guest
+> RUN should be the 'accept SPDM' action in the guest
+> 
+> And though we didn't talk about it there is likely some 'destroy SPDM'
+> action that is UNLOCK and UNRUN.
+> 
+> Jason
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Alexey
+
