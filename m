@@ -1,73 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092749;
-	b=GRdDh1sJXiGdGb8qdQ8zbvuHBfMiJXp0THGedDuFYBOz/cEDiHjmi0XcsSMZO+yJb353
-	 t5+xhNAgs61ONShQCinSAT/XXXxpLJkZ09kxxIYCVY1hamqIZ79xxSTrSE1czoqEfD0q/
-	 xbYeUk32vMSK0aIE9PlrkKn2eY8erCALRqy6DM58u3g+fMjRJ5/baTHXyKptoBjqDE3LM
-	 kmWPnDdrcjL9ef6ijgu8W+Sg7ND+DqJpM7KKO8sREejPBRlQtLT2KfhXKoyh1chsac+LK
-	 semoc243sCYt2AjWnJNMWGnuuhu3xzjJaPOdvCawJzor2UaG6l0OwvlddjPRM7uTRRw==
+	t=1798093373;
+	b=xJXGrvdBxsBjW6gbRsvoiFGXS7YJBHxXs8vDel9APwGN/i64GuUzO+Bm05cjkEPNUsk9
+	 ibizpuplQ7uwr3JktI+M01vJ9qBtVU5RiSq3RTnIVUKcSFGfhmD5zL9k3Hg0tNF19ygQu
+	 LIzxaiaeM3dq9zhwvWkt/WfSb/3foENG7S/EIFcx09jkJxC+O8elMzH/uQOWSU/CBBz2S
+	 7yai9sZuAb3KHeikHQ91iClr88XeBUE8XbikzVdGVW6DGswrLUCrOOk4qrTpHC58D+B84
+	 xABXDkJPGBVYncMutJoz58uyWXeMCoH1a+djxTJjNMAUoAc5kKs8YyN+jWlLsB5UcIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092749;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=Igc23p/ssBOJN3kh8Oqwcds4D8D1Tb+DS8mGe5GWlus=;
-	b=coIb7lHUMwo8GhNZQdXB69x8g795nMhD3cSPNOCyI2QR6mJdHpE3QEP1mjHGUFWyB4H1
-	 a3GSfog7+FkIUFuu5uEPmqgyqMzIY6ruxPFAT/AbMQ0jP9TBgHZIA4urNoWUAFR20ndv/
-	 j0H3p8/nVSD1tbeB7XkShVk9XCAxkuvHTbgZ3bU4kvb2Lkhxxzj8kD9URBGaOa5cAPplO
-	 tdf78wrOt6F4zAcA3f+qHS2FVNcHVDiVXVkktNqxY1JXxW1Gd4AedSNMUkzJ6X+BE29N9
-	 LeyH0hSPg2FDq0E6qEw+Kns06zhubfOGmQmTaQ//qdWTkBg9wRUCRqayCmsZX48QSKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093373;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=MMHYEvXKpwaEgWCF8dlpQpHUpP91dCP0FtJj0W4Y9Dc=;
+	b=4xLju+WTwHsYQ4GTRg3+XrgJaPXfTGhgnUEhqmOqvQEWscZ+y6k8azhPVCIEQx9URCyE
+	 JfwK9a0QE0ZWyIrMmUNIv6MwfLXYBNLb32/gMuZg58sHGqOa+3avcNt4QeENXQifML34F
+	 iFCorofns3kApSOtAl7cmPmuJ1RK4kflz1dUlJM9gtCW/YQdOwjzTmkaKRWqydxHaa57h
+	 bH6mt8FItkPbju+3bHNwMPNRqjtt08HSRggzTJgqG6bgpuUuc/nywg1xZcoqOqm0bfbF+
+	 643Al/mO5qV3LCy2/tysbk8Zjw201Tf9FesGrnsTvHvEd9S6fz2i5xfUlne6+d9P5vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUjTaBFt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=semi.ac.cn;
+	spf=pass smtp.mailfrom=semi.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77978606A31A;
-	Thu, 24 Dec 2026 06:12:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUjTaBFt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9CB01F000DA;
-	Thu, 24 Dec 2026 06:12:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798092749;
-	bh=Igc23p/ssBOJN3kh8Oqwcds4D8D1Tb+DS8mGe5GWlus=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=aUjTaBFtKU60y9Z1dpFf1UiyblP9Ai2tnnPIOGgG/12dR1gCkpW1dIQfSvp1uR9CU
-	 W+lBiWgP5YkSYkGBDbugJRwz6LBnx4ZtnZ11ecpupIjbGYLk7EVJX4/5n6Fd/ApvSh
-	 EbROhvRnSM1f9t4b41L++ogz8bihWFm2lLkMms8t5EbSURA1/HRVIqZV4IQexSw7TW
-	 vZiCvd7Rcg1+hP0ijAMFjEDupF0SUCT77uU726KGpqKtlDTyuxyTLNVsQ4YFgPyfFO
-	 zw2QtV0Bt4N3RNhs0iQyc4ttD2ijOK9yzNJAgQlnEmRWRH6UdknkIrIKY4eq8nOHCd
-	 gdBWkdfwz3hTw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
-	kvm@vger.kernel.org, patches@lists.linux.dev,
-	Jiri Pirko <jiri@nvidia.com>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-In-Reply-To: <7994ee73-84b6-49b2-9ec1-9693dff84dfc@amd.com>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca>
- <7994ee73-84b6-49b2-9ec1-9693dff84dfc@amd.com>
-Date: Thu, 24 Dec 2026 11:42:20 +0530
-Message-ID: <yq5amrpv437f.fsf@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD20A606A33C;
+	Thu, 24 Dec 2026 06:22:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD20A606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
+Received: from localhost.localdomain (unknown [159.226.228.11])
+	by APP-01 (Coremail) with SMTP id qwCowACXXe0iuixrwBGyAA--.35532S2;
+	Thu, 24 Dec 2026 14:22:33 +0800 (CST)
+From: Gaobin Huang <huanggaobin23@semi.ac.cn>
+To: bhelgaas@google.com,
+	linux-pci@vger.kernel.org
+Cc: ilpo.jarvinen@linux.intel.com,
+	tj@kernel.org,
+	lukas@wunner.de,
+	krishna.chundru@oss.qualcomm.com,
+	rathodpriyank@google.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] PCI/sysfs: Hold device reference across device_remove_file_self() in remove_store()
+Date: Thu, 24 Dec 2026 14:22:23 +0800
+Message-Id: <20261224062223.1727139-1-huanggaobin23@semi.ac.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,131 +56,151 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qwCowACXXe0iuixrwBGyAA--.35532S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gr15GFy7Gw15KryDJFy8AFb_yoW7XF13pF
+	ZrJFyYgrW8GryxWwsrZF48ZFy5Cws3X34rurWxWwn29anrZFyaqFy5JFWj9ry5XFZ7KF43
+	JF15tw4rXFWUJaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
+	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r47MxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJV
+	W8JbIYCTnIWIevJa73UjIFyTuYvjxUyFoXDUUUU
+X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiCRQLDGssfdg9pAABsg
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+Commit bc6caf02ccce ("pci: use device_remove_file_self() instead of
+device_schedule_callback()") replaced device_schedule_callback() with
+device_remove_file_self() in remove_store().
 
-> On 24/11/26 02:27, Jason Gunthorpe wrote:
->> On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
->>> A confidential guest needs to lock a PCI device before collecting and
->>> verifying evidence about it. Userspace also needs a way to unlock the
->>> device after use or when verification fails.
->>>
->>> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
->>> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
->>> lock callback. Unlock calls the matching driver's unlock callback
->> 
->> I thought we agreed not to do this in sysfs as we worked through the
->> SPDM stuff?
->
-> About this one. I am looking for a place to report the current TDI state, in both host and guest.
->
-> sysfs? We are moving away from that.
->
-> ctlv? What would the ctlv call look like? Unlike evidence-get, I want
-> that to trigger a request to the device to know the actual status.
->
+Unlike device_schedule_callback(), which took an explicit kobject
+reference before running asynchronously, device_remove_file_self()
+breaks the kernfs active protection on the remove attribute without
+holding a reference on @dev.
 
+When remove_store() on a child PCI device races with concurrent
+removal of an ancestor PCI bridge (e.g., concurrent writes to a parent
+bridge's and child endpoint's sysfs remove attributes, or hot-unplug):
 
-Below is the SPDM state changes with my series on the host and guest.
-After each operation, I query the state using:
+  1. The child remove_store() calls device_remove_file_self(),
+     allowing device_del() on the child to proceed without waiting,
+     and then blocks on pci_lock_rescan_remove().
+  2. The ancestor removal holds pci_rescan_remove_lock, recursively
+     runs pci_remove_bus_device() -> pci_destroy_dev() on the child,
+     and drops the last reference via put_device(), freeing the child
+     struct pci_dev synchronously.
+  3. The child remove_store() acquires pci_rescan_remove_lock and
+     passes the freed struct pci_dev to pci_stop_and_remove_bus_device():
 
-./ctlvctl/ctlvctl --spec-dir=./ctlvctl/specs --output-json exec attestation/attestation0 spdm-get
+	BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x1c/0xd0
+	Read of size 8 at addr ffff88810530e018
+	Call Trace:
+	 pci_stop_bus_device+0x1c/0xd0
+	 pci_stop_and_remove_bus_device+0x35/0x70
+	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
+	 remove_store+0xf9/0x110
+	Freed by task 117:
+	 kfree+0x179/0x530
+	 device_release+0x81/0x140
+	 put_device+0x24/0x30
+	 pci_remove_bus_device+0x1c1/0x1e0
+	 pci_remove_bus_device+0x64/0x1e0
+	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
+	 remove_store+0xf9/0x110
 
-Host
-----
+Take a pci_dev reference before calling device_remove_file_self() and
+release it after pci_stop_and_remove_bus_device_locked() returns,
+keeping the struct pci_dev (and its pci_bus reference) alive until
+removal finishes.
 
-After spdm-start, the state is "prepared":
+Also return early in pci_stop_and_remove_bus_device() if
+PCI_DEV_REMOVED is already set so a racing caller that loses the
+pci_rescan_remove_lock does not issue spurious config-space accesses
+in pci_stop_dev() -> pci_pme_active() against an already-removed
+device.
 
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 1,
-      "spdm-state.state": "prepared",
-      "spdm-state.available-certificates": 0,
-      "spdm-state.transcript-entries": 0
-    }
-  }
-}
+Fixes: bc6caf02ccce ("pci: use device_remove_file_self() instead of device_schedule_callback()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+---
+Changes since v1 [1]:
+- Scoped pdev to the if (val) block in remove_store() and switched to
+  __free(pci_dev_put) (Ilpo Järvinen).
+- Trimmed the quoted diff lines and redundant pci_dev_get()/pci_dev_put()
+  mentions from the commit message (Ilpo Järvinen).
+- Added Priyank Rathod's Reviewed-by tag.
 
-After spdm-authenticate, the state is "authenticated":
+[1] https://lore.kernel.org/linux-pci/20261221102306.85428-1-huanggaobin23@semi.ac.cn/
 
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 1,
-      "spdm-state.state": "authenticated",
-      "spdm-state.selected-slot": 0,
-      "spdm-state.available-certificates": 1,
-      "spdm-state.transcript-entries": 6
-    }
-  }
-}
+Tooling note:
+Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
+assistant helped draft the initial analysis, patch, and changelog;
+I reviewed all code changes and verified the fix under KASAN+LOCKDEP
+in KVM.
 
-After evidence-accept, the state is "accepted":
+ drivers/pci/pci-sysfs.c | 9 +++++++--
+ drivers/pci/pci.h       | 5 +++++
+ drivers/pci/remove.c    | 2 ++
+ 3 files changed, 14 insertions(+), 2 deletions(-)
 
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 1,
-      "spdm-state.state": "accepted",
-      "spdm-state.selected-slot": 0,
-      "spdm-state.available-certificates": 1,
-      "spdm-state.transcript-entries": 6
-    }
-  }
-}
-
-Guest
------
-
-After spdm-start, the state is "locked":
-
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 5756239559905539912,
-      "spdm-state.state": "locked",
-      "spdm-state.selected-slot": 0,
-      "spdm-state.available-certificates": 1,
-      "spdm-state.transcript-entries": 0
-    }
-  }
-}
-
-After evidence-accept, the state is "accepted":
-
-{
-  "device": "attestation0",
-  "op": "spdm-get",
-  "generation": 0,
-  "fragments": 1,
-  "reply": {
-    "spdm-get spdm": {
-      "spdm-state.device-session-id": 5756239559905539912,
-      "spdm-state.state": "accepted",
-      "spdm-state.selected-slot": 0,
-      "spdm-state.available-certificates": 1,
-      "spdm-state.transcript-entries": 0
-    }
-  }
-}
-
-
+diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
+index 1f21856aa..eecfcd334 100644
+--- a/drivers/pci/pci-sysfs.c
++++ b/drivers/pci/pci-sysfs.c
+@@ -520,8 +520,13 @@ static ssize_t remove_store(struct device *dev, struct device_attribute *attr,
+ 	if (kstrtoul(buf, 0, &val) < 0)
+ 		return -EINVAL;
+ 
+-	if (val && device_remove_file_self(dev, attr))
+-		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
++	if (val) {
++		struct pci_dev *pdev __free(pci_dev_put) =
++			pci_dev_get(to_pci_dev(dev));
++
++		if (device_remove_file_self(dev, attr))
++			pci_stop_and_remove_bus_device_locked(pdev);
++	}
+ 	return count;
+ }
+ static DEVICE_ATTR_IGNORE_LOCKDEP(remove, 0220, NULL,
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index ba3c3fddd..71f9eaa31 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -840,6 +840,11 @@ static inline bool pci_dev_test_and_set_removed(struct pci_dev *dev)
+ 	return test_and_set_bit(PCI_DEV_REMOVED, &dev->priv_flags);
+ }
+ 
++static inline bool pci_dev_is_removed(const struct pci_dev *dev)
++{
++	return test_bit(PCI_DEV_REMOVED, &dev->priv_flags);
++}
++
+ static inline void pci_dev_allow_binding(struct pci_dev *dev)
+ {
+ 	set_bit(PCI_DEV_ALLOW_BINDING, &dev->priv_flags);
+diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
+index e711ac1d4..e61dee324 100644
+--- a/drivers/pci/remove.c
++++ b/drivers/pci/remove.c
+@@ -126,6 +126,8 @@ static void pci_remove_bus_device(struct pci_dev *dev)
+ void pci_stop_and_remove_bus_device(struct pci_dev *dev)
+ {
+ 	lockdep_assert_held(&pci_rescan_remove_lock);
++	if (pci_dev_is_removed(dev))
++		return;
+ 	pci_stop_bus_device(dev);
+ 	pci_remove_bus_device(dev);
+ }
+-- 
+2.34.1
 
