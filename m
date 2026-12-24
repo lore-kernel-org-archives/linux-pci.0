@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096013;
-	b=dfyVfnjTZiZH9WU9N/UbXR3AwPf7r7mIvF8ikn4a7DRXlY0caqbtDcxNpthgKtU046tg
-	 BDEoKJdcIB253vg1wJzaSB/Szrk1LYfHRPqMsph+RA/W0a/rNpvEJct5R+aYsRC+xvZak
-	 9eVKhcDLr9f/cYpomB0q9I8v7s6m+9mETJbhHUdUKUzFS3r6nz2wLewhoeU1rtdSWtYbJ
-	 qI4w4t4D8nw71AlUsKoaOHHCSiGDO2rJwm+ch/wCzuL//OeMkv45Hz5qg9sgIJVehW2H+
-	 vo+boYP6A9kUx25TIL7PT4yENSssKTMpq6AIW3Is00bjfDE80hyOkjXTWzZ/DA9Ib5g==
+	t=1798097465;
+	b=Vo+fwkgit/iEibX/H2d8tE83v0ckDeM/UTNZsP52oj4f6m82xzbvQ3O3exTFXn9N/QRm
+	 3gId+Xm+941xH2PvIiS6WcXO1QZF2sPZevj1qYstAMCqgyo8QcJRMc7t9s/cJRqLEDzjo
+	 kVv0sgPp+i0BRVWnQp3XXMM2ZFa6k0fUDVAddZFFJttaF14UW7+rcTrBacGslsuTafSHx
+	 7MEInrhM7dgoeK3fh2ZOuHxJ3mQfSJIGvPECwkDDI+J75FuW7OwiAOTKagq15bF81uRUo
+	 yfAZrkj5jV5ICTcZyx8kP9cKbcuGboouBe2K2fL1EeGRpZccOewiUt+JRgJVnALMNEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096013;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=VVtW0pfrAGxLML1Z9412wi7+PAVoeHjPThAz4FzaE0s=;
-	b=1IgRehHF7qe8Bnzza1WpBAsk2FnZzmo1oKvc72qLaTGwEq52skPfHNkSQC2b6rSjvbVD
-	 vjb05/15Buv6i4ruDpNdziGABJuOfqrz9CpMRlhKw/bZ5BZWg81ZGGKiGtOCOf+MJXh8W
-	 JB46PPTjcsSc+eAODsE8rzCtMs3yqUEiHZFYFcyZO+btl+5CBGcCl5A9/HfSTbsJwyMZR
-	 wzWYreVbQq11xijGW35Baadx/KDxbDT0ROFke5vX3PwmV9tN6ntgN84x5m5rZ4Tc5PEAf
-	 e7UeQLFj8RI2uCmhWtfJDnnqxfyU3YcSEd1aFzNsQtyll+r6S+/T0fIn/JQbd02bBPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=gZC6xosb1KElg3uC7WJ+0SKhOrSgNGxUfXp2x8zVsKo=;
+	b=LBQJt5K4KLyln6n1QgzeKxj2ZXNSLe/aNiD2wBc1dXhNXt/bUzTepGZ6X/kQyptitykg
+	 cfkiZl0NUlRE56zj6dljNqFszPD8R9cC/M1ndlm4O6M/xsjYD31f41/PTu0XNC/URKDqM
+	 dhL918qSWfyZYZsTGa5ZIi9OwO6bt5CYl71FNOV+IfUi5Rn/sA3+tFc3UTsrKIeycyQod
+	 Kre8Y/pB2/8o5nite5FDSjcqM/Kc0+vZ+dZNx16no54vI/uYKm2qRpr35Idj5bqGRQ5Hk
+	 oUdwIj6usjWRew0u04S5qxvBhwU4cR/cQyTqcR8pd4nqr8YZx6DVScIuyCCP/87iB0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XHhFQW/q";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MU070LsU;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA25E606A31A;
-	Thu, 24 Dec 2026 07:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060D0606A31F
+	for <linux-pci@vger.kernel.org>; Thu, 24 Dec 2026 07:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 060D0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHhFQW/q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E601F000DA;
-	Thu, 24 Dec 2026 07:06:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798096013;
-	bh=VVtW0pfrAGxLML1Z9412wi7+PAVoeHjPThAz4FzaE0s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XHhFQW/qvun9vNmohFS4RSVj7r5K8/XZios8O2W64IHZ6H4FSF+gmKvodxJzqDGLX
-	 gNzDAVlZeUaXMW03QyVNi1XVo2vTg4O/0X2uI6gE91qSQyaBPdkawxLaA3dU8oKd4J
-	 xhmNDDaJ5KrhNVBVuUMaYyz9L2hJj3cgVfxWqo+J9b/v7N7klyJ/3RnMRFJnGLCob3
-	 ltjcyPLuQVp0Vkmaa6ReHVwxDNHVLNC0DLcge2N6OSGe/g9F++/prPDqvpskYEuqdg
-	 ZZ6MgrTHNgFPZ6NVTzRmPi5fSCLeruhbDEGspnhMJy0kNM+6Xa7rA5x+eGKls1Mv4M
-	 Hu02tGkJPeofA==
-Date: Thu, 24 Dec 2026 12:36:46 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lokanadha M R <lokanadha.r@oss.qualcomm.com>, 
-	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/portdrv: Don't clear bus mastering on ports
- without services
-Message-ID: <ayzAKeyl4mzzkDAO@debian>
-References: <20261221-portdrv-keep-bus-master-v2-1-455105fdf40b@oss.qualcomm.com>
- <sashiko-outbox-281431@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MU070LsU
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f13f7adbaeso2461659b3a.0
+        for <linux-pci@vger.kernel.org>; Wed, 23 Dec 2026 23:31:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798097464; x=1798702264; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gZC6xosb1KElg3uC7WJ+0SKhOrSgNGxUfXp2x8zVsKo=;
+        b=MU070LsUy7gu/GDxze7+dWVxZJBwd6L1BAp6GtykPOwDab5uvwDjOkV7mlulk9bmMX
+         1f4rWyngJ8CJ5b48/VFdAIpCPcCDME29QFxdjYHFTW14/S33bhHffpFaze2wKH4OVYW9
+         jlk/Av2f2NmaCVyvOp0ibRXS/YdHYXsWVGUgdsubo8eVJiZgYfZhGUbOVTrwaK6O2Kp1
+         vuDR1o9dR1UEObFgWp88H+p3oP5Dz0AwSh1ElkxR3IYqblv4G9SFcPBRBjy2DPQzFif4
+         TWQwGM+eMgAnv+mI8rdKONelRRzACvP6EOBc0UW08X3IqinoXL2CvYd9ftDTIsNpRNi2
+         KKNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798097464; x=1798702264;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gZC6xosb1KElg3uC7WJ+0SKhOrSgNGxUfXp2x8zVsKo=;
+        b=vLhHiHUjH1LhGQcYBtws/KBMk2OZhdliv7BwIWACkZth3A1CDBd1VHnikTD0cwUpmW
+         3/qxqWlaTjLhv28lHd41pyyGMcggbZdbAiKFocrWdu2Fgax1Ydr9VTlodhuSNNxMT2W+
+         2plAAeouRrIRAHGU2z005j3pkOtF4MJLpTdGiJNqNly9bgXkIhBv9zvB6E3bhDeqszkV
+         PVDKNm+Bwl7hWu7WIKzOHxzpKWAwcQ01r2GGGBItncdGxzIuthnhLWzzvBU9IMUttW8K
+         vVIzxmBUlu5gf7o1mGSD7H2pBkuiPinaXcQWikmywPSu3UahdxsoBY6srzY5ZIGCR2WQ
+         b/HA==
+X-Forwarded-Encrypted: i=1; AL+hErEQmY/0kQKb/jJ8VRSxRznRnOXaxvGlbkhBzFPw8p3p+AB2uML5WHufHYP+Q/SnocV3cT3v0OqSnMA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENjh5oF/luwUqGp8lavi/55X9dkVhqfMS4XH1J2SwwoQU+GPMM
+	YKLcBT6W/gIjSQTJ91g2QHBPnc/OaoA0ZFduOjF71HSvulIs822ARA0zIlSmkUwTjGp9kPqW8i4
+	+UjmjWsgLOQmvJ76KQWq7/A==
+X-Received: from pfux13.prod.google.com ([2002:a05:6a00:bcd:b0:8dc:c8f6:c5b4])
+ (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:10c7:b0:8e3:a9c5:4877 with SMTP id d2e1a72fcca58-8f274dbf306mr7217404b3a.51.1798097464055;
+ Wed, 23 Dec 2026 23:31:04 -0800 (PST)
+Date: Thu, 24 Dec 2026 07:30:47 +0000
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,145 +75,304 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-281431@kernel.org>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261224073101.757570-1-cchihchien@google.com>
+Subject: [PATCH v2 0/9] PCI: Enable 10-Bit Tag support for PCIe Endpoints and VFs
+From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
+	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
+	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
+	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
+	"Chih-Chien(CC) Chien" <cchihchien@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 21, 2026 at 10:12:18AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] PCI/portdrv: PCI_COMMAND and pci_dev bitfield race with
->   pci_enable_bridge()
-> - [Low] PCI/portdrv: pci_set_master() still called on no-IRQ hotplug
->   ports
-> --
-> 
-> commit bfe0f1c9b28f8a8421901cbd48451d06743a2e11
-> Author: Lokanadha M R <lokanadha.r@oss.qualcomm.com>
-> 
-> PCI/portdrv: Don't clear bus mastering on ports without services
-> 
-> This commit moves pci_set_master() after pcie_init_service_irqs() and drops
-> pci_clear_master() from the no-services path in pcie_port_device_register(),
-> so probing a port without services does not disable bus mastering for
-> downstream devices.
-> 
-> > diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-> > index f1beb440a3dce..0bf80f26c1455 100644
-> > --- a/drivers/pci/pcie/portdrv.c
-> > +++ b/drivers/pci/pcie/portdrv.c
-> > @@ -338,7 +338,6 @@ static int pcie_port_device_register(struct pci_dev *dev)
-> >  	if (!capabilities)
-> >  		return 0;
-> >  
-> > -	pci_set_master(dev);
-> >  	/*
-> >  	 * Initialize service irqs. Don't use service devices that
-> >  	 * require interrupts if there is no way to generate them.
-> 
-> [Severity: Medium]
-> Can removing pci_set_master() before pcie_init_service_irqs() race with a
-> concurrent pci_enable_bridge() on PCI_COMMAND and struct pci_dev flags?
-> 
-> Previously, dev->is_busmaster was already 1 during pcie_init_service_irqs(),
-> so a concurrent downstream pci_enable_device() -> pci_enable_bridge()
-> returned immediately.  Now pci_is_enabled(dev) is true while
-> dev->is_busmaster is 0 throughout IRQ vector setup, and pci_enable_bridge()
-> takes no lock on the bridge (and PCI devices do not set need_parent_lock),
-> so it can call __pci_set_master() while pcie_init_service_irqs() runs
-> pci_intx():
-> 
-> CPU0                               CPU1
-> pcie_port_device_register()
->   pcie_init_service_irqs()
->     pci_alloc_irq_vectors()
->       ...
->         pci_intx()
->           read PCI_COMMAND (BM=0)
->                                    pci_enable_bridge()
->                                      __pci_set_master()
->                                        read PCI_COMMAND
->                                        write PCI_COMMAND (BM=1)
->                                        dev->is_busmaster = 1
->           write PCI_COMMAND (BM=0) <-- clobbers PCI_COMMAND_MASTER
-> 
-> If pcie_init_service_irqs() then fails and jumps to out, pci_set_master()
-> never runs, leaving PCI_COMMAND_MASTER clear in hardware while
-> dev->is_busmaster stays 1 and blocks future pci_enable_bridge() calls from
-> re-enabling it.
-> 
+PCIe 4.0 introduced 10-Bit Tags (expanding non-posted request tags from
+256 to 768) to keep high-bandwidth, high-latency links saturated with
+outstanding non-posted read requests.  This series builds on Dongdong
+Liu's 2021 v11 series [1] -- retaining its three preparatory patches
+(Patches 1-3) rebased onto pci/next -- while using a fresh version count
+because the rest of the series has been redesigned after the five-year
+gap: it drops the sysfs ABI in favor of kernel-managed configuration with
+enumeration-time Tag caching, reworks P2PDMA compatibility enforcement,
+and adds Root Port 10-Bit Tag Requester cleanup on hot-remove.
 
-This is real. I think you need to go back to the v1 approach, but read the
-COMMAND register manually instead of relying on the 'is_busmaster' bitfield:
+Measured benefit
+----------------
 
-```
-diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-index 32fc623dd410..4e4ee7b7f470 100644
---- a/drivers/pci/pcie/portdrv.c
-+++ b/drivers/pci/pcie/portdrv.c
-@@ -332,6 +332,8 @@ static int pcie_port_device_register(struct pci_dev *dev)
- {
-        int irqs[PCIE_PORT_DEVICE_MAXSERVICES];
-        int status, capabilities, i;
-+       u16 cmd;
-+       bool bme_set = false;
+On an ARM64 host with an Intel IPU E2000-class NIC VF performing
+cross-Root-Port P2PDMA reads of accelerator memory, enabling 10-Bit Tags
+on Endpoints and SR-IOV VFs (via pci=pcie_tag_bits=10) increased
+measured throughput from 337.5 to 372.4 Gbps (+10.3%) with zero PCIe AER
+errors.
 
-        /* Enable PCI Express port device */
-        status = pci_enable_device(dev);
-@@ -343,7 +345,10 @@ static int pcie_port_device_register(struct pci_dev *dev)
-        if (!capabilities)
-                return 0;
+Changes since v1 [8]
+--------------------
 
-+       pci_read_config_word(dev, PCI_COMMAND, &cmd);
-+       bme_set = !(cmd & PCI_COMMAND_MASTER);
-        pci_set_master(dev);
-+
-        /*
-         * Initialize service irqs. Don't use service devices that
-         * require interrupts if there is no way to generate them.
-@@ -374,7 +379,8 @@ static int pcie_port_device_register(struct pci_dev *dev)
-         */
-        if (!capabilities) {
-                pci_free_irq_vectors(dev);
--               pci_clear_master(dev);
-+               if (bme_set)
-+                       pci_clear_master(dev);
-        }
+Addressed findings from the sashiko-bot@kernel.org review of v1 [8] and
+subsequent review/verification passes, and rebased onto pci/next
+(071015ee3d5a, tag pci-v7.5-changes):
 
-        return 0;
-```
+- Patch 1: Use pcie_capability_read_dword() and clear pdev->devcap to 0
+  on PCI_POSSIBLE_ERROR in set_pcie_port_type() and
+  quirk_intel_qat_vf_cap().  Kept the QAT VF quirk inside Patch 1 rather
+  than splitting the series (still 9 patches).
+- Patch 2: Clear pdev->devcap2 to 0 on PCI_POSSIBLE_ERROR in
+  set_pcie_port_type() and quirk_intel_qat_vf_cap().
+- Patch 3: Added PCIe r7.0 sec 9.3.3.3 citation for PCI_SRIOV_CTRL
+  alongside sec 9.3.3.2 (code unchanged).
+- Patch 4:
+  * Check 10-Bit Tag Requester Enable (DEVCTL2 bit 12 / SR-IOV Control
+    bit 5) before PCI_EXP_DEVCTL_EXT_TAG in pcie_read_req_tag_bits() per
+    PCIe r7.0 sec 2.2.6.2, 7.5.3.16, and 9.3.3.3, so a device with
+    EXT_TAG=0 and 10BIT_TAG_REQ_EN=1 accurately reports 10 rather than 5.
+  * Guard the live PCI_SRIOV_CTRL read with
+    (pf->sriov->cap & PCI_SRIOV_CAP_VF_10BIT_TAG_REQ).
+  * Move pci_cache_tag_bits() after pci_acpi_program_hp_params() so ACPI
+    _HPX Type 3 settings are captured accurately.
+  * Refresh cached Tag widths in pci_bus_add_device() when arch code
+    links a VF to its PF during pcibios_bus_add_device() (e.g. s390).
+- Patch 5:
+  * Enforce Tag compatibility (including self-DMA) on the whole-device
+    ATS THRU_HOST_BRIDGE fallback path while keeping direct BUS_ADDR
+    self-DMA exempt, factoring out shared pci_p2pdma_ats_host_map_type().
+  * Clarified the stale comment/commit message on avoiding host-bridge
+    walks and allowlist scans (since Tag widths are already cached).
+  * Kept host_bridge_p2p_tag_cap() fail-closed at 8-bit by default (see
+    Open Question #1 below).
+- Patch 6:
+  * Add pcie_10bit_tag_path_supported() rejecting reverse
+    (PCI_EXP_TYPE_PCIE_BRIDGE) and non-PCIe bridges while allowing PCIe
+    Switch Ports regardless of their own Completer capability (PCIe r7.0,
+    sec 2.2.6.2.1).
+  * Run pci_configure_tags() after pci_acpi_program_hp_params() and call
+    it from pci_bus_add_device() when a VF is newly linked.
+  * Guard PCI_EXP_DEVCTL_EXT_TAG writes consistently with
+    PCI_EXP_DEVCAP_EXT_TAG (and avoid requesting 8-bit when EXT_TAG is
+    unsupported), add a dev->sriov NULL check in pcie_req_tag_cap(), and
+    backfill EXT_TAG when preserving firmware 10-Bit Tag Requester with
+    EXT_TAG=0 (zero writes when already set).
+  * Parse pci=pcie_tag_bits= with decimal base 10 in kstrtoint().
+- Patch 7:
+  * Reuse pcie_10bit_tag_path_supported() in sriov_enable().
+  * Move the PCI_SRIOV_CTRL read-back and iov->ctrl update inside the
+    existing pci_cfg_access_lock(dev) section.
+  * Clarified kernel-parameters.txt that VF 10-Bit Tag Requester Enable
+    is cleared when pci=pcie_tag_bits=10 is not specified, fixed the
+    PCIe r7.0 sec 9.3.3.3 citation, and aligned the commit message
+    (iov->ctrl keeps sriov_restore_state() accurate).
+- Patch 8: Unchanged (rebased onto 071015ee3d5a).
+- Patch 9:
+  * Serialize all dev->saved_cap_space readers/writers under
+    dev->pcie_cap_lock (_pci_find_saved_cap(),
+    __pci_find_saved_cap_locked(), pci_add_saved_cap(),
+    pci_store_saved_state() with a retry-on-growth loop,
+    pci_load_saved_state(), and pcie_clear_devctl2_and_saved()).
+  * Return int (1/0/<0) from pcie_clear_devctl2_and_saved() so
+    pciehp_unconfigure_device() only logs on a successful clear, records
+    -EIO on config failure, and refreshes rp->req_tag_bits from hardware
+    via pcie_read_req_tag_bits() otherwise (fixing 5-bit fallback when
+    EXT_TAG is clear and recovery from prior -EIO).
+  * Documented intentional permanent Root Port demotion until reboot in
+    the commit message.
 
-This way, the issue reported in v1 would be gone. v1 Sashiko report also pointed
-out a race condition with pci_clear_master(), but that's a pre-existing issue
-and not necessarily introduced by v1 patch. So that comment can be ignored.
+Relationship to prior series (2021 v11 [1], 2023 v4 [5])
+--------------------------------------------------------
 
-And we cannot just skip clearing BME when there are no services registered as
-suggested by Sashiko also. Because, when there are no services *and* there are
-no client drivers calling pci_enable_bridge(), then leaving BME set on the
-bridge can create a security hole.
+This series directly addresses feedback from Bjorn Helgaas [2][3][4],
+Lukas Wunner [5][6][7], and subsequent upstream PCIe work:
 
-> There is also a data race on the 32-bit bitfield word in struct pci_dev
-> shared by is_busmaster, msi_enabled, and msix_enabled: concurrent writes
-> from __pci_set_master() and MSI/MSI-X setup or teardown can lose updates to
-> msi_enabled or msix_enabled, causing pci_irq_vector() to return the wrong
-> IRQ or -EINVAL and pci_free_irq_vectors() to skip teardown and leak IRQ
-> descriptors and dev->msix_base.
-> 
+- Dropped all sysfs interfaces (2021 v11 patches 4/8 and 5/8: "tags",
+  "sriov_vf_tags", "sriov_vf_tags_ctl") per Lukas Wunner's feedback [6].
+  Tag width management is now strictly kernel-controlled.
+- Kept 10-Bit Tags opt-in by default per the 2021 discussion [2][3][4]
+  to avoid exposing platform/BIOS bugs on existing machines.  Replaced
+  the earlier "pci=pcie_tag_peer2peer" with "pci=pcie_tag_bits=N"
+  (8 or 10; default 8 without override):
+  * No parameter: leaves firmware 10-Bit Tag settings untouched on non-VF
+    devices while continuing to enable 8-bit Extended Tags where
+    supported (and clearing VF 10-Bit Tag Requester Enable).
+  * pci=pcie_tag_bits=10: enables 10-Bit Tag Requester on capable
+    Endpoints and SR-IOV VFs below a 10-Bit Tag Completer Root Port with
+    only PCIe Switch Ports on the path.
+  * pci=pcie_tag_bits=8: clears 10-Bit Tag Requester Enable on all
+    non-VF devices and VFs so P2PDMA works between any pair of devices.
+- Split integer bit-width Tag helpers (pcie_cmpl_tag_cap(),
+  pcie_req_tag_enabled()) into a dedicated commit (Patch 4), capturing
+  each device's supported Completer width (cmpl_tag_bits) and enabled
+  Requester width (req_tag_bits) into struct pci_dev at enumeration time
+  in D0 so later callers never perform config reads on peers that may be
+  in D3hot/D3cold, avoiding negative-logic booleans and keeping the API
+  extensible for 14-Bit Tags (PCIe 6.0 Flit Mode) [5].
+- Reworked P2PDMA Tag checking (Patch 5) on top of pci/next's per-TLP
+  class map_type[] array and whole-device ATS path:
+  * Compares cached pcie_req_tag_enabled(client) against
+    pcie_cmpl_tag_cap(provider) across all TLP classes with zero runtime
+    PCI config reads, failing closed with dev_warn_ratelimited() when
+    Tag configuration is unknown.
+  * Adds u8 max_tag_bits (0 defaults to 8-bit) to
+    struct pci_p2pdma_allowlist_entry and checks host_bridge_p2p_tag_cap()
+    for PCI_P2PDMA_MAP_THRU_HOST_BRIDGE routes, keeping unannotated Root
+    Complexes fail-closed at 8-bit while leaving same-switch BUS_ADDR
+    paths unaffected.
+  * Caches the whole-device ATS host-bridge fallback result in
+    p2pdma->map_types alongside the TLP classes so per-I/O lookups in
+    pci_p2pdma_map_type_tlp() avoid host-bridge walks and allowlist
+    scans, and reports exact refusal causes in pci_p2pdma_distance_many().
+- Refactored pci_configure_extended_tags() to pci_configure_tags()
+  (Patch 6), reading back hardware state via pcie_read_req_tag_bits()
+  after writes to refresh the cached width and emitting one uniform
+  "%d-bit tags" log per >5-bit capable device (including VFs).  Patch 7
+  re-reads PCI_SRIOV_CTRL under pci_cfg_access_lock() after enabling VFs
+  so iov->ctrl stays accurate when hardware ignores writes.
+- Added Patch 8 to protect PCI_EXP_DEVCTL2 with dev->pcie_cap_lock in
+  pcie_capability_clear_and_set_word() (matching commit 04af8a399fa4),
+  and Patch 9 (pciehp) to atomically clear
+  PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN in both hardware and saved PCIe state
+  (and refresh cached rp->req_tag_bits) on the upstream Root Port during
+  pciehp_unconfigure_device(), preventing 10-bit-tagged Config Requests
+  to a subsequently hot-added 8-bit-only device [5][7].
 
-This is also a pre-existing issue which gets triggered obviously by this patch.
-A concurrent access to bitfields will always result in a race since the compiler
-does RMW to write any bitfield. 'struct pci_dev' has many such bitfields and
-they are accessed without any lock.
+Testing
+-------
 
-Even though the race would be gone with my above diff, a proper way to avoid
-this issue entirely would be by converting the whole bitfields to bitmap and
-using the existing accessors in bitmap.h.
+Verified on v2 (pci/next 071015ee3d5a..b0161d09e7a7):
 
-But that's out of scope of this patch and is a major rework on its own.
+- Per-commit build verification across all 10 bisection points (baseline
+  + 9 commits, 40 builds) with CONFIG_WERROR=y on x86_64 (GCC,
+  PCI_IOV={y,n}, PCIE_TPH=y, VIDEO_COBALT=m, CHELSIO_T4=m) and arm64
+  (Clang/LLVM, PCI_IOV={y,n}, PCIE_TPH=y), plus PCI_P2PDMA=n at tip on
+  both architectures; W=1, sparse (C=1), scripts/kernel-doc -none, and
+  scripts/checkpatch.pl --strict produced zero new code warnings.
+- Lockdep-enabled KUnit verification on arm64 QEMU
+  (CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_SPINLOCK=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y): 103/103 PASS (all 87 upstream pci_acs
+  tests plus 16 local verification tests covering Patches 4, 5, 6, 8,
+  and 9, including SR-IOV cap/NULL guards, whole-device ATS self-DMA,
+  reverse/non-PCIe bridge rejection, EXT_TAG=0 + 10BIT_TAG_REQ_EN=1 on
+  PF/VF/no_ext_tags/DEVCAP.EXT_TAG=0, EXT_TAG backfill on preserved
+  10-bit, pci_store_saved_state()/pci_load_saved_state() lockdep
+  ordering, and pciehp EXT_TAG=0 5-bit fallback + -EIO recovery), zero
+  lockdep warnings.
+- Live arm64 QEMU pciehp hot-remove verification (pcie-root-port with
+  hotplug=on, CONFIG_PROVE_LOCKING=y): Pass 2A unmodified kernel and
+  Pass 2B local 10-bit Root Port emulation hook passed
+  (saved_devctl2: 0x1000 -> 0x0000, post_restore=0x0000, cached_req:
+  10 -> 5 matching QEMU's 5-bit Root Port), zero pcie_cap_lock/BUG/panic.
 
-- Mani
+Physical hardware verification (completed on v1; not yet re-run on v2,
+as v2 changes only error/edge-case handling, caching order, locking, and
+path validation):
 
+- ARM64 hardware boot matrix (server with 252 PCIe functions, 8 Root
+  Ports advertising 10-Bit Tag Completer, 2 SR-IOV PFs with 76 VFs
+  each): verified default (0 config diffs vs. unpatched baseline,
+  firmware PFs preserved, VFs 8-bit), pci=pcie_tag_bits=8 (all
+  firmware-enabled 10-bit PFs cleared), pci=pcie_tag_bits=10 (capable
+  Endpoints and all 152 VFs enabled via PCI_SRIOV_CTRL with readback),
+  and ATS + pci=pcie_tag_bits=10.  Zero AER errors across all boots.
+- x86_64 hardware boot matrix (2-socket AMD EPYC Zen 5 server with 838
+  PCIe functions, 3 BIOS-enabled 10-Bit Tag Root Ports, 3 capable Root
+  Ports above 8-bit devices, 2 CXL endpoints, and 2 SR-IOV PFs with 787
+  VFs [531 + 256]): verified default (0 config diffs vs. unpatched
+  baseline, 17 BIOS-enabled 10-bit functions preserved, all 787 VFs at
+  8-bit), pci=pcie_tag_bits=8 (all 17 cleared to 8-bit, including all 3
+  Root Ports and both CXL endpoints), and pci=pcie_tag_bits=10 (all 787
+  VFs enabled via PCI_SRIOV_CTRL, 804 10-bit / 25 8-bit / 8 5-bit logged
+  functions, 3 Root Ports above 8-bit devices kept at 8-bit).  Zero AER
+  errors and zero SR-IOV failures across all boots.
+- Live CONFIG_PCI_P2PDMA=y verification across 7 cases (with the local
+  Root Complex annotated 10-bit): verified 10-bit VF/PF -> 10-bit
+  Completer allowed, 10-bit VF/PF -> real 8-bit-only Completers (NVMe
+  and Ethernet) refused with distance=-1 and mismatch warning, self-P2P
+  allowed (distance=0), and pci=pcie_tag_bits=8 flipped refused pairs
+  back to allowed (distance=8).
+- Caveat: Patch 9 (pciehp_unconfigure_device()) was verified via
+  lockdep-enabled KUnit and live QEMU pciehp hot-remove, as no physical
+  PCIe hotplug hardware with 10-Bit Tag support was available.
+
+Open questions for reviewers
+----------------------------
+
+1. Host bridge max_tag_bits annotations (Patch 5): All existing
+   pci_p2pdma_allowlist[] entries and cpu_supports_p2pdma() currently
+   default to 8-bit (fail-closed) for cross-RP THRU_HOST_BRIDGE paths.
+   Should silicon/platform vendors annotate validated Root Complexes
+   with max_tag_bits = 10 in follow-up patches, and should
+   cpu_supports_p2pdma() (e.g., AMD Zen generations) grow a companion
+   tag-width helper?
+2. Default policy (Patch 6): Following the 2021 discussion, 10-Bit Tags
+   remain opt-in via pci=pcie_tag_bits=10 (with =8 as an explicit
+   disable switch).  Would maintainers prefer keeping opt-in for now, or
+   enabling by default on newer platforms/BIOSes?
+3. P2PDMA policy (Patch 5): Failing closed on Tag mismatch (with
+   pci=pcie_tag_bits=8 as a system-wide mitigation) avoids dynamically
+   quiescing active DMA to toggle 10-Bit Tag Requester Enable.  Is
+   fail-closed acceptable as the initial behavior?
+4. p2pdma->map_types eviction on client hot-remove: map_types is keyed
+   by (domain, BDF) and is not currently evicted on client removal; if a
+   hot-removed 10-bit client is replaced at the same BDF by an 8-bit
+   client, stale entries could persist.  We plan to address client-removal
+   cache eviction in a separate follow-up series if maintainers agree.
+
+Tooling disclosure (Documentation/process/generated-content.rst)
+----------------------------------------------------------------
+
+AI coding assistants (internal Gemini/Claude-based coding agents) and
+Sashiko automated kernel patch review (including sashiko-bot@kernel.org
+on v1 and local Sashiko 0.9.9 verification on v2) were used to assist
+with rebasing this series onto pci/next, iterating on the Tag helpers,
+P2PDMA compatibility checks, and pciehp cleanup, drafting commit
+messages and this cover letter, and automating local build/KUnit/static
+checks.  Every patch, PCIe specification citation, test result, and
+commit message was reviewed, verified, and certified by the human
+submitter (Signed-off-by).
+
+References
+----------
+
+[1] https://lore.kernel.org/linux-pci/20211030135348.61364-1-liudongdong3@huawei.com/
+[2] https://lore.kernel.org/linux-pci/20211101223314.GA557567@bhelgaas/
+[3] https://lore.kernel.org/linux-pci/20211103160255.GA687132@bhelgaas/
+[4] https://lore.kernel.org/linux-pci/20211105173949.GA932723@bhelgaas/
+[5] https://lore.kernel.org/linux-pci/20230828095429.GA17864@wunner.de/
+[6] https://lore.kernel.org/linux-pci/aXUT7Xg7V6Dusek8@wunner.de/
+[7] https://lore.kernel.org/linux-pci/aoAUGPdr9nKj7OZm@wunner.de/
+[8] https://lore.kernel.org/linux-pci/20261218072840.122022-1-cchihchien@google.com/
+
+Chih-Chien(CC) Chien (6):
+  PCI: Add helpers for PCIe Tag capabilities and enabled width
+  PCI/P2PDMA: Check PCIe Tag compatibility
+  PCI: Enable 10-Bit Tag support for PCIe Endpoints
+  PCI/IOV: Enable 10-Bit Tag support for PCIe VFs
+  PCI: Protect Device Control 2 Register with RMW locking
+  PCI: pciehp: Clear 10-Bit Tag Requester Enable on removal
+
+Dongdong Liu (3):
+  PCI: Use cached devcap in more places
+  PCI: Cache Device Capabilities 2 Register
+  PCI: Add 10-Bit Tag register definitions
+
+ Documentation/PCI/pciebus-howto.rst           |   1 +
+ .../admin-guide/kernel-parameters.txt         |  11 +
+ drivers/media/pci/cobalt/cobalt-driver.c      |   4 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |   4 +-
+ drivers/pci/bus.c                             |   4 +
+ drivers/pci/hotplug/pciehp_pci.c              |  25 +-
+ drivers/pci/iov.c                             |  26 +-
+ drivers/pci/p2pdma.c                          | 255 +++++++++++++---
+ drivers/pci/pci.c                             | 132 +++++++--
+ drivers/pci/pci.h                             |  15 +-
+ drivers/pci/pcie/aspm.c                       |   9 +-
+ drivers/pci/probe.c                           | 272 ++++++++++++++++--
+ drivers/pci/quirks.c                          |  12 +-
+ drivers/pci/tph.c                             |   8 +-
+ include/linux/pci.h                           |   4 +
+ include/uapi/linux/pci_regs.h                 |   5 +
+ 16 files changed, 680 insertions(+), 107 deletions(-)
+
+
+base-commit: 071015ee3d5a98e7b89bbce76b6c5fc854d38f43
 -- 
-மணிவண்ணன் சதாசிவம்
+2.98.0.rc2.307.g244b56dba8-goog
