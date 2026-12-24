@@ -1,47 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099591;
-	b=bLfUvx5zNklnKd3eoue8dU8ojS+DsSL95QnPMf9aKwhBJ3amMhmTiC4G9x0LA6OUHLP7
-	 HQGui8m6joKQFWFA0EMW6nE18DbeP9DS1WpGxd9WoTDaS9wTtC2DEdZfnup1uZIWORQv8
-	 8rg+xfgix3ksDdE0z3OGJwSNsjUij6RHfaiQZ6CmZBj9Z3Z8g8SHITOw57yFnqwGO1qJV
-	 siUJP2gz4MA7pMW7Ad+dZG+g5s6Aimjrth6Gtr44z704962aNM8f7KRRMkLsht+kKCBsI
-	 OMt/vVAYj6UNZ75bkFUO+bN/75G5viI2excrbf2+QoGPO4wJ8/Wjpp1lXM/eSK53i7w==
+	t=1798099819;
+	b=0q/IINinchmCRDRVJ9Ph4+J6aEkMCzjM77zMDwmcMf05vzObO0v6Rv+U3ZiJ+oJdYmaL
+	 ITzqP5o6YYOqb06oXXkyJ1MVezF5FiOuBhEk9LG8VXIERU3uamNNU/fJrZMMIuQJwP7UW
+	 GO8gVQZzoLfKYVvV9VBBWmmJiTcDFPc86E8sCWpPpzkrHXxtk2mc6Ww1Dpus5y5J6tsAZ
+	 Omr4A57xp/UT82hAjGKWH74jHA74UUP6JyfTkJGKFnPkxWSsDx0er5W4Bl5q8acHDRtkG
+	 uNdUlOkx5MGWjb9VlLL7EbAuw5HdGGsH75qzlvzDW9VBGdfbn7xJ9GX71UV7ER5F7CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099591;
-	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Y6dsedVK+vSltuYNuzdaS7dVyE8+2iqR+sRiRaOyg9I=;
-	b=GvWMpG9J1tH75CjxjEYUSH7hcA/gboIGDb3qxTYlm0Z9dEmWCfXpQelVJSJcP/qcrNhY
-	 SEdHlGOP/CmkXJmxWPlRVAht/yeiiobz6dqd/7nHdtCxRbCHgh0OOY9+C6Qb+3XLbRYrM
-	 CZM3wwW+QrBIb7babP1BeeNDtz1rt/c+GmTYo/bda2Ik9mm7ByGaz5TlO3Qcn+zCnQ121
-	 eSgMYCSbmCbkKqIwes8IkV2PwZZey3fc1vCCcCC+I09DUS7YP4iF3g7W3prXrls/nKcgJ
-	 SqecaU0b1j4tTIhnDJ16D090wccFEaXpQ3cNN3p1WmlwLU7oe0Yjlf9cSWRnAhtEkKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099819;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+nvRFdNb1sKV8X0qprt2U6G4fwdh46IcKmOrCgiuVIk=;
+	b=Y4lZ7Lk/Rw4Zlrvti4H7py1rg/BGLAM/h3KiOkiCcx/bJ1hr6n4nNBYCYTHfIF2oGx9v
+	 hGDQmICsVe7Qak1dzepAz8EVwWNfT+oMMqcxXPNSo02JxpfCs0cQ47QWUiJisrfgODRh6
+	 XjctkvD7oeySWqXOxne83710xTxKxUnOA8Sp3zzZUIESULItpPm5QydlVxtolw09eyf8n
+	 wIPlG+2n+gWjIWlFZ+ZoHh8aJCygyr89BpulYU3ddFm7wbFzc2ObzF4LMhfdh4KOJVBv8
+	 NSHWJK+undfuc27bKEdfhQTuVeLHy0eUFzsXgTb9cLxzaXhQjAzGK894QAW0IZjJPog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeN1aNyh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52605606A31A;
-	Thu, 24 Dec 2026 08:06:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00C21F000D9;
-	Thu, 24 Dec 2026 08:06:26 +0000 (UTC)
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>
-Cc: linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Enze Xie <enzexie86@gmail.com>,
-	Pratyush Anand <pratyush.anand@gmail.com>,
-	Joao Pinto <Joao.Pinto@synopsys.com>
-Subject: [PATCH] PCI: dwc-plat: Drop the unused platform_get_irq() code
-Date: Thu, 24 Dec 2026 13:36:23 +0530
-Message-ID: <20261224080623.21783-1-manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF25606A31A
+	for <linux-pci@vger.kernel.org>; Thu, 24 Dec 2026 08:10:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeN1aNyh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880601F000D9;
+	Thu, 24 Dec 2026 08:10:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798099819;
+	bh=+nvRFdNb1sKV8X0qprt2U6G4fwdh46IcKmOrCgiuVIk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TeN1aNyhYMQD+vJ2MMTAS81aqcEgqc2k6MOjEYxWIAuLllqpALHuXnTnmdJ7alFbC
+	 9dnoekOIKHKZA0To59i6sgR2/O9DCETlHDmm/BAZ/qs9AOpYO8BZ+XrtW4/ziwS1jM
+	 wdg7Mv3xQGL3zbUxzNwzjjPirZDzhCEzGhNNv7u+4Ys8qoxJX1mgAlSleliSYinsCb
+	 2HGARRQujcP+7ZaBGEFbKm1N53EaJ2wMOdCpuG+TNM/96WxQBWoJFG9dKV5Kb/Swv3
+	 s1PD8iOaca2+EPZox6a/iLyzfGaxnL2fvSpFy6vbpj1clM7ANQ4FgAciN0PdCTy1EQ
+	 VnZNQCTNdt0Fw==
+Date: Thu, 24 Dec 2026 13:40:13 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: =?utf-8?B?6LCi5oGp5rO9?= <enzexie86@gmail.com>
+Cc: jingoohan1@gmail.com, linux-pci@vger.kernel.org
+Subject: Re: PCI: dwc: Why is a second IRQ required by pcie-designware-plat?
+Message-ID: <ayzSyf2aic4jFhOn@debian>
+References: <d1676e34-1c4a-4b10-92af-a98f2d9c6279@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,45 +56,103 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <d1676e34-1c4a-4b10-92af-a98f2d9c6279@gmail.com>
 
-From the initial commit onwards, this driver never used the IRQ index 1
-obtained via 'platform_get_irq(pdev, 1)'. It earlier used IRQ index 0, the
-'msi' SPI interrupt, but that code got moved to the DWC core with commit
-5bcb1757e637 ("PCI: dwc: Move MSI interrupt setup into DWC common code").
-Also, the DT binding for this platform mandates a minimum of only one IRQ
-('msi'). So this code breaks the platforms that supply only one 'msi' IRQ
-like the ARM64 FPGA platform mentioned in the bug report, with the error
-below:
+On Tue, Dec 22, 2026 at 02:08:47PM +0800, 谢恩泽 wrote:
+> Hi all,
+> 
+> I am currently working on PCIe RC bring-up on an ARM64 FPGA
+> platform using a Synopsys DesignWare PCIe controller with
+> Linux v6.18.8.
+> 
+> The platform uses the "snps,dw-pcie" compatible string and
+> the integrated DesignWare MSI controller. I am trying to
+> use a single interrupt resource for MSI without relying on
+> legacy INTx interrupts.
+> 
+> With only one interrupt resource specified in the device
+> tree, the driver fails to probe with the following error:
+> 
+>     dw-pcie: error -ENXIO: IRQ index 1 not found
+> 
+> When two interrupt resources are provided, both pointing
+> to the same physical interrupt, the RC initializes
+> successfully and the endpoint can be enumerated.
+> 
+> After looking into dw_plat_add_pcie_port() in
+> drivers/pci/controller/dwc/pcie-designware-plat.c,
+> I noticed that the driver unconditionally retrieves
+> the second IRQ:
+> 
+>     pp->irq = platform_get_irq(pdev, 1);
+>     if (pp->irq < 0)
+>         return pp->irq;
+> 
+> However, I could not find any subsequent use of pp->irq
+> in the RC initialization or interrupt handling path of
+> this driver.
+> 
+> MSI interrupts are handled separately through pp->msi_irq[]
+> in pcie-designware-host.c.
+> 
+> I have also checked Linux v7.4 and confirmed that the same
+> IRQ lookup is still present.
+> 
+> Meanwhile, the DT binding in
+> 
+>     Documentation/devicetree/bindings/pci/snps,dw-pcie.yaml
+> 
+> specifies minItems: 1 for the interrupts property.
+> 
+> I would like to understand the original design intent and
+> have a few questions:
+> 
+> 1. Is there any specific reason why the second IRQ is
+>    still mandatory, given that it appears to be unused?
+> 
+> 2. Is a platform providing only a single MSI interrupt
+>    resource intended to be supported by this driver?
+> 
+> 3. Is pcie-designware-plat.c intended to be used directly
+>    by platforms that do not require SoC-specific
+>    initialization, or is a dedicated glue driver generally
+>    preferred?
+> 
+> There is also a potential backward compatibility concern.
+> 
+> Some existing platforms, such as Amlogic AXG, specify
+> "snps,dw-pcie" as a fallback compatible while providing
+> only one interrupt resource. For example:
+> 
+>     compatible = "amlogic,axg-pcie", "snps,dw-pcie";
+> 
+> Removing the mandatory second IRQ lookup could allow the
+> generic platform driver to proceed with initialization
+> and potentially bind to these devices before their
+> SoC-specific drivers.
+> 
+> If such platforms require additional initialization that
+> the generic driver does not perform, this could introduce
+> regressions.
+> 
+> Would this be a concern when considering a change to the
+> current behavior? How should such cases be handled?
+> 
 
-  dw-pcie: error -ENXIO: IRQ index 1 not found
+This looks like a genuine bug that went unnoticed for long. I digged up the
+driver history and can see that the IRQ 1 was never used. So this was
+essentially a dead code and also goes against the binding which only mandates
+a single 'msi' interrupt as you reported.
 
-Drop this unused code so the driver conforms to the binding.
+So I've submitted a patch to remove this code:
+https://lore.kernel.org/linux-pci/20261224080623.21783-1-manivannan.sadhasivam@oss.qualcomm.com/
 
-Fixes: 5a3aa2a8fae4 ("PCI: designware: Add driver for prototyping kits based on ARC SDP")
-Reported-by: Enze Xie <enzexie86@gmail.com>
-Closes: https://lore.kernel.org/linux-pci/d1676e34-1c4a-4b10-92af-a98f2d9c6279@gmail.com
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: stable@vger.kernel.org
----
- drivers/pci/controller/dwc/pcie-designware-plat.c | 4 ----
- 1 file changed, 4 deletions(-)
+Thanks for the report!
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-plat.c b/drivers/pci/controller/dwc/pcie-designware-plat.c
-index 14d94e761229..64fc554b0ddc 100644
---- a/drivers/pci/controller/dwc/pcie-designware-plat.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-plat.c
-@@ -74,10 +74,6 @@ static int dw_plat_add_pcie_port(struct dw_plat_pcie *dw_plat_pcie,
- 	struct device *dev = &pdev->dev;
- 	int ret;
- 
--	pp->irq = platform_get_irq(pdev, 1);
--	if (pp->irq < 0)
--		return pp->irq;
--
- 	pp->num_vectors = MAX_MSI_IRQS;
- 	pp->ops = &dw_plat_pcie_host_ops;
- 
+- Mani
+
 -- 
-2.53.0
-
+மணிவண்ணன் சதாசிவம்
