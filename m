@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798104995;
-	b=R6KCaOTcDlGkCwInr80OLwbcQ1vyQIu/XVDBg9jVKue8xsrnpnRM+76wNzNL/cG45QUd
-	 snLchEc27jDq5+SoTTne/PbZPSeA3MUSJlv94ABr/KIoizSPu9NcfhIntVovhCMOJ/VhN
-	 py6oBa+s63yk54KJ3Hes8us3QO1TYIEO5P2MS/mMIihocOhQfu5jeiWGz8YDPJ5ky/tC4
-	 t3Mopnu7CGAOCC1UuoUN7C8UZ9XvMDmIigOG0DC3CJDacYO1KUDSR1uJtreYESEX4atlL
-	 DLlnVPAa4xgwLW2vNh4RJ2/CTO8XCNjRJyLgYdDb5sZOljlvvHwPHkF38tSrx5ND5cA==
+	t=1798105620;
+	b=0fwrF5nAjt9193nwB3m2MhqNgrlZxidPk2STmPevD4NDUztniD424Re02DwnMrS4AdJ8
+	 IFzloL9SxQv8H7bIufxAwTStHX9GADZhQHPCdEppl+h6/WOnHR6oFjZ5lvK/12+9BzBeB
+	 yoyDBbNG2BTLAaEW2YmxHYJsZnF1K2D6G+53N7DKBE9XSXnfdJm0ZEfNe6WFvOXSsgntk
+	 9TbPy8t4eRzm23NMDHDb+96gxdM4n/eZWXweXk2i/VndE/jwxYK4PqX0gAP4OvB3fwjm7
+	 raj4P9zRJB/NZ27Zmsv4yt8yb8kftW0qS4UpupXNwaBMSFSjwmySOhNkcg+RgF8yBhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104995;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wqFvyrW+fiEgIfBQ/te3rbBdi+m3nNGVPblsYe3qCi8=;
-	b=ZtL6Z1ztQH1MgY4gmFa7Tjt8owegPLCOL5BKrM3R25LqB7sSf7QUYDPMbRA9MByFplq4
-	 a0iuhbSZ7xmp64AqREbr7uJn8DpRfFxRK9lL3zc2rmD6lARuxVXqK+RIdFL6yGMP5u2Ju
-	 o0NDEC3twfqonznlZ7/INo+sDdkZ/583xV/nP6h9+DtXpwfm7vCwboG40639DCsnYshn8
-	 A65byqer1CPBpaxVXtMSl4PFJKbIJysLz5kPnSFeVvL4hrp+9SfHg5F+EdNlhtLdXMQCQ
-	 FktONj/b4C1XtrWkmyjOMFLIN1ONyarsyn21LbnlPPqD/7zpNfY7yXwyVEMOuW/CjBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105620;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/WEA03zvFahJ3/76dWax1i/7CdhYD23lUsU3V4iuFkM=;
+	b=4/tjYInrfKtbLAyilb+SpEldwPDz6CluRNWgP4glcnI5tossAuHXUvshzv3nl6F6OMem
+	 HASgypjjI/TL6pa24qG15m3c1IG15wA9r2+T1jPj2vvrpuI0nNaBAXwupFrJKbsWQuNyR
+	 D74FVJA3v3LGERp/c4jXYC+FQPwuqCGmBOe/MyuQwgRn42RDGPBdyMdVAE6/9D6MX+zzQ
+	 04dsRCpDiJ2KKRandMp6rpOS4QrgZLmPn8bhGmnJvk1JmzdOvs2qt1ks3nB3FjkXPtaBs
+	 RtB8DGc36Xbrubn5qsyh3CJwB7Tw2DfKfjhXqbACCs/a/Y85A0zWI5Y4Wbi1PR0nG2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hieco.com.cn;
-	spf=pass smtp.mailfrom=hieco.com.cn;
-	arc=none smtp.remote-ip=115.124.28.170
-Received: from out28-170.mail.aliyun.com (out28-170.mail.aliyun.com [115.124.28.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILq0FurG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C8C606A31F;
-	Thu, 24 Dec 2026 09:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C8C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hieco.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hieco.com.cn
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1160073|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0107813-0.0174808-0.971738;FP=8158519208415292610|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=zhangzihao@hieco.com.cn;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kV5xlJe_1798104984;
-Received: from localhost.localdomain(mailfrom:zhangzihao@hieco.com.cn fp:SMTPD_---.kV5xlJe_1798104984 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 17:36:26 +0800
-From: Mouse Zhang <zhangzihao@hieco.com.cn>
-To: bhelgaas@google.com,
-	rafael@kernel.org
-Cc: lenb@kernel.org,
-	liuj97@gmail.com,
-	yinghai@kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	tingyin.duan@gmail.com
-Subject: [PATCH 2/2] PCI: acpiphp: Match bridges covered by a wildcard _ADR
-Date: Thu, 24 Dec 2026 17:36:11 +0800
-Message-Id: <20261224093611.1563820-3-zhangzihao@hieco.com.cn>
-X-Mailer: git-send-email 2.39.3
-In-Reply-To: <20261224093611.1563820-1-zhangzihao@hieco.com.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF6F606A31F
+	for <linux-pci@vger.kernel.org>; Thu, 24 Dec 2026 09:47:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILq0FurG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D91E81F000DA;
+	Thu, 24 Dec 2026 09:46:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798105620;
+	bh=/WEA03zvFahJ3/76dWax1i/7CdhYD23lUsU3V4iuFkM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ILq0FurGsi3LScCRjIjuLBcSV7h7hpdNR/Se8mk2uxBqvBEe/KZDNu25iraj/2QpG
+	 c8FSesWa8BPbj4EOfinG7kbVUH+Pedws5aXzWF2eZLNNytqQoX68j5SZYBsZq3OPsr
+	 kxLzVIhDpDlaw4ZbrWFxUXJviPmv93gW5cbjQzGcAX4aYMjU3KQDiQmCZHquyHExF1
+	 gwjldPBpw9d+57B/QTrsz4JFSrfEpLtZ9Uh8rPdDlRrIZgDSlXHAhj0wLU9X1eG+jh
+	 EcVft5hwQthh6nak+XDtpbIjUVAK69w4L8iaP/CyBKbuOZveOLFUt+T0XC+OPdiR9A
+	 T7WHx/df4NucA==
+Message-ID: <sashiko-outbox-287159@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] PCI: acpiphp: Avoid probing function 7 for a
+ wildcard _ADR
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mouse Zhang" <zhangzihao@hieco.com.cn>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261224093611.1563820-2-zhangzihao@hieco.com.cn>
 References: <20261224093611.1563820-1-zhangzihao@hieco.com.cn>
+ <20261224093611.1563820-2-zhangzihao@hieco.com.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,46 +61,74 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 09:46:59 +0000
 
-When enabling a slot, acpiphp calls check_hotplug_bridge() before
-the PCI core sizes the bridge windows.  This function compares the
-bridge's function number with the one from _ADR.  The wildcard value
-0xffff never matches, so acpiphp may leave is_hotplug_bridge clear.
-As a result, the PCI core may not reserve additional I/O and memory
-space for hotplug devices below the bridge.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: acpiphp: unmarked slot->flags writes race with
+  acpiphp_slot_enabled()
+--
 
-Now that acpiphp_func preserves the full _ADR Function Number, match
-0xffff against every eligible bridge in the slot, including bridges
-at nonzero functions.  Keep the PCIe Upstream Port exclusion.
+commit 1705c6419bc7288452df088950155054cfcb0ff4
+Author: Mouse Zhang <zhangzihao@hieco.com.cn>
 
-In QEMU, with a wildcard _ADR and bridges at functions 0 and 3,
-disabling and re-enabling the slot left both bridges without I/O,
-memory or prefetchable memory windows.  With this change, both
-bridges get all three windows.  An explicit _ADR for function 3
-still reserves windows only for that function.
+PCI: acpiphp: Avoid probing function 7 for a wildcard _ADR
 
-Fixes: 1f96a965e30d ("PCI: acpiphp: Add is_hotplug_bridge detection")
-Link: https://uefi.org/specs/ACPI/6.6/06_Device_Configuration.html#adr-address
-Signed-off-by: Mouse Zhang <zhangzihao@hieco.com.cn>
----
- drivers/pci/hotplug/acpiphp_glue.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This commit preserves all 16 bits of the ACPI _ADR function number in
+struct acpiphp_func and defers initial enablement state tracking for
+wildcard 0xffff slots using SLOT_ENABLED_PENDING instead of probing
+function 7.
 
-diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
-index 190a54f208f7..a3404ccc6802 100644
---- a/drivers/pci/hotplug/acpiphp_glue.c
-+++ b/drivers/pci/hotplug/acpiphp_glue.c
-@@ -429,7 +429,8 @@ static void check_hotplug_bridge(struct acpiphp_slot *slot, struct pci_dev *dev)
- 		return;
- 
- 	list_for_each_entry(func, &slot->funcs, sibling) {
--		if (PCI_FUNC(dev->devfn) == func->function) {
-+		if (func->function == ACPIPHP_ADR_ALL_FUNCTIONS ||
-+		    PCI_FUNC(dev->devfn) == func->function) {
- 			dev->is_hotplug_bridge = 1;
- 			break;
- 		}
--- 
-2.39.3
+Link: https://uefi.org/specs/ACPI/6.6/06_Device_Configuration.html#adr-addr=
+ess
 
+> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acp=
+iphp_glue.c
+> index 78e3effbb32d2..190a54f208f77 100644
+> --- a/drivers/pci/hotplug/acpiphp_glue.c
+> +++ b/drivers/pci/hotplug/acpiphp_glue.c
+
+[ ... ]
+
+> +static bool acpiphp_slot_enabled(struct acpiphp_slot *slot)
+> +{
+> +	u32 flags =3D READ_ONCE(slot->flags);
+> +
+> +	return (flags & SLOT_ENABLED) ||
+> +	       ((flags & SLOT_ENABLED_PENDING) &&
+> +		acpiphp_slot_has_device(slot, false));
+> +}
+
+[ ... ]
+
+> @@ -532,18 +575,25 @@ static void enable_slot(struct acpiphp_slot *slot, =
+bool bridge)
+
+[ ... ]
+
+> +		/* Leave the slot disabled if any described function is missing. */
+> +		enabled =3D 0;
+> +		break;
+>  	}
+> +	slot->flags =3D (slot->flags & ~(SLOT_ENABLED | SLOT_ENABLED_PENDING)) |
+> +		      enabled;
+>  }
+
+[Severity: Low]
+Should the writes to slot->flags use WRITE_ONCE() to pair with
+READ_ONCE(slot->flags) in acpiphp_slot_enabled()?
+
+acpiphp_get_power_status() calls acpiphp_slot_enabled() during sysfs
+power attribute reads without holding pci_rescan_remove_lock, so it can
+run concurrently with enable_slot(), disable_slot(),
+acpiphp_add_context(), and cleanup_bridge().
+
+Without WRITE_ONCE(), KCSAN will report a data race against the unmarked
+stores, and the compiler is free to split the clear-and-set update in
+enable_slot() into separate stores, letting a concurrent sysfs reader
+briefly see 0 while a wildcard slot transitions from SLOT_ENABLED_PENDING
+to SLOT_ENABLED.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224093611.1563=
+820-1-zhangzihao@hieco.com.cn?part=3D1
