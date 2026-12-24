@@ -1,107 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798080099;
-	b=Vjdm72cyoarvOtgdooKFSvZaI8DvsZ8m0lDu5iw35Nc6o6oI9ApG0vYa/26OcsQ4zmhm
-	 lAaK5fIK9seo1xvf0n4Y+ZxL8SPAxwQ9djCwhRyx/XU+PtW+p5o3AOqVTLEoG6ev0H+Fi
-	 POQB3oWX2hMVxE/6bim0um/sgVh8iHAFQvAyUX8Gl57XNZ1R3nnDJ+Ec8gncEgs9hyn45
-	 MZk/SCTSVANcrnlL37b0G6eW5Y+gHqekM3FZFnwetrz+J2OXFRBPpK279fZe1vBhvgz/e
-	 OsXGRdSq2deZh3hNCY6Vu54oNt5f3RLj5S7Gesz1Rszg+lhMEBqEpMVk+IJOGBaYLbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080099;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/89ywD1E04VxuCszau7B/lhXbSFoPbgsv0SLV/m6ahA=;
-	b=4Q00i6jHgepUvrfraDOS7tRtDLOBk7k/N8YHv/80CGwoVBs2Wym5GH0xp/ob0cLt3GGF
-	 L77W1p5SbRqylS2BhBEeeaESpX4gTM3iFgZMoTnpOq6jDd1NJyYhOq3C2L2X04zew7648
-	 HIUvpr/2d9roWZNni9aqnMz22ZPbhWC5uIVSZ1XGeCUYI2wYMIt07eyQSSnzwJYJfXRTX
-	 i3ls8BSljmhrgvE5pVRBkYqknG9sQbnhpCsCZ+PcuQ7GI6T+hltnkOlNJkA1UzfsKL2X8
-	 m91fnI+a35MdtRPPRUj+msv9SdPIY9kgqnz2gqj+fKtR918RGKLMYUSmvIiH2er8msQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IiN1JOmi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.35
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010035.outbound.protection.outlook.com [52.101.61.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798080235;
+	b=WR/diVzHGy9c5h/6s3is3kFpt2Y6ymdg6qgV7bx+CQokNesGL+V29cKS0XcwVv7RrKcx
+	 zsyUQZwinEiDo4oQprOp3DGMXM5XGYQODHlVB6yBN/RjTJxOBhy4iFaLufxvDo3XQtzdU
+	 A0+HJ381Wvxa2dg+PzAPRvxGvXesuXbMF30WN4Dw8kr7mAcC0zPebCdBiNyLr3luSRQ84
+	 n5C69f7ZcgZDSmcpKe47X2+39KL7ATYqbFkVI0c0MVnWLk3Qq8gTbfNlzlk6DopBlg+Ay
+	 x4XEbHJ4YB0xuTltZemGqSp8KgQcuff76lXucTRk8W03/GDF2gMzwqhxmWPr5WRsHaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798080235;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=VBaQau3r0u47bOh5Onm+O3vDq1Pky0Yr9V1Z0sB7zoY=;
+	b=PRpSPvmA5WIrF/YDVwHjHPZZne669lkebBFWmpw9dUYHV9Tqsu5GpUGnGboDjNBou7hm
+	 ZpQ85sA7s1IMX+kjHelOB0Z/jV4IkvFuur0WerzzzJMz7nzcBv6/59pOoRAj+QgDwDs8V
+	 8esrilxrkCIVoynpG8nZs7HU8wy8RAYCX1TR9AnV3Q0aVJLGxzi9yA1S8005IauLqrINw
+	 DO+Kqi+ooPQHtfCI0qeXBDUqnecBV2BzaemyQizjH8VJvkD/5vjgK8ivF/lIIlitHZ9gf
+	 QHHEWd3as6pb3Fxz2hwPYpCwNTVp1AKgv0tp6erySIUforNBTIsAgFFt2naVVeriOnw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=QY8jMSLq;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28DB606A31A;
-	Thu, 24 Dec 2026 02:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B28DB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7308A606A336;
+	Thu, 24 Dec 2026 02:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7308A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IiN1JOmi
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O1xZzGiufWjyGOtXFae1FACNA4gTdOHqKhSPZpvR1ONhAUexaxIhgv6v5T7Tm/40IAGE3SHKh9JX1JvUQQnkdBZvjKS6AgcpncdPTjvh51bl9qkAwlSqjgNkfTHn7A3n0QZWOVxFmMAxY0DTo57o5n/KFEdmDjM63+2wIysVfQldEBD4GISd0RNYiolvx6SXtxtQvsYy4IcCZVTkoMmUjmrNE4YCHeLBHQEXeXGkVThDef6MQekW8LEupRRlJcMObLico/eVp0cKkMAfJP9zveOuxKTMtPwnBhHRdqLdVf6gh0mDNpjLdzSZ0FRwvWeEvMIecWXH0sa5zI84roVgmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/89ywD1E04VxuCszau7B/lhXbSFoPbgsv0SLV/m6ahA=;
- b=R6Dw5AqoH8Nl+qXfIxIliREs7nHiamGftZygtwpdaO6fHgL4iXbJxq+ExodXBZ2mO2hSukNSxZkI7hfUjKVaZC5c0NjZcysbHnetgcnLvYXhlZrmG9nwAbeP8yvh7tC+2FRKgZbPUHyVirRod4kFY7Gr6jvfLkkOZxZ80YXINi06X1nGqmQQ4kL4ykogRIHd/1E5ABTsV8B4eUnRtlg65Kg2LA/cqpT97hcMng+R0rooF0YadnW+iFCkjtyQN+76lDHtgpRjFBzMt1C6sCAN3U4pgrpvwGahtl7Sp5l3eKY//7peJGEjELZWGe1azrKQOA7JbQL8FSJYoXf87Kr8jg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/89ywD1E04VxuCszau7B/lhXbSFoPbgsv0SLV/m6ahA=;
- b=IiN1JOmiLxKEYt50TQNUqCJVIbl1wCW4pDjf/W/wr9PNBAxKg4EarNpex/GiiLn09oc18sZS9jQJRyG79ebZ2PzAR9ujCQEbAjFxTXt035Y0AzBpaCniX+W6klAQX7XqmKCDqAhiavSau/Z9bznAyuLosAOy5VZeWSTZQydGXhA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by DM4PR12MB5868.namprd12.prod.outlook.com
- (2603:10b6:8:67::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 02:41:35 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 02:41:35 +0000
-Message-ID: <85ec21de-0f06-4170-806e-cfd8c556b0ef@amd.com>
-Date: Thu, 24 Dec 2026 13:41:27 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
- guest-host talk
-To: Xu Yilun <yilun.xu@linux.intel.com>, "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Yao, Jiewen" <jiewen.yao@intel.com>,
- "Reshetova, Elena" <elena.reshetova@intel.com>,
- "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
- "Xu, Yilun" <yilun.xu@intel.com>, "pbonzini@redhat.com"
- <pbonzini@redhat.com>, "jgg@nvidia.com" <jgg@nvidia.com>,
- "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
- "Fang, Peter" <peter.fang@intel.com>,
- "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "Gao, Chao"
- <chao.gao@intel.com>, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>, "x86@kernel.org" <x86@kernel.org>
-References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
- <9bcbfbf77489cfc06976decf7abf8d12f592ae57.camel@intel.com>
- <CO1PR11MB4835CF246F3958A6B5AE7A1E8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
- <axv0NUofjLHxR8Bj@yilunxu-OptiPlex-7050>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <axv0NUofjLHxR8Bj@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0045.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:206::12) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=QY8jMSLq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1798080168;
+	bh=VBaQau3r0u47bOh5Onm+O3vDq1Pky0Yr9V1Z0sB7zoY=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=QY8jMSLqH5QaPnOGo5fQ3YHfgdYpdYHDdHlfNvPRd3j8MBNw3k50AeuXJ1VHJMOZm
+	 CUiuiRw2clOMEsVJOY8F1S2KqVYr3ytzU8kF8UUtYCl9kGIGsdlQDmIqvMtScE59qf
+	 iXPihe/zgYvrAazvADdtRRAynIGQSWw+G4r4kZ58=
+X-QQ-mid: zesmtpsz8t1798080154t6be958c2
+X-QQ-Originating-IP: yTukfGB5a7lFb+zLJ7aqKxeM5TZvs/K4gvj4LAUBb1o=
+Received: from localhost.localdomain ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 24 Dec 2026 10:42:32 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 16669152487154950814
+EX-QQ-RecipientCnt: 6
+From: Kun An <ankun@uniontech.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Kun An <ankun@uniontech.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] PCI: pciehp: Avoid false device replacement on empty slots
+Date: Thu, 24 Dec 2026 10:42:22 +0800
+Message-Id: <20261224024222.1638187-1-ankun@uniontech.com>
+X-Mailer: git-send-email 2.20.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -111,216 +70,144 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DM4PR12MB5868:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5c48f18a-1614-4c2a-c4c9-08df61676d15
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261021135927099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261009223027099003|261028144727099003|261102123227099003|6133799003|4143699003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	69jxLIbQSAppd7jHoMYZQpWaHxz3kP0z/EN+UzqBMc1mfcLGOZ1IlamsPD7dAWPkU9xGhvZEcwxnZ1wq4u8aI6N8p9Z4odf+eTLVv50Z8/s4nOY+iwHYxo6zm7gDj5CqJgf88//O3tMgOz8PruhfiedYqWi+sMb7LZXt8A+QwLvSVQO8XlRk2PNdMyvYE2oT3WD1n87aeexSgJ9fDlJ0QuvCes4HRT0rku1vi4sr3MEKnd9tocV3FOz1ktYECan2Ms3if+jb7ofPBd+aZzRjeZdljRv6i1flGLPOZAS1dtFnLw/qOHtbJbUr6DO9wRYBsDl9FJ6ZHMiNGfo91v/Z++E4C8EQXaWwsJS6q+HukBtckbejGLqyx6ztujSOSDdzSYRJQ+iFRl7bP27V06F+Jo58g5yyyczXELHOAKfk/lpobvFQ20d4LpJujehjk5qhfIb5FSbr3dUMBEIym2d6iAlYLnHEJ/iCdrNMPBL7z3nqIytB0f1ufTpH5xT2sbKdI/6Mi2GnbyxpehjghHWHyh0WzBeMewr49kLyOlBu6RLYjPCDCUF00goKpoIUHWQ9J2q7e5TLd4I2Ymt7+KEkoh1N2H0CQyx240rQEK+miYLUOJmyZzU8OJ2h8MGQs/Mp
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261021135927099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(4143699003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cGVFTldXb2NFa2lCK0dJNlVBQUF0V1ZQSHE0LzRGMFhhcFJTa0oycHJFcTl4?=
- =?utf-8?B?aGljaFFvTFpNQVVSUXFTaTJtaExlaFdYOE5adjhyVmRqQUlnaVM2Z1NxOUgy?=
- =?utf-8?B?cWNhd0xUY1lUenp5WGh6UUlYME9ueE1zVUswblJoK3l5MHpZcTZtMzl3YU5X?=
- =?utf-8?B?d09JUzFleCtvVmNvRnRYZGZsd1lKU2xuSXVoQ0JaK2I2ak5JTWtlSzNxUUpD?=
- =?utf-8?B?YjZaQjU5WThGa2xnU3Frek83M0lVQ2FGWHlvYXBoWXNPcXJ4Z082cUZjcmV6?=
- =?utf-8?B?eHFadGpadDZ6UnhVZnp2RjFiUk9oL0N6Ty9RYklMWVhkR2ZTR2ZDak4xKzA0?=
- =?utf-8?B?YW5NSjBIcldOSWR2OTFBdmtVcU5KOGZzS0c3ekhxRHNVajc1WmZyWWtDR005?=
- =?utf-8?B?WHZsNEpiL3ZuY0p6MjBMeitHT0t4Um5QTXJybUwxVktxbEUzeDhWZDZFc0Zo?=
- =?utf-8?B?R3dQUDJnSXgwRkVOL3R4bVlJMWV4K2ZzdS93QU5HeFN4a2lCb29FYWp3cmtT?=
- =?utf-8?B?OTBNN0JIbWQwaHpXVWFaTll6MFNqbjI5dHc4R1d5cllHUTJhRnVLeElWRUtt?=
- =?utf-8?B?WVp1L0tMbmlCWVQrdVVRdlR6aldSUWM4MGRCRFV2cm1Vdk94OTFTYlBoa0E2?=
- =?utf-8?B?N1RhVDBkckRBNW9rWlBrdmRHTnNubWNtVUxtR3ZWanFsUTVBWXlRSFJYZUJm?=
- =?utf-8?B?czZPQm1oN09Fbm1ya1RDeEFDTU1xb0lVYlpVSzcwSlBTTGdhdGo3TzREZmdj?=
- =?utf-8?B?VzlucUxrT1JadURkbTNtcG9xWm9kSUZvamVlUGJKVjZsekdBYi9RRUZ0aTZ0?=
- =?utf-8?B?T2NBUWFXbmVEaGRJZ3RoblkwUmY5RUk5VmttdHN2b1hEUTNmVE5LYmxRV1RE?=
- =?utf-8?B?QUUvZVhZYXRhOVl1WDNSY05LdXkrV2JIOFZLSHVZL2pqNUdlQk9mbUMxbGQz?=
- =?utf-8?B?OVpqdmFINkpyRmNKZ2QwaFVZRlFaMzd5aXpkY0FEWi9HU2lPUkNiOENiaWZz?=
- =?utf-8?B?cWgwSG5hakF3WjA0aUZnaUFGVUkvVUhwTGJUK0xnWXg5R2tBakdWaGorQUpR?=
- =?utf-8?B?aU52RGJuWjN0dEVnVUlYSWZyTmNOU0dsK1pidTl1emJLdHkvdm5SSDhOQ3R6?=
- =?utf-8?B?eTZTbExodWNVYmprUDM1S3gydkIzeEFSdVZBR1IwUU8zdFhFNFgzOFZRV2J1?=
- =?utf-8?B?RlgwdEkzSVRFWEh1blUxRytrWUZqMURTZ3R6anhtSmJ1Y28rWnluRGFrRFRo?=
- =?utf-8?B?aUtVbDlSTW9ERU1hVnRNempIbUhEeFZ0U050Zk11TUlZc09zRzc4Rk9nNHJV?=
- =?utf-8?B?V3lxaVNBazFNRmpESjg1TFJla1JSdkw3MmV2TE1XOVJPdm1MSmVSbE44SDVZ?=
- =?utf-8?B?WE15OEpqMnBVS0ZkUjhsYVdybFkyaXovUlgwR0FCWWlWWFFKZWUvQWhUNjBh?=
- =?utf-8?B?cXNVcGV0L21NRW8vOTg0aHJ1Rkg4dVo2N2lLOXliUUhPLzlCaDdEUndGRXpM?=
- =?utf-8?B?d2RaeTBXRzExMUJHYi9aRThPOElycVVXdnNvc2laQ2NMOUR6RURrSG41aGll?=
- =?utf-8?B?eks5T1BsVmk1cFNKZmpqTVB4US96MHZyajk3VG9FMmZoZGZ0Y0xXU3l2TDFv?=
- =?utf-8?B?Q3NwNUxEdmRKK1hvR0huTU41dUpDdnczL3NlakI5bnR6bTJ5eTlsUmwra2h6?=
- =?utf-8?B?emVSZ3VtbG9JZ01TbG5tNjUvK2trL3FOWTZ6UThsL0FsazREcFA0b3lMQ3ho?=
- =?utf-8?B?VGVocHZpcmtKNHFFN1FFZlRNMTBFb2h4dEdDOUM1RnJ3R0xUMzc3QmI1Z0ta?=
- =?utf-8?B?MnpsUDUyVXhKc1VSS25MUVhOcEJqR2l4VDJEb0ttU2hmQzJ6R0F1eUMxOWF1?=
- =?utf-8?B?bUc0OUZ6VHo1MHVnOHQ5YXgwd3lncHc1ZVNUTjdCWjFDR05TMmxJRzB3eGF3?=
- =?utf-8?B?aXU3eTlISHJwSm1wVzhNajdaOVE3OXZZOWpPWkYzWTlIWnBoUUxHUFVLS2kw?=
- =?utf-8?B?SGZuT25wMVhDdCtZRmJHSS9TYmFENmZ5Mi9tV0MrdENUUDdpYllqaC93NGRE?=
- =?utf-8?B?QWlGZWI5QWlNSzd3elU3Q1N4eEEzU2UrSUM1Sno1eDJHQ0tHOEpQMlM1UkhB?=
- =?utf-8?B?THJPL0ZhS3EzYWZUbHZ0Z3Y2d2NmTmdpT2lNcE95Ym1SV3RIbFhYalZXb0Rs?=
- =?utf-8?B?UFVoUUpxdHZLdUxscXZYcFQ3bHJ2Y2VuSXpVcEgyNVBNZG9wQ1FLdXAydXlN?=
- =?utf-8?B?NmdEd3RhQk16UDhRSkVLSWZmcFlrSGVVczl0MnFzcTR4bDUwSEY1Q3VhRjhH?=
- =?utf-8?B?VnB0V1JTQlhxWDJMY3hxTXppRjhHcm5YNWFtZmJuekdaMklnT1h3QT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5c48f18a-1614-4c2a-c4c9-08df61676d15
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 02:41:35.0660
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: um47X3gotRwCnstj6GIGjxpZN310nFQb38TAliorJrCpS6diGLrlSkfmrtF2PPm1Xf/3+PtLYN50BGdWAnXXFQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5868
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: MF0gDH/xeMiq8kL1v/BdlM1F+x2HvKzNTWzNmcpbJYtLCDrzkRIh3u5W
+	Y3MyJlhsz0ELdHUKK6Mmz8mLsXSjn0/ePRUzjKkhDJeFl2mbwB/CO0AUWjrKOT0yW/u8uM4
+	8UPfOgOGGfjsi0bpILLWK8+3je9StmtcE7k3Oa6VDDNY8OlQYKnu48DbYf8Yb1O4WRXpCW/
+	0mGhgbeRynt/Bes/8HFFBlQv9SoLP0NiHemfDmlYtizGpFIKdUBBTL5yeGE1u3Cudc4S9nP
+	gP0lMOnA6xhV6KrMnZMiVQx5ljqKjYn7UXdqLmicLPlqHU9+knrAhUZtiHD1pAwv+GIo0MJ
+	nNyDjK5nbVfcO7eWyX+SH8WmMkgCmDVvZpI17QTlfnR/EHsp92tEWmEvvzty7NQfHs5yHhh
+	41KMbMGCyFWKZGUUzoJVAbpju/tpp2WJ0+LJ/8TPP1t8wbAclG3Nvyx3pKA0hQHEGb2ZEh6
+	bfDoUR+mSfHvJubltdNuMctErZVrNxmHUn9m9TCYnIA3XVwxb/mmMrDVJBuZG9ziH4HNUYb
+	JSc0IqR13movKLxynfvnyJodGY5Mt36Qk8Uwokd3dYgB7ZInyte4sJLIGXQVhngqSyU8RWR
+	Bk0zImr69zjFtzdedovXABwyVHmN+x6hyPT9xZrTNqlm8yxs7hHykEzsMxHFDVY9YIgeYvR
+	zi75eeqphX1ierO9vpGVYGQ2h5EWuZ1WrSeuCDHnC+4nR9lt56Tadgh6jgGnkWi6Lw8VyRo
+	4EcrirrvYGWRYDtdhk4OYXqa+7CSita1H9dMg1TbS9vDqEBticechUIBowX7FrZjD4geLdu
+	esZC4K3JIMclD89lDEv58Bi3Z/j/HKw1CkxW2tePazYmCxReFDmJGD5nDYP7BQKTMozNqZC
+	rpUd8pxZKNU9bVHO/cozHxqpC/3p/uuI6gOXyLibT/38W+bGwo256496UHlhanfuuA5wOXh
+	E2dVEeUIFOGeVykkeBAVX6LBlNN9DdhBzV21qWNlDWQxxawXn6eILAdxUdnvu6gFA9iLHvx
+	4cHwD2joG2VD6DVrSC
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
-On 12/12/26 00:01, Xu Yilun wrote:
-> On Fri, Dec 11, 2026 at 02:33:33AM +0000, Tian, Kevin wrote:
->>> From: Edgecombe, Rick P <rick.p.edgecombe@intel.com>
->>> Sent: Thursday, December 10, 2026 1:46 AM
->>>
->>> On Fri, 2026-12-04 at 15:32 +0800, Xu Yilun wrote:
->>>> Hi all,
->>>>
->>>> This is to discuss the use of MMIO-based protocols for generic guest-host
->>>> communication, e.g., getting a TSM report, delivering TDISP requests...
->>>>
->>>> Note this is not formal proposals that have been agreed internally, just
->>>> to start the conversation and gather feedback.
->>>
->>> We briefly discussed this thread at PUCK. I suggested that we investigated
->>> this
->>> and I was surprised but didn't see an advantage. Sean said he was "resigned".
->>> So
->>> I think we can close this if we all agree on this thread.
->>>
->>> But one lingering doubt I have is, should we expect the SNP exits to be like we
->>> expect? If there is going to be some SNP userspace exit already we can share,
->>> changing to MMIO may be worse. And given that it is mostly GPA based
->>> already
->>> there is not much left to tweak. But I wonder if we could get some idea from
->>> the
->>> SNP folks what they expect.
->>>
->>> What do you all think?
->>
->> [1] says SNP defines two exit reasons in current implementation:
->>
->> "
->> 1) TDI operation: the host executes on the guest behalf:
->> - TDI bind/unbind to/from the SNP VM in the PSP;
->> - TDI start/stop which translates to TDISP interface start/stop.
->>
->> 2) TIO guest request for an encrypted communication channel between
->> the SNP VM and the PSP, it follows the existing Extended Guest Request
->> pattern to read device evidence:
->> - get TDI status;
->> - validate MMIO ranges (a variant of the PVALIDATE instruction for
->>    MMIO RMPs);
->> - configure sDTE (a secure IOMMU descriptor).
->> "
->>
->> I'm not sure why the two have to been separated. 1) has exact same match
->> to TDX as it's all about the tdisp state machine. some of 2) e.g. get TDI status
->> is general too.
->>
->> Not sure whether any specific trick in 2) prevents it from sharing with TDX
->> (plus some vendor extended ops)
->>
->> [1] https://lore.kernel.org/all/20260916115159.1938195-15-aik@amd.com/
-> 
-> Previously there are already SVM_VMGEXIT_GUEST_REQUEST &
-> SVM_VMGEXIT_EXT_GUEST_REQUEST, but most of the commands of these kinds
-> are directly passed to firmware driver, no generic GUEST_REQUEST KVM
-> exit ABI.
+The pciehp state documentation defines OFF_STATE as a powered-off slot
+with no subordinate devices and ON_STATE as a powered-on slot with its
+devices enumerated.  The implementation, however, does not enforce the
+enumeration part of that contract: when a slot is already powered,
+__pciehp_enable_slot() returns success via the "Already enabled" path
+without calling board_added() or pciehp_configure_device(), and
+pciehp_enable_slot() then transitions to ON_STATE.
 
-I am pretty sure SVM_VMGEXIT_EXT_GUEST_REQUEST will end up exiting to QEMU too to handle the certificates/etc.
+commit 9d573d19547b ("PCI: pciehp: Detect device replacement during system
+sleep") assumes that ON_STATE guarantees an enumerated Function 0 and
+treats pci_get_slot() returning NULL as proof that the device was replaced
+during sleep.  Because ON_STATE can be entered without an enumerated
+device, the check is ambiguous: pci_get_slot() can return NULL for a slot
+that never had an enumerated pci_dev, yet pciehp_device_replaced() returns
+true and pciehp_resume_noirq() synthesizes a PDC.  The patch therefore
+cannot distinguish a slot which never enumerated a device from one whose
+device was removed or replaced during sleep, and misclassifies the former
+as a replacement.
 
-> Only the tsm report request (SNP_MSG_REPORT_REQ) has a dedicated exit
-> ABI:
-> 
->    /* KVM_EXIT_SNP_REQ_CERTS */
->    struct kvm_exit_snp_req_certs {
-> 	__u64 gpa;
-> 	__u64 npages;
-> 	__u64 ret;
->    };
-> 
-> [2] shows SNP TIO is trying to add a new ABI to shuttle vmgexit to
-> userspace. Note this is not on recent public mail list yet, may not be
-> the finally intent.
+On platforms such as KaiTian D3000, firmware keeps an empty hotplug slot
+powered while reporting Presence Detect State as set.  Probe therefore
+enters ON_STATE without an enumerated pci_dev.  After S4 resume, the
+false replacement synthesizes a PDC and triggers remove_board() and slot
+power-off for a device that never existed, which can leave cmd_busy set
+and cause hotplug command timeouts.
 
-but it is.
+Fix this by tracking whether Function 0 has actually been enumerated below
+the hotplug bridge.  Set device_enumerated when Function 0 is found during
+probe or configuration, and clear it after unconfiguration.  When
+pci_get_slot() returns NULL, report a replacement only if device_enumerated
+is set.  This preserves detection of real removal or replacement during
+system sleep without treating a never-enumerated slot as removed.
 
-> TIO_OP_BIND/UNBIND/RUN/STOP implements the TDISP state transition,
-
-These are handled by the HV (which will go to the PSP to execute them).
-
-> TIO_REQ_XXX_/CERTS/MEAS/REPORT implements the evidence collection.
-> These are the common needs for Trusted I/O.
-
-These are supposed to go straight to the PSP. The evidence things are attached on the return path to mimic the existing behavior of SVM_VMGEXIT_EXT_GUEST_REQUEST. I could move the evidence to the TIO_OP_BIND but TDI_INFO (the one with all the digests) is a TIO Guest Request and I want to keep the digests and the evidence together.
-
-
-> TDISP state transition ABIs have no shared data pages to exchange.
-> Evidence collection has data pages.
-
-Right. What you see now is the result of evolution :) At the beginning there was no tio_op and bind/unbind/start/stop were implicitly attached to the guest requests which did not work well.
-
-> I think if we want a unified passthrough mechanism same as MMIO, we
-> should not have so many exit reasons/op_code/types/flags. We should
-> embed all these bifurcations in data pages.
-
-Data pages are for the evidence only, I may just add another exit code just for that.
-
-How many exits do you want here? Happy to move towards generalization. Thanks,
-
-> 
-> 
-> struct kvm_user_vmgexit {
-> #define KVM_USER_VMGEXIT_TIO_REQ	4
-> #define KVM_USER_VMGEXIT_TIO_OP	5
-> 	__u32 type; /* KVM_USER_VMGEXIT_* type */
-> 	union {
-> 		struct {
-> 			__u32 guest_rid;	/* in */
-> 			__u16 ret;		/* out */
-> #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_STATE	BIT(0)
-> #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_CERTS	BIT(1)
-> #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_MEAS	BIT(2)
-> #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_REPORT	BIT(3)
-> #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_VALIDATE	BIT(4)
-> #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_CONFIG	BIT(5)
-> #define KVM_USER_VMGEXIT_TIO_REQ_FLAG_SDTE_VALIDATE	BIT(6)
-> 			__u8  flags;		/* in */
-> 			__u8  tdi_status;	/* out */
-> 			__u64 data_gpa;		/* in */
-> 			__u64 data_npages;	/* in/out */
-> 			__u64 req_spa;		/* in */
-> 			__u64 rsp_spa;		/* in */
-> 			__u64 gpa;		/* MMIO or vTOM */
-> 			__s32 fw_err;		/* out */
-> 		} tio_req;
-> 
-> #define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_BIND	0
-> #define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_UNBIND	1
-> #define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_RUN	2
-> #define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_STOP	3
-> 		struct {
-> 			__u32 guest_rid;	/* in */
-> 			__u8 op;		/* in: SEV_TIO_OP_ */
-> 			__u8 reserved[3];
-> 			__s32 fw_err;		/* out */
-> 			__s32 reserved2;
-> 			__u64 fw_tdi_id;	/* out */
-> 		} tio_op;
-> 	};
-> } __packed;
-> 
-> [2] https://github.com/AMDESE/linux-kvm/commit/07fb82367304fdfa438171aa18fc33bcc1d04d1b
-> 
-
+Fixes: 9d573d19547b ("PCI: pciehp: Detect device replacement during system sleep")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kun An <ankun@uniontech.com>
+---
+ drivers/pci/hotplug/pciehp.h     | 3 +++
+ drivers/pci/hotplug/pciehp_hpc.c | 6 ++++--
+ drivers/pci/hotplug/pciehp_pci.c | 6 +++++-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+diff --git a/drivers/pci/hotplug/pciehp.h b/drivers/pci/hotplug/pciehp.h
+index debc79b0adfb..6be648c87d0c 100644
+--- a/drivers/pci/hotplug/pciehp.h
++++ b/drivers/pci/hotplug/pciehp.h
+@@ -49,6 +49,8 @@ extern int pciehp_poll_time;
+  * @dsn: cached copy of Device Serial Number of Function 0 in the hotplug slot
+  *	(PCIe r6.2 sec 7.9.3); used to determine whether a hotplugged device
+  *	was replaced with a different one during system sleep
++ * @device_enumerated: whether Function 0 was enumerated below the hotplug
++ *	bridge
+  * @slot_cap: cached copy of the Slot Capabilities register
+  * @inband_presence_disabled: In-Band Presence Detect Disable supported by
+  *	controller and disabled per spec recommendation (PCIe r5.0, appendix I
+@@ -94,6 +96,7 @@ struct controller {
+ 
+ 	u32 slot_cap;				/* capabilities and quirks */
+ 	unsigned int inband_presence_disabled:1;
++	unsigned int device_enumerated:1;
+ 
+ 	u16 slot_ctrl;				/* control register access */
+ 	struct mutex ctrl_lock;
+diff --git a/drivers/pci/hotplug/pciehp_hpc.c b/drivers/pci/hotplug/pciehp_hpc.c
+index a692b92e33d1..6e7b17c6e5ea 100644
+--- a/drivers/pci/hotplug/pciehp_hpc.c
++++ b/drivers/pci/hotplug/pciehp_hpc.c
+@@ -584,7 +584,7 @@ bool pciehp_device_replaced(struct controller *ctrl)
+ 
+ 	pdev = pci_get_slot(ctrl->pcie->port->subordinate, PCI_DEVFN(0, 0));
+ 	if (!pdev)
+-		return true;
++		return ctrl->device_enumerated;
+ 
+ 	if (pci_read_config_dword(pdev, PCI_VENDOR_ID, &reg) ||
+ 	    reg != (pdev->vendor | (pdev->device << 16)) ||
+@@ -1096,8 +1096,10 @@ struct controller *pcie_init(struct pcie_device *dev)
+ 	}
+ 
+ 	pdev = pci_get_slot(subordinate, PCI_DEVFN(0, 0));
+-	if (pdev)
++	if (pdev) {
+ 		ctrl->dsn = pci_get_dsn(pdev);
++		ctrl->device_enumerated = 1;
++	}
+ 	pci_dev_put(pdev);
+ 
+ 	return ctrl;
+diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pciehp_pci.c
+index 65e50bee1a8c..76bbc460c105 100644
+--- a/drivers/pci/hotplug/pciehp_pci.c
++++ b/drivers/pci/hotplug/pciehp_pci.c
+@@ -40,6 +40,7 @@ int pciehp_configure_device(struct controller *ctrl)
+ 
+ 	dev = pci_get_slot(parent, PCI_DEVFN(0, 0));
+ 	if (dev) {
++		ctrl->device_enumerated = 1;
+ 		/*
+ 		 * The device is already there. Either configured by the
+ 		 * boot firmware or a previous hotplug event.
+@@ -73,7 +74,9 @@ int pciehp_configure_device(struct controller *ctrl)
+ 	down_read_nested(&ctrl->reset_lock, ctrl->depth);
+ 
+ 	dev = pci_get_slot(parent, PCI_DEVFN(0, 0));
+-	ctrl->dsn = pci_get_dsn(dev);
++	ctrl->device_enumerated = !!dev;
++	if (dev)
++		ctrl->dsn = pci_get_dsn(dev);
+ 	pci_dev_put(dev);
+ 
+  out:
+@@ -137,5 +140,6 @@ void pciehp_unconfigure_device(struct controller *ctrl, bool presence)
+ 		pci_dev_put(dev);
+ 	}
+ 
++	ctrl->device_enumerated = 0;
+ 	pci_unlock_rescan_remove();
+ }
 -- 
-Alexey
-
+2.43.0
