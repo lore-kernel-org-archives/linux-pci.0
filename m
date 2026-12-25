@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183879;
-	b=CUrhhJmoQiCBFHI12G8WjlXGUgJHENIdYhzCkcFv9Nr2aBUPITrQVTSUy02rNS1xespi
-	 3hnVO25GnUTvL2YMNEzvXGrp+d4e9Vr1VMbTW9My2Q77ISBsWqd7N1b5KEhryEP+RAgGq
-	 7ib6FfcKCvBGW6uCW7Bupkdul1/yIJhMLt6C/eKA9F4g4hFbzPN2SeeFdnPKGUb86QsGz
-	 E5vD9Dt3WMngOYnSG5F5kf46zck2OunsH4HxAMlajZPwxvsDWuJqik4WPEDodeIWdICEm
-	 vKcp4/q25DQUq5DE0j5W7JYKAlAYP+e6TG5T6T+nE0nLW3SGYTzOCawNaUfatirrqqQ==
+	t=1798183880;
+	b=uoXfVlMg63f4XQ4g+Tcj/nS6IpaIJ/GfUHNjxU9KPnqwZGT1oo705zhQVY3vmPAcodyF
+	 SICFnwGt2OnVuy9Lg6DMgMNP6HIRnre7vMZVwbRp5j2Qlieq16+JcmeItgleYfyZjG8A7
+	 JI00HgQT6aUb+7GGiC6qjZX5frzkAUytspYzDqUGl3OUHy1ccuD0IJ6aSz9Hx5zxmJfB6
+	 6tHmv/yaSQJT5fjFUAqvq9iBmYY1RpR8AIjTRAuhbXzqMBrZpe41pl5njOtLWxZEdULMu
+	 XszrV7BgurGvZmw6Q4I4jHyelrugNkJwNm3kVhpBpQZJnjSMQ3nd/M3ZCbkK7jjAkAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183880;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PeBBdHSlnSNlVGa4jY0+4TXzOQIUy7tnp1/tbp7V3gQ=;
-	b=oDEegsanuSBp9y2dlWck7kJipM3ZOSinYeeNn3LGWi6bKpxXmDkhbd2eaTcZ0ew+9ck9
-	 CQJcetj76JZ+NuW5GMnreHmi5uMAH/DfR8p+tRQykCb93AJRKW+zSiqxcEiW3muBDV9wC
-	 s73h1g3WP6MWUZfU8Q0OnDzay1ntP+8f0/tbHMXXKqP6av4AxL47MOkvQJq9W1/Ji/ixm
-	 HDr0j7TDl1N2mOFnpXOPArPS40nWvc+uNIgWNCsO9EWwLcV4mh4btuR34M2FL1HNcSny9
-	 Uhn+uylZ/DpZ/vWL1a26wSjFT2h6babYgpBe8M5ad2TRK+vusX6nUSu0Nxvxsd2iqlg==
+	bh=JvduYAQqFsUsiMhCV1CBm73FbZtNTWOxjiRTOLI4BJQ=;
+	b=bfT0NhBRM1qGdVD2UMcNR1/rzULoVeHrC4qXhzaTo8SPvLHJ+zthLQaN7FsKyighwVOd
+	 /PkUIIycPlEjqV9AMpY2YuNGRbf5wlyghvDPxD42wX9IY1tTwave7bloPhPc1RcJo1I+0
+	 4CcFJelY4nIJFWRz4ATkyZYcI8/v1mdmp/R+68+LyCsRa73NtVXqfg1Zvt4t5eb0yKklh
+	 p1yZXBG69hReAZy5qZg29fKdQ7zXkF9b4pW1gDOZUAxqKBfep7YLLcYZDgPWd79aDPDzt
+	 /q88PiifZ6i1oK7xsjMKtgD7MAQ72MdDo6LFgEHk2QsAxNrfHE+5N59hSAaw0l/HA/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m06hHXhP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaWjtBBG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC77606A327
-	for <linux-pci@vger.kernel.org>; Fri, 25 Dec 2026 07:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BFF606A322
+	for <linux-pci@vger.kernel.org>; Fri, 25 Dec 2026 07:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m06hHXhP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F2281F000D9;
-	Fri, 25 Dec 2026 07:31:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaWjtBBG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331201F000D9;
+	Fri, 25 Dec 2026 07:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183879;
-	bh=PeBBdHSlnSNlVGa4jY0+4TXzOQIUy7tnp1/tbp7V3gQ=;
+	s=k20260515; t=1798183880;
+	bh=JvduYAQqFsUsiMhCV1CBm73FbZtNTWOxjiRTOLI4BJQ=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=m06hHXhPbuhi8iOFhbkQYTmm4si2qnARDEmZjbfxKkBtREjPUW4hA5QhDMRLnSawh
-	 QXbOAe6rkjey1mmvq467qFjpPdeEsO9lE/eXEtpPnSgorV8Qnvy9NKjIs0H29SpXZS
-	 5INjbM5NUS18zBpOHT4/j9BipQkJmzkVhmzNar1KaCY2zeIbPhYmr3hxsELZKSmfFD
-	 G36YiJDhMrPzF22UCh0+wUmbXf1/OIwFL504MBO+uCGxvFfp5xaZwCI969ZUjaxnpS
-	 a4JBAmqtWVKxsMfgIOg+L2RGiV31utb8NPsgL+NFE+Z97n76j/5Qkcai/ApQmTwF3D
-	 nlHBIl7ehQFLg==
-Message-ID: <sashiko-outbox-287989@kernel.org>
+	b=OaWjtBBGhC5L/pOKNM27VorYpHFJFwxTommLw9SfMczTIDsFN1ftQBZigB0iEHQ7g
+	 oxJ+BQtCsc8g9EMS1BBM35Ci/ok6sAHz0ykd58tEwJnLgHRNksPMIuQy+eLatOp/3Z
+	 dzaHVs7gCrsOCg5/WkcKrlpw6vt+xZNHfig1CUBgMf2lyxEQ98rfUJruf5lvHeNu+X
+	 TJAT/JiYSlNGIaMzvQK17VKLEL9FgY1abzwMSHRks0KC/sM8WhA2soAm+ivLHS+mRJ
+	 jcUK3UcFwdypEolf8cQbjjaHhGQntHXlKVv0abqk5GiE9SAurzXwb7LQVotAwtNs1+
+	 2OTuIMQdlp/Aw==
+Message-ID: <sashiko-outbox-287992@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 6/9] PCI: Enable 10-Bit Tag support for PCIe
- Endpoints
+Subject: Re: [PATCH v2 9/9] PCI: pciehp: Clear 10-Bit Tag Requester Enable
+ on removal
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?Q2hpaC1DaGllbihDQykgQ2hpZW4=?= <cchihchien@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261224073101.757570-7-cchihchien@google.com>
+In-Reply-To: <20261224073101.757570-10-cchihchien@google.com>
 References: <20261224073101.757570-1-cchihchien@google.com>
- <20261224073101.757570-7-cchihchien@google.com>
+ <20261224073101.757570-10-cchihchien@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -62,156 +62,115 @@ Precedence: list
 MIME-Version: 1.0
 Date: Fri, 25 Dec 2026 07:31:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] PCI: pcie_req_tag_enable() leaves saved DEVCTL/DEVCTL2 stale
-  on live devices
-- [Medium] PCI: quirk_no_ext_tags() poisons req_tag_bits to -EIO on
-  D3cold siblings
-- [Medium] PCI: pcie_req_tag_enable() skips saved-state updates and
-  races on DEVCTL/DEVCTL2
-- [Low] PCI: pci_walk_bus() in quirk_no_ext_tags() skips VFs on virtual
-  buses
+- [Medium] PCI: pciehp_unconfigure_device() Root Port accesses race
+  reset_root_port()
+- [Low] PCI: pciehp_unconfigure_device() can cache stale
+  rp->req_tag_bits on reset
 --
 
-commit 368916cd1e0e20cbbaf85157d6d47d0a05aea6f3
+commit 4a24a30ad54b6e960c0d00afccf2599aaacd8909
 Author: Chih-Chien(CC) Chien <cchihchien@google.com>
 
-PCI: Enable 10-Bit Tag support for PCIe Endpoints
+PCI: pciehp: Clear 10-Bit Tag Requester Enable on removal
 
-This commit adds the pci=3Dpcie_tag_bits=3D boot parameter and renames
-pci_configure_extended_tags() to pci_configure_tags() to configure 5-bit,
-8-bit, and 10-bit PCIe Requester Tags and cache the resulting tag widths.
+This commit adds pcie_clear_devctl2_and_saved() to clear
+PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN on a Root Port in both hardware and
+saved PCIe capability state during hot-remove, refreshes rp->req_tag_bits,
+and serializes saved_cap_space and PCI_EXP_DEVCTL2 accesses under
+dev->pcie_cap_lock.
 
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 54bde596d58f8..9fb811ba54595 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -2472,63 +2472,170 @@ int pcie_req_tag_enabled(struct pci_dev *dev)
+Link: https://lore.kernel.org/linux-pci/aoAUGPdr9nKj7OZm@wunner.de/
 
-[ ... ]
-
-> +static void pcie_req_tag_enable(struct pci_dev *dev, int bits)
-> +{
-> +	if (!pci_is_pcie(dev) || dev->is_virtfn)
-> +		return;
-> +
-> +	if (bits > pcie_req_tag_cap(dev))
-> +		return;
-> +
-> +	switch (bits) {
-> +	case 5:
-> +		if (dev->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ)
-> +			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL2,
-> +						   PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
-> +		if (dev->devcap & PCI_EXP_DEVCAP_EXT_TAG)
-> +			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL,
-> +						   PCI_EXP_DEVCTL_EXT_TAG);
-> +		break;
-
-[Severity: Medium]
-Does pcie_req_tag_enable() leave the saved PCI_EXP_DEVCTL and
-PCI_EXP_DEVCTL2 state stale when disabling tags on an already-added
-device?
-
-When a quirked device triggers quirk_no_ext_tags() during hotplug or bus
-rescan, pci_walk_bus() invokes pci_configure_tags() on sibling devices
-that already ran pci_save_state() in pci_bus_add_device().  A later
-pci_restore_state() during error recovery or smart-suspend resume then
-writes the stale saved DEVCTL and DEVCTL2 registers back to hardware,
-re-enabling 8-bit or 10-bit tags below a no_ext_tags host bridge while
-dev->req_tag_bits stays 5.
-
-Also, clearing PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN on a live sibling with
-in-flight Non-Posted Requests violates PCIe r7.0 sec 7.5.3.16.  Updating
-the saved PCI_CAP_ID_EXP DEVCTL and DEVCTL2 copies alongside hardware
-would keep them in sync.
+> diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pcieh=
+p_pci.c
+> index 65e50bee1a8c0..6e2c2b16ebd70 100644
+> --- a/drivers/pci/hotplug/pciehp_pci.c
+> +++ b/drivers/pci/hotplug/pciehp_pci.c
 
 [ ... ]
 
-> +int pci_configure_tags(struct pci_dev *dev, void *ign)
-> +{
-
-[ ... ]
-
-> +	cur =3D pcie_read_req_tag_bits(dev);
-> +	if (cur < 0) {
-> +		WRITE_ONCE(dev->req_tag_bits, -EIO);
->  		return 0;
-> +	}
-
-[Severity: Medium]
-Can pci_configure_tags() permanently poison dev->req_tag_bits to -EIO when
-a sibling device is in D3cold?
-
-quirk_no_ext_tags() walks bridge->bus with pci_walk_bus() without resuming
-devices or taking runtime PM references.  If a sibling is in D3cold (or
-enters D3cold concurrently), pcie_read_req_tag_bits() reads 0xffff and
-returns -EIO, causing pci_configure_tags() to cache -EIO and return before
-disabling tags.
-
-Because resume paths never refresh dev->req_tag_bits, P2PDMA compatibility
-checks in pci_p2pdma_ats_host_map_type() permanently fail even after the
-device resumes to D0, and hardware resumes with 8-bit or 10-bit tags still
-enabled despite host->no_ext_tags.
-
-[ ... ]
-
-> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-> index bd9dcd89301ea..9e1900207a5e0 100644
-> --- a/drivers/pci/quirks.c
-> +++ b/drivers/pci/quirks.c
-> @@ -5840,7 +5840,7 @@ static void quirk_no_ext_tags(struct pci_dev *pdev)
->  	bridge->no_ext_tags =3D 1;
->  	pci_info(pdev, "disabling Extended Tags (this device can't handle them)=
-\n");
+> @@ -137,5 +137,28 @@ void pciehp_unconfigure_device(struct controller *ct=
+rl, bool presence)
+>  		pci_dev_put(dev);
+>  	}
 > =20
-> -	pci_walk_bus(bridge->bus, pci_configure_extended_tags, NULL);
-> +	pci_walk_bus(bridge->bus, pci_configure_tags, NULL);
->  }
+> +	/*
+> +	 * Firmware may have enabled 10-Bit Tag Requester on the Root Port for
+> +	 * the removed device.  Clear it in hardware and in saved state so a
+> +	 * subsequently hot-added device that only supports 8-bit Completer
+> +	 * Tags will not receive 10-bit-tagged Config Requests during
+> +	 * enumeration, even after a Root Port reset and pci_restore_state().
+> +	 */
+> +	rp =3D pcie_find_root_port(ctrl->pcie->port);
+> +	if (rp && (rp->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ)) {
+> +		int ret;
+> +
+> +		ret =3D pcie_clear_devctl2_and_saved(rp,
+> +						   PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
 
 [Severity: Medium]
-Is this pci_walk_bus() call safe against concurrent PCI_EXP_DEVCTL and
-PCI_EXP_DEVCTL2 writers on already-added sibling devices?
+Can the live Root Port config accesses in pcie_clear_devctl2_and_saved()
+and pcie_read_req_tag_bits() race with host->reset_root_port()?
 
-quirk_no_ext_tags() holds only pci_bus_sem while pci_configure_tags() calls
-pcie_req_tag_enable(dev, 5), which performs unlocked read-modify-write
-clears on PCI_EXP_DEVCTL and PCI_EXP_DEVCTL2 without holding device_lock
-or updating saved_cap_space:
+When ctrl->pcie->port is a Switch Downstream Port below Root Port rp,
+pciehp_unconfigure_device() holds only pci_rescan_remove_lock and
+ctrl->reset_lock.  A concurrent pci_try_reset_bridge(rp) holds only
+pci_dev_lock() across host->reset_root_port():
 
 CPU0                              CPU1
-quirk_no_ext_tags()
-  pci_configure_tags()
-    pcie_req_tag_enable(dev, 5)
-      read DEVCTL                 pcie_set_readrq(dev, ...)
-                                    read DEVCTL (EXT_TAG=3D1)
-      write DEVCTL (EXT_TAG=3D0)
-                                    write DEVCTL (EXT_TAG=3D1) <-- lost cle=
-ar
+pciehp_unconfigure_device()       pci_try_reset_bridge(rp)
+  ...                               ...
+                                    pcibios_reset_secondary_bus(rp)
+                                      host->reset_root_port(host, rp)
+                                        clk_bulk_disable_unprepare()
+                                        reset_control_assert()
+  pcie_clear_devctl2_and_saved(rp)
+    pcie_capability_read_word()   <-- MMIO read while unclocked/in reset
 
-The same lost-update race applies to PCI_EXP_DEVCTL2 against callers such
-as pci_enable_atomic_ops_to_root(), leaving tags enabled in hardware while
-dev->req_tag_bits stays cached as 5.  Later in this series, commit "PCI:
-Protect Device Control 2 Register with RMW locking" serializes
-PCI_EXP_DEVCTL2, but PCI_EXP_DEVCTL remains unlocked and saved-state
-updates are still missing.
+In rockchip_pcie_rc_reset_root_port(), host->reset_root_port() disables
+clocks and asserts reset while dw_pcie_own_conf_map_bus() maps Root Port
+config accesses directly to pci->dbi_base without checking controller
+state.
+
+Issuing MMIO reads or writes to an unclocked, reset-asserted DBI block
+can trigger a synchronous External Abort / SError panic or bus hang.
+
+> +		if (ret > 0)
+> +			pci_info(rp, "disabling 10-Bit Tag Requester on hot-remove\n");
+> +		if (ret < 0) {
+> +			WRITE_ONCE(rp->req_tag_bits, -EIO);
+> +		} else {
+> +			ret =3D pcie_read_req_tag_bits(rp);
+> +			WRITE_ONCE(rp->req_tag_bits, ret > 0 ? ret : -EIO);
+> +		}
+> +	}
 
 [Severity: Low]
-Will pci_walk_bus() in quirk_no_ext_tags() skip SR-IOV VFs that reside on
-virtual buses?
+Can pciehp_unconfigure_device() permanently cache a stale rp->req_tag_bits
+when racing with host->reset_root_port() and pci_restore_state(rp)?
 
-When a VF's bus number differs from its PF's bus, virtfn_add_bus() calls
-pci_add_new_bus(bus, NULL, busnr), which links the virtual bus onto
-parent->children without setting child->self or bridge->subordinate.
-Because __pci_walk_bus() recurses only through dev->subordinate and
-pci_configure_tags() does not refresh a PF's VFs when clearing
-PCI_EXP_DEVCTL_EXT_TAG on the PF, those VFs keep stale dev->req_tag_bits
-values (8 or 10 instead of 5).
+CPU0                              CPU1
+                                  pcibios_reset_secondary_bus(rp)
+                                    host->reset_root_port(host, rp)
+                                      /* DEVCTL / DEVCTL2 reset to 0 */
+pciehp_unconfigure_device()
+  pcie_clear_devctl2_and_saved(rp)
+  pcie_read_req_tag_bits(rp)      <-- reads 0 (or -EIO) before restore
+  WRITE_ONCE(rp->req_tag_bits, 5)
+                                    pci_restore_state(rp)
+                                      /* restores EXT_TAG (8-bit), does
+                                         not refresh rp->req_tag_bits */
 
-When a VF retains a cached req_tag_bits of 10, P2PDMA checks in
-drivers/pci/p2pdma.c falsely reject valid mappings against 8-bit Completer
-providers.
+Between host->reset_root_port() resetting the Root Port registers and
+pci_restore_state(rp) restoring PCI_EXP_DEVCTL, pciehp_unconfigure_device()
+can read transient zeroes or PCI_ERROR_RESPONSE.  That suppresses the
+pci_info() log and caches 5 or -EIO in rp->req_tag_bits.
+
+Because pci_restore_state() restores PCI_EXP_DEVCTL_EXT_TAG without
+updating rp->req_tag_bits, the cached tag width remains permanently stale.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224073101.7575=
-70-1-cchihchien@google.com?part=3D6
+70-1-cchihchien@google.com?part=3D9
