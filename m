@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183880;
-	b=uoXfVlMg63f4XQ4g+Tcj/nS6IpaIJ/GfUHNjxU9KPnqwZGT1oo705zhQVY3vmPAcodyF
-	 SICFnwGt2OnVuy9Lg6DMgMNP6HIRnre7vMZVwbRp5j2Qlieq16+JcmeItgleYfyZjG8A7
-	 JI00HgQT6aUb+7GGiC6qjZX5frzkAUytspYzDqUGl3OUHy1ccuD0IJ6aSz9Hx5zxmJfB6
-	 6tHmv/yaSQJT5fjFUAqvq9iBmYY1RpR8AIjTRAuhbXzqMBrZpe41pl5njOtLWxZEdULMu
-	 XszrV7BgurGvZmw6Q4I4jHyelrugNkJwNm3kVhpBpQZJnjSMQ3nd/M3ZCbkK7jjAkAg==
+	t=1798183881;
+	b=WEuwVvgbCoQfdveXt8/53m+WeVS2smP8RbSUmbF7QN/C0tXa5sMnEYZJilJmwL1mwwSx
+	 P1QwCGJkc9g34uVxgg9XLPRz3IIRfCch6JnUq7xEVk1xOJTmLSUrx9lANN+gNdRqJQUXy
+	 UqlkEDs+34yeKUb2oseoNfZcPT8eOaEIZo3oBDa4YgMhsb/g71OApr9iDXXYKxazeY1tV
+	 mXbZbbxDaDYb8y3j4OivsdOxA+OSaWewO7hqZRpv13sReot7h1qNkhpG57Grh5Zjkufz5
+	 /TXcvtE0d+AkA+DYAmWng1vtqe6EYUIDfY+rsD1i/OzeXOn0f+2NOxsYw3eFsHB2+jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183881;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JvduYAQqFsUsiMhCV1CBm73FbZtNTWOxjiRTOLI4BJQ=;
-	b=bfT0NhBRM1qGdVD2UMcNR1/rzULoVeHrC4qXhzaTo8SPvLHJ+zthLQaN7FsKyighwVOd
-	 /PkUIIycPlEjqV9AMpY2YuNGRbf5wlyghvDPxD42wX9IY1tTwave7bloPhPc1RcJo1I+0
-	 4CcFJelY4nIJFWRz4ATkyZYcI8/v1mdmp/R+68+LyCsRa73NtVXqfg1Zvt4t5eb0yKklh
-	 p1yZXBG69hReAZy5qZg29fKdQ7zXkF9b4pW1gDOZUAxqKBfep7YLLcYZDgPWd79aDPDzt
-	 /q88PiifZ6i1oK7xsjMKtgD7MAQ72MdDo6LFgEHk2QsAxNrfHE+5N59hSAaw0l/HA/g==
+	bh=fG3XoQmaoSqLJEk37qsRKFcT3fL6wusFIKUD3zqwYRI=;
+	b=NUa1SGKynpkVx1i/jBtt0SzEJOmSOLMeu2dLVVbydu2RT74gKB04IBDCM3h06awoZO5C
+	 S9TGP64rmnojEqw9hTCKECAih25htMkLtZ3NOrnNx5crcI5xRYkK9/2IMQ1ZGE6xPrYvy
+	 oVOzknyVXLQNJeXmwnBFw3sS+MJIznHHIQFABHKAc2NOdWmnMpgOZ6AS6GQaMPGXxwu5Z
+	 Vy7wz1xiFPPqVlzMZMTDkfyfcxguJHzdPYxseELDfbBKOpziDxMOwTeTw4cHfOVEKgez8
+	 OLIXAiNKHbkPM3Vsj3LTl97017UoOyhA9NCKpwb+91gOq3Det2kq7tPp55L4eKTnVoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaWjtBBG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6T8KCxm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BFF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F326B606A321
 	for <linux-pci@vger.kernel.org>; Fri, 25 Dec 2026 07:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaWjtBBG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331201F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6T8KCxm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3171F000DC;
 	Fri, 25 Dec 2026 07:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798183880;
-	bh=JvduYAQqFsUsiMhCV1CBm73FbZtNTWOxjiRTOLI4BJQ=;
+	bh=fG3XoQmaoSqLJEk37qsRKFcT3fL6wusFIKUD3zqwYRI=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=OaWjtBBGhC5L/pOKNM27VorYpHFJFwxTommLw9SfMczTIDsFN1ftQBZigB0iEHQ7g
-	 oxJ+BQtCsc8g9EMS1BBM35Ci/ok6sAHz0ykd58tEwJnLgHRNksPMIuQy+eLatOp/3Z
-	 dzaHVs7gCrsOCg5/WkcKrlpw6vt+xZNHfig1CUBgMf2lyxEQ98rfUJruf5lvHeNu+X
-	 TJAT/JiYSlNGIaMzvQK17VKLEL9FgY1abzwMSHRks0KC/sM8WhA2soAm+ivLHS+mRJ
-	 jcUK3UcFwdypEolf8cQbjjaHhGQntHXlKVv0abqk5GiE9SAurzXwb7LQVotAwtNs1+
-	 2OTuIMQdlp/Aw==
-Message-ID: <sashiko-outbox-287992@kernel.org>
+	b=Y6T8KCxmksG2iyaVWoIJhgzk2dEuPOgS+xLV7C65UXCrQsUQLlzCushLxOocKKLaj
+	 zqz19+zooiXQiUOsKO7o0Ajoa+xqKumQxB1SfHo+W3a5fFnat+P4+8l1IvzHHlv6/1
+	 Rx7yvKvfwcWnjIA+lrJEdjWtT/8OIgWSZb6GGCkVTj3y3UvkqRx1YRQtjanQSoOY9E
+	 RPU3waIfB+6aZi8rNoFiYgCa8uFzicjbI0E6kTS35/2sdOCZgWWtuiZo0l+xoC3E3K
+	 RWXrDqg9v694shEpUDzl+eX86ISZCwlQGKChbxQd+9qf3SgsrvZbqau9tPidkzElur
+	 vj2rfDYFHzH0w==
+Message-ID: <sashiko-outbox-287993@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 9/9] PCI: pciehp: Clear 10-Bit Tag Requester Enable
- on removal
+Subject: Re: [PATCH v2 0/9] PCI: Enable 10-Bit Tag support for PCIe
+ Endpoints and VFs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?Q2hpaC1DaGllbihDQykgQ2hpZW4=?= <cchihchien@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261224073101.757570-10-cchihchien@google.com>
+In-Reply-To: <20261224073101.757570-1-cchihchien@google.com>
 References: <20261224073101.757570-1-cchihchien@google.com>
- <20261224073101.757570-10-cchihchien@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -60,117 +59,25 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:31:19 +0000
+Date: Fri, 25 Dec 2026 07:31:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI: pciehp_unconfigure_device() Root Port accesses race
-  reset_root_port()
-- [Low] PCI: pciehp_unconfigure_device() can cache stale
-  rp->req_tag_bits on reset
---
+Sashiko has finished reviewing this 9-patch series:
 
-commit 4a24a30ad54b6e960c0d00afccf2599aaacd8909
-Author: Chih-Chien(CC) Chien <cchihchien@google.com>
+- Patches 2, 3, 7, and 8: no issues found.
+- Patch 1 ("PCI: Use cached devcap in more places"): 1 potential issue
+  (1 Low)
+- Patch 4 ("PCI: Add helpers for PCIe Tag capabilities and enabl..."): 5
+  potential issues (2 Medium, 3 Low)
+- Patch 5 ("PCI/P2PDMA: Check PCIe Tag compatibility"): 4 potential
+  issues (1 High, 3 Medium)
+- Patch 6 ("PCI: Enable 10-Bit Tag support for PCIe Endpoints"): 4
+  potential issues (3 Medium, 1 Low)
+- Patch 9 ("PCI: pciehp: Clear 10-Bit Tag Requester Enable on re..."): 2
+  potential issues (1 Medium, 1 Low)
 
-PCI: pciehp: Clear 10-Bit Tag Requester Enable on removal
-
-This commit adds pcie_clear_devctl2_and_saved() to clear
-PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN on a Root Port in both hardware and
-saved PCIe capability state during hot-remove, refreshes rp->req_tag_bits,
-and serializes saved_cap_space and PCI_EXP_DEVCTL2 accesses under
-dev->pcie_cap_lock.
-
-Link: https://lore.kernel.org/linux-pci/aoAUGPdr9nKj7OZm@wunner.de/
-
-> diff --git a/drivers/pci/hotplug/pciehp_pci.c b/drivers/pci/hotplug/pcieh=
-p_pci.c
-> index 65e50bee1a8c0..6e2c2b16ebd70 100644
-> --- a/drivers/pci/hotplug/pciehp_pci.c
-> +++ b/drivers/pci/hotplug/pciehp_pci.c
-
-[ ... ]
-
-> @@ -137,5 +137,28 @@ void pciehp_unconfigure_device(struct controller *ct=
-rl, bool presence)
->  		pci_dev_put(dev);
->  	}
-> =20
-> +	/*
-> +	 * Firmware may have enabled 10-Bit Tag Requester on the Root Port for
-> +	 * the removed device.  Clear it in hardware and in saved state so a
-> +	 * subsequently hot-added device that only supports 8-bit Completer
-> +	 * Tags will not receive 10-bit-tagged Config Requests during
-> +	 * enumeration, even after a Root Port reset and pci_restore_state().
-> +	 */
-> +	rp =3D pcie_find_root_port(ctrl->pcie->port);
-> +	if (rp && (rp->devcap2 & PCI_EXP_DEVCAP2_10BIT_TAG_REQ)) {
-> +		int ret;
-> +
-> +		ret =3D pcie_clear_devctl2_and_saved(rp,
-> +						   PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN);
-
-[Severity: Medium]
-Can the live Root Port config accesses in pcie_clear_devctl2_and_saved()
-and pcie_read_req_tag_bits() race with host->reset_root_port()?
-
-When ctrl->pcie->port is a Switch Downstream Port below Root Port rp,
-pciehp_unconfigure_device() holds only pci_rescan_remove_lock and
-ctrl->reset_lock.  A concurrent pci_try_reset_bridge(rp) holds only
-pci_dev_lock() across host->reset_root_port():
-
-CPU0                              CPU1
-pciehp_unconfigure_device()       pci_try_reset_bridge(rp)
-  ...                               ...
-                                    pcibios_reset_secondary_bus(rp)
-                                      host->reset_root_port(host, rp)
-                                        clk_bulk_disable_unprepare()
-                                        reset_control_assert()
-  pcie_clear_devctl2_and_saved(rp)
-    pcie_capability_read_word()   <-- MMIO read while unclocked/in reset
-
-In rockchip_pcie_rc_reset_root_port(), host->reset_root_port() disables
-clocks and asserts reset while dw_pcie_own_conf_map_bus() maps Root Port
-config accesses directly to pci->dbi_base without checking controller
-state.
-
-Issuing MMIO reads or writes to an unclocked, reset-asserted DBI block
-can trigger a synchronous External Abort / SError panic or bus hang.
-
-> +		if (ret > 0)
-> +			pci_info(rp, "disabling 10-Bit Tag Requester on hot-remove\n");
-> +		if (ret < 0) {
-> +			WRITE_ONCE(rp->req_tag_bits, -EIO);
-> +		} else {
-> +			ret =3D pcie_read_req_tag_bits(rp);
-> +			WRITE_ONCE(rp->req_tag_bits, ret > 0 ? ret : -EIO);
-> +		}
-> +	}
-
-[Severity: Low]
-Can pciehp_unconfigure_device() permanently cache a stale rp->req_tag_bits
-when racing with host->reset_root_port() and pci_restore_state(rp)?
-
-CPU0                              CPU1
-                                  pcibios_reset_secondary_bus(rp)
-                                    host->reset_root_port(host, rp)
-                                      /* DEVCTL / DEVCTL2 reset to 0 */
-pciehp_unconfigure_device()
-  pcie_clear_devctl2_and_saved(rp)
-  pcie_read_req_tag_bits(rp)      <-- reads 0 (or -EIO) before restore
-  WRITE_ONCE(rp->req_tag_bits, 5)
-                                    pci_restore_state(rp)
-                                      /* restores EXT_TAG (8-bit), does
-                                         not refresh rp->req_tag_bits */
-
-Between host->reset_root_port() resetting the Root Port registers and
-pci_restore_state(rp) restoring PCI_EXP_DEVCTL, pciehp_unconfigure_device()
-can read transient zeroes or PCI_ERROR_RESPONSE.  That suppresses the
-pci_info() log and caches 5 or -EIO in rp->req_tag_bits.
-
-Because pci_restore_state() restores PCI_EXP_DEVCTL_EXT_TAG without
-updating rp->req_tag_bits, the cached tag width remains permanently stale.
+Detailed reviews have been sent as separate replies to patches 1, 4-6,
+and 9.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224073101.7575=
-70-1-cchihchien@google.com?part=3D9
+70-1-cchihchien@google.com
