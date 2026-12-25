@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183878;
-	b=0CHyWf1vSnhKTUg71Lau1tbMpXTVeyoZ87t6Lx5RRwXZthwtbGYmSkLWyH+VdqtKX2G+
-	 3Jkb2ey8fZ1awGDzanRJaj7xslN9k35DMWoR8/9OBWUsSrMhYA0CUSpZt4/F0d+pkPqJL
-	 i5Z97RCq+KIgMJhrv4emKYPwqv+bPVfZxZEp+0S5ZCHygjxb7SnAjWjY8SlestnUW1BhV
-	 4wg8l82l3khnUr3XBKWyMG3+xJQZC5C2vO8EeriLBNBXBfyXW+sRZFTw97aKzLd+e/QHe
-	 BgIWzEMlUNaaP5Qsxdw3F+rb1Six/y5BYtAm/W2L/JaEZ67Hqj3v43MgqNR4mfA1FJA==
+	t=1798183879;
+	b=tDrzshI9gCB4a2OdypjlVoSbJPOGcstvVRJZRI+prAtSoLopIL6FIH62Gvrhtteiolvh
+	 YHQXcau7SOEBcrGoupF64o1Xv4A7sZoy93FzqEqLaf/zdyqs2Jw6uurr4CByRb3MslCDW
+	 5IywAC0ilItUV2H4Q7V6U9IDEdsaSVRNlt+gzFPW7IpsAfCkNLPELTeIrxswBAjiJf6dm
+	 dCAJ6JumruhYvFXKlCitDwX7OmCl0XU3KqYFIx2AvIG+d2qukN+amSULnwpaDcoswKeue
+	 J55AW9IDJvPvsKyFgKQVN2eWAhu6EjwaX1AOv1CHM3OqpLd3TIx7yKffqM+El3UqOfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183879;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QaXEec1gdAM1kZIW0x9zkbTqrUSYzSJL0jdkpy/Wtgw=;
-	b=qV4J/2exBFUYz9tY8FdtKFivXxczJlX+xEARWb3fdBaPoo5mfWNT6Xk1zEEPqkHGcAam
-	 ihB6lI4NeWjX0NCw9OnA9ldSswtj4slZUL4TimEdxe64Rlxt+/a1s9Ydkjmm5N3FWQTgn
-	 QIjm6Bt6CUOV+WMPnN9j94YEdHPIZr5ZjR5DwL6ovv6Uc81JSRWxeHGuBbv1bTXKE0Rfz
-	 Xp6dnj+SX95kdmwNma+puXuWD7JVypcJ2lYllofYtXmY7HSGO1lpHHK1EcaIhJ1SHzmhv
-	 TPq3GRj8dsMQjyE0Q1n+loPg604g+Q7eC3h9BywpEytP5m+isdUlEl3baI2l/8C1iAw==
+	bh=4dDoKALS4rtuo8j5lFo98UVujkUxxBlCHyFuTM0IscY=;
+	b=vK1RoK4zyq7/IYvtfyIz6o0Zol3CAC6RySeUpKXqEcmR7eQbC8Ro9yKJ2rmkKxsYAQ3z
+	 GoDAqvbhLyokYMe6GL/RaoxP/diFa8aQewcpzywVXAoFvmHCXCnq85JVE9JSqJq7/psDs
+	 qsHBaw5FT3MFCyqyGBB5Za//exc4pnNHjPExt5SfmYJezAJW9JkK2QL0JjMtjbea76HqC
+	 zPDzLhkPfJ+p3OVqCLHncwSpj2FvPk5RQ5YpRCezwZ+O+MUA23ovelLe92PqBwd1Sv+X/
+	 6xTJrxIC762zCGeSf8dagc0DJAzGLNLmQvVtl8uxk9yGKp2nkHL2lYVTTEhB/xSd7mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="obA/KDG0";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUqssG8q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6A8606A321
-	for <linux-pci@vger.kernel.org>; Fri, 25 Dec 2026 07:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9419C606A321
+	for <linux-pci@vger.kernel.org>; Fri, 25 Dec 2026 07:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obA/KDG0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875CB1F000D9;
-	Fri, 25 Dec 2026 07:31:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUqssG8q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1869D1F000DE;
+	Fri, 25 Dec 2026 07:31:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183878;
-	bh=QaXEec1gdAM1kZIW0x9zkbTqrUSYzSJL0jdkpy/Wtgw=;
+	s=k20260515; t=1798183879;
+	bh=4dDoKALS4rtuo8j5lFo98UVujkUxxBlCHyFuTM0IscY=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=obA/KDG05McCH+tuFbOde8bVMWpKM8EinEqH3SaZQPZmwuW1wgolMjmhY37VyKHHu
-	 vgDQMHm12uD6iY3JXKB7NDgmR8dsrqpHyenehfx9CVueGgKz4vKrUNEM1V2bwfpMqj
-	 rAWeMLZ44UfpnEVgTGxHPhgK22MciriqNu5Ky410cFM785apJbJxuFfq250x7KAsVG
-	 K6mmkODJb22H7cxHl0KOoii+qx+yyn8DIO1OzhpcroJccasYGXmf6oF8bc/f4p/xvq
-	 Is/CifppIm1ZnSqyxXWvGJekTymx3849bmHZEPZGVChxdYpfYEcVHqnzdOhpnuUjEP
-	 cyRF4QE6Xq4mw==
-Message-ID: <sashiko-outbox-287987@kernel.org>
+	b=YUqssG8q+UEbFnUgH3TDf0I1j1DWi/nhIAoi5bBPdbKC4oFMM1GVoKwFYkNSOPa3G
+	 peDpoLegEZHd7+jtUozNThKpf58fd9YFdZMXEAICIIHT6IexPGhV7PWJgJlmCxGD1u
+	 Qf/n5Z6bZKjCNKJiGeLVZTdr8PIiVXjI81atFawlyWV2YIwlOx0js7fS9nsQhaxp1T
+	 Aw8Iu/ziPdTLZlIDdsOf8qIcMi0lQ17bMWYvhwCf62dtTcA6Zg+tHLhxzFN3qKZMZM
+	 QhdceItHJTlFetnKd6J9li331UjXQ+T2lIDYrd1NdOSmjaawzvED5FpMZAkguO9tHU
+	 N34B90GGAMRNg==
+Message-ID: <sashiko-outbox-287988@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/9] PCI: Add helpers for PCIe Tag capabilities and
- enabled width
+Subject: Re: [PATCH v2 5/9] PCI/P2PDMA: Check PCIe Tag compatibility
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?Q2hpaC1DaGllbihDQykgQ2hpZW4=?= <cchihchien@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20261224073101.757570-5-cchihchien@google.com>
+In-Reply-To: <20261224073101.757570-6-cchihchien@google.com>
 References: <20261224073101.757570-1-cchihchien@google.com>
- <20261224073101.757570-5-cchihchien@google.com>
+ <20261224073101.757570-6-cchihchien@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -62,166 +61,286 @@ Precedence: list
 MIME-Version: 1.0
 Date: Fri, 25 Dec 2026 07:31:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] pci: pci_configure_extended_tags() desyncs saved DEVCTL and
-  req_tag_bits
-- [Medium] pci: pci_configure_extended_tags() poisons req_tag_bits on
-  reset or D3cold
-- [Low] pci: stale req_tag_bits on SR-IOV VFs after quirk_no_ext_tags()
-- [Low] pci: pci_configure_extended_tags() mis-caches tag bits on
-  suspended devices
-- [Low] pci: unsynchronized PF config reads in pci_bus_add_device() on
-  s390
+- [High] PCI/P2PDMA: host_bridge_p2p_tag_cap() ignores
+  cpu_supports_p2pdma()
+- [Medium] PCI/P2PDMA: un-ratelimited pci_warn() on user-reachable Tag
+  checks
+- [Medium] PCI/P2PDMA: pcie_p2pdma_filter_tags() omits bridge and Root
+  Port checks
+- [Medium] PCI/P2PDMA: stale BDF-keyed map_types Tag cache across client
+  hot-swap
 --
 
-commit 6fce65d9b417a05df73479fda0016ffcc54430da
+commit c2103174e905da0f4b79e74f7b94f53ea54c750f
 Author: Chih-Chien(CC) Chien <cchihchien@google.com>
 
-PCI: Add helpers for PCIe Tag capabilities and enabled width
+PCI/P2PDMA: Check PCIe Tag compatibility
 
-This commit caches each PCI device's Completer Tag capability and enabled
-Requester Tag width into struct pci_dev during enumeration and exposes
-pcie_cmpl_tag_cap() and pcie_req_tag_enabled() to query them without later
-config-space reads.
+This commit rejects P2PDMA mappings when the client's enabled PCIe
+Requester Tag width exceeds either the provider's Completer Tag
+capability or the host bridge's supported Tag width on
+PCI_P2PDMA_MAP_THRU_HOST_BRIDGE and whole-device ATS paths.  It also
+caches the whole-device ATS host-bridge fallback result in
+p2pdma->map_types.
 
-> diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
-> index 679afbc6d3109..92572cc516b84 100644
-> --- a/drivers/pci/bus.c
-> +++ b/drivers/pci/bus.c
-> @@ -345,12 +345,16 @@ void __weak pcibios_bus_add_device(struct pci_dev *=
-pdev) { }
->  void pci_bus_add_device(struct pci_dev *dev)
->  {
->  	struct device_node *dn =3D dev->dev.of_node;
-> +	bool was_virtfn =3D dev->is_virtfn;
+> diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+> index 00b9644626dad..54ee8f554da31 100644
+> --- a/drivers/pci/p2pdma.c
+> +++ b/drivers/pci/p2pdma.c
+
+[ ... ]
+
+> @@ -1187,15 +1189,132 @@ static bool host_bridge_allowlist(struct pci_dev=
+ *a, struct pci_dev *b,
+>  	struct pci_host_bridge *host_b =3D pci_find_host_bridge(b->bus);
 > =20
->  	/*
->  	 * Can not put in pci_device_add yet because resources
->  	 * are not assigned yet for some devices.
->  	 */
->  	pcibios_bus_add_device(dev);
-> +	/* Refresh cached Tag widths if arch code linked a VF (e.g. s390) */
-> +	if (!was_virtfn && dev->is_virtfn)
-> +		pci_cache_tag_bits(dev);
+>  	if (host_a =3D=3D host_b)
+> -		return __host_bridge_allowlist(host_a, true, warn);
+> +		return !!__host_bridge_allowlist_entry(host_a, true, warn);
+> =20
+> -	if (__host_bridge_allowlist(host_a, false, warn) &&
+> -	    __host_bridge_allowlist(host_b, false, warn))
+> +	if (__host_bridge_allowlist_entry(host_a, false, warn) &&
+> +	    __host_bridge_allowlist_entry(host_b, false, warn))
+>  		return true;
+> =20
+>  	return false;
+>  }
+> =20
+> +static int host_bridge_p2p_tag_cap(struct pci_dev *a, struct pci_dev *b)
+> +{
+> +	struct pci_host_bridge *host_a =3D pci_find_host_bridge(a->bus);
+> +	struct pci_host_bridge *host_b =3D pci_find_host_bridge(b->bus);
+> +	const struct pci_p2pdma_allowlist_entry *entry_a, *entry_b;
+> +	int cap_a, cap_b;
+> +
+> +	if (host_a =3D=3D host_b) {
+> +		entry_a =3D __host_bridge_allowlist_entry(host_a, true, false);
+> +		return (entry_a && entry_a->max_tag_bits) ?
+> +			entry_a->max_tag_bits : 8;
+> +	}
+> +
+> +	entry_a =3D __host_bridge_allowlist_entry(host_a, false, false);
+> +	entry_b =3D __host_bridge_allowlist_entry(host_b, false, false);
+> +	cap_a =3D (entry_a && entry_a->max_tag_bits) ? entry_a->max_tag_bits : =
+8;
+> +	cap_b =3D (entry_b && entry_b->max_tag_bits) ? entry_b->max_tag_bits : =
+8;
+> +
+> +	return min(cap_a, cap_b);
+> +}
 
-[Severity: Low]
-Can pci_cache_tag_bits() race with a concurrent PF reset on s390 and
-permanently poison vf->req_tag_bits to -EIO?
+[Severity: High]
+Does host_bridge_p2p_tag_cap() regress host-bridge P2PDMA on platforms
+authorized through cpu_supports_p2pdma()?
 
-On s390, zpci_bus_scan_device() holds only pci_rescan_remove_lock and the
-VF's zdev->state_lock when calling pci_bus_add_device().  Concurrently,
-pci_reset_function(pf) holds device_lock(&pf->dev), pci_cfg_access_lock(pf),
-and the PF's zdev->state_lock.  Because kernel pci_read_config_word()
-bypasses dev->block_cfg_access, pcie_read_req_tag_bits() reads the PF
-directly:
+Host-bridge P2PDMA is enabled by both cpu_supports_p2pdma() (covering AMD
+Zen+ and listed Intel Xeon CPUs, including passthrough guests without a
+physical host bridge PCI device) and pci_p2pdma_allowlist[].  Because
+host_bridge_p2p_tag_cap() only consults __host_bridge_allowlist_entry()
+and every allowlist entry leaves max_tag_bits at 0, it always returns 8.
 
-CPU0                              CPU1
-zpci_bus_scan_device(vf)          pci_reset_function(pf)
-  pci_lock_rescan_remove()          device_lock(&pf->dev)
-  pci_bus_add_device(vf)            pci_cfg_access_lock(pf)
-    pcibios_bus_add_device(vf)      ...
-    pci_cache_tag_bits(vf)            zpci_disable_device(pf_zdev)
-      pcie_read_req_tag_bits(vf)
-        zpci_cfg_load(pf_zdev)    <-- returns -ENODEV / 0xffff
+On PCIe Gen4/Gen5 servers where firmware enables 10-bit Tags on endpoints,
+cross-Root-Port, ACS-redirected, and whole-device ATS mappings now fail
+with PCI_P2PDMA_MAP_NOT_SUPPORTED (causing dma_buf_phys_vec_to_sgt() to
+return -EINVAL), and cpu_supports_p2pdma() platforms cannot opt in.
 
-When the read fails, pci_cache_tag_bits() stores -EIO in vf->req_tag_bits
-for the lifetime of the VF, causing later pcie_req_tag_enabled() callers
-such as P2PDMA compatibility checks to fail.
+> +static void pcie_p2pdma_filter_tags(struct pci_dev *req_dev,
+> +				    struct pci_dev *cmpl_dev,
+> +				    enum pci_p2pdma_map_type *map_type,
+> +				    unsigned int tlp_flags, int req,
+> +				    bool verbose)
+> +{
+> +	int cmpl, rc_cap;
+> +	unsigned int flags;
+> +	bool has_host =3D false;
+> +
+> +	cmpl =3D pcie_cmpl_tag_cap(cmpl_dev);
+> +	if (cmpl < req) {
+> +		if (verbose &&
+> +		    map_type[tlp_flags] !=3D PCI_P2PDMA_MAP_NOT_SUPPORTED)
+> +			pci_warn(req_dev, "%d-bit Tags enabled for requests but %s supports o=
+nly %d-bit Tags as completer\n",
+> +				 req, pci_name(cmpl_dev), cmpl);
+> +		for (flags =3D 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
+> +			map_type[flags] =3D PCI_P2PDMA_MAP_NOT_SUPPORTED;
+> +		return;
+> +	}
+> +
+> +	if (req <=3D 8)
+> +		return;
+> +
+> +	for (flags =3D 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++) {
+> +		if (map_type[flags] =3D=3D PCI_P2PDMA_MAP_THRU_HOST_BRIDGE) {
+> +			has_host =3D true;
+> +			break;
+> +		}
+> +	}
+> +	if (!has_host)
+> +		return;
+> +
+> +	/*
+> +	 * Cross-RP routing inside a Root Complex is not architected by PCIe,
+> +	 * so endpoint config space alone does not guarantee that the RC
+> +	 * preserves >8-bit Tags on PCI_P2PDMA_MAP_THRU_HOST_BRIDGE paths.
+> +	 */
+> +	rc_cap =3D host_bridge_p2p_tag_cap(cmpl_dev, req_dev);
+> +	if (rc_cap < req) {
+> +		if (verbose &&
+> +		    map_type[tlp_flags] =3D=3D PCI_P2PDMA_MAP_THRU_HOST_BRIDGE)
+> +			pci_warn(req_dev, "%d-bit Tags enabled for requests but host bridge r=
+outing to %s supports only %d-bit Tags\n",
+> +				 req, pci_name(cmpl_dev), rc_cap);
+> +		for (flags =3D 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
+> +			if (map_type[flags] =3D=3D PCI_P2PDMA_MAP_THRU_HOST_BRIDGE)
+> +				map_type[flags] =3D PCI_P2PDMA_MAP_NOT_SUPPORTED;
+> +	}
+> +}
+
+[Severity: Medium]
+Should pcie_p2pdma_filter_tags() and pci_p2pdma_ats_host_map_type() also
+validate traversed Root Ports and intermediate bridges along the P2P path?
+
+Both functions only check pcie_cmpl_tag_cap() on the leaf provider and
+host_bridge_p2p_tag_cap() on the bus-0 host bridge.  With max_tag_bits=3D10,
+a 10-bit path through an 8-bit chipset Root Port or non-PCIe bridge still
+passes, risking Unexpected Completion errors or Tag aliasing.
+
+Because pci_cache_tag_bits() already caches cmpl_tag_bits on every
+enumerated bridge and Root Port, checking the traversed path can be done
+without runtime config reads.
+
+> +static enum pci_p2pdma_map_type
+> +pci_p2pdma_ats_host_map_type(struct pci_dev *provider, struct pci_dev *c=
+lient,
+> +			     bool verbose)
+> +{
+> +	int req, cmpl;
+> +
+> +	if (!cpu_supports_p2pdma() &&
+> +	    !host_bridge_allowlist(provider, client, false)) {
+> +		if (verbose)
+> +			pci_warn(client,
+> +				 "cannot be used for peer-to-peer DMA with %s: ATS is enabled for th=
+e whole device and the host bridge is not allowlisted\n",
+> +				 pci_name(provider));
+> +		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
+> +	}
+> +
+> +	req =3D pcie_req_tag_enabled(client);
+> +	if (req < 0) {
+> +		if (verbose)
+> +			dev_warn_ratelimited(&client->dev,
+> +					     "unable to determine Tag configuration (%d)\n",
+> +					     req);
+> +		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
+> +	}
+> +
+> +	cmpl =3D pcie_cmpl_tag_cap(provider);
+> +	if (cmpl < req) {
+> +		if (verbose)
+> +			pci_warn(client, "%d-bit Tags enabled for requests but %s supports on=
+ly %d-bit Tags as completer\n",
+> +				 req, pci_name(provider), cmpl);
+> +		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
+> +	}
+> +
+> +	if (req > 8) {
+> +		int rc_cap =3D host_bridge_p2p_tag_cap(provider, client);
+> +
+> +		if (rc_cap < req) {
+> +			if (verbose)
+> +				pci_warn(client, "%d-bit Tags enabled for requests but host bridge r=
+outing to %s supports only %d-bit Tags\n",
+> +					 req, pci_name(provider), rc_cap);
+> +			return PCI_P2PDMA_MAP_NOT_SUPPORTED;
+> +		}
+> +	}
+> +
+> +	return PCI_P2PDMA_MAP_THRU_HOST_BRIDGE;
+> +}
+
+[Severity: Medium]
+Can an unprivileged user flood the kernel log through these un-ratelimited
+pci_warn() calls (and the two matching ones in pcie_p2pdma_filter_tags())?
+
+pci_p2pdma_distance_many() bypasses the map_types cache and is reachable
+with verbose=3Dtrue from unprivileged userspace via DRM_IOCTL_XE_VM_CREATE
+(xe_vm_create_ioctl() -> ... -> xe_has_interconnect() ->
+pci_p2pdma_distance()).  Using dev_warn_ratelimited() avoids log flooding.
 
 [ ... ]
 
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 7b13d8599b76b..54bde596d58f8 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-
-[ ... ]
-
-> @@ -2416,6 +2520,7 @@ int pci_configure_extended_tags(struct pci_dev *dev=
-, void *ign)
->  			pcie_capability_clear_word(dev, PCI_EXP_DEVCTL,
->  						   PCI_EXP_DEVCTL_EXT_TAG);
->  		}
-> +		pci_cache_tag_bits(dev);
->  		return 0;
+> @@ -1461,15 +1590,51 @@ calc_map_type_and_dist(struct pci_dev *provider, =
+struct pci_dev *client,
+>  				map_type[flags] =3D PCI_P2PDMA_MAP_NOT_SUPPORTED;
 >  	}
-
-[Severity: Low]
-Can vf->req_tag_bits stay stale on existing SR-IOV VFs after
-quirk_no_ext_tags() disables Extended Tags on their parent PF?
-
-When a device matching quirk_no_ext_tags() is hot-added or rescanned under
-a host bridge with an active PF and VFs, pci_walk_bus() invokes
-pci_configure_extended_tags().  That updates only pf->req_tag_bits because
-pci_configure_extended_tags() returns early when dev->is_virtfn is set, and
-__pci_walk_bus() only recurses through dev->subordinate, skipping virtual
-SR-IOV buses created by virtfn_add_bus() where bus->self is NULL.
-
-As a result, pcie_req_tag_enabled(vf) continues returning a stale 8 (or 10)
-while hardware restricts the VF to 5-bit Tags, which can mislead downstream
-P2PDMA compatibility checks.  Follow-up commit "PCI: Enable 10-Bit Tag
-support for PCIe Endpoints" refreshes same-bus VFs, but VFs on virtual
-SR-IOV buses are still skipped by __pci_walk_bus().
-
-[Severity: Low]
-Will pci_configure_extended_tags() mis-cache dev->req_tag_bits when
-quirk_no_ext_tags() walks a runtime-suspended sibling device?
-
-quirk_no_ext_tags() walks bridge->bus without waking suspended devices or
-checking dev->current_state or PCI_POSSIBLE_ERROR(ctl).  For a sibling in
-D3cold, reading PCI_EXP_DEVCTL returns 0xffff, so pci_cache_tag_bits()
-permanently overwrites dev->req_tag_bits with -EIO even after the device
-later resumes to D0.
-
-For a sibling in D3hot, hardware PCI_EXP_DEVCTL_EXT_TAG is cleared and
-req_tag_bits is cached as 5, but runtime resume restores the pre-suspend
-PCI_EXP_DEVCTL with Extended Tags re-enabled while the cache remains at 5.
-In addition, a non-zero error from pcie_capability_read_word() returns early
-without updating dev->req_tag_bits.  Follow-up commit "PCI: Enable 10-Bit
-Tag support for PCIe Endpoints" handles the non-zero read error path, but
-still poisons req_tag_bits on D3cold devices and leaves saved state stale
-for D3hot devices.
+>  done:
+> +	if (provider !=3D client) {
+> +		bool any_supported =3D false;
+> +
+> +		for (flags =3D 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++) {
+> +			if (map_type[flags] !=3D PCI_P2PDMA_MAP_NOT_SUPPORTED) {
+> +				any_supported =3D true;
+> +				break;
+> +			}
+> +		}
+> +
+> +		if (any_supported) {
+> +			int req =3D pcie_req_tag_enabled(client);
+> +
+> +			if (req < 0) {
+> +				if (verbose &&
+> +				    map_type[tlp_flags] !=3D PCI_P2PDMA_MAP_NOT_SUPPORTED)
+> +					dev_warn_ratelimited(&client->dev,
+> +							     "unable to determine Tag configuration (%d)\n",
+> +							     req);
+> +				for (flags =3D 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
+> +					map_type[flags] =3D PCI_P2PDMA_MAP_NOT_SUPPORTED;
+> +			} else {
+> +				pcie_p2pdma_filter_tags(client, provider, map_type,
+> +							tlp_flags, req, verbose);
+> +			}
+> +		}
+> +	}
+> +
+> +	if (map_type[PCI_P2PDMA_TLP_TRANSLATED] =3D=3D PCI_P2PDMA_MAP_BUS_ADDR =
+||
+> +	    map_type[PCI_P2PDMA_TLP_TRANSLATED | PCI_P2PDMA_TLP_RELAXED_CPL] =
+=3D=3D
+> +	    PCI_P2PDMA_MAP_BUS_ADDR)
+> +		ats_host =3D pci_p2pdma_ats_host_map_type(provider, client, false);
+> +
+> +	packed =3D pci_p2pdma_map_types_pack(map_type) |
+> +		 ((unsigned long)ats_host << PCI_P2PDMA_MAP_ATS_HOST_SHIFT);
+>  	rcu_read_lock();
+>  	p2pdma =3D rcu_dereference(provider->p2pdma);
+>  	if (p2pdma) {
+>  		old =3D xa_store(&p2pdma->map_types, map_types_idx(client),
+> -			       xa_mk_value(pci_p2pdma_map_types_pack(map_type)),
+> -			       GFP_ATOMIC);
+> +			       xa_mk_value(packed), GFP_ATOMIC);
+>  		cache_store =3D !xa_is_err(old);
+>  	}
+>  	rcu_read_unlock();
 
 [Severity: Medium]
-Should pci_configure_extended_tags() also call pcie_update_saved_devctl()
-when clearing PCI_EXP_DEVCTL_EXT_TAG?
+Could a hot-swapped client reusing the same BDF hit a stale Tag verdict in
+p2pdma->map_types?
 
-Already-enumerated peer devices have PCI_EXP_DEVCTL saved in
-dev->saved_cap_space by pci_bus_add_device() or runtime suspend to D3hot.
-Clearing PCI_EXP_DEVCTL_EXT_TAG in hardware and caching req_tag_bits =3D 5
-without updating the saved copy means a later pci_restore_state() on resume
-or error recovery writes Extended Tags back into hardware, breaking the
-quirk_no_ext_tags() workaround while pcie_req_tag_enabled() remains stuck
-at 5.
+p2pdma->map_types is keyed only by domain and BDF via map_types_idx() and
+is never invalidated when a client is removed.  Direct
+pci_p2pdma_map_type() callers such as dma_buf_phys_vec_to_sgt() read the
+cached map_type and ats_host in pci_p2pdma_map_type_tlp() without
+re-checking pcie_req_tag_enabled(client).
 
-[Severity: Medium]
-Is it safe for pci_configure_extended_tags() to call pci_cache_tag_bits()
-on live sibling devices without synchronizing against pci_reset_function()?
-
-quirk_no_ext_tags() walks bridge->bus under pci_bus_sem alone, whereas
-pci_reset_function() (for example from sysfs reset_store()) holds
-device_lock(&dev->dev) and pci_cfg_access_lock(dev).  Because kernel
-pci_read_config_word() does not wait on dev->block_cfg_access, the two
-paths run concurrently with no shared lock:
-
-CPU0                              CPU1
-quirk_no_ext_tags()               reset_store()
-  pci_walk_bus(bridge->bus, ...)    pci_reset_function(dev)
-    pci_configure_extended_tags()     pci_dev_save_and_disable(dev)
-                                      __pci_reset_function_locked(dev)
-      pci_cache_tag_bits(dev)
-        pcie_read_req_tag_bits()  <-- reads 0xffff during reset
-      WRITE_ONCE(req_tag_bits, -EIO)
-                                      pci_dev_restore(dev)
-
-After reset and restore finish, dev->req_tag_bits remains permanently -EIO
-and downstream P2PDMA checks reject the device; conversely, if CPU0 clears
-PCI_EXP_DEVCTL_EXT_TAG after pci_dev_save_and_disable() and caches 5,
-pci_dev_restore() re-enables Extended Tags in hardware while the cache
-stays at 5.  The same permanent -EIO poisoning also happens without a reset
-race if a walked sibling is runtime-suspended in D3cold.
+If a 10-bit client replaces an 8-bit client at the same BDF while the
+provider remains bound, the cached entry bypasses the Tag width check,
+risking completion errors or Tag aliasing; in the reverse direction, an
+8-bit client is permanently rejected with PCI_P2PDMA_MAP_NOT_SUPPORTED.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224073101.7575=
-70-1-cchihchien@google.com?part=3D4
+70-1-cchihchien@google.com?part=3D5
