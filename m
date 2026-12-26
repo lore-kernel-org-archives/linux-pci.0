@@ -1,83 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798258257;
-	b=e3dgURvafS7dSgC6LqAzFuz7WgHvhdpBeZxiILfx3y7rurXKUw3BtcqJPDuSyQH+UYcE
-	 LnbbF9PbfXZl19GX7rJf4MQXYkLXcxVlE9Vyr0v3ZdHpIvVFLoIIvc+zCsAkz56NJJu1h
-	 N3hKtq189FrFDj3LO5BC7ruQVFiz6mrur1TbWT/gekahIanjeYnX2hID2QF09I5IiOJyx
-	 OuR6RlGX/vUhRd4qTj5BCS6yvi8IvhsHgXyQQSta/C8sVV/vO5pjZU9Rp9D/k1cZyKSMm
-	 i06ZDlNYkeLc6CEVtmpwB7mFQjVhuofMxESqwvyhYF7PZLiPiDwU5z7csMP8h/yvKPg==
+	t=1798261429;
+	b=wNwzwwKvd3/fOzHTE+oLfPyf3wti4Tq4J0ScqACvCRo5vMlutcRDs2O7iiBMoQqxUEqU
+	 wXJ7v5mKOSRSlEn56CbcUhKWayd2FHdgR3/OiXdtTDleLw6lTJLvo7+wq6T0LlGSnRKbM
+	 BQaE8BWEmktRppO0AbSMD+eUPLgaEp/O8ThwHdOx+4aZsEOPDqayEFeN81pdrOu5C3hUT
+	 u/iFaaFt3hjrrL9yzF9my6NYwOQ7Pg9SprDwL1+aFuT4nWwXx1o+PpEVQfdND8XI/n06Z
+	 03mtlYzy3UAqyTRaYxzzAUDp0nsHqsLsragKvit4+nzThv+Owj/1mWhcI6AuwDoK/fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798258257;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9XhEIqu+oX3TL/2kEdP6buz+4mVoSFPUCBBjKiTI1X8=;
-	b=GDFiuuGtg+INvLOsfJODqsvj2RZBa0SvH78SOv39lSoqq7c+jtSnxR8iL2wtLxyrGM4R
-	 /x7aWt7uGdNlDet89YdFcskFm3sXVPCIVY4xTccz1ZbX5eVvU54mdyuyn21XrBcxK/icR
-	 ut62yHYecE4wKVReq7Puf+CaEGE/hQE0qKw8alo9xiqlzSohpnHZESt8EWLZQzE6hc0ZW
-	 tVwRMFcdMq3/Nj5PWAGVoLdx/hPjCdTUou/bh9YAwI0STLJpKnbOwx9swJvmPfi/emwup
-	 B0CexeEVbDqaKvWdauZPJckyiRUR6bb4gls/5EGrem8fKDQNagM+7gsMEX4ctro8tAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798261429;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GomO6JoQdG9y2V96E3JMPSGVu5ozw7dPYscxUH6Kdzw=;
+	b=RjVoJcoGvjEzFpjSenT9SABgKYnbmm0nn5JtzIZT/Al/7W+Z2kKeKGlsrgBMYORgG5AI
+	 AK/crwKLKQ5csa6HV2/TFaggoBQsYfkml/i5dFPw8vNLV9sbRD5OT3dfIT6+047W1PXKh
+	 4SU3ILY2eWNzQzdp8DLAhW6E72k7zWC/hDUvetU733nRzNlUnRmzo+NzHywEefDs1XAgM
+	 SOu/1gScMX3CV/9F59lUSRW6fBjpz5oGyXR/FABBUkV/qTMDfbFWrFKkTk8Qv8Qj/246v
+	 Bml+4POJN0PXZIIquS5E8CAn7cg8BzjsFXsjgNnx8QAIcBz97JwHfVyWqrTA1sQZ4HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=coA0LoJe;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H70324Z7;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A306606A31A;
-	Sat, 26 Dec 2026 04:10:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A306606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B112A606A31A;
+	Sat, 26 Dec 2026 05:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B112A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=coA0LoJe
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 9D89E40E01B4;
-	Sat, 26 Dec 2026 04:10:47 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id kI6sNVkQPtSb; Sat, 26 Dec 2026 04:10:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1798258244; bh=9XhEIqu+oX3TL/2kEdP6buz+4mVoSFPUCBBjKiTI1X8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=coA0LoJeMQdUPzS/1E87wzSjBPoOZ67pBPT78/zsqTWxIEeE7H2DskNMws9+E8vmK
-	 cL39VJ8XI3VVNkKbA49fDwjawp4BRhpLFggahhGUkNjACSzGj8op5VMo9AOsgEg11U
-	 HMwASwiycEpA5zwBH5eYOncm9Q8ObkuLLcfGWYNlUXMEN5+bYvCArZhT892iJDY6Ah
-	 jJ6a9lPmx38wjcuBd6sUu/HFEfwSV9eNakog6qP9FJ18kBYoMwhGp+fp1/SEPuBr8B
-	 vjL9TnAdk5Gkrw/EBeDUo4UZ9+sGoc4K+MLlIPsI+dknZ0sGjRsYI0xQcke0vWrOd1
-	 ezW+o2tkFT95ZezeTBNXP8Uwfh1AGlnxYjzNk4Y8t5LIWB3YuOYesxzn3ye0fYwkiB
-	 FjGjIJ9UBO4ix34vNqXoRIcZnmNc3AcmSou2gGGEo+3bIlmQYzEm0K1IbdxnWcGvDB
-	 dGyMMdJIKIIXzNebRv1XYnDU6KILaIgSod8ciTruSrD8KoLgMCzgh/NQnBkMg26byz
-	 kHBs1foIQiCPOynV1PlGVR5eJ4a9G7l6nVA/03iqNDsiGQYmK2mYCSFHulYFQzU6Ix
-	 lKvuOfAZqahk/u5vWIf8Sj4er8gRr/XDAvi3NHYTbYlJXl4y3Db01lzNmW8PqBP5O8
-	 c6fhiispyIXFmpzLEhre9iSc=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 91C9340E01E1;
-	Sat, 26 Dec 2026 04:10:27 +0000 (UTC)
-Date: Fri, 25 Dec 2026 20:10:24 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>,
-	Marco Sousa <marcomsousa@gmail.com>,
-	Joe Curzone <jcurzone@gmail.com>
-Subject: Re: [PATCH 0/2] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root
- Ports
-Message-ID: <20261226041024.GAay8-MLATerLh-2CV@fat_crate.local>
-References: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H70324Z7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Go
+	mO6JoQdG9y2V96E3JMPSGVu5ozw7dPYscxUH6Kdzw=; b=H70324Z7qtHysitvQ/
+	EA6XMkkNU/omFkSfxxdbr9itcmlD51DGdPZ4/wsPQ9bhPk/h75st6nDQyf8Mu7Sa
+	M97jROHZd9Gd73FuCjJecu7L5/DHIY24j5KutwLvhbcySXGlObOF0tfsoo0aZ+Dj
+	zjc6FOhHEd9tiuHN3yZgOENIY=
+Received: from niu-virtual-machine.. (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3n+t7Si9rbMFIQw--.11765S2;
+	Sat, 26 Dec 2026 13:03:01 +0800 (CST)
+From: niu xiaolong <n482525715@163.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	linux-pci@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	niu xiaolong <n482525715@163.com>
+Subject: [PATCH] PCI: dw-rockchip: Don't fail suspend if L23 ready times out
+Date: Sat, 26 Dec 2026 13:02:49 +0800
+Message-Id: <20261226050249.3565-1-n482525715@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -87,79 +68,58 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n+t7Si9rbMFIQw--.11765S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF15Kr47Kr4kWw1DCr1DGFg_yoW8ZF48pa
+	98ArW2yrWUKF4Svr1vka1vvFyfuF9Iv3yDAa4kG342vasIqr1rKry5tFySqr1ftr4rC34j
+	kr4qga4DAFsxAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piA9N3UUUUU=
+X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC4AVavGsvSoXAzQAA3F
 
-On Wed, Dec 23, 2026 at 07:53:02AM -0600, Mario Limonciello (AMD) wrote:
-> On some AMD platforms, a runtime-suspended Root Port used for USB4 PCIe
-> tunneling cannot deliver its own PME as an MSI: the platform returns
-> Unsupported Request for the MSI write while the Root Port is in D3hot.  The
-> UR triggers DPC, which disables the tunneled link, so a device hot-plugged
-> in this state never enumerates.
-> 
-> The firmware also signals the same wake as an ACPI GPE that does
-> Notify(Device Wake) on the Root Port, and that path works.  These Root
-> Ports have no INTx pin, so MSI can't be turned off without breaking
-> pciehp, and disabling native PCIe PME permanently would drop in-band
-> PM_PME from downstream tunneled devices while the Root Port stays in D0.
-> 
-> Instead, keep native PCIe PME enabled in D0 and disable PME Interrupt
-> Enable (and clear PCI_EXP_RTSTA_PME) while the Root Port is suspended in
-> D3, re-enabling it on resume.  Also clear pme_poll on these Root Ports to
-> avoid 1s polling in D3hot before the first ACPI wake.
-> 
-> Patch 1 adds a per-device no_d3_pme_irq flag and runtime PM callbacks to
-> pcie_pme so a quirk can disable PME interrupts while suspended while
-> keeping native PME active in D0.  Patch 2 sets no_d3_pme_irq and clears
-> pme_poll for AMD Root Ports with a "usb4-host-interface" property.
+Commit 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off
+fails") made .pme_turn_off() return an error that aborts system suspend.
+Its commit log says that Rockchip only returns an error when PME_Turn_Off
+could not be sent, and that the PME_TO_Ack and L23 ready timeouts remain
+non-fatal.
 
-I was looking at Linus' revert in
+The code doesn't do that. rockchip_pcie_pme_turn_off() ends with "return
+ret", where ret is the result of polling for L23 ready. If an endpoint does
+not get there in time, -ETIMEDOUT is returned and the whole system suspend
+is aborted.
 
-  569b416e5104 ("Revert "PCI/PME: Reject invalid PMCSR when checking PME status"")
+Return 0 once PME_Turn_Off has been sent, as documented. This also matches
+dw_pcie_suspend_noirq(), which only warns if the link doesn't enter L2.
 
-and this here sounds very similar to that one.
+Fixes: 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off fails")
+Signed-off-by: niu xiaolong <n482525715@163.com>
+---
+Tested on an RK3568 board with an NVMe SSD (Gen3 x2), using pm_test=platform
+and a test-only hack that forces the L23 ready poll result to -ETIMEDOUT:
+without this patch suspend is aborted with -110, with it suspend and resume
+complete and the SSD is still readable. The timeout was injected; it was not
+seen naturally on this board.
 
-Linus, have a look here, this is talking about a suspended port not being able
-to deliver a PME while yours talks about a PME coming from behind a suspended
-bridge. And although that doesn't sound exactly the same, I'm still wondering,
-though, whether that is two incarnations of the same bug...
+An AI coding assistant was used to find this bug, write the fix and commit
+message, and run the tests.
 
-As in: maybe those PMEs should be disabled...
+ drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Leaving in the rest for reference.
+diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+index fbcd89864..246e9ae81 100644
+--- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
++++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+@@ -500,7 +500,7 @@ static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
+ 	if (ret)
+ 		dev_err(dev, "Failed to get ready to enter L23 message\n");
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
 
-> Changes in v2:
-> - Drop the patch moving PCI_CLASS_SERIAL_USB_USB4 to pci_ids.h; trust the
->   "usb4-host-interface" ACPI property on AMD Root Ports directly.
-> - Keep PCIE_PORT_SERVICE_PME enabled in D0 so in-band PM_PME from
->   downstream tunneled devices still works; disable PMEIE only while
->   suspended (runtime suspend and system suspend) instead of permanently.
-> - Clear PCI_EXP_RTSTA_PME on suspend and resume (including runtime PM) so
->   ACPI runtime wakeup is not blocked by stale Root PME Status.
-> - Clear pme_poll on matched AMD USB4 tunneled Root Ports to avoid 1s
->   polling in D3hot before the first ACPI wake.
-> 
-> ---
-> Mario Limonciello (AMD) (2):
->       PCI/PME: Allow quirks to disable PME interrupts while suspended
->       x86/PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root Ports
-> 
->  arch/x86/pci/fixup.c   | 27 +++++++++++++++++++++++++++
->  drivers/pci/pcie/pme.c | 49 ++++++++++++++++++++++++++++++++++++++++++++++---
->  include/linux/pci.h    |  1 +
->  3 files changed, 74 insertions(+), 3 deletions(-)
-> ---
-> base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
-> change-id: 20261222-amd-usb4-rp-no-msi-9114b0e53e09
-> 
-> Best regards,
-> --  
-> Mario Limonciello <superm1@kernel.org>
-> 
-
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-Regards/Gruss,
-    Boris.
+2.47.3
 
-https://people.kernel.org/tglx/notes-about-netiquette
