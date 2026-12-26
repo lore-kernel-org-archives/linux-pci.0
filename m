@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798261429;
-	b=wNwzwwKvd3/fOzHTE+oLfPyf3wti4Tq4J0ScqACvCRo5vMlutcRDs2O7iiBMoQqxUEqU
-	 wXJ7v5mKOSRSlEn56CbcUhKWayd2FHdgR3/OiXdtTDleLw6lTJLvo7+wq6T0LlGSnRKbM
-	 BQaE8BWEmktRppO0AbSMD+eUPLgaEp/O8ThwHdOx+4aZsEOPDqayEFeN81pdrOu5C3hUT
-	 u/iFaaFt3hjrrL9yzF9my6NYwOQ7Pg9SprDwL1+aFuT4nWwXx1o+PpEVQfdND8XI/n06Z
-	 03mtlYzy3UAqyTRaYxzzAUDp0nsHqsLsragKvit4+nzThv+Owj/1mWhcI6AuwDoK/fg==
+	t=1798261687;
+	b=Hs8B2tkM9p4FM8HYwePpSfh8bYJO5JEADMdoFQFkZ0gPnjx4UgaxTf+zMwImDDpK3oki
+	 5N4CIH1DM3ByEtTvCtmy8tisFtq09UOXvcGHmwg4qzIFmQsrGl4Ef7K1eOfuwJQBd15Un
+	 FjB/nCZSO1C1A9Y0eCHzweZxFNWMqUZGhpzxwLNpG6btWr/a4HcTR74DUq9NguL76SsWL
+	 wDbsZImgUqMEea9oNWqYNtZ3gqPcat9Cr1NB/E51EHpVvEGuHNUDtjUrOoDnBw7oSdESq
+	 7COj7vmldEe6svzFDCoKKI8MJfITupkGN+8trsbGgjuDpZk1cx+HlUlrKxXGud2N6QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798261429;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GomO6JoQdG9y2V96E3JMPSGVu5ozw7dPYscxUH6Kdzw=;
-	b=RjVoJcoGvjEzFpjSenT9SABgKYnbmm0nn5JtzIZT/Al/7W+Z2kKeKGlsrgBMYORgG5AI
-	 AK/crwKLKQ5csa6HV2/TFaggoBQsYfkml/i5dFPw8vNLV9sbRD5OT3dfIT6+047W1PXKh
-	 4SU3ILY2eWNzQzdp8DLAhW6E72k7zWC/hDUvetU733nRzNlUnRmzo+NzHywEefDs1XAgM
-	 SOu/1gScMX3CV/9F59lUSRW6fBjpz5oGyXR/FABBUkV/qTMDfbFWrFKkTk8Qv8Qj/246v
-	 Bml+4POJN0PXZIIquS5E8CAn7cg8BzjsFXsjgNnx8QAIcBz97JwHfVyWqrTA1sQZ4HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798261687;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3pB0KVFzGoamjtDLbZwJ8i6egugUJcKK+BjnEd6xSlk=;
+	b=fyjrbt4AfRv6r93CsVS0AkRJUWSGC1HEGW1CI+kZIglaUwpT1+Kl3xz0IikFsAHY56iB
+	 a19LYReJ6OZ5wpBTrG4f1THGIAYeKs0DgAcHPMETRSKtP8a4FgGatReNugZ58ZhQqV9j8
+	 b7Z6giaBD6UyrNVJ0tOvE4dmmcfHjTQOwzgPGRLi1AMMYg2trUyNViZLYONrWAENN/OWI
+	 K6M9Zb7EaIS8jS60BjDLMg0jyqxd/2kxvTqTTB73KWqqGlx7EgONSJFkfzxwQkb5F1eiz
+	 j476nympat8M7dYCenS0PaQmZOzly1RqOIP8OFMk8p3ieGV30lG5iGUGSBZHolJAJ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H70324Z7;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOyhtATJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B112A606A31A;
-	Sat, 26 Dec 2026 05:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B112A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3777606A31A
+	for <linux-pci@vger.kernel.org>; Sat, 26 Dec 2026 05:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H70324Z7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Go
-	mO6JoQdG9y2V96E3JMPSGVu5ozw7dPYscxUH6Kdzw=; b=H70324Z7qtHysitvQ/
-	EA6XMkkNU/omFkSfxxdbr9itcmlD51DGdPZ4/wsPQ9bhPk/h75st6nDQyf8Mu7Sa
-	M97jROHZd9Gd73FuCjJecu7L5/DHIY24j5KutwLvhbcySXGlObOF0tfsoo0aZ+Dj
-	zjc6FOhHEd9tiuHN3yZgOENIY=
-Received: from niu-virtual-machine.. (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3n+t7Si9rbMFIQw--.11765S2;
-	Sat, 26 Dec 2026 13:03:01 +0800 (CST)
-From: niu xiaolong <n482525715@163.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	linux-pci@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	niu xiaolong <n482525715@163.com>
-Subject: [PATCH] PCI: dw-rockchip: Don't fail suspend if L23 ready times out
-Date: Sat, 26 Dec 2026 13:02:49 +0800
-Message-Id: <20261226050249.3565-1-n482525715@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOyhtATJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7584E1F000DA;
+	Sat, 26 Dec 2026 05:08:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798261686;
+	bh=3pB0KVFzGoamjtDLbZwJ8i6egugUJcKK+BjnEd6xSlk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cOyhtATJNNDgWKTkyt9itwsiG0oI9xtu3HclNx1JwpuD037he0A4T5pepc2jRV6Yj
+	 aSohhJtLCtP0b62LqGZGV8Obm3s0OKyDPx49lUx+OnC7hOZoY2hY9bG/T5+SfmgCZC
+	 8yj7WZXLchJq6pF6FlHY4nlmyUFSL40HGxT3D17CdoFVvqAhzwhTYn+AQH5EW4LwAT
+	 MqpwkGNrSBX1eri3JK6SIO8qFh6g+vZiLZBvVk/DNeD1j4xWkU3zk6FCajf2WmNC8e
+	 zaRVve/OZW9OsPHQJMYUUNmVd1uTfx812zROl1Jz1Jsqg35s6Tu1BQA8gkW2vV+NwW
+	 PO1cFi36V166w==
+Message-ID: <sashiko-outbox-288657@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: dw-rockchip: Don't fail suspend if L23 ready times
+ out
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "niu xiaolong" <n482525715@163.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261226050249.3565-1-n482525715@163.com>
+References: <20261226050249.3565-1-n482525715@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -68,58 +60,29 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n+t7Si9rbMFIQw--.11765S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJF15Kr47Kr4kWw1DCr1DGFg_yoW8ZF48pa
-	98ArW2yrWUKF4Svr1vka1vvFyfuF9Iv3yDAa4kG342vasIqr1rKry5tFySqr1ftr4rC34j
-	kr4qga4DAFsxAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piA9N3UUUUU=
-X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC4AVavGsvSoXAzQAA3F
+Date: Sat, 26 Dec 2026 05:08:06 +0000
 
-Commit 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off
-fails") made .pme_turn_off() return an error that aborts system suspend.
-Its commit log says that Rockchip only returns an error when PME_Turn_Off
-could not be sent, and that the PME_TO_Ack and L23 ready timeouts remain
-non-fatal.
+> Commit 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off
+> fails") made .pme_turn_off() return an error that aborts system suspend.
+> Its commit log says that Rockchip only returns an error when PME_Turn_Off
+> could not be sent, and that the PME_TO_Ack and L23 ready timeouts remain
+> non-fatal.
+>=20
+> The code doesn't do that. rockchip_pcie_pme_turn_off() ends with "return
+> ret", where ret is the result of polling for L23 ready. If an endpoint do=
+es
+> not get there in time, -ETIMEDOUT is returned and the whole system suspend
+> is aborted.
+>=20
+> Return 0 once PME_Turn_Off has been sent, as documented. This also matches
+> dw_pcie_suspend_noirq(), which only warns if the link doesn't enter L2.
+>=20
+> Fixes: 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Of=
+f fails")
+> Signed-off-by: niu xiaolong <n482525715@163.com>
 
-The code doesn't do that. rockchip_pcie_pme_turn_off() ends with "return
-ret", where ret is the result of polling for L23 ready. If an endpoint does
-not get there in time, -ETIMEDOUT is returned and the whole system suspend
-is aborted.
+Sashiko has reviewed this patch and found no issues.
 
-Return 0 once PME_Turn_Off has been sent, as documented. This also matches
-dw_pcie_suspend_noirq(), which only warns if the link doesn't enter L2.
-
-Fixes: 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off fails")
-Signed-off-by: niu xiaolong <n482525715@163.com>
----
-Tested on an RK3568 board with an NVMe SSD (Gen3 x2), using pm_test=platform
-and a test-only hack that forces the L23 ready poll result to -ETIMEDOUT:
-without this patch suspend is aborted with -110, with it suspend and resume
-complete and the SSD is still readable. The timeout was injected; it was not
-seen naturally on this board.
-
-An AI coding assistant was used to find this bug, write the fix and commit
-message, and run the tests.
-
- drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-index fbcd89864..246e9ae81 100644
---- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-+++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
-@@ -500,7 +500,7 @@ static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
- 	if (ret)
- 		dev_err(dev, "Failed to get ready to enter L23 message\n");
- 
--	return ret;
-+	return 0;
- }
- 
- static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.47.3
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226050249.3565=
+-1-n482525715@163.com?part=3D1
