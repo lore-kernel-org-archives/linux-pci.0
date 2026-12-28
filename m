@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490834;
-	b=inEtKgg1Uw1UA+aXxPBtmqMcxerIbUacTgyLbQrQphuEP0NYlgTQD7O2uTmufxKvNV1T
-	 eb70XT1ITxnbfwE/aC+SqGmvo1NgrcIo88BJmMc0Jm7wbOPSol+hXa1tU+6lCmnvpvi/q
-	 VFo++2UJudMuAL8z4oclvxrIKsjZLVFp4uOSGtPCOUd9VinTGmJWEQy9AaYKXSnJV3hT6
-	 2lmqSS8ELg4hAVknNk/u5J1mGTDn4l5LW92pJkWthyjn9XIFEtAHzNo5qF0pncd4dpniz
-	 hxaWi56JfiyJbijhnJtfMpuzdHy0XCrJrnNQWScVzYzfOBoMhwNC0BQvMKA0zgklcoA==
+	t=1798491309;
+	b=yzYaHPMOWj6riz3/BPgky1mcfuQbLLyqfsWnDyip/m1h3Ha6pz9vPlDIB883fU0W1Xo5
+	 jcSQ7+MBL9GsiHjp8Exo+DD15jbIkxxRnid383Q9UAWYUINeBZIxS5CId8W6mBcn8gySZ
+	 nPAO+AwLlEHd0rtakhEj7yOzF4lmcpTWHPA6NX69THP/CeYICh+cCUi8Y2zK3pvzIkVPT
+	 z48mwKSwf4KaxtZh5vTwBhYtuBcSqWLnV5/D9Ykzs5DSqa2Rvw/bGFtymuSHLXdZyvlRi
+	 NlQXhOUE2HFC2b7gk60NSWRLgWC00L2wBH+kQxXv00eOLcJvkGFaB1uoHu0PC8ocr6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490834;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iHtnIGyxa/loFuFV6ahAjlJ09nqEUE6OxEOC9f478jg=;
-	b=d8qCybz9r8KGQ22u8gsN+RO5RzoI9RIqTGEQzsFEbklFaeyXQjoxK5FQ9Z6hTNtGgfgH
-	 vi56aGY5txsrzrQHUkK7LF8YeA8/iF1F2zUQwxWb+i6IYJg2TfO+Gfthr9koGKUG3GvcS
-	 c0+B/HCfWz4/k89KCIMabdv5C09KuqdD6oFqgPY7G5b9lRcN5SproOAh37xDoqoEyDPWK
-	 ExZ5M2i5ArA9mmk6dMc2AW4yr4RwIi8aKtI6TsXZEaM+eqpLrbdiN7X2sHyed8mw9gs23
-	 nnMSm1ynRDOP9viqXwR5wO1YA0dfGzpj/tgZyR2QqQkWo15eOEzDVTrTgn0nn4dBTKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491309;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rmBGYXDgUFealFieQu5GoOSx9NuWtMPVN7AqrXpDT2w=;
+	b=4fnq+SY0zVjdjpBimgDsC6YnvI3n/XWFHBYchOr/g+91R5D1IgGGPfSHfzlRqmrz14oA
+	 iLt5pLvYlE8G/71SzR1U+u10pt0wOyrfQIfkXYQBf/JjfO2xS8gj9EN8ovF7K6IdLKqOB
+	 U7YV2joVdwMsQRhARl3xuiVSgpiH/62B8d9U9DdkAQgJrqTk9gfdrm4o8v1B7ytczymOb
+	 p1e7M9lGx/ZQ0mvDJNkr9ltsShAJ9zgPDpxaoWKoYUBzr7Py9JxzED3LXVfrBorYKUvVN
+	 dEm6A1LmN6ZkfUsvkZKdh6PrPVfYb6FUDJcjyQOhX2nDBjIJmY48xT5mhT5ZeQiylNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyCNcuS1;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHODqPBU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C639606A683;
-	Mon, 28 Dec 2026 20:47:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C639606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735D4606A31F
+	for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 20:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyCNcuS1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798490834; x=1830026834;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=iHtnIGyxa/loFuFV6ahAjlJ09nqEUE6OxEOC9f478jg=;
-  b=QyCNcuS1LC4H42z3c2a2NrXOsRiHYWpkq8Rz/iXnZPwzbaPJVFag9GH5
-   ma6P8CyYWHA7GkzWNp/2xCT3tNh4A7ZpZfUSLBFmjL3zhuiscZOH0mi4U
-   2P2hiQf4Zbon12WEG/7n8rUuOUbjLRPnmP2lsdKdRfbXI1TPe+Dq4nvvx
-   +Tmt4STkspwvmv8kgwdFRUBFt8c3NHuKEG7xhKd1dKVX/4HPxr/v8kxT5
-   NebnWIeEQvQPzIQhZTqAdKYpy21vawug0Mxxe65Q7UpxYC6p2oPYi19nx
-   m8VEZwz7Q8kKgWHzz0jvGSCpsr+X+Zb4AhF3nhCp1qu1wwF9eSfyYYYJn
-   g==;
-X-CSE-ConnectionGUID: 4BHhlLeEQrCulj+ZPRDd3A==
-X-CSE-MsgGUID: VWELSXXrStCcE84NOlL38Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7396566"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7396566"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:58 -0800
-X-CSE-ConnectionGUID: HgC27iHeSaWc0g+3yp8/NA==
-X-CSE-MsgGUID: zA8fqWHmQAC/SSng/dbqog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20179429"
-Received: from ubuntu.igk.intel.com ([10.102.114.174])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:55 -0800
-From: Szymon Durawa <szymon.durawa@linux.intel.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Len Brown <lenb@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Nirmal Patel <nirmal.patel@linux.intel.com>,
-	linux-acpi@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Szymon Durawa <szymon.durawa@linux.intel.com>
-Subject: [PATCH 2/2] ACPI: PM: Honour StorageD3Enable of the DMA device for devices below VMD
-Date: Mon, 28 Dec 2026 23:11:33 +0000
-Message-ID: <20261228231133.337933-3-szymon.durawa@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHODqPBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E31301F000D9;
+	Mon, 28 Dec 2026 20:55:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798491309;
+	bh=rmBGYXDgUFealFieQu5GoOSx9NuWtMPVN7AqrXpDT2w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fHODqPBU6ksKBdGYVD3NC05kJlJWesSYZQlK9UzjiBpyh/wsAj1dPPX33cXGXszVX
+	 GR6iwKevJw/FqfK71vgy7fQ2wgmPm2QClJnlcddP8oG0t3cz59cOAcmjcvL1n95ezO
+	 Mk09Tr+IDHDL1l1z0AGvU2tEB7zvT1TSP757iYFtgnZqSCg44XD45D2VExKftIPjg/
+	 +wKynIEUqmgS9bxTp3H3CQdjpyKUTlHkOYYRrZZ+9t5tq+8gDWLtbAj+7bogTCwI2o
+	 TTfrJFBi6xb35Xf3jcdGmLa0xOqqQoc1pTNqpdMLPIipKd5OE9tTqlHrswutn5oxDd
+	 /lj9v0dNRLI6w==
+Message-ID: <sashiko-outbox-290860@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] ACPI: PM: Honour StorageD3Enable of the DMA device
+ for devices below VMD
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Szymon Durawa" <szymon.durawa@linux.intel.com>
+Cc: linux-pci@vger.kernel.org, linux-nvme@lists.infradead.org
+In-Reply-To: <20261228231133.337933-3-szymon.durawa@linux.intel.com>
 References: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
+ <20261228231133.337933-3-szymon.durawa@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -88,67 +61,80 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 20:55:08 +0000
 
-Storage devices below Intel VMD have no ACPI companion of their own (at
-most the root ports below VMD have one, see vmd_acpi_find_companion()).
-Firmware declares StorageD3Enable once on the VMD controller instead
-(e.g. \_SB.PC00.VMD0._DSD), so acpi_storage_d3() returns false for them
-and the nvme driver keeps the drives in D0 during suspend-to-idle. On
-Nova Lake-S desktops with VMD and Modern Standby, this keeps PS_ON#
-asserted in s2idle.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ACPI: PM: acpi_storage_d3() ignores VMD child device ACPI
+  companion
+--
 
-For PCI devices, read StorageD3Enable from the companion of
-pci_real_dma_dev(), which is the VMD controller for devices below VMD
-and the device itself otherwise. Non-PCI devices (e.g. AHCI controllers
-bound by ahci_platform) keep using their own companion.
+commit 34d1f8ce80353477ff84fd0c8157681ae680ceb7
+Author: Szymon Durawa <szymon.durawa@linux.intel.com>
 
-Tested by the reporter on Nova Lake-S (the drive enters D3hot and PS_ON#
-de-asserts in s2idle) and on Arrow Lake-S (drives below VMD enter D3 and
-resume correctly).
+ACPI: PM: Honour StorageD3Enable of the DMA device for devices below VMD
 
-Signed-off-by: Szymon Durawa <szymon.durawa@linux.intel.com>
----
- drivers/acpi/device_pm.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+This commit changes acpi_storage_d3() so that for PCI devices it looks up
+the StorageD3Enable property on the ACPI companion of pci_real_dma_dev()
+instead of the device itself, allowing storage devices behind Intel VMD to
+use the VMD controller's property.
 
-diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
-index d975700936e8..43164b6b9133 100644
---- a/drivers/acpi/device_pm.c
-+++ b/drivers/acpi/device_pm.c
-@@ -15,6 +15,7 @@
- #include <linux/acpi.h>
- #include <linux/export.h>
- #include <linux/mutex.h>
-+#include <linux/pci.h>
- #include <linux/pm_qos.h>
- #include <linux/pm_domain.h>
- #include <linux/pm_runtime.h>
-@@ -1526,15 +1527,23 @@ EXPORT_SYMBOL_GPL(acpi_dev_pm_attach);
-  * Although the property has storage in the name it actually is
-  * applied to the PCIe slot and plugging in a non-storage device the
-  * same platform restrictions will likely apply.
-+ *
-+ * For a PCI device, the property is read from the ACPI companion of
-+ * pci_real_dma_dev(), which is the device itself unless its DMA is handled
-+ * by another PCI device (e.g. an Intel VMD controller, on which firmware
-+ * describes the policy for all devices below it).
-  */
- bool acpi_storage_d3(struct device *dev)
- {
--	struct acpi_device *adev = ACPI_COMPANION(dev);
-+	struct acpi_device *adev;
- 	u8 val;
- 
- 	if (force_storage_d3())
- 		return true;
- 
-+	if (dev_is_pci(dev))
-+		dev = &pci_real_dma_dev(to_pci_dev(dev))->dev;
-+	adev = ACPI_COMPANION(dev);
- 	if (!adev)
- 		return false;
- 	if (fwnode_property_read_u8(acpi_fwnode_handle(adev), "StorageD3Enable",
--- 
-2.43.0
+> diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
+> index d975700936e87..43164b6b9133c 100644
+> --- a/drivers/acpi/device_pm.c
+> +++ b/drivers/acpi/device_pm.c
 
+[ ... ]
+
+> @@ -1526,15 +1527,23 @@ EXPORT_SYMBOL_GPL(acpi_dev_pm_attach);
+>   * Although the property has storage in the name it actually is
+>   * applied to the PCIe slot and plugging in a non-storage device the
+>   * same platform restrictions will likely apply.
+> + *
+> + * For a PCI device, the property is read from the ACPI companion of
+> + * pci_real_dma_dev(), which is the device itself unless its DMA is hand=
+led
+> + * by another PCI device (e.g. an Intel VMD controller, on which firmware
+> + * describes the policy for all devices below it).
+>   */
+>  bool acpi_storage_d3(struct device *dev)
+>  {
+> -	struct acpi_device *adev =3D ACPI_COMPANION(dev);
+> +	struct acpi_device *adev;
+>  	u8 val;
+> =20
+>  	if (force_storage_d3())
+>  		return true;
+> =20
+> +	if (dev_is_pci(dev))
+> +		dev =3D &pci_real_dma_dev(to_pci_dev(dev))->dev;
+> +	adev =3D ACPI_COMPANION(dev);
+>  	if (!adev)
+>  		return false;
+>  	if (fwnode_property_read_u8(acpi_fwnode_handle(adev), "StorageD3Enable",
+
+[Severity: Medium]
+Can this ignore a StorageD3Enable property defined on a VMD child device's
+own ACPI companion?
+
+Child storage devices below VMD can still have their own ACPI companions:
+vmd_acpi_find_companion() matches any device on vmd_ops buses with relative
+busnr <=3D 31 (not only root ports), and acpi_pci_find_companion() falls ba=
+ck
+to matching downstream endpoints under a VMD root port's companion.
+
+Because dev is replaced with pci_real_dma_dev() unconditionally, a child
+device (such as an NVMe drive or PCH AHCI controller behind VMD) whose own
+companion sets StorageD3Enable =3D 1 will regress and stop entering D3 or
+DevSlp in s2idle if the VMD controller omits the property.
+
+A per-device StorageD3Enable =3D 0 opt-out on a child companion is also
+ignored when the VMD controller sets StorageD3Enable =3D 1.
+
+Should acpi_storage_d3() check StorageD3Enable on ACPI_COMPANION(dev) first,
+and fall back to pci_real_dma_dev() only when the device has no companion or
+does not define the property?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228231133.3379=
+33-1-szymon.durawa@linux.intel.com?part=3D2
