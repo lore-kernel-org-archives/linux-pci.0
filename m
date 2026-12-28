@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497859;
-	b=o6HePAi86NxwVZgVuVwyMMfLe8WuVtpyhOL+oSX2N8u36LaYl0U+b/wxOkksUdN2MsWS
-	 enEEa5Az6YPZaQSlp276Kh6JD3Grkb6mfSuKupaUVkVkAwiFvZrTwqoWrfTWZ/4bRmloe
-	 xagRGPIblEleYtcwrbLQzl9vxtV8ltS8JjCQpSTwobxJdKJB49ppc4fz+a8MTVKAZsyWD
-	 5Ydbo4/HNRpmwMVN+sbMN/15rKDnp8w7NyUuLSgDB4RQ8WheCMcffvvCz0ZKRSudhvTi3
-	 e6BLsD6GoNqlIQQcZCs6cfsRvj1r9jTcxdT/M2WgbalYzB0k6eslVon9Dm5uYnIg6CQ==
+	t=1798497857;
+	b=DVyZLHIf0I/Xyt+USKNuuTqIQgc8vDPkDRAiTFgIbsQfByiepd6UrLKMzZYYDoLWHgMp
+	 jqXAVCoK0GKv9UGSOUhqL30iRo6QC7TFr+qCRuhAikEW3LCWbFh2XeDL8V/sdd2g6JHd8
+	 aMCbButGdlvML8+b8j0wQt/r1kYFMcalTgRnqyf73CaBCUbIVh5kR1RqzRmruAZFVRrgt
+	 xypb6dce2R3DMKPeb+pzbiUy6PxIsHCbDpNJo3GRGGafZPgz58AefjDIXgp9gpjxlLqE7
+	 0YDM309ItFS3cq8dffKPYffKIaiFif2ppnu359Oj2s13UtywW3rlU2gtTsfP8AUtTRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497857;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=07JlBEcEeueVQsfvGnemrjEGzsfPjK7lUlf3pJY9mK0=;
-	b=o7mX9XEfnJpnt+7QdUu9A2JZ3o2Jv6BPNsbKGyrE6Er26mmMh/itGgApblU5mT3GdUXg
-	 cc6KOO1Jct/E/jhteywraNnqA5OnJI+us1B0qXr9dUkVaKdCbaq6JyC8vpT7xzud1u1Pk
-	 r8xHfCGLDs4hXQTPm37pZHxCje3xh9B4oyKLUEFeuw2jSXxdWGAi5q6ILH2zkHCi5PYy4
-	 VfAKXSzN5T2NJZbQmDAq26Xnc7urbqlZ0ckcB7MvnhfdFs7jZJYeAwP4OnXkUZueWdT+i
-	 HWw2K8dT7mNriPSmrETTRLrcV678OCluwKPbN6dzlr/fGIWsAriot7ycon2RvJzy69A==
+	bh=ANfXqq5PxifcULQ54m1M9nDJ2L85Yi1xOTky8TVe3p8=;
+	b=MTmmxM/hOtZmo9LtWcJq7pUCydsCZueoYKOyEc68oDXyBxkxlAbeNJjO95LcA0GlJUWq
+	 KMe+8AEnh8Z6NmmbvPM8xj2YWfpb661LtXxPVAmBINbP9A38wSWSxxT1DAODztQ3RThce
+	 2B9Cr4sIIwquUxX7xuEiEjtBhNyiLIiQ2gcMIy0K/gPOpv01SoM79umHM/i3sGajacna3
+	 MJ7BpB5xjWGwu9EI4k17kR5kZ5c4lOah70aZjKryf8zLtfpqi5EL00FmIEX5cssOaVRtL
+	 6voz+PGurZJoMT0BD+ryidabGUUMXF2Wy1Q0fnfxQjNu/S7OZ/9qMNG7rT7jMtZxjng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZWGPVFKd;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=N80IrNuV;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0990A606A6B5;
-	Mon, 28 Dec 2026 22:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0990A606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFCD606A6AE;
+	Mon, 28 Dec 2026 22:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFCD606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZWGPVFKd
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=N80IrNuV
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jyrxD02kszKnmg;
-	Mon, 28 Dec 2026 23:44:16 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jyrx86SgMz8vjP;
+	Mon, 28 Dec 2026 23:44:12 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798497856;
+	t=1798497852;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=07JlBEcEeueVQsfvGnemrjEGzsfPjK7lUlf3pJY9mK0=;
-	b=ZWGPVFKdZqGPo5+Xfk82WObgz4jiKYGHPzkCc5Zj69zd8001bvG8b32FNR0oM87gkcvE6Y
-	soXLoy/8xGEj0HmxjJSAPKpE6B/4xmJkBnaUD8olaFYutdBayE9PKX5Rb5mycUrlbiLTE6
-	Oo20NLIPC1XjEOqDvLH6nj1WohfXXg421CePiowbgC22Aa+LnFmDAkWfQR8OPZf/uM/3Ea
-	X27Dz8zJuDNXZaZNkzR9OLVxoVbMZp3OG9tD2vO+SRyDMsHeBlpB48KBQTjyfkJanUezmU
-	QOrSqgXwra2nuxE+BwV7mK16+sOM0Tf7U2XupEvNNp/+8IMDBwjXhqNs1l3j5g==
+	bh=ANfXqq5PxifcULQ54m1M9nDJ2L85Yi1xOTky8TVe3p8=;
+	b=N80IrNuVNq8QxhSxz3yJZ4kiQGhxCCvHOGDZtf03sCiDPw2qUWXiokJGUQaxl6Y8NwaqI3
+	yy7q3rrDmOw8jryN2kcrLiuXHSHFePpMIfkV01y5qOsIn+ue86nc2LwPYeiVm4LkgNcltQ
+	IBNuvDGUvRmr3RHL0xypEqIuJ4w5E0HmAlcNlxegiBGRO4yf/lNcGHtYA82qvbOWDBns4U
+	4D3G74Hef5l4J8KhUsNCZ3E2clGzCKz82PVqpGV0lHKBrgJDc1dn46HvKP+hcKf/d9bPQh
+	//s8/B8LD5/+rqRYud66jAkUo+qbTVSLI0B4uEFi7NOMyGGdUCnW/tB6o4NK7Q==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Mon, 28 Dec 2026 23:44:04 +0100
-Subject: [PATCH v6 6/7] rust: completion: add complete()
+Date: Mon, 28 Dec 2026 23:44:02 +0100
+Subject: [PATCH v6 4/7] PCI: Add QEMU vendor ID
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b4-rust-pci-edu-driver-v6-6-b865661fb8b2@mailbox.org>
+Message-Id: <20261228-b4-rust-pci-edu-driver-v6-4-b865661fb8b2@mailbox.org>
 References: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
 In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
 To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
@@ -89,64 +89,44 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798497844; l=2193;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798497844; l=1050;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=dO7FPOVMoDMzSE6mn+2ZCSfZkI/Kw8hdhb8ugeeTAaU=;
- b=+F5Q9V4z/s5L36kc/SEmzi9xrftIrDRTDnyfBhIKDTR85A0sh9sPqQK0egdDoovAljcUZI5gY
- WKvzHhoxFT6C/TyFcSv6+iKP8sCK60RTGsQw2eiDJB93PtYTMa7niiZ
+ bh=GPKBZRR6EqHt8MvspyZWFrhlCpVB3UsoScs25mdi7HE=;
+ b=oE976joRkJFv8U16XZ3h8HprXdn9bT6gxcMwFbCsmHnxPqGQb++7F1qyNVL9xg55eKA7w2Nat
+ hl1o5tU1LIZDELQf8iOdFtB8JkzyNgKZ1AEZyYGPPau8kuZrbb6fJGq
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-ID: 6fe4f8a904af584846e
-X-MBO-RS-META: t6onpq6q4q8k7tos8o3pamr3i6r6npt5
+X-MBO-RS-ID: 02488a3715235472dde
+X-MBO-RS-META: xg3m5oh1b38fsnk9fh1xt77d6tqxx9ku
 
-The initial completion abstraction only added `complete_all()` and
-`wait_for_completion()`. `complete_all()` marks the completion permanently
-done, which makes a single `Completion` unsuitable for signalling the same
-event repeatedly: once `complete_all()` has run, every subsequent
-`wait_for_completion()` returns immediately without waiting.
+QEMU's emulated PCI devices that predate its Red Hat vendor IDs (stdvga,
+bochs-display, edu) use vendor ID 0x1234. It is not registered with
+PCI-SIG, but it is a de-facto QEMU ID matched by more than one driver:
+`drivers/gpu/drm/tiny/bochs.c` open-codes it, and the Rust EDU sample
+needs it too.
 
-Add `complete()`, which wakes a single waiter and increments the internal
-counter by one. Paired one-to-one with `wait_for_completion()`, it allows
-the same completion to be reused across multiple cycles, e.g. to wait for
-consecutive DMA transfers to finish.
+Add `PCI_VENDOR_ID_QEMU` so these drivers can share the definition.
 
-Acked-by: Gary Guo <gary@garyguo.net>
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Suggested-by: John Hubbard <jhubbard@nvidia.com>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- rust/kernel/sync/completion.rs | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ include/linux/pci_ids.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/rust/kernel/sync/completion.rs b/rust/kernel/sync/completion.rs
-index 1771bfc0ade2..d8150b7b0acb 100644
---- a/rust/kernel/sync/completion.rs
-+++ b/rust/kernel/sync/completion.rs
-@@ -90,6 +90,17 @@ fn as_raw(&self) -> *mut bindings::completion {
-         self.inner.get()
-     }
+diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
+index 0d02251843e3..6e9498a85dac 100644
+--- a/include/linux/pci_ids.h
++++ b/include/linux/pci_ids.h
+@@ -1755,6 +1755,8 @@
+ #define PCI_DEVICE_ID_3DFX_VOODOO3	0x0005
+ #define PCI_DEVICE_ID_3DFX_VOODOO5	0x0009
  
-+    /// Signal a single task waiting on this completion.
-+    ///
-+    /// This method wakes up a single task waiting on this completion.
-+    /// If no task is currently waiting, the next
-+    /// [`Completion::wait_for_completion`] returns immediately.
-+    #[inline]
-+    pub fn complete(&self) {
-+        // SAFETY: `self.as_raw()` is a pointer to a valid `struct completion`.
-+        unsafe { bindings::complete(self.as_raw()) };
-+    }
++#define PCI_VENDOR_ID_QEMU		0x1234
 +
-     /// Signal all tasks waiting on this completion.
-     ///
-     /// This method wakes up all tasks waiting on this completion; after this operation the
-@@ -105,7 +116,7 @@ pub fn complete_all(&self) {
-     /// This method waits for the completion of a task; it is not interruptible and there is no
-     /// timeout.
-     ///
--    /// See also [`Completion::complete_all`].
-+    /// See also [`Completion::complete`] and [`Completion::complete_all`].
-     #[inline]
-     pub fn wait_for_completion(&self) {
-         // SAFETY: `self.as_raw()` is a pointer to a valid `struct completion`.
+ #define PCI_VENDOR_ID_AVM		0x1244
+ #define PCI_DEVICE_ID_AVM_B1		0x0700
+ #define PCI_DEVICE_ID_AVM_C4		0x0800
 
 -- 
 2.56.1
