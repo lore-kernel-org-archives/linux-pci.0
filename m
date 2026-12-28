@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490833;
-	b=jriB3y8dBfiJsXZEghoNtdlmS4gARuTAwq+aNYbpwXzAXOjnSaXfBzKAV6zZg74CFPOS
-	 8Vh77oZKz0cTLUJe+reQROV3swOHZfg4j+cCGaWIe33k/q2JbiNVdyWrzONTI8Ho3SnBP
-	 t6bpt4DkNWEH38GAAcCC8ShpNq5tZ2fxFpIJ8qd98SGVsgD25uowGgP4VsWmo1ryx2FcK
-	 1MRnKUND9aXBHoz5/O+3VZ7t/jPYfMmuCBQjpv+8bfS+x/Th1RGs56L7nSrtQLF//g79y
-	 VnIkspNmRHWChNGcP4pBNV9xSls/VTLk2Tun0/luYAq8f90x6X19z//2AtF0xEqwmXA==
+	t=1798490834;
+	b=inEtKgg1Uw1UA+aXxPBtmqMcxerIbUacTgyLbQrQphuEP0NYlgTQD7O2uTmufxKvNV1T
+	 eb70XT1ITxnbfwE/aC+SqGmvo1NgrcIo88BJmMc0Jm7wbOPSol+hXa1tU+6lCmnvpvi/q
+	 VFo++2UJudMuAL8z4oclvxrIKsjZLVFp4uOSGtPCOUd9VinTGmJWEQy9AaYKXSnJV3hT6
+	 2lmqSS8ELg4hAVknNk/u5J1mGTDn4l5LW92pJkWthyjn9XIFEtAHzNo5qF0pncd4dpniz
+	 hxaWi56JfiyJbijhnJtfMpuzdHy0XCrJrnNQWScVzYzfOBoMhwNC0BQvMKA0zgklcoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490834;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FKkSldHVgajy43jCPHGYhnlE0tQfpPWKUDEL7SARmd4=;
-	b=YW0CfiujHXiFw3wV1Waf08VwDFzP7d0NZN3TiIBI/KfeKsP24yHCwc5XWt2FAp2RQZAt
-	 x+IZRzk4nivgONqujDm9FEEnCYIsTdr1Rja4i2kNSVoRoKDpWojFWUKPYY6mjusKOXMRw
-	 YiLEp0v17xY92SlPff3nlYEFsJlttF5Q/DEvDMJiXJ74IvfZ8xl0ZA5sTiEHGYMGmt02b
-	 SpERakleqk+N6I8oEca9IurjIibce83rdULGqvmqT+5kp63jwzBGEPlACCuOPeGmbKKwZ
-	 DrnZVH4hRfCz2FCsJhSXiy26BI+HcBzGylKiklzW/2OUlX/k14tbspjMTpzq9bZHucw==
+	bh=iHtnIGyxa/loFuFV6ahAjlJ09nqEUE6OxEOC9f478jg=;
+	b=d8qCybz9r8KGQ22u8gsN+RO5RzoI9RIqTGEQzsFEbklFaeyXQjoxK5FQ9Z6hTNtGgfgH
+	 vi56aGY5txsrzrQHUkK7LF8YeA8/iF1F2zUQwxWb+i6IYJg2TfO+Gfthr9koGKUG3GvcS
+	 c0+B/HCfWz4/k89KCIMabdv5C09KuqdD6oFqgPY7G5b9lRcN5SproOAh37xDoqoEyDPWK
+	 ExZ5M2i5ArA9mmk6dMc2AW4yr4RwIi8aKtI6TsXZEaM+eqpLrbdiN7X2sHyed8mw9gs23
+	 nnMSm1ynRDOP9viqXwR5wO1YA0dfGzpj/tgZyR2QqQkWo15eOEzDVTrTgn0nn4dBTKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fd+WBsk4;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyCNcuS1;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AA7606A684;
-	Mon, 28 Dec 2026 20:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55AA7606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C639606A683;
+	Mon, 28 Dec 2026 20:47:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C639606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fd+WBsk4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyCNcuS1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798490833; x=1830026833;
+  t=1798490834; x=1830026834;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=FKkSldHVgajy43jCPHGYhnlE0tQfpPWKUDEL7SARmd4=;
-  b=fd+WBsk4sTzba1NW311HnvNcBp1NntsSYeLboEI1cTMFNMqe0BDpRPM9
-   6CJBnbnk0ctfKkuXD/H+px6hOmmAj6TqCMQ3NoWhOYiLEM5S6+r5t3f9F
-   ywQJfXCwRFEL+HKo11fU2F/3rxQ9gQ0GFCWNQNtvVjV+2dFqj2W9URoIH
-   8AHMt3GwmcjMasL86O/LnefPxJX+2QVjhUjufBmJ+0YTM1lxckmq3XIWn
-   Gywxfchkla81TcAJxgLoynFyn5BCd9NH9bafkwXo/g4ZZfW2C/482RzUM
-   m8vcYwdNdGo70lJZ4fUMqyIMb12rVWyP8XdWruU81YrXmtTEzLS2YC7fY
-   A==;
-X-CSE-ConnectionGUID: GULZxaQISRCc5qzjwJVEWA==
-X-CSE-MsgGUID: ESUqdZO0Qr2Q7VB3wbYK4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7396551"
+  bh=iHtnIGyxa/loFuFV6ahAjlJ09nqEUE6OxEOC9f478jg=;
+  b=QyCNcuS1LC4H42z3c2a2NrXOsRiHYWpkq8Rz/iXnZPwzbaPJVFag9GH5
+   ma6P8CyYWHA7GkzWNp/2xCT3tNh4A7ZpZfUSLBFmjL3zhuiscZOH0mi4U
+   2P2hiQf4Zbon12WEG/7n8rUuOUbjLRPnmP2lsdKdRfbXI1TPe+Dq4nvvx
+   +Tmt4STkspwvmv8kgwdFRUBFt8c3NHuKEG7xhKd1dKVX/4HPxr/v8kxT5
+   NebnWIeEQvQPzIQhZTqAdKYpy21vawug0Mxxe65Q7UpxYC6p2oPYi19nx
+   m8VEZwz7Q8kKgWHzz0jvGSCpsr+X+Zb4AhF3nhCp1qu1wwF9eSfyYYYJn
+   g==;
+X-CSE-ConnectionGUID: 4BHhlLeEQrCulj+ZPRDd3A==
+X-CSE-MsgGUID: VWELSXXrStCcE84NOlL38Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7396566"
 X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7396551"
+   d="scan'208";a="7396566"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:55 -0800
-X-CSE-ConnectionGUID: mNVqNjuSSOyuJpPAiqqUCg==
-X-CSE-MsgGUID: iP6+JVOjRv+jiWGG/Vl7bw==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:58 -0800
+X-CSE-ConnectionGUID: HgC27iHeSaWc0g+3yp8/NA==
+X-CSE-MsgGUID: zA8fqWHmQAC/SSng/dbqog==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20179426"
+   d="scan'208";a="20179429"
 Received: from ubuntu.igk.intel.com ([10.102.114.174])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:53 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:55 -0800
 From: Szymon Durawa <szymon.durawa@linux.intel.com>
 To: "Rafael J . Wysocki" <rafael@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>
@@ -73,9 +73,9 @@ Cc: Len Brown <lenb@kernel.org>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Szymon Durawa <szymon.durawa@linux.intel.com>
-Subject: [PATCH 1/2] PCI: Add pci_real_dma_dev() stub for CONFIG_PCI=n
-Date: Mon, 28 Dec 2026 23:11:32 +0000
-Message-ID: <20261228231133.337933-2-szymon.durawa@linux.intel.com>
+Subject: [PATCH 2/2] ACPI: PM: Honour StorageD3Enable of the DMA device for devices below VMD
+Date: Mon, 28 Dec 2026 23:11:33 +0000
+Message-ID: <20261228231133.337933-3-szymon.durawa@linux.intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
 References: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
@@ -90,35 +90,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pci_real_dma_dev() is only declared for CONFIG_PCI=y, so callers outside
-the PCI core that are built with CONFIG_PCI=n have to wrap it in #ifdef.
+Storage devices below Intel VMD have no ACPI companion of their own (at
+most the root ports below VMD have one, see vmd_acpi_find_companion()).
+Firmware declares StorageD3Enable once on the VMD controller instead
+(e.g. \_SB.PC00.VMD0._DSD), so acpi_storage_d3() returns false for them
+and the nvme driver keeps the drives in D0 during suspend-to-idle. On
+Nova Lake-S desktops with VMD and Modern Standby, this keeps PS_ON#
+asserted in s2idle.
 
-Add a stub to the !CONFIG_PCI section which returns the device passed to
-it, matching the default (__weak) implementation. This allows
-acpi_storage_d3() to use it without #ifdef in the next patch.
+For PCI devices, read StorageD3Enable from the companion of
+pci_real_dma_dev(), which is the VMD controller for devices below VMD
+and the device itself otherwise. Non-PCI devices (e.g. AHCI controllers
+bound by ahci_platform) keep using their own companion.
 
-Suggested-by: Lukas Wunner <lukas@wunner.de>
+Tested by the reporter on Nova Lake-S (the drive enters D3hot and PS_ON#
+de-asserts in s2idle) and on Arrow Lake-S (drives below VMD enter D3 and
+resume correctly).
+
 Signed-off-by: Szymon Durawa <szymon.durawa@linux.intel.com>
 ---
- include/linux/pci.h | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/acpi/device_pm.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 4c1b1e557a60..0b0eda10d72e 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -2301,6 +2301,11 @@ static inline unsigned int pci_irq_type(struct pci_dev *pdev)
+diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
+index d975700936e8..43164b6b9133 100644
+--- a/drivers/acpi/device_pm.c
++++ b/drivers/acpi/device_pm.c
+@@ -15,6 +15,7 @@
+ #include <linux/acpi.h>
+ #include <linux/export.h>
+ #include <linux/mutex.h>
++#include <linux/pci.h>
+ #include <linux/pm_qos.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
+@@ -1526,15 +1527,23 @@ EXPORT_SYMBOL_GPL(acpi_dev_pm_attach);
+  * Although the property has storage in the name it actually is
+  * applied to the PCIe slot and plugging in a non-storage device the
+  * same platform restrictions will likely apply.
++ *
++ * For a PCI device, the property is read from the ACPI companion of
++ * pci_real_dma_dev(), which is the device itself unless its DMA is handled
++ * by another PCI device (e.g. an Intel VMD controller, on which firmware
++ * describes the policy for all devices below it).
+  */
+ bool acpi_storage_d3(struct device *dev)
  {
- 	return 0;
- }
-+
-+static inline struct pci_dev *pci_real_dma_dev(struct pci_dev *dev)
-+{
-+	return dev;
-+}
- #endif /* CONFIG_PCI */
+-	struct acpi_device *adev = ACPI_COMPANION(dev);
++	struct acpi_device *adev;
+ 	u8 val;
  
- /* Include architecture-dependent settings and functions */
+ 	if (force_storage_d3())
+ 		return true;
+ 
++	if (dev_is_pci(dev))
++		dev = &pci_real_dma_dev(to_pci_dev(dev))->dev;
++	adev = ACPI_COMPANION(dev);
+ 	if (!adev)
+ 		return false;
+ 	if (fwnode_property_read_u8(acpi_fwnode_handle(adev), "StorageD3Enable",
 -- 
 2.43.0
 
