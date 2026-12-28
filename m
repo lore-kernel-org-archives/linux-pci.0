@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470896;
-	b=KiU33AERYreXGa5nE+jw50yxoJbgWQa+L9VLpGfYC5c9viCDNycqiVQas+u5p3b0gLXU
-	 5hZtCSZZJTR4vAW/BAKZIfQISWzXkGPFGJ8LT3Mo9Erhx9dpUH3F2s968FFBfqaNyJLQf
-	 YCc7N9oeCVB+3sOXuJVkpdmNoelYPMLdFvXmU3JAfDl3ovcK5wpXInYFZtVsoSywJNZaU
-	 GRmFGrM0BkSffpaanf/sB79RcTARqagPNyHg1AxlNFKlCxK6LwEi1Wj2ON6y7v/rVrUT/
-	 2V1DgMtN0v6DkToXUBjnXGSYB5S+vz1GOXYVOmrAZ6MGvf1LFxEyN0GMojxQRzpNkRQ==
+	t=1798471419;
+	b=fIi3c39Pj9haslgsEDnVlzb7ugdr5ZBKPRFpdbSlDJQVKNoJvaTZjf/71c5sq+hdPq13
+	 tG/2TcHnJGsZkFGkZcCrCtu4kGO/q9gkK/BT3O+HHGNWbqOMdQ6BdAbiFxNpNXIV2tWgb
+	 hhlHA60l9HaerG1jYPfTCCT5rTzOB63iNUBoI1fyA8QYLv9NUQ+i8DtzXXVESlmSsYHBM
+	 OeITJpFRwKM9smPFnGGHI+XtCKDBuCOBOcHBjWagwFnHjcB3qgsHveiea/RPQlaHMvZcA
+	 N/bTvZXhh1EDVa/4UbUo563IITlMNzwflqtvNc1lBE2fLag9NsdUl9GcTB0x4rMKvTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470896;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=0JIks1iNrUcrSwfMP6HLheWmt3fTMnYtNYhkQEj4zyM=;
-	b=UgJZ4osN7VYgIvlXfJMQxZBHvnTiY/h+yjPmlxaMhbr0207kIwP3ArYuIU/0H5e4+AT8
-	 tpLRZ0RBzw4295JRv7R4QxfD9XI25pCbfywKor2Momv+RLwpx4cj1qFI8vvpBNN4gcFZB
-	 szbTIjhFVKmWzp4/jdy9KdV3gCOECoYR++bAb/GvuuyqvhTtrfRgwrYirCVOKW112ptcZ
-	 TbKfXJ46WNhJaT9/JST1mDkm33O9Hp7AWDVrNuVRseUZsxA6/7aOJLt+1M+07Pvs03Obx
-	 tK1ssoMuisZNiMBzsjcj2Ahib1gIR7fJKJ4Gf6dE/NsI407KCe98O2p4hwC/I7ehxLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471419;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=c5U9d0AphUUdE7zsZJ7+YMJL91Y8t6Yv9Jvawrd6exE=;
+	b=h1/S03D8A6ypwPTvSHKXXjVqHFE/3cYneDocWJcvtVxUEMSc7/JEGO/VbmkoL4W/8Y8n
+	 l2MgCxkNzYIwSj08Y3qj1LxtAUgse4ie5U1RbZpWrLnxvjOgmQtLiP3f3W5ozt9/wtx+V
+	 Es2BxFvCHPyMTaPUexLsCWTsqqJtLn9ywS6ojR2F9jmfbvI8tZCpSfQP2ZMgFpStxYBhd
+	 jGg2E5bNUyJodLUFLu/HB7YasM4QijLtRXy61ymr4ZSCzqrA26xeZMqH+D18OdLVEjlKP
+	 psPdIQ4W1pFzdIQ+pgSsnTZHkGrCKeK0wFsJQcD3aqY3C7F02iTSbjOZunYGFEx82aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPHA6max;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjavwU6f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CA5606A31F;
-	Mon, 28 Dec 2026 15:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F21606A31F
+	for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 15:23:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPHA6max
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659811F000DC;
-	Mon, 28 Dec 2026 15:14:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjavwU6f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AFA21F000DA;
+	Mon, 28 Dec 2026 15:23:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470895;
-	bh=0JIks1iNrUcrSwfMP6HLheWmt3fTMnYtNYhkQEj4zyM=;
-	h=From:To:Cc:Subject:Date;
-	b=gPHA6maxMd/yONPFv34HM8nzSH6iZJmqxKVWq48IyOkjRJp5G7+A9rU4aactXy1yy
-	 MunRUIR+b8Tz7NRZeBAPqeNFfbrHB0rXjla3GuwwmnXBf8mqloaemazIFveO5PUaiy
-	 6f2DRmWNLFACc8MoxInxqeWEIPEFae2sVx6lFCqNntU94oSWlujknkzysLBPImoGoD
-	 i98P2yeKGV5hdd6lsMFTRU55WcOEoTJlZzZxN2G6dn4e7aR4tCJAc/q7kxDA8LPoiQ
-	 Kzs8qgMiHgX+GiSMuK6su0TUmQVDWgRwVzyXCLtdda6TMTrlw5c0Kx9NFTafqc1xPz
-	 mRITIlu7pPNfg==
-From: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Linux PCI <linux-pci@vger.kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Mika Westerberg <westeri@kernel.org>
-Subject: [PATCH v3 0/2] PCI: acpiphp: Fix acpi_scan_lock locking
-Date: Mon, 28 Dec 2026 16:11:09 +0100
-Message-ID: <2437768.ElGaqSPkdT@rafael.j.wysocki>
-Organization: Linux Kernel Development - Intel
+	s=k20260515; t=1798471419;
+	bh=c5U9d0AphUUdE7zsZJ7+YMJL91Y8t6Yv9Jvawrd6exE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=LjavwU6fAF9r0Ph0D5y6szzUT1NbCklRV3+sk1LwLLYe8K/J4LyMeSwYcCvzc11/3
+	 QGXbsIJ6js4LjxPQ0D/nX5TH5Y7GgzQMwfxPcTsiRiUgabS1CyR3h3Q98pYvixlVK3
+	 haM5NgBBGV5dou5USGsA+U2MVnQojrDFUhxBDGzumz3Ja3eZDRYQbcY4FlZYoIbeI1
+	 RIljJLhGTu5DEwUlMVoc9NHDWdhHmMPC3i2ytawhJ4IHlIkTOMG4VXdkRbj5PMl/uZ
+	 GAE+MAsXAIjW1ulvn40mMu1sthceQOoXjjyDGf7p4a6lWBMZRZh+quig+UGq5EubIh
+	 6TdqDRCqAZjMQ==
+Message-ID: <sashiko-outbox-290578@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 0/2] PCI: acpiphp: Fix acpi_scan_lock locking
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rafael J. Wysocki" <rafael@kernel.org>, "Linux PCI" <linux-pci@vger.kernel.org>
+In-Reply-To: <2437768.ElGaqSPkdT@rafael.j.wysocki>
+References: <2437768.ElGaqSPkdT@rafael.j.wysocki>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,22 +58,10 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Date: Mon, 28 Dec 2026 15:23:38 +0000
 
-Hi,
+Sashiko has reviewed this 2-patch series and found no issues.
 
-This replaces
-
-https://lore.kernel.org/linux-acpi/6061971.DvuYhMxLoT@rafael.j.wysocki/
-
-and adds the second patch to address the deadlock reported by Sashiko:
-
-https://lore.kernel.org/linux-pci/sashiko-outbox-273021@kernel.org/
-
-that may also happen in acpiphp_disable_slot().
-
-Thanks!
-
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/2437768.ElGaqSPkdT@=
+rafael.j.wysocki
