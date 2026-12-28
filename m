@@ -1,59 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474991;
-	b=r304t7rCgr9QZhkXfzCr9UAUoFinjyQqLHcePbxWwGaj555ZRh+n+THlrXR12fsGYSbt
-	 pZl/R1xlIhkS9PrT3B+/XsJ/qNMXcoscxVILtdwYn2CD1s2TTPLQkWB9Cp39s7Q1B1aJl
-	 ImSNjmUeWVIRDVQbkMCM5x11VPDXAHQ08M2XEXek4+ZfVIrkerm8ZruZwjyMene55gZBg
-	 Qj8Eh4JowvmiSXyXxZOcICR/ZpCLSrOY0sviBaY12OJ5adrDB462HIo2PpVGhk4dJIPPy
-	 0UkkCctgcagE29QxL12WOJl2TQOWDYwsDd/3mM5QeUKbEv1/Jd+sVPpYqLDBsk6neBQ==
+	t=1798482883;
+	b=p7fZKWVU4Nrpvn8HxFnOVMHQYdpQAfO4pBm3zQ5sD1Xe2CRJwFZGlRUKWmk6Wt1zW0NO
+	 gSjyj9mCYYNffFp9+ZJbmM+EfZwDrQ7MpMB6lj5tEqDaqhUEWAZ89UgRrZPv3ImcRP9Ii
+	 MoUZSynE7jHL9apPO6mCtKnN65rc7yORqdr9HzvumB/l8QIgT7hgkdnjQboZXvir26BlQ
+	 bN//8YBeARF7RNM4du3Gz+3PbiB61w8AIwvf66o7MqsXN6z1PtqWYbtAv6uCWPd5gcozJ
+	 zmM2yqr7EHouuiLynGPNDQJhjvkUtU53sA7mjbh3T20FE9409e6QMw+yRKk+wtnyvng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474991;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=F6/nG0+7iwYaSoaHB8kbbuXyE4LQbpd9fjcV8SE2e7I=;
-	b=kAvhNBvWkMnu9+MzY0g1YVOrZYQdlYaPJcoASkW5Sg9caJMw9GBomc/b65V13AoQxi1N
-	 fA+P36vEew4u46Ju4H5CO0zi3yysl/2ovZr17zKULbN4nLnBXEtnxASS/TFgJzeW0Jzod
-	 d1P4TPLvEfZIDAidMXNfU6jtYIUHEg9NuBSAQGsubItDAil9GfdYem/1HAwR6huvMcPKj
-	 BbOnxm1TgG8gmzgUTgba37cWn/uKE2Qe/7jjSGtGdTQXjNEY3ttBoO3YbKAbigoPVinhm
-	 +R3QFxf7E4O54eS3CIL0ivea/m6X7iI9sJ9vEnHcGsibXP9f5Qt9N/Z6ecRI6ExFJ1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482883;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=32SLJz7UmD528+hpuVqdayK+aV80Ue2037u1qPXUjvg=;
+	b=N9VSOXDGUk70xHDHGA+Z/Yf0XqY8nVVHdzwuHGbzzONIZA5JlqJxvEMoVWEgcFxRHYXC
+	 WD7Prdmyx/PC+WW4/iNOLq1GqsR4KqyW5fRsgr24DdrUazEgr3D16ucXeHoMNekRejUz3
+	 LHLeaGgx/RftMdtl5j8/jWdJRlAKIpWRSFH/tA7J3bqXOPAAmM0D41dnHm524rTWx5fXf
+	 Doz+2Zk2Qcgv1r3T+BFBZUjmOZQBbYoqlfNugyVGe3VLLLNe/zremD7wskzJLC73Tq+Az
+	 hT4o5VSQSKniJtyyTZTvUVwtA/g8KjC+2AYApxcdGtdEBrNBwnR84G2jC7boNt3GICg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3pZH5HS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eCrvFfgp;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE1D606A31F;
-	Mon, 28 Dec 2026 16:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E2A606A684
+	for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 18:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E2A606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3pZH5HS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26EB51F000D9;
-	Mon, 28 Dec 2026 16:23:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798474990;
-	bh=F6/nG0+7iwYaSoaHB8kbbuXyE4LQbpd9fjcV8SE2e7I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N3pZH5HSa0+qVVLVfjl01x87JgMxrYr0nlqcEO6FPFGwZXf0IaNTugnEyDoFdcSFW
-	 W1Ehby55wI+VIG+2w4T6Tfc/Fsceu5B34tVxolyJW7DKOxp2XgppuuAVt+YYOkwzNm
-	 jDAvfucHe4KbgWkyNZTUcDej8nAcj66Qc0GWGTAYnP9NiVDe3XWhmimZbH4XulurX7
-	 FzDA41oJmEDOh6mWS3oy94wgeztQxodYRUEQ/gHvD9uPin9+wTCS7n4Js57aHdSNsS
-	 1LvK5rjcGIDRBRkqDCxnWTN3DGaPa3zaKgyg+4z+eDbOT+OagKpZF12Z7QvlLukgp0
-	 /aW0adGNPYKuA==
-Date: Mon, 28 Dec 2026 21:52:59 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Xianhu Tan <xianhutan@asrmicro.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
-	Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
-	kwilczynski@kernel.org, Mike Rapoport <rppt@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
-	ilpo.jarvinen@linux.intel.com, Arnd Bergmann <arnd@arndb.de>, Niklas Cassel <cassel@kernel.org>, 
-	Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [GIT PULL] PCI changes for v7.5
-Message-ID: <azKJd2PYxgyil5Rd@debian>
-References: <ay1laqjLLcimnjYA@debian>
- <20261228073342.4137418-1-xianhutan@asrmicro.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eCrvFfgp
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f7c862f4e7so23462675ad.1
+        for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 10:34:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798482882; x=1799087682; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=32SLJz7UmD528+hpuVqdayK+aV80Ue2037u1qPXUjvg=;
+        b=eCrvFfgpgMpi3BLq+J3uqzqIgi63LPoh9MJdrO8Nv8P+I9DtjQZtXTmn9NtELTwUf2
+         dMHD9z62tjRcQnhn6puqWgEE4ekLNq9DCqUH/JHkXa1uxmAGANYzDJ8RCFFDJU4OQ+c7
+         1mKaEXjYXufriQAb+PJdbzhPzVnJB2dDsIr1WcnyEnUh4NvkCwTLS+5KEVEk+C+ELmYS
+         FAmmA7u1CCpMp5lBHU7RsfLIdMPwZQfvlKQ6IbUKYjufFEprzj1es13j0gmTUZfG1Z4r
+         HjnHYVsvKznRun7XdWTCI9R63aQ2qDL/7PX0xjKWlazC9RHFw/ijxaCSXdAk5GvCsC/U
+         R/Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798482882; x=1799087682;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=32SLJz7UmD528+hpuVqdayK+aV80Ue2037u1qPXUjvg=;
+        b=xX4gqPhZj7gJf7z11pW+kf7coo1VJXBLe4uTnhKPducZKuWvCNuP+09CycOsLslaI/
+         cHm8m4gFg2VOdOQwMa69RQXdtQ3b01wjN+L3QCx1LuBbPYhWh2sBdnXHEwK3sxwxta8p
+         PYiOVpLfhBB/u/AGwRfQC9FldoyX94Q4b9fDpIptwBiYdvi5xVeOAKjmBb5+pXWwc3ro
+         nzy2TDZloTm36ujpVuZr1q5elPzb2Eqv7GGAyKPd46i98ZdGDNuWvLao92YFaVqMRUV0
+         O1kwvu+FVm9NiggC56mdF8gx+Kp3vt1TNL9Uj1qzDtPSfLPQZ3h1AUjf8eEM6SOPG/SH
+         tDRA==
+X-Forwarded-Encrypted: i=1; AL+hErHt8y+pW1buJl5kBhEOp43sfW+Wp+1bcD214FozfcufH8IEfs3tbvnD1lnwKPvPggLCBN94TV7lCmQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGO5iUhoZazBHGZrMildQfKEfsb1gthvbUHyZUH2YmFr/Y1uZjG
+	VELcWnGb7HdvuNBXme8MpzJQddtAhUAQni6TZ9L1zJRRSvIlvYedA0qYLeDay0qTmo4JiGXv0VE
+	L5aZzKOOHDC0Jqa4KUHyb/TRjVwU3F1i+2Q==
+X-Received: from plbjw5.prod.google.com ([2002:a17:903:2785:b0:2f7:c861:242e])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:94b:b0:2f7:1819:109d with SMTP id d9443c01a7336-2f7722fd2dfmr159300645ad.28.1798482881559;
+ Mon, 28 Dec 2026 10:34:41 -0800 (PST)
+Date: Mon, 28 Dec 2026 18:34:40 +0000
+In-Reply-To: <20261224-pci_wake-v2-1-9f7f9d86029a@nxp.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,40 +78,29 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261228073342.4137418-1-xianhutan@asrmicro.com>
+Mime-Version: 1.0
+References: <20261224-pci_wake-v2-1-9f7f9d86029a@nxp.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261228183441.3158737-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] PCI: Release the WAKE# GPIO if wake IRQ setup fails
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Sherry Sun <sherry.sun@oss.nxp.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Linus Walleij <linusw@kernel.org>, 
+	linux-pci@vger.kernel.org, imx@lists.linux.dev, frank.li@nxp.com, 
+	hongxing.zhu@nxp.com, Sherry Sun <sherry.sun@nxp.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 28, 2026 at 03:33:42PM +0800, Xianhu Tan wrote:
-> Hi Mani,
-> 
-> Thanks a lot for digging into this and for the quick fix, and sorry for the
-> trouble 85658db5ce93 caused.
-> 
-> On our ASR platform there is no PCIe Switch in the hierarchy: the endpoint
-> sits directly under the Root Port, so there is no intermediate bridge that
-> can be runtime-suspended. We can't reproduce the "device behind a suspended
-> bridge" case here, so I can't help with the validation either.
-> 
+Hey Sherry,
 
-Well, a Root Port is a PCI bridge. So it can runtime suspend. And we recently
-allowed Root Ports on non-x86 platforms to runtime suspend as well (commit
-d4c79b63d82d).
+Looks good, thanks for addressing the cleanup path and splitting this out.
 
-Your commit 85658db5ce93 claimed that the PMCSR reads returned 0xffff on your
-platform, but the cause was not mentioned clearly. If that was due to Root Port
-being runtime suspended, then my fix will avoid that i.e.,
-'pci_read_config_word(dev, pmcsr_pos, &pmcsr)' will return the valid PMCSR
-status, not 0xffff.
+Note as a minor follow-up: the pre-existing `if (!dn && !dev->wake)` check
+in pci_configure_of_wake_gpio() looks like it wants `||` (`!dn || dev->wake`),
+though pci_device_add() only calls it once today.
 
-But if the issue was due to the Endpoint being unavailable, then it won't help
-much. Even in that case, printing the bridge state (bridge->current_state) in
-pci_check_pme_status() would help us to isolate the issue to Endpoint or
-something else.
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
+Thanks,
+Priyank
