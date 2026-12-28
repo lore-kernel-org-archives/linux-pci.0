@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491309;
-	b=l3XmgUG5PwGin7MXqM+C1WYN8OQ+ff4KJ4y2RIU/FYJk+QwhnyKsfQngvFE6/YzTtWbX
-	 ykn01TbDBaHpKtYipiWSzVf136NhduUYiK1niwmCYZl7orZ8FPThq/IBAXpkJSmIFvvsl
-	 zPdUxaeZDVsVhe0VAp2ua6REnD/sfcZPKGk0I/+UvkJnCd0m2z2BzlhgwVoo5ktqa4S99
-	 9gcTByZo9907QyO2bRfHo/ZbKMAFn82O+64d19eyvCU/sg+7buANGWl7iJgsyLnFukQpq
-	 a9ChrbKAj3Ef5Zs7cxZVBJwGGRN1DnVbpUCoNqOERQdsiJOXQksyqJU4BhcQFUejv+A==
+	t=1798491470;
+	b=AhtjqFU75KRSpJPJ4iHYj3ImM9y3y+XQYv+MTqfS7ngK6/rZl14GrfaHGbjAj3jhcf0P
+	 PZiKUhvnNUDih8wfEQWR5p5Mv6AyMKXUPm3ymreZPuMtdEBVuTydmOIRvzfRtjkmtth3S
+	 3wE62ob5ehEpLrpUsqGtyVycRkgIQx/v8bza05/0PHz2Bbtgs14AP9KrNpthxb+jlYSl3
+	 s9xVMSxqtd8PlETpkSOWaFSbR60jwF4y899R2o6WluAACZRv5/fEepjqqea22KQJVQmxd
+	 78ltjfDIwnujNBrVkfshkI6sDH99nArmfR+wYb2QfGlR1LUHOK8DvVJKwu30HFzazUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491309;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CYzt+R/azn2ou4hHVjmSVZotUBXXqcCy6c8oiZCrqpo=;
-	b=Fh44sXULD0oq4xx1T7aZOQiSlTgNb2x7YNtDcbp69YVRZxQcpO5Lhl/T1rjthvHoIzLo
-	 +Biv7JYR8Uy0Giq14OdgtBp6d072RxB+pTiVUQQ/hHgpX/dCpMKiCD/qaHBN519iHzrKR
-	 LFbcIWEQQIxPJD6uQjXUTqLvMMnwUmoRkgiHDU4K+mqN3aAoDnQ1Dh9dwmt96ucv3Fop3
-	 qiEJwZexMpaM3q8HvR1gYrWQexI5bEk2TQYQiWaRFdABLdNt0z5u4DbX3P6Z26XzEj2ZB
-	 JTfzhaAph7T7/QKM3z2pf0PFTQLdFHlDBGHantLd2GS4wkrsXFFC6VRtXWRqmU5WGBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491470;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cZBwkrLoJmskII2PFuQTPXXE2aDzaNcnW8ytx7/fs1c=;
+	b=EqylO7P9lqLaYu+cBfQZQAvF/nWfRru4/EarwJ/YoeAJ7/uuwpVp/5+RzHSGo/UJ1MCG
+	 v44X1uNRA6JZeWUqkPczqCTcAS9Jbjht7nnaajVW2ZSrImV4AWXIINhblTojOC3BkGaYG
+	 S2CPyQncwQ6hMuY6DL4/dY4vj5q6oWsbTGSP+XqeCTxSVIoLRtiu6DZ8/0WNr6qpQ7WEm
+	 T+4NICx+yDpy/ugBRvXmr3+DRl+iaKOv1+XtSED5B7AkYBc54+MtKbBm7RKFXG5+MVzU/
+	 NHkKvOr47IDBUDEdjva5OZX5/JmEFVZw0X7EWEYC4tBuDStoyRClc4+wGhWgbQ9oabQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grtbWCG1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7A4606A683
-	for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 20:55:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grtbWCG1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 871701F000DA;
-	Mon, 28 Dec 2026 20:55:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798491309;
-	bh=CYzt+R/azn2ou4hHVjmSVZotUBXXqcCy6c8oiZCrqpo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=grtbWCG1s9S2Dkk4eeqgWA0FtBbznk0HECQNl/2Nb2RBeZnwVlnJ+fqX4Xncw2t8l
-	 OujYSfnXan0qVvbm00WW5B5HYeB2qbaQ4BQMiL6O6ee8GmtIPZ3R3yD00/0spNs1XR
-	 Z2Oa4QRnI4Az56IUg+DnlytE6mRdvnUd/95P8OZB7QEHta5dF868G2BBotk4++dNUX
-	 Exhjv+NtXZFTG1wN7FhIWSwcCrN1saPeMAGr4ogrRkApqhZRwna3RD2oPYIiK4v8Wi
-	 ehKY+CR0xYQTHW4ftv36DbLDyzXw10QjNUt9eMQq9AkxEReUxm5VD4pL1DFtXfI9Ua
-	 d+FWB8aWPG1+Q==
-Message-ID: <sashiko-outbox-290861@kernel.org>
-From: sashiko-bot@kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFCF606A31F;
+	Mon, 28 Dec 2026 20:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AFCF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 349BB133;
+	Mon, 28 Dec 2026 21:57:46 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 1B33A6000334; Mon, 28 Dec 2026 21:57:46 +0100 (CET)
+Date: Mon, 28 Dec 2026 21:57:46 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Szymon Durawa <szymon.durawa@linux.intel.com>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Len Brown <lenb@kernel.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	linux-acpi@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH 0/2] ACPI: PM: Honour StorageD3Enable for devices below
  VMD
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Szymon Durawa" <szymon.durawa@linux.intel.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
+Message-ID: <azLNSteL5rkusuI1@wunner.de>
 References: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,16 +60,23 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 20:55:09 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
 
-Sashiko has finished reviewing this 2-patch series:
+On Mon, Dec 28, 2026 at 11:11:31PM +0000, Szymon Durawa wrote:
+> Storage devices below Intel VMD have no ACPI companion of their own, so
+> acpi_storage_d3() ignores the StorageD3Enable property that firmware
+> puts on the VMD controller, and the drives stay in D0 in s2idle.
+> 
+> Patch 2 reads the property from the companion of pci_real_dma_dev().
+> Patch 1 adds a !CONFIG_PCI stub for it, so patch 2 needs no #ifdef.
+> Patch 2 depends on patch 1, so it would be easiest to take both through
+> the ACPI tree.
+> 
+> Szymon Durawa (2):
+>   PCI: Add pci_real_dma_dev() stub for CONFIG_PCI=n
+>   ACPI: PM: Honour StorageD3Enable of the DMA device for devices below
+>     VMD
 
-- Patch 1: no issues found.
-- Patch 2 ("ACPI: PM: Honour StorageD3Enable of the DMA device f..."): 1
-  potential issue (1 Medium)
-
-A detailed review has been sent as a separate reply to patch 2.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228231133.3379=
-33-1-szymon.durawa@linux.intel.com
+Reviewed-by: Lukas Wunner <lukas@wunner.de>
