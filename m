@@ -1,66 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422849;
-	b=eIxg/2YpI5ALZ2+Csg6vlebEuuzWE5LfIW/7KXcZg3G0KA7leOpKIUk229PuebkE6mEr
-	 78XVI/I6GU1pMiqSbwWFUYMmYOhVhmkkHjG2l0AdZQQAo+X67/aWCk1/8/A78CNO8a1N1
-	 NCYDnnOMRjjC0tYl5z8rp5jilbCytRMRYqUS/dr4ZIwLcTsMQrMvukhDZq5BBa/Z6kic4
-	 iEcks+QbYwP2gPyODfhGtVMHMsO6va1zlbAg60HY41uWKZzTCg2VHUvShuXQL8ZeJ9voS
-	 3pZUv3OTfE2J4+/OQAk5MS0VvfU9R1YbtqXQVWvSLT+MlVIS/AVq7XgS+vam1w4MUcA==
+	t=1798425897;
+	b=2Fm/wi7j8+JZ+xdKBfXXGatbyQ4ffJVJ+cASX1etjtmLLIE7YuucNq9gt1deGw2NxQoE
+	 8Mg7P12+ZdQMvtAGQT4xgrm2xsfP7IzlJJXqDf5eJBFlZVVKsYf5E6FuenCG5uBk59eVI
+	 klWZX6MgA12bICP1QjHMrWfuZY9YFTPw5pwfVxdcMzYg2cXSsj/HMBm9T8YymGxs2+DfV
+	 VmYF5hHJrXRkSu+a6E95n8xpCNa62HhmffmPoWeRQ2pZ12P0vJf4TlqNDPtSFR5OItwUE
+	 UpquqXg1xNJtxGF8TcdFixp5iPogFU9/T6I+HTisNCGJzwi84F4oo013gAxCajH291A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422849;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
-	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
-	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=/HfMZ+YJ+GyAZtu54sYi0DezsCtlwlDCX2wy2h9p0tQ=;
-	b=A1KMKwcOJF5WjbhZDrIgNfBSUrR/1Dy8PXp+zgih+bCBpiP8fzCtqGc7Lfwtrbf1ZTDd
-	 ofRgk6yMQDXYgAWk+nT45rqx4XTMDUws5n6t+B6B16m62fYNku7SPR8vPOqk6+5pUtsVZ
-	 r8rORvTAoB9+RL3hERPBZrhEqgmoWkRKRP7vEOln/MRptI14JPIuaYaPk4ZkVLkTUJB2a
-	 N5M7i28Sd1rME+IXKMOqHw7vCBSP5XMMCICFy3K+o8rZuRRK9Lx5CIB7GI4Q3fJRwTYnN
-	 V2oi+qOTLaXhYN+eApc4NsPHjLt4XqPINnUPWeC1hOun/El93kuMxBlhKO8oa4zKnGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425897;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fsEA3TSGha+/XIfpwBdyTO4WyX0FANTI/OTXvD3YwmE=;
+	b=EVs67rFTtiBLjYdhEQjEJ06CdCZrdriwLgZvgiB6GxFs43FiWzcCpdnP5rYfT5fTIhBv
+	 SMuJG4NQOLuWgnyvT0W0lK1j94CJy1nhnYLqECrf0gTlkrWVcQQCZddu3cSn6bp2Olmfz
+	 jIYiLklJM/3f7hjmSnI4ArRQfu4RDMIqflDAwkUS8r58LAc7vSzV00yT1Jh9K6ajrF5gq
+	 eJQwa91iN2hTTrF+QgOrwEjVJ8N9WQ9fxOPRDOYmupuPM10cttKZZzErOsneuA7zKT1b/
+	 +ji0h+hCcYDhC7TG74FQbAccmhmoSL0irFflPLvAFFVVImavUhLGJsCVeN16M+/AdIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnCUXZLe;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnxnjVHr;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E7B606A31F;
-	Mon, 28 Dec 2026 01:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E7B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074E8606A682
+	for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 02:44:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 074E8606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnCUXZLe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=/HfMZ+YJ+GyAZtu54sYi0DezsCtlwlDCX2wy2h9p0tQ=; b=f
-	nCUXZLem43ddY6qP4whVB2ulGuYSv61IXJ3kRPUOIjv+yiU0wXPGoi79jmhSeypw
-	KkO45FreAugerQ8OJyzmg5sr62iqxLM+tPAw06NLYMTEsftUALso5QwZDx2Pg8qn
-	O9zn/OqdSD8wRKXH65+EkL40hzaROQAa3fzdi3dNsE=
-Received: from slark_xiao$163.com (
- [2408:8459:3830:d47d:41cc:7e2f:ab38:9a1d] ) by ajax-webmail-wmsvr-40-120
- (Coremail) ; Mon, 28 Dec 2026 09:53:40 +0800 (CST)
-Date: Mon, 28 Dec 2026 09:53:40 +0800 (CST)
-From: "Slark Xiao" <slark_xiao@163.com>
-To: "Manivannan Sadhasivam" <mani@kernel.org>
-Cc: "HyeongJun An" <sammiee5311@gmail.com>, jeff.hugo@oss.qualcomm.com,
-	mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-pci@vger.kernel.org
-Subject: Re:Re: bus: mhi: host: pci_generic: DW5930e does not come back from
- D3cold on a Latitude 9420
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <aywAGJrkVI_vtGcq@debian>
-References: <20261106141605.2918662-1-sammiee5311@gmail.com>
- <axafv71RtE4Yt4Aq@debian> <20261213024124.3949740-1-sammiee5311@gmail.com>
- <aywAGJrkVI_vtGcq@debian>
-X-NTES-SC: AL_Qu2SCviZvUAp5iaeYukckk4WhuY7WcOyuPkg2YZSc/MEpybhxw0GZnh4En3k8fK0LDqKjz6PThZI8s1jRoN/l5o3XClWzPs56BaaSlTjNA==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnxnjVHr
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc751eddf25so3469021a12.3
+        for <linux-pci@vger.kernel.org>; Sun, 27 Dec 2026 18:44:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798425896; x=1799030696; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fsEA3TSGha+/XIfpwBdyTO4WyX0FANTI/OTXvD3YwmE=;
+        b=ZnxnjVHr53XzYwqafvD3duRqauCgs3NCchXMRkUO4dEAagnf4Kk0U5Jvw+8Bfpymzz
+         jlifIQYelzVDTtwmPiaHVSr2T74+k6yNZJGFSURklPe0duQzkYQhbPsoAGMXmPUCt1T4
+         mXulNhD9PRYHZN68piHkNuhugTKXlN/lMmkE5yL2BO0fREv8mtznO4/w0Shaqe4YJvii
+         cSNu0zJmNV9VNA9negaobmw7xJvPfyj3VOCVcJUXKmFeliBsX3SRnwKcEywTX3aKrFV9
+         KOmKg66RpdTVCenf2yTGddrk0o75Vz2UXkPp12qo+JsSIsWIMLucrETUNq1gLybybZ3k
+         MZmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798425896; x=1799030696;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fsEA3TSGha+/XIfpwBdyTO4WyX0FANTI/OTXvD3YwmE=;
+        b=xPD4vFntbhBsiajwj73VF/R+BEniwJeQYBRunyt/qDKawDv2IYtbt+mOGovzgqoMxs
+         qAe0EFFLJyHvIfJ14sPxVnD7nUxiZeJ4E60io8qKrQOEbTOZr+tptEKE5o5Om+zIWBhb
+         Khd+INs4Wqm/l85q+HNGNrW9ct2ycGqhtClyC05KkQdMGOJBz3FrbpaSuVaye3wwlkLB
+         PdbVimygojZnbqvR/juSqlb69Q+5vWQbSfMzIjWqPkiomOSmN4+y1VjNhS9DfoJNtYiH
+         76WWrjvcZ3z/BWihXgNSG3IuJjojdx9yvo52nMUensY7Q89L1N0BN4sDe3yvr6Ge5BGR
+         KSRA==
+X-Gm-Message-State: AB4q+uEvM1gsWBjP2q803v+MDz/gDoVS2tirryNlMkzAqW2QIX+V9ne+
+	lRIZKDoNAZe+Vkt1I8H4JdqolPRolgQv8kPrVGZkms8o8sWoERIP2v3d
+X-Gm-Gg: AZFdTZeiOFfBEI4y5lkdSZerMxWK9hEAZ2eh1K8yi60skn3+7pY/AOeOcTYfOiAEzIy
+	gtM3CBhWtIDDc6/33u676dzcJJf8vLrEDdQceBbsn/48T51T8T+5MH/NhLAADLzWMzqFxo8K6MR
+	M44l339uUo/HdeDnbdJKU+DnUoFqns/DzjYbq5o+xYcbmmPAF0XUPf9ODFTs8ijkhpd3Ngceg2C
+	JB6ZQSNJ+ryAkc2XDrhMugpNmK9OhljiS6Mm0O0bQfFLViUXLdW4plzbSiZMsond4cFCorOPZnt
+	UFzd4V4CoKSPteZ4J5Iza0Q0loI8mUaOpUM0rX86JP1haqpJe1B3JM3TtcdNxzb+pyEP5kuot80
+	5ugFmAkWiESuDomCD7Q5bxpxkH+CU63bqeU/9g3o6T6aPF3d69rly6red2vCxUgPTgIyASxgA5M
+	4PvV1g76wzc2U0dP3o8jdFeMvBtOOuwvWe4FfyKu7aLpA7dr7FLtgkb6ASk7EH3DDhV5SHZ98ND
+	Y2IpRHHvkNeeIdmN0Ocu6chWQKriXgDI1YVeRbFuIdf1DxYE+lp2JcXddFe0Uk1pEriUmUTdR0a
+	1dA0k9r6DPwzOmfwKVnwMryqEQfpXth+1aiyAOUF2oJJOeZjQ1ydRShOMC9O7z9iF34dEZF+pAe
+	r+pzYZjb1SabSFg8kSPN7Hc+iXoiQyGpAteMAxIkTDPDB/x8gkfRAm3L2fg==
+X-Received: by 2002:a17:90b:3c08:b0:3bb:c133:3f48 with SMTP id 98e67ed59e1d1-3bbc1333ff9mr15857045a91.50.1798425896184;
+        Sun, 27 Dec 2026 18:44:56 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm18915732b3a.12.2026.12.27.18.44.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 18:44:55 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-pci@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	amd-gfx@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	Anthony Pighin <anthony.pighin@nokia.com>,
+	Jesse Barnes <jbarnes@virtuousgeek.org>,
+	Yinghai Lu <yinghai@kernel.org>,
+	Alex Chiang <achiang@hp.com>,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>
+Subject: Re: [PATCH v3 16/16] PCI: Release only PCI resources when releasing a resource tree
+Date: Sun, 27 Dec 2026 18:44:53 -0800
+Message-Id: <20261228024453.89861-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com> <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -70,52 +123,79 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <4335362c.1572.1a2ba5a7744.Coremail.slark_xiao@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:eCgvCgDnj+EkwTFrWZqLAA--.23390W
-X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC6ASgBWsxwSR6dwAA37
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-CgpBdCAyMDI2LTEyLTI0IDAxOjA5OjA2LCAiTWFuaXZhbm5hbiBTYWRoYXNpdmFtIiA8bWFuaUBr
-ZXJuZWwub3JnPiB3cm90ZToKPk9uIFN1biwgRGVjIDEzLCAyMDI2IGF0IDExOjQxOjI0QU0gKzA5
-MDAsIEh5ZW9uZ0p1biBBbiB3cm90ZToKPj4gSGkgTWFuaSwKPj4gCj4+IE9uIE1vbiwgRGVjIDA3
-LCAyMDI2IGF0IDEyOjA3OjI3UE0gKzAwMDAsIE1hbml2YW5uYW4gU2FkaGFzaXZhbSB3cm90ZToK
-Pj4gPiAyZjRkZGYyYmQxYmEgQUNQSTogc2NhbjogU3RvcCBjYWxsaW5nIGFjcGlfYnVzX2luaXRf
-cG93ZXIoKSBlYXJseQo+PiA+IDU2MzZlZWJiN2JiMSBBQ1BJOiBQTTogRHJvcCBwYXJlbnQgc3Rh
-dGUgdXBkYXRlIGZyb20gYWNwaV9kZXZpY2VfZ2V0X3Bvd2VyKCkKPj4gPgo+PiA+IFRyeSByZXZl
-cnRpbmcgdGhlbSBzZXBhcmF0ZWx5IGFuZCBzZWUgaWYgaXQgaGVscHMuIElmIG5vdCwgdGhlbiBJ
-J2Qgc3VnZ2VzdAo+PiA+IHJ1bm5pbmcgZ2l0IGJpc2VjdCB0byBmaW5kIHRoZSByZWFsIGN1bHBy
-aXQuCj4+IAo+PiBUaGFua3MgZm9yIHRoZSBwb2ludGVycy4gSSB0cmllZCBib3RoIG9uIHY3LjQt
-cmM2LiBSZXZlcnRpbmcKPj4gMmY0ZGRmMmJkMWJhICh0b2dldGhlciB3aXRoIGl0cyBmaXggYjkx
-YWQzOWYyOWNlLCB3aGljaCBjb25mbGljdHMKPj4gb3RoZXJ3aXNlKSBvciA1NjM2ZWViYjdiYjEg
-ZG9lcyBub3QgY2hhbmdlIGFueXRoaW5nLiBUaGUgZmlyc3QgcmVzdW1lCj4+IHN0aWxsIGZhaWxz
-IHdpdGggLTIyLCBhbmQgdGhlIGxvb3AgcmVwZWF0cyBhYm91dCBldmVyeSA1OCBzZWNvbmRzLgo+
-PiAKPj4gSSB0aGVuIGxvb2tlZCBmb3IgYSBnb29kIGtlcm5lbCB0byBzdGFydCBhIGJpc2VjdCBm
-cm9tLCBhbmQgZm91bmQgbm9uZS4KPj4gTWFpbmxpbmUgNi4xLjE5MywgNi42LjE2NCBhbmQgNi4x
-Mi4xMjEgZmFpbCB0b28uIE9uIHRoZXNlIGtlcm5lbHMgdGhlCj4+IGZpcnN0IHJlc3VtZSBmcm9t
-IEQzY29sZCBhZnRlciBib290IHdvcmtzLCBhbmQgdGhlIHNlY29uZCBvbmUgZmFpbHMuCj4+IEl0
-IHN0YXJ0cyB3aXRoIHRoZSBzYW1lICJVbmFibGUgdG8gY2hhbmdlIHBvd2VyIHN0YXRlIGZyb20g
-RDNjb2xkIHRvCj4+IEQwLCBkZXZpY2UgaW5hY2Nlc3NpYmxlIiwgYW5kIGFib3V0IDIwIHNlY29u
-ZHMgbGF0ZXI6Cj4+IApIaSwKSSBoYXZlIHRvIGNvbW1lbnQgaGVyZTogdGhpcyBpc3N1ZSBjb21l
-cyBmcm9tIHRoZSBCSU9TIHNldHRpbmdzLgpXZSBnb3Qgc2FtZSBpc3N1ZSBvbiBEVzU5MzJlIGFu
-ZCBEVzU5MzRlLgpUaGUgcm9vdCBjYXVzZSBpcyB0aGUgQklPUyBkaWRuJ3QgY29ycmVjdGx5IGhh
-bmRsZSB0aGUgUEVXQUtFIHNpZ25hbApkdXJpbmcgdGhlIHdha2UgdXAuCgpDYW4gSSBmaW5kIG91
-dCBpZiB0aGlzIG1vZGVsKExhdGl0dWRlIDk0MjApIGhhcyBvZmZpY2lhbGx5IHN0YXRlZCBzdXBw
-b3J0CmZvciBMaW51eD8gQWxzbywgaXMgdGhpcyBwbGF0Zm9ybSBjdXJyZW50bHkgYXQgdGhlIGVu
-ZCBvZiBpdHMgbGlmZSAoRU9MKT8KCklmIHllcywgeW91IGNhbiByZXF1ZXN0IERFTEwgdG8gZG8g
-YSBCSU9TIHVwZGF0ZS4gT3IgeW91IGNhbiB0cnkgdG8gZGlzYWJsZQptMyBieSBhZGRpbmcgbm9f
-bTMuCgpUaGFua3MKCj4+ICAgbWhpIG1oaTA6IERpZCBub3QgZW50ZXIgTTAgc3RhdGUsIE1ISSBz
-dGF0ZTogTTMsIFBNIHN0YXRlOiBNMy0+TTAKPj4gICBtaGktcGNpLWdlbmVyaWMgMDAwMDphNTow
-MC4wOiBmYWlsZWQgdG8gcmVzdW1lIGRldmljZTogLTUKPj4gCj4+IFRoZSByZWNvdmVyeSB0aGVu
-IGJyaW5ncyB0aGUgbW9kZW0gYmFjaywgaXQgcnVudGltZSBzdXNwZW5kcyBhZ2FpbiwKPj4gYW5k
-IHRoZSBmYWlsdXJlIHJlcGVhdHMgYWJvdXQgZXZlcnkgODAgc2Vjb25kcy4KPj4gCj4+IFRoZSA2
-LjEga2VybmVsIHJ1bnMgd2l0aG91dCBETUEgcmVtYXBwaW5nIGFuZCBsb2dzIG5vIERNQVIgZmF1
-bHRzLCBidXQKPj4gaXQgZmFpbHMgdGhlIHNhbWUgd2F5LiBTbyB0aGUgRE1BUiBmYXVsdHMgbG9v
-ayBsaWtlIGEgcmVzdWx0IG9mIHRoZQo+PiBmYWlsdXJlLCBub3QgaXRzIGNhdXNlLgo+PiAKPj4g
-U28gdGhpcyBkb2VzIG5vdCBsb29rIGxpa2UgYSByZWdyZXNzaW9uLiBJdCBsb29rcyBsaWtlIHRo
-ZSBtb2RlbSBkb2VzCj4+IG5vdCBmdWxseSBjb21lIGJhY2sgZnJvbSBEM2NvbGQgb24gdGhpcyBt
-YWNoaW5lLCBhcyB5b3Ugc2FpZC4gSSB3aWxsCj4+IHRha2UgaXQgdG8gdGhlIFBDSSBhbmQgQUNQ
-SSBzaWRlIG5leHQsIHVubGVzcyB5b3Ugd291bGQgbGlrZSBtZSB0byB0cnkKPj4gc29tZXRoaW5n
-IG9uIHRoZSBNSEkgc2lkZSBmaXJzdC4KPj4gCj4KPlNvcnJ5LCBNSEkgaXMgaG9wZWxlc3MgaGVy
-ZS4KPgo+LSBNYW5pCj4KPi0tIAo+4K6u4K6j4K6/4K614K6j4K+N4K6j4K6p4K+NIOCumuCupOCu
-vuCumuCuv+CuteCuruCvjQo=
+On Mon, 14 Dec 2026, Ilpo Järvinen wrote:
+
+> pci_bridge_release_resources() and the BAR resize rollback release
+> everything underneath a bridge window using release_child_resources().
+> Releasing children does not differentiate between PCI resources and
+> other resources, such as regions requested by a driver, so resources
+> that are in use can be ripped out.
+
+I ran into this with a failed SHPC hot-add in QEMU and tested the
+series on that case.
+
+Setup: QEMU 7.2, q35, x86-64 with KVM. pcie-root-port ->
+pcie-pci-bridge -> pci-bridge with shpc=on (02:01.0) -> bus 03 with one
+edu device at boot (BAR 0 is 1 MiB, no driver). The memory window of
+02:01.0 is [mem 0xfe200000-0xfe3fffff] and has no room to grow, because
+BAR 0 of 02:01.0 itself is at 0xfe400000. Then two hot-adds on bus 03:
+an e1000e (fits, the driver binds, link up) and a second edu device
+(does not fit).
+
+On pci/next (82b2a2eebcde) the second hot-add gives:
+
+  release child resource [mem 0xfe200000-0xfe2fffff]
+  release child resource [mem 0xfe300000-0xfe31ffff]
+  release child resource [mem 0xfe300000-0xfe31ffff]
+  release child resource [mem 0xfe320000-0xfe33ffff]
+  release child resource [mem 0xfe320000-0xfe33ffff]
+  release child resource [mem 0xfe340000-0xfe343fff]
+  release child resource [mem 0xfe340000-0xfe343fff]
+  shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: releasing
+  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign; no space
+  e1000e 0000:03:02.0: BAR 0 [mem size 0x00020000]: can't assign; no space
+
+The BARs of the e1000e and the regions of its driver are gone from
+/proc/iomem and 02:01.0 is left without a memory window. Setting eth0
+down and up after that gives "eth0: Hardware Error" and no carrier.
+
+With v3 of this series (applied on ad6a20c6f7bd and merged into the
+same pci/next, with one conflict in the #include lines of
+drivers/pci/pci.h):
+
+  e1000e 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe31ffff]: can't release; contains resources in use
+
+The window and the BARs under it stay as they were, and eth0 still
+comes up with carrier. Only the new edu device is left without BAR 0.
+
+A second topology where the window can grow (one more pci-bridge with
+mem-reserve=8M above the SHPC bridge, three edu devices) behaves as
+before: the window grows from 2 to 3 MiB and all three BARs are
+assigned.
+
+Each case ran twice with the same result. A build of the series with
+KASAN and lockdep reported nothing in these cases. The BAR resize
+paths were not tested.
+
+Tested-by: Yifan Feng <yifan.feng@bytedance.com>
+
+One case is the same with and without the series, in case it is of
+interest. With a second edu device in place of the e1000e, so that no
+driver is bound on bus 03, the hot-add that does not fit still releases
+the window and both assigned BARs, and nothing is assigned afterwards:
+
+  pci 0000:03:01.0: BAR 0 [mem 0xfe200000-0xfe2fffff]: released
+  pci 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe3fffff]: released
+  shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: released
+  shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign; no space
+
+Is that covered by your pending changes? I can test them with this
+setup too.
+
+The test scripts were written with the help of an AI coding assistant.
+
+Thanks,
+Yifan
