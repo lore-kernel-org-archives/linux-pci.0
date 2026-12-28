@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798494282;
-	b=hPyfpY9NB3rGio87Fel8MdWjQ2znsB2ddfo/H4kWYWf9UxaBjmzSb71MIF1QU/VN7OAQ
-	 fK5WD9NpwU/JAtveXTdrYeOSGNcVg4Ms1d6fArK9Iqr2+xEveMoNlIw8nP88rHc9h9fPv
-	 Z2bxnRoOv5SYVF361yTzlKKnEX/navB9Som+FHH9GNmDnW/8YPn6gjG9NkjreXKysRXPz
-	 3t99M/BG3oVyYN9yn2/nttVzq7s8reRKUSNyDtW/1j/rKEkCw8yGxQb9Ou8VBqRN0poX9
-	 vKJFq10a84HXYF8mNLDh0r/z7DKLFbXy3DFdfjGdkD18UN+rzhIJfqZPkoMbL7Xp2RA==
+	t=1798495145;
+	b=ydaYWE60Ieznj91QidokNC5E8+F+Wn/AX+Oo/HtK2ERJps8xc/3kZ4/bj8qWc2rLqo/r
+	 2+yAAWVhyRGcvXBiUb33gIq+eARv9qyiUwtRazg9wyPni2/h8FwCJL3x7mt6HL8+Z0Eks
+	 N2IO/QAqCC3fqm84jA7LVWyXJRKA1uDEpB7ZXJzJkW9Ie5cWIDU0T9m4/8c8TLA4JmrdK
+	 552GDfDdLBrR7GRvF2n/PhEc7U8EtZK/6WvPNOU6zYol2Z7JvZ3Y8GFs112hPX/A/YTjz
+	 62fO8DEv02We/ZnR4Fi5qxPQGvkIB1BExMHLNs2uNubWqrxmcGUhGRPNFpPMUzbd1bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798494282;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=X5Ulexo+QpMcPPcYlytDQ1C4SoVZ3/cUhyDFixVE6mg=;
-	b=Al4+sHvhmREQOHH/cmmwtLNPbT/NjnlZRvT7yem//Pc4LLzh0xinMXGBpMvN97ozG5Ur
-	 h7Ne/b7dDvaxGZPoOIYJcJc32DdHnkZ45j0Y6kuITcM0icG5iEz9Cf95a0jA2ZpexKQ3i
-	 0Gek5Q3LmsfVJxZeIOmqoTklasvXRWoiqBYv4u3Xy5O7TW5jo1dwPpAqmFBZWGyB8E83h
-	 L9xB8MyzNpOTrKIz+CfItVrEUGcT1T2GmVWYrvjYTkS7CFyhxeoTYO54nDs8YctT+FQ2e
-	 LhK7KAz8gZwOYXQo9iMwMvENqHLxKAQk7AFd6VphKYru2R7YzRg8pOYR+liy9A0Q75g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495145;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fScviBaseAXSkGdK4c3oEaTx/42Rd8ExYaO0oCBhAZI=;
+	b=4xgHgLbIo8TKf4VMUjEmLHLqbU+ueVjPEH157UwfPLtnX0HjNWMhbZOIYfqQ+7S9gzNO
+	 UswWvdXTheQn2CLpbiMWctWjZ64WNeFqfTPsfEbWY5FB77bAToDmJnqQKZ++oF8LnNeSL
+	 yFXMziba7iYYR+NX3zUxyI1Xxy7MAzzlZV5T/IOB/uXpD6Qd/QnLFcREtgYV14pI2ixeC
+	 PkamOexFwiIGtH18MjXNwqbMBOpzBI8VcKECunWbkIrD3FHdMGMii3uLB0BF5ctRKiI8v
+	 Nd0COkW2SImeRdnZXKX+SAWvlqj8rI68per8sQC8O22OAvDCxhGfCDoWJkVh3edpuiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVbwliEV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEUhEkar;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D44606A68A;
-	Mon, 28 Dec 2026 21:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8175606A335;
+	Mon, 28 Dec 2026 21:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVbwliEV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047DD1F000DC;
-	Mon, 28 Dec 2026 21:44:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEUhEkar
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B631F008B3;
+	Mon, 28 Dec 2026 21:59:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798494282;
-	bh=X5Ulexo+QpMcPPcYlytDQ1C4SoVZ3/cUhyDFixVE6mg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=iVbwliEVTYiXQBIC7ECRJr8svWHbNuJ2ZBZLxHB/eMpj+ZMDLG+swau0mN50SMHed
-	 vecb4Sr1XJLET91WROrJjwkawOYi/1x39tg7iXRNpgXOKcYCLsquTJx/AuZvrAQX/Y
-	 +3TUYq53P8Nzft8ya6lTXAOwuU62cbSpCglTAZu1wbRzxXGE3OskHY5h5NfbFRhYQQ
-	 GV4dZnpKfc0PmPcVEhMendnKe3DScD03nG9qnwmlTFE+AfIRARl/TK8POrSQXzBOTO
-	 EPL8uI7KREPDQ0YHHaQwVBGn4K6PtuLR1EdP9+zHZiyBamaSdzGI7cji62ZAfITD2j
-	 lg5XyfIHzuMgQ==
-From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 15:44:35 -0600
-Subject: [PATCH v3 3/3] x86/PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
- Root Ports
+	s=k20260515; t=1798495145;
+	bh=fScviBaseAXSkGdK4c3oEaTx/42Rd8ExYaO0oCBhAZI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JEUhEkarliAcwJ1+1UjF0cMU61WAExkRHhZ6Vd0Mf4Rm5mLtGm4HzoEAX9kSl9NJG
+	 0TKvwi9BBjMSlnotl4NWM7ad6lb96TTQ+RUkGEHPQru7V9IqPvi4pi9Klrviy6+Lz2
+	 70h6Kew0AuJAm1jEIsWnIH+fOzrSsYkgHcMcr4uyI4Ccau+cnchdMiQefn3rU/KSOg
+	 SqXflVCXJXsYwWupDL3LspQ26Tp8K8TOq8Kfygo1OyY3fWvaXw3I6ZGmyf9ft3Qdl5
+	 6BBXb0yHb7penOY18a6ZNhlwN6f/bpABmrVk9XB1Mn1MR9UlMIM7C/qzAAzlt1hEvq
+	 48ryexv8fRFhw==
+Message-ID: <sashiko-outbox-290900@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/3] x86/PCI: Disable PME IRQ in D3 on AMD USB4
+ tunneled Root Ports
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
+Cc: x86@kernel.org, linux-pci@vger.kernel.org, linux-usb@vger.kernel.org
+In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-3-d97ed5239f2a@kernel.org>
+References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+ <20261228-amd-usb4-rp-no-msi-v3-3-d97ed5239f2a@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -53,105 +61,130 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-amd-usb4-rp-no-msi-v3-3-d97ed5239f2a@kernel.org>
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-To: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org, 
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>, 
- Marco Sousa <marcomsousa@gmail.com>, Joe Curzone <jcurzone@gmail.com>, 
- "Mario Limonciello (AMD)" <superm1@kernel.org>
-X-Mailer: b4 0.16.0
+Date: Mon, 28 Dec 2026 21:59:04 +0000
 
-On AMD platforms with integrated USB4 routers, the PME for a tunneled
-PCIe Root Port is internally shadowed while in D3 and generating a PME MSI
-in D3hot returns an Unsupported Request (which can trigger DPC on some
-platforms). These Root Ports have no legacy INTx pin (PCI_INTERRUPT_PIN ==
-0) so MSI must remain enabled for pciehp, and disabling native PCIe PME
-permanently would drop in-band PM_PME from downstream tunneled devices
-while the Root Port is in D0.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] PCI/PME: pcie_pme_handle_request() clears pme_poll despite
+  no_d3_pme_irq
+- [Low] x86/PCI: unsynchronized pci_dev bitfield writes in USB4 PME
+  final quirk
+--
 
-Add a PCI final fixup for AMD PCIe Root Ports that checks for the ACPI
-"usb4-host-interface" property. When present, set no_d3_pme_irq so
-pcie_pme disables PMEIE and clears PCI_EXP_RTSTA_PME while suspended, and
-clear pme_poll when ACPI wakeup is available to avoid 1s polling in D3hot
-before the first ACPI wake.
+commit ef4c0d9ca8042347d9d75a7b5598bb9e7185135a
+Author: Mario Limonciello (AMD) <superm1@kernel.org>
 
-Reported-by: Freeman Z <SHD-ISAC@outlook.com>
-Closes: https://lore.kernel.org/linux-usb/TYCPR01MB1092795BE7AB51121BBAB292496862@TYCPR01MB10927.jpnprd01.prod.outlook.com/
-Reported-by: Aico <igotmysoul@gmail.com>
-Closes: https://lore.kernel.org/linux-usb/20261219211716.211218-1-igotmysoul@gmail.com/
-Reported-by: Marco Sousa <marcomsousa@gmail.com>
-Closes: https://lore.kernel.org/linux-usb/CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com/#t
+x86/PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root Ports
+
+This commit adds a PCI final fixup for AMD USB4 tunneled Root Ports that
+sets no_d3_pme_irq to disable native PME interrupts while suspended in D3
+and clears pme_poll when ACPI wakeup is available.
+
 Link: https://github.com/omacom/omarchy-pkgs/pull/5210
-Reported-by: "Joe Curzone" <jcurzone@gmail.com>
-Closes: https://lore.kernel.org/linux-usb/!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAACGgAs7uHMuQoPHVVNZl55KAQAAAAA=@gmail.com/#t
-Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
----
-I've added a number of other bug reports that I think are the same
-manifestation of this.  I could be wrong, if it doesn't fix some of them
-we might drop them.
----
- arch/x86/pci/fixup.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
 
-diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-index eb3703e1cdbea..15f4571e6b8b3 100644
---- a/arch/x86/pci/fixup.c
-+++ b/arch/x86/pci/fixup.c
-@@ -3,10 +3,12 @@
-  * Exceptions for specific devices. Usually work-arounds for fatal design flaws.
-  */
- 
-+#include <linux/acpi.h>
- #include <linux/bitfield.h>
- #include <linux/delay.h>
- #include <linux/dmi.h>
- #include <linux/pci.h>
-+#include <linux/property.h>
- #include <linux/suspend.h>
- #include <linux/vgaarb.h>
- #include <asm/amd/node.h>
-@@ -1226,3 +1228,33 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a48, intel_pcie_pme_unreliable);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a49, intel_pcie_pme_unreliable);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a4a, intel_pcie_pme_unreliable);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a4b, intel_pcie_pme_unreliable);
-+
-+/*
-+ * On AMD platforms with integrated USB4 routers, generating a PME MSI while
-+ * the tunneled PCIe Root Port is in D3hot can trigger UR/DPC errors. Keep
-+ * native PCIe PME enabled while in D0 so in-band PM_PME from downstream
-+ * tunneled devices works, disable the PME interrupt while suspended in D3,
-+ * and clear pme_poll since ACPI handles runtime wakeup from D3hot.
-+ */
-+static void quirk_amd_usb4_rp_no_d3_pme_irq(struct pci_dev *pdev)
-+{
-+	if (!pci_is_pcie(pdev) || pci_pcie_type(pdev) != PCI_EXP_TYPE_ROOT_PORT)
-+		return;
-+
-+	struct fwnode_handle *fwnode __free(fwnode_handle) =
-+		fwnode_find_reference(dev_fwnode(&pdev->dev),
-+				      "usb4-host-interface", 0);
-+	if (IS_ERR(fwnode))
-+		return;
-+
-+	pdev->no_d3_pme_irq = 1;
-+#ifdef CONFIG_ACPI
-+	if (acpi_pm_device_can_wakeup(&pdev->dev) ||
-+	    (pdev->bus->bridge && acpi_pm_device_can_wakeup(pdev->bus->bridge)))
-+		pdev->pme_poll = false;
-+#endif
-+	pci_info(pdev, "Disabling PME IRQ in D3 for USB4 tunneled root port\n");
-+}
-+DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_AMD, PCI_ANY_ID,
-+			      PCI_CLASS_BRIDGE_PCI, 8,
-+			      quirk_amd_usb4_rp_no_d3_pme_irq);
+> diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+> index eb3703e1cdbea..15f4571e6b8b3 100644
+> --- a/arch/x86/pci/fixup.c
+> +++ b/arch/x86/pci/fixup.c
 
--- 
-2.53.0
+[ ... ]
 
+> @@ -1226,3 +1228,33 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a4=
+8, intel_pcie_pme_unreliable);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a49, intel_pcie_pme_unre=
+liable);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a4a, intel_pcie_pme_unre=
+liable);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a4b, intel_pcie_pme_unre=
+liable);
+> +
+> +/*
+> + * On AMD platforms with integrated USB4 routers, generating a PME MSI w=
+hile
+> + * the tunneled PCIe Root Port is in D3hot can trigger UR/DPC errors. Ke=
+ep
+> + * native PCIe PME enabled while in D0 so in-band PM_PME from downstream
+> + * tunneled devices works, disable the PME interrupt while suspended in =
+D3,
+> + * and clear pme_poll since ACPI handles runtime wakeup from D3hot.
+> + */
+> +static void quirk_amd_usb4_rp_no_d3_pme_irq(struct pci_dev *pdev)
+> +{
+> +	if (!pci_is_pcie(pdev) || pci_pcie_type(pdev) !=3D PCI_EXP_TYPE_ROOT_PO=
+RT)
+> +		return;
+> +
+> +	struct fwnode_handle *fwnode __free(fwnode_handle) =3D
+> +		fwnode_find_reference(dev_fwnode(&pdev->dev),
+> +				      "usb4-host-interface", 0);
+> +	if (IS_ERR(fwnode))
+> +		return;
+> +
+> +	pdev->no_d3_pme_irq =3D 1;
+> +#ifdef CONFIG_ACPI
+> +	if (acpi_pm_device_can_wakeup(&pdev->dev) ||
+> +	    (pdev->bus->bridge && acpi_pm_device_can_wakeup(pdev->bus->bridge)))
+> +		pdev->pme_poll =3D false;
+> +#endif
+
+[Severity: Medium]
+Can pcie_pme_handle_request() clear pme_poll here and permanently break
+runtime wakeup from D3hot when ACPI wakeup is unavailable?
+
+When acpi_pm_device_can_wakeup() is false, this quirk relies on pme_poll
+remaining true so pci_pme_list_scan() can poll for wakeup while
+no_d3_pme_irq disables PMEIE in D3hot.  Native PME interrupts stay enabled
+in D0, and if a PME arrives with the Root Port's own Requester ID,
+pcie_pme_handle_request() clears port->pme_poll unconditionally:
+
+drivers/pci/pcie/pme.c:pcie_pme_handle_request() {
+    ...
+	if (port->devfn =3D=3D devfn && port->bus->number =3D=3D busnr) {
+		if (port->pme_poll)
+			port->pme_poll =3D false;
+    ...
+}
+
+After that, later D3hot suspends have neither PMEIE nor pme_poll enabled,
+so runtime wakeup from D3hot is permanently lost.  Guarding that clear on
+!port->no_d3_pme_irq would preserve the polling fallback.
+
+> +	pci_info(pdev, "Disabling PME IRQ in D3 for USB4 tunneled root port\n");
+> +}
+> +DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_AMD, PCI_ANY_ID,
+> +			      PCI_CLASS_BRIDGE_PCI, 8,
+> +			      quirk_amd_usb4_rp_no_d3_pme_irq);
+
+[Severity: Low]
+Can the unlocked writes to no_d3_pme_irq and pme_poll in this final fixup
+race with concurrent updates to the same struct pci_dev bitfield word?
+
+In struct pci_dev, pme_poll, bridge_d3, d3cold_allowed, and no_d3_pme_irq
+share one 32-bit bitfield word, so plain assignments compile to non-atomic
+read-modify-write operations.  Final fixups run after device_add() has
+already registered the ACPI PM notifier and exposed sysfs attributes such
+as d3cold_allowed:
+
+CPU0                                  CPU1 (kacpi_notify_wq)
+pci_device_add()
+  device_add()
+    pci_acpi_setup()
+      pci_acpi_add_pm_notifier()
+pci_bus_add_device()
+  pci_fixup_device(pci_fixup_final)
+    quirk_amd_usb4_rp_no_d3_pme_irq()
+      read bitfield word
+                                      pci_acpi_wake_dev()
+                                        read bitfield word
+      pdev->no_d3_pme_irq =3D 1
+      write bitfield word
+                                        pci_dev->pme_poll =3D false
+                                        write bitfield word  <-- data race
+
+An interleaved read-modify-write can silently clobber no_d3_pme_irq back
+to 0, re-exposing the D3hot UR/DPC error, or drop a concurrent pme_poll or
+d3cold_allowed update.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-amd-usb4-r=
+p-no-msi-v3-0-d97ed5239f2a@kernel.org?part=3D3
