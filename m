@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.13.118.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443239;
-	b=NZcs0hkeEtwwBMa8Sqb4NbWDvzCVqXq9Wt4IhehB7SLEJavyvSBjrISGYLuTyhfOgtHc
-	 46oMmzmS82gYctK1y5OVGG3SSUKb3ZkJnnUCUJZLLMMHJ+63d6RzYtCY9Xlv1FMzTIdAu
-	 o1yvay1rjs0z9uSrxFFdlqphzYQRqZ6/QG8KmooYO9jepiCLSFsnkxuvZtx7MlFtKwIjG
-	 xgtwto3tYWrlL9LYBpHFJYBFczg5FxWuZDOStREmM2r8op7wrfx8kyo8BIdlkuuv++eEK
-	 I788RJ4bD+mwYmm4b0pLRN92mNZOKcXL7PZsbCZ4RzuqmUZ5hRsRqRfWicbznl4syYg==
+	t=1798446177;
+	b=TIgIM/wE8MNRfX4DIZD52ef7JnFF61LH1kWwJHSSzU0RRuMrlh0PoBJVgmdZP8XoJZZL
+	 JyDBr1K0znvcXmqZlqSmHW7b5JJZvlu1Gj27sXt9JQnZ3Iy/SgzdhOvm4+mfuA5xKXsyk
+	 JYc/RvAYbzzG9khoB4MJlS20bRj4V0IyxJSdTWLxN89qmbra3+U+zcpW3Fmzcql3CEm+n
+	 Y3uNlpCJJjXanx7ejSDl+mbH2cFaLwHya01XXCsBjY0e2qm0aD5nbFCEtZLIIRDh9jHZ6
+	 NBX6UJMF0kJpGhHqXxIscVAlFjgAVGhX+f3/fxOpQkZaLEtS89gensZOeHxvUU5SRnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443239;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=CW+abFf3cHKXuhRp/E0Tf9nH33EHXsnnUgp0hjqsmxI=;
-	b=VPIQfWqZ2hpOBmPJMU22/W9TrGa3lnqUbJ4TKcpW4udGqO8VRqwNQbIr9FG5NXrVAzrU
-	 QOlhszQTfuex7yeqaHlhnF9CNqB/KgWJNiR4q7vgS8PKVxXw5lPqzkx/WFsIr2B63sTMS
-	 phMLVwsnjs16fIRKu10CxbYGExZy5+ued/yi23yhX8SRjnvdNMr+bZV8YyDw/VOMDkVx1
-	 1hLfLS8h5HFoJYspoBGBGLSgcAQcRVG+veD5O0UgEKI3fVII47Nkbklp9u4KVl45iWUyL
-	 w07OwmNaqCnFd0Oa2hgx82yRN7KJVfoFYGVrIGjpJVeJvjxkpuUJGfguyag5uiK+8CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446177;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=JAU1gO45R+5yO2dmvk6UCf05T3NDgOcBBvIwJh2jYv4=;
+	b=k3lXZclVh64kCCBiweZYraICoEl7hoO5+A/J0fB+YnOb3dtnDzaAhaeN+9CQ1DD68Dd6
+	 tpXDAYuyMAbdyWB4siv8dPyK834UijCfXMT/xSdLUl4WYBqkgAPwG6LoH3oudVuR75v1g
+	 dlI1r2TDi5m6HyLHM042xnLYHUjsJ0/85GRQUoOZV2xkf3MjNNmkUpNTkkcRaKQlhhBVh
+	 yT8vhApby9rZRQMH/YheQr0Dt3j7ebDmAAL8jG1IHMSxFp+TV+BO8gj2wZFKvjF9Z3bHd
+	 Kax6K3u0LwfWT2NucyMSCapWb++J8hV/FWaER6+9rlY6FuDscOGz+eU634+7oZZ0rvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asrmicro.com;
-	spf=pass smtp.mailfrom=asrmicro.com;
-	arc=none smtp.remote-ip=210.13.118.86
-Received: from spam.asrmicro.com (asrmicro.com [210.13.118.86])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHE2Trfs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4483606A31F
-	for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 07:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4483606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asrmicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asrmicro.com
-Received: from sh-exch01.asrmicro.com (sh-exch01.asrmicro.com [10.1.24.97])
-	by spam.asrmicro.com with ESMTPS id 6BS7Xflp025089
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 28 Dec 2026 15:33:41 +0800 (GMT-8)
-	(envelope-from xianhutan@asrmicro.com)
-Received: from asrmicro.com (10.26.130.183) by sh-exch01.asrmicro.com
- (10.1.24.97) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 28 Dec
- 2026 15:33:44 +0800
-From: Xianhu Tan <xianhutan@asrmicro.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-CC: Linus Torvalds <torvalds@linux-foundation.org>,
-        Bjorn Helgaas
-	<helgaas@kernel.org>, <linux-pci@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, Rob Herring <robh@kernel.org>,
-        Lorenzo
- Pieralisi <lorenzo.pieralisi@arm.com>,
-        <kwilczynski@kernel.org>, Mike
- Rapoport <rppt@kernel.org>,
-        Pasha Tatashin <pasha.tatashin@soleen.com>,
-        David
- Matlack <dmatlack@google.com>, <ilpo.jarvinen@linux.intel.com>,
-        Arnd Bergmann
-	<arnd@arndb.de>, Niklas Cassel <cassel@kernel.org>,
-        Sebastian Reichel
-	<sebastian.reichel@collabora.com>
-Subject: Re: [GIT PULL] PCI changes for v7.5
-Date: Mon, 28 Dec 2026 15:33:42 +0800
-Message-ID: <20261228073342.4137418-1-xianhutan@asrmicro.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ay1laqjLLcimnjYA@debian>
-References: <ay1laqjLLcimnjYA@debian>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC86606A31F
+	for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 08:22:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHE2Trfs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D708C1F000D9;
+	Mon, 28 Dec 2026 08:22:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798446176;
+	bh=JAU1gO45R+5yO2dmvk6UCf05T3NDgOcBBvIwJh2jYv4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eHE2TrfsJIR+VWJCxEq/jISZ9ybgAA1Z5y3NDx6FMJUCTe/KU8qlgZnhqsrqmWGQd
+	 ioYPf+Dv+taQbGLP0XyHBsy/4rkERxpY5IIA4eVZfQ41youRTy2H4wmaujgaS+YOTf
+	 S5lLS29RbzWJ8OvCIDOODBkus2Z/wf9KDT9etovwihOMdjhuV+DRQPOQzrjQAHgPW4
+	 8kFtqoGPCLhP6U8U86L6q9XJmN7GTSzWJJmcTAD5gWyJKydqgpLRwXieznfYUGd09Z
+	 TWw6dr85+Cdxi7YE/itrqf8d87ivpofw8Z1dX4Oi6GPBaRsV/U52RZOe3Xd0Q8AbI3
+	 xu/TOcmx6tKxg==
+Date: Mon, 28 Dec 2026 13:52:48 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Lokanadha M R <lokanadha.r@oss.qualcomm.com>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Brian Norris <briannorris@chromium.org>, 
+	linux-pci@vger.kernel.org, venkata.kakani@oss.qualcomm.com, 
+	ganapatrao.kulkarni@oss.qualcomm.com, trilok.soni@oss.qualcomm.com, jonathan.cameron@oss.qualcomm.com, 
+	ashok.raj@oss.qualcomm.com, rathodpriyank@google.com
+Subject: Re: [PATCH v3] PCI/portdrv: Don't clear bus mastering enabled before
+ probe
+Message-ID: <azIU4ZiO0OGGyJmO@debian>
+References: <20261228-portdrv-keep-bus-master-v3-1-92af953ba2cd@oss.qualcomm.com>
+ <azH_3apYE3UXsaGo@wunner.de>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -71,30 +62,52 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: sh-exch02.asrmicro.com (10.1.24.98) To
- sh-exch01.asrmicro.com (10.1.24.97)
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:spam.asrmicro.com 6BS7Xflp025089
+In-Reply-To: <azH_3apYE3UXsaGo@wunner.de>
 
-Hi Mani,
+On Mon, Dec 28, 2026 at 07:21:17AM +0100, Lukas Wunner wrote:
+> On Mon, Dec 28, 2026 at 10:26:49AM +0530, Lokanadha M R wrote:
+> > +++ b/drivers/pci/pcie/portdrv.c
+> > @@ -364,12 +369,14 @@ static int pcie_port_device_register(struct pci_dev *dev)
+> >  
+> >  out:
+> >  	/*
+> > -	 * With no child services, we shouldn't need bus mastering or any IRQ
+> > -	 * vectors we allocated.
+> > +	 * With no child services, we shouldn't need any IRQ vectors we
+> > +	 * allocated. Clear bus mastering only if it wasn't already enabled
+> > +	 * before probe.
+> >  	 */
+> >  	if (!capabilities) {
+> >  		pci_free_irq_vectors(dev);
+> > -		pci_clear_master(dev);
+> > +		if (!bme_set)
+> > +			pci_clear_master(dev);
+> >  	}
+> 
+> This looks more complicated than necessary.  You want to keep BME set
+> if there are child devices, so just use:
+> 
+> 		if (list_empty(dev->subordinate->devices))
+> 			pci_clear_master(dev);
+> 
+> Then you don't need a register read or the bme_set variable,
+> the intention of the if-condition becomes obvious and
+> the probe order becomes irrelevant.
+> 
 
-Thanks a lot for digging into this and for the quick fix, and sorry for the
-trouble 85658db5ce93 caused.
+This will end up enabling BME on the Root Port/bridge even if the drivers of the
+downstream devices are not yet bound ('dev->subordinate->devices' is populated
+during enumeration before pci_bus_add_devices()). This is a security hole IMO,
+because if a rogue device issues DMA requests, those requests will be forwarded
+by the bridge instead of being terminated with UR when the driver is not bound.
 
-On our ASR platform there is no PCIe Switch in the hierarchy: the endpoint
-sits directly under the Root Port, so there is no intermediate bridge that
-can be runtime-suspended. We can't reproduce the "device behind a suspended
-bridge" case here, so I can't help with the validation either.
+BME for the bridge should be enabled either by the bridge itself when it needs
+MSIs for the services or by the downstream device drivers.
 
-So if you are willing to take over this fix and drive it into a proper patch,
-I would be very grateful. I'm happy to help with review, share the background
-and test results of the original commit, and test follow-up patches for
-regressions on our side.
-
-Thanks again.
+- Mani
 
 -- 
-Xianhu Tan <xianhutan@asrmicro.com>
+மணிவண்ணன் சதாசிவம்
