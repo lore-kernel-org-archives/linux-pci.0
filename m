@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498776;
-	b=u48Z5t0+QkD1o4IWQkH09ubsTM5ktRDav2ZYBs6qbwXxjhzPpm/zuBH3TG/OJ/M0Eg8d
-	 U46ztAILuijEpFsUNR8nABAzR/Hh0mL8r61gx4UlZjT2EyRpgJRZhxqnjfZcrTIBgF7Cw
-	 5pSFTnIe4yForyC6giIM/Bc4jpds3EAxtXU6CBWjzy67La198AHyQ9XSwO1M4rBCCV0be
-	 MrpBD1Ng+IsEqpz/rZOHFJ2A2bvDhxiesnt33aT0Pet5cu5cndSnUn7UfXbdUFzcxLWmc
-	 Fs3fs0tMfTNaoCxjXWDywu//PsxXbHB6F4EVQgWYowUGvGnnmJ7tePmta8ZrcEn4VNg==
+	t=1798498869;
+	b=YH/Rs32mjSQnEhs9kMoSRTdVDf3VZoNVgXRN0pYq9f1I4OD8vR8PRqw6ugG7CeElm+rE
+	 76OwQwg/qARkSxXpNrYbZpjGzmyY31c60xOG6VLs0g0FuSNbkqy4SwoIVLFJIy7Fi/v7B
+	 ENYUC766S2Psijp4kHijyhvlix0AkCgu9Kh3jnqYJYLQaXWr2k1e8qEsN6fB3fM5b2ZKD
+	 EC6Gf9xMa4uQvZe0T74yXwRJUEZg6KWeTGiLh+6R0le9MeWofF7DS2DbAoloN7DPYc8dw
+	 xeWdhNQ4fqm6nsxIPrRIHpdP+9Ki2a0rFly9xiR3WiJ+t5POKL2aOMBvyUgTaBVkWAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498869;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Jwk/2v1Yjnd9rzJyaZrGDwmHzwqwEzzTgGot0NDARCo=;
-	b=aQNUSTMXl6Dn1Xg+FM0x8IxVMTFAZKB5GGTaJGUIDPVHDjt6yZsYyuf2fla7BapsgE05
-	 D0N5lXBKzBPDBxMHdZJZo5FcquaAgDKMW/r3gEdanfW0RAfrJBUtQKD30qu5Zjrxc4bNa
-	 F7wNrDHy2JVxn0bcek6K/S1qioyv7ue+zdERRNs/7IRhnJsUCrq2Ji3IfMyC6BfEkX+Fm
-	 nd8/ymysxzBsB1jbV/4tHbnsDNCNgniJCKHhY+8YFZe4z6GRo/NZ/4fhsHIwQEPMTmxy6
-	 zbPrDDf1jkwVT56CurnU39Rl9OymVatk4cyxFQEPceN3QxdUFiLyJwICG4URHcihnOQ==
+	bh=DV7BMOcG34GyrxJZRSoGBlFcEQskSXwD21ieZJi6PQI=;
+	b=FMaP3BG2UmcVWUf+j5sIJwh+Ndm+f8Dzr+BZfQUmGXrScsj2CxUuZBb8TJ3mZbPqlzYG
+	 iNOZNCJZkQELORASP3Ncj6OoZmgI3bWZCc9ZXVcfFeRNLalDLg/CaiEUKxCcUtGIRQCdT
+	 vTy1pQ1wjY6K2U5eeFRnsaFLAjxuw8ShkiLCzaErCpFAfRbjatBHpdo9ypV228+WGxUzw
+	 sdgK6G9qU0ATdKNitclGEQKwhPFMp6S1c5SEd4i6J53qrjFoinZ6NsThjf7xXA+pzzfrW
+	 LjPfZIXXs1KeGh+o447hjAAXK2opQPM1MPuBWaN28rHihevqQase2RWA53QlQAuOKAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nZr0O/rd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GWp0//Fq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BC8606A31F;
-	Mon, 28 Dec 2026 22:59:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6C6606A31F;
+	Mon, 28 Dec 2026 23:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZr0O/rd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136D11F000D9;
-	Mon, 28 Dec 2026 22:59:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWp0//Fq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F4C1F000D9;
+	Mon, 28 Dec 2026 23:01:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498776;
-	bh=Jwk/2v1Yjnd9rzJyaZrGDwmHzwqwEzzTgGot0NDARCo=;
+	s=k20260515; t=1798498868;
+	bh=DV7BMOcG34GyrxJZRSoGBlFcEQskSXwD21ieZJi6PQI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nZr0O/rdCg03n8hhT9Q+YajWZDxQf79njHqExKwdQd5+4xP2asevU/lbGOsKnpeye
-	 8+kaFaT2+W/l4xvg7JZsND88JblLtpWSmPTOq3D4Anx9aHW96O1BuIffrDKa0zB8p8
-	 +Yn3JO6bWoXw/THhje2mQoEqViDsIwSr2beyjiVqdtu7Tb61OnHuwgyLz8LSleDsqU
-	 iWQzqRY+ByWtNWwciVTGskcZ07ufzR6lnRua6Q9ePkD8Um0eiBZkSMlmogHpcVqV2P
-	 JOCmxSZfhrtX/VpIU2f5ObDVQ86ga7MJfGpdb2B9MOlV8D085BiOPhUm4YRLNYAtxE
-	 yEPbt0gRN4t+A==
-Message-ID: <sashiko-outbox-290972@kernel.org>
+	b=GWp0//FqSpiJx6l/A5OUJhzLvZA/mm978NC19hUB9JRRluJbJEWBYLoBfC9ac3Xdq
+	 AwG69+sHgoNNuWMJzGnrh74gv9SAGnwA/tGmIebmPNPeTJiD89/T8zzvf4ywIQojNa
+	 //Icw7951F1+H4AGB4R5Qv/+u+yz7biNpLCkG5gCOULNpcAxNHc0UTKjvOGBX2S8PL
+	 gz+GQHnPabByDuHiCYq5EE06nVu4aRN3VP7tdg+Ix7ue5qM8CF3pOL/IOj8XbDJSsL
+	 i2ou7j4Ik/KYrmU9fgp467cI+NqO8xmw2pCi+NbPKeyTZS4qPm6oX0CNJ5iq1g+gSE
+	 Q4taX4RK03qkg==
+Message-ID: <sashiko-outbox-290974@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 7/7] samples: rust: add EDU PCI driver sample
+Subject: Re: [PATCH v6 2/7] rust: pci: rework device enabling API
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Maurice Hieronymus" <mhi@mailbox.org>, "Danilo Krummrich" <dakr@kernel.org>, "Bjorn
  Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Miguel
@@ -54,9 +54,9 @@ To: "Maurice Hieronymus" <mhi@mailbox.org>, "Danilo Krummrich" <dakr@kernel.org>
  Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "David
  Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Lyude Paul" <lyude.paul@maintainer.cc>
 Cc: "John Hubbard" <jhubbard@nvidia.com>, "Lucas Costa" <2000.costalucas@gmail.com>, linux-pci@vger.kernel.org, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-7-b865661fb8b2@mailbox.org>
+In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-2-b865661fb8b2@mailbox.org>
 References: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
- <20261228-b4-rust-pci-edu-driver-v6-7-b865661fb8b2@mailbox.org>
+ <20261228-b4-rust-pci-edu-driver-v6-2-b865661fb8b2@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -68,217 +68,166 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 22:59:34 +0000
+Date: Mon, 28 Dec 2026 23:01:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] samples: rust: probe() and IrqHandler::handle() hang
-  test_irq() on rebind
-- [Medium] samples: rust: unbounded wait_for_completion() in test_irq()
-  and test_dma()
-- [Medium] samples: rust: Coherent DMA freed before bus mastering
-  disabled in probe()
-- [Medium] samples: rust: missing DMA start_transfer quiescing in
-  probe() and test_dma()
-- [Low] samples: rust: SAMPLE_RUST_DRIVER_EDU missing PCI_MSI Kconfig
-  dependency
+- [Medium] rust: pci: replacing enable_device_mem() breaks unassigned
+  I/O BAR devices
+- [Medium] rust: pci: DeviceEnableGuard allows unlocked
+  pci_disable_device() drop
+- [Low] rust: pci: missing Fixes trailer for enable_device_mem()
+  enable-count leak
 --
 
-commit 292c44b088e21c3a36f998df5136b1310b04b28f
+commit b58895a4aecf0870b6224c8fab96531aaa0d7c9e
 Author: Maurice Hieronymus <mhi@mailbox.org>
 
-samples: rust: add EDU PCI driver sample
-
-This commit adds a Rust PCI driver sample for QEMU's EDU device, with a
-probe-time selftest that exercises PCI config space reads, BAR MMIO,
-factorial computation, MSI delivery, and a coherent DMA roundtrip.
-
-> diff --git a/samples/rust/Kconfig b/samples/rust/Kconfig
-> index 095aa243206ff..3236680cfbb34 100644
-> --- a/samples/rust/Kconfig
-> +++ b/samples/rust/Kconfig
-> @@ -107,6 +107,21 @@ config SAMPLE_RUST_I2C_CLIENT
-> =20
->  	  If unsure, say N.
-> =20
-> +config SAMPLE_RUST_DRIVER_EDU
-> +	tristate "EDU Driver"
-> +	depends on PCI && 64BIT
+> rust: pci: rework device enabling API
+>
+> `enable_device_mem()` wraps the unmanaged `pci_enable_device_mem()` and
+> has no disable counterpart, so the enable count is leaked on driver
+> unbind and the device does not come back up on a subsequent probe.
+>
+> Replace it with `enable_device()`, which wraps `pci_enable_device()`
+> and returns a `DeviceEnableGuard<'a>`: dropping the guard runs
+> `pci_disable_device()`. The guard borrows the device's bound scope
+> (`&'a Device<Bound>`), so it cannot outlive the driver binding, and
+> since it is the only way to enable the device from safe code, the
+> enable count always stays balanced.
+>
+> Obtaining the guard still requires a `&Device<Core>`, i.e. a bus
+> callback. Unlike `pci_enable_device_mem()`, `pci_enable_device()`
+> enables I/O and memory resources.
+>
+> Convert nova-core and the SR-IOV samples, storing the guard as the last
+> field of the driver data so the device is disabled only after everything
+> else is torn down.
+>
+> Link: https://lore.kernel.org/rust-for-linux/DJOEYVBS17MJ.1YD3TNGQBWHNK@k=
+ernel.org
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 
 [Severity: Low]
-Should SAMPLE_RUST_DRIVER_EDU also depend on PCI_MSI?
+This fixes a pre-existing enable-count leak on driver unbind.  Should it
+include a Fixes tag pointing to the commit that introduced
+enable_device_mem()?
 
-EduDriver::probe() requests MSI-only vectors via
-pdev.alloc_irq_vectors(1, 1, pci::IrqType::Msi.into()) with no INTx
-fallback.  When CONFIG_PCI_MSI is disabled, the inline stub
-pci_alloc_irq_vectors_affinity() returns -ENOSPC unconditionally, so
-probe() always fails.
-
-> diff --git a/samples/rust/rust_driver_edu.rs b/samples/rust/rust_driver_e=
-du.rs
-> new file mode 100644
-> index 0000000000000..e22ae178610bb
-> --- /dev/null
-> +++ b/samples/rust/rust_driver_edu.rs
+  Fixes: 1bd8b6b2c5d3 ("rust: pci: add basic PCI device / driver abstractio=
+ns")
 
 [ ... ]
 
-> +#[pin_data(PinnedDrop)]
-> +struct EduDriverData<'bound> {
-> +    pdev: &'bound pci::Device<Bound>,
-> +    #[pin]
-> +    irq_handler: irq::Registration<'vectors, IrqHandler<'vectors>>,
-> +    vectors: pci::IrqVectorRegistration<'bound>,
-> +    // Declared last so the device stays enabled until the IRQ handler i=
-s freed.
-> +    _enable: pci::DeviceEnableGuard<'bound>,
+> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+> index 88f4e1cd5a9aa..6ba92609a88ec 100644
+> --- a/rust/kernel/pci.rs
+> +++ b/rust/kernel/pci.rs
+> @@ -827,6 +827,26 @@ pub fn driver_has_sriov_configure(&self) -> bool {
+>      }
+>  }
+> =20
+> +/// A guard that keeps the device's I/O and memory resources enabled.
+> +///
+> +/// # Invariants
+> +///
+> +/// The device's enable count was incremented once for this guard; dropp=
+ing the guard decrements
+> +/// it again.
+> +#[must_use =3D "if unused, the device will be immediately disabled"]
+> +pub struct DeviceEnableGuard<'a> {
+> +    dev: &'a Device<device::Bound>,
 > +}
 > +
-> +#[pin_data]
-> +struct IrqHandler<'a> {
-> +    pdev: &'a pci::Device,
-> +    bar: Bar0<'a>,
-> +    #[pin]
-> +    irq_test_completion: Completion,
-> +    #[pin]
-> +    irq_dma_completion: Completion,
-> +    dma: Coherent<'a, u64>,
+> +impl Drop for DeviceEnableGuard<'_> {
+> +    #[inline]
+> +    fn drop(&mut self) {
+> +        // SAFETY: `self.dev.as_raw()` is a valid pointer to a `struct p=
+ci_dev`, and by the type
+> +        // invariant this guard holds one increment of the device's enab=
+le count.
+> +        unsafe { bindings::pci_disable_device(self.dev.as_raw()) };
+> +    }
 > +}
+> +
+>  impl<'a> Device<device::Core<'a>> {
 
 [Severity: Medium]
-Can EduDriverData drop the coherent DMA buffer while the device is still
-performing DMA?
+Can safe Rust code drop DeviceEnableGuard without holding device_lock?
 
-Rust drops fields in declaration order, so irq_handler (owning dma) calls
-dma_free_attrs() before _enable clears PCI_COMMAND_MASTER.  Because
-handle() completes irq_dma_completion on any DMA IRQ, a stale IRQ can
-unwind test_dma() while transfer 2 is still writing to dma.dma_address():
+DeviceEnableGuard holds &'a Device<device::Bound>, which is Sync, so safe
+code can move the guard out of driver data (e.g. into a Mutex<Option<...>>)
+and drop it while bound without holding device_lock.  Once enable_cnt hits
+zero, pci_disable_device() mutates device state without locking:
 
-CPU0                                <hardirq> / EDU device
-                                    stale DMA IRQ -> handle()
-                                      irq_dma_completion.complete()
-test_dma()
-  start transfer 1 (RAM -> EDU)
-  wait_for_completion()
-  dma.write_val(0)
-  start transfer 2 (EDU -> RAM)
-                                    transfer 1 IRQ -> handle()
-                                      irq_dma_completion.complete()
-  wait_for_completion()
-  dma.read_val() -> 0 !=3D 42
-  return Err(ENODEV)
-drop(irq_handler)
-  dma_free_attrs()                  <-- use-after-free (DMA active)
-drop(_enable)
+CPU0 (driver thread, unlocked)    CPU1 (Core callback, device_lock)
+drop(DeviceEnableGuard)
   pci_disable_device()
+    enable_cnt: 1 -> 0
+                                  enable_device()
+                                    pci_enable_device()
+                                      enable_cnt: 0 -> 1
+                                      do_pci_enable_device()
+    do_pci_disable_device()       set_master()
+      PCI_COMMAND RMW               dev->is_busmaster =3D 1
+    dev->is_busmaster =3D 0         <-- data race on pci_dev bitfield
 
-This causes a DMA use-after-free (memory corruption or IOMMU faults) and
-violates Coherent::drop()'s contract that DMA be halted before dropping.
-Since IrqHandler::handle() never accesses self.dma, keeping dma outside
-IrqHandler and halting DMA before freeing it would avoid this.
+Because is_busmaster shares a 32-bit C bitfield word in struct pci_dev with
+fields such as msi_enabled, msix_enabled, and state_saved, an unlocked drop
+is a C bitfield data race and can corrupt PCI_COMMAND or bus-mastering
+state against concurrent Core callbacks or PCI PM.
 
-[ ... ]
+Following VfRegistration::new() in rust/kernel/pci/iov.rs, could
+enable_device() require an unsafe contract that the guard stays in driver
+private data (so Drop only runs under device_lock), or use devres?
 
-> +    fn test_irq(&self) -> Result {
-> +        let pdev =3D self.pdev;
-> +        let handler =3D self.irq_handler().handler();
+> @@ -840,10 +860,18 @@ pub fn sriov_get_totalvfs(&self) -> Option<NonZero<=
+u16>> {
+>          NonZero::new(total_vfs as u16)
+>      }
+> =20
+> -    /// Enable memory resources for this device.
+> -    pub fn enable_device_mem(&self) -> Result {
+> +    /// Enable I/O and memory resources for this device.
+> +    ///
+> +    /// The device stays enabled for the lifetime of the returned guard;=
+ dropping the guard
+> +    /// disables the device again. The guard borrows the device's bound =
+scope, so it cannot
+> +    /// outlive the driver binding.
+> +    #[inline]
+> +    pub fn enable_device(&self) -> Result<DeviceEnableGuard<'_>> {
+>          // SAFETY: `self.as_raw` is guaranteed to be a pointer to a vali=
+d `struct pci_dev`.
+> -        to_result(unsafe { bindings::pci_enable_device_mem(self.as_raw()=
+) })
+> +        to_result(unsafe { bindings::pci_enable_device(self.as_raw()) })=
+?;
 > +
-> +        dev_dbg!(pdev, "raising irq\n");
-> +
-> +        handler.bar.write(
-> +            regs::IRQ_RAISE,
-> +            regs::IRQ_RAISE::zeroed().with_test(IRQ_MAGIC_VALUE),
-> +        );
-> +
-> +        handler.irq_test_completion.wait_for_completion();
+> +        // INVARIANT: `pci_enable_device()` succeeded, so the enable cou=
+nt was incremented once.
+> +        Ok(DeviceEnableGuard { dev: self })
+>      }
+> =20
+>      /// Enable bus-mastering for this device.
 
 [Severity: Medium]
-Can wait_for_completion() hang probe() permanently here and in
-test_dma()?
+Does removing enable_device_mem() and switching callers to enable_device()
+regress probe on systems where a device's legacy I/O BAR is unassigned?
 
-EduDriver::probe() runs selftest() synchronously under the PCI device
-lock, and Completion::wait_for_completion() sleeps uninterruptibly with
-no timeout.  If an expected MSI is dropped or not matched by
-IrqHandler::handle(), probe() wedges in D-state and blocks module unload,
-device unbind, and shutdown.
+pci_enable_device() enables both IORESOURCE_MEM and IORESOURCE_IO, so
+pci_enable_resources() returns -EINVAL if any standard I/O BAR is
+unassigned or unclaimed.
 
-Using a timed wait such as wait_for_completion_timeout() in test_irq()
-and test_dma(), matching read_poll_timeout() in
-wait_until_compute_has_finished(), would let probe() fail cleanly.
+On platforms without PCI I/O port windows (such as ARM64 or RISC-V hosts),
+memory-only drivers like nova-core and the Intel 82576 SR-IOV PF sample
+(whose C igb_probe() explicitly uses pci_enable_device_mem()) will fail to
+probe.
 
-[ ... ]
-
-> +        let dma_regs =3D io_project!(handler.bar, try: regs::DMA);
-> +
-> +        io_write!(dma_regs, .src, dma.dma_address());
-> +        io_write!(dma_regs, .dst, QEMU_DMA_BASE);
-> +        io_write!(dma_regs, .count, dma.size().into_safe_cast());
-> +        io_write!(
-> +            dma_regs,
-> +            .command,
-> +            regs::DmaCommand::zeroed()
-> +                .with_start_transfer(true)
-> +                .with_direction(false)
-> +                .with_raise_irq(true)
-> +        );
-> +
-> +        handler.irq_dma_completion.wait_for_completion();
-
-[Severity: Medium]
-Does test_dma() silently drop these DMA register writes if a previous
-binding left a DMA transfer in flight?
-
-QEMU's EDU device ignores writes to DMA.src, DMA.dst, DMA.count, and
-DMA.command while DMA.command.start_transfer is set.  Neither probe()
-(before acknowledging IRQ_STATUS) nor test_dma() polls start_transfer to
-0.
-
-If a prior binding left a transfer running without raise_irq, test_dma()'s
-writes are ignored and wait_for_completion() hangs forever.  Polling
-DMA.command.start_transfer =3D=3D 0 before acking IRQ_STATUS in probe() and
-before programming DMA in test_dma() would quiesce any in-flight transfer.
-
-[ ... ]
-
-> +                        // Ack interrupts left pending by a previous bin=
-ding.
-> +                        _: {
-> +                            let status =3D bar.read(regs::IRQ_STATUS);
-> +                            bar.write(regs::IRQ_ACK, regs::IRQ_ACK::from=
-_raw(status.into_raw()));
-> +                        },
-
-[ ... ]
-
-> +        if u8::from(status.test()) =3D=3D IRQ_MAGIC_VALUE {
-> +            dev_dbg!(self.pdev, "handling test completion in irq\n");
-> +            self.bar.write(
-> +                regs::IRQ_ACK,
-> +                regs::IRQ_ACK::zeroed().with_test(IRQ_MAGIC_VALUE),
-> +            );
-> +            self.irq_test_completion.complete();
-> +            ret =3D irq::IrqReturn::Handled;
-> +        }
-
-[Severity: Medium]
-Can a prior binding with STATUS.raise_interrupt enabled hang test_irq()
-on rebind?
-
-probe() acknowledges pending IRQ_STATUS bits, but never clears
-STATUS.raise_interrupt or waits for STATUS.computing =3D=3D 0 first.  When
-factorial() runs before test_irq(), completing the factorial latches bit
-0 (FACT_IRQ) into IRQ_STATUS.  IrqHandler::handle() ignores it because
-status.test() is 0x01 !=3D IRQ_MAGIC_VALUE (0x2a), leaving bit 0 latched.
-
-test_irq() then writes 0x2a to IRQ_RAISE, which EDU ORs into IRQ_STATUS
-to produce 0x2b (43).  The exact check against IRQ_MAGIC_VALUE fails
-again, so irq_test_completion is never signalled and test_irq() blocks
-forever under the PCI device lock.
-
-Clearing STATUS.raise_interrupt and waiting for STATUS.computing =3D=3D 0
-before acknowledging IRQ_STATUS in probe(), and handling unexpected
-IRQ_STATUS bits in IrqHandler::handle(), would prevent this hang.
+Since pci_disable_device() pairs with both pci_enable_device() and
+pci_enable_device_mem(), could enable_device_mem() be kept returning
+DeviceEnableGuard so memory-only drivers do not require I/O BARs?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b4-rust-pc=
-i-edu-driver-v6-0-b865661fb8b2@mailbox.org?part=3D7
+i-edu-driver-v6-0-b865661fb8b2@mailbox.org?part=3D2
