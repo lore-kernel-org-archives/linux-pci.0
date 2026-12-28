@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798495145;
-	b=ydaYWE60Ieznj91QidokNC5E8+F+Wn/AX+Oo/HtK2ERJps8xc/3kZ4/bj8qWc2rLqo/r
-	 2+yAAWVhyRGcvXBiUb33gIq+eARv9qyiUwtRazg9wyPni2/h8FwCJL3x7mt6HL8+Z0Eks
-	 N2IO/QAqCC3fqm84jA7LVWyXJRKA1uDEpB7ZXJzJkW9Ie5cWIDU0T9m4/8c8TLA4JmrdK
-	 552GDfDdLBrR7GRvF2n/PhEc7U8EtZK/6WvPNOU6zYol2Z7JvZ3Y8GFs112hPX/A/YTjz
-	 62fO8DEv02We/ZnR4Fi5qxPQGvkIB1BExMHLNs2uNubWqrxmcGUhGRPNFpPMUzbd1bw==
+	t=1798495425;
+	b=YsEJWdrqZelUv/fFe5HGMd5StQIbqyh0Fd3kz1pdJGc+bwSAo3XhjEOB/kx2h/AV2G9J
+	 uPRmkAKILe6CB1BydNh2mopObL75/QjpMQrXg62cHnLnBFT/YZslH8pStLVI3KKDTAzKM
+	 hFt5WSeIulisjCBGcrxIJvKXSvkiqU5lH+9wNILYYPQe0deiDohiskntJQnmjZi+xDVBw
+	 7ZqwGUpS6XqAhCLd13GBjUpecquhZk8GtYzbVAHDwDNRTCd2rrslIiqXYz9hJz4EO0RMg
+	 yKntOZYgHRNjRGKtCtc4hIi+T+byCQKHN0v9Vot86WpqZpnw5/BbCdEJ3K6NVFk29eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798495145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495425;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fScviBaseAXSkGdK4c3oEaTx/42Rd8ExYaO0oCBhAZI=;
-	b=4xgHgLbIo8TKf4VMUjEmLHLqbU+ueVjPEH157UwfPLtnX0HjNWMhbZOIYfqQ+7S9gzNO
-	 UswWvdXTheQn2CLpbiMWctWjZ64WNeFqfTPsfEbWY5FB77bAToDmJnqQKZ++oF8LnNeSL
-	 yFXMziba7iYYR+NX3zUxyI1Xxy7MAzzlZV5T/IOB/uXpD6Qd/QnLFcREtgYV14pI2ixeC
-	 PkamOexFwiIGtH18MjXNwqbMBOpzBI8VcKECunWbkIrD3FHdMGMii3uLB0BF5ctRKiI8v
-	 Nd0COkW2SImeRdnZXKX+SAWvlqj8rI68per8sQC8O22OAvDCxhGfCDoWJkVh3edpuiA==
+	bh=czl/RLV159dFBNzBHs26k3TrwquwuPJbgN8UxtCfQow=;
+	b=3s/L3m8gLcYF6jb87v5yxDKxUX9Q7sImvE2ifNoA4nE42EaSkwO+tygzsCQJ5sVb4Ksa
+	 IsbVEJ9MM02NBc/CICmRAaDWWV4zGNqAiesFEQpb10p/J37wtu1px9OqucLFByW528cHi
+	 woIhS+jgNPYaNldZX2c8/CAu09MiySF62U74J56ecoVpTTGiO4R2EGp1qTkFwfrv+RLIs
+	 0M6e5kDEIYxeeylNI6S9U5fAgLZZexE1GNemKQEzcXCssQ1DwYlNYWX9CBExmGAF/gxII
+	 uD3C2vdeCF2UvciWdEcF6Xl5aBsJxwjh46iDZ9ZnbFHqrtPxmyDvGuXnjUi4pE/9/TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEUhEkar;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUwhSJ8t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8175606A335;
-	Mon, 28 Dec 2026 21:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46840606A31F;
+	Mon, 28 Dec 2026 22:03:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEUhEkar
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B631F008B3;
-	Mon, 28 Dec 2026 21:59:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUwhSJ8t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B02841F000DA;
+	Mon, 28 Dec 2026 22:03:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798495145;
-	bh=fScviBaseAXSkGdK4c3oEaTx/42Rd8ExYaO0oCBhAZI=;
+	s=k20260515; t=1798495424;
+	bh=czl/RLV159dFBNzBHs26k3TrwquwuPJbgN8UxtCfQow=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JEUhEkarliAcwJ1+1UjF0cMU61WAExkRHhZ6Vd0Mf4Rm5mLtGm4HzoEAX9kSl9NJG
-	 0TKvwi9BBjMSlnotl4NWM7ad6lb96TTQ+RUkGEHPQru7V9IqPvi4pi9Klrviy6+Lz2
-	 70h6Kew0AuJAm1jEIsWnIH+fOzrSsYkgHcMcr4uyI4Ccau+cnchdMiQefn3rU/KSOg
-	 SqXflVCXJXsYwWupDL3LspQ26Tp8K8TOq8Kfygo1OyY3fWvaXw3I6ZGmyf9ft3Qdl5
-	 6BBXb0yHb7penOY18a6ZNhlwN6f/bpABmrVk9XB1Mn1MR9UlMIM7C/qzAAzlt1hEvq
-	 48ryexv8fRFhw==
-Message-ID: <sashiko-outbox-290900@kernel.org>
+	b=YUwhSJ8tzaH1WirCFd9Ry+9WDHu+RhTxdDZVXljKqzDTr7f1Z9DGJPdkRn5kFv7J9
+	 RV9uNvhJchg+cM0d3XAEGoN44p22VUgT466EqYERYuEtWYLlh8u27Pih/eP780zmra
+	 9CJnLZECTwF1IEcfvdYjVt7KBGLpcq4q5g9gLLFQ5F0xfhCAKSSmoaAHoql0SKO9ak
+	 7sFxvfmkRsJFyEUFRg0imbVeTYtZn4kN2cdA4qeDHmfxVB1yMUTBK93LlJA7FceArq
+	 gqSZDX2gyQTSNwmp+O3EZ4FWrNeG/ZfUVy4OPKGlVER7u1IxDP1q2laMHmpcIGulFp
+	 eptDp1INfl8EQ==
+Message-ID: <sashiko-outbox-290901@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] x86/PCI: Disable PME IRQ in D3 on AMD USB4
- tunneled Root Ports
+Subject: Re: [PATCH v3 1/3] PCI/portdrv: Refresh saved state after resuming
+ port services
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
 Cc: x86@kernel.org, linux-pci@vger.kernel.org, linux-usb@vger.kernel.org
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-3-d97ed5239f2a@kernel.org>
+In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-1-d97ed5239f2a@kernel.org>
 References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
- <20261228-amd-usb4-rp-no-msi-v3-3-d97ed5239f2a@kernel.org>
+ <20261228-amd-usb4-rp-no-msi-v3-1-d97ed5239f2a@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
@@ -61,130 +61,210 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 21:59:04 +0000
+Date: Mon, 28 Dec 2026 22:03:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] PCI/PME: pcie_pme_handle_request() clears pme_poll despite
-  no_d3_pme_irq
-- [Low] x86/PCI: unsynchronized pci_dev bitfield writes in USB4 PME
-  final quirk
+- [Medium] PCI/portdrv: pci_save_state() races with pcie_pme_irq()
+  clearing PMEIE
+- [Medium] PCI/portdrv: pci_save_state() races with pciehp_ist()
+  updating saved DEVCTL
+- [Medium] PCI/portdrv: pci_save_state() races with aer_root_reset()
+  clearing AER IRQ
+- [Medium] PCI/portdrv: pci_save_state() captures cleared LTR_EN after
+  D3cold resume
+- [Medium] PCI/portdrv: pcie_port_device_runtime_resume() leaves
+  state_saved set
+- [Low] PCI/portdrv: Missing Fixes trailer for commit a2f1e22390ac
 --
 
-commit ef4c0d9ca8042347d9d75a7b5598bb9e7185135a
+commit 8e656015b63828403812172f08feccc26c893565
 Author: Mario Limonciello (AMD) <superm1@kernel.org>
 
-x86/PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root Ports
-
-This commit adds a PCI final fixup for AMD USB4 tunneled Root Ports that
-sets no_d3_pme_irq to disable native PME interrupts while suspended in D3
-and clears pme_poll when ACPI wakeup is available.
-
-Link: https://github.com/omacom/omarchy-pkgs/pull/5210
-
-> diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
-> index eb3703e1cdbea..15f4571e6b8b3 100644
-> --- a/arch/x86/pci/fixup.c
-> +++ b/arch/x86/pci/fixup.c
-
-[ ... ]
-
-> @@ -1226,3 +1228,33 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a4=
-8, intel_pcie_pme_unreliable);
->  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a49, intel_pcie_pme_unre=
-liable);
->  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a4a, intel_pcie_pme_unre=
-liable);
->  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x7a4b, intel_pcie_pme_unre=
-liable);
-> +
-> +/*
-> + * On AMD platforms with integrated USB4 routers, generating a PME MSI w=
-hile
-> + * the tunneled PCIe Root Port is in D3hot can trigger UR/DPC errors. Ke=
-ep
-> + * native PCIe PME enabled while in D0 so in-band PM_PME from downstream
-> + * tunneled devices works, disable the PME interrupt while suspended in =
-D3,
-> + * and clear pme_poll since ACPI handles runtime wakeup from D3hot.
-> + */
-> +static void quirk_amd_usb4_rp_no_d3_pme_irq(struct pci_dev *pdev)
-> +{
-> +	if (!pci_is_pcie(pdev) || pci_pcie_type(pdev) !=3D PCI_EXP_TYPE_ROOT_PO=
-RT)
-> +		return;
-> +
-> +	struct fwnode_handle *fwnode __free(fwnode_handle) =3D
-> +		fwnode_find_reference(dev_fwnode(&pdev->dev),
-> +				      "usb4-host-interface", 0);
-> +	if (IS_ERR(fwnode))
-> +		return;
-> +
-> +	pdev->no_d3_pme_irq =3D 1;
-> +#ifdef CONFIG_ACPI
-> +	if (acpi_pm_device_can_wakeup(&pdev->dev) ||
-> +	    (pdev->bus->bridge && acpi_pm_device_can_wakeup(pdev->bus->bridge)))
-> +		pdev->pme_poll =3D false;
-> +#endif
-
-[Severity: Medium]
-Can pcie_pme_handle_request() clear pme_poll here and permanently break
-runtime wakeup from D3hot when ACPI wakeup is unavailable?
-
-When acpi_pm_device_can_wakeup() is false, this quirk relies on pme_poll
-remaining true so pci_pme_list_scan() can poll for wakeup while
-no_d3_pme_irq disables PMEIE in D3hot.  Native PME interrupts stay enabled
-in D0, and if a PME arrives with the Root Port's own Requester ID,
-pcie_pme_handle_request() clears port->pme_poll unconditionally:
-
-drivers/pci/pcie/pme.c:pcie_pme_handle_request() {
-    ...
-	if (port->devfn =3D=3D devfn && port->bus->number =3D=3D busnr) {
-		if (port->pme_poll)
-			port->pme_poll =3D false;
-    ...
-}
-
-After that, later D3hot suspends have neither PMEIE nor pme_poll enabled,
-so runtime wakeup from D3hot is permanently lost.  Guarding that clear on
-!port->no_d3_pme_irq would preserve the polling fallback.
-
-> +	pci_info(pdev, "Disabling PME IRQ in D3 for USB4 tunneled root port\n");
-> +}
-> +DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_AMD, PCI_ANY_ID,
-> +			      PCI_CLASS_BRIDGE_PCI, 8,
-> +			      quirk_amd_usb4_rp_no_d3_pme_irq);
+> PCI/portdrv: Refresh saved state after resuming port services
+>
+> pcie_portdrv_probe() calls pci_save_state() once after registering port
+> services so that error-recovery paths calling pci_restore_state() (such
+> as pcie_portdrv_slot_reset() or host->reset_root_port()) restore the
+> active D0 configuration.
+>
+> However, during runtime suspend and system suspend, port service drivers
+> (pciehp, aer, dpc, and pcie_pme) disable their interrupts before the PCI
+> core calls pci_save_state(). That overwrites the probe-time saved state
+> with the suspended, interrupt-disabled register values, and portdrv never
+> refreshes saved state after port services re-enable their interrupts on
+> resume.
+>
+> Call pci_save_state() at the end of pcie_port_device_resume() and
+> pcie_port_device_runtime_resume() when the port is back in D0 so that the
+> saved state matches the active configuration. This is safe with respect to
+> state_saved tracking because pci_pm_runtime_suspend() and pci_pm_freeze()
+> unconditionally clear state_saved, and pci_pm_suspend()/pci_pm_poweroff()
+> clear it whenever the device is not runtime-suspended.
+>
+> Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
 
 [Severity: Low]
-Can the unlocked writes to no_d3_pme_irq and pme_poll in this final fixup
-race with concurrent updates to the same struct pci_dev bitfield word?
+This fixes a regression introduced by a2f1e22390ac ("PCI/ERR: Ensure error
+recoverability at all times"), which removed the dev->state_saved check in
+pci_restore_state() so suspend-time snapshots are re-applied after resume.
+Should this include:
 
-In struct pci_dev, pme_poll, bridge_d3, d3cold_allowed, and no_d3_pme_irq
-share one 32-bit bitfield word, so plain assignments compile to non-atomic
-read-modify-write operations.  Final fixups run after device_add() has
-already registered the ACPI PM notifier and exposed sysfs attributes such
-as d3cold_allowed:
+  Fixes: a2f1e22390ac ("PCI/ERR: Ensure error recoverability at all times")
 
-CPU0                                  CPU1 (kacpi_notify_wq)
-pci_device_add()
-  device_add()
-    pci_acpi_setup()
-      pci_acpi_add_pm_notifier()
-pci_bus_add_device()
-  pci_fixup_device(pci_fixup_final)
-    quirk_amd_usb4_rp_no_d3_pme_irq()
-      read bitfield word
-                                      pci_acpi_wake_dev()
-                                        read bitfield word
-      pdev->no_d3_pme_irq =3D 1
-      write bitfield word
-                                        pci_dev->pme_poll =3D false
-                                        write bitfield word  <-- data race
+> diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
+> index f1beb440a3dce..97fc7e2402f4c 100644
+> --- a/drivers/pci/pcie/portdrv.c
+> +++ b/drivers/pci/pcie/portdrv.c
+> @@ -416,7 +416,14 @@ static int pcie_port_device_resume_noirq(struct devi=
+ce *dev)
+>  static int pcie_port_device_resume(struct device *dev)
+>  {
+>  	size_t off =3D offsetof(struct pcie_port_service_driver, resume);
+> -	return device_for_each_child(dev, &off, pcie_port_device_iter);
+> +	struct pci_dev *pdev =3D to_pci_dev(dev);
+> +	int ret;
+> +
+> +	ret =3D device_for_each_child(dev, &off, pcie_port_device_iter);
+> +	if (!ret && pdev->current_state =3D=3D PCI_D0)
+> +		pci_save_state(pdev);
+> +
+> +	return ret;
+>  }
 
-An interleaved read-modify-write can silently clobber no_d3_pme_irq back
-to 0, re-exposing the D3hot UR/DPC error, or drop a concurrent pme_poll or
-d3cold_allowed update.
+[Severity: Medium]
+Can pci_save_state() here race with pcie_pme_irq() and snapshot
+PCI_EXP_RTCTL with PCI_EXP_RTCTL_PMEIE cleared?
+
+CPU0 (resume)                       CPU1 (PME IRQ / work)
+pcie_port_device_resume()
+  pcie_pme_resume()
+    enables PCI_EXP_RTCTL_PMEIE
+                                    <hardirq> pcie_pme_irq()
+                                      pcie_pme_interrupt_enable(port, false)
+                                      schedule_work(&data->work)
+  pci_save_state(pdev)
+    pci_save_pcie_state()
+      reads PCI_EXP_RTCTL           <-- saves PMEIE=3D0
+                                    pcie_pme_work_fn()
+                                      pcie_pme_interrupt_enable(port, true)
+
+pcie_pme_irq() clears PCI_EXP_RTCTL_PMEIE and defers re-enabling it to
+pcie_pme_work_fn().  pci_save_state() reads PCI_EXP_RTCTL without
+synchronizing with data->lock or data->work, so a PME arriving during resume
+(or runtime resume in pcie_port_device_runtime_resume()) leaves PMEIE=3D0 in
+saved_cap_space.
+
+Since pcie_pme_driver has no slot_reset callback, a later error-recovery
+pci_restore_state() would silently disable native PME interrupts on the
+port.
+
+[Severity: Medium]
+Is there a data race on save_state->cap.data[0] between pci_save_state() and
+pciehp_ist()?
+
+CPU0 (system resume)                CPU1 (hotplug IRQ thread)
+device_resume()
+  device_lock(&pdev->dev)
+  pcie_port_device_resume()
+    pciehp_resume()
+      pciehp_check_presence()
+                                    pciehp_ist()
+                                      ... -> pcie_set_mps()
+                                        pcie_update_saved_devctl()
+                                          RMW save_state->cap.data[0]
+    pci_save_state(pdev)
+      pci_save_pcie_state()
+        writes save_state->cap.data[0]  <-- data race
+
+pciehp_ist() does not acquire device_lock(&pdev->dev), and its
+pci_config_pm_runtime_get(pdev) returns immediately during system resume
+because pdev is already in PCI_D0.  A hotplug event during sleep can
+therefore run pcie_update_saved_devctl() concurrently with
+pci_save_pcie_state(), losing MPS updates to saved PCI_EXP_DEVCTL.
+
+In the same window, pci_save_state() can also snapshot transient
+PCI_EXP_SLTCTL values or partially updated bridge resource windows while
+board_added() or remove_board() modifies them under ctrl->ctrl_lock and
+pci_rescan_remove_lock.
+
+[Severity: Medium]
+What happens if an AER fatal error triggers aer_root_reset() while
+pcie_port_device_resume() is running?
+
+CPU0 (system resume)                CPU1 (AER recovery)
+device_resume()
+  device_lock(&root->dev)
+  pcie_port_device_resume()
+    aer_resume()
+      enables AER root IRQs
+                                    aer_isr() -> pcie_do_recovery()
+                                      aer_root_reset()
+                                        aer_disable_irq(root)
+                                        pci_bus_error_reset(root)
+                                          device_lock(&root->dev) (blocks)
+    pci_save_state(root)
+      pci_save_aer_state()
+        reads PCI_ERR_ROOT_COMMAND  <-- saves 0
+
+aer_root_reset() clears PCI_ERR_ROOT_COMMAND before pci_bus_error_reset()
+blocks on device_lock(&root->dev) held by device_resume().  pci_save_state()
+then snapshots PCI_ERR_ROOT_COMMAND as 0, so even after aer_root_reset()
+re-enables AER interrupts in hardware, a subsequent pci_restore_state()
+disables AER root error interrupts.
+
+> @@ -436,7 +443,14 @@ static int pcie_port_device_runtime_suspend(struct d=
+evice *dev)
+>  static int pcie_port_device_runtime_resume(struct device *dev)
+>  {
+>  	size_t off =3D offsetof(struct pcie_port_service_driver, runtime_resume=
+);
+> -	return device_for_each_child(dev, &off, pcie_port_device_iter);
+> +	struct pci_dev *pdev =3D to_pci_dev(dev);
+> +	int ret;
+> +
+> +	ret =3D device_for_each_child(dev, &off, pcie_port_device_iter);
+> +	if (!ret && pdev->current_state =3D=3D PCI_D0)
+> +		pci_save_state(pdev);
+> +
+> +	return ret;
+>  }
+>  #endif /* PM */
+
+[Severity: Medium]
+After a D3cold runtime resume, does pci_save_state() overwrite saved
+PCI_EXP_DEVCTL2 with PCI_EXP_DEVCTL2_LTR_EN cleared?
+
+Downstream ports clear PCI_EXP_DEVCTL2_LTR_EN in hardware when the link goes
+down.  In pci_pm_runtime_resume(), pci_pm_default_resume_early() restores
+state before pci_pm_bridge_power_up_actions() trains the link, leaving
+LTR_EN cleared when pcie_port_device_runtime_resume() calls
+pci_save_state(pdev).  No child can run pci_bridge_reconfigure_ltr() until
+the bridge exits RPM_RESUMING, and pci_bridge_reconfigure_ltr() only updates
+hardware, not the bridge's saved state.
+
+A subsequent reset or error-recovery pci_restore_state() on the port will
+then restore LTR_EN=3D0, causing Unsupported Request AER errors when
+downstream devices send LTR messages and blocking ASPM L1.2 / S0ix.  The
+same occurs in pcie_port_device_resume() after D3cold system sleep if a
+child skips resume via dev_pm_skip_resume().
+
+[Severity: Medium]
+Will setting pdev->state_saved in pcie_port_device_runtime_resume() cause
+pci_pm_suspend_noirq_common() to skip pci_prepare_to_sleep()?
+
+PCIe ports set DPM_FLAG_SMART_SUSPEND and DPM_FLAG_NO_DIRECT_COMPLETE.  When
+a port is already runtime-suspended during pci_pm_suspend() (or
+pci_pm_poweroff()), pci_dev->state_saved is not cleared and runtime PM stays
+enabled until device_suspend_late() calls pm_runtime_disable().
+
+If a non-freezable path such as pciehp_ist() -> pci_config_pm_runtime_get()
+runtime-resumes the port in that window, pcie_port_device_runtime_resume()
+sets pdev->state_saved =3D true while leaving the port active in PCI_D0.
+pci_pm_suspend_noirq_common() then sees pci_dev->state_saved set, skips
+pci_prepare_to_sleep(), and leaves the port and its parent bridge in PCI_D0
+with skip_bus_pm set, blocking S0ix during suspend-to-idle.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-amd-usb4-r=
-p-no-msi-v3-0-d97ed5239f2a@kernel.org?part=3D3
+p-no-msi-v3-0-d97ed5239f2a@kernel.org?part=3D1
