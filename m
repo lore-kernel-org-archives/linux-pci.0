@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798495830;
-	b=ui9T36CK6PGksvdpRmgSXq7kLNpO4ob2V9MBZ6//jbSRlOdPEb50HicAkfuGQCn6bfDK
-	 VbqN0/GcGHOQ0I+H8ImtaAG491SENcVvy/bnkpEVteE4jfhIXh+I2l2plQQjOtuudkg0j
-	 UOKQpQhs8UuYkPmN0Ry7DtMqj7whzBsnH92QG5ajx4SoaK0h7TkUa9I6bp+AMYsTcDlrf
-	 NTShyJzQYdcQsfcgrZL/XKaXJMoom4woNON7YTRHDtQ0GANDOmNhSmAjkhDcpE3kmMl1E
-	 jUH9L0pyfYVv0vWWLgGCvvPr2037XEkRH+4/pPWdVVmJ66Wdx0ZUetCgsSi6K7LuATA==
+	t=1798497852;
+	b=x0Q+mE/jIxpguTRx3esd586CmGSaE2p0/CDqnqqH9G2cu+LRNXz9E4un7TpV2ZLio5uH
+	 ZB/yQEVzGeHq4LjqtY8a7Tyj7Ys+XNefZ5lVMMMBNXF1rLPlVyNCtzRNWN4NadT9Dv6Dv
+	 EAOC9BtB/QC2YVTw+24j4k9op5COqHCM/9YYO5UIEAOHngko2i2EcAtEmNqYXqNlRXVmU
+	 4waU26riHoY/YX4HoFmGej/O9WplKVUrzObskWcVb02NNyQUKd16N4f8/T3kEUAkG7lrd
+	 BMYNMPzfeUplqDruy/0qZlc1xLrbf6Td7aVAFdDwuw9rpQF9WsQF+z4meCfKea/rb9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798495830;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6PoRHHb5m0F5T4C/0FhcxCIuMna6YiVFrhaTk55Dd2U=;
-	b=WC+I6NSR4V/ttlO91wuMyGDI+6wj3sd2a8Xm6UFd9XE33IL5xueMh2t/Om/kATHZXUmY
-	 94ni/B7TQQVoG0pGDk+/xxFuQfveNOk8PoGywRI9fI+hkJCv7mCHA1/Q7puYHGdycMWhS
-	 XOIaXVvezppF3/D9/JgAkIIfTTXiKRrRWtVjYY/IwyGOsynFgPbu722Qp5iA+Yo3v81JA
-	 Dv5fv/FdNJ56cOKDjuU2VTkw4oIPQ3rjcy5nh/Bx7n2MnYnOuy2XTiRMhcQZqCc/6/00+
-	 8p9n/NhKgWiNmoM+m4Cs5aP8cEz6o0r4XIeJfBp8jsK0rzRympKPkpcRySsR4SLiM5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497852;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=308iw44n6WesK4r/Hno1xY4am1hfuElh6b5+ATzJI/c=;
+	b=cRctEMyhgdk1bgPzLnewpVH7DwxlUvsBBzXjKKbh7RmcCJizKJikrddp4/Jsa8tXLXd6
+	 JwtAhdiN3L93JHStbX7UwX6LdAp3zTJBFp47sWFD9Q6gtDTpKSZRHchBHinFiQ77YVgSP
+	 KibwfmZNkx7VyO28HD6gheGl4LWkLNXqwWNyFgvAWzX7qTGLySkdOevfGCvllI1RCz6nF
+	 aBp/WPEqdPKT/DNeBEYxcgS9+EL+EF0TPSKbjqozDRJRWlRAuTxrQywwTS7nP3el8Cdm1
+	 p0Ht14xHrsI91h7ISXClpPOUNZxZnnMqkVSO0ULqtyOUEd6QHodZOijfYkoHw4ez4CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWPNfjB3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=oNjCttMk;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F7F606A31F;
-	Mon, 28 Dec 2026 22:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F78E606A335;
+	Mon, 28 Dec 2026 22:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F78E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWPNfjB3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D9561F000DD;
-	Mon, 28 Dec 2026 22:10:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798495829;
-	bh=6PoRHHb5m0F5T4C/0FhcxCIuMna6YiVFrhaTk55Dd2U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fWPNfjB3jqt4ayaKnyNWR551ZfELTN3Xs1JgxRX1HUpzlbHBQEQR0dIEK4Jv9qdnO
-	 AAVuyQ30hJx7yKHkuLVKx04K6JfxZS/JwQD8c+xdrbwK2VWWQIgsSyK2IGbyGRBnWz
-	 jTABJbOsthHscr5iiKaWd41+JUZOw9Wh3++XMgzkMZTeBJJ7fTE2h+tFRKGG74FWc0
-	 BR9CI+4mLebt3lPGejlKxQI9PBc2wUt2EQmWkrt/GF2zlgv4MmrM9yzjVoIJ7MUDll
-	 UigT38NATEKSgPPClYEcttlcnFDaUm5+No2HufKiZHuYyRlWpxQL79paukp3w6aYiM
-	 cnhLisqJ8C/mg==
-Message-ID: <sashiko-outbox-290903@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] PCI/PME: Allow quirks to disable PME interrupts
- while suspended
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
-Cc: x86@kernel.org, linux-pci@vger.kernel.org, linux-usb@vger.kernel.org
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
- <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=oNjCttMk
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jyrx23mscz8vYp;
+	Mon, 28 Dec 2026 23:44:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1798497846;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=308iw44n6WesK4r/Hno1xY4am1hfuElh6b5+ATzJI/c=;
+	b=oNjCttMkIhQ/FuN+CSFk8YIb4CA93+amog+H7xH16093XgVkCloshDLk17RZtLyO1cg6jo
+	8/3BhKyEofklZpAp5AhEKOJWTPoNHfe5mesl5tDlFpC3c0cyjw/XS1H1YDWz2hA72n0DBk
+	wxn+2EnBqr+TBw/L60nLhuSnquIbTzRBiFOLG1r13EVOY44W4ewGfOmh8JV5uIXRyQpiAn
+	Odvjfr10YlQNpND79H4W7xbpCSsc3bis0pheGc3YXpSk8TRIDeHD29Gp2kX3O1DEjGZeqF
+	hKPfGHrO5BDZ7AIj0P7hiiQC3OKSIAKXbZE5aNCR39fVjTDbFY+lU2tzbp3LOw==
+From: Maurice Hieronymus <mhi@mailbox.org>
+Subject: [PATCH v6 0/7] samples: rust: add an EDU PCI driver sample (MMIO +
+ IRQ + DMA)
+Date: Mon, 28 Dec 2026 23:43:58 +0100
+Message-Id: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,356 +65,214 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 22:10:29 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XRwWrDMBAE0F8ROmfLai3JiU/9j9KD5V0lgjZOJ
+ NukBP97SVqaFmN6ncObgbnqIjlJ0Y266ixTKqk/6kb5jdLdoT3uBRLrRmlC8uiNhWAhj2WAU5d
+ AeATOaZIMlTjkQMwtRr1R+pQlpssdfnndKH1IZejzx71nMrf0X3IygCBVJFub4Haue35v01voL
+ 0993usbOtEviHAVIkDwkb3f2kidsUuoekBbQ6tQBQiOMTi3s+IoLCH7AxmDbhWygEAoEakOocZ
+ 6CbkHRLi+yAFCrJkq9hyE8C80fz2R5TymkobvO+b5E0+9ulH3AQAA
+X-Change-ID: 20260614-b4-rust-pci-edu-driver-3e50db2dda0f
+To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Lyude Paul <lyude.paul@maintainer.cc>, 
+ Lyude Paul <lyude.paul@maintainer.cc>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Lucas Costa <2000.costalucas@gmail.com>, linux-pci@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ Maurice Hieronymus <mhi@mailbox.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798497844; l=8491;
+ i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
+ bh=dIYpE27s1ZFQQjERuHTFTOyRuBZAPOwP+Gn3IQfOK14=;
+ b=kmjOCarPkBTIBuTbvPkbWK7IiWFMeeCXN7GukhlMSrgIWvCVkpTNcOv3QwMHXtnBny3uMKTs7
+ +j27HpNv9LADJpQAX+kevUDIyiAGhpOZExFMMtWVJBR08NWYDrYYZ5G
+X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
+ pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
+X-MBO-RS-META: pk914sbsemac9uin6mwwxn4ngdu5nhi5
+X-MBO-RS-ID: c26bf6204e2e718a3e6
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [Medium] PCI/PME: deferred PMEIE re-enable causes pci_save_state() to
-  save PMEIE=3D0
-- [Medium] PCI/PME: pcie_pme_d3_abort() schedules unfreezable work in
-  suspend_noirq
-- [Medium] PCI/PME: pcie_pme_suspend() skips suspend work when PMEIE
-  remained enabled
-- [Medium] PCI/PME: pcie_pme_reenable_interrupt() drops PMEs with port
-  Requester ID
-- [Medium] PCI/PME: unlocked pci_save_state()/pci_restore_pcie_state()
-  race with PME IRQ
-- [Medium] PCI/PME: redundant pcie_clear_root_pme_status() drops PMEs on
-  runtime suspend
-- [Medium] PCI/PME: pcie_pme_runtime_resume() re-enables PMEIE without
-  checking PCI_D0
-- [Medium] PCI/PME: pcie_pme_suspend_noirq() drops pending wakeup PMEs
-  and cancels work
-- [Medium] PCI/PME: mid-suspend runtime resume breaks state_saved and
-  irq_wake handling
-- [Low] PCI/PME: undisclosed sysfs bind/unbind removal via
-  suppress_bind_attrs
-- [Low] PCI/portdrv: missing pm_sleep_ptr() and pm_ptr() in
-  pcie_portdrv_pm_ops
---
+The Rust sample drivers currently exercise PCI facilities in isolation:
+rust_driver_pci covers MMIO and rust_dma covers DMA, but there is no
+single in-tree example that combines memory-mapped I/O, interrupts and
+DMA in one driver.
 
-commit 7c6631b41109ab4878c5cd337bc368cdae8f31f2
-Author: Mario Limonciello (AMD) <superm1@kernel.org>
+This series adds one. It targets QEMU's `edu` device -- a small,
+well-documented educational PCI device that supports exactly these three
+facilities and ships with any recent QEMU (`-device edu`), so the sample
+runs without special hardware.
 
-PCI/PME: Allow quirks to disable PME interrupts while suspended
+The sample maps BAR0, reads the PCI configuration space, and runs a set
+of MMIO self-tests (identification, liveness, factorial), allocates an
+MSI vector and registers an IRQ handler, and performs a DMA round-trip.
+The IRQ and DMA tests wait on a `Completion` signalled by the IRQ
+handler; the factorial test polls for completion.
 
-This commit adds a per-device no_d3_pme_irq flag to struct pci_dev along
-with noirq and runtime PM callbacks in pcie_pme_driver so quirked Root
-Ports disable PMEIE and clear PCI_EXP_RTSTA_PME across D3 transitions and
-re-enable them on resume or D3 abort.
+As requested by Danilo in the v2 review, the sample replaces
+rust_driver_pci, which it covers a superset of; the removal is the
+first patch.
 
-> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-> index 2748ca22e9cf2..ea824e705d086 100644
-> --- a/drivers/pci/pci-driver.c
-> +++ b/drivers/pci/pci-driver.c
-> @@ -842,8 +842,12 @@ static bool pci_pm_suspend_noirq_common(struct pci_d=
-ev *pci_dev)
->  		 * it needs to stay in D0, so check skip_bus_pm to avoid
->  		 * putting it into a low-power state in that case.
->  		 */
-> -		if (!pci_dev->skip_bus_pm && pci_power_manageable(pci_dev))
-> +		if (!pci_dev->skip_bus_pm && pci_power_manageable(pci_dev)) {
->  			pci_prepare_to_sleep(pci_dev);
-> +			if (pci_dev->no_d3_pme_irq &&
-> +			    pci_dev->current_state =3D=3D PCI_D0)
-> +				pcie_pme_d3_abort(pci_dev);
-> +		}
->  	}
+Prerequisites that had to be implemented:
 
-[Severity: Medium]
-Can pcie_pme_d3_abort() schedule unfreezable work here during
-dpm_suspend_noirq?
+- pci: rework the device enabling API: replace enable_device_mem()
+  with enable_device(), which returns a DeviceEnableGuard that
+  disables the device again on drop, so the enable count stays
+  balanced across unbind/rebind. This follows the design Danilo
+  proposed in the review of the standalone patch [1], which this
+  series absorbs.
+- pci: keep `set_master()` on `Device<Core>` and require a borrowed
+  `DeviceEnableGuard` for the same device, preserving callback
+  synchronization while ensuring the device is enabled.
+- pci: add PCI_VENDOR_ID_QEMU (0x1234) to pci_ids.h and expose it as
+  Vendor::QEMU, so the sample can match the device.
+- completion: add complete(), so a single Completion can be reused to
+  wait for consecutive events (e.g. back-to-back DMA transfers).
 
-If pci_prepare_to_sleep() leaves the port in PCI_D0 while a downstream
-PME is latched in PCI_EXP_RTSTA, pcie_pme_reenable_interrupt() queues
-data->work on system_percpu_wq after pcie_pme_suspend_noirq() already
-ran cancel_work_sync().  Because downstream children have already
-completed suspend_noirq and runtime PM is disabled, pcie_pme_work_fn()
-can access config space of suspended children and race with
-pci_save_state(port) as the system enters sleep.
+The series is based on rust/rust-next.
 
-[ ... ]
+Note: DeviceEnableGuard drops from a bound scope, so pci_disable_device()
+can race the pci_dev bitfield word as discussed in [1]; that race
+predates this series and is triggerable from sysfs today. The bitops
+conversion is under way separately on linux-pci [3].
 
-> diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
-> index 56c22e416788d..b21d42ee49e12 100644
-> --- a/drivers/pci/pcie/pme.c
-> +++ b/drivers/pci/pcie/pme.c
+Tested with QEMU `-device edu`.
 
-[ ... ]
+Not taken from the v3 review (Sashiko):
 
-> +static void pcie_pme_reenable_interrupt(struct pci_dev *port,
-> +					struct pcie_pme_service_data *data)
-> +{
-> +	u32 rtsta;
-> +
-> +	lockdep_assert_held(&data->lock);
-> +
-> +	pcie_capability_read_dword(port, PCI_EXP_RTSTA, &rtsta);
-> +	if (!PCI_POSSIBLE_ERROR(rtsta) && (rtsta & PCI_EXP_RTSTA_PME)) {
-> +		u16 req_id =3D FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta);
-> +
-> +		if (req_id !=3D pci_dev_id(port) ||
-> +		    (rtsta & PCI_EXP_RTSTA_PENDING)) {
-> +			if (req_id =3D=3D pci_dev_id(port))
-> +				pcie_clear_root_pme_status(port);
+- The IRQ and DMA completion waits remain unbounded; missing
+  interrupts can block probe.
+- enable_device() uses pci_enable_device(), not
+  pci_enable_device_mem(): it is the single enable API Danilo proposed,
+  and enabling I/O decoding is harmless for memory-only devices.
 
-[Severity: Medium]
-As reported by Priyank Rathod on v1 [1], does this still drop PMEs whose
-Requester ID matches pci_dev_id(port)?
+[1] https://lore.kernel.org/rust-for-linux/DJOEYVBS17MJ.1YD3TNGQBWHNK@kernel.org
+[2] https://lore.kernel.org/r/20260719153631.559341-1-dakr@kernel.org
+[3] https://lore.kernel.org/linux-pci/20260714-pci-dev-flags-v2-1-a1d7dc441cf3@mailbox.org/
 
-As pcie_pme_handle_request() notes, a Root Port can report a downstream
-non-PCIe device's PME using its own Requester ID (PCIe Base Spec Rev. 2.0,
-Section 6.1.9), and pcie_pme_d3_abort() can also see a genuine Root Port
-self-PME without a prior pci_pme_restore().  Clearing PCI_EXP_RTSTA_PME
-here when PCI_EXP_RTSTA_PENDING is set, or falling through to clear it
-without scheduling data->work when PENDING is clear, discards those
-wakeup events.
+Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
+---
+Changes in v6:
+- Rebase on rust-next.
+- pci: convert the new SR-IOV samples to enable_device() and
+  set_master(&enable).
+- samples/edu: add #[vtable] to the pci::Driver impl.
+- Link to v5: https://lore.kernel.org/r/20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org
 
-> +			data->noirq =3D false;
-> +			data->d3_noirq =3D false;
-> +			schedule_work(&data->work);
-> +			return;
-> +		}
-> +	}
+Changes in v5:
+- pci: mark DeviceEnableGuard::drop() #[inline] (Sashiko).
+- Rebase on rust-next (v7.4-rc5).
+- Link to v4: https://lore.kernel.org/r/20261105-b4-rust-pci-edu-driver-v4-0-20ef027bb707@mailbox.org
 
-[Severity: Medium]
-When this takes the deferred-work path, won't the caller's immediate
-pci_save_state() snapshot PCI_EXP_RTCTL with PMEIE=3D0?
+Changes in v4:
+- Drop "rust: pci: make Vendor::from_raw() public" (and its R-b tags);
+  instead add PCI_VENDOR_ID_QEMU to pci_ids.h and expose it as
+  Vendor::QEMU (new patches 4-5) (Alice, John).
+- New patch: pci: require a borrowed enable guard for the same device
+  in `set_master()`, retaining `Device<Core>` callback synchronization;
+  convert nova-core. This enforces enabling before bus-mastering
+  (Danilo) while addressing the concurrency concern (Sashiko).
+- pci: mark DeviceEnableGuard #[must_use] and enable_device() #[inline]
+  (Sashiko, Fiona).
+- completion: reference complete() from wait_for_completion()'s docs
+  (Gary).
+- samples/edu: turn init() and the test helpers into methods on
+  EduDriverData; rename init() to selftest() (Danilo).
+- samples/edu: initialize EduDriverData in a single try_pin_init!(),
+  holding the IRQ vectors and registering the handler with
+  irq::Registration::new() instead of pci::Device::request_irq(); run
+  selftest() via pin_chain() (Danilo).
+- samples/edu: make the magic and DMA base constants local to their
+  users; check the magic via an IDENTIFICATION constant (Danilo).
+- samples/edu: describe the DMA and test IRQ bits as fields of
+  IRQ_STATUS/IRQ_RAISE/IRQ_ACK instead of a DMA_IRQ constant (Danilo).
+- samples/edu: model the DMA registers as a struct accessed through
+  io_project!()/io_write!().
+- samples/edu: compare the liveness pattern via a Not impl on
+  LIVENESS_CHECK (Danilo).
+- samples/edu: replace `as` casts with safe casts (Danilo).
+- samples/edu: return IrqReturn::None for interrupts that are not ours
+  (Sashiko).
+- samples/edu: depend on 64BIT for the 64-bit MMIO accesses (Sashiko).
+- samples/edu: expand the commit message and Kconfig help to describe
+  the sample's coverage, QEMU usage and the 64BIT requirement; mention
+  the MAINTAINERS entry in the commit message (Sashiko).
+- samples/edu: ack stale interrupts before registering the handler
+  (Sashiko).
+- samples/edu: spell out why the IRQ Registration is not leaked (Ewan).
+- Drop the dependency on Danilo's irq Registration rework [2], now in
+  mainline.
+- Rebase on rust-next; adapt to register!() `base:`, Option<&IdInfo>
+  in probe() and the Coherent read_val()/write_val() API.
+- Link to v3: https://lore.kernel.org/r/20260812-b4-rust-pci-edu-driver-v3-0-5d0b5594e52b@mailbox.org
 
-All three callers (pcie_pme_d3_abort(), pcie_port_device_resume(), and
-pcie_port_device_runtime_resume()) call pci_save_state() right after
-pcie_pme_reenable_interrupt() returns, before pcie_pme_work_fn() runs to
-re-enable PMEIE.  On the next pci_restore_state() (such as runtime resume
-after a D3 abort, or during error recovery), hardware PMEIE is overwritten
-back to 0 while data->noirq and data->d3_noirq are already false,
-permanently silencing native PME interrupts.
+Changes in v3:
+- Absorb the device enabling rework [1] into this series, redesigned
+  around DeviceEnableGuard as proposed by Danilo; convert nova-core.
+- Remove rust_driver_pci, replaced by this sample (Danilo).
+- Add access to PCI configuration space (Danilo).
+- Rebase on rust/rust-next on top of Danilo's irq Registration rework
+  [2]; register the handler via pci::Device::request_irq().
+- Use vertical import style.
+- Link to v2: https://lore.kernel.org/r/20260620-b4-rust-pci-edu-driver-v2-0-6fd6684f2c14@mailbox.org
 
-[ ... ]
+Changes in v2:
+- pci: Vendor::from_raw(): collected Reviewed-by from Gary Guo;
+  wrapped code identifiers in the commit message in backticks (Gary).
+- pci: enable_device(): collected Reviewed-by from Fiona Behrens;
+  made enable_device_mem() #[inline] and added a cross-reference to
+  enable_device() in its docs (Fiona).
+- completion: complete(): tightened the doc comment per Gary's review
+  (emphasise "single", drop the internal-counter detail, drop the
+  complete_all comparison).
+- samples/edu: take &EduDriverData instead of &Arc<EduDriverData> in
+  init()/test_irq()/test_dma() (Ewan Chorynski).
+- samples/edu: simplify wait_until_compute_has_finished() to forward
+  read_poll_timeout()'s error via inspect_err() instead of returning a
+  hard-coded ETIMEDOUT (Ewan Chorynski / Miguel Ojeda).
+- samples/edu: Rebased on rust/rust-next and adapt to the updated
+  pci::Bar / device::Core lifetimes and pci::Driver::Data<'bound>, and
+  obtain the BAR via into_devres().
+- Link to v1: https://lore.kernel.org/r/20260614-b4-rust-pci-edu-driver-v1-0-e3f2471b595c@mailbox.org
 
-> +void pcie_pme_d3_abort(struct pci_dev *port)
-> +{
-> +	struct device *dev;
-> +	struct pcie_pme_service_data *data;
-> +	bool reenabled =3D false;
-> +
-> +	dev =3D pcie_port_find_device(port, PCIE_PORT_SERVICE_PME);
-> +	if (!dev)
-> +		return;
-> +
-> +	data =3D get_service_data(to_pcie_device(dev));
-> +
-> +	scoped_guard(spinlock_irq, &data->lock) {
-> +		if (data->d3_noirq) {
-> +			pcie_pme_reenable_interrupt(port, data);
-> +			reenabled =3D true;
-> +		}
-> +	}
-> +
-> +	if (reenabled)
-> +		pci_save_state(port);
-> +}
+---
+Maurice Hieronymus (7):
+      samples: rust: remove the rust_driver_pci sample
+      rust: pci: rework device enabling API
+      rust: pci: require an enable guard for `set_master()`
+      PCI: Add QEMU vendor ID
+      rust: pci: add Vendor::QEMU
+      rust: completion: add complete()
+      samples: rust: add EDU PCI driver sample
 
-[Severity: Medium]
-Can pci_save_state(port) here race with pcie_pme_irq(), and can a later
-pci_restore_pcie_state() clobber live PCI_EXP_RTCTL updates?
+ MAINTAINERS                          |   2 +-
+ drivers/gpu/nova-core/driver.rs      |   9 +-
+ include/linux/pci_ids.h              |   2 +
+ rust/kernel/pci.rs                   |  46 +++-
+ rust/kernel/pci/id.rs                |   1 +
+ rust/kernel/sync/completion.rs       |  13 +-
+ samples/rust/Kconfig                 |  14 +-
+ samples/rust/Makefile                |   2 +-
+ samples/rust/rust_driver_edu.rs      | 476 +++++++++++++++++++++++++++++++++++
+ samples/rust/rust_driver_pci.rs      | 196 ---------------
+ samples/rust/rust_driver_sriov/pf.rs |   9 +-
+ samples/rust/rust_driver_sriov/vf.rs |  14 +-
+ 12 files changed, 564 insertions(+), 220 deletions(-)
+---
+base-commit: 36a892d0dc65d9e8720dba821643dd267079a54e
+change-id: 20260614-b4-rust-pci-edu-driver-3e50db2dda0f
 
-  CPU0                              CPU1
-  pcie_pme_d3_abort()
-    pcie_pme_reenable_interrupt()
-      PMEIE =3D 1, d3_noirq =3D false
-    spin_unlock_irq(&data->lock)
-                                    pcie_pme_irq()
-                                      PMEIE =3D 0
-                                      schedule_work(&data->work)
-    pci_save_state(port)            <-- snapshots PMEIE=3D0
-  ...
-  pci_pm_runtime_resume()
-    pci_restore_pcie_state()        <-- writes PMEIE=3D0 unlocked
+Best regards,
+-- 
+Maurice Hieronymus <mhi@mailbox.org>
 
-Because pci_pm_runtime_suspend() still returns 0 after pcie_pme_d3_abort(),
-the port is marked RPM_SUSPENDED while live PME interrupts are active.
-On the next runtime resume, pci_restore_pcie_state() writes PCI_EXP_RTCTL
-without data->lock or dev->pcie_cap_lock, either permanently clearing
-PMEIE (since data->d3_noirq is already false) or racing with concurrent
-pcie_pme_irq()/pcie_pme_work_fn() RMW updates.
-
-[ ... ]
-
-> @@ -418,6 +487,9 @@ static int pcie_pme_suspend(struct pcie_device *srv)
->  	bool wakeup;
->  	int ret;
-> =20
-> +	if (port->no_d3_pme_irq && dev_pm_skip_suspend(&port->dev))
-> +		return 0;
-
-[Severity: Medium]
-Should this check data->d3_noirq before returning early?
-
-A no_d3_pme_irq port can be runtime-suspended with PMEIE still enabled
-and data->d3_noirq false, for example if runtime suspend targeted a state
-shallower than PCI_D3hot or stayed in PCI_D0 via pcie_pme_d3_abort().
-If system suspend then sees pci_dev_need_resume() return false,
-dev_pm_skip_suspend() stays true and pcie_pme_suspend() skips both
-enable_irq_wake() (breaking native PME wakeup) and
-pcie_pme_disable_interrupt() (leaving PMEIE enabled when wakeup is off).
-
-[ ... ]
-
-> +static int pcie_pme_suspend_noirq(struct pcie_device *srv)
-> +{
-> +	struct pcie_pme_service_data *data =3D get_service_data(srv);
-> +	struct pci_dev *port =3D srv->port;
-> +
-> +	if (!port->no_d3_pme_irq || port->skip_bus_pm ||
-> +	    !pci_power_manageable(port))
-> +		return 0;
-> +
-> +	if (pci_target_state(port, device_may_wakeup(&port->dev)) < PCI_D3hot)
-> +		return 0;
-
-[Severity: Medium]
-What happens if a smart-suspended Root Port runtime-resumes between
-device_suspend() and device_suspend_late()?
-
-Because runtime PM stays enabled until device_suspend_late() calls
-pm_runtime_disable(), an unfreezable handler such as aer_recover_work_func()
-or pciehp_ist() can runtime-resume the port after pcie_pme_suspend()
-returned early without calling enable_irq_wake().  That runtime resume
-runs pcie_port_device_runtime_resume() -> pci_save_state(), leaving
-port->state_saved true while the port is in PCI_D0.
-
-pcie_pme_suspend_noirq() then disables PMEIE without checking
-port->state_saved, and pci_pm_suspend_noirq_common() skips both
-pci_prepare_to_sleep() and pcie_pme_d3_abort() because state_saved is
-already true, leaving the port in PCI_D0 across system sleep with PMEIE
-disabled and srv->irq unarmed for wakeup.
-
-> +	if (pcie_pme_disable_interrupt(port, data, true)) {
-> +		synchronize_hardirq(srv->irq);
-> +		cancel_work_sync(&data->work);
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can this silently drop a pending system wakeup PME that arrived between
-pcie_pme_suspend() and suspend_device_irqs()?
-
-When wakeup is enabled, pcie_pme_suspend() leaves PMEIE enabled.  If a
-downstream device sends PM_PME before suspend_device_irqs() sets
-IRQD_WAKEUP_ARMED, pcie_pme_irq() disables PMEIE and defers
-pci_wakeup_event() to data->work.  Unconditionally clearing
-PCI_EXP_RTSTA_PME and canceling data->work here discards that wakeup
-event instead of aborting suspend.
-
-[ ... ]
-
-> +		pcie_pme_interrupt_enable(port, false);
-> +		pcie_capability_read_dword(port, PCI_EXP_RTSTA, &rtsta);
-> +		if (!PCI_POSSIBLE_ERROR(rtsta) && (rtsta & PCI_EXP_RTSTA_PME)) {
-> +			pcie_pme_interrupt_enable(port, true);
-> +			pm_runtime_mark_last_busy(&port->dev);
-> +			return -EBUSY;
-> +		}
-> +
-> +		pcie_clear_root_pme_status(port);
-
-[Severity: Medium]
-Can this pcie_clear_root_pme_status() silently discard a PME that arrives
-just after reading PCI_EXP_RTSTA?
-
-PCI_EXP_RTSTA_PME was already observed as 0 above (and
-PCI_EXP_RTSTA_PENDING was not checked).  Writing RW1C PCI_EXP_RTSTA_PME
-again while PMEIE is disabled clears any PME that latches in the window
-between the read and the write instead of aborting runtime suspend or
-leaving it latched for resume.
-
-[ ... ]
-
-> +static int pcie_pme_runtime_resume(struct pcie_device *srv)
-> +{
-> +	struct pcie_pme_service_data *data =3D get_service_data(srv);
-> +	struct pci_dev *port =3D srv->port;
-> +
-> +	if (!port->no_d3_pme_irq)
-> +		return 0;
-> +
-> +	guard(spinlock_irq)(&data->lock);
-> +
-> +	if (data->d3_noirq)
-> +		pcie_pme_reenable_interrupt(port, data);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should pcie_pme_runtime_resume() check port->current_state =3D=3D PCI_D0
-before calling pcie_pme_reenable_interrupt(), like pcie_pme_resume() does?
-
-pci_pm_power_up_and_verify_state() returns void, so if power-up fails and
-the port remains in PCI_D3hot or PCI_D3cold, this still runs and writes
-PMEIE=3D1 in D3hot or clears data->noirq in D3cold.
-
-[ ... ]
-
-> @@ -481,9 +635,17 @@ static struct pcie_port_service_driver pcie_pme_driv=
-er =3D {
->  	.service	=3D PCIE_PORT_SERVICE_PME,
-> =20
->  	.probe		=3D pcie_pme_probe,
-> +#ifdef CONFIG_PM_SLEEP
->  	.suspend	=3D pcie_pme_suspend,
-> +	.suspend_noirq	=3D pcie_pme_suspend_noirq,
->  	.resume		=3D pcie_pme_resume,
-> +#endif
-> +	.runtime_suspend =3D pcie_pme_runtime_suspend,
-> +	.runtime_resume	=3D pcie_pme_runtime_resume,
->  	.remove		=3D pcie_pme_remove,
-> +	.driver		=3D {
-> +		.suppress_bind_attrs =3D true,
-> +	},
->  };
-
-[Severity: Low]
-Setting suppress_bind_attrs =3D true removes the userspace
-/sys/bus/pci_express/drivers/pcie_pme/{bind,unbind} sysfs attributes
-without mention in the commit message.  Should this sysfs change be
-explained in the commit description?
-
-> diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-> index 97fc7e2402f4c..527e72e4e963f 100644
-> --- a/drivers/pci/pcie/portdrv.c
-> +++ b/drivers/pci/pcie/portdrv.c
-
-[ ... ]
-
-> @@ -664,11 +671,13 @@ static int pcie_port_runtime_idle(struct device *de=
-v)
-> =20
->  static const struct dev_pm_ops pcie_portdrv_pm_ops =3D {
->  	.suspend	=3D pcie_port_device_suspend,
-> +	.suspend_noirq	=3D pcie_port_device_suspend_noirq,
->  	.resume_noirq	=3D pcie_port_device_resume_noirq,
->  	.resume		=3D pcie_port_device_resume,
->  	.freeze		=3D pcie_port_device_suspend,
->  	.thaw		=3D pcie_port_device_resume,
->  	.poweroff	=3D pcie_port_device_suspend,
-> +	.poweroff_noirq	=3D pcie_port_device_suspend_noirq,
->  	.restore_noirq	=3D pcie_port_device_resume_noirq,
->  	.restore	=3D pcie_port_device_resume,
->  	.runtime_suspend =3D pcie_port_runtime_suspend,
-
-[Severity: Low]
-Should the system sleep callbacks in pcie_portdrv_pm_ops (including the
-new suspend_noirq and poweroff_noirq entries) be wrapped with
-pm_sleep_ptr(), and pcie_portdriver.driver.pm assigned with
-pm_ptr(&pcie_portdrv_pm_ops), so sleep callbacks can be dropped when
-CONFIG_PM_SLEEP is disabled?
-
-[1] https://lore.kernel.org/r/20261228183443.3159005-1-rathodpriyank@google=
-.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-amd-usb4-r=
-p-no-msi-v3-0-d97ed5239f2a@kernel.org?part=3D2
