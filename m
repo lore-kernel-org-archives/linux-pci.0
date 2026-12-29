@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545120;
-	b=pTeThSVONuPZb2jdSMdVqeaSgaTCV+V1W+F6P4EJE38abbkARL086Dod7Rp4itgos3g7
-	 sMuNl6oLYBxGJD/UYs46JRIqs7NHqBAMSoMAk4lYvqWRY6XagMZMdklFZvCsz+TaLaLsG
-	 /yQg7+s2scvdnd17FvLzGi7SsU0xzcWJsPqiHXJOSycq69kdGBoRmkprUQAVmkCA+9tXD
-	 a/jA6Umzg5V79P1pRzmBCaM1oeQFUD8vEOcpEPzQ/LTnOkNB9Gn9vMxxbKQpWSjWYaHwF
-	 HPk9kbqsIsXe6v9l1Lms9ML17+DlgjA95MN9hSfhdcPHsvjk70dtNWbu5fOnk/fVe5A==
+	t=1798545425;
+	b=AwlxNpCIoA4YtZMGL3iuZR5MdOFkCAqdZBvfCwSgkhYjgLHlq62qmlWk9jrVPqum07t1
+	 t52NiG69bHVWGIUZKQufkOCQlqjxglHlt+vQHeHQNnuNE5HIr1C8ZAv+E//yQ4F2JKGOv
+	 VpJsXTH+UsbuGMxtAbtFKFjioIS7OkHKH3ydSmmgENA7dy78djV66sJ/VLf7qpvcPSDMS
+	 EmHK5+17XCGseypHQuqYhia4vkdOMeEuvxQBhmdRsCfY+baew84Jf4vtZnRqO7kofh2wI
+	 YvFiNq8QfYAQkUxg7P//FwisdkbTECrvuwR7gDyhUvKYHBPgUNFlCtC3ygtxrQ+35Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545425;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=aEPNjIffHpW2yh0MZM+rcilP9g8Yuul6/kBg0X37Gm8=;
-	b=NSYNY/Ispo4LfpMxsdeF3chhdu3qVPAG7n8mkOWit/YB1CHjbrSzjlKPma+m/T9ADMV2
-	 YhyqKPW7Av0mAnxRzQKLi/Qjsr1Ap0oD7FE4Uq6xmFn0LapYQ9oK+Hg5JvO+vyVS1EBjA
-	 lomEtsBOUpy8+TO0TsqY3NR0uuldZtiWBNs7L3wuUsyjBVcaJysMpIye5kbZrOQsNkz3L
-	 +KDasTJMnzR8F+s+2B0TeWYsEX3fUDft+O2oBIbsSQz1MY6AcjJKjm6OXbxSD1iCh/JdC
-	 wrkKwER/53YY2uStSGLgaY+RNmY2Cf/LwTPtaOgu5s8ZV4rHvMeG1f4+rXyFZS/gVjQ==
+	bh=IOe/QyT80OKjU9mCoqIkqrfW85kxPpJmsZTxLPpjW/A=;
+	b=VIPs0Tud3yzP921NpaaR7cJESYNJ+DqbV9UgolaewUYGbXaMXRM3tT9fycq6PINrHIYM
+	 y0DRMm00sGISCcHKtQF+8/iWD0QRcMakr/s5c949jomqNdN6c5WZiAXYrIRsPpNIN5IfZ
+	 50Qudmqfn97YgbKMS54qnAnsAryH+M3qcZ1gXDQMs7KR9VHu5I7haEoQwcQD8+Mhdslig
+	 nWyfwNitKzyCeurZDxWUO9UW3cbGT2iILhjohXXxbjx/eUhM1UA3417MDkoAXqGKbPtyK
+	 +REVP4IwyxL1X3BpJoLYsdhHXB6cttZ0L+3pwPW3nsSqLTAs3b/Cau9ZNH+gUpPK57Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYNQfNlj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0KPhhM4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DCA606A31F;
-	Tue, 29 Dec 2026 11:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792D7606A31F;
+	Tue, 29 Dec 2026 11:57:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYNQfNlj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145F81F000DA;
-	Tue, 29 Dec 2026 11:51:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0KPhhM4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D001B1F000D9;
+	Tue, 29 Dec 2026 11:57:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798545119;
-	bh=aEPNjIffHpW2yh0MZM+rcilP9g8Yuul6/kBg0X37Gm8=;
+	s=k20260515; t=1798545425;
+	bh=IOe/QyT80OKjU9mCoqIkqrfW85kxPpJmsZTxLPpjW/A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SYNQfNljWajfC1ZgmGiYpQVdW0bhX8Qq+IajWZCN4fhJtXtm3Bzn6Yf4nC20aCYzU
-	 AYVSLSnDN9ukT8Dx7YpUBbZdxpTIvV1zzNXyN9K4ZVFEMxzglpBctAa5l3vu70ITjZ
-	 dDRPnW6eSOe3xx5BEQd8h86P/tnwKsMWA+SXVdTGZM/OvmF685XkqfBrJB/lxJ0+sa
-	 LFA/ujQf4rkL86ZIMtOoANKOADGd6+BYQf9rhMUAy1OUCrVzIDfGi1uog2CuTArdjm
-	 nhj9Dc+Ijw3rmN7195pxdkL42YJO4RQYMJcU+cBfiPvcxeis/ZpHakXbBiiHTZOzGX
-	 SnIyxU1zzRTaw==
-Date: Tue, 29 Dec 2026 17:21:51 +0530
+	b=o0KPhhM43xucgFW/e7TaTDFRuyk7VIUDB33jFMWRdzaZUx2xdlwvxiC7eZWUnF0f6
+	 Sm4NM3kW3/H6bVOtO3og2UO6owpgEW9JZPSomFC7JpdWuCRaZAJrwB2CH3cOXTMCA8
+	 keXaepOaHH1xYxUn06tCXWD5eH2XuJWtcPyAhwT/RwU/V7C26U/VAylSyIF29OWIi6
+	 tRXmGQKjqld8XJTMSYyRwh3kNV20yuCXaROqngtytoxPgi62ifgA4h4XHwP/eqHbGu
+	 MCzaxHU7BDlNUKercsDkpp+x4xeB7YjvT76FIWsbG7YCyl26Ib7yfkRUHfBEu7rVIx
+	 Q2wdBZYUZmLBw==
+Date: Tue, 29 Dec 2026 17:26:57 +0530
 From: Manivannan Sadhasivam <mani@kernel.org>
 To: Aviv Bakal <avivb@amazon.com>
 Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -48,7 +48,7 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>,
 	linux-kernel@vger.kernel.org, Zeev Zilberman <zeev@amazon.com>, stable@vger.kernel.org
 Subject: Re: [PATCH v4 1/2] PCI/PM: Keep hotplug ports out of D3 if they
  can't signal PME from D3hot
-Message-ID: <azOezurf9UoEZolU@debian>
+Message-ID: <azOe74oxQKKE0D3X@debian>
 References: <20261216120436.3025160-1-avivb@amazon.com>
  <20261229072854.2096869-1-avivb@amazon.com>
  <20261229072854.2096869-2-avivb@amazon.com>
@@ -77,12 +77,10 @@ On Tue, Dec 29, 2026 at 09:28:53AM +0200, Aviv Bakal wrote:
 > so move that assignment after dev->pme_support is set.
 > 
 > Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports on non-x86 platforms")
-> Cc: stable@vger.kernel.org # 7.3.x
-> Co-developed-by: Zeev Zilberman <zeev@amazon.com>
-> Signed-off-by: Zeev Zilberman <zeev@amazon.com>
-> Signed-off-by: Aviv Bakal <avivb@amazon.com>
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+I believe this tag is not accurate as this issue existed even before
+d4c79b63d82d. A recent x86 native hotplug port (post 2015) suffered from the
+same issue before d4c79b63d82d.
 
 - Mani
 
