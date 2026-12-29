@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798505257;
-	b=Ybpxv6ZbhZBpIxLto7JHLnSOAKwuWTLcic7EexJuGe9UWphxWmY31vb8BCQbbRD/rqwd
-	 CGeE4kxvhlt3S3Cq/5obnO5o1rabjw5MXZcI0b8hPeyn/4BAXmEYnwSrZH9x4muxeDpQP
-	 6GFMx1SSFptuPfHICeGTeMPNUkXii4FVZFkDVMcc7/BqBCVsztpyE5Xpk848yfYT1U9ne
-	 6R0SIkHQ0dfGNyst+fz3IgH1jEmTtXVwV35OUZ/wo+aZPGK5meukgxIeKHs002qpljZ8B
-	 9+qsVcxMmqWZ7GfWQKt36MpsYxDchHnC9YRPfxOpMf/hH7RG9y83TAeNsEN8a0MSJig==
+	t=1798506873;
+	b=lc9f37VTDqukcGp1wGiBC0pnCtgABEZJlFsLmcgoc11ywied+uFyRLY3ilZMy8J47/Q7
+	 UWWij8XOQ0oWsbrSmz3EjlWbt7bUHIP6tW/ynEZv/3TRNOpIfQioDiITWyb2cCoWYsigQ
+	 a003D79kv8e/T8a6gv3fhLoy6bnTXJqvl7O/7sBex7atuVjB5M0z3hVNkAmCD/IzIFmR6
+	 zdh/0GYapOvchHsY/nUaaeJbjyEp7NoS7UeJ5e92zy0Byd7pYOVfaD4x/MI85EoefKRng
+	 Y39oHGE/Cm6rfc4y14bbN4Uv/D/n8PnKkMAV1FFPqHz7JIt4quSuUFc4/Aif+Y1TExA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798505257;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=9U4O1d81o0NIHuWZAQ4+NCJBZS4v+jOFRaIfayQCleE=;
-	b=i5AIA5BbfZyRV6JOtzOYbK/pe5kL2smEl7uCWFW7ZRwReAT6CkNqC0qBxiZf9bscHKmY
-	 lbR7B/DCc+pAZmgYkkYX3IN+5kkA7g0w+POxlvGYMJ2O3v511Uo2PFOLjtP6IKdE3+VjI
-	 gtyyj9acHsOUA4aBd8ncvtgqHmvI+7kyqpjDdFbvkosLUADJsKogobubpmL36T9R03vca
-	 teCPNFKyRPcuRmh5Qt2lZK0K2S0OLu3NuDbX/RolAK7AOZ4vx4U6NCFf/9dmHZzEDPxNB
-	 AB7Cj18ofZlmGRDtZ9y6AJ42SpozlY0PYELnSsorjtZ/2YYE/Jj6SYxelhd9fLd+Tag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506873;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
+	b=dXYcRyqK2U4pmUduamPU5oRcm9S9Fu6Yq2Hz21/nnXaw/DDVBF16SkmPeSXdtI8py2ki
+	 DhN9v3fVTAydNNRp7V3DpFBeY+cNOndzoD/so6nNkWJJZggYiAmT6clcEGGxAwq+DEZnH
+	 h3WdQ8Yr2rHmGe33hFxhbuUPLzQWVFj48ep1KLrwNXJKN3G23SpYF0foc2lodSnwEhOTz
+	 GO/X6teJiF2MTCPIpaiub2KuMGvvWaG1OOvie07HOvPP2V28tdgSVYY13Me+20SRSY/ql
+	 1qJPoST8sGMd1NIfLvyuN5RK4ih7gMQlF6kqMfrzmZ8YPrVv1rEz3Yld7k+2ILEs8tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFo1RAM1;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0610606A335
-	for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 00:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0610606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-5804a635d4eso6979296b6e.2
-        for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 16:47:36 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD8C606A31F
+	for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 01:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD8C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFo1RAM1
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so4089805a91.3
+        for <linux-pci@vger.kernel.org>; Mon, 28 Dec 2026 17:14:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798506872; x=1799111672; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
+        b=VFo1RAM19u1DzTsflHaQSfDo+PmOcCV0Sp2QxQtj1eBPNE2rmlbz/CvAoexQRGuwzo
+         2BxNWxpmbXxqvolIcmFFOzvuqjanJr5KpB1zTfT9HDi81F06pS+MH/Bel6bQI5rOgNsH
+         ipsU+J1tBt+Im9lcp3+iStzPQkHN4VFam4Y8kTcNE0Dv7UGXH2W30zaIeb48vcYnpUsv
+         KuuSSYYs1DQ/UNbN8x5zR9OXH269FvxbMwiJB9UpNlUMz9dIiDgwOwNF/gARrB3gJ1KX
+         ljJAaFcfjUePXyv10rZRATEst77xge9w08kr04YsVAYCqiXh6srXqRvPWfYEGO4uAwFV
+         St7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798505256; x=1799110056;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9U4O1d81o0NIHuWZAQ4+NCJBZS4v+jOFRaIfayQCleE=;
-        b=r+kMP+3rBgwVvnoCVgcXEaSUWhd+RIGNc82/SczIaZ/U/fcHOECfxJWq/lhvphBItI
-         bjjYKj3Ag705U4R7Oc6/nVw2RPeKrn8uXmhfvBdkbbwb2myyn9O7dGN8FTECeckS1hOu
-         8L7Dv9MbfAIb+c5Ofxjfkqls1e9dv+5xv94CLoU/kLSoG3jnkHnH6ENZYJPGil3KRcqw
-         ScSU2B/MAr5PhK++isNGlaIeG37OtoW4GYP1/+3BZ62V2ZcMaunC1OYXG8o6o188diSq
-         2WLl8ItiYu3Kq5g6Z3nWXmoGUVNsR29kUQoryJoNKVxiskhS9oDzg/K6CaU/MaFg40N2
-         pWGQ==
-X-Forwarded-Encrypted: i=1; AL+hErE26bpUYNj1/VQEgKVBBLOl9JrMpUadbeJWC38U0sIy6fSFlvxO797/k2Ud3SSn6s2/N2cfsLxWIG0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEK7fpKWXfUD4frSCSpkjCp3ioUZof7EAqY32vy1v6OK7Fvm8re
-	bPLOsukCIyWtvtOP0CW/d8ItfM7cutswzFcQ82RTZzFk5+XaWWIIjU1F/hP96/+wwVRkXjgC4bS
-	Gg2/xULYkIeeGZnBv7T9X7XkPeGzC7cUNCXfvcPIc/+p2VF/6LK8PHZGts6A=
+        d=1e100.net; s=20260707; t=1798506872; x=1799111672;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
+        b=SSOaTYLNbtaZjMeZzOkUP2ZHgN8HeQ3udmIp9zxGTOWpmsSA1VyMSiAF/HA7sR3dUt
+         A33lKKUIcItN+KPpu7v4c8b8K7EiieUFPtnie88aI/WaSPsUkgSY0uKRtIexMQ2GpZWO
+         aRcbYd8occd7uP3ngOXs6tO+rXS4x/svC5M/2bwASPKfH4UDEJlf2vmaM24pS/YHoA0h
+         K9l+Dy3pB5kR5SIfyr7GErUg8y6ad4oLEcVJZGoMjWk74oPcgekMINGrWGKYk1zh1FIo
+         ki7YTS5ERfv89L2e9lyeu/0qdF0Azf1BfEjbCRn/QKZb8F2AV3UNsJOCdD7KaM1igWNk
+         TXTw==
+X-Forwarded-Encrypted: i=1; AL+hErEP4A7u57/vRTARAWvxxAoouYl8o3RD7lao6wDoU5g+RRlr/7ng+GOmdHGJSA/oexWH58+8bAUhvpY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfCSMwa0EN/XgFfpXCxxl6tfVFQ+tWHB4P8B1wLm2/e/H3hH2m
+	Ib9YEFZHWZsIJxs5xn7l4E1tve184v+L5QHhTuRKWrdvzOSh3dXoamHQKBcXNFLOo/w79GQlQu2
+	axgCoxX4g9La690RzWiGc/YI91JODf4P+lQ==
+X-Received: from pjbch17.prod.google.com ([2002:a17:90a:f411:b0:3bb:74fc:5527])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2ccd:b0:3bb:aacb:d5d0 with SMTP id 98e67ed59e1d1-3bbbb487c57mr14227671a91.17.1798506871639;
+ Mon, 28 Dec 2026 17:14:31 -0800 (PST)
+Date: Tue, 29 Dec 2026 01:14:31 +0000
+In-Reply-To: <4ace4090-4cde-5651-d85e-98f374aaf93c@linux.intel.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -57,202 +78,49 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2207:b0:572:5cdf:78d4 with SMTP id
- 5614622812f47-589a55b1e47mr18214354b6e.66.1798505255875; Mon, 28 Dec 2026
- 16:47:35 -0800 (PST)
-Date: Mon, 28 Dec 2026 16:47:35 -0800
-In-Reply-To: <20261221112449.1079529-1-xue01.he@samsung.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b330327.4c78ddbf.218105.0017.GAE@google.com>
-Subject: [syzbot ci] Re: PCI/P2PDMA: Add interface for GPU DIO of sparse file
-From: syzbot ci <syzbot+ci5f7430092597ba3b@syzkaller.appspotmail.com>
-To: bhelgaas@google.com, brauner@kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, logang@deltatee.com, xue01.he@samsung.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Mime-Version: 1.0
+References: <20261217221320.2220719-1-rathodpriyank@google.com>
+ <b59395c4-855c-8527-91b1-547d1e790334@linux.intel.com> <20261223195744.2722427-1-rathodpriyank@google.com>
+ <4ace4090-4cde-5651-d85e-98f374aaf93c@linux.intel.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261229011431.249330-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI: Keep first-pass assignments when only optional
+ resources fail
+From: Priyank Rathod <rathodpriyank@google.com>
+To: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-syzbot ci has tested the following series
+Hi Ilpo,
 
-[v1] PCI/P2PDMA: Add interface for GPU DIO of sparse file
-https://lore.kernel.org/all/20261221112449.1079529-1-xue01.he@samsung.com
-* [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
+> But since it the first step already worked, all you need is sorting the
+> add_list/realloc_head by alignment while adding entries there should
+> help (with this series)? That might be enough to cover your case and
+> hopefully it won't trigger some regression (hard to predict if changing
+> order of allocations is enough to get some setup to break).
 
-and found the following issue:
-BUG: Bad page state in refill_objects
+Right -- on top of your Dec 9 series, alignment-sorting realloc_head
+would stop reassign_resources_sorted() from repacking the optional VF
+BARs in LIFO order.
 
-Full report is available here:
-https://ci.syzbot.org/series/9c2bb8e4-50e7-4f31-b60d-758880e2b801
+That said, keeping the pass-1 assignments via the
+!pci_required_resource_failed() early-exit path (removing head's
+entries from realloc_head) should also cover it without changing
+allocation order when a real fallthrough happens -- though your Dec 9
+series and pending assign_resources_sorted() rework handle it much more
+cleanly overall.
 
-***
+> Definitely put them on top of my series because my approach has much
+> cleaner restore. I'm not entirely sure what remains because the patch was
+> a mixture of things so I had to trouble in distangling what belongs to
+> which part of the change so I cannot say for sure how the other changes
+> turn out.
 
-BUG: Bad page state in refill_objects
+Sounds good -- I'll rebase onto your Dec 9 series, drop the save_head
+restore part, and split out only the remaining minimal piece cleanly.
+Once you push your pending rework to git.kernel.org in January, I'll be
+happy to test my SR-IOV + Expansion ROM repro against it too.
 
-tree:      vfs
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/vfs/vfs.git
-base:      b309d33ec57dd598b952e8a80e55d0e1b279b856
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/a875fa7f-fc10-4109-b1d6-3a93d0f0f26e/config
-
-BUG: Bad page state in process syz.2.55  pfn:1be661
-page does not match folio
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffffffffffffffff pfn:0x1be661
-ksm flags: 0x57ff00000000000(node=1|zone=2|lastcpupid=0x7ff)
-raw: 057ff00000000000 0000000000000000 00000000ffffffff ffffffffffffffff
-raw: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000000
-page dumped because: nonzero pincount
-page_owner tracks the page as allocated
-page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd2820(GFP_ATOMIC|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 23, tgid 23 (ksoftirqd/1), ts 52449282230
- post_alloc_hook+0x1f9/0x250
- get_page_from_freelist+0x220f/0x2280
- __alloc_frozen_pages_noprof+0x1fe/0x410
- allocate_slab+0x7d/0x5e0
- refill_objects+0x2d5/0x350
- __pcs_replace_empty_main+0x2c8/0x6c0
- __kmalloc_noprof+0x476/0x710
- ieee802_11_parse_elems_full+0x14b/0x2a10
- ieee80211_inform_bss+0x1b3/0x1150
- cfg80211_inform_single_bss_data+0xd9c/0x1be0
- cfg80211_inform_bss_data+0x25b/0x3be0
- cfg80211_inform_bss_frame_data+0x51a/0xae0
- ieee80211_bss_info_update+0x772/0xa30
- ieee80211_scan_rx+0x552/0xa40
- ieee80211_rx_list+0x407b/0x4c10
- ieee80211_rx_napi+0x1ad/0x3d0
-page last free pid 5682 tgid 5682 ts 52334786105 stack trace:
- __free_frozen_pages+0xc97/0xd90
- __slab_free+0x269/0x2c0
- qlist_free_all+0x99/0x100
- kasan_quarantine_reduce+0x148/0x160
- __kasan_slab_alloc+0x22/0x80
- kmem_cache_alloc_node_noprof+0x34f/0x600
- __alloc_skb+0x1db/0x7a0
- mld_newpack+0x165/0xcb0
- add_grec+0x119f/0x19d0
- mld_send_initial_cr+0x288/0x550
- ipv6_mc_dad_complete+0x87/0x410
- addrconf_dad_completed+0x8af/0xe60
- addrconf_dad_work+0xcf8/0x15c0
- process_scheduled_works+0xc3d/0x1630
- worker_thread+0xa47/0xfb0
- kthread+0x38b/0x480
-Modules linked in:
-CPU: 1 UID: 0 PID: 6163 Comm: syz.2.55 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- bad_page+0xdc/0x120
- free_tail_page_prepare+0x25b/0x3e0
- __free_frozen_pages+0x930/0xd90
- __slab_free+0x269/0x2c0
- qlist_free_all+0x99/0x100
- kasan_quarantine_reduce+0x148/0x160
- __kasan_slab_alloc+0x22/0x80
- __kmalloc_noprof+0x302/0x710
- copy_splice_read+0x16f/0xaa0
- splice_direct_to_actor+0x4b6/0xcb0
- do_splice_direct+0x195/0x290
- do_sendfile+0x52e/0x7c0
- __se_sys_sendfile64+0x144/0x1a0
- do_syscall_64+0x166/0x520
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fa2b4fa9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fa2b5e74028 EFLAGS: 00000246 ORIG_RAX: 0000000000000028
-RAX: ffffffffffffffda RBX: 00007fa2b5235fa0 RCX: 00007fa2b4fa9c99
-RDX: 0000000000000000 RSI: 0000000000000003 RDI: 0000000000000003
-RBP: 00007fa2b503b203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000080000001 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fa2b5236038 R14: 00007fa2b5235fa0 R15: 00007fff4998fbe8
- </TASK>
-BUG: Bad page state in process syz.2.55  pfn:1be660
-page: refcount:-1 mapcount:0 mapping:0000000000000000 index:0xffff8881be665000 pfn:0x1be660
-head: order:0 mapcount:0 entire_mapcount:1 nr_pages_mapped:0 pincount:0
-flags: 0x57ff00000000040(head|node=1|zone=2|lastcpupid=0x7ff)
-raw: 057ff00000000040 ffff888100041dc0 dead000000000100 0000000000000000
-raw: ffff8881be665000 0000000000100000 ffffffffffffffff 0000000000000000
-head: 057ff00000000040 ffff888100041dc0 dead000000000100 0000000000000000
-head: ffff8881be665000 0000000000100000 ffffffffffffffff 0000000000000000
-head: 057ff00000000000 0000000000000000 00000000ffffffff 0000000000000000
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000000
-page dumped because: nonzero _refcount
-page_owner tracks the page as allocated
-page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd2820(GFP_ATOMIC|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 23, tgid 23 (ksoftirqd/1), ts 52449282230
- post_alloc_hook+0x1f9/0x250
- get_page_from_freelist+0x220f/0x2280
- __alloc_frozen_pages_noprof+0x1fe/0x410
- allocate_slab+0x7d/0x5e0
- refill_objects+0x2d5/0x350
- __pcs_replace_empty_main+0x2c8/0x6c0
- __kmalloc_noprof+0x476/0x710
- ieee802_11_parse_elems_full+0x14b/0x2a10
- ieee80211_inform_bss+0x1b3/0x1150
- cfg80211_inform_single_bss_data+0xd9c/0x1be0
- cfg80211_inform_bss_data+0x25b/0x3be0
- cfg80211_inform_bss_frame_data+0x51a/0xae0
- ieee80211_bss_info_update+0x772/0xa30
- ieee80211_scan_rx+0x552/0xa40
- ieee80211_rx_list+0x407b/0x4c10
- ieee80211_rx_napi+0x1ad/0x3d0
-page last free pid 5682 tgid 5682 ts 52334786105 stack trace:
- __free_frozen_pages+0xc97/0xd90
- __slab_free+0x269/0x2c0
- qlist_free_all+0x99/0x100
- kasan_quarantine_reduce+0x148/0x160
- __kasan_slab_alloc+0x22/0x80
- kmem_cache_alloc_node_noprof+0x34f/0x600
- __alloc_skb+0x1db/0x7a0
- mld_newpack+0x165/0xcb0
- add_grec+0x119f/0x19d0
- mld_send_initial_cr+0x288/0x550
- ipv6_mc_dad_complete+0x87/0x410
- addrconf_dad_completed+0x8af/0xe60
- addrconf_dad_work+0xcf8/0x15c0
- process_scheduled_works+0xc3d/0x1630
- worker_thread+0xa47/0xfb0
- kthread+0x38b/0x480
-Modules linked in:
-CPU: 1 UID: 0 PID: 6163 Comm: syz.2.55 Tainted: G    B               syzkaller #0 PREEMPT(full) 
-Tainted: [B]=BAD_PAGE
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150
- bad_page+0xdc/0x120
- __free_frozen_pages+0xd3b/0xd90
- __slab_free+0x269/0x2c0
- qlist_free_all+0x99/0x100
- kasan_quarantine_reduce+0x148/0x160
- __kasan_slab_alloc+0x22/0x80
- __kmalloc_noprof+0x302/0x710
- copy_splice_read+0x16f/0xaa0
- splice_direct_to_actor+0x4b6/0xcb0
- do_splice_direct+0x195/0x290
- do_sendfile+0x52e/0x7c0
- __se_sys_sendfile64+0x144/0x1a0
- do_syscall_64+0x166/0x520
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fa2b4fa9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fa2b5e74028 EFLAGS: 00000246 ORIG_RAX: 0000000000000028
-RAX: ffffffffffffffda RBX: 00007fa2b5235fa0 RCX: 00007fa2b4fa9c99
-RDX: 0000000000000000 RSI: 0000000000000003 RDI: 0000000000000003
-RBP: 00007fa2b503b203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000080000001 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fa2b5236038 R14: 00007fa2b5235fa0 R15: 00007fff4998fbe8
- </TASK>
-
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
-
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+Thanks,
+Priyank
