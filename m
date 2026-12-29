@@ -1,56 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555450;
-	b=nThlLP4FlH8aVGqMEl+C2yE4xgS0FZT47e55eLcyEXWJNLdgWK/UfaC1QJrIvJTY3pjY
-	 OzjbZIDUx4eyoFebckaRvaFe0b/vPcha+5wf1zublUpeVtcbBBh86NKh/VBUHJDbqtK2V
-	 KoLs0/6ymZXULPuLwu8+O7nS3cx27XB+YanGrkSeQIu7TlH5tmMxxlvQnZnWUltlADKkJ
-	 tR1a/o9//YWieSaCXxDCqQ2iBfGoArIp4tfXMHh88nvlDOw3PjxErg3cFrPLcDz0aHV8E
-	 dKZbGsq8hGTelSvi1eDiWWl5SL+RCPBLQUuBl1nDplUQQxi0kNI2urufjhGi2HjoJ4A==
+	t=1798555822;
+	b=v93mgFAWfsAwSM8p09HIcFtL89Z9iHEDtKp/e5n2yXJfzqCdvPchOrTXQftOvzvQS4Yj
+	 SxJJFxniPF7g7rZW4Dm1vxdqEUjsr94q3sTcW4NAwDoWrdfD8ph0flrxHaCpF+5S2EocB
+	 jgbihgJSZYdRk/mOISfIN9DvYnNUhQPHsIxE5rKHCaj0Hy86xQIvWszh/4NkHUvEY/wvS
+	 ucG7iOwQgFn9o5WulCmgdoTV4yh5/a/4qFSEpi2DAAloz1nNY6XHp7JEYMvIyKWLwVw5v
+	 /C3pTmJVOL+IaU6ejMgQ7g1YiZpdMqMLY/0/qDjzXJM2YYyffMQ8Nubqz3nCJ66XoEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555450;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=i4kXIx2zTamP6X9j5c2nZlaEu+KD+Q6uNDg5Y72FnIM=;
-	b=0wXiSJhh60bpXPo7WQBroP6t7LoXui+oFw5wNotPMazLo+Sw0mOiBkOJFdgsHFMjBS4L
-	 RcX8lOrwpzvYEeevAo+140AzgTlSjr1hJ/e4FMYCBt0JSiSc/14V+GMFY2cgrg7h+Q0CQ
-	 5r8gnkAmwVYfaRhHjnWbf51qwkB/AkaG/Xi07EQS9077X0xCqW/25wrH0yrJMKZkw3Uvg
-	 gM93li5i16MwDuH3+B6QZtrlRvpNV4BfOQK4F1T5pEUAqMLUJjK0RpkU5KMMUUgnVvqRX
-	 lsITHMF5JvgvU0cOWNZij/vJUejQsTqscCmaO8D9T77PL7y+cSykgrds/LskuJMbMhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555822;
+	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5Rz9CkBlDYy5cKyGVmBep5MdK9NQ375coWEQUE0Wn0A=;
+	b=MtDPxf1soiXg5R8t8FoklxZzGZhV0E7ufFVGAJa5i8TX+ot6dFp+O+BYmFZXbfzfSPUt
+	 Ts6huPRLtBQ+4pv1LWfFEQdIA96snnLogqU1Cd4JMmluawLriJ7HJTXjvjiX444xd2Ft4
+	 O4KQmqSRp+M5iPSHfoNDkpACzxrReHERQ+/pwPlINZ5ni7Ma56TX9fonVIwWSN7FZXmvh
+	 s+hECDSlvUXQ+XmZlLRWWJJH22cpfLjwgOrbv/tzIYBNTTBZtTwjrDVSNrYiNxv4iAU53
+	 PjjVWffVmLzskg2QmC24CTDpIsxjSG0TWt0OUx9zeg0w4XntkukDRc3gGnp2iWWS38A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOGJnyrW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B0D606A31F
-	for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 14:44:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOGJnyrW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54EC61F000DB;
-	Tue, 29 Dec 2026 14:44:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555450;
-	bh=i4kXIx2zTamP6X9j5c2nZlaEu+KD+Q6uNDg5Y72FnIM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eOGJnyrWaYWpIrzyx1Q3pQjtqJRujrZXBCYsueb57kKPljTBgYWP+isgHDs8CdhIf
-	 6w0jqSgsEkAA598C9co3mZzObzmQSMiS7Ic7xJeOXUjdalfQqaIVjiMehnDR6KwFyX
-	 f3getBJsaZfpmYhm4T+B6UmQVKK7Pu2QiKMBUNp7tDipLaCwlZkuY6c1xtaMAx49Oy
-	 F+aNaxBwEzlvJb7JSjHbRYCC40CwNFiwaVUmbxWNltzquY3CCp6BADJ173eGsry77M
-	 X8pPXWSvaE8WtU/xa6+yg7Cov6JyK2+wr5Fe2B7dnxuhxwUAbFa2vWuESVIDgr78wh
-	 2tYgRKektutIg==
-Message-ID: <sashiko-outbox-291660@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: dwc: Rename 'dw_pcie_mask_msi()' to
- 'dw_pcie_detach_msi()'
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Manivannan Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261229143646.47343-1-manivannan.sadhasivam@oss.qualcomm.com>
-References: <20261229143646.47343-1-manivannan.sadhasivam@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F21B0606A31F
+	for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 14:50:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BEAA1F000DA;
+	Tue, 29 Dec 2026 14:50:17 +0000 (UTC)
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Johan Hovold <johan+linaro@kernel.org>
+Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org
+Subject: [PATCH] PCI: dwc: Bound dw_pcie_detach_msi() loops by num_ctrls
+Date: Tue, 29 Dec 2026 20:20:09 +0530
+Message-ID: <20261229145010.49253-1-manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,19 +50,50 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 14:44:09 +0000
+Content-Transfer-Encoding: 8bit
 
-> dw_pcie_mask_msi() is only detaching the chained MSI handlers from the
-> parent IRQs and not really masking the MSIs. So the API name is misleading
-> and conflates with the existing 'irq_mask/irq_unmask' callbacks.
->=20
-> So rename it to dw_pcie_detach_msi() to match its working.
->=20
-> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
-com>
+dw_pcie_detach_msi() walks the parent MSI IRQs up to MAX_MSI_CTRLS, but
+dw_pcie_msi_host_init() only attaches the chained handlers up to
+'num_ctrls' (pp->num_vectors / MAX_MSI_IRQS_PER_CTRL). On platforms that
+describe more "msiX" lines in DT than the driver's 'num_vectors' uses, such
+as qcom,pcie-sa8255p, the detach loop then touches parent IRQs that were
+never used.
 
-Sashiko has reviewed this patch and found no issues.
+Avoid this unnecessary work by bounding both loops by 'num_ctrls'.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229143646.4734=
-3-1-manivannan.sadhasivam@oss.qualcomm.com?part=3D1
+Fixes: db388348acff ("PCI: dwc: Convert struct pcie_port.msi_irq to an array")
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+---
+ drivers/pci/controller/dwc/pcie-designware-host.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+index 6461ece46759..df629d5df5da 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-host.c
++++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+@@ -239,9 +239,11 @@ EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
+ void dw_pcie_detach_msi(struct dw_pcie_rp *pp)
+ {
+ 	bool masked = false;
+-	u32 ctrl;
++	u32 ctrl, num_ctrls;
+ 
+-	for (ctrl = 0; ctrl < MAX_MSI_CTRLS; ctrl++) {
++	num_ctrls = pp->num_vectors / MAX_MSI_IRQS_PER_CTRL;
++
++	for (ctrl = 0; ctrl < num_ctrls; ctrl++) {
+ 		if (pp->msi_irq[ctrl] > 0) {
+ 			irq_set_chained_handler(pp->msi_irq[ctrl], NULL);
+ 			masked = true;
+@@ -251,7 +253,7 @@ void dw_pcie_detach_msi(struct dw_pcie_rp *pp)
+ 	if (masked)
+ 		synchronize_rcu();
+ 
+-	for (ctrl = 0; ctrl < MAX_MSI_CTRLS; ctrl++) {
++	for (ctrl = 0; ctrl < num_ctrls; ctrl++) {
+ 		if (pp->msi_irq[ctrl] > 0)
+ 			irq_set_handler_data(pp->msi_irq[ctrl], NULL);
+ 	}
+-- 
+2.53.0
+
