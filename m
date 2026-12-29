@@ -1,45 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555028;
-	b=0waOl3B1CoSHl8/KlaFnkm40Aiuy8PCnJqR3ucuju4Fp6+shfUay/tP4h+5o78re1nPi
-	 OrOpNnrz6IGQ3Kn4wdS+Kzeq/1KjPmq5VlhIxdjU3x+LmDVsOEocSjrfKTk2yNse0jYUL
-	 TQVugOsmkhiEd+EqfNCGs28fnL6+PAdMurF7ZAnvZN5Cb1yVB/uG4AK+OdBKkAGLDCgeH
-	 wERmtX4JJvNO8pyzM2bfErGKJ0MJhSVTwh0D6isjP59NAnnst2TWpTn52UF+AbLTv1Lv9
-	 swvGvsrPBL0LrqKzYqh1HOjR5eTLibg1sibH3iyorQy6S6D4nyaTW0gaMsGDVVn7DEg==
+	t=1798555354;
+	b=RQDdC4Bz4dYOExE4LURaUnhI0DXKIgjwum52tlTMTMUPAU5ZJ4PfTfs4CJaS9NB0tB7S
+	 +2bQ3zApEoz1uiD2FwgP2KPITraWFnXkijNfpqRKuIyolNxihDJg6nc2BF8fgO5osoGFK
+	 8fVCfmBXt93ksBaRFGnkdLQuWb8iB5nTbmEovObll/AWuJ0UIKlkfPXZgw5zqM5l4zfVK
+	 qQvH3HbMBGe6JVXKjj1YyVLMozPpGCLDtz5AhWW184YI6zgeCKnuhSUs/oZzrcqqHtcbI
+	 1eU8yE9yioqcr9uUOkzPqIpKbGH0Uu8eoghSTB6Y1TSSRS2wIAm8Foy8myb1mMTriEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555028;
-	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MO4VE1aG2Ghwpg1DMxPXlgg0sdMS9kvE63oYr9zuWmc=;
-	b=JOwI5Zbx1CUxuBnVmYvozao0xt/v9zE/r53Ik2fSNwqE7S8QpgJvBWK2KVv/FtrfEGeJ
-	 mll3cztZmxS0EOFRcK5ckKxDXbZNdaCpp4RRrJ71qtK5wogTHJxczrnoKBjB5iczh2zjZ
-	 h0DNHjgPeRe7PRB3I1NsWhz6QKZh/Z7CY7ytFnonr2RsGPGO1gSLk9BOGuLLX/cy65sbd
-	 VPcIq1DPd9ucHWvAQ9tM/Zm0ewDi59AIe96qB3EkriShh1sPHuJAWSnDpm0QKKle45M9z
-	 +TeV/kVj/FzOf/1+Rnvyy1JXX09D3f/fyNv+cPVw94OpAho5wElqFrAFmGtBZnAct+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555354;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=T4WB5OPHXZlEyTGiMm+l+6CjjmfWy8gYadXDDTNgOXo=;
+	b=u9NEt+FSVJ7nVrttiX0otPuIm0rb4vOMIPJOCNyvsVedUR6qOB+U0NPFemvgJtTVGWUy
+	 nhJ/mvGoy42PM2kBvE+xMu0B8Ov4bEOvn/F4WHWTxcA9ywPAcw3u1DqhlYdwpkKcOGHY+
+	 vQfWvTgFYD75EudpfL/w/XCd1+p6c3OQ/LXumhshONMxHYyIu86DEtVAb3VRvSvyOAhUk
+	 EpXWmO+3E4Ae0j8MJYyZyBouNwx985Ju1NTbP9TWvDFzZyOVTH/jMeCmlLvAxadrv8rvR
+	 yDKvtyactjeDH/0d3hXsEhGN5WxJUSnBPMwSiwGU5AK9pz4b4uLAJaPHuRSKCFDY6PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFl9gSVQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF442606A31F;
-	Tue, 29 Dec 2026 14:37:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F09221F000D9;
-	Tue, 29 Dec 2026 14:37:04 +0000 (UTC)
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Jingoo Han <jingoohan1@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	linux-pci@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] PCI: dwc: Rename 'dw_pcie_mask_msi()' to 'dw_pcie_detach_msi()'
-Date: Tue, 29 Dec 2026 20:06:45 +0530
-Message-ID: <20261229143646.47343-1-manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3581E606A31F;
+	Tue, 29 Dec 2026 14:42:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFl9gSVQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31E11F000DA;
+	Tue, 29 Dec 2026 14:42:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798555354;
+	bh=T4WB5OPHXZlEyTGiMm+l+6CjjmfWy8gYadXDDTNgOXo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jFl9gSVQrLrYqpzcPuZ9jk4oaHeJ/aQrAcxRoFHea8jCZ8T5KgxseTHW2QTZLacch
+	 zYMCtmuLWdGz0gD3/TOzsu6+ZO1sAiKAaO4ddeGSPXxtGGqRbKdK0jw/1dTeiJHGqv
+	 nNvhPvcGTPloS7oiVkYBrm9KWv2srqqONGrJ1xM9zTp1wzwi3+IJExnDeI+oYiPAey
+	 3YoXcGSh0bqAaMvOnhiAaeHuYMEwnnZGjuT69g0nyqjIVA7n7ja/3LrFP7tJzIvjPH
+	 DpGDRhQ3kpXn1byyYpnu2Nc0nM6bzZ8cwYkhKKhKhBPXxik381gQmIlJwrj4KFTvHV
+	 wuYSF0eQAfrSw==
+Message-ID: <ec36b004-2237-4861-bcb2-71bc92976a8c@kernel.org>
+Date: Tue, 29 Dec 2026 08:42:32 -0600
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -49,92 +51,43 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
+ Root Ports
+To: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>,
+ Marco Sousa <marcomsousa@gmail.com>, Joe Curzone <jcurzone@gmail.com>
+References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+Content-Language: en-US
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-dw_pcie_mask_msi() is only detaching the chained MSI handlers from the
-parent IRQs and not really masking the MSIs. So the API name is misleading
-and conflates with the existing 'irq_mask/irq_unmask' callbacks.
 
-So rename it to dw_pcie_detach_msi() to match its working.
 
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
----
- drivers/pci/controller/dwc/pcie-designware-host.c | 8 ++++----
- drivers/pci/controller/dwc/pcie-designware.h      | 4 ++--
- drivers/pci/controller/dwc/pcie-qcom.c            | 2 +-
- 3 files changed, 7 insertions(+), 7 deletions(-)
+On 12/28/26 3:44 PM, Mario Limonciello (AMD) wrote:
+> On some AMD platforms, a runtime-suspended Root Port used for USB4 PCIe
+> tunneling cannot deliver its own PME as an MSI. The PME for this root
+> port is internally shadowed while in D3 and doesn't get properly updated.
+> It returns Unsupported Request for the MSI write while the Root Port is
+> in D3hot.
+> 
+> On some platforms this triggers DPC, which disables the tunneled link,
+> so a device hot-plugged in this state never enumerates.  This needs to
+> be investigated separately.
+> 
+I got an explanation for this from HW team.  See 7.9.14.3:
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index a5f3ee85b3b7..6461ece46759 100644
---- a/drivers/pci/controller/dwc/pcie-designware-host.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -228,7 +228,7 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp)
- EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
- 
- /**
-- * dw_pcie_mask_msi - Detach and mask the chained MSI parent interrupt(s)
-+ * dw_pcie_detach_msi - Detach the chained MSI handler(s)
-  * @pp: DWC PCIe RP private data
-  *
-  * Detach the chained MSI handler(s), which masks the parent IRQ line(s),
-@@ -236,7 +236,7 @@ EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
-  * dw_pcie_free_msi()). Safe for the shutdown() path, where PCI devices
-  * and their MSI descriptors are not removed.
-  */
--void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
-+void dw_pcie_detach_msi(struct dw_pcie_rp *pp)
- {
- 	bool masked = false;
- 	u32 ctrl;
-@@ -256,11 +256,11 @@ void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
- 			irq_set_handler_data(pp->msi_irq[ctrl], NULL);
- 	}
- }
--EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
-+EXPORT_SYMBOL_GPL(dw_pcie_detach_msi);
- 
- void dw_pcie_free_msi(struct dw_pcie_rp *pp)
- {
--	dw_pcie_mask_msi(pp);
-+	dw_pcie_detach_msi(pp);
- 
- 	irq_domain_remove(pp->msi_irq_domain);
- }
-diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
-index f5ed1c16256e..e98d2e382592 100644
---- a/drivers/pci/controller/dwc/pcie-designware.h
-+++ b/drivers/pci/controller/dwc/pcie-designware.h
-@@ -908,7 +908,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp);
- void dw_pcie_msi_init(struct dw_pcie_rp *pp);
- int dw_pcie_msi_host_init(struct dw_pcie_rp *pp);
- void dw_pcie_free_msi(struct dw_pcie_rp *pp);
--void dw_pcie_mask_msi(struct dw_pcie_rp *pp);
-+void dw_pcie_detach_msi(struct dw_pcie_rp *pp);
- int dw_pcie_setup_rc(struct dw_pcie_rp *pp);
- int dw_pcie_host_init(struct dw_pcie_rp *pp);
- void dw_pcie_host_deinit(struct dw_pcie_rp *pp);
-@@ -939,7 +939,7 @@ static inline int dw_pcie_msi_host_init(struct dw_pcie_rp *pp)
- static inline void dw_pcie_free_msi(struct dw_pcie_rp *pp)
- { }
- 
--static inline void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
-+static inline void dw_pcie_detach_msi(struct dw_pcie_rp *pp)
- { }
- 
- static inline int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
-diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-index 656541d89bf5..283a1981369d 100644
---- a/drivers/pci/controller/dwc/pcie-qcom.c
-+++ b/drivers/pci/controller/dwc/pcie-qcom.c
-@@ -2505,7 +2505,7 @@ static void qcom_pcie_shutdown(struct platform_device *pdev)
- 		disable_irq(pcie->global_irq);
- 
- 	if (pci->pp.use_imsi_rx)
--		dw_pcie_mask_msi(&pci->pp);
-+		dw_pcie_detach_msi(&pci->pp);
- 
- 	if (!pcie->cfg->firmware_managed && !pci->suspended)
- 		dw_pcie_suspend_noirq(pci, true);
--- 
-2.53.0
+"DPC is enabled and is triggered when the downstream port detects an 
+unmasked uncorrectable error or when the downstream port receives an 
+ERR_FATAL message".
 
+That is - Trigger of 01b limits only the *received* error messages to fatal.
+
+Any unmasked uncorrectable error the ROOT PORT ITSELF detects triggers 
+the DPC, *no matter the severity*.
