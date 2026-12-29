@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519670;
-	b=itZSLKFu/pdnBjP1gqk7PYfVI7ylSlBzyKf4y7lsvrHpao/r2L18f1DAJJNErgF2SRbc
-	 8eImiT7VZ7bx7sCSayhRb7nsRGr/p9vd1KCcaTnc0BaYr/fSe8Dw84rAM2imuaGZnJf6C
-	 Tsmkwnc5PR7VzrHcP6q0tn6iuifUP25wHMnBe6C6uXIBye28l4fPdbeeanqnkhh5BVWJQ
-	 plfINSkKZ3WpZKl57f6/ba9O09k7NrmsSWzaWsJlzSSmJaqGFVMj/zx2rRMEy1ShV3MFt
-	 mR49njIRthFvGBhKwS0BhEvF/OWTxncxdHTP3w+nBbLOgrk61rzfzYuBhIwgF7xWbLg==
+	t=1798528379;
+	b=DN5/LyctnkBtuNS+4GFJTne4kM0Dg+haDgYzSLk0p6+ho5krMUkKKWCNlsCzpzTUdnWL
+	 54hIfl0/NDUmBVatG2YHJUogpGs7IolxsyLj18NN9EkeuG1+pvxnEIjpt+Gq2EC27WGen
+	 Da5qc4AgyzB85yHTPNX8y6yn8XB7cpHWnSRLgYazSSluTYSjCAK5PDzxKucQ5CGCsKebz
+	 RENGTIcLiJZ4jL61uJuPpB/69+tOZFZ7x/iLb9A3mWRs/GsWkwdmoohJ1oz2hTuNdPpA5
+	 XaZL84cmB4ESgxVG+KtB/TU49SQKNoEGQavPU2Rihe3fCmCgQdZChBoBQzHBJFJKkfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519670;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ha0unps81bFFbLGM0tptuQahMT0Gps+q7jRvKef6Hgs=;
-	b=kcojgYNt8bCHUI+NjXFmLNv3vQ83yTK0HSI6bd4Xlq+HwIOc4E29DxnBMlz5T8B/h6OV
-	 JmmoRvmMlqtBealXcAns/fZVZLC7Kl3W4mOKhxGbBQK5YLONH3ek7nAfrQUH1RCuzuqeM
-	 Sk3oSZKzFGJ4kbUOeXUm11v1n48L8RU4LifbNetUaSlb62j8LTYWcYd8BAayEYUaabX9G
-	 abfAcm0kd7ZyNuZnuhFqJo9+7QhIQVdGF+z7PXvJPUYPBj7o0FaF4e1WGSOrNLlt3P52E
-	 PvjNSyRmaaHkY9UKWN5HZo8S9rMjNk+iJexcbYgrlQqA4kgbZc6XswozaUr6H7ZjQMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528379;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=lGxrHggklDeY2pQamRgaeqKdPp/geWi/JtYxS2jRo1s=;
+	b=gyHX5F294boSavtY2/VhwRfCCX2zbeilkLPYj5VnE9uDTmACfoiK6dtRSoUsuLnKtjCL
+	 wY36dJEN8n/t+wJAmbzyML2gjsPRSBjOADd4eNRPYsnkulzPmb6+BBAQNOHE4N0sBSaSl
+	 b8Y0Nav3aij3oSF3pMLqBOF/h9iNzxqq7YwIXHcLAJa6cE9Ji4CDCOlvzDGW8zW7R1q3c
+	 GkshaPvEIMXh12b2ZKJJslyRrDnYybgjvH693zcDkto7+1tvw10TI92eJ+uURyrtzt0wY
+	 8iMIGBDqtJRUYaQAlBaacjxWPyKOQZzrxKI2vvxl3lBLIhaumfPi63ZiEdCmfZofYBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G+u+byRO;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSHEI6jc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589C0606A31F;
-	Tue, 29 Dec 2026 04:47:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589C0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4B9606A31F;
+	Tue, 29 Dec 2026 07:12:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G+u+byRO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798519669; x=1830055669;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Ha0unps81bFFbLGM0tptuQahMT0Gps+q7jRvKef6Hgs=;
-  b=G+u+byRONO7QiRMfXidcZ8sQ4wUj/ohPMWXSizgwcqu0Vj8kbesnjgk3
-   e8f3rg0cnmCIPAnhICWxm4waxIbG0zA3d2iWBmdmWWaA1NNHgKpjuz+6Q
-   Dd2LAs+gbrj9DfiBeFQdHhz2SbRPps3DYi9G5nHGg7NhddZSGmxvH+kzu
-   +Y/V6RPxeN30tRG1/gM+DdZNlR0ZOfcCKQzdd0ZxOGBMEDIAmR3supRtI
-   CB5tMbN131Jn3aD5igRN+Q4FXqE69//Dk+clk82tuStbC4R3Wb7pHeMmC
-   HVIJTPy7vb1la1eQpntGwa1CM34QPSe6Dw3z2sUY+9IZGISNYmR4zVCuW
-   A==;
-X-CSE-ConnectionGUID: zzlLu/xSRSCHAwvfxbZwuQ==
-X-CSE-MsgGUID: f9pOHqWZSN2/HYybMKTu4w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7512805"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7512805"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 20:47:49 -0800
-X-CSE-ConnectionGUID: h9pztFajR4aQNyc088/VWA==
-X-CSE-MsgGUID: kQtLEtPMQIebKwRIP4LuVQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20543573"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 28 Dec 2026 20:47:46 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiP7f-0000000043r-3yl5;
-	Tue, 29 Dec 2026 04:47:43 +0000
-Date: Tue, 29 Dec 2026 05:47:32 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Bjorn Helgaas <helgaas@kernel.org>, westeri@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>
-Subject: Re: [PATCH v3 2/3] PCI/PME: Allow quirks to disable PME interrupts
- while suspended
-Message-ID: <20261229053710.xjtvHQki-lkp@intel.com>
-References: <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSHEI6jc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9005D1F000D9;
+	Tue, 29 Dec 2026 07:12:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798528379;
+	bh=lGxrHggklDeY2pQamRgaeqKdPp/geWi/JtYxS2jRo1s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GSHEI6jcpDOfzpRbBCKHrACRx3hJA1pIG/fKzdRNpS7okivII9PNUVTWe/h3clgms
+	 /TNkYmGvTTdmWCAK0yDNUVH0nTZdHjUGRSHe7U4irGp8Ovd+aHftf8OK32Qb73LpSi
+	 KCS70vfXxypWkSZvSXbk2jbBWGbocaZo+Ss13jv/yi+LGhisYUaW14bDnpBi7h8VvU
+	 WEYVgV0rb+FPpiFzjwKAFQ6GmGztw+76i22ZcwHKgI9mO8xZJcxnZq6sOkDoKqnQ1u
+	 WgGXOZvHLReIvq8thEymfGbuYvYcRXIsOtHSo9fuzqrDKHYKGOvTyhl7b4AJuhb8lh
+	 PlxbvB+SLf4SA==
+Date: Tue, 29 Dec 2026 12:42:50 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: "Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+	Linus Walleij <linusw@kernel.org>, rathodpriyank@google.com, linux-pci@vger.kernel.org, 
+	imx@lists.linux.dev, frank.li@nxp.com, hongxing.zhu@nxp.com, 
+	Sherry Sun <sherry.sun@nxp.com>
+Subject: Re: [PATCH v3] PCI: Release the WAKE# GPIO if wake IRQ setup fails
+Message-ID: <azNX38WDKqvqPeey@debian>
+References: <20261229-pci_wake-v3-1-a94604f0545e@nxp.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -88,60 +60,97 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261229-pci_wake-v3-1-a94604f0545e@nxp.com>
 
-Hi Mario,
+On Tue, Dec 29, 2026 at 11:10:10AM +0800, Sherry Sun (OSS) wrote:
+> From: Sherry Sun <sherry.sun@nxp.com>
+> 
+> pci_configure_of_wake_gpio() stores the GPIO descriptor before setting
+> up the dedicated wake IRQ. If IRQ setup fails, the device retains the
+> GPIO until removal and pdev->wake remains set even though no WAKE# IRQ
+> is available.
+> 
+> Return the setup error from pci_configure_wake_irq() and release the
+> GPIO on failure. Store the descriptor in pdev->wake only after the IRQ
+> has been registered and its trigger type configured successfully.
+> 
+> Fixes: 071e245ab749c ("PCI: Add support for PCIe WAKE# interrupt")
+> Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
+> Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+> ---
+> Changes in v3:
+> - Use `||` check in pci_configure_of_wake_gpio() as suggested by Priyank.
+> - Collect reviewed-by tag.
+> - Link to v2: https://lore.kernel.org/r/20261224-pci_wake-v2-1-9f7f9d86029a@nxp.com
+> 
+> Changes in v2:
+> - Separate this patch from the V1 patch set into an independent patch.
+> - Use if (!dev-wake) instead of if (!dn) in pci_remove_of_wake_gpio() as
+>   suggested by Priyank.
+> - Link to v1: https://lore.kernel.org/r/20261222-pci_wake-v1-0-1079aef6697d@nxp.com
+> ---
+>  drivers/pci/of.c | 26 +++++++++++++++-----------
+>  1 file changed, 15 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/pci/of.c b/drivers/pci/of.c
+> index 03181e472f77..87882bd5a14b 100644
+> --- a/drivers/pci/of.c
+> +++ b/drivers/pci/of.c
+> @@ -589,14 +589,14 @@ int of_irq_parse_and_map_pci(const struct pci_dev *dev, u8 slot, u8 pin)
+>  }
+>  EXPORT_SYMBOL_GPL(of_irq_parse_and_map_pci);
+>  
+> -static void pci_configure_wake_irq(struct pci_dev *pdev, struct gpio_desc *wake)
+> +static int pci_configure_wake_irq(struct pci_dev *pdev, struct gpio_desc *wake)
+>  {
+>  	int ret, wake_irq, irq_type;
+>  
+>  	wake_irq = gpiod_to_irq(wake);
+>  	if (wake_irq < 0) {
+>  		pci_err(pdev, "Failed to get wake IRQ: %d\n", wake_irq);
+> -		return;
+> +		return wake_irq;
+>  	}
+>  
+>  	/*
+> @@ -616,7 +616,7 @@ static void pci_configure_wake_irq(struct pci_dev *pdev, struct gpio_desc *wake)
+>  	ret = dev_pm_set_dedicated_wake_irq(&pdev->dev, wake_irq);
+>  	if (ret < 0) {
+>  		pci_err(pdev, "Failed to set WAKE# IRQ: %d\n", ret);
+> -		return;
+> +		return ret;
+>  	}
+>  
+>  	irq_type = gpiod_is_active_low(wake) ? IRQ_TYPE_LEVEL_LOW :
+> @@ -625,10 +625,11 @@ static void pci_configure_wake_irq(struct pci_dev *pdev, struct gpio_desc *wake)
+>  	if (ret < 0) {
+>  		dev_pm_clear_wake_irq(&pdev->dev);
+>  		pci_err(pdev, "Failed to set irq_type: %d\n", ret);
+> -		return;
+> +		return ret;
+>  	}
+>  
+>  	device_init_wakeup(&pdev->dev, true);
+> +	return 0;
+>  }
+>  
+>  void pci_configure_of_wake_gpio(struct pci_dev *dev)
+> @@ -636,7 +637,7 @@ void pci_configure_of_wake_gpio(struct pci_dev *dev)
+>  	struct device_node *dn = pci_device_to_OF_node(dev);
+>  	struct gpio_desc *gpio;
+>  
+> -	if (!dn && !dev->wake)
+> +	if (!dn || dev->wake)
 
-kernel test robot noticed the following build warnings:
+This is a pre-existing bug and should be fixed separately. With this moved out
+of this patch,
 
-[auto build test WARNING on a79543c10b2022bbe6bc557a4c2f945f3b959e9e]
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mario-Limonciello-AMD/PCI-portdrv-Refresh-saved-state-after-resuming-port-services/20261228-154433
-base:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-patch link:    https://lore.kernel.org/r/20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a%40kernel.org
-patch subject: [PATCH v3 2/3] PCI/PME: Allow quirks to disable PME interrupts while suspended
-config: arm64-randconfig-r2301-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229053710.xjtvHQki-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229053710.xjtvHQki-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229053710.xjtvHQki-lkp@intel.com/
-
-sparse warnings: (new ones prefixed by >>)
->> drivers/pci/pcie/pme.c:526:29: sparse: sparse: restricted pci_power_t degrades to integer
-   drivers/pci/pcie/pme.c:526:69: sparse: sparse: restricted pci_power_t degrades to integer
-   drivers/pci/pcie/pme.c:572:29: sparse: sparse: restricted pci_power_t degrades to integer
-   drivers/pci/pcie/pme.c:572:69: sparse: sparse: restricted pci_power_t degrades to integer
-
-vim +526 drivers/pci/pcie/pme.c
-
-   516	
-   517	static int pcie_pme_suspend_noirq(struct pcie_device *srv)
-   518	{
-   519		struct pcie_pme_service_data *data = get_service_data(srv);
-   520		struct pci_dev *port = srv->port;
-   521	
-   522		if (!port->no_d3_pme_irq || port->skip_bus_pm ||
-   523		    !pci_power_manageable(port))
-   524			return 0;
-   525	
- > 526		if (pci_target_state(port, device_may_wakeup(&port->dev)) < PCI_D3hot)
-   527			return 0;
-   528	
-   529		if (pcie_pme_disable_interrupt(port, data, true)) {
-   530			synchronize_hardirq(srv->irq);
-   531			cancel_work_sync(&data->work);
-   532		}
-   533	
-   534		return 0;
-   535	}
-   536	
+- Mani
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+மணிவண்ணன் சதாசிவம்
