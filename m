@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798532652;
-	b=axBUdEQdRkOUeQJhUiBFaIXNx7fFPzooLul7Jl4zcixn0xizCXJsMT9fK75btGqk2X/V
-	 OQ//5diCExxPcpw0PXBB4awBQ7atDjcjShkvSLGuV67jqxkp5xjksIpqPFdJ6NNDfpJmv
-	 MErjBs8zWg7IiA5rsJI1aQ1U60oZKmpIiZLfKypl67zR53YTk2QLgwR8/zVHDDjN666ka
-	 vB+88Lp3Hpyo6TxBB6Zy8EJMjZQPdGYFS04Q6nYgUbEh8uxC2LumP2IID5HsTCry1OsIi
-	 kI7r0svhPtxztk7O9Wm4cYVU7LoWhdsj1jXy2WgU4mLXcq7dIffkqygDe5+G23UIVkg==
+	t=1798543087;
+	b=T9FCSeIw8JBdlidKNXR5GQGL0RoB4coVqKsqAJpiWZ4JwX39A/wq9XDcL3KwNlIamyvm
+	 M8T2fwZXQ96sQEmdzTfU4HIle4sA3nco7p1ZAIbLe3+ZAnIg1R56JX7tQmKQvpvM/Gz6t
+	 DhvZdzvqyuAKE8JtkpmaMKVyQGAB5l5oaBRaSb0V/fg+Yu0ieVswLvadbGNtxdTkxnNc9
+	 GJAHQIFUu+Ww/cYDnpkW+CQGxYtWZg9/7Yl8LvGGTsgYJUYaeaNL2Ifl1BDDIj7n1b1YC
+	 xlIaaupSgBm1wwNrHu1hT6JvQuRyhHbM8PY/6ieqwZwzduRCJtx75CNVLSapH37VGbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532652;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543087;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=i5R53opGNcXRECWBxfWSrKm3EvSvXLNgAnosp2n2oGU=;
-	b=u0sApEthfVa243s4fvbRru6CaIQWxESGENn6mx1Q9UrjMVgofD+Owaqq/pfVqHTty0X4
-	 c6xBX3s5zn339zSymXp57DOsIfz9eGNiIFvOEWz5WOHhl6i33hR0HI67Cp8iwgkgl+P6Q
-	 HqsRO5YrMxX5fRHbgvXA2ZiNEgmpoYy4xKcX9ryl3GHdNc5NNGw1MBQ6MCh8vaVEaBINc
-	 z3lpt0CMayQ2TZmry8/Ri0sOZMX2q9O6znFFxHsbsqcWZKRVDwgdBf2jzOxGtJEz1GZiX
-	 Hvwfs3GKmEyHSUJIKLgC6owJVLaUuDKB+sFidw8fyHBlx0uztA9E4j7GbvFln32Rlzg==
+	bh=4BLJO9Y7FhIChb89mcgCF7z/mpn+t6yqhYzU50fowco=;
+	b=AB1HdalasOSpvQ4beGz2smaSfJFyVPw6zkG0VQcAtFEA5PgbL3BUFnhjvu5AYW/qMTQo
+	 STSLZGeZoS073xipwI6GNGwq5XJTR3ZzhAQcULDdFD9U7cmJLjLUlUeusrkSXa7aBKKR3
+	 +gx1myA1Y7Ct/JeUe/oqcQwksa3CBNWmXPeZ4tTSC/pUBZYH8yedv3JHWBS6AKkp5ucwc
+	 C8pIGJVM7R1C/nsloxMyfnutbBgEkQn0vB/Y45AiVMg7jtvjd0nJBBkEsFW8LrxL/aptA
+	 nSa7OQKxaTTv+i2kYaO/oFZf2Tn8i5jDxD/yW2dpEZXk9wQfhHqUOt6p9nKA5dMQL7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1AjAkDr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C792606A31F;
-	Tue, 29 Dec 2026 08:24:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1AjAkDr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C45C31F000D9;
-	Tue, 29 Dec 2026 08:24:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798532652;
-	bh=i5R53opGNcXRECWBxfWSrKm3EvSvXLNgAnosp2n2oGU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J1AjAkDrp7+GpEXwXLQG0m2oUyofjrivu/Hvned0Awf0hNuJsCdaZhlhW5NmFFykA
-	 Mzed6gVhJzEQU/fTAyHoKubL4QzlVmm//f3YHI7lqnDU4Cg8tfzt+3q6f4oirR4CyF
-	 dxGny1SoIHckjKPB4iNOqwAp70SRP1EKPKSvqcjZqS73HXo656D1itQxy1USr7q/fL
-	 tB5Ou0LT2qtqvIgrT5QQJnUTQL/3MKNDaAEaW+KYp1gAJLnUjT1NA1FF0Rcue35Fp6
-	 4yMtpDDLedjcCyGOip/pValxQxaRjIxDUKv3p1FQ9a2n1c01mFFktuDMaJT78uetFx
-	 LQ9f4PE/zsA3Q==
-Date: Tue, 29 Dec 2026 10:24:08 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Linux PCI <linux-pci@vger.kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Linux ACPI <linux-acpi@vger.kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: Re: [PATCH v3 2/2] PCI: acpiphp: Avoid acpi_scan_lock deadlock in
- acpiphp_disable_slot()
-Message-ID: <20261229082408.GD2848@qnap.lan>
-References: <2437768.ElGaqSPkdT@rafael.j.wysocki>
- <14165301.uLZWGnKmhe@rafael.j.wysocki>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A6D606A31F;
+	Tue, 29 Dec 2026 11:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1A6D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id B50D6F61;
+	Tue, 29 Dec 2026 12:17:56 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 947B16047DFD; Tue, 29 Dec 2026 12:17:56 +0100 (CET)
+Date: Tue, 29 Dec 2026 12:17:56 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: "Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] PCI/PME: Allow quirks to disable PME interrupts
+ while suspended
+Message-ID: <azOW5OYA3l3Qord1@wunner.de>
+References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+ <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,23 +61,32 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <14165301.uLZWGnKmhe@rafael.j.wysocki>
+In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
 
-On Mon, Dec 28, 2026 at 04:14:27PM +0100, Rafael J. Wysocki wrote:
-> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> 
-> Acquiring acpi_scan_lock unconditionally in acpiphp_disable_slot() may
-> cause a deadlock with acpiphp_unregister_hotplug_slot() to occur because
-> the kernfs lock of the "power" slot attribute in sysfs is held when
-> acpiphp_disable_slot() runs.  The same kernfs lock is acquired by
-> acpiphp_unregister_hotplug_slot() under acpi_scan_lock.
-> 
-> Make acpiphp_disable_slot() use acpi_scan_lock_acquire_sysfs() instead of
-> acpi_scan_lock_acquire() to address that.
-> 
-> Fixes: 21369c77477a ("ACPI / hotplug / PCI: Execute _EJ0 under the ACPI scan lock")
-> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+On Mon, Dec 28, 2026 at 03:44:34PM -0600, Mario Limonciello (AMD) wrote:
+> Add a per-device no_d3_pme_irq flag to struct pci_dev and runtime PM
+> callbacks to pcie_pme_driver so PCI quirks can keep native PCIe PME
+> enabled while a Root Port is in D0 (preserving in-band PM_PME handling
+> from downstream devices) while disabling PMEIE and clearing
+> PCI_EXP_RTSTA_PME across runtime suspend and system suspend.
+[...]
+>  drivers/pci/pci-driver.c   |   8 +-
+>  drivers/pci/pci.c          |   2 +-
+>  drivers/pci/pci.h          |   1 +
+>  drivers/pci/pcie/pme.c     | 198 ++++++++++++++++++++++++++++++++++++++++-----
+>  drivers/pci/pcie/portdrv.c |   9 +++
+>  drivers/pci/pcie/portdrv.h |   3 +
+>  include/linux/pci.h        |   1 +
+>  7 files changed, 202 insertions(+), 20 deletions(-)
 
-Reviewed-by: Mika Westerberg <westeri@kernel.org>
+192 additional LoC?  This looks extremely intrusive for a quirk.
+If you have the need to change registers on suspend and resume,
+you can always use a suspend_late / resume_early fixup.  Have you
+considered that as an alternative to adding another flag to struct
+pci_dev?
+
+Thanks,
+
+Lukas
