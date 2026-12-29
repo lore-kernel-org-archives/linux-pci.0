@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555354;
-	b=RQDdC4Bz4dYOExE4LURaUnhI0DXKIgjwum52tlTMTMUPAU5ZJ4PfTfs4CJaS9NB0tB7S
-	 +2bQ3zApEoz1uiD2FwgP2KPITraWFnXkijNfpqRKuIyolNxihDJg6nc2BF8fgO5osoGFK
-	 8fVCfmBXt93ksBaRFGnkdLQuWb8iB5nTbmEovObll/AWuJ0UIKlkfPXZgw5zqM5l4zfVK
-	 qQvH3HbMBGe6JVXKjj1YyVLMozPpGCLDtz5AhWW184YI6zgeCKnuhSUs/oZzrcqqHtcbI
-	 1eU8yE9yioqcr9uUOkzPqIpKbGH0Uu8eoghSTB6Y1TSSRS2wIAm8Foy8myb1mMTriEA==
+	t=1798555450;
+	b=nThlLP4FlH8aVGqMEl+C2yE4xgS0FZT47e55eLcyEXWJNLdgWK/UfaC1QJrIvJTY3pjY
+	 OzjbZIDUx4eyoFebckaRvaFe0b/vPcha+5wf1zublUpeVtcbBBh86NKh/VBUHJDbqtK2V
+	 KoLs0/6ymZXULPuLwu8+O7nS3cx27XB+YanGrkSeQIu7TlH5tmMxxlvQnZnWUltlADKkJ
+	 tR1a/o9//YWieSaCXxDCqQ2iBfGoArIp4tfXMHh88nvlDOw3PjxErg3cFrPLcDz0aHV8E
+	 dKZbGsq8hGTelSvi1eDiWWl5SL+RCPBLQUuBl1nDplUQQxi0kNI2urufjhGi2HjoJ4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555354;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=T4WB5OPHXZlEyTGiMm+l+6CjjmfWy8gYadXDDTNgOXo=;
-	b=u9NEt+FSVJ7nVrttiX0otPuIm0rb4vOMIPJOCNyvsVedUR6qOB+U0NPFemvgJtTVGWUy
-	 nhJ/mvGoy42PM2kBvE+xMu0B8Ov4bEOvn/F4WHWTxcA9ywPAcw3u1DqhlYdwpkKcOGHY+
-	 vQfWvTgFYD75EudpfL/w/XCd1+p6c3OQ/LXumhshONMxHYyIu86DEtVAb3VRvSvyOAhUk
-	 EpXWmO+3E4Ae0j8MJYyZyBouNwx985Ju1NTbP9TWvDFzZyOVTH/jMeCmlLvAxadrv8rvR
-	 yDKvtyactjeDH/0d3hXsEhGN5WxJUSnBPMwSiwGU5AK9pz4b4uLAJaPHuRSKCFDY6PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555450;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=i4kXIx2zTamP6X9j5c2nZlaEu+KD+Q6uNDg5Y72FnIM=;
+	b=0wXiSJhh60bpXPo7WQBroP6t7LoXui+oFw5wNotPMazLo+Sw0mOiBkOJFdgsHFMjBS4L
+	 RcX8lOrwpzvYEeevAo+140AzgTlSjr1hJ/e4FMYCBt0JSiSc/14V+GMFY2cgrg7h+Q0CQ
+	 5r8gnkAmwVYfaRhHjnWbf51qwkB/AkaG/Xi07EQS9077X0xCqW/25wrH0yrJMKZkw3Uvg
+	 gM93li5i16MwDuH3+B6QZtrlRvpNV4BfOQK4F1T5pEUAqMLUJjK0RpkU5KMMUUgnVvqRX
+	 lsITHMF5JvgvU0cOWNZij/vJUejQsTqscCmaO8D9T77PL7y+cSykgrds/LskuJMbMhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFl9gSVQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOGJnyrW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3581E606A31F;
-	Tue, 29 Dec 2026 14:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B0D606A31F
+	for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 14:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFl9gSVQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31E11F000DA;
-	Tue, 29 Dec 2026 14:42:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOGJnyrW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54EC61F000DB;
+	Tue, 29 Dec 2026 14:44:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555354;
-	bh=T4WB5OPHXZlEyTGiMm+l+6CjjmfWy8gYadXDDTNgOXo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jFl9gSVQrLrYqpzcPuZ9jk4oaHeJ/aQrAcxRoFHea8jCZ8T5KgxseTHW2QTZLacch
-	 zYMCtmuLWdGz0gD3/TOzsu6+ZO1sAiKAaO4ddeGSPXxtGGqRbKdK0jw/1dTeiJHGqv
-	 nNvhPvcGTPloS7oiVkYBrm9KWv2srqqONGrJ1xM9zTp1wzwi3+IJExnDeI+oYiPAey
-	 3YoXcGSh0bqAaMvOnhiAaeHuYMEwnnZGjuT69g0nyqjIVA7n7ja/3LrFP7tJzIvjPH
-	 DpGDRhQ3kpXn1byyYpnu2Nc0nM6bzZ8cwYkhKKhKhBPXxik381gQmIlJwrj4KFTvHV
-	 wuYSF0eQAfrSw==
-Message-ID: <ec36b004-2237-4861-bcb2-71bc92976a8c@kernel.org>
-Date: Tue, 29 Dec 2026 08:42:32 -0600
+	s=k20260515; t=1798555450;
+	bh=i4kXIx2zTamP6X9j5c2nZlaEu+KD+Q6uNDg5Y72FnIM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eOGJnyrWaYWpIrzyx1Q3pQjtqJRujrZXBCYsueb57kKPljTBgYWP+isgHDs8CdhIf
+	 6w0jqSgsEkAA598C9co3mZzObzmQSMiS7Ic7xJeOXUjdalfQqaIVjiMehnDR6KwFyX
+	 f3getBJsaZfpmYhm4T+B6UmQVKK7Pu2QiKMBUNp7tDipLaCwlZkuY6c1xtaMAx49Oy
+	 F+aNaxBwEzlvJb7JSjHbRYCC40CwNFiwaVUmbxWNltzquY3CCp6BADJ173eGsry77M
+	 X8pPXWSvaE8WtU/xa6+yg7Cov6JyK2+wr5Fe2B7dnxuhxwUAbFa2vWuESVIDgr78wh
+	 2tYgRKektutIg==
+Message-ID: <sashiko-outbox-291660@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] PCI: dwc: Rename 'dw_pcie_mask_msi()' to
+ 'dw_pcie_detach_msi()'
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Manivannan Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261229143646.47343-1-manivannan.sadhasivam@oss.qualcomm.com>
+References: <20261229143646.47343-1-manivannan.sadhasivam@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -51,43 +60,19 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
- Root Ports
-To: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>,
- Marco Sousa <marcomsousa@gmail.com>, Joe Curzone <jcurzone@gmail.com>
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-Content-Language: en-US
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 14:44:09 +0000
 
+> dw_pcie_mask_msi() is only detaching the chained MSI handlers from the
+> parent IRQs and not really masking the MSIs. So the API name is misleading
+> and conflates with the existing 'irq_mask/irq_unmask' callbacks.
+>=20
+> So rename it to dw_pcie_detach_msi() to match its working.
+>=20
+> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
+com>
 
+Sashiko has reviewed this patch and found no issues.
 
-On 12/28/26 3:44 PM, Mario Limonciello (AMD) wrote:
-> On some AMD platforms, a runtime-suspended Root Port used for USB4 PCIe
-> tunneling cannot deliver its own PME as an MSI. The PME for this root
-> port is internally shadowed while in D3 and doesn't get properly updated.
-> It returns Unsupported Request for the MSI write while the Root Port is
-> in D3hot.
-> 
-> On some platforms this triggers DPC, which disables the tunneled link,
-> so a device hot-plugged in this state never enumerates.  This needs to
-> be investigated separately.
-> 
-I got an explanation for this from HW team.  See 7.9.14.3:
-
-"DPC is enabled and is triggered when the downstream port detects an 
-unmasked uncorrectable error or when the downstream port receives an 
-ERR_FATAL message".
-
-That is - Trigger of 01b limits only the *received* error messages to fatal.
-
-Any unmasked uncorrectable error the ROOT PORT ITSELF detects triggers 
-the DPC, *no matter the severity*.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229143646.4734=
+3-1-manivannan.sadhasivam@oss.qualcomm.com?part=3D1
