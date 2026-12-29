@@ -1,84 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559204;
-	b=FN/Es2QlqvF1iPqCUNEpoppmSo3qi8u65n9S4vRNB+8JqYMj04kVd2mInByz5Xaf/Pis
-	 cd+ww/Y+XkU1pHxIlYWrNdCvtt0CoGWmOauuLjjH43mLpa1lMcsw34MjJFAkwy/wdKlFr
-	 Zfb1DeabDwg/ARp9+Zx2UyBmBNwZMOl9/gMNDwzfw1kUprMm8AAsx5xnZXdQeM7HoaOyf
-	 A5P+wgbr99A5nkwPsLT0v/FgTrmb/lXrKkbIIHXZVARkToRXulZhJjonVbxY9fR2j/61A
-	 vQTjZx1P7KmcFnY8DyVh8b2IIQ2P1m8SLP6SGk+sziWBnBfUNTCMxDqXTBzF/qfjT2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559204;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=xBa6ZrNHz/GcPmuNJpHzCGQbRtD3WtX1++kP/pRVLk0=;
-	b=xzTh+fldyiyf9phO7lbfWCglV/DukW19d+m+eh3hFQm98J9NxmuMXKibfKDgK+qQGePP
-	 0K0p1LqbuP4RicONXKv9nsBvN8Q5wwDGhdamHV3xwXRBXeYulz2FtrUNOUrQTHg744drA
-	 4d7Mnf9FkEJn1BLzVS+1khPf/+qsQ974zF8rUqaF40GW5fD6kO+/BaYO/RLXnudpynv6/
-	 mMyFfYCLzh6u/RHK2wmdkCBfazHPzavQGZJV+arf421SLSDCzctQaB5Ldrml1AeD1S2hM
-	 Ve97VF8I/TS+6AwW6UKkJoqYH7uBZ4Q8lgquuJZpJPJI8j2j5IJxrdQJpx83h1w1EBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wkv6OGck;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798559792;
+	b=1azcOHFg4+8XT48xBX3k9Plv8VXNXUb+jUo8EmoKkL9jcKBXVmu2k+ykcqr6oN2arnlV
+	 Ua7KFgbeFqY/D0EMgG9R8hz2Jr8jkIk949knGBsms+gBSUCOIXj6cTZwY7VIrAu3yf7Zk
+	 vmy+rJ7t283GC7CCEaYKCwnSJV6PErSFq/BnTD2XCiaYBd+wKWuQri8sbHS+MLENcFGxl
+	 beAJQ8m2GZ9UOJtjqn7AYrF8H1VGEnDDAsIma8NSqwxM8LHRwuzKQs3FbCKCK71gOOfIB
+	 WeN3iBDd0OK+f9yu0Afvw6H12021+HotGILI2F+3kXlufwVbwJC7R3dIRL4oaTrIgWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=D3d8kCFgbSn7U1wE6tcviVNyVdIfKSnw3pLuVtDYotw=;
+	b=Urecl7tk8aVn0f0Nby39qCgLexoB20Pmdbe0sdimat24o4+x4rtQRZEoMzdGtJsAaKMt
+	 ti5tfm8X9t6UXz+ps9BAbDhKDNeamiMj5AjdZmCsXkfzPjHvS3SFtcBx+Fm2DjeLsQHEO
+	 8RuHIGeRcDPoDY5+ej46IGqnd9aKB56a7HJwkY12G/J++qs7W+biZ8oOW/oTCVb5sinuC
+	 ZvnVUi/VhIs+ii2F5bghoDSWEZk2f/WOvt+ksn/MH73SBON1RV7DH0UrH36E8YdfVsL17
+	 ji3iwe5zUyLgaixYYITeC9vEJ0oIN6oxLHmRiaYTQhs53mbHBoVM1tqTYnHXCELhY6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yYaHcKGs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.180
+Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D28606A31F;
-	Tue, 29 Dec 2026 15:46:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D28606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70072606A682
+	for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 15:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70072606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wkv6OGck
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yYaHcKGs
+Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-4e4a4d77e5bso3716383b6e.0
+        for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 07:56:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798559791; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SgPO/y4CKnpuB0RkhaMPKRXRS9BuaNpgCbllnjnzAslnBtmDHUPbWw8tfB4+WOANhi
+         sKlfq431HyyXEjxpWhcoYE6qMW1yWT4tvrrjxmvVvwspGwrSg1Ve/NWHizBTCupX5y3g
+         d8OMqfO+VEZxlznFmMnk0iQSS6lWM6b6VOc5sNCPjAgj2TZH6Abaj3jJnwssnbRKejdj
+         SN7pLjlg+EiEC3z6oMAU/ZYUNNCtIheT7oVe5wPONhMtGwGtnFGqPDTfDxrXrZzlO6dt
+         t2vO8OGdcyQOCK/Y6EzJgybLMoQ9Wo8a0E8wYSrG53pVFUlGVgVyjgv6hYLsHCh8oWvG
+         B2Qw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=D3d8kCFgbSn7U1wE6tcviVNyVdIfKSnw3pLuVtDYotw=;
+        fh=1vpwUHqaLAHNILCEL3ImGdSjNv2fgSQYYClyxgBvmCw=;
+        b=aEFY7JQpegYVtr7EJbnDiJlbhT/j4Km0EVpD1ueaXQPq+97t407tvTwyFM4wsgmhid
+         vH91Yuci6fJZ86ezvBveNvIzKJJzwNI5sbIbqQak9Q+plew0bkeM5qQ95va3CLmMOAc3
+         aOh3zwVbY9mlWphRSK/UURqTEK893cCBxI3mJC1ALv9NACSXJksHSPgges8r+3zTBE2b
+         UwXriT2tqddia0pcOesX7gDH86BSbRAy8Zjh0/2uwWnjqMUdw2Y2KcMfvJAmvdKmbbHR
+         J9CY2sya2puXwC8Bb5hjn90r14dalhJXE9ooyrqpXNr9VJVf60MDsXeDkzTJ6YS48Kco
+         x0Qg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798559204; x=1830095204;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=xBa6ZrNHz/GcPmuNJpHzCGQbRtD3WtX1++kP/pRVLk0=;
-  b=Wkv6OGckokco2Ca2/NftEWSzZIDwDz/NP402p1EX3E3+1ZDxaqee8Dw/
-   a7goEqQCnKe2lKLSwlaqi4dMBTwdrvgQf9ROT0gO5RociunSHn4cGwo8U
-   eRyio21O4I2yAp+y/Dg9sFTM9XLvwGMsPlzlxALPo7g+mrNuCSr4cYTbu
-   KsgkCJfhcce+FqW1CPTTVDSibqK4427iwmDDICF4yZ71oZNZO8/nOd8xH
-   rePHReRmyFSGnT7wsIKwve1J5rqvnxjOO0Vx6mldyfZ3E4lyID33KkhDo
-   dqlKuO1pQfDzio9SfbV0wBuRYdiM6igjArph6v9QgJu7dUxYlORCToGyV
-   A==;
-X-CSE-ConnectionGUID: 449M76H0TIy+KK/p3501ag==
-X-CSE-MsgGUID: bSUfDJsoRtyKu0UYBn7uOw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7458975"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7458975"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 07:46:43 -0800
-X-CSE-ConnectionGUID: fikcaghpTQa56QhTvW41jA==
-X-CSE-MsgGUID: 6knhKm1DSXa5h9j4PuXF2w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="22144063"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 07:46:39 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 29 Dec 2026 17:46:35 +0200 (EET)
-To: Taha Azzaoui <taha.azzaoui@teradyne.com>
-cc: Maciej Grochowski <Maciej.Grochowski@sony.com>, 
-    Geramy Loveless <gloveless@jqluv.com>, Eric Auger <eauger@redhat.com>, 
-    Alexey Fomenko <alexey.fomenko@intel.com>, 
-    Bjorn Helgaas <bhelgaas@google.com>, 
-    "helgaas@kernel.org" <helgaas@kernel.org>, 
-    "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, 
-    Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
-    Rob Herring <robh@kernel.org>, 
-    =?ISO-8859-2?Q?Krzysztof_Wilczy=F1ski?= <kw@linux.com>, 
-    Mesih Kilinc <Mesih.Kilinc@sony.com>, 
-    "superm1@kernel.org" <superm1@kernel.org>, 
-    "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v5 00/14] PCI: Resource placement algorithm fixes
-In-Reply-To: <FT1PR17MB9216566309956E37EBC799AB47E024A@FT1PR17MB921656.namprd17.prod.outlook.com>
-Message-ID: <3fc81d61-ac0d-330f-efd3-7094f7d12f09@linux.intel.com>
-References: <FT1PR17MB9216566309956E37EBC799AB47E024A@FT1PR17MB921656.namprd17.prod.outlook.com>
+        d=gmail.com; s=20260707; t=1798559791; x=1799164591; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D3d8kCFgbSn7U1wE6tcviVNyVdIfKSnw3pLuVtDYotw=;
+        b=yYaHcKGs8hc7HEFTu5fzx++COG0qjIVybThxBJ2OHEecn6R4nglvahiVhS9UCIpN8R
+         6Jt+gYiB9uVIz1413GADYwUwVArd0vW7Shso1GQ7EwnymTJJpwYDUZtHyQwDhgzR4xUn
+         XTiJdQ08BqeJJVBfOm2QVAaZYZikjA/PyxfDOqyKkqLD5VXa77eHamcYsHXGy6Xyd7K+
+         9lAThbbuh8O8DeRcK3Li811vQc/sQAdGIsPHq9zedvSEf8nJO/H9EMj+qYT38cSGQKdD
+         PYbN7YHCzWIipXOO3j8650/QQjZA6s3RhI1Bkp7R+WmAWZAQODTQjtQNft8maTFTvUJj
+         vGsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798559791; x=1799164591;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=D3d8kCFgbSn7U1wE6tcviVNyVdIfKSnw3pLuVtDYotw=;
+        b=h/LKZkQ5elG6I9NCs14F3RdZ1h1cHOtLd0x8VTmk7AUVXK34dhurHs17jeWjuibIdZ
+         Ugocfd9cML2YekQYnju61CAWPxSr78q49czxDl7y6OHGj9TSvQzoY+vJ+HGfbM5QCNRf
+         IlEVe/iYYOV1bmofxDGBPc4xwWg7i7Xz+Vgzkc+sh6AND9fXsiyYBi1X3I+LFFMoFYvB
+         P4fEgPxMKcbP0SIQG5J0fUps5s8wwVB9Vz/XB4z6DU+fqJodmBCHp2JcT0wo9YehIwEN
+         6BwoPL1mGuLUdV3cJXQ2v1+fqpFF3u38Lap0ffNwAw90ASR8thRC2FyWNzocrFq3pR0A
+         QNOA==
+X-Gm-Message-State: AB4q+uFb5EZD8bsFpuU4LSx9JK3NUqodIrx8K7sfqdlVMQxZTBdj0/Bo
+	h/hP+SQk/JFfjqCnMXHkB3s4ZDhvX0YX4atIMiWyhgz0WnpNWclWEtZtcetdC7XyHnyGUO+Y+36
+	PcueZ6uQDmVAias/CwTBLUxshAS1j0W+gSyfMJF4=
+X-Gm-Gg: AZFdTZfIYdfbVecoSVjlDX3VGADl+a3SxC+Ju6DUNUZnyCa17kcEGh+bb0EIB0nMTnl
+	qfEmleZLLo+hvWGj3XPToKvzZ/NnSioOS09MW6d68gRyGSJY6tEYXVXrwNFzwU2Hc+PzMC1+EQ9
+	dEwq6P1nM0NECrBL6xQJ+PshBfSdFSvci7QEk3tfyL08sf3eC9wIl2DOmxQxIfzwx5QN/jze1+0
+	tNpEFIYAmkzZR13KMQJytcOJWTFFAWwfIaQE4VM/GMJ13DiZL+1nJVSc5LpYWSAflT5B/lFeIDe
+	ObprnOUNiZWuK8IiTravLJMeye5b7qJiocZZUaCVR7uMRDdeYyEs71Dzfi9uunEM++lhmKQnSrT
+	KWHsbNafiMjFKPjFLqn8dX372VgPkWmh0v2DROcmFAfF8M2ab4CKOBHA7qC+iCJkKTa5N1v2Mwk
+	+HVcL+ovPVNc3wYdE=
+X-Received: by 2002:a05:6808:309e:b0:586:8037:b947 with SMTP id
+ 5614622812f47-5892e28e361mr15856607b6e.49.1798559791295; Tue, 29 Dec 2026
+ 07:56:31 -0800 (PST)
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -88,31 +100,69 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+From: Leonardo Rezende <06rezendel@gmail.com>
+Date: Tue, 29 Dec 2026 12:56:20 -0300
+X-Gm-Features: Aa3M54oDwQz2gYYDs2Nlbi6A6edik4zJi25c6GVn0AM5irFdwHntjXTGMd0-JK0
+Message-ID: <CAES=Ezo4gerfV59N+B+KjY4RzfTOnC8CPebSG+P+9Sv3S1bUag@mail.gmail.com>
+Subject: [BUG] acpiphp hot-removes soldered RTX 3050 on Lenovo LOQ 15IAX9E (83ME)
+To: linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 26 Dec 2026, Taha Azzaoui wrote:
+Hi,
 
-> Hi Ilpo,
-> 
-> This fixes a regression on an LX2160A board (arm64, DT). There's a root
-> port, two levels of switches below it, and FPGA endpoints with two 16M
-> BARs and a few small ones. On v7.4 the window of the upper switch
-> (09:00.0) is sized too small (122M) and some of the windows below it
-> don't fit:
-> 
->   pci 0000:04:18.0: bridge window [mem size 0x02000000]: failed to assign
->   pci 0000:0a:10.0: bridge window [mem size 0x00800000]: failed to assign
->   pci 0000:0a:14.0: bridge window [mem size 0x00c00000]: failed to assign
->   pci 0000:12:18.0: bridge window [mem size 0x00800000]: failed to assign
->   pci 0000:12:1c.0: bridge window [mem size 0x00c00000]: failed to assign
-> 
-> v6.17 is fine. With the full series on top of v7.4 everything is
-> assigned again, 09:00.0 gets 164M, and the endpoint BARs match v6.17.
-> 
-> Tested-by: Taha Azzaoui <taha.azzaoui@teradyne.com>
+I filed a Bugzilla report two weeks ago for a reproducible acpiphp
+hot-removal bug on this laptop and am forwarding a summary here:
 
-Thanks for testing.
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222417
 
--- 
- i.
+Hardware and software:
+- Sys Vendor: LENOVO | Product Name: 83ME | Product Version: LOQ 15IAX9E
+- Board: LNVNB161216 | BIOS: Q8CN22WW (04/17/2026)
+- CPU: Intel Core i5-12450HX (Alder Lake-HX)
+- Root Port: 0000:00:01.0 [8086:460d] rev 02 [17aa:380a], \_SB_.PC00.PEG1
+- dGPU: 0000:01:00.0 NVIDIA RTX 3050 6GB [10de:25ac] rev a1 [17aa:3da0],
+  \_SB_.PC00.PEG1.PEGP
+- dGPU Audio: 0000:01:00.1 [10de:2291] rev a1 [17aa:3da0],
+  \_SB_.PC00.PEG1.NHDA
+- Kernel: 7.3.6-17-omarchy through 7.3.11-1-omarchy (custom Arch kernel)
+- GPU driver: nvidia-open 620.85.02 (out-of-tree, TAINT_OOT_MODULE)
 
+Problem:
+The discrete RTX 3050 is soldered to the motherboard, but firmware
+exposes both native PCIe surprise hotplug on 0000:00:01.0 and an ACPI
+_EJ0 method on \_SB_.PC00.PEG1.PEGP.
+
+During runtime PM D0 -> D3cold transitions (~25 s after waking the GPU
+with nvidia-smi) and during S3 suspend/resume, acpiphp triggers removal
+of both GPU PCI functions with no acpiphp messages at default loglevel:
+
+  [drm] [nvidia-drm] [GPU ID 0x00000100] Removing device
+  [drm] [nvidia-drm] [GPU ID 0x00000100] Unloading driver
+  NVRM: Attempting to remove device 0000:01:00.0 with non-zero usage count!
+
+After this occurs:
+- 0000:01:00.1 disappears from /sys/bus/pci/devices/
+- /dev/dri/card1 disappears and nvidia-smi reports no devices
+- 0000:01:00.0 stays stuck in D0 (+9.8 W idle: 14.6 W -> 24.4 W)
+- Reboot hangs on a black screen during shutdown
+
+Isolation:
+- Unbinding pciehp from 0000:00:01.0:pcie004 removes /sys/bus/pci/slots/1,
+  but the same removal still happens 25 s after waking the GPU.
+- Booting with acpiphp.disable=1 (leaving pciehp at default) prevents
+  the removal across repeated runtime PM D0 <-> D3cold cycles, S3
+  suspend/resume, and reboots.
+
+Full acpidump and lspci -vvvnn outputs are attached to Bugzilla #222417.
+
+Note: this has not yet been tested on unpatched mainline or with
+nouveau/unbound GPU, and I have not captured a boot with
+dyndbg="file drivers/pci/hotplug/acpiphp* +p" yet.
+
+Would a DMI quirk or an ACPI _EJ0 check make sense for this machine, or
+would you prefer a dyndbg trace / mainline test first? Happy to test
+patches or collect additional logs on this hardware.
+
+Best regards,
+Leonardo Rezende
