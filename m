@@ -1,115 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546051;
-	b=DvvlrJD5RGNIvEY1B5zGX3IDLfqA8pL7Immt0f2apbcyop3MZEH+zXGFtrEe7VXoPeYI
-	 rEWGvhoD+IMB498vGOAgjp8bKV7v9jk55JKV+K2zqGb1w30GycUG7h1o7rEp1PBz6E/Tg
-	 nC4NRuq3swM/i3nHfCLn76j6KPwSxMd7C3mFCMsTvCKEzs4ECpurAjPzUX+hhdiY1QBNa
-	 Vbl/zXWAFVV55pWnat7TDW1LEUwoCaOl2cfupm922QiFcD8lROqyQ+upYqyKJVg1NQ+Uf
-	 xjjGR9M63azJ+Yz6D0jg50Fq4y4oEbrgcVn79EjP2KBK51BFBlnY207ozmrCMDbS9Pw==
+	t=1798546620;
+	b=B8w+h7E/V7fx0fefltfg0oImkQ+DKNHN33i+aBjqH9YWFKeXi9TPc+LAx/NKUif/DHOd
+	 JRbpagF8dZT70bB/92IP5rbCIw5GtmXZe/bbiUg3P9+seQWBMhY0UW6Ogvj9FLV7hwBcK
+	 V1rOwlXxvtyH0jBpNVj/m07FEu31At/V/I94eubmXeaKSnVkVrXJTWgaSw4RwDH8zf7LO
+	 sMncr19WQZZOYpFQCXvkooWhX9lze9WO0DBY5zjZLVCGQM35hI6PcRYuFGzzhvLC7G9hO
+	 vn8WOfC2g+HfYzU/81cB9pW8Yp4Uz8qqdJw2RqUXWwCTtvhT3uUgT1qHumADyQh7+Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546051;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+jGx5VVgUjev80xV9ArLZXenRhp0mPeaWIttFJBlqts=;
-	b=R+78b/eO6LnnNTRYxUuaD0fenj7UCx+U+jnsQhG5kUYiB+cXcnQyleH+f3A1gSA+FvHu
-	 pncU36XaOQLzTUZSZeh9M5SwpiyhlZzWFBl1MP7w0+oPYQlARW2veKSe0r7mhVpBcuGEZ
-	 /kdrv6Wx3mv61jxCbhbIOMirZQPuYI6jDBw21kp+uRfjgo9blScADYN4idEdH64LOEFpb
-	 vlySZBGkuz+SS2CfDkeZ9K75oPBOOElYzeuBMkUCWOGc4xjY0AobnZ9+d/Jg6hJCfewkI
-	 2+NjlRUd6GSsr9c5oKsQb3d7IMN3V9TaVleWOlr8gNva1VJfuRVvF0xMmx2jU5Ai5hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546620;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+vPA7a0bGmqgNOGERd9PL89M2Mdf5+KIs+V2Cd0OuUY=;
+	b=zaGRmjYIX6tgPYoF8jsKNfpwq90pQByiCj0Pqpq2lBo+qHxiJfz8ov2jb7ZOGfDv0TPa
+	 NDSEQQhDoJNC3Fj9o+z/VeY0Ctk9FN2UtmSexLDbn9ifKSlDnjnTcIz9scCezbaK3iUYK
+	 fDTohSmAgQj01roBG0mUwFJtTIrcokGtiB17a+JhSX/B7IuGJEilB5gSsPxDkH8ReQStm
+	 delJSW1goR6zBKllySuHb2B+Q9WoiuIJJFu2J2S25cNNQgeD6wFc7pr1pSEPeLyifC24F
+	 sn0xhLSzC4KzMCf/1VQL0kipJZrB1gHP4NYlAE8fWYkWrCkBD3UnuCeZSdpBE8QkYyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=joZWF+EJ;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJysx4W4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3915C606A683
-	for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 12:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3915C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD379606A31F;
+	Tue, 29 Dec 2026 12:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=joZWF+EJ
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38acbc73b74so5977014eec.0
-        for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 04:07:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798546050; x=1799150850; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+jGx5VVgUjev80xV9ArLZXenRhp0mPeaWIttFJBlqts=;
-        b=joZWF+EJE+gSE2bbEpRc7h2BAYMCVQrehHkJUFk0nEtt+Q3uUWIisadniMt3MtFol5
-         nxAi6WIUyLAhc6H28ubxr/wXiROb+T1RxOYFn56P4mrZlljeV8lnCtvxzaNX0TPQGJM6
-         LvTjsnYx9E6EunYReuQ9hBbooWXvi6oAHawwMheO6mlZs2iABjS3I9Ji/BN/7KyeNJJ8
-         DXnfkz/HFsCdUB+a5/fpsxCbahU/iq5OIvOWNW7bMSv9m/fnR1MUrcjqUKyNLHFP1YOJ
-         nNi/8Oa+RfTwdlQE+fKqzs9ftiGHT7OwNiB/drfjJ1RgHAM2/LP4Y1/iZPtqLfAcgwbz
-         DHOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798546050; x=1799150850;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+jGx5VVgUjev80xV9ArLZXenRhp0mPeaWIttFJBlqts=;
-        b=sZjIyoXPyLSsD2g0r73K+XH2hI5AD4Y+3IpJeL4u5pUzAVBia+MkDJQV99MXFpYqdX
-         MKO8srwz/Xulq4tvPogkmIbDvfGOFVizd1vPjS1dW62y9OdszrnhWHo/NnyghPT3FX7v
-         d364oXuHgWOHUTH+JjGV0PAGZ61htU3pXJAqsKDoiRyBKIlyR5f32h7r+H4RDPRKkdE6
-         Rg2OL0HCQZlzHWZYF+vdcSF/24dpAresonzwwwHladYa5Vp75qFZZQOmguC5kPSc+fk/
-         iloFKyTmjw8rz6qWSpSL9ZksWntp+Tzxl3ScBRlj0H1Lwe69/bIkNNGQaJ8vbPZ7XgzA
-         XnsA==
-X-Forwarded-Encrypted: i=1; AL+hErF511qBfGSKnksPaPBh8Bud52M2eBtc6eaPYyeVaXPyc9y74zQ74s+vT6nUUV822gvXBHjG2haQxaY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnt2fIzoc2vFuG0vn4oNNk1AVWmCbFEb6S8H3fjO0+MLTWtgW2
-	YXGhwU9sdKx5WMm5QAoXDc5zf/htPdWYag+jTot75Lx/1I2A2pAI9f+L
-X-Gm-Gg: AZFdTZfi3wHu+tjIa5Lzg0A/HzzAxnU3ul32pqaX32o1neqW3F2TWbNuxmgVVW3xN68
-	GG8BRHsGlAaswbn8jgtLWHeZ8fsnJDx2MwtpSDrGWbfjDl3ZdmQWEdXPc+w0lYL6EQnCHKP6bTp
-	sA2dZw2LbSUtoqtmxigas5wLGGie2FBACEttjJ4kxGk3q4sC68sylNv1Y2pRIoDYOB3aB0oN9E3
-	YN8BHv48Ce/71hIzU9iGZ65PJ5a+CebzWT/oMlkWHHv5q0l1Zi2el9zhNZj5zQ9HqE1nEtu1Es6
-	YQ2n683HfuyMCNxT5+ECYYKn2cXIGB55r5m5m1PHiDjHBzx3LeM523pgwaHZX7jD37XOxKu09pl
-	nr2TTr4fkGkc/R8Np4iUwDMWgVMxgrNWS2wYUC9FR4kSMa6CcEXiQz9miYm5DsfyaQ6Id/mLSmi
-	uLMX4GnbdtheGxdrQqkXwR2RfqC7FpHb6kASX/Fw6NnpTaCcUEZ5cmHxwYG1suqSjE6FkmhX+23
-	vLyeOrpGHy0rAOJBKxWc6nrT0mqUJvqxLDc1unmtb+7Ofb2vG7T1klyOTR8CrCZNKOI3R568hpO
-	vk/Qi4vHF0J6aTeB+KYF9mbhynnN9qTMfPGOSxzMvCaD+bQDJP7v1oYkbff2slCEijQ0C6BIi0N
-	xsmTsg0r5tvpImTG4TsP1UKdoEDnsoV0FdoaaQF2i1tQr1WEuMcM2gQOzmDLrd5KyK58jCjvDmR
-	2x4kocjP10XxyoMvWXVt07jvJPt3WpwFmG3Y/rrAR2WagnXY1/RgL8AEKRFE412VOt1MA1QJgTc
-	wRo9B165D3yd/CsfUvxwC9vPKhEDhByqmOMbwj6mMZXYdztt1otUJQtJaixFq/6wcmVekm9b3tX
-	FSRyODyp8O7Az3EM7A==
-X-Received: by 2002:a05:693c:a78d:10b0:386:6685:1492 with SMTP id 5a478bee46e88-38ad4b009d1mr25241973eec.12.1798546050240;
-        Tue, 29 Dec 2026 04:07:30 -0800 (PST)
-Received: from apollo.localdomain ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm62599126eec.28.2026.12.29.04.07.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:07:29 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH v9 8/8] arm64: dts: qcom: monaco-arduino-monza: Add QCA2066 M.2 WiFi/BT support
-Date: Tue, 29 Dec 2026 04:07:27 -0800
-Message-ID: <20261229120727.1510528-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261123-monza-wireless-v9-8-450d7d764aea@oss.qualcomm.com>
-References: <20261123-monza-wireless-v9-0-450d7d764aea@oss.qualcomm.com> <20261123-monza-wireless-v9-8-450d7d764aea@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jJysx4W4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B471F000DA;
+	Tue, 29 Dec 2026 12:16:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798546620;
+	bh=+vPA7a0bGmqgNOGERd9PL89M2Mdf5+KIs+V2Cd0OuUY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jJysx4W4foae7inDfZ1lcclP4mIlygi0uL3gETk5aoHnClOQLzm8YsxYJoxfauscG
+	 NkE9MZnf8LIPtcwKYeKPXAcQLXZbNjr85RPKTJcA+GA1mozs54IsbuEjQKAWnQS7/J
+	 e3iNtismkRUSh83n4JYvYj6ZVvL07EmLLcIyqIlHYB6zHsYQjZ2qHRiOwlbTtMNvU+
+	 Vt7czirkt4YmZqVnwDOrey0QBioyDtfxhPyFpy5t6EA++qQGi6WCK5Cpg2v+Jgr3n3
+	 O5wJOqFudw+wj6w6rMr6bDr0k7CQeWJ5b9D6kEqtmcdQ+up8HTrUQLbn/wgs2uHQxx
+	 uJ/g17j7YqXPA==
+Date: Tue, 29 Dec 2026 17:46:54 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Aviv Bakal <avivb@amazon.com>, linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 2/2] PCI: Add quirk to ignore PME from D3 on Amazon
+ PCIe switch ports
+Message-ID: <azOg_UTTa7oVJhfB@debian>
+References: <20261216120436.3025160-1-avivb@amazon.com>
+ <20261229072854.2096869-1-avivb@amazon.com>
+ <20261229072854.2096869-3-avivb@amazon.com>
+ <sashiko-outbox-291256@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -119,19 +60,46 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-291256@kernel.org>
 
-On Mon, Nov 23, 2026, Loic Poulain wrote:
-> Add support for the QCA2066 (QCNFA765) WiFi/Bluetooth module on the
-> Arduino VENTUNO Q board.
+On Tue, Dec 29, 2026 at 07:41:54AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] PCI: quirk_no_pme_d3() clobbers bridge_d3 false state in final
+>   fixup
+> - [Medium] PCI: quirk_no_pme_d3() fails to propagate bridge_d3 change
+>   upstream
+> - [Medium] PCI: quirk_no_pme_d3() runs after pci_acpi_setup() enables
+>   wakeup
+> - [Medium] PCI: unlocked bitfield and TOCTOU races in quirk_no_pme_d3()
 
-I tested this patch on an Arduino VENTUNO Q with qcom-next-7.4-rc4-20261213.
+All these issues could be fixed by simply following what we do currently for
+handling broken ACS capabilities (see pci_disable_broken_acs_cap()). Call the
+quirk directly after reading PME capabilities in pci_pm_init() and let it clear
+the broken capabilities:
 
-Without it the Wi-Fi card does not show up on the PCIe bus. With it
-ath11k_pci probes, wlan0 comes up and a scan finds networks. Bluetooth
-still works as well, hci0 is set up after the firmware download.
+pci.c
+	void pci_pm_init(struct pci_dev *dev)
+	{
+		...
+		pci_read_config_word(dev, pm + PCI_PM_PMC, &pmc);
+		pci_disable_broken_pme(dev, &pmc);
+		...
+	}
 
-I only applied 8/8. The hci_qca patches (1, 2, 4, 5 and 6) do not apply to
-that tree, so they are not covered by this test.
+quirks.c
+	static void pci_disable_broken_pme(struct pci_dev *pdev, u16 *pmc)
+	{
+		if (dev->vendor != PCI_VENDOR_ID_AMAZON || !pci_is_bridge(dev))
+			return;
 
-Tested-by: Khem Raj <khem.raj@oss.qualcomm.com>
+		*pmc &= ~(PCI_PM_CAP_PME_D3hot | PCI_PM_CAP_PME_D3cold);
+	}
+
+- Mani
+
+-- 
+மணிவண்ணன் சதாசிவம்
