@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528379;
-	b=DN5/LyctnkBtuNS+4GFJTne4kM0Dg+haDgYzSLk0p6+ho5krMUkKKWCNlsCzpzTUdnWL
-	 54hIfl0/NDUmBVatG2YHJUogpGs7IolxsyLj18NN9EkeuG1+pvxnEIjpt+Gq2EC27WGen
-	 Da5qc4AgyzB85yHTPNX8y6yn8XB7cpHWnSRLgYazSSluTYSjCAK5PDzxKucQ5CGCsKebz
-	 RENGTIcLiJZ4jL61uJuPpB/69+tOZFZ7x/iLb9A3mWRs/GsWkwdmoohJ1oz2hTuNdPpA5
-	 XaZL84cmB4ESgxVG+KtB/TU49SQKNoEGQavPU2Rihe3fCmCgQdZChBoBQzHBJFJKkfw==
+	t=1798529346;
+	b=pm/mp72vSVda9Spaj2tVcfa7agdeSOXxcJ7aiMr1bJ01o4VREP/678fTCXy3ftOUCYV0
+	 Tk3ud3mhdyi7mre8tIDGonjIV98JBJ7RK6pZ9MB2ZKG/iwUFmeu+XV8wv9dDzNSqsCLOd
+	 cmQNNJjQk4jsehpW9bQ6QBLs3rvo72+mSCormnk2XUBukY5cZ9kARdTXbwuu+2ol/ICuj
+	 fGlgnIkd9FPgx4bXY/SOM+FylHl7yKY0GmBt5hac/ZF20H2H3vOmvcwEMVEUnjh53zIBk
+	 AWwjOQjQBBY7zs4wsIYphx55FrYg/M6Kg3BKQg5WycjCPcLp88p+2LtCauT8YEo4kOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528379;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=lGxrHggklDeY2pQamRgaeqKdPp/geWi/JtYxS2jRo1s=;
-	b=gyHX5F294boSavtY2/VhwRfCCX2zbeilkLPYj5VnE9uDTmACfoiK6dtRSoUsuLnKtjCL
-	 wY36dJEN8n/t+wJAmbzyML2gjsPRSBjOADd4eNRPYsnkulzPmb6+BBAQNOHE4N0sBSaSl
-	 b8Y0Nav3aij3oSF3pMLqBOF/h9iNzxqq7YwIXHcLAJa6cE9Ji4CDCOlvzDGW8zW7R1q3c
-	 GkshaPvEIMXh12b2ZKJJslyRrDnYybgjvH693zcDkto7+1tvw10TI92eJ+uURyrtzt0wY
-	 8iMIGBDqtJRUYaQAlBaacjxWPyKOQZzrxKI2vvxl3lBLIhaumfPi63ZiEdCmfZofYBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529346;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=uT0IycrBBhOntMLrKFHGBkp9+EdrnNJLUiHQO3WSTEU=;
+	b=ViWydsSbBjuXp1LVaZHQsj7Od5ALeSHoglnGmEr4bltV6X8lhULF+QqhQ3Arq3fYU37K
+	 vNZ2GLMkf11FWxUzYCXNQK433ODRvDegBX8aTvY+LsmwDTywMeS/vZ1JwlVhAHELBOce7
+	 4MzKvmfn5/ORNkks00NVaPUF4z0j5F4KNCdEk2AKHtN8jnQi5mvnYxwIxlT5uWHDLbklh
+	 qne7SYOAQw3O+Fa8TwdgIL2eLpsoaceebuwypTP1PlFmTZv7Uvd1ntAX5RLLg1Gaoxlar
+	 JRvQPchHnVw3VuiK8FUMs3lS8Xhqq6uv9+LgmisI7DGRyZiH78qMnz0XgHyBI5jq5PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSHEI6jc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=nfVxea5j;
+	arc=none smtp.remote-ip=52.34.181.151
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4B9606A31F;
-	Tue, 29 Dec 2026 07:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF40A606A31F;
+	Tue, 29 Dec 2026 07:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF40A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSHEI6jc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9005D1F000D9;
-	Tue, 29 Dec 2026 07:12:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798528379;
-	bh=lGxrHggklDeY2pQamRgaeqKdPp/geWi/JtYxS2jRo1s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GSHEI6jcpDOfzpRbBCKHrACRx3hJA1pIG/fKzdRNpS7okivII9PNUVTWe/h3clgms
-	 /TNkYmGvTTdmWCAK0yDNUVH0nTZdHjUGRSHe7U4irGp8Ovd+aHftf8OK32Qb73LpSi
-	 KCS70vfXxypWkSZvSXbk2jbBWGbocaZo+Ss13jv/yi+LGhisYUaW14bDnpBi7h8VvU
-	 WEYVgV0rb+FPpiFzjwKAFQ6GmGztw+76i22ZcwHKgI9mO8xZJcxnZq6sOkDoKqnQ1u
-	 WgGXOZvHLReIvq8thEymfGbuYvYcRXIsOtHSo9fuzqrDKHYKGOvTyhl7b4AJuhb8lh
-	 PlxbvB+SLf4SA==
-Date: Tue, 29 Dec 2026 12:42:50 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: "Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
-	Linus Walleij <linusw@kernel.org>, rathodpriyank@google.com, linux-pci@vger.kernel.org, 
-	imx@lists.linux.dev, frank.li@nxp.com, hongxing.zhu@nxp.com, 
-	Sherry Sun <sherry.sun@nxp.com>
-Subject: Re: [PATCH v3] PCI: Release the WAKE# GPIO if wake IRQ setup fails
-Message-ID: <azNX38WDKqvqPeey@debian>
-References: <20261229-pci_wake-v3-1-a94604f0545e@nxp.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=nfVxea5j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798529345; x=1830065345;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=uT0IycrBBhOntMLrKFHGBkp9+EdrnNJLUiHQO3WSTEU=;
+  b=nfVxea5jy1jW6aD2yEx3xU+JhlfwBx0yZhuQcdkeH8sltxZ10bIXlAhf
+   6teDnK9drPB/bb53WkQfeCCBzz3wQdJTQBW9L0adJ/2jikeelqaCZZ4Lg
+   z5bKN8Lv8c0tCfthH4W0Mnqmc3isKHcziEP4hB/VlzjlszCpm/k1rRvRJ
+   J7lBhasAj5RfTYPbExqt04GF7XpE3tzBIR8NLtpoCMmhvt1oTulkI5DYm
+   N0Ys1fWnvyyei21+l2r2xRJG/09umYaFN7AoaMyz7KxFui9gJl6Hkjc0f
+   ad2VNQJFCsijAhCl94oSBPex02xLKhc5uY9+ZY7acT+u7POTQCbeMwYQz
+   A==;
+X-CSE-ConnectionGUID: Is6lKbCLQd26CfrLrsmBsQ==
+X-CSE-MsgGUID: aD+KisgdQVC6xB1Xi4Mzxg==
+X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
+   d="scan'208";a="38313754"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 07:29:03 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:2211]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.226:2525] with esmtp (Farcaster)
+ id 341d43bf-8066-4ade-84ef-9c546d6e34bb; Tue, 29 Dec 2026 07:29:03 +0000 (UTC)
+X-Farcaster-Flow-ID: 341d43bf-8066-4ade-84ef-9c546d6e34bb
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 07:29:03 +0000
+Received: from dev-dsk-avivb-1a-8cc559d6.eu-west-1.amazon.com (172.19.102.34)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 07:29:01 +0000
+From: Aviv Bakal <avivb@amazon.com>
+To: Bjorn Helgaas <bhelgaas@google.com>
+CC: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, "Lukas
+ Wunner" <lukas@wunner.de>, Kuppuswamy Sathyanarayanan
+	<sathyanarayanan.kuppuswamy@linux.intel.com>, Bjoern Doebel
+	<doebel@amazon.de>, <linux-pci@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Zeev Zilberman <zeev@amazon.com>
+Subject: [PATCH v4 0/2] PCI/PM: Keep hotplug ports that can't wake from D3hot out of D3
+Date: Tue, 29 Dec 2026 09:28:52 +0200
+Message-ID: <20261229072854.2096869-1-avivb@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261216120436.3025160-1-avivb@amazon.com>
+References: <20261216120436.3025160-1-avivb@amazon.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,97 +87,44 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261229-pci_wake-v3-1-a94604f0545e@nxp.com>
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Tue, Dec 29, 2026 at 11:10:10AM +0800, Sherry Sun (OSS) wrote:
-> From: Sherry Sun <sherry.sun@nxp.com>
-> 
-> pci_configure_of_wake_gpio() stores the GPIO descriptor before setting
-> up the dedicated wake IRQ. If IRQ setup fails, the device retains the
-> GPIO until removal and pdev->wake remains set even though no WAKE# IRQ
-> is available.
-> 
-> Return the setup error from pci_configure_wake_irq() and release the
-> GPIO on failure. Store the descriptor in pdev->wake only after the IRQ
-> has been registered and its trigger type configured successfully.
-> 
-> Fixes: 071e245ab749c ("PCI: Add support for PCIe WAKE# interrupt")
-> Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
-> Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
-> ---
-> Changes in v3:
-> - Use `||` check in pci_configure_of_wake_gpio() as suggested by Priyank.
-> - Collect reviewed-by tag.
-> - Link to v2: https://lore.kernel.org/r/20261224-pci_wake-v2-1-9f7f9d86029a@nxp.com
-> 
-> Changes in v2:
-> - Separate this patch from the V1 patch set into an independent patch.
-> - Use if (!dev-wake) instead of if (!dn) in pci_remove_of_wake_gpio() as
->   suggested by Priyank.
-> - Link to v1: https://lore.kernel.org/r/20261222-pci_wake-v1-0-1079aef6697d@nxp.com
-> ---
->  drivers/pci/of.c | 26 +++++++++++++++-----------
->  1 file changed, 15 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/pci/of.c b/drivers/pci/of.c
-> index 03181e472f77..87882bd5a14b 100644
-> --- a/drivers/pci/of.c
-> +++ b/drivers/pci/of.c
-> @@ -589,14 +589,14 @@ int of_irq_parse_and_map_pci(const struct pci_dev *dev, u8 slot, u8 pin)
->  }
->  EXPORT_SYMBOL_GPL(of_irq_parse_and_map_pci);
->  
-> -static void pci_configure_wake_irq(struct pci_dev *pdev, struct gpio_desc *wake)
-> +static int pci_configure_wake_irq(struct pci_dev *pdev, struct gpio_desc *wake)
->  {
->  	int ret, wake_irq, irq_type;
->  
->  	wake_irq = gpiod_to_irq(wake);
->  	if (wake_irq < 0) {
->  		pci_err(pdev, "Failed to get wake IRQ: %d\n", wake_irq);
-> -		return;
-> +		return wake_irq;
->  	}
->  
->  	/*
-> @@ -616,7 +616,7 @@ static void pci_configure_wake_irq(struct pci_dev *pdev, struct gpio_desc *wake)
->  	ret = dev_pm_set_dedicated_wake_irq(&pdev->dev, wake_irq);
->  	if (ret < 0) {
->  		pci_err(pdev, "Failed to set WAKE# IRQ: %d\n", ret);
-> -		return;
-> +		return ret;
->  	}
->  
->  	irq_type = gpiod_is_active_low(wake) ? IRQ_TYPE_LEVEL_LOW :
-> @@ -625,10 +625,11 @@ static void pci_configure_wake_irq(struct pci_dev *pdev, struct gpio_desc *wake)
->  	if (ret < 0) {
->  		dev_pm_clear_wake_irq(&pdev->dev);
->  		pci_err(pdev, "Failed to set irq_type: %d\n", ret);
-> -		return;
-> +		return ret;
->  	}
->  
->  	device_init_wakeup(&pdev->dev, true);
-> +	return 0;
->  }
->  
->  void pci_configure_of_wake_gpio(struct pci_dev *dev)
-> @@ -636,7 +637,7 @@ void pci_configure_of_wake_gpio(struct pci_dev *dev)
->  	struct device_node *dn = pci_device_to_OF_node(dev);
->  	struct gpio_desc *gpio;
->  
-> -	if (!dn && !dev->wake)
-> +	if (!dn || dev->wake)
+d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports on
+non-x86 platforms") lets native pciehp ports runtime suspend to D3hot
+on non-x86. The PCIe switch ports on AWS instances advertise PME from
+D3hot but do not send it, so hotplug events such as an ENI attach are
+lost on Graviton. x86 keeps the old logic, so the problem does not show
+up there.
 
-This is a pre-existing bug and should be fixed separately. With this moved out
-of this patch,
+Patch 1 keeps native hotplug ports that cannot signal PME from D3hot
+out of D3. Patch 2 clears PME from D3hot/D3cold on the Amazon switch
+ports in a FINAL fixup and recomputes bridge_d3.
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Changes in v4:
+- Replace the EARLY no_pme_d3 marker with a FINAL fixup that clears
+  the D3 bits in pme_support and recomputes bridge_d3, and drop the
+  no_pme_d3 patch (Lukas Wunner).
+- Drop the comment above the bridge_d3 assignment in pci_pm_init()
+  (Lukas Wunner).
 
-- Mani
+v3: https://lore.kernel.org/all/20261216120436.3025160-1-avivb@amazon.com/
+v2: https://lore.kernel.org/all/20261116165110.2773301-1-avivb@amazon.com/
+v1: https://lore.kernel.org/all/20261115171831.1498006-1-avivb@amazon.com/
 
+Aviv Bakal (2):
+  PCI/PM: Keep hotplug ports out of D3 if they can't signal PME from
+    D3hot
+  PCI: Add quirk to ignore PME from D3 on Amazon PCIe switch ports
+
+ drivers/pci/pci.c    | 11 ++++++++++-
+ drivers/pci/quirks.c | 15 +++++++++++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+
+base-commit: 23c62304dde29abe92013d85910d03a77dada35d
 -- 
-மணிவண்ணன் சதாசிவம்
+2.50.1
+
