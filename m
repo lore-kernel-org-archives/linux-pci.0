@@ -1,74 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571093;
-	b=1Hx+bht3VmdDbx1uUlyq53sUlJao7Q3A16c9mQ1Zwxx0ww5l2UqeDKr9rfAxlw8EKPS6
-	 NOn1AoX4YN8FaiEKGKuRjqiBcXACgRWEqpjTnqES2n08Tl4yYZ88gH/WUBcR8QbPjx/50
-	 zpQEPbm3yYGxUdVHBjxYzbvcNHAkJp/dcxRe6euZKgaZd/mczRN4ZYUg41gOgZlLmPvkv
-	 cC6TyHhGbi5dow0o7CMNGkpqkWsum0f8aDIuD/nSiZkiOOv5+9rIUigFBbflYXjfIkNJV
-	 awziv523WCju788dwHAgHq7w4SUFEg70Mbt5Nk0AP1pAjratJDl6B+PeqmFtweFNb3g==
+	t=1798581372;
+	b=O7yUz21Tuw180TLpqsjLRmLkQLaXYXWghqePY5C3WNiQLEUj4HkNKrQv5fcwaC1Ihe3N
+	 IgvWointdKeNQehVuqGrOMSZA9Cs9YFdS2+yZEkppjpvaXdRCc/snDpL5V/sacXKh3OWf
+	 6TsIi87Crrq0fqDDG/aoHmYQAtBQJETIYSSv1rOlsM9/d0bChd2Je6QyGe5mkeevIQ/1Y
+	 tej4TK+/2CRkItC2CL9cInci4RBTei6HUz6oYPStGggFsowU/SjSi9ROZmoHYOaD6WpjY
+	 lOk976MvSF2xTo0SzeYNxrh4srQ3HhEsJKje+nJeQBUdPFMAOFzLqcu73A8mHYv0yGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571093;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=z2iv+zUlM/bZt1f41YaTi1cujX52YWjT2F3MJuq7pJs=;
-	b=JaO9vLXtSFKjjHuDCZ/xwmSdbPVeA2b+bH1R8J9cstdH93Tuj6GJfyUUtVWXX5FDcmFS
-	 EZQstFa1wihqlo1bnooSm6GJcg1f5ibNYdPMCa4vSMGvM2KbXJKJ+19xaEyG7JIS3k9VC
-	 TyJUsuQIGPIjesgjoLWWeqe4Au39pBfKTCFPI2UxxYFfxO1ibLOH6HWwPcxb6B+lPhxrK
-	 a1fNvMvo3Arxq4IB+5xChUcRXXLOB/R6ag1UPwVK7ZyoGUelbsvIofKLy2z6QQPB3kn6f
-	 UOxtkrKsCtqy/IrfG0A86EhZo8MaQypCbBNv/in9F886xha5srDqIoCNeL46Tv0IJyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798581372;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9VS4e8Gd4JDkyzV+GRpIGdTvRWZj9l4GhgtVIuqGse0=;
+	b=UmIqKmCtIx4TsY41aJP+O1XfOTbm5FtIkjcP77XJaKHF9kFXFdJ0Aubc1pKkH4eipkej
+	 RoXhLI2MC882hZ7m+lG5+CAlvIWgGViixb7H8nm81PDechf4vlw6Da+pf8YgLAVjr2etx
+	 +3pjBa5usJLJXppGX3XDccWCdR/mw8YivbXexYukCRS8ia8hdP5quYWpykoUOWeU+Pju3
+	 P/1OcoT3VIv8MCG08hO2muW7uewVDKNuMo+XyhEo75VN4W43Py63UVAggle49RmtVaQ1e
+	 RGySt0xLqFwRpw5Tg2bJJ0/MET/PydBTPji/d6l7XoficcO0h79gz8E/v3dCCSkkTMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q5y9r1XH;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/lZ6lYn";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD8E606A335
-	for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 19:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD8E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C93606A31F;
+	Tue, 29 Dec 2026 21:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q5y9r1XH
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-949b0d322fbso978155985a.3
-        for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 11:04:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798571092; x=1799175892; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z2iv+zUlM/bZt1f41YaTi1cujX52YWjT2F3MJuq7pJs=;
-        b=Q5y9r1XHRNVHy/ahB8jMrlv6wEPkoKc2rqHa3M+ONnP6pIg0JvqA6jLgzOAff85cx9
-         d6zIph2mIR4h000iMJuUvPFvBk4KimEs9QGhS584ycYZfq66nHYgh3EbWQZaKh4d9cwr
-         4cZceDw+rr5IM4b686bgno1ItxF8m+Se5IJP/qfZmHEXCZimsYshhE+LpMTfMvDLqm9g
-         EEuKgB+XnbEr+52ejKR3oHyJjP4uiRvdsluDMgSi8orUUk73DKEv48zMTLyt2geSHYJS
-         AgXj7tYD+fFKbCMKk2f8rc2koKtYAmA2hnIN+PpRR9zCNpwIZgFXennZaEpLTG3K9ovD
-         9BGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571092; x=1799175892;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z2iv+zUlM/bZt1f41YaTi1cujX52YWjT2F3MJuq7pJs=;
-        b=sbGwwExSk/Hy7aKz/efFsdJN3QItIZnZWlJxBk59V24m3ESHFOJw0jrc9pFidIfdDu
-         HAuv28NxgIvzP/4hAWFjxZ8eYHvdZl9655/VrOMG0NLwtxpUZ88xaVMu38V0lMCSZQJs
-         o4NOl2lHJ3zhl47osVLQk/KsbaWcrc0luGBnEmdSRtFfkIvpYJyGFicR4ozX5e+LBzbI
-         /GvgOLJnuEk47FR+FUZDCy0QAePP3wliJjpmgNCZacxE9e+2PWFD7kjgL96vEjTk8jfC
-         VFGKTeRpehXYx75KrLbeWmWfeQbXoPL/hleLK3K97zUTQf0MHaokj6j86sdx7x0OWyFC
-         VrCg==
-X-Forwarded-Encrypted: i=1; AL+hErEDFOGnYbZch0vK63JeaRT1eq/HBQl98P/5FzJDkrztLcHUVjKkcoN9AtIeZK0Fvc+jrcYlIinF8jI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFg3wlZgyVpHW1zpWc9EuaRsXvqwaNqSI1ELGDqS+SMdbh80KWW
-	EeLELXwWcegS6GLGtQAEcMssnAuviRjPmO9s+Z/w2xckfSFPyNA8gjbkgl5uaEaNfv36v/EL7EE
-	bc7ATT6YOSQ==
-X-Received: from qkks8.prod.google.com ([2002:a05:620a:1308:b0:94c:9193:91e9])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:29d3:b0:94d:319e:8738
- with SMTP id af79cd13be357-9562b83dc6cmr4359593085a.30.1798571091608; Tue, 29
- Dec 2026 11:04:51 -0800 (PST)
-Date: Tue, 29 Dec 2026 14:04:50 -0500
-In-Reply-To: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/lZ6lYn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2741F000DA;
+	Tue, 29 Dec 2026 21:56:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798581372;
+	bh=9VS4e8Gd4JDkyzV+GRpIGdTvRWZj9l4GhgtVIuqGse0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=X/lZ6lYnKqUwtSv80DJKCma+uM8+5n4cNhggazkPv0Sh07sr6zhxNdhxWOk8OlOxa
+	 x0Z8X990/36Y5GOkXb4/TbwwFWn0S3wfO0f52kgA/rOUru8rkcewCthRN/UFyEZ5He
+	 dMfdzzSmtKHj5fVpiCoXcW8YUyv0aq86eUSCnq9DGFZ2x1/YIl1LBDiupXEgEx1cdX
+	 QNUexXu9XHjIGUApjEl6CYKNNpTGF3xuOk7QV9EBCfDANF9Qqyi+IYZ6OmZEcDA8qr
+	 1pe23auxIkSZneRBEnwdWhgIYUdW50LalTK+qcqNdLWs9pUNaEwftzQgkaIW40+8cH
+	 JA/zfwX9qAFBg==
+Date: Tue, 29 Dec 2026 15:56:11 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Maurice Hieronymus <mhi@mailbox.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Lyude Paul <lyude.paul@maintainer.cc>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Lucas Costa <2000.costalucas@gmail.com>, linux-pci@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+	nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v6 4/7] PCI: Add QEMU vendor ID
+Message-ID: <20261229215611.GA394772@bhelgaas>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -77,65 +70,44 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217132558.2526772-1-claudiu.manoil@nxp.com>
-Message-ID: <willemb.35eff5fe3d2a9@google.com>
-Subject: Re: [PATCH net-next v2 0/2] Fix ENETC v4 VF reset for erratum ERR053454
-From: Willem de Bruijn <willemb@google.com>
-To: Claudiu Manoil <claudiu.manoil@nxp.com>, linux-pci@vger.kernel.org, 
-	netdev@vger.kernel.org
-Cc: bhelgaas@google.com, vladimir.oltean@nxp.com, wei.fang@nxp.com, 
-	xiaoning.wang@nxp.com, imx@lists.linux.dev, s32@nxp.com
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-4-b865661fb8b2@mailbox.org>
 
-Claudiu Manoil wrote:
-> On ENETC v4 devices with a hardware coherent interconnect (currently only
-> S32N7), a VSI FLR loads SIBCAR and SICCAR with the register map reset
-> values instead of the values programmed in the IERB. The DMA accesses of
-> the VF then do not match the coherency setup of the interconnect and the
-> VF does not work (erratum ERR053454). The workaround is to save both
-> registers before the FLR and restore them afterwards.
+On Mon, Dec 28, 2026 at 11:44:02PM +0100, Maurice Hieronymus wrote:
+> QEMU's emulated PCI devices that predate its Red Hat vendor IDs (stdvga,
+> bochs-display, edu) use vendor ID 0x1234. It is not registered with
+> PCI-SIG, but it is a de-facto QEMU ID matched by more than one driver:
+> `drivers/gpu/drm/tiny/bochs.c` open-codes it, and the Rust EDU sample
+> needs it too.
 > 
-> v1 implemented the workaround in the enetc driver, in enetc_pci_probe().
-> That missed the cases where the VF is reset outside of the ENETC driver,
-> such as VFIO device assignment (vfio-pci) or the sysfs "reset" attribute,
-> where the host has no ENETC driver bound to the VF.
+> Add `PCI_VENDOR_ID_QEMU` so these drivers can share the definition.
 > 
-> v2 therefore moves the workaround to the PCI core, as a device-specific
-> reset method (patch 1), so that every VF reset that goes through the PCI
-> core applies it, including the vfio-pci case. Patch 2 makes
-> enetc_pci_probe() reset ENETC v4 VFs through the PCI core as well, so the
-> driver uses the quirk too.
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Suggested-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
+
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+
+> ---
+>  include/linux/pci_ids.h | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> Patch 2 depends on patch 1. Bjorn, an Acked-by on patch 1 would let the
-> whole series go through net-next, if you agree.
-> 
-> Note for reviewers: patch 2 is sent via net-next because the erratum
-> currently affects only the S32N7 chip, whose support (ENETC v4.4) was
-> added in this development cycle and is, for now, available in net-next
-> only.
-> 
-> Changes in v2:
-> - Move the workaround from the enetc driver to a PCI reset quirk, so
->   that the vfio-pci and sysfs reset cases, missed in v1, are covered.
-> - Split the change into a PCI patch and an enetc patch.
-> 
-> v1: https://patchwork.kernel.org/project/netdevbpf/patch/20261208153150.2635334-1-claudiu.manoil@nxp.com/
-> 
-> Claudiu Manoil (2):
->   PCI: Add reset quirk for NXP ENETC v4 VFs (erratum ERR053454)
->   net: enetc: Reset ENETC v4 VFs through the PCI core at probe
-> 
->  drivers/net/ethernet/freescale/enetc/enetc.c | 14 ++++++-
->  drivers/pci/quirks.c                         | 43 ++++++++++++++++++++
->  2 files changed, 56 insertions(+), 1 deletion(-)
+> diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
+> index 0d02251843e3..6e9498a85dac 100644
+> --- a/include/linux/pci_ids.h
+> +++ b/include/linux/pci_ids.h
+> @@ -1755,6 +1755,8 @@
+>  #define PCI_DEVICE_ID_3DFX_VOODOO3	0x0005
+>  #define PCI_DEVICE_ID_3DFX_VOODOO5	0x0009
+>  
+> +#define PCI_VENDOR_ID_QEMU		0x1234
+> +
+>  #define PCI_VENDOR_ID_AVM		0x1244
+>  #define PCI_DEVICE_ID_AVM_B1		0x0700
+>  #define PCI_DEVICE_ID_AVM_C4		0x0800
 > 
 > -- 
-> 2.34.1
+> 2.56.1
 > 
-
-Please address the Sashiko medium and higher findings in the next version,
-or rebut them.
-
-pw-bot: cr
-
