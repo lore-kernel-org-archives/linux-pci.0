@@ -1,58 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622865;
-	b=fvUw7KWdO1xIXBDQhnQ1zgfwbCmqP8pIwaxswFzele7ZN8x/ixOvumMVxXQdwROpsrjD
-	 cVJhUb20VduVP/h/4T+3NBHpvaVnAAyePeSXfsqHTmzoIMIGwZMzmbbZMU2iEJs7s+IKq
-	 IxJ2+ebJ5bLTotfcMGiwcaNk5sJmb3TjZx+laYJiVIGgh3MYvj0Jgza4rlOk7YaNQbJge
-	 YVejh2Sa3Qb0084NI6xi9Sb2U1ChzL/Sdd/JJXTqG8D0JazsfZMs5Qg42rstzb94E+YI3
-	 p9tsEV0LHHl5CxqdnRR4eIdarL12DtoSUZBSXAyrgXQPUCPQ9gQGrI/hUVcrF/wyG8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622865;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4Zg7jxDdiuOGaQFnqluqA2zOQ1A9lyparU6XcYXeAxM=;
-	b=ye+y1oEfPPIYEYALTVaQN6HhbHiBanGTej8QmARyZFQJv91H39uX6bYGkpDyF9dfzhgZ
-	 iSy2bMf2vj74/8RqXa5cErfohK6fEfMcoE8v77JWmGm2APul7Z62xw+7xNVPzxQrXEWxG
-	 +bAOTY/MUV4Q0escGHMXDYRBo5HRukKLax8b+cXMiFjFwxO8tvbvvlgDxpmMFI1/h1gO3
-	 NeO1HVm3KxDsYHLmVUj7LCQeYPqNKkC6Fo6YVyEDtVKvNdVrxbUy4Ihyi//Mhbf/hRPT6
-	 x+/y8AffudlxXAfhtHVdhiTEw9U9RG45aQlJlH6N4HPZexvPmApVk4VJpLi1K2+Bkdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOcypj94;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798623111;
+	b=2/DgCv/OnBDKLhd1ihL6vUApaif4L38cs78Z8WYSfveiZ6jNs0blXRO7k5DRVS1muq25
+	 sKbh189aIR4gN9H/oH78D89NmhYbzALe294vmrcvZMIWRKzjmmTdMlB65SBXw/SQ7Niz4
+	 oxbyTP8bBSXjBpkq9kS4LzGengAiALs6FF262j3cWjQI53p/OA9uXrsWa6MthQZe4wio6
+	 At+CHYtRfy43Gj9u6Tz8nj5Mjf6B/f35YoCZo68udAxTomEcH7JnkgTimcC85xN12jADt
+	 rbLy1jd/Ez8+WhCBtB5amr1KqikYFok+D1BSlUIiTsbbnVOHxgae18hpa2y3E7Ngstg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623111;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SCLn7ourXAOAmqdbcPHlpn5yPbIX+52xFpyfT6wYHL4=;
+	b=MTaUclg1qk0JmGseDI2gKLSTB6AciPPGyI/6YfH3nXGmBdDmaBgXySJxoPsVS+SKijEm
+	 4EkM7SuuCTtbArfMu+GjpaBDOsR8pwB42AMdmTdzKGUQWfls592vbLxSQVhj5+xTSZmDg
+	 e9JHLW3TxRrBvEQPR5NRz/jj0pzmDBf5h+9ru77rke76Hf05UwtGFhzhvnOMsRiR1J2Sb
+	 pVIAKf0YpZLqUov47WCJMSzYSSnVsayqh6voAg7/+jy7uLaL63Q+gALZZcmon7dRCXjqL
+	 gm3BkqWg0SX7XLboa1CY25b1v3FuqcEMKPBA22ivQ4MVyDbXZWA3vk0RI6mSEevbyaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QuFvnDdS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.66
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012066.outbound.protection.outlook.com [52.101.53.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690D8606A31F;
-	Wed, 30 Dec 2026 09:27:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13A3606A31F;
+	Wed, 30 Dec 2026 09:31:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F13A3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOcypj94
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBCFC1F000D9;
-	Wed, 30 Dec 2026 09:27:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798622865;
-	bh=4Zg7jxDdiuOGaQFnqluqA2zOQ1A9lyparU6XcYXeAxM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YOcypj94ddM/dYKKgIZqcPsHevkP7AhArLG6zreZssXIhtXEOTW+O4CupTiRKA7tu
-	 4nVh5/hiM4cOJkMoAyuWnm3akgzjq4p1FnRS2TeGWb89v8pZ8V3IOylEGjTRV98cuD
-	 9hgryp/ceH3xZTHdDbimLruxEv3GptyEgZN/r/Hq36t/UcotJbCXnA5xooyxXYOIhB
-	 BKMCfVP1/xf+5nHGu1uIpvp/4Yd6WJxDL2iuMxTcP0xaafypvrSqpf1j6rFeS/0smB
-	 tRHJfYEnspiUu6gJtFr4fvvEnXNJrEW7InwR9o8fA+alujFu6f5C7DV1Om39WEVJ4T
-	 QephLvoTWQ/dQ==
-Message-ID: <sashiko-outbox-292598@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 8/9] VFIO: PCI: Retain reset slot references
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiangtian Feng" <jiangtianfeng@linux.alibaba.com>, linux-pci@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, kvm@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <d4f9b4c7e92141b359eb3622e90f438e1a70081c.1798619407.git.jiangtianfeng@linux.alibaba.com>
-References: <cover.1798619407.git.jiangtianfeng@linux.alibaba.com>
- <d4f9b4c7e92141b359eb3622e90f438e1a70081c.1798619407.git.jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QuFvnDdS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=K0S/Z7dkEuMogzUul/bR+ZV+dlvCvBYAS7oG9ZwGtH06+aHMN4j9Y2mocwkGECj7WnvfhM9wEcFRZlKF8fkEIQgRklOrcVq+o/8F1eJzlQKuRbYHeZASJzYXho+ABLxYjgJ/kJRNN3gjJc8izMucANfOcFhFRwkebYyOS/qklTyfaid32pgwWxfwNoowuXlFEN6jw7nb2cp+D7rk0M9p/EsecIp4YIrC3lOV9aO5zop5GglenPj//nSNiNrILIVIxp+QpPiOOXpL79KKA6ZOHThlqaxjlNFwYU8KaAvqeRd+4jky//hnf/SlwL25coD1SEbRAAQma/yhDwwmMld7SA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SCLn7ourXAOAmqdbcPHlpn5yPbIX+52xFpyfT6wYHL4=;
+ b=pvR+KKgsfsWwS3rE3bd/gOnSA2ldiHyR7QsgfpTntxmytYsG40/52oN5EgwXfVkTBRNrlv7CWNX4hKFaaBSCJDkyfG5cLFU/gq0rdo0kXEUVkFouYdhVLqoiYxxlAnp4UMkVbkEcO5SE7TbvepSIs0W4EH0IvomA/Tbka0lUDriBpmV69KL4dN4S4yeI3MCkw/QCVzj6TAO41lXzAIf7JSf9aZuZpQRjfR777icH7Psqdm+01XOU76P5XrdKMeA2Afshphdcrc0BbrTzj8AGSG4CWU9yA0ypbqiw1uAPG9G9kfw9vDRWy+6o1wCW6U40quviFJGUB33u8auPAc8TmA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SCLn7ourXAOAmqdbcPHlpn5yPbIX+52xFpyfT6wYHL4=;
+ b=QuFvnDdSAuhtJI0O6SiHhN57nlwMFY9TYvm6erc6jOCWsSjQVqrMFHUs5d47y8Yk4kpzoWOCz9bW9LIMK+VAgRv6RMR87dK+ge/VIDjregYPbOLs117+BGFx0REpDzJrJDnkNmRe+zkJQzcqSjjspZWFlufrmKHMXE6+JcZqBY2UpBCp9AswP3Oy23Vz40vkCY/7OgBW8l3Rz8OgfmtI4hFQllKeZmtNxTfzyKRS3fHVLwlIWiJvu2a6CGLkrqkfTfo8hVZWz0vIPOJFjYquRelyyRFhBjTZxWEhz9iq7QpiwCe/JrDkDBXpix0FrWO7JgE5tW8beWaU4OhM+Q/wvw==
+Received: from MW4PR03CA0314.namprd03.prod.outlook.com (2603:10b6:303:dd::19)
+ by SA5PPFD911547FB.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8e4) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
+ 2026 09:31:43 +0000
+Received: from SJ1PEPF000037BA.namprd05.prod.outlook.com
+ (2603:10b6:303:dd:cafe::53) by MW4PR03CA0314.outlook.office365.com
+ (2603:10b6:303:dd::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Wed, 30
+ Dec 2026 09:31:43 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ SJ1PEPF000037BA.mail.protection.outlook.com (10.167.244.199) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 09:31:42 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
+ 2026 01:31:23 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 30 Dec 2026 01:31:10 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v6 0/1] gpu: nova-core: add fwctl driver for firmware control interface
+Date: Wed, 30 Dec 2026 15:00:55 +0530
+Message-ID: <cover.1798620169.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -62,220 +124,123 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:27:44 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037BA:EE_|SA5PPFD911547FB:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3cf1ff76-8e66-4b46-715a-08df6657b6eb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|82310400026|36860700016|23010399003|7416014|376014|1800799024|11063799006|56012099006|6133799003|3023799007|18002099003|260925021911599003|260925022911599003|260925021311599003|261022105027099003|261102123227099003|261028144727099003|261022075727099003|261021121427099003|261026140227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	F4/07YCKVqLMnmrka1FCZKvkQIIGAT9j/rjOUyfSQeMkqCBVrM2gSiUcZGcUQmdz61H5j3IbBMQw3FFRWRCDyq4wxoVOzzqJ+JY40JwoWAi+3Sr74J4T68yMVdO8Axc357t9PKgSSi6J+0826D59CmXBeFPt7J0ias0mBjw1IFhnMjudPye8xzB6mFHcV9uE5UrJ4Ex4INRO3enwYf0FteCp2VBmkv+cWAmY/Ce7IasUkw3TvRzqJl9zr/UVC1zJZ9CFvrV7d25dwUndowjx1RDmzOOdj2be+BxzLtLXkNEWUFe3ZoFHtYiXCyjO+p5uC2uXLjO4EwPHVP3fU1GynGsfxuIZVkTuhNusoYTQBPvF0fazdfVtPv17kh4AkG8Xf9NH4TxaeixKhx25sEAzbQn+cpOCE+xiHA5FWFWa016U0zYghEj5+58LJ/09uAmDQ11eEhEorjW3DzZqcr4lb3MxLv5gAxOvljw1iX+B/6icLpL7joVkSQZ0xaV+0LFuB7fX9KhjmoPwq6e8ta3zhqWO6XbYAC28k36rBqIqgDlOccyehhF+L+MbLj7ZRXTYtE6Z0VC41jTVILazk8PDdqLDHkzNbSpuZO8P/n7OAGRUjVpuLh7ToiFGNitpYSANnK9sN0MjHSVSq3Q9pngCiGLqoFTc83NQ91lPEySQADB4nJ1/gT0hE/iRbaXRUsOpX946wA8fIMpLjuh3gZuYVg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(261223233116899003)(82310400026)(36860700016)(23010399003)(7416014)(376014)(1800799024)(11063799006)(56012099006)(6133799003)(3023799007)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(261022105027099003)(261102123227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261026140227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ZBhYDKGv0NEk0rh2h6daSr4jlMrCl+IXuYCVAv5jjQanK4h6xtNYUNnmfCD6Lwl7cp/QmM3TF0dXzRIRbLbj3UOWRMJZIaju4d0lGkj+d6gPJMmmCwbGbY1kxNpXf+zAbBIeKtao1B/AsXmxcwkVI8qtioBySM9Mb9+OD2OUiJRYmquEzQk6dNUjpamTbxrEGHPgSThLAfo7wMgdNS8/iMvJVogX5iUhV5lwBfxUwis1+yN+p7gDdnM0cK55yQmCBA7uaBIFj7nGjadIlnUDuvsAXKU5eG3YLdB39Ng73srbz5A0HDnizeQaGXAPg3QdXQFCMdrFWM30lsFYd7SoelxGY0Ttr5A2h1eTNytviCiiak5wLwK3eT2X8vOxTwy8O50vPj6FJ0rMNm4i/+wc1sqBSueIUHa9s/BMfHZtmMNKmUavEQ0c1UrhRqD9LJgc
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:31:42.6717
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3cf1ff76-8e66-4b46-715a-08df6657b6eb
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037BA.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFD911547FB
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] vfio/pci: unconditional per-slot dev_set in
-  vfio_pci_core_register_device()
-- [Medium] vfio/pci: vfio_pci_for_each_slot_or_bus() propagates -ENOTTY
-  to userspace
-- [Medium] vfio/pci: long-lived vdev->slot_kobj reference blocks
-  pci_destroy_slot()
-- [Medium] vfio/pci: unconditional pci_slot_mutex in
-  vfio_pci_for_each_slot_or_bus()
-- [Low] vfio/pci: exports internal pci_slot_mutex and duplicates
-  pci_destroy_slot()
-- [Low] vfio/pci: duplicate pci_probe_reset_dev() in
-  vfio_pci_dev_set_resettable()
-- [Low] vfio/pci: unused pdev field left in struct vfio_pci_walk_info
---
+Add a fwctl endpoint to nova-core for the GSP GMC API commands used to
+manage vGPU types on a physical GPU.
 
-commit c0edd92b97e5e0a10d4f5a1686c05ed10a765322
-Author: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+The request passes through the Nova Core allowlist before reaching
+GSP-RM.
 
-VFIO: PCI: Retain reset slot references
+  userspace
+      |
+      | FWCTL_RPC (FWCTL_RPC_CONFIGURATION)
+      v
+  nova-core command allowlist
+      |
+      | typed GMC request
+      v
+  GSP command queue -> GSP-RM
 
-This commit switches vfio-pci to device-based reset probe helpers, takes
-pci_slot_mutex around slot/bus walks, and retains a kobject reference on
-the PCI slot returned by pci_probe_reset_dev_slot() for device-set
-membership until vfio_pci_core_release_dev().
+Userspace supplies the native GMC command ID and command-specific
+payload. nova-core constructs the transport headers and permits only the
+seven vGPU management commands for adding, querying, assigning and
+deassigning vGPU types. Other commands and scopes are rejected.
 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index 4483d404fc686..9c3f02e71a520 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -38,6 +38,7 @@
->  #include "pci.h"
-> =20
->  DEFINE_MUTEX(pci_slot_mutex);
-> +EXPORT_SYMBOL_GPL(pci_slot_mutex);
+The eight-byte request header contains a native-endian command_id and a
+status field that must be zero on input. The response echoes command_id
+and returns the firmware NV_STATUS in status. A successful firmware
+response includes the command-specific payload, if present. A nonzero
+firmware status returns the header alone through a successful ioctl.
+Linux errno reports request validation or transport failures.
 
-[Severity: Low]
-Does pci_slot_mutex really need to be exported to modules?  Exporting the
-PCI core's internal slot mutex couples vfio-pci to struct pci_slot's
-kobject locking rules, reaches into reset_slot->kobj via vdev->slot_kobj,
-and duplicates pci_destroy_slot()'s locked kobject_put() in both
-vfio_pci_core_release_dev() and vfio_pci_core_register_device().
+Changes since v5
 
-Storing struct pci_slot * in struct vfio_pci_core_device and using
-pci_destroy_slot() (or PCI core helpers) would keep pci_slot_mutex private
-to the PCI core.
+  - Make the Nova Core FWCTL endpoint optional through
+    CONFIG_NOVA_CORE_FWCTL. It requires FWCTL=y. Nova Core and Nova DRM
+    can still build when FWCTL is modular or disabled.
+  - Assign FWCTL_DEVICE_TYPE_NOVA_CORE the value 5, following the existing
+    device type values in the UAPI.
+  - Rebase on the current drm-rust-next tip.
 
-> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci=
-_core.c
-> index 677d44d0b8922..2417fa4e42037 100644
-> --- a/drivers/vfio/pci/vfio_pci_core.c
-> +++ b/drivers/vfio/pci/vfio_pci_core.c
-> @@ -961,6 +961,7 @@ struct vfio_pci_walk_info {
->  	int (*fn)(struct pci_dev *pdev, void *data);
->  	void *data;
->  	struct pci_dev *pdev;
-> +	struct pci_slot *slot_obj;
->  	bool slot;
->  	int ret;
->  };
+This series is based on: [PATCH v9 00/29] Introduce NVIDIA vGPU manager [1]
 
-[Severity: Low]
-Is walk.pdev still used anywhere?  Now that vfio_pci_walk_wrapper() uses
-walk->slot_obj, pdev is only initialized in vfio_pci_for_each_slot_or_bus()
-and never read, so it can be removed.
+The drm-rust-next base is:
+	https://gitlab.freedesktop.org/drm/rust/kernel/-/commit/a46b451f01976c7ad7c32213ffd749511b4eeb14
 
-[ ... ]
+The integration branch includes the r000 follow-ups V2, the Manager
+series, this FWCTL patch, and the companion VFIO driver.
+https://github.com/alokk-nvidia/nova-core/tree/nova-vgpu-wip-20261229
 
-> @@ -984,7 +986,17 @@ static int vfio_pci_for_each_slot_or_bus(struct pci_=
-dev *pdev,
->  		.fn =3D fn, .data =3D data, .pdev =3D pdev, .slot =3D slot, .ret =3D 0,
->  	};
-> =20
-> -	pci_walk_bus(pdev->bus, vfio_pci_walk_wrapper, &walk);
-> +	mutex_lock(&pci_slot_mutex);
-> +	walk.slot_obj =3D pdev->slot;
-> +	if (walk.slot_obj && !kobject_get_unless_zero(&walk.slot_obj->kobj))
-> +		walk.slot_obj =3D NULL;
-> +	if (slot && !walk.slot_obj)
-> +		walk.ret =3D -ENOTTY;
+Userspace tools
+https://github.com/alokk-nvidia/vgpu-tools/tree/m1-nvkv/fwctl
 
-[Severity: Medium]
-Can this return -ENOTTY to userspace from VFIO_DEVICE_GET_PCI_HOT_RESET_INFO
-or VFIO_DEVICE_PCI_HOT_RESET?
+Previous versions
 
-Both vfio_pci_ioctl_get_pci_hot_reset_info() and
-vfio_pci_ioctl_pci_hot_reset_groups() propagate non-zero returns from
-vfio_pci_for_each_slot_or_bus() directly as the ioctl return value.  If
-pdev->slot is torn down after pci_probe_reset_dev() succeeds (for example
-on a root-bus hotplug slot where vdev->slot_kobj is not pinned), userspace
-sees -ENOTTY, which signals an unrecognized ioctl rather than -ENODEV or
--EAGAIN.
+v5 posting: [2]
+v4 posting: [3]
+v3 posting: [4]
+v2 posting: [5]
+v1 posting: [6]
 
-> +	else
-> +		pci_walk_bus(pdev->bus, vfio_pci_walk_wrapper, &walk);
-> +	if (walk.slot_obj)
-> +		kobject_put(&walk.slot_obj->kobj);
-> +	mutex_unlock(&pci_slot_mutex);
+[1]
+https://lore.kernel.org/all/cover.1798550026.git.alkumar@nvidia.com/
+[2]
+https://lore.kernel.org/all/cover.1797576992.git.alkumar@nvidia.com/
+[3]
+https://lore.kernel.org/nova-gpu/cover.1796197508.git.alkumar@nvidia.com/
+[4]
+https://lore.kernel.org/nova-gpu/20261124144204.19072-1-alkumar@nvidia.com/
+[5]
+https://lore.kernel.org/nova-gpu/cover.1793906674.git.alkumar@nvidia.com/
+[6]
+https://lore.kernel.org/rust-for-linux/20260305190936.398590-1-zhiw@nvidia.com/
 
-[Severity: Medium]
-Why acquire global pci_slot_mutex and refcount pdev->slot when slot is
-false?
+Zhi Wang (1):
+  gpu: nova-core: add fwctl driver for firmware control interface
 
-In vfio_pci_walk_wrapper(), !walk->slot short-circuits before touching
-walk->slot_obj, so bus-wide walks never use the slot.  Holding
-pci_slot_mutex across pci_walk_bus() and callbacks such as
-vfio_pci_fill_devs() (which scans dev_set->device_list and can walk
-ictx->objects in iommufd_ctx_has_group()) unnecessarily serializes
-unrelated VMs and blocks host-wide PCI hotplug and reset probes.  An early
-!slot path calling pci_walk_bus() directly avoids this contention.
+ MAINTAINERS                        |   1 +
+ drivers/gpu/nova-core/Kconfig      |  12 ++
+ drivers/gpu/nova-core/driver.rs    |  28 +++++
+ drivers/gpu/nova-core/fwctl.rs     | 181 +++++++++++++++++++++++++++++
+ drivers/gpu/nova-core/gsp/fw.rs    |   5 +
+ drivers/gpu/nova-core/nova_core.rs |   3 +
+ include/uapi/fwctl/fwctl.h         |   1 +
+ include/uapi/fwctl/nova-core.h     |  36 ++++++
+ rust/kernel/fwctl.rs               |   2 +
+ rust/uapi/uapi_helper.h            |   2 +
+ 10 files changed, 271 insertions(+)
+ create mode 100644 drivers/gpu/nova-core/fwctl.rs
+ create mode 100644 include/uapi/fwctl/nova-core.h
 
-[ ... ]
 
-> @@ -2331,6 +2343,12 @@ void vfio_pci_core_release_dev(struct vfio_device =
-*core_vdev)
->  	struct vfio_pci_core_device *vdev =3D
->  		container_of(core_vdev, struct vfio_pci_core_device, vdev);
-> =20
-> +	if (vdev->slot_kobj) {
-> +		mutex_lock(&pci_slot_mutex);
-> +		kobject_put(vdev->slot_kobj);
-> +		vdev->slot_kobj =3D NULL;
-> +		mutex_unlock(&pci_slot_mutex);
-> +	}
-
-[Severity: Medium]
-Does pinning reset_slot->kobj until vfio_pci_core_release_dev() block
-pci_destroy_slot() from tearing down the slot?
-
-pci_destroy_slot() only calls kobject_put(&slot->kobj) without
-kobject_del(), so sysfs removal, clearing dev->slot, unlinking bus->slots,
-and pci_bus_put(slot->bus) are all deferred to pci_slot_release() when the
-last kref drops.  If a hotplug driver such as pciehp is unbound while a
-downstream device is bound to vfio-pci, a zombie /sys/bus/pci/slots/<name>
-entry stays registered in pci_slots_kset and pins slot->bus, and re-creating
-a slot with the same name collides in make_slot_name() and gets renamed
-with a -1 suffix.
-
-[ ... ]
-
-> @@ -2380,18 +2399,26 @@ int vfio_pci_core_register_device(struct vfio_pci=
-_core_device *vdev)
-> =20
->  	if (pci_is_root_bus(pdev->bus) || pdev->is_virtfn) {
->  		ret =3D vfio_assign_device_set(&vdev->vdev, vdev);
-> -	} else if (!pci_probe_reset_slot(pdev->slot)) {
-> -		ret =3D vfio_assign_device_set(&vdev->vdev, pdev->slot);
->  	} else {
-> -		/*
-> -		 * If there is no slot reset support for this device, the whole
-> -		 * bus needs to be grouped together to support bus-wide resets.
-> -		 */
-> -		ret =3D vfio_assign_device_set(&vdev->vdev, pdev->bus);
-> +		/* Device-set membership must not change with transient reset support.=
- */
-> +		pci_probe_reset_dev_slot(pdev, &reset_slot);
-> +		if (reset_slot) {
-> +			ret =3D vfio_assign_device_set(&vdev->vdev, reset_slot);
-> +			vdev->slot_kobj =3D &reset_slot->kobj;
-> +		} else {
-> +			ret =3D vfio_assign_device_set(&vdev->vdev, pdev->bus);
-> +		}
->  	}
-
-[Severity: High]
-Does ignoring the return value of pci_probe_reset_dev_slot() break
-bus-reset dev_set grouping on slots without slot-reset support?
-
-pci_probe_reset_dev_slot() populates reset_slot for any live pdev->slot
-even when pci_probe_reset_slot() returns -ENOTTY.  A non-NULL pci_slot
-does not imply slot-reset support: ACPI _SUN slots created by
-drivers/acpi/pci_slot.c:register_slot() have hotplug =3D=3D NULL, and most
-hotplug drivers do not implement reset_slot.
-
-As a result, devices sharing a Secondary Bus Reset domain (including ARI
-functions >=3D 8 vs 0..7 on a single device behind an ACPI _SUN slot without
-pciehp) get split across separate slot and bus dev_sets.  When reset falls
-back to bus reset, vfio_pci_dev_set_resettable() walks the whole bus and
-returns NULL because siblings are in other dev_sets, causing
-VFIO_DEVICE_PCI_HOT_RESET to fail with -EINVAL, cdev hot-reset info to mark
-owned siblings as VFIO_PCI_DEVID_NOT_OWNED, and vfio_pci_dev_set_try_reset()
-to silently skip last-close bus reset on non-FLR devices.
-
-[ ... ]
-
-> @@ -2586,12 +2613,12 @@ vfio_pci_dev_set_resettable(struct vfio_device_se=
-t *dev_set)
->  				vdev.dev_set_list)->pdev;
-> =20
->  	/* pci_reset_bus() is supported */
-> -	if (pci_probe_reset_slot(pdev->slot) && pci_probe_reset_bus(pdev->bus))
-> +	if (pci_probe_reset_dev(pdev) && pci_probe_reset_bus(pdev->bus))
->  		return NULL;
-> =20
->  	if (vfio_pci_for_each_slot_or_bus(pdev, vfio_pci_is_device_in_set,
->  					  dev_set,
-> -					  !pci_probe_reset_slot(pdev->slot)))
-> +					  !pci_probe_reset_dev(pdev)))
->  		return NULL;
->  	return pdev;
->  }
-
-[Severity: Low]
-Should the first pci_probe_reset_dev(pdev) result be cached in a local
-bool slot variable?
-
-Calling pci_probe_reset_dev(pdev) twice doubles the pci_slot_mutex,
-slot->reset_lock, and pci_bus_sem IOMMU-walk overhead, and opens a TOCTOU
-window where the first call succeeds (skipping pci_probe_reset_bus()) while
-the second fails and walks the bus anyway.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798619407.gi=
-t.jiangtianfeng@linux.alibaba.com?part=3D8
+base-commit: 3c948eb65bd7e0a5aeaf6bb90a3e16a30924100d
