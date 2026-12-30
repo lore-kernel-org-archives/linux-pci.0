@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640535;
-	b=HLY+joiNjuuqCXq+Yxu0N1D+bBF9FE6LTmMeGErXrNcrWKG8P1yDejMyr52IF17OhYmR
-	 a0D3r4Hl5RG2jGqpat5P8QJ1zAvrsKPwPR8nUhc6gv/hwUG3qBP71l6bXXzwPbTQbv6L9
-	 7YasHt7VP7S4GuOugt/Lw3mgCOlkDKIrG6VdGhw88UlVs+/wj51gcNs4R/gYf/hXEKRVr
-	 B50eHuVANb6X7nJeUyJkdhvLmJDv9pgWjzc2ixUs3sUxv3W2KWG7BSbYny7KHWUP2Clep
-	 jAw55v5+XXvjqVtBAouarHuEyfnBenzM2MuKDnPvDLis6tzFNIDx/dBULyXx2aKzJ5A==
+	t=1798647064;
+	b=u8AShofK3kUiFa+Uzkd+xJmL8w6Zk97b0XFJvP7QvHb5OTlqKvoohf0HW+Zpp5WOXmCn
+	 xA93lv/rhbMYp8r352xfHjxHNAwgopdL559/yGr7I2vNyuyv1I4Gj2ogvI/BrJGULbbfd
+	 APAC5eIlhAEKoeHYz9Ro8sByTdxF3j7JQCsNqs+RPVyqAb7lG4dKsyfwdJ+AFm5GVqrQh
+	 WRFxrDBR7+WgvJPjq005IbDYxmFc5hi17LtdoRmPVvsEWHi7ch47bmW25mSxO0oHpfXGC
+	 ZWRvV3h0Gtplld2adYtF7U+IvyZm4flFfpmR02eVVBQ1uC19+sl0yH4PG8Qwddql6WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640535;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=il6eTrEXHbKWGVuGR0jn+9eZngojy9OEkKm8J5AYZS0=;
-	b=ADgDpYFYdvEdn4b6jzq3A1YgMFzNHrEjVuvT0MLrdnMpdtIP/EiH05VFMc4whc6SSBLS
-	 Sg9ST0q9KAxQUSd8gcoUgsaELfMLAC0jTpYi5eCnUsbtA8G3mLq9yAbaOM8UBz39xChiH
-	 IjfA3f5Us5pqDdiBWo53T+TuwyoUf4ISpDWd9sliflqPR68A2aAiHIN/ZX8lbFIl7s8S0
-	 oklTnn3FcdwD93U3Gk8LZxzmmPuIEJuH++8FqAYFa59N6DmAy3WdicOO8pTs5vpEzKYY9
-	 D3bTHwzGF5GxhMVj/xkCyKhmFCbutCbXBe+kacCjBT+RHwya/+7wIkIHcHmfj2CAZRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647064;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
+	b=GRiEdlSG92AySiuRmfpM1ueQiIGFCeSgwrMg3HGLvFarkfmvGT5UZMO2TKr1JIsERvSy
+	 Th4B3pPx2bMEq3bHdtrKypXUMI+TcBIgRLDWVNUj3LpSYqNR4ZHEezXNjouj6qWL3lw/1
+	 VvThVCww5p0UR8eKvhT98vO6Rf+j6ZXiy6J4wv1QNzRdVfirMiBOzSg1CPL5d2MYbPcpP
+	 YrkvGKUCrvhGHV9aFuJU+9rKf+JVE5tAIHA5OaHx/3gYDlGHUMdLirPWSHUT9I7hx0uZu
+	 tbgNM4ns4twHgjAakrFdLwScHU5gibXuosuh13fUWOua7tpyfr6P6n2cDD7brXqQ9Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBL6OXu0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UUm0Er/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9178D606A682
-	for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 14:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD195606A683;
+	Wed, 30 Dec 2026 16:11:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBL6OXu0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5471F008B4;
-	Wed, 30 Dec 2026 14:22:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUm0Er/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B0B1F000DA;
+	Wed, 30 Dec 2026 16:10:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798640535;
-	bh=il6eTrEXHbKWGVuGR0jn+9eZngojy9OEkKm8J5AYZS0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IBL6OXu0Cbq2NoKmwu8TDvTVVz4BvTXDIrV/FQb5Xyl3oFF/NlH4sjm8susSEOLG5
-	 JkY2YZpDdf1kBv3LWOaRLSIuOV9V1Fj9dlA66vE8dXbFLvUKiKAvKIBsS9GNmFR5ST
-	 u/tTQ8t/dvo4kmppQs36qGZI1644dMwGvfYsL4yQvQuhC/UN/XkmoccCjelvn0iAYm
-	 ADw6l5pAxdkiiXxDJF2kFMEhoVV7qypRDHAzbrlS/lAtacLxLF/cMzYq5YLQWxKDSe
-	 llDfddI/gr4bN5YiVntF3vUQNuYVCOokx5Gt8y7MJnxYRSD60MWhSsqUVCSUwJb1gG
-	 b9edJ0AfN0dkA==
-Message-ID: <sashiko-outbox-292924@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: endpoint: test: Flush posted writes before
- outbound unmap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Liang Hao" <haohlliang@gmail.com>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261230140614.18128-1-haohlliang@gmail.com>
-References: <20261230140614.18128-1-haohlliang@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798647064;
+	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=UUm0Er/o+VuiPSU53vp9oGzjeeOgOIgO1Qkv06dF0qmShloEkwh9zqpcO3jRQr4Ee
+	 bFPKOf0EBJK26gNS9mnBpg4KzHSYUuRuMTJMpcOsyJ7PnCEr7p13hjBc1MBR3gi53G
+	 DvPX6ty8jHLxRsO6P0/nkTpNHPhvmi1C1fm8/UygSFAlq4z47HO3el7CEAlHY7tYo+
+	 M8n76tueJ/lGdT/UwLRlKgG07OTgi/hKzRddLvJBLpVPksGFy5XO/k9hseA5/QhS2r
+	 13N4pQwjcanPkmlQzk/q/+dXaDbp6s6UArRMCviKarf15gSOIq08Pjw+ThvY7vdvWx
+	 bFu8A2sO4P7rg==
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,130 +48,112 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 14:22:14 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 30 Dec 2026 17:10:54 +0100
+Message-Id: <DNY761XTLSLO.3T4WVMZKER4SX@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v6 1/1] gpu: nova-core: add fwctl driver for firmware
+ control interface
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+References: <cover.1798620169.git.alkumar@nvidia.com>
+ <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
+In-Reply-To: <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] PCI: endpoint: readb() flush faults on DMA_FROM_DEVICE RC
-  buffers
-- [Medium] PCI: endpoint: missing posted-write drain on DMA path after
-  removing delay
-- [Low] PCI: endpoint: inconsistent flush placement relative to
-  ktime_get_ts64(&end)
-- [Low] PCI: endpoint: unused linux/delay.h include after removing
-  usleep_range()
-- [Low] PCI: missing Fixes tag for pci_epf_test_copy() posted-write
-  flush
---
-
-commit d62e9b092a5d0554973823baa9c267e9a3d2110b
-Author: Liang Hao <haohlliang@gmail.com>
-
-> PCI: endpoint: test: Flush posted writes before outbound unmap
->
-> CPU WRITE/COPY still have PCIe posted writes in flight when the outbound
-> mapping is torn down, which can drop them and fail RC checksums.
->
-> commit 08cac1006bfc ("PCI: endpoint: test: Use pci_epc_mem_map/unmap()")
-> moved unmap into the loop but kept a post-loop delay that no longer
-> covered the mapped window. On the CPU path, read the last byte of the
-> mapping before unmap so the non-posted read flushes the posted writes
-> first.
->
-> Fixes: 08cac1006bfc ("PCI: endpoint: test: Use pci_epc_mem_map/unmap()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Liang Hao <haohlliang@gmail.com>
-
-[Severity: Low]
-pci_epf_test_copy() never had a post-write delay or flush before unmapping
-even prior to 08cac1006bfc ("PCI: endpoint: test: Use
-pci_epc_mem_map/unmap()"), so older stable branches would miss the copy
-fix.  Should this also include:
-
-  Fixes: 349e7a85b25f ("PCI: endpoint: functions: Add an EP function to tes=
-t PCI")
-
-> diff --git a/drivers/pci/endpoint/functions/pci-epf-test.c b/drivers/pci/=
-endpoint/functions/pci-epf-test.c
-> index 2fa3c63c69588..0d4056e36337e 100644
-> --- a/drivers/pci/endpoint/functions/pci-epf-test.c
-> +++ b/drivers/pci/endpoint/functions/pci-epf-test.c
-> @@ -351,6 +351,14 @@ static void pci_epf_test_print_rate(struct pci_epf_t=
-est *epf_test,
->  		 op, size, dma ? "YES" : "NO", &ts, rate);
->  }
+On Wed Dec 30, 2026 at 10:30 AM CET, Alok Kumar wrote:
+> diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfi=
+g
+> index 2e11e46c99c7..457e0213bd05 100644
+> --- a/drivers/gpu/nova-core/Kconfig
+> +++ b/drivers/gpu/nova-core/Kconfig
+> @@ -17,6 +17,18 @@ config NOVA_CORE
 > =20
-> +static void pci_epf_test_flush_posted_write(void __iomem *addr, size_t s=
-ize)
-> +{
-> +	if (!addr || !size)
-> +		return;
+>  	  If M is selected, the module will be called nova-core.
+> =20
+> +config NOVA_CORE_FWCTL
+> +	bool "Firmware control for Nova Core"
+> +	depends on NOVA_CORE && FWCTL=3Dy
+> +	select RUST_FWCTL_ABSTRACTIONS
+> +	default y
+> +	help
+> +	  Enable a firmware control device for each Nova GPU. Userspace tools
+> +	  can use it to query supported vGPU types and manage their assignments=
+.
+> +	  The FWCTL framework must be built into the kernel.
 > +
-> +	readb(addr + size - 1);
-> +}
+> +	  Say N to omit the firmware control endpoint.
 
-[Severity: High]
-Will this readb() trigger an IOMMU read permission fault on the host RC?
+I don't want this to be behind a Kconfig, it increases the test matrix and =
+I
+(currently) don't see any value excluding this code from the build.
 
-In drivers/misc/pci_endpoint_test.c, both pci_endpoint_test_read() and
-pci_endpoint_test_copy() map the destination buffer with DMA_FROM_DEVICE,
-which dma-iommu maps with IOMMU_WRITE only.
+In the majority of cases the plugged-in GPU isn't known in advance and coul=
+d
+very well support vGPU, so this should generally be enabled.
 
-Issuing a non-posted PCIe Memory Read TLP via readb() against that buffer
-causes the host IOMMU to reject the read with a permission fault
-(Completer Abort or Unsupported Request), breaking CPU write and copy
-tests and potentially triggering an external abort on the endpoint CPU.
+I could imagine some embedded use cases (e.g. with Tegra chips) in the futu=
+re
+where we truely don't need FWCTL. But even then I'm not sure it matters too=
+ much
+pulling in FWCTL, as it is as tiny as a subsystem can be.
 
-[ ... ]
+In any case, we can always add a Kconfig later on if we really need to. But=
+, if
+we start considering this, I'd rather have this decoupled properly by movin=
+g it
+on the auxiliary bus.
 
-> @@ -617,6 +626,7 @@ static void pci_epf_test_write(struct pci_epf_test *e=
-pf_test,
->  			ktime_get_ts64(&start);
->  			memcpy_toio(map.virt_addr, buf, map_size);
->  			ktime_get_ts64(&end);
-> +			pci_epf_test_flush_posted_write(map.virt_addr, map_size);
->  		}
+I also don't think that at this point we can entirely rule out that we won'=
+t use
+FWCTL for things that are not vGPU exclusive, so let's just keep it within
+nova-core for now, without Kconfig.
 
-[Severity: Low]
-Should pci_epf_test_flush_posted_write() be called before
-ktime_get_ts64(&end) here, matching pci_epf_test_copy()?  Calling it after
-excludes posted-write drain latency from the reported CPU write rate.
+> @@ -178,6 +190,22 @@ fn probe<'bound>(
+>                      NovaCoreApi::new(pdev, gpu),
+>                  )?
+>              },
+> +
+> +            #[cfg(CONFIG_NOVA_CORE_FWCTL)]
+> +            _fwctl: {
+> +                let fwctl_dev =3D fwctl::Device::<NovaCoreFwCtl>::new(pd=
+ev.as_ref())?;
+> +
+> +                // SAFETY: The device is newly allocated, unregistered, =
+and parented to `pdev`.
+> +                // The self-referential borrow keeps `gpu` alive until f=
+wctl is unregistered
+> +                // and its callbacks are drained. `NovaCore` is dropped =
+before `pdev` unbinds.
+> +                unsafe {
+> +                    fwctl::Registration::new(
+> +                        pdev.as_ref(),
+> +                        &fwctl_dev,
+> +                        NovaCoreFwCtlData::new(gpu.get_ref().cmdq()),
+> +                    )?
+> +                }
+> +            },
 
-> @@ -630,12 +640,6 @@ static void pci_epf_test_write(struct pci_epf_test *=
-epf_test,
->  	pci_epf_test_print_rate(epf_test, "WRITE", orig_size, &start, &end,
->  				flags & FLAG_USE_DMA);
-> =20
-> -	/*
-> -	 * wait 1ms inorder for the write to complete. Without this delay L3
-> -	 * error in observed in the host system.
-> -	 */
-> -	usleep_range(1000, 2000);
-> -
->  unmap:
->  	if (map_size)
->  		pci_epc_mem_unmap(epc, epf->func_no, epf->vfunc_no, &map);
+What happens if a user issues RPCs when the GPU is not in vGPU mode? We sho=
+uld
+not register the fwctl class device when the GPU is not in vGPU mode.
 
-[Severity: Medium]
-Does removing this delay leave the FLAG_USE_DMA write path (and
-pci_epf_test_copy() with FLAG_USE_DMA) without any posted-write drain
-before unmapping and raising the completion IRQ?
-
-When epf_test->dma_private is false, pci_epf_test_data_transfer() uses a
-generic DMA_MEMCPY channel targeting the outbound ATU aperture
-(map.phys_addr / dst_map.phys_addr).
-
-Those writes are posted on the SoC interconnect and PCIe link, so tearing
-down the outbound ATU in pci_epc_mem_unmap() and calling
-pci_epf_test_raise_irq() immediately on DMA completion can drop in-flight
-writes, trigger bus errors, or cause host checksum mismatches.
-
-[Severity: Low]
-With usleep_range() removed, #include <linux/delay.h> in
-drivers/pci/endpoint/functions/pci-epf-test.c is now unused and can be
-dropped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230140614.1812=
-8-1-haohlliang@gmail.com?part=3D1
+Thanks,
+Danilo
