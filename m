@@ -1,45 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647064;
-	b=u8AShofK3kUiFa+Uzkd+xJmL8w6Zk97b0XFJvP7QvHb5OTlqKvoohf0HW+Zpp5WOXmCn
-	 xA93lv/rhbMYp8r352xfHjxHNAwgopdL559/yGr7I2vNyuyv1I4Gj2ogvI/BrJGULbbfd
-	 APAC5eIlhAEKoeHYz9Ro8sByTdxF3j7JQCsNqs+RPVyqAb7lG4dKsyfwdJ+AFm5GVqrQh
-	 WRFxrDBR7+WgvJPjq005IbDYxmFc5hi17LtdoRmPVvsEWHi7ch47bmW25mSxO0oHpfXGC
-	 ZWRvV3h0Gtplld2adYtF7U+IvyZm4flFfpmR02eVVBQ1uC19+sl0yH4PG8Qwddql6WQ==
+	t=1798655839;
+	b=V48QWNIVvS6m5i/g1qYRpAtXZkqBQod8H6cA9xMBCc3joFupZqV1lGKyqZaj0z9ts+Zf
+	 KQvPJoFjcRYABCXqukN+9IvRcwlt/mDcjM+kZ4fnbWv/5dRsZDkR2gJoROj8ooxr+Aas0
+	 tIbhYutgvD8Tyja2zoFHB7ZlLIEApeYnep1TVduXTt1Lok8hgOud9Hv1XfMr7hP8KwhHR
+	 kLox78V+gh8GZDFDTSk+96ai8zXv6w0gW8dexLIYXmRyJCoi//2ziwdM8sgDR6HQdxHWA
+	 pVOkD52f7lzrRhVYC7YbKT2grfVFk25KB4d5Weos49CsvIJaXGNzwNZJ446iMf/0F0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647064;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
-	b=GRiEdlSG92AySiuRmfpM1ueQiIGFCeSgwrMg3HGLvFarkfmvGT5UZMO2TKr1JIsERvSy
-	 Th4B3pPx2bMEq3bHdtrKypXUMI+TcBIgRLDWVNUj3LpSYqNR4ZHEezXNjouj6qWL3lw/1
-	 VvThVCww5p0UR8eKvhT98vO6Rf+j6ZXiy6J4wv1QNzRdVfirMiBOzSg1CPL5d2MYbPcpP
-	 YrkvGKUCrvhGHV9aFuJU+9rKf+JVE5tAIHA5OaHx/3gYDlGHUMdLirPWSHUT9I7hx0uZu
-	 tbgNM4ns4twHgjAakrFdLwScHU5gibXuosuh13fUWOua7tpyfr6P6n2cDD7brXqQ9Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655839;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x5D76UBrWqtJVmGXozcmJPl4f4yDHVYUfOBlzm1n1LU=;
+	b=3vZgigsg02VpFOxKYnivZstyVQdD6YEp6OWjc71lzLnmDDaH6wJrBuHB6sqQiQAXvkPA
+	 m2ryh0xtgAktWzaBgme3oEOZ3zU/o3LxOR1rBft4Nf8FuUBEIN9QmfWtSSnutD0L6HlJo
+	 o2Pnk52AroSOkqTi111KFJ8CjZrCKt7mqk8+qHso7cXqw8a2BEm0p1hqUgqeeuDwtp/ln
+	 mbCoQsw39TvhT+p4HU+FXr6/2V5X+Yxtho5PuM3LqGDWfkVP8G3J5vhP+S7IcxZnJRVf2
+	 N1twYkc7jWChd+GLtO8OXwZq5mRxlTnk1RcA8MPfuzIDHjxWqUACALU6Ue6ThXy3R6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UUm0Er/o";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b5k5MaVf;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD195606A683;
-	Wed, 30 Dec 2026 16:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E04606A31F
+	for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 18:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52E04606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUm0Er/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B0B1F000DA;
-	Wed, 30 Dec 2026 16:10:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647064;
-	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=UUm0Er/o+VuiPSU53vp9oGzjeeOgOIgO1Qkv06dF0qmShloEkwh9zqpcO3jRQr4Ee
-	 bFPKOf0EBJK26gNS9mnBpg4KzHSYUuRuMTJMpcOsyJ7PnCEr7p13hjBc1MBR3gi53G
-	 DvPX6ty8jHLxRsO6P0/nkTpNHPhvmi1C1fm8/UygSFAlq4z47HO3el7CEAlHY7tYo+
-	 M8n76tueJ/lGdT/UwLRlKgG07OTgi/hKzRddLvJBLpVPksGFy5XO/k9hseA5/QhS2r
-	 13N4pQwjcanPkmlQzk/q/+dXaDbp6s6UArRMCviKarf15gSOIq08Pjw+ThvY7vdvWx
-	 bFu8A2sO4P7rg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b5k5MaVf
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so67410815e9.2
+        for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 10:37:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798655838; x=1799260638; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x5D76UBrWqtJVmGXozcmJPl4f4yDHVYUfOBlzm1n1LU=;
+        b=b5k5MaVfnf93xaDwcWh58yyq1wKkbwY9iDzlKOU4Yl0uxg7VVFjzc3vBnjlW1FgW+J
+         4NIuaRFNW/HynKKFKW9O1JxGy9+MwI0yMJefficCRsf8JefEoJ16rjV/uWIw8ZxbENTW
+         bHPtTTcf4MmdZLv50bMvIo4oHzTYZ3LTt6/5REzzCUyhYOy2O4raT37hAa2OS91ppY7E
+         yf23z6ER9mRNOnT8vL3+u5/BDWAbKoYlXQu8AOzrBK3WNUTsowGNHq5kHNUx1jgcQ658
+         cH0XMbg3mFXeY4BKw6C1qoOUtC0vU09xy2vr0kNj4OjQeseuqImxGsI6I/4/+rIXRO2Z
+         r1bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798655838; x=1799260638;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x5D76UBrWqtJVmGXozcmJPl4f4yDHVYUfOBlzm1n1LU=;
+        b=ZKFw+/4rhOJXpRBI7nTckhLXKB9jShU21emeQeJSdVCnH0yFKywXnF4Y2FLQkA6UqQ
+         4uSsZhZAvDp5xETRRP61wubS84Nntm5jigcgTkZqgPVLI8sncRtfbvcrFGVG4x48bInh
+         6/NL5ugIq1gjLu7nsXwRdMOaZOjRqwov09GGP4Ni8eRTDUmWN0hcxdq2pWHgbfWYJeaL
+         s/D1ta3FVvxfm0mO7+4S7g99MpBugfBZIq8YnOr4cuerxTrS6jQ841mesTooBf8s2vcp
+         u8SH3E+PIy7TGP9bt2gJcWVpdcwznIib3bUXPnRNjVty8kVCaLDWugn3w6yhxEAtAxDe
+         TPFg==
+X-Gm-Message-State: AB4q+uHX8X4Jeh0VWifqmtGlmkVzPLUNeGxX4e5CGGmjWynorRrldRGZ
+	SaeU5BHVw/uzT1gic/GSQ4U/cPJOx38l/5QBEV8+CCh6D/YDvBIKcFqc
+X-Gm-Gg: AZFdTZdSySYti2KlLHksWhfi5AUR9y0fk+boQYBxhViJrvC/pBlvSEdniqj6MtlBL0m
+	12BzAooGKD+RMTbmT0S3ukjgtgJU2UpmdrmEfAPTTl9+SOXlaSV4uICP88E7xp+H2sZ7SjJ4zf1
+	gpXc68Sp7vao2f7MtwSJKvlzfNARmrvnqsxmqOKTjVesKyM08rOaQQ188BYgh1HYo4uCai8HCT4
+	91Wye6BzweaTMVqIlbeyURd0YIU+8NcwmzTLF6N3izRYqRNv7yoxK4vOONE5gldAFzqA5Y+dLog
+	wQYKCb4bIOgw+/AigKmCFPDIT6IchkLm4obcGXLYtS1kCYvyJwe/44jYfxnJcPMy+nPCrrizAke
+	9Zu3eIIJG2Acz/WBJbRkf++jf7FlzMX0bQ/S/qc89ZU2Ik1A/put8IVkAlRG/0Z/wdj8J3NdI45
+	q8tUQKjhr3vLX6COhFYC9UDuwnVXRELhu+alUxfzeKfpFWjylAw2tCUBGg3xw1X14ehDnYsDtMt
+	xUBzuF+bv4JmIelyGb9AL5vut2aKmMMufQINeGrnU8PfaWP4c4xQWLDc7GtC/3xGYNDJ1gIm2d4
+	8IMgRzykFllB6i4dRB1etDkGAttn9diJdiPRGIX7m4hxt9yxXp7VVf9BMow75PFxBnQNssYtKzd
+	LybPtiavim6vEigms4a4MN1LyL5IYIuaOtoS2uxZ4y6s+UOW7NogXxqFILphRUQbACf8eCeU44g
+	pdGvs8IOcGaIeVUKc=
+X-Received: by 2002:a05:600c:4f88:b0:4bf:3c2f:a18c with SMTP id 5b1f17b1804b1-4bf3c2fab1fmr140527535e9.14.1798655837551;
+        Wed, 30 Dec 2026 10:37:17 -0800 (PST)
+Received: from fedora.tail98ccd.ts.net (p200300e12739940006e5a3585e9de5de.dip0.t-ipconnect.de. [2003:e1:2739:9400:6e5:a358:5e9d:e5de])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm550995455e9.2.2026.12.30.10.37.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 10:37:17 -0800 (PST)
+From: Christoph Loy <loy.christoph@gmail.com>
+To: bhelgaas@google.com
+Cc: linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rathodpriyank@google.com,
+	Christoph Loy <loy.christoph@gmail.com>
+Subject: [PATCH v2 0/4] PCI: acpiphp: Fix bridge window assignment on rescan
+Date: Wed, 30 Dec 2026 19:37:00 +0100
+Message-ID: <20261230183704.20702-1-loy.christoph@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222111803.35010-1-loy.christoph@gmail.com>
+References: <20261222111803.35010-1-loy.christoph@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -48,112 +100,66 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 30 Dec 2026 17:10:54 +0100
-Message-Id: <DNY761XTLSLO.3T4WVMZKER4SX@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 1/1] gpu: nova-core: add fwctl driver for firmware
- control interface
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-References: <cover.1798620169.git.alkumar@nvidia.com>
- <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
-In-Reply-To: <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed Dec 30, 2026 at 10:30 AM CET, Alok Kumar wrote:
-> diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfi=
-g
-> index 2e11e46c99c7..457e0213bd05 100644
-> --- a/drivers/gpu/nova-core/Kconfig
-> +++ b/drivers/gpu/nova-core/Kconfig
-> @@ -17,6 +17,18 @@ config NOVA_CORE
-> =20
->  	  If M is selected, the module will be called nova-core.
-> =20
-> +config NOVA_CORE_FWCTL
-> +	bool "Firmware control for Nova Core"
-> +	depends on NOVA_CORE && FWCTL=3Dy
-> +	select RUST_FWCTL_ABSTRACTIONS
-> +	default y
-> +	help
-> +	  Enable a firmware control device for each Nova GPU. Userspace tools
-> +	  can use it to query supported vGPU types and manage their assignments=
-.
-> +	  The FWCTL framework must be built into the kernel.
-> +
-> +	  Say N to omit the firmware control endpoint.
+This series fixes Thunderbolt 3 dock hotplug on a Dell XPS 15 9570
+with an Alpine Ridge controller: the NHI behind the non-hotplug
+bridge 03:00.0 was assigned a BAR inside system RAM
+([mem 0x00100000-0x0013ffff]) and the thunderbolt driver failed to
+probe, because acpiphp_native_scan_bridge() only assigned resources
+below the bridge and never allocated or programmed the bridge's own
+windows after they had been disabled as unused while the bridge was
+empty.
 
-I don't want this to be behind a Kconfig, it increases the test matrix and =
-I
-(currently) don't see any value excluding this code from the build.
+Patch 1 is a prerequisite in PCI core resource assignment: do not
+release bridge windows outside the hierarchy that the next
+assignment round will reassign, so a failure to fit a bridge's own
+window cannot tear down sibling subtrees.
 
-In the majority of cases the plugged-in GPU isn't known in advance and coul=
-d
-very well support vGPU, so this should generally be enabled.
+Patch 2 switches acpiphp_native_scan_bridge() to
+pci_assign_unassigned_bridge_resources(dev) and recurses
+acpiphp_sanitize_bus() into dev->subordinate so children below the
+bridge with failed assignment are removed before being added.
 
-I could imagine some embedded use cases (e.g. with Tegra chips) in the futu=
-re
-where we truely don't need FWCTL. But even then I'm not sure it matters too=
- much
-pulling in FWCTL, as it is as tiny as a subsystem can be.
+Patch 3 gates the assignment to bridges that actually need it
+(window unassigned, new child discovered, or unassigned required
+child resource), leaving already-active unchanged bridges alone.
 
-In any case, we can always add a Kconfig later on if we really need to. But=
-, if
-we start considering this, I'd rather have this decoupled properly by movin=
-g it
-on the auxiliary bus.
+Patch 4 holds the bridge resumed across the survey and assignment
+to close a runtime-suspend race with bridge_d3.
 
-I also don't think that at this point we can entirely rule out that we won'=
-t use
-FWCTL for things that are not vGPU exclusive, so let's just keep it within
-nova-core for now, without Kconfig.
+Tested on Dell XPS 15 9570 with a ThinkPad Thunderbolt 3 Dock
+(hotplug works, NHI probes, boltctl lists the dock).
 
-> @@ -178,6 +190,22 @@ fn probe<'bound>(
->                      NovaCoreApi::new(pdev, gpu),
->                  )?
->              },
-> +
-> +            #[cfg(CONFIG_NOVA_CORE_FWCTL)]
-> +            _fwctl: {
-> +                let fwctl_dev =3D fwctl::Device::<NovaCoreFwCtl>::new(pd=
-ev.as_ref())?;
-> +
-> +                // SAFETY: The device is newly allocated, unregistered, =
-and parented to `pdev`.
-> +                // The self-referential borrow keeps `gpu` alive until f=
-wctl is unregistered
-> +                // and its callbacks are drained. `NovaCore` is dropped =
-before `pdev` unbinds.
-> +                unsafe {
-> +                    fwctl::Registration::new(
-> +                        pdev.as_ref(),
-> +                        &fwctl_dev,
-> +                        NovaCoreFwCtlData::new(gpu.get_ref().cmdq()),
-> +                    )?
-> +                }
-> +            },
+Known limitation, pre-existing and not addressed here: bridges are
+still assigned immediately in bus-list order inside the rescan loop
+rather than two-phase by descending alignment; with two previously
+empty bridges gaining children in a tight parent window this could
+fragment alignment for a later sibling. I kept this out of this 
+patch series to keep the change focused.
 
-What happens if a user issues RPCs when the GPU is not in vGPU mode? We sho=
-uld
-not register the fwctl class device when the GPU is not in vGPU mode.
+v2:
+- Rebased on pci/next (resolves conflict with
+  pci_bus_size_and_assign_resources()).
+- Add prerequisite setup-bus guard (finding: parent-window release).
+- Squash acpiphp_sanitize_bus() recursion into patch 2 (finding:
+  reset child BARs below bridges).
+- Gate assignment to bridges that need it (findings: disruption of
+  active bridges, failed child BAR teardown).
+- Hold bridge resumed across survey+assignment (finding: runtime
+  suspend race).
 
-Thanks,
-Danilo
+Christoph Loy (4):
+  PCI: Don't release windows outside the reassigned hierarchy
+  PCI: hotplug: Assign bridge windows when rescanning non-hotplug
+    bridges
+  PCI: acpiphp: Only assign bridge resources when needed
+  PCI: acpiphp: Hold bridge resumed during resource assignment
+
+ drivers/pci/hotplug/acpiphp_glue.c | 118 ++++++++++++++++++++++++++++-
+ drivers/pci/setup-bus.c            |  27 ++++++-
+ 2 files changed, 141 insertions(+), 4 deletions(-)
+
+-- 
+2.56.1
