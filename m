@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798613841;
-	b=HVreNZPJSX88odgdWGTFFNNIqGXlMCAkGtEzY0G2iQLUO2+2T0X6gUt9ibTWssaHmezF
-	 iTQR+p5t4zdWOWYlWM5/iVdH2V5NXY0aSNwUP32+MiecK2vDryvs4qjRO3FWsKN1AaFqe
-	 dyBBpZdvv9rrMhkuRAfEZMiahe5JAT846LxzRtL+26nI0swJrGR/5H8sV/vOrJqztr0KG
-	 cuOvmJxlIbahnMQ6HH0ePNL8zMAdIsEJptvxg8KBVP97+M+XswFqFaELTnvwcapzIuI6m
-	 /PtxZ7Xm+EuEVsKZbVA9GIFeRY5U8lg/babpP6EpAELAz7n+IU4E/O8ALhi9wsAYfRQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613841;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zyo8Uvl70VnZNmR2YsQ9M6GPNkURdagrhTelYspcjt4=;
-	b=Jl2m5Z6cvKK9AqrK/jcj//LGwnM47VxsttOt9arDg4T52rmnntm+Q5Gm/xpyxALeLmOM
-	 LUuK1FDz2M/KEooQYHX/U1IZkjk56IUUA5Yw0AgRSZtSwm+lPRo5gXrUp20V/Gd5sjW1Y
-	 Mx9mmf4n+FkhoJVtkGp7ssPlipGc0qANR9E96KlG6Xyrj8m6ryZFSIzXdP/lcjdt1cW9b
-	 EHQtx5yPQBC1RjxYGJI7/J/Sdir1X3Ytxeya2/nE2nip0heq0eK9pn2Xr+/UkTdVXVSdA
-	 qTudu9BiUjzxXIeiX7emJ0m/IDaTXLbwVNLtkPhG9+uG4qqj7qzfFVGgDB0PR90S/1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bENKN/z/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798615665;
+	b=lGqV+JvImTLONo3oRlzFkTFvsqzrf8NOeBvgwD3wSX6Ntg96JMbcd9ytkSht7y1fpp7I
+	 ezZaY19V4GLse4DEcvHaV6ZktKMZOR79++J8PmWSfR2CFlparYITbbvA/IDOZGDqPmZ1+
+	 spgHz595p6KQWLHBPM/vGk5f6pbMol/c2sBC8vdScQQsx1kiI9kOInWLD3BNAeW1ICu9k
+	 JINTjOWL6HplnwEIagf2GbIdBQC1PYO/M7bSDVPbN2/+AZD9ekYQTgik6if//kwYugqe5
+	 5T934vR+ZrgL0ELL4gMGhgTOjkky9kvOdYxdq/LIzwuqCiiKLxhyKwBcvF/Y/+No2yw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798615665;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gYC0d08eAKv/X29iIII5bWSIhNu/xWltnrLOshkzPWo=;
+	b=meze598yYfEEaMe/SheJvKqdcAUTDmQIy5cWhBETm2C5ss0LUlG/fsXYPBsFAhk+QNH2
+	 cso7z9Aw4CYGOOysGvnNunl6k1+KEmo+IRA3/fSzUodLSd1b1WFU0nLcpNUf06vGfW8xx
+	 6qtc0XmWCFGHaJ/nps2TwUuP/5r8jHTVlOgM1EI0r2zXv3C/NoW1QkS0JgrOf4y1pmvN7
+	 fv6AlQ0me620rgs2wIsPf+Lp0hvjDR9EkGLqWWAN2CFZfJ7kznU9Gbauh+IMUe2cX/AIw
+	 eZoFBoWGNCu9/DdokZF+Baw3l7k/GWeggVznljpAVdvDCwE2MbuwodM10h+DG84I/FA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENiaoY4I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B227D606A31F
-	for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 06:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B227D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99940606A683;
+	Wed, 30 Dec 2026 07:27:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bENKN/z/
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6ceed510723so7304369a12.0
-        for <linux-pci@vger.kernel.org>; Tue, 29 Dec 2026 22:57:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798613839; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LmGcZal2XkC/MDbTvrT2BZzGGaG/oXOvYsYdSPiPU0evZIwDHoV3gY4RmVrWh4vY6/
-         ltLro32wIVAUCKpeRuUZrTiYqn6UhDV49P3w2TyqD0etXnyw+Cw4Zl7jCKDlmDTUdhX8
-         /bv1geS90JlFXMfm0jIRpyhPCuZ91cUO0xItAxrvT+rJdIfili25JciWEKUeeI59BiK8
-         3/mknfWm9o2/xMbv/Nm3B8eXK2aZJr/Wv5DFljsZatlL3Kk1K+dC27uKAwh9DWn2EWg2
-         TZyoo6I9Q7aE195JqnWTprYeFikvpsjhpn6skGvfzW+v76G528RXWCVSQu8ywYvAZZGf
-         BL9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
-         :from:dkim-signature;
-        bh=zyo8Uvl70VnZNmR2YsQ9M6GPNkURdagrhTelYspcjt4=;
-        fh=Y8kVLLcIwYdDh7XvXT37xHgmfF6TnIDetJnpXAvlcLk=;
-        b=RUNQEJ3XoMF4l+FDjE+dxVRPTKqgi6d9XQ0djbiHSObsU4YusTruqMNSY/qFbq6I/P
-         fC4TuBAVgXM9OO0oIbJlA2UsOBw8oxy9WGzc20qWrX5HKAv1lTWAhdSxsAoZbGRh4nej
-         3w4uIx33uEYV+zX66I9mN7aIzg2gXJa5RL0ICr1l6NW8ebSHQLXnfCfTiVWIdSmVRd/B
-         inr9Fv5NzItR6TT9ydjdnfvatWWsf0OdE+ZEc10Pinat+qZeu/MADnnMWnosgsCbrYz+
-         MWpjT6so8/ske9UzOWFAJsgWoImhQktl8fbEBGxvcOBLR9eUKElwmVAT5A8k4nXz1Gvw
-         jllg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798613839; x=1799218639; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zyo8Uvl70VnZNmR2YsQ9M6GPNkURdagrhTelYspcjt4=;
-        b=bENKN/z/iNc3SckURYFssIUQ/W7RAJr7HEHFR5SACArJVIeLvzcnIBpoN0HL3RPF3B
-         BRBKcgP/vod3Y92OQI1BjW1A1uLk3hnFCnuMnXf2N/ka6uNRR7R3VImC1Mu3YvyLHEqJ
-         RpYrfudWq8tyPr6YcmZHEGZEeCezA3IOWG0El+lHIY2Dh955tr2ZNMCNPytlrgdQsnKW
-         VvdwdLBhpFxP+T0P0ajIc9eyB9blIOp8MmjRVNbhnoPU9UWwR/kIqrAk4796PVPpZDIO
-         fpbg0WJ+Rybf1sOlf0e12FKBTmqtqXxaDPrrTqDuddg14mRxksPAZlywgfxA3Ry4I3c2
-         ffRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613839; x=1799218639;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zyo8Uvl70VnZNmR2YsQ9M6GPNkURdagrhTelYspcjt4=;
-        b=flwnNdaDW+2j9yHy+FKKm3z9trACWM8l1fH90cpfvIKwjjwP7nzd74Tw/xpPyoZ/Z1
-         JcBXS1+btBmwCFfnhnz7KexzadRTHls+eh1YOt1kEZdDlJsPQyC++xhwXdjzFyU1tbnN
-         TO5WfTZpyQn8H+H7puxOyWN463FjvngMHnof2e3C5kl6qnXdxKkoD+DwJdOg4YIIqKMW
-         fHe/xkklBWC+Q7KNWWXBBDriuX0BkK4c1ciWzb548J59UReLMUqxLShLSgGANkAJLQkR
-         XKV4LYMcaPxsE9IwdlWWWiLXcTbwdaMo2uyj/dsPmCcsjXJyc4rU/R+//BwrStz0xb/N
-         x4Vw==
-X-Forwarded-Encrypted: i=1; AL+hErHE0s93B75kkbi/gQDWbLzhn45/wczOfVXu7hBFwMDtQs5LD0XgEEi1r2IEE5jxiXw908p+ylV2np4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzCCY4oIgxv99kmkczzmIlcvJtrYAhYA1eB8bKJO+I1eBcLjte
-	sb92YMcn20ztmk2Z3MaGMVIp6wz5jLcrcT67gzd2N2ri67DkKUgCBXd+nUDtHUxszLTFo5oYfzs
-	NEemj06mxM+2biv5zTfesyTGRXMjPBxg=
-X-Gm-Gg: AZFdTZfRzp7YIxBlKb4NQ9td1mILmLrwPolnDWtAjG+TF6l5tFA7h3GiXonD2tNtK8e
-	zREkhrr29heSee4jAaL34O9y30lbJ5y/s9pbVp0uI/2H7A4TUCp0pKyosC13gMwzMD9Btc08StI
-	jAu8cSjNGnDErGhcCVZEpu/7hfMWK4vm4QZhUc1zwj2LsC198V1cGl/mNUqGZDbsJIs9lS4qbWg
-	EC1p7HH5O/9x5dnHk7iJ+HLNEKir9EUgohqZRVjDNbEdfur0fC8L2CmZSeKHJa7jz/elAQ22ITW
-	Y4AQG/XKrd+0SsgDKP4j3uuX7wA6DS7h4UlQgVyfChFhDWf2PALQF5Qp1lt4obn8Zaid1HSizgc
-	m2AivZ6nifuyWi+MJsfAASqUqFFMAkMg2nKoljYCL70vmkDIPBvS/UVAgjARm/EjWqsk2k4GBaN
-	j0uNY38sGxUtcGZA==
-X-Received: by 2002:a05:6402:13d5:b0:6d3:7a3:300a with SMTP id
- 4fb4d7f45d1cf-6d307a330cbmr13681090a12.22.1798613838921; Tue, 29 Dec 2026
- 22:57:18 -0800 (PST)
-Received: from 844359873254 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 00:57:17 -0600
-From: Marco Sousa <marcomsousa@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENiaoY4I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A3CE1F000DA;
+	Wed, 30 Dec 2026 07:27:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798615665;
+	bh=gYC0d08eAKv/X29iIII5bWSIhNu/xWltnrLOshkzPWo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ENiaoY4I5jaBvlyCIgDv4ByweZ9Edcy4izZu/vvn/IH9Ye+eDA0tS2aXa2rVHtli/
+	 bGObD+h/Bxxng0RyWJq5qgegZVc6BGTnoE6/SZXWJEMRYFXAuhE9ZOuwQF0POBqF9k
+	 U8pMrmCNQUgkf9YIB3+cZ6WQWyDgQndSfENlZqsgybAdkfyDJak1y3mPBpJoG63wAQ
+	 iy4TVmVYNvM+tgoxmrXLjh+7t3gW+QHdWUN25UT8QJ70XuRc6HhhpGHEV6A7ZncER2
+	 +1WUFXINHmutJesKbTtIDPRNpYngxNeBM7mmtEqO6RwxcaLeAlz93/xbFr9u0Dcp3x
+	 FR/exwC5HQNSA==
+Date: Wed, 30 Dec 2026 12:57:32 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>, 
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 2/3] PCI: qcom: Implement .reset_root_port() for
+ firmware-managed controllers
+Message-ID: <azSqL-R-mMNv6nde@debian>
+References: <20261222-pcie-controller-reset-v4-0-e95dc45e9ea2@oss.qualcomm.com>
+ <20261222-pcie-controller-reset-v4-2-e95dc45e9ea2@oss.qualcomm.com>
+ <sashiko-outbox-283276@kernel.org>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -107,120 +60,246 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-Date: Wed, 30 Dec 2026 00:57:17 -0600
-X-Gm-Features: Aa3M54qMfIztvUCi0wMzXYGRDBDvxgw_P8Cx78vQd2oAGpOPcI_YkrATqjtJcUg
-Message-ID: <CAHRsBfatWhVnznVyZAh3e9JkJ+P2d1R-TPUB3w9BCVd+5T_U0A@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
- Root Ports
-To: superm1@kernel.org
-Cc: bhelgaas@google.com, westeri@kernel.org, lukas@wunner.de, tglx@kernel.org, 
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
-	x86@kernel.org, linux-pci@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, SHD-ISAC@outlook.com, igotmysoul@gmail.com, 
-	jcurzone@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-283276@kernel.org>
 
-Hi Mario,
+On Mon, Dec 21, 2026 at 08:38:12PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 8 potential
+> issues to consider:
+> - [High] PCI: qcom: pm_runtime_force_suspend/resume misuse skips resume
+>   in reset
+> - [High] PCI: qcom: dw_pcie_mask_msi() races with in-flight MSI chained
+>   ISR
+> - [Medium] PCI: qcom: genpd_runtime_suspend() silently ignores power-off
+>   failures
+> - [Medium] PCI: dwc: dw_pcie_mask/unmask_msi() iterate MAX_MSI_CTRLS not
+>   num_ctrls
+> - [Medium] PCI: qcom: resume failure in fw reset causes duplicate
+>   dw_pcie_mask_msi()
+> - [Medium] PCI: qcom: unlocked qcom_pcie_fw_reset_root_port() races with
+>   PM and shutdown
+> - [Medium] PCI: qcom: lockless dw_pcie_msi_init() in fw reset races with
+>   MSI masks
+> - [Medium] PCI: qcom: child MSI mask/unmask writes DBI while controller
+>   is off
+> --
+> 
+> commit 5197e9cc3560234f6a706d4ce14f981cd3f2b920
+> Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+> 
+> PCI: qcom: Implement .reset_root_port() for firmware-managed controllers
+> 
+> This commit adds a .reset_root_port() callback for firmware-managed
+> Qualcomm PCIe controllers by power-cycling the controller via runtime PM
+> while masking and reinitializing DWC MSIs.
+> 
+> > diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+> > index a890acd3ddb19..23acb564ae8ae 100644
+> > --- a/drivers/pci/controller/dwc/pcie-qcom.c
+> > +++ b/drivers/pci/controller/dwc/pcie-qcom.c
+> > @@ -1874,6 +1874,43 @@ static int qcom_pcie_set_max_opp(struct device *dev)
+> >  	return ret;
+> >  }
+> >  
+> > +/*
+> > + * Reset for firmware-managed controllers: mask the MSI parent IRQ(s),
+> > + * power-cycle via runtime PM, then reprogram DWC MSI registers and unmask
+> > + * on resume.
+> > + */
+> > +static int qcom_pcie_fw_reset_root_port(struct pci_host_bridge *bridge,
+> > +					struct pci_dev *pdev)
+> > +{
+> > +	struct pci_config_window *cfg = bridge->sysdata;
+> > +	struct device *dev = bridge->dev.parent;
+> > +	struct dw_pcie_rp *pp = cfg->priv;
+> > +	int ret;
+> 
+> [Severity: Medium]
+> Can qcom_pcie_fw_reset_root_port() race with qcom_pcie_shutdown(), system
+> PM, or concurrent resets because it holds neither device_lock(dev) nor a
+> controller mutex like pcie->reset_lock?
+> 
 
-I tested [PATCH v3 0/3] (applied cleanly onto v7.3.6-arch1, exact
-diffstat match, local pre-enum workaround disabled, with
-pci_acpi.dyndbg=+p and thunderbolt.dyndbg=+p) on my ASUS Zenbook S 16
-(UM5606WA, AMD Ryzen AI 9 HX 370 / Strix Point, BIOS UM5606WA.321,
-0000:00:01.1 [1022:150a], FADT PCIEXP_WAK=0) with an HP Thunderbolt Dock
-G4 (Goshen Ridge 8086:0b26 + igc 8086:5502).
+Adding 'pcie->reset_lock' makes sense as in qcom_pcie_reset_root_port().
 
-Short result: the series DOES eliminate the D3 PME MSI Unsupported
-Request error and stale RootSta.PMEStatus, but it does NOT fix
-Bugzilla #222327 on this machine. 0000:00:01.1 still remains stuck in
-D3cold on both cold boot and awake hotplug because ACPI GPE 0x1A never
-fires when the USB4 PCIe tunnel activates. Please drop my Closes: tag
-from Patch 3/3 (or keep Bug 222327 open).
+[...]
 
-1. Quirk active and DPC not granted by _OSC:
+> [Severity: High]
+> Can dw_pcie_mask_msi() cause a NULL pointer dereference in hardirq context
+> or an unpowered DBI access when an MSI interrupt is already in flight?
+> 
 
-  [    1.729275] acpi PNP0A08:00: _OSC: platform does not support
-[SHPCHotplug AER LTR DPC]
-  [    1.729733] acpi PNP0A08:00: OS native features: SHPCHotplug-
-PCIeHotplug+ PME+ AER- DPC- LTR-
-  [    1.746056] pci 0000:00:01.1: Disabling PME IRQ in D3 for USB4
-tunneled root port
-  [    1.746100] pci 0000:00:01.2: Disabling PME IRQ in D3 for USB4
-tunneled root port
+I think this shouldn't happen since synchronize_rcu() is added in
+dw_pcie_mask_msi() for this very same purpose.
 
-2. Cold boot (dock connected, workaround disabled):
+[...]
 
-  [    6.324557] pcieport 0000:00:01.1: power state changed by ACPI to D3cold
-  [    9.615009] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
-  [    9.616023] pcieport 0000:00:01.1: power state changed by ACPI to D0
-  [    9.766017] pcieport 0000:00:01.1: power state changed by ACPI to D3cold
-  [   10.683739] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
-  [   10.684382] thunderbolt 0000:c6:00.5: PCIe Down path activation complete
-  [   10.685034] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
+> [Severity: Medium]
+> Does dw_pcie_mask_msi() prevent child MSI irq_chip callbacks from writing
+> DBI registers while the controller is powered off?
+> 
 
-  State afterward (before touching lspci):
-  - 0000:00:01.1: D3cold (suspended), wakeup_active_count=1
-  - gpe1A: 1 (only the XHC3 wake at 9.615 s)
-  - IRQ 33 (0000:00:01.1 PCIe PME, pciehp): 1
-  - 0000:01:00.0 and enp96s0: ABSENT
+Hmm. dw_pcie_mask_msi() would only prevent the parent IRQ from firing, but the
+existing irq_chip callbacks will be triggered during CPU migration.
 
-3. Awake hotplug (unplug ~35 s, replug):
+> Detaching the parent chained handler does not block dw_pci_bottom_mask()
+> or dw_pci_bottom_unmask(), which write PCIE_MSI_INTR0_MASK directly to
+> pci->dbi_base.  While qcom_pcie_fw_reset_root_port() sleeps between
+> pm_runtime_force_suspend() and pm_runtime_force_resume(), a concurrent CPU
+> offline (migrate_one_irq() -> irq_shutdown_and_deactivate() ->
+> dw_pci_bottom_mask()) or endpoint IRQ operation writes to powered-off DBI
+> MMIO and can trigger an SError or external abort.
+> 
+> Gating DBI writes in dw_pci_bottom_mask()/dw_pci_bottom_unmask() under
+> pp->lock while powered off, updating pp->irq_mask[] in memory for
+> dw_pcie_msi_init() to flush on resume, would avoid this.
+> 
 
-  [  168.395760] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): deactivating
-  [  168.720124] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D3cold
-  [  187.111061] thunderbolt 0000:c6:00.5: power state changed by ACPI to D3cold
-  -- replug --
-  [  221.574081] thunderbolt 0000:c6:00.5: power state changed by ACPI to D0
-  [  223.466095] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
-  [  224.732725] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
-  [  224.734106] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
+I hate doing this, but we have no other choice I suppose. Add a new 'is_powered'
+bool flag and use it to gate the DBI writes in irq_chip mask/unmasp callbacks.
 
-  State afterward (before touching lspci):
-  - 0000:00:01.1: STILL D3cold (suspended), wakeup_active_count=1
-  - gpe1A: STILL 1 (did not fire at all)
-  - IRQ 33: STILL 1
-  - IRQ 40 (0000:00:08.3 above NHI0/XHC3, stays in D0): 2 -> 4
-  - 0000:01:00.0 and enp96s0: ABSENT
+> > +
+> > +	ret = pm_runtime_force_suspend(dev);
+> > +	if (ret) {
+> > +		dev_err(dev, "Failed to force runtime suspend for reset: %d\n", ret);
+> > +		goto unmask_msi;
+> > +	}
+> 
+> [Severity: Medium]
+> Does checking the return value of pm_runtime_force_suspend() actually
+> guarantee that the firmware power domain powered off and reset the
+> controller?
+> 
+> On firmware-managed controllers, pm_runtime_force_suspend() calls
+> genpd_runtime_suspend(), which invokes void genpd_power_off() and
+> unconditionally returns 0 even if firmware rejects power-off or another
+> genpd condition skips it.  pm_runtime_force_resume() -> genpd_power_on()
+> then sees genpd_status_on_unlocked(genpd) is already true and returns 0
+> immediately, reporting a successful reset to the PCI recovery core without
+> ever resetting the hardware.
+> 
 
-4. Register proof right after hotplug (`sudo lspci -vvnn -s 00:01.1`):
+I don't think this is a controller specific issue. So this can be ignored.
 
-  Compared to unpatched 7.3.6 (which showed DevSta: NonFatalErr+
-  UnsupReq+, UESta: UnsupReq+, and RootSta: PME ReqID 0009, PMEStatus+
-  PMEPending+), [PATCH v3 0/3] clearly cleaned up those status bits:
+> > +
+> > +	ret = pm_runtime_force_resume(dev);
+> > +	if (ret) {
+> > +		dev_err(dev, "Failed to force runtime resume after reset: %d\n", ret);
+> > +		return ret;
+> > +	}
+> 
+> [Severity: High]
+> Can pm_runtime_force_resume() silently skip resuming the controller and
+> return 0 here, leaving dw_pcie_msi_init() and pci_restore_state() to
+> access powered-off DBI and ECAM registers?
+> 
+> pm_runtime_force_suspend() and pm_runtime_force_resume() are intended for
+> system sleep, where device_prepare() holds an extra usage_count reference:
+> 
+> drivers/base/power/runtime.c:pm_runtime_need_not_resume() {
+> 	return atomic_read(&dev->power.usage_count) <= 1 &&
+> 		(atomic_read(&dev->power.child_count) == 0 ||
+> 		 dev->power.ignore_children);
+> }
+> 
+> Outside system sleep, qcom_pcie_probe() holds only a single usage_count
+> reference (usage_count == 1).  When the Root Port and bridge->dev are
+> runtime-suspended (child_count == 0) and a caller such as
+> reset_subordinate_store() or pcie_do_recovery() on an empty subordinate
+> bus invokes reset_root_port(), pm_runtime_force_suspend() sees
+> pm_runtime_need_not_resume() as true, marks dev RPM_SUSPENDED, and leaves
+> needs_force_resume false.  pm_runtime_force_resume() then returns 0
+> without powering the controller back on, causing unpowered MMIO accesses
+> (SError/external abort) and leaving dev wedged in RPM_SUSPENDED.  A retry
+> after any failed resume hits the same skip because dev is already
+> RPM_SUSPENDED.
+> 
+> Relying on pm_runtime_force_resume() also forces qcom_pcie_probe() to gate
+> bridge->reset_root_port on CONFIG_PM_SLEEP, disabling runtime reset and
+> AER recovery on CONFIG_PM=y, CONFIG_PM_SLEEP=n kernels.
+> 
 
-    DevSta: CorrErr- NonFatalErr- FatalErr- UnsupReq-
-    UESta: ... UnsupReq- ... (First Error Pointer: 00)
-    RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna+ CRSVisible+
-    RootSta: PME ReqID 0009, PMEStatus- PMEPending-
-    DpcCtl: Trigger:0 Cmpl- INT- ErrCor- PoisonedTLP- SwTrigger- DL_ActiveErr-
-    DpcSta: Trigger- Reason:00 INT- RPBusy- TriggerExt:00 RP PIO ErrPtr:1f
+We are using _force variants because non-force variants will bail out if there
+are active devices in the bus. But here, the driver has to reset the controller
+irrespective of the device state.
 
-  And the instant lspci woke 0000:00:01.1 from D3cold, pciehp
-  immediately enumerated 0000:01:00.0 and 0000:60:00.0 (igc / enp96s0
-  NIC Link is Up 1000 Mbps). So the link was healthy (not disabled by
-  DPC) and disabling PMEIE in D3 prevented the UR error, yet ACPI GPE
-  0x1A still never signals GPP0 wake out of D3cold on UM5606WA BIOS
-  321 (FADT PCIEXP_WAK=0).
+The issue pointed out above is real though, but only happens when the whole
+hierarchy is runtime suspended during the reset_root_port() callback and
+CONFIG_AER is not enabled. When CONFIG_AER is enabled, pcie_do_recovery() does
+pci_pm_runtime_get_sync() before triggering the reset_root_port() callback. Due
+to this, child_count will not be 0. If the slot is empty, I don't see why the
+callback will be triggered in the first place.
 
-5. Side effect to note in Patch 3/3:
+So this leaves only the pci_host_reset_root_port() path suffering from the
+reported issue. But all of the firmware managed variants run with CONFIG_AER in
+production devices, so we can safely ignore this issue. But worth adding a
+comment before pm_runtime_force_suspend().
 
-  Because quirk_amd_usb4_rp_no_d3_pme_irq() clears pme_poll = false
-  whenever acpi_pm_device_can_wakeup() is true, even the
-  d3cold_allowed=0 (D3hot) polling fallback is disabled on systems
-  where _PRW lists GPE 0x1A but firmware never fires it for GPP0.
+> [Severity: Medium]
+> Does returning early when pm_runtime_force_resume() fails leave the MSI
+> handlers detached without recording that state?
+> 
+> A later qcom_pcie_shutdown(), qcom_pci_free_msi(), or reset retry will
+> call dw_pcie_mask_msi() a second time on already-detached IRQs.  Because
+> __irq_do_set_handler() unconditionally calls irq_chip_pm_put() when
+> clearing a chained handler, that second call underflows the parent irqchip
+> PM reference count.
+> 
 
-(I did not run an s2idle test in this state because it would trigger
-the same mid-suspend pciehp D3cold->D0 race and hard hang.)
+If pm_runtime_force_resume() fails, many bad things will happen. Balancing
+refcount alone will not improve anything. So we can ignore this comment too.
 
-Given that Joe Curzone's Strix Halo (ProArt PX13, BIOS HN7306EAC.314)
-also has FADT PCIEXP_WAK=0 and exhibited the same stuck-in-D3hot/D3cold
-behavior, what is the right path forward for AMD systems where GPE 0x1A
-never wakes GPP0 from D3cold? Should Linux keep these Root Ports out
-of D3 when FADT PCIEXP_WAK is clear (or via another AMD wake check), in
-addition to preventing pciehp hot-add during pci_pm_suspend()?
+> > +
+> > +	dw_pcie_msi_init(pp);
+> 
+> [Severity: Medium]
+> Can calling dw_pcie_msi_init() at runtime without pp->lock race with
+> dw_pci_bottom_mask() and dw_pci_bottom_unmask() on pp->irq_mask[] and
+> PCIE_MSI_INTR0_MASK?
+> 
+> dw_pci_bottom_mask() and dw_pci_bottom_unmask() update pp->irq_mask[ctrl]
+> and PCIE_MSI_INTR0_MASK under pp->lock, whereas dw_pcie_msi_init() reads
+> pp->irq_mask[ctrl] and writes the register locklessly.  With active
+> downstream MSI vectors, a concurrent unmask such as CPU online affinity
+> restoration (irq_affinity_online_cpu() -> irq_startup_managed() ->
+> dw_pci_bottom_unmask()) can interleave:
+> 
+> CPU0                              CPU1
+> dw_pcie_msi_init(pp)
+>   val = pp->irq_mask[ctrl]
+>                                   dw_pci_bottom_unmask()
+>                                     lock(&pp->lock)
+>                                     pp->irq_mask[ctrl] &= ~BIT(bit)
+>                                     dw_pcie_writel_dbi(..., irq_mask[ctrl])
+>                                     unlock(&pp->lock)
+>   dw_pcie_writel_dbi(..., val)    <-- overwrites with stale mask
+> 
+> This leaves the MSI vector masked in hardware while genirq records it as
+> unmasked, causing lost interrupts or endpoint I/O hangs.  Taking
+> guard(raw_spinlock_irqsave)(&pp->lock) in dw_pcie_msi_init() would close
+> the race.
+> 
 
-Happy to test a v4 or any additional diagnostic patch on this machine.
+Correct.
 
-Thanks,
-Marco
+> > +
+> > +unmask_msi:
+> > +	if (pp->use_imsi_rx)
+> > +		dw_pcie_unmask_msi(pp);
+> > +
+> > +	return ret;
+> > +}
+> 
+> [Severity: Medium]
+> Do dw_pcie_mask_msi() and dw_pcie_unmask_msi() iterate over MAX_MSI_CTRLS
+> instead of num_ctrls and touch unconfigured MSI IRQs?
+> 
+
+Already reported in Patch 1 and I proposed the fix.
+
+- Mani
+
+-- 
+மணிவண்ணன் சதாசிவம்
