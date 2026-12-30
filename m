@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655845;
-	b=GSwHhvdJFq6uqeKokKvTGkDB64504uG0wqUlux8guEcq1Cj6vzKMJcaKJk3bMNdxm2LJ
-	 5ltFXT+MA8thZkGrnkd5hmmMFmqnCHM4strkNHXHedYK5UREzoYPqa2kEupu2Q6cL4w3y
-	 5JYUNQVE3v29FQt/c8NVvjkFozJ91qrcdnAg8wv+q6UTFmzyZ483FYjXfKhBzO88VSH2X
-	 jrMI0TdjIA0KRG4V7ANDxSNkHbB5AFDmMqV+xYyYgsQas01Zq/UJfUb78/7errtChnxJw
-	 ReeZyz7VNaCxGvEhOF4Q4UbK0nXnVE743ApmeJuNbxaBuWrrbDriaaz9egy5DzFXtQA==
+	t=1798656293;
+	b=otUYWj6SXTAWzBKub4GR59Q00bCk5x0MoynJSHWPxG4n+y3c6SWodtmvg73uvN1PRHh1
+	 Mo/FeKB+zUqFIMd2ULusbavHZWtyp9Mz58ffwqAGJMRgOGljU868U+f7kSFpb3IOl55S5
+	 2EOmdrdRZFHz2Y/iLCbgINPipTpczFmovOlNA2D7bdTMGYe3ajyRzNxpPk4QQxEBzNKxZ
+	 z/PKpZoGbguUuM2yZ8e0SAorxGQYEqMV56ySH3X8Z0SvOw+MeSG31U8wqcQb9aIQ+FFlJ
+	 q5/YB7mt20DV+qR8saq0F2bLjiMO/3AuEV9uJwM+GFGhpb95SxLPYC5ZKkLWpxIQeZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655845;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vsDDLd91zsQ0Fv17mpLVrxhQUh5UrMs8D920NPHeP+c=;
-	b=StMEGteSguT4wv2kyPL0U2IDbOap6WdyspYzgcOj9CY65gWb1ct6fwk/kxLHVOs29Gjj
-	 UwOwco9M8y0yvHezwlpoRNGoL8p02bO9Q1WWV3hu8B4jjX4knWyGiS7UKUWpVzIBQtzHv
-	 0TJ0KdQihlSK1zz69XPp7A1BZ6XhFSUb8rwImJPxsXN+kaKs6p+IHw5aISJvTDLj/SnfG
-	 XoPAPl47MZ6ybJ6CC+g7AYwQoQfKi1PMtSlzdKGPPk9BI0230bEOz/9SPCmwfBvWmA0Iu
-	 dB0IRnazZDogjm8SAKPIuwlD+vMn75NIR2xuqKTvcWHFBy+O0b66pcVxGdGbHX7hDMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656293;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bCvOeCaWzrEWXmjorsWmSTK8TC87ipekmfLzMibspwU=;
+	b=M42xpGh0xUbjXMnCa8etjwOE7iKHpjiRXAkKqxrTkZLllnvqMbQvTv5mIDjqTIdMqNNW
+	 esFX8F5dFzHF4ZLAk84I81m2WRDw6PAu0VDrz77ziYH4SxsMA6wxvZAYRi0ToiOob7Tt0
+	 AEd9Yc9uGCAn9JBb6Zbq+gpuZmWmq0hBH8H0i9wyNYLWCNAUFjtXTwd6bbukBLFcFHzUY
+	 emH0R9VjNdE+6lwiv4CuQum3MGOScyzHE42Fevy1Ye6YVtTpH8Ay9tmRr9RLFB1DB1y7/
+	 6MGEUYdXD7hJcU+PXVm2Ffu5fNN0CihiFUSQ0/Ylwe1u9OnuF53CQ8SBmfFev6r6hWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rlOXtWlX;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvC62vxS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DF26606A6B2
-	for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 18:37:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DF26606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C781F606A31F
+	for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 18:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rlOXtWlX
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so60950535e9.2
-        for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 10:37:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798655844; x=1799260644; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vsDDLd91zsQ0Fv17mpLVrxhQUh5UrMs8D920NPHeP+c=;
-        b=rlOXtWlXTI6zppd3/v0z0VLGd8CqGz199ek+clacLcXMc9hJaRcFjbSw6z3yp98l5R
-         zxrHX6sfln9FdGtcrJwtViR3DmwUsqtJ2l77XT7DK6MP5NEXkNqgoUiFUf5OyZEyO1EX
-         Dj/5C5kiIl0YvPZCpNPHzbQqBhqCtz+Z8Z4KrrP/gHJSvu1Jo56+Ym6Ja6JaRhUNPsqc
-         EAUoYkeuSsTqWr2/aAN+gjjXp5qvnWiohqHClYgGO85A0KYnXTka66DemJFMH6UgmHmE
-         nru0uemOO9ViKtoPM2ttN1Y67qOgV2+NTT+mAeRBbfmXYv9b+xCNuMotUzihDWcE/Wkr
-         DihQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655844; x=1799260644;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vsDDLd91zsQ0Fv17mpLVrxhQUh5UrMs8D920NPHeP+c=;
-        b=V3yEpWahxlM89Yn9xxKbPmRaV56KTxO1KffWxcHDK2OSMtazOkdZ+HqyQCI3pB7mGM
-         mRD3cy3fUTCK8vSpj4QavtPqMVC1nB+Bl2cT07NpPVl2eKsBVBSIaUkrQEBbLc/zWeqr
-         YfXH3LS0aY72TQZfwQqyH7X1eWMbZ9vx4sBnbcrBjPPM6pVFnoYSLmmzJalq6veNx4RD
-         0NSB46XJg5r9k+NG4K7bLltURY6CBlafh66E/66OH2tARGFYiq1ZEydKWJGO3E47etZS
-         xB/8Q19bEUZGnQFrV2s2s0aW0kGt/IhVsvkt6sMzjgitmqXjyVXpsPx2TM/CQ5cfZ3vu
-         aY8Q==
-X-Gm-Message-State: AB4q+uH7S4lAA3PLxuCb3GMzSwrvvgdf4ZA+Kz9P8To3O+u/C4S7b2H4
-	HpQK1rJyuvWZMhb3sZUnpjsYF9c5PRLGgYI+CdysqjKBtJhE4nn5tKsS
-X-Gm-Gg: AZFdTZcMGyivzW8lCUFdOHW9DGq1xFQw/szwGwRYWgC1Ml8laJ4mt1dLRGG6H4dmm+r
-	UjcqxkKfY8ZqADy4VLXSuZtdrCGSb3cy6IQn8Ez6vjsEogE1jLVWILTnA4fTP4Rz/e7lpLtC8ne
-	MjXVokPjyitelK/luYRiZoKpIzvo7n3PhvUY4ob/rga4Q7UcfNMaAZeAUUvMnQ+WqRkuygn5rIK
-	vrmjBj692Aku6dB+Ux+3BdRlzbVTVmet2mYx6Nhup2nEGbKQ9xOTnJyB7DzgnLKo6NB7TOwyGT7
-	IyIj68vYE2qMqyMJbrWtAKosoOs5DXluM5DFOY1UxnlGOs6s05lJbZ9O7PIxdTgSiWiVlDqjtxP
-	m40pkxjsFYrX8NjD4lU6JnlKHN1Jt5dl6c4/90N8/whzY8PsJA1do5Ek6byzaYg6i87V5EKvwZd
-	dlBhAgz5P54UB3epGMNe+xtbBYODCCCOg6Vb/mNmJtLyVdSP2iUc9H5tUA2G9qHVaqQsbVmGoSH
-	p0YDv+CrlYK02hgOvgqRFvqkVwi76v0Hf6aWDf3ntBIAnL5V56K3i8Og+4kQaNMu//mI0dDRsmR
-	7ZRCrJDbx4WGc9s4GSdqnMw+A/Enni0oeLou3qWOTMhekrpKkEP/nD9i1S1VNaj5xNNO/Swq7Dc
-	l1tCBEPfG0S1D3lnzcyhYcSLQVsBSFRY0gI2Q97RdSkD+4i2wO8SfOzxcLnsU5a90uz3bh/PmA6
-	Mvpcr38WxXgHHqYA==
-X-Received: by 2002:a05:600c:3b0e:b0:4bf:4458:fe80 with SMTP id 5b1f17b1804b1-4bf445902c7mr41416055e9.26.1798655843800;
-        Wed, 30 Dec 2026 10:37:23 -0800 (PST)
-Received: from fedora.tail98ccd.ts.net (p200300e12739940006e5a3585e9de5de.dip0.t-ipconnect.de. [2003:e1:2739:9400:6e5:a358:5e9d:e5de])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm550995455e9.2.2026.12.30.10.37.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:37:23 -0800 (PST)
-From: Christoph Loy <loy.christoph@gmail.com>
-To: bhelgaas@google.com
-Cc: linux-pci@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rathodpriyank@google.com,
-	Christoph Loy <loy.christoph@gmail.com>
-Subject: [PATCH 4/4] PCI: acpiphp: Hold bridge resumed during resource assignment
-Date: Wed, 30 Dec 2026 19:37:04 +0100
-Message-ID: <20261230183704.20702-5-loy.christoph@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230183704.20702-1-loy.christoph@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvC62vxS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 468991F000DA;
+	Wed, 30 Dec 2026 18:44:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798656293;
+	bh=bCvOeCaWzrEWXmjorsWmSTK8TC87ipekmfLzMibspwU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DvC62vxSsLtUMoc7XLuc/9r3wocVTOiMlPZJRA6MoFpfOfsaB+0oI/gvtq2Q37Gqq
+	 CuqpEloeWGRrPz5bx1yJfTyNfvI8yYq28RN6FAXk9NirZGqsQdYwGYTPA/ZLpKljOD
+	 YKYhcXUZecpAz0w4TflZ0m2M3HQ63bwQVbFQg4CQcGNXjuCAhzok4mLnNPOy0PH4rI
+	 izzoIPHPGinisk53Q3/7lJGmB2FbUrlX5plwJTZxuLjDjqBDeWiR7sR3GN1yX3Pz5k
+	 RQ1Gja3mkXvg+NcmyDZwOVZsNLNGj0C/eSJX6x4H/S0TrxhUsdkVX8pKwThS9Pb6o5
+	 GVfmcQOVqkvyA==
+Message-ID: <sashiko-outbox-293198@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] PCI: Don't release windows outside the reassigned
+ hierarchy
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christoph Loy" <loy.christoph@gmail.com>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20261230183704.20702-2-loy.christoph@gmail.com>
 References: <20261222111803.35010-1-loy.christoph@gmail.com>
  <20261230183704.20702-1-loy.christoph@gmail.com>
+ <20261230183704.20702-2-loy.christoph@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -102,57 +62,51 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 18:44:52 +0000
 
-pci_assign_unassigned_bridge_resources(dev) writes the bridge's
-window registers via pci_setup_bridge().  Nothing held dev resumed
-across that call: acpiphp_check_bridge() only holds a runtime PM
-reference on the enclosing bridge, and pci_scan_bridge_extend()
-drops its pm_runtime_put(&dev->dev) without marking the device busy.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: missing Fixes trailer for pci_prepare_next_assign_round()
+  bug fix
+--
 
-For a pcieport bridge with bridge_d3 enabled and no added children
-yet below it (e.g. a Thunderbolt switch downstream port enumerated
-before the NHI behind it appeared), the runtime PM workqueue could
-run pci_pm_runtime_suspend() concurrently: snapshot a torn window
-into saved_config_space[], or complete while the config writes are
-dropped in D3cold, leaving pci_reenable_device() to power the
-device to D0 while it is still RPM_SUSPENDED.
+commit ba8d238a64e7a69d7c8e86c8ca3a3c1b186def3f
+Author: Christoph Loy <loy.christoph@gmail.com>
 
-Hold dev resumed with pm_runtime_get_sync(&dev->dev) from right
-after pci_scan_bridge() returns until the assignment finishes,
-covering pcibios_resource_survey_bus() and the assignment itself,
-mirroring pciehp_enable_slot().  All callers already hold
-pci_lock_rescan_remove(), and runtime resume does not need that
-lock, so this cannot deadlock.
+> PCI: Don't release windows outside the reassigned hierarchy
+>
+> pci_prepare_next_assign_round() releases bridge windows so a failed
+> resource assignment can be retried with a larger window.  It selected
+> the window on fail_res->dev->bus unconditionally.
+>
+> For pci_assign_unassigned_bridge_resources(), the next round only
+> reassigns resources below the bridge being assigned.  If the bridge's
+> own window fails to fit in its parent bus, fail_res->dev is the bridge
+> itself, so the current code releases the parent bridge's window with
+> whole_subtree.  That also disables unrelated sibling subtrees below
+> the parent bridge, which the next round never reassigns.
+>
+> Pass the root bus of the hierarchy that will be reassigned (the bus
+> for pci_assign_unassigned_root_bus_resources(), and
+> bridge->subordinate for pci_assign_unassigned_bridge_resources()) to
+> pci_prepare_next_assign_round() and skip releasing bridge windows on
+> buses outside that hierarchy.
+>
+> This is a prerequisite for assigning the bridge's own windows from
+> acpiphp_native_scan_bridge(); without it, a failure to fit a
+> non-hotplug bridge's window in its parent could tear down sibling
+> subtrees.
+>
+> Signed-off-by: Christoph Loy <loy.christoph@gmail.com>
 
-Signed-off-by: Christoph Loy <loy.christoph@gmail.com>
----
- drivers/pci/hotplug/acpiphp_glue.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+[Severity: Low]
+This fixes a pre-existing bug in pci_assign_unassigned_bridge_resources()
+for existing callers (such as pciehp), introduced when the retry loop was
+added.  Should this include:
 
-diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
-index 92da652add1..36e00b211d2 100644
---- a/drivers/pci/hotplug/acpiphp_glue.c
-+++ b/drivers/pci/hotplug/acpiphp_glue.c
-@@ -526,10 +526,18 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
- 
- 		max = pci_scan_bridge(bus, dev, max, 1);
- 		if (dev->subordinate) {
-+			/*
-+			 * Keep dev resumed across the survey and assignment
-+			 * below: pci_scan_bridge() dropped its PM reference
-+			 * without marking dev busy, and bridge_d3 runtime
-+			 * suspend must not race the window programming.
-+			 */
-+			pm_runtime_get_sync(&dev->dev);
- 			pcibios_resource_survey_bus(dev->subordinate);
- 			/* Assign the bridge itself, not just devices below it. */
- 			if (acpiphp_bridge_needs_assignment(dev))
- 				pci_assign_unassigned_bridge_resources(dev);
-+			pm_runtime_put(&dev->dev);
- 		}
- 	}
- }
--- 
-2.56.1
+  Fixes: 32180e402f9f ("PCI: pciehp: second try to get big range for pcie d=
+evices")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230183704.2070=
+2-1-loy.christoph@gmail.com?part=3D1
