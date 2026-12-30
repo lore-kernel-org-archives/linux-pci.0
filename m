@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631455;
-	b=i9Z33s7Si4wq0xgbfXE0mvx9TZoVQUb8c7i67cvujGFp36sp3dNRNF++eHrXuH9DMH57
-	 Jdu5IU0b+uXD8PeSDd4NNtAwSTgPTST+PFLJ5tHb4gGMLdwYVmUsX+U56Ylt3BOBsPL1y
-	 Xc4rt19XLQy3Uq1ExRmAbrqo/2Lts0680tzSB/dW2ud5QstZFzO4iYyF7looi8Tm48NXj
-	 qLQbRULSqiyK/X0feWvHwDjQqq+op1p02Q8mJ4Z3BqY+OCJwsEAyyTNjbUzc6guLNkDJN
-	 6R0mNHzInbijt8nvOZGvXGW86cJ4kmtFQc0Huo8ThFVT1+1t+CNum+1WV/DmpBAkauQ==
+	t=1798632072;
+	b=GVbeHQduqweinf/REAW38355JE+bFnpmulzihKRrmfwFAFrLp/xiEA8QqLPNxnET78za
+	 IysQSCCumGEqgY32uMubfY0qZi0y6yMZbywPlwfuXK4AzyIOQJ7GpmayGD4up4zTvK3JC
+	 QWuXdsvl1r8Y64yWvu4OfdOGLKOerePcUs5FadsBkZrbRLOpACAauwHrpYYT8AYFHRJm9
+	 GdyUmCdIIJM5yOOjS3oUw2OsJlAvxrSAZnwTrAHGiBFVF7Qdrx3BoV9QCpGGZIX4Wa3fb
+	 q4G2Js0hB7rJkeZvLdOdc9Ht3PWao0DSeRgiroskJeMW5LHORmUKBNMPzw8kWrUvgWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631455;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=STDZBLw8x2VDLh+OmLlpM7BRyCCuXTshJppxH75HOtg=;
-	b=r9NHgIPElXag7Gc7S+hegfdYyMzu2qaZBW2HFIFq9Oz/xhXC3cescl8EeQAsm5lTTmx7
-	 XC0HA3Bmi08QtbjELdLcjpBLs5zAyVwlmHlFfz4whUBNlcw1Y9hK/2sU3p+NpatAIH4kv
-	 XvPnqPs4Du8IHcTujVm6tkOEYKhkgB9lzetX9zoWpQmcP8OzxYYxugqJj21KqgzBfENgs
-	 mbbbGCoqUuFYoX0B4fYf3prmITfquLurIZf0wzv92HBQngbvXwFDGp7YuW9/ppsObO7ov
-	 4tZxzAvB0Cxig/BiPbwiHa0voUlPTvXbxxuEe6Kv3FDLF75SJnjQsbfOIy7fhvJSyog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632072;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
+	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aYD54pIs7igQIdg7QlA1JUSFc/CIfMrgI2wlLj434GM=;
+	b=FjYncZbD5xHfkU22koryucUd1MECeZ77NWt6zc4mdgLjbjdi/hd1g9KkKlt7DWk7DBd2
+	 ITHe40l5tLRj2IbUAZmLAlxTfPNDRJmbRZrLWFGKslg1IJdp7OhXzmid9Pj5bGnYxPD+L
+	 exJ4lXKgn0/LUyILgjurEBK8siJJ1Wd6pjlEIZBLYKL7hc9tot7WqgG5vhGMstfiVV5hZ
+	 ooe9j0EtcVVOaHH+qZrTcjxRXLxn5N/Amh148quGCbBPMjO5wDAISLMY/U6eZIr8sbGhD
+	 gwMxwh2ydF0kHWe7ak7VNoUTPfDaqkfvlqGif+k9V/QaZoI5WjzagTIxcO7L/9Iz2Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3JBLxbo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=schinagl.nl;
+	spf=pass smtp.mailfrom=schinagl.nl;
+	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=KAXvIXhb;
+	arc=none smtp.remote-ip=185.238.129.13
+Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29628606A31F
-	for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 11:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFF0606A335
+	for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 12:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFF0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3JBLxbo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A47361F000D9;
-	Wed, 30 Dec 2026 11:50:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798631454;
-	bh=STDZBLw8x2VDLh+OmLlpM7BRyCCuXTshJppxH75HOtg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S3JBLxbojRGEvOY6lQGrVU60X7xuLmldL282qWHjzknmPDq7kPeEubhPMJhpyFxka
-	 h8ZZdQmDy6WY4HhaP6oZjqad/+PTJNcOzxt7SJkG5VAnfivQ5Ut5u3xaiwEp7dTUNE
-	 j2uKWWVv48g0BtBRdgCA3ctxblw+/BR584BEyBzTR20upst9MKg9obvkNUZsEhWaYX
-	 lAiUdSG1de738Wudxy3w1xxyfIqrjV2Opy6MBb+zRj9PtX8wlxZqAeJB8zgK7JNh9Z
-	 0O5Y2JmGq4BU9cgUk5ItHR6whkA3aVBlfgeno7OzOqJ0vEMfondUyipRadDm812CwM
-	 9HFxz3+EHQsqQ==
-Message-ID: <sashiko-outbox-292776@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] PCI/PM: Restore bridge bus numbers before platform
- power-up
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Olliver Schinagl" <oliver+list@schinagl.nl>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20261230114054.18269-1-oliver+list@schinagl.nl>
-References: <20261230114054.18269-1-oliver+list@schinagl.nl>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=KAXvIXhb
+Received: from localhost (7of9.are-b.org [127.0.0.1])
+	by 7of9.schinagl.nl (Postfix) with ESMTP id 713CE22DFA8D;
+	Wed, 30 Dec 2026 13:01:09 +0100 (CET)
+X-Virus-Scanned: amavisd-new at schinagl.nl
+Received: from 7of9.schinagl.nl ([127.0.0.1])
+	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
+	with LMTP id oyGPflj9GHMu; Wed, 30 Dec 2026 13:01:08 +0100 (CET)
+Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
+	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 4C0BD22DFA8A;
+	Wed, 30 Dec 2026 13:01:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
+	t=1798632068;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G2oKKQNrvQ8rktGIaGS9SXuOmiwTvlXK3XJvqpQe+tc=;
+	b=KAXvIXhbj8v2R5OTdjPnGETKrpKAyXYp1i6JiF5d7pE/xh3lNNS6Yo5W7nyHLy/zpUgYFk
+	rZIvETG5rmDgOGOqf27G3tLveTdZ1/GyLcSH6khga8Gw8JLCggrqxkfo+k9srH6J53VdAD
+	s6h1CxCo7OnEan8tq8qvceU3umHMaFQoF4aoWCFmMFcy2FkC7AFDUdf5Rn6MjfRE7pPoHj
+	r+Ow+8zp0O9zMeF2eOpZlG8N9CUZ4peSq1OJPIFMGWrF71lm6GUFdxcZ1aaHsj20k4MtJn
+	ZxuLgb0uA1vG9T+VXAMNc6BwGTym3Jhi6f8EaUm06gMSJDWffq/q696MtbHmPA==
+Message-ID: <9c9fd233-4d77-451a-bf2e-6b7391c5f32d@schinagl.nl>
+Date: Wed, 30 Dec 2026 13:01:07 +0100
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,66 +68,90 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 11:50:54 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] PCI/PM: Restore bridge bus numbers before platform
+ power-up
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org
+References: <20261230114054.18269-1-oliver+list@schinagl.nl>
+ <sashiko-outbox-292776@kernel.org>
+Content-Language: nl, en-US
+From: Olliver Schinagl <oliver+list@schinagl.nl>
+In-Reply-To: <sashiko-outbox-292776@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI/PM: pci_pm_restore_busnrs() unused when CONFIG_PM=3Dy and
-  CONFIG_SUSPEND=3Dn
---
+Thank you Sashiko,
 
-commit 33b1a81ae345b176fb054877540617e68eeb5563
-Author: Oliver Schinagl <oliver+list@schinagl.nl>
+I've prepared a v3 already and will send it out with your suggestions if=20
+nobody else responds with review comments tomorrow.
 
-PCI/PM: Restore bridge bus numbers before platform power-up
+Olliver
 
-This commit adds pci_pm_restore_busnrs() and calls it from
-pci_pm_resume_noirq() to restore a PCI bridge's saved bus number register
-before platform power-up on system resume.
+On 12/30/26 12:50, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] PCI/PM: pci_pm_restore_busnrs() unused when CONFIG_PM=3Dy an=
+d
+>    CONFIG_SUSPEND=3Dn
+> --
+>=20
+> commit 33b1a81ae345b176fb054877540617e68eeb5563
+> Author: Oliver Schinagl<oliver+list@schinagl.nl>
+>=20
+> PCI/PM: Restore bridge bus numbers before platform power-up
+>=20
+> This commit adds pci_pm_restore_busnrs() and calls it from
+> pci_pm_resume_noirq() to restore a PCI bridge's saved bus number regist=
+er
+> before platform power-up on system resume.
+>=20
+>> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+>> index 2748ca22e9cf2..661db237baed7 100644
+>> --- a/drivers/pci/pci-driver.c
+>> +++ b/drivers/pci/pci-driver.c
+>> @@ -614,6 +614,27 @@ static void pci_pm_default_resume(struct pci_dev =
+*pci_dev)
+>>   	pci_enable_wake(pci_dev, PCI_D0, false);
+>>   }
+>>  =20
+>> +/*
+>> + * Firmware power-up methods may access devices below a bridge, which=
+ they
+>> + * find through its bus numbers, so put those back before powering it=
+ up.
+>> + */
+>> +static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
+>> +{
+>> +	u32 saved, val;
+>> +
+>> +	if (pci_dev->hdr_type !=3D PCI_HEADER_TYPE_BRIDGE || !pci_dev->state=
+_saved)
+>> +		return;
+>> +
+>> +	/* No power yet, pci_restore_state() restores it after power-up */
+>> +	if (pci_dev->current_state =3D=3D PCI_D3cold)
+>> +		return;
+>> +
+>> +	saved =3D pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
+>> +	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
+>> +	if (val !=3D saved && !PCI_POSSIBLE_ERROR(val))
+>> +		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
+>> +}
+> [Severity: Medium]
+> Will pci_pm_restore_busnrs() trigger a -Wunused-function warning when
+> CONFIG_PM=3Dy and CONFIG_SUSPEND=3Dn?
+>=20
+> pci_pm_restore_busnrs() is defined inside #ifdef CONFIG_PM, while its o=
+nly
+> caller, pci_pm_resume_noirq(), is inside #ifdef CONFIG_SUSPEND.  With
+> CONFIG_WERROR=3Dy this fails the build.  Moving pci_pm_restore_busnrs()=
+ inside
+> #ifdef CONFIG_SUSPEND alongside pcie_pme_root_status_cleanup() would av=
+oid
+> this.
+>=20
+> -- Sashiko AI review =C2=B7 https://sashiko.dev/#/=20
+> patchset/20261230114054.18269-1-oliver+list@schinagl.nl?part=3D1
+>=20
 
-> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-> index 2748ca22e9cf2..661db237baed7 100644
-> --- a/drivers/pci/pci-driver.c
-> +++ b/drivers/pci/pci-driver.c
-> @@ -614,6 +614,27 @@ static void pci_pm_default_resume(struct pci_dev *pc=
-i_dev)
->  	pci_enable_wake(pci_dev, PCI_D0, false);
->  }
-> =20
-> +/*
-> + * Firmware power-up methods may access devices below a bridge, which th=
-ey
-> + * find through its bus numbers, so put those back before powering it up.
-> + */
-> +static void pci_pm_restore_busnrs(struct pci_dev *pci_dev)
-> +{
-> +	u32 saved, val;
-> +
-> +	if (pci_dev->hdr_type !=3D PCI_HEADER_TYPE_BRIDGE || !pci_dev->state_sa=
-ved)
-> +		return;
-> +
-> +	/* No power yet, pci_restore_state() restores it after power-up */
-> +	if (pci_dev->current_state =3D=3D PCI_D3cold)
-> +		return;
-> +
-> +	saved =3D pci_dev->saved_config_space[PCI_PRIMARY_BUS / 4];
-> +	pci_read_config_dword(pci_dev, PCI_PRIMARY_BUS, &val);
-> +	if (val !=3D saved && !PCI_POSSIBLE_ERROR(val))
-> +		pci_write_config_dword(pci_dev, PCI_PRIMARY_BUS, saved);
-> +}
-
-[Severity: Medium]
-Will pci_pm_restore_busnrs() trigger a -Wunused-function warning when
-CONFIG_PM=3Dy and CONFIG_SUSPEND=3Dn?
-
-pci_pm_restore_busnrs() is defined inside #ifdef CONFIG_PM, while its only
-caller, pci_pm_resume_noirq(), is inside #ifdef CONFIG_SUSPEND.  With
-CONFIG_WERROR=3Dy this fails the build.  Moving pci_pm_restore_busnrs() ins=
-ide
-#ifdef CONFIG_SUSPEND alongside pcie_pme_root_status_cleanup() would avoid
-this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230114054.1826=
-9-1-oliver+list@schinagl.nl?part=3D1
