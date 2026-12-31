@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798689289;
-	b=ILIq/yUIK8Du7AXU0G6A1WPK8XQFYj4F93Le7nflztFXooxNbOMEsEoO6/5XaPgEhM6e
-	 6uON+8Yb7xlfOzZAFGHt6lCaHi6fMYtqLj8mSjhyd5L9o5P21hGZ8SqoY5OSqki2JySeQ
-	 AKSLRoAqILQ8au29OddYGtcANul3nzSw7lT6KVkVTExiR5vAgpTFby11w+K0cxyJyye5F
-	 aHTIFrvhS9ZzhJgYBcLdjKffDi7hse219Sml1EVNNdkvJIL99NkQJ4Gyyi2E8kiA4u26p
-	 6zhhKgVPJe52K/NXkj2lUnPLbmfGOQGceGIUaDAWvUigpt79tdBCU5CtLWl6DCCZC0g==
+	t=1798694650;
+	b=KsGVEHfPcN5wwY6pbuG4qGJDWiXtthjZZ21k8jdflBgaorRkgNgabzvj7WK1qMXCfThj
+	 IViAYer9dabbGzdr3xCqd4zeVyaUPBAcfvHFxHz8RjSOU5jeemVVOUj9WFcCUInnTuhOS
+	 +AGJsnXE5BgelyyNcL/E1riOVLJSqZdf2bd0qvaY+9/V173yBMFaeZoSUg+vXIkGcMpOz
+	 +S/UYmmGajEdpfeyRCPREtpf3rXby3NORt3aVFdl3/K3G+5Q1lJLRaQIhHH/eoSAhHFDE
+	 8FqlWoWgvJ67InzsbB4PltRGLDmXw5PePFWr8Zxg4wNUjxTZiaO1l9t37HeXa++7q8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798689289;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=LY3HUooRrS7xzXeFZNeHi7I7uhyaxHwb3bhb5J4xypU=;
-	b=CNt4IDJC5b7B4ezkjfZ+frnlSuKxNB/H5QxcyiSjrjvHMq3iAfAlHJRsU+AWDnScThED
-	 9sQ0fAvrcwsNvk03IP9XVn5iL3Vl+FtqP5EbDsR4Bagkvtlu8wi50pXtOlJpO++nmUJ5d
-	 3YBKtGDFGqr3WbWlvR0y3wy2/oqp6V5TSa4gXwNJFJBKUKA/btTSzci6RG6ksiEfF/HXr
-	 Bn0h7Cx3OYIvk7d5reuLwEqErnkJOWFGbtyAaH8g3z73EYdTH7QY8+oFAaV8Mk1IOjcer
-	 brJI6uaaOS0+XphiAbbgBVuQuOABSl63VauenhbZCJQjHlMhapdQqZmCGewIwal4XyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798694650;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=Q55CDFtRi0dHjI5PXa0JG6KnoTcsUnXEKjosytXGFus=;
+	b=WJOv3xI5iSaicL1C1chTHweEQdlWA2aNVfWgrpOyMPVu1Wh8C+Qx6X+YN/iIW+MWxO5M
+	 fZ1W0Nq1gynSbgxJS/JfmhMAp2G/LSIBeGxliD9e6p4ASm44/K1eoeCgc8IxrWX7QlIae
+	 8vG3xzaeOzKEXrsXaJsm7B+WqPcZN1qUPJUERVXVabArV20k9AqBo1U9UR1RgFNWuARP4
+	 RXvwY52mAEA3PSXuwE6vU570kfZkwm/oUr08dlxSWrvd0wfKVCHnGNizovWvIOodn6U60
+	 g5fAagZN4yce1tE0kWHRnKUzVMVxsfmblvCsNO+h5NqXyYiNGU+ozApKnqpz3gMi6VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=cXlB3HDk;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IS19RA6c;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80173606A31F;
-	Thu, 31 Dec 2026 03:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80173606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A344D606A31F
+	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 05:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A344D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=cXlB3HDk
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4k0CkX6ZHpz8vfS;
-	Thu, 31 Dec 2026 04:54:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798689284;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LY3HUooRrS7xzXeFZNeHi7I7uhyaxHwb3bhb5J4xypU=;
-	b=cXlB3HDkg6N6PoLuotpEFWoUvm2i9utYZJAljsu17JbSj510gm0SaCUogSr7Qiy0Zo+y4l
-	bUaaWSt+vwJGirUVMsg89IuC1jjVUohcMhb48vq66JEFx8J3IbsIOlvo+IFEBYcdKNZRxY
-	Kpno3WXyluH5wBkNVe+DGo2Fxw/RBLG3B84X2EnJdQg3phX0wOnYALsAygWA1TwlacTI8r
-	dDpFbDbPMi5NHuK1A7jr7yFHspL3ms2tosF5/3PJrdltQLfuiM6SovXZbautyjWnNsIhjM
-	+T5LG9tfKbRCYGLLLi2m78XBIRUT9A2kAFudj6DEMNiUIsGk9evSoPqcTeR52w==
-Message-ID: <ac232186-bac7-48ff-82c3-d4fb7fa62eac@mailbox.org>
-Date: Wed, 30 Dec 2026 18:09:13 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IS19RA6c
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bc73849f6fso3251315a91.3
+        for <linux-pci@vger.kernel.org>; Wed, 30 Dec 2026 21:24:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798694649; x=1799299449; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q55CDFtRi0dHjI5PXa0JG6KnoTcsUnXEKjosytXGFus=;
+        b=IS19RA6c/rXxe9q+YSMhb/eEvLV0gaD1xnRAqQO2MmvHLlmqBTn4xhqwqhTtWgGp7A
+         iVxSfYYl1pehr6Q81v8hWT6bolO0P/2LVsyRJBdN34UkB7DV3DPfeLcPYxoDIhPYUZAl
+         Fq6MeCnZ1fcUutiFqhBAjC1YEtUJ+Skc4Aci/8RC1VV007bjc/1boiwekxnchJo/9/Za
+         2LNQwhsHdy2A3UvKcA1i8TTJ4bAQbUA1tb3QEZLKdOZVad/hMmzLKk9vsKHqHU/Wdi8Q
+         81jRb7+8zis3CMdoLr503ZkUL44N2V5Nga1dHjjvdotAgWqZMyKmQaTuxvTfL2qMVGhi
+         EARg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798694649; x=1799299449;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q55CDFtRi0dHjI5PXa0JG6KnoTcsUnXEKjosytXGFus=;
+        b=OXPypAyVHxcGMIuOBVo86dgxeAsd6qt9cO44kdlej441FBjk4S9CMTP9o9tm1vIoHF
+         CPlknznsrO4fLiJpUNyCRADCSrO7wJs9cOB4ImEu846fdEEPhu+f96PR37uAJu7H4Ijv
+         fHGw0Pb78qCYcDId6ONvJzcbloasEWiRe/0NFR3iwcP5IvFTjU0crRvrrEYeSAx++51e
+         1U1lRkHMfWR1fRTkqkcWygTPBDS9KSdtpkHciHpAAlXgegl2Swtjp4N+PgWip+/BkQ3k
+         3xGjUsgPi+dd2nA+L9H4Q3T/gojoS1LSNcWOE/Xe1rMUgrbJRHpjadApjiUz1aHCgPWl
+         uaRQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvpEPvOPKOboeOH+1KY9WD8R7PKDGOt69ZBiJER0q3/qypDxBGOsCNZ53nCeG8yuHt3oxJICDQCzA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPT8fHt530VmKqkTj/+ogi+SUrEMShm9DluIH3nJ84/Stf70iq
+	RCtxzDjDaJgPoYh5+ZK0yY3LHtORrTqIGqfstoA/4Oqi4w3k/0B52s8r5Hkhis5d2zMlPGT/kdm
+	vrtucxodJLc1kEJJuRlreY8M9ORy3ApGDrw==
+X-Received: from pjbgg13.prod.google.com ([2002:a17:90b:a0d:b0:3bb:9f07:1f23])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3f8d:b0:3bb:fd77:b9ed with SMTP id 98e67ed59e1d1-3bbfd77bd97mr17988215a91.0.1798694648735;
+ Wed, 30 Dec 2026 21:24:08 -0800 (PST)
+Date: Thu, 31 Dec 2026 05:24:07 +0000
+In-Reply-To: <20261230100616.927035-1-diangangli@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -61,37 +78,49 @@ List-Subscribe: <mailto:linux-pci+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] PCI: keystone: Deinitialize endpoint on remove
-To: Guangshuo Li <lgs201920130244@gmail.com>, lpieralisi@kernel.org,
- kwilczynski@kernel.org, mani@kernel.org, robh@kernel.org, bhelgaas@google.com
-Cc: s-vadapalli@ti.com, Frank.Li@nxp.com, cassel@kernel.org,
- dbgh9129@gmail.com, kishon@kernel.org, den@valinux.co.jp, nm@ti.com,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, dinghao.liu@sdu.edu.cn, guoshanqing@sdu.edu.cn
-References: <20261230131630.1745139-1-lgs201920130244@gmail.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <20261230131630.1745139-1-lgs201920130244@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: 5bd0a4d5adde9f152ee
-X-MBO-RS-META: jbpn9i7xxhrknqfupw9ej45oefuao85a
+Mime-Version: 1.0
+References: <20261230100616.927035-1-diangangli@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261231052407.3603797-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] nvme-pci: tear down controller on pci_channel_io_perm_failure
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Diangang Li <diangangli@gmail.com>, kbusch@kernel.org, axboe@kernel.dk, hch@lst.de, 
+	sagi@grimberg.me
+Cc: Diangang Li <lidiangang@bytedance.com>, Lukas Wunner <lukas@wunner.de>, 
+	linux-nvme@lists.infradead.org, linux-pci@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/30/26 2:16 PM, Guangshuo Li wrote:
+Hi Diangang,
 
-[...]
+Leaving the controller stuck in NVME_CTRL_RESETTING on permanent failure
+is definitely a real hang. A few edge cases I noticed in this patch:
 
-> @@ -1336,8 +1338,14 @@ static int ks_pcie_probe(struct platform_device *pdev)
->   static void ks_pcie_remove(struct platform_device *pdev)
->   {
->   	struct keystone_pcie *ks_pcie = platform_get_drvdata(pdev);
-> +	struct dw_pcie *pci = ks_pcie->pci;
->   	struct device *dev = &pdev->dev;
->   
-> +	if (ks_pcie->mode == DW_PCIE_EP_TYPE) {
-> +		pci_epc_deinit_notify(pci->ep.epc);
-> +		dw_pcie_ep_deinit(&pci->ep);
+1. `!pci_channel_offline(pdev)` misses a failed reset on non-fatal errors:
+   report_perm_failure_detected() in drivers/pci/pcie/err.c does not update
+   pdev->error_state. On a non-fatal error (pci_channel_io_normal),
+   nvme_error_detected() returns PCI_ERS_RESULT_CAN_RECOVER with error_state
+   still normal. If a sibling votes PCI_ERS_RESULT_NEED_RESET and
+   reset_subordinates() fails, pcie_do_recovery() jumps straight to
+   report_perm_failure_detected() without calling nvme_slot_reset(). Since
+   error_state is still pci_channel_io_normal, the early return skips
+   teardown even though a secondary bus reset was attempted and failed.
 
-Do you also need to call dw_pcie_ep_cleanup() ?
+2. Race with an already-running ctrl.reset_work:
+   If reset_work is already in flight (for instance in NVME_CTRL_CONNECTING
+   or NVME_CTRL_RESETTING) when pci_channel_io_perm_failure arrives with
+   pci_channel_offline() true, nvme_error_detected() moves the controller to
+   NVME_CTRL_DEAD and re-queues reset_work while the active instance is still
+   running nvme_pci_enable() / nvme_setup_io_queues(). That active instance
+   can touch the dead device (and overwrite saved_config_space) before hitting
+   out: and running out_dead: a second time.
+
+3. In-flight scan_work from NVME_CTRL_LIVE (e.g. s390/EEH):
+   If perm_failure arrives directly while NVME_CTRL_LIVE without a prior
+   frozen transition, setting NVME_CTRL_DEAD in nvme_error_detected() causes
+   nvme_dev_disable() in out_dead: to skip nvme_start_freeze(), leaving
+   NVME_CTRL_FROZEN clear. Since out_dead: doesn't flush ctrl->scan_work, an
+   in-flight nvme_alloc_ns() can add a namespace after
+   nvme_mark_namespaces_dead() already ran.
+
+Thanks,
+Priyank
