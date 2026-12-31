@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717430;
-	b=CRv9ncDmng69HWw2BNuqB463xIu5qWzST1Nh9BZ9RgDRiJNwFClLPSReQie+//C0assr
-	 DA/Tkurm7QcLRS8Xz4jSwSK5JnkgsyEvXwkP6Q8EV3yExUCoq+GR4efqM5pv/t5XVfBuv
-	 UF0kyp3TodE7cKn6J4EWJw+5Qi9YRZlonozeP8cXngw+7+0oszgG8q1Pzzroe86+4gxr4
-	 FwNKJkJigsrq5v1Uf800ZyDdLIP1ALg7PKQQseRzsykWAoI9RQxjT4wTinrgIOXc7UsEG
-	 fpOygeBrr72kXxoXSM2wa+g/f7FOqCKDhFEtTL6v3k03zlqp8uSjYKuGdNTKhjWc2Mg==
+	t=1798717499;
+	b=1eGd7cv81VPA2Lw5QoyOAMnBCGwrCMihEDe67Ok4rgsgWB/etxFt1tLbNTVLc5FwWPtG
+	 NGznTJALLLgvvh8OiWP4AjGRAHFEdPRKN9UP/2I9hdzk0BLy2RBxTDQbX/VZMzAvoh2Dl
+	 i/xH3/zO6r3N91Pk5s2irOv/YOQ2h/DJU2zMQBlFkgH5k5+jAGfzLd/JoOnEyyOg5W2gW
+	 ZZLMZwGl/ayPzbQKJsBp7pGDnoEp0cnZAJsla0M6uVamoFlNhD7E8Ox2VWQagZZl1sChS
+	 3kcqvPdesOgDeanBrZPjRkCeJJ1y14ORZft984MZtSFMPn0PU8+//koWIybIK8ZHFnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717430;
-	h=DMARC-Filter:DKIM-Signature:User-Agent:X-Original-From:
-	 X-Lms-Return-Path:Subject:Message-Id:Mime-Version:In-Reply-To:
-	 Content-Transfer-Encoding:Cc:Content-Type:To:From:Date:
-	 Content-Language:References;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717499;
+	h=DMARC-Filter:DKIM-Signature:Subject:X-Original-From:References:
+	 Content-Transfer-Encoding:Content-Language:In-Reply-To:Message-Id:
+	 Mime-Version:User-Agent:Content-Type:To:Cc:From:Date:
+	 X-Lms-Return-Path;
 	bh=Yz3pz4NBNimhjCU6FH4Ezlrs7qEsTibqOKaTELYBATs=;
-	b=zUbw7ZMwj6HQHAMPuw6wlOwY7K2RcxcDVubJkOO/80ThMt7DMLXf1xseYFWcR3qg/qts
-	 HCQwRZv6uv+/MNZ8GL+QbFJt+JbsxCXtj+lkyuZ32IDIYmMNrddTfop/Wm+wXa+tLlxtv
-	 QrOnLRTHGEIBSyXilSwVh7GNasnBX8A9FX2YvfzrCmpZ4nMLYzqPjRX3SNE72ldcbBgAf
-	 7Knxrwz5osDWnyzQ8zGJ/p5KWXXca7gidaH4BNSnFmhM73eXYvheOum0UuopISIWwVCxz
-	 VF67xslJGk0xQZzvTUKyDCijUftMMhDzBI/YbEtoRmIyy88ga/QwSMKAyiDlqI37hBQ==
+	b=bXOSa/cTxT1bJ6w1glfMjXMZYOTLM+5eZLxZwg5hqZ/igEXzwWFbdxOo+feNYtqQYQVJ
+	 FYit6oRNNsp+oI+sMCVX9YMBCVThjaYT9Q2cpi/hPqQSKm+1U52aeVg6tj0M/xgCpSTCk
+	 rCAa1wW/IuHQVasFdRliYCeGFCKvZUdExjJd9OYFw2Q9uIyaCA6tKrtgzS8H+3nxgK9s3
+	 3xsGLzMf6YrPBMwfz0rWK0wYorjk0FbQl/RtrbOWZEOdRsfwh0N0zDaLxjbpWdeg2retj
+	 jBwzfEb948qCY0N3XW//YvOib/jnh77CLY82ccwbXB1Bfx0gv1Pk1HCh9FAIXE7Zfyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Z5RcdZuX;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CQL28bn5;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B1E606A31F
-	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 11:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58B1E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9105606A68B
+	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 11:44:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9105606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Z5RcdZuX
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=CQL28bn5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798717416; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1798717494; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
  bh=Yz3pz4NBNimhjCU6FH4Ezlrs7qEsTibqOKaTELYBATs=;
- b=Z5RcdZuXGTn8w1wrVi600Q4G41t2e+RpA6vSBDPNRFIWaZsWTbyYKMweot9/m5kvns8e0b
- miCb5PISVT3Y7gk8BQh+z9SjOCDN7yKKKY4MhdUlQz0dRvHNaWWALmoKSQcyXqT0sYMFz7
- TrDXxvaJuu9ydIclYQQxrQu1EM5YvFF/Xfv9ExjlEto3sgy4kEaYIrMbu9z9lmkRA9Yffv
- 1Pmr4ufa06ZIDhFIEZkLaSTOtOv3RpaE+yZKA070NvQ+uyGUc/+ND3U5+MD/3Q+5TGpmHT
- lz8G1YO+o4H1r+2T3GpdmBhOkRF1p/AvTtnR2wVxQel9PMXGQY6Z2zl4jog8nw==
-User-Agent: Mozilla Thunderbird
-X-Original-From: Diangang Li <lidiangang@bytedance.com>
-X-Lms-Return-Path: <lba+26b363fe6+402609+vger.kernel.org+lidiangang@bytedance.com>
+ b=CQL28bn5gDHqhQAVYTC3Em0njvPnLBmbjLXxGus5HCd+xiPllZ7/R8MOvmky/LLTvgiUT6
+ nG/sM/WYTdxXNS8qMRTyFvBVMj4C6GRTa0aBcrwre3kzVnnYGKaAyF41c//j7yGVev6aw4
+ VtCQa0pOkaHIJtAKzWe+X9Yqf2dyVyP+hc4ODkThtIPm3KRStoN2FnsfM4ktTti8Vl1DOA
+ SPe4FgqbWPtibAp0F7l/Ehix8/4CnE5HVdxxO4niN2NMCQ+eBdZM582dE83Flr1kqGYTj8
+ 8+qzbMfmegxXU+gfguhR3/xYDyb50x10Z6P0hgd6uBe4xoilsCoNPNdBSW9zkw==
 Subject: Re: [PATCH] nvme-pci: tear down controller on pci_channel_io_perm_failure
-Message-Id: <478016e2-f93f-462e-9973-d2379315ea37@bytedance.com>
+X-Original-From: Diangang Li <lidiangang@bytedance.com>
+References: <20261230100616.927035-1-diangangli@gmail.com> <20261231052407.3603797-1-rathodpriyank@google.com>
+Content-Transfer-Encoding: 7bit
+Content-Language: en-US
+In-Reply-To: <20261231052407.3603797-1-rathodpriyank@google.com>
+Message-Id: <e74a87bf-46fd-42da-a2bd-1add09d5f6e3@bytedance.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -58,18 +60,16 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <20261231052407.3603797-1-rathodpriyank@google.com>
-Content-Transfer-Encoding: 7bit
-Cc: "Lukas Wunner" <lukas@wunner.de>, <linux-nvme@lists.infradead.org>, 
-	<linux-pci@vger.kernel.org>
+User-Agent: Mozilla Thunderbird
 Content-Type: text/plain; charset=UTF-8
 To: "Priyank Rathod" <rathodpriyank@google.com>, 
 	"Diangang Li" <diangangli@gmail.com>, <kbusch@kernel.org>, 
 	<axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>
+Cc: "Lukas Wunner" <lukas@wunner.de>, <linux-nvme@lists.infradead.org>, 
+	<linux-pci@vger.kernel.org>
 From: "Diangang Li" <lidiangang@bytedance.com>
-Date: Thu, 31 Dec 2026 19:43:24 +0800
-Content-Language: en-US
-References: <20261230100616.927035-1-diangangli@gmail.com> <20261231052407.3603797-1-rathodpriyank@google.com>
+Date: Thu, 31 Dec 2026 19:44:38 +0800
+X-Lms-Return-Path: <lba+26b364034+a4201c+vger.kernel.org+lidiangang@bytedance.com>
 
 On 2026/12/31 13:24, Priyank Rathod wrote:
 > Hi Diangang,
