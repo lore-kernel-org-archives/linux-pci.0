@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744741;
-	b=Hw/W8fQSTt3OZsXq1/N2eaxYhfIgsNdZ3QjwbKD89QLAZehDosK7Q3MH5gO0O8S0RFGi
-	 MNnae6z7se87hhQawoIC3+eXX7s7tTdGEHWQX1sU8zMCTWjKJL/9pmlHRPVYAMUlkkMxZ
-	 uTGfwwwEi+tXMJMyltLQHCWLor/Eez+WaWqHGuzsfJR2bdKKLFzgmXQrhx3ePsiRKW7Fg
-	 tjeStvQAgTTX/4ilhhyVliDNBSJ3E5rlSZfbQKtKLGTrOPkOfvTVVJipHQ2/LOjCnXO7f
-	 FuB2hxeVULXekEtydSAycYBoFRg/I2oGAh4urDSEMLYvI5wDja5CWi2xic6WvBzCkHg==
+	t=1798744742;
+	b=A15pH4EzgTO0T/CadbqPhoDfAjjVGI8R94aO29g/TaZuvxpRHKpQQfnAWkvJlEoftget
+	 BFgiOZNQ6xVF7bmx2Z50+A+BQY/kaHVjfI/9UVWT35xSVacQIRkrs3+4n3vz+6IwGwgP7
+	 zlcjC2CZZp65IFGP/ohK0laKKh0CHrtPs5zhGchcF5TYDSt5k3PbE88MVDcCMfXZGY82g
+	 nTLN0C82wfPsnPibK6TWlPT0b4KjgIImnfe9M+P1NSruvhFCfW6DD+rrEdb3PRQq67J+r
+	 O1c70G6On9uj1s64gUQGZUARfAJew1htVq8gc6HiMlLdfhEzIkXKfI5/wGv9l8oyNdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744742;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=DYw+yaD0x39gZ4wlaMu8y/t/CDzkKq5Q3ag943gzRxA=;
-	b=bhRDqyavG7+GV2UWrAhtppT4hd99/tDeAuMW/QkpTtLnAdqg+kbGowg5GoZY1BvRFPVE
-	 aB+uceEdw96hfmV8juMbNvvwYqXSVN0008009BPAyaVZR47fedFywJl3TpB9bTcQb6VXq
-	 /uS+JLDJCzaAsap5ziUREqY55MkRO/xltP/WvRjeriqIc9W6tW5IR7aHqrQXGZwTsr5l8
-	 4QdoqJbd5ukWQPHq82cU7GxPjmtOMTQ4YmdqVxgZEuvWMgA37i500jhR2fterZblSxaU3
-	 W5HFFsUtxtnfvpuiT0OmIe5317ogM37/2BRTx7zXdzRd+7yt6fhO7V+S+E09fisC0qg==
+	bh=iIgfZdc3Tr9icjdG6a3D65BBq6NQM+k9Hg/Rg3YEa8w=;
+	b=Rtc8iFrRKnvg1OQyWhQ0Vdg356a9IZ/4SeS0Y9/MmB6lZgkRGeK4zyE0xpkJC7rLX3//
+	 S2yTtAtJrT01PjSdU8U+5u49J58CgleB96lE7LT7QjnuSCp3gHj154aIwQeK5HfY661Gh
+	 vMwdwnduHTTtxVfdbmN9i5aMBWwfFEaInd8AGrWJ0bXISo/G/S4Y8RjDyXA0Cs5jzQy8D
+	 stGQeqAKti69KRvaX5nAopVHqZSeOOFjPyKxPBWNB2MoaoRgTJHa6g0JXpH/YbPl2rzU/
+	 8Vlf3r+Kj8txSPtSiCCChqrDEKoG50Nvnuq2ABkNatPPJQVV7rvdIlaMCyOXeOl8gQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7DzM3yS;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ihBfi0Gb;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90AB606A685
-	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 19:19:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90AB606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEF9606A697
+	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 19:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEF9606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7DzM3yS
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bc7656575bso4841247a91.1
-        for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 11:19:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ihBfi0Gb
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bc7656575bso4841250a91.1
+        for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 11:19:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798744740; x=1799349540; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798744741; x=1799349541; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DYw+yaD0x39gZ4wlaMu8y/t/CDzkKq5Q3ag943gzRxA=;
-        b=Y7DzM3ySL4DzIqm6ya+p/2zAe8TiirzUZqncID+YDPKB8FU23af/dG/vOvcSIY7YeS
-         iEvhTe4ymWbhzlAtOBR6FaX1RrcEJl4AuisuFkLYuZqkTDSLJgYLjowdMlrevC8W3nCl
-         /KzQmilpPsUjxI9tQCmUFnHKQPhLFCPpJG/VdFbHDp6JLJxh5Na1bBgXtVfFvAde+vmc
-         8S41xWO9h6wPoMEgwDvsVoCIxm/4McNDL5jjrydBZr663iH0ptXKxAYUSPBZS8rN0+BW
-         pdIrj9QL0LYtnjN94qKsGZ53hWRXaVSwaalBjsjDVVcKNGJsem6zrJMG/uA4VZj4oH0t
-         UpWw==
+        bh=iIgfZdc3Tr9icjdG6a3D65BBq6NQM+k9Hg/Rg3YEa8w=;
+        b=ihBfi0GbDlnfZzQodXMSUuCLhwkmaF6BnQdGETH03PlUfDgYzQUmR/R/x1WJ7rk5EV
+         n6f1exi82J0Ealr4uTqHVJo+GDb47WKmWl6bHCvXtrpFFchofIGwKLj0p6mNcfKdBCC1
+         IUXO+P4tpi7BEpTVP5mCcyibq3fBggalnfGGStKhAadwg1wcCR721pTdHNfRd81Pvs7S
+         tAW93U2N3oYCgzAl8kGXpwzrP6NyFPKepJ4F1RFPuG4zYOPWfQa/k8R8PAz1g4jbApnt
+         zJ/GhD1ZUq+DYRYcI8KpyjOI3Cp92RRh1Slsr5J5Vn01hLQGH8Plxvvf1a5mzz0hH9cs
+         s/CA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798744740; x=1799349540;
+        d=1e100.net; s=20260707; t=1798744741; x=1799349541;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DYw+yaD0x39gZ4wlaMu8y/t/CDzkKq5Q3ag943gzRxA=;
-        b=qQd4EXtqetyH/5HePmyiR4B9JUB5gYnX/Qdh+rjrUtb9bTgBS+lylK8XcDQq1ZgUEb
-         Hng/+mDaxnDaajKZKSRAvJrycOh+2rMjBso0EfZUNS8CggS6jWwIfgywOZKkL0OP+Yj1
-         MZ+luIMt8b83Q4o2QB6d3iJe1Si2KxrRHuH0M6pHkEnAJs28o6uEO8bcwkUy0i1D03VI
-         bM9H87zCh4NGNnAn7cKLpTta90rcURXDDkDsfSWV4eBKJRYmwwWxOQKso8DGcmKWx8OY
-         NftlcxxSZ3wY9sLyQgVAeq/qUHIuOYC7imbAtVO9qtH0Mt265MLlLwzfDC+fjgVkbfdz
-         qxQA==
-X-Forwarded-Encrypted: i=1; AL+hErFJd6zXpZpTU9xsawNru3WNeYzPK64LV9FJSLMmioHsAbDFcAn11enAjjBBXfJXiR7IKvuJhx9AVO4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1Ojn+mYxuL8tXfvwAvMnwQ2dmaaE/bZfevFr2972I3wjosqlx
-	1h0vzoAnrCakM/+S1/Do8nj1D2y5NzqOuODu2gCwEsc17EFP3OhmJneT7pDkgwCM/BobzcQm2c2
-	HmEqFvuQsGi4LBhF8vW4ui+4Gx0a8h+3BKw==
-X-Received: from pgha32-n2.prod.google.com ([2002:a05:6a02:8720:20b0:ce4:2d4:947f])
+        bh=iIgfZdc3Tr9icjdG6a3D65BBq6NQM+k9Hg/Rg3YEa8w=;
+        b=SzfXoVCncQzesqHQh2+77aVXyuq+UdyHJfug6mrh6TGM/8UTe9dYA0/cKKABnb40TU
+         gdKMRlbkZ9XyJkCROdkIZRb1d8uAWwCRKAKPhST7p3HzIZ8RO9sRk5PlSwSGOW7a4o2e
+         U113NJ0Ep1CGOeJtzkO2iE241f6KhysPHdFCTzc6NPZrYMDhrhes2E5kMzIggtKseFAX
+         W9pCGWJjaH9LOSN+sICGjhKIuluKCYrZqX+sK2p2R7XoPwLAJzMVYbJ7tDX3Ns4ogD7G
+         CqkHqATT5FoPQtucLZA3u9jchPusnHLrzCSoTpxaCAPCiCV1X6zTYTWjHKmBJ9lvnDjt
+         TWxQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGyohqeUl90z05BEX7zTwYrSERXH8nYwK/nFNj+3+0tubl3UnD/wZXt+Hty+AJzu4BwLYFZ5p0ReQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFz/91UDnhOUTyWJi07Aqt2f+X5bTHsx690rCYrRa1cFeHRF4X7
+	z0JGSVF7Z5IbykosJpGTKmLCp2x6VGsjdbdYNfRo+1mMUdsQvU2nxzpC/yEtP1Hwngf15hxZL6P
+	HJ/m4a7QbOtISYiLu4zj4B8y1v5nskCT9ww==
+X-Received: from pjbbb13.prod.google.com ([2002:a17:90b:8d:b0:3b9:6e27:3839])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:48:b0:3b9:be4b:9850 with SMTP id 98e67ed59e1d1-3bbbb43f497mr22390787a91.14.1798744740124;
+ 2002:a17:90b:2886:b0:3bd:268b:b314 with SMTP id 98e67ed59e1d1-3bd268bbe33mr846970a91.59.1798744740907;
  Thu, 31 Dec 2026 11:19:00 -0800 (PST)
-Date: Thu, 31 Dec 2026 19:18:58 +0000
+Date: Thu, 31 Dec 2026 19:18:59 +0000
 In-Reply-To: <20261231191856.396318-4-rathodpriyank@google.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261231191856.396318-4-rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261231191856.396318-5-rathodpriyank@google.com>
-Subject: [PATCH 1/2] PCI/AER: Serialize AER register updates with saved state
+Message-ID: <20261231191856.396318-6-rathodpriyank@google.com>
+Subject: [PATCH 2/2] PCI/AER: Update saved state when unmasking internal errors
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -93,191 +93,189 @@ Cc: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Lukas Wu
 	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-pci_save_aer_state() and pci_restore_aer_state() access the AER registers
-and the saved AER capability state without serialization, and
-pci_store_saved_state() and pci_load_saved_state() copy the saved AER
-state with a plain memcpy().  Upcoming runtime updates of AER registers
-need to keep the hardware and the saved state consistent.
+pci_aer_unmask_internal_errors() clears the Uncorrectable and Correctable
+Internal Error mask bits without holding pci_cfg_access_lock() or updating
+the saved AER state, so a concurrent reset or later pci_restore_state()
+may re-mask them or lose updates.
 
-Add a spinlock to struct aer_info and hold it while saving or restoring
-the AER registers and while copying the saved AER state.  Take it with
-spin_lock_irqsave() because pci_restore_state() may run in softirq
-context.
+Cache the saved AER state buffer in struct aer_info when allocated, use it
+in pci_save_aer_state() and pci_restore_aer_state(), and add
+aer_rmw_locked() to update only the modified bits in the saved AER state
+from the flushed readback under aer_info->lock.  Convert
+pci_aer_unmask_internal_errors() to hold pci_cfg_access_lock() around
+aer_info->lock and skip disconnected or D3cold devices.
 
+Fixes: b7e9392d5d46 ("PCI/AER: Unmask RCEC internal errors to enable RCH downstream port error handling")
 Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
- drivers/pci/pci.c      | 13 ++++++++++--
- drivers/pci/pci.h      |  6 ++++++
- drivers/pci/pcie/aer.c | 48 +++++++++++++++++++++++++++++++++++++++++-
- 3 files changed, 64 insertions(+), 3 deletions(-)
+ drivers/pci/pcie/aer.c | 97 +++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 86 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index ab4d40500bf9..bb5b10d30dc8 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -2086,7 +2086,12 @@ struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev)
- 	cap = state->cap;
- 	hlist_for_each_entry(tmp, &dev->saved_cap_space, next) {
- 		size_t len = sizeof(struct pci_cap_saved_data) + tmp->cap.size;
--		memcpy(cap, &tmp->cap, len);
-+
-+		if (IS_ENABLED(CONFIG_PCIEAER) && tmp->cap.cap_extended &&
-+		    tmp->cap.cap_nr == PCI_EXT_CAP_ID_ERR)
-+			pci_aer_store_saved_state(dev, cap, &tmp->cap);
-+		else
-+			memcpy(cap, &tmp->cap, len);
- 		cap = (struct pci_cap_saved_data *)((u8 *)cap + len);
- 	}
- 	/* Empty cap_save terminates list */
-@@ -2121,7 +2126,11 @@ int pci_load_saved_state(struct pci_dev *dev,
- 		if (!tmp || tmp->cap.size != cap->size)
- 			return -EINVAL;
- 
--		memcpy(tmp->cap.data, cap->data, tmp->cap.size);
-+		if (IS_ENABLED(CONFIG_PCIEAER) && cap->cap_extended &&
-+		    cap->cap_nr == PCI_EXT_CAP_ID_ERR)
-+			pci_aer_load_saved_state(dev, &tmp->cap, cap);
-+		else
-+			memcpy(tmp->cap.data, cap->data, tmp->cap.size);
- 		cap = (struct pci_cap_saved_data *)((u8 *)cap +
- 		       sizeof(struct pci_cap_saved_data) + cap->size);
- 	}
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 339ecad8c191..704af574e896 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -1432,6 +1432,12 @@ static inline void of_pci_make_host_bridge_node(struct pci_host_bridge *bridge)
- static inline void of_pci_remove_host_bridge_node(struct pci_host_bridge *bridge) { }
- #endif
- 
-+void pci_aer_store_saved_state(struct pci_dev *dev,
-+			       struct pci_cap_saved_data *dst,
-+			       const struct pci_cap_saved_data *src);
-+void pci_aer_load_saved_state(struct pci_dev *dev,
-+			      struct pci_cap_saved_data *dst,
-+			      const struct pci_cap_saved_data *src);
- #ifdef CONFIG_PCIEAER
- void pci_no_aer(void);
- void pci_aer_init(struct pci_dev *dev);
 diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index b657055772f9..bf47d01307f0 100644
+index bf47d01307f0..29c980c06c4e 100644
 --- a/drivers/pci/pcie/aer.c
 +++ b/drivers/pci/pcie/aer.c
-@@ -30,6 +30,7 @@
+@@ -28,6 +28,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/delay.h>
  #include <linux/kfifo.h>
++#include <linux/lockdep.h>
  #include <linux/ratelimit.h>
  #include <linux/slab.h>
-+#include <linux/spinlock.h>
- #include <linux/vmcore_info.h>
- #include <acpi/apei.h>
- #include <acpi/ghes.h>
-@@ -56,7 +57,11 @@ struct aer_rpc {
+ #include <linux/spinlock.h>
+@@ -57,6 +58,15 @@ struct aer_rpc {
  	DECLARE_KFIFO(aer_fifo, struct aer_err_source, AER_ERROR_SOURCES_MAX);
  };
  
--/* AER info for the device */
-+/*
-+ * AER info for the device.  pci_aer_init() allocates it before setting
-+ * dev->aer_cap, and it is only freed when the pci_dev is released, so it is
-+ * always valid when dev->aer_cap is set.
-+ */
- struct aer_info {
- 
- 	/*
-@@ -94,6 +99,13 @@ struct aer_info {
- 	/* Ratelimits for errors */
++/* Indices of the AER registers in the saved capability state */
++enum pci_aer_save_idx {
++	AER_SAVE_UNCOR_MASK,
++	AER_SAVE_UNCOR_SEVER,
++	AER_SAVE_COR_MASK,
++	AER_SAVE_CAP,
++	AER_SAVE_ROOT_COMMAND,
++};
++
+ /*
+  * AER info for the device.  pci_aer_init() allocates it before setting
+  * dev->aer_cap, and it is only freed when the pci_dev is released, so it is
+@@ -100,6 +110,9 @@ struct aer_info {
  	struct ratelimit_state correctable_ratelimit;
  	struct ratelimit_state nonfatal_ratelimit;
+ 
++	/* Saved AER state buffer, allocated before the device is added */
++	struct pci_cap_saved_state *save_state;
 +
-+	/*
-+	 * Serializes AER register RMWs with the saved AER capability state.
-+	 * pci_restore_state() may run in softirq context, so use
-+	 * spin_lock_irqsave().  Lock order: pci_cfg_access_lock -> lock.
-+	 */
-+	spinlock_t lock;
- };
- 
- #define AER_ANFE			(PCI_ERR_UNC_UNX_COMP |		\
-@@ -359,6 +371,7 @@ void pci_save_aer_state(struct pci_dev *dev)
- {
- 	int aer = dev->aer_cap;
- 	struct pci_cap_saved_state *save_state;
-+	unsigned long flags;
- 	u32 *cap;
- 
+ 	/*
+ 	 * Serializes AER register RMWs with the saved AER capability state.
+ 	 * pci_restore_state() may run in softirq context, so use
+@@ -377,7 +390,7 @@ void pci_save_aer_state(struct pci_dev *dev)
  	if (!aer)
-@@ -369,18 +382,21 @@ void pci_save_aer_state(struct pci_dev *dev)
  		return;
  
- 	cap = &save_state->cap.data[0];
-+	spin_lock_irqsave(&dev->aer_info->lock, flags);
- 	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, cap++);
- 	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, cap++);
- 	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, cap++);
- 	pci_read_config_dword(dev, aer + PCI_ERR_CAP, cap++);
- 	if (pcie_cap_has_rtctl(dev))
- 		pci_read_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, cap++);
-+	spin_unlock_irqrestore(&dev->aer_info->lock, flags);
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
++	save_state = dev->aer_info->save_state;
+ 	if (!save_state)
+ 		return;
+ 
+@@ -402,7 +415,7 @@ void pci_restore_aer_state(struct pci_dev *dev)
+ 	if (!aer)
+ 		return;
+ 
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
++	save_state = dev->aer_info->save_state;
+ 	if (!save_state)
+ 		return;
+ 
+@@ -444,6 +457,56 @@ void pci_aer_load_saved_state(struct pci_dev *dev,
+ 	spin_unlock_irqrestore(&info->lock, flags);
  }
  
- void pci_restore_aer_state(struct pci_dev *dev)
- {
- 	int aer = dev->aer_cap;
- 	struct pci_cap_saved_state *save_state;
-+	unsigned long flags;
- 	u32 *cap;
- 
- 	if (!aer)
-@@ -391,12 +407,41 @@ void pci_restore_aer_state(struct pci_dev *dev)
- 		return;
- 
- 	cap = &save_state->cap.data[0];
-+	spin_lock_irqsave(&dev->aer_info->lock, flags);
- 	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, *cap++);
- 	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, *cap++);
- 	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, *cap++);
- 	pci_write_config_dword(dev, aer + PCI_ERR_CAP, *cap++);
- 	if (pcie_cap_has_rtctl(dev))
- 		pci_write_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, *cap++);
-+	spin_unlock_irqrestore(&dev->aer_info->lock, flags);
++static void pci_aer_update_saved_reg_locked(struct pci_dev *dev,
++					    enum pci_aer_save_idx idx,
++					    u32 mask, u32 val)
++{
++	struct aer_info *info = dev->aer_info;
++
++	lockdep_assert_held(&info->lock);
++
++	if (!info->save_state ||
++	    (idx == AER_SAVE_ROOT_COMMAND && !pcie_cap_has_rtctl(dev)))
++		return;
++
++	info->save_state->cap.data[idx] =
++		(info->save_state->cap.data[idx] & ~mask) | (val & mask);
 +}
 +
 +/*
-+ * The AER saved-state buffer is only allocated by pci_aer_init() after
-+ * dev->aer_info, so dev->aer_info is valid here.
++ * Read-modify-write an AER register and mirror the updated bits from the
++ * readback into the saved state.
 + */
-+void pci_aer_store_saved_state(struct pci_dev *dev,
-+			       struct pci_cap_saved_data *dst,
-+			       const struct pci_cap_saved_data *src)
++static int aer_rmw_locked(struct pci_dev *dev, int reg,
++			  enum pci_aer_save_idx idx, u32 clear, u32 set)
 +{
-+	unsigned long flags;
++	u32 val;
++	int ret;
 +
-+	spin_lock_irqsave(&dev->aer_info->lock, flags);
-+	memcpy(dst, src, sizeof(*src) + src->size);
-+	spin_unlock_irqrestore(&dev->aer_info->lock, flags);
++	lockdep_assert_held(&dev->aer_info->lock);
++
++	ret = pci_read_config_dword(dev, dev->aer_cap + reg, &val);
++	if (ret)
++		return pcibios_err_to_errno(ret);
++	if (PCI_POSSIBLE_ERROR(val))
++		return -ENODEV;
++
++	ret = pci_write_config_dword(dev, dev->aer_cap + reg,
++				     (val & ~clear) | set);
++	if (ret)
++		return pcibios_err_to_errno(ret);
++
++	/* Flush the posted write and catch a surprise removal mid-update */
++	ret = pci_read_config_dword(dev, dev->aer_cap + reg, &val);
++	if (ret)
++		return pcibios_err_to_errno(ret);
++	if (PCI_POSSIBLE_ERROR(val))
++		return -ENODEV;
++
++	pci_aer_update_saved_reg_locked(dev, idx, clear | set, val);
++	return 0;
 +}
 +
-+void pci_aer_load_saved_state(struct pci_dev *dev,
-+			      struct pci_cap_saved_data *dst,
-+			      const struct pci_cap_saved_data *src)
-+{
-+	struct aer_info *info = dev->aer_info;
+ void pci_aer_init(struct pci_dev *dev)
+ {
+ 	int n;
+@@ -473,6 +536,8 @@ void pci_aer_init(struct pci_dev *dev)
+ 	 */
+ 	n = pcie_cap_has_rtctl(dev) ? 5 : 4;
+ 	pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_ERR, sizeof(u32) * n);
++	dev->aer_info->save_state =
++		pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
+ 
+ 	/*
+ 	 * Advisory Non-Fatal Errors are masked by default (PCIe r7.0, sec
+@@ -1337,23 +1402,33 @@ static bool find_source_device(struct pci_dev *parent,
+  * @dev: pointer to the pci_dev data structure
+  *
+  * Unmask internal errors in the Uncorrectable and Correctable Error
+- * Mask registers.
++ * Mask registers and update the saved AER state.
++ *
++ * Context: Process context. May sleep. Takes pci_cfg_access_lock(@dev);
++ * callers must ensure @dev is accessible (not in D3cold) and must not hold
++ * pci_cfg_access_lock(@dev), a child device_lock(), or
++ * pci_rescan_remove_lock when @dev is a bridge with subordinate devices.
+  *
+  * Note: AER must be enabled and supported by the device which must be
+  * checked in advance, e.g. with dev->aer_cap && pcie_aer_is_native(dev).
+  */
+ void pci_aer_unmask_internal_errors(struct pci_dev *dev)
+ {
+-	int aer = dev->aer_cap;
+-	u32 mask;
 +	unsigned long flags;
-+
-+	spin_lock_irqsave(&info->lock, flags);
-+	memcpy(dst->data, src->data, dst->size);
-+	spin_unlock_irqrestore(&info->lock, flags);
+ 
+-	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, &mask);
+-	mask &= ~PCI_ERR_UNC_INTN;
+-	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, mask);
++	if (!dev->aer_cap || pci_dev_is_disconnected(dev))
++		return;
+ 
+-	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, &mask);
+-	mask &= ~PCI_ERR_COR_INTERNAL;
+-	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, mask);
++	pci_cfg_access_lock(dev);
++	if (!pci_dev_is_disconnected(dev) && dev->current_state != PCI_D3cold) {
++		spin_lock_irqsave(&dev->aer_info->lock, flags);
++		aer_rmw_locked(dev, PCI_ERR_UNCOR_MASK, AER_SAVE_UNCOR_MASK,
++			       PCI_ERR_UNC_INTN, 0);
++		aer_rmw_locked(dev, PCI_ERR_COR_MASK, AER_SAVE_COR_MASK,
++			       PCI_ERR_COR_INTERNAL, 0);
++		spin_unlock_irqrestore(&dev->aer_info->lock, flags);
++	}
++	pci_cfg_access_unlock(dev);
  }
  
- void pci_aer_init(struct pci_dev *dev)
-@@ -410,6 +455,7 @@ void pci_aer_init(struct pci_dev *dev)
- 	if (!dev->aer_info)
- 		return;
- 
-+	spin_lock_init(&dev->aer_info->lock);
- 	ratelimit_state_init(&dev->aer_info->correctable_ratelimit,
- 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
- 	ratelimit_state_init(&dev->aer_info->nonfatal_ratelimit,
+ /*
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
