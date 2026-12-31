@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742546;
-	b=iOSitSGdsTtdorjxEmhzgmuP6/lCaqs8cF77F2XGZbiMTTx+FzNFyrRPYbGBDYGz98VS
-	 I4tDLZ4g7f5UU+wPPSJp0XVhcDyKryOZRJsuknQWALgWs6fk6dXJLihl+k6g7lSRnmgdo
-	 8yu4kiBlC8A6Q3Bu1XtHUJxUwBdO5lXgBAthPJPk00TaP4fX/fOM+/jDWhJXA6WvGbAvh
-	 +yhM6mbIrNZSS4nio2Lxoe09F0BVrgfkS800Sj0jgCc1Dbc+CuBZohKoPs/MiBGHPoNvO
-	 Z2kYQC+EtfInQ5IC6g+l0jkjH7B2ZQLkbAWDKY8uq10YtX4aLVi5UReo1utloVInB3Q==
+	t=1798744106;
+	b=cqrT6JtBrpz+7B4LzvvldfGR6OzhUKvecuDnu+SkCY/d5gmaRQXzEeh7WGJvm+TPrH4V
+	 cPzTrdi7cVoi6kwAhwHPXk6Do8PmGzT1/jjT+2m2k7mp0AfHhGRGt6ZzuXY7Gb8mWPLDs
+	 oXsVJCW59PVBl0K4+hk2etJSWNPlYq+NhRM1CAVGnIC5ka9U9OivdiJkuVM9dlcZTGBaR
+	 7+qLb5pG264Mk57lnPGbgRBoDl9TIbRErKneCiauJdQtTBNc4CAFSyJW52nQxpcnblFlA
+	 0za8hBfuR9KYDMlN1GhJaM2zqu+n9S4dCorX7zgXkVx5m1L/tkRQ8dlV7zEJbxD9rDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742546;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IbA+dXgfoUdBpmGs+yraMrVesMrX8owx69kuKbZmU7Q=;
-	b=LKVHseF4IC7uTirNt+Arbl4cK/LYC6h9uwCkXHCgCP5i0LDikb97HZYlubA9uATT3q9p
-	 VyrDQvpdr5a099dk6AcL/kH07ZQBysJ1AAA0zGL1oPHx2iTjrBta0u24Ytw7bUTiNfRO2
-	 nVai3tU6yEGAe3+TickUG5MH7WI+uThWOVnpzyUO1diKaXS2ZaSKzYPpodd7qSEKiKKIQ
-	 iuPBwmbdo6OATkgoJzfQsOTqNozh79l/OC9MTKyYD0byeVzxleqlIjiIKjY6HLo3yJCkj
-	 esvck8aa4kvgsKoEWlkZjnEU2SwQoCokmmGc5o7+YofA+roLeR73VGAXE8ofsBa6iBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744106;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=k+USJlmLKjEdf40t2s4CibF8UUDIM6Gttd5hT5vtinM=;
+	b=rzwfxzcJEddvEmx/qVNFu4jI3W59lcuGl1agkmXB6P9dq3MNetpbAPmF4jyp0/TorP+K
+	 d2joNmLfA+bfRhukLyAjaH3KjI80BDjnZ+8yO34Tw2MbVC1TEQ5kODf25MIghFI66FPWZ
+	 iFej8Orj6KYbeZmO4aUpz2d/XbU3h+9B3GWaTbmdXar+vft2PJQKoyIe1NvvwwaR5wbrH
+	 I/P9GSJsUFVFe3N/YM7j63n3lcE9cgBZvF/1byqGmtODeLEoSDEUd+s40kU3vOutPdrG/
+	 hCqAosYvQreFwV0DbV6ZuZ+DDJmAYYRftQfGzs8/VnJn6CdtGtiNmYcsu92NLkJRgMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgrUim6v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L44h8Wg+;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50E0606A686
-	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 18:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B135606A31F
+	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 19:08:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B135606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgrUim6v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 681081F000D1
-	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 18:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798742546;
-	bh=IbA+dXgfoUdBpmGs+yraMrVesMrX8owx69kuKbZmU7Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FgrUim6vkhZyBJJIokaCPqemFE1zYwLaR6neJHNtyVDhP5rtu+YxDZEKtphlPy2U2
-	 P5+rn35YNb/an2NeVw5FD7Va06JwwGOTno6S2a5fZ9JwM7rt3PQnuaKT0YnA6W4KcQ
-	 m0G6zoRSQ4w8mHH3waoHnA9ZIZwt4JZEHe3lYevZ2LMK066kHuw2nEdeygOGiKaI4e
-	 dNSDmog80g29Hd6ceRggU6JHuZSsSWHOF1L1qdd6lH8yZHL6ge23lRlRad/Hg2iwVG
-	 54/Nv4CC5TFD49oZGj9915WiGUtBP4yjjC9yJNjH8HB7SobSUTndbRWTqRfSJF9fAE
-	 2MKOYbyR7wbhA==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3c33b8374ceso55769511fa.3
-        for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 10:42:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHFJbrToayCYVgaW/tgmTe+H5mjjYVJMmY1iTt2IuV3wbLy9vY2K/w+P2MmS6/XWaN+WdJYXkYsKfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjuPK2IWR59vwmY8Z+MVQ8Y8V+dM5uAnfEQQ59UNclhBN0b25w
-	tF0XaBt+HVK1+oSVgCZuoiXeWex1NTvKa5R9Oj80CEjp417axZxniLxYqE6ci8Uv6dXDnDSybSi
-	lKOlHdtuKTkXRsulslgSLAdcf0koWLhY=
-X-Received: by 2002:a05:6512:b11:b0:5c7:7a12:88d3 with SMTP id
- 2adb3069b0e04-5c77a1289e3mr315256e87.4.1798742544751; Thu, 31 Dec 2026
- 10:42:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L44h8Wg+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798744105; x=1830280105;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=k+USJlmLKjEdf40t2s4CibF8UUDIM6Gttd5hT5vtinM=;
+  b=L44h8Wg+kOA2WxWXH3Z2ogQF8mmbElvwIzdbhlJsARHyYuiCWa+rGn1y
+   AKv6Ti8fwqiiQ+uPWcdcgnao9EWRDnI/hx2dCuj35PeoPR1ya+2hjTa2c
+   pXQ8oRb9Ndn9WvVGJbKdAV93SrLF/TjiE4wMnBRUNVvWrvXZ5BL2aBMYS
+   ODHaO8JqCFWXzhhi2tfGroQzvgPzSVd4+Np1Io6EfcWjtMGBDolJCwkth
+   TXwGYWcix1rne7+e0BKN5c2tucKseAW+igTFzI6heQgYLNGmMKlndJ9pn
+   mj7XmM4zWKxWVxxI5QYzYHygjj+2qr+1piQgJAX9ydKjCj1LDDbAv2RLX
+   A==;
+X-CSE-ConnectionGUID: FNODu0lzQdC+pzmhMiZpuQ==
+X-CSE-MsgGUID: MmmuXpCTSFuTIz34Py8xkw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7580715"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="7580715"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 11:08:24 -0800
+X-CSE-ConnectionGUID: hRgDJsTkQKeTrMhzldHyXA==
+X-CSE-MsgGUID: EcCQXiPuRSWxgxFAMCEGBA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="12506370"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa010.jf.intel.com with ESMTP; 31 Dec 2026 11:08:18 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjLVY-000000000Z1-09QH;
+	Thu, 31 Dec 2026 19:08:16 +0000
+Date: Thu, 31 Dec 2026 20:08:05 +0100
+From: kernel test robot <lkp@intel.com>
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+	linux-pci@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Bjorn Helgaas <helgaas@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Niklas Schnelle <schnelle@linux.ibm.com>,
+	Gerd Bayer <gbayer@linux.ibm.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Suraj Kandpal <suraj.kandpal@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Kevin Tian <kevin.tian@intel.com>, Simon Song <xinmengs@nvidia.com>,
+	Manish Honap <mhonap@nvidia.com>
+Subject: Re: [PATCH v4 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
+Message-ID: <20261231195745.GxVF4g5W-lkp@intel.com>
+References: <06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,179 +108,81 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <2437768.ElGaqSPkdT@rafael.j.wysocki> <1978286.tdWV9SEqCh@rafael.j.wysocki>
- <bd737336-a27f-dc47-46f7-c21e8946b04a@linux.intel.com>
-In-Reply-To: <bd737336-a27f-dc47-46f7-c21e8946b04a@linux.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 31 Dec 2026 19:42:12 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0ijqio+SSZmx4xCNnqOkqZ_QEJf0RoNwh8=uEsaKGAT1g@mail.gmail.com>
-X-Gm-Features: Aa3M54rVXhck93CiyvBK0SHKV-UWtkcSKvNX5iS_mJD4DEGE3bWD9Pmn_T6ve6k
-Message-ID: <CAJZ5v0ijqio+SSZmx4xCNnqOkqZ_QEJf0RoNwh8=uEsaKGAT1g@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PCI <linux-pci@vger.kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Linux ACPI <linux-acpi@vger.kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Mika Westerberg <westeri@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng@linux.alibaba.com>
 
-Hi Ilpo,
+Hi Jiangtian,
 
-On Wed, Dec 30, 2026 at 1:12=E2=80=AFPM Ilpo J=C3=A4rvinen
-<ilpo.jarvinen@linux.intel.com> wrote:
->
-> On Mon, 28 Dec 2026, Rafael J. Wysocki wrote:
->
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> >
-> > Even though acpi_bus_scan() is required to be called under
-> > acpi_scan_lock, acpiphp_enable_slot() calls it without that
-> > lock by mistake.
-> >
-> > Address that by making acpiphp_enable_slot() use a new function
-> > called acpi_scan_lock_acquire_sysfs(), defined by analogy with
-> > lock_device_hotplug_sysfs(), for acquiring acpi_scan_lock.
-> >
-> > Using plain acpi_scan_lock_acquire() in acpiphp_enable_slot() might
-> > cause it to deadlock with acpiphp_unregister_hotplug_slot() that runs
-> > under acpi_scan_lock and acquires the kernfs lock of the "power" slot
-> > attribute in sysfs that is held when acpiphp_enable_slot() runs.
-> >
-> > Fixes: 3757b94802fb ("ACPI / hotplug: Fix concurrency issues and memory=
- leaks")
-> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> > ---
-> >  drivers/acpi/scan.c                |   11 +++++++++++
-> >  drivers/pci/hotplug/acpiphp_glue.c |   19 ++++++++++++++++---
-> >  include/acpi/acpi_bus.h            |    1 +
-> >  3 files changed, 28 insertions(+), 3 deletions(-)
-> >
-> > --- a/drivers/acpi/scan.c
-> > +++ b/drivers/acpi/scan.c
-> > @@ -7,6 +7,7 @@
-> >
-> >  #include <linux/async.h>
-> >  #include <linux/auxiliary_bus.h>
-> > +#include <linux/delay.h>
-> >  #include <linux/module.h>
-> >  #include <linux/init.h>
-> >  #include <linux/slab.h>
-> > @@ -59,6 +60,16 @@ void acpi_scan_lock_acquire(void)
-> >  }
-> >  EXPORT_SYMBOL_GPL(acpi_scan_lock_acquire);
-> >
-> > +int acpi_scan_lock_acquire_sysfs(void)
-> > +{
-> > +     if (mutex_trylock(&acpi_scan_lock))
-> > +             return 0;
-> > +
-> > +     /* Avoid busy looping (5 ms of sleep should do). */
-> > +     msleep(5);
-> > +     return restart_syscall();
-> > +}
-> > +
-> >  void acpi_scan_lock_release(void)
-> >  {
-> >       mutex_unlock(&acpi_scan_lock);
-> > --- a/drivers/pci/hotplug/acpiphp_glue.c
-> > +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> > @@ -982,19 +982,32 @@ void acpiphp_remove_slots(struct pci_bus
-> >   */
-> >  int acpiphp_enable_slot(struct acpiphp_slot *slot)
-> >  {
-> > +     int ret;
-> > +
-> > +     /*
-> > +      * Ensure proper synchronization with ACPI device enumeration and
-> > +      * hotplug, but avoid deadlocking with acpiphp_unregister_hotplug=
-_slot()
-> > +      * invoked via acpi_device_hotplug() and acpi_pci_root_remove().
-> > +      */
-> > +     ret =3D acpi_scan_lock_acquire_sysfs();
-> > +     if (ret)
-> > +             return ret;
-> > +
-> >       pci_lock_rescan_remove();
-> >
-> >       if (slot->flags & SLOT_IS_GOING_AWAY) {
-> > -             pci_unlock_rescan_remove();
-> > -             return -ENODEV;
-> > +             ret =3D -ENODEV;
-> > +             goto unlock;
-> >       }
-> >
-> >       /* configure all functions */
-> >       if (!(slot->flags & SLOT_ENABLED))
-> >               enable_slot(slot, false);
-> >
-> > +unlock:
-> >       pci_unlock_rescan_remove();
-> > -     return 0;
-> > +     acpi_scan_lock_release();
-> > +     return ret;
->
-> Hi Rafael,
->
-> Is this enough or is there similar problem with pci_rescan_remove_lock
-> wrt. remove so should both locks do the trylock-delay dance?
->
-> Quoting LLM analysis:
->
-> "v3 fixes only the wait for acpi_scan_lock. After getting it, both
-> function still block in pci_lock_rescan_remove() with the kernfs active
-> reference of "power" held:
+kernel test robot noticed the following build errors:
 
-Even so, I'd rather limit this particular series to acpi_scan_lock,
-since the underlying issue is the missing acpi_scan_lock locking in
-acpiphp_enable_slot().
+[auto build test ERROR on c912c0c963de8cfd561de2f7711a06eb3a623f6c]
 
->     CPU0: power_write_file() [active ref]
->             acpiphp_enable_slot(): acpi_scan_lock taken
->               pci_lock_rescan_remove()                      waits for CPU=
-1
->     CPU1: remove_store() of a bridge above the slot
->             pci_stop_and_remove_bus_device_locked()         rescan lock h=
-eld
->               pci_remove_bus() -> pcibios_remove_bus() -> acpi_pci_remove=
-_bus()
->                 acpiphp_remove_slots() -> acpiphp_drop_bridge()
->                   cleanup_bridge() -> acpiphp_unregister_hotplug_slot()
->                     pci_hp_deregister() -> pci_hp_del() -> fs_remove_slot=
-()
->                       sysfs_remove_file("power")            waits for CPU=
-0"
->
->
-> I'm preparing similar series to fix sysfs writes vs remove deadlocks usin=
-g
-> trylock + small delay similar to your approach so alternatively I could
-> base my series on top of yours and add acpiphp rescan trylock fix into my
-> series so we don't need to agree on how to trylock pci_rescan_remove_lock=
-:
+url:    https://github.com/intel-lab-lkp/linux/commits/Jiangtian-Feng/IOMMU-Add-safe-group-handling-for-PCI-resets/20261230-170226
+base:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
+patch link:    https://lore.kernel.org/r/06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng%40linux.alibaba.com
+patch subject: [PATCH v4 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
+config: arc-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231195745.GxVF4g5W-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 10.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231195745.GxVF4g5W-lkp@intel.com/reproduce)
 
-Sounds good to me.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231195745.GxVF4g5W-lkp@intel.com/
 
-> 554dd9241d03 (pci-sysfs-rescan-deadlock) PCI/IOV: Avoid deadlock between =
-sriov_vf_msix_c$
-> 083e3a65bb4e PCI/IOV: Avoid deadlock between sriov_numvfs write and devic=
-e removal
-> 91b907013030 PCI/sysfs: Avoid deadlock between rescan and device removal
->
->
-> >  }
-> >
-> >  /**
-> > --- a/include/acpi/acpi_bus.h
-> > +++ b/include/acpi/acpi_bus.h
-> > @@ -639,6 +639,7 @@ static inline bool acpi_bus_can_wakeup(a
-> >  #endif
-> >
-> >  void acpi_scan_lock_acquire(void);
-> > +int acpi_scan_lock_acquire_sysfs(void);
-> >  void acpi_scan_lock_release(void);
-> >  void acpi_lock_hp_context(void);
-> >  void acpi_unlock_hp_context(void);
-> >
-> >
-> >
-> >
+All errors (new ones prefixed by >>):
+
+   In file included from drivers/pci/pci.c:7707:
+   drivers/pci/pci_kunit_test.c: In function 'reset_test_restore_pasid_stage':
+>> drivers/pci/pci_kunit_test.c:931:8: error: 'struct pci_dev' has no member named 'pasid_cap'; did you mean 'pcie_cap'?
+     931 |  pdev->pasid_cap = 0x100;
+         |        ^~~~~~~~~
+         |        pcie_cap
+>> drivers/pci/pci_kunit_test.c:950:8: error: 'struct pci_dev' has no member named 'pasid_cap'; did you mean 'pcie_cap'?
+     950 |  pdev->pasid_cap = 0;
+         |        ^~~~~~~~~
+         |        pcie_cap
+
+
+vim +931 drivers/pci/pci_kunit_test.c
+
+   919	
+   920	static void reset_test_restore_pasid_stage(struct kunit *test)
+   921	{
+   922		struct reset_test_fixture *fx = test->priv;
+   923		struct pci_dev *pdev = &fx->dev[0];
+   924		struct pci_ops ops = {
+   925			.read = reset_test_config_read,
+   926			.write = reset_test_config_write,
+   927		};
+   928		struct pci_ops *saved_ops = fx->bus[0].ops;
+   929	
+   930		pdev->pasid_enabled = 1;
+ > 931		pdev->pasid_cap = 0x100;
+   932		fx->bus[0].ops = &ops;
+   933		pci_restore_state_early(pdev, true);
+   934		KUNIT_EXPECT_EQ(test, fx->config_writes, 1);
+   935		KUNIT_EXPECT_EQ(test, fx->last_config_where,
+   936				0x100 + PCI_PASID_CTRL);
+   937		KUNIT_EXPECT_EQ(test, fx->last_config_value, PCI_PASID_CTRL_ENABLE);
+   938	
+   939		fx->config_writes = 0;
+   940		pci_restore_state_late(pdev, true);
+   941		KUNIT_EXPECT_EQ(test, fx->config_writes, 0);
+   942		pci_restore_state_early(pdev, false);
+   943		KUNIT_EXPECT_EQ(test, fx->config_writes, 0);
+   944		pci_restore_state_late(pdev, false);
+   945		KUNIT_EXPECT_EQ(test, fx->config_writes, 1);
+   946		KUNIT_EXPECT_EQ(test, fx->last_config_where,
+   947				0x100 + PCI_PASID_CTRL);
+   948		fx->bus[0].ops = saved_ops;
+   949		pdev->pasid_enabled = 0;
+   950		pdev->pasid_cap = 0;
+   951	}
+   952	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
