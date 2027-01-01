@@ -1,104 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798759715;
-	b=zuoYB1ZxDljBZhNRmd2wRqY+rHZXBXFD83KllIp+/Xh/BZp5/GypJy5hu9NL7RalZNq9
-	 ksYqkWz2Y5xj63g07g4XGEZMkWur40vrmMssZZ9Qs/AMP8LazpsBmQGBRJeAJ4RKU7sR8
-	 zrraqRpqGOW3sAo7QPCRcenTmVya2dLXHBJsk32HxsbBTcIp3bIfZxV7fvaas1QI9Irlg
-	 14rRJ9DidZsnmgQZ6A9pi1edcOjYCcYR78W9/x6SPdz8m0gxvEdUZR7BQPSMhGxk0XXa5
-	 PP+Em+xUwOXJiXZqSGqZNgZgdOmFxP5i7HBOM0fgahG8Gg7WBZFSCmO8IbZm92RTBkQ==
+	t=1798762217;
+	b=fQ3SA7Cu/HUQ3p77MNaJGiEPdPnhzbIaR1kqYZEQ2nVZLpvGzPP9qYpCK4eojaXVLdBq
+	 aFI7ZQhGGNp8bWwAZC/4SQxgSyWsvgM1UMPfwzA+NWJq1KFHSQ8lQImkCuU5apcSzfgDO
+	 VBo822A95dBGw17NaoNEdqduOyErpNA3eR4xIDD8/OXhlLdHJlX9h2t+zq6aKrUlx7Vvq
+	 3RJAE4n9wyPfRPIPrCR/9uXwUB//yrtSXGvHYxCp2PyFwN9C/rz4URvZnqpu7o1jg1dWX
+	 aUuWrAXUwz78lgDGoHa2kSedhBlkfbHM06LdjK75nC6WDHhP3ECinNNnTyXzmDDjkag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798759715;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7hErfPWlvVI9Aot0Cg/MgTzdqr0Un4K4qAYeVBpxUPw=;
-	b=m9molnleXJx/h+CEKWM00qzzpJht8bUwWDuQLb2NTrrfv7AIi6lgLzumsbVLc3DuFU3C
-	 VXvOxX+mTj31KPn9fnMyS1V4fs6CUVFXpTozCCPde0PrpkxBAl1ug58ApB7yEQIrw141Q
-	 /YT2BJSsCnjgMBNQzU2ypDuMJL3uVTkGeO0gO9fDUekc7YfTv1Updi8s9pahJL4MDE65r
-	 dJRWDYhbe4Z/UKP/YCOzBDxz0mGJCTQQaBnCJ0qeerrxmrvYVI8ljh93XRshEtRaCNWWZ
-	 SdBOMy7KHpe6IUFSH0LcDGG1nPu4lUeI8HeYUbwmtIBNOhr8zsj17jseCs/qjuiCdGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762217;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=M7h17c+wcPW2uOOpIV3BEeNFtn2PdlelDpXQY2ZKXOs=;
+	b=PU1zZBnjpDVNccHavo1CFBBunfM5T9YqnENfGJIvsFFFv02Elziu159tRTSepd7I7XXk
+	 IEuVkLrXOODPiZU6SBWylhTWlP3nUWEwZ6gp0AZ1FuWIGwEWFyCSicsYPXSfjQhMFgaMl
+	 msqPRIyNZQlqxSU1Wldvw0WFNIfslj+dalid6ZT2TVYf0yQUpeYqFmDu1i43y4QjO0nza
+	 nltqt8WMJfESfAjJhYW/ahujoUfILjzo0T1oiWvTXi6S1AsXDhTZ2ghVmmrpmqs0aRhwn
+	 GfjCj1TilB1jaRX51QZnj+zJKhxJKCP6Vu1hSF2HYZ0dtXRFC9hetgapvUmMy67uaqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a5PmAQNx;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qNksIosR;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB2B606A683
-	for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 23:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB2B606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08F8606A31F
+	for <linux-pci@vger.kernel.org>; Fri,  1 Jan 2027 00:10:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08F8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a5PmAQNx
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qNksIosR
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso13451507c88.0
+        for <linux-pci@vger.kernel.org>; Thu, 31 Dec 2026 16:10:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798759716; x=1830295716;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7hErfPWlvVI9Aot0Cg/MgTzdqr0Un4K4qAYeVBpxUPw=;
-  b=a5PmAQNxOHQCKvzfepQ1i7/7ispu937cxaa1rIST2NUWlpN8YS/Wq7x8
-   CSzFPjfAD/sLryFBr0DUczffpzwRAj/yH0bsMfpnEFlRZLjwNjw9ipxSB
-   cC2A0X7WB48sKbNQxBMcANCigc/pxxaKyIxmDaefItg4pmXnuLPOpwdQl
-   EVdAq5UhojVJ9yrMRattG2pVeonjEdrAgP/J0nXr7wqAGVOzv1SHuTfO+
-   FN1I5LcUke8JipzwoK5xNKF/SUntPj2+8z2j1b7zkAaeegP7VL/VtJnzI
-   JCYuEJx1rCmeP467PJtOcz0wNyK+3TzfDaZBLlCBXIdkarEm4KeFqsocV
-   g==;
-X-CSE-ConnectionGUID: kR5wkaVcQsGd3A/lAjm8qQ==
-X-CSE-MsgGUID: P3vO2DrOQfWDOccxx0lzcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7592633"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7592633"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 15:28:34 -0800
-X-CSE-ConnectionGUID: hAiVCV1CTQ6S01g23OzaFA==
-X-CSE-MsgGUID: jYWPO7QCS7Gk2AjogvHlGw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="21304922"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 31 Dec 2026 15:28:27 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjPZJ-000000000hD-2TVE;
-	Thu, 31 Dec 2026 23:28:25 +0000
-Date: Fri, 1 Jan 2027 00:27:47 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
-	linux-pci@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Gerd Bayer <gbayer@linux.ibm.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Kevin Tian <kevin.tian@intel.com>, Simon Song <xinmengs@nvidia.com>,
-	Manish Honap <mhonap@nvidia.com>
-Subject: Re: [PATCH v4 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
-Message-ID: <20270101001808.1zQZ5knV-lkp@intel.com>
-References: <06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng@linux.alibaba.com>
+        d=gmail.com; s=20260707; t=1798762216; x=1799367016; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M7h17c+wcPW2uOOpIV3BEeNFtn2PdlelDpXQY2ZKXOs=;
+        b=qNksIosRi0Y781HYb9LJ6MOcBBD1PNKTTc6cB6mKCGtrraY8AouvvEz+Xc7J+PLqtw
+         NPxbbdUzyKUZSRzmLBCTfT7ygLeogcIieW+raAPaMTIBhFpUfhkyYPSQVEMyndZCmUxF
+         bXT/XmCyOyfSevBJ2Ve/4SZnCbQU1Zsq52A1E7/qjarKxte8sIY/fYSjFPEhGyIm/oCg
+         fpdDQ4PZMyp8l/VxVVKcYLhsnfYPvWDrTGUAVcUAqp44JwIzE8Acvic8ZyVeWm9S9eVn
+         XcvoC1BIqXvVEX6CY18vphI2EUxSd1fex8HTZwpzQG/UU8Q/yRWZd4vadtSJ1Zk1g6kQ
+         pqBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798762216; x=1799367016;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M7h17c+wcPW2uOOpIV3BEeNFtn2PdlelDpXQY2ZKXOs=;
+        b=CMB1oFyJAMPHLJbEO9vdHjeoDhpTIRnPlzaFGM0T5iGax8MCFyKuJkuoODR9Bq24VY
+         5D8y5hnuiYiVW6noK+YAwhNy7rdXFOGqccKKEuMX79nZ/VexmIkkhgCnpB060yXGKf8K
+         s18M1+ZoIvCx9XCxA66iQMrj9s0QEx185ePIz6tNfRxGGybyw93D5YbSk66WHBXT24Ap
+         c3rljam5Xa3awkpIjvcFBzW7ekJmIH8zawBlgmepchIzUMgUZ+tlQdrlBJlpSkXfHSmt
+         mVLxxhur+WEk58bDcj7QeLTsdELFgSYk/fQ6PwbnYQfYyGCEfc9XHO3kmyG7aFeFhFlI
+         F6uA==
+X-Gm-Message-State: AB4q+uEsbo55ApIJsko7FjPkxAu3jSW96Euqo7LYDBBtpsZ2Hgyjw9z1
+	eWlTyzwRJfD1mK68ktML3Omf+128u0SHhQVctwQUUFyMcUX9yHYZ4CHCgjvYOw==
+X-Gm-Gg: AZFdTZccodTO9/l3XmUW2Z6Esjky5u25SqNexYZOlNj2yujgN07KhBAjIjuRZI6yp4e
+	rMOEPiA9ytVAbixo+bcl76GJzEZYg+ncb0mByU59JwFYK1GvOwLgH3tat7LzbMAUIOQOB5WE4ye
+	wRdXXCIVUtz0/Bku/NZc1crhLBAmFySsaw0fsicbFcByh5NCQpsnIbo6+3c1zRdTk01dxy6cSrx
+	H4cVPiNnZGA9yGbAH6ZCWUdN6/gg0kBoA+NnsoTtl8YvgNiG4zHI4BwHx/XzTFog3til6wHqJi/
+	vC0dbzn416l4U/4L9smq9Zt62cxV3Rgnl4YlZbsg6WyEyKPJYwzWaTA5xWoL3B9RgF6iY0DBWAX
+	4pBhgiDDx0iaLkF5CNu7TcPgOTCovWiWdBvaciDDPglSd6SMsN7Y9lXK+YryNxUvneceVsCyn0N
+	uRYu4zuhLF7kwaa6MdrmfGd5EY6t8C/Acq8vxbZnZCOXCqBmI+/NUNU5eAueTMlCy7ef0JqRBZf
+	nezCLHIVTA1gNc27NrJzHWzeN1chR/g2lOw/jJ7lWtjMbDnuxUcSRatq7qS3nhVajllqKasDsUL
+	N08UdvtzseISxwycNuoCGuWBeIHJFBGKwH/oIxFpJPmCtFWlrXBo/i5/Q/7OtkSDl40TUt3p+h5
+	LEp5m22Sn33jeceOnfDGHaSXa+lhNHuUEP+9jUNsWsOTXlfUKDxaaxsM2+5OnRTcmgSVLqOCZnh
+	msX1mpIcEVt6oqPgWgN9RsArbUVNvJ34dvGYz5Up1x245zM3ItBbKNQUkBZqg=
+X-Received: by 2002:a05:701a:cbdd:20b0:1c3:b66d:e161 with SMTP id a92af1059eb24-1c9b76f9b86mr29063657c88.11.1798762215720;
+        Thu, 31 Dec 2026 16:10:15 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm110306710c88.14.2026.12.31.16.10.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 16:10:15 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	"David E. Box" <david.e.box@linux.intel.com>,
+	Vidya Sagar <vidyas@nvidia.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+Cc: linux-pci@vger.kernel.org
+Subject: [PATCH v2 1/3] PCI/ASPM: Don't save Link Disable when the ASPM configuration changes
+Date: Thu, 31 Dec 2026 16:10:05 -0800
+Message-ID: <20270101001008.28142-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270101001008.28142-1-rosenp@gmail.com>
+References: <20270101001008.28142-1-rosenp@gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -108,78 +100,179 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng@linux.alibaba.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Jiangtian,
+pci_update_aspm_saved_state() is meant to update only the ASPM Control
+and Clock PM bits of the saved Link Control register, but it replaces
+the whole saved register with the current contents of the device.
 
-kernel test robot noticed the following build errors:
+That is a problem if the ASPM policy is changed while a device is in
+D3cold. On some laptops, the _OFF method of the power resource sets Link
+Disable in the Root Port before it cuts the power of the GPU, and the
+_ON method clears it again. If the policy is changed in between, Link
+Disable ends up in the saved state of the port. On resume, _ON brings
+the link up, but pci_restore_state() then disables it again:
 
-[auto build test ERROR on c912c0c963de8cfd561de2f7711a06eb3a623f6c]
+  nouveau 0000:01:00.0: not ready 1023ms after resume; waiting
+  ...
+  nouveau 0000:01:00.0: not ready 65535ms after resume; giving up
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jiangtian-Feng/IOMMU-Add-safe-group-handling-for-PCI-resets/20261230-170226
-base:   c912c0c963de8cfd561de2f7711a06eb3a623f6c
-patch link:    https://lore.kernel.org/r/06ba2e16cedab3e191b757c8e8eb5d04ce80f591.1798619407.git.jiangtianfeng%40linux.alibaba.com
-patch subject: [PATCH v4 9/9] PCI: KUnit: Test IOMMU-aware slot and bus resets
-config: x86_64-randconfig-2103-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101001808.1zQZ5knV-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101001808.1zQZ5knV-lkp@intel.com/reproduce)
+After that, nouveau crashed with a NULL pointer dereference in
+r535_core_fini(), and the GPU was unusable until a reboot.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101001808.1zQZ5knV-lkp@intel.com/
+Reading the register back is also wrong for the device in D3cold, as it
+returns all ones. This would enable L0s, L1 and Clock PM on resume, even
+if the new policy disables them.
 
-All errors (new ones prefixed by >>):
+Update only the bits that were changed in the saved state, with the
+values that were written to the device.
 
-   In file included from drivers/pci/pci.c:7707:
->> drivers/pci/pci_kunit_test.c:931:8: error: no member named 'pasid_cap' in 'struct pci_dev'
-     931 |         pdev->pasid_cap = 0x100;
-         |         ~~~~  ^
->> drivers/pci/pci_kunit_test.c:950:8: error: no member named 'pasid_cap' in 'struct pci_dev'
-     950 |         pdev->pasid_cap = 0;
-         |         ~~~~  ^
-   2 errors generated.
+The update is now a read-modify-write of the saved state, so serialize it
+with pci_save_pcie_state(), which may run at the same time for runtime PM.
+Otherwise, it could overwrite bits that were just saved with old ones.
 
+Replacing the whole register also updated Common Clock Configuration in
+the saved state of the port after a hotplug. Do that when the link is
+initialized instead, so that error recovery doesn't restore the old value.
 
-vim +931 drivers/pci/pci_kunit_test.c
+To reproduce this on a Dell Precision M4800 with coreboot and a Quadro
+T1000, wait until the GPU is in D3cold, then change the policy and wake
+the GPU:
 
-   919	
-   920	static void reset_test_restore_pasid_stage(struct kunit *test)
-   921	{
-   922		struct reset_test_fixture *fx = test->priv;
-   923		struct pci_dev *pdev = &fx->dev[0];
-   924		struct pci_ops ops = {
-   925			.read = reset_test_config_read,
-   926			.write = reset_test_config_write,
-   927		};
-   928		struct pci_ops *saved_ops = fx->bus[0].ops;
-   929	
-   930		pdev->pasid_enabled = 1;
- > 931		pdev->pasid_cap = 0x100;
-   932		fx->bus[0].ops = &ops;
-   933		pci_restore_state_early(pdev, true);
-   934		KUNIT_EXPECT_EQ(test, fx->config_writes, 1);
-   935		KUNIT_EXPECT_EQ(test, fx->last_config_where,
-   936				0x100 + PCI_PASID_CTRL);
-   937		KUNIT_EXPECT_EQ(test, fx->last_config_value, PCI_PASID_CTRL_ENABLE);
-   938	
-   939		fx->config_writes = 0;
-   940		pci_restore_state_late(pdev, true);
-   941		KUNIT_EXPECT_EQ(test, fx->config_writes, 0);
-   942		pci_restore_state_early(pdev, false);
-   943		KUNIT_EXPECT_EQ(test, fx->config_writes, 0);
-   944		pci_restore_state_late(pdev, false);
-   945		KUNIT_EXPECT_EQ(test, fx->config_writes, 1);
-   946		KUNIT_EXPECT_EQ(test, fx->last_config_where,
-   947				0x100 + PCI_PASID_CTRL);
-   948		fx->bus[0].ops = saved_ops;
-   949		pdev->pasid_enabled = 0;
-   950		pdev->pasid_cap = 0;
-   951	}
-   952	
+  # echo performance > /sys/module/pcie_aspm/parameters/policy
+  # echo on > /sys/bus/pci/devices/0000:01:00.0/power/control
 
+Tested on that machine by changing the policy from default to performance
+and back, each time with the GPU in D3cold. The GPU resumes in 2.3 seconds
+both times, Link Disable stays clear in the Root Port, and rendering works.
+
+Fixes: 6d4266675279 ("PCI/ASPM: Update save_state when configuration changes")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/pci/pci.c       |  4 +++-
+ drivers/pci/pcie/aspm.c | 41 ++++++++++++++++++++++++++---------------
+ include/linux/pci.h     |  2 +-
+ 3 files changed, 30 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 691dd3013c92..ddcbf89f4de4 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -1835,7 +1835,9 @@ static int pci_save_pcie_state(struct pci_dev *dev)
+ 
+ 	cap = (u16 *)&save_state->cap.data[0];
+ 	pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &cap[i++]);
+-	pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &cap[i++]);
++	/* Serialize with pci_update_aspm_saved_state() */
++	scoped_guard(spinlock_irqsave, &dev->pcie_cap_lock)
++		pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &cap[i++]);
+ 	pcie_capability_read_word(dev, PCI_EXP_SLTCTL, &cap[i++]);
+ 	pcie_capability_read_word(dev, PCI_EXP_RTCTL,  &cap[i++]);
+ 	pcie_capability_read_word(dev, PCI_EXP_DEVCTL2, &cap[i++]);
+diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+index e7988ab30932..22cc873423a4 100644
+--- a/drivers/pci/pcie/aspm.c
++++ b/drivers/pci/pcie/aspm.c
+@@ -322,28 +322,26 @@ static int policy_to_clkpm_state(struct pcie_link_state *link)
+ 	return 0;
+ }
+ 
+-static void pci_update_aspm_saved_state(struct pci_dev *dev)
++static void pci_update_aspm_saved_state(struct pci_dev *dev, u16 clear, u16 set)
+ {
+ 	struct pci_cap_saved_state *save_state;
+-	u16 *cap, lnkctl, aspm_ctl;
++	u16 *cap;
+ 
+ 	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
+ 	if (!save_state)
+ 		return;
+ 
+-	pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &lnkctl);
+-
+ 	/*
+-	 * Update ASPM and CLKREQ bits of LNKCTL in save_state. We only
+-	 * write PCI_EXP_LNKCTL_CCC during enumeration, so it shouldn't
+-	 * change after being captured in save_state.
++	 * Update only the changed bits of LNKCTL in save_state. Don't read
++	 * them back from the device: it may be in D3cold, where a read returns
++	 * all ones, and platform firmware may have set Link Disable in the
++	 * port above it, which must not be restored on resume.
++	 *
++	 * Depends on pci_save_pcie_state(): cap[1] is LNKCTL
+ 	 */
+-	aspm_ctl = lnkctl & (PCI_EXP_LNKCTL_ASPMC | PCI_EXP_LNKCTL_CLKREQ_EN);
+-	lnkctl &= ~(PCI_EXP_LNKCTL_ASPMC | PCI_EXP_LNKCTL_CLKREQ_EN);
+-
+-	/* Depends on pci_save_pcie_state(): cap[1] is LNKCTL */
++	guard(spinlock_irqsave)(&dev->pcie_cap_lock);
+ 	cap = (u16 *)&save_state->cap.data[0];
+-	cap[1] = lnkctl | aspm_ctl;
++	cap[1] = (cap[1] & ~clear) | set;
+ }
+ 
+ static void pcie_set_clkpm_nocheck(struct pcie_link_state *link, int enable)
+@@ -356,7 +354,8 @@ static void pcie_set_clkpm_nocheck(struct pcie_link_state *link, int enable)
+ 		pcie_capability_clear_and_set_word(child, PCI_EXP_LNKCTL,
+ 						   PCI_EXP_LNKCTL_CLKREQ_EN,
+ 						   val);
+-		pci_update_aspm_saved_state(child);
++		pci_update_aspm_saved_state(child, PCI_EXP_LNKCTL_CLKREQ_EN,
++					    val);
+ 	}
+ 	link->clkpm_enabled = !!enable;
+ }
+@@ -1107,9 +1106,10 @@ static void pcie_config_aspm_link(struct pcie_link_state *link, u32 state)
+ 
+ 	/* Update latest ASPM configuration in saved context */
+ 	pci_save_aspm_l1ss_state(link->downstream);
+-	pci_update_aspm_saved_state(link->downstream);
++	pci_update_aspm_saved_state(link->downstream, PCI_EXP_LNKCTL_ASPMC,
++				    dwstream);
+ 	pci_save_aspm_l1ss_state(parent);
+-	pci_update_aspm_saved_state(parent);
++	pci_update_aspm_saved_state(parent, PCI_EXP_LNKCTL_ASPMC, upstream);
+ }
+ 
+ static void pcie_config_aspm_path(struct pcie_link_state *link)
+@@ -1219,6 +1219,7 @@ void pcie_aspm_init_link_state(struct pci_dev *pdev)
+ {
+ 	struct pcie_link_state *link;
+ 	bool allow_aspm = pcie_allow_aspm(pdev);
++	u16 lnkctl;
+ 
+ 	if (!aspm_support_enabled)
+ 		return;
+@@ -1254,6 +1255,16 @@ void pcie_aspm_init_link_state(struct pci_dev *pdev)
+ 	 */
+ 	pcie_aspm_cap_init(link, allow_aspm);
+ 
++	/*
++	 * The state of the port may have been saved before a hotplug. Since
++	 * then, Common Clock Configuration may have been changed by platform
++	 * firmware or by pcie_aspm_cap_init(). The state of the devices below
++	 * the port is saved later, when they are added.
++	 */
++	pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &lnkctl);
++	pci_update_aspm_saved_state(pdev, PCI_EXP_LNKCTL_CCC,
++				    lnkctl & PCI_EXP_LNKCTL_CCC);
++
+ 	/* Setup initial Clock PM state */
+ 	pcie_clkpm_cap_init(link, allow_aspm);
+ 
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index ce86b6254691..35ab7fcf995d 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -524,7 +524,7 @@ struct pci_dev {
+ 	pci_dev_flags_t dev_flags;
+ 	atomic_t	enable_cnt;	/* pci_enable_device has been called */
+ 
+-	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors */
++	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in cap accessors, saved ASPM state */
+ 	u32		saved_config_space[16]; /* Config space saved at suspend time */
+ 	struct hlist_head saved_cap_space;
+ 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.98.0
+
