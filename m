@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820953;
-	b=g5xUJH1qJ8uDzizTT6QrUSDeSups5t7aYP62uRxZX1pUHnSSEt5+l+GPYpKpyIoYcJXJ
-	 EQfn4G8ZMwnReTTZTDnBrEGqLLaRfjH81XpAu5X/6tRBsyfZlL5C7CnRjIuqCtxhCi/ik
-	 4nVvrX1rh7HycByBWeT1+hYz2F2j8r7khFPWpAn45WCQLuiArDSdmCZKRRumiujMWSmoC
-	 oVGceEh/zPMCEkWrR6Rt2D7my8UbYEQiF3Htl+blnsHKYPUZnrOgS5cTvF7VQ/JDO6xX1
-	 t4CQcm4LcgB3MgjXxTae5a8CgqxsE5gcjfN2z/e43GUr98DIqKSLlfs26L1DessUMKg==
+	t=1798822469;
+	b=BzRQ6Yl1e1x1o0hg4S6V1aqswgwpTb8qHtVOZOa4KvFvrMJ1Sdjq8z0+xsCmhuQ2QoTV
+	 EWQkbnnqRt8fUwP7e68DVcyP2w7KsU7YAojB4oidV2YxCKLszMEX3EL7CpAaee8XSkEwV
+	 kwZGbGbbZQ6MRz1SM3UT9w8ls1+O0Z6aUlsVlRIuvAGgBzHvMrDMe6qsY2eUwQd70o9cL
+	 nn0YBz8Hnunrq06f4Z3aTDeLaCOvjLxfHB7p6NnspqALyAihvf2sc6KCYQ2D3kLneauCc
+	 g7IrGQxVzZsWNiBPc4FtSSBmOQV9K5TJwHtxC8rGEAruPv+THksiDbN6wsEkoRwzRNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820953;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-Rspamd-Queue-Id;
-	bh=ADng3Znf8CgDL14f0w9xH9fQ2QeXF8QWhVjfc1SVHFE=;
-	b=MYW2F/azpZhFqn1aYrLNkW8dR8BAEhiZt9pye10ZCUSFux+pbrbxUUXxHiOEXKOXPVvy
-	 M/A8iUmun5mK8lsPBXb+TNpzIaST5HyEvAuG2ndyKz9+Ytd/HQ61oYqjZNHNkPIf6DMgk
-	 7DzmMnWDWlALBVkICB8Ry92WnERbZpxelxvd7kTCyrzKMsEAJSIT0FI1tQCJrN2hvb3RB
-	 vldOa6SlAAspiIwD9DaWIqi9XHsoRQa4B0NwnwoZGMbd/yY7zlyLEGaBfOyi0wYVvjDjz
-	 v2uHkcL+OAm2TsOtvtmYDLay5R1A0gN6ZTYZ2OP33p9YI/qis7y1JMf1btICbX4WehQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798822469;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x1tV5d1IUg/xKprg04XuzOkPQZ4t7roqO3nEI44G5xQ=;
+	b=QpH0IuAJDZnRCd1LuM5gRthWU6AqWHa26Wz2UHxtKyi1yQcLvR9Wr0pEU/1UwDtwvHUQ
+	 AiclqEEDUyOV+ZcNTEOjyBTyW22Sbo7URx5bxJ2yP3jKigu1IoU2PvxTU2anaIVDGofoM
+	 I5LLJce/NMfyeHcVCET2HDEQ1ni3CWx01yFOY0/aH0IKcYaC6XeoTpyGiPjckHlToAbkF
+	 VhQFJk1xbsyj79zqVu6X1jvL89ctqhkswllDWgFYRcqc4GgkMoGj8GTXMHhVga3ibToVC
+	 xnXss2xOPxwJ+FG2mnrmbP6zgPKFr1vCrptuRQYQxSWbLb4CYWGAmyVkSPcZ4dv9viw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hsal.es;
-	spf=pass smtp.mailfrom=hsal.es;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7B2606A31F
-	for <linux-pci@vger.kernel.org>; Fri,  1 Jan 2027 16:29:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7B2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E32E606A31F;
+	Fri,  1 Jan 2027 16:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E32E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4k18QK5W9WzKvwD;
-	Fri, 01 Jan 2027 17:28:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
-	t=1798820937;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ADng3Znf8CgDL14f0w9xH9fQ2QeXF8QWhVjfc1SVHFE=;
-	b=sM5jSJO3d4vOgwjQPm4DQkk6rnn9g+PQGzfC2Oa6r3dzyWdFEQYXFGr4EM5n3JH54C/rRG
-	MFmoOiOxYZhb/nWiIId+WIrh+GDfV0OBVup/k+s7yQTjR/JPBQpq7qVAKAQyhylD1Q5fln
-	Z8ruFZ/wjifz3HTd7FA78M++z5o/y/0iQfRhhgGbc87s4Pwadh8V9yNXNl0hULMJZSYSsK
-	Mo+5neqC0UX99SFYy+hgOqSbpxt8zIe546//SA2KqkfCnJd6z8EhbkmrbOeSlNPQF5/+g9
-	Gc68oFOZdBgB+7VrNftU9/E0l6WZWBQMHWI18IL3JQj26qlPbbguz9qdul4b3w==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
-Date: Fri, 1 Jan 2027 16:28:57 +0000 (WET)
-From: Hugo Sales <hugo@hsal.es>
-To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org
-Cc: linux-pci@vger.kernel.org, "bhelgaas@google.com" <bhelgaas@google.com>,
-	"lukas@wunner.de" <lukas@wunner.de>
-Message-ID: <1072678948.266196.1798820937328@app.mailbox.org>
-In-Reply-To: <sashiko-outbox-294283@kernel.org>
-References: <20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es>
- <sashiko-outbox-294283@kernel.org>
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id ED480501D;
+	Fri, 01 Jan 2027 17:54:18 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id A19D8600D2C4; Fri,  1 Jan 2027 17:54:18 +0100 (CET)
+Date: Fri, 1 Jan 2027 17:54:18 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: hugo@hsal.es
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Mika Westerberg <westeri@kernel.org>,
+	Mario Limonciello <superm1@kernel.org>,
+	Marco Sousa <marcomsousa@gmail.com>, linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH] PCI: pciehp: Don't add devices while the port is being
  suspended
+Message-ID: <azfaOuiCn2VdvDaE@wunner.de>
+References: <20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -72,30 +60,38 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-Rspamd-Queue-Id: 4k18QK5W9WzKvwD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es>
 
-On 12/31/2026 9:39 PM WET, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Does this lockless READ_ONCE(ctrl->state) introduce a KCSAN data race with
-> plain writes to ctrl->state?
+On Thu, Dec 31, 2026 at 09:18:51PM +0000, Hugo Sales via B4 Relay wrote:
+> If a card shows up while the system is going to sleep, pciehp can add it
+> below a port that is already being suspended. Nothing saves the new
+> device's config space, so if the port goes to D3cold, its BARs are zero
+> after resume and its driver fails to probe
 
-The race is benign. state is a single byte, and no_hotadd is set under
-state_lock before the wait, so a hot-add has either already set
-POWERON_STATE or sees no_hotadd. By default, KCSAN doesn't report this
-either (CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC=y).
+pciehp_suspend() disables interrupt generation if pme_is_native().
+So device de-enumeration and re-enumeration should no longer happen
+after that.
 
-> Using WRITE_ONCE() for updates to ctrl->state and updating the @state_lock
-> comment in drivers/pci/hotplug/pciehp.h would keep the lockless read paired
-> cleanly.
+Does pme_is_native() return false on your system?  Why?
 
-pciehp already reads state without the lock in a few other places, so I'd
-rather not change all the writes in this patch. Bjorn, Lukas, I can add
-WRITE_ONCE() and update the comment in a v2 if you prefer that.
+pciehp_suspend() does not wait for a concurrently running pciehp_isr()
+and pciehp_ist() to finish, so I guess that could cause de-enumeration
+and re-enumeration.  If that is happening on your system, a call to
+synchronize_irq() after disabling interrupt generation should resolve
+the issue.
 
-Hugo
+The approach in your patch with multiple flags looks too complicated
+to me.  If you have the need to change behavior based on whether the
+system is suspending, the global pm_suspend_target_state variable
+already tells you that.  No need for a new flag.
+
+pciehp_handle_presence_or_link_change() de-enumerates the device,
+then starts re-enumeration if the slot is occupied.  If the goal
+is to await de-enumeration, but avoid re-enumeration, the latter
+could be skipped by checking pm_suspend_target_state != PM_SUSPEND_ON.
+
+Thanks,
+
+Lukas
