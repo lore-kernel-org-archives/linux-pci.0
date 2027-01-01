@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835141;
-	b=KkW3BPnpNAf6DYbPzFhFf0kzMaBn1Jp3zTSYwtQ2422jI+7z6YJXpG91xNxBywSkse3z
-	 gvJ5sqw69wcCHHeZVSjabVKrQmZLU2r33//PMrUbMlTP9vD4d2Aav4HO0zTCZP2FaWs0D
-	 KbXRk4rhf7IsYU1jot11gc5IeuA10dJUbECs1OLuY8ChP8lw5ACJQQx7dkynrncXpssNL
-	 movI8YZkCkqVbhxk5V9AmXgTJ76HM2rz5UssDKkFSB5fnFlw2v/HOZeHYgTSphxT2caNL
-	 nyJLwV/3w3I+wQFkcwOx7D9zDdi750+e1Zo7vKRvBL/OY0R648GlLPN4hixHo++KN8w==
+	t=1798836564;
+	b=U0mn02ylfoadrmE0b37to4ETvmXDSooV0i6BMnEYfu5rZH2hvhlujR3Ol54Wnlqbg/is
+	 Cjhr1yK7jD1Z0yrj+2b/nJxDikSSSNG1GUch69uesSMg5JSvRzSiBCFGXtb2LM9hyE3wD
+	 hFgPjqfPe5kfRtDa6xp+2psgMPN9sl3aqmhim36Br3qmFJaQQVt7M/PkNuLM3lsxmgZNy
+	 55QlTeOL4YQUbUIull+w1i+f536w+Cqwn5JgoWLZQexrISuUGldmtDPQSXQ8bTC1S6zEj
+	 sQgguBSJ0okW6RgjVkW8eh80C78/oDNCtDaZBnEZkjCYw5NsvwVBNaYvqW6MYHICyxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835141;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DvNfzFeeYVp8kAks+01f2kKt14t5D/M2/bmeLi/9uzs=;
-	b=VeiqBzTWQgBMW+BqJK9hVIQnBpirwiwXzWhtvWyZPnft5IWMovu9TD8CjhVby74k8Lax
-	 fg6AwYmnT2JwxxJN5SKWsQ5nZ+lDUmiHFkBLldyqWWRYtx0Vw2lqkoMaxDe1tKSjnCrLs
-	 12w0xVa8L1uCZacmdnRpxOd9mNSFoyvamSuU8uuNqSntJnwYtKfcLYhUAWQBMpiZjfA8L
-	 HgpFZ32TDyZMZ6d23/5LDvUz0zTPbu59iEtLzX3OgUmhEI4zsJREzZvBuxjeshovAFiJ1
-	 p9WKQxPc+FwBJ4Zwafu0dfzZr8RH3Xtu+V5OeO8OXMULRNYDh9BXGsE1ubbfBAMR6xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798836564;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eGD50sxsHagZ/ycnbIO0R3x3+uQy+Q8YeM+9nr+AF5Y=;
+	b=PlU+SXJq/AOsB1HsV6CdJaZpCtfuvSz0mqyPoUFDAYgiHVaAXo+I9nhfGIojiZELI+6L
+	 hIXwyeGnztjDIlYO7dKr7o4S2uOOOlNZJtsJ7XvrZGAE/DAjgNZ2AKijP8WVpEJ/lzr37
+	 SfINzPaO7ZuXn0tBR8qgKDkjPYFehBnbNZFhuNqbf1JjcDGA+mKkfvk3hsoGZR600hQbx
+	 LPW0jaoUkewXkF1r9Mg6Q4JzLiK1oEu3nHBItgC2gW+VS6mhGiX9AghheZfkAzSv7u2mg
+	 WXTiEP45xa6/XzT4xqE57EBqaPcPacxPJdoF/rldUD3yX+cihpQwSw81Cl9pNgZcDLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7KcqxXG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8854F606A683
-	for <linux-pci@vger.kernel.org>; Fri,  1 Jan 2027 20:25:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7KcqxXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE121F000CA;
-	Fri,  1 Jan 2027 20:25:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798835141;
-	bh=DvNfzFeeYVp8kAks+01f2kKt14t5D/M2/bmeLi/9uzs=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=A7KcqxXGKI/396qwa4IsPNgI4ROjZh7SG6i47K9KFvHHKLvuuJuA14uTl5eDN8hMY
-	 6JNIcoI5lTtSks0h+JHS3GieVY6VxeqCQIeA6RG44ebISAKfY10+Cb887t9UPUeYah
-	 7o1QMU6BYgxW1764EplXiHs208C7zMsqMUK2rIFB2vtUmjzkuQ1hrefl+LM3+X+eKW
-	 KBXni1g1I0beg5GJYDzVD2VrrN5NG6JsWonQSmJppZZ8SDSpg4CfLSSyo+u9QuW0CJ
-	 S+RQ+4yZBlTV5BNUTCImDJ+GR7BY655K04BpOrbFhFfQBYpYdkGmnsqyCy4J1TERBz
-	 4QQRmkgOOeoAw==
-Message-ID: <sashiko-outbox-294991@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: Make block_cfg_access a standalone bool in struct
- pci_dev
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Priyank Rathod" <rathodpriyank@google.com>, linux-pci@vger.kernel.org
-In-Reply-To: <20270101201947.1947598-2-rathodpriyank@google.com>
-References: <20270101201947.1947598-2-rathodpriyank@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D2D606A31F;
+	Fri,  1 Jan 2027 20:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D2D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id EDDE44F40;
+	Fri, 01 Jan 2027 21:49:14 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id CEEFA600A24F; Fri,  1 Jan 2027 21:49:14 +0100 (CET)
+Date: Fri, 1 Jan 2027 21:49:14 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Marco Sousa <marcomsousa@gmail.com>
+Cc: hugo@hsal.es, bhelgaas@google.com, rafael@kernel.org,
+	westeri@kernel.org, superm1@kernel.org, linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI: pciehp: Don't add devices while the port is being
+ suspended
+Message-ID: <azgRSk8DMX1fopMk@wunner.de>
+References: <20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es>
+ <azfaOuiCn2VdvDaE@wunner.de>
+ <CAHRsBfbgfPMpKtX9zzu6oarFhQAPg2EfasqjRiMJO83+5xkCqQ@mail.gmail.com>
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -59,34 +59,53 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 20:25:40 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHRsBfbgfPMpKtX9zzu6oarFhQAPg2EfasqjRiMJO83+5xkCqQ@mail.gmail.com>
 
-> In struct pci_dev, block_cfg_access is a 1-bit bitfield sharing a 32-bit
-> word with is_busmaster, broken_parity_status, msi_enabled, msix_enabled,
-> and state_saved.  pci_cfg_access_lock(), pci_cfg_access_trylock(), and
-> pci_cfg_access_unlock() only hold pci_lock when updating
-> block_cfg_access, whereas those sibling bitfields are updated without
-> pci_lock.
->=20
-> A concurrent read-modify-write of a sibling bitfield can race with
-> pci_cfg_access_unlock() clearing block_cfg_access and write back the stale
-> value, leaving block_cfg_access permanently stuck at 1 and deadlocking
-> subsequent pci_cfg_access_lock() or userspace config accesses in
-> pci_wait_cfg().  Conversely, racing with pci_cfg_access_lock() or
-> pci_cfg_access_trylock() can clear block_cfg_access prematurely and
-> trigger WARN_ON(!dev->block_cfg_access) on unlock.
->=20
-> Move block_cfg_access out of the shared bitfield into a standalone bool in
-> the existing padding hole after supported_speeds (no change to
-> sizeof(struct pci_dev)), and pair WRITE_ONCE() on updates with READ_ONCE()
-> on lockless readers in pci_wait_cfg() and
-> pci_bridge_secondary_bus_reset().
->=20
-> Fixes: e04b0ea2e0f9 ("[PATCH] PCI: Block config access during BIST")
-> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
+On Fri, Jan 01, 2027 at 02:02:09PM -0500, Marco Sousa wrote:
+> I tested Hugo's patch (applied cleanly onto v7.3.6-arch1, exact
+> diffstat match, local usb4-dock-pre-enum workaround disabled,
+> pciehp.dyndbg=+p) on my ASUS Zenbook S 16 (UM5606WA, AMD Ryzen AI 9
+> HX 370 / Strix Point, BIOS UM5606WA.321, 0000:00:01.1 [1022:150a])
+> with an HP Thunderbolt Dock G4 (8086:0b26 + igc 8086:5502).
 
-Sashiko has reviewed this patch and found no issues.
+My feeling is that you're dealing with an AMD-specific erratum
+and I'm not familiar with their hardware or privy to their
+internal discussions, so I don't feel confident to propose
+a solution.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101201947.1947=
-598-2-rathodpriyank@google.com?part=3D1
+> 1. Why this happens even with pme_is_native() == true: 0000:00:01.1
+>    is runtime-suspended in D3cold with the docked PCIe switch already
+>    behind it. pci_pm_suspend() calls pm_runtime_resume() ->
+>    pciehp_runtime_resume() -> pciehp_check_presence(), which queues
+>    pciehp_ist.
+
+I don't quite follow.  The Thunderbolt port is runtime suspended
+when entering system sleep?  So is nothing attached?  Why doesn't
+it stay runtime suspended via the "direct complete" path?
+
+And then it is runtime resumed and discovers the dock and enumerates it?
+
+> 2. Caveat with pm_suspend_target_state != PM_SUSPEND_ON: in
+>    kernel/power/suspend.c, pm_suspend_target_state is not reset back
+>    to PM_SUSPEND_ON until platform_resume_end() (line 550), which runs
+>    after dpm_resume_end() / pciehp_resume(). Gating
+>    pciehp_handle_presence_or_link_change() on
+>    pm_suspend_target_state != PM_SUSPEND_ON would also drop the
+>    pciehp_check_presence() call from pciehp_resume() unless deferred
+>    past platform_resume_end().
+
+So I don't know why pm_suspend_target_state is updated this late,
+it doesn't seem logical to me but I'm worried changing that may
+cause problems.  Perhaps Rafael can provide more insight.
+
+An alternative might be the is_prepared flag, device_resume()
+specifically resets that to false before invoking the ->resume()
+callback to allow children to be added.  The flag is marked
+"Owned by the PM core" but maybe introducing an accessor
+is acceptable.
+
+Thanks,
+
+Lukas
