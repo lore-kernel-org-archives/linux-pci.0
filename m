@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798906253;
-	b=nMacIu0AFU5yamgtq8MjAp5xkGxuvt5Ci1EtghVgSd0G/X6seiA0GjOwMaL1PtwucQGK
-	 SqU0YKDsBecG/XyF+pCO1WCKKCaf4FueH7+MHFrd7sIC5UF+wfpVRv3Ob7SpjKUL9hmpx
-	 vfIoPwKysQ2sFm2Ar0nORtm3mYuSn0Vef2AuahWtAoquxOXkDkvEEH57MJq33w4OfsZlV
-	 v7xJv9RM5A2zUbqAM1se01FfdlMWwrkOXRQIxlN31mJjrSStgkHHBStFETECcx7o6oBl4
-	 HwEW/qzHJ/Rgdao1zCMdANb8ZA4Yqq3jauajHYb7C/KSq3WKjsh3ikqAF6svTvS2ovA==
+	t=1798907154;
+	b=Q0MAuo9x71+iyn+yzu1d4Yhhnp3860J4yewFHgjXJEJfaCrhEHNpMXA9nAEIx1xU84pc
+	 5X8F0nGcCjg8NehYOehKtCy7xDXWDNUmEMWxEXTjd6U1ch5Qxn7Clwcifc66YhCq44WNC
+	 8PKaEBTF1Q8FvjN7UAHyxzwACXKvjdlavYKGY9r2GkJOgn7yt/Q0Ln01dugRo2pCASmJJ
+	 Y0gzlleF1vx9Bp+DlX/J5MUiZBbipJQAtvgKMK2tUFzzLq9gbC4EmaTbnHuKx+hJI0lCs
+	 P1BooLhTvdbyFWamj2h2jkIYEqJq2txjSuS7Pr96MvJCodOaKNn9GXfExq3fqLZzfZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798906253;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ehuCHlpxqFihDblwgPMQBFvAC17bHC9aB4Boo6Qv954=;
-	b=DDVUFUNQ4gGEnQQAswTsDiqqUDcf4FUXc1c99yXVnHqcstmGj9CIkT7KjSzZ8CgUZzfW
-	 WCKYuq8UPY9E+AwvLut8mQG4724/agCLMQtq2cYzOGOlA3vrqKZtOfL+e8BHAVLVxIjW5
-	 d1MrthBNb2OgMadW6tMFVakSXwlyshV9sX7rICY6QMI+P+1sPRRDEneTvKZbbObo8VkwL
-	 yO+8fjbUViSdx5vIavlSko0ZmSmCq9pywBQrxWwDgbrFGfivJvbknnAb0srea3k7lEBeK
-	 4V39fiBX2BxNsXnofIZDk0ctrPOJgX9VYjy6uyqPcFkgIX7WfYUBvbMQqdVx4k6cJ2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798907154;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-Rspamd-Queue-Id;
+	bh=F3bGTM/gQolnftIn2r6rh+S2hwjidkGNLseTR8mAE+s=;
+	b=Mfx+j5pzOF+njbR9rUkH66OGgR09YgUv5kNCfF15w8KVQ05X1+3b42EtCqc/Zv7ZS4aY
+	 ht0duGM15khhNHuC3tHh+IUgLLUgfkjqfzMomlUKsX0fzRG9/cF45/CvdSBATs6dsYC1z
+	 ykOdfxsH3ikPMKGC29lx5OSGPk0+VSIELnQ1Myu8Dt1Iw0bWhTNllSangDxGeWh/qYkDt
+	 fgecAacF26ulJ4jmjoPRCmNvXabFba+9O4bWiNKKiSCASsTbEbYREFB+0Mho+byXGCLFl
+	 fxs/BxQfgjmbZ+OBqpy6Ioddc+xPXXqOQu2SZr0O3lsFUJCOcKPLrbUlTazW/7IcAAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyR7amQz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hsal.es;
+	spf=pass smtp.mailfrom=hsal.es;
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=zGl9pEM9;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F026606A31F
-	for <linux-pci@vger.kernel.org>; Sat,  2 Jan 2027 16:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178F2606A31F;
+	Sat,  2 Jan 2027 16:25:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 178F2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyR7amQz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1383C1F000CA;
-	Sat,  2 Jan 2027 16:10:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798906253;
-	bh=ehuCHlpxqFihDblwgPMQBFvAC17bHC9aB4Boo6Qv954=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JyR7amQz8vnl1357EHs+0heF00OdPqJ0JF8Cjz8W0KmiiTOVqr+X4Ip+IHzgVhDZr
-	 FHU8i0xscHMoNdJ3wEZEgvq/p8v5LbETA5X10t9hs+UK7ptXXUGSKH/e10mX5QVEBX
-	 uS0OI+PrAAuSJd3rWSf3D+MuKcjpcLuAv6cewrg8NQNwyrx5LkCh5BwCH5kuYH7R1z
-	 8QcPfAzp6gHji0WsBANq5p0fQ65U3m+R9lq4grpbsASzPdgPsQaOWHhF8DOzTJtM2H
-	 ZpH+Ih4+iA+lHqgeYexlPmIZQH/4jGbbpu5mrFWP3N6YvA/NHZSjpQbiOTmII++LBW
-	 gdy/D9qyuSO8w==
-Message-ID: <sashiko-outbox-295617@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=zGl9pEM9
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4k1mJF3VSgzKnRZ;
+	Sat, 02 Jan 2027 17:25:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
+	t=1798907149;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=F3bGTM/gQolnftIn2r6rh+S2hwjidkGNLseTR8mAE+s=;
+	b=zGl9pEM93x3PDw7gTCTnhD57iXE/acDwAGbFCo5upU6MM6rQJgFwMmqsdc5t8U1IcI9PM8
+	genqr4iBaQmalEcdpWZcQCXAiRdz+vhFchb6NgAq2tlo7B2NKKbvjWsPKP2XoSXTWkrN4E
+	1vHl6b6CHrrHVONaBU1rmMehBE0MyeuRipELOQOh9MMsRjzK9psiKUKQXiQmCseKY0rhns
+	Dl7JvTUm2HuFHCLgsLhF3LkPtMBA/Uky1fY2EsyLgcBoU4aNCe7+Aepx8bB0HUY7FWj5/3
+	iadQxMw6sS4isd/wWy6oXqiaAAd3DEgxrYj8wM2FMtxL7I2XKoet3LBnhju9GA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
+Date: Sat, 2 Jan 2027 16:25:49 +0000 (WET)
+From: Hugo Sales <hugo@hsal.es>
+To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org
+Cc: linux-pci@vger.kernel.org, "bhelgaas@google.com" <bhelgaas@google.com>,
+	"lukas@wunner.de" <lukas@wunner.de>,
+	"rafael@kernel.org" <rafael@kernel.org>,
+	"westeri@kernel.org" <westeri@kernel.org>,
+	"superm1@kernel.org" <superm1@kernel.org>,
+	"marcomsousa@gmail.com" <marcomsousa@gmail.com>,
+	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Message-ID: <1993020787.240459.1798907149044@app.mailbox.org>
+In-Reply-To: <sashiko-outbox-295617@kernel.org>
+References: <20270102-pciehp-no-hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es>
+ <sashiko-outbox-295617@kernel.org>
 Subject: Re: [PATCH v2] PCI: pciehp: Don't add devices while the port is
  being suspended
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hugo Sales" <hugo@hsal.es>
-Cc: linux-pci@vger.kernel.org
-In-Reply-To: <20270102-pciehp-no-hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es>
-References: <20270102-pciehp-no-hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -60,154 +81,55 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 16:10:52 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-Rspamd-Queue-Id: 4k1mJF3VSgzKnRZ
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] PCI: pciehp: pciehp_complete() unconditionally triggers PDC
-  on OFF_STATE slots
-- [Medium] PCI: pciehp: pciehp_complete() PDC races with in-flight
-  pciehp_ist() on resume
-- [Medium] PCI: pciehp: 20s wait in pciehp_prepare() risks dpm_watchdog
-  panic and stalls
-- [Low] PCI: pciehp: data race between READ_ONCE(ctrl->state) and plain
-  state writes
---
+On Sat, Jan 02, 2027 at 04:10:52PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can unconditionally queuing PCI_EXP_SLTSTA_PDC for every OFF_STATE slot
+> here power on slots that were intentionally left off, and wake idle
+> hotplug ports on every resume?
 
-commit b7d7b26835225370b0d3e19994ff4e90a4da5927
-Author: Hugo Sales <hugo@hsal.es>
+It can, but only an aborted suspend is new. After a full one,
+pciehp_resume() already turns on an occupied slot that was turned off.
+Empty slots get one extra check, which can briefly wake an idle port
 
-PCI: pciehp: Don't add devices while the port is being suspended
+> [Severity: Medium]
+> Can pciehp_complete() race with an in-flight pciehp_ist() queued by
+> pciehp_resume() or pciehp_resume_noirq() and cause the newly added card
+> to be immediately surprise-removed?
 
-This commit adds ->prepare() and ->complete() callbacks for PCIe port
-services so pciehp ignores newly inserted cards during system suspend,
-waits up to 20 seconds for an in-progress hot-add, and re-checks the
-slot on completion.
+No, I don't think it can. pciehp_complete() only queues the event in
+OFF_STATE, with state_lock held, so before pciehp starts to add the card.
+While adding it, pciehp_check_link_status() clears pending PDC and DLLSC
+events once it finds the card
 
-> diff --git a/drivers/pci/hotplug/pciehp_core.c b/drivers/pci/hotplug/pcie=
-hp_core.c
-> index a25fbd9954247..2a5aa3ef91f35 100644
-> --- a/drivers/pci/hotplug/pciehp_core.c
-> +++ b/drivers/pci/hotplug/pciehp_core.c
-> @@ -272,6 +272,54 @@ static void pciehp_disable_interrupt(struct pcie_dev=
-ice *dev)
->  }
-> =20
->  #ifdef CONFIG_PM_SLEEP
-> +static int pciehp_complete(struct pcie_device *dev)
-> +{
-> +	struct controller *ctrl =3D get_service_data(dev);
-> +
-> +	mutex_lock(&ctrl->state_lock);
-> +	ctrl->no_hotadd =3D false;
-> +
-> +	/* Have the IRQ thread check for a card that it ignored */
-> +	if (ctrl->state =3D=3D OFF_STATE)
-> +		pciehp_request(ctrl, PCI_EXP_SLTSTA_PDC);
-> +
-> +	mutex_unlock(&ctrl->state_lock);
-> +
-> +	return 0;
-> +}
+> [Severity: Medium]
+> Can waiting up to 20 seconds here trigger a dpm_watchdog panic when
+> PCIe error recovery collides with an active hot-add?
 
-[Severity: Medium]
-Can unconditionally queuing PCI_EXP_SLTSTA_PDC for every OFF_STATE slot
-here power on slots that were intentionally left off, and wake idle
-hotplug ports on every resume?
+Only if the watchdog is set to 20 seconds or less. It depends on EXPERT
+and PM_DEBUG, and the default is 120. Such a timeout is already too short
+for PCI, because resume can wait up to 60 seconds for a device below a port
 
-On an aborted suspend, device_resume() skips pciehp_resume() when the
-port was not suspended, but dpm_complete() still runs pciehp_complete().
-An occupied slot that was turned off via sysfs or an Attention Button
-(or is awaiting an Attention Button press) then receives a synthetic PDC
-and gets powered on and enumerated.
+If you'd still like to cover that, the wait could be the lower of 20 seconds
+and half the watchdog's timeout. The PM core would have to expose the
+timeout for that, since it's private to drivers/base/power/main.c
 
-For empty OFF_STATE slots, this also wakes pciehp_ist() on every resume
-and aborted suspend, running synchronize_hardirq() and config reads for
-each port and synchronously runtime-resuming idle PCI_D3cold ports and
-their parent bridges via pci_config_pm_runtime_get().
+> [Severity: Low]
+> Is there a data race between the lockless READ_ONCE(ctrl->state) here
+> and the plain writes to ctrl->state in pciehp_ctrl.c?
 
-Recording in pciehp_handle_presence_or_link_change() whether a hot-add
-was actually ignored while ctrl->no_hotadd was set, and only calling
-pciehp_request() in pciehp_complete() when that flag is set, would avoid
-both regressions.
+Yes, but it's harmless. state is a single byte, and the wait checks it
+again when pciehp_ist() finishes. pciehp_ist() already reads it without
+the lock too
 
-[Severity: Medium]
-Can pciehp_complete() race with an in-flight pciehp_ist() queued by
-pciehp_resume() or pciehp_resume_noirq() and cause the newly added card
-to be immediately surprise-removed?
+I'm not currently planning a v3 for any of these, so v2 is ready
+for review
 
-CPU0                            CPU1
-pciehp_resume()
-  pciehp_check_presence()
-    pciehp_request(..., PDC)
-                                pciehp_ist()
-                                  atomic_xchg(&ctrl->pending_events, 0)
-                                  pciehp_handle_presence_or_link_change()
-pciehp_complete()
-  mutex_lock(&ctrl->state_lock)
-  ctrl->no_hotadd =3D false
-  pciehp_request(..., PDC)
-  mutex_unlock(&ctrl->state_lock)
-                                    mutex_lock(&ctrl->state_lock)
-                                    /* no_hotadd is false, OFF_STATE */
-                                    pciehp_enable_slot() -> ON_STATE
-                                pciehp_ist()  /* re-entered for 2nd PDC */
-                                  pciehp_handle_presence_or_link_change()
-                                    pciehp_disable_slot()
-                                      <-- surprise-removes new card
-
-Because pciehp_ist() clears ctrl->pending_events before acquiring
-ctrl->state_lock (and, for a card replaced during sleep, before
-pciehp_disable_slot() returns to OFF_STATE), pciehp_complete() can clear
-ctrl->no_hotadd and queue a second PCI_EXP_SLTSTA_PDC in that window.
-
-The first run then enables the slot to ON_STATE, and the second run
-treats the stale PDC as a surprise removal, disconnecting, power-cycling,
-and re-enumerating the device.
-
-[ ... ]
-
-> +static int pciehp_prepare(struct pcie_device *dev)
-> +{
-> +	struct controller *ctrl =3D get_service_data(dev);
-> +
-> +	mutex_lock(&ctrl->state_lock);
-> +	ctrl->no_hotadd =3D true;
-> +	mutex_unlock(&ctrl->state_lock);
-> +
-> +	/*
-> +	 * Don't wait forever, error recovery can block adding the card while it
-> +	 * waits for the port's device_lock, which the PM core holds here
-> +	 */
-> +	if (wait_event_timeout(ctrl->requester,
-> +			       READ_ONCE(ctrl->state) !=3D POWERON_STATE,
-> +			       20 * HZ)) {
-> +		return 0;
-> +	}
-
-[Severity: Low]
-Is there a data race between the lockless READ_ONCE(ctrl->state) here
-and the plain writes to ctrl->state in pciehp_ctrl.c?
-
-pciehp_enable_slot() and pciehp_handle_presence_or_link_change() write
-ctrl->state without WRITE_ONCE(), which is a data race under
-CONFIG_KCSAN_STRICT and contradicts the @state_lock kernel-doc in
-pciehp.h.  Using WRITE_ONCE() for ctrl->state writes would fix it.
-
-[Severity: Medium]
-Can waiting up to 20 seconds here trigger a dpm_watchdog panic when
-PCIe error recovery collides with an active hot-add?
-
-device_prepare() arms dpm_watchdog_set() and holds device_lock() across
-->prepare() while dpm_prepare() blocks probing serially.  When
-pcie_do_recovery() holds pci_bus_sem waiting for device_lock(&port->dev)
-and pciehp_enable_slot() waits on pci_bus_sem, this stalls for 20s.
-
-CONFIG_DPM_WATCHDOG_TIMEOUT allows timeouts down to 1 second (and is
-tunable via sysctl), so on systems with a timeout of 20 seconds or less,
-dpm_watchdog_handler() calls panic() before the wait expires.  This wait
-also ignores pm_wakeup_pending(), so wakeup events cannot abort it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-pciehp-no-=
-hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es?part=3D1
+Hugo
