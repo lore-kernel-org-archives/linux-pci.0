@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798896350;
-	b=Md/WuLtbZxFxKbp2/KfH6p9Z/UaVinr17QpfUdxvgic2GPzWFjspbqy72smePZgWKeV7
-	 4PduS3LwEdRx9Z0A2sh9CK2W/PnqX2DFoxTEHNAnwNNh3m8zMmFzpCOiaD27MvzqWWGKq
-	 X+/ZtmosKkF0rh4oRVNrUXgXwG2Qh1CdlfQZt0cuJ9447uFJ937E6zMZuA3ofbTo1yCXq
-	 iwJHt/e2hBffDV1uvF90VOqfF23MT3jJdjQDzGrZ4Ws3voLL0BRpPTM+tF8/dUldIN610
-	 ErY/NYlES6FqukWUH8m9j1kHXF9jGNGQ3z6t+FLohf/vjpzH0NFu301bt1QatNaccoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798896350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=v0UqguN0+K9pdAtQ8EcH4vkFU3HyirskKLxU5XfipFk=;
-	b=DXIVgE24bKQHP4I0Z4iJGa9GTWsjvVbY9hVUbjo6MiUYEfqwAqKmBxWAVSG+ejHxw0dn
-	 W1d++phlI7IbTzMWJvMfOxCWhLsTEqXr1cdhsX2kj9C33YKTwE3XU9/OLePyHkJgeYyo/
-	 Us74gUMO5bG3kr66IKidMqJT8PVbGGkNx2OiDZ7VzWJmtl8d55PiRFZfTB+wnNxW+vL5l
-	 8npWbBm+HnHbEibyqzVbKU4PmSOcu9YcJ4ygp0FXQiTXNvmYDEwuV+IKxihk7pUrYA7UT
-	 GQ4uZHU/LDVs57RBOcrNsDbYZUX1WYYWnxpwdX/fCKKEzFPTTLqrx1Uxo8ERwokU/9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVGa4qBV;
-	arc=none smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798905230;
+	b=nWGyp1jP/u+uKarFYCzrGnyQM3XM0KEJSHEO9COnXdURUjHsWHI7KDlFABkL8MYTHM57
+	 d6xVgG55S3mVqrijPCXqZo/e4wJWk1Z3yDmzdn5PoTC8M4WCAX7xkf/zt1QOGawu7bO3y
+	 B7FOHvizW0BXvjCw4QHkdbTzLwkaI171KbZasfj2v4hcaH1Kw+FKXHAgrSniSzjRFdjBO
+	 ugB2pF1FU+Pk5KRmH1kTQjZTQI9TQwACqwwfuWSifHp2BBE53ymIajMrQHGJ2CuK3VYR5
+	 n7atZzqwP2WSAn9CTQ2MnW8WRgzpQT9dKMdsslLluTw3/x9ZmNDYMs4+wLi/rPiSwvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798905230;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7zJ/W2kitDGODVmD+GQeT+S39sChlc7UcHa48Fp5fuA=;
+	b=pXWoiXlntE5l5P4TZYJY1zUyXa8wSz+gPCywFWL30BsFxVHAwGM8TQCw6z4B908tZ3W7
+	 ExnqyfqF6N5q8j389AMukt4T29tSG9APdo1Lt/49z5uF2RUThat2Gf3OgIgIs/0YLKN06
+	 cnBtB/1OJoRyHVlvxP3HLW7me5Nn8FPlgrgvwneBGckZAgGgTHzRoZEBr6M+qeN1Qov4P
+	 uvxKFXBNlxQUIm3fmAvNZ0Mk/loFU22/oLhMYsb6328FvTH5o58UIKVfpV92uPicYLKGh
+	 l2NvPXsktz6pHxTiOIYGePhO5o1G0fnRyNKPBK83rqHdU5e3URJTTr8XODFINZI2DtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc4L2+Nf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5108F606A31F;
+	Sat,  2 Jan 2027 15:53:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc4L2+Nf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798905229;
+	b=AqNEnqHGVnNam1jVzWVTs311m9g8eY0OrIA4Alo6qpoPPWor4lJZb7/9sozEnkLYyfsq
+	 8wuU7EyTwZKOO5NFAicN4eCHDcXl7pVzVwUTTdIe/xWvHxjUS3IHiSJ31KjODKTSvogQn
+	 ueprLHLeZTLhhfcqUsdqnNbwQCY766rd9/3Hbmha1+2e5lh+o+CgTOpiC13BVHb6mEF8W
+	 2JMYANQqczzAoGMZjGrJuxbO47G8CGnFAHaEZ8bxMUFo33LkvtEJh9xGz4o4p+oPHePda
+	 2vvahKdQ1CAzovSLDCA1Mb2K2s6a00UkJ73l93c0KhkX4SvlrcrXVDruWXda8ccnLTA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798905229;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7zJ/W2kitDGODVmD+GQeT+S39sChlc7UcHa48Fp5fuA=;
+	b=CIbKCwTt2CT8ap8oUaocmJPZHoannjRghvZXQn9r/XIKPBRodNnhGvkkdFfhys3hoYVj
+	 SbSVMjI7JEEnDaX5hMh2HC9YGqCMwl4uaUSCJ6mCFTDJOYMXxRjkyGLUrTFjGrthzKE2F
+	 GklhGAQxvwTuP18SkI6WS0E7L/4JZt8zNJzwgPmzEize9hjvLGjWq+1FapINUefU9hISl
+	 1BrJV6puhH9bI85AZ9wKryMFEt0odaASCk2x6M7MX/Y4LEkw1wS9e0038dpKQ6fEHTjVC
+	 zHfy7JMP9hHXzVfM8GYr86V0KuzDuMWsza1Pl7+ql2rPx8a8+2XEZ09bUsMgIpLgUfw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88458606A684
-	for <linux-pci@vger.kernel.org>; Sat,  2 Jan 2027 13:25:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88458606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVGa4qBV
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3be058bbc73so62708041fa.1
-        for <linux-pci@vger.kernel.org>; Sat, 02 Jan 2027 05:25:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798896348; x=1799501148; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=v0UqguN0+K9pdAtQ8EcH4vkFU3HyirskKLxU5XfipFk=;
-        b=FVGa4qBVbp9Xdutq/YkbmkoO2jhoQ6aEbAz+MrGA60Xh+nKkcjXHFB/Pb19tXZpuhk
-         5BGAtcYpfmvrSqc3F4nza1tv+D+Nx2D3hQgJYTAXgJ4P2Lnz6yzaRhQT3yEe8oemESCp
-         kSI1XVIsmyJ1X7t4C2DeLVd/XFu6NcmH4wMQus9gS/CW5dZqlW2wcv8+XS7uygasWWnK
-         Pu+HPC1Z/jmsswgIMCs1eqbykdElugvqShZRi5WuMVLvw5S/D2oxoVuDZrCe3JTOlbL5
-         tdAK+CGjFPPAgS0fgO4mUJliLnqvcCJqf2JehL0/rHHXjL79z3y85lix7rOgPcfj3Dx5
-         4Yyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798896348; x=1799501148;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v0UqguN0+K9pdAtQ8EcH4vkFU3HyirskKLxU5XfipFk=;
-        b=2YeIVZN6eNH4YXwnSJJWpJvNP1pUDVwoNTyPNIX6aO3o45W5KuzhD3jk2erNedzbd1
-         PHjWQE/DxQsLiP7utKziU1Rvt6lGgBDTrQyjCh9qWI89e74KwnIFvrcKp368Kma9RIU2
-         LdukYqJNAWbEOgcDuSMi1R7cMjAeZE4Fn0r4Bukyi8oG3IbRbw0DgrzbmhZ1nq/WLX3U
-         M3P+tryj8Q1kfnWkQm2x0hIb9mbYW1nM2IKvZHjCe/1kQUxhaE/7H/jxrdbhO1LPpqUt
-         7NTrnnHjM//3jxhW0/2PTnsqj8TUXh4AvDtC7H2RARz1nNEpcahbpdFj9FvL6cEy3LxO
-         bt4A==
-X-Forwarded-Encrypted: i=1; AL+hErGkUbR3ufHulR6Vue/x8LKMpQThEZdP3FfIcR1UNk/VCo+7fniim3y4ciqQsdekHjCecSBu0BU7paI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFH7plp9USrWxrJwyF0phbxehvKtUEv1uoMzwnaOxWGfhNj6vIN
-	XTIO3CrkIeUqxQ1Jk71cXFT1okguUPxffpKq+C/joLW7UJTvRF+KtjKE
-X-Gm-Gg: AZFdTZfk2slpoDgNDVJtwMJkAkofFP1NC1otczl6MP6s/Z9OSEbAGbaqnTqgzGHE/yD
-	ThDIirlhF6C9z0IwMYZ/UyVb02iLcHHjzkOlfv/I/hc21N7xAX41jq3BzcpfoQoc7NiDgifqRAg
-	jWz92CWfO3PoAWiCL0+B1Oa+oV2loBgjAd+ZmsiZM7R80K/u86s0RIttjNZwNC7t7+kIYH5jnv9
-	qid9Bw/GWYgsjD4apTwCyIpXBKZcmdlx3opvsr3uaUnosUOMNEMh3TSgE0JNsXjXtLJnxY02b1F
-	dY437F5+p1lLd9L9Ha9Qf9ZTbtwUg9HWyMoFkfUSW7QDiF83OIaXp8Qyoq4L8a7loIv/3YRhVw1
-	JlpgB8SDsPlIGC6RGzPdYdoFGXEsMJ7KvW0tiany27M+U0Q8VHaHsLJ1Wu/zKhpehxTh4sEl4qt
-	LM6x2PYtrGXZxm52vHtyIIsuUU4ur3dkY8J9foaDcCGPPNfdG6FHtf3s1/e3YITnnEDHRpagcKn
-	iEjM+YM3Rv6Yd6zV84zvw6xllAE1GMygcRy8wExzLzAgob1HUXJJJIW5uSpQHOYsCjxJjmwJhfl
-	qReJB1amT15PQmBWK+ZTyfdMYNb7NaEldofZ0yGL5NkL4IpQFbX9cg/xNXaftJguO21alg==
-X-Received: by 2002:a05:6512:3c95:b0:5c5:cf10:6d25 with SMTP id 2adb3069b0e04-5c5cf107879mr6002156e87.44.1798896347259;
-        Sat, 02 Jan 2027 05:25:47 -0800 (PST)
-Received: from hekasnap.home.hekalab.eu ([2a00:fd01:82a4:d100:34c4:da37:4e1c:e424])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c583a91aa7sm7282122e87.0.2027.01.02.05.25.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:25:46 -0800 (PST)
-Date: Sat, 2 Jan 2027 14:25:45 +0100
-From: Troels Vognbjerg <hekatombe@gmail.com>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, shengchao.guo@oss.qualcomm.com, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 6/6] phy: qcom: qmp-pcie: Add Nord Gen5x16 PCIe
- multi-PHY support
-Message-ID: <azjuM35HokShUzCa@cccf970d2e0dffcf17d54fa5>
-References: <20260921-nord-v4-0-ed05c6e09240@oss.qualcomm.com>
- <20260921-nord-v4-6-ed05c6e09240@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 379071F000C4;
+	Sat,  2 Jan 2027 15:53:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798905229;
+	bh=7zJ/W2kitDGODVmD+GQeT+S39sChlc7UcHa48Fp5fuA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Qc4L2+NfPXAYYvevCY1Uv1gHULQYSp05cuQz4LTTJsGLEfrKaux8mVDSB+WspUqnF
+	 /faqg9/fmOGZ+DmeFM0X+zARtKF/YexavSuGNWNHSOU7VxckejU3CCleF5IVAJ/Mov
+	 e5rbJJUzT1q8tgv2yKWX13mIAg+bjj54S7snk1vMt+GvlrWQPH3Z3tu99f5yaK26LT
+	 vlQyzFCaXwiGNMfuJawh9ag5ArhCQlFL2xxGdqVjACUavDDiKe4uX20J8UoT8pEaIe
+	 eimubl0yoC+UgVIR9lO5YEwnIl+4Wg7g8Lm+OXvaxA1y0pU9Q3PTS5OJ0fPP7I7Z1v
+	 Rrm9i6wikYNig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 677E159648;
+	Sat,  2 Jan 2027 15:53:48 +0000 (UTC)
+From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
+Date: Sat, 02 Jan 2027 15:53:48 +0000
+Subject: [PATCH v2] PCI: pciehp: Don't add devices while the port is being
+ suspended
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -105,110 +83,305 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260921-nord-v4-6-ed05c6e09240@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-pciehp-no-hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBAAv2J6do1bhRpP/sNwKHRr15iWdIFoC
+ H+34Ac8TjKZmZVQZhJ13c0q08TCKRbQ+53qgo0PAnaFlT7qGvUJoe+YQg8xQUiDdQ44gozSU3R
+ g6tYbXVtn/VmVQp/J83ur35sfy9g+qRvW5GoEliHlz7afcPX+O00ICB6N0Yi2ulTVLYh9HcqqW
+ ZblC+XA+pjWAAAA
+X-Change-ID: 20261231-pciehp-no-hotadd-in-suspend-76bf726adaf4
+To: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Mika Westerberg <westeri@kernel.org>, 
+ Mario Limonciello <superm1@kernel.org>, Marco Sousa <marcomsousa@gmail.com>, 
+ linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Hugo Sales <hugo@hsal.es>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10460; i=hugo@hsal.es;
+ h=from:subject:message-id;
+ bh=64kcE/VvHUhdvT+OhZQNCyJ4Je1YTpwxTCNrwvuNm3M=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsi1lu1POzNvcJLP+plp7j/f1C7X6nHs6amQjPh/4p
+ b714aQdAUs7SlkYxLgYZMUUWXRveDKwTJw8M6fo+RKYOaxMIEMYuDgFYCL25xj+cHl+enb76pS0
+ feavp9yyD+y+H278ctqu3eZxKbn7VxRn2TMyPEoL2H7txzeWLrG9NnJv3mT0vJR+wJd3r9/jkbB
+ DXpwIPwAwvE0S
+X-Developer-Key: i=hugo@hsal.es; a=openpgp;
+ fpr=193D095149CF7E8737B39064D912B0DB205A91C1
+X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
+X-Original-From: Hugo Sales <hugo@hsal.es>
+Reply-To: hugo@hsal.es
+Content-Transfer-Encoding: 7bit
 
-On Mon, Sep 21, 2026 at 11:07:14 +0530, Krishna Chaitanya Chundru wrote:
-> Add support for the Nord Gen5x16 bifurcated QMP PCIe PHY.
->
-> Nord has a single PCIe PHY block split into four ports which can be
-> used in multiple lane configurations: x16, x8+x8, x8+x4+x4 and
-> x8+x4+x2+x2. The active topology is selected through the link mode
-> configuration register, and the driver exposes the corresponding PHY
-> instances based on that mode.
->
-> Unlike Glymur, where the PHY is initialized by firmware, Nord requires
-> Linux to program the PHY registers. Add the PLL, TXRXZ, PCS and PCS
-> lane initialization tables, along with the required power-up,
-> power-down and soft-reset sequencing.
->
-> Add per-port and grouped PHY configurations for all supported Nord
-> lane modes. Also add support for regular PHY resets in addition to the
-> NOCSR reset.
->
-> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-[...]
-> @@ -39,16 +56,48 @@ static const unsigned int pciephy_v8_50_regs_layout[QPHY_LAYOUT_SIZE] = {
->  	[QPHY_PCS_STATUS]		= QPHY_V8_50_PCS_STATUS1,
->  };
->
-> +static const unsigned int nord_pciephy_v6_40_regs_layout[QPHY_LAYOUT_SIZE] = {
-> +	[QPHY_PCS_STATUS]		= QPHY_V6_40_PCS_STATUS1,
-> +	[QPHY_PCS_START_CONTROL]	= QPHY_V6_40_PCS_START_CONTROL,
-> +	[QPHY_PCS_SW_RESET]		= QPHY_V6_40_PCS_SW_RESET,
-> +	[QPHY_PCS_POWER_DOWN_CONTROL]	= QPHY_V6_40_PCS_POWER_DOWN_CONTROL,
-> +	[QPHY_COM_BIAS_EN_CLKBUFLR_EN]	= QSERDES_PCIE_V6_40_COM_BIAS_EN_CLKBUFLR_EN,
-> +};
-> +
-[...]
->  static int qmp_pcie_pd_power_on(struct qmp_pcie *qmp)
->  {
->  	const struct qmp_phy_cfg *cfg = qmp->cfg;
-> @@ -256,32 +1007,76 @@ static int qmp_pcie_init(struct phy *phy)
->  {
->  	struct qmp_pcie *qmp = phy_get_drvdata(phy);
->  	const struct qmp_phy_cfg *cfg = qmp->cfg;
-> -	int ret;
-> +	const struct qmp_pcie_offsets *offs = cfg->offsets;
-> +	int i, ret;
->
->  	ret = qmp_pcie_pd_power_on(qmp);
->  	if (ret)
->  		return ret;
->
-> +	/*
-> +	 * We can skip PHY initialization if all of the following conditions
-> +	 * are met:
-> +	 *  1. The PHY supports the nocsr_reset that preserves the PHY config.
-> +	 *  2. The PHY was started (and not powered down again) by the
-> +	 *     bootloader, with all of the expected bits set correctly.
-> +	 * In this case, we can continue without having the init sequence
-> +	 * defined in the driver.
-> +	 */
-> +	qmp->skip_init =  qmp->cfg->num_nocsr_resets;
-> +	for (i = 0; qmp->skip_init && i < cfg->num_regs; i++) {
-> +		void __iomem *port = qmp->base[i];
-> +
-> +		if (!qphy_checkbits(port + offs->pcs, cfg->regs[QPHY_PCS_START_CONTROL],
-> +				    SERDES_START | PCS_START) ||
-> +		    !qphy_checkbits(port + offs->pcs, cfg->regs[QPHY_PCS_POWER_DOWN_CONTROL],
-> +				     SW_PWRDN | REFCLK_DRV_DSBL))
-> +			qmp->skip_init = false;
-> +	}
-> +
+From: Hugo Sales <hugo@hsal.es>
 
-Hi,
+If a card shows up while the system is going to sleep, pciehp can add it
+below a port that is already being suspended. The PM core doesn't suspend
+the new device, so nothing saves its config space. If the port goes to
+D3cold, the device's BARs are zero after resume and its driver fails to
+probe
 
-I noticed a small issue with the skip_init check while analysing the
-PCIe driver on an ASUS Zenbook A14 (UX3407NA, Glymur).
+This happens on an ASUS ROG Flow X13, where the internal GPU and an
+external one share a slot. When the external one is unplugged, the
+firmware connects the internal one again:
 
-The pciephy_v8_50_regs_layout only define QPHY_PCS_STATUS, leaving
-QPHY_PCS_START_CONTROL and QPHY_PCS_POWER_DOWN_CONTROL with anoffset of
-zero. Resulting in the skip_init check evaluating the contents of
-PCS + 0x000.
+  pcieport 0000:00:01.1: pciehp: Slot(0): Card present
+  pcieport 0000:00:01.1: pciehp: Slot(0): Link Up
+  pci 0000:01:00.0: PM: parent 0000:00:01.1 should not be sleeping
 
-On my machine this results in skip_init being evaluated to false, even
-though the PHY has been initialized by firmware.
+pciehp_suspend() disables the hotplug interrupt, but that's too late. By
+then, pciehp may have found the card when pci_pm_suspend() resumed the
+port, or may have been adding it since before the port's ->prepare()
 
-The PCIe link stil works at Gen5 x4 in either case. As far as I can
-tell, this is because the current Glymur configurations have
-num_resets = 0 and pll_tbls = NULL, which prevents the driver from
-resetting the PHY regardless of the value of skip_init,
+Add ->prepare() and ->complete() callbacks for port services. In
+->prepare(), pciehp stops adding devices and waits for one that is
+already being added. In ->complete(), which also runs if the transition
+is aborted, it checks the slot again
 
-While I haven't observed any bugs or undefined behavior, I still think
-it is work fixing now, since this behavior is not exactly expected.
+The PM core holds the port's device_lock during ->prepare(). Error
+recovery can wait for that lock while it blocks the device from being
+added, so abort the transition after 20 seconds instead of waiting
+forever
 
-I have tested the following change locally:
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+---
+Documentation/driver-api/pm/devices.rst makes drivers responsible for not
+adding children after ->prepare(), so I did this in pciehp and not in the
+PM core
 
-static const unsigned int pciephy_v8_50_regs_layout[QPHY_LAYOUT_SIZE] = {
-	[QPHY_PCS_STATUS]		= QPHY_V8_50_PCS_STATUS1,
-	[QPHY_PCS_START_CONTROL]	= QPHY_V8_50_PCS_START_CONTROL,
-	[QPHY_PCS_POWER_DOWN_CONTROL]	= QPHY_V8_50_PCS_POWER_DOWN_CONTROL,
-};
+Marco Sousa tested v1 on an ASUS Zenbook S 16 with a Thunderbolt dock,
+where it prevents a hang in s2idle. This version is different enough that
+I didn't carry over the Tested-by:
+https://lore.kernel.org/all/CAHRsBfbgfPMpKtX9zzu6oarFhQAPg2EfasqjRiMJO83+5xkCqQ@mail.gmail.com/
 
-This restore the skip_init behavoir, although it still leaves some
-fields in the pciephy_v8_50_regs_layout array at 0.
+Testing on the Flow X13, with v2 on 7.4, I unplugged the external GPU seven
+times around suspend, and the GPU worked afterwards every time. In four of
+them pciehp would have added a card mid-transition, and ignored it instead
 
-Regards,
-Troels
+In two of those four, the internal GPU was added within 4 seconds of
+resuming. In one of them the NVIDIA driver's first probe failed, but it
+worked after reloading the driver. In the other two, the internal GPU
+stayed away until I wrote to asus-armoury's egpu_enable. It sometimes stays
+away after an unplug without a suspend too, so I don't think this patch
+causes that
+
+Also tested in a VM with pm_test, on suspend, aborted suspend and
+hibernation. Without the patch, the card is added mid-transition. With it,
+the card is added afterwards. If error recovery blocks adding the card,
+suspend is aborted after 20 seconds and the card works
+---
+Changes in v2:
+- Keep a single flag, drop missed_hotadd and prepare_tries (Lukas)
+- Check the slot again only in ->complete(), leave pciehp_resume() as is
+- Wait once for 20 seconds instead of retrying with -EAGAIN. If error
+  recovery is waiting for the port's device_lock, suspend is now aborted,
+  where v1 let go of the lock between tries
+- A slot turned off through sysfs now comes back on after an aborted
+  suspend, as it already does after a completed one
+- Explain why pciehp_suspend() is too late
+- Link to v1: https://patch.msgid.link/20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es
+---
+ drivers/pci/hotplug/pciehp.h      |  3 +++
+ drivers/pci/hotplug/pciehp_core.c | 50 +++++++++++++++++++++++++++++++++++++++
+ drivers/pci/hotplug/pciehp_ctrl.c | 14 +++++++++++
+ drivers/pci/pcie/portdrv.c        | 24 +++++++++++++++++++
+ drivers/pci/pcie/portdrv.h        |  2 ++
+ 5 files changed, 93 insertions(+)
+
+diff --git a/drivers/pci/hotplug/pciehp.h b/drivers/pci/hotplug/pciehp.h
+index debc79b0adfb2..16c8e959fafca 100644
+--- a/drivers/pci/hotplug/pciehp.h
++++ b/drivers/pci/hotplug/pciehp.h
+@@ -72,6 +72,8 @@ extern int pciehp_poll_time;
+  * @state: current state machine position
+  * @state_lock: protects reads and writes of @state;
+  *	protects scheduling, execution and cancellation of @button_work
++ * @no_hotadd: whether to ignore new cards because the system is suspending;
++ *	protected by @state_lock
+  * @button_work: work item to turn the slot on or off after 5 seconds
+  *	in response to an Attention Button press
+  * @hotplug_slot: structure registered with the PCI hotplug core
+@@ -108,6 +110,7 @@ struct controller {
+ 
+ 	u8 state;				/* state machine */
+ 	struct mutex state_lock;
++	bool no_hotadd;
+ 	struct delayed_work button_work;
+ 
+ 	struct hotplug_slot hotplug_slot;	/* hotplug core interface */
+diff --git a/drivers/pci/hotplug/pciehp_core.c b/drivers/pci/hotplug/pciehp_core.c
+index a25fbd9954247..2a5aa3ef91f35 100644
+--- a/drivers/pci/hotplug/pciehp_core.c
++++ b/drivers/pci/hotplug/pciehp_core.c
+@@ -272,6 +272,54 @@ static void pciehp_disable_interrupt(struct pcie_device *dev)
+ }
+ 
+ #ifdef CONFIG_PM_SLEEP
++static int pciehp_complete(struct pcie_device *dev)
++{
++	struct controller *ctrl = get_service_data(dev);
++
++	mutex_lock(&ctrl->state_lock);
++	ctrl->no_hotadd = false;
++
++	/* Have the IRQ thread check for a card that it ignored */
++	if (ctrl->state == OFF_STATE)
++		pciehp_request(ctrl, PCI_EXP_SLTSTA_PDC);
++
++	mutex_unlock(&ctrl->state_lock);
++
++	return 0;
++}
++
++/*
++ * The PM core doesn't suspend devices added below the port after ->prepare().
++ * Ignore cards that show up from now on, and if one is already being added,
++ * wait until that's done
++ */
++static int pciehp_prepare(struct pcie_device *dev)
++{
++	struct controller *ctrl = get_service_data(dev);
++
++	mutex_lock(&ctrl->state_lock);
++	ctrl->no_hotadd = true;
++	mutex_unlock(&ctrl->state_lock);
++
++	/*
++	 * Don't wait forever, error recovery can block adding the card while it
++	 * waits for the port's device_lock, which the PM core holds here
++	 */
++	if (wait_event_timeout(ctrl->requester,
++			       READ_ONCE(ctrl->state) != POWERON_STATE,
++			       20 * HZ)) {
++		return 0;
++	}
++
++	ctrl_warn(ctrl, "Slot(%s): Card is still being added, aborting suspend\n",
++		  slot_name(ctrl));
++
++	/* The PM core only calls ->complete() if ->prepare() succeeds */
++	pciehp_complete(dev);
++
++	return -EBUSY;
++}
++
+ static int pciehp_suspend(struct pcie_device *dev)
+ {
+ 	/*
+@@ -360,9 +408,11 @@ static struct pcie_port_service_driver hpdriver_portdrv = {
+ 
+ #ifdef	CONFIG_PM
+ #ifdef	CONFIG_PM_SLEEP
++	.prepare	= pciehp_prepare,
+ 	.suspend	= pciehp_suspend,
+ 	.resume_noirq	= pciehp_resume_noirq,
+ 	.resume		= pciehp_resume,
++	.complete	= pciehp_complete,
+ #endif
+ 	.runtime_suspend = pciehp_runtime_suspend,
+ 	.runtime_resume	= pciehp_runtime_resume,
+diff --git a/drivers/pci/hotplug/pciehp_ctrl.c b/drivers/pci/hotplug/pciehp_ctrl.c
+index 7805f697a02ce..9d0f9f921fddd 100644
+--- a/drivers/pci/hotplug/pciehp_ctrl.c
++++ b/drivers/pci/hotplug/pciehp_ctrl.c
+@@ -286,6 +286,20 @@ void pciehp_handle_presence_or_link_change(struct controller *ctrl, u32 events)
+ 		return;
+ 	}
+ 
++	/* pciehp_complete() checks the slot again */
++	if (ctrl->no_hotadd) {
++		ctrl_dbg(ctrl, "Slot(%s): Ignoring card until resume\n",
++			 slot_name(ctrl));
++		if (ctrl->state == BLINKINGON_STATE) {
++			ctrl->state = OFF_STATE;
++			cancel_delayed_work(&ctrl->button_work);
++			pciehp_set_indicators(ctrl, PCI_EXP_SLTCTL_PWR_IND_OFF,
++					      INDICATOR_NOOP);
++		}
++		mutex_unlock(&ctrl->state_lock);
++		return;
++	}
++
+ 	switch (ctrl->state) {
+ 	case BLINKINGON_STATE:
+ 		cancel_delayed_work(&ctrl->button_work);
+diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
+index f1beb440a3dce..5c82615fc44ee 100644
+--- a/drivers/pci/pcie/portdrv.c
++++ b/drivers/pci/pcie/portdrv.c
+@@ -393,6 +393,17 @@ static int pcie_port_device_iter(struct device *dev, void *data)
+ }
+ 
+ #ifdef CONFIG_PM
++/**
++ * pcie_port_device_prepare - prepare port services for a system PM transition
++ * @dev: PCI Express port to handle
++ */
++static int pcie_port_device_prepare(struct device *dev)
++{
++	size_t off = offsetof(struct pcie_port_service_driver, prepare);
++
++	return device_for_each_child(dev, &off, pcie_port_device_iter);
++}
++
+ /**
+  * pcie_port_device_suspend - suspend port services associated with a PCIe port
+  * @dev: PCI Express port to handle
+@@ -419,6 +430,17 @@ static int pcie_port_device_resume(struct device *dev)
+ 	return device_for_each_child(dev, &off, pcie_port_device_iter);
+ }
+ 
++/**
++ * pcie_port_device_complete - end a system PM transition for port services
++ * @dev: PCI Express port to handle
++ */
++static void pcie_port_device_complete(struct device *dev)
++{
++	size_t off = offsetof(struct pcie_port_service_driver, complete);
++
++	device_for_each_child(dev, &off, pcie_port_device_iter);
++}
++
+ /**
+  * pcie_port_device_runtime_suspend - runtime suspend port services
+  * @dev: PCI Express port to handle
+@@ -649,6 +671,7 @@ static int pcie_port_runtime_idle(struct device *dev)
+ }
+ 
+ static const struct dev_pm_ops pcie_portdrv_pm_ops = {
++	.prepare	= pcie_port_device_prepare,
+ 	.suspend	= pcie_port_device_suspend,
+ 	.resume_noirq	= pcie_port_device_resume_noirq,
+ 	.resume		= pcie_port_device_resume,
+@@ -657,6 +680,7 @@ static const struct dev_pm_ops pcie_portdrv_pm_ops = {
+ 	.poweroff	= pcie_port_device_suspend,
+ 	.restore_noirq	= pcie_port_device_resume_noirq,
+ 	.restore	= pcie_port_device_resume,
++	.complete	= pcie_port_device_complete,
+ 	.runtime_suspend = pcie_port_runtime_suspend,
+ 	.runtime_resume	= pcie_port_device_runtime_resume,
+ 	.runtime_idle	= pcie_port_runtime_idle,
+diff --git a/drivers/pci/pcie/portdrv.h b/drivers/pci/pcie/portdrv.h
+index e1b6a8af6f712..47e657dbab8ae 100644
+--- a/drivers/pci/pcie/portdrv.h
++++ b/drivers/pci/pcie/portdrv.h
+@@ -77,9 +77,11 @@ struct pcie_port_service_driver {
+ 	const char *name;
+ 	int (*probe)(struct pcie_device *dev);
+ 	void (*remove)(struct pcie_device *dev);
++	int (*prepare)(struct pcie_device *dev);
+ 	int (*suspend)(struct pcie_device *dev);
+ 	int (*resume_noirq)(struct pcie_device *dev);
+ 	int (*resume)(struct pcie_device *dev);
++	int (*complete)(struct pcie_device *dev);
+ 	int (*runtime_suspend)(struct pcie_device *dev);
+ 	int (*runtime_resume)(struct pcie_device *dev);
+ 
+
+---
+base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
+change-id: 20261231-pciehp-no-hotadd-in-suspend-76bf726adaf4
+
+Best regards,
+--  
+Hugo Sales <hugo@hsal.es>
+
+
