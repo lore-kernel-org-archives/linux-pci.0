@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798905230;
-	b=nWGyp1jP/u+uKarFYCzrGnyQM3XM0KEJSHEO9COnXdURUjHsWHI7KDlFABkL8MYTHM57
-	 d6xVgG55S3mVqrijPCXqZo/e4wJWk1Z3yDmzdn5PoTC8M4WCAX7xkf/zt1QOGawu7bO3y
-	 B7FOHvizW0BXvjCw4QHkdbTzLwkaI171KbZasfj2v4hcaH1Kw+FKXHAgrSniSzjRFdjBO
-	 ugB2pF1FU+Pk5KRmH1kTQjZTQI9TQwACqwwfuWSifHp2BBE53ymIajMrQHGJ2CuK3VYR5
-	 n7atZzqwP2WSAn9CTQ2MnW8WRgzpQT9dKMdsslLluTw3/x9ZmNDYMs4+wLi/rPiSwvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798905230;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7zJ/W2kitDGODVmD+GQeT+S39sChlc7UcHa48Fp5fuA=;
-	b=pXWoiXlntE5l5P4TZYJY1zUyXa8wSz+gPCywFWL30BsFxVHAwGM8TQCw6z4B908tZ3W7
-	 ExnqyfqF6N5q8j389AMukt4T29tSG9APdo1Lt/49z5uF2RUThat2Gf3OgIgIs/0YLKN06
-	 cnBtB/1OJoRyHVlvxP3HLW7me5Nn8FPlgrgvwneBGckZAgGgTHzRoZEBr6M+qeN1Qov4P
-	 uvxKFXBNlxQUIm3fmAvNZ0Mk/loFU22/oLhMYsb6328FvTH5o58UIKVfpV92uPicYLKGh
-	 l2NvPXsktz6pHxTiOIYGePhO5o1G0fnRyNKPBK83rqHdU5e3URJTTr8XODFINZI2DtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc4L2+Nf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798906253;
+	b=nMacIu0AFU5yamgtq8MjAp5xkGxuvt5Ci1EtghVgSd0G/X6seiA0GjOwMaL1PtwucQGK
+	 SqU0YKDsBecG/XyF+pCO1WCKKCaf4FueH7+MHFrd7sIC5UF+wfpVRv3Ob7SpjKUL9hmpx
+	 vfIoPwKysQ2sFm2Ar0nORtm3mYuSn0Vef2AuahWtAoquxOXkDkvEEH57MJq33w4OfsZlV
+	 v7xJv9RM5A2zUbqAM1se01FfdlMWwrkOXRQIxlN31mJjrSStgkHHBStFETECcx7o6oBl4
+	 HwEW/qzHJ/Rgdao1zCMdANb8ZA4Yqq3jauajHYb7C/KSq3WKjsh3ikqAF6svTvS2ovA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798906253;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ehuCHlpxqFihDblwgPMQBFvAC17bHC9aB4Boo6Qv954=;
+	b=DDVUFUNQ4gGEnQQAswTsDiqqUDcf4FUXc1c99yXVnHqcstmGj9CIkT7KjSzZ8CgUZzfW
+	 WCKYuq8UPY9E+AwvLut8mQG4724/agCLMQtq2cYzOGOlA3vrqKZtOfL+e8BHAVLVxIjW5
+	 d1MrthBNb2OgMadW6tMFVakSXwlyshV9sX7rICY6QMI+P+1sPRRDEneTvKZbbObo8VkwL
+	 yO+8fjbUViSdx5vIavlSko0ZmSmCq9pywBQrxWwDgbrFGfivJvbknnAb0srea3k7lEBeK
+	 4V39fiBX2BxNsXnofIZDk0ctrPOJgX9VYjy6uyqPcFkgIX7WfYUBvbMQqdVx4k6cJ2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyR7amQz;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5108F606A31F;
-	Sat,  2 Jan 2027 15:53:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F026606A31F
+	for <linux-pci@vger.kernel.org>; Sat,  2 Jan 2027 16:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc4L2+Nf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798905229;
-	b=AqNEnqHGVnNam1jVzWVTs311m9g8eY0OrIA4Alo6qpoPPWor4lJZb7/9sozEnkLYyfsq
-	 8wuU7EyTwZKOO5NFAicN4eCHDcXl7pVzVwUTTdIe/xWvHxjUS3IHiSJ31KjODKTSvogQn
-	 ueprLHLeZTLhhfcqUsdqnNbwQCY766rd9/3Hbmha1+2e5lh+o+CgTOpiC13BVHb6mEF8W
-	 2JMYANQqczzAoGMZjGrJuxbO47G8CGnFAHaEZ8bxMUFo33LkvtEJh9xGz4o4p+oPHePda
-	 2vvahKdQ1CAzovSLDCA1Mb2K2s6a00UkJ73l93c0KhkX4SvlrcrXVDruWXda8ccnLTA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798905229;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7zJ/W2kitDGODVmD+GQeT+S39sChlc7UcHa48Fp5fuA=;
-	b=CIbKCwTt2CT8ap8oUaocmJPZHoannjRghvZXQn9r/XIKPBRodNnhGvkkdFfhys3hoYVj
-	 SbSVMjI7JEEnDaX5hMh2HC9YGqCMwl4uaUSCJ6mCFTDJOYMXxRjkyGLUrTFjGrthzKE2F
-	 GklhGAQxvwTuP18SkI6WS0E7L/4JZt8zNJzwgPmzEize9hjvLGjWq+1FapINUefU9hISl
-	 1BrJV6puhH9bI85AZ9wKryMFEt0odaASCk2x6M7MX/Y4LEkw1wS9e0038dpKQ6fEHTjVC
-	 zHfy7JMP9hHXzVfM8GYr86V0KuzDuMWsza1Pl7+ql2rPx8a8+2XEZ09bUsMgIpLgUfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 379071F000C4;
-	Sat,  2 Jan 2027 15:53:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JyR7amQz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1383C1F000CA;
+	Sat,  2 Jan 2027 16:10:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798905229;
-	bh=7zJ/W2kitDGODVmD+GQeT+S39sChlc7UcHa48Fp5fuA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Qc4L2+NfPXAYYvevCY1Uv1gHULQYSp05cuQz4LTTJsGLEfrKaux8mVDSB+WspUqnF
-	 /faqg9/fmOGZ+DmeFM0X+zARtKF/YexavSuGNWNHSOU7VxckejU3CCleF5IVAJ/Mov
-	 e5rbJJUzT1q8tgv2yKWX13mIAg+bjj54S7snk1vMt+GvlrWQPH3Z3tu99f5yaK26LT
-	 vlQyzFCaXwiGNMfuJawh9ag5ArhCQlFL2xxGdqVjACUavDDiKe4uX20J8UoT8pEaIe
-	 eimubl0yoC+UgVIR9lO5YEwnIl+4Wg7g8Lm+OXvaxA1y0pU9Q3PTS5OJ0fPP7I7Z1v
-	 Rrm9i6wikYNig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 677E159648;
-	Sat,  2 Jan 2027 15:53:48 +0000 (UTC)
-From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Sat, 02 Jan 2027 15:53:48 +0000
-Subject: [PATCH v2] PCI: pciehp: Don't add devices while the port is being
- suspended
+	s=k20260515; t=1798906253;
+	bh=ehuCHlpxqFihDblwgPMQBFvAC17bHC9aB4Boo6Qv954=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JyR7amQz8vnl1357EHs+0heF00OdPqJ0JF8Cjz8W0KmiiTOVqr+X4Ip+IHzgVhDZr
+	 FHU8i0xscHMoNdJ3wEZEgvq/p8v5LbETA5X10t9hs+UK7ptXXUGSKH/e10mX5QVEBX
+	 uS0OI+PrAAuSJd3rWSf3D+MuKcjpcLuAv6cewrg8NQNwyrx5LkCh5BwCH5kuYH7R1z
+	 8QcPfAzp6gHji0WsBANq5p0fQ65U3m+R9lq4grpbsASzPdgPsQaOWHhF8DOzTJtM2H
+	 ZpH+Ih4+iA+lHqgeYexlPmIZQH/4jGbbpu5mrFWP3N6YvA/NHZSjpQbiOTmII++LBW
+	 gdy/D9qyuSO8w==
+Message-ID: <sashiko-outbox-295617@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] PCI: pciehp: Don't add devices while the port is
+ being suspended
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hugo Sales" <hugo@hsal.es>
+Cc: linux-pci@vger.kernel.org
+In-Reply-To: <20270102-pciehp-no-hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es>
+References: <20270102-pciehp-no-hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pci@vger.kernel.org
 List-Id: <linux-pci.vger.kernel.org>
 List-Post: <mailto:linux-pci@vger.kernel.org>
@@ -83,305 +60,154 @@ List-Unsubscribe: <mailto:linux-pci+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-pciehp-no-hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBAAv2J6do1bhRpP/sNwKHRr15iWdIFoC
- H+34Ac8TjKZmZVQZhJ13c0q08TCKRbQ+53qgo0PAnaFlT7qGvUJoe+YQg8xQUiDdQ44gozSU3R
- g6tYbXVtn/VmVQp/J83ur35sfy9g+qRvW5GoEliHlz7afcPX+O00ICB6N0Yi2ulTVLYh9HcqqW
- ZblC+XA+pjWAAAA
-X-Change-ID: 20261231-pciehp-no-hotadd-in-suspend-76bf726adaf4
-To: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Mika Westerberg <westeri@kernel.org>, 
- Mario Limonciello <superm1@kernel.org>, Marco Sousa <marcomsousa@gmail.com>, 
- linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Hugo Sales <hugo@hsal.es>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10460; i=hugo@hsal.es;
- h=from:subject:message-id;
- bh=64kcE/VvHUhdvT+OhZQNCyJ4Je1YTpwxTCNrwvuNm3M=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsi1lu1POzNvcJLP+plp7j/f1C7X6nHs6amQjPh/4p
- b714aQdAUs7SlkYxLgYZMUUWXRveDKwTJw8M6fo+RKYOaxMIEMYuDgFYCL25xj+cHl+enb76pS0
- feavp9yyD+y+H278ctqu3eZxKbn7VxRn2TMyPEoL2H7txzeWLrG9NnJv3mT0vJR+wJd3r9/jkbB
- DXpwIPwAwvE0S
-X-Developer-Key: i=hugo@hsal.es; a=openpgp;
- fpr=193D095149CF7E8737B39064D912B0DB205A91C1
-X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
-X-Original-From: Hugo Sales <hugo@hsal.es>
-Reply-To: hugo@hsal.es
-Content-Transfer-Encoding: 7bit
+Date: Sat, 02 Jan 2027 16:10:52 +0000
 
-From: Hugo Sales <hugo@hsal.es>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] PCI: pciehp: pciehp_complete() unconditionally triggers PDC
+  on OFF_STATE slots
+- [Medium] PCI: pciehp: pciehp_complete() PDC races with in-flight
+  pciehp_ist() on resume
+- [Medium] PCI: pciehp: 20s wait in pciehp_prepare() risks dpm_watchdog
+  panic and stalls
+- [Low] PCI: pciehp: data race between READ_ONCE(ctrl->state) and plain
+  state writes
+--
 
-If a card shows up while the system is going to sleep, pciehp can add it
-below a port that is already being suspended. The PM core doesn't suspend
-the new device, so nothing saves its config space. If the port goes to
-D3cold, the device's BARs are zero after resume and its driver fails to
-probe
+commit b7d7b26835225370b0d3e19994ff4e90a4da5927
+Author: Hugo Sales <hugo@hsal.es>
 
-This happens on an ASUS ROG Flow X13, where the internal GPU and an
-external one share a slot. When the external one is unplugged, the
-firmware connects the internal one again:
+PCI: pciehp: Don't add devices while the port is being suspended
 
-  pcieport 0000:00:01.1: pciehp: Slot(0): Card present
-  pcieport 0000:00:01.1: pciehp: Slot(0): Link Up
-  pci 0000:01:00.0: PM: parent 0000:00:01.1 should not be sleeping
+This commit adds ->prepare() and ->complete() callbacks for PCIe port
+services so pciehp ignores newly inserted cards during system suspend,
+waits up to 20 seconds for an in-progress hot-add, and re-checks the
+slot on completion.
 
-pciehp_suspend() disables the hotplug interrupt, but that's too late. By
-then, pciehp may have found the card when pci_pm_suspend() resumed the
-port, or may have been adding it since before the port's ->prepare()
+> diff --git a/drivers/pci/hotplug/pciehp_core.c b/drivers/pci/hotplug/pcie=
+hp_core.c
+> index a25fbd9954247..2a5aa3ef91f35 100644
+> --- a/drivers/pci/hotplug/pciehp_core.c
+> +++ b/drivers/pci/hotplug/pciehp_core.c
+> @@ -272,6 +272,54 @@ static void pciehp_disable_interrupt(struct pcie_dev=
+ice *dev)
+>  }
+> =20
+>  #ifdef CONFIG_PM_SLEEP
+> +static int pciehp_complete(struct pcie_device *dev)
+> +{
+> +	struct controller *ctrl =3D get_service_data(dev);
+> +
+> +	mutex_lock(&ctrl->state_lock);
+> +	ctrl->no_hotadd =3D false;
+> +
+> +	/* Have the IRQ thread check for a card that it ignored */
+> +	if (ctrl->state =3D=3D OFF_STATE)
+> +		pciehp_request(ctrl, PCI_EXP_SLTSTA_PDC);
+> +
+> +	mutex_unlock(&ctrl->state_lock);
+> +
+> +	return 0;
+> +}
 
-Add ->prepare() and ->complete() callbacks for port services. In
-->prepare(), pciehp stops adding devices and waits for one that is
-already being added. In ->complete(), which also runs if the transition
-is aborted, it checks the slot again
+[Severity: Medium]
+Can unconditionally queuing PCI_EXP_SLTSTA_PDC for every OFF_STATE slot
+here power on slots that were intentionally left off, and wake idle
+hotplug ports on every resume?
 
-The PM core holds the port's device_lock during ->prepare(). Error
-recovery can wait for that lock while it blocks the device from being
-added, so abort the transition after 20 seconds instead of waiting
-forever
+On an aborted suspend, device_resume() skips pciehp_resume() when the
+port was not suspended, but dpm_complete() still runs pciehp_complete().
+An occupied slot that was turned off via sysfs or an Attention Button
+(or is awaiting an Attention Button press) then receives a synthetic PDC
+and gets powered on and enumerated.
 
-Signed-off-by: Hugo Sales <hugo@hsal.es>
----
-Documentation/driver-api/pm/devices.rst makes drivers responsible for not
-adding children after ->prepare(), so I did this in pciehp and not in the
-PM core
+For empty OFF_STATE slots, this also wakes pciehp_ist() on every resume
+and aborted suspend, running synchronize_hardirq() and config reads for
+each port and synchronously runtime-resuming idle PCI_D3cold ports and
+their parent bridges via pci_config_pm_runtime_get().
 
-Marco Sousa tested v1 on an ASUS Zenbook S 16 with a Thunderbolt dock,
-where it prevents a hang in s2idle. This version is different enough that
-I didn't carry over the Tested-by:
-https://lore.kernel.org/all/CAHRsBfbgfPMpKtX9zzu6oarFhQAPg2EfasqjRiMJO83+5xkCqQ@mail.gmail.com/
+Recording in pciehp_handle_presence_or_link_change() whether a hot-add
+was actually ignored while ctrl->no_hotadd was set, and only calling
+pciehp_request() in pciehp_complete() when that flag is set, would avoid
+both regressions.
 
-Testing on the Flow X13, with v2 on 7.4, I unplugged the external GPU seven
-times around suspend, and the GPU worked afterwards every time. In four of
-them pciehp would have added a card mid-transition, and ignored it instead
+[Severity: Medium]
+Can pciehp_complete() race with an in-flight pciehp_ist() queued by
+pciehp_resume() or pciehp_resume_noirq() and cause the newly added card
+to be immediately surprise-removed?
 
-In two of those four, the internal GPU was added within 4 seconds of
-resuming. In one of them the NVIDIA driver's first probe failed, but it
-worked after reloading the driver. In the other two, the internal GPU
-stayed away until I wrote to asus-armoury's egpu_enable. It sometimes stays
-away after an unplug without a suspend too, so I don't think this patch
-causes that
+CPU0                            CPU1
+pciehp_resume()
+  pciehp_check_presence()
+    pciehp_request(..., PDC)
+                                pciehp_ist()
+                                  atomic_xchg(&ctrl->pending_events, 0)
+                                  pciehp_handle_presence_or_link_change()
+pciehp_complete()
+  mutex_lock(&ctrl->state_lock)
+  ctrl->no_hotadd =3D false
+  pciehp_request(..., PDC)
+  mutex_unlock(&ctrl->state_lock)
+                                    mutex_lock(&ctrl->state_lock)
+                                    /* no_hotadd is false, OFF_STATE */
+                                    pciehp_enable_slot() -> ON_STATE
+                                pciehp_ist()  /* re-entered for 2nd PDC */
+                                  pciehp_handle_presence_or_link_change()
+                                    pciehp_disable_slot()
+                                      <-- surprise-removes new card
 
-Also tested in a VM with pm_test, on suspend, aborted suspend and
-hibernation. Without the patch, the card is added mid-transition. With it,
-the card is added afterwards. If error recovery blocks adding the card,
-suspend is aborted after 20 seconds and the card works
----
-Changes in v2:
-- Keep a single flag, drop missed_hotadd and prepare_tries (Lukas)
-- Check the slot again only in ->complete(), leave pciehp_resume() as is
-- Wait once for 20 seconds instead of retrying with -EAGAIN. If error
-  recovery is waiting for the port's device_lock, suspend is now aborted,
-  where v1 let go of the lock between tries
-- A slot turned off through sysfs now comes back on after an aborted
-  suspend, as it already does after a completed one
-- Explain why pciehp_suspend() is too late
-- Link to v1: https://patch.msgid.link/20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es
----
- drivers/pci/hotplug/pciehp.h      |  3 +++
- drivers/pci/hotplug/pciehp_core.c | 50 +++++++++++++++++++++++++++++++++++++++
- drivers/pci/hotplug/pciehp_ctrl.c | 14 +++++++++++
- drivers/pci/pcie/portdrv.c        | 24 +++++++++++++++++++
- drivers/pci/pcie/portdrv.h        |  2 ++
- 5 files changed, 93 insertions(+)
+Because pciehp_ist() clears ctrl->pending_events before acquiring
+ctrl->state_lock (and, for a card replaced during sleep, before
+pciehp_disable_slot() returns to OFF_STATE), pciehp_complete() can clear
+ctrl->no_hotadd and queue a second PCI_EXP_SLTSTA_PDC in that window.
 
-diff --git a/drivers/pci/hotplug/pciehp.h b/drivers/pci/hotplug/pciehp.h
-index debc79b0adfb2..16c8e959fafca 100644
---- a/drivers/pci/hotplug/pciehp.h
-+++ b/drivers/pci/hotplug/pciehp.h
-@@ -72,6 +72,8 @@ extern int pciehp_poll_time;
-  * @state: current state machine position
-  * @state_lock: protects reads and writes of @state;
-  *	protects scheduling, execution and cancellation of @button_work
-+ * @no_hotadd: whether to ignore new cards because the system is suspending;
-+ *	protected by @state_lock
-  * @button_work: work item to turn the slot on or off after 5 seconds
-  *	in response to an Attention Button press
-  * @hotplug_slot: structure registered with the PCI hotplug core
-@@ -108,6 +110,7 @@ struct controller {
- 
- 	u8 state;				/* state machine */
- 	struct mutex state_lock;
-+	bool no_hotadd;
- 	struct delayed_work button_work;
- 
- 	struct hotplug_slot hotplug_slot;	/* hotplug core interface */
-diff --git a/drivers/pci/hotplug/pciehp_core.c b/drivers/pci/hotplug/pciehp_core.c
-index a25fbd9954247..2a5aa3ef91f35 100644
---- a/drivers/pci/hotplug/pciehp_core.c
-+++ b/drivers/pci/hotplug/pciehp_core.c
-@@ -272,6 +272,54 @@ static void pciehp_disable_interrupt(struct pcie_device *dev)
- }
- 
- #ifdef CONFIG_PM_SLEEP
-+static int pciehp_complete(struct pcie_device *dev)
-+{
-+	struct controller *ctrl = get_service_data(dev);
-+
-+	mutex_lock(&ctrl->state_lock);
-+	ctrl->no_hotadd = false;
-+
-+	/* Have the IRQ thread check for a card that it ignored */
-+	if (ctrl->state == OFF_STATE)
-+		pciehp_request(ctrl, PCI_EXP_SLTSTA_PDC);
-+
-+	mutex_unlock(&ctrl->state_lock);
-+
-+	return 0;
-+}
-+
-+/*
-+ * The PM core doesn't suspend devices added below the port after ->prepare().
-+ * Ignore cards that show up from now on, and if one is already being added,
-+ * wait until that's done
-+ */
-+static int pciehp_prepare(struct pcie_device *dev)
-+{
-+	struct controller *ctrl = get_service_data(dev);
-+
-+	mutex_lock(&ctrl->state_lock);
-+	ctrl->no_hotadd = true;
-+	mutex_unlock(&ctrl->state_lock);
-+
-+	/*
-+	 * Don't wait forever, error recovery can block adding the card while it
-+	 * waits for the port's device_lock, which the PM core holds here
-+	 */
-+	if (wait_event_timeout(ctrl->requester,
-+			       READ_ONCE(ctrl->state) != POWERON_STATE,
-+			       20 * HZ)) {
-+		return 0;
-+	}
-+
-+	ctrl_warn(ctrl, "Slot(%s): Card is still being added, aborting suspend\n",
-+		  slot_name(ctrl));
-+
-+	/* The PM core only calls ->complete() if ->prepare() succeeds */
-+	pciehp_complete(dev);
-+
-+	return -EBUSY;
-+}
-+
- static int pciehp_suspend(struct pcie_device *dev)
- {
- 	/*
-@@ -360,9 +408,11 @@ static struct pcie_port_service_driver hpdriver_portdrv = {
- 
- #ifdef	CONFIG_PM
- #ifdef	CONFIG_PM_SLEEP
-+	.prepare	= pciehp_prepare,
- 	.suspend	= pciehp_suspend,
- 	.resume_noirq	= pciehp_resume_noirq,
- 	.resume		= pciehp_resume,
-+	.complete	= pciehp_complete,
- #endif
- 	.runtime_suspend = pciehp_runtime_suspend,
- 	.runtime_resume	= pciehp_runtime_resume,
-diff --git a/drivers/pci/hotplug/pciehp_ctrl.c b/drivers/pci/hotplug/pciehp_ctrl.c
-index 7805f697a02ce..9d0f9f921fddd 100644
---- a/drivers/pci/hotplug/pciehp_ctrl.c
-+++ b/drivers/pci/hotplug/pciehp_ctrl.c
-@@ -286,6 +286,20 @@ void pciehp_handle_presence_or_link_change(struct controller *ctrl, u32 events)
- 		return;
- 	}
- 
-+	/* pciehp_complete() checks the slot again */
-+	if (ctrl->no_hotadd) {
-+		ctrl_dbg(ctrl, "Slot(%s): Ignoring card until resume\n",
-+			 slot_name(ctrl));
-+		if (ctrl->state == BLINKINGON_STATE) {
-+			ctrl->state = OFF_STATE;
-+			cancel_delayed_work(&ctrl->button_work);
-+			pciehp_set_indicators(ctrl, PCI_EXP_SLTCTL_PWR_IND_OFF,
-+					      INDICATOR_NOOP);
-+		}
-+		mutex_unlock(&ctrl->state_lock);
-+		return;
-+	}
-+
- 	switch (ctrl->state) {
- 	case BLINKINGON_STATE:
- 		cancel_delayed_work(&ctrl->button_work);
-diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-index f1beb440a3dce..5c82615fc44ee 100644
---- a/drivers/pci/pcie/portdrv.c
-+++ b/drivers/pci/pcie/portdrv.c
-@@ -393,6 +393,17 @@ static int pcie_port_device_iter(struct device *dev, void *data)
- }
- 
- #ifdef CONFIG_PM
-+/**
-+ * pcie_port_device_prepare - prepare port services for a system PM transition
-+ * @dev: PCI Express port to handle
-+ */
-+static int pcie_port_device_prepare(struct device *dev)
-+{
-+	size_t off = offsetof(struct pcie_port_service_driver, prepare);
-+
-+	return device_for_each_child(dev, &off, pcie_port_device_iter);
-+}
-+
- /**
-  * pcie_port_device_suspend - suspend port services associated with a PCIe port
-  * @dev: PCI Express port to handle
-@@ -419,6 +430,17 @@ static int pcie_port_device_resume(struct device *dev)
- 	return device_for_each_child(dev, &off, pcie_port_device_iter);
- }
- 
-+/**
-+ * pcie_port_device_complete - end a system PM transition for port services
-+ * @dev: PCI Express port to handle
-+ */
-+static void pcie_port_device_complete(struct device *dev)
-+{
-+	size_t off = offsetof(struct pcie_port_service_driver, complete);
-+
-+	device_for_each_child(dev, &off, pcie_port_device_iter);
-+}
-+
- /**
-  * pcie_port_device_runtime_suspend - runtime suspend port services
-  * @dev: PCI Express port to handle
-@@ -649,6 +671,7 @@ static int pcie_port_runtime_idle(struct device *dev)
- }
- 
- static const struct dev_pm_ops pcie_portdrv_pm_ops = {
-+	.prepare	= pcie_port_device_prepare,
- 	.suspend	= pcie_port_device_suspend,
- 	.resume_noirq	= pcie_port_device_resume_noirq,
- 	.resume		= pcie_port_device_resume,
-@@ -657,6 +680,7 @@ static const struct dev_pm_ops pcie_portdrv_pm_ops = {
- 	.poweroff	= pcie_port_device_suspend,
- 	.restore_noirq	= pcie_port_device_resume_noirq,
- 	.restore	= pcie_port_device_resume,
-+	.complete	= pcie_port_device_complete,
- 	.runtime_suspend = pcie_port_runtime_suspend,
- 	.runtime_resume	= pcie_port_device_runtime_resume,
- 	.runtime_idle	= pcie_port_runtime_idle,
-diff --git a/drivers/pci/pcie/portdrv.h b/drivers/pci/pcie/portdrv.h
-index e1b6a8af6f712..47e657dbab8ae 100644
---- a/drivers/pci/pcie/portdrv.h
-+++ b/drivers/pci/pcie/portdrv.h
-@@ -77,9 +77,11 @@ struct pcie_port_service_driver {
- 	const char *name;
- 	int (*probe)(struct pcie_device *dev);
- 	void (*remove)(struct pcie_device *dev);
-+	int (*prepare)(struct pcie_device *dev);
- 	int (*suspend)(struct pcie_device *dev);
- 	int (*resume_noirq)(struct pcie_device *dev);
- 	int (*resume)(struct pcie_device *dev);
-+	int (*complete)(struct pcie_device *dev);
- 	int (*runtime_suspend)(struct pcie_device *dev);
- 	int (*runtime_resume)(struct pcie_device *dev);
- 
+The first run then enables the slot to ON_STATE, and the second run
+treats the stale PDC as a surprise removal, disconnecting, power-cycling,
+and re-enumerating the device.
 
----
-base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
-change-id: 20261231-pciehp-no-hotadd-in-suspend-76bf726adaf4
+[ ... ]
 
-Best regards,
---  
-Hugo Sales <hugo@hsal.es>
+> +static int pciehp_prepare(struct pcie_device *dev)
+> +{
+> +	struct controller *ctrl =3D get_service_data(dev);
+> +
+> +	mutex_lock(&ctrl->state_lock);
+> +	ctrl->no_hotadd =3D true;
+> +	mutex_unlock(&ctrl->state_lock);
+> +
+> +	/*
+> +	 * Don't wait forever, error recovery can block adding the card while it
+> +	 * waits for the port's device_lock, which the PM core holds here
+> +	 */
+> +	if (wait_event_timeout(ctrl->requester,
+> +			       READ_ONCE(ctrl->state) !=3D POWERON_STATE,
+> +			       20 * HZ)) {
+> +		return 0;
+> +	}
 
+[Severity: Low]
+Is there a data race between the lockless READ_ONCE(ctrl->state) here
+and the plain writes to ctrl->state in pciehp_ctrl.c?
 
+pciehp_enable_slot() and pciehp_handle_presence_or_link_change() write
+ctrl->state without WRITE_ONCE(), which is a data race under
+CONFIG_KCSAN_STRICT and contradicts the @state_lock kernel-doc in
+pciehp.h.  Using WRITE_ONCE() for ctrl->state writes would fix it.
+
+[Severity: Medium]
+Can waiting up to 20 seconds here trigger a dpm_watchdog panic when
+PCIe error recovery collides with an active hot-add?
+
+device_prepare() arms dpm_watchdog_set() and holds device_lock() across
+->prepare() while dpm_prepare() blocks probing serially.  When
+pcie_do_recovery() holds pci_bus_sem waiting for device_lock(&port->dev)
+and pciehp_enable_slot() waits on pci_bus_sem, this stalls for 20s.
+
+CONFIG_DPM_WATCHDOG_TIMEOUT allows timeouts down to 1 second (and is
+tunable via sysctl), so on systems with a timeout of 20 seconds or less,
+dpm_watchdog_handler() calls panic() before the wait expires.  This wait
+also ignores pm_wakeup_pending(), so wakeup events cannot abort it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-pciehp-no-=
+hotadd-in-suspend-v2-1-33be6b7d35c5@hsal.es?part=3D1
